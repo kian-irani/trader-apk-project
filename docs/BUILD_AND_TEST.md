@@ -175,5 +175,6 @@
 - Added `app/src/main/assets/workouts.js` with pure exercise, weekly plan, strength/cardio session, validation and analytics helpers.
 - Added `tests/workouts.js` with 17 unit cases.
 - Added workout tests to `.github/workflows/javascript-tests.yml`.
-- Local Node.js execution: PASS (17/17 tests).\n- GitHub Actions execution for the new test suite: pending confirmation after the workflow update.
+- Local Node.js execution: PASS (17/17 tests).
+- GitHub Actions execution for the new test suite: pending confirmation after the workflow update.
 - Android UI integration and backup/reminder wiring: pending.
