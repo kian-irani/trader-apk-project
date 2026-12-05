@@ -8,7 +8,8 @@
 |---|---|---|
 | رابط | `app/src/main/assets/index.html` | رابط کاربری و منطق اصلی سمت وب |
 | منطق خالص | `mt.js`، `dashboard.js`، `planner.js`، `sleep.js`، `habits.js`، `workouts.js`، `workout-ui.js` | پارسر MT5، داشبورد، برنامه‌ریز، خواب و عادت‌ها |
-| پوسته اندروید | `MainActivity.java` | WebView، مجوزها، پل Native و انتخاب/ذخیره فایل |
+| پوسته اندروید | `MainActivity.java` | Toolbar/Bottom Navigation، نمایش Native Home، WebView برای صفحات مهاجرت‌نیافته، مجوزها و پل Native |
+| داشبورد بومی | `NativeDashboard.java` | نمایش فقط‌خواندنی خلاصه خانه با Viewهای Android؛ داده از DOM از طریق `Native.dashboard(JSON)` می‌آید؛ هیچ persistence مستقلی ندارد |
 | اعلان MT5 | `MtListener.java` | فیلتر اعلان‌های MT5 و نگهداری صف محلی |
 | یادآورها | `Alarms.java`، `Notes.java` | یادآورهای هفتگی و یک‌باره، حذف پس از اجرا و جلوگیری از اعلان تکراری |
 | تست‌ها | `tests/mt.js`، `tests/dashboard.js`، `tests/planner.js`، `tests/sleep.js`، `tests/habits.js`، `tests/workouts.js`، `tests/workout-ui.js` | تست پارسر، داشبورد، برنامه‌ریز، خواب، عادت‌ها و ورزش |
@@ -95,3 +96,11 @@
 - `actionlint` validates every GitHub Actions YAML workflow as part of JavaScript CI.
 - CodeQL analyzes Java/Kotlin and JavaScript/TypeScript. Java analysis uses an explicit Gradle build because no Gradle wrapper is committed.
 - GitHub Dependency Review is unavailable while repository Dependency Graph is disabled/unsupported; this is a documented constraint, not a green dependency scan.
+
+
+## PHASE 29 — مرز معماری داشبورد Native
+
+- مقصد خانه در Android با `NativeDashboard` رندر می‌شود؛ WebView در همان Activity نگه داشته شده و برای جزئیات قابل‌ویرایش برنامه/خواب و سایر مقصدها استفاده می‌شود.
+- پل `dashboard(String json)` فقط snapshot متنی نمایشی را دریافت می‌کند. هیچ کلید localStorage، مدل داده، سفارش یا پوزیشن MT5 از این پل قابل تغییر نیست.
+- دکمه جزئیات، WebView داخلی را به صفحه خانه و بخش خواب می‌برد؛ Back سخت‌افزاری به داشبورد Native بازمی‌گردد.
+- مهاجرت بعدی باید به‌تدریج انجام شود و منبع داده/ذخیره‌سازی فعلی را حفظ کند. Device QA و بررسی امنیتی مرز WebView/Bridge همچنان باز هستند.

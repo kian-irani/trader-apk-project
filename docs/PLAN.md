@@ -590,8 +590,8 @@
 - [x] طراحی کارت‌های بومی RTL با touch target مناسب و مسیر «جزئیات برنامه، خواب و چک‌لیست»؛ قابلیت‌های ویرایشی موجود در WebView حفظ شدند.
 - [x] همگام‌سازی داده هنگام بارگذاری و هر tick از DOM فعلی؛ هیچ داده ثابت یا معاملاتی ساختگی اضافه نشد.
 - [x] تست‌های قرارداد Bridge و Static Regression اضافه شدند؛ JavaScript Tests run 47583872356 PASS، Web PWA Validation run 47583872369 PASS، Android Debug APK run 47583872329 PASS؛ Artifact 15960005469 موجود و منقضی‌نشده است.
-- [ ] CodeQL run 47583872295: تحلیل Java/Kotlin هنوز در حال اجراست؛ تا نتیجه نهایی بسته نمی‌شود.
-- [ ] به‌روزرسانی PROJECT_STATUS.md، FEATURES.md، ARCHITECTURE.md و گزارش نهایی پس از نتیجه CodeQL.
+- [x] CodeQL run 47583872295: تحلیل Java/Kotlin و JavaScript/TypeScript هر دو PASS شدند.
+- [x] به‌روزرسانی PROJECT_STATUS.md، FEATURES.md، ARCHITECTURE.md و BUILD_AND_TEST.md همراه گزارش CI.
 - [ ] تست تعاملی و بصری روی Emulator یا دستگاه واقعی؛ CI جایگزین Device QA نیست.
 **معیار پذیرش:** مقصد Home یک صفحه Native واقعی نشان دهد؛ اعداد و وضعیت از داده‌های واقعی UI فعلی بیایند؛ سایر مقصدها و همه عملیات ثبت خواب/برنامه بدون تغییر کار کنند؛ مسیر بازگشت از جزئیات به داشبورد پایدار باشد.
 **فایل‌های مورد انتظار:** MainActivity.java، index.html، tests/static-assets.js و مستندات وضعیت/معماری.
@@ -737,3 +737,12 @@
 - Android Debug APK: run 47583872329 PASS؛ Artifact 15960005469 موجود و منقضی‌نشده.
 - CodeQL: run 47583872295؛ تحلیل JS PASS و تحلیل Java/Kotlin هنوز در حال اجرا هنگام ثبت این گزارش.
 - محدودیت: Device QA بصری/تعامل واقعی هنوز انجام نشده؛ PR #33 Draft باقی می‌ماند.
+
+### نتیجه نهایی CI داشبورد Native — 2026-12-06
+- آخرین head کد و همگام‌سازی وب: `6d6edddc11d448761e5a3d3bcae4c2e7455b2994`.
+- JavaScript syntax/unit tests: PASS — run `47583872356`.
+- Web PWA Validation و بررسی mirror: PASS — run `47583872369`.
+- Android Debug APK: PASS — run `47583872329`; Artifact `15960005469` (منقضی‌نشده).
+- CodeQL: PASS — run `47583872295` برای Java/Kotlin و JavaScript/TypeScript.
+- کد Native Dashboard در CI کامپایل شده است؛ تعامل واقعی، RTL و رندر روی Emulator/دستگاه همچنان QA باز است.
+- PR #33 همچنان Draft و باز است؛ این تسک به‌معنای تکمیل فاز 29 نیست.

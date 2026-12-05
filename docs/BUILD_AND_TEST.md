@@ -275,3 +275,16 @@ gradle --no-daemon clean assembleDebug --stacktrace
 ## PHASE 26 published preview builds
 - [v0.26.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.1): run `47574052781`, artifact `15955841310`, source `ac709595a175d955ac0b2a97c547c1a7768d84fa`, APK SHA-256 `efccad3c3a1f09213b950e7f4961ab47b8b4d75a27aa7e84633bdc6f8cd627d6`.
 - [v0.26.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.2): run `47575354843`, artifact `15955922994`, source `30bd9264f7c5c1eeba5156024761a0eae3844da3`, APK SHA-256 `725187d74981ae197fb3a9f5250660ad6d7e169c9a742a2d3477c4ce1d19a169`.
+
+
+## PHASE 29 — Native Home Dashboard verification
+
+- Added `NativeDashboard.java` and wired it into `MainActivity.java` as the Android Home destination.
+- Added a read-only JavaScript Bridge snapshot from current DOM values: Tehran clock/date, market state, next activity, planned sleep, activity count and session.
+- Existing editable Home details remain in WebView; Android Back returns to the Native dashboard.
+- Added static regression assertions for the native view, Bridge contract, live data fields and Back navigation.
+- JavaScript syntax/unit tests: **PASS**, run [47583872356](https://github.com/kian-irani/trader-apk-project/actions/runs/47583872356).
+- Web PWA validation and web/Android asset mirror: **PASS**, run [47583872369](https://github.com/kian-irani/trader-apk-project/actions/runs/47583872369).
+- Android Debug APK: **PASS**, run [47583872329](https://github.com/kian-irani/trader-apk-project/actions/runs/47583872329); artifact ID `15960005469`.
+- CodeQL Java/Kotlin + JavaScript/TypeScript: **PASS**, run [47583872295](https://github.com/kian-irani/trader-apk-project/actions/runs/47583872295).
+- Device/emulator visual and interaction QA is **NOT RUN**; no claim of device-level validation is made.
