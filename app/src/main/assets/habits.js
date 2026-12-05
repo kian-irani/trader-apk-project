@@ -38,6 +38,12 @@
     const item=normalizeLogEntry(entry);if(!item)return null;
     const data=normalizeLog(log);data[date]=Object.assign({},data[date]||{},{[habitId]:item});return data;
   }
+  function reminderSchedule(input){
+    const habit=normalizeHabit(input,input&&input.id);
+    if(!habit||!habit.enabled||habit.archived||!habit.reminderTime)return [];
+    const parts=habit.reminderTime.split(':').map(Number),minute=parts[0]*60+parts[1];
+    return habit.days.map(day=>({d:day,m:minute,t:habit.title,n:'یادآوری عادت؛ انجام آن را خودت ثبت کن',id:'habit:'+habit.id,taskDay:day}));
+  }
   function statusForDay(habit,log,date,dayIndex,todayDate){
     if(!habit)return 'rest';if(date<habit.createdDate)return 'not-created';if(!habit.days.includes(dayIndex))return 'rest';
     const data=normalizeLog(log),entry=data[date]&&data[date][habit.id];
@@ -83,6 +89,6 @@
     });
     return Object.values(months).sort((a,b)=>b.month.localeCompare(a.month));
   }
-  const api={CATEGORIES,TYPES,STATUSES,normalizeHabit,normalizeLogEntry,normalizeLog,validateLog,logEntry,statusForDay,streak,stats,monthlyTrend};
+  const api={CATEGORIES,TYPES,STATUSES,normalizeHabit,normalizeLogEntry,normalizeLog,validateLog,logEntry,reminderSchedule,statusForDay,streak,stats,monthlyTrend};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Habits=api;
 })(typeof window!=='undefined'?window:this);
