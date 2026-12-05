@@ -55,12 +55,12 @@
     return (Array.isArray(alarms)?alarms:[]).filter(a=>!(a&&a.taskDay===weekday&&a.id&&ids.has(String(a.id))));
   }
 
-  function buildOneTimeReminder(row,nowMinutes,nowEpoch){
+  function buildOneTimeReminder(row,nowMinutes,nowEpoch,key){
     if(!Array.isArray(row)||!Number.isFinite(+row[0]))return null;
     const lead=Math.max(0,Number(row[7])||0);
     const delay=Math.max(0,Number(row[0])-Number(nowMinutes)-lead);
     const epoch=Number(nowEpoch);
-    return {once:true,at:(Number.isFinite(epoch)?epoch:0)+Math.max(1000,delay*60000),t:String(row[2]||''),n:String(row[4]||'')};
+    return {once:true,key:String(key||''),at:(Number.isFinite(epoch)?epoch:0)+Math.max(1000,delay*60000),t:String(row[2]||''),n:String(row[4]||'')};
   }
 
   function findConflicts(rows){
