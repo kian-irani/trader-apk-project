@@ -107,4 +107,13 @@ for (let block = 0; block < styles.length; block++) {
   assert.equal(quote, null, 'unclosed CSS string in style block ' + (block + 1));
 }
 
-console.log('Static HTML/CSS checks passed.');
+// Android's native shell owns primary navigation; the embedded document only
+// exposes contextual sub-navigation and a narrow, explicit navigation bridge.
+assert.match(html, /SECTION_NAMES=\['امروز','چک‌لیست','ژورنال','قوانین','پوزیشن','آمار'/,
+  'the reports subpage must not repeat the primary Reports destination label');
+assert.match(html, /Native\.sectionChanged\(i\)/,
+  'section changes must synchronize the native Android toolbar and bottom navigation');
+assert.match(html, /window\.TraderApp=\{navigate:goSection/,
+  'the native shell must use the explicit, bounded navigation bridge');
+
+console.log('Static HTML/CSS and Android navigation bridge checks passed.');

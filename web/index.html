@@ -580,7 +580,7 @@ const L2=['حد ضرر ثبت شد و جابه‌جا نمی‌شود','تارگ
 const L3=['همه معاملات بسته و ثبت شد','اسکرین‌شات قبل و بعد ذخیره شد','خطاها در ژورنال علامت خورد','سقف ریسک امروز رعایت شد','پلتفرم بسته شد'];
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 
-const SECTION_NAMES=['امروز','چک‌لیست','ژورنال','قوانین','پوزیشن','گزارش','تحلیل','روتین','عادت‌ها','ورزش'];
+const SECTION_NAMES=['امروز','چک‌لیست','ژورنال','قوانین','پوزیشن','آمار','تحلیل','روتین','عادت‌ها','ورزش'];
 const GROUPS=[{name:'خانه',sections:[0]},{name:'برنامه',sections:[7,8,9]},{name:'چک‌لیست',sections:[1]},{name:'ترید',sections:[2,3,4]},{name:'گزارش',sections:[5,6]}];
 const SECTION_GROUP=[0,2,3,3,3,4,4,1,1,1];
 let renderWorkouts=()=>{};
@@ -590,10 +590,12 @@ function goSection(i){
  [...$('nav').children].forEach((b,j)=>b.setAttribute('aria-selected',j===g));
  [...$('subnav').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
  $('subnav').hidden=GROUPS[g].sections.length===1;
+ if(window.Native&&typeof Native.sectionChanged==='function')Native.sectionChanged(i);
 }
 GROUPS.forEach((g,i)=>{const b=mk('button','',g.name);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>{const target=g.sections[0];history.pushState(target,'');goSection(target)};$('nav').appendChild(b)});
 SECTION_NAMES.forEach((n,i)=>{const b=mk('button','',n);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>goSection(i);$('subnav').appendChild(b)});
 goSection(0);
+window.TraderApp={navigate:goSection,syncNative:()=>{if(window.Native&&typeof Native.sectionChanged==='function')Native.sectionChanged(0)}};
 SEG.forEach(s=>{const i=mk('i');i.style.width=(s[1]-s[0])/14.4+'%';i.style.background=s[2]==='A'?'var(--A)':'var(--C)';$('tl').appendChild(i)});
 const pin=mk('div','pin');$('tl').appendChild(pin);
 WN.forEach(w=>$('fw').appendChild(mk('option','',w)));MK.forEach(w=>$('fm').appendChild(mk('option','',w)));
