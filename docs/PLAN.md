@@ -242,12 +242,14 @@
 - [x] محاسبه زمان تمرین، حجم وزنه، تعداد ست، مسافت هوازی و روند هر حرکت.
 - [x] افزودن ۱۷ تست واحد اولیه در `tests/workouts.js`.
 - [x] افزودن تست‌های Workouts به GitHub Actions در `.github/workflows/javascript-tests.yml`.
-- [ ] اتصال مدل به رابط Android/WebView و فرم برنامه/ثبت جلسه.
-- [ ] ذخیره و بازیابی workouts، workoutPlans و workoutSessions در Backup/Restore.
-- [ ] یادآور تمرین بدون ثبت خودکار انجام فعالیت.
-- [ ] اجرای JavaScript CI و Android Debug APK پس از اتصال رابط.
-- [ ] QA تعاملات، پایداری داده و Alarm روی دستگاه در PHASE 24.
-- [ ] توسعه آینده: Health Connect و ساعت هوشمند.
+- [ ] **PHASE 07.1 — قرارداد داده و اعتبارسنجی:** اصلاح اعتبارسنجی تاریخ در `workouts.js`؛ فقط تاریخ تقویمی واقعی ISO `YYYY-MM-DD` پذیرفته شود؛ تست مرزی leap-year، ماه/روز نامعتبر و سال کبیسه.
+- [ ] **PHASE 07.2 — اتصال مدل به رابط:** بارگذاری `workouts.js` پیش از اسکریپت اصلی در `index.html`؛ افزودن صفحه/زیرصفحه ورزش، کاتالوگ حرکت‌ها، فرم CRUD برنامه هفتگی، فرم ثبت جلسه قدرتی/هوازی و گزارش خلاصه؛ هیچ فعالیتی خودکار Done نشود.
+- [ ] **PHASE 07.3 — ذخیره‌سازی محلی:** کلیدهای مستقل و پایدار `exercises`، `workoutPlans` و `workoutSessions`؛ اعتبارسنجی و نرمال‌سازی هنگام خواندن/نوشتن؛ خطای ذخیره‌سازی باید به کاربر نمایش داده شود و داده قبلی حفظ شود.
+- [ ] **PHASE 07.4 — Backup/Restore (بدهی فنی کشف‌شده):** whitelist کلیدها در `index.html` خط 969 شامل سه کلید ورزش نیست؛ بنابراین بکاپ فعلی این داده‌ها را صادر نمی‌کند و Restore نیز آن‌ها را نمی‌پذیرد. افزودن کلیدها به whitelist و اعتبارسنجی یکپارچه با `Workouts.validateStores`؛ تست Export/Import و rollback در صورت فایل نامعتبر/خطای ذخیره.
+- [ ] **PHASE 07.5 — یادآور تمرین:** اتصال به مسیر آلارم موجود، لغو/به‌روزرسانی با تغییر برنامه، مدیریت مجوزها؛ اعلان فقط یادآور باشد و هرگز جلسه را خودکار ثبت نکند.
+- [ ] **PHASE 07.6 — تست رگرسیون و انتشار:** تست‌های مدل/UI/Backup، شش مجموعه تست موجود، static-assets، actionlint و Android Debug APK؛ PR و بررسی CI روی main؛ انتشار Preview نسخه فاز فقط بعد از معیارهای پذیرش.
+- [ ] **PHASE 07.7 — QA دستگاه:** تعاملات، پایداری داده، آلارم و رفتار پس از reboot روی دستگاه/شبیه‌ساز واقعی در PHASE 24؛ تا اجرای واقعی، Device QA انجام‌شده اعلام نشود.
+- [ ] **توسعه آینده خارج از پذیرش فعلی:** Health Connect و ساعت هوشمند؛ تا تعریف Scope/مجوز داده و تسک مستقل در فاز سلامت وارد اجرا نشود.
 
 ## PHASE 08 — آب و تغذیه
 - [ ] هدف آب قابل تنظیم و ثبت سریع مقدار.
@@ -435,15 +437,14 @@
 
 ## وضعیت نشست و تحویل به ایجنت بعدی
 
-- **آخرین main:** `30bd9264f7c5c1eeba5156024761a0eae3844da3`؛ PR #21 ادغام شده است.
-- **CI روی آخرین main:** JavaScript Tests run `47575197990` PASS؛ Android Debug run `47575198015` PASS؛ CodeQL run `47575197979` PASS برای Java/Kotlin و JavaScript/TypeScript.
-- **PR #21:** head نهایی `23e54305f2aa4b4fdce3cc1f9c3465c79ba48cca`؛ JavaScript run `47575052163` PASS (شامل static-assets و actionlint)، Android run `47575052226` PASS، CodeQL run `47575052177` PASS.
-- **Skill قابل استفاده مجدد:** `.github/skills/github-project-phase-delivery/SKILL.md`؛ ایجنت بعدی باید آن را در شروع کار بخواند.
-- **Workflowهای اصلی:** `javascript-tests.yml` شامل node syntax، شش مجموعه تست، static-assets و actionlint؛ `android-build.yml` برای Debug؛ `codeql.yml` برای Java/Kotlin و JavaScript/TypeScript؛ `phase-preview-release.yml` برای انتشار Preview؛ `build.yml` برای Release امضاشده دستی.
-- **Preview 0.26.0-preview.1:** [GitHub Release](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.1)، run `47574052781`، source SHA `ac709595a175d955ac0b2a97c547c1a7768d84fa`، Artifact `15955841310`، SHA-256 `efccad3c3a1f09213b950e7f4961ab47b8b4d75a27aa7e84633bdc6f8cd627d6`.
-- **Preview 0.26.0-preview.2:** [GitHub Release](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.2)، run `47575354843`، source SHA `30bd9264f7c5c1eeba5156024761a0eae3844da3`، Artifact `15955922994`، SHA-256 `725187d74981ae197fb3a9f5250660ad6d7e169c9a742a2d3477c4ce1d19a169`.
-- **Dependency Review:** GitHub Dependency Graph برای این مخزن فعال/پشتیبانی‌شده نیست؛ Workflow حذف و محدودیت مستند شد. هیچ dependency runtime ثالثی در `app/build.gradle` تعریف نشده؛ با افزودن dependency این مورد دوباره باز شود.
-- **PHASE 26:** تکمیل شد؛ دو Preview منتشر شد و CI/CodeQL روی main سبز است.
-- **شاخه فعلی مستندات:** `docs/phase-26-finalize-handoff`؛ پس از PR و ادغام این مستندات، به فاز بعد برو.
-- **اولین تسک بعدی دقیق:** PHASE 07 — فایل `app/src/main/assets/workouts.js` و UI مرتبط را از روی کد واقعی بررسی کن؛ مدل فعلی تمرین را به UI متصل کن، سپس Backup/Restore را پوشش بده. پیش از تغییر، معیار پذیرش و تست‌ها را در Plan بخوان و هر تسک را پس از اجرا همان لحظه تیک بزن و Commit کن.
-- **محدودیت انتشار:** Preview APKها Debug و بدون امضای Production هستند. نسخه امضاشده عمومی هنوز نیازمند GitHub Actions Secrets معتبر و تست نصب/ارتقا روی دستگاه واقعی است؛ ادعای Device QA نکن.
+- **Branch فعلی:** `docs/phase-26-finalize-handoff`؛ تغییرات مستنداتی روی این شاخه Commit شده و هنوز PR نشده‌اند.
+- **آخرین Commitهای این شاخه:** Plan/قواعد گزارش `7e47dd71022386d54a08f81b1119bdfc657666ce`؛ PROJECT_STATUS/CHANGELOG `72bdb5ee1bd0d41581de91701f8a9037ba5813f4` و `2db56031574bfcd41f7fac400a794127c18aa527`؛ Skill `c986ba1f1f4a8b4f4097ec09c87dcb0701e5430d`؛ مستندات وضعیت/قابلیت/معماری `29fa6f9d37d165c146d6217ce3b4428f71bc6517`، `563a16ba6823f5463a3dd10f80ee4737dd361ab7`، `2ef29319bff7326b4d3ae42ffc71a88a615fdd78`؛ README/Release/Changelog `7c57ee62496750c80228d40567dc9659c89f70c9`، `30ed67b76f2ed644434cb22c73df71200217df25`، `fcc53222291740ba6b9fe012afb0032a67691031`؛ اصلاح stale status `68e9463c517427c228d7c6fb62872a87845aed6f`.
+- **آخرین main تأییدشده:** `30bd9264f7c5c1eeba5156024761a0eae3844da3`؛ PR #21 ادغام شده.
+- **CI روی main:** JavaScript Tests run `47575197990` PASS؛ Android Debug run `47575198015` PASS؛ CodeQL run `47575197979` PASS برای Java/Kotlin و JavaScript/TypeScript.
+- **انتشارها:** `v0.26.0-preview.1` و `v0.26.0-preview.2` منتشر شده‌اند؛ APKها Debug بدون امضای Production هستند. Release دوم: [GitHub Release](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.2)، run `47575354843`، Artifact `15955922994`، SHA-256 `725187d74981ae197fb3a9f5250660ad6d7e169c9a742a2d3477c4ce1d19a169`.
+- **محدودیت Dependency Review:** GitHub Dependency Graph برای مخزن فعال/پشتیبانی‌شده نیست؛ Workflow شکست‌خورده حذف و محدودیت مستند شده. با افزودن dependency runtime باید اسکن جایگزین یا Dependency Graph فعال شود.
+- **تسک بعدی در حال اجرا:** PHASE 07.1 — سخت‌کردن اعتبارسنجی تاریخ در `app/src/main/assets/workouts.js` و افزودن تست برای تاریخ نامعتبر؛ معیار: فقط تاریخ تقویمی معتبر ISO پذیرفته شود.
+- **مشکل جدید کشف‌شده برای PHASE 07.4:** Backup در `index.html` خط 969 از whitelist صریح استفاده می‌کند و کلیدهای ورزش را شامل نمی‌شود؛ Export/Import داده‌های ورزش را از دست می‌دهد/رد می‌کند. این مورد در Plan به تسک مستقل تبدیل شده است.
+- **تست فعلی ورزش:** `tests/workouts.js` موجود است و در JavaScript workflow اجرا می‌شود؛ UI هنوز `workouts.js` را بارگذاری نمی‌کند و صفحه/فرم ورزش در `index.html` وجود ندارد.
+- **اولین اقدام بعدی:** اجرای تست‌های پایه در CI/Node، سپس اصلاح تاریخ و تست؛ هر تسک پس از PASS در Plan تیک بخورد و Commit مستقل شود. پس از ۳ تسک گزارش بده و بدون انتظار برای پاسخ ادامه بده.
+- **هیچ Device QA ادعا نشود:** تست واقعی دستگاه/Alarm/Reboot هنوز باید در PHASE 24 انجام شود.
