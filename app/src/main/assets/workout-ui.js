@@ -63,8 +63,8 @@
       return c;
     }
     function message(id,text){$(id).textContent=text||''}
-    const exForm=$('wExerciseForm'),exName=$('wExerciseName'),exGroup=$('wExerciseGroup'),exType=$('wExerciseType'),exEquipment=$('wExerciseEquipment'),exNotes=$('wExerciseNotes');
-    function resetExercise(){editingExerciseId=null;exForm.reset();$('wExerciseSave').textContent='افزودن حرکت';$('wExerciseCancel').hidden=true}
+    const exName=$('wExerciseName'),exGroup=$('wExerciseGroup'),exType=$('wExerciseType'),exEquipment=$('wExerciseEquipment'),exNotes=$('wExerciseNotes');
+    function resetExercise(){editingExerciseId=null;exName.value='';exGroup.value='chest';exType.value='strength';exEquipment.value='bodyweight';exNotes.value='';$('wExerciseSave').textContent='افزودن حرکت';$('wExerciseCancel').hidden=true}
     function renderExercises(){
       const box=$('wExerciseList');box.textContent='';
       if(!exercises.length){box.appendChild(mk('div','box','هنوز حرکتی ثبت نشده است؛ اولین حرکت را اضافه کن.'));return}
