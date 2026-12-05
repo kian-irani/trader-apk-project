@@ -97,7 +97,7 @@
     }
     function removeExercise(e){
       if(plans.some(p=>p.items.some(i=>i.exerciseId===e.id))||sessions.some(s=>s.entries.some(i=>i.exerciseId===e.id))){message('wExerciseMsg','این حرکت در برنامه یا جلسه ثبت‌شده استفاده شده؛ ابتدا ارجاع‌ها را حذف یا حرکت را بایگانی کن.');return}
-      const next=exercises.filter(x=>x.id!==e.id);if(persist('exercises',next,'wExerciseMsg'))refresh();
+      if(!root.confirm('این حرکت حذف شود؟'))return;const next=exercises.filter(x=>x.id!==e.id);if(persist('exercises',next,'wExerciseMsg'))refresh();
     }
     function renderExerciseOptions(){
       ['wPlanExercise','wEntryExercise'].forEach(id_=>{
@@ -142,7 +142,7 @@
         const c=card(p.title,p.days.map(i=>DAYS[i]).join('، ')+' · '+names+(p.enabled?'':' · غیرفعال'),a=>{
           button(a,'ویرایش',()=>editPlan(p));
           button(a,p.enabled?'غیرفعال‌سازی':'فعال‌سازی',()=>{const next=plans.map(x=>x.id===p.id?Object.assign({},x,{enabled:!x.enabled}):x);if(persist('workoutPlans',next,'wPlanMsg'))refresh()});
-          button(a,'حذف',()=>{if(persist('workoutPlans',plans.filter(x=>x.id!==p.id),'wPlanMsg'))refresh()});
+          button(a,'حذف',()=>{if(!root.confirm('این برنامه حذف شود؟'))return;if(persist('workoutPlans',plans.filter(x=>x.id!==p.id),'wPlanMsg'))refresh()});
         });box.appendChild(c);
       });
     }
