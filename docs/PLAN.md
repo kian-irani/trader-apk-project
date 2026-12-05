@@ -407,6 +407,7 @@
 - [x] افزودن اعتبارسنجی وجود هر دو Secret و صحت Keystore/alias پیش از Gradle Release.
 - [x] جلوگیری از انتشار Release در صورت شکست تست یا Build؛ تست‌های کامل پیش از signing و Build اجرا می‌شوند و هر شکست به‌واسطه `bash -e` ادامه مراحل را متوقف می‌کند.
 - [ ] افزودن بررسی امنیت و وابستگی‌ها در حد پشتیبانی اکشن‌ها؛ نتیجه باید در PR و روی main ثبت شود.
+- [x] افزودن Workflow انتشار Preview نسخه‌بندی‌شده با تست کامل، APK، SHA-256 و GitHub Prerelease؛ اجرای واقعی اولین انتشار در انتظار Merge این PR و Push شاخه release است.
 - [x] ثبت Artifact، SHA کامیت، نسخه و مدت نگهداری؛ PR run `47573170927`، head `77916fc40345919ecf71d63ebfdc7e48eb39defd`، Artifact `15954952339`، SHA-256 `1710fae137a144034f99a1868f600376a21cdc589e117b181ab80717cdb15f0f`، نگهداری تا 2026-12-19.
 - [x] بررسی تمام Workflowهای PR، ادغام و سپس بررسی Push نهایی به main؛ PR #18 با merge commit `6091cd18d5de70570153073b4687f815282f9192` ادغام شد؛ JavaScript run `47573370248` و Android Debug run `47573370260` روی main موفق شدند.
 - [x] مستندسازی روش Secretها و عدم افشای مقدار آن‌ها در AGENTS.md، CONTRIBUTING.md و BUILD_AND_TEST.md.
@@ -414,9 +415,10 @@
 ## PHASE 27 — مستندات و انتشار | P1
 - [ ] تکمیل Product Vision، Roadmap، Architecture، Data Model و User Guide.
 - [ ] تکمیل راهنمای MT5، Backup/Restore، Privacy و نصب/ارتقا.
-- [ ] به‌روزرسانی README فارسی و انگلیسی و Changelog پس از هر نسخه.
-- [ ] تعریف Version Code/Name و سیاست افزایش نسخه.
-- [ ] تهیه Release Notes از Commitها و تسک‌های تکمیل‌شده.
+- [x] افزودن سیاست به‌روزرسانی README فارسی/انگلیسی و انتشار مرحله‌ای؛ ایجاد Skill اجرایی در `.github/skills/github-project-phase-delivery/SKILL.md`.
+- [ ] ایجاد Changelog نسخه‌ای پس از انتشار واقعی PHASE 26.
+- [x] تعریف Version Name و الگوی افزایش Preview: `0.<phase>.0-preview.<sequence>`؛ Gradle از `APP_VERSION_NAME` پشتیبانی می‌کند. Version Code از `GITHUB_RUN_NUMBER` تولید می‌شود.
+- [ ] تهیه Release Notes از Commitها و تسک‌های تکمیل‌شده؛ Release Note فاز 26 باید پیش از اولین انتشار به شاخه release اضافه شود.
 - [ ] ساخت APK امضاشده فقط با Secret امن و ثبت Artifact.
 - [ ] تست نصب تازه، ارتقا از نسخه قبلی و حفظ داده.
 - [ ] تهیه Release Candidate و بستن تمام باگ‌های P0/P1.
@@ -429,6 +431,6 @@
 - **Artifact قبلی PR:** run `47573170927`، artifact `15954952339`، SHA-256 `1710fae137a144034f99a1868f600376a21cdc589e117b181ab80717cdb15f0f`; صرفاً مدرک Build همان commit PR است.
 - **شاخه فعال کنونی:** `feat/github-agent-skill-and-phase-releases`.
 - **تغییرات این شاخه:** Skill عمومی GitHub، workflow انتشار prerelease نسخه‌بندی‌شده، versionName قابل تنظیم در Gradle و اصلاح اسناد/قوانین.
-- **اقدام بعدی دقیق:** اجرای CI روی PR این شاخه؛ پس از سبزشدن تست‌های JavaScript و Debug APK، ادغام PR؛ سپس ساخت شاخه `release/phase-26-v0.26.0-preview.1` از main و ثبت release note در آن تا workflow نسخه Preview را بسازد و در GitHub Releases منتشر کند.
-- **اولین تسک پس از انتشار Preview:** تکمیل Lint/Dependency validation در PHASE 26 یا ادامه اولین تسک باز PHASE 07 طبق اولویت Plan؛ هیچ فاز جدیدی خارج از Plan شروع نشود.
+- **اقدام بعدی دقیق:** اجرای CI روی PR این شاخه؛ پس از سبزشدن تست‌های JavaScript و Debug APK، ادغام PR؛ سپس ساخت شاخه `release/phase-26-v0.26.0-preview.1` از main و افزودن `docs/releases/phase-26.md` تا workflow نسخه Preview را بسازد و در GitHub Releases منتشر کند.
+- **اولین تسک پس از انتشار Preview:** تکمیل Lint/Dependency validation در PHASE 26؛ سپس ادامه اولین تسک باز PHASE 07 در `app/src/main/assets/workouts.js` و اتصال مدل به UI و Backup/Restore.
 - **قانون انتشار:** تا وقتی Workflow نسخه‌بندی‌شده اجرا نشده، PHASE 26 «در حال تکمیل» است و انتشار نهایی فاز ادعا نمی‌شود.
