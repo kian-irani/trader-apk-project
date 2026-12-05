@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>برنامه و ژورنال تریدر</title>
+<title>دستیار زندگی و ترید | Trader Journal</title>
 <meta name="theme-color" content="#0b1420">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -116,6 +116,15 @@ th,td{padding:9px 7px}
 @media(max-width:420px){body{padding:12px 12px 32px}.app-header{gap:9px}.brand-mark{width:39px;height:39px;border-radius:13px}.brand-copy h1{font-size:17px}.eyebrow{font-size:8px}.header-chip{padding:4px 7px;font-size:10px}nav button{min-width:62px;padding:8px 10px}.box{padding:12px}.clock{font-size:36px}.fg{gap:8px}}
 @media(min-width:700px){body{padding-top:22px}.app-header{padding-bottom:20px}nav{border-radius:14px}}
 
+
+.focus-card{position:relative;display:flex;align-items:center;gap:12px;margin:12px 0;padding:14px 15px;border:1px solid color-mix(in srgb,var(--A) 35%,var(--ln));border-radius:16px;background:linear-gradient(115deg,color-mix(in srgb,var(--A) 14%,var(--sf)),var(--sf) 75%);overflow:hidden}
+.focus-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--A)}
+.focus-meta{display:flex;flex-direction:column;gap:3px;min-width:78px}
+.focus-kicker{font-size:10px;color:var(--A);font-weight:800}
+.focus-clock{font-size:11px;color:var(--mute);direction:rtl}
+.focus-card strong{font-size:14px;line-height:1.55;flex:1}
+.focus-arrow{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--A) 16%,var(--sf));color:var(--A);font-size:17px;font-weight:800}
+
 </style>
 </head>
 <body>
@@ -139,6 +148,11 @@ th,td{padding:9px 7px}
   <div class="clock" id="clock">--:--</div><div class="nt" id="bk"></div><div class="state" id="state"></div>
   <div class="tl" id="tl" role="img" aria-label="نمودار ۲۴ ساعته پنجره‌ها"></div>
   <div class="tk"><span>۰۰</span><span>۰۶</span><span>۱۲</span><span>۱۸</span><span>۲۴</span></div>
+ </div>
+ <div class="focus-card" id="nextFocus" aria-live="polite">
+  <div class="focus-meta"><span class="focus-kicker" id="nextLabel">اقدام بعدی</span><span class="focus-clock" id="nextTime">در حال محاسبه…</span></div>
+  <strong id="nextTitle">برنامه امروز</strong>
+  <span class="focus-arrow" aria-hidden="true">←</span>
  </div>
  <div class="bn" id="gd0"></div>
  <h2>برنامه امروز</h2><div id="sched"></div>
@@ -338,7 +352,13 @@ function tick(){const t=Date.now(),m=nowM(),w=winOf(m);$('clock').textContent=hm
  if(!CLOSED){if(cfg.pm){const z=ZONES.find(z=>inZ(m,z));if(z)s+=' · درجه زمانی '+z[2]}
   const tps=activeTP(),tn=tps.find(x=>x>m);if(tn!==undefined)s+=' · تایم‌پوینت بعدی '+hm(tn);if(tps.some(x=>Math.abs(x-m)<=5))s+=' · نزدیک تایم‌پوینت: ورود جدید نه';
   if(NW.some(x=>Math.abs(x-m)<=15))s+=' · ⚠️ نزدیک خبر مهم'}$('state').textContent=s;
- let cur=-1;S.forEach((r,i)=>{if(m>=r[0])cur=i});[...$('sched').children].forEach((c,i)=>c.classList.toggle('cur',i===cur));guard();alerts()}
+ const dayNow=S.length&&m<S[0][0]?m+1440:m;
+ const active=S.findIndex(x=>dayNow>=x[0]&&dayNow<x[4]);
+ const next=active>=0?S.findIndex((x,i)=>i>active):S.findIndex(x=>x[0]>dayNow);
+ const focus=S[next>=0?next:0];
+ [...$('sched').children].forEach((el,i)=>el.classList.toggle('cur',i===active));
+ if(focus){$('nextLabel').textContent=active>=0?'بعد از فعالیت فعلی':'اقدام بعدی';$('nextTitle').textContent=focus[1];$('nextTime').textContent=hm(focus[0])+' · '+fa(Math.max(0,focus[4]-focus[0]))+' دقیقه'}else{$('nextTitle').textContent='برنامه‌ای ثبت نشده';$('nextTime').textContent='از بخش روتین‌ساز برنامه بساز'}
+ guard();alerts()}
 
 function stats(a){const n=a.length,s=a.reduce((x,e)=>x+e.r,0),gw=a.filter(e=>e.r>0).reduce((x,e)=>x+e.r,0),gl=-a.filter(e=>e.r<0).reduce((x,e)=>x+e.r,0);let c=0,pk=0,dd=0;a.forEach(e=>{c+=e.r;pk=Math.max(pk,c);dd=Math.max(dd,pk-c)});return{n,s,wr:n?a.filter(e=>e.r>0).length/n:0,ex:n?s/n:0,pf:gl?gw/gl:(gw?Infinity:0),dd}}
 function render(){
@@ -518,8 +538,8 @@ function rparse(c,di){const W=P(c.w),S0=P(c.s),a=P(c.l1),b=P(c.l2),u=P(c.u1),v=P
  const B=genDay(di,W,S,a,b,u,v,wk);
  const T=[];c.t.split('\n').forEach(l=>{const p=l.split('|').map(x=>x.trim());if(p.length<4)return;const s=P(p[2]),e=P(p[3]);if(s===null||e===null)return;const ds=/هر/.test(p[1])?[0,1,2,3,4,5,6]:[...p[1]].filter(x=>DN.includes(x)).map(x=>DN.indexOf(x));if(ds.includes(di))T.push([s,e<=s?e+1440:e,p[0],0,'',1])});
  return{B,T,W,S,sl:((W-S0)%1440+1440)%1440/60,win:di<2?[]:[[a,b],[u,v]],wk,gym}}
-function renderToday(){const r=rparse(rcfg(),wdi(dk(Date.now())));if(!r)return;S=r.B.concat(r.T).sort((x,y)=>x[0]-y[0]).map(x=>[x[0],x[2],x[4],x[3]]);
- $('sched').textContent='';S.forEach(x=>{const d=mk('div','row'+(x[3]?' trade':''));d.appendChild(mk('span','t',hm(x[0])));const t=mk('span','',x[1]);if(x[2]){const n=mk('small','',x[2]);n.style.cssText='display:block;color:var(--mute);font-weight:400;font-size:13px';t.appendChild(n)}d.appendChild(t);$('sched').appendChild(d)});
+function renderToday(){const r=rparse(rcfg(),wdi(dk(Date.now())));if(!r)return;S=r.B.concat(r.T).sort((x,y)=>x[0]-y[0]).map(x=>[x[0],x[2],x[4],x[3],x[1]]);
+ $('sched').textContent='';S.forEach(x=>{const d=mk('div','row'+(x[3]?' trade':''));d.appendChild(mk('span','t',hm(x[0])+'–'+hm(x[4])));const t=mk('span','',x[1]);if(x[2]){const n=mk('small','',x[2]);n.style.cssText='display:block;color:var(--mute);font-weight:400;font-size:13px';t.appendChild(n)}d.appendChild(t);$('sched').appendChild(d)});
  $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:''}
 function rbuild(){const c=rcfg(),di=wdi(dk(Date.now())),r=rparse(c,di);if(!r){$('q_out').textContent='ساعت‌ها کامل نیست.';return}
  const W=[];if(r.sl<7)W.push('خواب فقط '+fa(ro(r.sl))+' ساعت است؛ هدف ۷ تا ۷٫۵ ساعت.');r.T.forEach(t=>{r.win.forEach(w=>{if(t[0]<w[1]&&t[1]>w[0])W.push('«'+t[2]+'» با پنجره معاملاتی ('+TH(w[0])+'–'+TH(w[1])+') تداخل دارد.')});if(t[0]<r.W)W.push('«'+t[2]+'» قبل از بیداری است.');if(t[1]>r.S-30)W.push('«'+t[2]+'» با آماده‌سازی خواب تداخل دارد.')});
