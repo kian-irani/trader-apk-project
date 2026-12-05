@@ -123,7 +123,8 @@
 - [ ] جابه‌جایی یک‌روزه، تعویق و Snooze فعالیت.
 - [x] نمای هفتگی درون برنامه با نمایش فعالیت‌های هر روز؛ خروجی ICS قدیمی حفظ شده است.
 - [x] Android Debug APK برای این برش در Actions run 47565598489 ساخته شد.
-- [x] Android Debug APK شامل یادآور یک‌باره و جلوگیری از اعلان تکراری در Actions run 47566734033 موفق شد.\n- [ ] تست ماندگاری، Alarm و تعامل فرم روی دستگاه واقعی/شبیه‌ساز در PHASE 24.
+- [x] Android Debug APK شامل یادآور یک‌باره و جلوگیری از اعلان تکراری در Actions run 47566734033 موفق شد.
+- [ ] تست ماندگاری، Alarm و تعامل فرم روی دستگاه واقعی/شبیه‌ساز در PHASE 24.
 
 **معیار پایان:** فعالیت‌ها با شناسه پایدار، تکرار، یادآوری، وضعیت و بازیابی مطمئن مدیریت شوند؛ داده قدیمی حفظ شود.
 
@@ -156,7 +157,8 @@
 - [x] روزهای قبل از ایجاد عادت از آمار و Missed حذف می‌شوند.
 - [x] نمایش خلاصه عادت‌های امروز روی داشبورد و صفحه مستقل عادت‌ها.
 - [x] یادآوری تکرارشونده Android؛ اعلان هرگز عادت را خودکار Done نمی‌کند.
-- [x] افزودن habits و habitLog به Backup/Restore با اعتبارسنجی.\n- [x] افزودن JavaScript Tests workflow برای اجرای MT5، Planner، Sleep و Habits روی push و pull request.
+- [x] افزودن habits و habitLog به Backup/Restore با اعتبارسنجی.
+- [x] افزودن JavaScript Tests workflow برای اجرای MT5، Planner، Sleep و Habits روی push و pull request.
 - [x] افزودن ۲۰ تست واحد برای مدل، تاریخچه، استریک، روز استراحت، روند و یادآوری.
 - [x] Android Debug APK برای کامیت `6a758ecc3f352534de9bcdee54996cedbb40cbe9` در Actions run `47568442685` موفق شد؛ Artifact `15952687686`.
 - [x] JavaScript CI برای MT5، Planner، Sleep و Habits در Actions run `47568442353` موفق شد.
