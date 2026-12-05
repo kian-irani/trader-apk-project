@@ -73,7 +73,7 @@
 | 04–12 | برنامه‌ریزی زندگی، خواب، عادت، سلامت، مطالعه، امور شخصی و موتور هوشمند | PHASE 04، 05 و 06 تکمیل؛ PHASE 07 آغاز شده و مدل داده/تست‌های پایه ورزش اضافه شده‌اند |
 | 13–17 | برنامه معاملاتی، ریسک، چک‌لیست، MT5 و ژورنال رفتاری | بخشی موجود؛ تکمیل و تست مرحله‌ای |
 | 18–25 | گزارش، AI، Android، داده، امنیت، وب، QA و بهینه‌سازی | برنامه‌ریزی‌شده / نیازمند ممیزی مرحله‌ای |
-| 26 | CI/CD | علت ریشه‌ای رفع شد؛ Release دستی، PR CI سبز برای JS و Debug APK؛ ادغام و بررسی Push نهایی باقی است |
+| 26 | CI/CD | PR #18 برای head فعلی با JavaScript CI و Debug APK سبز؛ ادغام و بررسی Push نهایی باقی است |
 | 27 | مستندات و انتشار | مستمر؛ انتشار نهایی در انتهای مسیر |
 
 ## PHASE 00 — ممیزی و شناخت پروژه | P0
@@ -422,10 +422,11 @@
 - **تغییرات انجام‌شده:** `.github/workflows/build.yml` فقط دستی اجرا می‌شود و Secretها/keystore/alias را پیش از Gradle اعتبارسنجی می‌کند؛ `.github/workflows/android-build.yml` اکنون روی Pull Request نیز Debug APK می‌سازد؛ مستندات و قوانین ایجنت به‌روز شده‌اند.
 - **PR:** [#18](https://github.com/kian-irani/trader-apk-project/pull/18) باز است.
 - **تغییر تکمیلی CI:** `javascript-tests.yml` و Release workflow اکنون `dashboard.js` را هم اجرا می‌کنند و پیش از تست‌ها تمام فایل‌های JS مستقل را با `node --check` اعتبارسنجی می‌کنند.
-- **آخرین Head تأییدشده PR:** `1142cb0355c6a10222c23e0757e9c030d36717bd`.
-- **JavaScript CI:** run `47573043680` موفق؛ syntax check و شش مجموعه تست شامل Dashboard و Workouts پاس شدند.
-- **Android Debug APK:** run `47573043626` موفق؛ Artifact `15954724057` با SHA-256 `d9a0dc47102f1eb01a4bab7fab780ee5a40144e2f03d76e3dda53623be61cb91` تولید شد.
+- **آخرین Head تأییدشده PR پیش از این به‌روزرسانی:** `77916fc40345919ecf71d63ebfdc7e48eb39defd`.
+- **JavaScript CI:** run `47573170907` موفق؛ syntax check و شش مجموعه تست شامل Dashboard و Workouts پاس شدند.
+- **Android Debug APK:** run `47573170927` موفق؛ Artifact `15954952339` با SHA-256 `1710fae137a144034f99a1868f600376a21cdc589e117b181ab80717cdb15f0f` تولید شد.
 - **Release workflow:** در PR اجرا نشد، مطابق سیاست دستی؛ هیچ شکست امضا روی PR/Push عادی ایجاد نشد.
-- **اقدام بعدی دقیق:** پس از اجرای مجدد CI برای Commit نهایی Plan، PR شماره 18 را فقط در صورت سبزبودن هر دو check ادغام کن؛ سپس Actions روی `main` را بررسی کن و تأیید کن فقط Debug و JavaScript اجرا شده‌اند و Release خودکار اجرا نشده است.
+- **توجه:** این Commit فقط Plan/هندآف را به‌روز می‌کند؛ CI برای HEAD جدید باید دوباره سبز شود.
+- **اقدام بعدی دقیق:** اجرای PR پس از Commit فعلی را بررسی کن؛ در صورت سبزبودن JavaScript Tests و Trader APK Build، PR شماره 18 را ادغام کن؛ سپس Actions روی `main` را بررسی کن و تأیید کن فقط Debug و JavaScript اجرا شده‌اند و Release خودکار اجرا نشده است.
 - **وضعیت ادغام:** انجام نشده؛ تا سبزشدن CI ادغام ممنوع است.
 - **اولین تسک بعد از این فاز:** بازگشت به اولین چک‌باکس باز PHASE 07 در `app/src/main/assets/workouts.js` و اتصال مدل به UI و Backup/Restore.
