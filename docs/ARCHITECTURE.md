@@ -7,11 +7,11 @@
 | لایه | اجزای مشاهده‌شده | مسئولیت |
 |---|---|---|
 | رابط | `app/src/main/assets/index.html` | رابط کاربری و منطق اصلی سمت وب |
-| منطق خالص | `mt.js`، `dashboard.js`، `planner.js`، `sleep.js` | پارسر MT5، داشبورد، برنامه‌ریز و ثبت/گزارش خواب |
+| منطق خالص | `mt.js`، `dashboard.js`، `planner.js`، `sleep.js`، `habits.js` | پارسر MT5، داشبورد، برنامه‌ریز، خواب و عادت‌ها |
 | پوسته اندروید | `MainActivity.java` | WebView، مجوزها، پل Native و انتخاب/ذخیره فایل |
 | اعلان MT5 | `MtListener.java` | فیلتر اعلان‌های MT5 و نگهداری صف محلی |
 | یادآورها | `Alarms.java`، `Notes.java` | یادآورهای هفتگی و یک‌باره، حذف پس از اجرا و جلوگیری از اعلان تکراری |
-| تست‌ها | `tests/mt.js`، `tests/dashboard.js`، `tests/planner.js`، `tests/sleep.js` | تست پارسر، داشبورد، برنامه‌ریز و خواب |
+| تست‌ها | `tests/mt.js`، `tests/dashboard.js`، `tests/planner.js`، `tests/sleep.js`، `tests/habits.js` | تست پارسر، داشبورد، برنامه‌ریز، خواب و عادت‌ها |
 | ساخت | Gradle و GitHub Actions | ساخت APK و اجرای CI |
 
 ### جریان اعلان MT5
