@@ -148,6 +148,16 @@ button:disabled,select:disabled,input:disabled,textarea:disabled{opacity:.5;curs
 input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 14%,transparent)}
 button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,var(--A) 12%,var(--sf))}
 
+
+#nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;overflow:visible}
+#nav button{flex:1;min-width:0;width:100%;padding:8px 3px;font-size:11px;white-space:nowrap}
+#subnav{display:flex;gap:6px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 54px);z-index:4;margin:-8px 0 14px;padding:7px 2px 9px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}
+#subnav::-webkit-scrollbar{display:none}
+#subnav[hidden]{display:none}
+#subnav button{flex:none;min-width:64px;margin:0;padding:6px 12px;border-radius:999px;font-size:11px;white-space:nowrap}
+#subnav button[aria-selected=true]{border-color:var(--A);background:color-mix(in srgb,var(--A) 14%,var(--sf));color:var(--A);font-weight:800}
+@media(max-width:360px){#nav{gap:3px}#nav button{font-size:10px;padding-inline:1px}#subnav button{min-width:58px;padding-inline:9px}}
+
 </style>
 </head>
 <body>
@@ -158,6 +168,7 @@ button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,v
 </header>
 <div class="bn warn" id="toast" role="alert" hidden></div>
 <nav role="tablist" id="nav"></nav>
+<div id="subnav" role="tablist" aria-label="زیرصفحه‌ها" hidden></div>
 
 <section id="s0" class="on">
  <p class="state" id="hello"></p>
@@ -344,7 +355,19 @@ const L2=['حد ضرر ثبت شد و جابه‌جا نمی‌شود','تارگ
 const L3=['همه معاملات بسته و ثبت شد','اسکرین‌شات قبل و بعد ذخیره شد','خطاها در ژورنال علامت خورد','سقف ریسک امروز رعایت شد','پلتفرم بسته شد'];
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 
-['امروز','چک‌لیست','ژورنال','قوانین','پوزیشن','گزارش','تحلیل','روتین'].forEach((n,i,a)=>{const b=mk('button','',n);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>a.forEach((_,j)=>{$('s'+j).classList.toggle('on',i===j);$('nav').children[j].setAttribute('aria-selected',i===j)});$('nav').appendChild(b)});
+const SECTION_NAMES=['امروز','چک‌لیست','ژورنال','قوانین','پوزیشن','گزارش','تحلیل','روتین'];
+const GROUPS=[{name:'خانه',sections:[0]},{name:'برنامه',sections:[7]},{name:'چک‌لیست',sections:[1]},{name:'ترید',sections:[2,3,4]},{name:'گزارش',sections:[5,6]}];
+const SECTION_GROUP=[0,2,3,3,3,4,4,1];
+function goSection(i){
+ const g=SECTION_GROUP[i];
+ for(let j=0;j<8;j++)$('s'+j).classList.toggle('on',i===j);
+ [...$('nav').children].forEach((b,j)=>b.setAttribute('aria-selected',j===g));
+ [...$('subnav').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ $('subnav').hidden=GROUPS[g].sections.length===1;
+}
+GROUPS.forEach((g,i)=>{const b=mk('button','',g.name);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>{const target=g.sections[0];history.pushState(target,'');goSection(target)};$('nav').appendChild(b)});
+SECTION_NAMES.forEach((n,i)=>{const b=mk('button','',n);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>goSection(i);$('subnav').appendChild(b)});
+goSection(0);
 SEG.forEach(s=>{const i=mk('i');i.style.width=(s[1]-s[0])/14.4+'%';i.style.background=s[2]==='A'?'var(--A)':'var(--C)';$('tl').appendChild(i)});
 const pin=mk('div','pin');$('tl').appendChild(pin);
 WN.forEach(w=>$('fw').appendChild(mk('option','',w)));MK.forEach(w=>$('fm').appendChild(mk('option','',w)));
@@ -479,7 +502,7 @@ const _r=render;render=function(){_r();rep();goals()};
 let EID=0,EIM=[0,0],PI=[null,null],PX=[];
 function endEdit(){EID=0;EIM=[0,0];PI=[null,null];$('cx').hidden=true;$('sv').textContent='ذخیره معامله'}
 function clearForm(){['fv','fen','fsl','ftp','frk','fpl','fr','fu','fn','fi0','fi1'].forEach(i=>$(i).value='');['e1','e2','e3'].forEach(i=>$(i).checked=false);['fs','fd','fe','fm'].forEach(i=>$(i).selectedIndex=0);$('fw').selectedIndex=winOf(nowM())}
-function editJ(e){EID=e.t;EIM=e.im||[0,0];PI=[null,null];$('fw').selectedIndex=e.w;addSym(e.s);if(e.e&&![...$('fe').options].some(o=>o.value===e.e))$('fe').add(new Option(e.e,e.e));$('fs').value=e.s;$('fd').value=e.d;const v={fv:e.v,fen:e.en,fsl:e.sl,ftp:e.tp,frk:e.rk,fpl:e.p,fr:e.r,fu:e.u,fn:e.n};Object.keys(v).forEach(k=>$(k).value=v[k]??'');$('fe').value=e.e;$('fm').value=e.m;['e1','e2','e3'].forEach((k,i)=>$(k).checked=!!(e.evf&&e.evf[i]));$('cx').hidden=false;$('sv').textContent='ذخیره تغییرات';$('msg').textContent='در حال ویرایش معامله '+jd(e.t)+'.'+(!e.evf&&e.ev?' این معامله قدیمی است ('+fa(e.ev)+' تأیید)؛ تیک‌ها را دوباره بزن.':'');$('nav').children[2].click();scrollTo(0,0)}
+function editJ(e){EID=e.t;EIM=e.im||[0,0];PI=[null,null];$('fw').selectedIndex=e.w;addSym(e.s);if(e.e&&![...$('fe').options].some(o=>o.value===e.e))$('fe').add(new Option(e.e,e.e));$('fs').value=e.s;$('fd').value=e.d;const v={fv:e.v,fen:e.en,fsl:e.sl,ftp:e.tp,frk:e.rk,fpl:e.p,fr:e.r,fu:e.u,fn:e.n};Object.keys(v).forEach(k=>$(k).value=v[k]??'');$('fe').value=e.e;$('fm').value=e.m;['e1','e2','e3'].forEach((k,i)=>$(k).checked=!!(e.evf&&e.evf[i]));$('cx').hidden=false;$('sv').textContent='ذخیره تغییرات';$('msg').textContent='در حال ویرایش معامله '+jd(e.t)+'.'+(!e.evf&&e.ev?' این معامله قدیمی است ('+fa(e.ev)+' تأیید)؛ تیک‌ها را دوباره بزن.':'');$('subnav').children[2].click();scrollTo(0,0)}
 [0,1].forEach(i=>$('fi'+i).onchange=a=>{const f=a.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const m=new Image();m.onload=()=>{const k=Math.min(1,640/m.width),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;c.getContext('2d').drawImage(m,0,0,c.width,c.height);PI[i]=c.toDataURL('image/jpeg',.5)};m.src=r.result};r.readAsDataURL(f)});
 const AL=[[W1-15,'۱۵ دقیقه تا پنجره لندن'],[W1,'پنجره لندن شروع شد'],[W2,'پنجره لندن تمام شد؛ ورود جدید نه'],[W3-15,'۱۵ دقیقه تا پنجره آمریکا'],[W3,'پنجره آمریکا شروع شد'],[W5,'پنجره آمریکا تمام شد؛ ژورنال و پایان ترید']],FD={};
 function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();a.close()},400)}catch(_){}}
@@ -593,7 +616,7 @@ $('bki').onchange=async ev_=>{const f=ev_.target.files[0];if(!f)return;let d;try
 $('q_dl').onclick=()=>{$('q_ic').onclick();if($('q_ics').value.startsWith('BEGIN'))save('routine.ics','text/calendar',$('q_ics').value)};
 $('cx').onclick=()=>{endEdit();clearForm();$('msg').textContent='ویرایش لغو شد؛ معامله تغییری نکرد.'};
 // Android back button moves between tabs
-const tabs=[...$('nav').children],show=tabs.map(b=>b.onclick);
+const tabs=[...$('subnav').children],show=tabs.map(b=>b.onclick);
 tabs.forEach((b,i)=>b.onclick=()=>{if((history.state||0)!==i)history.pushState(i,'');show[i]();b.scrollIntoView({block:'nearest',inline:'nearest'})});
 addEventListener('popstate',e=>show[e.state||0]());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(dk(Date.now())!==D){$('toast').textContent='روز عوض شده؛ برای برنامه و چک‌لیست امروز اینجا بزن.';$('toast').hidden=false;$('toast').onclick=()=>location.reload()}tick()});
