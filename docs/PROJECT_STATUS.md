@@ -22,24 +22,27 @@
 
 ## وضعیت CI مشاهده‌شده
 
-PR #18 و #19 در `main` ادغام شده‌اند؛ آخرین merge commit برابر `ac709595a175d955ac0b2a97c547c1a7768d84fa` است. JavaScript Tests در run `47573954309` و Android Debug APK در run `47573954214` هر دو موفق شدند. Release امضاشده از Push عادی جدا شده و فقط دستی اجرا می‌شود.
+### علت ریشه‌ای شکست Build
+- در Actions run `47571345373`، Job `apk` در Step «Restore signing key» به‌علت نبود Secret `KEYSTORE_B64` شکست خورد؛ Build کامپایل Android اجرا نشده بود.
+- Debug APK و JavaScript Tests همان Push موفق بودند؛ بنابراین مشکل از منطق اپ یا کامپایل نبود، از وابستگی Release خودکار به Secret امضا بود.
 
-سه Workflow مستقل تعریف شده‌اند:
-1. `.github/workflows/javascript-tests.yml`: تست‌های MT5، Dashboard، Planner، Sleep، Habits و Workouts روی Push و Pull Request.
-2. `.github/workflows/android-build.yml`: ساخت Debug APK بدون Secret امضا روی Push به `main`، Pull Request به `main` و اجرای دستی.
-3. `.github/workflows/build.yml`: ساخت و انتشار Release امضاشده فقط با اجرای دستی؛ به Secretهای امن `KEYSTORE_B64` و `KEYSTORE_PASS` نیاز دارد.
+### اصلاحات ادغام‌شده
+- PR #18: Release امضاشده فقط دستی شد؛ Debug Build روی Pull Request فعال شد.
+- PR #19: Skill قابل استفاده مجدد GitHub، Preview workflow نسخه‌بندی‌شده و Version Code سراسری اضافه شد.
+- PR #20: مستندات انتشار و Changelog به‌روز شد.
+- PR #21: اعتبارسنجی ساختاری HTML/CSS، actionlint و CodeQL اضافه شد.
+- آخرین merge commit روی main: `30bd9264f7c5c1eeba5156024761a0eae3844da3`.
 
-### علت ریشه‌ای قرمزشدن Build
-- در اجرای [47571345373](https://github.com/kian-irani/trader-apk-project/actions/runs/47571345373)، Job `apk` با شناسه `145834674696` در Step «Restore signing key» شکست خورد.
-- لاگ صریحاً اعلام می‌کند Secret `KEYSTORE_B64` وجود ندارد. Step ساخت Release اجرا نشد؛ این شکست، خطای کامپایل Android یا Debug APK نبود.
-- در همان مجموعه اجرا، Debug APK در [47571345333](https://github.com/kian-irani/trader-apk-project/actions/runs/47571345333) و JavaScript Tests در [47571345278](https://github.com/kian-irani/trader-apk-project/actions/runs/47571345278) موفق بودند.
+### CI نهایی روی main
+- JavaScript Tests (شش مجموعه تست + static-assets + actionlint): run `47575197990` — PASS.
+- Android Debug APK: run `47575198015` — PASS.
+- CodeQL Java/Kotlin و JavaScript/TypeScript: run `47575197979` — PASS.
+- Release امضاشده روی Push عادی اجرا نمی‌شود؛ فقط Workflow دستی با Secretهای معتبر مجاز است.
 
-### اصلاح در شاخه کاری
-- شاخه `chore/ci-stability-agent-handoff` ساخته شده است.
-- Release از Push عادی جدا و به `workflow_dispatch` محدود شده است.
-- قبل از Gradle Release، وجود هر دو Secret، صحت Base64، خالی‌نبودن فایل Keystore و وجود alias مورد انتظار `trader` بررسی می‌شود.
-- Debug Build به Pull Request اضافه شده تا قبل از ادغام، APK ساخته شود.
-- PR #18 برای head `77916fc40345919ecf71d63ebfdc7e48eb39defd`: JavaScript Tests در run `47573170907` موفق؛ Android Debug APK در run `47573170927` موفق و Artifact `15954952339` تولید شد. آخرین Commit Plan/هندآف پس از این اجراها ایجاد شده و نیازمند اجرای مجدد PR checks است. ادغام تا تأیید همان head نهایی انجام نمی‌شود.
+### محدودیت Dependency Review
+- GitHub اعلام کرد Dependency Graph این مخزن فعال/پشتیبانی‌شده نیست؛ Workflow Dependency Review حذف شد تا check قرمز دائمی ایجاد نکند.
+- در حال حاضر `app/build.gradle` وابستگی runtime ثالثی تعریف نمی‌کند؛ با اضافه‌شدن هر dependency باید Dependency Graph یا اسکن جایگزین فعال شود.
+- موفقیت CodeQL به‌معنای نبود Alert نیست؛ جزئیات Alertها باید در GitHub Security بازبینی شوند.
 
 ## ریسک‌ها و بدهی فنی اولیه
 
