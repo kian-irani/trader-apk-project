@@ -1,0 +1,113 @@
+name: Phase Preview Release
+
+on:
+  push:
+    branches:
+      - 'release/phase-*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: phase-preview-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    name: Test, build and publish phase preview APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate JavaScript syntax
+        run: |
+          for file in app/src/main/assets/*.js tests/*.js; do
+            node --check "$file"
+          done
+
+      - name: Run all JavaScript unit tests
+        run: |
+          node tests/mt.js
+          node tests/dashboard.js
+          node tests/planner.js
+          node tests/sleep.js
+          node tests/habits.js
+          node tests/workouts.js
+
+      - name: Resolve phase preview version
+        id: version
+        run: |
+          VERSION="$(printf '%s' "$GITHUB_REF_NAME" | sed -E 's#^release/phase-[0-9]+-(v[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+)$#\1#')"
+          case "$VERSION" in
+            v[0-9]*.[0-9]*.[0-9]*-preview.[0-9]*) ;;
+            *) echo "::error::Branch must be release/phase-N-vX.Y.Z-preview.N"; exit 1 ;;
+          esac
+          PHASE="$(printf '%s' "$GITHUB_REF_NAME" | sed -E 's#^release/phase-([0-9]+)-v.*$#\1#')"
+          echo "tag=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "version_name=${VERSION#v}" >> "$GITHUB_OUTPUT"
+          echo "phase=$PHASE" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK 35
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Setup Gradle 8.13
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.13'
+
+      - name: Build versioned preview APK
+        env:
+          APP_VERSION_NAME: ${{ steps.version.outputs.version_name }}
+        run: gradle --no-daemon clean assembleDebug --stacktrace
+
+      - name: Calculate APK checksum
+        id: checksum
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          SHA256="$(sha256sum "$APK" | cut -d ' ' -f 1)"
+          echo "$SHA256  TraderJournal-preview.apk" > app/build/outputs/apk/debug/SHA256SUMS.txt
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TraderJournal-${{ steps.version.outputs.tag }}
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/debug/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish GitHub prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+          APK_SHA256: ${{ steps.checksum.outputs.sha256 }}
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          NOTES_FILE="docs/releases/phase-${{ steps.version.outputs.phase }}.md"
+          test -s "$NOTES_FILE" || { echo "::error::Missing phase release notes: $NOTES_FILE"; exit 1; }
+          { cat "$NOTES_FILE"; printf '\n\n---\nSource commit: %s\nWorkflow run: %s\nAPK SHA-256: %s\n\nThis is an unsigned Debug APK for preview/testing only. It is not a production-signed release.\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$APK_SHA256"; } > "$RUNNER_TEMP/release-notes.md"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "::error::Release $RELEASE_TAG already exists. Increment the preview sequence; never overwrite a published version."
+            exit 1
+          fi
+          gh release create "$RELEASE_TAG" "$APK#TraderJournal-preview.apk" app/build/outputs/apk/debug/SHA256SUMS.txt --title "Trader Journal $VERSION_NAME (Preview)" --notes-file "$RUNNER_TEMP/release-notes.md" --prerelease --target "$GITHUB_SHA"

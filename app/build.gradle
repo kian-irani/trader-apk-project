@@ -6,8 +6,10 @@ android {
         applicationId 'ir.trader.journal'
         minSdk 26
         targetSdk 34
-        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
-        versionName '1.0'
+        def ciRunId = System.getenv('GITHUB_RUN_ID')
+        def resolvedVersionCode = System.getenv('APP_VERSION_CODE') ?: (ciRunId ? ((ciRunId.toLong() % 2000000000L) + 1L).toString() : (System.getenv('GITHUB_RUN_NUMBER') ?: '1'))
+        versionCode(resolvedVersionCode as int)
+        versionName(System.getenv('APP_VERSION_NAME') ?: '1.0-dev')
     }
     signingConfigs {
         own {

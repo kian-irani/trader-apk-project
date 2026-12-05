@@ -6,7 +6,7 @@
 - MT5 parser: app/src/main/assets/mt.js.
 - Parser tests: tests/mt.js.
 - Android shell: MainActivity.java, MtListener.java, Alarms.java, Notes.java.
-- Workflows: `.github/workflows/javascript-tests.yml` (unit tests), `.github/workflows/android-build.yml` (Debug APK on PR/push), `.github/workflows/build.yml` (manual signed Release only).
+- Workflows: `.github/workflows/javascript-tests.yml` (syntax + six unit suites), `.github/workflows/android-build.yml` (Debug APK on PR/push), `.github/workflows/build.yml` (manual signed Production Release), `.github/workflows/phase-preview-release.yml` (versioned unsigned Debug APK GitHub prerelease on `release/phase-*` branch push).
 
 ## Local commands
 - MT5 parser tests: `node tests/mt.js`
@@ -15,7 +15,7 @@
 - Sleep helper tests: `node tests/sleep.js`
 - Habit helper tests: `node tests/habits.js`
 - Workout helper tests: `node tests/workouts.js`
-- Android Debug APK: `gradle --no-daemon clean assembleDebug`
+- Android Debug APK: `gradle --no-daemon clean assembleDebug` (preview version name can be set with `APP_VERSION_NAME`; CI `versionCode` uses global `GITHUB_RUN_ID` to remain unique across workflows).
 - Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration; GitHub Release workflow is manual-only).
 
 ## Verified test results for PHASE 02
@@ -225,3 +225,19 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - Artifact: `TraderJournal-APK`, ID `15954952339`, SHA-256 `1710fae137a144034f99a1868f600376a21cdc589e117b181ab80717cdb15f0f`, retention until 2026-12-19.
 - No Release run was created for the PR, confirming that signing is no longer part of normal PR/push validation.
 - The final Plan handoff update changes the PR head; rerun and verify checks for the resulting head before merge.
+
+
+## CI verification after PR #18 merge
+- Merge commit: `6091cd18d5de70570153073b4687f815282f9192`.
+- JavaScript Tests on main: **PASS**, run [47573370248](https://github.com/kian-irani/trader-apk-project/actions/runs/47573370248).
+- Android Debug APK on main: **PASS**, run [47573370260](https://github.com/kian-irani/trader-apk-project/actions/runs/47573370260).
+- The signed Release workflow did not run on ordinary push; it remains manual-only.
+
+## Versioned phase preview publishing
+- Build workflow: `.github/workflows/phase-preview-release.yml`.
+- Trigger: push to a branch named `release/phase-N-vX.Y.Z-preview.N`.
+- It validates JavaScript syntax, runs all six Node test suites, builds a versioned Debug APK, calculates SHA-256, uploads a 90-day artifact and publishes a GitHub prerelease.
+- Preview APK is unsigned and labelled for testing; it is not a production-signed release.
+- Never reuse an existing tag. Increment the preview sequence for every additional preview.
+- Reproducible version example for PHASE 26: `release/phase-26-v0.26.0-preview.1`.
+- Before declaring a phase complete, record the release URL, tag, source SHA, run ID, artifact ID and checksum in `docs/PLAN.md` and `docs/PROJECT_STATUS.md`.

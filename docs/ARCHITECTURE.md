@@ -70,3 +70,12 @@
 - تست آلارم در منطقه زمانی ایران، تغییر زمان و راه‌اندازی مجدد.
 - تست پل Native فقط با ورودی‌های معتبر و مسیرهای مجاز.
 - تست UI در اندازه‌های مختلف صفحه و راست‌چین.
+
+
+## معماری CI و انتشار
+
+- JavaScript CI و Android Debug Build روی Pull Request و Push به main اجرا می‌شوند؛ Debug به کلید امضا وابسته نیست.
+- Workflow انتشار Production امضاشده فقط با اجرای دستی و GitHub Actions Secrets فعال می‌شود.
+- Workflow انتشار فاز، با Push به شاخه‌ای به قالب `release/phase-N-vX.Y.Z-preview.N`، تست‌های کامل را اجرا می‌کند و APK نسخه‌بندی‌شده Debug را به‌صورت GitHub Prerelease منتشر می‌کند.
+- هر انتشار به Commit مشخص، Run ID و SHA-256 متصل است؛ Tag منتشرشده قابل بازنویسی نیست.
+- Skill مشترک ایجنت‌ها در `.github/skills/github-project-phase-delivery/SKILL.md` قرار دارد؛ Plan زنده همچنان مرجع وضعیت تسک‌هاست.
