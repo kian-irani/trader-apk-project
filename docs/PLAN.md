@@ -612,3 +612,17 @@
 ### به‌روزرسانی وضعیت CI روی head قبلی
 - [x] پس از بازخوانی وضعیت GitHub، هر چهار workflow روی head `3c8a16833a2e63b5e68d7a886b46ef2313d8f755` موفق‌اند: JavaScript Tests، Trader APK Build، CodeQL و Web PWA Validation.
 - [x] وضعیت قبلی «در انتظار/تأییدنشده» اصلاح شد؛ چهار run با conclusion برابر `success` ثبت شده‌اند.
+
+
+### رخداد انتشار — GitHub Pages first-time setup (2026-12-06)
+
+- [x] بررسی لاگ کامل Deploy run `47581287425`: بررسی همگام‌سازی ۱۱ asset و syntax جاوااسکریپت PASS شد.
+- [x] علت ریشه‌ای مشخص شد: GET Pages site پاسخ Not Found داد و ایجاد site با `enablement: true` و GITHUB_TOKEN با خطای `Resource not accessible by integration` رد شد.
+- [x] مشخص شد `enablement: true` نیازمند توکن غیر از GITHUB_TOKEN با دسترسی مدیریتی Pages است؛ افزودن صرف `pages: write` به workflow کافی نیست.
+- [x] Issue شماره 34 برای پیش‌نیاز یک‌باره Pages ساخته شد.
+- [x] workflow اصلاح شد تا دیگر برای ایجاد تنظیمات مدیریتی از GITHUB_TOKEN استفاده نکند.
+- [x] راهنمای یک‌باره Settings → Pages → Source = GitHub Actions به `docs/WEB_PWA.md` اضافه شد.
+- [ ] پس از فعال‌سازی Pages از تنظیمات مخزن، Deploy workflow دوباره اجرا و URL عمومی بررسی شود.
+- [ ] نصب PWA و حالت offline در مرورگر واقعی بررسی شود.
+
+**محدودیت دسترسی:** ابزار GitHub متصل به این نشست امکان تغییر Repository Settings یا ایجاد Pages site را ندارد. هیچ توکن مدیریتی/PAT درخواست یا ذخیره نشده است. تا فعال‌سازی یک‌باره از تنظیمات، URL عمومی منتشرشده محسوب نمی‌شود.
