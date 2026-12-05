@@ -11,6 +11,7 @@
 ## Local commands
 - MT5 parser tests: `node tests/mt.js`
 - Dashboard helper tests: `node tests/dashboard.js`
+- Planner helper tests: `node tests/planner.js`
 - Android Debug APK: `gradle --no-daemon clean assembleDebug`
 - Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration).
 
