@@ -1,6 +1,8 @@
 const S=require('../app/src/main/assets/sleep.js');
 let failed=0;
 function test(name,fn){try{if(!fn())throw new Error('assertion failed');console.log('PASS '+name)}catch(e){failed++;console.error('FAIL '+name+' ['+e.message+']')}}
+test('calculates pre-bed reminder time from configured lead',()=>S.preBedReminderStart(1440,30)===1410&&S.preBedReminderStart(600,0)===600);
+test('rejects invalid pre-bed reminder settings',()=>S.preBedReminderStart(600,-5)===null);
 test('calculates overnight sleep duration',()=>S.durationMinutes(1380,420)===480);
 test('rejects equal bedtime and wake time',()=>S.durationMinutes(480,480)===null);
 test('normalizes completed sleep entry',()=>{const x=S.normalizeEntry({bedtime:1380,wakeTime:420,quality:4,notes:'ok'});return x.durationMinutes===480&&x.quality===4});
