@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   test:
-    name: Unit tests (MT5, Planner, Sleep, Habits)
+    name: Unit tests (MT5, Planner, Sleep, Habits, Workouts)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -31,3 +31,4 @@ jobs:
           node tests/planner.js
           node tests/sleep.js
           node tests/habits.js
+          node tests/workouts.js
