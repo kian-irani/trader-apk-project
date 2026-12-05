@@ -206,3 +206,12 @@ node tests/habits.js
 node tests/workouts.js
 gradle --no-daemon clean assembleDebug --stacktrace
 ```
+
+
+## Pull Request CI validation — PR #18
+- Validated PR head before the final Plan handoff: `1142cb0355c6a10222c23e0757e9c030d36717bd`.
+- JavaScript syntax and all six unit suites: **PASS**, run [47573043680](https://github.com/kian-irani/trader-apk-project/actions/runs/47573043680).
+- Android Debug APK: **PASS**, run [47573043626](https://github.com/kian-irani/trader-apk-project/actions/runs/47573043626).
+- Artifact: `TraderJournal-APK`, ID `15954724057`, SHA-256 `d9a0dc47102f1eb01a4bab7fab780ee5a40144e2f03d76e3dda53623be61cb91`, retention until 2026-12-19.
+- The signed Release workflow did not run on the pull request because it is now manual-only.
+- These results apply to the stated head SHA; the Plan handoff commit triggers a fresh PR validation before merge.
