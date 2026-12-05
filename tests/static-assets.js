@@ -7,6 +7,7 @@ const htmlPath = 'app/src/main/assets/index.html';
 const html = fs.readFileSync(htmlPath, 'utf8');
 const androidShell = fs.readFileSync('app/src/main/java/ir/trader/journal/MainActivity.java', 'utf8');
 const nativeDashboard = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeDashboard.java', 'utf8');
+const nativePlanner = fs.readFileSync('app/src/main/java/ir/trader/journal/NativePlannerDashboard.java', 'utf8');
 
 assert.match(html, /^\s*<!doctype html>/i, 'index.html must declare an HTML doctype');
 
@@ -155,6 +156,18 @@ assert.match(html, /Native\.dashboard\(JSON\.stringify\(data\)\)/,
   'the web layer must send a live read-only dashboard snapshot');
 assert.match(html, /clock:read\('clock'\).*date:read\('todayDate'\).*market:read\('state'\)/,
   'native dashboard data must come from the current Tehran clock, date and market state');
+assert.match(androidShell, /new NativePlannerDashboard\(this, \(\) -> openPlannerDetails\(\)\)/,
+  'the Program destination must render a dedicated native planner overview');
+assert.match(androidShell, /public void planner\(String json\)/,
+  'the native planner bridge must accept a schedule snapshot');
+assert.match(androidShell, /currentSection == 7 && showingPlannerDetails/,
+  'Android Back from editable planner details must return to the native planner overview');
+assert.match(nativePlanner, /class NativePlannerDashboard extends ScrollView/,
+  'the Program overview must use native Android views');
+assert.match(nativePlanner, /مدیریت فعالیت‌ها و نمای هفتگی/,
+  'the native planner overview must preserve access to editable activities and weekly view');
+assert.match(html, /function syncNativePlanner\(\)[\s\S]*?Native\.planner\(JSON\.stringify\(data\)\)/,
+  'the native planner must receive the current schedule through the bounded bridge');
 assert.match(androidShell, /sectionChanged\(int section\)/,
   'the native shell must expose the section synchronization bridge');
 
