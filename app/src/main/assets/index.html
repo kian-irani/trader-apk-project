@@ -738,13 +738,13 @@ function sleepStartNow(){
  const log=sleepLogStore(),dates=sleepDateList().slice(0,2);
  if(Sleep.getOpenEntry(log,dates)){$('sleepMsg').textContent='یک خواب ثبت‌نشده برای بیداری وجود دارد؛ ابتدا بیداری آن را ثبت کن.';return}
  const res=Sleep.startSleep(log,dk(Date.now()),nowM());
- if(!res.ok){$('sleepMsg').textContent='ثبت شروع خواب ممکن نشد.';return}
+ if(!res.ok){$('sleepMsg').textContent=res.reason==='already-recorded'?'برای این تاریخ خواب قبلاً ثبت شده؛ برای اصلاح از فرم دستی استفاده کن.':'ثبت شروع خواب ممکن نشد.';return}
  if(!sto('sleepLog',res.log)){$('sleepMsg').textContent='ذخیره خواب ممکن نشد.';return}
  $('sleepMsg').textContent='شروع خواب ثبت شد؛ بعد از بیداری زمان واقعی را ثبت کن.';renderSleep(false);
 }
 function sleepWakeNow(){
  const log=sleepLogStore(),dates=sleepDateList().slice(0,2),res=Sleep.recordWake(log,dates,nowM());
- if(!res.ok){$('sleepMsg').textContent='خواب بازی برای ثبت بیداری پیدا نشد.';return}
+ if(!res.ok){$('sleepMsg').textContent=res.reason==='no-open-entry'?'خواب ثبت‌نشده‌ای برای ثبت بیداری پیدا نشد.':'ساعت بیداری با ساعت خواب سازگار نیست؛ از اصلاح دستی استفاده کن.';return}
  if(!sto('sleepLog',res.log)){$('sleepMsg').textContent='ذخیره زمان بیداری ممکن نشد.';return}
  $('sleepMsg').textContent='زمان بیداری ثبت شد؛ مدت خواب به‌صورت خودکار محاسبه شد.';renderSleep(false);
 }
