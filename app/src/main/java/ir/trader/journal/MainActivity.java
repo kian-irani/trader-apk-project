@@ -394,6 +394,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void dashboard(String json) {
+            if (json == null || json.length() > 4096) return;
             runOnUiThread(() -> {
                 if (nativeDashboard != null) nativeDashboard.update(json);
             });
