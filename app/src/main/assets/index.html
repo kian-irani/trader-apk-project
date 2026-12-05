@@ -166,6 +166,28 @@ button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,v
 .summary-item small{font-size:9px;color:var(--mute)}
 @media(max-width:360px){.summary-grid{gap:5px}.summary-item{padding:9px 6px}.summary-item strong{font-size:12px}.summary-item span{font-size:9px}}
 
+
+.planner-editor{margin-bottom:18px}
+.planner-days-title{display:block;font-size:12px;color:var(--mute);margin-bottom:7px}
+.planner-days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.day-chip{display:flex;align-items:center;gap:5px;padding:7px 6px;border:1px solid var(--ln);border-radius:10px;font-size:11px;background:var(--bg)}
+.day-chip input{width:16px;height:16px;accent-color:var(--A)}
+.planner-form-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.planner-task{border:1px solid var(--ln);border-inline-start:3px solid var(--C);border-radius:13px;padding:11px 12px;margin-top:8px;background:var(--sf)}
+.planner-task.priority-critical{border-inline-start-color:var(--bad)}
+.planner-task.priority-high{border-inline-start-color:#d29a39}
+.planner-task.priority-normal{border-inline-start-color:var(--A)}
+.planner-task.priority-low{border-inline-start-color:var(--C)}
+.planner-task-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.planner-task-head strong{font-size:13px}
+.planner-toggle{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--mute)}
+.planner-toggle input{width:16px;height:16px;accent-color:var(--A)}
+.planner-task-meta{font-size:11px;color:var(--ink);margin-top:5px}
+.planner-task-detail{font-size:10px;color:var(--mute);margin-top:2px}
+.planner-task-actions{display:flex;gap:6px;margin-top:5px}
+.planner-task-actions button{font-size:11px;padding:5px 10px;min-height:36px}
+@media(max-width:360px){.planner-days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -325,7 +347,31 @@ button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,v
 </section>
 
 <section id="s6"><h2>تحلیل پیشرفته</h2><div id="an"></div></section>
-<section id="s7"><h2>روتین‌ساز</h2><div class="box"><div class="fg">
+<section id="s7">
+ <h2>فعالیت‌های شخصی و تکرارشونده</h2>
+ <div class="box planner-editor">
+  <div class="fg">
+   <div class="full"><label for="ptitle">عنوان فعالیت</label><input type="text" id="ptitle" maxlength="60" placeholder="مثلاً مطالعه، پیاده‌روی یا قرار"></div>
+   <div><label for="pstart">ساعت شروع</label><input type="time" id="pstart" value="08:00"></div>
+   <div><label for="pduration">مدت (دقیقه)</label><input type="number" id="pduration" min="5" max="720" value="30"></div>
+   <div><label for="ppriority">اولویت</label><select id="ppriority"><option value="critical">ضروری</option><option value="high">مهم</option><option value="normal" selected>معمولی</option><option value="low">کم</option></select></div>
+   <div><label for="preminder">یادآوری قبل از شروع</label><select id="preminder"><option value="0">بدون یادآوری</option><option value="5" selected>۵ دقیقه</option><option value="10">۱۰ دقیقه</option><option value="15">۱۵ دقیقه</option><option value="30">۳۰ دقیقه</option></select></div>
+   <div class="full"><span class="planner-days-title">روزهای تکرار</span><div class="planner-days">
+    <label class="day-chip"><input type="checkbox" id="pday0">شنبه</label>
+    <label class="day-chip"><input type="checkbox" id="pday1">یکشنبه</label>
+    <label class="day-chip"><input type="checkbox" id="pday2">دوشنبه</label>
+    <label class="day-chip"><input type="checkbox" id="pday3">سه‌شنبه</label>
+    <label class="day-chip"><input type="checkbox" id="pday4">چهارشنبه</label>
+    <label class="day-chip"><input type="checkbox" id="pday5">پنجشنبه</label>
+    <label class="day-chip"><input type="checkbox" id="pday6">جمعه</label>
+   </div></div>
+   <div class="full"><label for="pnotes">توضیحات (اختیاری)</label><textarea id="pnotes" rows="2" placeholder="یادداشت یا جزئیات فعالیت"></textarea></div>
+  </div>
+  <div class="planner-form-actions"><button class="pri" id="psave">افزودن فعالیت</button><button id="pcancel" hidden>انصراف از ویرایش</button></div>
+  <div id="plannerMsg" class="nt" aria-live="polite"></div>
+  <div id="plannerList"></div>
+ </div>
+ <h2>روتین روزانه و ساعات بازار</h2><div class="box"><div class="fg">
 <div class="full"><label for="q_name">نام</label><input type="text" id="q_name" maxlength="30"></div><div><label>بیداری</label><input type="time" id="q_w"></div><div><label>خواب</label><input type="time" id="q_s"></div>
 <div><label>شروع پنجره ۱ (لندن)</label><input type="time" id="q_l1"></div><div><label>پایان پنجره ۱</label><input type="time" id="q_l2"></div>
 <div><label>شروع پنجره ۲ (آمریکا)</label><input type="time" id="q_u1"></div><div><label>پایان پنجره ۲</label><input type="time" id="q_u2"></div>
@@ -336,6 +382,7 @@ button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,v
 <h2>خروجی تقویم (ICS)</h2><div class="box"><textarea id="q_ics" rows="4" dir="ltr" readonly></textarea><button id="q_ic">ساخت ICS برای کپی</button><button id="q_dl">دانلود فایل ICS</button><div class="nt">متن را در فایلی با پسوند .ics ذخیره کن و در Google Calendar وارد کن. ⚠️ پذیرش TZID=Asia/Tehran را بعد از ورود چک کن.</div></div></section>
 <script src="mt.js"></script>
 <script src="dashboard.js"></script>
+<script src="planner.js"></script>
 <script>
 const $=i=>document.getElementById(i),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return fa(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'))};
@@ -594,16 +641,53 @@ function genDay(di,W,S,a,b,u,v,wk){const B=[],add=(s,e,t,win,n)=>{if(e-s>=10)B.p
 function rparse(c,di){const W=P(c.w),S0=P(c.s),a=P(c.l1),b=P(c.l2),u=P(c.u1),v=P(c.u2);if([W,S0,a,b,u,v].some(x=>x===null))return null;const S=S0<=W?S0+1440:S0,wk=[...c.wk].filter(x=>DN.includes(x)).map(x=>DN.indexOf(x)),gym=wk.includes(di);
  const B=genDay(di,W,S,a,b,u,v,wk);
  const T=[];c.t.split('\n').forEach(l=>{const p=l.split('|').map(x=>x.trim());if(p.length<4)return;const s=P(p[2]),e=P(p[3]);if(s===null||e===null)return;const ds=/هر/.test(p[1])?[0,1,2,3,4,5,6]:[...p[1]].filter(x=>DN.includes(x)).map(x=>DN.indexOf(x));if(ds.includes(di))T.push([s,e<=s?e+1440:e,p[0],0,'',1])});
- return{B,T,W,S,sl:((W-S0)%1440+1440)%1440/60,win:di<2?[]:[[a,b],[u,v]],wk,gym}}
+ T.push(...Planner.tasksForDay(sto('tasks')||[],di));return{B,T,W,S,sl:((W-S0)%1440+1440)%1440/60,win:di<2?[]:[[a,b],[u,v]],wk,gym}}
 function renderToday(){const r=rparse(rcfg(),wdi(dk(Date.now())));if(!r){$('sumSleep').textContent='تنظیم نشده';$('sumActivities').textContent='۰';return}S=r.B.concat(r.T).sort((x,y)=>x[0]-y[0]).map(x=>[x[0],x[2],x[4],x[3],x[1]]);const summary=Dashboard.getSummary({plannedSleepHours:r.sl,activityCount:S.length,sessionIndex:winOf(nowM()),sessionNames:WN,marketClosed:CLOSED});$('sumSleep').textContent=summary.sleepHours===null?'تنظیم نشده':fa(ro(summary.sleepHours))+' ساعت';$('sumActivities').textContent=fa(summary.activityCount)+' فعالیت';$('sumSession').textContent=summary.sessionLabel;
  $('sched').textContent='';S.forEach(x=>{const d=mk('div','row'+(x[3]?' trade':''));d.appendChild(mk('span','t',hm(x[0])+'–'+hm(x[4])));const t=mk('span','',x[1]);if(x[2]){const n=mk('small','',x[2]);n.style.cssText='display:block;color:var(--mute);font-weight:400;font-size:13px';t.appendChild(n)}d.appendChild(t);$('sched').appendChild(d)});
  $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:''}
 function rbuild(){const c=rcfg(),di=wdi(dk(Date.now())),r=rparse(c,di);if(!r){$('q_out').textContent='ساعت‌ها کامل نیست.';return}
  const W=[];if(r.sl<7)W.push('خواب فقط '+fa(ro(r.sl))+' ساعت است؛ هدف ۷ تا ۷٫۵ ساعت.');r.T.forEach(t=>{r.win.forEach(w=>{if(t[0]<w[1]&&t[1]>w[0])W.push('«'+t[2]+'» با پنجره معاملاتی ('+TH(w[0])+'–'+TH(w[1])+') تداخل دارد.')});if(t[0]<r.W)W.push('«'+t[2]+'» قبل از بیداری است.');if(t[1]>r.S-30)W.push('«'+t[2]+'» با آماده‌سازی خواب تداخل دارد.')});
  if(r.wk.length>4)W.push('بیش از ۴ جلسه تمرین قدرتی در هفته؛ ریکاوری را بررسی کن.');if(r.wk.length>0&&r.wk.length>=7)W.push('هیچ روز استراحت کاملی نیست.');
- $('q_warn').hidden=!W.length;$('q_warn').textContent=W.join(' ');RB=r.B.concat(r.T).sort((x,y)=>x[0]-y[0]);const d=dk(Date.now()),st=sto('rtd'+d)||{},o=$('q_out');o.textContent='';let done=0;
- RB.forEach(x=>{const k=x[2]+x[0],l=mk('label','ck bl'+(x[4]?' tk2':'')+(x[3]?' win':'')),cb=mk('input');cb.type='checkbox';cb.checked=!!st[k];if(cb.checked)done++;cb.onchange=()=>{st[k]=cb.checked;sto('rtd'+d,st);rbuild()};l.appendChild(cb);l.appendChild(mk('span','t',TH(x[0])+'–'+TH(x[1])));l.appendChild(mk('span','',x[2]));if(x[4])l.title=x[4];o.appendChild(l)});
+ RB=r.B.concat(r.T).sort((x,y)=>x[0]-y[0]);Planner.findConflicts(RB).slice(0,4).forEach(([a,b])=>W.push('تداخل زمانی: «'+a[2]+'» با «'+b[2]+'».'));$('q_warn').hidden=!W.length;$('q_warn').textContent=W.join(' ');const d=dk(Date.now()),st=sto('rtd'+d)||{},o=$('q_out');o.textContent='';let done=0;
+ RB.forEach(x=>{const k=Planner.taskKey(x),l=mk('label','ck bl'+(x[4]?' tk2':'')+(x[3]?' win':'')),cb=mk('input');cb.type='checkbox';cb.checked=!!st[k];if(cb.checked)done++;cb.onchange=()=>{st[k]=cb.checked;sto('rtd'+d,st);rbuild()};l.appendChild(cb);l.appendChild(mk('span','t',TH(x[0])+'–'+TH(x[1])));l.appendChild(mk('span','',x[2]));if(x[4])l.title=x[4];o.appendChild(l)});
  $('q_pg').textContent=fa(done)+'/'+fa(RB.length)+' · '+fa(Math.round(done/RB.length*100))+'٪'}
+const PRIORITY_LABEL={critical:'ضروری',high:'مهم',normal:'معمولی',low:'کم'};
+let editingPlannerTask=null;
+const plannerTasks=()=>{const v=sto('tasks');return Array.isArray(v)?v:[]};
+const plannerTime=m=>{m=((Number(m)%1440)+1440)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function resetPlannerForm(){editingPlannerTask=null;$('ptitle').value='';$('pstart').value='08:00';$('pduration').value='30';$('ppriority').value='normal';$('preminder').value='5';$('pnotes').value='';for(let i=0;i<7;i++)$('pday'+i).checked=i===wdi(dk(Date.now()));$('psave').textContent='افزودن فعالیت';$('pcancel').hidden=true}
+function renderPlannerTasks(){
+ const out=$('plannerList');out.textContent='';
+ const list=plannerTasks().slice().sort((a,b)=>(a.start||0)-(b.start||0));
+ if(!list.length){out.appendChild(mk('div','empty-state','هنوز فعالیت تکرارشونده‌ای ثبت نشده است. فرم بالا را برای افزودن اولین فعالیت پر کن.'));return}
+ list.forEach(t=>{
+  const card=mk('div','planner-task priority-'+(t.priority||'normal'));
+  const head=mk('div','planner-task-head'),title=mk('strong','',t.title),toggle=mk('label','planner-toggle');
+  const cb=mk('input');cb.type='checkbox';cb.checked=t.enabled!==false;cb.onchange=()=>{const a=plannerTasks(),i=a.findIndex(x=>x.id===t.id);if(i<0)return;a[i].enabled=cb.checked;sto('tasks',a);renderPlannerTasks();renderToday();rbuild();syncAlarms()};
+  toggle.appendChild(cb);toggle.appendChild(mk('span','',cb.checked?'فعال':'غیرفعال'));
+  head.appendChild(title);head.appendChild(toggle);card.appendChild(head);
+  const meta=mk('div','planner-task-meta',plannerTime(t.start)+'–'+plannerTime(t.start+t.duration)+' · '+t.duration+' دقیقه · '+t.days.map(i=>DNM[i]).join('، '));
+  const detail=mk('div','planner-task-detail',PRIORITY_LABEL[t.priority]+' · '+(t.reminder?'یادآوری '+t.reminder+' دقیقه قبل':'بدون یادآوری')+(t.notes?' · '+t.notes:''));
+  card.appendChild(meta);card.appendChild(detail);
+  const actions=mk('div','planner-task-actions'),edit=mk('button','','ویرایش'),del=mk('button','','حذف');
+  edit.onclick=()=>{editingPlannerTask=t.id;$('ptitle').value=t.title;$('pstart').value=plannerTime(t.start);$('pduration').value=t.duration;$('ppriority').value=t.priority;$('preminder').value=String(t.reminder);$('pnotes').value=t.notes||'';for(let i=0;i<7;i++)$('pday'+i).checked=t.days.includes(i);$('psave').textContent='ذخیره تغییرات';$('pcancel').hidden=false;$('ptitle').focus()};
+  del.onclick=()=>{if(!confirm('فعالیت «'+t.title+'» حذف شود؟'))return;sto('tasks',plannerTasks().filter(x=>x.id!==t.id));if(editingPlannerTask===t.id)resetPlannerForm();renderPlannerTasks();renderToday();rbuild();syncAlarms()};
+  actions.appendChild(edit);actions.appendChild(del);card.appendChild(actions);out.appendChild(card);
+ });
+}
+function savePlannerTask(){
+ const id=editingPlannerTask||'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
+ const task=Planner.normalizeTask({id,title:$('ptitle').value,days:Array.from({length:7},(_,i)=>$('pday'+i).checked?i:-1).filter(i=>i>=0),start:P($('pstart').value),duration:Number($('pduration').value),priority:$('ppriority').value,reminder:Number($('preminder').value),notes:$('pnotes').value,enabled:true});
+ if(!task){$('plannerMsg').textContent='عنوان، ساعت، مدت ۵ تا ۷۲۰ دقیقه و حداقل یک روز تکرار را درست وارد کن.';return}
+ const list=plannerTasks(),index=list.findIndex(x=>x.id===id);
+ if(index>=0)list[index]=task;else list.push(task);
+ if(!sto('tasks',list)){$('plannerMsg').textContent='ذخیره در حافظه ممکن نشد؛ فضای ذخیره‌سازی را بررسی کن.';return}
+ $('plannerMsg').textContent=editingPlannerTask?'تغییرات ذخیره شد.':'فعالیت اضافه شد.';
+ resetPlannerForm();renderPlannerTasks();renderToday();rbuild();syncAlarms();tick();
+}
+$('psave').onclick=savePlannerTask;$('pcancel').onclick=()=>{resetPlannerForm();$('plannerMsg').textContent='ویرایش لغو شد.'};
+resetPlannerForm();renderPlannerTasks();
+
 $('q_go').onclick=()=>{const c={};QI.forEach(i=>c[i]=$('q_'+i).value);sto('rtc',c);cfg.name=$('q_name').value.trim().slice(0,30);sto('cfg',cfg);rbuild();renderToday();tick()};
 QI.forEach(i=>$('q_'+i).value=rcfg()[i]);if(cfg.dst)['l1','l2','u1','u2'].forEach(i=>$('q_'+i).readOnly=true);
 $('wt').innerHTML='<tr><th>پنجره</th><th>تهران</th></tr>'+[[WN[0],W1,W2],[WN[1],W3,W4],[WN[2],W4,W5]].map(x=>'<tr><td>'+x[0]+'</td><td>'+hm(x[1])+'–'+hm(x[2])+'</td></tr>').join('');
@@ -618,11 +702,11 @@ $('q_ic').onclick=()=>{const c=rcfg(),today_=dk(Date.now()),M=new Map();
   if(x[4])L.push(fold('DESCRIPTION:'+esc(x[4])));L.push('BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M',title.replace('SUMMARY','DESCRIPTION'),'END:VALARM','END:VEVENT')});
  L.push('END:VCALENDAR');$('q_ics').value=L.join('\r\n');$('q_ics').select()};
 const _al=alerts;alerts=function(){_al();const m=nowM(),d=dk(Date.now());RB.forEach(x=>{const k=d+'r'+x[0]+x[2];if(x[0]%1440===m&&!FD[k]){FD[k]=1;note('شروع: '+x[2])}})};
-const KEY=/^(mt|journal|cfg|open|tp|nw|lp|rtc|c[12]|c[0345]\d{4}-\d\d-\d\d|rtd\d{4}-\d\d-\d\d|im\d+_[01])$/;
+const KEY=/^(mt|journal|cfg|open|tp|nw|lp|rtc|tasks|c[12]|c[0345]\d{4}-\d\d-\d\d|rtd\d{4}-\d\d-\d\d|im\d+_[01])$/;
 const keys=()=>Object.keys(localStorage).filter(k=>KEY.test(k));
 function save(name,type,text){if(window.Native){Native.saveFile(name,type,text);return}const a=mk('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('bkx').onclick=()=>{const data={};keys().forEach(k=>data[k]=localStorage.getItem(k));save('trader-backup-'+dk(Date.now())+'.json','application/json',JSON.stringify({app:'trader-journal',v:1,data}));$('bkm').textContent='فایل در پوشه دانلود ذخیره شد. یک نسخه را بیرون از گوشی نگه دار.'};
-$('bki').onchange=async ev_=>{const f=ev_.target.files[0];if(!f)return;let d;try{const o=JSON.parse(await f.text());d=o.app==='trader-journal'&&o.data;if(!d||!Object.keys(d).every(k=>KEY.test(k)&&typeof d[k]==='string'))throw 0;Object.values(d).forEach(JSON.parse);if(d.journal&&!Array.isArray(JSON.parse(d.journal)))throw 0}catch(_){$('bkm').textContent='این فایل پشتیبان معتبر نیست؛ چیزی تغییر نکرد.';return}
+$('bki').onchange=async ev_=>{const f=ev_.target.files[0];if(!f)return;let d;try{const o=JSON.parse(await f.text());d=o.app==='trader-journal'&&o.data;if(!d||!Object.keys(d).every(k=>KEY.test(k)&&typeof d[k]==='string'))throw 0;Object.values(d).forEach(JSON.parse);if(d.journal&&!Array.isArray(JSON.parse(d.journal)))throw 0;if(d.tasks){const ts=JSON.parse(d.tasks);if(!Array.isArray(ts)||!ts.every(t=>Planner.normalizeTask(t,t&&t.id)))throw 0}}catch(_){$('bkm').textContent='این فایل پشتیبان معتبر نیست؛ چیزی تغییر نکرد.';return}
  ev_.target.value='';if(!confirm('داده‌های فعلی با پشتیبان جایگزین شود؟'))return;const prev={};keys().forEach(k=>prev[k]=localStorage.getItem(k));const put=o=>{keys().forEach(k=>localStorage.removeItem(k));Object.keys(o).forEach(k=>localStorage.setItem(k,o[k]))};
  try{put(d);location.reload()}catch(_){put(prev);$('bkm').textContent='حافظه کافی نبود؛ داده‌های قبلی برگشت.'}};
 $('q_dl').onclick=()=>{$('q_ic').onclick();if($('q_ics').value.startsWith('BEGIN'))save('routine.ics','text/calendar',$('q_ics').value)};
@@ -665,7 +749,7 @@ $('mtperm').onclick=()=>Native.openAccess();
 $('mtgo').onclick=()=>{const t=Date.now();mtRun($('mttx').value.split('\n').map(x=>x.trim()).filter(Boolean).map((x,i)=>({title:'دستی',text:x,time:t+i})));$('mttx').value=''};
 mtUI();mtStatus();mtPull();setInterval(mtPull,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)mtPull()});
 // weekly alarms for the Android shell, so reminders arrive with the app closed
-function syncAlarms(){if(!window.Native)return;const c=rcfg(),L=[];for(let d=0;d<7;d++){const r=rparse(c,d);if(!r)return;r.B.concat(r.T).forEach(x=>L.push({d:(d+Math.floor(x[0]/1440))%7,m:x[0]%1440,t:x[2],n:x[4]||''}))}Native.setAlarms(JSON.stringify(L))}
+function syncAlarms(){if(!window.Native)return;const c=rcfg(),L=[];for(let d=0;d<7;d++){const r=rparse(c,d);if(!r)return;r.B.concat(r.T).forEach(x=>{const rt=Planner.reminderTime(x);L.push({d:(d+rt.dayOffset+7)%7,m:rt.minute,t:x[2],n:x[4]||''})})}Native.setAlarms(JSON.stringify(L))}
 syncAlarms();$('q_go').addEventListener('click',syncAlarms);
 if(window.Native){const b=mk('button','','تست آلارم با برنامه بسته (۲ دقیقه بعد)');b.onclick=()=>{Native.askNotify();Native.testAlarm();$('cap').textContent='برنامه را ببند و ۲ دقیقه صبر کن.'};$('tn').after(b)}setInterval(tick,30000);render();rO();
 </script>
