@@ -812,7 +812,7 @@ function syncAlarms(){
  const c=rcfg(),L=[];
  for(let d=0;d<7;d++){const r=rparse(c,d);if(!r)return;r.B.concat(r.T).forEach(x=>{const rt=Planner.reminderTime(x);L.push({d:(d+rt.dayOffset+7)%7,taskDay:d,m:rt.minute,t:x[2],n:x[4]||'',id:x[6]||''})})}
  const day=dk(Date.now()),di=wdi(day),all=getTaskOverrides(),overrides=all[day]||{},moved=new Set(Object.keys(overrides));
- const filtered=L.filter(a=>!(a.taskDay===di&&a.id&&moved.has(a.id)));
+ const filtered=Planner.filterRecurringAlarms(L,di,moved);
  const today=rparse(c,di);
  if(today){Planner.applyOverrides(today.B.concat(today.T),overrides).forEach(x=>{if(!x[6]||!moved.has(x[6]))return;filtered.push(Planner.buildOneTimeReminder(x,nowM(),Date.now()))})}
  Native.setAlarms(JSON.stringify(filtered));
