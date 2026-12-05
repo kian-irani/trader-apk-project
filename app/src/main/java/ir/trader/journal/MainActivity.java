@@ -104,10 +104,17 @@ public class MainActivity extends Activity {
                 if (url != null && url.startsWith("https://" + HOST + "/")) {
                     String js = "(function(){document.documentElement.classList.add('native-android');"
                             + "var s=document.createElement('style');s.textContent="
-                            + "'html.native-android body{max-width:none!important;padding:10px 14px 18px!important;margin:0!important;}"
+                            + "'html.native-android body{max-width:none!important;padding:12px 14px 28px!important;margin:0!important;font-size:15px!important;}"
                             + "html.native-android .app-header,html.native-android #nav,html.native-android .app-footer{display:none!important;}"
-                            + "html.native-android #subnav{top:0!important;margin:0 0 12px!important;z-index:3!important;}"
-                            + "html.native-android section{scroll-margin-top:8px!important;}'"
+                            + "html.native-android #subnav{position:sticky!important;top:0!important;margin:0 -2px 14px!important;padding:8px 2px!important;z-index:6!important;background:var(--bg)!important;border-bottom:1px solid var(--ln)!important;}"
+                            + "html.native-android #subnav button{min-height:40px!important;padding:7px 14px!important;border-radius:999px!important;}"
+                            + "html.native-android section{scroll-margin-top:12px!important;}"
+                            + "html.native-android h2{font-size:16px!important;margin:20px 2px 10px!important;}"
+                            + "html.native-android .box{border-radius:18px!important;padding:16px!important;}"
+                            + "html.native-android .row{border-radius:14px!important;margin-bottom:8px!important;padding:11px 13px!important;}"
+                            + "html.native-android button,html.native-android select,html.native-android input:not([type=checkbox]),html.native-android textarea{min-height:46px!important;}"
+                            + "html.native-android #toast{top:8px!important;z-index:8!important;}"
+                            + "html.native-android .wrap{border-radius:14px!important;overflow-x:auto!important;}'"
                             + ";document.head.appendChild(s);})();";
                     v.evaluateJavascript(js, null);
                     v.evaluateJavascript("if(window.TraderApp&&window.TraderApp.syncNative)window.TraderApp.syncNative()", null);
