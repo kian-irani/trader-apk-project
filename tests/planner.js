@@ -14,9 +14,18 @@ test('sorts daily tasks by start time',()=>P.tasksForDay([{...valid,id:'b',start
 test('normalizes legacy boolean completion state',()=>P.normalizeStatus(undefined,true)==='done'&&P.normalizeStatus(undefined,false)==='planned');
 test('accepts explicit started skipped and rescheduled states',()=>P.normalizeStatus('started',false)==='started'&&P.normalizeStatus('skipped',false)==='skipped'&&P.normalizeStatus('rescheduled',false)==='rescheduled');
 test('rejects unknown task status safely',()=>P.normalizeStatus('unknown',false)==='planned');
+test('applies one-day override only to matching stable task ID',()=>{const rows=[[480,525,'study',0,'',1,'a'],[600,630,'walk',0,'',1,'b']];const x=P.applyOverrides(rows,{a:{start:700}});return x.find(r=>r[6]==='a')[0]===700&&x.find(r=>r[6]==='b')[0]===600});
+test('preserves duration and metadata when rescheduling',()=>{const x=P.applyOverrides([[480,525,'study',0,'note',1,'a',10,'high']],{a:{start:600}})[0];return x[0]===600&&x[1]===645&&x[4]==='note'&&x[7]===10&&x[8]==='high'});
+test('sorts schedule after applying overrides',()=>P.applyOverrides([[480,510,'a',0,'',1,'a'],[600,630,'b',0,'',1,'b']],{a:{start:700}})[0][6]==='b');
+test('ignores invalid and unknown overrides',()=>P.applyOverrides([[480,510,'a',0,'',1,'a']],{a:{start:-5},unknown:{start:700}})[0][0]===480&&P.applyOverrides([[1380,1410,'late',0,'',1,'late']],{late:{start:1445}})[0][0]===1380);
 test('uses stable task ID for completion key',()=>P.taskKey([480,525,'مطالعه',0,'',1,'a1'])==='task:a1');
 test('keeps legacy fallback completion key',()=>P.taskKey([480,525,'مطالعه'])==='مطالعه480');
 test('reminder lead crossing midnight rolls to previous weekday',()=>{const x=P.reminderTime([10,40,'آلارم',0,'',1,'a1',15]);return x.dayOffset===-1&&x.minute===1435});
+test('builds one-time reminder before the rescheduled start',()=>{const x=P.buildOneTimeReminder([600,630,'walk',0,'note',1,'a',10],500,1000000,'once-2026-12-05-a-600');return x.once&&x.key==='once-2026-12-05-a-600'&&x.at===1000000+90*60000&&x.t==='walk'&&x.n==='note'});
+test('schedules overdue reminder immediately with a safe minimum delay',()=>P.buildOneTimeReminder([510,540,'study',0,'',1,'a',30],500,1000000,'once-a').at===1001000);
+test('builds one-time reminder for next-day minute values',()=>P.buildOneTimeReminder([1450,1480,'late',0,'',1,'a',5],1430,2000000,'once-late').at===2000000+15*60000);
+test('suppresses only the moved task alarm for the current weekday',()=>{const a=[{d:2,taskDay:2,id:'a'},{d:2,taskDay:2,id:'b'},{d:1,taskDay:2,id:'a'}];const x=P.filterRecurringAlarms(a,2,['a']);return x.length===1&&x[0].id==='b'});
+test('suppresses original reminder even when lead time falls on previous weekday',()=>P.filterRecurringAlarms([{d:1,taskDay:2,id:'a'}],2,['a']).length===0);
 test('detects overlapping activities',()=>P.findConflicts([[480,540,'a'],[520,600,'b']]).length===1);
 test('does not flag adjacent activities',()=>P.findConflicts([[480,540,'a'],[540,600,'b']]).length===0);
 if(failed)process.exitCode=1;
