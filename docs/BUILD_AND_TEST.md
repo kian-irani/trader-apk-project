@@ -139,3 +139,14 @@
 - Sleep records and configurable pre-bed reminder are included in Backup/Restore.
 - Android Debug APK for this branch: pending merge-triggered CI.
 - Device wake/alarm delivery QA: PHASE 24.
+
+
+## PHASE 05 final Android build
+- Android Debug APK: PASS — [Actions run 47567509237](https://github.com/kian-irani/trader-apk-project/actions/runs/47567509237).
+- Artifact: TraderJournal-APK, artifact ID 15952074717.
+- Build includes sleep.js, sleep log dashboard, manual correction, quality tracking and configurable pre-bed reminder.
+- Sleep helper tests: PASS (15/15).
+- Planner helper tests: PASS (26/26).
+- MT5 parser tests: PASS.
+- Inline app JavaScript syntax, CSS structure and unique IDs: PASS.
+- Device alarm delivery QA remains in PHASE 24; Notification Snooze remains in PHASE 20.
