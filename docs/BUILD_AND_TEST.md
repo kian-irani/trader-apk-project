@@ -169,3 +169,11 @@
 - Runs on pushes to main, pull requests targeting main and manual dispatch.
 - Executes MT5, Planner, Sleep and Habits test suites with Node.js 20.
 - Full workflow run result: pending PR validation.
+
+
+## PHASE 07 workout model foundation
+- Added `app/src/main/assets/workouts.js` with pure exercise, weekly plan, strength/cardio session, validation and analytics helpers.
+- Added `tests/workouts.js` with 17 unit cases.
+- Added workout tests to `.github/workflows/javascript-tests.yml`.
+- JavaScript CI execution for the new test suite: pending.
+- Android UI integration and backup/reminder wiring: pending.
