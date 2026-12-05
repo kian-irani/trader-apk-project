@@ -853,7 +853,7 @@ function renderHabits(){
   head.appendChild(title);head.appendChild(badge);card.appendChild(head);
   const meta=h.type==='binary'?'هدف: انجام روزانه':('هدف: '+fa(h.target)+' '+h.unit);
   card.appendChild(mk('div','habit-meta',catNames[h.category]+' · '+meta+' · '+h.days.map(i=>DNM[i]).join('، ')+(h.reminderTime?' · یادآوری '+h.reminderTime:'')));
-  card.appendChild(mk('div','habit-meta','استمرار: '+fa(stats.streak)+' روز · تحقق ۳۰روزه: '+fa(stats.completionRate)+'٪ · '+fa(stats.done)+' انجام · '+fa(stats.partial)+' نیمه‌کامل'));
+  card.appendChild(mk('div','habit-meta','استمرار: '+fa(stats.streak)+' روز · تحقق ۷روزه: '+fa(weekly.completionRate)+'٪ · تحقق ۳۰روزه: '+fa(stats.completionRate)+'٪ · '+fa(stats.done)+' انجام · '+fa(stats.partial)+' نیمه‌کامل'));if(trend.length)card.appendChild(mk('div','habit-meta','روند ماهانه: '+trend.map(m=>m.month+' · '+fa(m.done)+'/'+fa(m.scheduled)).join(' | ')));
   if(!isArchived&&h.enabled&&status==='rest')card.appendChild(mk('div','nt','امروز روز استراحت برنامه‌ریزی‌شده است؛ در آمار شکست محسوب نمی‌شود.'));
   if(!isArchived&&h.enabled&&status!=='rest'){
    const actions=mk('div','habit-actions');
