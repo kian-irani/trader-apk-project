@@ -37,3 +37,13 @@ Branch: ui/design-system-refresh
 - MT5 parser file unchanged from main: PASS.
 - Android Debug APK build: NOT RUN in this environment; must be verified by Android-capable CI before integration.
 - Device/emulator visual QA: NOT RUN; source-level responsive/RTL checks are not a substitute for runtime rendering.
+
+
+## Five-area navigation validation
+- Inline JavaScript syntax: PASS.
+- All five primary groups mapped: PASS.
+- All eight legacy sections remain reachable: source-level mapping PASS.
+- Browser back/forward history uses secondary tab state: source-level check PASS.
+- Journal edit action routes to the Journal subpage: source-level check PASS.
+- MT5 parser suite: PASS; parser source unchanged.
+- Android Debug APK and live WebView interaction test: pending CI/device verification.
