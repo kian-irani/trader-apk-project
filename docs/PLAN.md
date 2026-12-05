@@ -73,7 +73,7 @@
 | 04–12 | برنامه‌ریزی زندگی، خواب، عادت، سلامت، مطالعه، امور شخصی و موتور هوشمند | PHASE 04، 05 و 06 تکمیل؛ PHASE 07 آغاز شده و مدل داده/تست‌های پایه ورزش اضافه شده‌اند |
 | 13–17 | برنامه معاملاتی، ریسک، چک‌لیست، MT5 و ژورنال رفتاری | بخشی موجود؛ تکمیل و تست مرحله‌ای |
 | 18–25 | گزارش، AI، Android، داده، امنیت، وب، QA و بهینه‌سازی | برنامه‌ریزی‌شده / نیازمند ممیزی مرحله‌ای |
-| 26 | CI/CD | علت قرمزشدن Push مشخص شد؛ جداسازی Release دستی و اعتبارسنجی PR در شاخه fix، منتظر CI سبز و ادغام |
+| 26 | CI/CD | علت ریشه‌ای رفع شد؛ Release دستی، PR CI سبز برای JS و Debug APK؛ ادغام و بررسی Push نهایی باقی است |
 | 27 | مستندات و انتشار | مستمر؛ انتشار نهایی در انتهای مسیر |
 
 ## PHASE 00 — ممیزی و شناخت پروژه | P0
@@ -395,11 +395,11 @@
 - [x] تنظیم اجرای تمام تست‌ها روی PR و Release: MT5، Dashboard، Planner، Sleep، Habits و Workouts؛ workflowهای PR و Release هر شش مجموعه را اجرا می‌کنند.
 - [x] افزودن اعتبارسنجی نحوی تمام فایل‌های JavaScript مستقل در CI با `node --check`.
 - [ ] افزودن Lint/Validation برای HTML/CSS، Gradle و فایل‌های Workflow.
-- [ ] اطمینان از اینکه Android Debug APK بدون Secret ساخته می‌شود.
+- [x] اطمینان از اینکه Android Debug APK بدون Secret ساخته می‌شود؛ PR run `47573043626` موفق و Artifact `15954724057` تولید شد.
 - [x] افزودن اعتبارسنجی وجود هر دو Secret و صحت Keystore/alias پیش از Gradle Release.
 - [x] جلوگیری از انتشار Release در صورت شکست تست یا Build؛ تست‌های کامل پیش از signing و Build اجرا می‌شوند و هر شکست به‌واسطه `bash -e` ادامه مراحل را متوقف می‌کند.
 - [ ] افزودن بررسی امنیت و وابستگی‌ها در حد پشتیبانی اکشن‌ها.
-- [ ] ثبت Artifact، SHA کامیت، نسخه و مدت نگهداری.
+- [x] ثبت Artifact، SHA کامیت، نسخه و مدت نگهداری؛ run `47573043626`، head `1142cb0355c6a10222c23e0757e9c030d36717bd`، Artifact `15954724057`، نگهداری تا 2026-12-19.
 - [ ] بررسی تمام Workflowهای PR، ادغام و سپس بررسی Push نهایی به main.
 - [x] مستندسازی روش Secretها و عدم افشای مقدار آن‌ها در AGENTS.md، CONTRIBUTING.md و BUILD_AND_TEST.md.
 
@@ -422,7 +422,10 @@
 - **تغییرات انجام‌شده:** `.github/workflows/build.yml` فقط دستی اجرا می‌شود و Secretها/keystore/alias را پیش از Gradle اعتبارسنجی می‌کند؛ `.github/workflows/android-build.yml` اکنون روی Pull Request نیز Debug APK می‌سازد؛ مستندات و قوانین ایجنت به‌روز شده‌اند.
 - **PR:** [#18](https://github.com/kian-irani/trader-apk-project/pull/18) باز است.
 - **تغییر تکمیلی CI:** `javascript-tests.yml` و Release workflow اکنون `dashboard.js` را هم اجرا می‌کنند و پیش از تست‌ها تمام فایل‌های JS مستقل را با `node --check` اعتبارسنجی می‌کنند.
-- **آخرین Commit کد CI:** `71074ef680ec1d78d2db4b36642fbcc8408a9e26`؛ اجرای PR پس از آن باید دوباره بررسی شود.
-- **اقدام بعدی دقیق:** بررسی اجرای جدید PR پس از Commit فعلی؛ اطمینان از سبزشدن `JavaScript Tests` و `Trader APK Build`، بررسی لاگ‌ها و رفع هر خطا. ادغام فقط پس از سبزشدن هر دو.
+- **آخرین Head تأییدشده PR:** `1142cb0355c6a10222c23e0757e9c030d36717bd`.
+- **JavaScript CI:** run `47573043680` موفق؛ syntax check و شش مجموعه تست شامل Dashboard و Workouts پاس شدند.
+- **Android Debug APK:** run `47573043626` موفق؛ Artifact `15954724057` با SHA-256 `d9a0dc47102f1eb01a4bab7fab780ee5a40144e2f03d76e3dda53623be61cb91` تولید شد.
+- **Release workflow:** در PR اجرا نشد، مطابق سیاست دستی؛ هیچ شکست امضا روی PR/Push عادی ایجاد نشد.
+- **اقدام بعدی دقیق:** پس از اجرای مجدد CI برای Commit نهایی Plan، PR شماره 18 را فقط در صورت سبزبودن هر دو check ادغام کن؛ سپس Actions روی `main` را بررسی کن و تأیید کن فقط Debug و JavaScript اجرا شده‌اند و Release خودکار اجرا نشده است.
 - **وضعیت ادغام:** انجام نشده؛ تا سبزشدن CI ادغام ممنوع است.
 - **اولین تسک بعد از این فاز:** بازگشت به اولین چک‌باکس باز PHASE 07 در `app/src/main/assets/workouts.js` و اتصال مدل به UI و Backup/Restore.
