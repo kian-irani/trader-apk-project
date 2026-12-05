@@ -8,6 +8,7 @@ test('preserves habit creation date',()=>H.normalizeHabit({...valid,createdDate:
 test('does not count days before habit creation',()=>{const h=H.normalizeHabit({...valid,createdDate:'2026-12-04'});return H.statusForDay(h,{},'2026-12-03',4,'2026-12-05')==='not-created'&&H.stats(h,{},['2026-12-03'],[4],'2026-12-05').scheduledDays===0});
 test('defaults invalid category safely',()=>H.normalizeHabit({...valid,category:'bad'}).category==='personal');
 test('rejects invalid reminder time',()=>H.normalizeHabit({...valid,reminderTime:'25:00'})===null);
+test('builds weekly reminders only for enabled non-archived habits',()=>{const h=H.normalizeHabit({...valid,reminderTime:'19:30',days:[0,2]});const a=H.reminderSchedule(h);return a.length===2&&a[0].d===0&&a[0].m===1170&&a[1].d===2&&a[0].id==='habit:h1'&&H.reminderSchedule({...h,enabled:false}).length===0&&H.reminderSchedule({...h,archived:true}).length===0});
 test('normalizes valid daily log entry',()=>H.normalizeLogEntry({status:'partial',value:8,note:'ok'}).value===8);
 test('rejects invalid daily status',()=>H.normalizeLogEntry({status:'unknown'})===null);
 test('validates habit log shape for backup',()=>H.validateLog({'2026-12-05':{h1:{status:'done',value:1}}})&&!H.validateLog({'bad-date':{h1:{status:'done'}}}));
