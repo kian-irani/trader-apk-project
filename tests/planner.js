@@ -17,7 +17,7 @@ test('rejects unknown task status safely',()=>P.normalizeStatus('unknown',false)
 test('applies one-day override only to matching stable task ID',()=>{const rows=[[480,525,'study',0,'',1,'a'],[600,630,'walk',0,'',1,'b']];const x=P.applyOverrides(rows,{a:{start:700}});return x.find(r=>r[6]==='a')[0]===700&&x.find(r=>r[6]==='b')[0]===600});
 test('preserves duration and metadata when rescheduling',()=>{const x=P.applyOverrides([[480,525,'study',0,'note',1,'a',10,'high']],{a:{start:600}})[0];return x[0]===600&&x[1]===645&&x[4]==='note'&&x[7]===10&&x[8]==='high'});
 test('sorts schedule after applying overrides',()=>P.applyOverrides([[480,510,'a',0,'',1,'a'],[600,630,'b',0,'',1,'b']],{a:{start:700}})[0][6]==='b');
-test('ignores invalid and unknown overrides',()=>P.applyOverrides([[480,510,'a',0,'',1,'a']],{a:{start:-5},unknown:{start:700}})[0][0]===480);
+test('ignores invalid and unknown overrides',()=>P.applyOverrides([[480,510,'a',0,'',1,'a']],{a:{start:-5},unknown:{start:700}})[0][0]===480&&P.applyOverrides([[1380,1410,'late',0,'',1,'late']],{late:{start:1445}})[0][0]===1380);
 test('uses stable task ID for completion key',()=>P.taskKey([480,525,'مطالعه',0,'',1,'a1'])==='task:a1');
 test('keeps legacy fallback completion key',()=>P.taskKey([480,525,'مطالعه'])==='مطالعه480');
 test('reminder lead crossing midnight rolls to previous weekday',()=>{const x=P.reminderTime([10,40,'آلارم',0,'',1,'a1',15]);return x.dayOffset===-1&&x.minute===1435});
