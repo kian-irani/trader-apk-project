@@ -40,7 +40,9 @@ public class MainActivity extends Activity {
     private static final int PICK = 1, SAVE = 2;
     private WebView web;
     private NativeDashboard nativeDashboard;
+    private NativePlannerDashboard nativePlannerDashboard;
     private boolean showingHomeDetails;
+    private boolean showingPlannerDetails;
     private ValueCallback<Uri[]> picker;
     private String pendingSave;
     private TextView toolbarTitle;
@@ -81,6 +83,9 @@ public class MainActivity extends Activity {
         nativeDashboard = new NativeDashboard(this, () -> openHomeDetails());
         nativeDashboard.setVisibility(View.GONE);
         content.addView(nativeDashboard, new FrameLayout.LayoutParams(-1, -1));
+        nativePlannerDashboard = new NativePlannerDashboard(this, () -> openPlannerDetails());
+        nativePlannerDashboard.setVisibility(View.GONE);
+        content.addView(nativePlannerDashboard, new FrameLayout.LayoutParams(-1, -1));
         shell.addView(content, new LinearLayout.LayoutParams(-1, 0, 1f));
         shell.addView(buildBottomNavigation(), new LinearLayout.LayoutParams(-1, dp(76)));
         setContentView(shell);
@@ -327,8 +332,17 @@ public class MainActivity extends Activity {
             navContainers[i].setSelected(active);
         }
         boolean showNativeHome = currentSection == 0 && !showingHomeDetails;
+        boolean showNativePlanner = currentSection == 7 && !showingPlannerDetails;
         if (nativeDashboard != null) nativeDashboard.setVisibility(showNativeHome ? View.VISIBLE : View.GONE);
-        if (web != null) web.setVisibility(showNativeHome ? View.GONE : View.VISIBLE);
+        if (nativePlannerDashboard != null) nativePlannerDashboard.setVisibility(showNativePlanner ? View.VISIBLE : View.GONE);
+        if (web != null) web.setVisibility(showNativeHome || showNativePlanner ? View.GONE : View.VISIBLE);
+    }
+
+    private void openPlannerDetails() {
+        showingPlannerDetails = true;
+        updateNativeNavigation(7);
+        if (web != null) web.evaluateJavascript(
+                "if(window.TraderApp)window.TraderApp.navigate(7);var p=document.querySelector('#s7');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});", null);
     }
 
     private void openHomeDetails() {
@@ -340,6 +354,7 @@ public class MainActivity extends Activity {
 
     private void navigateToSection(int section) {
         showingHomeDetails = false;
+        showingPlannerDetails = false;
         updateNativeNavigation(section);
         if (web != null) web.evaluateJavascript(
                 "if(window.TraderApp&&window.TraderApp.navigate)window.TraderApp.navigate(" + section + ")", null);
@@ -347,6 +362,11 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (currentSection == 7 && showingPlannerDetails) {
+            showingPlannerDetails = false;
+            updateNativeNavigation(7);
+            return;
+        }
         if (currentSection == 0 && showingHomeDetails) {
             showingHomeDetails = false;
             updateNativeNavigation(0);
@@ -397,6 +417,14 @@ public class MainActivity extends Activity {
             if (json == null || json.length() > 4096) return;
             runOnUiThread(() -> {
                 if (nativeDashboard != null) nativeDashboard.update(json);
+            });
+        }
+
+        @JavascriptInterface
+        public void planner(String json) {
+            if (json == null || json.length() > 16384) return;
+            runOnUiThread(() -> {
+                if (nativePlannerDashboard != null) nativePlannerDashboard.update(json);
             });
         }
 
