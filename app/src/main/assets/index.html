@@ -662,7 +662,7 @@ function an(){const out=$('an');out.textContent='';const a=J;if(!a.length){out.t
   const t=mk('table');tb(t,[['جمع R ممکن (۵٪ / ۵۰٪ / ۹۵٪)',rs(q(S,.05))+' / '+rs(q(S,.5))+' / '+rs(q(S,.95))],['احتمال جمع R منفی',fa(ro(lo))+'٪'],['Drawdown میانه / ۹۵٪',fa(ro(q(D,.5)))+'R / '+fa(ro(q(D,.95)))+'R']]);mb.appendChild(t);mb.appendChild(mk('div','nt','از نتایج معاملات ثبت‌شده با جایگذاری نمونه گرفته می‌شود؛ پیش‌بینی آینده نیست.'))}
  out.appendChild(mb)}
 const _r2=render;render=function(){_r2();an()};
-const P=s=>{const x=(s||'').match(/(\d{1,2}):(\d{2})/);return x?+x[1]*60+ +x[2]:null},TH=m=>hm(((m%1440)+1440)%1440),RD={w:W1<690?'07:00':'08:00',s:'00:00',l1:'11:30',l2:'14:30',u1:'17:00',u2:'19:30',wk:'ش د چ پ',t:''},QI=['w','s','l1','l2','u1','u2','wk','t'];
+const P=s=>{const x=(s||'').match(/(\d{1,2}):(\d{2})/);return x?+x[1]*60+ +x[2]:null},TH=m=>hm(((m%1440)+1440)%1440),RD={w:'07:30',s:'00:00',l1:'11:30',l2:'14:30',u1:'17:00',u2:'19:30',wk:'ش د چ پ',t:''},QI=['w','s','l1','l2','u1','u2','wk','t'];
 const rcfg=()=>Object.assign({},RD,{l1:hhmm(W1),l2:hhmm(W2),u1:hhmm(W3),u2:hhmm(W5)},sto('rtc')||{},cfg.dst?{l1:hhmm(W1),l2:hhmm(W2),u1:hhmm(W3),u2:hhmm(W5)}:{});let RB=[];
 const FOOD=['صبحانه: مثلاً تخم‌مرغ، نان، پنیر و گردو','ناهار: مثلاً برنج، مرغ یا گوشت و سبزی','شام: پروتئین، کربوهیدرات و سبزی'];
 const EX={A:'پا و شکم: اسکوات ۳×۱۲–۲۰، لانج ۳×۱۰ هر پا، پلانک ۳×۲۰–۴۰ ثانیه',B:'بالاتنه و پشت: شنا ۳×۸–۱۵، سوپرمن ۳×۱۲، پلانک'};
