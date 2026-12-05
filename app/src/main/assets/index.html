@@ -125,6 +125,14 @@ th,td{padding:9px 7px}
 .focus-card strong{font-size:14px;line-height:1.55;flex:1}
 .focus-arrow{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--A) 16%,var(--sf));color:var(--A);font-size:17px;font-weight:800}
 
+
+.daily-progress{display:flex;align-items:center;gap:10px;margin:-3px 2px 9px}
+.daily-progress progress{appearance:none;-webkit-appearance:none;flex:1;width:100%;height:7px;border:0;border-radius:999px;overflow:hidden;background:var(--C)}
+.daily-progress progress::-webkit-progress-bar{background:var(--C);border-radius:999px}
+.daily-progress progress::-webkit-progress-value{background:var(--A);border-radius:999px;transition:width .2s ease}
+.daily-progress progress::-moz-progress-bar{background:var(--A);border-radius:999px}
+.daily-progress span{font-size:11px;font-weight:800;color:var(--A);min-width:34px;text-align:left}
+
 </style>
 </head>
 <body>
@@ -156,8 +164,8 @@ th,td{padding:9px 7px}
  </div>
  <div class="bn" id="gd0"></div>
  <h2>برنامه امروز</h2><div id="sched"></div>
- <h2>کارهای امروز <span class="pg" id="g5"></span></h2><div class="box" id="c5"></div><p class="nt" id="wk5"></p>
- <p class="nt">نوار طلایی یعنی پنجره بررسی بازار؛ پنجره به‌معنی سیگنال ورود نیست. بعد از پایان پنجره ورود جدید ممنوع است.</p>
+ <h2>کارهای امروز <span class="pg" id="g5"></span></h2><div class="daily-progress"><progress id="dayProgress" max="10" value="0"></progress><span id="dayProgressLabel">۰٪</span></div><div class="box" id="c5"></div><p class="nt" id="wk5"></p>
+ <p class="nt">نوار فیروزه‌ای یعنی پنجره بررسی بازار؛ پنجره به‌معنی سیگنال ورود نیست. بعد از پایان پنجره ورود جدید ممنوع است.</p>
 </section>
 
 <section id="s1">
@@ -326,7 +334,7 @@ SEG.forEach(s=>{const i=mk('i');i.style.width=(s[1]-s[0])/14.4+'%';i.style.backg
 const pin=mk('div','pin');$('tl').appendChild(pin);
 WN.forEach(w=>$('fw').appendChild(mk('option','',w)));MK.forEach(w=>$('fm').appendChild(mk('option','',w)));
 
-function list(id,items,key,pid){const box=$(id);let st=sto(key)||{};const up=()=>{$(pid).textContent=fa(items.filter((_,i)=>st[i]).length)+'/'+fa(items.length)};
+function list(id,items,key,pid){const box=$(id);let st=sto(key)||{};const up=()=>{const done=items.filter((_,i)=>st[i]).length;$(pid).textContent=fa(done)+'/'+fa(items.length);if(id==='c5'&&$('dayProgress')){$('dayProgress').max=items.length;$('dayProgress').value=done;$('dayProgressLabel').textContent=fa(items.length?Math.round(done/items.length*100):0)+'٪'}};
  items.forEach((t,i)=>{const l=mk('label','ck'),c=mk('input');c.type='checkbox';c.checked=!!st[i];c.onchange=()=>{st[i]=c.checked;sto(key,st);up()};l.appendChild(c);l.appendChild(mk('span','',t));box.appendChild(l)});up();
  return()=>{st={};sto(key,st);box.querySelectorAll('input').forEach(c=>c.checked=false);up()}}
 const D=dk(Date.now());list('c0',L0,'c0'+D,'g0');const r1=list('c1',L1,'c1','g1'),r2=list('c2',L2,'c2','g2');list('c3',L3,'c3'+D,'g3');
