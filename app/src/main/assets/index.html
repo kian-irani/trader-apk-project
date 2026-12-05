@@ -814,7 +814,7 @@ function syncAlarms(){
  const day=dk(Date.now()),di=wdi(day),all=getTaskOverrides(),overrides=all[day]||{},moved=new Set(Object.keys(overrides));
  const filtered=L.filter(a=>!(a.taskDay===di&&a.id&&moved.has(a.id)));
  const today=rparse(c,di);
- if(today){Planner.applyOverrides(today.B.concat(today.T),overrides).forEach(x=>{if(!x[6]||!moved.has(x[6]))return;const lead=Math.max(0,Number(x[7])||0),delay=Math.max(0,Number(x[0])-nowM()-lead);filtered.push({once:true,at:Date.now()+Math.max(1000,delay*60000),t:x[2],n:x[4]||''})})}
+ if(today){Planner.applyOverrides(today.B.concat(today.T),overrides).forEach(x=>{if(!x[6]||!moved.has(x[6]))return;filtered.push(Planner.buildOneTimeReminder(x,nowM(),Date.now()))})}
  Native.setAlarms(JSON.stringify(filtered));
 }
 syncAlarms();$('q_go').addEventListener('click',syncAlarms);
