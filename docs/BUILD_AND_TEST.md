@@ -82,3 +82,12 @@
 - Artifact: TraderJournal-APK, artifact ID 15952405096.
 - Build includes planner.js and the structured recurring task UI.
 - Device-level persistence and alarm delivery remain deferred to PHASE 24.
+
+
+## Planner categories validation
+- Category normalization: PASS for all eight supported categories.
+- Unknown category fallback: PASS.
+- Category persists in local task records and appears in task list: source checks PASS.
+- Planner helper tests: PASS (14/14).
+- MT5 parser tests and inline JavaScript syntax: PASS.
+- Android Debug APK for this category branch: pending merge-triggered CI.
