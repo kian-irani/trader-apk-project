@@ -847,7 +847,7 @@ function renderHabits(){
  const catNames={personal:'شخصی',health:'سلامت',exercise:'ورزش',study:'مطالعه',nutrition:'تغذیه',trading:'ترید',family:'خانواده',other:'سایر'};
  let totalScheduled=0,totalDone=0,totalMissed=0;
  habits.forEach(h=>{
-  const isArchived=h.archived,box=isArchived?arch:list,entry=logs[today]&&logs[today][h.id],status=isArchived?'archived':!h.enabled?'disabled':Habits.statusForDay(h,logs,today,day,today),stats=Habits.stats(h,logs,dates,dayIndexes,today);
+  const isArchived=h.archived,box=isArchived?arch:list,entry=logs[today]&&logs[today][h.id],status=isArchived?'archived':!h.enabled?'disabled':Habits.statusForDay(h,logs,today,day,today),stats=Habits.stats(h,logs,dates,dayIndexes,today),weekly=Habits.stats(h,logs,dates.slice(0,7),dayIndexes.slice(0,7),today),trend=Habits.monthlyTrend(h,logs,dates,dayIndexes,today).slice(0,2);
   if(!isArchived&&h.enabled){totalScheduled+=stats.scheduledDays;totalDone+=stats.done;totalMissed+=stats.missed;}
   const card=mk('div','habit-card'),head=mk('div','habit-head'),title=mk('strong','',h.title),badge=mk('span','habit-status',habitStatusLabel(status));
   head.appendChild(title);head.appendChild(badge);card.appendChild(head);
