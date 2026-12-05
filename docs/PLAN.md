@@ -668,7 +668,7 @@
 
 
 - [x] تنظیم نام نسخه APK آزمایشی بازطراحی به `0.27.0-alpha.1` در Workflow؛ نسخه 0.26.0 به‌عنوان baseline قبلی حفظ می‌شود.
-- [ ] دریافت Artifact نسخه 0.27.0-alpha.1 پس از سبزشدن آخرین Build و بررسی نام/شناسه نسخه.
+- [x] دریافت Artifact نسخه 0.27.0-alpha.1؛ Artifact `15959415403` از run `47582437035` و Artifact بازتولیدشده روی head نهایی `15959095899` از run `47582561733` موجود و منقضی‌نشده‌اند.
 
 
 ### CI نهایی نسخه پیش‌نمایش 0.27.0-alpha.1 — head `2f9c761b01e5c4e6c051ef8348138feff5e80311`
@@ -676,7 +676,19 @@
 - [x] Web PWA Validation — run `47582437017`: PASS.
 - [x] JavaScript Tests (شامل تست‌های HTML و Android shell) — run `47582437090`: PASS.
 - [x] Trader APK Build — run `47582437035`: PASS؛ Debug APK artifact با شناسه `15959415403` ساخته شد.
-- [ ] CodeQL Security Analysis — run `47582437121`: در زمان ثبت هنوز `in_progress`؛ نتیجه نهایی باید بازبینی شود.
+- [x] CodeQL Security Analysis — run `47582437121`: PASS؛ بررسی مجدد checkهای commit نهایی `0bf67fd884b6c05f8238ba95c334693ede59791a` نیز PASS است.
 - [ ] تست نصب/ارتقا و تعامل واقعی روی Samsung Galaxy A53 یا Emulator؛ این مرحله با CI قابل جایگزینی نیست.
 
 **نتیجه:** نسخه آزمایشی با versionName برابر `0.27.0-alpha.1` ساخته شده است. تا تکمیل CodeQL و Device QA، PR در حالت Draft باقی می‌ماند و به main ادغام نمی‌شود.
+
+
+### تحویل و بازبینی مجدد — 2026-12-06
+
+- Branch فعال: `feat/android-native-ux-redesign`
+- آخرین head شاخه: `0bf67fd884b6c05f8238ba95c334693ede59791a`
+- PR: [#33](https://github.com/kian-irani/trader-apk-project/pull/33) — باز و Draft؛ ادغام نشده است.
+- بررسی مستقیم check-runs روی head نهایی: Build Debug APK، JavaScript syntax/unit tests، Web validation و هر دو تحلیل CodeQL همگی `success`.
+- آخرین APK روی head نهایی: Artifact `15959095899` از run `47582561733`؛ فایل منقضی نشده است. APK نسخه alpha.1 قبلی نیز Artifact `15959415403` دارد.
+- مرز تحویل: این PR پوسته و ناوبری Native را می‌سازد؛ محتوای اصلی فرم‌ها/کارت‌ها هنوز WebView است. بنابراین معیار «تجربه Android اپلیکیشن‌محور» هنوز کامل نیست و PR نباید به‌عنوان بازطراحی کامل معرفی یا فاز 29 بسته شود.
+- تست دستگاه واقعی به‌عنوان انجام‌نشده باقی می‌ماند؛ CI سبز جایگزین Device QA نیست.
+- **اولین تسک بعدی:** PHASE 29 — مهاجرت صفحه خانه/داشبورد به Native Android؛ ساخت صفحه بومی با کارت‌های خلاصه و اقدام بعدی، اتصال به داده معتبر فعلی از طریق bridge محدود، حفظ WebView برای مسیرهای هنوز مهاجرت‌نیافته، و تست واحد/قرارداد Bridge. پس از آن برنامه، چک‌لیست، ترید و گزارش به‌ترتیب مهاجرت شوند.
