@@ -18,9 +18,9 @@ for (const tag of ['html', 'head', 'body']) {
 // Remove raw-text elements before scanning markup; their contents can contain
 // HTML-looking strings that are JavaScript/CSS rather than document elements.
 const markup = html
-  .replace(/<!--[\\s\\S]*?-->/g, '')
-  .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script\\s*>/gi, '')
-  .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style\\s*>/gi, '');
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '')
+  .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, '');
 
 const voidTags = new Set([
   'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
@@ -40,12 +40,12 @@ const optionalStartClosures = {
   tfoot: ['tbody']
 };
 const stack = [];
-const tokens = markup.match(/<!--[\\s\\S]*?-->|<![^>]*>|<\\/?[a-z][^>]*>/gi) || [];
+const tokens = markup.match(/<!--[\s\S]*?-->|<![^>]*>|<\/?[a-z][^>]*>/gi) || [];
 
 for (const token of tokens) {
   if (/^<!/.test(token)) continue;
-  const closing = /^<\\//.test(token);
-  const match = token.match(/^<\\/?([a-z][a-z0-9:-]*)/i);
+  const closing = /^<\//.test(token);
+  const match = token.match(/^<\/?([a-z][a-z0-9:-]*)/i);
   if (!match) continue;
   const tag = match[1].toLowerCase();
 
@@ -58,7 +58,7 @@ for (const token of tokens) {
 
   const optional = optionalStartClosures[tag] || [];
   if (optional.includes(stack[stack.length - 1])) stack.pop();
-  if (!voidTags.has(tag) && !/\\/>$/.test(token)) stack.push(tag);
+  if (!voidTags.has(tag) && !/\/>$/.test(token)) stack.push(tag);
 }
 
 assert.deepEqual(stack, [], 'unclosed HTML elements: ' + stack.join(', '));
@@ -66,7 +66,7 @@ assert.deepEqual(stack, [], 'unclosed HTML elements: ' + stack.join(', '));
 // Catch duplicate static IDs, which make DOM lookups and accessibility labels
 // ambiguous. IDs embedded in scripts/styles are intentionally excluded.
 const ids = new Map();
-for (const match of markup.matchAll(/\\bid\\s*=\\s*(['"])(.*?)\\1/gi)) {
+for (const match of markup.matchAll(/\bid\s*=\s*(['"])(.*?)\1/gi)) {
   const id = match[2].trim();
   if (!id) continue;
   ids.set(id, (ids.get(id) || 0) + 1);
@@ -75,7 +75,7 @@ const duplicateIds = [...ids].filter(([, count]) => count > 1).map(([id]) => id)
 assert.deepEqual(duplicateIds, [], 'duplicate HTML IDs: ' + duplicateIds.join(', '));
 
 // Validate CSS block balance while ignoring braces inside comments and strings.
-const styles = [...html.matchAll(/<style\\b[^>]*>([\\s\\S]*?)<\\/style\\s*>/gi)];
+const styles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)];
 assert.ok(styles.length > 0, 'expected at least one embedded stylesheet');
 for (let block = 0; block < styles.length; block++) {
   const css = styles[block][1];
@@ -90,7 +90,7 @@ for (let block = 0; block < styles.length; block++) {
       continue;
     }
     if (quote) {
-      if (ch === '\\\\') { i++; continue; }
+      if (ch === '\\') { i++; continue; }
       if (ch === quote) quote = null;
       continue;
     }
