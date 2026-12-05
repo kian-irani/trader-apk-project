@@ -437,9 +437,9 @@
 
 ## وضعیت نشست و تحویل به ایجنت بعدی
 
-- **Branch فعلی:** `docs/phase26-handoff-reconciled`؛ از آخرین `main` ساخته شده تا تعارض PR قبلی #24 حل شود.
-- **PR قبلی #24:** https://github.com/kian-irani/trader-apk-project/pull/24 ؛ به‌علت Divergence مستندات با Commit جدید main در وضعیت conflict است؛ پس از ساخت PR تمیز، PR قبلی بسته شود.
-- **آخرین main مبنا:** `b0a924d7bc2879ab0a46e2657c67e149d0901e5d`.
+- **Branch فعلی:** `docs/phase26-handoff-reconciled`؛ PR تمیز #25 باز است: https://github.com/kian-irani/trader-apk-project/pull/25 .
+- **PR قبلی #24:** به‌علت تعارض تاریخچه بسته شد؛ هیچ تغییر آن حذف نشده و تغییرات موردنیاز در شاخه تمیز #25 بازاعمال شده‌اند.
+- **آخرین main مبنا:** `b0a924d7bc2879ab0a46e2657c67e149d0901e5d`؛ آخرین SHA شاخه PR #25 برابر `690c313526cd15a85c92c7bc3189b1238555d161` است.
 - **CI روی کد قبل از تغییرات مستنداتی:** JavaScript run `47575712601` PASS، Android Debug run `47575712572` PASS، CodeQL run `47575712565` PASS روی SHA `20729cf4af7ed127006f45b6e73572cba036d77c`. پس از این SHA فقط اسناد تغییر کرده‌اند؛ PR جدید باید CI را روی head خودش دریافت کند.
 - **PHASE 26:** تکمیل‌شده؛ PRهای #18 تا #21 ادغام و دو Preview `v0.26.0-preview.1/.2` منتشر شده‌اند. Dependency Review به‌علت غیرفعال/پشتیبانی‌نشدن Dependency Graph محدودیت مستند دارد.
 - **Skill مشترک:** `.github/skills/github-project-phase-delivery/SKILL.md`؛ قوانین گزارش هر ۳ تسک و بازبینی مستمر Plan باید در آن و Plan باقی بماند.
