@@ -24,15 +24,23 @@ public class Alarms extends BroadcastReceiver {
                     return;
                 }
                 long at = i.getLongExtra("at", 0);
-                // skip reminders that arrive very late (phone was off)
-                if (System.currentTimeMillis() - at < 15 * 60000) {
-                    JSONArray list = new JSONArray(MtListener.prefs(c).getString("al", "[]"));
-                    for (int k = 0; k < list.length(); k++) {
-                        JSONObject a = list.getJSONObject(k);
-                        if (next(a, at - 1000) == at) Notes.show(c, a.getString("t"), a.optString("n"));
+                long now = System.currentTimeMillis();
+                JSONArray list = new JSONArray(MtListener.prefs(c).getString("al", "[]"));
+                JSONArray keep = new JSONArray();
+                for (int k = 0; k < list.length(); k++) {
+                    JSONObject a = list.getJSONObject(k);
+                    boolean fired = next(a, at - 1000) == at;
+                    if (fired) {
+                        // skip reminders that arrive very late (phone was off)
+                        if (now - at < 15 * 60000) Notes.show(c, a.getString("t"), a.optString("n"));
+                        if (!a.optBoolean("once", false)) keep.put(a);
+                    } else if (!(a.optBoolean("once", false) && a.optLong("at", 0) <= now)) {
+                        keep.put(a);
                     }
                 }
-                schedule(c, Math.max(at, System.currentTimeMillis()));
+                // One-time reminders are removed after firing; weekly reminders remain.
+                MtListener.prefs(c).edit().putString("al", keep.toString()).apply();
+                schedule(c, Math.max(at, now));
             } else {
                 schedule(c, System.currentTimeMillis());
             }
@@ -41,6 +49,10 @@ public class Alarms extends BroadcastReceiver {
 
     /** First moment after `after` for day d (0 = Saturday) and minute m, Tehran time. */
     private static long next(JSONObject a, long after) throws Exception {
+        if (a.optBoolean("once", false)) {
+            long at = a.optLong("at", 0);
+            return at > after ? at : Long.MAX_VALUE;
+        }
         Calendar t = Calendar.getInstance(TimeZone.getTimeZone("Asia/Tehran"));
         t.setTimeInMillis(after);
         int m = a.getInt("m");
