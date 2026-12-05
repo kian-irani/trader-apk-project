@@ -77,7 +77,7 @@
 
 ## PHASE 02 — Design System و رابط کاربری | P1
 - [x] ممیزی DOM، CSS، توکن‌ها، کامپوننت‌ها و ناوبری فعلی.
-- [ ] بررسی تصاویر UI موجود در docs/ به‌عنوان خط پایه.
+- [x] بررسی تصاویر موجود today.png، journal.png و mt5.png در docs/ به‌عنوان خط پایه بصری.
 - [x] تثبیت سبک Professional, Minimal, Dark Trading & Productivity.
 - [x] تعریف Navy/Charcoal و Teal/Emerald با کنتراست معتبر.
 - [x] حفظ Vazirmatn و اعمال مقیاس پایه تایپوگرافی، فاصله، شعاع، سایه و مرز در CSS.
