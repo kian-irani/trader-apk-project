@@ -512,12 +512,12 @@
 
 - **Branch فعال:** `feat/android-native-ux-redesign`
 - **PR فعال:** [#33 — Android UX Redesign](https://github.com/kian-irani/trader-apk-project/pull/33)؛ باز و Draft، ادغام‌نشده.
-- **آخرین head کد با CI کامل:** `6d6edddc11d448761e5a3d3bcae4c2e7455b2994`.
-- **آخرین Commit مستندات:** `fed7dffc28fd43619f4f893d7e9adf48a448e40e`؛ پس از آن CI تازه روی PR اجرا شده و باید قبل از ادغام دوباره بررسی شود.
+- **آخرین head کد با CI کامل:** `ca5dda203be5e37ec746700b4f6f61208b3b37f4`.
+- **آخرین Commit مستندات:** `bf7b5d95e2a7966edca732f67a7d6ddd71b9ebaf`؛ CI جدید همین Commit باید پیش از ادغام بررسی شود.
 - **PHASE 29:** پوسته و ناوبری Native پایه‌گذاری شده؛ مقصد Home اکنون با `NativeDashboard.java` Native است و داده زنده از Bridge فقط‌خواندنی می‌آید. سایر صفحات هنوز WebView هستند.
-- **CI روی head کد:** JavaScript Tests run `47583872356` PASS؛ Web PWA Validation run `47583872369` PASS؛ Android Debug APK run `47583872329` PASS، Artifact `15960005469`؛ CodeQL run `47583872295` PASS برای Java/Kotlin و JavaScript/TypeScript.
+- **CI روی head کد:** JavaScript Tests run `47584455544` PASS؛ Web PWA Validation run `47584455527` PASS؛ Android Debug APK run `47584455509` PASS، Artifact `15959678239`؛ CodeQL run `47584455550` PASS برای Java/Kotlin و JavaScript/TypeScript.
 - **Device QA:** هنوز انجام نشده؛ نصب/ارتقا، Back، لمس، RTL، اندازه کوچک، دسترس‌پذیری و حفظ داده روی Emulator/دستگاه باید ثبت شوند.
-- **اولویت بعدی P0:** ممیزی تکرار سربرگ‌ها و زیرناوبری در تمام پنج مقصد و اصلاح عنوان/مسیرهای مبهم؛ سپس مهاجرت صفحه برنامه به اجزای Native با حفظ WebView جزئیات تا زمان مهاجرت.
+- **اولویت بعدی P0:** مهاجرت مقصد «برنامه» به یک صفحه Native برای نمای روز/هفته و فعالیت‌های امروز، با Bridge فقط‌خواندنی و حفظ فرم CRUD در WebView؛ پس از آن چک‌لیست، ترید/ژورنال و گزارش مهاجرت شوند.
 - **تسک‌های باز Phase 28:** تأیید نهایی CI/Pages و نصب/آفلاین واقعی PWA و تصمیم انتقال مخزن قدیمی هنوز باز هستند؛ نباید به‌عنوان Done ثبت شوند.
 - **محدودیت:** این مرحله بازطراحی کامل Native نیست؛ فرم‌ها، ویرایش برنامه/خواب، ژورنال و گزارش‌ها هنوز در WebView قرار دارند.
 
