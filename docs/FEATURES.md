@@ -63,7 +63,7 @@
 | خلاصه داشبورد روزانه | پایه موجود در کد | تاریخ تهران، فعالیت بعدی، خواب برنامه‌ریزی‌شده، تعداد فعالیت و وضعیت سشن؛ اتصال داده‌های سلامت/مالی/عادت‌ها در فازهای بعد |
 | طراحی بصری یکپارچه | موجود در کد | تم تاریک Navy/Teal، پنج مقصد اصلی، زیرصفحه‌ها، تاریخ تهران و کارت‌های داشبورد؛ QA بصری دستگاه در PHASE 24 |
 | تست رگرسیون UI و Native | نیازمند ممیزی | پوشش تست فعلی محدود است |
-| CI و Release | پیاده‌سازی و تست PR موفق؛ ادغام باقی | JavaScript Tests و Debug APK روی PR سبز؛ Release امضاشده فقط دستی و نیازمند KEYSTORE_B64 و KEYSTORE_PASS |
+| CI و Release | تکمیل‌شده برای PHASE 26 | PR #18 تا #21 ادغام؛ JavaScript/Debug/CodeQL/actionlint سبز روی main؛ Previewهای `v0.26.0-preview.1` و `.2` منتشر؛ Production Release همچنان دستی و نیازمند Secret امضا |
 
 ## قاعده به‌روزرسانی
 
@@ -77,7 +77,7 @@
 | JavaScript CI | موجود و سبز روی main | بررسی نحوی و شش مجموعه تست Node |
 | Android Debug CI | موجود و سبز روی main | اجرا روی Push و Pull Request، مستقل از Secret امضا |
 | Signed Production Release | موجود؛ اجرای دستی | نیازمند Secretهای امن و معتبر Keystore |
-| Phase Preview Release | موجود و یک انتشار موفق | `v0.26.0-preview.1`؛ APK Debug بدون امضای Production، Tag نسخه‌بندی‌شده، SHA-256 و GitHub Prerelease |
+| Phase Preview Release | دو انتشار موفق | `v0.26.0-preview.1` و `v0.26.0-preview.2`؛ APK Debug بدون امضای Production، Tag نسخه‌بندی‌شده، SHA-256 و GitHub Prerelease |
 | GitHub agent skill | موجود در مخزن | `.github/skills/github-project-phase-delivery/SKILL.md` |
 
 
