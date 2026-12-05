@@ -12,6 +12,8 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 /** Read-only native overview of today's existing planner schedule. */
 public final class NativePlannerDashboard extends ScrollView {
@@ -87,7 +89,7 @@ public final class NativePlannerDashboard extends ScrollView {
             JSONArray tasks = data.optJSONArray("tasks");
             int count = tasks == null ? 0 : tasks.length();
             int active = data.optInt("activeIndex", -1);
-            summary.setText(count == 0 ? "۰ فعالیت برنامه‌ریزی‌شده" : count + " فعالیت برنامه‌ریزی‌شده");
+            summary.setText(count == 0 ? "۰ فعالیت برنامه‌ریزی‌شده" : NumberFormat.getInstance(new Locale("fa", "IR")).format(count) + " فعالیت برنامه‌ریزی‌شده");
             taskList.removeAllViews();
             if (count == 0) {
                 taskList.addView(empty, params(LayoutParams.MATCH_PARENT, dp(70)));
