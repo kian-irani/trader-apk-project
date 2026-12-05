@@ -50,6 +50,11 @@
     return {dayOffset:offset,minute:((raw%1440)+1440)%1440};
   }
 
+  function filterRecurringAlarms(alarms,weekday,movedIds){
+    const ids=movedIds instanceof Set?movedIds:new Set(Array.isArray(movedIds)?movedIds:[]);
+    return (Array.isArray(alarms)?alarms:[]).filter(a=>!(a&&a.taskDay===weekday&&a.id&&ids.has(String(a.id))));
+  }
+
   function buildOneTimeReminder(row,nowMinutes,nowEpoch){
     if(!Array.isArray(row)||!Number.isFinite(+row[0]))return null;
     const lead=Math.max(0,Number(row[7])||0);
@@ -70,7 +75,7 @@
     return conflicts;
   }
 
-  const api={normalizeTask,tasksForDay,normalizeStatus,applyOverrides,taskKey,reminderTime,buildOneTimeReminder,findConflicts,PRIORITIES,CATEGORIES,REMINDERS,STATUSES};
+  const api={normalizeTask,tasksForDay,normalizeStatus,applyOverrides,filterRecurringAlarms,taskKey,reminderTime,buildOneTimeReminder,findConflicts,PRIORITIES,CATEGORIES,REMINDERS,STATUSES};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.Planner=api;
 })(typeof window!=='undefined'?window:this);
