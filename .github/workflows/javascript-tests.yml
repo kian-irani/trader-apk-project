@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   test:
-    name: Unit tests (MT5, Planner, Sleep, Habits, Workouts)
+    name: JavaScript syntax and unit tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -25,9 +25,16 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Validate JavaScript syntax
+        run: |
+          for file in app/src/main/assets/*.js tests/*.js; do
+            node --check "$file"
+          done
+
       - name: Run unit tests
         run: |
           node tests/mt.js
+          node tests/dashboard.js
           node tests/planner.js
           node tests/sleep.js
           node tests/habits.js

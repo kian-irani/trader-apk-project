@@ -6,7 +6,7 @@
 - MT5 parser: app/src/main/assets/mt.js.
 - Parser tests: tests/mt.js.
 - Android shell: MainActivity.java, MtListener.java, Alarms.java, Notes.java.
-- Workflows: .github/workflows/android-build.yml and .github/workflows/build.yml.
+- Workflows: `.github/workflows/javascript-tests.yml` (unit tests), `.github/workflows/android-build.yml` (Debug APK on PR/push), `.github/workflows/build.yml` (manual signed Release only).
 
 ## Local commands
 - MT5 parser tests: `node tests/mt.js`
@@ -14,8 +14,9 @@
 - Planner helper tests: `node tests/planner.js`
 - Sleep helper tests: `node tests/sleep.js`
 - Habit helper tests: `node tests/habits.js`
+- Workout helper tests: `node tests/workouts.js`
 - Android Debug APK: `gradle --no-daemon clean assembleDebug`
-- Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration).
+- Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration; GitHub Release workflow is manual-only).
 
 ## Verified test results for PHASE 02
 
@@ -167,7 +168,7 @@
 ## JavaScript CI workflow
 - Added `.github/workflows/javascript-tests.yml`.
 - Runs on pushes to main, pull requests targeting main and manual dispatch.
-- Executes MT5, Planner, Sleep and Habits test suites with Node.js 20.
+- Validates all standalone JavaScript files with `node --check`, then executes MT5, Dashboard, Planner, Sleep, Habits and Workouts test suites with Node.js 20.
 - Full workflow run result: pending PR validation.
 
 
@@ -178,3 +179,49 @@
 - Local Node.js execution: PASS (17/17 tests).
 - GitHub Actions execution for the new test suite: pending confirmation after the workflow update.
 - Android UI integration and backup/reminder wiring: pending.
+
+
+## CI root-cause analysis and correction (PHASE 26)
+
+### Verified failure
+- Failed Actions run: [47571345373](https://github.com/kian-irani/trader-apk-project/actions/runs/47571345373).
+- Failed job: `apk` (job ID `145834674696`).
+- Failed step: `Restore signing key`.
+- Exact cause in the job log: GitHub Actions Secret `KEYSTORE_B64` was empty/missing. The Release build itself was skipped; this was not an Android compiler error.
+- On the same observed push, the Debug APK workflow [47571345333](https://github.com/kian-irani/trader-apk-project/actions/runs/47571345333) and JavaScript Tests [47571345278](https://github.com/kian-irani/trader-apk-project/actions/runs/47571345278) succeeded.
+
+### Workflow policy after this change
+- `.github/workflows/build.yml`: manual `workflow_dispatch` only. It first validates JavaScript syntax and runs all six suites (MT5, Dashboard, Planner, Sleep, Habits, Workouts), then validates both `KEYSTORE_B64` and `KEYSTORE_PASS`, decodes the keystore, and verifies alias `trader` before invoking Gradle. A missing/invalid signing secret can fail only a deliberately requested Release run; it cannot fail an ordinary push. Any failed test or Gradle build stops artifact upload and publication.
+- `.github/workflows/android-build.yml`: runs on push to `main`, pull requests to `main`, and manual dispatch. Debug APK is independent of signing secrets.
+- `.github/workflows/javascript-tests.yml`: runs MT5, Dashboard, Planner, Sleep, Habits and Workouts unit suites on push and pull request.
+- PR validation for this branch: pending Actions results; do not merge until all required checks are green.
+
+### Local test command set
+```bash
+node tests/mt.js
+node tests/dashboard.js
+node tests/planner.js
+node tests/sleep.js
+node tests/habits.js
+node tests/workouts.js
+gradle --no-daemon clean assembleDebug --stacktrace
+```
+
+
+## Pull Request CI validation — PR #18
+- Validated PR head before the final Plan handoff: `1142cb0355c6a10222c23e0757e9c030d36717bd`.
+- JavaScript syntax and all six unit suites: **PASS**, run [47573043680](https://github.com/kian-irani/trader-apk-project/actions/runs/47573043680).
+- Android Debug APK: **PASS**, run [47573043626](https://github.com/kian-irani/trader-apk-project/actions/runs/47573043626).
+- Artifact: `TraderJournal-APK`, ID `15954724057`, SHA-256 `d9a0dc47102f1eb01a4bab7fab780ee5a40144e2f03d76e3dda53623be61cb91`, retention until 2026-12-19.
+- The signed Release workflow did not run on the pull request because it is now manual-only.
+- These results apply to the stated head SHA; the Plan handoff commit triggers a fresh PR validation before merge.
+
+
+## Final PR validation before handoff update
+- PR: [#18](https://github.com/kian-irani/trader-apk-project/pull/18).
+- Validated head: `77916fc40345919ecf71d63ebfdc7e48eb39defd`.
+- JavaScript syntax + all six unit suites: **PASS**, run [47573170907](https://github.com/kian-irani/trader-apk-project/actions/runs/47573170907).
+- Android Debug APK: **PASS**, run [47573170927](https://github.com/kian-irani/trader-apk-project/actions/runs/47573170927).
+- Artifact: `TraderJournal-APK`, ID `15954952339`, SHA-256 `1710fae137a144034f99a1868f600376a21cdc589e117b181ab80717cdb15f0f`, retention until 2026-12-19.
+- No Release run was created for the PR, confirming that signing is no longer part of normal PR/push validation.
+- The final Plan handoff update changes the PR head; rerun and verify checks for the resulting head before merge.

@@ -1,6 +1,6 @@
 # وضعیت فعلی پروژه
 
-آخرین بازبینی مستندات: 2026-12-05
+آخرین بازبینی مستندات: 2026-12-06
 
 ## خلاصه
 
@@ -22,15 +22,22 @@
 
 ## وضعیت CI مشاهده‌شده
 
-دو workflow فعلی روی push به main تعریف شده‌اند:
-1. .github/workflows/android-build.yml: ساخت Debug APK و آپلود Artifact.
-2. .github/workflows/build.yml: تست پارسر، تلاش برای ساخت Release امضاشده و انتشار Release.
+سه Workflow مستقل تعریف شده‌اند:
+1. `.github/workflows/javascript-tests.yml`: تست‌های MT5، Dashboard، Planner، Sleep، Habits و Workouts روی Push و Pull Request.
+2. `.github/workflows/android-build.yml`: ساخت Debug APK بدون Secret امضا روی Push به `main`، Pull Request به `main` و اجرای دستی.
+3. `.github/workflows/build.yml`: ساخت و انتشار Release امضاشده فقط با اجرای دستی؛ به Secretهای امن `KEYSTORE_B64` و `KEYSTORE_PASS` نیاز دارد.
 
-در آخرین اجرای تأییدشده برای کامیت `6a758ecc3f352534de9bcdee54996cedbb40cbe9`:
-- Debug APK: [Actions run 47568442685](https://github.com/kian-irani/trader-apk-project/actions/runs/47568442685) موفق؛ Artifact `15952687686` تولید شد.
-- JavaScript Tests: [Actions run 47568442353](https://github.com/kian-irani/trader-apk-project/actions/runs/47568442353) موفق؛ MT5، Planner، Sleep و Habits اجرا شدند.
-- Release workflow: run `47568442339` فقط در مرحله Restore signing key متوقف شد؛ Secret `KEYSTORE_B64` موجود نیست. این خطا به Debug APK مربوط نیست.
-- اجرای Actions برای کامیت‌های بعدی هنوز تأیید نشده است؛ تست جدید Workouts به‌صورت محلی ۱۷/۱۷ موفق شده است.
+### علت ریشه‌ای قرمزشدن Build
+- در اجرای [47571345373](https://github.com/kian-irani/trader-apk-project/actions/runs/47571345373)، Job `apk` با شناسه `145834674696` در Step «Restore signing key» شکست خورد.
+- لاگ صریحاً اعلام می‌کند Secret `KEYSTORE_B64` وجود ندارد. Step ساخت Release اجرا نشد؛ این شکست، خطای کامپایل Android یا Debug APK نبود.
+- در همان مجموعه اجرا، Debug APK در [47571345333](https://github.com/kian-irani/trader-apk-project/actions/runs/47571345333) و JavaScript Tests در [47571345278](https://github.com/kian-irani/trader-apk-project/actions/runs/47571345278) موفق بودند.
+
+### اصلاح در شاخه کاری
+- شاخه `chore/ci-stability-agent-handoff` ساخته شده است.
+- Release از Push عادی جدا و به `workflow_dispatch` محدود شده است.
+- قبل از Gradle Release، وجود هر دو Secret، صحت Base64، خالی‌نبودن فایل Keystore و وجود alias مورد انتظار `trader` بررسی می‌شود.
+- Debug Build به Pull Request اضافه شده تا قبل از ادغام، APK ساخته شود.
+- PR #18 برای head `77916fc40345919ecf71d63ebfdc7e48eb39defd`: JavaScript Tests در run `47573170907` موفق؛ Android Debug APK در run `47573170927` موفق و Artifact `15954952339` تولید شد. آخرین Commit Plan/هندآف پس از این اجراها ایجاد شده و نیازمند اجرای مجدد PR checks است. ادغام تا تأیید همان head نهایی انجام نمی‌شود.
 
 ## ریسک‌ها و بدهی فنی اولیه
 
@@ -55,7 +62,7 @@
 - PHASE 05: تکمیل؛ ثبت خواب واقعی، اصلاح دستی، کیفیت، خلاصه هفتگی و یادآوری پیش از خواب پیاده‌سازی شده‌اند؛ تست‌ها و Debug Build موفق‌اند.
 - PHASE 06: تکمیل؛ Habit Tracker دودویی/مقداری، تاریخچه، Streak، آمار، یادآوری و Backup پیاده‌سازی شده‌اند؛ ۲۰ تست اختصاصی، JavaScript CI و Debug APK موفق‌اند.
 - PHASE 07: آغاز؛ مدل تمرین، برنامه هفتگی، ثبت قدرتی/هوازی و تحلیل پایه در `workouts.js` پیاده‌سازی شده و ۱۷ تست محلی موفق‌اند؛ اتصال UI، Backup و یادآور باقی است.
-- PHASE 26: Debug و JavaScript CI برای کامیت تأییدشده موفق‌اند؛ Release امضاشده به Secretهای امن `KEYSTORE_B64` و `KEYSTORE_PASS` نیاز دارد.
+- PHASE 26: علت شکست Push مشخص شد و اصلاح شد؛ Release اکنون دستی است. PR #18 برای head `77916fc40345919ecf71d63ebfdc7e48eb39defd` با JavaScript CI و Debug APK سبز شده؛ پس از آخرین commit مستندات باید checks تکرار و سپس ادغام و Push نهایی تأیید شود.
 
 ## یافته تکمیلی ممیزی وب/PWA
 
