@@ -11,6 +11,9 @@ test('defaults invalid priority, category and reminder safely',()=>{const x=P.no
 test('preserves valid task category',()=>P.normalizeTask({...valid,category:'exercise'}).category==='exercise');
 test('filters disabled and nonmatching tasks by day',()=>P.tasksForDay([valid,{...valid,id:'b',enabled:false},{...valid,id:'c',days:[1]}],0).length===1);
 test('sorts daily tasks by start time',()=>P.tasksForDay([{...valid,id:'b',start:600},{...valid,id:'a',start:480}],0)[0][6]==='a'&&P.tasksForDay([ {...valid,category:'study'} ],0)[0][9]==='study');
+test('normalizes legacy boolean completion state',()=>P.normalizeStatus(undefined,true)==='done'&&P.normalizeStatus(undefined,false)==='planned');
+test('accepts explicit started skipped and rescheduled states',()=>P.normalizeStatus('started',false)==='started'&&P.normalizeStatus('skipped',false)==='skipped'&&P.normalizeStatus('rescheduled',false)==='rescheduled');
+test('rejects unknown task status safely',()=>P.normalizeStatus('unknown',false)==='planned');
 test('uses stable task ID for completion key',()=>P.taskKey([480,525,'مطالعه',0,'',1,'a1'])==='task:a1');
 test('keeps legacy fallback completion key',()=>P.taskKey([480,525,'مطالعه'])==='مطالعه480');
 test('reminder lead crossing midnight rolls to previous weekday',()=>{const x=P.reminderTime([10,40,'آلارم',0,'',1,'a1',15]);return x.dayOffset===-1&&x.minute===1435});
