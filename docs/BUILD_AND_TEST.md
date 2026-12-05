@@ -288,3 +288,14 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - Android Debug APK: **PASS**, run [47583872329](https://github.com/kian-irani/trader-apk-project/actions/runs/47583872329); artifact ID `15960005469`.
 - CodeQL Java/Kotlin + JavaScript/TypeScript: **PASS**, run [47583872295](https://github.com/kian-irani/trader-apk-project/actions/runs/47583872295).
 - Device/emulator visual and interaction QA is **NOT RUN**; no claim of device-level validation is made.
+
+
+## PHASE 29 — Page heading regression checks
+
+- Reports first heading changed to «خلاصه عملکرد» and Analysis first heading to «تحلیل معاملات» to avoid repeating the native toolbar title/navigation destination.
+- Added static regression assertions in `tests/static-assets.js`.
+- Bounded the Native dashboard snapshot bridge to 4096 characters and added a regression assertion.
+- JavaScript syntax/unit tests: **PASS**, run [47584455544](https://github.com/kian-irani/trader-apk-project/actions/runs/47584455544).
+- Web PWA/mirror validation: **PASS**, run [47584455527](https://github.com/kian-irani/trader-apk-project/actions/runs/47584455527).
+- Android Debug APK: **PASS**, run [47584455509](https://github.com/kian-irani/trader-apk-project/actions/runs/47584455509); artifact ID `15959678239`.
+- CodeQL run `47584455550`: JavaScript analysis PASS; Java/Kotlin analysis pending at documentation time.
