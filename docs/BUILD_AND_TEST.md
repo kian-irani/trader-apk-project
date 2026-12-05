@@ -55,4 +55,9 @@
 - Existing MT5 parser tests: PASS.
 - Inline app JavaScript syntax: PASS.
 - CSS structure: PASS.
-- Android Debug APK for this branch: pending merge-triggered CI.
+- Android Debug APK: PASS — Actions run [47565031753](https://github.com/kian-irani/trader-apk-project/actions/runs/47565031753).\n- Artifact: TraderJournal-APK, artifact ID 15950189947.
+
+
+### PHASE 03 GitHub Actions
+- Debug APK build: PASS — run 47565031753; artifact 15950189947.
+- Release build: FAIL — run 47565031765; logs confirm KEYSTORE_B64 is missing.
