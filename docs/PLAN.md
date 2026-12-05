@@ -243,7 +243,7 @@
 - [x] افزودن ۱۷ تست واحد اولیه در `tests/workouts.js`.
 - [x] افزودن تست‌های Workouts به GitHub Actions در `.github/workflows/javascript-tests.yml`.
 - [ ] **PHASE 07.1 — قرارداد داده و اعتبارسنجی:** اصلاح اعتبارسنجی تاریخ در `workouts.js`؛ فقط تاریخ تقویمی واقعی ISO `YYYY-MM-DD` پذیرفته شود؛ تست leap-year، ماه/روز نامعتبر.
-- [ ] **PHASE 07.2 — اتصال مدل به رابط:** بارگذاری `workouts.js` پیش از اسکریپت اصلی در `index.html`؛ افزودن صفحه/زیرصفحه ورزش، کاتالوگ حرکت‌ها، فرم CRUD برنامه هفتگی، فرم ثبت جلسه قدرتی/هوازی و گزارش خلاصه؛ هیچ فعالیتی خودکار Done نشود.
+- [x] **PHASE 07.2 — اتصال مدل به رابط:** صفحه `s9`، ناوبری «ورزش»، کاتالوگ حرکت‌ها، برنامه هفتگی قدرتی، ثبت جلسه قدرتی/هوازی/پیاده‌روی، خلاصه ۷روزه و تاریخچه در `index.html` + `workout-ui.js` اضافه شدند؛ ۸ تست ورودی UI در `tests/workout-ui.js` به CI متصل‌اند. CI روی head `de520cdda63b287ecb4e0458c7991ca93f051def` سبز است: JavaScript run `47578635226` PASS؛ Android Debug run `47578635210` PASS؛ CodeQL دو زبان run `47578635219` PASS. حذف‌ها با تأیید دومرحله‌ای دکمه انجام می‌شوند؛ از `window.confirm` استفاده نمی‌شود چون `MainActivity` در `WebChromeClient`، `onJsConfirm` را پیاده نکرده است. ثبت فعالیت فقط با اقدام کاربر انجام می‌شود. Device QA تعاملی/دستگاه واقعی در PHASE 24 باز است و انجام‌شده اعلام نمی‌شود.
 - [ ] **PHASE 07.3 — ذخیره‌سازی محلی:** کلیدهای مستقل `exercises`، `workoutPlans` و `workoutSessions`؛ اعتبارسنجی و نرمال‌سازی هنگام خواندن/نوشتن؛ خطای ذخیره‌سازی نمایش داده شود و داده قبلی حفظ شود.
 - [ ] **PHASE 07.4 — Backup/Restore:** whitelist کلیدها در `index.html` (حدود خط 969) فعلاً کلیدهای ورزش را نمی‌شناسد؛ افزودن سه کلید و اعتبارسنجی با `Workouts.validateStores`؛ تست Export/Import و rollback برای فایل نامعتبر/خطای ذخیره.
 - [ ] **PHASE 07.5 — یادآور تمرین:** اتصال به مسیر آلارم موجود، لغو/به‌روزرسانی با تغییر برنامه، مدیریت مجوزها؛ اعلان فقط یادآور باشد و جلسه را خودکار ثبت نکند.
@@ -437,13 +437,13 @@
 
 ## وضعیت نشست و تحویل به ایجنت بعدی
 
-- **Branch فعلی:** `feat/phase07-workout-date-validation`.
-- **PR فعال:** #26 — https://github.com/kian-irani/trader-apk-project/pull/26 ؛ head تأییدشده فعلی `b82e331dcf7c93f724d80806ab72c0442fd3168b`. پس از Commit این به‌روزرسانی Plan، CI باید روی head جدید دوباره بررسی شود.
-- **PR مستندات #25:** با merge commit `144bce9b0b0a0d80a8dc5a142ce208b4f593321c` ادغام شد. PR قدیمی #24 به‌دلیل تعارض تاریخچه بسته شد.
-- **PHASE 26:** تکمیل‌شده؛ PRهای #18 تا #21 ادغام و دو Preview `v0.26.0-preview.1/.2` منتشر شده‌اند. Dependency Review به‌علت غیرفعال/پشتیبانی‌نشدن Dependency Graph محدودیت مستند دارد.
-- **PHASE 07.1:** تکمیل؛ اعتبارسنجی تقویمی Gregorian در `workouts.js` و سه تست مرزی افزوده شد؛ تست‌های Workouts از ۱۷ به ۲۰ رسیدند.
-- **CI روی head `b82e331dcf7c93f724d80806ab72c0442fd3168b`:** JavaScript run `47576954961` PASS؛ Android Debug run `47576954933` PASS؛ CodeQL دو زبان run `47576954977` PASS.
-- **Commitهای PHASE 07.1:** `28a899909501c803e680e656e252a11f1ec76862`، `e91b67c6491cce860cfdcfbdb7e5241a01216fcd`، `2734f59592d7f43dfc820b1876338ff30ec14505`، `e262cecd7bd3a648d97619776aace8ce4ef7a513`؛ ثبت شواهد و اصلاح handoff در Plan/Status/Features.
-- **محدودیت‌های باز PHASE 07:** UI ورزش در `index.html` وجود ندارد و `workouts.js` هنوز بارگذاری نمی‌شود؛ Backup whitelist کلیدهای `exercises`، `workoutPlans` و `workoutSessions` را نمی‌شناسد؛ یادآور تمرین متصل نشده است.
-- **تسک بعدی دقیق:** PHASE 07.2 — ممیزی nav/subnav و الگوی صفحه عادت‌ها در `app/src/main/assets/index.html`؛ سپس بارگذاری `workouts.js` و ساخت UI ورزش شامل کاتالوگ حرکت، فرم برنامه هفتگی و ثبت جلسه قدرتی/هوازی. در همین تسک فقط UI/اتصال مدل را بساز؛ ذخیره‌سازی و Backup طبق 07.3 و 07.4 جداگانه انجام شوند.
-- **Device QA:** هنوز انجام نشده؛ تعاملات، Alarm و reboot باید در PHASE 24 روی دستگاه/شبیه‌ساز واقعی بررسی شوند.
+- **Branch فعلی:** `feat/phase07-workout-ui`.
+- **PR فعال:** #27 — https://github.com/kian-irani/trader-apk-project/pull/27 ؛ head `de520cdda63b287ecb4e0458c7991ca93f051def`؛ تمام CI checkها PASS. پس از Commit این به‌روزرسانی Plan، اجرای مجدد CI روی head تازه الزامی است.
+- **آخرین main مبنا:** Merge Commit فاز 07.1 برابر `5d481fdf080f5bb649c127490c0d8e24b5446133`؛ CI روی main: JavaScript `47577316237` PASS، Android Debug `47577316223` PASS، CodeQL `47577316343` PASS.
+- **PHASE 07.1:** تکمیل و در main ادغام شد؛ تاریخ تقویمی Gregorian در مدل اعتبارسنجی می‌شود؛ تست Workouts برابر ۲۰.
+- **PHASE 07.2:** UI و ۸ تست parser تکمیل؛ JavaScript `47578635226`، Android Debug `47578635210`، CodeQL `47578635219` روی head `de520cdda63b287ecb4e0458c7991ca93f051def` موفق. ادغام PR #27 پس از تأیید CI روی آخرین head انجام شود.
+- **محدودیت WebView:** `MainActivity`، `onJsConfirm` را پیاده نکرده است؛ حذف‌ها در UI با تأیید دومرحله‌ای دکمه انجام می‌شوند، نه `window.confirm`.
+- **ذخیره‌سازی فعلی:** UI از `localStorage` با کلیدهای `exercises`، `workoutPlans` و `workoutSessions` استفاده می‌کند؛ اعتبارسنجی مرزی و مدیریت Migration در PHASE 07.3 باز است.
+- **Backup باز:** whitelist در `index.html` کلیدهای ورزش را نمی‌شناسد؛ تا تکمیل PHASE 07.4، این داده‌ها Backup/Restore نمی‌شوند و انتشار Preview فاز 07 ممنوع است.
+- **تسک بعدی دقیق:** PHASE 07.3 — سخت‌کردن لایه ذخیره‌سازی در `workout-ui.js`: تابع مرکزی read/normalize/write برای هر سه Store، تشخیص JSON خراب، حفظ داده معتبر قبلی در خطای ذخیره، مدیریت نسخه Schema و تست واحد Storeها. سپس PHASE 07.4، افزودن سه کلید به whitelist و اعتبارسنجی/rollback در Import/Export.
+- **Device QA:** هنوز انجام نشده؛ تعاملات UI، Alarm و reboot باید در PHASE 24 روی دستگاه/شبیه‌ساز واقعی بررسی شوند.

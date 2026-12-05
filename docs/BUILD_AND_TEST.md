@@ -6,7 +6,7 @@
 - MT5 parser: app/src/main/assets/mt.js.
 - Parser tests: tests/mt.js.
 - Android shell: MainActivity.java, MtListener.java, Alarms.java, Notes.java.
-- Workflows: `.github/workflows/javascript-tests.yml` (syntax + six unit suites), `.github/workflows/android-build.yml` (Debug APK on PR/push), `.github/workflows/build.yml` (manual signed Production Release), `.github/workflows/phase-preview-release.yml` (versioned unsigned Debug APK GitHub prerelease on `release/phase-*` branch push), `actionlint` is integrated into `.github/workflows/javascript-tests.yml`; `.github/workflows/codeql.yml` runs Java/Kotlin + JavaScript/TypeScript analysis. Dependency Review was attempted but GitHub reported that Dependency Graph is not enabled/supported for this repository, so the failing workflow was removed and the limitation is tracked in Plan.
+- Workflows: `.github/workflows/javascript-tests.yml` (syntax + seven unit suites), `.github/workflows/android-build.yml` (Debug APK on PR/push), `.github/workflows/build.yml` (manual signed Production Release), `.github/workflows/phase-preview-release.yml` (versioned unsigned Debug APK GitHub prerelease on `release/phase-*` branch push), `actionlint` is integrated into `.github/workflows/javascript-tests.yml`; `.github/workflows/codeql.yml` runs Java/Kotlin + JavaScript/TypeScript analysis. Dependency Review was attempted but GitHub reported that Dependency Graph is not enabled/supported for this repository, so the failing workflow was removed and the limitation is tracked in Plan.
 
 ## Local commands
 - MT5 parser tests: `node tests/mt.js`
@@ -15,6 +15,7 @@
 - Sleep helper tests: `node tests/sleep.js`
 - Habit helper tests: `node tests/habits.js`
 - Workout helper tests: `node tests/workouts.js`
+- Workout UI parser tests: `node tests/workout-ui.js`
 - Static HTML/CSS structure checks: `node tests/static-assets.js`
 - Android Debug APK: `gradle --no-daemon clean assembleDebug` (preview version name can be set with `APP_VERSION_NAME`; CI `versionCode` uses global `GITHUB_RUN_ID` to remain unique across workflows).
 - Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration; GitHub Release workflow is manual-only).

@@ -111,14 +111,19 @@
 - تحلیل موفق CodeQL به‌معنای نبود Alert نیست؛ جزئیات Alertها باید در GitHub Security بازبینی شوند.
 - نتیجه: PHASE 26 تکمیل شد؛ محدودیت Dependency Review مستند است و برای اضافه‌شدن dependency جدید یک شرط بازبینی دارد.
 
+## نکته سازگاری WebView در رابط ورزش
+- `MainActivity.java` یک `WebChromeClient` برای انتخاب فایل تنظیم می‌کند، اما `onJsConfirm` را override نکرده است؛ بنابراین نباید برای حذف داده به `window.confirm` تکیه شود.
+- رابط ورزش از تأیید دومرحله‌ای دکمه حذف استفاده می‌کند (کلیک اول مسلح‌سازی، کلیک دوم حذف) تا در WebView اندروید نیز کار کند.
+- این محدودیت در محدوده UI حل شده و نیازی به تغییر Native یا افزودن dialog bridge ندارد.
+
 ## قواعد گزارش و بازبینی مستمر
 - در هر نشست، پس از هر ۳ تسک تکمیل‌شده گزارش پیشرفت ارائه می‌شود و کار بدون انتظار برای پاسخ ادامه می‌یابد.
 - پایان هر فاز گزارش مستقل شامل Commit، PR، CI، نسخه Preview و محدودیت‌ها دارد.
 - در هر ادامه، Plan با Master Roadmap، سورس، تست‌ها و Actions تطبیق داده می‌شود؛ مشکلات تازه مستند و به تسک قابل‌اجرا تبدیل می‌شوند.
 
 ## بدهی فنی تازه — داده ورزش و Backup
-- `workouts.js` و `tests/workouts.js` وجود دارند، اما `index.html` هنوز `workouts.js` را بارگذاری نمی‌کند و UI ورزش ندارد.
-- مسیر Backup/Restore در `index.html` از whitelist صریح `KEY` استفاده می‌کند (حدود خط 969). کلیدهای `exercises`، `workoutPlans` و `workoutSessions` در whitelist نیستند؛ بنابراین این داده‌ها با Backup فعلی صادر یا Restore نمی‌شوند.
+- `workouts.js`، `workout-ui.js` و `tests/workouts.js`/`tests/workout-ui.js` موجودند؛ UI ورزش در PR #27 به `index.html` متصل شده است. اتصال renderer به ناوبری اصلاح شد تا پس از init در دسترس باشد؛ ورودی هوازی ارقام فارسی/عربی و جداکننده اعشاری عربی را می‌پذیرد. JavaScript run `47578635226`، Android Debug run `47578635210` و CodeQL run `47578635219` روی SHA `de520cdda63b287ecb4e0458c7991ca93f051def` موفق شدند؛ ۸ تست ورودی UI و static-assets نیز سبز است. تست واقعی تعامل/دستگاه هنوز در PHASE 24 لازم است.
+- مسیر Backup/Restore در `index.html` از whitelist صریح `KEY` استفاده می‌کند (حدود خط 969). کلیدهای `exercises`، `workoutPlans` و `workoutSessions` هنوز در whitelist نیستند؛ بنابراین این داده‌ها با Backup فعلی صادر یا Restore نمی‌شوند. این مانع انتشار Preview فاز 07 است و PHASE 07.4 برای آن باز است.
 - `normalizeSession` اکنون از `isValidIsoDate` استفاده می‌کند و تاریخ تقویمی Gregorian را اعتبارسنجی می‌کند؛ سال صفر، ماه/روز نامعتبر و leap day غیرمجاز رد می‌شوند. سه تست مرزی جدید اضافه شد و مجموع تست‌های Workouts به ۲۰ رسید. JavaScript run `47576738457`، Android Debug run `47576738466` و CodeQL run `47576738495` روی SHA `2e32e22ba887fe777b83838e7456e313dc6375a0` موفق شدند. تسک 07.1 تکمیل شد؛ UI و Backup هنوز باز هستند.
 
 ## اعتبارسنجی ایستا و امنیتی فاز ۲۶

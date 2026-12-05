@@ -474,11 +474,66 @@ button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,v
  <h2>عادت‌های بایگانی‌شده</h2><div id="habitArchived"></div>
  <h2>گزارش استمرار</h2><div class="box" id="habitStats">هنوز داده‌ای برای گزارش وجود ندارد.</div>
 </section>
+<section id="s9">
+ <h2>ورزش و فعالیت بدنی</h2>
+ <div class="summary-grid" aria-label="خلاصه تمرین هفت روز اخیر">
+  <div class="summary-item"><span>جلسات ثبت‌شده</span><strong id="wStatSessions">۰</strong><small>۷ روز اخیر</small></div>
+  <div class="summary-item"><span>مدت تمرین</span><strong id="wStatMinutes">۰</strong><small>دقیقه</small></div>
+  <div class="summary-item"><span>ست قدرتی</span><strong id="wStatSets">۰</strong><small>ثبت‌شده</small></div>
+ </div>
+ <h2>برنامه امروز</h2><div id="wTodayPlans"></div>
+ <h2>کاتالوگ حرکت‌ها</h2>
+ <div class="box habit-editor" id="wExerciseForm">
+  <div class="fg">
+   <div class="full"><label for="wExerciseName">نام حرکت</label><input id="wExerciseName" maxlength="60" placeholder="مثلاً شنا یا اسکوات"></div>
+   <div><label for="wExerciseGroup">گروه عضلانی</label><select id="wExerciseGroup"><option value="chest">سینه</option><option value="back">پشت</option><option value="shoulders">سرشانه</option><option value="arms">بازو</option><option value="legs">پا</option><option value="core">میان‌تنه</option><option value="full_body">کل بدن</option><option value="cardio">هوازی</option><option value="mobility">انعطاف و تحرک</option><option value="other">سایر</option></select></div>
+   <div><label for="wExerciseType">نوع حرکت</label><select id="wExerciseType"><option value="strength">قدرتی</option><option value="cardio">هوازی</option><option value="walk">پیاده‌روی</option><option value="mobility">تحرک</option></select></div>
+   <div><label for="wExerciseEquipment">تجهیزات</label><select id="wExerciseEquipment"><option value="bodyweight">وزن بدن</option><option value="dumbbell">دمبل</option><option value="barbell">هالتر</option><option value="band">کش</option><option value="machine">دستگاه</option><option value="other">سایر</option></select></div>
+   <div class="full"><label for="wExerciseNotes">توضیحات (اختیاری)</label><textarea id="wExerciseNotes" rows="2" maxlength="240"></textarea></div>
+  </div>
+  <div class="planner-form-actions"><button class="pri" id="wExerciseSave" type="button">افزودن حرکت</button><button id="wExerciseCancel" type="button" hidden>انصراف از ویرایش</button></div>
+  <div id="wExerciseMsg" class="nt" aria-live="polite"></div>
+ </div>
+ <div id="wExerciseList"></div>
+ <h2>برنامه هفتگی</h2>
+ <div class="box habit-editor">
+  <div class="fg">
+   <div class="full"><label for="wPlanTitle">عنوان برنامه</label><input id="wPlanTitle" maxlength="60" placeholder="مثلاً تمرین A"></div>
+   <div class="full"><span class="planner-days-title">روزهای تمرین</span><div class="planner-days">
+    <label class="day-chip"><input type="checkbox" id="wPlanDay0" checked>شنبه</label><label class="day-chip"><input type="checkbox" id="wPlanDay1" checked>یکشنبه</label><label class="day-chip"><input type="checkbox" id="wPlanDay2" checked>دوشنبه</label><label class="day-chip"><input type="checkbox" id="wPlanDay3" checked>سه‌شنبه</label><label class="day-chip"><input type="checkbox" id="wPlanDay4" checked>چهارشنبه</label><label class="day-chip"><input type="checkbox" id="wPlanDay5" checked>پنجشنبه</label><label class="day-chip"><input type="checkbox" id="wPlanDay6">جمعه</label>
+   </div></div>
+   <div class="full"><label for="wPlanExercise">حرکت</label><select id="wPlanExercise"><option value="">انتخاب حرکت</option></select></div>
+   <div><label for="wPlanSets">تعداد ست</label><input id="wPlanSets" type="number" min="1" max="30" value="3"></div><div><label for="wPlanReps">تکرار هر ست</label><input id="wPlanReps" type="number" min="1" max="500" value="12"></div>
+   <div><label for="wPlanRest">استراحت (ثانیه)</label><input id="wPlanRest" type="number" min="0" max="3600" value="60"></div><div><label for="wPlanWeight">وزنه هدف (کیلوگرم)</label><input id="wPlanWeight" type="number" min="0" max="10000" step="0.5" placeholder="اختیاری"></div>
+   <div class="full"><label for="wPlanNotes">یادداشت برنامه</label><textarea id="wPlanNotes" rows="2" maxlength="240"></textarea></div>
+  </div>
+  <button id="wPlanAddItem" type="button">افزودن حرکت به برنامه</button><div id="wPlanDraft"></div>
+  <div class="planner-form-actions"><button class="pri" id="wPlanSave" type="button">ذخیره برنامه</button><button id="wPlanCancel" type="button" hidden>انصراف از ویرایش</button></div>
+  <div id="wPlanMsg" class="nt" aria-live="polite"></div>
+ </div>
+ <div id="wPlanList"></div>
+ <h2>ثبت جلسه واقعی</h2>
+ <div class="box habit-editor">
+  <div class="fg">
+   <div><label for="wSessionDate">تاریخ جلسه</label><input id="wSessionDate" type="date"></div><div><label for="wSessionDuration">مدت کل جلسه (دقیقه)</label><input id="wSessionDuration" type="number" min="1" max="1440" value="30"></div>
+   <div class="full"><label for="wSessionNote">یادداشت جلسه (اختیاری)</label><textarea id="wSessionNote" rows="2" maxlength="500"></textarea></div>
+   <div class="full"><label for="wEntryExercise">حرکت انجام‌شده</label><select id="wEntryExercise"><option value="">انتخاب حرکت</option></select></div>
+   <div id="wStrengthFields" class="full" hidden><label for="wEntryReps">تکرار ست‌ها (با ویرگول جدا کن)</label><input id="wEntryReps" type="text" inputmode="numeric" placeholder="مثلاً ۱۲،۱۰،۸"><label for="wEntryWeights">وزنه ست‌ها (یک مقدار برای همه یا جداگانه)</label><input id="wEntryWeights" type="text" inputmode="decimal" placeholder="مثلاً ۰ یا ۱۰،۱۰،۱۲"></div>
+   <div id="wActivityFields" class="full" hidden><label for="wEntryMinutes">مدت فعالیت (دقیقه)</label><input id="wEntryMinutes" type="number" min="1" max="1440" value="15"><label for="wEntryDistance">مسافت (کیلومتر، اختیاری)</label><input id="wEntryDistance" type="number" min="0" max="1000" step="0.01" value="0"></div>
+  </div>
+  <button id="wSessionAddEntry" type="button">افزودن حرکت به جلسه</button><div id="wSessionDraft"></div>
+  <div class="planner-form-actions"><button class="pri" id="wSessionSave" type="button">ثبت جلسه</button></div>
+  <div id="wSessionMsg" class="nt" aria-live="polite"></div>
+ </div>
+ <h2>تاریخچه جلسات</h2><div id="wSessionList"></div>
+</section>
 <script src="mt.js"></script>
 <script src="dashboard.js"></script>
 <script src="planner.js"></script>
 <script src="sleep.js"></script>
 <script src="habits.js"></script>
+<script src="workouts.js"></script>
+<script src="workout-ui.js"></script>
 <script>
 const $=i=>document.getElementById(i),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return fa(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'))};
@@ -512,12 +567,13 @@ const L2=['حد ضرر ثبت شد و جابه‌جا نمی‌شود','تارگ
 const L3=['همه معاملات بسته و ثبت شد','اسکرین‌شات قبل و بعد ذخیره شد','خطاها در ژورنال علامت خورد','سقف ریسک امروز رعایت شد','پلتفرم بسته شد'];
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 
-const SECTION_NAMES=['امروز','چک‌لیست','ژورنال','قوانین','پوزیشن','گزارش','تحلیل','روتین','عادت‌ها'];
-const GROUPS=[{name:'خانه',sections:[0]},{name:'برنامه',sections:[7,8]},{name:'چک‌لیست',sections:[1]},{name:'ترید',sections:[2,3,4]},{name:'گزارش',sections:[5,6]}];
-const SECTION_GROUP=[0,2,3,3,3,4,4,1,1];
+const SECTION_NAMES=['امروز','چک‌لیست','ژورنال','قوانین','پوزیشن','گزارش','تحلیل','روتین','عادت‌ها','ورزش'];
+const GROUPS=[{name:'خانه',sections:[0]},{name:'برنامه',sections:[7,8,9]},{name:'چک‌لیست',sections:[1]},{name:'ترید',sections:[2,3,4]},{name:'گزارش',sections:[5,6]}];
+const SECTION_GROUP=[0,2,3,3,3,4,4,1,1,1];
+let renderWorkouts=()=>{};
 function goSection(i){
  const g=SECTION_GROUP[i];
- for(let j=0;j<9;j++)$('s'+j).classList.toggle('on',i===j);if(i===8)renderHabits();
+ for(let j=0;j<10;j++)$('s'+j).classList.toggle('on',i===j);if(i===8)renderHabits();if(i===9)renderWorkouts();
  [...$('nav').children].forEach((b,j)=>b.setAttribute('aria-selected',j===g));
  [...$('subnav').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
  $('subnav').hidden=GROUPS[g].sections.length===1;
@@ -983,7 +1039,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(d
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if(!window.Native&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(P(rcfg().w)!==null)rbuild();
-renderToday();$('q_name').value=cfg.name;
+renderToday();if(window.WorkoutUI){const workoutUi=window.WorkoutUI.init({$:id=>document.getElementById(id),sto,mk,fa,dk});renderWorkouts=workoutUi.render} $('q_name').value=cfg.name;
 $('ob').hidden=!!(cfg.name||cfg.obx||sto('rtc'));$('o_w').value=rcfg().w;$('o_s').value=rcfg().s;$('o_b').value=cfg.bm;
 $('o_z').textContent='همه برنامه و یادآوری‌ها به وقت ایران (Asia/Tehran) است'+(Intl.DateTimeFormat().resolvedOptions().timeZone!==TZ?'؛ ساعت گوشی تو '+Intl.DateTimeFormat().resolvedOptions().timeZone+' است و اثری ندارد.':'.');
 $('o_no').onclick=()=>{cfg.obx=1;sto('cfg',cfg);$('ob').hidden=true};
