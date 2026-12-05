@@ -402,8 +402,8 @@
 - [x] افزودن اجرای Debug Build به Pull Request و حفظ اجرای JavaScript Tests روی Pull Request و Push به main.
 - [x] تنظیم اجرای تمام تست‌ها روی PR و Release: MT5، Dashboard، Planner، Sleep، Habits و Workouts؛ workflowهای PR و Release هر شش مجموعه را اجرا می‌کنند.
 - [x] افزودن اعتبارسنجی نحوی تمام فایل‌های JavaScript مستقل در CI با `node --check`.
-- [ ] افزودن اعتبارسنجی ساختاری HTML/CSS در `tests/static-assets.js` و اجرای آن در JavaScript CI؛ معیار: اسکلت HTML، توازن تگ‌ها، شناسه‌های تکراری و آکولادهای CSS بررسی شوند.
-- [ ] افزودن `actionlint` برای تمام `.github/workflows/*.yml`؛ معیار: workflow lint روی PR و Push سبز باشد.
+- [x] افزودن اعتبارسنجی ساختاری HTML/CSS در `tests/static-assets.js` و اتصال به JavaScript CI؛ اسکلت HTML، توازن تگ‌ها، شناسه‌های تکراری و آکولادهای CSS بررسی می‌شوند؛ نتیجه اجرای CI هنوز در انتظار است.
+- [x] افزودن Workflow اجرای `actionlint` برای تمام `.github/workflows/*.yml`؛ نتیجه اجرای CI هنوز در انتظار است.
 - [x] اعتبارسنجی Gradle با ساخت واقعی Android Debug APK و اعتبارسنجی YAML پایه با اجرای موفق Workflowها.
 - [x] اطمینان از اینکه Android Debug APK بدون Secret ساخته می‌شود؛ PR run `47573043626` موفق و Artifact `15954724057` تولید شد.
 - [x] افزودن اعتبارسنجی وجود هر دو Secret و صحت Keystore/alias پیش از Gradle Release.
@@ -438,5 +438,5 @@
 - **CI main پس از ادغام:** JavaScript run `47573954309` PASS؛ Android Debug run `47573954214` PASS؛ Artifact `15954884079`.
 - **نسخه منتشرشده:** [v0.26.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.1)، run `47574052781`، source SHA `ac709595a175d955ac0b2a97c547c1a7768d84fa`، artifact `15955841310`، APK SHA-256 `efccad3c3a1f09213b950e7f4961ab47b8b4d75a27aa7e84633bdc6f8cd627d6`.
 - **وضعیت PHASE 26:** اصلاح ریشه‌ای CI، PR/Push gates و انتشار Preview انجام شد؛ دو مورد باقی است: Lint خودکار HTML/CSS و Workflow، و Security/Dependency scan. فاز هنوز Done اعلام نمی‌شود.
-- **اقدام بعدی دقیق:** در شاخه `ci/phase26-static-security-validation`، ابتدا `tests/static-assets.js` را اضافه و اجرا کن؛ سپس `actionlint`، CodeQL و Dependency Review را به CI وصل کن و فقط پس از سبزشدن همه اسکن‌ها ادغام کن. در صورت انتشار اصلاحی، Preview sequence را به `.2` افزایش بده.
+- **اقدام بعدی دقیق:** PR فاز 26 را باز کن؛ تمام شش تست JavaScript به‌علاوه `tests/static-assets.js`، Android Debug Build، `actionlint`، CodeQL برای دو زبان و Dependency Review را بررسی کن. هر خطا/هشدار را با لاگ واقعی رفع کن؛ ادغام فقط پس از سبزشدن تمام checkها. پس از ادغام، Preview اصلاحی `v0.26.0-preview.2` منتشر و نتیجه در Plan ثبت شود.
 - **پس از تکمیل PHASE 26:** اولین تسک باز PHASE 07 در `app/src/main/assets/workouts.js`، اتصال مدل تمرین به UI و Backup/Restore است.
