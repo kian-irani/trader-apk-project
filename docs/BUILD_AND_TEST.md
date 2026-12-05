@@ -116,3 +116,13 @@
 - Android Debug APK for this branch: pending merge-triggered CI.
 - Notification Snooze action: deferred to PHASE 20.
 - Device-level alarm delivery: deferred to PHASE 24.
+
+
+## PHASE 04 final Android build
+- Android Debug APK: PASS — [Actions run 47566734033](https://github.com/kian-irani/trader-apk-project/actions/runs/47566734033).
+- Artifact: TraderJournal-APK, artifact ID 15951933669.
+- Build includes recurring task CRUD, weekly view, daily statuses, per-day overrides and one-time Android alarms.
+- Planner helper tests: PASS (26/26).
+- MT5 parser tests: PASS.
+- Inline JavaScript syntax and CSS structure: PASS.
+- Device alarm/persistence QA remains in PHASE 24; Notification Snooze remains in PHASE 20.
