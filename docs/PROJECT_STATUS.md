@@ -30,7 +30,7 @@
 - Debug APK: [Actions run 47568442685](https://github.com/kian-irani/trader-apk-project/actions/runs/47568442685) موفق؛ Artifact `15952687686` تولید شد.
 - JavaScript Tests: [Actions run 47568442353](https://github.com/kian-irani/trader-apk-project/actions/runs/47568442353) موفق؛ MT5، Planner، Sleep و Habits اجرا شدند.
 - Release workflow: run `47568442339` فقط در مرحله Restore signing key متوقف شد؛ Secret `KEYSTORE_B64` موجود نیست. این خطا به Debug APK مربوط نیست.
-- برای کامیت‌های بعدی که از GitHub connector ثبت شده‌اند، اجرای خودکار Actions هنوز در دسترس/تأیید نشده است؛ تست جدید Workouts به‌صورت محلی ۱۷/۱۷ موفق شده است.
+- اجرای Actions برای کامیت‌های بعدی هنوز تأیید نشده است؛ تست جدید Workouts به‌صورت محلی ۱۷/۱۷ موفق شده است.
 
 ## ریسک‌ها و بدهی فنی اولیه
 
