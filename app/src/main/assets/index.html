@@ -848,7 +848,7 @@ function renderHabits(){
  let totalScheduled=0,totalDone=0,totalMissed=0;
  habits.forEach(h=>{
   const isArchived=h.archived,box=isArchived?arch:list,entry=logs[today]&&logs[today][h.id],status=isArchived?'archived':!h.enabled?'disabled':Habits.statusForDay(h,logs,today,day,today),stats=Habits.stats(h,logs,dates,dayIndexes,today);
-  totalScheduled+=stats.scheduledDays;totalDone+=stats.done;totalMissed+=stats.missed;
+  if(!isArchived&&h.enabled){totalScheduled+=stats.scheduledDays;totalDone+=stats.done;totalMissed+=stats.missed;}
   const card=mk('div','habit-card'),head=mk('div','habit-head'),title=mk('strong','',h.title),badge=mk('span','habit-status',habitStatusLabel(status));
   head.appendChild(title);head.appendChild(badge);card.appendChild(head);
   const meta=h.type==='binary'?'هدف: انجام روزانه':('هدف: '+fa(h.target)+' '+h.unit);
@@ -870,6 +870,7 @@ function renderHabits(){
   edit.onclick=()=>editHabit(h);toggle.onclick=()=>setHabitEnabled(h,!h.enabled);archive.onclick=()=>setHabitArchive(h,!isArchived);
   controls.appendChild(edit);if(!isArchived)controls.appendChild(toggle);controls.appendChild(archive);card.appendChild(controls);box.appendChild(card);
  });
+ if(!habits.length)list.appendChild(mk('div','nt','هنوز عادتی تعریف نشده است؛ اولین عادت را از فرم بالا اضافه کن.'));if(!habits.some(h=>h.archived))arch.appendChild(mk('div','nt','عادت بایگانی‌شده‌ای وجود ندارد.'));
  $('habitStats').textContent=totalScheduled?'۳۰ روز اخیر: '+fa(totalDone)+' انجام از '+fa(totalScheduled)+' روز برنامه‌ریزی‌شده · '+fa(totalMissed)+' روز ازدست‌رفته':'هنوز روز برنامه‌ریزی‌شده‌ای برای گزارش وجود ندارد.';
 }
 $('hType').onchange=()=>{$('hMeasure').hidden=$('hType').value==='binary'};
