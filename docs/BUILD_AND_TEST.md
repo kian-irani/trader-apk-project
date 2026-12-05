@@ -102,3 +102,17 @@
 - Planner helper tests: PASS (17/17).
 - MT5 parser tests and inline JavaScript syntax: PASS.
 - Android Debug APK for this branch: pending merge-triggered CI.
+
+
+## PHASE 04 one-day rescheduling and Android alarms
+- One-day override helper: PASS; preserves duration, ID and metadata.
+- Original weekly alarm suppression: PASS, including reminders whose lead time falls on the previous weekday.
+- One-time reminder calculation: PASS, including midnight rollover and overdue reminder handling.
+- One-time alarm key is stable per date/task/target time.
+- Android Alarms.java persists fired one-time keys in SharedPreferences to prevent duplicate reminders after WebView reload.
+- Fired one-time alarms are removed; weekly alarms remain; stale pending alarm is cancelled when schedule becomes empty.
+- Planner helper tests: PASS (26/26).
+- MT5 parser tests and inline JavaScript syntax: PASS.
+- Android Debug APK for this branch: pending merge-triggered CI.
+- Notification Snooze action: deferred to PHASE 20.
+- Device-level alarm delivery: deferred to PHASE 24.
