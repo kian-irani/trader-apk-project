@@ -50,9 +50,11 @@ jobs:
             *) echo "::error::Branch must be release/phase-N-vX.Y.Z-preview.N"; exit 1 ;;
           esac
           PHASE="$(printf '%s' "$GITHUB_REF_NAME" | sed -E 's#^release/phase-([0-9]+)-v.*$#\1#')"
-          echo "tag=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "version_name=${VERSION#v}" >> "$GITHUB_OUTPUT"
-          echo "phase=$PHASE" >> "$GITHUB_OUTPUT"
+          {
+            echo "tag=$VERSION"
+            echo "version_name=${VERSION#v}"
+            echo "phase=$PHASE"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
