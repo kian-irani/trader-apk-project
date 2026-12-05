@@ -11,6 +11,7 @@
 ## Local commands
 - MT5 parser tests: `node tests/mt.js`
 - Dashboard helper tests: `node tests/dashboard.js`
+- Planner helper tests: `node tests/planner.js`
 - Android Debug APK: `gradle --no-daemon clean assembleDebug`
 - Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration).
 
@@ -62,3 +63,15 @@
 ### PHASE 03 GitHub Actions
 - Debug APK build: PASS — run 47565031753; artifact 15950189947.
 - Release build: FAIL — run 47565031765; logs confirm KEYSTORE_B64 is missing.
+
+
+## PHASE 04 structured planner checks
+- Added app/src/main/assets/planner.js and tests/planner.js.
+- Planner unit tests: PASS (13/13).
+- Existing MT5 parser tests: PASS.
+- Inline app JavaScript syntax: PASS.
+- CSS structure: PASS.
+- Generated baseline routine conflict scan: PASS (0 conflicts across all seven weekdays).
+- Source checks: structured tasks merge into daily schedule, daily checklist uses stable IDs, backup allowlist includes tasks, reminder lead handles midnight rollover.
+- Android Debug APK for this branch: pending merge-triggered CI.
+- Full device Alarm/interaction QA: pending PHASE 24.
