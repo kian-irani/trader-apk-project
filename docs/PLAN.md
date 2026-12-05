@@ -631,3 +631,12 @@
 - [ ] تکمیل طراحی Native components و ثبت screenshot gallery.
 
 **محدودیت فعلی:** این commitها پوسته و ناوبری Native را ایجاد می‌کنند، اما تمام فرم‌ها، کارت‌ها و محتوای داخلی هنوز WebView هستند. این مرحله را «بازطراحی کامل Native» اعلام نمی‌کنیم؛ مهاجرت محتوای اصلی و تست بصری همچنان جزو همین فاز است.
+
+
+### نتایج CI فاز 29 — commit `12a35a27dd8eb43824e9d6cd02f8b8f0844e15ba`
+
+- [x] Web PWA Validation: run `47581339766` — PASS؛ ۱۱ asset بین `web/` و Android mirror یکسان‌اند.
+- [x] JavaScript Tests: run `47581339760` — PASS؛ تست‌های واحد و Static HTML/CSS، از جمله قرارداد Native navigation bridge، موفق شدند.
+- [x] Trader APK Build: run `47581339745` — PASS؛ `clean assembleDebug` موفق شد. Artifact ID: `15958273381`.
+- [ ] CodeQL Security Analysis: run `47581339717` هنگام ثبت این گزارش هنوز در حال اجراست؛ تا تکمیل آن وضعیت نهایی امنیتی اعلام نمی‌شود.
+- [ ] تست نصب و تعامل واقعی روی Emulator یا Samsung Galaxy A53؛ CI build به‌تنهایی جایگزین Device QA نیست.
