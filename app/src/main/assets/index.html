@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>دستیار زندگی و ترید | Trader Journal</title>
-<meta name="theme-color" content="#0b1420">
+<title>دستیار زندگی و ترید | Life &amp; Trading Assistant</title>
+<meta name="theme-color" content="#76B900"><meta name="description" content="برنامه‌ریزی روزانه، نظم معاملاتی و ژورنال در Android و وب."><meta name="color-scheme" content="dark"><meta property="og:title" content="Life &amp; Trading Assistant"><meta property="og:description" content="برنامه روزانه، نظم معاملاتی و ژورنال در یک تجربه فارسی، سریع و آفلاین‌محور."><meta property="og:image" content="https://kian-irani.github.io/trader-apk-project/icon.svg">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -237,10 +237,23 @@ button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,v
 .habit-value{width:110px;max-width:38%;min-width:80px}
 
 </style>
+<style id="life-trading-visual-system">:root{--bg:#080f12;--sf:#111d20;--ink:#eaf3ec;--mute:#9aada2;--ln:#293b35;--A:#76B900;--C:#2a3931;color-scheme:dark}
+:root[data-theme=light]{--bg:#f3f7f4;--sf:#fff;--ink:#17251d;--mute:#617267;--ln:#d6e1d9;--A:#5b9300;--C:#dce8df;color-scheme:light}
+body{max-width:1080px;padding:22px 24px 64px;background:radial-gradient(ellipse at 88% 0%,rgba(118,185,0,.10),transparent 34%),var(--bg);min-height:100vh}
+.app-header{padding:18px 20px;border:1px solid color-mix(in srgb,var(--A) 25%,var(--ln));border-radius:20px;background:linear-gradient(125deg,#142722,#0e191d);box-shadow:0 18px 50px rgba(0,0,0,.22);position:relative;overflow:hidden}
+.brand-mark{width:54px;height:54px;border-radius:16px;background:rgba(118,185,0,.13);border:1px solid rgba(118,185,0,.4);color:#a3e635}.brand-mark svg{width:34px;height:34px}.eyebrow{color:#a3e635}
+nav{margin:14px 0 18px;padding:7px;gap:5px;border:1px solid var(--ln);border-radius:15px;background:var(--sf);box-shadow:0 10px 28px rgba(0,0,0,.16)}
+nav button{border:1px solid transparent;border-radius:10px;padding:9px 12px;color:var(--mute)}nav button[aria-selected=true]{background:linear-gradient(135deg,#8bd31a,#76b900);border-color:#9be52b;color:#10180b;font-weight:800}
+.box{border-radius:16px;padding:16px 18px;background:linear-gradient(145deg,#14221c,var(--sf));border-color:var(--ln);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+button{border-radius:10px}button.pri{background:linear-gradient(135deg,#8bd31a,#76b900);border-color:#8bd31a;color:#10180b}
+input:focus,select:focus,textarea:focus{border-color:var(--A);box-shadow:0 0 0 3px rgba(118,185,0,.15);outline:none}input[type=checkbox]{accent-color:#76b900}:focus-visible{outline:2px solid #a3e635;outline-offset:3px}
+.app-footer{margin-top:30px;padding:18px 8px;text-align:center;border-top:1px solid var(--ln);color:var(--mute);font-size:12px;line-height:2}.app-footer strong{color:var(--ink)}.app-footer a{color:#a3e635}
+@media(max-width:600px){body{padding:12px 12px 48px}.app-header{padding:13px 12px;border-radius:16px}.brand-mark{width:44px;height:44px}.box{padding:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}</style>
 </head>
 <body>
 <header class="app-header">
- <div class="brand-mark" aria-hidden="true">L<span>+</span></div>
+ <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 33 17 22l8 7 16-18M31 11h10v10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
  <div class="brand-copy"><p class="eyebrow">LIFE &amp; TRADING ASSISTANT</p><h1>دستیار زندگی و ترید</h1><p class="sub">برنامه روزانه، نظم شخصی و ژورنال معاملاتی</p></div>
  <div class="header-chip"><span class="live-dot"></span> XAUUSD</div>
 </header>
@@ -1065,7 +1078,8 @@ function mtUI(){const st=mtS(),o=$('mtopen');o.textContent='';
   b.onclick=()=>{const y=Object.assign({},x,{en:+en.value,sl:+sl.value,flags:(x.flags||[]).concat('ورود یا حد ضرر دستی')});if(!y.en||!y.sl||y.en===y.sl)return;toJournal(y);drop();render();guard()};del.onclick=drop;[en,sl,b,del].forEach(z=>d.appendChild(z));w.appendChild(d)});
  const l=$('mtlog');l.textContent='';st.log.slice(0,30).forEach(x=>{const d=mk('div','nt',(x.ok?'✓ ':'⚠️ ')+jd(x.t)+' '+hm(Math.round(tehM(x.t)))+' · '+x.msg),c=mk('div','',x.text);c.dir='ltr';d.appendChild(c);l.appendChild(d)})}
 $('mton').checked=!cfg.mtoff;$('mton').onchange=()=>{cfg.mtoff=$('mton').checked?0:1;sto('cfg',cfg);mtPull()};
-$('mtperm').onclick=()=>Native.openAccess();
+$('mtperm').hidden=!window.Native;
+$('mtperm').onclick=()=>{if(window.Native)Native.openAccess()};
 $('mtgo').onclick=()=>{const t=Date.now();mtRun($('mttx').value.split('\n').map(x=>x.trim()).filter(Boolean).map((x,i)=>({title:'دستی',text:x,time:t+i})));$('mttx').value=''};
 mtUI();mtStatus();mtPull();setInterval(mtPull,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)mtPull()});
 // weekly alarms for the Android shell, so reminders arrive with the app closed
@@ -1078,10 +1092,13 @@ function syncAlarms(){
  const today=rparse(c,di);
  if(today){Planner.applyOverrides(today.B.concat(today.T),overrides).forEach(x=>{if(!x[6]||!moved.has(x[6]))return;filtered.push(Planner.buildOneTimeReminder(x,nowM(),Date.now(),'once-'+day+'-'+x[6]+'-'+x[0]))})}
  habitStore().forEach(h=>Habits.reminderSchedule(h).forEach(a=>filtered.push(a)));
- Native.setAlarms(JSON.stringify(filtered));
+ const quietActivity=/ورزش|بدنسازی|تمرین|پیاده.?روی|کشش|دمبل|حرکت/i;
+ const safeFiltered=filtered.filter(a=>!(quietActivity.test(String(a.t||''))&&!CLOSED&&winOf(a.m)<3));
+ Native.setAlarms(JSON.stringify(safeFiltered));
 }
 syncAlarms();$('q_go').addEventListener('click',syncAlarms);
 if(window.Native){const b=mk('button','','تست آلارم با برنامه بسته (۲ دقیقه بعد)');b.onclick=()=>{Native.askNotify();Native.testAlarm();$('cap').textContent='برنامه را ببند و ۲ دقیقه صبر کن.'};$('tn').after(b)}setInterval(tick,30000);render();rO();
 </script>
+<footer class="app-footer"><strong>Life &amp; Trading Assistant</strong> · ساخته‌شده توسط <a href="https://github.com/kian-irani" target="_blank" rel="noopener">Kian Irani</a><br><a href="https://github.com/kian-irani/trader-apk-project">کد منبع</a> · <a href="https://t.me/kian_irani_cdn_f">کانال تلگرام</a> · <a href="https://t.me/Kian_irani_t">پشتیبانی</a> · <a href="https://github.com/kian-irani/trader-apk-project/blob/main/DONATE.md">حمایت مالی</a></footer><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{});}</script>
 </body>
 </html>

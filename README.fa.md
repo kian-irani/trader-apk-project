@@ -8,7 +8,7 @@
 [![تست جاوااسکریپت](https://github.com/kian-irani/trader-apk-project/actions/workflows/javascript-tests.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/javascript-tests.yml)
 [![CodeQL](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml)
 
-**[English](README.md) · [نسخه وب](https://kian-irani.github.io/Trader-j-p-w-L/) · [دانلود اندروید](https://github.com/kian-irani/trader-apk-project/releases) · [مستندات](docs/)**
+**[English](README.md) · [نسخه وب](https://kian-irani.github.io/trader-apk-project/) · [دانلود اندروید](https://github.com/kian-irani/trader-apk-project/releases) · [مستندات](docs/)**
 
 </div>
 
@@ -24,7 +24,7 @@
   <b>برنامه‌ریزی</b> ← <b>یادآوری</b> ← <b>اقدام</b> ← <b>ثبت</b> ← <b>بازبینی</b> ← <b>بهبود</b>
 </p>
 
-نسخه اندروید، فارسی‌محور و راست‌چین است و با پوسته سبک WebView و فایل‌های HTML/CSS/JavaScript اجرا می‌شود. نسخه وب یک PWA مستقل در مخزن [Trader-j-p-w-L](https://github.com/kian-irani/Trader-j-p-w-L) نگهداری می‌شود.
+نسخه اندروید، فارسی‌محور و راست‌چین است و با پوسته سبک WebView و فایل‌های HTML/CSS/JavaScript اجرا می‌شود. نسخه وب/PWA در همین مخزن و در پوشه [web/](web/) نگهداری می‌شود.
 
 > **وضعیت پروژه:** توسعه فعال. مخزن اندروید شامل ژورنال معاملاتی، پردازش اعلان‌های MT5، پایه برنامه‌ریز، خواب و عادت‌ها و ماژول در حال تکمیل ورزش است. نسخه وب برنامه‌ای مستقل با ذخیره‌سازی محلی جداگانه است؛ همگام‌سازی خودکار بین وب و اندروید در حال حاضر وجود ندارد.
 
@@ -68,7 +68,7 @@
 <div align="center">
 
 [![نسخه آزمایشی اندروید](https://img.shields.io/badge/Android-نسخه%20آزمایشی-76B900?style=for-the-badge&logo=android&logoColor=white)](https://github.com/kian-irani/trader-apk-project/releases)
-[![نسخه وب](https://img.shields.io/badge/Web-اجرای%20PWA-1F6FEB?style=for-the-badge&logo=pwa&logoColor=white)](https://kian-irani.github.io/Trader-j-p-w-L/)
+[![نسخه وب](https://img.shields.io/badge/Web-اجرای%20PWA-1F6FEB?style=for-the-badge&logo=pwa&logoColor=white)](https://kian-irani.github.io/trader-apk-project/)
 
 </div>
 
@@ -138,3 +138,8 @@ gradle --no-daemon clean assembleDebug
 
 </div>
 </div>
+
+
+## نسخه وب
+
+منبع اصلی نسخه وب در پوشه [`web/`](web/) قرار دارد و از GitHub Pages همین مخزن منتشر می‌شود: https://kian-irani.github.io/trader-apk-project/. فایل‌های Android WebView از همین منبع همگام می‌شوند. داده‌های مرورگر و Android جدا هستند؛ برای انتقال از پشتیبان‌گیری/خروجی برنامه استفاده کنید. [مستندات وب](docs/WEB_PWA.md).

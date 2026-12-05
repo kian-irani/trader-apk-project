@@ -7,7 +7,7 @@
 [![CodeQL](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml)
 [![Latest Preview](https://img.shields.io/github/v/release/kian-irani/trader-apk-project?include_prereleases&label=latest%20preview&color=76B900)](https://github.com/kian-irani/trader-apk-project/releases)
 
-**[فارسی](README.fa.md) · [Web App](https://kian-irani.github.io/Trader-j-p-w-L/) · [Android Releases](https://github.com/kian-irani/trader-apk-project/releases) · [Documentation](docs/)**
+**[فارسی](README.fa.md) · [Web App](https://kian-irani.github.io/trader-apk-project/) · [Android Releases](https://github.com/kian-irani/trader-apk-project/releases) · [Documentation](docs/)**
 
 </div>
 
@@ -21,7 +21,7 @@
   <b>PLAN</b> → <b>REMIND</b> → <b>ACT</b> → <b>RECORD</b> → <b>REVIEW</b> → <b>IMPROVE</b>
 </p>
 
-The Android app is a Persian-first, RTL application built with a lightweight Android WebView shell and local web assets. A separate installable PWA is maintained in [Trader-j-p-w-L](https://github.com/kian-irani/Trader-j-p-w-L).
+The Android app is a Persian-first, RTL application built with a lightweight Android WebView shell and local web assets. The installable Web/PWA is maintained in this same repository under [web/](web/).
 
 > **Project status:** Active development. The Android repository contains a working trading journal, MT5 notification parsing, planner, sleep and habit foundations, and an evolving workout module. The web PWA is a separate application with its own local data store. Cross-device synchronization is not currently provided.
 
@@ -65,7 +65,7 @@ See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](d
 <div align="center">
 
 [![Download Android Preview](https://img.shields.io/badge/Android-Preview%20Releases-76B900?style=for-the-badge&logo=android&logoColor=white)](https://github.com/kian-irani/trader-apk-project/releases)
-[![Open Web App](https://img.shields.io/badge/Web-Open%20PWA-1F6FEB?style=for-the-badge&logo=pwa&logoColor=white)](https://kian-irani.github.io/Trader-j-p-w-L/)
+[![Open Web App](https://img.shields.io/badge/Web-Open%20PWA-1F6FEB?style=for-the-badge&logo=pwa&logoColor=white)](https://kian-irani.github.io/trader-apk-project/)
 
 </div>
 
@@ -134,3 +134,8 @@ The app is intended to remain useful without a donation. If you choose to suppor
 [فارسی](README.fa.md) · [Telegram](https://t.me/kian_irani_cdn_f) · [Support](https://t.me/Kian_irani_t)
 
 </div>
+
+
+## Web application
+
+The canonical browser app is in [`web/`](web/), deployed with GitHub Pages at https://kian-irani.github.io/trader-apk-project/. Android's WebView assets are synchronized from this source. Browser and Android data remain separate; use the in-app backup/export flow to move data. See [Web/PWA documentation](docs/WEB_PWA.md).

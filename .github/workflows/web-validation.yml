@@ -1,0 +1,39 @@
+name: Web PWA Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'app/src/main/assets/**'
+      - 'scripts/sync_web_to_android.py'
+      - '.github/workflows/web-validation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'app/src/main/assets/**'
+      - 'scripts/sync_web_to_android.py'
+      - '.github/workflows/web-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check canonical web assets match Android mirror
+        run: python scripts/sync_web_to_android.py --check
+      - name: Check JavaScript syntax
+        run: for f in web/*.js web/sw.js; do node --check "$f"; done
+      - name: Check Python syntax
+        run: python -m py_compile scripts/sync_web_to_android.py
