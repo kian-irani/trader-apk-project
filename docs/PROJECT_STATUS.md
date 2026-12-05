@@ -131,3 +131,16 @@
 - `actionlint`: تمام فایل‌های `.github/workflows/*.yml` در JavaScript CI.
 - CodeQL: Java/Kotlin با build دستی Gradle و JavaScript/TypeScript.
 - Dependency Review: محدودیت Dependency Graph در بالا ثبت شد.
+
+
+## بازبینی فاز ۲۹ — 2026-12-06
+
+- شاخه فعال بازطراحی Android: `feat/android-native-ux-redesign`.
+- PR #33 همچنان باز و Draft است؛ تا تکمیل مهاجرت صفحات Native نباید ادغام یا Done اعلام شود.
+- اصلاح P1 ناوبری Native در Commit `a9e6bf5b495ec1d174d0928c67006d0fd59b85a0` انجام شد: برچسب‌های پنج مقصد اکنون newline واقعی را جدا می‌کنند و glyph/شکست خط به متن عنوان نشت نمی‌کند.
+- assertion رگرسیون در `tests/static-assets.js` اضافه شد؛ head تأییدشده این تسک `f563874a798fb0c2b20b722e244197b9241c0bab` است.
+- CI روی head فوق: JavaScript syntax/unit tests run `47583298641` PASS؛ Android Debug APK run `47583298621` PASS؛ Web PWA Validation run `47583298674` PASS؛ CodeQL run `47583298603` PASS برای Java/Kotlin و JavaScript/TypeScript.
+- Artifact آزمایشی `TraderJournal-APK` با شناسه `15959246432` ساخته شده و منقضی نشده است. این Artifact، Debug/Test است و امضای Production محسوب نمی‌شود.
+- محدودیت اصلی محصول همچنان پابرجاست: محتوای اصلی صفحات در WebView است. Toolbar و Bottom Navigation بومی به‌تنهایی معیار تجربه Android-first را برآورده نمی‌کنند.
+- اولویت بعدی: Native Dashboard با داده‌های واقعی موجود؛ ساعت/تاریخ Asia/Tehran، وضعیت پنجره بازار، اقدام بعدی، خواب برنامه‌ریزی‌شده و تعداد فعالیت‌ها. مسیرهای ثبت خواب و جزئیات برنامه تا زمان مهاجرت مستقل باید حفظ شوند.
+- Device QA، نصب/ارتقا، چرخه عمر Activity، دسترس‌پذیری و رفتار واقعی روی گوشی هنوز اجرا نشده‌اند و PASS محسوب نمی‌شوند.
