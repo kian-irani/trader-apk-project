@@ -23,7 +23,7 @@ All notable project changes are recorded here. Preview builds are not production
 
 ### Notes
 - This is an unsigned Debug preview for testing only, not a production-signed APK.
-- PHASE 26 remains open for automated HTML/CSS/workflow lint and security/dependency scanning.
+- PHASE 26 was subsequently completed; see the `0.26.0-preview.2` entry and `docs/PLAN.md` for final evidence.
 
 
 ## [0.26.0-preview.2] — 2026-12-05
