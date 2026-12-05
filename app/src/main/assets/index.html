@@ -733,7 +733,7 @@ $('q_ic').onclick=()=>{const c=rcfg(),today_=dk(Date.now()),M=new Map();
   if(x[4])L.push(fold('DESCRIPTION:'+esc(x[4])));L.push('BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M',title.replace('SUMMARY','DESCRIPTION'),'END:VALARM','END:VEVENT')});
  L.push('END:VCALENDAR');$('q_ics').value=L.join('\r\n');$('q_ics').select()};
 const _al=alerts;alerts=function(){_al();const m=nowM(),d=dk(Date.now());RB.forEach(x=>{const k=d+'r'+x[0]+x[2];if(x[0]%1440===m&&!FD[k]){FD[k]=1;note('شروع: '+x[2])}})};
-const KEY=/^(mt|journal|cfg|open|tp|nw|lp|rtc|tasks|rtst\d{4}-\\d{2}-\\d{2}|c[12]|c[0345]\d{4}-\d\d-\d\d|rtd\d{4}-\d\d-\d\d|im\d+_[01])$/;
+const KEY=/^(mt|journal|cfg|open|tp|nw|lp|rtc|tasks|rtst\d{4}-\d{2}-\d{2}|c[12]|c[0345]\d{4}-\d\d-\d\d|rtd\d{4}-\d\d-\d\d|im\d+_[01])$/;
 const keys=()=>Object.keys(localStorage).filter(k=>KEY.test(k));
 function save(name,type,text){if(window.Native){Native.saveFile(name,type,text);return}const a=mk('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('bkx').onclick=()=>{const data={};keys().forEach(k=>data[k]=localStorage.getItem(k));save('trader-backup-'+dk(Date.now())+'.json','application/json',JSON.stringify({app:'trader-journal',v:1,data}));$('bkm').textContent='فایل در پوشه دانلود ذخیره شد. یک نسخه را بیرون از گوشی نگه دار.'};
