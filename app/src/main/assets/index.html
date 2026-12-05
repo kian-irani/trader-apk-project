@@ -691,7 +691,12 @@ function renderPlannerTasks(){
   card.appendChild(meta);card.appendChild(detail);
   const actions=mk('div','planner-task-actions'),edit=mk('button','','ویرایش'),del=mk('button','','حذف');
   edit.onclick=()=>{editingPlannerTask=t.id;$('ptitle').value=t.title;$('pstart').value=plannerTime(t.start);$('pduration').value=t.duration;$('ppriority').value=t.priority;$('pcategory').value=t.category||'personal';$('preminder').value=String(t.reminder);$('pnotes').value=t.notes||'';for(let i=0;i<7;i++)$('pday'+i).checked=t.days.includes(i);$('psave').textContent='ذخیره تغییرات';$('pcancel').hidden=false;$('ptitle').focus()};
-  del.onclick=()=>{if(!confirm('فعالیت «'+t.title+'» حذف شود؟'))return;if(!sto('tasks',plannerTasks().filter(x=>x.id!==t.id))){$('plannerMsg').textContent='حذف فعالیت ذخیره نشد.';return}if(editingPlannerTask===t.id)function renderPlannerWeek(){
+  del.onclick=()=>{if(!confirm('فعالیت «'+t.title+'» حذف شود؟'))return;if(!sto('tasks',plannerTasks().filter(x=>x.id!==t.id))){$('plannerMsg').textContent='حذف فعالیت ذخیره نشد.';return}if(editingPlannerTask===t.id)resetPlannerForm();renderPlannerTasks();renderToday();rbuild();syncAlarms()};
+  actions.appendChild(edit);actions.appendChild(del);card.appendChild(actions);out.appendChild(card);
+ });
+ renderPlannerWeek();
+}
+function renderPlannerWeek(){
  const out=$('plannerWeek');if(!out)return;out.textContent='';
  for(let d=0;d<7;d++){
   const r=rparse(rcfg(),d),rows=r?r.B.concat(r.T).sort((a,b)=>a[0]-b[0]):[],card=mk('div','planner-week-day'),head=mk('div','planner-week-head');
@@ -700,11 +705,6 @@ function renderPlannerTasks(){
   rows.forEach(x=>{const item=mk('div','planner-week-item');item.appendChild(mk('span','planner-week-time',TH(x[0])+'–'+TH(x[1])));item.appendChild(mk('span','',x[2]));card.appendChild(item)});
   out.appendChild(card);
  }
-}
-resetPlannerForm();renderPlannerTasks();renderPlannerWeek();renderToday();rbuild();syncAlarms()};
-  actions.appendChild(edit);actions.appendChild(del);card.appendChild(actions);out.appendChild(card);
- });
- renderPlannerWeek();
 }
 function savePlannerTask(){
  const id=editingPlannerTask||'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),current=editingPlannerTask?plannerTasks().find(x=>x.id===editingPlannerTask):null;
