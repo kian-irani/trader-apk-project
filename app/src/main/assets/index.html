@@ -718,7 +718,7 @@ function sleepLogStore(){const v=sto('sleepLog');return v&&typeof v==='object'&&
 function sleepDateList(){return Array.from({length:7},(_,i)=>dk(Date.now()-i*86400000))}
 function sleepText(min){if(min===null||min===undefined)return '—';return fa(Math.floor(min/60))+' ساعت '+fa(min%60)+' دقیقه'}
 function renderSleep(preserveDate){
- const log=sleepLogStore(),dates=sleepDateList(),allDates=Object.keys(log).sort().reverse(),open=Sleep.getOpenEntry(log,allDates),last=Sleep.latestEntry(log);
+ const log=sleepLogStore(),recentDates=sleepDateList(),allDates=Object.keys(log).sort().reverse(),open=Sleep.getOpenEntry(log,allDates),last=Sleep.latestEntry(log),dates=recentDates.slice();if(open&&!dates.includes(open.date))dates.unshift(open.date);
  const select=$('sleepDate'),previous=preserveDate?select.value:'',chosen=previous&&dates.includes(previous)?previous:open?open.date:last?last.date:dates[0];
  select.textContent='';dates.forEach(d=>{const op=mk('option','',d);op.value=d;select.appendChild(op)});select.value=chosen;
  const entry=Sleep.normalizeEntry(log[chosen]);
@@ -728,7 +728,7 @@ function renderSleep(preserveDate){
  $('sleepStart').disabled=!!open;$('sleepWake').disabled=!open;
  $('sleepBedtime').value=entry?plannerTime(entry.bedtime):'';$('sleepWakeTime').value=entry&&entry.wakeTime!==null?plannerTime(entry.wakeTime):'';
  $('sleepQuality').value=entry&&entry.quality!==null?String(entry.quality):'';$('sleepNotes').value=entry?entry.notes||'':'';
- const summary=Sleep.weeklySummary(log,dates);
+ const summary=Sleep.weeklySummary(log,recentDates);
  $('sleepWeekly').textContent=summary.recordedDays?'۷ روز اخیر: '+fa(summary.recordedDays)+' شب · میانگین '+sleepText(summary.averageMinutes)+' · کیفیت '+(summary.averageQuality===null?'—':fa(summary.averageQuality)+'/۵'):'در ۷ روز اخیر خواب کاملی ثبت نشده است.';
  const hist=Sleep.history(log,dates),out=$('sleepHistory');out.textContent='';
  hist.slice(0,5).forEach(x=>{const row=mk('div','sleep-history-row');row.appendChild(mk('span','',x.date));row.appendChild(mk('strong','',sleepText(x.entry.durationMinutes)));row.appendChild(mk('small','',x.entry.quality===null?'کیفیت ثبت نشده':'کیفیت '+fa(x.entry.quality)+'/۵'));out.appendChild(row)});
