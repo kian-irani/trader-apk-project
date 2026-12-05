@@ -1,7 +1,8 @@
 // UI adapter for the pure workout model. Keeps DOM work separate from workout rules.
 (function(root){
+  function asciiDigits(value){return String(value===undefined?'':value).replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))).replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)));}
   function numberList(value,min,max){
-    const parts=String(value===undefined?'':value).split(/[,،]/).map(x=>x.trim());
+    const parts=asciiDigits(value).split(/[,،]/).map(x=>x.trim());
     if(!parts.length||parts.some(x=>x===''))return null;
     const values=parts.map(Number);
     if(values.some(x=>!Number.isFinite(x)||x<min||x>max))return null;
@@ -102,7 +103,7 @@
       ['wPlanExercise','wEntryExercise'].forEach(id_=>{
         const el=$(id_);if(!el)return;const previous=el.value;el.textContent='';
         const first=mk('option','','انتخاب حرکت');first.value='';el.appendChild(first);
-        exercises.filter(e=>!e.archived).forEach(e=>{const o=mk('option','',e.name);o.value=e.id;el.appendChild(o)});
+        exercises.filter(e=>!e.archived&&(id_!=='wPlanExercise'||e.type==='strength')).forEach(e=>{const o=mk('option','',e.name);o.value=e.id;el.appendChild(o)});
         if(exercises.some(e=>e.id===previous&&!e.archived))el.value=previous;
       });
     }
@@ -195,6 +196,6 @@
     refresh();resetExercise();resetPlan();sessionDate.value=dk(Date.now());renderSessionDraft();bind();
     return {render,refresh};
   }
-  const api={parseStrengthSets,buildSessionEntry,init};
+  const api={asciiDigits,numberList,parseStrengthSets,buildSessionEntry,init};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.WorkoutUI=api;
 })(typeof window!=='undefined'?window:this);
