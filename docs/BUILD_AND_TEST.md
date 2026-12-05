@@ -6,16 +6,16 @@
 - MT5 parser: app/src/main/assets/mt.js.
 - Parser tests: tests/mt.js.
 - Android shell: MainActivity.java, MtListener.java, Alarms.java, Notes.java.
-- Workflows: .github/workflows/android-build.yml and .github/workflows/build.yml.
+- Workflows: `.github/workflows/javascript-tests.yml` (unit tests), `.github/workflows/android-build.yml` (Debug APK on PR/push), `.github/workflows/build.yml` (manual signed Release only).
 
 ## Local commands
 - MT5 parser tests: `node tests/mt.js`
 - Dashboard helper tests: `node tests/dashboard.js`
 - Planner helper tests: `node tests/planner.js`
 - Sleep helper tests: `node tests/sleep.js`
-- Habit helper tests: `node tests/habits.js`
+- Habit helper tests: `node tests/habits.js`\n- Workout helper tests: `node tests/workouts.js`
 - Android Debug APK: `gradle --no-daemon clean assembleDebug`
-- Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration).
+- Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration; GitHub Release workflow is manual-only).
 
 ## Verified test results for PHASE 02
 
@@ -178,3 +178,30 @@
 - Local Node.js execution: PASS (17/17 tests).
 - GitHub Actions execution for the new test suite: pending confirmation after the workflow update.
 - Android UI integration and backup/reminder wiring: pending.
+
+
+## CI root-cause analysis and correction (PHASE 26)
+
+### Verified failure
+- Failed Actions run: [47571345373](https://github.com/kian-irani/trader-apk-project/actions/runs/47571345373).
+- Failed job: `apk` (job ID `145834674696`).
+- Failed step: `Restore signing key`.
+- Exact cause in the job log: GitHub Actions Secret `KEYSTORE_B64` was empty/missing. The Release build itself was skipped; this was not an Android compiler error.
+- On the same observed push, the Debug APK workflow [47571345333](https://github.com/kian-irani/trader-apk-project/actions/runs/47571345333) and JavaScript Tests [47571345278](https://github.com/kian-irani/trader-apk-project/actions/runs/47571345278) succeeded.
+
+### Workflow policy after this change
+- `.github/workflows/build.yml`: manual `workflow_dispatch` only. It validates both `KEYSTORE_B64` and `KEYSTORE_PASS`, decodes the keystore, and verifies alias `trader` before invoking Gradle. A missing/invalid signing secret can fail only a deliberately requested Release run; it cannot fail an ordinary push.
+- `.github/workflows/android-build.yml`: runs on push to `main`, pull requests to `main`, and manual dispatch. Debug APK is independent of signing secrets.
+- `.github/workflows/javascript-tests.yml`: runs MT5, Dashboard, Planner, Sleep, Habits and Workouts unit suites on push and pull request.
+- PR validation for this branch: pending Actions results; do not merge until all required checks are green.
+
+### Local test command set
+```bash
+node tests/mt.js
+node tests/dashboard.js
+node tests/planner.js
+node tests/sleep.js
+node tests/habits.js
+node tests/workouts.js
+gradle --no-daemon clean assembleDebug --stacktrace
+```
