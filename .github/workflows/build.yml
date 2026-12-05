@@ -1,41 +1,66 @@
-name: Build APK
+name: Release APK (manual)
+
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
-  apk:
+  release:
+    name: Build and publish signed Release APK
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - name: Checkout
+        uses: actions/checkout@v5
+
       - name: Test the MT5 notification parser
         run: node tests/mt.js
-      - uses: actions/setup-java@v5
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '8.13'
-      - name: Restore signing key
+          java-version: '17'
+
+      - name: Validate and restore signing key
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
         run: |
-          test -n "$KEYSTORE_B64" || { echo "::error::Secret KEYSTORE_B64 is missing (Settings > Secrets and variables > Actions)"; exit 1; }
-          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/key.jks"
-      - name: Build
+          test -n "$KEYSTORE_B64" || { echo "::error::Missing Actions Secret KEYSTORE_B64. Configure it under Settings > Secrets and variables > Actions."; exit 1; }
+          test -n "$KEYSTORE_PASS" || { echo "::error::Missing Actions Secret KEYSTORE_PASS. Configure it under Settings > Secrets and variables > Actions."; exit 1; }
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/key.jks"
+          test -s "$RUNNER_TEMP/key.jks" || { echo "::error::Decoded keystore is empty."; exit 1; }
+          keytool -list -keystore "$RUNNER_TEMP/key.jks" -storepass "$KEYSTORE_PASS" -alias trader >/dev/null || { echo "::error::Keystore is invalid, password is incorrect, or alias 'trader' is missing."; exit 1; }
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK 35
+        run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Setup Gradle 8.13
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.13'
+
+      - name: Build signed Release APK
         env:
           KS_FILE: ${{ runner.temp }}/key.jks
           KS_PASS: ${{ secrets.KEYSTORE_PASS }}
-        run: gradle :app:assembleRelease --stacktrace
-      - uses: actions/upload-artifact@v7
+        run: gradle --no-daemon :app:assembleRelease --stacktrace
+
+      - name: Upload signed APK
+        uses: actions/upload-artifact@v7
         with:
-          name: TraderJournal-apk
+          name: TraderJournal-release-${{ github.run_number }}
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
-      - name: Publish release
+          retention-days: 30
+
+      - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
