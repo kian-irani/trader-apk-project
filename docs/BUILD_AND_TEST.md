@@ -75,3 +75,10 @@
 - Source checks: structured tasks merge into daily schedule, daily checklist uses stable IDs, backup allowlist includes tasks, reminder lead handles midnight rollover.
 - Android Debug APK for this branch: pending merge-triggered CI.
 - Full device Alarm/interaction QA: pending PHASE 24.
+
+
+## PHASE 04 Android integration build
+- Android Debug APK: PASS — Actions run [47565598489](https://github.com/kian-irani/trader-apk-project/actions/runs/47565598489).
+- Artifact: TraderJournal-APK, artifact ID 15952405096.
+- Build includes planner.js and the structured recurring task UI.
+- Device-level persistence and alarm delivery remain deferred to PHASE 24.
