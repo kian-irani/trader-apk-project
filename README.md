@@ -56,7 +56,7 @@
 | [راهنمای طراحی UI/UX](docs/DESIGN_SYSTEM.md) | استاندارد ظاهر، RTL، اجزا و کنترل کیفیت بصری |
 | [فهرست قابلیت‌ها](docs/FEATURES.md) | تفکیک قابلیت‌های موجود، نیازمند بررسی و برنامه‌ریزی‌شده |
 | [وضعیت پروژه](docs/PROJECT_STATUS.md) | ریسک‌ها، بدهی فنی و اولویت شروع کار |
-| [راهنمای مشارکت](docs/CONTRIBUTING.md) | قواعد شاخه، Commit، تست و Pull Request |
+| [راهنمای مشارکت](docs/CONTRIBUTING.md) | قواعد شاخه، Commit، تست و Pull Request |\n| [مسترپلن جامع](docs/MASTER_ROADMAP.md) | دامنه کامل ۲۸ فاز محصول |\n| [خط پایه ساخت و تست](docs/BUILD_AND_TEST.md) | وضعیت CI، دستورات ساخت و سیاست تست |
 | [راهنمای ساخت APK](README-APK.md) | ساخت و نصب نسخه اندروید |
 
 ## اصول فنی و ایمنی
