@@ -1,0 +1,24 @@
+const H=require('../app/src/main/assets/habits.js');
+let failed=0;function test(name,fn){try{if(!fn())throw new Error('assertion failed');console.log('PASS '+name)}catch(e){failed++;console.error('FAIL '+name+' ['+e.message+']')}}
+const valid={id:'h1',title:'مطالعه',category:'study',type:'measurable',target:20,unit:'صفحه',days:[0,1,2,3,4,5],reminderTime:'19:00'};
+test('normalizes measurable habit',()=>H.normalizeHabit(valid).target===20&&H.normalizeHabit(valid).unit==='صفحه');
+test('rejects missing days and invalid target',()=>H.normalizeHabit({...valid,days:[]})===null&&H.normalizeHabit({...valid,target:0})===null);
+test('deduplicates and sorts weekday schedule',()=>H.normalizeHabit({...valid,days:[4,2,2,0]}).days.join(',')==='0,2,4');
+test('preserves habit creation date',()=>H.normalizeHabit({...valid,createdDate:'2026-12-01'}).createdDate==='2026-12-01');
+test('does not count days before habit creation',()=>{const h=H.normalizeHabit({...valid,createdDate:'2026-12-04'});return H.statusForDay(h,{},'2026-12-03',4,'2026-12-05')==='not-created'&&H.stats(h,{},['2026-12-03'],[4],'2026-12-05').scheduledDays===0});
+test('defaults invalid category safely',()=>H.normalizeHabit({...valid,category:'bad'}).category==='personal');
+test('rejects invalid reminder time',()=>H.normalizeHabit({...valid,reminderTime:'25:00'})===null);
+test('builds weekly reminders only for enabled non-archived habits',()=>{const h=H.normalizeHabit({...valid,reminderTime:'19:30',days:[0,2]});const a=H.reminderSchedule(h);return a.length===2&&a[0].d===0&&a[0].m===1170&&a[1].d===2&&a[0].id==='habit:h1'&&H.reminderSchedule({...h,enabled:false}).length===0&&H.reminderSchedule({...h,archived:true}).length===0});
+test('normalizes valid daily log entry',()=>H.normalizeLogEntry({status:'partial',value:8,note:'ok'}).value===8);
+test('rejects invalid daily status',()=>H.normalizeLogEntry({status:'unknown'})===null);
+test('validates habit log shape for backup',()=>H.validateLog({'2026-12-05':{h1:{status:'done',value:1}}})&&!H.validateLog({'bad-date':{h1:{status:'done'}}}));
+test('stores log without changing previous dates',()=>{const a=H.logEntry({'2026-12-01':{h1:{status:'done',value:20}}},'2026-12-02','h1',{status:'partial',value:8});return !!a['2026-12-01']&&a['2026-12-02'].h1.value===8});
+test('returns rest for inactive weekdays',()=>H.statusForDay(H.normalizeHabit(valid),{},'2026-12-01',6,'2026-12-05')==='rest');
+test('returns missed for past scheduled day without log',()=>H.statusForDay(H.normalizeHabit(valid),{},'2026-12-04',4,'2026-12-05')==='missed');
+test('streak skips planned rest days',()=>{const h=H.normalizeHabit({...valid,days:[0,2,4]}),log={'2026-12-03':{h1:{status:'done'}},'2026-12-01':{h1:{status:'done'}}};return H.streak(h,log,['2026-12-05','2026-12-04','2026-12-03','2026-12-02','2026-12-01'],[5,3,4,1,2],'2026-12-05')===2});
+test('streak counts consecutive scheduled completions',()=>{const h=H.normalizeHabit({...valid,days:[0,1,2,3,4,5,6]}),log={'2026-12-05':{h1:{status:'done'}},'2026-12-04':{h1:{status:'done'}},'2026-12-03':{h1:{status:'done'}}};return H.streak(h,log,['2026-12-05','2026-12-04','2026-12-03'],[5,4,3],'2026-12-05')===3});
+test('current pending day does not break streak',()=>{const h=H.normalizeHabit({...valid,days:[0,1,2,3,4,5,6]}),log={'2026-12-04':{h1:{status:'done'}},'2026-12-03':{h1:{status:'done'}}};return H.streak(h,log,['2026-12-05','2026-12-04','2026-12-03'],[5,4,3],'2026-12-05')===2});
+test('stats exclude rest days and current pending day',()=>{const h=H.normalizeHabit({...valid,days:[4,5]}),log={'2026-12-04':{h1:{status:'done'}},'2026-12-03':{h1:{status:'skipped'}}};const x=H.stats(h,log,['2026-12-05','2026-12-04','2026-12-03'],[5,4,3],'2026-12-05');return x.scheduledDays===1&&x.done===1&&x.restDays===1&&x.pending===1});
+test('monthly trend groups scheduled outcomes',()=>{const h=H.normalizeHabit({...valid,days:[3,4,5]}),log={'2026-12-04':{h1:{status:'done'}},'2026-12-03':{h1:{status:'skipped'}}};const x=H.monthlyTrend(h,log,['2026-12-05','2026-12-04','2026-12-03'],[5,4,3],'2026-12-05');return x[0].month==='2026-12'&&x[0].done===1&&x[0].skipped===1});
+test('archived habit keeps identity and history data',()=>H.normalizeHabit({...valid,archived:true}).archived===true);
+if(failed)process.exitCode=1;

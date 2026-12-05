@@ -13,6 +13,7 @@
 - Dashboard helper tests: `node tests/dashboard.js`
 - Planner helper tests: `node tests/planner.js`
 - Sleep helper tests: `node tests/sleep.js`
+- Habit helper tests: `node tests/habits.js`
 - Android Debug APK: `gradle --no-daemon clean assembleDebug`
 - Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration).
 
@@ -150,3 +151,21 @@
 - MT5 parser tests: PASS.
 - Inline app JavaScript syntax, CSS structure and unique IDs: PASS.
 - Device alarm delivery QA remains in PHASE 24; Notification Snooze remains in PHASE 20.
+
+
+## PHASE 06 habit tracker checks
+- Habit helper tests: PASS (20/20).
+- Sleep helper tests: PASS (15/15).
+- Planner helper tests: PASS (26/26).
+- MT5 parser tests: PASS.
+- Inline app JavaScript syntax: PASS.
+- CSS structure and unique IDs: PASS.
+- Backup validation for habits and per-day habit logs: PASS.
+- Android Debug APK for this branch: pending merge-triggered CI.
+
+
+## JavaScript CI workflow
+- Added `.github/workflows/javascript-tests.yml`.
+- Runs on pushes to main, pull requests targeting main and manual dispatch.
+- Executes MT5, Planner, Sleep and Habits test suites with Node.js 20.
+- Full workflow run result: pending PR validation.
