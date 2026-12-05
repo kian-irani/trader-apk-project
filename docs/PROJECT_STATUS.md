@@ -37,7 +37,7 @@
 - Release از Push عادی جدا و به `workflow_dispatch` محدود شده است.
 - قبل از Gradle Release، وجود هر دو Secret، صحت Base64، خالی‌نبودن فایل Keystore و وجود alias مورد انتظار `trader` بررسی می‌شود.
 - Debug Build به Pull Request اضافه شده تا قبل از ادغام، APK ساخته شود.
-- PR #18 برای head `1142cb0355c6a10222c23e0757e9c030d36717bd`: JavaScript Tests در run `47573043680` موفق؛ Android Debug APK در run `47573043626` موفق و Artifact `15954724057` تولید شد. این شواهد قبل از آخرین به‌روزرسانی Plan هستند؛ commit جدید Plan نیازمند اجرای مجدد PR checks است. ادغام تا تأیید همان head نهایی انجام نمی‌شود.
+- PR #18 برای head `77916fc40345919ecf71d63ebfdc7e48eb39defd`: JavaScript Tests در run `47573170907` موفق؛ Android Debug APK در run `47573170927` موفق و Artifact `15954952339` تولید شد. آخرین Commit Plan/هندآف پس از این اجراها ایجاد شده و نیازمند اجرای مجدد PR checks است. ادغام تا تأیید همان head نهایی انجام نمی‌شود.
 
 ## ریسک‌ها و بدهی فنی اولیه
 
@@ -62,7 +62,7 @@
 - PHASE 05: تکمیل؛ ثبت خواب واقعی، اصلاح دستی، کیفیت، خلاصه هفتگی و یادآوری پیش از خواب پیاده‌سازی شده‌اند؛ تست‌ها و Debug Build موفق‌اند.
 - PHASE 06: تکمیل؛ Habit Tracker دودویی/مقداری، تاریخچه، Streak، آمار، یادآوری و Backup پیاده‌سازی شده‌اند؛ ۲۰ تست اختصاصی، JavaScript CI و Debug APK موفق‌اند.
 - PHASE 07: آغاز؛ مدل تمرین، برنامه هفتگی، ثبت قدرتی/هوازی و تحلیل پایه در `workouts.js` پیاده‌سازی شده و ۱۷ تست محلی موفق‌اند؛ اتصال UI، Backup و یادآور باقی است.
-- PHASE 26: علت شکست Push مشخص شد و اصلاح شد؛ Release اکنون دستی است. PR #18 برای head `1142cb0355c6a10222c23e0757e9c030d36717bd` با JavaScript CI و Debug APK سبز شده؛ پس از آخرین commit مستندات باید checks تکرار و سپس ادغام و Push نهایی تأیید شود.
+- PHASE 26: علت شکست Push مشخص شد و اصلاح شد؛ Release اکنون دستی است. PR #18 برای head `77916fc40345919ecf71d63ebfdc7e48eb39defd` با JavaScript CI و Debug APK سبز شده؛ پس از آخرین commit مستندات باید checks تکرار و سپس ادغام و Push نهایی تأیید شود.
 
 ## یافته تکمیلی ممیزی وب/PWA
 
