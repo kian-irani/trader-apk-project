@@ -6,5 +6,6 @@ test('parses Persian digits and Persian comma',()=>{const x=UI.parseStrengthSets
 test('rejects mismatched rep and weight lists',()=>UI.parseStrengthSets('12,10,8','20,15')===null);
 test('rejects invalid strength values',()=>UI.parseStrengthSets('12,0,8','20')===null&&UI.parseStrengthSets('12,10','-1')===null);
 test('builds valid cardio and walking entries',()=>{const x=UI.buildSessionEntry('walk1','walk',{minutes:'25',distance:'2.4'});return !!x&&x.durationMinutes===25&&x.distanceKm===2.4});
+test('builds cardio entries from Persian digits',()=>{const x=UI.buildSessionEntry('walk1','walk',{minutes:'۲۵',distance:'۲٫۴'});return !!x&&x.durationMinutes===25&&x.distanceKm===2.4});
 test('rejects invalid activity duration and distance',()=>UI.buildSessionEntry('walk1','walk',{minutes:'0',distance:'1'})===null&&UI.buildSessionEntry('walk1','cardio',{minutes:'20',distance:'-1'})===null);
 if(failed)process.exitCode=1;
