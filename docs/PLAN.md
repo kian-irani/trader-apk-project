@@ -157,7 +157,7 @@
 - [x] روزهای قبل از ایجاد عادت از آمار و Missed حذف می‌شوند.
 - [x] نمایش خلاصه عادت‌های امروز روی داشبورد و صفحه مستقل عادت‌ها.
 - [x] یادآوری تکرارشونده Android؛ اعلان هرگز عادت را خودکار Done نمی‌کند.
-- [x] افزودن habits و habitLog به Backup/Restore با اعتبارسنجی.
+- [x] افزودن habits و habitLog به Backup/Restore با اعتبارسنجی.\n- [x] افزودن JavaScript Tests workflow برای اجرای MT5، Planner، Sleep و Habits روی push و pull request.
 - [x] افزودن ۲۰ تست واحد برای مدل، تاریخچه، استریک، روز استراحت، روند و یادآوری.
 - [ ] Android Debug APK و تست عدم رگرسیون روی Planner، Sleep و MT5 در انتظار CI.
 
