@@ -417,7 +417,7 @@
 - [ ] تکمیل راهنمای MT5، Backup/Restore، Privacy و نصب/ارتقا.
 - [x] افزودن سیاست به‌روزرسانی README فارسی/انگلیسی و انتشار مرحله‌ای؛ ایجاد Skill اجرایی در `.github/skills/github-project-phase-delivery/SKILL.md`.
 - [ ] ایجاد Changelog نسخه‌ای پس از انتشار واقعی PHASE 26.
-- [x] تعریف Version Name و الگوی افزایش Preview: `0.<phase>.0-preview.<sequence>`؛ Gradle از `APP_VERSION_NAME` پشتیبانی می‌کند. Version Code از `GITHUB_RUN_NUMBER` تولید می‌شود.
+- [x] تعریف Version Name و الگوی افزایش Preview: `0.<phase>.0-preview.<sequence>`؛ Gradle از `APP_VERSION_NAME` پشتیبانی می‌کند. Version Code با `GITHUB_RUN_ID` سراسری و در محدوده مجاز Android تولید می‌شود تا بین Workflowهای جداگانه برخورد/عقب‌گرد نداشته باشد.
 - [ ] تهیه Release Notes از Commitها و تسک‌های تکمیل‌شده؛ Release Note فاز 26 باید پیش از اولین انتشار به شاخه release اضافه شود.
 - [ ] ساخت APK امضاشده فقط با Secret امن و ثبت Artifact.
 - [ ] تست نصب تازه، ارتقا از نسخه قبلی و حفظ داده.
