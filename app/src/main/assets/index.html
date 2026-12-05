@@ -158,6 +158,14 @@ button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,v
 #subnav button[aria-selected=true]{border-color:var(--A);background:color-mix(in srgb,var(--A) 14%,var(--sf));color:var(--A);font-weight:800}
 @media(max-width:360px){#nav{gap:3px}#nav button{font-size:10px;padding-inline:1px}#subnav button{min-width:58px;padding-inline:9px}}
 
+
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+.summary-item{min-width:0;padding:11px 9px;border:1px solid var(--ln);border-radius:14px;background:var(--sf);display:flex;flex-direction:column;gap:3px}
+.summary-item span{font-size:10px;color:var(--mute);line-height:1.5}
+.summary-item strong{font-size:14px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.summary-item small{font-size:9px;color:var(--mute)}
+@media(max-width:360px){.summary-grid{gap:5px}.summary-item{padding:9px 6px}.summary-item strong{font-size:12px}.summary-item span{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -187,6 +195,11 @@ button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,v
   <div class="focus-meta"><span class="focus-kicker" id="nextLabel">اقدام بعدی</span><span class="focus-clock" id="nextTime">در حال محاسبه…</span></div>
   <strong id="nextTitle">برنامه امروز</strong>
   <span class="focus-arrow" aria-hidden="true">←</span>
+ </div>
+ <div class="summary-grid" aria-label="خلاصه وضعیت امروز">
+  <div class="summary-item"><span>خواب برنامه‌ریزی‌شده</span><strong id="sumSleep">—</strong><small>طبق روتین ثبت‌شده</small></div>
+  <div class="summary-item"><span>فعالیت‌های امروز</span><strong id="sumActivities">—</strong><small>برنامه ثبت‌شده</small></div>
+  <div class="summary-item"><span>وضعیت سشن</span><strong id="sumSession">—</strong><small>بر اساس ساعت تهران</small></div>
  </div>
  <div class="bn" id="gd0"></div>
  <h2>برنامه امروز</h2><div id="sched"></div>
@@ -393,7 +406,7 @@ function guard(){const T=today(),R=T.reduce((s,e)=>s+e.r,0),P=T.reduce((s,e)=>s+
  let ss='';if(w<3){const c=sessCount(w);ss=' · این جلسه: '+fa(c)+'/'+fa(cfg.ms)+' معامله'}
  txt+=(txt?' ':'')+'امروز '+fa(T.length)+' معامله، '+rs(R)+'R ('+rs(P)+'٪)، ضرر '+fa(L)+'/'+fa(cfg.ml)+ss;
  ['gd0','gd1','gd2'].forEach(i=>{$(i).textContent=txt;$(i).className='bn'+(stop?' stop':warn?' warn':'')})}
-function tick(){const t=Date.now(),m=nowM(),w=winOf(m);$('clock').textContent=hm(m);$('todayDate').textContent=new Intl.DateTimeFormat('fa-IR',{timeZone:TZ,weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(t);$('bk').textContent='ساعت سرور بروکر (GMT+'+fa(cfg.gmt)+'): '+hm(brM(t));pin.style.left=m/14.4+'%';
+function tick(){const t=Date.now(),m=nowM(),w=winOf(m);$('sumSession').textContent=CLOSED?'تعطیل':w<3?WN[w]:'خارج از پنجره';$('clock').textContent=hm(m);$('todayDate').textContent=new Intl.DateTimeFormat('fa-IR',{timeZone:TZ,weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(t);$('bk').textContent='ساعت سرور بروکر (GMT+'+fa(cfg.gmt)+'): '+hm(brM(t));pin.style.left=m/14.4+'%';
  let s;if(CLOSED)s='بازار طلا امروز تعطیل است (شنبه و یکشنبه)';else if(w<3)s='در '+WN[w]+'؛ ورود فقط با تأیید کامل';else{const nx=[W1,W3].find(x=>x>m),nt=nx===undefined?W1:nx,df=(nx===undefined?nt+1440:nt)-m;s='خارج از پنجره: ورود جدید ممنوع · پنجره بعدی '+hm(nt)+' ('+fa(df/60|0)+' ساعت و '+fa(df%60)+' دقیقه)'}
  if(!CLOSED){if(cfg.pm){const z=ZONES.find(z=>inZ(m,z));if(z)s+=' · درجه زمانی '+z[2]}
   const tps=activeTP(),tn=tps.find(x=>x>m);if(tn!==undefined)s+=' · تایم‌پوینت بعدی '+hm(tn);if(tps.some(x=>Math.abs(x-m)<=5))s+=' · نزدیک تایم‌پوینت: ورود جدید نه';
@@ -583,7 +596,7 @@ function rparse(c,di){const W=P(c.w),S0=P(c.s),a=P(c.l1),b=P(c.l2),u=P(c.u1),v=P
  const B=genDay(di,W,S,a,b,u,v,wk);
  const T=[];c.t.split('\n').forEach(l=>{const p=l.split('|').map(x=>x.trim());if(p.length<4)return;const s=P(p[2]),e=P(p[3]);if(s===null||e===null)return;const ds=/هر/.test(p[1])?[0,1,2,3,4,5,6]:[...p[1]].filter(x=>DN.includes(x)).map(x=>DN.indexOf(x));if(ds.includes(di))T.push([s,e<=s?e+1440:e,p[0],0,'',1])});
  return{B,T,W,S,sl:((W-S0)%1440+1440)%1440/60,win:di<2?[]:[[a,b],[u,v]],wk,gym}}
-function renderToday(){const r=rparse(rcfg(),wdi(dk(Date.now())));if(!r)return;S=r.B.concat(r.T).sort((x,y)=>x[0]-y[0]).map(x=>[x[0],x[2],x[4],x[3],x[1]]);
+function renderToday(){const r=rparse(rcfg(),wdi(dk(Date.now())));if(!r){$('sumSleep').textContent='تنظیم نشده';$('sumActivities').textContent='۰';return}S=r.B.concat(r.T).sort((x,y)=>x[0]-y[0]).map(x=>[x[0],x[2],x[4],x[3],x[1]]);$('sumSleep').textContent=fa(ro(r.sl))+' ساعت';$('sumActivities').textContent=fa(S.length)+' فعالیت';
  $('sched').textContent='';S.forEach(x=>{const d=mk('div','row'+(x[3]?' trade':''));d.appendChild(mk('span','t',hm(x[0])+'–'+hm(x[4])));const t=mk('span','',x[1]);if(x[2]){const n=mk('small','',x[2]);n.style.cssText='display:block;color:var(--mute);font-weight:400;font-size:13px';t.appendChild(n)}d.appendChild(t);$('sched').appendChild(d)});
  $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:''}
 function rbuild(){const c=rcfg(),di=wdi(dk(Date.now())),r=rparse(c,di);if(!r){$('q_out').textContent='ساعت‌ها کامل نیست.';return}
