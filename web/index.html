@@ -595,7 +595,13 @@ function goSection(i){
 GROUPS.forEach((g,i)=>{const b=mk('button','',g.name);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>{const target=g.sections[0];history.pushState(target,'');goSection(target)};$('nav').appendChild(b)});
 SECTION_NAMES.forEach((n,i)=>{const b=mk('button','',n);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>goSection(i);$('subnav').appendChild(b)});
 goSection(0);
-window.TraderApp={navigate:goSection,syncNative:()=>{if(window.Native&&typeof Native.sectionChanged==='function')Native.sectionChanged(0)}};
+function syncNativeDashboard(){
+ if(!window.Native||typeof Native.dashboard!=='function')return;
+ const read=id=>{const el=$(id);return el?el.textContent.trim():''};
+ const data={clock:read('clock'),date:read('todayDate'),market:read('state'),nextLabel:read('nextLabel'),nextTitle:read('nextTitle'),nextTime:read('nextTime'),sleep:read('sumSleep'),activities:read('sumActivities'),session:read('sumSession'),sleepState:read('sleepState')};
+ try{Native.dashboard(JSON.stringify(data))}catch(_){}
+}
+window.TraderApp={navigate:goSection,syncNative:()=>{if(window.Native&&typeof Native.sectionChanged==='function')Native.sectionChanged(0);syncNativeDashboard()}};
 SEG.forEach(s=>{const i=mk('i');i.style.width=(s[1]-s[0])/14.4+'%';i.style.background=s[2]==='A'?'var(--A)':'var(--C)';$('tl').appendChild(i)});
 const pin=mk('div','pin');$('tl').appendChild(pin);
 WN.forEach(w=>$('fw').appendChild(mk('option','',w)));MK.forEach(w=>$('fm').appendChild(mk('option','',w)));
@@ -629,7 +635,7 @@ function tick(){const t=Date.now(),m=nowM(),w=winOf(m);$('sumSession').textConte
  const {activeIndex:active,nextActivity:focus}=Dashboard.getNextActivity(S,m);
  [...$('sched').children].forEach((el,i)=>el.classList.toggle('cur',i===active));
  if(focus){$('nextLabel').textContent=active>=0?'بعد از فعالیت فعلی':'اقدام بعدی';$('nextTitle').textContent=focus[1];$('nextTime').textContent=hm(focus[0])+' · '+fa(Math.max(0,focus[4]-focus[0]))+' دقیقه'}else{$('nextTitle').textContent='برنامه‌ای ثبت نشده';$('nextTime').textContent='از بخش روتین‌ساز برنامه بساز'}
- guard();alerts()}
+ guard();alerts();syncNativeDashboard()}
 
 function stats(a){const n=a.length,s=a.reduce((x,e)=>x+e.r,0),gw=a.filter(e=>e.r>0).reduce((x,e)=>x+e.r,0),gl=-a.filter(e=>e.r<0).reduce((x,e)=>x+e.r,0);let c=0,pk=0,dd=0;a.forEach(e=>{c+=e.r;pk=Math.max(pk,c);dd=Math.max(dd,pk-c)});return{n,s,wr:n?a.filter(e=>e.r>0).length/n:0,ex:n?s/n:0,pf:gl?gw/gl:(gw?Infinity:0),dd}}
 function render(){
@@ -811,7 +817,7 @@ function rparse(c,di){const W=P(c.w),S0=P(c.s),a=P(c.l1),b=P(c.l2),u=P(c.u1),v=P
  T.push(...Planner.tasksForDay(sto('tasks')||[],di));return{B,T,W,S,sl:((W-S0)%1440+1440)%1440/60,win:di<2?[]:[[a,b],[u,v]],wk,gym}}
 function renderToday(){const day=dk(Date.now()),overrides=getTaskOverrides()[day]||{},r=rparse(rcfg(),wdi(day));if(!r){$('sumSleep').textContent='تنظیم نشده';$('sumActivities').textContent='۰';renderSleep();renderHabits();return}const rows=Planner.applyOverrides(r.B.concat(r.T),overrides);S=rows.map(x=>[x[0],x[2],x[4],x[3],x[1]]);const summary=Dashboard.getSummary({plannedSleepHours:r.sl,activityCount:S.length,sessionIndex:winOf(nowM()),sessionNames:WN,marketClosed:CLOSED});$('sumSleep').textContent=summary.sleepHours===null?'تنظیم نشده':fa(ro(summary.sleepHours))+' ساعت';$('sumActivities').textContent=fa(summary.activityCount)+' فعالیت';$('sumSession').textContent=summary.sessionLabel;
  $('sched').textContent='';S.forEach(x=>{const d=mk('div','row'+(x[3]?' trade':''));d.appendChild(mk('span','t',hm(x[0])+'–'+hm(x[4])));const t=mk('span','',x[1]);if(x[2]){const n=mk('small','',x[2]);n.style.cssText='display:block;color:var(--mute);font-weight:400;font-size:13px';t.appendChild(n)}d.appendChild(t);$('sched').appendChild(d)});
- $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:'';renderSleep();renderHabits()}
+ $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:'';renderSleep();renderHabits();syncNativeDashboard()}
 function rbuild(){
  const c=rcfg(),di=wdi(dk(Date.now())),r=rparse(c,di);
  if(!r){$('q_out').textContent='ساعت‌ها کامل نیست.';return}
