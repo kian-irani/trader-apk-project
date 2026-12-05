@@ -437,13 +437,13 @@
 
 ## وضعیت نشست و تحویل به ایجنت بعدی
 
-- **Branch فعلی:** `docs/phase26-handoff-reconciled`؛ PR تمیز #25 باز است: https://github.com/kian-irani/trader-apk-project/pull/25 .
-- **PR قبلی #24:** به‌علت تعارض تاریخچه بسته شد؛ هیچ تغییر آن حذف نشده و تغییرات موردنیاز در شاخه تمیز #25 بازاعمال شده‌اند.
-- **آخرین main مبنا:** `b0a924d7bc2879ab0a46e2657c67e149d0901e5d`؛ آخرین SHA شاخه PR #25 برابر `690c313526cd15a85c92c7bc3189b1238555d161` است.
-- **CI روی کد قبل از تغییرات مستنداتی:** JavaScript run `47575712601` PASS، Android Debug run `47575712572` PASS، CodeQL run `47575712565` PASS روی SHA `20729cf4af7ed127006f45b6e73572cba036d77c`. پس از این SHA فقط اسناد تغییر کرده‌اند؛ PR جدید باید CI را روی head خودش دریافت کند.
+- **Branch فعلی:** `feat/phase07-workout-date-validation`.
+- **PR فعال:** #26 — https://github.com/kian-irani/trader-apk-project/pull/26 ؛ head تأییدشده فعلی `b82e331dcf7c93f724d80806ab72c0442fd3168b`. پس از Commit این به‌روزرسانی Plan، CI باید روی head جدید دوباره بررسی شود.
+- **PR مستندات #25:** با merge commit `144bce9b0b0a0d80a8dc5a142ce208b4f593321c` ادغام شد. PR قدیمی #24 به‌دلیل تعارض تاریخچه بسته شد.
 - **PHASE 26:** تکمیل‌شده؛ PRهای #18 تا #21 ادغام و دو Preview `v0.26.0-preview.1/.2` منتشر شده‌اند. Dependency Review به‌علت غیرفعال/پشتیبانی‌نشدن Dependency Graph محدودیت مستند دارد.
-- **Skill مشترک:** `.github/skills/github-project-phase-delivery/SKILL.md`؛ قوانین گزارش هر ۳ تسک و بازبینی مستمر Plan باید در آن و Plan باقی بماند.
-- **مشکل جدید PHASE 07:** Backup در `index.html` از whitelist استفاده می‌کند و کلیدهای ورزش را نمی‌پذیرد؛ `workouts.js` نیز هنوز در HTML بارگذاری نشده و UI ورزش وجود ندارد.
-- **تسک بعدی دقیق:** PHASE 07.1 — سخت‌کردن اعتبارسنجی تاریخ در `app/src/main/assets/workouts.js`؛ فقط تاریخ تقویمی واقعی ISO پذیرفته شود و تست‌های leap-year، ماه/روز نامعتبر اضافه شوند.
-- **تست مدل:** `tests/workouts.js` در JavaScript workflow اجرا می‌شود؛ UI و Backup هنوز متصل نیستند.
-- **Device QA:** هنوز انجام نشده؛ در PHASE 24 باید روی دستگاه/شبیه‌ساز اجرا و شواهد ثبت شود.
+- **PHASE 07.1:** تکمیل؛ اعتبارسنجی تقویمی Gregorian در `workouts.js` و سه تست مرزی افزوده شد؛ تست‌های Workouts از ۱۷ به ۲۰ رسیدند.
+- **CI روی head `b82e331dcf7c93f724d80806ab72c0442fd3168b`:** JavaScript run `47576954961` PASS؛ Android Debug run `47576954933` PASS؛ CodeQL دو زبان run `47576954977` PASS.
+- **Commitهای PHASE 07.1:** `28a899909501c803e680e656e252a11f1ec76862`، `e91b67c6491cce860cfdcfbdb7e5241a01216fcd`، `2734f59592d7f43dfc820b1876338ff30ec14505`، `e262cecd7bd3a648d97619776aace8ce4ef7a513`؛ ثبت شواهد و اصلاح handoff در Plan/Status/Features.
+- **محدودیت‌های باز PHASE 07:** UI ورزش در `index.html` وجود ندارد و `workouts.js` هنوز بارگذاری نمی‌شود؛ Backup whitelist کلیدهای `exercises`، `workoutPlans` و `workoutSessions` را نمی‌شناسد؛ یادآور تمرین متصل نشده است.
+- **تسک بعدی دقیق:** PHASE 07.2 — ممیزی nav/subnav و الگوی صفحه عادت‌ها در `app/src/main/assets/index.html`؛ سپس بارگذاری `workouts.js` و ساخت UI ورزش شامل کاتالوگ حرکت، فرم برنامه هفتگی و ثبت جلسه قدرتی/هوازی. در همین تسک فقط UI/اتصال مدل را بساز؛ ذخیره‌سازی و Backup طبق 07.3 و 07.4 جداگانه انجام شوند.
+- **Device QA:** هنوز انجام نشده؛ تعاملات، Alarm و reboot باید در PHASE 24 روی دستگاه/شبیه‌ساز واقعی بررسی شوند.
