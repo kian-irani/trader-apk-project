@@ -47,3 +47,14 @@ Branch: ui/design-system-refresh
 - Journal edit action routes to the Journal subpage: source-level check PASS.
 - MT5 parser suite: PASS; parser source unchanged.
 - Android Debug APK and live WebView interaction test: pending CI/device verification.
+
+
+## Five-tab navigation runtime simulation (2026-12-05)
+- Main navigation buttons: 5 — PASS.
+- Secondary navigation buttons: 8 — PASS.
+- Home, Trading, Positions and Reports selection: PASS.
+- Only the selected legacy section remains visible: PASS.
+- Subnavigation visibility and selected states: PASS.
+- Browser history and journal-edit routing: source-level checks PASS.
+- MT5 parser suite and inline JavaScript syntax: PASS.
+- Android Debug APK for this navigation branch: pending merge-triggered CI.
