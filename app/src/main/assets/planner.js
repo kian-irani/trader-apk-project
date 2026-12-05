@@ -35,7 +35,7 @@
     return (Array.isArray(rows)?rows:[]).map(row=>{
       if(!Array.isArray(row)||!row[6]||!map[row[6]])return Array.isArray(row)?row.slice():row;
       const start=Number(map[row[6]].start),duration=Number(row[1])-Number(row[0]);
-      if(!Number.isInteger(start)||start<0||start>2879||!Number.isFinite(duration)||duration<=0)return row.slice();
+      if(!Number.isInteger(start)||start<0||start>1439||!Number.isFinite(duration)||duration<=0)return row.slice();
       const next=row.slice();next[0]=start;next[1]=start+duration;return next;
     }).sort((a,b)=>a[0]-b[0]);
   }
