@@ -585,12 +585,14 @@
 - [x] اصلاح تکرار نام «گزارش» در زیرناوبری به «آمار» و افزودن تست ایستا برای جلوگیری از بازگشت این تکرار. بازطراحی کامل ناوبری در Android هنوز باز است.
 
 ### تسک بعدی P1 — داشبورد Native با داده زنده
-- [ ] افزودن لایه نمایش Native برای مقصد «خانه» در MainActivity؛ مقصدهای دیگر فعلاً WebView بمانند.
-- [ ] افزودن قرارداد Bridge محدود برای ارسال فقط داده‌های نمایشی داشبورد از DOM فعلی: ساعت/تاریخ تهران، وضعیت پنجره بازار، عنوان/زمان اقدام بعدی، خواب برنامه‌ریزی‌شده، تعداد فعالیت و وضعیت سشن.
-- [ ] طراحی کارت‌های بومی با RTL، typography و touch target مناسب؛ افزودن مسیر روشن «جزئیات برنامه و خواب» به صفحه Home موجود در WebView تا هیچ قابلیت ویرایشی حذف نشود.
-- [ ] همگام‌سازی داده هنگام بارگذاری، هر tick و تغییر برنامه؛ داده ثابت/ساختگی ممنوع.
-- [ ] افزودن تست قرارداد Bridge و static regression؛ اجرای کل تست JavaScript، Web Validation، Android Debug APK و CodeQL.
-- [ ] به‌روزرسانی PROJECT_STATUS.md، FEATURES.md، ARCHITECTURE.md و گزارش تسک پس از نتیجه CI.
+- [x] افزودن لایه نمایش Native برای مقصد «خانه» با کلاس NativeDashboard و نمایش/پنهان‌سازی کنترل‌شده؛ مقصدهای دیگر فعلاً WebView می‌مانند.
+- [x] افزودن قرارداد Bridge محدود و خواندنی برای ساعت/تاریخ تهران، وضعیت پنجره بازار، اقدام بعدی، خواب برنامه‌ریزی‌شده، تعداد فعالیت و وضعیت سشن.
+- [x] طراحی کارت‌های بومی RTL با touch target مناسب و مسیر «جزئیات برنامه، خواب و چک‌لیست»؛ قابلیت‌های ویرایشی موجود در WebView حفظ شدند.
+- [x] همگام‌سازی داده هنگام بارگذاری و هر tick از DOM فعلی؛ هیچ داده ثابت یا معاملاتی ساختگی اضافه نشد.
+- [x] تست‌های قرارداد Bridge و Static Regression اضافه شدند؛ JavaScript Tests run 47583872356 PASS، Web PWA Validation run 47583872369 PASS، Android Debug APK run 47583872329 PASS؛ Artifact 15960005469 موجود و منقضی‌نشده است.
+- [ ] CodeQL run 47583872295: تحلیل Java/Kotlin هنوز در حال اجراست؛ تا نتیجه نهایی بسته نمی‌شود.
+- [ ] به‌روزرسانی PROJECT_STATUS.md، FEATURES.md، ARCHITECTURE.md و گزارش نهایی پس از نتیجه CodeQL.
+- [ ] تست تعاملی و بصری روی Emulator یا دستگاه واقعی؛ CI جایگزین Device QA نیست.
 **معیار پذیرش:** مقصد Home یک صفحه Native واقعی نشان دهد؛ اعداد و وضعیت از داده‌های واقعی UI فعلی بیایند؛ سایر مقصدها و همه عملیات ثبت خواب/برنامه بدون تغییر کار کنند؛ مسیر بازگشت از جزئیات به داشبورد پایدار باشد.
 **فایل‌های مورد انتظار:** MainActivity.java، index.html، tests/static-assets.js و مستندات وضعیت/معماری.
 **ریسک/حفاظت داده:** هیچ کلید localStorage، schema یا داده‌ای جابه‌جا/پاک نشود؛ Bridge فقط داده خواندنی و محدود به صفحه داخلی باشد.
@@ -723,3 +725,15 @@
 - CodeQL JavaScript/TypeScript و Java/Kotlin: PASS — run `47583298603`.
 - وضعیت PR #33: باز و Draft؛ ادغام نشده است.
 - **تسک بعدی P1:** مهاجرت تدریجی داشبورد خانه به اجزای Native Android، با اتصال به داده‌های واقعی موجود (ساعت/تاریخ تهران، پنجره بازار، اقدام بعدی، خواب برنامه‌ریزی‌شده و شمار فعالیت‌ها) و حفظ مسیرهای ثبت خواب/برنامه در ماژول WebView تا مهاجرت مستقل آن‌ها.
+
+
+### گزارش اجرای داشبورد Native — 2026-12-06
+- کلاس بومی جدید: app/src/main/java/ir/trader/journal/NativeDashboard.java (Commit 2afaee4a8b84d597c55a4a9a66a2adbcc348693b).
+- MainActivity: صفحه Native خانه، toggle بین داشبورد و WebView جزئیات، Bridge داده و Back به داشبورد (Commits 7b99f1ca1367d814e436c894d8d325d85bcad84e و 61f21e7864224c69cef04c24c6842de3beb44790).
+- داده زنده از UI به Native: Commit 3947c613ca37b009711f7ff0230e4cf8b151707c؛ mirror canonical web/index.html همگام شد در Commit 6d6edddc11d448761e5a3d3bcae4c2e7455b2994.
+- تست Bridge و Back navigation: Commit 4ce149fd4a0409086cb574b4ed54b43b80250316.
+- JavaScript Tests: run 47583872356 PASS.
+- Web PWA Validation: run 47583872369 PASS؛ خطای mirror stale از runهای قبلی ریشه‌یابی و با sync web/index.html اصلاح شد.
+- Android Debug APK: run 47583872329 PASS؛ Artifact 15960005469 موجود و منقضی‌نشده.
+- CodeQL: run 47583872295؛ تحلیل JS PASS و تحلیل Java/Kotlin هنوز در حال اجرا هنگام ثبت این گزارش.
+- محدودیت: Device QA بصری/تعامل واقعی هنوز انجام نشده؛ PR #33 Draft باقی می‌ماند.
