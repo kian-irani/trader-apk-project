@@ -357,9 +357,15 @@
 - [ ] Export و حذف داده توسط کاربر.
 - [ ] مستند سیاست حریم خصوصی.
 
-## PHASE 23 — Web و PWA
-- [ ] تعیین منبع canonical کد مشترک.
-- [ ] طراحی Responsive برای Web.
+## PHASE 23 — Web و PWA | P2
+- [ ] تعیین منبع canonical کد مشترک بین Android و Web.
+- [ ] طراحی Responsive برای Web و عرض‌های کوچک/بزرگ.
+- [ ] تکمیل Manifest شامل نام، آیکون، رنگ، display mode و start URL.
+- [ ] پیاده‌سازی Service Worker با cache versioning و سیاست به‌روزرسانی امن.
+- [ ] تست نصب‌پذیری PWA و مسیر offline.
+- [ ] مشخص‌کردن قابلیت‌های اختصاصی Android؛ Notification Listener در Web در دسترس نیست.
+- [ ] تست Export/Import و حفظ سازگاری داده بین Web و Android.
+- [ ] بررسی امنیت origin، cache و داده‌های حساس در مرورگر.
 
 ## PHASE 24 — تست و کنترل کیفیت | P0
 - [ ] ساخت ماتریس تست برای محاسبات ریسک، حجم، P/L، R، DD و منطقه زمانی.
@@ -386,8 +392,9 @@
 - [x] بررسی Job و لاگ واقعی شکست Release؛ علت ریشه‌ای: Workflow انتشار روی هر Push اجرا می‌شد و Secret `KEYSTORE_B64` وجود نداشت.
 - [x] محدودکردن Release امضاشده به اجرای دستی کنترل‌شده؛ Push عادی نباید به Keystore وابسته باشد.
 - [x] افزودن اجرای Debug Build به Pull Request و حفظ اجرای JavaScript Tests روی Pull Request و Push به main.
-- [ ] اجرای تمام تست‌ها: MT5، Dashboard، Planner، Sleep، Habits و Workouts.
-- [ ] افزودن Lint/Validation برای JavaScript، HTML/CSS، Gradle و فایل‌های Workflow.
+- [ ] اجرای تمام تست‌ها روی PR نهایی: MT5، Dashboard، Planner، Sleep، Habits و Workouts؛ workflow اکنون هر شش مجموعه را اجرا می‌کند.
+- [x] افزودن اعتبارسنجی نحوی تمام فایل‌های JavaScript مستقل در CI با `node --check`.
+- [ ] افزودن Lint/Validation برای HTML/CSS، Gradle و فایل‌های Workflow.
 - [ ] اطمینان از اینکه Android Debug APK بدون Secret ساخته می‌شود.
 - [x] افزودن اعتبارسنجی وجود هر دو Secret و صحت Keystore/alias پیش از Gradle Release.
 - [ ] جلوگیری از انتشار Release در صورت شکست تست یا Build.
@@ -413,6 +420,8 @@
 - **شاخه کاری:** `chore/ci-stability-agent-handoff`؛ تغییرات باید در همین شاخه/PR ادامه یابد.
 - **هدف فعال:** PHASE 26 — جداکردن Release امضاشده از Push عادی، فعال‌کردن Debug Build روی Pull Request، اجرای CI و ثبت شواهد.
 - **تغییرات انجام‌شده:** `.github/workflows/build.yml` فقط دستی اجرا می‌شود و Secretها/keystore/alias را پیش از Gradle اعتبارسنجی می‌کند؛ `.github/workflows/android-build.yml` اکنون روی Pull Request نیز Debug APK می‌سازد؛ مستندات و قوانین ایجنت به‌روز شده‌اند.
-- **اقدام بعدی دقیق:** ایجاد Pull Request از همین شاخه به `main`، انتظار برای `JavaScript Tests` و `Trader APK Build`، بررسی لاگ هر Job و رفع هر خطا؛ ادغام فقط پس از سبزشدن هر دو.
+- **PR:** [#18](https://github.com/kian-irani/trader-apk-project/pull/18) باز است.
+- **تغییر تکمیلی CI:** `javascript-tests.yml` اکنون `dashboard.js` را هم اجرا می‌کند و پیش از تست‌ها تمام فایل‌های JS مستقل را با `node --check` اعتبارسنجی می‌کند.
+- **اقدام بعدی دقیق:** بررسی اجرای جدید PR پس از Commit فعلی؛ اطمینان از سبزشدن `JavaScript Tests` و `Trader APK Build`، بررسی لاگ‌ها و رفع هر خطا. ادغام فقط پس از سبزشدن هر دو.
 - **وضعیت ادغام:** انجام نشده؛ تا سبزشدن CI ادغام ممنوع است.
 - **اولین تسک بعد از این فاز:** بازگشت به اولین چک‌باکس باز PHASE 07 در `app/src/main/assets/workouts.js` و اتصال مدل به UI و Backup/Restore.
