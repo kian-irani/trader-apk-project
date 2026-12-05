@@ -663,13 +663,21 @@ function rparse(c,di){const W=P(c.w),S0=P(c.s),a=P(c.l1),b=P(c.l2),u=P(c.u1),v=P
 function renderToday(){const day=dk(Date.now()),overrides=getTaskOverrides()[day]||{},r=rparse(rcfg(),wdi(day));if(!r){$('sumSleep').textContent='تنظیم نشده';$('sumActivities').textContent='۰';return}const rows=Planner.applyOverrides(r.B.concat(r.T),overrides);S=rows.map(x=>[x[0],x[2],x[4],x[3],x[1]]);const summary=Dashboard.getSummary({plannedSleepHours:r.sl,activityCount:S.length,sessionIndex:winOf(nowM()),sessionNames:WN,marketClosed:CLOSED});$('sumSleep').textContent=summary.sleepHours===null?'تنظیم نشده':fa(ro(summary.sleepHours))+' ساعت';$('sumActivities').textContent=fa(summary.activityCount)+' فعالیت';$('sumSession').textContent=summary.sessionLabel;
  $('sched').textContent='';S.forEach(x=>{const d=mk('div','row'+(x[3]?' trade':''));d.appendChild(mk('span','t',hm(x[0])+'–'+hm(x[4])));const t=mk('span','',x[1]);if(x[2]){const n=mk('small','',x[2]);n.style.cssText='display:block;color:var(--mute);font-weight:400;font-size:13px';t.appendChild(n)}d.appendChild(t);$('sched').appendChild(d)});
  $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:''}
-function rbuild(){const c=rcfg(),di=wdi(dk(Date.now())),r=rparse(c,di);if(!r){$('q_out').textContent='ساعت‌ها کامل نیست.';return}
- const W=[];if(r.sl<7)W.push('خواب فقط '+fa(ro(r.sl))+' ساعت است؛ هدف ۷ تا ۷٫۵ ساعت.');r.T.forEach(t=>{r.win.forEach(w=>{if(t[0]<w[1]&&t[1]>w[0])W.push('«'+t[2]+'» با پنجره معاملاتی ('+TH(w[0])+'–'+TH(w[1])+') تداخل دارد.')});if(t[0]<r.W)W.push('«'+t[2]+'» قبل از بیداری است.');if(t[1]>r.S-30)W.push('«'+t[2]+'» با آماده‌سازی خواب تداخل دارد.')});
+function rbuild(){
+ const c=rcfg(),di=wdi(dk(Date.now())),r=rparse(c,di);
+ if(!r){$('q_out').textContent='ساعت‌ها کامل نیست.';return}
+ const d=dk(Date.now()),overrides=getTaskOverrides()[d]||{},rawDone=sto('rtd'+d),st=rawDone&&typeof rawDone==='object'&&!Array.isArray(rawDone)?rawDone:{},o=$('q_out');
+ RB=Planner.applyOverrides(r.B.concat(r.T),overrides);
+ const T=RB.filter(x=>x[5]===1),W=[];
+ if(r.sl<7)W.push('خواب فقط '+fa(ro(r.sl))+' ساعت است؛ هدف ۷ تا ۷٫۵ ساعت.');
+ T.forEach(t=>{r.win.forEach(w=>{if(t[0]<w[1]&&t[1]>w[0])W.push('«'+t[2]+'» با پنجره معاملاتی ('+TH(w[0])+'–'+TH(w[1])+') تداخل دارد.')});if(t[0]<r.W)W.push('«'+t[2]+'» قبل از بیداری است.');if(t[1]>r.S-30)W.push('«'+t[2]+'» با آماده‌سازی خواب تداخل دارد.')});
  if(r.wk.length>4)W.push('بیش از ۴ جلسه تمرین قدرتی در هفته؛ ریکاوری را بررسی کن.');if(r.wk.length>0&&r.wk.length>=7)W.push('هیچ روز استراحت کاملی نیست.');
- const d=dk(Date.now()),overrides=getTaskOverrides()[d]||{},st=sto('rtd'+d)||{},o=$('q_out');RB=Planner.applyOverrides(r.B.concat(r.T),overrides);Planner.findConflicts(RB).slice(0,4).forEach(([a,b])=>W.push('تداخل زمانی: «'+a[2]+'» با «'+b[2]+'».'));$('q_warn').hidden=!W.length;$('q_warn').textContent=W.join(' ');o.textContent='';let done=0;
+ Planner.findConflicts(RB).slice(0,4).forEach(([a,b])=>W.push('تداخل زمانی: «'+a[2]+'» با «'+b[2]+'».'));
+ $('q_warn').hidden=!W.length;$('q_warn').textContent=W.join(' ');o.textContent='';let done=0;
  const rawStatuses=sto('rtst'+d),statuses=rawStatuses&&typeof rawStatuses==='object'&&!Array.isArray(rawStatuses)?rawStatuses:{};
  RB.forEach(x=>{const k=Planner.taskKey(x),row=mk('div','planner-check-row'),l=mk('label','ck bl'+(x[4]?' tk2':'')+(x[3]?' win':'')),cb=mk('input'),status=mk('select','planner-status');cb.type='checkbox';const currentStatus=Planner.normalizeStatus(statuses[k],!!st[k]);cb.checked=currentStatus==='done';if(cb.checked)done++;cb.onchange=()=>{st[k]=cb.checked;statuses[k]=cb.checked?'done':'planned';sto('rtd'+d,st);sto('rtst'+d,statuses);rbuild()};l.appendChild(cb);l.appendChild(mk('span','t',TH(x[0])+'–'+TH(x[1])));l.appendChild(mk('span','',x[2]));if(x[4])l.title=x[4];[['planned','برنامه‌ریزی‌شده'],['started','شروع‌شده'],['done','انجام‌شده'],['skipped','ردشده'],['cancelled','لغوشده'],['rescheduled','نیازمند زمان‌بندی مجدد']].forEach(([v,label])=>{const op=mk('option','',label);op.value=v;status.appendChild(op)});status.value=currentStatus;status.onchange=()=>{statuses[k]=status.value;st[k]=status.value==='done';sto('rtd'+d,st);sto('rtst'+d,statuses);rbuild()};row.appendChild(l);row.appendChild(status);o.appendChild(row)});
- $('q_pg').textContent=fa(done)+'/'+fa(RB.length)+' · '+fa(Math.round(done/RB.length*100))+'٪'}
+ $('q_pg').textContent=fa(done)+'/'+fa(RB.length)+' · '+fa(Math.round(done/RB.length*100))+'٪'
+}
 const PRIORITY_LABEL={critical:'ضروری',high:'مهم',normal:'معمولی',low:'کم'};
 const CATEGORY_LABEL={personal:'شخصی',health:'سلامت',exercise:'ورزش',study:'مطالعه',trading:'ترید',family:'خانواده',finance:'مالی',other:'سایر'};
 let editingPlannerTask=null;
@@ -682,9 +690,9 @@ function rescheduleTaskToday(t){
  if(done[key]||statuses[key]==='done'||statuses[key]==='cancelled'){$('plannerMsg').textContent='فعالیت انجام‌شده یا لغوشده قابل تعویق نیست.';return}
  const all=getTaskOverrides(),today=all[day]||{},rows=Planner.applyOverrides(r.B.concat(r.T),today),row=rows.find(x=>x[6]===t.id);
  if(!row){$('plannerMsg').textContent='این فعالیت برای امروز برنامه‌ریزی نشده است.';return}
- const start=Math.max(Number(row[0])||0,nowM())+15;
+ const previousStatus=today[t.id]&&today[t.id].previousStatus?today[t.id].previousStatus:Planner.normalizeStatus(statuses[key],!!done[key]),start=Math.max(Number(row[0])||0,nowM())+15;
  if(start>1439){$('plannerMsg').textContent='تعویق از نیمه‌شب عبور می‌کند؛ برای این مورد ساعت فعالیت را ویرایش کن.';return}
- today[t.id]={start};all[day]=today;
+ today[t.id]={start,previousStatus};all[day]=today;
  if(!sto('taskOverrides',all)){$('plannerMsg').textContent='ذخیره زمان جدید ممکن نشد.';return}
  statuses[key]='rescheduled';done[key]=false;
  if(!sto('rtst'+day,statuses)||!sto('rtd'+day,done)){$('plannerMsg').textContent='وضعیت فعالیت ذخیره نشد.';return}
@@ -694,9 +702,9 @@ function rescheduleTaskToday(t){
 function resetTaskOverrideToday(t){
  const day=dk(Date.now()),all=getTaskOverrides(),today=all[day]||{},key='task:'+t.id;
  if(!today[t.id])return;
- delete today[t.id];if(Object.keys(today).length)all[day]=today;else delete all[day];
+ const oldOverride=today[t.id];delete today[t.id];if(Object.keys(today).length)all[day]=today;else delete all[day];
  if(!sto('taskOverrides',all)){$('plannerMsg').textContent='بازگردانی زمان ذخیره نشد.';return}
- const statusRaw=sto('rtst'+day),doneRaw=sto('rtd'+day),statuses=statusRaw&&typeof statusRaw==='object'&&!Array.isArray(statusRaw)?statusRaw:{},done=doneRaw&&typeof doneRaw==='object'&&!Array.isArray(doneRaw)?doneRaw:{};statuses[key]='planned';done[key]=false;sto('rtst'+day,statuses);sto('rtd'+day,done);
+ const statusRaw=sto('rtst'+day),doneRaw=sto('rtd'+day),statuses=statusRaw&&typeof statusRaw==='object'&&!Array.isArray(statusRaw)?statusRaw:{},done=doneRaw&&typeof doneRaw==='object'&&!Array.isArray(doneRaw)?doneRaw:{};statuses[key]=Planner.normalizeStatus(oldOverride.previousStatus,false);done[key]=statuses[key]==='done';sto('rtst'+day,statuses);sto('rtd'+day,done);
  $('plannerMsg').textContent='زمان اصلی فعالیت برای امروز بازگردانده شد.';
  renderPlannerTasks();renderToday();rbuild();syncAlarms();tick();
 }
