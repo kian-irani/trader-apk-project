@@ -37,9 +37,10 @@
 ## وضعیت تحویل اخیر
 
 - PHASE 02 (Design System و UI/UX): تکمیل شد.
+- PHASE 03 (داشبورد مرکزی): پایه داشبورد تحویل شد؛ تاریخ تهران، فعالیت بعدی، خلاصه خواب برنامه‌ریزی‌شده/فعالیت‌ها/سشن و پیشرفت چک‌لیست با ۱۰ تست واحد اضافه شده‌اند.
 - ناوبری اصلی: خانه، برنامه، چک‌لیست، ترید و گزارش؛ هشت بخش قبلی با زیرصفحه‌ها حفظ شده‌اند.
 - داشبورد: تاریخ شمسی تهران، فعالیت بعدی، بازه زمانی فعالیت‌ها و پیشرفت چک‌لیست.
-- Android Debug APK: ساخت موفق در [GitHub Actions](https://github.com/kian-irani/trader-apk-project/actions/runs/47564617808).
+- Android Debug APK: ساخت رابط در [GitHub Actions](https://github.com/kian-irani/trader-apk-project/actions/runs/47564617808) و ساخت داشبورد در [اجرای بعدی](https://github.com/kian-irani/trader-apk-project/actions/runs/47565031753) موفق بوده است.
 - Release امضاشده هنوز به‌دلیل نبود Secret با نام KEYSTORE_B64 ساخته نمی‌شود؛ این مورد در PHASE 26 پیگیری می‌شود.
 
 ## مسیر توسعه محصول
