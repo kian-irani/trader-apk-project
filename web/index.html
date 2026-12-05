@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دستیار زندگی و ترید | Life &amp; Trading Assistant</title>
+<meta name="theme-color" content="#76B900"><meta name="description" content="برنامه‌ریزی روزانه، نظم معاملاتی و ژورنال در Android و وب."><meta name="color-scheme" content="dark"><meta property="og:title" content="Life &amp; Trading Assistant"><meta property="og:description" content="برنامه روزانه، نظم معاملاتی و ژورنال در یک تجربه فارسی، سریع و آفلاین‌محور."><meta property="og:image" content="https://kian-irani.github.io/trader-apk-project/icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f6;--sf:#fff;--ink:#14202b;--mute:#5d6b78;--ln:#d9dfe5;--A:#c9951a;--C:#c5ccd3;--now:#d6362b;--ok:#2d7a55;--bad:#c0392b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161c;--sf:#18212a;--ink:#e8edf1;--mute:#93a1ae;--ln:#2a3643;--A:#e0ae35;--C:#35414d;--now:#ff6a5e;--ok:#5cc08f;--bad:#ff7b6d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161c;--sf:#18212a;--ink:#e8edf1;--mute:#93a1ae;--ln:#2a3643;--A:#e0ae35;--C:#35414d;--now:#ff6a5e;--ok:#5cc08f;--bad:#ff7b6d;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0 auto;background:var(--bg);color:var(--ink);font:400 16px/1.7 Vazirmatn,Tahoma,sans-serif;padding:14px 14px 40px;max-width:640px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1{font-size:21px;font-weight:800;margin:2px 0}h2{font-size:16.5px;font-weight:800;margin:22px 0 8px}
+.sub,.nt{color:var(--mute);font-size:13.5px;margin:0}.nt{margin-top:8px}
+nav{display:flex;gap:6px;margin:12px 0;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
+nav button{flex:1;margin:0;padding:7px 4px;font-weight:600}
+nav button[aria-selected=true]{background:var(--A);border-color:var(--A);color:#14202b}
+section{display:none}section.on{display:block}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.clock{font-size:34px;font-weight:800;direction:ltr;text-align:right}.state{font-weight:600}
+.tl{position:relative;height:30px;margin:12px 0 4px;border-radius:8px;overflow:hidden;display:flex;direction:ltr}.tl i{display:block;height:100%}
+.pin{position:absolute;top:0;bottom:0;width:3px;background:var(--now)}
+.tk{display:flex;justify-content:space-between;direction:ltr;font-size:11px;color:var(--mute)}
+.row{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:7px 12px;border-bottom:1px solid var(--ln);background:var(--sf)}
+.row:first-child{border-radius:12px 12px 0 0}.row:last-child{border-radius:0 0 12px 12px;border:0}
+.row .t{direction:ltr;text-align:right;color:var(--mute)}.row.trade{border-inline-start:4px solid var(--A)}
+.row.cur{background:color-mix(in srgb,var(--A) 16%,var(--sf));font-weight:600}
+.bn{padding:8px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);margin:10px 0;font-weight:600;font-size:14.5px}
+.bn.warn{border-color:var(--A)}.bn.stop{border-color:var(--bad);color:var(--bad)}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--ln);cursor:pointer}label.ck:last-child{border:0}
+input[type=checkbox]{width:20px;height:20px;margin-top:5px;accent-color:var(--ok);flex:none}
+label.ck:has(input:checked) span{color:var(--mute);text-decoration:line-through}
+button{font:inherit;background:none;border:1px solid var(--ln);color:var(--ink);border-radius:8px;padding:6px 14px;margin:8px 6px 0 0;cursor:pointer}
+button.pri{background:var(--A);border-color:var(--A);color:#14202b;font-weight:600}
+:focus-visible{outline:2px solid var(--A);outline-offset:2px}
+.pg{float:left;direction:ltr;font-size:13px;color:var(--mute);font-weight:400}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fg label{font-size:13px;color:var(--mute);display:block}.full{grid-column:1/-1}
+select,input[type=number],input[type=text],input[type=time],textarea{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:6px 8px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.st div{background:var(--bg);border-radius:8px;padding:6px 2px}.st b{display:block;font-size:18px;direction:ltr}.st span{font-size:12px;color:var(--mute)}
+.en{border-bottom:1px solid var(--ln);padding:8px 0;font-size:14.5px}.en:last-child{border:0}.en small{color:var(--mute)}
+.r{font-weight:800;direction:ltr;display:inline-block}.pos{color:var(--ok)}.neg{color:var(--bad)}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{padding:6px;border-bottom:1px solid var(--ln);text-align:right}th{color:var(--mute);font-weight:600}
+ul.rl{margin:0;padding:0 18px 0 0}ul.rl li{padding:3px 0}
+nav{overflow-x:auto}nav button{flex:none;min-width:62px}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:12px}.cal div{border-radius:6px;padding:4px 0;background:var(--bg);min-height:38px}.cal b{display:block;direction:ltr;font-size:11px}.bl{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--ln)}.bl .t{direction:ltr;color:var(--mute);min-width:96px;text-align:right}.bl.tk2{border-inline-start:3px solid var(--A);padding-inline-start:6px}.bl.win span{font-weight:800}.bl.cf{color:var(--bad)}
+button,select,input:not([type=checkbox]),textarea{min-height:44px}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+input[type=time],input[type=file]{width:100%;font:inherit;color:var(--ink)}
+.bn[hidden]{display:none}
+#mton:checked+span,#lpa:checked+span,#cpm:checked+span,#cn:checked+span{text-decoration:none;color:inherit;opacity:1}
+
+/* Life & Trading Assistant — unified visual layer */
+:root{--bg:#0b1420;--sf:#111e2c;--ink:#e7f0f7;--mute:#91a7ba;--ln:#26394a;--A:#25c6b5;--C:#2a3c4d;--now:#ff786e;--ok:#4bd6a2;--bad:#ff7b85;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1420;--sf:#111e2c;--ink:#e7f0f7;--mute:#91a7ba;--ln:#26394a;--A:#25c6b5;--C:#2a3c4d;--now:#ff786e;--ok:#4bd6a2;--bad:#ff7b85;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1420;--sf:#111e2c;--ink:#e7f0f7;--mute:#91a7ba;--ln:#26394a;--A:#25c6b5;--C:#2a3c4d;--now:#ff786e;--ok:#4bd6a2;--bad:#ff7b85;color-scheme:dark}
+:root[data-theme="light"]{--bg:#eef3f6;--sf:#fff;--ink:#132638;--mute:#617588;--ln:#dbe5ec;--A:#078f86;--C:#d5e0e7;--now:#d95c58;--ok:#16845f;--bad:#d34f61;color-scheme:light}
+html{scroll-behavior:smooth}
+body{max-width:760px;padding:16px 16px 42px;font-size:15px;line-height:1.75}
+.app-header{display:flex;align-items:center;gap:12px;padding:8px 2px 16px;border-bottom:1px solid var(--ln);margin-bottom:12px}
+.brand-mark{width:44px;height:44px;flex:none;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,var(--A),color-mix(in srgb,var(--A) 55%,#102334));color:#fff;font-size:21px;font-weight:800;box-shadow:0 8px 22px color-mix(in srgb,var(--A) 22%,transparent)}
+.brand-mark span{font-size:11px;vertical-align:top}
+.brand-copy{min-width:0;flex:1}
+.brand-copy h1{font-size:19px;font-weight:800;line-height:1.35;margin:1px 0}
+.eyebrow{font-size:9px;letter-spacing:1.4px;direction:ltr;text-align:right;color:var(--A);font-weight:800;margin:0}
+.header-chip{display:flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--sf);padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700;direction:ltr;white-space:nowrap}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--A);box-shadow:0 0 0 3px color-mix(in srgb,var(--A) 15%,transparent)}
+h1{font-size:19px}
+h2{font-size:15px;margin:22px 2px 9px;display:flex;align-items:center;gap:8px}
+h2:before{content:"";width:4px;height:17px;border-radius:4px;background:var(--A)}
+.sub,.nt{font-size:12px}
+nav{gap:7px;margin:10px -2px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:8px 2px;border-bottom:1px solid var(--ln);scrollbar-width:none;overscroll-behavior-x:contain}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;min-width:68px;margin:0;padding:8px 13px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--A);border-color:var(--A);color:#062d30;box-shadow:0 5px 14px color-mix(in srgb,var(--A) 24%,transparent)}
+section.on{animation:section-in .18s ease-out}
+@keyframes section-in{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.box{border-radius:17px;padding:14px 15px;box-shadow:0 5px 18px rgba(8,28,44,.045)}
+#s0 .box[aria-live]{background:linear-gradient(135deg,color-mix(in srgb,var(--A) 13%,var(--sf)),var(--sf) 68%);border-color:color-mix(in srgb,var(--A) 30%,var(--ln));padding:18px}
+.clock{font-size:40px;line-height:1.25;letter-spacing:-1px}
+.state{font-weight:700;font-size:13px}
+.tl{height:28px;border-radius:999px;background:var(--bg)}
+.pin{box-shadow:0 0 8px var(--now)}
+.row{grid-template-columns:58px 1fr;padding:10px 12px;border:1px solid var(--ln);border-radius:13px;margin:0 0 7px;align-items:center}
+.row:first-child,.row:last-child{border-radius:13px;border:1px solid var(--ln)}
+.row .t{font-size:12px;font-weight:700}
+.row.trade{border-inline-start:3px solid var(--A)}
+.row.cur{background:color-mix(in srgb,var(--A) 11%,var(--sf));border-color:color-mix(in srgb,var(--A) 38%,var(--ln));font-weight:700}
+.bn{padding:10px 13px;border-radius:13px;font-size:13px}
+.bn.warn{background:color-mix(in srgb,#c9953d 9%,var(--sf))}
+.bn.stop{background:color-mix(in srgb,var(--bad) 8%,var(--sf))}
+label.ck{padding:8px 0}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--A)}
+button{border-radius:11px;padding:8px 13px;transition:background .15s,border-color .15s,transform .15s}
+button:active{transform:scale(.98)}
+button.pri{background:var(--A);border-color:var(--A);color:#062d30;font-weight:800}
+:focus-visible{outline:2px solid var(--A);outline-offset:3px}
+.pg{color:var(--A);font-weight:700}
+.fg{gap:10px}
+select,input[type=number],input[type=text],input[type=time],textarea{border-radius:10px;padding:8px 10px}
+select:focus,input:focus,textarea:focus{border-color:var(--A);outline:2px solid color-mix(in srgb,var(--A) 18%,transparent)}
+.st{gap:8px}
+.st div{border:1px solid var(--ln);border-radius:12px;padding:9px 3px}
+.st b{font-size:17px}
+.st span{font-size:11px}
+.en{padding:10px 0;font-size:13px}
+.wrap{border-radius:12px}
+table{font-size:12px}
+th,td{padding:9px 7px}
+#toast{position:sticky;top:58px;z-index:8;box-shadow:0 8px 25px rgba(0,0,0,.12)}
+@media(max-width:420px){body{padding:12px 12px 32px}.app-header{gap:9px}.brand-mark{width:39px;height:39px;border-radius:13px}.brand-copy h1{font-size:17px}.eyebrow{font-size:8px}.header-chip{padding:4px 7px;font-size:10px}nav button{min-width:62px;padding:8px 10px}.box{padding:12px}.clock{font-size:36px}.fg{gap:8px}}
+@media(min-width:700px){body{padding-top:22px}.app-header{padding-bottom:20px}nav{border-radius:14px}}
+
+
+.focus-card{position:relative;display:flex;align-items:center;gap:12px;margin:12px 0;padding:14px 15px;border:1px solid color-mix(in srgb,var(--A) 35%,var(--ln));border-radius:16px;background:linear-gradient(115deg,color-mix(in srgb,var(--A) 14%,var(--sf)),var(--sf) 75%);overflow:hidden}
+.focus-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--A)}
+.focus-meta{display:flex;flex-direction:column;gap:3px;min-width:78px}
+.focus-kicker{font-size:10px;color:var(--A);font-weight:800}
+.focus-clock{font-size:11px;color:var(--mute);direction:rtl}
+.focus-card strong{font-size:14px;line-height:1.55;flex:1}
+.focus-arrow{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--A) 16%,var(--sf));color:var(--A);font-size:17px;font-weight:800}
+
+
+.daily-progress{display:flex;align-items:center;gap:10px;margin:-3px 2px 9px}
+.daily-progress progress{appearance:none;-webkit-appearance:none;flex:1;width:100%;height:7px;border:0;border-radius:999px;overflow:hidden;background:var(--C)}
+.daily-progress progress::-webkit-progress-bar{background:var(--C);border-radius:999px}
+.daily-progress progress::-webkit-progress-value{background:var(--A);border-radius:999px;transition:width .2s ease}
+.daily-progress progress::-moz-progress-bar{background:var(--A);border-radius:999px}
+.daily-progress span{font-size:11px;font-weight:800;color:var(--A);min-width:34px;text-align:left}
+
+
+.date-line{font-size:12px;color:var(--mute);font-weight:600;margin-top:3px}
+button:disabled,select:disabled,input:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}
+.error-state{color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--sf));border:1px solid color-mix(in srgb,var(--bad) 35%,var(--ln));border-radius:12px;padding:10px 12px}
+.success-state{color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--sf));border:1px solid color-mix(in srgb,var(--ok) 30%,var(--ln));border-radius:12px;padding:10px 12px}
+.empty-state{color:var(--mute);text-align:center;padding:22px 12px;border:1px dashed var(--ln);border-radius:14px}
+@media(hover:hover){button:not(:disabled):hover{border-color:var(--A);background:color-mix(in srgb,var(--A) 8%,var(--sf))}button.pri:not(:disabled):hover{background:color-mix(in srgb,var(--A) 88%,white)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+.loading-state{min-height:1em;border-radius:8px;color:transparent!important;background:linear-gradient(90deg,var(--C),color-mix(in srgb,var(--C) 35%,var(--sf)),var(--C));background-size:200% 100%;animation:skeleton 1.4s ease-in-out infinite}
+@keyframes skeleton{to{background-position:-200% 0}}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 14%,transparent)}
+button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,var(--A) 12%,var(--sf))}
+
+
+#nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;overflow:visible}
+#nav button{flex:1;min-width:0;width:100%;padding:8px 3px;font-size:11px;white-space:nowrap}
+#subnav{display:flex;gap:6px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 54px);z-index:4;margin:-8px 0 14px;padding:7px 2px 9px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}
+#subnav::-webkit-scrollbar{display:none}
+#subnav[hidden]{display:none}
+#subnav button{flex:none;min-width:64px;margin:0;padding:6px 12px;border-radius:999px;font-size:11px;white-space:nowrap}
+#subnav button[aria-selected=true]{border-color:var(--A);background:color-mix(in srgb,var(--A) 14%,var(--sf));color:var(--A);font-weight:800}
+@media(max-width:360px){#nav{gap:3px}#nav button{font-size:10px;padding-inline:1px}#subnav button{min-width:58px;padding-inline:9px}}
+
+
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+.summary-item{min-width:0;padding:11px 9px;border:1px solid var(--ln);border-radius:14px;background:var(--sf);display:flex;flex-direction:column;gap:3px}
+.summary-item span{font-size:10px;color:var(--mute);line-height:1.5}
+.summary-item strong{font-size:14px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.summary-item small{font-size:9px;color:var(--mute)}
+@media(max-width:360px){.summary-grid{gap:5px}.summary-item{padding:9px 6px}.summary-item strong{font-size:12px}.summary-item span{font-size:9px}}
+
+
+.planner-editor{margin-bottom:18px}
+.planner-days-title{display:block;font-size:12px;color:var(--mute);margin-bottom:7px}
+.planner-days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.day-chip{display:flex;align-items:center;gap:5px;padding:7px 6px;border:1px solid var(--ln);border-radius:10px;font-size:11px;background:var(--bg)}
+.day-chip input{width:16px;height:16px;accent-color:var(--A)}
+.planner-form-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.planner-task{border:1px solid var(--ln);border-inline-start:3px solid var(--C);border-radius:13px;padding:11px 12px;margin-top:8px;background:var(--sf)}
+.planner-task.priority-critical{border-inline-start-color:var(--bad)}
+.planner-task.priority-high{border-inline-start-color:#d29a39}
+.planner-task.priority-normal{border-inline-start-color:var(--A)}
+.planner-task.priority-low{border-inline-start-color:var(--C)}
+.planner-task-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.planner-task-head strong{font-size:13px}
+.planner-toggle{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--mute)}
+.planner-toggle input{width:16px;height:16px;accent-color:var(--A)}
+.planner-task-meta{font-size:11px;color:var(--ink);margin-top:5px}
+.planner-task-detail{font-size:10px;color:var(--mute);margin-top:2px}
+.planner-task-actions{display:flex;gap:6px;margin-top:5px}
+.planner-task-actions button{font-size:11px;padding:5px 10px;min-height:36px}
+@media(max-width:360px){.planner-days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+.planner-check-row{display:flex;align-items:center;gap:7px}
+.planner-check-row .ck{flex:1;min-width:0}
+.planner-status{width:auto;min-width:108px;max-width:128px;min-height:36px;padding:4px 6px;font-size:10px;border-radius:9px}
+.planner-week-title{font-size:14px;margin:18px 2px 8px}
+.planner-week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.planner-week-day{min-width:0;border:1px solid var(--ln);border-radius:13px;background:var(--sf);padding:10px}
+.planner-week-head{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:6px}
+.planner-week-head strong{font-size:12px}
+.planner-week-head span{font-size:9px;color:var(--mute)}
+.planner-week-item{display:flex;gap:6px;align-items:flex-start;padding:5px 0;border-top:1px solid var(--ln);font-size:10px}
+.planner-week-time{direction:ltr;white-space:nowrap;color:var(--A);font-weight:700}
+.planner-week-empty{font-size:10px;color:var(--mute);padding:8px 0}
+@media(min-width:650px){.planner-week{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:360px){.planner-check-row{gap:4px}.planner-status{min-width:94px;max-width:100px;font-size:9px}.planner-week{gap:5px}.planner-week-day{padding:8px}}
+
+
+.sleep-panel{margin:10px 0 14px;padding:13px;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}
+.sleep-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sleep-panel-head>div{display:flex;flex-direction:column;gap:3px}
+.sleep-panel-head strong{font-size:13px}
+.sleep-panel-head small{font-size:10px;color:var(--mute)}
+.sleep-panel-head>#sleepDuration{font-size:15px;color:var(--A);text-align:left}
+.sleep-actions{display:flex;gap:8px;margin:10px 0}
+.sleep-actions button{flex:1}
+.sleep-manual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.sleep-manual>div{min-width:0}
+.sleep-manual .full{grid-column:1/-1}
+.sleep-manual label{display:block;font-size:10px;color:var(--mute);margin-bottom:4px}
+.sleep-manual input,.sleep-manual select{width:100%;min-width:0}
+.sleep-weekly{font-size:10px;color:var(--mute);padding:8px 0;border-top:1px solid var(--ln)}
+.sleep-history{display:flex;flex-direction:column;gap:4px}
+.sleep-history-row{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--ln);font-size:10px}
+.sleep-history-row strong{text-align:center}
+.sleep-history-row small{text-align:left;color:var(--mute)}
+
+
+.habit-summary{margin:10px 0 14px;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--sf);font-size:12px;font-weight:700;cursor:pointer}
+.habit-editor{margin-bottom:14px}
+.habit-card{margin:8px 0;padding:12px;border:1px solid var(--ln);border-radius:14px;background:var(--sf)}
+.habit-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.habit-head strong{font-size:13px}
+.habit-status{font-size:10px;color:var(--A);background:var(--bg);border:1px solid var(--ln);border-radius:20px;padding:3px 8px;white-space:nowrap}
+.habit-meta{font-size:10px;color:var(--mute);margin-top:6px;line-height:1.6}
+.habit-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.habit-actions button{font-size:11px;padding:8px 10px}
+.habit-value{width:110px;max-width:38%;min-width:80px}
+
+</style>
+<style id="life-trading-visual-system">:root{--bg:#080f12;--sf:#111d20;--ink:#eaf3ec;--mute:#9aada2;--ln:#293b35;--A:#76B900;--C:#2a3931;color-scheme:dark}
+:root[data-theme=light]{--bg:#f3f7f4;--sf:#fff;--ink:#17251d;--mute:#617267;--ln:#d6e1d9;--A:#5b9300;--C:#dce8df;color-scheme:light}
+body{max-width:1080px;padding:22px 24px 64px;background:radial-gradient(ellipse at 88% 0%,rgba(118,185,0,.10),transparent 34%),var(--bg);min-height:100vh}
+.app-header{padding:18px 20px;border:1px solid color-mix(in srgb,var(--A) 25%,var(--ln));border-radius:20px;background:linear-gradient(125deg,#142722,#0e191d);box-shadow:0 18px 50px rgba(0,0,0,.22);position:relative;overflow:hidden}
+.brand-mark{width:54px;height:54px;border-radius:16px;background:rgba(118,185,0,.13);border:1px solid rgba(118,185,0,.4);color:#a3e635}.brand-mark svg{width:34px;height:34px}.eyebrow{color:#a3e635}
+nav{margin:14px 0 18px;padding:7px;gap:5px;border:1px solid var(--ln);border-radius:15px;background:var(--sf);box-shadow:0 10px 28px rgba(0,0,0,.16)}
+nav button{border:1px solid transparent;border-radius:10px;padding:9px 12px;color:var(--mute)}nav button[aria-selected=true]{background:linear-gradient(135deg,#8bd31a,#76b900);border-color:#9be52b;color:#10180b;font-weight:800}
+.box{border-radius:16px;padding:16px 18px;background:linear-gradient(145deg,#14221c,var(--sf));border-color:var(--ln);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+button{border-radius:10px}button.pri{background:linear-gradient(135deg,#8bd31a,#76b900);border-color:#8bd31a;color:#10180b}
+input:focus,select:focus,textarea:focus{border-color:var(--A);box-shadow:0 0 0 3px rgba(118,185,0,.15);outline:none}input[type=checkbox]{accent-color:#76b900}:focus-visible{outline:2px solid #a3e635;outline-offset:3px}
+.app-footer{margin-top:30px;padding:18px 8px;text-align:center;border-top:1px solid var(--ln);color:var(--mute);font-size:12px;line-height:2}.app-footer strong{color:var(--ink)}.app-footer a{color:#a3e635}
+@media(max-width:600px){body{padding:12px 12px 48px}.app-header{padding:13px 12px;border-radius:16px}.brand-mark{width:44px;height:44px}.box{padding:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}</style>
+</head>
+<body>
+<header class="app-header">
+ <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 33 17 22l8 7 16-18M31 11h10v10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ <div class="brand-copy"><p class="eyebrow">LIFE &amp; TRADING ASSISTANT</p><h1>دستیار زندگی و ترید</h1><p class="sub">برنامه روزانه، نظم شخصی و ژورنال معاملاتی</p></div>
+ <div class="header-chip"><span class="live-dot"></span> XAUUSD</div>
+</header>
+<div class="bn warn" id="toast" role="alert" hidden></div>
+<nav role="tablist" id="nav"></nav>
+<div id="subnav" role="tablist" aria-label="زیرصفحه‌ها" hidden></div>
+
+<section id="s0" class="on">
+ <p class="state" id="hello"></p>
+ <div class="box" id="ob" hidden style="margin-bottom:10px"><b>شروع کار</b><div class="fg">
+  <div class="full"><label for="o_n">اسمت</label><input type="text" id="o_n" maxlength="30"></div>
+  <div><label for="o_w">بیداری</label><input type="time" id="o_w"></div><div><label for="o_s">خواب</label><input type="time" id="o_s"></div>
+  <div class="full"><label for="o_b">ساعت چارت (سرور بروکر)</label><select id="o_b"><option value="auto">خودکار: GMT+2 زمستان، GMT+3 تابستان</option><option value="2">همیشه GMT+2</option><option value="3">همیشه GMT+3</option></select></div>
+  <div class="full"><label for="o_t">کارهای خارج از روتین؛ هر خط: عنوان|روز یا «هر روز»|شروع|پایان</label><textarea id="o_t" rows="3" placeholder="کلاس|س چ|14:00|15:30"></textarea></div>
+ </div><p class="nt" id="o_z"></p><button class="pri" id="o_go">ساخت برنامه من</button><button id="o_no">بعداً</button></div>
+ <div class="box" aria-live="polite">
+  <div class="clock" id="clock">--:--</div><div class="date-line" id="todayDate"></div><div class="nt" id="bk"></div><div class="state" id="state"></div>
+  <div class="tl" id="tl" role="img" aria-label="نمودار ۲۴ ساعته پنجره‌ها"></div>
+  <div class="tk"><span>۰۰</span><span>۰۶</span><span>۱۲</span><span>۱۸</span><span>۲۴</span></div>
+ </div>
+ <div class="focus-card" id="nextFocus" aria-live="polite">
+  <div class="focus-meta"><span class="focus-kicker" id="nextLabel">اقدام بعدی</span><span class="focus-clock" id="nextTime">در حال محاسبه…</span></div>
+  <strong id="nextTitle">برنامه امروز</strong>
+  <span class="focus-arrow" aria-hidden="true">←</span>
+ </div>
+ <div class="summary-grid" aria-label="خلاصه وضعیت امروز">
+  <div class="summary-item"><span>خواب برنامه‌ریزی‌شده</span><strong id="sumSleep">—</strong><small>طبق روتین ثبت‌شده</small></div>
+  <div class="summary-item"><span>فعالیت‌های امروز</span><strong id="sumActivities">—</strong><small>برنامه ثبت‌شده</small></div>
+  <div class="summary-item"><span>وضعیت سشن</span><strong id="sumSession">—</strong><small>بر اساس ساعت تهران</small></div>
+ </div>
+ <div class="sleep-panel" aria-label="ثبت و پیگیری خواب">
+  <div class="sleep-panel-head"><div><strong>خواب واقعی</strong><small id="sleepState">هنوز ثبت نشده</small></div><strong id="sleepDuration">—</strong></div>
+  <div class="sleep-actions"><button class="pri" id="sleepStart">شروع خواب</button><button id="sleepWake">ثبت بیداری</button></div>
+  <div class="sleep-manual">
+   <div><label for="sleepDate">تاریخ خواب</label><select id="sleepDate"></select></div>
+   <div><label for="sleepBedtime">ساعت خواب</label><input type="time" id="sleepBedtime"></div>
+   <div><label for="sleepWakeTime">ساعت بیداری</label><input type="time" id="sleepWakeTime"></div>
+   <div><label for="sleepReminder">یادآوری پیش از خواب</label><select id="sleepReminder"><option value="0">خاموش</option><option value="15">۱۵ دقیقه قبل</option><option value="30">۳۰ دقیقه قبل</option><option value="45">۴۵ دقیقه قبل</option><option value="60">۶۰ دقیقه قبل</option></select></div>
+   <div><label for="sleepQuality">کیفیت خواب</label><select id="sleepQuality"><option value="">ثبت نشده</option><option value="1">۱ · خیلی بد</option><option value="2">۲ · ضعیف</option><option value="3">۳ · معمولی</option><option value="4">۴ · خوب</option><option value="5">۵ · عالی</option></select></div>
+   <div class="full"><label for="sleepNotes">یادداشت خواب (اختیاری)</label><input type="text" id="sleepNotes" maxlength="200" placeholder="مثلاً بیدارشدن‌های شبانه"></div>
+  </div>
+  <button class="pri" id="sleepSave">ثبت / اصلاح خواب</button>
+  <div id="sleepMsg" class="nt" aria-live="polite"></div>
+  <div id="sleepWeekly" class="sleep-weekly"></div>
+  <div id="sleepHistory" class="sleep-history"></div>
+ </div>
+ <div class="habit-summary" id="habitSummary" role="button" tabindex="0">عادت‌های امروز: هنوز عادتی ثبت نشده</div>
+ <div class="bn" id="gd0"></div>
+ <h2>برنامه امروز</h2><div id="sched"></div>
+ <h2>کارهای امروز <span class="pg" id="g5"></span></h2><div class="daily-progress"><progress id="dayProgress" max="10" value="0"></progress><span id="dayProgressLabel">۰٪</span></div><div class="box" id="c5"></div><p class="nt" id="wk5"></p>
+ <p class="nt">نوار فیروزه‌ای یعنی پنجره بررسی بازار؛ پنجره به‌معنی سیگنال ورود نیست. بعد از پایان پنجره ورود جدید ممنوع است.</p>
+</section>
+
+<section id="s1">
+ <h2>قبل از بازار <span class="pg" id="g0"></span></h2><div class="box" id="c0"></div>
+ <h2>قبل از ورود <span class="pg" id="g1"></span></h2><div class="box" id="c1"></div>
+ <h2>مدیریت معامله <span class="pg" id="g2"></span></h2><div class="box" id="c2"></div>
+ <button id="r1">پاک کردن برای ورود بعدی</button>
+ <h2>پایان روز <span class="pg" id="g3"></span></h2><div class="box" id="c3"></div>
+ <h2>مرور هفتگی <span class="pg" id="g4"></span></h2><div class="box" id="c4"></div>
+</section>
+
+<section id="s2">
+ <div class="bn" id="gd1"></div>
+ <h2>ثبت معامله</h2>
+ <div class="box"><div class="fg">
+  <div><label for="fw">پنجره</label><select id="fw"></select></div>
+  <div><label for="fs">نماد</label><select id="fs"><option>XAUUSD</option><option>US30</option><option>EURUSD</option></select></div>
+  <div><label for="fd">جهت</label><select id="fd"><option>Buy</option><option>Sell</option></select></div>
+  <div><label for="fv">حجم (لات)</label><input id="fv" type="number" step="0.01"></div>
+  <div><label for="fen">قیمت ورود</label><input id="fen" type="number" step="any"></div>
+  <div><label for="fsl">حد ضرر</label><input id="fsl" type="number" step="any"></div>
+  <div><label for="ftp">حد سود</label><input id="ftp" type="number" step="any"></div>
+  <div><label for="frk">ریسک (٪ سرمایه)</label><input id="frk" type="number" step="0.05"></div>
+  <div><label for="fpl">ریوارد برنامه (R) — خالی = خودکار</label><input id="fpl" type="number" step="0.1"></div>
+  <div><label for="fr">نتیجه (R)، مثلاً -1 یا 2.5</label><input id="fr" type="number" step="0.1"></div>
+  <div><label for="fe">احساس هنگام ورود</label><select id="fe"><option>آرام</option><option>عجله</option><option>ترس</option><option>طمع</option><option>انتقام</option><option>خستگی</option></select></div>
+  <div><label for="fu">نوع ستاپ</label><input id="fu" type="text" maxlength="60"></div>
+  <div class="full"><label for="fm">خطای معاملاتی</label><select id="fm"></select></div>
+  <div class="full"><label class="ck"><input type="checkbox" id="e1"><span>زمان معتبر بود</span></label><label class="ck"><input type="checkbox" id="e2"><span>سطح از قبل مشخص بود</span></label><label class="ck"><input type="checkbox" id="e3"><span>تریگر ورود تأیید شد</span></label></div>
+  <div><label for="fi0">تصویر قبل</label><input id="fi0" type="file" accept="image/*"></div><div><label for="fi1">تصویر بعد</label><input id="fi1" type="file" accept="image/*"></div>
+  <div class="full"><label for="fn">توضیحات (اسکرین‌شات قبل و بعد را جدا ذخیره کن)</label><textarea id="fn" rows="2"></textarea></div>
+ </div><button class="pri" id="sv">ذخیره معامله</button><button id="cx" hidden>انصراف از ویرایش</button><div class="nt" id="msg"></div></div>
+ <h2>آمار</h2><div class="box"><div class="st" id="stt"></div><div class="nt" id="stx"></div></div>
+ <h2>معاملات اخیر</h2><div class="box" id="lst"></div>
+ <h2>پشتیبان‌گیری</h2>
+ <div class="box" style="margin-bottom:8px"><p class="nt" style="margin:0">پشتیبان کامل: معاملات، عکس‌ها، پوزیشن‌های باز، تنظیمات و چک‌لیست‌ها.</p>
+ <button class="pri" id="bkx">دانلود پشتیبان کامل</button><label class="nt" for="bki" style="display:block;margin-top:8px">بازیابی (جای داده‌های فعلی را می‌گیرد):</label><input id="bki" type="file" accept=".json,application/json"><div class="nt" id="bkm"></div></div>
+ <div class="box"><p class="nt" style="margin:0 0 6px">داده‌ها فقط در حافظه همین مرورگر ذخیره می‌شوند. به‌طور منظم CSV را کپی و جایی امن نگه دار؛ برای بازیابی همان متن را اینجا بچسبان.</p>
+ <textarea id="exo" rows="5" dir="ltr" placeholder="CSV"></textarea>
+ <button id="ex">ساخت CSV برای کپی</button><button id="im">بازیابی از CSV</button><div class="nt" id="msg2"></div></div>
+</section>
+
+<section id="s3">
+ <h2>تنظیمات و سقف ریسک</h2>
+ <div class="box"><div class="fg">
+  <div><label for="cg">GMT سرور بروکر</label><select id="cg"><option value="auto">خودکار (۲ زمستان، ۳ تابستان)</option><option value="2">GMT+2</option><option value="3">GMT+3</option></select></div>
+  <div><label for="cr">ریسک هر معامله (٪)</label><input id="cr" type="number" step="0.05"></div>
+  <div><label for="cc">سقف ضرر روزانه (٪)</label><input id="cc" type="number" step="0.1"></div>
+  <div><label for="cl">حداکثر ضرر در روز</label><input id="cl" type="number" step="1"></div>
+  <div><label for="cs">حداکثر معامله در هر جلسه</label><input id="cs" type="number" step="1"></div>
+  <div><label for="cb">سرمایه حساب (برای محاسبه حجم)</label><input id="cb" type="number" step="any"></div>
+  <div><label for="cz">اندازه قرارداد XAUUSD</label><input id="cz" type="number" step="any"></div>
+  <div><label for="cze">اندازه قرارداد EURUSD</label><input id="cze" type="number" step="any" placeholder="از Specification"></div>
+  <div><label for="czu">اندازه قرارداد US30</label><input id="czu" type="number" step="any" placeholder="از Specification"></div>
+  <div class="full"><label for="cdst">ساعت پنجره‌ها</label><select id="cdst"><option value="1">همراه ساعت لندن و نیویورک (تابستانی خودکار)</option><option value="0">ثابت به ساعت تهران (جدول زمستان)</option></select></div>
+  <div><label for="cw">هدف هفتگی (٪ حساب)</label><input id="cw" type="number" step="any"></div>
+  <div><label for="cy">هدف ماهانه (٪ حساب)</label><input id="cy" type="number" step="any"></div>
+  <div><label for="cgt">حداکثر معامله در هفته</label><input id="cgt" type="number" step="1"></div>
+  <div><label for="cga">حداقل پایبندی هفته (٪)</label><input id="cga" type="number" step="1"></div>
+ </div><label class="ck"><input type="checkbox" id="cn"><span>هشدار صوتی و نوتیفیکیشن (فقط وقتی برنامه باز و روی صفحه است)</span></label><button id="tn">تست هشدار</button><p class="nt" id="cap"></p></div>
+ <h2>پنجره‌های امروز (تهران)</h2>
+ <div class="box wrap"><table id="wt"></table></div>
+ <p class="nt" id="wn"></p>
+ <h2>نقشه زمانی طلا (پورصمدی)</h2>
+ <div class="box"><label class="ck"><input type="checkbox" id="cpm"><span>درجه پنجره و تایم‌پوینت‌ها را نشان بده</span></label><div class="wrap"><table id="pmt"></table></div>
+ <p class="nt" id="pmn"></p><p class="nt">منبع: <a href="https://poursamadi.com/time-analysis-strategy/" target="_blank" rel="noopener">صفحه استراتژی زمانی</a>. با بک‌تست خودت تأیید نشده؛ سیگنال خرید یا فروش نیست.</p></div>
+ <h2>اخبار مهم امروز</h2><div class="box"><label for="nwin" class="nt">ساعت خبرهای پرتأثیر به وقت تهران (از تقویم اقتصادی)، با ویرگول</label><input id="nwin" type="text" dir="ltr" placeholder="17:00, 18:30"></div>
+ <h2>رویدادهای مرجع امروز</h2>
+ <div class="box wrap"><table id="ev"><tr><th>رویداد</th><th>تهران</th><th>سرور</th></tr></table></div>
+ <p class="nt">اینها زمان‌های مرجع بازارند، نه زمان قطعی انتشار خبر؛ ساعت هر خبر را از تقویم اقتصادی همان روز ببین.</p>
+ <h2>تایم‌پوینت‌ها (تأییدنشده)</h2>
+ <div class="box"><label for="tpin" class="nt">فقط ساعت‌هایی را وارد کن که از منبع آموزشی یا بک‌تست خودت تأیید شده‌اند (تهران، با ویرگول جدا کن). اگر خالی باشد، تایم‌پوینت‌های سایت پورصمدی (وقتی تیک نقشه زمانی روشن است) استفاده می‌شود.</label><input id="tpin" type="text" dir="ltr" placeholder="11:30, 14:30"></div>
+ <h2>قوانین</h2>
+ <div class="box"><ul class="rl">
+ <li>ورود فقط با سطح، تریگر و حد ضرر مشخص.</li>
+ <li>بعد از رسیدن به سقف ضرر روزانه یا حداکثر ضرر، توقف قطعی.</li>
+ <li>افزایش حجم برای جبران ضرر ممنوع؛ حد ضرر را احساسی دورتر نکن.</li>
+ <li>هیچ معامله‌ای فقط به‌خاطر رسیدن ساعت انجام نشود.</li>
+ <li>هنگام اخبار بسیار مهم بدون استراتژی تست‌شده معامله نکن.</li>
+ <li>بعد از پایان پنجره ورود جدید نه؛ معامله شبانه خارج از پلن ممنوع.</li></ul></div>
+ <p class="nt">اعداد پیش‌فرض نقطه شروع محافظه‌کارانه‌اند و بعد از ۳۰ تا ۶۰ معامله واقعی بازبینی می‌شوند. این برنامه آموزشی است و سود تضمین نمی‌کند.</p>
+</section>
+
+<section id="s4">
+ <div class="bn" id="gd2"></div>
+ <h2>باز کردن پوزیشن</h2>
+ <div class="box"><div class="fg">
+  <div><label for="ps">نماد</label><select id="ps"><option>XAUUSD</option><option>US30</option><option>EURUSD</option></select></div>
+  <div><label for="pd">جهت</label><select id="pd"><option>Buy</option><option>Sell</option></select></div>
+  <div><label for="pen">قیمت ورود</label><input id="pen" type="number" step="any"></div>
+  <div><label for="psl">حد ضرر</label><input id="psl" type="number" step="any"></div>
+  <div><label for="ptp">حد سود</label><input id="ptp" type="number" step="any"></div>
+  <div><label for="prk">ریسک (٪ سرمایه)</label><input id="prk" type="number" step="0.05"></div>
+  <div><label for="pv">حجم (لات)</label><input id="pv" type="number" step="0.01"></div>
+  <div><label for="pe">احساس</label><select id="pe"><option>آرام</option><option>عجله</option><option>ترس</option><option>طمع</option><option>انتقام</option><option>خستگی</option></select></div>
+  <div class="full"><label for="pu">نوع ستاپ</label><input id="pu" type="text" maxlength="60"></div>
+  <div class="full"><label class="ck"><input type="checkbox" id="p1"><span>زمان معتبر است</span></label><label class="ck"><input type="checkbox" id="p2"><span>سطح از قبل مشخص بود</span></label><label class="ck"><input type="checkbox" id="p3"><span>تریگر تأیید شد</span></label></div>
+ </div><p class="nt" id="plt"></p><button class="pri" id="po">باز کردن پوزیشن</button><div class="nt" id="pmsg"></div></div>
+ <h2>پوزیشن‌های باز</h2><div class="box" style="margin-bottom:8px"><label for="lp" class="nt">قیمت زنده XAUUSD (ورود دستی): روی همه پوزیشن‌ها اعمال می‌شود و رسیدن به SL یا TP هشدار می‌دهد</label><input id="lp" type="number" step="any"><label class="ck"><input type="checkbox" id="lpa"><span>دریافت خودکار هر ۶۰ ثانیه از xaus.com (قیمت مرجع است، نه قیمت بروکر تو)</span></label><div class="nt" id="lps"></div></div>
+ <div class="box" id="plist"></div>
+ <h2>ثبت خودکار از متاتریدر ۵</h2>
+ <div class="box"><p id="mtst" class="nt"></p><button id="mtperm" hidden>دادن دسترسی به نوتیفیکیشن‌ها</button>
+  <label class="ck"><input type="checkbox" id="mton"><span>معاملات خوانده‌شده خودکار ثبت شوند</span></label>
+  <div id="mtopen"></div><div id="mtwait"></div>
+  <details><summary>آخرین نوتیف‌های خوانده‌شده</summary><div id="mtlog"></div></details>
+  <details><summary>آزمایش دستی: متن نوتیف را بچسبان (هر خط یکی)</summary><textarea id="mttx" rows="4" dir="ltr"></textarea><button id="mtgo">خواندن</button></details></div>
+ <p class="nt">R همیشه نسبت به حد ضرر اولیه حساب می‌شود. دورتر کردن حد ضرر به‌عنوان خطا در ژورنال ثبت می‌شود.</p>
+</section>
+
+<section id="s5">
+ <h2>گزارش</h2>
+ <h2>اهداف</h2><div class="box" id="gl"></div>
+ <div class="box" style="margin-top:8px"><label for="rp" class="nt">بازه</label><select id="rp"></select><div class="wrap"><table id="rtb"></table></div></div>
+ <h2>منحنی سرمایه (R)</h2><div class="box" id="eq"></div>
+ <h2>روزانه</h2><div class="box wrap"><table id="rdy"></table></div>
+ <div id="rbk"></div>
+ <button id="rtx">ساخت گزارش متنی برای کپی</button><textarea id="rto" rows="6" style="margin-top:8px" readonly></textarea>
+</section>
+
+<section id="s6"><h2>تحلیل پیشرفته</h2><div id="an"></div></section>
+<section id="s7">
+ <h2>فعالیت‌های شخصی و تکرارشونده</h2>
+ <div class="box planner-editor">
+  <div class="fg">
+   <div class="full"><label for="ptitle">عنوان فعالیت</label><input type="text" id="ptitle" maxlength="60" placeholder="مثلاً مطالعه، پیاده‌روی یا قرار"></div>
+   <div><label for="pstart">ساعت شروع</label><input type="time" id="pstart" value="08:00"></div>
+   <div><label for="pduration">مدت (دقیقه)</label><input type="number" id="pduration" min="5" max="720" value="30"></div>
+   <div><label for="ppriority">اولویت</label><select id="ppriority"><option value="critical">ضروری</option><option value="high">مهم</option><option value="normal" selected>معمولی</option><option value="low">کم</option></select></div>
+   <div><label for="pcategory">دسته‌بندی</label><select id="pcategory"><option value="personal">شخصی</option><option value="health">سلامت</option><option value="exercise">ورزش</option><option value="study">مطالعه</option><option value="trading">ترید</option><option value="family">خانواده</option><option value="finance">مالی</option><option value="other">سایر</option></select></div>
+   <div><label for="preminder">یادآوری قبل از شروع</label><select id="preminder"><option value="0">بدون یادآوری</option><option value="5" selected>۵ دقیقه</option><option value="10">۱۰ دقیقه</option><option value="15">۱۵ دقیقه</option><option value="30">۳۰ دقیقه</option></select></div>
+   <div class="full"><span class="planner-days-title">روزهای تکرار</span><div class="planner-days">
+    <label class="day-chip"><input type="checkbox" id="pday0">شنبه</label>
+    <label class="day-chip"><input type="checkbox" id="pday1">یکشنبه</label>
+    <label class="day-chip"><input type="checkbox" id="pday2">دوشنبه</label>
+    <label class="day-chip"><input type="checkbox" id="pday3">سه‌شنبه</label>
+    <label class="day-chip"><input type="checkbox" id="pday4">چهارشنبه</label>
+    <label class="day-chip"><input type="checkbox" id="pday5">پنجشنبه</label>
+    <label class="day-chip"><input type="checkbox" id="pday6">جمعه</label>
+   </div></div>
+   <div class="full"><label for="pnotes">توضیحات (اختیاری)</label><textarea id="pnotes" rows="2" placeholder="یادداشت یا جزئیات فعالیت"></textarea></div>
+  </div>
+  <div class="planner-form-actions"><button class="pri" id="psave">افزودن فعالیت</button><button id="pcancel" hidden>انصراف از ویرایش</button></div>
+  <div id="plannerMsg" class="nt" aria-live="polite"></div>
+  <div id="plannerList"></div>
+  <h3 class="planner-week-title">نمای هفتگی برنامه</h3><div id="plannerWeek" class="planner-week"></div>
+ </div>
+ <h2>روتین روزانه و ساعات بازار</h2><div class="box"><div class="fg">
+<div class="full"><label for="q_name">نام</label><input type="text" id="q_name" maxlength="30"></div><div><label>بیداری</label><input type="time" id="q_w"></div><div><label>خواب</label><input type="time" id="q_s"></div>
+<div><label>شروع پنجره ۱ (لندن)</label><input type="time" id="q_l1"></div><div><label>پایان پنجره ۱</label><input type="time" id="q_l2"></div>
+<div><label>شروع پنجره ۲ (آمریکا)</label><input type="time" id="q_u1"></div><div><label>پایان پنجره ۲</label><input type="time" id="q_u2"></div>
+<div class="full"><label>روزهای تمرین قدرتی (ش ی د س چ پ ج)</label><input type="text" id="q_wk"></div>
+<div class="full"><label>کارهای خارج از روتین؛ هر خط: عنوان|روز یا «هر روز»|شروع|پایان — مثال: کلاس|س چ|14:00|15:30</label><textarea id="q_t" rows="4" dir="rtl"></textarea></div></div>
+<button class="pri" id="q_go">ساخت برنامه امروز</button><div class="nt">ساعت‌های پنجره از سند پروژه پیش‌فرض شده‌اند و باید با بروکر و بک‌تست خودت تأیید شوند.</div></div>
+<div class="bn" id="q_warn" hidden></div><h2>برنامه امروز <span class="pg" id="q_pg"></span></h2><div class="box" id="q_out">فرم را پر کن و «ساخت برنامه» را بزن.</div>
+<h2>خروجی تقویم (ICS)</h2><div class="box"><textarea id="q_ics" rows="4" dir="ltr" readonly></textarea><button id="q_ic">ساخت ICS برای کپی</button><button id="q_dl">دانلود فایل ICS</button><div class="nt">متن را در فایلی با پسوند .ics ذخیره کن و در Google Calendar وارد کن. ⚠️ پذیرش TZID=Asia/Tehran را بعد از ورود چک کن.</div></div></section>
+<section id="s8">
+ <h2>مدیریت عادت‌ها</h2>
+ <div class="box habit-editor">
+  <div class="fg">
+   <div class="full"><label for="hTitle">نام عادت</label><input id="hTitle" maxlength="60" placeholder="مثلاً مطالعه روزانه یا نوشیدن آب"></div>
+   <div><label for="hCategory">دسته‌بندی</label><select id="hCategory"><option value="personal">شخصی</option><option value="health">سلامت</option><option value="exercise">ورزش</option><option value="study">مطالعه</option><option value="nutrition">تغذیه</option><option value="trading">ترید</option><option value="family">خانواده</option><option value="other">سایر</option></select></div>
+   <div><label for="hType">نوع عادت</label><select id="hType"><option value="binary">انجام شد / نشد</option><option value="measurable">دارای مقدار و هدف</option></select></div>
+   <div id="hMeasure" class="full" hidden><label for="hTarget">هدف هر روز</label><div class="fg"><input id="hTarget" type="number" min="0.1" max="1000000" step="any" value="20"><input id="hUnit" maxlength="16" placeholder="واحد؛ مثل صفحه یا دقیقه"></div></div>
+   <div><label for="hReminder">ساعت یادآوری (اختیاری)</label><input id="hReminder" type="time"></div>
+   <div class="full"><span class="planner-days-title">روزهای فعال</span><div class="planner-days">
+    <label class="day-chip"><input type="checkbox" id="hday0" checked>شنبه</label>
+    <label class="day-chip"><input type="checkbox" id="hday1" checked>یکشنبه</label>
+    <label class="day-chip"><input type="checkbox" id="hday2" checked>دوشنبه</label>
+    <label class="day-chip"><input type="checkbox" id="hday3" checked>سه‌شنبه</label>
+    <label class="day-chip"><input type="checkbox" id="hday4" checked>چهارشنبه</label>
+    <label class="day-chip"><input type="checkbox" id="hday5" checked>پنجشنبه</label>
+    <label class="day-chip"><input type="checkbox" id="hday6">جمعه</label>
+   </div></div>
+   <div class="full"><label for="hNotes">توضیحات (اختیاری)</label><textarea id="hNotes" rows="2" maxlength="200"></textarea></div>
+  </div>
+  <div class="planner-form-actions"><button class="pri" id="hSave">افزودن عادت</button><button id="hCancel" hidden>انصراف از ویرایش</button></div>
+  <div id="hMsg" class="nt" aria-live="polite"></div>
+ </div>
+ <h2>عادت‌های فعال</h2><div id="habitList"></div>
+ <h2>عادت‌های بایگانی‌شده</h2><div id="habitArchived"></div>
+ <h2>گزارش استمرار</h2><div class="box" id="habitStats">هنوز داده‌ای برای گزارش وجود ندارد.</div>
+</section>
+<section id="s9">
+ <h2>ورزش و فعالیت بدنی</h2>
+ <div class="summary-grid" aria-label="خلاصه تمرین هفت روز اخیر">
+  <div class="summary-item"><span>جلسات ثبت‌شده</span><strong id="wStatSessions">۰</strong><small>۷ روز اخیر</small></div>
+  <div class="summary-item"><span>مدت تمرین</span><strong id="wStatMinutes">۰</strong><small>دقیقه</small></div>
+  <div class="summary-item"><span>ست قدرتی</span><strong id="wStatSets">۰</strong><small>ثبت‌شده</small></div>
+ </div>
+ <h2>برنامه امروز</h2><div id="wTodayPlans"></div>
+ <h2>کاتالوگ حرکت‌ها</h2>
+ <div class="box habit-editor" id="wExerciseForm">
+  <div class="fg">
+   <div class="full"><label for="wExerciseName">نام حرکت</label><input id="wExerciseName" maxlength="60" placeholder="مثلاً شنا یا اسکوات"></div>
+   <div><label for="wExerciseGroup">گروه عضلانی</label><select id="wExerciseGroup"><option value="chest">سینه</option><option value="back">پشت</option><option value="shoulders">سرشانه</option><option value="arms">بازو</option><option value="legs">پا</option><option value="core">میان‌تنه</option><option value="full_body">کل بدن</option><option value="cardio">هوازی</option><option value="mobility">انعطاف و تحرک</option><option value="other">سایر</option></select></div>
+   <div><label for="wExerciseType">نوع حرکت</label><select id="wExerciseType"><option value="strength">قدرتی</option><option value="cardio">هوازی</option><option value="walk">پیاده‌روی</option><option value="mobility">تحرک</option></select></div>
+   <div><label for="wExerciseEquipment">تجهیزات</label><select id="wExerciseEquipment"><option value="bodyweight">وزن بدن</option><option value="dumbbell">دمبل</option><option value="barbell">هالتر</option><option value="band">کش</option><option value="machine">دستگاه</option><option value="other">سایر</option></select></div>
+   <div class="full"><label for="wExerciseNotes">توضیحات (اختیاری)</label><textarea id="wExerciseNotes" rows="2" maxlength="240"></textarea></div>
+  </div>
+  <div class="planner-form-actions"><button class="pri" id="wExerciseSave" type="button">افزودن حرکت</button><button id="wExerciseCancel" type="button" hidden>انصراف از ویرایش</button></div>
+  <div id="wExerciseMsg" class="nt" aria-live="polite"></div>
+ </div>
+ <div id="wExerciseList"></div>
+ <h2>برنامه هفتگی</h2>
+ <div class="box habit-editor">
+  <div class="fg">
+   <div class="full"><label for="wPlanTitle">عنوان برنامه</label><input id="wPlanTitle" maxlength="60" placeholder="مثلاً تمرین A"></div>
+   <div class="full"><span class="planner-days-title">روزهای تمرین</span><div class="planner-days">
+    <label class="day-chip"><input type="checkbox" id="wPlanDay0" checked>شنبه</label><label class="day-chip"><input type="checkbox" id="wPlanDay1" checked>یکشنبه</label><label class="day-chip"><input type="checkbox" id="wPlanDay2" checked>دوشنبه</label><label class="day-chip"><input type="checkbox" id="wPlanDay3" checked>سه‌شنبه</label><label class="day-chip"><input type="checkbox" id="wPlanDay4" checked>چهارشنبه</label><label class="day-chip"><input type="checkbox" id="wPlanDay5" checked>پنجشنبه</label><label class="day-chip"><input type="checkbox" id="wPlanDay6">جمعه</label>
+   </div></div>
+   <div class="full"><label for="wPlanExercise">حرکت</label><select id="wPlanExercise"><option value="">انتخاب حرکت</option></select></div>
+   <div><label for="wPlanSets">تعداد ست</label><input id="wPlanSets" type="number" min="1" max="30" value="3"></div><div><label for="wPlanReps">تکرار هر ست</label><input id="wPlanReps" type="number" min="1" max="500" value="12"></div>
+   <div><label for="wPlanRest">استراحت (ثانیه)</label><input id="wPlanRest" type="number" min="0" max="3600" value="60"></div><div><label for="wPlanWeight">وزنه هدف (کیلوگرم)</label><input id="wPlanWeight" type="number" min="0" max="10000" step="0.5" placeholder="اختیاری"></div>
+   <div class="full"><label for="wPlanNotes">یادداشت برنامه</label><textarea id="wPlanNotes" rows="2" maxlength="240"></textarea></div>
+  </div>
+  <button id="wPlanAddItem" type="button">افزودن حرکت به برنامه</button><div id="wPlanDraft"></div>
+  <div class="planner-form-actions"><button class="pri" id="wPlanSave" type="button">ذخیره برنامه</button><button id="wPlanCancel" type="button" hidden>انصراف از ویرایش</button></div>
+  <div id="wPlanMsg" class="nt" aria-live="polite"></div>
+ </div>
+ <div id="wPlanList"></div>
+ <h2>ثبت جلسه واقعی</h2>
+ <div class="box habit-editor">
+  <div class="fg">
+   <div><label for="wSessionDate">تاریخ جلسه</label><input id="wSessionDate" type="date"></div><div><label for="wSessionDuration">مدت کل جلسه (دقیقه)</label><input id="wSessionDuration" type="number" min="1" max="1440" value="30"></div>
+   <div class="full"><label for="wSessionNote">یادداشت جلسه (اختیاری)</label><textarea id="wSessionNote" rows="2" maxlength="500"></textarea></div>
+   <div class="full"><label for="wEntryExercise">حرکت انجام‌شده</label><select id="wEntryExercise"><option value="">انتخاب حرکت</option></select></div>
+   <div id="wStrengthFields" class="full" hidden><label for="wEntryReps">تکرار ست‌ها (با ویرگول جدا کن)</label><input id="wEntryReps" type="text" inputmode="numeric" placeholder="مثلاً ۱۲،۱۰،۸"><label for="wEntryWeights">وزنه ست‌ها (یک مقدار برای همه یا جداگانه)</label><input id="wEntryWeights" type="text" inputmode="decimal" placeholder="مثلاً ۰ یا ۱۰،۱۰،۱۲"></div>
+   <div id="wActivityFields" class="full" hidden><label for="wEntryMinutes">مدت فعالیت (دقیقه)</label><input id="wEntryMinutes" type="number" min="1" max="1440" value="15"><label for="wEntryDistance">مسافت (کیلومتر، اختیاری)</label><input id="wEntryDistance" type="number" min="0" max="1000" step="0.01" value="0"></div>
+  </div>
+  <button id="wSessionAddEntry" type="button">افزودن حرکت به جلسه</button><div id="wSessionDraft"></div>
+  <div class="planner-form-actions"><button class="pri" id="wSessionSave" type="button">ثبت جلسه</button></div>
+  <div id="wSessionMsg" class="nt" aria-live="polite"></div>
+ </div>
+ <h2>تاریخچه جلسات</h2><div id="wSessionList"></div>
+</section>
+<script src="mt.js"></script>
+<script src="dashboard.js"></script>
+<script src="planner.js"></script>
+<script src="sleep.js"></script>
+<script src="habits.js"></script>
+<script src="workouts.js"></script>
+<script src="workout-ui.js"></script>
+<script>
+const $=i=>document.getElementById(i),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return fa(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'))};
+const sto=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return v===undefined?null:false}};
+const ro=x=>Math.round(x*100)/100,rs=x=>(x>0?'+':x<0?'−':'')+fa(Math.abs(ro(x)));
+const TZ='Asia/Tehran',WN=['۱ لندن','۲ اخبار آمریکا','۳ بورس آمریکا','خارج از پنجره'];
+const MK=['بدون خطا','ورود زودهنگام','بدون تأیید تریگر','خارج از پنجره','جابه‌جایی حد ضرر','خروج زودهنگام','افزایش حجم','نگه‌داشتن بیش از برنامه','عبور از سقف روزانه','عبور از سقف معامله جلسه'];
+function parts(tz,t){const o={};new Intl.DateTimeFormat('en-GB',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(t).forEach(x=>o[x.type]=+x.value);return o}
+const off=(tz,t)=>{const o=parts(tz,t);return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute)-Math.floor(t/60000)*60000};
+const nowM=()=>{const o=parts(TZ,Date.now());return o.hour*60+o.minute};
+const dk=t=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(t);
+function at(tz,h,m){const d=new Date(),u=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),h,m);let t=u-off(tz,u);t=u-off(tz,t);return t}
+const tehM=t=>((t+off(TZ,t))/60000)%1440;
+const cfg=Object.assign({gmt:2,risk:.5,cap:1,ml:2,ms:2,bal:0,ct:100,cte:0,ctu:0,dst:1,gw:0,gm:0,gt:0,ga:0,pm:1,lpa:0,name:'',nt:0},sto('cfg')||{});
+const brM=t=>((Math.floor(t/60000)%1440)+cfg.gmt*60+1440)%1440;
+// L1..L2: London window, U1..UM..U2: US windows (Tehran minutes)
+const wd0=k=>(new Date(k+'T00:00:00Z').getUTCDay()+1)%7; // 0=Saturday
+const CLOSED=wd0(new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(Date.now()))<2;
+if(!cfg.bm)cfg.bm=cfg.gmt===3?'3':'auto';
+cfg.gmt=cfg.bm==='auto'?Math.round(off('Europe/Athens',Date.now())/36e5):+cfg.bm;
+const W=(()=>{if(!cfg.dst)return{L1:690,L2:870,U1:1020,UM:1080,U2:1170};const m=(z,h,mi)=>Math.round(tehM(at(z,h,mi)));return{L1:m('Europe/London',8,0),L2:m('Europe/London',11,0),U1:m('America/New_York',8,30),UM:m('America/New_York',9,30),U2:m('America/New_York',11,0)}})();
+const {L1:W1,L2:W2,U1:W3,UM:W4,U2:W5}=W;
+const SEG=CLOSED?[[0,1440,'C']]:[[0,W1,'C'],[W1,W2,'A'],[W2,W3,'C'],[W3,W5,'A'],[W5,1440,'C']];
+const winOf=m=>CLOSED?3:m>=W1&&m<W2?0:m>=W3&&m<W4?1:m>=W4&&m<W5?2:3;
+const hhmm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const sess=w=>w===0?0:w<3?1:2;
+let S=[];
+const L0=['ساعت چارت با تهران و GMT بروکر تطبیق داده شد','تقویم اقتصادی و اخبار مهم امروز دیده شد','جهت Daily، H4 و H1 مشخص شد','۲ یا ۳ سناریوی مکتوب برای امروز','ریسک هر معامله و سقف ضرر روزانه ثبت شد','خواب و وضعیت ذهنی مناسب است'];
+const L1=['زمان در پنجره معتبر است','سطح از قبل مشخص شده','ساختار Daily و H4 هم‌جهت است','تریگر ورود تأیید شده','حد ضرر و نقطه ابطال مشخص است','حجم بر اساس ریسک محاسبه شده','اخبار مهم بررسی شده','ریوارد حداقل ۱ به ۲','احساسم آرام است (نه عجله، نه انتقام)','ستاپ پرایس‌اکشن تشکیل شده'];
+const L2=['حد ضرر ثبت شد و جابه‌جا نمی‌شود','تارگت و برنامه خروج مشخص است','نزدیک اخبار مهم ورود جدید نمی‌گیرم','بعد از پایان پنجره ورود جدید نمی‌گیرم'];
+const L3=['همه معاملات بسته و ثبت شد','اسکرین‌شات قبل و بعد ذخیره شد','خطاها در ژورنال علامت خورد','سقف ریسک امروز رعایت شد','پلتفرم بسته شد'];
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+
+const SECTION_NAMES=['امروز','چک‌لیست','ژورنال','قوانین','پوزیشن','گزارش','تحلیل','روتین','عادت‌ها','ورزش'];
+const GROUPS=[{name:'خانه',sections:[0]},{name:'برنامه',sections:[7,8,9]},{name:'چک‌لیست',sections:[1]},{name:'ترید',sections:[2,3,4]},{name:'گزارش',sections:[5,6]}];
+const SECTION_GROUP=[0,2,3,3,3,4,4,1,1,1];
+let renderWorkouts=()=>{};
+function goSection(i){
+ const g=SECTION_GROUP[i];
+ for(let j=0;j<10;j++)$('s'+j).classList.toggle('on',i===j);if(i===8)renderHabits();if(i===9)renderWorkouts();
+ [...$('nav').children].forEach((b,j)=>b.setAttribute('aria-selected',j===g));
+ [...$('subnav').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ $('subnav').hidden=GROUPS[g].sections.length===1;
+}
+GROUPS.forEach((g,i)=>{const b=mk('button','',g.name);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>{const target=g.sections[0];history.pushState(target,'');goSection(target)};$('nav').appendChild(b)});
+SECTION_NAMES.forEach((n,i)=>{const b=mk('button','',n);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>goSection(i);$('subnav').appendChild(b)});
+goSection(0);
+SEG.forEach(s=>{const i=mk('i');i.style.width=(s[1]-s[0])/14.4+'%';i.style.background=s[2]==='A'?'var(--A)':'var(--C)';$('tl').appendChild(i)});
+const pin=mk('div','pin');$('tl').appendChild(pin);
+WN.forEach(w=>$('fw').appendChild(mk('option','',w)));MK.forEach(w=>$('fm').appendChild(mk('option','',w)));
+
+function list(id,items,key,pid){const box=$(id);let st=sto(key)||{};const up=()=>{const done=items.filter((_,i)=>st[i]).length;$(pid).textContent=fa(done)+'/'+fa(items.length);if(id==='c5'&&$('dayProgress')){$('dayProgress').max=items.length;$('dayProgress').value=done;$('dayProgressLabel').textContent=fa(items.length?Math.round(done/items.length*100):0)+'٪'}};
+ items.forEach((t,i)=>{const l=mk('label','ck'),c=mk('input');c.type='checkbox';c.checked=!!st[i];c.onchange=()=>{st[i]=c.checked;sto(key,st);up()};l.appendChild(c);l.appendChild(mk('span','',t));box.appendChild(l)});up();
+ return()=>{st={};sto(key,st);box.querySelectorAll('input').forEach(c=>c.checked=false);up()}}
+const D=dk(Date.now());list('c0',L0,'c0'+D,'g0');const r1=list('c1',L1,'c1','g1'),r2=list('c2',L2,'c2','g2');list('c3',L3,'c3'+D,'g3');
+const wkStart=new Date(Date.parse(D)-wd0(D)*864e5).toISOString().slice(0,10);
+list('c4',['ژورنال هفته کامل است','نرخ برد و Expectancy بررسی شد','سه اشتباه مهم هفته نوشته شد','عملکرد هر پنجره جدا بررسی شد','سطح‌های Weekly و Daily رسم شد','تمرین‌های بدنی هفته مرور شد','برنامه مطالعه و بک‌تست هفته بعد مشخص شد'],'c4'+wkStart,'g4');const DT=['بیداری سر ساعت','ورزش یا پیاده‌روی','صبحانه و وعده‌های اصلی','تحلیل قبل از پنجره اول','چک‌لیست قبل از هر ورود','بیرون رفتن از خانه','ثبت ژورنال','تفریح و استراحت','بستن متاتریدر','خواب سر ساعت'];
+list('c5',DT,'c5'+D,'g5');
+const wk5=()=>{let n=0,sum=0;for(let i=0;i<7;i++){const v=sto('c5'+new Date(Date.parse(D)-i*864e5).toISOString().slice(0,10));if(v){n++;sum+=DT.filter((_,j)=>v[j]).length/DT.length}}$('wk5').textContent=n?'میانگین انجام در ۷ روز اخیر: '+fa(Math.round(sum/n*100))+'٪ ('+fa(n)+' روز ثبت‌شده)':''};
+wk5();$('c5').addEventListener('change',wk5);
+$('r1').onclick=()=>{r1();r2()};
+
+let J=(sto('journal')||[]).sort((a,b)=>a.t-b.t),delId=null,TP=[],O=sto('open')||[];
+const sessCount=w=>{const k=dk(Date.now()),f=(t,x)=>dk(t)===k&&x<3&&sess(x)===sess(w);return new Set(J.filter(e=>f(e.ot||e.t,e.w)).map(e=>e.mt?e.mt.open||e.t:e.t)).size+O.filter(p=>f(p.id,p.w)).length+((sto('mt')||{}).open||[]).filter(p=>f(p.t,winAt(p.t))).length};
+const today=()=>{const k=dk(Date.now());return J.filter(e=>dk(e.t)===k)};
+const pc=e=>e.r*(e.rk||cfg.risk);let GS={};
+function guard(){const T=today(),R=T.reduce((s,e)=>s+e.r,0),P=T.reduce((s,e)=>s+pc(e),0),L=T.filter(e=>e.r<0).length,w=winOf(nowM());
+ const stop=P<=-cfg.cap+1e-9||L>=cfg.ml,warn=!stop&&(P<=-cfg.cap/2||(L>0&&L===cfg.ml-1));GS={stop,warn,P};
+ let txt=stop?'توقف روزانه: به سقف ضرر رسیدی. ورود جدید ممنوع، فقط ثبت ژورنال.':(warn?'هشدار: نزدیک سقف ضرر روزانه هستی. فقط ستاپ کامل.':'');
+ let ss='';if(w<3){const c=sessCount(w);ss=' · این جلسه: '+fa(c)+'/'+fa(cfg.ms)+' معامله'}
+ txt+=(txt?' ':'')+'امروز '+fa(T.length)+' معامله، '+rs(R)+'R ('+rs(P)+'٪)، ضرر '+fa(L)+'/'+fa(cfg.ml)+ss;
+ ['gd0','gd1','gd2'].forEach(i=>{$(i).textContent=txt;$(i).className='bn'+(stop?' stop':warn?' warn':'')})}
+function tick(){const t=Date.now(),m=nowM(),w=winOf(m);$('sumSession').textContent=Dashboard.getSessionLabel(w,WN,CLOSED);$('clock').textContent=hm(m);$('todayDate').textContent=new Intl.DateTimeFormat('fa-IR',{timeZone:TZ,weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(t);$('bk').textContent='ساعت سرور بروکر (GMT+'+fa(cfg.gmt)+'): '+hm(brM(t));pin.style.left=m/14.4+'%';
+ let s;if(CLOSED)s='بازار طلا امروز تعطیل است (شنبه و یکشنبه)';else if(w<3)s='در '+WN[w]+'؛ ورود فقط با تأیید کامل';else{const nx=[W1,W3].find(x=>x>m),nt=nx===undefined?W1:nx,df=(nx===undefined?nt+1440:nt)-m;s='خارج از پنجره: ورود جدید ممنوع · پنجره بعدی '+hm(nt)+' ('+fa(df/60|0)+' ساعت و '+fa(df%60)+' دقیقه)'}
+ if(!CLOSED){if(cfg.pm){const z=ZONES.find(z=>inZ(m,z));if(z)s+=' · درجه زمانی '+z[2]}
+  const tps=activeTP(),tn=tps.find(x=>x>m);if(tn!==undefined)s+=' · تایم‌پوینت بعدی '+hm(tn);if(tps.some(x=>Math.abs(x-m)<=5))s+=' · نزدیک تایم‌پوینت: ورود جدید نه';
+  if(NW.some(x=>Math.abs(x-m)<=15))s+=' · ⚠️ نزدیک خبر مهم'}$('state').textContent=s;
+ const {activeIndex:active,nextActivity:focus}=Dashboard.getNextActivity(S,m);
+ [...$('sched').children].forEach((el,i)=>el.classList.toggle('cur',i===active));
+ if(focus){$('nextLabel').textContent=active>=0?'بعد از فعالیت فعلی':'اقدام بعدی';$('nextTitle').textContent=focus[1];$('nextTime').textContent=hm(focus[0])+' · '+fa(Math.max(0,focus[4]-focus[0]))+' دقیقه'}else{$('nextTitle').textContent='برنامه‌ای ثبت نشده';$('nextTime').textContent='از بخش روتین‌ساز برنامه بساز'}
+ guard();alerts()}
+
+function stats(a){const n=a.length,s=a.reduce((x,e)=>x+e.r,0),gw=a.filter(e=>e.r>0).reduce((x,e)=>x+e.r,0),gl=-a.filter(e=>e.r<0).reduce((x,e)=>x+e.r,0);let c=0,pk=0,dd=0;a.forEach(e=>{c+=e.r;pk=Math.max(pk,c);dd=Math.max(dd,pk-c)});return{n,s,wr:n?a.filter(e=>e.r>0).length/n:0,ex:n?s/n:0,pf:gl?gw/gl:(gw?Infinity:0),dd}}
+function render(){
+ const A=stats(J),td=stats(today()),wk=stats(J.filter(e=>e.t>Date.now()-6048e5)),n=A.n;
+ const cell=(v,l,c)=>'<div><b class="'+(c||'')+'">'+v+'</b><span>'+l+'</span></div>';
+ $('stt').innerHTML=cell(fa(n),'معامله')+cell(n?fa(Math.round(A.wr*100))+'٪':'—','نرخ برد')+cell(n?rs(A.s):'—','جمع R',A.s>=0?'pos':'neg')+cell(n?rs(A.ex):'—','Expectancy (R)')+cell(n?(A.pf===Infinity?'∞':fa(ro(A.pf))):'—','Profit Factor')+cell(n?'−'+fa(ro(A.dd)):'—','حداکثر Drawdown (R)','neg')+cell(td.n?rs(td.s):'—','امروز (R)')+cell(wk.n?rs(wk.s):'—','۷ روز اخیر (R)')+cell(fa(wk.n),'معامله ۷ روز');
+ const g=(f,names)=>names.map((nm,i)=>{const a=J.filter(e=>f(e)===i);return a.length?nm+': '+rs(stats(a).s)+'R ('+fa(a.length)+')':''}).filter(Boolean).join(' | ');
+ const sy=[...new Set(['XAUUSD','US30','EURUSD'].concat(J.map(e=>e.s)))];
+ $('stx').textContent=n?'هر پنجره: '+g(e=>e.w,WN)+(J.some(e=>e.s!=='XAUUSD')?' · هر نماد: '+g(e=>sy.indexOf(e.s),sy):''):'بعد از ۳۰ تا ۶۰ معامله با قوانین یکسان، آمار معنی‌دار می‌شود.';
+ const b=$('lst');b.textContent='';if(!n){b.textContent='هنوز معامله‌ای ثبت نشده.';return}
+ J.slice().reverse().slice(0,20).forEach(e=>{const d=mk('div','en'),r=mk('span','r '+(e.r>=0?'pos':'neg'),rs(e.r)+'R');d.appendChild(r);d.appendChild(document.createTextNode(' · '+e.s+' '+e.d+' · '+WN[e.w]+' · '+fa(dk(e.t))));d.appendChild(document.createElement('br'));
+  if(e.mt&&e.mt.todo)d.appendChild(mk('b','',' ⚠️ ثبت خودکار؛ با «ویرایش» ستاپ، احساس و تصویر را کامل کن'));d.appendChild(document.createElement('br'));
+  d.appendChild(mk('small','','شاهد '+fa(e.ev)+' از ۳ · '+e.e+' · '+e.m+(e.u?' · '+e.u:'')+(e.n?' · '+e.n:'')));
+  const x=mk('button','',delId===e.t?'مطمئنی؟ حذف':'حذف');x.style.display='block';x.onclick=()=>{if(delId===e.t){J=J.filter(q=>q.t!==e.t);if(EID===e.t){endEdit();clearForm()}sto('journal',J);try{localStorage.removeItem('im'+e.t+'_0');localStorage.removeItem('im'+e.t+'_1')}catch(_){}delId=null}else delId=e.t;render();guard()};d.appendChild(x);const ed=mk('button','','ویرایش');ed.onclick=()=>editJ(e);d.appendChild(ed);[0,1].forEach(i=>{if(e.im&&e.im[i]){const v=mk('button','',i?'تصویر بعد':'تصویر قبل');v.onclick=()=>{const u=sto('im'+e.t+'_'+i);if(u){const m=mk('img');m.src=u;m.alt=v.textContent;m.style.cssText='max-width:100%;display:block;margin-top:6px;border-radius:8px';d.appendChild(m)}};d.appendChild(v)}});b.appendChild(d)})}
+const addSym=s=>{if(![...$('fs').options].some(o=>o.value===s))$('fs').add(new Option(s,s))};
+const num=i=>{const x=parseFloat($(i).value);return isNaN(x)?0:x};
+$('fw').selectedIndex=winOf(nowM());$('frk').placeholder=cfg.risk;
+$('sv').onclick=()=>{const r=parseFloat($('fr').value);if(isNaN(r)){$('msg').textContent='نتیجه را به R وارد کن (مثلاً -1 یا 2.5).';return}
+ const en=num('fen'),sl=num('fsl'),tp=num('ftp');let p=num('fpl');if(!p&&en&&sl&&tp&&en!==sl)p=ro(Math.abs(tp-en)/Math.abs(en-sl));
+ const old=EID&&J.find(q=>q.t===EID);const e={mt:old?old.mt:undefined,t:EID||Date.now(),ot:old?old.ot:undefined,im:[!!(PI[0]||EIM[0]),!!(PI[1]||EIM[1])],w:$('fw').selectedIndex,s:$('fs').value,d:$('fd').value,en,sl,tp,v:num('fv'),rk:num('frk')||cfg.risk,p,r,ev:$('e1').checked+$('e2').checked+$('e3').checked,evf:['e1','e2','e3'].map(k=>$(k).checked),e:$('fe').value,u:$('fu').value.slice(0,60),m:$('fm').value,n:$('fn').value.slice(0,300)};
+ const over=e.w<3&&dk(e.t)===dk(Date.now())&&today().filter(q=>q.t!==e.t&&q.w<3&&sess(q.w)===sess(e.w)).length>=cfg.ms;
+ if(e.mt)e.mt=Object.assign({},e.mt,{todo:0});if(EID)J=J.filter(q=>q.t!==EID);J.push(e);J.sort((a,b)=>a.t-b.t);let imf=0;[0,1].forEach(i=>{if(PI[i]&&!sto('im'+e.t+'_'+i,PI[i]))imf=1});const ok=sto('journal',J);EID=0;EIM=[0,0];PI=[null,null];$('fi0').value='';$('fi1').value='';if(imf)setTimeout(()=>$('msg').textContent+=' (ذخیره تصویر ناموفق بود؛ حافظه پر است)',0);['fv','fen','fsl','ftp','frk','fpl','fr','fu','fn'].forEach(i=>$(i).value='');['e1','e2','e3'].forEach(i=>$(i).checked=false);$('fm').selectedIndex=0;
+ $('msg').textContent=(ok?'ذخیره شد.':'ذخیره در مرورگر ناموفق بود؛ همین حالا CSV بگیر.')+(over?' توجه: از سقف معامله این جلسه عبور کردی.':'');endEdit();render();guard()};
+const HD='t,date,window,symbol,dir,entry,sl,tp,volume,risk_pct,plan_R,result_R,evidence,emotion,setup,mistake,note,open_t,evidence_flags'.split(',');
+$('ex').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';$('exo').value=[HD.join(',')].concat(J.map(e=>[e.t,dk(e.t),q(WN[e.w]),e.s,e.d,e.en,e.sl,e.tp,e.v,e.rk,e.p,e.r,e.ev,q(e.e),q(e.u||''),q(e.m),q(e.n||''),e.ot||'',e.evf?e.evf.map(Number).join(''):''].join(','))).join('\n');$('exo').select();$('msg2').textContent='متن را کپی و جایی امن ذخیره کن.'};
+function csv(s){const rows=[];let r=[],c='',q=false;for(let i=0;i<s.length;i++){const h=s[i];if(q){if(h=='"'){if(s[i+1]=='"'){c+='"';i++}else q=false}else c+=h}else if(h=='"')q=true;else if(h==',')r.push(c),c='';else if(h=='\n'||h=='\r'){if(h=='\r'&&s[i+1]=='\n')i++;r.push(c);c='';rows.push(r);r=[]}else c+=h}if(c||r.length){r.push(c);rows.push(r)}return rows.filter(x=>x.length>1)}
+$('im').onclick=()=>{const rows=csv($('exo').value.trim()),h=rows.shift()||[];if(h.indexOf('t')<0||h.indexOf('result_R')<0){$('msg2').textContent='سرستون CSV معتبر نیست؛ متن را از خروجی همین برنامه بچسبان.';return}
+ const g=(r,k)=>r[h.indexOf(k)]||'',nm=k=>parseFloat(g(r0,k))||0;let r0,add=0;
+ rows.forEach(r=>{r0=r;const t=+g(r,'t');if(!t||J.some(e=>e.t===t))return;const wi=WN.indexOf(g(r,'window'));J.push({t,w:wi<0?3:wi,s:g(r,'symbol')||'XAUUSD',d:g(r,'dir')||'Buy',en:nm('entry'),sl:nm('sl'),tp:nm('tp'),v:nm('volume'),rk:nm('risk_pct'),p:nm('plan_R'),r:nm('result_R'),ev:nm('evidence'),e:g(r,'emotion'),u:g(r,'setup'),m:g(r,'mistake'),n:g(r,'note'),ot:+g(r,'open_t')||undefined,evf:g(r,'evidence_flags')?[...g(r,'evidence_flags')].map(x=>x==='1'):undefined});add++});
+ J.sort((a,b)=>a.t-b.t);const ok=sto('journal',J);$('msg2').textContent=fa(add)+' معامله بازیابی شد'+(ok?'.':'، اما ذخیره در مرورگر ناموفق بود.');render();guard()};
+
+function ev(){const t=$('ev');[...t.rows].slice(1).forEach(r=>r.remove());[['شروع لندن (۰۸:۰۰ لندن)','Europe/London',8,0],['پری‌مارکت نیویورک (۰۸:۰۰)','America/New_York',8,0],['زمان معمول برخی داده‌های آمریکا (۰۸:۳۰)','America/New_York',8,30],['بازگشایی بورس نیویورک (۰۹:۳۰)','America/New_York',9,30],['۱۰:۰۰ نیویورک؛ برخی اخبار','America/New_York',10,0]].forEach(x=>{const u=at(x[1],x[2],x[3]),r=t.insertRow();r.insertCell().textContent=x[0];r.insertCell().textContent=hm(tehM(u));r.insertCell().textContent=hm(brM(u))})}
+function cfgUI(){$('cg').value=cfg.bm;$('cg').onchange=()=>{cfg.bm=$('cg').value;sto('cfg',cfg);location.reload()};const c={cr:'risk',cc:'cap',cl:'ml',cs:'ms',cb:'bal',cz:'ct',cze:'cte',czu:'ctu',cw:'gw',cy:'gm',cgt:'gt',cga:'ga'};Object.keys(c).forEach(i=>{$(i).value=cfg[c[i]]||(i==='cze'||i==='czu'?'':0);$(i).onchange=()=>{const v=parseFloat($(i).value);if(v>0||(v===0&&['cb','cw','cy','cgt','cga'].includes(i)))cfg[c[i]]=v;$(i).value=cfg[c[i]];sto('cfg',cfg);cfgUI();lots();ev();$('frk').placeholder=cfg.risk;tick()}});
+ $('cap').textContent='سقف روزانه معادل '+fa(ro(cfg.cap/cfg.risk))+'R است (سقف ٪ تقسیم بر ریسک هر معامله). اختلاف تهران با سرور: '+fa(ro(parseFloat((off(TZ,Date.now())/36e5-cfg.gmt).toFixed(2))))+' ساعت.'}
+// Poursamadi gold time map, in broker server minutes (source page, not back-tested here)
+const summer=cfg.gmt===3,gap=Math.round((off('Europe/London',Date.now())-off('America/New_York',Date.now()))/36e5)===4;
+const sh=x=>gap&&x>=930&&x<=1380?x-60:x,toT=x=>(x+210-cfg.gmt*60+1440)%1440;
+const ZONES=[...(summer?[[60,150,'C'],[150,180,'A'],[180,420,'B']]:[[0,90,'C'],[90,120,'A'],[120,420,'B']]),[420,600,'B'],[600,780,'A'],[780,930,'C'],[930,990,'A'],[990,1080,'A'],[1080,1260,'B'],[1260,1380,'B'],[1380,1440,'C']].map(z=>[toT(sh(z[0])),toT(sh(z[1])),z[2],sh(z[0]),sh(z[1])]);
+const inZ=(m,z)=>z[0]<z[1]?m>=z[0]&&m<z[1]:m>=z[0]||m<z[1];
+const SITE_TP=[...(summer?[150,180,240]:[90,120,180]),420,480,540,600,780,930,990,1020,1080,1200,1260,1380].map(x=>toT(sh(x)));
+let NW=[];const times=v=>[...String(v).matchAll(/(\d{1,2}):(\d{2})/g)].map(x=>+x[1]*60+ +x[2]).sort((a,b)=>a-b);
+function activeTP(){if(TP.length)return TP;if(!cfg.pm)return[];const c=sto('rtc')||{},p=v=>times(v)[0],w=p(c.w)??(W1<690?420:480);let e=p(c.s)??0;if(e<=w)e+=1440;return SITE_TP.filter(x=>x>=w&&x<e).sort((a,b)=>a-b)}
+const nwv=sto('nw')||{};NW=nwv.d===dk(Date.now())?times(nwv.v):[];$('nwin').value=nwv.d===dk(Date.now())?nwv.v:'';
+$('nwin').onchange=()=>{sto('nw',{d:dk(Date.now()),v:$('nwin').value});NW=times($('nwin').value);tick()};
+const hmx=x=>hm(x);
+$('pmt').innerHTML='<tr><th>تهران</th><th>سرور</th><th>درجه</th></tr>'+ZONES.map(z=>'<tr><td>'+hmx(z[0])+'–'+hmx(z[1])+'</td><td>'+hmx(z[3])+'–'+hmx(z[4])+'</td><td>'+z[2]+'</td></tr>').join('');
+$('pmn').textContent='تایم‌پوینت‌ها (تهران): '+SITE_TP.map(hm).join('، ')+(gap?' · هفته‌های اختلاف ساعت تابستانی: بخش آمریکا یک ساعت زودتر.':'');
+$('cpm').checked=!!cfg.pm;$('cpm').onchange=()=>{cfg.pm=$('cpm').checked?1:0;sto('cfg',cfg);tick()};
+function tpUI(){const v=sto('tp')||'';$('tpin').value=v;TP=[...v.matchAll(/(\d{1,2}):(\d{2})/g)].map(x=>+x[1]*60+ +x[2]).sort((a,b)=>a-b)}
+$('tpin').onchange=()=>{sto('tp',$('tpin').value);tpUI();tick()};
+let ovr=false,RR=[];
+const sg=d=>d==='Buy'?1:-1,rOf=(p,x)=>{const k=Math.abs(p.en-p.sl0);return k?ro(sg(p.d)*(x-p.en)/k):0},sv=()=>sto('open',O);
+const inp=(ph,v)=>{const i=mk('input');i.type='number';i.step='any';i.placeholder=ph;i.setAttribute('aria-label',ph);if(v)i.value=v;return i};
+function lots(){const en=num('pen'),sl=num('psl'),tp=num('ptp'),rk=num('prk')||cfg.risk,k=Math.abs(en-sl),sym=$('ps').value,cs=cfg[{XAUUSD:'ct',EURUSD:'cte',US30:'ctu'}[sym]];
+ let t;if(!cfg.bal)t='برای محاسبه حجم، سرمایه را در تنظیمات وارد کن.';else if(!cs)t='اندازه قرارداد '+sym+' وارد نشده؛ آن را از Specification متاتریدر در تنظیمات بنویس.';else if(!k)t='قیمت ورود و حد ضرر را وارد کن.';else{const l=Math.floor(cfg.bal*rk/100/(k*cs)*100+1e-7)/100;t=l>0?'حجم پیشنهادی: '+fa(l)+' لات (ریسک '+fa(ro(cfg.bal*rk/100))+'؛ فرض: ارز حساب و قیمت‌گذاری دلار)':'با این حد ضرر حتی ۰٫۰۱ لات از ریسک تعیین‌شده بیشتر است.'}if(k&&tp)t+=' · ریوارد '+fa(ro(Math.abs(tp-en)/k))+'R';$('plt').textContent=t}
+$('ps').onchange=lots;['pen','psl','ptp','prk'].forEach(i=>{$(i).oninput=lots;$(i).placeholder=i==='prk'?cfg.risk:''});lots();
+$('po').onclick=()=>{const en=num('pen'),sl=num('psl'),tp=num('ptp'),d=$('pd').value,w=winOf(nowM()),m=$('pmsg');
+ if(!en||!sl||en===sl||sg(d)*(en-sl)<0){m.textContent='قیمت ورود یا حد ضرر معتبر نیست؛ حد ضرر باید سمت مخالف جهت باشد.';return}
+ if(tp&&sg(d)*(tp-en)<0){m.textContent='حد سود سمت اشتباه است.';return}
+ const full=w<3&&sessCount(w)>=cfg.ms;if((GS.stop||w===3||full)&&!ovr){ovr=true;m.textContent=GS.stop?'توقف روزانه فعال است.':w===3?'خارج از پنجره‌ای.':'به سقف معامله این جلسه رسیده‌ای.';m.textContent+=' اگر واقعاً می‌خواهی، دوباره بزن؛ خطا در ژورنال ثبت می‌شود.';return}
+ const bad=GS.stop?MK[8]:w===3?MK[3]:full?MK[9]:null;ovr=false;
+ O.push({id:Date.now(),s:$('ps').value,d,en,sl,sl0:sl,tp,tp0:tp,v:num('pv'),rk:num('prk')||cfg.risk,w,u:$('pu').value.slice(0,60),e:$('pe').value,ev:$('p1').checked+$('p2').checked+$('p3').checked,evf:['p1','p2','p3'].map(k=>$(k).checked),bad,mv:[]});
+ sv();['pen','psl','ptp','prk','pv','pu'].forEach(i=>$(i).value='');['p1','p2','p3'].forEach(i=>$(i).checked=false);m.textContent='پوزیشن باز شد.';lots();rO();guard()};
+function rO(){const b=$('plist');b.textContent='';PX=[];if(!O.length){b.textContent='پوزیشن بازی نیست.';return}
+ O.forEach(p=>{const d=mk('div','en'),m=mk('div','nt'),fl=mk('div','r');
+  d.appendChild(mk('b','',p.s+' '+p.d+' · ورود '+fa(p.en)+' · حجم '+fa(p.v||'—')+' · '+WN[p.w]));
+  d.appendChild(mk('div','nt','SL '+fa(p.sl)+' (اولیه '+fa(p.sl0)+') · TP '+(p.tp?fa(p.tp):'—')+' · ریسک '+fa(p.rk)+'٪ · '+fa(p.mv.length)+' تغییر'));
+  const g=mk('div','fg'),ns=inp('SL جدید',p.sl),nt=inp('TP جدید',p.tp),px=inp('قیمت فعلی / خروج'),ms=mk('select');MK.forEach(k=>ms.appendChild(mk('option','',k)));ms.value=p.bad||(p.wd?MK[4]:MK[0]);
+  [ns,nt,px,ms].forEach(x=>g.appendChild(x));PX.push([p,px,fl]);d.appendChild(g);d.appendChild(fl);d.appendChild(m);
+  px.oninput=()=>{const x=parseFloat(px.value);if(isNaN(x)){fl.textContent='';return}const r=rOf(p,x);fl.textContent='R شناور: '+rs(r)+' ('+rs(r*p.rk)+'٪)';fl.className='r '+(r>=0?'pos':'neg')};
+  const bt=(t,f)=>{const x=mk('button','',t);x.onclick=f;d.appendChild(x)};
+  const apply=(sl,tp)=>{const wide=sg(p.d)*(sl-p.sl)<0;if(wide&&!p.ask){p.ask=1;m.textContent='این تغییر حد ضرر را دورتر می‌کند و ریسک را بالا می‌برد. اگر مطمئنی دوباره بزن؛ خطا ثبت می‌شود.';return}
+   if(tp&&sg(p.d)*(tp-p.en)<0){m.textContent='حد سود سمت اشتباه است.';return}
+   p.mv.push({t:Date.now(),sl,tp,wide});if(wide)p.wd=1;p.sl=sl;p.tp=tp;p.ask=0;sv();rO()};
+  bt('اعمال SL/TP',()=>{const s=parseFloat(ns.value);if(isNaN(s)){m.textContent='SL را وارد کن.';return}apply(s,parseFloat(nt.value)||0)});
+  bt('SL به ورود (BE)',()=>apply(p.en,p.tp));
+  bt('بستن و ثبت در ژورنال',()=>{const x=parseFloat(px.value);if(isNaN(x)){m.textContent='قیمت خروج را وارد کن.';return}
+   const r=rOf(p,x),k=Math.abs(p.en-p.sl0);J.push({t:Date.now(),ot:p.id,evf:p.evf,w:p.w,s:p.s,d:p.d,en:p.en,sl:p.sl0,tp:p.tp0,v:p.v,rk:p.rk,p:p.tp0&&k?ro(Math.abs(p.tp0-p.en)/k):0,r,ev:p.ev,e:p.e,u:p.u,m:ms.value,n:'خروج '+x+(p.mv.length?'؛ '+p.mv.length+' تغییر SL/TP':'')});
+   O=O.filter(q=>q.id!==p.id);sv();sto('journal',J);rO();render();guard()});
+  b.appendChild(d)})}
+const PER={'امروز':1,'۷ روز اخیر':7,'۳۰ روز اخیر':30,'همه':0},jd=t=>new Intl.DateTimeFormat('fa-IR',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(t);
+Object.keys(PER).forEach(k=>$('rp').appendChild(mk('option','',k)));
+function tb(el,rows,h){el.textContent='';rows.forEach((r,i)=>{const tr=el.insertRow();r.forEach(c=>{const x=document.createElement(h&&!i?'th':'td');x.textContent=c;tr.appendChild(x)})})}
+const grp=(a,f)=>{const o={};a.forEach(e=>{const k=f(e)||'—';(o[k]=o[k]||[]).push(e)});return Object.keys(o).map(k=>[k,fa(o[k].length),rs(o[k].reduce((s,e)=>s+e.r,0))+'R',fa(Math.round(o[k].filter(e=>e.r>0).length/o[k].length*100))+'٪'])};
+function rep(){const dy=PER[$('rp').value],a=dy===1?today():dy?J.filter(e=>e.t>Date.now()-dy*864e5):J,s=stats(a),P=a.reduce((x,e)=>x+pc(e),0),w=a.filter(e=>e.r>0),l=a.filter(e=>e.r<0),av=x=>x.length?x.reduce((q,e)=>q+e.r,0)/x.length:0;
+ let st=0,mx=0;a.forEach(e=>{st=e.r<0?st+1:0;mx=Math.max(mx,st)});
+ RR=[['تعداد معامله',fa(s.n)],['نرخ برد',fa(Math.round(s.wr*100))+'٪'],['جمع R',rs(s.s)],['جمع درصد حساب',rs(P)+'٪'],['Expectancy',rs(s.ex)+'R'],['Profit Factor',s.pf===Infinity?'∞':fa(ro(s.pf))],['حداکثر Drawdown','−'+fa(ro(s.dd))+'R'],['میانگین برد',rs(av(w))+'R'],['میانگین ضرر',rs(av(l))+'R'],['بهترین / بدترین',s.n?rs(Math.max(...a.map(e=>e.r)))+' / '+rs(Math.min(...a.map(e=>e.r))):'—'],['بیشترین ضرر پشت‌سرهم',fa(mx)]];
+ if(cfg.bal)RR.push(['سود/زیان تقریبی حساب',fa(ro(cfg.bal*P/100))]);tb($('rtb'),RR);
+ let c=0;const pts=a.map(e=>c+=e.r);
+ if(pts.length>1){const mn=Math.min(0,...pts),mv=Math.max(0,...pts),rg=(mv-mn)||1,y=v=>(98-(v-mn)/rg*94).toFixed(1);$('eq').innerHTML='<svg viewBox="0 0 300 100" width="100%" role="img" aria-label="منحنی سرمایه به R"><line x1="0" x2="300" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--ln)"/><polyline fill="none" stroke="var(--A)" stroke-width="2" points="'+pts.map((v,i)=>(i/(pts.length-1)*296+2).toFixed(1)+','+y(v)).join(' ')+'"/></svg>'}else $('eq').textContent='برای منحنی حداقل ۲ معامله لازم است.';
+ const dm={};a.forEach(e=>{const k=dk(e.t);(dm[k]=dm[k]||[]).push(e)});
+ tb($('rdy'),[['تاریخ','معامله','R','٪ حساب']].concat(Object.keys(dm).sort().reverse().slice(0,14).map(k=>[jd(dm[k][0].t),fa(dm[k].length),rs(dm[k].reduce((q,e)=>q+e.r,0)),rs(dm[k].reduce((q,e)=>q+pc(e),0))])),1);
+ const bk=$('rbk');bk.textContent='';[['پنجره',e=>WN[e.w]],['احساس',e=>e.e],['خطا',e=>e.m],['ستاپ',e=>e.u]].forEach(([t,f])=>{bk.appendChild(mk('h2','','به تفکیک '+t));const tl=mk('table'),bx=mk('div','box wrap');tb(tl,[['گروه','تعداد','جمع R','برد']].concat(grp(a,f)),1);bx.appendChild(tl);bk.appendChild(bx)})}
+$('rp').onchange=rep;$('rtx').onclick=()=>{$('rto').value='گزارش '+$('rp').value+'\n'+RR.map(r=>r.join(': ')).join('\n');$('rto').select()};
+const _r=render;render=function(){_r();rep();goals()};
+let EID=0,EIM=[0,0],PI=[null,null],PX=[];
+function endEdit(){EID=0;EIM=[0,0];PI=[null,null];$('cx').hidden=true;$('sv').textContent='ذخیره معامله'}
+function clearForm(){['fv','fen','fsl','ftp','frk','fpl','fr','fu','fn','fi0','fi1'].forEach(i=>$(i).value='');['e1','e2','e3'].forEach(i=>$(i).checked=false);['fs','fd','fe','fm'].forEach(i=>$(i).selectedIndex=0);$('fw').selectedIndex=winOf(nowM())}
+function editJ(e){EID=e.t;EIM=e.im||[0,0];PI=[null,null];$('fw').selectedIndex=e.w;addSym(e.s);if(e.e&&![...$('fe').options].some(o=>o.value===e.e))$('fe').add(new Option(e.e,e.e));$('fs').value=e.s;$('fd').value=e.d;const v={fv:e.v,fen:e.en,fsl:e.sl,ftp:e.tp,frk:e.rk,fpl:e.p,fr:e.r,fu:e.u,fn:e.n};Object.keys(v).forEach(k=>$(k).value=v[k]??'');$('fe').value=e.e;$('fm').value=e.m;['e1','e2','e3'].forEach((k,i)=>$(k).checked=!!(e.evf&&e.evf[i]));$('cx').hidden=false;$('sv').textContent='ذخیره تغییرات';$('msg').textContent='در حال ویرایش معامله '+jd(e.t)+'.'+(!e.evf&&e.ev?' این معامله قدیمی است ('+fa(e.ev)+' تأیید)؛ تیک‌ها را دوباره بزن.':'');$('subnav').children[2].click();scrollTo(0,0)}
+[0,1].forEach(i=>$('fi'+i).onchange=a=>{const f=a.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const m=new Image();m.onload=()=>{const k=Math.min(1,640/m.width),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;c.getContext('2d').drawImage(m,0,0,c.width,c.height);PI[i]=c.toDataURL('image/jpeg',.5)};m.src=r.result};r.readAsDataURL(f)});
+const AL=[[W1-15,'۱۵ دقیقه تا پنجره لندن'],[W1,'پنجره لندن شروع شد'],[W2,'پنجره لندن تمام شد؛ ورود جدید نه'],[W3-15,'۱۵ دقیقه تا پنجره آمریکا'],[W3,'پنجره آمریکا شروع شد'],[W5,'پنجره آمریکا تمام شد؛ ژورنال و پایان ترید']],FD={};
+function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();a.close()},400)}catch(_){}}
+function note(t){$('toast').textContent=t;$('toast').hidden=false;if(!cfg.nt)return;beep();try{if(window.Native){Native.notify(t);return}navigator.vibrate&&navigator.vibrate([200,100,200]);if(Notification.permission==='granted'){const o={body:t,icon:'icon-192.png',lang:'fa',dir:'rtl'};if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('ژورنال تریدر',o));else new Notification('ژورنال تریدر',o)}}catch(_){}}
+$('toast').onclick=()=>$('toast').hidden=true;
+function alerts(){const m=nowM(),d=dk(Date.now());(CLOSED?[]:AL.concat(activeTP().map(x=>[x-5,'۵ دقیقه تا تایم‌پوینت '+hm(x)]),NW.flatMap(x=>[[x-15,'۱۵ دقیقه تا خبر مهم'],[x-5,'۵ دقیقه تا خبر مهم؛ ورود جدید نه']]))).forEach(a=>{const k=d+m+a[1];if(a[0]===m&&!FD[k]){FD[k]=1;note(a[1])}});if(GS.stop&&!FD[d+'s']){FD[d+'s']=1;note('سقف ضرر روزانه فعال شد؛ ورود جدید ممنوع')}}
+$('cn').checked=!!cfg.nt;$('cn').onchange=()=>{cfg.nt=$('cn').checked?1:0;sto('cfg',cfg);if(cfg.nt&&window.Native)Native.askNotify();else if(cfg.nt&&window.Notification&&Notification.permission==='default')Notification.requestPermission()};$('tn').onclick=()=>note('هشدار آزمایشی');
+$('lp').value=sto('lp')||'';
+function price(x,auto){PX.forEach(([p,px,fl])=>{if(p.s!=='XAUUSD')return;
+  // an automatic reference price must never fill the exit-price field
+  if(!auto){px.value=x;px.oninput()}else{const r=rOf(p,x);fl.textContent='R شناور (قیمت مرجع '+fa(x)+'): '+rs(r);fl.className='r '+(r>=0?'pos':'neg')}
+  const a=sg(p.d)*(x-p.sl)<=0,t=p.tp&&sg(p.d)*(x-p.tp)>=0,h=a?'SL':t?'TP':'';if(h&&p.hit!==h){p.hit=h;sv();note((auto?'قیمت مرجع':'قیمت')+' به '+(h==='SL'?'حد ضرر':'حد سود')+' پوزیشن '+p.d+' رسید')}if(!h&&p.hit){p.hit='';sv()}})}
+$('lp').oninput=()=>{const x=parseFloat($('lp').value);sto('lp',$('lp').value);if(!isNaN(x))price(x,false)};
+async function pull(){if(!cfg.lpa||document.hidden)return;const st=$('lps');if(CLOSED){st.textContent='بازار تعطیل است.';return}
+ try{const r=await fetch('https://xaus.com/api/v1/spot',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json(),x=+d.spot_usd_oz,t=Date.parse(d.price_as_of||d.updated_at);if(!(x>0))throw 0;
+  if(d.stale||!(Date.now()-t<3e5)){st.textContent='قیمت دریافتی قدیمی است؛ استفاده نشد.';return}st.textContent='قیمت مرجع: '+fa(x)+' · '+hm(tehM(t));price(x,true)}catch(_){st.textContent='دریافت قیمت ناموفق بود (اینترنت یا سرویس). دستی وارد کن.'}}
+$('lpa').checked=!!cfg.lpa;$('lpa').onchange=()=>{cfg.lpa=$('lpa').checked?1:0;sto('cfg',cfg);$('lps').textContent='';pull()};setInterval(pull,60000);
+function goals(){const n=dk(Date.now()),ds=(new Date(n+'T00:00:00Z').getUTCDay()+1)%7,ws=new Date(Date.parse(n)-ds*864e5).toISOString().slice(0,10),pf=new Intl.DateTimeFormat('en-US-u-ca-persian',{timeZone:TZ,year:'numeric',month:'numeric'}),mo=pf.format(Date.now()),w=J.filter(e=>dk(e.t)>=ws).reduce((s,e)=>s+pc(e),0),m=J.filter(e=>pf.format(e.t)===mo).reduce((s,e)=>s+pc(e),0),g=$('gl');g.textContent='';[['هدف هفتگی (از شنبه)',w,cfg.gw],['هدف ماهانه (ماه شمسی)',m,cfg.gm]].forEach(([t,v,gv])=>{g.appendChild(mk('div','',t+': '+rs(v)+'٪'+(gv?' از '+fa(gv)+'٪':' (هدفی تنظیم نشده)')));if(gv){const b=mk('progress');b.max=gv;b.value=Math.max(0,Math.min(v,gv));b.style.width='100%';g.appendChild(b)}});
+ const wj=J.filter(e=>dk(e.t)>=ws&&!(e.mt&&e.mt.todo)),ad=wj.length?Math.round(wj.filter(e=>e.m===MK[0]&&e.ev>=3).length/wj.length*100):null;
+ g.appendChild(mk('div','','معاملات این هفته: '+fa(J.filter(e=>dk(e.t)>=ws).length)+(cfg.gt?' از حداکثر '+fa(cfg.gt)+(J.filter(e=>dk(e.t)>=ws).length>cfg.gt?' ⚠️':''):'')));
+ g.appendChild(mk('div','','پایبندی این هفته: '+(ad===null?'—':fa(ad)+'٪')+(cfg.ga?' (هدف '+fa(cfg.ga)+'٪'+(ad!==null&&ad<cfg.ga?' ⚠️':'')+')':'')))}
+
+const DNM=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'],DN='شیدسچپج',BY=['SA','SU','MO','TU','WE','TH','FR'],wdi=k=>(new Date(k+'T00:00:00Z').getUTCDay()+1)%7;
+const hr=t=>+new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',hour12:false}).format(t)%24;
+function an(){const out=$('an');out.textContent='';const a=J;if(!a.length){out.textContent='برای تحلیل حداقل یک معامله ثبت کن.';return}
+ const bars=(t,it)=>{const b=mk('div','box'),mx=Math.max(1e-9,...it.map(x=>Math.abs(x[1])));it.forEach(x=>{const r=mk('div','en');r.appendChild(mk('span','',x[0]+' · '+fa(x[2])+' معامله · '));r.appendChild(mk('b','r '+(x[1]>=0?'pos':'neg'),rs(x[1])+'R'));const g=mk('div');g.style.cssText='height:6px;border-radius:3px;margin-top:4px;width:'+Math.max(2,Math.abs(x[1])/mx*100)+'%;background:var('+(x[1]>=0?'--ok':'--bad')+')';r.appendChild(g);b.appendChild(r)});out.appendChild(mk('h2','',t));out.appendChild(b)};
+ const n=dk(Date.now()),[Y,M]=n.split('-').map(Number),dim=new Date(Y,M,0).getDate(),f0=wdi(n.slice(0,8)+'01'),dm={},dc={};a.forEach(e=>{const k=dk(e.t);dm[k]=(dm[k]||0)+e.r;dc[k]=(dc[k]||0)+1});
+ const cal=mk('div','cal');'شیدسچپج'.split('').forEach(x=>cal.appendChild(mk('div','',x)));for(let i=0;i<f0;i++)cal.appendChild(mk('span'));
+ const mxd=Math.max(1,...Object.values(dm).map(Math.abs));
+ for(let d=1;d<=dim;d++){const k=n.slice(0,8)+String(d).padStart(2,'0'),c=mk('div','',fa(d));if(k in dm){const v=dm[k];c.style.background='color-mix(in srgb,var('+(v>=0?'--ok':'--bad')+') '+Math.round(20+Math.min(1,Math.abs(v)/mxd)*60)+'%,var(--bg))';c.appendChild(mk('b','',rs(v)+'R'))}cal.appendChild(c)}
+ out.appendChild(mk('h2','','تقویم ماه جاری (میلادی، جمع R روزانه)'));const cb=mk('div','box');cb.appendChild(cal);out.appendChild(cb);
+ const wd=DNM.map((x,i)=>{const z=a.filter(e=>wdi(dk(e.ot||e.t))===i);return[x,z.reduce((s,e)=>s+e.r,0),z.length]}).filter(x=>x[2]);bars('عملکرد بر اساس روز ورود',wd);
+ const hh={};a.forEach(e=>{const h=hr(e.ot||e.t);(hh[h]=hh[h]||[]).push(e)});bars('عملکرد بر اساس ساعت ورود (تهران؛ معاملات قدیمی: ساعت ثبت)',Object.keys(hh).map(Number).sort((x,y)=>x-y).map(h=>[fa(h)+':۰۰',hh[h].reduce((s,e)=>s+e.r,0),hh[h].length]));
+ const bk=[['کمتر از −۱',e=>e.r<-1],['−۱ تا −۰٫۵',e=>e.r>=-1&&e.r<-.5],['−۰٫۵ تا ۰',e=>e.r>=-.5&&e.r<0],['۰ تا ۱',e=>e.r>=0&&e.r<1],['۱ تا ۲',e=>e.r>=1&&e.r<2],['۲ و بیشتر',e=>e.r>=2]];
+ const hb=mk('div','box');bk.forEach(([t,f])=>{const c=a.filter(f).length,r=mk('div','en',t+': '+fa(c));const g=mk('div');g.style.cssText='height:6px;border-radius:3px;margin-top:4px;background:var(--A);width:'+Math.max(2,c/a.length*100)+'%';r.appendChild(g);hb.appendChild(r)});out.appendChild(mk('h2','','توزیع نتایج (R)'));out.appendChild(hb);
+ let ws=0,ls=0,cu=0,cs=0;a.forEach(e=>{if(e.r>0){cs=cs>0?cs+1:1}else if(e.r<0){cs=cs<0?cs-1:-1}else cs=0;ws=Math.max(ws,cs);ls=Math.max(ls,-cs)});cu=cs;
+ let fast=0,aft=0;for(let i=1;i<a.length;i++)if(a[i-1].r<0){aft++;if(a[i].t-a[i-1].t<30*6e4)fast++}
+ const l20=a.slice(-20),dis=l20.filter(e=>e.m===MK[0]&&e.ev>=3).length,eff=a.filter(e=>e.r>0&&e.p>0).map(e=>e.r/e.p);
+ const R2=[['بیشترین برد پشت‌سرهم',fa(ws)],['بیشترین ضرر پشت‌سرهم',fa(ls)],['روند فعلی',cu>0?fa(cu)+' برد':cu<0?fa(-cu)+' ضرر':'—'],['ورود کمتر از ۳۰ دقیقه بعد از ضرر',fa(fast)+' از '+fa(aft)],['پایبندی ۲۰ معامله اخیر (بدون خطا + ۳ تأیید)',fa(Math.round(dis/Math.max(1,l20.length)*100))+'٪'],['میانگین بازدهی خروج (R به ریوارد برنامه، برنده‌ها)',eff.length?fa(Math.round(eff.reduce((s,x)=>s+x,0)/eff.length*100))+'٪':'—']];
+ const rt=mk('table'),rb=mk('div','box wrap');tb(rt,R2);rb.appendChild(rt);out.appendChild(mk('h2','','رفتار و انضباط'));out.appendChild(rb);
+ const mb=mk('div','box');out.appendChild(mk('h2','','شبیه‌سازی مونت‌کارلو (۱۰۰۰ نمونه‌گیری تصادفی با جایگذاری)'));
+ if(a.length<10)mb.textContent='حداقل ۱۰ معامله لازم است؛ برای نتیجه معنادار ۳۰ تا ۶۰ معامله.';else{const rr=a.map(e=>e.r),S=[],D=[];for(let i=0;i<1000;i++){let c=0,pk=0,dd=0;for(let j=0;j<rr.length;j++){c+=rr[Math.floor(Math.random()*rr.length)];pk=Math.max(pk,c);dd=Math.max(dd,pk-c)}S.push(c);D.push(dd)}S.sort((x,y)=>x-y);D.sort((x,y)=>x-y);const q=(A,p)=>A[Math.floor(p*(A.length-1))],lo=S.filter(x=>x<0).length/10;
+  const t=mk('table');tb(t,[['جمع R ممکن (۵٪ / ۵۰٪ / ۹۵٪)',rs(q(S,.05))+' / '+rs(q(S,.5))+' / '+rs(q(S,.95))],['احتمال جمع R منفی',fa(ro(lo))+'٪'],['Drawdown میانه / ۹۵٪',fa(ro(q(D,.5)))+'R / '+fa(ro(q(D,.95)))+'R']]);mb.appendChild(t);mb.appendChild(mk('div','nt','از نتایج معاملات ثبت‌شده با جایگذاری نمونه گرفته می‌شود؛ پیش‌بینی آینده نیست.'))}
+ out.appendChild(mb)}
+const _r2=render;render=function(){_r2();an()};
+const P=s=>{const x=(s||'').match(/(\d{1,2}):(\d{2})/);return x?+x[1]*60+ +x[2]:null},TH=m=>hm(((m%1440)+1440)%1440),RD={w:'07:30',s:'00:00',l1:'11:30',l2:'14:30',u1:'17:00',u2:'19:30',wk:'ش د چ پ',t:''},QI=['w','s','l1','l2','u1','u2','wk','t'];
+const rcfg=()=>Object.assign({},RD,{l1:hhmm(W1),l2:hhmm(W2),u1:hhmm(W3),u2:hhmm(W5)},sto('rtc')||{},cfg.dst?{l1:hhmm(W1),l2:hhmm(W2),u1:hhmm(W3),u2:hhmm(W5)}:{});let RB=[];
+const FOOD=['صبحانه: مثلاً تخم‌مرغ، نان، پنیر و گردو','ناهار: مثلاً برنج، مرغ یا گوشت و سبزی','شام: پروتئین، کربوهیدرات و سبزی'];
+const EX={A:'پا و شکم: اسکوات ۳×۱۲–۲۰، لانج ۳×۱۰ هر پا، پلانک ۳×۲۰–۴۰ ثانیه',B:'بالاتنه و پشت: شنا ۳×۸–۱۵، سوپرمن ۳×۱۲، پلانک'};
+function genDay(di,W,S,a,b,u,v,wk,br=30){const B=[],add=(s,e,t,win,n)=>{if(e-s>=10)B.push([s,e,t,win||0,n||''])},k=wk.indexOf(di);
+ add(W,W+15,'بیداری، آب و نور طبیعی');
+ if(k>=0)add(W+15,W+60,'بدنسازی در خانه ('+(k%2?'B':'A')+')',0,EX[k%2?'B':'A']+' · گرم کردن ۵ دقیقه');
+ else add(W+15,W+60,di===6?'استراحت کامل و صبح آرام':'پیاده‌روی / ریکاوری و کشش');
+ add(W+60,W+90,'دوش و صبحانه',0,FOOD[0]);
+ if(di<2){ // market closed: Saturday, Sunday
+  add(W+150,W+270,di===0?'مرور هفته، ژورنال و بک‌تست':'نقشه هفته: Weekly و Daily، سطح‌ها و اخبار',0,'بازار تعطیل است');
+  add(840,885,'ناهار',0,FOOD[1]);add(900,1020,'بیرون از خانه / پیاده‌روی');add(1020,1230,'خانواده و تفریح');add(1230,1260,'شام',0,FOOD[2]);add(1260,S-90,'سرگرمی');add(S-90,S-30,'مطالعه سبک');
+ }else{
+  add(W+90,a-90,'تمرین ترید روی چارت گذشته');
+  add(a-90,a-75,'تقویم اقتصادی و اخبار امروز');
+  add(a-75,a-35,'تحلیل Daily، H4 و H1');
+  add(a-35,a-10,'سناریو، سطح و ستاپ + چک‌لیست قبل بازار',0,'حد ضرر و ریسک را از قبل بنویس');
+  add(a-10,a,'باز کردن متاتریدر و آماده‌باش',0,'کنترل ساعت سرور');
+  add(a,b,'پنجره لندن',1,'ورود فقط با چک‌لیست کامل؛ هر ۴۵–۶۰ دقیقه چند دقیقه از صفحه دور شو');
+  add(b,b+20,'ژورنال لندن و اسکرین‌شات');
+  add(b+20,b+60,'ناهار',0,FOOD[1]);
+  add(b+60,u-30,'بیرون از خانه / پیاده‌روی، بدون چارت');
+  add(u-30,u,'بازبینی بازار و اخبار آمریکا',0,'میان‌وعده سبک');
+  add(u,u+60,'پنجره اخبار آمریکا',1,'ورود فقط با تأیید کامل');
+  add(u+60,v,'پنجره بورس آمریکا',1,'بعد از پایان، ورود جدید نه');
+  add(v,v+30,'ژورنال، چک‌لیست پایان روز و بستن متاتریدر');
+  add(v+30,v+60,'پیاده‌روی و استراحت');
+  add(v+60,1230,'خانواده و وقت آزاد');
+  add(1230,1260,'شام',0,FOOD[2]);add(1260,1320,'سرگرمی و تفریح');
+  add(1320,1365,'آموزش و بک‌تست');add(1365,S-br,'مرور ژورنال و برنامه فردا');}
+ const bedStart=Sleep.preBedReminderStart(S,br);if(bedStart!==null)add(bedStart,S,'آماده شدن برای خواب',0,'یادآوری '+br+' دقیقه قبل از خواب · هدف '+hm(S));return B}
+function rparse(c,di){const W=P(c.w),S0=P(c.s),a=P(c.l1),b=P(c.l2),u=P(c.u1),v=P(c.u2);if([W,S0,a,b,u,v].some(x=>x===null))return null;const S=S0<=W?S0+1440:S0,wk=[...c.wk].filter(x=>DN.includes(x)).map(x=>DN.indexOf(x)),gym=wk.includes(di),sleepCfg=sto('sleepSettings')||{},br=Number.isInteger(Number(sleepCfg.bedReminder))?Number(sleepCfg.bedReminder):30;
+ const B=genDay(di,W,S,a,b,u,v,wk,br);
+ const T=[];c.t.split('\n').forEach(l=>{const p=l.split('|').map(x=>x.trim());if(p.length<4)return;const s=P(p[2]),e=P(p[3]);if(s===null||e===null)return;const ds=/هر/.test(p[1])?[0,1,2,3,4,5,6]:[...p[1]].filter(x=>DN.includes(x)).map(x=>DN.indexOf(x));if(ds.includes(di))T.push([s,e<=s?e+1440:e,p[0],0,'',1])});
+ T.push(...Planner.tasksForDay(sto('tasks')||[],di));return{B,T,W,S,sl:((W-S0)%1440+1440)%1440/60,win:di<2?[]:[[a,b],[u,v]],wk,gym}}
+function renderToday(){const day=dk(Date.now()),overrides=getTaskOverrides()[day]||{},r=rparse(rcfg(),wdi(day));if(!r){$('sumSleep').textContent='تنظیم نشده';$('sumActivities').textContent='۰';renderSleep();renderHabits();return}const rows=Planner.applyOverrides(r.B.concat(r.T),overrides);S=rows.map(x=>[x[0],x[2],x[4],x[3],x[1]]);const summary=Dashboard.getSummary({plannedSleepHours:r.sl,activityCount:S.length,sessionIndex:winOf(nowM()),sessionNames:WN,marketClosed:CLOSED});$('sumSleep').textContent=summary.sleepHours===null?'تنظیم نشده':fa(ro(summary.sleepHours))+' ساعت';$('sumActivities').textContent=fa(summary.activityCount)+' فعالیت';$('sumSession').textContent=summary.sessionLabel;
+ $('sched').textContent='';S.forEach(x=>{const d=mk('div','row'+(x[3]?' trade':''));d.appendChild(mk('span','t',hm(x[0])+'–'+hm(x[4])));const t=mk('span','',x[1]);if(x[2]){const n=mk('small','',x[2]);n.style.cssText='display:block;color:var(--mute);font-weight:400;font-size:13px';t.appendChild(n)}d.appendChild(t);$('sched').appendChild(d)});
+ $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:'';renderSleep();renderHabits()}
+function rbuild(){
+ const c=rcfg(),di=wdi(dk(Date.now())),r=rparse(c,di);
+ if(!r){$('q_out').textContent='ساعت‌ها کامل نیست.';return}
+ const d=dk(Date.now()),overrides=getTaskOverrides()[d]||{},rawDone=sto('rtd'+d),st=rawDone&&typeof rawDone==='object'&&!Array.isArray(rawDone)?rawDone:{},o=$('q_out');
+ RB=Planner.applyOverrides(r.B.concat(r.T),overrides);
+ const T=RB.filter(x=>x[5]===1),W=[];
+ if(r.sl<7)W.push('خواب فقط '+fa(ro(r.sl))+' ساعت است؛ هدف ۷ تا ۷٫۵ ساعت.');
+ T.forEach(t=>{r.win.forEach(w=>{if(t[0]<w[1]&&t[1]>w[0])W.push('«'+t[2]+'» با پنجره معاملاتی ('+TH(w[0])+'–'+TH(w[1])+') تداخل دارد.')});if(t[0]<r.W)W.push('«'+t[2]+'» قبل از بیداری است.');if(t[1]>r.S-30)W.push('«'+t[2]+'» با آماده‌سازی خواب تداخل دارد.')});
+ if(r.wk.length>4)W.push('بیش از ۴ جلسه تمرین قدرتی در هفته؛ ریکاوری را بررسی کن.');if(r.wk.length>0&&r.wk.length>=7)W.push('هیچ روز استراحت کاملی نیست.');
+ Planner.findConflicts(RB).slice(0,4).forEach(([a,b])=>W.push('تداخل زمانی: «'+a[2]+'» با «'+b[2]+'».'));
+ $('q_warn').hidden=!W.length;$('q_warn').textContent=W.join(' ');o.textContent='';let done=0;
+ const rawStatuses=sto('rtst'+d),statuses=rawStatuses&&typeof rawStatuses==='object'&&!Array.isArray(rawStatuses)?rawStatuses:{};
+ RB.forEach(x=>{const k=Planner.taskKey(x),row=mk('div','planner-check-row'),l=mk('label','ck bl'+(x[4]?' tk2':'')+(x[3]?' win':'')),cb=mk('input'),status=mk('select','planner-status');cb.type='checkbox';const currentStatus=Planner.normalizeStatus(statuses[k],!!st[k]);cb.checked=currentStatus==='done';if(cb.checked)done++;cb.onchange=()=>{st[k]=cb.checked;statuses[k]=cb.checked?'done':'planned';sto('rtd'+d,st);sto('rtst'+d,statuses);rbuild()};l.appendChild(cb);l.appendChild(mk('span','t',TH(x[0])+'–'+TH(x[1])));l.appendChild(mk('span','',x[2]));if(x[4])l.title=x[4];[['planned','برنامه‌ریزی‌شده'],['started','شروع‌شده'],['done','انجام‌شده'],['skipped','ردشده'],['cancelled','لغوشده'],['rescheduled','نیازمند زمان‌بندی مجدد']].forEach(([v,label])=>{const op=mk('option','',label);op.value=v;status.appendChild(op)});status.value=currentStatus;status.onchange=()=>{statuses[k]=status.value;st[k]=status.value==='done';sto('rtd'+d,st);sto('rtst'+d,statuses);rbuild()};row.appendChild(l);row.appendChild(status);o.appendChild(row)});
+ $('q_pg').textContent=fa(done)+'/'+fa(RB.length)+' · '+fa(Math.round(done/RB.length*100))+'٪'
+}
+function sleepLogStore(){const v=sto('sleepLog');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}
+function sleepDateList(){return Array.from({length:7},(_,i)=>dk(Date.now()-i*86400000))}
+function sleepText(min){if(min===null||min===undefined)return '—';return fa(Math.floor(min/60))+' ساعت '+fa(min%60)+' دقیقه'}
+function renderSleep(preserveDate){
+ const log=sleepLogStore(),recentDates=sleepDateList(),open=Sleep.getOpenEntry(log,recentDates.slice(0,2)),last=Sleep.latestEntry(log),dates=recentDates.slice();if(last&&!dates.includes(last.date))dates.unshift(last.date);
+ const select=$('sleepDate'),previous=preserveDate?select.value:'',chosen=previous&&dates.includes(previous)?previous:open?open.date:last?last.date:dates[0];
+ select.textContent='';dates.forEach(d=>{const op=mk('option','',d);op.value=d;select.appendChild(op)});select.value=chosen;
+ const entry=Sleep.normalizeEntry(log[chosen]);
+ if(open){$('sleepState').textContent='در انتظار ثبت بیداری · شروع '+plannerTime(open.entry.bedtime);$('sleepDuration').textContent='خواب در حال ثبت'}
+ else if(last&&last.entry.wakeTime!==null){$('sleepState').textContent='آخرین خواب ثبت‌شده · '+last.date;$('sleepDuration').textContent=sleepText(last.entry.durationMinutes)}
+ else if(last&&last.entry.wakeTime===null){$('sleepState').textContent='آخرین ثبت خواب ناقص است؛ اصلاح دستی لازم است';$('sleepDuration').textContent='مدت نامشخص'}else{$('sleepState').textContent='هنوز خواب کاملی ثبت نشده';$('sleepDuration').textContent='—'}
+ $('sleepStart').disabled=!!open;$('sleepWake').disabled=!open;
+ $('sleepBedtime').value=entry?plannerTime(entry.bedtime):'';$('sleepWakeTime').value=entry&&entry.wakeTime!==null?plannerTime(entry.wakeTime):'';
+ $('sleepQuality').value=entry&&entry.quality!==null?String(entry.quality):'';$('sleepNotes').value=entry?entry.notes||'':'';const sleepCfg=sto('sleepSettings')||{};$('sleepReminder').value=String(Number.isInteger(Number(sleepCfg.bedReminder))?sleepCfg.bedReminder:30);
+ const summary=Sleep.weeklySummary(log,recentDates);
+ $('sleepWeekly').textContent=summary.recordedDays?'۷ روز اخیر: '+fa(summary.recordedDays)+' شب · میانگین '+sleepText(summary.averageMinutes)+' · کیفیت '+(summary.averageQuality===null?'—':fa(summary.averageQuality)+'/۵'):'در ۷ روز اخیر خواب کاملی ثبت نشده است.';
+ const hist=Sleep.history(log,dates),out=$('sleepHistory');out.textContent='';
+ hist.slice(0,5).forEach(x=>{const row=mk('div','sleep-history-row');row.appendChild(mk('span','',x.date));row.appendChild(mk('strong','',x.entry.durationMinutes===null?'ناقص':sleepText(x.entry.durationMinutes)));row.appendChild(mk('small','',x.entry.quality===null?'کیفیت ثبت نشده':'کیفیت '+fa(x.entry.quality)+'/۵'));out.appendChild(row)});
+}
+function sleepStartNow(){
+ const log=sleepLogStore(),dates=sleepDateList().slice(0,2);
+ if(Sleep.getOpenEntry(log,dates)){$('sleepMsg').textContent='یک خواب ثبت‌نشده برای بیداری وجود دارد؛ ابتدا بیداری آن را ثبت کن.';return}
+ const res=Sleep.startSleep(log,dk(Date.now()),nowM());
+ if(!res.ok){$('sleepMsg').textContent=res.reason==='already-recorded'?'برای این تاریخ خواب قبلاً ثبت شده؛ برای اصلاح از فرم دستی استفاده کن.':'ثبت شروع خواب ممکن نشد.';return}
+ if(!sto('sleepLog',res.log)){$('sleepMsg').textContent='ذخیره خواب ممکن نشد.';return}
+ $('sleepMsg').textContent='شروع خواب ثبت شد؛ بعد از بیداری زمان واقعی را ثبت کن.';renderSleep(false);
+}
+function sleepWakeNow(){
+ const log=sleepLogStore(),dates=sleepDateList().slice(0,2),res=Sleep.recordWake(log,dates,nowM());
+ if(!res.ok){$('sleepMsg').textContent=res.reason==='no-open-entry'?'خواب ثبت‌نشده‌ای برای ثبت بیداری پیدا نشد.':'ساعت بیداری با ساعت خواب سازگار نیست؛ از اصلاح دستی استفاده کن.';return}
+ if(!sto('sleepLog',res.log)){$('sleepMsg').textContent='ذخیره زمان بیداری ممکن نشد.';return}
+ $('sleepMsg').textContent='زمان بیداری ثبت شد؛ مدت خواب به‌صورت خودکار محاسبه شد.';renderSleep(false);
+}
+function saveManualSleep(){
+ const date=$('sleepDate').value,bed=P($('sleepBedtime').value),wake=P($('sleepWakeTime').value),quality=$('sleepQuality').value===''?null:Number($('sleepQuality').value),res=Sleep.saveManual(sleepLogStore(),date,bed,wake,quality,$('sleepNotes').value);
+ if(!res.ok){$('sleepMsg').textContent='تاریخ، ساعت خواب و ساعت بیداری را بررسی کن؛ زمان‌های یکسان یا نامعتبر پذیرفته نیستند.';return}
+ if(!sto('sleepLog',res.log)){$('sleepMsg').textContent='ذخیره اطلاعات خواب ممکن نشد.';return}
+ $('sleepMsg').textContent='اطلاعات خواب ذخیره / اصلاح شد.';renderSleep(true);
+}
+$('sleepStart').onclick=sleepStartNow;$('sleepWake').onclick=sleepWakeNow;$('sleepSave').onclick=saveManualSleep;$('sleepDate').onchange=()=>renderSleep(true);$('sleepReminder').onchange=()=>{const v=Number($('sleepReminder').value),cfg=sto('sleepSettings')||{};cfg.bedReminder=v;if(!sto('sleepSettings',cfg)){$('sleepMsg').textContent='ذخیره تنظیم یادآوری خواب ممکن نشد.';return}rbuild();renderToday();renderPlannerWeek();syncAlarms();$('sleepMsg').textContent=v?'یادآوری آماده‌سازی خواب به‌روز شد.':'یادآوری پیش از خواب خاموش شد.'};
+
+let editingHabitId=null;
+const habitStore=()=>{const v=sto('habits');return Array.isArray(v)?v.map(h=>Habits.normalizeHabit(h,h&&h.id)).filter(Boolean):[]};
+const habitLogStore=()=>Habits.normalizeLog(sto('habitLog'));
+const habitDates=()=>Array.from({length:30},(_,i)=>dk(Date.now()-i*86400000));
+function habitTimeInput(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function habitStatusLabel(s){return ({rest:'روز استراحت','not-created':'هنوز ایجاد نشده',planned:'برنامه‌ریزی‌شده',started:'شروع‌شده',done:'انجام‌شده',partial:'نیمه‌کامل',skipped:'ردشده',missed:'انجام‌نشده',disabled:'غیرفعال',archived:'بایگانی‌شده'})[s]||s}
+function resetHabitForm(){
+ editingHabitId=null;$('hTitle').value='';$('hCategory').value='personal';$('hType').value='binary';$('hTarget').value='20';$('hUnit').value='';$('hReminder').value='';$('hNotes').value='';
+ for(let i=0;i<7;i++)$('hday'+i).checked=i!==6;
+ $('hMeasure').hidden=true;$('hSave').textContent='افزودن عادت';$('hCancel').hidden=true;
+}
+function editHabit(h){
+ editingHabitId=h.id;$('hTitle').value=h.title;$('hCategory').value=h.category;$('hType').value=h.type;$('hTarget').value=h.target;$('hUnit').value=h.unit;$('hReminder').value=h.reminderTime||'';$('hNotes').value=h.notes||'';
+ for(let i=0;i<7;i++)$('hday'+i).checked=h.days.includes(i);
+ $('hMeasure').hidden=h.type==='binary';$('hSave').textContent='ذخیره تغییرات';$('hCancel').hidden=false;
+ goSection(8);$('hTitle').focus();
+}
+function saveHabit(){
+ const current=habitStore().find(h=>h.id===editingHabitId),id=editingHabitId||('h'+Date.now().toString(36)+Math.random().toString(36).slice(2,7));
+ const days=[];for(let i=0;i<7;i++)if($('hday'+i).checked)days.push(i);
+ const h=Habits.normalizeHabit({id,title:$('hTitle').value,category:$('hCategory').value,type:$('hType').value,target:$('hType').value==='binary'?1:Number($('hTarget').value),unit:$('hUnit').value,days,reminderTime:$('hReminder').value||null,enabled:current?current.enabled:true,archived:current?current.archived:false,createdDate:current?current.createdDate:dk(Date.now()),notes:$('hNotes').value});
+ if(!h){$('hMsg').textContent='نام، حداقل یک روز فعال و هدف معتبر را وارد کن.';return}
+ const all=habitStore(),index=all.findIndex(x=>x.id===id);if(index>=0)all[index]=h;else all.push(h);
+ if(!sto('habits',all)){$('hMsg').textContent='ذخیره عادت ممکن نشد.';return}
+ $('hMsg').textContent=current?'عادت به‌روزرسانی شد.':'عادت اضافه شد.';resetHabitForm();renderHabits();renderToday();syncAlarms();
+}
+function recordHabit(h,status,value){
+ const today=dk(Date.now()),next=Habits.logEntry(habitLogStore(),today,h.id,{status,value:value===undefined?null:value,note:''});
+ if(!next){$('hMsg').textContent='ثبت وضعیت عادت ممکن نشد.';return}
+ if(!sto('habitLog',next)){$('hMsg').textContent='ذخیره ثبت روزانه ممکن نشد.';return}
+ $('hMsg').textContent='وضعیت امروز ثبت شد.';renderHabits();renderToday();
+}
+function setHabitArchive(h,archived){
+ const all=habitStore(),i=all.findIndex(x=>x.id===h.id);if(i<0)return;all[i]=Object.assign({},all[i],{archived});
+ if(!sto('habits',all))return;renderHabits();renderToday();syncAlarms();
+}
+function setHabitEnabled(h,enabled){
+ const all=habitStore(),i=all.findIndex(x=>x.id===h.id);if(i<0)return;all[i]=Object.assign({},all[i],{enabled});
+ if(!sto('habits',all))return;renderHabits();renderToday();syncAlarms();
+}
+function renderHabits(){
+ const habits=habitStore(),logs=habitLogStore(),today=dk(Date.now()),day=wdi(today),dates=habitDates(),dayIndexes=dates.map(wdi);
+ const active=habits.filter(h=>!h.archived&&h.enabled),scheduled=active.filter(h=>h.days.includes(day)),done=scheduled.filter(h=>Habits.statusForDay(h,logs,today,day,today)==='done').length;
+ $('habitSummary').textContent=scheduled.length?'عادت‌های امروز: '+fa(done)+' از '+fa(scheduled.length)+' انجام شده · مشاهده عادت‌ها':'برای امروز عادت فعالی برنامه‌ریزی نشده · افزودن عادت';
+ $('habitSummary').onclick=()=>goSection(8);$('habitSummary').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goSection(8)}};
+ const list=$('habitList'),arch=$('habitArchived');list.textContent='';arch.textContent='';
+ const statusNames={rest:'روز استراحت',planned:'برنامه‌ریزی‌شده',started:'شروع‌شده',done:'انجام‌شده',partial:'نیمه‌کامل',skipped:'ردشده',missed:'انجام‌نشده',disabled:'غیرفعال'};
+ const catNames={personal:'شخصی',health:'سلامت',exercise:'ورزش',study:'مطالعه',nutrition:'تغذیه',trading:'ترید',family:'خانواده',other:'سایر'};
+ let totalScheduled=0,totalDone=0,totalMissed=0;
+ habits.forEach(h=>{
+  const isArchived=h.archived,box=isArchived?arch:list,entry=logs[today]&&logs[today][h.id],status=isArchived?'archived':!h.enabled?'disabled':Habits.statusForDay(h,logs,today,day,today),stats=Habits.stats(h,logs,dates,dayIndexes,today),weekly=Habits.stats(h,logs,dates.slice(0,7),dayIndexes.slice(0,7),today),trend=Habits.monthlyTrend(h,logs,dates,dayIndexes,today).slice(0,2);
+  if(!isArchived&&h.enabled){totalScheduled+=stats.scheduledDays;totalDone+=stats.done;totalMissed+=stats.missed;}
+  const card=mk('div','habit-card'),head=mk('div','habit-head'),title=mk('strong','',h.title),badge=mk('span','habit-status',habitStatusLabel(status));
+  head.appendChild(title);head.appendChild(badge);card.appendChild(head);
+  const meta=h.type==='binary'?'هدف: انجام روزانه':('هدف: '+fa(h.target)+' '+h.unit);
+  card.appendChild(mk('div','habit-meta',catNames[h.category]+' · '+meta+' · '+h.days.map(i=>DNM[i]).join('، ')+(h.reminderTime?' · یادآوری '+h.reminderTime:'')));
+  card.appendChild(mk('div','habit-meta','استمرار: '+fa(stats.streak)+' روز · تحقق ۷روزه: '+fa(weekly.completionRate)+'٪ · تحقق ۳۰روزه: '+fa(stats.completionRate)+'٪ · '+fa(stats.done)+' انجام · '+fa(stats.partial)+' نیمه‌کامل'));if(trend.length)card.appendChild(mk('div','habit-meta','روند ماهانه: '+trend.map(m=>m.month+' · '+fa(m.done)+'/'+fa(m.scheduled)).join(' | ')));
+  if(!isArchived&&h.enabled&&status==='rest')card.appendChild(mk('div','nt','امروز روز استراحت برنامه‌ریزی‌شده است؛ در آمار شکست محسوب نمی‌شود.'));
+  if(!isArchived&&h.enabled&&status!=='rest'){
+   const actions=mk('div','habit-actions');
+   if(h.type==='measurable'){
+    const value=mk('input','habit-value');value.type='number';value.min='0';value.step='any';value.placeholder='مقدار امروز · هدف '+h.target;value.value=entry&&entry.value!==null?String(entry.value):'';
+    const save=mk('button','pri','ثبت مقدار');save.onclick=()=>{if(value.value===''){$('hMsg').textContent='مقدار را وارد کن.';return}const v=Number(value.value);if(!Number.isFinite(v)||v<0){$('hMsg').textContent='مقدار معتبر نیست.';return}recordHabit(h,v>=h.target?'done':'partial',v)};
+    actions.appendChild(value);actions.appendChild(save);
+   }else{const doneBtn=mk('button','pri','انجام شد');doneBtn.onclick=()=>recordHabit(h,'done',1);actions.appendChild(doneBtn)}
+   const start=mk('button','','شروع');start.onclick=()=>recordHabit(h,'started',entry?entry.value:null);
+   const skip=mk('button','','رد امروز');skip.onclick=()=>recordHabit(h,'skipped',entry?entry.value:null);
+   actions.appendChild(start);actions.appendChild(skip);card.appendChild(actions);
+  }
+  const controls=mk('div','habit-actions'),edit=mk('button','','ویرایش'),toggle=mk('button','',h.enabled?'غیرفعال‌سازی':'فعال‌سازی'),archive=mk('button','',isArchived?'بازگردانی':'بایگانی');
+  edit.onclick=()=>editHabit(h);toggle.onclick=()=>setHabitEnabled(h,!h.enabled);archive.onclick=()=>setHabitArchive(h,!isArchived);
+  controls.appendChild(edit);if(!isArchived)controls.appendChild(toggle);controls.appendChild(archive);card.appendChild(controls);box.appendChild(card);
+ });
+ if(!habits.length)list.appendChild(mk('div','nt','هنوز عادتی تعریف نشده است؛ اولین عادت را از فرم بالا اضافه کن.'));if(!habits.some(h=>h.archived))arch.appendChild(mk('div','nt','عادت بایگانی‌شده‌ای وجود ندارد.'));
+ $('habitStats').textContent=totalScheduled?'۳۰ روز اخیر: '+fa(totalDone)+' انجام از '+fa(totalScheduled)+' روز برنامه‌ریزی‌شده · '+fa(totalMissed)+' روز ازدست‌رفته':'هنوز روز برنامه‌ریزی‌شده‌ای برای گزارش وجود ندارد.';
+}
+$('hType').onchange=()=>{$('hMeasure').hidden=$('hType').value==='binary'};
+$('hSave').onclick=saveHabit;$('hCancel').onclick=()=>{resetHabitForm();$('hMsg').textContent='ویرایش لغو شد.'};resetHabitForm();
+
+const PRIORITY_LABEL={critical:'ضروری',high:'مهم',normal:'معمولی',low:'کم'};
+const CATEGORY_LABEL={personal:'شخصی',health:'سلامت',exercise:'ورزش',study:'مطالعه',trading:'ترید',family:'خانواده',finance:'مالی',other:'سایر'};
+let editingPlannerTask=null;
+const plannerTasks=()=>{const v=sto('tasks');return Array.isArray(v)?v.map(t=>Planner.normalizeTask(t,t&&t.id)).filter(Boolean):[]};
+const getTaskOverrides=()=>{const v=sto('taskOverrides');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}};
+function rescheduleTaskToday(t){
+ const day=dk(Date.now()),r=rparse(rcfg(),wdi(day)),key='task:'+t.id;
+ if(!r){$('plannerMsg').textContent='برنامه امروز کامل نیست.';return}
+ const statusRaw=sto('rtst'+day),doneRaw=sto('rtd'+day),statuses=statusRaw&&typeof statusRaw==='object'&&!Array.isArray(statusRaw)?statusRaw:{},done=doneRaw&&typeof doneRaw==='object'&&!Array.isArray(doneRaw)?doneRaw:{};
+ if(done[key]||statuses[key]==='done'||statuses[key]==='cancelled'){$('plannerMsg').textContent='فعالیت انجام‌شده یا لغوشده قابل تعویق نیست.';return}
+ const all=getTaskOverrides(),today=all[day]||{},rows=Planner.applyOverrides(r.B.concat(r.T),today),row=rows.find(x=>x[6]===t.id);
+ if(!row){$('plannerMsg').textContent='این فعالیت برای امروز برنامه‌ریزی نشده است.';return}
+ const previousStatus=today[t.id]&&today[t.id].previousStatus?today[t.id].previousStatus:Planner.normalizeStatus(statuses[key],!!done[key]),start=Math.max(Number(row[0])||0,nowM())+15;
+ if(start>1439){$('plannerMsg').textContent='تعویق از نیمه‌شب عبور می‌کند؛ برای این مورد ساعت فعالیت را ویرایش کن.';return}
+ today[t.id]={start,previousStatus};all[day]=today;
+ if(!sto('taskOverrides',all)){$('plannerMsg').textContent='ذخیره زمان جدید ممکن نشد.';return}
+ statuses[key]='rescheduled';done[key]=false;
+ if(!sto('rtst'+day,statuses)||!sto('rtd'+day,done)){$('plannerMsg').textContent='وضعیت فعالیت ذخیره نشد.';return}
+ $('plannerMsg').textContent='زمان امروز ۱۵ دقیقه به تعویق افتاد؛ یادآوری یک‌باره نیز تنظیم شد.';
+ renderPlannerTasks();renderToday();rbuild();syncAlarms();tick();
+}
+function resetTaskOverrideToday(t){
+ const day=dk(Date.now()),all=getTaskOverrides(),today=all[day]||{},key='task:'+t.id;
+ if(!today[t.id])return;
+ const oldOverride=today[t.id];delete today[t.id];if(Object.keys(today).length)all[day]=today;else delete all[day];
+ if(!sto('taskOverrides',all)){$('plannerMsg').textContent='بازگردانی زمان ذخیره نشد.';return}
+ const statusRaw=sto('rtst'+day),doneRaw=sto('rtd'+day),statuses=statusRaw&&typeof statusRaw==='object'&&!Array.isArray(statusRaw)?statusRaw:{},done=doneRaw&&typeof doneRaw==='object'&&!Array.isArray(doneRaw)?doneRaw:{};statuses[key]=Planner.normalizeStatus(oldOverride.previousStatus,false);done[key]=statuses[key]==='done';sto('rtst'+day,statuses);sto('rtd'+day,done);
+ $('plannerMsg').textContent='زمان اصلی فعالیت برای امروز بازگردانده شد.';
+ renderPlannerTasks();renderToday();rbuild();syncAlarms();tick();
+}
+
+const plannerTime=m=>{m=((Number(m)%1440)+1440)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function resetPlannerForm(){editingPlannerTask=null;$('ptitle').value='';$('pstart').value='08:00';$('pduration').value='30';$('ppriority').value='normal';$('pcategory').value='personal';$('preminder').value='5';$('pnotes').value='';for(let i=0;i<7;i++)$('pday'+i).checked=i===wdi(dk(Date.now()));$('psave').textContent='افزودن فعالیت';$('pcancel').hidden=true}
+function renderPlannerTasks(){
+ const out=$('plannerList');out.textContent='';
+ const list=plannerTasks().slice().sort((a,b)=>(a.start||0)-(b.start||0));
+ if(!list.length){out.appendChild(mk('div','empty-state','هنوز فعالیت تکرارشونده‌ای ثبت نشده است. فرم بالا را برای افزودن اولین فعالیت پر کن.'));renderPlannerWeek();return}
+ list.forEach(t=>{
+  const card=mk('div','planner-task priority-'+(t.priority||'normal'));
+  const head=mk('div','planner-task-head'),title=mk('strong','',t.title),toggle=mk('label','planner-toggle');
+  const cb=mk('input');cb.type='checkbox';cb.checked=t.enabled!==false;cb.onchange=()=>{const a=plannerTasks(),i=a.findIndex(x=>x.id===t.id);if(i<0)return;a[i].enabled=cb.checked;if(!sto('tasks',a)){$('plannerMsg').textContent='ذخیره وضعیت فعالیت ممکن نشد.';renderPlannerTasks();return}renderPlannerTasks();renderToday();rbuild();syncAlarms()};
+  toggle.appendChild(cb);toggle.appendChild(mk('span','',cb.checked?'فعال':'غیرفعال'));
+  head.appendChild(title);head.appendChild(toggle);card.appendChild(head);
+  const todayOverride=(getTaskOverrides()[dk(Date.now())]||{})[t.id],shownStart=todayOverride?Number(todayOverride.start):t.start;const meta=mk('div','planner-task-meta',plannerTime(shownStart)+'–'+plannerTime(shownStart+t.duration)+' · '+t.duration+' دقیقه · '+t.days.map(i=>DNM[i]).join('، ')+(todayOverride?' · زمان امروز جابه‌جا شده':''));
+  const detail=mk('div','planner-task-detail',(CATEGORY_LABEL[t.category]||'شخصی')+' · '+PRIORITY_LABEL[t.priority]+' · '+(t.reminder?'یادآوری '+t.reminder+' دقیقه قبل':'بدون یادآوری')+(t.notes?' · '+t.notes:''));
+  card.appendChild(meta);card.appendChild(detail);
+  const actions=mk('div','planner-task-actions'),edit=mk('button','','ویرایش'),del=mk('button','','حذف'),move=mk('button','',todayOverride?'تعویق +۱۵ دقیقه':'تعویق ۱۵ دقیقه امروز');move.disabled=!t.enabled||!t.days.includes(wdi(dk(Date.now())));move.onclick=()=>rescheduleTaskToday(t);actions.appendChild(move);if(todayOverride){const reset=mk('button','','بازگردانی زمان اصلی');reset.onclick=()=>resetTaskOverrideToday(t);actions.appendChild(reset)}
+  edit.onclick=()=>{editingPlannerTask=t.id;$('ptitle').value=t.title;$('pstart').value=plannerTime(t.start);$('pduration').value=t.duration;$('ppriority').value=t.priority;$('pcategory').value=t.category||'personal';$('preminder').value=String(t.reminder);$('pnotes').value=t.notes||'';for(let i=0;i<7;i++)$('pday'+i).checked=t.days.includes(i);$('psave').textContent='ذخیره تغییرات';$('pcancel').hidden=false;$('ptitle').focus()};
+  del.onclick=()=>{if(!confirm('فعالیت «'+t.title+'» حذف شود؟'))return;if(!sto('tasks',plannerTasks().filter(x=>x.id!==t.id))){$('plannerMsg').textContent='حذف فعالیت ذخیره نشد.';return}if(editingPlannerTask===t.id)resetPlannerForm();renderPlannerTasks();renderToday();rbuild();syncAlarms()};
+  actions.appendChild(edit);actions.appendChild(del);card.appendChild(actions);out.appendChild(card);
+ });
+ renderPlannerWeek();
+}
+function renderPlannerWeek(){
+ const out=$('plannerWeek');if(!out)return;out.textContent='';
+ for(let d=0;d<7;d++){
+  const r=rparse(rcfg(),d),day=dk(Date.now()),rows=r?Planner.applyOverrides(r.B.concat(r.T),d===wdi(day)?getTaskOverrides()[day]||{}:{}):[],card=mk('div','planner-week-day'),head=mk('div','planner-week-head');
+  head.appendChild(mk('strong','',DNM[d]));head.appendChild(mk('span','',fa(rows.length)+' فعالیت'));card.appendChild(head);
+  if(!rows.length)card.appendChild(mk('div','planner-week-empty','بدون فعالیت'));
+  rows.forEach(x=>{const item=mk('div','planner-week-item');item.appendChild(mk('span','planner-week-time',TH(x[0])+'–'+TH(x[1])));item.appendChild(mk('span','',x[2]));card.appendChild(item)});
+  out.appendChild(card);
+ }
+}
+function savePlannerTask(){
+ const id=editingPlannerTask||'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),current=editingPlannerTask?plannerTasks().find(x=>x.id===editingPlannerTask):null;
+ const task=Planner.normalizeTask({id,title:$('ptitle').value,days:Array.from({length:7},(_,i)=>$('pday'+i).checked?i:-1).filter(i=>i>=0),start:P($('pstart').value),duration:Number($('pduration').value),priority:$('ppriority').value,category:$('pcategory').value,reminder:Number($('preminder').value),notes:$('pnotes').value,enabled:current?current.enabled!==false:true});
+ if(!task){$('plannerMsg').textContent='عنوان، ساعت، مدت ۵ تا ۷۲۰ دقیقه و حداقل یک روز تکرار را درست وارد کن.';return}
+ const list=plannerTasks(),index=list.findIndex(x=>x.id===id);
+ if(index>=0)list[index]=task;else list.push(task);
+ if(!sto('tasks',list)){$('plannerMsg').textContent='ذخیره در حافظه ممکن نشد؛ فضای ذخیره‌سازی را بررسی کن.';return}
+ $('plannerMsg').textContent=editingPlannerTask?'تغییرات ذخیره شد.':'فعالیت اضافه شد.';
+ resetPlannerForm();renderPlannerTasks();renderToday();rbuild();syncAlarms();tick();
+}
+$('psave').onclick=savePlannerTask;$('pcancel').onclick=()=>{resetPlannerForm();$('plannerMsg').textContent='ویرایش لغو شد.'};
+resetPlannerForm();renderPlannerTasks();
+
+$('q_go').onclick=()=>{const c={};QI.forEach(i=>c[i]=$('q_'+i).value);sto('rtc',c);cfg.name=$('q_name').value.trim().slice(0,30);sto('cfg',cfg);rbuild();renderToday();renderPlannerWeek();tick()};
+QI.forEach(i=>$('q_'+i).value=rcfg()[i]);if(cfg.dst)['l1','l2','u1','u2'].forEach(i=>$('q_'+i).readOnly=true);
+$('wt').innerHTML='<tr><th>پنجره</th><th>تهران</th></tr>'+[[WN[0],W1,W2],[WN[1],W3,W4],[WN[2],W4,W5]].map(x=>'<tr><td>'+x[0]+'</td><td>'+hm(x[1])+'–'+hm(x[2])+'</td></tr>').join('');
+$('wn').textContent=(cfg.dst?'ساعت‌ها از لندن ۰۸:۰۰–۱۱:۰۰ و نیویورک ۰۸:۳۰–۰۹:۳۰–۱۱:۰۰ حساب می‌شوند.':'ساعت‌ها ثابت (جدول زمستان) هستند.')+' بعد از '+hm(W5)+' ورود جدید نیست. بعد از تغییر ساعت تابستانی، فایل تقویم را دوباره بساز.';
+$('cdst').value=cfg.dst;$('cdst').onchange=()=>{cfg.dst=+$('cdst').value;sto('cfg',cfg);location.reload()};
+$('q_ic').onclick=()=>{const c=rcfg(),today_=dk(Date.now()),M=new Map();
+ for(let di=0;di<7;di++){const r=rparse(c,di);if(!r){$('q_ics').value='ساعت‌ها کامل نیست.';return}r.B.concat(r.T).forEach(x=>{const k=x[0]+'|'+x[1]+'|'+x[2];if(!M.has(k))M.set(k,{x,d:[]});M.get(k).d.push(di)})}
+ const f=(day,m)=>new Date(Date.parse(day+'T00:00:00Z')+m*6e4).toISOString().replace(/[-:]/g,'').slice(0,15),esc=t=>t.replace(/[\\;,]/g,'\\$&'),fold=l=>l.match(/.{1,30}/gu).join('\r\n '),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TraderJournal//FA','BEGIN:VTIMEZONE','TZID:Asia/Tehran','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:+0330','TZOFFSETTO:+0330','END:STANDARD','END:VTIMEZONE'];
+ M.forEach(({x,d})=>{let first=today_;for(let i=0;i<7;i++){first=new Date(Date.parse(today_)+i*864e5).toISOString().slice(0,10);if(d.includes(wdi(first)))break}
+  let h=0;for(const ch of x[2])h=(h*31+ch.codePointAt(0))>>>0;const title=fold('SUMMARY:'+esc(x[2]));
+  L.push('BEGIN:VEVENT','UID:tj-'+x[0]+'-'+x[1]+'-'+h+'@local','DTSTAMP:'+today_.replace(/-/g,'')+'T000000Z','DTSTART;TZID=Asia/Tehran:'+f(first,x[0]),'DTEND;TZID=Asia/Tehran:'+f(first,x[1]),'RRULE:FREQ=WEEKLY;BYDAY='+d.map(i=>BY[i]).join(','),title);
+  if(x[4])L.push(fold('DESCRIPTION:'+esc(x[4])));L.push('BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M',title.replace('SUMMARY','DESCRIPTION'),'END:VALARM','END:VEVENT')});
+ L.push('END:VCALENDAR');$('q_ics').value=L.join('\r\n');$('q_ics').select()};
+const _al=alerts;alerts=function(){_al();const m=nowM(),d=dk(Date.now());RB.forEach(x=>{const k=d+'r'+x[0]+x[2];if(x[0]%1440===m&&!FD[k]){FD[k]=1;note('شروع: '+x[2])}})};
+const KEY=/^(mt|journal|cfg|open|tp|nw|lp|rtc|tasks|taskOverrides|sleepLog|sleepSettings|habits|habitLog|rtst\d{4}-\d{2}-\d{2}|c[12]|c[0345]\d{4}-\d\d-\d\d|rtd\d{4}-\d\d-\d\d|im\d+_[01])$/;
+const keys=()=>Object.keys(localStorage).filter(k=>KEY.test(k));
+function save(name,type,text){if(window.Native){Native.saveFile(name,type,text);return}const a=mk('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('bkx').onclick=()=>{const data={};keys().forEach(k=>data[k]=localStorage.getItem(k));save('trader-backup-'+dk(Date.now())+'.json','application/json',JSON.stringify({app:'trader-journal',v:1,data}));$('bkm').textContent='فایل در پوشه دانلود ذخیره شد. یک نسخه را بیرون از گوشی نگه دار.'};
+$('bki').onchange=async ev_=>{const f=ev_.target.files[0];if(!f)return;let d;try{const o=JSON.parse(await f.text());d=o.app==='trader-journal'&&o.data;if(!d||!Object.keys(d).every(k=>KEY.test(k)&&typeof d[k]==='string'))throw 0;Object.values(d).forEach(JSON.parse);if(d.journal&&!Array.isArray(JSON.parse(d.journal)))throw 0;if(d.tasks){const ts=JSON.parse(d.tasks);if(!Array.isArray(ts)||!ts.every(t=>Planner.normalizeTask(t,t&&t.id)))throw 0};if(d.taskOverrides){const ov=JSON.parse(d.taskOverrides);if(!ov||Array.isArray(ov)||typeof ov!=='object'||!Object.entries(ov).every(([day,v])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&v&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).every(x=>x&&typeof x==='object'&&Number.isInteger(Number(x.start))&&Number(x.start)>=0&&Number(x.start)<=1439)))throw 0};if(d.sleepLog){const sl=JSON.parse(d.sleepLog);if(!sl||Array.isArray(sl)||typeof sl!=='object'||!Object.entries(sl).every(([day,e])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&Sleep.normalizeEntry(e)))throw 0};if(d.sleepSettings){const ss=JSON.parse(d.sleepSettings);if(!ss||Array.isArray(ss)||typeof ss!=='object'||![0,15,30,45,60].includes(Number(ss.bedReminder)))throw 0};if(d.habits){const hs=JSON.parse(d.habits);if(!Array.isArray(hs)||!hs.every(h=>Habits.normalizeHabit(h,h&&h.id)))throw 0};if(d.habitLog&&!Habits.validateLog(JSON.parse(d.habitLog)))throw 0}catch(_){$('bkm').textContent='این فایل پشتیبان معتبر نیست؛ چیزی تغییر نکرد.';return}
+ ev_.target.value='';if(!confirm('داده‌های فعلی با پشتیبان جایگزین شود؟'))return;const prev={};keys().forEach(k=>prev[k]=localStorage.getItem(k));const put=o=>{keys().forEach(k=>localStorage.removeItem(k));Object.keys(o).forEach(k=>localStorage.setItem(k,o[k]))};
+ try{put(d);location.reload()}catch(_){put(prev);$('bkm').textContent='حافظه کافی نبود؛ داده‌های قبلی برگشت.'}};
+$('q_dl').onclick=()=>{$('q_ic').onclick();if($('q_ics').value.startsWith('BEGIN'))save('routine.ics','text/calendar',$('q_ics').value)};
+$('cx').onclick=()=>{endEdit();clearForm();$('msg').textContent='ویرایش لغو شد؛ معامله تغییری نکرد.'};
+// Android back button moves between tabs
+const tabs=[...$('subnav').children],show=tabs.map(b=>b.onclick);
+tabs.forEach((b,i)=>b.onclick=()=>{if((history.state||0)!==i)history.pushState(i,'');show[i]();b.scrollIntoView({block:'nearest',inline:'nearest'})});
+addEventListener('popstate',e=>show[e.state||0]());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(dk(Date.now())!==D){$('toast').textContent='روز عوض شده؛ برای برنامه و چک‌لیست امروز اینجا بزن.';$('toast').hidden=false;$('toast').onclick=()=>location.reload()}tick()});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if(!window.Native&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(P(rcfg().w)!==null)rbuild();
+renderToday();if(window.WorkoutUI){const workoutUi=window.WorkoutUI.init({$:id=>document.getElementById(id),sto,mk,fa,dk});renderWorkouts=workoutUi.render} $('q_name').value=cfg.name;
+$('ob').hidden=!!(cfg.name||cfg.obx||sto('rtc'));$('o_w').value=rcfg().w;$('o_s').value=rcfg().s;$('o_b').value=cfg.bm;
+$('o_z').textContent='همه برنامه و یادآوری‌ها به وقت ایران (Asia/Tehran) است'+(Intl.DateTimeFormat().resolvedOptions().timeZone!==TZ?'؛ ساعت گوشی تو '+Intl.DateTimeFormat().resolvedOptions().timeZone+' است و اثری ندارد.':'.');
+$('o_no').onclick=()=>{cfg.obx=1;sto('cfg',cfg);$('ob').hidden=true};
+$('o_go').onclick=()=>{cfg.name=$('o_n').value.trim().slice(0,30);cfg.bm=$('o_b').value;cfg.obx=1;sto('cfg',cfg);sto('rtc',Object.assign(rcfg(),{w:$('o_w').value,s:$('o_s').value,t:$('o_t').value}));location.reload()};
+cfgUI();ev();tpUI();tick();pull();
+// ---- MetaTrader 5 notifications ----
+function winAt(t){return wd0(dk(t))<2?3:(m=>m>=W1&&m<W2?0:m>=W3&&m<W4?1:m>=W4&&m<W5?2:3)(Math.round(tehM(t)))}
+const mtS=()=>Object.assign(MT.fresh(),sto('mt')||{}),CS=s=>/^XAUUSD/i.test(s)?cfg.ct:/^EURUSD/i.test(s)?cfg.cte:/^US30/i.test(s)?cfg.ctu:0;
+function toJournal(x){let id=x.tc;while(J.some(e=>e.t===id))id++;
+ const k=Math.abs(x.en-x.sl),cs=CS(x.sym),known=cfg.bal&&cs,w=winAt(x.to||x.tc),prior=new Set(J.filter(e=>dk(e.ot||e.t)===dk(x.to||x.tc)&&e.w<3&&sess(e.w)===sess(w)&&(e.ot||e.t)<(x.to||x.tc)).map(e=>e.mt?e.mt.open:e.t)).size;
+ const notes=['خودکار از MT5','خروج '+x.exit,'سود/زیان '+x.profit+' '+x.cur].concat(x.moves?[x.moves+' تغییر SL/TP']:[],known?[]:['درصد ریسک پیش‌فرض است، محاسبه نشده'],x.flags||[]);
+ addSym(x.sym);J.push({t:id,ot:x.to,s:x.sym,d:x.dir,en:x.en,sl:x.sl,tp:x.tp||0,v:x.vol,rk:known?Math.round(k*x.vol*cs/cfg.bal*1e4)/100:cfg.risk,p:x.tp&&k?ro(Math.abs(x.tp-x.en)/k):0,r:MT.rOf(x),ev:0,evf:[false,false,false],e:'ثبت‌نشده',u:'',w,
+  m:x.wide?MK[4]:w===3?MK[3]:prior>=cfg.ms?MK[9]:MK[0],n:notes.join(' · ').slice(0,300),mt:{deal:x.deal,open:x.openDeal||x.deal,profit:x.profit,todo:1}});J.sort((a,b)=>a.t-b.t);sto('journal',J)}
+function mtRun(items){if(!cfg.mtoff){const st=mtS(),before=st.seen.length+':'+st.seen[st.seen.length-1],done=MT.apply(st,items);if(before===st.seen.length+':'+st.seen[st.seen.length-1])return;
+  done.forEach(x=>{if(!J.some(e=>e.mt&&e.mt.deal===x.deal))toJournal(x)});if(!sto('mt',st))note('حافظه پر است؛ پشتیبان بگیر');mtUI();render();guard();if(done.length)note(fa(done.length)+' معامله از متاتریدر در ژورنال ثبت شد؛ تکمیلش کن')}}
+function mtPull(){if(!window.Native)return;try{mtRun(JSON.parse(Native.pending()))}catch(_){}mtStatus()}
+function mtStatus(){const n=!!window.Native,ok=n&&Native.hasAccess();$('mtst').textContent=!n?'خواندن خودکار فقط در نسخه APK کار می‌کند. در نسخه وب می‌توانی متن نوتیف را دستی بچسبانی.':ok?'دسترسی داده شده؛ نوتیف‌های متاتریدر خوانده می‌شوند. برای معامله‌ای که خودکار ثبت می‌شود، دستی پوزیشن باز نکن.':'هنوز دسترسی «Notification access» داده نشده.';$('mtperm').hidden=!n||ok}
+function mtUI(){const st=mtS(),o=$('mtopen');o.textContent='';
+ st.open.forEach(p=>o.appendChild(mk('div','en','باز: '+p.sym+' '+p.dir+' '+p.vol+' @ '+p.en+' · SL '+(p.sl||'ندارد ⚠️')+' · TP '+(p.tp||'—')+(p.flags.length?' · '+p.flags.join('، '):''))));
+ Object.values(st.pend).forEach(p=>o.appendChild(mk('div','nt','معلق: '+p.sym+' '+p.dir+' '+p.type+' '+p.vol+' @ '+p.price)));
+ const w=$('mtwait');w.textContent='';st.wait.forEach(x=>{const d=mk('div','en','نیاز به تکمیل: '+x.sym+' '+x.dir+' خروج '+x.exit+' · '+x.profit+' '+x.cur),en=inp('قیمت ورود',x.en),sl=inp('حد ضرر اولیه',x.sl),b=mk('button','','ثبت در ژورنال'),del=mk('button','','نادیده گرفتن');
+  const drop=()=>{const s2=mtS();s2.wait=s2.wait.filter(y=>y.deal!==x.deal);sto('mt',s2);mtUI()};
+  b.onclick=()=>{const y=Object.assign({},x,{en:+en.value,sl:+sl.value,flags:(x.flags||[]).concat('ورود یا حد ضرر دستی')});if(!y.en||!y.sl||y.en===y.sl)return;toJournal(y);drop();render();guard()};del.onclick=drop;[en,sl,b,del].forEach(z=>d.appendChild(z));w.appendChild(d)});
+ const l=$('mtlog');l.textContent='';st.log.slice(0,30).forEach(x=>{const d=mk('div','nt',(x.ok?'✓ ':'⚠️ ')+jd(x.t)+' '+hm(Math.round(tehM(x.t)))+' · '+x.msg),c=mk('div','',x.text);c.dir='ltr';d.appendChild(c);l.appendChild(d)})}
+$('mton').checked=!cfg.mtoff;$('mton').onchange=()=>{cfg.mtoff=$('mton').checked?0:1;sto('cfg',cfg);mtPull()};
+$('mtperm').hidden=!window.Native;
+$('mtperm').onclick=()=>{if(window.Native)Native.openAccess()};
+$('mtgo').onclick=()=>{const t=Date.now();mtRun($('mttx').value.split('\n').map(x=>x.trim()).filter(Boolean).map((x,i)=>({title:'دستی',text:x,time:t+i})));$('mttx').value=''};
+mtUI();mtStatus();mtPull();setInterval(mtPull,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)mtPull()});
+// weekly alarms for the Android shell, so reminders arrive with the app closed
+function syncAlarms(){
+ if(!window.Native)return;
+ const c=rcfg(),L=[];
+ for(let d=0;d<7;d++){const r=rparse(c,d);if(!r)return;r.B.concat(r.T).forEach(x=>{const rt=Planner.reminderTime(x);L.push({d:(d+rt.dayOffset+7)%7,taskDay:d,m:rt.minute,t:x[2],n:x[4]||'',id:x[6]||''})})}
+ const day=dk(Date.now()),di=wdi(day),all=getTaskOverrides(),overrides=all[day]||{},moved=new Set(Object.keys(overrides));
+ const filtered=Planner.filterRecurringAlarms(L,di,moved);
+ const today=rparse(c,di);
+ if(today){Planner.applyOverrides(today.B.concat(today.T),overrides).forEach(x=>{if(!x[6]||!moved.has(x[6]))return;filtered.push(Planner.buildOneTimeReminder(x,nowM(),Date.now(),'once-'+day+'-'+x[6]+'-'+x[0]))})}
+ habitStore().forEach(h=>Habits.reminderSchedule(h).forEach(a=>filtered.push(a)));
+ const quietActivity=/ورزش|بدنسازی|تمرین|پیاده.?روی|کشش|دمبل|حرکت/i;
+ const safeFiltered=filtered.filter(a=>!(quietActivity.test(String(a.t||''))&&!CLOSED&&winOf(a.m)<3));
+ Native.setAlarms(JSON.stringify(safeFiltered));
+}
+syncAlarms();$('q_go').addEventListener('click',syncAlarms);
+if(window.Native){const b=mk('button','','تست آلارم با برنامه بسته (۲ دقیقه بعد)');b.onclick=()=>{Native.askNotify();Native.testAlarm();$('cap').textContent='برنامه را ببند و ۲ دقیقه صبر کن.'};$('tn').after(b)}setInterval(tick,30000);render();rO();
+</script>
+<footer class="app-footer"><strong>Life &amp; Trading Assistant</strong> · ساخته‌شده توسط <a href="https://github.com/kian-irani" target="_blank" rel="noopener">Kian Irani</a><br><a href="https://github.com/kian-irani/trader-apk-project">کد منبع</a> · <a href="https://t.me/kian_irani_cdn_f">کانال تلگرام</a> · <a href="https://t.me/Kian_irani_t">پشتیبانی</a> · <a href="https://github.com/kian-irani/trader-apk-project/blob/main/DONATE.md">حمایت مالی</a></footer><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{});}</script>
+</body>
+</html>

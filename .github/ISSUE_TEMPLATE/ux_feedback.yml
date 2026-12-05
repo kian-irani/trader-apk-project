@@ -1,0 +1,32 @@
+name: UX feedback / بازخورد تجربه کاربری
+description: Report friction, visual issues or interruptions / گزارش مشکل تجربه کاربری یا ظاهر
+title: "[UX] "
+labels: ["accessibility"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: User context / موقعیت استفاده
+      description: Which screen and task were you using?
+    validations:
+      required: true
+  - type: textarea
+    id: friction
+    attributes:
+      label: Friction / مشکل یا مزاحمت
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: Suggested improvement / بهبود پیشنهادی
+  - type: dropdown
+    id: device
+    attributes:
+      label: Screen size / نوع نمایشگر
+      options:
+        - Small phone
+        - Large phone
+        - Tablet
+        - Desktop
+        - Unknown

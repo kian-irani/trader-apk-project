@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "دستیار زندگی و ترید | Life & Trading Assistant",
+  "short_name": "Life & Trade",
+  "description": "برنامه‌ریزی روزانه و ژورنال معاملاتی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080f12",
+  "theme_color": "#76B900",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

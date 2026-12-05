@@ -1,133 +1,141 @@
-<div dir="rtl">
+<div align="center">
 
-# دستیار زندگی و ترید | Life & Trading Assistant
+<img src="docs/brand/hero.svg" alt="Life & Trading Assistant — Plan. Trade. Reflect." width="100%">
 
-اپلیکیشن اندرویدی فارسی، راست‌چین و موبایل‌محور برای مدیریت برنامه روزانه، عادت‌ها، یادآورها و فعالیت‌های شخصی؛ همراه با ژورنال معاملاتی و تحلیل عملکرد ترید.
+[![Android Build](https://github.com/kian-irani/trader-apk-project/actions/workflows/android-build.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/android-build.yml)
+[![JavaScript Tests](https://github.com/kian-irani/trader-apk-project/actions/workflows/javascript-tests.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/javascript-tests.yml)
+[![CodeQL](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml)
+[![Latest Preview](https://img.shields.io/github/v/release/kian-irani/trader-apk-project?include_prereleases&label=latest%20preview&color=76B900)](https://github.com/kian-irani/trader-apk-project/releases)
 
-> **وضعیت فعلی:** هسته برنامه همچنان ژورنال معاملاتی WebView است؛ پایه بصری Life & Trading Assistant، ناوبری پنج‌بخشی و داشبورد امروز به‌روزرسانی شده‌اند. ماژول‌های کامل مدیریت زندگی طبق فازهای بعدی اضافه می‌شوند و تا زمان پیاده‌سازی نباید موجود فرض شوند.
-
-## تصویر محصول
-
-چرخه اصلی محصول:
-
-**برنامه‌ریزی ← یادآوری ← اقدام ← ثبت ← ارزیابی ← اصلاح برنامه**
-
-هدف، ساخت یک ابزار روزمره قابل اتکا است؛ نه صرفاً صفحه‌ای برای ثبت معاملات. برنامه باید کمک کند کاربر زمان خواب و بیداری، ورزش، مطالعه، کارهای روزانه و جلسات معاملاتی را در یک سیستم منسجم مدیریت کند.
-
-## رابط فعلی
-
-| برنامه امروز | پوزیشن‌ها و MT5 | ژورنال |
-|---|---|---|
-| ![برنامه امروز](docs/today.png) | ![پوزیشن‌های متاتریدر](docs/mt5.png) | ![ژورنال](docs/journal.png) |
-
-این سه تصویر خط پایه بصری پیش از بازطراحی هستند؛ کد رابط فعلی اکنون تم تاریک Navy/Teal، ناوبری پنج‌بخشی و کارت‌های داشبورد جدید دارد.
-
-## امکانات موجود در کد فعلی
-
-| بخش | وضعیت و توضیح |
-|---|---|
-| ژورنال معاملاتی | ثبت و ویرایش معاملات، تصویر، R، CSV و پشتیبان |
-| اتصال خواندنی به اعلان MT5 | دریافت اعلان‌های معاملاتی از طریق Notification Listener اندروید |
-| پردازش اعلان | پارسر JavaScript برای رویدادهای معامله و تست‌های Node |
-| ریسک و آمار | ابزارهای ثبت و محاسبه موجود در رابط فعلی؛ نیازمند آزمون سناریوهای واقعی |
-| برنامه و روتین | چک‌لیست‌ها، برنامه روزانه و هفتگی و یادآورها در رابط فعلی |
-| آلارم اندروید | زمان‌بندی یادآورها با منطقه زمانی Asia/Tehran |
-
-
-## وضعیت تحویل اخیر
-
-- PHASE 02 (Design System و UI/UX): تکمیل شد.
-- PHASE 03 (داشبورد مرکزی): پایه داشبورد تحویل شد؛ تاریخ تهران، فعالیت بعدی، خلاصه خواب برنامه‌ریزی‌شده/فعالیت‌ها/سشن و پیشرفت چک‌لیست با ۱۰ تست واحد اضافه شده‌اند.
-- PHASE 04 (برنامه‌ریز): تکمیل شد؛ فعالیت‌های تکرارشونده با CRUD، دسته‌بندی، وضعیت روزانه، نمای هفتگی، تعویق یک‌روزه و یادآور Android یک‌باره؛ ۲۶ تست واحد و Debug APK موفق.
-- PHASE 05 (خواب و بیداری): تکمیل شد؛ ثبت شروع/بیداری واقعی، محاسبه خواب شبانه، اصلاح دستی، کیفیت خواب، خلاصه هفتگی و یادآوری پیش از خواب قابل تنظیم؛ ۱۵ تست واحد و Debug APK موفق.
-- PHASE 06 (Habit Tracker): مدل دودویی/مقداری، تاریخچه، Streak، آمار، یادآوری و Backup؛ ۲۰ تست واحد.
-- ناوبری اصلی: خانه، برنامه، چک‌لیست، ترید و گزارش؛ هشت بخش قبلی با زیرصفحه‌ها حفظ شده‌اند.
-- داشبورد: تاریخ شمسی تهران، فعالیت بعدی، بازه زمانی فعالیت‌ها و پیشرفت چک‌لیست.
-- Android Debug APK: ساخت رابط در [GitHub Actions](https://github.com/kian-irani/trader-apk-project/actions/runs/47564617808)، داشبورد در [این اجرا](https://github.com/kian-irani/trader-apk-project/actions/runs/47565031753) و برنامه‌ریز/Alarm یک‌باره در [این اجرا](https://github.com/kian-irani/trader-apk-project/actions/runs/47566734033) و ساخت خواب در [این اجرا](https://github.com/kian-irani/trader-apk-project/actions/runs/47567509237) موفق بوده‌اند.
-- PHASE 26 (CI/CD، اعتبارسنجی HTML/CSS، actionlint و CodeQL) تکمیل شده است؛ PRهای #18 تا #21 ادغام شده‌اند و JavaScript، Android Debug و CodeQL روی main سبز هستند.
-- دو نسخه Preview منتشر شده‌اند: [v0.26.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.1) و [v0.26.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.2). هر دو APK از نوع Debug و بدون امضای Production هستند.
-- Release امضاشده Production فقط با اجرای دستی workflow و Secretهای امن `KEYSTORE_B64` و `KEYSTORE_PASS` ساخته می‌شود.
-- Dependency Review به‌علت فعال/پشتیبانی‌نشدن Dependency Graph در مخزن اجرا نمی‌شود؛ این محدودیت مستند است و با اضافه‌شدن dependency باید بازبینی شود.
-
-## مسیر توسعه محصول
-
-1. **پایه و مستندسازی:** ثبت معماری واقعی، محدوده محصول، برنامه اجرا و معیارهای پذیرش.
-2. **طراحی UI/UX:** پایه Design System، تم تاریک Navy/Teal، ناوبری پنج‌بخشی و کارت‌های زنده داشبورد پیاده‌سازی و در Debug APK ساخته شده است؛ تست بصری دستگاه در فاز QA تکمیل می‌شود.
-3. **MVP زندگی روزمره:** برنامه روزانه، خواب و بیداری، عادت‌ها، ورزش، مطالعه و یادآورهای قابل تأیید.
-4. **مدیریت شخصی:** وظایف، رویدادها، تقویم و هزینه‌ها.
-5. **ترید و مدیریت ریسک:** برنامه جلسات، چک‌لیست ورود، قوانین قابل تنظیم و ثبت رفتار معاملاتی.
-6. **تکمیل اتصال MT5 و تحلیل:** افزایش اطمینان پردازش اعلان‌ها، تطبیق داده‌ها و گزارش‌ها.
-7. **پایداری و انتشار:** تست، حریم خصوصی، پشتیبان‌گیری، دسترس‌پذیری و CI قابل اعتماد.
-
-جزئیات و ترتیب وابستگی‌ها در [برنامه اجرایی](docs/PLAN.md) و [نقشه راه](docs/ROADMAP.md) است.
-
-## نقشه راه جامع و پیگیری اجرا
-
-- [مسترپلن جامع ۲۸ فازی](docs/MASTER_ROADMAP.md)
-- [برد اجرایی و وضعیت تیک‌دار تسک‌ها](docs/PLAN.md)
-- [نقشه راه نسخه‌ها](docs/ROADMAP.md)
-
-وضعیت هر تسک فقط پس از انجام واقعی و بررسی نتیجه به‌روزرسانی می‌شود. ادامه توسعه بر اساس کد، تست‌ها و منابع موجود مخزن انجام می‌شود و به دریافت اسکرین‌شات یا تأیید مرحله‌ای وابسته نیست.
-
-## مستندات پروژه
-
-| سند | کاربرد |
-|---|---|
-| [محدوده محصول](docs/PRODUCT_SCOPE.md) | چشم‌انداز، اصول، مرزها و عدم‌اهداف |
-| [برنامه اجرایی](docs/PLAN.md) | فازها، خروجی‌ها، وابستگی‌ها و معیار پایان |
-| [نقشه راه](docs/ROADMAP.md) | نسخه‌ها و مسیر تکامل محصول |
-| [معماری](docs/ARCHITECTURE.md) | ساختار فنی فعلی و معماری هدف |
-| [راهنمای طراحی UI/UX](docs/DESIGN_SYSTEM.md) | استاندارد ظاهر، RTL، اجزا و کنترل کیفیت بصری |
-| [فهرست قابلیت‌ها](docs/FEATURES.md) | تفکیک قابلیت‌های موجود، نیازمند بررسی و برنامه‌ریزی‌شده |
-| [وضعیت پروژه](docs/PROJECT_STATUS.md) | ریسک‌ها، بدهی فنی و اولویت شروع کار |
-| [راهنمای مشارکت](docs/CONTRIBUTING.md) | قواعد شاخه، Commit، تست و Pull Request |
-| [مسترپلن جامع](docs/MASTER_ROADMAP.md) | دامنه کامل ۲۸ فاز محصول |
-| [خط پایه ساخت و تست](docs/BUILD_AND_TEST.md) | وضعیت CI، دستورات ساخت و سیاست تست |
-| [راهنمای ساخت APK](README-APK.md) | ساخت و نصب نسخه اندروید |
-
-## اصول فنی و ایمنی
-
-- **Offline-first و local-first:** داده‌های شخصی و معاملاتی تا حد امکان روی دستگاه باقی می‌مانند.
-- **حریم خصوصی:** اعلان‌های غیرمرتبط نباید ذخیره شوند؛ هیچ رمز حساب معاملاتی دریافت نمی‌شود.
-- **بدون اجرای خودکار معامله:** برنامه سفارش MT5 را باز، بسته یا ویرایش نمی‌کند. اتصال معاملاتی در محدوده خواندن داده و ثبت ژورنال باقی می‌ماند.
-- **اقدام واقعی با تأیید کاربر:** یادآور به‌معنای انجام‌شدن فعالیت نیست؛ تکمیل عادت یا کار باید ثبت یا تأیید شود.
-- **تنظیم‌پذیری:** ساعات، اهداف، نمادها و حدود ریسک نباید بدون تأیید کاربر به مقادیر ثابت تبدیل شوند.
-- **عدم پسرفت:** توسعه باید رفتار فعلی WebView، پل JavaScript/Java، اعلان‌ها، آلارم‌ها، ذخیره‌سازی و پارسر MT5 را حفظ کند.
-
-## توسعه، تست و انتشار نسخه‌های آزمایشی
-
-- دستورالعمل ایجنت‌های GitHub: [GitHub Project Phase Delivery Skill](.github/skills/github-project-phase-delivery/SKILL.md).
-- پس از تکمیل هر فاز، نسخه Preview با قالب `0.<phase>.0-preview.<sequence>` به‌صورت GitHub Prerelease منتشر می‌شود.
-- آخرین نسخه آزمایشی منتشرشده: [Trader Journal 0.26.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.2) — APK بدون امضای Production.
-- APK نسخه Preview از نوع Debug و بدون امضای Production است؛ نسخه نهایی امضاشده مسیر دستی و Secretهای امن جداگانه دارد.
-- جزئیات CI و انتشار: [Build and Test](docs/BUILD_AND_TEST.md).
-
-## توسعه و تست
-
-تست پارسر اعلان MT5:
-
-```bash
-node tests/mt.js
-```
-
-ساخت Debug APK با Gradle:
-
-```bash
-gradle --no-daemon clean assembleDebug
-```
-
-راهنمای جزئیات ساخت و نصب: [README-APK.md](README-APK.md).
+**[فارسی](README.fa.md) · [Web App](https://kian-irani.github.io/trader-apk-project/) · [Android Releases](https://github.com/kian-irani/trader-apk-project/releases) · [Documentation](docs/)**
 
 </div>
 
 ---
 
-## English
+## A calmer system for life and trading
 
-A Persian, RTL, mobile-first Android **Life & Trading Assistant**. The current repository contains a WebView-based trading journal and MT5 notification parser. The broader daily-life assistant is the product direction, not a claim that every planned feature is already implemented.
+**Life & Trading Assistant** brings daily planning and trading discipline into one mobile-first workspace. It is designed around a simple loop:
 
-Product loop: **Plan → Remind → Act → Record → Evaluate → Adjust**.
+<p align="center">
+  <b>PLAN</b> → <b>REMIND</b> → <b>ACT</b> → <b>RECORD</b> → <b>REVIEW</b> → <b>IMPROVE</b>
+</p>
 
-See [Product Scope](docs/PRODUCT_SCOPE.md), [Execution Plan](docs/PLAN.md), [Roadmap](docs/ROADMAP.md), [Architecture](docs/ARCHITECTURE.md), and [UI/UX Design System](docs/DESIGN_SYSTEM.md).
+The Android app is a Persian-first, RTL application built with a lightweight Android WebView shell and local web assets. The installable Web/PWA is maintained in this same repository under [web/](web/).
 
-The app does not place, close, or modify trades and never requests trading-account credentials.
+> **Project status:** Active development. The Android repository contains a working trading journal, MT5 notification parsing, planner, sleep and habit foundations, and an evolving workout module. The web PWA is a separate application with its own local data store. Cross-device synchronization is not currently provided.
+
+## Product preview
+
+<div align="center">
+
+| Today & routine | MT5 & positions | Trading journal |
+|:---:|:---:|:---:|
+| <img src="docs/today.png" alt="Today dashboard" width="250"> | <img src="docs/mt5.png" alt="MT5 activity" width="250"> | <img src="docs/journal.png" alt="Trading journal" width="250"> |
+
+<sub>Repository screenshots are illustrative snapshots of the current interface; see the app and release notes for the exact state of each build.</sub>
+
+</div>
+
+## What is available
+
+| Area | Current state |
+|---|---|
+| Trading journal | Trade records, editing, screenshots, R-multiple fields, CSV and backup workflows in the existing interface |
+| MetaTrader 5 | Read-only parsing of supported trade notifications through Android notification access |
+| Daily planner | Recurring activities, daily status, weekly view and Android reminders |
+| Sleep | Sleep/wake records, duration summaries and configurable reminders |
+| Habits | Binary/quantitative tracking, streak and history foundations |
+| Workouts | Workout planning and session UI in active development; device QA and remaining persistence/reminder work are tracked in the plan |
+| Reports & risk | Existing journal calculations and reporting tools; validate against your own broker statements before relying on them |
+
+See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](docs/PLAN.md) for the live task board.
+
+## Safety, privacy & product principles
+
+- **No automated trading:** the app does not place, close, or modify MT5 orders or positions.
+- **No broker password:** trading-account credentials are not requested.
+- **Local-first:** personal and trading data are intended to remain on the device unless an explicit export or future opt-in feature says otherwise.
+- **Quiet during trading:** routine and fitness prompts should not interrupt an active trading session; notification behavior is configurable and must remain context-aware.
+- **Honest activity tracking:** a reminder is not proof that an activity was completed.
+- **No false synchronization:** Android and Web currently maintain separate local data. Export/backup is the supported transfer path unless a future sync feature is explicitly implemented.
+
+## Get the app
+
+<div align="center">
+
+[![Download Android Preview](https://img.shields.io/badge/Android-Preview%20Releases-76B900?style=for-the-badge&logo=android&logoColor=white)](https://github.com/kian-irani/trader-apk-project/releases)
+[![Open Web App](https://img.shields.io/badge/Web-Open%20PWA-1F6FEB?style=for-the-badge&logo=pwa&logoColor=white)](https://kian-irani.github.io/trader-apk-project/)
+
+</div>
+
+- Android downloads are currently **unsigned Debug Preview builds** unless a release explicitly states otherwise. They are for testing, not production distribution.
+- The web app is a separately maintained PWA. Install it from a supported browser when the live site is available.
+- Read [Android build & install guide](README-APK.md) before installing an APK.
+
+## Documentation
+
+| Document | Purpose |
+|---|---|
+| [Product scope](docs/PRODUCT_SCOPE.md) | Product mission, boundaries and non-goals |
+| [Execution plan](docs/PLAN.md) | Prioritized, checkable task board |
+| [Master roadmap](docs/MASTER_ROADMAP.md) | Full product phases and acceptance criteria |
+| [Project status](docs/PROJECT_STATUS.md) | Verified state, risks and technical debt |
+| [Feature inventory](docs/FEATURES.md) | Implemented vs planned functionality |
+| [Architecture](docs/ARCHITECTURE.md) | Android/WebView/JavaScript architecture |
+| [Design system](docs/DESIGN_SYSTEM.md) | UI tokens, RTL and component guidance |
+| [Build & test](docs/BUILD_AND_TEST.md) | Reproducible local and CI validation |
+| [Changelog](CHANGELOG.md) | Version history |
+| [Contribution guide](docs/CONTRIBUTING.md) | Branch, commit, tests and PR workflow |
+
+## Development
+
+The Android project uses Java, Gradle and HTML/CSS/JavaScript assets. GitHub Actions is the canonical build and validation environment.
+
+Run the notification parser tests:
+
+\`\`\`bash
+node tests/mt.js
+\`\`\`
+
+Build a local Debug APK (requires a compatible JDK/Android SDK and Gradle installation):
+
+\`\`\`bash
+gradle --no-daemon clean assembleDebug
+\`\`\`
+
+Do not add signing keys, passwords, tokens or other secrets to the repository. Production signing is handled separately through protected GitHub Actions Secrets.
+
+## Roadmap & project operations
+
+The live execution board is [docs/PLAN.md](docs/PLAN.md). Product work is organized into phases with explicit acceptance criteria, tests and release evidence. Work is delivered through topic branches and Pull Requests; a task is marked complete only after its actual validation.
+
+- [Open Issues](https://github.com/kian-irani/trader-apk-project/issues)
+- [Pull Requests](https://github.com/kian-irani/trader-apk-project/pulls)
+- [GitHub Actions](https://github.com/kian-irani/trader-apk-project/actions)
+- [Releases](https://github.com/kian-irani/trader-apk-project/releases)
+
+## Community & contact
+
+- **Telegram channel:** [@kian_irani_cdn_f](https://t.me/kian_irani_cdn_f)
+- **Direct support:** [@Kian_irani_t](https://t.me/Kian_irani_t)
+- **Source code:** [GitHub · kian-irani](https://github.com/kian-irani)
+
+## Support the work
+
+The app is intended to remain useful without a donation. If you choose to support development and infrastructure costs, see the optional [Support & Donation page](DONATE.md). Donations do not unlock features or affect support priority.
+
+---
+
+<div align="center">
+
+**Built with care by [Kian Irani](https://github.com/kian-irani)**
+
+[فارسی](README.fa.md) · [Telegram](https://t.me/kian_irani_cdn_f) · [Support](https://t.me/Kian_irani_t)
+
+</div>
+
+
+## Web application
+
+The canonical browser app is in [`web/`](web/), deployed with GitHub Pages at https://kian-irani.github.io/trader-apk-project/. Android's WebView assets are synchronized from this source. Browser and Android data remain separate; use the in-app backup/export flow to move data. See [Web/PWA documentation](docs/WEB_PWA.md).

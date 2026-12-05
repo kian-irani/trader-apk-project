@@ -1,0 +1,43 @@
+name: Feature request / درخواست قابلیت
+description: Propose a product improvement / پیشنهاد بهبود محصول
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem / مسئله کاربر
+      description: What problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution / راه‌حل پیشنهادی
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria / معیار پذیرش
+      description: How can we verify this is complete?
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / پلتفرم
+      options:
+        - Android
+        - Web / PWA
+        - Both
+        - GitHub / Documentation
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Product principles / اصول محصول
+      options:
+        - label: Keeps trading sessions quiet / مزاحم جلسه ترید نمی‌شود
+        - label: Minimizes manual input / ورود دستی را کم می‌کند
+        - label: Preserves local data and privacy / داده محلی و حریم خصوصی را حفظ می‌کند
+        - label: Does not automate trade execution / معامله را خودکار اجرا نمی‌کند
