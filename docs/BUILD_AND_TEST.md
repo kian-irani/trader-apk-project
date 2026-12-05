@@ -6,7 +6,7 @@
 - MT5 parser: app/src/main/assets/mt.js.
 - Parser tests: tests/mt.js.
 - Android shell: MainActivity.java, MtListener.java, Alarms.java, Notes.java.
-- Workflows: `.github/workflows/javascript-tests.yml` (syntax + six unit suites), `.github/workflows/android-build.yml` (Debug APK on PR/push), `.github/workflows/build.yml` (manual signed Production Release), `.github/workflows/phase-preview-release.yml` (versioned unsigned Debug APK GitHub prerelease on `release/phase-*` branch push), `.github/workflows/workflow-validation.yml` (actionlint), `.github/workflows/codeql.yml` (Java/Kotlin + JavaScript/TypeScript), `.github/workflows/dependency-review.yml` (PR dependency scan).
+- Workflows: `.github/workflows/javascript-tests.yml` (syntax + six unit suites), `.github/workflows/android-build.yml` (Debug APK on PR/push), `.github/workflows/build.yml` (manual signed Production Release), `.github/workflows/phase-preview-release.yml` (versioned unsigned Debug APK GitHub prerelease on `release/phase-*` branch push), `actionlint` is integrated into `.github/workflows/javascript-tests.yml`; `.github/workflows/codeql.yml` runs Java/Kotlin + JavaScript/TypeScript analysis. Dependency Review was attempted but GitHub reported that Dependency Graph is not enabled/supported for this repository, so the failing workflow was removed and the limitation is tracked in Plan.
 
 ## Local commands
 - MT5 parser tests: `node tests/mt.js`
