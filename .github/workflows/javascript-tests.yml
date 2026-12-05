@@ -29,7 +29,7 @@ jobs:
         run: go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
 
       - name: Validate GitHub Actions workflows
-        run: "$(go env GOPATH)/bin/actionlint" -color .github/workflows/*.yml
+        run: '$(go env GOPATH)/bin/actionlint -color .github/workflows/*.yml'
 
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
