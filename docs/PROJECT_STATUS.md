@@ -90,18 +90,26 @@ PR #18 و #19 در `main` ادغام شده‌اند؛ آخرین merge commit �
 - نسخه امضاشده Production فقط از Workflow دستی و Secretهای امن ساخته می‌شود.
 
 
-## نسخه آزمایشی فاز ۲۶
-- GitHub Release: https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.1
-- Version: `0.26.0-preview.1`; Tag: `v0.26.0-preview.1`; نوع APK: Debug، بدون امضای Production.
-- Workflow run: `47574052781`; source SHA: `ac709595a175d955ac0b2a97c547c1a7768d84fa`; Artifact ID: `15955841310`.
-- APK SHA-256: `efccad3c3a1f09213b950e7f4961ab47b8b4d75a27aa7e84633bdc6f8cd627d6`.
-- PR #19 merge commit: `ac709595a175d955ac0b2a97c547c1a7768d84fa`; JavaScript and Android workflows on main both succeeded.
-- Phase 26 remains open for automated HTML/CSS/workflow lint and security/dependency scanning; this preview is a valid milestone build, not a claim that all phase acceptance items are complete.
+## نسخه‌های آزمایشی فاز ۲۶
 
+| نسخه | GitHub Release | Run | Source SHA | Artifact | SHA-256 APK |
+|---|---|---|---|---|---|
+| 0.26.0-preview.1 | [Release](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.1) | 47574052781 | `ac709595a175d955ac0b2a97c547c1a7768d84fa` | 15955841310 | `efccad3c3a1f09213b950e7f4961ab47b8b4d75a27aa7e84633bdc6f8cd627d6` |
+| 0.26.0-preview.2 | [Release](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.2) | 47575354843 | `30bd9264f7c5c1eeba5156024761a0eae3844da3` | 15955922994 | `725187d74981ae197fb3a9f5250660ad6d7e169c9a742a2d3477c4ce1d19a169` |
+
+هر دو نسخه APK از نوع Debug و بدون امضای Production هستند؛ برای Preview/Test، نه انتشار عمومی نهایی.
+
+## وضعیت نهایی PHASE 26
+- PR #21 با merge commit `30bd9264f7c5c1eeba5156024761a0eae3844da3` ادغام شد.
+- JavaScript Tests روی main: run `47575197990` موفق؛ شامل شش مجموعه تست، `tests/static-assets.js` و actionlint.
+- Android Debug APK روی main: run `47575198015` موفق.
+- CodeQL روی main: run `47575197979` موفق برای Java/Kotlin و JavaScript/TypeScript.
+- Dependency Review توسط GitHub پشتیبانی نشد چون Dependency Graph این مخزن فعال/پشتیبانی‌شده نیست؛ Workflow حذف شد. در حال حاضر `app/build.gradle` وابستگی runtime ثالثی ندارد؛ با اضافه‌شدن هر dependency باید اسکن وابستگی فعال شود.
+- تحلیل موفق CodeQL به‌معنای نبود Alert نیست؛ جزئیات Alertها باید در GitHub Security بازبینی شوند.
+- نتیجه: PHASE 26 تکمیل شد؛ محدودیت Dependency Review مستند است و برای اضافه‌شدن dependency جدید یک شرط بازبینی دارد.
 
 ## اعتبارسنجی ایستا و امنیتی فاز ۲۶
-- `tests/static-assets.js`: بررسی ساختار HTML، توازن تگ‌ها، شناسه‌های تکراری و توازن CSS؛ اجرا در JavaScript CI.
-- `actionlint`: روی تمام فایل‌های `.github/workflows/*.yml` در JavaScript workflow اجرا می‌شود.
-- CodeQL: تحلیل Java/Kotlin با build دستی Gradle و JavaScript/TypeScript؛ run `47574779316` موفق.
-- Dependency Review: GitHub اعلام کرد Dependency Graph این مخزن فعال/پشتیبانی‌شده نیست؛ Workflow حذف شد تا check قرمز دائمی نسازد. فایل `app/build.gradle` dependency runtime ثالث تعریف نمی‌کند؛ با اضافه‌شدن dependency این محدودیت باید بازبینی شود.
-- موفقیت CodeQL به‌معنای نبود آسیب‌پذیری نیست؛ جزئیات Alertها در این نشست از API متصل قابل بازیابی نبود.
+- `tests/static-assets.js`: ساختار HTML، توازن تگ‌ها، شناسه‌های تکراری و CSS braces.
+- `actionlint`: تمام فایل‌های `.github/workflows/*.yml` در JavaScript CI.
+- CodeQL: Java/Kotlin با build دستی Gradle و JavaScript/TypeScript.
+- Dependency Review: محدودیت Dependency Graph در بالا ثبت شد.
