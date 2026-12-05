@@ -1,0 +1,23 @@
+const W=require('../app/src/main/assets/workouts.js');
+let failed=0;function test(name,fn){try{if(!fn())throw new Error('assertion failed');console.log('PASS '+name)}catch(e){failed++;console.error('FAIL '+name+' ['+e.message+']')}}
+const exercise={id:'e1',name:'Push-up',muscleGroup:'chest',type:'strength',equipment:'bodyweight'};
+const plan={id:'p1',title:'تمرین A',days:[0,2,4],items:[{exerciseId:'e1',sets:3,reps:12,restSeconds:60,targetWeight:0}]};
+const session={id:'s1',date:'2026-12-06',durationMinutes:35,entries:[{exerciseId:'e1',type:'strength',sets:[{reps:12,weight:0},{reps:10,weight:0},{reps:8,weight:0}]},{exerciseId:'walk',type:'walk',durationMinutes:15,distanceKm:1.2}]};
+test('normalizes custom exercise',()=>W.normalizeExercise(exercise).name==='Push-up');
+test('rejects exercise without stable ID or name',()=>W.normalizeExercise({...exercise,id:''})===null&&W.normalizeExercise({...exercise,name:' '})===null);
+test('normalizes exercise category safely',()=>W.normalizeExercise({...exercise,muscleGroup:'invalid'}).muscleGroup==='other');
+test('normalizes weekly plan and deduplicates days',()=>W.normalizePlan({...plan,days:[4,0,0,2]}).days.join(',')==='0,2,4');
+test('rejects plan with invalid sets, reps or rest',()=>W.normalizePlan({...plan,items:[{exerciseId:'e1',sets:0,reps:12,restSeconds:60}]})===null&&W.normalizePlan({...plan,items:[{exerciseId:'e1',sets:3,reps:12,restSeconds:4000}]})===null);
+test('rejects plan without exercises or active days',()=>W.normalizePlan({...plan,items:[]})===null&&W.normalizePlan({...plan,days:[]})===null);
+test('normalizes strength set',()=>W.normalizeSet({reps:10,weight:20}).weight===20);
+test('rejects negative or invalid strength set',()=>W.normalizeSet({reps:10,weight:-1})===null&&W.normalizeSet({reps:0,weight:5})===null);
+test('normalizes strength and cardio session entries',()=>W.normalizeSession(session).entries.length===2);
+test('rejects malformed date and incomplete session',()=>W.normalizeSession({...session,date:'yesterday'})===null&&W.normalizeSession({...session,entries:[]})===null);
+test('rejects cardio with invalid duration or distance',()=>W.normalizeSession({...session,entries:[{exerciseId:'walk',type:'walk',durationMinutes:0,distanceKm:1}]})===null&&W.normalizeSession({...session,entries:[{exerciseId:'walk',type:'walk',durationMinutes:10,distanceKm:-1}]})===null);
+test('normalizes stores for backup',()=>W.validateStores({exercises:[exercise],plans:[plan],sessions:[session]}));
+test('rejects invalid backup stores',()=>!W.validateStores({exercises:[exercise],plans:[],sessions:[{...session,date:'bad'}]}));
+test('filters enabled plans for selected weekday',()=>W.weeklyPlans([plan,{...plan,id:'p2',enabled:false}],0).length===1&&W.weeklyPlans([plan],1).length===0);
+test('calculates training time, volume, sets and cardio distance',()=>{const s=W.sessionStats([session],'2026-12-01','2026-12-31');return s.sessions===1&&s.minutes===35&&s.strengthSets===3&&s.strengthVolume===0&&s.cardioDistanceKm===1.2});
+test('filters session statistics by date range',()=>W.sessionStats([session],'2026-12-07','2026-12-31').sessions===0);
+test('builds chronological exercise progress',()=>{const x=W.exerciseProgress([session,{...session,id:'s2',date:'2026-12-07'}],'e1');return x.length===2&&x[0].date==='2026-12-06'&&x[0].sets===3});
+if(failed)process.exitCode=1;
