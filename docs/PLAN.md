@@ -384,17 +384,17 @@
 ## PHASE 26 — GitHub Actions و CI/CD | P0
 - [x] ممیزی تمام Workflowها و تفکیک Debug Build، JavaScript Tests و Release.
 - [x] بررسی Job و لاگ واقعی شکست Release؛ علت ریشه‌ای: Workflow انتشار روی هر Push اجرا می‌شد و Secret `KEYSTORE_B64` وجود نداشت.
-- [ ] محدودکردن Release امضاشده به اجرای دستی کنترل‌شده؛ Push عادی نباید به Keystore وابسته باشد.
-- [ ] اجرای Debug Build و JavaScript Tests روی Pull Request و Push به main.
+- [x] محدودکردن Release امضاشده به اجرای دستی کنترل‌شده؛ Push عادی نباید به Keystore وابسته باشد.
+- [x] افزودن اجرای Debug Build به Pull Request و حفظ اجرای JavaScript Tests روی Pull Request و Push به main.
 - [ ] اجرای تمام تست‌ها: MT5، Dashboard، Planner، Sleep، Habits و Workouts.
 - [ ] افزودن Lint/Validation برای JavaScript، HTML/CSS، Gradle و فایل‌های Workflow.
 - [ ] اطمینان از اینکه Android Debug APK بدون Secret ساخته می‌شود.
-- [ ] اعتبارسنجی وجود Secretهای Release و فرمت Keystore پیش از Gradle Release.
+- [x] افزودن اعتبارسنجی وجود هر دو Secret و صحت Keystore/alias پیش از Gradle Release.
 - [ ] جلوگیری از انتشار Release در صورت شکست تست یا Build.
 - [ ] افزودن بررسی امنیت و وابستگی‌ها در حد پشتیبانی اکشن‌ها.
 - [ ] ثبت Artifact، SHA کامیت، نسخه و مدت نگهداری.
 - [ ] بررسی تمام Workflowهای PR، ادغام و سپس بررسی Push نهایی به main.
-- [ ] مستندسازی روش افزودن Secretها بدون افشای مقدار آن‌ها.
+- [x] مستندسازی روش Secretها و عدم افشای مقدار آن‌ها در AGENTS.md، CONTRIBUTING.md و BUILD_AND_TEST.md.
 
 ## PHASE 27 — مستندات و انتشار | P1
 - [ ] تکمیل Product Vision، Roadmap، Architecture، Data Model و User Guide.
@@ -412,6 +412,7 @@
 - **آخرین وضعیت بررسی‌شده:** علت Build Failed در run `47571345373` و Job `145834674696` مشخص شد؛ مرحله `Restore signing key` به‌علت نبود `KEYSTORE_B64` شکست می‌خورد. Debug Build و JavaScript Tests در همان Push موفق بودند.
 - **شاخه کاری:** `chore/ci-stability-agent-handoff`؛ تغییرات باید در همین شاخه/PR ادامه یابد.
 - **هدف فعال:** PHASE 26 — جداکردن Release امضاشده از Push عادی، فعال‌کردن Debug Build روی Pull Request، اجرای CI و ثبت شواهد.
-- **اقدام بعدی دقیق:** به‌روزرسانی `.github/workflows/build.yml` برای اجرای دستی Release، افزودن `pull_request` به `.github/workflows/android-build.yml`، سپس اجرای PR و بررسی لاگ همه Jobها.
+- **تغییرات انجام‌شده:** `.github/workflows/build.yml` فقط دستی اجرا می‌شود و Secretها/keystore/alias را پیش از Gradle اعتبارسنجی می‌کند؛ `.github/workflows/android-build.yml` اکنون روی Pull Request نیز Debug APK می‌سازد؛ مستندات و قوانین ایجنت به‌روز شده‌اند.
+- **اقدام بعدی دقیق:** ایجاد Pull Request از همین شاخه به `main`، انتظار برای `JavaScript Tests` و `Trader APK Build`، بررسی لاگ هر Job و رفع هر خطا؛ ادغام فقط پس از سبزشدن هر دو.
 - **وضعیت ادغام:** انجام نشده؛ تا سبزشدن CI ادغام ممنوع است.
 - **اولین تسک بعد از این فاز:** بازگشت به اولین چک‌باکس باز PHASE 07 در `app/src/main/assets/workouts.js` و اتصال مدل به UI و Backup/Restore.
