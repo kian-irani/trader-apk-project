@@ -84,4 +84,5 @@
 | Static HTML/CSS validation | پیاده‌سازی و CI سبز | `tests/static-assets.js`؛ توازن تگ‌ها، IDهای تکراری و CSS braces |
 | GitHub Actions lint | CI سبز | actionlint در JavaScript workflow تمام YAMLهای workflow را lint می‌کند |
 | CodeQL | CI سبز | Java/Kotlin و JavaScript/TypeScript؛ جزئیات alert باید در Security tab بازبینی شوند |
-| Dependency Review | محدودیت مستند | GitHub Dependency Graph برای این مخزن فعال/پشتیبانی‌شده نیست؛ با اضافه‌شدن dependency بازبینی شود |
+| Dependency Review | محدودیت مستند | GitHub Dependency Graph برای این مخزن فعال/پشتیبانی‌شده نیست؛ در حال حاضر dependency runtime ثالثی در app module تعریف نشده؛ با افزودن dependency بازبینی شود |
+| Progress reporting policy | ثبت‌شده در Plan و Agent Skill | گزارش پس از هر ۳ تسک و پایان فاز؛ بازبینی مداوم Plan و ثبت بدهی فنی |
