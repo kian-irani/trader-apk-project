@@ -4,6 +4,8 @@ const valid={id:'h1',title:'مطالعه',category:'study',type:'measurable',tar
 test('normalizes measurable habit',()=>H.normalizeHabit(valid).target===20&&H.normalizeHabit(valid).unit==='صفحه');
 test('rejects missing days and invalid target',()=>H.normalizeHabit({...valid,days:[]})===null&&H.normalizeHabit({...valid,target:0})===null);
 test('deduplicates and sorts weekday schedule',()=>H.normalizeHabit({...valid,days:[4,2,2,0]}).days.join(',')==='0,2,4');
+test('preserves habit creation date',()=>H.normalizeHabit({...valid,createdDate:'2026-12-01'}).createdDate==='2026-12-01');
+test('does not count days before habit creation',()=>{const h=H.normalizeHabit({...valid,createdDate:'2026-12-04'});return H.statusForDay(h,{},'2026-12-03',4,'2026-12-05')==='not-created'&&H.stats(h,{},['2026-12-03'],[4],'2026-12-05').scheduledDays===0});
 test('defaults invalid category safely',()=>H.normalizeHabit({...valid,category:'bad'}).category==='personal');
 test('rejects invalid reminder time',()=>H.normalizeHabit({...valid,reminderTime:'25:00'})===null);
 test('normalizes valid daily log entry',()=>H.normalizeLogEntry({status:'partial',value:8,note:'ok'}).value===8);
