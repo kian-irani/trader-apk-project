@@ -22,6 +22,8 @@
 
 ## وضعیت CI مشاهده‌شده
 
+PR #18 در `main` ادغام شده است (merge commit `6091cd18d5de70570153073b4687f815282f9192`). پس از ادغام، JavaScript Tests در run `47573370248` و Android Debug APK در run `47573370260` هر دو موفق شدند. Release امضاشده از Push عادی جدا شده و فقط دستی اجرا می‌شود.
+
 سه Workflow مستقل تعریف شده‌اند:
 1. `.github/workflows/javascript-tests.yml`: تست‌های MT5، Dashboard، Planner، Sleep، Habits و Workouts روی Push و Pull Request.
 2. `.github/workflows/android-build.yml`: ساخت Debug APK بدون Secret امضا روی Push به `main`، Pull Request به `main` و اجرای دستی.
@@ -62,7 +64,7 @@
 - PHASE 05: تکمیل؛ ثبت خواب واقعی، اصلاح دستی، کیفیت، خلاصه هفتگی و یادآوری پیش از خواب پیاده‌سازی شده‌اند؛ تست‌ها و Debug Build موفق‌اند.
 - PHASE 06: تکمیل؛ Habit Tracker دودویی/مقداری، تاریخچه، Streak، آمار، یادآوری و Backup پیاده‌سازی شده‌اند؛ ۲۰ تست اختصاصی، JavaScript CI و Debug APK موفق‌اند.
 - PHASE 07: آغاز؛ مدل تمرین، برنامه هفتگی، ثبت قدرتی/هوازی و تحلیل پایه در `workouts.js` پیاده‌سازی شده و ۱۷ تست محلی موفق‌اند؛ اتصال UI، Backup و یادآور باقی است.
-- PHASE 26: علت شکست Push مشخص شد و اصلاح شد؛ Release اکنون دستی است. PR #18 برای head `77916fc40345919ecf71d63ebfdc7e48eb39defd` با JavaScript CI و Debug APK سبز شده؛ پس از آخرین commit مستندات باید checks تکرار و سپس ادغام و Push نهایی تأیید شود.
+- PHASE 26: علت شکست Push رفع و PR #18 ادغام شد؛ CI روی main سبز است (JavaScript run `47573370248`، Android Debug run `47573370260`). انتشار Preview نسخه‌بندی‌شده و تکمیل Lint/Dependency validation در جریان است.
 
 ## یافته تکمیلی ممیزی وب/PWA
 
@@ -78,3 +80,11 @@
 - رندر نهایی UI روی تمام اندازه‌ها و دستگاه‌ها؛ سورس کد مبنای توسعه است و تست بصری واقعی در محیط دستگاه/شبیه‌ساز هرگاه در دسترس باشد تکمیل می‌شود.
 
 این موارد تا زمان آزمون نباید به‌عنوان قابلیت تضمین‌شده معرفی شوند.
+
+
+## سیاست نسخه‌بندی و تحویل فاز
+- هر فاز پس از تکمیل معیارهای پذیرش، تست و ادغام، یک GitHub Prerelease با APK نوع Debug و برچسب Preview/Test دریافت می‌کند.
+- نام نسخه: `0.<phase>.0-preview.<sequence>`؛ Tag: `v0.<phase>.0-preview.<sequence>`.
+- این APK امضای تولیدی ندارد و نباید Release عمومی/Production معرفی شود.
+- Workflow: `.github/workflows/phase-preview-release.yml`; دستورالعمل قابل استفاده مجدد: `.github/skills/github-project-phase-delivery/SKILL.md`.
+- نسخه امضاشده Production فقط از Workflow دستی و Secretهای امن ساخته می‌شود.
