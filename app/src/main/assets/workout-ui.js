@@ -54,7 +54,7 @@
       wrap.appendChild(l);wrap.appendChild(input);parent.appendChild(wrap);return input;
     }
     function button(parent,label,fn,primary){
-      const b=mk('button',primary?'pri':'',label);b.type='button';b.addEventListener('click',fn);parent.appendChild(b);return b;
+      const b=mk('button',primary?'pri':'',label);b.type='button';b.addEventListener('click',()=>fn(b));parent.appendChild(b);return b;
     }
     function card(title,meta,actions){
       const c=mk('div','habit-card'),head=mk('div','habit-head');head.appendChild(mk('strong','',title));c.appendChild(head);
@@ -76,7 +76,7 @@
         const c=card(e.name,(groups[e.muscleGroup]||'سایر')+' · '+(types[e.type]||e.type)+' · '+(equipment[e.equipment]||e.equipment)+(e.archived?' · بایگانی‌شده':''),a=>{
           button(a,'ویرایش',()=>editExercise(e));
           button(a,e.archived?'فعال‌سازی':'بایگانی',()=>toggleExercise(e));
-          if(!used)button(a,'حذف',()=>removeExercise(e));
+          if(!used)button(a,'حذف',btn=>removeExercise(e,btn));
         });box.appendChild(c);
       });
     }
@@ -95,9 +95,9 @@
       const next=exercises.map(x=>x.id===e.id?Object.assign({},x,{archived:!x.archived}):x);
       if(persist('exercises',next,'wExerciseMsg'))refresh();
     }
-    function removeExercise(e){
+    function removeExercise(e,btn){
       if(plans.some(p=>p.items.some(i=>i.exerciseId===e.id))||sessions.some(s=>s.entries.some(i=>i.exerciseId===e.id))){message('wExerciseMsg','این حرکت در برنامه یا جلسه ثبت‌شده استفاده شده؛ ابتدا ارجاع‌ها را حذف یا حرکت را بایگانی کن.');return}
-      if(!root.confirm('این حرکت حذف شود؟'))return;const next=exercises.filter(x=>x.id!==e.id);if(persist('exercises',next,'wExerciseMsg'))refresh();
+      if(btn.dataset.armed!=='1'){btn.dataset.armed='1';btn.textContent='برای حذف دوباره بزن';return}const next=exercises.filter(x=>x.id!==e.id);if(persist('exercises',next,'wExerciseMsg'))refresh();
     }
     function renderExerciseOptions(){
       ['wPlanExercise','wEntryExercise'].forEach(id_=>{
@@ -142,7 +142,7 @@
         const c=card(p.title,p.days.map(i=>DAYS[i]).join('، ')+' · '+names+(p.enabled?'':' · غیرفعال'),a=>{
           button(a,'ویرایش',()=>editPlan(p));
           button(a,p.enabled?'غیرفعال‌سازی':'فعال‌سازی',()=>{const next=plans.map(x=>x.id===p.id?Object.assign({},x,{enabled:!x.enabled}):x);if(persist('workoutPlans',next,'wPlanMsg'))refresh()});
-          button(a,'حذف',()=>{if(!root.confirm('این برنامه حذف شود؟'))return;if(persist('workoutPlans',plans.filter(x=>x.id!==p.id),'wPlanMsg'))refresh()});
+          button(a,'حذف',btn=>{if(btn.dataset.armed!=='1'){btn.dataset.armed='1';btn.textContent='برای حذف دوباره بزن';return}if(persist('workoutPlans',plans.filter(x=>x.id!==p.id),'wPlanMsg'))refresh()});
         });box.appendChild(c);
       });
     }
