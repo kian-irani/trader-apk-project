@@ -142,6 +142,12 @@ button:disabled,select:disabled,input:disabled,textarea:disabled{opacity:.5;curs
 @media(hover:hover){button:not(:disabled):hover{border-color:var(--A);background:color-mix(in srgb,var(--A) 8%,var(--sf))}button.pri:not(:disabled):hover{background:color-mix(in srgb,var(--A) 88%,white)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+.loading-state{min-height:1em;border-radius:8px;color:transparent!important;background:linear-gradient(90deg,var(--C),color-mix(in srgb,var(--C) 35%,var(--sf)),var(--C));background-size:200% 100%;animation:skeleton 1.4s ease-in-out infinite}
+@keyframes skeleton{to{background-position:-200% 0}}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 14%,transparent)}
+button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,var(--A) 12%,var(--sf))}
+
 </style>
 </head>
 <body>
