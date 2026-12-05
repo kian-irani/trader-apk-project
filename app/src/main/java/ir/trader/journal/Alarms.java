@@ -1,0 +1,75 @@
+package ir.trader.journal;
+
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.util.Calendar;
+import java.util.TimeZone;
+
+/** Weekly routine reminders in Iran time, whatever the phone's own time zone is. */
+public class Alarms extends BroadcastReceiver {
+    private static final String FIRE = "ir.trader.journal.FIRE";
+
+    @Override
+    public void onReceive(Context c, Intent i) {
+        try {
+            if (FIRE.equals(i.getAction())) {
+                if (i.getBooleanExtra("test", false)) {
+                    Notes.show(c, "آلارم آزمایشی", "آلارم با برنامه بسته کار کرد");
+                    return;
+                }
+                long at = i.getLongExtra("at", 0);
+                // skip reminders that arrive very late (phone was off)
+                if (System.currentTimeMillis() - at < 15 * 60000) {
+                    JSONArray list = new JSONArray(MtListener.prefs(c).getString("al", "[]"));
+                    for (int k = 0; k < list.length(); k++) {
+                        JSONObject a = list.getJSONObject(k);
+                        if (next(a, at - 1000) == at) Notes.show(c, a.getString("t"), a.optString("n"));
+                    }
+                }
+                schedule(c, Math.max(at, System.currentTimeMillis()));
+            } else {
+                schedule(c, System.currentTimeMillis());
+            }
+        } catch (Exception ignored) { }
+    }
+
+    /** First moment after `after` for day d (0 = Saturday) and minute m, Tehran time. */
+    private static long next(JSONObject a, long after) throws Exception {
+        Calendar t = Calendar.getInstance(TimeZone.getTimeZone("Asia/Tehran"));
+        t.setTimeInMillis(after);
+        int m = a.getInt("m");
+        t.set(Calendar.HOUR_OF_DAY, m / 60);
+        t.set(Calendar.MINUTE, m % 60);
+        t.set(Calendar.SECOND, 0);
+        t.set(Calendar.MILLISECOND, 0);
+        for (int i = 0; i < 9; i++) {
+            if (t.get(Calendar.DAY_OF_WEEK) % 7 == a.getInt("d") && t.getTimeInMillis() > after) return t.getTimeInMillis();
+            t.add(Calendar.DAY_OF_MONTH, 1);
+        }
+        return Long.MAX_VALUE;
+    }
+
+    static void schedule(Context c, long after) throws Exception {
+        JSONArray list = new JSONArray(MtListener.prefs(c).getString("al", "[]"));
+        long best = Long.MAX_VALUE;
+        for (int i = 0; i < list.length(); i++) best = Math.min(best, next(list.getJSONObject(i), after));
+        if (best != Long.MAX_VALUE) set(c, 1, best, new Intent(c, Alarms.class).setAction(FIRE).putExtra("at", best));
+    }
+
+    static void test(Context c) {
+        set(c, 2, System.currentTimeMillis() + 120000, new Intent(c, Alarms.class).setAction(FIRE).putExtra("test", true));
+    }
+
+    private static void set(Context c, int id, long at, Intent i) {
+        PendingIntent p = PendingIntent.getBroadcast(c, id, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        AlarmManager am = c.getSystemService(AlarmManager.class);
+        if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
+        else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
+    }
+}

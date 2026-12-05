@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'ir.trader.journal'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'ir.trader.journal'
+        minSdk 26
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        versionName '1.0'
+    }
+    signingConfigs {
+        own {
+            storeFile file(System.getenv('KS_FILE') ?: 'missing.jks')
+            storePassword System.getenv('KS_PASS')
+            keyAlias 'trader'
+            keyPassword System.getenv('KS_PASS')
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.own; minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+}

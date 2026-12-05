@@ -1,0 +1,4 @@
+*.jks
+*.keystore
+signing-key*
+trader-backup-*.json
