@@ -77,5 +77,5 @@
 | JavaScript CI | موجود و سبز روی main | بررسی نحوی و شش مجموعه تست Node |
 | Android Debug CI | موجود و سبز روی main | اجرا روی Push و Pull Request، مستقل از Secret امضا |
 | Signed Production Release | موجود؛ اجرای دستی | نیازمند Secretهای امن و معتبر Keystore |
-| Phase Preview Release | Workflow پیاده‌سازی شده؛ اولین انتشار در انتظار اجرا | APK بدون امضا، Tag نسخه‌بندی‌شده، SHA-256 و GitHub Prerelease |
+| Phase Preview Release | موجود و یک انتشار موفق | `v0.26.0-preview.1`؛ APK Debug بدون امضای Production، Tag نسخه‌بندی‌شده، SHA-256 و GitHub Prerelease |
 | GitHub agent skill | موجود در مخزن | `.github/skills/github-project-phase-delivery/SKILL.md` |
