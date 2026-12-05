@@ -89,7 +89,8 @@
 | 13–17 | برنامه معاملاتی، ریسک، چک‌لیست، MT5 و ژورنال رفتاری | بخشی موجود؛ تکمیل و تست مرحله‌ای |
 | 18–25 | گزارش، AI، Android، داده، امنیت، وب، QA و بهینه‌سازی | برنامه‌ریزی‌شده / نیازمند ممیزی مرحله‌ای |
 | 26 | CI/CD | تکمیل‌شده؛ PRهای #18 تا #21 ادغام، CI/CodeQL/actionlint سبز، دو نسخه Preview منتشر شد؛ Dependency Review به‌دلیل غیرفعال‌بودن Dependency Graph محدودیت مستند دارد |
-| 27 | مستندات و انتشار | مستمر؛ انتشار نهایی در انتهای مسیر |\n| 28 | هویت محصول، وب و عملیات GitHub | P0؛ اولویت جدید پیش از توسعه قابلیت‌های کم‌اولویت |
+| 27 | مستندات و انتشار | مستمر؛ انتشار نهایی در انتهای مسیر |\n| 28 | هویت محصول، وب و عملیات GitHub | P0؛ CI/Pages و QA واقعی وب هنوز باز |
+| 29 | Android-first و مهاجرت تدریجی Native | P0؛ پوسته و Home Native با CI سبز؛ Device QA و سایر صفحات باز |
 
 ## PHASE 28 — هویت محصول، تجربه وب و عملیات حرفه‌ای GitHub | P0
 
@@ -509,17 +510,16 @@
 
 ## وضعیت نشست و تحویل به ایجنت بعدی
 
-- **Branch فعلی:** `feat/phase07-workout-ui`.
-- **PR فعال:** #27 — https://github.com/kian-irani/trader-apk-project/pull/27 ؛ head `de520cdda63b287ecb4e0458c7991ca93f051def`؛ تمام CI checkها PASS. پس از Commit این به‌روزرسانی Plan، اجرای مجدد CI روی head تازه الزامی است.
-- **آخرین main مبنا:** Merge Commit فاز 07.1 برابر `5d481fdf080f5bb649c127490c0d8e24b5446133`؛ CI روی main: JavaScript `47577316237` PASS، Android Debug `47577316223` PASS، CodeQL `47577316343` PASS.
-- **PHASE 07.1:** تکمیل و در main ادغام شد؛ تاریخ تقویمی Gregorian در مدل اعتبارسنجی می‌شود؛ تست Workouts برابر ۲۰.
-- **PHASE 07.2:** UI و ۸ تست parser تکمیل؛ JavaScript `47578635226`، Android Debug `47578635210`، CodeQL `47578635219` روی head `de520cdda63b287ecb4e0458c7991ca93f051def` موفق. ادغام PR #27 پس از تأیید CI روی آخرین head انجام شود.
-- **محدودیت WebView:** `MainActivity`، `onJsConfirm` را پیاده نکرده است؛ حذف‌ها در UI با تأیید دومرحله‌ای دکمه انجام می‌شوند، نه `window.confirm`.
-- **ذخیره‌سازی فعلی:** UI از `localStorage` با کلیدهای `exercises`، `workoutPlans` و `workoutSessions` استفاده می‌کند؛ اعتبارسنجی مرزی و مدیریت Migration در PHASE 07.3 باز است.
-- **Backup باز:** whitelist در `index.html` کلیدهای ورزش را نمی‌شناسد؛ تا تکمیل PHASE 07.4، این داده‌ها Backup/Restore نمی‌شوند و انتشار Preview فاز 07 ممنوع است.
-- **تسک بعدی دقیق:** PHASE 07.3 — سخت‌کردن لایه ذخیره‌سازی در `workout-ui.js`: تابع مرکزی read/normalize/write برای هر سه Store، تشخیص JSON خراب، حفظ داده معتبر قبلی در خطای ذخیره، مدیریت نسخه Schema و تست واحد Storeها. سپس PHASE 07.4، افزودن سه کلید به whitelist و اعتبارسنجی/rollback در Import/Export.
-- **Device QA:** هنوز انجام نشده؛ تعاملات UI، Alarm و reboot باید در PHASE 24 روی دستگاه/شبیه‌ساز واقعی بررسی شوند.
-
+- **Branch فعال:** `feat/android-native-ux-redesign`
+- **PR فعال:** [#33 — Android UX Redesign](https://github.com/kian-irani/trader-apk-project/pull/33)؛ باز و Draft، ادغام‌نشده.
+- **آخرین head کد با CI کامل:** `6d6edddc11d448761e5a3d3bcae4c2e7455b2994`.
+- **آخرین Commit مستندات:** `fed7dffc28fd43619f4f893d7e9adf48a448e40e`؛ پس از آن CI تازه روی PR اجرا شده و باید قبل از ادغام دوباره بررسی شود.
+- **PHASE 29:** پوسته و ناوبری Native پایه‌گذاری شده؛ مقصد Home اکنون با `NativeDashboard.java` Native است و داده زنده از Bridge فقط‌خواندنی می‌آید. سایر صفحات هنوز WebView هستند.
+- **CI روی head کد:** JavaScript Tests run `47583872356` PASS؛ Web PWA Validation run `47583872369` PASS؛ Android Debug APK run `47583872329` PASS، Artifact `15960005469`؛ CodeQL run `47583872295` PASS برای Java/Kotlin و JavaScript/TypeScript.
+- **Device QA:** هنوز انجام نشده؛ نصب/ارتقا، Back، لمس، RTL، اندازه کوچک، دسترس‌پذیری و حفظ داده روی Emulator/دستگاه باید ثبت شوند.
+- **اولویت بعدی P0:** ممیزی تکرار سربرگ‌ها و زیرناوبری در تمام پنج مقصد و اصلاح عنوان/مسیرهای مبهم؛ سپس مهاجرت صفحه برنامه به اجزای Native با حفظ WebView جزئیات تا زمان مهاجرت.
+- **تسک‌های باز Phase 28:** تأیید نهایی CI/Pages و نصب/آفلاین واقعی PWA و تصمیم انتقال مخزن قدیمی هنوز باز هستند؛ نباید به‌عنوان Done ثبت شوند.
+- **محدودیت:** این مرحله بازطراحی کامل Native نیست؛ فرم‌ها، ویرایش برنامه/خواب، ژورنال و گزارش‌ها هنوز در WebView قرار دارند.
 
 ## PHASE 28 — برند، نسخه وب و یکپارچه‌سازی مخزن (P0)
 
@@ -746,3 +746,8 @@
 - CodeQL: PASS — run `47583872295` برای Java/Kotlin و JavaScript/TypeScript.
 - کد Native Dashboard در CI کامپایل شده است؛ تعامل واقعی، RTL و رندر روی Emulator/دستگاه همچنان QA باز است.
 - PR #33 همچنان Draft و باز است؛ این تسک به‌معنای تکمیل فاز 29 نیست.
+
+### بازبینی اولویت‌ها — 2026-12-06
+- Phase 29 همچنان P0 فعال است چون بازخورد مستقیم کاربر درباره تجربه نامناسب APK به همین فاز مربوط است.
+- Phase 28 نیز P0های باقی‌مانده دارد: تأیید نهایی Pages/PWA روی محیط واقعی و تصمیم درباره مخزن تاریخی؛ این‌ها باید پس از رفع نواقص اصلی UX و در کنار QA وب پیگیری شوند.
+- هیچ فازی صرفاً به‌دلیل CI سبز کامل محسوب نمی‌شود؛ Device QA و معیارهای پذیرش محصول جدا هستند.
