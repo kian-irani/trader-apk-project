@@ -38,6 +38,16 @@
     return {reps,weight};
   }
 
+  function isValidIsoDate(value){
+    const match=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(String(value||''));
+    if(!match)return false;
+    const year=Number(match[1]),month=Number(match[2]),day=Number(match[3]);
+    if(year<1||month<1||month>12||day<1)return false;
+    const leap=year%4===0&&(year%100!==0||year%400===0);
+    const monthDays=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
+    return day<=monthDays[month-1];
+  }
+
   function normalizeSession(input){
     const x=input&&typeof input==='object'?input:{};
     const id=String(x.id||'').trim().slice(0,100),date=String(x.date||'');
@@ -94,6 +104,6 @@
     const rows=normalizeSessions(sessions).flatMap(s=>s.entries.filter(e=>e.exerciseId===exerciseId).map(e=>({date:s.date,entry:e}))).sort((a,b)=>a.date.localeCompare(b.date));
     return rows.map(x=>({date:x.date,sets:x.entry.sets.length,volume:Math.round(x.entry.sets.reduce((n,set)=>n+set.reps*set.weight,0)*100)/100,durationMinutes:x.entry.durationMinutes,distanceKm:x.entry.distanceKm}));
   }
-  const api={MUSCLE_GROUPS,EQUIPMENT,TYPES,normalizeExercise,normalizePlan,normalizeSet,normalizeSession,normalizeExercises,normalizePlans,normalizeSessions,validateStores,weeklyPlans,sessionStats,exerciseProgress};
+  const api={MUSCLE_GROUPS,EQUIPMENT,TYPES,isValidIsoDate,normalizeExercise,normalizePlan,normalizeSet,normalizeSession,normalizeExercises,normalizePlans,normalizeSessions,validateStores,weeklyPlans,sessionStats,exerciseProgress};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Workouts=api;
 })(typeof window!=='undefined'?window:this);
