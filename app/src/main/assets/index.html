@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>برنامه و ژورنال تریدر</title>
-<meta name="theme-color" content="#14202b">
+<title>دستیار زندگی و ترید | Trader Journal</title>
+<meta name="theme-color" content="#0b1420">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -54,11 +54,108 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
 input[type=time],input[type=file]{width:100%;font:inherit;color:var(--ink)}
 .bn[hidden]{display:none}
 #mton:checked+span,#lpa:checked+span,#cpm:checked+span,#cn:checked+span{text-decoration:none;color:inherit;opacity:1}
+
+/* Life & Trading Assistant — unified visual layer */
+:root{--bg:#0b1420;--sf:#111e2c;--ink:#e7f0f7;--mute:#91a7ba;--ln:#26394a;--A:#25c6b5;--C:#2a3c4d;--now:#ff786e;--ok:#4bd6a2;--bad:#ff7b85;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1420;--sf:#111e2c;--ink:#e7f0f7;--mute:#91a7ba;--ln:#26394a;--A:#25c6b5;--C:#2a3c4d;--now:#ff786e;--ok:#4bd6a2;--bad:#ff7b85;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1420;--sf:#111e2c;--ink:#e7f0f7;--mute:#91a7ba;--ln:#26394a;--A:#25c6b5;--C:#2a3c4d;--now:#ff786e;--ok:#4bd6a2;--bad:#ff7b85;color-scheme:dark}
+:root[data-theme="light"]{--bg:#eef3f6;--sf:#fff;--ink:#132638;--mute:#617588;--ln:#dbe5ec;--A:#078f86;--C:#d5e0e7;--now:#d95c58;--ok:#16845f;--bad:#d34f61;color-scheme:light}
+html{scroll-behavior:smooth}
+body{max-width:760px;padding:16px 16px 42px;font-size:15px;line-height:1.75}
+.app-header{display:flex;align-items:center;gap:12px;padding:8px 2px 16px;border-bottom:1px solid var(--ln);margin-bottom:12px}
+.brand-mark{width:44px;height:44px;flex:none;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,var(--A),color-mix(in srgb,var(--A) 55%,#102334));color:#fff;font-size:21px;font-weight:800;box-shadow:0 8px 22px color-mix(in srgb,var(--A) 22%,transparent)}
+.brand-mark span{font-size:11px;vertical-align:top}
+.brand-copy{min-width:0;flex:1}
+.brand-copy h1{font-size:19px;font-weight:800;line-height:1.35;margin:1px 0}
+.eyebrow{font-size:9px;letter-spacing:1.4px;direction:ltr;text-align:right;color:var(--A);font-weight:800;margin:0}
+.header-chip{display:flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--sf);padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700;direction:ltr;white-space:nowrap}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--A);box-shadow:0 0 0 3px color-mix(in srgb,var(--A) 15%,transparent)}
+h1{font-size:19px}
+h2{font-size:15px;margin:22px 2px 9px;display:flex;align-items:center;gap:8px}
+h2:before{content:"";width:4px;height:17px;border-radius:4px;background:var(--A)}
+.sub,.nt{font-size:12px}
+nav{gap:7px;margin:10px -2px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:8px 2px;border-bottom:1px solid var(--ln);scrollbar-width:none;overscroll-behavior-x:contain}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;min-width:68px;margin:0;padding:8px 13px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--A);border-color:var(--A);color:#062d30;box-shadow:0 5px 14px color-mix(in srgb,var(--A) 24%,transparent)}
+section.on{animation:section-in .18s ease-out}
+@keyframes section-in{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.box{border-radius:17px;padding:14px 15px;box-shadow:0 5px 18px rgba(8,28,44,.045)}
+#s0 .box[aria-live]{background:linear-gradient(135deg,color-mix(in srgb,var(--A) 13%,var(--sf)),var(--sf) 68%);border-color:color-mix(in srgb,var(--A) 30%,var(--ln));padding:18px}
+.clock{font-size:40px;line-height:1.25;letter-spacing:-1px}
+.state{font-weight:700;font-size:13px}
+.tl{height:28px;border-radius:999px;background:var(--bg)}
+.pin{box-shadow:0 0 8px var(--now)}
+.row{grid-template-columns:58px 1fr;padding:10px 12px;border:1px solid var(--ln);border-radius:13px;margin:0 0 7px;align-items:center}
+.row:first-child,.row:last-child{border-radius:13px;border:1px solid var(--ln)}
+.row .t{font-size:12px;font-weight:700}
+.row.trade{border-inline-start:3px solid var(--A)}
+.row.cur{background:color-mix(in srgb,var(--A) 11%,var(--sf));border-color:color-mix(in srgb,var(--A) 38%,var(--ln));font-weight:700}
+.bn{padding:10px 13px;border-radius:13px;font-size:13px}
+.bn.warn{background:color-mix(in srgb,#c9953d 9%,var(--sf))}
+.bn.stop{background:color-mix(in srgb,var(--bad) 8%,var(--sf))}
+label.ck{padding:8px 0}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--A)}
+button{border-radius:11px;padding:8px 13px;transition:background .15s,border-color .15s,transform .15s}
+button:active{transform:scale(.98)}
+button.pri{background:var(--A);border-color:var(--A);color:#062d30;font-weight:800}
+:focus-visible{outline:2px solid var(--A);outline-offset:3px}
+.pg{color:var(--A);font-weight:700}
+.fg{gap:10px}
+select,input[type=number],input[type=text],input[type=time],textarea{border-radius:10px;padding:8px 10px}
+select:focus,input:focus,textarea:focus{border-color:var(--A);outline:2px solid color-mix(in srgb,var(--A) 18%,transparent)}
+.st{gap:8px}
+.st div{border:1px solid var(--ln);border-radius:12px;padding:9px 3px}
+.st b{font-size:17px}
+.st span{font-size:11px}
+.en{padding:10px 0;font-size:13px}
+.wrap{border-radius:12px}
+table{font-size:12px}
+th,td{padding:9px 7px}
+#toast{position:sticky;top:58px;z-index:8;box-shadow:0 8px 25px rgba(0,0,0,.12)}
+@media(max-width:420px){body{padding:12px 12px 32px}.app-header{gap:9px}.brand-mark{width:39px;height:39px;border-radius:13px}.brand-copy h1{font-size:17px}.eyebrow{font-size:8px}.header-chip{padding:4px 7px;font-size:10px}nav button{min-width:62px;padding:8px 10px}.box{padding:12px}.clock{font-size:36px}.fg{gap:8px}}
+@media(min-width:700px){body{padding-top:22px}.app-header{padding-bottom:20px}nav{border-radius:14px}}
+
+
+.focus-card{position:relative;display:flex;align-items:center;gap:12px;margin:12px 0;padding:14px 15px;border:1px solid color-mix(in srgb,var(--A) 35%,var(--ln));border-radius:16px;background:linear-gradient(115deg,color-mix(in srgb,var(--A) 14%,var(--sf)),var(--sf) 75%);overflow:hidden}
+.focus-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--A)}
+.focus-meta{display:flex;flex-direction:column;gap:3px;min-width:78px}
+.focus-kicker{font-size:10px;color:var(--A);font-weight:800}
+.focus-clock{font-size:11px;color:var(--mute);direction:rtl}
+.focus-card strong{font-size:14px;line-height:1.55;flex:1}
+.focus-arrow{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--A) 16%,var(--sf));color:var(--A);font-size:17px;font-weight:800}
+
+
+.daily-progress{display:flex;align-items:center;gap:10px;margin:-3px 2px 9px}
+.daily-progress progress{appearance:none;-webkit-appearance:none;flex:1;width:100%;height:7px;border:0;border-radius:999px;overflow:hidden;background:var(--C)}
+.daily-progress progress::-webkit-progress-bar{background:var(--C);border-radius:999px}
+.daily-progress progress::-webkit-progress-value{background:var(--A);border-radius:999px;transition:width .2s ease}
+.daily-progress progress::-moz-progress-bar{background:var(--A);border-radius:999px}
+.daily-progress span{font-size:11px;font-weight:800;color:var(--A);min-width:34px;text-align:left}
+
+
+.date-line{font-size:12px;color:var(--mute);font-weight:600;margin-top:3px}
+button:disabled,select:disabled,input:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}
+.error-state{color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--sf));border:1px solid color-mix(in srgb,var(--bad) 35%,var(--ln));border-radius:12px;padding:10px 12px}
+.success-state{color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--sf));border:1px solid color-mix(in srgb,var(--ok) 30%,var(--ln));border-radius:12px;padding:10px 12px}
+.empty-state{color:var(--mute);text-align:center;padding:22px 12px;border:1px dashed var(--ln);border-radius:14px}
+@media(hover:hover){button:not(:disabled):hover{border-color:var(--A);background:color-mix(in srgb,var(--A) 8%,var(--sf))}button.pri:not(:disabled):hover{background:color-mix(in srgb,var(--A) 88%,white)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+.loading-state{min-height:1em;border-radius:8px;color:transparent!important;background:linear-gradient(90deg,var(--C),color-mix(in srgb,var(--C) 35%,var(--sf)),var(--C));background-size:200% 100%;animation:skeleton 1.4s ease-in-out infinite}
+@keyframes skeleton{to{background-position:-200% 0}}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 14%,transparent)}
+button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,var(--A) 12%,var(--sf))}
+
 </style>
 </head>
 <body>
-<h1>برنامه و ژورنال تریدر</h1>
-<p class="sub">فعلاً فقط XAUUSD · همه ساعت‌ها به وقت تهران · سرور بروکر قابل تنظیم</p>
+<header class="app-header">
+ <div class="brand-mark" aria-hidden="true">L<span>+</span></div>
+ <div class="brand-copy"><p class="eyebrow">LIFE &amp; TRADING ASSISTANT</p><h1>دستیار زندگی و ترید</h1><p class="sub">برنامه روزانه، نظم شخصی و ژورنال معاملاتی</p></div>
+ <div class="header-chip"><span class="live-dot"></span> XAUUSD</div>
+</header>
 <div class="bn warn" id="toast" role="alert" hidden></div>
 <nav role="tablist" id="nav"></nav>
 
@@ -71,14 +168,19 @@ input[type=time],input[type=file]{width:100%;font:inherit;color:var(--ink)}
   <div class="full"><label for="o_t">کارهای خارج از روتین؛ هر خط: عنوان|روز یا «هر روز»|شروع|پایان</label><textarea id="o_t" rows="3" placeholder="کلاس|س چ|14:00|15:30"></textarea></div>
  </div><p class="nt" id="o_z"></p><button class="pri" id="o_go">ساخت برنامه من</button><button id="o_no">بعداً</button></div>
  <div class="box" aria-live="polite">
-  <div class="clock" id="clock">--:--</div><div class="nt" id="bk"></div><div class="state" id="state"></div>
+  <div class="clock" id="clock">--:--</div><div class="date-line" id="todayDate"></div><div class="nt" id="bk"></div><div class="state" id="state"></div>
   <div class="tl" id="tl" role="img" aria-label="نمودار ۲۴ ساعته پنجره‌ها"></div>
   <div class="tk"><span>۰۰</span><span>۰۶</span><span>۱۲</span><span>۱۸</span><span>۲۴</span></div>
  </div>
+ <div class="focus-card" id="nextFocus" aria-live="polite">
+  <div class="focus-meta"><span class="focus-kicker" id="nextLabel">اقدام بعدی</span><span class="focus-clock" id="nextTime">در حال محاسبه…</span></div>
+  <strong id="nextTitle">برنامه امروز</strong>
+  <span class="focus-arrow" aria-hidden="true">←</span>
+ </div>
  <div class="bn" id="gd0"></div>
  <h2>برنامه امروز</h2><div id="sched"></div>
- <h2>کارهای امروز <span class="pg" id="g5"></span></h2><div class="box" id="c5"></div><p class="nt" id="wk5"></p>
- <p class="nt">نوار طلایی یعنی پنجره بررسی بازار؛ پنجره به‌معنی سیگنال ورود نیست. بعد از پایان پنجره ورود جدید ممنوع است.</p>
+ <h2>کارهای امروز <span class="pg" id="g5"></span></h2><div class="daily-progress"><progress id="dayProgress" max="10" value="0"></progress><span id="dayProgressLabel">۰٪</span></div><div class="box" id="c5"></div><p class="nt" id="wk5"></p>
+ <p class="nt">نوار فیروزه‌ای یعنی پنجره بررسی بازار؛ پنجره به‌معنی سیگنال ورود نیست. بعد از پایان پنجره ورود جدید ممنوع است.</p>
 </section>
 
 <section id="s1">
@@ -247,7 +349,7 @@ SEG.forEach(s=>{const i=mk('i');i.style.width=(s[1]-s[0])/14.4+'%';i.style.backg
 const pin=mk('div','pin');$('tl').appendChild(pin);
 WN.forEach(w=>$('fw').appendChild(mk('option','',w)));MK.forEach(w=>$('fm').appendChild(mk('option','',w)));
 
-function list(id,items,key,pid){const box=$(id);let st=sto(key)||{};const up=()=>{$(pid).textContent=fa(items.filter((_,i)=>st[i]).length)+'/'+fa(items.length)};
+function list(id,items,key,pid){const box=$(id);let st=sto(key)||{};const up=()=>{const done=items.filter((_,i)=>st[i]).length;$(pid).textContent=fa(done)+'/'+fa(items.length);if(id==='c5'&&$('dayProgress')){$('dayProgress').max=items.length;$('dayProgress').value=done;$('dayProgressLabel').textContent=fa(items.length?Math.round(done/items.length*100):0)+'٪'}};
  items.forEach((t,i)=>{const l=mk('label','ck'),c=mk('input');c.type='checkbox';c.checked=!!st[i];c.onchange=()=>{st[i]=c.checked;sto(key,st);up()};l.appendChild(c);l.appendChild(mk('span','',t));box.appendChild(l)});up();
  return()=>{st={};sto(key,st);box.querySelectorAll('input').forEach(c=>c.checked=false);up()}}
 const D=dk(Date.now());list('c0',L0,'c0'+D,'g0');const r1=list('c1',L1,'c1','g1'),r2=list('c2',L2,'c2','g2');list('c3',L3,'c3'+D,'g3');
@@ -268,12 +370,17 @@ function guard(){const T=today(),R=T.reduce((s,e)=>s+e.r,0),P=T.reduce((s,e)=>s+
  let ss='';if(w<3){const c=sessCount(w);ss=' · این جلسه: '+fa(c)+'/'+fa(cfg.ms)+' معامله'}
  txt+=(txt?' ':'')+'امروز '+fa(T.length)+' معامله، '+rs(R)+'R ('+rs(P)+'٪)، ضرر '+fa(L)+'/'+fa(cfg.ml)+ss;
  ['gd0','gd1','gd2'].forEach(i=>{$(i).textContent=txt;$(i).className='bn'+(stop?' stop':warn?' warn':'')})}
-function tick(){const t=Date.now(),m=nowM(),w=winOf(m);$('clock').textContent=hm(m);$('bk').textContent='ساعت سرور بروکر (GMT+'+fa(cfg.gmt)+'): '+hm(brM(t));pin.style.left=m/14.4+'%';
+function tick(){const t=Date.now(),m=nowM(),w=winOf(m);$('clock').textContent=hm(m);$('todayDate').textContent=new Intl.DateTimeFormat('fa-IR',{timeZone:TZ,weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(t);$('bk').textContent='ساعت سرور بروکر (GMT+'+fa(cfg.gmt)+'): '+hm(brM(t));pin.style.left=m/14.4+'%';
  let s;if(CLOSED)s='بازار طلا امروز تعطیل است (شنبه و یکشنبه)';else if(w<3)s='در '+WN[w]+'؛ ورود فقط با تأیید کامل';else{const nx=[W1,W3].find(x=>x>m),nt=nx===undefined?W1:nx,df=(nx===undefined?nt+1440:nt)-m;s='خارج از پنجره: ورود جدید ممنوع · پنجره بعدی '+hm(nt)+' ('+fa(df/60|0)+' ساعت و '+fa(df%60)+' دقیقه)'}
  if(!CLOSED){if(cfg.pm){const z=ZONES.find(z=>inZ(m,z));if(z)s+=' · درجه زمانی '+z[2]}
   const tps=activeTP(),tn=tps.find(x=>x>m);if(tn!==undefined)s+=' · تایم‌پوینت بعدی '+hm(tn);if(tps.some(x=>Math.abs(x-m)<=5))s+=' · نزدیک تایم‌پوینت: ورود جدید نه';
   if(NW.some(x=>Math.abs(x-m)<=15))s+=' · ⚠️ نزدیک خبر مهم'}$('state').textContent=s;
- let cur=-1;S.forEach((r,i)=>{if(m>=r[0])cur=i});[...$('sched').children].forEach((c,i)=>c.classList.toggle('cur',i===cur));guard();alerts()}
+ const active=S.findIndex(x=>(m>=x[0]&&m<x[4])||(m+1440>=x[0]&&m+1440<x[4]));
+ const next=active>=0?S.findIndex((x,i)=>i>active):S.findIndex(x=>x[0]>m);
+ const focus=S[next>=0?next:0];
+ [...$('sched').children].forEach((el,i)=>el.classList.toggle('cur',i===active));
+ if(focus){$('nextLabel').textContent=active>=0?'بعد از فعالیت فعلی':'اقدام بعدی';$('nextTitle').textContent=focus[1];$('nextTime').textContent=hm(focus[0])+' · '+fa(Math.max(0,focus[4]-focus[0]))+' دقیقه'}else{$('nextTitle').textContent='برنامه‌ای ثبت نشده';$('nextTime').textContent='از بخش روتین‌ساز برنامه بساز'}
+ guard();alerts()}
 
 function stats(a){const n=a.length,s=a.reduce((x,e)=>x+e.r,0),gw=a.filter(e=>e.r>0).reduce((x,e)=>x+e.r,0),gl=-a.filter(e=>e.r<0).reduce((x,e)=>x+e.r,0);let c=0,pk=0,dd=0;a.forEach(e=>{c+=e.r;pk=Math.max(pk,c);dd=Math.max(dd,pk-c)});return{n,s,wr:n?a.filter(e=>e.r>0).length/n:0,ex:n?s/n:0,pf:gl?gw/gl:(gw?Infinity:0),dd}}
 function render(){
@@ -453,8 +560,8 @@ function rparse(c,di){const W=P(c.w),S0=P(c.s),a=P(c.l1),b=P(c.l2),u=P(c.u1),v=P
  const B=genDay(di,W,S,a,b,u,v,wk);
  const T=[];c.t.split('\n').forEach(l=>{const p=l.split('|').map(x=>x.trim());if(p.length<4)return;const s=P(p[2]),e=P(p[3]);if(s===null||e===null)return;const ds=/هر/.test(p[1])?[0,1,2,3,4,5,6]:[...p[1]].filter(x=>DN.includes(x)).map(x=>DN.indexOf(x));if(ds.includes(di))T.push([s,e<=s?e+1440:e,p[0],0,'',1])});
  return{B,T,W,S,sl:((W-S0)%1440+1440)%1440/60,win:di<2?[]:[[a,b],[u,v]],wk,gym}}
-function renderToday(){const r=rparse(rcfg(),wdi(dk(Date.now())));if(!r)return;S=r.B.concat(r.T).sort((x,y)=>x[0]-y[0]).map(x=>[x[0],x[2],x[4],x[3]]);
- $('sched').textContent='';S.forEach(x=>{const d=mk('div','row'+(x[3]?' trade':''));d.appendChild(mk('span','t',hm(x[0])));const t=mk('span','',x[1]);if(x[2]){const n=mk('small','',x[2]);n.style.cssText='display:block;color:var(--mute);font-weight:400;font-size:13px';t.appendChild(n)}d.appendChild(t);$('sched').appendChild(d)});
+function renderToday(){const r=rparse(rcfg(),wdi(dk(Date.now())));if(!r)return;S=r.B.concat(r.T).sort((x,y)=>x[0]-y[0]).map(x=>[x[0],x[2],x[4],x[3],x[1]]);
+ $('sched').textContent='';S.forEach(x=>{const d=mk('div','row'+(x[3]?' trade':''));d.appendChild(mk('span','t',hm(x[0])+'–'+hm(x[4])));const t=mk('span','',x[1]);if(x[2]){const n=mk('small','',x[2]);n.style.cssText='display:block;color:var(--mute);font-weight:400;font-size:13px';t.appendChild(n)}d.appendChild(t);$('sched').appendChild(d)});
  $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:''}
 function rbuild(){const c=rcfg(),di=wdi(dk(Date.now())),r=rparse(c,di);if(!r){$('q_out').textContent='ساعت‌ها کامل نیست.';return}
  const W=[];if(r.sl<7)W.push('خواب فقط '+fa(ro(r.sl))+' ساعت است؛ هدف ۷ تا ۷٫۵ ساعت.');r.T.forEach(t=>{r.win.forEach(w=>{if(t[0]<w[1]&&t[1]>w[0])W.push('«'+t[2]+'» با پنجره معاملاتی ('+TH(w[0])+'–'+TH(w[1])+') تداخل دارد.')});if(t[0]<r.W)W.push('«'+t[2]+'» قبل از بیداری است.');if(t[1]>r.S-30)W.push('«'+t[2]+'» با آماده‌سازی خواب تداخل دارد.')});
