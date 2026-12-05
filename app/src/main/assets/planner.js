@@ -50,6 +50,14 @@
     return {dayOffset:offset,minute:((raw%1440)+1440)%1440};
   }
 
+  function buildOneTimeReminder(row,nowMinutes,nowEpoch){
+    if(!Array.isArray(row)||!Number.isFinite(+row[0]))return null;
+    const lead=Math.max(0,Number(row[7])||0);
+    const delay=Math.max(0,Number(row[0])-Number(nowMinutes)-lead);
+    const epoch=Number(nowEpoch);
+    return {once:true,at:(Number.isFinite(epoch)?epoch:0)+Math.max(1000,delay*60000),t:String(row[2]||''),n:String(row[4]||'')};
+  }
+
   function findConflicts(rows){
     const sorted=(Array.isArray(rows)?rows:[]).filter(x=>Array.isArray(x)&&Number.isFinite(+x[0])&&Number.isFinite(+x[1])&&+x[1]>+x[0])
       .slice().sort((a,b)=>a[0]-b[0]);
@@ -62,7 +70,7 @@
     return conflicts;
   }
 
-  const api={normalizeTask,tasksForDay,normalizeStatus,applyOverrides,taskKey,reminderTime,findConflicts,PRIORITIES,CATEGORIES,REMINDERS,STATUSES};
+  const api={normalizeTask,tasksForDay,normalizeStatus,applyOverrides,taskKey,reminderTime,buildOneTimeReminder,findConflicts,PRIORITIES,CATEGORIES,REMINDERS,STATUSES};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.Planner=api;
 })(typeof window!=='undefined'?window:this);
