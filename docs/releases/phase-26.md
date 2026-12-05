@@ -1,7 +1,7 @@
 # PHASE 26 — CI/CD Stabilization Preview
 
-**Version:** `0.26.0-preview.1`  
-**GitHub tag:** `v0.26.0-preview.1`  
+**Preview series:** `0.26.0-preview.1`, `0.26.0-preview.2`  
+**GitHub tags:** `v0.26.0-preview.1`, `v0.26.0-preview.2`  
 **Release type:** unsigned Android Debug APK preview; not production-signed.
 
 ## Delivered
@@ -18,7 +18,7 @@
 - PR #18 merge commit: `6091cd18d5de70570153073b4687f815282f9192`.
 - JavaScript CI on main: run [47573370248](https://github.com/kian-irani/trader-apk-project/actions/runs/47573370248) — PASS.
 - Android Debug Build on main: run [47573370260](https://github.com/kian-irani/trader-apk-project/actions/runs/47573370260) — PASS.
-- PR #19 adds the reusable skill and versioned preview release pipeline; its final CI results and merge SHA are recorded in the Plan after verification.
+- PR #19 and PR #21 delivered the reusable skill, static validation and CodeQL pipeline; final main checks are recorded in `docs/PLAN.md`.
 
 ## Important limitations
 
@@ -36,3 +36,13 @@
 - Artifact ID: `15955841310`.
 - APK SHA-256: `efccad3c3a1f09213b950e7f4961ab47b8b4d75a27aa7e84633bdc6f8cd627d6`.
 - This is an unsigned Debug APK for preview/testing, not a production-signed release.
+
+
+## Preview 0.26.0-preview.2 evidence
+
+- Release: https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.2
+- Workflow run: `47575354843` — success.
+- Source SHA: `30bd9264f7c5c1eeba5156024761a0eae3844da3`.
+- Artifact ID: `15955922994`.
+- APK SHA-256: `725187d74981ae197fb3a9f5250660ad6d7e169c9a742a2d3477c4ce1d19a169`.
+- This is an unsigned Debug APK for preview/testing only, not a production-signed release.

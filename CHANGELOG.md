@@ -24,3 +24,23 @@ All notable project changes are recorded here. Preview builds are not production
 ### Notes
 - This is an unsigned Debug preview for testing only, not a production-signed APK.
 - PHASE 26 remains open for automated HTML/CSS/workflow lint and security/dependency scanning.
+
+
+## [0.26.0-preview.2] — 2026-12-05
+
+### Added
+- Structural HTML/CSS checks for the WebView entry document.
+- actionlint validation for all GitHub Actions workflow files.
+- CodeQL analysis for Java/Kotlin and JavaScript/TypeScript.
+- Explicit manual Gradle build in the CodeQL Java job.
+
+### Validation
+- Main JavaScript Tests: run `47575197990` — PASS.
+- Main Android Debug Build: run `47575198015` — PASS.
+- Main CodeQL Security Analysis: run `47575197979` — PASS.
+- Preview release workflow: run `47575354843` — PASS.
+- APK SHA-256: `725187d74981ae197fb3a9f5250660ad6d7e169c9a742a2d3477c4ce1d19a169`.
+
+### Notes
+- This is an unsigned Debug preview for testing only, not a production-signed APK.
+- Dependency Review is unavailable because repository Dependency Graph is not enabled/supported; no third-party runtime dependencies are currently declared in the app module.

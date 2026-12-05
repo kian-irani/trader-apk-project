@@ -262,3 +262,15 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - CodeQL Java/Kotlin + JavaScript/TypeScript: **PASS**, run [47574779316](https://github.com/kian-irani/trader-apk-project/actions/runs/47574779316). The Java job builds the Android project manually before analysis because the repository does not contain a Gradle wrapper.
 - Dependency Review: GitHub returned that Dependency Graph is not enabled/supported for this repository. The unsupported workflow was removed. The app module currently declares no third-party runtime dependencies; revisit dependency scanning when that changes or when repository Dependency Graph can be enabled.
 - A successful CodeQL run is not a claim that no alerts exist; alert details were not available through the connected API in this session.
+
+
+## Final PHASE 26 verification on main
+- PR #21 merge commit: `30bd9264f7c5c1eeba5156024761a0eae3844da3`.
+- JavaScript Tests + static HTML/CSS + actionlint: run [47575197990](https://github.com/kian-irani/trader-apk-project/actions/runs/47575197990) — **PASS**.
+- Android Debug APK: run [47575198015](https://github.com/kian-irani/trader-apk-project/actions/runs/47575198015) — **PASS**.
+- CodeQL Java/Kotlin + JavaScript/TypeScript: run [47575197979](https://github.com/kian-irani/trader-apk-project/actions/runs/47575197979) — **PASS**.
+- Dependency Review could not run because GitHub reported Dependency Graph is not enabled/supported for this repository. No third-party runtime dependency is declared in `app/build.gradle`; re-open dependency scanning when dependencies are introduced or repository support changes.
+
+## PHASE 26 published preview builds
+- [v0.26.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.1): run `47574052781`, artifact `15955841310`, source `ac709595a175d955ac0b2a97c547c1a7768d84fa`, APK SHA-256 `efccad3c3a1f09213b950e7f4961ab47b8b4d75a27aa7e84633bdc6f8cd627d6`.
+- [v0.26.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.2): run `47575354843`, artifact `15955922994`, source `30bd9264f7c5c1eeba5156024761a0eae3844da3`, APK SHA-256 `725187d74981ae197fb3a9f5250660ad6d7e169c9a742a2d3477c4ce1d19a169`.

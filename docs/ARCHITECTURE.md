@@ -76,7 +76,7 @@
 
 - JavaScript CI و Android Debug Build روی Pull Request و Push به main اجرا می‌شوند؛ Debug به کلید امضا وابسته نیست.
 - Workflow انتشار Production امضاشده فقط با اجرای دستی و GitHub Actions Secrets فعال می‌شود.
-- Workflow انتشار فاز، با Push به شاخه‌ای به قالب `release/phase-N-vX.Y.Z-preview.N`، تست‌های کامل را اجرا می‌کند و APK نسخه‌بندی‌شده Debug را به‌صورت GitHub Prerelease منتشر می‌کند. اولین اجرای موفق: `v0.26.0-preview.1`، run `47574052781`.
+- Workflow انتشار فاز، با Push به شاخه‌ای به قالب `release/phase-N-vX.Y.Z-preview.N`، تست‌های کامل را اجرا می‌کند و APK نسخه‌بندی‌شده Debug را به‌صورت GitHub Prerelease منتشر می‌کند. دو اجرای موفق: `v0.26.0-preview.1` (run `47574052781`) و `v0.26.0-preview.2` (run `47575354843`).
 - هر انتشار به Commit مشخص، Run ID و SHA-256 متصل است؛ Tag منتشرشده قابل بازنویسی نیست.
 - Skill مشترک ایجنت‌ها در `.github/skills/github-project-phase-delivery/SKILL.md` قرار دارد؛ Plan زنده همچنان مرجع وضعیت تسک‌هاست.
 

@@ -95,7 +95,7 @@
 
 - دستورالعمل ایجنت‌های GitHub: [GitHub Project Phase Delivery Skill](.github/skills/github-project-phase-delivery/SKILL.md).
 - پس از تکمیل هر فاز، نسخه Preview با قالب `0.<phase>.0-preview.<sequence>` به‌صورت GitHub Prerelease منتشر می‌شود.
-- آخرین نسخه آزمایشی منتشرشده: [Trader Journal 0.26.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.1) — APK بدون امضای Production.
+- آخرین نسخه آزمایشی منتشرشده: [Trader Journal 0.26.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.2) — APK بدون امضای Production.
 - APK نسخه Preview از نوع Debug و بدون امضای Production است؛ نسخه نهایی امضاشده مسیر دستی و Secretهای امن جداگانه دارد.
 - جزئیات CI و انتشار: [Build and Test](docs/BUILD_AND_TEST.md).
 
