@@ -143,6 +143,12 @@ assert.match(nativeDashboard, /پیگیری خواب/,
   'the native dashboard must expose the current sleep status');
 assert.match(nativeDashboard, /جزئیات برنامه، خواب و چک‌لیست/,
   'the native dashboard must preserve access to existing editable features');
+assert.match(androidShell, /currentSection == 0 && showingHomeDetails/,
+  'Android Back from editable Home details must return to the native dashboard');
+assert.match(html, /Native\.dashboard\(JSON\.stringify\(data\)\)/,
+  'the web layer must send a live read-only dashboard snapshot');
+assert.match(html, /clock:read\('clock'\).*date:read\('todayDate'\).*market:read\('state'\)/,
+  'native dashboard data must come from the current Tehran clock, date and market state');
 assert.match(androidShell, /sectionChanged\(int section\)/,
   'the native shell must expose the section synchronization bridge');
 
