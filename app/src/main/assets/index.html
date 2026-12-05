@@ -1021,7 +1021,7 @@ function syncAlarms(){
  const filtered=Planner.filterRecurringAlarms(L,di,moved);
  const today=rparse(c,di);
  if(today){Planner.applyOverrides(today.B.concat(today.T),overrides).forEach(x=>{if(!x[6]||!moved.has(x[6]))return;filtered.push(Planner.buildOneTimeReminder(x,nowM(),Date.now(),'once-'+day+'-'+x[6]+'-'+x[0]))})}
- habitStore().filter(h=>h.enabled&&!h.archived&&h.reminderTime).forEach(h=>{const parts=h.reminderTime.split(':').map(Number),minute=parts[0]*60+parts[1];h.days.forEach(d=>filtered.push({d,m:minute,t:h.title,n:'یادآوری عادت؛ انجام آن را خودت ثبت کن',id:'habit:'+h.id,taskDay:d}))});
+ habitStore().forEach(h=>Habits.reminderSchedule(h).forEach(a=>filtered.push(a)));
  Native.setAlarms(JSON.stringify(filtered));
 }
 syncAlarms();$('q_go').addEventListener('click',syncAlarms);
