@@ -137,6 +137,8 @@ assert.match(androidShell, /46px!important/,
   'Android content controls must preserve comfortable touch targets');
 assert.match(androidShell, /new NativeDashboard\(this, \(\) -> openHomeDetails\(\)\)/,
   'the Home destination must render a dedicated native dashboard');
+assert.match(androidShell, /json\.length\(\) > 4096/,
+  'the read-only dashboard bridge must reject oversized payloads');
 assert.match(androidShell, /public void dashboard\(String json\)/,
   'the native bridge must accept a read-only dashboard snapshot');
 assert.match(androidShell, /showingHomeDetails/,
