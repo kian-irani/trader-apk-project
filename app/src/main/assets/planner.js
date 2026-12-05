@@ -3,6 +3,7 @@
   const PRIORITIES=['critical','high','normal','low'];
   const CATEGORIES=['personal','health','exercise','study','trading','family','finance','other'];
   const REMINDERS=[0,5,10,15,30];
+  const STATUSES=['planned','started','done','skipped','cancelled','rescheduled'];
 
   function normalizeTask(input,fallbackId){
     const x=input&&typeof input==='object'?input:{};
@@ -27,6 +28,8 @@
       .sort((a,b)=>a[0]-b[0]);
   }
 
+  function normalizeStatus(value,legacyDone){return STATUSES.includes(value)?value:(legacyDone?'done':'planned')}
+
   function taskKey(row){
     return Array.isArray(row)&&row[6]?'task:'+String(row[6]):Array.isArray(row)?String(row[2])+String(row[0]):'';
   }
@@ -49,7 +52,7 @@
     return conflicts;
   }
 
-  const api={normalizeTask,tasksForDay,taskKey,reminderTime,findConflicts,PRIORITIES,CATEGORIES,REMINDERS};
+  const api={normalizeTask,tasksForDay,normalizeStatus,taskKey,reminderTime,findConflicts,PRIORITIES,CATEGORIES,REMINDERS,STATUSES};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.Planner=api;
 })(typeof window!=='undefined'?window:this);
