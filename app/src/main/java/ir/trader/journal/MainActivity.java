@@ -27,6 +27,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.view.Gravity;
+import android.widget.FrameLayout;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -38,6 +39,8 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final int PICK = 1, SAVE = 2;
     private WebView web;
+    private NativeDashboard nativeDashboard;
+    private boolean showingHomeDetails;
     private ValueCallback<Uri[]> picker;
     private String pendingSave;
     private TextView toolbarTitle;
@@ -72,8 +75,13 @@ public class MainActivity extends Activity {
         toolbarTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         appBar.addView(toolbarTitle, new LinearLayout.LayoutParams(-1, -2));
         shell.addView(appBar, new LinearLayout.LayoutParams(-1, dp(62)));
+        FrameLayout content = new FrameLayout(this);
         web = new WebView(this);
-        shell.addView(web, new LinearLayout.LayoutParams(-1, 0, 1f));
+        content.addView(web, new FrameLayout.LayoutParams(-1, -1));
+        nativeDashboard = new NativeDashboard(this, () -> openHomeDetails());
+        nativeDashboard.setVisibility(View.GONE);
+        content.addView(nativeDashboard, new FrameLayout.LayoutParams(-1, -1));
+        shell.addView(content, new LinearLayout.LayoutParams(-1, 0, 1f));
         shell.addView(buildBottomNavigation(), new LinearLayout.LayoutParams(-1, dp(76)));
         setContentView(shell);
         WebSettings s = web.getSettings();
@@ -318,9 +326,20 @@ public class MainActivity extends Activity {
                     rounded(Color.WHITE, 14)));
             navContainers[i].setSelected(active);
         }
+        boolean showNativeHome = currentSection == 0 && !showingHomeDetails;
+        if (nativeDashboard != null) nativeDashboard.setVisibility(showNativeHome ? View.VISIBLE : View.GONE);
+        if (web != null) web.setVisibility(showNativeHome ? View.GONE : View.VISIBLE);
+    }
+
+    private void openHomeDetails() {
+        showingHomeDetails = true;
+        updateNativeNavigation(0);
+        if (web != null) web.evaluateJavascript(
+                "var p=document.querySelector('.sleep-panel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});", null);
     }
 
     private void navigateToSection(int section) {
+        showingHomeDetails = false;
         updateNativeNavigation(section);
         if (web != null) web.evaluateJavascript(
                 "if(window.TraderApp&&window.TraderApp.navigate)window.TraderApp.navigate(" + section + ")", null);
@@ -366,6 +385,13 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void sectionChanged(int section) {
             runOnUiThread(() -> updateNativeNavigation(section));
+        }
+
+        @JavascriptInterface
+        public void dashboard(String json) {
+            runOnUiThread(() -> {
+                if (nativeDashboard != null) nativeDashboard.update(json);
+            });
         }
 
         @JavascriptInterface
