@@ -7,11 +7,13 @@
 | لایه | اجزای مشاهده‌شده | مسئولیت |
 |---|---|---|
 | رابط | `app/src/main/assets/index.html` | رابط کاربری و منطق اصلی سمت وب |
-| پارسر | `app/src/main/assets/mt.js` | پردازش متن اعلان‌های معاملاتی MT5 |
+| پارسر | `app/src/main/assets/mt.js
+- app/src/main/assets/dashboard.js: توابع خالص خلاصه داشبورد و انتخاب فعالیت بعدی` | پردازش متن اعلان‌های معاملاتی MT5 |
 | پوسته اندروید | `MainActivity.java` | WebView، مجوزها، پل Native و انتخاب/ذخیره فایل |
 | اعلان MT5 | `MtListener.java` | فیلتر اعلان‌های MT5 و نگهداری صف محلی |
 | یادآورها | `Alarms.java`، `Notes.java` | زمان‌بندی و نمایش اعلان‌های برنامه |
-| تست | `tests/mt.js` | تست پارسر JavaScript |
+| تست | `tests/mt.js
+- tests/dashboard.js: تست توابع خالص داشبورد` | تست پارسر JavaScript |
 | ساخت | Gradle و GitHub Actions | ساخت APK و اجرای CI |
 
 ### جریان اعلان MT5
