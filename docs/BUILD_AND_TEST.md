@@ -168,7 +168,7 @@
 ## JavaScript CI workflow
 - Added `.github/workflows/javascript-tests.yml`.
 - Runs on pushes to main, pull requests targeting main and manual dispatch.
-- Executes MT5, Planner, Sleep and Habits test suites with Node.js 20.
+- Validates all standalone JavaScript files with `node --check`, then executes MT5, Dashboard, Planner, Sleep, Habits and Workouts test suites with Node.js 20.
 - Full workflow run result: pending PR validation.
 
 
