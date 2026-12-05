@@ -22,7 +22,7 @@
       const sets=parseStrengthSets(fields&&fields.reps,fields&&fields.weights);
       return sets?{exerciseId:id,type,sets}:null;
     }
-    const minutes=Number(fields&&fields.minutes),distance=Number(fields&&fields.distance||0);
+    const minutes=Number(asciiDigits(fields&&fields.minutes)),distance=Number(asciiDigits(fields&&fields.distance||0));
     if(!Number.isInteger(minutes)||minutes<1||minutes>1440||!Number.isFinite(distance)||distance<0||distance>1000)return null;
     return {exerciseId:id,type,sets:[],durationMinutes:minutes,distanceKm:distance};
   }
