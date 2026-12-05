@@ -9,7 +9,7 @@
     const category=CATEGORIES.includes(x.category)?x.category:'personal',type=TYPES.includes(x.type)?x.type:'binary';
     const days=Array.isArray(x.days)?[...new Set(x.days.map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort((a,b)=>a-b):[];
     const target=type==='binary'?1:Number(x.target),unit=type==='binary'?'':String(x.unit||'').trim().slice(0,16);
-    const reminderTime=x.reminderTime===null||x.reminderTime===undefined||x.reminderTime===''?null:String(x.reminderTime),createdDate=/^\\d{4}-\\d{2}-\\d{2}$/.test(String(x.createdDate||''))?String(x.createdDate):'0001-01-01';
+    const reminderTime=x.reminderTime===null||x.reminderTime===undefined||x.reminderTime===''?null:String(x.reminderTime),createdDate=/^\d{4}-\d{2}-\d{2}$/.test(String(x.createdDate||''))?String(x.createdDate):'0001-01-01';
     if(!id||!title||!days.length||!Number.isFinite(target)||target<=0||target>1000000)return null;
     if(reminderTime!==null&&!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(reminderTime))return null;
     return {id,title,category,type,target,unit,days,reminderTime,createdDate,enabled:x.enabled!==false,archived:!!x.archived,notes:String(x.notes||'').trim().slice(0,200)};
