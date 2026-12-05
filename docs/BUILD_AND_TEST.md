@@ -45,3 +45,13 @@
 - Release signing must remain separate from Debug and must not require secrets for debug validation.
 - Never commit a keystore, password, token or encoded signing key.
 - UI source review and automated checks may proceed without a user screenshot; device rendering is an additional QA layer.
+
+
+## PHASE 03 dashboard summary checks
+- Added pure helpers in app/src/main/assets/dashboard.js.
+- Added tests/dashboard.js with 10 cases: next activity, active item, overnight schedule, day wrap, empty schedule, closed market, valid/invalid session labels, planned sleep, activity count and unknown sleep.
+- Dashboard helper tests: PASS (10/10).
+- Existing MT5 parser tests: PASS.
+- Inline app JavaScript syntax: PASS.
+- CSS structure: PASS.
+- Android Debug APK for this branch: pending merge-triggered CI.
