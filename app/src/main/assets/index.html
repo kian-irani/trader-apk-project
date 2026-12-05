@@ -802,7 +802,7 @@ const habitStore=()=>{const v=sto('habits');return Array.isArray(v)?v.map(h=>Hab
 const habitLogStore=()=>Habits.normalizeLog(sto('habitLog'));
 const habitDates=()=>Array.from({length:30},(_,i)=>dk(Date.now()-i*86400000));
 function habitTimeInput(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
-function habitStatusLabel(s){return ({rest:'روز استراحت',not-created:'هنوز ایجاد نشده',planned:'برنامه‌ریزی‌شده',started:'شروع‌شده',done:'انجام‌شده',partial:'نیمه‌کامل',skipped:'ردشده',missed:'انجام‌نشده',disabled:'غیرفعال',archived:'بایگانی‌شده'})[s]||s}
+function habitStatusLabel(s){return ({rest:'روز استراحت','not-created':'هنوز ایجاد نشده',planned:'برنامه‌ریزی‌شده',started:'شروع‌شده',done:'انجام‌شده',partial:'نیمه‌کامل',skipped:'ردشده',missed:'انجام‌نشده',disabled:'غیرفعال',archived:'بایگانی‌شده'})[s]||s}
 function resetHabitForm(){
  editingHabitId=null;$('hTitle').value='';$('hCategory').value='personal';$('hType').value='binary';$('hTarget').value='20';$('hUnit').value='';$('hReminder').value='';$('hNotes').value='';
  for(let i=0;i<7;i++)$('hday'+i).checked=i!==6;
