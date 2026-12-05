@@ -122,8 +122,8 @@
 - در هر ادامه، Plan با Master Roadmap، سورس، تست‌ها و Actions تطبیق داده می‌شود؛ مشکلات تازه مستند و به تسک قابل‌اجرا تبدیل می‌شوند.
 
 ## بدهی فنی تازه — داده ورزش و Backup
-- `workouts.js` و `tests/workouts.js` وجود دارند، اما `index.html` هنوز `workouts.js` را بارگذاری نمی‌کند و UI ورزش ندارد.
-- مسیر Backup/Restore در `index.html` از whitelist صریح `KEY` استفاده می‌کند (حدود خط 969). کلیدهای `exercises`، `workoutPlans` و `workoutSessions` در whitelist نیستند؛ بنابراین این داده‌ها با Backup فعلی صادر یا Restore نمی‌شوند.
+- `workouts.js`، `workout-ui.js` و `tests/workouts.js`/`tests/workout-ui.js` موجودند؛ UI ورزش در PR #27 به `index.html` متصل شده است. JavaScript run `47578042683`، Android Debug run `47578042679` و CodeQL run `47578042661` روی SHA `a65b9f4300cc8783c71df59445d46dd6117b91a2` موفق شدند. تست واقعی تعامل/دستگاه هنوز در PHASE 24 لازم است.
+- مسیر Backup/Restore در `index.html` از whitelist صریح `KEY` استفاده می‌کند (حدود خط 969). کلیدهای `exercises`، `workoutPlans` و `workoutSessions` هنوز در whitelist نیستند؛ بنابراین این داده‌ها با Backup فعلی صادر یا Restore نمی‌شوند. این مانع انتشار Preview فاز 07 است و PHASE 07.4 برای آن باز است.
 - `normalizeSession` اکنون از `isValidIsoDate` استفاده می‌کند و تاریخ تقویمی Gregorian را اعتبارسنجی می‌کند؛ سال صفر، ماه/روز نامعتبر و leap day غیرمجاز رد می‌شوند. سه تست مرزی جدید اضافه شد و مجموع تست‌های Workouts به ۲۰ رسید. JavaScript run `47576738457`، Android Debug run `47576738466` و CodeQL run `47576738495` روی SHA `2e32e22ba887fe777b83838e7456e313dc6375a0` موفق شدند. تسک 07.1 تکمیل شد؛ UI و Backup هنوز باز هستند.
 
 ## اعتبارسنجی ایستا و امنیتی فاز ۲۶
