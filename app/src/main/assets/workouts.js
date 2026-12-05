@@ -21,6 +21,10 @@
     const id=String(x.id||fallbackId||'').trim().slice(0,100);
     const title=String(x.title||'').trim().slice(0,60);
     const days=Array.isArray(x.days)?[...new Set(x.days.map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort((a,b)=>a-b):[];
+    const startMinute=x.startMinute===undefined||x.startMinute===null||x.startMinute===''?null:Number(x.startMinute);
+    const reminderMinutes=x.reminderMinutes===undefined?0:Number(x.reminderMinutes);
+    if((startMinute!==null&&(!Number.isInteger(startMinute)||startMinute<0||startMinute>1439))||
+      ![0,5,10,15,30,60].includes(reminderMinutes))return null;
     const items=Array.isArray(x.items)?x.items.map(item=>{
       const e=item&&typeof item==='object'?item:{};
       const exerciseId=String(e.exerciseId||'').trim().slice(0,100);
@@ -29,7 +33,7 @@
       return {exerciseId,sets,reps,restSeconds,targetWeight};
     }):[];
     if(!id||!title||!days.length||!items.length||items.some(x=>!x))return null;
-    return {id,title,days,items,enabled:x.enabled!==false,notes:String(x.notes||'').trim().slice(0,240)};
+    return {id,title,days,items,startMinute,reminderMinutes,enabled:x.enabled!==false,notes:String(x.notes||'').trim().slice(0,240)};
   }
 
   function normalizeSet(input){
