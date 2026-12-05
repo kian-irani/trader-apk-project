@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 const htmlPath = 'app/src/main/assets/index.html';
 const html = fs.readFileSync(htmlPath, 'utf8');
 const androidShell = fs.readFileSync('app/src/main/java/ir/trader/journal/MainActivity.java', 'utf8');
+const nativeDashboard = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeDashboard.java', 'utf8');
 
 assert.match(html, /^\s*<!doctype html>/i, 'index.html must declare an HTML doctype');
 
@@ -130,6 +131,18 @@ assert.match(androidShell, /new TextView\[5\]/,
   'the five primary navigation destinations must remain available');
 assert.match(androidShell, /46px!important/,
   'Android content controls must preserve comfortable touch targets');
+assert.match(androidShell, /new NativeDashboard\(this, \(\) -> openHomeDetails\(\)\)/,
+  'the Home destination must render a dedicated native dashboard');
+assert.match(androidShell, /public void dashboard\(String json\)/,
+  'the native bridge must accept a read-only dashboard snapshot');
+assert.match(androidShell, /showingHomeDetails/,
+  'the user must be able to open the existing editable WebView home details');
+assert.match(nativeDashboard, /class NativeDashboard extends ScrollView/,
+  'the Home screen must be a real Android view, not a WebView CSS skin');
+assert.match(nativeDashboard, /پیگیری خواب/,
+  'the native dashboard must expose the current sleep status');
+assert.match(nativeDashboard, /جزئیات برنامه، خواب و چک‌لیست/,
+  'the native dashboard must preserve access to existing editable features');
 assert.match(androidShell, /sectionChanged\(int section\)/,
   'the native shell must expose the section synchronization bridge');
 
