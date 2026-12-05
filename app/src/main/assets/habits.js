@@ -9,10 +9,10 @@
     const category=CATEGORIES.includes(x.category)?x.category:'personal',type=TYPES.includes(x.type)?x.type:'binary';
     const days=Array.isArray(x.days)?[...new Set(x.days.map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort((a,b)=>a-b):[];
     const target=type==='binary'?1:Number(x.target),unit=type==='binary'?'':String(x.unit||'').trim().slice(0,16);
-    const reminderTime=x.reminderTime===null||x.reminderTime===undefined||x.reminderTime===''?null:String(x.reminderTime);
+    const reminderTime=x.reminderTime===null||x.reminderTime===undefined||x.reminderTime===''?null:String(x.reminderTime),createdDate=/^\\d{4}-\\d{2}-\\d{2}$/.test(String(x.createdDate||''))?String(x.createdDate):'0001-01-01';
     if(!id||!title||!days.length||!Number.isFinite(target)||target<=0||target>1000000)return null;
     if(reminderTime!==null&&!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(reminderTime))return null;
-    return {id,title,category,type,target,unit,days,reminderTime,enabled:x.enabled!==false,archived:!!x.archived,notes:String(x.notes||'').trim().slice(0,200)};
+    return {id,title,category,type,target,unit,days,reminderTime,createdDate,enabled:x.enabled!==false,archived:!!x.archived,notes:String(x.notes||'').trim().slice(0,200)};
   }
   function normalizeLogEntry(input){
     const x=input&&typeof input==='object'?input:{},status=STATUSES.includes(x.status)?x.status:null;
@@ -39,7 +39,7 @@
     const data=normalizeLog(log);data[date]=Object.assign({},data[date]||{},{[habitId]:item});return data;
   }
   function statusForDay(habit,log,date,dayIndex,todayDate){
-    if(!habit||!habit.days.includes(dayIndex))return 'rest';
+    if(!habit)return 'rest';if(date<habit.createdDate)return 'not-created';if(!habit.days.includes(dayIndex))return 'rest';
     const data=normalizeLog(log),entry=data[date]&&data[date][habit.id];
     if(entry)return entry.status;
     return todayDate&&date<todayDate?'missed':'planned';
@@ -47,7 +47,7 @@
   function streak(habit,log,datesNewestFirst,dayIndexes,todayDate){
     if(!habit)return 0;const data=normalizeLog(log);let count=0;
     for(let i=0;i<datesNewestFirst.length;i++){
-      const date=datesNewestFirst[i],day=dayIndexes[i];if(!habit.days.includes(day))continue;
+      const date=datesNewestFirst[i],day=dayIndexes[i];if(date<habit.createdDate||!habit.days.includes(day))continue;
       const entry=data[date]&&data[date][habit.id];
       if(date===todayDate&&(!entry||entry.status==='planned'||entry.status==='started'))continue;
       if(entry&&entry.status==='done')count++;else break;
@@ -58,7 +58,7 @@
     const data=normalizeLog(log),s={scheduledDays:0,done:0,partial:0,skipped:0,missed:0,pending:0,restDays:0,averageValue:null,completionRate:0,streak:streak(habit,data,datesNewestFirst,dayIndexes,todayDate)};
     const values=[];
     datesNewestFirst.forEach((date,i)=>{
-      if(!habit.days.includes(dayIndexes[i])){s.restDays++;return}
+      if(date<habit.createdDate)return;if(!habit.days.includes(dayIndexes[i])){s.restDays++;return}
       const entry=data[date]&&data[date][habit.id];
       if(date===todayDate&&(!entry||entry.status==='planned'||entry.status==='started')){s.pending++;return}
       s.scheduledDays++;
@@ -75,7 +75,7 @@
   function monthlyTrend(habit,log,datesNewestFirst,dayIndexes,todayDate){
     const data=normalizeLog(log),months={};
     datesNewestFirst.forEach((date,i)=>{
-      if(!habit.days.includes(dayIndexes[i]))return;
+      if(date<habit.createdDate||!habit.days.includes(dayIndexes[i]))return;
       const entry=data[date]&&data[date][habit.id];
       if(date===todayDate&&(!entry||entry.status==='planned'||entry.status==='started'))return;
       const key=date.slice(0,7),m=months[key]||(months[key]={month:key,scheduled:0,done:0,partial:0,skipped:0,missed:0});
