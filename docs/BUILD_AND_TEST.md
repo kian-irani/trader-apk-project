@@ -31,8 +31,11 @@
 Branch: ui/design-system-refresh
 
 - MT5 parser suite: PASS; all reported cases passed (recognized event formats, order/deal linking, SL/TP changes, duplicate delivery, account masking, pending orders, partial close, missing entry and unknown text).
-- Inline JavaScript syntax compilation: PASS.\n- Next-activity selection cases (before first activity, active activity, overnight activity, and end-of-day wrap): PASS.\n- Dashboard checklist progress binding: source-level check PASS.
-- CSS block brace balance and style-tag structure: PASS.\n- Tehran date binding, dark-default tokens, reduced-motion and component-state styles: source checks PASS.
+- Inline JavaScript syntax compilation: PASS.
+- Next-activity selection cases (before first activity, active activity, overnight activity, and end-of-day wrap): PASS.
+- Dashboard checklist progress binding: source-level check PASS.
+- CSS block brace balance and style-tag structure: PASS.
+- Tehran date binding, dark-default tokens, reduced-motion and component-state styles: source checks PASS.
 - Existing eight content sections remain present: PASS.
 - MT5 parser file unchanged from main: PASS.
 - Android Debug APK build: NOT RUN in this environment; must be verified by Android-capable CI before integration.
@@ -58,3 +61,13 @@ Branch: ui/design-system-refresh
 - Browser history and journal-edit routing: source-level checks PASS.
 - MT5 parser suite and inline JavaScript syntax: PASS.
 - Android Debug APK for this navigation branch: pending merge-triggered CI.
+
+
+## Phase 02 integrated validation
+- Android Debug APK: PASS — Actions run 47564617808.
+- Artifact: TraderJournal-APK (artifact ID 15951432789).
+- Android Debug workflow: https://github.com/kian-irani/trader-apk-project/actions/runs/47564617808
+- Release workflow: FAIL at signing-key restore because repository Secret KEYSTORE_B64 is not configured; no keystore or signing secret was added to source.
+- MT5 parser tests: PASS; parser source unchanged by UI work.
+- Inline JavaScript syntax, CSS structure, navigation routing simulation, overnight activity selection and eight-section reachability: PASS.
+- Device/emulator visual QA: deferred to PHASE 24; not represented as passed.
