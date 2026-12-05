@@ -191,7 +191,7 @@ public class MainActivity extends Activity {
             NavIcon icon = new NavIcon(i);
             item.addView(icon, new LinearLayout.LayoutParams(dp(25), dp(25)));
             TextView label = new TextView(this);
-            label.setText(NAV_LABELS[i].substring(NAV_LABELS[i].indexOf("\\n") + 1));
+            label.setText(NAV_LABELS[i].substring(NAV_LABELS[i].indexOf('\n') + 1));
             label.setTextSize(10);
             label.setGravity(Gravity.CENTER);
             label.setSingleLine(true);
