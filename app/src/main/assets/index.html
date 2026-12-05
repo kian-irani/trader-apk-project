@@ -335,6 +335,7 @@ button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,v
 <div class="bn" id="q_warn" hidden></div><h2>برنامه امروز <span class="pg" id="q_pg"></span></h2><div class="box" id="q_out">فرم را پر کن و «ساخت برنامه» را بزن.</div>
 <h2>خروجی تقویم (ICS)</h2><div class="box"><textarea id="q_ics" rows="4" dir="ltr" readonly></textarea><button id="q_ic">ساخت ICS برای کپی</button><button id="q_dl">دانلود فایل ICS</button><div class="nt">متن را در فایلی با پسوند .ics ذخیره کن و در Google Calendar وارد کن. ⚠️ پذیرش TZID=Asia/Tehran را بعد از ورود چک کن.</div></div></section>
 <script src="mt.js"></script>
+<script src="dashboard.js"></script>
 <script>
 const $=i=>document.getElementById(i),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return fa(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'))};
@@ -406,14 +407,12 @@ function guard(){const T=today(),R=T.reduce((s,e)=>s+e.r,0),P=T.reduce((s,e)=>s+
  let ss='';if(w<3){const c=sessCount(w);ss=' · این جلسه: '+fa(c)+'/'+fa(cfg.ms)+' معامله'}
  txt+=(txt?' ':'')+'امروز '+fa(T.length)+' معامله، '+rs(R)+'R ('+rs(P)+'٪)، ضرر '+fa(L)+'/'+fa(cfg.ml)+ss;
  ['gd0','gd1','gd2'].forEach(i=>{$(i).textContent=txt;$(i).className='bn'+(stop?' stop':warn?' warn':'')})}
-function tick(){const t=Date.now(),m=nowM(),w=winOf(m);$('sumSession').textContent=CLOSED?'تعطیل':w<3?WN[w]:'خارج از پنجره';$('clock').textContent=hm(m);$('todayDate').textContent=new Intl.DateTimeFormat('fa-IR',{timeZone:TZ,weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(t);$('bk').textContent='ساعت سرور بروکر (GMT+'+fa(cfg.gmt)+'): '+hm(brM(t));pin.style.left=m/14.4+'%';
+function tick(){const t=Date.now(),m=nowM(),w=winOf(m);$('sumSession').textContent=Dashboard.getSessionLabel(w,WN,CLOSED);$('clock').textContent=hm(m);$('todayDate').textContent=new Intl.DateTimeFormat('fa-IR',{timeZone:TZ,weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(t);$('bk').textContent='ساعت سرور بروکر (GMT+'+fa(cfg.gmt)+'): '+hm(brM(t));pin.style.left=m/14.4+'%';
  let s;if(CLOSED)s='بازار طلا امروز تعطیل است (شنبه و یکشنبه)';else if(w<3)s='در '+WN[w]+'؛ ورود فقط با تأیید کامل';else{const nx=[W1,W3].find(x=>x>m),nt=nx===undefined?W1:nx,df=(nx===undefined?nt+1440:nt)-m;s='خارج از پنجره: ورود جدید ممنوع · پنجره بعدی '+hm(nt)+' ('+fa(df/60|0)+' ساعت و '+fa(df%60)+' دقیقه)'}
  if(!CLOSED){if(cfg.pm){const z=ZONES.find(z=>inZ(m,z));if(z)s+=' · درجه زمانی '+z[2]}
   const tps=activeTP(),tn=tps.find(x=>x>m);if(tn!==undefined)s+=' · تایم‌پوینت بعدی '+hm(tn);if(tps.some(x=>Math.abs(x-m)<=5))s+=' · نزدیک تایم‌پوینت: ورود جدید نه';
   if(NW.some(x=>Math.abs(x-m)<=15))s+=' · ⚠️ نزدیک خبر مهم'}$('state').textContent=s;
- const active=S.findIndex(x=>(m>=x[0]&&m<x[4])||(m+1440>=x[0]&&m+1440<x[4]));
- const next=active>=0?S.findIndex((x,i)=>i>active):S.findIndex(x=>x[0]>m);
- const focus=S[next>=0?next:0];
+ const {activeIndex:active,nextActivity:focus}=Dashboard.getNextActivity(S,m);
  [...$('sched').children].forEach((el,i)=>el.classList.toggle('cur',i===active));
  if(focus){$('nextLabel').textContent=active>=0?'بعد از فعالیت فعلی':'اقدام بعدی';$('nextTitle').textContent=focus[1];$('nextTime').textContent=hm(focus[0])+' · '+fa(Math.max(0,focus[4]-focus[0]))+' دقیقه'}else{$('nextTitle').textContent='برنامه‌ای ثبت نشده';$('nextTime').textContent='از بخش روتین‌ساز برنامه بساز'}
  guard();alerts()}
@@ -596,7 +595,7 @@ function rparse(c,di){const W=P(c.w),S0=P(c.s),a=P(c.l1),b=P(c.l2),u=P(c.u1),v=P
  const B=genDay(di,W,S,a,b,u,v,wk);
  const T=[];c.t.split('\n').forEach(l=>{const p=l.split('|').map(x=>x.trim());if(p.length<4)return;const s=P(p[2]),e=P(p[3]);if(s===null||e===null)return;const ds=/هر/.test(p[1])?[0,1,2,3,4,5,6]:[...p[1]].filter(x=>DN.includes(x)).map(x=>DN.indexOf(x));if(ds.includes(di))T.push([s,e<=s?e+1440:e,p[0],0,'',1])});
  return{B,T,W,S,sl:((W-S0)%1440+1440)%1440/60,win:di<2?[]:[[a,b],[u,v]],wk,gym}}
-function renderToday(){const r=rparse(rcfg(),wdi(dk(Date.now())));if(!r){$('sumSleep').textContent='تنظیم نشده';$('sumActivities').textContent='۰';return}S=r.B.concat(r.T).sort((x,y)=>x[0]-y[0]).map(x=>[x[0],x[2],x[4],x[3],x[1]]);$('sumSleep').textContent=fa(ro(r.sl))+' ساعت';$('sumActivities').textContent=fa(S.length)+' فعالیت';
+function renderToday(){const r=rparse(rcfg(),wdi(dk(Date.now())));if(!r){$('sumSleep').textContent='تنظیم نشده';$('sumActivities').textContent='۰';return}S=r.B.concat(r.T).sort((x,y)=>x[0]-y[0]).map(x=>[x[0],x[2],x[4],x[3],x[1]]);const summary=Dashboard.getSummary({plannedSleepHours:r.sl,activityCount:S.length,sessionIndex:winOf(nowM()),sessionNames:WN,marketClosed:CLOSED});$('sumSleep').textContent=summary.sleepHours===null?'تنظیم نشده':fa(ro(summary.sleepHours))+' ساعت';$('sumActivities').textContent=fa(summary.activityCount)+' فعالیت';$('sumSession').textContent=summary.sessionLabel;
  $('sched').textContent='';S.forEach(x=>{const d=mk('div','row'+(x[3]?' trade':''));d.appendChild(mk('span','t',hm(x[0])+'–'+hm(x[4])));const t=mk('span','',x[1]);if(x[2]){const n=mk('small','',x[2]);n.style.cssText='display:block;color:var(--mute);font-weight:400;font-size:13px';t.appendChild(n)}d.appendChild(t);$('sched').appendChild(d)});
  $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:''}
 function rbuild(){const c=rcfg(),di=wdi(dk(Date.now())),r=rparse(c,di);if(!r){$('q_out').textContent='ساعت‌ها کامل نیست.';return}
