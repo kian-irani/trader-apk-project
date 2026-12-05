@@ -9,7 +9,7 @@
 - Workflows: .github/workflows/android-build.yml and .github/workflows/build.yml.
 
 ## Local commands
-- MT5 parser tests: `node tests/mt.js`
+- MT5 parser tests: `node tests/mt.js`\n- Dashboard helper tests: `node tests/dashboard.js`
 - Android Debug APK: `gradle --no-daemon clean assembleDebug`
 - Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration).
 
