@@ -191,7 +191,7 @@
 - On the same observed push, the Debug APK workflow [47571345333](https://github.com/kian-irani/trader-apk-project/actions/runs/47571345333) and JavaScript Tests [47571345278](https://github.com/kian-irani/trader-apk-project/actions/runs/47571345278) succeeded.
 
 ### Workflow policy after this change
-- `.github/workflows/build.yml`: manual `workflow_dispatch` only. It validates both `KEYSTORE_B64` and `KEYSTORE_PASS`, decodes the keystore, and verifies alias `trader` before invoking Gradle. A missing/invalid signing secret can fail only a deliberately requested Release run; it cannot fail an ordinary push.
+- `.github/workflows/build.yml`: manual `workflow_dispatch` only. It first validates JavaScript syntax and runs all six suites (MT5, Dashboard, Planner, Sleep, Habits, Workouts), then validates both `KEYSTORE_B64` and `KEYSTORE_PASS`, decodes the keystore, and verifies alias `trader` before invoking Gradle. A missing/invalid signing secret can fail only a deliberately requested Release run; it cannot fail an ordinary push. Any failed test or Gradle build stops artifact upload and publication.
 - `.github/workflows/android-build.yml`: runs on push to `main`, pull requests to `main`, and manual dispatch. Debug APK is independent of signing secrets.
 - `.github/workflows/javascript-tests.yml`: runs MT5, Dashboard, Planner, Sleep, Habits and Workouts unit suites on push and pull request.
 - PR validation for this branch: pending Actions results; do not merge until all required checks are green.
