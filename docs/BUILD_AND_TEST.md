@@ -6,7 +6,7 @@
 - MT5 parser: app/src/main/assets/mt.js.
 - Parser tests: tests/mt.js.
 - Android shell: MainActivity.java, MtListener.java, Alarms.java, Notes.java.
-- Workflows: `.github/workflows/javascript-tests.yml` (syntax + six unit suites), `.github/workflows/android-build.yml` (Debug APK on PR/push), `.github/workflows/build.yml` (manual signed Production Release), `.github/workflows/phase-preview-release.yml` (versioned unsigned Debug APK GitHub prerelease on `release/phase-*` branch push).
+- Workflows: `.github/workflows/javascript-tests.yml` (syntax + six unit suites), `.github/workflows/android-build.yml` (Debug APK on PR/push), `.github/workflows/build.yml` (manual signed Production Release), `.github/workflows/phase-preview-release.yml` (versioned unsigned Debug APK GitHub prerelease on `release/phase-*` branch push), `actionlint` is integrated into `.github/workflows/javascript-tests.yml`; `.github/workflows/codeql.yml` runs Java/Kotlin + JavaScript/TypeScript analysis. Dependency Review was attempted but GitHub reported that Dependency Graph is not enabled/supported for this repository, so the failing workflow was removed and the limitation is tracked in Plan.
 
 ## Local commands
 - MT5 parser tests: `node tests/mt.js`
@@ -15,6 +15,7 @@
 - Sleep helper tests: `node tests/sleep.js`
 - Habit helper tests: `node tests/habits.js`
 - Workout helper tests: `node tests/workouts.js`
+- Static HTML/CSS structure checks: `node tests/static-assets.js`
 - Android Debug APK: `gradle --no-daemon clean assembleDebug` (preview version name can be set with `APP_VERSION_NAME`; CI `versionCode` uses global `GITHUB_RUN_ID` to remain unique across workflows).
 - Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration; GitHub Release workflow is manual-only).
 
@@ -252,3 +253,12 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - Artifact ID: `15955841310`, SHA-256 of APK: `efccad3c3a1f09213b950e7f4961ab47b8b4d75a27aa7e84633bdc6f8cd627d6`.
 - Release is a clearly labelled unsigned Debug preview, not a production-signed APK.
 - Remaining PHASE 26 gates: automated HTML/CSS and workflow lint; security/dependency scan.
+
+
+## Static validation and security scan — PR #21
+- Head: `471305c3237902ad827bfa2d00d45588d8f9e692`.
+- JavaScript syntax, six unit suites, `tests/static-assets.js` and actionlint: **PASS**, run [47574779251](https://github.com/kian-irani/trader-apk-project/actions/runs/47574779251).
+- Android Debug APK: **PASS**, run [47574779314](https://github.com/kian-irani/trader-apk-project/actions/runs/47574779314).
+- CodeQL Java/Kotlin + JavaScript/TypeScript: **PASS**, run [47574779316](https://github.com/kian-irani/trader-apk-project/actions/runs/47574779316). The Java job builds the Android project manually before analysis because the repository does not contain a Gradle wrapper.
+- Dependency Review: GitHub returned that Dependency Graph is not enabled/supported for this repository. The unsupported workflow was removed. The app module currently declares no third-party runtime dependencies; revisit dependency scanning when that changes or when repository Dependency Graph can be enabled.
+- A successful CodeQL run is not a claim that no alerts exist; alert details were not available through the connected API in this session.

@@ -79,3 +79,11 @@
 - Workflow انتشار فاز، با Push به شاخه‌ای به قالب `release/phase-N-vX.Y.Z-preview.N`، تست‌های کامل را اجرا می‌کند و APK نسخه‌بندی‌شده Debug را به‌صورت GitHub Prerelease منتشر می‌کند. اولین اجرای موفق: `v0.26.0-preview.1`، run `47574052781`.
 - هر انتشار به Commit مشخص، Run ID و SHA-256 متصل است؛ Tag منتشرشده قابل بازنویسی نیست.
 - Skill مشترک ایجنت‌ها در `.github/skills/github-project-phase-delivery/SKILL.md` قرار دارد؛ Plan زنده همچنان مرجع وضعیت تسک‌هاست.
+
+
+## Static and security validation
+
+- `tests/static-assets.js` checks basic HTML document structure, tag balance, duplicate IDs and CSS block balance for the WebView entry asset.
+- `actionlint` validates every GitHub Actions YAML workflow as part of JavaScript CI.
+- CodeQL analyzes Java/Kotlin and JavaScript/TypeScript. Java analysis uses an explicit Gradle build because no Gradle wrapper is committed.
+- GitHub Dependency Review is unavailable while repository Dependency Graph is disabled/unsupported; this is a documented constraint, not a green dependency scan.

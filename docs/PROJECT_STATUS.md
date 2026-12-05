@@ -64,7 +64,7 @@ PR #18 و #19 در `main` ادغام شده‌اند؛ آخرین merge commit �
 - PHASE 05: تکمیل؛ ثبت خواب واقعی، اصلاح دستی، کیفیت، خلاصه هفتگی و یادآوری پیش از خواب پیاده‌سازی شده‌اند؛ تست‌ها و Debug Build موفق‌اند.
 - PHASE 06: تکمیل؛ Habit Tracker دودویی/مقداری، تاریخچه، Streak، آمار، یادآوری و Backup پیاده‌سازی شده‌اند؛ ۲۰ تست اختصاصی، JavaScript CI و Debug APK موفق‌اند.
 - PHASE 07: آغاز؛ مدل تمرین، برنامه هفتگی، ثبت قدرتی/هوازی و تحلیل پایه در `workouts.js` پیاده‌سازی شده و ۱۷ تست محلی موفق‌اند؛ اتصال UI، Backup و یادآور باقی است.
-- PHASE 26: علت شکست Push رفع شد؛ PR #18 و #19 ادغام شدند؛ CI روی main سبز است (JavaScript run `47573954309`، Android Debug run `47573954214`). نسخه Preview `v0.26.0-preview.1` منتشر شده است؛ Lint خودکار HTML/CSS/Workflow و Security/Dependency scan هنوز بازند.
+- PHASE 26: PR #18/#19 ادغام و نسخه Preview `v0.26.0-preview.1` منتشر شد. PR #21 برای head `471305c3237902ad827bfa2d00d45588d8f9e692`: JavaScript + static-assets + actionlint run `47574779251` PASS؛ Android Debug run `47574779314` PASS؛ CodeQL run `47574779316` PASS برای هر دو زبان. Dependency Review توسط GitHub به‌علت غیرفعال‌بودن Dependency Graph پشتیبانی نشد؛ workflow حذف و محدودیت ثبت شد. منتظر ادغام PR #21 و انتشار Preview اصلاحی `.2`.
 
 ## یافته تکمیلی ممیزی وب/PWA
 
@@ -97,3 +97,11 @@ PR #18 و #19 در `main` ادغام شده‌اند؛ آخرین merge commit �
 - APK SHA-256: `efccad3c3a1f09213b950e7f4961ab47b8b4d75a27aa7e84633bdc6f8cd627d6`.
 - PR #19 merge commit: `ac709595a175d955ac0b2a97c547c1a7768d84fa`; JavaScript and Android workflows on main both succeeded.
 - Phase 26 remains open for automated HTML/CSS/workflow lint and security/dependency scanning; this preview is a valid milestone build, not a claim that all phase acceptance items are complete.
+
+
+## اعتبارسنجی ایستا و امنیتی فاز ۲۶
+- `tests/static-assets.js`: بررسی ساختار HTML، توازن تگ‌ها، شناسه‌های تکراری و توازن CSS؛ اجرا در JavaScript CI.
+- `actionlint`: روی تمام فایل‌های `.github/workflows/*.yml` در JavaScript workflow اجرا می‌شود.
+- CodeQL: تحلیل Java/Kotlin با build دستی Gradle و JavaScript/TypeScript؛ run `47574779316` موفق.
+- Dependency Review: GitHub اعلام کرد Dependency Graph این مخزن فعال/پشتیبانی‌شده نیست؛ Workflow حذف شد تا check قرمز دائمی نسازد. فایل `app/build.gradle` dependency runtime ثالث تعریف نمی‌کند؛ با اضافه‌شدن dependency این محدودیت باید بازبینی شود.
+- موفقیت CodeQL به‌معنای نبود آسیب‌پذیری نیست؛ جزئیات Alertها در این نشست از API متصل قابل بازیابی نبود.

@@ -79,3 +79,9 @@
 | Signed Production Release | موجود؛ اجرای دستی | نیازمند Secretهای امن و معتبر Keystore |
 | Phase Preview Release | موجود و یک انتشار موفق | `v0.26.0-preview.1`؛ APK Debug بدون امضای Production، Tag نسخه‌بندی‌شده، SHA-256 و GitHub Prerelease |
 | GitHub agent skill | موجود در مخزن | `.github/skills/github-project-phase-delivery/SKILL.md` |
+
+
+| Static HTML/CSS validation | پیاده‌سازی و CI سبز | `tests/static-assets.js`؛ توازن تگ‌ها، IDهای تکراری و CSS braces |
+| GitHub Actions lint | CI سبز | actionlint در JavaScript workflow تمام YAMLهای workflow را lint می‌کند |
+| CodeQL | CI سبز | Java/Kotlin و JavaScript/TypeScript؛ جزئیات alert باید در Security tab بازبینی شوند |
+| Dependency Review | محدودیت مستند | GitHub Dependency Graph برای این مخزن فعال/پشتیبانی‌شده نیست؛ با اضافه‌شدن dependency بازبینی شود |
