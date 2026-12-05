@@ -133,6 +133,15 @@ th,td{padding:9px 7px}
 .daily-progress progress::-moz-progress-bar{background:var(--A);border-radius:999px}
 .daily-progress span{font-size:11px;font-weight:800;color:var(--A);min-width:34px;text-align:left}
 
+
+.date-line{font-size:12px;color:var(--mute);font-weight:600;margin-top:3px}
+button:disabled,select:disabled,input:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}
+.error-state{color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--sf));border:1px solid color-mix(in srgb,var(--bad) 35%,var(--ln));border-radius:12px;padding:10px 12px}
+.success-state{color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--sf));border:1px solid color-mix(in srgb,var(--ok) 30%,var(--ln));border-radius:12px;padding:10px 12px}
+.empty-state{color:var(--mute);text-align:center;padding:22px 12px;border:1px dashed var(--ln);border-radius:14px}
+@media(hover:hover){button:not(:disabled):hover{border-color:var(--A);background:color-mix(in srgb,var(--A) 8%,var(--sf))}button.pri:not(:disabled):hover{background:color-mix(in srgb,var(--A) 88%,white)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -153,7 +162,7 @@ th,td{padding:9px 7px}
   <div class="full"><label for="o_t">کارهای خارج از روتین؛ هر خط: عنوان|روز یا «هر روز»|شروع|پایان</label><textarea id="o_t" rows="3" placeholder="کلاس|س چ|14:00|15:30"></textarea></div>
  </div><p class="nt" id="o_z"></p><button class="pri" id="o_go">ساخت برنامه من</button><button id="o_no">بعداً</button></div>
  <div class="box" aria-live="polite">
-  <div class="clock" id="clock">--:--</div><div class="nt" id="bk"></div><div class="state" id="state"></div>
+  <div class="clock" id="clock">--:--</div><div class="date-line" id="todayDate"></div><div class="nt" id="bk"></div><div class="state" id="state"></div>
   <div class="tl" id="tl" role="img" aria-label="نمودار ۲۴ ساعته پنجره‌ها"></div>
   <div class="tk"><span>۰۰</span><span>۰۶</span><span>۱۲</span><span>۱۸</span><span>۲۴</span></div>
  </div>
@@ -355,7 +364,7 @@ function guard(){const T=today(),R=T.reduce((s,e)=>s+e.r,0),P=T.reduce((s,e)=>s+
  let ss='';if(w<3){const c=sessCount(w);ss=' · این جلسه: '+fa(c)+'/'+fa(cfg.ms)+' معامله'}
  txt+=(txt?' ':'')+'امروز '+fa(T.length)+' معامله، '+rs(R)+'R ('+rs(P)+'٪)، ضرر '+fa(L)+'/'+fa(cfg.ml)+ss;
  ['gd0','gd1','gd2'].forEach(i=>{$(i).textContent=txt;$(i).className='bn'+(stop?' stop':warn?' warn':'')})}
-function tick(){const t=Date.now(),m=nowM(),w=winOf(m);$('clock').textContent=hm(m);$('bk').textContent='ساعت سرور بروکر (GMT+'+fa(cfg.gmt)+'): '+hm(brM(t));pin.style.left=m/14.4+'%';
+function tick(){const t=Date.now(),m=nowM(),w=winOf(m);$('clock').textContent=hm(m);$('todayDate').textContent=new Intl.DateTimeFormat('fa-IR',{timeZone:TZ,weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(t);$('bk').textContent='ساعت سرور بروکر (GMT+'+fa(cfg.gmt)+'): '+hm(brM(t));pin.style.left=m/14.4+'%';
  let s;if(CLOSED)s='بازار طلا امروز تعطیل است (شنبه و یکشنبه)';else if(w<3)s='در '+WN[w]+'؛ ورود فقط با تأیید کامل';else{const nx=[W1,W3].find(x=>x>m),nt=nx===undefined?W1:nx,df=(nx===undefined?nt+1440:nt)-m;s='خارج از پنجره: ورود جدید ممنوع · پنجره بعدی '+hm(nt)+' ('+fa(df/60|0)+' ساعت و '+fa(df%60)+' دقیقه)'}
  if(!CLOSED){if(cfg.pm){const z=ZONES.find(z=>inZ(m,z));if(z)s+=' · درجه زمانی '+z[2]}
   const tps=activeTP(),tn=tps.find(x=>x>m);if(tn!==undefined)s+=' · تایم‌پوینت بعدی '+hm(tn);if(tps.some(x=>Math.abs(x-m)<=5))s+=' · نزدیک تایم‌پوینت: ورود جدید نه';
