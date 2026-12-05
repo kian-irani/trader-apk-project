@@ -119,7 +119,7 @@
 ## بدهی فنی تازه — داده ورزش و Backup
 - `workouts.js` و `tests/workouts.js` وجود دارند، اما `index.html` هنوز `workouts.js` را بارگذاری نمی‌کند و UI ورزش ندارد.
 - مسیر Backup/Restore در `index.html` از whitelist صریح `KEY` استفاده می‌کند (حدود خط 969). کلیدهای `exercises`، `workoutPlans` و `workoutSessions` در whitelist نیستند؛ بنابراین این داده‌ها با Backup فعلی صادر یا Restore نمی‌شوند.
-- `normalizeSession` فقط شکل تاریخ را با Regex می‌سنجد؛ ماه 13 یا روز 40 از این شرط عبور می‌کند. PHASE 07.1 تا 07.4 در Plan برای اصلاح و تست ثبت شدند.
+- `normalizeSession` اکنون از `isValidIsoDate` استفاده می‌کند و تاریخ تقویمی Gregorian را اعتبارسنجی می‌کند؛ سال صفر، ماه/روز نامعتبر و leap day غیرمجاز رد می‌شوند. سه تست مرزی جدید اضافه شد و مجموع تست‌های Workouts به ۲۰ رسید. JavaScript run `47576738457`، Android Debug run `47576738466` و CodeQL run `47576738495` روی SHA `2e32e22ba887fe777b83838e7456e313dc6375a0` موفق شدند. تسک 07.1 تکمیل شد؛ UI و Backup هنوز باز هستند.
 
 ## اعتبارسنجی ایستا و امنیتی فاز ۲۶
 - `tests/static-assets.js`: ساختار HTML، توازن تگ‌ها، شناسه‌های تکراری و CSS braces.

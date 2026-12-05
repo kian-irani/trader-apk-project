@@ -13,6 +13,9 @@ test('normalizes strength set',()=>W.normalizeSet({reps:10,weight:20}).weight===
 test('rejects negative or invalid strength set',()=>W.normalizeSet({reps:10,weight:-1})===null&&W.normalizeSet({reps:0,weight:5})===null);
 test('normalizes strength and cardio session entries',()=>W.normalizeSession(session).entries.length===2);
 test('rejects malformed date and incomplete session',()=>W.normalizeSession({...session,date:'yesterday'})===null&&W.normalizeSession({...session,entries:[]})===null);
+test('accepts valid leap day and rejects non-leap day',()=>W.isValidIsoDate('2024-02-29')&&!W.isValidIsoDate('2023-02-29'));
+test('rejects impossible month and day values',()=>!W.isValidIsoDate('2026-13-01')&&!W.isValidIsoDate('2026-04-31')&&!W.isValidIsoDate('0000-01-01'));
+test('accepts valid month end and rejects impossible session date',()=>W.isValidIsoDate('2026-04-30')&&W.normalizeSession({...session,date:'2026-02-30'})===null);
 test('rejects cardio with invalid duration or distance',()=>W.normalizeSession({...session,entries:[{exerciseId:'walk',type:'walk',durationMinutes:0,distanceKm:1}]})===null&&W.normalizeSession({...session,entries:[{exerciseId:'walk',type:'walk',durationMinutes:10,distanceKm:-1}]})===null);
 test('normalizes stores for backup',()=>W.validateStores({exercises:[exercise],plans:[plan],sessions:[session]}));
 test('rejects invalid backup stores',()=>!W.validateStores({exercises:[exercise],plans:[],sessions:[{...session,date:'bad'}]}));
