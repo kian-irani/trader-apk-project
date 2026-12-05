@@ -67,7 +67,7 @@
 - PHASE 05: تکمیل؛ ثبت خواب واقعی، اصلاح دستی، کیفیت، خلاصه هفتگی و یادآوری پیش از خواب پیاده‌سازی شده‌اند؛ تست‌ها و Debug Build موفق‌اند.
 - PHASE 06: تکمیل؛ Habit Tracker دودویی/مقداری، تاریخچه، Streak، آمار، یادآوری و Backup پیاده‌سازی شده‌اند؛ ۲۰ تست اختصاصی، JavaScript CI و Debug APK موفق‌اند.
 - PHASE 07: آغاز؛ مدل تمرین، برنامه هفتگی، ثبت قدرتی/هوازی و تحلیل پایه در `workouts.js` پیاده‌سازی شده و ۱۷ تست محلی موفق‌اند؛ اتصال UI، Backup و یادآور باقی است.
-- PHASE 26: PR #18/#19 ادغام و نسخه Preview `v0.26.0-preview.1` منتشر شد. PR #21 برای head `471305c3237902ad827bfa2d00d45588d8f9e692`: JavaScript + static-assets + actionlint run `47574779251` PASS؛ Android Debug run `47574779314` PASS؛ CodeQL run `47574779316` PASS برای هر دو زبان. Dependency Review توسط GitHub به‌علت غیرفعال‌بودن Dependency Graph پشتیبانی نشد؛ workflow حذف و محدودیت ثبت شد. منتظر ادغام PR #21 و انتشار Preview اصلاحی `.2`.
+- PHASE 26: PR #18/#19 ادغام و نسخه Preview `v0.26.0-preview.1` منتشر شد. PR #21 برای head `471305c3237902ad827bfa2d00d45588d8f9e692`: JavaScript + static-assets + actionlint run `47574779251` PASS؛ Android Debug run `47574779314` PASS؛ CodeQL run `47574779316` PASS برای هر دو زبان. Dependency Review توسط GitHub به‌علت غیرفعال‌بودن Dependency Graph پشتیبانی نشد؛ workflow حذف و محدودیت ثبت شد. تکمیل‌شده؛ PR #21 ادغام و Preview اصلاحی `.2` منتشر شده است.
 
 ## یافته تکمیلی ممیزی وب/PWA
 
@@ -110,6 +110,16 @@
 - Dependency Review توسط GitHub پشتیبانی نشد چون Dependency Graph این مخزن فعال/پشتیبانی‌شده نیست؛ Workflow حذف شد. در حال حاضر `app/build.gradle` وابستگی runtime ثالثی ندارد؛ با اضافه‌شدن هر dependency باید اسکن وابستگی فعال شود.
 - تحلیل موفق CodeQL به‌معنای نبود Alert نیست؛ جزئیات Alertها باید در GitHub Security بازبینی شوند.
 - نتیجه: PHASE 26 تکمیل شد؛ محدودیت Dependency Review مستند است و برای اضافه‌شدن dependency جدید یک شرط بازبینی دارد.
+
+## قواعد گزارش و بازبینی مستمر
+- در هر نشست، پس از هر ۳ تسک تکمیل‌شده گزارش پیشرفت ارائه می‌شود و کار بدون انتظار برای پاسخ ادامه می‌یابد.
+- پایان هر فاز گزارش مستقل شامل Commit، PR، CI، نسخه Preview و محدودیت‌ها دارد.
+- در هر ادامه، Plan با Master Roadmap، سورس، تست‌ها و Actions تطبیق داده می‌شود؛ مشکلات تازه مستند و به تسک قابل‌اجرا تبدیل می‌شوند.
+
+## بدهی فنی تازه — داده ورزش و Backup
+- `workouts.js` و `tests/workouts.js` وجود دارند، اما `index.html` هنوز `workouts.js` را بارگذاری نمی‌کند و UI ورزش ندارد.
+- مسیر Backup/Restore در `index.html` از whitelist صریح `KEY` استفاده می‌کند (حدود خط 969). کلیدهای `exercises`، `workoutPlans` و `workoutSessions` در whitelist نیستند؛ بنابراین این داده‌ها با Backup فعلی صادر یا Restore نمی‌شوند.
+- `normalizeSession` فقط شکل تاریخ را با Regex می‌سنجد؛ ماه 13 یا روز 40 از این شرط عبور می‌کند. PHASE 07.1 تا 07.4 در Plan برای اصلاح و تست ثبت شدند.
 
 ## اعتبارسنجی ایستا و امنیتی فاز ۲۶
 - `tests/static-assets.js`: ساختار HTML، توازن تگ‌ها، شناسه‌های تکراری و CSS braces.

@@ -81,6 +81,14 @@
 - Skill مشترک ایجنت‌ها در `.github/skills/github-project-phase-delivery/SKILL.md` قرار دارد؛ Plan زنده همچنان مرجع وضعیت تسک‌هاست.
 
 
+## CI/CD و تحویل فاز
+
+- JavaScript workflow تست‌های Node، بررسی ساختار assetها و actionlint را اجرا می‌کند.
+- Android Debug workflow APK بدون نیاز به کلید امضا می‌سازد.
+- CodeQL زبان‌های Java/Kotlin و JavaScript/TypeScript را تحلیل می‌کند.
+- انتشار Preview از شاخه نسخه‌بندی‌شده، APK Debug را همراه SHA-256 به GitHub Prerelease متصل می‌کند؛ Production Release امضاشده فقط دستی و با Secrets امن است.
+- وضعیت فازها و قواعد تحویل در `docs/PLAN.md` و رفتار مشترک ایجنت‌ها در `.github/skills/github-project-phase-delivery/SKILL.md` نگهداری می‌شوند.
+
 ## Static and security validation
 
 - `tests/static-assets.js` checks basic HTML document structure, tag balance, duplicate IDs and CSS block balance for the WebView entry asset.
