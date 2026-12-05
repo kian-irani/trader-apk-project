@@ -653,7 +653,7 @@ function rbuild(){const c=rcfg(),di=wdi(dk(Date.now())),r=rparse(c,di);if(!r){$(
  $('q_pg').textContent=fa(done)+'/'+fa(RB.length)+' · '+fa(Math.round(done/RB.length*100))+'٪'}
 const PRIORITY_LABEL={critical:'ضروری',high:'مهم',normal:'معمولی',low:'کم'};
 let editingPlannerTask=null;
-const plannerTasks=()=>{const v=sto('tasks');return Array.isArray(v)?v:[]};
+const plannerTasks=()=>{const v=sto('tasks');return Array.isArray(v)?v.map(t=>Planner.normalizeTask(t,t&&t.id)).filter(Boolean):[]};
 const plannerTime=m=>{m=((Number(m)%1440)+1440)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 function resetPlannerForm(){editingPlannerTask=null;$('ptitle').value='';$('pstart').value='08:00';$('pduration').value='30';$('ppriority').value='normal';$('preminder').value='5';$('pnotes').value='';for(let i=0;i<7;i++)$('pday'+i).checked=i===wdi(dk(Date.now()));$('psave').textContent='افزودن فعالیت';$('pcancel').hidden=true}
 function renderPlannerTasks(){
@@ -663,7 +663,7 @@ function renderPlannerTasks(){
  list.forEach(t=>{
   const card=mk('div','planner-task priority-'+(t.priority||'normal'));
   const head=mk('div','planner-task-head'),title=mk('strong','',t.title),toggle=mk('label','planner-toggle');
-  const cb=mk('input');cb.type='checkbox';cb.checked=t.enabled!==false;cb.onchange=()=>{const a=plannerTasks(),i=a.findIndex(x=>x.id===t.id);if(i<0)return;a[i].enabled=cb.checked;sto('tasks',a);renderPlannerTasks();renderToday();rbuild();syncAlarms()};
+  const cb=mk('input');cb.type='checkbox';cb.checked=t.enabled!==false;cb.onchange=()=>{const a=plannerTasks(),i=a.findIndex(x=>x.id===t.id);if(i<0)return;a[i].enabled=cb.checked;if(!sto('tasks',a)){$('plannerMsg').textContent='ذخیره وضعیت فعالیت ممکن نشد.';renderPlannerTasks();return}renderPlannerTasks();renderToday();rbuild();syncAlarms()};
   toggle.appendChild(cb);toggle.appendChild(mk('span','',cb.checked?'فعال':'غیرفعال'));
   head.appendChild(title);head.appendChild(toggle);card.appendChild(head);
   const meta=mk('div','planner-task-meta',plannerTime(t.start)+'–'+plannerTime(t.start+t.duration)+' · '+t.duration+' دقیقه · '+t.days.map(i=>DNM[i]).join('، '));
@@ -671,13 +671,13 @@ function renderPlannerTasks(){
   card.appendChild(meta);card.appendChild(detail);
   const actions=mk('div','planner-task-actions'),edit=mk('button','','ویرایش'),del=mk('button','','حذف');
   edit.onclick=()=>{editingPlannerTask=t.id;$('ptitle').value=t.title;$('pstart').value=plannerTime(t.start);$('pduration').value=t.duration;$('ppriority').value=t.priority;$('preminder').value=String(t.reminder);$('pnotes').value=t.notes||'';for(let i=0;i<7;i++)$('pday'+i).checked=t.days.includes(i);$('psave').textContent='ذخیره تغییرات';$('pcancel').hidden=false;$('ptitle').focus()};
-  del.onclick=()=>{if(!confirm('فعالیت «'+t.title+'» حذف شود؟'))return;sto('tasks',plannerTasks().filter(x=>x.id!==t.id));if(editingPlannerTask===t.id)resetPlannerForm();renderPlannerTasks();renderToday();rbuild();syncAlarms()};
+  del.onclick=()=>{if(!confirm('فعالیت «'+t.title+'» حذف شود؟'))return;if(!sto('tasks',plannerTasks().filter(x=>x.id!==t.id))){$('plannerMsg').textContent='حذف فعالیت ذخیره نشد.';return}if(editingPlannerTask===t.id)resetPlannerForm();renderPlannerTasks();renderToday();rbuild();syncAlarms()};
   actions.appendChild(edit);actions.appendChild(del);card.appendChild(actions);out.appendChild(card);
  });
 }
 function savePlannerTask(){
- const id=editingPlannerTask||'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
- const task=Planner.normalizeTask({id,title:$('ptitle').value,days:Array.from({length:7},(_,i)=>$('pday'+i).checked?i:-1).filter(i=>i>=0),start:P($('pstart').value),duration:Number($('pduration').value),priority:$('ppriority').value,reminder:Number($('preminder').value),notes:$('pnotes').value,enabled:true});
+ const id=editingPlannerTask||'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),current=editingPlannerTask?plannerTasks().find(x=>x.id===editingPlannerTask):null;
+ const task=Planner.normalizeTask({id,title:$('ptitle').value,days:Array.from({length:7},(_,i)=>$('pday'+i).checked?i:-1).filter(i=>i>=0),start:P($('pstart').value),duration:Number($('pduration').value),priority:$('ppriority').value,reminder:Number($('preminder').value),notes:$('pnotes').value,enabled:current?current.enabled!==false:true});
  if(!task){$('plannerMsg').textContent='عنوان، ساعت، مدت ۵ تا ۷۲۰ دقیقه و حداقل یک روز تکرار را درست وارد کن.';return}
  const list=plannerTasks(),index=list.findIndex(x=>x.id===id);
  if(index>=0)list[index]=task;else list.push(task);
