@@ -9,6 +9,9 @@ test('normalizes exercise category safely',()=>W.normalizeExercise({...exercise,
 test('normalizes weekly plan and deduplicates days',()=>W.normalizePlan({...plan,days:[4,0,0,2]}).days.join(',')==='0,2,4');
 test('rejects plan with invalid sets, reps or rest',()=>W.normalizePlan({...plan,items:[{exerciseId:'e1',sets:0,reps:12,restSeconds:60}]})===null&&W.normalizePlan({...plan,items:[{exerciseId:'e1',sets:3,reps:12,restSeconds:4000}]})===null);
 test('rejects plan without exercises or active days',()=>W.normalizePlan({...plan,items:[]})===null&&W.normalizePlan({...plan,days:[]})===null);
+test('keeps legacy weekly plans compatible without reminder fields',()=>{const p=W.normalizePlan(plan);return p.startMinute===null&&p.reminderMinutes===0});
+test('normalizes scheduled start time and reminder interval',()=>{const p=W.normalizePlan({...plan,startMinute:540,reminderMinutes:10});return p.startMinute===540&&p.reminderMinutes===10});
+test('rejects out-of-range schedule time and unsupported reminder interval',()=>W.normalizePlan({...plan,startMinute:1440})===null&&W.normalizePlan({...plan,startMinute:-1})===null&&W.normalizePlan({...plan,reminderMinutes:7})===null);
 test('normalizes strength set',()=>W.normalizeSet({reps:10,weight:20}).weight===20);
 test('rejects negative or invalid strength set',()=>W.normalizeSet({reps:10,weight:-1})===null&&W.normalizeSet({reps:0,weight:5})===null);
 test('normalizes strength and cardio session entries',()=>W.normalizeSession(session).entries.length===2);
