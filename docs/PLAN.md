@@ -81,7 +81,7 @@
 | 04–12 | برنامه‌ریزی زندگی، خواب، عادت، سلامت، مطالعه، امور شخصی و موتور هوشمند | PHASE 04، 05 و 06 تکمیل؛ PHASE 07 آغاز شده و مدل داده/تست‌های پایه ورزش اضافه شده‌اند |
 | 13–17 | برنامه معاملاتی، ریسک، چک‌لیست، MT5 و ژورنال رفتاری | بخشی موجود؛ تکمیل و تست مرحله‌ای |
 | 18–25 | گزارش، AI، Android، داده، امنیت، وب، QA و بهینه‌سازی | برنامه‌ریزی‌شده / نیازمند ممیزی مرحله‌ای |
-| 26 | CI/CD | علت شکست اصلاح و PR #18 ادغام شد؛ CI روی main سبز؛ انتشار Preview و Lint/Dependency validation در جریان تکمیل |
+| 26 | CI/CD | PR #18 و #19 ادغام شدند؛ CI روی main سبز؛ نسخه `0.26.0-preview.1` منتشر شد؛ Lint/Dependency validation باز است |
 | 27 | مستندات و انتشار | مستمر؛ انتشار نهایی در انتهای مسیر |
 
 ## PHASE 00 — ممیزی و شناخت پروژه | P0
@@ -402,7 +402,7 @@
 - [x] افزودن اجرای Debug Build به Pull Request و حفظ اجرای JavaScript Tests روی Pull Request و Push به main.
 - [x] تنظیم اجرای تمام تست‌ها روی PR و Release: MT5، Dashboard، Planner، Sleep، Habits و Workouts؛ workflowهای PR و Release هر شش مجموعه را اجرا می‌کنند.
 - [x] افزودن اعتبارسنجی نحوی تمام فایل‌های JavaScript مستقل در CI با `node --check`.
-- [ ] افزودن Lint/Validation برای HTML/CSS، Gradle و فایل‌های Workflow؛ actionlint و بررسی ساختار HTML/CSS/Gradle باید با CI سبز اعتبارسنجی شوند.
+- [ ] افزودن Lint/Validation خودکار برای HTML/CSS و Workflowها؛ Gradle با Debug APK واقعی اعتبارسنجی شده و GitHub Workflowها اجرا شده‌اند؛ actionlint و HTML/CSS lint هنوز لازم است.
 - [x] اطمینان از اینکه Android Debug APK بدون Secret ساخته می‌شود؛ PR run `47573043626` موفق و Artifact `15954724057` تولید شد.
 - [x] افزودن اعتبارسنجی وجود هر دو Secret و صحت Keystore/alias پیش از Gradle Release.
 - [x] جلوگیری از انتشار Release در صورت شکست تست یا Build؛ تست‌های کامل پیش از signing و Build اجرا می‌شوند و هر شکست به‌واسطه `bash -e` ادامه مراحل را متوقف می‌کند.
@@ -418,7 +418,7 @@
 - [x] افزودن سیاست به‌روزرسانی README فارسی/انگلیسی و انتشار مرحله‌ای؛ ایجاد Skill اجرایی در `.github/skills/github-project-phase-delivery/SKILL.md`.
 - [x] ایجاد Release Notes نسخه‌ای برای PHASE 26 در `docs/releases/phase-26.md`؛ انتشار واقعی و ثبت Tag/Artifact/Checksum پس از Merge و اجرای Release workflow باقی است.
 - [x] تعریف Version Name و الگوی افزایش Preview: `0.<phase>.0-preview.<sequence>`؛ Gradle از `APP_VERSION_NAME` پشتیبانی می‌کند. Version Code با `GITHUB_RUN_ID` سراسری و در محدوده مجاز Android تولید می‌شود تا بین Workflowهای جداگانه برخورد/عقب‌گرد نداشته باشد.
-- [ ] تهیه Release Notes از Commitها و تسک‌های تکمیل‌شده؛ Release Note فاز 26 باید پیش از اولین انتشار به شاخه release اضافه شود.
+- [x] تهیه Release Notes از Commitها و تسک‌های تکمیل‌شده؛ `docs/releases/phase-26.md` همراه Release `v0.26.0-preview.1` منتشر شد.
 - [ ] ساخت APK امضاشده فقط با Secret امن و ثبت Artifact.
 - [ ] تست نصب تازه، ارتقا از نسخه قبلی و حفظ داده.
 - [ ] تهیه Release Candidate و بستن تمام باگ‌های P0/P1.
@@ -429,8 +429,12 @@
 - **آخرین وضعیت بررسی‌شده:** PR #18 با merge commit `6091cd18d5de70570153073b4687f815282f9192` در `main` ادغام شده است.
 - **CI روی main:** JavaScript Tests run `47573370248` موفق؛ Android Debug APK run `47573370260` موفق. علت ریشه‌ای Release قرمز (Secret مفقود `KEYSTORE_B64`) با دستی‌کردن Release رفع شد.
 - **Artifact قبلی PR:** run `47573170927`، artifact `15954952339`، SHA-256 `1710fae137a144034f99a1868f600376a21cdc589e117b181ab80717cdb15f0f`; صرفاً مدرک Build همان commit PR است.
-- **شاخه فعال کنونی:** `feat/github-agent-skill-and-phase-releases`.
-- **تغییرات این شاخه:** Skill عمومی GitHub، workflow انتشار prerelease نسخه‌بندی‌شده، versionName قابل تنظیم در Gradle و اصلاح اسناد/قوانین.
-- **اقدام بعدی دقیق:** اجرای CI روی PR این شاخه؛ پس از سبزشدن تست‌های JavaScript و Debug APK، ادغام PR؛ سپس ساخت شاخه `release/phase-26-v0.26.0-preview.1` از main و افزودن `docs/releases/phase-26.md` تا workflow نسخه Preview را بسازد و در GitHub Releases منتشر کند.
-- **اولین تسک پس از انتشار Preview:** تکمیل Lint/Dependency validation در PHASE 26؛ سپس ادامه اولین تسک باز PHASE 07 در `app/src/main/assets/workouts.js` و اتصال مدل به UI و Backup/Restore.
-- **قانون انتشار:** تا وقتی Workflow نسخه‌بندی‌شده اجرا نشده، PHASE 26 «در حال تکمیل» است و انتشار نهایی فاز ادعا نمی‌شود.
+- **شاخه فعال کنونی:** `docs/phase-26-preview-release-record`.
+- **تغییرات تحویل‌شده:** Skill در `.github/skills/github-project-phase-delivery/SKILL.md`؛ Preview workflow در `.github/workflows/phase-preview-release.yml`؛ Gradle versionName/versionCode؛ اسناد و Release Notes.
+- **PR #19:** [Merged](https://github.com/kian-irani/trader-apk-project/pull/19)، merge commit `ac709595a175d955ac0b2a97c547c1a7768d84fa`.
+- **CI PR #19:** JavaScript و Android Debug روی head نهایی `39ee5933a5c66dd5c09d55d66295f878bf4b877c` هر دو موفق؛ Artifact `15955191878`، SHA-256 `fb8c8bd8567167a228c4126816a8d5b169b7525be47f3681cb279b94b134e778`.
+- **CI main پس از ادغام:** JavaScript run `47573954309` PASS؛ Android Debug run `47573954214` PASS؛ Artifact `15954884079`.
+- **نسخه منتشرشده:** [v0.26.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.1)، run `47574052781`، source SHA `ac709595a175d955ac0b2a97c547c1a7768d84fa`، artifact `15955841310`، APK SHA-256 `efccad3c3a1f09213b950e7f4961ab47b8b4d75a27aa7e84633bdc6f8cd627d6`.
+- **وضعیت PHASE 26:** اصلاح ریشه‌ای CI، PR/Push gates و انتشار Preview انجام شد؛ دو مورد باقی است: Lint خودکار HTML/CSS و Workflow، و Security/Dependency scan. فاز هنوز Done اعلام نمی‌شود.
+- **اقدام بعدی دقیق:** در PHASE 26، ابتدا workflow اعتبارسنجی `actionlint` و HTML/CSS را اضافه و روی PR اجرا کن؛ سپس CodeQL/Dependency Review را بررسی و نتیجه را ثبت کن. پس از سبزشدن و ادغام، در صورت تغییر نسخه Preview sequence را به `.2` افزایش بده.
+- **پس از تکمیل PHASE 26:** اولین تسک باز PHASE 07 در `app/src/main/assets/workouts.js`، اتصال مدل تمرین به UI و Backup/Restore است.

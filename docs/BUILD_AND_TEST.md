@@ -241,3 +241,14 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - Never reuse an existing tag. Increment the preview sequence for every additional preview.
 - Reproducible version example for PHASE 26: `release/phase-26-v0.26.0-preview.1`.
 - Before declaring a phase complete, record the release URL, tag, source SHA, run ID, artifact ID and checksum in `docs/PLAN.md` and `docs/PROJECT_STATUS.md`.
+
+
+## PHASE 26 preview release — published
+- Release: [Trader Journal 0.26.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.1).
+- Tag: `v0.26.0-preview.1`; source commit: `ac709595a175d955ac0b2a97c547c1a7768d84fa`.
+- Workflow run: [47574052781](https://github.com/kian-irani/trader-apk-project/actions/runs/47574052781) — **PASS**.
+- All six JavaScript suites and syntax checks: **PASS** before APK build.
+- Versioned Android Debug APK build: **PASS**; checksum step: **PASS**; artifact upload: **PASS**; GitHub prerelease publication: **PASS**.
+- Artifact ID: `15955841310`, SHA-256 of APK: `efccad3c3a1f09213b950e7f4961ab47b8b4d75a27aa7e84633bdc6f8cd627d6`.
+- Release is a clearly labelled unsigned Debug preview, not a production-signed APK.
+- Remaining PHASE 26 gates: automated HTML/CSS and workflow lint; security/dependency scan.

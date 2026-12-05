@@ -22,7 +22,7 @@
 
 ## وضعیت CI مشاهده‌شده
 
-PR #18 در `main` ادغام شده است (merge commit `6091cd18d5de70570153073b4687f815282f9192`). پس از ادغام، JavaScript Tests در run `47573370248` و Android Debug APK در run `47573370260` هر دو موفق شدند. Release امضاشده از Push عادی جدا شده و فقط دستی اجرا می‌شود.
+PR #18 و #19 در `main` ادغام شده‌اند؛ آخرین merge commit برابر `ac709595a175d955ac0b2a97c547c1a7768d84fa` است. JavaScript Tests در run `47573954309` و Android Debug APK در run `47573954214` هر دو موفق شدند. Release امضاشده از Push عادی جدا شده و فقط دستی اجرا می‌شود.
 
 سه Workflow مستقل تعریف شده‌اند:
 1. `.github/workflows/javascript-tests.yml`: تست‌های MT5، Dashboard، Planner، Sleep، Habits و Workouts روی Push و Pull Request.
@@ -64,7 +64,7 @@ PR #18 در `main` ادغام شده است (merge commit `6091cd18d5de705701530
 - PHASE 05: تکمیل؛ ثبت خواب واقعی، اصلاح دستی، کیفیت، خلاصه هفتگی و یادآوری پیش از خواب پیاده‌سازی شده‌اند؛ تست‌ها و Debug Build موفق‌اند.
 - PHASE 06: تکمیل؛ Habit Tracker دودویی/مقداری، تاریخچه، Streak، آمار، یادآوری و Backup پیاده‌سازی شده‌اند؛ ۲۰ تست اختصاصی، JavaScript CI و Debug APK موفق‌اند.
 - PHASE 07: آغاز؛ مدل تمرین، برنامه هفتگی، ثبت قدرتی/هوازی و تحلیل پایه در `workouts.js` پیاده‌سازی شده و ۱۷ تست محلی موفق‌اند؛ اتصال UI، Backup و یادآور باقی است.
-- PHASE 26: علت شکست Push رفع و PR #18 ادغام شد؛ CI روی main سبز است (JavaScript run `47573370248`، Android Debug run `47573370260`). انتشار Preview نسخه‌بندی‌شده و تکمیل Lint/Dependency validation در جریان است.
+- PHASE 26: علت شکست Push رفع شد؛ PR #18 و #19 ادغام شدند؛ CI روی main سبز است (JavaScript run `47573954309`، Android Debug run `47573954214`). نسخه Preview `v0.26.0-preview.1` منتشر شده است؛ Lint خودکار HTML/CSS/Workflow و Security/Dependency scan هنوز بازند.
 
 ## یافته تکمیلی ممیزی وب/PWA
 
@@ -88,3 +88,12 @@ PR #18 در `main` ادغام شده است (merge commit `6091cd18d5de705701530
 - این APK امضای تولیدی ندارد و نباید Release عمومی/Production معرفی شود.
 - Workflow: `.github/workflows/phase-preview-release.yml`; دستورالعمل قابل استفاده مجدد: `.github/skills/github-project-phase-delivery/SKILL.md`.
 - نسخه امضاشده Production فقط از Workflow دستی و Secretهای امن ساخته می‌شود.
+
+
+## نسخه آزمایشی فاز ۲۶
+- GitHub Release: https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.1
+- Version: `0.26.0-preview.1`; Tag: `v0.26.0-preview.1`; نوع APK: Debug، بدون امضای Production.
+- Workflow run: `47574052781`; source SHA: `ac709595a175d955ac0b2a97c547c1a7768d84fa`; Artifact ID: `15955841310`.
+- APK SHA-256: `efccad3c3a1f09213b950e7f4961ab47b8b4d75a27aa7e84633bdc6f8cd627d6`.
+- PR #19 merge commit: `ac709595a175d955ac0b2a97c547c1a7768d84fa`; JavaScript and Android workflows on main both succeeded.
+- Phase 26 remains open for automated HTML/CSS/workflow lint and security/dependency scanning; this preview is a valid milestone build, not a claim that all phase acceptance items are complete.
