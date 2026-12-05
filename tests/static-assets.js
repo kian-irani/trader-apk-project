@@ -124,6 +124,8 @@ assert.match(androidShell, /new RippleDrawable/,
   'native navigation items must provide Android touch feedback');
 assert.match(androidShell, /setContentDescription\(NAV_LABELS\[i\]/,
   'native navigation items must expose accessible labels');
+assert.match(androidShell, /label\.setText\(NAV_LABELS\[i\]\.substring\(NAV_LABELS\[i\]\.indexOf\('\\n'\) \+ 1\)\)/,
+  'native navigation labels must split on an actual newline, not a literal backslash-n sequence');
 assert.match(androidShell, /new TextView\[5\]/,
   'the five primary navigation destinations must remain available');
 assert.match(androidShell, /46px!important/,
