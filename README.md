@@ -91,6 +91,13 @@
 - **تنظیم‌پذیری:** ساعات، اهداف، نمادها و حدود ریسک نباید بدون تأیید کاربر به مقادیر ثابت تبدیل شوند.
 - **عدم پسرفت:** توسعه باید رفتار فعلی WebView، پل JavaScript/Java، اعلان‌ها، آلارم‌ها، ذخیره‌سازی و پارسر MT5 را حفظ کند.
 
+## توسعه، تست و انتشار نسخه‌های آزمایشی
+
+- دستورالعمل ایجنت‌های GitHub: [GitHub Project Phase Delivery Skill](.github/skills/github-project-phase-delivery/SKILL.md).
+- پس از تکمیل هر فاز، نسخه Preview با قالب `0.<phase>.0-preview.<sequence>` به‌صورت GitHub Prerelease منتشر می‌شود.
+- APK نسخه Preview از نوع Debug و بدون امضای Production است؛ نسخه نهایی امضاشده مسیر دستی و Secretهای امن جداگانه دارد.
+- جزئیات CI و انتشار: [Build and Test](docs/BUILD_AND_TEST.md).
+
 ## توسعه و تست
 
 تست پارسر اعلان MT5:
