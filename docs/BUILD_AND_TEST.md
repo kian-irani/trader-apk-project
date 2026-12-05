@@ -162,3 +162,10 @@
 - CSS structure and unique IDs: PASS.
 - Backup validation for habits and per-day habit logs: PASS.
 - Android Debug APK for this branch: pending merge-triggered CI.
+
+
+## JavaScript CI workflow
+- Added `.github/workflows/javascript-tests.yml`.
+- Runs on pushes to main, pull requests targeting main and manual dispatch.
+- Executes MT5, Planner, Sleep and Habits test suites with Node.js 20.
+- Full workflow run result: pending PR validation.
