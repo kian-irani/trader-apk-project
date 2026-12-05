@@ -1,6 +1,7 @@
 // Pure sleep logging and reporting helpers shared by Android WebView and tests.
 (function(root){
   function validMinute(value){const n=Number(value);return Number.isInteger(n)&&n>=0&&n<1440?n:null}
+  function preBedReminderStart(sleepMinute,lead){const sleep=Number(sleepMinute),minutes=Number(lead);return Number.isInteger(sleep)&&Number.isInteger(minutes)&&minutes>=0&&minutes<=1440?sleep-minutes:null}
   function durationMinutes(bedtime,wakeTime){
     const start=validMinute(bedtime),end=validMinute(wakeTime);
     if(start===null||end===null||start===end)return null;
@@ -71,7 +72,7 @@
     const minutes=rows.map(x=>x.entry.durationMinutes),qualities=rows.map(x=>x.entry.quality).filter(x=>x!==null);
     return {recordedDays:rows.length,averageMinutes:minutes.length?Math.round(minutes.reduce((a,b)=>a+b,0)/minutes.length):null,averageQuality:qualities.length?Math.round(qualities.reduce((a,b)=>a+b,0)/qualities.length*10)/10:null};
   }
-  const api={validMinute,durationMinutes,normalizeEntry,startSleep,getOpenEntry,recordWake,saveManual,setQuality,latestEntry,history,weeklySummary};
+  const api={validMinute,preBedReminderStart,durationMinutes,normalizeEntry,startSleep,getOpenEntry,recordWake,saveManual,setQuality,latestEntry,history,weeklySummary};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.Sleep=api;
 })(typeof window!=='undefined'?window:this);
