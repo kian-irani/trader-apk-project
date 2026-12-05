@@ -36,9 +36,9 @@ jobs:
         run: python scripts/sync_web_to_android.py --check
       - name: Check JavaScript syntax
         run: for f in web/*.js web/sw.js; do node --check "$f"; done
+      # GitHub Pages must be enabled once in Repository Settings > Pages.
+      # GITHUB_TOKEN cannot create repository-level Pages settings; do not request admin credentials.
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
