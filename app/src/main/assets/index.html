@@ -570,9 +570,10 @@ const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==u
 const SECTION_NAMES=['امروز','چک‌لیست','ژورنال','قوانین','پوزیشن','گزارش','تحلیل','روتین','عادت‌ها','ورزش'];
 const GROUPS=[{name:'خانه',sections:[0]},{name:'برنامه',sections:[7,8,9]},{name:'چک‌لیست',sections:[1]},{name:'ترید',sections:[2,3,4]},{name:'گزارش',sections:[5,6]}];
 const SECTION_GROUP=[0,2,3,3,3,4,4,1,1,1];
+let renderWorkouts=()=>{};
 function goSection(i){
  const g=SECTION_GROUP[i];
- for(let j=0;j<10;j++)$('s'+j).classList.toggle('on',i===j);if(i===8)renderHabits();if(i===9&&window.WorkoutUI)window.WorkoutUI.render();
+ for(let j=0;j<10;j++)$('s'+j).classList.toggle('on',i===j);if(i===8)renderHabits();if(i===9)renderWorkouts();
  [...$('nav').children].forEach((b,j)=>b.setAttribute('aria-selected',j===g));
  [...$('subnav').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
  $('subnav').hidden=GROUPS[g].sections.length===1;
@@ -1038,7 +1039,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(d
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if(!window.Native&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(P(rcfg().w)!==null)rbuild();
-renderToday();if(window.WorkoutUI)window.WorkoutUI.init({$:id=>document.getElementById(id),sto,mk,fa,dk});$('q_name').value=cfg.name;
+renderToday();if(window.WorkoutUI){const workoutUi=window.WorkoutUI.init({$:id=>document.getElementById(id),sto,mk,fa,dk});renderWorkouts=workoutUi.render} $('q_name').value=cfg.name;
 $('ob').hidden=!!(cfg.name||cfg.obx||sto('rtc'));$('o_w').value=rcfg().w;$('o_s').value=rcfg().s;$('o_b').value=cfg.bm;
 $('o_z').textContent='همه برنامه و یادآوری‌ها به وقت ایران (Asia/Tehran) است'+(Intl.DateTimeFormat().resolvedOptions().timeZone!==TZ?'؛ ساعت گوشی تو '+Intl.DateTimeFormat().resolvedOptions().timeZone+' است و اثری ندارد.':'.');
 $('o_no').onclick=()=>{cfg.obx=1;sto('cfg',cfg);$('ob').hidden=true};
