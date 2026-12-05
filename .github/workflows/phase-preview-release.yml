@@ -49,8 +49,10 @@ jobs:
             v[0-9]*.[0-9]*.[0-9]*-preview.[0-9]*) ;;
             *) echo "::error::Branch must be release/phase-N-vX.Y.Z-preview.N"; exit 1 ;;
           esac
+          PHASE="$(printf '%s' "$GITHUB_REF_NAME" | sed -E 's#^release/phase-([0-9]+)-v.*$#\\1#')"
           echo "tag=$VERSION" >> "$GITHUB_OUTPUT"
           echo "version_name=${VERSION#v}" >> "$GITHUB_OUTPUT"
+          echo "phase=$PHASE" >> "$GITHUB_OUTPUT"
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -101,15 +103,11 @@ jobs:
           APK_SHA256: ${{ steps.checksum.outputs.sha256 }}
         run: |
           APK="app/build/outputs/apk/debug/app-debug.apk"
-          NOTES="Phase preview build $VERSION_NAME
-
-          Source commit: $GITHUB_SHA
-          Workflow run: $GITHUB_RUN_ID
-          APK SHA-256: $APK_SHA256
-
-          This is an unsigned Debug APK for preview/testing only. It is not a production-signed release."
+          NOTES_FILE="docs/releases/phase-${{ steps.version.outputs.phase }}.md"
+          test -s "$NOTES_FILE" || { echo "::error::Missing phase release notes: $NOTES_FILE"; exit 1; }
+          { cat "$NOTES_FILE"; printf '\\n\\n---\\nSource commit: %s\\nWorkflow run: %s\\nAPK SHA-256: %s\\n\\nThis is an unsigned Debug APK for preview/testing only. It is not a production-signed release.\\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$APK_SHA256"; } > "$RUNNER_TEMP/release-notes.md"
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             echo "::error::Release $RELEASE_TAG already exists. Increment the preview sequence; never overwrite a published version."
             exit 1
           fi
-          gh release create "$RELEASE_TAG" "$APK#TraderJournal-preview.apk" app/build/outputs/apk/debug/SHA256SUMS.txt --title "Trader Journal $VERSION_NAME (Preview)" --notes "$NOTES" --prerelease --target "$GITHUB_SHA"
+          gh release create "$RELEASE_TAG" "$APK#TraderJournal-preview.apk" app/build/outputs/apk/debug/SHA256SUMS.txt --title "Trader Journal $VERSION_NAME (Preview)" --notes-file "$RUNNER_TEMP/release-notes.md" --prerelease --target "$GITHUB_SHA"
