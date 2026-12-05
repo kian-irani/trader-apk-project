@@ -403,7 +403,7 @@
 - [x] تنظیم اجرای تمام تست‌ها روی PR و Release: MT5، Dashboard، Planner، Sleep، Habits و Workouts؛ workflowهای PR و Release هر شش مجموعه را اجرا می‌کنند.
 - [x] افزودن اعتبارسنجی نحوی تمام فایل‌های JavaScript مستقل در CI با `node --check`.
 - [x] افزودن اعتبارسنجی ساختاری HTML/CSS در `tests/static-assets.js` و اتصال به JavaScript CI؛ اسکلت HTML، توازن تگ‌ها، شناسه‌های تکراری و آکولادهای CSS بررسی می‌شوند؛ نتیجه اجرای CI هنوز در انتظار است.
-- [x] افزودن Workflow اجرای `actionlint` برای تمام `.github/workflows/*.yml`؛ نتیجه اجرای CI هنوز در انتظار است.
+- [x] ادغام اجرای `actionlint` برای تمام `.github/workflows/*.yml` در `javascript-tests.yml`؛ نتیجه اجرای CI هنوز در انتظار است.
 - [x] اعتبارسنجی Gradle با ساخت واقعی Android Debug APK و اعتبارسنجی YAML پایه با اجرای موفق Workflowها.
 - [x] اطمینان از اینکه Android Debug APK بدون Secret ساخته می‌شود؛ PR run `47573043626` موفق و Artifact `15954724057` تولید شد.
 - [x] افزودن اعتبارسنجی وجود هر دو Secret و صحت Keystore/alias پیش از Gradle Release.
@@ -438,5 +438,5 @@
 - **CI main پس از ادغام:** JavaScript run `47573954309` PASS؛ Android Debug run `47573954214` PASS؛ Artifact `15954884079`.
 - **نسخه منتشرشده:** [v0.26.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.1)، run `47574052781`، source SHA `ac709595a175d955ac0b2a97c547c1a7768d84fa`، artifact `15955841310`، APK SHA-256 `efccad3c3a1f09213b950e7f4961ab47b8b4d75a27aa7e84633bdc6f8cd627d6`.
 - **وضعیت PHASE 26:** اصلاح ریشه‌ای CI، PR/Push gates و انتشار Preview انجام شد؛ دو مورد باقی است: Lint خودکار HTML/CSS و Workflow، و Security/Dependency scan. فاز هنوز Done اعلام نمی‌شود.
-- **اقدام بعدی دقیق:** PR فاز 26 را باز کن؛ تمام شش تست JavaScript به‌علاوه `tests/static-assets.js`، Android Debug Build، `actionlint`، CodeQL برای دو زبان و Dependency Review را بررسی کن. هر خطا/هشدار را با لاگ واقعی رفع کن؛ ادغام فقط پس از سبزشدن تمام checkها. پس از ادغام، Preview اصلاحی `v0.26.0-preview.2` منتشر و نتیجه در Plan ثبت شود.
+- **اقدام بعدی دقیق:** PR #21 را با اجرای مجدد پس از Commitهای اصلاحی بررسی کن؛ JavaScript + `tests/static-assets.js` + `actionlint`، Android Debug و CodeQL دو زبان باید سبز شوند. Dependency Review فعلاً به‌علت خاموش/غیرفعال‌بودن Dependency Graph پشتیبانی نمی‌شود؛ این محدودیت را مستند نگه دار و تا فراهم‌شدن مسیر اسکن جایگزین ادغام نکن. پس از سبزشدن checkهای قابل اجرا، ادغام و Preview اصلاحی `v0.26.0-preview.2` را منتشر کن.
 - **پس از تکمیل PHASE 26:** اولین تسک باز PHASE 07 در `app/src/main/assets/workouts.js`، اتصال مدل تمرین به UI و Backup/Restore است.
