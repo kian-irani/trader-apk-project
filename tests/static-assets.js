@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 
 const htmlPath = 'app/src/main/assets/index.html';
 const html = fs.readFileSync(htmlPath, 'utf8');
+const androidShell = fs.readFileSync('app/src/main/java/ir/trader/journal/MainActivity.java', 'utf8');
 
 assert.match(html, /^\s*<!doctype html>/i, 'index.html must declare an HTML doctype');
 
@@ -116,4 +117,18 @@ assert.match(html, /Native\.sectionChanged\(i\)/,
 assert.match(html, /window\.TraderApp=\{navigate:goSection/,
   'the native shell must use the explicit, bounded navigation bridge');
 
-console.log('Static HTML/CSS and Android navigation bridge checks passed.');
+// Native Android shell must use drawn icons, touch feedback and semantic labels.
+assert.match(androidShell, /class NavIcon extends View/,
+  'bottom navigation must use purpose-drawn Android icons, not text glyphs');
+assert.match(androidShell, /new RippleDrawable/,
+  'native navigation items must provide Android touch feedback');
+assert.match(androidShell, /setContentDescription\(NAV_LABELS\[i\]/,
+  'native navigation items must expose accessible labels');
+assert.match(androidShell, /new TextView\[5\]/,
+  'the five primary navigation destinations must remain available');
+assert.match(androidShell, /46px!important/,
+  'Android content controls must preserve comfortable touch targets');
+assert.match(androidShell, /sectionChanged\(int section\)/,
+  'the native shell must expose the section synchronization bridge');
+
+console.log('Static HTML/CSS and Android native-shell checks passed.');
