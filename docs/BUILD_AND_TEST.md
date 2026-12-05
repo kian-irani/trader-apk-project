@@ -126,3 +126,15 @@
 - MT5 parser tests: PASS.
 - Inline JavaScript syntax and CSS structure: PASS.
 - Device alarm/persistence QA remains in PHASE 24; Notification Snooze remains in PHASE 20.
+
+
+## PHASE 05 sleep tracking checks
+- Sleep helper tests: PASS (14/14).
+- Planner helper tests: PASS (26/26).
+- MT5 parser tests: PASS.
+- Inline app JavaScript syntax: PASS.
+- CSS structure and unique IDs: PASS.
+- Overnight duration and manual correction: PASS.
+- Sleep records and configurable pre-bed reminder are included in Backup/Restore.
+- Android Debug APK for this branch: pending merge-triggered CI.
+- Device wake/alarm delivery QA: PHASE 24.
