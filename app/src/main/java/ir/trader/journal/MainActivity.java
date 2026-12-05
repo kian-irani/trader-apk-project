@@ -5,8 +5,13 @@ import android.app.Activity;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
@@ -36,7 +41,9 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> picker;
     private String pendingSave;
     private TextView toolbarTitle;
-    private final TextView[] navItems = new TextView[5];
+    private final TextView[] navLabels = new TextView[5];
+    private final NavIcon[] navIcons = new NavIcon[5];
+    private final LinearLayout[] navContainers = new LinearLayout[5];
     private int currentSection = 0;
     private static final int[] NAV_DESTINATIONS = {0, 7, 1, 2, 5};
     private static final String[] NAV_LABELS = {"⌂\nخانه", "▦\nبرنامه", "☷\nچک‌لیست", "↗\nترید", "▤\nگزارش"};
@@ -54,6 +61,7 @@ public class MainActivity extends Activity {
         appBar.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         appBar.setPadding(dp(20), dp(10), dp(20), dp(10));
         appBar.setBackgroundColor(Color.rgb(17, 30, 44));
+        appBar.setElevation(dp(3));
         toolbarTitle = new TextView(this);
         toolbarTitle.setText("خانه");
         toolbarTitle.setTextColor(Color.rgb(231, 240, 247));
@@ -62,10 +70,10 @@ public class MainActivity extends Activity {
         toolbarTitle.setTextDirection(View.TEXT_DIRECTION_RTL);
         toolbarTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         appBar.addView(toolbarTitle, new LinearLayout.LayoutParams(-1, -2));
-        shell.addView(appBar, new LinearLayout.LayoutParams(-1, dp(58)));
+        shell.addView(appBar, new LinearLayout.LayoutParams(-1, dp(62)));
         web = new WebView(this);
         shell.addView(web, new LinearLayout.LayoutParams(-1, 0, 1f));
-        shell.addView(buildBottomNavigation(), new LinearLayout.LayoutParams(-1, dp(66)));
+        shell.addView(buildBottomNavigation(), new LinearLayout.LayoutParams(-1, dp(76)));
         setContentView(shell);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -155,24 +163,122 @@ public class MainActivity extends Activity {
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER);
         bar.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        bar.setPadding(dp(8), dp(6), dp(8), dp(6));
+        bar.setPadding(dp(8), dp(7), dp(8), dp(7));
         bar.setBackgroundColor(Color.rgb(17, 30, 44));
-        for (int i = 0; i < NAV_LABELS.length; i++) {
+        bar.setElevation(dp(8));
+        for (int i = 0; i < NAV_DESTINATIONS.length; i++) {
             final int index = i;
-            TextView item = new TextView(this);
-            item.setText(NAV_LABELS[i]);
+            LinearLayout item = new LinearLayout(this);
+            item.setOrientation(LinearLayout.VERTICAL);
             item.setGravity(Gravity.CENTER);
-            item.setTextSize(11);
-            item.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-            item.setPadding(dp(4), dp(4), dp(4), dp(4));
+            item.setPadding(dp(3), dp(3), dp(3), dp(3));
             item.setClickable(true);
             item.setFocusable(true);
+            item.setContentDescription(NAV_LABELS[i].replace("\\n", " "));
+            GradientDrawable mask = rounded(Color.WHITE, 14);
+            item.setBackground(new RippleDrawable(
+                    ColorStateList.valueOf(Color.argb(42, 55, 214, 190)), null, mask));
             item.setOnClickListener(v -> navigateToSection(NAV_DESTINATIONS[index]));
-            navItems[i] = item;
-            bar.addView(item, new LinearLayout.LayoutParams(0, -1, 1f));
+
+            NavIcon icon = new NavIcon(i);
+            item.addView(icon, new LinearLayout.LayoutParams(dp(25), dp(25)));
+            TextView label = new TextView(this);
+            label.setText(NAV_LABELS[i].substring(NAV_LABELS[i].indexOf("\\n") + 1));
+            label.setTextSize(10);
+            label.setGravity(Gravity.CENTER);
+            label.setSingleLine(true);
+            label.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+            LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, dp(18));
+            labelParams.topMargin = dp(2);
+            item.addView(label, labelParams);
+
+            navContainers[i] = item;
+            navIcons[i] = icon;
+            navLabels[i] = label;
+            bar.addView(item, new LinearLayout.LayoutParams(0,
+                    LinearLayout.LayoutParams.MATCH_PARENT, 1f));
         }
         updateNativeNavigation(0);
         return bar;
+    }
+
+    private final class NavIcon extends View {
+        private final int kind;
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private boolean active;
+
+        NavIcon(int kind) {
+            super(MainActivity.this);
+            this.kind = kind;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(dp(1.9f));
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+        }
+
+        void setActive(boolean value) {
+            if (active != value) {
+                active = value;
+                invalidate();
+            }
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            paint.setColor(active ? Color.rgb(55, 214, 190) : Color.rgb(145, 167, 186));
+            float cx = getWidth() / 2f, cy = getHeight() / 2f;
+            float u = dp(1f);
+            canvas.save();
+            canvas.translate(cx - 11 * u, cy - 11 * u);
+            switch (kind) {
+                case 0: { // Home
+                    Path roof = new Path();
+                    roof.moveTo(2*u, 10*u); roof.lineTo(11*u, 2*u); roof.lineTo(20*u, 10*u);
+                    canvas.drawPath(roof, paint);
+                    canvas.drawRoundRect(5*u, 9*u, 17*u, 20*u, 2*u, 2*u, paint);
+                    canvas.drawLine(10*u, 20*u, 10*u, 14*u, paint);
+                    break;
+                }
+                case 1: { // Planner
+                    canvas.drawRoundRect(2*u, 4*u, 20*u, 20*u, 2*u, 2*u, paint);
+                    canvas.drawLine(2*u, 9*u, 20*u, 9*u, paint);
+                    canvas.drawLine(7*u, 2*u, 7*u, 6*u, paint);
+                    canvas.drawLine(15*u, 2*u, 15*u, 6*u, paint);
+                    canvas.drawLine(6*u, 13*u, 9*u, 13*u, paint);
+                    canvas.drawLine(13*u, 13*u, 16*u, 13*u, paint);
+                    break;
+                }
+                case 2: { // Checklist
+                    for (int k = 0; k < 3; k++) {
+                        float y = (5 + k*7) * u;
+                        canvas.drawRoundRect(2*u, y-2*u, 6*u, y+2*u, 1*u, 1*u, paint);
+                        canvas.drawLine(10*u, y, 20*u, y, paint);
+                    }
+                    break;
+                }
+                case 3: { // Trading
+                    canvas.drawLine(3*u, 19*u, 3*u, 4*u, paint);
+                    canvas.drawLine(10*u, 19*u, 10*u, 2*u, paint);
+                    canvas.drawLine(17*u, 19*u, 17*u, 7*u, paint);
+                    canvas.drawLine(1*u, 19*u, 21*u, 19*u, paint);
+                    canvas.drawLine(1*u, 8*u, 5*u, 5*u, paint);
+                    canvas.drawLine(5*u, 5*u, 8*u, 8*u, paint);
+                    canvas.drawLine(8*u, 8*u, 13*u, 3*u, paint);
+                    canvas.drawLine(13*u, 3*u, 18*u, 6*u, paint);
+                    break;
+                }
+                default: { // Reports
+                    canvas.drawLine(2*u, 20*u, 20*u, 20*u, paint);
+                    canvas.drawRoundRect(3*u, 12*u, 7*u, 19*u, 1*u, 1*u, paint);
+                    canvas.drawRoundRect(9*u, 7*u, 13*u, 19*u, 1*u, 1*u, paint);
+                    canvas.drawRoundRect(15*u, 3*u, 19*u, 19*u, 1*u, 1*u, paint);
+                    break;
+                }
+            }
+            canvas.restore();
+        }
     }
 
     private int groupForSection(int section) {
@@ -193,12 +299,16 @@ public class MainActivity extends Activity {
         currentSection = Math.max(0, Math.min(9, section));
         if (toolbarTitle != null) toolbarTitle.setText(titleForSection(currentSection));
         int selected = groupForSection(currentSection);
-        for (int i = 0; i < navItems.length; i++) {
-            TextView item = navItems[i];
-            if (item == null) continue;
+        for (int i = 0; i < navContainers.length; i++) {
+            if (navContainers[i] == null) continue;
             boolean active = i == selected;
-            item.setTextColor(active ? Color.rgb(7, 42, 43) : Color.rgb(145, 167, 186));
-            item.setBackground(active ? rounded(Color.rgb(37, 198, 181), 13) : null);
+            navLabels[i].setTextColor(active ? Color.rgb(75, 226, 204) : Color.rgb(145, 167, 186));
+            navIcons[i].setActive(active);
+            navContainers[i].setBackground(active
+                    ? rounded(Color.rgb(27, 65, 68), 14)
+                    : new RippleDrawable(ColorStateList.valueOf(Color.argb(42, 55, 214, 190)),
+                            null, rounded(Color.WHITE, 14)));
+            navContainers[i].setSelected(active);
         }
     }
 
