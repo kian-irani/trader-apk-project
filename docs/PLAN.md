@@ -768,5 +768,11 @@
 - تست رگرسیون عنوان‌ها: Commit `2f18ab82938c1a64568e73d0a345d5a30232b1b9`.
 - محدودسازی payload Bridge به حداکثر 4096 کاراکتر: Commit `d4ea8bb29c4f1cc997178140f2e036d5f55659ce`؛ assertion تست در Commit `ca5dda203be5e37ec746700b4f6f61208b3b37f4`.
 - JavaScript Tests run `47584455544`: PASS؛ Web PWA run `47584455527`: PASS؛ Android Debug run `47584455509`: PASS؛ Artifact `15959678239` موجود.
-- CodeQL run `47584455550`: تحلیل JavaScript PASS؛ Java/Kotlin در زمان ثبت گزارش هنوز در حال اجراست.
+- CodeQL run `47584455550`: هر دو تحلیل Java/Kotlin و JavaScript/TypeScript PASS.
 - Device QA همچنان باز است؛ این اصلاحات فقط متون عنوان را تغییر داده‌اند و هیچ داده یا handler تغییر نکرده است.
+
+### تأیید نهایی امنیت و CI اصلاح سربرگ‌ها — 2026-12-06
+- CodeQL run `47584455550` تکمیل شد؛ تحلیل Java/Kotlin و JavaScript/TypeScript هر دو PASS.
+- head کد `ca5dda203be5e37ec746700b4f6f61208b3b37f4`: JavaScript `47584455544` PASS؛ Web PWA `47584455527` PASS؛ Android Debug `47584455509` PASS؛ CodeQL `47584455550` PASS.
+- Artifact `15959678239` از run `47584455509` موجود و منقضی‌نشده است.
+- Device QA همچنان باز و PR #33 همچنان Draft است.

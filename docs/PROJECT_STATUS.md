@@ -173,5 +173,11 @@
 - فقط متن H2 تغییر کرد؛ شناسه‌ها، handlerها، storage و داده‌ها دست‌نخورده‌اند.
 - Bridge داشبورد نیز محدودیت 4096 کاراکتری برای payload دارد.
 - JavaScript Tests run `47584455544`, Web PWA run `47584455527`, Android Debug run `47584455509` همگی PASS؛ Artifact `15959678239` موجود.
-- CodeQL run `47584455550`: JavaScript PASS؛ Java/Kotlin هنوز در حال اجرا هنگام ثبت.
+- CodeQL run `47584455550`: JavaScript و Java/Kotlin هر دو PASS.
 - Device QA هنوز انجام نشده و PR #33 Draft باقی می‌ماند.
+
+
+### نتیجه نهایی CodeQL — 2026-12-06
+- CodeQL run `47584455550`: هر دو Job تحلیل Java/Kotlin و JavaScript/TypeScript با conclusion برابر success تکمیل شدند.
+- آخرین head کد با CI کامل `ca5dda203be5e37ec746700b4f6f61208b3b37f4`؛ Artifact `15959678239` موجود است.
+- PR #33 باز و Draft است؛ Device QA و مهاجرت سایر صفحات همچنان باز هستند.

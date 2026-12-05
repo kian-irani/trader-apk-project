@@ -298,4 +298,9 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - JavaScript syntax/unit tests: **PASS**, run [47584455544](https://github.com/kian-irani/trader-apk-project/actions/runs/47584455544).
 - Web PWA/mirror validation: **PASS**, run [47584455527](https://github.com/kian-irani/trader-apk-project/actions/runs/47584455527).
 - Android Debug APK: **PASS**, run [47584455509](https://github.com/kian-irani/trader-apk-project/actions/runs/47584455509); artifact ID `15959678239`.
-- CodeQL run `47584455550`: JavaScript analysis PASS; Java/Kotlin analysis pending at documentation time.
+- CodeQL run `47584455550`: **PASS** for both Java/Kotlin and JavaScript/TypeScript.
+
+
+### PHASE 29 CodeQL completion
+- CodeQL run [47584455550](https://github.com/kian-irani/trader-apk-project/actions/runs/47584455550): Java/Kotlin and JavaScript/TypeScript analyses both **PASS**.
+- Verified code head: `ca5dda203be5e37ec746700b4f6f61208b3b37f4`; Debug APK artifact `15959678239` is available and not expired.
