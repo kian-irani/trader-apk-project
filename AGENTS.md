@@ -2,6 +2,10 @@
 
 This repository is the Life & Trading Assistant project (current Android app: Trader Journal).
 
+## Reusable agent skill
+
+Before any GitHub maintenance, read `.github/skills/github-project-phase-delivery/SKILL.md`. It is the reusable operating procedure for session recovery, Plan-first implementation, commit discipline, phase completion, versioned preview releases and handoff. `docs/PLAN.md` remains the live task board and overrides no evidence from the current repository/CI.
+
 ## Mandatory source of truth (read at the start of every session)
 1. `docs/PLAN.md` — executable task board, mandatory agent protocol, phase checkboxes and next-session handoff.
 2. `docs/MASTER_ROADMAP.md` — complete product scope and acceptance criteria for all phases.
@@ -36,6 +40,7 @@ If documents disagree, do not silently guess: inspect source, tests and latest G
 - Every phase and subtask in `docs/MASTER_ROADMAP.md` must have an executable checklist in `docs/PLAN.md`.
 - A phase is complete only when its acceptance criteria, tests, integration and required documentation are complete.
 - At phase completion, update `PLAN.md`, `PROJECT_STATUS.md`, `FEATURES.md`, `ARCHITECTURE.md`, `BUILD_AND_TEST.md`, and where relevant `README.md`, `ROADMAP.md`, design/data-model docs and release notes.
+- After each completed phase, publish a versioned GitHub prerelease containing a clearly labelled unsigned Debug APK preview; record tag, source SHA, run, artifact, checksum and URL. Never overwrite a published version. Production-signed Release remains a separate manual workflow and requires secure Actions Secrets.
 - Correct stale claims, broken Markdown, wrong test counts, obsolete run IDs and inaccurate feature states when encountered.
 - End every session by updating the handoff in `docs/PLAN.md`: branch, latest commit, PR/status, changed files, test results, blockers and exact next task.
 
