@@ -691,7 +691,7 @@ function genDay(di,W,S,a,b,u,v,wk,br=30){const B=[],add=(s,e,t,win,n)=>{if(e-s>=
   add(v+30,v+60,'پیاده‌روی و استراحت');
   add(v+60,1230,'خانواده و وقت آزاد');
   add(1230,1260,'شام',0,FOOD[2]);add(1260,1320,'سرگرمی و تفریح');
-  add(1320,1365,'آموزش و بک‌تست');add(1365,S-30,'مرور ژورنال و برنامه فردا');}
+  add(1320,1365,'آموزش و بک‌تست');add(1365,S-br,'مرور ژورنال و برنامه فردا');}
  const bedStart=Sleep.preBedReminderStart(S,br);if(bedStart!==null)add(bedStart,S,'آماده شدن برای خواب',0,'یادآوری '+br+' دقیقه قبل از خواب · هدف '+hm(S));return B}
 function rparse(c,di){const W=P(c.w),S0=P(c.s),a=P(c.l1),b=P(c.l2),u=P(c.u1),v=P(c.u2);if([W,S0,a,b,u,v].some(x=>x===null))return null;const S=S0<=W?S0+1440:S0,wk=[...c.wk].filter(x=>DN.includes(x)).map(x=>DN.indexOf(x)),gym=wk.includes(di),sleepCfg=sto('sleepSettings')||{},br=Number.isInteger(Number(sleepCfg.bedReminder))?Number(sleepCfg.bedReminder):30;
  const B=genDay(di,W,S,a,b,u,v,wk,br);
