@@ -25,3 +25,15 @@
 - Release signing must remain separate from Debug and must not require secrets for local/debug validation.
 - Never commit a keystore, password, token, or encoded signing key.
 - UI source review is valid for implementation planning; device/emulator rendering is an additional QA layer, not a prerequisite for continuing code work.
+
+
+## UI foundation branch validation (2026-12-05)
+Branch: ui/design-system-refresh
+
+- MT5 parser suite: PASS; all reported cases passed (recognized event formats, order/deal linking, SL/TP changes, duplicate delivery, account masking, pending orders, partial close, missing entry and unknown text).
+- Inline JavaScript syntax compilation: PASS.
+- CSS block brace balance and style-tag structure: PASS.
+- Existing eight content sections remain present: PASS.
+- MT5 parser file unchanged from main: PASS.
+- Android Debug APK build: NOT RUN in this environment; must be verified by Android-capable CI before integration.
+- Device/emulator visual QA: NOT RUN; source-level responsive/RTL checks are not a substitute for runtime rendering.
