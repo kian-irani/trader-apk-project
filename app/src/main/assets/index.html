@@ -754,7 +754,7 @@ function saveManualSleep(){
  if(!sto('sleepLog',res.log)){$('sleepMsg').textContent='ذخیره اطلاعات خواب ممکن نشد.';return}
  $('sleepMsg').textContent='اطلاعات خواب ذخیره / اصلاح شد.';renderSleep(true);
 }
-$('sleepStart').onclick=sleepStartNow;$('sleepWake').onclick=sleepWakeNow;$('sleepSave').onclick=saveManualSleep;$('sleepDate').onchange=()=>renderSleep(true);$('sleepReminder').onchange=()=>{const v=Number($('sleepReminder').value),cfg=sto('sleepSettings')||{};cfg.bedReminder=v;if(!sto('sleepSettings',cfg)){$('sleepMsg').textContent='ذخیره تنظیم یادآوری خواب ممکن نشد.';return}rbuild();renderPlannerWeek();syncAlarms();$('sleepMsg').textContent=v?'یادآوری آماده‌سازی خواب به‌روز شد.':'یادآوری پیش از خواب خاموش شد.'};
+$('sleepStart').onclick=sleepStartNow;$('sleepWake').onclick=sleepWakeNow;$('sleepSave').onclick=saveManualSleep;$('sleepDate').onchange=()=>renderSleep(true);$('sleepReminder').onchange=()=>{const v=Number($('sleepReminder').value),cfg=sto('sleepSettings')||{};cfg.bedReminder=v;if(!sto('sleepSettings',cfg)){$('sleepMsg').textContent='ذخیره تنظیم یادآوری خواب ممکن نشد.';return}rbuild();renderToday();renderPlannerWeek();syncAlarms();$('sleepMsg').textContent=v?'یادآوری آماده‌سازی خواب به‌روز شد.':'یادآوری پیش از خواب خاموش شد.'};
 
 const PRIORITY_LABEL={critical:'ضروری',high:'مهم',normal:'معمولی',low:'کم'};
 const CATEGORY_LABEL={personal:'شخصی',health:'سلامت',exercise:'ورزش',study:'مطالعه',trading:'ترید',family:'خانواده',finance:'مالی',other:'سایر'};
