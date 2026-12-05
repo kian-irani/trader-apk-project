@@ -29,6 +29,10 @@
     });
     return out;
   }
+  function validateLog(input){
+    if(!input||typeof input!=='object'||Array.isArray(input))return false;
+    return Object.entries(input).every(([date,items])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&items&&typeof items==='object'&&!Array.isArray(items)&&Object.values(items).every(entry=>normalizeLogEntry(entry)!==null));
+  }
   function logEntry(log,date,habitId,entry){
     if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!habitId)return null;
     const item=normalizeLogEntry(entry);if(!item)return null;
@@ -36,7 +40,7 @@
   }
   function statusForDay(habit,log,date,dayIndex,todayDate){
     if(!habit||!habit.days.includes(dayIndex))return 'rest';
-    const entry=normalizeLog(log)[date]&&normalizeLog(log)[date][habit.id];
+    const data=normalizeLog(log),entry=data[date]&&data[date][habit.id];
     if(entry)return entry.status;
     return todayDate&&date<todayDate?'missed':'planned';
   }
@@ -79,6 +83,6 @@
     });
     return Object.values(months).sort((a,b)=>b.month.localeCompare(a.month));
   }
-  const api={CATEGORIES,TYPES,STATUSES,normalizeHabit,normalizeLogEntry,normalizeLog,logEntry,statusForDay,streak,stats,monthlyTrend};
+  const api={CATEGORIES,TYPES,STATUSES,normalizeHabit,normalizeLogEntry,normalizeLog,validateLog,logEntry,statusForDay,streak,stats,monthlyTrend};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Habits=api;
 })(typeof window!=='undefined'?window:this);
