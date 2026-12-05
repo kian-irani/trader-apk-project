@@ -1,6 +1,6 @@
 // UI adapter for the pure workout model. Keeps DOM work separate from workout rules.
 (function(root){
-  function asciiDigits(value){return String(value===undefined?'':value).replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))).replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)));}
+  function asciiDigits(value){return String(value===undefined?'':value).replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))).replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/٫/g,'.').replace(/٬/g,'');}
   function numberList(value,min,max){
     const parts=asciiDigits(value).split(/[,،]/).map(x=>x.trim());
     if(!parts.length||parts.some(x=>x===''))return null;
