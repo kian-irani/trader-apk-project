@@ -660,13 +660,13 @@ function rparse(c,di){const W=P(c.w),S0=P(c.s),a=P(c.l1),b=P(c.l2),u=P(c.u1),v=P
  const B=genDay(di,W,S,a,b,u,v,wk);
  const T=[];c.t.split('\n').forEach(l=>{const p=l.split('|').map(x=>x.trim());if(p.length<4)return;const s=P(p[2]),e=P(p[3]);if(s===null||e===null)return;const ds=/هر/.test(p[1])?[0,1,2,3,4,5,6]:[...p[1]].filter(x=>DN.includes(x)).map(x=>DN.indexOf(x));if(ds.includes(di))T.push([s,e<=s?e+1440:e,p[0],0,'',1])});
  T.push(...Planner.tasksForDay(sto('tasks')||[],di));return{B,T,W,S,sl:((W-S0)%1440+1440)%1440/60,win:di<2?[]:[[a,b],[u,v]],wk,gym}}
-function renderToday(){const r=rparse(rcfg(),wdi(dk(Date.now())));if(!r){$('sumSleep').textContent='تنظیم نشده';$('sumActivities').textContent='۰';return}S=r.B.concat(r.T).sort((x,y)=>x[0]-y[0]).map(x=>[x[0],x[2],x[4],x[3],x[1]]);const summary=Dashboard.getSummary({plannedSleepHours:r.sl,activityCount:S.length,sessionIndex:winOf(nowM()),sessionNames:WN,marketClosed:CLOSED});$('sumSleep').textContent=summary.sleepHours===null?'تنظیم نشده':fa(ro(summary.sleepHours))+' ساعت';$('sumActivities').textContent=fa(summary.activityCount)+' فعالیت';$('sumSession').textContent=summary.sessionLabel;
+function renderToday(){const day=dk(Date.now()),overrides=getTaskOverrides()[day]||{},r=rparse(rcfg(),wdi(day));if(!r){$('sumSleep').textContent='تنظیم نشده';$('sumActivities').textContent='۰';return}const rows=Planner.applyOverrides(r.B.concat(r.T),overrides);S=rows.map(x=>[x[0],x[2],x[4],x[3],x[1]]);const summary=Dashboard.getSummary({plannedSleepHours:r.sl,activityCount:S.length,sessionIndex:winOf(nowM()),sessionNames:WN,marketClosed:CLOSED});$('sumSleep').textContent=summary.sleepHours===null?'تنظیم نشده':fa(ro(summary.sleepHours))+' ساعت';$('sumActivities').textContent=fa(summary.activityCount)+' فعالیت';$('sumSession').textContent=summary.sessionLabel;
  $('sched').textContent='';S.forEach(x=>{const d=mk('div','row'+(x[3]?' trade':''));d.appendChild(mk('span','t',hm(x[0])+'–'+hm(x[4])));const t=mk('span','',x[1]);if(x[2]){const n=mk('small','',x[2]);n.style.cssText='display:block;color:var(--mute);font-weight:400;font-size:13px';t.appendChild(n)}d.appendChild(t);$('sched').appendChild(d)});
  $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:''}
 function rbuild(){const c=rcfg(),di=wdi(dk(Date.now())),r=rparse(c,di);if(!r){$('q_out').textContent='ساعت‌ها کامل نیست.';return}
  const W=[];if(r.sl<7)W.push('خواب فقط '+fa(ro(r.sl))+' ساعت است؛ هدف ۷ تا ۷٫۵ ساعت.');r.T.forEach(t=>{r.win.forEach(w=>{if(t[0]<w[1]&&t[1]>w[0])W.push('«'+t[2]+'» با پنجره معاملاتی ('+TH(w[0])+'–'+TH(w[1])+') تداخل دارد.')});if(t[0]<r.W)W.push('«'+t[2]+'» قبل از بیداری است.');if(t[1]>r.S-30)W.push('«'+t[2]+'» با آماده‌سازی خواب تداخل دارد.')});
  if(r.wk.length>4)W.push('بیش از ۴ جلسه تمرین قدرتی در هفته؛ ریکاوری را بررسی کن.');if(r.wk.length>0&&r.wk.length>=7)W.push('هیچ روز استراحت کاملی نیست.');
- RB=r.B.concat(r.T).sort((x,y)=>x[0]-y[0]);Planner.findConflicts(RB).slice(0,4).forEach(([a,b])=>W.push('تداخل زمانی: «'+a[2]+'» با «'+b[2]+'».'));$('q_warn').hidden=!W.length;$('q_warn').textContent=W.join(' ');const d=dk(Date.now()),st=sto('rtd'+d)||{},o=$('q_out');o.textContent='';let done=0;
+ const d=dk(Date.now()),overrides=getTaskOverrides()[d]||{},st=sto('rtd'+d)||{},o=$('q_out');RB=Planner.applyOverrides(r.B.concat(r.T),overrides);Planner.findConflicts(RB).slice(0,4).forEach(([a,b])=>W.push('تداخل زمانی: «'+a[2]+'» با «'+b[2]+'».'));$('q_warn').hidden=!W.length;$('q_warn').textContent=W.join(' ');o.textContent='';let done=0;
  const rawStatuses=sto('rtst'+d),statuses=rawStatuses&&typeof rawStatuses==='object'&&!Array.isArray(rawStatuses)?rawStatuses:{};
  RB.forEach(x=>{const k=Planner.taskKey(x),row=mk('div','planner-check-row'),l=mk('label','ck bl'+(x[4]?' tk2':'')+(x[3]?' win':'')),cb=mk('input'),status=mk('select','planner-status');cb.type='checkbox';const currentStatus=Planner.normalizeStatus(statuses[k],!!st[k]);cb.checked=currentStatus==='done';if(cb.checked)done++;cb.onchange=()=>{st[k]=cb.checked;statuses[k]=cb.checked?'done':'planned';sto('rtd'+d,st);sto('rtst'+d,statuses);rbuild()};l.appendChild(cb);l.appendChild(mk('span','t',TH(x[0])+'–'+TH(x[1])));l.appendChild(mk('span','',x[2]));if(x[4])l.title=x[4];[['planned','برنامه‌ریزی‌شده'],['started','شروع‌شده'],['done','انجام‌شده'],['skipped','ردشده'],['cancelled','لغوشده'],['rescheduled','زمان‌بندی‌مجدد']].forEach(([v,label])=>{const op=mk('option','',label);op.value=v;status.appendChild(op)});status.value=currentStatus;status.onchange=()=>{statuses[k]=status.value;st[k]=status.value==='done';sto('rtd'+d,st);sto('rtst'+d,statuses);rbuild()};row.appendChild(l);row.appendChild(status);o.appendChild(row)});
  $('q_pg').textContent=fa(done)+'/'+fa(RB.length)+' · '+fa(Math.round(done/RB.length*100))+'٪'}
@@ -674,6 +674,33 @@ const PRIORITY_LABEL={critical:'ضروری',high:'مهم',normal:'معمولی',
 const CATEGORY_LABEL={personal:'شخصی',health:'سلامت',exercise:'ورزش',study:'مطالعه',trading:'ترید',family:'خانواده',finance:'مالی',other:'سایر'};
 let editingPlannerTask=null;
 const plannerTasks=()=>{const v=sto('tasks');return Array.isArray(v)?v.map(t=>Planner.normalizeTask(t,t&&t.id)).filter(Boolean):[]};
+const getTaskOverrides=()=>{const v=sto('taskOverrides');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}};
+function rescheduleTaskToday(t){
+ const day=dk(Date.now()),r=rparse(rcfg(),wdi(day)),key='task:'+t.id;
+ if(!r){$('plannerMsg').textContent='برنامه امروز کامل نیست.';return}
+ const statuses=sto('rtst'+day)||{},done=sto('rtd'+day)||{};
+ if(done[key]||statuses[key]==='done'||statuses[key]==='cancelled'){$('plannerMsg').textContent='فعالیت انجام‌شده یا لغوشده قابل تعویق نیست.';return}
+ const all=getTaskOverrides(),today=all[day]||{},rows=Planner.applyOverrides(r.B.concat(r.T),today),row=rows.find(x=>x[6]===t.id);
+ if(!row){$('plannerMsg').textContent='این فعالیت برای امروز برنامه‌ریزی نشده است.';return}
+ const start=Math.max(Number(row[0])||0,nowM())+15;
+ if(start>2879){$('plannerMsg').textContent='زمان جدید خارج از بازه مجاز است.';return}
+ today[t.id]={start};all[day]=today;
+ if(!sto('taskOverrides',all)){$('plannerMsg').textContent='ذخیره زمان جدید ممکن نشد.';return}
+ statuses[key]='rescheduled';done[key]=false;
+ if(!sto('rtst'+day,statuses)||!sto('rtd'+day,done)){$('plannerMsg').textContent='وضعیت فعالیت ذخیره نشد.';return}
+ $('plannerMsg').textContent='زمان امروز ۱۵ دقیقه به تعویق افتاد؛ یادآوری یک‌باره نیز تنظیم شد.';
+ renderPlannerTasks();renderToday();rbuild();syncAlarms();tick();
+}
+function resetTaskOverrideToday(t){
+ const day=dk(Date.now()),all=getTaskOverrides(),today=all[day]||{},key='task:'+t.id;
+ if(!today[t.id])return;
+ delete today[t.id];if(Object.keys(today).length)all[day]=today;else delete all[day];
+ if(!sto('taskOverrides',all)){$('plannerMsg').textContent='بازگردانی زمان ذخیره نشد.';return}
+ const statuses=sto('rtst'+day)||{},done=sto('rtd'+day)||{};statuses[key]='planned';done[key]=false;sto('rtst'+day,statuses);sto('rtd'+day,done);
+ $('plannerMsg').textContent='زمان اصلی فعالیت برای امروز بازگردانده شد.';
+ renderPlannerTasks();renderToday();rbuild();syncAlarms();tick();
+}
+
 const plannerTime=m=>{m=((Number(m)%1440)+1440)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 function resetPlannerForm(){editingPlannerTask=null;$('ptitle').value='';$('pstart').value='08:00';$('pduration').value='30';$('ppriority').value='normal';$('pcategory').value='personal';$('preminder').value='5';$('pnotes').value='';for(let i=0;i<7;i++)$('pday'+i).checked=i===wdi(dk(Date.now()));$('psave').textContent='افزودن فعالیت';$('pcancel').hidden=true}
 function renderPlannerTasks(){
@@ -686,10 +713,10 @@ function renderPlannerTasks(){
   const cb=mk('input');cb.type='checkbox';cb.checked=t.enabled!==false;cb.onchange=()=>{const a=plannerTasks(),i=a.findIndex(x=>x.id===t.id);if(i<0)return;a[i].enabled=cb.checked;if(!sto('tasks',a)){$('plannerMsg').textContent='ذخیره وضعیت فعالیت ممکن نشد.';renderPlannerTasks();return}renderPlannerTasks();renderToday();rbuild();syncAlarms()};
   toggle.appendChild(cb);toggle.appendChild(mk('span','',cb.checked?'فعال':'غیرفعال'));
   head.appendChild(title);head.appendChild(toggle);card.appendChild(head);
-  const meta=mk('div','planner-task-meta',plannerTime(t.start)+'–'+plannerTime(t.start+t.duration)+' · '+t.duration+' دقیقه · '+t.days.map(i=>DNM[i]).join('، '));
+  const todayOverride=(getTaskOverrides()[dk(Date.now())]||{})[t.id],shownStart=todayOverride?Number(todayOverride.start):t.start;const meta=mk('div','planner-task-meta',plannerTime(shownStart)+'–'+plannerTime(shownStart+t.duration)+' · '+t.duration+' دقیقه · '+t.days.map(i=>DNM[i]).join('، ')+(todayOverride?' · زمان امروز جابه‌جا شده':''));
   const detail=mk('div','planner-task-detail',(CATEGORY_LABEL[t.category]||'شخصی')+' · '+PRIORITY_LABEL[t.priority]+' · '+(t.reminder?'یادآوری '+t.reminder+' دقیقه قبل':'بدون یادآوری')+(t.notes?' · '+t.notes:''));
   card.appendChild(meta);card.appendChild(detail);
-  const actions=mk('div','planner-task-actions'),edit=mk('button','','ویرایش'),del=mk('button','','حذف');
+  const actions=mk('div','planner-task-actions'),edit=mk('button','','ویرایش'),del=mk('button','','حذف'),move=mk('button','',todayOverride?'تعویق +۱۵ دقیقه':'تعویق ۱۵ دقیقه امروز');move.disabled=!t.enabled||!t.days.includes(wdi(dk(Date.now())));move.onclick=()=>rescheduleTaskToday(t);actions.appendChild(move);if(todayOverride){const reset=mk('button','','بازگردانی زمان اصلی');reset.onclick=()=>resetTaskOverrideToday(t);actions.appendChild(reset)}
   edit.onclick=()=>{editingPlannerTask=t.id;$('ptitle').value=t.title;$('pstart').value=plannerTime(t.start);$('pduration').value=t.duration;$('ppriority').value=t.priority;$('pcategory').value=t.category||'personal';$('preminder').value=String(t.reminder);$('pnotes').value=t.notes||'';for(let i=0;i<7;i++)$('pday'+i).checked=t.days.includes(i);$('psave').textContent='ذخیره تغییرات';$('pcancel').hidden=false;$('ptitle').focus()};
   del.onclick=()=>{if(!confirm('فعالیت «'+t.title+'» حذف شود؟'))return;if(!sto('tasks',plannerTasks().filter(x=>x.id!==t.id))){$('plannerMsg').textContent='حذف فعالیت ذخیره نشد.';return}if(editingPlannerTask===t.id)resetPlannerForm();renderPlannerTasks();renderToday();rbuild();syncAlarms()};
   actions.appendChild(edit);actions.appendChild(del);card.appendChild(actions);out.appendChild(card);
@@ -699,7 +726,7 @@ function renderPlannerTasks(){
 function renderPlannerWeek(){
  const out=$('plannerWeek');if(!out)return;out.textContent='';
  for(let d=0;d<7;d++){
-  const r=rparse(rcfg(),d),rows=r?r.B.concat(r.T).sort((a,b)=>a[0]-b[0]):[],card=mk('div','planner-week-day'),head=mk('div','planner-week-head');
+  const r=rparse(rcfg(),d),day=dk(Date.now()),rows=r?Planner.applyOverrides(r.B.concat(r.T),d===wdi(day)?getTaskOverrides()[day]||{}:{}):[],card=mk('div','planner-week-day'),head=mk('div','planner-week-head');
   head.appendChild(mk('strong','',DNM[d]));head.appendChild(mk('span','',fa(rows.length)+' فعالیت'));card.appendChild(head);
   if(!rows.length)card.appendChild(mk('div','planner-week-empty','بدون فعالیت'));
   rows.forEach(x=>{const item=mk('div','planner-week-item');item.appendChild(mk('span','planner-week-time',TH(x[0])+'–'+TH(x[1])));item.appendChild(mk('span','',x[2]));card.appendChild(item)});
@@ -733,11 +760,11 @@ $('q_ic').onclick=()=>{const c=rcfg(),today_=dk(Date.now()),M=new Map();
   if(x[4])L.push(fold('DESCRIPTION:'+esc(x[4])));L.push('BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M',title.replace('SUMMARY','DESCRIPTION'),'END:VALARM','END:VEVENT')});
  L.push('END:VCALENDAR');$('q_ics').value=L.join('\r\n');$('q_ics').select()};
 const _al=alerts;alerts=function(){_al();const m=nowM(),d=dk(Date.now());RB.forEach(x=>{const k=d+'r'+x[0]+x[2];if(x[0]%1440===m&&!FD[k]){FD[k]=1;note('شروع: '+x[2])}})};
-const KEY=/^(mt|journal|cfg|open|tp|nw|lp|rtc|tasks|rtst\d{4}-\d{2}-\d{2}|c[12]|c[0345]\d{4}-\d\d-\d\d|rtd\d{4}-\d\d-\d\d|im\d+_[01])$/;
+const KEY=/^(mt|journal|cfg|open|tp|nw|lp|rtc|tasks|taskOverrides|rtst\d{4}-\d{2}-\d{2}|c[12]|c[0345]\d{4}-\d\d-\d\d|rtd\d{4}-\d\d-\d\d|im\d+_[01])$/;
 const keys=()=>Object.keys(localStorage).filter(k=>KEY.test(k));
 function save(name,type,text){if(window.Native){Native.saveFile(name,type,text);return}const a=mk('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('bkx').onclick=()=>{const data={};keys().forEach(k=>data[k]=localStorage.getItem(k));save('trader-backup-'+dk(Date.now())+'.json','application/json',JSON.stringify({app:'trader-journal',v:1,data}));$('bkm').textContent='فایل در پوشه دانلود ذخیره شد. یک نسخه را بیرون از گوشی نگه دار.'};
-$('bki').onchange=async ev_=>{const f=ev_.target.files[0];if(!f)return;let d;try{const o=JSON.parse(await f.text());d=o.app==='trader-journal'&&o.data;if(!d||!Object.keys(d).every(k=>KEY.test(k)&&typeof d[k]==='string'))throw 0;Object.values(d).forEach(JSON.parse);if(d.journal&&!Array.isArray(JSON.parse(d.journal)))throw 0;if(d.tasks){const ts=JSON.parse(d.tasks);if(!Array.isArray(ts)||!ts.every(t=>Planner.normalizeTask(t,t&&t.id)))throw 0}}catch(_){$('bkm').textContent='این فایل پشتیبان معتبر نیست؛ چیزی تغییر نکرد.';return}
+$('bki').onchange=async ev_=>{const f=ev_.target.files[0];if(!f)return;let d;try{const o=JSON.parse(await f.text());d=o.app==='trader-journal'&&o.data;if(!d||!Object.keys(d).every(k=>KEY.test(k)&&typeof d[k]==='string'))throw 0;Object.values(d).forEach(JSON.parse);if(d.journal&&!Array.isArray(JSON.parse(d.journal)))throw 0;if(d.tasks){const ts=JSON.parse(d.tasks);if(!Array.isArray(ts)||!ts.every(t=>Planner.normalizeTask(t,t&&t.id)))throw 0};if(d.taskOverrides){const ov=JSON.parse(d.taskOverrides);if(!ov||Array.isArray(ov)||typeof ov!=='object'||!Object.entries(ov).every(([day,v])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&v&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).every(x=>Number.isInteger(Number(x.start))&&Number(x.start)>=0&&Number(x.start)<=2879)))throw 0}}catch(_){$('bkm').textContent='این فایل پشتیبان معتبر نیست؛ چیزی تغییر نکرد.';return}
  ev_.target.value='';if(!confirm('داده‌های فعلی با پشتیبان جایگزین شود؟'))return;const prev={};keys().forEach(k=>prev[k]=localStorage.getItem(k));const put=o=>{keys().forEach(k=>localStorage.removeItem(k));Object.keys(o).forEach(k=>localStorage.setItem(k,o[k]))};
  try{put(d);location.reload()}catch(_){put(prev);$('bkm').textContent='حافظه کافی نبود؛ داده‌های قبلی برگشت.'}};
 $('q_dl').onclick=()=>{$('q_ic').onclick();if($('q_ics').value.startsWith('BEGIN'))save('routine.ics','text/calendar',$('q_ics').value)};
@@ -780,7 +807,16 @@ $('mtperm').onclick=()=>Native.openAccess();
 $('mtgo').onclick=()=>{const t=Date.now();mtRun($('mttx').value.split('\n').map(x=>x.trim()).filter(Boolean).map((x,i)=>({title:'دستی',text:x,time:t+i})));$('mttx').value=''};
 mtUI();mtStatus();mtPull();setInterval(mtPull,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)mtPull()});
 // weekly alarms for the Android shell, so reminders arrive with the app closed
-function syncAlarms(){if(!window.Native)return;const c=rcfg(),L=[];for(let d=0;d<7;d++){const r=rparse(c,d);if(!r)return;r.B.concat(r.T).forEach(x=>{const rt=Planner.reminderTime(x);L.push({d:(d+rt.dayOffset+7)%7,m:rt.minute,t:x[2],n:x[4]||''})})}Native.setAlarms(JSON.stringify(L))}
+function syncAlarms(){
+ if(!window.Native)return;
+ const c=rcfg(),L=[];
+ for(let d=0;d<7;d++){const r=rparse(c,d);if(!r)return;r.B.concat(r.T).forEach(x=>{const rt=Planner.reminderTime(x);L.push({d:(d+rt.dayOffset+7)%7,m:rt.minute,t:x[2],n:x[4]||'',id:x[6]||''})})}
+ const day=dk(Date.now()),di=wdi(day),all=getTaskOverrides(),overrides=all[day]||{},moved=new Set(Object.keys(overrides));
+ const filtered=L.filter(a=>!(a.d===di&&a.id&&moved.has(a.id)));
+ const today=rparse(c,di);
+ if(today){Planner.applyOverrides(today.B.concat(today.T),overrides).forEach(x=>{if(!x[6]||!moved.has(x[6]))return;const lead=Math.max(0,Number(x[7])||0),delay=Math.max(0,Number(x[0])-nowM()-lead);filtered.push({once:true,at:Date.now()+Math.max(1000,delay*60000),t:x[2],n:x[4]||''})})}
+ Native.setAlarms(JSON.stringify(filtered));
+}
 syncAlarms();$('q_go').addEventListener('click',syncAlarms);
 if(window.Native){const b=mk('button','','تست آلارم با برنامه بسته (۲ دقیقه بعد)');b.onclick=()=>{Native.askNotify();Native.testAlarm();$('cap').textContent='برنامه را ببند و ۲ دقیقه صبر کن.'};$('tn').after(b)}setInterval(tick,30000);render();rO();
 </script>
