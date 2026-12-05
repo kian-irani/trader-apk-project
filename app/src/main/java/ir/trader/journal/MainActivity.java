@@ -53,6 +53,7 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         getWindow().setStatusBarColor(Color.rgb(11, 20, 32));
         getWindow().setNavigationBarColor(Color.rgb(11, 20, 32));
+        getWindow().getDecorView().setSystemUiVisibility(0);
         LinearLayout shell = new LinearLayout(this);
         shell.setOrientation(LinearLayout.VERTICAL);
         shell.setBackgroundColor(Color.rgb(11, 20, 32));
@@ -311,10 +312,10 @@ public class MainActivity extends Activity {
             boolean active = i == selected;
             navLabels[i].setTextColor(active ? Color.rgb(75, 226, 204) : Color.rgb(145, 167, 186));
             navIcons[i].setActive(active);
-            navContainers[i].setBackground(active
-                    ? rounded(Color.rgb(27, 65, 68), 14)
-                    : new RippleDrawable(ColorStateList.valueOf(Color.argb(42, 55, 214, 190)),
-                            null, rounded(Color.WHITE, 14)));
+            navContainers[i].setBackground(new RippleDrawable(
+                    ColorStateList.valueOf(Color.argb(55, 55, 214, 190)),
+                    active ? rounded(Color.rgb(27, 65, 68), 14) : null,
+                    rounded(Color.WHITE, 14)));
             navContainers[i].setSelected(active);
         }
     }
