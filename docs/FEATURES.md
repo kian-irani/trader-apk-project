@@ -68,3 +68,14 @@
 ## قاعده به‌روزرسانی
 
 پس از هر تغییر مهم، وضعیت قابلیت، مسیر کد، تست مرتبط و محدودیت شناخته‌شده در همین سند اصلاح شود.
+
+
+## زیرساخت توسعه و انتشار
+
+| قابلیت | وضعیت | یادداشت |
+|---|---|---|
+| JavaScript CI | موجود و سبز روی main | بررسی نحوی و شش مجموعه تست Node |
+| Android Debug CI | موجود و سبز روی main | اجرا روی Push و Pull Request، مستقل از Secret امضا |
+| Signed Production Release | موجود؛ اجرای دستی | نیازمند Secretهای امن و معتبر Keystore |
+| Phase Preview Release | Workflow پیاده‌سازی شده؛ اولین انتشار در انتظار اجرا | APK بدون امضا، Tag نسخه‌بندی‌شده، SHA-256 و GitHub Prerelease |
+| GitHub agent skill | موجود در مخزن | `.github/skills/github-project-phase-delivery/SKILL.md` |
