@@ -13,7 +13,8 @@
 - Dashboard helper tests: `node tests/dashboard.js`
 - Planner helper tests: `node tests/planner.js`
 - Sleep helper tests: `node tests/sleep.js`
-- Habit helper tests: `node tests/habits.js`\n- Workout helper tests: `node tests/workouts.js`
+- Habit helper tests: `node tests/habits.js`
+- Workout helper tests: `node tests/workouts.js`
 - Android Debug APK: `gradle --no-daemon clean assembleDebug`
 - Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration; GitHub Release workflow is manual-only).
 
