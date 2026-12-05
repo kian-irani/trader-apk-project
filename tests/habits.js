@@ -8,6 +8,7 @@ test('defaults invalid category safely',()=>H.normalizeHabit({...valid,category:
 test('rejects invalid reminder time',()=>H.normalizeHabit({...valid,reminderTime:'25:00'})===null);
 test('normalizes valid daily log entry',()=>H.normalizeLogEntry({status:'partial',value:8,note:'ok'}).value===8);
 test('rejects invalid daily status',()=>H.normalizeLogEntry({status:'unknown'})===null);
+test('validates habit log shape for backup',()=>H.validateLog({'2026-12-05':{h1:{status:'done',value:1}}})&&!H.validateLog({'bad-date':{h1:{status:'done'}}}));
 test('stores log without changing previous dates',()=>{const a=H.logEntry({'2026-12-01':{h1:{status:'done',value:20}}},'2026-12-02','h1',{status:'partial',value:8});return !!a['2026-12-01']&&a['2026-12-02'].h1.value===8});
 test('returns rest for inactive weekdays',()=>H.statusForDay(H.normalizeHabit(valid),{},'2026-12-01',6,'2026-12-05')==='rest');
 test('returns missed for past scheduled day without log',()=>H.statusForDay(H.normalizeHabit(valid),{},'2026-12-04',4,'2026-12-05')==='missed');
