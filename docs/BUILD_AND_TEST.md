@@ -215,3 +215,13 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - Artifact: `TraderJournal-APK`, ID `15954724057`, SHA-256 `d9a0dc47102f1eb01a4bab7fab780ee5a40144e2f03d76e3dda53623be61cb91`, retention until 2026-12-19.
 - The signed Release workflow did not run on the pull request because it is now manual-only.
 - These results apply to the stated head SHA; the Plan handoff commit triggers a fresh PR validation before merge.
+
+
+## Final PR validation before handoff update
+- PR: [#18](https://github.com/kian-irani/trader-apk-project/pull/18).
+- Validated head: `77916fc40345919ecf71d63ebfdc7e48eb39defd`.
+- JavaScript syntax + all six unit suites: **PASS**, run [47573170907](https://github.com/kian-irani/trader-apk-project/actions/runs/47573170907).
+- Android Debug APK: **PASS**, run [47573170927](https://github.com/kian-irani/trader-apk-project/actions/runs/47573170927).
+- Artifact: `TraderJournal-APK`, ID `15954952339`, SHA-256 `1710fae137a144034f99a1868f600376a21cdc589e117b181ab80717cdb15f0f`, retention until 2026-12-19.
+- No Release run was created for the PR, confirming that signing is no longer part of normal PR/push validation.
+- The final Plan handoff update changes the PR head; rerun and verify checks for the resulting head before merge.
