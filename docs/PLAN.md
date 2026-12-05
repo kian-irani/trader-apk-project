@@ -241,7 +241,7 @@
 - [ ] فرم ساخت برنامه هفتگی: انتخاب روزها و حرکت، ست/تکرار/وزنه هدف/استراحت، ساعت شروع و زمان یادآور.
 - [ ] فرم ثبت جلسه واقعی چندحرکتی: تاریخ، مدت، یادداشت، ست‌های قدرتی و مدت/مسافت هوازی؛ ویرایش/حذف جلسه.
 - [ ] نمایش تاریخچه، مجموع زمان، حجم تمرین، تعداد ست، مسافت و روند پیشرفت هر حرکت.
-- [ ] توسعه سازگار مدل برنامه برای ساعت شروع و reminderMinutes؛ داده‌های قدیمی بدون این فیلدها باید معتبر بمانند.
+- [x] توسعه سازگار مدل برنامه برای `startMinute` و `reminderMinutes`؛ داده‌های قدیمی بدون این فیلدها به `null/0` نرمال می‌شوند؛ تست‌های مرزی در PR #23 موفق شدند.
 - [ ] ذخیره و بازیابی workouts، workoutPlans و workoutSessions در Backup/Restore؛ اعتبارسنجی کامل قبل از تغییر storage و rollback در صورت خطا.
 - [ ] ادغام یادآورهای برنامه تمرین با Alarmهای Native؛ یادآور هرگز فعالیت را خودکار Completed نکند.
 - [ ] اجرای JavaScript CI و Android Debug APK پس از اتصال رابط.
@@ -446,5 +446,6 @@
 - **شاخه فعلی مستندات:** `docs/phase-26-finalize-handoff`؛ پس از PR و ادغام این مستندات، به فاز بعد برو.
 - **فاز فعال:** PHASE 07 — اتصال Workout model به Android/WebView.
 - **شاخه فعال:** `feat/phase07-workouts-ui-integration`.
-- **اولین تسک دقیق:** بررسی `workouts.js` و افزودن فیلدهای سازگار `startMinute` و `reminderMinutes` به برنامه تمرین با حفظ سازگاری داده‌های قدیمی؛ تست‌های واحد مرزی را اضافه و اجرا کن؛ سپس همان تسک را تیک بزن و Commit کن.
+- **تسک تکمیل‌شده:** مدل برنامه در `workouts.js` از `startMinute` و `reminderMinutes` پشتیبانی می‌کند؛ داده‌های قدیمی بدون این فیلدها معتبر می‌مانند. PR #23، head `f28c82b7113a60b12bce168ecd64921425ed6a24`: JavaScript Tests run `47576043028` PASS (۲۰ تست Workouts)، Android Debug run `47576042972` PASS، CodeQL run `47576043031` PASS.
+- **اولین تسک بعدی دقیق:** افزودن `<script src="workouts.js">`، تب «ورزش» به `SECTION_NAMES/GROUPS/SECTION_GROUP`، حلقه `goSection` را تا ۱۰ بخش گسترش بده و `<section id="s9">` را ایجاد کن؛ سپس تست/Build و Commit کن.
 - **محدودیت انتشار:** Preview APKها Debug و بدون امضای Production هستند. نسخه امضاشده عمومی هنوز نیازمند GitHub Actions Secrets معتبر و تست نصب/ارتقا روی دستگاه واقعی است؛ ادعای Device QA نکن.
