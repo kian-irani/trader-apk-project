@@ -65,7 +65,7 @@
       if(!Number.isFinite(minutes)||minutes<1||minutes>1440||!Number.isFinite(distance)||distance<0||distance>1000)return null;
       return {exerciseId,type,sets:[],durationMinutes:minutes,distanceKm:distance};
     }):[];
-    if(!id||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isInteger(durationMinutes)||durationMinutes<1||durationMinutes>1440||!entries.length||entries.some(e=>!e))return null;
+    if(!id||!isValidIsoDate(date)||!Number.isInteger(durationMinutes)||durationMinutes<1||durationMinutes>1440||!entries.length||entries.some(e=>!e))return null;
     return {id,date,durationMinutes,entries,note:String(x.note||'').trim().slice(0,500)};
   }
 
