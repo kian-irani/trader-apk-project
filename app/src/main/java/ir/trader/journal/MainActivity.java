@@ -347,6 +347,11 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (currentSection == 0 && showingHomeDetails) {
+            showingHomeDetails = false;
+            updateNativeNavigation(0);
+            return;
+        }
         int root = NAV_DESTINATIONS[groupForSection(currentSection)];
         if (currentSection != root) navigateToSection(root);
         else if (currentSection != 0) navigateToSection(0);
