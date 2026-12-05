@@ -1,0 +1,57 @@
+name: Bug report / گزارش خطا
+description: Report a reproducible defect / گزارش یک مشکل قابل بازتولید
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not include broker credentials, private account details, personal data or unredacted notification content.
+        لطفاً رمز بروکر، اطلاعات حساب خصوصی، داده شخصی یا متن اعلان بدون حذف اطلاعات حساس را ارسال نکنید.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary / خلاصه
+      description: What happened? / چه اتفاقی افتاد؟
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce / مراحل بازتولید
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result / نتیجه مورد انتظار
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result / نتیجه واقعی
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / پلتفرم
+      options:
+        - Android
+        - Web / PWA
+        - GitHub / Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version / نسخه برنامه
+      placeholder: "e.g. 0.26.0-preview.2"
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Safe logs or screenshots / لاگ یا تصویر بدون اطلاعات حساس
+      description: Redact account IDs, balances, names and notification content before sharing.
