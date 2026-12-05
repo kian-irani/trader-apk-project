@@ -188,6 +188,22 @@ button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,v
 .planner-task-actions button{font-size:11px;padding:5px 10px;min-height:36px}
 @media(max-width:360px){.planner-days{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+
+.planner-check-row{display:flex;align-items:center;gap:7px}
+.planner-check-row .ck{flex:1;min-width:0}
+.planner-status{width:auto;min-width:108px;max-width:128px;min-height:36px;padding:4px 6px;font-size:10px;border-radius:9px}
+.planner-week-title{font-size:14px;margin:18px 2px 8px}
+.planner-week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.planner-week-day{min-width:0;border:1px solid var(--ln);border-radius:13px;background:var(--sf);padding:10px}
+.planner-week-head{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:6px}
+.planner-week-head strong{font-size:12px}
+.planner-week-head span{font-size:9px;color:var(--mute)}
+.planner-week-item{display:flex;gap:6px;align-items:flex-start;padding:5px 0;border-top:1px solid var(--ln);font-size:10px}
+.planner-week-time{direction:ltr;white-space:nowrap;color:var(--A);font-weight:700}
+.planner-week-empty{font-size:10px;color:var(--mute);padding:8px 0}
+@media(min-width:650px){.planner-week{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:360px){.planner-check-row{gap:4px}.planner-status{min-width:94px;max-width:100px;font-size:9px}.planner-week{gap:5px}.planner-week-day{padding:8px}}
+
 </style>
 </head>
 <body>
@@ -371,6 +387,7 @@ button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,v
   <div class="planner-form-actions"><button class="pri" id="psave">افزودن فعالیت</button><button id="pcancel" hidden>انصراف از ویرایش</button></div>
   <div id="plannerMsg" class="nt" aria-live="polite"></div>
   <div id="plannerList"></div>
+  <h3 class="planner-week-title">نمای هفتگی برنامه</h3><div id="plannerWeek" class="planner-week"></div>
  </div>
  <h2>روتین روزانه و ساعات بازار</h2><div class="box"><div class="fg">
 <div class="full"><label for="q_name">نام</label><input type="text" id="q_name" maxlength="30"></div><div><label>بیداری</label><input type="time" id="q_w"></div><div><label>خواب</label><input type="time" id="q_s"></div>
@@ -650,7 +667,8 @@ function rbuild(){const c=rcfg(),di=wdi(dk(Date.now())),r=rparse(c,di);if(!r){$(
  const W=[];if(r.sl<7)W.push('خواب فقط '+fa(ro(r.sl))+' ساعت است؛ هدف ۷ تا ۷٫۵ ساعت.');r.T.forEach(t=>{r.win.forEach(w=>{if(t[0]<w[1]&&t[1]>w[0])W.push('«'+t[2]+'» با پنجره معاملاتی ('+TH(w[0])+'–'+TH(w[1])+') تداخل دارد.')});if(t[0]<r.W)W.push('«'+t[2]+'» قبل از بیداری است.');if(t[1]>r.S-30)W.push('«'+t[2]+'» با آماده‌سازی خواب تداخل دارد.')});
  if(r.wk.length>4)W.push('بیش از ۴ جلسه تمرین قدرتی در هفته؛ ریکاوری را بررسی کن.');if(r.wk.length>0&&r.wk.length>=7)W.push('هیچ روز استراحت کاملی نیست.');
  RB=r.B.concat(r.T).sort((x,y)=>x[0]-y[0]);Planner.findConflicts(RB).slice(0,4).forEach(([a,b])=>W.push('تداخل زمانی: «'+a[2]+'» با «'+b[2]+'».'));$('q_warn').hidden=!W.length;$('q_warn').textContent=W.join(' ');const d=dk(Date.now()),st=sto('rtd'+d)||{},o=$('q_out');o.textContent='';let done=0;
- RB.forEach(x=>{const k=Planner.taskKey(x),l=mk('label','ck bl'+(x[4]?' tk2':'')+(x[3]?' win':'')),cb=mk('input');cb.type='checkbox';cb.checked=!!st[k];if(cb.checked)done++;cb.onchange=()=>{st[k]=cb.checked;sto('rtd'+d,st);rbuild()};l.appendChild(cb);l.appendChild(mk('span','t',TH(x[0])+'–'+TH(x[1])));l.appendChild(mk('span','',x[2]));if(x[4])l.title=x[4];o.appendChild(l)});
+ const rawStatuses=sto('rtst'+d),statuses=rawStatuses&&typeof rawStatuses==='object'&&!Array.isArray(rawStatuses)?rawStatuses:{};
+ RB.forEach(x=>{const k=Planner.taskKey(x),row=mk('div','planner-check-row'),l=mk('label','ck bl'+(x[4]?' tk2':'')+(x[3]?' win':'')),cb=mk('input'),status=mk('select','planner-status');cb.type='checkbox';const currentStatus=Planner.normalizeStatus(statuses[k],!!st[k]);cb.checked=currentStatus==='done';if(cb.checked)done++;cb.onchange=()=>{st[k]=cb.checked;statuses[k]=cb.checked?'done':'planned';sto('rtd'+d,st);sto('rtst'+d,statuses);rbuild()};l.appendChild(cb);l.appendChild(mk('span','t',TH(x[0])+'–'+TH(x[1])));l.appendChild(mk('span','',x[2]));if(x[4])l.title=x[4];[['planned','برنامه‌ریزی‌شده'],['started','شروع‌شده'],['done','انجام‌شده'],['skipped','ردشده'],['cancelled','لغوشده'],['rescheduled','زمان‌بندی‌مجدد']].forEach(([v,label])=>{const op=mk('option','',label);op.value=v;status.appendChild(op)});status.value=currentStatus;status.onchange=()=>{statuses[k]=status.value;st[k]=status.value==='done';sto('rtd'+d,st);sto('rtst'+d,statuses);rbuild()};row.appendChild(l);row.appendChild(status);o.appendChild(row)});
  $('q_pg').textContent=fa(done)+'/'+fa(RB.length)+' · '+fa(Math.round(done/RB.length*100))+'٪'}
 const PRIORITY_LABEL={critical:'ضروری',high:'مهم',normal:'معمولی',low:'کم'};
 const CATEGORY_LABEL={personal:'شخصی',health:'سلامت',exercise:'ورزش',study:'مطالعه',trading:'ترید',family:'خانواده',finance:'مالی',other:'سایر'};
@@ -661,7 +679,7 @@ function resetPlannerForm(){editingPlannerTask=null;$('ptitle').value='';$('psta
 function renderPlannerTasks(){
  const out=$('plannerList');out.textContent='';
  const list=plannerTasks().slice().sort((a,b)=>(a.start||0)-(b.start||0));
- if(!list.length){out.appendChild(mk('div','empty-state','هنوز فعالیت تکرارشونده‌ای ثبت نشده است. فرم بالا را برای افزودن اولین فعالیت پر کن.'));return}
+ if(!list.length){out.appendChild(mk('div','empty-state','هنوز فعالیت تکرارشونده‌ای ثبت نشده است. فرم بالا را برای افزودن اولین فعالیت پر کن.'));renderPlannerWeek();return}
  list.forEach(t=>{
   const card=mk('div','planner-task priority-'+(t.priority||'normal'));
   const head=mk('div','planner-task-head'),title=mk('strong','',t.title),toggle=mk('label','planner-toggle');
@@ -676,6 +694,17 @@ function renderPlannerTasks(){
   del.onclick=()=>{if(!confirm('فعالیت «'+t.title+'» حذف شود؟'))return;if(!sto('tasks',plannerTasks().filter(x=>x.id!==t.id))){$('plannerMsg').textContent='حذف فعالیت ذخیره نشد.';return}if(editingPlannerTask===t.id)resetPlannerForm();renderPlannerTasks();renderToday();rbuild();syncAlarms()};
   actions.appendChild(edit);actions.appendChild(del);card.appendChild(actions);out.appendChild(card);
  });
+ renderPlannerWeek();
+}
+function renderPlannerWeek(){
+ const out=$('plannerWeek');if(!out)return;out.textContent='';
+ for(let d=0;d<7;d++){
+  const r=rparse(rcfg(),d),rows=r?r.B.concat(r.T).sort((a,b)=>a[0]-b[0]):[],card=mk('div','planner-week-day'),head=mk('div','planner-week-head');
+  head.appendChild(mk('strong','',DNM[d]));head.appendChild(mk('span','',fa(rows.length)+' فعالیت'));card.appendChild(head);
+  if(!rows.length)card.appendChild(mk('div','planner-week-empty','بدون فعالیت'));
+  rows.forEach(x=>{const item=mk('div','planner-week-item');item.appendChild(mk('span','planner-week-time',TH(x[0])+'–'+TH(x[1])));item.appendChild(mk('span','',x[2]));card.appendChild(item)});
+  out.appendChild(card);
+ }
 }
 function savePlannerTask(){
  const id=editingPlannerTask||'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),current=editingPlannerTask?plannerTasks().find(x=>x.id===editingPlannerTask):null;
@@ -690,7 +719,7 @@ function savePlannerTask(){
 $('psave').onclick=savePlannerTask;$('pcancel').onclick=()=>{resetPlannerForm();$('plannerMsg').textContent='ویرایش لغو شد.'};
 resetPlannerForm();renderPlannerTasks();
 
-$('q_go').onclick=()=>{const c={};QI.forEach(i=>c[i]=$('q_'+i).value);sto('rtc',c);cfg.name=$('q_name').value.trim().slice(0,30);sto('cfg',cfg);rbuild();renderToday();tick()};
+$('q_go').onclick=()=>{const c={};QI.forEach(i=>c[i]=$('q_'+i).value);sto('rtc',c);cfg.name=$('q_name').value.trim().slice(0,30);sto('cfg',cfg);rbuild();renderToday();renderPlannerWeek();tick()};
 QI.forEach(i=>$('q_'+i).value=rcfg()[i]);if(cfg.dst)['l1','l2','u1','u2'].forEach(i=>$('q_'+i).readOnly=true);
 $('wt').innerHTML='<tr><th>پنجره</th><th>تهران</th></tr>'+[[WN[0],W1,W2],[WN[1],W3,W4],[WN[2],W4,W5]].map(x=>'<tr><td>'+x[0]+'</td><td>'+hm(x[1])+'–'+hm(x[2])+'</td></tr>').join('');
 $('wn').textContent=(cfg.dst?'ساعت‌ها از لندن ۰۸:۰۰–۱۱:۰۰ و نیویورک ۰۸:۳۰–۰۹:۳۰–۱۱:۰۰ حساب می‌شوند.':'ساعت‌ها ثابت (جدول زمستان) هستند.')+' بعد از '+hm(W5)+' ورود جدید نیست. بعد از تغییر ساعت تابستانی، فایل تقویم را دوباره بساز.';
@@ -704,7 +733,7 @@ $('q_ic').onclick=()=>{const c=rcfg(),today_=dk(Date.now()),M=new Map();
   if(x[4])L.push(fold('DESCRIPTION:'+esc(x[4])));L.push('BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M',title.replace('SUMMARY','DESCRIPTION'),'END:VALARM','END:VEVENT')});
  L.push('END:VCALENDAR');$('q_ics').value=L.join('\r\n');$('q_ics').select()};
 const _al=alerts;alerts=function(){_al();const m=nowM(),d=dk(Date.now());RB.forEach(x=>{const k=d+'r'+x[0]+x[2];if(x[0]%1440===m&&!FD[k]){FD[k]=1;note('شروع: '+x[2])}})};
-const KEY=/^(mt|journal|cfg|open|tp|nw|lp|rtc|tasks|c[12]|c[0345]\d{4}-\d\d-\d\d|rtd\d{4}-\d\d-\d\d|im\d+_[01])$/;
+const KEY=/^(mt|journal|cfg|open|tp|nw|lp|rtc|tasks|rtst\d{4}-\d{2}-\d{2}|c[12]|c[0345]\d{4}-\d\d-\d\d|rtd\d{4}-\d\d-\d\d|im\d+_[01])$/;
 const keys=()=>Object.keys(localStorage).filter(k=>KEY.test(k));
 function save(name,type,text){if(window.Native){Native.saveFile(name,type,text);return}const a=mk('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('bkx').onclick=()=>{const data={};keys().forEach(k=>data[k]=localStorage.getItem(k));save('trader-backup-'+dk(Date.now())+'.json','application/json',JSON.stringify({app:'trader-journal',v:1,data}));$('bkm').textContent='فایل در پوشه دانلود ذخیره شد. یک نسخه را بیرون از گوشی نگه دار.'};

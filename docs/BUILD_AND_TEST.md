@@ -91,3 +91,14 @@
 - Planner helper tests: PASS (14/14).
 - MT5 parser tests and inline JavaScript syntax: PASS.
 - Android Debug APK for this category branch: pending merge-triggered CI.
+
+
+## Planner status and weekly-view validation
+- Daily status model: PASS for Planned, Started, Done, Skipped, Cancelled and Rescheduled.
+- Legacy boolean completion values migrate to Done/Planned without changing the existing rtd store.
+- Weekly view renders all seven weekdays from the same routine/task source: source-level check PASS.
+- Status persistence uses separate rtstYYYY-MM-DD keys; legacy rtd completion data remains intact.
+- Backup allowlist includes the new daily status keys.
+- Planner helper tests: PASS (17/17).
+- MT5 parser tests and inline JavaScript syntax: PASS.
+- Android Debug APK for this branch: pending merge-triggered CI.
