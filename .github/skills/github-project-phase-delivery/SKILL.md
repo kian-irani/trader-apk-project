@@ -45,6 +45,14 @@ Do not ask for screenshots or routine permission when repository contents, CI lo
 - On failure, inspect the exact workflow, job, step and full log; determine the root cause, fix it and rerun. Never label every red build as a compiler failure.
 - Do not leave uncommitted work or undocumented partial work.
 
+## Progress reporting and continuous plan reconciliation
+
+- After every **three genuinely completed tasks** in an active session, send the user a concise Persian progress report with completed task names, commit IDs, test/CI state and the next task. Continue immediately without waiting for a reply.
+- Send a separate report after each completed phase, including PR/merge, main-branch CI, preview release URL, APK checksum and known limitations.
+- At the start of every continuation, reconcile open Plan tasks against the Master Roadmap, current source, tests, PRs and Actions. Correct stale or inaccurate task status before proceeding.
+- Every newly discovered defect, limitation or technical debt must be written into the relevant technical document and converted into an actionable Plan task with acceptance criteria, affected paths and validation steps.
+- Do not claim autonomous timed/background notifications; progress reports are emitted at the three-task and phase boundaries during active work. Continue without user input unless a real blocker, missing secret, or irreversible product decision requires it.
+
 ## Phase completion and release policy
 
 A phase is complete only when:
