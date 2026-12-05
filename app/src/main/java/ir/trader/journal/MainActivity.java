@@ -181,7 +181,7 @@ public class MainActivity extends Activity {
             item.setPadding(dp(3), dp(3), dp(3), dp(3));
             item.setClickable(true);
             item.setFocusable(true);
-            item.setContentDescription(NAV_LABELS[i].replace("\\n", " "));
+            item.setContentDescription(NAV_LABELS[i].replace("\n", " "));
             GradientDrawable mask = rounded(Color.WHITE, 14);
             item.setBackground(new RippleDrawable(
                     ColorStateList.valueOf(Color.argb(42, 55, 214, 190)), null, mask));
