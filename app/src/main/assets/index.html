@@ -204,6 +204,26 @@ button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,v
 @media(min-width:650px){.planner-week{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:360px){.planner-check-row{gap:4px}.planner-status{min-width:94px;max-width:100px;font-size:9px}.planner-week{gap:5px}.planner-week-day{padding:8px}}
 
+
+.sleep-panel{margin:10px 0 14px;padding:13px;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}
+.sleep-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sleep-panel-head>div{display:flex;flex-direction:column;gap:3px}
+.sleep-panel-head strong{font-size:13px}
+.sleep-panel-head small{font-size:10px;color:var(--mute)}
+.sleep-panel-head>#sleepDuration{font-size:15px;color:var(--A);text-align:left}
+.sleep-actions{display:flex;gap:8px;margin:10px 0}
+.sleep-actions button{flex:1}
+.sleep-manual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.sleep-manual>div{min-width:0}
+.sleep-manual .full{grid-column:1/-1}
+.sleep-manual label{display:block;font-size:10px;color:var(--mute);margin-bottom:4px}
+.sleep-manual input,.sleep-manual select{width:100%;min-width:0}
+.sleep-weekly{font-size:10px;color:var(--mute);padding:8px 0;border-top:1px solid var(--ln)}
+.sleep-history{display:flex;flex-direction:column;gap:4px}
+.sleep-history-row{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--ln);font-size:10px}
+.sleep-history-row strong{text-align:center}
+.sleep-history-row small{text-align:left;color:var(--mute)}
+
 </style>
 </head>
 <body>
@@ -238,6 +258,21 @@ button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,v
   <div class="summary-item"><span>خواب برنامه‌ریزی‌شده</span><strong id="sumSleep">—</strong><small>طبق روتین ثبت‌شده</small></div>
   <div class="summary-item"><span>فعالیت‌های امروز</span><strong id="sumActivities">—</strong><small>برنامه ثبت‌شده</small></div>
   <div class="summary-item"><span>وضعیت سشن</span><strong id="sumSession">—</strong><small>بر اساس ساعت تهران</small></div>
+ </div>
+ <div class="sleep-panel" aria-label="ثبت و پیگیری خواب">
+  <div class="sleep-panel-head"><div><strong>خواب واقعی</strong><small id="sleepState">هنوز ثبت نشده</small></div><strong id="sleepDuration">—</strong></div>
+  <div class="sleep-actions"><button class="pri" id="sleepStart">شروع خواب</button><button id="sleepWake">ثبت بیداری</button></div>
+  <div class="sleep-manual">
+   <div><label for="sleepDate">تاریخ خواب</label><select id="sleepDate"></select></div>
+   <div><label for="sleepBedtime">ساعت خواب</label><input type="time" id="sleepBedtime"></div>
+   <div><label for="sleepWakeTime">ساعت بیداری</label><input type="time" id="sleepWakeTime"></div>
+   <div><label for="sleepQuality">کیفیت خواب</label><select id="sleepQuality"><option value="">ثبت نشده</option><option value="1">۱ · خیلی بد</option><option value="2">۲ · ضعیف</option><option value="3">۳ · معمولی</option><option value="4">۴ · خوب</option><option value="5">۵ · عالی</option></select></div>
+   <div class="full"><label for="sleepNotes">یادداشت خواب (اختیاری)</label><input type="text" id="sleepNotes" maxlength="200" placeholder="مثلاً بیدارشدن‌های شبانه"></div>
+  </div>
+  <button class="pri" id="sleepSave">ثبت / اصلاح خواب</button>
+  <div id="sleepMsg" class="nt" aria-live="polite"></div>
+  <div id="sleepWeekly" class="sleep-weekly"></div>
+  <div id="sleepHistory" class="sleep-history"></div>
  </div>
  <div class="bn" id="gd0"></div>
  <h2>برنامه امروز</h2><div id="sched"></div>
@@ -401,6 +436,7 @@ button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,v
 <script src="mt.js"></script>
 <script src="dashboard.js"></script>
 <script src="planner.js"></script>
+<script src="sleep.js"></script>
 <script>
 const $=i=>document.getElementById(i),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return fa(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'))};
@@ -662,7 +698,7 @@ function rparse(c,di){const W=P(c.w),S0=P(c.s),a=P(c.l1),b=P(c.l2),u=P(c.u1),v=P
  T.push(...Planner.tasksForDay(sto('tasks')||[],di));return{B,T,W,S,sl:((W-S0)%1440+1440)%1440/60,win:di<2?[]:[[a,b],[u,v]],wk,gym}}
 function renderToday(){const day=dk(Date.now()),overrides=getTaskOverrides()[day]||{},r=rparse(rcfg(),wdi(day));if(!r){$('sumSleep').textContent='تنظیم نشده';$('sumActivities').textContent='۰';return}const rows=Planner.applyOverrides(r.B.concat(r.T),overrides);S=rows.map(x=>[x[0],x[2],x[4],x[3],x[1]]);const summary=Dashboard.getSummary({plannedSleepHours:r.sl,activityCount:S.length,sessionIndex:winOf(nowM()),sessionNames:WN,marketClosed:CLOSED});$('sumSleep').textContent=summary.sleepHours===null?'تنظیم نشده':fa(ro(summary.sleepHours))+' ساعت';$('sumActivities').textContent=fa(summary.activityCount)+' فعالیت';$('sumSession').textContent=summary.sessionLabel;
  $('sched').textContent='';S.forEach(x=>{const d=mk('div','row'+(x[3]?' trade':''));d.appendChild(mk('span','t',hm(x[0])+'–'+hm(x[4])));const t=mk('span','',x[1]);if(x[2]){const n=mk('small','',x[2]);n.style.cssText='display:block;color:var(--mute);font-weight:400;font-size:13px';t.appendChild(n)}d.appendChild(t);$('sched').appendChild(d)});
- $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:''}
+ $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:'';renderSleep()}
 function rbuild(){
  const c=rcfg(),di=wdi(dk(Date.now())),r=rparse(c,di);
  if(!r){$('q_out').textContent='ساعت‌ها کامل نیست.';return}
@@ -678,6 +714,47 @@ function rbuild(){
  RB.forEach(x=>{const k=Planner.taskKey(x),row=mk('div','planner-check-row'),l=mk('label','ck bl'+(x[4]?' tk2':'')+(x[3]?' win':'')),cb=mk('input'),status=mk('select','planner-status');cb.type='checkbox';const currentStatus=Planner.normalizeStatus(statuses[k],!!st[k]);cb.checked=currentStatus==='done';if(cb.checked)done++;cb.onchange=()=>{st[k]=cb.checked;statuses[k]=cb.checked?'done':'planned';sto('rtd'+d,st);sto('rtst'+d,statuses);rbuild()};l.appendChild(cb);l.appendChild(mk('span','t',TH(x[0])+'–'+TH(x[1])));l.appendChild(mk('span','',x[2]));if(x[4])l.title=x[4];[['planned','برنامه‌ریزی‌شده'],['started','شروع‌شده'],['done','انجام‌شده'],['skipped','ردشده'],['cancelled','لغوشده'],['rescheduled','نیازمند زمان‌بندی مجدد']].forEach(([v,label])=>{const op=mk('option','',label);op.value=v;status.appendChild(op)});status.value=currentStatus;status.onchange=()=>{statuses[k]=status.value;st[k]=status.value==='done';sto('rtd'+d,st);sto('rtst'+d,statuses);rbuild()};row.appendChild(l);row.appendChild(status);o.appendChild(row)});
  $('q_pg').textContent=fa(done)+'/'+fa(RB.length)+' · '+fa(Math.round(done/RB.length*100))+'٪'
 }
+function sleepLogStore(){const v=sto('sleepLog');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}
+function sleepDateList(){return Array.from({length:7},(_,i)=>dk(Date.now()-i*86400000))}
+function sleepText(min){if(min===null||min===undefined)return '—';return fa(Math.floor(min/60))+' ساعت '+fa(min%60)+' دقیقه'}
+function renderSleep(preserveDate){
+ const log=sleepLogStore(),dates=sleepDateList(),allDates=Object.keys(log).sort().reverse(),open=Sleep.getOpenEntry(log,allDates),last=Sleep.latestEntry(log);
+ const select=$('sleepDate'),previous=preserveDate?select.value:'',chosen=previous&&dates.includes(previous)?previous:open?open.date:last?last.date:dates[0];
+ select.textContent='';dates.forEach(d=>{const op=mk('option','',d);op.value=d;select.appendChild(op)});select.value=chosen;
+ const entry=Sleep.normalizeEntry(log[chosen]);
+ if(open){$('sleepState').textContent='در انتظار ثبت بیداری · شروع '+plannerTime(open.entry.bedtime);$('sleepDuration').textContent='خواب در حال ثبت'}
+ else if(last&&last.entry.wakeTime!==null){$('sleepState').textContent='آخرین خواب ثبت‌شده · '+last.date;$('sleepDuration').textContent=sleepText(last.entry.durationMinutes)}
+ else{$('sleepState').textContent='هنوز خواب کاملی ثبت نشده';$('sleepDuration').textContent='—'}
+ $('sleepStart').disabled=!!open;$('sleepWake').disabled=!open;
+ $('sleepBedtime').value=entry?plannerTime(entry.bedtime):'';$('sleepWakeTime').value=entry&&entry.wakeTime!==null?plannerTime(entry.wakeTime):'';
+ $('sleepQuality').value=entry&&entry.quality!==null?String(entry.quality):'';$('sleepNotes').value=entry?entry.notes||'':'';
+ const summary=Sleep.weeklySummary(log,dates);
+ $('sleepWeekly').textContent=summary.recordedDays?'۷ روز اخیر: '+fa(summary.recordedDays)+' شب · میانگین '+sleepText(summary.averageMinutes)+' · کیفیت '+(summary.averageQuality===null?'—':fa(summary.averageQuality)+'/۵'):'در ۷ روز اخیر خواب کاملی ثبت نشده است.';
+ const hist=Sleep.history(log,dates),out=$('sleepHistory');out.textContent='';
+ hist.slice(0,5).forEach(x=>{const row=mk('div','sleep-history-row');row.appendChild(mk('span','',x.date));row.appendChild(mk('strong','',sleepText(x.entry.durationMinutes)));row.appendChild(mk('small','',x.entry.quality===null?'کیفیت ثبت نشده':'کیفیت '+fa(x.entry.quality)+'/۵'));out.appendChild(row)});
+}
+function sleepStartNow(){
+ const log=sleepLogStore(),dates=Object.keys(log).sort().reverse();
+ if(Sleep.getOpenEntry(log,dates)){$('sleepMsg').textContent='یک خواب ثبت‌نشده برای بیداری وجود دارد؛ ابتدا بیداری آن را ثبت کن.';return}
+ const res=Sleep.startSleep(log,dk(Date.now()),nowM());
+ if(!res.ok){$('sleepMsg').textContent='ثبت شروع خواب ممکن نشد.';return}
+ if(!sto('sleepLog',res.log)){$('sleepMsg').textContent='ذخیره خواب ممکن نشد.';return}
+ $('sleepMsg').textContent='شروع خواب ثبت شد؛ بعد از بیداری زمان واقعی را ثبت کن.';renderSleep(false);
+}
+function sleepWakeNow(){
+ const log=sleepLogStore(),dates=Object.keys(log).sort().reverse(),res=Sleep.recordWake(log,dates,nowM());
+ if(!res.ok){$('sleepMsg').textContent='خواب بازی برای ثبت بیداری پیدا نشد.';return}
+ if(!sto('sleepLog',res.log)){$('sleepMsg').textContent='ذخیره زمان بیداری ممکن نشد.';return}
+ $('sleepMsg').textContent='زمان بیداری ثبت شد؛ مدت خواب به‌صورت خودکار محاسبه شد.';renderSleep(false);
+}
+function saveManualSleep(){
+ const date=$('sleepDate').value,bed=P($('sleepBedtime').value),wake=P($('sleepWakeTime').value),quality=$('sleepQuality').value===''?null:Number($('sleepQuality').value),res=Sleep.saveManual(sleepLogStore(),date,bed,wake,quality,$('sleepNotes').value);
+ if(!res.ok){$('sleepMsg').textContent='تاریخ، ساعت خواب و ساعت بیداری را بررسی کن؛ زمان‌های یکسان یا نامعتبر پذیرفته نیستند.';return}
+ if(!sto('sleepLog',res.log)){$('sleepMsg').textContent='ذخیره اطلاعات خواب ممکن نشد.';return}
+ $('sleepMsg').textContent='اطلاعات خواب ذخیره / اصلاح شد.';renderSleep(true);
+}
+$('sleepStart').onclick=sleepStartNow;$('sleepWake').onclick=sleepWakeNow;$('sleepSave').onclick=saveManualSleep;$('sleepDate').onchange=()=>renderSleep(true);
+
 const PRIORITY_LABEL={critical:'ضروری',high:'مهم',normal:'معمولی',low:'کم'};
 const CATEGORY_LABEL={personal:'شخصی',health:'سلامت',exercise:'ورزش',study:'مطالعه',trading:'ترید',family:'خانواده',finance:'مالی',other:'سایر'};
 let editingPlannerTask=null;
@@ -768,11 +845,11 @@ $('q_ic').onclick=()=>{const c=rcfg(),today_=dk(Date.now()),M=new Map();
   if(x[4])L.push(fold('DESCRIPTION:'+esc(x[4])));L.push('BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M',title.replace('SUMMARY','DESCRIPTION'),'END:VALARM','END:VEVENT')});
  L.push('END:VCALENDAR');$('q_ics').value=L.join('\r\n');$('q_ics').select()};
 const _al=alerts;alerts=function(){_al();const m=nowM(),d=dk(Date.now());RB.forEach(x=>{const k=d+'r'+x[0]+x[2];if(x[0]%1440===m&&!FD[k]){FD[k]=1;note('شروع: '+x[2])}})};
-const KEY=/^(mt|journal|cfg|open|tp|nw|lp|rtc|tasks|taskOverrides|rtst\d{4}-\d{2}-\d{2}|c[12]|c[0345]\d{4}-\d\d-\d\d|rtd\d{4}-\d\d-\d\d|im\d+_[01])$/;
+const KEY=/^(mt|journal|cfg|open|tp|nw|lp|rtc|tasks|taskOverrides|sleepLog|rtst\d{4}-\d{2}-\d{2}|c[12]|c[0345]\d{4}-\d\d-\d\d|rtd\d{4}-\d\d-\d\d|im\d+_[01])$/;
 const keys=()=>Object.keys(localStorage).filter(k=>KEY.test(k));
 function save(name,type,text){if(window.Native){Native.saveFile(name,type,text);return}const a=mk('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('bkx').onclick=()=>{const data={};keys().forEach(k=>data[k]=localStorage.getItem(k));save('trader-backup-'+dk(Date.now())+'.json','application/json',JSON.stringify({app:'trader-journal',v:1,data}));$('bkm').textContent='فایل در پوشه دانلود ذخیره شد. یک نسخه را بیرون از گوشی نگه دار.'};
-$('bki').onchange=async ev_=>{const f=ev_.target.files[0];if(!f)return;let d;try{const o=JSON.parse(await f.text());d=o.app==='trader-journal'&&o.data;if(!d||!Object.keys(d).every(k=>KEY.test(k)&&typeof d[k]==='string'))throw 0;Object.values(d).forEach(JSON.parse);if(d.journal&&!Array.isArray(JSON.parse(d.journal)))throw 0;if(d.tasks){const ts=JSON.parse(d.tasks);if(!Array.isArray(ts)||!ts.every(t=>Planner.normalizeTask(t,t&&t.id)))throw 0};if(d.taskOverrides){const ov=JSON.parse(d.taskOverrides);if(!ov||Array.isArray(ov)||typeof ov!=='object'||!Object.entries(ov).every(([day,v])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&v&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).every(x=>x&&typeof x==='object'&&Number.isInteger(Number(x.start))&&Number(x.start)>=0&&Number(x.start)<=1439)))throw 0}}catch(_){$('bkm').textContent='این فایل پشتیبان معتبر نیست؛ چیزی تغییر نکرد.';return}
+$('bki').onchange=async ev_=>{const f=ev_.target.files[0];if(!f)return;let d;try{const o=JSON.parse(await f.text());d=o.app==='trader-journal'&&o.data;if(!d||!Object.keys(d).every(k=>KEY.test(k)&&typeof d[k]==='string'))throw 0;Object.values(d).forEach(JSON.parse);if(d.journal&&!Array.isArray(JSON.parse(d.journal)))throw 0;if(d.tasks){const ts=JSON.parse(d.tasks);if(!Array.isArray(ts)||!ts.every(t=>Planner.normalizeTask(t,t&&t.id)))throw 0};if(d.taskOverrides){const ov=JSON.parse(d.taskOverrides);if(!ov||Array.isArray(ov)||typeof ov!=='object'||!Object.entries(ov).every(([day,v])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&v&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).every(x=>x&&typeof x==='object'&&Number.isInteger(Number(x.start))&&Number(x.start)>=0&&Number(x.start)<=1439)))throw 0};if(d.sleepLog){const sl=JSON.parse(d.sleepLog);if(!sl||Array.isArray(sl)||typeof sl!=='object'||!Object.entries(sl).every(([day,e])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&Sleep.normalizeEntry(e)))throw 0}}catch(_){$('bkm').textContent='این فایل پشتیبان معتبر نیست؛ چیزی تغییر نکرد.';return}
  ev_.target.value='';if(!confirm('داده‌های فعلی با پشتیبان جایگزین شود؟'))return;const prev={};keys().forEach(k=>prev[k]=localStorage.getItem(k));const put=o=>{keys().forEach(k=>localStorage.removeItem(k));Object.keys(o).forEach(k=>localStorage.setItem(k,o[k]))};
  try{put(d);location.reload()}catch(_){put(prev);$('bkm').textContent='حافظه کافی نبود؛ داده‌های قبلی برگشت.'}};
 $('q_dl').onclick=()=>{$('q_ic').onclick();if($('q_ics').value.startsWith('BEGIN'))save('routine.ics','text/calendar',$('q_ics').value)};
