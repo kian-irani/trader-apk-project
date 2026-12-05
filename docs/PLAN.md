@@ -669,3 +669,14 @@
 
 - [x] تنظیم نام نسخه APK آزمایشی بازطراحی به `0.27.0-alpha.1` در Workflow؛ نسخه 0.26.0 به‌عنوان baseline قبلی حفظ می‌شود.
 - [ ] دریافت Artifact نسخه 0.27.0-alpha.1 پس از سبزشدن آخرین Build و بررسی نام/شناسه نسخه.
+
+
+### CI نهایی نسخه پیش‌نمایش 0.27.0-alpha.1 — head `2f9c761b01e5c4e6c051ef8348138feff5e80311`
+
+- [x] Web PWA Validation — run `47582437017`: PASS.
+- [x] JavaScript Tests (شامل تست‌های HTML و Android shell) — run `47582437090`: PASS.
+- [x] Trader APK Build — run `47582437035`: PASS؛ Debug APK artifact با شناسه `15959415403` ساخته شد.
+- [ ] CodeQL Security Analysis — run `47582437121`: در زمان ثبت هنوز `in_progress`؛ نتیجه نهایی باید بازبینی شود.
+- [ ] تست نصب/ارتقا و تعامل واقعی روی Samsung Galaxy A53 یا Emulator؛ این مرحله با CI قابل جایگزینی نیست.
+
+**نتیجه:** نسخه آزمایشی با versionName برابر `0.27.0-alpha.1` ساخته شده است. تا تکمیل CodeQL و Device QA، PR در حالت Draft باقی می‌ماند و به main ادغام نمی‌شود.
