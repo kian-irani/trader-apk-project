@@ -719,7 +719,7 @@ function sleepLogStore(){const v=sto('sleepLog');return v&&typeof v==='object'&&
 function sleepDateList(){return Array.from({length:7},(_,i)=>dk(Date.now()-i*86400000))}
 function sleepText(min){if(min===null||min===undefined)return '—';return fa(Math.floor(min/60))+' ساعت '+fa(min%60)+' دقیقه'}
 function renderSleep(preserveDate){
- const log=sleepLogStore(),recentDates=sleepDateList(),open=Sleep.getOpenEntry(log,recentDates.slice(0,2)),last=Sleep.latestEntry(log),dates=recentDates.slice();if(last&&last.entry.wakeTime===null&&!dates.includes(last.date))dates.unshift(last.date);
+ const log=sleepLogStore(),recentDates=sleepDateList(),open=Sleep.getOpenEntry(log,recentDates.slice(0,2)),last=Sleep.latestEntry(log),dates=recentDates.slice();if(last&&!dates.includes(last.date))dates.unshift(last.date);
  const select=$('sleepDate'),previous=preserveDate?select.value:'',chosen=previous&&dates.includes(previous)?previous:open?open.date:last?last.date:dates[0];
  select.textContent='';dates.forEach(d=>{const op=mk('option','',d);op.value=d;select.appendChild(op)});select.value=chosen;
  const entry=Sleep.normalizeEntry(log[chosen]);
