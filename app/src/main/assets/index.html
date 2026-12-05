@@ -352,9 +352,8 @@ function tick(){const t=Date.now(),m=nowM(),w=winOf(m);$('clock').textContent=hm
  if(!CLOSED){if(cfg.pm){const z=ZONES.find(z=>inZ(m,z));if(z)s+=' · درجه زمانی '+z[2]}
   const tps=activeTP(),tn=tps.find(x=>x>m);if(tn!==undefined)s+=' · تایم‌پوینت بعدی '+hm(tn);if(tps.some(x=>Math.abs(x-m)<=5))s+=' · نزدیک تایم‌پوینت: ورود جدید نه';
   if(NW.some(x=>Math.abs(x-m)<=15))s+=' · ⚠️ نزدیک خبر مهم'}$('state').textContent=s;
- const dayNow=S.length&&m<S[0][0]?m+1440:m;
- const active=S.findIndex(x=>dayNow>=x[0]&&dayNow<x[4]);
- const next=active>=0?S.findIndex((x,i)=>i>active):S.findIndex(x=>x[0]>dayNow);
+ const active=S.findIndex(x=>(m>=x[0]&&m<x[4])||(m+1440>=x[0]&&m+1440<x[4]));
+ const next=active>=0?S.findIndex((x,i)=>i>active):S.findIndex(x=>x[0]>m);
  const focus=S[next>=0?next:0];
  [...$('sched').children].forEach((el,i)=>el.classList.toggle('cur',i===active));
  if(focus){$('nextLabel').textContent=active>=0?'بعد از فعالیت فعلی':'اقدام بعدی';$('nextTitle').textContent=focus[1];$('nextTime').textContent=hm(focus[0])+' · '+fa(Math.max(0,focus[4]-focus[0]))+' دقیقه'}else{$('nextTitle').textContent='برنامه‌ای ثبت نشده';$('nextTime').textContent='از بخش روتین‌ساز برنامه بساز'}
