@@ -802,7 +802,7 @@ const habitStore=()=>{const v=sto('habits');return Array.isArray(v)?v.map(h=>Hab
 const habitLogStore=()=>Habits.normalizeLog(sto('habitLog'));
 const habitDates=()=>Array.from({length:30},(_,i)=>dk(Date.now()-i*86400000));
 function habitTimeInput(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
-function habitStatusLabel(s){return ({rest:'روز استراحت',planned:'برنامه‌ریزی‌شده',started:'شروع‌شده',done:'انجام‌شده',partial:'نیمه‌کامل',skipped:'ردشده',missed:'انجام‌نشده',disabled:'غیرفعال',archived:'بایگانی‌شده'})[s]||s}
+function habitStatusLabel(s){return ({rest:'روز استراحت',not-created:'هنوز ایجاد نشده',planned:'برنامه‌ریزی‌شده',started:'شروع‌شده',done:'انجام‌شده',partial:'نیمه‌کامل',skipped:'ردشده',missed:'انجام‌نشده',disabled:'غیرفعال',archived:'بایگانی‌شده'})[s]||s}
 function resetHabitForm(){
  editingHabitId=null;$('hTitle').value='';$('hCategory').value='personal';$('hType').value='binary';$('hTarget').value='20';$('hUnit').value='';$('hReminder').value='';$('hNotes').value='';
  for(let i=0;i<7;i++)$('hday'+i).checked=i!==6;
@@ -817,7 +817,7 @@ function editHabit(h){
 function saveHabit(){
  const current=habitStore().find(h=>h.id===editingHabitId),id=editingHabitId||('h'+Date.now().toString(36)+Math.random().toString(36).slice(2,7));
  const days=[];for(let i=0;i<7;i++)if($('hday'+i).checked)days.push(i);
- const h=Habits.normalizeHabit({id,title:$('hTitle').value,category:$('hCategory').value,type:$('hType').value,target:$('hType').value==='binary'?1:Number($('hTarget').value),unit:$('hUnit').value,days,reminderTime:$('hReminder').value||null,enabled:current?current.enabled:true,archived:current?current.archived:false,notes:$('hNotes').value});
+ const h=Habits.normalizeHabit({id,title:$('hTitle').value,category:$('hCategory').value,type:$('hType').value,target:$('hType').value==='binary'?1:Number($('hTarget').value),unit:$('hUnit').value,days,reminderTime:$('hReminder').value||null,enabled:current?current.enabled:true,archived:current?current.archived:false,createdDate:current?current.createdDate:dk(Date.now()),notes:$('hNotes').value});
  if(!h){$('hMsg').textContent='نام، حداقل یک روز فعال و هدف معتبر را وارد کن.';return}
  const all=habitStore(),index=all.findIndex(x=>x.id===id);if(index>=0)all[index]=h;else all.push(h);
  if(!sto('habits',all)){$('hMsg').textContent='ذخیره عادت ممکن نشد.';return}
