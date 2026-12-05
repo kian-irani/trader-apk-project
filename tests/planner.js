@@ -21,6 +21,9 @@ test('ignores invalid and unknown overrides',()=>P.applyOverrides([[480,510,'a',
 test('uses stable task ID for completion key',()=>P.taskKey([480,525,'مطالعه',0,'',1,'a1'])==='task:a1');
 test('keeps legacy fallback completion key',()=>P.taskKey([480,525,'مطالعه'])==='مطالعه480');
 test('reminder lead crossing midnight rolls to previous weekday',()=>{const x=P.reminderTime([10,40,'آلارم',0,'',1,'a1',15]);return x.dayOffset===-1&&x.minute===1435});
+test('builds one-time reminder before the rescheduled start',()=>{const x=P.buildOneTimeReminder([600,630,'walk',0,'note',1,'a',10],500,1000000);return x.once&&x.at===1000000+90*60000&&x.t==='walk'&&x.n==='note'});
+test('schedules overdue reminder immediately with a safe minimum delay',()=>P.buildOneTimeReminder([510,540,'study',0,'',1,'a',30],500,1000000).at===1001000);
+test('builds one-time reminder for next-day minute values',()=>P.buildOneTimeReminder([1450,1480,'late',0,'',1,'a',5],1430,2000000).at===2000000+15*60000);
 test('detects overlapping activities',()=>P.findConflicts([[480,540,'a'],[520,600,'b']]).length===1);
 test('does not flag adjacent activities',()=>P.findConflicts([[480,540,'a'],[540,600,'b']]).length===0);
 if(failed)process.exitCode=1;
