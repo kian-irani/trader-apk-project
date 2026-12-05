@@ -31,7 +31,7 @@
 Branch: ui/design-system-refresh
 
 - MT5 parser suite: PASS; all reported cases passed (recognized event formats, order/deal linking, SL/TP changes, duplicate delivery, account masking, pending orders, partial close, missing entry and unknown text).
-- Inline JavaScript syntax compilation: PASS.
+- Inline JavaScript syntax compilation: PASS.\n- Next-activity selection cases (before first activity, active activity, overnight activity, and end-of-day wrap): PASS.\n- Dashboard checklist progress binding: source-level check PASS.
 - CSS block brace balance and style-tag structure: PASS.
 - Existing eight content sections remain present: PASS.
 - MT5 parser file unchanged from main: PASS.
