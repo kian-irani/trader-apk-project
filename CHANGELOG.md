@@ -43,4 +43,5 @@ All notable project changes are recorded here. Preview builds are not production
 
 ### Notes
 - This is an unsigned Debug preview for testing only, not a production-signed APK.
-- Dependency Review is unavailable because repository Dependency Graph is not enabled/supported; no third-party runtime dependencies are currently declared in the app module.
+- Dependency Review is unavailable because repository Dependency Graph is not enabled/supported; no third-party runtime dependencies are currently declared in the app module. Reassess dependency scanning before introducing dependencies.
+- PHASE 26 is complete; see `docs/PLAN.md` and `docs/releases/phase-26.md` for the final phase record.
