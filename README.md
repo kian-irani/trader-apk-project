@@ -44,7 +44,10 @@
 - ناوبری اصلی: خانه، برنامه، چک‌لیست، ترید و گزارش؛ هشت بخش قبلی با زیرصفحه‌ها حفظ شده‌اند.
 - داشبورد: تاریخ شمسی تهران، فعالیت بعدی، بازه زمانی فعالیت‌ها و پیشرفت چک‌لیست.
 - Android Debug APK: ساخت رابط در [GitHub Actions](https://github.com/kian-irani/trader-apk-project/actions/runs/47564617808)، داشبورد در [این اجرا](https://github.com/kian-irani/trader-apk-project/actions/runs/47565031753) و برنامه‌ریز/Alarm یک‌باره در [این اجرا](https://github.com/kian-irani/trader-apk-project/actions/runs/47566734033) و ساخت خواب در [این اجرا](https://github.com/kian-irani/trader-apk-project/actions/runs/47567509237) موفق بوده‌اند.
-- Release امضاشده از Push عادی جدا شده و فقط با اجرای دستی workflow ساخته می‌شود؛ به Secretهای امن `KEYSTORE_B64` و `KEYSTORE_PASS` نیاز دارد. اصلاح CI در شاخه کاری و منتظر نتیجه Pull Request است.
+- PHASE 26 (CI/CD، اعتبارسنجی HTML/CSS، actionlint و CodeQL) تکمیل شده است؛ PRهای #18 تا #21 ادغام شده‌اند و JavaScript، Android Debug و CodeQL روی main سبز هستند.
+- دو نسخه Preview منتشر شده‌اند: [v0.26.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.1) و [v0.26.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.2). هر دو APK از نوع Debug و بدون امضای Production هستند.
+- Release امضاشده Production فقط با اجرای دستی workflow و Secretهای امن `KEYSTORE_B64` و `KEYSTORE_PASS` ساخته می‌شود.
+- Dependency Review به‌علت فعال/پشتیبانی‌نشدن Dependency Graph در مخزن اجرا نمی‌شود؛ این محدودیت مستند است و با اضافه‌شدن dependency باید بازبینی شود.
 
 ## مسیر توسعه محصول
 
