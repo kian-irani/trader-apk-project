@@ -22,6 +22,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -50,12 +51,15 @@ public class MainActivity extends Activity {
         shell.setBackgroundColor(Color.rgb(11, 20, 32));
         LinearLayout appBar = new LinearLayout(this);
         appBar.setGravity(Gravity.CENTER_VERTICAL);
+        appBar.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         appBar.setPadding(dp(20), dp(10), dp(20), dp(10));
         appBar.setBackgroundColor(Color.rgb(17, 30, 44));
         toolbarTitle = new TextView(this);
         toolbarTitle.setText("خانه");
         toolbarTitle.setTextColor(Color.rgb(231, 240, 247));
         toolbarTitle.setTextSize(18);
+        toolbarTitle.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        toolbarTitle.setTextDirection(View.TEXT_DIRECTION_RTL);
         toolbarTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         appBar.addView(toolbarTitle, new LinearLayout.LayoutParams(-1, -2));
         shell.addView(appBar, new LinearLayout.LayoutParams(-1, dp(58)));
@@ -150,6 +154,7 @@ public class MainActivity extends Activity {
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER);
+        bar.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         bar.setPadding(dp(8), dp(6), dp(8), dp(6));
         bar.setBackgroundColor(Color.rgb(17, 30, 44));
         for (int i = 0; i < NAV_LABELS.length; i++) {
