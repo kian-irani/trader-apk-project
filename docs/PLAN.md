@@ -392,12 +392,12 @@
 - [x] بررسی Job و لاگ واقعی شکست Release؛ علت ریشه‌ای: Workflow انتشار روی هر Push اجرا می‌شد و Secret `KEYSTORE_B64` وجود نداشت.
 - [x] محدودکردن Release امضاشده به اجرای دستی کنترل‌شده؛ Push عادی نباید به Keystore وابسته باشد.
 - [x] افزودن اجرای Debug Build به Pull Request و حفظ اجرای JavaScript Tests روی Pull Request و Push به main.
-- [ ] اجرای تمام تست‌ها روی PR نهایی: MT5، Dashboard، Planner، Sleep، Habits و Workouts؛ workflow اکنون هر شش مجموعه را اجرا می‌کند.
+- [x] تنظیم اجرای تمام تست‌ها روی PR و Release: MT5، Dashboard، Planner، Sleep، Habits و Workouts؛ workflowهای PR و Release هر شش مجموعه را اجرا می‌کنند.
 - [x] افزودن اعتبارسنجی نحوی تمام فایل‌های JavaScript مستقل در CI با `node --check`.
 - [ ] افزودن Lint/Validation برای HTML/CSS، Gradle و فایل‌های Workflow.
 - [ ] اطمینان از اینکه Android Debug APK بدون Secret ساخته می‌شود.
 - [x] افزودن اعتبارسنجی وجود هر دو Secret و صحت Keystore/alias پیش از Gradle Release.
-- [ ] جلوگیری از انتشار Release در صورت شکست تست یا Build.
+- [x] جلوگیری از انتشار Release در صورت شکست تست یا Build؛ تست‌های کامل پیش از signing و Build اجرا می‌شوند و هر شکست به‌واسطه `bash -e` ادامه مراحل را متوقف می‌کند.
 - [ ] افزودن بررسی امنیت و وابستگی‌ها در حد پشتیبانی اکشن‌ها.
 - [ ] ثبت Artifact، SHA کامیت، نسخه و مدت نگهداری.
 - [ ] بررسی تمام Workflowهای PR، ادغام و سپس بررسی Push نهایی به main.
@@ -421,7 +421,8 @@
 - **هدف فعال:** PHASE 26 — جداکردن Release امضاشده از Push عادی، فعال‌کردن Debug Build روی Pull Request، اجرای CI و ثبت شواهد.
 - **تغییرات انجام‌شده:** `.github/workflows/build.yml` فقط دستی اجرا می‌شود و Secretها/keystore/alias را پیش از Gradle اعتبارسنجی می‌کند؛ `.github/workflows/android-build.yml` اکنون روی Pull Request نیز Debug APK می‌سازد؛ مستندات و قوانین ایجنت به‌روز شده‌اند.
 - **PR:** [#18](https://github.com/kian-irani/trader-apk-project/pull/18) باز است.
-- **تغییر تکمیلی CI:** `javascript-tests.yml` اکنون `dashboard.js` را هم اجرا می‌کند و پیش از تست‌ها تمام فایل‌های JS مستقل را با `node --check` اعتبارسنجی می‌کند.
+- **تغییر تکمیلی CI:** `javascript-tests.yml` و Release workflow اکنون `dashboard.js` را هم اجرا می‌کنند و پیش از تست‌ها تمام فایل‌های JS مستقل را با `node --check` اعتبارسنجی می‌کنند.
+- **آخرین Commit کد CI:** `71074ef680ec1d78d2db4b36642fbcc8408a9e26`؛ اجرای PR پس از آن باید دوباره بررسی شود.
 - **اقدام بعدی دقیق:** بررسی اجرای جدید PR پس از Commit فعلی؛ اطمینان از سبزشدن `JavaScript Tests` و `Trader APK Build`، بررسی لاگ‌ها و رفع هر خطا. ادغام فقط پس از سبزشدن هر دو.
 - **وضعیت ادغام:** انجام نشده؛ تا سبزشدن CI ادغام ممنوع است.
 - **اولین تسک بعد از این فاز:** بازگشت به اولین چک‌باکس باز PHASE 07 در `app/src/main/assets/workouts.js` و اتصال مدل به UI و Backup/Restore.
