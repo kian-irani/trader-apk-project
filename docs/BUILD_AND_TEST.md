@@ -15,7 +15,7 @@
 - Sleep helper tests: `node tests/sleep.js`
 - Habit helper tests: `node tests/habits.js`
 - Workout helper tests: `node tests/workouts.js`
-- Android Debug APK: `gradle --no-daemon clean assembleDebug` (preview version name can be set with `APP_VERSION_NAME`).
+- Android Debug APK: `gradle --no-daemon clean assembleDebug` (preview version name can be set with `APP_VERSION_NAME`; CI `versionCode` uses global `GITHUB_RUN_ID` to remain unique across workflows).
 - Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration; GitHub Release workflow is manual-only).
 
 ## Verified test results for PHASE 02
