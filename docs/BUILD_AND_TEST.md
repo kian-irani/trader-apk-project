@@ -105,7 +105,7 @@
 
 
 ## PHASE 04 one-day rescheduling and Android alarms
-- One-day override helper: PASS; preserves duration, ID and metadata.
+- One-day override helper: PASS; preserves duration, ID and metadata. Cross-midnight one-day moves are rejected to avoid duplicating the next recurring occurrence.
 - Original weekly alarm suppression: PASS, including reminders whose lead time falls on the previous weekday.
 - One-time reminder calculation: PASS, including midnight rollover and overdue reminder handling.
 - One-time alarm key is stable per date/task/target time.
