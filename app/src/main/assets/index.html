@@ -679,7 +679,7 @@ function resetPlannerForm(){editingPlannerTask=null;$('ptitle').value='';$('psta
 function renderPlannerTasks(){
  const out=$('plannerList');out.textContent='';
  const list=plannerTasks().slice().sort((a,b)=>(a.start||0)-(b.start||0));
- if(!list.length){out.appendChild(mk('div','empty-state','هنوز فعالیت تکرارشونده‌ای ثبت نشده است. فرم بالا را برای افزودن اولین فعالیت پر کن.'));return}
+ if(!list.length){out.appendChild(mk('div','empty-state','هنوز فعالیت تکرارشونده‌ای ثبت نشده است. فرم بالا را برای افزودن اولین فعالیت پر کن.'));renderPlannerWeek();return}
  list.forEach(t=>{
   const card=mk('div','planner-task priority-'+(t.priority||'normal'));
   const head=mk('div','planner-task-head'),title=mk('strong','',t.title),toggle=mk('label','planner-toggle');
@@ -704,6 +704,7 @@ function renderPlannerTasks(){
 resetPlannerForm();renderPlannerTasks();renderPlannerWeek();renderToday();rbuild();syncAlarms()};
   actions.appendChild(edit);actions.appendChild(del);card.appendChild(actions);out.appendChild(card);
  });
+ renderPlannerWeek();
 }
 function savePlannerTask(){
  const id=editingPlannerTask||'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),current=editingPlannerTask?plannerTasks().find(x=>x.id===editingPlannerTask):null;
