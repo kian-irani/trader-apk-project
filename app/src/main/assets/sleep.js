@@ -21,7 +21,7 @@
     const entry=normalizeEntry({bedtime:minute,wakeTime:null});
     if(!entry||typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return {ok:false,reason:'invalid',log:log||{}};
     const data=log&&typeof log==='object'&&!Array.isArray(log)?Object.assign({},log):{};
-    if(data[date]&&data[date].wakeTime===null)return {ok:false,reason:'already-open',log:data};
+    if(data[date]&&normalizeEntry(data[date]))return {ok:false,reason:data[date].wakeTime===null?'already-open':'already-recorded',log:data};
     data[date]=entry;
     return {ok:true,log:data,date,entry};
   }
