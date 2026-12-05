@@ -111,6 +111,10 @@ for (let block = 0; block < styles.length; block++) {
 
 // Android's native shell owns primary navigation; the embedded document only
 // exposes contextual sub-navigation and a narrow, explicit navigation bridge.
+assert.match(html, /<section id="s5">\s*<h2>خلاصه عملکرد<\/h2>/,
+  'the Reports subpage heading must describe its content rather than repeat the primary navigation label');
+assert.match(html, /<section id="s6"><h2>تحلیل معاملات<\/h2>/,
+  'the Analysis page heading must not repeat the native toolbar title');
 assert.match(html, /SECTION_NAMES=\['امروز','چک‌لیست','ژورنال','قوانین','پوزیشن','آمار'/,
   'the reports subpage must not repeat the primary Reports destination label');
 assert.match(html, /Native\.sectionChanged\(i\)/,
