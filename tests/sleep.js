@@ -9,6 +9,7 @@ test('normalizes completed sleep entry',()=>{const x=S.normalizeEntry({bedtime:1
 test('rejects invalid time and quality',()=>S.normalizeEntry({bedtime:1440,wakeTime:420})===null&&S.normalizeEntry({bedtime:480,wakeTime:600,quality:6})===null);
 test('starts a new sleep session',()=>S.startSleep({},'2026-12-05',1380).ok);
 test('prevents a second open sleep session for same date',()=>{const x=S.startSleep({},'2026-12-05',1380);return S.startSleep(x.log,'2026-12-05',1390).reason==='already-open'});
+test('does not overwrite a completed sleep record with quick start',()=>{const x=S.saveManual({},'2026-12-05',1380,420,4,'');return S.startSleep(x.log,'2026-12-05',1400).reason==='already-recorded'&&S.latestEntry(x.log).entry.durationMinutes===480});
 test('finds an open session from previous date',()=>{const x=S.startSleep({},'2026-12-04',1380);return S.getOpenEntry(x.log,['2026-12-05','2026-12-04']).date==='2026-12-04'});
 test('records wake and computes overnight duration',()=>{const x=S.startSleep({},'2026-12-04',1380),w=S.recordWake(x.log,['2026-12-05','2026-12-04'],420);return w.ok&&w.entry.durationMinutes===480});
 test('does not fabricate wake when no open session exists',()=>S.recordWake({},['2026-12-05'],420).reason==='no-open-entry');
