@@ -94,7 +94,14 @@ public class Alarms extends BroadcastReceiver {
             best = Math.min(best, next(a, after));
         }
         if (active.length() != list.length()) prefs.edit().putString("al", active.toString()).apply();
-        if (best != Long.MAX_VALUE) set(c, 1, best, new Intent(c, Alarms.class).setAction(FIRE).putExtra("at", best));
+        if (best != Long.MAX_VALUE) {
+            set(c, 1, best, new Intent(c, Alarms.class).setAction(FIRE).putExtra("at", best));
+        } else {
+            PendingIntent pending = PendingIntent.getBroadcast(c, 1, new Intent(c, Alarms.class).setAction(FIRE), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            AlarmManager manager = c.getSystemService(AlarmManager.class);
+            if (manager != null) manager.cancel(pending);
+            pending.cancel();
+        }
     }
 
     static void test(Context c) {
