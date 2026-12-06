@@ -23,7 +23,7 @@
 
 The Android app is a Persian-first, RTL application built with a lightweight Android WebView shell and local web assets. The installable Web/PWA is maintained in this same repository under [web/](web/).
 
-> **Project status:** Active development. Workout planning, session logging, versioned local storage and safe Backup/Restore are implemented and covered by CI. Workout reminders and physical-device QA remain open. The web PWA is separate and cross-device synchronization is not provided.
+> **Project status:** Active development. Workout planning, session logging, versioned local storage and safe Backup/Restore are implemented and covered by CI. A native-first Android UX migration is under review in [PR #42](https://github.com/kian-irani/trader-apk-project/pull/42); it is not included in the published Preview APK yet. The PR's automated checks pass on its validated code/test commit, but branch reconciliation and physical-device QA remain open. The web PWA is separate and cross-device synchronization is not provided.
 
 ## Product preview
 
