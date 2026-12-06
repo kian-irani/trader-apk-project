@@ -433,3 +433,14 @@ assert.match(webHtml, /welcomeNotify/, 'initial setup must capture notification 
 assert.match(androidShell, /public void setOnboardingVisible\(boolean visible\)/, 'Android shell must hide native chrome while the welcome screen is active');
 assert.doesNotMatch(androidShell, /web\.loadUrl\("https:\/\/" \+ HOST \+ "\/index\.html"\);\s*askNotifications\(\);/,
   'Android must not request notification permission automatically on every launch');
+
+ 
+// Health Connect integration is read-only and sleep-scoped.
+const healthBridgeSource = fs.readFileSync('app/src/main/java/ir/trader/journal/HealthConnectBridge.kt', 'utf8');
+const healthManifest = fs.readFileSync('app/src/main/AndroidManifest.xml', 'utf8');
+assert.match(webHtml, /id="healthConnectPermission"/, 'Settings must expose Health Connect permission management');
+assert.match(webHtml, /id="healthConnectSync"/, 'Settings must expose an explicit sleep import action');
+assert.match(webHtml, /Sleep\.importSessions\(sleepLogStore\(\),sessions\)/, 'Health Connect records must use the validated sleep import model');
+assert.match(healthBridgeSource, /HealthPermission\.getReadPermission\(SleepSessionRecord::class\)/, 'Health Connect access must be limited to read-only sleep sessions');
+assert.doesNotMatch(healthBridgeSource, /getWritePermission/, 'Health Connect must not request write permissions');
+assert.match(healthManifest, /android\.permission\.health\.READ_SLEEP/, 'Manifest must declare only the sleep read permission');
