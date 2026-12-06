@@ -289,7 +289,7 @@ assert.doesNotMatch(nativeTradeDialog, /OrderSend|trade\\.Buy|PositionOpen|Posit
   'the native journal dialog must not add MT5 order or position commands');
 assert.match(androidShell, /private void openNativeTradeDialog\(\)[\s\S]*?new NativeTradeEntryDialog/,
   'MainActivity must open the native manual journal dialog');
-assert.match(androidShell, /private void saveNativeTrade\(JSONObject payload[\s\S]*?TraderApp\.saveTrade[\s\S]*?JSONObject\.quote\(payload\.toString\(\)\)/,
+assert.match(androidShell, /private void saveNativeTrade\(JSONObject payload, NativeTradeEntryDialog\.SaveCallback callback\)[\s\S]*?TraderApp\.saveTrade[\s\S]*?JSONObject\.quote\(payload\.toString\(\)\)[\s\S]*?callback\.onResult\(saved\)/,
   'MainActivity must pass the validated payload to the existing JavaScript save path safely');
 assert.match(html, /saveTrade:p=>[\s\S]*?\$\('sv'\)\.click\(\)/,
   'Native journal data must be saved through the existing WebView save handler');
