@@ -1,15 +1,13 @@
 package ir.trader.journal.ui.onboarding
 
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextClearance
-import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performScrollTo
-import ir.trader.journal.data.TraderAppContainer
+import androidx.compose.ui.test.performTextInput
 import ir.trader.journal.domain.model.AppSettings
-import ir.trader.journal.ui.navigation.AppNavigation
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -20,8 +18,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import org.robolectric.RuntimeEnvironment
-import kotlinx.coroutines.runBlocking
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -59,7 +55,7 @@ class OnboardingSettingsScreenTest {
 
         composeRule.onNodeWithTag("onboarding_timezone").performTextClearance()
         composeRule.onNodeWithTag("onboarding_timezone").performTextInput("Not/AZone")
-        composeRule.onNodeWithText("ذخیره و شروع").performClick()
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
         composeRule.onNodeWithText("منطقه زمانی معتبر نیست.").fetchSemanticsNode()
         composeRule.runOnIdle { assertFalse(completed?.hasCompletedOnboarding == true) }
     }
