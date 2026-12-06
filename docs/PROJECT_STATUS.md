@@ -2,7 +2,6 @@
 
 ## وضعیت اجرایی — PHASE 29 / Native Android
 
-<badge></badge>
 
 - **Default branch:** `main`
 - **آخرین Commit بررسی‌شده:** `629ce6d88a88f34de746b7aad4b7e522da706492` — `feat(android): establish native Compose foundation`
