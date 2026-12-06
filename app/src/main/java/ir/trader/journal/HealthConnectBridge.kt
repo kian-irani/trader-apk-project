@@ -6,19 +6,23 @@ import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.Instant
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.function.Consumer
 
 /** Read-only Health Connect adapter. Permission scope is limited to SleepSessionRecord. */
 class HealthConnectBridge(context: Context) {
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val readInProgress = AtomicBoolean(false)
     private val client by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
         HealthConnectClient.getOrCreate(appContext)
     }
@@ -48,8 +52,10 @@ class HealthConnectBridge(context: Context) {
                 val granted = client.permissionController.getGrantedPermissions()
                 val allowed = granted.containsAll(requiredPermissions())
                 withContext(Dispatchers.Main) { onResult.accept(allowed) }
-            } catch (error: Exception) {
-                withContext(Dispatchers.Main) { onError.accept(error.message ?: "Health Connect permission check failed") }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                withContext(Dispatchers.Main) { onError.accept("Health Connect permission check failed") }
             }
         }
     }
@@ -64,30 +70,56 @@ class HealthConnectBridge(context: Context) {
             onError.accept("Health Connect is unavailable")
             return
         }
+        if (startEpochMs <= 0L || endEpochMs <= startEpochMs) {
+            onError.accept("Invalid Health Connect time range")
+            return
+        }
+        if (!readInProgress.compareAndSet(false, true)) {
+            onError.accept("A Health Connect sleep import is already in progress")
+            return
+        }
+
         scope.launch {
             try {
-                val request = ReadRecordsRequest<SleepSessionRecord>(
-                    timeRangeFilter = TimeRangeFilter.between(
-                        Instant.ofEpochMilli(startEpochMs),
-                        Instant.ofEpochMilli(endEpochMs)
-                    ),
-                    ascendingOrder = false,
-                    pageSize = 100
-                )
-                val response = client.readRecords(request)
-                val sessions = response.records.map { record ->
-                    SleepSession(
-                        sourceId = record.metadata.id,
-                        sourcePackage = record.metadata.dataOrigin.packageName,
-                        startEpochMs = record.startTime.toEpochMilli(),
-                        endEpochMs = record.endTime.toEpochMilli(),
-                        startOffsetSeconds = record.startZoneOffset?.totalSeconds,
-                        endOffsetSeconds = record.endZoneOffset?.totalSeconds
+                val sessions = HealthConnectPagination.readAllPages(
+                    pageSize = HealthConnectPagination.PAGE_SIZE,
+                    maxPages = HealthConnectPagination.MAX_PAGES,
+                    maxRecords = HealthConnectPagination.MAX_RECORDS,
+                    timeoutMillis = HealthConnectPagination.TIMEOUT_MILLIS
+                ) { pageToken ->
+                    val request = ReadRecordsRequest<SleepSessionRecord>(
+                        timeRangeFilter = TimeRangeFilter.between(
+                            Instant.ofEpochMilli(startEpochMs),
+                            Instant.ofEpochMilli(endEpochMs)
+                        ),
+                        ascendingOrder = false,
+                        pageSize = HealthConnectPagination.PAGE_SIZE,
+                        pageToken = pageToken
+                    )
+                    val response = client.readRecords(request)
+                    HealthConnectPagination.Page(
+                        records = response.records.map { record ->
+                            SleepSession(
+                                sourceId = record.metadata.id,
+                                sourcePackage = record.metadata.dataOrigin.packageName,
+                                startEpochMs = record.startTime.toEpochMilli(),
+                                endEpochMs = record.endTime.toEpochMilli(),
+                                startOffsetSeconds = record.startZoneOffset?.totalSeconds,
+                                endOffsetSeconds = record.endZoneOffset?.totalSeconds
+                            )
+                        },
+                        nextPageToken = response.pageToken
                     )
                 }
                 withContext(Dispatchers.Main) { onResult.accept(sessions) }
-            } catch (error: Exception) {
-                withContext(Dispatchers.Main) { onError.accept(error.message ?: "Health Connect sleep read failed") }
+            } catch (_: TimeoutCancellationException) {
+                withContext(Dispatchers.Main) { onError.accept("Health Connect sleep read timed out") }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                withContext(Dispatchers.Main) { onError.accept("Health Connect sleep read failed") }
+            } finally {
+                readInProgress.set(false)
             }
         }
     }
