@@ -822,3 +822,14 @@ Important scope: import is user-triggered for the last 30 days, not background a
 - [ ] Verify on target device that Samsung Health (or another source) has actually synced sleep records into Health Connect, then test foreground auto sync and revocation.
 
 The previous CI/artifact on code/config HEAD `0910a07d...` predates the new opt-in foreground auto-sync toggle. The latest auto-sync commits `035022b3...`, `f219c253...`, `a2076377...` require fresh CI on the resulting branch HEAD; do not treat prior green runs as validation of this latest code.
+
+
+## Final validation of Health Connect foreground auto-sync — 2026-12-06
+
+Validated code/config HEAD `0b0b3f19b197554a331bdea7ed1f2adc73af9e6c` after the opt-in foreground auto-sync refinement:
+- JavaScript Tests `47632120741` — PASS (includes static checks and sleep import tests).
+- Android Debug/JUnit/APK `47632120707` — PASS.
+- Web PWA Validation `47632120822` — PASS.
+- CodeQL `47632120843` — PASS for Java/Kotlin and JavaScript/TypeScript.
+
+APK artifact `TraderJournal-APK`, ID `15980332453`, run `47632120707`, expires `2026-12-20T09:17:21Z`, digest `sha256:9472cd103cf78cfb6393c35baea67ac30fa3cec9f16b45c34378746acf5e1261`. It is a test artifact, not a Preview/Production release. The latest docs synchronization after this code head still needs CI rerun. Device QA remains pending.
