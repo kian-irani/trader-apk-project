@@ -33,6 +33,8 @@ def main() -> None:
     if application is None:
         fail("application element is missing")
 
+    if application.get(ANDROID + "allowBackup", "true").lower() != "false":
+        fail("automatic backup must remain disabled until a user-controlled backup/restore flow is implemented")
     if application.get(ANDROID + "fullBackupContent") != "@xml/backup_rules":
         fail("legacy backup rules must be explicitly configured")
     if application.get(ANDROID + "dataExtractionRules") != "@xml/data_extraction_rules":
