@@ -116,3 +116,5 @@
 | وب عمومی با برچسب‌های اصلاح‌شده | در شاخه PR موجود، در main منتشر نشده | main هنوز «گزارش» را در سطح گروه و زیرصفحه تکرار می‌کند؛ Pages deployment نیز مسدود است |
 | Device QA Native | باز | نیازمند Emulator/گوشی؛ CI به‌تنهایی کافی نیست |
 
+
+| Checklist Native interaction | پیاده‌سازی در شاخه PR؛ CI/Device QA pending | Android CheckBoxها از مسیر TraderApp.setChecklistItem به handler و localStorage فعلی وصل‌اند؛ storage مستقل ساخته نشده است |
