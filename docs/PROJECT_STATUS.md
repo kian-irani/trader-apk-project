@@ -294,3 +294,12 @@
 - Pages deploy run 47593215606 و Web PWA Validation run 47593215623 روی main SHA d11871ef8f12ff9371f183b0a95b5f8a0d41be68 هر دو PASS.
 - PR #33 Native branch باید main را دریافت کند؛ Planner و Checklist native checkboxes از storage موجود استفاده می‌کنند؛ Home/Trading/Reports summary-only.
 - CI روی head نهایی PR #33 و Device QA هنوز pending است.
+
+## وضعیت شاخه Native پس از merge main — 2026-12-06
+
+- Native branch با merge commit 556c07c0ea1a7b6d1288913c0260887c57c34f1a، main را دریافت کرده است؛ compare main...Native: ahead_by=148، behind_by=0.
+- PR #33 همچنان باز و Draft است؛ head برابر 556c07c0ea1a7b6d1288913c0260887c57c34f1a و mergeable=true.
+- WorkoutStore، Backup/Restore، release notes و workflowهای Phase 7 در شاخه Native حاضرند.
+- web/index.html و app/src/main/assets/index.html برابرند؛ web/sw.js و Android mirror برابرند؛ cache version شاخه Native lta-web-v5 است.
+- CI روی head جدید PR #33 هنوز اجرا/تأیید نشده است؛ Device QA نیز NOT RUN است.
+
