@@ -350,7 +350,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--A);box-shadow:0 0 0 3
   <div><label for="ftp">حد سود</label><input id="ftp" type="number" step="any"></div>
   <div><label for="frk">ریسک (٪ سرمایه)</label><input id="frk" type="number" step="0.05"></div>
   <div><label for="fpl">ریوارد برنامه (R) — خالی = خودکار</label><input id="fpl" type="number" step="0.1"></div>
-  <div><label for="fr">نتیجه (R)، مثلاً -1 یا 2.5</label><input id="fr" type="number" step="0.1"></div>
+  <div><label for="fr">نتیجه (R) — خالی = در انتظار نتیجه</label><input id="fr" type="number" step="0.1"></div>
   <div><label for="fe">احساس هنگام ورود</label><select id="fe"><option>آرام</option><option>عجله</option><option>ترس</option><option>طمع</option><option>انتقام</option><option>خستگی</option></select></div>
   <div><label for="fu">نوع ستاپ</label><input id="fu" type="text" maxlength="60"></div>
   <div class="full"><label for="fm">خطای معاملاتی</label><select id="fm"></select></div>
@@ -725,20 +725,21 @@ function syncNativeChecklist(){
 }
 function syncNativeTrading(){
  if(!window.Native||typeof Native.trading!=='function')return;
- const day=stats(today()),risk=GS||{};
+ const todayEntries=today(),day=stats(todayEntries),todayPendingCount=todayEntries.length-day.n,risk=GS||{};
  const riskStatus=risk.stop?'توقف روزانه؛ ورود جدید ممنوع':risk.warn?'هشدار؛ نزدیک سقف ضرر روزانه':'سقف روزانه '+cfg.cap+'٪ · مصرف '+(Number(risk.P)||0).toFixed(2)+'٪';
  const open=O.slice(0,10).map(p=>({symbol:String(p.s||'').slice(0,24),direction:String(p.d||'').slice(0,12),window:String(WN[p.w]||'—'),entry:String(p.en??'—'),sl:String(p.sl??'—'),tp:String(p.tp||'—'),risk:String(p.rk??'—')}));
- const recent=J.slice().reverse().slice(0,5).map(e=>({symbol:String(e.s||'').slice(0,24),direction:String(e.d||'').slice(0,12),window:String(WN[e.w]||'—'),date:String(dk(e.t)),resultR:Number(e.r)||0}));
- const data={date:($('todayDate')?$('todayDate').textContent.trim():''),todayCount:day.n,todayR:day.s,todayWinRate:Math.round(day.wr*100),riskStatus,stopped:!!risk.stop,warning:!!risk.warn,open,recent};
+ const recent=J.slice().reverse().slice(0,5).map(e=>({symbol:String(e.s||'').slice(0,24),direction:String(e.d||'').slice(0,12),window:String(WN[e.w]||'—'),date:String(dk(e.t)),resultR:e.r==null?null:Number(e.r)}));
+ const data={date:($('todayDate')?$('todayDate').textContent.trim():''),todayCount:todayEntries.length,todayClosedCount:day.n,todayPendingCount,todayR:day.s,todayWinRate:Math.round(day.wr*100),riskStatus,stopped:!!risk.stop,warning:!!risk.warn,open,recent};
  try{const json=JSON.stringify(data);if(json.length<=16384)Native.trading(json)}catch(_){}
 }
 function syncNativeReports(){
  if(!window.Native||typeof Native.reports!=='function')return;
- const all=stats(J),recent=stats(J.filter(e=>e.t>Date.now()-30*864e5));
- const windows=WN.map((name,index)=>{const a=J.filter(e=>e.w===index),s=stats(a);return{name,count:s.n,netR:s.s,winRate:Math.round(s.wr*100)}}).filter(x=>x.count>0);
- const data={date:$('todayDate')?$('todayDate').textContent.trim():'',totalTrades:all.n,winRate:Math.round(all.wr*100),netR:all.s,expectancy:all.ex,profitFactor:all.pf===Infinity?'∞':String(ro(all.pf)),drawdown:all.dd,monthTrades:recent.n,monthNetR:recent.s,windows};
+ const all=stats(J),recentEntries=J.filter(e=>e.t>Date.now()-30*864e5),recent=stats(recentEntries);
+ const windows=WN.map((name,index)=>{const a=TradeRules.closed(J.filter(e=>e.w===index)),s=stats(a);return{name,count:s.n,netR:s.s,winRate:Math.round(s.wr*100)}}).filter(x=>x.count>0);
+ const data={date:$('todayDate')?$('todayDate').textContent.trim():'',totalTrades:all.n,pendingCount:J.length-all.n,winRate:Math.round(all.wr*100),netR:all.s,expectancy:all.ex,profitFactor:all.pf===Infinity?'∞':String(ro(all.pf)),drawdown:all.dd,monthTrades:recent.n,monthPendingCount:recentEntries.length-recent.n,monthNetR:recent.s,windows};
  try{const json=JSON.stringify(data);if(json.length<=16384)Native.reports(json)}catch(_){}
 }
+
 window.TraderApp={navigate:goSection,refreshSettings:refreshSettingsStatus,
 openWelcomeFlow:()=>openWelcomeFlow(true),
 setMtAutoJournalEnabled:enabled=>{
@@ -786,16 +787,19 @@ setHealthConnectAutoSync:enabled=>{
  return true;
 },saveTrade:p=>{
  if(!p||typeof p!=='object'||Array.isArray(p)||EID||PI.some(Boolean)||EIM.some(Boolean))return false;
- const validNum=v=>typeof v==='number'&&Number.isFinite(v),validText=(v,max)=>typeof v==='string'&&v.length<=max;
+ const validText=(v,max)=>typeof v==='string'&&v.length<=max;
  const emotions=['آرام','عجله','ترس','طمع','انتقام','خستگی'];
  if(!Number.isInteger(p.window)||p.window<0||p.window>3||!['XAUUSD','US30','EURUSD'].includes(p.symbol)||!['Buy','Sell'].includes(p.direction))return false;
- if(!validNum(p.volume)||p.volume<=0||!validNum(p.entry)||p.entry<=0||!validNum(p.sl)||p.sl<=0||!validNum(p.tp)||p.tp<=0||!validNum(p.resultR))return false;
- if(!validNum(p.risk)||p.risk<0||p.risk>100||!validNum(p.planR)||p.planR<0)return false;
+ if(!window.TradeRules||typeof TradeRules.validate!=='function')return false;
+ const checked=TradeRules.validate(p,cfg.risk);
+ if(!checked.ok){$('msg').textContent=checked.error;return false}
  if(!emotions.includes(p.emotion)||!MK.includes(p.mistake)||!validText(p.setup,60)||!validText(p.note,300))return false;
  if(!Array.isArray(p.evidence)||p.evidence.length!==3||!p.evidence.every(v=>typeof v==='boolean'))return false;
  $('fw').selectedIndex=p.window;$('fs').value=p.symbol;$('fd').value=p.direction;
- $('fv').value=String(p.volume);$('fen').value=String(p.entry);$('fsl').value=String(p.sl);$('ftp').value=String(p.tp);
- $('frk').value=String(p.risk);$('fpl').value=String(p.planR);$('fr').value=String(p.resultR);
+ $('fv').value=String(checked.volume);$('fen').value=String(checked.entry);$('fsl').value=String(checked.sl);
+ $('ftp').value=checked.tp>0?String(checked.tp):'';
+ $('frk').value=String(checked.risk);$('fpl').value=checked.planR>0?String(checked.planR):'';
+ $('fr').value=checked.resultR===null?'':String(checked.resultR);
  $('fe').value=p.emotion;$('fu').value=p.setup;$('fm').value=p.mistake;
  ['e1','e2','e3'].forEach((id,i)=>$(id).checked=p.evidence[i]);$('fn').value=p.note;
  $('sv').click();
@@ -822,7 +826,7 @@ let J=(sto('journal')||[]).sort((a,b)=>a.t-b.t),delId=null,TP=[],O=sto('open')||
 const sessCount=w=>{const k=dk(Date.now()),f=(t,x)=>dk(t)===k&&x<3&&sess(x)===sess(w);return new Set(J.filter(e=>f(e.ot||e.t,e.w)).map(e=>e.mt?e.mt.open||e.t:e.t)).size+O.filter(p=>f(p.id,p.w)).length+((sto('mt')||{}).open||[]).filter(p=>f(p.t,winAt(p.t))).length};
 const today=()=>{const k=dk(Date.now());return J.filter(e=>dk(e.t)===k)};
 const pc=e=>e.r*(e.rk||cfg.risk);let GS={};
-function guard(){const T=today(),R=T.reduce((s,e)=>s+e.r,0),P=T.reduce((s,e)=>s+pc(e),0),L=T.filter(e=>e.r<0).length,w=winOf(nowM());
+function guard(){const T=today(),C=TradeRules.closed(T),R=C.reduce((s,e)=>s+e.r,0),P=C.reduce((s,e)=>s+pc(e),0),L=C.filter(e=>e.r<0).length,w=winOf(nowM());
  const stop=P<=-cfg.cap+1e-9||L>=cfg.ml,warn=!stop&&(P<=-cfg.cap/2||(L>0&&L===cfg.ml-1));GS={stop,warn,P};
  let txt=stop?'توقف روزانه: به سقف ضرر رسیدی. ورود جدید ممنوع، فقط ثبت ژورنال.':(warn?'هشدار: نزدیک سقف ضرر روزانه هستی. فقط ستاپ کامل.':'');
  let ss='';if(w<3){const c=sessCount(w);ss=' · این جلسه: '+fa(c)+'/'+fa(cfg.ms)+' معامله'}
@@ -838,34 +842,43 @@ function tick(){const t=Date.now(),m=nowM(),w=winOf(m);$('sumSession').textConte
  if(focus){$('nextLabel').textContent=active>=0?'بعد از فعالیت فعلی':'اقدام بعدی';$('nextTitle').textContent=focus[1];$('nextTime').textContent=hm(focus[0])+' · '+fa(Math.max(0,focus[4]-focus[0]))+' دقیقه'}else{$('nextTitle').textContent='برنامه‌ای ثبت نشده';$('nextTime').textContent='از بخش روتین‌ساز برنامه بساز'}
  guard();alerts();syncNativeDashboard();syncNativePlanner();syncNativeTrading();syncNativeReports()}
 
-function stats(a){const n=a.length,s=a.reduce((x,e)=>x+e.r,0),gw=a.filter(e=>e.r>0).reduce((x,e)=>x+e.r,0),gl=-a.filter(e=>e.r<0).reduce((x,e)=>x+e.r,0);let c=0,pk=0,dd=0;a.forEach(e=>{c+=e.r;pk=Math.max(pk,c);dd=Math.max(dd,pk-c)});return{n,s,wr:n?a.filter(e=>e.r>0).length/n:0,ex:n?s/n:0,pf:gl?gw/gl:(gw?Infinity:0),dd}}
+function stats(a){const c=TradeRules.closed(a),n=c.length,s=c.reduce((x,e)=>x+e.r,0),gw=c.filter(e=>e.r>0).reduce((x,e)=>x+e.r,0),gl=-c.filter(e=>e.r<0).reduce((x,e)=>x+e.r,0);let total=0,peak=0,dd=0;c.forEach(e=>{total+=e.r;peak=Math.max(peak,total);dd=Math.max(dd,peak-total)});return{n,s,wr:n?c.filter(e=>e.r>0).length/n:0,ex:n?s/n:0,pf:gl?gw/gl:(gw?Infinity:0),dd}}
 function render(){
- const A=stats(J),td=stats(today()),wk=stats(J.filter(e=>e.t>Date.now()-6048e5)),n=A.n;
+ const A=stats(J),td=stats(today()),wk=stats(J.filter(e=>e.t>Date.now()-6048e5)),n=A.n,pending=J.length-n;
  const cell=(v,l,c)=>'<div><b class="'+(c||'')+'">'+v+'</b><span>'+l+'</span></div>';
- $('stt').innerHTML=cell(fa(n),'معامله')+cell(n?fa(Math.round(A.wr*100))+'٪':'—','نرخ برد')+cell(n?rs(A.s):'—','جمع R',A.s>=0?'pos':'neg')+cell(n?rs(A.ex):'—','Expectancy (R)')+cell(n?(A.pf===Infinity?'∞':fa(ro(A.pf))):'—','Profit Factor')+cell(n?'−'+fa(ro(A.dd)):'—','حداکثر Drawdown (R)','neg')+cell(td.n?rs(td.s):'—','امروز (R)')+cell(wk.n?rs(wk.s):'—','۷ روز اخیر (R)')+cell(fa(wk.n),'معامله ۷ روز');
- const g=(f,names)=>names.map((nm,i)=>{const a=J.filter(e=>f(e)===i);return a.length?nm+': '+rs(stats(a).s)+'R ('+fa(a.length)+')':''}).filter(Boolean).join(' | ');
+ $('stt').innerHTML=cell(fa(n),'معامله بسته‌شده')+cell(fa(pending),'در انتظار نتیجه')+cell(n?fa(Math.round(A.wr*100))+'٪':'—','نرخ برد')+cell(n?rs(A.s):'—','جمع R',A.s>=0?'pos':'neg')+cell(n?rs(A.ex):'—','Expectancy (R)')+cell(n?(A.pf===Infinity?'∞':fa(ro(A.pf))):'—','Profit Factor')+cell(n?'−'+fa(ro(A.dd)):'—','حداکثر Drawdown (R)','neg')+cell(td.n?rs(td.s):'—','امروز (R)')+cell(wk.n?rs(wk.s):'—','۷ روز اخیر (R)')+cell(fa(wk.n),'معامله بسته‌شده ۷ روز');
+ const g=(f,names)=>names.map((nm,i)=>{const a=TradeRules.closed(J.filter(e=>f(e)===i));return a.length?nm+': '+rs(stats(a).s)+'R ('+fa(a.length)+')':''}).filter(Boolean).join(' | ');
  const sy=[...new Set(['XAUUSD','US30','EURUSD'].concat(J.map(e=>e.s)))];
- $('stx').textContent=n?'هر پنجره: '+g(e=>e.w,WN)+(J.some(e=>e.s!=='XAUUSD')?' · هر نماد: '+g(e=>sy.indexOf(e.s),sy):''):'بعد از ۳۰ تا ۶۰ معامله با قوانین یکسان، آمار معنی‌دار می‌شود.';
- const b=$('lst');b.textContent='';if(!n){b.textContent='هنوز معامله‌ای ثبت نشده.';return}
- J.slice().reverse().slice(0,20).forEach(e=>{const d=mk('div','en'),r=mk('span','r '+(e.r>=0?'pos':'neg'),rs(e.r)+'R');d.appendChild(r);d.appendChild(document.createTextNode(' · '+e.s+' '+e.d+' · '+WN[e.w]+' · '+fa(dk(e.t))));d.appendChild(document.createElement('br'));
+ $('stx').textContent=(n?'هر پنجره: '+g(e=>e.w,WN)+(J.some(e=>e.s!=='XAUUSD')?' · هر نماد: '+g(e=>sy.indexOf(e.s),sy):''):'بعد از ۳۰ تا ۶۰ معامله بسته‌شده با قوانین یکسان، آمار معنی‌دار می‌شود.')+(pending?' · '+fa(pending)+' معامله در انتظار نتیجه و خارج از آمار عملکرد':'');
+ const b=$('lst');b.textContent='';if(!J.length){b.textContent='هنوز معامله‌ای ثبت نشده.';return}
+ J.slice().reverse().slice(0,20).forEach(e=>{const d=mk('div','en'),pendingResult=e.r==null,r=mk('span','r '+(pendingResult?'pending':e.r>=0?'pos':'neg'),pendingResult?'در انتظار نتیجه':rs(e.r)+'R');d.appendChild(r);d.appendChild(document.createTextNode(' · '+e.s+' '+e.d+' · '+WN[e.w]+' · '+fa(dk(e.t))));d.appendChild(document.createElement('br'));
   if(e.mt&&e.mt.todo)d.appendChild(mk('b','',' ⚠️ ثبت خودکار؛ با «ویرایش» ستاپ، احساس و تصویر را کامل کن'));d.appendChild(document.createElement('br'));
   d.appendChild(mk('small','','شاهد '+fa(e.ev)+' از ۳ · '+e.e+' · '+e.m+(e.u?' · '+e.u:'')+(e.n?' · '+e.n:'')));
   const x=mk('button','',delId===e.t?'مطمئنی؟ حذف':'حذف');x.style.display='block';x.onclick=()=>{if(delId===e.t){J=J.filter(q=>q.t!==e.t);if(EID===e.t){endEdit();clearForm()}sto('journal',J);try{localStorage.removeItem('im'+e.t+'_0');localStorage.removeItem('im'+e.t+'_1')}catch(_){}delId=null}else delId=e.t;render();guard()};d.appendChild(x);const ed=mk('button','','ویرایش');ed.onclick=()=>editJ(e);d.appendChild(ed);[0,1].forEach(i=>{if(e.im&&e.im[i]){const v=mk('button','',i?'تصویر بعد':'تصویر قبل');v.onclick=()=>{const u=sto('im'+e.t+'_'+i);if(u){const m=mk('img');m.src=u;m.alt=v.textContent;m.style.cssText='max-width:100%;display:block;margin-top:6px;border-radius:8px';d.appendChild(m)}};d.appendChild(v)}});b.appendChild(d)})}
 const addSym=s=>{if(![...$('fs').options].some(o=>o.value===s))$('fs').add(new Option(s,s))};
 const num=i=>{const x=parseFloat($(i).value);return isNaN(x)?0:x};
 $('fw').selectedIndex=winOf(nowM());$('frk').placeholder=cfg.risk;
-$('sv').onclick=()=>{const r=parseFloat($('fr').value);if(isNaN(r)){$('msg').textContent='نتیجه را به R وارد کن (مثلاً -1 یا 2.5).';return}
- const en=num('fen'),sl=num('fsl'),tp=num('ftp');let p=num('fpl');if(!p&&en&&sl&&tp&&en!==sl)p=ro(Math.abs(tp-en)/Math.abs(en-sl));
- const old=EID&&J.find(q=>q.t===EID);const e={mt:old?old.mt:undefined,t:EID||Date.now(),ot:old?old.ot:undefined,im:[!!(PI[0]||EIM[0]),!!(PI[1]||EIM[1])],w:$('fw').selectedIndex,s:$('fs').value,d:$('fd').value,en,sl,tp,v:num('fv'),rk:num('frk')||cfg.risk,p,r,ev:$('e1').checked+$('e2').checked+$('e3').checked,evf:['e1','e2','e3'].map(k=>$(k).checked),e:$('fe').value,u:$('fu').value.slice(0,60),m:$('fm').value,n:$('fn').value.slice(0,300)};
- const over=e.w<3&&dk(e.t)===dk(Date.now())&&today().filter(q=>q.t!==e.t&&q.w<3&&sess(q.w)===sess(e.w)).length>=cfg.ms;
+$('sv').onclick=()=>{
+ const optional=id=>{const raw=$(id).value.trim();if(!raw)return null;const value=Number(raw);return Number.isFinite(value)?value:NaN};
+ const targetText=$('ftp').value.trim();
+ const checked=TradeRules.validate({
+  volume:optional('fv'),entry:optional('fen'),sl:optional('fsl'),
+  tp:targetText?optional('ftp'):0,tpProvided:targetText!=='',
+  direction:$('fd').value,risk:optional('frk'),planR:optional('fpl'),resultR:optional('fr')
+ },cfg.risk);
+ if(!checked.ok){$('msg').textContent=checked.error;return}
+ const {entry:en,sl,tp,volume:v,risk:rk,planR:p,resultR:r}=checked;
+ const old=EID&&J.find(q=>q.t===EID);const e={mt:old?old.mt:undefined,t:EID||Date.now(),ot:old?old.ot:undefined,im:[!!(PI[0]||EIM[0]),!!(PI[1]||EIM[1])],w:$('fw').selectedIndex,s:$('fs').value,d:$('fd').value,en,sl,tp,v,rk,p,r,ev:$('e1').checked+$('e2').checked+$('e3').checked,evf:['e1','e2','e3'].map(k=>$(k).checked),e:$('fe').value,u:$('fu').value.slice(0,60),m:$('fm').value,n:$('fn').value.slice(0,300)};
+ const over=e.w<3&&dk(e.t)===dk(Date.now())&&today().filter(q=>q.t!==EID&&q.w<3&&sess(q.w)===sess(e.w)).length>=cfg.ms;
  if(e.mt)e.mt=Object.assign({},e.mt,{todo:0});const next=J.filter(q=>q.t!==EID);next.push(e);next.sort((a,b)=>a.t-b.t);const ok=sto('journal',next);if(!ok){$('msg').textContent='ذخیره در مرورگر ناموفق بود؛ همین حالا CSV بگیر.';return}J=next;let imf=0;[0,1].forEach(i=>{if(PI[i]&&!sto('im'+e.t+'_'+i,PI[i]))imf=1});EID=0;EIM=[0,0];PI=[null,null];$('fi0').value='';$('fi1').value='';if(imf)setTimeout(()=>$('msg').textContent+=' (ذخیره تصویر ناموفق بود؛ حافظه پر است)',0);['fv','fen','fsl','ftp','frk','fpl','fr','fu','fn'].forEach(i=>$(i).value='');['e1','e2','e3'].forEach(i=>$(i).checked=false);$('fm').selectedIndex=0;
- $('msg').textContent='ذخیره شد.'+(over?' توجه: از سقف معامله این جلسه عبور کردی.':'');endEdit();render();guard()};
+ $('msg').textContent='ذخیره شد.'+(r===null?' · نتیجه در انتظار ثبت است.':over?' توجه: از سقف معامله این جلسه عبور کردی.':'');endEdit();render();guard()};
+
 const HD='t,date,window,symbol,dir,entry,sl,tp,volume,risk_pct,plan_R,result_R,evidence,emotion,setup,mistake,note,open_t,evidence_flags'.split(',');
 $('ex').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';$('exo').value=[HD.join(',')].concat(J.map(e=>[e.t,dk(e.t),q(WN[e.w]),e.s,e.d,e.en,e.sl,e.tp,e.v,e.rk,e.p,e.r,e.ev,q(e.e),q(e.u||''),q(e.m),q(e.n||''),e.ot||'',e.evf?e.evf.map(Number).join(''):''].join(','))).join('\n');$('exo').select();$('msg2').textContent='متن را کپی و جایی امن ذخیره کن.'};
 function csv(s){const rows=[];let r=[],c='',q=false;for(let i=0;i<s.length;i++){const h=s[i];if(q){if(h=='"'){if(s[i+1]=='"'){c+='"';i++}else q=false}else c+=h}else if(h=='"')q=true;else if(h==',')r.push(c),c='';else if(h=='\n'||h=='\r'){if(h=='\r'&&s[i+1]=='\n')i++;r.push(c);c='';rows.push(r);r=[]}else c+=h}if(c||r.length){r.push(c);rows.push(r)}return rows.filter(x=>x.length>1)}
 $('im').onclick=()=>{const rows=csv($('exo').value.trim()),h=rows.shift()||[];if(h.indexOf('t')<0||h.indexOf('result_R')<0){$('msg2').textContent='سرستون CSV معتبر نیست؛ متن را از خروجی همین برنامه بچسبان.';return}
  const g=(r,k)=>r[h.indexOf(k)]||'',nm=k=>parseFloat(g(r0,k))||0;let r0,add=0;
- rows.forEach(r=>{r0=r;const t=+g(r,'t');if(!t||J.some(e=>e.t===t))return;const wi=WN.indexOf(g(r,'window'));J.push({t,w:wi<0?3:wi,s:g(r,'symbol')||'XAUUSD',d:g(r,'dir')||'Buy',en:nm('entry'),sl:nm('sl'),tp:nm('tp'),v:nm('volume'),rk:nm('risk_pct'),p:nm('plan_R'),r:nm('result_R'),ev:nm('evidence'),e:g(r,'emotion'),u:g(r,'setup'),m:g(r,'mistake'),n:g(r,'note'),ot:+g(r,'open_t')||undefined,evf:g(r,'evidence_flags')?[...g(r,'evidence_flags')].map(x=>x==='1'):undefined});add++});
+ rows.forEach(r=>{r0=r;const t=+g(r,'t');if(!t||J.some(e=>e.t===t))return;const wi=WN.indexOf(g(r,'window'));J.push({t,w:wi<0?3:wi,s:g(r,'symbol')||'XAUUSD',d:g(r,'dir')||'Buy',en:nm('entry'),sl:nm('sl'),tp:nm('tp'),v:nm('volume'),rk:nm('risk_pct'),p:nm('plan_R'),r:g(r,'result_R').trim()===''?null:nm('result_R'),ev:nm('evidence'),e:g(r,'emotion'),u:g(r,'setup'),m:g(r,'mistake'),n:g(r,'note'),ot:+g(r,'open_t')||undefined,evf:g(r,'evidence_flags')?[...g(r,'evidence_flags')].map(x=>x==='1'):undefined});add++});
  J.sort((a,b)=>a.t-b.t);const ok=sto('journal',J);$('msg2').textContent=fa(add)+' معامله بازیابی شد'+(ok?'.':'، اما ذخیره در مرورگر ناموفق بود.');render();guard()};
 
 function ev(){const t=$('ev');[...t.rows].slice(1).forEach(r=>r.remove());[['شروع لندن (۰۸:۰۰ لندن)','Europe/London',8,0],['پری‌مارکت نیویورک (۰۸:۰۰)','America/New_York',8,0],['زمان معمول برخی داده‌های آمریکا (۰۸:۳۰)','America/New_York',8,30],['بازگشایی بورس نیویورک (۰۹:۳۰)','America/New_York',9,30],['۱۰:۰۰ نیویورک؛ برخی اخبار','America/New_York',10,0]].forEach(x=>{const u=at(x[1],x[2],x[3]),r=t.insertRow();r.insertCell().textContent=x[0];r.insertCell().textContent=hm(tehM(u));r.insertCell().textContent=hm(brM(u))})}
@@ -921,16 +934,18 @@ function rO(){const b=$('plist');b.textContent='';PX=[];if(!O.length){b.textCont
 const PER={'امروز':1,'۷ روز اخیر':7,'۳۰ روز اخیر':30,'همه':0},jd=t=>new Intl.DateTimeFormat('fa-IR',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(t);
 Object.keys(PER).forEach(k=>$('rp').appendChild(mk('option','',k)));
 function tb(el,rows,h){el.textContent='';rows.forEach((r,i)=>{const tr=el.insertRow();r.forEach(c=>{const x=document.createElement(h&&!i?'th':'td');x.textContent=c;tr.appendChild(x)})})}
-const grp=(a,f)=>{const o={};a.forEach(e=>{const k=f(e)||'—';(o[k]=o[k]||[]).push(e)});return Object.keys(o).map(k=>[k,fa(o[k].length),rs(o[k].reduce((s,e)=>s+e.r,0))+'R',fa(Math.round(o[k].filter(e=>e.r>0).length/o[k].length*100))+'٪'])};
-function rep(){const dy=PER[$('rp').value],a=dy===1?today():dy?J.filter(e=>e.t>Date.now()-dy*864e5):J,s=stats(a),P=a.reduce((x,e)=>x+pc(e),0),w=a.filter(e=>e.r>0),l=a.filter(e=>e.r<0),av=x=>x.length?x.reduce((q,e)=>q+e.r,0)/x.length:0;
+const grp=(a,f)=>{const o={};TradeRules.closed(a).forEach(e=>{const k=f(e)||'—';(o[k]=o[k]||[]).push(e)});return Object.keys(o).map(k=>[k,fa(o[k].length),rs(o[k].reduce((s,e)=>s+e.r,0))+'R',fa(Math.round(o[k].filter(e=>e.r>0).length/o[k].length*100))+'٪'])};
+function rep(){
+ const dy=PER[$('rp').value],entries=dy===1?today():dy?J.filter(e=>e.t>Date.now()-dy*864e5):J,a=TradeRules.closed(entries),pending=entries.length-a.length,s=stats(a),P=a.reduce((x,e)=>x+pc(e),0),w=a.filter(e=>e.r>0),l=a.filter(e=>e.r<0),av=x=>x.length?x.reduce((q,e)=>q+e.r,0)/x.length:0;
  let st=0,mx=0;a.forEach(e=>{st=e.r<0?st+1:0;mx=Math.max(mx,st)});
- RR=[['تعداد معامله',fa(s.n)],['نرخ برد',fa(Math.round(s.wr*100))+'٪'],['جمع R',rs(s.s)],['جمع درصد حساب',rs(P)+'٪'],['Expectancy',rs(s.ex)+'R'],['Profit Factor',s.pf===Infinity?'∞':fa(ro(s.pf))],['حداکثر Drawdown','−'+fa(ro(s.dd))+'R'],['میانگین برد',rs(av(w))+'R'],['میانگین ضرر',rs(av(l))+'R'],['بهترین / بدترین',s.n?rs(Math.max(...a.map(e=>e.r)))+' / '+rs(Math.min(...a.map(e=>e.r))):'—'],['بیشترین ضرر پشت‌سرهم',fa(mx)]];
+ RR=[['معاملات بسته‌شده',fa(s.n)],['در انتظار نتیجه',fa(pending)],['نرخ برد',fa(Math.round(s.wr*100))+'٪'],['جمع R',rs(s.s)],['جمع درصد حساب',rs(P)+'٪'],['Expectancy',rs(s.ex)+'R'],['Profit Factor',s.pf===Infinity?'∞':fa(ro(s.pf))],['حداکثر Drawdown','−'+fa(ro(s.dd))+'R'],['میانگین برد',rs(av(w))+'R'],['میانگین ضرر',rs(av(l))+'R'],['بهترین / بدترین',s.n?rs(Math.max(...a.map(e=>e.r)))+' / '+rs(Math.min(...a.map(e=>e.r))):'—'],['بیشترین ضرر پشت‌سرهم',fa(mx)]];
  if(cfg.bal)RR.push(['سود/زیان تقریبی حساب',fa(ro(cfg.bal*P/100))]);tb($('rtb'),RR);
  let c=0;const pts=a.map(e=>c+=e.r);
- if(pts.length>1){const mn=Math.min(0,...pts),mv=Math.max(0,...pts),rg=(mv-mn)||1,y=v=>(98-(v-mn)/rg*94).toFixed(1);$('eq').innerHTML='<svg viewBox="0 0 300 100" width="100%" role="img" aria-label="منحنی سرمایه به R"><line x1="0" x2="300" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--ln)"/><polyline fill="none" stroke="var(--A)" stroke-width="2" points="'+pts.map((v,i)=>(i/(pts.length-1)*296+2).toFixed(1)+','+y(v)).join(' ')+'"/></svg>'}else $('eq').textContent='برای منحنی حداقل ۲ معامله لازم است.';
+ if(pts.length>1){const mn=Math.min(0,...pts),mv=Math.max(0,...pts),rg=(mv-mn)||1,y=v=>(98-(v-mn)/rg*94).toFixed(1);$('eq').innerHTML='<svg viewBox="0 0 300 100" width="100%" role="img" aria-label="منحنی سرمایه به R"><line x1="0" x2="300" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--ln)"/><polyline fill="none" stroke="var(--A)" stroke-width="2" points="'+pts.map((v,i)=>(i/(pts.length-1)*296+2).toFixed(1)+','+y(v)).join(' ')+'"/></svg>'}else $('eq').textContent='برای منحنی حداقل ۲ معامله بسته‌شده لازم است.';
  const dm={};a.forEach(e=>{const k=dk(e.t);(dm[k]=dm[k]||[]).push(e)});
- tb($('rdy'),[['تاریخ','معامله','R','٪ حساب']].concat(Object.keys(dm).sort().reverse().slice(0,14).map(k=>[jd(dm[k][0].t),fa(dm[k].length),rs(dm[k].reduce((q,e)=>q+e.r,0)),rs(dm[k].reduce((q,e)=>q+pc(e),0))])),1);
- const bk=$('rbk');bk.textContent='';[['پنجره',e=>WN[e.w]],['احساس',e=>e.e],['خطا',e=>e.m],['ستاپ',e=>e.u]].forEach(([t,f])=>{bk.appendChild(mk('h2','','به تفکیک '+t));const tl=mk('table'),bx=mk('div','box wrap');tb(tl,[['گروه','تعداد','جمع R','برد']].concat(grp(a,f)),1);bx.appendChild(tl);bk.appendChild(bx)})}
+ tb($('rdy'),[['تاریخ','معامله بسته‌شده','R','٪ حساب']].concat(Object.keys(dm).sort().reverse().slice(0,14).map(k=>[jd(dm[k][0].t),fa(dm[k].length),rs(dm[k].reduce((q,e)=>q+e.r,0)),rs(dm[k].reduce((q,e)=>q+pc(e),0))])),1);
+ const bk=$('rbk');bk.textContent='';[['پنجره',e=>WN[e.w]],['احساس',e=>e.e],['خطا',e=>e.m],['ستاپ',e=>e.u]].forEach(([t,f])=>{bk.appendChild(mk('h2','','به تفکیک '+t));const tl=mk('table'),bx=mk('div','box wrap');tb(tl,[['گروه','تعداد بسته‌شده','جمع R','برد']].concat(grp(a,f)),1);bx.appendChild(tl);bk.appendChild(bx)})
+}
 $('rp').onchange=rep;$('rtx').onclick=()=>{$('rto').value='گزارش '+$('rp').value+'\n'+RR.map(r=>r.join(': ')).join('\n');$('rto').select()};
 const _r=render;render=function(){_r();rep();goals();syncNativeTrading();syncNativeReports()};
 let EID=0,EIM=[0,0],PI=[null,null],PX=[];
@@ -961,7 +976,7 @@ function goals(){const n=dk(Date.now()),ds=(new Date(n+'T00:00:00Z').getUTCDay()
 
 const DNM=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'],DN='شیدسچپج',BY=['SA','SU','MO','TU','WE','TH','FR'],wdi=k=>(new Date(k+'T00:00:00Z').getUTCDay()+1)%7;
 const hr=t=>+new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',hour12:false}).format(t)%24;
-function an(){const out=$('an');out.textContent='';const a=J;if(!a.length){out.textContent='برای تحلیل حداقل یک معامله ثبت کن.';return}
+function an(){const out=$('an');out.textContent='';const a=TradeRules.closed(J);if(!a.length){out.textContent=J.length?'هیچ معامله بسته‌شده‌ای برای تحلیل وجود ندارد؛ '+fa(J.length)+' معامله در انتظار نتیجه است.':'برای تحلیل حداقل یک معامله ثبت کن.';return}
  const bars=(t,it)=>{const b=mk('div','box'),mx=Math.max(1e-9,...it.map(x=>Math.abs(x[1])));it.forEach(x=>{const r=mk('div','en');r.appendChild(mk('span','',x[0]+' · '+fa(x[2])+' معامله · '));r.appendChild(mk('b','r '+(x[1]>=0?'pos':'neg'),rs(x[1])+'R'));const g=mk('div');g.style.cssText='height:6px;border-radius:3px;margin-top:4px;width:'+Math.max(2,Math.abs(x[1])/mx*100)+'%;background:var('+(x[1]>=0?'--ok':'--bad')+')';r.appendChild(g);b.appendChild(r)});out.appendChild(mk('h2','',t));out.appendChild(b)};
  const n=dk(Date.now()),[Y,M]=n.split('-').map(Number),dim=new Date(Y,M,0).getDate(),f0=wdi(n.slice(0,8)+'01'),dm={},dc={};a.forEach(e=>{const k=dk(e.t);dm[k]=(dm[k]||0)+e.r;dc[k]=(dc[k]||0)+1});
  const cal=mk('div','cal');'شیدسچپج'.split('').forEach(x=>cal.appendChild(mk('div','',x)));for(let i=0;i<f0;i++)cal.appendChild(mk('span'));
