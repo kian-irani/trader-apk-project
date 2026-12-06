@@ -285,3 +285,17 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - Preview: [v0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1), run `47593235668`, source SHA `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`, artifact `15963113462`, APK SHA-256 `5029627a96de3f4b61719c602486b07c76fa6419c5b1675cad82557be5ae5d1a`.
 - Preview workflow now runs all ten JavaScript/static suites before building. The manual signed Production Release workflow still needs its test list reconciled with the ten-suite CI before a production-signed release.
 - APK is an unsigned Debug preview. Install/upgrade, Backup/Restore, data persistence, alarms and navigation on a physical phone remain open for the product owner.
+
+
+## شواهد CI بازطراحی Native Android — PR #42 (2026-12-06)
+
+PR: https://github.com/kian-irani/trader-apk-project/pull/42 — HEAD 65f7c59c80316f13ac53263f83bf7a3916e55863، وضعیت Open و هنوز Merge نشده.
+
+| Workflow | Run ID | نتیجه |
+|---|---:|---|
+| JavaScript Tests | 47597263032 | PASS |
+| Android Debug Build | 47597263009 | PASS |
+| Web PWA Validation | 47597263035 | PASS |
+| CodeQL Security Analysis | 47597263067 | PASS |
+
+این نتایج فقط CI روی commit فوق را اثبات می‌کنند. نصب/ارتقای APK، back navigation، تعامل RTL و حفظ داده روی Samsung Galaxy A53 هنوز Device QA نشده‌اند. تا ثبت تست دستگاه، از این CI به‌عنوان شواهد QA فیزیکی یا مجوز انتشار Preview استفاده نشود.

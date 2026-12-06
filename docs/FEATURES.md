@@ -86,3 +86,16 @@
 | CodeQL | CI سبز | Java/Kotlin و JavaScript/TypeScript؛ جزئیات alert باید در Security tab بازبینی شوند |
 | Dependency Review | محدودیت مستند | GitHub Dependency Graph برای این مخزن فعال/پشتیبانی‌شده نیست؛ با اضافه‌شدن dependency بازبینی شود |
 | Progress reporting policy | ثبت‌شده در Plan و Agent Skill | گزارش پس از هر ۳ تسک و پایان فاز؛ بازبینی مداوم Plan و ثبت بدهی فنی |
+
+
+## به‌روزرسانی وضعیت Native Android — 2026-12-06
+
+| قابلیت | وضعیت | یادداشت |
+|---|---|---|
+| پوسته Native Android و Bottom Navigation | در PR باز؛ CI موفق | PR #42، پنج مقصد اصلی و صفحات خلاصه بومی؛ هنوز روی main ادغام نشده است |
+| خلاصه بومی Home/Planner/Checklist/Trading/Reports | در PR باز؛ CI موفق | snapshotهای محدود از داده موجود؛ جزئیات CRUD و برخی صفحات ثانویه در WebView می‌مانند |
+| تکمیل Planner و Checklist از Native | در PR باز؛ CI موفق | از مسیر persistence موجود WebView استفاده می‌کند و در صورت شکست write rollback می‌شود؛ تست دستگاه باز است |
+| ثبت دستی ژورنال از Native | در PR باز؛ CI موفق | فقط ثبت رکورد دستی؛ بدون ارسال/تغییر/بستن سفارش یا پوزیشن MT5 |
+| نرمال‌سازی ورودی عددی فارسی/عربی | در PR باز؛ JUnit در PR | پشتیبانی از ارقام فارسی/عربی، جداکننده اعشار/گروه و علامت منفی Unicode |
+
+**شواهد:** PR #42 با HEAD 65f7c59c80316f13ac53263f83bf7a3916e55863؛ JS 47597263032، Android 47597263009، Web PWA 47597263035 و CodeQL 47597263067 همگی PASS. تا ادغام PR و QA فیزیکی، این موارد قابلیت‌های در صف ادغام‌اند، نه وضعیت منتشرشده main.

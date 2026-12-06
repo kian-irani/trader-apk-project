@@ -146,3 +146,8 @@ gradle --no-daemon clean assembleDebug
 
 
 آخرین نسخه آزمایشی: [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1) · [دانلود مستقیم APK](https://github.com/kian-irani/trader-apk-project/releases/download/v0.7.0-preview.1/app-debug.apk).
+
+
+## وضعیت بازطراحی بومی اندروید
+
+بازطراحی Android-first شامل پوسته بومی، نوار ناوبری پنج‌گانه و خلاصه صفحات اصلی در [PR شماره ۴۲](https://github.com/kian-irani/trader-apk-project/pull/42) در حال بررسی است. هر چهار بررسی JavaScript، ساخت Debug اندروید، Web PWA و CodeQL روی آخرین commit این PR موفق شده‌اند؛ اما PR هنوز ادغام نشده است. بخشی از CRUD و صفحات ثانویه همچنان در WebView قرار دارند و تست نصب/تعامل روی گوشی واقعی باز است. برای این تغییر هنوز نسخه Preview جدیدی منتشر نشده است.
