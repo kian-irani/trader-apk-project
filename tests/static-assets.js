@@ -148,3 +148,15 @@ assert.equal(webBackup, androidBackup, 'backup.js web and Android copies must ma
 assert.equal(webSw, androidSw, 'service worker web and Android copies must match');
 assert.match(webSw, /backup\.js/, 'PWA offline cache must include backup.js');
 assert.match(syncScript, /"backup\.js"/, 'canonical-to-Android sync list must include backup.js');
+assert.match(webHtml, /const SECTION_NAMES=\['امروز','چک‌لیست','ژورنال','قوانین','پوزیشن','آمار','تحلیل'/,
+  'the Reports subpage must use a distinct label from its parent navigation group');
+assert.match(webHtml, /const GROUPS=.*name:'گزارش'/,
+  'the top-level Reports destination must retain its parent label');
+assert.doesNotMatch(webHtml, /const SECTION_NAMES=\[[^\]]*'گزارش'/,
+  'the Reports parent label must not be repeated in the subnavigation');
+assert.match(webHtml, /<section id="s5">[\s\S]*?<h2>خلاصه عملکرد<\/h2>/,
+  'the Reports page heading must not repeat the navigation label');
+assert.match(webHtml, /<section id="s6"><h2>تحلیل معاملات<\/h2>/,
+  'the Analysis page heading must not repeat its navigation label');
+assert.match(webSw, /const CACHE='lta-web-v4'/,
+  'the service worker cache must be versioned to invalidate stale navigation markup');
