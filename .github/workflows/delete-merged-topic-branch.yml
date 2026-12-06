@@ -56,10 +56,12 @@ jobs:
                 basehead: `main...${branch.name}`,
               });
 
-              if (comparison.data.ahead_by !== 0) {
+              const hasUniqueDiff =
+                !Array.isArray(comparison.data.files) || comparison.data.files.length > 0;
+              if (comparison.data.ahead_by !== 0 && hasUniqueDiff) {
                 preserved++;
                 core.info(
-                  `Preserved diverged branch ${branch.name}; ahead_by=${comparison.data.ahead_by}`
+                  `Preserved diverged branch ${branch.name}; ahead_by=${comparison.data.ahead_by}; changed_files=${comparison.data.files?.length ?? 'unknown'}`
                 );
                 continue;
               }
