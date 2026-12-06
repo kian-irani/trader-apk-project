@@ -377,3 +377,10 @@ Validated HEAD `757382ddfb72563626b29240cbedee490541af63`:
 - CodeQL `47632531558` PASS for Java/Kotlin and JavaScript/TypeScript.
 
 Artifact ID `15980163953`, expires `2026-12-20T09:21:51Z`, digest `sha256:fb1f04ab1e9addceb0d2d96799ee7785b24641f1742d7c832976d4f04afc03e5`. No physical-device QA is claimed.
+
+
+## Latest branch-head verification after docs sync — 2026-12-06
+
+HEAD `640ee5e7aa001943f4b1d8afe6e09fa66458b897`: JavaScript `47632870163` PASS; Android Debug/JUnit/APK `47632870147` PASS; Web PWA `47632870149` PASS; CodeQL `47632870144` PASS.
+
+Artifact ID `15980755663`, expires `2026-12-20T09:25:29Z`, digest `sha256:5b7316f297c4b1cd837de8170dde4cc5956570e97a7e44ac4796c586c8ecf30a`. This is not a public release. Device QA remains pending.
