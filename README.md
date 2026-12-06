@@ -139,3 +139,5 @@ The app is intended to remain useful without a donation. If you choose to suppor
 ## Web application
 
 The canonical browser app is in [`web/`](web/), configured for GitHub Pages at https://kian-irani.github.io/trader-apk-project/. The latest Pages deployment workflow on main passed (run 47592366686); independent HTTP/browser verification is still pending. Android's WebView assets are synchronized from this source. Browser and Android data remain separate; use the in-app backup/export flow to move data. See [Web/PWA documentation](docs/WEB_PWA.md).
+
+> **Latest status update (2026-12-06):** PR #40 has been merged and the Pages deployment workflow passed (run 47592366686); independent HTTP verification remains pending. In the Native redesign branch, Planner and Checklist now have native completion controls backed by the existing WebView storage handlers. The Native PR still requires CI on its current head and device QA.
