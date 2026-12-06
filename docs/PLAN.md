@@ -1034,7 +1034,7 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 - معیار پذیرش: reconnect باعث ingest مجدد اعلان‌های فعال نشود؛ یک deal/order با شناسه یکسان حتی با notification key و زمان متفاوت دوباره ثبت نشود؛ رویدادهای متفاوت (operation/package/server) با هم ادغام نشوند؛ fingerprint اطلاعات حساب/متن خام را افشا نکند؛ تست JUnit و CI روی SHA دقیق PASS شوند.
 - فایل‌ها: `MtListener.java`, `MtNotificationDeduplicator.java`, `MtNotificationDeduplicatorTest.java`, همین Plan و راهنمای MT5 در صورت نیاز.
 - اعتبارسنجی: تست‌های JUnit Android و JavaScript/Static موجود؛ Android Debug/JUnit و CodeQL روی PR نهایی. Web PWA فقط در صورت تغییر assetهای وب.
-- وضعیت فعلی: کد و تست نوشته شده‌اند؛ readback، تست و CI هنوز در انتظار است. Branch کاری: `fix/mt5-persistent-dedupe-2026-12-06`.
+- وضعیت فعلی: کد و تست نوشته شده‌اند؛ readback و اجرای CI هنوز در انتظار است. Commitهای کاری: helper `f8ec289`, listener `71e45fe`, تست JUnit `db9d34d`, Plan `c4ba29c`, static regression `bc49271`. Branch کاری: `fix/mt5-persistent-dedupe-2026-12-06`; تغییرات به شاخه PR محصول منتقل شده‌اند.
 
 
 - [x] فیلتر بسته‌ها با allowlist دقیق جایگزین شد؛ فقط `net.metaquotes.metatrader5` و `net.metaquotes.metatrader4` پذیرفته می‌شوند و نسخه‌های broker-branded بدون تأیید شناسه package مجاز نیستند. تست واحد `MtNotificationPackagePolicyTest` اضافه شد؛ CI نهایی روی HEAD `14107bab29fc2c34595edf3ba6eb819738f49f8b` PASS است.
