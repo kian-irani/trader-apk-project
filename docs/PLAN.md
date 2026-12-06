@@ -743,7 +743,7 @@
 |---|---|---:|---|---|
 | NATIVE-01 | ممیزی Android/Gradle/Manifest/PRها و ثبت ADR | P0 | Done | ADR-0001 ثبت شد؛ toolchain و محدودیت SDK مستند؛ پشته Native و لایه‌بندی تصمیم‌گیری؛ فهرست reuse/rewrite/defer؛ PR #42/#23 ارزیابی |
 | NATIVE-02 | Native foundation و Design System | P0 | Done | Wrapper 8.14.8 و SHA-256؛ AGP 8.13.0؛ Kotlin/Compose 2.3.0؛ BOM 2026.06.01؛ SDK 36؛ Activity Compose 1.13.0؛ Navigation 2.9.8؛ RTL theme و ۶ route؛ JUnit و CI روی main |
-| NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Ready | صفحه خوشامدگویی و راه‌اندازی اولیه؛ فرم تنظیمات اولیه؛ صفحه Settings دائمی؛ فعال‌سازی ماژول‌ها؛ timezone/locale/units؛ Permission Center با rationale/status و مدیریت denied/revoked؛ کنترل دسترسی MT5 با opt-in صریح |
+| NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | In Progress | صفحه خوشامدگویی و راه‌اندازی اولیه؛ فرم تنظیمات اولیه؛ صفحه Settings دائمی؛ فعال‌سازی ماژول‌ها؛ timezone/locale/units؛ Permission Center با rationale/status و مدیریت denied/revoked؛ کنترل دسترسی MT5 با opt-in صریح |
 | NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Done | مدل‌های Domain و روابط؛ Room/DAO/Repository؛ DataStore برای تنظیمات؛ schema versioning؛ constraints، transactions و تست CRUD/migration/backup boundary |
 | NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | Backlog | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
 | NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | Backlog | فرم واقعی ثبت خواب با تاریخ، ساعت خواب/بیداری و اعتبارسنجی؛ CRUD و تاریخچه؛ تکرار، انجام/رد/تعویق، snooze و اعلان؛ تست timezone/reboot/Doze/permission |
@@ -936,7 +936,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 
 ## SYS-01 — یکپارچه‌سازی CI، رفع ناهماهنگی Release و افزایش پوشش Native (P1)
 
-**وضعیت:** IN_PROGRESS — روی Branch `ci/systemic-quality-guardrails`.
+**وضعیت:** Done — PR #64 merged; exact-head and main CI verified.
 
 ### شواهد ریشه‌ای
 - PR #63 روی HEAD دقیق خود با موفقیت اعتبارسنجی شد و سپس ادغام شد.
@@ -957,8 +957,8 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - [x] افزودن `lintDebug` به CI اصلی.
 - [x] افزودن تست‌های invariant برای AppSettings، PlannerTask، SleepRecord، Habit، HabitLog و TradeRecord؛ شامل ZoneId معتبر و SL/TP جهت‌دار برای BUY/SELL.
 - [x] ثبت ممیزی ریشه‌ای در `docs/QUALITY_AUDIT_2026-12-06.md`.
-- [ ] پاس‌شدن actionlint، ده Suite JS، Room preflight، Android lint، تست‌های Domain و Debug APK روی HEAD دقیق PR.
-- [ ] ادغام و تأیید اجرای main پس از ادغام.
+- [x] پاس‌شدن actionlint، ده Suite JS، Room preflight، Android lint، تست‌های Domain و Debug APK روی HEAD دقیق PR.
+- [x] ادغام و تأیید اجرای main پس از ادغام (PR #64; main CI run 47678364596 and CodeQL run 47678364615 succeeded).
 
 ### معیار پذیرش
 1. همه مسیرهای CI/Release/Preview از اسکریپت تست مشترک و فهرست یکسان Suiteها استفاده کنند.
@@ -987,3 +987,14 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Validation:** Earlier PR run `47676593720` validated the code before the final Native safety guard; its JS/actionlint job passed but its Android job was cancelled by a subsequent branch update. A fresh exact-head run is required. The previous main run failed only while downloading a Robolectric runtime artifact from Maven Central with HTTP 429 after Kotlin/KSP compilation succeeded. Do not mark the mirror effective until the new CI run proves it.
 - **Device QA:** not run.
 - **Next action:** inspect exact-head actionlint, JS suites, Room preflight, Native safety guard, Android lint, Domain tests and Debug APK; fix only evidence-backed failures, then merge and verify main CI.
+
+
+## Latest handoff — NATIVE-03 onboarding/settings/permissions
+
+- **Milestone:** NATIVE-03 — P0; implementation in progress on `feat/native-onboarding-settings-permissions`.
+- **Base:** main `74ee43bf59132d67cd552c3973f50ab5c18cab6f`; SYS-01 is complete (PR #64 merged).
+- **Implemented so far:** first-run onboarding route; persistent settings screen wired to TraderAppContainer/DataStore; timezone, locale preference, metric/imperial units, theme, primary symbol, broker UTC offset and module preferences; permission center with explicit Android notification permission request and refresh on resume; explicit MT5 journal consent preference while the NotificationListener remains disabled fail-closed; theme preference applied to the Compose theme.
+- **Tests added:** AppSettings unit validation for measurement units; DataStore round-trip assertion for unit preference. Existing Room/domain regression tests remain.
+- **Important safety limit:** saving MT5 consent does not enable MtListener. It remains disabled until queue review/retention, opt-in enforcement in the service and the MT5 pipeline tests are implemented.
+- **CI/device status:** changes are not yet validated on CI; no physical-device QA is claimed.
+- **Next action:** inspect exact branch diff for compile/API issues, add focused Compose UI tests for first-run and settings/permission states, run exact-head PR CI (Android unit tests + lint + APK, JS/actionlint), fix evidence-backed failures, then synchronize all milestone docs and merge only after required checks pass.
