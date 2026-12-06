@@ -423,3 +423,10 @@ PR #42 با عنوان «feat(android): add native-first navigation and trading 
 - Retain the existing notification parser and local-only queue; no non-MT5 notification content may be stored.
 
 Tracking: Issues [#44](https://github.com/kian-irani/trader-apk-project/issues/44), [#45](https://github.com/kian-irani/trader-apk-project/issues/45), [#46](https://github.com/kian-irani/trader-apk-project/issues/46). These are planned requirements; no implementation or Health Connect connection is claimed yet.
+
+
+## Health Connect delivery — 2026-12-06
+
+Issue #46 implementation is now present in the Native UX branch. The app uses Health Connect Jetpack 1.1.0 and requests only `READ_SLEEP`. The new Kotlin bridge checks provider/permission state and reads sleep sessions for the last 30 days after the user explicitly taps Import. Source package/ID, timestamps and original UTC offsets are retained in the local sleep record; duplicate/overlapping imports are skipped and manual entries are never overwritten. There is no background auto-sync. Manual entry remains supported.
+
+Build configuration now uses compileSdk 36 while targetSdk remains 34 and minSdk 26. CI on `0910a07d...`: JavaScript `47631666994`, Android Debug `47631667060`, Web PWA `47631666985`, CodeQL `47631666980` — all PASS. Device validation with Health Connect and a synced health-source record remains open.
