@@ -628,3 +628,20 @@
 - [ ] فقط پس از تکمیل checkهای لازم و Device QA، تصمیم ادغام و ساخت Preview گرفته شود.
 
 **وضعیت:** اصلاح کد و تست رگرسیون انجام شده؛ PR #42 باز است و هنوز Merge/Release نشده؛ Device QA انجام نشده است.
+
+
+### نتیجه نهایی CI اصلاح ناوبری — 2026-12-06
+
+روی کد/تست نهایی `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f` هر چهار بررسی موفق شدند:
+- JavaScript Tests run `47627119581` — PASS.
+- Web PWA Validation run `47627119527` — PASS.
+- Android Debug run `47627119548` — PASS.
+- CodeQL run `47627119508` — هر دو تحلیل Java/Kotlin و JavaScript/TypeScript PASS.
+
+پس از آن فقط سه فایل مستنداتی در Commitهای `d6427aa3cc8587b1f65cf970b2c538924bc9b370`، `1188e141697f8e6bf38a43817938e81fbb5b9eb6` و `efcee7966b790d9bbcffb838e61df84c29fcc1ed` تغییر کرده‌اند؛ بنابراین CI فوق روی آخرین تغییرات کد/تست است، نه SHA مستنداتی نهایی.
+
+### وضعیت همگام‌سازی با main
+- PR #43 مستندات با merge commit `29318e9f068b1bf5799a5e889869e4fac542a417` ادغام شد.
+- شاخه `feat/native-ux-finalization` اکنون نسبت به main یک commit عقب و ۲۹ commit جلو است (`diverged`؛ merge-base `6efeb920fc415b56e4c802d9ad5eb8abb0c9157e`). GitHub در آخرین بررسی PR #42 را `mergeable=false` گزارش کرد.
+- ادغام PR #42 انجام نشود تا اختلاف base بررسی و حل شود؛ تست گوشی واقعی نیز هنوز شرط باز است.
+- آخرین HEAD مستنداتی شاخه: `efcee7966b790d9bbcffb838e61df84c29fcc1ed`.
