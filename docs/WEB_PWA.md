@@ -14,8 +14,18 @@
 
 - Repository Pages source: GitHub Actions (تنظیم‌شده در Repository Settings توسط مالک مخزن).
 - Deploy workflow: `.github/workflows/deploy-web.yml`؛ دیگر تلاش نمی‌کند Pages site را با `GITHUB_TOKEN` ایجاد/فعال کند.
-- نتیجه: PASS — run `47586006365` روی main commit `0ae83ae29c440ab45f24de20d720bbfa22e0a5cd`.
+- نتیجه: PASS — run `47592366686` روی main commit `7a7590387cdd3f672871c6d49fe70beaed7a71c0`؛ این اجرا پس از ادغام PR #40 انجام شد.
 - Pages artifact: `15960486807`؛ archive SHA-256: `6b71bb27a31247afd40f57301974436aee9d61ce6b870ef063a5b14b68405da5`.
 - Artifact log confirms `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg` and the application JavaScript assets were packaged.
 - Environment URL reported by Actions: https://kian-irani.github.io/trader-apk-project/.
 - External HTTP fetch of the deployed URL remains pending independent browser verification; successful Actions deployment is not represented as a successful device/offline QA test.
+
+
+## اصلاح سربرگ‌های تکراری — همگام با PR #40
+
+- زیرصفحه Reports به «آمار» تغییر کرد و گروه والد «گزارش» حفظ شد.
+- H2ها به «خلاصه عملکرد» و «تحلیل معاملات» تغییر کردند.
+- در شاخه Backup/Restore، تغییرات PR #40 روی canonical و mirror اعمال شدند؛ cache از v3 به v4 ارتقا یافت تا backup.js و workout-store.js هم حفظ شوند.
+- PR #39 اکنون این اصلاح را نیز در خود دارد؛ CI روی head همگام‌شده باید پیش از ادغام بررسی شود.
+- Deploy Pages روی main برای SHA 7a7590387cdd3f672871c6d49fe70beaed7a71c0 موفق است؛ HTTP مستقل هنوز pending است.
+
