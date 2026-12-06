@@ -166,9 +166,11 @@ assert.match(androidShell, /public void planner\(String json\)/,
 assert.match(androidShell, /currentSection == 7 && showingPlannerDetails/,
   'Android Back from editable planner details must return to the native planner overview');
 assert.match(nativePlanner, /class NativePlannerDashboard extends ScrollView/,
+  'the Program overview must use native Android views');
 assert.match(nativePlanner, /CheckBox/,
   'Native Planner completion must use real Android CheckBox controls');
 assert.match(nativePlanner, /setOnCheckedChangeListener/,
+  'Native Planner completion changes must invoke a controlled callback');
 assert.match(nativePlanner, /setDoneState\(String taskKey, boolean done\)/,
   'Native Planner must be able to revert a failed persistence callback');
 assert.match(nativeChecklist, /setItemChecked\(String groupId, int itemIndex, boolean checked\)/,
@@ -183,7 +185,6 @@ assert.match(androidShell, /nativePlannerDashboard\.setDoneState\(taskKey, !chec
   'MainActivity must revert and report a failed native planner save');
 assert.match(html, /if\(!sto\('rtst'\+day,statuses\)\)\{sto\('rtd'\+day,oldDone\);return false\}/,
   'planner persistence must roll back the first daily key if the second write fails');
-  'Native Planner completion changes must invoke a controlled callback');
 assert.match(nativePlanner, /validStatus\(task\.optString\("status"/,
   'Native Planner must validate the existing status vocabulary');
 assert.doesNotMatch(nativePlanner, /SharedPreferences|localStorage/,
@@ -202,7 +203,6 @@ assert.match(html, /finally\{nativePlannerUpdatePending=false;syncNativePlanner\
   'native planner completion must update the cached snapshot after persisting');
 assert.match(html, /S=rows\.map\(x=>\{const key=Planner\.taskKey\(x\);return\[x\[0\],x\[2\],x\[4\],x\[3\],x\[1\],key,Planner\.normalizeStatus/,
   'the planner snapshot must carry a stable task key and normalized status');
-  'the Program overview must use native Android views');
 assert.match(androidShell, /new NativeChecklistDashboard\(this, \(\) -> openChecklistDetails\(\)\)/,
   'the Checklist destination must render a dedicated native dashboard');
 assert.match(androidShell, /public void checklist\(String json\)/,
@@ -260,7 +260,6 @@ assert.match(androidShell, /public void trading\(String json\)/,
 assert.match(androidShell, /currentSection == 2 && showingTradingDetails/,
   'Android Back from editable trading details must return to the native trading overview');
 assert.match(nativeTrading, /class NativeTradingDashboard extends ScrollView/,
-  'the Trading overview must use native Android views');
 assert.match(nativeTrading, /ثبت معامله جدید/,
   'the Native Trading dashboard must expose a quick journal-entry action');
 assert.match(nativeTrading, /onNewTrade\.run\(\)/,
