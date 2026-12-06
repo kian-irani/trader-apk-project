@@ -253,7 +253,7 @@ assert.match(html, /if\(i===1\)syncNativeChecklist\(\)/,
   'opening the Checklist destination must refresh its native snapshot');
 assert.match(nativePlanner, /مدیریت فعالیت‌ها و نمای هفتگی/,
   'the native planner overview must preserve access to editable activities and weekly view');
-assert.match(html, /function syncNativePlanner\(\)[\s\S]*?if\(!suppressSend\)Native\.planner\(json\)/,
+assert.match(html, /function syncNativePlanner\(suppressSend\)[\s\S]*?if\(!suppressSend\)Native\.planner\(json\)/,
   'the native planner must receive the current schedule through the bounded bridge');
 assert.match(androidShell, /sectionChanged\(int section\)/,
   'the native shell must expose the section synchronization bridge');
