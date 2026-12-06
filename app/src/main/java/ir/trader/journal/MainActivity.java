@@ -50,6 +50,7 @@ public class MainActivity extends Activity {
     private NativeReportsDashboard nativeReportsDashboard;
     private NativeSettingsDashboard nativeSettingsDashboard;
     private String healthConnectStateText = "در حال بررسی Health Connect…";
+    private String healthImportStatusText = "هنوز واردسازی خواب انجام نشده است.";
     private boolean healthConnectReadPermission;
     private boolean showingReportsDetails;
     private boolean showingTradingDetails;
@@ -585,6 +586,11 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void setHealthImportStatusNative(String status) {
+        healthImportStatusText = status == null ? "" : status.trim();
+        refreshNativeSettingsDashboard();
+    }
+
     private void sendHealthConnectStatus(String status, String message) {
         healthConnectStateText = message == null ? status : message;
         healthConnectReadPermission = "granted".equals(status);
@@ -647,7 +653,8 @@ public class MainActivity extends Activity {
             if (item != null) lastReceivedAt = Math.max(lastReceivedAt, item.optLong("time", 0L));
         }
         nativeSettingsDashboard.updateState(notificationsAllowed, hasAccess(), autoJournal,
-                queue.length(), lastReceivedAt, healthConnectStateText, healthConnectReadPermission, healthAutoSync);
+                queue.length(), lastReceivedAt, healthConnectStateText, healthConnectReadPermission, healthAutoSync,
+                healthImportStatusText);
     }
 
     private void evaluateApp(String script) {
@@ -740,6 +747,7 @@ public class MainActivity extends Activity {
 
     private void importHealthSleep() {
         if (healthConnectBridge == null) return;
+        setHealthImportStatusNative("در حال خواندن اطلاعات خواب از Health Connect…");
         if (!"available".equals(healthConnectBridge.availabilityStatus())) {
             refreshHealthConnectStatus();
             return;
@@ -923,6 +931,12 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void importHealthSleep() {
             runOnUiThread(() -> MainActivity.this.importHealthSleep());
+        }
+
+        @JavascriptInterface
+        public void setHealthImportStatus(String status) {
+            if (status == null || status.length() > 500) return;
+            runOnUiThread(() -> setHealthImportStatusNative(status));
         }
 
         @JavascriptInterface
