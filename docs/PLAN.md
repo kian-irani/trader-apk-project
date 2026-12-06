@@ -348,6 +348,7 @@
   - [ ] رخداد CI run 47589590536: ۱۴ سناریو موفق و round-trip به‌علت مقایسه متنی JSON نرمال‌شده با JSON خام شکست خورد؛ معیار تست به مقایسه معنایی داده تبدیل شود و اجرای کامل تکرار گردد.
   - [ ] رخداد CI run 47589732379: تمام تست‌های Backup pass شدند، اما static assertion مربوط به window.confirm متن را در توضیح/رشته‌ای غیر از مسیر Restore پیدا کرد؛ دامنه assertion به کد اجرایی Restore محدود شود و CI تکرار گردد.
   - [ ] آینه‌سازی canonical assets از web/ به Android و افزودن parity assertions؛ اجرای تمام JS suites، static-assets، actionlint و Android Debug CI.
+  - [ ] اصلاح Workflow انتشار Preview برای اجرای دقیقاً همان ۱۰ مجموعه تست JavaScript/Static موجود در CI اصلی پیش از ساخت و انتشار APK؛ هیچ انتشار فازی بدون تست backup، workout-store و static-assets مجاز نیست.
 - [ ] **PHASE 07.5 — یادآور تمرین:** اتصال به مسیر آلارم موجود، لغو/به‌روزرسانی با تغییر برنامه، مدیریت مجوزها؛ اعلان فقط یادآور باشد و جلسه را خودکار ثبت نکند.
 - [ ] **PHASE 07.6 — تست رگرسیون و انتشار:** تست‌های مدل/UI/Backup، شش مجموعه تست، static-assets، actionlint و Android Debug APK؛ PR و بررسی CI روی main؛ انتشار Preview فقط بعد از معیارهای پذیرش.
 - [ ] **PHASE 07.7 — QA دستگاه:** تعاملات، پایداری داده، Alarm و رفتار پس از reboot روی دستگاه/شبیه‌ساز واقعی در PHASE 24؛ تا اجرای واقعی، Device QA انجام‌شده اعلام نشود.
