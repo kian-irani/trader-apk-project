@@ -568,6 +568,17 @@
 - [ ] اجرای unit tests در Android Debug، Preview و Signed Release workflowها.
 
 ## وضعیت نشست و تحویل به ایجنت بعدی
+### نشست 2026-12-06 — ادامه PHASE 29 / PR #42
+- Branch فعال: `feat/native-ux-finalization`; PR [#42](https://github.com/kian-irani/trader-apk-project/pull/42) باز و آماده ادغام نیست.
+- Head فعلی هنگام ثبت این handoff: `10e07768f81eea451097907c20d9036743d861f8`.
+- نشست جاری: `AGENTS.md` و Skill اجرایی در همین نشست خوانده شدند؛ سپس Plan، Master Roadmap، Project Status، Features، Architecture و Build/Test با شاخه فعال تطبیق داده شدند.
+- تشخیص CI روی head قبلی `17e95acf413ca49e63e2ff3cf513a23b2b29d2a4`: JS شکست داشت؛ Android Debug، Web PWA و CodeQL موفق بودند. علت‌های تستی: Assertion ذخیره‌سازی روی کامنت JavaDoc حساس بود و Assertion همگام‌سازی Planner با callback guarded نسخه واقعی کد هم‌خوان نبود.
+- تسک `PHASE 29.1` در Plan ثبت شد. تغییرات تست در commitهای `ee85edd84cc78bb766c7cbfcde22db598bb92848` و `10e07768f81eea451097907c20d9036743d861f8` ثبت شده‌اند؛ تغییرات منطق ذخیره‌سازی/محصول انجام نشده است.
+- CI روی head فعلی در حال اجرا هنگام ثبت handoff: JS run `47595505019`، Android run `47595505082`، CodeQL run `47595505043`، Web PWA run `47595505037` (Web PWA موفق).
+- تسک 29.1 عمداً باز مانده تا نتیجه JS و بقیه workflowها روی head نهایی بررسی شود؛ هنوز checkbox تکمیل نشده و PR ادغام نشده است.
+- اقدام بعدی دقیق: وضعیت runهای بالا را بررسی کن؛ در صورت شکست، job/step/log کامل را بخوان و Assertion بعدی را اصلاح کن. پس از PASS همه checkها، checkbox و شواهد runها را در Plan ثبت و commit کن؛ سپس CI روی head نهایی را دوباره تأیید کن. بعد از آن ممیزی navigation/back/bridge و محدودیت‌های Native UX را ادامه بده.
+- Device QA روی گوشی مالک محصول انجام نشده و نباید تکمیل‌شده گزارش شود.
+
 
 - Branch مستندات: `docs/phase-07-release-evidence` بر پایه main با SHA `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`.
 - آخرین main: `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`؛ PR #39 ادغام شده است.
