@@ -22,7 +22,7 @@
       const elapsedMs=endEpochMs-startEpochMs,actualDuration=Math.round(elapsedMs/60000);
       const offsetsValid=Number.isInteger(startOffsetSeconds)&&Number.isInteger(endOffsetSeconds)
         &&Math.abs(startOffsetSeconds)<=64800&&Math.abs(endOffsetSeconds)<=64800;
-      const legacyTimeMapping=!offsetsValid&&x.timeZone==='Asia/Tehran';
+      const legacyTimeMapping=x.timeZone==='Asia/Tehran';
       if(!sourceId||sourceId.length>200||!Number.isSafeInteger(startEpochMs)||!Number.isSafeInteger(endEpochMs)
         ||endEpochMs<=startEpochMs||elapsedMs<60*1000||elapsedMs>24*60*60*1000||actualDuration<1||actualDuration>1440
         ||(!offsetsValid&&!legacyTimeMapping))return null;
@@ -32,6 +32,7 @@
       if(offsetsValid){
         entry.startOffsetSeconds=startOffsetSeconds;entry.endOffsetSeconds=endOffsetSeconds;
         entry.timeZone='recorded-offsets';
+        if(legacyTimeMapping)entry.legacyTimeMapping=true;
       }else{
         entry.timeZone='legacy-assumed-Asia/Tehran';entry.legacyTimeMapping=true;
       }
