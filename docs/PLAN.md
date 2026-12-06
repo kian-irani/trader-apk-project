@@ -1243,7 +1243,7 @@ Final validated SHA: f968456b947b3c39871be8ba6834d8c301ef52a1.
 
 ## HC-50 — تکمیل Health Connect pagination و صحت نگاشت زمان خواب | P1
 
-**وضعیت:** Ready  
+**وضعیت:** In Progress  
 **Issue:** https://github.com/kian-irani/trader-apk-project/issues/50  
 **Branch:** feat/native-ux-finalization (ادامه PR #42)
 
@@ -1254,14 +1254,16 @@ Final validated SHA: f968456b947b3c39871be8ba6834d8c301ef52a1.
 - نتیجه import و شمارش imported/duplicate/conflict/invalid و خطا باید در Native Settings و Web UI قابل مشاهده باشد.
 
 ### معیارهای پذیرش
-- [ ] تمام صفحات تا token تهی/خالی خوانده شوند؛ حلقه token تکراری، سقف صفحه/رکورد و timeout با خطای آشکار متوقف شوند؛ خروجی ناقص هرگز به‌عنوان import موفق تحویل نشود.
-- [ ] لغو coroutine هنگام بسته‌شدن Activity/Bridge رعایت شود و درخواست تکراری هم‌زمان ایجاد نشود.
-- [ ] تاریخ/ساعت محلی از startZoneOffset و endZoneOffset همان رکورد استخراج شود؛ offset مفقود بدون fallback حدسی به‌عنوان invalid گزارش شود.
-- [ ] مدت واقعی از endEpochMs-startEpochMs محاسبه و با محدودیت منطقی اعتبارسنجی شود؛ تغییر DST و عبور از نیمه‌شب duration را خراب نکند.
-- [ ] duplicate بر اساس sourceId و بازه زمانی شناسایی شود؛ overlap/conflict گزارش شود؛ داده دستی هرگز overwrite نشود.
-- [ ] نتیجه و شمارش‌های import به هر دو رابط Native و Web منتقل شوند؛ خطای فنی داخلی به UI نشت نکند.
-- [ ] تست‌های pagination بیش از ۱۰۰ رکورد، token خالی/تکراری، شکست صفحه میانی، سقف، cancellation، offset مفقود، DST، cross-midnight، overlap و حفظ رکورد دستی اضافه و اجرا شوند.
-- [ ] مستندات Health Connect، Plan، Project Status، Features، Architecture و Build/Test متناسب با تغییر به‌روز شوند.
+- [x] تمام صفحات تا token تهی/خالی خوانده شوند؛ حلقه token تکراری، سقف ۲۰ صفحه/۲۰۰۰ رکورد و timeout شصت‌ثانیه‌ای با خطای آشکار متوقف می‌شوند؛ خروجی ناقص تحویل نمی‌شود.
+- [x] لغو coroutine هنگام بسته‌شدن Activity/Bridge رعایت می‌شود و درخواست تکراری هم‌زمان رد می‌شود.
+- [x] تاریخ/ساعت محلی از startZoneOffset و endZoneOffset همان رکورد استخراج می‌شود؛ offset مفقود بدون fallback حدسی نامعتبر است.
+- [x] مدت واقعی از endEpochMs-startEpochMs محاسبه می‌شود؛ سقف ۲۴ ساعت اعمال شده و تغییر DST/عبور از نیمه‌شب duration را خراب نمی‌کند.
+- [x] duplicate بر اساس sourceId و بازه زمانی شناسایی می‌شود؛ overlap/conflict گزارش می‌شود؛ داده دستی overwrite نمی‌شود.
+- [x] نتیجه و شمارش‌های import به هر دو رابط Native و Web منتقل می‌شوند؛ خطای فنی داخلی به UI نشت نمی‌کند.
+- [x] تست‌های pagination بیش از ۱۰۰ رکورد، token خالی/تکراری، شکست صفحه میانی، سقف، cancellation، permission revocation و timeout اضافه شدند.
+- [x] تست‌های offset مفقود، DST بهاره/پاییزه، cross-midnight، overlap، exact-interval duplicate، legacy review و حفظ رکورد دستی اضافه شدند.
+- [ ] اجرای نهایی JavaScript، JUnit/Android، Web PWA و CodeQL روی HEAD نهایی و ثبت نتایج.
+- [x] مستندات Health Connect، Plan، Project Status، Features، Architecture، Build/Test، READMEها و Changelog متناسب با تغییر به‌روز شدند.
 
 ### فایل‌ها/وابستگی‌های هدف
 - app/src/main/java/ir/trader/journal/HealthConnectBridge.kt
@@ -1280,3 +1282,13 @@ Final validated SHA: f968456b947b3c39871be8ba6834d8c301ef52a1.
 - **Data Integrity / P1:** هیچ صفحه ناقص یا نگاشت زمان حدسی نباید به ژورنال وارد شود.
 - **Compatibility:** وابستگی فعلی Health Connect Client 1.1.0 و min/target/compile SDK موجود حفظ شود؛ API جدید بدون بررسی نسخه اضافه نشود.
 - **Scope:** فقط خواندن READ_SLEEP؛ هیچ permission نوشتن یا background read اضافه نشود.
+
+
+### HC-50 implementation checkpoint — 2026-12-06
+
+- Branch `feat/native-ux-finalization`; PR #42 remains open. Code checkpoint: `dbb2cb050943fc510daba64c8af2dec03ed957b3`.
+- Bounded pagination: 100/page, 20 pages/2,000 records, 60-second timeout; null/empty token ends; repeated token, cap, provider failure, permission revocation or timeout aborts without partial import.
+- Start/end offsets map local clock values independently; actual duration uses epoch elapsed time. Missing offsets are invalid for new imports; legacy entries are retained with a review label. Max duration 24 hours.
+- Source-ID/exact-interval duplicates, overlaps and same-date conflicts are distinguished; manual entries are authoritative. Import counts appear in Native and Web Settings.
+- Kotlin/JUnit and JS/static tests added. Exact-head workflows queued: APK 47649764872; Web PWA 47649764905; CodeQL 47649764901; JavaScript 47649764931. Check conclusions before marking complete.
+- Galaxy A53 QA remains owner-only and pending. No Preview/Production release or merge while P0 #48 device QA remains open.

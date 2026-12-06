@@ -4,6 +4,15 @@ All notable project changes are recorded here. Preview builds are not production
 
 ## [Unreleased]
 
+### Added
+- Health Connect sleep import now follows all pages within explicit safety limits and exposes result counts in Native and Web Settings.
+- Sleep timestamps use source endpoint offsets and epoch-derived duration, preserving DST transitions.
+
+### Fixed
+- Imports no longer silently stop after the first 100 records or infer a timezone when source offsets are missing.
+- Repeated tokens, provider failures, timeouts, permission revocation, invalid durations and overlaps fail safely without partial writes; manual records remain authoritative.
+
+
 ### Fixed
 - MT5 Auto Journal now requires explicit user consent; fresh installs and legacy preferences without a consent marker default to OFF.
 - Disabling Auto Journal preserves previously stored notifications; queue deletion requires a separate count-aware confirmation.

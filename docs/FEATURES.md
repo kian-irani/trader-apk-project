@@ -195,3 +195,11 @@ CI on HEAD `e354f340...`: JavaScript, Android Debug, Web PWA and CodeQL all PASS
 | MT5 event deduplication and reconnect safety | پیاده‌سازی و CI تأییدشده | Fingerprint نسخه‌دار SHA-256، ledger پایدار محدود و عدم replay اعلان‌های فعال |
 | MT5 queue reliability | پیاده‌سازی و CI تأییدشده | صف ۵۰۰تایی بدون eviction؛ backpressure و گزارش queue-full/storage failure |
 | Conservative MT5 close/modify reconciliation | پیاده‌سازی و CI تأییدشده | candidate یکتا، Needs Review برای ابهام و جلوگیری از R جعلی؛ commit-failure mapping با JUnit و CI تأیید شد |
+
+
+## HC-50 Health Connect hardening — open PR #42
+
+- All SleepSessionRecord pages are read with explicit page/record caps, timeout, repeated-token detection and cancellation; partial reads never reach storage.
+- Start/end offsets determine local clock values independently; elapsed duration comes from epoch timestamps and remains correct across DST. Missing offsets and durations over 24 hours are rejected.
+- Duplicate IDs/exact intervals, overlaps and same-date conflicts are distinguished. Manual records remain authoritative; legacy entries are retained with a time-review warning.
+- Imported/duplicate/conflict/invalid counts appear in Native and Web Settings. Maximum 2,000 records per import; one primary sleep session per app date.

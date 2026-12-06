@@ -197,3 +197,8 @@ Repository work follows the Resilient Task Execution Protocol (RTEP): large task
 
 ## Project and agent instructions
 The project-level collaboration charter is [MASTER_PROJECT_INSTRUCTIONS.md](MASTER_PROJECT_INSTRUCTIONS.md). Repository execution policy, live task state and evidence remain in [AGENTS.md](AGENTS.md), [docs/AGENT_OPERATIONS.md](docs/AGENT_OPERATIONS.md), the [delivery Skill](.github/skills/github-project-phase-delivery/SKILL.md) and [docs/PLAN.md](docs/PLAN.md). Validation follows a risk-based policy: run the smallest relevant checks and reserve full suites/builds for integration, high-risk and release gates; required PR CI is never bypassed.
+
+
+## HC-50 Health Connect import hardening (open PR #42)
+
+The development branch now reads all Health Connect sleep pages with bounded pagination, timeout and cancellation. Start/end offsets determine local time independently; epoch timestamps preserve actual duration across DST. Missing offsets are rejected, legacy entries are retained with a review warning, and duplicate/conflict/invalid counts appear in Native and Web Settings. Manual entries are never overwritten. Final exact-head CI and Galaxy A53 device QA remain pending; this is not in the published APK.

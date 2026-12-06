@@ -194,3 +194,11 @@ Repository maintenance follows RTEP. The durable state is GitHub (topic branch, 
 Android NotificationListenerService accepts only exact supported MetaTrader package IDs and only when explicit Auto Journal consent and OS listener access are active. It does not replay the active notification snapshot on reconnect. A versioned SHA-256 fingerprint identifies deal/order events independently of notification timestamps; other event types use Android notification identity. The bounded dedupe ledger and pending queue are committed atomically.
 
 The pending queue applies backpressure at 500 records and never evicts older unprocessed events. Queue-full and persistence failure are surfaced through native notifications. In the web reconciliation layer, close/modify events mutate state only when candidate selection is unique; ambiguous, oversized or unmatched events remain reviewable and do not produce closed-trade statistics or R values.
+
+
+## HC-50 Health Connect contract — 2026-12-06
+
+- `HealthConnectPagination` reads 100 records/page, up to 20 pages/2,000 records, with a 60-second timeout. Null/empty token ends traversal; repeated tokens and limit exhaustion fail atomically. No partial result is passed to storage.
+- Start/end `SleepSessionRecord` offsets independently determine local date/clock values; actual duration derives from epoch elapsed time. Missing offsets, invalid timestamps and sessions over 24 hours are rejected. No IANA timezone is inferred from a fixed offset.
+- Duplicate source IDs/exact intervals, overlapping intervals and same-date conflicts are distinguished. Manual records are never overwritten; legacy offset-less records are marked for review.
+- Import summaries are shown in Native and Web Settings; only generic localized errors reach UI. Data remains local.

@@ -386,3 +386,12 @@ Validated branch HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d`: JavaScript `47
 - Close/modify reconciliation now requires unique candidates. Ambiguous hedged/partial/zero-profit/out-of-order and oversized exits are held for manual review rather than arbitrarily mutating positions or creating false R.
 - JavaScript Tests, Android JUnit/Debug APK, Web PWA and both CodeQL languages passed on code SHA e68c491ff24063f2325c5dd42f60d4b326d02edf. A follow-up JUnit test for commit outcome mapping was added and all four required workflows passed on final documentation/code SHA f968456b947b3c39871be8ba6834d8c301ef52a1.
 - PR #42 remains open until review/merge; physical Galaxy A53 QA remains a separate owner task.
+
+
+## HC-50 Health Connect hardening — 2026-12-06
+
+- Implemented in open PR #42: bounded 100-record pages, 20-page/2,000-record cap, 60-second timeout, repeated-token detection and no partial import.
+- Offset-aware start/end local time and epoch-derived duration preserve DST; missing offsets and sessions over 24 hours are invalid. Legacy offset-less entries are retained and visibly marked for review.
+- Source-ID/exact-interval duplicates, interval overlaps and same-date conflicts are distinguished. Manual entries are never overwritten.
+- Import counts appear in Native and Web Settings. Permission revocation during pagination is distinguished from transient read failures.
+- Kotlin/JUnit and JS/static tests are added. Exact-head CI and Galaxy A53 QA remain pending; no Preview/Production release is claimed.

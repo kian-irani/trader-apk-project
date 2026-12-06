@@ -482,3 +482,18 @@ All four required workflows passed on final SHA f968456b947b3c39871be8ba6834d8c3
 - CodeQL Security Analysis #47648557135 — PASS (Java/Kotlin and JavaScript/TypeScript).
 
 The follow-up JUnit cases for MtQueuePolicy.fromCommit(true/false) are included in this final SHA. APK artifact 15986983663 (TraderJournal-APK), SHA-256 18f6dd0302f4d107f82798d6275a8cd9caa456bc7dafd70ca71f4b388a657243, expires 2026-12-20. This is a Debug test artifact, not a Preview/Production release.
+
+
+## HC-50 Health Connect tests — 2026-12-06
+
+- Kotlin/JUnit covers >100 records, empty/repeated tokens, page/record caps, provider failure, permission revocation, cancellation and timeout.
+- `tests/sleep.js` covers source offsets, cross-midnight, spring/fall DST, missing offsets, unsafe epochs, >24-hour duration, exact duplicates, overlaps, legacy review and manual-record precedence.
+- `tests/static-assets.js` covers pagination wiring, permission-state handling, Native/Web result status and mirror parity.
+
+```sh
+node tests/sleep.js
+node tests/static-assets.js
+./gradlew :app:testDebugUnitTest :app:assembleDebug
+```
+
+Exact-head CI and physical-device QA remain separate gates.
