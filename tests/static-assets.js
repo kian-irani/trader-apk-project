@@ -142,8 +142,8 @@ assert.ok(webHtml.indexOf('src="workout-store.js"') < webHtml.indexOf('src="back
 assert.ok(webHtml.indexOf('src="backup.js"') < webHtml.indexOf('src="workout-ui.js"'), 'backup module must load before app initialization');
 assert.match(webHtml, /Backup\.restore\(localStorage,pendingBackup,backupModels\)/, 'restore UI must use the backup engine');
 assert.match(webHtml, /backupConfirm/, 'restore must use the in-app confirmation dialog');
-assert.doesNotMatch(webHtml, /confirm\\(/, 'WebView UI must not depend on unsupported JavaScript confirm dialogs');
-assert.match(webHtml, /del\\.dataset\\.armed!==['\"]1['\"]/, 'planner deletion must use explicit two-step in-page confirmation');
+assert.doesNotMatch(webHtml, /confirm\(/, 'WebView UI must not depend on unsupported JavaScript confirm dialogs');
+assert.match(webHtml, /del\.dataset\.armed!=='1'/, 'planner deletion must use explicit two-step in-page confirmation');
 assert.equal(webBackup, androidBackup, 'backup.js web and Android copies must match');
 assert.equal(webSw, androidSw, 'service worker web and Android copies must match');
 assert.match(webSw, /backup\.js/, 'PWA offline cache must include backup.js');
