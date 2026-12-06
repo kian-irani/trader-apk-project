@@ -53,3 +53,12 @@
 - PR #40 اصلاح سربرگ‌ها ادغام شده؛ Deploy Pages روی main با run 47593215606 موفق است و Web PWA Validation run 47593215623 نیز PASS است.
 - main از workout-store.js، workout-ui.js و backup.js استفاده می‌کند؛ mirror Android و Service Worker باید این سه فایل را نگه دارند.
 - Native branch پس از ادغام main از cache version lta-web-v5 استفاده می‌کند؛ CI و Device QA برای PR #33 همچنان pending هستند.
+
+## وضعیت mirror پس از merge main در شاخه Native — 2026-12-06
+
+- شاخه Native اکنون WorkoutStore، Workout UI و Backup/Restore ادغام‌شده را نیز دارد.
+- Service Worker در شاخه Native روی lta-web-v5 است و فایل‌های workout-store.js، workout-ui.js و backup.js را cache می‌کند.
+- web/index.html و app/src/main/assets/index.html برابرند؛ web/sw.js و app/src/main/assets/sw.js نیز برابرند.
+- main با lta-web-v4 منتشر شده؛ ارتقای v5 در PR #33 است و تا ادغام PR #33 روی وب عمومی اعمال نمی‌شود.
+- CI روی head جدید PR #33 و Device QA هنوز pending هستند.
+
