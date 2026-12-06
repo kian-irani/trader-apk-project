@@ -539,6 +539,7 @@
 تبدیل تجربه صرفاً WebView به پوسته و مقصدهای اصلی Native، بدون بازنویسی عجولانه منطق داده. جزئیات CRUD و فرم‌های موجود تا زمان جایگزین بومی در WebView باقی می‌مانند؛ این فاز را تا مهاجرت و QA کامل «Native کامل» اعلام نکن.
 
 ### تسک‌های پیاده‌سازی
+- [ ] PHASE 29.1 — اصلاح Assertion ایستا که اشاره مستند به WebView/localStorage را با ایجاد مسیر ذخیره‌سازی مستقل اشتباه می‌گیرد؛ معیار پذیرش: تست فقط استفاده واقعی از API ذخیره‌سازی مستقل را رد کند و هر ده مجموعه تست/اعتبارسنجی روی head نهایی اجرا شوند.
 - [ ] پوسته Native شامل Toolbar، پنج مقصد Bottom Navigation، آیکن Canvas، Ripple، RTL، contentDescription و Back navigation.
 - [ ] داشبوردهای Native برای Home، Planner، Checklist، Trading و Reports با snapshot زنده.
 - [ ] تعامل واقعی CheckBoxهای Planner و Checklist با استفاده از storage/handler موجود؛ rollback و Toast در صورت شکست ذخیره.
