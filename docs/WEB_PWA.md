@@ -62,3 +62,8 @@
 - main با lta-web-v4 منتشر شده؛ ارتقای v5 در PR #33 است و تا ادغام PR #33 روی وب عمومی اعمال نمی‌شود.
 - CI روی head جدید PR #33 و Device QA هنوز pending هستند.
 
+
+## Locale-safe Native trade input — 2026-12-06
+- NativeNumberParser ورودی فارسی/عربی، اعشار عربی، جداکننده هزارگان، فاصله و منفی Unicode را normalize می‌کند.
+- تست JUnit این parser در Android build اجرا می‌شود؛ Preview Release نیز پیش از APK، تست‌های Android و هر ۱۰ suite جاوااسکریپت را اجرا می‌کند.
+- نسخه Native branch هنوز باید پس از merge main با CI نهایی و Device QA بررسی شود.

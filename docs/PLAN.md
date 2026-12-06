@@ -948,3 +948,11 @@
 - WorkoutStore، Backup/Restore، Phase 7 release note، workflowهای جدید، AGENTS و Skill در شاخه Native موجودند.
 - CI روی head فعلی PR #33 هنوز اجرا/تأیید نشده است؛ PR Draft است. Device QA نیز NOT RUN است.
 - تسک بعدی: بازبینی محتوای merge شده و تست‌های JavaScript/Android روی head جدید؛ سپس Device QA تعاملی روی Emulator/دستگاه.
+
+
+### Native input locale hardening — 2026-12-06
+- [x] NativeNumberParser ارقام فارسی/عربی، جداکننده اعشار/هزارگان، فاصله و علامت منفی Unicode را normalize می‌کند.
+- [x] JUnit NativeNumberParserTest برای ارقام فارسی/عربی، ورودی ASCII، منفی، خالی، malformed و non-finite اضافه شد.
+- [x] Gradle JUnit dependency و اجرای testDebugUnitTest پیش از assembleDebug به Android Build و Preview Release workflow اضافه شد.
+- [x] JavaScript workflow اکنون هر ۱۰ suite را اجرا می‌کند.
+- [ ] CI روی HEAD نهایی پس از merge جدید بررسی شود؛ runهای قدیمی af40/0fa6 شامل failure تست static قدیمی‌اند و به HEAD جدید تعمیم داده نمی‌شوند.

@@ -152,3 +152,9 @@ gradle --no-daemon clean assembleDebug
 > **همگام‌سازی شاخه Native:** PR شماره ۳۳ اکنون آخرین وضعیت main را نیز دارد (WorkoutStore، Backup/Restore و اصلاح سربرگ‌ها). HEAD شاخه: 556c07c0ea1a7b6d1288913c0260887c57c34f1a؛ قابل ادغام است اما در حالت Draft باقی مانده. CI روی HEAD جدید و QA دستگاه هنوز pending است. Cache شاخه Native برابر v5 است.
 
 > **به‌روزرسانی Native Trading:** فرم بومی ثبت دستی معامله از داشبورد ترید اضافه شده است. ذخیره از مسیر handler فعلی ژورنال در WebView انجام می‌شود و هیچ سفارش MT5 ارسال یا تغییری در پوزیشن ایجاد نمی‌کند. CI و QA دستگاه برای این تغییر pending است.
+
+
+## آخرین نسخه آزمایشی
+[Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1) · [دانلود APK](https://github.com/kian-irani/trader-apk-project/releases/download/v0.7.0-preview.1/app-debug.apk). این نسخه Debug آزمایشی و بدون امضای Production است.
+
+> **به‌روزرسانی ورودی فارسی:** فرم ثبت ژورنال ارقام فارسی و عربی را می‌پذیرد و برای parser آن تست JUnit اختصاصی اضافه شده است. CI روی HEAD نهایی پس از همگام‌سازی pending است.

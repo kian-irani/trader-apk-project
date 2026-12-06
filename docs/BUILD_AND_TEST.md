@@ -6,7 +6,7 @@
 - MT5 parser: app/src/main/assets/mt.js.
 - Parser tests: tests/mt.js.
 - Android shell: MainActivity.java, MtListener.java, Alarms.java, Notes.java.
-- Workflows: `.github/workflows/javascript-tests.yml` (syntax + seven unit suites), `.github/workflows/android-build.yml` (Debug APK on PR/push), `.github/workflows/build.yml` (manual signed Production Release), `.github/workflows/phase-preview-release.yml` (versioned unsigned Debug APK GitHub prerelease on `release/phase-*` branch push), `actionlint` is integrated into `.github/workflows/javascript-tests.yml`; `.github/workflows/codeql.yml` runs Java/Kotlin + JavaScript/TypeScript analysis. Dependency Review was attempted but GitHub reported that Dependency Graph is not enabled/supported for this repository, so the failing workflow was removed and the limitation is tracked in Plan.
+- Workflows: `.github/workflows/javascript-tests.yml` (syntax + ten JavaScript/static suites), `.github/workflows/android-build.yml` (Debug APK on PR/push), `.github/workflows/build.yml` (manual signed Production Release), `.github/workflows/phase-preview-release.yml` (versioned unsigned Debug APK GitHub prerelease on `release/phase-*` branch push), `actionlint` is integrated into `.github/workflows/javascript-tests.yml`; `.github/workflows/codeql.yml` runs Java/Kotlin + JavaScript/TypeScript analysis. Dependency Review was attempted but GitHub reported that Dependency Graph is not enabled/supported for this repository, so the failing workflow was removed and the limitation is tracked in Plan.
 
 ## Local commands
 - MT5 parser tests: `node tests/mt.js`
@@ -16,7 +16,7 @@
 - Habit helper tests: `node tests/habits.js`
 - Workout helper tests: `node tests/workouts.js`
 - Workout UI parser tests: `node tests/workout-ui.js`
-- Static HTML/CSS structure checks: `node tests/static-assets.js`
+- Workout storage tests: `node tests/workout-store.js`\n- Backup/Restore tests: `node tests/backup.js`\n- Static HTML/CSS structure checks: `node tests/static-assets.js`
 - Android Debug APK: `gradle --no-daemon clean assembleDebug` (preview version name can be set with `APP_VERSION_NAME`; CI `versionCode` uses global `GITHUB_RUN_ID` to remain unique across workflows).
 - Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration; GitHub Release workflow is manual-only).
 
@@ -170,7 +170,7 @@
 ## JavaScript CI workflow
 - Added `.github/workflows/javascript-tests.yml`.
 - Runs on pushes to main, pull requests targeting main and manual dispatch.
-- Validates all standalone JavaScript files with `node --check`, then executes MT5, Dashboard, Planner, Sleep, Habits and Workouts test suites with Node.js 20.
+- Validates all standalone JavaScript files with `node --check`, then executes ten suites with Node.js 20: MT5, Dashboard, Planner, Sleep, Habits, Workouts, Workout UI, Workout Store, Backup/Restore and Static Assets.
 - Full workflow run result: pending PR validation.
 
 
@@ -180,7 +180,7 @@
 - Added workout tests to `.github/workflows/javascript-tests.yml`.
 - Local Node.js execution: PASS (17/17 tests).
 - GitHub Actions execution for the new test suite: pending confirmation after the workflow update.
-- Android UI integration and backup/reminder wiring: pending.
+- Android UI integration, workout storage and Backup/Restore are implemented; workout reminders and physical-device QA remain pending.
 
 
 ## CI root-cause analysis and correction (PHASE 26)
@@ -275,6 +275,16 @@ gradle --no-daemon clean assembleDebug --stacktrace
 ## PHASE 26 published preview builds
 - [v0.26.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.1): run `47574052781`, artifact `15955841310`, source `ac709595a175d955ac0b2a97c547c1a7768d84fa`, APK SHA-256 `efccad3c3a1f09213b950e7f4961ab47b8b4d75a27aa7e84633bdc6f8cd627d6`.
 - [v0.26.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.26.0-preview.2): run `47575354843`, artifact `15955922994`, source `30bd9264f7c5c1eeba5156024761a0eae3844da3`, APK SHA-256 `725187d74981ae197fb3a9f5250660ad6d7e169c9a742a2d3477c4ce1d19a169`.
+
+
+## PHASE 07.4 — Backup/Restore and Preview release evidence
+
+- PR #39 merged as `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`.
+- PR CI: JavaScript (ten suites) run `47593048997` PASS; Android Debug `47593048960` PASS; Web PWA `47593048959` PASS; CodeQL `47593048953` PASS.
+- Main CI: JavaScript `47593215591` PASS; Android Debug `47593215567` PASS; Web PWA `47593215623` PASS; CodeQL `47593215581` PASS; Pages Deploy `47593215606` PASS.
+- Preview: [v0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1), run `47593235668`, source SHA `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`, artifact `15963113462`, APK SHA-256 `5029627a96de3f4b61719c602486b07c76fa6419c5b1675cad82557be5ae5d1a`.
+- Preview workflow now runs all ten JavaScript/static suites before building. The manual signed Production Release workflow still needs its test list reconciled with the ten-suite CI before a production-signed release.
+- APK is an unsigned Debug preview. Install/upgrade, Backup/Restore, data persistence, alarms and navigation on a physical phone remain open for the product owner.
 
 
 ## PHASE 29 — Native Home Dashboard verification

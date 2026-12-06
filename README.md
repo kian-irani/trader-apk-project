@@ -148,3 +148,9 @@ The canonical browser app is in [`web/`](web/), configured for GitHub Pages at h
 > **Native branch synchronization:** PR #33 now includes the latest main baseline (WorkoutStore, Backup/Restore and the reports navigation fix). Branch head: 556c07c0ea1a7b6d1288913c0260887c57c34f1a; it is mergeable and remains Draft. CI on this new head and device QA are still pending. Native branch PWA cache is v5.
 
 > **Native Trading update:** a native manual journal-entry dialog is now available from the Trading dashboard. It saves through the existing WebView journal handler; it does not place or modify MT5 orders. CI and device QA for this change are pending.
+
+
+## Latest preview
+[Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1) · [Download APK](https://github.com/kian-irani/trader-apk-project/releases/download/v0.7.0-preview.1/app-debug.apk). This is an unsigned Debug preview for testing, not a production-signed release.
+
+> **Native input update:** the manual journal form accepts Persian and Arabic numerals and has dedicated JUnit parser coverage. The latest Native branch adds Android unit tests to the build workflow; CI on the final synchronized head is pending.

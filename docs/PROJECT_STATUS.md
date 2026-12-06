@@ -66,7 +66,7 @@
 - PHASE 04: تکمیل؛ برنامه‌ریز ساختاریافته، CRUD، وضعیت روزانه، نمای هفتگی، انتقال یک‌روزه، یادآور و Backup پیاده‌سازی شده‌اند؛ تست‌ها و Debug Build موفق‌اند.
 - PHASE 05: تکمیل؛ ثبت خواب واقعی، اصلاح دستی، کیفیت، خلاصه هفتگی و یادآوری پیش از خواب پیاده‌سازی شده‌اند؛ تست‌ها و Debug Build موفق‌اند.
 - PHASE 06: تکمیل؛ Habit Tracker دودویی/مقداری، تاریخچه، Streak، آمار، یادآوری و Backup پیاده‌سازی شده‌اند؛ ۲۰ تست اختصاصی، JavaScript CI و Debug APK موفق‌اند.
-- PHASE 07: آغاز؛ مدل تمرین، برنامه هفتگی، ثبت قدرتی/هوازی و تحلیل پایه در `workouts.js` پیاده‌سازی شده و ۱۷ تست محلی موفق‌اند؛ اتصال UI، Backup و یادآور باقی است.
+- PHASE 07: مدل، UI، ذخیره‌سازی و Backup/Restore ورزش پیاده‌سازی و PR #39 ادغام شده‌اند؛ Preview `v0.7.0-preview.1` منتشر شده است. یادآور تمرین و QA گوشی باز هستند.
 - PHASE 26: PR #18/#19 ادغام و نسخه Preview `v0.26.0-preview.1` منتشر شد. PR #21 برای head `471305c3237902ad827bfa2d00d45588d8f9e692`: JavaScript + static-assets + actionlint run `47574779251` PASS؛ Android Debug run `47574779314` PASS؛ CodeQL run `47574779316` PASS برای هر دو زبان. Dependency Review توسط GitHub به‌علت غیرفعال‌بودن Dependency Graph پشتیبانی نشد؛ workflow حذف و محدودیت ثبت شد. تکمیل‌شده؛ PR #21 ادغام و Preview اصلاحی `.2` منتشر شده است.
 
 ## یافته تکمیلی ممیزی وب/PWA
@@ -123,8 +123,8 @@
 
 ## بدهی فنی تازه — داده ورزش و Backup
 - `workouts.js`، `workout-ui.js` و `tests/workouts.js`/`tests/workout-ui.js` موجودند؛ UI ورزش در PR #27 به `index.html` متصل شده است. اتصال renderer به ناوبری اصلاح شد تا پس از init در دسترس باشد؛ ورودی هوازی ارقام فارسی/عربی و جداکننده اعشاری عربی را می‌پذیرد. JavaScript run `47578635226`، Android Debug run `47578635210` و CodeQL run `47578635219` روی SHA `de520cdda63b287ecb4e0458c7991ca93f051def` موفق شدند؛ ۸ تست ورودی UI و static-assets نیز سبز است. تست واقعی تعامل/دستگاه هنوز در PHASE 24 لازم است.
-- مسیر Backup/Restore در `index.html` از whitelist صریح `KEY` استفاده می‌کند (حدود خط 969). کلیدهای `exercises`، `workoutPlans` و `workoutSessions` هنوز در whitelist نیستند؛ بنابراین این داده‌ها با Backup فعلی صادر یا Restore نمی‌شوند. این مانع انتشار Preview فاز 07 است و PHASE 07.4 برای آن باز است.
-- `normalizeSession` اکنون از `isValidIsoDate` استفاده می‌کند و تاریخ تقویمی Gregorian را اعتبارسنجی می‌کند؛ سال صفر، ماه/روز نامعتبر و leap day غیرمجاز رد می‌شوند. سه تست مرزی جدید اضافه شد و مجموع تست‌های Workouts به ۲۰ رسید. JavaScript run `47576738457`، Android Debug run `47576738466` و CodeQL run `47576738495` روی SHA `2e32e22ba887fe777b83838e7456e313dc6375a0` موفق شدند. تسک 07.1 تکمیل شد؛ UI و Backup هنوز باز هستند.
+- مانع قبلی Backup ورزش در PR #39 رفع شد: `exercises`، `workoutPlans`، `workoutSessions` و `workoutSchemaVersion` در allowlist نسخه‌بندی‌شده قرار گرفتند؛ Backup قدیمی داده تمرین فعلی را حذف نمی‌کند و Import با journal/rollback/recovery انجام می‌شود.
+- `normalizeSession` از `isValidIsoDate` برای اعتبارسنجی تاریخ واقعی Gregorian استفاده می‌کند؛ PHASE 07.1 تکمیل شده است.
 
 ## اعتبارسنجی ایستا و امنیتی فاز ۲۶
 - `tests/static-assets.js`: ساختار HTML، توازن تگ‌ها، شناسه‌های تکراری و CSS braces.
@@ -150,13 +150,23 @@
 - این قاعده در `AGENTS.md`، `.github/skills/github-project-phase-delivery/SKILL.md` و بخش قوانین `docs/PLAN.md` ثبت شده است.
 - در هر پایان نشست، handoff باید آخرین شاخه، Commit، PR، نتایج CI، فایل‌های تغییرکرده، محدودیت‌ها و اقدام دقیق بعدی را ثبت کند.
 
-## وضعیت PHASE 07.3 — Workout Storage
+## وضعیت PHASE 07 — Workout Storage و Backup/Restore
 
-- PR #38 باز است: https://github.com/kian-irani/trader-apk-project/pull/38
-- آخرین head کد/تست پیش از همگام‌سازی سیاست‌ها: `4f6c6566549b330ee705eed47351bda09db33745`.
-- CI روی آن head سبز است: JavaScript `47587359391`، Android Debug `47587359388`، Web PWA `47587359389`، CodeQL `47587359364`.
-- شامل schema versioning، legacy migration، validation، write-ahead journal، rollback/recovery، repository integration، Android asset mirror، offline cache و تست‌های storage/static است.
-- تا ادغام PR و تأیید CI روی main، PHASE 07.3 تکمیل‌شده نهایی محسوب نمی‌شود. PHASE 07.4 Backup/Restore هنوز باز است.
+- PR #38 و #39 ادغام شدند؛ PHASE 07.3 و 07.4 از نظر پیاده‌سازی/CI تکمیل‌اند.
+- Merge Commit فاز 07.4: `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`.
+- Backup/Restore نسخه‌بندی‌شده، legacy-compatible، اعتبارسنجی پیش از نوشتن، journal، rollback و recovery دارد.
+- Preview `v0.7.0-preview.1` منتشر شد؛ run `47593235668`، artifact `15963113462`، APK SHA-256 `5029627a96de3f4b61719c602486b07c76fa6419c5b1675cad82557be5ae5d1a`.
+- یادآور تمرین PHASE 07.5 و QA گوشی واقعی PHASE 07.7/24 باز هستند.
+
+
+## تحویل فاز 07 — 2026-12-06
+
+- PR #39 merge commit: `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`.
+- PR CI: JS `47593048997`، Android `47593048960`، Web PWA `47593048959`، CodeQL `47593048953` — PASS.
+- Main CI: JS `47593215591`، Android `47593215567`، Web PWA `47593215623`، CodeQL `47593215581`، Pages `47593215606` — PASS.
+- Preview run `47593235668`: [Release](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1)، artifact `15963113462`، APK SHA-256 `5029627a96de3f4b61719c602486b07c76fa6419c5b1675cad82557be5ae5d1a`.
+- اجرای مجدد با run `47593325506` به‌علت وجود Tag immutable متوقف شد؛ انتشار اصلی سالم ماند.
+- APK یک Debug Preview بدون امضای Production است؛ تست فیزیکی گوشی به مالک محصول واگذار شده است.
 
 
 ## بازبینی فاز ۲۹ — 2026-12-06
