@@ -466,3 +466,6 @@ assert.match(androidShell, /setHealthAutoSyncEnabledNative/, 'Native health swit
 assert.match(androidShell, /if \(visible\) \{\s*showingHomeDetails = true;\s*updateNativeNavigation\(currentSection\);/,
   'Fresh-install welcome must bring the WebView wizard above the native dashboard before hiding native chrome');
 assert.match(androidShell, /public void finishOnboarding\(\)/, 'Finishing or skipping onboarding must restore the native home shell');
+
+assert.match(androidShell, /manageAppNotifications\(\)/, 'Native app-notification button must open/request a real Android permission screen');
+assert.match(androidShell, /Settings\.ACTION_APP_NOTIFICATION_SETTINGS/, 'Granted notification permission must remain manageable from Android Settings');
