@@ -622,6 +622,15 @@
  
 ### PHASE 29 — Checklist, Trading و Reports Native (2026-12-06)
 
+#### Checklist Native — تعامل بومی
+- [ ] تبدیل ردیف‌های چک‌لیست در NativeDashboard به CheckBox واقعی Android، نه نشانگر صرفاً نمایشی.
+- [ ] انتقال شناسه گروه و index پایدار هر آیتم در snapshot محدود Bridge.
+- [ ] callback فقط به شناسه‌های c0 تا c5 و index معتبر محدود شود؛ تغییر از Native از طریق تابع کنترل‌شده TraderApp به checkbox موجود WebView ارسال شود.
+- [ ] پس از تغییر، همان handler موجود localStorage را به‌روزرسانی کند و snapshot Native دوباره sync شود؛ هیچ storage مستقل جدیدی ساخته نشود.
+- [ ] Back و بازگشت از فرم جزئیات، وضعیت تیک‌ها را حفظ کند.
+- [ ] تست‌های static برای قرارداد callback، محدودیت شناسه/index، dispatch رویداد change و عدم نوشتن مستقیم storage اضافه شوند.
+- [ ] JavaScript Tests، Android Debug و CodeQL روی HEAD این تسک اجرا شوند؛ Device QA جداگانه باقی می‌ماند.
+
 #### Checklist Native
 - [x] NativeChecklistDashboard.java با Android Views برای شش گروه c0 تا c5 اضافه شد.
 - [x] Bridge فقط‌خواندنی checklist با سقف 16 KiB و اعتبارسنجی ساختار، تعداد گروه/آیتم و طول برچسب پیاده شد.
