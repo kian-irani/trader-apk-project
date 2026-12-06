@@ -564,3 +564,20 @@ assert.doesNotMatch(mtListenerSource, /pkg\.contains\(['"]metaquotes|pkg\.contai
   'MT5 listener must not trust package-name substring matches');
 assert.match(mtPackagePolicySource, /net\.metaquotes\.metatrader5[\s\S]*net\.metaquotes\.metatrader4/,
   'the package policy must explicitly enumerate the official MT5 and MT4 Android packages');
+
+
+// MT5 reconnect and persistent event deduplication must not re-ingest old notifications.
+const mtListenerSource = fs.readFileSync('app/src/main/java/ir/trader/journal/MtListener.java', 'utf8');
+const mtDeduplicatorSource = fs.readFileSync('app/src/main/java/ir/trader/journal/MtNotificationDeduplicator.java', 'utf8');
+assert.doesNotMatch(mtListenerSource, /getActiveNotifications\s*\(/,
+  'listener reconnect must not replay all currently active historical notifications');
+assert.match(mtListenerSource, /MtNotificationDeduplicator\.fingerprint\(/,
+  'each supported notification must use the stable event fingerprint');
+assert.match(mtListenerSource, /putString\("seen", seen\.toString\(\)\)[\s\S]*?\.commit\(\)/,
+  'queue payload and persistent dedupe ledger must be committed together');
+assert.match(mtListenerSource, /KEEP_SEEN\s*=\s*2000/,
+  'persistent dedupe history must have a bounded retention limit');
+assert.match(mtDeduplicatorSource, /deal\\s\+#\(\\d\+\)/,
+  'deal identity must use the stable MetaTrader deal number');
+assert.match(mtDeduplicatorSource, /order\\s\+#\(\\d\+\)/,
+  'order identity must use the stable MetaTrader order number');
