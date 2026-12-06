@@ -7,6 +7,7 @@ data class AppSettings(
     val hasCompletedOnboarding: Boolean = false,
     val timezoneId: String = "Asia/Tehran",
     val localeTag: String = "fa-IR",
+    val unitsSystem: String = "metric",
     val themeMode: String = "system",
     val primarySymbol: String = "XAUUSD",
     val brokerUtcOffsetHours: Int = 2,
@@ -17,6 +18,7 @@ data class AppSettings(
     init {
         require(timezoneId.isNotBlank() && localeTag.isNotBlank())
         require(runCatching { ZoneId.of(timezoneId) }.isSuccess) { "timezoneId must be a valid IANA/Java time-zone ID" }
+        require(unitsSystem in setOf("metric", "imperial"))
         require(themeMode in setOf("system", "light", "dark"))
         require(primarySymbol.matches(Regex("[A-Z0-9._-]{1,16}")))
         require(brokerUtcOffsetHours in -12..14)

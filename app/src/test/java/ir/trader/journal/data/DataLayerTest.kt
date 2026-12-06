@@ -70,12 +70,13 @@ class DataLayerTest {
             val file = File(directory, "settings.preferences_pb")
             val store = PreferenceDataStoreFactory.create(scope = scope, produceFile = { file })
             val repository = AppSettingsRepository(store)
-            repository.update { it.copy(hasCompletedOnboarding = true, primarySymbol = "US30", brokerUtcOffsetHours = 3, autoJournalEnabled = true) }
+            repository.update { it.copy(hasCompletedOnboarding = true, primarySymbol = "US30", brokerUtcOffsetHours = 3, autoJournalEnabled = true, unitsSystem = "imperial") }
             val saved = repository.settings.first()
             assertTrue(saved.hasCompletedOnboarding)
             assertEquals("US30", saved.primarySymbol)
             assertEquals(3, saved.brokerUtcOffsetHours)
             assertTrue(saved.autoJournalEnabled)
+            assertEquals("imperial", saved.unitsSystem)
         } finally {
             scope.cancel()
             directory.deleteRecursively()

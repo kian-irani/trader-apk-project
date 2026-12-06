@@ -743,7 +743,7 @@
 |---|---|---:|---|---|
 | NATIVE-01 | ممیزی Android/Gradle/Manifest/PRها و ثبت ADR | P0 | Done | ADR-0001 ثبت شد؛ toolchain و محدودیت SDK مستند؛ پشته Native و لایه‌بندی تصمیم‌گیری؛ فهرست reuse/rewrite/defer؛ PR #42/#23 ارزیابی |
 | NATIVE-02 | Native foundation و Design System | P0 | Done | Wrapper 8.14.8 و SHA-256؛ AGP 8.13.0؛ Kotlin/Compose 2.3.0؛ BOM 2026.06.01؛ SDK 36؛ Activity Compose 1.13.0؛ Navigation 2.9.8؛ RTL theme و ۶ route؛ JUnit و CI روی main |
-| NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Ready | صفحه خوشامدگویی و راه‌اندازی اولیه؛ فرم تنظیمات اولیه؛ صفحه Settings دائمی؛ فعال‌سازی ماژول‌ها؛ timezone/locale/units؛ Permission Center با rationale/status و مدیریت denied/revoked؛ کنترل دسترسی MT5 با opt-in صریح |
+| NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | In Progress | صفحه خوشامدگویی و راه‌اندازی اولیه؛ فرم تنظیمات اولیه؛ صفحه Settings دائمی؛ فعال‌سازی ماژول‌ها؛ timezone/locale/units؛ Permission Center با rationale/status و مدیریت denied/revoked؛ کنترل دسترسی MT5 با opt-in صریح |
 | NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Done | مدل‌های Domain و روابط؛ Room/DAO/Repository؛ DataStore برای تنظیمات؛ schema versioning؛ constraints، transactions و تست CRUD/migration/backup boundary |
 | NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | Backlog | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
 | NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | Backlog | فرم واقعی ثبت خواب با تاریخ، ساعت خواب/بیداری و اعتبارسنجی؛ CRUD و تاریخچه؛ تکرار، انجام/رد/تعویق، snooze و اعلان؛ تست timezone/reboot/Doze/permission |
@@ -936,7 +936,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 
 ## SYS-01 — یکپارچه‌سازی CI، رفع ناهماهنگی Release و افزایش پوشش Native (P1)
 
-**وضعیت:** IN_PROGRESS — روی Branch `ci/systemic-quality-guardrails`.
+**وضعیت:** Done — PR #64 merged; exact-head and main CI verified.
 
 ### شواهد ریشه‌ای
 - PR #63 روی HEAD دقیق خود با موفقیت اعتبارسنجی شد و سپس ادغام شد.
@@ -957,8 +957,8 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - [x] افزودن `lintDebug` به CI اصلی.
 - [x] افزودن تست‌های invariant برای AppSettings، PlannerTask، SleepRecord، Habit، HabitLog و TradeRecord؛ شامل ZoneId معتبر و SL/TP جهت‌دار برای BUY/SELL.
 - [x] ثبت ممیزی ریشه‌ای در `docs/QUALITY_AUDIT_2026-12-06.md`.
-- [ ] پاس‌شدن actionlint، ده Suite JS، Room preflight، Android lint، تست‌های Domain و Debug APK روی HEAD دقیق PR.
-- [ ] ادغام و تأیید اجرای main پس از ادغام.
+- [x] پاس‌شدن actionlint، ده Suite JS، Room preflight، Android lint، تست‌های Domain و Debug APK روی HEAD دقیق PR.
+- [x] ادغام و تأیید اجرای main پس از ادغام (PR #64; main CI run 47678364596 and CodeQL run 47678364615 succeeded).
 
 ### معیار پذیرش
 1. همه مسیرهای CI/Release/Preview از اسکریپت تست مشترک و فهرست یکسان Suiteها استفاده کنند.
@@ -980,10 +980,23 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 
 ## Latest handoff — SYS-01 systemic quality guardrails
 
-- **Branch:** `ci/systemic-quality-guardrails`
-- **Base:** main after CI stabilization merge.
-- **PR:** [#64](https://github.com/kian-irani/trader-apk-project/pull/64), open; head `5a2b9404c69a55e185b5f2a9ba8cd6041e3d7f0d`.
-- **Scope:** Maven mirror; shared JS syntax/regression scripts; Android workflow drift validator; CI lint gate; aligned signed Release and Preview toolchains; Room preflight; Kotlin domain invariant tests; fail-closed MT5 listener; Native safety validator; quality audit and current status docs.
-- **Validation:** Earlier PR run `47676593720` validated the code before the final Native safety guard; its JS/actionlint job passed but its Android job was cancelled by a subsequent branch update. A fresh exact-head run is required. The previous main run failed only while downloading a Robolectric runtime artifact from Maven Central with HTTP 429 after Kotlin/KSP compilation succeeded. Do not mark the mirror effective until the new CI run proves it.
-- **Device QA:** not run.
-- **Next action:** inspect exact-head actionlint, JS suites, Room preflight, Native safety guard, Android lint, Domain tests and Debug APK; fix only evidence-backed failures, then merge and verify main CI.
+- **Status:** Complete; [PR #64](https://github.com/kian-irani/trader-apk-project/pull/64) is merged.
+- **Delivered:** GCS Maven Central mirror with Maven Central fallback; explicit Robolectric runtime mirror configuration; shared legacy JavaScript syntax/regression scripts; Android workflow drift validator; aligned Gradle Wrapper/SDK across CI, Release and Preview; Room schema preflight; Android lint gate; Domain invariant tests; Native privacy/backup guardrails; MT5 listener disabled fail-closed.
+- **Exact-head evidence:** PR CI passed the Room and Native safety preflights, Android unit tests, Android lint, Debug APK, legacy JavaScript suites, workflow consistency validation and actionlint.
+- **Main evidence:** post-merge main CI passed both Android/Room and legacy JS/workflow-lint jobs. CodeQL validation was also completed successfully.
+- **Remaining owner action:** enable main branch protection and require the PR CI check. The connected integration lacks GitHub Administration permission.
+- **Next milestone:** NATIVE-03 onboarding/settings/permissions; implementation and exact-head CI are complete on PR #66, with merge/main verification pending.
+
+
+## Latest handoff — NATIVE-03 onboarding/settings/permissions
+
+- **Milestone:** NATIVE-03 — P0; implementation and exact-head validation complete, merge and main verification pending.
+- **Branch / PR:** `feat/native-onboarding-settings-permissions`, [PR #66](https://github.com/kian-irani/trader-apk-project/pull/66), open against main.
+- **Implemented:** first-run onboarding; DataStore-backed settings for timezone, locale preference, units, theme, primary symbol, broker UTC offset and modules; explicit notification permission request/status refresh; theme application; MT5 consent preference kept separate from service activation.
+- **Root cause found in the first Compose UI CI run:** tests selected editable fields by collection index and attempted to click save controls outside the visible viewport. This made UI tests fail even though Kotlin compilation and app logic compiled. Earlier compile errors in the same test file also came from importing Compose test assertion APIs as top-level functions when the available API exposed node fetch semantics.
+- **Corrective changes:** stable semantics tags identify onboarding fields and save controls; tests scroll save controls into view before clicking; invalid-timezone test targets the timezone field by tag rather than relying on node order.
+- **Latest code validation:** the NATIVE-03 source/test head passed Room schema preflight, Native privacy guardrails, Android unit/Compose tests, Android lint, Debug APK assembly/artifact upload, legacy JavaScript regression, Android workflow consistency validation and actionlint.
+- **Review:** no blocking review submissions or inline review threads were returned. PR reports mergeable.
+- **Safety boundary:** NotificationListener remains disabled in the Manifest. Persisting MT5 consent does not activate ingestion; queue review/retention, service-side consent enforcement and pipeline tests remain prerequisites.
+- **Limitations:** no physical-device QA; Debug APK is not a signed production release; other Native destinations remain placeholders.
+- **Next action:** validate the final documentation-inclusive PR head, then merge PR #66 only while its head is unchanged and required checks remain green; verify CI on main. Do not mark NATIVE-03 fully Done until main CI passes.

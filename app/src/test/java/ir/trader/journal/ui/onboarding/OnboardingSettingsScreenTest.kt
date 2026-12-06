@@ -1,0 +1,84 @@
+package ir.trader.journal.ui.onboarding
+
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextClearance
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import ir.trader.journal.domain.model.AppSettings
+import ir.trader.journal.ui.theme.TraderJournalTheme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class OnboardingSettingsScreenTest {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    fun firstRunShowsWelcomeAndSavesInitialPreferences() {
+        var completed: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(initial = AppSettings()) { completed = it }
+            }
+        }
+
+        composeRule.onNodeWithText("به ژورنال تریدر خوش آمدید").fetchSemanticsNode()
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+        composeRule.runOnIdle {
+            assertNotNull(completed)
+            assertTrue(completed!!.hasCompletedOnboarding)
+            assertEquals("Asia/Tehran", completed!!.timezoneId)
+            assertEquals("metric", completed!!.unitsSystem)
+        }
+    }
+
+    @Test
+    fun invalidTimezoneDoesNotCompleteOnboarding() {
+        var completed: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(initial = AppSettings()) { completed = it }
+            }
+        }
+
+        composeRule.onNodeWithTag("onboarding_timezone").performTextClearance()
+        composeRule.onNodeWithTag("onboarding_timezone").performTextInput("Not/AZone")
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+        composeRule.onNodeWithText("منطقه زمانی معتبر نیست.").fetchSemanticsNode()
+        composeRule.runOnIdle { assertFalse(completed?.hasCompletedOnboarding == true) }
+    }
+
+    @Test
+    fun settingsExposePermissionCenterAndKeepMt5ListenerFailClosed() {
+        var saved: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true)) { saved = it }
+            }
+        }
+
+        composeRule.onNodeWithText("مرکز دسترسی‌ها").fetchSemanticsNode()
+        composeRule.onNodeWithText("دسترسی اعلان‌های MT5").fetchSemanticsNode()
+        composeRule.onNodeWithText("درخواست اجازه اعلان").fetchSemanticsNode()
+        composeRule.onNodeWithText(
+            "سرویس MT5 تا زمان پیاده‌سازی رضایت عملیاتی، مدیریت صف و امکان بازبینی/حذف رویدادها غیرفعال است؛ هیچ اعلانی در پس‌زمینه خوانده نمی‌شود.",
+        ).fetchSemanticsNode()
+        composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
+        composeRule.runOnIdle {
+            assertNotNull(saved)
+            assertTrue(saved!!.hasCompletedOnboarding)
+        }
+    }
+}
