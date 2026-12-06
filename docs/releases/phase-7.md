@@ -30,3 +30,9 @@ The PR validation additionally requires Android Debug APK, Web PWA Validation an
 - Physical-device interaction, restore behavior and persistence QA are intentionally left for the product owner to execute on the target Android phone; automated CI does not replace this testing.
 - Android/Web data remain local and separate; no cloud sync is introduced.
 - No MT5 order or position automation is included.
+
+
+## Build provenance
+
+- Verified application source on `main`: `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`.
+- The release branch contains this documentation-only provenance update; application source files are identical to the verified `main` commit.
