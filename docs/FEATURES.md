@@ -93,18 +93,20 @@
 | Progress reporting policy | ثبت‌شده در Plan و Agent Skill | گزارش پس از هر ۳ تسک و پایان فاز؛ بازبینی مداوم Plan و ثبت بدهی فنی |
 
 
-## به‌روزرسانی وضعیت Native Android — 2026-12-06
+## وضعیت Native Android روی main — 2026-12-06
 
 | قابلیت | وضعیت | یادداشت |
 |---|---|---|
-| پوسته Native Android و Bottom Navigation | در PR باز؛ CI موفق | PR #42، پنج مقصد اصلی و صفحات خلاصه بومی؛ هنوز روی main ادغام نشده است |
-| خلاصه بومی Home/Planner/Checklist/Trading/Reports | در PR باز؛ CI موفق | snapshotهای محدود از داده موجود؛ جزئیات CRUD و برخی صفحات ثانویه در WebView می‌مانند |
-| تکمیل Planner و Checklist از Native | در PR باز؛ CI موفق | از مسیر persistence موجود WebView استفاده می‌کند و در صورت شکست write rollback می‌شود؛ تست دستگاه باز است |
-| ثبت دستی ژورنال از Native | در PR باز؛ CI موفق | فقط ثبت رکورد دستی؛ بدون ارسال/تغییر/بستن سفارش یا پوزیشن MT5 |
-| نرمال‌سازی ورودی عددی فارسی/عربی | در PR باز؛ JUnit در PR | پشتیبانی از ارقام فارسی/عربی، جداکننده اعشار/گروه و علامت منفی Unicode |
+| Gradle Wrapper و Toolchain | موجود در main | Gradle 8.14.8 با checksum؛ AGP 8.13.0؛ Kotlin/Compose 2.3.0؛ SDK 36 |
+| Native Compose entry Activity | موجود در main | `NativeMainActivity` launcher است؛ Activity قدیمی WebView non-exported باقی مانده |
+| RTL Theme و Typography tokens | foundation موجود | RTL صریح و dark Material 3 color scheme؛ FontFamily.SansSerif با fallback سیستم؛ فونت اختصاصی هنوز bundle نشده |
+| Navigation | shell موجود | پنج مقصد اصلی + Settings؛ route metadata با سه JUnit test پوشش داده شده |
+| صفحات اصلی محصول | Placeholder | Dashboard/Planner/Checklist/Trading/Reports/Settings هنوز منطق و persistence واقعی ندارند |
+| Data layer (Room/DataStore) | برنامه‌ریزی‌شده | NATIVE-04؛ تسک بعدی P0 |
+| حذف WebView و assets قدیمی | برنامه‌ریزی‌شده | NATIVE-14؛ تا تکمیل جایگزین‌های Native حذف نمی‌شوند |
+| PR #42 و #23 | بسته، ادغام‌نشده | هیچ‌کدام مقصد ادغام نیستند؛ منطق مستقل فقط پس از بازبینی و تست منتقل می‌شود |
 
-**شواهد:** PR #42 با HEAD `dedd408e2b0729a8bf6ee27217f6294cafa9334e`؛ JavaScript Tests `47655950214`، Android Debug/JUnit `47655950183`، Web PWA `47655950184` و CodeQL `47655950373` همگی PASS. شاخه PR شامل ۱۱ مجموعه تست JavaScript و ۷ فایل تست JVM/JUnit است. تا ادغام PR و QA فیزیکی، این موارد قابلیت‌های در صف ادغام‌اند، نه وضعیت منتشرشده main.
-
+**شواهد:** main SHA `629ce6d88a88f34de746b7aad4b7e522da706492`. Android Debug + JUnit run `47664205296` PASS؛ JavaScript Tests `47664205302` PASS؛ CodeQL `47664205227` PASS برای هر دو زبان. Device QA انجام نشده است.
 
 ## توسعه و نگهداری پروژه
 
@@ -118,9 +120,9 @@
 
 | حوزه | وضعیت Native | Task |
 |---|---|---|
-| Foundation و Design System | آماده شروع | NATIVE-02؛ NATIVE-01 و ADR-0001 تکمیل شده‌اند |
-| Onboarding، Settings، Permission Center | برنامه‌ریزی‌شده | NATIVE-03 |
-| Domain، Room، DataStore و Repository | برنامه‌ریزی‌شده | NATIVE-04 |
+| Foundation و Design System | تکمیل‌شده در main | NATIVE-02؛ سه JUnit route test و CI موفق |
+| Domain، Room، DataStore و Repository | آماده شروع | NATIVE-04؛ تسک بعدی P0 |
+| Onboarding، Settings، Permission Center | برنامه‌ریزی‌شده؛ وابسته به DataStore | NATIVE-03 |
 | Dashboard، Planner، Calendar و Checklist | برنامه‌ریزی‌شده | NATIVE-05 |
 | Routine، Sleep، Habits و Reminder Engine | برنامه‌ریزی‌شده | NATIVE-06 |
 | Fitness، آب/تغذیه، Study/Focus | برنامه‌ریزی‌شده | NATIVE-07 |

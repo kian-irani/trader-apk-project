@@ -558,6 +558,8 @@
 
 ## وضعیت نشست و تحویل به ایجنت بعدی
 
+> handoffهای قدیمی این بخش صرفاً سابقه‌اند و ممکن است وضعیت PR/Branch/CI آن‌ها منقضی شده باشد. فقط آخرین بخش با عنوان «Current authoritative handoff» مرجع بازیابی نشست است.
+
 - Branch مستندات: `docs/phase-07-release-evidence` بر پایه main با SHA `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`.
 - آخرین main: `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`؛ PR #39 ادغام شده است.
 - PHASE 07.3 و 07.4 ادغام و CI آن‌ها موفق است؛ Backup/Restore ورزش نسخه‌بندی‌شده، Legacy-safe و قابل rollback است.
@@ -690,9 +692,43 @@
 - [x] `main` تنها مرجع رسمی محصول، ادغام و Release باشد؛ Branchهای موضوعی فقط کوتاه‌مدت و محدود به یک Task باشند.
 - [x] تغییرات فقط از طریق PR و Squash Merge وارد main شوند؛ Commit مستقیم به main ممنوع بماند.
 - [x] حذف خودکار Branch فقط پس از Merge موفق PR فعال شود؛ Branchهای unmerged یا دارای کار منحصربه‌فرد حذف نشوند.
-- [ ] ممیزی Branchهای قدیمی؛ فقط Branchهای fully merged و فاقد PR باز/کار منحصربه‌فرد قابل حذف‌اند.
-- **وضعیت:** In Progress تا ممیزی ایمن Branchهای قدیمی؛ سیاست جدید تثبیت شده است.
-- **اعتبارسنجی:** بررسی Workflow و تأیید اجرای واقعی پس از اولین PR merge‌شده.
+- [x] ممیزی ۴۰ Branch غیر از main با مقایسه ancestry و file diff؛ ۷ شاخه ahead=0 و ۳۳ شاخه ancestry-diverged شناسایی شدند.
+- [ ] حذف امن فقط ۷ شاخه behind-only، بدون PR باز و بدون Commit منحصربه‌فرد؛ از Workflow دستی کنترل‌شده استفاده شود.
+- **وضعیت:** In Progress تا اجرای پاک‌سازی امن و تعیین تکلیف Branch protection.
+- **اعتبارسنجی:** Branch inventory در `docs/BRANCH_AUDIT_2026-12-06.md`؛ Workflow حذف فقط در حالت ahead_by=0 مجاز است.
+
+### GIT-02 — ممیزی و طبقه‌بندی Branchهای قدیمی | P1 | Done
+- **شرح:** تمام ۴۰ Branch غیر از main با مقایسه `main...branch` بررسی و بر اساس ancestry، تغییر فایل و جهت Native محصول طبقه‌بندی شدند.
+- **دلیل:** جلوگیری از حذف ناخواسته منطق منحصربه‌فرد و جلوگیری از Merge کورکورانه شاخه‌های قدیمی.
+- **وابستگی‌ها:** GIT-01
+- **مؤلفه‌ها:** Git refs، PRها، CI، اسناد و Workflowها.
+- **معیار پذیرش:** تعداد Branchها، SHAها، ahead/behind و تصمیم هر گروه در Branch Audit ثبت شده باشد.
+- **اعتبارسنجی:** ۴۰ Branch غیر از main؛ صفر PR باز؛ ۷ شاخه ahead=0؛ ۳۳ شاخه ahead>0 یا ancestry-diverged. توجه: squash merge می‌تواند تاریخچه را diverge نشان دهد؛ ahead>0 به‌تنهایی اثبات کد ادغام‌نشده نیست.
+- **نتیجه:** گزارش `docs/BRANCH_AUDIT_2026-12-06.md`.
+
+### GIT-03 — بازبینی و انتقال انتخابی کار منحصربه‌فرد Branchها | P1 | Ready
+- **شرح:** ۳۳ Branch ancestry-diverged به گروه‌های Native prototype، منطق MT5، مستندات/CI و قابلیت‌های Legacy Web/PWA تقسیم و هر مورد با فایل‌های واقعی بررسی شود.
+- **دلیل:** main باید تنها مرجع محصول بماند، اما منطق ارزشمند قبلی نباید با حذف یا Merge کور از دست برود.
+- **وابستگی‌ها:** GIT-02؛ ADR-0001؛ تسک‌های NATIVE-06 تا NATIVE-11.
+- **مؤلفه‌ها:** Kotlin domain/data/platform، tests، workflows و docs.
+- **برنامه اجرا:** مقایسه فایل‌به‌فایل؛ استخراج رفتارهای مستقل؛ افزودن به تسک Native مربوط؛ انتقال فقط با تست Kotlin و PR مجزا؛ UI وب و Hybrid مستقیماً منتقل نشود.
+- **معیار پذیرش:** هر Branch دارای تصمیم Keep-for-reference / Port / Superseded / Archive باشد؛ هیچ Commit منحصربه‌فردی بدون تعیین تکلیف حذف نشود.
+- **اعتبارسنجی:** compare diff، unit tests مقصد، PR CI دقیق.
+- **ریسک:** تاریخچه squash ممکن است تغییرات قبلاً ادغام‌شده را نیز ahead نشان دهد.
+
+### GIT-04 — پاک‌سازی امن Branchهای بدون Commit منحصربه‌فرد | P2 | Ready
+- **شرح:** اجرای دستی Workflow پاک‌سازی فقط برای شاخه‌هایی که `ahead_by == 0`، محافظت‌نشده، غیر از main و فاقد PR باز باشند.
+- **وابستگی‌ها:** GIT-02 و Workflow پاک‌سازی امن.
+- **معیار پذیرش:** فقط Branchهای fully contained in main حذف شوند؛ هر شاخه diverged یا دارای PR باز حفظ شود؛ Log نام و نتیجه هر حذف را ثبت کند.
+- **اعتبارسنجی:** خروجی Actions و فهرست Branchهای پس از اجرا.
+- **محدودیت:** این پاک‌سازی در این نشست اجرا نشده است.
+
+### GIT-05 — فعال‌سازی Branch protection برای main | P1 | Blocked
+- **شرح:** الزام Pull Request، status checkهای JavaScript Tests، Android Debug Build و CodeQL روی آخرین SHA؛ جلوگیری از force push و حذف main.
+- **دلیل:** در زمان ممیزی GitHub، `main.protected=false` گزارش شد.
+- **وابستگی:** دسترسی Admin مخزن یا ابزار مجاز تنظیم Branch protection.
+- **معیار پذیرش:** Ruleset/Branch protection فعال و required checks روی PR آزمایش شوند.
+- **مانع:** اتصال فعلی ابزار GitHub امکان تغییر تنظیمات Admin را ارائه نمی‌کند؛ تغییر بدون مجوز انجام نشد.
 
 ### اصول
 - Kotlin-first و Jetpack Compose انتخاب پیش‌فرض‌اند؛ ADR در NATIVE-01 نسخه‌های سازگار را از روی Gradle/AGP/JDK/SDK واقعی تثبیت می‌کند.
@@ -704,15 +740,15 @@
 | Task ID | کار | اولویت | وضعیت | معیار پذیرش |
 |---|---|---:|---|---|
 | NATIVE-01 | ممیزی Android/Gradle/Manifest/PRها و ثبت ADR | P0 | Done | ADR-0001 ثبت شد؛ toolchain و محدودیت SDK مستند؛ پشته Native و لایه‌بندی تصمیم‌گیری؛ فهرست reuse/rewrite/defer؛ PR #42/#23 ارزیابی |
-| NATIVE-02 | Native foundation و Design System | P0 | In Progress | Wrapper 8.14.8 با checksum؛ AGP 8.13.0 (سقف رسمی KGP 2.3.0)؛ Kotlin/Compose Compiler 2.3.0؛ Compose BOM 2026.06.01؛ SDK 36؛ Activity Compose 1.13.0 و Navigation 2.9.8؛ Theme/typography فارسی، RTL و Navigation؛ Build و تست مسیرها |
-| NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Backlog | خوشامدگویی، تنظیمات اولیه و قابل تغییر، فعال‌سازی ماژول‌ها، timezone/locale/units و مدیریت مجوزهای denied/revoked |
-| NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Backlog | مدل‌ها و روابط، constraints، schema versioning، DAO/repository و CRUD/transaction tests |
+| NATIVE-02 | Native foundation و Design System | P0 | Done | Wrapper 8.14.8 و SHA-256؛ AGP 8.13.0؛ Kotlin/Compose 2.3.0؛ BOM 2026.06.01؛ SDK 36؛ Activity Compose 1.13.0؛ Navigation 2.9.8؛ RTL theme و ۶ route؛ JUnit و CI روی main |
+| NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Backlog | صفحه خوشامدگویی و راه‌اندازی اولیه؛ فرم تنظیمات اولیه؛ صفحه Settings دائمی؛ فعال‌سازی ماژول‌ها؛ timezone/locale/units؛ Permission Center با rationale/status و مدیریت denied/revoked؛ کنترل دسترسی MT5 با opt-in صریح |
+| NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Ready | مدل‌های Domain و روابط؛ Room/DAO/Repository؛ DataStore برای تنظیمات؛ schema versioning؛ constraints، transactions و تست CRUD/migration/backup boundary |
 | NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | Backlog | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
-| NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | Backlog | تکرار، خواب، انجام/رد/تعویق، snooze و اعلان؛ تست timezone/reboot/Doze/permission |
+| NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | Backlog | فرم واقعی ثبت خواب با تاریخ، ساعت خواب/بیداری و اعتبارسنجی؛ CRUD و تاریخچه؛ تکرار، انجام/رد/تعویق، snooze و اعلان؛ تست timezone/reboot/Doze/permission |
 | NATIVE-07 | Fitness، آب/تغذیه و Study/Focus | P1 | Backlog | برنامه و ثبت جلسه، تاریخچه، ثبت اختیاری آب/تغذیه و مطالعه/تمرکز |
 | NATIVE-08 | Tasks، Events و Personal Finance | P1 | Backlog | وظایف/رویدادها، اولویت/تاریخ/یادآور، درآمد/هزینه و تست محاسبات |
 | NATIVE-09 | Trading Planner، Risk، Checklist و Journal | P0 | Backlog | سشن/نماد، قوانین ریسک، ژورنال CRUD، Pending result، تصاویر/یادداشت و تست محاسبات R |
-| NATIVE-10 | MT5 Notification Listener و pipeline | P1 | Backlog | مجوز شفاف، parser مستقل، dedup/idempotency، صف پایدار و Needs Review؛ فقط‌خواندنی |
+| NATIVE-10 | MT5 Notification Listener و pipeline | P1 | Backlog | کلید روشن/خاموش Journal در Settings؛ وضعیت و درخواست دسترسی Notification Listener با توضیح و مسیر Settings سیستم؛ parser مستقل، dedup/idempotency، صف پایدار و Needs Review؛ فقط‌خواندنی |
 | NATIVE-11 | Backup/Restore و Import/Export | P0 | Backlog | فرمت نسخه‌دار، validate-before-write، atomic import/rollback، round-trip و corruption tests |
 | NATIVE-12 | Reports، Analytics و Weekly Review | P1 | Backlog | گزارش زندگی/ترید با شاخص‌های روشن و تست فرمول/بازه زمانی |
 | NATIVE-13 | Security، Accessibility، Performance و QA | P0 | Backlog | کمینه‌سازی مجوز، privacy/log review، RTL، font scaling، offline، عملکرد و تست‌های unit/db/UI |
@@ -720,7 +756,7 @@
 | NATIVE-15 | Native Preview و Release Candidate | P1 | Backlog | APK از SHA مشخص، CI سبز، Release Notes/checksum و QA نصب؛ بدون ادعای Production signing |
 
 ### ترتیب اجرا
-NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-04 داده → NATIVE-05/06 هسته زندگی → NATIVE-09 ترید → NATIVE-07/08 سایر حوزه‌ها → NATIVE-10/11 MT5 و Backup → NATIVE-12/13 گزارش و QA → NATIVE-14/15 حذف WebView و Preview.
+NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Room/DataStore → NATIVE-03 onboarding/settings/permissions → NATIVE-05/06 هسته زندگی → NATIVE-09 ترید → NATIVE-07/08 سایر حوزه‌ها → NATIVE-10/11 MT5 و Backup → NATIVE-12/13 گزارش و QA → NATIVE-14/15 حذف WebView و Preview.
 
 ### Definition of Done
 همه جریان‌های اصلی Native؛ داده محلی و Backup/Restore نسخه‌دار و تست‌شده؛ مجوزهای شفاف؛ Unit/DB/UI/Instrumentation tests و CI روی SHA نهایی؛ RTL/accessibility/offline/device QA؛ نبود WebView/JS bridge در runtime؛ مستندات و handoff کامل.
@@ -755,15 +791,56 @@ NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-0
 
 
 
-### Handoff — NATIVE-02 / current checkpoint (2026-12-06)
-- Main: `cb712c5d68d7d8b951945dc78cffc2f2f08e028b`; PR #55 merged by Squash Merge.
-- Main CI on exact merge SHA: Android Debug #47662541904 PASS; JavaScript Tests #47662541951 PASS; CodeQL Java/Kotlin + JavaScript #47662541942 PASS.
-- Active branch: `native/native-02-foundation`, created from the verified main SHA above.
-- Active task: NATIVE-02 — Native foundation and Design System (P0, In Progress).
-- Toolchain correction from official compatibility data: keep AGP 8.13.0, not 8.13.2, because Kotlin Gradle Plugin 2.3.0's fully-supported AGP ceiling is 8.13.0. Gradle 8.14.8 remains in KGP's supported Gradle range.
-- Selected dependencies: Kotlin/Compose Compiler 2.3.0; Compose BOM 2026.06.01 (stable Compose 1.11.4 line); Activity Compose 1.13.0; Navigation Compose 2.9.8; SDK 36.
-- Wrapper bootstrap succeeded in Actions run `47663250642`; wrapper properties pin Gradle 8.14.8 and official distribution SHA-256 `94da89692fc3ca6d2d0ce6bb48548762ea0f1897ba444286f5c7f3759c7af651`. Wrapper JAR and scripts are committed by generated checkpoint `f4c210d942eae835e8a3b4dd8e92cec716b7b1e0`.
-- Implemented Kotlin Compose entry Activity, Persian RTL dark theme/typography, typed five-destination navigation shell plus Settings placeholder, and three route metadata unit tests. Legacy WebView Activity remains non-exported and is not the launcher; notification tap opens NativeMainActivity.
-- Updated Android Build and CodeQL workflows to SDK 36 and `./gradlew`; added safe post-merge topic-branch cleanup workflow. Temporary wrapper bootstrap workflow is removed in this commit.
-- Next: verify the exact final diff, run PR Android build/unit tests, JS tests, and CodeQL on final head; resolve any build/compatibility failures.
-- Limitations: no local Android SDK/Gradle installation in this execution environment; actual Android build and unit test evidence must come from GitHub Actions. No physical-device QA has been performed.
+### Current authoritative handoff — 2026-12-06
+
+#### وضعیت مخزن و Git
+- Repository: `kian-irani/trader-apk-project`
+- Default/canonical branch: `main`
+- آخرین SHA تأییدشده main: `629ce6d88a88f34de746b7aad4b7e522da706492`
+- آخرین Commit: `feat(android): establish native Compose foundation`
+- PR باز: صفر؛ PR #55 ادغام شده، PRهای #42 و #23 بسته و ادغام‌نشده‌اند.
+- Branch refs: ۴۰ شاخه غیر از main؛ ۷ شاخه behind-only با ahead=0؛ ۳۳ شاخه ancestry-diverged و نیازمند بررسی انتخابی. جزئیات و SHAها در `docs/BRANCH_AUDIT_2026-12-06.md`.
+- Branch protection: GitHub مقدار `main.protected=false` برگرداند؛ فعال‌سازی ruleset در GIT-05 مسدود به دسترسی Admin است.
+- سیاست قطعی: main تنها مرجع محصول؛ هر تسک در topic branch کوتاه‌مدت، PR، Squash Merge؛ هیچ Merge یا حذف انبوه Branchهای قدیمی مجاز نیست.
+
+#### تسک‌های تکمیل‌شده
+- NATIVE-01 — Done: ممیزی معماری و ADR-0001.
+- NATIVE-02 — Done: Gradle Wrapper 8.14.8 با SHA-256 رسمی، Kotlin/Compose 2.3.0، Compose BOM 2026.06.01 (Compose 1.11.4)، Activity Compose 1.13.0، Navigation Compose 2.9.8، SDK 36، NativeMainActivity، RTL dark theme، typography tokens، شش route (۵ مقصد اصلی + Settings) و تست route.
+- GIT-02 — Done: ممیزی ۴۰ Branch و ثبت inventory.
+- PR #55 — Squash Merged؛ Merge SHA قبلی `cb712c5d68d7d8b951945dc78cffc2f2f08e028b`.
+
+#### اعتبارسنجی NATIVE-02 روی SHA دقیق main
+- Android Debug + `clean testDebugUnitTest assembleDebug`: run [47664205296](https://github.com/kian-irani/trader-apk-project/actions/runs/47664205296) — PASS.
+- JavaScript syntax/unit: run [47664205302](https://github.com/kian-irani/trader-apk-project/actions/runs/47664205302) — PASS.
+- CodeQL Java/Kotlin + JavaScript/TypeScript: run [47664205227](https://github.com/kian-irani/trader-apk-project/actions/runs/47664205227) — PASS هر دو Job.
+- هر چهار Check روی SHA `629ce6d88a88f34de746b7aad4b7e522da706492` تکمیل و موفق‌اند.
+- Device QA روی گوشی واقعی/Emulator انجام نشده؛ RTL و فونت در رندر واقعی هنوز باید بررسی شوند.
+- Android SDK/Gradle محلی در محیط اجرا موجود نبود؛ Build و JUnit از GitHub Actions تأیید شده‌اند.
+
+#### تغییرات NATIVE-02 در main
+- `gradlew`, `gradlew.bat`, `gradle/wrapper/*`, `gradle.properties`
+- `app/build.gradle`, `build.gradle`
+- `NativeMainActivity.kt`, `ui/navigation/*`, `ui/theme/*`
+- `AndroidManifest.xml`, Android Build/CodeQL workflows
+- `delete-merged-topic-branch.yml` برای حذف امن Branch پس از Merge موفق.
+
+#### تسک‌های باز و ترتیب ادامه
+1. NATIVE-04 — Ready, P0: Domain + Room + DataStore + Repository و schema/test foundation. این کار پیش از NATIVE-03 انجام شود تا Settings/Onboarding از ابتدا persistence معتبر داشته باشند.
+2. NATIVE-03 — Backlog, P0: welcome/first-run setup، Settings دائمی، Permission Center و مدیریت دسترسی‌ها.
+3. GIT-03 — Ready, P1: بازبینی ۳۳ Branch ancestry-diverged و انتقال انتخابی منطق مستقل به تسک Native؛ بدون Merge کورکورانه Web/PWA/Hybrid.
+4. GIT-04 — Ready, P2: اجرای دستی پاک‌سازی فقط برای ۷ Branch با ahead=0 و بدون PR باز.
+5. GIT-05 — Blocked, P1: فعال‌سازی Branch protection برای main توسط Admin.
+6. NATIVE-05 به بعد طبق جدول Plan.
+
+#### ریسک‌ها و محدودیت‌ها
+- Native shell فعلاً placeholder است؛ قابلیت‌های اصلی Dashboard/Planner/Sleep/Trading هنوز پیاده‌سازی نشده‌اند.
+- Legacy MainActivity/WebView/assets در مخزن باقی‌اند؛ Activity قدیمی non-exported و launcher جدید Native است؛ حذف کامل در NATIVE-14.
+- فونت اختصاصی Vazirmatn در Compose bundle نشده؛ فعلاً FontFamily.SansSerif و fallback سیستم استفاده می‌شود.
+- PR #42 و #23 بسته و ادغام‌نشده‌اند؛ کد آن‌ها فقط مرجع بررسی انتخابی است.
+- Release/Preview Native منتشر نشده است؛ Preview فقط پس از تکمیل معیارهای فاز و از main تأییدشده مجاز است.
+- هیچ عملیات سفارش/پوزیشن MT5 اجرا یا مجاز نیست؛ اتصال آینده فقط‌خواندنی خواهد بود.
+
+#### اسناد بازبینی‌شده
+PLAN، MASTER_ROADMAP، PROJECT_STATUS، FEATURES، ARCHITECTURE، BUILD_AND_TEST، README انگلیسی/فارسی، CHANGELOG، AGENTS، AGENT_OPERATIONS، delivery Skill، Skill index، MASTER_PROJECT_INSTRUCTIONS و Workflowهای Android/CodeQL/branch cleanup.
+- PRODUCT_SCOPE، DESIGN_SYSTEM، README-APK و release notes بررسی شدند؛ در این نشست محتوای آن‌ها تغییر نکرد چون scope انتشار/Brand/Legacy APK تغییر مستقیمی نداشت.
+- آخرین نقطه ادامه: ایجاد topic branch از SHA `629ce6d88a88f34de746b7aad4b7e522da706492` برای NATIVE-04؛ ابتدا مدل Domain و مرزهای Repository را طراحی کن، سپس Room/DataStore و تست‌های migration/transaction را اضافه کن.

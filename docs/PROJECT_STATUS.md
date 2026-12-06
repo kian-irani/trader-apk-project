@@ -1,33 +1,36 @@
 # وضعیت فعلی پروژه
 
-## وضعیت بازطراحی Native — NATIVE-01 تکمیل شد؛ NATIVE-02 در حال اجرا
+## وضعیت اجرایی — PHASE 29 / Native Android
 
-- تصمیم معماری در [ADR-0001](adr/ADR-0001-native-android-architecture.md) ثبت شده است.
-- هدف: Kotlin-first، Jetpack Compose، Navigation بومی، Room، DataStore، Local-first/Offline-first و بدون WebView در Runtime نهایی.
-- Toolchain هدف: JDK 17، Gradle 8.14.8، AGP 8.13.0، Kotlin/Compose Compiler 2.3.0، Compose 1.11.4 stable line، compileSdk 36، targetSdk 36 و minSdk 26.
-- main در زمان ممیزی هنوز Java + WebView با compileSdk 35 و targetSdk 34 است؛ Gradle Wrapper نیز موجود نیست.
-- PR #42 باز اما به‌عنوان نمونه Hybrid برای انتقال انتخابی منطق نگهداری می‌شود؛ ادغام مستقیم ممنوع است؛ CI چهارگانه روی HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e موفق است، اما PR هنوز Hybrid/WebView-backed است و Device QA ندارد.
-- PR #23 باز اما Deferred است؛ مدل JavaScript آن مستقیماً وارد معماری Native نمی‌شود؛ فقط مدل JavaScript تمرین را توسعه می‌دهد و GitHub در زمان ممیزی mergeable=false گزارش می‌کند.
-- PR #55 با Squash Merge ادغام شد؛ Merge SHA برابر `cb712c5d68d7d8b951945dc78cffc2f2f08e028b` است. CI روی همین SHA: Android Debug #47662541904 PASS، JavaScript Tests #47662541951 PASS و CodeQL Java/Kotlin + JavaScript #47662541942 PASS.
-- Issue #48 اصلاحات کد opt-in و حفظ صف را در PR #42 دریافت کرده، اما هنوز باز است تا QA مالک محصول انجام شود. Issueهای #49 تا #52 باز و در تسک‌های Native مربوط پیگیری می‌شوند؛ #53 مربوط به PWA Deferred است.
-- NATIVE-01 Done؛ تسک بعدی NATIVE-02: افزودن Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin/Compose 2.3.0 و Compose 1.11.4 foundation، Theme، RTL و Navigation بومی.
+<badge></badge>
 
-آخرین بازبینی مستندات: 2026-12-06
+- **Default branch:** `main`
+- **آخرین Commit بررسی‌شده:** `629ce6d88a88f34de746b7aad4b7e522da706492` — `feat(android): establish native Compose foundation`
+- **وضعیت محصول:** Native Compose shell اکنون launcher برنامه است؛ پنج مقصد اصلی و صفحه Settings فعلاً placeholder هستند. قابلیت‌های اصلی هنوز کامل نشده‌اند.
+- **وضعیت Legacy:** `MainActivity` و WebView/assets برای انتقال مرحله‌ای در مخزن باقی‌اند؛ Activity قدیمی `exported=false` است و launcher نیست. حذف کامل در NATIVE-14.
+- **Toolchain واقعی main:** JDK 17، Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin/Compose Compiler 2.3.0، Compose BOM 2026.06.01 (Compose 1.11.4)، Activity Compose 1.13.0، Navigation Compose 2.9.8، compileSdk/targetSdk 36 و minSdk 26.
+- **NATIVE-01:** Done؛ تصمیم معماری در [ADR-0001](adr/ADR-0001-native-android-architecture.md).
+- **NATIVE-02:** Done؛ Wrapper، Compose foundation، RTL theme، navigation shell، سه JUnit route test و CI wrapper-based روی main.
+- **تسک بعدی:** NATIVE-04 (P0)؛ Domain/Room/DataStore/Repository. NATIVE-03 به آن وابسته است تا Settings از ابتدا persistence معتبر داشته باشد.
+- **PRها:** صفر PR باز. PR #55 ادغام شده؛ PR #42 و #23 بسته و ادغام‌نشده‌اند و فقط مرجع بررسی انتخابی هستند.
+- **CI روی SHA دقیق main:** Android Debug #47664205296 PASS؛ JavaScript Tests #47664205302 PASS؛ CodeQL #47664205227 PASS برای Java/Kotlin و JavaScript/TypeScript.
+- **Branch hygiene:** ۴۰ Branch غیر از main ممیزی شدند؛ ۷ شاخه behind-only و ۳۳ شاخه ancestry-diverged. هیچ شاخه‌ای با ahead>0 بدون بازبینی حذف نمی‌شود. گزارش: [Branch Audit](BRANCH_AUDIT_2026-12-06.md).
+- **Branch protection:** در GitHub مقدار `main.protected=false` مشاهده شد؛ فعال‌سازی آن در GIT-05 نیازمند دسترسی Admin است.
+- **QA دستگاه:** هنوز انجام نشده؛ موفقیت CI به‌معنای تأیید رندر RTL، فونت یا رفتار روی گوشی واقعی نیست.
+
+آخرین بازبینی: 2026-12-06
 
 ## جهت قطعی محصول — 2026-12-06
 
-هدف محصول **اپلیکیشن جامع Native Android** است. نسخه فعلی مخزن هنوز Hybrid و متکی به WebView است؛ این وضعیت موجود است، نه معماری مقصد. کاربر فعال/داده عملیاتی وجود ندارد؛ مهاجرت داده آزمایشی WebView یا حفظ سازگاری با storage قدیمی لازم نیست. منطق قبلی فقط پس از ممیزی و تست بازاستفاده می‌شود؛ UI وب و JS Bridge وارد معماری مقصد نمی‌شوند.
-
-- فاز فعال: PHASE 29؛ NATIVE-01 (ممیزی و ADR-0001) تکمیل شده و NATIVE-02 تسک بعدی است.
-- Web/PWA و توسعه قابلیت‌های آن Deferred/P3 است.
-- PR #42 و #23 باز و ادغام‌نشده‌اند؛ پس از ممیزی NATIVE-01، تصمیم ADR-0001 عدم ادغام مستقیم و انتقال انتخابی منطق مستقل است.
-- آخرین main بررسی‌شده پس از ادغام PR #55: `cb712c5d68d7d8b951945dc78cffc2f2f08e028b`. CIهای Android `47662541904`، JavaScript `47662541951` و CodeQL `47662541942` روی همین SHA PASS بوده‌اند؛ این نتایج Native بودن محصول را اثبات نمی‌کنند.
-
-آخرین بازبینی مستندات: 2026-12-06
+هدف محصول اپلیکیشن جامع Native Android است؛ Local-first/Offline-first، فارسی/RTL، بدون Backend/Cloud Sync در MVP و با اتصال MT5 فقط‌خواندنی. Web/PWA Deferred است. کاربر فعال یا داده عملیاتی وجود ندارد؛ مهاجرت storage آزمایشی WebView لازم نیست. منطق قبلی فقط پس از ممیزی و تست قابل بازاستفاده است.
 
 ## خلاصه
 
-مخزن در حال حاضر نمونه اولیه Android با رابط اصلی WebView، پردازش اعلان‌های MT5 و ابزارهای برنامه روزانه/یادآور است. چشم‌انداز محصول، ساخت **دستیار یکپارچه زندگی و ترید به‌صورت Native Android** است.
+main اکنون با Native Compose shell اجرا می‌شود؛ مقصدهای اصلی هنوز placeholder هستند و قابلیت‌های اصلی محصول در PHASE 29 در حال بازپیاده‌سازی‌اند. WebView/JavaScript موجود، Legacy reference است و نباید با محصول Native تکمیل‌شده اشتباه گرفته شود.
+
+## موجودی کد Legacy و مرزهای فعلی
+
+موارد زیر توصیف کد Legacy هستند و وضعیت تحویل Native محسوب نمی‌شوند.
 
 ## آنچه در کد دیده شده
 
