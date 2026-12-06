@@ -577,6 +577,16 @@ assert.match(mtListenerSource, /MtNotificationDeduplicator\.fingerprint\(/,
   'each supported notification must use the stable event fingerprint');
 assert.match(mtListenerSource, /putString\("seen", seen\.toString\(\)\)[\s\S]*?\.commit\(\)/,
   'queue payload and persistent dedupe ledger must be committed together');
+assert.match(mtListenerSource, /MtQueuePolicy\.isFull\(queue\.length\(\)\)/,
+  'a full MT5 queue must apply backpressure instead of evicting old records');
+assert.doesNotMatch(mtListenerSource, /Math\.max\(0,\s*queue\.length\(\)\s*-\s*KEEP\s*\+\s*1\)/,
+  'queue overflow must never silently discard the oldest pending journal event');
+assert.match(mtListenerSource, /AppendResult\.QUEUE_FULL[\s\S]*?صف ژورنال پر است/,
+  'queue-full state must be visible to the user');
+assert.match(mtListenerSource, /AppendResult\.STORAGE_FAILURE[\s\S]*?خطای ذخیره ژورنال/,
+  'SharedPreferences commit failure must be visible to the user');
+assert.match(mtListenerSource, /committed \? MtQueuePolicy\.AppendResult\.ADDED : MtQueuePolicy\.AppendResult\.STORAGE_FAILURE/,
+  'the result of SharedPreferences.commit must control the append result');
 assert.match(mtListenerSource, /KEEP_SEEN\s*=\s*2000/,
   'persistent dedupe history must have a bounded retention limit');
 assert.match(mtDeduplicatorSource, /DEAL\s*=\s*Pattern\.compile/,
