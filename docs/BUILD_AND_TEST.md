@@ -362,3 +362,11 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - CodeQL run 47592810430: PASS برای Java/Kotlin و JavaScript/TypeScript.
 - Pages Deploy run 47593215606 و Web PWA Validation run 47593215623 روی main: PASS.
 - این نتایج به PR #33 تعمیم داده نمی‌شوند؛ پس از merge main با Native branch باید CI روی HEAD جدید بررسی شود.
+
+## PR #33 post-merge validation gate — 2026-12-06
+
+- Current PR head after main synchronization: 556c07c0ea1a7b6d1288913c0260887c57c34f1a.
+- Compare main...Native: ahead_by=148, behind_by=0; PR mergeable=true, Draft=true.
+- Static content checks performed: Web/Android index parity, Web/Android Service Worker parity, cache v5, presence of WorkoutStore, Backup/Restore and Native Planner/Checklist/Trading/Reports bridge functions.
+- These are repository inspections, not an executed test suite. JavaScript Tests, Web PWA Validation, Android Debug APK and CodeQL on this exact head are still NOT RUN.
+- Device QA (RTL, small screens, touch, scroll, Back, checkbox persistence, Backup/Restore, PWA install/update) is NOT RUN.
