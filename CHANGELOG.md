@@ -96,3 +96,10 @@ All notable project changes are recorded here. Preview builds are not production
 - PR #42 remains open and is not merged.
 - Detailed CRUD, trade editing/images and some secondary screens remain in WebView.
 - Physical-device installation, upgrade and interaction QA are pending; no preview release is claimed.
+
+
+## Unreleased — Project governance and risk-based testing
+- Added the comprehensive project-level instruction charter `MASTER_PROJECT_INSTRUCTIONS.md`.
+- Formalized risk-based test selection and anti-over-testing rules in Agent Operations and Build/Test documentation.
+- Clarified that targeted validation reduces redundant local work but does not bypass required PR CI or branch protection.
+- Verified PR #54 head `62b8ecea2586ae9867c7`: JavaScript Tests `47642887443`, Android Debug `47642887396`, CodeQL `47642887415` — PASS.
