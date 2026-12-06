@@ -528,12 +528,14 @@
 
 ## وضعیت نشست و تحویل به ایجنت بعدی
 
-- **ترتیب شروع اجباری:** در این نشست `AGENTS.md` و `.github/skills/github-project-phase-delivery/SKILL.md` خوانده و هر دو برای الزام گزارش تک‌تسک و همگام‌سازی کامل اسناد پس از ۳ تسک/پایان فاز اصلاح شدند.
-- **شاخه کاری:** `feat/phase07-workout-storage-integration`.
-- **PR فعال:** #38 — https://github.com/kian-irani/trader-apk-project/pull/38 ؛ آخرین head کد/تست قبل از به‌روزرسانی اسناد: `4f6c6566549b330ee705eed47351bda09db33745`؛ PR باز و mergeable=true.
-- **PHASE 07.3:** کد canonical `web/workout-store.js`، repository integration در `workout-ui.js`، mirror اندروید، Service Worker cache، تست‌های storage و static assertions پیاده‌سازی شده‌اند. ۱۶ سناریوی تست ذخیره‌سازی در `tests/workout-store.js` پوشش داده شده است.
-- **CI روی head کد/تست `4f6c6566549b330ee705eed47351bda09db33745`:** JavaScript run `47587359391` PASS؛ Android Debug run `47587359388` PASS؛ Web PWA run `47587359389` PASS؛ CodeQL run `47587359364` PASS (Java/Kotlin و JavaScript/TypeScript). PR #38 هنوز ادغام نشده؛ پس از هر commit مستنداتی جدید، checkهای head نهایی باید دوباره تأیید شوند.
-- **تغییرات سیاستی این نشست:** گزارش بلافاصله بعد از هر تسک؛ گزارش تجمیعی پس از هر سه تسک؛ همگام‌سازی کامل اسناد بعد از هر سه تسک یا پایان فاز، هرکدام زودتر؛ گزارش Commit اسناد و فهرست فایل‌ها؛ پایان نشست فقط با handoff دقیق و بدون تغییرات uncommitted.
-- **PHASE 07.4:** هنوز شروع نشده است؛ کلیدهای ورزش و schema در Backup allowlist نیستند. پس از ادغام 07.3، تسک Backup/Restore امن با legacy compatibility، validation کامل، import اتمیک و rollback باید در شاخه مستقل آغاز شود.
+- **قوانین شروع نشست:** ترتیب اجباری خواندن `AGENTS.md`، Skill، Plan، Master Roadmap و مستندات وضعیت در ابتدای فایل ثبت است. در این نشست AGENTS و Skill هر دو خوانده و به‌روزرسانی شدند.
+- **قواعد گزارش‌دهی جدید:** گزارش مستقل بلافاصله بعد از هر تسک؛ گزارش تجمیعی پس از هر سه تسک؛ همگام‌سازی کامل مستندات پس از هر سه تسک یا پایان فاز (هرکدام زودتر). این قواعد در AGENTS، Skill، Plan و Project Status ثبت شده‌اند.
+- **شاخه فعال:** `feat/phase07-workout-storage-integration`.
+- **PR فعال:** #38 — https://github.com/kian-irani/trader-apk-project/pull/38 ؛ آخرین head ثبت‌شده پیش از این handoff: `f35dd94a289198835130024976ce6ca1b4b92cf4`؛ PR باز و mergeable=true.
+- **PHASE 07.3:** کد canonical `web/workout-store.js`، repository integration در `workout-ui.js`، Android mirror، Service Worker cache، تست storage و static assertions پیاده‌سازی شده‌اند. ۱۶ سناریوی تست ذخیره‌سازی در `tests/workout-store.js` وجود دارد.
+- **CI روی head `f35dd94a289198835130024976ce6ca1b4b92cf4`:** JavaScript run `47587730597` PASS؛ Android Debug run `47587730631` PASS؛ Web PWA run `47587730702` PASS؛ CodeQL run `47587730624` PASS (Java/Kotlin و JavaScript/TypeScript). این نتیجه متعلق به همین SHA است؛ هر commit جدید نیازمند بررسی مجدد checkهای همان head است.
+- **Commits مستنداتی این نشست:** `69919a93` (AGENTS)، `3065dbdd` (Skill)، `b1076ee0` (Plan)، `f35dd94a` (Project Status).
+- **PHASE 07.3 هنوز نهایی نشده:** PR38 هنوز Merge نشده؛ checkbox فقط پس از ادغام و تأیید CI روی main تکمیل می‌شود.
+- **PHASE 07.4:** هنوز شروع نشده است؛ کلیدهای ورزش و schema در Backup allowlist نیستند. پس از ادغام 07.3، Backup/Restore امن با legacy compatibility، validation کامل، import اتمیک و rollback باید در شاخه مستقل اجرا شود.
 - **QA باقی‌مانده:** تعامل واقعی روی Android/WebView و تست نصب/آفلاین PWA؛ Device QA را تا اجرای واقعی Done اعلام نکن.
-- **اقدام دقیق بعدی:** دریافت وضعیت CI برای آخرین head پس از مستندات، ادغام PR38 فقط در صورت سبز بودن تمام checkهای الزامی، بررسی CI روی main و ثبت SHA/run/artifact؛ سپس شروع PHASE 07.4 طبق Plan.
+- **اقدام دقیق بعدی:** وضعیت head فعلی PR38 را پس از آخرین commit Plan دریافت کن؛ اگر تمام checkهای همان head سبز بود PR38 را ادغام کن، سپس CI روی main را بررسی و SHA/run/artifact را ثبت کن. بعد از آن PHASE 07.4 را شروع کن.
