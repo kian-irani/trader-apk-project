@@ -229,3 +229,15 @@
 - Commit تست‌های static: 4bde6561673d3998cd91ada2c47523997bb55cde.
 - JavaScript Tests، Android Debug و CodeQL روی این head هنوز اجرا/تأیید نشده‌اند؛ Device QA نیز NOT RUN است.
 
+
+## PHASE 29 — تعامل بومی برنامه روزانه (2026-12-06)
+
+- Native Planner اکنون CheckBox واقعی برای تکمیل فعالیت دارد.
+- هر snapshot شامل Planner.taskKey و status نرمال‌شده است؛ callback با JSONObject.quote و محدودیت طول key به TraderApp.setPlannerDone می‌رسد.
+- ذخیره‌سازی فقط از طریق کلیدهای روزانه موجود rtd و rtst انجام می‌شود؛ storage/schema جدیدی ایجاد نشده است.
+- شمارنده تکمیل در Native فوری به‌روز می‌شود و cache payload از rebuild و reset شدن scroll جلوگیری می‌کند.
+- وضعیت‌های دیگر ویرایش و CRUD برنامه همچنان در WebView هستند.
+- Commitهای کد: e00f601ff6c6593b963546ebbd4de6f95235a6ad (JS)، 5d59643f9b344538f3186d85c7bbfd48ebdc6e1a (MainActivity)، 830c477b132bf3773f32f5c5ff090b30611df56c (Native Planner).
+- Commit تست static: c48b0bb60dfac766e43387c581b8af111b8b7149.
+- CI روی head فعلی PR #33 و Device QA هنوز pending است.
+
