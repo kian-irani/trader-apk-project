@@ -712,3 +712,16 @@ Create a safe merge commit that has both PR head and main as parents only after 
 - [ ] Device QA روی گوشی مالک محصول همچنان باز است؛ ادغام PR و Preview جدید تا دریافت نتیجه تست دستگاه انجام نشود.
 
 **Handoff:** PR #42 باز و اکنون از نظر شاخه mergeable است. اقدام بعدی دقیق، بررسی نتیجه چهار run فوق روی SHA `c1d1b9c4786273bdb601869028f0115258f30521` و سپس ثبت نتیجه در Plan و PR است.
+
+
+## نتیجه نهایی CI پس از همگام‌سازی — 2026-12-06
+
+روی PR HEAD `96300061adc0277c7cafad8306c874a81fea3e61`، هر چهار Workflow موفق شدند:
+- JavaScript Tests: run `47628457273` — PASS.
+- Android Debug: run `47628457253` — PASS؛ JUnit و ساخت APK موفق.
+- Web PWA Validation: run `47628457366` — PASS.
+- CodeQL: run `47628457260` — PASS برای Java/Kotlin و JavaScript/TypeScript.
+
+Artifact تست گوشی: `TraderJournal-APK`، ID `15978666448`، run `47628457253`، انقضا `2026-12-20T08:33:53Z`، digest آرشیو `sha256:b5808e1a6f16626ec33d373b47242c4f03bd26981a787296c94c980bc54ad387`. لینک اجرا و دانلود Artifact: https://github.com/kian-irani/trader-apk-project/actions/runs/47628457253.
+
+شاخه نسبت به main همگام و GitHub آن را mergeable گزارش می‌کند؛ بااین‌حال Device QA روی گوشی مالک محصول باز است. Artifact فقط برای تست است، Preview Release عمومی/نهایی نیست. پس از این ثبت مستندات، CI باید روی HEAD مستنداتی جدید نیز دوباره تأیید شود.
