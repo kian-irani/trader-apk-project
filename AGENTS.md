@@ -27,6 +27,13 @@ If documents disagree, do not silently guess: inspect source, tests and latest G
 - Inspect the target code, callers, persistence, backup/restore and existing tests before editing.
 - Do not ask the user for screenshots, routine confirmations or permission for repository work when the connected repository tools already authorize the action.
 
+## Canonical branch and safe cleanup policy
+- `main` is the only canonical integration, release and recovery branch; no parallel long-lived development branches are maintained.
+- Every task uses one short-lived topic branch from the latest verified `main`, then a focused PR and Squash Merge. Direct commits to `main` remain prohibited.
+- Never bulk-delete legacy branches. Compare each branch with `main`, inspect open PRs and file-level diffs. Squash-merged history may appear ancestry-diverged, so `ahead_by > 0` is not proof of unique code and requires review.
+- Delete a legacy branch only after its work is merged or when `ahead_by == 0`, it is unprotected and has no open PR. The manual cleanup path in `.github/workflows/delete-merged-topic-branch.yml` enforces these checks; diverged branches are preserved.
+- `main` branch protection must require the Android Debug, JavaScript Tests and CodeQL checks; if Admin settings are unavailable, record the limitation and do not claim protection is active.
+
 ## Non-negotiable implementation and Git protocol
 1. Never commit directly to `main`. Create or reuse a dedicated topic branch.
 2. Every code, test, workflow, configuration and documentation change must be committed. No uncommitted work may be left behind.

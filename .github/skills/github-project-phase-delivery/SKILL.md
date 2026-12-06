@@ -57,7 +57,8 @@ In the first user-facing report, briefly confirm AGENTS and the relevant Skill w
 - At phase completion, send a separate phase report with merge/main CI and release evidence.
 
 ## Git, PR and CI gates
-- Use a dedicated topic branch; never push directly to main.
+- Use one short-lived topic branch per task; `main` is the sole canonical integration/release branch. Never push directly to main.
+- Do not bulk-delete old branches. Check open PRs and compare/file diffs; squash-merged refs can be ancestry-diverged. Manual cleanup may delete only unprotected branches with `ahead_by == 0` and no open PR; preserve every diverged branch for review.
 - Include summary, scope, tests, risks and expected checks in the PR.
 - Before merge, verify required checks on the latest exact PR head SHA. Inspect failing job/step/log.
 - Merge only when required checks pass and no blocking review remains. After merge, verify merge SHA and main workflows.

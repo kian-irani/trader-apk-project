@@ -18,8 +18,10 @@ Apply platform safety/security constraints first, then AGENTS.md, then the relev
 - Each task uses one short-lived topic branch created from the latest verified `main`; use a concise prefix such as `native/`, `fix/`, `docs/` or `ci/`.
 - Never commit directly to `main`. Open a focused PR, require the exact-head checks, and use Squash Merge so `main` receives one coherent task commit.
 - Delete a topic branch only after its PR is merged. A cleanup workflow may delete only the merged PR's same-repository head branch; never delete `main`, an unmerged branch, or a branch with unique unreviewed work.
-- Legacy branches must be audited individually before deletion. Branch names alone, age, or apparent duplication are not proof that their commits are already in `main`.
-- Do not merge Hybrid/WebView PRs #42 or #23 directly; follow ADR-0001 and selectively port independently verified business logic into Native modules.
+- Legacy branches must be audited individually before deletion. Branch names alone, age, or apparent duplication are not proof that their commits are already in `main`. Squash merges may produce ancestry-diverged refs even when much of the content is already present; inspect file diffs and commit intent.
+- Manual cleanup in `.github/workflows/delete-merged-topic-branch.yml` deletes only unprotected branches with `ahead_by == 0` and no open same-repository PR. It preserves all diverged branches. Run it manually only after reviewing `docs/BRANCH_AUDIT_2026-12-06.md`.
+- The 2026-12-06 inventory found 40 non-main refs: 7 behind-only candidates and 33 ancestry-diverged refs. This inventory is a point-in-time snapshot; refresh before cleanup.
+- Do not merge Hybrid/WebView PRs #42 or #23 directly; both are closed unmerged. Follow ADR-0001 and selectively port independently verified business logic into Native modules.
 
 ## Work unit contract
 Each user-level task must have a stable ID/priority, scope and exclusions, objective acceptance criteria, affected paths/dependencies, exact validation, evidence/commit SHA and remaining limitations.
