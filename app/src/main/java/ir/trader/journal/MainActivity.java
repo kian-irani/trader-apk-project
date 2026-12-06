@@ -47,6 +47,9 @@ public class MainActivity extends Activity {
     private NativeChecklistDashboard nativeChecklistDashboard;
     private NativeTradingDashboard nativeTradingDashboard;
     private NativeReportsDashboard nativeReportsDashboard;
+    private NativeSettingsDashboard nativeSettingsDashboard;
+    private String healthConnectStateText = "در حال بررسی Health Connect…";
+    private boolean healthConnectReadPermission;
     private boolean showingReportsDetails;
     private boolean showingTradingDetails;
     private boolean showingChecklistDetails;
@@ -126,6 +129,23 @@ public class MainActivity extends Activity {
         nativeReportsDashboard = new NativeReportsDashboard(this, () -> openReportsDetails());
         nativeReportsDashboard.setVisibility(View.GONE);
         content.addView(nativeReportsDashboard, new FrameLayout.LayoutParams(-1, -1));
+        nativeSettingsDashboard = new NativeSettingsDashboard(this, new NativeSettingsDashboard.Listener() {
+            @Override public void onRequestAppNotifications() { askNotifications(); }
+            @Override public void onOpenMtNotificationAccess() { openAccess(); }
+            @Override public void onAutoJournalChanged(boolean enabled) {
+                evaluateApp("window.TraderApp&&window.TraderApp.setMtAutoJournalEnabled(" + enabled + ")");
+            }
+            @Override public void onOpenHealthConnectSettings() { openHealthConnectSettings(); }
+            @Override public void onHealthAutoSyncChanged(boolean enabled) {
+                evaluateApp("window.TraderApp&&window.TraderApp.setHealthConnectAutoSync(" + enabled + ")");
+            }
+            @Override public void onImportHealthSleep() { importHealthSleep(); }
+            @Override public void onReviewOnboarding() { openWelcomeWizard(); }
+            @Override public void onOpenTradingSettings() { navigateToSection(3); }
+            @Override public void onOpenSleepSettings() { openSleepSettings(); }
+        });
+        nativeSettingsDashboard.setVisibility(View.GONE);
+        content.addView(nativeSettingsDashboard, new FrameLayout.LayoutParams(-1, -1));
         shell.addView(content, new LinearLayout.LayoutParams(-1, 0, 1f));
         bottomNavigationView = buildBottomNavigation();
         shell.addView(bottomNavigationView, new LinearLayout.LayoutParams(-1, dp(76)));
@@ -208,6 +228,7 @@ public class MainActivity extends Activity {
         if (hasAccess()) NotificationListenerService.requestRebind(new ComponentName(this, MtListener.class));
         if (web != null) web.postDelayed(() -> web.evaluateJavascript(
                 "window.TraderApp&&window.TraderApp.refreshSettings&&window.TraderApp.refreshSettings()", null), 250);
+        refreshNativeSettingsDashboard();
     }
 
     @Override
@@ -387,12 +408,15 @@ public class MainActivity extends Activity {
         boolean showNativeChecklist = currentSection == 1 && !showingChecklistDetails;
         boolean showNativeTrading = currentSection == 2 && !showingTradingDetails;
         boolean showNativeReports = currentSection == 5 && !showingReportsDetails;
+        boolean showNativeSettings = currentSection == 10;
         if (nativeDashboard != null) nativeDashboard.setVisibility(showNativeHome ? View.VISIBLE : View.GONE);
         if (nativePlannerDashboard != null) nativePlannerDashboard.setVisibility(showNativePlanner ? View.VISIBLE : View.GONE);
         if (nativeChecklistDashboard != null) nativeChecklistDashboard.setVisibility(showNativeChecklist ? View.VISIBLE : View.GONE);
         if (nativeTradingDashboard != null) nativeTradingDashboard.setVisibility(showNativeTrading ? View.VISIBLE : View.GONE);
         if (nativeReportsDashboard != null) nativeReportsDashboard.setVisibility(showNativeReports ? View.VISIBLE : View.GONE);
-        if (web != null) web.setVisibility(showNativeHome || showNativePlanner || showNativeChecklist || showNativeTrading || showNativeReports ? View.GONE : View.VISIBLE);
+        if (nativeSettingsDashboard != null) nativeSettingsDashboard.setVisibility(showNativeSettings ? View.VISIBLE : View.GONE);
+        if (web != null) web.setVisibility(showNativeHome || showNativePlanner || showNativeChecklist || showNativeTrading || showNativeReports || showNativeSettings ? View.GONE : View.VISIBLE);
+        refreshNativeSettingsDashboard();
     }
 
     private void updatePlannerDone(String taskKey, boolean checked) {
@@ -557,10 +581,51 @@ public class MainActivity extends Activity {
     }
 
     private void sendHealthConnectStatus(String status, String message) {
+        healthConnectStateText = message == null ? status : message;
+        healthConnectReadPermission = "granted".equals(status);
+        refreshNativeSettingsDashboard();
         if (web == null) return;
         String script = "window.TraderApp&&window.TraderApp.setHealthConnectStatus("
                 + JSONObject.quote(status) + "," + JSONObject.quote(message) + ")";
         web.post(() -> web.evaluateJavascript(script, null));
+    }
+
+    private void setAutoJournalEnabledNative(boolean enabled) {
+        android.content.SharedPreferences.Editor editor = MtListener.prefs(this).edit().putBoolean("auto_journal", enabled);
+        if (!enabled) editor.putString("q", "[]");
+        editor.apply();
+        refreshNativeSettingsDashboard();
+    }
+
+    private void setHealthAutoSyncEnabledNative(boolean enabled) {
+        MtListener.prefs(this).edit().putBoolean("health_auto_sync", enabled).apply();
+        refreshNativeSettingsDashboard();
+    }
+
+    private void refreshNativeSettingsDashboard() {
+        if (nativeSettingsDashboard == null) return;
+        boolean notificationsAllowed = Build.VERSION.SDK_INT < 33
+                || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+        boolean autoJournal = MtListener.prefs(this).getBoolean("auto_journal", true);
+        boolean healthAutoSync = MtListener.prefs(this).getBoolean("health_auto_sync", false);
+        nativeSettingsDashboard.updateState(notificationsAllowed, hasAccess(), autoJournal,
+                healthConnectStateText, healthConnectReadPermission, healthAutoSync);
+    }
+
+    private void evaluateApp(String script) {
+        if (web != null) web.post(() -> web.evaluateJavascript(script, null));
+    }
+
+    private void openWelcomeWizard() {
+        showingHomeDetails = true;
+        navigateToSection(0);
+        if (web != null) web.postDelayed(() -> evaluateApp("window.TraderApp&&window.TraderApp.openWelcomeFlow()"), 250);
+    }
+
+    private void openSleepSettings() {
+        showingHomeDetails = true;
+        navigateToSection(0);
+        if (web != null) web.postDelayed(() -> evaluateApp("(function(){var p=document.querySelector('.sleep-panel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});})()"), 250);
     }
 
     private void refreshHealthConnectStatus() {
@@ -732,10 +797,12 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void setAutoJournalEnabled(boolean enabled) {
-            android.content.SharedPreferences.Editor editor = MtListener.prefs(MainActivity.this).edit()
-                    .putBoolean("auto_journal", enabled);
-            if (!enabled) editor.putString("q", "[]");
-            editor.apply();
+            setAutoJournalEnabledNative(enabled);
+        }
+
+        @JavascriptInterface
+        public void setHealthAutoSyncEnabled(boolean enabled) {
+            setHealthAutoSyncEnabledNative(enabled);
         }
 
         @JavascriptInterface
@@ -743,6 +810,16 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 if (appBarView != null) appBarView.setVisibility(visible ? View.GONE : View.VISIBLE);
                 if (bottomNavigationView != null) bottomNavigationView.setVisibility(visible ? View.GONE : View.VISIBLE);
+            });
+        }
+
+        @JavascriptInterface
+        public void finishOnboarding() {
+            runOnUiThread(() -> {
+                if (appBarView != null) appBarView.setVisibility(View.VISIBLE);
+                if (bottomNavigationView != null) bottomNavigationView.setVisibility(View.VISIBLE);
+                showingHomeDetails = false;
+                if (currentSection == 0) updateNativeNavigation(0);
             });
         }
 
