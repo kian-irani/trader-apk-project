@@ -77,10 +77,13 @@ jobs:
         with:
           gradle-version: '8.13'
 
+      - name: Run Android unit tests
+        run: gradle --no-daemon testDebugUnitTest --stacktrace
+
       - name: Build versioned preview APK
         env:
           APP_VERSION_NAME: ${{ steps.version.outputs.version_name }}
-        run: gradle --no-daemon clean assembleDebug --stacktrace
+        run: gradle --no-daemon assembleDebug --stacktrace
 
       - name: Calculate APK checksum
         id: checksum
