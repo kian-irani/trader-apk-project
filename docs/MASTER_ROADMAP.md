@@ -73,10 +73,10 @@
 - Web/PWA خارج از مسیر محصول و Deferred است.
 
 ### Toolchain هدف
-- JDK 17، Gradle 8.13 و Android Gradle Plugin 8.13.0.
-- Kotlin Gradle Plugin و Compose Compiler Plugin نسخه 2.3.0.
+- JDK 17، Gradle 8.14.8 و Android Gradle Plugin 8.13.2.
+- Kotlin Gradle Plugin و Compose Compiler Plugin نسخه 2.3.0؛ Compose 1.11.4 stable line با BOM متناظر.
 - compileSdk 36، targetSdk 36 و minSdk 26.
-- Gradle Wrapper با نسخه ثابت و checksum در NATIVE-02 اضافه می‌شود.
+- Gradle Wrapper نسخه 8.14.8 با checksum رسمی در NATIVE-02 اضافه می‌شود.
 - نسخه Compose BOM و کتابخانه‌های دیگر در تسک پیاده‌سازی و با SDK هدف اعتبارسنجی می‌شوند.
 
 ### وضعیت موجود در برابر مقصد

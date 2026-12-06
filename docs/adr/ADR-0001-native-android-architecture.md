@@ -83,24 +83,24 @@ Manifest فعلی شامل INTERNET، POST_NOTIFICATIONS، VIBRATE، RECEIVE_BOO
 - Jetpack Compose برای UI و Design System بومی.
 - Navigation بومی؛ وضعیت و رویداد UI با State قابل‌آزمایش مدیریت شود.
 - Compose Compiler Gradle Plugin باید دقیقاً با نسخه Kotlin هماهنگ باشد.
-- نسخه Compose BOM و کتابخانه‌های UI در NATIVE-02 با کنترل سازگاری compileSdk تثبیت می‌شود. Compose BOM نسخه 2026.11.01 (Compose 1.13.1) به compileSdk 37.1 و AGP 9.2.0 نیاز دارد؛ بنابراین با پشته مصوب AGP 8.13.0/SDK 36 سازگار نیست و نباید بدون ارتقای Toolchain اضافه شود. NATIVE-02 باید BOM پایدار سازگار با SDK 36 را انتخاب و Build را اثبات کند؛ 2026.06.01 (Compose 1.11.4) فقط Candidate اولیه است تا metadata و CI تأییدش کنند.
+- Compose 1.11.4 خط پایدار منتخب برای baseline compileSdk 36 است. از Compose 1.12.0 به بعد، کتابخانه‌ها compileSdk 37 و AGP 9.2+ می‌خواهند؛ BOM فعلی 2026.11.01 نیز شامل Compose 1.13.1 و نیازمند compileSdk 37.1 است. بنابراین BOM 2026.11.01 نباید با SDK 36 استفاده شود. NATIVE-02 باید BOM دقیق متناظر با Compose 1.11.4 را از metadata رسمی تأیید و Build را اثبات کند.
 
 ### 2.3 Toolchain مصوب
 
 | مؤلفه | تصمیم NATIVE | مبنا |
 |---|---:|---|
 | JDK | 17 | نسخه فعلی CI و حداقل موردنیاز AGP 8.13 |
-| Gradle | 8.13 | نسخه فعلی CI و نسخه سازگار AGP 8.13 |
-| Android Gradle Plugin | 8.13.0 | نسخه موجود و قابل ساخت در CI |
-| Kotlin Gradle Plugin | 2.3.0 | در PR #42 استفاده شده و با Gradle 8.13 و AGP 8.13.0 در بازه سازگاری رسمی است |
-| Compose Compiler Plugin | 2.3.0 | هم‌نسخه Kotlin |
+| Gradle | 8.14.8 | آخرین Patch خط 8.x؛ maintenance-only با دریافت اصلاحات امنیتی/بحرانی؛ انتخاب برای ماندن در شاخه سازگار Kotlin 2.3 |
+| Android Gradle Plugin | 8.13.2 | Patch خط 8.13؛ R8 8.13.19 از Kotlin 2.3 پشتیبانی می‌کند؛ سازگاری دقیق Build در NATIVE-02 باید تأیید شود |
+| Kotlin Gradle Plugin | 2.3.0 | نسخه استفاده‌شده در PR #42؛ Gradle 8.14.8 در بازه پشتیبانی KGP است؛ ترکیب دقیق با AGP 8.13.2 باید در CI تأیید شود |
+| Compose Compiler Plugin | 2.3.0 | هم‌نسخه Kotlin |\n| Compose UI Libraries | 1.11.4 stable line | آخرین خط پایدار پیش از الزام compileSdk 37 در Compose 1.12.0؛ BOM دقیق در NATIVE-02 تأیید شود |
 | compileSdk | 36 | برای پشتیبانی از API 36 و وابستگی Health Connect 1.1.0 استفاده‌شده در PR #42 |
 | targetSdk | 36 | حداقل هدف انتشار جدید در Google Play از 31 اوت 2026 |
 | minSdk | 26 | حفظ کف پشتیبانی فعلی؛ تغییر فقط با نیاز محصول و بررسی دستگاه‌ها |
 | Build DSL | Groovy | حفظ ساختار فعلی؛ مهاجرت به Kotlin DSL ارزش فوری ندارد |
-| Gradle Wrapper | باید در NATIVE-02 اضافه شود | ساخت بازتولیدپذیر و حذف وابستگی به Gradle نصب‌شده روی ماشین |
+| Gradle Wrapper | 8.14.8؛ در NATIVE-02 اضافه شود | ساخت بازتولیدپذیر، checksum رسمی و حذف وابستگی به Gradle نصب‌شده روی ماشین |
 
-AGP 8.13 با Gradle 8.13، JDK 17 و حداکثر API 36.1 سازگار است. Kotlin Gradle Plugin نسخه 2.3.0 با Gradle 7.6.3 تا 9.0.0 و AGP 8.2.2 تا 8.13.0 در بازه پشتیبانی رسمی قرار دارد. Google Play از 31 اوت 2026 برای اپلیکیشن‌های جدید و به‌روزرسانی‌ها target API 36 یا بالاتر را لازم می‌داند. بنابراین targetSdk 34 در PR #42 برای انتشار عمومی آینده کافی نیست.
+AGP 8.13 حداکثر API 36.1 را پشتیبانی می‌کند و حداقل Gradle موردنیاز آن 8.13 است. AGP 8.13.2 از R8 8.13.19 استفاده می‌کند که از Kotlin 2.3 پشتیبانی دارد. KGP 2.3.0 در بازه رسمی Gradle 7.6.3 تا 9.0.0 و AGP 8.2.2 تا 8.13.0 قرار دارد؛ چون AGP 8.13.2 یک Patch پس از سقف جدول سازگاری است، NATIVE-02 باید ترکیب دقیق را با Build واقعی تأیید کند. Gradle 8.14.8 آخرین Patch خط 8.x و در وضعیت maintenance-only است، اما اصلاحات امنیتی و بحرانی دریافت می‌کند. Google Play از 31 اوت 2026 برای اپلیکیشن‌های جدید و به‌روزرسانی‌ها target API 36 یا بالاتر را لازم می‌داند؛ بنابراین targetSdk 34 در PR #42 برای انتشار عمومی آینده کافی نیست.
 
 ### 2.4 ساختار و لایه‌بندی
 
@@ -157,8 +157,8 @@ Room منبع اصلی داده ساختاریافته و DataStore محل تن�
 
 ## 4. تست و CI
 
-- CI باید JDK 17، Gradle 8.13 و Android SDK 36 را نصب کند.
-- Gradle Wrapper با نسخه ثابت 8.13 و checksum رسمی در NATIVE-02 اضافه شود.
+- CI باید JDK 17، Gradle 8.14.8، AGP 8.13.2 و Android SDK 36 را نصب کند.
+- Gradle Wrapper با نسخه ثابت 8.14.8 و checksum رسمی در NATIVE-02 اضافه شود.
 - اجرای testDebugUnitTest پیش از assembleDebug در Workflow Android الزامی است.
 - تست‌های Domain و Parser به JVM Unit Test منتقل شوند؛ تست Room/Repository، Compose UI و Instrumentation در تسک‌های مربوط اضافه شوند.
 - CodeQL برای Java/Kotlin حفظ شود؛ پس از مهاجرت، حذف مسیرهای Java/JS قدیمی فقط با شواهد استفاده‌نشدن انجام شود.
@@ -182,6 +182,8 @@ Issue #48 در PR #42 اصلاحات کد برای opt-in صریح، حفظ صف
 
 - [Android Gradle Plugin 8.13 release notes](https://developer.android.com/build/releases/agp-8-13-0-release-notes)
 - [Kotlin Gradle Plugin compatibility](https://kotlinlang.org/docs/gradle-configure-project.html)
+- [Gradle 8.14.8 release notes](https://docs.gradle.org/8.14.8/release-notes.html)
+- [Gradle release checksums](https://gradle.org/release-checksums/)
 - [Jetpack Compose setup and compiler plugin](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler)
 - [Compose UI release notes](https://developer.android.com/jetpack/androidx/releases/compose-ui)
 - [Jetpack Compose November 2026 release](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release)
