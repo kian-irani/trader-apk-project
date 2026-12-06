@@ -639,6 +639,7 @@
 - [x] callback فقط شناسه‌های c0 تا c5 و index کمتر از 30 را می‌پذیرد؛ تغییر از Native از طریق TraderApp.setChecklistItem به checkbox موجود WebView ارسال می‌شود.
 - [x] همان handler موجود WebView، localStorage را به‌روزرسانی می‌کند؛ هیچ storage مستقل جدیدی ساخته نشده و رندر بازگشتی Native مهار شده است.
 - [x] شمارنده گروه و پیشرفت کلی Native بلافاصله بعد از کلیک به‌روز می‌شوند؛ Back و بازگشت از جزئیات وضعیت را حفظ می‌کند.
+- [ ] اگر ذخیره‌سازی localStorage شکست خورد، checkbox بومی به حالت قبلی برگردد و پیام خطا نشان داده شود.
 - [x] assertions static برای قرارداد callback، محدودیت شناسه/index، dispatch رویداد change و عدم نوشتن مستقیم storage اضافه شدند.
 - [ ] JavaScript Tests، Android Debug و CodeQL روی HEAD این تسک اجرا شوند؛ Device QA جداگانه باقی می‌ماند.
 
@@ -655,6 +656,7 @@
 - [x] callback به TraderApp.setPlannerDone از طریق MainActivity با JSONObject.quote و محدودیت طول key پیاده شد؛ Java مستقیماً storage نمی‌نویسد.
 - [x] همان قرارداد Planner.taskKey/normalizeStatus و کلیدهای rtstYYYY-MM-DD و rtdYYYY-MM-DD استفاده می‌شود؛ schema/storage جدیدی ساخته نشده است.
 - [x] از rebuild ناخواسته Native و reset شدن scroll هنگام toggle جلوگیری شد؛ شمارنده تکمیل در Native فوری به‌روز می‌شود.
+- [ ] اگر ذخیره rtd/rtst شکست خورد، checkbox بومی به حالت قبلی برگردد و پیام خطا نشان داده شود.
 - [x] فرم WebView و داشبورد Native هم‌وضعیت می‌مانند؛ Back و navigation دوباره snapshot را refresh می‌کنند.
 - [x] تست‌های static برای status/key، عدم نوشتن مستقیم storage، callback امن و cache payload اضافه شدند.
 - [ ] JavaScript Tests، Android Debug و CodeQL روی HEAD این تسک اجرا شوند؛ Device QA جداگانه باقی می‌ماند.
