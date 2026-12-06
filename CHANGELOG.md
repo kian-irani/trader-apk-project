@@ -97,3 +97,22 @@ All notable project changes are recorded here. Preview builds are not production
 - Fixed the Native journal-save navigation regression and added a static regression assertion.
 - Verified CI on code/test SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`: JavaScript `47627119581`, Android Debug `47627119548`, Web PWA `47627119527`, CodeQL `47627119508` — all PASS.
 - PR #42 remains open and unmerged. Branch divergence from main (37 ahead / 1 behind) and physical-device QA remain release blockers; no new Preview was published.
+
+
+## Unreleased — Native Android UX (PR #42; not merged)
+
+### Added
+- Native Android toolbar and five-destination bottom navigation.
+- Native overview screens for Home, Planner, Checklist, Trading and Reports, backed by bounded snapshots.
+- Native Planner/Checklist completion controls using the existing WebView persistence path, with rollback on failed writes.
+- Native manual journal-entry dialog; no MT5 order or position commands.
+- Persian/Arabic digit normalization for numeric input and JUnit parser coverage.
+
+### Validation
+- Code/test SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`: JavaScript run `47627119581`, Android Debug `47627119548`, Web PWA `47627119527`, CodeQL `47627119508` — all PASS.
+- A later regression fix preserves the Trading destination after Native journal save; it is included in the same validated code/test SHA.
+
+### Notes
+- PR #42 remains open and is not merged.
+- Detailed CRUD, trade editing/images and some secondary screens remain in WebView.
+- Physical-device installation, upgrade and interaction QA are pending; no Preview release is claimed.
