@@ -110,3 +110,17 @@
 - عنوان‌های صفحه گزارش و تحلیل از عنوان Toolbar تفکیک شده‌اند تا سلسله‌مراتب بصری دو بار یک عبارت را نشان ندهد.
 - تغییر فقط در متن headingهاست؛ ساختار DOM، شناسه‌ها، handlerها و ذخیره‌سازی تغییر نکرده‌اند.
 - ورودی snapshot داشبورد Native در Bridge با سقف 4096 کاراکتر محدود شده است.
+
+
+## PHASE 29 — Native Planner boundary
+
+- Destination 7 renders `NativePlannerDashboard` using Android Views while the existing WebView remains available for editable planner details and weekly management.
+- The planner bridge accepts a bounded read-only JSON snapshot derived from the canonical JavaScript schedule array `S`; it does not write storage or mutate planner data.
+- Back navigation returns from WebView planner details to the native overview, then to the native home destination.
+- Empty/invalid planner snapshots clear the native view rather than retaining stale activities. Device QA remains outstanding.
+
+## GitHub Pages deployment boundary
+
+- `.github/workflows/deploy-web.yml` deploys only pushes to `main` (or manual dispatch); PR branch changes do not publish the public site.
+- The first deployment attempt on main (`47581287425`) passed asset parity and JavaScript syntax checks but failed in `actions/configure-pages@v5`: Pages site lookup returned Not Found and the integration token was not permitted to create the site. Artifact upload and deploy were skipped.
+- A successful PWA validation workflow does not establish that the public Pages URL is deployed or reachable. Keep public-site availability as a separate release gate.
