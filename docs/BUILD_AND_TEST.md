@@ -396,3 +396,15 @@ The repository's required PR CI currently includes JavaScript Tests, Android Deb
 - Device QA فقط پس از نصب و اجرای واقعی روی دستگاه ثبت می‌شود.
 
 Preview فقط وقتی Native نامیده می‌شود که تمام مسیرهای اعلام‌شده واقعاً Native باشند؛ تا پیش از NATIVE-14 هر نسخه‌ای که صفحه/عملیات اصلی را در WebView اجرا کند باید Hybrid Preview نام‌گذاری شود.
+
+
+## NATIVE-04 data layer validation
+
+The current topic branch adds Room 2.8.5, KSP 2.3.15 and DataStore Preferences 1.3.0 to the approved Kotlin 2.3.0 / AGP 8.13.0 / Gradle Wrapper 8.14.8 baseline. Room schema export is configured at app/schemas.
+
+Target validation on the exact PR head:
+- ./gradlew --no-daemon :app:testDebugUnitTest — Room CRUD/foreign-key/cascade and DataStore preference persistence under Robolectric.
+- ./gradlew --no-daemon :app:assembleDebug — dependency resolution, KSP generation, Room schema export and APK compilation.
+- PR CI additionally runs JavaScript Tests and CodeQL as required repository checks.
+
+Local Gradle execution was unavailable in the current container because outbound network/DNS is disabled; no local build result is claimed. GitHub Actions is the validation environment for this branch. Generated Room schema JSON must be committed after successful KSP compilation.

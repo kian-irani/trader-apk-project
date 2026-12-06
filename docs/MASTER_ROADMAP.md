@@ -422,3 +422,8 @@ All development phases use the Resilient Task Execution Protocol (RTEP), documen
 کاربر فعال و داده عملیاتی وجود ندارد؛ migration از LocalStorage/SharedPreferences یا Backupهای آزمایشی WebView در محدوده نیست. مدل Native تمیز طراحی می‌شود؛ schema versioning و Backup/Restore معتبر الزامی است. Web/PWA Deferred است. منطق قبلی فقط پس از ممیزی و تست قابل بازاستفاده است؛ UI وب و JS Bridge در معماری هدف نیستند.
 
 زیرتسک‌ها: NATIVE-01 ممیزی/ADR؛ NATIVE-02 foundation/design system (Done)؛ NATIVE-04 domain/Room/DataStore؛ NATIVE-03 onboarding/settings/permissions؛ NATIVE-05 dashboard/planner/checklist؛ NATIVE-06 routine/sleep/habits/reminders؛ NATIVE-07 fitness/health/study؛ NATIVE-08 tasks/events/finance؛ NATIVE-09 trading/risk/journal؛ NATIVE-10 MT5 read-only؛ NATIVE-11 backup/import/export؛ NATIVE-12 analytics؛ NATIVE-13 security/accessibility/performance/QA؛ NATIVE-14 حذف WebView؛ NATIVE-15 Native Preview/RC. معیارهای تفصیلی در PLAN.md هستند.
+
+
+## PHASE 29 execution update — NATIVE-04
+
+NATIVE-04 is In Progress on branch native/native-04-data-layer. The initial Native data boundary is implemented: planner/status, sleep, habit/log and trade domain models; Room v1 schema/DAO/database; repository contracts and Room implementations; DataStore app settings. The acceptance gate remains exact-head Android/JUnit CI, schema JSON snapshot committed to app/schemas, review of any CI findings and PR integration. This is not yet a completed or released feature.
