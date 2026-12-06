@@ -106,10 +106,10 @@ PR #42 هنوز Open و merge نشده است. CI سبز به کد/تست SHA `7
 
 | Capability | Status | Tracking |
 |---|---|---|
-| First-run welcome and resumable setup wizard | Planned | Issue #44 |
-| Dedicated Settings screen and permission center | Planned | Issue #44 |
-| MT5 auto-journal control discoverable in Settings | Existing listener/parser; UI relocation and status UX planned | Issue #45 |
-| Health Connect sleep-session import | Not implemented; manual logging remains available | Issue #46 |
+| First-run welcome and resumable setup wizard | Implemented in open PR #42 | Three steps, resumable, skip/edit, existing installs preserved; device QA pending |
+| Dedicated Settings screen and permission center | Implemented in open PR #42 | Native Android dashboard; HTML fallback for Web/PWA; device QA pending |
+| MT5 auto-journal control discoverable in Settings | Implemented in open PR #42 | Separate Notification Listener permission and Auto Journal switch; device QA pending |
+| Health Connect sleep-session import | Implemented in open PR #42 | READ_SLEEP only; 30-day import and opt-in foreground auto-sync; device QA pending |
 
 Health Connect must be optional and read-only for sleep. Imported sessions require provenance and deduplication; sleep quality/notes remain self-reported. Permission denied/provider unavailable must not break manual sleep logging.
 
@@ -119,12 +119,12 @@ Health Connect must be optional and read-only for sleep. Imported sessions requi
 | Feature | Status | Notes |
 |---|---|---|
 | First-run welcome wizard | Implemented in open PR #42 | Three steps, resumable, skip/edit, existing installs preserved |
-| Dedicated Settings destination | Implemented in open PR #42 | Native toolbar gear; content still WebView-rendered |
+| Dedicated Settings destination | Implemented in open PR #42 | NativeSettingsDashboard; WebView hidden on Android; HTML fallback for Web/PWA |
 | App notification permission control | Implemented in open PR #42 | Permission status and user-triggered request; no startup prompt |
 | MT5 Auto Journal Settings | Implemented in open PR #42 | Listener permission and ingestion toggle separate; disabled listener stops queueing |
-| Health Connect sleep import | Not implemented | Issue #46; manual sleep logging remains |
+| Health Connect sleep import | Implemented in open PR #42 | Explicit 30-day import, provenance, deduplication and optional foreground auto-sync |
 
-CI on validated head `b80ac055...`: JavaScript, Android Debug, Web PWA and CodeQL all PASS. Device QA is pending.
+CI on HEAD `e354f340...`: JavaScript, Android Debug, Web PWA and CodeQL all PASS. The later sleep-navigation fix/test commits are newer than this validated HEAD and require fresh CI. Device QA is pending.
 
 
 ## Health Connect architecture — implemented in PR #42
@@ -144,7 +144,7 @@ CI on validated head `b80ac055...`: JavaScript, Android Debug, Web PWA and CodeQ
 | Mode | Status | Behavior |
 |---|---|---|
 | Manual import | Implemented in open PR #42 | User taps Import for last 30 days |
-| Foreground auto-sync | Added; CI pending on latest HEAD | Opt-in; runs on app open/resume at most once per local day after READ_SLEEP grant |
+| Foreground auto-sync | Implemented in open PR #42 | Opt-in; runs on app open/resume at most once per local day after READ_SLEEP grant |
 | Background sync | Not implemented | No background service or WorkManager job |
 
 
@@ -156,3 +156,10 @@ CI on validated head `b80ac055...`: JavaScript, Android Debug, Web PWA and CodeQ
 - Auto Journal and Health foreground auto-sync are persisted to Native SharedPreferences first, then synchronized with the existing WebView config. On WebView startup, Native values are read before config initialization to avoid stale localStorage overwrites.
 - The Native dashboard actions route to Android settings, Health Connect import, onboarding wizard, and existing trading/sleep detail pages.
 - The onboarding wizard remains HTML-rendered, but the Native shell is hidden and the WebView is brought above the Native Home dashboard while it is active; finish/skip restores Native Home.
+
+
+## Sleep entry navigation regression — 2026-12-06
+
+- The sleep entry form remains WebView-backed and includes date, bedtime, wake time, reminder, quality and notes controls with manual save/start/wake handlers.
+- `MainActivity.openSleepSettings()` previously called `navigateToSection(0)`, which reset `showingHomeDetails` and kept the editable WebView hidden behind Native Home. This route is fixed in PR #42 by setting the detail state and calling `updateNativeNavigation(0)` before scrolling to `.sleep-panel`.
+- Static regression assertions now cover the navigation state and sleep control wiring. The assertions have not yet been executed on the newest commit; CI and physical-device verification remain pending.
