@@ -27,5 +27,27 @@ let c=MT.apply(st,[mk('position buy 0.10 XAUUSD modified: sl: 0.00, tp: 0.00 -> 
 ok('late SL, widened SL, partial close',c.length===1&&c[0].sl===1990&&c[0].wide===1&&c[0].vol===0.04&&st.open[0].vol===0.06&&MT.rOf(c[0])===1,JSON.stringify([c[0]&&c[0].sl,c[0]&&c[0].wide,st.open[0]&&st.open[0].vol]));
 ok('thousands separator in profit',MT.parse(A+'deal #3 sell 1 US30 at 40000 done, profit: 1 234.50 USD').profit===1234.5);
 ok('unrelated text ignored, unknown MT text reported',MT.parse('hello')===null&&MT.parse(A+'something new').kind==='unknown');
+
+st=MT.fresh();
+MT.apply(st,[mk('deal #101 buy 0.10 XAUUSD at 2000.00 done, based on order #901 buy 0.10 XAUUSD at market',0),
+             mk('deal #102 buy 0.10 XAUUSD at 2001.00 done, based on order #902 buy 0.10 XAUUSD at market',1)]);
+c=MT.apply(st,[mk('deal #103 sell 0.10 XAUUSD at 2010.00 done, profit: 10.00 USD',2)]);
+ok('ambiguous exact-volume close is held for review',c.length===0&&st.open.length===2&&st.wait.length===1,JSON.stringify([c.length,st.open.length,st.wait.length]));
+st=MT.fresh();
+MT.apply(st,[mk('deal #111 buy 0.10 XAUUSD at 2000.00 done',0),
+             mk('deal #112 buy 0.10 XAUUSD at 2001.00 done',1)]);
+c=MT.apply(st,[mk('position buy 0.10 XAUUSD modified: sl: 0.00, tp: 0.00 -> sl: 1990.00, tp: 2020.00',2)]);
+ok('ambiguous position modification mutates neither candidate',c.length===0&&st.open.length===2&&st.open.every(q=>q.sl===0&&q.tp===0));
+st=MT.fresh();
+MT.apply(st,[mk('deal #121 buy 0.20 XAUUSD at 2000.00 done',0),
+             mk('deal #122 buy 0.30 XAUUSD at 2001.00 done',1)]);
+c=MT.apply(st,[mk('deal #123 sell 0.10 XAUUSD at 2010.00 done, profit: 10.00 USD',2)]);
+ok('ambiguous partial close is held for review',c.length===0&&st.open.length===2&&st.wait.length===1);
+st=MT.fresh();
+MT.apply(st,[mk('added order #931 buy 0.10 XAUUSD at market sl: 1990.00',0),
+             mk('deal #131 buy 0.10 XAUUSD at 2000.00 done, based on order #931 buy 0.10 XAUUSD at market',1)]);
+c=MT.apply(st,[mk('deal #132 sell 0.10 XAUUSD at 2000.00 done, profit: 0.00 USD',2)]);
+ok('unique zero-profit close reconciles without false sign filtering',c.length===1&&st.open.length===0&&MT.rOf(c[0])===0);
+
 console.log(res.join('\n'))
 if(res.some(r=>r.startsWith('FAIL')))process.exit(1);
