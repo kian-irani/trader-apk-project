@@ -538,8 +538,8 @@ assert.match(autoJournalPolicySource, /return listenerPermissionGranted && isEna
   'MT5 ingestion must require both listener permission and explicit consent');
 assert.match(androidShell, /putBoolean\(AutoJournalSettings\.CONSENT_KEY, true\)[\s\S]*?putBoolean\("auto_journal", enabled\)/,
   'only an explicit setting change may persist Auto Journal consent');
-assert.match(mtListenerSource, /AutoJournalSettings\.isEnabled\([\s\S]*?getBoolean\(AutoJournalSettings\.CONSENT_KEY, false\)/,
-  'the Android notification listener must default to no ingestion without consent');
+assert.match(mtListenerSource, /AutoJournalSettings\.shouldCollectNotifications\(true, settings::getBoolean\)/,
+  'the Android notification listener must default to no ingestion without explicit consent');
 const autoJournalSetterStart = androidShell.indexOf('private void setAutoJournalEnabledNative(');
 const autoJournalSetterEnd = androidShell.indexOf('private void confirmClearPendingMtNotifications()', autoJournalSetterStart);
 assert.ok(autoJournalSetterStart >= 0 && autoJournalSetterEnd > autoJournalSetterStart,
