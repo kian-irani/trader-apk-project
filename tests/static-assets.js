@@ -350,7 +350,7 @@ console.log('Static HTML/CSS and Android native-shell checks passed.');
 
 // Workout persistence must be loaded before the UI and kept identical in the
 // canonical Web source, Android mirror and offline PWA cache.
-const webHtml = fs.readFileSync('web/index.html', 'utf8');
+const autoJournalWebHtml = fs.readFileSync('web/index.html', 'utf8');
 const webStore = fs.readFileSync('web/workout-store.js', 'utf8');
 const androidStore = fs.readFileSync('app/src/main/assets/workout-store.js', 'utf8');
 const webUi = fs.readFileSync('web/workout-ui.js', 'utf8');
@@ -530,16 +530,16 @@ assert.match(sleepUi, /\$\('sleepReminder'\)\.onchange/,
 
 
 const webHtml = fs.readFileSync('web/index.html', 'utf8');
-const mtListener = fs.readFileSync('app/src/main/java/ir/trader/journal/MtListener.java', 'utf8');
-const nativeSettings = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeSettingsDashboard.java', 'utf8');
-const autoJournalPolicy = fs.readFileSync('app/src/main/java/ir/trader/journal/AutoJournalSettings.java', 'utf8');
+const autoJournalListenerSource = fs.readFileSync('app/src/main/java/ir/trader/journal/MtListener.java', 'utf8');
+const autoJournalSettingsSource = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeSettingsDashboard.java', 'utf8');
+const autoJournalPolicySource = fs.readFileSync('app/src/main/java/ir/trader/journal/AutoJournalSettings.java', 'utf8');
 
-assert.equal(html, webHtml, 'Android WebView assets must mirror the canonical web app exactly');
-assert.match(autoJournalPolicy, /return explicitConsent && enabled/,
+assert.equal(html, autoJournalWebHtml, 'Android WebView assets must mirror the canonical web app exactly');
+assert.match(autoJournalPolicySource, /return explicitConsent && enabled/,
   'Auto Journal must require a persisted, explicit user-consent marker');
 assert.match(androidShell, /putBoolean\(AutoJournalSettings\.CONSENT_KEY, true\)[\s\S]*?putBoolean\("auto_journal", enabled\)/,
   'only an explicit setting change may persist Auto Journal consent');
-assert.match(mtListener, /AutoJournalSettings\.isEnabled\([\s\S]*?getBoolean\(AutoJournalSettings\.CONSENT_KEY, false\)/,
+assert.match(autoJournalListenerSource, /AutoJournalSettings\.isEnabled\([\s\S]*?getBoolean\(AutoJournalSettings\.CONSENT_KEY, false\)/,
   'the Android notification listener must default to no ingestion without consent');
 const autoJournalSetterStart = androidShell.indexOf('private void setAutoJournalEnabledNative(');
 const autoJournalSetterEnd = androidShell.indexOf('private void confirmClearPendingMtNotifications()', autoJournalSetterStart);
@@ -549,7 +549,7 @@ assert.doesNotMatch(androidShell.slice(autoJournalSetterStart, autoJournalSetter
   'turning Auto Journal off must never clear or rewrite the stored notification queue');
 assert.match(androidShell, /setPositiveButton\("پاک‌سازی"[\s\S]*?shouldClearQueue\(true\)[\s\S]*?putString\("q", "\[\]"\)/,
   'the notification queue may be cleared only from the explicit confirmation action');
-assert.match(nativeSettings, /void onClearPendingQueue\(\)/,
+assert.match(autoJournalSettingsSource, /void onClearPendingQueue\(\)/,
   'the Native Settings screen must expose a separate queue-clear action');
 assert.match(nativeSettings, /mtQueueStatus[\s\S]*?clearQueueButton/,
   'Native Settings must display queue count and provide a distinct clear control');
