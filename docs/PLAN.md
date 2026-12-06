@@ -730,7 +730,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-0
 - PR #42: HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e؛ AGP 8.13.0، Kotlin 2.3.0، Gradle 8.13، JDK 17، compileSdk 36، targetSdk 34، minSdk 26؛ Native Java Views + WebView؛ Compose ندارد.
 - PR #42 CI: JS #47655950214 PASS؛ Android/JUnit #47655950183 PASS؛ Web PWA #47655950184 PASS؛ CodeQL #47655950373 PASS. Device QA اجرا نشده است.
 - PR #23: فقط workouts.js، تست JS و Plan؛ GitHub mergeable=false؛ کد آن مستقیم وارد Native نمی‌شود.
-- PR #55: آخرین HEAD اعتبارسنجی‌شده پیش از این اصلاح نگارشی برابر 1f324ab1b703ea4a08330497d3cf58911bfaf6a8 بود؛ Android Debug run #47661804292 PASS، JavaScript Tests run #47661804236 PASS و CodeQL workflow #47661804420 PASS (Java/Kotlin job #146120784000 و JavaScript job #146120783656). Commit جدید فقط شکست خطوط Markdown را اصلاح و همین شواهد را ثبت می‌کند؛ CI آن باید روی HEAD تازه بررسی شود.
+- PR #55: آخرین HEAD اعتبارسنجی‌شده پیش از این handoff-update برابر 3749054a18bc3c2e72389c84cca6fce4a926d4d8 بود؛ Android Debug run #47662003586 PASS، JavaScript Tests run #47662003646 PASS و CodeQL workflow #47662003577 PASS (Java/Kotlin job #146121419197 و JavaScript job #146121418831). این Commit فقط شواهد نهایی را ثبت می‌کند؛ CI آن باید روی HEAD تازه بررسی شود.
 
 ### تصمیم PRها و ریسک‌ها
 - PR #42 و #23 تا انتقال انتخابی منطق مستقل به معماری Native ادغام نمی‌شوند.

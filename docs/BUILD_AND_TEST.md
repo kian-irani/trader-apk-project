@@ -13,7 +13,7 @@
 - CodeQL #47655950373 — PASS
 - Physical-device QA — NOT RUN / owner validation pending.
 
-**PR #55 latest validated head before this Markdown cleanup:** 1f324ab1b703ea4a08330497d3cf58911bfaf6a8; Android Debug run #47661804292 PASS, JavaScript Tests run #47661804236 PASS, CodeQL workflow #47661804420 PASS. This cleanup only restores intended Markdown line breaks; recheck all required PR checks on its resulting HEAD.
+**PR #55 latest validated head before this handoff update:** 3749054a18bc3c2e72389c84cca6fce4a926d4d8; Android Debug run #47662003586 PASS, JavaScript Tests run #47662003646 PASS, CodeQL workflow #47662003577 PASS. This commit only records the final validation evidence; recheck all required PR checks on its resulting HEAD.
 
 **Release constraint:** Google Play requires target API 36 or higher for new apps and app updates from 2026-08-31. targetSdk 34 on PR #42 is therefore not a public-release target. See [ADR-0001](adr/ADR-0001-native-android-architecture.md).
 
