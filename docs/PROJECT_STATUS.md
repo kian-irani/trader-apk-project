@@ -259,3 +259,8 @@ Validation on `b80ac0557281798988c6655e559d100abe8ec625`: JavaScript `4763070658
 | Device QA | Pending | requires Health Connect and a source app synced to it |
 
 Health Connect reads from its shared on-device store. Apps such as Samsung Health are visible only if they write/sync compatible sleep records into Health Connect. Sleep quality and notes remain self-reported.
+
+
+## Health Connect auto-sync refinement — pending CI
+
+Added an opt-in foreground auto-sync setting. It only runs after the user has granted READ_SLEEP, when the app is opened/resumed, and at most once per local day. Manual import remains available. No background sync is claimed. This refinement was committed after the last validated code/config HEAD `0910a07d...`; CI on the latest branch head is pending.
