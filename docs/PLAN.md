@@ -987,3 +987,16 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Remaining owner action:** enable main branch protection and require the PR CI check. The connected integration lacks GitHub Administration permission.
 - **Next milestone:** NATIVE-03 onboarding/settings/permissions; implementation and exact-head CI are complete on PR #66, with merge/main verification pending.
 
+
+## Latest handoff — NATIVE-03 onboarding/settings/permissions
+
+- **Milestone:** NATIVE-03 — P0; implementation and exact-head validation complete, merge and main verification pending.
+- **Branch / PR:** `feat/native-onboarding-settings-permissions`, [PR #66](https://github.com/kian-irani/trader-apk-project/pull/66), open against main.
+- **Implemented:** first-run onboarding; DataStore-backed settings for timezone, locale preference, units, theme, primary symbol, broker UTC offset and modules; explicit notification permission request/status refresh; theme application; MT5 consent preference kept separate from service activation.
+- **Root cause found in the first Compose UI CI run:** tests selected editable fields by collection index and attempted to click save controls outside the visible viewport. This made UI tests fail even though Kotlin compilation and app logic compiled. Earlier compile errors in the same test file also came from importing Compose test assertion APIs as top-level functions when the available API exposed node fetch semantics.
+- **Corrective changes:** stable semantics tags identify onboarding fields and save controls; tests scroll save controls into view before clicking; invalid-timezone test targets the timezone field by tag rather than relying on node order.
+- **Latest code validation:** the NATIVE-03 source/test head passed Room schema preflight, Native privacy guardrails, Android unit/Compose tests, Android lint, Debug APK assembly/artifact upload, legacy JavaScript regression, Android workflow consistency validation and actionlint.
+- **Review:** no blocking review submissions or inline review threads were returned. PR reports mergeable.
+- **Safety boundary:** NotificationListener remains disabled in the Manifest. Persisting MT5 consent does not activate ingestion; queue review/retention, service-side consent enforcement and pipeline tests remain prerequisites.
+- **Limitations:** no physical-device QA; Debug APK is not a signed production release; other Native destinations remain placeholders.
+- **Next action:** validate the final documentation-inclusive PR head, then merge PR #66 only while its head is unchanged and required checks remain green; verify CI on main. Do not mark NATIVE-03 fully Done until main CI passes.
