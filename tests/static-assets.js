@@ -350,7 +350,6 @@ console.log('Static HTML/CSS and Android native-shell checks passed.');
 
 // Workout persistence must be loaded before the UI and kept identical in the
 // canonical Web source, Android mirror and offline PWA cache.
-const autoJournalWebHtml = fs.readFileSync('web/index.html', 'utf8');
 const webStore = fs.readFileSync('web/workout-store.js', 'utf8');
 const androidStore = fs.readFileSync('app/src/main/assets/workout-store.js', 'utf8');
 const webUi = fs.readFileSync('web/workout-ui.js', 'utf8');
@@ -534,7 +533,7 @@ const autoJournalListenerSource = fs.readFileSync('app/src/main/java/ir/trader/j
 const autoJournalSettingsSource = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeSettingsDashboard.java', 'utf8');
 const autoJournalPolicySource = fs.readFileSync('app/src/main/java/ir/trader/journal/AutoJournalSettings.java', 'utf8');
 
-assert.equal(html, autoJournalWebHtml, 'Android WebView assets must mirror the canonical web app exactly');
+assert.equal(html, webHtml, 'Android WebView assets must mirror the canonical web app exactly');
 assert.match(autoJournalPolicySource, /return explicitConsent && enabled/,
   'Auto Journal must require a persisted, explicit user-consent marker');
 assert.match(androidShell, /putBoolean\(AutoJournalSettings\.CONSENT_KEY, true\)[\s\S]*?putBoolean\("auto_journal", enabled\)/,
