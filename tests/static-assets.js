@@ -442,7 +442,7 @@ const healthBridgeSource = fs.readFileSync('app/src/main/java/ir/trader/journal/
 const healthManifest = fs.readFileSync('app/src/main/AndroidManifest.xml', 'utf8');
 assert.match(webHtml, /id="healthConnectPermission"/, 'Settings must expose Health Connect permission management');
 assert.match(webHtml, /id="healthConnectSync"/, 'Settings must expose an explicit sleep import action');
-assert.match(webHtml, /Sleep\.importSessions\(sleepLogStore\(\),sessions\)/, 'Health Connect records must use the validated sleep import model');
+assert.match(webHtml, /Sleep\.importSessions\(sleepLogStore\(\),records\)/, 'Health Connect records must use the validated sleep import model');
 assert.match(healthBridgeSource, /HealthPermission\.getReadPermission\(SleepSessionRecord::class\)/, 'Health Connect access must be limited to read-only sleep sessions');
 assert.doesNotMatch(healthBridgeSource, /getWritePermission/, 'Health Connect must not request write permissions');
 assert.match(healthManifest, /android\.permission\.health\.READ_SLEEP/, 'Manifest must declare only the sleep read permission');
