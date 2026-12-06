@@ -435,3 +435,14 @@ Local Gradle execution was unavailable in the current container because outbound
 **Artifacts:** main APK artifact 15997556913 (12,656,134-byte artifact ZIP); Room schema artifact 15997023301. The checked-in Room schema JSON and the generated main CI snapshot have the same Git blob SHA: d6a158bd3cd8c0a3318d4e0933e9f9ab6aa4ee24.
 
 **Tests added:** Robolectric Room tests for planner/status CRUD, foreign-key rejection and cascade deletion; habit-log cascade; sleep/trade persistence; repository round trips across planner, sleep, habit and trade models; Preferences DataStore update/persistence. Physical-device QA is not included in this CI result.
+
+
+## NATIVE-05 exact code-head validation — 2026-12-06
+
+- PR: #68; code SHA `e3c6ef63d70c9219d5c6a52123c8951f2cdac9c8`.
+- Workflow run: 47685873245 — PASS.
+- Android job: Room schema preflight PASS; Native privacy guardrails PASS; `./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace` completed with BUILD SUCCESSFUL in 1m 2s; unit-test report, lint report and Debug APK artifacts uploaded.
+- Legacy job: Android workflow consistency validation, actionlint, JavaScript syntax and legacy regression PASS.
+- Artifacts: unit-test report 16002268785; lint report 16001839759; Debug APK 16002248893.
+- Initial run 47685547056 failed one Compose assertion because the test expected a different Checklist semantics tag. The tag was corrected on the PR branch; the rerun above passed.
+- These results apply to the stated code SHA. Documentation updates trigger a new run; merge only after the final documentation-inclusive PR head passes. Physical-device QA is not included.
