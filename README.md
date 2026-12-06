@@ -147,3 +147,8 @@ Latest preview: [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/t
 ## Native Android migration status
 
 The Android-first navigation and native overview screens are under review in [PR #42](https://github.com/kian-irani/trader-apk-project/pull/42). Its current head has passing JavaScript, Android Debug, Web PWA and CodeQL workflows. The PR is **not merged**; detailed CRUD and some secondary screens remain in WebView, and physical-device QA is still pending. No new preview release is claimed for this work.
+
+
+## Reliable long-running development workflow
+
+Repository work follows the Resilient Task Execution Protocol (RTEP): large tasks are split into verifiable units without reducing scope; progress is checkpointed in `docs/PLAN.md` and committed to a topic branch; user-facing updates stay concise; and interrupted sessions resume from the latest committed handoff. Checkpointing is not a reason to stop work. See [AGENTS.md](AGENTS.md), the [delivery skill](.github/skills/github-project-phase-delivery/SKILL.md), and [the execution plan](docs/PLAN.md). This workflow improves recoverability but does not guarantee that the ChatGPT client itself will not freeze or crash.
