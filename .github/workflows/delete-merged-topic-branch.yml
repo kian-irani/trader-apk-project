@@ -26,6 +26,11 @@ jobs:
           script: |
             const { owner, repo } = context.repo;
 
+            if (context.eventName === 'workflow_dispatch' && context.ref !== 'refs/heads/main') {
+              core.setFailed('Manual cleanup must run from the canonical main branch.');
+              return;
+            }
+
             if (context.eventName === 'pull_request') {
               const pull = context.payload.pull_request;
               if (

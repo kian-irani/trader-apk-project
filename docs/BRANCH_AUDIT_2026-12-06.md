@@ -74,7 +74,7 @@
 
 `.github/workflows/delete-merged-topic-branch.yml` اکنون دو حالت دارد:
 - پس از PR موفقِ Merge‌شده به main، همان Branch مبدأ در همان Repository حذف می‌شود.
-- اجرای دستی `workflow_dispatch`، Branchها را بررسی می‌کند و فقط موارد غیرمحافظت‌شده، بدون PR باز و با `ahead_by=0` را حذف می‌کند.
+- اجرای دستی `workflow_dispatch` فقط از ref اصلی `main` مجاز است و Branchها را بررسی می‌کند و فقط موارد غیرمحافظت‌شده، بدون PR باز و با `ahead_by=0` را حذف می‌کند.
 
 **این Workflow در این Snapshot فقط اضافه/اصلاح شده و اجرای دستی آن انجام نشده است.** پیش از اجرای آن، فهرست Branchها را دوباره از GitHub بگیر؛ Branch count و ahead/behind ممکن است تغییر کرده باشد.
 
