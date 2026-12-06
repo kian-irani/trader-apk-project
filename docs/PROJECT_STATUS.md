@@ -352,3 +352,28 @@ Validated branch HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d`: JavaScript `47
 - APK artifact #15983653065؛ SHA-256 `58dfa1bc13b05dc870c91312c1caae9c9f8b15379ed2c98a03731d25113ea1f3`؛ انقضا 2026-12-20T10:48:28Z. فقط artifact تست؛ انتشار عمومی نیست.
 - هیچ QA فیزیکی Samsung Galaxy A53، Preview/Production release یا merge انجام نشده است.
 - اقدام بعدی: ادامه Issue #49 در `MtListener.onListenerConnected()` و `MtListener.handle()` برای dedupe و جلوگیری از replay، سپس queue reliability و تطبیق امن رویدادها در `mt.js`.
+
+
+## Resilient Task Execution Protocol — 2026-12-06
+
+- مشکل گزارش‌شده: نشست‌های طولانی و پاسخ‌های حجیم ممکن است ChatGPT Android را فریز/بسته کنند و پس از بازگشت، صفحه در وضعیت در حال تولید باقی بماند. علت دقیق کلاینت/سرور از داخل ریپو قابل تشخیص یا اصلاح نیست.
+- راهکار پروژه: پیشرفت از چت مستقل شد؛ Plan و GitHub commit مرجع بازیابی‌اند. کارهای بزرگ به واحدهای قابل‌تحویل تقسیم می‌شوند، checkpoint و commit ثبت می‌شود، گزارش‌های چت کوتاه می‌مانند و پس از قطع اتصال، کار از آخرین checkpoint ادامه می‌یابد.
+- این پروتکل دامنه یا کیفیت را کم نمی‌کند و checkpoint به‌معنای توقف کار نیست. ادعای اجرای پس‌زمینه یا جلوگیری قطعی از Crash مجاز نیست.
+- مرجع قوانین: `AGENTS.md`، `.github/skills/github-project-phase-delivery/SKILL.md` و ابتدای `docs/PLAN.md`.
+- Skill inventory فعلی: فقط `github-project-phase-delivery` در مخزن با جست‌وجوی `SKILL.md` تأیید شد؛ ابزارهای عمومی GitHub یا قابلیت‌های مدل به‌عنوان Skill مستقل شمرده نمی‌شوند.
+- وضعیت پیاده‌سازی: مستندات روی شاخه topic در حال ثبت؛ تا پایان CI و ادغام PR، وضعیت main تغییرکرده فرض نشود.
+
+
+## Agent workflow governance — 2026-12-06
+- Agent operating rules are indexed in .github/skills/README.md; the verified repository Skill is github-project-phase-delivery.
+- The operational workflow is centralized in docs/AGENT_OPERATIONS.md and referenced by AGENTS.md, the delivery Skill, Plan, Build/Test and README.
+- The protocol requires task-sized checkpoints, compact chat reporting, atomic documentation commits, exact-SHA CI evidence and recovery from the latest committed Plan handoff.
+- This is repository process documentation, not an app runtime feature. It does not prevent ChatGPT client crashes or imply background execution.
+
+
+## Agent governance and efficient validation — 2026-12-06
+- Added `MASTER_PROJECT_INSTRUCTIONS.md` as a project-level collaboration charter; repository policy and operational references remain authoritative for repository work.
+- Formalized risk-based validation in `docs/AGENT_OPERATIONS.md` and `docs/BUILD_AND_TEST.md`: documentation-only changes do not trigger app builds, isolated changes use targeted suites, and full suites/builds are reserved for integration, high-risk or release gates.
+- This policy does not bypass required PR workflows or branch protection. Duplicate runs, unchanged reruns, redundant scanners and concurrent resource-heavy builds are discouraged.
+- PR #54 head `62b8ecea2586ae9867c7`: JavaScript Tests run `47642887443` PASS; Android Debug Build run `47642887396` PASS; CodeQL run `47642887415` PASS. These runs are associated with this exact commit SHA.
+- This is documentation/process work. No app runtime test or physical-device QA was required or claimed.
