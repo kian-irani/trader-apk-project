@@ -690,3 +690,14 @@ assert.equal(
   fs.readFileSync('web/sleep.js', 'utf8'),
   'Android and Web sleep modules must remain byte-identical'
 );
+
+
+// Manual trade lifecycle: one validation contract and explicit pending-result handling.
+assert.ok(webHtml.includes('TradeRules.validate(p,cfg.risk)'), 'Native journal bridge must validate with shared TradeRules');
+assert.ok(webHtml.includes('const checked=TradeRules.validate({'), 'Manual Web form must use shared TradeRules');
+assert.ok(webHtml.includes('const C=TradeRules.closed(T)'), 'Daily guard must exclude pending trades from realized risk');
+assert.ok(webHtml.includes('const c=TradeRules.closed(a)'), 'Performance statistics must exclude pending trades');
+assert.ok(webHtml.includes("r:g(r,'result_R').trim()===''?null:nm('result_R')"), 'CSV import must preserve blank Result R as pending');
+assert.ok(webHtml.includes('resultR:e.r==null?null:Number(e.r)'), 'Native Trading payload must preserve pending result as JSON null');
+assert.ok(nativeTrading.includes('item.isNull("resultR")'), 'Native Trading must distinguish pending results from 0R');
+assert.ok(nativeReports.includes('pendingCount'), 'Native Reports must display pending-result counts separately');

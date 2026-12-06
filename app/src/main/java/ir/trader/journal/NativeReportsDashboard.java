@@ -104,7 +104,8 @@ public final class NativeReportsDashboard extends ScrollView {
                 if (group == null || group.optString("name", "").length() > 40) return;
             }
             date.setText(value(data, "date", "—"));
-            total.setText("تعداد معاملات: " + data.optInt("totalTrades", 0));
+            total.setText("بسته‌شده: " + data.optInt("totalTrades", 0)
+                    + " · در انتظار نتیجه: " + data.optInt("pendingCount", 0));
             winRate.setText("نرخ برد: " + data.optInt("winRate", 0) + "٪");
             double netR = number(data, "netR");
             net.setText("جمع R: " + decimal(data, "netR") + "R");
@@ -112,8 +113,9 @@ public final class NativeReportsDashboard extends ScrollView {
             expectancy.setText("Expectancy: " + decimal(data, "expectancy") + "R");
             profitFactor.setText("Profit Factor: " + value(data, "profitFactor", "—"));
             drawdown.setText("حداکثر Drawdown: −" + decimal(data, "drawdown") + "R");
-            recent.setText("۳۰ روز اخیر: " + data.optInt("monthTrades", 0)
-                    + " معامله · " + decimal(data, "monthNetR") + "R");
+            recent.setText("۳۰ روز: " + data.optInt("monthTrades", 0) + " بسته‌شده · "
+                    + data.optInt("monthPendingCount", 0) + " در انتظار · "
+                    + decimal(data, "monthNetR") + "R");
             windows.removeAllViews();
             for (int i = 0; i < groups.length(); i++) {
                 JSONObject group = groups.optJSONObject(i);

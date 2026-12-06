@@ -124,7 +124,9 @@ public final class NativeTradingDashboard extends ScrollView {
                         || item.optString("window", "").length() > 40) return;
             }
             date.setText(value(data, "date", "—"));
-            todaySummary.setText("امروز: " + integer(data, "todayCount") + " معامله بسته‌شده · "
+            todaySummary.setText("امروز: " + integer(data, "todayCount") + " رکورد · "
+                    + integer(data, "todayClosedCount") + " بسته‌شده · "
+                    + integer(data, "todayPendingCount") + " در انتظار · "
                     + decimal(data, "todayR") + "R");
             winRate.setText("نرخ برد امروز: " + integer(data, "todayWinRate") + "٪ · پوزیشن باز: "
                     + open.length());
@@ -151,13 +153,15 @@ public final class NativeTradingDashboard extends ScrollView {
             recentRows.removeAllViews();
             for (int i = 0; i < recent.length(); i++) {
                 JSONObject item = recent.optJSONObject(i);
+                boolean pending = item.isNull("resultR");
                 double result = item.optDouble("resultR", 0);
                 LinearLayout row = card();
                 row.addView(text(value(item, "symbol", "—") + " · "
                         + value(item, "direction", "—") + " · " + value(item, "window", "—"),
                         13, ink, true), params(LayoutParams.MATCH_PARENT, dp(28)));
                 TextView resultView = text(value(item, "date", "—") + " · "
-                        + decimal(item, "resultR") + "R", 12, result >= 0 ? positive : negative, true);
+                        + (pending ? "در انتظار نتیجه" : decimal(item, "resultR") + "R"),
+                        12, pending ? muted : result >= 0 ? positive : negative, true);
                 row.addView(resultView, params(LayoutParams.MATCH_PARENT, dp(26)));
                 recentRows.addView(row, params(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
             }
