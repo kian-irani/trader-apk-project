@@ -367,7 +367,7 @@ public class MainActivity extends Activity {
         String script = "if(window.TraderApp&&typeof window.TraderApp.setPlannerDone==='function')"
                 + "window.TraderApp.setPlannerDone(" + JSONObject.quote(taskKey) + "," + checked + ");";
         web.evaluateJavascript(script, result -> {
-            if ("false".equals(result) || "\\\"false\\\"".equals(result)) {
+            if ("false".equals(result)) {
                 if (nativePlannerDashboard != null) nativePlannerDashboard.setDoneState(taskKey, !checked);
                 Toast.makeText(this, "وضعیت فعالیت ذخیره نشد.", Toast.LENGTH_SHORT).show();
             }
