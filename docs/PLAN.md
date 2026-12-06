@@ -855,3 +855,15 @@ PR branch HEAD `640ee5e7aa001943f4b1d8afe6e09fa66458b897` passed all four requir
 - CodeQL `47632870144` — PASS.
 
 Test artifact `TraderJournal-APK`, ID `15980755663`, run `47632870147`, expires `2026-12-20T09:25:29Z`, digest `sha256:5b7316f297c4b1cd837de8170dde4cc5956570e97a7e44ac4796c586c8ecf30a`. It is a Debug test artifact, not a Preview or Production release. Physical-device QA remains pending.
+
+
+## UX-SET-03 — Native Settings dashboard (P0 follow-up)
+
+- [ ] Replace the Android Settings WebView section with a true `NativeSettingsDashboard`; keep the web/PWA Settings section as browser fallback.
+- [ ] Native cards for app notifications, MT5 Notification Listener + Auto Journal, Health Connect READ_SLEEP + foreground auto-sync, and General shortcuts.
+- [ ] Read permission state from Android APIs at display time; never infer granted state from SharedPreferences.
+- [ ] Persist Auto Journal and Health auto-sync through Native SharedPreferences and synchronize the existing WebView config.
+- [ ] Every action must be wired: Android permission settings, Health Connect settings/import, onboarding review, market/risk settings, sleep settings.
+- [ ] Android Debug/JUnit/CodeQL and static regression tests pass; device QA verifies RTL, switch persistence and permission return flow.
+
+Tracking: [Issue #47](https://github.com/kian-irani/trader-apk-project/issues/47). This follow-up exists because Settings currently has a dedicated route but is still WebView-rendered in APK. It is not complete until Native UI replaces it.
