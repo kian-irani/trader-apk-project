@@ -83,6 +83,7 @@ See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](d
 | [Project status](docs/PROJECT_STATUS.md) | Verified state, risks and technical debt |
 | [Feature inventory](docs/FEATURES.md) | Implemented vs planned functionality |
 | [Architecture](docs/ARCHITECTURE.md) | Android/WebView/JavaScript architecture |
+| [Repository roles](docs/REPOSITORY_ROLES.md) | Canonical Android/Web sources, versioning and platform boundaries |
 | [Design system](docs/DESIGN_SYSTEM.md) | UI tokens, RTL and component guidance |
 | [Build & test](docs/BUILD_AND_TEST.md) | Reproducible local and CI validation |
 | [Changelog](CHANGELOG.md) | Version history |

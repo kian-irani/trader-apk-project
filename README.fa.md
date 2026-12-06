@@ -86,6 +86,7 @@
 | [وضعیت پروژه](docs/PROJECT_STATUS.md) | وضعیت تأییدشده، ریسک‌ها و بدهی فنی |
 | [فهرست قابلیت‌ها](docs/FEATURES.md) | تفکیک امکانات موجود و برنامه‌ریزی‌شده |
 | [معماری](docs/ARCHITECTURE.md) | ساختار Android/WebView/JavaScript |
+| [نقش مخازن](docs/REPOSITORY_ROLES.md) | مرجع کد Android/Web، نسخه‌بندی و مرز پلتفرم‌ها |
 | [سیستم طراحی](docs/DESIGN_SYSTEM.md) | توکن‌ها، RTL و راهنمای اجزا |
 | [ساخت و تست](docs/BUILD_AND_TEST.md) | دستورات بازتولیدپذیر و شواهد CI |
 | [تاریخچه تغییرات](CHANGELOG.md) | سوابق نسخه‌ها |

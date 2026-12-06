@@ -297,3 +297,13 @@ Latest branch HEAD `640ee5e7aa001943f4b1d8afe6e09fa66458b897` passed JavaScript 
 ## Final Native Settings validation — 2026-12-06
 
 Validated branch HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d`: JavaScript `47634474345`, Android Debug `47634474376`, Web PWA `47634474346`, CodeQL `47634474322` — all PASS. Test artifact `15981153297` expires 2026-12-20. The next documentation commit records these results only; app code is unchanged. PR #42 remains open/unmerged and physical-device QA remains pending.
+
+
+## مرجع مخازن و مرز پلتفرم‌ها — ممیزی 2026-12-06
+
+- مخزن `trader-apk-project` مرجع کد Android، اسناد محصول و PWA canonical است.
+- `web/` منبع وب/PWA و `app/src/main/assets/` آینه Android است؛ sync script برابری ۱۳ دارایی را کنترل می‌کند. در شاخه توسعه Native UX، دو نسخه `index.html` با Blob SHA یکسان تأیید شدند.
+- `Trader-j-p-w-L` یک PWA مستقل/قدیمی با فایل HTML ریشه‌ای است؛ ساختار مشاهده‌شده فاقد سورس Android، تست‌ها و Workflow واقعی CI است. Plan و README-APK آن قدیمی‌اند و مدرک ساخت یا QA دستگاه نیستند.
+- نام canonical محصول Life & Trading Assistant / دستیار زندگی و ترید، فارسی‌اول RTL است؛ مرجع طراحی `docs/DESIGN_SYSTEM.md` است.
+- Android و Web داده محلی مستقل دارند؛ Backup/Restore مسیر انتقال است و همگام‌سازی ابری/زنده ادعا نمی‌شود.
+- جزئیات شواهد، قرارداد Preview، لینک‌ها و قواعد جلوگیری از انحراف در [docs/REPOSITORY_ROLES.md](REPOSITORY_ROLES.md) ثبت شده‌اند.
