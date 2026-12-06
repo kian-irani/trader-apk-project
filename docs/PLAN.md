@@ -723,3 +723,12 @@ NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-0
 - PR #42 و #23 باز و ادغام‌نشده‌اند؛ ادغام مستقیم تا ممیزی NATIVE-01 متوقف.
 - تغییر این نشست مستنداتی است؛ Runtime/Gradle/APK تغییر نکرده. تست برنامه‌ای: SKIPPED (documentation-only).
 - اقدام بعدی: NATIVE-01؛ ممیزی Gradle/AGP/JDK/SDK، Manifest، Java/Kotlin، تست‌ها و PRها؛ ثبت ADR پشته، package layout، persistence، navigation و تست.
+
+
+### تکمیل Handoff — مستندات Native Reset
+- Branch: `docs/native-android-product-reset` (بر پایه main `ffb723326d4034d22db843dac9942ffba5495aec`).
+- Commitهای متوالی مستندات تا این مرحله: `b668768e0f1c6e2463e8acb8d349c2811bfb029a`، `33c6f9a0817d1c6b1e7c6c0f6229db2443b21e6e`، `569f7e081de51b6a3f49ed8bea537f67b5361d00`، `e2aa9b2084ebd3ac6ea523c890cdcba45f1ee262`، `044733d092c58cfadaf53ed637124697b462425e`، `95e5004d97b745e7e9e9b85d713f2889433e3ac8`، `321f0795d05b4f4068e23d0db326b0f747695f7a`، `636428bec271259e7d258ca0cc910131303d37b0`، `95dca14848f8d89f006e78f652a462b99b6dbad2`، `01b93ae86fc6e35fce7350dcdb925f69b076ee1f`، `fcb2fa241e68945c73ec3ce24746cc885213b3b5` و `f33b462f93cd6ece6b79cc0aa0a207694d5d89b0`.
+- اسناد به‌روزشده: PLAN، MASTER_ROADMAP، PROJECT_STATUS، ARCHITECTURE، FEATURES، BUILD_AND_TEST، PRODUCT_SCOPE، ROADMAP، DESIGN_SYSTEM، README انگلیسی/فارسی و CHANGELOG.
+- Validation: بازخوانی/بازبینی متنی انجام می‌شود؛ تست برنامه‌ای و Android build اجرا نشده‌اند چون فقط مستندات تغییر کرده‌اند. CI باید روی PR head اجرا شود.
+- PR #42 و #23 در زمان بررسی همچنان باید به‌عنوان کارهای Hybrid/legacy ممیزی شوند؛ merge مستقیم انجام نشود.
+- Next: اجرای NATIVE-01؛ پیش از هر کدنویسی، toolchain و محدودیت‌های واقعی Gradle/Android را بررسی و ADR را ثبت کن.
