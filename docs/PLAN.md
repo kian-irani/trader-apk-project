@@ -743,9 +743,9 @@
 |---|---|---:|---|---|
 | NATIVE-01 | ممیزی Android/Gradle/Manifest/PRها و ثبت ADR | P0 | Done | ADR-0001 ثبت شد؛ toolchain و محدودیت SDK مستند؛ پشته Native و لایه‌بندی تصمیم‌گیری؛ فهرست reuse/rewrite/defer؛ PR #42/#23 ارزیابی |
 | NATIVE-02 | Native foundation و Design System | P0 | Done | Wrapper 8.14.8 و SHA-256؛ AGP 8.13.0؛ Kotlin/Compose 2.3.0؛ BOM 2026.06.01؛ SDK 36؛ Activity Compose 1.13.0؛ Navigation 2.9.8؛ RTL theme و ۶ route؛ JUnit و CI روی main |
-| NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | In Progress | صفحه خوشامدگویی و راه‌اندازی اولیه؛ فرم تنظیمات اولیه؛ صفحه Settings دائمی؛ فعال‌سازی ماژول‌ها؛ timezone/locale/units؛ Permission Center با rationale/status و مدیریت denied/revoked؛ کنترل دسترسی MT5 با opt-in صریح |
+| NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Done | صفحه خوشامدگویی و راه‌اندازی اولیه؛ فرم تنظیمات اولیه؛ صفحه Settings دائمی؛ فعال‌سازی ماژول‌ها؛ timezone/locale/units؛ Permission Center با rationale/status و مدیریت denied/revoked؛ کنترل دسترسی MT5 با opt-in صریح |
 | NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Done | مدل‌های Domain و روابط؛ Room/DAO/Repository؛ DataStore برای تنظیمات؛ schema versioning؛ constraints، transactions و تست CRUD/migration/backup boundary |
-| NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | Backlog | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
+| NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | In Progress | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
 | NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | Backlog | فرم واقعی ثبت خواب با تاریخ، ساعت خواب/بیداری و اعتبارسنجی؛ CRUD و تاریخچه؛ تکرار، انجام/رد/تعویق، snooze و اعلان؛ تست timezone/reboot/Doze/permission |
 | NATIVE-07 | Fitness، آب/تغذیه و Study/Focus | P1 | Backlog | برنامه و ثبت جلسه، تاریخچه، ثبت اختیاری آب/تغذیه و مطالعه/تمرکز |
 | NATIVE-08 | Tasks، Events و Personal Finance | P1 | Backlog | وظایف/رویدادها، اولویت/تاریخ/یادآور، درآمد/هزینه و تست محاسبات |
@@ -779,8 +779,9 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Related evidence:** NATIVE-02 main SHA `629ce6d88a88f34de746b7aad4b7e522da706492`.
 
 #### NATIVE-03 — Onboarding، Settings و Permission Center
-- **Priority / Status:** P0 / Ready
+- **Priority / Status:** P0 / Done
 - **Description:** صفحه خوشامدگویی، راه‌اندازی اولیه، تنظیمات دائمی و مدیریت مجوزها.
+- **Completion:** PR #66 merged; exact-head PR CI and post-merge main CI/CodeQL passed.
 - **Reason:** اپ باید در اولین اجرا تنظیمات ضروری را از کاربر بگیرد و بعداً از صفحه Settings قابل تغییر باشد.
 - **Dependencies:** NATIVE-04 برای persistence تنظیمات؛ NATIVE-02 برای Compose shell.
 - **Affected components:** navigation، feature/onboarding، feature/settings، DataStore، Android permission APIs.
@@ -789,6 +790,26 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Validation:** Compose UI tests برای first-run/returning user، persistence و permission states؛ تست تغییر timezone/locale؛ PR CI.
 - **Risks:** درخواست زودهنگام مجوز باعث رد دسترسی می‌شود؛ Permission Center نباید به یک مسیر بن‌بست تبدیل شود.
 - **Documentation:** FEATURES، DESIGN_SYSTEM، BUILD_AND_TEST و راهنمای مجوزها.
+
+#### NATIVE-05 — Dashboard امروز، Planner، Calendar view و Checklist
+- **Priority / Status:** P0 / In Progress
+- **Description:** جایگزینی placeholderهای Today، Planner و Checklist با جریان‌های Native واقعی متصل به Room Repository؛ نمایش تقویم روزانه/هفتگی و خلاصه اقدام‌های امروز.
+- **Dependencies:** NATIVE-02، NATIVE-03 و NATIVE-04 (همه Done).
+- **Scope:** داشبورد امروز با تاریخ بر اساس timezone انتخاب‌شده، تعداد کارها/انجام‌شده‌ها و اقدام بعدی؛ CRUD فعالیت‌ها؛ انتخاب روز/هفته؛ وضعیت روزانه هر فعالیت؛ نمایش کارهای تکرارشونده بر اساس weekday mask.
+- **Recurrence contract:** بیت‌های repeatDaysMask از دوشنبه تا یکشنبه به‌ترتیب بیت‌های 0 تا 6 هستند. 0 یعنی بدون تکرار؛ 127 یعنی هر هفت روز. اگر تاریخ شروع تعیین شده باشد، تکرار پیش از آن تاریخ نمایش داده نمی‌شود؛ تاریخ شروع صریح مستقل از mask نمایش داده می‌شود.
+- **Affected components:** AppNavigation، featureهای Today/Planner/Checklist، PlannerRepository، مدل‌های موجود و تست‌های Domain/Compose. تغییر Schema فقط در صورت نیاز اثبات‌شده و با migration مجاز است.
+- **Acceptance criteria:**
+  1. Today، Planner و Checklist هیچ placeholder نمایشی یا دکمه بی‌عمل نداشته باشند.
+  2. ایجاد، ویرایش و حذف فعالیت از UI به Repository متصل باشد و پس از بازراه‌اندازی باقی بماند.
+  3. انتخاب روز و جابه‌جایی هفته، فعالیت‌های یک‌باره و تکرارشونده را مطابق قرارداد recurrence نشان دهد.
+  4. وضعیت‌های PLANNED، STARTED، DONE و SKIPPED برای هر task/date ذخیره و بازیابی شوند؛ حذف Task وضعیت‌های وابسته را با FK cascade پاک کند.
+  5. داشبورد تعداد و درصد پیشرفت را از داده واقعی محاسبه کند و اقدام بعدی را فقط از فعالیت‌های آینده/فعال انتخاب کند.
+  6. timezone از AppSettings استفاده شود؛ تاریخ‌ها بر اساس منطقه زمانی کاربر نمایش داده شوند؛ زمان/نمادهای لاتین LTR باقی بمانند.
+  7. همه صفحات RTL، scroll-safe، دارای empty/error/loading state و دسترس‌پذیر با font scaling باشند.
+  8. هیچ صفحه‌ای مستقیماً DAO را فراخوانی نکند؛ منطق recurrence و progress با تست واحد پوشش داده شود.
+- **Validation:** unit tests برای recurrence/date boundaries/progress/next task؛ Compose UI tests برای CRUD، انتخاب روز، وضعیت Checklist و empty state؛ Room/Repository persistence tests؛ CI دقیق PR با Android unit tests، lint و Debug APK، JS/actionlint.
+- **Exclusions:** Alarm/Reminder engine و Sleep/Habit flows در NATIVE-06؛ Trading Planner در NATIVE-09؛ MT5 ingestion در NATIVE-10؛ حذف WebView در NATIVE-14.
+- **Risks:** ابهام در قرارداد روزهای هفته و timezone می‌تواند باعث جابه‌جایی کارها شود؛ قرارداد mask در همین تسک ثابت و تست می‌شود. از اضافه‌کردن dependency تقویم یا تغییر Schema غیرضروری خودداری شود.
 
 #### تکمیل جزئیات پذیرش قابلیت‌های وابسته
 - **NATIVE-06 Sleep:** فرم ثبت باید ورودی‌های واقعی تاریخ، ساعت خواب و بیداری، محاسبه مدت، اعتبارسنجی عبور از نیمه‌شب، کیفیت/یادداشت اختیاری و عملیات Save/Edit/Delete داشته باشد؛ دکمه نمایشی بدون رفتار پذیرفته نیست.
@@ -990,13 +1011,11 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 
 ## Latest handoff — NATIVE-03 onboarding/settings/permissions
 
-- **Milestone:** NATIVE-03 — P0; implementation and exact-head validation complete, merge and main verification pending.
-- **Branch / PR:** `feat/native-onboarding-settings-permissions`, [PR #66](https://github.com/kian-irani/trader-apk-project/pull/66), open against main.
-- **Implemented:** first-run onboarding; DataStore-backed settings for timezone, locale preference, units, theme, primary symbol, broker UTC offset and modules; explicit notification permission request/status refresh; theme application; MT5 consent preference kept separate from service activation.
-- **Root cause found in the first Compose UI CI run:** tests selected editable fields by collection index and attempted to click save controls outside the visible viewport. This made UI tests fail even though Kotlin compilation and app logic compiled. Earlier compile errors in the same test file also came from importing Compose test assertion APIs as top-level functions when the available API exposed node fetch semantics.
-- **Corrective changes:** stable semantics tags identify onboarding fields and save controls; tests scroll save controls into view before clicking; invalid-timezone test targets the timezone field by tag rather than relying on node order.
-- **Latest code validation:** the NATIVE-03 source/test head passed Room schema preflight, Native privacy guardrails, Android unit/Compose tests, Android lint, Debug APK assembly/artifact upload, legacy JavaScript regression, Android workflow consistency validation and actionlint.
-- **Review:** no blocking review submissions or inline review threads were returned. PR reports mergeable.
+- **Status:** Done; [PR #66](https://github.com/kian-irani/trader-apk-project/pull/66) merged to main.
+- **Delivered:** first-run onboarding; DataStore-backed settings for timezone, locale preference, units, theme, primary symbol, broker UTC offset and modules; explicit notification permission request/status refresh; theme application; MT5 consent preference kept separate from service activation.
+- **Root cause corrected:** initial Compose UI tests used index-based field selection and clicked off-screen save controls. Stable semantics tags and explicit scroll-to-action fixed the tests without weakening assertions.
+- **Validation:** exact-head PR CI and post-merge main CI passed Room preflight, Native privacy guardrails, Android unit/Compose tests, Android lint, Debug APK, legacy JS regression, workflow consistency, actionlint and CodeQL.
 - **Safety boundary:** NotificationListener remains disabled in the Manifest. Persisting MT5 consent does not activate ingestion; queue review/retention, service-side consent enforcement and pipeline tests remain prerequisites.
 - **Limitations:** no physical-device QA; Debug APK is not a signed production release; other Native destinations remain placeholders.
-- **Next action:** validate the final documentation-inclusive PR head, then merge PR #66 only while its head is unchanged and required checks remain green; verify CI on main. Do not mark NATIVE-03 fully Done until main CI passes.
+- **Next milestone:** NATIVE-05 — Today dashboard, Planner, Calendar view and Checklist.
+
