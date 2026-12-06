@@ -1347,3 +1347,9 @@ Final validated SHA: f968456b947b3c39871be8ba6834d8c301ef52a1.
 
 **محدوده:** فقط ماژول قوانین ثبت دستی معامله، sync asset و تست parity؛ بدون تغییر Schema، داده کاربر یا عملیات MT5.  
 **اقدام بعدی:** مقایسه دو فایل، اصلاح نسخه canonical و sync policy، افزودن تست parity و اعتبارسنجی.
+
+
+### P1-TRADE-51-02 validation note — 2026-12-06
+- First exact-head JS run `47654626170` failed only at the newly added sync-list assertion in `tests/static-assets.js`: the regular expression accidentally required a literal backslash before the dot, while the Python list correctly contains the plain filename `"trade.js"`.
+- The actual Web/Android `trade.js` Blob SHA values were identical on HEAD `79d7795907bfbc9b8dd30dae0b576c498968a071`; JavaScript syntax validation passed. The failure is in the new assertion expression, not a reported runtime-rule mismatch.
+- Correction: use a literal `includes('"trade.js"')` check; rerun JS and all required PR workflows on the resulting exact SHA before marking this task complete.

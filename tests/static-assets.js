@@ -544,7 +544,7 @@ const webTradeRules = fs.readFileSync('web/trade.js', 'utf8');
 const androidTradeRules = fs.readFileSync('app/src/main/assets/trade.js', 'utf8');
 assert.equal(androidTradeRules, webTradeRules, 'Web and Android TradeRules must remain byte-identical');
 const tradeSyncSource = fs.readFileSync('scripts/sync_web_to_android.py', 'utf8');
-assert.match(tradeSyncSource, /FILES=.*"trade\\.js"/, 'trade.js must be included in canonical Web-to-Android asset synchronization');
+assert.ok(tradeSyncSource.includes('"trade.js"'), 'trade.js must be included in canonical Web-to-Android asset synchronization');
 
 assert.match(autoJournalPolicySource, /return listenerPermissionGranted && isEnabled\(preferenceReader\)/,
   'MT5 ingestion must require both listener permission and explicit consent');
