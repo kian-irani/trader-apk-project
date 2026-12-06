@@ -148,3 +148,5 @@ gradle --no-daemon clean assembleDebug
 
 
 **وضعیت ادغام‌شده main:** WorkoutStore در PR #38، Backup/Restore در PR #39 و اصلاح سربرگ‌ها در PR #40 ادغام شده‌اند. Deploy Pages و Web PWA Validation روی main موفق‌اند (runهای 47593215606 و 47593215623). PR شماره ۳۳ تا همگام‌سازی شاخه، اجرای CI و QA دستگاه در حالت Draft باقی می‌ماند.
+
+> **همگام‌سازی شاخه Native:** PR شماره ۳۳ اکنون آخرین وضعیت main را نیز دارد (WorkoutStore، Backup/Restore و اصلاح سربرگ‌ها). HEAD شاخه: 556c07c0ea1a7b6d1288913c0260887c57c34f1a؛ قابل ادغام است اما در حالت Draft باقی مانده. CI روی HEAD جدید و QA دستگاه هنوز pending است. Cache شاخه Native برابر v5 است.
