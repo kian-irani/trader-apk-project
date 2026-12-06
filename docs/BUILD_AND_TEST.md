@@ -321,3 +321,17 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - Asset mirror check (11 assets) and JavaScript syntax steps: **PASS**.
 - `actions/configure-pages@v5`: **FAIL**; Pages site lookup returned Not Found, and site creation was rejected with `Resource not accessible by integration`. Upload Pages Artifact and Deploy Pages were skipped.
 - This is a Pages site bootstrap/permission failure, not a PWA source validation failure. Public website availability remains **NOT VERIFIED / BLOCKED** until a deployment completes and the URL is checked.
+
+
+## PHASE 29 — Native Checklist, Trading و Reports (2026-12-06)
+
+- سه کلاس Native جدید اضافه شده‌اند: NativeChecklistDashboard.java، NativeTradingDashboard.java و NativeReportsDashboard.java.
+- MainActivity.java مقصدهای Checklist (section 1)، Trading (section 2) و Reports (section 5) را به صفحات Native متصل می‌کند؛ Back از فرم‌های WebView به داشبورد همان مقصد بازمی‌گردد.
+- web/index.html داده‌های زنده را از state فعلی Checklist، ژورنال و پوزیشن‌ها جمع‌آوری می‌کند و از Bridgeهای فقط‌خواندنی checklist/trading/reports می‌فرستد.
+- app/src/main/assets/index.html با web/index.html و service worker mirrorها از نظر محتوای فایل برابر تأیید شدند.
+- tests/static-assets.js برای route، Bridge، Back، سقف payload، تعداد آیتم‌ها، همگام‌سازی ژورنال و گزارش assertions اضافه دارد.
+- آخرین head کد این تغییرات: 6eb981652caa9ef34c7332f448bbcf98e1897049.
+- GitHub check-runs برای این head: صفر؛ JavaScript Tests، Web PWA Validation، Android Debug APK و CodeQL روی تغییرات جدید هنوز اجرا/تأیید نشده‌اند. آخرین CI سبز مربوط به head قدیمی a5a6a0dfa3a79ab18411fc77cffb2dcd0f419f98 است و به این تغییرات تعمیم داده نمی‌شود.
+- Device/Emulator QA: NOT RUN؛ RTL، اندازه کوچک، scrolling، touch target، Back، دسترس‌پذیری، نصب/ارتقا و حفظ داده باید جداگانه بررسی شوند.
+- هیچ نتیجه Build/Test/CodeQL یا Artifact جدیدی برای head فعلی ادعا نمی‌شود.
+
