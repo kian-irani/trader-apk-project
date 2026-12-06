@@ -147,3 +147,8 @@ Latest preview: [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/t
 ## Native Android migration status
 
 The Android-first navigation and native overview screens are under review in [PR #42](https://github.com/kian-irani/trader-apk-project/pull/42). Its validated code/test commit has passing JavaScript, Android Debug, Web PWA and CodeQL workflows. The PR is **not merged**; detailed CRUD and some secondary screens remain in WebView, and physical-device QA is still pending. No new preview release is claimed for this work.
+
+
+## Planned next product improvements
+
+The next Android work includes a first-run setup wizard, a dedicated Settings/permissions center, clearer MetaTrader notification-journal controls and optional Health Connect sleep import. These are tracked in [issues #44–#46](https://github.com/kian-irani/trader-apk-project/issues) and are not included in the currently published APK.
