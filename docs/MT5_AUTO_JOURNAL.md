@@ -27,3 +27,12 @@ Queue clearing is a separate destructive action in Android Settings. The app dis
 ## Validation
 
 Automated tests cover fresh-install default-off, legacy preference migration without consent, explicit opt-in, explicit opt-out, and the confirmation gate for queue clearing. Static regression checks verify that WebView startup does not write consent, Android and Web canonical assets match, and disabling ingestion does not clear the queue.
+
+
+## Supported Android notification sources
+
+The listener accepts only the official MetaQuotes Android package IDs:
+- MetaTrader 5: `net.metaquotes.metatrader5`
+- MetaTrader 4: `net.metaquotes.metatrader4`
+
+Broker names and trading servers inside the official MetaTrader app do not change its Android package ID. Broker-branded or third-party MetaTrader builds are not accepted by substring matching; add a variant only after its exact package ID is verified and reviewed.

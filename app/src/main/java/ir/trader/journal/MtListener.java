@@ -33,8 +33,7 @@ public class MtListener extends NotificationListenerService {
 
     private void handle(StatusBarNotification sbn) {
         try {
-            String pkg = sbn.getPackageName().toLowerCase();
-            if (!pkg.contains("metaquotes") && !pkg.contains("metatrader")) return;
+            if (!MtNotificationPackagePolicy.isSupported(sbn.getPackageName())) return;
             SharedPreferences settings = prefs(this);
             // Android dispatches listener callbacks only while OS Notification Listener access is granted.
             if (!AutoJournalSettings.shouldCollectNotifications(true, settings::getBoolean)) return;

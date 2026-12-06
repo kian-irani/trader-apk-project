@@ -556,3 +556,11 @@ assert.match(androidShell, /queue\.length\(\), lastReceivedAt/,
   'Native Settings must receive queue count and last received notification time');
 assert.doesNotMatch(html, /Native\.setAutoJournalEnabled\(!cfg\.mtoff\)/,
   'loading the WebView settings must not write a preference and accidentally grant consent');
+
+const mtPackagePolicySource = fs.readFileSync('app/src/main/java/ir/trader/journal/MtNotificationPackagePolicy.java', 'utf8');
+assert.match(mtListenerSource, /MtNotificationPackagePolicy\.isSupported\(sbn\.getPackageName\(\)\)/,
+  'MT5 listener must use the exact supported package allowlist');
+assert.doesNotMatch(mtListenerSource, /pkg\.contains\(['"]metaquotes|pkg\.contains\(['"]metatrader/,
+  'MT5 listener must not trust package-name substring matches');
+assert.match(mtPackagePolicySource, /net\.metaquotes\.metatrader5[\s\S]*net\.metaquotes\.metatrader4/,
+  'the package policy must explicitly enumerate the official MT5 and MT4 Android packages');
