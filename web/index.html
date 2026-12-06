@@ -407,14 +407,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--A);box-shadow:0 0 0 3
  </div><p class="nt" id="plt"></p><button class="pri" id="po">باز کردن پوزیشن</button><div class="nt" id="pmsg"></div></div>
  <h2>پوزیشن‌های باز</h2><div class="box" style="margin-bottom:8px"><label for="lp" class="nt">قیمت زنده XAUUSD (ورود دستی): روی همه پوزیشن‌ها اعمال می‌شود و رسیدن به SL یا TP هشدار می‌دهد</label><input id="lp" type="number" step="any"><label class="ck"><input type="checkbox" id="lpa"><span>دریافت خودکار هر ۶۰ ثانیه از xaus.com (قیمت مرجع است، نه قیمت بروکر تو)</span></label><div class="nt" id="lps"></div></div>
  <div class="box" id="plist"></div>
- <h2>ثبت خودکار از متاتریدر ۵</h2>
- <div class="box"><p id="mtst" class="nt"></p><button id="mtperm" hidden>دادن دسترسی به نوتیفیکیشن‌ها</button>
-  <label class="ck"><input type="checkbox" id="mton"><span>معاملات خوانده‌شده خودکار ثبت شوند</span></label>
-  <div id="mtopen"></div><div id="mtwait"></div>
-  <details><summary>آخرین نوتیف‌های خوانده‌شده</summary><div id="mtlog"></div></details>
-  <details><summary>آزمایش دستی: متن نوتیف را بچسبان (هر خط یکی)</summary><textarea id="mttx" rows="4" dir="ltr"></textarea><button id="mtgo">خواندن</button></details></div>
- <p class="nt">R همیشه نسبت به حد ضرر اولیه حساب می‌شود. دورتر کردن حد ضرر به‌عنوان خطا در ژورنال ثبت می‌شود.</p>
-</section>
+ </section>
 
 <section id="s5">
  <h2>خلاصه عملکرد</h2>
@@ -542,6 +535,39 @@ input:focus,select:focus,textarea:focus{border-color:var(--A);box-shadow:0 0 0 3
  </div>
  <h2>تاریخچه جلسات</h2><div id="wSessionList"></div>
 </section>
+<section id="s10">
+ <h2>تنظیمات برنامه</h2>
+ <p class="nt">تنظیمات عمومی، دسترسی‌ها و اتصال سرویس‌ها از این صفحه مدیریت می‌شوند. هیچ دسترسی حساسی بدون اقدام خودت فعال نمی‌شود.</p>
+ <div class="box">
+  <h3>تنظیمات عمومی</h3>
+  <div class="fg">
+   <div class="full"><button id="settingsTrading" type="button">تنظیمات بازار و مدیریت ریسک</button></div>
+   <div class="full"><button id="settingsSleep" type="button">تنظیمات خواب و یادآوری خواب</button></div>
+  </div>
+  <p class="nt">منطقه زمانی برنامه: Asia/Tehran · ساعت سرور بروکر مستقل است و در تنظیمات ترید قابل تغییر است.</p>
+ </div>
+ <div class="box">
+  <h3>دسترسی اعلان‌های برنامه</h3>
+  <p id="appNotifyStatus" class="nt" aria-live="polite">در حال بررسی وضعیت دسترسی…</p>
+  <button id="appNotifyGrant" type="button">فعال‌سازی اعلان‌های برنامه</button>
+ </div>
+ <div class="box">
+  <h3>سلامت و خواب</h3>
+  <p id="healthConnectStatus" class="nt">اتصال Health Connect هنوز پیاده‌سازی نشده است. پس از تکمیل اتصال و اجازه تو، اطلاعات خواب از منابع همگام‌شده خوانده می‌شود. ثبت دستی فعلی همچنان در دسترس است.</p>
+ </div>
+ <div class="box">
+  <h3>اتصال MetaTrader 5 و ژورنال</h3>
+  <p class="nt">برای ثبت خودکار، هر دو مورد زیر لازم‌اند: مجوز Notification access در Android و روشن بودن سوییچ ثبت خودکار داخل برنامه.</p>
+  <h2>ثبت خودکار از متاتریدر ۵</h2>
+ <div class="box"><p id="mtst" class="nt"></p><button id="mtperm" hidden>دادن دسترسی به نوتیفیکیشن‌ها</button>
+  <label class="ck"><input type="checkbox" id="mton"><span>معاملات خوانده‌شده خودکار ثبت شوند</span></label>
+  <div id="mtopen"></div><div id="mtwait"></div>
+  <details><summary>آخرین نوتیف‌های خوانده‌شده</summary><div id="mtlog"></div></details>
+  <details><summary>آزمایش دستی: متن نوتیف را بچسبان (هر خط یکی)</summary><textarea id="mttx" rows="4" dir="ltr"></textarea><button id="mtgo">خواندن</button></details></div>
+ <p class="nt">R همیشه نسبت به حد ضرر اولیه حساب می‌شود. دورتر کردن حد ضرر به‌عنوان خطا در ژورنال ثبت می‌شود.</p>
+
+ </div>
+</section>
 <script src="mt.js"></script>
 <script src="dashboard.js"></script>
 <script src="planner.js"></script>
@@ -587,13 +613,13 @@ const L2=['حد ضرر ثبت شد و جابه‌جا نمی‌شود','تارگ
 const L3=['همه معاملات بسته و ثبت شد','اسکرین‌شات قبل و بعد ذخیره شد','خطاها در ژورنال علامت خورد','سقف ریسک امروز رعایت شد','پلتفرم بسته شد'];
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 
-const SECTION_NAMES=['امروز','چک‌لیست','ژورنال','قوانین','پوزیشن','آمار','تحلیل','روتین','عادت‌ها','ورزش'];
-const GROUPS=[{name:'خانه',sections:[0]},{name:'برنامه',sections:[7,8,9]},{name:'چک‌لیست',sections:[1]},{name:'ترید',sections:[2,3,4]},{name:'گزارش',sections:[5,6]}];
-const SECTION_GROUP=[0,2,3,3,3,4,4,1,1,1];
+const SECTION_NAMES=['امروز','چک‌لیست','ژورنال','قوانین','پوزیشن','آمار','تحلیل','روتین','عادت‌ها','ورزش','تنظیمات'];
+const GROUPS=[{name:'خانه',sections:[0]},{name:'برنامه',sections:[7,8,9]},{name:'چک‌لیست',sections:[1]},{name:'ترید',sections:[2,3,4]},{name:'گزارش',sections:[5,6]},{name:'تنظیمات',sections:[10]}];
+const SECTION_GROUP=[0,2,3,3,3,4,4,1,1,1,5];
 let renderWorkouts=()=>{};
 function goSection(i){
  const g=SECTION_GROUP[i];
- for(let j=0;j<10;j++)$('s'+j).classList.toggle('on',i===j);if(i===8)renderHabits();if(i===9)renderWorkouts();
+ for(let j=0;j<11;j++)$('s'+j).classList.toggle('on',i===j);if(i===8)renderHabits();if(i===9)renderWorkouts();if(i===10&&typeof refreshSettingsStatus==='function')refreshSettingsStatus();
  [...$('nav').children].forEach((b,j)=>b.setAttribute('aria-selected',j===g));
  [...$('subnav').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
  $('subnav').hidden=GROUPS[g].sections.length===1;
@@ -646,7 +672,7 @@ function syncNativeReports(){
  const data={date:$('todayDate')?$('todayDate').textContent.trim():'',totalTrades:all.n,winRate:Math.round(all.wr*100),netR:all.s,expectancy:all.ex,profitFactor:all.pf===Infinity?'∞':String(ro(all.pf)),drawdown:all.dd,monthTrades:recent.n,monthNetR:recent.s,windows};
  try{const json=JSON.stringify(data);if(json.length<=16384)Native.reports(json)}catch(_){}
 }
-window.TraderApp={navigate:goSection,saveTrade:p=>{
+window.TraderApp={navigate:goSection,refreshSettings:refreshSettingsStatus,saveTrade:p=>{
  if(!p||typeof p!=='object'||Array.isArray(p)||EID||PI.some(Boolean)||EIM.some(Boolean))return false;
  const validNum=v=>typeof v==='number'&&Number.isFinite(v),validText=(v,max)=>typeof v==='string'&&v.length<=max;
  const emotions=['آرام','عجله','ترس','طمع','انتقام','خستگی'];
@@ -1172,7 +1198,7 @@ function toJournal(x){let id=x.tc;while(J.some(e=>e.t===id))id++;
 function mtRun(items){if(!cfg.mtoff){const st=mtS(),before=st.seen.length+':'+st.seen[st.seen.length-1],done=MT.apply(st,items);if(before===st.seen.length+':'+st.seen[st.seen.length-1])return;
   done.forEach(x=>{if(!J.some(e=>e.mt&&e.mt.deal===x.deal))toJournal(x)});if(!sto('mt',st))note('حافظه پر است؛ پشتیبان بگیر');mtUI();render();guard();if(done.length)note(fa(done.length)+' معامله از متاتریدر در ژورنال ثبت شد؛ تکمیلش کن')}}
 function mtPull(){if(!window.Native)return;try{mtRun(JSON.parse(Native.pending()))}catch(_){}mtStatus()}
-function mtStatus(){const n=!!window.Native,ok=n&&Native.hasAccess();$('mtst').textContent=!n?'خواندن خودکار فقط در نسخه APK کار می‌کند. در نسخه وب می‌توانی متن نوتیف را دستی بچسبانی.':ok?'دسترسی داده شده؛ نوتیف‌های متاتریدر خوانده می‌شوند. برای معامله‌ای که خودکار ثبت می‌شود، دستی پوزیشن باز نکن.':'هنوز دسترسی «Notification access» داده نشده.';$('mtperm').hidden=!n||ok}
+function mtStatus(){const n=!!window.Native,ok=n&&Native.hasAccess(),enabled=!cfg.mtoff;$('mtst').textContent=!n?'دریافت خودکار اعلان فقط در نسخه Android در دسترس است.':('مجوز Android: '+(ok?'فعال':'فعال نشده')+' · ثبت خودکار ژورنال: '+(enabled?'روشن':'خاموش')+(ok&&enabled?' · آماده دریافت اعلان‌های MT5.':''));$('mtperm').hidden=!n;$('mtperm').textContent=ok?'مدیریت دسترسی Notification Listener':'فعال‌سازی دسترسی Notification Listener'}
 function mtUI(){const st=mtS(),o=$('mtopen');o.textContent='';
  st.open.forEach(p=>o.appendChild(mk('div','en','باز: '+p.sym+' '+p.dir+' '+p.vol+' @ '+p.en+' · SL '+(p.sl||'ندارد ⚠️')+' · TP '+(p.tp||'—')+(p.flags.length?' · '+p.flags.join('، '):''))));
  Object.values(st.pend).forEach(p=>o.appendChild(mk('div','nt','معلق: '+p.sym+' '+p.dir+' '+p.type+' '+p.vol+' @ '+p.price)));
@@ -1180,9 +1206,22 @@ function mtUI(){const st=mtS(),o=$('mtopen');o.textContent='';
   const drop=()=>{const s2=mtS();s2.wait=s2.wait.filter(y=>y.deal!==x.deal);sto('mt',s2);mtUI()};
   b.onclick=()=>{const y=Object.assign({},x,{en:+en.value,sl:+sl.value,flags:(x.flags||[]).concat('ورود یا حد ضرر دستی')});if(!y.en||!y.sl||y.en===y.sl)return;toJournal(y);drop();render();guard()};del.onclick=drop;[en,sl,b,del].forEach(z=>d.appendChild(z));w.appendChild(d)});
  const l=$('mtlog');l.textContent='';st.log.slice(0,30).forEach(x=>{const d=mk('div','nt',(x.ok?'✓ ':'⚠️ ')+jd(x.t)+' '+hm(Math.round(tehM(x.t)))+' · '+x.msg),c=mk('div','',x.text);c.dir='ltr';d.appendChild(c);l.appendChild(d)})}
-$('mton').checked=!cfg.mtoff;$('mton').onchange=()=>{cfg.mtoff=$('mton').checked?0:1;sto('cfg',cfg);mtPull()};
+$('mton').checked=!cfg.mtoff;
+if(window.Native&&typeof Native.setAutoJournalEnabled==='function')Native.setAutoJournalEnabled(!cfg.mtoff);
+$('mton').onchange=()=>{cfg.mtoff=$('mton').checked?0:1;sto('cfg',cfg);if(window.Native&&typeof Native.setAutoJournalEnabled==='function')Native.setAutoJournalEnabled(!cfg.mtoff);mtPull();mtStatus()};
 $('mtperm').hidden=!window.Native;
 $('mtperm').onclick=()=>{if(window.Native)Native.openAccess()};
+function refreshSettingsStatus(){
+ const status=$('appNotifyStatus'),grant=$('appNotifyGrant');
+ if(!window.Native){status.textContent='این دسترسی فقط در نسخه Android قابل مدیریت است؛ نسخه وب اعلان سیستمی دریافت نمی‌کند.';grant.hidden=true;mtStatus();return}
+ const allowed=typeof Native.notificationsAllowed==='function'?Native.notificationsAllowed():false;
+ status.textContent=allowed?'اجازه نمایش اعلان‌های برنامه فعال است.':'اجازه نمایش اعلان‌های برنامه فعال نیست؛ برای یادآورها آن را فعال کن.';
+ grant.hidden=allowed;
+ mtStatus();
+}
+$('appNotifyGrant').onclick=()=>{if(window.Native&&typeof Native.askNotify==='function')Native.askNotify()};
+$('settingsTrading').onclick=()=>goSection(3);
+$('settingsSleep').onclick=()=>{goSection(0);const panel=$('.sleep-panel');if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'})};
 $('mtgo').onclick=()=>{const t=Date.now();mtRun($('mttx').value.split('\n').map(x=>x.trim()).filter(Boolean).map((x,i)=>({title:'دستی',text:x,time:t+i})));$('mttx').value=''};
 mtUI();mtStatus();mtPull();setInterval(mtPull,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)mtPull()});
 // weekly alarms for the Android shell, so reminders arrive with the app closed
