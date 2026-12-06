@@ -112,3 +112,16 @@ PR #42 هنوز Open و merge نشده است. CI سبز به کد/تست SHA `7
 | Health Connect sleep-session import | Not implemented; manual logging remains available | Issue #46 |
 
 Health Connect must be optional and read-only for sleep. Imported sessions require provenance and deduplication; sleep quality/notes remain self-reported. Permission denied/provider unavailable must not break manual sleep logging.
+
+
+## Latest implementation status — 2026-12-06
+
+| Feature | Status | Notes |
+|---|---|---|
+| First-run welcome wizard | Implemented in open PR #42 | Three steps, resumable, skip/edit, existing installs preserved |
+| Dedicated Settings destination | Implemented in open PR #42 | Native toolbar gear; content still WebView-rendered |
+| App notification permission control | Implemented in open PR #42 | Permission status and user-triggered request; no startup prompt |
+| MT5 Auto Journal Settings | Implemented in open PR #42 | Listener permission and ingestion toggle separate; disabled listener stops queueing |
+| Health Connect sleep import | Not implemented | Issue #46; manual sleep logging remains |
+
+CI on validated head `b80ac055...`: JavaScript, Android Debug, Web PWA and CodeQL all PASS. Device QA is pending.
