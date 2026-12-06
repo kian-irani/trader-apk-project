@@ -131,7 +131,7 @@ public class MainActivity extends Activity {
         content.addView(nativeReportsDashboard, new FrameLayout.LayoutParams(-1, -1));
         nativeSettingsDashboard = new NativeSettingsDashboard(this, new NativeSettingsDashboard.Listener() {
             @Override public void onRequestAppNotifications() { askNotifications(); }
-            @Override public void onOpenMtNotificationAccess() { openAccess(); }
+            @Override public void onOpenMtNotificationAccess() { openNotificationAccessSettings(); }
             @Override public void onAutoJournalChanged(boolean enabled) {
                 setAutoJournalEnabledNative(enabled);
                 evaluateApp("window.TraderApp&&window.TraderApp.setMtAutoJournalEnabled(" + enabled + ")");
@@ -648,6 +648,14 @@ public class MainActivity extends Activity {
                 error -> sendHealthConnectStatus("error", "بررسی مجوز ناموفق بود: " + error));
     }
 
+    private void openNotificationAccessSettings() {
+        try {
+            startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
+        } catch (Exception error) {
+            Toast.makeText(this, "بازکردن تنظیمات دسترسی اعلان‌ها ممکن نشد.", Toast.LENGTH_SHORT).show();
+        }
+    }
+
     private void openHealthConnectSettings() {
         Intent intent;
         if (Build.VERSION.SDK_INT >= 34) {
@@ -856,7 +864,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void openAccess() {
-            startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
+            runOnUiThread(() -> MainActivity.this.openNotificationAccessSettings());
         }
 
         @JavascriptInterface
