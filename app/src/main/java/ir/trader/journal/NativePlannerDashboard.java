@@ -1,22 +1,30 @@
 package ir.trader.journal;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
-/** Read-only native overview of today's existing planner schedule. */
+/** Native overview of today's planner schedule with completion backed by existing WebView storage. */
 public final class NativePlannerDashboard extends ScrollView {
+    public interface OnPlannerDoneListener {
+        void onSetDone(String taskKey, boolean done);
+    }
+
     private final int ink = Color.rgb(232, 239, 245);
     private final int muted = Color.rgb(151, 169, 184);
     private final int surface = Color.rgb(23, 36, 49);
@@ -26,10 +34,14 @@ public final class NativePlannerDashboard extends ScrollView {
     private final TextView summary;
     private final TextView empty;
     private final Runnable onDetails;
+    private final OnPlannerDoneListener onDone;
+    private final List<CheckBox> doneBoxes = new ArrayList<>();
+    private String lastSnapshot = "";
 
-    public NativePlannerDashboard(Context context, Runnable onDetails) {
+    public NativePlannerDashboard(Context context, Runnable onDetails, OnPlannerDoneListener onDone) {
         super(context);
         this.onDetails = onDetails;
+        this.onDone = onDone;
         setFillViewport(true);
         setBackgroundColor(Color.rgb(11, 20, 32));
         setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
@@ -59,11 +71,10 @@ public final class NativePlannerDashboard extends ScrollView {
         root.addView(taskList, params(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
         empty = text("برای امروز فعالیتی در برنامه ثبت نشده است.", 13, muted, false);
         empty.setGravity(Gravity.CENTER);
-        taskList.addView(empty, params(LayoutParams.MATCH_PARENT, dp(70)));
 
         LinearLayout note = card(context);
         TextView noteTitle = text("مدیریت برنامه", 14, ink, true);
-        TextView noteBody = text("برای افزودن یا ویرایش فعالیت‌ها، تغییر وضعیت، تعویق و مشاهده نمای هفتگی وارد جزئیات شو.", 12, muted, false);
+        TextView noteBody = text("برای افزودن یا ویرایش فعالیت‌ها، تغییر وضعیت‌های دیگر و مشاهده نمای هفتگی وارد جزئیات شو.", 12, muted, false);
         note.addView(noteTitle, params(LayoutParams.MATCH_PARENT, dp(28)));
         note.addView(noteBody, params(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
         root.addView(note, params(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
@@ -84,26 +95,46 @@ public final class NativePlannerDashboard extends ScrollView {
 
     public void update(String json) {
         try {
-            JSONObject data = new JSONObject(json == null ? "{}" : json);
-            date.setText(value(data, "date", "—"));
+            if (json == null || json.length() > 16384 || json.equals(lastSnapshot)) return;
+            JSONObject data = new JSONObject(json);
             JSONArray tasks = data.optJSONArray("tasks");
             int count = tasks == null ? 0 : tasks.length();
             int active = data.optInt("activeIndex", -1);
-            summary.setText(count == 0 ? "۰ فعالیت برنامه‌ریزی‌شده" : NumberFormat.getInstance(new Locale("fa", "IR")).format(count) + " فعالیت برنامه‌ریزی‌شده");
-            taskList.removeAllViews();
-            if (count == 0) {
-                taskList.addView(empty, params(LayoutParams.MATCH_PARENT, dp(70)));
-                return;
-            }
+            if (count > 40 || active < -1 || active >= count
+                    || data.optString("date", "").length() > 40) return;
             for (int i = 0; i < count; i++) {
                 JSONObject task = tasks.optJSONObject(i);
-                if (task == null) continue;
+                if (task == null || task.optString("key", "").trim().isEmpty()
+                        || task.optString("key", "").length() > 160
+                        || task.optString("time", "").length() > 32
+                        || task.optString("title", "").length() > 100
+                        || task.optString("detail", "").length() > 180
+                        || !validStatus(task.optString("status", "planned"))) return;
+            }
+
+            lastSnapshot = json;
+            date.setText(value(data, "date", "—"));
+            taskList.removeAllViews();
+            doneBoxes.clear();
+            if (count == 0) {
+                taskList.addView(empty, params(LayoutParams.MATCH_PARENT, dp(70)));
+                refreshSummary();
+                return;
+            }
+
+            for (int i = 0; i < count; i++) {
+                JSONObject task = tasks.optJSONObject(i);
+                String key = value(task, "key", "");
+                String status = value(task, "status", "planned");
+                boolean done = "done".equals(status);
+                boolean current = i == active && !done;
                 LinearLayout item = card(getContext());
-                boolean current = i == active;
                 if (current) item.setBackground(round(Color.rgb(29, 62, 65), 16));
+
                 TextView time = text(value(task, "time", "—"), 11, current ? accent : muted, true);
                 time.setTextDirection(View.TEXT_DIRECTION_LTR);
-                TextView title = text(value(task, "title", "فعالیت بدون عنوان"), 14, ink, true);
+                TextView title = text(value(task, "title", "فعالیت بدون عنوان"), 14,
+                        done ? muted : ink, true);
                 String detailText = value(task, "detail", "");
                 item.addView(time, params(LayoutParams.MATCH_PARENT, dp(24)));
                 item.addView(title, params(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
@@ -111,14 +142,67 @@ public final class NativePlannerDashboard extends ScrollView {
                     item.addView(text(detailText, 11, muted, false),
                             params(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
                 }
-                if (current) item.addView(text("در حال انجام", 10, accent, true),
-                        params(LayoutParams.MATCH_PARENT, dp(22)));
+                if (current) {
+                    item.addView(text("در حال انجام", 10, accent, true),
+                            params(LayoutParams.MATCH_PARENT, dp(22)));
+                } else if (done) {
+                    item.addView(text("انجام‌شده", 10, accent, true),
+                            params(LayoutParams.MATCH_PARENT, dp(22)));
+                } else if (!"planned".equals(status)) {
+                    item.addView(text(statusLabel(status), 10, muted, true),
+                            params(LayoutParams.MATCH_PARENT, dp(22)));
+                }
+
+                CheckBox complete = new CheckBox(getContext());
+                complete.setText("انجام شد");
+                complete.setTextSize(12);
+                complete.setTextColor(done ? accent : ink);
+                complete.setTextDirection(View.TEXT_DIRECTION_RTL);
+                complete.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+                complete.setMinHeight(dp(42));
+                complete.setButtonTintList(ColorStateList.valueOf(accent));
+                complete.setChecked(done);
+                complete.setOnCheckedChangeListener((button, checked) -> {
+                    button.setTextColor(checked ? accent : ink);
+                    refreshSummary();
+                    if (onDone != null) onDone.onSetDone(key, checked);
+                });
+                doneBoxes.add(complete);
+                item.addView(complete, params(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+
                 LinearLayout.LayoutParams ip = params(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
                 ip.bottomMargin = dp(8);
                 taskList.addView(item, ip);
             }
+            refreshSummary();
         } catch (Exception ignored) {
             // Keep the last valid schedule if a malformed snapshot arrives.
+        }
+    }
+
+    private void refreshSummary() {
+        int done = 0;
+        for (CheckBox box : doneBoxes) if (box.isChecked()) done++;
+        int total = doneBoxes.size();
+        summary.setText(NumberFormat.getInstance(new Locale("fa", "IR")).format(total)
+                + " فعالیت · " + NumberFormat.getInstance(new Locale("fa", "IR")).format(done)
+                + " انجام‌شده");
+        empty.setVisibility(total == 0 ? View.VISIBLE : View.GONE);
+    }
+
+    private boolean validStatus(String status) {
+        return "planned".equals(status) || "started".equals(status) || "done".equals(status)
+                || "skipped".equals(status) || "cancelled".equals(status)
+                || "rescheduled".equals(status);
+    }
+
+    private String statusLabel(String status) {
+        switch (status) {
+            case "started": return "شروع‌شده";
+            case "skipped": return "ردشده";
+            case "cancelled": return "لغوشده";
+            case "rescheduled": return "نیازمند زمان‌بندی مجدد";
+            default: return "برنامه‌ریزی‌شده";
         }
     }
 
