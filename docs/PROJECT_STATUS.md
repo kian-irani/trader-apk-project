@@ -1,16 +1,16 @@
 # وضعیت فعلی پروژه
 
-## وضعیت بازطراحی Native — NATIVE-01 تکمیل شد
+## وضعیت بازطراحی Native — NATIVE-01 تکمیل شد؛ NATIVE-02 در حال اجرا
 
 - تصمیم معماری در [ADR-0001](adr/ADR-0001-native-android-architecture.md) ثبت شده است.
 - هدف: Kotlin-first، Jetpack Compose، Navigation بومی، Room، DataStore، Local-first/Offline-first و بدون WebView در Runtime نهایی.
-- Toolchain هدف: JDK 17، Gradle 8.14.8، AGP 8.13.2، Kotlin/Compose Compiler 2.3.0، Compose 1.11.4 stable line، compileSdk 36، targetSdk 36 و minSdk 26.
+- Toolchain هدف: JDK 17، Gradle 8.14.8، AGP 8.13.0، Kotlin/Compose Compiler 2.3.0، Compose 1.11.4 stable line، compileSdk 36، targetSdk 36 و minSdk 26.
 - main در زمان ممیزی هنوز Java + WebView با compileSdk 35 و targetSdk 34 است؛ Gradle Wrapper نیز موجود نیست.
-- PR #42 باز و ادغام‌نشده است؛ CI چهارگانه روی HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e موفق است، اما PR هنوز Hybrid/WebView-backed است و Device QA ندارد.
-- PR #23 باز و ادغام‌نشده است؛ فقط مدل JavaScript تمرین را توسعه می‌دهد و GitHub در زمان ممیزی mergeable=false گزارش می‌کند.
-- PR #55 مستندات تصمیم Native و ADR را نگهداری می‌کند؛ آخرین HEAD کاملاً اعتبارسنجی‌شده پیش از این handoff-update برابر 3749054a18bc3c2e72389c84cca6fce4a926d4d8 بود و Android Debug #47662003586، JavaScript #47662003646 و CodeQL #47662003577 همگی PASS شدند. این Commit فقط شواهد نهایی را ثبت می‌کند؛ CI آن باید روی HEAD جدید بررسی شود.
+- PR #42 باز اما به‌عنوان نمونه Hybrid برای انتقال انتخابی منطق نگهداری می‌شود؛ ادغام مستقیم ممنوع است؛ CI چهارگانه روی HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e موفق است، اما PR هنوز Hybrid/WebView-backed است و Device QA ندارد.
+- PR #23 باز اما Deferred است؛ مدل JavaScript آن مستقیماً وارد معماری Native نمی‌شود؛ فقط مدل JavaScript تمرین را توسعه می‌دهد و GitHub در زمان ممیزی mergeable=false گزارش می‌کند.
+- PR #55 با Squash Merge ادغام شد؛ Merge SHA برابر `cb712c5d68d7d8b951945dc78cffc2f2f08e028b` است. CI روی همین SHA: Android Debug #47662541904 PASS، JavaScript Tests #47662541951 PASS و CodeQL Java/Kotlin + JavaScript #47662541942 PASS.
 - Issue #48 اصلاحات کد opt-in و حفظ صف را در PR #42 دریافت کرده، اما هنوز باز است تا QA مالک محصول انجام شود. Issueهای #49 تا #52 باز و در تسک‌های Native مربوط پیگیری می‌شوند؛ #53 مربوط به PWA Deferred است.
-- NATIVE-01 Done؛ تسک بعدی NATIVE-02: افزودن Gradle Wrapper 8.14.8، AGP 8.13.2، Kotlin/Compose 2.3.0 و Compose 1.11.4 foundation، Theme، RTL و Navigation بومی.
+- NATIVE-01 Done؛ تسک بعدی NATIVE-02: افزودن Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin/Compose 2.3.0 و Compose 1.11.4 foundation، Theme، RTL و Navigation بومی.
 
 آخرین بازبینی مستندات: 2026-12-06
 
@@ -21,7 +21,7 @@
 - فاز فعال: PHASE 29؛ NATIVE-01 (ممیزی و ADR-0001) تکمیل شده و NATIVE-02 تسک بعدی است.
 - Web/PWA و توسعه قابلیت‌های آن Deferred/P3 است.
 - PR #42 و #23 باز و ادغام‌نشده‌اند؛ پس از ممیزی NATIVE-01، تصمیم ADR-0001 عدم ادغام مستقیم و انتقال انتخابی منطق مستقل است.
-- آخرین main بررسی‌شده: `ffb723326d4034d22db843dac9942ffba5495aec`. CIهای Android `47646386175`، JavaScript `47646386138` و CodeQL `47646386137` روی همین SHA PASS بوده‌اند؛ این نتایج Native بودن محصول را اثبات نمی‌کنند.
+- آخرین main بررسی‌شده پس از ادغام PR #55: `cb712c5d68d7d8b951945dc78cffc2f2f08e028b`. CIهای Android `47662541904`، JavaScript `47662541951` و CodeQL `47662541942` روی همین SHA PASS بوده‌اند؛ این نتایج Native بودن محصول را اثبات نمی‌کنند.
 
 آخرین بازبینی مستندات: 2026-12-06
 

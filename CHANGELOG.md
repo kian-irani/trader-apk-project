@@ -1,5 +1,7 @@
 ## Unreleased
-- Completed NATIVE-01 architecture audit and ADR-0001: Kotlin/Compose target, JDK 17, Gradle 8.14.8, AGP 8.13.2, Kotlin/Compose 2.3.0, Compose 1.11.4 stable line, SDK 36, reuse/rewrite/defer decisions and PR #42/#23 disposition; clarified legacy-vs-Native status in project docs.
+- Established `main` as the sole canonical integration/release branch; task branches are short-lived, PR-only and Squash Merged, with safe automatic deletion after merge.
+- Began NATIVE-02: selected the supported Android/Compose toolchain and started the Kotlin/Compose foundation, Persian RTL theme, native navigation shell and wrapper-based CI.
+- Completed NATIVE-01 architecture audit and ADR-0001: Kotlin/Compose target, JDK 17, Gradle 8.14.8, AGP 8.13.0, Kotlin/Compose 2.3.0, Compose 1.11.4 stable line, SDK 36, reuse/rewrite/defer decisions and PR #42/#23 disposition; clarified legacy-vs-Native status in project docs.
 - Replaced obsolete APK setup instructions with a verified legacy-preview warning, release checksum and explicit MT5 Notification Listener safety guidance; no Native Preview is published yet.
 - Reset product direction to a comprehensive Native Android application; WebView/HTML/JavaScript and Web/PWA are no longer the target architecture and Web/PWA work is deferred.
 - Added PHASE 29 and prioritized NATIVE-01..15 tasks for architecture, native foundation, onboarding/settings/permissions, data, life and trading modules, MT5 read-only, backup, analytics, QA and WebView retirement.

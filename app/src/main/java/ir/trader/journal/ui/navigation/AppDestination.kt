@@ -1,0 +1,21 @@
+package ir.trader.journal.ui.navigation
+
+enum class AppDestination(
+    val route: String,
+    val label: String,
+    val glyph: String,
+) {
+    TODAY("today", "امروز", "⌂"),
+    PLANNER("planner", "برنامه", "▦"),
+    CHECKLIST("checklist", "چک‌لیست", "✓"),
+    TRADING("trading", "ترید", "↗"),
+    REPORTS("reports", "گزارش", "▤"),
+    SETTINGS("settings", "تنظیمات", "⚙");
+
+    companion object {
+        val primary: List<AppDestination> = listOf(TODAY, PLANNER, CHECKLIST, TRADING, REPORTS)
+
+        fun fromRoute(route: String?): AppDestination =
+            entries.firstOrNull { it.route == route } ?: TODAY
+    }
+}
