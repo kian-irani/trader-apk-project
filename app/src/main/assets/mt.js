@@ -48,8 +48,8 @@ function apply(st,items){
   if(p.kind==='modify'){
    const c=st.open.filter(q=>mine(q)&&q.sym===p.sym&&q.dir===p.dir&&same(q.vol,p.vol));
    const exact=c.filter(q=>same(q.sl,p.osl)&&same(q.tp,p.otp)),near=c.filter(q=>(p.osl&&same(q.sl,p.osl))||(p.otp&&same(q.tp,p.otp)));
-   const q=exact[0]||near[0]||(c.length===1?c[0]:null);
-   if(!q){log(0,c.length?'چند پوزیشن مشابه؛ تغییر اعمال نشد':'پوزیشن این تغییر پیدا نشد');continue}
+   const q=exact.length===1?exact[0]:exact.length>1?null:near.length===1?near[0]:near.length>1?null:c.length===1?c[0]:null;
+   if(!q){log(0,c.length?'چند پوزیشن مشابه؛ تغییر اعمال نشد و نیازمند بررسی است':'پوزیشن این تغییر پیدا نشد');continue}
    const missed=!same(q.sl,p.osl)||!same(q.tp,p.otp);if(missed&&!q.flags.includes('یک تغییر قبلی دیده نشده'))q.flags.push('یک تغییر قبلی دیده نشده');
    if(!q.sl0){const first=p.osl||p.sl;if(first){q.sl0=first;q.flags.push('حد ضرر بعد از ورود گذاشته شد')}}
    if(!q.tp0)q.tp0=p.otp||p.tp;
@@ -57,12 +57,14 @@ function apply(st,items){
    q.sl=p.sl;q.tp=p.tp;q.moves++;log(1,'SL/TP به‌روز شد'+(wide?' (حد ضرر دورتر شد!)':''));continue}
   // exit: a deal with profit closes a position of the opposite direction
   const pdir=p.dir==='Buy'?'Sell':'Buy';
-  const fits=q=>!p.profit||Math.sign((p.price-q.en)*sg(q.dir))===Math.sign(p.profit)||same(q.en,p.price);
+  const fits=q=>p.profit===null||p.profit===0||Math.sign((p.price-q.en)*sg(q.dir))===Math.sign(p.profit)||same(q.en,p.price);
   let c=st.open.filter(q=>mine(q)&&q.sym===p.sym&&q.dir===pdir);
-  const good=c.filter(fits);if(good.length)c=good; // commission is not in profit text, so sign is a hint only
-  const q=c.find(q=>same(q.vol,p.vol))||c.find(q=>q.vol>p.vol)||c[0];
+  const good=c.filter(fits);if(good.length)c=good; // profit sign is only a hint because commission may affect the final amount
+  const exactVolume=c.filter(q=>same(q.vol,p.vol));
+  const largerVolume=c.filter(q=>q.vol>p.vol+1e-9);
+  const q=exactVolume.length===1?exactVolume[0]:exactVolume.length>1?null:largerVolume.length===1?largerVolume[0]:largerVolume.length>1?null:c.length===1?c[0]:null;
   const out={deal:p.deal,exit:p.price,profit:p.profit,cur:p.cur,tc:x.time,sym:p.sym,dir:pdir,vol:p.vol,acct:tail,server:x.title||''};
-  if(!q){st.wait.push(out);log(0,'خروج دیده شد ولی ورودش ثبت نشده؛ تکمیل کن');continue}
+  if(!q){st.wait.push(out);log(0,c.length?'چند پوزیشن مشابه؛ خروج به بررسی دستی نیاز دارد و اعمال نشد':'خروج دیده شد ولی ورودش ثبت نشده؛ تکمیل کن');continue}
   const part=Math.min(p.vol,q.vol),flags=q.flags.slice();
   if(c.filter(z=>same(z.vol,p.vol)).length>1)flags.push('چند پوزیشن مشابه باز بود؛ بررسی کن');
   if(p.vol>q.vol+1e-9)flags.push('حجم خروج از پوزیشن بیشتر است؛ بررسی کن');
