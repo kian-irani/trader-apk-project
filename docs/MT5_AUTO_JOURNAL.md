@@ -55,3 +55,15 @@ Automated coverage:
 - Android JUnit, JavaScript and CodeQL must pass on the final PR head before this subtask is marked complete.
 
 Limit: Android `SharedPreferences.commit()` reports success/failure but does not expose a recoverable reason. The UI therefore reports a generic storage failure, not a guessed cause such as low disk space.
+
+
+## Conservative position reconciliation — P1 #49
+
+Close and position-modification events must not mutate a position unless candidate selection is unique:
+- A modification may use one exact previous-SL/TP candidate, one unique near candidate, or the sole matching open position. Multiple exact/near candidates are ambiguous and are not changed.
+- A close may use one unique exact-volume candidate, one unique larger-volume candidate for a partial close, or the sole matching position. Multiple candidates at the selected priority are ambiguous.
+- Zero-profit closes do not use profit sign as a direction filter; the direction and unique volume match still have to identify one position.
+- An ambiguous or unmatched close is held in the existing wait/review queue. It must not reduce open volume, create a closed-trade record, or contribute R/statistics.
+- A unique partial close reduces only the matched position's remaining volume.
+
+Regression tests cover duplicate exact-volume positions, ambiguous modifications, multiple partial-close candidates and a unique zero-profit close. These tests are not considered passed until JavaScript CI runs on the final PR head.
