@@ -10,14 +10,14 @@ Last reviewed: 2026-12-06
 - Legacy WebView/Java/JavaScript remains as a transition/reference surface. No new product features should be built there.
 - PR #63 (Room schema CI preflight) and PR #64 (systemic CI/toolchain/quality guardrails) are merged.
 - PR #64 exact-head CI passed: Android unit tests, Android Lint, Debug APK, Room schema and Native privacy guards; legacy JS regression, JavaScript syntax and actionlint also passed.
-- The main-push CI run on commit `74ee43bf59132d67cd552c3973f50ab5c18cab6f` passed Android Debug + Room schema and legacy regression/actionlint. CodeQL Java/Kotlin was still running at the last checkpoint; do not mark it complete until its run concludes.
+- The main-push CI run on commit `74ee43bf59132d67cd552c3973f50ab5c18cab6f` passed both jobs: Android Debug + Room schema and legacy regression/actionlint. Both CodeQL jobs (Java/Kotlin and JavaScript/TypeScript) also passed.
 - The Maven mirror and explicit Robolectric runtime repository resolved the previous HTTP 429 failure in the PR run.
-- Safe cleanup deleted the merged SYS-01 branch. The remaining 43 refs include main; the new cleanup automation will sweep branches fully contained in main after every main push while preserving protected branches, open-PR heads and branches with unique commits.
+- Safe cleanup deleted the merged SYS-01 branch. There were 44 refs including main after opening the hygiene follow-up branch. This PR changes cleanup to sweep fully merged refs after every main push while preserving main, protected branches, open-PR heads and branches with unique commits.
 - Main is still not protected. The connected GitHub integration has no repository Administration permission and cannot read or change branch protection/rulesets.
 - No physical-device QA or signed production release is claimed.
 
 ## Milestones
-- M0 — Process/build/CI reliability: CI stabilization and SYS-01 merged; final CodeQL and repository governance verification remain.
+- M0 — Process/build/CI reliability: CI stabilization, SYS-01, main CI and both CodeQL analyses passed. Automatic branch hygiene is in this follow-up PR; main protection remains owner action.
 - NATIVE-02 — Native shell/toolchain: DONE.
 - NATIVE-04 — Room/DataStore foundation: DONE.
 - NATIVE-03 — Welcome, onboarding, settings and Permission Center: READY, P0.
@@ -42,4 +42,4 @@ Last reviewed: 2026-12-06
 Biometric lock, today widget, Jalali calendar display, weekly review, CSV export, additional broker formats, Health Connect, personal finance, nutrition and assistant features.
 
 ## Next step
-Complete branch-hygiene automation: make the safe cleanup sweep run on each main push and validate its safety guards; verify main CI and CodeQL. Then start NATIVE-03. Main branch protection remains an owner-only repository setting.
+Merge the branch-hygiene follow-up after exact-head CI passes; verify its main-push cleanup run and branch inventory. Then start NATIVE-03. Main branch protection remains an owner-only repository setting.
