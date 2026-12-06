@@ -128,3 +128,5 @@
 - Home، Trading و Reports همچنان داشبوردهای خلاصه فقط‌خواندنی‌اند؛ فرم‌ها و CRUD در WebView باقی مانده‌اند.
 - CI روی head فعلی PR #33 و Device QA هنوز pending است.
 
+
+| Native toggle failure handling | پیاده‌سازی در شاخه PR؛ CI/Device QA pending | نتیجه ذخیره بررسی می‌شود؛ در شکست، checkbox وب/Native rollback و پیام خطا نمایش داده می‌شود |
