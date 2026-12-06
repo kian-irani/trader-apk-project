@@ -335,3 +335,9 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - Device/Emulator QA: NOT RUN؛ RTL، اندازه کوچک، scrolling، touch target، Back، دسترس‌پذیری، نصب/ارتقا و حفظ داده باید جداگانه بررسی شوند.
 - هیچ نتیجه Build/Test/CodeQL یا Artifact جدیدی برای head فعلی ادعا نمی‌شود.
 
+
+## Native Checklist interaction — 2026-12-06
+
+- tests/static-assets.js اکنون CheckBox واقعی، callback محدود، group id/index، dispatch رویداد change، refresh شمارنده و عدم ایجاد storage مستقل را assert می‌کند.
+- JavaScript Tests و Android Debug Build باید روی head نهایی PR #33 اجرا شوند؛ PR Draft است و check-run جدید برای این تغییرات هنوز ثبت نشده.
+- Device QA برای کلیک، حفظ scroll، بازگشت Back، تغییر هم‌زمان WebView/Native و حفظ localStorage اجرا نشده است.
