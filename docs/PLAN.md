@@ -1041,6 +1041,8 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 - [ ] بازپخش `getActiveNotifications()` در `onListenerConnected` حذف یا با dedupe پایدار محافظت شود؛ رویداد قدیمی نباید با reconnect دوباره وارد صف شود.
 - [ ] کلید dedupe پایدار بر پایه package، notification key/id/tag، زمان/شناسه رویداد و شناسه deal/order ساخته و نگهداری شود؛ تکرار همان deal/order حتی با فاصله بیش از ۶۰ ثانیه حذف شود.
 - [ ] نتیجه `SharedPreferences.commit()` بررسی شود؛ storage failure و queue-full به‌صورت قابل مشاهده گزارش شوند و قدیمی‌ترین رکوردها بی‌صدا حذف نشوند.
+- [ ] **MT5-49.2 — حفظ صف در overflow و گزارش شکست ذخیره‌سازی:** سقف صف فقط backpressure ایجاد کند؛ رکورد قدیمی حذف نشود؛ نتیجه‌های ADDED/DUPLICATE/QUEUE_FULL/STORAGE_FAILURE تفکیک شوند؛ شکست commit و خطای parse/storage اعلان قابل مشاهده داشته باشد؛ تست policy و static regression اضافه شود.
+- [ ] **MT5-49.3 — تطبیق محافظه‌کارانه close/modify:** در `mt.js` فقط یک candidate معتبر مجاز به mutation باشد؛ partial/zero-profit/hedged/out-of-order و duplicate cases به Needs Review بروند و هیچ R/statistics جعلی تولید نشود.
 - [ ] در `mt.js` تطبیق close/modify فقط وقتی انجام شود که دقیقاً یک candidate معتبر وجود دارد؛ هر ambiguity باید به Needs Review برود و R/statistics جعلی تولید نکند.
 - [ ] تست‌ها: reconnect replay، event تکراری با فاصله بیش از ۶۰ ثانیه، duplicate deal/order، package spoof، چند پوزیشن hedged، partial close، zero-profit close، out-of-order، queue overflow و storage failure.
 - [ ] راهنمای package allowlist، dedupe، رفتار queue-full و reconciliation دستی در docs/MT5_AUTO_JOURNAL.md و docs/BUILD_AND_TEST.md ثبت شود.
