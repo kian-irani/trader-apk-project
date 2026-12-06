@@ -448,3 +448,12 @@ assert.match(healthManifest, /android\.permission\.health\.READ_SLEEP/, 'Manifes
 assert.match(webHtml, /id="healthConnectAuto"/, 'Settings must expose an opt-in foreground Health Connect sync toggle');
 assert.match(webHtml, /cfg\.healthConnectAutoSync&&cfg\.healthConnectLastSync!==dk\(Date\.now\(\)\)/, 'Health Connect auto sync must be opt-in and limited to once per local day');
 assert.match(webHtml, /Native\.importHealthSleep\(\)/, 'Health Connect import must be triggered through the native bridge');
+
+const nativeSettingsSource = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeSettingsDashboard.java', 'utf8');
+assert.match(nativeSettingsSource, /class NativeSettingsDashboard extends ScrollView/, 'Android Settings must be a native screen, not a WebView section');
+assert.match(androidShell, /boolean showNativeSettings = currentSection == 10/, 'Android shell must route Settings to the native dashboard');
+assert.match(androidShell, /nativeSettingsDashboard\.setVisibility\(showNativeSettings \? View\.VISIBLE : View\.GONE\)/, 'Native Settings dashboard must be shown for the Settings destination');
+assert.match(nativeSettingsSource, /onAutoJournalChanged/, 'Native Settings Auto Journal switch must be actionable');
+assert.match(nativeSettingsSource, /onHealthAutoSyncChanged/, 'Native Settings Health auto-sync switch must be actionable');
+assert.match(webHtml, /setMtAutoJournalEnabled:enabled/, 'Native and WebView Auto Journal settings must share one state update');
+assert.match(webHtml, /setHealthConnectAutoSync:enabled/, 'Native and WebView Health auto-sync settings must share one state update');
