@@ -88,3 +88,15 @@
 | CodeQL | CI سبز | Java/Kotlin و JavaScript/TypeScript؛ جزئیات alert باید در Security tab بازبینی شوند |
 | Dependency Review | محدودیت مستند | GitHub Dependency Graph برای این مخزن فعال/پشتیبانی‌شده نیست؛ با اضافه‌شدن dependency بازبینی شود |
 | Progress reporting policy | ثبت‌شده در Plan و Agent Skill | گزارش پس از هر ۳ تسک و پایان فاز؛ بازبینی مداوم Plan و ثبت بدهی فنی |
+
+
+## PHASE 29 — Native Planner
+
+| قابلیت | وضعیت | مسیر/محدودیت |
+|---|---|---|
+| نمای Native برنامه امروز | پیاده‌سازی و CI سبز | `NativePlannerDashboard.java`؛ snapshot از برنامه واقعی |
+| نمایش فعالیت جاری و تعداد برنامه | پیاده‌سازی | داده از Planner موجود؛ متن شمارنده فارسی |
+| مدیریت فعالیت‌ها و نمای هفتگی | حفظ‌شده در WebView | از دکمه جزئیات باز می‌شود؛ CRUD و storage فعلی حفظ شده |
+| Back navigation | پیاده‌سازی و تست ایستا | جزئیات ← Native Planner ← خانه |
+| QA واقعی Native Planner | باز | نیازمند نصب و آزمون روی گوشی/شبیه‌ساز |
+| انتشار وب GitHub Pages | مسدود | Deploy run `47581287425` در configure-pages به علت Pages site ناموجود/عدم مجوز ایجاد شکست خورد |
