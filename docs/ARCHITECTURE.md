@@ -177,3 +177,8 @@ Artifact `TraderJournal-APK` ID `15980692770`, run `47634124189`, expires `2026-
 ## Native Settings sleep navigation — 2026-12-06
 
 `MainActivity.openSleepSettings()` must reveal editable Home details before attempting to scroll to the sleep form. The former call to `navigateToSection(0)` reset `showingHomeDetails` and kept the WebView hidden behind Native Home. PR #42 now sets the detail state and calls `updateNativeNavigation(0)` directly, then navigates the WebView to Home and scrolls to `.sleep-panel`. Native Home remains the default unless the user explicitly opens details. Static regression assertions were added; latest-head CI and device QA remain pending.
+
+
+## MT5 notification package trust boundary — P1 #49
+
+`MtListener` delegates package acceptance to `MtNotificationPackagePolicy`. Only the official MetaQuotes Android package IDs `net.metaquotes.metatrader5` and `net.metaquotes.metatrader4` are accepted. Broker-branded variants are not accepted by substring or display name; a new package must be independently verified and explicitly added with a regression test. Unit coverage is in `MtNotificationPackagePolicyTest`. Exact-head CI on `14107bab29fc2c34595edf3ba6eb819738f49f8b` passed. This is only the first slice of P1 #49; dedupe, queue failure handling and event reconciliation remain open.

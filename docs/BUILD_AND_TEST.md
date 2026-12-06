@@ -440,3 +440,15 @@ Validated code SHA `ed0fac420df3deb64121e136a4f29011093c3358` on PR #42:
 - Test APK artifact `15982494991`; SHA-256 `8da572abeaf62b8945e35a5a7261db5fceba5974a7a9869dc05fb8d846b1f14c`; expires `2026-12-20T10:41:40Z`.
 
 The artifact is a CI Debug APK only, not a Preview or Production release. Physical-device QA for fresh install/upgrade, restart persistence, permission/switch independence and explicit queue clearing remains pending on the owner's Samsung Galaxy A53.
+
+
+## Exact-head validation — P0 #48 + P1 #49 package allowlist — 2026-12-06
+
+Validated branch HEAD `14107bab29fc2c34595edf3ba6eb819738f49f8b`:
+- JavaScript Tests run [47640258623](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258623) — PASS.
+- Web PWA Validation run [47640258630](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258630) — PASS.
+- Android Debug/JUnit/APK run [47640258571](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258571) — PASS, including Auto Journal consent and official MT4/MT5 package policy tests.
+- CodeQL run [47640258577](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258577) — PASS for Java/Kotlin and JavaScript/TypeScript.
+- Debug APK artifact [15983653065](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258571), SHA-256 `58dfa1bc13b05dc870c91312c1caae9c9f8b15379ed2c98a03731d25113ea1f3`, expires `2026-12-20T10:48:28Z`.
+
+The artifact is a CI Debug APK, not a public Preview or Production release. Physical-device QA remains pending. P1 #49 is partially implemented: exact official package allowlisting is covered; persistent dedupe, reconnect replay, queue/storage failure and ambiguous event matching are not yet complete.

@@ -36,3 +36,8 @@ The listener accepts only the official MetaQuotes Android package IDs:
 - MetaTrader 4: `net.metaquotes.metatrader4`
 
 Broker names and trading servers inside the official MetaTrader app do not change its Android package ID. Broker-branded or third-party MetaTrader builds are not accepted by substring matching; add a variant only after its exact package ID is verified and reviewed.
+
+
+## Package allowlist validation — 2026-12-06
+
+The Android listener now uses `MtNotificationPackagePolicy` rather than substring matching. The accepted package IDs are exactly `net.metaquotes.metatrader5` (MT5) and `net.metaquotes.metatrader4` (MT4). `MtNotificationPackagePolicyTest` verifies these official IDs and rejects unrelated package names. Broker-branded builds remain unsupported unless their exact Android package ID is verified and explicitly reviewed. This completes only the package-filter subtask of Issue #49; event dedupe, reconnect replay protection, queue reliability and ambiguous trade-event reconciliation remain open.
