@@ -1,6 +1,7 @@
 package ir.trader.journal.ui.planner
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -171,11 +172,12 @@ private fun DateSelector(date: LocalDate, today: LocalDate, onChange: (LocalDate
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 (0..6).forEach { offset ->
                     val day = weekStart.plusDays(offset.toLong())
-                    TextButton(onClick = { onChange(day) }, modifier = Modifier.weight(1f)) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.forLanguageTag("fa-IR")))
-                            Text(day.dayOfMonth.toString(), fontWeight = if (day == date) FontWeight.Bold else FontWeight.Normal)
-                        }
+                    Column(
+                        modifier = Modifier.weight(1f).clickable { onChange(day) }.padding(vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.forLanguageTag("fa-IR")))
+                        Text(day.dayOfMonth.toString(), fontWeight = if (day == date) FontWeight.Bold else FontWeight.Normal)
                     }
                 }
             }
