@@ -185,3 +185,11 @@ gradle --no-daemon clean assembleDebug
 ## روش‌های همگام‌سازی خواب (شاخه توسعه)
 
 کاربر می‌تواند خواب را دستی وارد کند یا پس از اعطای READ_SLEEP، همگام‌سازی خودکار هنگام بازشدن/بازگشت برنامه را فعال کند. این همگام‌سازی فقط در حالت foreground و حداکثر روزی یک بار اجرا می‌شود؛ سرویس پس‌زمینه وجود ندارد. تغییر جدید هنوز منتظر CI و تست گوشی است و در APK منتشرشده نیست.
+
+
+### Native Settings dashboard (PR #42)
+- Added fully native RTL Android Settings screen with live permission states and actionable controls for app notifications, MT5 Auto Journal and Health Connect.
+- Kept HTML Settings fallback for Web/PWA.
+- Fixed fresh-install onboarding visibility over Native Home and Native shell restoration on finish/skip.
+- CI on `a74a2e689cc5454c83b0c389984139202897d3aa`: JS `47634124197`, Android `47634124189`, Web PWA `47634124208`, CodeQL `47634124188` — all PASS.
+- Test artifact `15980692770`; device QA pending. No public Preview release.
