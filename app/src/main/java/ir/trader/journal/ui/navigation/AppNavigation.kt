@@ -15,7 +15,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
@@ -25,34 +28,54 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import ir.trader.journal.data.TraderAppContainer
+import ir.trader.journal.domain.model.AppSettings
+import ir.trader.journal.ui.onboarding.OnboardingScreen
+import ir.trader.journal.ui.onboarding.SettingsScreen
+import kotlinx.coroutines.launch
 
 @Composable
-fun AppNavigation() {
+fun AppNavigation(container: TraderAppContainer) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val current = AppDestination.fromRoute(backStackEntry?.destination?.route)
+    val settings by container.settings.settings.collectAsState(initial = AppSettings())
+    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(settings.hasCompletedOnboarding, current) {
+        if (settings.hasCompletedOnboarding && current == AppDestination.ONBOARDING) {
+            navController.navigate(AppDestination.TODAY.route) {
+                popUpTo(AppDestination.ONBOARDING.route) { inclusive = true }
+                launchSingleTop = true
+            }
+        }
+    }
 
     Scaffold(
         topBar = {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "دستیار زندگی و ترید",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onBackground,
-                )
-                if (current != AppDestination.SETTINGS) {
-                    TextButton(onClick = { navController.navigate(AppDestination.SETTINGS.route) }) {
-                        Text("تنظیمات")
+            if (current != AppDestination.ONBOARDING) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "دستیار زندگی و ترید",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onBackground,
+                    )
+                    if (current == AppDestination.SETTINGS) {
+                        TextButton(onClick = { navController.popBackStack() }) { Text("بازگشت") }
+                    } else {
+                        TextButton(onClick = { navController.navigate(AppDestination.SETTINGS.route) }) {
+                            Text("تنظیمات")
+                        }
                     }
                 }
             }
         },
         bottomBar = {
-            if (current != AppDestination.SETTINGS) {
+            if (current != AppDestination.SETTINGS && current != AppDestination.ONBOARDING) {
                 NavigationBar {
                     AppDestination.primary.forEach { destination ->
                         NavigationBarItem(
@@ -76,10 +99,32 @@ fun AppNavigation() {
     ) { contentPadding ->
         NavHost(
             navController = navController,
-            startDestination = AppDestination.TODAY.route,
+            startDestination = AppDestination.ONBOARDING.route,
             modifier = Modifier.padding(contentPadding).fillMaxSize(),
         ) {
-            AppDestination.entries.forEach { destination ->
+            composable(AppDestination.ONBOARDING.route) {
+                OnboardingScreen(
+                    initial = settings,
+                    onComplete = { completed ->
+                        scope.launch {
+                            container.settings.update { completed }
+                            navController.navigate(AppDestination.TODAY.route) {
+                                popUpTo(AppDestination.ONBOARDING.route) { inclusive = true }
+                                launchSingleTop = true
+                            }
+                        }
+                    },
+                )
+            }
+            composable(AppDestination.SETTINGS.route) {
+                SettingsScreen(
+                    settings = settings,
+                    onSave = { updated ->
+                        scope.launch { container.settings.update { updated } }
+                    },
+                )
+            }
+            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS).forEach { destination ->
                 composable(destination.route) {
                     DestinationPlaceholder(
                         destination = destination,
@@ -110,18 +155,19 @@ private fun DestinationPlaceholder(
         Spacer(modifier = Modifier.height(16.dp))
         Text(
             text = when (destination) {
+                AppDestination.ONBOARDING -> "راه‌اندازی اولیه"
                 AppDestination.TODAY -> "پایه بومی آماده است؛ داشبورد در NATIVE-05 ساخته می‌شود."
                 AppDestination.PLANNER -> "برنامه‌ریز بومی در NATIVE-05 پیاده‌سازی می‌شود."
                 AppDestination.CHECKLIST -> "چک‌لیست و ذخیره‌سازی در NATIVE-05 پیاده‌سازی می‌شوند."
                 AppDestination.TRADING -> "برنامه‌ریز و ژورنال ترید در NATIVE-09 پیاده‌سازی می‌شوند."
                 AppDestination.REPORTS -> "گزارش‌ها و تحلیل‌ها در NATIVE-12 پیاده‌سازی می‌شوند."
-                AppDestination.SETTINGS -> "خوشامدگویی، تنظیمات و مدیریت مجوزها در NATIVE-03 پیاده‌سازی می‌شوند."
+                AppDestination.SETTINGS -> "تنظیمات برنامه"
             },
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
-        if (destination != AppDestination.SETTINGS) {
+        if (destination != AppDestination.SETTINGS && destination != AppDestination.ONBOARDING) {
             Spacer(modifier = Modifier.height(12.dp))
             TextButton(onClick = onOpenSettings) { Text("رفتن به تنظیمات") }
         }
