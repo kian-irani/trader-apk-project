@@ -642,7 +642,7 @@
 
 ### وضعیت همگام‌سازی با main
 - PR #43 مستندات با merge commit `29318e9f068b1bf5799a5e889869e4fac542a417` ادغام شد.
-- شاخه `feat/native-ux-finalization` اکنون نسبت به main یک commit عقب و ۲۹ commit جلو است (`diverged`؛ merge-base `6efeb920fc415b56e4c802d9ad5eb8abb0c9157e`). GitHub در آخرین بررسی PR #42 را `mergeable=false` گزارش کرد.
+- این شمارش (۲۹ جلو) مربوط به snapshot قدیمی است؛ وضعیت زنده در بازبینی 2026-12-06 برابر ۳۷ جلو و ۱ عقب است (`diverged`؛ merge-base `6efeb920fc415b56e4c802d9ad5eb8abb0c9157e`). GitHub در آخرین بررسی PR #42 را `mergeable=false` گزارش کرد.
 - ادغام PR #42 انجام نشود تا اختلاف base بررسی و حل شود؛ تست گوشی واقعی نیز هنوز شرط باز است.
 - آخرین HEAD مستنداتی شاخه در خود PR #42 قابل مشاهده است؛ CI کد/تست روی SHA مشخص‌شده در بالا اجرا شده است.
 
@@ -671,3 +671,13 @@
 - آخرین main: `29318e9f068b1bf5799a5e889869e4fac542a417`.
 - تغییر این تسک: فقط همین Plan؛ Commit در گزارش نهایی ثبت می‌شود.
 - اقدام بعدی: تلفیق ۹ سند عقب‌افتاده در شاخه کاری تازه بر مبنای main و انتقال امن محتوای PR #42، سپس اجرای CI؛ اگر تلفیق امن قابل اثبات نبود، PR #42 باز نگه داشته شود و هیچ force push انجام نشود.
+
+
+## همگام‌سازی کامل مستندات — 2026-12-06
+
+- اسناد بررسی‌شده: `AGENTS.md`، Skill اجرایی، `docs/PLAN.md`، `docs/MASTER_ROADMAP.md`، `docs/PROJECT_STATUS.md`، `docs/FEATURES.md`، `docs/ARCHITECTURE.md`، `docs/BUILD_AND_TEST.md`، `README.md`، `README.fa.md`، `README-APK.md`، `CHANGELOG.md`، `docs/releases/phase-26.md` و `docs/releases/phase-7.md`.
+- اسناد به‌روزشده در این pass: README انگلیسی و فارسی (مرزبندی PR #42 با Preview منتشرشده)، README-APK (جایگزینی دستورهای قدیمی و ناامن با روش فعلی)، FEATURES و ARCHITECTURE (وضعیت Native-first پیشنهادی)، PROJECT_STATUS، BUILD_AND_TEST، CHANGELOG و PLAN.
+- اسناد Release فازهای ۷ و ۲۶ تغییری نکردند؛ داده‌های انتشار آن‌ها با Releaseهای immutable موجود تطبیق دارد و PR #42 هنوز Release نشده است.
+- سند Data Model/User Guide/Privacy مستقل در فهرست فعلی این مخزن وجود ندارد؛ بنابراین تغییری برای آن‌ها لازم نبود. سیاست داده و حریم خصوصی فعلی تغییر نکرده است.
+- آخرین Release واقعی در GitHub بر اساس زمان انتشار `v0.7.0-preview.1` است؛ `v0.26.0-preview.2` نیز Release قبلی و immutable است. هیچ Preview مربوط به Native UX منتشر نشده.
+- Handoff و SHAهای معتبر CI در بخش‌های بالاتر همین Plan ثبت شده‌اند؛ وضعیت PR و main باید در شروع نشست بعد دوباره از GitHub خوانده شود.
