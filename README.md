@@ -23,7 +23,7 @@
 
 The Android app is a Persian-first, RTL application built with a lightweight Android WebView shell and local web assets. The installable Web/PWA is maintained in this same repository under [web/](web/).
 
-> **Project status:** Active development. Workout planning, session logging, versioned local storage and safe Backup/Restore are implemented and covered by CI. Workout reminders and physical-device QA remain open. The web PWA is separate and cross-device synchronization is not provided.
+> **Project status:** Active development. Workout planning, session logging, versioned local storage and safe Backup/Restore are implemented and covered by CI. Native Android navigation and overview screens are under review in PR #42; that PR is not merged and physical-device QA remains open. The web PWA is separate and cross-device synchronization is not provided.
 
 ## Product preview
 
@@ -142,3 +142,8 @@ The canonical browser app is in [`web/`](web/), deployed with GitHub Pages at ht
 
 
 Latest preview: [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1) · [Download APK](https://github.com/kian-irani/trader-apk-project/releases/download/v0.7.0-preview.1/app-debug.apk).
+
+
+## Native Android migration status
+
+The Android-first navigation and native overview screens are under review in [PR #42](https://github.com/kian-irani/trader-apk-project/pull/42). Its current head has passing JavaScript, Android Debug, Web PWA and CodeQL workflows. The PR is **not merged**; detailed CRUD and some secondary screens remain in WebView, and physical-device QA is still pending. No new preview release is claimed for this work.
