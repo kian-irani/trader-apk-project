@@ -93,3 +93,7 @@ Non-negotiable summary:
 - Repository files are the durable project source of truth; ChatGPT account Memory is not a substitute.
 
 The Skill inventory and discovery procedure are maintained in [.github/skills/README.md](.github/skills/README.md).
+
+
+## Master project charter and risk-based testing
+The Project ChatGPT collaboration charter is `MASTER_PROJECT_INSTRUCTIONS.md`; repository execution details are governed by this file, `docs/AGENT_OPERATIONS.md` and the mandatory delivery Skill. Select tests by changed behavior and risk: avoid redundant full builds/suites for documentation-only or isolated changes, but never bypass required PR checks or release gates. See the detailed policy in `docs/BUILD_AND_TEST.md`.
