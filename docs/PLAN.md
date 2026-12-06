@@ -622,14 +622,14 @@
  
 ### تسک فوری P0 — همگام‌سازی PR #33 با main پس از PR #40 و تغییرات ذخیره‌سازی
 - [ ] merge-base، commits و فایل‌های تغییرکرده main نسبت به شاخه Native دوباره مقایسه شوند.
-- [ ] ابتدا PR #39 با main همگام شود؛ PR #39 مربوط به Backup/Restore است و هنوز باز است (head a93046b71134400d21092ebc137925efc532e7e1). پس از اجرای CI روی head همگام‌شده و بررسی لاگ‌ها، در صورت سبز بودن ادغام شود.
-- [ ] پس از ادغام PR #39، آخرین main دوباره دریافت شود و همان SHA به‌عنوان parent دوم merge commit شاخه Native استفاده شود.
+- [x] PR #39 با main همگام شد و پس از موفقیت JavaScript Tests، Web PWA Validation، Android Debug و CodeQL ادغام شد؛ merge commit برابر d11871ef8f12ff9371f183b0a95b5f8a0d41be68 است.
+- [ ] آخرین main با SHA d11871ef8f12ff9371f183b0a95b5f8a0d41be68 به شاخه Native merge شود؛ اکنون PR #33 پنج commit از main عقب است.
 - [ ] تغییرات main شامل workout-store.js/workout-ui.js، Service Worker، workflowها، AGENTS/Skill و docs حفظ و با شاخه Native ادغام شوند.
 - [ ] تغییرات Native در web/index.html و app/src/main/assets/index.html حفظ شوند؛ اصلاح سربرگ‌های PR #40 نیز در همان نسخه باقی بماند.
 - [ ] PR #33 پس از همگام‌سازی، از نظر regression داده ورزش، Backup/Restore، ناوبری Native و asset parity بازبینی شود.
 - [ ] تست‌های JavaScript، Web PWA، Android Debug و CodeQL روی HEAD ادغام‌شده اجرا و لاگ واقعی بررسی شوند.
 - [ ] فقط پس از CI سبز و بدون تعارض، PR #33 برای بررسی بعدی آماده شود؛ Device QA همچنان دروازه جداگانه است.
-**شاهد:** main اکنون ۴ commit از شاخه Native جلوتر است؛ merge-base برابر f0f2f707ca1584320106783df44defd756a54477 و main head برابر 7a7590387cdd3f672871c6d49fe70beaed7a71c0 است.
+**شاهد:** main اکنون ۵ commit از شاخه Native جلوتر است؛ merge-base برابر f0f2f707ca1584320106783df44defd756a54477 و main head برابر d11871ef8f12ff9371f183b0a95b5f8a0d41be68 است.
 
 ### PHASE 29 — Checklist, Trading و Reports Native (2026-12-06)
 
