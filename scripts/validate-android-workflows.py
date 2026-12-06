@@ -52,6 +52,15 @@ def main() -> None:
         if "gradle-version:" in content or re.search(r"(?m)^\s*run:\s*gradle(?:\s|$)", content):
             fail(f"{relative} must not install or invoke a separate system Gradle version")
 
+    settings = (ROOT / "settings.gradle").read_text(encoding="utf-8")
+    mirror = "https://maven-central.storage-download.googleapis.com/maven2"
+    if mirror not in settings or settings.index(mirror) > settings.index("mavenCentral()"):
+        fail("Gradle dependency resolution must prefer the resilient Maven Central mirror")
+
+    app_build = (ROOT / "app/build.gradle").read_text(encoding="utf-8")
+    if "robolectric.dependency.repo.url" not in app_build or mirror not in app_build:
+        fail("Robolectric runtime downloads must use the same Maven Central mirror as Gradle")
+
     for relative in LEGACY_WORKFLOWS:
         content = (ROOT / relative).read_text(encoding="utf-8")
         for script in LEGACY_SCRIPTS:
