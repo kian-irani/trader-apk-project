@@ -1202,3 +1202,19 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 - Previous exact-head checks: JavaScript Tests `47642887443` PASS; Android Debug `47642887396` PASS; CodeQL `47642887415` PASS.
 - Current action: read back all changed files and validate required PR checks on the final head SHA.
 - Do not merge until required checks on the exact final PR head pass.
+
+
+## Handoff نشست — 2026-12-06 · رفع تعارض PR و اعتبارسنجی MT5
+
+- Repository: kian-irani/trader-apk-project.
+- Branch: feat/native-ux-finalization.
+- PR #42: باز و ادغام‌نشده؛ پس از merge commit دووالدی، وضعیت مقایسه با main برابر ahead و behind=0 شد و GitHub mergeable=true گزارش کرد.
+- Merge commit برای همگام‌سازی main و feature: 7db3f400a6336f64d7747b40562bf0668c01e3cb؛ والد اول main برابر ffb723326d4034d22db843dac9942ffba5495aec و والد دوم feature برابر 6ed236cbf1a0dbc1178ef21c4ffc88c1b1b5ba72. Tree بر پایه main ساخته شد و تمام 55 مسیر تغییرکرده PR از feature اعمال شدند؛ فایل‌های RTEP/Agent Ops جدید main حفظ شدند.
+- همگام‌سازی مستندات پس از ادغام: AGENTS.md و Skill از main حفظ شدند؛ .github/skills/README.md، docs/AGENT_OPERATIONS.md و MASTER_PROJECT_INSTRUCTIONS.md نیز در درخت ادغام موجودند. سپس docs/PLAN.md، PROJECT_STATUS.md، FEATURES.md، MASTER_ROADMAP.md، ARCHITECTURE.md، BUILD_AND_TEST.md، README.md و CHANGELOG.md با محتوای RTEP main reconcile شدند. راهنمای MT5 نیز شامل صف و تطبیق محافظه‌کارانه است.
+- MT5-49.1/49.2/49.3: پیاده‌سازی انجام شده اما هیچ‌کدام تا دریافت CI exact-head کامل اعلام نمی‌شوند. 49.2 صف 500تایی را بدون eviction حفظ می‌کند و خطای commit/queue-full را گزارش می‌کند؛ 49.3 candidateهای مبهم را بدون mutation به review می‌فرستد.
+- بررسی ساختاری مستقیم پس از ادغام: 20/20 assertions PASS. این نتیجه اجرای Node/JUnit نیست.
+- روی SHA 1616da3149c3a50ced624f1665b2b8ae4a1eb757 چهار workflow در حال اجرا مشاهده شد: APK 47647627758، JS 47647627739، CodeQL 47647627800، Web PWA 47647627694. این‌ها متعلق به SHA قبل از آخرین handoff هستند؛ برای HEAD نهایی جدیدتر باید CI مجدداً بررسی شود.
+- محدودیت: اتصال GitHub workflow_dispatch مستقیم ارائه نمی‌کند؛ اجرای CI از رویداد PR/push خودکار است. هیچ ادعای PASS تا تکمیل workflowها مجاز نیست.
+- فایل‌های تغییرکرده در تسک MT5: MtListener.java، MtQueuePolicy.java، MtQueuePolicyTest.java، MtNotificationDeduplicator.java و تست آن، mt.js، tests/mt.js، tests/static-assets.js، docs/MT5_AUTO_JOURNAL.md، docs/BUILD_AND_TEST.md، docs/PLAN.md.
+- QA فیزیکی Samsung Galaxy A53، تست restart/permission/queue persistence و انتشار Preview همچنان باز هستند.
+- اقدام بعدی دقیق: بررسی چهار workflow روی HEAD نهایی؛ در صورت شکست، خواندن job logs و رفع ریشه‌ای؛ پس از سبزشدن CI، tick کردن MT5-49.1 تا 49.3 با شواهد، سپس بازبینی P1 #50 Health Connect.
