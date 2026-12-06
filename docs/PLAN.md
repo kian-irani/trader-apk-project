@@ -978,8 +978,8 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 
 - **Branch:** `ci/systemic-quality-guardrails`
 - **Base:** main after CI stabilization merge.
-- **PR:** not opened yet.
+- **PR:** [#64](https://github.com/kian-irani/trader-apk-project/pull/64), open; head `5a2b9404c69a55e185b5f2a9ba8cd6041e3d7f0d`.
 - **Scope:** Maven mirror; shared JS syntax/regression scripts; CI lint gate; aligned signed Release and Preview toolchains; Room preflight; Kotlin domain invariant tests; quality audit and current status docs.
-- **Validation:** pending exact-head GitHub Actions. The previous main run failed only while downloading a Robolectric runtime artifact from Maven Central with HTTP 429 after Kotlin/KSP compilation succeeded. Do not mark the mirror effective until the new CI run proves it.
+- **Validation:** PR run `47676593720` is in progress on the exact head. The previous main run failed only while downloading a Robolectric runtime artifact from Maven Central with HTTP 429 after Kotlin/KSP compilation succeeded. Do not mark the mirror effective until the new CI run proves it.
 - **Device QA:** not run.
-- **Next action:** open/review PR, inspect exact-head actionlint, JS suites, Room preflight, Android lint, Domain tests and Debug APK; fix only evidence-backed failures, then merge and verify main CI.
+- **Next action:** inspect exact-head actionlint, JS suites, Room preflight, Android lint, Domain tests and Debug APK; fix only evidence-backed failures, then merge and verify main CI.
