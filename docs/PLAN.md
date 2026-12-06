@@ -599,3 +599,32 @@
 - PR #33 Native UX همچنان Draft است؛ head `830c477b132bf3773f32f5c5ff090b30611df56c` و base قدیمی `f0f2f707ca1584320106783df44defd756a54477` است.
 - تسک بعدی P0/P1: ممیزی PR #33 در برابر main جدید، شناسایی شکاف‌های Native/WebView، بررسی navigation/back/bridge، به‌روزرسانی branch و تست روی head نهایی؛ ادغام عجولانه ممنوع.
 - اسناد بررسی‌شده: Plan، Master Roadmap، Project Status، Features، Architecture، Build/Test، READMEهای دو زبان، Changelog و Release Notes. Data Model/User Guide/Privacy مرور شدند؛ قرارداد داده عمومی و سیاست حریم خصوصی تغییر نکرده‌اند.
+
+
+## نشست 2026-12-06 — اصلاح رگرسیون ناوبری ثبت ژورنال Native
+
+### تسک تکمیل‌شده
+- [x] بازبینی مسیر ذخیره معامله در `MainActivity.saveNativeTrade` و بررسی تعامل آن با `TraderApp.syncNative`.
+- [x] رفع رگرسیون: اجرای full `syncNative()` پس از ذخیره موفق، `Native.sectionChanged(0)` را ارسال می‌کرد و کاربر را ناخواسته به خانه می‌برد. callback اکنون `TraderApp.navigate(2)` را فراخوانی می‌کند تا تب ترید فعال بماند و snapshotهای Trading/Reports که در مسیر `saveTrade` به‌روزرسانی می‌شوند تازه شوند.
+- [x] افزودن تست رگرسیون به `tests/static-assets.js` برای جلوگیری از بازگشت full sync به callback ذخیره Native.
+- [x] ثبت نتیجه و محدوده اصلاح در گفتگو و Issue #32.
+
+### Commitهای این اصلاح
+- `876bbf004e8a11a337f074160d6f21ac8faf23a1` — fix(android): preserve trading tab after native journal save.
+- `e0cfb4e74360108bbcf61d73ef9d57a02a2b7744` — test(android): guard native trade save navigation.
+- `70461bd2bffd88f32cdc849b9ad316b96661679f` و `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f` — اصلاح fixture و matcher تست پس از آشکارشدن خطا در CI.
+
+### CI روی HEAD `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`
+- JavaScript Tests run `47627119581` — PASS.
+- Web PWA Validation run `47627119527` — PASS.
+- Android Debug run `47627119548` — در حال اجرا هنگام ثبت این گزارش.
+- CodeQL run `47627119508` — در حال اجرا هنگام ثبت این گزارش.
+- اجرای قبلی JavaScript run `47626955490` به‌ترتیب duplicate fixture و matcher نادرست را نشان داد؛ هر دو مورد اصلاح شدند و نباید به‌عنوان شکست کد محصول ثبت شوند.
+
+### موارد باز
+- [ ] تکمیل Android Debug و CodeQL روی HEAD نهایی پس از commit مستندات.
+- [ ] بازبینی نهایی PR #42 و سازگاری آن با main پس از ادغام PR #43.
+- [ ] تست نصب تازه/ارتقا، حفظ داده، RTL، Bottom/Back navigation و فرم ثبت ژورنال روی Samsung Galaxy A53 توسط مالک محصول.
+- [ ] فقط پس از تکمیل checkهای لازم و Device QA، تصمیم ادغام و ساخت Preview گرفته شود.
+
+**وضعیت:** اصلاح کد و تست رگرسیون انجام شده؛ PR #42 باز است و هنوز Merge/Release نشده؛ Device QA انجام نشده است.
