@@ -62,7 +62,7 @@ function apply(st,items){
   const good=c.filter(fits);if(good.length)c=good; // profit sign is only a hint because commission may affect the final amount
   const exactVolume=c.filter(q=>same(q.vol,p.vol));
   const largerVolume=c.filter(q=>q.vol>p.vol+1e-9);
-  const q=exactVolume.length===1?exactVolume[0]:exactVolume.length>1?null:largerVolume.length===1?largerVolume[0]:largerVolume.length>1?null:c.length===1?c[0]:null;
+  const q=exactVolume.length===1?exactVolume[0]:exactVolume.length>1?null:largerVolume.length===1?largerVolume[0]:null;
   const out={deal:p.deal,exit:p.price,profit:p.profit,cur:p.cur,tc:x.time,sym:p.sym,dir:pdir,vol:p.vol,acct:tail,server:x.title||''};
   if(!q){st.wait.push(out);log(0,c.length?'چند پوزیشن مشابه؛ خروج به بررسی دستی نیاز دارد و اعمال نشد':'خروج دیده شد ولی ورودش ثبت نشده؛ تکمیل کن');continue}
   const part=Math.min(p.vol,q.vol),flags=q.flags.slice();
