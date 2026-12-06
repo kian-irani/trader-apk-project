@@ -11,6 +11,8 @@ const nativePlanner = fs.readFileSync('app/src/main/java/ir/trader/journal/Nativ
 const nativeChecklist = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeChecklistDashboard.java', 'utf8');
 const nativeTrading = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeTradingDashboard.java', 'utf8');
 const nativeReports = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeReportsDashboard.java', 'utf8');
+const nativeTradeDialog = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeTradeEntryDialog.java', 'utf8');
+const nativeNumberParser = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeNumberParser.java', 'utf8');
 
 assert.match(html, /^\s*<!doctype html>/i, 'index.html must declare an HTML doctype');
 
@@ -166,24 +168,24 @@ assert.match(androidShell, /public void planner\(String json\)/,
 assert.match(androidShell, /currentSection == 7 && showingPlannerDetails/,
   'Android Back from editable planner details must return to the native planner overview');
 assert.match(nativePlanner, /class NativePlannerDashboard extends ScrollView/,
-  'the Program overview must use native Android views');
+  'the Program overview must use a native Android ScrollView');
 assert.match(nativePlanner, /CheckBox/,
   'Native Planner completion must use real Android CheckBox controls');
 assert.match(nativePlanner, /setOnCheckedChangeListener/,
-  'Native Planner completion changes must invoke a controlled callback');
-assert.match(nativePlanner, /setDoneState\(String taskKey, boolean done\)/,
+  'Native Planner checkboxes must invoke a controlled callback');
+assert.match(nativePlanner, /setDoneState\\(String taskKey, boolean done\\)/,
   'Native Planner must be able to revert a failed persistence callback');
-assert.match(nativeChecklist, /setItemChecked\(String groupId, int itemIndex, boolean checked\)/,
+assert.match(nativeChecklist, /setItemChecked\\(String groupId, int itemIndex, boolean checked\\)/,
   'Native Checklist must be able to revert a failed persistence callback');
-assert.match(html, /nativeChecklistWriteSucceeded=sto\(key,st\)/,
+assert.match(html, /nativeChecklistWriteSucceeded=sto\\(key,st\\)/,
   'checklist storage failure must be returned to the native caller');
-assert.match(html, /if\(!nativeChecklistWriteSucceeded\)\{st\[i\]=!next;c\.checked=!next;return\}/,
+assert.match(html, /if\\(!nativeChecklistWriteSucceeded\\)\\{st\\[i\\]=!next;c\\.checked=!next;return\\}/,
   'checklist UI must roll back when localStorage rejects a change');
-assert.match(androidShell, /nativeChecklistDashboard\.setItemChecked\(groupId, itemIndex, !checked\)[\s\S]*?Toast\.makeText/,
+assert.match(androidShell, /nativeChecklistDashboard\\.setItemChecked\\(groupId, itemIndex, !checked\\)[\\s\\S]*?Toast\\.makeText/,
   'MainActivity must revert and report a failed native checklist save');
-assert.match(androidShell, /nativePlannerDashboard\.setDoneState\(taskKey, !checked\)[\s\S]*?Toast\.makeText/,
+assert.match(androidShell, /nativePlannerDashboard\\.setDoneState\\(taskKey, !checked\\)[\\s\\S]*?Toast\\.makeText/,
   'MainActivity must revert and report a failed native planner save');
-assert.match(html, /if\(!sto\('rtst'\+day,statuses\)\)\{sto\('rtd'\+day,oldDone\);return false\}/,
+assert.match(html, /if\\(!sto\\('rtst'\\+day,statuses\\)\\)\\{sto\\('rtd'\\+day,oldDone\\);return false\\}/,
   'planner persistence must roll back the first daily key if the second write fails');
 assert.match(nativePlanner, /validStatus\(task\.optString\("status"/,
   'Native Planner must validate the existing status vocabulary');
@@ -265,7 +267,18 @@ assert.match(nativeTrading, /ثبت معامله جدید/,
   'the Native Trading dashboard must expose a quick journal-entry action');
 assert.match(nativeTrading, /onNewTrade\.run\(\)/,
   'the quick journal action must invoke its native dialog callback');
-const nativeTradeDialog = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeTradeEntryDialog.java', 'utf8');
+assert.match(nativeTradeDialog, /NativeNumberParser\\.parse\\(/,
+  'the native trade form must parse required numbers with the locale-tolerant parser');
+assert.match(nativeTradeDialog, /NativeNumberParser\\.parseOptionalNonNegative\\(/,
+  'the native trade form must parse optional numbers with the same parser');
+assert.match(nativeNumberParser, /\\u06F0/,
+  'the numeric parser must normalize Persian digits');
+assert.match(nativeNumberParser, /\\u0660/,
+  'the numeric parser must normalize Arabic-Indic digits');
+assert.match(nativeNumberParser, /\\u066B/,
+  'the numeric parser must normalize the Arabic decimal separator');
+assert.match(nativeNumberParser, /parseOptionalNonNegative/,
+  'the numeric parser must preserve the optional non-negative field contract');
 assert.match(nativeTradeDialog, /class NativeTradeEntryDialog/,
   'the manual journal form must be a dedicated native dialog');
 assert.match(nativeTradeDialog, /این فرم فقط ژورنال دستی را ثبت می‌کند/,
