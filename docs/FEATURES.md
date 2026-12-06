@@ -180,3 +180,11 @@ CI on HEAD `e354f340...`: JavaScript, Android Debug, Web PWA and CodeQL all PASS
 - Added `MtNotificationPackagePolicyTest` for accepted official IDs and rejection of unrelated/broker-branded package names.
 - Exact-head Android/JUnit/APK and CodeQL passed on `14107bab29fc2c34595edf3ba6eb819738f49f8b`.
 - Remaining P1 #49 scope: stable event dedupe, reconnect replay protection, queue persistence/error reporting and safe ambiguous position matching.
+
+
+## توسعه و نگهداری پروژه
+
+| قابلیت | وضعیت | یادداشت |
+|---|---|---|
+| بازیابی کارهای طولانی پس از قطع نشست (RTEP) | سیاست مستندشده | Checkpoint در Plan، Commitهای اتمیک، handoff دقیق و گزارش کوتاه؛ تضمین‌کننده رفع Crash خود اپ ChatGPT نیست |
+| فهرست مهارت‌های مخزن | ممیزی‌شده | تنها Skill تأییدشده: `.github/skills/github-project-phase-delivery/SKILL.md`; کشف Skillهای جدید در شروع نشست الزامی است |
