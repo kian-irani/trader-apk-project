@@ -157,3 +157,8 @@ The next Android work includes a first-run setup wizard, a dedicated Settings/pe
 ## Settings and onboarding (open PR #42)
 
 The current development branch adds a resumable first-run setup wizard, a dedicated Settings destination and clearer MetaTrader notification-journal controls. The work has passing automated JavaScript, Android Debug, PWA and CodeQL checks, but is not merged or included in a published APK. Health Connect sleep import is planned separately and is not yet available. Physical-device QA remains pending.
+
+
+## واردکردن خواب از Health Connect (PR باز شماره ۴۲)
+
+در شاخه توسعه، واردکردن دستی و با اقدام کاربر برای خواب ۳۰ روز اخیر از Health Connect اضافه شده است. برنامه فقط داده جلسه خواب را می‌خواند، منبع و زمان‌ها را محلی نگه می‌دارد، از ورود تکراری جلوگیری می‌کند و اطلاعات دستی قبلی را بازنویسی نمی‌کند. برنامه‌هایی مانند Samsung Health فقط در صورتی قابل خواندن‌اند که داده خواب را به Health Connect همگام کرده باشند. همگام‌سازی پس‌زمینه هنوز وجود ندارد و تست گوشی باقی است.
