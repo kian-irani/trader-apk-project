@@ -304,3 +304,20 @@ gradle --no-daemon clean assembleDebug --stacktrace
 ### PHASE 29 CodeQL completion
 - CodeQL run [47584455550](https://github.com/kian-irani/trader-apk-project/actions/runs/47584455550): Java/Kotlin and JavaScript/TypeScript analyses both **PASS**.
 - Verified code head: `ca5dda203be5e37ec746700b4f6f61208b3b37f4`; Debug APK artifact `15959678239` is available and not expired.
+
+
+## PHASE 29 — Native Planner CI (2026-12-06)
+
+- JavaScript Tests: **PASS**, run [47584956109](https://github.com/kian-irani/trader-apk-project/actions/runs/47584956109).
+- Web PWA Validation: **PASS**, run [47584956173](https://github.com/kian-irani/trader-apk-project/actions/runs/47584956173).
+- Android Debug APK: **PASS**, run [47584956106](https://github.com/kian-irani/trader-apk-project/actions/runs/47584956106); artifact ID `15959014504`.
+- CodeQL: **PASS**, run [47584956097](https://github.com/kian-irani/trader-apk-project/actions/runs/47584956097), Java/Kotlin and JavaScript/TypeScript.
+- Verified source head: `08e922b0462c260c69b4ef9a7b75d6b95cbe93c2`.
+- Device QA: **NOT RUN**.
+
+## GitHub Pages deployment failure — 2026-12-06
+
+- Deploy Web PWA run [47581287425](https://github.com/kian-irani/trader-apk-project/actions/runs/47581287425), main SHA `f0f2f707ca1584320106783df44defd756a54477`: **FAIL**.
+- Asset mirror check (11 assets) and JavaScript syntax steps: **PASS**.
+- `actions/configure-pages@v5`: **FAIL**; Pages site lookup returned Not Found, and site creation was rejected with `Resource not accessible by integration`. Upload Pages Artifact and Deploy Pages were skipped.
+- This is a Pages site bootstrap/permission failure, not a PWA source validation failure. Public website availability remains **NOT VERIFIED / BLOCKED** until a deployment completes and the URL is checked.
