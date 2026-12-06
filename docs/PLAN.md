@@ -2,6 +2,16 @@
 
 این فایل برد اجرایی زنده پروژه است. تعریف کامل دامنه و همه فازها در [مسترپلن جامع](MASTER_ROADMAP.md) نگهداری می‌شود. وضعیت هر تسک فقط پس از انجام واقعی تغییر می‌کند.
 
+## پروتکل اجباری شروع نشست — ابتدا AGENTS و Skill
+
+**این دو فایل در ابتدای هر نشست و پیش از هر عملیات GitHub باید کامل خوانده شوند؛ مراجعه به خلاصه چت قبلی جایگزین آن‌ها نیست.**
+
+1. `AGENTS.md` — قوانین سطح مخزن، ترتیب منابع حقیقت، شاخه/Commit، امنیت، تست، CI و کیفیت UI.
+2. `.github/skills/github-project-phase-delivery/SKILL.md` — گردش‌کار اجرایی ایجنت: بازیابی نشست، Plan-first، گزارش پس از هر ۳ تسک، معیار Done، PR/CI، انتشار Preview و تحویل.
+3. سپس همین `docs/PLAN.md` از ابتدا تا انتهای بخش handoff، و بعد `docs/MASTER_ROADMAP.md`، `docs/PROJECT_STATUS.md`، `docs/FEATURES.md`، `docs/ARCHITECTURE.md` و `docs/BUILD_AND_TEST.md` خوانده و با کد و Actions تطبیق داده شوند.
+
+**قانون یادآوری:** در هر نشست، ایجنت باید قبل از کدنویسی در گزارش آغازین تأیید کند که AGENTS و Skill را در همین نشست خوانده است. اگر هر کدام تغییر کرد، نسخه جاری همان شاخه دوباره خوانده شود. در صورت تعارض، قوانین AGENTS و Skill همراه شواهد زنده مخزن ملاک‌اند؛ Plan فقط وضعیت و ترتیب تسک‌ها را تعیین می‌کند.
+
 ## قوانین اجباری اجرا برای تمام ایجنت‌ها و نشست‌ها
 
 این بخش قرارداد اجرایی مخزن است. هیچ ایجنت انسانی یا هوش مصنوعی حق ندارد برای سرعت، ترتیب یا قواعد زیر را دور بزند. در تعارض بین پیام‌های قدیمی، این قوانین و وضعیت واقعی کد/تست‌ها، ابتدا این قوانین و سپس شواهد مخزن ملاک‌اند.
@@ -316,7 +326,7 @@
 - [x] افزودن تست‌های Workouts به GitHub Actions در `.github/workflows/javascript-tests.yml`.
 - [x] **PHASE 07.1 — قرارداد داده و اعتبارسنجی:** اصلاح اعتبارسنجی تاریخ در `workouts.js`؛ فقط تاریخ تقویمی واقعی ISO `YYYY-MM-DD` پذیرفته شود؛ تست leap-year، ماه/روز نامعتبر.
 - [x] **PHASE 07.2 — اتصال مدل به رابط:** صفحه `s9`، ناوبری «ورزش»، کاتالوگ حرکت‌ها، برنامه هفتگی قدرتی، ثبت جلسه قدرتی/هوازی/پیاده‌روی، خلاصه ۷روزه و تاریخچه در `index.html` + `workout-ui.js` اضافه شدند؛ ۸ تست ورودی UI در `tests/workout-ui.js` به CI متصل‌اند. CI روی head `de520cdda63b287ecb4e0458c7991ca93f051def` سبز است: JavaScript run `47578635226` PASS؛ Android Debug run `47578635210` PASS؛ CodeQL دو زبان run `47578635219` PASS. حذف‌ها با تأیید دومرحله‌ای دکمه انجام می‌شوند؛ از `window.confirm` استفاده نمی‌شود چون `MainActivity` در `WebChromeClient`، `onJsConfirm` را پیاده نکرده است. ثبت فعالیت فقط با اقدام کاربر انجام می‌شود. Device QA تعاملی/دستگاه واقعی در PHASE 24 باز است و انجام‌شده اعلام نمی‌شود.
-- [ ] **PHASE 07.3 — ذخیره‌سازی محلی (بازبینی‌شده):** ماژول `workout-store.js` باید از `web/` به‌عنوان منبع canonical بارگذاری و از `workout-ui.js` واقعاً فراخوانی شود؛ صرف وجود ماژول مستقل یا تست آن کافی نیست. سه Store `exercises`، `workoutPlans` و `workoutSessions` باید به‌صورت یک snapshot اعتبارسنجی/نرمال و با نسخه Schema ذخیره شوند. خطای JSON خراب، نسخه آینده، داده نامعتبر، ارجاع یتیم، quota و rollback باید بدون پاک‌کردن داده قبلی مدیریت شوند.
+- [ ] **PHASE 07.3 — ذخیره‌سازی محلی (بازبینی‌شده؛ کد پیاده‌سازی شده، منتظر CI سبز و ادغام):** ماژول `workout-store.js` باید از `web/` به‌عنوان منبع canonical بارگذاری و از `workout-ui.js` واقعاً فراخوانی شود؛ صرف وجود ماژول مستقل یا تست آن کافی نیست. سه Store `exercises`، `workoutPlans` و `workoutSessions` باید به‌صورت یک snapshot اعتبارسنجی/نرمال و با نسخه Schema ذخیره شوند. خطای JSON خراب، نسخه آینده، داده نامعتبر، ارجاع یتیم، quota و rollback باید بدون پاک‌کردن داده قبلی مدیریت شوند.
   - [ ] افزودن `web/workout-store.js` و آینه‌سازی خودکار آن در `app/src/main/assets/` از طریق `scripts/sync_web_to_android.py`؛ به‌روزرسانی FILES و cache فایل‌های Service Worker.
   - [ ] اتصال `WorkoutUI.init` به `WorkoutStore.load/save`؛ حذف خواندن/نوشتن مستقل و غیراتمی سه کلید از `sto` و جلوگیری از هرگونه overwrite در صورت load error.
   - [ ] حفظ سازگاری داده‌های موجود بدون schema version با مهاجرت یک‌باره و قابل rollback؛ عدم حذف کلیدها یا تغییر معنای داده قبلی.
@@ -514,12 +524,12 @@
 
 ## وضعیت نشست و تحویل به ایجنت بعدی
 
-- **آخرین main:** `53a0e5abf8a6df9ccee90bf2e222bce66c5e51bc`; PR #37 مستندات Deploy با موفقیت ادغام شد.
+- **آخرین main مبنای PR:** `53a0e5abf8a6df9ccee90bf2e222bce66c5e51bc`; PR #37 مستندات Deploy با موفقیت ادغام شد.
 - **شاخه فعال:** `feat/phase07-workout-storage-integration`.
-- **PR فعال:** #38 — https://github.com/kian-irani/trader-apk-project/pull/38 ؛ head فعلی پیش از این Plan update: `15934621831f022e672585379a5bf66736f5d8f6`; ۱۳ فایل تغییر کرده؛ mergeable=true.
+- **PR فعال:** #38 — https://github.com/kian-irani/trader-apk-project/pull/38 ؛ head کد `bdb859708440e6dd900469a8a62c81a3f53a1e91` (Plan update بعدی head را تغییر می‌دهد)؛ ۱۳ فایل کد/تست/CI تغییر کرده؛ mergeable=true؛ PR باز و ادغام‌نشده است.
 - **تغییرات PHASE 07.3:** ماژول canonical `web/workout-store.js` با schema version 1، migration از کلیدهای قبلی، validation ارجاع‌ها، write-ahead journal، rollback و recovery اضافه شد. UI اکنون از repository استفاده می‌کند و دیگر سه Store را مستقل نمی‌نویسد. فایل به Android mirror و Service Worker اضافه شد.
 - **تست‌های جدید:** `tests/workout-store.js` برای migration، invalid JSON/shape، duplicate ID، dangling reference، نسخه آینده، quota rollback، بازیابی journal و repository adapter؛ static assertions برای script order، cache و parity؛ JavaScript CI اجرای این suite را اضافه کرد.
-- **وضعیت اعتبارسنجی PR38:** CI هنوز در GitHub برای head اولیه ظاهر نشده بود؛ پس از ثبت این handoff، head جدید و workflowهای PR را بررسی کن. تا موفقیت JavaScript، Android، CodeQL و Web PWA هیچ checkbox تکمیل نشود.
+- **وضعیت اعتبارسنجی PR38 در head `bdb859708440e6dd900469a8a62c81a3f53a1e91`:** JavaScript run `47586794331` PASS؛ Android Debug run `47586794340` PASS؛ Web PWA run `47586794274` PASS؛ CodeQL run `47586794307` در زمان آخرین بررسی In Progress. سه اجرای قبلی head قبل از اصلاح recovery نیز موفق بودند و جایگزین head فعلی نیستند. تا پایان CodeQL و بررسی وضعیت نهایی PR هیچ checkbox تکمیل نشود.
 - **محدودیت Backup:** کلیدهای ورزش و schema هنوز در Backup allowlist نیستند؛ PHASE 07.4 باز و مانع انتشار Preview فاز 07 است.
 - **محدودیت QA:** Device QA روی Android و نصب/آفلاین PWA هنوز انجام نشده است.
-- **اقدام دقیق بعدی:** دریافت نتیجه CI برای PR38؛ بررسی کامل لاگ هر شکست؛ در صورت سبز بودن تمام checkها، ادغام و تأیید main CI. سپس PHASE 07.4: Backup/Restore امن با سازگاری backup قدیمی و تأیید سازگار با WebView.
+- **اقدام دقیق بعدی:** پس از ثبت این Plan update، head جدید PR38 و CodeQL را دوباره بررسی کن؛ در صورت سبز بودن همه checkهای آخرین head، PR را ادغام و CI روی main را تأیید کن. سپس PHASE 07.4: Backup/Restore امن با سازگاری backup قدیمی و تأیید سازگار با WebView.
