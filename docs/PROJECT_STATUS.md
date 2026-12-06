@@ -201,3 +201,21 @@
 - مراحل همگام‌سازی 11 asset و بررسی syntax موفق بودند؛ شکست دقیقاً در `actions/configure-pages@v5` رخ داد: «Get Pages site failed: Not Found» و سپس «Create Pages site failed: Resource not accessible by integration»؛ Upload/Deploy به همین دلیل Skip شدند.
 - نتیجه: فعال بودن Workflow و تنظیم Source به GitHub Actions به‌تنهایی اثبات نمی‌کند Pages site ساخته شده یا Deploy انجام شده است. توکن GitHub App/اتصال فعلی اجازه ساخت اولیه Pages site را ندارد. باید وضعیت واقعی Pages site و مجوز/ایجاد اولیه آن رفع شود؛ تا آن زمان URL وب قابل تحویل نیست.
 - تسک P0 بازیابی Pages در `docs/PLAN.md` ثبت شد. Web PWA Validation موفق، جایگزین تست دسترسی HTTP به سایت عمومی نیست.
+
+
+## PHASE 29 — پنج داشبورد Native (2026-12-06)
+
+- شاخه فعال: `feat/android-native-ux-redesign`؛ PR #33 باز و Draft است، ادغام نشده.
+- آخرین head کد پیش از همگام‌سازی اسناد: `6eb981652caa9ef34c7332f448bbcf98e1897049`.
+- مقصدهای Home، Planner، Checklist، Trading و Reports با کلاس‌های Android View پیاده شده‌اند؛ هر پنج نما snapshot فقط‌خواندنی دریافت می‌کنند.
+- کلاس‌های جدید این ادامه: `NativeChecklistDashboard.java`، `NativeTradingDashboard.java` و `NativeReportsDashboard.java`.
+- `MainActivity.java` مقصدهای Native را به پنج مقصد Bottom Navigation متصل می‌کند؛ Back از فرم‌های WebView به داشبورد همان مقصد بازمی‌گردد.
+- Bridgeها: `dashboard`, `planner`, `checklist`, `trading`, `reports`؛ payloadها محدود و صرفاً نمایشی‌اند. هیچ عملیات سفارش MT5 اضافه نشده است.
+- فرم‌های ثبت/ویرایش، CRUD برنامه، ژورنال کامل، جزئیات پوزیشن و تحلیل تفصیلی همچنان WebView هستند؛ مهاجرت کامل UI انجام نشده است.
+- Asset parity بررسی شد: `web/index.html` و `app/src/main/assets/index.html` برابرند؛ همین‌طور `web/sw.js` و mirror اندروید.
+- Static regression assertions برای route، Bridge، Back، سقف payload، داده زنده و parity اضافه شده‌اند.
+- **CI روی HEAD فعلی اجرا/ثبت نشده:** check-runs برای SHA بالا صفر است. آخرین اجراهای سبز روی head قدیمی‌تر `a5a6a0dfa3a79ab18411fc77cffb2dcd0f419f98` بوده‌اند و این تغییرات را پوشش نمی‌دهند.
+- **Device QA انجام نشده:** نصب/ارتقا، RTL، اندازه کوچک، scrolling، touch target، Back، دسترس‌پذیری و حفظ داده باید روی Emulator یا گوشی ثبت شوند.
+- شاخه PR عنوان زیرصفحه «گزارش» را به «آمار» تفکیک کرده؛ اما main هنوز نسخه تکراری دارد و وب عمومی نیز به‌دلیل Deploy Pages ناموفق هنوز تأیید نشده است.
+- هیچ نسخه Preview جدیدی از این head منتشر نشده است.
+
