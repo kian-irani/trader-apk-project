@@ -645,6 +645,18 @@ assert.match(sleepModuleSource, /new Date\(epochMs\+offsetSeconds\*1000\)/,
   'Health Connect local time must derive from the source record offset');
 assert.match(sleepModuleSource, /elapsedMs>24\*60\*60\*1000/,
   'Health Connect import must reject sessions longer than the documented limit');
+assert.match(sleepModuleSource, /x\.startEpochMs===entry\.startEpochMs&&x\.endEpochMs===entry\.endEpochMs/,
+  'exact interval duplicates must be counted as duplicates even across source ids');
+assert.match(sleepModuleSource, /legacyTimeMapping/,
+  'previously imported offset-less records must be preserved and visibly marked for review');
+assert.match(sleepModuleSource, /rows\.sort\(\(a,b\)=>\(Number\(b&&b\.endEpochMs\)-Number\(b&&b\.startEpochMs\)\)/,
+  'overlapping records must prefer the longest complete session rather than the latest start');
+assert.match(healthBridgeSource, /catch \(_:\s*SecurityException\)[\s\S]*?permission_required/,
+  'permission revocation during a later page must be surfaced as permission-required');
+assert.match(androidShell, /"permission_required"\.equals\(error\)[\s\S]*?دسترسی خواب در Health Connect هنگام خواندن لغو شد/,
+  'permission revocation must update the Native permission state and user guidance');
+assert.match(webHtml, /legacyTimeMapping\?['"]Health Connect · نیازمند بازبینی زمان/,
+  'legacy sleep history must visibly warn that its old timezone mapping needs review');
 assert.match(sleepModuleSource, /x\.startEpochMs<entry\.endEpochMs&&x\.endEpochMs>entry\.startEpochMs\)\)\{conflicts\+\+;/,
   'overlapping imported sessions must be reported as conflicts');
 assert.match(webHtml, /Sleep\.importSessions\(sleepLogStore\(\),records\)/,
