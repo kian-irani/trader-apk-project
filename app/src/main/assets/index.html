@@ -757,9 +757,11 @@ setHealthConnectAutoSync:enabled=>{
  const label=$('healthConnectStatus'),sync=$('healthConnectSync'),permission=$('healthConnectPermission'),auto=$('healthConnectAuto');
  if(!label||!sync||!permission)return;
  label.textContent=message||'وضعیت Health Connect مشخص نیست.';
- sync.disabled=status!=='granted';
+ if(status==='granted')healthConnectPermissionGranted=true;
+ else if(status==='permission_required'||status==='unavailable'||status==='provider_update_required')healthConnectPermissionGranted=false;
+ sync.disabled=!healthConnectPermissionGranted;
  permission.hidden=!window.Native;
- if(auto)auto.disabled=!window.Native||status!=='granted';
+ if(auto)auto.disabled=!window.Native||!healthConnectPermissionGranted;
  if(status==='error'||status==='unavailable'||status==='provider_update_required'||status==='permission_required')healthConnectSyncPending=false;
  if(status==='granted'&&cfg.healthConnectAutoSync&&cfg.healthConnectLastSync!==dk(Date.now())&&!healthConnectSyncPending){
   healthConnectSyncPending=true;
@@ -1400,6 +1402,7 @@ $('settingsTrading').onclick=()=>goSection(3);
 $('settingsSleep').onclick=()=>{goSection(0);const panel=$('.sleep-panel');if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'})};
 $('healthConnectPermission').onclick=()=>{if(window.Native&&typeof Native.openHealthConnectSettings==='function')Native.openHealthConnectSettings()};
 let healthConnectSyncPending=false;
+let healthConnectPermissionGranted=false;
 if(window.Native&&typeof Native.isHealthAutoSyncEnabled==='function'){cfg.healthConnectAutoSync=Native.isHealthAutoSyncEnabled();sto('cfg',cfg)}
 $('healthConnectAuto').checked=!!cfg.healthConnectAutoSync;
 if(window.Native&&typeof Native.setHealthAutoSyncEnabled==='function')Native.setHealthAutoSyncEnabled(!!cfg.healthConnectAutoSync);
