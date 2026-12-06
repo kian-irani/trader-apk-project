@@ -162,3 +162,8 @@ The current development branch adds a resumable first-run setup wizard, a dedica
 ## واردکردن خواب از Health Connect (PR باز شماره ۴۲)
 
 در شاخه توسعه، واردکردن دستی و با اقدام کاربر برای خواب ۳۰ روز اخیر از Health Connect اضافه شده است. برنامه فقط داده جلسه خواب را می‌خواند، منبع و زمان‌ها را محلی نگه می‌دارد، از ورود تکراری جلوگیری می‌کند و اطلاعات دستی قبلی را بازنویسی نمی‌کند. برنامه‌هایی مانند Samsung Health فقط در صورتی قابل خواندن‌اند که داده خواب را به Health Connect همگام کرده باشند. همگام‌سازی پس‌زمینه هنوز وجود ندارد و تست گوشی باقی است.
+
+
+## Health Connect sync options (development branch)
+
+Users can manually import sleep sessions, or opt into foreground auto-sync after granting READ_SLEEP. Auto-sync runs only when the app is opened/resumed and at most once per local day; no background service is used. The newest auto-sync refinement is awaiting CI and device QA, and is not included in the published APK.
