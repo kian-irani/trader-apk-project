@@ -325,7 +325,7 @@ private fun ChecklistTaskCard(
                         selected = state == value,
                         onClick = { onStateChange(value) },
                         label = { Text(label) },
-                        modifier = Modifier.testTag("checklist_${task.id}_${value.name.lowercase()}"),
+                        modifier = Modifier.testTag("checklist_task-${task.id}_${value.name.lowercase()}"),
                     )
                 }
             }
