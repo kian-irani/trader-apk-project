@@ -142,4 +142,4 @@ gradle --no-daemon clean assembleDebug
 
 ## نسخه وب
 
-منبع اصلی نسخه وب در پوشه [`web/`](web/) قرار دارد و از GitHub Pages همین مخزن منتشر می‌شود: https://kian-irani.github.io/trader-apk-project/. فایل‌های Android WebView از همین منبع همگام می‌شوند. داده‌های مرورگر و Android جدا هستند؛ برای انتقال از پشتیبان‌گیری/خروجی برنامه استفاده کنید. [مستندات وب](docs/WEB_PWA.md).
+منبع اصلی نسخه وب در پوشه [`web/`](web/) قرار دارد و برای انتشار از GitHub Pages تنظیم شده است: https://kian-irani.github.io/trader-apk-project/. دسترسی عمومی فعلاً تأیید نشده؛ آخرین تلاش Deploy به‌دلیل ناتوانی Integration در ایجاد اولیه Pages site شکست خورد. فایل‌های Android WebView از همین منبع همگام می‌شوند. داده‌های مرورگر و Android جدا هستند؛ برای انتقال از پشتیبان‌گیری/خروجی برنامه استفاده کنید. [مستندات وب](docs/WEB_PWA.md).
