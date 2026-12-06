@@ -1080,6 +1080,22 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 
 - Commitهای همگام‌سازی مستندات: `6fbcf7a` (Plan/Status/Features)، `008dd70` (Architecture/Build/MT5 guide)، `63c9c31` (Roadmap/README/Changelog)، `1fb81b8` (Audit). CI روی HEAD نهایی مستندات دوباره در حال اجراست و تا سبزشدن آن نباید ادعای exact-head CI کرد.
 
+## Handoff نشست — 2026-12-06 · MT5-49.2 queue reliability
+
+- مخزن مرجع: kian-irani/trader-apk-project.
+- Branch: feat/native-ux-finalization؛ PR #42 باز و ادغام‌نشده؛ base/main هنوز 29318e9f068b1bf5799a5e889869e4fac542a417. وضعیت mergeable فعلی dirty است؛ تا حل تعارض‌ها ادغام ممنوع.
+- HEAD در زمان این handoff: 22ff03485204210fb220cd3181644dc37c2720f9.
+- خواندن مجدد در این نشست: AGENTS.md و Skill .github/skills/github-project-phase-delivery/SKILL.md انجام شد؛ سپس Plan، Roadmap، Status، Features، Architecture، Build/Test، راهنمای MT5 و فایل‌های مرتبط بررسی شدند.
+- MT5-49.1: کد dedupe/reconnect در branch حاضر است اما JUnit/Node/Android CI روی SHA دقیق هنوز اجرا/تأیید نشده؛ DONE نیست.
+- MT5-49.2: صف ۵۰۰تایی دیگر قدیمی‌ترین رکورد را حذف نمی‌کند؛ در ظرفیت کامل backpressure اعمال می‌شود؛ نتایج ADDED/DUPLICATE/QUEUE_FULL/STORAGE_FAILURE تفکیک شده‌اند؛ نتیجه SharedPreferences.commit() بررسی می‌شود؛ queue-full، storage failure و exception با اعلان Native قابل مشاهده‌اند.
+- فایل‌های این برش: MtQueuePolicy.java, MtQueuePolicyTest.java, MtListener.java, tests/static-assets.js, docs/MT5_AUTO_JOURNAL.md, docs/BUILD_AND_TEST.md، همین Plan.
+- بررسی مستقیم ساختاری: 11/11 assertions برای عدم eviction، ظرفیت صف، commit result، پیام‌های خطا و تست policy PASS؛ این‌ها اجرای JUnit/Node نیستند.
+- JUnit/Node/Android/CodeQL CI روی HEAD 22ff03485204210fb220cd3181644dc37c2720f9 هنوز در GitHub Actions مشاهده نشده است. ابزار اتصال در این نشست workflow_dispatch ندارد و commitهای تولیدشده از طریق API، run جدیدی در فهرست Actions ایجاد نکرده‌اند. ادعای CI PASS ممنوع.
+- محدودیت طراحی: SharedPreferences.commit() فقط موفق/ناموفق را اعلام می‌کند؛ علت دقیق شکست از API آن قابل بازیابی نیست، پس پیام خطا عمومی است.
+- اقدام بعدی: حل تعارض PR #42 با main بدون overwrite تغییرات جدید main؛ سپس اجرای Node، Android JUnit/Debug و CodeQL روی exact head؛ پس از PASS، MT5-49.2 را تکمیل و به MT5-49.3 (candidate uniqueness در close/modify) برو.
+- QA فیزیکی Samsung Galaxy A53، تست restart/permission/queue persistence و Preview release هنوز انجام نشده‌اند.
+- تغییرات همه commit شده‌اند؛ هیچ فایل کاری uncommitted باقی نمانده است.
+
 ## Handoff نشست — 2026-12-06 · MT5-49.1
 
 - مخزن مرجع: `kian-irani/trader-apk-project`.
