@@ -161,3 +161,22 @@ gradle --no-daemon clean assembleDebug
 ## تنظیمات و راه‌اندازی اولیه (PR باز شماره ۴۲)
 
 در شاخه توسعه، راه‌اندازی اولیه مرحله‌ای و قابل ادامه، مقصد مستقل تنظیمات و کنترل واضح‌تر ثبت ژورنال از اعلان‌های متاتریدر اضافه شده است. بررسی‌های خودکار JavaScript، ساخت Debug اندروید، PWA و CodeQL موفق‌اند؛ اما PR هنوز ادغام نشده و این تغییرات در APK منتشرشده نیستند. اتصال Health Connect برای خواب هنوز پیاده‌سازی نشده و تست گوشی واقعی باقی است.
+
+
+## Unreleased — Health Connect sleep import (PR #42)
+
+### Added
+- Optional Health Connect integration using read-only `READ_SLEEP` access.
+- User-triggered import of SleepSessionRecord entries from the last 30 days.
+- Local source provenance, timestamp/offset retention, duplicate/overlap protection and manual-record conflict handling.
+- Health Connect rationale and permission-management entry from Settings.
+
+### Build and validation
+- compileSdk raised to 36 for Health Connect client 1.1.0; targetSdk 34 and minSdk 26 remain unchanged.
+- JavaScript `47631666994`, Android Debug `47631667060`, Web PWA `47631666985`, CodeQL `47631666980` — PASS on `0910a07d...`.
+- Test artifact `15979394103`; device QA pending. No public Preview release.
+
+### Limitations
+- Import is explicit/user-triggered; no background sync.
+- The current sleep model stores one primary session per app date; additional same-day sessions are reported as conflicts.
+- Third-party health apps must sync their records into Health Connect first.
