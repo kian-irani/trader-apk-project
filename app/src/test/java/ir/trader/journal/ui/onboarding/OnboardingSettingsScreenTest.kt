@@ -2,10 +2,11 @@ package ir.trader.journal.ui.onboarding
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.performScrollTo
 import ir.trader.journal.data.TraderAppContainer
 import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.ui.navigation.AppNavigation
@@ -38,7 +39,7 @@ class OnboardingSettingsScreenTest {
         }
 
         composeRule.onNodeWithText("به ژورنال تریدر خوش آمدید").fetchSemanticsNode()
-        composeRule.onNodeWithText("ذخیره و شروع").performClick()
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
         composeRule.runOnIdle {
             assertNotNull(completed)
             assertTrue(completed!!.hasCompletedOnboarding)
@@ -56,8 +57,8 @@ class OnboardingSettingsScreenTest {
             }
         }
 
-        composeRule.onAllNodes(hasSetTextAction())[0].performTextClearance()
-        composeRule.onAllNodes(hasSetTextAction())[0].performTextInput("Not/AZone")
+        composeRule.onNodeWithTag("onboarding_timezone").performTextClearance()
+        composeRule.onNodeWithTag("onboarding_timezone").performTextInput("Not/AZone")
         composeRule.onNodeWithText("ذخیره و شروع").performClick()
         composeRule.onNodeWithText("منطقه زمانی معتبر نیست.").fetchSemanticsNode()
         composeRule.runOnIdle { assertFalse(completed?.hasCompletedOnboarding == true) }
@@ -78,7 +79,7 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithText(
             "سرویس MT5 تا زمان پیاده‌سازی رضایت عملیاتی، مدیریت صف و امکان بازبینی/حذف رویدادها غیرفعال است؛ هیچ اعلانی در پس‌زمینه خوانده نمی‌شود.",
         ).fetchSemanticsNode()
-        composeRule.onNodeWithText("ذخیره تنظیمات").performClick()
+        composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
         composeRule.runOnIdle {
             assertNotNull(saved)
             assertTrue(saved!!.hasCompletedOnboarding)
