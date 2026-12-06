@@ -457,3 +457,8 @@ The artifact is a CI Debug APK, not a public Preview or Production release. Phys
 ## MT5 queue reliability regression coverage — P1 #49
 
 For changes to `MtListener` queue behavior, run the Android unit-test workflow (includes `MtQueuePolicyTest`) and JavaScript Tests workflow (includes static assertions in `tests/static-assets.js`). The queue must never evict pending events at capacity; `SharedPreferences.commit()` must be checked and failures must be surfaced. Validate both workflows against the exact final PR head SHA. A source readback or static inspection performed outside CI is not a substitute for executed JUnit/Node tests.
+
+
+## MT5 position reconciliation regression coverage — P1 #49
+
+The JavaScript test suite `tests/mt.js` covers ambiguous exact-volume closes, ambiguous position modifications, ambiguous partial closes and unique zero-profit closes. Static assertions in `tests/static-assets.js` enforce unique-candidate selection and manual-review behavior. Run the JavaScript Tests workflow on the exact final PR head; do not infer passing behavior from source inspection alone.
