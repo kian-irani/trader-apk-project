@@ -1,3 +1,14 @@
+## Verified development checkpoint — 2026-12-06
+
+- Current canonical main: 9440a7642e8a780fc4aa618af88816b88dfb443e.
+- Main CI on that exact SHA: Android Debug run 47669531566 PASS; JavaScript Tests 47669531622 PASS; CodeQL 47669531632 PASS.
+- Active topic branch: native/native-04-data-layer.
+- NATIVE-04 implementation commit: 8ab18c3e7e34263450ab7bac42359c4d3b316e3e; Plan checkpoint commit: b1bb6d50062195b12f4c94080c34e0b1d72a9ea5.
+- PR and branch CI: pending. NATIVE-04 remains In Progress until exact-head CI and generated Room schema snapshot are verified.
+- Current Native data foundation contains domain models, Room v1 entities/DAOs, repository implementations and DataStore preferences. UI integration, onboarding, migrations beyond initial schema and device QA remain open.
+
+---
+
 # وضعیت فعلی پروژه
 
 ## وضعیت اجرایی — PHASE 29 / Native Android

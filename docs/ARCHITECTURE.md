@@ -64,3 +64,14 @@ Snapshot پیش از NATIVE-02: Java/WebView، AGP 8.13.0، compileSdk 35، targ
 
 PR #42 پوسته Hybrid و Native Viewهای اولیه است؛ مرجع رفتاری محدود محسوب می‌شود، نه معماری مقصد. تصمیم Reuse/Rewrite/Defer در ADR ثبت شده است.
 
+
+
+## Implemented Native data foundation — NATIVE-04 (in progress)
+
+The Native :app module now has a first data boundary:
+- domain models and repository contracts for planner/status, sleep, habits/logs and trade records;
+- Room v1 entities, DAO interfaces, database factory and explicit foreign-key cascade behavior;
+- DataStore Preferences repository for first-run state and user-configurable app preferences;
+- a lightweight TraderAppContainer to compose repositories without introducing a DI framework.
+
+Room schema export is configured through the Room Gradle Plugin. Schema version 1 is the initial Native schema; no WebView storage migration or destructive fallback is configured. The generated JSON snapshot and exact-head CI remain acceptance gates. Compose screens do not call DAOs directly; UI wiring is deferred to dependent Native feature tasks.

@@ -102,7 +102,7 @@
 | RTL Theme و Typography tokens | foundation موجود | RTL صریح و dark Material 3 color scheme؛ FontFamily.SansSerif با fallback سیستم؛ فونت اختصاصی هنوز bundle نشده |
 | Navigation | shell موجود | پنج مقصد اصلی + Settings؛ route metadata با سه JUnit test پوشش داده شده |
 | صفحات اصلی محصول | Placeholder | Dashboard/Planner/Checklist/Trading/Reports/Settings هنوز منطق و persistence واقعی ندارند |
-| Data layer (Room/DataStore) | برنامه‌ریزی‌شده | NATIVE-04؛ تسک بعدی P0 |
+| Data layer (Room/DataStore) | در حال پیاده‌سازی روی topic branch | NATIVE-04؛ Room v1، DAOها، Repositoryها و DataStore اضافه شده‌اند؛ CI و schema snapshot در انتظار تأیید |
 | حذف WebView و assets قدیمی | برنامه‌ریزی‌شده | NATIVE-14؛ تا تکمیل جایگزین‌های Native حذف نمی‌شوند |
 | PR #42 و #23 | بسته، ادغام‌نشده | هیچ‌کدام مقصد ادغام نیستند؛ منطق مستقل فقط پس از بازبینی و تست منتقل می‌شود |
 
@@ -134,3 +134,10 @@
 | Security، Accessibility، Performance و QA | برنامه‌ریزی‌شده | NATIVE-13 |
 | حذف WebView از Runtime | برنامه‌ریزی‌شده | NATIVE-14 |
 | Native Preview/Release Candidate | برنامه‌ریزی‌شده | NATIVE-15 |
+
+
+## NATIVE-04 implementation checkpoint — pending validation
+
+Domain models now cover planner tasks and daily states, sleep records, habits and daily logs, app preferences and read-only trade journal records. Room v1 defines indexed tables and cascading foreign keys for planner status and habit logs. DataStore persists onboarding, timezone, locale, theme, primary symbol, broker offset, enabled modules, auto-journal and notification preferences.
+
+This is an implementation checkpoint on native/native-04-data-layer, not a released feature claim. Exact-head Android/JUnit CI and the generated Room schema JSON must pass/be committed before NATIVE-04 is marked Done. The UI remains placeholder until NATIVE-03/05/06/09.
