@@ -54,6 +54,7 @@ fun TodayScreen(
     date: LocalDate,
     localeTag: String,
     currentMinuteOfDay: Int,
+    isLoading: Boolean = false,
     onOpenPlanner: () -> Unit,
 ) {
     val dayTasks = scheduledTasksForDate(tasks, date)
@@ -70,6 +71,7 @@ fun TodayScreen(
     ) {
         Text("امروز", style = MaterialTheme.typography.headlineMedium)
         Text(dateLabel, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (isLoading) Text("در حال بارگذاری اطلاعات روز…", color = MaterialTheme.colorScheme.onSurfaceVariant)
         Card {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("پیشرفت امروز", style = MaterialTheme.typography.titleMedium)
@@ -121,6 +123,7 @@ fun PlannerScreen(
     onDateChange: (LocalDate) -> Unit,
     onSaveTask: suspend (PlannerTask) -> Unit,
     onDeleteTask: suspend (String) -> Unit,
+    isLoading: Boolean = false,
 ) {
     var editingTask by remember { mutableStateOf<PlannerTask?>(null) }
     var showEditor by remember { mutableStateOf(false) }
@@ -147,7 +150,9 @@ fun PlannerScreen(
             TextButton(onClick = { onDateChange(selectedDate.plusWeeks(1)) }) { Text("هفته بعد") }
         }
         Text("فعالیت‌ها: ${summary.total}  •  انجام‌شده: ${summary.completed}", style = MaterialTheme.typography.bodyMedium)
-        if (dayTasks.isEmpty()) {
+        if (isLoading) {
+            Text("در حال بارگذاری برنامه…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else if (dayTasks.isEmpty()) {
             Text("برای این روز فعالیتی وجود ندارد. اولین فعالیت را اضافه کنید.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
             dayTasks.forEach { task ->
@@ -200,6 +205,7 @@ fun ChecklistScreen(
     localeTag: String,
     onDateChange: (LocalDate) -> Unit,
     onStatusChange: suspend (DailyTaskStatus) -> Unit,
+    isLoading: Boolean = false,
 ) {
     val scope = rememberCoroutineScope()
     var actionError by remember { mutableStateOf<String?>(null) }
@@ -215,7 +221,9 @@ fun ChecklistScreen(
         Text("${summary.completed} از ${summary.total} انجام شده", style = MaterialTheme.typography.titleMedium)
         LinearProgressIndicator(progress = { summary.progressPercent / 100f }, modifier = Modifier.fillMaxWidth())
         actionError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        if (dayTasks.isEmpty()) {
+        if (isLoading) {
+            Text("در حال بارگذاری چک‌لیست…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else if (dayTasks.isEmpty()) {
             Text("چک‌لیست این روز خالی است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
             dayTasks.forEach { task ->
