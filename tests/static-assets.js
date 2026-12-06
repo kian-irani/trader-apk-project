@@ -454,12 +454,6 @@ assert.match(webHtml, /sync\.disabled=!healthConnectPermissionGranted/,
   'transient import errors must leave retry enabled when permission remains granted');
 assert.match(webHtml, /if\(status==='granted'\)healthConnectPermissionGranted=true/,
   'a successful permission check must enable Health Connect sync');
-const healthMapStart = sleepModuleSource.indexOf('function mapHealthConnectSession(');
-const healthMapEnd = sleepModuleSource.indexOf('function importSessions(', healthMapStart);
-assert.ok(healthMapStart >= 0 && healthMapEnd > healthMapStart,
-  'Health Connect source mapping must remain an isolated pure function');
-assert.doesNotMatch(sleepModuleSource.slice(healthMapStart, healthMapEnd), /Asia\/Tehran/,
-  'new Health Connect records must never guess Tehran time when offsets are missing');
 assert.match(webHtml, /cfg\.healthConnectAutoSync&&cfg\.healthConnectLastSync!==dk\(Date\.now\(\)\)/, 'Health Connect auto sync must be opt-in and limited to once per local day');
 assert.match(webHtml, /Native\.importHealthSleep\(\)/, 'Health Connect import must be triggered through the native bridge');
 
@@ -623,6 +617,12 @@ assert.match(mtDeduplicatorSource, /ORDER\s*=\s*Pattern\.compile/,
 // Health Connect pagination and timezone-safe import must never silently truncate or guess local time.
 const healthPaginationSource = fs.readFileSync('app/src/main/java/ir/trader/journal/HealthConnectPagination.kt', 'utf8');
 const sleepModuleSource = fs.readFileSync('app/src/main/assets/sleep.js', 'utf8');
+const healthMapStart = sleepModuleSource.indexOf('function mapHealthConnectSession(');
+const healthMapEnd = sleepModuleSource.indexOf('function importSessions(', healthMapStart);
+assert.ok(healthMapStart >= 0 && healthMapEnd > healthMapStart,
+  'Health Connect source mapping must remain an isolated pure function');
+assert.doesNotMatch(sleepModuleSource.slice(healthMapStart, healthMapEnd), /Asia\/Tehran/,
+  'new Health Connect records must never guess Tehran time when offsets are missing');
 assert.match(healthBridgeSource, /HealthConnectPagination\.readAllPages/,
   'Health Connect must read every page through the bounded pagination helper');
 assert.match(healthBridgeSource, /pageToken\s*=\s*pageToken/,
@@ -635,8 +635,6 @@ assert.match(healthPaginationSource, /MAX_PAGES\s*=\s*20/,
   'Health Connect pagination must have a bounded page count');
 assert.match(healthPaginationSource, /MAX_RECORDS\s*=\s*PAGE_SIZE\s*\*\s*MAX_PAGES/,
   'Health Connect pagination must have a bounded record count');
-assert.match(healthPaginationSource, /isNotEmpty\(\)/,
-  'empty page tokens must terminate pagination');
 assert.match(healthPaginationSource, /isNotEmpty\(\)/,
   'only an empty page token may terminate pagination');
 assert.match(healthPaginationSource, /MAX_RECORDS/,
