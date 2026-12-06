@@ -41,6 +41,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private NativeDashboard nativeDashboard;
     private NativePlannerDashboard nativePlannerDashboard;
+    private NativeChecklistDashboard nativeChecklistDashboard;
+    private boolean showingChecklistDetails;
     private boolean showingHomeDetails;
     private boolean showingPlannerDetails;
     private ValueCallback<Uri[]> picker;
@@ -86,6 +88,9 @@ public class MainActivity extends Activity {
         nativePlannerDashboard = new NativePlannerDashboard(this, () -> openPlannerDetails());
         nativePlannerDashboard.setVisibility(View.GONE);
         content.addView(nativePlannerDashboard, new FrameLayout.LayoutParams(-1, -1));
+        nativeChecklistDashboard = new NativeChecklistDashboard(this, () -> openChecklistDetails());
+        nativeChecklistDashboard.setVisibility(View.GONE);
+        content.addView(nativeChecklistDashboard, new FrameLayout.LayoutParams(-1, -1));
         shell.addView(content, new LinearLayout.LayoutParams(-1, 0, 1f));
         shell.addView(buildBottomNavigation(), new LinearLayout.LayoutParams(-1, dp(76)));
         setContentView(shell);
@@ -333,9 +338,11 @@ public class MainActivity extends Activity {
         }
         boolean showNativeHome = currentSection == 0 && !showingHomeDetails;
         boolean showNativePlanner = currentSection == 7 && !showingPlannerDetails;
+        boolean showNativeChecklist = currentSection == 1 && !showingChecklistDetails;
         if (nativeDashboard != null) nativeDashboard.setVisibility(showNativeHome ? View.VISIBLE : View.GONE);
         if (nativePlannerDashboard != null) nativePlannerDashboard.setVisibility(showNativePlanner ? View.VISIBLE : View.GONE);
-        if (web != null) web.setVisibility(showNativeHome || showNativePlanner ? View.GONE : View.VISIBLE);
+        if (nativeChecklistDashboard != null) nativeChecklistDashboard.setVisibility(showNativeChecklist ? View.VISIBLE : View.GONE);
+        if (web != null) web.setVisibility(showNativeHome || showNativePlanner || showNativeChecklist ? View.GONE : View.VISIBLE);
     }
 
     private void openPlannerDetails() {
@@ -343,6 +350,13 @@ public class MainActivity extends Activity {
         updateNativeNavigation(7);
         if (web != null) web.evaluateJavascript(
                 "if(window.TraderApp)window.TraderApp.navigate(7);var p=document.querySelector('#s7');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});", null);
+    }
+
+    private void openChecklistDetails() {
+        showingChecklistDetails = true;
+        updateNativeNavigation(1);
+        if (web != null) web.evaluateJavascript(
+                "if(window.TraderApp)window.TraderApp.navigate(1);var p=document.querySelector('#s1');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});", null);
     }
 
     private void openHomeDetails() {
@@ -355,6 +369,7 @@ public class MainActivity extends Activity {
     private void navigateToSection(int section) {
         showingHomeDetails = false;
         showingPlannerDetails = false;
+        showingChecklistDetails = false;
         updateNativeNavigation(section);
         if (web != null) web.evaluateJavascript(
                 "if(window.TraderApp&&window.TraderApp.navigate)window.TraderApp.navigate(" + section + ")", null);
@@ -362,6 +377,11 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (currentSection == 1 && showingChecklistDetails) {
+            showingChecklistDetails = false;
+            updateNativeNavigation(1);
+            return;
+        }
         if (currentSection == 7 && showingPlannerDetails) {
             showingPlannerDetails = false;
             updateNativeNavigation(7);
@@ -425,6 +445,14 @@ public class MainActivity extends Activity {
             if (json == null || json.length() > 16384) return;
             runOnUiThread(() -> {
                 if (nativePlannerDashboard != null) nativePlannerDashboard.update(json);
+            });
+        }
+
+        @JavascriptInterface
+        public void checklist(String json) {
+            if (json == null || json.length() > 16384) return;
+            runOnUiThread(() -> {
+                if (nativeChecklistDashboard != null) nativeChecklistDashboard.update(json);
             });
         }
 
