@@ -874,5 +874,5 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 
 #### اسناد بازبینی‌شده
 PLAN، MASTER_ROADMAP، PROJECT_STATUS، FEATURES، ARCHITECTURE، BUILD_AND_TEST، README انگلیسی/فارسی، CHANGELOG، AGENTS، AGENT_OPERATIONS، delivery Skill، Skill index، MASTER_PROJECT_INSTRUCTIONS و Workflowهای Android/CodeQL/branch cleanup.
-- PRODUCT_SCOPE، DESIGN_SYSTEM، README-APK و release notes بررسی شدند؛ در این نشست محتوای آن‌ها تغییر نکرد چون scope انتشار/Brand/Legacy APK تغییر مستقیمی نداشت.
+- PRODUCT_SCOPE، README-APK و release notes بررسی شدند؛ در این نشست محتوای آن‌ها تغییر نکرد چون scope انتشار/Legacy APK تغییر مستقیمی نداشت. DESIGN_SYSTEM به‌روزرسانی شد تا Compose palette، RTL، Typography و تفاوت Legacy Vazirmatn با Native SansSerif را مستند کند.
 - آخرین نقطه ادامه: ایجاد topic branch از SHA `629ce6d88a88f34de746b7aad4b7e522da706492` برای NATIVE-04؛ ابتدا مدل Domain و مرزهای Repository را طراحی کن، سپس Room/DataStore و تست‌های migration/transaction را اضافه کن.

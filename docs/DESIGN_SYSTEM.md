@@ -5,8 +5,8 @@
 این سند شامل دو نوع مرجع است: خط پایه بصری و رفتار رابط Legacy مبتنی بر WebView، و اصولی که باید در Native بازپیاده‌سازی شوند. وضعیت‌های شاخه‌های قدیمی و CSS موجود به‌معنای تحویل Compose نیستند.
 
 - ADR-0001 معماری Kotlin-first و Jetpack Compose را تثبیت کرده است.
-- پیاده‌سازی Compose Theme، Typography، اجزای مشترک و Navigation در NATIVE-02 انجام می‌شود.
-- جهت بصری قابل استفاده مجدد: Navy/Charcoal، Teal/Emerald، فونت فارسی Vazirmatn و حرکت محدود؛ توکن‌ها باید به منابع Native و Material 3 نگاشت شوند.
+- پیاده‌سازی پایه Compose Theme، Typography و Navigation در NATIVE-02 روی main انجام شده است؛ اجزای محصول و صفحه‌های واقعی هنوز placeholder هستند.
+- جهت بصری قابل استفاده مجدد: Navy/Charcoal و Teal/Emerald. فونت Vazirmatn در Legacy Web استفاده شده؛ Compose فعلاً از SansSerif سیستم و fallback Android استفاده می‌کند و فونت اختصاصی bundle نشده است.
 - هدف دسترس‌پذیری Native: حداقل Touch Target برابر 48dp، پشتیبانی Font Scaling، TalkBack، فوکوس صفحه‌کلید، کنتراست و RTL/LTR ترکیبی.
 - تم روشن/تیره باید با انتخاب کاربر و وضعیت سیستم سازگار باشد؛ رنگ‌ها نباید Hardcode پراکنده در Screenها شوند.
 
@@ -65,7 +65,7 @@
 | Motion | کوتاه، هدفمند و قابل کاهش |
 | Touch target | Legacy وب حداقل ۴۴ پیکسل؛ Native Android حداقل ۴۸dp |
 
-## وضعیت پیاده‌سازی فعلی در شاخه ui/design-system-refresh
+## پیاده‌سازی تاریخی Legacy در شاخه ui/design-system-refresh (مرجع وب؛ نه وضعیت Native main)
 
 - تم تاریک Navy/Charcoal اکنون ظاهر پیش‌فرض است؛ تم روشن با data-theme="light" قابل override است.
 - Accent اصلی Teal/Emerald است و رنگ‌های معنایی برای هشدار، خطا و موفقیت جدا هستند.
@@ -77,14 +77,26 @@
 
 این مرحله پایه Design System است، نه پایان فاز. بازآرایی کامل ناوبری پنج‌بخشی، پوشش حالت‌های اجزا و اعتبارسنجی Android هنوز باقی است.
 
+## وضعیت پیاده‌سازی Native Compose در main — NATIVE-02
+
+Snapshot: `629ce6d88a88f34de746b7aad4b7e522da706492`.
+
+- `TraderJournalTheme` از Material 3 `darkColorScheme` و `LocalLayoutDirection.Rtl` استفاده می‌کند.
+- رنگ‌های واقعی Compose: Primary `#35C7B4`، Teal Soft `#8AE0D4`، Background `#09131F`، Surface `#111E2B`، Surface Variant `#1B2B3A`، Text Primary `#EAF0F6`، Text Secondary `#B7C4D0` و Border `#34485A`.
+- Typography tokens برای headline/title/body/label تعریف شده‌اند؛ FontFamily فعلی `SansSerif` است. Vazirmatn هنوز در منابع Native قرار نگرفته است.
+- Navigation shell فعلی پنج مقصد placeholder دارد: Today، Planner، Checklist، Trading و Reports؛ Settings مسیر جداگانه است و از NATIVE-03 به بعد تکمیل می‌شود.
+- Theme روشن، Design System کامل، اجزای فرم/کارت مشترک، Font QA و Compose UI tests هنوز تکمیل نشده‌اند.
+- Android Debug/JUnit، JavaScript Tests و CodeQL روی SHA فوق موفق‌اند؛ این شواهد رندر واقعی فونت/RTL یا Device QA را تأیید نمی‌کنند.
+
 ## معماری اطلاعات و ناوبری هدف
 
-ناوبری هدف پنج مقصد اصلی دارد:
-- **خانه:** خلاصه برنامه، اولویت‌ها، پیشرفت، یادآور بعدی و وضعیت بازار.
-- **برنامه:** تقویم روز/هفته، فعالیت‌ها، عادت‌ها و رویدادها.
-- **فعالیت‌ها:** ورزش، مطالعه، آب، تغذیه و کارهای شخصی.
-- **ترید:** جلسه، چک‌لیست، پوزیشن‌های واردشده از اعلان و ژورنال.
-- **گزارش‌ها:** مرور عادت‌ها، هزینه‌ها و عملکرد معاملاتی.
+پوسته Native فعلی پنج مقصد placeholder دارد:
+- **Today:** خلاصه روز؛ تکمیل در NATIVE-05.
+- **Planner:** تقویم/برنامه روز و هفته؛ تکمیل در NATIVE-05.
+- **Checklist:** چک‌لیست و اقدام‌های روز؛ تکمیل در NATIVE-05.
+- **Trading:** برنامه‌ریز و ژورنال؛ تکمیل در NATIVE-09.
+- **Reports:** گزارش‌ها و تحلیل‌ها؛ تکمیل در NATIVE-12.
+- **Settings:** مسیر جداگانه و دائمی؛ تکمیل در NATIVE-03.
 
 این نگاشت اولیه پنج‌گانه پیاده‌سازی شده است. هنگام اضافه‌شدن ماژول‌های جدید، گروه‌بندی باید بدون حذف قابلیت‌های قبلی تکامل یابد.
 
