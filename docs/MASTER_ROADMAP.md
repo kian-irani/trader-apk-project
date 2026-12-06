@@ -406,7 +406,7 @@ PR #42 با عنوان «feat(android): add native-first navigation and trading 
 این تحویل به‌معنای Native شدن تمام صفحات نیست؛ CRUD تفصیلی، ویرایش معاملات/تصاویر و برخی زیرصفحه‌ها همچنان در WebView قرار دارند. هیچ فرمانی برای ارسال، ویرایش یا بستن سفارش/پوزیشن MT5 اضافه نشده است. چهار CI روی کد/تست SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f` موفق‌اند: JavaScript `47627119581`، Android Debug `47627119548`، Web PWA `47627119527` و CodeQL `47627119508`. Device QA روی گوشی واقعی هنوز ثبت نشده و مانع اعلام تکمیل تجربه Native است.
 
 
-## Product requirements added — 2026-12-06 (planned, not implemented)
+## Product requirements added — 2026-12-06 (implemented in open PR #42; device QA pending)
 
 ### PHASE 00/02 — Welcome & Settings
 - Add a first-run, resumable Welcome/Setup flow with editable profile, Asia/Tehran timezone default, sleep/wake goals, active symbols, broker server offset and notification preferences.
@@ -422,7 +422,7 @@ PR #42 با عنوان «feat(android): add native-first navigation and trading 
 - Move the primary Auto Journal and Notification Listener access controls into Settings > Integrations > MetaTrader 5; expose separate system permission and in-app ingestion states.
 - Retain the existing notification parser and local-only queue; no non-MT5 notification content may be stored.
 
-Tracking: Issues [#44](https://github.com/kian-irani/trader-apk-project/issues/44), [#45](https://github.com/kian-irani/trader-apk-project/issues/45), [#46](https://github.com/kian-irani/trader-apk-project/issues/46). These are planned requirements; no implementation or Health Connect connection is claimed yet.
+Tracking: Issues [#44](https://github.com/kian-irani/trader-apk-project/issues/44), [#45](https://github.com/kian-irani/trader-apk-project/issues/45), [#46](https://github.com/kian-irani/trader-apk-project/issues/46). Implementation is present in PR #42; automated CI evidence and physical-device QA are tracked separately in `docs/PLAN.md`.
 
 
 ## Health Connect delivery — 2026-12-06
@@ -434,7 +434,7 @@ Build configuration now uses compileSdk 36 while targetSdk remains 34 and minSdk
 
 ## Health Connect sync behavior clarification
 
-The integration now offers two user-controlled modes: manual import on demand, and optional foreground auto-sync when the app is opened/resumed. Foreground auto-sync is opt-in, requires READ_SLEEP already granted, and runs at most once per local day. No background service or scheduled health polling is enabled. CI for the added toggle and dedup guard is pending on the latest branch HEAD.
+The integration offers two user-controlled modes: manual import on demand, and optional foreground auto-sync when the app is opened/resumed. Foreground auto-sync is opt-in, requires READ_SLEEP already granted, and runs at most once per local day. No background service or scheduled health polling is enabled. The latest sleep-navigation fix is newer than the last green CI head and must be validated separately.
 
 
 ## Native Settings delivery — 2026-12-06
@@ -442,3 +442,8 @@ The integration now offers two user-controlled modes: manual import on demand, a
 The Android Settings destination is now a true Native `NativeSettingsDashboard`; section 10 hides the WebView while the native screen is visible. It includes app notification status, MT5 listener access and Auto Journal switch, Health Connect READ_SLEEP status and foreground auto-sync, manual sleep import, and shortcuts to onboarding/trading/sleep settings. Web/PWA keeps its HTML fallback. Native preferences persist in SharedPreferences and are synchronized with WebView storage.
 
 The first-run wizard visibility bug was fixed: it now overlays the Native Home correctly and restores the Native Home shell on finish/skip. CI on `a74a2e689cc5454c83b0c389984139202897d3aa`: JS `47634124197`, Android `47634124189`, PWA `47634124208`, CodeQL `47634124188` — all PASS. Test artifact `15980692770` expires 2026-12-20. Physical-device QA remains open.
+
+
+## Sleep entry UX correction — 2026-12-06
+
+The Native Settings shortcut to sleep previously attempted to scroll the WebView after a navigation helper had hidden it. PR #42 corrects the route by explicitly revealing editable Home details before scrolling to the sleep form. Manual logging controls (date, bedtime, wake time, reminder, quality and notes) remain WebView-backed; the navigation regression is covered by new static assertions. Exact-head CI and owner device QA are still required.
