@@ -743,8 +743,8 @@
 |---|---|---:|---|---|
 | NATIVE-01 | ممیزی Android/Gradle/Manifest/PRها و ثبت ADR | P0 | Done | ADR-0001 ثبت شد؛ toolchain و محدودیت SDK مستند؛ پشته Native و لایه‌بندی تصمیم‌گیری؛ فهرست reuse/rewrite/defer؛ PR #42/#23 ارزیابی |
 | NATIVE-02 | Native foundation و Design System | P0 | Done | Wrapper 8.14.8 و SHA-256؛ AGP 8.13.0؛ Kotlin/Compose 2.3.0؛ BOM 2026.06.01؛ SDK 36؛ Activity Compose 1.13.0؛ Navigation 2.9.8؛ RTL theme و ۶ route؛ JUnit و CI روی main |
-| NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Backlog | صفحه خوشامدگویی و راه‌اندازی اولیه؛ فرم تنظیمات اولیه؛ صفحه Settings دائمی؛ فعال‌سازی ماژول‌ها؛ timezone/locale/units؛ Permission Center با rationale/status و مدیریت denied/revoked؛ کنترل دسترسی MT5 با opt-in صریح |
-| NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | In Progress | مدل‌های Domain و روابط؛ Room/DAO/Repository؛ DataStore برای تنظیمات؛ schema versioning؛ constraints، transactions و تست CRUD/migration/backup boundary |
+| NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Ready | صفحه خوشامدگویی و راه‌اندازی اولیه؛ فرم تنظیمات اولیه؛ صفحه Settings دائمی؛ فعال‌سازی ماژول‌ها؛ timezone/locale/units؛ Permission Center با rationale/status و مدیریت denied/revoked؛ کنترل دسترسی MT5 با opt-in صریح |
+| NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Done | مدل‌های Domain و روابط؛ Room/DAO/Repository؛ DataStore برای تنظیمات؛ schema versioning؛ constraints، transactions و تست CRUD/migration/backup boundary |
 | NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | Backlog | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
 | NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | Backlog | فرم واقعی ثبت خواب با تاریخ، ساعت خواب/بیداری و اعتبارسنجی؛ CRUD و تاریخچه؛ تکرار، انجام/رد/تعویق، snooze و اعلان؛ تست timezone/reboot/Doze/permission |
 | NATIVE-07 | Fitness، آب/تغذیه و Study/Focus | P1 | Backlog | برنامه و ثبت جلسه، تاریخچه، ثبت اختیاری آب/تغذیه و مطالعه/تمرکز |
@@ -766,7 +766,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 ### قرارداد اجرایی تسک‌های بعدی Native
 
 #### NATIVE-04 — Domain Model، Room، DataStore و Repository
-- **Priority / Status:** P0 / Ready
+- **Priority / Status:** P0 / Done
 - **Description:** ایجاد زیرساخت داده Native مستقل و قابل‌آزمایش؛ این تسک قابلیت‌های UI محصول را پیاده‌سازی نمی‌کند.
 - **Reason:** Onboarding و Settings باید از ابتدا داده محلی پایدار داشته باشند؛ اتصال مستقیم UI به DAO ممنوع است.
 - **Dependencies:** NATIVE-02 (Done)
@@ -779,7 +779,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Related evidence:** NATIVE-02 main SHA `629ce6d88a88f34de746b7aad4b7e522da706492`.
 
 #### NATIVE-03 — Onboarding، Settings و Permission Center
-- **Priority / Status:** P0 / Backlog
+- **Priority / Status:** P0 / Ready
 - **Description:** صفحه خوشامدگویی، راه‌اندازی اولیه، تنظیمات دائمی و مدیریت مجوزها.
 - **Reason:** اپ باید در اولین اجرا تنظیمات ضروری را از کاربر بگیرد و بعداً از صفحه Settings قابل تغییر باشد.
 - **Dependencies:** NATIVE-04 برای persistence تنظیمات؛ NATIVE-02 برای Compose shell.
@@ -908,3 +908,25 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Correction:** removed the stale import and committed as 2b7f925dea30f993ae3a70f086254d36ef98e111.
 - **Current checks for exact head:** JavaScript run 47671465639 PASS; Android run 47671465685 IN_PROGRESS; CodeQL run 47671465733 IN_PROGRESS. No APK/schema artifact is yet confirmed for this head.
 - **Next:** wait for exact-head Android/CodeQL; fix any newly exposed compiler/test issues; download the generated Room schema artifact and commit its JSON snapshot under app/schemas; add repository-level tests if the current suite does not cover mapping; only then mark NATIVE-04 Done and merge PR #61.
+
+
+## Latest handoff — NATIVE-04 complete / NATIVE-03 ready (2026-12-06)
+
+### Completed task
+- **NATIVE-04:** Done and merged through PR #61 (Squash).
+- **PR:** https://github.com/kian-irani/trader-apk-project/pull/61
+- **PR head:** 3d1b05279396612870b35808765d286d8eeb841c
+- **Merge commit / current main:** fb817a050e452a8ff429c9761d0556592be76e08
+- **Main CI:** Android Debug + JUnit run 47672351268 PASS; JavaScript Tests run 47672351230 PASS; CodeQL run 47672351232 PASS.
+- **PR CI:** Android run 47672007908 PASS; JavaScript run 47672007910 PASS; CodeQL run 47672008134 PASS.
+- **Build command:** clean testDebugUnitTest assembleDebug; Gradle 8.14.8; 50 actionable tasks; BUILD SUCCESSFUL.
+- **Room schema:** v1 JSON is committed at app/schemas/ir.trader.journal.data.local.TraderDatabase/1.json; generated CI snapshot and checked-in file have identical Git blob SHA d6a158bd3cd8c0a3318d4e0933e9f9ab6aa4ee24.
+- **Artifacts:** main APK artifact 15997556913; Room schema artifact 15997023301. Local debug APK SHA-256 99c13cc5615b864fb70d2a4da29dcb0b192fa9873bbc08c31ca86d9aba1aabc5.
+- **Implementation:** Room 2.8.5 + KSP 2.3.15 + DataStore Preferences 1.3.0; domain models and repositories for planner/status, sleep, habits/logs and trades; settings persistence; foreign-key cascades; transactional planner status writes; Robolectric/Preferences tests.
+- **Limitations:** no device QA has been performed; this is a Debug APK, not a signed release. The Native data layer is ready, but onboarding/settings/permission UI and feature screens remain to be implemented.
+
+### Next actionable task
+- **NATIVE-03 — P0 — Ready:** Onboarding, Settings and Permission Center. NATIVE-04 and NATIVE-02 dependencies are satisfied.
+- Implement welcome/first-run flow; persistent Settings; timezone/locale/units/module preferences; permission rationale/status/open-system-settings; denied/revoked refresh; opt-in activation of capabilities. Do not request permissions before explaining the reason and receiving explicit consent.
+- Keep the existing Navigation/Compose shell; do not reintroduce WebView.
+- Start NATIVE-03 on a new short-lived branch from the latest main after this documentation PR is merged. Add UI tests for first-run/returning users, settings persistence and permission states.

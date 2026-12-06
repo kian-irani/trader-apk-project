@@ -408,3 +408,16 @@ Target validation on the exact PR head:
 - PR CI additionally runs JavaScript Tests and CodeQL as required repository checks.
 
 Local Gradle execution was unavailable in the current container because outbound network/DNS is disabled; no local build result is claimed. GitHub Actions is the validation environment for this branch. Generated Room schema JSON must be committed after successful KSP compilation.
+
+
+## Verified Native data-layer build — 2026-12-06
+
+**Merged source:** main SHA fb817a050e452a8ff429c9761d0556592be76e08 (PR #61; PR head 3d1b05279396612870b35808765d286d8eeb841c).
+
+**Toolchain/dependencies:** JDK 17; Gradle Wrapper 8.14.8; AGP 8.13.0; Kotlin 2.3.0; KSP 2.3.15; Room 2.8.5; DataStore Preferences 1.3.0; compileSdk/targetSdk 36; minSdk 26.
+
+**Verified command:** clean testDebugUnitTest assembleDebug. GitHub Actions Android Debug run 47672351268 completed successfully on the exact main SHA (50 actionable tasks; BUILD SUCCESSFUL). PR exact-head Android run 47672007908 also passed. JavaScript run 47672351230 passed; CodeQL main run 47672351232 passed.
+
+**Artifacts:** main APK artifact 15997556913 (12,656,134-byte artifact ZIP); Room schema artifact 15997023301. The checked-in Room schema JSON and the generated main CI snapshot have the same Git blob SHA: d6a158bd3cd8c0a3318d4e0933e9f9ab6aa4ee24.
+
+**Tests added:** Robolectric Room tests for planner/status CRUD, foreign-key rejection and cascade deletion; habit-log cascade; sleep/trade persistence; repository round trips across planner, sleep, habit and trade models; Preferences DataStore update/persistence. Physical-device QA is not included in this CI result.

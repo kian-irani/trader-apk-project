@@ -75,3 +75,16 @@ The Native :app module now has a first data boundary:
 - a lightweight TraderAppContainer to compose repositories without introducing a DI framework.
 
 Room schema export is configured through the Room Gradle Plugin. Schema version 1 is the initial Native schema; no WebView storage migration or destructive fallback is configured. The generated JSON snapshot and exact-head CI remain acceptance gates. Compose screens do not call DAOs directly; UI wiring is deferred to dependent Native feature tasks.
+
+
+## Native persistence boundary — implemented (NATIVE-04)
+
+The Android Native app now has a layered local data foundation:
+- Domain models: AppSettings, PlannerTask/DailyTaskStatus, SleepRecord, Habit/HabitLog and TradeRecord.
+- Repository contracts are defined in the domain layer; Room implementations live in data/repository.
+- Room v1 entities/DAOs and a singleton database factory live in data/local. Planner daily-status and habit-log rows use composite keys and cascading foreign keys.
+- Planner status writes use a Room transaction and reject unknown parent tasks.
+- DataStore Preferences persists onboarding completion, timezone, locale, theme, primary symbol, broker UTC offset, enabled modules, auto-journal and notification preferences.
+- TraderAppContainer composes repositories without introducing a DI framework.
+
+Room schema export is enabled and the generated v1 JSON snapshot is checked in under app/schemas. No destructive migration is configured; there is no legacy WebView-storage migration. UI screens must depend on repository interfaces/container rather than accessing DAO instances directly.
