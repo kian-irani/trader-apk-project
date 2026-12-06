@@ -35,6 +35,7 @@ public class MtListener extends NotificationListenerService {
         try {
             String pkg = sbn.getPackageName().toLowerCase();
             if (!pkg.contains("metaquotes") && !pkg.contains("metatrader")) return;
+            if (!prefs(this).getBoolean("auto_journal", true)) return;
             Notification n = sbn.getNotification();
             if ((n.flags & Notification.FLAG_GROUP_SUMMARY) != 0) return;
             Bundle x = n.extras;
