@@ -1,6 +1,7 @@
 package ir.trader.journal;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -23,6 +24,7 @@ import androidx.activity.OnBackPressedCallback;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
+@SuppressLint("SetJavaScriptEnabled") // Legacy Activity loads only bundled local assets; its JS bridge is scheduled for retirement.
 public class MainActivity extends ComponentActivity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final int PICK = 1, SAVE = 2;
@@ -104,6 +106,7 @@ public class MainActivity extends ComponentActivity {
 
     @Override
     protected void onActivityResult(int req, int result, Intent data) {
+        super.onActivityResult(req, result, data);
         if (req == PICK && picker != null) {
             picker.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data));
             picker = null;
