@@ -427,3 +427,10 @@ Trader Journal باید از یک ژورنال معاملاتی به دستیا�
 - PR #39: Backup/Restore نسخه‌بندی‌شده با Journal و Rollback ادغام شده است.
 - PR #40: اصلاح سلسله‌مراتب سربرگ‌های گزارش و تحلیل ادغام شده است.
 - PR #33: Native UX همچنان در حال توسعه است؛ Planner و Checklist تعامل بومی از مسیر handlerهای موجود دارند؛ CI/Device QA هنوز باز است.
+
+## وضعیت همگام‌سازی Native با main — 2026-12-06
+- شاخه feat/android-native-ux-redesign با main (شامل PRهای #38، #39 و #40) ادغام شده و behind_by=0 است.
+- merge commit شاخه: 556c07c0ea1a7b6d1288913c0260887c57c34f1a.
+- Native Checklist و Planner کنترل‌های تکمیل بومی دارند؛ Home/Trading/Reports summary-only باقی مانده‌اند.
+- مرحله بعد: اجرای CI روی HEAD جدید PR #33، بررسی logها و سپس Device QA؛ تا پیش از آن Phase29 تکمیل اعلام نمی‌شود.
+
