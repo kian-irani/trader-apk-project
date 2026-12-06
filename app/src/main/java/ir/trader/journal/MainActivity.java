@@ -133,10 +133,12 @@ public class MainActivity extends Activity {
             @Override public void onRequestAppNotifications() { askNotifications(); }
             @Override public void onOpenMtNotificationAccess() { openAccess(); }
             @Override public void onAutoJournalChanged(boolean enabled) {
+                setAutoJournalEnabledNative(enabled);
                 evaluateApp("window.TraderApp&&window.TraderApp.setMtAutoJournalEnabled(" + enabled + ")");
             }
             @Override public void onOpenHealthConnectSettings() { openHealthConnectSettings(); }
             @Override public void onHealthAutoSyncChanged(boolean enabled) {
+                setHealthAutoSyncEnabledNative(enabled);
                 evaluateApp("window.TraderApp&&window.TraderApp.setHealthConnectAutoSync(" + enabled + ")");
             }
             @Override public void onImportHealthSleep() { importHealthSleep(); }
@@ -801,8 +803,18 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public boolean isAutoJournalEnabled() {
+            return MtListener.prefs(MainActivity.this).getBoolean("auto_journal", true);
+        }
+
+        @JavascriptInterface
         public void setHealthAutoSyncEnabled(boolean enabled) {
             setHealthAutoSyncEnabledNative(enabled);
+        }
+
+        @JavascriptInterface
+        public boolean isHealthAutoSyncEnabled() {
+            return MtListener.prefs(MainActivity.this).getBoolean("health_auto_sync", false);
         }
 
         @JavascriptInterface
