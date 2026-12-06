@@ -219,3 +219,13 @@
 - شاخه PR عنوان زیرصفحه «گزارش» را به «آمار» تفکیک کرده؛ اما main هنوز نسخه تکراری دارد و وب عمومی نیز به‌دلیل Deploy Pages ناموفق هنوز تأیید نشده است.
 - هیچ نسخه Preview جدیدی از این head منتشر نشده است.
 
+
+## PHASE 29 — تعامل بومی چک‌لیست (2026-12-06)
+
+- ردیف‌های Native از نشانگر نمایشی به Android CheckBox واقعی تبدیل شدند.
+- callback از MainActivity به TraderApp.setChecklistItem محدود به گروه‌های c0 تا c5 و index کمتر از 30 است.
+- ذخیره‌سازی از همان handler موجود WebView و localStorage انجام می‌شود؛ storage مستقل ایجاد نشده است.
+- شمارنده گروه و پیشرفت کلی بلافاصله پس از کلیک Native به‌روزرسانی می‌شوند؛ تغییرات WebView نیز snapshot را refresh می‌کنند.
+- Commit تست‌های static: 4bde6561673d3998cd91ada2c47523997bb55cde.
+- JavaScript Tests، Android Debug و CodeQL روی این head هنوز اجرا/تأیید نشده‌اند؛ Device QA نیز NOT RUN است.
+
