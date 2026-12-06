@@ -230,20 +230,18 @@ The Android Debug workflow uploaded `TraderJournal-APK`, artifact ID `1597866644
 The branch is synchronized with main and GitHub reports mergeable. Physical-device QA is still pending; this artifact is for owner testing and is not a public Preview release. Documentation commits after this validated HEAD require fresh CI on the resulting head.
 
 
-## New owner requirements — planned backlog (2026-12-06)
+## Owner requirements and implementation status (2026-12-06)
 
 Three new P0 work items were accepted and tracked: [#44 Welcome/Settings](https://github.com/kian-irani/trader-apk-project/issues/44), [#45 MT5 journal controls](https://github.com/kian-irani/trader-apk-project/issues/45), and [#46 Health Connect sleep import](https://github.com/kian-irani/trader-apk-project/issues/46).
 
-Source inspection confirms current state: onboarding is a small dismissible Home card, there is no dedicated Settings screen, the `mton` auto-ingest switch and `mtperm` permission button are embedded in Trading, and `sleep.js` supports manual logging only. `MtListener` already filters MetaTrader notifications and stores a local queue, but discoverability and independent control states need improvement.
-
-No new code has been shipped for these requests yet. Plan-first acceptance criteria are in `docs/PLAN.md`. Priority: Welcome/Settings and permission center → MT5 controls → Health Connect integration. Device QA and all required CI remain release gates.
+Source and PR #42 now contain the requested first-run wizard, Native Settings dashboard, separate MT5 Notification Listener permission and Auto Journal switch, plus Health Connect READ_SLEEP import. These are implemented in the open PR, not in the published Preview. Physical-device QA and latest-head CI remain release gates.
 
 
 ## Latest delivery — 2026-12-06
 
 The Native UX branch now includes a first-run welcome wizard, a dedicated Settings destination, and Settings-based MT5 Auto Journal controls. The wizard is resumable and editable from Settings; existing installations are not forced through onboarding. Android notification permission is no longer requested automatically at launch. MT5 Notification Listener permission and the in-app ingestion switch are separate; disabling Auto Journal prevents new notification collection.
 
-Validation on `b80ac0557281798988c6655e559d100abe8ec625`: JavaScript `47630706580` PASS, Android Debug `47630706582` PASS, Web PWA `47630706558` PASS, CodeQL `47630706566` PASS. Test APK artifact ID `15978833930` expires 2026-12-20; it is not a public release. PR #42 remains open; device QA is pending. Health Connect sleep import is not implemented yet (Issue #46).
+Validation on the earlier code head `b80ac055...` passed all four workflows. Subsequent implementation added Native Settings and Health Connect import; latest exact-head CI evidence is recorded below. PR #42 remains open; device QA is pending.
 
 
 ## Health Connect sleep import — implementation status
@@ -254,7 +252,8 @@ Validation on `b80ac0557281798988c6655e559d100abe8ec625`: JavaScript `4763070658
 | User-triggered 30-day sleep import | Implemented in open PR #42 | SleepSessionRecord only |
 | Provenance and deduplication | Implemented in open PR #42 | source ID/package, timestamps, offsets, overlap checks |
 | Preserve manual data | Implemented in open PR #42 | existing manual record is not overwritten |
-| Background/automatic sync | Not implemented | import remains explicit/user-triggered |
+| Foreground auto-sync | Implemented in open PR #42 | Opt-in on app open/resume, at most once per local day after READ_SLEEP grant |
+| Background sync | Not implemented | No background service or scheduled polling |
 | Multiple sleep sessions per date | Current model limitation | one primary session per app date; conflicts reported |
 | Device QA | Pending | requires Health Connect and a source app synced to it |
 
@@ -307,3 +306,13 @@ Validated branch HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d`: JavaScript `47
 - نام canonical محصول Life & Trading Assistant / دستیار زندگی و ترید، فارسی‌اول RTL است؛ مرجع طراحی `docs/DESIGN_SYSTEM.md` است.
 - Android و Web داده محلی مستقل دارند؛ Backup/Restore مسیر انتقال است و همگام‌سازی ابری/زنده ادعا نمی‌شود.
 - جزئیات شواهد، قرارداد Preview، لینک‌ها و قواعد جلوگیری از انحراف در [docs/REPOSITORY_ROLES.md](REPOSITORY_ROLES.md) ثبت شده‌اند.
+
+
+## Latest PR #42 state after sleep navigation correction — 2026-12-06
+
+- Canonical repository: `kian-irani/trader-apk-project` only. `Trader-j-p-w-L` is retired from all development, CI, deployment, release and documentation workflows; final repository deletion must be done manually in GitHub Settings because the connected integration has no delete-repository operation.
+- PR #42 remains open and unmerged on `feat/native-ux-finalization`; latest code/test HEAD is `cb3d2486d16de6ab42cadd126eee1f670816578a`. Main remains `29318e9f068b1bf5799a5e889869e4fac542a417`.
+- UX-SLEEP-01 fixes `MainActivity.openSleepSettings()`: it now reveals editable WebView details with `updateNativeNavigation(0)` before navigating/scrolling to `.sleep-panel`. Static assertions cover the route and sleep controls.
+- Commits: Android fix `b26c571e49041fcb8142acea26883f43035b3f68`; static tests `cb3d2486d16de6ab42cadd126eee1f670816578a`.
+- Last verified workflows on prior HEAD `e354f340...`: JS `47635919887` PASS; Android Debug/JUnit/APK `47635919934` PASS; Web PWA `47635919932` PASS; CodeQL `47635919941` PASS. These runs predate the sleep fix and do not validate `cb3d2486...`.
+- No workflow run is yet associated with the latest code/test HEAD; do not claim exact-head CI success. Physical-device QA remains open for sleep manual save/edit/restart, onboarding, Native Settings, MT5 listener and Health Connect.
