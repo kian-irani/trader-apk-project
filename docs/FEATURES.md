@@ -137,3 +137,13 @@ CI on validated head `b80ac055...`: JavaScript, Android Debug, Web PWA and CodeQ
 - `Sleep.importSessions` validates date/time/provenance, keeps Health Connect source ID/package, epoch times, source offsets and timezone, and rejects duplicates/overlaps. It will not overwrite a manual entry on the same date.
 - Imported records are stored in the existing local `sleepLog` store and are included in existing local export/backup paths. No cloud transmission is added.
 - The current sleep model has one record per app date. Additional same-date sessions are surfaced as conflicts; merging naps/split sessions is future work.
+
+
+## Health Connect sync modes
+
+| Mode | Status | Behavior |
+|---|---|---|
+| Manual import | Implemented in open PR #42 | User taps Import for last 30 days |
+| Foreground auto-sync | Added; CI pending on latest HEAD | Opt-in; runs on app open/resume at most once per local day after READ_SLEEP grant |
+| Background sync | Not implemented | No background service or WorkManager job |
+
