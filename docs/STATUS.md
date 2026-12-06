@@ -9,7 +9,7 @@ Last reviewed: 2026-12-06
 - Legacy WebView/Java/JavaScript remains as a transition/reference surface. No new product features should be built there.
 - PR #63 CI stabilization was merged. Its exact-head Android/Room and legacy JS/actionlint jobs passed after rerun.
 - The first main push after that merge compiled Kotlin/KSP but failed in test dependency resolution: Maven Central returned HTTP 429 while downloading a Robolectric native runtime artifact. This was an external dependency-resolution failure, not a Kotlin compile or test assertion failure.
-- Branch `ci/systemic-quality-guardrails` contains the next corrective batch: Maven Central mirror, shared legacy JS test scripts, aligned Release/Preview toolchains, Android lint gate and new Domain validation tests. Exact-head CI is pending.
+- PR #64 (`ci/systemic-quality-guardrails`) contains the next corrective batch: Maven Central mirror, shared legacy JS test scripts, aligned Release/Preview toolchains, Android lint gate and new Domain validation tests. Exact-head CI run is in progress.
 - Current branch inventory: 43 refs including main; main is not protected. Do not bulk-delete old refs.
 - No physical-device QA or signed production release is claimed.
 
@@ -39,4 +39,4 @@ Last reviewed: 2026-12-06
 Biometric lock, today widget, Jalali calendar display, weekly review, CSV export, additional broker formats, Health Connect, personal finance, nutrition and assistant features.
 
 ## Next step
-Complete SYS-01 on `ci/systemic-quality-guardrails`: inspect exact-head actionlint, all legacy suites, Room preflight, Android lint, Domain tests and Debug APK. Fix only failures supported by logs; merge only after the full required gate passes, then verify main CI. Afterward start NATIVE-03.
+Complete SYS-01 in [PR #64](https://github.com/kian-irani/trader-apk-project/pull/64): inspect exact-head actionlint, all legacy suites, Room preflight, Android lint, Domain tests and Debug APK. Fix only failures supported by logs; merge only after the full required gate passes, then verify main CI. Afterward start NATIVE-03.
