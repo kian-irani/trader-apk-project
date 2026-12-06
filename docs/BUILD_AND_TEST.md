@@ -13,7 +13,7 @@
 - CodeQL #47655950373 — PASS
 - Physical-device QA — NOT RUN / owner validation pending.
 
-**Current main validation:** SHA `5f3acf386899b70026a7c97382febf2996d2d2aa`; Android Debug + JUnit run [47667015833](https://github.com/kian-irani/trader-apk-project/actions/runs/47667015833) PASS; JavaScript Tests [47667015818](https://github.com/kian-irani/trader-apk-project/actions/runs/47667015818) PASS; CodeQL [47667015815](https://github.com/kian-irani/trader-apk-project/actions/runs/47667015815) PASS for both Java/Kotlin and JavaScript/TypeScript.
+**Current main validation:** SHA `999e66e5153d2c03eff5280814b73293725fa243`; Android Debug + JUnit run [47668856239](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856239) PASS; JavaScript Tests [47668856170](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856170) PASS; CodeQL [47668856127](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856127) PASS for both Java/Kotlin and JavaScript/TypeScript.
 
 **Release constraint:** Google Play requires target API 36 or higher for new apps and app updates from 2026-08-31. targetSdk 34 on PR #42 is therefore not a public-release target. See [ADR-0001](adr/ADR-0001-native-android-architecture.md).
 

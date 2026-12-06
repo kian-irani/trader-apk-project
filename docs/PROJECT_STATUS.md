@@ -4,18 +4,18 @@
 
 
 - **Default branch:** `main`
-- **آخرین Commit بررسی‌شده در main:** `5f3acf386899b70026a7c97382febf2996d2d2aa` — `chore: reconcile native status and audit legacy branches`؛ آخرین Commit پیاده‌سازی Native foundation برابر `629ce6d88a88f34de746b7aad4b7e522da706492` است.
+- **آخرین Commit بررسی‌شده در main:** `999e66e5153d2c03eff5280814b73293725fa243` — `docs: record post-snapshot branch cleanup outcomes`؛ آخرین Commit کد/ممیزی مخزن `5f3acf386899b70026a7c97382febf2996d2d2aa` و آخرین Commit پیاده‌سازی Native foundation `629ce6d88a88f34de746b7aad4b7e522da706492` است.
 - **وضعیت محصول:** Native Compose shell اکنون launcher برنامه است؛ پنج مقصد اصلی و صفحه Settings فعلاً placeholder هستند. قابلیت‌های اصلی هنوز کامل نشده‌اند.
 - **وضعیت Legacy:** `MainActivity` و WebView/assets برای انتقال مرحله‌ای در مخزن باقی‌اند؛ Activity قدیمی `exported=false` است و launcher نیست. حذف کامل در NATIVE-14.
 - **Toolchain واقعی main:** JDK 17، Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin/Compose Compiler 2.3.0، Compose BOM 2026.06.01 (Compose 1.11.4)، Activity Compose 1.13.0، Navigation Compose 2.9.8، compileSdk/targetSdk 36 و minSdk 26.
 - **NATIVE-01:** Done؛ تصمیم معماری در [ADR-0001](adr/ADR-0001-native-android-architecture.md).
 - **NATIVE-02:** Done؛ Wrapper، Compose foundation، RTL theme، navigation shell، سه JUnit route test و CI wrapper-based روی main.
 - **تسک بعدی:** NATIVE-04 (P0)؛ Domain/Room/DataStore/Repository. NATIVE-03 به آن وابسته است تا Settings از ابتدا persistence معتبر داشته باشد.
-- **PRها:** PR #57 با Squash Merge در `5f3acf386899b70026a7c97382febf2996d2d2aa` ادغام شد؛ در snapshot پایان نشست PR بازی وجود ندارد. PR #55 نیز ادغام شده و PR #42 و #23 بسته و ادغام‌نشده‌اند و فقط مرجع بررسی انتخابی هستند.
-- **CI روی SHA دقیق main:** Android Debug + JUnit run [47667015833](https://github.com/kian-irani/trader-apk-project/actions/runs/47667015833) PASS؛ JavaScript Tests [47667015818](https://github.com/kian-irani/trader-apk-project/actions/runs/47667015818) PASS؛ CodeQL [47667015815](https://github.com/kian-irani/trader-apk-project/actions/runs/47667015815) PASS برای Java/Kotlin و JavaScript/TypeScript.
-- **Branch hygiene:** پس از حذف خودکار Branch ادغام‌شده PR #57، ۴۰ Branch غیر از main باقی مانده‌اند؛ inventory snapshot شامل ۷ شاخه ahead=0 و ۳۳ شاخه ancestry-diverged است. پاک‌سازی دستی ۷ شاخه هنوز اجرا نشده و حذف شاخه‌های diverged بدون بازبینی ممنوع است. گزارش: [Branch Audit](BRANCH_AUDIT_2026-12-06.md).
+- **PRها:** PRهای #57، #58 و #59 با موفقیت ادغام شدند؛ PR بازی باقی نمانده است. PR #55 نیز ادغام شده و PR #42 و #23 بسته و ادغام‌نشده‌اند و فقط مرجع بررسی انتخابی هستند.
+- **CI روی SHA دقیق main:** Android Debug + JUnit run [47668856239](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856239) PASS؛ JavaScript Tests [47668856170](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856170) PASS؛ CodeQL [47668856127](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856127) PASS برای Java/Kotlin و JavaScript/TypeScript.
+- **Branch hygiene:** پس از حذف خودکار Branchهای ادغام‌شده PRهای #57، #58 و #59، ۴۰ Branch قدیمی غیر از main باقی مانده‌اند؛ inventory شامل ۷ شاخه ahead=0 و ۳۳ شاخه ancestry-diverged است. پاک‌سازی دستی ۷ شاخه هنوز اجرا نشده و حذف شاخه‌های diverged بدون بازبینی ممنوع است. گزارش: [Branch Audit](BRANCH_AUDIT_2026-12-06.md).
 - **Branch protection:** در GitHub مقدار `main.protected=false` مشاهده شد؛ فعال‌سازی آن در GIT-05 نیازمند دسترسی Admin است.
-- **Branch cleanup:** Workflow خودکار پس از Merge PR #57 در run `47667016061` موفق شد و Branch کاری PR را حذف کرد. اجرای دستی پاک‌سازی قدیمی‌ها از طریق ابزار متصل در دسترس نبود؛ GIT-04 باز می‌ماند.
+- **Branch cleanup:** Workflow خودکار پس از Merge PRهای #57، #58 و #59 در runهای `47667016061`، `47667609021` و `47668855802` موفق شد و Branchهای کاری را حذف کرد. اجرای دستی پاک‌سازی ۷ شاخه قدیمی از طریق ابزار متصل در دسترس نبود؛ GIT-04 باز می‌ماند.
 - **QA دستگاه:** هنوز انجام نشده؛ موفقیت CI به‌معنای تأیید رندر RTL، فونت یا رفتار روی گوشی واقعی نیست.
 
 آخرین بازبینی: 2026-12-06
