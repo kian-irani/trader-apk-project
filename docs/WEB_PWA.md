@@ -19,3 +19,13 @@
 - Artifact log confirms `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg` and the application JavaScript assets were packaged.
 - Environment URL reported by Actions: https://kian-irani.github.io/trader-apk-project/.
 - External HTTP fetch of the deployed URL remains pending independent browser verification; successful Actions deployment is not represented as a successful device/offline QA test.
+
+
+## اصلاح سربرگ‌های تکراری — PR مستقل
+
+- زیرصفحه «گزارش» اکنون «آمار» نام دارد و عنوان گروه اصلی «گزارش» حفظ شده است.
+- H2 صفحه گزارش به «خلاصه عملکرد» و H2 تحلیل به «تحلیل معاملات» تغییر کرده‌اند؛ شناسه‌ها و handlerها ثابت مانده‌اند.
+- Service Worker از cache version lta-web-v2 به lta-web-v3 ارتقا یافته تا markup قبلی در نصب‌های PWA باقی نماند.
+- اصلاح در شاخه fix/web-nav-duplicate-labels انجام شده؛ تا ادغام PR و Deploy موفق، main و وب عمومی همچنان نسخه قبلی‌اند.
+- تست‌های رگرسیون به tests/static-assets.js افزوده شده‌اند؛ اجرای CI روی PR و تأیید Pages هنوز pending است.
+
