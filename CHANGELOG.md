@@ -80,3 +80,13 @@ All notable project changes are recorded here. Preview builds are not production
 ### Validation
 - HEAD `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`: JavaScript Tests run `47627119581` PASS; Web PWA run `47627119527` PASS; Android Debug `47627119548` and CodeQL `47627119508` pending at documentation time.
 - PR #42 remains open; physical-device QA is pending. No new preview release is claimed.
+
+
+### Follow-up validation update — 2026-12-06
+
+- JavaScript Tests run `47627119581` — PASS.
+- Web PWA Validation run `47627119527` — PASS.
+- Android Debug run `47627119548` — PASS.
+- CodeQL run `47627119508` — PASS for Java/Kotlin and JavaScript/TypeScript.
+- These checks ran on code/test HEAD `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`; subsequent commits through `efcee7966b790d9bbcffb838e61df84c29fcc1ed` changed documentation only.
+- PR #42 is one commit behind main and currently not mergeable; physical-device QA remains pending. No Preview release is claimed.
