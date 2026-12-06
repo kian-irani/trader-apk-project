@@ -1,10 +1,19 @@
 # وضعیت فعلی پروژه
 
+## جهت قطعی محصول — 2026-12-06
+
+هدف محصول **اپلیکیشن جامع Native Android** است. نسخه فعلی مخزن هنوز Hybrid و متکی به WebView است؛ این وضعیت موجود است، نه معماری مقصد. کاربر فعال/داده عملیاتی وجود ندارد؛ مهاجرت داده آزمایشی WebView یا حفظ سازگاری با storage قدیمی لازم نیست. منطق قبلی فقط پس از ممیزی و تست بازاستفاده می‌شود؛ UI وب و JS Bridge وارد معماری مقصد نمی‌شوند.
+
+- فاز فعال: PHASE 29؛ اولین کار NATIVE-01 (ممیزی و ADR).
+- Web/PWA و توسعه قابلیت‌های آن Deferred/P3 است.
+- PR #42 و #23 باز و ادغام‌نشده‌اند؛ ادغام مستقیم تا ممیزی NATIVE-01 متوقف است.
+- آخرین main بررسی‌شده: `ffb723326d4034d22db843dac9942ffba5495aec`. CIهای Android `47646386175`، JavaScript `47646386138` و CodeQL `47646386137` روی همین SHA PASS بوده‌اند؛ این نتایج Native بودن محصول را اثبات نمی‌کنند.
+
 آخرین بازبینی مستندات: 2026-12-06
 
 ## خلاصه
 
-مخزن در حال حاضر یک اپ اندرویدی ژورنال تریدر با رابط WebView، پردازش اعلان‌های MT5 و ابزارهای برنامه روزانه/یادآور است. چشم‌انداز توسعه، گسترش آن به **دستیار یکپارچه زندگی و ترید** است.
+مخزن در حال حاضر نمونه اولیه Android با رابط اصلی WebView، پردازش اعلان‌های MT5 و ابزارهای برنامه روزانه/یادآور است. چشم‌انداز محصول، ساخت **دستیار یکپارچه زندگی و ترید به‌صورت Native Android** است.
 
 ## آنچه در کد دیده شده
 
@@ -203,3 +212,12 @@
 - This policy does not bypass required PR workflows or branch protection. Duplicate runs, unchanged reruns, redundant scanners and concurrent resource-heavy builds are discouraged.
 - PR #54 head `62b8ecea2586ae9867c7`: JavaScript Tests run `47642887443` PASS; Android Debug Build run `47642887396` PASS; CodeQL run `47642887415` PASS. These runs are associated with this exact commit SHA.
 - This is documentation/process work. No app runtime test or physical-device QA was required or claimed.
+
+
+## بازتنظیم مسیر توسعه
+
+- قابلیت‌های Web/Hybrid قبلی تحویل Native محسوب نمی‌شوند؛ منطق مستقل و تست‌پذیر پس از ممیزی قابل انتقال است.
+- هیچ الزام مهاجرت از داده‌های آزمایشی WebView وجود ندارد؛ دیتابیس Native تمیز و نسخه‌دار طراحی خواهد شد.
+- PR #42 هنوز جریان‌های وابسته به WebView دارد؛ ادغام مستقیم متوقف تا ممیزی NATIVE-01.
+- PR #23 تغییرات یادآور تمرین در مسیر قبلی است؛ بازبینی انتخابی در NATIVE-06/07.
+- QA فیزیکی Native کامل انجام نشده است.
