@@ -152,3 +152,12 @@ Validated head `0910a07d370cba534f8ac1923a36d88fcc869dc0`:
 - CodeQL `47631666980` PASS.
 
 Artifact `TraderJournal-APK` ID `15979394103`, expires 2026-12-20. Physical-device permission/provider/import QA remains required. Do not claim background sync or direct Samsung Health API access.
+
+
+## Health Connect sync policy
+
+- `healthConnectAutoSync` is an explicit opt-in local preference, separate from the OS `READ_SLEEP` grant.
+- When enabled, the app checks Health Connect on foreground app resume and imports at most once per app-local day. It does not poll in the background or run a background service.
+- Manual import remains available regardless of the auto-sync preference.
+- If permission is revoked, auto-sync is disabled at runtime until the user grants access again; no permission dialog is launched automatically.
+- The last successful/empty import date is stored locally to avoid repeated reads on every resume.
