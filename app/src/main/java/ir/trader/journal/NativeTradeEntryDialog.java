@@ -61,13 +61,13 @@ public final class NativeTradeEntryDialog {
         addField(form, "نماد", symbol);
         addField(form, "جهت", direction);
 
-        EditText volume = numberField("حجم (لات) — مثال 0.01", false);
-        EditText entry = numberField("قیمت ورود", false);
-        EditText stop = numberField("حد ضرر", false);
-        EditText target = numberField("حد سود", false);
-        EditText risk = numberField("ریسک درصدی — خالی = تنظیم فعلی", false);
-        EditText planR = numberField("ریوارد برنامه (R) — خالی = خودکار", false);
-        EditText resultR = numberField("نتیجه معامله (R) — مثال -1 یا 2.5", true);
+        EditText volume = numberField("حجم لات — ورود دستی؛ گام وابسته به بروکر", false);
+        EditText entry = numberField("قیمت ورود — دقت وابسته به نماد/بروکر", false);
+        EditText stop = numberField("حد ضرر — دقت وابسته به نماد/بروکر", false);
+        EditText target = numberField("حد سود (اختیاری؛ خالی = بدون تارگت)", false);
+        EditText risk = numberField("ریسک درصدی (اختیاری؛ خالی = تنظیم فعلی)", false);
+        EditText planR = numberField("Plan R (اختیاری؛ خالی = خودکار)", false);
+        EditText resultR = numberField("Result R (اختیاری؛ خالی = نتیجه در انتظار)", true);
         addField(form, "حجم", volume);
         addField(form, "قیمت ورود", entry);
         addField(form, "حد ضرر", stop);
@@ -91,7 +91,7 @@ public final class NativeTradeEntryDialog {
         EditText note = textField("توضیحات (حداکثر ۳۰۰ نویسه)", 300, true);
         addField(form, "یادداشت", note);
 
-        TextView safety = label("این فرم فقط ژورنال دستی را ثبت می‌کند؛ هیچ سفارش یا تغییری به MT5 ارسال نمی‌شود.", 12, accent, true);
+        TextView safety = label("این فرم فقط رکورد ژورنال می‌سازد و هیچ سفارشی به MT5 نمی‌فرستد. Result R خالی یعنی نتیجه در انتظار؛ حجم و قیمت‌ها دستی‌اند و دقت بروکر اعمال نمی‌شود.", 12, accent, true);
         safety.setPadding(0, dp(12), 0, dp(8));
         form.addView(safety, params(-1, -2));
         TextView error = label("", 12, Color.rgb(255, 150, 130), true);
@@ -136,20 +136,33 @@ public final class NativeTradeEntryDialog {
             EditText volume, EditText entry, EditText stop, EditText target, EditText risk,
             EditText planR, EditText resultR, Spinner emotion, EditText setup, Spinner mistake,
             CheckBox time, CheckBox level, CheckBox trigger, EditText note, TextView error) {
-        Double v = number(volume), en = number(entry), sl = number(stop), tp = number(target), r = number(resultR);
-        Double rk = optionalNumber(risk), p = optionalNumber(planR);
-        if (v == null || en == null || sl == null || tp == null || r == null
-                || v <= 0 || en <= 0 || sl <= 0 || tp <= 0) {
-            error.setText("حجم، ورود، حد ضرر، حد سود و نتیجه R را با عدد معتبر وارد کن.");
+        Double v = number(volume), en = number(entry), sl = number(stop);
+        String targetText = NativeNumberParser.normalize(target.getText().toString());
+        String riskText = NativeNumberParser.normalize(risk.getText().toString());
+        String planText = NativeNumberParser.normalize(planR.getText().toString());
+        String resultText = NativeNumberParser.normalize(resultR.getText().toString());
+        Double tp = targetText.isEmpty() ? null : NativeNumberParser.parse(target.getText().toString());
+        Double rk = riskText.isEmpty() ? null : NativeNumberParser.parse(risk.getText().toString());
+        Double p = planText.isEmpty() ? null : NativeNumberParser.parse(planR.getText().toString());
+        Double r = resultText.isEmpty() ? null : NativeNumberParser.parse(resultR.getText().toString());
+        if ((!targetText.isEmpty() && tp == null) || (!riskText.isEmpty() && rk == null)
+                || (!planText.isEmpty() && p == null) || (!resultText.isEmpty() && r == null)) {
+            error.setText("یکی از فیلدهای عددی اختیاری قالب معتبر ندارد.");
             return null;
         }
-        if (rk == null || p == null || setup.getText().length() > 60 || note.getText().length() > 300) {
-            error.setText("ریسک، Plan R یا طول متن معتبر نیست.");
+        if (setup.getText().length() > 60 || note.getText().length() > 300) {
+            error.setText("طول ستاپ یا یادداشت بیش از حد مجاز است.");
             return null;
         }
         if (window.getSelectedItemPosition() < 0 || window.getSelectedItemPosition() > 3
                 || symbol.getSelectedItem() == null || direction.getSelectedItem() == null) {
             error.setText("نماد، جهت و پنجره را بررسی کن.");
+            return null;
+        }
+        String validationError = NativeTradeValidation.validate(v, en, sl, tp,
+                String.valueOf(direction.getSelectedItem()), rk, p, r);
+        if (validationError != null) {
+            error.setText(validationError);
             return null;
         }
         try {
@@ -160,10 +173,11 @@ public final class NativeTradeEntryDialog {
             data.put("volume", v);
             data.put("entry", en);
             data.put("sl", sl);
-            data.put("tp", tp);
-            data.put("risk", rk);
-            data.put("planR", p);
-            data.put("resultR", r);
+            data.put("tp", tp == null ? 0d : tp);
+            data.put("tpProvided", tp != null);
+            data.put("risk", rk == null ? JSONObject.NULL : rk);
+            data.put("planR", p == null ? JSONObject.NULL : p);
+            data.put("resultR", r == null ? JSONObject.NULL : r);
             data.put("emotion", String.valueOf(emotion.getSelectedItem()));
             data.put("setup", setup.getText().toString().trim());
             data.put("mistake", String.valueOf(mistake.getSelectedItem()));
