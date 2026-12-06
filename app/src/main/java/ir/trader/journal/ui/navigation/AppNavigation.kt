@@ -170,8 +170,8 @@ fun AppNavigation(container: TraderAppContainer) {
             }
             composable(AppDestination.CHECKLIST.route) {
                 ChecklistScreen(
-                    tasks = tasks,
-                    statuses = selectedStatuses,
+                    tasks = tasks.orEmpty(),
+                    statuses = selectedStatuses.orEmpty(),
                     selectedDate = selectedDate,
                     localeTag = settings.localeTag,
                     onDateChange = { selectedDate = it },
