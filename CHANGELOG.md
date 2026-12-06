@@ -132,3 +132,8 @@ All notable project changes are recorded here. Preview builds are not production
 - Test artifact ID `15978833930`; no public Preview/Production release. Device QA pending.
 - Health Connect sleep integration is not included in this change.
 undefined
+
+### Health Connect sync refinement (latest branch; CI pending)
+- Added opt-in foreground auto-sync after READ_SLEEP grant, on app open/resume at most once per local day.
+- Manual 30-day import remains available; no background sync service is included.
+- This refinement follows validated head `0910a07d...`; latest-head CI and device QA are pending.
