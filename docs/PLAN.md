@@ -1005,6 +1005,20 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 - این APK فقط artifact تست است؛ Preview/Production release نیست.
 - دو اجرای JS قبلی روی HEADهای میانی به دلیل assertion نادرست تست تازه اضافه‌شده شکست خوردند؛ پس از اصلاح محدوده کد اجرایی و selectorهای واقعی DOM، اجرای نهایی روی HEAD بالا PASS شد.
 
+## اجرای P0 #48 — Auto Journal opt-in و حفاظت از صف
+
+- [ ] مقدار پیش‌فرض Auto Journal در Android، WebView و مسیر Listener برای نصب تازه خاموش باشد؛ نصب‌های موجود بدون opt-in صریح نیز خاموش بمانند.
+- [ ] خاموش‌کردن ingestion فقط دریافت رویدادهای جدید را متوقف کند و هیچ‌یک از رکوردهای pending را حذف نکند.
+- [ ] پاک‌کردن صف فقط از طریق اقدام جداگانه، صریح و تأییدشده کاربر با نمایش تعداد رکوردها و هشدار انجام شود.
+- [ ] وضعیت مجوز Notification Listener، وضعیت Auto Journal، تعداد صف و آخرین اعلان دریافتی مستقل و قابل مشاهده باشد.
+- [ ] تست‌های regression برای fresh install default-off، ماندگاری پس از restart، مجوز فعال با سوییچ خاموش، خاموش‌کردن با صف غیرخالی و پاک‌سازی تأییدشده اضافه شوند.
+- [ ] سیاست opt-in، مهاجرت تنظیمات قدیمی و نگهداری داده در مستندات حریم خصوصی/راهنمای کاربر ثبت شود.
+- [ ] JavaScript، Android unit tests، Debug APK، Web PWA و CodeQL روی HEAD نهایی PR اجرا و نتیجه دقیق ثبت شود.
+
+**مسیرهای بررسی‌شده:** `MainActivity.java`، `MtListener.java`، Web canonical assets و Android asset mirror، تست‌های Android/JS، Settings dashboard و مستندات Privacy/Features.
+
+**معیار Done:** هیچ اعلان MT5 پیش از opt-in صریح جمع‌آوری نشود؛ OFF کردن سوییچ داده صف را از بین نبرد؛ پاک‌سازی فقط با تأیید مستقل کاربر باشد؛ تمام تست‌ها و CI مرتبط روی SHA دقیق PASS شوند.
+
 ## Handoff نهایی نشست — 2026-12-06
 
 - تنها مخزن توسعه: `kian-irani/trader-apk-project`.
