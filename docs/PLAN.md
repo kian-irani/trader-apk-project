@@ -541,7 +541,7 @@
 ### تسک‌های پیاده‌سازی
 - [ ] PHASE 29.1 — اصلاح Assertion ایستا که اشاره مستند به WebView/localStorage را با ایجاد مسیر ذخیره‌سازی مستقل اشتباه می‌گیرد؛ معیار پذیرش: تست فقط استفاده واقعی از API ذخیره‌سازی مستقل را رد کند و هر ده مجموعه تست/اعتبارسنجی روی head نهایی اجرا شوند.
 - [ ] PHASE 29.2 — حذف ساخت JavaScript پویا با داده‌های ورودی در مسیرهای Planner، Checklist و ثبت معامله؛ انتقال payload با مصرف یک‌باره از Bridge و اجرای تابع ثابت در WebView؛ معیار پذیرش: هیچ مقدار کاربر/داده‌ای داخل source کد JS الحاق نشود و CodeQL سه هشدار XSS را رفع‌شده گزارش کند.
-- [ ] PHASE 29.3 — همگام‌سازی canonical assets از `web/` با `app/src/main/assets/` و تست `scripts/sync_web_to_android.py --check`.
+- [x] PHASE 29.3 — همگام‌سازی canonical assets از `web/` با `app/src/main/assets/` و تست `scripts/sync_web_to_android.py --check`؛ PASS در Web PWA run `47597122991` روی head `e89d603f9cbe6113413cb4335a2f91d5fde9e50e`.
 - [ ] پوسته Native شامل Toolbar، پنج مقصد Bottom Navigation، آیکن Canvas، Ripple، RTL، contentDescription و Back navigation.
 - [ ] داشبوردهای Native برای Home، Planner، Checklist، Trading و Reports با snapshot زنده.
 - [ ] تعامل واقعی CheckBoxهای Planner و Checklist با استفاده از storage/handler موجود؛ rollback و Toast در صورت شکست ذخیره.
@@ -571,15 +571,17 @@
 
 ## وضعیت نشست و تحویل به ایجنت بعدی
 ### نشست 2026-12-06 — ادامه PHASE 29 / PR #42
-- Branch فعال: `feat/native-ux-finalization`; PR [#42](https://github.com/kian-irani/trader-apk-project/pull/42) باز و هنوز ادغام نشده است.
-- Head فعلی هنگام ثبت: `410598e18f23f6cbbc07f0f6c1837800ed48c7dc`.
-- تسک‌های 29.1 (تست‌های ایستا)، 29.2 (رفع مسیرهای داده‌محور JavaScript) و 29.3 (همگام‌سازی canonical asset) در حال انجام/اعتبارسنجی‌اند؛ هیچ‌کدام تا PASS همه gateها Done محسوب نمی‌شوند.
-- تشخیص قبلی: تست‌های JS قدیمی با کامنت‌های JavaDoc، امضای جدید Planner و callback ذخیره Native trade هم‌خوان نبودند. اصلاحات در commitهای `ee85edd84cc78bb766c7cbfcde22db598bb92848`، `10e07768f81eea451097907c20d9036743d861f8`، `00ebf51823ddc81e7a4a1d505c9ac2c891c2abcd`، `f5d4b1e0d32d00758407bcb97215ffc1770694f2` و `95188ecc3fea228c109eba8b4b1e4ac4c7450695` ثبت شده‌اند.
-- CI روی head `95188ecc3fea228c109eba8b4b1e4ac4c7450695`: JavaScript، Android Debug و Web PWA موفق؛ CodeQL check سه هشدار High از نوع XSS در `MainActivity.java` گزارش کرد. Android Debug در اجرای اول به‌علت HTTP 429 از Maven Central شکست خورد و با rerun موفق شد.
-- رفع ساختاری XSS: مقادیر Planner، Checklist و فرم معامله دیگر به رشته JavaScript الحاق نمی‌شوند؛ Java داده را در فیلد pending نگه می‌دارد، WebView فقط تابع ثابت را اجرا می‌کند و داده از طریق `@JavascriptInterface` یک‌بار مصرف خوانده و در JS با `JSON.parse` پردازش می‌شود.
-- تغییرات امنیتی در `MainActivity.java` و `web/index.html`/mirror ثبت شده‌اند؛ تست‌های قراردادی Bridge در `tests/static-assets.js` اضافه شده‌اند. ابتدا اجرای Web PWA روی commit `e4ccbf037411c761588b82a6a46aba86b6352dd4` به علت mirror قدیمی fail شد؛ canonical `web/index.html` با mirror اندروید در commit `410598e18f23f6cbbc07f0f6c1837800ed48c7dc` همگام شد.
-- CI روی head فعلی `410598e18f23f6cbbc07f0f6c1837800ed48c7dc`: Web PWA PASS (`47596975499`)، JavaScript PASS (`47596975489`)، Android Debug در حال اجرا (`47596975469`)، CodeQL در حال اجرا (`47596975484`). نتیجه CodeQL هنوز تأیید نشده؛ هشدارهای قبلی تا دریافت نتیجه جدید باز تلقی شوند.
-- اقدام بعدی: نتیجه CodeQL و Android را روی همین head بررسی کن؛ در صورت هشدار جدید، annotations/PR comments را بخوان و علت را رفع کن. سپس همه workflowها را روی head نهایی PASS کن، Plan/Project Status را با شواهد به‌روز کن، PR را بازبینی کن و تنها پس از سبز شدن checkها ادغام و Preview بساز.
+- Branch فعال: `feat/native-ux-finalization`; PR [#42](https://github.com/kian-irani/trader-apk-project/pull/42) باز است و هنوز ادغام نشده.
+- Head فعلی: `e89d603f9cbe6113413cb4335a2f91d5fde9e50e`.
+- PHASE 29.3 همگام‌سازی canonical web assets با Android mirror تکمیل شد؛ Web PWA run `47597122991` روی head فعلی PASS.
+- JavaScript run `47597123086` روی head قبلی `f60c67fd0f2b1cae769018882b45fa2744708159` PASS؛ Android Debug run `47597123009` روی head قبلی PASS و artifact `15964684710` ایجاد شد (SHA-256 `464f89df629744e9fcf268a5d636a09ececf79665e4cd83ebde69c0e1afe7093`).
+- CodeQL روی commit کد `410598e18f23f6cbbc07f0f6c1837800ed48c7dc` موفق شد و عنوان نتیجه: **No new alerts in code changed by this pull request**؛ سه هشدار High قبلی با انتقال payload به data-only bridge رفع شدند. CodeQL مجدد برای head مستنداتی فعلی `e89d603f9cbe6113413cb4335a2f91d5fde9e50e` در حال اجراست (run `47597123026`).
+- JavaScript و Android و Web PWA روی head مستنداتی فعلی در runهای جدید: JS `47597123086` و Android `47597123009` روی parent `f60c67f` PASS؛ Web PWA `47597122991` روی head فعلی PASS. CodeQL هنوز pending است.
+- اصلاحات تست در commitهای `ee85edd84cc78bb766c7cbfcde22db598bb92848`، `10e07768f81eea451097907c20d9036743d861f8`، `00ebf51823ddc81e7a4a1d505c9ac2c891c2abcd`، `f5d4b1e0d32d00758407bcb97215ffc1770694f2` و `95188ecc3fea228c109eba8b4b1e4ac4c7450695` ثبت شده‌اند. تغییرات امنیتی در `c99c026afa8dee629f28743d84473f57678f3737` و `e4ccbf037411c761588b82a6a46aba86b6352dd4`؛ mirror sync در `410598e18f23f6cbbc07f0f6c1837800ed48c7dc`؛ مستندات در `f60c67fd0f2b1cae769018882b45fa2744708159` و `e89d603f9cbe6113413cb4335a2f91d5fde9e50e`.
+- تسک‌های 29.1 و 29.2 باز می‌مانند تا JavaScript، Android، Web PWA و CodeQL روی head نهایی یکسان PASS شوند. PR هنوز merge نشده و Release/Preview جدید منتشر نشده است.
+- اقدام بعدی: run CodeQL `47597123026` را تا پایان بررسی کن؛ check runs commit `e89d603f9cbe6113413cb4335a2f91d5fde9e50e` را بررسی کن. اگر همه سبز و CodeQL بدون هشدار جدید بود، Plan را با شناسه‌های نهایی به‌روز کن، PR را merge کن، سپس از main تأییدشده Preview جدید بساز و SHA-256/Artifact/Release را ثبت کن.
+- Device QA روی گوشی مالک محصول انجام نشده است و تکمیل‌شده محسوب نمی‌شود.
+
 - Device QA روی گوشی مالک محصول انجام نشده است و تکمیل‌شده محسوب نمی‌شود.
 
 - Device QA روی گوشی مالک محصول انجام نشده است و تکمیل‌شده محسوب نمی‌شود.
