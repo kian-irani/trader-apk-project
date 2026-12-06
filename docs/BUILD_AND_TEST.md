@@ -452,3 +452,8 @@ Validated branch HEAD `14107bab29fc2c34595edf3ba6eb819738f49f8b`:
 - Debug APK artifact [15983653065](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258571), SHA-256 `58dfa1bc13b05dc870c91312c1caae9c9f8b15379ed2c98a03731d25113ea1f3`, expires `2026-12-20T10:48:28Z`.
 
 The artifact is a CI Debug APK, not a public Preview or Production release. Physical-device QA remains pending. P1 #49 is partially implemented: exact official package allowlisting is covered; persistent dedupe, reconnect replay, queue/storage failure and ambiguous event matching are not yet complete.
+
+
+## MT5 queue reliability regression coverage — P1 #49
+
+For changes to `MtListener` queue behavior, run the Android unit-test workflow (includes `MtQueuePolicyTest`) and JavaScript Tests workflow (includes static assertions in `tests/static-assets.js`). The queue must never evict pending events at capacity; `SharedPreferences.commit()` must be checked and failures must be surfaced. Validate both workflows against the exact final PR head SHA. A source readback or static inspection performed outside CI is not a substitute for executed JUnit/Node tests.
