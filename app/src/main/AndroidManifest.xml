@@ -7,7 +7,8 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
 
     <application android:label="ژورنال تریدر" android:icon="@drawable/icon" android:supportsRtl="true"
-        android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:allowBackup="false" android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules" android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity android:name=".NativeMainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
