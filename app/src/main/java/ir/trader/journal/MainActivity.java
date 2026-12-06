@@ -820,6 +820,10 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void setOnboardingVisible(boolean visible) {
             runOnUiThread(() -> {
+                if (visible) {
+                    showingHomeDetails = true;
+                    updateNativeNavigation(currentSection);
+                }
                 if (appBarView != null) appBarView.setVisibility(visible ? View.GONE : View.VISIBLE);
                 if (bottomNavigationView != null) bottomNavigationView.setVisibility(visible ? View.GONE : View.VISIBLE);
             });
