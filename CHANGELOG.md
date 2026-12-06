@@ -82,6 +82,8 @@ All notable project changes are recorded here. Preview builds are not production
 
 
 ## Unreleased — Native Android UX follow-up (PR #42; not merged)
+- Consolidated agent operating rules into a single operational reference; streamlined the delivery Skill, added a verified Skill index, and documented task-sized commits, evidence-based CI gates and interruption recovery.
+- Added RTEP guidance for checkpointed, recoverable long-running repository work; concise chat reporting; and session recovery from committed GitHub state without reducing task scope.
 
 ### Fixed
 - Preserve the Trading destination after a successful Native manual journal save. The save callback no longer invokes the initial full Native sync that reset the active section to Home.
