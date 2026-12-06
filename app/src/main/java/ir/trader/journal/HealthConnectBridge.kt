@@ -114,6 +114,8 @@ class HealthConnectBridge(context: Context) {
                 withContext(Dispatchers.Main) { onResult.accept(sessions) }
             } catch (_: TimeoutCancellationException) {
                 withContext(Dispatchers.Main) { onError.accept("Health Connect sleep read timed out") }
+            } catch (_: SecurityException) {
+                withContext(Dispatchers.Main) { onError.accept("permission_required") }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
