@@ -143,3 +143,8 @@ undefined
 - Code/config HEAD `0b0b3f19b197554a331bdea7ed1f2adc73af9e6c`: JS `47632120741`, Android Debug `47632120707`, Web PWA `47632120822`, CodeQL `47632120843` — all PASS.
 - Test artifact `15980332453`; expires 2026-12-20. This is not a public release.
 - Latest documentation-only commits require fresh CI on the resulting branch HEAD; device QA remains pending.
+
+
+### Latest validated HEAD after SDK 36 alignment
+- `757382ddfb72563626b29240cbedee490541af63`: JS `47632531555`, Android Debug `47632531597`, Web PWA `47632531556`, CodeQL `47632531558` — all PASS.
+- Debug APK artifact `15980163953` (expires 2026-12-20). No Preview/Production release; device QA pending.
