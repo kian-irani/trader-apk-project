@@ -959,3 +959,58 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 - No Actions runs are currently associated with HEAD `cb3d2486...`; do not reuse older green checks as proof for the latest code. The connected integration does not expose a workflow-dispatch action; local clone attempt was blocked by unavailable network.
 - Next action: complete documentation synchronization across status/features/architecture/build/changelog, then obtain CI on the exact latest PR head before preview distribution or merge.
 - Physical-device QA remains pending for fresh install/upgrade, onboarding, native Settings, MT5 listener/Auto Journal, Health Connect import, and manual sleep save/edit/restart persistence.
+
+
+## ممیزی جامع مخزن و بک‌لاگ اولویت‌دار — 2026-12-06
+
+**گزارش مرجع:** [docs/REPOSITORY_AUDIT_2026-12-06.md](REPOSITORY_AUDIT_2026-12-06.md)
+
+### وضعیت ممیزی
+- [x] بررسی درخت کامل مخزن (128 ورودی) و PR #42 (41 فایل تغییر یافته).
+- [x] بررسی Android shell، شش Native dashboard، WebView/JS Bridge، MT5 listener/parser، Health Connect، خواب، PWA، storage، workflows و مستندات.
+- [x] بررسی همگام‌بودن web source و Android mirror؛ Web PWA Validation موفق.
+- [x] ثبت یافته‌ها، شواهد، راهکارها و معیار پذیرش در گزارش ممیزی.
+- [x] ساخت Issueهای مستقل و اولویت‌دار #48 تا #53.
+- [x] اصلاح تست‌های false-negative/false-positive مسیر خواب و اجرای موفق JS tests روی HEAD نهایی ممیزی.
+- [x] اجرای موفق Android Debug/JUnit/APK و هر دو تحلیل CodeQL روی HEAD نهایی ممیزی.
+- [ ] اجرای تست واقعی روی گوشی Samsung Galaxy A53؛ فقط مالک محصول می‌تواند این مرحله را انجام دهد.
+- [ ] بررسی و رفع Alertهای جاری در Security dashboard؛ موفقیت CodeQL workflow به‌تنهایی وضعیت Alert lifecycle را اثبات نمی‌کند.
+
+### Backlog مصوب بر اساس ریسک
+
+| اولویت | Issue | موضوع | معیار خروج |
+|---|---:|---|---|
+| P0 | [#48](https://github.com/kian-irani/trader-apk-project/issues/48) | Auto Journal باید opt-in باشد و با خاموش‌کردن صف پاک نشود | نصب تازه خاموش؛ صف حفظ؛ تست رضایت و restart |
+| P1 | [#49](https://github.com/kian-irani/trader-apk-project/issues/49) | صحت ingestion، dedupe و تطبیق رویدادهای MT5 | بدون duplicate/loss/mis-assignment؛ ابهام Needs Review |
+| P1 | [#50](https://github.com/kian-irani/trader-apk-project/issues/50) | Health Connect pagination و timezone | تمام صفحات؛ DST/offset/overlap تست‌شده |
+| P1 | [#51](https://github.com/kian-irani/trader-apk-project/issues/51) | اعتبارسنجی هندسه SL/TP و فیلدهای اختیاری Native Trade | Native/Web قرارداد یکسان و ورودی جهت‌دار معتبر |
+| P1 | [#52](https://github.com/kian-irani/trader-apk-project/issues/52) | Design System مشترک و دسترس‌پذیری | تم/توکن مشترک، 48dp، RTL، TalkBack و QA گوشی |
+| P2 | [#53](https://github.com/kian-irani/trader-apk-project/issues/53) | Service Worker، cache و offline fallback | fallback فقط navigation؛ cache lifecycle تست‌شده |
+
+### ترتیب اجرای فاز بعد
+1. P0 #48 قبل از هر Preview/Production عمومی.
+2. P1 #49 و #50 به‌دلیل صحت داده و آمار ژورنال.
+3. P1 #51 برای جلوگیری از ثبت دستی معامله نامعتبر.
+4. P1 #52 برای یکپارچگی تجربه Android/Web و QA بصری.
+5. P2 #53 برای پایداری نصب/آفلاین/به‌روزرسانی PWA.
+6. سپس Bridge hardening، refactor تدریجی index.html، instrumentation tests و performance baseline.
+
+### گزارش CI دقیق HEAD ممیزی
+- HEAD: `b95b02673eff04d8c214f5df215eb264f131b400`.
+- JavaScript Tests [47636921259](https://github.com/kian-irani/trader-apk-project/actions/runs/47636921259) — PASS.
+- Web PWA Validation [47636921262](https://github.com/kian-irani/trader-apk-project/actions/runs/47636921262) — PASS.
+- Android Debug/JUnit/APK [47636921253](https://github.com/kian-irani/trader-apk-project/actions/runs/47636921253) — PASS.
+- CodeQL [47636921268](https://github.com/kian-irani/trader-apk-project/actions/runs/47636921268) — PASS در Java/Kotlin و JavaScript/TypeScript.
+- APK artifact: `15981778307`, expires `2026-12-20T10:11:18Z`, SHA-256 `81d38b8e4b74b37a8b3e8c3ed3c739a262fc0e74bea2c8ef25d29962467f3492`.
+- این APK فقط artifact تست است؛ Preview/Production release نیست.
+- دو اجرای JS قبلی روی HEADهای میانی به دلیل assertion نادرست تست تازه اضافه‌شده شکست خوردند؛ پس از اصلاح محدوده کد اجرایی و selectorهای واقعی DOM، اجرای نهایی روی HEAD بالا PASS شد.
+
+## Handoff نهایی نشست — 2026-12-06
+
+- تنها مخزن توسعه: `kian-irani/trader-apk-project`.
+- مخزن `Trader-j-p-w-L` بازنشسته و خارج از توسعه/CI/انتشار است؛ حذف Repository به‌دلیل نبود عملیات delete در اتصال GitHub باید توسط مالک در GitHub Settings انجام شود.
+- PR #42 باز و ادغام‌نشده است؛ شاخه `feat/native-ux-finalization`.
+- HEAD در زمان گزارش: `b95b02673eff04d8c214f5df215eb264f131b400`.
+- اصلاح UX-SLEEP-01 و regression test در PR موجود است؛ CI نهایی روی HEAD گزارش‌شده سبز است؛ QA واقعی گوشی باقی است.
+- اولویت بعدی بدون تغییر: Issue #48 (P0)؛ پیش از انتشار عمومی، Auto Journal باید صریحاً opt-in شود و صف pending با خاموش‌کردن سوییچ حفظ شود.
+- تمام یافته‌ها و راهکارها در گزارش ممیزی ثبت شده‌اند؛ از شروع دوباره بررسی صفر خودداری کن و از همین گزارش/Issueها ادامه بده.
