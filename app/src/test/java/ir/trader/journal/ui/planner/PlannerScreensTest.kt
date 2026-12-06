@@ -128,7 +128,6 @@ class PlannerScreensTest {
                     onDateChange = { selected = it },
                     onSaveTask = {},
                     onDeleteTask = {},
-                    onStatusChange = {},
                 )
             }
         }
