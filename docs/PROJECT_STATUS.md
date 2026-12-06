@@ -181,3 +181,23 @@
 - CodeQL run `47584455550`: هر دو Job تحلیل Java/Kotlin و JavaScript/TypeScript با conclusion برابر success تکمیل شدند.
 - آخرین head کد با CI کامل `ca5dda203be5e37ec746700b4f6f61208b3b37f4`؛ Artifact `15959678239` موجود است.
 - PR #33 باز و Draft است؛ Device QA و مهاجرت سایر صفحات همچنان باز هستند.
+
+
+## PHASE 29 — Native Planner Overview (2026-12-06)
+
+- `NativePlannerDashboard.java` یک نمای Native مبتنی بر ScrollView و Android Views برای برنامه امروز فراهم می‌کند؛ فعالیت جاری مشخص و تعداد فعالیت‌ها با متن فارسی نمایش داده می‌شود.
+- `MainActivity.java` مقصد برنامه را به Native Planner متصل می‌کند؛ جزئیات قابل‌ویرایش و نمای هفتگی همچنان از WebView موجود باز می‌شوند.
+- `Native.planner(JSON)` snapshot فقط‌خواندنی را با سقف ورودی 16KB می‌پذیرد؛ داده از آرایه اصلی `S` می‌آید و هیچ Schema یا localStorage تغییر نکرده است.
+- Back از جزئیات به Native Planner و از مقصد برنامه به خانه برمی‌گردد؛ snapshot نامعتبر/خالی پاک می‌شود.
+- Commitهای تسک: `b549df4`, `0a9ce8b`, `ccdba56`, `c95eee9`, `89256d7`, `0d23cca`, `3d1851c`, `08e922b`.
+- CI روی head `08e922b0462c260c69b4ef9a7b75d6b95cbe93c2`: JavaScript Tests `47584956109` PASS؛ Web PWA `47584956173` PASS؛ Android Debug APK `47584956106` PASS؛ CodeQL `47584956097` PASS برای هر دو زبان.
+- Artifact آزمون Android: `15959014504`. PR #33 باز و Draft است. Device QA واقعی انجام نشده و باید قبل از اعلام تکمیل تجربه Native انجام شود.
+
+## مشکل فعال — وب‌سایت GitHub Pages در دسترس نیست (2026-12-06)
+
+- کاربر تنظیم Build and deployment را روی GitHub Actions تغییر داده است؛ بااین‌حال دسترسی عمومی وب هنوز برقرار نیست.
+- Workflow `.github/workflows/deploy-web.yml` فعال است و روی Push به `main` اجرا می‌شود؛ تغییرات شاخه PR به‌تنهایی سایت را Deploy نمی‌کنند.
+- آخرین اجرای Deploy روی main با Run ID `47581287425` و Source SHA `f0f2f707ca1584320106783df44defd756a54477` شکست خورد.
+- مراحل همگام‌سازی 11 asset و بررسی syntax موفق بودند؛ شکست دقیقاً در `actions/configure-pages@v5` رخ داد: «Get Pages site failed: Not Found» و سپس «Create Pages site failed: Resource not accessible by integration»؛ Upload/Deploy به همین دلیل Skip شدند.
+- نتیجه: فعال بودن Workflow و تنظیم Source به GitHub Actions به‌تنهایی اثبات نمی‌کند Pages site ساخته شده یا Deploy انجام شده است. توکن GitHub App/اتصال فعلی اجازه ساخت اولیه Pages site را ندارد. باید وضعیت واقعی Pages site و مجوز/ایجاد اولیه آن رفع شود؛ تا آن زمان URL وب قابل تحویل نیست.
+- تسک P0 بازیابی Pages در `docs/PLAN.md` ثبت شد. Web PWA Validation موفق، جایگزین تست دسترسی HTTP به سایت عمومی نیست.
