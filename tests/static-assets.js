@@ -574,6 +574,8 @@ assert.match(mtReconcilerSource, /exact\.length===1[\s\S]*?exact\.length>1\?null
   'position modifications must never select the first of multiple exact candidates');
 assert.match(mtReconcilerSource, /exactVolume\.length===1[\s\S]*?exactVolume\.length>1\?null/,
   'close events must require a unique exact-volume candidate');
+assert.match(mtReconcilerSource, /const q=exactVolume[\s\S]*?largerVolume\.length===1[\s\S]*?:null;/,
+  'an oversized exit must not fall back to mutating the only smaller open position');
 assert.match(mtReconcilerSource, /largerVolume\.length===1[\s\S]*?largerVolume\.length>1\?null/,
   'partial closes must require a unique larger-volume candidate');
 assert.match(mtReconcilerSource, /چند پوزیشن مشابه؛ خروج به بررسی دستی نیاز دارد و اعمال نشد/,
