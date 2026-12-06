@@ -9,6 +9,7 @@ const androidShell = fs.readFileSync('app/src/main/java/ir/trader/journal/MainAc
 const nativeDashboard = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeDashboard.java', 'utf8');
 const nativePlanner = fs.readFileSync('app/src/main/java/ir/trader/journal/NativePlannerDashboard.java', 'utf8');
 const nativeChecklist = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeChecklistDashboard.java', 'utf8');
+const nativeTrading = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeTradingDashboard.java', 'utf8');
 
 assert.match(html, /^\s*<!doctype html>/i, 'index.html must declare an HTML doctype');
 
@@ -197,5 +198,23 @@ assert.match(html, /function syncNativePlanner\(\)[\s\S]*?Native\.planner\(JSON\
   'the native planner must receive the current schedule through the bounded bridge');
 assert.match(androidShell, /sectionChanged\(int section\)/,
   'the native shell must expose the section synchronization bridge');
+assert.match(androidShell, /new NativeTradingDashboard\\(this, \\(\\) -> openTradingDetails\\(\\)\\)/,
+  'the Trading destination must render a dedicated native dashboard');
+assert.match(androidShell, /public void trading\\(String json\\)/,
+  'the native trading bridge must accept a bounded snapshot');
+assert.match(androidShell, /currentSection == 2 && showingTradingDetails/,
+  'Android Back from editable trading details must return to the native trading overview');
+assert.match(nativeTrading, /class NativeTradingDashboard extends ScrollView/,
+  'the Trading overview must use native Android views');
+assert.match(nativeTrading, /باز کردن فرم ترید و ژورنال/,
+  'the native trading dashboard must preserve access to existing trade forms');
+assert.match(nativeTrading, /open.length\\(\\) > 10 \\|\\| recent.length\\(\\) > 5/,
+  'the native trading dashboard must bound open and recent trade lists');
+assert.match(html, /function syncNativeTrading\\(\\)[\\s\\S]*?Native\\.trading\\(json\\)/,
+  'the web layer must send a bounded live trading snapshot');
+assert.match(html, /if\\(i===2\\)syncNativeTrading\\(\\)/,
+  'opening the Trading destination must refresh its native snapshot');
+assert.match(html, /render=function\\(\\)\\{_r\\(\\);rep\\(\\);goals\\(\\);syncNativeTrading\\(\\)\\}/,
+  'journal updates must refresh the native trading dashboard');
 
 console.log('Static HTML/CSS and Android native-shell checks passed.');
