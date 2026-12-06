@@ -645,3 +645,29 @@
 - شاخه `feat/native-ux-finalization` اکنون نسبت به main یک commit عقب و ۲۹ commit جلو است (`diverged`؛ merge-base `6efeb920fc415b56e4c802d9ad5eb8abb0c9157e`). GitHub در آخرین بررسی PR #42 را `mergeable=false` گزارش کرد.
 - ادغام PR #42 انجام نشود تا اختلاف base بررسی و حل شود؛ تست گوشی واقعی نیز هنوز شرط باز است.
 - آخرین HEAD مستنداتی شاخه در خود PR #42 قابل مشاهده است؛ CI کد/تست روی SHA مشخص‌شده در بالا اجرا شده است.
+
+
+## نشست ادامه پروژه — 2026-12-06 — بازبینی زنده PR #42
+
+### تسک مستنداتی: تطبیق شواهد و ثبت مانع همگام‌سازی
+- [x] خواندن مجدد `AGENTS.md`، Skill اجرایی و اسناد مرجع طبق ترتیب مخزن.
+- [x] تأیید PR #42: شاخه `feat/native-ux-finalization`، HEAD زمان بازبینی `a4c83844bf553b65d35b088636ee66b1b3430cc8`، Open و غیر Draft.
+- [x] تأیید `main` روی `29318e9f068b1bf5799a5e889869e4fac542a417`؛ شاخه PR نسبت به main تعداد ۳۷ commit جلو و ۱ commit عقب، وضعیت compare=`diverged`، merge-base=`6efeb920fc415b56e4c802d9ad5eb8abb0c9157e`.
+- [x] تأیید CI روی کد/تست HEAD `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`: JavaScript run `47627119581` PASS؛ Android Debug `47627119548` PASS؛ Web PWA `47627119527` PASS؛ CodeQL `47627119508` PASS.
+- [x] ثبت اینکه پس از HEAD معتبر CI، فقط مستندات تغییر کرده‌اند؛ CI روی آخرین HEAD مستنداتی ادعا نمی‌شود.
+- [ ] همگام‌سازی امن شاخه PR با main؛ commit جدید main فقط مستنداتی است اما ۹ فایل مستندات را تغییر داده و باید محتوای دو سمت بدون حذف اطلاعات تلفیق شود.
+- [ ] اجرای مجدد تمام PR checks روی HEAD پس از همگام‌سازی.
+- [ ] تست نصب تازه/ارتقا، حفظ داده، RTL، Bottom/Back navigation و فرم ژورنال روی Samsung Galaxy A53؛ مالک محصول انجام می‌دهد.
+- [ ] پس از رفع موارد بالا، بازبینی mergeability؛ تا آن زمان PR #42 و انتشار Preview باز بمانند.
+
+### تصمیم فنی برای همگام‌سازی
+- مقایسه `6efeb920...` تا `29318e9...` نشان داد تنها commit عقب‌افتاده، PR مستندات #43 است و دقیقاً ۹ فایل مستندات را تغییر داده: `CHANGELOG.md`، هر دو README، `docs/ARCHITECTURE.md`، `docs/BUILD_AND_TEST.md`، `docs/FEATURES.md`، `docs/MASTER_ROADMAP.md`، `docs/PLAN.md` و `docs/PROJECT_STATUS.md`.
+- چون شاخه PR #42 نیز همین اسناد را پس از merge-base ویرایش کرده، همگام‌سازی باید تلفیق محتوایی انجام دهد؛ صرفاً force-update یا جایگزینی فایل‌ها ناامن است. ابزار فعلی commit محتوا در GitHub به‌تنهایی merge conflict را حل نمی‌کند؛ در صورت استفاده از Git tree/commit باید tree تلفیقی دقیق ساخته و قبل از جابه‌جایی ref بررسی شود.
+
+### Handoff زنده
+- Branch: `feat/native-ux-finalization`.
+- PR: #42 Open، `mergeable=false` در آخرین snapshot.
+- آخرین HEAD تأییدشده: `a4c83844bf553b65d35b088636ee66b1b3430cc8`.
+- آخرین main: `29318e9f068b1bf5799a5e889869e4fac542a417`.
+- تغییر این تسک: فقط همین Plan؛ Commit در گزارش نهایی ثبت می‌شود.
+- اقدام بعدی: تلفیق ۹ سند عقب‌افتاده در شاخه کاری تازه بر مبنای main و انتقال امن محتوای PR #42، سپس اجرای CI؛ اگر تلفیق امن قابل اثبات نبود، PR #42 باز نگه داشته شود و هیچ force push انجام نشود.
