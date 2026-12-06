@@ -1051,7 +1051,7 @@ function renderSleep(preserveDate){
  const summary=Sleep.weeklySummary(log,recentDates);
  $('sleepWeekly').textContent=summary.recordedDays?'۷ روز اخیر: '+fa(summary.recordedDays)+' شب · میانگین '+sleepText(summary.averageMinutes)+' · کیفیت '+(summary.averageQuality===null?'—':fa(summary.averageQuality)+'/۵'):'در ۷ روز اخیر خواب کاملی ثبت نشده است.';
  const hist=Sleep.history(log,dates),out=$('sleepHistory');out.textContent='';
- hist.slice(0,5).forEach(x=>{const row=mk('div','sleep-history-row');row.appendChild(mk('span','',x.date));row.appendChild(mk('strong','',x.entry.durationMinutes===null?'ناقص':sleepText(x.entry.durationMinutes)));row.appendChild(mk('small','',x.entry.source==='health_connect'?'Health Connect · کیفیت خوداظهاری':(x.entry.quality===null?'کیفیت ثبت نشده':'کیفیت '+fa(x.entry.quality)+'/۵')));out.appendChild(row)});
+ hist.slice(0,5).forEach(x=>{const row=mk('div','sleep-history-row');row.appendChild(mk('span','',x.date));row.appendChild(mk('strong','',x.entry.durationMinutes===null?'ناقص':sleepText(x.entry.durationMinutes)));row.appendChild(mk('small','',x.entry.source==='health_connect'?(x.entry.legacyTimeMapping?'Health Connect · نیازمند بازبینی زمان':'Health Connect · کیفیت خوداظهاری'):(x.entry.quality===null?'کیفیت ثبت نشده':'کیفیت '+fa(x.entry.quality)+'/۵')));out.appendChild(row)});
 }
 function sleepStartNow(){
  const log=sleepLogStore(),dates=sleepDateList().slice(0,2);
