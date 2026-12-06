@@ -193,8 +193,12 @@ assert.match(nativePlanner, /validStatus\(task\.optString\("status"/,
   'Native Planner must validate the existing status vocabulary');
 assert.doesNotMatch(nativePlannerCode, /SharedPreferences|localStorage/,
   'Native Planner must not create an independent persistence path');
-assert.match(androidShell, /private void updatePlannerDone\(String taskKey, boolean checked\)[\s\S]*?JSONObject\.quote\(taskKey\)/,
-  'MainActivity must safely quote the task key before calling JavaScript');
+assert.match(androidShell, /pending\.put\("key", taskKey\)[\s\S]*?applyNativePlannerDone\(\)/,
+  'MainActivity must pass planner values through the bridge, not JavaScript source interpolation');
+assert.match(androidShell, /public String consumePlannerDone\(\)/,
+  'the planner bridge must expose a one-shot pending payload consumer');
+assert.match(html, /applyNativePlannerDone:\(\)=>[\s\S]*?Native\.consumePlannerDone\(\)[\s\S]*?setPlannerDone\(p\.key,p\.checked\)/,
+  'the web layer must parse native planner payloads as data');
 assert.match(html, /setPlannerDone:\(key,checked\)=>[\s\S]*?sto\('rtd'\+day,done\)[\s\S]*?sto\('rtst'\+day,statuses\)/,
   'Native Planner completion must use the existing daily completion and status keys');
 assert.match(html, /status:Planner\.normalizeStatus\(statuses\[x\[5\]\],!!done\[x\[5\]\]\)/,
@@ -229,6 +233,12 @@ assert.match(androidShell, /new NativeChecklistDashboard\(this, \(\) -> openChec
   'the native checklist must be wired to the bounded JavaScript update callback');
 assert.match(androidShell, /groupId\.matches\("c\[0-5\]"\)[\s\S]*?itemIndex >= 30/,
   'the Android callback must restrict group IDs and item indexes');
+assert.match(androidShell, /pending\.put\("groupId", groupId\)[\s\S]*?applyNativeChecklistItem\(\)/,
+  'MainActivity must pass checklist values through the bridge, not JavaScript source interpolation');
+assert.match(androidShell, /public String consumeChecklistItem\(\)/,
+  'the checklist bridge must expose a one-shot pending payload consumer');
+assert.match(html, /applyNativeChecklistItem:\(\)=>[\s\S]*?Native\.consumeChecklistItem\(\)[\s\S]*?setChecklistItem\(p\.groupId,p\.index,p\.checked\)/,
+  'the web layer must parse native checklist payloads as data');
 assert.match(html, /setChecklistItem:\(groupId,index,checked\)=>[\s\S]*?dispatchEvent\(new Event\('change'/,
   'native checkbox changes must dispatch the existing WebView change handler');
 assert.match(html, /const items=inputs\.map\(\(input,index\)=>\(\{index,label:/,
@@ -291,12 +301,14 @@ assert.match(androidShell, /private void openNativeTradeDialog\(\)[\s\S]*?new Na
   'MainActivity must open the native manual journal dialog');
 assert.match(androidShell, /private void saveNativeTrade\(JSONObject payload, NativeTradeEntryDialog\.SaveCallback callback\)/,
   'MainActivity must expose the callback-based native journal save method');
-assert.match(androidShell, /JSONObject\.quote\(payload\.toString\(\)\)/,
-  'native journal payloads must be safely quoted before JavaScript evaluation');
+assert.match(androidShell, /pendingNativeTrade = payload\.toString\(\)[\s\S]*?applyNativeTrade\(\)/,
+  'MainActivity must transfer journal payloads through the bridge without interpolating them into JavaScript');
 assert.match(androidShell, /callback\.onResult\(saved\)/,
   'native journal save must report the actual JavaScript persistence result');
-assert.match(androidShell, /window\.TraderApp\.saveTrade/,
-  'native journal data must use the existing validated JavaScript save method');
+assert.match(androidShell, /public String consumeNativeTrade\(\)/,
+  'the native trade bridge must expose a one-shot pending payload consumer');
+assert.match(html, /applyNativeTrade:\(\)=>[\s\S]*?Native\.consumeNativeTrade\(\)[\s\S]*?saveTrade\(p\)/,
+  'the web layer must parse native trade payloads as data');
 assert.match(html, /saveTrade:p=>[\s\S]*?\$\('sv'\)\.click\(\)/,
   'Native journal data must be saved through the existing WebView save handler');
 assert.match(html, /const next=J\.filter\(q=>q\.t!==EID\);next\.push\(e\);next\.sort[\s\S]*?const ok=sto\('journal',next\);if\(!ok\)[\s\S]*?return\}J=next/,
