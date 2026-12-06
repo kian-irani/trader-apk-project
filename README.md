@@ -144,3 +144,5 @@ The canonical browser app is in [`web/`](web/), configured for GitHub Pages at h
 
 
 **Merged main baseline:** WorkoutStore (PR #38), Backup/Restore (PR #39) and the reports navigation fix (PR #40) are merged. GitHub Pages deployment and PWA validation passed on main (runs 47593215606 and 47593215623). Native redesign PR #33 remains Draft until its branch is synchronized, CI rerun and device QA completed.
+
+> **Native branch synchronization:** PR #33 now includes the latest main baseline (WorkoutStore, Backup/Restore and the reports navigation fix). Branch head: 556c07c0ea1a7b6d1288913c0260887c57c34f1a; it is mergeable and remains Draft. CI on this new head and device QA are still pending. Native branch PWA cache is v5.
