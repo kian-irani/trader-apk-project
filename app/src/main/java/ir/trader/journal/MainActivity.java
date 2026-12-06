@@ -625,9 +625,15 @@ public class MainActivity extends Activity {
     }
 
     private void openSleepSettings() {
+        // Reveal the editable WebView details explicitly. navigateToSection(0)
+        // resets showingHomeDetails and would leave the sleep form hidden behind
+        // the native Home dashboard.
         showingHomeDetails = true;
-        navigateToSection(0);
-        if (web != null) web.postDelayed(() -> evaluateApp("(function(){var p=document.querySelector('.sleep-panel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});})()"), 250);
+        updateNativeNavigation(0);
+        if (web != null) web.postDelayed(() -> evaluateApp(
+                "if(window.TraderApp&&window.TraderApp.navigate)window.TraderApp.navigate(0);"
+                        + "var p=document.querySelector('.sleep-panel');"
+                        + "if(p)p.scrollIntoView({behavior:'smooth',block:'start'});"), 250);
     }
 
     private void refreshHealthConnectStatus() {
