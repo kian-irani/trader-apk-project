@@ -529,7 +529,6 @@ assert.match(sleepUi, /\$\('sleepReminder'\)\.onchange/,
   'sleep reminder changes must persist and refresh alarms');
 
 
-const webHtml = fs.readFileSync('web/index.html', 'utf8');
 const autoJournalListenerSource = fs.readFileSync('app/src/main/java/ir/trader/journal/MtListener.java', 'utf8');
 const autoJournalSettingsSource = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeSettingsDashboard.java', 'utf8');
 const autoJournalPolicySource = fs.readFileSync('app/src/main/java/ir/trader/journal/AutoJournalSettings.java', 'utf8');
@@ -551,7 +550,7 @@ assert.match(androidShell, /setPositiveButton\("پاک‌سازی"[\s\S]*?should
   'the notification queue may be cleared only from the explicit confirmation action');
 assert.match(autoJournalSettingsSource, /void onClearPendingQueue\(\)/,
   'the Native Settings screen must expose a separate queue-clear action');
-assert.match(nativeSettings, /mtQueueStatus[\s\S]*?clearQueueButton/,
+assert.match(autoJournalSettingsSource, /mtQueueStatus[\s\S]*?clearQueueButton/,
   'Native Settings must display queue count and provide a distinct clear control');
 assert.match(androidShell, /queue\.length\(\), lastReceivedAt/,
   'Native Settings must receive queue count and last received notification time');
