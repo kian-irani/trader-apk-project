@@ -17,7 +17,7 @@
     if(wakeTime!==null&&duration===null&&x.source!=='health_connect')return null;
     const entry={bedtime,wakeTime,durationMinutes:duration,quality,notes:String(x.notes||'').trim().slice(0,200)};
     if(x.source==='health_connect'){
-      const sourceId=String(x.sourceId||'').trim(),startEpochMs=Number(x.startEpochMs),endEpochMs=Number(x.endEpochMs);
+      const sourceId=String(x.sourceId||'').trim(),startEpochMs=x.startEpochMs,endEpochMs=x.endEpochMs;
       const startOffsetSeconds=x.startOffsetSeconds,endOffsetSeconds=x.endOffsetSeconds;
       const elapsedMs=endEpochMs-startEpochMs,actualDuration=Math.round(elapsedMs/60000);
       const offsetsValid=Number.isInteger(startOffsetSeconds)&&Number.isInteger(endOffsetSeconds)
