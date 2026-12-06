@@ -9,6 +9,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -103,6 +104,11 @@ public final class NativeTradeEntryDialog {
                 .setPositiveButton("ذخیره معامله", null)
                 .create();
         dialog.setOnShowListener(ignored -> {
+            if (dialog.getWindow() != null) dialog.getWindow().setBackgroundDrawable(round(surface, 18));
+            int titleId = context.getResources().getIdentifier("alertTitle", "id", "android");
+            TextView titleView = dialog.findViewById(titleId);
+            if (titleView != null) titleView.setTextColor(ink);
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(muted);
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(accent);
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTypeface(Typeface.DEFAULT, Typeface.BOLD);
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
@@ -173,10 +179,31 @@ public final class NativeTradeEntryDialog {
 
     private Spinner spinner(List<String> values) {
         Spinner spinner = new Spinner(context);
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(context,
-                android.R.layout.simple_spinner_item, values);
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(context,
+                android.R.layout.simple_spinner_item, values) {
+            @Override public View getView(int position, View convertView, ViewGroup parent) {
+                TextView view = (TextView) super.getView(position, convertView, parent);
+                view.setTextColor(ink);
+                view.setTextSize(13);
+                view.setGravity(Gravity.CENTER_VERTICAL | Gravity.RIGHT);
+                view.setTextDirection(View.TEXT_DIRECTION_RTL);
+                return view;
+            }
+            @Override public View getDropDownView(int position, View convertView, ViewGroup parent) {
+                TextView view = (TextView) super.getDropDownView(position, convertView, parent);
+                view.setTextColor(ink);
+                view.setTextSize(13);
+                view.setGravity(Gravity.CENTER_VERTICAL | Gravity.RIGHT);
+                view.setTextDirection(View.TEXT_DIRECTION_RTL);
+                view.setBackgroundColor(surface);
+                view.setPadding(dp(12), dp(10), dp(12), dp(10));
+                return view;
+            }
+        };
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(adapter);
+        spinner.setBackground(round(surface, 12));
+        spinner.setPopupBackgroundDrawable(round(surface, 12));
         spinner.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         return spinner;
     }
