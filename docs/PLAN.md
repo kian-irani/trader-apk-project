@@ -533,6 +533,39 @@
 - [ ] تهیه Release Candidate و بستن تمام باگ‌های P0/P1.
 - [ ] انتشار عمومی فقط پس از تکمیل معیارهای نسخه 1.0.
 
+## PHASE 29 — Android-first Native UX | P0
+
+### هدف و مرز فعلی
+تبدیل تجربه صرفاً WebView به پوسته و مقصدهای اصلی Native، بدون بازنویسی عجولانه منطق داده. جزئیات CRUD و فرم‌های موجود تا زمان جایگزین بومی در WebView باقی می‌مانند؛ این فاز را تا مهاجرت و QA کامل «Native کامل» اعلام نکن.
+
+### تسک‌های پیاده‌سازی
+- [ ] پوسته Native شامل Toolbar، پنج مقصد Bottom Navigation، آیکن Canvas، Ripple، RTL، contentDescription و Back navigation.
+- [ ] داشبوردهای Native برای Home، Planner، Checklist، Trading و Reports با snapshot زنده.
+- [ ] تعامل واقعی CheckBoxهای Planner و Checklist با استفاده از storage/handler موجود؛ rollback و Toast در صورت شکست ذخیره.
+- [ ] فرم Native ثبت معامله دستی با callback محدود به journal؛ هیچ ارسال/ویرایش سفارش یا پوزیشن MT5 مجاز نیست.
+- [ ] پشتیبانی از ارقام فارسی و عربی، جداکننده اعشاری/هزارگان و علامت منفی Unicode در ورودی‌های عددی Native؛ تست JUnit.
+- [ ] Bridge محدود و اعتبارسنجی‌شده؛ WebView external navigation خارج از bridge باز شود.
+- [ ] همگام‌سازی دقیق canonical Web assets و Android mirror و Service Worker cache.
+- [ ] اصلاح و اجرای JavaScript/static assertions؛ اجرای Android unit tests، Debug APK، CodeQL و Web PWA روی head نهایی.
+- [ ] ثبت معیارهای بصری و تعاملی؛ تست RTL، اندازه کوچک، touch target، Back، empty/error states و accessibility.
+- [ ] مهاجرت تدریجی فرم‌های CRUD، خواب، عادت‌ها، ورزش و تنظیمات به اجزای Native؛ فقط پس از معیار پذیرش مستقل و حفظ داده.
+- [ ] تست نصب تازه/ارتقا، Backup/Restore، حفظ داده و lifecycle روی دستگاه واقعی؛ مالک محصول Device QA را اجرا می‌کند.
+
+### معیار پذیرش
+- ناوبری اصلی و مقصدهای پنج‌گانه Android واقعاً Native باشند؛ تغییر رنگ CSS به‌تنهایی پذیرفته نیست.
+- Native و WebView از یک منبع داده معتبر استفاده کنند؛ storage موازی یا داده تکراری ساخته نشود.
+- ورودی فارسی/عربی در فرم Native بدون خطای parse ذخیره شود.
+- Back، RTL، touch، اسکرول، دسترس‌پذیری و حالت‌های خالی/خطا در CI/Device QA بررسی شوند.
+- عدم ارسال سفارش به MT5 حفظ شود.
+- CI کامل روی head نهایی PASS و Device QA جداگانه ثبت شود.
+
+### P1 — ورودی عددی فارسی/عربی در فرم Native
+- [ ] تبدیل `۰۱۲۳۴۵۶۷۸۹` و `٠١٢٣٤٥٦٧٨٩` به ارقام ASCII.
+- [ ] تبدیل `٫` به نقطه، حذف `٬` و فاصله‌های گروه‌بندی، و نرمال‌سازی منفی Unicode.
+- [ ] استفاده از parser واحد در مسیرهای required و optional و حفظ کنترل finite/positive.
+- [ ] تست JUnit برای ارقام فارسی/عربی، اعشار، منفی، مقدار اختیاری خالی، ورودی نامعتبر و overflow.
+- [ ] اجرای unit tests در Android Debug، Preview و Signed Release workflowها.
+
 ## وضعیت نشست و تحویل به ایجنت بعدی
 
 - Branch مستندات: `docs/phase-07-release-evidence` بر پایه main با SHA `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`.
