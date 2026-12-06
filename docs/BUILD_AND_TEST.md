@@ -462,3 +462,12 @@ For changes to `MtListener` queue behavior, run the Android unit-test workflow (
 ## MT5 position reconciliation regression coverage — P1 #49
 
 The JavaScript test suite `tests/mt.js` covers ambiguous exact-volume closes, ambiguous position modifications, ambiguous partial closes and unique zero-profit closes. Static assertions in `tests/static-assets.js` enforce unique-candidate selection and manual-review behavior. Run the JavaScript Tests workflow on the exact final PR head; do not infer passing behavior from source inspection alone.
+
+
+## P1 #49 MT5 hardening validation evidence
+
+- JavaScript Tests: run 47648028610, PASS, SHA e68c491ff24063f2325c5dd42f60d4b326d02edf. Includes event dedupe, ambiguous hedged/partial matching, zero-profit and oversized-close regression cases, plus static native-listener/queue guards.
+- Android Debug Build and JUnit: run 47648028563, PASS, same SHA; Debug APK uploaded as artifact 15986968115 (SHA-256 91b680f5d8f0cea68620ff4f443fd2e1a8d30ccd20f79f1ec321cc8d33b3d478).
+- Web PWA Validation: run 47648028588, PASS, same SHA; Android and web mt.js mirrors match.
+- CodeQL Security Analysis: run 47648028641, PASS, same SHA; Java/Kotlin and JavaScript/TypeScript analyses succeeded.
+- A follow-up JUnit test now covers the boolean SharedPreferences commit outcome mapping via MtQueuePolicy.fromCommit; exact-head CI must pass before issue #49 is closed.

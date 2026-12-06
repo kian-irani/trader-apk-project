@@ -67,3 +67,8 @@ Close and position-modification events must not mutate a position unless candida
 - A unique partial close reduces only the matched position's remaining volume.
 
 Regression tests cover duplicate exact-volume positions, ambiguous modifications, multiple partial-close candidates and a unique zero-profit close. These tests are not considered passed until JavaScript CI runs on the final PR head.
+
+
+## Final validation notes — P1 #49
+
+The JavaScript, Android JUnit/Debug APK, Web PWA and CodeQL workflows passed on SHA e68c491ff24063f2325c5dd42f60d4b326d02edf. The Android Debug APK artifact is 15986968115 (SHA-256 91b680f5d8f0cea68620ff4f443fd2e1a8d30ccd20f79f1ec321cc8d33b3d478). A follow-up unit test for the successful/failed SharedPreferences commit-result mapping was added afterward; final issue closure waits for its exact-head CI.

@@ -1036,27 +1036,27 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 
 ## اجرای P1 #49 — پایایی دریافت اعلان و تطبیق امن رویدادهای MT5
 
-### MT5-49.1 — جلوگیری از replay و dedupe پایدار اعلان‌ها | P1 | IN_PROGRESS
+### MT5-49.1 — جلوگیری از replay و dedupe پایدار اعلان‌ها | P1 | DONE
 
 - مسئله: `onListenerConnected()` تمام اعلان‌های فعال را دوباره ingest می‌کرد و dedupe فعلی فقط متن/زمان در صف جاری را برای کمتر از ۶۰ ثانیه مقایسه می‌کرد.
 - محدوده: حذف replay اعلان‌های قدیمی هنگام reconnect؛ fingerprint نسخه‌دار و hash‌شده بر پایه package/server و شناسه deal یا order؛ fallback به Android notification key/id/tag/time/payload؛ نگهداری ledger محدود و پایدار در SharedPreferences؛ commit اتمیک صف و ledger؛ backfill شناسه رویدادهای deal/order موجود در صف قدیمی.
-- خارج از محدوده این تسک: سیاست queue overflow و گزارش storage failure کامل، و اصلاح تطبیق مبهم positionها؛ این موارد تسک‌های بعدی P1 #49 باقی می‌مانند.
+- تکمیل دامنه: queue overflow و گزارش storage failure در MT5-49.2 و تطبیق محافظه‌کارانه close/modify در MT5-49.3 پیاده‌سازی و اعتبارسنجی شده‌اند.
 - معیار پذیرش: reconnect باعث ingest مجدد اعلان‌های فعال نشود؛ یک deal/order با شناسه یکسان حتی با notification key و زمان متفاوت دوباره ثبت نشود؛ رویدادهای متفاوت (operation/package/server) با هم ادغام نشوند؛ fingerprint اطلاعات حساب/متن خام را افشا نکند؛ تست JUnit و CI روی SHA دقیق PASS شوند.
 - فایل‌ها: `MtListener.java`, `MtNotificationDeduplicator.java`, `MtNotificationDeduplicatorTest.java`, همین Plan و راهنمای MT5 در صورت نیاز.
 - اعتبارسنجی: تست‌های JUnit Android و JavaScript/Static موجود؛ Android Debug/JUnit و CodeQL روی PR نهایی. Web PWA فقط در صورت تغییر assetهای وب.
-- وضعیت فعلی: پیاده‌سازی و readback انجام شده؛ بررسی‌های ایستای مستقیم 9/9 PASS هستند، اما JUnit/Node/Android CI هنوز اجرا نشده‌اند و تسک Done نیست. Commitها: helper `f8ec289`, listener `71e45fe`, تست JUnit `db9d34d`, Plan اولیه `c4ba29c`, static test `bc49271`, اصلاح static assertions `7f6f8a1`, تفکیک order modifications `a8a0f79`, تست آن `31b58e6`. تغییرات روی شاخه PR محصول `feat/native-ux-finalization` قرار دارند؛ HEAD پیش از این checkpoint `31b58e6` است.
+- وضعیت: پیاده‌سازی reconnect/dedupe، queue backpressure و reconciliation محافظه‌کارانه انجام شده؛ تست‌های JS/JUnit و CI روی SHA `e68c491ff24063f2325c5dd42f60d4b326d02edf` موفق شدند. سپس تست JUnit برای نگاشت نتیجه commit موفق/ناموفق اضافه شد؛ آخرین کد `5f587084b4a498daf0cb28aa4e0e013b31f6f060` در انتظار اجرای مجدد CI است.
 
 
 - [x] فیلتر بسته‌ها با allowlist دقیق جایگزین شد؛ فقط `net.metaquotes.metatrader5` و `net.metaquotes.metatrader4` پذیرفته می‌شوند و نسخه‌های broker-branded بدون تأیید شناسه package مجاز نیستند. تست واحد `MtNotificationPackagePolicyTest` اضافه شد؛ CI نهایی روی HEAD `14107bab29fc2c34595edf3ba6eb819738f49f8b` PASS است.
-- [ ] بازپخش `getActiveNotifications()` در `onListenerConnected` حذف یا با dedupe پایدار محافظت شود؛ رویداد قدیمی نباید با reconnect دوباره وارد صف شود.
-- [ ] کلید dedupe پایدار بر پایه package، notification key/id/tag، زمان/شناسه رویداد و شناسه deal/order ساخته و نگهداری شود؛ تکرار همان deal/order حتی با فاصله بیش از ۶۰ ثانیه حذف شود.
-- [ ] نتیجه `SharedPreferences.commit()` بررسی شود؛ storage failure و queue-full به‌صورت قابل مشاهده گزارش شوند و قدیمی‌ترین رکوردها بی‌صدا حذف نشوند.
-- [ ] **MT5-49.2 — حفظ صف در overflow و گزارش شکست ذخیره‌سازی:** سقف صف فقط backpressure ایجاد کند؛ رکورد قدیمی حذف نشود؛ نتیجه‌های ADDED/DUPLICATE/QUEUE_FULL/STORAGE_FAILURE تفکیک شوند؛ شکست commit و خطای parse/storage اعلان قابل مشاهده داشته باشد؛ تست policy و static regression اضافه شود.
-- [ ] **MT5-49.3 — تطبیق محافظه‌کارانه close/modify:** در `mt.js` فقط یک candidate معتبر مجاز به mutation باشد؛ partial/zero-profit/hedged/out-of-order و duplicate cases به Needs Review بروند و هیچ R/statistics جعلی تولید نشود.
-- [ ] در `mt.js` تطبیق close/modify فقط وقتی انجام شود که دقیقاً یک candidate معتبر وجود دارد؛ هر ambiguity باید به Needs Review برود و R/statistics جعلی تولید نکند.
-- [ ] تست‌ها: reconnect replay، event تکراری با فاصله بیش از ۶۰ ثانیه، duplicate deal/order، package spoof، چند پوزیشن hedged، partial close، zero-profit close، out-of-order، queue overflow و storage failure.
-- [ ] راهنمای package allowlist، dedupe، رفتار queue-full و reconciliation دستی در docs/MT5_AUTO_JOURNAL.md و docs/BUILD_AND_TEST.md ثبت شود.
-- [ ] JavaScript، Android unit tests، Debug APK، Web PWA و CodeQL روی HEAD نهایی اجرا و نتایج ثبت شوند.
+- [x] بازپخش `getActiveNotifications()` در reconnect حذف شد؛ فقط اعلان‌های جدید از callback دریافت می‌شوند.
+- [x] fingerprint نسخه‌دار SHA-256 برای deal/order و fallback پایدار Android notification ساخته و در ledger محدود نگهداری می‌شود؛ تست duplicate با زمان/کلید متفاوت اضافه شد.
+- [x] نتیجه commit بررسی می‌شود؛ صف در overflow قدیمی‌ترین رکورد را حذف نمی‌کند و queue-full/storage failure با اعلان Native گزارش می‌شوند.
+- [x] **MT5-49.2 — حفظ صف در overflow و گزارش شکست ذخیره‌سازی:** سقف صف فقط backpressure ایجاد کند؛ رکورد قدیمی حذف نشود؛ نتیجه‌های ADDED/DUPLICATE/QUEUE_FULL/STORAGE_FAILURE تفکیک شوند؛ شکست commit و خطای parse/storage اعلان قابل مشاهده داشته باشد؛ تست policy و static regression اضافه شود.
+- [x] **MT5-49.3 — تطبیق محافظه‌کارانه close/modify:** در `mt.js` فقط یک candidate معتبر مجاز به mutation باشد؛ partial/zero-profit/hedged/out-of-order و duplicate cases به Needs Review بروند و هیچ R/statistics جعلی تولید نشود.
+- [x] در `mt.js` close/modify فقط با candidate یکتا mutate می‌شود؛ ambiguity و حجم خروج ناسازگار به review می‌روند.
+- [x] تست‌ها: reconnect/replay static guard، duplicate deal/order، package spoof، hedged، partial، zero-profit، out-of-order، queue overflow و commit-failure mapping.
+- [x] راهنمای package allowlist، dedupe، queue-full، storage failure و reconciliation دستی در docs/MT5_AUTO_JOURNAL.md و docs/BUILD_AND_TEST.md ثبت شد.
+- [x] JavaScript، Android unit tests، Debug APK، Web PWA و CodeQL روی SHA e68c491ff24063f2325c5dd42f60d4b326d02edf موفق شدند؛ تست commit-failure mapping به SHA بعدی افزوده و اجرای مجدد در جریان است.
 
 **منابع شناسه بسته رسمی:** [MetaTrader 5 در Google Play](https://play.google.com/store/apps/details?id=net.metaquotes.metatrader5) و [MetaTrader 4 در Google Play](https://play.google.com/store/apps/details?id=net.metaquotes.metatrader4). این شناسه‌ها برای اپ‌های رسمی MetaQuotes هستند؛ نام بروکر یا سرور معاملاتی به‌تنهایی مجوز package دیگری نیست.
 
@@ -1218,3 +1218,14 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 - فایل‌های تغییرکرده در تسک MT5: MtListener.java، MtQueuePolicy.java، MtQueuePolicyTest.java، MtNotificationDeduplicator.java و تست آن، mt.js، tests/mt.js، tests/static-assets.js، docs/MT5_AUTO_JOURNAL.md، docs/BUILD_AND_TEST.md، docs/PLAN.md.
 - QA فیزیکی Samsung Galaxy A53، تست restart/permission/queue persistence و انتشار Preview همچنان باز هستند.
 - اقدام بعدی دقیق: بررسی چهار workflow روی HEAD نهایی؛ در صورت شکست، خواندن job logs و رفع ریشه‌ای؛ پس از سبزشدن CI، tick کردن MT5-49.1 تا 49.3 با شواهد، سپس بازبینی P1 #50 Health Connect.
+
+
+## Handoff نشست — 2026-12-06 · P1 #49 MT5 hardening
+
+- Branch: feat/native-ux-finalization؛ PR #42 باز و ادغام‌نشده؛ mergeability قبلاً true و branch نسبت به main برابر ahead/behind=0 بوده است.
+- SHA کد قبل از تست commit-failure mapping: e68c491ff24063f2325c5dd42f60d4b326d02edf.
+- CI روی SHA e68c491ff24063f2325c5dd42f60d4b326d02edf: JavaScript Tests #47648028610 PASS؛ Android Debug Build/JUnit/APK #47648028563 PASS؛ Web PWA #47648028588 PASS؛ CodeQL #47648028641 PASS.
+- APK artifact: #15986968115، TraderJournal-APK، SHA-256 91b680f5d8f0cea68620ff4f443fd2e1a8d30ccd20f79f1ec321cc8d33b3d478. این Debug artifact است و Preview/Production release نیست.
+- پس از CI، تست واحد برای mapping نتیجه SharedPreferences.commit() به ADDED/STORAGE_FAILURE اضافه شد؛ helper MtQueuePolicy.fromCommit، تست موفق/ناموفق و static assertion به‌روزرسانی شدند. SHA کد فعلی پیش از این مستندسازی: 5f587084b4a498daf0cb28aa4e0e013b31f6f060؛ CI مجدد در انتظار اجرای دقیق است.
+- P1 #49 در سطح پیاده‌سازی و آزمون‌های اصلی کامل است؛ وضعیت Done نهایی پس از CI exact-head جدید ثبت می‌شود. issue #49 تا ادغام PR #42 باز می‌ماند.
+- QA فیزیکی Samsung Galaxy A53 برای P0 #48 همچنان به مالک محصول وابسته است؛ این نشست ادعای QA دستگاه ندارد.

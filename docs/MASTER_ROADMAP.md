@@ -472,3 +472,8 @@ P1 #49 has started. Exact package allowlisting is implemented through `MtNotific
 ## Cross-cutting engineering policy — resilient long-task execution
 
 All development phases use the Resilient Task Execution Protocol (RTEP), documented in `AGENTS.md` and `.github/skills/github-project-phase-delivery/SKILL.md`. Large tasks are decomposed into independently verifiable units without reducing scope. Each completed unit is checkpointed in `docs/PLAN.md` and committed; chat messages remain concise while detailed evidence stays in GitHub/CI. A disconnected chat is recovered from the latest committed handoff, not assumed to be running in the background. Checkpointing must not become a reason to stop: continue to the next planned unit unless blocked or explicitly asked to stop. This protocol improves recoverability and reduces oversized chat rendering, but cannot guarantee prevention of ChatGPT client/server crashes.
+
+
+## P1 #49 — MT5 notification ingestion hardening
+
+Implementation includes exact package allowlisting, stable deal/order fingerprints, reconnect replay prevention, atomic queue/ledger persistence, non-destructive queue backpressure, visible persistence failure feedback, and conservative unique-candidate close/modify reconciliation. Required JavaScript, Android JUnit/Debug APK, Web PWA and CodeQL workflows passed on SHA e68c491ff24063f2325c5dd42f60d4b326d02edf. A follow-up unit test for commit result mapping was added afterward and awaits exact-head CI before final issue closure.

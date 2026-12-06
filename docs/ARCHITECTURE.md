@@ -187,3 +187,10 @@ Artifact `TraderJournal-APK` ID `15980692770`, run `47634124189`, expires `2026-
 ## Operational architecture: recoverable agent execution
 
 Repository maintenance follows RTEP. The durable state is GitHub (topic branch, atomic commits, Plan, technical docs, PR and Actions evidence); the chat is an interaction/reporting surface, not the task database or a background worker. Task state transitions are: planned → in progress → checkpointed/committed → validated → completed, with blockers and skipped tests explicitly represented. On reconnect, the agent rehydrates state from the repository and resumes the first incomplete acceptance criterion. Detailed logs and large artifacts stay in GitHub Actions or repository documents; user-facing reports contain only concise status and links. This is an operational workflow, not an application runtime feature.
+
+
+## MT5 notification ingestion and reconciliation
+
+Android NotificationListenerService accepts only exact supported MetaTrader package IDs and only when explicit Auto Journal consent and OS listener access are active. It does not replay the active notification snapshot on reconnect. A versioned SHA-256 fingerprint identifies deal/order events independently of notification timestamps; other event types use Android notification identity. The bounded dedupe ledger and pending queue are committed atomically.
+
+The pending queue applies backpressure at 500 records and never evicts older unprocessed events. Queue-full and persistence failure are surfaced through native notifications. In the web reconciliation layer, close/modify events mutate state only when candidate selection is unique; ambiguous, oversized or unmatched events remain reviewable and do not produce closed-trade statistics or R values.

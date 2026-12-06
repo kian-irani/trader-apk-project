@@ -377,3 +377,12 @@ Validated branch HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d`: JavaScript `47
 - This policy does not bypass required PR workflows or branch protection. Duplicate runs, unchanged reruns, redundant scanners and concurrent resource-heavy builds are discouraged.
 - PR #54 head `62b8ecea2586ae9867c7`: JavaScript Tests run `47642887443` PASS; Android Debug Build run `47642887396` PASS; CodeQL run `47642887415` PASS. These runs are associated with this exact commit SHA.
 - This is documentation/process work. No app runtime test or physical-device QA was required or claimed.
+
+
+## P1 #49 — MT5 ingestion hardening progress
+
+- Stable SHA-256 event fingerprints and bounded persistent dedupe ledger prevent reconnect/re-delivery duplicates; active historical notifications are no longer replayed on listener reconnect.
+- Queue capacity is bounded at 500 without evicting older pending records. Queue-full and SharedPreferences commit failure states are surfaced to the user; queue and dedupe ledger commit together.
+- Close/modify reconciliation now requires unique candidates. Ambiguous hedged/partial/zero-profit/out-of-order and oversized exits are held for manual review rather than arbitrarily mutating positions or creating false R.
+- JavaScript Tests, Android JUnit/Debug APK, Web PWA and both CodeQL languages passed on code SHA e68c491ff24063f2325c5dd42f60d4b326d02edf. A follow-up JUnit test for commit outcome mapping was then added at 5f587084b4a498daf0cb28aa4e0e013b31f6f060; its exact-head CI is pending.
+- PR #42 remains open until review/merge; physical Galaxy A53 QA remains a separate owner task.

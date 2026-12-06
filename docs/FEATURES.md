@@ -188,3 +188,10 @@ CI on HEAD `e354f340...`: JavaScript, Android Debug, Web PWA and CodeQL all PASS
 |---|---|---|
 | بازیابی کارهای طولانی پس از قطع نشست (RTEP) | سیاست مستندشده | Checkpoint در Plan، Commitهای اتمیک، handoff دقیق و گزارش کوتاه؛ تضمین‌کننده رفع Crash خود اپ ChatGPT نیست |
 | فهرست مهارت‌های مخزن | ممیزی‌شده | تنها Skill تأییدشده: `.github/skills/github-project-phase-delivery/SKILL.md`; کشف Skillهای جدید در شروع نشست الزامی است |
+
+
+| قابلیت | وضعیت | یادداشت |
+|---|---|---|
+| MT5 event deduplication and reconnect safety | پیاده‌سازی و CI تأییدشده | Fingerprint نسخه‌دار SHA-256، ledger پایدار محدود و عدم replay اعلان‌های فعال |
+| MT5 queue reliability | پیاده‌سازی و CI تأییدشده | صف ۵۰۰تایی بدون eviction؛ backpressure و گزارش queue-full/storage failure |
+| Conservative MT5 close/modify reconciliation | پیاده‌سازی و CI تأییدشده | candidate یکتا، Needs Review برای ابهام و جلوگیری از R جعلی؛ commit-failure mapping follow-up در انتظار CI |
