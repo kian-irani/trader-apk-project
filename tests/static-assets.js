@@ -567,7 +567,6 @@ assert.match(mtPackagePolicySource, /net\.metaquotes\.metatrader5[\s\S]*net\.met
 
 
 // MT5 reconnect and persistent event deduplication must not re-ingest old notifications.
-const mtListenerSource = fs.readFileSync('app/src/main/java/ir/trader/journal/MtListener.java', 'utf8');
 const mtDeduplicatorSource = fs.readFileSync('app/src/main/java/ir/trader/journal/MtNotificationDeduplicator.java', 'utf8');
 assert.doesNotMatch(mtListenerSource, /getActiveNotifications\s*\(/,
   'listener reconnect must not replay all currently active historical notifications');
