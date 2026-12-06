@@ -90,3 +90,10 @@ All notable project changes are recorded here. Preview builds are not production
 - CodeQL run `47627119508` — PASS for Java/Kotlin and JavaScript/TypeScript.
 - These checks ran on code/test HEAD `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`; subsequent commits through `آخرین Commit مستنداتی شاخه (مقادیر HEAD را از خود PR بخوان)` changed documentation only.
 - PR #42 is one commit behind main and currently not mergeable; physical-device QA remains pending. No Preview release is claimed.
+
+
+## 2026-12-06 — Native UX PR #42 follow-up
+
+- Fixed the Native journal-save navigation regression and added a static regression assertion.
+- Verified CI on code/test SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`: JavaScript `47627119581`, Android Debug `47627119548`, Web PWA `47627119527`, CodeQL `47627119508` — all PASS.
+- PR #42 remains open and unmerged. Branch divergence from main (37 ahead / 1 behind) and physical-device QA remain release blockers; no new Preview was published.
