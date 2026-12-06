@@ -731,4 +731,6 @@ NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-0
 - اسناد به‌روزشده: PLAN، MASTER_ROADMAP، PROJECT_STATUS، ARCHITECTURE، FEATURES، BUILD_AND_TEST، PRODUCT_SCOPE، ROADMAP، DESIGN_SYSTEM، README انگلیسی/فارسی و CHANGELOG.
 - Validation: بازخوانی/بازبینی متنی انجام می‌شود؛ تست برنامه‌ای و Android build اجرا نشده‌اند چون فقط مستندات تغییر کرده‌اند. CI باید روی PR head اجرا شود.
 - PR #42 و #23 در زمان بررسی همچنان باید به‌عنوان کارهای Hybrid/legacy ممیزی شوند؛ merge مستقیم انجام نشود.
+- PR مستندات: #55 — https://github.com/kian-irani/trader-apk-project/pull/55، باز و ادغام‌نشده؛ HEAD هنگام ثبت: `1854fe5428f93d38a55829dc628cba6db4330e0d`.
+- CI روی همین HEAD هنگام ثبت در حال اجرا بود: Android `47658279562`، JavaScript `47658279516`، CodeQL `47658279502`؛ نتیجه نهایی هنوز اعلام نشده است.
 - Next: اجرای NATIVE-01؛ پیش از هر کدنویسی، toolchain و محدودیت‌های واقعی Gradle/Android را بررسی و ADR را ثبت کن.
