@@ -112,6 +112,7 @@ class PlannerScreensTest {
         }
         composeRule.onNodeWithTag("planner_task_${task.id}").performClick()
         composeRule.onNodeWithTag("planner_delete_task").performClick()
+        composeRule.onNodeWithTag("planner_confirm_delete").performClick()
         composeRule.runOnIdle { assertEquals(task.id, deletedId) }
     }
 
