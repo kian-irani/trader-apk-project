@@ -186,3 +186,10 @@
 - Regression assertion: `tests/static-assets.js`، با commit نهایی تست `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`.
 - CI روی این HEAD: JavaScript Tests run `47627119581` PASS؛ Web PWA Validation run `47627119527` PASS؛ Android Debug run `47627119548` و CodeQL run `47627119508` هنگام ثبت گزارش هنوز در حال اجرا بودند.
 - PR #42 باز است؛ Device QA روی Samsung Galaxy A53 انجام نشده و هیچ Preview جدیدی منتشر نشده است.
+
+
+## نتیجه نهایی CI اصلاح ناوبری Native و وضعیت شاخه — 2026-12-06
+
+اصلاح حفظ تب Trading پس از ذخیره ژورنال Native با تست رگرسیون تأیید شد. روی HEAD کد/تست `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`، JavaScript run `47627119581`، Web PWA run `47627119527`، Android Debug run `47627119548` و CodeQL run `47627119508` همگی PASS شدند؛ CodeQL هر دو زبان Java/Kotlin و JavaScript/TypeScript را با موفقیت تحلیل کرد.
+
+پس از این CI، فقط مستندات در سه commit `d6427aa3cc8587b1f65cf970b2c538924bc9b370`، `1188e141697f8e6bf38a43817938e81fbb5b9eb6` و `efcee7966b790d9bbcffb838e61df84c29fcc1ed` تغییر کردند. PR #43 با merge commit `29318e9f068b1bf5799a5e889869e4fac542a417` روی main ادغام شده است. شاخه Native نسبت به main یک commit عقب و ۲۹ commit جلو است؛ PR #42 در آخرین بررسی `mergeable=false` گزارش شد. تا بررسی/رفع اختلاف شاخه و Device QA روی Galaxy A53، PR ادغام و Preview جدید منتشر نشود.
