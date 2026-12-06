@@ -236,6 +236,26 @@ button[aria-pressed="true"]{border-color:var(--A);background:color-mix(in srgb,v
 .habit-actions button{font-size:11px;padding:8px 10px}
 .habit-value{width:110px;max-width:38%;min-width:80px}
 
+
+#welcomeFlow{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px;background:rgba(5,13,22,.96);overflow:auto}
+#welcomeFlow[hidden]{display:none!important}
+.welcome-card{width:min(100%,520px);border:1px solid var(--ln);border-radius:24px;padding:22px;background:var(--sf);box-shadow:0 24px 80px rgba(0,0,0,.4)}
+.welcome-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.welcome-brand-mark{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--A);color:#062d30;font-size:22px;font-weight:900}
+.welcome-brand small{display:block;color:var(--mute);font-size:10px;letter-spacing:1px}
+.welcome-progress{height:5px;border-radius:9px;background:var(--bg);overflow:hidden;margin:12px 0 22px}
+.welcome-progress span{display:block;height:100%;width:33.33%;background:var(--A);transition:width .2s ease}
+.welcome-step h2{margin:8px 0 12px}
+.welcome-step p{font-size:13px;color:var(--mute);line-height:1.9}
+.welcome-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.welcome-grid>div{min-width:0}
+.welcome-grid label{display:block;font-size:11px;color:var(--mute);margin-bottom:5px}
+.welcome-grid input,.welcome-grid select{width:100%;min-width:0}
+.welcome-choice{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--ln);border-radius:12px;margin:7px 0;font-size:12px}
+.welcome-actions{display:flex;gap:8px;align-items:center;margin-top:22px}
+.welcome-actions button{flex:1}
+.welcome-actions #welcomeSkip{flex:0 0 auto}
+@media(max-width:380px){.welcome-card{padding:16px}.welcome-grid{gap:7px}}
 </style>
 <style id="life-trading-visual-system">:root{--bg:#080f12;--sf:#111d20;--ink:#eaf3ec;--mute:#9aada2;--ln:#293b35;--A:#76B900;--C:#2a3931;color-scheme:dark}
 :root[data-theme=light]{--bg:#f3f7f4;--sf:#fff;--ink:#17251d;--mute:#617267;--ln:#d6e1d9;--A:#5b9300;--C:#dce8df;color-scheme:light}
@@ -541,6 +561,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--A);box-shadow:0 0 0 3
  <div class="box">
   <h3>تنظیمات عمومی</h3>
   <div class="fg">
+   <div class="full"><button id="settingsOnboarding" type="button">مرور و ویرایش راه‌اندازی اولیه</button></div>
    <div class="full"><button id="settingsTrading" type="button">تنظیمات بازار و مدیریت ریسک</button></div>
    <div class="full"><button id="settingsSleep" type="button">تنظیمات خواب و یادآوری خواب</button></div>
   </div>
@@ -568,6 +589,46 @@ input:focus,select:focus,textarea:focus{border-color:var(--A);box-shadow:0 0 0 3
 
  </div>
 </section>
+<div id="welcomeFlow" hidden role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+ <div class="welcome-card">
+  <div class="welcome-brand"><div class="welcome-brand-mark">L</div><div><strong id="welcomeTitle">به دستیار زندگی و ترید خوش آمدی</strong><small>LIFE &amp; TRADING ASSISTANT</small></div></div>
+  <div class="welcome-progress"><span id="welcomeProgressBar"></span></div>
+  <div class="welcome-step" data-welcome-step="0">
+   <h2>یک فضای شخصی برای نظم روزانه و معاملات</h2>
+   <p>برنامه روزانه، خواب، عادت‌ها، ورزش و ژورنال معاملاتی را در یک محیط محلی مدیریت کن. اطلاعات روی دستگاهت ذخیره می‌شوند؛ این برنامه سفارش‌های MT5 را باز یا بسته نمی‌کند.</p>
+   <p>راه‌اندازی کوتاه است و هر گزینه را بعداً از صفحه تنظیمات می‌توانی تغییر بدهی.</p>
+  </div>
+  <div class="welcome-step" data-welcome-step="1" hidden>
+   <h2>روتین روزانه</h2>
+   <p>این مقادیر فقط برای شروع برنامه هستند و بعداً قابل ویرایش‌اند.</p>
+   <div class="welcome-grid">
+    <div><label for="welcomeName">نام نمایشی (اختیاری)</label><input id="welcomeName" maxlength="30" placeholder="نام تو"></div>
+    <div><label for="welcomeWake">ساعت بیداری</label><input id="welcomeWake" type="time" value="07:30"></div>
+    <div><label for="welcomeSleep">ساعت هدف خواب</label><input id="welcomeSleep" type="time" value="00:00"></div>
+   </div>
+   <p>منطقه زمانی برنامه در نسخه فعلی Asia/Tehran است. ساعت سرور بروکر جداگانه تنظیم می‌شود.</p>
+  </div>
+  <div class="welcome-step" data-welcome-step="2" hidden>
+   <h2>تنظیمات معاملاتی و یادآورها</h2>
+   <div class="welcome-grid">
+    <div><label for="welcomeBroker">ساعت سرور بروکر</label><select id="welcomeBroker"><option value="auto">خودکار: GMT+2 زمستان / GMT+3 تابستان</option><option value="2">GMT+2 ثابت</option><option value="3">GMT+3 ثابت</option></select></div>
+   </div>
+   <p>نمادهای مورد استفاده</p>
+   <label class="welcome-choice"><input type="checkbox" id="welcomeXau" checked> طلا · XAUUSD</label>
+   <label class="welcome-choice"><input type="checkbox" id="welcomeUs30" checked> داوجونز · US30</label>
+   <label class="welcome-choice"><input type="checkbox" id="welcomeEur"> یورودلار · EURUSD</label>
+   <label class="welcome-choice"><input type="checkbox" id="welcomeNotify" checked> ترجیح می‌دهم یادآورها و اعلان‌های برنامه فعال باشند</label>
+   <p>در این مرحله هیچ مجوز سیستمی درخواست نمی‌شود. فعال‌سازی اعلان‌ها و دسترسی MT5 را هر زمان از Settings انجام بده.</p>
+  </div>
+  <div id="welcomeError" class="nt" aria-live="polite"></div>
+  <div class="welcome-actions">
+   <button id="welcomeSkip" type="button">بعداً</button>
+   <button id="welcomeBack" type="button" hidden>قبلی</button>
+   <button id="welcomeNext" class="pri" type="button">ادامه</button>
+   <button id="welcomeFinish" class="pri" type="button" hidden>شروع کار</button>
+  </div>
+ </div>
+</div>
 <script src="mt.js"></script>
 <script src="dashboard.js"></script>
 <script src="planner.js"></script>
@@ -1186,7 +1247,67 @@ $('ob').hidden=!!(cfg.name||cfg.obx||sto('rtc'));$('o_w').value=rcfg().w;$('o_s'
 $('o_z').textContent='همه برنامه و یادآوری‌ها به وقت ایران (Asia/Tehran) است'+(Intl.DateTimeFormat().resolvedOptions().timeZone!==TZ?'؛ ساعت گوشی تو '+Intl.DateTimeFormat().resolvedOptions().timeZone+' است و اثری ندارد.':'.');
 $('o_no').onclick=()=>{cfg.obx=1;sto('cfg',cfg);$('ob').hidden=true};
 $('o_go').onclick=()=>{cfg.name=$('o_n').value.trim().slice(0,30);cfg.bm=$('o_b').value;cfg.obx=1;sto('cfg',cfg);sto('rtc',Object.assign(rcfg(),{w:$('o_w').value,s:$('o_s').value,t:$('o_t').value}));location.reload()};
-cfgUI();ev();tpUI();tick();pull();
+const WELCOME_KEY='lta.onboarding.v1';
+let welcomeStep=0;
+function setWelcomeStep(step){
+ welcomeStep=Math.max(0,Math.min(2,step));
+ document.querySelectorAll('[data-welcome-step]').forEach((el,i)=>el.hidden=i!==welcomeStep);
+ $('welcomeProgressBar').style.width=((welcomeStep+1)*100/3)+'%';
+ $('welcomeBack').hidden=welcomeStep===0;
+ $('welcomeNext').hidden=welcomeStep===2;
+ $('welcomeFinish').hidden=welcomeStep!==2;
+ $('welcomeError').textContent='';
+}
+function openWelcomeFlow(force){
+ if(!force){
+  const state=localStorage.getItem(WELCOME_KEY);
+  if(state==='done'||state==='skipped'||state==='legacy')return;
+  if(cfg.name||cfg.obx||sto('rtc')){localStorage.setItem(WELCOME_KEY,'legacy');return}
+ }
+ $('welcomeName').value=cfg.name||'';
+ $('welcomeWake').value=rcfg().w||'07:30';
+ $('welcomeSleep').value=rcfg().s||'00:00';
+ $('welcomeBroker').value=cfg.bm||'auto';
+ const symbols=Array.isArray(cfg.onboardingSymbols)?cfg.onboardingSymbols:['XAUUSD','US30'];
+ $('welcomeXau').checked=symbols.includes('XAUUSD');
+ $('welcomeUs30').checked=symbols.includes('US30');
+ $('welcomeEur').checked=symbols.includes('EURUSD');
+ $('welcomeNotify').checked=cfg.notificationPreference!==false;
+ const saved=Number(localStorage.getItem(WELCOME_KEY+'.step')||0);
+ setWelcomeStep(Number.isInteger(saved)?saved:0);
+ $('welcomeFlow').hidden=false;
+ if(window.Native&&typeof Native.setOnboardingVisible==='function')Native.setOnboardingVisible(true);
+}
+function closeWelcome(state){
+ localStorage.setItem(WELCOME_KEY,state);
+ localStorage.removeItem(WELCOME_KEY+'.step');
+ cfg.obx=1;sto('cfg',cfg);$('ob').hidden=true;$('welcomeFlow').hidden=true;
+ if(window.Native&&typeof Native.setOnboardingVisible==='function')Native.setOnboardingVisible(false);
+}
+$('welcomeNext').onclick=()=>{
+ if(welcomeStep===1&&(!$('welcomeWake').value||!$('welcomeSleep').value)){$('welcomeError').textContent='ساعت خواب و بیداری را مشخص کن یا بعداً از تنظیمات تکمیل کن.';return}
+ if(welcomeStep<2){setWelcomeStep(welcomeStep+1);localStorage.setItem(WELCOME_KEY+'.step',String(welcomeStep))}
+};
+$('welcomeBack').onclick=()=>{setWelcomeStep(welcomeStep-1);localStorage.setItem(WELCOME_KEY+'.step',String(welcomeStep))};
+$('welcomeSkip').onclick=()=>closeWelcome('skipped');
+$('welcomeFinish').onclick=()=>{
+ $('o_n').value=$('welcomeName').value.trim();
+ $('o_w').value=$('welcomeWake').value;
+ $('o_s').value=$('welcomeSleep').value;
+ $('o_b').value=$('welcomeBroker').value;
+ cfg.onboardingSymbols=[...([['welcomeXau','XAUUSD'],['welcomeUs30','US30'],['welcomeEur','EURUSD']].filter(x=>$(x[0]).checked).map(x=>x[1]))];
+ if(!cfg.onboardingSymbols.length){$('welcomeError').textContent='حداقل یک نماد معاملاتی انتخاب کن.';return}
+ cfg.notificationPreference=$('welcomeNotify').checked;
+ sto('cfg',cfg);
+ localStorage.setItem(WELCOME_KEY,'done');
+ localStorage.removeItem(WELCOME_KEY+'.step');
+ if(window.Native&&typeof Native.setOnboardingVisible==='function')Native.setOnboardingVisible(false);
+ $('welcomeFlow').hidden=true;
+ $('o_go').click();
+};
+$('settingsOnboarding').onclick=()=>openWelcomeFlow(true);
+
+cfgUI();ev();tpUI();tick();pull();openWelcomeFlow(false);
 // ---- MetaTrader 5 notifications ----
 function winAt(t){return wd0(dk(t))<2?3:(m=>m>=W1&&m<W2?0:m>=W3&&m<W4?1:m>=W4&&m<W5?2:3)(Math.round(tehM(t)))}
 const mtS=()=>Object.assign(MT.fresh(),sto('mt')||{}),CS=s=>/^XAUUSD/i.test(s)?cfg.ct:/^EURUSD/i.test(s)?cfg.cte:/^US30/i.test(s)?cfg.ctu:0;
