@@ -10,7 +10,7 @@ Last reviewed: 2026-12-06
 - Legacy WebView/Java/JavaScript remains as a transition/reference surface. No new product features should be built there.
 - PR #63 CI stabilization was merged. Its exact-head Android/Room and legacy JS/actionlint jobs passed after rerun.
 - The first main push after that merge compiled Kotlin/KSP but failed in test dependency resolution: Maven Central returned HTTP 429 while downloading a Robolectric native runtime artifact. This was an external dependency-resolution failure, not a Kotlin compile or test assertion failure.
-- PR #64 (`ci/systemic-quality-guardrails`) contains the next corrective batch: Maven Central mirror, shared legacy JS test scripts, aligned Release/Preview toolchains, Android lint gate, Domain validation tests and a fail-closed MT5 service guard. Exact-head CI is being refreshed after the final safety changes.
+- PR #64 (`ci/systemic-quality-guardrails`) contains the next corrective batch: Maven Central mirror, shared legacy JS test scripts, Android workflow drift validator, aligned Release/Preview toolchains, Android lint gate, Domain validation tests and a fail-closed MT5 service guard. Exact-head CI is being refreshed after the final safety changes.
 - Current branch inventory: 43 refs including main; main is not protected. Do not bulk-delete old refs.
 - No physical-device QA or signed production release is claimed.
 
