@@ -188,3 +188,10 @@
 - مرجع قوانین: `AGENTS.md`، `.github/skills/github-project-phase-delivery/SKILL.md` و ابتدای `docs/PLAN.md`.
 - Skill inventory فعلی: فقط `github-project-phase-delivery` در مخزن با جست‌وجوی `SKILL.md` تأیید شد؛ ابزارهای عمومی GitHub یا قابلیت‌های مدل به‌عنوان Skill مستقل شمرده نمی‌شوند.
 - وضعیت پیاده‌سازی: مستندات روی شاخه topic در حال ثبت؛ تا پایان CI و ادغام PR، وضعیت main تغییرکرده فرض نشود.
+
+
+## Agent workflow governance — 2026-12-06
+- Agent operating rules are indexed in .github/skills/README.md; the verified repository Skill is github-project-phase-delivery.
+- The operational workflow is centralized in docs/AGENT_OPERATIONS.md and referenced by AGENTS.md, the delivery Skill, Plan, Build/Test and README.
+- The protocol requires task-sized checkpoints, compact chat reporting, atomic documentation commits, exact-SHA CI evidence and recovery from the latest committed Plan handoff.
+- This is repository process documentation, not an app runtime feature. It does not prevent ChatGPT client crashes or imply background execution.
