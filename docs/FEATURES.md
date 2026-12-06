@@ -147,3 +147,12 @@ CI on validated head `b80ac055...`: JavaScript, Android Debug, Web PWA and CodeQ
 | Foreground auto-sync | Added; CI pending on latest HEAD | Opt-in; runs on app open/resume at most once per local day after READ_SLEEP grant |
 | Background sync | Not implemented | No background service or WorkManager job |
 
+
+
+## Native Settings architecture — PR #42
+
+- `NativeSettingsDashboard.java` is a native Android `ScrollView` with RTL cards and real controls. `MainActivity.updateNativeNavigation(10)` shows this dashboard and hides the WebView; the WebView section 10 remains the browser/PWA fallback.
+- Permission states are read from Android at display time (`POST_NOTIFICATIONS`, Notification Listener access, Health Connect READ_SLEEP). SharedPreferences are not used as a substitute for OS permission state.
+- Auto Journal and Health foreground auto-sync are persisted to Native SharedPreferences first, then synchronized with the existing WebView config. On WebView startup, Native values are read before config initialization to avoid stale localStorage overwrites.
+- The Native dashboard actions route to Android settings, Health Connect import, onboarding wizard, and existing trading/sleep detail pages.
+- The onboarding wizard remains HTML-rendered, but the Native shell is hidden and the WebView is brought above the Native Home dashboard while it is active; finish/skip restores Native Home.
