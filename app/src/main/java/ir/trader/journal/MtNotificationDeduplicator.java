@@ -26,7 +26,7 @@ final class MtNotificationDeduplicator {
             event = "deal|" + account + "|" + dealMatcher.group(1);
         } else if (orderMatcher.find()) {
             event = "order|" + account + "|" + orderMatcher.group(1).toLowerCase(Locale.ROOT)
-                    + "|" + orderMatcher.group(2);
+                    + "|" + orderMatcher.group(2) + "|" + body;
         } else {
             // For position modifications and other supported formats, retain Android's stable
             // notification identity plus the payload and event time to distinguish updates.
