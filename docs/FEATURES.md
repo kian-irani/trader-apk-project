@@ -123,7 +123,7 @@
 | Foundation و Design System | تکمیل‌شده در main | NATIVE-02؛ سه JUnit route test و CI موفق |
 | Domain، Room، DataStore و Repository | آماده شروع | NATIVE-04؛ تسک بعدی P0 |
 | Onboarding، Settings، Permission Center | برنامه‌ریزی‌شده؛ وابسته به DataStore | NATIVE-03 |
-| Dashboard، Planner، Calendar و Checklist | برنامه‌ریزی‌شده | NATIVE-05 |
+| Dashboard، Planner، Calendar و Checklist | در حال پیاده‌سازی؛ PR #67 | NATIVE-05؛ داشبورد امروز، برنامه‌ریز و چک‌لیست به Room Repository متصل شده‌اند؛ exact-head CI و device QA هنوز pending است |
 | Routine، Sleep، Habits و Reminder Engine | برنامه‌ریزی‌شده | NATIVE-06 |
 | Fitness، آب/تغذیه، Study/Focus | برنامه‌ریزی‌شده | NATIVE-07 |
 | Tasks، Events و Finance | برنامه‌ریزی‌شده | NATIVE-08 |
@@ -148,3 +148,8 @@ This is an implementation checkpoint on native/native-04-data-layer, not a relea
 The initial Native persistence boundary is merged into main and validated by PR and post-merge CI. It covers planner tasks/daily status, sleep records, habits/daily logs, trade records and app settings. Room schema v1 is checked in; DataStore holds onboarding and app preferences. This is infrastructure, not a claim that the corresponding end-user screens are complete.
 
 **Still pending:** NATIVE-03 onboarding/settings/permissions UI; NATIVE-05/06 planner and sleep screens; NATIVE-09 trading journal UI; physical-device QA.
+
+
+## NATIVE-05 implementation checkpoint — PR #67
+
+Today dashboard, Planner and Checklist Compose screens are connected to the existing Room PlannerRepository. Planner and checklist support create/edit/delete and daily status persistence; recurring checklist entries and a seven-day date selector are included. Configured timezone is used for date initialization. Exact-head CI and physical-device QA remain pending; Trading and Reports remain deferred.
