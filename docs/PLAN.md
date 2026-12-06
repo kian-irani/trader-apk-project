@@ -743,9 +743,9 @@
 |---|---|---:|---|---|
 | NATIVE-01 | ممیزی Android/Gradle/Manifest/PRها و ثبت ADR | P0 | Done | ADR-0001 ثبت شد؛ toolchain و محدودیت SDK مستند؛ پشته Native و لایه‌بندی تصمیم‌گیری؛ فهرست reuse/rewrite/defer؛ PR #42/#23 ارزیابی |
 | NATIVE-02 | Native foundation و Design System | P0 | Done | Wrapper 8.14.8 و SHA-256؛ AGP 8.13.0؛ Kotlin/Compose 2.3.0؛ BOM 2026.06.01؛ SDK 36؛ Activity Compose 1.13.0؛ Navigation 2.9.8؛ RTL theme و ۶ route؛ JUnit و CI روی main |
-| NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | In Progress | صفحه خوشامدگویی و راه‌اندازی اولیه؛ فرم تنظیمات اولیه؛ صفحه Settings دائمی؛ فعال‌سازی ماژول‌ها؛ timezone/locale/units؛ Permission Center با rationale/status و مدیریت denied/revoked؛ کنترل دسترسی MT5 با opt-in صریح |
+| NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Done | صفحه خوشامدگویی و راه‌اندازی اولیه؛ فرم تنظیمات اولیه؛ صفحه Settings دائمی؛ فعال‌سازی ماژول‌ها؛ timezone/locale/units؛ Permission Center با rationale/status و مدیریت denied/revoked؛ کنترل دسترسی MT5 با opt-in صریح |
 | NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Done | مدل‌های Domain و روابط؛ Room/DAO/Repository؛ DataStore برای تنظیمات؛ schema versioning؛ constraints، transactions و تست CRUD/migration/backup boundary |
-| NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | Backlog | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
+| NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | In Progress | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
 | NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | Backlog | فرم واقعی ثبت خواب با تاریخ، ساعت خواب/بیداری و اعتبارسنجی؛ CRUD و تاریخچه؛ تکرار، انجام/رد/تعویق، snooze و اعلان؛ تست timezone/reboot/Doze/permission |
 | NATIVE-07 | Fitness، آب/تغذیه و Study/Focus | P1 | Backlog | برنامه و ثبت جلسه، تاریخچه، ثبت اختیاری آب/تغذیه و مطالعه/تمرکز |
 | NATIVE-08 | Tasks، Events و Personal Finance | P1 | Backlog | وظایف/رویدادها، اولویت/تاریخ/یادآور، درآمد/هزینه و تست محاسبات |
@@ -1000,3 +1000,16 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Safety boundary:** NotificationListener remains disabled in the Manifest. Persisting MT5 consent does not activate ingestion; queue review/retention, service-side consent enforcement and pipeline tests remain prerequisites.
 - **Limitations:** no physical-device QA; Debug APK is not a signed production release; other Native destinations remain placeholders.
 - **Next action:** validate the final documentation-inclusive PR head, then merge PR #66 only while its head is unchanged and required checks remain green; verify CI on main. Do not mark NATIVE-03 fully Done until main CI passes.
+
+
+## Latest handoff — NATIVE-05 dashboard, planner and checklist (2026-12-06)
+
+- **Milestone:** NATIVE-05 — P0 — In Progress.
+- **Predecessor:** NATIVE-03 is Done and merged through PR #66; merge commit / main SHA `44d74191d0a5624d5202380b8b1ee1a933bdd4d0`. Post-merge main CI run `47683957212` and CodeQL run `47683957203` both passed.
+- **Branch / PR:** `feat/native-05-dashboard-planner-checklist`, [PR #67](https://github.com/kian-irani/trader-apk-project/pull/67), against main.
+- **Implemented so far:** Native Compose Today dashboard; date selection and seven-day calendar strip; timezone-aware Today/Planner/Checklist dates using the configured IANA timezone; Planner create/edit/delete with daily status; recurring daily checklist create/edit/delete and per-date completion; all backed by the existing Room `PlannerRepository`.
+- **Tests added:** `PlannerScreenLogicTest` covers one-off and weekly recurrence filtering, disabled tasks, reversible completion state and daily checklist recurrence.
+- **Latest code commit:** `6086abc7aad47b28639e0debdd3a672634288c9c`. The current PR-head CI is running; do not treat earlier intermediate-SHA results as final validation.
+- **Scope boundaries:** Trading and Reports remain placeholders for NATIVE-09/NATIVE-12. No network, broker credentials, or automated trading behavior was introduced.
+- **Needs-User:** install the eventual Debug APK and verify RTL, narrow-screen weekly selector, scrolling, accessibility and persistence on the physical Android phone. No device QA or signed release is claimed.
+- **Next action:** wait for CI on the final documentation-inclusive PR head; inspect exact failing job/step/log if any; fix root cause and rerun. Merge only when all required checks pass, then verify main CI and update this handoff with exact merge SHA and artifact evidence.
