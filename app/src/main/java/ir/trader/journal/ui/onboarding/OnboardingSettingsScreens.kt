@@ -75,7 +75,7 @@ fun OnboardingScreen(
         )
         OutlinedTextField(
             value = symbol,
-            onValueChange = { symbol = it.uppercase().filter { c -> c.isLetterOrDigit() || c in "._-" }.take(16) },
+            onValueChange = { symbol = it.uppercase().filter { c -> c in 'A'..'Z' || c in '0'..'9' || c in "._-" }.take(16) },
             modifier = Modifier.fillMaxWidth(),
             label = { Text("نماد اصلی بازار") },
             supportingText = { Text("مثلاً XAUUSD") },
@@ -93,7 +93,7 @@ fun OnboardingScreen(
                 val validZone = runCatching { ZoneId.of(timezone) }.isSuccess
                 if (!validZone) {
                     error = "منطقه زمانی معتبر نیست."
-                } else if (symbol.isBlank()) {
+                } else if (!symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) {
                     error = "نماد بازار را وارد کنید."
                 } else {
                     onComplete(
@@ -144,7 +144,7 @@ fun SettingsScreen(
         ChoiceRow("زبان", locale, listOf("fa-IR" to "فارسی", "en-US" to "English")) { locale = it }
         ChoiceRow("واحد اندازه‌گیری", units, listOf("metric" to "متریک", "imperial" to "امپریال")) { units = it }
         ChoiceRow("پوسته", theme, listOf("system" to "سیستم", "dark" to "تیره", "light" to "روشن")) { theme = it }
-        OutlinedTextField(symbol, { symbol = it.uppercase().filter { c -> c.isLetterOrDigit() || c in "._-" }.take(16) }, modifier = Modifier.fillMaxWidth(), label = { Text("نماد اصلی") }, singleLine = true)
+        OutlinedTextField(symbol, { symbol = it.uppercase().filter { c -> c in 'A'..'Z' || c in '0'..'9' || c in "._-" }.take(16) }, modifier = Modifier.fillMaxWidth(), label = { Text("نماد اصلی") }, singleLine = true)
         OutlinedTextField(brokerOffset, { brokerOffset = it.filterIndexed { index, c -> c.isDigit() || (index == 0 && c == '-') }.take(3); error = null }, modifier = Modifier.fillMaxWidth(), label = { Text("اختلاف ساعت سرور بروکر با UTC") }, singleLine = true)
         Text("ماژول‌ها", style = MaterialTheme.typography.titleMedium)
         SettingSwitch("برنامه‌ریزی روزانه", planner) { planner = it }
@@ -169,7 +169,7 @@ fun SettingsScreen(
                 val offset = brokerOffset.toIntOrNull()
                 when {
                     runCatching { ZoneId.of(timezone) }.isFailure -> error = "منطقه زمانی معتبر نیست."
-                    symbol.isBlank() -> error = "نماد بازار معتبر نیست."
+                    !symbol.matches(Regex("[A-Z0-9._-]{1,16}")) -> error = "نماد بازار معتبر نیست."
                     offset == null || offset !in -12..14 -> error = "اختلاف ساعت بروکر باید بین ۱۲- تا ۱۴ باشد."
                     else -> onSave(
                         settings.copy(
