@@ -60,7 +60,7 @@ See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](d
 - **Local-first:** personal and trading data are intended to remain on the device unless an explicit export or future opt-in feature says otherwise.
 - **Quiet during trading:** routine and fitness prompts should not interrupt an active trading session; notification behavior is configurable and must remain context-aware.
 - **Honest activity tracking:** a reminder is not proof that an activity was completed.
-- **No false synchronization:** Android and Web currently maintain separate local data. Export/backup is the supported transfer path unless a future sync feature is explicitly implemented.
+- **Legacy platform boundary:** Web/PWA artifacts are deferred and are not part of the Native MVP. The legacy Web and Android stores are separate; no cross-device sync is claimed.
 
 ## Get the app
 
