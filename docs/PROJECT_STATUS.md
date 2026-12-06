@@ -8,9 +8,9 @@
 - main در زمان ممیزی هنوز Java + WebView با compileSdk 35 و targetSdk 34 است؛ Gradle Wrapper نیز موجود نیست.
 - PR #42 باز و ادغام‌نشده است؛ CI چهارگانه روی HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e موفق است، اما PR هنوز Hybrid/WebView-backed است و Device QA ندارد.
 - PR #23 باز و ادغام‌نشده است؛ فقط مدل JavaScript تمرین را توسعه می‌دهد و GitHub در زمان ممیزی mergeable=false گزارش می‌کند.
-- PR #55 مستندات تصمیم Native و ADR را نگهداری می‌کند؛ آخرین HEAD کاملاً اعتبارسنجی‌شده 4fe4a12f43ca11d21b7fffd8bc9579961ec30db7 بود و Android/JavaScript/CodeQL همگی PASS شدند. Commitهای بعدی صرفاً همگام‌سازی مستندات‌اند و CI هر HEAD جدید باید جداگانه بررسی شود.
+- PR #55 مستندات تصمیم Native و ADR را نگهداری می‌کند؛ آخرین HEAD کاملاً اعتبارسنجی‌شده پیش از این Commit برابر 4b0f4d699b26aef92425c0393a592a89ca873573 بود و Android/JavaScript/CodeQL همگی PASS شدند. این Commit محدودیت Compose BOM و اصلاحات تاریخی مستندات را ثبت می‌کند؛ CI آن باید روی HEAD جدید بررسی شود.
 - Issue #48 اصلاحات کد opt-in و حفظ صف را در PR #42 دریافت کرده، اما هنوز باز است تا QA مالک محصول انجام شود. Issueهای #49 تا #52 باز و در تسک‌های Native مربوط پیگیری می‌شوند؛ #53 مربوط به PWA Deferred است.
-- NATIVE-01 Done؛ تسک بعدی NATIVE-02: افزودن Gradle Wrapper، Kotlin/Compose foundation، theme، RTL و Navigation بومی.
+- NATIVE-01 Done؛ تسک بعدی NATIVE-02: افزودن Gradle Wrapper، Kotlin/Compose foundation، انتخاب BOM سازگار با compileSdk36، theme، RTL و Navigation بومی.
 
 آخرین بازبینی مستندات: 2026-12-06
 
@@ -57,7 +57,7 @@
 - آخرین merge commit روی main: `30bd9264f7c5c1eeba5156024761a0eae3844da3`.
 
 ### CI نهایی روی main
-- JavaScript Tests (۱۰ مجموعه تست در main + static-assets + actionlint): run `47575197990` — PASS.
+- JavaScript Tests در زمان PHASE26 (شش مجموعه + static-assets + actionlint): run `47575197990` — PASS؛ workflow فعلی main اکنون ۱۰ مجموعه تست اجرا می‌کند.
 - Android Debug APK: run `47575198015` — PASS.
 - CodeQL Java/Kotlin و JavaScript/TypeScript: run `47575197979` — PASS.
 - Release امضاشده روی Push عادی اجرا نمی‌شود؛ فقط Workflow دستی با Secretهای معتبر مجاز است.
@@ -127,7 +127,7 @@
 
 ## وضعیت نهایی PHASE 26
 - PR #21 با merge commit `30bd9264f7c5c1eeba5156024761a0eae3844da3` ادغام شد.
-- JavaScript Tests روی main: run `47575197990` موفق؛ workflow فعلی شامل ۱۰ مجموعه تست، `tests/static-assets.js` و actionlint است.
+- اجرای تاریخی main در run `47575197990` موفق بود و آن زمان شش مجموعه تست داشت؛ workflow فعلی main اکنون ۱۰ مجموعه تست، `tests/static-assets.js` و actionlint را اجرا می‌کند.
 - Android Debug APK روی main: run `47575198015` موفق.
 - CodeQL روی main: run `47575197979` موفق برای Java/Kotlin و JavaScript/TypeScript.
 - Dependency Review توسط GitHub پشتیبانی نشد چون Dependency Graph این مخزن فعال/پشتیبانی‌شده نیست؛ Workflow حذف شد. در حال حاضر `app/build.gradle` وابستگی runtime ثالثی ندارد؛ با اضافه‌شدن هر dependency باید اسکن وابستگی فعال شود.

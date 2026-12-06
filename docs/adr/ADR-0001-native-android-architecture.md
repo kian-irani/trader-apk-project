@@ -83,7 +83,7 @@ Manifest فعلی شامل INTERNET، POST_NOTIFICATIONS، VIBRATE، RECEIVE_BOO
 - Jetpack Compose برای UI و Design System بومی.
 - Navigation بومی؛ وضعیت و رویداد UI با State قابل‌آزمایش مدیریت شود.
 - Compose Compiler Gradle Plugin باید دقیقاً با نسخه Kotlin هماهنگ باشد.
-- نسخه Compose BOM و کتابخانه‌های UI در NATIVE-02 و با کنترل سازگاری compileSdk تثبیت می‌شود؛ در NATIVE-01 وابستگی Compose بدون نیاز اجرایی اضافه نمی‌شود.
+- نسخه Compose BOM و کتابخانه‌های UI در NATIVE-02 با کنترل سازگاری compileSdk تثبیت می‌شود. Compose BOM نسخه 2026.11.01 (Compose 1.13.1) به compileSdk 37.1 و AGP 9.2.0 نیاز دارد؛ بنابراین با پشته مصوب AGP 8.13.0/SDK 36 سازگار نیست و نباید بدون ارتقای Toolchain اضافه شود. NATIVE-02 باید BOM پایدار سازگار با SDK 36 را انتخاب و Build را اثبات کند؛ 2026.06.01 (Compose 1.11.4) فقط Candidate اولیه است تا metadata و CI تأییدش کنند.
 
 ### 2.3 Toolchain مصوب
 
@@ -183,4 +183,6 @@ Issue #48 در PR #42 اصلاحات کد برای opt-in صریح، حفظ صف
 - [Android Gradle Plugin 8.13 release notes](https://developer.android.com/build/releases/agp-8-13-0-release-notes)
 - [Kotlin Gradle Plugin compatibility](https://kotlinlang.org/docs/gradle-configure-project.html)
 - [Jetpack Compose setup and compiler plugin](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler)
+- [Compose UI release notes](https://developer.android.com/jetpack/androidx/releases/compose-ui)
+- [Jetpack Compose November 2026 release](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release)
 - [Google Play target API level requirements](https://developer.android.com/google/play/requirements/target-sdk)

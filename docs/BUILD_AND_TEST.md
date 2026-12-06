@@ -2,7 +2,7 @@
 
 ## Native Android target baseline — NATIVE-01 / ADR-0001
 
-**Approved target:** JDK 17, Gradle 8.13, AGP 8.13.0, Kotlin 2.3.0, Compose Compiler Plugin 2.3.0, compileSdk 36, targetSdk 36 and minSdk 26. The Gradle Wrapper is not yet committed; adding it with a pinned distribution checksum is part of NATIVE-02.
+**Approved target:** JDK 17, Gradle 8.13, AGP 8.13.0, Kotlin 2.3.0, Compose Compiler Plugin 2.3.0, compileSdk 36, targetSdk 36 and minSdk 26. The Gradle Wrapper is not yet committed; adding it with a pinned distribution checksum is part of NATIVE-02. Do not select Compose BOM 2026.11.01 under this baseline: Compose 1.13.1 requires compileSdk 37.1 and AGP 9.2.0. NATIVE-02 must use a stable BOM compatible with API 36 or explicitly revise the Toolchain first.
 
 **Current main is still legacy:** Java + WebView, compileSdk 35, targetSdk 34, minSdk 26. CI installs Gradle 8.13 and JDK 17 directly. Do not describe the current main APK as the completed Native product.
 
@@ -13,7 +13,7 @@
 - CodeQL #47655950373 — PASS
 - Physical-device QA — NOT RUN / owner validation pending.
 
-**PR #55 latest validated head before the current documentation sync:** 4fe4a12f43ca11d21b7fffd8bc9579961ec30db7; Android Debug run #47660408127 PASS, JavaScript Tests run #47660408157 PASS, CodeQL Java/Kotlin + JavaScript run #47660408318 PASS. The current cross-document status sync requires fresh PR checks on its resulting HEAD.
+**PR #55 latest validated head before this compatibility/status update:** 4b0f4d699b26aef92425c0393a592a89ca873573; Android Debug run #47660962754 PASS, JavaScript Tests run #47660962738 PASS, CodeQL workflow #47660962693 PASS. This update records that Compose BOM 2026.11.01 requires compileSdk 37.1 and AGP 9.2.0; recheck all required PR checks on its resulting HEAD.
 
 **Release constraint:** Google Play requires target API 36 or higher for new apps and app updates from 2026-08-31. targetSdk 34 on PR #42 is therefore not a public-release target. See [ADR-0001](adr/ADR-0001-native-android-architecture.md).
 

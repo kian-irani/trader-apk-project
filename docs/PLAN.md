@@ -695,7 +695,7 @@
 | Task ID | کار | اولویت | وضعیت | معیار پذیرش |
 |---|---|---:|---|---|
 | NATIVE-01 | ممیزی Android/Gradle/Manifest/PRها و ثبت ADR | P0 | Done | ADR-0001 ثبت شد؛ toolchain و محدودیت SDK مستند؛ پشته Native و لایه‌بندی تصمیم‌گیری؛ فهرست reuse/rewrite/defer؛ PR #42/#23 ارزیابی |
-| NATIVE-02 | Native foundation و Design System | P0 | Backlog | Kotlin source، Compose theme/components، typography فارسی/لاتین، RTL و Navigation بومی؛ build و smoke test |
+| NATIVE-02 | Native foundation و Design System | P0 | Ready | Gradle Wrapper 8.13؛ Kotlin 2.3.0 و Compose Compiler هم‌نسخه؛ BOM پایدار سازگار با compileSdk36؛ Compose theme/components، typography فارسی/لاتین، RTL و Navigation بومی؛ build و smoke test |
 | NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Backlog | خوشامدگویی، تنظیمات اولیه و قابل تغییر، فعال‌سازی ماژول‌ها، timezone/locale/units و مدیریت مجوزهای denied/revoked |
 | NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Backlog | مدل‌ها و روابط، constraints، schema versioning، DAO/repository و CRUD/transaction tests |
 | NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | Backlog | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
@@ -722,14 +722,14 @@ NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-0
 ### وضعیت
 - NATIVE-01 — Done؛ ADR در docs/adr/ADR-0001-native-android-architecture.md ثبت شد.
 - تصمیم محصول: Native Android مستقل؛ WebView/PWA از مسیر محصول خارج است؛ داده عملیاتی و کاربر فعال وجود ندارد و migration از storage آزمایشی لازم نیست.
-- NATIVE-02 — Ready؛ اولین اقدام: افزودن Gradle Wrapper نسخه 8.13 با checksum، فعال‌سازی Kotlin 2.3.0 و Compose Compiler Plugin هم‌نسخه، Compose Foundation/Material و Theme/RTL پایه، بدون ایجاد ماژول اضافی.
+- NATIVE-02 — Ready؛ اولین اقدام: افزودن Gradle Wrapper نسخه 8.13 با checksum، فعال‌سازی Kotlin 2.3.0 و Compose Compiler Plugin هم‌نسخه، انتخاب Compose BOM پایدار سازگار با compileSdk36 (BOM 2026.11.01 نیازمند compileSdk37.1/AGP9.2 است)، سپس Compose Foundation/Material و Theme/RTL پایه، بدون ایجاد ماژول اضافی.
 
 ### شواهد Toolchain
 - main: AGP 8.13.0، Gradle 8.13 در CI، JDK 17، compileSdk 35، targetSdk 34، minSdk 26، Java، بدون Kotlin plugin و بدون Gradle Wrapper.
 - PR #42: HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e؛ AGP 8.13.0، Kotlin 2.3.0، Gradle 8.13، JDK 17، compileSdk 36، targetSdk 34، minSdk 26؛ Native Java Views + WebView؛ Compose ندارد.
 - PR #42 CI: JS #47655950214 PASS؛ Android/JUnit #47655950183 PASS؛ Web PWA #47655950184 PASS؛ CodeQL #47655950373 PASS. Device QA اجرا نشده است.
 - PR #23: فقط workouts.js، تست JS و Plan؛ GitHub mergeable=false؛ کد آن مستقیم وارد Native نمی‌شود.
-- PR #55: آخرین HEAD اعتبارسنجی‌شده پیش از همگام‌سازی مستندات برابر 4fe4a12f43ca11d21b7fffd8bc9579961ec30db7 بود؛ Android Debug run #47660408127 PASS، JavaScript Tests run #47660408157 PASS و CodeQL (Java/Kotlin + JavaScript) run #47660408318 PASS. Commit جدید فقط همگام‌سازی وضعیت مستندات است و CI آن باید روی HEAD تازه بررسی شود.
+- PR #55: آخرین HEAD اعتبارسنجی‌شده پیش از این همگام‌سازی برابر 4b0f4d699b26aef92425c0393a592a89ca873573 بود؛ Android Debug run #47660962754 PASS، JavaScript Tests run #47660962738 PASS و CodeQL workflow #47660962693 PASS (Java/Kotlin job #146118148226 و JavaScript job #146118148383). Commit جدید محدودیت Compose BOM را ثبت و تاریخچه CI را اصلاح می‌کند؛ CI آن باید روی HEAD تازه بررسی شود.
 
 ### تصمیم PRها و ریسک‌ها
 - PR #42 و #23 تا انتقال انتخابی منطق مستقل به معماری Native ادغام نمی‌شوند.
