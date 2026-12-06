@@ -167,3 +167,12 @@
 - Backup/Restore از allowlist صریح استفاده می‌کند؛ workoutStoreJournal و backupRestoreJournal هرگز export نمی‌شوند.
 - Import ابتدا کامل validate می‌شود، سپس با Journal قابل‌بازیابی نوشته می‌شود؛ خطای نوشتن باعث rollback و recovery در شروع بعدی می‌شود.
 - Backup قدیمی فاقد کلیدهای ورزش نباید داده تمرین فعلی را حذف کند.
+
+### Native Trade Journal entry flow
+- NativeTradingDashboard opens NativeTradeEntryDialog for a manual journal entry; full editing and image attachments remain in the existing WebView form.
+- Dialog validates numeric fields, symbol/direction/window/emotion/mistake allowlists, evidence flags and text length before sending a JSONObject payload to MainActivity.
+- MainActivity serializes the payload safely and calls TraderApp.saveTrade through evaluateJavascript; Java does not write journal storage.
+- TraderApp.saveTrade fills the existing WebView fields and invokes the existing sv.onclick handler. The handler builds a candidate journal array and commits it to localStorage before replacing in-memory J; storage failure leaves the prior journal and form intact.
+- The dialog closes only when the handler reports a successful journal save; otherwise it stays open and displays an error.
+- This is manual journal logging only. It does not send MT5 orders or open/close/modify positions.
+
