@@ -13,7 +13,9 @@
 - CodeQL #47655950373 — PASS
 - Physical-device QA — NOT RUN / owner validation pending.
 
-**Current main validation:** SHA `629ce6d88a88f34de746b7aad4b7e522da706492`; Android Debug + JUnit run [47664205296](https://github.com/kian-irani/trader-apk-project/actions/runs/47664205296) PASS; JavaScript Tests [47664205302](https://github.com/kian-irani/trader-apk-project/actions/runs/47664205302) PASS; CodeQL [47664205227](https://github.com/kian-irani/trader-apk-project/actions/runs/47664205227) PASS for both Java/Kotlin and JavaScript/TypeScript.
+**NATIVE-02 implementation validation:** source SHA `629ce6d88a88f34de746b7aad4b7e522da706492`; Android Debug + JUnit run [47664205296](https://github.com/kian-irani/trader-apk-project/actions/runs/47664205296) PASS; JavaScript Tests [47664205302](https://github.com/kian-irani/trader-apk-project/actions/runs/47664205302) PASS; CodeQL [47664205227](https://github.com/kian-irani/trader-apk-project/actions/runs/47664205227) PASS for both languages.
+
+**Latest main after PR #57 merge:** SHA `5f3acf386899b70026a7c97382febf2996d2d2aa`; Android Debug + JUnit run [47667015833](https://github.com/kian-irani/trader-apk-project/actions/runs/47667015833) PASS; JavaScript Tests [47667015818](https://github.com/kian-irani/trader-apk-project/actions/runs/47667015818) PASS; CodeQL [47667015815](https://github.com/kian-irani/trader-apk-project/actions/runs/47667015815) PASS for Java/Kotlin and JavaScript/TypeScript.
 
 **Release constraint:** Google Play requires target API 36 or higher for new apps and app updates from 2026-08-31. targetSdk 34 on PR #42 is therefore not a public-release target. See [ADR-0001](adr/ADR-0001-native-android-architecture.md).
 
