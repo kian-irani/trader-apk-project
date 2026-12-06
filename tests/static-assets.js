@@ -108,3 +108,27 @@ for (let block = 0; block < styles.length; block++) {
 }
 
 console.log('Static HTML/CSS checks passed.');
+
+
+// Workout persistence must be loaded before the UI and kept identical in the
+// canonical Web source, Android mirror and offline PWA cache.
+const webHtml = fs.readFileSync('web/index.html', 'utf8');
+const webStore = fs.readFileSync('web/workout-store.js', 'utf8');
+const androidStore = fs.readFileSync('app/src/main/assets/workout-store.js', 'utf8');
+const webUi = fs.readFileSync('web/workout-ui.js', 'utf8');
+const androidUi = fs.readFileSync('app/src/main/assets/workout-ui.js', 'utf8');
+const webSw = fs.readFileSync('web/sw.js', 'utf8');
+const androidSw = fs.readFileSync('app/src/main/assets/sw.js', 'utf8');
+const syncScript = fs.readFileSync('scripts/sync_web_to_android.py', 'utf8');
+assert.ok(webHtml.indexOf('src="workout-store.js"') < webHtml.indexOf('src="workout-ui.js"'), 'workout store must load before workout UI');
+assert.match(webHtml, /store:window\.WorkoutStore,storage:window\.localStorage/, 'workout UI must receive the validated repository and localStorage');
+assert.match(webUi, /Store=deps\.store\|\|root\.WorkoutStore/, 'workout UI must resolve the injected WorkoutStore');
+assert.match(webUi, /repository\.load\(\)/, 'workout UI must load through the repository');
+assert.match(webUi, /repository\.save\(next\)/, 'workout UI must persist through the repository');
+assert.doesNotMatch(webUi, /sto\(['"](?:exercises|workoutPlans|workoutSessions)['"]/, 'workout UI must not independently read/write workout keys');
+assert.equal(webHtml, html, 'index.html web and Android copies must match');
+assert.equal(webStore, androidStore, 'workout-store.js web and Android copies must match');
+assert.equal(webUi, androidUi, 'workout-ui.js web and Android copies must match');
+assert.equal(webSw, androidSw, 'service worker web and Android copies must match');
+assert.match(webSw, /workout-store\.js/, 'PWA offline cache must include workout-store.js');
+assert.match(syncScript, /"workout-store\.js"/, 'canonical-to-Android sync list must include workout-store.js');
