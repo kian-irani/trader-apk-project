@@ -982,8 +982,9 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 
 - **Branch:** `maintenance/branch-hygiene-automation`
 - **Base:** `main` after PR #64 merge.
-- **Scope:** run safe topic-branch cleanup on every main push (not only a manual dispatch), preserve open-PR/protected/diverged branches, and statically validate cleanup safety guards in CI.
-- **Prior milestone:** PR #64 merged; exact-head CI passed Android unit tests, lint, Debug APK, Room and Native safety checks, plus JS regression/actionlint.
-- **Main verification:** CI run on commit `74ee43bf59132d67cd552c3973f50ab5c18cab6f` passed Android Debug + Room schema and legacy JS/actionlint. CodeQL Java/Kotlin was still in progress at last check.
-- **Repository state:** 43 branches including main; merged SYS-01 branch auto-deleted. Main protection is not configured. Connected GitHub integration lacks repository Administration permission, so owner must configure the ruleset.
-- **Next:** validate this branch's exact-head CI, merge, confirm safe cleanup sweep on main, verify branch count and CodeQL; then start NATIVE-03.
+- **Scope:** run safe topic-branch cleanup on every main push (not only manual dispatch), preserve open-PR/protected/diverged branches, and statically validate cleanup safety guards in CI.
+- **Prior milestone:** PR #64 merged; exact-head CI passed Android unit tests, Lint, Debug APK, Room and Native safety checks, plus JS regression/actionlint.
+- **Main verification:** CI on `74ee43bf59132d67cd552c3973f50ab5c18cab6f` passed both jobs. CodeQL Java/Kotlin and JavaScript/TypeScript both passed.
+- **Repository state:** 44 refs including main and this follow-up branch. The merged SYS-01 branch was auto-deleted. This PR's push-triggered cleanup should prune every branch fully contained in main.
+- **Main protection:** no rulesets currently exist. The connected GitHub integration lacks repository Administration permission, so the owner must configure branch protection.
+- **Next:** validate this branch's exact-head CI, merge, confirm safe cleanup sweep on main, verify branch count and workflow run; then start NATIVE-03.
