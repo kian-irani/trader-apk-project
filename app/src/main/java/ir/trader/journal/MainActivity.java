@@ -593,6 +593,10 @@ public class MainActivity extends Activity {
 
     private void sendHealthConnectStatus(String status, String message) {
         healthConnectStateText = message == null ? status : message;
+        if ("error".equals(status) || "permission_required".equals(status)
+                || "unavailable".equals(status) || "provider_update_required".equals(status)) {
+            healthImportStatusText = healthConnectStateText;
+        }
         healthConnectReadPermission = "granted".equals(status);
         refreshNativeSettingsDashboard();
         if (web == null) return;
