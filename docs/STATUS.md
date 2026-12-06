@@ -8,21 +8,23 @@ Last reviewed: 2026-12-06
 - Room 2.8.5, KSP 2.3.15, DataStore Preferences 1.3.0, domain models, repositories and Room schema v1 exist, but the AppContainer/settings repository are not yet wired into the Compose UI.
 - Native test baseline on main had two Kotlin test files and nine test methods; SYS-01 adds direct Domain invariant tests, including timezone validity and BUY/SELL stop/target direction. There are still no Compose UI tests or androidTest tests.
 - Legacy WebView/Java/JavaScript remains as a transition/reference surface. No new product features should be built there.
-- PR #63 CI stabilization was merged. Its exact-head Android/Room and legacy JS/actionlint jobs passed after rerun.
-- The first main push after that merge compiled Kotlin/KSP but failed in test dependency resolution: Maven Central returned HTTP 429 while downloading a Robolectric native runtime artifact. This was an external dependency-resolution failure, not a Kotlin compile or test assertion failure.
-- PR #64 (`ci/systemic-quality-guardrails`) contains the next corrective batch: Maven Central mirror, shared legacy JS test scripts, Android workflow drift validator, aligned Release/Preview toolchains, Android lint gate, Domain validation tests and a fail-closed MT5 service guard. Exact-head CI is being refreshed after the final safety changes.
-- Current branch inventory: 43 refs including main; main is not protected. Do not bulk-delete old refs.
+- PR #63 (Room schema CI preflight) and PR #64 (systemic CI/toolchain/quality guardrails) are merged.
+- PR #64 exact-head CI passed: Android unit tests, Android Lint, Debug APK, Room schema and Native privacy guards; legacy JS regression, JavaScript syntax and actionlint also passed.
+- The main-push CI run on commit `74ee43bf59132d67cd552c3973f50ab5c18cab6f` passed Android Debug + Room schema and legacy regression/actionlint. CodeQL Java/Kotlin was still running at the last checkpoint; do not mark it complete until its run concludes.
+- The Maven mirror and explicit Robolectric runtime repository resolved the previous HTTP 429 failure in the PR run.
+- Safe cleanup deleted the merged SYS-01 branch. The remaining 43 refs include main; the new cleanup automation will sweep branches fully contained in main after every main push while preserving protected branches, open-PR heads and branches with unique commits.
+- Main is still not protected. The connected GitHub integration has no repository Administration permission and cannot read or change branch protection/rulesets.
 - No physical-device QA or signed production release is claimed.
 
 ## Milestones
-- M0 — Process/build/CI reliability: IN PROGRESS; PR #63 merged, SYS-01 follow-up validation pending.
+- M0 — Process/build/CI reliability: CI stabilization and SYS-01 merged; final CodeQL and repository governance verification remain.
 - NATIVE-02 — Native shell/toolchain: DONE.
 - NATIVE-04 — Room/DataStore foundation: DONE.
 - NATIVE-03 — Welcome, onboarding, settings and Permission Center: READY, P0.
 - NATIVE-05 onward — Native dashboard, planner, trading, MT5, health, backup and WebView retirement: NOT COMPLETE.
 
 ## Needs-User
-- Enable main branch protection and require the PR CI check; GitHub Admin access is unavailable to the connected integration.
+- Owner action: create an active ruleset for `refs/heads/main` requiring pull requests and these checks: `Android Debug + Room schema`, `Legacy JS regression + workflow lint`; block force-push and deletion; require conversation resolution. Keep required approvals at 0 if this is a solo-maintained repository. The connected integration lacks Administration permission and cannot apply this setting.
 - Add release-signing secrets only when a signed production release is required.
 - Install the Debug APK and verify real-device rendering, onboarding, notification access, alarms, reboot and battery-management behavior.
 - Provide/approve a redistributable Vazirmatn font file if bundled font is required; system sans remains fallback.
@@ -40,4 +42,4 @@ Last reviewed: 2026-12-06
 Biometric lock, today widget, Jalali calendar display, weekly review, CSV export, additional broker formats, Health Connect, personal finance, nutrition and assistant features.
 
 ## Next step
-Complete SYS-01 in [PR #64](https://github.com/kian-irani/trader-apk-project/pull/64): inspect exact-head actionlint, all legacy suites, Room preflight, Android lint, Domain tests and Debug APK. Fix only failures supported by logs; merge only after the full required gate passes, then verify main CI. Afterward start NATIVE-03.
+Complete branch-hygiene automation: make the safe cleanup sweep run on each main push and validate its safety guards; verify main CI and CodeQL. Then start NATIVE-03. Main branch protection remains an owner-only repository setting.
