@@ -274,3 +274,8 @@ Health Connect now supports explicit 30-day import and optional foreground auto-
 ## Latest verified CI and test APK — 2026-12-06
 
 After aligning CodeQL with Android SDK 36, HEAD `757382ddfb72563626b29240cbedee490541af63` passed all required workflows: JS `47632531555`, Android Debug `47632531597`, Web PWA `47632531556`, CodeQL `47632531558`. Test APK artifact `15980163953` expires 2026-12-20. PR #42 remains open/unmerged and physical-device QA remains pending.
+
+
+## Latest complete CI after docs sync — 2026-12-06
+
+Latest branch HEAD `640ee5e7aa001943f4b1d8afe6e09fa66458b897` passed JavaScript `47632870163`, Android Debug `47632870147`, Web PWA `47632870149`, and CodeQL `47632870144`. Debug test artifact `15980755663` expires 2026-12-20. PR #42 remains open/unmerged; physical-device QA remains the outstanding owner action.
