@@ -33,6 +33,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import ir.trader.journal.data.TraderAppContainer
 import ir.trader.journal.domain.model.AppSettings
+import ir.trader.journal.domain.model.DailyTaskStatus
+import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.ui.onboarding.OnboardingScreen
 import ir.trader.journal.ui.onboarding.SettingsScreen
 import ir.trader.journal.ui.planner.ChecklistScreen
@@ -54,15 +56,15 @@ fun AppNavigation(container: TraderAppContainer) {
     val today = LocalDate.now(zoneId)
     var selectedDate by remember(settings.timezoneId) { mutableStateOf(today) }
     val tasksFlow = remember(container) { container.plannerRepository.observeTasks() }
-    val tasks by tasksFlow.collectAsState(initial = emptyList())
+    val tasks by tasksFlow.collectAsState(initial = null as List<PlannerTask>?)
     val selectedStatusesFlow = remember(container, selectedDate) {
         container.plannerRepository.observeStatuses(selectedDate.toEpochDay())
     }
-    val selectedStatuses by selectedStatusesFlow.collectAsState(initial = emptyList())
+    val selectedStatuses by selectedStatusesFlow.collectAsState(initial = null as List<DailyTaskStatus>?)
     val todayStatusesFlow = remember(container, today) {
         container.plannerRepository.observeStatuses(today.toEpochDay())
     }
-    val todayStatuses by todayStatusesFlow.collectAsState(initial = emptyList())
+    val todayStatuses by todayStatusesFlow.collectAsState(initial = null as List<DailyTaskStatus>?)
     val currentMinuteOfDay = LocalTime.now(zoneId).toSecondOfDay() / 60
 
     LaunchedEffect(settings.hasCompletedOnboarding, current) {
@@ -145,24 +147,25 @@ fun AppNavigation(container: TraderAppContainer) {
             }
             composable(AppDestination.TODAY.route) {
                 TodayScreen(
-                    tasks = tasks,
-                    statuses = todayStatuses,
+                    tasks = tasks.orEmpty(),
+                    statuses = todayStatuses.orEmpty(),
                     date = today,
                     localeTag = settings.localeTag,
                     currentMinuteOfDay = currentMinuteOfDay,
+                    isLoading = tasks == null || todayStatuses == null,
                     onOpenPlanner = { navController.navigate(AppDestination.PLANNER.route) },
                 )
             }
             composable(AppDestination.PLANNER.route) {
                 PlannerScreen(
-                    tasks = tasks,
-                    statuses = selectedStatuses,
+                    tasks = tasks.orEmpty(),
+                    statuses = selectedStatuses.orEmpty(),
                     selectedDate = selectedDate,
                     localeTag = settings.localeTag,
                     onDateChange = { selectedDate = it },
-                    onSaveTask = { task -> scope.launch { container.plannerRepository.saveTask(task) } },
-                    onDeleteTask = { id -> scope.launch { container.plannerRepository.deleteTask(id) } },
-                    onStatusChange = { status -> scope.launch { container.plannerRepository.saveStatus(status) } },
+                    onSaveTask = { task -> container.plannerRepository.saveTask(task) },
+                    onDeleteTask = { id -> container.plannerRepository.deleteTask(id) },
+                    isLoading = tasks == null || selectedStatuses == null,
                 )
             }
             composable(AppDestination.CHECKLIST.route) {
@@ -172,7 +175,8 @@ fun AppNavigation(container: TraderAppContainer) {
                     selectedDate = selectedDate,
                     localeTag = settings.localeTag,
                     onDateChange = { selectedDate = it },
-                    onStatusChange = { status -> scope.launch { container.plannerRepository.saveStatus(status) } },
+                    onStatusChange = { status -> container.plannerRepository.saveStatus(status) },
+                    isLoading = tasks == null || selectedStatuses == null,
                 )
             }
             (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST).forEach { destination ->
