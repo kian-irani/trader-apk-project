@@ -762,5 +762,8 @@ NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-0
 - Active task: NATIVE-02 — Native foundation and Design System (P0, In Progress).
 - Toolchain correction from official compatibility data: keep AGP 8.13.0, not 8.13.2, because Kotlin Gradle Plugin 2.3.0's fully-supported AGP ceiling is 8.13.0. Gradle 8.14.8 remains in KGP's supported Gradle range.
 - Selected dependencies: Kotlin/Compose Compiler 2.3.0; Compose BOM 2026.06.01 (stable Compose 1.11.4 line); Activity Compose 1.13.0; Navigation Compose 2.10.2; SDK 36.
-- Next: add and checksum-verify Gradle Wrapper; implement Compose entry Activity, RTL theme, typed navigation and route tests; migrate CI to Wrapper/SDK 36.
+- Wrapper bootstrap succeeded in Actions run `47663250642`; wrapper properties pin Gradle 8.14.8 and official distribution SHA-256 `94da89692fc3ca6d2d0ce6bb48548762ea0f1897ba444286f5c7f3759c7af651`. Wrapper JAR and scripts are committed by generated checkpoint `f4c210d942eae835e8a3b4dd8e92cec716b7b1e0`.
+- Implemented Kotlin Compose entry Activity, Persian RTL dark theme/typography, typed five-destination navigation shell plus Settings placeholder, and three route metadata unit tests. Legacy WebView Activity remains non-exported and is not the launcher; notification tap opens NativeMainActivity.
+- Updated Android Build and CodeQL workflows to SDK 36 and `./gradlew`; added safe post-merge topic-branch cleanup workflow. Temporary wrapper bootstrap workflow is removed in this commit.
+- Next: verify the exact final diff, run PR Android build/unit tests, JS tests, and CodeQL on final head; resolve any build/compatibility failures.
 - Limitations: no local Android SDK/Gradle installation in this execution environment; actual Android build and unit test evidence must come from GitHub Actions. No physical-device QA has been performed.
