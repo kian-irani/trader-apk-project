@@ -631,15 +631,15 @@
 - Device QA واقعی هنوز باز است؛ PR #33 همچنان Open/Draft است.
  
 ### تسک فوری P0 — همگام‌سازی PR #33 با main پس از PR #40 و تغییرات ذخیره‌سازی
-- [ ] merge-base، commits و فایل‌های تغییرکرده main نسبت به شاخه Native دوباره مقایسه شوند.
+- [x] merge-base، commits و فایل‌های تغییرکرده main نسبت به شاخه Native مقایسه شدند؛ merge-base برابر f0f2f707ca1584320106783df44defd756a54477 بود.
 - [x] PR #39 با main همگام شد و پس از موفقیت JavaScript Tests، Web PWA Validation، Android Debug و CodeQL ادغام شد؛ merge commit برابر d11871ef8f12ff9371f183b0a95b5f8a0d41be68 است.
-- [ ] آخرین main با SHA d11871ef8f12ff9371f183b0a95b5f8a0d41be68 به شاخه Native merge شود؛ tree ادغام باید WorkoutStore، Backup/Restore و Native را هم‌زمان حفظ کند.
-- [ ] تغییرات main شامل workout-store.js/workout-ui.js، Service Worker، workflowها، AGENTS/Skill و docs حفظ و با شاخه Native ادغام شوند.
-- [ ] تغییرات Native در web/index.html و app/src/main/assets/index.html حفظ شوند؛ اصلاح سربرگ‌های PR #40 نیز در همان نسخه باقی بماند.
-- [ ] PR #33 پس از همگام‌سازی، از نظر regression داده ورزش، Backup/Restore، ناوبری Native و asset parity بازبینی شود.
+- [x] main با SHA d11871ef8f12ff9371f183b0a95b5f8a0d41be68 به شاخه Native merge شد؛ merge commit شاخه Native برابر 556c07c0ea1a7b6d1288913c0260887c57c34f1a است.
+- [x] workout-store.js، workout-ui.js، backup.js، Service Worker، workflowها، AGENTS/Skill و Release Notes از main حفظ شدند.
+- [x] تغییرات Native در web/index.html و app/src/main/assets/index.html حفظ شدند؛ اصلاح سربرگ‌های PR #40 نیز در همان نسخه باقی ماند.
+- [x] regression ساختاری بررسی شد: Backup، WorkoutStore، پنج داشبورد Native، Planner/Checklist callbacks، تست‌های static و asset parity حاضرند.
 - [ ] تست‌های JavaScript، Web PWA، Android Debug و CodeQL روی HEAD ادغام‌شده اجرا و لاگ واقعی بررسی شوند.
 - [ ] فقط پس از CI سبز و بدون تعارض، PR #33 برای بررسی بعدی آماده شود؛ Device QA همچنان دروازه جداگانه است.
-**شاهد:** main اکنون ۵ commit از شاخه Native جلوتر است؛ merge-base برابر f0f2f707ca1584320106783df44defd756a54477 و main head برابر d11871ef8f12ff9371f183b0a95b5f8a0d41be68 است.
+**شاهد:** compare main...Native اکنون ahead_by=148 و behind_by=0 است؛ PR #33 mergeable=true و Draft است. web/index.html با Android mirror و web/sw.js با Android mirror برابرند؛ cache version شاخه Native برابر lta-web-v5 است.
 
 ### PHASE 29 — Checklist, Trading و Reports Native (2026-12-06)
 
@@ -918,3 +918,14 @@
 - [x] Release note فاز ۷ از docs/releases/phase-7.md وارد شاخه می‌شود.
 - [x] AGENTS.md و Skill از main به‌عنوان نسخه مرجع همگام می‌شوند.
 - [ ] پس از merge commit، head نهایی، PR #33، CI و Device QA دوباره ثبت شوند.
+
+
+### Handoff پس از ادغام main — 2026-12-06
+- Branch: feat/android-native-ux-redesign
+- PR: #33 باز و Draft؛ head `556c07c0ea1a7b6d1288913c0260887c57c34f1a`؛ mergeable=true.
+- Main: `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`؛ شاخه Native descendant آن است و behind_by=0.
+- Merge commit: `556c07c0ea1a7b6d1288913c0260887c57c34f1a` با دو parent (Native head قبلی و main).
+- همگام‌سازی فایل‌ها: web/index.html == app/src/main/assets/index.html؛ web/sw.js == app/src/main/assets/sw.js؛ cache lta-web-v5.
+- WorkoutStore، Backup/Restore، Phase 7 release note، workflowهای جدید، AGENTS و Skill در شاخه Native موجودند.
+- CI روی head فعلی PR #33 هنوز اجرا/تأیید نشده است؛ PR Draft است. Device QA نیز NOT RUN است.
+- تسک بعدی: بازبینی محتوای merge شده و تست‌های JavaScript/Android روی head جدید؛ سپس Device QA تعاملی روی Emulator/دستگاه.
