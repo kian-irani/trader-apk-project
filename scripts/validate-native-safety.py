@@ -33,6 +33,32 @@ def main() -> None:
     if application is None:
         fail("application element is missing")
 
+    if application.get(ANDROID + "fullBackupContent") != "@xml/backup_rules":
+        fail("legacy backup rules must be explicitly configured")
+    if application.get(ANDROID + "dataExtractionRules") != "@xml/data_extraction_rules":
+        fail("Android 12+ backup and device-transfer rules must be explicitly configured")
+
+    expected_domains = {"root", "file", "database", "sharedpref", "external"}
+    for relative, sections in (
+        ("app/src/main/res/xml/backup_rules.xml", ("full-backup-content",)),
+        ("app/src/main/res/xml/data_extraction_rules.xml", ("cloud-backup", "device-transfer")),
+    ):
+        try:
+            rules = ET.parse(ROOT / relative).getroot()
+        except (OSError, ET.ParseError) as exc:
+            fail(f"cannot parse {relative}: {exc}")
+        for section_name in sections:
+            section = rules.find(section_name) if section_name != "full-backup-content" else rules
+            if section is None:
+                fail(f"{relative} is missing {section_name}")
+            excluded = {
+                node.get("domain")
+                for node in section.findall("exclude")
+                if node.get("path") == "."
+            }
+            if not expected_domains.issubset(excluded):
+                fail(f"{relative}:{section_name} must exclude all local data domains")
+
     listener = next(
         (
             node
