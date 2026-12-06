@@ -792,7 +792,13 @@ public class MainActivity extends Activity {
                 } else {
                     sendHealthConnectStatus("error", "صفحه برنامه برای دریافت اطلاعات خواب آماده نیست؛ دوباره تلاش کن.");
                 }
-            }, error -> sendHealthConnectStatus("error", "خواندن اطلاعات خواب ناموفق بود. دوباره تلاش کن."));
+            }, error -> {
+                if ("permission_required".equals(error)) {
+                    sendHealthConnectStatus("permission_required", "دسترسی خواب در Health Connect هنگام خواندن لغو شد؛ دوباره مجوز را فعال کن.");
+                } else {
+                    sendHealthConnectStatus("error", "خواندن اطلاعات خواب ناموفق بود. دوباره تلاش کن.");
+                }
+            });
         }, error -> sendHealthConnectStatus("error", "بررسی مجوز خواب ناموفق بود. دوباره تلاش کن."));
     }
 
