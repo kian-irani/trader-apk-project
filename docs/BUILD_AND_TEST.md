@@ -345,3 +345,8 @@ Artifact `TraderJournal-APK` ID `15978833930`, run `47630706582`, expires `2026-
 ## Health Connect sleep import (open PR #42)
 
 The development branch now supports optional, user-triggered import of the last 30 days of sleep sessions from Health Connect. It reads only sleep-session data, retains source provenance locally, deduplicates imports and preserves manual entries. Apps such as Samsung Health must sync their sleep data to Health Connect first. Background sync is not implemented. Device QA is pending; this is not yet in a published APK.
+
+
+## Health Connect foreground auto-sync validation — pending
+
+The opt-in foreground auto-sync toggle and once-per-local-day guard were added after the validated code/config SHA `0910a07d370cba534f8ac1923a36d88fcc869dc0`. The earlier CI runs and APK artifact do **not** validate these newest commits. Run JavaScript tests, Android Debug/JUnit/APK, Web PWA and CodeQL on the latest branch HEAD before sharing a new test artifact. Device QA must verify grant/revoke and foreground resume; no background-sync test is applicable because background sync is intentionally not implemented.
