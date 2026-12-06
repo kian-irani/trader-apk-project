@@ -56,6 +56,7 @@ public class MainActivity extends Activity {
     private volatile String pendingChecklistItem;
     private volatile String pendingNativeTrade;
     private TextView toolbarTitle;
+    private TextView settingsButton;
     private final TextView[] navLabels = new TextView[5];
     private final NavIcon[] navIcons = new NavIcon[5];
     private final LinearLayout[] navContainers = new LinearLayout[5];
@@ -85,7 +86,18 @@ public class MainActivity extends Activity {
         toolbarTitle.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         toolbarTitle.setTextDirection(View.TEXT_DIRECTION_RTL);
         toolbarTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        appBar.addView(toolbarTitle, new LinearLayout.LayoutParams(-1, -2));
+        appBar.addView(toolbarTitle, new LinearLayout.LayoutParams(0, -2, 1f));
+        settingsButton = new TextView(this);
+        settingsButton.setText("⚙");
+        settingsButton.setTextSize(23);
+        settingsButton.setTextColor(Color.rgb(75, 226, 204));
+        settingsButton.setGravity(Gravity.CENTER);
+        settingsButton.setContentDescription("تنظیمات برنامه");
+        settingsButton.setFocusable(true);
+        settingsButton.setClickable(true);
+        settingsButton.setBackground(new RippleDrawable(ColorStateList.valueOf(Color.argb(55, 55, 214, 190)), null, rounded(Color.WHITE, 12)));
+        settingsButton.setOnClickListener(v -> navigateToSection(10));
+        appBar.addView(settingsButton, new LinearLayout.LayoutParams(dp(44), dp(44)));
         shell.addView(appBar, new LinearLayout.LayoutParams(-1, dp(62)));
         FrameLayout content = new FrameLayout(this);
         web = new WebView(this);
@@ -325,6 +337,7 @@ public class MainActivity extends Activity {
     }
 
     private int groupForSection(int section) {
+        if (section == 10) return -1;
         if (section == 0) return 0;
         if (section >= 7) return 1;
         if (section == 1) return 2;
@@ -334,12 +347,12 @@ public class MainActivity extends Activity {
 
     private String titleForSection(int section) {
         String[] titles = {"خانه", "چک‌لیست", "ژورنال معاملاتی", "قوانین ترید",
-                "پوزیشن‌ها", "آمار عملکرد", "تحلیل پیشرفته", "برنامه روزانه", "عادت‌ها", "ورزش"};
+                "پوزیشن‌ها", "آمار عملکرد", "تحلیل پیشرفته", "برنامه روزانه", "عادت‌ها", "ورزش", "تنظیمات"};
         return section >= 0 && section < titles.length ? titles[section] : "دستیار زندگی و ترید";
     }
 
     private void updateNativeNavigation(int section) {
-        currentSection = Math.max(0, Math.min(9, section));
+        currentSection = Math.max(0, Math.min(10, section));
         if (toolbarTitle != null) toolbarTitle.setText(titleForSection(currentSection));
         int selected = groupForSection(currentSection);
         for (int i = 0; i < navContainers.length; i++) {
@@ -475,6 +488,10 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (currentSection == 10) {
+            navigateToSection(0);
+            return;
+        }
         if (currentSection == 5 && showingReportsDetails) {
             showingReportsDetails = false;
             updateNativeNavigation(5);
@@ -504,6 +521,13 @@ public class MainActivity extends Activity {
         if (currentSection != root) navigateToSection(root);
         else if (currentSection != 0) navigateToSection(0);
         else super.onBackPressed();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (web != null) web.postDelayed(() -> web.evaluateJavascript(
+                "window.TraderApp&&window.TraderApp.refreshSettings&&window.TraderApp.refreshSettings()", null), 250);
     }
 
     @Override
@@ -609,6 +633,19 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean hasAccess() {
             return MainActivity.this.hasAccess();
+        }
+
+        @JavascriptInterface
+        public boolean notificationsAllowed() {
+            return Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+        }
+
+        @JavascriptInterface
+        public void setAutoJournalEnabled(boolean enabled) {
+            android.content.SharedPreferences.Editor editor = MtListener.prefs(MainActivity.this).edit()
+                    .putBoolean("auto_journal", enabled);
+            if (!enabled) editor.putString("q", "[]");
+            editor.apply();
         }
 
         @JavascriptInterface
