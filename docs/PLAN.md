@@ -812,3 +812,13 @@ Artifact تست گوشی: `TraderJournal-APK`، ID `15978666448`، run `47628457
 Validated code/config HEAD `0910a07d370cba534f8ac1923a36d88fcc869dc0`: JavaScript `47631666994` PASS; Android Debug/JUnit/APK `47631667060` PASS; Web PWA `47631666985` PASS; CodeQL `47631666980` PASS. Test APK artifact `15979394103` expires `2026-12-20T09:11:55Z`; digest `sha256:70caa81d9c1746cd32230f8a4b9e23713a4e8a9baa20a4b016abdfaefdd59014`.
 
 Important scope: import is user-triggered for the last 30 days, not background auto-sync. Current sleep store supports one primary session per app date; additional same-day sessions are reported as conflicts rather than silently overwriting. PR #42 remains open; branch is 107 ahead / 0 behind main and mergeable. Device QA remains a release gate.
+
+
+### HEALTH-01 clarification — opt-in foreground sync
+
+- [x] Added an opt-in `healthConnectAutoSync` preference. When enabled after READ_SLEEP has been granted, the app checks/imports new sleep sessions when the app is opened/resumed in the foreground, at most once per local day.
+- [x] The setting is disabled until Health Connect reports permission granted. It never requests permission automatically.
+- [x] Manual `واردکردن خواب ۳۰ روز اخیر` remains available; background WorkManager/service sync is not implemented.
+- [ ] Verify on target device that Samsung Health (or another source) has actually synced sleep records into Health Connect, then test foreground auto sync and revocation.
+
+The previous CI/artifact on code/config HEAD `0910a07d...` predates the new opt-in foreground auto-sync toggle. The latest auto-sync commits `035022b3...`, `f219c253...`, `a2076377...` require fresh CI on the resulting branch HEAD; do not treat prior green runs as validation of this latest code.
