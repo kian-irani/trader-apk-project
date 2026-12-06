@@ -32,6 +32,9 @@ import ir.trader.journal.data.TraderAppContainer
 import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.ui.onboarding.OnboardingScreen
 import ir.trader.journal.ui.onboarding.SettingsScreen
+import ir.trader.journal.ui.planner.TodayDashboard
+import ir.trader.journal.ui.planner.PlannerScreen
+import ir.trader.journal.ui.planner.ChecklistScreen
 import kotlinx.coroutines.launch
 
 @Composable
@@ -120,13 +123,20 @@ fun AppNavigation(container: TraderAppContainer) {
                     },
                 )
             }
-            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS).forEach { destination ->
-                composable(destination.route) {
-                    DestinationPlaceholder(
-                        destination = destination,
-                        onOpenSettings = { navController.navigate(AppDestination.SETTINGS.route) },
-                    )
-                }
+            composable(AppDestination.TODAY.route) {
+                TodayDashboard(container.plannerRepository, settings.timezoneId, scope)
+            }
+            composable(AppDestination.PLANNER.route) {
+                PlannerScreen(container.plannerRepository, scope)
+            }
+            composable(AppDestination.CHECKLIST.route) {
+                ChecklistScreen(container.plannerRepository, scope)
+            }
+            composable(AppDestination.TRADING.route) {
+                DestinationPlaceholder(AppDestination.TRADING) { navController.navigate(AppDestination.SETTINGS.route) }
+            }
+            composable(AppDestination.REPORTS.route) {
+                DestinationPlaceholder(AppDestination.REPORTS) { navController.navigate(AppDestination.SETTINGS.route) }
             }
         }
     }
