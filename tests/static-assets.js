@@ -402,21 +402,21 @@ assert.match(webSw, /const CACHE='lta-web-v5'/,
  
 // Dedicated Settings destination and independently enforced MT5 notification ingestion.
 const mtListenerSource = fs.readFileSync('app/src/main/java/ir/trader/journal/MtListener.java', 'utf8');
-assert.match(webHtml, /<section id="s10">[\\s\\S]*?تنظیمات برنامه[\\s\\S]*?id="mton"[\\s\\S]*?id="mtperm"/,
+assert.match(webHtml, /<section id="s10">[\s\S]*?تنظیمات برنامه[\s\S]*?id="mton"[\s\S]*?id="mtperm"/,
   'Settings must expose the MT5 Auto Journal switch and Android Notification Listener access control');
-assert.match(webHtml, /const SECTION_NAMES=\\[[^\\]]*'تنظیمات'/,
+assert.match(webHtml, /const SECTION_NAMES=\[[^\]]*'تنظیمات'/,
   'Settings must be available as a dedicated navigation destination');
-assert.match(webHtml, /const GROUPS=.*name:'تنظیمات',sections:\\[10\\]/,
+assert.match(webHtml, /const GROUPS=.*name:'تنظیمات',sections:\[10\]/,
   'Settings must have its own top-level navigation group');
-assert.match(androidShell, /settingsButton\\.setOnClickListener\\(v -> navigateToSection\\(10\\)\\)/,
+assert.match(androidShell, /settingsButton\.setOnClickListener\(v -> navigateToSection\(10\)\)/,
   'Native toolbar must provide a direct Settings entry point');
-assert.match(androidShell, /public boolean notificationsAllowed\\(\\)/,
+assert.match(androidShell, /public boolean notificationsAllowed\(\)/,
   'Settings must read the real Android notification permission state');
-assert.match(androidShell, /public void setAutoJournalEnabled\\(boolean enabled\\)/,
+assert.match(androidShell, /public void setAutoJournalEnabled\(boolean enabled\)/,
   'Native bridge must persist the Auto Journal ingestion switch');
-assert.match(mtListenerSource, /getBoolean\\("auto_journal", true\\)/,
+assert.match(mtListenerSource, /getBoolean\("auto_journal", true\)/,
   'MT5 listener must stop collecting notifications when Auto Journal is disabled');
-assert.match(webHtml, /Native\\.setAutoJournalEnabled\\(!cfg\\.mtoff\\)/,
+assert.match(webHtml, /Native\.setAutoJournalEnabled\(!cfg\.mtoff\)/,
   'Auto Journal UI preference must synchronize with native notification ingestion');
-assert.match(webHtml, /function refreshSettingsStatus\\(/,
+assert.match(webHtml, /function refreshSettingsStatus\(/,
   'Settings permission statuses must refresh after returning from Android settings');
