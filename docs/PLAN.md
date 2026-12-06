@@ -612,3 +612,15 @@
 ### به‌روزرسانی وضعیت CI روی head قبلی
 - [x] پس از بازخوانی وضعیت GitHub، هر چهار workflow روی head `3c8a16833a2e63b5e68d7a886b46ef2313d8f755` موفق‌اند: JavaScript Tests، Trader APK Build، CodeQL و Web PWA Validation.
 - [x] وضعیت قبلی «در انتظار/تأییدنشده» اصلاح شد؛ چهار run با conclusion برابر `success` ثبت شده‌اند.
+
+
+## PHASE 28.4 — بازیابی GitHub Pages پس از انتخاب GitHub Actions | P0
+
+- [x] بررسی لاگ Deploy و شناسایی خطای ریشه‌ای: `configure-pages@v5` با `enablement: true` تلاش می‌کرد Pages site را با توکن Workflow بسازد؛ API به علت نداشتن مجوز Administration این اتصال، ایجاد سایت را رد کرد.
+- [ ] حذف تلاش خودکار برای ایجاد/فعال‌سازی Pages site از Workflow؛ Workflow باید از تنظیمی که مالک مخزن در Settings ذخیره کرده استفاده کند.
+- [ ] اجرای CI روی PR و ادغام پس از سبزشدن تمام بررسی‌ها.
+- [ ] تأیید اجرای Deploy روی main؛ بررسی URL عمومی، HTTP status، Manifest، Service Worker و assetها.
+- [ ] اگر Pages site هنوز وجود نداشت، گزارش دقیق اقدام دستی لازم در Settings → Pages و توقف ادعای انتشار تا انجام آن.
+**شاهد اولیه:** Deploy run `47581287425` روی main SHA `f0f2f707ca1584320106783df44defd756a54477`؛ asset parity و JS syntax موفق، `configure-pages` با `Not Found` و `Resource not accessible by integration` شکست خورد؛ upload/deploy اجرا نشدند.
+**فایل‌ها:** `.github/workflows/deploy-web.yml` و `docs/PLAN.md`.
+**معیار پذیرش:** اجرای Deploy سبز و URL واقعی وب‌سایت از بیرون قابل دسترسی باشد؛ Web PWA Validation به‌تنهایی معیار انتشار نیست.
