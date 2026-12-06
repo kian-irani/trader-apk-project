@@ -118,10 +118,13 @@ const androidStore = fs.readFileSync('app/src/main/assets/workout-store.js', 'ut
 const webUi = fs.readFileSync('web/workout-ui.js', 'utf8');
 const androidUi = fs.readFileSync('app/src/main/assets/workout-ui.js', 'utf8');
 const webSw = fs.readFileSync('web/sw.js', 'utf8');
+const androidSw = fs.readFileSync('app/src/main/assets/sw.js', 'utf8');
 const syncScript = fs.readFileSync('scripts/sync_web_to_android.py', 'utf8');
 assert.ok(webHtml.indexOf('src="workout-store.js"') < webHtml.indexOf('src="workout-ui.js"'), 'workout store must load before workout UI');
 assert.match(webHtml, /store:window\.WorkoutStore,storage:window\.localStorage/, 'workout UI must receive the validated repository and localStorage');
+assert.equal(webHtml, html, 'index.html web and Android copies must match');
 assert.equal(webStore, androidStore, 'workout-store.js web and Android copies must match');
 assert.equal(webUi, androidUi, 'workout-ui.js web and Android copies must match');
+assert.equal(webSw, androidSw, 'service worker web and Android copies must match');
 assert.match(webSw, /workout-store\.js/, 'PWA offline cache must include workout-store.js');
 assert.match(syncScript, /"workout-store\.js"/, 'canonical-to-Android sync list must include workout-store.js');
