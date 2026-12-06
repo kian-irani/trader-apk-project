@@ -467,3 +467,8 @@ Audit baseline HEAD `b95b02673eff04d8c214f5df215eb264f131b400` passed JS, Web PW
 P0 #48 implementation is present in PR #42 and passed exact-head JS, Web PWA, Android Debug/JUnit/APK and CodeQL workflows on `14107bab29fc2c34595edf3ba6eb819738f49f8b`. The remaining P0 gate is owner physical-device QA on Samsung Galaxy A53 and PR review/merge; no release is claimed.
 
 P1 #49 has started. Exact package allowlisting is implemented through `MtNotificationPackagePolicy`, accepting only the official MetaQuotes MT4/MT5 package IDs, with unit tests. Remaining acceptance criteria are persistent event dedupe, reconnect replay safety, visible storage/queue failures and deterministic handling of ambiguous close/modify matching. See the executable checklist and handoff in `docs/PLAN.md`.
+
+
+## Cross-cutting engineering policy — resilient long-task execution
+
+All development phases use the Resilient Task Execution Protocol (RTEP), documented in `AGENTS.md` and `.github/skills/github-project-phase-delivery/SKILL.md`. Large tasks are decomposed into independently verifiable units without reducing scope. Each completed unit is checkpointed in `docs/PLAN.md` and committed; chat messages remain concise while detailed evidence stays in GitHub/CI. A disconnected chat is recovered from the latest committed handoff, not assumed to be running in the background. Checkpointing must not become a reason to stop: continue to the next planned unit unless blocked or explicitly asked to stop. This protocol improves recoverability and reduces oversized chat rendering, but cannot guarantee prevention of ChatGPT client/server crashes.
