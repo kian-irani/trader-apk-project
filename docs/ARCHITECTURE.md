@@ -125,8 +125,8 @@ A dedicated Android Settings surface will act as the integration registry. The U
 ### MT5 notification ingestion
 `MtListener` already filters MetaTrader package notifications and stores a bounded local queue. The in-app Auto Journal preference and Android Notification Listener permission are separate controls and statuses. When ingestion is disabled, newly received notifications must not be added to the journal queue. Only MT5 trade messages are eligible for storage.
 
-### Sleep and Health Connect (planned)
-Health Connect is the Android aggregation boundary; third-party sources such as Samsung Health are available only if they publish/sync records into Health Connect. The app will request only sleep read access, query bounded date ranges, deduplicate sessions, retain source identifiers and timezone, and keep imported data local. Manual entry remains a fallback. No quality score or subjective sleep note may be inferred from session duration/stages.
+### Sleep and Health Connect (implemented in PR #42)
+Health Connect is the Android aggregation boundary; third-party sources such as Samsung Health are available only if they publish/sync records into Health Connect. The app requests only sleep read access, queries a bounded 30-day range, deduplicates sessions, retains source identifiers and timezone, and keeps imported data local. Manual entry remains available. No quality score or subjective sleep note is inferred from session duration/stages.
 
 ### First-run setup
 Onboarding completion and progress must be stored separately from profile values so that skipping a step does not falsely mark a permission as granted. Existing installs must migrate without resetting local data.
@@ -135,10 +135,10 @@ Onboarding completion and progress must be stored separately from profile values
 ## Current Settings, onboarding and integrations — 2026-12-06
 
 - First-run onboarding is a local-only, resumable three-step WebView flow displayed within the Android shell. Native toolbar and bottom navigation are hidden while the wizard is active. Existing installs with prior profile/routine data are not forced into the wizard; they can reopen it from Settings.
-- Settings is a separate navigation destination opened by the Native toolbar gear. The Settings content is currently WebView-rendered; it is not yet a standalone Java/Kotlin native screen.
+- Settings is a separate navigation destination opened by the Native toolbar gear. Android section 10 renders `NativeSettingsDashboard` and hides the WebView; the HTML Settings section remains the browser/PWA fallback.
 - Notification permission is requested only after user action. The Android POST_NOTIFICATIONS permission and MetaTrader Notification Listener permission are distinct.
 - MT5 Auto Journal preference is mirrored to Native SharedPreferences. `MtListener` checks the flag before enqueueing notifications and clears pending notifications when the user disables ingestion.
-- Health Connect is not yet integrated. Future sleep import will use the Health Connect aggregator, read-only `READ_SLEEP`, local storage, and source/timezone provenance; manual sleep entry remains fallback. See Issue #46.
+- `HealthConnectBridge.kt` integrates the Health Connect aggregator with read-only `READ_SLEEP`, explicit 30-day import and opt-in foreground auto-sync at most once per local day. Source/timezone provenance is retained locally; manual sleep entry remains available. Background sync is not implemented. See Issue #46.
 
 
 ## Health Connect build and validation — 2026-12-06
@@ -172,3 +172,8 @@ Validated HEAD `a74a2e689cc5454c83b0c389984139202897d3aa`:
 - CodeQL `47634124188` PASS.
 
 Artifact `TraderJournal-APK` ID `15980692770`, run `47634124189`, expires `2026-12-20T09:39:30Z`, digest `sha256:84acc5b164faf5b5cfde3bbb410ef540de3a71b1f2e354e3e5db210a672fd58b`. This is a test APK, not a Preview/Production release. Device QA remains required.
+
+
+## Native Settings sleep navigation — 2026-12-06
+
+`MainActivity.openSleepSettings()` must reveal editable Home details before attempting to scroll to the sleep form. The former call to `navigateToSection(0)` reset `showingHomeDetails` and kept the WebView hidden behind Native Home. PR #42 now sets the detail state and calls `updateNativeNavigation(0)` directly, then navigates the WebView to Home and scrolls to `.sleep-panel`. Native Home remains the default unless the user explicitly opens details. Static regression assertions were added; latest-head CI and device QA remain pending.
