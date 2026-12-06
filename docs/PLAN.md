@@ -545,3 +545,27 @@
 - PR #33 Native UX همچنان Draft است؛ head `830c477b132bf3773f32f5c5ff090b30611df56c` و base قدیمی `f0f2f707ca1584320106783df44defd756a54477` است.
 - تسک بعدی P0/P1: ممیزی PR #33 در برابر main جدید، شناسایی شکاف‌های Native/WebView، بررسی navigation/back/bridge، به‌روزرسانی branch و تست روی head نهایی؛ ادغام عجولانه ممنوع.
 - اسناد بررسی‌شده: Plan، Master Roadmap، Project Status، Features، Architecture، Build/Test، READMEهای دو زبان، Changelog و Release Notes. Data Model/User Guide/Privacy مرور شدند؛ قرارداد داده عمومی و سیاست حریم خصوصی تغییر نکرده‌اند.
+
+
+## بازبینی و تحویل نشست — 2026-12-06 (PR #42)
+
+### تسک جاری: همگام‌سازی وضعیت Native UX و شواهد CI
+- [x] وضعیت مخزن و PRهای اخیر بررسی شد؛ PR #42 با عنوان «feat(android): add native-first navigation and trading entry» باز و هنوز ادغام‌نشده است.
+- [x] چهار Workflow روی HEAD دقیق PR #42 با SHA `65f7c59c80316f13ac53263f83bf7a3916e55863` بررسی شد: JavaScript Tests run `47597263032`، Android Debug run `47597263009`، Web PWA Validation run `47597263035` و CodeQL run `47597263067` — همگی PASS.
+- [x] تغییرات PR #42 شامل پوسته Native اندروید، پنج مقصد Bottom Navigation، صفحات خلاصه بومی، کنترل‌های Planner/Checklist با مسیر ذخیره‌سازی فعلی، ثبت دستی ژورنال و نرمال‌سازی ارقام فارسی/عربی است.
+- [x] مرز ایمنی تأیید شد: فرم Native فقط ورودی دستی ژورنال ثبت می‌کند و سفارش/پوزیشن MT5 را ارسال، ویرایش یا می‌بندد.
+- [ ] تست نصب/ارتقا و تعامل واقعی روی Samsung Galaxy A53 توسط مالک محصول؛ تا ثبت نتیجه، Device QA باز می‌ماند.
+- [ ] بررسی نهایی PR #42 و تصمیم ادغام پس از دریافت نتیجه تست دستگاه؛ تا آن زمان PR باز می‌ماند و Preview جدید از آن منتشر نمی‌شود.
+
+### همگام‌سازی مستندات این نشست
+- [x] AGENTS.md و Skill اجرایی در همین نشست خوانده شدند.
+- [x] Plan، Master Roadmap، Project Status، Features، Architecture، Build/Test، README و Changelog با وضعیت PR #42 تطبیق داده شدند.
+- [x] چهار نتیجه CI برای SHA نهایی PR #42 ثبت شد؛ هیچ ادعای Device QA یا Release جدید اضافه نشد.
+- [ ] ثبت Commit نهایی مستندات و PR مستقل پس از به‌روزرسانی اسناد مرجع.
+
+### وضعیت تحویل جاری
+- Branch مستندات: `docs/2026-12-06-native-ux-status-sync` (مبنای `main`).
+- PR محصول: [#42](https://github.com/kian-irani/trader-apk-project/pull/42) — Open، غیر Draft، هنوز Merge نشده؛ HEAD `65f7c59c80316f13ac53263f83bf7a3916e55863`.
+- CI روی HEAD: JS `47597263032` PASS؛ Android `47597263009` PASS؛ Web PWA `47597263035` PASS؛ CodeQL `47597263067` PASS.
+- تست فیزیکی گوشی: انجام‌نشده/در انتظار مالک محصول.
+- اقدام بعدی دقیق: تکمیل همگام‌سازی همه اسناد مرجع در همین شاخه، Commit، بازکردن PR مستندات؛ سپس دریافت نتیجه Device QA و ادامه تکمیل شکاف‌های Native UX.
