@@ -761,6 +761,38 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 ### Definition of Done
 همه جریان‌های اصلی Native؛ داده محلی و Backup/Restore نسخه‌دار و تست‌شده؛ مجوزهای شفاف؛ Unit/DB/UI/Instrumentation tests و CI روی SHA نهایی؛ RTL/accessibility/offline/device QA؛ نبود WebView/JS bridge در runtime؛ مستندات و handoff کامل.
 
+### قرارداد اجرایی تسک‌های بعدی Native
+
+#### NATIVE-04 — Domain Model، Room، DataStore و Repository
+- **Priority / Status:** P0 / Ready
+- **Description:** ایجاد زیرساخت داده Native مستقل و قابل‌آزمایش؛ این تسک قابلیت‌های UI محصول را پیاده‌سازی نمی‌کند.
+- **Reason:** Onboarding و Settings باید از ابتدا داده محلی پایدار داشته باشند؛ اتصال مستقیم UI به DAO ممنوع است.
+- **Dependencies:** NATIVE-02 (Done)
+- **Affected components:** `:app`، packageهای `domain`، `data/local`، `data/repository` و DataStore.
+- **Implementation plan:** تعریف مدل‌های Domain و value typeها؛ تعریف Entity/DAO و RoomDatabase؛ تعریف Repository contracts و implementation؛ DataStore برای locale/timezone/theme/unit/module preferences؛ versioning و migration policy؛ تست‌های repository/DAO و transaction.
+- **Acceptance criteria:** Schema version مشخص؛ Room و DataStore با حداقل dependency؛ Repository قابل تزریق و تست؛ هیچ صفحه UI مستقیماً DAO را فراخوانی نکند؛ CRUD/constraint/transaction تست‌شده؛ migration از نسخه قبلی Native در صورت ایجاد schema بعدی؛ هیچ migration از WebView storage آزمایشی ساخته نشود.
+- **Validation:** `./gradlew :app:testDebugUnitTest`؛ تست migration/DAO/repository؛ `./gradlew :app:assembleDebug` در نقطه یکپارچه‌سازی؛ CI دقیق PR.
+- **Risks:** طراحی مدل زودهنگام می‌تواند تغییرات بعدی را پرهزینه کند؛ مدل‌ها فقط بر اساس نیازهای تأییدشده و بدون over-abstraction ساخته شوند.
+- **Documentation:** ARCHITECTURE، BUILD_AND_TEST، data model و Plan.
+- **Related evidence:** NATIVE-02 main SHA `629ce6d88a88f34de746b7aad4b7e522da706492`.
+
+#### NATIVE-03 — Onboarding، Settings و Permission Center
+- **Priority / Status:** P0 / Backlog
+- **Description:** صفحه خوشامدگویی، راه‌اندازی اولیه، تنظیمات دائمی و مدیریت مجوزها.
+- **Reason:** اپ باید در اولین اجرا تنظیمات ضروری را از کاربر بگیرد و بعداً از صفحه Settings قابل تغییر باشد.
+- **Dependencies:** NATIVE-04 برای persistence تنظیمات؛ NATIVE-02 برای Compose shell.
+- **Affected components:** navigation، feature/onboarding، feature/settings، DataStore، Android permission APIs.
+- **Implementation plan:** welcome/first-run flow؛ انتخاب timezone/locale/units و ماژول‌های فعال؛ ذخیره تنظیمات؛ Settings دائمی؛ Permission Center با status/rationale/open-system-settings و حالت denied/revoked؛ درخواست هر مجوز فقط هنگام فعال‌سازی قابلیت مربوط.
+- **Acceptance criteria:** onboarding فقط در اولین اجرا؛ قابلیت تغییر همه تنظیمات بعداً؛ Settings همیشه از Navigation قابل دسترسی؛ هیچ مجوزی بدون توضیح و رضایت صریح درخواست نشود؛ وضعیت مجوز پس از بازگشت از System Settings refresh شود؛ loading/empty/error/denied states و RTL.
+- **Validation:** Compose UI tests برای first-run/returning user، persistence و permission states؛ تست تغییر timezone/locale؛ PR CI.
+- **Risks:** درخواست زودهنگام مجوز باعث رد دسترسی می‌شود؛ Permission Center نباید به یک مسیر بن‌بست تبدیل شود.
+- **Documentation:** FEATURES، DESIGN_SYSTEM، BUILD_AND_TEST و راهنمای مجوزها.
+
+#### تکمیل جزئیات پذیرش قابلیت‌های وابسته
+- **NATIVE-06 Sleep:** فرم ثبت باید ورودی‌های واقعی تاریخ، ساعت خواب و بیداری، محاسبه مدت، اعتبارسنجی عبور از نیمه‌شب، کیفیت/یادداشت اختیاری و عملیات Save/Edit/Delete داشته باشد؛ دکمه نمایشی بدون رفتار پذیرفته نیست.
+- **NATIVE-10 MT5 Journal:** یک کنترل واضح فعال‌سازی/غیرفعال‌سازی Journal در Settings، وضعیت دسترسی Notification Listener، توضیح دسترسی و مسیر بازکردن تنظیمات Android لازم است. خاموش‌کردن Listener نباید رویدادهای ذخیره‌شده را حذف کند. پردازش فقط‌خواندنی باقی می‌ماند.
+
+
 
 ## Handoff — PHASE 29 / NATIVE-01
 
