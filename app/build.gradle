@@ -1,7 +1,7 @@
 plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
 android {
     namespace 'ir.trader.journal'
-    compileSdk 35
+    compileSdk 36
     defaultConfig {
         applicationId 'ir.trader.journal'
         minSdk 26
@@ -25,7 +25,6 @@ android {
 }
 
 dependencies {
-    implementation 'androidx.activity:activity:1.13.0'
     implementation 'androidx.health.connect:connect-client:1.1.0'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
     testImplementation 'junit:junit:4.13.2'
