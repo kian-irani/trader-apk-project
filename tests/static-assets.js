@@ -560,7 +560,7 @@ assert.doesNotMatch(html, /Native\.setAutoJournalEnabled\(!cfg\.mtoff\)/,
 const mtPackagePolicySource = fs.readFileSync('app/src/main/java/ir/trader/journal/MtNotificationPackagePolicy.java', 'utf8');
 assert.match(mtListenerSource, /MtQueuePolicy\.AppendResult add\(/,
   'MT5 queue append method must keep the expected signature');
-assert.match(mtListenerSource, /MtNotificationPackagePolicy\\.isSupported\\(packageName\\)/,
+assert.match(mtListenerSource, /MtNotificationPackagePolicy\.isSupported\(packageName\)/,
   'MT5 listener must use the exact supported package allowlist');
 assert.doesNotMatch(mtListenerSource, /pkg\.contains\(['"]metaquotes|pkg\.contains\(['"]metatrader/,
   'MT5 listener must not trust package-name substring matches');
