@@ -167,3 +167,14 @@
 - Preview run `47593235668`: [Release](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1)، artifact `15963113462`، APK SHA-256 `5029627a96de3f4b61719c602486b07c76fa6419c5b1675cad82557be5ae5d1a`.
 - اجرای مجدد با run `47593325506` به‌علت وجود Tag immutable متوقف شد؛ انتشار اصلی سالم ماند.
 - APK یک Debug Preview بدون امضای Production است؛ تست فیزیکی گوشی به مالک محصول واگذار شده است.
+
+
+## وضعیت به‌روز Native UX — 2026-12-06 (PR #42)
+
+- PR #42: https://github.com/kian-irani/trader-apk-project/pull/42 — Open، غیر Draft، هنوز ادغام نشده؛ HEAD برابر 65f7c59c80316f13ac53263f83bf7a3916e55863.
+- محدوده تغییر: پوسته Native و پنج مقصد Bottom Navigation؛ صفحات خلاصه بومی خانه، برنامه، چک‌لیست، ترید و گزارش؛ کنترل Planner/Checklist با استفاده از مسیر persistence موجود؛ فرم ثبت دستی ژورنال؛ parser ورودی عددی فارسی/عربی؛ JUnit برای parser؛ همگام‌سازی assetهای Web/Android و cache.
+- CI روی همین SHA: JavaScript Tests run 47597263032 PASS؛ Android Debug run 47597263009 PASS؛ Web PWA Validation run 47597263035 PASS؛ CodeQL run 47597263067 PASS.
+- مرز عملکردی: برخی CRUDها، ویرایش معامله/تصاویر و صفحات ثانویه همچنان WebView هستند؛ PR ادعای Native کامل ندارد.
+- مرز ایمنی: فرم Native صرفاً journal entry دستی می‌سازد و هیچ عملیات سفارش/پوزیشن MT5 انجام نمی‌دهد.
+- تست نصب/ارتقا، ناوبری و تعامل واقعی روی Samsung Galaxy A53 هنوز توسط مالک محصول انجام/ثبت نشده است. هیچ ادعای Device QA یا Release جدید وجود ندارد.
+- تصمیم انتشار: تا دریافت نتیجه تست گوشی و تعیین تکلیف PR #42، نسخه Preview جدید منتشر نمی‌شود.
