@@ -1,7 +1,7 @@
 from pathlib import Path
 import argparse, shutil, sys
 ROOT=Path(__file__).resolve().parents[1]
-FILES=["index.html","mt.js","dashboard.js","planner.js","sleep.js","habits.js","workouts.js","workout-store.js","backup.js","workout-ui.js","manifest.webmanifest","sw.js","icon.svg"]
+FILES=["index.html","mt.js","dashboard.js","planner.js","sleep.js","trade.js","habits.js","workouts.js","workout-store.js","backup.js","workout-ui.js","manifest.webmanifest","sw.js","icon.svg"]
 SRC=ROOT/'web'; DST=ROOT/'app/src/main/assets'
 p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');a=p.parse_args();bad=[]
 for n in FILES:

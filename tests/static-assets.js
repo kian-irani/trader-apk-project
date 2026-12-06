@@ -540,6 +540,12 @@ assert.match(sleepUi, /\$\('sleepReminder'\)\.onchange/,
 const autoJournalPolicySource = fs.readFileSync('app/src/main/java/ir/trader/journal/AutoJournalSettings.java', 'utf8');
 
 assert.equal(html, fs.readFileSync('web/index.html', 'utf8'), 'Android WebView assets must mirror the canonical web app exactly');
+const webTradeRules = fs.readFileSync('web/trade.js', 'utf8');
+const androidTradeRules = fs.readFileSync('app/src/main/assets/trade.js', 'utf8');
+assert.equal(androidTradeRules, webTradeRules, 'Web and Android TradeRules must remain byte-identical');
+const tradeSyncSource = fs.readFileSync('scripts/sync_web_to_android.py', 'utf8');
+assert.match(tradeSyncSource, /FILES=.*"trade\\.js"/, 'trade.js must be included in canonical Web-to-Android asset synchronization');
+
 assert.match(autoJournalPolicySource, /return listenerPermissionGranted && isEnabled\(preferenceReader\)/,
   'MT5 ingestion must require both listener permission and explicit consent');
 assert.match(androidShell, /putBoolean\(AutoJournalSettings\.CONSENT_KEY, true\)[\s\S]*?putBoolean\("auto_journal", enabled\)/,

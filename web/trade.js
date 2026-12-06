@@ -33,7 +33,7 @@
     if (!finite(risk) || risk <= 0 || risk > 100) {
       return { ok: false, error: 'ریسک باید بیشتر از صفر و حداکثر ۱۰۰ درصد باشد.' };
     }
-    if (!finite(planR) || (input.planRProvided === true && planR <= 0)) {
+    if (!finite(planR) || (input.planR != null && planR <= 0)) {
       return { ok: false, error: 'Plan R باید خالی یا عدد مثبت باشد.' };
     }
     if (resultR !== null && !finite(resultR)) {
