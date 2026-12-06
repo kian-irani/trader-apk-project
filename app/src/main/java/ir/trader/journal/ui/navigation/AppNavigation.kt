@@ -19,6 +19,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
@@ -32,6 +35,12 @@ import ir.trader.journal.data.TraderAppContainer
 import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.ui.onboarding.OnboardingScreen
 import ir.trader.journal.ui.onboarding.SettingsScreen
+import ir.trader.journal.ui.planner.ChecklistScreen
+import ir.trader.journal.ui.planner.PlannerScreen
+import ir.trader.journal.ui.planner.TodayScreen
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZoneId
 import kotlinx.coroutines.launch
 
 @Composable
@@ -41,6 +50,20 @@ fun AppNavigation(container: TraderAppContainer) {
     val current = AppDestination.fromRoute(backStackEntry?.destination?.route)
     val settings by container.settings.settings.collectAsState(initial = AppSettings())
     val scope = rememberCoroutineScope()
+    val zoneId = remember(settings.timezoneId) { ZoneId.of(settings.timezoneId) }
+    val today = LocalDate.now(zoneId)
+    var selectedDate by remember(settings.timezoneId) { mutableStateOf(today) }
+    val tasksFlow = remember(container) { container.plannerRepository.observeTasks() }
+    val tasks by tasksFlow.collectAsState(initial = emptyList())
+    val selectedStatusesFlow = remember(container, selectedDate) {
+        container.plannerRepository.observeStatuses(selectedDate.toEpochDay())
+    }
+    val selectedStatuses by selectedStatusesFlow.collectAsState(initial = emptyList())
+    val todayStatusesFlow = remember(container, today) {
+        container.plannerRepository.observeStatuses(today.toEpochDay())
+    }
+    val todayStatuses by todayStatusesFlow.collectAsState(initial = emptyList())
+    val currentMinuteOfDay = LocalTime.now(zoneId).toSecondOfDay() / 60
 
     LaunchedEffect(settings.hasCompletedOnboarding, current) {
         if (settings.hasCompletedOnboarding && current == AppDestination.ONBOARDING) {
@@ -120,7 +143,39 @@ fun AppNavigation(container: TraderAppContainer) {
                     },
                 )
             }
-            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS).forEach { destination ->
+            composable(AppDestination.TODAY.route) {
+                TodayScreen(
+                    tasks = tasks,
+                    statuses = todayStatuses,
+                    date = today,
+                    localeTag = settings.localeTag,
+                    currentMinuteOfDay = currentMinuteOfDay,
+                    onOpenPlanner = { navController.navigate(AppDestination.PLANNER.route) },
+                )
+            }
+            composable(AppDestination.PLANNER.route) {
+                PlannerScreen(
+                    tasks = tasks,
+                    statuses = selectedStatuses,
+                    selectedDate = selectedDate,
+                    localeTag = settings.localeTag,
+                    onDateChange = { selectedDate = it },
+                    onSaveTask = { task -> scope.launch { container.plannerRepository.saveTask(task) } },
+                    onDeleteTask = { id -> scope.launch { container.plannerRepository.deleteTask(id) } },
+                    onStatusChange = { status -> scope.launch { container.plannerRepository.saveStatus(status) } },
+                )
+            }
+            composable(AppDestination.CHECKLIST.route) {
+                ChecklistScreen(
+                    tasks = tasks,
+                    statuses = selectedStatuses,
+                    selectedDate = selectedDate,
+                    localeTag = settings.localeTag,
+                    onDateChange = { selectedDate = it },
+                    onStatusChange = { status -> scope.launch { container.plannerRepository.saveStatus(status) } },
+                )
+            }
+            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST).forEach { destination ->
                 composable(destination.route) {
                     DestinationPlaceholder(
                         destination = destination,
