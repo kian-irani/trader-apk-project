@@ -681,3 +681,21 @@
 - سند Data Model/User Guide/Privacy مستقل در فهرست فعلی این مخزن وجود ندارد؛ بنابراین تغییری برای آن‌ها لازم نبود. سیاست داده و حریم خصوصی فعلی تغییر نکرده است.
 - آخرین Release واقعی در GitHub بر اساس زمان انتشار `v0.7.0-preview.1` است؛ `v0.26.0-preview.2` نیز Release قبلی و immutable است. هیچ Preview مربوط به Native UX منتشر نشده.
 - Handoff و SHAهای معتبر CI در بخش‌های بالاتر همین Plan ثبت شده‌اند؛ وضعیت PR و main باید در شروع نشست بعد دوباره از GitHub خوانده شود.
+
+
+## Handoff نهایی ادامه — 2026-12-06 08:31 UTC
+
+- Branch: `feat/native-ux-finalization`.
+- PR #42: Open، غیر Draft، هنوز ادغام نشده؛ HEAD فعلی `9fbef5b9e21c8fc648412e6f0ee65c9d4ae46d55`.
+- main: `29318e9f068b1bf5799a5e889869e4fac542a417`.
+- Compare فعلی: `diverged`، شاخه PR برابر ۴۸ commit جلو و ۱ commit عقب؛ merge-base=`6efeb920fc415b56e4c802d9ad5eb8abb0c9157e`؛ `mergeable=false`.
+- CI معتبر کد/تست: SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f` — JavaScript `47627119581` PASS، Android Debug `47627119548` PASS، Web PWA `47627119527` PASS، CodeQL `47627119508` PASS.
+- CI برای HEAD مستنداتی `9fbef5b9...` در لحظه بررسی هنوز run ثبت نکرده است؛ باید بعد از sync branch و روی HEAD نهایی اجرا/تأیید شود.
+- Commitهای مستندات این ادامه: `c17eb22a08c59dd7b8c114696f06f6da7e4f461b`، `e8139d288e91a30ad98a2383c9d7db3ba67e1d32`، `8c0b0b6a6faaad41a75620d617ea88c46d6a5b6b`، `7dfa6a3edf079701fe7e73bc7d1e528cce8e37b1`، `7c6256d2a7a5fe7441ea912e0900574e9d5b5d2d`، `da44ead7d7497926e222427c8afddc0b69af67bc`، `70a0518f6e0e40514452b88829f83ac4317436ab`، `fa2f1f20c5928391d5d3f4bdf6cfd6adab5e697a`، `fd1abb8f5e1750f416825276252e4dedb6ec2899`، `7ca649949e5f16f55eb17c31ee1f5c7685ca8531` و `9fbef5b9e21c8fc648412e6f0ee65c9d4ae46d55`.
+- Full documentation sync completed: Plan, Master Roadmap, Project Status, Features, Architecture, Build/Test, README English/Persian, README-APK, Changelog and release notes reviewed. Files affected were updated; phase release notes unchanged because published releases remain immutable and PR #42 has no Preview. No separate Data Model/User Guide/Privacy document exists in the repository tree.
+- `README-APK.md` now explicitly labels old build instructions obsolete and points to supported GitHub Actions workflows; README bilingual status now distinguishes PR #42 from published APK.
+- GitHub PR #42 and Issue #32 received status comments; PR remains open.
+- Device QA remains owner action; no new APK Preview, no merge, no claim of device testing.
+
+### Exact next action
+Create a safe merge commit that has both PR head and main as parents only after building and inspecting a merged Git tree that preserves all nine files changed by PR #43 and the newer PR #42 edits. Then update the feature branch with a lease/expected SHA, verify the PR diff and mergeability, and wait for all four required CI workflows on the resulting exact HEAD. If a lossless merged tree cannot be proven, stop and keep PR #42 open; do not force-update or discard either side. Device QA on target phone remains a separate release gate.
