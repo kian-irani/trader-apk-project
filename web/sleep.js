@@ -13,18 +13,23 @@
     const quality=x.quality===null||x.quality===undefined||x.quality===''?null:Number(x.quality);
     if(bedtime===null||(x.wakeTime!==null&&x.wakeTime!==undefined&&wakeTime===null))return null;
     if(quality!==null&&(!Number.isInteger(quality)||quality<1||quality>5))return null;
-    const duration=wakeTime===null?null:durationMinutes(bedtime,wakeTime);
-    if(wakeTime!==null&&duration===null)return null;
+    let duration=wakeTime===null?null:durationMinutes(bedtime,wakeTime);
+    if(wakeTime!==null&&duration===null&&x.source!=='health_connect')return null;
     const entry={bedtime,wakeTime,durationMinutes:duration,quality,notes:String(x.notes||'').trim().slice(0,200)};
     if(x.source==='health_connect'){
       const sourceId=String(x.sourceId||'').trim(),startEpochMs=Number(x.startEpochMs),endEpochMs=Number(x.endEpochMs);
-      if(!sourceId||!Number.isFinite(startEpochMs)||!Number.isFinite(endEpochMs)||endEpochMs<=startEpochMs)return null;
+      const startOffsetSeconds=x.startOffsetSeconds,endOffsetSeconds=x.endOffsetSeconds;
+      const elapsedMs=endEpochMs-startEpochMs,actualDuration=Math.round(elapsedMs/60000);
+      if(!sourceId||sourceId.length>200||!Number.isFinite(startEpochMs)||!Number.isFinite(endEpochMs)
+        ||endEpochMs<=startEpochMs||elapsedMs>24*60*60*1000||actualDuration<1||actualDuration>1440
+        ||!Number.isInteger(startOffsetSeconds)||!Number.isInteger(endOffsetSeconds)
+        ||Math.abs(startOffsetSeconds)>64800||Math.abs(endOffsetSeconds)>64800)return null;
       entry.source='health_connect';entry.sourceId=sourceId;
       entry.sourcePackage=String(x.sourcePackage||'').slice(0,200);
       entry.startEpochMs=startEpochMs;entry.endEpochMs=endEpochMs;
-      entry.startOffsetSeconds=Number.isInteger(x.startOffsetSeconds)?x.startOffsetSeconds:null;
-      entry.endOffsetSeconds=Number.isInteger(x.endOffsetSeconds)?x.endOffsetSeconds:null;
-      entry.timeZone=String(x.timeZone||'Asia/Tehran').slice(0,64);
+      entry.startOffsetSeconds=startOffsetSeconds;entry.endOffsetSeconds=endOffsetSeconds;
+      entry.timeZone=String(x.timeZone||'').slice(0,64);
+      entry.durationMinutes=actualDuration;
     }
     return entry;
   }
@@ -68,17 +73,41 @@
     data[date]=normalizeEntry(Object.assign({},current,{quality:q,notes:notes===undefined?current.notes:notes}));
     return {ok:true,log:data,date,entry:data[date]};
   }
+  function localParts(epochMs,offsetSeconds){
+    if(!Number.isFinite(epochMs)||!Number.isInteger(offsetSeconds)||Math.abs(offsetSeconds)>64800)return null;
+    const date=new Date(epochMs+offsetSeconds*1000);
+    if(!Number.isFinite(date.getTime()))return null;
+    return {date:date.toISOString().slice(0,10),minute:date.getUTCHours()*60+date.getUTCMinutes()};
+  }
+  function mapHealthConnectSession(row){
+    const x=row&&typeof row==='object'?row:{};
+    const startEpochMs=Number(x.startEpochMs),endEpochMs=Number(x.endEpochMs);
+    const startOffsetSeconds=x.startOffsetSeconds,endOffsetSeconds=x.endOffsetSeconds;
+    const elapsedMs=endEpochMs-startEpochMs,elapsedMinutes=Math.round(elapsedMs/60000);
+    const start=localParts(startEpochMs,startOffsetSeconds),end=localParts(endEpochMs,endOffsetSeconds);
+    const sourceId=String(x.sourceId||'').trim();
+    if(!sourceId||sourceId.length>200||!start||!end||endEpochMs<=startEpochMs
+      ||elapsedMs>24*60*60*1000||elapsedMinutes<1||elapsedMinutes>1440)return null;
+    return {
+      date:start.date,bedtime:start.minute,wakeTime:end.minute,
+      sourceId,sourcePackage:String(x.sourcePackage||'').slice(0,200),
+      startEpochMs,endEpochMs,startOffsetSeconds,endOffsetSeconds,
+      quality:null,notes:''
+    };
+  }
   function importSessions(log,sessions){
     const data=log&&typeof log==='object'&&!Array.isArray(log)?Object.assign({},log):{};
     const rows=Array.isArray(sessions)?sessions.slice():[];
     let imported=0,duplicates=0,conflicts=0,invalid=0;
-    rows.sort((a,b)=>(Number(b&&b.endEpochMs)-Number(b&&b.startEpochMs))-(Number(a&&a.endEpochMs)-Number(a&&a.startEpochMs)));
+    rows.sort((a,b)=>Number(b&&b.startEpochMs)-Number(a&&a.startEpochMs));
     for(const row of rows){
-      const date=String(row&&row.date||''),entry=normalizeEntry(Object.assign({},row,{source:'health_connect'}));
-      if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!entry||entry.wakeTime===null){invalid++;continue}
+      const mapped=mapHealthConnectSession(row);
+      const date=mapped?mapped.date:'';
+      const entry=mapped?normalizeEntry(Object.assign({},mapped,{source:'health_connect'})):null;
+      if(!entry||entry.wakeTime===null){invalid++;continue}
       const existingEntries=Object.values(data).map(normalizeEntry).filter(Boolean);
       if(existingEntries.some(x=>x.source==='health_connect'&&x.sourceId===entry.sourceId)){duplicates++;continue}
-      if(existingEntries.some(x=>x.source==='health_connect'&&x.startEpochMs<entry.endEpochMs&&x.endEpochMs>entry.startEpochMs)){duplicates++;continue}
+      if(existingEntries.some(x=>x.source==='health_connect'&&x.startEpochMs<entry.endEpochMs&&x.endEpochMs>entry.startEpochMs)){conflicts++;continue}
       if(data[date]&&normalizeEntry(data[date])){conflicts++;continue}
       data[date]=entry;imported++;
     }
@@ -99,7 +128,7 @@
     const minutes=rows.map(x=>x.entry.durationMinutes),qualities=rows.map(x=>x.entry.quality).filter(x=>x!==null);
     return {recordedDays:rows.length,averageMinutes:minutes.length?Math.round(minutes.reduce((a,b)=>a+b,0)/minutes.length):null,averageQuality:qualities.length?Math.round(qualities.reduce((a,b)=>a+b,0)/qualities.length*10)/10:null};
   }
-  const api={validMinute,preBedReminderStart,durationMinutes,normalizeEntry,startSleep,getOpenEntry,recordWake,saveManual,setQuality,importSessions,latestEntry,history,weeklySummary};
+  const api={validMinute,preBedReminderStart,durationMinutes,normalizeEntry,startSleep,getOpenEntry,recordWake,saveManual,setQuality,localParts,mapHealthConnectSession,importSessions,latestEntry,history,weeklySummary};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.Sleep=api;
 })(typeof window!=='undefined'?window:this);
