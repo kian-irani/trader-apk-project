@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 
 const htmlPath = 'app/src/main/assets/index.html';
 const html = fs.readFileSync(htmlPath, 'utf8');
+const webHtml = fs.readFileSync('web/index.html', 'utf8');
 const androidShell = fs.readFileSync('app/src/main/java/ir/trader/journal/MainActivity.java', 'utf8');
 const nativeDashboard = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeDashboard.java', 'utf8');
 const nativePlanner = fs.readFileSync('app/src/main/java/ir/trader/journal/NativePlannerDashboard.java', 'utf8');
@@ -415,10 +416,10 @@ assert.match(androidShell, /public boolean notificationsAllowed\(\)/,
   'Settings must read the real Android notification permission state');
 assert.match(androidShell, /public void setAutoJournalEnabled\(boolean enabled\)/,
   'Native bridge must persist the Auto Journal ingestion switch');
-assert.match(mtListenerSource, /getBoolean\("auto_journal", true\)/,
-  'MT5 listener must stop collecting notifications when Auto Journal is disabled');
-assert.match(webHtml, /Native\.setAutoJournalEnabled\(!cfg\.mtoff\)/,
-  'Auto Journal UI preference must synchronize with native notification ingestion');
+assert.match(mtListenerSource, /AutoJournalSettings\.isEnabled\([\s\S]*?getBoolean\("auto_journal", false\)/,
+  'MT5 listener must require explicit consent and default to no ingestion');
+assert.doesNotMatch(webHtml, /Native\.setAutoJournalEnabled\(!cfg\.mtoff\)/,
+  'WebView startup must not write Auto Journal state or silently grant consent');
 assert.match(webHtml, /function refreshSettingsStatus\(/,
   'Settings permission statuses must refresh after returning from Android settings');
 
