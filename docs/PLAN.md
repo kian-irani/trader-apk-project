@@ -1019,3 +1019,19 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Limitations:** no physical-device QA; Debug APK is not a signed production release; other Native destinations remain placeholders.
 - **Next milestone:** NATIVE-05 — Today dashboard, Planner, Calendar view and Checklist.
 
+
+
+## Latest handoff — NATIVE-05 dashboard, planner, calendar and checklist (2026-12-06)
+
+- **Milestone:** NATIVE-05 — P0 — implementation and code-head validation complete; merge/main verification pending.
+- **Predecessor:** NATIVE-03 merged through PR #66 at main SHA `44d74191d0a5624d5202380b8b1ee1a933bdd4d0`; post-merge Android/Room CI run 47683957212 and CodeQL run 47683957203 passed.
+- **Branch / PR:** `native/native-05-dashboard-planner`, [PR #68](https://github.com/kian-irani/trader-apk-project/pull/68), against main.
+- **Code head validated:** `e3c6ef63d70c9219d5c6a52123c8951f2cdac9c8`.
+- **Delivered:** Native Compose Today dashboard with daily progress and next-action selection; Planner with create/edit/delete, date/week/month selection, optional time/duration/priority and weekly recurrence; Checklist with per-task/per-day PLANNED/STARTED/DONE/SKIPPED state; shared domain scheduling functions with recurrence-mask and start-date rules.
+- **Persistence:** uses existing `PlannerRepository` and Room v1 `PlannerTask`/`DailyTaskStatus`; no schema migration, new runtime dependency, network access or broker functionality.
+- **Tests:** Domain tests cover recurrence masks, start-date boundaries, one-off/disabled tasks, day summaries, progress and next-action ordering. Compose tests cover task create/edit/delete, week navigation, checklist status and Today progress.
+- **CI evidence:** PR workflow run 47685873245 PASS on the exact code head: Android unit/Compose tests, `lintDebug`, `assembleDebug`, Room schema preflight, Native privacy guardrails, legacy JavaScript regression, workflow consistency validation and actionlint. Artifacts: Android Unit Test Report 16002268785; Android Lint Report 16001839759; Debug APK 16002248893.
+- **Root cause/fix:** first PR CI had 1 failing Compose test out of 33 because the expected Checklist semantics tag differed from the UI tag. The tag was corrected; the rerun passed. This was a test-selector mismatch, not a production persistence/scheduling failure.
+- **Duplicate branch handling:** PR #67 was closed as superseded by PR #68 without merging. Its branch remains preserved for audit/recovery; no branch deletion was performed.
+- **Limitations:** no physical-device QA or signed release is claimed. Trading and Reports remain assigned to NATIVE-09/NATIVE-12; sleep/habits/reminders remain NATIVE-06.
+- **Next action:** validate the documentation-inclusive PR #68 head; inspect any failing step/log and fix root cause. Merge only after all required checks pass; then verify main CI and update this handoff with merge SHA and artifact evidence. Physical-device RTL, scrolling, accessibility and persistence QA remains Needs-User.
