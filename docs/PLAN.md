@@ -513,7 +513,7 @@
 - **Branch فعال:** `feat/android-native-ux-redesign`
 - **PR فعال:** [#33 — Android UX Redesign](https://github.com/kian-irani/trader-apk-project/pull/33)؛ باز و Draft، ادغام‌نشده.
 - **آخرین head کد:** `6eb981652caa9ef34c7332f448bbcf98e1897049` (PR #33).
-- **آخرین Commit مستندات همگام‌سازی‌شده پیش از این handoff:** `b0eae418c9a0ddc008bfdf90150082b05dc8e737`؛ Commit نهایی Plan پس از این به‌روزرسانی جایگزین می‌شود.
+- **آخرین Commit مستندات غیر از Plan:** `b0eae418c9a0ddc008bfdf90150082b05dc8e737` (README.fa)؛ Plan در همین handoff با commit جدید ثبت می‌شود.
 - **PR فعال:** #33 باز و Draft است؛ ادغام نشده.
 - **Native dashboards موجود در شاخه:** Home، Planner، Checklist، Trading و Reports؛ هر پنج مقصد با Android Views پیاده شده‌اند و داده را از Bridgeهای فقط‌خواندنی می‌گیرند.
 - **محدودیت معماری:** فرم‌های CRUD، ثبت/ویرایش معامله، پوزیشن، گزارش تفصیلی و بخش‌های عادت/ورزش هنوز در WebView هستند؛ هیچ عملیات سفارش MT5 اضافه نشده است.
