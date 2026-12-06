@@ -340,3 +340,8 @@ Validated PR HEAD `b80ac0557281798988c6655e559d100abe8ec625`:
 - CodeQL — run `47630706566` PASS for Java/Kotlin and JavaScript/TypeScript.
 
 Artifact `TraderJournal-APK` ID `15978833930`, run `47630706582`, expires `2026-12-20T09:00:15Z`. It is an owner test artifact, not a release. Device QA still required: fresh install, existing-data upgrade, wizard resume/skip/edit, Settings navigation, permission grant/deny, MT5 listener off/on and data retention.
+
+
+## Health Connect sleep import (open PR #42)
+
+The development branch now supports optional, user-triggered import of the last 30 days of sleep sessions from Health Connect. It reads only sleep-session data, retains source provenance locally, deduplicates imports and preserves manual entries. Apps such as Samsung Health must sync their sleep data to Health Connect first. Background sync is not implemented. Device QA is pending; this is not yet in a published APK.
