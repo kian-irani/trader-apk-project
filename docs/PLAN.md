@@ -896,14 +896,27 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 
 ## SEC-01 — جلوگیری از افشای جزئیات خطای داخلی Health Connect
 
-- [ ] حذف الحاق مستقیم exception/error به پیام وضعیت قابل نمایش در WebView؛ خطاهای بررسی مجوز و خواندن خواب باید پیام عمومی و فارسی داشته باشند.
-- [ ] جزئیات فنی فقط در مسیر امن توسعه/لاگ کنترل‌شده باقی بمانند؛ هیچ متن exception یا stack trace به UI، JavaScript bridge یا داده کاربر ارسال نشود.
-- [ ] افزودن تست رگرسیون ایستا برای جلوگیری از بازگشت الگوی الحاق خطا به پیام UI و بررسی هر دو مسیر permission/read.
-- [ ] اجرای تست‌های مرتبط JavaScript/static، Android Debug/JUnit و CodeQL روی HEAD نهایی.
-- [ ] بررسی هشدارهای CodeQL ایجادشده در PR #42 و ثبت وضعیت دقیق هر هشدار؛ سبز بودن Workflow به‌تنهایی به معنی بسته‌شدن Alert نیست.
+- [x] حذف الحاق مستقیم exception/error به پیام وضعیت قابل نمایش در WebView؛ خطاهای بررسی مجوز و خواندن خواب باید پیام عمومی و فارسی داشته باشند.
+- [x] جزئیات فنی فقط در مسیر امن توسعه/لاگ کنترل‌شده باقی بمانند؛ هیچ متن exception یا stack trace به UI، JavaScript bridge یا داده کاربر ارسال نشود.
+- [x] افزودن تست رگرسیون ایستا برای جلوگیری از بازگشت الگوی الحاق خطا به پیام UI و بررسی هر دو مسیر permission/read.
+- [x] اجرای تست‌های مرتبط JavaScript/static، Android Debug/JUnit و CodeQL روی HEAD نهایی.
+- [ ] بررسی وضعیت نهایی هشدارهای CodeQL ایجادشده در PR #42 و ثبت وضعیت دقیق هر هشدار؛ سبز بودن Workflow به‌تنهایی به معنی بسته‌شدن Alert نیست.
 
 **فایل‌های هدف:** `app/src/main/java/ir/trader/journal/MainActivity.java`، `tests/static-assets.js` و در صورت نیاز `docs/BUILD_AND_TEST.md`.
 
 **معیار پذیرش:** هیچ داده خطای داخلی Health Connect به پیام UI یا JavaScript bridge نرسد؛ تست رگرسیون و Android Debug/JUnit موفق باشند؛ وضعیت CodeQL alertها با شواهد ثبت شود.
 
 **وضعیت آغاز:** هشدارهای CodeQL در PR #42 به `MainActivity.java`، حوالی فراخوانی `sendHealthConnectStatus` در خط 592، اشاره می‌کنند. دو مسیر خطا در بررسی مجوز و خواندن خواب، متن `error` را به پیام قابل نمایش اضافه می‌کنند. این تسک تا بررسی مجدد Alertها باز می‌ماند.
+
+
+### شواهد اجرای SEC-01 — 2026-12-06
+
+- Source/test HEAD: `5da9f31388771d350a3f0d6da118a56fa31b99a0`.
+- Code fix commit: `96c6c42594512b926e04c594ff9f2ca04180c11c`.
+- Regression test commit: `5da9f31388771d350a3f0d6da118a56fa31b99a0`.
+- JavaScript Tests run [47635144759](https://github.com/kian-irani/trader-apk-project/actions/runs/47635144759) — PASS.
+- Android Debug/JUnit/APK run [47635144795](https://github.com/kian-irani/trader-apk-project/actions/runs/47635144795) — PASS.
+- Web PWA Validation run [47635144746](https://github.com/kian-irani/trader-apk-project/actions/runs/47635144746) — PASS.
+- CodeQL run [47635144843](https://github.com/kian-irani/trader-apk-project/actions/runs/47635144843) — PASS for Java/Kotlin and JavaScript/TypeScript.
+- APK test artifact: `15981637160`, expires `2026-12-20T09:51:07Z`, digest `sha256:ef0389897af85a479bd87548c25df24470848463cdb79fc088ee798178a9a723`.
+- CodeQL review comments #8 and #9 had identified exception details flowing into Health Connect status messages. The affected UI callbacks now return fixed Persian messages. The connected GitHub interface exposes the successful workflow run but not the individual code-scanning alert lifecycle; do not claim alerts #8/#9 are dismissed or closed until their current state is verified in GitHub Security.
