@@ -14,6 +14,14 @@ public class MtQueuePolicyTest {
         assertTrue(MtQueuePolicy.isFull(MtQueuePolicy.MAX_PENDING + 1));
     }
 
+    @Test public void successfulCommitAcceptsEvent() {
+        assertEquals(MtQueuePolicy.AppendResult.ADDED, MtQueuePolicy.fromCommit(true));
+    }
+
+    @Test public void failedCommitReturnsVisibleStorageFailureState() {
+        assertEquals(MtQueuePolicy.AppendResult.STORAGE_FAILURE, MtQueuePolicy.fromCommit(false));
+    }
+
     @Test public void queueCapacityIsExplicitAndBounded() {
         assertEquals(500, MtQueuePolicy.MAX_PENDING);
     }
