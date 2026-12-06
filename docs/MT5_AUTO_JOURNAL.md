@@ -61,7 +61,7 @@ Limit: Android `SharedPreferences.commit()` reports success/failure but does not
 
 Close and position-modification events must not mutate a position unless candidate selection is unique:
 - A modification may use one exact previous-SL/TP candidate, one unique near candidate, or the sole matching open position. Multiple exact/near candidates are ambiguous and are not changed.
-- A close may use one unique exact-volume candidate, one unique larger-volume candidate for a partial close, or the sole matching position. Multiple candidates at the selected priority are ambiguous.
+- A close may use one unique exact-volume candidate or one unique larger-volume candidate for a partial close. Multiple candidates at the selected priority are ambiguous; an exit larger than every matching open volume is held for review rather than consuming a smaller position.
 - Zero-profit closes do not use profit sign as a direction filter; the direction and unique volume match still have to identify one position.
 - An ambiguous or unmatched close is held in the existing wait/review queue. It must not reduce open volume, create a closed-trade record, or contribute R/statistics.
 - A unique partial close reduces only the matched position's remaining volume.
