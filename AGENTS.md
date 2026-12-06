@@ -78,3 +78,20 @@ If documents disagree, do not silently guess: inspect source, tests and latest G
 - Follow the shared design system and preserve existing functional paths.
 - Verify empty, loading, success, error, disabled, permission-denied and reduced-motion states.
 - Do not claim physical-device QA when only source-level or emulator checks ran.
+
+
+## Resilient Task Execution Protocol (RTEP) — mandatory for long-running work
+
+The purpose of this protocol is to prevent a long chat response or mobile-app session from becoming the only place where project progress exists. It MUST NOT be used to reduce scope, skip tests, abandon tasks, or stop useful work merely to keep a chat responsive.
+
+- **Separate execution from narration.** Perform repository work in bounded, independently verifiable task units. Keep user-facing reports concise; do not stream large file dumps, full logs or repeated source excerpts into chat. Put detailed evidence in the repository and link to it.
+- **Checkpoint at durable boundaries.** Before starting a substantial task, record its ID, scope, acceptance criteria, affected paths and validation in `docs/PLAN.md`. After each meaningful completed unit, commit code/tests/docs and update the Plan with the exact commit, test status and remaining work.
+- **No false background-work claims.** A chat/app disconnect does not mean work continued. Never claim background execution, persistence in the model, or task completion unless repository/CI evidence confirms it.
+- **Recover from Git, not chat scrollback.** On resume, reread AGENTS and Skill, inspect default branch/active branch/PR/Actions, then recover the latest committed checkpoint from Plan and the relevant branch. Continue at the first incomplete acceptance criterion; do not restart completed work or silently drop unfinished work.
+- **Use task-sized commits.** Prefer one atomic commit per completed task or tightly coupled documentation batch. Keep work on a topic branch; never commit directly to main. Do not leave uncommitted changes at a handoff.
+- **Report at boundaries, not continuously.** Send a concise Persian report after every completed task; send a consolidated report after every three tasks and a separate phase report. During long tasks, report only at meaningful checkpoint boundaries. Do not wait for a user reply unless a real blocker or irreversible decision exists.
+- **Avoid chat-rendering overload.** Keep progress messages short (result, commit, tests/CI, PR, next action). Do not paste huge diffs, full logs, or entire documents. Use repository links and compact summaries. This is a communication mitigation, not a guarantee against client crashes.
+- **Keep work moving after a checkpoint.** Saving a checkpoint is not a stopping condition. Immediately continue to the next planned unit unless the user explicitly asks to stop or a genuine blocker prevents safe progress.
+- **Recovery acceptance.** Every unfinished task handoff must identify the last durable commit, exact file/function or workflow, completed criteria, failed/skipped tests, blocker, and one concrete next action.
+
+The protocol reduces loss of progress and chat rendering load, but cannot repair an OpenAI client/server defect or guarantee the Android app will remain stable. The repository is the durable source of truth.
