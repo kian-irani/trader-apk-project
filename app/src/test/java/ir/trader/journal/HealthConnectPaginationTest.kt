@@ -93,6 +93,19 @@ class HealthConnectPaginationTest {
     }
 
     @Test
+    fun propagatesPermissionRevocationDuringPaginationWithoutPartialImport() = runBlocking {
+        try {
+            HealthConnectPagination.readAllPages<Int> { token ->
+                if (token == null) HealthConnectPagination.Page(listOf(1), "second")
+                else throw SecurityException("sleep permission revoked")
+            }
+            fail("Expected permission revocation failure")
+        } catch (error: SecurityException) {
+            assertEquals("sleep permission revoked", error.message)
+        }
+    }
+
+    @Test
     fun supportsCancellationDuringPagination() = runBlocking {
         val job = launch {
             HealthConnectPagination.readAllPages<Int> { token ->
