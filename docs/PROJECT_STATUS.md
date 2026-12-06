@@ -195,3 +195,11 @@
 - The operational workflow is centralized in docs/AGENT_OPERATIONS.md and referenced by AGENTS.md, the delivery Skill, Plan, Build/Test and README.
 - The protocol requires task-sized checkpoints, compact chat reporting, atomic documentation commits, exact-SHA CI evidence and recovery from the latest committed Plan handoff.
 - This is repository process documentation, not an app runtime feature. It does not prevent ChatGPT client crashes or imply background execution.
+
+
+## Agent governance and efficient validation — 2026-12-06
+- Added `MASTER_PROJECT_INSTRUCTIONS.md` as a project-level collaboration charter; repository policy and operational references remain authoritative for repository work.
+- Formalized risk-based validation in `docs/AGENT_OPERATIONS.md` and `docs/BUILD_AND_TEST.md`: documentation-only changes do not trigger app builds, isolated changes use targeted suites, and full suites/builds are reserved for integration, high-risk or release gates.
+- This policy does not bypass required PR workflows or branch protection. Duplicate runs, unchanged reruns, redundant scanners and concurrent resource-heavy builds are discouraged.
+- PR #54 head `62b8ecea2586ae9867c7`: JavaScript Tests run `47642887443` PASS; Android Debug Build run `47642887396` PASS; CodeQL run `47642887415` PASS. These runs are associated with this exact commit SHA.
+- This is documentation/process work. No app runtime test or physical-device QA was required or claimed.
