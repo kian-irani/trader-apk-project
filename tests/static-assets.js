@@ -205,7 +205,7 @@ assert.match(html, /finally\{nativePlannerUpdatePending=false;syncNativePlanner\
   'native planner completion must update the cached snapshot after persisting');
 assert.match(html, /S=rows\.map\(x=>\{const key=Planner\.taskKey\(x\);return\[x\[0\],x\[2\],x\[4\],x\[3\],x\[1\],key,Planner\.normalizeStatus/,
   'the planner snapshot must carry a stable task key and normalized status');
-assert.match(androidShell, /new NativeChecklistDashboard\(this, \(\) -> openChecklistDetails\(\)\)/,
+assert.match(androidShell, /new NativeChecklistDashboard\(this, \(\) -> openChecklistDetails\(\),/ ,
   'the Checklist destination must render a dedicated native dashboard');
 assert.match(androidShell, /public void checklist\(String json\)/,
   'the native checklist bridge must accept a bounded read-only snapshot');
