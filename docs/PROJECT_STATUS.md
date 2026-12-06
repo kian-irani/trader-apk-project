@@ -1,5 +1,18 @@
 ## Verified development checkpoint — 2026-12-06
 
+- Current main: fb817a050e452a8ff429c9761d0556592be76e08.
+- PR #61 merged: Native Room/DataStore foundation.
+- Main CI on exact merge SHA: Android Debug + JUnit run 47672351268 PASS; JavaScript Tests 47672351230 PASS; CodeQL 47672351232 PASS.
+- PR #61 exact-head checks: Android 47672007908 PASS; JavaScript 47672007910 PASS; CodeQL 47672008134 PASS.
+- Build task completed: clean testDebugUnitTest assembleDebug; 50 actionable Gradle tasks; BUILD SUCCESSFUL.
+- Room schema v1 is committed and matches the generated CI snapshot byte-for-byte (Git blob SHA d6a158bd3cd8c0a3318d4e0933e9f9ab6aa4ee24).
+- Main Debug APK artifact: 15997556913; local APK SHA-256: 99c13cc5615b864fb70d2a4da29dcb0b192fa9873bbc08c31ca86d9aba1aabc5.
+- NATIVE-04 is Done. NATIVE-03 is the next P0 task. No physical-device QA or signed release is claimed.
+
+---
+
+## Verified development checkpoint — 2026-12-06
+
 - Current canonical main: 9440a7642e8a780fc4aa618af88816b88dfb443e.
 - Main CI on that exact SHA: Android Debug run 47669531566 PASS; JavaScript Tests 47669531622 PASS; CodeQL 47669531632 PASS.
 - Active topic branch: native/native-04-data-layer.
