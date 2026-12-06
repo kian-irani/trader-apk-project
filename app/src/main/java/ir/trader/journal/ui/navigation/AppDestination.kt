@@ -5,6 +5,7 @@ enum class AppDestination(
     val label: String,
     val glyph: String,
 ) {
+    ONBOARDING("onboarding", "راه‌اندازی", "◈"),
     TODAY("today", "امروز", "⌂"),
     PLANNER("planner", "برنامه", "▦"),
     CHECKLIST("checklist", "چک‌لیست", "✓"),
