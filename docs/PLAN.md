@@ -514,16 +514,12 @@
 
 ## وضعیت نشست و تحویل به ایجنت بعدی
 
-- **آخرین main:** `53a0e5abf8a6df9ccee90bf2e222bce66c5e51bc` (ادغام PR #37).
-- **آخرین ادغام:** PR #37 (مستندات شواهد Deploy) با squash merge؛ Commit بالا.
-- **شاخه فعال این نشست:** `feat/phase07-workout-storage-integration`؛ از main بالا ساخته شد.
-- **PRهای باز پس از ممیزی:** #33 (بازطراحی Android، Draft و نیازمند همگام‌سازی)، #23 (زمان‌بندی یادآور تمرین، نیازمند بررسی)، #37 ادغام شده. PR #35 به‌عنوان تکراری با #36 بسته شد.
-- **وضعیت صفحات وب:** Deploy run `47586006365` موفق؛ Artifact `15960486807`; URL اعلام‌شده https://kian-irani.github.io/trader-apk-project/؛ دریافت مستقل HTTP و QA نصب/offline هنوز تأیید نشده است.
-- **CI روی main جدید:** JavaScript run `47586410745` PASS؛ Android Debug run `47586410807` PASS؛ CodeQL run `47586410792` هنگام آغاز این کار در حال اجرا بود و نتیجه نهایی باید بررسی شود.
-- **PHASE 07.1:** در main قبلاً ادغام شده؛ تیک قدیمی Plan اصلاح شد.
-- **PHASE 07.2:** در PR #27/merge commit `3fdc7a08406efbb526c1dce6f423ad6b40b49862` ادغام شده؛ تیک/شواهد Plan مرجع است.
-- **یافته اصلی PHASE 07.3:** شاخه قدیمی `feat/phase07-workout-storage` شامل `workout-store.js` و تست مستقل است اما ماژول در `workout-ui.js` مصرف نمی‌شود، در index بارگذاری نشده و در منبع canonical `web/` وجود ندارد؛ بنابراین پیاده‌سازی قبلی کامل نیست و شاخه قدیمی ۶ commit جلو/۳ commit عقب main است. از آن به‌عنوان مرجع کد استفاده شود، نه ادغام کور.
-- **تسک جاری:** PHASE 07.3، اتصال واقعی ذخیره‌سازی نسخه‌دار/اتمی به UI، شروع با بازبینی کد و تست موجود؛ سپس 07.4 Backup/Restore.
-- **فایل‌های مورد بررسی:** `web/index.html`, `web/workout-ui.js`, `web/workouts.js`, `web/sw.js`, `scripts/sync_web_to_android.py`, `tests/workout-ui.js`, `tests/static-assets.js`.
-- **محدودیت‌های باز:** Device QA Android و تست بصری هنوز انجام نشده؛ GitHub Pages URL از مرورگر جست‌وجوی فعلی قابل دریافت نبود؛ PR #33 به‌علت base قدیمی mergeable نیست.
-- **اقدام دقیق بعدی:** پیاده‌سازی Store در `web/workout-store.js` و اتصال آن به `WorkoutUI.init` با حفظ localStorage موجود؛ تست‌های unit/integration قبل و بعد؛ sync به Android mirror؛ سپس PR و CI.
+- **آخرین main:** `53a0e5abf8a6df9ccee90bf2e222bce66c5e51bc`; PR #37 مستندات Deploy با موفقیت ادغام شد.
+- **شاخه فعال:** `feat/phase07-workout-storage-integration`.
+- **PR فعال:** #38 — https://github.com/kian-irani/trader-apk-project/pull/38 ؛ head فعلی پیش از این Plan update: `15934621831f022e672585379a5bf66736f5d8f6`; ۱۳ فایل تغییر کرده؛ mergeable=true.
+- **تغییرات PHASE 07.3:** ماژول canonical `web/workout-store.js` با schema version 1، migration از کلیدهای قبلی، validation ارجاع‌ها، write-ahead journal، rollback و recovery اضافه شد. UI اکنون از repository استفاده می‌کند و دیگر سه Store را مستقل نمی‌نویسد. فایل به Android mirror و Service Worker اضافه شد.
+- **تست‌های جدید:** `tests/workout-store.js` برای migration، invalid JSON/shape، duplicate ID، dangling reference، نسخه آینده، quota rollback، بازیابی journal و repository adapter؛ static assertions برای script order، cache و parity؛ JavaScript CI اجرای این suite را اضافه کرد.
+- **وضعیت اعتبارسنجی PR38:** CI هنوز در GitHub برای head اولیه ظاهر نشده بود؛ پس از ثبت این handoff، head جدید و workflowهای PR را بررسی کن. تا موفقیت JavaScript، Android، CodeQL و Web PWA هیچ checkbox تکمیل نشود.
+- **محدودیت Backup:** کلیدهای ورزش و schema هنوز در Backup allowlist نیستند؛ PHASE 07.4 باز و مانع انتشار Preview فاز 07 است.
+- **محدودیت QA:** Device QA روی Android و نصب/آفلاین PWA هنوز انجام نشده است.
+- **اقدام دقیق بعدی:** دریافت نتیجه CI برای PR38؛ بررسی کامل لاگ هر شکست؛ در صورت سبز بودن تمام checkها، ادغام و تأیید main CI. سپس PHASE 07.4: Backup/Restore امن با سازگاری backup قدیمی و تأیید سازگار با WebView.
