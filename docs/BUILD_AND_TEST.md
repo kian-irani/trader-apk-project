@@ -6,7 +6,7 @@
 
 **Current main is still legacy:** Java + WebView, compileSdk 35, targetSdk 34, minSdk 26. CI installs Gradle 8.13 and JDK 17 directly. Do not describe the current main APK as the completed Native product.
 
-**PR #42 candidate:** HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e; Kotlin plugin 2.3.0, AGP 8.13.0, compileSdk 36, targetSdk 34, minSdk 26. It has seven JVM/JUnit test files and Android CI runs testDebugUnitTest before assembleDebug, but remains WebView-backed and does not use Compose.
+**PR #42 candidate:** HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e; Kotlin plugin 2.3.0, AGP 8.13.0, compileSdk 36, targetSdk 34, minSdk 26. It has seven JVM/JUnit test files and Android CI runs testDebugUnitTest before assembleDebug. Its JavaScript workflow adds trade.js, bringing the Node suite count to eleven. The branch remains WebView-backed and does not use Compose.
 - JavaScript Tests #47655950214 — PASS
 - Android Debug/JUnit/APK #47655950183 — PASS
 - Web PWA Validation #47655950184 — PASS

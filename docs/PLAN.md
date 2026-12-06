@@ -738,7 +738,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-0
 - Issue #53 مربوط به PWA است و به‌علت Deferred بودن وب، خارج از مسیر محصول باقی می‌ماند.
 
 ### اسناد و اعتبارسنجی
-- اسناد بررسی/همگام‌شده: PLAN، MASTER_ROADMAP، PROJECT_STATUS، ARCHITECTURE، BUILD_AND_TEST، README انگلیسی/فارسی و CHANGELOG؛ ADR-0001 اضافه شد.
+- اسناد بررسی/همگام‌شده: PLAN، MASTER_ROADMAP، PROJECT_STATUS، ARCHITECTURE، FEATURES، PRODUCT_SCOPE، DESIGN_SYSTEM، BUILD_AND_TEST، README و README-APK انگلیسی/فارسی و CHANGELOG؛ ADR-0001 اضافه شد.
 - اسناد FEATURES و PRODUCT_SCOPE قبلاً با Native Reset هم‌راستا شده‌اند و در این تسک تغییر محتوایی نیاز نداشتند.
 - تغییرات این تسک مستنداتی‌اند؛ تست Runtime و Device QA اجرا نشده‌اند. PR CI تازه روی HEAD جدید معیار اعتبارسنجی است.
 - Branch: docs/native-android-product-reset؛ آخرین SHA اعتبارسنجی‌شده پیش از این Commit برابر 4fe4a12f43ca11d21b7fffd8bc9579961ec30db7 است. این Commit مستندات FEATURES، PRODUCT_SCOPE، ROADMAP، DESIGN_SYSTEM، PROJECT_STATUS، BUILD_AND_TEST و PLAN را همگام می‌کند؛ CI را روی HEAD جدید بررسی کن، سپس در صورت سبز بودن همه checkها PR #55 را ادغام و CI روی main را بررسی کن.
