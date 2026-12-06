@@ -867,3 +867,17 @@ Test artifact `TraderJournal-APK`, ID `15980755663`, run `47632870147`, expires 
 - [ ] Android Debug/JUnit/CodeQL and static regression tests pass; device QA verifies RTL, switch persistence and permission return flow.
 
 Tracking: [Issue #47](https://github.com/kian-irani/trader-apk-project/issues/47). This follow-up exists because Settings currently has a dedicated route but is still WebView-rendered in APK. It is not complete until Native UI replaces it.
+
+
+## UX-SET-03 implementation — Native Settings dashboard — 2026-12-06
+
+- [x] Added `NativeSettingsDashboard.java`; Android section 10 now hides WebView and shows a fully native RTL Settings screen. Web/PWA retains its HTML Settings fallback.
+- [x] Native cards expose app notification permission, MT5 Notification Listener permission, Auto Journal switch, Health Connect READ_SLEEP status, foreground auto-sync switch and sleep import.
+- [x] Added real actions for Android Notification Listener settings, POST_NOTIFICATIONS request, Health Connect settings/import, onboarding review, market/risk and sleep settings.
+- [x] Native switches persist first to SharedPreferences and synchronize WebView config; WebView startup reads Native preferences to avoid stale localStorage overriding native settings.
+- [x] Onboarding visibility fix: fresh-install wizard now brings WebView above native Home before hiding native toolbar/bottom navigation; finish/skip restores Native Home.
+- [x] CI on HEAD `a74a2e689cc5454c83b0c389984139202897d3aa`: JS `47634124197` PASS; Android Debug/JUnit/APK `47634124189` PASS; Web PWA `47634124208` PASS; CodeQL `47634124188` PASS.
+- [x] Test APK artifact `15980692770`, run `47634124189`, expires `2026-12-20T09:39:30Z`, digest `sha256:84acc5b164faf5b5cfde3bbb410ef540de3a71b1f2e354e3e5db210a672fd58b`.
+- [ ] Physical-device QA for Settings switches, permission return, fresh onboarding, and RTL remains open.
+
+Issue #47 remains open until target-device QA. PR #42 is not merged and no public Preview was released.
