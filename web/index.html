@@ -594,6 +594,7 @@ function goSection(i){
  if(i===1)syncNativeChecklist();
  if(i===2)syncNativeTrading();
  if(i===5)syncNativeReports();
+ if(i===7)syncNativePlanner();
 }
 GROUPS.forEach((g,i)=>{const b=mk('button','',g.name);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>{const target=g.sections[0];history.pushState(target,'');goSection(target)};$('nav').appendChild(b)});
 SECTION_NAMES.forEach((n,i)=>{const b=mk('button','',n);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>goSection(i);$('subnav').appendChild(b)});
@@ -604,11 +605,14 @@ function syncNativeDashboard(){
  const data={clock:read('clock'),date:read('todayDate'),market:read('state'),nextLabel:read('nextLabel'),nextTitle:read('nextTitle'),nextTime:read('nextTime'),sleep:read('sumSleep'),activities:read('sumActivities'),session:read('sumSession'),sleepState:read('sleepState')};
  try{Native.dashboard(JSON.stringify(data))}catch(_){}
 }
+let nativePlannerUpdatePending=false;
 function syncNativePlanner(){
  if(!window.Native||typeof Native.planner!=='function')return;
  const read=id=>{const el=$(id);return el?el.textContent.trim():''};
- const active=Dashboard.getNextActivity(S,nowM()).activeIndex;
- const data={date:read('todayDate'),activeIndex:active,tasks:S.map(x=>({time:hm(x[0])+'–'+hm(x[4]),title:String(x[1]||''),detail:String(x[2]||'')}))};
+ const active=Dashboard.getNextActivity(S,nowM()).activeIndex,day=dk(Date.now());
+ const rawDone=sto('rtd'+day),done=rawDone&&typeof rawDone==='object'&&!Array.isArray(rawDone)?rawDone:{};
+ const rawStatuses=sto('rtst'+day),statuses=rawStatuses&&typeof rawStatuses==='object'&&!Array.isArray(rawStatuses)?rawStatuses:{};
+ const data={date:read('todayDate'),activeIndex:active,tasks:S.map(x=>({time:hm(x[0])+'–'+hm(x[4]),title:String(x[1]||''),detail:String(x[2]||''),key:String(x[5]||''),status:Planner.normalizeStatus(statuses[x[5]],!!done[x[5]])}))};
  try{Native.planner(JSON.stringify(data))}catch(_){}
 }
 let nativeChecklistUpdatePending=false;
@@ -635,7 +639,7 @@ function syncNativeReports(){
  const data={date:$('todayDate')?$('todayDate').textContent.trim():'',totalTrades:all.n,winRate:Math.round(all.wr*100),netR:all.s,expectancy:all.ex,profitFactor:all.pf===Infinity?'∞':String(ro(all.pf)),drawdown:all.dd,monthTrades:recent.n,monthNetR:recent.s,windows};
  try{const json=JSON.stringify(data);if(json.length<=16384)Native.reports(json)}catch(_){}
 }
-window.TraderApp={navigate:goSection,setChecklistItem:(groupId,index,checked)=>{if(!/^c[0-5]$/.test(groupId)||!Number.isInteger(index)||index<0||index>=30)return false;const box=$(groupId);if(!box)return false;const inputs=[...box.querySelectorAll('label.ck input[type=checkbox]')],input=inputs[index];if(!input)return false;if(input.checked!==!!checked){nativeChecklistUpdatePending=true;try{input.checked=!!checked;input.dispatchEvent(new Event('change',{bubbles:true}))}finally{nativeChecklistUpdatePending=false}}return true},syncNative:()=>{if(window.Native&&typeof Native.sectionChanged==='function')Native.sectionChanged(0);syncNativeDashboard();syncNativePlanner();syncNativeChecklist();syncNativeTrading();syncNativeReports()}};
+window.TraderApp={navigate:goSection,setPlannerDone:(key,checked)=>{if(typeof key!=='string'||!key||key.length>160||!S.some(x=>x[5]===key))return false;const day=dk(Date.now()),oldDone=sto('rtd'+day),oldStatuses=sto('rtst'+day),done=oldDone&&typeof oldDone==='object'&&!Array.isArray(oldDone)?{...oldDone}:{},statuses=oldStatuses&&typeof oldStatuses==='object'&&!Array.isArray(oldStatuses)?{...oldStatuses}:{};done[key]=!!checked;statuses[key]=checked?'done':'planned';if(!sto('rtd'+day,done))return false;if(!sto('rtst'+day,statuses)){sto('rtd'+day,oldDone);return false}nativePlannerUpdatePending=true;try{rbuild();renderToday()}finally{nativePlannerUpdatePending=false}return true},setChecklistItem:(groupId,index,checked)=>{if(!/^c[0-5]$/.test(groupId)||!Number.isInteger(index)||index<0||index>=30)return false;const box=$(groupId);if(!box)return false;const inputs=[...box.querySelectorAll('label.ck input[type=checkbox]')],input=inputs[index];if(!input)return false;if(input.checked!==!!checked){nativeChecklistUpdatePending=true;try{input.checked=!!checked;input.dispatchEvent(new Event('change',{bubbles:true}))}finally{nativeChecklistUpdatePending=false}}return true},syncNative:()=>{if(window.Native&&typeof Native.sectionChanged==='function')Native.sectionChanged(0);syncNativeDashboard();syncNativePlanner();syncNativeChecklist();syncNativeTrading();syncNativeReports()}};
 SEG.forEach(s=>{const i=mk('i');i.style.width=(s[1]-s[0])/14.4+'%';i.style.background=s[2]==='A'?'var(--A)':'var(--C)';$('tl').appendChild(i)});
 const pin=mk('div','pin');$('tl').appendChild(pin);
 WN.forEach(w=>$('fw').appendChild(mk('option','',w)));MK.forEach(w=>$('fm').appendChild(mk('option','',w)));
@@ -850,9 +854,9 @@ function rparse(c,di){const W=P(c.w),S0=P(c.s),a=P(c.l1),b=P(c.l2),u=P(c.u1),v=P
  const B=genDay(di,W,S,a,b,u,v,wk,br);
  const T=[];c.t.split('\n').forEach(l=>{const p=l.split('|').map(x=>x.trim());if(p.length<4)return;const s=P(p[2]),e=P(p[3]);if(s===null||e===null)return;const ds=/هر/.test(p[1])?[0,1,2,3,4,5,6]:[...p[1]].filter(x=>DN.includes(x)).map(x=>DN.indexOf(x));if(ds.includes(di))T.push([s,e<=s?e+1440:e,p[0],0,'',1])});
  T.push(...Planner.tasksForDay(sto('tasks')||[],di));return{B,T,W,S,sl:((W-S0)%1440+1440)%1440/60,win:di<2?[]:[[a,b],[u,v]],wk,gym}}
-function renderToday(){const day=dk(Date.now()),overrides=getTaskOverrides()[day]||{},r=rparse(rcfg(),wdi(day));if(!r){S=[];$('sumSleep').textContent='تنظیم نشده';$('sumActivities').textContent='۰';renderSleep();renderHabits();syncNativeDashboard();syncNativePlanner();return}const rows=Planner.applyOverrides(r.B.concat(r.T),overrides);S=rows.map(x=>[x[0],x[2],x[4],x[3],x[1]]);const summary=Dashboard.getSummary({plannedSleepHours:r.sl,activityCount:S.length,sessionIndex:winOf(nowM()),sessionNames:WN,marketClosed:CLOSED});$('sumSleep').textContent=summary.sleepHours===null?'تنظیم نشده':fa(ro(summary.sleepHours))+' ساعت';$('sumActivities').textContent=fa(summary.activityCount)+' فعالیت';$('sumSession').textContent=summary.sessionLabel;
+function renderToday(){const day=dk(Date.now()),overrides=getTaskOverrides()[day]||{},r=rparse(rcfg(),wdi(day));if(!r){S=[];$('sumSleep').textContent='تنظیم نشده';$('sumActivities').textContent='۰';renderSleep();renderHabits();syncNativeDashboard();if(!nativePlannerUpdatePending)syncNativePlanner();return}const rows=Planner.applyOverrides(r.B.concat(r.T),overrides),rawDone=sto('rtd'+day),done=rawDone&&typeof rawDone==='object'&&!Array.isArray(rawDone)?rawDone:{},rawStatuses=sto('rtst'+day),statuses=rawStatuses&&typeof rawStatuses==='object'&&!Array.isArray(rawStatuses)?rawStatuses:{};S=rows.map(x=>{const key=Planner.taskKey(x);return[x[0],x[2],x[4],x[3],x[1],key,Planner.normalizeStatus(statuses[key],!!done[key])]});const summary=Dashboard.getSummary({plannedSleepHours:r.sl,activityCount:S.length,sessionIndex:winOf(nowM()),sessionNames:WN,marketClosed:CLOSED});$('sumSleep').textContent=summary.sleepHours===null?'تنظیم نشده':fa(ro(summary.sleepHours))+' ساعت';$('sumActivities').textContent=fa(summary.activityCount)+' فعالیت';$('sumSession').textContent=summary.sessionLabel;
  $('sched').textContent='';S.forEach(x=>{const d=mk('div','row'+(x[3]?' trade':''));d.appendChild(mk('span','t',hm(x[0])+'–'+hm(x[4])));const t=mk('span','',x[1]);if(x[2]){const n=mk('small','',x[2]);n.style.cssText='display:block;color:var(--mute);font-weight:400;font-size:13px';t.appendChild(n)}d.appendChild(t);$('sched').appendChild(d)});
- $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:'';renderSleep();renderHabits();syncNativeDashboard();syncNativePlanner()}
+ $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:'';renderSleep();renderHabits();syncNativeDashboard();if(!nativePlannerUpdatePending)syncNativePlanner()}
 function rbuild(){
  const c=rcfg(),di=wdi(dk(Date.now())),r=rparse(c,di);
  if(!r){$('q_out').textContent='ساعت‌ها کامل نیست.';return}
@@ -866,7 +870,7 @@ function rbuild(){
  $('q_warn').hidden=!W.length;$('q_warn').textContent=W.join(' ');o.textContent='';let done=0;
  const rawStatuses=sto('rtst'+d),statuses=rawStatuses&&typeof rawStatuses==='object'&&!Array.isArray(rawStatuses)?rawStatuses:{};
  RB.forEach(x=>{const k=Planner.taskKey(x),row=mk('div','planner-check-row'),l=mk('label','ck bl'+(x[4]?' tk2':'')+(x[3]?' win':'')),cb=mk('input'),status=mk('select','planner-status');cb.type='checkbox';const currentStatus=Planner.normalizeStatus(statuses[k],!!st[k]);cb.checked=currentStatus==='done';if(cb.checked)done++;cb.onchange=()=>{st[k]=cb.checked;statuses[k]=cb.checked?'done':'planned';sto('rtd'+d,st);sto('rtst'+d,statuses);rbuild()};l.appendChild(cb);l.appendChild(mk('span','t',TH(x[0])+'–'+TH(x[1])));l.appendChild(mk('span','',x[2]));if(x[4])l.title=x[4];[['planned','برنامه‌ریزی‌شده'],['started','شروع‌شده'],['done','انجام‌شده'],['skipped','ردشده'],['cancelled','لغوشده'],['rescheduled','نیازمند زمان‌بندی مجدد']].forEach(([v,label])=>{const op=mk('option','',label);op.value=v;status.appendChild(op)});status.value=currentStatus;status.onchange=()=>{statuses[k]=status.value;st[k]=status.value==='done';sto('rtd'+d,st);sto('rtst'+d,statuses);rbuild()};row.appendChild(l);row.appendChild(status);o.appendChild(row)});
- $('q_pg').textContent=fa(done)+'/'+fa(RB.length)+' · '+fa(Math.round(done/RB.length*100))+'٪'
+ $('q_pg').textContent=fa(done)+'/'+fa(RB.length)+' · '+fa(Math.round(done/RB.length*100))+'٪';if(!nativePlannerUpdatePending)syncNativePlanner()
 }
 function sleepLogStore(){const v=sto('sleepLog');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}
 function sleepDateList(){return Array.from({length:7},(_,i)=>dk(Date.now()-i*86400000))}
