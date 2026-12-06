@@ -1240,3 +1240,43 @@ Final validated SHA: f968456b947b3c39871be8ba6834d8c301ef52a1.
 - CodeQL Security Analysis #47648557135 — PASS.
 - Debug APK artifact #15986983663; SHA-256 18f6dd0302f4d107f82798d6275a8cd9caa456bc7dafd70ca71f4b388a657243.
 - P1 #49 implementation and automated validation are complete. Keep issue #49 open until PR #42 merge. Do not publish Preview/Production while P0 #48 device QA remains unresolved.
+
+## HC-50 — تکمیل Health Connect pagination و صحت نگاشت زمان خواب | P1
+
+**وضعیت:** Ready  
+**Issue:** https://github.com/kian-irani/trader-apk-project/issues/50  
+**Branch:** feat/native-ux-finalization (ادامه PR #42)
+
+### مسئله و دامنه
+- HealthConnectBridge فقط صفحه اول (pageSize=100) را می‌خواند و pageToken را دنبال نمی‌کند؛ ممکن است رکوردهای بیشتر از ۱۰۰ مورد بی‌صدا حذف شوند.
+- نگاشت فعلی تاریخ/دقیقه باید بر اساس offset واقعی هر endpoint انجام شود؛ نبود offset نباید به Asia/Tehran یا منطقه‌ای حدس‌زده‌شده تبدیل شود.
+- import باید duration واقعی epoch را در برابر تغییر DST حفظ کند، هم‌پوشانی/بازه نامعتبر را رد یا گزارش کند و رکورد دستی را مرجع قطعی نگه دارد.
+- نتیجه import و شمارش imported/duplicate/conflict/invalid و خطا باید در Native Settings و Web UI قابل مشاهده باشد.
+
+### معیارهای پذیرش
+- [ ] تمام صفحات تا token تهی/خالی خوانده شوند؛ حلقه token تکراری، سقف صفحه/رکورد و timeout با خطای آشکار متوقف شوند؛ خروجی ناقص هرگز به‌عنوان import موفق تحویل نشود.
+- [ ] لغو coroutine هنگام بسته‌شدن Activity/Bridge رعایت شود و درخواست تکراری هم‌زمان ایجاد نشود.
+- [ ] تاریخ/ساعت محلی از startZoneOffset و endZoneOffset همان رکورد استخراج شود؛ offset مفقود بدون fallback حدسی به‌عنوان invalid گزارش شود.
+- [ ] مدت واقعی از endEpochMs-startEpochMs محاسبه و با محدودیت منطقی اعتبارسنجی شود؛ تغییر DST و عبور از نیمه‌شب duration را خراب نکند.
+- [ ] duplicate بر اساس sourceId و بازه زمانی شناسایی شود؛ overlap/conflict گزارش شود؛ داده دستی هرگز overwrite نشود.
+- [ ] نتیجه و شمارش‌های import به هر دو رابط Native و Web منتقل شوند؛ خطای فنی داخلی به UI نشت نکند.
+- [ ] تست‌های pagination بیش از ۱۰۰ رکورد، token خالی/تکراری، شکست صفحه میانی، سقف، cancellation، offset مفقود، DST، cross-midnight، overlap و حفظ رکورد دستی اضافه و اجرا شوند.
+- [ ] مستندات Health Connect، Plan، Project Status، Features، Architecture و Build/Test متناسب با تغییر به‌روز شوند.
+
+### فایل‌ها/وابستگی‌های هدف
+- app/src/main/java/ir/trader/journal/HealthConnectBridge.kt
+- app/src/main/java/ir/trader/journal/MainActivity.java
+- app/src/main/java/ir/trader/journal/NativeSettingsDashboard.java
+- app/src/main/assets/sleep.js و web mirror
+- tests/sleep.js، tests/static-assets.js و تست‌های Kotlin/JUnit
+- docs/MT5_AUTO_JOURNAL.md یا مستند مستقل Health Connect در صورت نیاز، docs/PLAN.md و اسناد وضعیت/معماری/تست
+
+### روش اعتبارسنجی
+- تست واحد pagination و mapping زمان؛ تست sleep JS برای import، dedupe، overlap و حفظ داده دستی.
+- Android Debug/JUnit و JavaScript Tests روی SHA نهایی PR؛ Web PWA فقط در صورت تغییر asset mirror.
+- بررسی Diff، همگامی app asset و web asset، و ثبت شواهد exact-SHA در Plan.
+
+### ریسک‌ها و کنترل
+- **Data Integrity / P1:** هیچ صفحه ناقص یا نگاشت زمان حدسی نباید به ژورنال وارد شود.
+- **Compatibility:** وابستگی فعلی Health Connect Client 1.1.0 و min/target/compile SDK موجود حفظ شود؛ API جدید بدون بررسی نسخه اضافه نشود.
+- **Scope:** فقط خواندن READ_SLEEP؛ هیچ permission نوشتن یا background read اضافه نشود.
