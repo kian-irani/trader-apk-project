@@ -345,6 +345,7 @@
   - [ ] حذف window.confirm از مسیر Restore و ساخت دیالوگ تأیید داخلی قابل استفاده در Web و Android WebView.
   - [ ] تست Backup/Restore round-trip، legacy backup، JSON خراب، key ناشناخته، داده نامعتبر، schema آینده، dangling reference، quota failure، rollback و recovery پس از interruption.
   - [ ] رخداد CI run 47589590536: ۱۴ سناریو موفق و round-trip به‌علت مقایسه متنی JSON نرمال‌شده با JSON خام شکست خورد؛ معیار تست به مقایسه معنایی داده تبدیل شود و اجرای کامل تکرار گردد.
+  - [ ] رخداد CI run 47589732379: تمام تست‌های Backup pass شدند، اما static assertion مربوط به window.confirm متن را در توضیح/رشته‌ای غیر از مسیر Restore پیدا کرد؛ دامنه assertion به کد اجرایی Restore محدود شود و CI تکرار گردد.
   - [ ] آینه‌سازی canonical assets از web/ به Android و افزودن parity assertions؛ اجرای تمام JS suites، static-assets، actionlint و Android Debug CI.
 - [ ] **PHASE 07.5 — یادآور تمرین:** اتصال به مسیر آلارم موجود، لغو/به‌روزرسانی با تغییر برنامه، مدیریت مجوزها؛ اعلان فقط یادآور باشد و جلسه را خودکار ثبت نکند.
 - [ ] **PHASE 07.6 — تست رگرسیون و انتشار:** تست‌های مدل/UI/Backup، شش مجموعه تست، static-assets، actionlint و Android Debug APK؛ PR و بررسی CI روی main؛ انتشار Preview فقط بعد از معیارهای پذیرش.
