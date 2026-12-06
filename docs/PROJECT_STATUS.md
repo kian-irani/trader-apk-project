@@ -269,3 +269,8 @@ Added an opt-in foreground auto-sync setting. It only runs after the user has gr
 ## Current validated product changes — 2026-12-06
 
 Health Connect now supports explicit 30-day import and optional foreground auto-sync, after the user separately grants READ_SLEEP and enables the local auto-sync toggle. Auto-sync runs on app open/resume at most once per local day; no background sync service exists. The latest code/config head `0b0b3f19...` passed JavaScript `47632120741`, Android Debug `47632120707`, Web PWA `47632120822`, and CodeQL `47632120843`. Test artifact `15980332453` expires 2026-12-20. Documentation-only commits after that code head require CI rerun; physical-device QA remains open.
+
+
+## Latest verified CI and test APK — 2026-12-06
+
+After aligning CodeQL with Android SDK 36, HEAD `757382ddfb72563626b29240cbedee490541af63` passed all required workflows: JS `47632531555`, Android Debug `47632531597`, Web PWA `47632531556`, CodeQL `47632531558`. Test APK artifact `15980163953` expires 2026-12-20. PR #42 remains open/unmerged and physical-device QA remains pending.
