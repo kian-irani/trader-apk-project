@@ -1353,3 +1353,34 @@ Final validated SHA: f968456b947b3c39871be8ba6834d8c301ef52a1.
 - First exact-head JS run `47654626170` failed only at the newly added sync-list assertion in `tests/static-assets.js`: the regular expression accidentally required a literal backslash before the dot, while the Python list correctly contains the plain filename `"trade.js"`.
 - The actual Web/Android `trade.js` Blob SHA values were identical on HEAD `79d7795907bfbc9b8dd30dae0b576c498968a071`; JavaScript syntax validation passed. The failure is in the new assertion expression, not a reported runtime-rule mismatch.
 - Correction: use a literal `includes('"trade.js"')` check; rerun JS and all required PR workflows on the resulting exact SHA before marking this task complete.
+
+
+## P1-TRADE-51-03 — اتصال واقعی TradeRules به ذخیره‌سازی و آمار معاملات | P1
+
+**وضعیت:** IN_PROGRESS  
+**Branch:** `feat/native-ux-finalization`  
+**مبنای کشف:** `d65db5020f758904bb58a973341e3c0076564f32`
+
+### یافته و علت ریشه‌ای
+- `TradeRules` در HTML بارگذاری می‌شود، اما `TraderApp.saveTrade` و handler دکمه `sv` آن را فراخوانی نمی‌کنند.
+- مسیر فعلی ذخیره‌سازی در `web/index.html` هنوز TP و Result R را اجباری می‌داند؛ بنابراین قرارداد جدید no-target/pending-result در فرم Native به‌علت bridge رد می‌شود.
+- آمار، guard روزانه، گزارش‌ها و تحلیل‌ها مستقیماً روی همه `J` و مقدار `e.r` محاسبه می‌شوند؛ افزودن نتیجه null بدون جداسازی closed/pending باعث شمارش نادرست و احتمالاً محاسبات نامعتبر می‌شود.
+- CSV import و Native Trading/Reports نیز باید وضعیت pending را حفظ و درست نمایش دهند.
+
+### تصمیم محصول / چرخه عمر
+- فرم ثبت دستی ژورنال دو حالت دارد: `pending_result` وقتی Result R خالی است، و `closed` وقتی Result R عدد متناهی (شامل صفر یا منفی) دارد.
+- TP اختیاری است؛ نبود TP با `tp=0` و `tpProvided=false` نمایش داده می‌شود.
+- Risk خالی از تنظیم جاری استفاده می‌کند؛ Plan R خالی با TP محاسبه می‌شود و در نبود TP برابر صفر خودکار می‌ماند؛ صفر واردشده صریح برای Risk یا Plan R نامعتبر است.
+- این فرم سفارش یا پوزیشن MT5 ایجاد نمی‌کند. مدیریت پوزیشن باز MT5 در مسیر جداگانه باقی می‌ماند؛ رکورد pending از UI ژورنال قابل ویرایش/تکمیل نتیجه است.
+
+### معیار پذیرش
+- [ ] Web form و Native bridge هر دو از `TradeRules.validate` به‌عنوان منبع یگانه قواعد استفاده کنند.
+- [ ] TP خالی و Result R خالی ذخیره شوند؛ Result R منفی/صفر/مثبت معتبر باشد؛ مقادیر نامعتبر یا SL/TP با هندسه نادرست رد شوند.
+- [ ] رکورد pending در Storage/CSV با `r=null` حفظ شود و هنگام Import/Export به صفر تبدیل نشود.
+- [ ] آمار، Win Rate، Expectancy، Drawdown، guard روزانه و Monte Carlo فقط رکوردهای بسته‌شده را محاسبه کنند؛ شمارش pending جداگانه و شفاف باشد.
+- [ ] Native Trading و Reports، رکورد pending را «در انتظار نتیجه» نشان دهند و آن را به‌عنوان 0R نمایش ندهند.
+- [ ] تست‌های regression برای ذخیره Native/Web، pending lifecycle، آمار و CSV اضافه شوند؛ چهار Workflow روی HEAD نهایی PASS شوند.
+
+**ریسک:** Data Integrity / P1؛ null نباید به صفر یا سود/زیان قطعی تبدیل شود.  
+**محدوده:** WebView journal form، Native bridge، analytics، CSV، Native Trading/Reports و تست‌های مستقیم؛ بدون تغییر Schema مخرب یا عملیات سفارش MT5.  
+**اقدام بعدی:** پیاده‌سازی قرارداد ذخیره‌سازی nullable و جداسازی closed/pending در همه محاسبات و نمایش‌ها.
