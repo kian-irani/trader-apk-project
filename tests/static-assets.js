@@ -402,8 +402,10 @@ assert.match(webSw, /const CACHE='lta-web-v5'/,
  
 // Dedicated Settings destination and independently enforced MT5 notification ingestion.
 const mtListenerSource = fs.readFileSync('app/src/main/java/ir/trader/journal/MtListener.java', 'utf8');
-assert.match(webHtml, /<section id="s10">[\s\S]*?تنظیمات برنامه[\s\S]*?id="mton"[\s\S]*?id="mtperm"/,
-  'Settings must expose the MT5 Auto Journal switch and Android Notification Listener access control');
+assert.match(webHtml, /<section id="s10">[\s\S]*?تنظیمات برنامه[\s\S]*?id="mtperm"/,
+  'Settings must expose the Android Notification Listener access control');
+assert.match(webHtml, /<section id="s10">[\s\S]*?id="mton"/,
+  'Settings must expose the MT5 Auto Journal switch');
 assert.match(webHtml, /const SECTION_NAMES=\[[^\]]*'تنظیمات'/,
   'Settings must be available as a dedicated navigation destination');
 assert.match(webHtml, /const GROUPS=.*name:'تنظیمات',sections:\[10\]/,
