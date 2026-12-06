@@ -105,3 +105,10 @@
 - Import با journal بازیابی‌پذیر اجرا می‌شود؛ در شکست write، داده قبلی rollback و journal نیمه‌کاره پیش از initialize رابط بازیابی می‌شود.
 - تأیید Restore از دیالوگ داخلی رابط استفاده می‌کند و به `window.confirm` وابسته نیست.
 - ده مجموعه تست JavaScript/Static در CI اجرا می‌شوند؛ Device QA مستقل است.
+
+
+## مسیر مهاجرت Android-first — PR #42 (2026-12-06)
+
+PR #42 لایه presentation بومی را در کنار WebView معرفی می‌کند: Native toolbar، Bottom Navigation پنج‌مقصدی و overview screenهای بومی برای Home، Planner، Checklist، Trading و Reports. این صفحات از snapshotهای محدود داده استفاده می‌کنند. عملیات تکمیل Planner/Checklist به مسیر ذخیره‌سازی موجود در WebView متصل می‌شود؛ UI در صورت شکست write باید وضعیت را rollback کند. فرم Native ترید صرفاً یک رکورد دستی ژورنال ایجاد می‌کند و به API سفارش/پوزیشن MT5 متصل نیست.
+
+این الگو یک مهاجرت تدریجی Hybrid است، نه جایگزینی کامل WebView. CRUD کامل، ویرایش معامله و تصویر و بعضی زیرصفحه‌ها فعلاً در WebView باقی می‌مانند. PR #42 هنوز ادغام نشده است؛ HEAD آن 65f7c59c80316f13ac53263f83bf7a3916e55863 و چهار CI آن موفق‌اند. بررسی چرخه‌عمر Activity، back navigation، حفظ داده در نصب/ارتقا و تعامل واقعی RTL روی دستگاه باید در QA مالک محصول تکمیل شود.
