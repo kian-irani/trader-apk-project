@@ -396,7 +396,7 @@ assert.match(webHtml, /<section id="s5">[\s\S]*?<h2>خلاصه عملکرد<\/h2
   'the Reports page heading must not repeat the navigation label');
 assert.match(webHtml, /<section id="s6"><h2>تحلیل معاملات<\/h2>/,
   'the Analysis page heading must not repeat its navigation label');
-assert.match(webSw, /const CACHE='lta-web-v5'/,
+assert.match(webSw, /const CACHE='lta-web-v6'/,
   'the service worker cache must be versioned to invalidate stale navigation markup');
 
  
