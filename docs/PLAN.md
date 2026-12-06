@@ -343,6 +343,7 @@
   - [ ] اجرای Import اتمیک با journal بازیابی‌پذیر؛ اگر هر نوشتن/حذف شکست خورد، تمام کلیدهای قبلی عیناً بازگردند.
   - [ ] بازیابی journal ناقص در شروع برنامه، پیش از بارگذاری UI و پیش از Export/Import بعدی.
   - [ ] حذف window.confirm از مسیر Restore و ساخت دیالوگ تأیید داخلی قابل استفاده در Web و Android WebView.
+  - [ ] حذف وابستگی window.confirm از حذف فعالیت‌های Planner؛ تأیید دومرحله‌ای درون‌صفحه‌ای جایگزین شود تا WebView اندروید نیز درست کار کند.
   - [ ] تست Backup/Restore round-trip، legacy backup، JSON خراب، key ناشناخته، داده نامعتبر، schema آینده، dangling reference، quota failure، rollback و recovery پس از interruption.
   - [ ] رخداد CI run 47589590536: ۱۴ سناریو موفق و round-trip به‌علت مقایسه متنی JSON نرمال‌شده با JSON خام شکست خورد؛ معیار تست به مقایسه معنایی داده تبدیل شود و اجرای کامل تکرار گردد.
   - [ ] رخداد CI run 47589732379: تمام تست‌های Backup pass شدند، اما static assertion مربوط به window.confirm متن را در توضیح/رشته‌ای غیر از مسیر Restore پیدا کرد؛ دامنه assertion به کد اجرایی Restore محدود شود و CI تکرار گردد.
