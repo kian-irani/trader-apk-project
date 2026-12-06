@@ -162,7 +162,7 @@ CI on HEAD `e354f340...`: JavaScript, Android Debug, Web PWA and CodeQL all PASS
 
 - The sleep entry form remains WebView-backed and includes date, bedtime, wake time, reminder, quality and notes controls with manual save/start/wake handlers.
 - `MainActivity.openSleepSettings()` previously called `navigateToSection(0)`, which reset `showingHomeDetails` and kept the editable WebView hidden behind Native Home. This route is fixed in PR #42 by setting the detail state and calling `updateNativeNavigation(0)` before scrolling to `.sleep-panel`.
-- Static regression assertions now cover the navigation state and sleep control wiring. The assertions have not yet been executed on the newest commit; CI and physical-device verification remain pending.
+- Static regression assertions now cover the navigation state and sleep control wiring. Static regression assertions are covered by exact-head JavaScript CI #47640258623 PASS; Android/Web navigation behavior still requires physical-device QA.
 
 
 ## MT5 Auto Journal consent hardening — P0 #48
@@ -173,3 +173,10 @@ CI on HEAD `e354f340...`: JavaScript, Android Debug, Web PWA and CodeQL all PASS
 - Turning Auto Journal off stops new ingestion and preserves stored notifications.
 - Native Settings reports listener permission, Auto Journal state, stored queue count and latest received time; queue deletion is a separate confirmation-gated action.
 - JavaScript, Android JUnit/APK, Web PWA and CodeQL all passed on code SHA `ed0fac420df3deb64121e136a4f29011093c3358`. Physical-device QA remains pending.
+
+
+## MT5 package allowlist — P1 #49 (partial)
+- Implemented in PR #42: `MtNotificationPackagePolicy` accepts only official MetaQuotes Android package IDs `net.metaquotes.metatrader5` and `net.metaquotes.metatrader4`.
+- Added `MtNotificationPackagePolicyTest` for accepted official IDs and rejection of unrelated/broker-branded package names.
+- Exact-head Android/JUnit/APK and CodeQL passed on `14107bab29fc2c34595edf3ba6eb819738f49f8b`.
+- Remaining P1 #49 scope: stable event dedupe, reconnect replay protection, queue persistence/error reporting and safe ambiguous position matching.

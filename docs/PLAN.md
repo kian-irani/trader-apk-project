@@ -1026,7 +1026,7 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 
 ## اجرای P1 #49 — پایایی دریافت اعلان و تطبیق امن رویدادهای MT5
 
-- [ ] فیلتر بسته‌ها با allowlist دقیق جایگزین substring شود. شناسه‌های رسمی تأییدشده: `net.metaquotes.metatrader5` و `net.metaquotes.metatrader4`. نسخه‌های broker-branded تا زمان تأیید شناسه package مجاز نشوند.
+- [x] فیلتر بسته‌ها با allowlist دقیق جایگزین شد؛ فقط `net.metaquotes.metatrader5` و `net.metaquotes.metatrader4` پذیرفته می‌شوند و نسخه‌های broker-branded بدون تأیید شناسه package مجاز نیستند. تست واحد `MtNotificationPackagePolicyTest` اضافه شد؛ CI نهایی روی HEAD `14107bab29fc2c34595edf3ba6eb819738f49f8b` PASS است.
 - [ ] بازپخش `getActiveNotifications()` در `onListenerConnected` حذف یا با dedupe پایدار محافظت شود؛ رویداد قدیمی نباید با reconnect دوباره وارد صف شود.
 - [ ] کلید dedupe پایدار بر پایه package، notification key/id/tag، زمان/شناسه رویداد و شناسه deal/order ساخته و نگهداری شود؛ تکرار همان deal/order حتی با فاصله بیش از ۶۰ ثانیه حذف شود.
 - [ ] نتیجه `SharedPreferences.commit()` بررسی شود؛ storage failure و queue-full به‌صورت قابل مشاهده گزارش شوند و قدیمی‌ترین رکوردها بی‌صدا حذف نشوند.
@@ -1051,3 +1051,16 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 - Issue #48 برای QA واقعی گوشی و ادغام PR باز می‌ماند. تست نصب/ارتقا، restart، مجوزها و پاک‌سازی روی Samsung Galaxy A53 هنوز توسط مالک محصول انجام نشده است.
 - اولویت بعدی پس از این فاز: Issue #49 (MT5 ingestion، dedupe و تطبیق رویدادها). سپس #50 تا #53 طبق ترتیب backlog.
 - هیچ Preview یا Production release در این نشست منتشر نشده است.
+
+
+## Handoff نهایی نشست — 2026-12-06 · P0 #48 و شروع P1 #49
+
+- مخزن مرجع: `kian-irani/trader-apk-project`.
+- شاخه فعال: `feat/native-ux-finalization`؛ آخرین HEAD تأییدشده: `14107bab29fc2c34595edf3ba6eb819738f49f8b`.
+- PR [#42](https://github.com/kian-irani/trader-apk-project/pull/42) باز و ادغام‌نشده است؛ base/main برابر `29318e9f068b1bf5799a5e889869e4fac542a417`.
+- P0 #48 از نظر پیاده‌سازی و تست خودکار تکمیل است؛ Auto Journal نیازمند consent صریح و مجوز Android است، fresh install و legacy بدون consent خاموش‌اند، OFF صف را حفظ می‌کند و پاک‌سازی مستقل و تأییدشده است. Issue #48 تا QA واقعی Galaxy A53 و بررسی مالک باز می‌ماند.
+- P1 #49 جزئی و در حال اجراست: allowlist دقیق package رسمی MT4/MT5 و تست واحد آن تکمیل شد؛ dedupe پایدار، reconnect replay، queue/storage failure و ambiguity matching هنوز باز هستند.
+- CI دقیق HEAD: JS [#47640258623](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258623) PASS؛ Web PWA [#47640258630](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258630) PASS؛ Android Debug/JUnit/APK [#47640258571](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258571) PASS؛ CodeQL [#47640258577](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258577) PASS در هر دو زبان.
+- APK artifact [#15983653065](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258571)، SHA-256 `58dfa1bc13b05dc870c91312c1caae9c9f8b15379ed2c98a03731d25113ea1f3`، انقضا `2026-12-20T10:48:28Z`. این Debug APK فقط artifact تست CI است، نه Preview/Production release.
+- QA فیزیکی، تست نصب/ارتقا، permission round-trip، restart و حفظ صف هنوز انجام نشده است. هیچ Preview/Production release یا merge به main در این نشست انجام نشده است.
+- اقدام بعدی دقیق: ادامه Issue #49 در `MtListener.onListenerConnected()` و `MtListener.handle()` برای جلوگیری از replay و ساخت dedupe پایدار؛ سپس queue reliability و تطبیق امن رویدادها در `mt.js`.

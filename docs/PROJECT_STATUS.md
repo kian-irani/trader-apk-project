@@ -341,3 +341,14 @@ Validated branch HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d`: JavaScript `47
 - Test artifact #15982494991; SHA-256 `8da572abeaf62b8945e35a5a7261db5fceba5974a7a9869dc05fb8d846b1f14c`; expires 2026-12-20. Not a public release.
 - Issue #48 and PR #42 remain open pending physical-device QA and owner review. No fresh-install/upgrade/restart/permission round-trip test was performed on the Samsung Galaxy A53 in this session.
 - Next priority: Issue #49, hardening MT5 package allowlisting, stable dedupe, persistence failures and ambiguous position matching.
+
+
+## آخرین وضعیت تأییدشده نشست — 2026-12-06 · HEAD `14107bab29fc2c34595edf3ba6eb819738f49f8b`
+
+- PR #42 روی شاخه `feat/native-ux-finalization` باز و ادغام‌نشده است؛ main برابر `29318e9f068b1bf5799a5e889869e4fac542a417`.
+- P0 #48 از نظر کد و CI تکمیل شده: Auto Journal فقط با consent صریح و مجوز Android فعال می‌شود؛ fresh install و legacy بدون consent خاموش‌اند؛ OFF صف را حذف نمی‌کند؛ پاک‌سازی نیازمند تأیید مستقل است. QA فیزیکی دستگاه هنوز مانده و Issue #48 باز است.
+- P1 #49 شروع شده: `MtNotificationPackagePolicy` فقط packageهای رسمی `net.metaquotes.metatrader5` و `net.metaquotes.metatrader4` را می‌پذیرد؛ تست واحد `MtNotificationPackagePolicyTest` اضافه شده است. Dedupe، reconnect replay، storage failure و ambiguity matching باز هستند.
+- CI دقیق HEAD: JS #47640258623 PASS؛ Web PWA #47640258630 PASS؛ Android Debug/JUnit/APK #47640258571 PASS؛ CodeQL #47640258577 PASS برای هر دو زبان.
+- APK artifact #15983653065؛ SHA-256 `58dfa1bc13b05dc870c91312c1caae9c9f8b15379ed2c98a03731d25113ea1f3`؛ انقضا 2026-12-20T10:48:28Z. فقط artifact تست؛ انتشار عمومی نیست.
+- هیچ QA فیزیکی Samsung Galaxy A53، Preview/Production release یا merge انجام نشده است.
+- اقدام بعدی: ادامه Issue #49 در `MtListener.onListenerConnected()` و `MtListener.handle()` برای dedupe و جلوگیری از replay، سپس queue reliability و تطبیق امن رویدادها در `mt.js`.
