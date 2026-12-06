@@ -329,3 +329,14 @@ Before enabling Health Connect, verify dependency/API compatibility with the cur
 For Settings and onboarding, test fresh install, upgrade from existing app data, process death between wizard steps, denied/permanently denied permissions, return from Android Settings, and Web/PWA unsupported states. For MT5 controls, test listener permission separately from Auto Journal preference and confirm disabled ingestion stores no new events.
 
 These are acceptance requirements for Issues #44–#46, not evidence of completed tests.
+
+
+## CI for Settings and onboarding changes — 2026-12-06
+
+Validated PR HEAD `b80ac0557281798988c6655e559d100abe8ec625`:
+- JavaScript syntax and unit tests — run `47630706580` PASS.
+- Android Debug/JUnit/APK — run `47630706582` PASS.
+- Web PWA validation — run `47630706558` PASS.
+- CodeQL — run `47630706566` PASS for Java/Kotlin and JavaScript/TypeScript.
+
+Artifact `TraderJournal-APK` ID `15978833930`, run `47630706582`, expires `2026-12-20T09:00:15Z`. It is an owner test artifact, not a release. Device QA still required: fresh install, existing-data upgrade, wizard resume/skip/edit, Settings navigation, permission grant/deny, MT5 listener off/on and data retention.
