@@ -250,3 +250,12 @@
 - هیچ Native storage مستقل یا عملیات سفارش MT5 اضافه نشده است.
 - CI روی head فعلی PR #33 و Device QA هنوز pending است؛ تا آن زمان هیچ APK جدید/Release نهایی ادعا نمی‌شود.
 
+
+## PHASE 29 — محافظت از تعامل Native در خطای ذخیره‌سازی (2026-12-06)
+
+- Checklist: اگر sto کلید چک‌لیست شکست بخورد، handler مقدار و checkbox WebView را rollback می‌کند؛ نتیجه false به MainActivity می‌رسد و CheckBox Native نیز برمی‌گردد.
+- Planner: نوشتن rtd و rtst بررسی می‌شود؛ شکست نوشتن دوم باعث rollback rtd می‌شود؛ MainActivity در صورت false، CheckBox Native را برمی‌گرداند.
+- هر دو مسیر خطا Toast قابل مشاهده دارند و storage موازی ایجاد نشده است.
+- بررسی ساختاری Java: braces/parentheses/brackets در MainActivity، NativeChecklistDashboard و NativePlannerDashboard متوازن بود؛ این بررسی جایگزین Android compile نیست.
+- CI/Android compile و Device QA روی head فعلی همچنان pending است.
+
