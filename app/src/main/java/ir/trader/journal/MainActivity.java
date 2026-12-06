@@ -32,6 +32,7 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import org.json.JSONObject;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
@@ -89,7 +90,8 @@ public class MainActivity extends Activity {
         nativeDashboard = new NativeDashboard(this, () -> openHomeDetails());
         nativeDashboard.setVisibility(View.GONE);
         content.addView(nativeDashboard, new FrameLayout.LayoutParams(-1, -1));
-        nativePlannerDashboard = new NativePlannerDashboard(this, () -> openPlannerDetails());
+        nativePlannerDashboard = new NativePlannerDashboard(this, () -> openPlannerDetails(),
+                (taskKey, checked) -> updatePlannerDone(taskKey, checked));
         nativePlannerDashboard.setVisibility(View.GONE);
         content.addView(nativePlannerDashboard, new FrameLayout.LayoutParams(-1, -1));
         nativeChecklistDashboard = new NativeChecklistDashboard(this, () -> openChecklistDetails(),
@@ -358,6 +360,13 @@ public class MainActivity extends Activity {
         if (nativeTradingDashboard != null) nativeTradingDashboard.setVisibility(showNativeTrading ? View.VISIBLE : View.GONE);
         if (nativeReportsDashboard != null) nativeReportsDashboard.setVisibility(showNativeReports ? View.VISIBLE : View.GONE);
         if (web != null) web.setVisibility(showNativeHome || showNativePlanner || showNativeChecklist || showNativeTrading || showNativeReports ? View.GONE : View.VISIBLE);
+    }
+
+    private void updatePlannerDone(String taskKey, boolean checked) {
+        if (web == null || taskKey == null || taskKey.trim().isEmpty() || taskKey.length() > 160) return;
+        String script = "if(window.TraderApp&&typeof window.TraderApp.setPlannerDone==='function')"
+                + "window.TraderApp.setPlannerDone(" + JSONObject.quote(taskKey) + "," + checked + ");";
+        web.evaluateJavascript(script, null);
     }
 
     private void openPlannerDetails() {
