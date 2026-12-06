@@ -1,3 +1,9 @@
+## Unreleased
+- Reset product direction to a comprehensive Native Android application; WebView/HTML/JavaScript and Web/PWA are no longer the target architecture and Web/PWA work is deferred.
+- Added PHASE 29 and prioritized NATIVE-01..15 tasks for architecture, native foundation, onboarding/settings/permissions, data, life and trading modules, MT5 read-only, backup, analytics, QA and WebView retirement.
+- Confirmed there are no active users or operational data; migration/backward compatibility for experimental WebView storage is not required. Existing business logic may be reused only after audit and tests.
+- Paused direct integration of Hybrid PRs #42 and #23 pending NATIVE-01 audit.
+
 # Changelog
 
 ## Unreleased
