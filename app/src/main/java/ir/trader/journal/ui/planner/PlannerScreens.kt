@@ -58,7 +58,7 @@ fun TodayDashboard(repository: PlannerRepository, timezoneId: String, scope: Cor
             items(dayTasks, key = { it.id }) { task ->
                 TaskRow(task, statusMap[task.id]?.state ?: DailyTaskState.PLANNED, { state ->
                     scope.launch { repository.saveStatus(DailyTaskStatus(task.id, date.toEpochDay(), state)) }
-                }, {})
+                }, null)
             }
         }
     }
