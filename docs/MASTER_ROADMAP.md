@@ -435,3 +435,10 @@ Build configuration now uses compileSdk 36 while targetSdk remains 34 and minSdk
 ## Health Connect sync behavior clarification
 
 The integration now offers two user-controlled modes: manual import on demand, and optional foreground auto-sync when the app is opened/resumed. Foreground auto-sync is opt-in, requires READ_SLEEP already granted, and runs at most once per local day. No background service or scheduled health polling is enabled. CI for the added toggle and dedup guard is pending on the latest branch HEAD.
+
+
+## Native Settings delivery — 2026-12-06
+
+The Android Settings destination is now a true Native `NativeSettingsDashboard`; section 10 hides the WebView while the native screen is visible. It includes app notification status, MT5 listener access and Auto Journal switch, Health Connect READ_SLEEP status and foreground auto-sync, manual sleep import, and shortcuts to onboarding/trading/sleep settings. Web/PWA keeps its HTML fallback. Native preferences persist in SharedPreferences and are synchronized with WebView storage.
+
+The first-run wizard visibility bug was fixed: it now overlays the Native Home correctly and restores the Native Home shell on finish/skip. CI on `a74a2e689cc5454c83b0c389984139202897d3aa`: JS `47634124197`, Android `47634124189`, PWA `47634124208`, CodeQL `47634124188` — all PASS. Test artifact `15980692770` expires 2026-12-20. Physical-device QA remains open.
