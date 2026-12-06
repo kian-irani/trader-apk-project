@@ -567,6 +567,15 @@ assert.match(mtPackagePolicySource, /net\.metaquotes\.metatrader5[\s\S]*net\.met
 
 
 // MT5 reconnect and persistent event deduplication must not re-ingest old notifications.
+const mtReconcilerSource = fs.readFileSync('app/src/main/assets/mt.js', 'utf8');
+assert.match(mtReconcilerSource, /exact\.length===1[\s\S]*?exact\.length>1\?null/,
+  'position modifications must never select the first of multiple exact candidates');
+assert.match(mtReconcilerSource, /exactVolume\.length===1[\s\S]*?exactVolume\.length>1\?null/,
+  'close events must require a unique exact-volume candidate');
+assert.match(mtReconcilerSource, /largerVolume\.length===1[\s\S]*?largerVolume\.length>1\?null/,
+  'partial closes must require a unique larger-volume candidate');
+assert.match(mtReconcilerSource, /چند پوزیشن مشابه؛ خروج به بررسی دستی نیاز دارد و اعمال نشد/,
+  'ambiguous exits must be held for manual review without mutating positions');
 const mtDeduplicatorSource = fs.readFileSync('app/src/main/java/ir/trader/journal/MtNotificationDeduplicator.java', 'utf8');
 const mtListenerExecutable = mtListenerSource
   .replace(/\/\*[\s\S]*?\*\//g, '')
