@@ -137,3 +137,9 @@ undefined
 - Added opt-in foreground auto-sync after READ_SLEEP grant, on app open/resume at most once per local day.
 - Manual 30-day import remains available; no background sync service is included.
 - This refinement follows validated head `0910a07d...`; latest-head CI and device QA are pending.
+
+
+### Final CI for Health Connect foreground auto-sync
+- Code/config HEAD `0b0b3f19b197554a331bdea7ed1f2adc73af9e6c`: JS `47632120741`, Android Debug `47632120707`, Web PWA `47632120822`, CodeQL `47632120843` — all PASS.
+- Test artifact `15980332453`; expires 2026-12-20. This is not a public release.
+- Latest documentation-only commits require fresh CI on the resulting branch HEAD; device QA remains pending.
