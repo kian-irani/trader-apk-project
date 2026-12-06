@@ -13,7 +13,7 @@
 1. **صفحات اصلی هنوز Placeholder هستند.** در `AppNavigation.kt` هر شش مقصد با `DestinationPlaceholder` نمایش داده می‌شوند. Dashboard، Planner، Checklist، Trading، Reports و Settings هنوز صفحه عملیاتی نیستند.
 2. **زیرساخت داده به UI وصل نشده است.** `NativeMainActivity` فقط Theme و `AppNavigation` را اجرا می‌کند؛ `TraderAppContainer`، Repositoryها و `AppSettingsRepository` هنوز به جریان UI تزریق نشده‌اند.
 3. **Branch protection فعال نیست.** فهرست Branchهای GitHub مقدار `protected=false` را برای `main` نشان می‌دهد. خواندن endpoint مدیریتی از اتصال فعلی با 403 رد شد؛ فعال‌سازی باید توسط مالک مخزن انجام شود.
-4. **ثبت خودکار MT5 حساس است.** Issue باز P0 درباره opt-in صریح و حفظ اعلان‌های صف‌شده وجود دارد. تا تکمیل تنظیمات و Permission Center، هیچ ثبت خودکاری نباید بدون رضایت صریح فعال شود.
+4. **سرویس MT5 در main بدون کنترل opt-in داده ذخیره می‌کرد.** در `MtListener.handle()` پس از فیلتر substring نام پکیج و الگوی متن، مستقیماً `add()` فراخوانی می‌شد؛ هیچ بررسی `autoJournalEnabled` انجام نمی‌شد. مقدار پیش‌فرض false در DataStore هم به سرویس متصل نبود و Native UI کنترل فعالی نداشت. بنابراین صرف فعال‌بودن Notification Listener سیستم می‌توانست اعلان‌های معاملاتی را در SharedPreferences صف کند.
 
 ### P1 — علت‌های مستقیم خطا و ضعف جلوگیری از Regression
 
@@ -49,10 +49,13 @@
 - ایجاد دو اسکریپت مشترک برای بررسی Syntax و اجرای هر ده Suite قدیمی JavaScript؛ Workflowها دیگر فهرست دستورات جداگانه ندارند.
 - همسان‌سازی Release و Preview با Gradle Wrapper 8.14.8 و Android SDK 36.
 - افزودن Room schema preflight به مسیرهای Release و Preview.
+- غیرفعال‌کردن موقت `MtListener` در Manifest تا زمان پیاده‌سازی opt-in واقعی، Permission Center و مدیریت صف؛ افزودن تست ایستای Manifest برای جلوگیری از فعال‌سازی زودهنگام.
 - افزودن `lintDebug` به CI اصلی و تست‌های Domain برای invariantهای مدل‌های Kotlin.
 - به‌روزرسانی گزارش ریشه خطا و وضعیت پروژه.
 
 ## برنامه اصلاحات بعدی
+
+**اقدام فوری ایمنی:** در SYS-01، سرویس `MtListener` با `android:enabled=false` در Manifest غیرفعال شده است. این یک محافظ موقت fail-closed است؛ فعال‌سازی مجدد فقط همراه با Settings Native، رضایت آگاهانه، وضعیت مجوز واقعی، dedupe پایدار، حفظ صف و تست‌های restart/queue مجاز است.
 
 | اولویت | تسک | معیار پذیرش |
 |---|---|---|
