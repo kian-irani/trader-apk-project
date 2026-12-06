@@ -152,7 +152,7 @@ class PlannerScreensTest {
                 )
             }
         }
-        composeRule.onNodeWithTag("checklist_task-${task.id}_done").performClick()
+        composeRule.onNodeWithTag("checklist_${task.id}_done").performClick()
         composeRule.runOnIdle {
             assertNotNull(saved)
             assertEquals(task.id, saved!!.taskId)
