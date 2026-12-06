@@ -69,3 +69,25 @@ All notable project changes are recorded here. Preview builds are not production
 - [GitHub prerelease](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1), artifact ID `15963113462`.
 - Unsigned Debug APK for preview/testing only; not a production-signed release.
 - Workout reminders and physical-device QA remain open.
+
+
+## Unreleased — Native Android UX (PR #42; not merged)
+
+### Added
+- Native Android toolbar and five-destination bottom navigation.
+- Native overview screens for Home, Planner, Checklist, Trading and Reports, backed by bounded snapshots.
+- Native Planner/Checklist completion controls using the existing WebView persistence path, with rollback on failed writes.
+- Native manual journal-entry dialog; no MT5 order or position commands.
+- Persian/Arabic digit normalization for numeric input and JUnit parser coverage.
+
+### Validation
+- PR #42 HEAD 65f7c59c80316f13ac53263f83bf7a3916e55863.
+- JavaScript Tests run 47597263032 — PASS.
+- Android Debug run 47597263009 — PASS.
+- Web PWA Validation run 47597263035 — PASS.
+- CodeQL run 47597263067 — PASS.
+
+### Notes
+- PR #42 remains open and is not merged.
+- Detailed CRUD, trade editing/images and some secondary screens remain in WebView.
+- Physical-device installation, upgrade and interaction QA are pending; no preview release is claimed.
