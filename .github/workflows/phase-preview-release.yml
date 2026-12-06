@@ -23,6 +23,8 @@ jobs:
 
       - name: Validate committed Room schema snapshots
         run: python3 scripts/validate-room-schemas.py
+      - name: Validate Native privacy guardrails
+        run: python3 scripts/validate-native-safety.py
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v5
