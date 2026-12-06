@@ -205,7 +205,7 @@ assert.match(html, /finally\{nativePlannerUpdatePending=false;syncNativePlanner\
   'native planner completion must update the cached snapshot after persisting');
 assert.match(html, /S=rows\.map\(x=>\{const key=Planner\.taskKey\(x\);return\[x\[0\],x\[2\],x\[4\],x\[3\],x\[1\],key,Planner\.normalizeStatus/,
   'the planner snapshot must carry a stable task key and normalized status');
-assert.match(androidShell, /new NativeChecklistDashboard\(this, \(\) -> openChecklistDetails\(\),/ ,
+assert.match(androidShell, /new NativeChecklistDashboard\(this, \(\) -> openChecklistDetails\(\),/,
   'the Checklist destination must render a dedicated native dashboard');
 assert.match(androidShell, /public void checklist\(String json\)/,
   'the native checklist bridge must accept a bounded read-only snapshot');
@@ -251,7 +251,7 @@ assert.match(html, /if\(i===1\)syncNativeChecklist\(\)/,
   'opening the Checklist destination must refresh its native snapshot');
 assert.match(nativePlanner, /مدیریت فعالیت‌ها و نمای هفتگی/,
   'the native planner overview must preserve access to editable activities and weekly view');
-assert.match(html, /function syncNativePlanner\(\)[\s\S]*?Native\.planner\(JSON\.stringify\(data\)\)/,
+assert.match(html, /function syncNativePlanner\(\)[\s\S]*?Native\.planner\(json\)/,
   'the native planner must receive the current schedule through the bounded bridge');
 assert.match(androidShell, /sectionChanged\(int section\)/,
   'the native shell must expose the section synchronization bridge');
@@ -301,7 +301,7 @@ assert.match(html, /function syncNativeTrading\(\)[\s\S]*?Native\.trading\(json\
   'the web layer must send a bounded live trading snapshot');
 assert.match(html, /if\(i===2\)syncNativeTrading\(\)/,
   'opening the Trading destination must refresh its native snapshot');
-assert.match(html, /render=function\(\)\{_r\(\);rep\(\);goals\(\);syncNativeTrading\(\)\}/,
+assert.match(html, /render=function\(\)\{_r\(\);rep\(\);goals\(\);syncNativeTrading\(\);syncNativeReports\(\)\}/,
   'journal updates must refresh the native trading dashboard');
 assert.match(androidShell, /new NativeReportsDashboard\(this, \(\) -> openReportsDetails\(\)\)/,
   'the Reports destination must render a dedicated native dashboard');
