@@ -645,7 +645,7 @@ public class MainActivity extends Activity {
                 granted -> sendHealthConnectStatus(granted ? "granted" : "permission_required",
                         granted ? "اجازه خواندن خواب فعال است. فقط با زدن دکمه، ۳۰ روز اخیر وارد می‌شود."
                                 : "برای خواندن خواب، دسترسی READ_SLEEP را در Health Connect انتخاب کن."),
-                error -> sendHealthConnectStatus("error", "بررسی مجوز ناموفق بود: " + error));
+                error -> sendHealthConnectStatus("error", "بررسی مجوز خواب ناموفق بود. دوباره تلاش کن."));
     }
 
     private void manageAppNotifications() {
@@ -728,8 +728,8 @@ public class MainActivity extends Activity {
                             + JSONObject.quote(rows.toString()) + ")";
                     web.post(() -> web.evaluateJavascript(script, null));
                 }
-            }, error -> sendHealthConnectStatus("error", "خواندن اطلاعات خواب ناموفق بود: " + error));
-        }, error -> sendHealthConnectStatus("error", "بررسی مجوز خواب ناموفق بود: " + error));
+            }, error -> sendHealthConnectStatus("error", "خواندن اطلاعات خواب ناموفق بود. دوباره تلاش کن."));
+        }, error -> sendHealthConnectStatus("error", "بررسی مجوز خواب ناموفق بود. دوباره تلاش کن."));
     }
 
     private boolean hasAccess() {
