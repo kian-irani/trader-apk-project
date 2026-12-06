@@ -175,6 +175,18 @@ assert.match(nativeChecklist, /class NativeChecklistDashboard extends ScrollView
   'the Checklist overview must use native Android views');
 assert.match(nativeChecklist, /باز کردن و ویرایش چک‌لیست‌ها/,
   'the native checklist must provide access to existing editable controls');
+assert.match(nativeChecklist, /sections\.length\(\) > 6/,
+  'the native checklist must reject an unexpected number of groups');
+assert.match(nativeChecklist, /validatedItems > 100/,
+  'the native checklist must reject excessive item payloads');
+assert.match(nativeChecklist, /label\.length\(\) > 180/,
+  'the native checklist must bound individual item labels');
+assert.ok(nativeChecklist.indexOf('groups.removeAllViews()') > nativeChecklist.indexOf('if (sections == null || sections.length() > 6)'),
+  'the native checklist must validate payloads before replacing the last valid snapshot');
+assert.match(html, /c\.onchange=\(\)=>\{st\[i\]=c\.checked;sto\(key,st\);up\(\);syncNativeChecklist\(\)\}/,
+  'changing a checklist checkbox must refresh the native overview immediately');
+assert.match(html, /\$\('r1'\)\.onclick=\(\)=>\{r1\(\);r2\(\);syncNativeChecklist\(\)\}/,
+  'resetting entry and management checklists must refresh the native overview');
 assert.match(html, /function syncNativeChecklist\(\)[\s\S]*?Native\.checklist\(json\)/,
   'the web layer must send a bounded live checklist snapshot to the native dashboard');
 assert.match(html, /if\(i===1\)syncNativeChecklist\(\)/,
