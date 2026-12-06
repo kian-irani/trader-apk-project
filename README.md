@@ -188,3 +188,12 @@ The full source/UI/UX audit is recorded in [docs/REPOSITORY_AUDIT_2026-12-06.md]
 ## Latest exact-head CI — 2026-12-06
 
 Branch `feat/native-ux-finalization`, commit `14107bab29fc2c34595edf3ba6eb819738f49f8b`: JavaScript Tests #47640258623, Web PWA #47640258630, Android Debug/JUnit/APK #47640258571 and CodeQL #47640258577 all passed. Test APK artifact #15983653065 (SHA-256 `58dfa1bc13b05dc870c91312c1caae9c9f8b15379ed2c98a03731d25113ea1f3`) is a CI artifact only, not a public release. PR #42 remains open/unmerged; physical-device QA remains pending.
+
+
+## Reliable long-running development workflow
+
+Repository work follows the Resilient Task Execution Protocol (RTEP): large tasks are split into verifiable units without reducing scope; progress is checkpointed in `docs/PLAN.md` and committed to a topic branch; user-facing updates stay concise; and interrupted sessions resume from the latest committed handoff. Checkpointing is not a reason to stop work. See [AGENTS.md](AGENTS.md), the [delivery skill](.github/skills/github-project-phase-delivery/SKILL.md), and [the execution plan](docs/PLAN.md). This workflow improves recoverability but does not guarantee that the ChatGPT client itself will not freeze or crash.
+
+
+## Project and agent instructions
+The project-level collaboration charter is [MASTER_PROJECT_INSTRUCTIONS.md](MASTER_PROJECT_INSTRUCTIONS.md). Repository execution policy, live task state and evidence remain in [AGENTS.md](AGENTS.md), [docs/AGENT_OPERATIONS.md](docs/AGENT_OPERATIONS.md), the [delivery Skill](.github/skills/github-project-phase-delivery/SKILL.md) and [docs/PLAN.md](docs/PLAN.md). Validation follows a risk-based policy: run the smallest relevant checks and reserve full suites/builds for integration, high-risk and release gates; required PR CI is never bypassed.
