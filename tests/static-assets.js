@@ -527,3 +527,33 @@ assert.match(sleepUi, /\$\('sleepSave'\)\.onclick\s*=\s*saveManualSleep/,
   'manual sleep save must be connected to its persistence action');
 assert.match(sleepUi, /\$\('sleepReminder'\)\.onchange/,
   'sleep reminder changes must persist and refresh alarms');
+
+
+const webHtml = fs.readFileSync('web/index.html', 'utf8');
+const mtListener = fs.readFileSync('app/src/main/java/ir/trader/journal/MtListener.java', 'utf8');
+const nativeSettings = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeSettingsDashboard.java', 'utf8');
+const autoJournalPolicy = fs.readFileSync('app/src/main/java/ir/trader/journal/AutoJournalSettings.java', 'utf8');
+
+assert.equal(html, webHtml, 'Android WebView assets must mirror the canonical web app exactly');
+assert.match(autoJournalPolicy, /return explicitConsent && enabled/,
+  'Auto Journal must require a persisted, explicit user-consent marker');
+assert.match(androidShell, /putBoolean\(AutoJournalSettings\.CONSENT_KEY, true\)[\s\S]*?putBoolean\("auto_journal", enabled\)/,
+  'only an explicit setting change may persist Auto Journal consent');
+assert.match(mtListener, /AutoJournalSettings\.isEnabled\([\s\S]*?getBoolean\(AutoJournalSettings\.CONSENT_KEY, false\)/,
+  'the Android notification listener must default to no ingestion without consent');
+const autoJournalSetterStart = androidShell.indexOf('private void setAutoJournalEnabledNative(');
+const autoJournalSetterEnd = androidShell.indexOf('private void confirmClearPendingMtNotifications()', autoJournalSetterStart);
+assert.ok(autoJournalSetterStart >= 0 && autoJournalSetterEnd > autoJournalSetterStart,
+  'MainActivity must keep a dedicated Auto Journal preference writer');
+assert.doesNotMatch(androidShell.slice(autoJournalSetterStart, autoJournalSetterEnd), /putString\("q"/,
+  'turning Auto Journal off must never clear or rewrite the stored notification queue');
+assert.match(androidShell, /setPositiveButton\("پاک‌سازی"[\s\S]*?shouldClearQueue\(true\)[\s\S]*?putString\("q", "\[\]"\)/,
+  'the notification queue may be cleared only from the explicit confirmation action');
+assert.match(nativeSettings, /void onClearPendingQueue\(\)/,
+  'the Native Settings screen must expose a separate queue-clear action');
+assert.match(nativeSettings, /mtQueueStatus[\s\S]*?clearQueueButton/,
+  'Native Settings must display queue count and provide a distinct clear control');
+assert.match(androidShell, /queue\.length\(\), lastReceivedAt/,
+  'Native Settings must receive queue count and last received notification time');
+assert.doesNotMatch(html, /Native\.setAutoJournalEnabled\(!cfg\.mtoff\)/,
+  'loading the WebView settings must not write a preference and accidentally grant consent');

@@ -13,6 +13,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
+import java.text.DateFormat;
+import java.util.Date;
 
 /** Fully native Android settings and permission center. */
 public final class NativeSettingsDashboard extends ScrollView {
@@ -20,6 +22,7 @@ public final class NativeSettingsDashboard extends ScrollView {
         void onRequestAppNotifications();
         void onOpenMtNotificationAccess();
         void onAutoJournalChanged(boolean enabled);
+        void onClearPendingQueue();
         void onOpenHealthConnectSettings();
         void onHealthAutoSyncChanged(boolean enabled);
         void onImportHealthSleep();
@@ -35,6 +38,8 @@ public final class NativeSettingsDashboard extends ScrollView {
     private final Listener listener;
     private final TextView appNotificationStatus;
     private final TextView mtPermissionStatus;
+    private final TextView mtQueueStatus;
+    private final Button clearQueueButton;
     private final TextView healthStatus;
     private final Switch autoJournal;
     private final Switch healthAutoSync;
@@ -77,7 +82,13 @@ public final class NativeSettingsDashboard extends ScrollView {
         autoJournal.setPadding(0, dp(8), 0, dp(8));
         mt.addView(autoJournal, params(MATCH, dp(56)));
         autoJournal.setOnCheckedChangeListener((button, checked) -> listener.onAutoJournalChanged(checked));
-        mt.addView(text("برای دریافت خودکار، مجوز Android و این سوییچ باید هر دو فعال باشند. با خاموش‌کردن سوییچ، اعلان جدیدی وارد صف ژورنال نمی‌شود.", 11, muted, false), params(MATCH, WRAP));
+        mt.addView(text("ثبت خودکار به‌صورت پیش‌فرض خاموش است و فقط با روشن‌کردن آگاهانه این سوییچ فعال می‌شود. خاموش‌کردن آن، اعلان‌های قبلی را حذف نمی‌کند.", 11, muted, false), params(MATCH, WRAP));
+        mtQueueStatus = text("اعلان‌های ذخیره‌شده: ۰ · هنوز اعلانی دریافت نشده", 12, muted, false);
+        mt.addView(mtQueueStatus, params(MATCH, WRAP));
+        clearQueueButton = actionButton("پاک‌سازی اعلان‌های ذخیره‌شده", () -> listener.onClearPendingQueue());
+        clearQueueButton.setEnabled(false);
+        clearQueueButton.setAlpha(.45f);
+        mt.addView(clearQueueButton, params(MATCH, dp(48)));
         root.addView(mt, params(MATCH, WRAP));
 
         LinearLayout health = card(context);
@@ -108,6 +119,7 @@ public final class NativeSettingsDashboard extends ScrollView {
     }
 
     public void updateState(boolean notificationsAllowed, boolean listenerAllowed, boolean autoJournalEnabled,
+                            int queuedNotificationCount, long lastReceivedAt,
                             String healthState, boolean healthPermissionGranted, boolean healthAutoEnabled) {
         appNotificationStatus.setText(notificationsAllowed
                 ? "مجوز اعلان‌های برنامه فعال است."
@@ -117,6 +129,12 @@ public final class NativeSettingsDashboard extends ScrollView {
         mtPermissionStatus.setText("Notification Listener: " + (listenerAllowed ? "فعال" : "فعال نشده")
                 + " · Auto Journal: " + (autoJournalEnabled ? "روشن" : "خاموش"));
         mtPermissionStatus.setTextColor(listenerAllowed ? accent : muted);
+        String lastReceived = lastReceivedAt > 0
+                ? DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(new Date(lastReceivedAt))
+                : "هنوز اعلانی دریافت نشده";
+        mtQueueStatus.setText("اعلان‌های ذخیره‌شده: " + queuedNotificationCount + " · آخرین دریافت: " + lastReceived);
+        clearQueueButton.setEnabled(queuedNotificationCount > 0);
+        clearQueueButton.setAlpha(queuedNotificationCount > 0 ? 1f : .45f);
 
         autoJournal.setOnCheckedChangeListener(null);
         autoJournal.setChecked(autoJournalEnabled);

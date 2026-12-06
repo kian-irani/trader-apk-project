@@ -1383,7 +1383,8 @@ function mtUI(){const st=mtS(),o=$('mtopen');o.textContent='';
  const l=$('mtlog');l.textContent='';st.log.slice(0,30).forEach(x=>{const d=mk('div','nt',(x.ok?'✓ ':'⚠️ ')+jd(x.t)+' '+hm(Math.round(tehM(x.t)))+' · '+x.msg),c=mk('div','',x.text);c.dir='ltr';d.appendChild(c);l.appendChild(d)})}
 if(window.Native&&typeof Native.isAutoJournalEnabled==='function'){cfg.mtoff=Native.isAutoJournalEnabled()?0:1;sto('cfg',cfg)}
 $('mton').checked=!cfg.mtoff;
-if(window.Native&&typeof Native.setAutoJournalEnabled==='function')Native.setAutoJournalEnabled(!cfg.mtoff);
+// Reading the stored state must never count as user consent. Native persistence
+// is updated only by the explicit switch-change handler below.
 $('mton').onchange=()=>{if(window.TraderApp&&window.TraderApp.setMtAutoJournalEnabled)window.TraderApp.setMtAutoJournalEnabled($('mton').checked)};
 $('mtperm').hidden=!window.Native;
 $('mtperm').onclick=()=>{if(window.Native)Native.openAccess()};

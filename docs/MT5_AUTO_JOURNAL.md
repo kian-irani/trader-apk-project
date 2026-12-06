@@ -1,0 +1,29 @@
+# MT5 Auto Journal — Consent and queue handling
+
+## Default and consent
+
+MT5 notification ingestion is **off by default** on fresh installs. Android stores a separate `auto_journal_consent` marker only when the user explicitly changes the Auto Journal switch. Ingestion requires both that marker and `auto_journal=true`.
+
+For migration, a legacy `auto_journal=true` value without the consent marker is treated as **not consented** and therefore remains off. Earlier app versions wrote the setting during WebView startup, so the old boolean alone cannot prove that the user explicitly opted in. The user can enable ingestion again from Android Settings.
+
+The Android Notification Listener permission and the Auto Journal switch are independent controls. Granting OS listener access does not enable ingestion. Both must be active.
+
+## Turning ingestion off
+
+Turning the switch off stops collecting new MT5 notifications. It does not delete or rewrite notifications already stored in the local queue. Existing records remain available for review and import.
+
+## Clearing stored notifications
+
+Queue clearing is a separate destructive action in Android Settings. The app displays the current number of stored notifications and requires an explicit confirmation that explains the deletion is irreversible. Cancelling the confirmation leaves the queue unchanged.
+
+## Data handling
+
+- Only supported MetaTrader notification messages are considered by the listener.
+- The queue is stored locally in Android SharedPreferences.
+- No broker credentials are requested or stored.
+- The listener does not place, edit, or close MT5 orders or positions.
+- Users can disable future ingestion without deleting existing records.
+
+## Validation
+
+Automated tests cover fresh-install default-off, legacy preference migration without consent, explicit opt-in, explicit opt-out, and the confirmation gate for queue clearing. Static regression checks verify that WebView startup does not write consent, Android and Web canonical assets match, and disabling ingestion does not clear the queue.

@@ -2,6 +2,7 @@ package ir.trader.journal;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.graphics.Color;
@@ -136,6 +137,7 @@ public class MainActivity extends Activity {
                 setAutoJournalEnabledNative(enabled);
                 evaluateApp("window.TraderApp&&window.TraderApp.setMtAutoJournalEnabled(" + enabled + ")");
             }
+            @Override public void onClearPendingQueue() { confirmClearPendingMtNotifications(); }
             @Override public void onOpenHealthConnectSettings() { openHealthConnectSettings(); }
             @Override public void onHealthAutoSyncChanged(boolean enabled) {
                 setHealthAutoSyncEnabledNative(enabled);
@@ -593,10 +595,34 @@ public class MainActivity extends Activity {
     }
 
     private void setAutoJournalEnabledNative(boolean enabled) {
-        android.content.SharedPreferences.Editor editor = MtListener.prefs(this).edit().putBoolean("auto_journal", enabled);
-        if (!enabled) editor.putString("q", "[]");
-        editor.apply();
+        MtListener.prefs(this).edit()
+                .putBoolean(AutoJournalSettings.CONSENT_KEY, true)
+                .putBoolean("auto_journal", enabled)
+                .apply();
         refreshNativeSettingsDashboard();
+    }
+
+    private void confirmClearPendingMtNotifications() {
+        android.content.SharedPreferences prefs = MtListener.prefs(this);
+        JSONArray queue;
+        try { queue = new JSONArray(prefs.getString("q", "[]")); }
+        catch (Exception ignored) { queue = new JSONArray(); }
+        final int count = queue.length();
+        if (count == 0) {
+            Toast.makeText(this, "صف اعلان ذخیره‌شده خالی است.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("پاک‌سازی اعلان‌های ذخیره‌شده؟")
+                .setMessage("تعداد " + count + " اعلان ذخیره شده است. این کار آن‌ها را از صف دریافت حذف می‌کند و قابل بازگشت نیست. فقط در صورتی ادامه بده که رویدادهای لازم را بررسی یا ثبت کرده‌ای.")
+                .setNegativeButton("انصراف", null)
+                .setPositiveButton("پاک‌سازی", (dialog, which) -> {
+                    if (!AutoJournalSettings.shouldClearQueue(true)) return;
+                    MtListener.prefs(this).edit().putString("q", "[]").apply();
+                    refreshNativeSettingsDashboard();
+                    Toast.makeText(this, "اعلان‌های ذخیره‌شده پاک شدند.", Toast.LENGTH_SHORT).show();
+                })
+                .show();
     }
 
     private void setHealthAutoSyncEnabledNative(boolean enabled) {
@@ -608,10 +634,21 @@ public class MainActivity extends Activity {
         if (nativeSettingsDashboard == null) return;
         boolean notificationsAllowed = Build.VERSION.SDK_INT < 33
                 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
-        boolean autoJournal = MtListener.prefs(this).getBoolean("auto_journal", true);
-        boolean healthAutoSync = MtListener.prefs(this).getBoolean("health_auto_sync", false);
+        android.content.SharedPreferences prefs = MtListener.prefs(this);
+        boolean autoJournal = AutoJournalSettings.isEnabled(
+                prefs.getBoolean(AutoJournalSettings.CONSENT_KEY, false),
+                prefs.getBoolean("auto_journal", false));
+        boolean healthAutoSync = prefs.getBoolean("health_auto_sync", false);
+        JSONArray queue;
+        try { queue = new JSONArray(prefs.getString("q", "[]")); }
+        catch (Exception ignored) { queue = new JSONArray(); }
+        long lastReceivedAt = 0L;
+        for (int i = 0; i < queue.length(); i++) {
+            JSONObject item = queue.optJSONObject(i);
+            if (item != null) lastReceivedAt = Math.max(lastReceivedAt, item.optLong("time", 0L));
+        }
         nativeSettingsDashboard.updateState(notificationsAllowed, hasAccess(), autoJournal,
-                healthConnectStateText, healthConnectReadPermission, healthAutoSync);
+                queue.length(), lastReceivedAt, healthConnectStateText, healthConnectReadPermission, healthAutoSync);
     }
 
     private void evaluateApp(String script) {
@@ -838,7 +875,10 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public boolean isAutoJournalEnabled() {
-            return MtListener.prefs(MainActivity.this).getBoolean("auto_journal", true);
+            android.content.SharedPreferences prefs = MtListener.prefs(MainActivity.this);
+            return AutoJournalSettings.isEnabled(
+                    prefs.getBoolean(AutoJournalSettings.CONSENT_KEY, false),
+                    prefs.getBoolean("auto_journal", false));
         }
 
         @JavascriptInterface
