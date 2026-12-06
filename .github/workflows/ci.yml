@@ -18,12 +18,14 @@ jobs:
   android:
     name: Android Debug + Room schema
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v5
       - name: Validate committed Room schema snapshots
         run: python3 scripts/validate-room-schemas.py
+      - name: Validate Native privacy guardrails
+        run: python3 scripts/validate-native-safety.py
       - name: Setup Java 17
         uses: actions/setup-java@v5
         with:
@@ -35,8 +37,28 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
-      - name: Run unit tests and assemble Debug APK
-        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      - name: Run unit tests, Android lint and assemble Debug APK
+        run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace
+      - name: Upload Android unit test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-Unit-Test-Report
+          path: |
+            app/build/reports/tests/testDebugUnitTest/**
+            app/build/test-results/testDebugUnitTest/**
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Upload Android lint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-Lint-Report
+          path: |
+            app/build/reports/lint-results-debug.html
+            app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
@@ -60,6 +82,8 @@ jobs:
         run: |
           go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Validate Android workflow consistency
+        run: python3 scripts/validate-android-workflows.py
       - name: Validate GitHub Actions workflows
         run: actionlint -color .github/workflows/*.yml
       - name: Setup Node.js
@@ -67,19 +91,6 @@ jobs:
         with:
           node-version: '22'
       - name: Validate JavaScript syntax
-        run: |
-          for file in app/src/main/assets/*.js tests/*.js; do
-            node --check "$file"
-          done
+        run: bash scripts/check-legacy-js-syntax.sh
       - name: Run legacy regression tests
-        run: |
-          node tests/mt.js
-          node tests/dashboard.js
-          node tests/planner.js
-          node tests/sleep.js
-          node tests/habits.js
-          node tests/workouts.js
-          node tests/workout-ui.js
-          node tests/workout-store.js
-          node tests/backup.js
-          node tests/static-assets.js
+        run: bash scripts/test-legacy-js.sh

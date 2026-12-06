@@ -1,6 +1,7 @@
 package ir.trader.journal.domain.model
 
 import java.util.UUID
+import java.time.ZoneId
 
 data class AppSettings(
     val hasCompletedOnboarding: Boolean = false,
@@ -15,6 +16,7 @@ data class AppSettings(
 ) {
     init {
         require(timezoneId.isNotBlank() && localeTag.isNotBlank())
+        require(runCatching { ZoneId.of(timezoneId) }.isSuccess) { "timezoneId must be a valid IANA/Java time-zone ID" }
         require(themeMode in setOf("system", "light", "dark"))
         require(primarySymbol.matches(Regex("[A-Z0-9._-]{1,16}")))
         require(brokerUtcOffsetHours in -12..14)
@@ -133,6 +135,16 @@ data class TradeRecord(
         require(profitLoss == null || profitLoss.isFinite())
         require(openedAtEpochMillis > 0)
         require(closedAtEpochMillis == null || closedAtEpochMillis >= openedAtEpochMillis)
+        when (direction) {
+            TradeDirection.BUY -> {
+                require(stopLoss == null || stopLoss < entryPrice) { "Buy stop loss must be below entry price" }
+                require(takeProfit == null || takeProfit > entryPrice) { "Buy take profit must be above entry price" }
+            }
+            TradeDirection.SELL -> {
+                require(stopLoss == null || stopLoss > entryPrice) { "Sell stop loss must be above entry price" }
+                require(takeProfit == null || takeProfit < entryPrice) { "Sell take profit must be below entry price" }
+            }
+        }
         require(updatedAtEpochMillis >= createdAtEpochMillis)
     }
 }

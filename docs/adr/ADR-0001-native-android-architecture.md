@@ -63,7 +63,7 @@ PR #23 فقط سه فایل را تغییر می‌دهد: workouts.js، tests/w
 
 ### 1.4 Manifest و دسترسی‌ها
 
-Manifest فعلی شامل INTERNET، POST_NOTIFICATIONS، VIBRATE، RECEIVE_BOOT_COMPLETED، USE_EXACT_ALARM و SCHEDULE_EXACT_ALARM (با محدودیت maxSdkVersion=32) است. برنامه فعلی همچنین NotificationListenerService و Receiver آلارم دارد و allowBackup=false تنظیم شده است.
+Manifest فعلی شامل POST_NOTIFICATIONS، VIBRATE، RECEIVE_BOOT_COMPLETED، USE_EXACT_ALARM و SCHEDULE_EXACT_ALARM (با محدودیت maxSdkVersion=32) است؛ INTERNET در Manifest فعلی وجود ندارد. برنامه فعلی NotificationListenerService و Receiver آلارم را در Manifest اعلام می‌کند و allowBackup=false تنظیم شده است؛ سرویس MtListener تا زمان پیاده‌سازی opt-in Native و مدیریت صف با android:enabled=false غیرفعال نگه داشته می‌شود.
 
 این مجوزها نباید بدون بررسی نیاز هر قابلیت به نسخه Native منتقل شوند. در MVP بدون Backend و WebView، مجوز INTERNET پیش‌فرض لازم نیست. مجوز اعلان، Notification Listener، Boot و Exact Alarm باید جداگانه، با توضیح و در زمان نیاز مدیریت شوند. استفاده از Exact Alarm باید با سیاست‌های Android و کاربرد واقعی محصول تطبیق داده شود.
 

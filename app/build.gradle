@@ -36,7 +36,17 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
-    testOptions { unitTests.includeAndroidResources = true }
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all {
+                // Robolectric's runtime MavenArtifactFetcher bypasses Gradle repositories.
+                // Point it at the same resilient Maven Central mirror used by dependency resolution.
+                systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2'
+                systemProperty 'robolectric.dependency.repo.id', 'google-maven-central'
+            }
+        }
+    }
     lint { checkReleaseBuilds false }
 }
 kotlin {

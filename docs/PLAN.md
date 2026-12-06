@@ -930,3 +930,60 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - Implement welcome/first-run flow; persistent Settings; timezone/locale/units/module preferences; permission rationale/status/open-system-settings; denied/revoked refresh; opt-in activation of capabilities. Do not request permissions before explaining the reason and receiving explicit consent.
 - Keep the existing Navigation/Compose shell; do not reintroduce WebView.
 - Start NATIVE-03 on a new short-lived branch from the latest main after this documentation PR is merged. Add UI tests for first-run/returning users, settings persistence and permission states.
+
+
+---
+
+## SYS-01 — یکپارچه‌سازی CI، رفع ناهماهنگی Release و افزایش پوشش Native (P1)
+
+**وضعیت:** IN_PROGRESS — روی Branch `ci/systemic-quality-guardrails`.
+
+### شواهد ریشه‌ای
+- PR #63 روی HEAD دقیق خود با موفقیت اعتبارسنجی شد و سپس ادغام شد.
+- اجرای main پس از ادغام، Kotlin و KSP را کامپایل کرد اما `testDebugUnitTest` هنگام دریافت `org.robolectric:nativeruntime-dist-compat:1.0.18` از Maven Central با HTTP 429 شکست خورد؛ این خطا ناشی از Rate Limit مخزن بود، نه خطای assertion یا کامپایل.
+- Release و Phase Preview از Gradle 8.13 و SDK 35 استفاده می‌کردند، درحالی‌که toolchain مصوب پروژه Wrapper 8.14.8 و SDK 36 است.
+- فهرست تست‌ها بین Workflowها کپی شده بود؛ Release شش Suite اجرا می‌کرد و CI/Preview ده Suite.
+- CI قبلی Android Lint را اجرا نمی‌کرد.
+- پوشش Native روی main دو فایل Kotlin test و ۹ تست داشت؛ Compose UI و androidTest coverage وجود نداشت.
+
+### تغییرات در حال انجام
+- [x] افزودن GCS Maven Central mirror قبل از Maven Central با fallback به مخزن اصلی.
+- [x] ساخت اسکریپت مشترک `scripts/check-legacy-js-syntax.sh`.
+- [x] ساخت اسکریپت مشترک `scripts/test-legacy-js.sh` برای هر ده Suite.
+- [x] ساخت `scripts/validate-android-workflows.py` برای enforce کردن Wrapper، SDK، Room preflight و اسکریپت‌های مشترک در همه Android Workflowها.
+- [x] همسان‌سازی Release و Preview با Gradle Wrapper 8.14.8 و Android SDK 36.
+- [x] افزودن Room schema preflight به Release و Preview.
+- [x] غیرفعال‌کردن fail-closed سرویس MtListener در Manifest تا زمان تکمیل opt-in Native و تست ایستای Manifest برای این شرط.
+- [x] افزودن `lintDebug` به CI اصلی.
+- [x] افزودن تست‌های invariant برای AppSettings، PlannerTask، SleepRecord، Habit، HabitLog و TradeRecord؛ شامل ZoneId معتبر و SL/TP جهت‌دار برای BUY/SELL.
+- [x] ثبت ممیزی ریشه‌ای در `docs/QUALITY_AUDIT_2026-12-06.md`.
+- [ ] پاس‌شدن actionlint، ده Suite JS، Room preflight، Android lint، تست‌های Domain و Debug APK روی HEAD دقیق PR.
+- [ ] ادغام و تأیید اجرای main پس از ادغام.
+
+### معیار پذیرش
+1. همه مسیرهای CI/Release/Preview از اسکریپت تست مشترک و فهرست یکسان Suiteها استفاده کنند.
+2. validator ایستا، drift نسخه Gradle/SDK و حذف Room preflight را در PR رد کند.
+3. همه Buildهای Android از Wrapper ثبت‌شده و SDK 36 استفاده کنند.
+4. CI اصلی Android Lint را همراه Unit Test و APK Build اجرا کند.
+5. Room schema قبل از Gradle/KSP اعتبارسنجی شود.
+6. تست‌های جدید Domain روی exact head سبز باشند.
+7. خطای 429 با مسیر mirror به‌صورت عملی در CI بررسی شود؛ افزودن mirror به‌تنهایی اثبات رفع مشکل نیست.
+8. سرویس MT5 تا زمان تکمیل opt-in صریح و کنترل صف، در Manifest غیرفعال بماند و تست Native Safety این شرط را enforce کند.
+7. PR و main پس از merge روی SHA دقیق سبز باشند.
+
+### تسک‌های بعدی ممیزی
+- **SYS-02 — P1:** افزایش تست Native شامل Repository/Room، Compose UI و permission states؛ معیار Done فقط پس از ایجاد صفحه‌های واقعی است.
+- **NATIVE-03 — P0:** Welcome/Onboarding، Settings پایدار و Permission Center؛ اتصال واقعی DataStore/Container به UI و opt-in صریح.
+- **MT5-01 — P0:** حفظ صف اعلان، idempotency، بررسی رویداد مبهم و جلوگیری از فعال‌سازی خودکار بدون رضایت.
+- **GIT-05 — P1 / Needs-User:** Branch protection برای main؛ اقدام مالک مخزن با Admin.
+- **GIT-03/GIT-04 — P2:** ممیزی و پاک‌سازی انتخابی Branchهای قدیمی؛ حذف انبوه ممنوع.
+
+## Latest handoff — SYS-01 systemic quality guardrails
+
+- **Branch:** `ci/systemic-quality-guardrails`
+- **Base:** main after CI stabilization merge.
+- **PR:** [#64](https://github.com/kian-irani/trader-apk-project/pull/64), open; head `5a2b9404c69a55e185b5f2a9ba8cd6041e3d7f0d`.
+- **Scope:** Maven mirror; shared JS syntax/regression scripts; Android workflow drift validator; CI lint gate; aligned signed Release and Preview toolchains; Room preflight; Kotlin domain invariant tests; fail-closed MT5 listener; Native safety validator; quality audit and current status docs.
+- **Validation:** Earlier PR run `47676593720` validated the code before the final Native safety guard; its JS/actionlint job passed but its Android job was cancelled by a subsequent branch update. A fresh exact-head run is required. The previous main run failed only while downloading a Robolectric runtime artifact from Maven Central with HTTP 429 after Kotlin/KSP compilation succeeded. Do not mark the mirror effective until the new CI run proves it.
+- **Device QA:** not run.
+- **Next action:** inspect exact-head actionlint, JS suites, Room preflight, Native safety guard, Android lint, Domain tests and Debug APK; fix only evidence-backed failures, then merge and verify main CI.
