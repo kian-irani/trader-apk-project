@@ -1,5 +1,15 @@
 # برنامه اجرایی و وضعیت تسک‌ها
 
+## پروتکل اجرای مقاوم و بازیابی نشست‌های طولانی (RTEP)
+
+این پروتکل برای جلوگیری از وابستگی پیشرفت پروژه به بازماندن صفحه چت اجباری است؛ **محدوده کار، تست، کیفیت یا ادامه اجرا هرگز برای سبک‌کردن چت کاهش داده نمی‌شود.**
+
+- [x] **RTEP-01 — ثبت و استقرار پروتکل مقاوم:** ثبت قوانین در `AGENTS.md`، Skill، همین Plan و مستندات فنی؛ تقسیم کار بزرگ به واحدهای قابل‌تحویل؛ Checkpoint و Commit در مرزهای پایدار؛ بازیابی از آخرین وضعیت Commit‌شده؛ گزارش کوتاه؛ عدم ادعای اجرای پس‌زمینه؛ ادامه پس از Checkpoint تا تکمیل یا مانع واقعی.
+  - معیار پذیرش: هیچ پیشرفت تکمیل‌شده‌ای فقط در متن چت باقی نماند؛ handoff دقیق و قابل بازیابی باشد؛ گزارش‌ها کوتاه و فاقد dump بزرگ باشند؛ اجرای کار به‌دلیل محدودیت چت متوقف نشود.
+  - فایل‌ها: `AGENTS.md`, `.github/skills/github-project-phase-delivery/SKILL.md`, `docs/PLAN.md`, `docs/MASTER_ROADMAP.md`, `docs/PROJECT_STATUS.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, `docs/BUILD_AND_TEST.md`, `CHANGELOG.md`.
+  - اعتبارسنجی: بازخوانی فایل‌های تغییرکرده از Branch؛ بررسی لینک‌ها/Markdown و اجرای CIهای PR؛ هیچ تست برنامه‌ای را صرفاً به‌دلیل این تغییر مستنداتی ادعای اجراشده نکن.
+
+
 این فایل برد اجرایی زنده پروژه است. تعریف کامل دامنه و همه فازها در [مسترپلن جامع](MASTER_ROADMAP.md) نگهداری می‌شود. وضعیت هر تسک فقط پس از انجام واقعی تغییر می‌کند.
 
 ## پروتکل اجباری شروع نشست — ابتدا AGENTS و Skill
@@ -1124,3 +1134,71 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 - محدودیت اجرایی: اتصال GitHub در این نشست امکان خواندن و نوشتن محتوا/ref را فراهم کرد، اما ابزار اجرای مستقیم `workflow_dispatch` در دسترس نبود؛ بنابراین نباید CI را اجراشده فرض کرد.
 - اقدام بعدی دقیق: ابتدا تغییرات مستنداتی PR #54 را با مستندات به‌روزشده PR #42 روی شاخه feature ادغام/حل تعارض کن؛ سپس CI را روی HEAD نهایی PR #42 اجرا و لاگ/نتایج JUnit و Android را بررسی کن. پس از سبزشدن CI، MT5-49.1 را Done کن و به queue overflow/storage failure برو.
 - تغییرات کد/تست/Plan همگی Commit شده‌اند؛ QA واقعی Galaxy A53 همچنان فقط با اجرای مالک محصول قابل تکمیل است.
+
+
+## تحویل نشست — RTEP / 2026-12-06
+
+- Branch: docs/resilient-session-execution-2026-12-06 (مبنای main با SHA زمان ایجاد PR: 29318e9f068b1bf5799a5e889869e4fac542a417).
+- PR: [#54](https://github.com/kian-irani/trader-apk-project/pull/54) — باز، ادغام‌نشده؛ HEAD هنگام ایجاد PR: d631bb477144559e9c977c668eb668895ef4812f.
+- وضعیت CI هنگام handoff: هنوز Workflow run یا commit status برای HEAD از API برنگشته است؛ PASS فرض نشود. اقدام بعدی: بررسی مجدد PR #54 و اجرای/انتظار برای همه checkهای الزامی؛ فقط پس از سبزشدن ادغام و سپس بررسی CI روی main.
+- ۱۰ فایل مستنداتی تغییر کرده‌اند: AGENTS.md، Skill تحویل، docs/PLAN.md، docs/PROJECT_STATUS.md، docs/MASTER_ROADMAP.md، docs/FEATURES.md، docs/ARCHITECTURE.md، docs/BUILD_AND_TEST.md، README.md و CHANGELOG.md.
+- Commitهای متوالی شاخه: 020afc7646b7b31eaadb46d73753eefb8533604b (AGENTS)، c33eca5c6865da17083a61873097d248726a4b69 (Skill)، 7cd3b16d3373299f383bf9954eb9748120f277bb (Plan)، 3f1e69f38c8eb7a7e6ff8ab87ab74a7b0620cef4 (Status)، 1e947cdaed17ecd6379965ad7021e07d197316cd (Roadmap)، dc0980d6909108d9c99af6d046e792a2095cc9aa (Features)، a29da5f99b5e34400ee8cb4dbcdd7bb2b6055852 (Architecture)، 5f744c8128166aaedcf0936c98f2ca0ad1947e68 (Build/Test)، a7fd8ec0678ed6bd13093cc82bd93ed0f6fedf49 (Changelog)، d631bb477144559e9c977c668eb668895ef4812f (README و HEAD نهایی).
+- Skill inventory: فهرست واقعی .github/skills/ در main بررسی شد؛ فقط github-project-phase-delivery وجود دارد. همان Skill به RTEP و الزام inventory در هر نشست گسترش یافت. هیچ Skill دیگری در مخزن شناسایی نشد.
+- تست محصول/بیلد اجرا نشده چون تغییرات صرفاً مستنداتی‌اند؛ CI مربوط به PR در انتظار است. هیچ ادعای تست Runtime یا Device QA وجود ندارد.
+- بازیابی پس از قطع: از PR #54، Branch فوق و آخرین handoff همین فایل ادامه بده؛ پس از ادغام، handoff را با SHA واقعی main و CI جایگزین کن.
+
+
+## بهینه‌سازی عملیاتی قوانین و Skillها — AGENT-OPS-02
+
+- [x] ممیزی اولیه AGENTS، Skill تحویل، Plan، handoff و اسناد Build/Architecture انجام شد؛ تکرار RTEP و پراکندگی دستورها شناسایی شد.
+- [x] ایجاد مرجع عملیاتی واحد در docs/AGENT_OPERATIONS.md و ساده‌سازی RTEP در AGENTS/Skill برای جلوگیری از drift.
+- [x] بازنویسی Skill تحویل با مراحل اجرایی، معیارهای Done، اعتبار شواهد، اندازه تسک، بازیابی و قواعد batch/commit.
+- [x] ایجاد فهرست واقعی Skills در .github/skills/README.md؛ فقط Skillهای موجود و بررسی‌شده ثبت شوند.
+- [x] اتصال راهنمای عملیات به README و Build/Test؛ حذف تکرارهای غیرضروری بدون حذف الزامات.
+- [x] بازخوانی فایل‌های تغییرکرده و بررسی مسیر لینک‌های نسبی انجام شد؛ CI روی آخرین HEAD هنوز شواهد جدید ارائه نکرده و باید پیش از Merge دوباره بررسی شود.
+
+**معیار پذیرش:** هر الزام مرجع مشخص داشته باشد؛ چرخه شروع/اجرا/اعتبارسنجی/Commit/گزارش/بازیابی بدون ابهام باشد؛ قوانین گزارش‌دهی با آستانه سه تسک تعارض نداشته باشند؛ Skillها جعل یا خودکاربارگذاری‌شده فرض نشوند؛ هیچ تست یا کار محصولی برای کاهش بار چت حذف نشود.
+**محدوده:** فقط قوانین، Skillها و مستندات عملیات ایجنت؛ بدون تغییر کد اپ.
+**اعتبارسنجی:** بازخوانی فایل‌های جدید/تغییریافته، بررسی مسیر لینک‌های نسبی، JavaScript CI و Android Debug CI روی SHA دقیق PR؛ Runtime تست اپ خارج از دامنه این تغییر مستنداتی است.
+
+
+### Handoff — AGENT-OPS-02 / 2026-12-06
+- Branch: docs/resilient-session-execution-2026-12-06
+- PR: https://github.com/kian-irani/trader-apk-project/pull/54 (open; not merged).
+- Last validated pre-Plan documentation commit: d791246e8ba9f9e19286bf3cd38b0696aef90892.
+- Files changed in this optimization: AGENTS.md; .github/skills/github-project-phase-delivery/SKILL.md; .github/skills/README.md; docs/AGENT_OPERATIONS.md; docs/PLAN.md; docs/BUILD_AND_TEST.md; README.md.
+- Verified readback: AGENTS retains CI, product safety and UI sections; Skill contains session bootstrap, task loop, validation, reporting, PR gates and recovery; operations reference and skill index exist; README and Build/Test link to them.
+- Verified repository Skill inventory: one Skill, github-project-phase-delivery. No additional repository Skill is claimed. Skill invocation is explicit reading, not an assumed auto-loader.
+- CI on preceding documentation head d791246e8ba9f9e19286bf3cd38b0696aef90892: JavaScript run 47642753206, Android Debug run 47642753189, CodeQL run 47642753227 — running when checked; do not mark PASS until completed on the latest PR head.
+- Runtime/product tests and physical-device QA were not run; this is a documentation-only change.
+- Next action: wait for all required checks on the final PR #54 head, inspect any failed job/log, then update this handoff with exact final SHA and results. Merge only after required checks pass; verify main CI after merge.
+
+
+### تکمیل مستندات و وضعیت اعتبارسنجی — AGENT-OPS-02
+- [x] AGENTS.md از نسخه کامل مرجع بازیابی شد؛ قوانین CI، ایمنی محصول، حریم خصوصی و کیفیت UI حفظ شده‌اند و فقط RTEP به مرجع عملیاتی واحد ارجاع می‌دهد.
+- [x] Skill تحویل بازنویسی شد؛ مراحل شروع نشست، حلقه تسک، معیار Done، اعتبار CI روی SHA دقیق، گزارش‌دهی، Commit اتمیک و بازیابی روشن هستند.
+- [x] docs/AGENT_OPERATIONS.md ایجاد شد و .github/skills/README.md فهرست واقعی Skill موجود را ثبت می‌کند.
+- [x] README.md، docs/BUILD_AND_TEST.md، docs/PROJECT_STATUS.md و CHANGELOG.md به‌روزرسانی شدند.
+- [x] فایل‌های تغییرکرده از Branch دوباره خوانده شدند؛ مسیرهای لینک نسبی جدید با ساختار پوشه‌ها تطبیق داده شدند.
+- [ ] CI نهایی روی HEAD فعلی PR #54؛ بررسی‌های قبلی روی SHAهای قدیمی‌تر موفق/در حال اجرا بودند و برای HEAD فعلی معتبر نیستند.
+- Runtime تست اپ و Device QA اجرا نشدند؛ تغییرات این تسک صرفاً قوانین و مستندات‌اند.
+- Branch: docs/resilient-session-execution-2026-12-06; PR #54 باز و ادغام‌نشده.
+- آخرین Commit ثبت‌شده پیش از این به‌روزرسانی Plan: 82669565bff441036292bae8f1aa15449a4810f9.
+- اقدام بعدی: وضعیت head واقعی PR #54 و Actions را دوباره بررسی کن؛ در صورت نبود run روی HEAD، از مسیر مجاز GitHub Actions آن را اجرا کن یا از مالک مخزن بخواه یک commit عادی روی branch push کند؛ تا سبزشدن checkهای الزامی ادغام نکن.
+
+
+## AGENT-OPS-03 — Master project charter and risk-based test efficiency
+- [x] Add `MASTER_PROJECT_INSTRUCTIONS.md` as the Project ChatGPT-level collaboration charter, without replacing repository policy.
+- [x] Add explicit risk-based test selection and anti-over-testing rules to Agent Operations, Build/Test and delivery Skill.
+- [x] Clarify that documentation-only changes do not require app builds; targeted checks are preferred for isolated changes; full suites remain for integration, high-risk and release gates.
+- [x] Preserve mandatory PR CI, branch protection, exact-SHA evidence, product safety and data-protection requirements.
+- [x] Update status, changelog and README references.
+- **Validation:** documentation readback and PR checks on preceding exact SHA. No app runtime/device test required for instruction-only changes.
+- **Scope:** project instructions and agent process only; no app runtime code changes.
+
+### Handoff — AGENT-OPS-03
+- Branch: `docs/resilient-session-execution-2026-12-06`; PR #54 open, not merged.
+- Previous validated head: `62b8ecea2586ae9867c7`.
+- Previous exact-head checks: JavaScript Tests `47642887443` PASS; Android Debug `47642887396` PASS; CodeQL `47642887415` PASS.
+- Current action: read back all changed files and validate required PR checks on the final head SHA.
+- Do not merge until required checks on the exact final PR head pass.
