@@ -299,3 +299,15 @@ PR: https://github.com/kian-irani/trader-apk-project/pull/42 — HEAD 65f7c59c80
 | CodeQL Security Analysis | 47597263067 | PASS |
 
 این نتایج فقط CI روی commit فوق را اثبات می‌کنند. نصب/ارتقای APK، back navigation، تعامل RTL و حفظ داده روی Samsung Galaxy A53 هنوز Device QA نشده‌اند. تا ثبت تست دستگاه، از این CI به‌عنوان شواهد QA فیزیکی یا مجوز انتشار Preview استفاده نشود.
+
+
+## ChatGPT client freeze/crash mitigation during repository work
+
+This section concerns the development workflow, not the Trader Journal runtime.
+
+- Keep each user-facing progress report compact; avoid printing full source files, large diffs, full CI logs or repeating earlier reports.
+- Store durable details in Plan, technical docs, commits and Actions logs. Record the exact commit SHA and test/run identifiers at each checkpoint.
+- For a long task, complete a small independently verifiable unit, commit it, update the handoff, then continue. Do not stop or omit required tests merely to reduce response size.
+- If the ChatGPT mobile app freezes/closes, reopen the project and resume from the latest committed branch/Plan handoff. Do not assume an interrupted response continued executing.
+- If the app itself remains unstable, OpenAI's current guidance is to restart the app, update it, check service status, compare behavior on web and another network, and reinstall only if the issue persists. See [mobile app troubleshooting](https://help.openai.com/en/articles/7910461-troubleshooting-chatgpt-mobile-app) and [error-message troubleshooting](https://help.openai.com/en/articles/7996703-troubleshooting-chatgpt-error-messages). These steps do not replace repository checkpoints.
+- No test result, build, PR merge or release may be inferred from a checkpoint; only recorded execution evidence counts.
