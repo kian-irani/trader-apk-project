@@ -597,7 +597,12 @@ public class MainActivity extends Activity {
                 || "unavailable".equals(status) || "provider_update_required".equals(status)) {
             healthImportStatusText = healthConnectStateText;
         }
-        healthConnectReadPermission = "granted".equals(status);
+        if ("granted".equals(status)) {
+            healthConnectReadPermission = true;
+        } else if ("permission_required".equals(status) || "unavailable".equals(status)
+                || "provider_update_required".equals(status)) {
+            healthConnectReadPermission = false;
+        }
         refreshNativeSettingsDashboard();
         if (web == null) return;
         String script = "window.TraderApp&&window.TraderApp.setHealthConnectStatus("
@@ -765,9 +770,9 @@ public class MainActivity extends Activity {
             long start = end - 30L * 24L * 60L * 60L * 1000L;
             healthConnectBridge.readSleepSessions(start, end, sessions -> {
                 JSONArray rows = new JSONArray();
-                for (HealthConnectBridge.SleepSession session : sessions) {
-                    JSONObject row = new JSONObject();
-                    try {
+                try {
+                    for (HealthConnectBridge.SleepSession session : sessions) {
+                        JSONObject row = new JSONObject();
                         row.put("sourceId", session.getSourceId());
                         row.put("sourcePackage", session.getSourcePackage());
                         row.put("startEpochMs", session.getStartEpochMs());
@@ -775,12 +780,17 @@ public class MainActivity extends Activity {
                         if (session.getStartOffsetSeconds() != null) row.put("startOffsetSeconds", session.getStartOffsetSeconds());
                         if (session.getEndOffsetSeconds() != null) row.put("endOffsetSeconds", session.getEndOffsetSeconds());
                         rows.put(row);
-                    } catch (Exception ignored) { }
+                    }
+                } catch (Exception serializationFailure) {
+                    sendHealthConnectStatus("error", "تبدیل داده‌های خواب ناموفق بود؛ دوباره تلاش کن.");
+                    return;
                 }
                 if (web != null) {
                     String script = "window.TraderApp&&window.TraderApp.importHealthSleep("
                             + JSONObject.quote(rows.toString()) + ")";
                     web.post(() -> web.evaluateJavascript(script, null));
+                } else {
+                    sendHealthConnectStatus("error", "صفحه برنامه برای دریافت اطلاعات خواب آماده نیست؛ دوباره تلاش کن.");
                 }
             }, error -> sendHealthConnectStatus("error", "خواندن اطلاعات خواب ناموفق بود. دوباره تلاش کن."));
         }, error -> sendHealthConnectStatus("error", "بررسی مجوز خواب ناموفق بود. دوباره تلاش کن."));
