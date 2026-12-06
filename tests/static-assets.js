@@ -503,8 +503,11 @@ assert.match(sleepSettingsMethod, /showingHomeDetails\s*=\s*true/,
   'opening sleep settings must explicitly request editable Home details');
 assert.match(sleepSettingsMethod, /updateNativeNavigation\(0\)/,
   'opening sleep settings must reveal the WebView through native navigation state');
-assert.doesNotMatch(sleepSettingsMethod, /navigateToSection\(0\)/,
-  'sleep navigation must not call the helper that resets showingHomeDetails');
+const sleepSettingsExecutable = sleepSettingsMethod
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/\/\/.*$/gm, '');
+assert.doesNotMatch(sleepSettingsExecutable, /navigateToSection\(0\)/,
+  'sleep navigation must not execute the helper that resets showingHomeDetails');
 assert.match(sleepSettingsMethod, /sleep-panel/,
   'opening sleep settings must scroll to the actual sleep panel');
 
