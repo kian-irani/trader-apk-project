@@ -350,3 +350,14 @@ The development branch now supports optional, user-triggered import of the last 
 ## Health Connect foreground auto-sync validation — pending
 
 The opt-in foreground auto-sync toggle and once-per-local-day guard were added after the validated code/config SHA `0910a07d370cba534f8ac1923a36d88fcc869dc0`. The earlier CI runs and APK artifact do **not** validate these newest commits. Run JavaScript tests, Android Debug/JUnit/APK, Web PWA and CodeQL on the latest branch HEAD before sharing a new test artifact. Device QA must verify grant/revoke and foreground resume; no background-sync test is applicable because background sync is intentionally not implemented.
+
+
+## Final Health Connect auto-sync validation — 2026-12-06
+
+Validated code/config SHA `0b0b3f19b197554a331bdea7ed1f2adc73af9e6c`:
+- JavaScript tests `47632120741` PASS.
+- Android Debug/JUnit/APK `47632120707` PASS.
+- Web PWA `47632120822` PASS.
+- CodeQL `47632120843` PASS.
+
+Artifact `TraderJournal-APK` ID `15980332453`, run `47632120707`, expires `2026-12-20T09:17:21Z`, digest `sha256:9472cd103cf78cfb6393c35baea67ac30fa3cec9f16b45c34378746acf5e1261`. Documentation commits after this SHA are not covered by these runs; rerun CI on latest branch HEAD. Device QA remains required.
