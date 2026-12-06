@@ -124,3 +124,15 @@
 - `.github/workflows/deploy-web.yml` deploys only pushes to `main` (or manual dispatch); PR branch changes do not publish the public site.
 - The first deployment attempt on main (`47581287425`) passed asset parity and JavaScript syntax checks but failed in `actions/configure-pages@v5`: Pages site lookup returned Not Found and the integration token was not permitted to create the site. Artifact upload and deploy were skipped.
 - A successful PWA validation workflow does not establish that the public Pages URL is deployed or reachable. Keep public-site availability as a separate release gate.
+
+## PHASE 29 — معماری پنج داشبورد Native و Bridgeهای خواندنی
+
+- MainActivity مالک پوسته Native، Toolbar، Bottom Navigation، نمایش مقصدهای Native و مدیریت Back است.
+- پنج مقصد اصلی با Android Views رندر می‌شوند: NativeDashboard، NativePlannerDashboard، NativeChecklistDashboard، NativeTradingDashboard و NativeReportsDashboard.
+- WebView برای فرم‌های قابل‌ویرایش و قابلیت‌هایی که هنوز مهاجرت نکرده‌اند باقی می‌ماند؛ بازگشت از جزئیات به Native overview از طریق stateهای showing*Details مدیریت می‌شود.
+- پل JavaScript متدهای dashboard، planner، checklist، trading و reports را ارائه می‌دهد. همه snapshotها فقط‌خواندنی‌اند؛ هیچ Bridge جدیدی به localStorage نمی‌نویسد یا سفارش MT5 ارسال/ویرایش نمی‌کند.
+- اندازه payload هر مقصد محدود است؛ Checklist ساختار گروه/آیتم و طول برچسب را قبل از جایگزینی snapshot قبلی اعتبارسنجی می‌کند؛ Trading/Reports نیز تعداد فهرست‌ها و طول رشته‌ها را محدود می‌کنند.
+- هیچ Schema ذخیره‌سازی یا کلید localStorage در این مهاجرت تغییر نکرده است؛ Android و Web همچنان ذخیره‌سازی محلی جداگانه دارند.
+- قراردادها در tests/static-assets.js به‌صورت ایستا پوشش داده شده‌اند. اجرای CI روی HEAD جدید و Device QA هنوز لازم است.
+- در Android، .app-header و #nav وب مخفی می‌شوند؛ Native Toolbar/Bottom Navigation مرجع اصلی ناوبری‌اند و #subnav فقط برای جزئیات WebView باقی می‌ماند.
+
