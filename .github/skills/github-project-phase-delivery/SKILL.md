@@ -92,3 +92,12 @@ A task is done only when implementation, relevant validation, Plan status/eviden
 
 ## Verified Skill inventory
 The canonical inventory and discovery instructions are in .github/skills/README.md. Never invent a Skill or claim a capability is a repository Skill unless its file exists and has been read.
+
+## Risk-based validation (avoid redundant test load)
+Select validation from changed paths, behavior and risk. Documentation-only changes need diff/Markdown/link review, not app builds. Isolated logic uses its focused unit suite; module/UI changes use directly affected checks; storage/schema changes require compatibility and recovery validation; cross-module, high-risk and release changes use the required integration/release gates.
+- Start with the narrowest relevant check; expand only when required by scope or evidence.
+- Do not rerun unchanged passing checks on the same SHA/environment.
+- Avoid repeated full builds/suites, duplicate scanners, parallel heavy builds and blind flaky-test retries.
+- After failure, inspect job/step/log, classify root cause, fix it, then run only the proof needed.
+- Required PR checks and branch protection are not waived.
+- Record command/workflow, exact SHA, run ID and PASS/FAIL/SKIPPED. Skipped is never PASS.
