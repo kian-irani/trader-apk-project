@@ -23,7 +23,7 @@
 
 The Android app is a Persian-first, RTL application built with a lightweight Android WebView shell and local web assets. The installable Web/PWA is maintained in this same repository under [web/](web/).
 
-> **Project status:** Active development. The Android repository contains a working trading journal, MT5 notification parsing, planner, sleep and habit foundations, and an evolving workout module. The web PWA is a separate application with its own local data store. Cross-device synchronization is not currently provided.
+> **Project status:** Active development. Workout planning, session logging, versioned local storage and safe Backup/Restore are implemented and covered by CI. Workout reminders and physical-device QA remain open. The web PWA is separate and cross-device synchronization is not provided.
 
 ## Product preview
 
@@ -46,7 +46,7 @@ The Android app is a Persian-first, RTL application built with a lightweight And
 | Daily planner | Recurring activities, daily status, weekly view and Android reminders |
 | Sleep | Sleep/wake records, duration summaries and configurable reminders |
 | Habits | Binary/quantitative tracking, streak and history foundations |
-| Workouts | Workout planning and session UI in active development; device QA and remaining persistence/reminder work are tracked in the plan |
+| Workouts | Exercise catalog, weekly plans, strength/cardio session logs, versioned local storage and Backup/Restore; workout reminders and device QA remain open |
 | Reports & risk | Existing journal calculations and reporting tools; validate against your own broker statements before relying on them |
 
 See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](docs/PLAN.md) for the live task board.
@@ -139,3 +139,6 @@ The app is intended to remain useful without a donation. If you choose to suppor
 ## Web application
 
 The canonical browser app is in [`web/`](web/), deployed with GitHub Pages at https://kian-irani.github.io/trader-apk-project/. Android's WebView assets are synchronized from this source. Browser and Android data remain separate; use the in-app backup/export flow to move data. See [Web/PWA documentation](docs/WEB_PWA.md).
+
+
+Latest preview: [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1) · [Download APK](https://github.com/kian-irani/trader-apk-project/releases/download/v0.7.0-preview.1/app-debug.apk).

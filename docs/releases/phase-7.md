@@ -30,3 +30,15 @@ The PR validation additionally requires Android Debug APK, Web PWA Validation an
 - Physical-device interaction, restore behavior and persistence QA are intentionally left for the product owner to execute on the target Android phone; automated CI does not replace this testing.
 - Android/Web data remain local and separate; no cloud sync is introduced.
 - No MT5 order or position automation is included.
+
+
+## Published preview evidence
+
+- GitHub Release: https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1
+- Successful workflow run: `47593235668`.
+- Source commit on main: `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`.
+- Workflow artifact ID: `15963113462`.
+- APK SHA-256: `5029627a96de3f4b61719c602486b07c76fa6419c5b1675cad82557be5ae5d1a`.
+- A subsequent duplicate trigger (run `47593325506`) was safely rejected because the immutable tag already existed; the original release was not modified.
+
+The APK is an unsigned Debug preview for testing only. Workout reminders and real-device QA remain open; the owner will perform physical-device testing.

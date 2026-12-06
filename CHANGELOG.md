@@ -45,3 +45,27 @@ All notable project changes are recorded here. Preview builds are not production
 - This is an unsigned Debug preview for testing only, not a production-signed APK.
 - Dependency Review is unavailable because repository Dependency Graph is not enabled/supported; no third-party runtime dependencies are currently declared in the app module. Reassess dependency scanning before introducing dependencies.
 - PHASE 26 is complete; see `docs/PLAN.md` and `docs/releases/phase-26.md` for the final phase record.
+
+
+## [0.7.0-preview.1] — 2026-12-06
+
+### Added
+- Workout catalog, weekly plans, strength/cardio session logging and history.
+- Versioned workout storage with validated snapshots, legacy migration and crash recovery.
+- Versioned Backup/Restore allowlist for workout exercises, plans, sessions and schema version.
+- Legacy backup compatibility that preserves existing workout records.
+- Atomic restore journal with rollback and recovery; internal journals are excluded from exports.
+- WebView-safe in-app restore confirmation.
+- Preview release workflow now runs all ten JavaScript/static suites before APK creation.
+
+### Validation
+- PR #39 merged as `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`.
+- PR CI: JS `47593048997`, Android Debug `47593048960`, Web PWA `47593048959`, CodeQL `47593048953` — PASS.
+- Main CI: JS `47593215591`, Android Debug `47593215567`, Web PWA `47593215623`, CodeQL `47593215581`, Pages Deploy `47593215606` — PASS.
+- Preview workflow [47593235668](https://github.com/kian-irani/trader-apk-project/actions/runs/47593235668) — PASS.
+- APK SHA-256: `5029627a96de3f4b61719c602486b07c76fa6419c5b1675cad82557be5ae5d1a`.
+
+### Notes
+- [GitHub prerelease](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1), artifact ID `15963113462`.
+- Unsigned Debug APK for preview/testing only; not a production-signed release.
+- Workout reminders and physical-device QA remain open.
