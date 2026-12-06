@@ -49,7 +49,7 @@ The Android app is a Persian-first, RTL application built with a lightweight And
 | Workouts | Exercise catalog, weekly plans, strength/cardio session logs, versioned local storage and Backup/Restore; workout reminders and device QA remain open |
 | Reports & risk | Existing journal calculations and reporting tools; validate against your own broker statements before relying on them |
 
-See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](docs/PLAN.md) for the live task board.
+See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](docs/PLAN.md) for the live task board. Agent workflow is documented in [Agent Operations](docs/AGENT_OPERATIONS.md), with the verified Skill index in [.github/skills/README.md](.github/skills/README.md).
 
 ## Safety, privacy & product principles
 
