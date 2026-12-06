@@ -955,7 +955,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - [x] افزودن Room schema preflight به Release و Preview.
 - [x] غیرفعال‌کردن fail-closed سرویس MtListener در Manifest تا زمان تکمیل opt-in Native و تست ایستای Manifest برای این شرط.
 - [x] افزودن `lintDebug` به CI اصلی.
-- [x] افزودن تست‌های invariant برای AppSettings، PlannerTask، SleepRecord، Habit، HabitLog و TradeRecord.
+- [x] افزودن تست‌های invariant برای AppSettings، PlannerTask، SleepRecord، Habit، HabitLog و TradeRecord؛ شامل ZoneId معتبر و SL/TP جهت‌دار برای BUY/SELL.
 - [x] ثبت ممیزی ریشه‌ای در `docs/QUALITY_AUDIT_2026-12-06.md`.
 - [ ] پاس‌شدن actionlint، ده Suite JS، Room preflight، Android lint، تست‌های Domain و Debug APK روی HEAD دقیق PR.
 - [ ] ادغام و تأیید اجرای main پس از ادغام.
