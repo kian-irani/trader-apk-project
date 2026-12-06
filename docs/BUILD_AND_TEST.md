@@ -410,3 +410,21 @@ Artifact ID `15981153297`, expires `2026-12-20T09:43:32Z`, digest `sha256:108c85
 - The Android navigation fix is in commit `b26c571e49041fcb8142acea26883f43035b3f68`; regression assertions are in `cb3d2486d16de6ab42cadd126eee1f670816578a`.
 - The last four green workflows (JS `47635919887`, Android `47635919934`, PWA `47635919932`, CodeQL `47635919941`) ran on the earlier HEAD `e354f340...`, before this fix. No exact-head CI run has been observed for `cb3d2486...`; do not treat those older checks as validation of the new code/tests.
 - Physical-device QA is required to confirm opening Settings > Sleep, saving/editing a record, app restart persistence and the full interaction on the target Android phone.
+
+
+## Full repository audit — exact-head validation record (2026-12-06)
+
+Audit report: `docs/REPOSITORY_AUDIT_2026-12-06.md`.
+
+HEAD `b95b02673eff04d8c214f5df215eb264f131b400`:
+- JavaScript Tests run 47636921259 — PASS (includes all ten JS/static suites).
+- Web PWA Validation run 47636921262 — PASS (canonical web/Android mirror, JS syntax, Python syntax).
+- Android Debug/JUnit/APK run 47636921253 — PASS.
+- CodeQL run 47636921268 — PASS for Java/Kotlin and JavaScript/TypeScript.
+- APK artifact 15981778307; SHA-256 `81d38b8e4b74b37a8b3e8c3ed3c739a262fc0e74bea2c8ef25d29962467f3492`; expires 2026-12-20T10:11:18Z. This is a test artifact, not a Preview/Production release.
+
+The sleep-navigation static assertions initially produced two false failures because their source slicing/selector assumptions did not match the implementation. They were corrected to strip comments and assert the actual DOM selector handlers. The final JavaScript workflow above passed. Do not treat intermediate failures as product runtime failures, and do not omit them from history.
+
+The audit identified P0/P1/P2 issues #48–#53. In particular, P0 #48 (Auto Journal default-on and pending queue deletion when disabled) must be fixed before public distribution.
+
+No physical-device visual QA, permission round-trip QA, or long-run alarm/notification QA was performed in this session.
