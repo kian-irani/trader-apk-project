@@ -1,0 +1,134 @@
+package ir.trader.journal.ui.planner
+
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import ir.trader.journal.domain.model.DailyTaskState
+import ir.trader.journal.domain.model.DailyTaskStatus
+import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.ui.theme.TraderJournalTheme
+import java.time.LocalDate
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class PlannerScreensTest {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    private val date = LocalDate.of(2026, 12, 7)
+
+    private fun sampleTask(id: String = "task-1") = PlannerTask(
+        id = id,
+        title = "مطالعه",
+        scheduledDateEpochDay = date.toEpochDay(),
+        startMinuteOfDay = 600,
+        priority = 3,
+        createdAtEpochMillis = 1L,
+        updatedAtEpochMillis = 1L,
+    )
+
+    @Test
+    fun plannerCreatesTaskThroughTheEditor() {
+        var saved: PlannerTask? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                PlannerScreen(
+                    tasks = emptyList(),
+                    statuses = emptyList(),
+                    selectedDate = date,
+                    localeTag = "fa-IR",
+                    onDateChange = {},
+                    onSaveTask = { saved = it },
+                    onDeleteTask = {},
+                    onStatusChange = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("planner_add_task").performScrollTo().performClick()
+        composeRule.onNodeWithTag("planner_title").performTextInput("مطالعه زبان")
+        composeRule.onNodeWithTag("planner_save_task").performClick()
+        composeRule.runOnIdle {
+            assertNotNull(saved)
+            assertEquals("مطالعه زبان", saved!!.title)
+            assertEquals(date.toEpochDay(), saved!!.scheduledDateEpochDay)
+        }
+    }
+
+    @Test
+    fun plannerWeekSelectorChangesSelectedDate() {
+        var selected: LocalDate? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                PlannerScreen(
+                    tasks = emptyList(),
+                    statuses = emptyList(),
+                    selectedDate = date,
+                    localeTag = "fa-IR",
+                    onDateChange = { selected = it },
+                    onSaveTask = {},
+                    onDeleteTask = {},
+                    onStatusChange = {},
+                )
+            }
+        }
+        composeRule.onNodeWithTag("planner_day_2").performClick()
+        composeRule.runOnIdle { assertEquals(date.plusDays(1), selected) }
+    }
+
+    @Test
+    fun checklistPersistsSelectedDailyStateThroughCallback() {
+        var saved: DailyTaskStatus? = null
+        val task = sampleTask()
+        composeRule.setContent {
+            TraderJournalTheme {
+                ChecklistScreen(
+                    tasks = listOf(task),
+                    statuses = emptyList(),
+                    selectedDate = date,
+                    localeTag = "fa-IR",
+                    onDateChange = {},
+                    onStatusChange = { saved = it },
+                )
+            }
+        }
+        composeRule.onNodeWithTag("checklist_task-${task.id}_done").performClick()
+        composeRule.runOnIdle {
+            assertNotNull(saved)
+            assertEquals(task.id, saved!!.taskId)
+            assertEquals(date.toEpochDay(), saved!!.dateEpochDay)
+            assertEquals(DailyTaskState.DONE, saved!!.state)
+        }
+    }
+
+    @Test
+    fun todayDashboardShowsActualDailyProgress() {
+        val task = sampleTask()
+        composeRule.setContent {
+            TraderJournalTheme {
+                TodayScreen(
+                    tasks = listOf(task),
+                    statuses = listOf(DailyTaskStatus(task.id, date.toEpochDay(), DailyTaskState.DONE)),
+                    date = date,
+                    localeTag = "fa-IR",
+                    currentMinuteOfDay = 500,
+                    onOpenPlanner = {},
+                )
+            }
+        }
+        composeRule.onNodeWithText("1 از 1 فعالیت انجام شده").fetchSemanticsNode()
+        composeRule.onNodeWithTag("today_progress").fetchSemanticsNode()
+        composeRule.onNodeWithText("مطالعه").fetchSemanticsNode()
+    }
+}
