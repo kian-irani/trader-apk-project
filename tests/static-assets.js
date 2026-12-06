@@ -177,6 +177,22 @@ assert.match(nativeChecklist, /class NativeChecklistDashboard extends ScrollView
   'the Checklist overview must use native Android views');
 assert.match(nativeChecklist, /باز کردن و ویرایش چک‌لیست‌ها/,
   'the native checklist must provide access to existing editable controls');
+assert.match(nativeChecklist, /CheckBox/,
+  'native checklist items must use real Android CheckBox controls');
+assert.match(nativeChecklist, /setOnCheckedChangeListener/,
+  'native checklist toggles must invoke a controlled callback');
+assert.match(nativeChecklist, /refreshProgress\(\)/,
+  'native checklist progress must update immediately after a toggle');
+assert.match(androidShell, /new NativeChecklistDashboard\(this, \(\) -> openChecklistDetails\(\),[\s\S]*?updateChecklistItem/,
+  'the native checklist must be wired to the bounded JavaScript update callback');
+assert.match(androidShell, /groupId\.matches\("c\[0-5\]"\)[\s\S]*?itemIndex >= 30/,
+  'the Android callback must restrict group IDs and item indexes');
+assert.match(html, /setChecklistItem:\(groupId,index,checked\)=>[\s\S]*?dispatchEvent\(new Event\('change'/,
+  'native checkbox changes must dispatch the existing WebView change handler');
+assert.match(html, /const items=inputs\.map\(\(input,index\)=>\(\{index,label:/,
+  'the read-only snapshot must carry stable checkbox indexes');
+assert.match(html, /if\(!nativeChecklistUpdatePending\)syncNativeChecklist\(\)/,
+  'native-originated changes must not rebuild the checkbox view recursively');
 assert.match(nativeChecklist, /sections\.length\(\) > 6/,
   'the native checklist must reject an unexpected number of groups');
 assert.match(nativeChecklist, /validatedItems > 100/,
