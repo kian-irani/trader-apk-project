@@ -460,3 +460,10 @@ The full code/UI/UX review is recorded in `docs/REPOSITORY_AUDIT_2026-12-06.md`.
 6. P2 Issue #53 — PWA cache versioning, navigation-only offline fallback and update lifecycle.
 
 Audit baseline HEAD `b95b02673eff04d8c214f5df215eb264f131b400` passed JS, Web PWA, Android Debug/JUnit/APK and CodeQL workflows. Device QA remains a separate release gate.
+
+
+## P0 #48 and P1 #49 delivery update — 2026-12-06
+
+P0 #48 implementation is present in PR #42 and passed exact-head JS, Web PWA, Android Debug/JUnit/APK and CodeQL workflows on `14107bab29fc2c34595edf3ba6eb819738f49f8b`. The remaining P0 gate is owner physical-device QA on Samsung Galaxy A53 and PR review/merge; no release is claimed.
+
+P1 #49 has started. Exact package allowlisting is implemented through `MtNotificationPackagePolicy`, accepting only the official MetaQuotes MT4/MT5 package IDs, with unit tests. Remaining acceptance criteria are persistent event dedupe, reconnect replay safety, visible storage/queue failures and deterministic handling of ambiguous close/modify matching. See the executable checklist and handoff in `docs/PLAN.md`.

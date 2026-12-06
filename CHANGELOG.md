@@ -190,3 +190,12 @@ undefined
 - Fixed the sleep-navigation static regression assertions to test executable navigation code and actual DOM selector wiring; final JS suite passed.
 - Exact audit HEAD passed JavaScript, Web PWA, Android Debug/JUnit/APK and CodeQL workflows.
 - P0 Auto Journal opt-in/queue preservation and physical-device QA remain open; no Preview/Production release is claimed.
+
+
+### Exact-head CI and MT5 package allowlist — 2026-12-06
+
+- Added exact Android package allowlisting for official MetaQuotes MT5/MT4 notification sources and unit tests; unrelated/broker-branded package IDs are rejected unless explicitly verified.
+- P0 #48 explicit Auto Journal opt-in, queue preservation and confirmation-gated clearing remain implemented in PR #42.
+- Exact HEAD `14107bab29fc2c34595edf3ba6eb819738f49f8b`: JavaScript #47640258623, Web PWA #47640258630, Android Debug/JUnit/APK #47640258571, CodeQL #47640258577 — all PASS.
+- Test artifact #15983653065; SHA-256 `58dfa1bc13b05dc870c91312c1caae9c9f8b15379ed2c98a03731d25113ea1f3`; expires 2026-12-20. Not a Preview/Production release.
+- PR #42 remains open/unmerged. Physical-device QA remains pending. P1 #49 is partially complete; dedupe, reconnect replay, queue reliability and ambiguous event matching remain open.

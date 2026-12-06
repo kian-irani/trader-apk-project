@@ -167,7 +167,7 @@ The current development branch adds a resumable first-run wizard, Native Setting
 
 ## Health Connect sync options (development branch)
 
-Users can manually import sleep sessions, or opt into foreground auto-sync after granting READ_SLEEP. Auto-sync runs only when the app is opened/resumed and at most once per local day; no background service is used. The auto-sync implementation is in open PR #42, not the published APK. The latest sleep-navigation fix is newer than the last green CI head and requires fresh CI; device QA remains pending.
+Users can manually import sleep sessions, or opt into foreground auto-sync after granting READ_SLEEP. Auto-sync runs only when the app is opened/resumed and at most once per local day; no background service is used. The auto-sync implementation is in open PR #42, not the published APK. The latest sleep-navigation and MT5 Auto Journal/package-policy changes passed exact-head CI on 2026-12-06; physical-device QA remains pending.
 
 
 ## تنظیمات Native اندروید (PR باز شماره ۴۲)
@@ -182,4 +182,9 @@ The Settings > Sleep shortcut now reveals the editable WebView details before sc
 
 ## Latest audit and CI — 2026-12-06
 
-The full source/UI/UX audit is recorded in [docs/REPOSITORY_AUDIT_2026-12-06.md](docs/REPOSITORY_AUDIT_2026-12-06.md). The audit HEAD passed JavaScript Tests, Web PWA Validation, Android Debug/JUnit/APK and both CodeQL language analyses. PR #42 remains open and unmerged; the APK is a test artifact, not a public release. Physical-device QA is pending. A P0 issue remains open: MT5 Auto Journal must become explicit opt-in and disabling it must preserve queued events (Issue #48).
+The full source/UI/UX audit is recorded in [docs/REPOSITORY_AUDIT_2026-12-06.md](docs/REPOSITORY_AUDIT_2026-12-06.md). The audit HEAD passed JavaScript Tests, Web PWA Validation, Android Debug/JUnit/APK and both CodeQL language analyses. PR #42 remains open and unmerged; the APK is a test artifact, not a public release. Physical-device QA is pending. P0 #48 explicit opt-in and queue-preservation implementation is complete in PR #42 and passed exact-head CI; Issue #48 remains open only for physical-device QA and owner review. P1 #49 has begun with an exact official MT4/MT5 package allowlist; event dedupe and queue reliability remain in progress.
+
+
+## Latest exact-head CI — 2026-12-06
+
+Branch `feat/native-ux-finalization`, commit `14107bab29fc2c34595edf3ba6eb819738f49f8b`: JavaScript Tests #47640258623, Web PWA #47640258630, Android Debug/JUnit/APK #47640258571 and CodeQL #47640258577 all passed. Test APK artifact #15983653065 (SHA-256 `58dfa1bc13b05dc870c91312c1caae9c9f8b15379ed2c98a03731d25113ea1f3`) is a CI artifact only, not a public release. PR #42 remains open/unmerged; physical-device QA remains pending.
