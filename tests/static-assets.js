@@ -462,3 +462,7 @@ assert.match(androidShell, /public boolean isAutoJournalEnabled\\(\\)/, 'Native 
 assert.match(androidShell, /public boolean isHealthAutoSyncEnabled\\(\\)/, 'Native Health auto-sync preference must be readable before WebView initialization');
 assert.match(androidShell, /setAutoJournalEnabledNative\\(enabled\\);/, 'Native settings switch must persist before forwarding to WebView');
 assert.match(androidShell, /setHealthAutoSyncEnabledNative\\(enabled\\);/, 'Native health switch must persist before forwarding to WebView');
+
+assert.match(androidShell, /if \(visible\) \{\s*showingHomeDetails = true;\s*updateNativeNavigation\(currentSection\);/,
+  'Fresh-install welcome must bring the WebView wizard above the native dashboard before hiding native chrome');
+assert.match(androidShell, /public void finishOnboarding\(\)/, 'Finishing or skipping onboarding must restore the native home shell');
