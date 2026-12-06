@@ -180,3 +180,8 @@ gradle --no-daemon clean assembleDebug
 - Import is explicit/user-triggered; no background sync.
 - The current sleep model stores one primary session per app date; additional same-day sessions are reported as conflicts.
 - Third-party health apps must sync their records into Health Connect first.
+
+
+## روش‌های همگام‌سازی خواب (شاخه توسعه)
+
+کاربر می‌تواند خواب را دستی وارد کند یا پس از اعطای READ_SLEEP، همگام‌سازی خودکار هنگام بازشدن/بازگشت برنامه را فعال کند. این همگام‌سازی فقط در حالت foreground و حداکثر روزی یک بار اجرا می‌شود؛ سرویس پس‌زمینه وجود ندارد. تغییر جدید هنوز منتظر CI و تست گوشی است و در APK منتشرشده نیست.
