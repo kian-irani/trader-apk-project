@@ -132,3 +132,21 @@ assert.equal(webUi, androidUi, 'workout-ui.js web and Android copies must match'
 assert.equal(webSw, androidSw, 'service worker web and Android copies must match');
 assert.match(webSw, /workout-store\.js/, 'PWA offline cache must include workout-store.js');
 assert.match(syncScript, /"workout-store\.js"/, 'canonical-to-Android sync list must include workout-store.js');
+
+
+// Backup/Restore must be shared between Web and Android and never depend on
+// window.confirm, which is not implemented by the Android WebChromeClient.
+const webBackup = fs.readFileSync('web/backup.js', 'utf8');
+const androidBackup = fs.readFileSync('app/src/main/assets/backup.js', 'utf8');
+const webSw = fs.readFileSync('web/sw.js', 'utf8');
+const androidSw = fs.readFileSync('app/src/main/assets/sw.js', 'utf8');
+const syncScript = fs.readFileSync('scripts/sync_web_to_android.py', 'utf8');
+assert.ok(webHtml.indexOf('src="workout-store.js"') < webHtml.indexOf('src="backup.js"'), 'workout store must load before backup module');
+assert.ok(webHtml.indexOf('src="backup.js"') < webHtml.indexOf('src="workout-ui.js"'), 'backup module must load before app initialization');
+assert.match(webHtml, /Backup\.restore\(localStorage,pendingBackup,backupModels\)/, 'restore UI must use the backup engine');
+assert.match(webHtml, /backupConfirm/, 'restore must use the in-app confirmation dialog');
+assert.doesNotMatch(webHtml, /window\.confirm|!confirm\(/, 'restore must not depend on window.confirm');
+assert.equal(webBackup, androidBackup, 'backup.js web and Android copies must match');
+assert.equal(webSw, androidSw, 'service worker web and Android copies must match');
+assert.match(webSw, /backup\.js/, 'PWA offline cache must include backup.js');
+assert.match(syncScript, /"backup\.js"/, 'canonical-to-Android sync list must include backup.js');
