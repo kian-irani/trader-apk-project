@@ -704,7 +704,7 @@
 | Task ID | کار | اولویت | وضعیت | معیار پذیرش |
 |---|---|---:|---|---|
 | NATIVE-01 | ممیزی Android/Gradle/Manifest/PRها و ثبت ADR | P0 | Done | ADR-0001 ثبت شد؛ toolchain و محدودیت SDK مستند؛ پشته Native و لایه‌بندی تصمیم‌گیری؛ فهرست reuse/rewrite/defer؛ PR #42/#23 ارزیابی |
-| NATIVE-02 | Native foundation و Design System | P0 | In Progress | Wrapper 8.14.8 با checksum؛ AGP 8.13.0 (سقف رسمی KGP 2.3.0)؛ Kotlin/Compose Compiler 2.3.0؛ Compose BOM 2026.06.01؛ SDK 36؛ Activity Compose 1.13.0 و Navigation 2.10.2؛ Theme/typography فارسی، RTL و Navigation؛ Build و تست مسیرها |
+| NATIVE-02 | Native foundation و Design System | P0 | In Progress | Wrapper 8.14.8 با checksum؛ AGP 8.13.0 (سقف رسمی KGP 2.3.0)؛ Kotlin/Compose Compiler 2.3.0؛ Compose BOM 2026.06.01؛ SDK 36؛ Activity Compose 1.13.0 و Navigation 2.9.8؛ Theme/typography فارسی، RTL و Navigation؛ Build و تست مسیرها |
 | NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Backlog | خوشامدگویی، تنظیمات اولیه و قابل تغییر، فعال‌سازی ماژول‌ها، timezone/locale/units و مدیریت مجوزهای denied/revoked |
 | NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Backlog | مدل‌ها و روابط، constraints، schema versioning، DAO/repository و CRUD/transaction tests |
 | NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | Backlog | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
