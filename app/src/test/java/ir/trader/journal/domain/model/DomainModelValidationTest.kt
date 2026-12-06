@@ -16,6 +16,7 @@ class DomainModelValidationTest {
             enabledModules = setOf("planner", "trading"),
         )
         assertEquals("XAUUSD", settings.primarySymbol)
+        assertEquals("metric", settings.unitsSystem)
         assertEquals(setOf("planner", "trading"), settings.enabledModules)
     }
 
@@ -24,6 +25,7 @@ class DomainModelValidationTest {
         assertThrows(IllegalArgumentException::class.java) { AppSettings(timezoneId = " ") }
         assertThrows(IllegalArgumentException::class.java) { AppSettings(timezoneId = "Not/AZone") }
         assertThrows(IllegalArgumentException::class.java) { AppSettings(themeMode = "sepia") }
+        assertThrows(IllegalArgumentException::class.java) { AppSettings(unitsSystem = "unknown") }
         assertThrows(IllegalArgumentException::class.java) { AppSettings(primarySymbol = "XAU/USD") }
         assertThrows(IllegalArgumentException::class.java) { AppSettings(brokerUtcOffsetHours = 15) }
         assertThrows(IllegalArgumentException::class.java) { AppSettings(enabledModules = setOf(" ")) }
