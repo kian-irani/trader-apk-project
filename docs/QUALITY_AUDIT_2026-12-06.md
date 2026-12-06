@@ -47,6 +47,7 @@
 
 - افزودن GCS Maven Central mirror پیش از Maven Central به‌عنوان مسیر اصلی دریافت، با Maven Central به‌عنوان fallback.
 - ایجاد دو اسکریپت مشترک برای بررسی Syntax و اجرای هر ده Suite قدیمی JavaScript؛ Workflowها دیگر فهرست دستورات جداگانه ندارند.
+- افزودن validator ایستا برای جلوگیری از drift در Android Workflowها: Wrapper 8.14.8، SDK 36، Room preflight و اسکریپت‌های مشترک باید در همه مسیرهای Android حفظ شوند.
 - همسان‌سازی Release و Preview با Gradle Wrapper 8.14.8 و Android SDK 36.
 - افزودن Room schema preflight به مسیرهای Release و Preview.
 - غیرفعال‌کردن موقت `MtListener` در Manifest تا زمان پیاده‌سازی opt-in واقعی، Permission Center و مدیریت صف؛ افزودن تست ایستای Manifest برای جلوگیری از فعال‌سازی زودهنگام.
