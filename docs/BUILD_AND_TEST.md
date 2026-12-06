@@ -370,3 +370,10 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - Static content checks performed: Web/Android index parity, Web/Android Service Worker parity, cache v5, presence of WorkoutStore, Backup/Restore and Native Planner/Checklist/Trading/Reports bridge functions.
 - These are repository inspections, not an executed test suite. JavaScript Tests, Web PWA Validation, Android Debug APK and CodeQL on this exact head are still NOT RUN.
 - Device QA (RTL, small screens, touch, scroll, Back, checkbox persistence, Backup/Restore, PWA install/update) is NOT RUN.
+
+## Native manual trade journal — 2026-12-06
+
+- tests/static-assets.js وجود NativeTradeEntryDialog، دکمه Native، allowlist و validation payload، استفاده از TraderApp.saveTrade، اجرای handler sv.onclick و نبود MT5 order commands را assert می‌کند.
+- تست ساختاری Java باید شامل NativeTradeEntryDialog، MainActivity و NativeTradingDashboard باشد؛ Android compile هنوز روی head جدید اجرا نشده است.
+- JavaScript Tests، Android Debug، CodeQL و Device QA برای فرم، callback success/failure، keyboard، scroll و persistence هنوز pending هستند.
+
