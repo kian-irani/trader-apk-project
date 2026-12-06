@@ -272,19 +272,11 @@ public final class NativeTradeEntryDialog {
     }
 
     private Double number(EditText field) {
-        try {
-            double value = Double.parseDouble(field.getText().toString().trim());
-            return Double.isFinite(value) ? value : null;
-        } catch (Exception ignored) { return null; }
+        return NativeNumberParser.parse(field.getText().toString());
     }
 
     private Double optionalNumber(EditText field) {
-        String value = field.getText().toString().trim();
-        if (value.isEmpty()) return 0d;
-        try {
-            double parsed = Double.parseDouble(value);
-            return Double.isFinite(parsed) && parsed >= 0 ? parsed : null;
-        } catch (Exception ignored) { return null; }
+        return NativeNumberParser.parseOptionalNonNegative(field.getText().toString());
     }
 
     private int dp(float value) {
