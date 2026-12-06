@@ -351,6 +351,7 @@ private fun TaskEditorDialog(
 ) {
     val scope = rememberCoroutineScope()
     var saving by remember(task) { mutableStateOf(false) }
+    var confirmDelete by remember(task) { mutableStateOf(false) }
     var operationError by remember(task) { mutableStateOf<String?>(null) }
     var title by remember(task) { mutableStateOf(task?.title.orEmpty()) }
     var description by remember(task) { mutableStateOf(task?.description.orEmpty()) }
@@ -495,28 +496,48 @@ private fun TaskEditorDialog(
         dismissButton = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (task != null) {
-                    TextButton(onClick = {
+                    TextButton(
+                        onClick = { confirmDelete = true },
+                        enabled = !saving,
+                        modifier = Modifier.testTag("planner_delete_task"),
+                    ) { Text("حذف") }
+                }
+                TextButton(onClick = onDismiss) { Text("انصراف") }
+            }
+        },
+    )
+
+    if (confirmDelete && task != null) {
+        AlertDialog(
+            onDismissRequest = { confirmDelete = false },
+            title = { Text("حذف فعالیت؟") },
+            text = { Text("با حذف این فعالیت، وضعیت‌های روزانه ثبت‌شده آن نیز پاک می‌شوند. این کار قابل بازگشت نیست.") },
+            confirmButton = {
+                Button(
+                    onClick = {
                         scope.launch {
                             saving = true
-                            operationError = null
                             try {
                                 onDelete(task.id)
+                                confirmDelete = false
                                 onDismiss()
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
                             } catch (_: Exception) {
                                 operationError = "حذف فعالیت انجام نشد. دوباره تلاش کنید."
                                 saving = false
+                                confirmDelete = false
                             }
                         }
-                    }, enabled = !saving, modifier = Modifier.testTag("planner_delete_task")) {
-                        Text("حذف")
-                    }
-                }
-                TextButton(onClick = onDismiss) { Text("انصراف") }
-            }
-        },
-    )
+                    },
+                    modifier = Modifier.testTag("planner_confirm_delete"),
+                ) { Text("حذف نهایی") }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmDelete = false }) { Text("انصراف") }
+            },
+        )
+    }
 }
 
 private fun stateLabel(state: DailyTaskState): String = when (state) {
