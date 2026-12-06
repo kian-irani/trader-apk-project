@@ -115,3 +115,18 @@
 - فرم Native فقط journal entry دستی می‌سازد و هیچ عملیات سفارش/پوزیشن MT5 ندارد.
 - اصلاح navigation پس از ذخیره ژورنال: callback موفق به‌جای full `syncNative()` از `TraderApp.navigate(2)` استفاده می‌کند تا تب Trading reset نشود.
 - این معماری در PR #42 پیاده‌سازی شده ولی هنوز ادغام نشده است؛ CI روی کد/تست SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f` موفق است. Device QA و همگام‌سازی branch هنوز gate هستند.
+
+
+## Planned integration architecture — 2026-12-06
+
+### Settings and permission center
+A dedicated Android Settings surface will act as the integration registry. The UI must query actual Android state through narrow Native bridge methods; it must not treat a stored preference as proof that a system permission is granted. Permission requests are user initiated and scoped to the requested integration. Web/PWA must show unsupported status rather than fake Android permissions.
+
+### MT5 notification ingestion
+`MtListener` already filters MetaTrader package notifications and stores a bounded local queue. The in-app Auto Journal preference and Android Notification Listener permission are separate controls and statuses. When ingestion is disabled, newly received notifications must not be added to the journal queue. Only MT5 trade messages are eligible for storage.
+
+### Sleep and Health Connect (planned)
+Health Connect is the Android aggregation boundary; third-party sources such as Samsung Health are available only if they publish/sync records into Health Connect. The app will request only sleep read access, query bounded date ranges, deduplicate sessions, retain source identifiers and timezone, and keep imported data local. Manual entry remains a fallback. No quality score or subjective sleep note may be inferred from session duration/stages.
+
+### First-run setup
+Onboarding completion and progress must be stored separately from profile values so that skipping a step does not falsely mark a permission as granted. Existing installs must migrate without resetting local data.
