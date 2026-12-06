@@ -1,7 +1,7 @@
-## Unreleased — Native data layer foundation (NATIVE-04 in progress)
+## Unreleased — Native data layer foundation (NATIVE-04 complete; merged to main)
 - Added initial Kotlin domain models and repository contracts for planner/status, sleep, habits/logs, app settings and trade journal records.
 - Added Room v1 entities/DAOs/database factory with cascading foreign keys, plus DataStore Preferences for app configuration.
-- Added Robolectric persistence/constraint tests and a Preferences DataStore test. Exact-head CI and generated Room schema snapshot are pending; NATIVE-04 is not marked complete.
+- Added Robolectric Room persistence, foreign-key/cascade, transaction and repository round-trip tests, plus a Preferences DataStore persistence test. PR #61 and post-merge main CI passed; the generated Room schema v1 snapshot is checked in. Debug APK artifact is available from main CI; device QA and signed release remain pending.
 
 ## Unreleased
 - Completed a 40-branch inventory: 7 behind-only refs are safe cleanup candidates; 33 ancestry-diverged refs require selective review, not bulk merge/delete. Main branch protection is currently disabled and tracked as GIT-05.
