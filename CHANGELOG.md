@@ -2,6 +2,24 @@
 
 All notable project changes are recorded here. Preview builds are not production-signed releases.
 
+## [Unreleased] — Android-first native dashboard work (PR #33)
+
+### Added
+- Native Android dashboard views for Checklist, Trading and Reports, completing the five-destination read-only overview set with Home and Planner.
+- Bounded read-only JavaScript Bridge snapshots for checklist progress, current trading journal/positions and report metrics.
+- Native Back navigation from editable WebView details to the corresponding Native overview.
+- Static regression assertions for Native routes, Bridge contracts, payload limits, live synchronization and Web/Android asset parity.
+
+### Changed
+- Android documentation now describes the current hybrid Native/WebView architecture; editable forms remain in WebView.
+- The Web branch uses «آمار» as the Reports subpage label to avoid repeating the parent «گزارش» destination.
+
+### Validation status
+- Web/Android HTML and service-worker mirror parity: source-level comparison PASS.
+- Latest PR head: `6eb981652caa9ef34c7332f448bbcf98e1897049`; no check-runs are registered for this head yet.
+- JavaScript Tests, Android Debug APK, CodeQL, Web PWA Validation and device QA for the latest Native dashboard additions: NOT VERIFIED / PENDING.
+- PR #33 remains open and Draft; no release or merge is claimed.
+
 ## [0.26.0-preview.1] — 2026-12-05
 
 ### Added
