@@ -729,7 +729,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-0
 - PR #42: HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e؛ AGP 8.13.0، Kotlin 2.3.0، Gradle 8.13، JDK 17، compileSdk 36، targetSdk 34، minSdk 26؛ Native Java Views + WebView؛ Compose ندارد.
 - PR #42 CI: JS #47655950214 PASS؛ Android/JUnit #47655950183 PASS؛ Web PWA #47655950184 PASS؛ CodeQL #47655950373 PASS. Device QA اجرا نشده است.
 - PR #23: فقط workouts.js، تست JS و Plan؛ GitHub mergeable=false؛ کد آن مستقیم وارد Native نمی‌شود.
-- PR #55: HEAD قبلی bcaab3bd1d28375f3bc67593465d0fc5950b8869؛ Android #47658352962، JS #47658352969 و CodeQL #47658352959 PASS. این Commit مستندات/ADR، CI تازه روی HEAD جدید می‌خواهد.
+- PR #55: آخرین HEAD اعتبارسنجی‌شده پیش از این handoff-update برابر 4fe4a12f43ca11d21b7fffd8bc9579961ec30db7 بود؛ Android Debug run #47660408127 PASS، JavaScript Tests run #47660408157 PASS و CodeQL (Java/Kotlin + JavaScript) run #47660408318 PASS.
 
 ### تصمیم PRها و ریسک‌ها
 - PR #42 و #23 تا انتقال انتخابی منطق مستقل به معماری Native ادغام نمی‌شوند.
@@ -741,6 +741,6 @@ NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-0
 - اسناد بررسی/همگام‌شده: PLAN، MASTER_ROADMAP، PROJECT_STATUS، ARCHITECTURE، BUILD_AND_TEST، README انگلیسی/فارسی و CHANGELOG؛ ADR-0001 اضافه شد.
 - اسناد FEATURES و PRODUCT_SCOPE قبلاً با Native Reset هم‌راستا شده‌اند و در این تسک تغییر محتوایی نیاز نداشتند.
 - تغییرات این تسک مستنداتی‌اند؛ تست Runtime و Device QA اجرا نشده‌اند. PR CI تازه روی HEAD جدید معیار اعتبارسنجی است.
-- Branch: docs/native-android-product-reset؛ آخرین Commit محتوایی ADR و همگام‌سازی اسناد: 0b548c3fe1e4353d957f75a2118d560bdf867180؛ PR #55 باز است. پس از CI روی HEAD نهایی، PR مستندات را ادغام و CI روی main را بررسی کن.
+- Branch: docs/native-android-product-reset؛ handoff-update فعلی فقط شواهد CI روی SHA قبلی 4fe4a12f43ca11d21b7fffd8bc9579961ec30db7 را ثبت می‌کند. پس از Commit این handoff، CI را روی HEAD جدید دوباره بررسی کن؛ فقط در صورت سبز بودن همه checkها PR #55 را ادغام و CI روی main را بررسی کن.
 - نقطه دقیق ادامه: پس از merge شدن PR #55 و تأیید CI روی main، شاخه مستقل NATIVE-02 را از main ایجاد کن؛ ابتدا Gradle Wrapper را اضافه و سپس foundation Compose را بساز.
 
