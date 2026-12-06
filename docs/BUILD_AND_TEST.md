@@ -1,5 +1,7 @@
 # Build and Test Baseline
 
+> **Native reset:** هدف محصول Native Android است. تست‌های JavaScript و Web/PWA فعلی baseline میراثی‌اند و به‌تنهایی معیار پذیرش قابلیت Native نیستند. کاربر فعال/داده عملیاتی وجود ندارد؛ migration از storage آزمایشی WebView لازم نیست.
+
 ## Repository baseline
 - Android app: Java + WebView.
 - Main UI: app/src/main/assets/index.html.
@@ -359,3 +361,19 @@ Testing is selected by changed behavior and risk. The objective is sufficient co
 7. Record evidence in Plan and the relevant task/PR.
 
 The repository's required PR CI currently includes JavaScript Tests, Android Debug Build and CodeQL; additional workflows apply where configured by path/event. A successful check must belong to the exact PR head SHA.
+
+
+## Native Android target validation strategy — PHASE 29
+
+- NATIVE-01 باید نسخه واقعی Gradle/AGP/JDK/compileSdk/minSdk/targetSdk را استخراج و سازگاری Kotlin/Compose را ثبت کند؛ نسخه dependency حدس زده نشود.
+- Debug APK بدون signing secrets ساخته شود.
+- JVM unit tests: domain/use cases، risk math، timezone/scheduling، parser و validation.
+- Room/repository tests: constraints، relations، transactions، queries و backup/restore.
+- Compose UI tests: onboarding، navigation، CRUD، empty/loading/error، RTL و font scaling.
+- Instrumentation: Notification Listener، Alarm/WorkManager، boot recovery و permission lifecycle.
+- Backup: round-trip، فایل خراب/ناقص، rollback و عدم overwrite ناخواسته.
+- Quality: Android Lint، CodeQL، Manifest/permission audit و privacy/log review.
+- Web/PWA tests فقط هنگام تغییر همان بخش Deferred اجرا می‌شوند؛ شرط پذیرش Native نیستند.
+- Device QA فقط پس از نصب و اجرای واقعی روی دستگاه ثبت می‌شود.
+
+Preview فقط وقتی Native نامیده می‌شود که تمام مسیرهای اعلام‌شده واقعاً Native باشند؛ تا پیش از NATIVE-14 هر نسخه‌ای که صفحه/عملیات اصلی را در WebView اجرا کند باید Hybrid Preview نام‌گذاری شود.
