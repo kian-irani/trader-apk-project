@@ -11,7 +11,7 @@ final class Notes {
     static void show(Context c, String title, String text) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel("main", "یادآوری‌ها", NotificationManager.IMPORTANCE_HIGH));
-        PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
+        PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, NativeMainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         Notification n = new Notification.Builder(c, "main")
                 .setSmallIcon(android.R.drawable.ic_popup_reminder)
                 .setContentTitle(title).setContentText(text)
