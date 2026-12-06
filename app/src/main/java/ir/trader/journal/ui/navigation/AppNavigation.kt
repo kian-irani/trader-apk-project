@@ -108,10 +108,6 @@ fun AppNavigation(container: TraderAppContainer) {
                     onComplete = { completed ->
                         scope.launch {
                             container.settings.update { completed }
-                            navController.navigate(AppDestination.TODAY.route) {
-                                popUpTo(AppDestination.ONBOARDING.route) { inclusive = true }
-                                launchSingleTop = true
-                            }
                         }
                     },
                 )
