@@ -43,6 +43,8 @@ public class MainActivity extends Activity {
     private NativePlannerDashboard nativePlannerDashboard;
     private NativeChecklistDashboard nativeChecklistDashboard;
     private NativeTradingDashboard nativeTradingDashboard;
+    private NativeReportsDashboard nativeReportsDashboard;
+    private boolean showingReportsDetails;
     private boolean showingTradingDetails;
     private boolean showingChecklistDetails;
     private boolean showingHomeDetails;
@@ -96,6 +98,9 @@ public class MainActivity extends Activity {
         nativeTradingDashboard = new NativeTradingDashboard(this, () -> openTradingDetails());
         nativeTradingDashboard.setVisibility(View.GONE);
         content.addView(nativeTradingDashboard, new FrameLayout.LayoutParams(-1, -1));
+        nativeReportsDashboard = new NativeReportsDashboard(this, () -> openReportsDetails());
+        nativeReportsDashboard.setVisibility(View.GONE);
+        content.addView(nativeReportsDashboard, new FrameLayout.LayoutParams(-1, -1));
         shell.addView(content, new LinearLayout.LayoutParams(-1, 0, 1f));
         shell.addView(buildBottomNavigation(), new LinearLayout.LayoutParams(-1, dp(76)));
         setContentView(shell);
@@ -345,11 +350,13 @@ public class MainActivity extends Activity {
         boolean showNativePlanner = currentSection == 7 && !showingPlannerDetails;
         boolean showNativeChecklist = currentSection == 1 && !showingChecklistDetails;
         boolean showNativeTrading = currentSection == 2 && !showingTradingDetails;
+        boolean showNativeReports = currentSection == 5 && !showingReportsDetails;
         if (nativeDashboard != null) nativeDashboard.setVisibility(showNativeHome ? View.VISIBLE : View.GONE);
         if (nativePlannerDashboard != null) nativePlannerDashboard.setVisibility(showNativePlanner ? View.VISIBLE : View.GONE);
         if (nativeChecklistDashboard != null) nativeChecklistDashboard.setVisibility(showNativeChecklist ? View.VISIBLE : View.GONE);
         if (nativeTradingDashboard != null) nativeTradingDashboard.setVisibility(showNativeTrading ? View.VISIBLE : View.GONE);
-        if (web != null) web.setVisibility(showNativeHome || showNativePlanner || showNativeChecklist || showNativeTrading ? View.GONE : View.VISIBLE);
+        if (nativeReportsDashboard != null) nativeReportsDashboard.setVisibility(showNativeReports ? View.VISIBLE : View.GONE);
+        if (web != null) web.setVisibility(showNativeHome || showNativePlanner || showNativeChecklist || showNativeTrading || showNativeReports ? View.GONE : View.VISIBLE);
     }
 
     private void openPlannerDetails() {
@@ -357,6 +364,13 @@ public class MainActivity extends Activity {
         updateNativeNavigation(7);
         if (web != null) web.evaluateJavascript(
                 "if(window.TraderApp)window.TraderApp.navigate(7);var p=document.querySelector('#s7');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});", null);
+    }
+
+    private void openReportsDetails() {
+        showingReportsDetails = true;
+        updateNativeNavigation(5);
+        if (web != null) web.evaluateJavascript(
+                "if(window.TraderApp)window.TraderApp.navigate(5);var p=document.querySelector('#s5');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});", null);
     }
 
     private void openTradingDetails() {
@@ -385,6 +399,7 @@ public class MainActivity extends Activity {
         showingPlannerDetails = false;
         showingChecklistDetails = false;
         showingTradingDetails = false;
+        showingReportsDetails = false;
         updateNativeNavigation(section);
         if (web != null) web.evaluateJavascript(
                 "if(window.TraderApp&&window.TraderApp.navigate)window.TraderApp.navigate(" + section + ")", null);
@@ -392,6 +407,11 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (currentSection == 5 && showingReportsDetails) {
+            showingReportsDetails = false;
+            updateNativeNavigation(5);
+            return;
+        }
         if (currentSection == 2 && showingTradingDetails) {
             showingTradingDetails = false;
             updateNativeNavigation(2);
@@ -465,6 +485,14 @@ public class MainActivity extends Activity {
             if (json == null || json.length() > 16384) return;
             runOnUiThread(() -> {
                 if (nativePlannerDashboard != null) nativePlannerDashboard.update(json);
+            });
+        }
+
+        @JavascriptInterface
+        public void reports(String json) {
+            if (json == null || json.length() > 16384) return;
+            runOnUiThread(() -> {
+                if (nativeReportsDashboard != null) nativeReportsDashboard.update(json);
             });
         }
 
