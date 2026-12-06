@@ -134,3 +134,5 @@
 | WorkoutStore (PR #38) | ادغام‌شده در main | ذخیره‌سازی محلی نسخه‌بندی‌شده برای exercises/workoutPlans/workoutSessions؛ canonical web و mirror Android |
 | Backup/Restore (PR #39) | ادغام‌شده در main | allowlist، validation، legacy preservation، journal rollback/recovery و تست رگرسیون |
 | Reports navigation fix (PR #40) | ادغام‌شده در main | گروه «گزارش»، زیرصفحه «آمار»، H2های متمایز |
+
+| Native PR #33 main synchronization | انجام شد؛ PR همچنان Draft | شاخه Native اکنون WorkoutStore، Backup/Restore و اصلاح سربرگ‌ها را نیز دارد؛ CI روی head جدید و Device QA pending |
