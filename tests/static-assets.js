@@ -169,6 +169,20 @@ assert.match(nativePlanner, /class NativePlannerDashboard extends ScrollView/,
 assert.match(nativePlanner, /CheckBox/,
   'Native Planner completion must use real Android CheckBox controls');
 assert.match(nativePlanner, /setOnCheckedChangeListener/,
+assert.match(nativePlanner, /setDoneState\(String taskKey, boolean done\)/,
+  'Native Planner must be able to revert a failed persistence callback');
+assert.match(nativeChecklist, /setItemChecked\(String groupId, int itemIndex, boolean checked\)/,
+  'Native Checklist must be able to revert a failed persistence callback');
+assert.match(html, /nativeChecklistWriteSucceeded=sto\(key,st\)/,
+  'checklist storage failure must be returned to the native caller');
+assert.match(html, /if\(!nativeChecklistWriteSucceeded\)\{st\[i\]=!next;c\.checked=!next;return\}/,
+  'checklist UI must roll back when localStorage rejects a change');
+assert.match(androidShell, /nativeChecklistDashboard\.setItemChecked\(groupId, itemIndex, !checked\)[\s\S]*?Toast\.makeText/,
+  'MainActivity must revert and report a failed native checklist save');
+assert.match(androidShell, /nativePlannerDashboard\.setDoneState\(taskKey, !checked\)[\s\S]*?Toast\.makeText/,
+  'MainActivity must revert and report a failed native planner save');
+assert.match(html, /if\(!sto\('rtst'\+day,statuses\)\)\{sto\('rtd'\+day,oldDone\);return false\}/,
+  'planner persistence must roll back the first daily key if the second write fails');
   'Native Planner completion changes must invoke a controlled callback');
 assert.match(nativePlanner, /validStatus\(task\.optString\("status"/,
   'Native Planner must validate the existing status vocabulary');
@@ -225,7 +239,7 @@ assert.match(nativeChecklist, /label\.length\(\) > 180/,
   'the native checklist must bound individual item labels');
 assert.ok(nativeChecklist.indexOf('groups.removeAllViews()') > nativeChecklist.indexOf('if (sections == null || sections.length() > 6)'),
   'the native checklist must validate payloads before replacing the last valid snapshot');
-assert.match(html, /c\.onchange=\(\)=>\{st\[i\]=c\.checked;sto\(key,st\);up\(\);if\(!nativeChecklistUpdatePending\)syncNativeChecklist\(\)\}/,
+assert.match(html, /c\.onchange=\(\)=>\{const next=c\.checked;st\[i\]=next;nativeChecklistWriteSucceeded=sto\(key,st\);if\(!nativeChecklistWriteSucceeded\)\{st\[i\]=!next;c\.checked=!next;return\}up\(\);if\(!nativeChecklistUpdatePending\)syncNativeChecklist\(\)\}/,
   'changing a checklist checkbox must refresh the native overview immediately');
 assert.match(html, /\$\('r1'\)\.onclick=\(\)=>\{r1\(\);r2\(\);syncNativeChecklist\(\)\}/,
   'resetting entry and management checklists must refresh the native overview');
