@@ -130,7 +130,7 @@ public class MainActivity extends Activity {
         nativeReportsDashboard.setVisibility(View.GONE);
         content.addView(nativeReportsDashboard, new FrameLayout.LayoutParams(-1, -1));
         nativeSettingsDashboard = new NativeSettingsDashboard(this, new NativeSettingsDashboard.Listener() {
-            @Override public void onRequestAppNotifications() { askNotifications(); }
+            @Override public void onRequestAppNotifications() { manageAppNotifications(); }
             @Override public void onOpenMtNotificationAccess() { openNotificationAccessSettings(); }
             @Override public void onAutoJournalChanged(boolean enabled) {
                 setAutoJournalEnabledNative(enabled);
@@ -646,6 +646,26 @@ public class MainActivity extends Activity {
                         granted ? "اجازه خواندن خواب فعال است. فقط با زدن دکمه، ۳۰ روز اخیر وارد می‌شود."
                                 : "برای خواندن خواب، دسترسی READ_SLEEP را در Health Connect انتخاب کن."),
                 error -> sendHealthConnectStatus("error", "بررسی مجوز ناموفق بود: " + error));
+    }
+
+    private void manageAppNotifications() {
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            askNotifications();
+            return;
+        }
+        try {
+            Intent intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+            intent.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+            startActivity(intent);
+        } catch (Exception error) {
+            try {
+                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + getPackageName())));
+            } catch (Exception ignored) {
+                Toast.makeText(this, "بازکردن تنظیمات اعلان‌های برنامه ممکن نشد.", Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 
     private void openNotificationAccessSettings() {
