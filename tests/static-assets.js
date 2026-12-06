@@ -253,13 +253,32 @@ assert.match(html, /function syncNativePlanner\(\)[\s\S]*?Native\.planner\(JSON\
   'the native planner must receive the current schedule through the bounded bridge');
 assert.match(androidShell, /sectionChanged\(int section\)/,
   'the native shell must expose the section synchronization bridge');
-assert.match(androidShell, /new NativeTradingDashboard\(this, \(\) -> openTradingDetails\(\)\)/,
+assert.match(androidShell, /new NativeTradingDashboard\(this, \(\) -> openTradingDetails\(\),[\s\S]*?openNativeTradeDialog/,
   'the Trading destination must render a dedicated native dashboard');
 assert.match(androidShell, /public void trading\(String json\)/,
   'the native trading bridge must accept a bounded snapshot');
 assert.match(androidShell, /currentSection == 2 && showingTradingDetails/,
   'Android Back from editable trading details must return to the native trading overview');
 assert.match(nativeTrading, /class NativeTradingDashboard extends ScrollView/,
+assert.match(nativeTrading, /ثبت معامله جدید/,
+  'the Native Trading dashboard must expose a quick journal-entry action');
+assert.match(nativeTrading, /onNewTrade\.run\(\)/,
+  'the quick journal action must invoke its native dialog callback');
+const nativeTradeDialog = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeTradeEntryDialog.java', 'utf8');
+assert.match(nativeTradeDialog, /class NativeTradeEntryDialog/,
+  'the manual journal form must be a dedicated native dialog');
+assert.match(nativeTradeDialog, /این فرم فقط ژورنال دستی را ثبت می‌کند/,
+  'the native form must explicitly state that it only records a journal entry');
+assert.doesNotMatch(nativeTradeDialog, /OrderSend|trade\\.Buy|PositionOpen|PositionClose/,
+  'the native journal dialog must not add MT5 order or position commands');
+assert.match(androidShell, /private void openNativeTradeDialog\(\)[\\s\\S]*?new NativeTradeEntryDialog/,
+  'MainActivity must open the native manual journal dialog');
+assert.match(androidShell, /private void saveNativeTrade\(JSONObject payload[\\s\\S]*?TraderApp\.saveTrade[\s\S]*?JSONObject\.quote\(payload\.toString\(\)\)/,
+  'MainActivity must pass the validated payload to the existing JavaScript save path safely');
+assert.match(html, /saveTrade:p=>[\s\S]*?\$\('sv'\)\.click\(\)/,
+  'Native journal data must be saved through the existing WebView save handler');
+assert.match(html, /const next=J\.filter\(q=>q\.t!==EID\);next\.push\(e\);next\.sort[\s\S]*?const ok=sto\('journal',next\);if\(!ok\)[\s\S]*?return\}J=next/,
+  'journal storage failure must not mutate in-memory trades or clear the form');
   'the Trading overview must use native Android views');
 assert.match(nativeTrading, /باز کردن فرم ترید و ژورنال/,
   'the native trading dashboard must preserve access to existing trade forms');
