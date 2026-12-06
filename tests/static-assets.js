@@ -159,13 +159,29 @@ assert.match(html, /Native\.dashboard\(JSON\.stringify\(data\)\)/,
   'the web layer must send a live read-only dashboard snapshot');
 assert.match(html, /clock:read\('clock'\).*date:read\('todayDate'\).*market:read\('state'\)/,
   'native dashboard data must come from the current Tehran clock, date and market state');
-assert.match(androidShell, /new NativePlannerDashboard\(this, \(\) -> openPlannerDetails\(\)\)/,
+assert.match(androidShell, /new NativePlannerDashboard\(this, \(\) -> openPlannerDetails\(\),[\s\S]*?updatePlannerDone/,
   'the Program destination must render a dedicated native planner overview');
 assert.match(androidShell, /public void planner\(String json\)/,
   'the native planner bridge must accept a schedule snapshot');
 assert.match(androidShell, /currentSection == 7 && showingPlannerDetails/,
   'Android Back from editable planner details must return to the native planner overview');
 assert.match(nativePlanner, /class NativePlannerDashboard extends ScrollView/,
+assert.match(nativePlanner, /CheckBox/,
+  'Native Planner completion must use real Android CheckBox controls');
+assert.match(nativePlanner, /setOnCheckedChangeListener/,
+  'Native Planner completion changes must invoke a controlled callback');
+assert.match(nativePlanner, /validStatus\(task\.optString\("status"/,
+  'Native Planner must validate the existing status vocabulary');
+assert.doesNotMatch(nativePlanner, /SharedPreferences|localStorage/,
+  'Native Planner must not create an independent persistence path');
+assert.match(androidShell, /private void updatePlannerDone\(String taskKey, boolean checked\)[\s\S]*?JSONObject\.quote\(taskKey\)/,
+  'MainActivity must safely quote the task key before calling JavaScript');
+assert.match(html, /setPlannerDone:\(key,checked\)=>[\s\S]*?sto\('rtd'\+day,done\)[\s\S]*?sto\('rtst'\+day,statuses\)/,
+  'Native Planner completion must use the existing daily completion and status keys');
+assert.match(html, /status:Planner\.normalizeStatus\(statuses\[x\[5\]\],!!done\[x\[5\]\]\)/,
+  'the native planner snapshot must include the current stored status');
+assert.match(html, /if\(!nativePlannerUpdatePending\)syncNativePlanner\(\)/,
+  'native planner-originated toggles must not rebuild the native view recursively');
   'the Program overview must use native Android views');
 assert.match(androidShell, /new NativeChecklistDashboard\(this, \(\) -> openChecklistDetails\(\)\)/,
   'the Checklist destination must render a dedicated native dashboard');
@@ -203,7 +219,7 @@ assert.match(nativeChecklist, /label\.length\(\) > 180/,
   'the native checklist must bound individual item labels');
 assert.ok(nativeChecklist.indexOf('groups.removeAllViews()') > nativeChecklist.indexOf('if (sections == null || sections.length() > 6)'),
   'the native checklist must validate payloads before replacing the last valid snapshot');
-assert.match(html, /c\.onchange=\(\)=>\{st\[i\]=c\.checked;sto\(key,st\);up\(\);syncNativeChecklist\(\)\}/,
+assert.match(html, /c\.onchange=\(\)=>\{st\[i\]=c\.checked;sto\(key,st\);up\(\);if\(!nativeChecklistUpdatePending\)syncNativeChecklist\(\)\}/,
   'changing a checklist checkbox must refresh the native overview immediately');
 assert.match(html, /\$\('r1'\)\.onclick=\(\)=>\{r1\(\);r2\(\);syncNativeChecklist\(\)\}/,
   'resetting entry and management checklists must refresh the native overview');
