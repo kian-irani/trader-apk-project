@@ -598,7 +598,7 @@ assert.match(mtListenerSource, /AppendResult\.QUEUE_FULL[\s\S]*?صف ژورنا�
   'queue-full state must be visible to the user');
 assert.match(mtListenerSource, /AppendResult\.STORAGE_FAILURE[\s\S]*?خطای ذخیره ژورنال/,
   'SharedPreferences commit failure must be visible to the user');
-assert.match(mtListenerSource, /committed \? MtQueuePolicy\.AppendResult\.ADDED : MtQueuePolicy\.AppendResult\.STORAGE_FAILURE/,
+assert.match(mtListenerSource, /MtQueuePolicy\.fromCommit\(committed\)/,
   'the result of SharedPreferences.commit must control the append result');
 assert.match(mtListenerSource, /KEEP_SEEN\s*=\s*2000/,
   'persistent dedupe history must have a bounded retention limit');
