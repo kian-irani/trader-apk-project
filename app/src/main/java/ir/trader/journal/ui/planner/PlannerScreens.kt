@@ -153,12 +153,12 @@ private fun DateSelector(date: LocalDate, onChange: (LocalDate) -> Unit) {
 }
 
 @Composable
-private fun TaskRow(task: PlannerTask, state: DailyTaskState, onToggle: (DailyTaskState) -> Unit, onDelete: () -> Unit) {
+private fun TaskRow(task: PlannerTask, state: DailyTaskState, onToggle: (DailyTaskState) -> Unit, onDelete: (() -> Unit)?) {
     Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Checkbox(state == DailyTaskState.DONE, { onToggle(nextTaskState(state)) })
             Text(task.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-            TextButton(onClick = onDelete) { Text("حذف") }
+            if (onDelete != null) TextButton(onClick = onDelete) { Text("حذف") }
         }
     }
 }
