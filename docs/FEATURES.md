@@ -120,3 +120,11 @@
 | Checklist Native interaction | پیاده‌سازی در شاخه PR؛ CI/Device QA pending | Android CheckBoxها از مسیر TraderApp.setChecklistItem به handler و localStorage فعلی وصل‌اند؛ storage مستقل ساخته نشده است |
 
 | Planner Native interaction | پیاده‌سازی در شاخه PR؛ CI/Device QA pending | CheckBox بومی برای done/planned؛ ذخیره از مسیر Planner.taskKey و کلیدهای rtd/rtst فعلی؛ سایر وضعیت‌ها و CRUD در WebView |
+
+## اصلاح وضعیت پس از PR #40 و تعاملات Native — 2026-12-06
+
+- اصلاح سربرگ‌های وب در PR #40 ادغام شده است؛ برچسب parent «گزارش» و زیرصفحه «آمار» هستند. Deploy Pages روی main با run 47592366686 موفق شد؛ HTTP مستقل pending است.
+- Planner Native و Checklist Native دیگر صرفاً read-only نیستند: کنترل تکمیل Android از مسیر handlerهای فعلی WebView/localStorage استفاده می‌کند.
+- Home، Trading و Reports همچنان داشبوردهای خلاصه فقط‌خواندنی‌اند؛ فرم‌ها و CRUD در WebView باقی مانده‌اند.
+- CI روی head فعلی PR #33 و Device QA هنوز pending است.
+
