@@ -1077,3 +1077,18 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 - اقدام بعدی دقیق: ادامه Issue #49 در `MtListener.onListenerConnected()` و `MtListener.handle()` برای جلوگیری از replay و ساخت dedupe پایدار؛ سپس queue reliability و تطبیق امن رویدادها در `mt.js`.
 
 - Commitهای همگام‌سازی مستندات: `6fbcf7a` (Plan/Status/Features)، `008dd70` (Architecture/Build/MT5 guide)، `63c9c31` (Roadmap/README/Changelog)، `1fb81b8` (Audit). CI روی HEAD نهایی مستندات دوباره در حال اجراست و تا سبزشدن آن نباید ادعای exact-head CI کرد.
+
+## Handoff نشست — 2026-12-06 · MT5-49.1
+
+- مخزن مرجع: `kian-irani/trader-apk-project`.
+- main پس از ادغام PR #54: `ffb723326d4034d22db843dac9942ffba5495aec`. سه Workflow اصلی روی همین SHA موفق شدند: JavaScript Tests، Trader APK Build و CodeQL.
+- PR محصول #42 باز است؛ شاخه `feat/native-ux-finalization` و HEAD ثبت‌شده در زمان handoff: `b6aa4b88c6e7bbac2b491ca35aed41d8c01d16e7`.
+- پس از ادغام PR #54، PR #42 نسبت به main جدید در وضعیت `mergeable_state=dirty` گزارش شده است؛ تغییرات هم‌پوشان مستنداتی باید پیش از ادغام reconcile شوند. PR #42 را ادغام نکن.
+- MT5-49.1: حذف replay در reconnect، fingerprint نسخه‌دار SHA-256، dedupe شناسه deal و order، fallback شناسه Android notification، ledger محدود 2000تایی در SharedPreferences، backfill رویدادهای موجود در صف و commit هم‌زمان queue/ledger پیاده‌سازی شده‌اند.
+- اصلاح مهم: برای order modification متن رویداد نیز وارد fingerprint شد تا تغییرات SL/TP متفاوت روی یک order به‌اشتباه dedupe نشوند.
+- تست‌های JUnit اضافه‌شده: deal replay با key/time متفاوت، operation متفاوت، order modification متفاوت، fallback notification identity، scope بسته/server و عدم افشای متن/شناسه حساب.
+- Static checks مستقیم ساختار کد: 9/9 PASS؛ این بررسی جایگزین اجرای Node/JUnit نیست.
+- برای SHA دقیق `b6aa4b88c6e7bbac2b491ca35aed41d8c01d16e7` هیچ Actions run یا check-run ثبت نشده است؛ JUnit، Node و Android Debug CI هنوز تأیید نشده‌اند. این تسک DONE نیست.
+- محدودیت اجرایی: اتصال GitHub در این نشست امکان خواندن و نوشتن محتوا/ref را فراهم کرد، اما ابزار اجرای مستقیم `workflow_dispatch` در دسترس نبود؛ بنابراین نباید CI را اجراشده فرض کرد.
+- اقدام بعدی دقیق: ابتدا تغییرات مستنداتی PR #54 را با مستندات به‌روزشده PR #42 روی شاخه feature ادغام/حل تعارض کن؛ سپس CI را روی HEAD نهایی PR #42 اجرا و لاگ/نتایج JUnit و Android را بررسی کن. پس از سبزشدن CI، MT5-49.1 را Done کن و به queue overflow/storage failure برو.
+- تغییرات کد/تست/Plan همگی Commit شده‌اند؛ QA واقعی Galaxy A53 همچنان فقط با اجرای مالک محصول قابل تکمیل است.
