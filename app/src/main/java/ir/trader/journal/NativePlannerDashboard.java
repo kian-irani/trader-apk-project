@@ -17,6 +17,8 @@ import org.json.JSONObject;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Locale;
 
 /** Native overview of today's planner schedule with completion backed by existing WebView storage. */
@@ -36,6 +38,7 @@ public final class NativePlannerDashboard extends ScrollView {
     private final Runnable onDetails;
     private final OnPlannerDoneListener onDone;
     private final List<CheckBox> doneBoxes = new ArrayList<>();
+    private final Map<String, CheckBox> doneBoxesByKey = new HashMap<>();
     private String lastSnapshot = "";
 
     public NativePlannerDashboard(Context context, Runnable onDetails, OnPlannerDoneListener onDone) {
@@ -116,6 +119,7 @@ public final class NativePlannerDashboard extends ScrollView {
             date.setText(value(data, "date", "—"));
             taskList.removeAllViews();
             doneBoxes.clear();
+            doneBoxesByKey.clear();
             if (count == 0) {
                 taskList.addView(empty, params(LayoutParams.MATCH_PARENT, dp(70)));
                 refreshSummary();
@@ -162,12 +166,9 @@ public final class NativePlannerDashboard extends ScrollView {
                 complete.setMinHeight(dp(42));
                 complete.setButtonTintList(ColorStateList.valueOf(accent));
                 complete.setChecked(done);
-                complete.setOnCheckedChangeListener((button, checked) -> {
-                    button.setTextColor(checked ? accent : ink);
-                    refreshSummary();
-                    if (onDone != null) onDone.onSetDone(key, checked);
-                });
+                bindDoneBox(complete, key);
                 doneBoxes.add(complete);
+                doneBoxesByKey.put(key, complete);
                 item.addView(complete, params(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
 
                 LinearLayout.LayoutParams ip = params(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
@@ -178,6 +179,24 @@ public final class NativePlannerDashboard extends ScrollView {
         } catch (Exception ignored) {
             // Keep the last valid schedule if a malformed snapshot arrives.
         }
+    }
+
+    public void setDoneState(String taskKey, boolean done) {
+        CheckBox box = doneBoxesByKey.get(taskKey);
+        if (box == null || box.isChecked() == done) return;
+        box.setOnCheckedChangeListener(null);
+        box.setChecked(done);
+        box.setTextColor(done ? accent : ink);
+        bindDoneBox(box, taskKey);
+        refreshSummary();
+    }
+
+    private void bindDoneBox(CheckBox box, String taskKey) {
+        box.setOnCheckedChangeListener((button, checked) -> {
+            button.setTextColor(checked ? accent : ink);
+            refreshSummary();
+            if (onDone != null) onDone.onSetDone(taskKey, checked);
+        });
     }
 
     private void refreshSummary() {
