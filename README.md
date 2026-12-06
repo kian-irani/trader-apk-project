@@ -167,3 +167,8 @@ The current development branch adds a resumable first-run setup wizard, a dedica
 ## Health Connect sync options (development branch)
 
 Users can manually import sleep sessions, or opt into foreground auto-sync after granting READ_SLEEP. Auto-sync runs only when the app is opened/resumed and at most once per local day; no background service is used. The newest auto-sync refinement is awaiting CI and device QA, and is not included in the published APK.
+
+
+## تنظیمات Native اندروید (PR باز شماره ۴۲)
+
+صفحه تنظیمات APK اکنون یک صفحه Native واقعی با رابط راست‌چین است و وضعیت/دکمه‌های واقعی مجوز اعلان برنامه، ژورنال MT5 و Health Connect را نشان می‌دهد. نسخه وب/PWA صفحه تنظیمات HTML خودش را حفظ می‌کند. صفحه خوش‌آمدگویی هنوز با WebView رندر می‌شود، اما به‌صورت تمام‌صفحه روی پوسته Native نمایش داده می‌شود. تست خودکار موفق است؛ تست گوشی باقی مانده و این تغییر هنوز در APK منتشرشده نیست.
