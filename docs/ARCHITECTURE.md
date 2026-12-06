@@ -55,3 +55,12 @@ ir.trader.journal/
 ## تست و مسیر اجرا
 
 JVM unit tests برای domain/risk/time/parser؛ Room/repository tests؛ Compose UI tests؛ instrumentation برای alarm/notification/boot؛ RTL، font scaling، accessibility و offline. مسیر اجرا: NATIVE-01 ADR → NATIVE-02/03 UI و onboarding → NATIVE-04 data → NATIVE-05/06 هسته زندگی → NATIVE-09 ترید → NATIVE-07/08 سایر ماژول‌ها → NATIVE-10/11 MT5 و Backup → NATIVE-12/13 گزارش و QA → NATIVE-14 حذف WebView → NATIVE-15 Preview.
+
+## تصمیم معماری و Toolchain — NATIVE-01
+
+تصمیم اجرایی در [ADR-0001 — Native Android](adr/ADR-0001-native-android-architecture.md) ثبت شده است. هدف، Kotlin-first + Jetpack Compose، Navigation بومی، Room، DataStore و لایه‌های Presentation/Domain/Data/Platform در یک ماژول :app است. WebView و JavaScript Bridge از Runtime نهایی حذف می‌شوند.
+
+در زمان ممیزی، main هنوز Java + WebView با AGP 8.13.0، compileSdk 35، targetSdk 34، minSdk 26 و Java 17 است. CI از Gradle 8.13 استفاده می‌کند و Gradle Wrapper در مخزن وجود ندارد. پشته هدف NATIVE: Kotlin 2.3.0، Compose Compiler Plugin 2.3.0، AGP 8.13.0، Gradle 8.13، JDK 17، compileSdk/targetSdk 36 و minSdk 26 است. افزودن Wrapper و فعال‌سازی Compose در NATIVE-02 انجام می‌شود.
+
+PR #42 پوسته Hybrid و Native Viewهای اولیه است؛ مرجع رفتاری محدود محسوب می‌شود، نه معماری مقصد. تصمیم Reuse/Rewrite/Defer در ADR ثبت شده است.
+

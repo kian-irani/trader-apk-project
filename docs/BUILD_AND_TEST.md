@@ -1,9 +1,26 @@
 # Build and Test Baseline
 
+## Native Android target baseline — NATIVE-01 / ADR-0001
+
+**Approved target:** JDK 17, Gradle 8.13, AGP 8.13.0, Kotlin 2.3.0, Compose Compiler Plugin 2.3.0, compileSdk 36, targetSdk 36 and minSdk 26. The Gradle Wrapper is not yet committed; adding it with a pinned distribution checksum is part of NATIVE-02.
+
+**Current main is still legacy:** Java + WebView, compileSdk 35, targetSdk 34, minSdk 26. CI installs Gradle 8.13 and JDK 17 directly. Do not describe the current main APK as the completed Native product.
+
+**PR #42 candidate:** HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e; Kotlin plugin 2.3.0, AGP 8.13.0, compileSdk 36, targetSdk 34, minSdk 26. It has seven JVM/JUnit test files and Android CI runs testDebugUnitTest before assembleDebug, but remains WebView-backed and does not use Compose.
+- JavaScript Tests #47655950214 — PASS
+- Android Debug/JUnit/APK #47655950183 — PASS
+- Web PWA Validation #47655950184 — PASS
+- CodeQL #47655950373 — PASS
+- Physical-device QA — NOT RUN / owner validation pending.
+
+**PR #55 documentation baseline:** HEAD bcaab3bd1d28375f3bc67593465d0fc5950b8869 had Android run #47658352962, JavaScript run #47658352969 and CodeQL run #47658352959 — all PASS. The NATIVE-01 ADR and documentation reconciliation in this commit will trigger fresh PR checks.
+
+**Release constraint:** Google Play requires target API 36 or higher for new apps and app updates from 2026-08-31. targetSdk 34 on PR #42 is therefore not a public-release target. See [ADR-0001](adr/ADR-0001-native-android-architecture.md).
+
 > **Native reset:** هدف محصول Native Android است. تست‌های JavaScript و Web/PWA فعلی baseline میراثی‌اند و به‌تنهایی معیار پذیرش قابلیت Native نیستند. کاربر فعال/داده عملیاتی وجود ندارد؛ migration از storage آزمایشی WebView لازم نیست.
 
-## Repository baseline
-- Android app: Java + WebView.
+## Legacy repository baseline (main before NATIVE-02)
+- Android app on main: Java + WebView (legacy baseline; not the approved target architecture).
 - Main UI: app/src/main/assets/index.html.
 - MT5 parser: app/src/main/assets/mt.js.
 - Parser tests: tests/mt.js.

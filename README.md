@@ -37,7 +37,9 @@ The product target is a comprehensive **native Android application** with a Pers
 
 </div>
 
-## What is available
+## Existing codebase (legacy reference)
+
+The items below describe the current legacy Hybrid codebase, not completed features in the new Native Android application. Native replacements are tracked in PHASE 29 and must not be assumed available until implemented and tested.
 
 | Area | Current state |
 |---|---|
@@ -65,12 +67,11 @@ See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](d
 <div align="center">
 
 [![Download Android Preview](https://img.shields.io/badge/Android-Preview%20Releases-76B900?style=for-the-badge&logo=android&logoColor=white)](https://github.com/kian-irani/trader-apk-project/releases)
-[![Open Web App](https://img.shields.io/badge/Web-Open%20PWA-1F6FEB?style=for-the-badge&logo=pwa&logoColor=white)](https://kian-irani.github.io/trader-apk-project/)
 
 </div>
 
 - Android downloads are currently **unsigned Debug Preview builds** unless a release explicitly states otherwise. They are for testing, not production distribution.
-- The web app is a separately maintained PWA. Install it from a supported browser when the live site is available.
+- No Native Preview has been published yet. Existing APK releases are legacy Hybrid previews and are not the new Native product.
 - Read [Android build & install guide](README-APK.md) before installing an APK.
 
 ## Documentation
@@ -82,7 +83,7 @@ See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](d
 | [Master roadmap](docs/MASTER_ROADMAP.md) | Full product phases and acceptance criteria |
 | [Project status](docs/PROJECT_STATUS.md) | Verified state, risks and technical debt |
 | [Feature inventory](docs/FEATURES.md) | Implemented vs planned functionality |
-| [Architecture](docs/ARCHITECTURE.md) | Android/WebView/JavaScript architecture |
+| [Architecture](docs/ARCHITECTURE.md) | Native target architecture and legacy baseline |
 | [Design system](docs/DESIGN_SYSTEM.md) | UI tokens, RTL and component guidance |
 | [Build & test](docs/BUILD_AND_TEST.md) | Reproducible local and CI validation |
 | [Changelog](CHANGELOG.md) | Version history |
@@ -90,7 +91,7 @@ See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](d
 
 ## Development
 
-The Android project uses Java, Gradle and HTML/CSS/JavaScript assets. GitHub Actions is the canonical build and validation environment.
+The approved target is Kotlin + Jetpack Compose. The current main branch remains a Java/WebView legacy baseline until PHASE 29 replaces it. See [ADR-0001](docs/adr/ADR-0001-native-android-architecture.md) for the audited toolchain and migration decisions. GitHub Actions is the canonical build and validation environment.
 
 Run the notification parser tests:
 

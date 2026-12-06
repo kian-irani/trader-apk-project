@@ -61,45 +61,35 @@
 
 ## 3. معماری و ساختار هدف
 
+**تصمیم مصوب:** [ADR-0001 — Native Android](adr/ADR-0001-native-android-architecture.md).
+
 ### معماری منتخب
-- HTML/CSS/JavaScript برای رابط و منطق مشترک
-- Android Java و WebView برای پوسته و قابلیت‌های بومی
-- JavaScript Bridge محدود و اعتبارسنجی‌شده
-- ذخیره‌سازی محلی با Schema versioning و migration
-- سرویس‌های Notification و Alarm در Android
-- Web/PWA برای قابلیت‌های مشترک
+- Kotlin-first و Jetpack Compose برای رابط Native.
+- Navigation بومی و UI State قابل‌آزمایش؛ بدون WebView و JavaScript Bridge در Runtime نهایی.
+- Room برای داده ساختاریافته، DataStore برای تنظیمات سبک و Repository برای دسترسی داده.
+- لایه‌های Presentation، Domain، Data و Platform درون یک ماژول `:app`؛ multi-module فقط در صورت نیاز اثبات‌شده.
+- Android APIs برای اعلان، آلارم، Boot، فایل و مجوزها؛ MT5 فقط‌خواندنی.
+- Local-first/Offline-first؛ Backend و Cloud Sync جزو MVP نیستند.
+- Web/PWA خارج از مسیر محصول و Deferred است.
 
-### ساختار هدف (پس از ممیزی و مهاجرت تدریجی)
-```text
-trader-apk-project/
-├── AGENTS.md
-├── README.md
-├── .github/
-│   ├── workflows/
-│   ├── instructions/
-│   └── ISSUE_TEMPLATE/
-├── app/src/main/
-│   ├── java/                 # bridge, notifications, alarms, storage, permissions, webview
-│   └── assets/               # خروجی canonical وب برای Android
-├── web/
-│   ├── index.html
-│   ├── css/                  # tokens, base, layout, components, pages
-│   ├── js/                   # app, core, modules, services, data, integrations
-│   └── assets/
-├── tests/
-│   ├── unit/
-│   ├── integration/
-│   ├── ui/
-│   └── android/
-└── docs/
-    ├── product/
-    ├── architecture/
-    ├── testing/
-    ├── security/
-    └── releases/
-```
+### Toolchain هدف
+- JDK 17، Gradle 8.13 و Android Gradle Plugin 8.13.0.
+- Kotlin Gradle Plugin و Compose Compiler Plugin نسخه 2.3.0.
+- compileSdk 36، targetSdk 36 و minSdk 26.
+- Gradle Wrapper با نسخه ثابت و checksum در NATIVE-02 اضافه می‌شود.
+- نسخه Compose BOM و کتابخانه‌های دیگر در تسک پیاده‌سازی و با SDK هدف اعتبارسنجی می‌شوند.
 
-این ساختار مقصد است، نه مجوز جابه‌جایی یک‌باره فایل‌ها. ابتدا ساختار واقعی بررسی شود؛ کد مشترک باید منبع canonical واحد داشته باشد و از دو نسخه دستی و واگرا جلوگیری شود.
+### وضعیت موجود در برابر مقصد
+شاخه main در زمان ممیزی هنوز Java + WebView، compileSdk 35 و targetSdk 34 است. PR #42 یک پوسته Hybrid با صفحات Native محدود است و مقصد نهایی محسوب نمی‌شود. PR #23 نیز تغییر مدل JavaScript تمرین است. هیچ‌یک بدون ممیزی و انتقال انتخابی ادغام نمی‌شوند.
+
+### ساختار منطقی پیشنهادی در ماژول app
+- core: design، time، validation
+- domain: model، repository contracts، usecase
+- data: Room، DAO، repositories، backup
+- feature: onboarding، settings، dashboard، planner، sleep، habits، workouts، trading، journal، reports
+- platform: notifications، alarms، MT5، permissions، health
+
+این ساختار راهنمای مسئولیت است؛ package و کلاس فقط هنگام نیاز واقعی ساخته می‌شوند. جزئیات و تصمیم‌های Reuse/Rewrite/Defer در ADR-0001 ثبت شده‌اند.
 
 ### ماژول‌های محصول
 1. Life Planner

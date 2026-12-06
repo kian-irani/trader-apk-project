@@ -694,7 +694,7 @@
 ### تسک‌های اولویت‌بندی‌شده
 | Task ID | کار | اولویت | وضعیت | معیار پذیرش |
 |---|---|---:|---|---|
-| NATIVE-01 | ممیزی Android/Gradle/Manifest/PRها و ثبت ADR | P0 | Ready | toolchain و محدودیت SDK مستند؛ پشته Native و لایه‌بندی تصمیم‌گیری؛ فهرست reuse/rewrite/defer؛ PR #42/#23 ارزیابی |
+| NATIVE-01 | ممیزی Android/Gradle/Manifest/PRها و ثبت ADR | P0 | Done | ADR-0001 ثبت شد؛ toolchain و محدودیت SDK مستند؛ پشته Native و لایه‌بندی تصمیم‌گیری؛ فهرست reuse/rewrite/defer؛ PR #42/#23 ارزیابی |
 | NATIVE-02 | Native foundation و Design System | P0 | Backlog | Kotlin source، Compose theme/components، typography فارسی/لاتین، RTL و Navigation بومی؛ build و smoke test |
 | NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Backlog | خوشامدگویی، تنظیمات اولیه و قابل تغییر، فعال‌سازی ماژول‌ها، timezone/locale/units و مدیریت مجوزهای denied/revoked |
 | NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Backlog | مدل‌ها و روابط، constraints، schema versioning، DAO/repository و CRUD/transaction tests |
@@ -717,20 +717,30 @@ NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-0
 همه جریان‌های اصلی Native؛ داده محلی و Backup/Restore نسخه‌دار و تست‌شده؛ مجوزهای شفاف؛ Unit/DB/UI/Instrumentation tests و CI روی SHA نهایی؛ RTL/accessibility/offline/device QA؛ نبود WebView/JS bridge در runtime؛ مستندات و handoff کامل.
 
 
-### Handoff پایان نشست — Native Android Product Reset / 2026-12-06
-- تصمیم قطعی: محصول جامع Native Android؛ WebView و PWA خارج از مسیر اصلی.
-- تأیید مالک محصول: کاربر فعال/داده عملیاتی وجود ندارد؛ migration داده آزمایشی WebView لازم نیست.
-- PR #42 و #23 باز و ادغام‌نشده‌اند؛ ادغام مستقیم تا ممیزی NATIVE-01 متوقف.
-- تغییر این نشست مستنداتی است؛ Runtime/Gradle/APK تغییر نکرده. تست برنامه‌ای: SKIPPED (documentation-only).
-- اقدام بعدی: NATIVE-01؛ ممیزی Gradle/AGP/JDK/SDK، Manifest، Java/Kotlin، تست‌ها و PRها؛ ثبت ADR پشته، package layout، persistence، navigation و تست.
+## Handoff — PHASE 29 / NATIVE-01
 
+### وضعیت
+- NATIVE-01 — Done؛ ADR در docs/adr/ADR-0001-native-android-architecture.md ثبت شد.
+- تصمیم محصول: Native Android مستقل؛ WebView/PWA از مسیر محصول خارج است؛ داده عملیاتی و کاربر فعال وجود ندارد و migration از storage آزمایشی لازم نیست.
+- NATIVE-02 — Ready؛ اولین اقدام: افزودن Gradle Wrapper نسخه 8.13 با checksum، فعال‌سازی Kotlin 2.3.0 و Compose Compiler Plugin هم‌نسخه، Compose Foundation/Material و Theme/RTL پایه، بدون ایجاد ماژول اضافی.
 
-### تکمیل Handoff — مستندات Native Reset
-- Branch: `docs/native-android-product-reset` (بر پایه main `ffb723326d4034d22db843dac9942ffba5495aec`).
-- Commitهای متوالی مستندات تا این مرحله: `b668768e0f1c6e2463e8acb8d349c2811bfb029a`، `33c6f9a0817d1c6b1e7c6c0f6229db2443b21e6e`، `569f7e081de51b6a3f49ed8bea537f67b5361d00`، `e2aa9b2084ebd3ac6ea523c890cdcba45f1ee262`، `044733d092c58cfadaf53ed637124697b462425e`، `95e5004d97b745e7e9e9b85d713f2889433e3ac8`، `321f0795d05b4f4068e23d0db326b0f747695f7a`، `636428bec271259e7d258ca0cc910131303d37b0`، `95dca14848f8d89f006e78f652a462b99b6dbad2`، `01b93ae86fc6e35fce7350dcdb925f69b076ee1f`، `fcb2fa241e68945c73ec3ce24746cc885213b3b5` و `f33b462f93cd6ece6b79cc0aa0a207694d5d89b0`.
-- اسناد به‌روزشده: PLAN، MASTER_ROADMAP، PROJECT_STATUS، ARCHITECTURE، FEATURES، BUILD_AND_TEST، PRODUCT_SCOPE، ROADMAP، DESIGN_SYSTEM، README انگلیسی/فارسی و CHANGELOG.
-- Validation: بازخوانی/بازبینی متنی انجام می‌شود؛ تست برنامه‌ای و Android build اجرا نشده‌اند چون فقط مستندات تغییر کرده‌اند. CI باید روی PR head اجرا شود.
-- PR #42 و #23 در زمان بررسی همچنان باید به‌عنوان کارهای Hybrid/legacy ممیزی شوند؛ merge مستقیم انجام نشود.
-- PR مستندات: #55 — https://github.com/kian-irani/trader-apk-project/pull/55، باز و ادغام‌نشده؛ HEAD هنگام ثبت: `1854fe5428f93d38a55829dc628cba6db4330e0d`.
-- CI روی همین HEAD هنگام ثبت در حال اجرا بود: Android `47658279562`، JavaScript `47658279516`، CodeQL `47658279502`؛ نتیجه نهایی هنوز اعلام نشده است.
-- Next: اجرای NATIVE-01؛ پیش از هر کدنویسی، toolchain و محدودیت‌های واقعی Gradle/Android را بررسی و ADR را ثبت کن.
+### شواهد Toolchain
+- main: AGP 8.13.0، Gradle 8.13 در CI، JDK 17، compileSdk 35، targetSdk 34، minSdk 26، Java، بدون Kotlin plugin و بدون Gradle Wrapper.
+- PR #42: HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e؛ AGP 8.13.0، Kotlin 2.3.0، Gradle 8.13، JDK 17، compileSdk 36، targetSdk 34، minSdk 26؛ Native Java Views + WebView؛ Compose ندارد.
+- PR #42 CI: JS #47655950214 PASS؛ Android/JUnit #47655950183 PASS؛ Web PWA #47655950184 PASS؛ CodeQL #47655950373 PASS. Device QA اجرا نشده است.
+- PR #23: فقط workouts.js، تست JS و Plan؛ GitHub mergeable=false؛ کد آن مستقیم وارد Native نمی‌شود.
+- PR #55: HEAD قبلی bcaab3bd1d28375f3bc67593465d0fc5950b8869؛ Android #47658352962، JS #47658352969 و CodeQL #47658352959 PASS. این Commit مستندات/ADR، CI تازه روی HEAD جدید می‌خواهد.
+
+### تصمیم PRها و ریسک‌ها
+- PR #42 و #23 تا انتقال انتخابی منطق مستقل به معماری Native ادغام نمی‌شوند.
+- targetSdk 34 برای انتشار عمومی جدید کافی نیست؛ targetSdk 36 باید قبل از Release تثبیت و آزموده شود.
+- Issue #48 اصلاح کد opt-in و حفظ صف را دارد اما تا QA دستگاه باز است؛ Issueهای #49 تا #52 در تسک‌های Native مرتبط پیگیری شوند.
+- Issue #53 مربوط به PWA است و به‌علت Deferred بودن وب، خارج از مسیر محصول باقی می‌ماند.
+
+### اسناد و اعتبارسنجی
+- اسناد بررسی/همگام‌شده: PLAN، MASTER_ROADMAP، PROJECT_STATUS، ARCHITECTURE، BUILD_AND_TEST، README انگلیسی/فارسی و CHANGELOG؛ ADR-0001 اضافه شد.
+- اسناد FEATURES و PRODUCT_SCOPE قبلاً با Native Reset هم‌راستا شده‌اند و در این تسک تغییر محتوایی نیاز نداشتند.
+- تغییرات این تسک مستنداتی‌اند؛ تست Runtime و Device QA اجرا نشده‌اند. PR CI تازه روی HEAD جدید معیار اعتبارسنجی است.
+- Branch: docs/native-android-product-reset؛ PR #55 باز است؛ پس از CI نهایی، PR مستندات را ادغام و CI روی main را بررسی کن.
+- نقطه دقیق ادامه: پس از merge شدن PR #55 و تأیید CI روی main، شاخه مستقل NATIVE-02 را از main ایجاد کن؛ ابتدا Gradle Wrapper را اضافه و سپس foundation Compose را بساز.
+

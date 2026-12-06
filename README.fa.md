@@ -68,12 +68,11 @@
 <div align="center">
 
 [![نسخه آزمایشی اندروید](https://img.shields.io/badge/Android-نسخه%20آزمایشی-76B900?style=for-the-badge&logo=android&logoColor=white)](https://github.com/kian-irani/trader-apk-project/releases)
-[![نسخه وب](https://img.shields.io/badge/Web-اجرای%20PWA-1F6FEB?style=for-the-badge&logo=pwa&logoColor=white)](https://kian-irani.github.io/trader-apk-project/)
 
 </div>
 
 - فایل‌های اندروید فعلی **Debug Preview و بدون امضای Production** هستند، مگر اینکه در صفحه انتشار همان نسخه خلاف آن صریحاً ذکر شده باشد.
-- نسخه وب یک PWA جداگانه است و در مرورگر سازگار قابل نصب است.
+- هنوز Native Preview منتشر نشده است. APKهای انتشار قدیمی، نسخه‌های آزمایشی Hybrid هستند و محصول Native جدید محسوب نمی‌شوند.
 - پیش از نصب APK، [راهنمای ساخت و نصب اندروید](README-APK.md) را بخوان.
 
 ## مستندات
@@ -85,7 +84,7 @@
 | [مسترپلن](docs/MASTER_ROADMAP.md) | فازها و معیارهای پذیرش |
 | [وضعیت پروژه](docs/PROJECT_STATUS.md) | وضعیت تأییدشده، ریسک‌ها و بدهی فنی |
 | [فهرست قابلیت‌ها](docs/FEATURES.md) | تفکیک امکانات موجود و برنامه‌ریزی‌شده |
-| [معماری](docs/ARCHITECTURE.md) | ساختار Android/WebView/JavaScript |
+| [معماری](docs/ARCHITECTURE.md) | معماری هدف Native و وضعیت Legacy |
 | [سیستم طراحی](docs/DESIGN_SYSTEM.md) | توکن‌ها، RTL و راهنمای اجزا |
 | [ساخت و تست](docs/BUILD_AND_TEST.md) | دستورات بازتولیدپذیر و شواهد CI |
 | [تاریخچه تغییرات](CHANGELOG.md) | سوابق نسخه‌ها |
@@ -93,7 +92,7 @@
 
 ## توسعه
 
-پروژه اندروید از Java، Gradle و فایل‌های HTML/CSS/JavaScript استفاده می‌کند. GitHub Actions مسیر مرجع ساخت و اعتبارسنجی است.
+معماری مصوب آینده Kotlin و Jetpack Compose است؛ شاخه main فعلاً نسخه Legacy مبتنی بر Java/WebView است و تا اجرای PHASE 29 جایگزین نشده است. جزئیات ممیزی و Toolchain در [ADR-0001](docs/adr/ADR-0001-native-android-architecture.md) ثبت شده‌اند. GitHub Actions مسیر مرجع ساخت و اعتبارسنجی است.
 
 اجرای تست پارسر اعلان‌ها:
 
