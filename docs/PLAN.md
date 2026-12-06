@@ -741,6 +741,6 @@ NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-0
 - اسناد بررسی/همگام‌شده: PLAN، MASTER_ROADMAP، PROJECT_STATUS، ARCHITECTURE، BUILD_AND_TEST، README انگلیسی/فارسی و CHANGELOG؛ ADR-0001 اضافه شد.
 - اسناد FEATURES و PRODUCT_SCOPE قبلاً با Native Reset هم‌راستا شده‌اند و در این تسک تغییر محتوایی نیاز نداشتند.
 - تغییرات این تسک مستنداتی‌اند؛ تست Runtime و Device QA اجرا نشده‌اند. PR CI تازه روی HEAD جدید معیار اعتبارسنجی است.
-- Branch: docs/native-android-product-reset؛ PR #55 باز است؛ پس از CI نهایی، PR مستندات را ادغام و CI روی main را بررسی کن.
+- Branch: docs/native-android-product-reset؛ آخرین Commit محتوایی ADR و همگام‌سازی اسناد: 0b548c3fe1e4353d957f75a2118d560bdf867180؛ PR #55 باز است. پس از CI روی HEAD نهایی، PR مستندات را ادغام و CI روی main را بررسی کن.
 - نقطه دقیق ادامه: پس از merge شدن PR #55 و تأیید CI روی main، شاخه مستقل NATIVE-02 را از main ایجاد کن؛ ابتدا Gradle Wrapper را اضافه و سپس foundation Compose را بساز.
 
