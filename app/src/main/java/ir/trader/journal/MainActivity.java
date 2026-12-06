@@ -57,6 +57,8 @@ public class MainActivity extends Activity {
     private volatile String pendingNativeTrade;
     private TextView toolbarTitle;
     private TextView settingsButton;
+    private View appBarView;
+    private View bottomNavigationView;
     private final TextView[] navLabels = new TextView[5];
     private final NavIcon[] navIcons = new NavIcon[5];
     private final LinearLayout[] navContainers = new LinearLayout[5];
@@ -79,6 +81,7 @@ public class MainActivity extends Activity {
         appBar.setPadding(dp(20), dp(10), dp(20), dp(10));
         appBar.setBackgroundColor(Color.rgb(17, 30, 44));
         appBar.setElevation(dp(3));
+        appBarView = appBar;
         toolbarTitle = new TextView(this);
         toolbarTitle.setText("خانه");
         toolbarTitle.setTextColor(Color.rgb(231, 240, 247));
@@ -121,7 +124,8 @@ public class MainActivity extends Activity {
         nativeReportsDashboard.setVisibility(View.GONE);
         content.addView(nativeReportsDashboard, new FrameLayout.LayoutParams(-1, -1));
         shell.addView(content, new LinearLayout.LayoutParams(-1, 0, 1f));
-        shell.addView(buildBottomNavigation(), new LinearLayout.LayoutParams(-1, dp(76)));
+        bottomNavigationView = buildBottomNavigation();
+        shell.addView(bottomNavigationView, new LinearLayout.LayoutParams(-1, dp(76)));
         setContentView(shell);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -193,7 +197,6 @@ public class MainActivity extends Activity {
             }
         });
         web.loadUrl("https://" + HOST + "/index.html");
-        askNotifications();
     }
 
     @Override
@@ -641,6 +644,14 @@ public class MainActivity extends Activity {
                     .putBoolean("auto_journal", enabled);
             if (!enabled) editor.putString("q", "[]");
             editor.apply();
+        }
+
+        @JavascriptInterface
+        public void setOnboardingVisible(boolean visible) {
+            runOnUiThread(() -> {
+                if (appBarView != null) appBarView.setVisibility(visible ? View.GONE : View.VISIBLE);
+                if (bottomNavigationView != null) bottomNavigationView.setVisibility(visible ? View.GONE : View.VISIBLE);
+            });
         }
 
         @JavascriptInterface
