@@ -699,3 +699,16 @@
 
 ### Exact next action
 Create a safe merge commit that has both PR head and main as parents only after building and inspecting a merged Git tree that preserves all nine files changed by PR #43 and the newer PR #42 edits. Then update the feature branch with a lease/expected SHA, verify the PR diff and mergeability, and wait for all four required CI workflows on the resulting exact HEAD. If a lossless merged tree cannot be proven, stop and keep PR #42 open; do not force-update or discard either side. Device QA on target phone remains a separate release gate.
+
+
+## نتیجه همگام‌سازی شاخه Native UX — 2026-12-06
+
+- [x] تغییرات `main` از PR #43 به‌صورت محتوایی با مستندات به‌روزشده شاخه Native تلفیق شدند.
+- [x] Merge Commit با دو والد ساخته شد: `c1d1b9c4786273bdb601869028f0115258f30521`؛ والد feature پیشین `63a6507f154fae6c933417ede677c6dcdf39f259` و والد main `29318e9f068b1bf5799a5e889869e4fac542a417`.
+- [x] Ref شاخه با `expected_sha` به‌روزرسانی شد؛ هیچ Force Push انجام نشد.
+- [x] Compare پس از sync: `ahead`، ۵۴ commit جلو و صفر عقب؛ merge-base برابر main `29318e9f068b1bf5799a5e889869e4fac542a417`؛ GitHub `mergeable=true`.
+- [x] چهار Workflow روی Merge Commit آغاز شده‌اند: JavaScript `47628409385`، CodeQL `47628409315`، Android Debug `47628409306`، Web PWA `47628409300` — در لحظه ثبت این یادداشت `in_progress`.
+- [ ] منتظر تکمیل چهار Workflow روی همین SHA بمان؛ هر شکست باید با Job/Step و Log واقعی بررسی شود.
+- [ ] Device QA روی گوشی مالک محصول همچنان باز است؛ ادغام PR و Preview جدید تا دریافت نتیجه تست دستگاه انجام نشود.
+
+**Handoff:** PR #42 باز و اکنون از نظر شاخه mergeable است. اقدام بعدی دقیق، بررسی نتیجه چهار run فوق روی SHA `c1d1b9c4786273bdb601869028f0115258f30521` و سپس ثبت نتیجه در Plan و PR است.
