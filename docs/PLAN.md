@@ -622,6 +622,8 @@
  
 ### تسک فوری P0 — همگام‌سازی PR #33 با main پس از PR #40 و تغییرات ذخیره‌سازی
 - [ ] merge-base، commits و فایل‌های تغییرکرده main نسبت به شاخه Native دوباره مقایسه شوند.
+- [ ] ابتدا PR #39 با main همگام شود؛ PR #39 مربوط به Backup/Restore است و هنوز باز است (head a93046b71134400d21092ebc137925efc532e7e1). پس از اجرای CI روی head همگام‌شده و بررسی لاگ‌ها، در صورت سبز بودن ادغام شود.
+- [ ] پس از ادغام PR #39، آخرین main دوباره دریافت شود و همان SHA به‌عنوان parent دوم merge commit شاخه Native استفاده شود.
 - [ ] تغییرات main شامل workout-store.js/workout-ui.js، Service Worker، workflowها، AGENTS/Skill و docs حفظ و با شاخه Native ادغام شوند.
 - [ ] تغییرات Native در web/index.html و app/src/main/assets/index.html حفظ شوند؛ اصلاح سربرگ‌های PR #40 نیز در همان نسخه باقی بماند.
 - [ ] PR #33 پس از همگام‌سازی، از نظر regression داده ورزش، Backup/Restore، ناوبری Native و asset parity بازبینی شود.
