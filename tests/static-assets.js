@@ -444,3 +444,7 @@ assert.match(webHtml, /Sleep\.importSessions\(sleepLogStore\(\),sessions\)/, 'He
 assert.match(healthBridgeSource, /HealthPermission\.getReadPermission\(SleepSessionRecord::class\)/, 'Health Connect access must be limited to read-only sleep sessions');
 assert.doesNotMatch(healthBridgeSource, /getWritePermission/, 'Health Connect must not request write permissions');
 assert.match(healthManifest, /android\.permission\.health\.READ_SLEEP/, 'Manifest must declare only the sleep read permission');
+
+assert.match(webHtml, /id="healthConnectAuto"/, 'Settings must expose an opt-in foreground Health Connect sync toggle');
+assert.match(webHtml, /cfg\.healthConnectAutoSync&&cfg\.healthConnectLastSync!==dk\(Date\.now\(\)\)/, 'Health Connect auto sync must be opt-in and limited to once per local day');
+assert.match(webHtml, /Native\.importHealthSleep\(\)/, 'Health Connect import must be triggered through the native bridge');
