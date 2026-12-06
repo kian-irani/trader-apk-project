@@ -298,3 +298,14 @@ CI on code/test HEAD `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`:
 - CodeQL `47627119508` — PASS for Java/Kotlin and JavaScript/TypeScript.
 
 The branch received documentation-only commits after that validated code/test HEAD; latest docs HEAD is `آخرین Commit مستنداتی شاخه (مقادیر HEAD را از خود PR بخوان)`. PR #42 is one commit behind main and GitHub currently reports it not mergeable. Device QA remains pending; do not merge or publish a Preview until branch divergence is reconciled and device QA is recorded.
+
+
+## Native UX PR #42 — current verified evidence (2026-12-06)
+
+- PR #42 is open and not merged. The branch was at `a4c83844bf553b65d35b088636ee66b1b3430cc8` before this documentation synchronization.
+- `main` is `29318e9f068b1bf5799a5e889869e4fac542a417`; the PR branch is 37 commits ahead and 1 behind (`diverged`). GitHub reports `mergeable=false`.
+- Verified CI for code/test SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`: JavaScript run `47627119581` PASS; Android Debug `47627119548` PASS; Web PWA `47627119527` PASS; CodeQL `47627119508` PASS for Java/Kotlin and JavaScript/TypeScript.
+- Documentation-only commits followed the validated code/test SHA. Do not treat those CI runs as validation of the latest documentation HEAD.
+- PR #43 documentation merge is the single commit missing from the PR branch, but it changed nine documents also edited on the feature branch. Content-level reconciliation is required; do not force-update or merge blindly.
+- Native journal save navigation regression was fixed: successful save preserves the Trading destination instead of triggering the initial full sync and resetting to Home.
+- Physical-device install/upgrade, data preservation, RTL, bottom/back navigation and journal-entry interaction remain untested. Do not claim device QA or publish a Preview until the branch is reconciled, CI reruns and owner device QA is recorded.
