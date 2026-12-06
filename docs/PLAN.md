@@ -650,13 +650,13 @@
 - [ ] اجرای JavaScript Tests، Android Debug و CodeQL روی HEAD جدید؛ check-run فعلی صفر است.
 
 #### Planner Native — تعامل بومی وضعیت فعالیت
-- [ ] افزودن وضعیت done/planned و کلید پایدار هر ردیف به snapshot برنامه؛ status از rtst + rtd همان روز خوانده شود.
-- [ ] تبدیل کارت‌های Native Planner به کنترل CheckBox Android برای «انجام شد»؛ فقط فعالیت‌هایی که key معتبر دارند قابل تغییر باشند.
-- [ ] callback به TraderApp.setPlannerDone از طریق MainActivity با اعتبارسنجی/quote امن key و بدون نوشتن مستقیم storage از Java.
-- [ ] استفاده از همان قرارداد موجود Planner.taskKey/normalizeStatus و کلیدهای rtstYYYY-MM-DD و rtdYYYY-MM-DD؛ هیچ schema یا storage جدیدی ساخته نشود.
-- [ ] جلوگیری از rebuild ناخواسته Native/از دست‌رفتن scroll هنگام toggle؛ شمارنده تکمیل در خود Native فوری به‌روز شود.
-- [ ] پس از تغییر، فرم WebView و داشبورد Native هم‌وضعیت بمانند؛ Back و navigation دوباره snapshot را refresh کنند.
-- [ ] تست‌های static برای allowlist/status/key، عدم نوشتن مستقیم storage و callback کنترل‌شده اضافه شوند.
+- [x] وضعیت done/planned و کلید پایدار هر ردیف به snapshot برنامه اضافه شد؛ status از rtst + rtd همان روز خوانده می‌شود.
+- [x] کارت‌های Native Planner به CheckBox واقعی Android برای «انجام شد» تبدیل شدند؛ فقط key معتبر و محدود قابل تغییر است.
+- [x] callback به TraderApp.setPlannerDone از طریق MainActivity با JSONObject.quote و محدودیت طول key پیاده شد؛ Java مستقیماً storage نمی‌نویسد.
+- [x] همان قرارداد Planner.taskKey/normalizeStatus و کلیدهای rtstYYYY-MM-DD و rtdYYYY-MM-DD استفاده می‌شود؛ schema/storage جدیدی ساخته نشده است.
+- [x] از rebuild ناخواسته Native و reset شدن scroll هنگام toggle جلوگیری شد؛ شمارنده تکمیل در Native فوری به‌روز می‌شود.
+- [x] فرم WebView و داشبورد Native هم‌وضعیت می‌مانند؛ Back و navigation دوباره snapshot را refresh می‌کنند.
+- [x] تست‌های static برای status/key، عدم نوشتن مستقیم storage، callback امن و cache payload اضافه شدند.
 - [ ] JavaScript Tests، Android Debug و CodeQL روی HEAD این تسک اجرا شوند؛ Device QA جداگانه باقی می‌ماند.
 
 #### Trading Native
