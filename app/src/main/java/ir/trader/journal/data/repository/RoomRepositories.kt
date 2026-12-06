@@ -17,8 +17,8 @@ class RoomPlannerRepository(private val dao: PlannerTaskDao) : PlannerRepository
         dao.upsertTask(PlannerTaskEntity(task.id, task.title, task.description, task.category, task.scheduledDateEpochDay, task.startMinuteOfDay, task.durationMinutes, task.priority, task.repeatDaysMask, task.isEnabled, task.createdAtEpochMillis, task.updatedAtEpochMillis))
     }
     override suspend fun saveStatus(status: DailyTaskStatus) {
-        require(dao.getById(status.taskId) != null) { "Planner task does not exist" }
-        dao.upsertStatus(DailyTaskStatusEntity(status.taskId, status.dateEpochDay, status.state.name, status.note, status.updatedAtEpochMillis))
+        val entity = DailyTaskStatusEntity(status.taskId, status.dateEpochDay, status.state.name, status.note, status.updatedAtEpochMillis)
+        check(dao.upsertStatusIfTaskExists(entity)) { "Planner task does not exist" }
     }
     override suspend fun deleteTask(taskId: String) { require(taskId.isNotBlank()); dao.deleteTask(taskId) }
 }

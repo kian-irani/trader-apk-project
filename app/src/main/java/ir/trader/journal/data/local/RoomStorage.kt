@@ -5,7 +5,7 @@ import androidx.room.*
 import ir.trader.journal.data.local.entity.*
 import kotlinx.coroutines.flow.Flow
 
-@Entity(tableName = "planner_tasks", indices = [Index("scheduledDateEpochDay"), Index("isEnabled")])
+@Entity(tableName = "planner_tasks", indices = [Index(value = ["scheduledDateEpochDay"]), Index(value = ["isEnabled"])])
 data class PlannerTaskEntity(
     @PrimaryKey val id: String, val title: String, val description: String?, val category: String,
     val scheduledDateEpochDay: Long?, val startMinuteOfDay: Int?, val durationMinutes: Int?,
@@ -17,19 +17,19 @@ data class PlannerTaskEntity(
     tableName = "daily_task_status",
     primaryKeys = ["taskId", "dateEpochDay"],
     foreignKeys = [ForeignKey(entity = PlannerTaskEntity::class, parentColumns = ["id"], childColumns = ["taskId"], onDelete = ForeignKey.CASCADE)],
-    indices = [Index("dateEpochDay")],
+    indices = [Index(value = ["dateEpochDay"])],
 )
 data class DailyTaskStatusEntity(
     val taskId: String, val dateEpochDay: Long, val state: String, val note: String?, val updatedAtEpochMillis: Long,
 )
 
-@Entity(tableName = "sleep_records", indices = [Index("wakeTimeEpochMillis")])
+@Entity(tableName = "sleep_records", indices = [Index(value = ["wakeTimeEpochMillis"])])
 data class SleepRecordEntity(
     @PrimaryKey val id: String, val bedtimeEpochMillis: Long, val wakeTimeEpochMillis: Long,
     val quality: Int?, val note: String?, val createdAtEpochMillis: Long, val updatedAtEpochMillis: Long,
 )
 
-@Entity(tableName = "habits", indices = [Index("isArchived")])
+@Entity(tableName = "habits", indices = [Index(value = ["isArchived"])])
 data class HabitEntity(
     @PrimaryKey val id: String, val title: String, val description: String?, val unit: String,
     val targetValue: Double, val frequencyDaysMask: Int, val isArchived: Boolean, val createdAtEpochMillis: Long,
@@ -39,13 +39,13 @@ data class HabitEntity(
     tableName = "habit_logs",
     primaryKeys = ["habitId", "dateEpochDay"],
     foreignKeys = [ForeignKey(entity = HabitEntity::class, parentColumns = ["id"], childColumns = ["habitId"], onDelete = ForeignKey.CASCADE)],
-    indices = [Index("dateEpochDay")],
+    indices = [Index(value = ["dateEpochDay"])],
 )
 data class HabitLogEntity(
     val habitId: String, val dateEpochDay: Long, val value: Double, val note: String?, val updatedAtEpochMillis: Long,
 )
 
-@Entity(tableName = "trade_records", indices = [Index("openedAtEpochMillis"), Index("symbol")])
+@Entity(tableName = "trade_records", indices = [Index(value = ["openedAtEpochMillis"]), Index(value = ["symbol"])])
 data class TradeRecordEntity(
     @PrimaryKey val id: String, val symbol: String, val direction: String, val entryPrice: Double,
     val stopLoss: Double?, val takeProfit: Double?, val exitPrice: Double?, val volume: Double?,
@@ -63,6 +63,12 @@ interface PlannerTaskDao {
     suspend fun getById(taskId: String): PlannerTaskEntity?
     @Upsert suspend fun upsertTask(task: PlannerTaskEntity)
     @Upsert suspend fun upsertStatus(status: DailyTaskStatusEntity)
+    @Transaction
+    suspend fun upsertStatusIfTaskExists(status: DailyTaskStatusEntity): Boolean {
+        if (getById(status.taskId) == null) return false
+        upsertStatus(status)
+        return true
+    }
     @Query("DELETE FROM planner_tasks WHERE id = :taskId")
     suspend fun deleteTask(taskId: String)
 }
