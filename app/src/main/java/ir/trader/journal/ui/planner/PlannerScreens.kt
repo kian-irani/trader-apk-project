@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -36,6 +37,8 @@ import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
 import java.time.Instant
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneOffset
@@ -116,9 +119,8 @@ fun PlannerScreen(
     selectedDate: LocalDate,
     localeTag: String,
     onDateChange: (LocalDate) -> Unit,
-    onSaveTask: (PlannerTask) -> Unit,
-    onDeleteTask: (String) -> Unit,
-    onStatusChange: (DailyTaskStatus) -> Unit,
+    onSaveTask: suspend (PlannerTask) -> Unit,
+    onDeleteTask: suspend (String) -> Unit,
 ) {
     var editingTask by remember { mutableStateOf<PlannerTask?>(null) }
     var showEditor by remember { mutableStateOf(false) }
@@ -197,8 +199,10 @@ fun ChecklistScreen(
     selectedDate: LocalDate,
     localeTag: String,
     onDateChange: (LocalDate) -> Unit,
-    onStatusChange: (DailyTaskStatus) -> Unit,
+    onStatusChange: suspend (DailyTaskStatus) -> Unit,
 ) {
+    val scope = rememberCoroutineScope()
+    var actionError by remember { mutableStateOf<String?>(null) }
     val locale = remember(localeTag) { Locale.forLanguageTag(localeTag) }
     val dayTasks = scheduledTasksForDate(tasks, selectedDate)
     val summary = summarizePlannerDay(tasks, statuses, selectedDate)
@@ -210,6 +214,7 @@ fun ChecklistScreen(
         WeekDateSelector(selectedDate, locale, onDateChange, onPickDate = null)
         Text("${summary.completed} از ${summary.total} انجام شده", style = MaterialTheme.typography.titleMedium)
         LinearProgressIndicator(progress = { summary.progressPercent / 100f }, modifier = Modifier.fillMaxWidth())
+        actionError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         if (dayTasks.isEmpty()) {
             Text("چک‌لیست این روز خالی است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
@@ -219,14 +224,22 @@ fun ChecklistScreen(
                     task = task,
                     state = status?.state ?: DailyTaskState.PLANNED,
                     onStateChange = { state ->
-                        onStatusChange(
-                            DailyTaskStatus(
-                                taskId = task.id,
-                                dateEpochDay = selectedDate.toEpochDay(),
-                                state = state,
-                                updatedAtEpochMillis = System.currentTimeMillis(),
-                            ),
+                        val updated = DailyTaskStatus(
+                            taskId = task.id,
+                            dateEpochDay = selectedDate.toEpochDay(),
+                            state = state,
+                            updatedAtEpochMillis = System.currentTimeMillis(),
                         )
+                        scope.launch {
+                            try {
+                                onStatusChange(updated)
+                                actionError = null
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (_: Exception) {
+                                actionError = "ذخیره وضعیت فعالیت انجام نشد. دوباره تلاش کنید."
+                            }
+                        }
                     },
                 )
             }
@@ -321,9 +334,12 @@ private fun TaskEditorDialog(
     task: PlannerTask?,
     selectedDate: LocalDate,
     onDismiss: () -> Unit,
-    onSave: (PlannerTask) -> Unit,
-    onDelete: (String) -> Unit,
+    onSave: suspend (PlannerTask) -> Unit,
+    onDelete: suspend (String) -> Unit,
 ) {
+    val scope = rememberCoroutineScope()
+    var saving by remember(task) { mutableStateOf(false) }
+    var operationError by remember(task) { mutableStateOf<String?>(null) }
     var title by remember(task) { mutableStateOf(task?.title.orEmpty()) }
     var description by remember(task) { mutableStateOf(task?.description.orEmpty()) }
     var category by remember(task) { mutableStateOf(task?.category ?: "general") }
@@ -400,10 +416,13 @@ private fun TaskEditorDialog(
                 }
                 Text("تاریخ شروع: ${selectedDate}", style = MaterialTheme.typography.bodySmall)
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                operationError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                if (saving) Text("در حال ذخیره…", style = MaterialTheme.typography.bodySmall)
             }
         },
         confirmButton = {
             Button(
+                enabled = !saving,
                 onClick = {
                     val parsedStart = try {
                         if (startTime.isBlank()) null else {
@@ -424,7 +443,7 @@ private fun TaskEditorDialog(
                     } else {
                         val now = System.currentTimeMillis()
                         val created = task?.createdAtEpochMillis ?: now
-                        onSave(
+                        val candidate = runCatching {
                             PlannerTask(
                                 id = task?.id ?: UUID.randomUUID().toString(),
                                 title = title.trim(),
@@ -438,8 +457,24 @@ private fun TaskEditorDialog(
                                 isEnabled = true,
                                 createdAtEpochMillis = created,
                                 updatedAtEpochMillis = maxOf(now, created),
-                            ),
-                        )
+                            )
+                        }.getOrElse {
+                            error = "اطلاعات فعالیت معتبر نیست."
+                            return@Button
+                        }
+                        scope.launch {
+                            saving = true
+                            operationError = null
+                            try {
+                                onSave(candidate)
+                                onDismiss()
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (_: Exception) {
+                                operationError = "ذخیره فعالیت انجام نشد. اطلاعات را بررسی و دوباره تلاش کنید."
+                                saving = false
+                            }
+                        }
                     }
                 },
                 modifier = Modifier.testTag("planner_save_task"),
@@ -448,7 +483,21 @@ private fun TaskEditorDialog(
         dismissButton = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (task != null) {
-                    TextButton(onClick = { onDelete(task.id) }, modifier = Modifier.testTag("planner_delete_task")) {
+                    TextButton(onClick = {
+                        scope.launch {
+                            saving = true
+                            operationError = null
+                            try {
+                                onDelete(task.id)
+                                onDismiss()
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (_: Exception) {
+                                operationError = "حذف فعالیت انجام نشد. دوباره تلاش کنید."
+                                saving = false
+                            }
+                        }
+                    }, enabled = !saving, modifier = Modifier.testTag("planner_delete_task")) {
                         Text("حذف")
                     }
                 }
