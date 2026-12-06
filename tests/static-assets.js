@@ -519,11 +519,11 @@ for (const id of ['sleepDate', 'sleepBedtime', 'sleepWakeTime', 'sleepReminder',
   assert.match(html, new RegExp('id="' + id + '"'),
     'sleep UI must keep the ' + id + ' control');
 }
-assert.match(sleepUi, /sleepStart\.onclick\s*=\s*sleepStartNow/,
+assert.match(sleepUi, /\$\('sleepStart'\)\.onclick\s*=\s*sleepStartNow/,
   'Start Sleep must be connected to the sleep-start action');
-assert.match(sleepUi, /sleepWake\.onclick\s*=\s*sleepWakeNow/,
+assert.match(sleepUi, /\$\('sleepWake'\)\.onclick\s*=\s*sleepWakeNow/,
   'Record Wake must be connected to the wake action');
-assert.match(sleepUi, /sleepSave\.onclick\s*=\s*saveManualSleep/,
+assert.match(sleepUi, /\$\('sleepSave'\)\.onclick\s*=\s*saveManualSleep/,
   'manual sleep save must be connected to its persistence action');
-assert.match(sleepUi, /sleepReminder\.onchange/,
+assert.match(sleepUi, /\$\('sleepReminder'\)\.onchange/,
   'sleep reminder changes must persist and refresh alarms');
