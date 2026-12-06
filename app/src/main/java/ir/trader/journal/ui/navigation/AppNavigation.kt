@@ -127,10 +127,10 @@ fun AppNavigation(container: TraderAppContainer) {
                 TodayDashboard(container.plannerRepository, settings.timezoneId, scope)
             }
             composable(AppDestination.PLANNER.route) {
-                PlannerScreen(container.plannerRepository, scope)
+                PlannerScreen(container.plannerRepository, scope, settings.timezoneId)
             }
             composable(AppDestination.CHECKLIST.route) {
-                ChecklistScreen(container.plannerRepository, scope)
+                ChecklistScreen(container.plannerRepository, scope, settings.timezoneId)
             }
             composable(AppDestination.TRADING.route) {
                 DestinationPlaceholder(AppDestination.TRADING) { navController.navigate(AppDestination.SETTINGS.route) }
