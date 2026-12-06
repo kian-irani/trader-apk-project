@@ -1,6 +1,7 @@
 ## Unreleased
-- Established `main` as the sole canonical integration/release branch; task branches are short-lived, PR-only and Squash Merged, with safe automatic deletion after merge.
-- Began NATIVE-02: selected the supported Android/Compose toolchain and started the Kotlin/Compose foundation, Persian RTL theme, native navigation shell and wrapper-based CI.
+- Completed a 40-branch inventory: 7 behind-only refs are safe cleanup candidates; 33 ancestry-diverged refs require selective review, not bulk merge/delete. Main branch protection is currently disabled and tracked as GIT-05.
+- Established `main` as the sole canonical integration/release branch; task branches are short-lived, PR-only and Squash Merged. Merged topic branches are auto-deleted; a manual cleanup path will only delete old branches with ahead_by=0 and no open PR. Diverged branches are retained for review.
+- Completed NATIVE-02 on main (`629ce6d88a88f34de746b7aad4b7e522da706492`): Gradle Wrapper 8.14.8 with pinned SHA-256, Kotlin/Compose 2.3.0, Compose BOM 2026.06.01, Activity Compose 1.13.0, Navigation 2.9.8, SDK 36, Persian RTL theme, NativeMainActivity, six routes and route unit tests; Android/JS/CodeQL checks passed on the exact SHA.
 - Completed NATIVE-01 architecture audit and ADR-0001: Kotlin/Compose target, JDK 17, Gradle 8.14.8, AGP 8.13.0, Kotlin/Compose 2.3.0, Compose 1.11.4 stable line, SDK 36, reuse/rewrite/defer decisions and PR #42/#23 disposition; clarified legacy-vs-Native status in project docs.
 - Replaced obsolete APK setup instructions with a verified legacy-preview warning, release checksum and explicit MT5 Notification Listener safety guidance; no Native Preview is published yet.
 - Reset product direction to a comprehensive Native Android application; WebView/HTML/JavaScript and Web/PWA are no longer the target architecture and Web/PWA work is deferred.
@@ -86,7 +87,7 @@ All notable project changes are recorded here. Preview builds are not production
 - Workout reminders and physical-device QA remain open.
 
 
-## Unreleased — Native Android UX (PR #42; not merged)
+## Historical — Native Android UX prototype (PR #42; closed unmerged)
 
 ### Added
 - Native Android toolbar and five-destination bottom navigation.
@@ -103,7 +104,7 @@ All notable project changes are recorded here. Preview builds are not production
 - CodeQL run 47597263067 — PASS.
 
 ### Notes
-- PR #42 remains open and is not merged.
+- PR #42 was closed without merge; its branch is retained only as historical reference and is not a release candidate.
 - Detailed CRUD, trade editing/images and some secondary screens remain in WebView.
 - Physical-device installation, upgrade and interaction QA are pending; no preview release is claimed.
 

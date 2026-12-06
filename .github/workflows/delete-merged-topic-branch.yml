@@ -1,29 +1,101 @@
-name: Delete merged topic branch
+name: Safe topic branch cleanup
 
 on:
   pull_request:
     types: [closed]
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: read
 
 jobs:
   cleanup:
-    name: Delete merged topic branch
+    name: Delete only safe topic branches
     if: >-
-      github.event.pull_request.merged == true &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.head.ref != 'main'
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged == true &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.head.ref != 'main')
     runs-on: ubuntu-latest
     steps:
-      - name: Delete merged head branch
+      - name: Delete merged branch or audit stale refs
         uses: actions/github-script@v7
         with:
           script: |
-            const branch = context.payload.pull_request.head.ref;
-            await github.rest.git.deleteRef({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              ref: `heads/${branch}`,
-            });
+            const { owner, repo } = context.repo;
+
+            if (context.eventName === 'workflow_dispatch' && context.ref !== 'refs/heads/main') {
+              core.setFailed('Manual cleanup must run from the canonical main branch.');
+              return;
+            }
+
+            if (context.eventName === 'pull_request') {
+              const pull = context.payload.pull_request;
+              if (
+                !pull.merged ||
+                !pull.head.repo ||
+                pull.head.repo.full_name !== `${owner}/${repo}` ||
+                pull.head.ref === 'main'
+              ) {
+                core.info('Not a merged same-repository topic branch; nothing to delete.');
+                return;
+              }
+
+              await github.rest.git.deleteRef({
+                owner,
+                repo,
+                ref: `heads/${pull.head.ref}`,
+              });
+              core.info(`Deleted merged topic branch: ${pull.head.ref}`);
+              return;
+            }
+
+            const [branches, openPulls] = await Promise.all([
+              github.paginate(github.rest.repos.listBranches, {
+                owner, repo, per_page: 100,
+              }),
+              github.paginate(github.rest.pulls.list, {
+                owner, repo, state: 'open', per_page: 100,
+              }),
+            ]);
+            const openHeads = new Set(
+              openPulls
+                .filter(p => p.head.repo && p.head.repo.full_name === `${owner}/${repo}`)
+                .map(p => p.head.ref)
+            );
+
+            let deleted = 0;
+            let preserved = 0;
+            for (const branch of branches) {
+              if (branch.name === 'main' || branch.protected || openHeads.has(branch.name)) {
+                preserved++;
+                core.info(`Preserved protected/main/open-PR branch: ${branch.name}`);
+                continue;
+              }
+
+              const comparison = await github.rest.repos.compareCommitsWithBasehead({
+                owner,
+                repo,
+                basehead: `main...${branch.name}`,
+              });
+
+              if (comparison.data.ahead_by !== 0) {
+                preserved++;
+                core.info(
+                  `Preserved diverged branch ${branch.name}; ahead_by=${comparison.data.ahead_by}`
+                );
+                continue;
+              }
+
+              await github.rest.git.deleteRef({
+                owner,
+                repo,
+                ref: `heads/${branch.name}`,
+              });
+              deleted++;
+              core.info(`Deleted branch fully contained in main: ${branch.name}`);
+            }
+
+            core.notice(`Cleanup complete. Deleted ${deleted}; preserved ${preserved}.`);

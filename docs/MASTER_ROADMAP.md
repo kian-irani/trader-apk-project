@@ -76,11 +76,11 @@
 - JDK 17، Gradle 8.14.8 و Android Gradle Plugin 8.13.2.
 - Kotlin Gradle Plugin و Compose Compiler Plugin نسخه 2.3.0؛ Compose 1.11.4 stable line با BOM متناظر.
 - compileSdk 36، targetSdk 36 و minSdk 26.
-- Gradle Wrapper نسخه 8.14.8 با checksum رسمی در NATIVE-02 اضافه می‌شود.
+- Gradle Wrapper نسخه 8.14.8 با SHA-256 رسمی در NATIVE-02 به main اضافه شد؛ Build و JUnit از مسیر ./gradlew اجرا می‌شوند.
 - نسخه Compose BOM و کتابخانه‌های دیگر در تسک پیاده‌سازی و با SDK هدف اعتبارسنجی می‌شوند.
 
 ### وضعیت موجود در برابر مقصد
-شاخه main در زمان ممیزی هنوز Java + WebView، compileSdk 35 و targetSdk 34 است. PR #42 یک پوسته Hybrid با صفحات Native محدود است و مقصد نهایی محسوب نمی‌شود. PR #23 نیز تغییر مدل JavaScript تمرین است. هیچ‌یک بدون ممیزی و انتقال انتخابی ادغام نمی‌شوند.
+وضعیت فوق مربوط به snapshot پیش از NATIVE-02 است. در main فعلی، NativeMainActivity با Compose launcher است و MainActivity قدیمی WebView non-exported باقی مانده؛ مقصدهای Compose هنوز placeholder هستند. PR #42 و #23 بسته و ادغام‌نشده‌اند؛ کد آن‌ها فقط پس از بازبینی و تست انتخابی قابل استفاده است.
 
 ### ساختار منطقی پیشنهادی در ماژول app
 - core: design، time، validation
@@ -404,10 +404,11 @@ Trader Journal باید از یک ژورنال معاملاتی به دستیا�
 
 ## وضعیت اجرای بازطراحی Native Android — 2026-12-06
 
-PR #42 با عنوان «feat(android): add native-first navigation and trading entry» مرحله اول معماری Android-first را ارائه می‌کند؛ این PR هنوز باز است و ادغام نشده است. محدوده تحویل‌شده در HEAD فعلی شامل پوسته Native، پنج مقصد Bottom Navigation، صفحات خلاصه بومی Home/Planner/Checklist/Trading/Reports، کنترل‌های تکمیل Planner و Checklist با استفاده از مسیر ذخیره‌سازی فعلی WebView، فرم ثبت دستی ژورنال و نرمال‌سازی ارقام فارسی/عربی است.
+NATIVE-01 (ADR-0001) و NATIVE-02 (Native Compose foundation) روی main تکمیل شده‌اند. main با SHA `629ce6d88a88f34de746b7aad4b7e522da706492` شامل Gradle Wrapper 8.14.8، Kotlin/Compose 2.3.0، Compose BOM 2026.06.01، SDK 36، NativeMainActivity، RTL Theme و Navigation shell است. Android Debug/JUnit run `47664205296`، JavaScript Tests run `47664205302` و CodeQL run `47664205227` روی همین SHA موفق‌اند.
 
-این تحویل به‌معنای Native شدن تمام صفحات نیست؛ CRUD تفصیلی، ویرایش معاملات/تصاویر و برخی زیرصفحه‌ها همچنان در WebView قرار دارند. هیچ فرمانی برای ارسال، ویرایش یا بستن سفارش/پوزیشن MT5 اضافه نشده است. معیارهای RTL، back navigation، چرخه‌عمر، دسترس‌پذیری و رگرسیون داده همچنان باید در QA تکمیلی بررسی شوند. چهار CI روی SHA 65f7c59c80316f13ac53263f83bf7a3916e55863 موفق‌اند؛ Device QA روی گوشی واقعی هنوز ثبت نشده و مانع اعلام تکمیل کامل تجربه Native است.
+این foundation به‌معنای تکمیل قابلیت‌های محصول نیست: پنج مقصد اصلی و Settings فعلاً placeholder هستند؛ Room/DataStore، onboarding، CRUD، reminder engine و ماژول‌های ترید هنوز در تسک‌های بعدی‌اند. Legacy WebView Activity non-exported و launcher نیست، اما assets و کد قدیمی تا NATIVE-14 باقی می‌مانند. Device QA هنوز انجام نشده است.
 
+PR #42 و #23 بسته و ادغام‌نشده‌اند. ادغام مستقیم آن‌ها مجاز نیست؛ منطق مستقل فقط پس از ممیزی و تست در تسک Native مربوط منتقل می‌شود. PR #55 با Squash Merge در main ادغام شد.
 
 ## Cross-cutting engineering policy — resilient long-task execution
 
@@ -416,8 +417,8 @@ All development phases use the Resilient Task Execution Protocol (RTEP), documen
 
 ## PHASE 29 — Comprehensive Native Android Application | P0 — Active
 
-هدف این فاز ساخت اپلیکیشن جامع Native Android است؛ نه افزودن صفحات Native در کنار WebView. پشته هدف Kotlin-first، Jetpack Compose، Navigation بومی، Room، DataStore، Repository/UseCase و Android platform APIs است. ADR-0001 در NATIVE-01 نسخه‌های Toolchain و لایه‌بندی را تثبیت کرده؛ NATIVE-02 اجرای foundation را آغاز می‌کند.
+هدف این فاز ساخت اپلیکیشن جامع Native Android است. NATIVE-01 معماری را تثبیت و NATIVE-02 foundation را در main پیاده‌سازی کرده است؛ مقصدهای فعلی placeholder هستند و قابلیت‌های واقعی به NATIVE-03 تا NATIVE-15 تعلق دارند.
 
 کاربر فعال و داده عملیاتی وجود ندارد؛ migration از LocalStorage/SharedPreferences یا Backupهای آزمایشی WebView در محدوده نیست. مدل Native تمیز طراحی می‌شود؛ schema versioning و Backup/Restore معتبر الزامی است. Web/PWA Deferred است. منطق قبلی فقط پس از ممیزی و تست قابل بازاستفاده است؛ UI وب و JS Bridge در معماری هدف نیستند.
 
-زیرتسک‌ها: NATIVE-01 ممیزی/ADR؛ NATIVE-02 foundation/design system؛ NATIVE-03 onboarding/settings/permissions؛ NATIVE-04 domain/Room/DataStore؛ NATIVE-05 dashboard/planner/checklist؛ NATIVE-06 routine/sleep/habits/reminders؛ NATIVE-07 fitness/health/study؛ NATIVE-08 tasks/events/finance؛ NATIVE-09 trading/risk/journal؛ NATIVE-10 MT5 read-only؛ NATIVE-11 backup/import/export؛ NATIVE-12 analytics؛ NATIVE-13 security/accessibility/performance/QA؛ NATIVE-14 حذف WebView؛ NATIVE-15 Native Preview/RC. معیارهای تفصیلی در PLAN.md هستند.
+زیرتسک‌ها: NATIVE-01 ممیزی/ADR؛ NATIVE-02 foundation/design system (Done)؛ NATIVE-04 domain/Room/DataStore؛ NATIVE-03 onboarding/settings/permissions؛ NATIVE-05 dashboard/planner/checklist؛ NATIVE-06 routine/sleep/habits/reminders؛ NATIVE-07 fitness/health/study؛ NATIVE-08 tasks/events/finance؛ NATIVE-09 trading/risk/journal؛ NATIVE-10 MT5 read-only؛ NATIVE-11 backup/import/export؛ NATIVE-12 analytics؛ NATIVE-13 security/accessibility/performance/QA؛ NATIVE-14 حذف WebView؛ NATIVE-15 Native Preview/RC. معیارهای تفصیلی در PLAN.md هستند.

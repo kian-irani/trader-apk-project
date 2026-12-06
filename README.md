@@ -21,7 +21,7 @@
   <b>PLAN</b> → <b>REMIND</b> → <b>ACT</b> → <b>RECORD</b> → <b>REVIEW</b> → <b>IMPROVE</b>
 </p>
 
-The product target is a comprehensive **native Android application** with a Persian-first, RTL interface. The current repository baseline is still hybrid and uses WebView for major screens; PHASE 29 is the active plan to build the complete native product. Web/PWA is deferred and is not the Android architecture.
+The product target is a comprehensive **native Android application** with a Persian-first, RTL interface. `main` now launches a Native Jetpack Compose shell with five primary destinations and a Settings route; these screens are still placeholders. The legacy WebView Activity remains non-exported; its assets remain as transition/reference code and will be retired after native feature parity in PHASE 29. Web/PWA is deferred.
 
 > **Project status:** Native product reset approved. There are no active users or operational data, so the Native data model can be designed cleanly without migration from experimental WebView storage. Existing Hybrid code is a reference only; reuse business logic only after audit and tests.
 
@@ -91,7 +91,7 @@ See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](d
 
 ## Development
 
-The approved target is Kotlin + Jetpack Compose. The current main branch remains a Java/WebView legacy baseline until PHASE 29 replaces it. See [ADR-0001](docs/adr/ADR-0001-native-android-architecture.md) for the audited toolchain and migration decisions. GitHub Actions is the canonical build and validation environment.
+The approved stack is Kotlin + Jetpack Compose. NATIVE-02 is implemented on main with Gradle Wrapper 8.14.8, Kotlin/Compose 2.3.0, SDK 36, RTL theme and native navigation; product screens and persistence remain future work. See [ADR-0001](docs/adr/ADR-0001-native-android-architecture.md) and [Project Status](docs/PROJECT_STATUS.md). GitHub Actions is the canonical build and validation environment.
 
 Run the notification parser tests:
 
@@ -109,7 +109,7 @@ Do not add signing keys, passwords, tokens or other secrets to the repository. P
 
 ## Roadmap & project operations
 
-The live execution board is [docs/PLAN.md](docs/PLAN.md). Product work is organized into phases with explicit acceptance criteria, tests and release evidence. Work is delivered through topic branches and Pull Requests; a task is marked complete only after its actual validation.
+The live execution board is [docs/PLAN.md](docs/PLAN.md). Product work is organized into phases with explicit acceptance criteria, tests and release evidence. Work is delivered through short-lived topic branches and Pull Requests into the sole canonical `main`; a task is marked complete only after its actual validation.
 
 - [Open Issues](https://github.com/kian-irani/trader-apk-project/issues)
 - [Pull Requests](https://github.com/kian-irani/trader-apk-project/pulls)
@@ -147,7 +147,7 @@ Latest legacy Hybrid preview (not Native): [Trader Journal 0.7.0-preview.1](http
 
 ## Native Android migration status
 
-[PR #42](https://github.com/kian-irani/trader-apk-project/pull/42) adds partial Native screens but still depends on WebView for important flows. ADR-0001 (NATIVE-01) is complete; direct merge is not planned. Only independently testable logic may be transferred selectively. No claim of full Native completion or device QA is made.
+PR #42 and PR #23 are closed without merge. Their Hybrid/WebView and JavaScript changes are reference material only; independently testable business logic may be ported selectively after review. NATIVE-02 is complete on main, but current Compose destinations remain placeholders. No claim of full Native completion or physical-device QA is made.
 
 
 ## Reliable long-running development workflow

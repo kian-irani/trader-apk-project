@@ -2,18 +2,18 @@
 
 ## Native Android target baseline — NATIVE-01 / ADR-0001
 
-**Approved target:** JDK 17, Gradle 8.14.8, AGP 8.13.0, Kotlin 2.3.0, Compose Compiler Plugin 2.3.0, Compose BOM 2026.06.01 (Compose 1.11.4 line), Activity Compose 1.13.0, Navigation Compose 2.9.8, compileSdk 36, targetSdk 36 and minSdk 26. The Gradle Wrapper 8.14.8 is committed on the NATIVE-02 topic branch; its distribution SHA-256 is pinned in `gradle-wrapper.properties`. CI now executes `./gradlew`. Compose 1.12.0+ requires compileSdk 37 and AGP 9.2+, so NATIVE-02 pins Compose BOM `2026.06.01` (the stable 1.11.4 line) and proves the exact build.
+**Current main toolchain (NATIVE-02 Done):** JDK 17, Gradle Wrapper 8.14.8, AGP 8.13.0, Kotlin 2.3.0, Compose Compiler Plugin 2.3.0, Compose BOM 2026.06.01 (Compose 1.11.4 line), Activity Compose 1.13.0, Navigation Compose 2.9.8, compileSdk 36, targetSdk 36 and minSdk 26. Wrapper distribution SHA-256: `94da89692fc3ca6d2d0ce6bb48548762ea0f1897ba444286f5c7f3759c7af651`. CI executes `./gradlew`. Compose 1.12.0+ requires compileSdk 37 and AGP 9.2+, so the 1.11.4 line remains pinned.
 
-**Current main is still legacy:** Java + WebView, compileSdk 35, targetSdk 34, minSdk 26. CI installs Gradle 8.13 and JDK 17 directly. Do not describe the current main APK as the completed Native product.
+**Current main runtime:** `NativeMainActivity` is the Compose launcher and legacy `MainActivity` is non-exported. Compose destinations are placeholders; the full Native product is not complete. Legacy assets remain until NATIVE-14.
 
-**PR #42 candidate:** HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e; Kotlin plugin 2.3.0, AGP 8.13.0, compileSdk 36, targetSdk 34, minSdk 26. It has seven JVM/JUnit test files and Android CI runs testDebugUnitTest before assembleDebug. Its JavaScript workflow adds trade.js, bringing the Node suite count to eleven. The branch remains WebView-backed and does not use Compose.
+**Historical PR #42 candidate (closed unmerged; reference only):** HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e; Kotlin plugin 2.3.0, AGP 8.13.0, compileSdk 36, targetSdk 34, minSdk 26. It has seven JVM/JUnit test files and Android CI runs testDebugUnitTest before assembleDebug. Its JavaScript workflow adds trade.js, bringing the Node suite count to eleven. The branch remains WebView-backed and does not use Compose.
 - JavaScript Tests #47655950214 — PASS
 - Android Debug/JUnit/APK #47655950183 — PASS
 - Web PWA Validation #47655950184 — PASS
 - CodeQL #47655950373 — PASS
 - Physical-device QA — NOT RUN / owner validation pending.
 
-**PR #55 latest validated head before this handoff update:** 3749054a18bc3c2e72389c84cca6fce4a926d4d8; Android Debug run #47662003586 PASS, JavaScript Tests run #47662003646 PASS, CodeQL workflow #47662003577 PASS. This commit only records the final validation evidence; recheck all required PR checks on its resulting HEAD.
+**Current main validation:** SHA `629ce6d88a88f34de746b7aad4b7e522da706492`; Android Debug + JUnit run [47664205296](https://github.com/kian-irani/trader-apk-project/actions/runs/47664205296) PASS; JavaScript Tests [47664205302](https://github.com/kian-irani/trader-apk-project/actions/runs/47664205302) PASS; CodeQL [47664205227](https://github.com/kian-irani/trader-apk-project/actions/runs/47664205227) PASS for both Java/Kotlin and JavaScript/TypeScript.
 
 **Release constraint:** Google Play requires target API 36 or higher for new apps and app updates from 2026-08-31. targetSdk 34 on PR #42 is therefore not a public-release target. See [ADR-0001](adr/ADR-0001-native-android-architecture.md).
 
@@ -384,7 +384,7 @@ The repository's required PR CI currently includes JavaScript Tests, Android Deb
 
 ## Native Android target validation strategy — PHASE 29
 
-- NATIVE-01 تکمیل شده و ADR-0001 Toolchain/SDK را تثبیت کرده است؛ NATIVE-02 باید Wrapper، Kotlin/Compose foundation و نسخه‌های dependency سازگار را با CI اعتبارسنجی کند.
+- NATIVE-01 و NATIVE-02 تکمیل شده‌اند؛ Wrapper، Kotlin/Compose foundation، RTL Theme، Navigation و route JUnit در main هستند. NATIVE-04 (Domain/Room/DataStore) تسک بعدی P0 است.
 - Debug APK بدون signing secrets ساخته شود.
 - JVM unit tests: domain/use cases، risk math، timezone/scheduling، parser و validation.
 - Room/repository tests: constraints، relations، transactions، queries و backup/restore.

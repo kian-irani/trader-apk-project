@@ -2,7 +2,7 @@
 
 ## تصمیم معماری
 
-**هدف نهایی: اپلیکیشن مستقل Native Android.** WebView، رابط HTML/CSS/JavaScript و JavaScript Bridge در معماری هدف وجود ندارند. وضعیت فعلی مخزن همچنان Hybrid است و رابط اصلی از `app/src/main/assets/index.html` بارگذاری می‌شود؛ این فقط As-Is است و نه مقصد معماری.
+**هدف نهایی: اپلیکیشن مستقل Native Android.** WebView، رابط HTML/CSS/JavaScript و JavaScript Bridge در معماری هدف وجود ندارند. در main فعلی، `NativeMainActivity` با Compose launcher است؛ مقصدهای ناوبری فعلاً placeholder هستند. `MainActivity` قدیمی WebView با `exported=false` به‌عنوان کد انتقالی باقی مانده و assets وب هنوز در مخزن/بسته هستند؛ حذف کامل در NATIVE-14 انجام می‌شود.
 
 کاربر فعال یا داده عملیاتی وجود ندارد؛ مهاجرت LocalStorage/SharedPreferences و Backupهای آزمایشی WebView لازم نیست. مدل داده Native از ابتدا طراحی می‌شود. منطق موجود فقط پس از ممیزی و تست قابل استفاده مجدد است؛ UI وب منتقل نمی‌شود.
 
@@ -54,13 +54,13 @@ ir.trader.journal/
 
 ## تست و مسیر اجرا
 
-JVM unit tests برای domain/risk/time/parser؛ Room/repository tests؛ Compose UI tests؛ instrumentation برای alarm/notification/boot؛ RTL، font scaling، accessibility و offline. مسیر اجرا: NATIVE-01 (ADR-0001 تکمیل) → NATIVE-02/03 UI و onboarding → NATIVE-04 data → NATIVE-05/06 هسته زندگی → NATIVE-09 ترید → NATIVE-07/08 سایر ماژول‌ها → NATIVE-10/11 MT5 و Backup → NATIVE-12/13 گزارش و QA → NATIVE-14 حذف WebView → NATIVE-15 Preview.
+JVM unit tests برای domain/risk/time/parser؛ Room/repository tests؛ Compose UI tests؛ instrumentation برای alarm/notification/boot؛ RTL، font scaling، accessibility و offline. مسیر اجرا: NATIVE-01 → NATIVE-02 foundation (Done) → NATIVE-04 data → NATIVE-03 onboarding/settings → NATIVE-05/06 هسته زندگی → NATIVE-09 ترید → NATIVE-07/08 سایر ماژول‌ها → NATIVE-10/11 MT5 و Backup → NATIVE-12/13 گزارش و QA → NATIVE-14 حذف WebView → NATIVE-15 Preview.
 
 ## تصمیم معماری و Toolchain — NATIVE-01
 
 تصمیم اجرایی در [ADR-0001 — Native Android](adr/ADR-0001-native-android-architecture.md) ثبت شده است. هدف، Kotlin-first + Jetpack Compose، Navigation بومی، Room، DataStore و لایه‌های Presentation/Domain/Data/Platform در یک ماژول :app است. WebView و JavaScript Bridge از Runtime نهایی حذف می‌شوند.
 
-در زمان ممیزی، main هنوز Java + WebView با AGP 8.13.0، compileSdk 35، targetSdk 34، minSdk 26 و Java 17 است. CI از Gradle 8.13 استفاده می‌کند و Gradle Wrapper در مخزن وجود ندارد. پشته هدف NATIVE: Kotlin/Compose Compiler 2.3.0، Compose 1.11.4 stable line، AGP 8.13.0، Gradle 8.14.8، JDK 17، compileSdk/targetSdk 36 و minSdk 26 است. افزودن Wrapper و فعال‌سازی Compose در NATIVE-02 انجام می‌شود.
+Snapshot پیش از NATIVE-02: Java/WebView، AGP 8.13.0، compileSdk 35، targetSdk 34، Gradle 8.13 در CI و بدون Wrapper. وضعیت فعلی main: Kotlin/Compose foundation، Wrapper 8.14.8، AGP 8.13.0، Kotlin/Compose Compiler 2.3.0، BOM 2026.06.01، Activity Compose 1.13.0، Navigation 2.9.8، JDK 17، compileSdk/targetSdk 36 و minSdk 26. NATIVE-02 تکمیل شده است.
 
 PR #42 پوسته Hybrid و Native Viewهای اولیه است؛ مرجع رفتاری محدود محسوب می‌شود، نه معماری مقصد. تصمیم Reuse/Rewrite/Defer در ADR ثبت شده است.
 
