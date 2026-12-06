@@ -652,3 +652,20 @@
 - Branch: docs/resilient-session-execution-2026-12-06; PR #54 باز و ادغام‌نشده.
 - آخرین Commit ثبت‌شده پیش از این به‌روزرسانی Plan: 82669565bff441036292bae8f1aa15449a4810f9.
 - اقدام بعدی: وضعیت head واقعی PR #54 و Actions را دوباره بررسی کن؛ در صورت نبود run روی HEAD، از مسیر مجاز GitHub Actions آن را اجرا کن یا از مالک مخزن بخواه یک commit عادی روی branch push کند؛ تا سبزشدن checkهای الزامی ادغام نکن.
+
+
+## AGENT-OPS-03 — Master project charter and risk-based test efficiency
+- [x] Add `MASTER_PROJECT_INSTRUCTIONS.md` as the Project ChatGPT-level collaboration charter, without replacing repository policy.
+- [x] Add explicit risk-based test selection and anti-over-testing rules to Agent Operations, Build/Test and delivery Skill.
+- [x] Clarify that documentation-only changes do not require app builds; targeted checks are preferred for isolated changes; full suites remain for integration, high-risk and release gates.
+- [x] Preserve mandatory PR CI, branch protection, exact-SHA evidence, product safety and data-protection requirements.
+- [x] Update status, changelog and README references.
+- **Validation:** documentation readback and PR checks on preceding exact SHA. No app runtime/device test required for instruction-only changes.
+- **Scope:** project instructions and agent process only; no app runtime code changes.
+
+### Handoff — AGENT-OPS-03
+- Branch: `docs/resilient-session-execution-2026-12-06`; PR #54 open, not merged.
+- Previous validated head: `62b8ecea2586ae9867c7`.
+- Previous exact-head checks: JavaScript Tests `47642887443` PASS; Android Debug `47642887396` PASS; CodeQL `47642887415` PASS.
+- Current action: read back all changed files and validate required PR checks on the final head SHA.
+- Do not merge until required checks on the exact final PR head pass.
