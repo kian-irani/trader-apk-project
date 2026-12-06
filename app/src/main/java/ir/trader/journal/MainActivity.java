@@ -414,7 +414,7 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("window.TraderApp&&typeof window.TraderApp.applyNativeTrade==='function'?window.TraderApp.applyNativeTrade():false;", result -> {
             pendingNativeTrade = null;
             boolean saved = "true".equals(result);
-            if (saved) web.evaluateJavascript("if(window.TraderApp)window.TraderApp.syncNative();", null);
+            if (saved) web.evaluateJavascript("if(window.TraderApp){window.TraderApp.navigate(2);}", null);
             callback.onResult(saved);
         });
     }
