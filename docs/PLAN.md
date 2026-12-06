@@ -672,14 +672,14 @@
 - [ ] JavaScript Tests، Android Debug و CodeQL روی HEAD این تسک اجرا شوند؛ Device QA جداگانه باقی می‌ماند.
 
 #### Trading Native — فرم ثبت معامله بومی (فقط ژورنال)
-- [ ] ساخت NativeTradeEntryDialog با ورودی‌های نماد، جهت، پنجره، حجم، ورود، SL، TP، ریسک، Plan R، Result R، احساس، ستاپ، خطاهای معاملاتی، سه تأیید و یادداشت.
-- [ ] دکمه «ثبت معامله جدید» در NativeTradingDashboard؛ فرم کامل ویرایش/تصویرها همچنان در WebView باقی بماند.
-- [ ] اعتبارسنجی payload در Native و JavaScript؛ حدود طول متن، اعداد finite، حجم مثبت، جهت/پنجره/احساس/خطا در allowlist.
-- [ ] ذخیره فقط از طریق TraderApp.saveTrade و همان handler موجود sv.onclick/J/localStorage؛ Java هیچ storage مستقلی ننویسد.
-- [ ] موفقیت فقط وقتی true برگردد که journal واقعاً ذخیره شده باشد؛ در شکست، Dialog باز بماند و خطا نشان دهد.
-- [ ] پس از ذخیره موفق، Native Trading و Reports snapshot به‌روز شوند.
-- [ ] صریحاً هیچ MT5 order، position open/close/modify یا ارسال سفارش خودکار اضافه نشود؛ این فرم فقط ثبت دستی ژورنال است.
-- [ ] تست‌های static برای قرارداد فرم، allowlist، storage path، no MT5 commands و callback success/failure اضافه شوند.
+- [x] NativeTradeEntryDialog با ورودی‌های نماد، جهت، پنجره، حجم، ورود، SL، TP، ریسک، Plan R، Result R، احساس، ستاپ، خطاهای معاملاتی، سه تأیید و یادداشت ساخته شد.
+- [x] دکمه «ثبت معامله جدید» به NativeTradingDashboard اضافه شد؛ فرم کامل ویرایش/تصویرها همچنان در WebView باقی مانده است.
+- [x] اعتبارسنجی payload در Native و JavaScript پیاده شد؛ حدود طول متن، اعداد finite، حجم مثبت، جهت/پنجره/احساس/خطا در allowlist.
+- [x] ذخیره فقط از طریق TraderApp.saveTrade و همان handler موجود sv.onclick/J/localStorage انجام می‌شود؛ Java هیچ storage مستقلی نمی‌نویسد.
+- [x] موفقیت فقط وقتی true برمی‌گردد که journal واقعاً ذخیره شده باشد؛ در شکست Dialog باز می‌ماند و خطا نشان می‌دهد.
+- [x] پس از ذخیره موفق، Native Trading و Reports snapshot به‌روز می‌شوند.
+- [x] هیچ MT5 order، position open/close/modify یا ارسال سفارش خودکار اضافه نشده است؛ این فرم فقط ثبت دستی ژورنال است.
+- [x] تست‌های static برای قرارداد فرم، allowlist، storage path، no MT5 commands و callback success/failure اضافه شدند.
 - [ ] JavaScript Tests، Android Debug و CodeQL روی HEAD این تسک اجرا شوند؛ Device QA جداگانه باقی می‌ماند.
 
 #### Trading Native
