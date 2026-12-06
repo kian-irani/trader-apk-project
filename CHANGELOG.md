@@ -1,3 +1,10 @@
+## Unreleased — Native dashboard, planner and checklist (NATIVE-05)
+- Replaced Today, Planner and Checklist placeholders with Native Compose screens backed by PlannerRepository and Room v1.
+- Added domain scheduling rules for one-off/weekly tasks, start-date boundaries, daily progress and next-action selection.
+- Added Planner task create/edit/delete, weekly/date-picker navigation, optional time/duration/priority and recurring schedules.
+- Added per-day Checklist states and Compose/Domain tests. Code-head CI run 47685873245 passed Android tests, lint, Debug APK, Room/Native safety, legacy JS regression, workflow consistency and actionlint.
+- No schema migration, new runtime dependency, broker operation, physical-device QA or signed release is claimed.
+
 ## Unreleased — Native onboarding, settings and permissions (NATIVE-03 merged)
 - Added first-run onboarding and persistent Settings backed by DataStore for timezone, locale preference, units, theme, primary symbol, broker UTC offset and enabled modules.
 - Added a Permission Center that requests Android notification permission only after explicit user action and refreshes permission state on resume.
