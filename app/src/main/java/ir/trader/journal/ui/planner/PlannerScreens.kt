@@ -45,7 +45,7 @@ fun TodayDashboard(repository: PlannerRepository, timezoneId: String, scope: Cor
         Text("داشبورد امروز", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text("برنامه و پیشرفت روزانه", color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(12.dp))
-        DateSelector(date) { date = it }
+        DateSelector(date, LocalDate.now(zone)) { date = it }
         Spacer(Modifier.height(12.dp))
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
@@ -78,7 +78,7 @@ fun PlannerScreen(repository: PlannerRepository, scope: CoroutineScope, timezone
         Text("برنامه‌ریز", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text("برنامه‌های روزانه را ثبت و مدیریت کن.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(12.dp))
-        DateSelector(date) { date = it }
+        DateSelector(date, LocalDate.now(zone)) { date = it }
         OutlinedTextField(title, { title = it }, Modifier.fillMaxWidth(), label = { Text("عنوان کار جدید") }, singleLine = true)
         Button(
             onClick = {
@@ -115,7 +115,9 @@ fun ChecklistScreen(repository: PlannerRepository, scope: CoroutineScope, timezo
     val tasks by repository.observeTasks().collectAsState(initial = emptyList())
     val checklist = remember(tasks) { tasks.filter { it.category == "checklist" && it.isEnabled } }
     var title by remember { mutableStateOf("") }
-    var date by remember { mutableStateOf(LocalDate.now()) }
+    var editingId by remember { mutableStateOf<String?>(null) }
+    val zone = remember(timezoneId) { runCatching { ZoneId.of(timezoneId) }.getOrDefault(ZoneId.of("Asia/Tehran")) }
+    var date by remember(zone) { mutableStateOf(LocalDate.now(zone)) }
     val statuses by repository.observeStatuses(date.toEpochDay()).collectAsState(initial = emptyList())
     val statusMap = remember(statuses) { statuses.associateBy { it.taskId } }
     val done = checklist.count { statusMap[it.id]?.state == DailyTaskState.DONE }
@@ -123,32 +125,38 @@ fun ChecklistScreen(repository: PlannerRepository, scope: CoroutineScope, timezo
         Text("چک‌لیست روزانه", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text(done.toString() + " از " + checklist.size + " مورد انجام شده", color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(12.dp))
-        DateSelector(date) { date = it }
+        DateSelector(date, LocalDate.now(zone)) { date = it }
         OutlinedTextField(title, { title = it }, Modifier.fillMaxWidth(), label = { Text("مورد جدید چک‌لیست") }, singleLine = true)
         Button(
             onClick = {
                 val value = title.trim()
                 if (value.isNotEmpty()) scope.launch {
-                    repository.saveTask(PlannerTask(title = value, category = "checklist", repeatDaysMask = 127))
+                    val existing = tasks.firstOrNull { it.id == editingId }
+                    if (existing == null) {
+                        repository.saveTask(PlannerTask(title = value, category = "checklist", repeatDaysMask = 127))
+                    } else {
+                        repository.saveTask(existing.copy(title = value, updatedAtEpochMillis = maxOf(System.currentTimeMillis(), existing.createdAtEpochMillis)))
+                    }
                     title = ""
+                    editingId = null
                 }
             },
             enabled = title.isNotBlank(), modifier = Modifier.fillMaxWidth(),
-        ) { Text("افزودن مورد") }
+         ) { Text(if (editingId == null) "افزودن مورد" else "ذخیره تغییرات") }
         Spacer(Modifier.height(12.dp))
         if (checklist.isEmpty()) EmptyState("چک‌لیست خالی است؛ اولین مورد را اضافه کن.")
         else LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(checklist, key = { it.id }) { task ->
                 TaskRow(task, statusMap[task.id]?.state ?: DailyTaskState.PLANNED, { state ->
                     scope.launch { repository.saveStatus(DailyTaskStatus(task.id, date.toEpochDay(), state)) }
-                }, { scope.launch { repository.deleteTask(task.id) } }, null)
+                }, { scope.launch { repository.deleteTask(task.id) } }, { editingId = task.id; title = task.title })
             }
         }
     }
 }
 
 @Composable
-private fun DateSelector(date: LocalDate, onChange: (LocalDate) -> Unit) {
+private fun DateSelector(date: LocalDate, today: LocalDate, onChange: (LocalDate) -> Unit) {
     val weekStart = date.minusDays((date.dayOfWeek.value - 1).toLong())
     Card(shape = RoundedCornerShape(14.dp)) {
         Column(Modifier.fillMaxWidth().padding(6.dp)) {
@@ -156,7 +164,7 @@ private fun DateSelector(date: LocalDate, onChange: (LocalDate) -> Unit) {
                 TextButton(onClick = { onChange(date.minusWeeks(1)) }) { Text("هفته قبل") }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(date.format(dateFormatter), fontWeight = FontWeight.SemiBold)
-                    TextButton(onClick = { onChange(LocalDate.now()) }) { Text("امروز") }
+                    TextButton(onClick = { onChange(today) }) { Text("امروز") }
                 }
                 TextButton(onClick = { onChange(date.plusWeeks(1)) }) { Text("هفته بعد") }
             }
