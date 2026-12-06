@@ -513,7 +513,7 @@
 - **Branch فعال:** `feat/android-native-ux-redesign`
 - **PR فعال:** [#33 — Android UX Redesign](https://github.com/kian-irani/trader-apk-project/pull/33)؛ باز و Draft، ادغام‌نشده.
 - **آخرین head کد:** `6eb981652caa9ef34c7332f448bbcf98e1897049` (PR #33).
-- **آخرین Commit مستندات پیش از همگام‌سازی کامل:** `6eb981652caa9ef34c7332f448bbcf98e1897049` شامل به‌روزرسانی Plan.
+- **آخرین Commit مستندات همگام‌سازی‌شده پیش از این handoff:** `b0eae418c9a0ddc008bfdf90150082b05dc8e737`؛ Commit نهایی Plan پس از این به‌روزرسانی جایگزین می‌شود.
 - **PR فعال:** #33 باز و Draft است؛ ادغام نشده.
 - **Native dashboards موجود در شاخه:** Home، Planner، Checklist، Trading و Reports؛ هر پنج مقصد با Android Views پیاده شده‌اند و داده را از Bridgeهای فقط‌خواندنی می‌گیرند.
 - **محدودیت معماری:** فرم‌های CRUD، ثبت/ویرایش معامله، پوزیشن، گزارش تفصیلی و بخش‌های عادت/ورزش هنوز در WebView هستند؛ هیچ عملیات سفارش MT5 اضافه نشده است.
@@ -521,7 +521,7 @@
 - **CI روی HEAD فعلی:** check-runs برای `6eb981652caa9ef34c7332f448bbcf98e1897049` صفر است؛ بنابراین JavaScript Tests، Web PWA Validation، Android Debug Build و CodeQL برای این تغییرات هنوز اجرا/تأیید نشده‌اند. آخرین CI سبز قدیمی‌تر است و جایگزین HEAD نیست.
 - **Device QA:** اجرا نشده؛ نصب/ارتقا، Back، لمس، RTL، اندازه کوچک، دسترس‌پذیری، scrolling و حفظ داده باید روی Emulator/دستگاه ثبت شوند.
 - **وضعیت وب عمومی:** main هنوز برچسب تکراری «گزارش» را در سطح گروه و زیرصفحه دارد؛ شاخه PR آن را به «آمار» تغییر داده، اما تا ادغام/انتشار در سایت عمومی دیده نمی‌شود. Pages نیز طبق run `47581287425` به‌دلیل عدم مجوز ایجاد سایت هنوز مسدود است.
-- **تسک بعدی:** همگام‌سازی کامل اسناد پس از سه داشبورد Native؛ سپس PR مستقل و کوچک از main برای رفع برچسب تکراری وب و mirror، تا اصلاح UX وب بدون انتظار برای ادغام PR بزرگ Native قابل انتشار باشد.
+- **تسک بعدی:** ساخت شاخه مستقل از main برای اصلاح برچسب تکراری زیرصفحه «گزارش» به «آمار»، mirror و تست رگرسیون؛ سپس PR مستقل کوچک برای انتشار اصلاح وب بدون انتظار برای ادغام PR بزرگ Native.
 - **هیچ‌یک از داشبوردهای جدید به‌دلیل کد صرفاً Done نهایی محسوب نمی‌شوند؛ اجرای تست/Build/CodeQL و Device QA همچنان دروازه پذیرش است.**
 
 ## PHASE 28 — برند، نسخه وب و یکپارچه‌سازی مخزن (P0)
@@ -619,6 +619,33 @@
 - Artifact APK از اجرای Android Debug با شناسه `15959014504` موجود است.
 - آخرین head کد: `08e922b0462c260c69b4ef9a7b75d6b95cbe93c2`.
 - Device QA واقعی هنوز باز است؛ PR #33 همچنان Open/Draft است.
+ 
+### PHASE 29 — Checklist, Trading و Reports Native (2026-12-06)
+
+#### Checklist Native
+- [x] NativeChecklistDashboard.java با Android Views برای شش گروه c0 تا c5 اضافه شد.
+- [x] Bridge فقط‌خواندنی checklist با سقف 16 KiB و اعتبارسنجی ساختار، تعداد گروه/آیتم و طول برچسب پیاده شد.
+- [x] sync زنده checkboxها و reset چک‌لیست‌های ورود/مدیریت اضافه شد؛ Back از فرم WebView به داشبورد برمی‌گردد.
+- [x] assertions static برای route، Bridge، Back، validation و sync زنده اضافه شد.
+- [ ] اجرای JavaScript Tests، Android Debug و CodeQL روی HEAD جدید؛ check-run فعلی صفر است.
+
+#### Trading Native
+- [x] NativeTradingDashboard.java با خلاصه معاملات امروز، نرخ برد، وضعیت ریسک، پوزیشن‌های باز و پنج معامله اخیر اضافه شد.
+- [x] Bridge فقط‌خواندنی trading با سقف 16 KiB و حداکثر ۱۰ پوزیشن/۵ معامله اخیر پیاده شد.
+- [x] sync بعد از بازشدن مقصد، tick، render ژورنال و تغییر پوزیشن اضافه شد؛ Back از فرم ترید به Native overview بازمی‌گردد.
+- [x] assertions static برای route، Bridge، Back، سقف فهرست و sync ژورنال اضافه شد.
+- [ ] اجرای JavaScript Tests، Android Debug و CodeQL روی HEAD جدید؛ check-run فعلی صفر است.
+
+#### Reports Native
+- [x] NativeReportsDashboard.java با تعداد معاملات، Win Rate، Net R، Expectancy، Profit Factor، Drawdown، خلاصه ۳۰ روز و عملکرد پنجره‌ها اضافه شد.
+- [x] Bridge فقط‌خواندنی reports با سقف 16 KiB و حداکثر ۶ پنجره پیاده شد.
+- [x] Back از گزارش تفصیلی WebView به Native overview بازمی‌گردد.
+- [x] assertions static برای route، Bridge، Back و sync آمار ژورنال اضافه شد.
+- [ ] اجرای JavaScript Tests، Android Debug و CodeQL روی HEAD جدید؛ check-run فعلی صفر است.
+
+**محدودیت مشترک:** فرم‌های CRUD و ویرایش در WebView باقی مانده‌اند؛ هیچ عملیات سفارش MT5 اضافه نشده است. Device QA، CI روی HEAD و مهاجرت کامل فرم‌ها هنوز باز هستند.
+
+
 
 ### تسک P0 — بازیابی انتشار و دسترسی وب GitHub Pages
 - [ ] تعیین علت نهایی در دسترس نبودن Pages پس از تغییر Source به GitHub Actions؛ بررسی وضعیت Pages و آخرین Deployment.
@@ -817,3 +844,19 @@
 - head کد `ca5dda203be5e37ec746700b4f6f61208b3b37f4`: JavaScript `47584455544` PASS؛ Web PWA `47584455527` PASS؛ Android Debug `47584455509` PASS؛ CodeQL `47584455550` PASS.
 - Artifact `15959678239` از run `47584455509` موجود و منقضی‌نشده است.
 - Device QA همچنان باز و PR #33 همچنان Draft است.
+
+### همگام‌سازی کامل مستندات پس از سه داشبورد Native — 2026-12-06
+
+- [x] AGENTS.md، Skill و اسناد الزامی روی شاخه فعال بازخوانی شدند.
+- [x] PLAN و MASTER_ROADMAP با پنج مقصد Native و معیار پذیرش ناقص/CI pending تطبیق داده شدند.
+- [x] PROJECT_STATUS و FEATURES وضعیت پنج داشبورد و محدودیت WebView/CI/Device QA را ثبت کردند.
+- [x] ARCHITECTURE مرز Bridgeهای فقط‌خواندنی، Native Views و WebView را مستند کرد.
+- [x] BUILD_AND_TEST وضعیت parity، static assertions و نبود check-run روی HEAD را ثبت کرد.
+- [x] README.md و README.fa.md وضعیت ترکیبی Native/WebView و عدم تأیید دسترسی عمومی Pages را اصلاح کردند.
+- [x] CHANGELOG.md بخش Unreleased برای PR #33 اضافه کرد.
+- [x] WEB_PWA.md وضعیت Deploy Pages و تفاوت main با شاخه PR را ثبت کرد.
+- [x] اسناد Data Model، User Guide و Privacy جداگانه در این مخزن وجود ندارند؛ تغییری در storage/schema یا پردازش داده شخصی ایجاد نشده، بنابراین سند جدید ساخته نشد.
+- [x] CONTRIBUTING.md و Skill نیازمند تغییر نبودند؛ قواعد موجود با مسیر فعلی کار منطبق‌اند.
+- Commitهای مستندات: PLAN bb1ae64c4fb600b18e24bb57c02f07e6c40f134e؛ Roadmap f3001c473be29d42d73edd20ab94cf0e1dea310e؛ Status 460cd6d44a71de20496445b26fd4db1fc29ef4c5؛ Features 1de255ef65f7c55e877738e5ad26f165eaeb2f57؛ Architecture add36014aac34bf3e5f118abdc01970e0e9011d6؛ Build/Test 712aff888fcc6cd845dcd3c01fc19992a598409a؛ WEB_PWA 6732e16f2dcd78b747fae2861dd5252d17e4f319؛ README fabfc88b4ed09d5f977217b2c95f698c833ece03 و README.fa b0eae418c9a0ddc008bfdf90150082b05dc8e737؛ CHANGELOG 7ac8133c38eb5deb8ac80598e2ad28e32ffe201a.
+- [ ] CI روی head فعلی و Device QA هنوز اجرا نشده‌اند؛ مستندات هیچ‌کدام را PASS اعلام نمی‌کنند.
+
