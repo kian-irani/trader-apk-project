@@ -92,7 +92,8 @@ public class MainActivity extends Activity {
         nativePlannerDashboard = new NativePlannerDashboard(this, () -> openPlannerDetails());
         nativePlannerDashboard.setVisibility(View.GONE);
         content.addView(nativePlannerDashboard, new FrameLayout.LayoutParams(-1, -1));
-        nativeChecklistDashboard = new NativeChecklistDashboard(this, () -> openChecklistDetails());
+        nativeChecklistDashboard = new NativeChecklistDashboard(this, () -> openChecklistDetails(),
+                (groupId, itemIndex, checked) -> updateChecklistItem(groupId, itemIndex, checked));
         nativeChecklistDashboard.setVisibility(View.GONE);
         content.addView(nativeChecklistDashboard, new FrameLayout.LayoutParams(-1, -1));
         nativeTradingDashboard = new NativeTradingDashboard(this, () -> openTradingDetails());
@@ -378,6 +379,14 @@ public class MainActivity extends Activity {
         updateNativeNavigation(2);
         if (web != null) web.evaluateJavascript(
                 "if(window.TraderApp)window.TraderApp.navigate(2);var p=document.querySelector('#s2');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});", null);
+    }
+
+    private void updateChecklistItem(String groupId, int itemIndex, boolean checked) {
+        if (web == null || groupId == null || !groupId.matches("c[0-5]")
+                || itemIndex < 0 || itemIndex >= 30) return;
+        String script = "if(window.TraderApp&&typeof window.TraderApp.setChecklistItem==='function')"
+                + "window.TraderApp.setChecklistItem('" + groupId + "'," + itemIndex + "," + checked + ");";
+        web.evaluateJavascript(script, null);
     }
 
     private void openChecklistDetails() {
