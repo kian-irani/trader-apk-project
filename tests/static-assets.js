@@ -418,8 +418,8 @@ assert.match(androidShell, /public boolean notificationsAllowed\(\)/,
   'Settings must read the real Android notification permission state');
 assert.match(androidShell, /public void setAutoJournalEnabled\(boolean enabled\)/,
   'Native bridge must persist the Auto Journal ingestion switch');
-assert.match(mtListenerSource, /AutoJournalSettings\.isEnabled\([\s\S]*?getBoolean\("auto_journal", false\)/,
-  'MT5 listener must require explicit consent and default to no ingestion');
+assert.match(mtListenerSource, /AutoJournalSettings\.shouldCollectNotifications\(true, settings::getBoolean\)/,
+  'MT5 listener must enforce explicit consent after Android grants listener access');
 assert.doesNotMatch(webHtml, /Native\.setAutoJournalEnabled\(!cfg\.mtoff\)/,
   'WebView startup must not write Auto Journal state or silently grant consent');
 assert.match(webHtml, /function refreshSettingsStatus\(/,
@@ -534,8 +534,8 @@ assert.match(sleepUi, /\$\('sleepReminder'\)\.onchange/,
 const autoJournalPolicySource = fs.readFileSync('app/src/main/java/ir/trader/journal/AutoJournalSettings.java', 'utf8');
 
 assert.equal(html, fs.readFileSync('web/index.html', 'utf8'), 'Android WebView assets must mirror the canonical web app exactly');
-assert.match(autoJournalPolicySource, /return explicitConsent && enabled/,
-  'Auto Journal must require a persisted, explicit user-consent marker');
+assert.match(autoJournalPolicySource, /return listenerPermissionGranted && isEnabled\(preferenceReader\)/,
+  'MT5 ingestion must require both listener permission and explicit consent');
 assert.match(androidShell, /putBoolean\(AutoJournalSettings\.CONSENT_KEY, true\)[\s\S]*?putBoolean\("auto_journal", enabled\)/,
   'only an explicit setting change may persist Auto Journal consent');
 assert.match(mtListenerSource, /AutoJournalSettings\.isEnabled\([\s\S]*?getBoolean\(AutoJournalSettings\.CONSENT_KEY, false\)/,

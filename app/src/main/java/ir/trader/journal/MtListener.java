@@ -36,9 +36,8 @@ public class MtListener extends NotificationListenerService {
             String pkg = sbn.getPackageName().toLowerCase();
             if (!pkg.contains("metaquotes") && !pkg.contains("metatrader")) return;
             SharedPreferences settings = prefs(this);
-            if (!AutoJournalSettings.isEnabled(
-                    settings.getBoolean(AutoJournalSettings.CONSENT_KEY, false),
-                    settings.getBoolean("auto_journal", false))) return;
+            // Android dispatches listener callbacks only while OS Notification Listener access is granted.
+            if (!AutoJournalSettings.shouldCollectNotifications(true, settings::getBoolean)) return;
             Notification n = sbn.getNotification();
             if ((n.flags & Notification.FLAG_GROUP_SUMMARY) != 0) return;
             Bundle x = n.extras;

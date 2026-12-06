@@ -636,9 +636,7 @@ public class MainActivity extends Activity {
         boolean notificationsAllowed = Build.VERSION.SDK_INT < 33
                 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
         android.content.SharedPreferences prefs = MtListener.prefs(this);
-        boolean autoJournal = AutoJournalSettings.isEnabled(
-                prefs.getBoolean(AutoJournalSettings.CONSENT_KEY, false),
-                prefs.getBoolean("auto_journal", false));
+        boolean autoJournal = AutoJournalSettings.isEnabled(prefs::getBoolean);
         boolean healthAutoSync = prefs.getBoolean("health_auto_sync", false);
         JSONArray queue;
         try { queue = new JSONArray(prefs.getString("q", "[]")); }
@@ -877,9 +875,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean isAutoJournalEnabled() {
             android.content.SharedPreferences prefs = MtListener.prefs(MainActivity.this);
-            return AutoJournalSettings.isEnabled(
-                    prefs.getBoolean(AutoJournalSettings.CONSENT_KEY, false),
-                    prefs.getBoolean("auto_journal", false));
+            return AutoJournalSettings.isEnabled(prefs::getBoolean);
         }
 
         @JavascriptInterface
