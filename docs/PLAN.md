@@ -725,3 +725,54 @@ Create a safe merge commit that has both PR head and main as parents only after 
 Artifact تست گوشی: `TraderJournal-APK`، ID `15978666448`، run `47628457253`، انقضا `2026-12-20T08:33:53Z`، digest آرشیو `sha256:b5808e1a6f16626ec33d373b47242c4f03bd26981a787296c94c980bc54ad387`. لینک اجرا و دانلود Artifact: https://github.com/kian-irani/trader-apk-project/actions/runs/47628457253.
 
 شاخه نسبت به main همگام و GitHub آن را mergeable گزارش می‌کند؛ بااین‌حال Device QA روی گوشی مالک محصول باز است. Artifact فقط برای تست است، Preview Release عمومی/نهایی نیست. پس از این ثبت مستندات، CI باید روی HEAD مستنداتی جدید نیز دوباره تأیید شود.
+
+
+## درخواست محصول جدید — Onboarding، Settings، MT5 Journal و Health Connect — 2026-12-06
+
+**بازبینی شروع نشست:** `AGENTS.md` و Skill اجباری `.github/skills/github-project-phase-delivery/SKILL.md` در این نشست خوانده شدند. PR #42 روی شاخه `feat/native-ux-finalization` باز و mergeable است؛ HEAD زمان شروع این درخواست `70812f7d73ff7d6c64213be143f332903b5195a0` بود. سورس موجود بررسی شد: onboarding فعلی فقط یک کارت کوچک و قابل رد کردن داخل Home است؛ صفحه Settings مستقل وجود ندارد؛ کنترل `mton` و دکمه `mtperm` فقط داخل بخش Trading قرار دارند؛ `MtListener` مجوز Notification Listener را نیاز دارد و خواندن اعلان‌ها را انجام می‌دهد؛ مدل خواب فعلاً صرفاً ثبت دستی است (`sleep.js`) و هیچ اتصال Health Connect وجود ندارد.
+
+### UX-SET-01 — صفحه خوش‌آمدگویی و راه‌اندازی اولیه (P0)
+- [ ] ایجاد Welcome flow تمام‌صفحه با معرفی کوتاه محصول و مراحل قابل رد/ادامه.
+- [ ] جمع‌آوری تنظیمات پایه: نام نمایشی اختیاری، منطقه زمانی (Asia/Tehran پیش‌فرض قابل تغییر)، ساعت خواب/بیداری، نمادهای فعال، ساعت سرور بروکر و ترجیح اعلان‌ها.
+- [ ] اعتبارسنجی ورودی، امکان بازگشت و ویرایش بعدی در Settings؛ بدون درخواست مجوزهای حساس در اولین صفحه.
+- [ ] ذخیره پایدار و نسخه‌بندی‌شده؛ اجرای فقط یک‌بار در نصب تازه و عدم نمایش مجدد بعد از تکمیل، مگر Reset onboarding توسط کاربر.
+- [ ] آزمون نصب تازه، بستن/بازکردن میان مراحل، مهاجرت کاربر فعلی و عدم از دست رفتن داده.
+- پذیرش: کاربر جدید قبل از داشبورد یک Welcome/Setup واضح می‌بیند؛ کاربر ارتقادهنده بدون حذف داده وارد برنامه می‌شود و می‌تواند onboarding را بعداً تکمیل کند.
+- مسیرهای هدف: `app/src/main/assets/index.html`, `app/src/main/java/ir/trader/journal/MainActivity.java`, `tests/static-assets.js` و تست‌های جدید onboarding.
+
+### UX-SET-02 — مرکز تنظیمات و مجوزها (P0)
+- [ ] افزودن مقصد مستقل Settings در ناوبری Native و صفحه تنظیمات فارسی/RTL.
+- [ ] گروه‌بندی General, Notifications, Integrations, Health & Privacy, Data & Backup.
+- [ ] نمایش وضعیت واقعی هر مجوز/اتصال، توضیح کاربرد و داده خوانده‌شده، دکمه رفتن به تنظیمات Android، راهنمای فعال‌سازی، Refresh status و قطع/غیرفعال‌سازی.
+- [ ] درخواست هر مجوز فقط پس از اقدام کاربر و در لحظه نیاز؛ عدم درخواست مجوزهای غیرضروری.
+- [ ] حالت‌های granted/denied/permanently denied/not available و عدم دسترسی از وب/PWA.
+- پذیرش: همه دسترسی‌ها از یک صفحه قابل مشاهده و مدیریت باشند؛ وضعیت UI با وضعیت واقعی Android sync باشد.
+- مسیرهای هدف: `MainActivity.java`, `AndroidManifest.xml`, Native settings screen, JS bridge و تست‌های Android/Static.
+
+### MT5-JOURNAL-01 — انتقال کنترل ژورنال MT5 به Settings و اصلاح مسیر فعال‌سازی (P0)
+- [ ] انتقال/تکرار کنترل فعال‌سازی «ثبت خودکار معاملات از اعلان MT5» به Settings > Integrations > MetaTrader 5؛ کنترل در صفحه Trading نیز می‌تواند میانبر داشته باشد.
+- [ ] نمایش جداگانه دو وضعیت: مجوز Notification Listener در Android و سوییچ داخلی ثبت خودکار در ژورنال؛ روشن بودن یکی نباید دیگری را وانمود کند.
+- [ ] راهنمای گام‌به‌گام بازکردن Notification access و برگشت به برنامه؛ Refresh پس از بازگشت از تنظیمات.
+- [ ] نمایش آخرین اعلان معتبر/زمان آخرین دریافت، وضعیت parser/queue و هشدار محدودیت اعلان‌ها؛ هیچ متن غیر MT5 ذخیره نشود.
+- [ ] تست toggle persistence، permission denied/granted، listener reconnect، خاموش‌بودن ingest و عدم ایجاد duplicate.
+- پذیرش: کاربر بدون جست‌وجو در تب Trading، از Settings می‌تواند دسترسی را بدهد، Auto journal را روشن کند و وضعیت واقعی را ببیند.
+- مسیرهای هدف: `MainActivity.java`, `MtListener.java`, `index.html`, `mt.js`, `tests/mt.js`, `tests/static-assets.js`.
+
+### HEALTH-01 — اتصال Health Connect برای دریافت خواب (P0)
+- [ ] افزودن Health Connect Android integration به‌عنوان مسیر اصلی خواندن خواب؛ Samsung Health/سایر اپ‌ها فقط در صورت sync شدن داده به Health Connect قابل مشاهده‌اند.
+- [ ] تعریف دسترسی حداقلی `READ_SLEEP` و توضیح روشن قبل از درخواست؛ هرگز درخواست write sleep یا دسترسی‌های غیرمرتبط نکن.
+- [ ] صفحه اتصال/وضعیت Health Connect در Settings؛ تشخیص نبودن provider/app، نیاز به نصب/به‌روزرسانی، رد مجوز و داده خالی.
+- [ ] خواندن SleepSession/Stages فقط برای بازه انتخاب‌شده، محاسبه duration از sessionهای معتبر و جلوگیری از double count با هم‌پوشانی/تکرار.
+- [ ] ذخیره منبع، شناسه/زمان، timezone و وضعیت imported در مدل خواب؛ dedupe و import دستی/خودکار قابل کنترل؛ هر داده خارجی قابل اصلاح/حذف باشد.
+- [ ] حفظ ثبت دستی به‌عنوان fallback؛ داده Health Connect هرگز کیفیت خواب، ساعت به خواب رفتن یا بیداری را حدس نزند. کیفیت/یادداشت فقط self-reported باقی بماند.
+- [ ] تست permission grant/revoke، نبودن Health Connect، empty result، overlapping sessions، duplicate sync، timezone/DST و backup/restore/migration.
+- پذیرش: کاربر با اجازه صریح، خواب ثبت‌شده در Health Connect را وارد می‌کند؛ عدم اتصال باعث اختلال در برنامه نمی‌شود؛ هیچ داده سلامت خارج از دستگاه ارسال نمی‌شود.
+- مسیرهای هدف: `app/build.gradle`, `AndroidManifest.xml`, ماژول Android Health Connect جدید، `sleep.js`, مدل ذخیره‌سازی/Backup، `tests/sleep.js` و تست‌های Android.
+
+### اولویت و وابستگی اجرا
+1. UX-SET-01 و UX-SET-02: طراحی مسیر اولیه و Settings؛ Settings باید ظرفی برای مدیریت اتصال‌ها باشد.
+2. MT5-JOURNAL-01: بعد از Settings، چون listener و parser موجودند و مشکل فعلی عمدتاً discoverability و تفکیک permission/toggle است.
+3. HEALTH-01: پس از تکمیل permission center؛ Health Connect یک integration مستقل با migration و تست داده است.
+
+**گیت انتشار:** این چهار تسک تا عبور تست‌ها و QA نصب تازه/ارتقا، مجوزها و import خواب کامل نشوند، فاز UX/Integration تکمیل و Preview نهایی اعلام نشود. تست Health Connect روی دستگاه واقعی نیازمند فعال بودن provider و منبع خواب همگام‌شده است؛ تا آن زمان تست‌های unit/instrumentation و مسیرهای no-provider/denied باید سبز باشند.
+
