@@ -1080,6 +1080,20 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 
 - Commitهای همگام‌سازی مستندات: `6fbcf7a` (Plan/Status/Features)، `008dd70` (Architecture/Build/MT5 guide)، `63c9c31` (Roadmap/README/Changelog)، `1fb81b8` (Audit). CI روی HEAD نهایی مستندات دوباره در حال اجراست و تا سبزشدن آن نباید ادعای exact-head CI کرد.
 
+## Handoff نشست — 2026-12-06 · MT5-49.3 reconciliation
+
+- Branch: feat/native-ux-finalization؛ PR #42 باز و ادغام‌نشده؛ base/main در وضعیت قبلی 29318e9f068b1bf5799a5e889869e4fac542a417. PR mergeable_state=dirty؛ ادغام ممنوع تا رفع تعارض.
+- آخرین Commit قبل از این checkpoint: 8f56f662c4a98df7baff4b582caffd9f517a7299.
+- MT5-49.2 کدنویسی شده: صف در سقف 500 رکورد قدیمی‌ترین داده را حذف نمی‌کند؛ backpressure اعمال می‌شود؛ commit() بررسی و نتیجه‌های failure/queue-full با اعلان Native گزارش می‌شوند. تست JUnit و static regressions اضافه شده‌اند.
+- MT5-49.3 کدنویسی شده: تغییر پوزیشن فقط با candidate یکتا انجام می‌شود؛ خروج فقط با یک candidate دقیق‌حجم، یک candidate بزرگ‌تر یکتا برای partial close یا تنها پوزیشن باز تطبیق می‌یابد؛ ابهام وارد wait/review می‌شود و پوزیشن mutate نمی‌شود؛ profit=0 دیگر به‌عنوان نبودن hint تعبیر نمی‌شود و با جهت/حجم یکتا تطبیق می‌یابد.
+- تست‌های JS اضافه شده: ambiguous exact-volume close، ambiguous modify، ambiguous partial close و unique zero-profit close. Static assertions نیز uniqueness و manual-review path را enforce می‌کنند.
+- فایل‌های تغییرکرده این بخش: mt.js، tests/mt.js، tests/static-assets.js، docs/MT5_AUTO_JOURNAL.md، docs/BUILD_AND_TEST.md و Plan.
+- بررسی مستقیم ساختاری برای صف 11/11 PASS بود؛ برای reconciliation هنوز Node/JUnit اجرا نشده است. این بررسی‌ها جایگزین CI نیستند.
+- روی SHA فعلی 8f56f662c4a98df7baff4b582caffd9f517a7299 هنوز Actions run یا check-run ثبت نشده است؛ Node، Android JUnit/Debug و CodeQL تأیید نشده‌اند. ابزار workflow_dispatch در اتصال فعلی وجود ندارد.
+- اقدام بعدی: حل تعارض main و PR #42 با حفظ تمام تغییرات feature و commit اصلی main؛ سپس اجرای JS, Android JUnit/Debug, Web PWA و CodeQL روی exact head و بررسی کامل لاگ‌های شکست.
+- پس از CI: بازبینی semantics تست‌های MT5، سپس مستندات کامل canonical و ادامه P1 #50 Health Connect.
+- QA فیزیکی Samsung Galaxy A53 و Preview release همچنان انجام نشده‌اند.
+
 ## Handoff نشست — 2026-12-06 · MT5-49.2 queue reliability
 
 - مخزن مرجع: kian-irani/trader-apk-project.
