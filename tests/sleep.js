@@ -22,9 +22,67 @@ test('rejects Health Connect records without both source offsets',()=>S.mapHealt
 test('counts missing-offset records as invalid without importing them',()=>{const r=S.importSessions({},[{sourceId:'missing-offset',startEpochMs:Date.parse('2026-12-05T20:00:00Z'),endEpochMs:Date.parse('2026-12-06T04:00:00Z'),startOffsetSeconds:12600}]);return r.imported===0&&r.invalid===1&&Object.keys(r.log).length===0});
 test('reports overlapping imported sessions as conflicts rather than duplicates',()=>{const first={sourceId:'overlap-a',startEpochMs:Date.parse('2026-12-05T20:00:00Z'),endEpochMs:Date.parse('2026-12-06T04:00:00Z'),startOffsetSeconds:12600,endOffsetSeconds:12600};const second={sourceId:'overlap-b',startEpochMs:Date.parse('2026-12-05T21:00:00Z'),endEpochMs:Date.parse('2026-12-06T03:00:00Z'),startOffsetSeconds:12600,endOffsetSeconds:12600};const a=S.importSessions({},[first]),b=S.importSessions(a.log,[second]);return a.imported===1&&b.conflicts===1&&b.duplicates===0&&Object.keys(b.log).length===1});
 test('rejects imported sleep sessions longer than twenty-four hours',()=>S.mapHealthConnectSession({sourceId:'too-long',startEpochMs:Date.parse('2026-12-05T00:00:00Z'),endEpochMs:Date.parse('2026-12-06T01:00:00Z'),startOffsetSeconds:0,endOffsetSeconds:0})===null);
-if(failed)process.exitCode=1;
 
-test('imports Health Connect session with source provenance and overnight duration',()=>{const x=S.importSessions({},[{date:'2026-12-05',bedtime:1380,wakeTime:420,sourceId:'hc-1',sourcePackage:'com.samsung.android.health',startEpochMs:1796501400000,endEpochMs:1796530200000,startOffsetSeconds:12600,endOffsetSeconds:12600,timeZone:'Asia/Tehran'}]);const e=x.log['2026-12-05'];return x.imported===1&&e.durationMinutes===480&&e.source==='health_connect'&&e.sourceId==='hc-1'&&e.sourcePackage==='com.samsung.android.health'&&e.quality===null});
-test('deduplicates Health Connect sessions by source id and interval',()=>{const row={date:'2026-12-05',bedtime:1380,wakeTime:420,sourceId:'hc-1',startEpochMs:1796501400000,endEpochMs:1796530200000};const first=S.importSessions({},[row]),second=S.importSessions(first.log,[row]);return second.imported===0&&second.duplicates===1});
-test('does not overwrite manual sleep with imported Health Connect data',()=>{const manual=S.saveManual({},'2026-12-05',1380,420,4,'manual');const imported=S.importSessions(manual.log,[{date:'2026-12-05',bedtime:1380,wakeTime:420,sourceId:'hc-2',startEpochMs:1796501400000,endEpochMs:1796530200000}]);return imported.imported===0&&imported.conflicts===1&&imported.log['2026-12-05'].quality===4});
-test('rejects invalid Health Connect provenance',()=>S.importSessions({},[{date:'2026-12-05',bedtime:1380,wakeTime:420,sourceId:'',startEpochMs:10,endEpochMs:5}]).invalid===1);
+test('imports raw Health Connect records using recorded offsets and actual elapsed duration',()=>{
+ const row={sourceId:'hc-1',sourcePackage:'com.samsung.android.health',startEpochMs:Date.parse('2026-12-05T20:30:00Z'),endEpochMs:Date.parse('2026-12-06T04:30:00Z'),startOffsetSeconds:12600,endOffsetSeconds:12600};
+ const mapped=S.mapHealthConnectSession(row),result=S.importSessions({},[row]),entry=mapped&&result.log[mapped.date];
+ return result.imported===1&&mapped.date==='2026-12-06'&&mapped.bedtime===0&&mapped.wakeTime===480&&entry.durationMinutes===480&&entry.source==='health_connect'&&entry.sourceId==='hc-1'&&entry.sourcePackage==='com.samsung.android.health'&&entry.quality===null&&entry.timeZone==='recorded-offsets';
+});
+test('deduplicates Health Connect sessions by source id',()=>{
+ const row={sourceId:'hc-1',startEpochMs:Date.parse('2026-12-05T20:30:00Z'),endEpochMs:Date.parse('2026-12-06T04:30:00Z'),startOffsetSeconds:12600,endOffsetSeconds:12600};
+ const first=S.importSessions({},[row]),second=S.importSessions(first.log,[row]);
+ return second.imported===0&&second.duplicates===1;
+});
+test('deduplicates exact intervals even when source ids differ',()=>{
+ const a={sourceId:'provider-a',startEpochMs:Date.parse('2026-12-05T20:30:00Z'),endEpochMs:Date.parse('2026-12-06T04:30:00Z'),startOffsetSeconds:12600,endOffsetSeconds:12600};
+ const b={...a,sourceId:'provider-b'};
+ const first=S.importSessions({},[a]),second=S.importSessions(first.log,[b]);
+ return first.imported===1&&second.imported===0&&second.duplicates===1&&second.conflicts===0;
+});
+test('keeps the longest overlapping Health Connect session and reports the other as conflict',()=>{
+ const longer={sourceId:'longer',startEpochMs:Date.parse('2026-12-05T20:00:00Z'),endEpochMs:Date.parse('2026-12-06T04:00:00Z'),startOffsetSeconds:12600,endOffsetSeconds:12600};
+ const shorter={sourceId:'shorter',startEpochMs:Date.parse('2026-12-05T21:00:00Z'),endEpochMs:Date.parse('2026-12-06T03:00:00Z'),startOffsetSeconds:12600,endOffsetSeconds:12600};
+ const result=S.importSessions({},[shorter,longer]);
+ return result.imported===1&&result.conflicts===1&&result.log['2026-12-05'].sourceId==='longer';
+});
+test('does not overwrite manual sleep with imported Health Connect data',()=>{
+ const row={sourceId:'hc-manual',startEpochMs:Date.parse('2026-12-05T20:30:00Z'),endEpochMs:Date.parse('2026-12-06T04:30:00Z'),startOffsetSeconds:12600,endOffsetSeconds:12600};
+ const mapped=S.mapHealthConnectSession(row),manual=S.saveManual({},mapped.date,mapped.bedtime,mapped.wakeTime,4,'manual');
+ const imported=S.importSessions(manual.log,[row]);
+ return imported.imported===0&&imported.conflicts===1&&imported.log[mapped.date].quality===4;
+});
+test('rejects Health Connect records without both source offsets',()=>S.mapHealthConnectSession({
+ sourceId:'missing-offset',startEpochMs:Date.parse('2026-12-05T20:00:00Z'),
+ endEpochMs:Date.parse('2026-12-06T04:00:00Z'),startOffsetSeconds:12600
+})===null);
+test('counts missing-offset records as invalid without importing them',()=>{
+ const result=S.importSessions({},[{sourceId:'missing-offset',startEpochMs:Date.parse('2026-12-05T20:00:00Z'),
+ endEpochMs:Date.parse('2026-12-06T04:00:00Z'),startOffsetSeconds:12600}]);
+ return result.imported===0&&result.invalid===1&&Object.keys(result.log).length===0;
+});
+test('preserves legacy imported sessions without offsets but marks them for review',()=>{
+ const legacy={bedtime:1380,wakeTime:420,quality:null,source:'health_connect',sourceId:'legacy-hc',
+ startEpochMs:Date.parse('2026-12-05T18:00:00Z'),endEpochMs:Date.parse('2026-12-06T02:00:00Z'),
+ timeZone:'Asia/Tehran'};
+ const entry=S.normalizeEntry(legacy);
+ return !!entry&&entry.legacyTimeMapping===true&&entry.timeZone==='legacy-assumed-Asia/Tehran'&&entry.durationMinutes===480;
+});
+test('preserves actual duration across spring DST offset change',()=>{
+ const row={sourceId:'dst-spring',startEpochMs:Date.parse('2026-03-29T00:30:00Z'),endEpochMs:Date.parse('2026-03-29T02:30:00Z'),startOffsetSeconds:3600,endOffsetSeconds:7200};
+ const mapped=S.mapHealthConnectSession(row),entry=mapped&&S.normalizeEntry({...mapped,source:'health_connect'});
+ return !!entry&&mapped.bedtime===90&&mapped.wakeTime===270&&entry.durationMinutes===120;
+});
+test('preserves actual duration when fall DST repeats the same wall-clock time',()=>{
+ const row={sourceId:'dst-fall',startEpochMs:Date.parse('2026-10-25T00:30:00Z'),endEpochMs:Date.parse('2026-10-25T01:30:00Z'),startOffsetSeconds:7200,endOffsetSeconds:3600};
+ const mapped=S.mapHealthConnectSession(row),entry=mapped&&S.normalizeEntry({...mapped,source:'health_connect'});
+ return !!entry&&mapped.bedtime===150&&mapped.wakeTime===150&&entry.durationMinutes===60;
+});
+test('rejects imported sleep sessions longer than twenty-four hours',()=>S.mapHealthConnectSession({
+ sourceId:'too-long',startEpochMs:Date.parse('2026-12-05T00:00:00Z'),
+ endEpochMs:Date.parse('2026-12-06T01:00:00Z'),startOffsetSeconds:0,endOffsetSeconds:0
+})===null);
+test('rejects unsafe or missing epoch values instead of coercing null to the Unix epoch',()=>S.mapHealthConnectSession({
+ sourceId:'missing-epoch',startEpochMs:null,endEpochMs:Date.parse('2026-12-06T04:00:00Z'),
+ startOffsetSeconds:0,endOffsetSeconds:0
+})===null);
+if(failed)process.exitCode=1;
