@@ -100,3 +100,19 @@
 | Back navigation | پیاده‌سازی و تست ایستا | جزئیات ← Native Planner ← خانه |
 | QA واقعی Native Planner | باز | نیازمند نصب و آزمون روی گوشی/شبیه‌ساز |
 | انتشار وب GitHub Pages | مسدود | Deploy run `47581287425` در configure-pages به علت Pages site ناموجود/عدم مجوز ایجاد شکست خورد |
+
+
+## PHASE 29 — داشبوردهای Native در شاخه PR #33
+
+| قابلیت | وضعیت | مسیر/محدودیت |
+|---|---|---|
+| Home Native | پیاده‌سازی در شاخه PR؛ CI روی HEAD جدید pending | `NativeDashboard.java`؛ snapshot فقط‌خواندنی از وضعیت روز |
+| Planner Native | پیاده‌سازی در شاخه PR؛ CI روی HEAD جدید pending | `NativePlannerDashboard.java`؛ برنامه امروز از داده فعلی؛ CRUD/هفتگی در WebView |
+| Checklist Native | پیاده‌سازی در شاخه PR؛ CI روی HEAD جدید pending | `NativeChecklistDashboard.java`؛ ۶ گروه، پیشرفت و sync زنده؛ ویرایش در WebView |
+| Trading Native | پیاده‌سازی در شاخه PR؛ CI روی HEAD جدید pending | `NativeTradingDashboard.java`؛ آمار امروز، وضعیت ریسک، پوزیشن‌های باز و پنج معامله اخیر؛ فقط‌خواندنی |
+| Reports Native | پیاده‌سازی در شاخه PR؛ CI روی HEAD جدید pending | `NativeReportsDashboard.java`؛ آمار کلی، ۳۰ روز و پنجره‌ها؛ گزارش تفصیلی در WebView |
+| Native Bridge | پیاده‌سازی در شاخه PR؛ اعتبارسنجی ایستا اضافه شده، اجرا pending | متدهای فقط‌خواندنی با payload محدود؛ بدون نوشتن storage یا سفارش MT5 |
+| Back و مسیر جزئیات | پیاده‌سازی در شاخه PR؛ CI/Device QA pending | Back از WebView به داشبورد Native مقصد برمی‌گردد |
+| وب عمومی با برچسب‌های اصلاح‌شده | در شاخه PR موجود، در main منتشر نشده | main هنوز «گزارش» را در سطح گروه و زیرصفحه تکرار می‌کند؛ Pages deployment نیز مسدود است |
+| Device QA Native | باز | نیازمند Emulator/گوشی؛ CI به‌تنهایی کافی نیست |
+
