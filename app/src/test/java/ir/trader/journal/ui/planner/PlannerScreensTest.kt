@@ -5,6 +5,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
@@ -62,6 +63,56 @@ class PlannerScreensTest {
             assertEquals("مطالعه زبان", saved!!.title)
             assertEquals(date.toEpochDay(), saved!!.scheduledDateEpochDay)
         }
+    }
+
+    @Test
+    fun plannerEditsExistingTaskWithoutChangingItsIdentity() {
+        var saved: PlannerTask? = null
+        val task = sampleTask()
+        composeRule.setContent {
+            TraderJournalTheme {
+                PlannerScreen(
+                    tasks = listOf(task),
+                    statuses = emptyList(),
+                    selectedDate = date,
+                    localeTag = "fa-IR",
+                    onDateChange = {},
+                    onSaveTask = { saved = it },
+                    onDeleteTask = {},
+                )
+            }
+        }
+        composeRule.onNodeWithTag("planner_task_${task.id}").performClick()
+        composeRule.onNodeWithTag("planner_title").performTextClearance()
+        composeRule.onNodeWithTag("planner_title").performTextInput("مطالعه پیشرفته")
+        composeRule.onNodeWithTag("planner_save_task").performClick()
+        composeRule.runOnIdle {
+            assertNotNull(saved)
+            assertEquals(task.id, saved!!.id)
+            assertEquals("مطالعه پیشرفته", saved!!.title)
+        }
+    }
+
+    @Test
+    fun plannerDeletesExistingTask() {
+        var deletedId: String? = null
+        val task = sampleTask()
+        composeRule.setContent {
+            TraderJournalTheme {
+                PlannerScreen(
+                    tasks = listOf(task),
+                    statuses = emptyList(),
+                    selectedDate = date,
+                    localeTag = "fa-IR",
+                    onDateChange = {},
+                    onSaveTask = {},
+                    onDeleteTask = { deletedId = it },
+                )
+            }
+        }
+        composeRule.onNodeWithTag("planner_task_${task.id}").performClick()
+        composeRule.onNodeWithTag("planner_delete_task").performClick()
+        composeRule.runOnIdle { assertEquals(task.id, deletedId) }
     }
 
     @Test
