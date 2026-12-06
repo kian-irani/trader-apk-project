@@ -69,3 +69,6 @@ All notable project changes are recorded here. Preview builds are not production
 - Merged PR #38: versioned local WorkoutStore and Android asset mirror.
 - Merged PR #39: versioned Backup/Restore with validation, legacy preservation, journal rollback and recovery.
 - Merged PR #40: distinct Reports/Analysis navigation and page headings; PWA cache invalidation.
+
+- Synchronized Native UX branch with main merge commit 556c07c0ea1a7b6d1288913c0260887c57c34f1a; retained WorkoutStore and Backup/Restore integrations.
+- Native branch Service Worker cache advanced to lta-web-v5 with canonical/Android asset parity.
