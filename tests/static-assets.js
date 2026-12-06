@@ -260,6 +260,7 @@ assert.match(androidShell, /public void trading\(String json\)/,
 assert.match(androidShell, /currentSection == 2 && showingTradingDetails/,
   'Android Back from editable trading details must return to the native trading overview');
 assert.match(nativeTrading, /class NativeTradingDashboard extends ScrollView/,
+  'the Trading overview must use native Android views');
 assert.match(nativeTrading, /ثبت معامله جدید/,
   'the Native Trading dashboard must expose a quick journal-entry action');
 assert.match(nativeTrading, /onNewTrade\.run\(\)/,
