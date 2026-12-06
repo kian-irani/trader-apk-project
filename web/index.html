@@ -1364,7 +1364,7 @@ $('mtperm').hidden=!window.Native;
 $('mtperm').onclick=()=>{if(window.Native)Native.openAccess()};
 function refreshSettingsStatus(){
  const status=$('appNotifyStatus'),grant=$('appNotifyGrant');
- if(!window.Native){status.textContent='این دسترسی فقط در نسخه Android قابل مدیریت است؛ نسخه وب اعلان سیستمی دریافت نمی‌کند.';grant.hidden=true;mtStatus();return}
+ if(!window.Native){status.textContent='این دسترسی فقط در نسخه Android قابل مدیریت است؛ نسخه وب اعلان سیستمی دریافت نمی‌کند.';grant.hidden=true;$('healthConnectStatus').textContent='اتصال Health Connect فقط در APK اندروید پشتیبانی می‌شود؛ ثبت دستی خواب در نسخه وب فعال است.';$('healthConnectPermission').hidden=true;$('healthConnectSync').disabled=true;mtStatus();return}
  const allowed=typeof Native.notificationsAllowed==='function'?Native.notificationsAllowed():false;
  status.textContent=allowed?'اجازه نمایش اعلان‌های برنامه فعال است.':'اجازه نمایش اعلان‌های برنامه فعال نیست؛ برای یادآورها آن را فعال کن.';
  grant.hidden=allowed;
