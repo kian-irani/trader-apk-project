@@ -99,7 +99,9 @@ Manifest فعلی شامل INTERNET، POST_NOTIFICATIONS، VIBRATE، RECEIVE_BOO
 | targetSdk | 36 | حداقل هدف انتشار جدید در Google Play از 31 اوت 2026 |
 | minSdk | 26 | حفظ کف پشتیبانی فعلی؛ تغییر فقط با نیاز محصول و بررسی دستگاه‌ها |
 | Build DSL | Groovy | حفظ ساختار فعلی؛ مهاجرت به Kotlin DSL ارزش فوری ندارد |
-| Activity Compose | 1.13.0 | نسخه پایدار؛ سازگار با مبنای compileSdk 36 |\n| Navigation Compose | 2.9.8 | آخرین خط پایدار پیش از تغییر compileSdk 37 در Navigation 2.10؛ با SDK 36/AGP 8.13 |\n| Gradle Wrapper | 8.14.8؛ committed in NATIVE-02 | ساخت بازتولیدپذیر؛ distribution SHA-256 رسمی در gradle-wrapper.properties pin شده است |
+| Activity Compose | 1.13.0 | نسخه پایدار؛ سازگار با مبنای compileSdk 36 |
+| Navigation Compose | 2.9.8 | آخرین خط پایدار پیش از تغییر compileSdk 37 در Navigation 2.10؛ با SDK 36/AGP 8.13 |
+| Gradle Wrapper | 8.14.8؛ committed in NATIVE-02 | ساخت بازتولیدپذیر؛ distribution SHA-256 رسمی در gradle-wrapper.properties pin شده است |
 
 AGP 8.13 حداکثر API 36.1 را پشتیبانی می‌کند و حداقل Gradle موردنیاز آن 8.13 است. AGP 8.13.0 از R8 8.13.19 استفاده می‌کند که از Kotlin 2.3 پشتیبانی دارد. KGP 2.3.0 در بازه رسمی Gradle 7.6.3 تا 9.0.0 و AGP 8.2.2 تا 8.13.0 قرار دارد؛ بنابراین AGP 8.13.0 در سقف سازگاری fully-supported قرار می‌گیرد. AGP 8.13.2 با وجود انتشار Patch جدیدتر، خارج از سقف رسمی KGP 2.3.0 است و برای جلوگیری از ترکیب پشتیبانی‌نشده انتخاب نمی‌شود. Navigation 2.10.0 به بعد در مسیر Compose به compileSdk 37 و AGP 9.2 نیاز دارد؛ بنابراین Navigation Compose 2.9.8 انتخاب شده است. Gradle 8.14.8 آخرین Patch خط 8.x و در وضعیت maintenance-only است، اما اصلاحات امنیتی و بحرانی دریافت می‌کند. Google Play از 31 اوت 2026 برای اپلیکیشن‌های جدید و به‌روزرسانی‌ها target API 36 یا بالاتر را لازم می‌داند؛ بنابراین targetSdk 34 در PR #42 برای انتشار عمومی آینده کافی نیست.
 
