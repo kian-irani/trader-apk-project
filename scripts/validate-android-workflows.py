@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Prevent Android workflow toolchain and regression-command drift."""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOWS = (
+    ".github/workflows/ci.yml",
+    ".github/workflows/codeql.yml",
+    ".github/workflows/build.yml",
+    ".github/workflows/phase-preview-release.yml",
+)
+ANDROID_SDK = "platforms;android-36"
+GRADLE_SETUP = "uses: gradle/actions/setup-gradle@"
+WRAPPER_COMMAND = "./gradlew"
+ROOM_PREFLIGHT = "python3 scripts/validate-room-schemas.py"
+LEGACY_WORKFLOWS = (
+    ".github/workflows/ci.yml",
+    ".github/workflows/build.yml",
+    ".github/workflows/phase-preview-release.yml",
+)
+LEGACY_SCRIPTS = (
+    "bash scripts/check-legacy-js-syntax.sh",
+    "bash scripts/test-legacy-js.sh",
+)
+
+
+def fail(message: str) -> None:
+    print(f"ERROR: {message}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def main() -> None:
+    wrapper = ROOT / "gradle/wrapper/gradle-wrapper.properties"
+    if not wrapper.is_file() or "gradle-8.14.8-" not in wrapper.read_text(encoding="utf-8"):
+        fail("committed Gradle Wrapper must remain pinned to 8.14.8 until an approved toolchain update")
+
+    for relative in WORKFLOWS:
+        path = ROOT / relative
+        if not path.is_file():
+            fail(f"missing Android workflow: {relative}")
+        content = path.read_text(encoding="utf-8")
+        if GRADLE_SETUP not in content or WRAPPER_COMMAND not in content:
+            fail(f"{relative} must set up Gradle from the committed Wrapper and invoke ./gradlew")
+        if ANDROID_SDK not in content:
+            fail(f"{relative} must install Android SDK 36")
+        if ROOM_PREFLIGHT not in content:
+            fail(f"{relative} must validate Room schemas before Gradle/KSP")
+        if "gradle-version:" in content or re.search(r"(?m)^\s*run:\s*gradle(?:\s|$)", content):
+            fail(f"{relative} must not install or invoke a separate system Gradle version")
+
+    for relative in LEGACY_WORKFLOWS:
+        content = (ROOT / relative).read_text(encoding="utf-8")
+        for script in LEGACY_SCRIPTS:
+            if script not in content:
+                fail(f"{relative} must use shared legacy regression command: {script}")
+
+    print("OK: Android workflows share the pinned Wrapper, SDK 36, Room preflight and common legacy test scripts")
+
+
+if __name__ == "__main__":
+    main()
