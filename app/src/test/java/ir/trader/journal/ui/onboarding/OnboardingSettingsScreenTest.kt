@@ -59,7 +59,7 @@ class OnboardingSettingsScreenTest {
         composeRule.onAllNodes(hasSetTextAction())[0].performTextClearance()
         composeRule.onAllNodes(hasSetTextAction())[0].performTextInput("Not/AZone")
         composeRule.onNodeWithText("ذخیره و شروع").performClick()
-        composeRule.onNodeWithText("منطقه زمانی معتبر نیست.").assertExists()
+        composeRule.onNodeWithText("منطقه زمانی معتبر نیست.").fetchSemanticsNode()
         composeRule.runOnIdle { assertFalse(completed?.hasCompletedOnboarding == true) }
     }
 
@@ -72,12 +72,12 @@ class OnboardingSettingsScreenTest {
             }
         }
 
-        composeRule.onNodeWithText("مرکز دسترسی‌ها").assertExists()
-        composeRule.onNodeWithText("دسترسی اعلان‌های MT5").assertExists()
-        composeRule.onNodeWithText("درخواست اجازه اعلان").assertExists()
+        composeRule.onNodeWithText("مرکز دسترسی‌ها").fetchSemanticsNode()
+        composeRule.onNodeWithText("دسترسی اعلان‌های MT5").fetchSemanticsNode()
+        composeRule.onNodeWithText("درخواست اجازه اعلان").fetchSemanticsNode()
         composeRule.onNodeWithText(
             "سرویس MT5 تا زمان پیاده‌سازی رضایت عملیاتی، مدیریت صف و امکان بازبینی/حذف رویدادها غیرفعال است؛ هیچ اعلانی در پس‌زمینه خوانده نمی‌شود.",
-        ).assertExists()
+        ).fetchSemanticsNode()
         composeRule.onNodeWithText("ذخیره تنظیمات").performClick()
         composeRule.runOnIdle {
             assertNotNull(saved)
