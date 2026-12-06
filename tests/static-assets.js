@@ -183,6 +183,8 @@ assert.match(nativeChecklist, /setOnCheckedChangeListener/,
   'native checklist toggles must invoke a controlled callback');
 assert.match(nativeChecklist, /refreshProgress\(\)/,
   'native checklist progress must update immediately after a toggle');
+assert.doesNotMatch(nativeChecklist, /SharedPreferences|localStorage/,
+  'native checklist must not create an independent persistence path');
 assert.match(androidShell, /new NativeChecklistDashboard\(this, \(\) -> openChecklistDetails\(\),[\s\S]*?updateChecklistItem/,
   'the native checklist must be wired to the bounded JavaScript update callback');
 assert.match(androidShell, /groupId\.matches\("c\[0-5\]"\)[\s\S]*?itemIndex >= 30/,
