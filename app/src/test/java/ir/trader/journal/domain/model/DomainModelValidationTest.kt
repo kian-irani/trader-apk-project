@@ -22,6 +22,7 @@ class DomainModelValidationTest {
     @Test
     fun appSettingsRejectInvalidConfiguration() {
         assertThrows(IllegalArgumentException::class.java) { AppSettings(timezoneId = " ") }
+        assertThrows(IllegalArgumentException::class.java) { AppSettings(timezoneId = "Not/AZone") }
         assertThrows(IllegalArgumentException::class.java) { AppSettings(themeMode = "sepia") }
         assertThrows(IllegalArgumentException::class.java) { AppSettings(primarySymbol = "XAU/USD") }
         assertThrows(IllegalArgumentException::class.java) { AppSettings(brokerUtcOffsetHours = 15) }
@@ -83,6 +84,33 @@ class DomainModelValidationTest {
         }
         assertThrows(IllegalArgumentException::class.java) {
             TradeRecord(symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2_000.0, openedAtEpochMillis = 2, closedAtEpochMillis = 1)
+        }
+    }
+
+    @Test
+    fun tradeRecordValidatesStopAndTargetAgainstDirection() {
+        val buy = TradeRecord(
+            symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2_000.0,
+            stopLoss = 1_990.0, takeProfit = 2_010.0, openedAtEpochMillis = 1,
+        )
+        val sell = TradeRecord(
+            symbol = "XAUUSD", direction = TradeDirection.SELL, entryPrice = 2_000.0,
+            stopLoss = 2_010.0, takeProfit = 1_990.0, openedAtEpochMillis = 1,
+        )
+        assertEquals(1_990.0, buy.stopLoss!!, 0.0)
+        assertEquals(1_990.0, sell.takeProfit!!, 0.0)
+
+        assertThrows(IllegalArgumentException::class.java) {
+            TradeRecord(symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2_000.0, stopLoss = 2_010.0, openedAtEpochMillis = 1)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            TradeRecord(symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2_000.0, takeProfit = 1_990.0, openedAtEpochMillis = 1)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            TradeRecord(symbol = "XAUUSD", direction = TradeDirection.SELL, entryPrice = 2_000.0, stopLoss = 1_990.0, openedAtEpochMillis = 1)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            TradeRecord(symbol = "XAUUSD", direction = TradeDirection.SELL, entryPrice = 2_000.0, takeProfit = 2_010.0, openedAtEpochMillis = 1)
         }
     }
 
