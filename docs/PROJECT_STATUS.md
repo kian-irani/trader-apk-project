@@ -228,3 +228,12 @@ On PR HEAD `96300061adc0277c7cafad8306c874a81fea3e61`, all four required workflo
 The Android Debug workflow uploaded `TraderJournal-APK`, artifact ID `15978666448`, run `47628457253`, expires `2026-12-20T08:33:53Z`, archive digest `sha256:b5808e1a6f16626ec33d373b47242c4f03bd26981a787296c94c980bc54ad387`. Download from https://github.com/kian-irani/trader-apk-project/actions/runs/47628457253.
 
 The branch is synchronized with main and GitHub reports mergeable. Physical-device QA is still pending; this artifact is for owner testing and is not a public Preview release. Documentation commits after this validated HEAD require fresh CI on the resulting head.
+
+
+## New owner requirements — planned backlog (2026-12-06)
+
+Three new P0 work items were accepted and tracked: [#44 Welcome/Settings](https://github.com/kian-irani/trader-apk-project/issues/44), [#45 MT5 journal controls](https://github.com/kian-irani/trader-apk-project/issues/45), and [#46 Health Connect sleep import](https://github.com/kian-irani/trader-apk-project/issues/46).
+
+Source inspection confirms current state: onboarding is a small dismissible Home card, there is no dedicated Settings screen, the `mton` auto-ingest switch and `mtperm` permission button are embedded in Trading, and `sleep.js` supports manual logging only. `MtListener` already filters MetaTrader notifications and stores a local queue, but discoverability and independent control states need improvement.
+
+No new code has been shipped for these requests yet. Plan-first acceptance criteria are in `docs/PLAN.md`. Priority: Welcome/Settings and permission center → MT5 controls → Health Connect integration. Device QA and all required CI remain release gates.
