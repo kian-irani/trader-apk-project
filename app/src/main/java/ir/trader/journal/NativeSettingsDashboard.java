@@ -44,6 +44,7 @@ public final class NativeSettingsDashboard extends ScrollView {
     private final Switch autoJournal;
     private final Switch healthAutoSync;
     private final Button healthImport;
+    private final TextView healthImportStatus;
 
     public NativeSettingsDashboard(Context context, Listener listener) {
         super(context);
@@ -106,6 +107,8 @@ public final class NativeSettingsDashboard extends ScrollView {
         healthAutoSync.setOnCheckedChangeListener((button, checked) -> listener.onHealthAutoSyncChanged(checked));
         healthImport = actionButton("واردکردن خواب ۳۰ روز اخیر", () -> listener.onImportHealthSleep());
         health.addView(healthImport, params(MATCH, dp(48)));
+        healthImportStatus = text("هنوز واردسازی خواب انجام نشده است.", 11, muted, false);
+        health.addView(healthImportStatus, params(MATCH, WRAP));
         health.addView(text("فقط زمان شروع و پایان خواب خوانده می‌شود. کیفیت و یادداشت‌ها را خودت ثبت می‌کنی. اپ‌های سلامت باید داده را به Health Connect همگام کرده باشند.", 11, muted, false), params(MATCH, WRAP));
         root.addView(health, params(MATCH, WRAP));
 
@@ -120,7 +123,8 @@ public final class NativeSettingsDashboard extends ScrollView {
 
     public void updateState(boolean notificationsAllowed, boolean listenerAllowed, boolean autoJournalEnabled,
                             int queuedNotificationCount, long lastReceivedAt,
-                            String healthState, boolean healthPermissionGranted, boolean healthAutoEnabled) {
+                            String healthState, boolean healthPermissionGranted, boolean healthAutoEnabled,
+                            String healthImportSummary) {
         appNotificationStatus.setText(notificationsAllowed
                 ? "مجوز اعلان‌های برنامه فعال است."
                 : "مجوز اعلان‌های برنامه فعال نیست؛ برای یادآورها فعالش کن.");
@@ -142,6 +146,8 @@ public final class NativeSettingsDashboard extends ScrollView {
 
         healthStatus.setText(healthState == null ? "وضعیت Health Connect مشخص نیست." : healthState);
         healthStatus.setTextColor(healthPermissionGranted ? accent : muted);
+        healthImportStatus.setText(healthImportSummary == null || healthImportSummary.isEmpty()
+                ? "هنوز واردسازی خواب انجام نشده است." : healthImportSummary);
         healthAutoSync.setEnabled(healthPermissionGranted);
         healthAutoSync.setOnCheckedChangeListener(null);
         healthAutoSync.setChecked(healthAutoEnabled);
