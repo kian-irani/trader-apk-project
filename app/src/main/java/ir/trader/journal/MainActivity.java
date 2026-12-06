@@ -200,6 +200,8 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if (hasAccess()) NotificationListenerService.requestRebind(new ComponentName(this, MtListener.class));
+        if (web != null) web.postDelayed(() -> web.evaluateJavascript(
+                "window.TraderApp&&window.TraderApp.refreshSettings&&window.TraderApp.refreshSettings()", null), 250);
     }
 
     private int dp(float value) {
@@ -521,13 +523,6 @@ public class MainActivity extends Activity {
         if (currentSection != root) navigateToSection(root);
         else if (currentSection != 0) navigateToSection(0);
         else super.onBackPressed();
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (web != null) web.postDelayed(() -> web.evaluateJavascript(
-                "window.TraderApp&&window.TraderApp.refreshSettings&&window.TraderApp.refreshSettings()", null), 250);
     }
 
     @Override
