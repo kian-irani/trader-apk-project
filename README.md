@@ -7,7 +7,7 @@
 [![CodeQL](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml)
 [![Latest Preview](https://img.shields.io/github/v/release/kian-irani/trader-apk-project?include_prereleases&label=latest%20preview&color=76B900)](https://github.com/kian-irani/trader-apk-project/releases)
 
-**[فارسی](README.fa.md) · [Web App](https://kian-irani.github.io/trader-apk-project/) · [Android Releases](https://github.com/kian-irani/trader-apk-project/releases) · [Documentation](docs/)**
+**[فارسی](README.fa.md) · [Android Releases](https://github.com/kian-irani/trader-apk-project/releases) · [Documentation](docs/)**
 
 </div>
 
@@ -21,9 +21,9 @@
   <b>PLAN</b> → <b>REMIND</b> → <b>ACT</b> → <b>RECORD</b> → <b>REVIEW</b> → <b>IMPROVE</b>
 </p>
 
-The Android app is a Persian-first, RTL application built with a lightweight Android WebView shell and local web assets. The installable Web/PWA is maintained in this same repository under [web/](web/).
+The product target is a comprehensive **native Android application** with a Persian-first, RTL interface. The current repository baseline is still hybrid and uses WebView for major screens; PHASE 29 is the active plan to build the complete native product. Web/PWA is deferred and is not the Android architecture.
 
-> **Project status:** Active development. Workout planning, session logging, versioned local storage and safe Backup/Restore are implemented and covered by CI. Native Android navigation and overview screens are under review in PR #42; that PR is not merged and physical-device QA remains open. The web PWA is separate and cross-device synchronization is not provided.
+> **Project status:** Native product reset approved. There are no active users or operational data, so the Native data model can be designed cleanly without migration from experimental WebView storage. Existing Hybrid code is a reference only; reuse business logic only after audit and tests.
 
 ## Product preview
 
@@ -136,9 +136,9 @@ The app is intended to remain useful without a donation. If you choose to suppor
 </div>
 
 
-## Web application
+## Platform direction
 
-The canonical browser app is in [`web/`](web/), deployed with GitHub Pages at https://kian-irani.github.io/trader-apk-project/. Android's WebView assets are synchronized from this source. Browser and Android data remain separate; use the in-app backup/export flow to move data. See [Web/PWA documentation](docs/WEB_PWA.md).
+Web/PWA is deferred and is not part of the Native Android product roadmap. Existing `web/` and WebView assets are legacy references only; no new product capability will be built on them.
 
 
 Latest preview: [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1) · [Download APK](https://github.com/kian-irani/trader-apk-project/releases/download/v0.7.0-preview.1/app-debug.apk).
@@ -146,7 +146,7 @@ Latest preview: [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/t
 
 ## Native Android migration status
 
-The Android-first navigation and native overview screens are under review in [PR #42](https://github.com/kian-irani/trader-apk-project/pull/42). Its current head has passing JavaScript, Android Debug, Web PWA and CodeQL workflows. The PR is **not merged**; detailed CRUD and some secondary screens remain in WebView, and physical-device QA is still pending. No new preview release is claimed for this work.
+[PR #42](https://github.com/kian-irani/trader-apk-project/pull/42) adds partial native screens but still depends on WebView for important flows. Direct merge is paused until NATIVE-01 audits what can be reused. No claim of full Native completion or device QA is made.
 
 
 ## Reliable long-running development workflow
