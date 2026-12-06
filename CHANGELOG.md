@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Consolidated agent operating rules into a single operational reference; streamlined the delivery Skill, added a verified Skill index, and documented task-sized commits, evidence-based CI gates and interruption recovery.
 - Added RTEP guidance for checkpointed, recoverable long-running repository work; concise chat reporting; and session recovery from committed GitHub state without reducing task scope.
 
 
