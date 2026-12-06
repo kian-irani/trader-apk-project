@@ -105,3 +105,13 @@
 - Import با journal بازیابی‌پذیر اجرا می‌شود؛ در شکست write، داده قبلی rollback و journal نیمه‌کاره پیش از initialize رابط بازیابی می‌شود.
 - تأیید Restore از دیالوگ داخلی رابط استفاده می‌کند و به `window.confirm` وابسته نیست.
 - ده مجموعه تست JavaScript/Static در CI اجرا می‌شوند؛ Device QA مستقل است.
+
+
+## پوسته Native-first در Android — PR #42 (در حال بازبینی)
+
+- طرح فعلی مهاجرت مرحله‌ای، یک پوسته Android بومی شامل Toolbar و Bottom Navigation پنج‌مقصدی را در بالای منطق و دارایی‌های WebView قرار می‌دهد.
+- صفحات خلاصه Home، Planner، Checklist، Trading و Reports از snapshotهای محدودشده تغذیه می‌شوند؛ برخی CRUDها، ویرایش معاملات/تصاویر و صفحات ثانویه همچنان در WebView باقی می‌مانند.
+- کنترل‌های Planner/Checklist از مسیر persistence موجود استفاده می‌کنند؛ تغییرات Native باید در صورت شکست write rollback شوند.
+- فرم Native فقط journal entry دستی می‌سازد و هیچ عملیات سفارش/پوزیشن MT5 ندارد.
+- اصلاح navigation پس از ذخیره ژورنال: callback موفق به‌جای full `syncNative()` از `TraderApp.navigate(2)` استفاده می‌کند تا تب Trading reset نشود.
+- این معماری در PR #42 پیاده‌سازی شده ولی هنوز ادغام نشده است؛ CI روی کد/تست SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f` موفق است. Device QA و همگام‌سازی branch هنوز gate هستند.
