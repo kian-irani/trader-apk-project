@@ -447,3 +447,16 @@ The first-run wizard visibility bug was fixed: it now overlays the Native Home c
 ## Sleep entry UX correction — 2026-12-06
 
 The Native Settings shortcut to sleep previously attempted to scroll the WebView after a navigation helper had hidden it. PR #42 corrects the route by explicitly revealing editable Home details before scrolling to the sleep form. Manual logging controls (date, bedtime, wake time, reminder, quality and notes) remain WebView-backed; the navigation regression is covered by new static assertions. Exact-head CI and owner device QA are still required.
+
+
+## Source audit priorities — 2026-12-06
+
+The full code/UI/UX review is recorded in `docs/REPOSITORY_AUDIT_2026-12-06.md`. Execution order is risk-based:
+1. P0 Issue #48 — make MT5 Auto Journal explicit opt-in and preserve queued records on disable.
+2. P1 Issue #49 — event dedupe, package allowlist, persistence failure and ambiguous hedged/partial matching.
+3. P1 Issue #50 — Health Connect pagination, timezone/DST and session validation.
+4. P1 Issue #51 — Native trade SL/TP geometry and optional-field contract.
+5. P1 Issue #52 — shared Android/Web design tokens, accessibility and physical-device visual QA.
+6. P2 Issue #53 — PWA cache versioning, navigation-only offline fallback and update lifecycle.
+
+Audit baseline HEAD `b95b02673eff04d8c214f5df215eb264f131b400` passed JS, Web PWA, Android Debug/JUnit/APK and CodeQL workflows. Device QA remains a separate release gate.
