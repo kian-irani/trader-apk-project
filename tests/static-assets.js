@@ -457,3 +457,8 @@ assert.match(nativeSettingsSource, /onAutoJournalChanged/, 'Native Settings Auto
 assert.match(nativeSettingsSource, /onHealthAutoSyncChanged/, 'Native Settings Health auto-sync switch must be actionable');
 assert.match(webHtml, /setMtAutoJournalEnabled:enabled/, 'Native and WebView Auto Journal settings must share one state update');
 assert.match(webHtml, /setHealthConnectAutoSync:enabled/, 'Native and WebView Health auto-sync settings must share one state update');
+
+assert.match(androidShell, /public boolean isAutoJournalEnabled\\(\\)/, 'Native Auto Journal preference must be readable before WebView initialization');
+assert.match(androidShell, /public boolean isHealthAutoSyncEnabled\\(\\)/, 'Native Health auto-sync preference must be readable before WebView initialization');
+assert.match(androidShell, /setAutoJournalEnabledNative\\(enabled\\);/, 'Native settings switch must persist before forwarding to WebView');
+assert.match(androidShell, /setHealthAutoSyncEnabledNative\\(enabled\\);/, 'Native health switch must persist before forwarding to WebView');
