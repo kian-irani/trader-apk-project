@@ -561,7 +561,7 @@
 - [x] AGENTS.md و Skill اجرایی در همین نشست خوانده شدند.
 - [x] Plan، Master Roadmap، Project Status، Features، Architecture، Build/Test، README و Changelog با وضعیت PR #42 تطبیق داده شدند.
 - [x] چهار نتیجه CI برای SHA نهایی PR #42 ثبت شد؛ هیچ ادعای Device QA یا Release جدید اضافه نشد.
-- [ ] ثبت Commit نهایی مستندات و PR مستقل پس از به‌روزرسانی اسناد مرجع.
+- [x] ثبت Commit نهایی مستندات و PR مستقل؛ PR #43 باز است و CI نهایی در حال تکمیل است.
 
 ### وضعیت تحویل جاری
 - Branch مستندات: `docs/2026-12-06-native-ux-status-sync` (مبنای `main`).
