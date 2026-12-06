@@ -91,7 +91,7 @@ public final class NativeTradeEntryDialog {
         EditText note = textField("توضیحات (حداکثر ۳۰۰ نویسه)", 300, true);
         addField(form, "یادداشت", note);
 
-        TextView safety = label("این فرم فقط رکورد ژورنال می‌سازد و هیچ سفارشی به MT5 نمی‌فرستد. Result R خالی یعنی نتیجه در انتظار؛ حجم و قیمت‌ها دستی‌اند و دقت بروکر اعمال نمی‌شود.", 12, accent, true);
+        TextView safety = label("این فرم فقط ژورنال دستی را ثبت می‌کند و هیچ سفارشی به MT5 نمی‌فرستد. Result R خالی یعنی نتیجه در انتظار؛ حجم و قیمت‌ها دستی‌اند و دقت بروکر اعمال نمی‌شود.", 12, accent, true);
         safety.setPadding(0, dp(12), 0, dp(8));
         form.addView(safety, params(-1, -2));
         TextView error = label("", 12, Color.rgb(255, 150, 130), true);
