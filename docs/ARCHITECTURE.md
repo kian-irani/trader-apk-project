@@ -182,3 +182,8 @@ Artifact `TraderJournal-APK` ID `15980692770`, run `47634124189`, expires `2026-
 ## MT5 notification package trust boundary — P1 #49
 
 `MtListener` delegates package acceptance to `MtNotificationPackagePolicy`. Only the official MetaQuotes Android package IDs `net.metaquotes.metatrader5` and `net.metaquotes.metatrader4` are accepted. Broker-branded variants are not accepted by substring or display name; a new package must be independently verified and explicitly added with a regression test. Unit coverage is in `MtNotificationPackagePolicyTest`. Exact-head CI on `14107bab29fc2c34595edf3ba6eb819738f49f8b` passed. This is only the first slice of P1 #49; dedupe, queue failure handling and event reconciliation remain open.
+
+
+## Operational architecture: recoverable agent execution
+
+Repository maintenance follows RTEP. The durable state is GitHub (topic branch, atomic commits, Plan, technical docs, PR and Actions evidence); the chat is an interaction/reporting surface, not the task database or a background worker. Task state transitions are: planned → in progress → checkpointed/committed → validated → completed, with blockers and skipped tests explicitly represented. On reconnect, the agent rehydrates state from the repository and resumes the first incomplete acceptance criterion. Detailed logs and large artifacts stay in GitHub Actions or repository documents; user-facing reports contain only concise status and links. This is an operational workflow, not an application runtime feature.
