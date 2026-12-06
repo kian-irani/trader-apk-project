@@ -134,3 +134,12 @@ CI سبز پیشین روی Commitهای قدیمی‌تر، جایگزین اع
 - این گزارش ممیزی سورس و workflow است، نه تأیید عملکرد روی Samsung Galaxy A53.
 - CI روی HEAD گزارش‌شده در زمان نگارش در حال اجرا بوده است؛ نتایج نهایی Android و CodeQL باید در بخش status ثبت شوند.
 - حذف واقعی Repository ثانویه از طریق اتصال GitHub در دسترس نبود؛ آن مخزن از گردش توسعه خارج شده و حذف نهایی باید از GitHub Settings توسط مالک انجام شود.
+
+
+## وضعیت اصلاح یافته‌های ممیزی — 2026-12-06
+
+- **P0 #48:** اصلاح رضایت صریح Auto Journal، پیش‌فرض خاموش، حفظ صف هنگام OFF و پاک‌سازی تأییدشده در PR #42 پیاده‌سازی شده و روی HEAD `14107bab29fc2c34595edf3ba6eb819738f49f8b` تمام CIها PASS شده‌اند. Issue به‌دلیل QA واقعی دستگاه و بررسی مالک باز است؛ یافته بخش As-Is بالا وضعیت baseline ممیزی است و نباید به‌عنوان وضعیت فعلی کد خوانده شود.
+- **P1 #49:** اولین زیرتسک، allowlist دقیق packageهای رسمی MetaQuotes با تست واحد انجام شده است. سایر موارد dedupe، reconnect replay، queue/storage failure و ambiguity matching همچنان بازند.
+- **CI دقیق HEAD:** JS #47640258623 PASS؛ Web PWA #47640258630 PASS؛ Android Debug/JUnit/APK #47640258571 PASS؛ CodeQL #47640258577 PASS.
+- **Artifact تست:** #15983653065، SHA-256 `58dfa1bc13b05dc870c91312c1caae9c9f8b15379ed2c98a03731d25113ea1f3`؛ این artifact انتشار عمومی نیست.
+- PR #42 باز و ادغام‌نشده است؛ QA فیزیکی Samsung Galaxy A53 انجام نشده است.
