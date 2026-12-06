@@ -1,3 +1,10 @@
+## Unreleased — Native onboarding, settings and permissions (NATIVE-03 merged)
+- Added first-run onboarding and persistent Settings backed by DataStore for timezone, locale preference, units, theme, primary symbol, broker UTC offset and enabled modules.
+- Added a Permission Center that requests Android notification permission only after explicit user action and refreshes permission state on resume.
+- Added Compose UI, domain and DataStore tests. Exact-head PR CI and post-merge main CI/CodeQL passed.
+- MT5 journal consent remains a stored preference only; the NotificationListener stays disabled fail-closed until queue safety, retention and service-side consent enforcement are complete.
+- No physical-device QA or signed production release is claimed.
+
 ## Unreleased — Native data layer foundation (NATIVE-04 complete; merged to main)
 - Added initial Kotlin domain models and repository contracts for planner/status, sleep, habits/logs, app settings and trade journal records.
 - Added Room v1 entities/DAOs/database factory with cascading foreign keys, plus DataStore Preferences for app configuration.

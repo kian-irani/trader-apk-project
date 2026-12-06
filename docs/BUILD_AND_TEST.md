@@ -1,14 +1,16 @@
-## Current validation state — CI stabilization and SYS-01 (2026-12-06)
+## Current validation state — NATIVE-03 merged (2026-12-06)
 
-- PR #63 exact-head CI passed after rerun: Android Debug + Room schema and legacy JavaScript/actionlint both succeeded; PR #63 was squash-merged.
-- Main push after that merge: Kotlin/KSP and Java compilation succeeded, but `testDebugUnitTest` failed because Maven Central returned HTTP 429 while resolving `org.robolectric:nativeruntime-dist-compat:1.0.18`. This was a dependency download failure, not a Kotlin compiler or test assertion failure. See [the main CI run](https://github.com/kian-irani/trader-apk-project/actions/runs/47676135876).
-- SYS-01 adds a GCS Maven Central mirror before Maven Central, with Maven Central retained as fallback. This mitigation remains unverified until the exact PR-head CI passes.
-- Current Android gate: `./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace`.
-- Current Release gate: `./gradlew --no-daemon testDebugUnitTest lintRelease assembleRelease --stacktrace` after secure signing-key validation.
-- Current Preview gate: `./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace`.
-- Shared legacy scripts: `bash scripts/check-legacy-js-syntax.sh` and `bash scripts/test-legacy-js.sh`; the latter runs all ten regression suites for CI, Release and Preview.
-- All Android workflows must use the committed Gradle Wrapper 8.14.8 and Android SDK 36; never install a separate Gradle version in a workflow.
-- SYS-01 adds Domain model validation tests. Compose UI and physical-device tests remain future tasks because the current navigation destinations are placeholders.
+- PR #64 SYS-01 is merged. The GCS Maven Central mirror, explicit Robolectric runtime mirror, shared legacy JS scripts, workflow drift validator, aligned Wrapper/SDK, Room preflight, Android lint and Native safety guard are in main.
+- PR #66 NATIVE-03 is merged. Exact-head PR CI and post-merge main CI passed: Room schema preflight, Native privacy guardrails, Android unit/Compose tests, Android lint, Debug APK, legacy JavaScript regression, workflow consistency validation and actionlint.
+- Post-merge CodeQL passed for Java/Kotlin and JavaScript/TypeScript.
+- The initial NATIVE-03 Compose test failures were test-design defects: field selection depended on node order and save actions were off-screen. Stable semantics tags and explicit scroll-to-action fixed the tests; assertions were retained.
+- Current main runtime: NativeMainActivity is the Compose launcher; Onboarding, Settings and Permission Center are implemented and DataStore-backed. Today, Planner, Checklist, Trading and Reports remain placeholders. Legacy assets remain until NATIVE-14.
+- Current Android gate: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace.
+- Current Release gate: ./gradlew --no-daemon testDebugUnitTest lintRelease assembleRelease --stacktrace after secure signing-key validation.
+- Current Preview gate: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace.
+- Shared legacy scripts: bash scripts/check-legacy-js-syntax.sh and bash scripts/test-legacy-js.sh; the latter runs all ten regression suites for CI, Release and Preview.
+- All Android workflows must use the committed Gradle Wrapper 8.14.8 and Android SDK 36.
+- Physical-device QA, signed production release and real-device permission/alarm/reboot testing are not claimed.
 
 # Build and Test Baseline
 

@@ -6,6 +6,14 @@
 
 کاربر فعال یا داده عملیاتی وجود ندارد؛ مهاجرت LocalStorage/SharedPreferences و Backupهای آزمایشی WebView لازم نیست. مدل داده Native از ابتدا طراحی می‌شود. منطق موجود فقط پس از ممیزی و تست قابل استفاده مجدد است؛ UI وب منتقل نمی‌شود.
 
+## وضعیت قابلیت‌های Native — 2026-12-06
+
+- NATIVE-03 روی main ادغام شده است: first-run onboarding، Settings، Permission Center و ذخیره تنظیمات با DataStore.
+- مجوز اعلان Android فقط پس از اقدام صریح کاربر درخواست می‌شود و وضعیت پس از بازگشت از System Settings refresh می‌شود.
+- رضایت MT5 صرفاً یک preference است؛ NotificationListener در Manifest همچنان disabled fail-closed است و تا تکمیل صف امن، retention، enforcement و تست pipeline فعال نمی‌شود.
+- NATIVE-05 در حال پیاده‌سازی است: Today، Planner، Calendar و Checklist باید از PlannerRepository/Room استفاده کنند.
+- Trading و Reports همچنان به NATIVE-09 و NATIVE-12 موکول‌اند؛ هیچ‌کدام را قابلیت Native کامل فرض نکنید.
+
 ## پشته فنی هدف
 
 - Kotlin-first؛ Jetpack Compose انتخاب مصوب UI طبق ADR-0001 (NATIVE-01).
@@ -74,7 +82,7 @@ The Native :app module now has a first data boundary:
 - DataStore Preferences repository for first-run state and user-configurable app preferences;
 - a lightweight TraderAppContainer to compose repositories without introducing a DI framework.
 
-Room schema export is configured through the Room Gradle Plugin. Schema version 1 is the initial Native schema; no WebView storage migration or destructive fallback is configured. The generated JSON snapshot and exact-head CI remain acceptance gates. Compose screens do not call DAOs directly; UI wiring is deferred to dependent Native feature tasks.
+Room schema export is configured through the Room Gradle Plugin. Schema version 1 is the initial Native schema; no WebView storage migration or destructive fallback is configured. The generated JSON snapshot and exact-head CI remain acceptance gates. Onboarding و Settings از TraderAppContainer و AppSettingsRepository استفاده می‌کنند و مستقیماً DAO را فراخوانی نمی‌کنند. NATIVE-05 باید برای Today/Planner/Checklist از PlannerRepository استفاده کند؛ دسترسی مستقیم UI به DAO ممنوع است.
 
 
 ## Native persistence boundary — implemented (NATIVE-04)
