@@ -1324,3 +1324,26 @@ Final validated SHA: f968456b947b3c39871be8ba6834d8c301ef52a1.
 
 **ریسک/محدوده:** رفع drift دارایی و ناسازگاری متن؛ بدون تغییر Schema، داده کاربر، مجوز یا رفتار MT5.  
 **اقدام بعدی:** اعمال دو اصلاح محدود، بازبینی diff و اعتبارسنجی workflowهای شکست‌خورده روی SHA جدید.
+
+
+## P1-TRADE-51-02 — همسان‌سازی منطق TradeRules بین Web و Android | P1
+
+**وضعیت:** IN_PROGRESS  
+**Branch:** `feat/native-ux-finalization`  
+**مبنای کشف:** `49fcb4b50ed767eec6c4708538a4ab26bcde910d`
+
+### یافته و علت ریشه‌ای
+- هر دو صفحه `web/index.html` و `app/src/main/assets/index.html`، فایل `trade.js` را بارگذاری می‌کنند.
+- `scripts/sync_web_to_android.py` فایل `trade.js` را در فهرست mirror قرار نداده است؛ بنابراین check همگامی حتی این فایل اجرایی را پوشش نمی‌دهد.
+- `web/trade.js` و `app/src/main/assets/trade.js` متفاوت‌اند: قرارداد ردکردن Plan R صفر صریح در Web بر `planRProvided` و در Android بر nullable بودن `planR` متکی است.
+- `tests/trade.js` فقط نسخه Android را بارگذاری می‌کند و تست parity بین دو runtime ندارد.
+
+### معیار پذیرش
+- [ ] منطق canonical در `web/trade.js` با قرارداد تاییدشده Native همسان شود؛ رفتار مقدار خالی، مقدار صفر صریح، بدون TP و نتیجه در انتظار حفظ و مستند شود.
+- [ ] `trade.js` به فهرست دارایی‌های همگام‌سازی اضافه شود تا Web source و Android mirror byte-identical باشند.
+- [ ] تست رگرسیون صریح برای برابری دو فایل و اجرای یکسان قواعد در هر دو runtime اضافه شود.
+- [ ] تست‌های trade و static-assets و چهار Workflow PR روی HEAD نهایی PASS شوند.
+- [ ] Issue #51 فقط پس از اثبات parity و ادغام PR تعیین تکلیف شود؛ Device QA و P0 #48 همچنان مستقل باقی بمانند.
+
+**محدوده:** فقط ماژول قوانین ثبت دستی معامله، sync asset و تست parity؛ بدون تغییر Schema، داده کاربر یا عملیات MT5.  
+**اقدام بعدی:** مقایسه دو فایل، اصلاح نسخه canonical و sync policy، افزودن تست parity و اعتبارسنجی.
