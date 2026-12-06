@@ -130,3 +130,12 @@ Health Connect is the Android aggregation boundary; third-party sources such as 
 
 ### First-run setup
 Onboarding completion and progress must be stored separately from profile values so that skipping a step does not falsely mark a permission as granted. Existing installs must migrate without resetting local data.
+
+
+## Current Settings, onboarding and integrations — 2026-12-06
+
+- First-run onboarding is a local-only, resumable three-step WebView flow displayed within the Android shell. Native toolbar and bottom navigation are hidden while the wizard is active. Existing installs with prior profile/routine data are not forced into the wizard; they can reopen it from Settings.
+- Settings is a separate navigation destination opened by the Native toolbar gear. The Settings content is currently WebView-rendered; it is not yet a standalone Java/Kotlin native screen.
+- Notification permission is requested only after user action. The Android POST_NOTIFICATIONS permission and MetaTrader Notification Listener permission are distinct.
+- MT5 Auto Journal preference is mirrored to Native SharedPreferences. `MtListener` checks the flag before enqueueing notifications and clears pending notifications when the user disables ingestion.
+- Health Connect is not yet integrated. Future sleep import will use the Health Connect aggregator, read-only `READ_SLEEP`, local storage, and source/timezone provenance; manual sleep entry remains fallback. See Issue #46.
