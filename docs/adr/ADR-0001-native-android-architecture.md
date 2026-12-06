@@ -93,7 +93,8 @@ Manifest فعلی شامل INTERNET، POST_NOTIFICATIONS، VIBRATE، RECEIVE_BOO
 | Gradle | 8.14.8 | آخرین Patch خط 8.x؛ maintenance-only با دریافت اصلاحات امنیتی/بحرانی؛ انتخاب برای ماندن در شاخه سازگار Kotlin 2.3 |
 | Android Gradle Plugin | 8.13.2 | Patch خط 8.13؛ R8 8.13.19 از Kotlin 2.3 پشتیبانی می‌کند؛ سازگاری دقیق Build در NATIVE-02 باید تأیید شود |
 | Kotlin Gradle Plugin | 2.3.0 | نسخه استفاده‌شده در PR #42؛ Gradle 8.14.8 در بازه پشتیبانی KGP است؛ ترکیب دقیق با AGP 8.13.2 باید در CI تأیید شود |
-| Compose Compiler Plugin | 2.3.0 | هم‌نسخه Kotlin |\n| Compose UI Libraries | 1.11.4 stable line | آخرین خط پایدار پیش از الزام compileSdk 37 در Compose 1.12.0؛ BOM دقیق در NATIVE-02 تأیید شود |
+| Compose Compiler Plugin | 2.3.0 | هم‌نسخه Kotlin |
+| Compose UI Libraries | 1.11.4 stable line | آخرین خط پایدار پیش از الزام compileSdk 37 در Compose 1.12.0؛ BOM دقیق در NATIVE-02 تأیید شود |
 | compileSdk | 36 | برای پشتیبانی از API 36 و وابستگی Health Connect 1.1.0 استفاده‌شده در PR #42 |
 | targetSdk | 36 | حداقل هدف انتشار جدید در Google Play از 31 اوت 2026 |
 | minSdk | 26 | حفظ کف پشتیبانی فعلی؛ تغییر فقط با نیاز محصول و بررسی دستگاه‌ها |

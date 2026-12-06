@@ -13,7 +13,7 @@
 - CodeQL #47655950373 — PASS
 - Physical-device QA — NOT RUN / owner validation pending.
 
-**PR #55 latest validated head before this toolchain update:** 74572c829732d0724164692ab6adb9d8867f9666; Android Debug run #47661311838 PASS, JavaScript Tests run #47661311907 PASS, CodeQL workflow #47661311850 PASS. This update selects Gradle 8.14.8 / AGP 8.13.2 and the Compose 1.11.4 stable line; recheck all required PR checks on its resulting HEAD.
+**PR #55 latest validated head before this Markdown cleanup:** 1f324ab1b703ea4a08330497d3cf58911bfaf6a8; Android Debug run #47661804292 PASS, JavaScript Tests run #47661804236 PASS, CodeQL workflow #47661804420 PASS. This cleanup only restores intended Markdown line breaks; recheck all required PR checks on its resulting HEAD.
 
 **Release constraint:** Google Play requires target API 36 or higher for new apps and app updates from 2026-08-31. targetSdk 34 on PR #42 is therefore not a public-release target. See [ADR-0001](adr/ADR-0001-native-android-architecture.md).
 
@@ -35,7 +35,9 @@
 - Habit helper tests: `node tests/habits.js`
 - Workout helper tests: `node tests/workouts.js`
 - Workout UI parser tests: `node tests/workout-ui.js`
-- Workout storage tests: `node tests/workout-store.js`\n- Backup/Restore tests: `node tests/backup.js`\n- Static HTML/CSS structure checks: `node tests/static-assets.js`
+- Workout storage tests: `node tests/workout-store.js`
+- Backup/Restore tests: `node tests/backup.js`
+- Static HTML/CSS structure checks: `node tests/static-assets.js`
 - Android Debug APK: `gradle --no-daemon clean assembleDebug` (preview version name can be set with `APP_VERSION_NAME`; CI `versionCode` uses global `GITHUB_RUN_ID` to remain unique across workflows).
 - Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration; GitHub Release workflow is manual-only).
 

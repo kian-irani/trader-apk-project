@@ -8,7 +8,7 @@
 - main در زمان ممیزی هنوز Java + WebView با compileSdk 35 و targetSdk 34 است؛ Gradle Wrapper نیز موجود نیست.
 - PR #42 باز و ادغام‌نشده است؛ CI چهارگانه روی HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e موفق است، اما PR هنوز Hybrid/WebView-backed است و Device QA ندارد.
 - PR #23 باز و ادغام‌نشده است؛ فقط مدل JavaScript تمرین را توسعه می‌دهد و GitHub در زمان ممیزی mergeable=false گزارش می‌کند.
-- PR #55 مستندات تصمیم Native و ADR را نگهداری می‌کند؛ آخرین HEAD کاملاً اعتبارسنجی‌شده پیش از این Commit برابر 74572c829732d0724164692ab6adb9d8867f9666 بود و Android Debug #47661311838، JavaScript #47661311907 و CodeQL #47661311850 همگی PASS شدند. این Commit Toolchain/Compose line را بازبینی می‌کند؛ CI آن باید روی HEAD جدید بررسی شود.
+- PR #55 مستندات تصمیم Native و ADR را نگهداری می‌کند؛ آخرین HEAD کاملاً اعتبارسنجی‌شده پیش از این Commit برابر 1f324ab1b703ea4a08330497d3cf58911bfaf6a8 بود و Android Debug #47661804292، JavaScript #47661804236 و CodeQL #47661804420 همگی PASS شدند. این Commit فقط شکست‌های Markdown را اصلاح می‌کند؛ CI آن باید روی HEAD جدید بررسی شود.
 - Issue #48 اصلاحات کد opt-in و حفظ صف را در PR #42 دریافت کرده، اما هنوز باز است تا QA مالک محصول انجام شود. Issueهای #49 تا #52 باز و در تسک‌های Native مربوط پیگیری می‌شوند؛ #53 مربوط به PWA Deferred است.
 - NATIVE-01 Done؛ تسک بعدی NATIVE-02: افزودن Gradle Wrapper 8.14.8، AGP 8.13.2، Kotlin/Compose 2.3.0 و Compose 1.11.4 foundation، Theme، RTL و Navigation بومی.
 
