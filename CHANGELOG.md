@@ -171,3 +171,12 @@ undefined
 - Previous HEAD `e354f340...` passed JavaScript `47635919887`, Android Debug/JUnit/APK `47635919934`, Web PWA `47635919932` and CodeQL `47635919941`.
 - Those runs predate the sleep-navigation and static-test commits. Exact-head CI for the latest branch commit is still pending; no new APK or Preview release is claimed.
 - Physical-device QA remains pending.
+
+
+### Full repository audit and prioritized remediation — 2026-12-06
+
+- Added `docs/REPOSITORY_AUDIT_2026-12-06.md` with code, Android/Web UX, MT5, Health Connect, PWA, security and CI findings.
+- Added actionable backlog Issues #48–#53 and ranked them P0/P1/P2 in `docs/PLAN.md`.
+- Fixed the sleep-navigation static regression assertions to test executable navigation code and actual DOM selector wiring; final JS suite passed.
+- Exact audit HEAD passed JavaScript, Web PWA, Android Debug/JUnit/APK and CodeQL workflows.
+- P0 Auto Journal opt-in/queue preservation and physical-device QA remain open; no Preview/Production release is claimed.
