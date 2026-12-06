@@ -69,3 +69,14 @@ All notable project changes are recorded here. Preview builds are not production
 - [GitHub prerelease](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1), artifact ID `15963113462`.
 - Unsigned Debug APK for preview/testing only; not a production-signed release.
 - Workout reminders and physical-device QA remain open.
+
+
+## Unreleased — Native Android UX follow-up (PR #42; not merged)
+
+### Fixed
+- Preserve the Trading destination after a successful Native manual journal save. The save callback no longer invokes the initial full Native sync that reset the active section to Home.
+- Add a static regression assertion covering the post-save navigation behavior.
+
+### Validation
+- HEAD `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`: JavaScript Tests run `47627119581` PASS; Web PWA run `47627119527` PASS; Android Debug `47627119548` and CodeQL `47627119508` pending at documentation time.
+- PR #42 remains open; physical-device QA is pending. No new preview release is claimed.
