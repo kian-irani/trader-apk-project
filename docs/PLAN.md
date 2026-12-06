@@ -622,7 +622,7 @@
 - [x] بازنویسی Skill تحویل با مراحل اجرایی، معیارهای Done، اعتبار شواهد، اندازه تسک، بازیابی و قواعد batch/commit.
 - [x] ایجاد فهرست واقعی Skills در .github/skills/README.md؛ فقط Skillهای موجود و بررسی‌شده ثبت شوند.
 - [x] اتصال راهنمای عملیات به README و Build/Test؛ حذف تکرارهای غیرضروری بدون حذف الزامات.
-- [ ] بازخوانی فایل‌های تغییرکرده، بررسی لینک‌ها و اجرای CI روی HEAD جدید PR.
+- [x] بازخوانی فایل‌های تغییرکرده و بررسی مسیر لینک‌های نسبی انجام شد؛ CI روی آخرین HEAD هنوز شواهد جدید ارائه نکرده و باید پیش از Merge دوباره بررسی شود.
 
 **معیار پذیرش:** هر الزام مرجع مشخص داشته باشد؛ چرخه شروع/اجرا/اعتبارسنجی/Commit/گزارش/بازیابی بدون ابهام باشد؛ قوانین گزارش‌دهی با آستانه سه تسک تعارض نداشته باشند؛ Skillها جعل یا خودکاربارگذاری‌شده فرض نشوند؛ هیچ تست یا کار محصولی برای کاهش بار چت حذف نشود.
 **محدوده:** فقط قوانین، Skillها و مستندات عملیات ایجنت؛ بدون تغییر کد اپ.
@@ -639,3 +639,16 @@
 - CI on preceding documentation head d791246e8ba9f9e19286bf3cd38b0696aef90892: JavaScript run 47642753206, Android Debug run 47642753189, CodeQL run 47642753227 — running when checked; do not mark PASS until completed on the latest PR head.
 - Runtime/product tests and physical-device QA were not run; this is a documentation-only change.
 - Next action: wait for all required checks on the final PR #54 head, inspect any failed job/log, then update this handoff with exact final SHA and results. Merge only after required checks pass; verify main CI after merge.
+
+
+### تکمیل مستندات و وضعیت اعتبارسنجی — AGENT-OPS-02
+- [x] AGENTS.md از نسخه کامل مرجع بازیابی شد؛ قوانین CI، ایمنی محصول، حریم خصوصی و کیفیت UI حفظ شده‌اند و فقط RTEP به مرجع عملیاتی واحد ارجاع می‌دهد.
+- [x] Skill تحویل بازنویسی شد؛ مراحل شروع نشست، حلقه تسک، معیار Done، اعتبار CI روی SHA دقیق، گزارش‌دهی، Commit اتمیک و بازیابی روشن هستند.
+- [x] docs/AGENT_OPERATIONS.md ایجاد شد و .github/skills/README.md فهرست واقعی Skill موجود را ثبت می‌کند.
+- [x] README.md، docs/BUILD_AND_TEST.md، docs/PROJECT_STATUS.md و CHANGELOG.md به‌روزرسانی شدند.
+- [x] فایل‌های تغییرکرده از Branch دوباره خوانده شدند؛ مسیرهای لینک نسبی جدید با ساختار پوشه‌ها تطبیق داده شدند.
+- [ ] CI نهایی روی HEAD فعلی PR #54؛ بررسی‌های قبلی روی SHAهای قدیمی‌تر موفق/در حال اجرا بودند و برای HEAD فعلی معتبر نیستند.
+- Runtime تست اپ و Device QA اجرا نشدند؛ تغییرات این تسک صرفاً قوانین و مستندات‌اند.
+- Branch: docs/resilient-session-execution-2026-12-06; PR #54 باز و ادغام‌نشده.
+- آخرین Commit ثبت‌شده پیش از این به‌روزرسانی Plan: 82669565bff441036292bae8f1aa15449a4810f9.
+- اقدام بعدی: وضعیت head واقعی PR #54 و Actions را دوباره بررسی کن؛ در صورت نبود run روی HEAD، از مسیر مجاز GitHub Actions آن را اجرا کن یا از مالک مخزن بخواه یک commit عادی روی branch push کند؛ تا سبزشدن checkهای الزامی ادغام نکن.
