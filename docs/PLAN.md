@@ -617,10 +617,11 @@
 ## PHASE 28.4 — بازیابی GitHub Pages پس از انتخاب GitHub Actions | P0
 
 - [x] بررسی لاگ Deploy و شناسایی خطای ریشه‌ای: `configure-pages@v5` با `enablement: true` تلاش می‌کرد Pages site را با توکن Workflow بسازد؛ API به علت نداشتن مجوز Administration این اتصال، ایجاد سایت را رد کرد.
-- [ ] حذف تلاش خودکار برای ایجاد/فعال‌سازی Pages site از Workflow؛ Workflow باید از تنظیمی که مالک مخزن در Settings ذخیره کرده استفاده کند.
-- [ ] اجرای CI روی PR و ادغام پس از سبزشدن تمام بررسی‌ها.
-- [ ] تأیید اجرای Deploy روی main؛ بررسی URL عمومی، HTTP status، Manifest، Service Worker و assetها.
-- [ ] اگر Pages site هنوز وجود نداشت، گزارش دقیق اقدام دستی لازم در Settings → Pages و توقف ادعای انتشار تا انجام آن.
-**شاهد اولیه:** Deploy run `47581287425` روی main SHA `f0f2f707ca1584320106783df44defd756a54477`؛ asset parity و JS syntax موفق، `configure-pages` با `Not Found` و `Resource not accessible by integration` شکست خورد؛ upload/deploy اجرا نشدند.
+- [x] حذف تلاش خودکار برای ایجاد/فعال‌سازی Pages site از Workflow؛ PR #36 با حذف `enablement: true` ادغام شد (Commit `0ae83ae29c440ab45f24de20d720bbfa22e0a5cd`).
+- [x] اجرای CI روی PR و ادغام پس از سبزشدن تمام بررسی‌ها؛ PR #36: JavaScript `47585627800` PASS، Android Debug `47585627799` PASS، CodeQL `47585627790` PASS؛ ادغام در main انجام شد.
+- [x] اجرای Deploy روی main موفق شد؛ run `47586006365`، artifact `15960486807`، source SHA `0ae83ae29c440ab45f24de20d720bbfa22e0a5cd`؛ لاگ Actions وجود `index.html`، `manifest.webmanifest`، `sw.js` و assetهای JS را در بسته تأیید می‌کند؛ URL محیط: https://kian-irani.github.io/trader-apk-project/.
+- [ ] تأیید HTTP status و دریافت واقعی صفحه/Manifest/Service Worker از یک مرورگر عمومی؛ ابزار مرورگر فعلی URL را باز نکرد، بنابراین دسترسی بیرونی هنوز مستقل تأیید نشده است.
+- [x] Pages site از تنظیم موجود Repository Settings استفاده کرد و Deploy موفق شد؛ اقدام دستی دیگری برای ایجاد Site لازم نشد.
+**شواهد:** شکست اولیه run `47581287425` روی `f0f2f707ca1584320106783df44defd756a54477`؛ اصلاح PR #36؛ اجرای موفق PR CI و Deploy run `47586006365` روی `0ae83ae29c440ab45f24de20d720bbfa22e0a5cd`. Deploy artifact ID `15960486807` و SHA-256 آرشیو `6b71bb27a31247afd40f57301974436aee9d61ce6b870ef063a5b14b68405da5`. JavaScript CI run `47586006375` و Android Debug run `47586006642` نیز PASS؛ CodeQL run `47586006437` هنگام ثبت این گزارش هنوز در حال اجرا بود.
 **فایل‌ها:** `.github/workflows/deploy-web.yml` و `docs/PLAN.md`.
 **معیار پذیرش:** اجرای Deploy سبز و URL واقعی وب‌سایت از بیرون قابل دسترسی باشد؛ Web PWA Validation به‌تنهایی معیار انتشار نیست.
