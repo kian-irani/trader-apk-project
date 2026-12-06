@@ -2,7 +2,6 @@ package ir.trader.journal.data.local
 
 import android.content.Context
 import androidx.room.*
-import ir.trader.journal.data.local.entity.*
 import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "planner_tasks", indices = [Index(value = ["scheduledDateEpochDay"]), Index(value = ["isEnabled"])])
