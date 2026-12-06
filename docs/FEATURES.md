@@ -1,5 +1,10 @@
 # فهرست قابلیت‌ها
 
+## تفسیر وضعیت با هدف Native — 2026-12-06
+
+قابلیت‌های موجود در WebView/JavaScript صرفاً نمونه یا منطق فعلی هستند و تحویل Native محسوب نمی‌شوند. مقصد همه قابلیت‌ها Native Android است؛ WebView/PWA خارج از مسیر اصلی‌اند. کاربر فعال/داده عملیاتی وجود ندارد، پس migration از storage آزمایشی WebView لازم نیست. هر ماژول فقط پس از پیاده‌سازی و تست واقعی Native به وضعیت «موجود» تغییر می‌کند.
+
+
 این فهرست بین وضعیت فعلی کد و هدف محصول تمایز می‌گذارد. وجود یک عنوان در این سند به‌معنای کامل‌بودن یا تست‌شدن آن قابلیت نیست.
 
 راهنمای وضعیت:
@@ -11,8 +16,8 @@
 
 | قابلیت | وضعیت | یادداشت |
 |---|---|---|
-| پوسته Android و WebView | موجود در کد | `MainActivity` |
-| پل JavaScript/Java | موجود در کد | باید مرز امنیتی آن بررسی شود |
+| پوسته Android فعلی | موجود؛ Legacy/Hybrid | مقصد، پوسته Native مستقل است |
+| پل JavaScript/Java | موجود؛ Legacy | در معماری نهایی حذف می‌شود |
 | ذخیره‌سازی محلی | موجود در کد | ساختار و مهاجرت داده نیازمند ممیزی |
 | پشتیبان و بازیابی | موجود در کد؛ CI سبز | Backup نسخه‌بندی‌شده، allowlist، validation، حفظ داده ورزش در legacy backup، Import اتمیک، journal، rollback و recovery؛ QA واقعی Restore روی گوشی باز است |
 | رابط ماژولار | برنامه‌ریزی‌شده | ابتدا نقشه‌برداری، سپس استخراج تدریجی |
@@ -107,3 +112,23 @@
 |---|---|---|
 | بازیابی کارهای طولانی پس از قطع نشست (RTEP) | سیاست مستندشده | Checkpoint در Plan، Commitهای اتمیک، handoff دقیق و گزارش کوتاه؛ تضمین‌کننده رفع Crash خود اپ ChatGPT نیست |
 | فهرست مهارت‌های مخزن | ممیزی‌شده | تنها Skill تأییدشده: `.github/skills/github-project-phase-delivery/SKILL.md`; کشف Skillهای جدید در شروع نشست الزامی است |
+
+
+## Backlog قابلیت‌های Native
+
+| حوزه | وضعیت Native | Task |
+|---|---|---|
+| Foundation و Design System | برنامه‌ریزی‌شده | NATIVE-01/02 |
+| Onboarding، Settings، Permission Center | برنامه‌ریزی‌شده | NATIVE-03 |
+| Domain، Room، DataStore و Repository | برنامه‌ریزی‌شده | NATIVE-04 |
+| Dashboard، Planner، Calendar و Checklist | برنامه‌ریزی‌شده | NATIVE-05 |
+| Routine، Sleep، Habits و Reminder Engine | برنامه‌ریزی‌شده | NATIVE-06 |
+| Fitness، آب/تغذیه، Study/Focus | برنامه‌ریزی‌شده | NATIVE-07 |
+| Tasks، Events و Finance | برنامه‌ریزی‌شده | NATIVE-08 |
+| Trading، Risk و Journal | برنامه‌ریزی‌شده | NATIVE-09 |
+| MT5 Listener فقط‌خواندنی | برنامه‌ریزی‌شده؛ منطق قبلی نیازمند ممیزی | NATIVE-10 |
+| Backup/Restore و Import/Export | برنامه‌ریزی‌شده | NATIVE-11 |
+| Reports و Weekly Review | برنامه‌ریزی‌شده | NATIVE-12 |
+| Security، Accessibility، Performance و QA | برنامه‌ریزی‌شده | NATIVE-13 |
+| حذف WebView از Runtime | برنامه‌ریزی‌شده | NATIVE-14 |
+| Native Preview/Release Candidate | برنامه‌ریزی‌شده | NATIVE-15 |
