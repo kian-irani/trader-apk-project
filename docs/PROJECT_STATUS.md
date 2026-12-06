@@ -193,13 +193,13 @@
 - CI روی head `08e922b0462c260c69b4ef9a7b75d6b95cbe93c2`: JavaScript Tests `47584956109` PASS؛ Web PWA `47584956173` PASS؛ Android Debug APK `47584956106` PASS؛ CodeQL `47584956097` PASS برای هر دو زبان.
 - Artifact آزمون Android: `15959014504`. PR #33 باز و Draft است. Device QA واقعی انجام نشده و باید قبل از اعلام تکمیل تجربه Native انجام شود.
 
-## مشکل فعال — وب‌سایت GitHub Pages در دسترس نیست (2026-12-06)
+## رخداد تاریخی — ایجاد اولیه GitHub Pages ناموفق بود؛ وضعیت بعدی اصلاح شد (2026-12-06)
 
 - کاربر تنظیم Build and deployment را روی GitHub Actions تغییر داده است؛ بااین‌حال دسترسی عمومی وب هنوز برقرار نیست.
 - Workflow `.github/workflows/deploy-web.yml` فعال است و روی Push به `main` اجرا می‌شود؛ تغییرات شاخه PR به‌تنهایی سایت را Deploy نمی‌کنند.
 - آخرین اجرای Deploy روی main با Run ID `47581287425` و Source SHA `f0f2f707ca1584320106783df44defd756a54477` شکست خورد.
 - مراحل همگام‌سازی 11 asset و بررسی syntax موفق بودند؛ شکست دقیقاً در `actions/configure-pages@v5` رخ داد: «Get Pages site failed: Not Found» و سپس «Create Pages site failed: Resource not accessible by integration»؛ Upload/Deploy به همین دلیل Skip شدند.
-- نتیجه: فعال بودن Workflow و تنظیم Source به GitHub Actions به‌تنهایی اثبات نمی‌کند Pages site ساخته شده یا Deploy انجام شده است. توکن GitHub App/اتصال فعلی اجازه ساخت اولیه Pages site را ندارد. باید وضعیت واقعی Pages site و مجوز/ایجاد اولیه آن رفع شود؛ تا آن زمان URL وب قابل تحویل نیست.
+- نتیجه تاریخی: در آن اجرا، configure-pages نتوانست site اولیه را بسازد. پس از اصلاح تنظیمات و ادغام PR #40، Deploy Pages روی main با run 47592366686 موفق شد؛ بررسی HTTP/مرورگر واقعی همچنان pending است.
 - تسک P0 بازیابی Pages در `docs/PLAN.md` ثبت شد. Web PWA Validation موفق، جایگزین تست دسترسی HTTP به سایت عمومی نیست.
 
 
@@ -207,7 +207,7 @@
 
 - شاخه فعال: `feat/android-native-ux-redesign`؛ PR #33 باز و Draft است، ادغام نشده.
 - آخرین head کد پیش از همگام‌سازی اسناد: `6eb981652caa9ef34c7332f448bbcf98e1897049`.
-- مقصدهای Home، Planner، Checklist، Trading و Reports با کلاس‌های Android View پیاده شده‌اند؛ هر پنج نما snapshot فقط‌خواندنی دریافت می‌کنند.
+- مقصدهای Home، Planner، Checklist، Trading و Reports با کلاس‌های Android View پیاده شده‌اند؛ Home/Trading/Reports خلاصه‌های فقط‌خواندنی‌اند و Planner/Checklist کنترل بومی متصل به handlerهای موجود WebView دارند.
 - کلاس‌های جدید این ادامه: `NativeChecklistDashboard.java`، `NativeTradingDashboard.java` و `NativeReportsDashboard.java`.
 - `MainActivity.java` مقصدهای Native را به پنج مقصد Bottom Navigation متصل می‌کند؛ Back از فرم‌های WebView به داشبورد همان مقصد بازمی‌گردد.
 - Bridgeها: `dashboard`, `planner`, `checklist`, `trading`, `reports`؛ payloadها محدود و صرفاً نمایشی‌اند. هیچ عملیات سفارش MT5 اضافه نشده است.
@@ -216,7 +216,7 @@
 - Static regression assertions برای route، Bridge، Back، سقف payload، داده زنده و parity اضافه شده‌اند.
 - **CI روی HEAD فعلی اجرا/ثبت نشده:** check-runs برای SHA بالا صفر است. آخرین اجراهای سبز روی head قدیمی‌تر `a5a6a0dfa3a79ab18411fc77cffb2dcd0f419f98` بوده‌اند و این تغییرات را پوشش نمی‌دهند.
 - **Device QA انجام نشده:** نصب/ارتقا، RTL، اندازه کوچک، scrolling، touch target، Back، دسترس‌پذیری و حفظ داده باید روی Emulator یا گوشی ثبت شوند.
-- شاخه PR عنوان زیرصفحه «گزارش» را به «آمار» تفکیک کرده؛ اما main هنوز نسخه تکراری دارد و وب عمومی نیز به‌دلیل Deploy Pages ناموفق هنوز تأیید نشده است.
+- PR #40 ادغام شده و عنوان زیرصفحه «گزارش» به «آمار» تغییر کرده است؛ H2ها نیز متمایز شده‌اند. Deploy Pages PASS است؛ بررسی HTTP مستقل pending است.
 - هیچ نسخه Preview جدیدی از این head منتشر نشده است.
 
 
@@ -240,4 +240,13 @@
 - Commitهای کد: e00f601ff6c6593b963546ebbd4de6f95235a6ad (JS)، 5d59643f9b344538f3186d85c7bbfd48ebdc6e1a (MainActivity)، 830c477b132bf3773f32f5c5ff090b30611df56c (Native Planner).
 - Commit تست static: c48b0bb60dfac766e43387c581b8af111b8b7149.
 - CI روی head فعلی PR #33 و Device QA هنوز pending است.
+
+
+## آخرین وضعیت یکپارچه پروژه — 2026-12-06
+
+- PR #40 ادغام شده؛ اصلاح سربرگ‌ها در main است و Pages workflow با run 47592366686 موفق شده است. HTTP واقعی هنوز جداگانه تأیید نشده.
+- PR #39 (Backup/Restore) در حال همگام‌سازی/اعتبارسنجی است؛ PR #33 (Native UX) باید پس از آن با main به‌روزرسانی شود تا workout-store، Backup و دستورالعمل‌های جدید حفظ شوند.
+- PR #33 شامل پنج داشبورد Native است؛ Planner و Checklist اکنون کنترل تکمیل بومی دارند که از مسیر handlerهای WebView/localStorage موجود کار می‌کنند. Home، Trading و Reports فعلاً خلاصه‌های فقط‌خواندنی‌اند.
+- هیچ Native storage مستقل یا عملیات سفارش MT5 اضافه نشده است.
+- CI روی head فعلی PR #33 و Device QA هنوز pending است؛ تا آن زمان هیچ APK جدید/Release نهایی ادعا نمی‌شود.
 
