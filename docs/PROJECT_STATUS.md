@@ -244,3 +244,18 @@ No new code has been shipped for these requests yet. Plan-first acceptance crite
 The Native UX branch now includes a first-run welcome wizard, a dedicated Settings destination, and Settings-based MT5 Auto Journal controls. The wizard is resumable and editable from Settings; existing installations are not forced through onboarding. Android notification permission is no longer requested automatically at launch. MT5 Notification Listener permission and the in-app ingestion switch are separate; disabling Auto Journal prevents new notification collection.
 
 Validation on `b80ac0557281798988c6655e559d100abe8ec625`: JavaScript `47630706580` PASS, Android Debug `47630706582` PASS, Web PWA `47630706558` PASS, CodeQL `47630706566` PASS. Test APK artifact ID `15978833930` expires 2026-12-20; it is not a public release. PR #42 remains open; device QA is pending. Health Connect sleep import is not implemented yet (Issue #46).
+
+
+## Health Connect sleep import — implementation status
+
+| Capability | Status | Notes |
+|---|---|---|
+| Health Connect availability and permission status | Implemented in open PR #42 | READ_SLEEP only |
+| User-triggered 30-day sleep import | Implemented in open PR #42 | SleepSessionRecord only |
+| Provenance and deduplication | Implemented in open PR #42 | source ID/package, timestamps, offsets, overlap checks |
+| Preserve manual data | Implemented in open PR #42 | existing manual record is not overwritten |
+| Background/automatic sync | Not implemented | import remains explicit/user-triggered |
+| Multiple sleep sessions per date | Current model limitation | one primary session per app date; conflicts reported |
+| Device QA | Pending | requires Health Connect and a source app synced to it |
+
+Health Connect reads from its shared on-device store. Apps such as Samsung Health are visible only if they write/sync compatible sleep records into Health Connect. Sleep quality and notes remain self-reported.
