@@ -28,6 +28,16 @@ public class MtNotificationDeduplicatorTest {
         assertNotEquals(first, nextEvent);
     }
 
+    @Test public void distinctOrderModificationsAreNotCollapsed() {
+        String firstText = "'12345678' : modified order #396926377 sell 0.02 BTCUSD at market sl: 43800.00";
+        String secondText = "'12345678' : modified order #396926377 sell 0.02 BTCUSD at market sl: 43700.00";
+        String first = MtNotificationDeduplicator.fingerprint(MT5, "Broker-Demo",
+                "key-one", 1, "", 1000L, firstText);
+        String second = MtNotificationDeduplicator.fingerprint(MT5, "Broker-Demo",
+                "key-two", 2, "", 90000L, secondText);
+        assertNotEquals(first, second);
+    }
+
     @Test public void genericEventsUseAndroidNotificationIdentityAndPayload() {
         String first = MtNotificationDeduplicator.fingerprint(MT5, "Broker-Demo",
                 "key", 7, "tag", 1000L, "'12345678' : position buy 0.10 XAUUSD modified");
