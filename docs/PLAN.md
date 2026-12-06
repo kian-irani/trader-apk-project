@@ -686,6 +686,14 @@
 
 ## PHASE 29 — ساخت اپلیکیشن جامع Native Android | P0 — فاز فعال
 
+### GIT-01 — سیاست Branch و یکپارچه‌سازی main | P2
+- [x] `main` تنها مرجع رسمی محصول، ادغام و Release باشد؛ Branchهای موضوعی فقط کوتاه‌مدت و محدود به یک Task باشند.
+- [x] تغییرات فقط از طریق PR و Squash Merge وارد main شوند؛ Commit مستقیم به main ممنوع بماند.
+- [x] حذف خودکار Branch فقط پس از Merge موفق PR فعال شود؛ Branchهای unmerged یا دارای کار منحصربه‌فرد حذف نشوند.
+- [ ] ممیزی Branchهای قدیمی؛ فقط Branchهای fully merged و فاقد PR باز/کار منحصربه‌فرد قابل حذف‌اند.
+- **وضعیت:** In Progress تا ممیزی ایمن Branchهای قدیمی؛ سیاست جدید تثبیت شده است.
+- **اعتبارسنجی:** بررسی Workflow و تأیید اجرای واقعی پس از اولین PR merge‌شده.
+
 ### اصول
 - Kotlin-first و Jetpack Compose انتخاب پیش‌فرض‌اند؛ ADR در NATIVE-01 نسخه‌های سازگار را از روی Gradle/AGP/JDK/SDK واقعی تثبیت می‌کند.
 - Navigation بومی؛ معماری سبک Presentation/Domain/Data/Platform؛ Room برای داده ساختاریافته، DataStore برای تنظیمات و Android APIs برای اعلان/آلارم/فایل/مجوز.
@@ -696,7 +704,7 @@
 | Task ID | کار | اولویت | وضعیت | معیار پذیرش |
 |---|---|---:|---|---|
 | NATIVE-01 | ممیزی Android/Gradle/Manifest/PRها و ثبت ADR | P0 | Done | ADR-0001 ثبت شد؛ toolchain و محدودیت SDK مستند؛ پشته Native و لایه‌بندی تصمیم‌گیری؛ فهرست reuse/rewrite/defer؛ PR #42/#23 ارزیابی |
-| NATIVE-02 | Native foundation و Design System | P0 | Ready | Gradle Wrapper 8.14.8؛ AGP 8.13.2؛ Kotlin/Compose Compiler 2.3.0؛ BOM متناظر با Compose 1.11.4 و compileSdk36؛ Theme/typography، RTL و Navigation؛ Build و smoke test |
+| NATIVE-02 | Native foundation و Design System | P0 | In Progress | Wrapper 8.14.8 با checksum؛ AGP 8.13.0 (سقف رسمی KGP 2.3.0)؛ Kotlin/Compose Compiler 2.3.0؛ Compose BOM 2026.06.01؛ SDK 36؛ Activity Compose 1.13.0 و Navigation 2.10.2؛ Theme/typography فارسی، RTL و Navigation؛ Build و تست مسیرها |
 | NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Backlog | خوشامدگویی، تنظیمات اولیه و قابل تغییر، فعال‌سازی ماژول‌ها، timezone/locale/units و مدیریت مجوزهای denied/revoked |
 | NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Backlog | مدل‌ها و روابط، constraints، schema versioning، DAO/repository و CRUD/transaction tests |
 | NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | Backlog | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
@@ -723,7 +731,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-0
 ### وضعیت
 - NATIVE-01 — Done؛ ADR در docs/adr/ADR-0001-native-android-architecture.md ثبت شد.
 - تصمیم محصول: Native Android مستقل؛ WebView/PWA از مسیر محصول خارج است؛ داده عملیاتی و کاربر فعال وجود ندارد و migration از storage آزمایشی لازم نیست.
-- NATIVE-02 — Ready؛ اولین اقدام: افزودن Gradle Wrapper نسخه 8.14.8 با checksum، استفاده از AGP 8.13.2، فعال‌سازی Kotlin 2.3.0 و Compose Compiler Plugin هم‌نسخه، انتخاب BOM متناظر با Compose 1.11.4 برای compileSdk36، سپس Compose Foundation/Material و Theme/RTL پایه، بدون ایجاد ماژول اضافی.
+- NATIVE-02 — Ready؛ اولین اقدام: افزودن Gradle Wrapper نسخه 8.14.8 با checksum، استفاده از AGP 8.13.0 (سازگار رسمی با KGP 2.3.0)، فعال‌سازی Kotlin 2.3.0 و Compose Compiler Plugin هم‌نسخه، استفاده از Compose BOM 2026.06.01 برای نسخه پایدار Compose 1.11.4، سپس Compose Foundation/Material و Theme/RTL پایه، بدون ایجاد ماژول اضافی.
 
 ### شواهد Toolchain
 - main: AGP 8.13.0، Gradle 8.13 در CI، JDK 17، compileSdk 35، targetSdk 34، minSdk 26، Java، بدون Kotlin plugin و بدون Gradle Wrapper.
@@ -745,3 +753,14 @@ NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-0
 - Branch: docs/native-android-product-reset؛ آخرین SHA اعتبارسنجی‌شده پیش از این Commit برابر 4fe4a12f43ca11d21b7fffd8bc9579961ec30db7 است. این Commit مستندات FEATURES، PRODUCT_SCOPE، ROADMAP، DESIGN_SYSTEM، PROJECT_STATUS، BUILD_AND_TEST و PLAN را همگام می‌کند؛ CI را روی HEAD جدید بررسی کن، سپس در صورت سبز بودن همه checkها PR #55 را ادغام و CI روی main را بررسی کن.
 - نقطه دقیق ادامه: پس از merge شدن PR #55 و تأیید CI روی main، شاخه مستقل NATIVE-02 را از main ایجاد کن؛ ابتدا Gradle Wrapper را اضافه و سپس foundation Compose را بساز.
 
+
+
+### Handoff — NATIVE-02 / current checkpoint (2026-12-06)
+- Main: `cb712c5d68d7d8b951945dc78cffc2f2f08e028b`; PR #55 merged by Squash Merge.
+- Main CI on exact merge SHA: Android Debug #47662541904 PASS; JavaScript Tests #47662541951 PASS; CodeQL Java/Kotlin + JavaScript #47662541942 PASS.
+- Active branch: `native/native-02-foundation`, created from the verified main SHA above.
+- Active task: NATIVE-02 — Native foundation and Design System (P0, In Progress).
+- Toolchain correction from official compatibility data: keep AGP 8.13.0, not 8.13.2, because Kotlin Gradle Plugin 2.3.0's fully-supported AGP ceiling is 8.13.0. Gradle 8.14.8 remains in KGP's supported Gradle range.
+- Selected dependencies: Kotlin/Compose Compiler 2.3.0; Compose BOM 2026.06.01 (stable Compose 1.11.4 line); Activity Compose 1.13.0; Navigation Compose 2.10.2; SDK 36.
+- Next: add and checksum-verify Gradle Wrapper; implement Compose entry Activity, RTL theme, typed navigation and route tests; migrate CI to Wrapper/SDK 36.
+- Limitations: no local Android SDK/Gradle installation in this execution environment; actual Android build and unit test evidence must come from GitHub Actions. No physical-device QA has been performed.
