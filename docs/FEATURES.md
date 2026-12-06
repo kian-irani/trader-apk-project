@@ -118,3 +118,5 @@
 
 
 | Checklist Native interaction | پیاده‌سازی در شاخه PR؛ CI/Device QA pending | Android CheckBoxها از مسیر TraderApp.setChecklistItem به handler و localStorage فعلی وصل‌اند؛ storage مستقل ساخته نشده است |
+
+| Planner Native interaction | پیاده‌سازی در شاخه PR؛ CI/Device QA pending | CheckBox بومی برای done/planned؛ ذخیره از مسیر Planner.taskKey و کلیدهای rtd/rtst فعلی؛ سایر وضعیت‌ها و CRUD در WebView |
