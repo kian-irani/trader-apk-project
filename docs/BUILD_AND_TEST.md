@@ -311,3 +311,13 @@ This section concerns the development workflow, not the Trader Journal runtime.
 - If the ChatGPT mobile app freezes/closes, reopen the project and resume from the latest committed branch/Plan handoff. Do not assume an interrupted response continued executing.
 - If the app itself remains unstable, OpenAI's current guidance is to restart the app, update it, check service status, compare behavior on web and another network, and reinstall only if the issue persists. See [mobile app troubleshooting](https://help.openai.com/en/articles/7910461-troubleshooting-chatgpt-mobile-app) and [error-message troubleshooting](https://help.openai.com/en/articles/7996703-troubleshooting-chatgpt-error-messages). These steps do not replace repository checkpoints.
 - No test result, build, PR merge or release may be inferred from a checkpoint; only recorded execution evidence counts.
+
+## Agent workflow and session recovery
+- Repository rules: AGENTS.md.
+- Operational workflow: [docs/AGENT_OPERATIONS.md](AGENT_OPERATIONS.md).
+- Delivery Skill: [.github/skills/github-project-phase-delivery/SKILL.md](../.github/skills/github-project-phase-delivery/SKILL.md).
+- Skill inventory: [.github/skills/README.md](../.github/skills/README.md).
+- Before repository work, inspect the current PR head and Actions runs; a successful run for an older SHA is not proof for the current head.
+- Use task-sized checkpoints and one atomic commit for a coherent documentation batch. Keep full logs/diffs in GitHub rather than chat.
+- On interruption, resume from the latest committed Plan handoff. Never assume background execution continued.
+- For instruction-only changes, read back changed files, verify relative links and require relevant PR checks. Do not claim app runtime/device tests unless actually run.
