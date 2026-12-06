@@ -116,3 +116,18 @@ All notable project changes are recorded here. Preview builds are not production
 - PR #42 remains open and is not merged.
 - Detailed CRUD, trade editing/images and some secondary screens remain in WebView.
 - Physical-device installation, upgrade and interaction QA are pending; no Preview release is claimed.
+
+
+## Unreleased — onboarding, settings and MT5 notification controls (PR #42)
+
+### Added
+- Resumable first-run welcome wizard with routine and trading preference setup; existing installs are preserved and can reopen setup from Settings.
+- Dedicated Settings destination through the Android toolbar.
+- Separate status for Android notification permission and MetaTrader Notification Listener permission.
+- Settings-based MT5 Auto Journal switch synchronized with native notification ingestion; disabling it stops collection and clears the pending queue.
+- Notification permission is now requested only after an explicit user action.
+
+### Validation
+- HEAD `b80ac0557281798988c6655e559d100abe8ec625`: JavaScript `47630706580`, Android Debug `47630706582`, Web PWA `47630706558`, CodeQL `47630706566` — all PASS.
+- Test artifact ID `15978833930`; no public Preview/Production release. Device QA pending.
+- Health Connect sleep integration is not included in this change.
