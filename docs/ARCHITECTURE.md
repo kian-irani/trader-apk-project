@@ -7,11 +7,11 @@
 | لایه | اجزای مشاهده‌شده | مسئولیت |
 |---|---|---|
 | رابط | `app/src/main/assets/index.html` | رابط کاربری و منطق اصلی سمت وب |
-| منطق خالص | `mt.js`، `dashboard.js`، `planner.js`، `sleep.js`، `habits.js`، `workouts.js`، `workout-ui.js` | پارسر MT5، داشبورد، برنامه‌ریز، خواب و عادت‌ها |
+| منطق خالص | `mt.js`، `dashboard.js`، `planner.js`، `sleep.js`، `habits.js`، `workouts.js`، `workout-store.js`، `workout-ui.js`، `backup.js` | پارسر MT5، داشبورد، برنامه‌ریز، خواب و عادت‌ها |
 | پوسته اندروید | `MainActivity.java` | WebView، مجوزها، پل Native و انتخاب/ذخیره فایل |
 | اعلان MT5 | `MtListener.java` | فیلتر اعلان‌های MT5 و نگهداری صف محلی |
 | یادآورها | `Alarms.java`، `Notes.java` | یادآورهای هفتگی و یک‌باره، حذف پس از اجرا و جلوگیری از اعلان تکراری |
-| تست‌ها | `tests/mt.js`، `tests/dashboard.js`، `tests/planner.js`، `tests/sleep.js`، `tests/habits.js`، `tests/workouts.js`، `tests/workout-ui.js` | تست پارسر، داشبورد، برنامه‌ریز، خواب، عادت‌ها و ورزش |
+| تست‌ها | `tests/mt.js`، `tests/dashboard.js`، `tests/planner.js`، `tests/sleep.js`، `tests/habits.js`، `tests/workouts.js`، `tests/workout-ui.js`، `tests/workout-store.js`، `tests/backup.js`، `tests/static-assets.js` | تست پارسر، داشبورد، برنامه‌ریز، خواب، عادت‌ها و ورزش |
 | ساخت | Gradle و GitHub Actions | ساخت APK و اجرای CI |
 
 ### جریان اعلان MT5
@@ -95,3 +95,13 @@
 - `actionlint` validates every GitHub Actions YAML workflow as part of JavaScript CI.
 - CodeQL analyzes Java/Kotlin and JavaScript/TypeScript. Java analysis uses an explicit Gradle build because no Gradle wrapper is committed.
 - GitHub Dependency Review is unavailable while repository Dependency Graph is disabled/unsupported; this is a documented constraint, not a green dependency scan.
+
+
+## جریان Backup/Restore و داده ورزش
+
+- `web/backup.js` منطق خالص نسخه‌بندی Backup، allowlist و اعتبارسنجی فایل واردشده را نگهداری می‌کند؛ Android از mirror همگام‌شده استفاده می‌کند.
+- داده ورزش شامل `exercises`، `workoutPlans`، `workoutSessions` و `workoutSchemaVersion` در Backup مجاز است؛ journalهای داخلی Export نمی‌شوند.
+- فایل واردشده پیش از هر نوشتن اعتبارسنجی می‌شود. Backup قدیمی فاقد Storeهای ورزش نباید داده فعلی ورزش را پاک کند.
+- Import با journal بازیابی‌پذیر اجرا می‌شود؛ در شکست write، داده قبلی rollback و journal نیمه‌کاره پیش از initialize رابط بازیابی می‌شود.
+- تأیید Restore از دیالوگ داخلی رابط استفاده می‌کند و به `window.confirm` وابسته نیست.
+- ده مجموعه تست JavaScript/Static در CI اجرا می‌شوند؛ Device QA مستقل است.
