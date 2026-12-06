@@ -795,3 +795,20 @@ Artifact تست گوشی: `TraderJournal-APK`، ID `15978666448`، run `47628457
 - Android Debug artifact `TraderJournal-APK`, ID `15978833930`, run `47630706582`, expires `2026-12-20T09:00:15Z`, digest `sha256:7acae3f7b3fc5644109a9775844d140462717012c767b2ce91122324964afcfc`. It is a test artifact, not a Preview Release.
 - Branch compare against main: 80 ahead / 0 behind, `mergeable=true`. PR #42 remains open and unmerged. Device QA on target phone is still pending.
 - HEALTH-01 remains planned/unimplemented; manual sleep logging remains the only available sleep entry path until Health Connect integration and device QA are complete.
+
+
+## HEALTH-01 implementation update — 2026-12-06
+
+- [x] Health Connect Jetpack client `androidx.health.connect:connect-client:1.1.0` added; Kotlin Android plugin `2.3.0` and coroutines Android `1.10.2` added.
+- [x] `compileSdk` upgraded to 36 (targetSdk remains 34; minSdk remains 26). Debug, signed Release and phase-preview workflows now install Android SDK/build-tools 36.
+- [x] Manifest declares only `android.permission.health.READ_SLEEP`; Health Connect provider package visibility, rationale activity, and permission-usage alias are registered.
+- [x] `HealthConnectBridge.kt` checks provider availability and READ_SLEEP grant, and reads only `SleepSessionRecord`.
+- [x] Settings exposes Health Connect status, permission-management link and explicit 30-day import action. No background/automatic sync is enabled.
+- [x] Imported records retain source ID/package, epoch timestamps, original offsets and app timezone; local `sleepLog` stores provenance. Import model deduplicates by source ID/overlap and never overwrites an existing manual entry for the same date.
+- [x] Manual sleep logging and self-reported quality/notes remain available. Health Connect import never infers quality.
+- [x] Unit tests added for provenance, overnight duration, duplicate/overlap and manual-record conflict.
+- [ ] Physical-device test with Health Connect provider and an actual synced sleep source; verify grant/revoke, empty result and Samsung Health only when its data is synced to Health Connect.
+
+Validated code/config HEAD `0910a07d370cba534f8ac1923a36d88fcc869dc0`: JavaScript `47631666994` PASS; Android Debug/JUnit/APK `47631667060` PASS; Web PWA `47631666985` PASS; CodeQL `47631666980` PASS. Test APK artifact `15979394103` expires `2026-12-20T09:11:55Z`; digest `sha256:70caa81d9c1746cd32230f8a4b9e23713a4e8a9baa20a4b016abdfaefdd59014`.
+
+Important scope: import is user-triggered for the last 30 days, not background auto-sync. Current sleep store supports one primary session per app date; additional same-day sessions are reported as conflicts rather than silently overwriting. PR #42 remains open; branch is 107 ahead / 0 behind main and mergeable. Device QA remains a release gate.
