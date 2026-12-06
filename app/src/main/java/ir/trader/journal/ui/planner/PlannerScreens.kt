@@ -87,7 +87,7 @@ fun TodayScreen(
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("اقدام بعدی", style = MaterialTheme.typography.titleMedium)
                 if (nextTask == null) {
-                    Text("برای ادامه روز فعالیت بازی وجود ندارد.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("برای ادامه روز فعالیت باقی نمانده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
                     Text(nextTask.title, style = MaterialTheme.typography.titleLarge)
                     Text(
