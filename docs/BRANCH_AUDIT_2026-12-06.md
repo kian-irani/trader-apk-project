@@ -6,7 +6,7 @@
 - Default/canonical branch: `main`
 - Snapshot SHA: `629ce6d88a88f34de746b7aad4b7e522da706492`
 - Branch refs مشاهده‌شده: ۴۱ مورد شامل main؛ ۴۰ Branch غیر از main.
-- Pull Request باز در لحظه Snapshot: صفر؛ PR #57 پس از ثبت Snapshot برای تحویل همین ممیزی ایجاد شد.
+- Pull Request باز در لحظه Snapshot: صفر؛ PR #57 پس از ثبت Snapshot برای تحویل همین ممیزی ایجاد شد و در نهایت با Squash Merge در SHA `5f3acf386899b70026a7c97382febf2996d2d2aa` ادغام شد.
 - PR #55 ادغام شده؛ PR #42 و #23 بسته و ادغام‌نشده‌اند.
 - Branch protection برای main در API برابر `protected=false` بود.
 - مقایسه `main...branch`: هفت Branch با `ahead_by=0` و سی‌وسه Branch با `ahead_by>0`/ancestry-diverged.
@@ -76,7 +76,9 @@
 - پس از PR موفقِ Merge‌شده به main، همان Branch مبدأ در همان Repository حذف می‌شود.
 - اجرای دستی `workflow_dispatch` فقط از ref اصلی `main` مجاز است و Branchها را بررسی می‌کند و فقط موارد غیرمحافظت‌شده، بدون PR باز و با `ahead_by=0` را حذف می‌کند.
 
-**این Workflow در این Snapshot فقط اضافه/اصلاح شده و اجرای دستی آن انجام نشده است.** پیش از اجرای آن، فهرست Branchها را دوباره از GitHub بگیر؛ Branch count و ahead/behind ممکن است تغییر کرده باشد.
+**نتیجه پس از Merge PR #57:** اجرای خودکار روی PR بسته‌شده در run `47667016061` موفق شد و فقط Branch کاری `docs/repo-hygiene-handoff` را حذف کرد. پس از این حذف، ۴۱ ref شامل main (۴۰ Branch دیگر) باقی ماند.
+
+**اجرای دستی پاک‌سازی ۷ شاخه ahead=0 هنوز انجام نشده است.** ابزار متصل فعلی امکان `workflow_dispatch` ندارد؛ در صورت نیاز آن را از GitHub Actions با انتخاب Branch `main` اجرا کن. پیش از اجرا، فهرست Branchها را دوباره بگیر؛ Branch count و ahead/behind ممکن است تغییر کرده باشد.
 
 ## ریسک‌ها و اقدام بعدی
 

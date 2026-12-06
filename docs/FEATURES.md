@@ -106,7 +106,7 @@
 | حذف WebView و assets قدیمی | برنامه‌ریزی‌شده | NATIVE-14؛ تا تکمیل جایگزین‌های Native حذف نمی‌شوند |
 | PR #42 و #23 | بسته، ادغام‌نشده | هیچ‌کدام مقصد ادغام نیستند؛ منطق مستقل فقط پس از بازبینی و تست منتقل می‌شود |
 
-**شواهد:** main SHA `629ce6d88a88f34de746b7aad4b7e522da706492`. Android Debug + JUnit run `47664205296` PASS؛ JavaScript Tests `47664205302` PASS؛ CodeQL `47664205227` PASS برای هر دو زبان. Device QA انجام نشده است.
+**شواهد:** main SHA `5f3acf386899b70026a7c97382febf2996d2d2aa`. Android Debug + JUnit run `47667015833` PASS؛ JavaScript Tests `47667015818` PASS؛ CodeQL `47667015815` PASS برای هر دو زبان. Device QA انجام نشده است.
 
 ## توسعه و نگهداری پروژه
 
