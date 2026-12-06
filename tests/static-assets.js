@@ -448,6 +448,18 @@ assert.doesNotMatch(healthBridgeSource, /getWritePermission/, 'Health Connect mu
 assert.match(healthManifest, /android\.permission\.health\.READ_SLEEP/, 'Manifest must declare only the sleep read permission');
 
 assert.match(webHtml, /id="healthConnectAuto"/, 'Settings must expose an opt-in foreground Health Connect sync toggle');
+assert.match(webHtml, /let healthConnectPermissionGranted=false/,
+  'Health Connect UI must retain the last confirmed permission state separately from read errors');
+assert.match(webHtml, /sync\.disabled=!healthConnectPermissionGranted/,
+  'transient import errors must leave retry enabled when permission remains granted');
+assert.match(webHtml, /if\(status==='granted'\)healthConnectPermissionGranted=true/,
+  'a successful permission check must enable Health Connect sync');
+const healthMapStart = sleepModuleSource.indexOf('function mapHealthConnectSession(');
+const healthMapEnd = sleepModuleSource.indexOf('function importSessions(', healthMapStart);
+assert.ok(healthMapStart >= 0 && healthMapEnd > healthMapStart,
+  'Health Connect source mapping must remain an isolated pure function');
+assert.doesNotMatch(sleepModuleSource.slice(healthMapStart, healthMapEnd), /Asia\/Tehran/,
+  'new Health Connect records must never guess Tehran time when offsets are missing');
 assert.match(webHtml, /cfg\.healthConnectAutoSync&&cfg\.healthConnectLastSync!==dk\(Date\.now\(\)\)/, 'Health Connect auto sync must be opt-in and limited to once per local day');
 assert.match(webHtml, /Native\.importHealthSleep\(\)/, 'Health Connect import must be triggered through the native bridge');
 
