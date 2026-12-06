@@ -139,3 +139,16 @@ Onboarding completion and progress must be stored separately from profile values
 - Notification permission is requested only after user action. The Android POST_NOTIFICATIONS permission and MetaTrader Notification Listener permission are distinct.
 - MT5 Auto Journal preference is mirrored to Native SharedPreferences. `MtListener` checks the flag before enqueueing notifications and clears pending notifications when the user disables ingestion.
 - Health Connect is not yet integrated. Future sleep import will use the Health Connect aggregator, read-only `READ_SLEEP`, local storage, and source/timezone provenance; manual sleep entry remains fallback. See Issue #46.
+
+
+## Health Connect build and validation — 2026-12-06
+
+Health Connect client `1.1.0` requires compileSdk 36. Project compileSdk is now 36; targetSdk remains 34 and minSdk 26. The Debug, signed Release and Phase Preview workflows install `platforms;android-36` and `build-tools;36.0.0`.
+
+Validated head `0910a07d370cba534f8ac1923a36d88fcc869dc0`:
+- JavaScript tests `47631666994` PASS (includes Health Connect import model tests).
+- Android Debug `47631667060` PASS (JUnit + APK build).
+- Web PWA `47631666985` PASS.
+- CodeQL `47631666980` PASS.
+
+Artifact `TraderJournal-APK` ID `15979394103`, expires 2026-12-20. Physical-device permission/provider/import QA remains required. Do not claim background sync or direct Samsung Health API access.
