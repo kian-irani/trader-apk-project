@@ -646,7 +646,25 @@ function syncNativeReports(){
  const data={date:$('todayDate')?$('todayDate').textContent.trim():'',totalTrades:all.n,winRate:Math.round(all.wr*100),netR:all.s,expectancy:all.ex,profitFactor:all.pf===Infinity?'∞':String(ro(all.pf)),drawdown:all.dd,monthTrades:recent.n,monthNetR:recent.s,windows};
  try{const json=JSON.stringify(data);if(json.length<=16384)Native.reports(json)}catch(_){}
 }
-window.TraderApp={navigate:goSection,setPlannerDone:(key,checked)=>{if(typeof key!=='string'||!key||key.length>160||!S.some(x=>x[5]===key))return false;const day=dk(Date.now()),oldDone=sto('rtd'+day),oldStatuses=sto('rtst'+day),done=oldDone&&typeof oldDone==='object'&&!Array.isArray(oldDone)?{...oldDone}:{},statuses=oldStatuses&&typeof oldStatuses==='object'&&!Array.isArray(oldStatuses)?{...oldStatuses}:{};done[key]=!!checked;statuses[key]=checked?'done':'planned';if(!sto('rtd'+day,done))return false;if(!sto('rtst'+day,statuses)){sto('rtd'+day,oldDone);return false}nativePlannerUpdatePending=true;try{rbuild();renderToday()}finally{nativePlannerUpdatePending=false;syncNativePlanner(true)}return true},setChecklistItem:(groupId,index,checked)=>{if(!/^c[0-5]$/.test(groupId)||!Number.isInteger(index)||index<0||index>=30)return false;const box=$(groupId);if(!box)return false;const inputs=[...box.querySelectorAll('label.ck input[type=checkbox]')],input=inputs[index];if(!input)return false;nativeChecklistWriteSucceeded=true;if(input.checked!==!!checked){nativeChecklistUpdatePending=true;try{input.checked=!!checked;input.dispatchEvent(new Event('change',{bubbles:true}))}finally{nativeChecklistUpdatePending=false}}return nativeChecklistWriteSucceeded},syncNative:()=>{if(window.Native&&typeof Native.sectionChanged==='function')Native.sectionChanged(0);syncNativeDashboard();syncNativePlanner();syncNativeChecklist();syncNativeTrading();syncNativeReports()}};
+window.TraderApp={navigate:goSection,saveTrade:p=>{
+ if(!p||typeof p!=='object'||Array.isArray(p)||EID||PI.some(Boolean)||EIM.some(Boolean))return false;
+ const validNum=v=>typeof v==='number'&&Number.isFinite(v),validText=(v,max)=>typeof v==='string'&&v.length<=max;
+ const emotions=['آرام','عجله','ترس','طمع','انتقام','خستگی'];
+ if(!Number.isInteger(p.window)||p.window<0||p.window>3||!['XAUUSD','US30','EURUSD'].includes(p.symbol)||!['Buy','Sell'].includes(p.direction))return false;
+ if(!validNum(p.volume)||p.volume<=0||!validNum(p.entry)||p.entry<=0||!validNum(p.sl)||p.sl<=0||!validNum(p.tp)||p.tp<=0||!validNum(p.resultR))return false;
+ if(!validNum(p.risk)||p.risk<0||p.risk>100||!validNum(p.planR)||p.planR<0)return false;
+ if(!emotions.includes(p.emotion)||!MK.includes(p.mistake)||!validText(p.setup,60)||!validText(p.note,300))return false;
+ if(!Array.isArray(p.evidence)||p.evidence.length!==3||!p.evidence.every(v=>typeof v==='boolean'))return false;
+ $('fw').selectedIndex=p.window;$('fs').value=p.symbol;$('fd').value=p.direction;
+ $('fv').value=String(p.volume);$('fen').value=String(p.entry);$('fsl').value=String(p.sl);$('ftp').value=String(p.tp);
+ $('frk').value=String(p.risk);$('fpl').value=String(p.planR);$('fr').value=String(p.resultR);
+ $('fe').value=p.emotion;$('fu').value=p.setup;$('fm').value=p.mistake;
+ ['e1','e2','e3'].forEach((id,i)=>$(id).checked=p.evidence[i]);$('fn').value=p.note;
+ $('sv').click();
+ const saved=$('msg').textContent.startsWith('ذخیره شد.');
+ if(saved){syncNativeTrading();syncNativeReports()}
+ return saved;
+},setPlannerDone:(key,checked)=>{if(typeof key!=='string'||!key||key.length>160||!S.some(x=>x[5]===key))return false;const day=dk(Date.now()),oldDone=sto('rtd'+day),oldStatuses=sto('rtst'+day),done=oldDone&&typeof oldDone==='object'&&!Array.isArray(oldDone)?{...oldDone}:{},statuses=oldStatuses&&typeof oldStatuses==='object'&&!Array.isArray(oldStatuses)?{...oldStatuses}:{};done[key]=!!checked;statuses[key]=checked?'done':'planned';if(!sto('rtd'+day,done))return false;if(!sto('rtst'+day,statuses)){sto('rtd'+day,oldDone);return false}nativePlannerUpdatePending=true;try{rbuild();renderToday()}finally{nativePlannerUpdatePending=false;syncNativePlanner(true)}return true},setChecklistItem:(groupId,index,checked)=>{if(!/^c[0-5]$/.test(groupId)||!Number.isInteger(index)||index<0||index>=30)return false;const box=$(groupId);if(!box)return false;const inputs=[...box.querySelectorAll('label.ck input[type=checkbox]')],input=inputs[index];if(!input)return false;nativeChecklistWriteSucceeded=true;if(input.checked!==!!checked){nativeChecklistUpdatePending=true;try{input.checked=!!checked;input.dispatchEvent(new Event('change',{bubbles:true}))}finally{nativeChecklistUpdatePending=false}}return nativeChecklistWriteSucceeded},syncNative:()=>{if(window.Native&&typeof Native.sectionChanged==='function')Native.sectionChanged(0);syncNativeDashboard();syncNativePlanner();syncNativeChecklist();syncNativeTrading();syncNativeReports()}};
 SEG.forEach(s=>{const i=mk('i');i.style.width=(s[1]-s[0])/14.4+'%';i.style.background=s[2]==='A'?'var(--A)':'var(--C)';$('tl').appendChild(i)});
 const pin=mk('div','pin');$('tl').appendChild(pin);
 WN.forEach(w=>$('fw').appendChild(mk('option','',w)));MK.forEach(w=>$('fm').appendChild(mk('option','',w)));
