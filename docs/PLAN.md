@@ -314,10 +314,15 @@
 - [x] محاسبه زمان تمرین، حجم وزنه، تعداد ست، مسافت هوازی و روند هر حرکت.
 - [x] افزودن ۱۷ تست واحد اولیه در `tests/workouts.js`.
 - [x] افزودن تست‌های Workouts به GitHub Actions در `.github/workflows/javascript-tests.yml`.
-- [ ] **PHASE 07.1 — قرارداد داده و اعتبارسنجی:** اصلاح اعتبارسنجی تاریخ در `workouts.js`؛ فقط تاریخ تقویمی واقعی ISO `YYYY-MM-DD` پذیرفته شود؛ تست leap-year، ماه/روز نامعتبر.
+- [x] **PHASE 07.1 — قرارداد داده و اعتبارسنجی:** اصلاح اعتبارسنجی تاریخ در `workouts.js`؛ فقط تاریخ تقویمی واقعی ISO `YYYY-MM-DD` پذیرفته شود؛ تست leap-year، ماه/روز نامعتبر.
 - [x] **PHASE 07.2 — اتصال مدل به رابط:** صفحه `s9`، ناوبری «ورزش»، کاتالوگ حرکت‌ها، برنامه هفتگی قدرتی، ثبت جلسه قدرتی/هوازی/پیاده‌روی، خلاصه ۷روزه و تاریخچه در `index.html` + `workout-ui.js` اضافه شدند؛ ۸ تست ورودی UI در `tests/workout-ui.js` به CI متصل‌اند. CI روی head `de520cdda63b287ecb4e0458c7991ca93f051def` سبز است: JavaScript run `47578635226` PASS؛ Android Debug run `47578635210` PASS؛ CodeQL دو زبان run `47578635219` PASS. حذف‌ها با تأیید دومرحله‌ای دکمه انجام می‌شوند؛ از `window.confirm` استفاده نمی‌شود چون `MainActivity` در `WebChromeClient`، `onJsConfirm` را پیاده نکرده است. ثبت فعالیت فقط با اقدام کاربر انجام می‌شود. Device QA تعاملی/دستگاه واقعی در PHASE 24 باز است و انجام‌شده اعلام نمی‌شود.
-- [ ] **PHASE 07.3 — ذخیره‌سازی محلی:** کلیدهای مستقل `exercises`، `workoutPlans` و `workoutSessions`؛ اعتبارسنجی و نرمال‌سازی هنگام خواندن/نوشتن؛ خطای ذخیره‌سازی نمایش داده شود و داده قبلی حفظ شود.
-- [ ] **PHASE 07.4 — Backup/Restore:** whitelist کلیدها در `index.html` (حدود خط 969) فعلاً کلیدهای ورزش را نمی‌شناسد؛ افزودن سه کلید و اعتبارسنجی با `Workouts.validateStores`؛ تست Export/Import و rollback برای فایل نامعتبر/خطای ذخیره.
+- [ ] **PHASE 07.3 — ذخیره‌سازی محلی (بازبینی‌شده):** ماژول `workout-store.js` باید از `web/` به‌عنوان منبع canonical بارگذاری و از `workout-ui.js` واقعاً فراخوانی شود؛ صرف وجود ماژول مستقل یا تست آن کافی نیست. سه Store `exercises`، `workoutPlans` و `workoutSessions` باید به‌صورت یک snapshot اعتبارسنجی/نرمال و با نسخه Schema ذخیره شوند. خطای JSON خراب، نسخه آینده، داده نامعتبر، ارجاع یتیم، quota و rollback باید بدون پاک‌کردن داده قبلی مدیریت شوند.
+  - [ ] افزودن `web/workout-store.js` و آینه‌سازی خودکار آن در `app/src/main/assets/` از طریق `scripts/sync_web_to_android.py`؛ به‌روزرسانی FILES و cache فایل‌های Service Worker.
+  - [ ] اتصال `WorkoutUI.init` به `WorkoutStore.load/save`؛ حذف خواندن/نوشتن مستقل و غیراتمی سه کلید از `sto` و جلوگیری از هرگونه overwrite در صورت load error.
+  - [ ] حفظ سازگاری داده‌های موجود بدون schema version با مهاجرت یک‌باره و قابل rollback؛ عدم حذف کلیدها یا تغییر معنای داده قبلی.
+  - [ ] تست یکپارچه UI/Store شامل load، create/update/delete، reload، invalid JSON، unsupported schema، dangling reference، quota failure و rollback.
+  - [ ] اجرای `node tests/workout-store.js`، `node tests/workout-ui.js`، `node tests/static-assets.js`، تمام JS suites، sync parity، Android Debug و CodeQL در CI.
+- [ ] **PHASE 07.4 — Backup/Restore (بازبینی‌شده):** افزودن کلیدهای ورزش و `workoutSchemaVersion` به allowlist؛ اعتبارسنجی مجموعه کامل Storeها و ارجاع‌ها پیش از تأیید/نوشتن؛ پشتیبانی از backupهای قدیمی فاقد Storeهای ورزش؛ Import اتمیک با rollback؛ تست round-trip، فایل ناقص/خراب/نسخه آینده و شکست ذخیره. تأیید واردسازی باید در WebView اندروید بدون اتکا به `window.confirm` کار کند.
 - [ ] **PHASE 07.5 — یادآور تمرین:** اتصال به مسیر آلارم موجود، لغو/به‌روزرسانی با تغییر برنامه، مدیریت مجوزها؛ اعلان فقط یادآور باشد و جلسه را خودکار ثبت نکند.
 - [ ] **PHASE 07.6 — تست رگرسیون و انتشار:** تست‌های مدل/UI/Backup، شش مجموعه تست، static-assets، actionlint و Android Debug APK؛ PR و بررسی CI روی main؛ انتشار Preview فقط بعد از معیارهای پذیرش.
 - [ ] **PHASE 07.7 — QA دستگاه:** تعاملات، پایداری داده، Alarm و رفتار پس از reboot روی دستگاه/شبیه‌ساز واقعی در PHASE 24؛ تا اجرای واقعی، Device QA انجام‌شده اعلام نشود.
@@ -509,119 +514,16 @@
 
 ## وضعیت نشست و تحویل به ایجنت بعدی
 
-- **Branch فعلی:** `feat/phase07-workout-ui`.
-- **PR فعال:** #27 — https://github.com/kian-irani/trader-apk-project/pull/27 ؛ head `de520cdda63b287ecb4e0458c7991ca93f051def`؛ تمام CI checkها PASS. پس از Commit این به‌روزرسانی Plan، اجرای مجدد CI روی head تازه الزامی است.
-- **آخرین main مبنا:** Merge Commit فاز 07.1 برابر `5d481fdf080f5bb649c127490c0d8e24b5446133`؛ CI روی main: JavaScript `47577316237` PASS، Android Debug `47577316223` PASS، CodeQL `47577316343` PASS.
-- **PHASE 07.1:** تکمیل و در main ادغام شد؛ تاریخ تقویمی Gregorian در مدل اعتبارسنجی می‌شود؛ تست Workouts برابر ۲۰.
-- **PHASE 07.2:** UI و ۸ تست parser تکمیل؛ JavaScript `47578635226`، Android Debug `47578635210`، CodeQL `47578635219` روی head `de520cdda63b287ecb4e0458c7991ca93f051def` موفق. ادغام PR #27 پس از تأیید CI روی آخرین head انجام شود.
-- **محدودیت WebView:** `MainActivity`، `onJsConfirm` را پیاده نکرده است؛ حذف‌ها در UI با تأیید دومرحله‌ای دکمه انجام می‌شوند، نه `window.confirm`.
-- **ذخیره‌سازی فعلی:** UI از `localStorage` با کلیدهای `exercises`، `workoutPlans` و `workoutSessions` استفاده می‌کند؛ اعتبارسنجی مرزی و مدیریت Migration در PHASE 07.3 باز است.
-- **Backup باز:** whitelist در `index.html` کلیدهای ورزش را نمی‌شناسد؛ تا تکمیل PHASE 07.4، این داده‌ها Backup/Restore نمی‌شوند و انتشار Preview فاز 07 ممنوع است.
-- **تسک بعدی دقیق:** PHASE 07.3 — سخت‌کردن لایه ذخیره‌سازی در `workout-ui.js`: تابع مرکزی read/normalize/write برای هر سه Store، تشخیص JSON خراب، حفظ داده معتبر قبلی در خطای ذخیره، مدیریت نسخه Schema و تست واحد Storeها. سپس PHASE 07.4، افزودن سه کلید به whitelist و اعتبارسنجی/rollback در Import/Export.
-- **Device QA:** هنوز انجام نشده؛ تعاملات UI، Alarm و reboot باید در PHASE 24 روی دستگاه/شبیه‌ساز واقعی بررسی شوند.
-
-
-## PHASE 28 — برند، نسخه وب و یکپارچه‌سازی مخزن (P0)
-
-- [x] تعیین مخزن اصلی واحد و تثبیت آدرس GitHub Pages زیر همان مخزن.
-- [x] ایجاد منبع canonical وب در `web/` و انتقال رابط و ماژول‌های JS موجود.
-- [x] اعمال تم بصری تیره/سبز، هدر، متادیتای اشتراک‌گذاری و فوتر ارتباطی.
-- [x] افزودن کانال تلگرام، پشتیبانی و صفحه حمایت مالی؛ اطلاعات پرداخت فقط از DONATE.md موجود گرفته شود.
-- [x] افزودن manifest، آیکن SVG و service worker برای PWA.
-- [x] افزودن اسکریپت همگام‌سازی منبع وب با Android WebView.
-- [x] حذف یادآورهای فعالیت بدنی از صف اعلان در پنجره معاملاتی.
-- [x] آینه‌سازی فایل‌های canonical در assets اندروید.
-- [x] افزودن workflow اعتبارسنجی وب و workflow انتشار Pages.
-- [ ] اجرای CI روی PR و رفع خطاها.
-- [ ] تأیید Pages و تست واقعی نصب/آفلاین/نمایش موبایل.
-- [ ] پس از تأیید آدرس جدید، تبدیل Trader-j-p-w-L به مخزن انتقال/تاریخی بدون حذف تاریخچه.
-
-گزارش تسک‌ها باید پس از هر تسک و حداکثر هر پنج تسک در گفتگو ارائه شود. هر خطا یا تغییر روش ساخت، ابتدا در این پلن ثبت و سپس اصلاح شود.
-
-
-### رخداد اجرایی — به‌روزرسانی PR
-
-- تلاش اول برای به‌روزرسانی metadata مربوط به PR با گزینه `maintainer_can_modify` با خطای HTTP 422 رد شد؛ این گزینه فقط برای PR بین دو مخزن متفاوت معتبر است.
-- روش اصلاح شد: به‌روزرسانی عنوان و شرح PR بدون آن گزینه انجام شد.
-- وضعیت: PR شماره 28 با موفقیت به‌روزرسانی شد؛ هیچ تغییر کدی از این خطا آسیب ندید.
-
-
-### تسک‌های پیگیری ثبت‌شده در GitHub Issues
-
-- [ ] #29 — تأیید انتشار GitHub Pages و تست PWA.
-- [ ] #30 — انتقال امن مخزن قدیمی Trader-j-p-w-L پس از تأیید URL جدید.
-- [ ] #31 — تکمیل هویت بصری، UX آرام و ورودی حداقلی؛ شامل بررسی Health Connect.
-
-### محدودیت ابزار مدیریت پروژه
-
-در اتصال GitHub فعلی، عملیات خواندن Projects در دسترس است اما عملیات ایجاد/ویرایش Projects v2 و افزودن آیتم به برد ارائه نشده است. به‌جای ادعای ساخت برد یا استفاده از API خارج از دسترس، تسک‌ها در GitHub Issues ثبت شدند. ساخت Project board به‌عنوان کار باز باقی می‌ماند تا از طریق قابلیت مدیریتی مجاز انجام شود.
-
-
-### محدودیت بررسی تنظیمات Pages
-
-- تلاش برای خواندن تنظیمات Pages از endpoint رسمی مخزن توسط اتصال GitHub با خطای HTTP 400 رد شد (endpoint در allowlist ابزار fetch نیست).
-- این خطا به معنی خاموش‌بودن Pages نیست؛ وضعیت واقعی هنوز تأیید نشده است.
-- انتشار workflow به‌صورت خودکار بعد از merge روی `main` اجرا خواهد شد و نتیجه Deploy ملاک تأیید نهایی است.
-
-
-### گزارش تست و هم‌ترازی — 2026-12-06
-
-- [x] محتوای `web/index.html` و `app/src/main/assets/index.html` از نظر بایت/متن دقیقاً برابر تأیید شد.
-- [x] وجود تم بصری، footer ارتباطی، ثبت Service Worker، کنترل Native-only و فیلتر یادآور ورزشی در HTML بررسی شد.
-- [x] GitHub Actions مربوط به `Web PWA Validation` برای commitهای `abb1907` و `d031a1e` با نتیجه `success` پایان یافت.
-- [ ] نتیجه اجرای آخرین workflowها روی commit نهایی شاخه پس از ثبت آخرین یادداشت‌های پلن باید مجدداً بررسی شود.
-- [ ] Android APK Build و CodeQL روی آخرین commit هنوز در حال اجرا/انتظار هستند؛ تا پایان موفق آن‌ها ادعای تأیید نهایی build نمی‌شود.
-
-
-
-## PHASE 29 — بازطراحی Android-first و اصلاح ناوبری | P0 — آغازشده
-
-**بازخورد واقعی نسخه 0.26.0:** رابط نصب‌شده عملاً همان صفحه وب در WebView با تغییر رنگ است و حس/رفتار یک اپلیکیشن حرفه‌ای Android را ندارد. همچنین در بخش‌های «برنامه»، «ترید» و «گزارش»، سربرگ‌ها/ناوبری سطح‌اول دوباره داخل محتوای همان بخش تکرار می‌شوند.
-
-### یافته ممیزی اولیه
-- [x] بررسی `MainActivity.java`: Activity فقط یک WebView تمام‌صفحه می‌سازد و `web/index.html` را بارگذاری می‌کند؛ پوسته Native واقعی وجود ندارد.
-- [x] بررسی `web/index.html`: ساختار UI و ناوبری اصلی مبتنی بر HTML/CSS/JS است و همان کد برای Android mirror می‌شود؛ بنابراین تغییر رنگ به‌تنهایی تجربه Native نمی‌سازد.
-- [ ] ممیزی کامل ساختار DOM، همه تب‌ها، sectionها، سربرگ‌ها و handlerهای ناوبری و ثبت نقشه فعلی صفحه‌ها.
-- [ ] بازتولید و رفع ریشه‌ای سربرگ/ناوبری تکراری در برنامه، ترید و گزارش؛ صرفاً پنهان‌سازی CSS معیار پذیرش نیست.
-
-### برنامه اجرایی
-- [ ] تعریف معماری Android-first با Bottom Navigation ثابت برای مقصدهای سطح‌اول و Toolbar مستقل برای عنوان/اکشن‌های صفحه جاری.
-- [ ] طراحی و پیاده‌سازی پوسته بومی Android با اجزای Native؛ WebView فقط برای قابلیت‌های مشترک موجود در مهاجرت تدریجی باقی بماند.
-- [ ] طراحی مجدد داشبورد، برنامه، ترید، گزارش و تنظیمات با سلسله‌مراتب بصری و مسیرهای کاربری مشخص.
-- [ ] تدوین Design System موبایل: تایپوگرافی فارسی، فاصله‌گذاری، رنگ معنایی، آیکون، ارتفاع/سایه، گوشه‌ها، حالت‌های تعاملی و اندازه هدف لمسی.
-- [ ] حفظ قابلیت‌ها و داده‌های موجود؛ هر مهاجرت دارای تست سازگاری و بدون پاک‌کردن localStorage باشد.
-- [ ] تست RTL، اندازه‌های کوچک، Back navigation، چرخه عمر Activity، دسترس‌پذیری و حالت‌های خالی/خطا.
-- [ ] ساخت screenshot gallery و ثبت شواهد بصری قبل/بعد.
-- [ ] ساخت APK آزمایشی با versionName جدید؛ نسخه 0.26.0 فقط baseline باقی بماند.
-
-### معیار پذیرش
-- ناوبری سطح‌اول در هیچ صفحه‌ای دوباره داخل محتوای همان صفحه ظاهر نشود.
-- جابه‌جایی بین مقصدهای اصلی با Bottom Navigation قابل پیش‌بینی و پایدار باشد.
-- عنوان و اکشن‌بار همیشه متعلق به صفحه جاری باشند.
-- تجربه Android از نظر چیدمان، لمس، بازخورد، اسکرول و سلسله‌مراتب، اپلیکیشن‌محور باشد؛ تغییر رنگ یا CSS به‌تنهایی پذیرفته نیست.
-- تست‌های رگرسیون و حفظ داده سبز باشند و نصب/ارتقا روی Emulator یا دستگاه ثبت شود.
-
-**GitHub Issue:** [#32 — Android UX Redesign](https://github.com/kian-irani/trader-apk-project/issues/32)
-
-### رخداد بازخورد نسخه 0.26.0
-- [x] گزارش کاربر درباره ظاهر غیرحرفه‌ای، نبود تجربه Native و تکرار سربرگ‌ها ثبت شد.
-- [x] علت معماری اولیه شناسایی شد: Android فعلی صرفاً WebView تمام‌صفحه است.
-- [x] Issue مستقل P0 شماره 32 برای بازطراحی Android-first ساخته شد.
-- [ ] اصلاحات کد و تست‌های UI هنوز اجرا نشده‌اند؛ تا آن زمان این فاز باز است.
-
-### به‌روزرسانی وضعیت CI روی head قبلی
-- [x] پس از بازخوانی وضعیت GitHub، هر چهار workflow روی head `3c8a16833a2e63b5e68d7a886b46ef2313d8f755` موفق‌اند: JavaScript Tests، Trader APK Build، CodeQL و Web PWA Validation.
-- [x] وضعیت قبلی «در انتظار/تأییدنشده» اصلاح شد؛ چهار run با conclusion برابر `success` ثبت شده‌اند.
-
-
-## PHASE 28.4 — بازیابی GitHub Pages پس از انتخاب GitHub Actions | P0
-
-- [x] بررسی لاگ Deploy و شناسایی خطای ریشه‌ای: `configure-pages@v5` با `enablement: true` تلاش می‌کرد Pages site را با توکن Workflow بسازد؛ API به علت نداشتن مجوز Administration این اتصال، ایجاد سایت را رد کرد.
-- [x] حذف تلاش خودکار برای ایجاد/فعال‌سازی Pages site از Workflow؛ PR #36 با حذف `enablement: true` ادغام شد (Commit `0ae83ae29c440ab45f24de20d720bbfa22e0a5cd`).
-- [x] اجرای CI روی PR و ادغام پس از سبزشدن تمام بررسی‌ها؛ PR #36: JavaScript `47585627800` PASS، Android Debug `47585627799` PASS، CodeQL `47585627790` PASS؛ ادغام در main انجام شد.
-- [x] اجرای Deploy روی main موفق شد؛ run `47586006365`، artifact `15960486807`، source SHA `0ae83ae29c440ab45f24de20d720bbfa22e0a5cd`؛ لاگ Actions وجود `index.html`، `manifest.webmanifest`، `sw.js` و assetهای JS را در بسته تأیید می‌کند؛ URL محیط: https://kian-irani.github.io/trader-apk-project/.
-- [ ] تأیید HTTP status و دریافت واقعی صفحه/Manifest/Service Worker از یک مرورگر عمومی؛ ابزار مرورگر فعلی URL را باز نکرد، بنابراین دسترسی بیرونی هنوز مستقل تأیید نشده است.
-- [x] Pages site از تنظیم موجود Repository Settings استفاده کرد و Deploy موفق شد؛ اقدام دستی دیگری برای ایجاد Site لازم نشد.
-**شواهد:** شکست اولیه run `47581287425` روی `f0f2f707ca1584320106783df44defd756a54477`؛ اصلاح PR #36؛ اجرای موفق PR CI و Deploy run `47586006365` روی `0ae83ae29c440ab45f24de20d720bbfa22e0a5cd`. Deploy artifact ID `15960486807` و SHA-256 آرشیو `6b71bb27a31247afd40f57301974436aee9d61ce6b870ef063a5b14b68405da5`. JavaScript CI run `47586006375` و Android Debug run `47586006642` نیز PASS؛ CodeQL run `47586006437` هنگام ثبت این گزارش هنوز در حال اجرا بود.
-**فایل‌ها:** `.github/workflows/deploy-web.yml` و `docs/PLAN.md`.
-**معیار پذیرش:** اجرای Deploy سبز و URL واقعی وب‌سایت از بیرون قابل دسترسی باشد؛ Web PWA Validation به‌تنهایی معیار انتشار نیست.
+- **آخرین main:** `53a0e5abf8a6df9ccee90bf2e222bce66c5e51bc` (ادغام PR #37).
+- **آخرین ادغام:** PR #37 (مستندات شواهد Deploy) با squash merge؛ Commit بالا.
+- **شاخه فعال این نشست:** `feat/phase07-workout-storage-integration`؛ از main بالا ساخته شد.
+- **PRهای باز پس از ممیزی:** #33 (بازطراحی Android، Draft و نیازمند همگام‌سازی)، #23 (زمان‌بندی یادآور تمرین، نیازمند بررسی)، #37 ادغام شده. PR #35 به‌عنوان تکراری با #36 بسته شد.
+- **وضعیت صفحات وب:** Deploy run `47586006365` موفق؛ Artifact `15960486807`; URL اعلام‌شده https://kian-irani.github.io/trader-apk-project/؛ دریافت مستقل HTTP و QA نصب/offline هنوز تأیید نشده است.
+- **CI روی main جدید:** JavaScript run `47586410745` PASS؛ Android Debug run `47586410807` PASS؛ CodeQL run `47586410792` هنگام آغاز این کار در حال اجرا بود و نتیجه نهایی باید بررسی شود.
+- **PHASE 07.1:** در main قبلاً ادغام شده؛ تیک قدیمی Plan اصلاح شد.
+- **PHASE 07.2:** در PR #27/merge commit `3fdc7a08406efbb526c1dce6f423ad6b40b49862` ادغام شده؛ تیک/شواهد Plan مرجع است.
+- **یافته اصلی PHASE 07.3:** شاخه قدیمی `feat/phase07-workout-storage` شامل `workout-store.js` و تست مستقل است اما ماژول در `workout-ui.js` مصرف نمی‌شود، در index بارگذاری نشده و در منبع canonical `web/` وجود ندارد؛ بنابراین پیاده‌سازی قبلی کامل نیست و شاخه قدیمی ۶ commit جلو/۳ commit عقب main است. از آن به‌عنوان مرجع کد استفاده شود، نه ادغام کور.
+- **تسک جاری:** PHASE 07.3، اتصال واقعی ذخیره‌سازی نسخه‌دار/اتمی به UI، شروع با بازبینی کد و تست موجود؛ سپس 07.4 Backup/Restore.
+- **فایل‌های مورد بررسی:** `web/index.html`, `web/workout-ui.js`, `web/workouts.js`, `web/sw.js`, `scripts/sync_web_to_android.py`, `tests/workout-ui.js`, `tests/static-assets.js`.
+- **محدودیت‌های باز:** Device QA Android و تست بصری هنوز انجام نشده؛ GitHub Pages URL از مرورگر جست‌وجوی فعلی قابل دریافت نبود؛ PR #33 به‌علت base قدیمی mergeable نیست.
+- **اقدام دقیق بعدی:** پیاده‌سازی Store در `web/workout-store.js` و اتصال آن به `WorkoutUI.init` با حفظ localStorage موجود؛ تست‌های unit/integration قبل و بعد؛ sync به Android mirror؛ سپس PR و CI.
