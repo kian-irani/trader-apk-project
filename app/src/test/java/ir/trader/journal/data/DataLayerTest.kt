@@ -6,6 +6,8 @@ import androidx.room.Room
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.local.*
 import ir.trader.journal.data.settings.AppSettingsRepository
+import ir.trader.journal.data.repository.*
+import ir.trader.journal.domain.model.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import org.junit.*
@@ -78,5 +80,43 @@ class DataLayerTest {
             scope.cancel()
             directory.deleteRecursively()
         }
+    }
+
+    @Test fun repositoriesRoundTripDomainModels() = runBlocking {
+        val planner = RoomPlannerRepository(database.plannerTaskDao())
+        val task = PlannerTask(
+            id = "planner-domain", title = "برنامه روزانه", category = "routine",
+            scheduledDateEpochDay = 20_000L, startMinuteOfDay = 420, durationMinutes = 30,
+            priority = 4, repeatDaysMask = 127, createdAtEpochMillis = 1L, updatedAtEpochMillis = 1L,
+        )
+        planner.saveTask(task)
+        planner.saveStatus(DailyTaskStatus(task.id, 20_000L, DailyTaskState.DONE, updatedAtEpochMillis = 2L))
+        assertEquals(task, planner.observeTasks().first().single())
+        assertEquals(DailyTaskState.DONE, planner.observeStatuses(20_000L).first().single().state)
+
+        val sleep = SleepRecord(
+            id = "sleep-domain", bedtimeEpochMillis = 1_000_000L, wakeTimeEpochMillis = 9_000_000L,
+            quality = 4, createdAtEpochMillis = 1L, updatedAtEpochMillis = 1L,
+        )
+        val sleepRepository = RoomSleepRepository(database.sleepRecordDao())
+        sleepRepository.saveRecord(sleep)
+        assertEquals(sleep, sleepRepository.observeRecords().first().single())
+
+        val habit = Habit(id = "habit-domain", title = "آب", createdAtEpochMillis = 1L)
+        val habitRepository = RoomHabitRepository(database.habitDao())
+        habitRepository.saveHabit(habit)
+        val log = HabitLog(habit.id, 20_000L, 2.0, updatedAtEpochMillis = 2L)
+        habitRepository.saveLog(log)
+        assertEquals(habit, habitRepository.observeHabits().first().single())
+        assertEquals(log, habitRepository.observeLogs(habit.id).first().single())
+
+        val trade = TradeRecord(
+            id = "trade-domain", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 2_000.0, stopLoss = 1_990.0, takeProfit = 2_020.0,
+            openedAtEpochMillis = 1_000_000L, createdAtEpochMillis = 1L, updatedAtEpochMillis = 1L,
+        )
+        val tradeRepository = RoomTradeRepository(database.tradeRecordDao())
+        tradeRepository.saveTrade(trade)
+        assertEquals(trade, tradeRepository.observeTrades().first().single())
     }
 }

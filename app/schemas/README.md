@@ -1,5 +1,5 @@
 # Room schema snapshots
 
-Room schema export is configured through the Room Gradle Plugin and writes versioned JSON snapshots to this directory during Android compilation.
+Room schema export is configured through the Room Gradle Plugin. The generated version 1 JSON snapshot is checked into this directory and must be updated with every database schema-version change.
 
-Commit each generated ir.trader.journal.data.local.TraderDatabase/<version>.json snapshot with every schema-version change. Never use destructive migration as a substitute for a reviewed migration. Version 1 is the initial Native schema; there is no legacy WebView database migration.
+Never use destructive migration as a substitute for a reviewed migration. Version 1 is the initial Native schema; there is no legacy WebView database migration.
