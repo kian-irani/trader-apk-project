@@ -833,3 +833,14 @@ Validated code/config HEAD `0b0b3f19b197554a331bdea7ed1f2adc73af9e6c` after the 
 - CodeQL `47632120843` — PASS for Java/Kotlin and JavaScript/TypeScript.
 
 APK artifact `TraderJournal-APK`, ID `15980332453`, run `47632120707`, expires `2026-12-20T09:17:21Z`, digest `sha256:9472cd103cf78cfb6393c35baea67ac30fa3cec9f16b45c34378746acf5e1261`. It is a test artifact, not a Preview/Production release. The latest docs synchronization after this code head still needs CI rerun. Device QA remains pending.
+
+
+## CI after CodeQL SDK 36 alignment — 2026-12-06
+
+Latest validated code/config/workflow HEAD: `757382ddfb72563626b29240cbedee490541af63`.
+- JavaScript Tests `47632531555` — PASS.
+- Android Debug/JUnit/APK `47632531597` — PASS.
+- Web PWA Validation `47632531556` — PASS.
+- CodeQL `47632531558` — PASS (Java/Kotlin + JavaScript/TypeScript), with Android SDK 36 installed for the Kotlin build.
+
+Test artifact `TraderJournal-APK`, ID `15980163953`, run `47632531597`, expires `2026-12-20T09:21:51Z`, digest `sha256:fb1f04ab1e9addceb0d2d96799ee7785b24641f1742d7c832976d4f04afc03e5`. This is a Debug test artifact only. Device QA remains open. Any later documentation-only commits must be recorded distinctly from this validated HEAD.
