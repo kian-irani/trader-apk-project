@@ -6,7 +6,7 @@
 
 **Current main runtime:** `NativeMainActivity` is the Compose launcher and legacy `MainActivity` is non-exported. Compose destinations are placeholders; the full Native product is not complete. Legacy assets remain until NATIVE-14.
 
-**PR #42 candidate:** HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e; Kotlin plugin 2.3.0, AGP 8.13.0, compileSdk 36, targetSdk 34, minSdk 26. It has seven JVM/JUnit test files and Android CI runs testDebugUnitTest before assembleDebug. Its JavaScript workflow adds trade.js, bringing the Node suite count to eleven. The branch remains WebView-backed and does not use Compose.
+**Historical PR #42 candidate (closed unmerged; reference only):** HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e; Kotlin plugin 2.3.0, AGP 8.13.0, compileSdk 36, targetSdk 34, minSdk 26. It has seven JVM/JUnit test files and Android CI runs testDebugUnitTest before assembleDebug. Its JavaScript workflow adds trade.js, bringing the Node suite count to eleven. The branch remains WebView-backed and does not use Compose.
 - JavaScript Tests #47655950214 — PASS
 - Android Debug/JUnit/APK #47655950183 — PASS
 - Web PWA Validation #47655950184 — PASS
