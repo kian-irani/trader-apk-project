@@ -1,5 +1,17 @@
 # برنامه اجرایی و وضعیت تسک‌ها
 
+## تصمیم قطعی محصول — 2026-12-06
+
+**هدف پروژه ساخت یک نرم‌افزار جامع Native Android است؛ نه وب‌اپ و نه Hybrid/WebView.** تمام قابلیت‌های اصلی باید با رابط و معماری بومی Android پیاده‌سازی شوند. WebView، HTML/JavaScript و PWA از مسیر اصلی توسعه خارج‌اند و قابلیت جدیدی روی آن‌ها ساخته نمی‌شود.
+
+**وضعیت کاربران و داده:** در حال حاضر کاربر فعال یا داده عملیاتی وجود ندارد. بنابراین پروژه می‌تواند با رویکرد Greenfield به معماری Native منتقل شود؛ حفظ سازگاری با LocalStorage/SharedPreferences و مهاجرت داده‌های آزمایشی WebView شرط پذیرش نیست. منطق تجاری قبلی فقط پس از ممیزی و تست می‌تواند بازاستفاده شود؛ UI وب مبنای انتقال نیست. دیتابیس Native از ابتدا طراحی می‌شود، اما schema versioning و Backup/Restore معتبر از اولین نسخه الزامی است.
+
+**پشته پیشنهادی:** Kotlin-first، Jetpack Compose، Navigation بومی، Room، DataStore و لایه‌های Presentation/Domain/Data؛ نسخه دقیق ابزارها و کتابخانه‌ها در NATIVE-01 و بر اساس Gradle/AGP/JDK/SDK واقعی تثبیت می‌شود.
+
+**اصول:** Local-first/Offline-first؛ فارسی/RTL درجه‌یک؛ مجوزها با توضیح و در زمان نیاز؛ بدون Backend/Cloud Sync/حساب آنلاین در MVP؛ اتصال MT5 فقط‌خواندنی و بدون ارسال یا تغییر سفارش.
+
+**PRهای Hybrid:** PR #42 و #23 مسیر نهایی معماری نیستند. ادغام مستقیم تا ممیزی NATIVE-01 متوقف است؛ فقط اجزای مستقل و مفید پس از بررسی انتخابی منتقل می‌شوند.
+
 ## پروتکل اجرای مقاوم و بازیابی نشست‌های طولانی (RTEP)
 
 این پروتکل برای جلوگیری از وابستگی پیشرفت پروژه به بازماندن صفحه چت اجباری است؛ **محدوده کار، تست، کیفیت یا ادامه اجرا هرگز برای سبک‌کردن چت کاهش داده نمی‌شود.**
@@ -107,13 +119,13 @@
 |---|---|---|
 | 00 | ممیزی و شناخت پروژه | ممیزی اولیه انجام شده؛ چند مورد تست/مستندسازی باقی است |
 | 01 | تعریف محصول و برنامه‌ریزی | مستندات پایه و مسترپلن تکمیل؛ Backlog ریزتر باقی است |
-| 02 | Design System و UI/UX | تکمیل شد؛ تست پارسر و Android Debug Build موفق، QA بصری دستگاه به PHASE 24 منتقل شد |
-| 03 | داشبورد زندگی و ترید | پایه داشبورد تکمیل شد؛ اتصال داده ماژول‌های زندگی در فازهای وابسته باقی است |
+| 02 | Design System و UI/UX | نمونه فعلی عمدتاً WebView است؛ باید در Native بازپیاده‌سازی شود |
+| 03 | داشبورد زندگی و ترید | نمونه فعلی تحویل Native محسوب نمی‌شود؛ بازپیاده‌سازی در NATIVE-05 |
 | 04–12 | برنامه‌ریزی زندگی، خواب، عادت، سلامت، مطالعه، امور شخصی و موتور هوشمند | PHASE 04، 05 و 06 تکمیل؛ PHASE 07.1 تا 07.4 پیاده‌سازی و Preview شده؛ یادآور و QA دستگاه باز است |
 | 13–17 | برنامه معاملاتی، ریسک، چک‌لیست، MT5 و ژورنال رفتاری | بخشی موجود؛ تکمیل و تست مرحله‌ای |
 | 18–25 | گزارش، AI، Android، داده، امنیت، وب، QA و بهینه‌سازی | برنامه‌ریزی‌شده / نیازمند ممیزی مرحله‌ای |
 | 26 | CI/CD | تکمیل‌شده؛ PRهای #18 تا #21 ادغام، CI/CodeQL/actionlint سبز، دو نسخه Preview منتشر شد؛ Dependency Review به‌دلیل غیرفعال‌بودن Dependency Graph محدودیت مستند دارد |
-| 27 | مستندات و انتشار | مستمر؛ انتشار نهایی در انتهای مسیر |\n| 28 | هویت محصول، وب و عملیات GitHub | P0؛ اولویت جدید پیش از توسعه قابلیت‌های کم‌اولویت |
+| 27 | مستندات و انتشار | مستمر؛ انتشار نهایی در انتهای مسیر |\n| 28 | هویت محصول و عملیات GitHub | وب Deferred؛ عملیات و مستندات فقط در پشتیبانی مسیر Native |
 
 ## PHASE 28 — هویت محصول، تجربه وب و عملیات حرفه‌ای GitHub | P0
 
@@ -141,7 +153,7 @@
 - [ ] افزودن راهنمای نصب و لینک Release با برچسب دقیق Preview/Production.
 **معیار پذیرش:** لینک‌ها معتبر، محتوا دوزبانه و هم‌ارز، ادعاها منطبق با کد و وضعیت انتشار، و README روی موبایل قابل پیمایش باشد.
 
-### 28.4 — وب‌سایت/PWA حرفه‌ای | P0
+### 28.4 — وب‌سایت/PWA حرفه‌ای | Deferred / P3 — خارج از مسیر محصول
 - [ ] ممیزی کامل صفحات، جریان‌ها، ذخیره‌سازی، Service Worker، Manifest، دسترس‌پذیری و رفتار آفلاین نسخه وب.
 - [ ] بازطراحی صفحه وب با هویت مشترک محصول و UX موبایل‌محور؛ صفحه معرفی، امکانات، راهنما و دانلود باید روشن باشند.
 - [ ] حفظ قابلیت‌های فعلی وب و داده‌های ذخیره‌شده؛ هر تغییر ساختار داده باید migration و تست داشته باشد.
@@ -167,7 +179,7 @@
 - [ ] تکمیل CODEOWNERS، SECURITY، CONTRIBUTING و Pull Request Template متناسب با تیم تک‌نفره/مشارکت‌کنندگان.
 **معیار پذیرش:** کارها از Issue تا PR و Release قابل ردیابی باشند؛ هیچ مخزن نامرتبط صرفاً برای تزئین به برد متصل نشود.
 
-### 28.7 — CI/CD وب و بسته انتشار | P1
+### 28.7 — CI/CD وب و بسته انتشار | Deferred / P3
 - [ ] جداسازی CI وب از Android و اجرای lint/validation/test متناسب با ساختار واقعی.
 - [ ] انتشار خودکار وب پس از Merge به شاخه اصلی و بررسی سلامت deployment.
 - [ ] هماهنگ‌سازی نسخه، changelog، Release notes و لینک دانلود در دو پلتفرم.
@@ -472,7 +484,7 @@
 - [ ] Export و حذف داده توسط کاربر.
 - [ ] مستند سیاست حریم خصوصی.
 
-## PHASE 23 — Web و PWA | P2
+## PHASE 23 — Web و PWA | Deferred / P3 — خارج از مسیر اصلی
 - [ ] تعیین منبع canonical کد مشترک بین Android و Web.
 - [ ] طراحی Responsive برای Web و عرض‌های کوچک/بزرگ.
 - [ ] تکمیل Manifest شامل نام، آیکون، رنگ، display mode و start URL.
@@ -669,3 +681,45 @@
 - Previous exact-head checks: JavaScript Tests `47642887443` PASS; Android Debug `47642887396` PASS; CodeQL `47642887415` PASS.
 - Current action: read back all changed files and validate required PR checks on the final head SHA.
 - Do not merge until required checks on the exact final PR head pass.
+
+
+## PHASE 29 — ساخت اپلیکیشن جامع Native Android | P0 — فاز فعال
+
+### اصول
+- Kotlin-first و Jetpack Compose انتخاب پیش‌فرض‌اند؛ ADR در NATIVE-01 نسخه‌های سازگار را از روی Gradle/AGP/JDK/SDK واقعی تثبیت می‌کند.
+- Navigation بومی؛ معماری سبک Presentation/Domain/Data/Platform؛ Room برای داده ساختاریافته، DataStore برای تنظیمات و Android APIs برای اعلان/آلارم/فایل/مجوز.
+- کاربر فعال و داده عملیاتی وجود ندارد؛ مهاجرت storage یا backup آزمایشی WebView لازم نیست. مدل Native تمیز طراحی می‌شود؛ schema versioning و Backup/Restore Native الزامی است.
+- Local-first/Offline-first؛ Backend و Cloud Sync جزو MVP نیستند. MT5 فقط‌خواندنی است و هیچ سفارش/پوزیشن تغییر نمی‌کند.
+
+### تسک‌های اولویت‌بندی‌شده
+| Task ID | کار | اولویت | وضعیت | معیار پذیرش |
+|---|---|---:|---|---|
+| NATIVE-01 | ممیزی Android/Gradle/Manifest/PRها و ثبت ADR | P0 | Ready | toolchain و محدودیت SDK مستند؛ پشته Native و لایه‌بندی تصمیم‌گیری؛ فهرست reuse/rewrite/defer؛ PR #42/#23 ارزیابی |
+| NATIVE-02 | Native foundation و Design System | P0 | Backlog | Kotlin source، Compose theme/components، typography فارسی/لاتین، RTL و Navigation بومی؛ build و smoke test |
+| NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Backlog | خوشامدگویی، تنظیمات اولیه و قابل تغییر، فعال‌سازی ماژول‌ها، timezone/locale/units و مدیریت مجوزهای denied/revoked |
+| NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Backlog | مدل‌ها و روابط، constraints، schema versioning، DAO/repository و CRUD/transaction tests |
+| NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | Backlog | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
+| NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | Backlog | تکرار، خواب، انجام/رد/تعویق، snooze و اعلان؛ تست timezone/reboot/Doze/permission |
+| NATIVE-07 | Fitness، آب/تغذیه و Study/Focus | P1 | Backlog | برنامه و ثبت جلسه، تاریخچه، ثبت اختیاری آب/تغذیه و مطالعه/تمرکز |
+| NATIVE-08 | Tasks، Events و Personal Finance | P1 | Backlog | وظایف/رویدادها، اولویت/تاریخ/یادآور، درآمد/هزینه و تست محاسبات |
+| NATIVE-09 | Trading Planner، Risk، Checklist و Journal | P0 | Backlog | سشن/نماد، قوانین ریسک، ژورنال CRUD، Pending result، تصاویر/یادداشت و تست محاسبات R |
+| NATIVE-10 | MT5 Notification Listener و pipeline | P1 | Backlog | مجوز شفاف، parser مستقل، dedup/idempotency، صف پایدار و Needs Review؛ فقط‌خواندنی |
+| NATIVE-11 | Backup/Restore و Import/Export | P0 | Backlog | فرمت نسخه‌دار، validate-before-write، atomic import/rollback، round-trip و corruption tests |
+| NATIVE-12 | Reports، Analytics و Weekly Review | P1 | Backlog | گزارش زندگی/ترید با شاخص‌های روشن و تست فرمول/بازه زمانی |
+| NATIVE-13 | Security، Accessibility، Performance و QA | P0 | Backlog | کمینه‌سازی مجوز، privacy/log review، RTL، font scaling، offline، عملکرد و تست‌های unit/db/UI |
+| NATIVE-14 | حذف WebView از Runtime | P1 | Backlog | تمام جریان‌های ضروری Native؛ حذف WebView/JS bridge/assets از APK؛ static audit |
+| NATIVE-15 | Native Preview و Release Candidate | P1 | Backlog | APK از SHA مشخص، CI سبز، Release Notes/checksum و QA نصب؛ بدون ادعای Production signing |
+
+### ترتیب اجرا
+NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-04 داده → NATIVE-05/06 هسته زندگی → NATIVE-09 ترید → NATIVE-07/08 سایر حوزه‌ها → NATIVE-10/11 MT5 و Backup → NATIVE-12/13 گزارش و QA → NATIVE-14/15 حذف WebView و Preview.
+
+### Definition of Done
+همه جریان‌های اصلی Native؛ داده محلی و Backup/Restore نسخه‌دار و تست‌شده؛ مجوزهای شفاف؛ Unit/DB/UI/Instrumentation tests و CI روی SHA نهایی؛ RTL/accessibility/offline/device QA؛ نبود WebView/JS bridge در runtime؛ مستندات و handoff کامل.
+
+
+### Handoff پایان نشست — Native Android Product Reset / 2026-12-06
+- تصمیم قطعی: محصول جامع Native Android؛ WebView و PWA خارج از مسیر اصلی.
+- تأیید مالک محصول: کاربر فعال/داده عملیاتی وجود ندارد؛ migration داده آزمایشی WebView لازم نیست.
+- PR #42 و #23 باز و ادغام‌نشده‌اند؛ ادغام مستقیم تا ممیزی NATIVE-01 متوقف.
+- تغییر این نشست مستنداتی است؛ Runtime/Gradle/APK تغییر نکرده. تست برنامه‌ای: SKIPPED (documentation-only).
+- اقدام بعدی: NATIVE-01؛ ممیزی Gradle/AGP/JDK/SDK، Manifest، Java/Kotlin، تست‌ها و PRها؛ ثبت ADR پشته، package layout، persistence، navigation و تست.
