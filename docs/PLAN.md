@@ -982,7 +982,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 
 - **Branch:** `maintenance/branch-hygiene-automation`
 - **Base:** `main` after PR #64 merge.
-- **Scope:** run safe topic-branch cleanup on every main push (not only manual dispatch), preserve open-PR/protected/diverged branches, and statically validate cleanup safety guards in CI.
+- **Scope:** run safe topic-branch cleanup on every main push (not only manual dispatch), preserve open-PR/protected branches and every branch with a unique file diff (including divergent branches), prune squash-merged refs only when their tree matches main, and statically validate cleanup safety guards in CI.
 - **Prior milestone:** PR #64 merged; exact-head CI passed Android unit tests, Lint, Debug APK, Room and Native safety checks, plus JS regression/actionlint.
 - **Main verification:** CI on `74ee43bf59132d67cd552c3973f50ab5c18cab6f` passed both jobs. CodeQL Java/Kotlin and JavaScript/TypeScript both passed.
 - **Repository state:** 44 refs including main and this follow-up branch. The merged SYS-01 branch was auto-deleted. This PR's push-triggered cleanup should prune every branch fully contained in main.
