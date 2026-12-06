@@ -21,6 +21,10 @@ test('preserves elapsed duration across a daylight-saving offset change',()=>{co
 test('rejects Health Connect records without both source offsets',()=>S.mapHealthConnectSession({sourceId:'missing-offset',startEpochMs:Date.parse('2026-12-05T20:00:00Z'),endEpochMs:Date.parse('2026-12-06T04:00:00Z'),startOffsetSeconds:12600})===null);
 test('counts missing-offset records as invalid without importing them',()=>{const r=S.importSessions({},[{sourceId:'missing-offset',startEpochMs:Date.parse('2026-12-05T20:00:00Z'),endEpochMs:Date.parse('2026-12-06T04:00:00Z'),startOffsetSeconds:12600}]);return r.imported===0&&r.invalid===1&&Object.keys(r.log).length===0});
 test('reports overlapping imported sessions as conflicts rather than duplicates',()=>{const first={sourceId:'overlap-a',startEpochMs:Date.parse('2026-12-05T20:00:00Z'),endEpochMs:Date.parse('2026-12-06T04:00:00Z'),startOffsetSeconds:12600,endOffsetSeconds:12600};const second={sourceId:'overlap-b',startEpochMs:Date.parse('2026-12-05T21:00:00Z'),endEpochMs:Date.parse('2026-12-06T03:00:00Z'),startOffsetSeconds:12600,endOffsetSeconds:12600};const a=S.importSessions({},[first]),b=S.importSessions(a.log,[second]);return a.imported===1&&b.conflicts===1&&b.duplicates===0&&Object.keys(b.log).length===1});
+test('rejects sub-minute Health Connect records',()=>S.mapHealthConnectSession({
+ sourceId:'too-short',startEpochMs:Date.parse('2026-12-05T20:00:00Z'),
+ endEpochMs:Date.parse('2026-12-05T20:00:30Z'),startOffsetSeconds:0,endOffsetSeconds:0
+})===null);
 test('rejects imported sleep sessions longer than twenty-four hours',()=>S.mapHealthConnectSession({sourceId:'too-long',startEpochMs:Date.parse('2026-12-05T00:00:00Z'),endEpochMs:Date.parse('2026-12-06T01:00:00Z'),startOffsetSeconds:0,endOffsetSeconds:0})===null);
 
 test('imports raw Health Connect records using recorded offsets and actual elapsed duration',()=>{
