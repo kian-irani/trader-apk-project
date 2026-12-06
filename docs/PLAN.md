@@ -1026,6 +1026,17 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 
 ## اجرای P1 #49 — پایایی دریافت اعلان و تطبیق امن رویدادهای MT5
 
+### MT5-49.1 — جلوگیری از replay و dedupe پایدار اعلان‌ها | P1 | IN_PROGRESS
+
+- مسئله: `onListenerConnected()` تمام اعلان‌های فعال را دوباره ingest می‌کرد و dedupe فعلی فقط متن/زمان در صف جاری را برای کمتر از ۶۰ ثانیه مقایسه می‌کرد.
+- محدوده: حذف replay اعلان‌های قدیمی هنگام reconnect؛ fingerprint نسخه‌دار و hash‌شده بر پایه package/server و شناسه deal یا order؛ fallback به Android notification key/id/tag/time/payload؛ نگهداری ledger محدود و پایدار در SharedPreferences؛ commit اتمیک صف و ledger؛ backfill شناسه رویدادهای deal/order موجود در صف قدیمی.
+- خارج از محدوده این تسک: سیاست queue overflow و گزارش storage failure کامل، و اصلاح تطبیق مبهم positionها؛ این موارد تسک‌های بعدی P1 #49 باقی می‌مانند.
+- معیار پذیرش: reconnect باعث ingest مجدد اعلان‌های فعال نشود؛ یک deal/order با شناسه یکسان حتی با notification key و زمان متفاوت دوباره ثبت نشود؛ رویدادهای متفاوت (operation/package/server) با هم ادغام نشوند؛ fingerprint اطلاعات حساب/متن خام را افشا نکند؛ تست JUnit و CI روی SHA دقیق PASS شوند.
+- فایل‌ها: `MtListener.java`, `MtNotificationDeduplicator.java`, `MtNotificationDeduplicatorTest.java`, همین Plan و راهنمای MT5 در صورت نیاز.
+- اعتبارسنجی: تست‌های JUnit Android و JavaScript/Static موجود؛ Android Debug/JUnit و CodeQL روی PR نهایی. Web PWA فقط در صورت تغییر assetهای وب.
+- وضعیت فعلی: کد و تست نوشته شده‌اند؛ readback، تست و CI هنوز در انتظار است. Branch کاری: `fix/mt5-persistent-dedupe-2026-12-06`.
+
+
 - [x] فیلتر بسته‌ها با allowlist دقیق جایگزین شد؛ فقط `net.metaquotes.metatrader5` و `net.metaquotes.metatrader4` پذیرفته می‌شوند و نسخه‌های broker-branded بدون تأیید شناسه package مجاز نیستند. تست واحد `MtNotificationPackagePolicyTest` اضافه شد؛ CI نهایی روی HEAD `14107bab29fc2c34595edf3ba6eb819738f49f8b` PASS است.
 - [ ] بازپخش `getActiveNotifications()` در `onListenerConnected` حذف یا با dedupe پایدار محافظت شود؛ رویداد قدیمی نباید با reconnect دوباره وارد صف شود.
 - [ ] کلید dedupe پایدار بر پایه package، notification key/id/tag، زمان/شناسه رویداد و شناسه deal/order ساخته و نگهداری شود؛ تکرار همان deal/order حتی با فاصله بیش از ۶۰ ثانیه حذف شود.
