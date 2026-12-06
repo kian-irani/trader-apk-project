@@ -366,7 +366,12 @@ public class MainActivity extends Activity {
         if (web == null || taskKey == null || taskKey.trim().isEmpty() || taskKey.length() > 160) return;
         String script = "if(window.TraderApp&&typeof window.TraderApp.setPlannerDone==='function')"
                 + "window.TraderApp.setPlannerDone(" + JSONObject.quote(taskKey) + "," + checked + ");";
-        web.evaluateJavascript(script, null);
+        web.evaluateJavascript(script, result -> {
+            if ("false".equals(result) || "\\\"false\\\"".equals(result)) {
+                if (nativePlannerDashboard != null) nativePlannerDashboard.setDoneState(taskKey, !checked);
+                Toast.makeText(this, "وضعیت فعالیت ذخیره نشد.", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void openPlannerDetails() {
@@ -395,7 +400,12 @@ public class MainActivity extends Activity {
                 || itemIndex < 0 || itemIndex >= 30) return;
         String script = "if(window.TraderApp&&typeof window.TraderApp.setChecklistItem==='function')"
                 + "window.TraderApp.setChecklistItem('" + groupId + "'," + itemIndex + "," + checked + ");";
-        web.evaluateJavascript(script, null);
+        web.evaluateJavascript(script, result -> {
+            if ("false".equals(result) || "\\\"false\\\"".equals(result)) {
+                if (nativeChecklistDashboard != null) nativeChecklistDashboard.setItemChecked(groupId, itemIndex, !checked);
+                Toast.makeText(this, "تغییر چک‌لیست ذخیره نشد.", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void openChecklistDetails() {
