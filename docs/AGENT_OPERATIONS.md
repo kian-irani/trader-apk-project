@@ -13,6 +13,14 @@ Apply platform safety/security constraints first, then AGENTS.md, then the relev
 - Discover actual repository Skills and instruction files. Read relevant Skills in full; maintain the inventory.
 - Select the first actionable Plan task. Add missing acceptance criteria before implementation.
 
+## Git branch model — canonical main, ephemeral topic branches
+- `main` is the only canonical integration, release and recovery branch. Do not maintain parallel long-lived development branches.
+- Each task uses one short-lived topic branch created from the latest verified `main`; use a concise prefix such as `native/`, `fix/`, `docs/` or `ci/`.
+- Never commit directly to `main`. Open a focused PR, require the exact-head checks, and use Squash Merge so `main` receives one coherent task commit.
+- Delete a topic branch only after its PR is merged. A cleanup workflow may delete only the merged PR's same-repository head branch; never delete `main`, an unmerged branch, or a branch with unique unreviewed work.
+- Legacy branches must be audited individually before deletion. Branch names alone, age, or apparent duplication are not proof that their commits are already in `main`.
+- Do not merge Hybrid/WebView PRs #42 or #23 directly; follow ADR-0001 and selectively port independently verified business logic into Native modules.
+
 ## Work unit contract
 Each user-level task must have a stable ID/priority, scope and exclusions, objective acceptance criteria, affected paths/dependencies, exact validation, evidence/commit SHA and remaining limitations.
 Use TODO, IN_PROGRESS, BLOCKED and DONE consistently. DONE requires all acceptance criteria and validation. If validation cannot run, leave open or BLOCKED and explain why.
