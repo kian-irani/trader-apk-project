@@ -991,10 +991,14 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 
 ## Latest handoff — NATIVE-03 onboarding/settings/permissions
 
-- **Milestone:** NATIVE-03 — P0; implementation in progress on `feat/native-onboarding-settings-permissions`.
-- **Base:** main `74ee43bf59132d67cd552c3973f50ab5c18cab6f`; SYS-01 is complete (PR #64 merged).
-- **Implemented so far:** first-run onboarding route; persistent settings screen wired to TraderAppContainer/DataStore; timezone, locale preference, metric/imperial units, theme, primary symbol, broker UTC offset and module preferences; permission center with explicit Android notification permission request and refresh on resume; explicit MT5 journal consent preference while the NotificationListener remains disabled fail-closed; theme preference applied to the Compose theme.
-- **Tests added:** AppSettings unit validation for measurement units; DataStore round-trip assertion for unit preference. Existing Room/domain regression tests remain.
-- **Important safety limit:** saving MT5 consent does not enable MtListener. It remains disabled until queue review/retention, opt-in enforcement in the service and the MT5 pipeline tests are implemented.
-- **CI/device status:** changes are not yet validated on CI; no physical-device QA is claimed.
-- **Next action:** inspect exact branch diff for compile/API issues, add focused Compose UI tests for first-run and settings/permission states, run exact-head PR CI (Android unit tests + lint + APK, JS/actionlint), fix evidence-backed failures, then synchronize all milestone docs and merge only after required checks pass.
+- **Milestone:** NATIVE-03 — P0; implementation and exact-head validation complete, merge and main verification pending.
+- **Branch / PR:** `feat/native-onboarding-settings-permissions`, [PR #66](https://github.com/kian-irani/trader-apk-project/pull/66), open against main.
+- **Implemented:** first-run onboarding; DataStore-backed settings for timezone, locale preference, units, theme, primary symbol, broker UTC offset and modules; explicit notification permission request/status refresh; theme application; MT5 consent preference kept separate from service activation.
+- **Root cause found in the first Compose UI CI run:** the tests selected editable fields by collection index and attempted to click save controls outside the visible viewport. This made UI tests fail even though Kotlin compilation and the app logic compiled. Earlier compile errors in the same test file also came from importing Compose test assertion APIs as top-level functions when the available API exposed node fetch semantics.
+- **Corrective changes:** stable semantics tags identify onboarding fields and save controls; tests scroll save controls into view before clicking; invalid-timezone test targets the timezone field by tag rather than relying on node order.
+- **Latest exact-head CI:** PASS — Room schema preflight, Native privacy guardrails, Android unit/Compose tests, Android lint, Debug APK assembly/artifact upload, legacy JavaScript regression, Android workflow consistency validation and actionlint. The initial failing run is superseded by this final passing run.
+- **Review:** no blocking review submissions or inline review threads were returned. PR reports mergeable.
+- **Safety boundary:** NotificationListener remains disabled in the Manifest. Persisting MT5 consent does not activate ingestion; queue review/retention, service-side consent enforcement and pipeline tests remain prerequisites.
+- **Limitations:** no physical-device QA; Debug APK is not a signed production release; other Native destinations remain placeholders.
+- **Next action:** merge PR #66 using its verified latest head, verify CI on main, then select the next P0 Native milestone. Do not mark NATIVE-03 fully Done until main CI passes.
+
