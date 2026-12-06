@@ -469,3 +469,23 @@ assert.match(androidShell, /public void finishOnboarding\(\)/, 'Finishing or ski
 
 assert.match(androidShell, /manageAppNotifications\(\)/, 'Native app-notification button must open/request a real Android permission screen');
 assert.match(androidShell, /Settings\.ACTION_APP_NOTIFICATION_SETTINGS/, 'Granted notification permission must remain manageable from Android Settings');
+
+
+// Health Connect implementation errors must never be forwarded to UI/JavaScript.
+// Exception text can contain implementation or provider details; expose only
+// stable, localized recovery guidance.
+const healthErrorMethodsStart = androidShell.indexOf('private void refreshHealthConnectStatus()');
+const healthErrorMethodsEnd = androidShell.indexOf('private boolean hasAccess()', healthErrorMethodsStart);
+assert.ok(healthErrorMethodsStart >= 0 && healthErrorMethodsEnd > healthErrorMethodsStart,
+  'Health Connect status/import methods must remain discoverable for error-safety checks');
+const healthErrorMethods = androidShell.slice(healthErrorMethodsStart, healthErrorMethodsEnd);
+assert.doesNotMatch(healthErrorMethods,
+  /sendHealthConnectStatus\("error"[^;]*\+\s*error\b/,
+  'Health Connect exception details must not be concatenated into UI status messages');
+assert.match(healthErrorMethods,
+  /بررسی مجوز خواب ناموفق بود\. دوباره تلاش کن\./,
+  'permission failures must expose generic Persian recovery guidance');
+assert.match(healthErrorMethods,
+  /خواندن اطلاعات خواب ناموفق بود\. دوباره تلاش کن\./,
+  'sleep-read failures must expose generic Persian recovery guidance');
+
