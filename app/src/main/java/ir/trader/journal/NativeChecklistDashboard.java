@@ -36,6 +36,7 @@ public final class NativeChecklistDashboard extends ScrollView {
     private final Map<String, LinearLayout> groupViews = new HashMap<>();
     private final Map<String, TextView> groupCountViews = new HashMap<>();
     private final Map<String, Integer> groupTotals = new HashMap<>();
+    private final Map<String, java.util.List<CheckBox>> groupBoxes = new HashMap<>();
 
     public NativeChecklistDashboard(Context context, Runnable onDetails, OnChecklistToggleListener onToggle) {
         super(context);
@@ -113,7 +114,7 @@ public final class NativeChecklistDashboard extends ScrollView {
             if (dateValue.length() > 40) return;
             date.setText(value(data, "date", "—"));
             groups.removeAllViews();
-            groupViews.clear(); groupCountViews.clear(); groupTotals.clear();
+            groupViews.clear(); groupCountViews.clear(); groupTotals.clear(); groupBoxes.clear();
             int total = 0, done = 0, visibleGroups = 0;
             {
                 for (int i = 0; i < sections.length(); i++) {
@@ -140,6 +141,7 @@ public final class NativeChecklistDashboard extends ScrollView {
                     header.addView(count, params(LayoutParams.WRAP_CONTENT, dp(30)));
                     group.addView(header, params(LayoutParams.MATCH_PARENT, dp(34)));
                     final String stableGroupId = section.optString("id", "");
+                    java.util.List<CheckBox> boxes = new java.util.ArrayList<>();
                     for (int j = 0; j < items.length(); j++) {
                         JSONObject item = items.optJSONObject(j);
                         if (item == null) continue;
@@ -155,17 +157,15 @@ public final class NativeChecklistDashboard extends ScrollView {
                         checkbox.setMinHeight(dp(44));
                         checkbox.setButtonTintList(ColorStateList.valueOf(accent));
                         checkbox.setChecked(item.optBoolean("checked", false));
-                        checkbox.setOnCheckedChangeListener((button, isChecked) -> {
-                            button.setTextColor(isChecked ? muted : ink);
-                            refreshProgress();
-                            if (onToggle != null) onToggle.onToggle(stableGroupId, itemIndex, isChecked);
-                        });
+                        bindCheckBox(checkbox, stableGroupId, itemIndex);
+                        boxes.add(checkbox);
                         group.addView(checkbox, params(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
                     }
                     groups.addView(group, params(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
                     groupViews.put(stableGroupId, group);
                     groupCountViews.put(stableGroupId, count);
                     groupTotals.put(stableGroupId, items.length());
+                    groupBoxes.put(stableGroupId, boxes);
                     total += items.length();
                     done += groupDone;
                     visibleGroups++;
@@ -176,6 +176,26 @@ public final class NativeChecklistDashboard extends ScrollView {
         } catch (Exception ignored) {
             // Keep the last valid checklist snapshot on malformed bridge input.
         }
+    }
+
+    public void setItemChecked(String groupId, int itemIndex, boolean checked) {
+        java.util.List<CheckBox> boxes = groupBoxes.get(groupId);
+        if (boxes == null || itemIndex < 0 || itemIndex >= boxes.size()) return;
+        CheckBox box = boxes.get(itemIndex);
+        if (box.isChecked() == checked) return;
+        box.setOnCheckedChangeListener(null);
+        box.setChecked(checked);
+        box.setTextColor(checked ? muted : ink);
+        bindCheckBox(box, groupId, itemIndex);
+        refreshProgress();
+    }
+
+    private void bindCheckBox(CheckBox checkbox, String groupId, int itemIndex) {
+        checkbox.setOnCheckedChangeListener((button, isChecked) -> {
+            button.setTextColor(isChecked ? muted : ink);
+            refreshProgress();
+            if (onToggle != null) onToggle.onToggle(groupId, itemIndex, isChecked);
+        });
     }
 
     private void refreshProgress() {
