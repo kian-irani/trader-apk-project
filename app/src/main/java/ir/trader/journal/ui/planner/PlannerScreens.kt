@@ -17,6 +17,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
 import java.util.Locale
 
 private val dateFormatter = DateTimeFormatter.ofPattern("EEEE، d MMMM", Locale.forLanguageTag("fa-IR"))
@@ -65,10 +66,12 @@ fun TodayDashboard(repository: PlannerRepository, timezoneId: String, scope: Cor
 }
 
 @Composable
-fun PlannerScreen(repository: PlannerRepository, scope: CoroutineScope) {
+fun PlannerScreen(repository: PlannerRepository, scope: CoroutineScope, timezoneId: String) {
     val tasks by repository.observeTasks().collectAsState(initial = emptyList())
     var title by remember { mutableStateOf("") }
-    var date by remember { mutableStateOf(LocalDate.now()) }
+    var editingId by remember { mutableStateOf<String?>(null) }
+    val zone = remember(timezoneId) { runCatching { ZoneId.of(timezoneId) }.getOrDefault(ZoneId.of("Asia/Tehran")) }
+    var date by remember(zone) { mutableStateOf(LocalDate.now(zone)) }
     val statuses by repository.observeStatuses(date.toEpochDay()).collectAsState(initial = emptyList())
     val statusMap = remember(statuses) { statuses.associateBy { it.taskId } }
     Column(Modifier.fillMaxSize().padding(18.dp)) {
@@ -81,28 +84,34 @@ fun PlannerScreen(repository: PlannerRepository, scope: CoroutineScope) {
             onClick = {
                 val value = title.trim()
                 if (value.isNotEmpty()) scope.launch {
-                    repository.saveTask(PlannerTask(title = value, category = "planner", scheduledDateEpochDay = date.toEpochDay()))
+                    val existing = tasks.firstOrNull { it.id == editingId }
+                    if (existing == null) {
+                        repository.saveTask(PlannerTask(title = value, category = "planner", scheduledDateEpochDay = date.toEpochDay()))
+                    } else {
+                        repository.saveTask(existing.copy(title = value, updatedAtEpochMillis = maxOf(System.currentTimeMillis(), existing.createdAtEpochMillis)))
+                    }
                     title = ""
+                    editingId = null
                 }
             },
             enabled = title.isNotBlank(), modifier = Modifier.fillMaxWidth(),
-        ) { Text("افزودن به برنامه") }
+        ) { Text(if (editingId == null) "افزودن به برنامه" else "ذخیره تغییرات") }
         Spacer(Modifier.height(12.dp))
         Text("همه برنامه‌ها (" + tasks.count { it.category == "planner" } + ")", style = MaterialTheme.typography.titleLarge)
-        val plannerTasks = tasks.filter { it.category == "planner" }
+        val plannerTasks = tasksScheduledFor(tasks.filter { it.category == "planner" }, date)
         if (plannerTasks.isEmpty()) EmptyState("هنوز کاری ثبت نکرده‌ای.")
         else LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(plannerTasks, key = { it.id }) { task ->
                 TaskRow(task, statusMap[task.id]?.state ?: DailyTaskState.PLANNED, { state ->
                     scope.launch { repository.saveStatus(DailyTaskStatus(task.id, date.toEpochDay(), state)) }
-                }, { scope.launch { repository.deleteTask(task.id) } })
+                }, { scope.launch { repository.deleteTask(task.id) } }, { editingId = task.id; title = task.title })
             }
         }
     }
 }
 
 @Composable
-fun ChecklistScreen(repository: PlannerRepository, scope: CoroutineScope) {
+fun ChecklistScreen(repository: PlannerRepository, scope: CoroutineScope, timezoneId: String) {
     val tasks by repository.observeTasks().collectAsState(initial = emptyList())
     val checklist = remember(tasks) { tasks.filter { it.category == "checklist" && it.isEnabled } }
     var title by remember { mutableStateOf("") }
@@ -132,7 +141,7 @@ fun ChecklistScreen(repository: PlannerRepository, scope: CoroutineScope) {
             items(checklist, key = { it.id }) { task ->
                 TaskRow(task, statusMap[task.id]?.state ?: DailyTaskState.PLANNED, { state ->
                     scope.launch { repository.saveStatus(DailyTaskStatus(task.id, date.toEpochDay(), state)) }
-                }, { scope.launch { repository.deleteTask(task.id) } })
+                }, { scope.launch { repository.deleteTask(task.id) } }, null)
             }
         }
     }
@@ -140,24 +149,39 @@ fun ChecklistScreen(repository: PlannerRepository, scope: CoroutineScope) {
 
 @Composable
 private fun DateSelector(date: LocalDate, onChange: (LocalDate) -> Unit) {
+    val weekStart = date.minusDays((date.dayOfWeek.value - 1).toLong())
     Card(shape = RoundedCornerShape(14.dp)) {
-        Row(Modifier.fillMaxWidth().padding(4.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { onChange(date.minusDays(1)) }) { Text("روز قبل") }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(date.format(dateFormatter), fontWeight = FontWeight.SemiBold)
-                TextButton(onClick = { onChange(LocalDate.now()) }) { Text("امروز") }
+        Column(Modifier.fillMaxWidth().padding(6.dp)) {
+            Row(horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = { onChange(date.minusWeeks(1)) }) { Text("هفته قبل") }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(date.format(dateFormatter), fontWeight = FontWeight.SemiBold)
+                    TextButton(onClick = { onChange(LocalDate.now()) }) { Text("امروز") }
+                }
+                TextButton(onClick = { onChange(date.plusWeeks(1)) }) { Text("هفته بعد") }
             }
-            TextButton(onClick = { onChange(date.plusDays(1)) }) { Text("روز بعد") }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                (0..6).forEach { offset ->
+                    val day = weekStart.plusDays(offset.toLong())
+                    TextButton(onClick = { onChange(day) }, modifier = Modifier.weight(1f)) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.forLanguageTag("fa-IR")))
+                            Text(day.dayOfMonth.toString(), fontWeight = if (day == date) FontWeight.Bold else FontWeight.Normal)
+                        }
+                    }
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun TaskRow(task: PlannerTask, state: DailyTaskState, onToggle: (DailyTaskState) -> Unit, onDelete: (() -> Unit)?) {
+private fun TaskRow(task: PlannerTask, state: DailyTaskState, onToggle: (DailyTaskState) -> Unit, onDelete: (() -> Unit)?, onEdit: (() -> Unit)? = null) {
     Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Checkbox(state == DailyTaskState.DONE, { onToggle(nextTaskState(state)) })
             Text(task.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            if (onEdit != null) TextButton(onClick = onEdit) { Text("ویرایش") }
             if (onDelete != null) TextButton(onClick = onDelete) { Text("حذف") }
         }
     }
