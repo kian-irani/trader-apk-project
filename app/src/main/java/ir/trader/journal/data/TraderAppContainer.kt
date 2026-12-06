@@ -1,0 +1,15 @@
+package ir.trader.journal.data
+
+import android.content.Context
+import ir.trader.journal.data.local.DatabaseFactory
+import ir.trader.journal.data.repository.*
+import ir.trader.journal.data.settings.AppSettingsRepository
+
+class TraderAppContainer(context: Context) {
+    private val database = DatabaseFactory.get(context)
+    val settings = AppSettingsRepository(context)
+    val plannerRepository = RoomPlannerRepository(database.plannerTaskDao())
+    val sleepRepository = RoomSleepRepository(database.sleepRecordDao())
+    val habitRepository = RoomHabitRepository(database.habitDao())
+    val tradeRepository = RoomTradeRepository(database.tradeRecordDao())
+}

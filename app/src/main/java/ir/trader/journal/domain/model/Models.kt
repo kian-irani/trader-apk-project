@@ -1,0 +1,138 @@
+package ir.trader.journal.domain.model
+
+import java.util.UUID
+
+data class AppSettings(
+    val hasCompletedOnboarding: Boolean = false,
+    val timezoneId: String = "Asia/Tehran",
+    val localeTag: String = "fa-IR",
+    val themeMode: String = "system",
+    val primarySymbol: String = "XAUUSD",
+    val brokerUtcOffsetHours: Int = 2,
+    val enabledModules: Set<String> = setOf("planner", "sleep", "trading"),
+    val autoJournalEnabled: Boolean = false,
+    val notificationsEnabled: Boolean = true,
+) {
+    init {
+        require(timezoneId.isNotBlank() && localeTag.isNotBlank())
+        require(themeMode in setOf("system", "light", "dark"))
+        require(primarySymbol.matches(Regex("[A-Z0-9._-]{1,16}")))
+        require(brokerUtcOffsetHours in -12..14)
+        require(enabledModules.none(String::isBlank))
+    }
+}
+
+enum class DailyTaskState { PLANNED, STARTED, DONE, SKIPPED, CANCELLED, RESCHEDULED }
+
+data class PlannerTask(
+    val id: String = UUID.randomUUID().toString(),
+    val title: String,
+    val description: String? = null,
+    val category: String = "general",
+    val scheduledDateEpochDay: Long? = null,
+    val startMinuteOfDay: Int? = null,
+    val durationMinutes: Int? = null,
+    val priority: Int = 2,
+    val repeatDaysMask: Int = 0,
+    val isEnabled: Boolean = true,
+    val createdAtEpochMillis: Long = System.currentTimeMillis(),
+    val updatedAtEpochMillis: Long = createdAtEpochMillis,
+) {
+    init {
+        require(id.isNotBlank() && title.isNotBlank() && category.isNotBlank())
+        require(startMinuteOfDay == null || startMinuteOfDay in 0..1439)
+        require(durationMinutes == null || durationMinutes in 1..1440)
+        require(priority in 0..5 && repeatDaysMask in 0..127)
+        require(updatedAtEpochMillis >= createdAtEpochMillis)
+    }
+}
+
+data class DailyTaskStatus(
+    val taskId: String,
+    val dateEpochDay: Long,
+    val state: DailyTaskState = DailyTaskState.PLANNED,
+    val note: String? = null,
+    val updatedAtEpochMillis: Long = System.currentTimeMillis(),
+) {
+    init { require(taskId.isNotBlank() && updatedAtEpochMillis >= 0) }
+}
+
+data class SleepRecord(
+    val id: String = UUID.randomUUID().toString(),
+    val bedtimeEpochMillis: Long,
+    val wakeTimeEpochMillis: Long,
+    val quality: Int? = null,
+    val note: String? = null,
+    val createdAtEpochMillis: Long = System.currentTimeMillis(),
+    val updatedAtEpochMillis: Long = createdAtEpochMillis,
+) {
+    val durationMinutes: Long get() = (wakeTimeEpochMillis - bedtimeEpochMillis) / 60_000L
+    init {
+        require(id.isNotBlank() && bedtimeEpochMillis > 0 && wakeTimeEpochMillis > bedtimeEpochMillis)
+        require(wakeTimeEpochMillis - bedtimeEpochMillis <= 36L * 60L * 60L * 1000L)
+        require(quality == null || quality in 1..5)
+        require(updatedAtEpochMillis >= createdAtEpochMillis)
+    }
+}
+
+data class Habit(
+    val id: String = UUID.randomUUID().toString(),
+    val title: String,
+    val description: String? = null,
+    val unit: String = "boolean",
+    val targetValue: Double = 1.0,
+    val frequencyDaysMask: Int = 127,
+    val isArchived: Boolean = false,
+    val createdAtEpochMillis: Long = System.currentTimeMillis(),
+) {
+    init {
+        require(id.isNotBlank() && title.isNotBlank() && unit.isNotBlank())
+        require(targetValue.isFinite() && targetValue > 0.0)
+        require(frequencyDaysMask in 1..127)
+    }
+}
+
+data class HabitLog(
+    val habitId: String,
+    val dateEpochDay: Long,
+    val value: Double,
+    val note: String? = null,
+    val updatedAtEpochMillis: Long = System.currentTimeMillis(),
+) {
+    init {
+        require(habitId.isNotBlank() && value.isFinite() && value >= 0.0)
+        require(updatedAtEpochMillis >= 0)
+    }
+}
+
+enum class TradeDirection { BUY, SELL }
+
+data class TradeRecord(
+    val id: String = UUID.randomUUID().toString(),
+    val symbol: String,
+    val direction: TradeDirection,
+    val entryPrice: Double,
+    val stopLoss: Double? = null,
+    val takeProfit: Double? = null,
+    val exitPrice: Double? = null,
+    val volume: Double? = null,
+    val openedAtEpochMillis: Long,
+    val closedAtEpochMillis: Long? = null,
+    val profitLoss: Double? = null,
+    val notes: String? = null,
+    val createdAtEpochMillis: Long = System.currentTimeMillis(),
+    val updatedAtEpochMillis: Long = createdAtEpochMillis,
+) {
+    init {
+        require(id.isNotBlank() && symbol.matches(Regex("[A-Z0-9._-]{1,16}")))
+        require(entryPrice.isFinite() && entryPrice > 0.0)
+        require(stopLoss == null || (stopLoss.isFinite() && stopLoss > 0.0))
+        require(takeProfit == null || (takeProfit.isFinite() && takeProfit > 0.0))
+        require(exitPrice == null || (exitPrice.isFinite() && exitPrice > 0.0))
+        require(volume == null || (volume.isFinite() && volume > 0.0))
+        require(profitLoss == null || profitLoss.isFinite())
+        require(openedAtEpochMillis > 0)
+        require(closedAtEpochMillis == null || closedAtEpochMillis >= openedAtEpochMillis)
+        require(updatedAtEpochMillis >= createdAtEpochMillis)
+    }
+}
