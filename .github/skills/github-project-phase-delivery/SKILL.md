@@ -123,3 +123,22 @@ Before ending any session, update the handoff at the end of `docs/PLAN.md` with:
 ## Definition of done for every task
 
 A task is done only when its implementation, tests, Plan checkbox, evidence, documentation impact and commit are all complete. A phase is not done until the versioned preview release is published and the release record is committed.
+
+
+## Resilient Task Execution Protocol (RTEP)
+
+Apply this section whenever a task is large, multi-file, expected to take a long time, or likely to produce a large response.
+
+1. Before implementation, create/update a Plan entry with a stable task ID, scope, acceptance criteria, affected files, dependencies and validation commands.
+2. Split the work into small deliverable units that preserve the full requested scope. This is sequencing, not scope reduction.
+3. Keep the chat payload compact: no full-file dumps, giant diffs, repeated logs or verbose narration. Store detailed findings, test logs and decisions in repository files or GitHub Actions.
+4. After each meaningful unit, commit the completed changes and record commit SHA, changed paths, tests and remaining criteria in Plan/handoff.
+5. After each completed task, report briefly in Persian. After three tasks or a phase, synchronize all affected canonical documents and report that synchronization. Continue without waiting for user confirmation unless genuinely blocked.
+6. If the client disconnects, freezes or restarts, do not assume execution continued. On the next turn/session, inspect GitHub branch/PR/Actions and recover from the latest committed Plan checkpoint. Resume the first incomplete criterion; never redo completed work unnecessarily.
+7. Do not stop after checkpointing merely to reduce chat load. Continue the planned work until the task/phase is complete or a real blocker is documented.
+8. End a session only with a committed handoff containing branch, commit, PR/CI state, files changed, tests, limitations and the exact next action.
+9. Never claim this protocol prevents all ChatGPT Android crashes; it makes project progress recoverable and reduces oversized chat rendering.
+
+### Skill inventory rule
+
+At session start, inspect `.github/skills/` and identify each available `SKILL.md`. Read the skill relevant to the task in full and record its name, scope and invocation path in the Plan when new skills are discovered. Do not invent skills or assume a skill exists because a tool or general capability is available. The currently verified repository skill is `.github/skills/github-project-phase-delivery/SKILL.md`.
