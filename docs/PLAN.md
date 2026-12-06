@@ -825,17 +825,18 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 
 
 
-### Current authoritative handoff — 2026-12-06 (after PR #57 merge)
+### Current authoritative handoff — 2026-12-06 (after PR #57/#58/#59 merge)
 
 #### وضعیت مخزن و Git
 - Repository: `kian-irani/trader-apk-project`
 - Default/canonical branch: `main`
-- آخرین SHA کد و همگام‌سازی عملیاتی بررسی‌شده: `5f3acf386899b70026a7c97382febf2996d2d2aa` — `chore: reconcile native status and audit legacy branches`.
-- PR #57 با Squash Merge در همین SHA ادغام شد؛ پس از ادغام هیچ PR بازی باقی نماند.
-- PR #55 ادغام شده؛ PRهای #42 و #23 بسته و بدون Merge هستند و صرفاً مرجع تاریخی/رفتاری محسوب می‌شوند.
-- پس از حذف خودکار Branch ادغام‌شده PR #57، ۴۱ ref شامل main (۴۰ Branch غیر از main) باقی ماند.
+- آخرین main SHA: `999e66e5153d2c03eff5280814b73293725fa243` — `docs: record post-snapshot branch cleanup outcomes`.
+- آخرین SHA کد و همگام‌سازی عملیاتی: `5f3acf386899b70026a7c97382febf2996d2d2aa` — `chore: reconcile native status and audit legacy branches`.
+- PR #57 با SHA `5f3acf386899b70026a7c97382febf2996d2d2aa`، PR #58 با SHA `733e778164645f028b05ae72cda1c05223e707ed` و PR #59 با SHA `999e66e5153d2c03eff5280814b73293725fa243` با Squash Merge ادغام شدند؛ در snapshot پایان نشست PR بازی وجود ندارد.
+- PR #55 نیز ادغام شده؛ PRهای #42 و #23 بسته و بدون Merge هستند و صرفاً مرجع تاریخی/رفتاری محسوب می‌شوند.
+- پس از حذف خودکار Branchهای ادغام‌شده PRهای #57، #58 و #59، ۴۱ ref شامل main (۴۰ Branch غیر از main) باقی ماند.
 - ممیزی snapshot در SHA `629ce6d88a88f34de746b7aad4b7e522da706492`: هفت Branch با `ahead_by=0` و سی‌وسه Branch ancestry-diverged. فهرست SHAها و تصمیم‌ها در `docs/BRANCH_AUDIT_2026-12-06.md`.
-- Workflow حذف خودکار PR #57 در run `47667016061` PASS شد و فقط Branch ادغام‌شده را حذف کرد. پاک‌سازی دستی ۷ شاخه behind-only هنوز اجرا نشده؛ ابزار متصل امکان `workflow_dispatch` ندارد. در صورت نیاز از GitHub Actions روی `main` اجرا شود.
+- Workflow حذف خودکار PRهای #57، #58 و #59 در runهای `47667016061`، `47667609021` و `47668855802` PASS شد و Branchهای ادغام‌شده را حذف کرد. پاک‌سازی دستی ۷ شاخه behind-only هنوز اجرا نشده؛ ابزار متصل امکان `workflow_dispatch` ندارد. در صورت نیاز از GitHub Actions روی `main` اجرا شود.
 - Branch protection: GitHub مقدار `main.protected=false` برگرداند؛ GIT-05 تا دسترسی Admin مسدود است.
 - سیاست قطعی: `main` تنها مرجع رسمی محصول/Release/Recovery؛ Branchهای topic فقط کوتاه‌مدت، PR-only و Squash Merge. هیچ حذف یا Merge انبوهی برای ۳۳ Branch diverged مجاز نیست.
 
@@ -846,13 +847,15 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - GIT-02 — Done: ممیزی ۴۰ Branch قدیمی و ثبت inventory.
 - PR #55 — Squash Merged؛ Merge SHA `cb712c5d68d7d8b951945dc78cffc2f2f08e028b`.
 - PR #57 — Squash Merged؛ Merge SHA `5f3acf386899b70026a7c97382febf2996d2d2aa`.
+- PR #58 — Squash Merged؛ Merge SHA `733e778164645f028b05ae72cda1c05223e707ed`.
+- PR #59 — Squash Merged؛ Merge SHA `999e66e5153d2c03eff5280814b73293725fa243`.
 
 #### اعتبارسنجی روی SHA دقیق main
-- Android Debug + JUnit: run [47667015833](https://github.com/kian-irani/trader-apk-project/actions/runs/47667015833) — PASS.
-- JavaScript Tests: run [47667015818](https://github.com/kian-irani/trader-apk-project/actions/runs/47667015818) — PASS.
-- CodeQL Java/Kotlin + JavaScript/TypeScript: run [47667015815](https://github.com/kian-irani/trader-apk-project/actions/runs/47667015815) — PASS هر دو Job.
+- Android Debug + JUnit: run [47668856239](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856239) — PASS.
+- JavaScript Tests: run [47668856170](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856170) — PASS.
+- CodeQL Java/Kotlin + JavaScript/TypeScript: run [47668856127](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856127) — PASS هر دو Job.
 - PR #57 روی head `f15c65592679ae1d32f15c7beb3a2da045091392`: Android run `47666751535` PASS؛ JavaScript run `47666751546` PASS؛ CodeQL run `47666751575` PASS.
-- Branch cleanup پس از Merge: run `47667016061` PASS.
+- Branch cleanup پس از Merge PRهای #57، #58 و #59: runهای `47667016061`، `47667609021` و `47668855802` PASS.
 - تغییرات PR #57 مستنداتی/Workflow بودند؛ Runtime test اضافه یا Device QA انجام نشد. هیچ تست فیزیکی روی Samsung Galaxy A53 یا Emulator ثبت نشده است.
 
 #### تسک‌های باز و ترتیب ادامه
@@ -876,7 +879,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - وضعیت و برنامه: `docs/PLAN.md`، `docs/MASTER_ROADMAP.md`، `docs/PROJECT_STATUS.md`، `docs/FEATURES.md`، `docs/BRANCH_AUDIT_2026-12-06.md`.
 - فنی و تحویل: `docs/ARCHITECTURE.md`، `docs/BUILD_AND_TEST.md`، `docs/DESIGN_SYSTEM.md`، READMEهای فارسی/انگلیسی، `CHANGELOG.md` و Workflow پاک‌سازی.
 - `PRODUCT_SCOPE.md` و `README-APK.md` بررسی شدند و به‌دلیل عدم تغییر دامنه محصول/روش نصب در این تسک، محتوایشان تغییر نکرد.
-- PR #57 تعداد ۱۶ فایل را همگام کرد؛ این handoff نهایی وضعیت Merge و CI روی main را ثبت می‌کند.
+- PR #57 تعداد ۱۶ فایل را همگام کرد؛ PR #58 handoff را ثبت کرد؛ PR #59 نتایج پس از Snapshot و پاک‌سازی Branchها را تکمیل کرد.
 
 #### نقطه دقیق ادامه
 از آخرین main تأییدشده پس از ادغام این handoff شروع کن؛ یک topic branch کوتاه‌مدت برای NATIVE-04 بساز. ابتدا مدل Domain، value objectها و Repository contracts را بر اساس نیازهای تأییدشده طراحی کن؛ سپس Room Entity/DAO/Database و DataStore را با schema versioning پیاده‌سازی کن. تست‌های CRUD، constraints، transaction و repository را اضافه کن؛ UI و onboarding را وارد این تسک نکن.
