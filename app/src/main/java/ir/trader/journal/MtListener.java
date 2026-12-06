@@ -58,7 +58,7 @@ public class MtListener extends NotificationListenerService {
         }
     }
 
-    private static synchronized MtQueuePolicy.AppendResult addd(Context c, String packageName, String title, String text,
+    private static synchronized MtQueuePolicy.AppendResult add(Context c, String packageName, String title, String text,
                                              long time, String notificationKey, int notificationId,
                                              String tag) throws Exception {
         SharedPreferences store = prefs(c);
