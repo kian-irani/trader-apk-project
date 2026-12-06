@@ -98,7 +98,8 @@ public class MainActivity extends Activity {
                 (groupId, itemIndex, checked) -> updateChecklistItem(groupId, itemIndex, checked));
         nativeChecklistDashboard.setVisibility(View.GONE);
         content.addView(nativeChecklistDashboard, new FrameLayout.LayoutParams(-1, -1));
-        nativeTradingDashboard = new NativeTradingDashboard(this, () -> openTradingDetails());
+        nativeTradingDashboard = new NativeTradingDashboard(this, () -> openTradingDetails(),
+                () -> openNativeTradeDialog());
         nativeTradingDashboard.setVisibility(View.GONE);
         content.addView(nativeTradingDashboard, new FrameLayout.LayoutParams(-1, -1));
         nativeReportsDashboard = new NativeReportsDashboard(this, () -> openReportsDetails());
@@ -386,6 +387,26 @@ public class MainActivity extends Activity {
         updateNativeNavigation(5);
         if (web != null) web.evaluateJavascript(
                 "if(window.TraderApp)window.TraderApp.navigate(5);var p=document.querySelector('#s5');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});", null);
+    }
+
+    private void openNativeTradeDialog() {
+        new NativeTradeEntryDialog(this,
+                (payload, callback) -> saveNativeTrade(payload, callback)).show();
+    }
+
+    private void saveNativeTrade(JSONObject payload, NativeTradeEntryDialog.SaveCallback callback) {
+        if (web == null || payload == null) {
+            callback.onResult(false);
+            return;
+        }
+        String encoded = JSONObject.quote(payload.toString());
+        String script = "if(window.TraderApp&&typeof window.TraderApp.saveTrade==='function')"
+                + "window.TraderApp.saveTrade(JSON.parse(" + encoded + "));else false;";
+        web.evaluateJavascript(script, result -> {
+            boolean saved = "true".equals(result);
+            if (saved) web.evaluateJavascript("if(window.TraderApp)window.TraderApp.syncNative();", null);
+            callback.onResult(saved);
+        });
     }
 
     private void openTradingDetails() {
