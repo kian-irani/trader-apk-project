@@ -297,4 +297,4 @@ CI on code/test HEAD `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`:
 - Android Debug `47627119548` — PASS.
 - CodeQL `47627119508` — PASS for Java/Kotlin and JavaScript/TypeScript.
 
-The branch received documentation-only commits after that validated code/test HEAD; latest docs HEAD is `efcee7966b790d9bbcffb838e61df84c29fcc1ed`. PR #42 is one commit behind main and GitHub currently reports it not mergeable. Device QA remains pending; do not merge or publish a Preview until branch divergence is reconciled and device QA is recorded.
+The branch received documentation-only commits after that validated code/test HEAD; latest docs HEAD is `آخرین Commit مستنداتی شاخه (مقادیر HEAD را از خود PR بخوان)`. PR #42 is one commit behind main and GitHub currently reports it not mergeable. Device QA remains pending; do not merge or publish a Preview until branch divergence is reconciled and device QA is recorded.
