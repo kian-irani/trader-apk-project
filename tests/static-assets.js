@@ -182,6 +182,12 @@ assert.match(html, /status:Planner\.normalizeStatus\(statuses\[x\[5\]\],!!done\[
   'the native planner snapshot must include the current stored status');
 assert.match(html, /if\(!nativePlannerUpdatePending\)syncNativePlanner\(\)/,
   'native planner-originated toggles must not rebuild the native view recursively');
+assert.match(html, /lastNativePlannerPayload[\s\S]*?if\(!suppressSend\)Native\.planner\(json\)/,
+  'native-originated planner updates must refresh the payload cache without rebuilding the screen');
+assert.match(html, /finally\{nativePlannerUpdatePending=false;syncNativePlanner\(true\)\}/,
+  'native planner completion must update the cached snapshot after persisting');
+assert.match(html, /S=rows\.map\(x=>\{const key=Planner\.taskKey\(x\);return\[x\[0\],x\[2\],x\[4\],x\[3\],x\[1\],key,Planner\.normalizeStatus/,
+  'the planner snapshot must carry a stable task key and normalized status');
   'the Program overview must use native Android views');
 assert.match(androidShell, /new NativeChecklistDashboard\(this, \(\) -> openChecklistDetails\(\)\)/,
   'the Checklist destination must render a dedicated native dashboard');
