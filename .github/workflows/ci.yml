@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android Debug + Room schema
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Validate committed Room schema snapshots
+        run: python3 scripts/validate-room-schemas.py
+      - name: Setup Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+      - name: Install Android SDK 36
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Run unit tests and assemble Debug APK
+        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: TraderJournal-Debug-APK
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  legacy-regression:
+    name: Legacy JS regression + workflow lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.24'
+      - name: Install actionlint
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Validate GitHub Actions workflows
+        run: actionlint -color .github/workflows/*.yml
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Validate JavaScript syntax
+        run: |
+          for file in app/src/main/assets/*.js tests/*.js; do
+            node --check "$file"
+          done
+      - name: Run legacy regression tests
+        run: |
+          node tests/mt.js
+          node tests/dashboard.js
+          node tests/planner.js
+          node tests/sleep.js
+          node tests/habits.js
+          node tests/workouts.js
+          node tests/workout-ui.js
+          node tests/workout-store.js
+          node tests/backup.js
+          node tests/static-assets.js
