@@ -31,9 +31,11 @@ public final class NativeTradingDashboard extends ScrollView {
     private final TextView riskState;
     private final TextView emptyOpen;
     private final TextView emptyRecent;
+    private final Runnable onNewTrade;
 
-    public NativeTradingDashboard(Context context, Runnable onDetails) {
+    public NativeTradingDashboard(Context context, Runnable onDetails, Runnable onNewTrade) {
         super(context);
+        this.onNewTrade = onNewTrade;
         setFillViewport(true);
         setBackgroundColor(Color.rgb(11, 20, 32));
         setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
@@ -74,8 +76,21 @@ public final class NativeTradingDashboard extends ScrollView {
         recentRows.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         root.addView(recentRows, params(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
 
+        Button newTrade = new Button(context);
+        newTrade.setText("ثبت معامله جدید");
+        newTrade.setTextSize(14);
+        newTrade.setTextColor(Color.rgb(11, 29, 34));
+        newTrade.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        newTrade.setAllCaps(false);
+        newTrade.setBackground(round(accent, 14));
+        newTrade.setMinHeight(dp(52));
+        newTrade.setOnClickListener(v -> this.onNewTrade.run());
+        LinearLayout.LayoutParams np = params(LayoutParams.MATCH_PARENT, dp(54));
+        np.topMargin = dp(18);
+        root.addView(newTrade, np);
+
         Button details = new Button(context);
-        details.setText("باز کردن فرم ترید و ژورنال");
+        details.setText("باز کردن فرم کامل ترید و تصاویر");
         details.setTextSize(14);
         details.setTextColor(Color.rgb(11, 29, 34));
         details.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
