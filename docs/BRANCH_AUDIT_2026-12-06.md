@@ -6,7 +6,7 @@
 - Default/canonical branch: `main`
 - Snapshot SHA: `629ce6d88a88f34de746b7aad4b7e522da706492`
 - Branch refs مشاهده‌شده: ۴۱ مورد شامل main؛ ۴۰ Branch غیر از main.
-- Pull Request باز در لحظه Snapshot: صفر؛ PR #57 پس از ثبت Snapshot برای تحویل همین ممیزی ایجاد شد.
+- Pull Request باز در لحظه Snapshot: صفر؛ PR #57 پس از ثبت Snapshot برای تحویل همین ممیزی ایجاد شد و در نهایت با Squash Merge در SHA `5f3acf386899b70026a7c97382febf2996d2d2aa` ادغام شد.
 - PR #55 ادغام شده؛ PR #42 و #23 بسته و ادغام‌نشده‌اند.
 - Branch protection برای main در API برابر `protected=false` بود.
 - مقایسه `main...branch`: هفت Branch با `ahead_by=0` و سی‌وسه Branch با `ahead_by>0`/ancestry-diverged.
@@ -76,7 +76,9 @@
 - پس از PR موفقِ Merge‌شده به main، همان Branch مبدأ در همان Repository حذف می‌شود.
 - اجرای دستی `workflow_dispatch` فقط از ref اصلی `main` مجاز است و Branchها را بررسی می‌کند و فقط موارد غیرمحافظت‌شده، بدون PR باز و با `ahead_by=0` را حذف می‌کند.
 
-**این Workflow در این Snapshot فقط اضافه/اصلاح شده و اجرای دستی آن انجام نشده است.** پیش از اجرای آن، فهرست Branchها را دوباره از GitHub بگیر؛ Branch count و ahead/behind ممکن است تغییر کرده باشد.
+**نتیجه پس از Merge PR #57:** اجرای خودکار روی PR بسته‌شده در run `47667016061` موفق شد و فقط Branch کاری `docs/repo-hygiene-handoff` را حذف کرد. پس از این حذف، ۴۱ ref شامل main (۴۰ Branch دیگر) باقی ماند.
+
+**اجرای دستی پاک‌سازی ۷ شاخه ahead=0 هنوز انجام نشده است.** ابزار متصل فعلی امکان `workflow_dispatch` ندارد؛ در صورت نیاز آن را از GitHub Actions با انتخاب Branch `main` اجرا کن. پیش از اجرا، فهرست Branchها را دوباره بگیر؛ Branch count و ahead/behind ممکن است تغییر کرده باشد.
 
 ## ریسک‌ها و اقدام بعدی
 
@@ -84,3 +86,13 @@
 - GIT-04: اجرای دستی پاک‌سازی ۷ Branch behind-only پس از تأیید Snapshot تازه.
 - GIT-05: فعال‌سازی Branch protection؛ در Snapshot فعلی main محافظت نشده است و دسترسی Admin لازم دارد.
 - NATIVE-04: ادامه توسعه محصول با Domain/Room/DataStore؛ Branch audit نباید مسیر توسعه Native را متوقف کند.
+
+
+## نتایج پس از Snapshot — 2026-12-06
+
+- PR #57 ممیزی را به main ادغام کرد: `5f3acf386899b70026a7c97382febf2996d2d2aa`.
+- PR #58 handoff و شواهد پس از Merge را ثبت کرد: `733e778164645f028b05ae72cda1c05223e707ed`.
+- Workflow حذف خودکار Branch ادغام‌شده PR #57 در run `47667016061` و برای PR #58 در run `47667609021` موفق شد؛ هر دو فقط Branch مبدأ همان PR را حذف کردند.
+- پس از این دو حذف، ۴۱ ref شامل main (۴۰ Branch قدیمی) باقی مانده‌اند؛ Branch PR #59 موقت است و در صورت Merge به‌صورت خودکار حذف می‌شود.
+- اجرای دستی پاک‌سازی ۷ Branch با `ahead_by=0` هنوز انجام نشده است. ابزار متصل امکان `workflow_dispatch` ندارد؛ اجرای دستی باید از GitHub Actions و با انتخاب ref برابر `main` انجام شود.
+- Branch protection همچنان فعال نیست؛ GIT-05 تا دسترسی Admin باز می‌ماند.

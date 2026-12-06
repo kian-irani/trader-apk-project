@@ -404,7 +404,7 @@ Trader Journal باید از یک ژورنال معاملاتی به دستیا�
 
 ## وضعیت اجرای بازطراحی Native Android — 2026-12-06
 
-NATIVE-01 (ADR-0001) و NATIVE-02 (Native Compose foundation) روی main تکمیل شده‌اند. main با SHA `629ce6d88a88f34de746b7aad4b7e522da706492` شامل Gradle Wrapper 8.14.8، Kotlin/Compose 2.3.0، Compose BOM 2026.06.01، SDK 36، NativeMainActivity، RTL Theme و Navigation shell است. Android Debug/JUnit run `47664205296`، JavaScript Tests run `47664205302` و CodeQL run `47664205227` روی همین SHA موفق‌اند.
+NATIVE-01 (ADR-0001) و NATIVE-02 (Native Compose foundation) روی main تکمیل شده‌اند. main با SHA `5f3acf386899b70026a7c97382febf2996d2d2aa` شامل Gradle Wrapper 8.14.8، Kotlin/Compose 2.3.0، Compose BOM 2026.06.01، SDK 36، NativeMainActivity، RTL Theme و Navigation shell است. Android Debug/JUnit run `47667015833`، JavaScript Tests run `47667015818` و CodeQL run `47667015815` روی همین SHA موفق‌اند.
 
 این foundation به‌معنای تکمیل قابلیت‌های محصول نیست: پنج مقصد اصلی و Settings فعلاً placeholder هستند؛ Room/DataStore، onboarding، CRUD، reminder engine و ماژول‌های ترید هنوز در تسک‌های بعدی‌اند. Legacy WebView Activity non-exported و launcher نیست، اما assets و کد قدیمی تا NATIVE-14 باقی می‌مانند. Device QA هنوز انجام نشده است.
 
