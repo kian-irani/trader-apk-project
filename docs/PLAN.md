@@ -620,6 +620,15 @@
 - آخرین head کد: `08e922b0462c260c69b4ef9a7b75d6b95cbe93c2`.
 - Device QA واقعی هنوز باز است؛ PR #33 همچنان Open/Draft است.
  
+### تسک فوری P0 — همگام‌سازی PR #33 با main پس از PR #40 و تغییرات ذخیره‌سازی
+- [ ] merge-base، commits و فایل‌های تغییرکرده main نسبت به شاخه Native دوباره مقایسه شوند.
+- [ ] تغییرات main شامل workout-store.js/workout-ui.js، Service Worker، workflowها، AGENTS/Skill و docs حفظ و با شاخه Native ادغام شوند.
+- [ ] تغییرات Native در web/index.html و app/src/main/assets/index.html حفظ شوند؛ اصلاح سربرگ‌های PR #40 نیز در همان نسخه باقی بماند.
+- [ ] PR #33 پس از همگام‌سازی، از نظر regression داده ورزش، Backup/Restore، ناوبری Native و asset parity بازبینی شود.
+- [ ] تست‌های JavaScript، Web PWA، Android Debug و CodeQL روی HEAD ادغام‌شده اجرا و لاگ واقعی بررسی شوند.
+- [ ] فقط پس از CI سبز و بدون تعارض، PR #33 برای بررسی بعدی آماده شود؛ Device QA همچنان دروازه جداگانه است.
+**شاهد:** main اکنون ۴ commit از شاخه Native جلوتر است؛ merge-base برابر f0f2f707ca1584320106783df44defd756a54477 و main head برابر 7a7590387cdd3f672871c6d49fe70beaed7a71c0 است.
+
 ### PHASE 29 — Checklist, Trading و Reports Native (2026-12-06)
 
 #### Checklist Native — تعامل بومی
