@@ -2,7 +2,7 @@
 
 ## Native Android target baseline — NATIVE-01 / ADR-0001
 
-**Approved target:** JDK 17, Gradle 8.14.8, AGP 8.13.0, Kotlin 2.3.0, Compose Compiler Plugin 2.3.0, Compose BOM 2026.06.01 (Compose 1.11.4 line), Activity Compose 1.13.0, Navigation Compose 2.9.8, compileSdk 36, targetSdk 36 and minSdk 26. The Gradle Wrapper 8.14.8 is being added in NATIVE-02 with the official distribution SHA-256. CI is being migrated to execute `./gradlew`. Compose 1.12.0+ requires compileSdk 37 and AGP 9.2+, so NATIVE-02 pins Compose BOM `2026.06.01` (the stable 1.11.4 line) and proves the exact build.
+**Approved target:** JDK 17, Gradle 8.14.8, AGP 8.13.0, Kotlin 2.3.0, Compose Compiler Plugin 2.3.0, Compose BOM 2026.06.01 (Compose 1.11.4 line), Activity Compose 1.13.0, Navigation Compose 2.9.8, compileSdk 36, targetSdk 36 and minSdk 26. The Gradle Wrapper 8.14.8 is committed on the NATIVE-02 topic branch; its distribution SHA-256 is pinned in `gradle-wrapper.properties`. CI now executes `./gradlew`. Compose 1.12.0+ requires compileSdk 37 and AGP 9.2+, so NATIVE-02 pins Compose BOM `2026.06.01` (the stable 1.11.4 line) and proves the exact build.
 
 **Current main is still legacy:** Java + WebView, compileSdk 35, targetSdk 34, minSdk 26. CI installs Gradle 8.13 and JDK 17 directly. Do not describe the current main APK as the completed Native product.
 
