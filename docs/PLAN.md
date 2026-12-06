@@ -783,3 +783,15 @@ Artifact تست گوشی: `TraderJournal-APK`، ID `15978666448`، run `47628457
 - [x] MT5-JOURNAL-01 — Issue [#45](https://github.com/kian-irani/trader-apk-project/issues/45) ساخته شد.
 - [x] HEALTH-01 — Issue [#46](https://github.com/kian-irani/trader-apk-project/issues/46) ساخته شد.
 - [ ] شروع پیاده‌سازی UX-SET-01 روی شاخه feature؛ ابتدا تست‌های فعلی و مسیر ذخیره onboarding را بررسی کن.
+
+
+## Implementation update — onboarding, settings and MT5 controls — 2026-12-06
+
+- UX-SET-01: implemented a resumable three-step first-run welcome flow (intro, routine, trading preferences), stores progress locally, skips existing installations with existing profile/routine data, supports skip and re-open/edit from Settings. The wizard asks no Android permission. Current app timezone remains Asia/Tehran; it is displayed but not yet configurable. Broker server offset and active-symbol preferences are stored.
+- UX-SET-02: implemented a separate Settings destination via Native toolbar gear (section 10); Settings content is still rendered in the WebView, not a fully native Android view. It shows app notification permission status, integration status and links to existing trading/sleep settings.
+- MT5-JOURNAL-01: moved the Auto Journal panel into Settings > MetaTrader 5. System Notification Listener permission and in-app Auto Journal toggle are shown as separate states. The toggle is mirrored to native SharedPreferences; `MtListener` stops collecting when disabled and clears pending queue on disable. A control remains available in the Trading section only if reintroduced intentionally; current primary control is Settings.
+- Startup no longer requests POST_NOTIFICATIONS automatically. User must choose Settings > app notifications.
+- Validated HEAD `b80ac0557281798988c6655e559d100abe8ec625`: JavaScript run `47630706580` PASS; Android Debug run `47630706582` PASS; Web PWA run `47630706558` PASS; CodeQL run `47630706566` PASS.
+- Android Debug artifact `TraderJournal-APK`, ID `15978833930`, run `47630706582`, expires `2026-12-20T09:00:15Z`, digest `sha256:7acae3f7b3fc5644109a9775844d140462717012c767b2ce91122324964afcfc`. It is a test artifact, not a Preview Release.
+- Branch compare against main: 80 ahead / 0 behind, `mergeable=true`. PR #42 remains open and unmerged. Device QA on target phone is still pending.
+- HEALTH-01 remains planned/unimplemented; manual sleep logging remains the only available sleep entry path until Health Connect integration and device QA are complete.
