@@ -4,12 +4,13 @@ Last reviewed: 2026-12-06
 
 ## Current reality
 - Native launcher is a Jetpack Compose shell; all six navigation destinations still render placeholders.
+- The legacy MT5 NotificationListener service is temporarily disabled in the Manifest: main's service stored matching notifications without checking the Native DataStore opt-in flag, and there was no active Native control UI. It must not be re-enabled until explicit consent and safe queue controls are implemented.
 - Room 2.8.5, KSP 2.3.15, DataStore Preferences 1.3.0, domain models, repositories and Room schema v1 exist, but the AppContainer/settings repository are not yet wired into the Compose UI.
 - Native test baseline on main has two Kotlin test files and nine test methods; there are no Compose UI tests or androidTest tests yet.
 - Legacy WebView/Java/JavaScript remains as a transition/reference surface. No new product features should be built there.
 - PR #63 CI stabilization was merged. Its exact-head Android/Room and legacy JS/actionlint jobs passed after rerun.
 - The first main push after that merge compiled Kotlin/KSP but failed in test dependency resolution: Maven Central returned HTTP 429 while downloading a Robolectric native runtime artifact. This was an external dependency-resolution failure, not a Kotlin compile or test assertion failure.
-- PR #64 (`ci/systemic-quality-guardrails`) contains the next corrective batch: Maven Central mirror, shared legacy JS test scripts, aligned Release/Preview toolchains, Android lint gate and new Domain validation tests. Exact-head CI run is in progress.
+- PR #64 (`ci/systemic-quality-guardrails`) contains the next corrective batch: Maven Central mirror, shared legacy JS test scripts, aligned Release/Preview toolchains, Android lint gate, Domain validation tests and a fail-closed MT5 service guard. Exact-head CI is being refreshed after the final safety changes.
 - Current branch inventory: 43 refs including main; main is not protected. Do not bulk-delete old refs.
 - No physical-device QA or signed production release is claimed.
 
