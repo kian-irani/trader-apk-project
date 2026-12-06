@@ -91,9 +91,9 @@ Snapshot: `629ce6d88a88f34de746b7aad4b7e522da706492`.
 ## معماری اطلاعات و ناوبری هدف
 
 پوسته Native فعلی پنج مقصد placeholder دارد:
-- **Today:** خلاصه روز؛ تکمیل در NATIVE-05.
-- **Planner:** تقویم/برنامه روز و هفته؛ تکمیل در NATIVE-05.
-- **Checklist:** چک‌لیست و اقدام‌های روز؛ تکمیل در NATIVE-05.
+- **Today:** خلاصه روز، تاریخ انتخاب‌شده، اقدام بعدی و پیشرفت روزانه؛ Native Compose در NATIVE-05 پیاده‌سازی شده است.
+- **Planner:** انتخاب تاریخ/هفته، فعالیت‌ها با زمان/مدت/اولویت/تکرار و CRUD؛ Native Compose در NATIVE-05 پیاده‌سازی شده است.
+- **Checklist:** وضعیت روزانه فعالیت‌ها (برنامه‌ریزی‌شده، شروع‌شده، انجام‌شده، ردشده)؛ Native Compose در NATIVE-05 پیاده‌سازی شده است.
 - **Trading:** برنامه‌ریز و ژورنال؛ تکمیل در NATIVE-09.
 - **Reports:** گزارش‌ها و تحلیل‌ها؛ تکمیل در NATIVE-12.
 - **Settings:** مسیر جداگانه و دائمی؛ تکمیل در NATIVE-03.
@@ -140,3 +140,8 @@ Snapshot: `629ce6d88a88f34de746b7aad4b7e522da706492`.
 4. از تست خودکار و Build برای کشف رگرسیون استفاده کن.
 5. در صورت وجود محیط شبیه‌ساز یا دستگاه، تست بصری را نیز اجرا کن؛ نبود آن نباید کار روی کد و تست‌های قابل اجرا را متوقف کند.
 6. پس از تأیید معیارهای فنی، الگو را به سایر صفحات گسترش بده.
+
+
+## NATIVE-05 implementation note
+
+Today, Planner and Checklist use the shared Native Compose design system and the existing Room repository boundary. Automated Compose tests cover primary flows and status states. RTL rendering, narrow-device scrolling, touch targets and accessibility still require physical-device QA; passing CI is not a visual-device sign-off.
