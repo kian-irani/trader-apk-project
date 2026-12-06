@@ -389,3 +389,14 @@ Artifact ID `15980755663`, expires `2026-12-20T09:25:29Z`, digest `sha256:5b7316
 ## Native Settings (open PR #42)
 
 Android Settings is now a fully native RTL screen with real permission states and actions for app notifications, MT5 Auto Journal and Health Connect. The browser/PWA retains a WebView/HTML Settings fallback. The first-run wizard remains a WebView-rendered flow but is displayed full-screen above the Native shell. Automated checks pass; physical-device QA is pending. This work is not yet in a published APK.
+
+
+## Final Native Settings branch validation — 2026-12-06
+
+Validated HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d`:
+- JavaScript `47634474345` PASS.
+- Android Debug/JUnit/APK `47634474376` PASS.
+- Web PWA `47634474346` PASS.
+- CodeQL `47634474322` PASS.
+
+Artifact ID `15981153297`, expires `2026-12-20T09:43:32Z`, digest `sha256:108c8598747c64824152aba232fc04c8e89e485ffc00dff2b5d037b5f021a00a`. Subsequent commit records only this validation; app code unchanged. Device QA remains pending.
