@@ -285,3 +285,16 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - Preview: [v0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1), run `47593235668`, source SHA `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`, artifact `15963113462`, APK SHA-256 `5029627a96de3f4b61719c602486b07c76fa6419c5b1675cad82557be5ae5d1a`.
 - Preview workflow now runs all ten JavaScript/static suites before building. The manual signed Production Release workflow still needs its test list reconciled with the ten-suite CI before a production-signed release.
 - APK is an unsigned Debug preview. Install/upgrade, Backup/Restore, data persistence, alarms and navigation on a physical phone remain open for the product owner.
+
+
+## Native trade-save navigation regression — 2026-12-06
+
+Fix: after a successful Native manual journal save, refresh the existing Trading section rather than calling the initial full Native sync (which emits `sectionChanged(0)` and resets the selected destination to Home). Regression assertions live in `tests/static-assets.js`.
+
+CI on code/test HEAD `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`:
+- JavaScript Tests `47627119581` — PASS.
+- Web PWA Validation `47627119527` — PASS.
+- Android Debug `47627119548` — PASS.
+- CodeQL `47627119508` — PASS for Java/Kotlin and JavaScript/TypeScript.
+
+The branch received documentation-only commits after that validated code/test HEAD; latest docs HEAD is `efcee7966b790d9bbcffb838e61df84c29fcc1ed`. PR #42 is one commit behind main and GitHub currently reports it not mergeable. Device QA remains pending; do not merge or publish a Preview until branch divergence is reconciled and device QA is recorded.
