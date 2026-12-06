@@ -9,6 +9,7 @@ All notable project changes are recorded here. Preview builds are not production
 - Bounded read-only JavaScript Bridge snapshots for checklist progress, current trading journal/positions and report metrics.
 - Native Back navigation from editable WebView details to the corresponding Native overview.
 - Native Checklist and Planner completion controls backed by the existing WebView event handlers and daily localStorage keys; no parallel Native storage.
+- Native Planner/Checklist controls now roll back on localStorage write failure and display a Persian error message instead of leaving an unsaved checked state.
 - Static regression assertions for Native routes, Bridge contracts, payload limits, live synchronization and Web/Android asset parity.
 
 ### Changed
