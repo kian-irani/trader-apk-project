@@ -922,3 +922,37 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 - CodeQL run [47635144843](https://github.com/kian-irani/trader-apk-project/actions/runs/47635144843) — PASS for Java/Kotlin and JavaScript/TypeScript.
 - APK test artifact: `15981637160`, expires `2026-12-20T09:51:07Z`, digest `sha256:ef0389897af85a479bd87548c25df24470848463cdb79fc088ee798178a9a723`.
 - CodeQL review comments #8 and #9 had identified exception details flowing into Health Connect status messages. The affected UI callbacks now return fixed Persian messages. The connected GitHub interface exposes the successful workflow run but not the individual code-scanning alert lifecycle; do not claim alerts #8/#9 are dismissed or closed until their current state is verified in GitHub Security.
+
+
+## Repository scope decision — 2026-12-06
+
+- The sole canonical repository for this product is `kian-irani/trader-apk-project`.
+- `kian-irani/Trader-j-p-w-L` is retired from the development, CI, deployment, release, documentation and planning workflow. Do not create commits, releases, branches, links or feature work there.
+- The canonical web source, Android asset mirror, PWA manifest/service worker and Android application remain maintained inside the primary repository.
+- No source migration is required from the retired repository for current work; the primary repository already contains the web/PWA assets and the Android app.
+- The connected GitHub operations currently expose repository/file reads and file commits but no repository-delete/archive operation. Full deletion of the retired repository remains a manual owner action in GitHub Settings; do not claim it was deleted.
+
+## UX-SLEEP-01 — Repair access to sleep logging from Native Settings (P0)
+
+**Problem verified in source:** `MainActivity.openSleepSettings()` sets `showingHomeDetails = true` and then calls `navigateToSection(0)`; that method resets `showingHomeDetails = false`. The native Home dashboard therefore remains visible and the WebView containing `.sleep-panel` remains hidden while the code attempts to scroll it.
+
+- [ ] Add a deterministic navigation path that reveals the editable Home WebView before scrolling to `.sleep-panel`.
+- [ ] Keep Native Home as the default screen; only reveal WebView details when the user explicitly selects sleep settings/details.
+- [ ] Add static regression coverage proving `openSleepSettings()` does not route through the state-resetting `navigateToSection(0)` path and does reveal WebView details.
+- [ ] Verify manual sleep save, start/wake buttons, date selection, reminder, quality and notes controls remain wired and persistence failures are reported.
+- [ ] Run sleep unit tests, JavaScript/static tests, Android Debug/JUnit/APK, Web PWA and CodeQL on the exact final PR head.
+- [ ] Physical-device QA remains an owner test: open sleep from Native Settings, save/edit a manual record, restart and verify persistence.
+
+**Target files:** `app/src/main/java/ir/trader/journal/MainActivity.java`, `tests/static-assets.js`, and where needed `app/src/main/assets/index.html` / `tests/sleep.js`.
+
+**Acceptance:** tapping Settings > Sleep opens the actual editable sleep form; all form actions are usable; the default Home destination remains native; regression tests and CI pass. Do not claim device QA until the owner tests the APK.
+
+## Session handoff — 2026-12-06
+
+- Canonical repository: `kian-irani/trader-apk-project` only. Secondary `Trader-j-p-w-L` excluded; deletion is not available through the connected GitHub action set.
+- Work branch: `feat/native-ux-finalization`; PR: [#42](https://github.com/kian-irani/trader-apk-project/pull/42), open and unmerged.
+- Branch HEAD observed before this task: `e354f340f33164b21100ad4ccae51a8df6f8a913`; main: `29318e9f068b1bf5799a5e889869e4fac542a417`.
+- SEC-01 error-message remediation code and static regression are present in this branch; current workflow results must be checked against the exact HEAD before declaring final validation.
+- Latest observed Actions at HEAD `e354f340...`: JavaScript Tests and Web PWA PASS; Android Debug and CodeQL were still running.
+- Next action: implement UX-SLEEP-01 using the state-safe navigation path, add static regression coverage, run all workflows, then synchronize canonical project docs and update this handoff.
+- Physical-device QA remains pending for onboarding, native Settings, MT5 listener/Auto Journal, Health Connect import and sleep entry.
