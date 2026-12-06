@@ -744,7 +744,7 @@
 | NATIVE-01 | ممیزی Android/Gradle/Manifest/PRها و ثبت ADR | P0 | Done | ADR-0001 ثبت شد؛ toolchain و محدودیت SDK مستند؛ پشته Native و لایه‌بندی تصمیم‌گیری؛ فهرست reuse/rewrite/defer؛ PR #42/#23 ارزیابی |
 | NATIVE-02 | Native foundation و Design System | P0 | Done | Wrapper 8.14.8 و SHA-256؛ AGP 8.13.0؛ Kotlin/Compose 2.3.0؛ BOM 2026.06.01؛ SDK 36؛ Activity Compose 1.13.0؛ Navigation 2.9.8؛ RTL theme و ۶ route؛ JUnit و CI روی main |
 | NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Backlog | صفحه خوشامدگویی و راه‌اندازی اولیه؛ فرم تنظیمات اولیه؛ صفحه Settings دائمی؛ فعال‌سازی ماژول‌ها؛ timezone/locale/units؛ Permission Center با rationale/status و مدیریت denied/revoked؛ کنترل دسترسی MT5 با opt-in صریح |
-| NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Ready | مدل‌های Domain و روابط؛ Room/DAO/Repository؛ DataStore برای تنظیمات؛ schema versioning؛ constraints، transactions و تست CRUD/migration/backup boundary |
+| NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | In Progress | مدل‌های Domain و روابط؛ Room/DAO/Repository؛ DataStore برای تنظیمات؛ schema versioning؛ constraints، transactions و تست CRUD/migration/backup boundary |
 | NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | Backlog | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
 | NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | Backlog | فرم واقعی ثبت خواب با تاریخ، ساعت خواب/بیداری و اعتبارسنجی؛ CRUD و تاریخچه؛ تکرار، انجام/رد/تعویق، snooze و اعلان؛ تست timezone/reboot/Doze/permission |
 | NATIVE-07 | Fitness، آب/تغذیه و Study/Focus | P1 | Backlog | برنامه و ثبت جلسه، تاریخچه، ثبت اختیاری آب/تغذیه و مطالعه/تمرکز |
@@ -859,7 +859,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - تغییرات PR #57 مستنداتی/Workflow بودند؛ Runtime test اضافه یا Device QA انجام نشد. هیچ تست فیزیکی روی Samsung Galaxy A53 یا Emulator ثبت نشده است.
 
 #### تسک‌های باز و ترتیب ادامه
-1. NATIVE-04 — Ready, P0: Domain Model + Room + DataStore + Repository و schema/test foundation؛ تسک بعدی اجرایی.
+1. NATIVE-04 — In Progress, P0: Domain Model + Room + DataStore + Repository و schema/test foundation؛ تسک بعدی اجرایی.
 2. NATIVE-03 — Backlog, P0: Welcome/first-run setup، Settings دائمی، Permission Center و مدیریت دسترسی‌ها؛ وابسته به NATIVE-04.
 3. GIT-03 — Ready, P1: بازبینی انتخابی ۳۳ Branch ancestry-diverged و انتقال منطق مستقل به تسک Native؛ بدون Merge کورکورانه Web/PWA/Hybrid.
 4. GIT-04 — Ready, P2: اجرای دستی پاک‌سازی فقط برای هفت Branch با ahead=0 و بدون PR باز؛ ابتدا Snapshot تازه از GitHub بگیر.
@@ -883,3 +883,18 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 
 #### نقطه دقیق ادامه
 از آخرین main تأییدشده پس از ادغام این handoff شروع کن؛ یک topic branch کوتاه‌مدت برای NATIVE-04 بساز. ابتدا مدل Domain، value objectها و Repository contracts را بر اساس نیازهای تأییدشده طراحی کن؛ سپس Room Entity/DAO/Database و DataStore را با schema versioning پیاده‌سازی کن. تست‌های CRUD، constraints، transaction و repository را اضافه کن؛ UI و onboarding را وارد این تسک نکن.
+
+
+## Checkpoint — NATIVE-04 data foundation implementation (2026-12-06)
+
+- **Task:** NATIVE-04 — P0 — In Progress; Domain models, Repository contracts, Room schema/DAO/database, DataStore settings and repository implementations have been added on the topic branch.
+- **Branch:** native/native-04-data-layer
+- **Base main SHA:** 9440a7642e8a780fc4aa618af88816b88dfb443e
+- **Implementation commit:** 8ab18c3e7e34263450ab7bac42359c4d3b316e3e
+- **Changed areas:** root/app Gradle configuration; domain models for app settings, planner/status, sleep, habits/logs and trade records; Room entities/DAOs/database factory; Room repositories; DataStore preferences repository; app data container; Robolectric/Preferences tests.
+- **Dependency decisions:** Room 2.8.5 + KSP 2.3.15 + DataStore Preferences 1.3.0. KSP is decoupled from Kotlin version from KSP 2.3.0; selected versions are compatible with the approved Kotlin 2.3.0 / AGP 8.13.0 / Gradle 8.14.8 baseline. See Android Developers Room/KSP and DataStore release notes.
+- **Schema:** initial Native schema version 1; Room Gradle Plugin exports JSON under app/schemas. The generated JSON snapshot must be checked in after the first successful CI compilation; no destructive migration or legacy WebView migration is configured.
+- **Validation:** not yet run on this branch. Android Debug/JUnit and CodeQL/JavaScript PR workflows remain pending. Local container has no network access to clone the repository or resolve Gradle dependencies; CI is the available build environment.
+- **PR:** not opened yet.
+- **Known review points:** verify KSP/Room/DataStore compilation and Robolectric behavior on exact PR SHA; ensure generated schema JSON is committed; inspect any failing task/log before changing code.
+- **Next action:** inspect this branch's diff, complete Plan/technical documentation updates, open PR against main, then validate the exact PR head with Android Debug/JUnit, JavaScript and CodeQL.
