@@ -154,3 +154,10 @@
 - Native progress از روی CheckBoxهای خود صفحه به‌روز می‌شود؛ payload cache از rebuild غیرضروری و پرش scroll جلوگیری می‌کند.
 - تغییر وضعیت‌های دیگر (started/skipped/cancelled/rescheduled)، ویرایش و CRUD همچنان در فرم WebView باقی می‌مانند.
 
+
+### Rollback تعاملات Native در شکست ذخیره‌سازی
+- TraderApp.setChecklistItem نتیجه sto را به caller برمی‌گرداند؛ در صورت شکست localStorage، checkbox وب و سپس checkbox Native به حالت قبلی برمی‌گردند.
+- TraderApp.setPlannerDone هر دو کلید روزانه rtd/rtst را می‌نویسد؛ اگر نوشتن کلید دوم شکست بخورد، مقدار قبلی کلید اول rollback می‌شود.
+- MainActivity نتیجه evaluateJavascript را بررسی می‌کند؛ در پاسخ false، NativePlannerDashboard/NativeChecklistDashboard کنترل را به حالت قبلی بازمی‌گردانند و Toast خطا نمایش می‌دهد.
+- این مسیرها همچنان storage موجود را استفاده می‌کنند و هیچ دیتابیس/SharedPreferences موازی اضافه نمی‌کنند.
+
