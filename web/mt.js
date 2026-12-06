@@ -64,7 +64,7 @@ function apply(st,items){
   const largerVolume=c.filter(q=>q.vol>p.vol+1e-9);
   const q=exactVolume.length===1?exactVolume[0]:exactVolume.length>1?null:largerVolume.length===1?largerVolume[0]:null;
   const out={deal:p.deal,exit:p.price,profit:p.profit,cur:p.cur,tc:x.time,sym:p.sym,dir:pdir,vol:p.vol,acct:tail,server:x.title||''};
-  if(!q){st.wait.push(out);log(0,c.length?'چند پوزیشن مشابه؛ خروج به بررسی دستی نیاز دارد و اعمال نشد':'خروج دیده شد ولی ورودش ثبت نشده؛ تکمیل کن');continue}
+  if(!q){st.wait.push(out);log(0,c.length?'تطبیق یکتا ممکن نیست؛ خروج به بررسی دستی نیاز دارد و اعمال نشد':'خروج دیده شد ولی ورودش ثبت نشده؛ تکمیل کن');continue}
   const part=Math.min(p.vol,q.vol),flags=q.flags.slice();
   if(c.filter(z=>same(z.vol,p.vol)).length>1)flags.push('چند پوزیشن مشابه باز بود؛ بررسی کن');
   if(p.vol>q.vol+1e-9)flags.push('حجم خروج از پوزیشن بیشتر است؛ بررسی کن');
