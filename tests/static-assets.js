@@ -267,9 +267,9 @@ assert.match(nativeTrading, /ثبت معامله جدید/,
   'the Native Trading dashboard must expose a quick journal-entry action');
 assert.match(nativeTrading, /onNewTrade\.run\(\)/,
   'the quick journal action must invoke its native dialog callback');
-assert.match(nativeTradeDialog, /NativeNumberParser\\.parse\\(/,
+assert.match(nativeTradeDialog, /NativeNumberParser\.parse\(/,
   'the native trade form must parse required numbers with the locale-tolerant parser');
-assert.match(nativeTradeDialog, /NativeNumberParser\\.parseOptionalNonNegative\\(/,
+assert.match(nativeTradeDialog, /NativeNumberParser\.parseOptionalNonNegative\(/,
   'the native trade form must parse optional numbers with the same parser');
 assert.match(nativeNumberParser, /\\u06F0/,
   'the numeric parser must normalize Persian digits');
