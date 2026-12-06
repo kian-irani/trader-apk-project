@@ -606,3 +606,45 @@ assert.match(mtDeduplicatorSource, /DEAL\s*=\s*Pattern\.compile/,
   'deal identity must use the stable MetaTrader deal number');
 assert.match(mtDeduplicatorSource, /ORDER\s*=\s*Pattern\.compile/,
   'order identity must use the stable MetaTrader order number');
+
+
+// Health Connect pagination and timezone-safe import must never silently truncate or guess local time.
+const healthPaginationSource = fs.readFileSync('app/src/main/java/ir/trader/journal/HealthConnectPagination.kt', 'utf8');
+const sleepModuleSource = fs.readFileSync('app/src/main/assets/sleep.js', 'utf8');
+assert.match(healthBridgeSource, /HealthConnectPagination\.readAllPages/,
+  'Health Connect must read every page through the bounded pagination helper');
+assert.match(healthBridgeSource, /pageToken\s*=\s*pageToken/,
+  'Health Connect requests must pass the previous response page token');
+assert.match(healthBridgeSource, /readInProgress\.compareAndSet\(false, true\)/,
+  'Health Connect must reject overlapping imports');
+assert.match(healthBridgeSource, /catch \(_: TimeoutCancellationException\)/,
+  'Health Connect timeouts must surface as controlled failures');
+assert.match(healthPaginationSource, /MAX_PAGES\s*=\s*20/,
+  'Health Connect pagination must have a bounded page count');
+assert.match(healthPaginationSource, /MAX_RECORDS\s*=\s*PAGE_SIZE\s*\*\s*MAX_PAGES/,
+  'Health Connect pagination must have a bounded record count');
+assert.match(healthPaginationSource, /isNotBlank\(\)/,
+  'empty page tokens must terminate pagination');
+assert.match(healthPaginationSource, /seenTokens\.add\(nextPageToken\)/,
+  'repeated page tokens must fail rather than loop');
+assert.match(sleepModuleSource, /function mapHealthConnectSession\(/,
+  'sleep import must have a pure timezone-aware mapping function');
+assert.match(sleepModuleSource, /new Date\(epochMs\+offsetSeconds\*1000\)/,
+  'Health Connect local time must derive from the source record offset');
+assert.match(sleepModuleSource, /elapsedMs>24\*60\*60\*1000/,
+  'Health Connect import must reject sessions longer than the documented limit');
+assert.match(sleepModuleSource, /x\.startEpochMs<entry\.endEpochMs&&x\.endEpochMs>entry\.startEpochMs\)\)\{conflicts\+\+;/,
+  'overlapping imported sessions must be reported as conflicts');
+assert.match(webHtml, /Sleep\.importSessions\(sleepLogStore\(\),records\)/,
+  'raw Health Connect sessions must be validated before storage');
+assert.match(webHtml, /Native\.setHealthImportStatus\(message\)/,
+  'Web import counts and storage errors must be reflected in Native Settings');
+assert.match(nativeSettingsSource, /healthImportStatus\.setText\(healthImportSummary/,
+  'Native Settings must display Health Connect import counts');
+assert.match(androidShell, /public void setHealthImportStatus\(String status\)/,
+  'Native bridge must accept a bounded Health Connect import summary');
+assert.equal(
+  fs.readFileSync('app/src/main/assets/sleep.js', 'utf8'),
+  fs.readFileSync('web/sleep.js', 'utf8'),
+  'Android and Web sleep modules must remain byte-identical'
+);
