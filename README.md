@@ -21,9 +21,9 @@
   <b>PLAN</b> → <b>REMIND</b> → <b>ACT</b> → <b>RECORD</b> → <b>REVIEW</b> → <b>IMPROVE</b>
 </p>
 
-The Android app is a Persian-first, RTL application built with a lightweight Android WebView shell and local web assets. The installable Web/PWA is maintained in this same repository under [web/](web/).
+The Android app is evolving into a hybrid Native/ WebView experience. The Android-first redesign in [PR #33](https://github.com/kian-irani/trader-apk-project/pull/33) currently implements five read-only Native dashboards (Home, Planner, Checklist, Trading and Reports) with the existing editable forms retained in WebView. This PR is still Draft; its latest dashboard additions have not yet passed CI or device QA. The installable Web/PWA is maintained separately in this repository under [web/](web/).
 
-> **Project status:** Active development. The Android repository contains a working trading journal, MT5 notification parsing, planner, sleep and habit foundations, and an evolving workout module. The web PWA is a separate application with its own local data store. Cross-device synchronization is not currently provided.
+> **Project status:** Active development. The Android-first Native shell and five read-only destination dashboards are under review in Draft PR #33. Trade editing, planner CRUD, detailed reports and other unfinished screens remain in WebView. The latest Native additions still require CI and Emulator/device QA. Android and Web PWA keep separate local data stores; cross-device synchronization is not provided.
 
 ## Product preview
 
