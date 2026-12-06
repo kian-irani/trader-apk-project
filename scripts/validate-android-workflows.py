@@ -67,7 +67,19 @@ def main() -> None:
             if script not in content:
                 fail(f"{relative} must use shared legacy regression command: {script}")
 
-    print("OK: Android workflows share the pinned Wrapper, SDK 36, Room preflight and common legacy test scripts")
+    cleanup = (ROOT / ".github/workflows/delete-merged-topic-branch.yml").read_text(encoding="utf-8")
+    required_cleanup_guards = (
+        "push:\\n    branches: [main]",
+        "github.event_name == 'push' || github.event_name == 'workflow_dispatch'",
+        "branch.name === 'main' || branch.protected || openHeads.has(branch.name)",
+        "comparison.data.ahead_by !== 0",
+        "ref: `heads/${branch.name}`",
+    )
+    for guard in required_cleanup_guards:
+        if guard not in cleanup:
+            fail(f"safe branch cleanup workflow is missing required guard: {guard}")
+
+    print("OK: Android toolchain, shared regression tests and safe main-push branch cleanup are consistent")
 
 
 if __name__ == "__main__":
