@@ -892,3 +892,18 @@ Validated branch HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d` after Native Se
 - CodeQL `47634474322` PASS.
 
 Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires `2026-12-20T09:43:32Z`, digest `sha256:108c8598747c64824152aba232fc04c8e89e485ffc00dff2b5d037b5f021a00a`. This is a Debug test artifact only. The following documentation-only commit(s) record this result; no app code changed after the validated HEAD. Device QA remains open.
+
+
+## SEC-01 — جلوگیری از افشای جزئیات خطای داخلی Health Connect
+
+- [ ] حذف الحاق مستقیم exception/error به پیام وضعیت قابل نمایش در WebView؛ خطاهای بررسی مجوز و خواندن خواب باید پیام عمومی و فارسی داشته باشند.
+- [ ] جزئیات فنی فقط در مسیر امن توسعه/لاگ کنترل‌شده باقی بمانند؛ هیچ متن exception یا stack trace به UI، JavaScript bridge یا داده کاربر ارسال نشود.
+- [ ] افزودن تست رگرسیون ایستا برای جلوگیری از بازگشت الگوی الحاق خطا به پیام UI و بررسی هر دو مسیر permission/read.
+- [ ] اجرای تست‌های مرتبط JavaScript/static، Android Debug/JUnit و CodeQL روی HEAD نهایی.
+- [ ] بررسی هشدارهای CodeQL ایجادشده در PR #42 و ثبت وضعیت دقیق هر هشدار؛ سبز بودن Workflow به‌تنهایی به معنی بسته‌شدن Alert نیست.
+
+**فایل‌های هدف:** `app/src/main/java/ir/trader/journal/MainActivity.java`، `tests/static-assets.js` و در صورت نیاز `docs/BUILD_AND_TEST.md`.
+
+**معیار پذیرش:** هیچ داده خطای داخلی Health Connect به پیام UI یا JavaScript bridge نرسد؛ تست رگرسیون و Android Debug/JUnit موفق باشند؛ وضعیت CodeQL alertها با شواهد ثبت شود.
+
+**وضعیت آغاز:** هشدارهای CodeQL در PR #42 به `MainActivity.java`، حوالی فراخوانی `sendHealthConnectStatus` در خط 592، اشاره می‌کنند. دو مسیر خطا در بررسی مجوز و خواندن خواب، متن `error` را به پیام قابل نمایش اضافه می‌کنند. این تسک تا بررسی مجدد Alertها باز می‌ماند.
