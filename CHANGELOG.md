@@ -1,3 +1,8 @@
+## Unreleased — Native data layer foundation (NATIVE-04 in progress)
+- Added initial Kotlin domain models and repository contracts for planner/status, sleep, habits/logs, app settings and trade journal records.
+- Added Room v1 entities/DAOs/database factory with cascading foreign keys, plus DataStore Preferences for app configuration.
+- Added Robolectric persistence/constraint tests and a Preferences DataStore test. Exact-head CI and generated Room schema snapshot are pending; NATIVE-04 is not marked complete.
+
 ## Unreleased
 - Completed a 40-branch inventory: 7 behind-only refs are safe cleanup candidates; 33 ancestry-diverged refs require selective review, not bulk merge/delete. Main branch protection is currently disabled and tracked as GIT-05.
 - Merged repository governance and branch audit PR #57 as `5f3acf386899b70026a7c97382febf2996d2d2aa`; PR CI passed (Android `47666751535`, JavaScript `47666751546`, CodeQL `47666751575`), main CI passed (Android `47667015833`, JavaScript `47667015818`, CodeQL `47667015815`), and cleanup run `47667016061` deleted its topic branch. PR #58 merged the handoff as `733e778164645f028b05ae72cda1c05223e707ed`; main CI passed (Android `47667608889`, JavaScript `47667608930`, CodeQL `47667608926`) and cleanup run `47667609021` deleted its topic branch. PR #59 merged post-snapshot cleanup outcomes as `999e66e5153d2c03eff5280814b73293725fa243`; main CI passed (Android `47668856239`, JavaScript `47668856170`, CodeQL `47668856127`) and cleanup run `47668855802` deleted its topic branch. Seven old behind-only branches remain pending manual cleanup; 33 diverged branches are preserved for review.

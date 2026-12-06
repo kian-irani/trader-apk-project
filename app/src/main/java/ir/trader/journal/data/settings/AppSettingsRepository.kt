@@ -1,0 +1,53 @@
+package ir.trader.journal.data.settings
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.*
+import androidx.datastore.preferences.preferencesDataStore
+import ir.trader.journal.domain.model.AppSettings
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+
+private val Context.traderSettingsDataStore by preferencesDataStore(name = "trader_settings")
+
+class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
+    constructor(context: Context) : this(context.applicationContext.traderSettingsDataStore)
+    val settings: Flow<AppSettings> = dataStore.data.map { it.toAppSettings() }
+
+    suspend fun update(transform: (AppSettings) -> AppSettings) {
+        dataStore.edit { preferences ->
+            val updated = transform(preferences.toAppSettings())
+            preferences[onboardingKey] = updated.hasCompletedOnboarding
+            preferences[timezoneKey] = updated.timezoneId
+            preferences[localeKey] = updated.localeTag
+            preferences[themeKey] = updated.themeMode
+            preferences[symbolKey] = updated.primarySymbol
+            preferences[brokerOffsetKey] = updated.brokerUtcOffsetHours
+            preferences[modulesKey] = updated.enabledModules.toSet()
+            preferences[autoJournalKey] = updated.autoJournalEnabled
+            preferences[notificationsKey] = updated.notificationsEnabled
+        }
+    }
+}
+
+private val onboardingKey = booleanPreferencesKey("onboarding_complete")
+private val timezoneKey = stringPreferencesKey("timezone_id")
+private val localeKey = stringPreferencesKey("locale_tag")
+private val themeKey = stringPreferencesKey("theme_mode")
+private val symbolKey = stringPreferencesKey("primary_symbol")
+private val brokerOffsetKey = intPreferencesKey("broker_utc_offset_hours")
+private val modulesKey = stringSetPreferencesKey("enabled_modules")
+private val autoJournalKey = booleanPreferencesKey("auto_journal_enabled")
+private val notificationsKey = booleanPreferencesKey("notifications_enabled")
+
+private fun Preferences.toAppSettings() = AppSettings(
+    hasCompletedOnboarding = this[onboardingKey] ?: false,
+    timezoneId = this[timezoneKey] ?: "Asia/Tehran",
+    localeTag = this[localeKey] ?: "fa-IR",
+    themeMode = this[themeKey] ?: "system",
+    primarySymbol = this[symbolKey] ?: "XAUUSD",
+    brokerUtcOffsetHours = this[brokerOffsetKey] ?: 2,
+    enabledModules = this[modulesKey] ?: setOf("planner", "sleep", "trading"),
+    autoJournalEnabled = this[autoJournalKey] ?: false,
+    notificationsEnabled = this[notificationsKey] ?: true,
+)
