@@ -597,16 +597,80 @@ function goSection(i){
  [...$('nav').children].forEach((b,j)=>b.setAttribute('aria-selected',j===g));
  [...$('subnav').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
  $('subnav').hidden=GROUPS[g].sections.length===1;
+ if(window.Native&&typeof Native.sectionChanged==='function')Native.sectionChanged(i);
+ if(i===1)syncNativeChecklist();
+ if(i===2)syncNativeTrading();
+ if(i===5)syncNativeReports();
+ if(i===7)syncNativePlanner();
 }
 GROUPS.forEach((g,i)=>{const b=mk('button','',g.name);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>{const target=g.sections[0];history.pushState(target,'');goSection(target)};$('nav').appendChild(b)});
 SECTION_NAMES.forEach((n,i)=>{const b=mk('button','',n);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>goSection(i);$('subnav').appendChild(b)});
 goSection(0);
+function syncNativeDashboard(){
+ if(!window.Native||typeof Native.dashboard!=='function')return;
+ const read=id=>{const el=$(id);return el?el.textContent.trim():''};
+ const data={clock:read('clock'),date:read('todayDate'),market:read('state'),nextLabel:read('nextLabel'),nextTitle:read('nextTitle'),nextTime:read('nextTime'),sleep:read('sumSleep'),activities:read('sumActivities'),session:read('sumSession'),sleepState:read('sleepState')};
+ try{Native.dashboard(JSON.stringify(data))}catch(_){}
+}
+let nativePlannerUpdatePending=false,lastNativePlannerPayload='';
+function syncNativePlanner(suppressSend){
+ if(!window.Native||typeof Native.planner!=='function')return;
+ const read=id=>{const el=$(id);return el?el.textContent.trim():''};
+ const active=Dashboard.getNextActivity(S,nowM()).activeIndex,day=dk(Date.now());
+ const rawDone=sto('rtd'+day),done=rawDone&&typeof rawDone==='object'&&!Array.isArray(rawDone)?rawDone:{};
+ const rawStatuses=sto('rtst'+day),statuses=rawStatuses&&typeof rawStatuses==='object'&&!Array.isArray(rawStatuses)?rawStatuses:{};
+ const data={date:read('todayDate'),activeIndex:active,tasks:S.map(x=>({time:hm(x[0])+'–'+hm(x[4]),title:String(x[1]||''),detail:String(x[2]||''),key:String(x[5]||''),status:Planner.normalizeStatus(statuses[x[5]],!!done[x[5]])}))};
+ try{const json=JSON.stringify(data);if(json!==lastNativePlannerPayload){lastNativePlannerPayload=json;if(!suppressSend)Native.planner(json)}}catch(_){}
+}
+let nativeChecklistUpdatePending=false,nativeChecklistWriteSucceeded=true;
+function syncNativeChecklist(){
+ if(!window.Native||typeof Native.checklist!=='function')return;
+ const read=id=>{const el=$(id);return el?el.textContent.trim():''};
+ const definitions=[['c0','قبل از بازار'],['c1','قبل از ورود'],['c2','مدیریت معامله'],['c3','پایان روز'],['c4','مرور هفتگی'],['c5','کارهای امروز']];
+ const groups=definitions.map(([id,title])=>{const box=$(id);const inputs=box?[...box.querySelectorAll('label.ck input[type=checkbox]')]:[];const items=inputs.map((input,index)=>({index,label:(input.closest('label.ck')||input.parentElement).textContent.trim(),checked:input.checked}));return{id,title,items}});
+ try{const json=JSON.stringify({date:read('todayDate'),groups});if(json.length<=16384)Native.checklist(json)}catch(_){}
+}
+function syncNativeTrading(){
+ if(!window.Native||typeof Native.trading!=='function')return;
+ const day=stats(today()),risk=GS||{};
+ const riskStatus=risk.stop?'توقف روزانه؛ ورود جدید ممنوع':risk.warn?'هشدار؛ نزدیک سقف ضرر روزانه':'سقف روزانه '+cfg.cap+'٪ · مصرف '+(Number(risk.P)||0).toFixed(2)+'٪';
+ const open=O.slice(0,10).map(p=>({symbol:String(p.s||'').slice(0,24),direction:String(p.d||'').slice(0,12),window:String(WN[p.w]||'—'),entry:String(p.en??'—'),sl:String(p.sl??'—'),tp:String(p.tp||'—'),risk:String(p.rk??'—')}));
+ const recent=J.slice().reverse().slice(0,5).map(e=>({symbol:String(e.s||'').slice(0,24),direction:String(e.d||'').slice(0,12),window:String(WN[e.w]||'—'),date:String(dk(e.t)),resultR:Number(e.r)||0}));
+ const data={date:($('todayDate')?$('todayDate').textContent.trim():''),todayCount:day.n,todayR:day.s,todayWinRate:Math.round(day.wr*100),riskStatus,stopped:!!risk.stop,warning:!!risk.warn,open,recent};
+ try{const json=JSON.stringify(data);if(json.length<=16384)Native.trading(json)}catch(_){}
+}
+function syncNativeReports(){
+ if(!window.Native||typeof Native.reports!=='function')return;
+ const all=stats(J),recent=stats(J.filter(e=>e.t>Date.now()-30*864e5));
+ const windows=WN.map((name,index)=>{const a=J.filter(e=>e.w===index),s=stats(a);return{name,count:s.n,netR:s.s,winRate:Math.round(s.wr*100)}}).filter(x=>x.count>0);
+ const data={date:$('todayDate')?$('todayDate').textContent.trim():'',totalTrades:all.n,winRate:Math.round(all.wr*100),netR:all.s,expectancy:all.ex,profitFactor:all.pf===Infinity?'∞':String(ro(all.pf)),drawdown:all.dd,monthTrades:recent.n,monthNetR:recent.s,windows};
+ try{const json=JSON.stringify(data);if(json.length<=16384)Native.reports(json)}catch(_){}
+}
+window.TraderApp={navigate:goSection,saveTrade:p=>{
+ if(!p||typeof p!=='object'||Array.isArray(p)||EID||PI.some(Boolean)||EIM.some(Boolean))return false;
+ const validNum=v=>typeof v==='number'&&Number.isFinite(v),validText=(v,max)=>typeof v==='string'&&v.length<=max;
+ const emotions=['آرام','عجله','ترس','طمع','انتقام','خستگی'];
+ if(!Number.isInteger(p.window)||p.window<0||p.window>3||!['XAUUSD','US30','EURUSD'].includes(p.symbol)||!['Buy','Sell'].includes(p.direction))return false;
+ if(!validNum(p.volume)||p.volume<=0||!validNum(p.entry)||p.entry<=0||!validNum(p.sl)||p.sl<=0||!validNum(p.tp)||p.tp<=0||!validNum(p.resultR))return false;
+ if(!validNum(p.risk)||p.risk<0||p.risk>100||!validNum(p.planR)||p.planR<0)return false;
+ if(!emotions.includes(p.emotion)||!MK.includes(p.mistake)||!validText(p.setup,60)||!validText(p.note,300))return false;
+ if(!Array.isArray(p.evidence)||p.evidence.length!==3||!p.evidence.every(v=>typeof v==='boolean'))return false;
+ $('fw').selectedIndex=p.window;$('fs').value=p.symbol;$('fd').value=p.direction;
+ $('fv').value=String(p.volume);$('fen').value=String(p.entry);$('fsl').value=String(p.sl);$('ftp').value=String(p.tp);
+ $('frk').value=String(p.risk);$('fpl').value=String(p.planR);$('fr').value=String(p.resultR);
+ $('fe').value=p.emotion;$('fu').value=p.setup;$('fm').value=p.mistake;
+ ['e1','e2','e3'].forEach((id,i)=>$(id).checked=p.evidence[i]);$('fn').value=p.note;
+ $('sv').click();
+ const saved=$('msg').textContent.startsWith('ذخیره شد.');
+ if(saved){syncNativeTrading();syncNativeReports()}
+ return saved;
+},setPlannerDone:(key,checked)=>{if(typeof key!=='string'||!key||key.length>160||!S.some(x=>x[5]===key))return false;const day=dk(Date.now()),oldDone=sto('rtd'+day),oldStatuses=sto('rtst'+day),done=oldDone&&typeof oldDone==='object'&&!Array.isArray(oldDone)?{...oldDone}:{},statuses=oldStatuses&&typeof oldStatuses==='object'&&!Array.isArray(oldStatuses)?{...oldStatuses}:{};done[key]=!!checked;statuses[key]=checked?'done':'planned';if(!sto('rtd'+day,done))return false;if(!sto('rtst'+day,statuses)){sto('rtd'+day,oldDone);return false}nativePlannerUpdatePending=true;try{rbuild();renderToday()}finally{nativePlannerUpdatePending=false;syncNativePlanner(true)}return true},setChecklistItem:(groupId,index,checked)=>{if(!/^c[0-5]$/.test(groupId)||!Number.isInteger(index)||index<0||index>=30)return false;const box=$(groupId);if(!box)return false;const inputs=[...box.querySelectorAll('label.ck input[type=checkbox]')],input=inputs[index];if(!input)return false;nativeChecklistWriteSucceeded=true;if(input.checked!==!!checked){nativeChecklistUpdatePending=true;try{input.checked=!!checked;input.dispatchEvent(new Event('change',{bubbles:true}))}finally{nativeChecklistUpdatePending=false}}return nativeChecklistWriteSucceeded},syncNative:()=>{if(window.Native&&typeof Native.sectionChanged==='function')Native.sectionChanged(0);syncNativeDashboard();syncNativePlanner();syncNativeChecklist();syncNativeTrading();syncNativeReports()}};
 SEG.forEach(s=>{const i=mk('i');i.style.width=(s[1]-s[0])/14.4+'%';i.style.background=s[2]==='A'?'var(--A)':'var(--C)';$('tl').appendChild(i)});
 const pin=mk('div','pin');$('tl').appendChild(pin);
 WN.forEach(w=>$('fw').appendChild(mk('option','',w)));MK.forEach(w=>$('fm').appendChild(mk('option','',w)));
 
 function list(id,items,key,pid){const box=$(id);let st=sto(key)||{};const up=()=>{const done=items.filter((_,i)=>st[i]).length;$(pid).textContent=fa(done)+'/'+fa(items.length);if(id==='c5'&&$('dayProgress')){$('dayProgress').max=items.length;$('dayProgress').value=done;$('dayProgressLabel').textContent=fa(items.length?Math.round(done/items.length*100):0)+'٪'}};
- items.forEach((t,i)=>{const l=mk('label','ck'),c=mk('input');c.type='checkbox';c.checked=!!st[i];c.onchange=()=>{st[i]=c.checked;sto(key,st);up()};l.appendChild(c);l.appendChild(mk('span','',t));box.appendChild(l)});up();
+ items.forEach((t,i)=>{const l=mk('label','ck'),c=mk('input');c.type='checkbox';c.checked=!!st[i];c.onchange=()=>{const next=c.checked;st[i]=next;nativeChecklistWriteSucceeded=sto(key,st);if(!nativeChecklistWriteSucceeded){st[i]=!next;c.checked=!next;return}up();if(!nativeChecklistUpdatePending)syncNativeChecklist()};l.appendChild(c);l.appendChild(mk('span','',t));box.appendChild(l)});up();
  return()=>{st={};sto(key,st);box.querySelectorAll('input').forEach(c=>c.checked=false);up()}}
 const D=dk(Date.now());list('c0',L0,'c0'+D,'g0');const r1=list('c1',L1,'c1','g1'),r2=list('c2',L2,'c2','g2');list('c3',L3,'c3'+D,'g3');
 const wkStart=new Date(Date.parse(D)-wd0(D)*864e5).toISOString().slice(0,10);
@@ -614,7 +678,7 @@ list('c4',['ژورنال هفته کامل است','نرخ برد و Expectancy 
 list('c5',DT,'c5'+D,'g5');
 const wk5=()=>{let n=0,sum=0;for(let i=0;i<7;i++){const v=sto('c5'+new Date(Date.parse(D)-i*864e5).toISOString().slice(0,10));if(v){n++;sum+=DT.filter((_,j)=>v[j]).length/DT.length}}$('wk5').textContent=n?'میانگین انجام در ۷ روز اخیر: '+fa(Math.round(sum/n*100))+'٪ ('+fa(n)+' روز ثبت‌شده)':''};
 wk5();$('c5').addEventListener('change',wk5);
-$('r1').onclick=()=>{r1();r2()};
+$('r1').onclick=()=>{r1();r2();syncNativeChecklist()};
 
 let J=(sto('journal')||[]).sort((a,b)=>a.t-b.t),delId=null,TP=[],O=sto('open')||[];
 const sessCount=w=>{const k=dk(Date.now()),f=(t,x)=>dk(t)===k&&x<3&&sess(x)===sess(w);return new Set(J.filter(e=>f(e.ot||e.t,e.w)).map(e=>e.mt?e.mt.open||e.t:e.t)).size+O.filter(p=>f(p.id,p.w)).length+((sto('mt')||{}).open||[]).filter(p=>f(p.t,winAt(p.t))).length};
@@ -634,7 +698,7 @@ function tick(){const t=Date.now(),m=nowM(),w=winOf(m);$('sumSession').textConte
  const {activeIndex:active,nextActivity:focus}=Dashboard.getNextActivity(S,m);
  [...$('sched').children].forEach((el,i)=>el.classList.toggle('cur',i===active));
  if(focus){$('nextLabel').textContent=active>=0?'بعد از فعالیت فعلی':'اقدام بعدی';$('nextTitle').textContent=focus[1];$('nextTime').textContent=hm(focus[0])+' · '+fa(Math.max(0,focus[4]-focus[0]))+' دقیقه'}else{$('nextTitle').textContent='برنامه‌ای ثبت نشده';$('nextTime').textContent='از بخش روتین‌ساز برنامه بساز'}
- guard();alerts()}
+ guard();alerts();syncNativeDashboard();syncNativePlanner();syncNativeTrading();syncNativeReports()}
 
 function stats(a){const n=a.length,s=a.reduce((x,e)=>x+e.r,0),gw=a.filter(e=>e.r>0).reduce((x,e)=>x+e.r,0),gl=-a.filter(e=>e.r<0).reduce((x,e)=>x+e.r,0);let c=0,pk=0,dd=0;a.forEach(e=>{c+=e.r;pk=Math.max(pk,c);dd=Math.max(dd,pk-c)});return{n,s,wr:n?a.filter(e=>e.r>0).length/n:0,ex:n?s/n:0,pf:gl?gw/gl:(gw?Infinity:0),dd}}
 function render(){
@@ -656,8 +720,8 @@ $('sv').onclick=()=>{const r=parseFloat($('fr').value);if(isNaN(r)){$('msg').tex
  const en=num('fen'),sl=num('fsl'),tp=num('ftp');let p=num('fpl');if(!p&&en&&sl&&tp&&en!==sl)p=ro(Math.abs(tp-en)/Math.abs(en-sl));
  const old=EID&&J.find(q=>q.t===EID);const e={mt:old?old.mt:undefined,t:EID||Date.now(),ot:old?old.ot:undefined,im:[!!(PI[0]||EIM[0]),!!(PI[1]||EIM[1])],w:$('fw').selectedIndex,s:$('fs').value,d:$('fd').value,en,sl,tp,v:num('fv'),rk:num('frk')||cfg.risk,p,r,ev:$('e1').checked+$('e2').checked+$('e3').checked,evf:['e1','e2','e3'].map(k=>$(k).checked),e:$('fe').value,u:$('fu').value.slice(0,60),m:$('fm').value,n:$('fn').value.slice(0,300)};
  const over=e.w<3&&dk(e.t)===dk(Date.now())&&today().filter(q=>q.t!==e.t&&q.w<3&&sess(q.w)===sess(e.w)).length>=cfg.ms;
- if(e.mt)e.mt=Object.assign({},e.mt,{todo:0});if(EID)J=J.filter(q=>q.t!==EID);J.push(e);J.sort((a,b)=>a.t-b.t);let imf=0;[0,1].forEach(i=>{if(PI[i]&&!sto('im'+e.t+'_'+i,PI[i]))imf=1});const ok=sto('journal',J);EID=0;EIM=[0,0];PI=[null,null];$('fi0').value='';$('fi1').value='';if(imf)setTimeout(()=>$('msg').textContent+=' (ذخیره تصویر ناموفق بود؛ حافظه پر است)',0);['fv','fen','fsl','ftp','frk','fpl','fr','fu','fn'].forEach(i=>$(i).value='');['e1','e2','e3'].forEach(i=>$(i).checked=false);$('fm').selectedIndex=0;
- $('msg').textContent=(ok?'ذخیره شد.':'ذخیره در مرورگر ناموفق بود؛ همین حالا CSV بگیر.')+(over?' توجه: از سقف معامله این جلسه عبور کردی.':'');endEdit();render();guard()};
+ if(e.mt)e.mt=Object.assign({},e.mt,{todo:0});const next=J.filter(q=>q.t!==EID);next.push(e);next.sort((a,b)=>a.t-b.t);const ok=sto('journal',next);if(!ok){$('msg').textContent='ذخیره در مرورگر ناموفق بود؛ همین حالا CSV بگیر.';return}J=next;let imf=0;[0,1].forEach(i=>{if(PI[i]&&!sto('im'+e.t+'_'+i,PI[i]))imf=1});EID=0;EIM=[0,0];PI=[null,null];$('fi0').value='';$('fi1').value='';if(imf)setTimeout(()=>$('msg').textContent+=' (ذخیره تصویر ناموفق بود؛ حافظه پر است)',0);['fv','fen','fsl','ftp','frk','fpl','fr','fu','fn'].forEach(i=>$(i).value='');['e1','e2','e3'].forEach(i=>$(i).checked=false);$('fm').selectedIndex=0;
+ $('msg').textContent='ذخیره شد.'+(over?' توجه: از سقف معامله این جلسه عبور کردی.':'');endEdit();render();guard()};
 const HD='t,date,window,symbol,dir,entry,sl,tp,volume,risk_pct,plan_R,result_R,evidence,emotion,setup,mistake,note,open_t,evidence_flags'.split(',');
 $('ex').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';$('exo').value=[HD.join(',')].concat(J.map(e=>[e.t,dk(e.t),q(WN[e.w]),e.s,e.d,e.en,e.sl,e.tp,e.v,e.rk,e.p,e.r,e.ev,q(e.e),q(e.u||''),q(e.m),q(e.n||''),e.ot||'',e.evf?e.evf.map(Number).join(''):''].join(','))).join('\n');$('exo').select();$('msg2').textContent='متن را کپی و جایی امن ذخیره کن.'};
 function csv(s){const rows=[];let r=[],c='',q=false;for(let i=0;i<s.length;i++){const h=s[i];if(q){if(h=='"'){if(s[i+1]=='"'){c+='"';i++}else q=false}else c+=h}else if(h=='"')q=true;else if(h==',')r.push(c),c='';else if(h=='\n'||h=='\r'){if(h=='\r'&&s[i+1]=='\n')i++;r.push(c);c='';rows.push(r);r=[]}else c+=h}if(c||r.length){r.push(c);rows.push(r)}return rows.filter(x=>x.length>1)}
@@ -698,7 +762,7 @@ $('po').onclick=()=>{const en=num('pen'),sl=num('psl'),tp=num('ptp'),d=$('pd').v
  const bad=GS.stop?MK[8]:w===3?MK[3]:full?MK[9]:null;ovr=false;
  O.push({id:Date.now(),s:$('ps').value,d,en,sl,sl0:sl,tp,tp0:tp,v:num('pv'),rk:num('prk')||cfg.risk,w,u:$('pu').value.slice(0,60),e:$('pe').value,ev:$('p1').checked+$('p2').checked+$('p3').checked,evf:['p1','p2','p3'].map(k=>$(k).checked),bad,mv:[]});
  sv();['pen','psl','ptp','prk','pv','pu'].forEach(i=>$(i).value='');['p1','p2','p3'].forEach(i=>$(i).checked=false);m.textContent='پوزیشن باز شد.';lots();rO();guard()};
-function rO(){const b=$('plist');b.textContent='';PX=[];if(!O.length){b.textContent='پوزیشن بازی نیست.';return}
+function rO(){const b=$('plist');b.textContent='';PX=[];if(!O.length){b.textContent='پوزیشن بازی نیست.';syncNativeTrading();return}
  O.forEach(p=>{const d=mk('div','en'),m=mk('div','nt'),fl=mk('div','r');
   d.appendChild(mk('b','',p.s+' '+p.d+' · ورود '+fa(p.en)+' · حجم '+fa(p.v||'—')+' · '+WN[p.w]));
   d.appendChild(mk('div','nt','SL '+fa(p.sl)+' (اولیه '+fa(p.sl0)+') · TP '+(p.tp?fa(p.tp):'—')+' · ریسک '+fa(p.rk)+'٪ · '+fa(p.mv.length)+' تغییر'));
@@ -714,7 +778,8 @@ function rO(){const b=$('plist');b.textContent='';PX=[];if(!O.length){b.textCont
   bt('بستن و ثبت در ژورنال',()=>{const x=parseFloat(px.value);if(isNaN(x)){m.textContent='قیمت خروج را وارد کن.';return}
    const r=rOf(p,x),k=Math.abs(p.en-p.sl0);J.push({t:Date.now(),ot:p.id,evf:p.evf,w:p.w,s:p.s,d:p.d,en:p.en,sl:p.sl0,tp:p.tp0,v:p.v,rk:p.rk,p:p.tp0&&k?ro(Math.abs(p.tp0-p.en)/k):0,r,ev:p.ev,e:p.e,u:p.u,m:ms.value,n:'خروج '+x+(p.mv.length?'؛ '+p.mv.length+' تغییر SL/TP':'')});
    O=O.filter(q=>q.id!==p.id);sv();sto('journal',J);rO();render();guard()});
-  b.appendChild(d)})}
+  b.appendChild(d)})
+ syncNativeTrading()}
 const PER={'امروز':1,'۷ روز اخیر':7,'۳۰ روز اخیر':30,'همه':0},jd=t=>new Intl.DateTimeFormat('fa-IR',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(t);
 Object.keys(PER).forEach(k=>$('rp').appendChild(mk('option','',k)));
 function tb(el,rows,h){el.textContent='';rows.forEach((r,i)=>{const tr=el.insertRow();r.forEach(c=>{const x=document.createElement(h&&!i?'th':'td');x.textContent=c;tr.appendChild(x)})})}
@@ -729,7 +794,7 @@ function rep(){const dy=PER[$('rp').value],a=dy===1?today():dy?J.filter(e=>e.t>D
  tb($('rdy'),[['تاریخ','معامله','R','٪ حساب']].concat(Object.keys(dm).sort().reverse().slice(0,14).map(k=>[jd(dm[k][0].t),fa(dm[k].length),rs(dm[k].reduce((q,e)=>q+e.r,0)),rs(dm[k].reduce((q,e)=>q+pc(e),0))])),1);
  const bk=$('rbk');bk.textContent='';[['پنجره',e=>WN[e.w]],['احساس',e=>e.e],['خطا',e=>e.m],['ستاپ',e=>e.u]].forEach(([t,f])=>{bk.appendChild(mk('h2','','به تفکیک '+t));const tl=mk('table'),bx=mk('div','box wrap');tb(tl,[['گروه','تعداد','جمع R','برد']].concat(grp(a,f)),1);bx.appendChild(tl);bk.appendChild(bx)})}
 $('rp').onchange=rep;$('rtx').onclick=()=>{$('rto').value='گزارش '+$('rp').value+'\n'+RR.map(r=>r.join(': ')).join('\n');$('rto').select()};
-const _r=render;render=function(){_r();rep();goals()};
+const _r=render;render=function(){_r();rep();goals();syncNativeTrading();syncNativeReports()};
 let EID=0,EIM=[0,0],PI=[null,null],PX=[];
 function endEdit(){EID=0;EIM=[0,0];PI=[null,null];$('cx').hidden=true;$('sv').textContent='ذخیره معامله'}
 function clearForm(){['fv','fen','fsl','ftp','frk','fpl','fr','fu','fn','fi0','fi1'].forEach(i=>$(i).value='');['e1','e2','e3'].forEach(i=>$(i).checked=false);['fs','fd','fe','fm'].forEach(i=>$(i).selectedIndex=0);$('fw').selectedIndex=winOf(nowM())}
@@ -814,9 +879,9 @@ function rparse(c,di){const W=P(c.w),S0=P(c.s),a=P(c.l1),b=P(c.l2),u=P(c.u1),v=P
  const B=genDay(di,W,S,a,b,u,v,wk,br);
  const T=[];c.t.split('\n').forEach(l=>{const p=l.split('|').map(x=>x.trim());if(p.length<4)return;const s=P(p[2]),e=P(p[3]);if(s===null||e===null)return;const ds=/هر/.test(p[1])?[0,1,2,3,4,5,6]:[...p[1]].filter(x=>DN.includes(x)).map(x=>DN.indexOf(x));if(ds.includes(di))T.push([s,e<=s?e+1440:e,p[0],0,'',1])});
  T.push(...Planner.tasksForDay(sto('tasks')||[],di));return{B,T,W,S,sl:((W-S0)%1440+1440)%1440/60,win:di<2?[]:[[a,b],[u,v]],wk,gym}}
-function renderToday(){const day=dk(Date.now()),overrides=getTaskOverrides()[day]||{},r=rparse(rcfg(),wdi(day));if(!r){$('sumSleep').textContent='تنظیم نشده';$('sumActivities').textContent='۰';renderSleep();renderHabits();return}const rows=Planner.applyOverrides(r.B.concat(r.T),overrides);S=rows.map(x=>[x[0],x[2],x[4],x[3],x[1]]);const summary=Dashboard.getSummary({plannedSleepHours:r.sl,activityCount:S.length,sessionIndex:winOf(nowM()),sessionNames:WN,marketClosed:CLOSED});$('sumSleep').textContent=summary.sleepHours===null?'تنظیم نشده':fa(ro(summary.sleepHours))+' ساعت';$('sumActivities').textContent=fa(summary.activityCount)+' فعالیت';$('sumSession').textContent=summary.sessionLabel;
+function renderToday(){const day=dk(Date.now()),overrides=getTaskOverrides()[day]||{},r=rparse(rcfg(),wdi(day));if(!r){S=[];$('sumSleep').textContent='تنظیم نشده';$('sumActivities').textContent='۰';renderSleep();renderHabits();syncNativeDashboard();if(!nativePlannerUpdatePending)syncNativePlanner();return}const rows=Planner.applyOverrides(r.B.concat(r.T),overrides),rawDone=sto('rtd'+day),done=rawDone&&typeof rawDone==='object'&&!Array.isArray(rawDone)?rawDone:{},rawStatuses=sto('rtst'+day),statuses=rawStatuses&&typeof rawStatuses==='object'&&!Array.isArray(rawStatuses)?rawStatuses:{};S=rows.map(x=>{const key=Planner.taskKey(x);return[x[0],x[2],x[4],x[3],x[1],key,Planner.normalizeStatus(statuses[key],!!done[key])]});const summary=Dashboard.getSummary({plannedSleepHours:r.sl,activityCount:S.length,sessionIndex:winOf(nowM()),sessionNames:WN,marketClosed:CLOSED});$('sumSleep').textContent=summary.sleepHours===null?'تنظیم نشده':fa(ro(summary.sleepHours))+' ساعت';$('sumActivities').textContent=fa(summary.activityCount)+' فعالیت';$('sumSession').textContent=summary.sessionLabel;
  $('sched').textContent='';S.forEach(x=>{const d=mk('div','row'+(x[3]?' trade':''));d.appendChild(mk('span','t',hm(x[0])+'–'+hm(x[4])));const t=mk('span','',x[1]);if(x[2]){const n=mk('small','',x[2]);n.style.cssText='display:block;color:var(--mute);font-weight:400;font-size:13px';t.appendChild(n)}d.appendChild(t);$('sched').appendChild(d)});
- $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:'';renderSleep();renderHabits()}
+ $('hello').textContent=cfg.name?'سلام '+cfg.name+' · برنامه '+DNM[wdi(dk(Date.now()))]:'';renderSleep();renderHabits();syncNativeDashboard();if(!nativePlannerUpdatePending)syncNativePlanner()}
 function rbuild(){
  const c=rcfg(),di=wdi(dk(Date.now())),r=rparse(c,di);
  if(!r){$('q_out').textContent='ساعت‌ها کامل نیست.';return}
@@ -830,7 +895,7 @@ function rbuild(){
  $('q_warn').hidden=!W.length;$('q_warn').textContent=W.join(' ');o.textContent='';let done=0;
  const rawStatuses=sto('rtst'+d),statuses=rawStatuses&&typeof rawStatuses==='object'&&!Array.isArray(rawStatuses)?rawStatuses:{};
  RB.forEach(x=>{const k=Planner.taskKey(x),row=mk('div','planner-check-row'),l=mk('label','ck bl'+(x[4]?' tk2':'')+(x[3]?' win':'')),cb=mk('input'),status=mk('select','planner-status');cb.type='checkbox';const currentStatus=Planner.normalizeStatus(statuses[k],!!st[k]);cb.checked=currentStatus==='done';if(cb.checked)done++;cb.onchange=()=>{st[k]=cb.checked;statuses[k]=cb.checked?'done':'planned';sto('rtd'+d,st);sto('rtst'+d,statuses);rbuild()};l.appendChild(cb);l.appendChild(mk('span','t',TH(x[0])+'–'+TH(x[1])));l.appendChild(mk('span','',x[2]));if(x[4])l.title=x[4];[['planned','برنامه‌ریزی‌شده'],['started','شروع‌شده'],['done','انجام‌شده'],['skipped','ردشده'],['cancelled','لغوشده'],['rescheduled','نیازمند زمان‌بندی مجدد']].forEach(([v,label])=>{const op=mk('option','',label);op.value=v;status.appendChild(op)});status.value=currentStatus;status.onchange=()=>{statuses[k]=status.value;st[k]=status.value==='done';sto('rtd'+d,st);sto('rtst'+d,statuses);rbuild()};row.appendChild(l);row.appendChild(status);o.appendChild(row)});
- $('q_pg').textContent=fa(done)+'/'+fa(RB.length)+' · '+fa(Math.round(done/RB.length*100))+'٪'
+ $('q_pg').textContent=fa(done)+'/'+fa(RB.length)+' · '+fa(Math.round(done/RB.length*100))+'٪';if(!nativePlannerUpdatePending)syncNativePlanner()
 }
 function sleepLogStore(){const v=sto('sleepLog');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}
 function sleepDateList(){return Array.from({length:7},(_,i)=>dk(Date.now()-i*86400000))}

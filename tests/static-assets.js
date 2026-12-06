@@ -5,6 +5,14 @@ const assert = require('node:assert/strict');
 
 const htmlPath = 'app/src/main/assets/index.html';
 const html = fs.readFileSync(htmlPath, 'utf8');
+const androidShell = fs.readFileSync('app/src/main/java/ir/trader/journal/MainActivity.java', 'utf8');
+const nativeDashboard = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeDashboard.java', 'utf8');
+const nativePlanner = fs.readFileSync('app/src/main/java/ir/trader/journal/NativePlannerDashboard.java', 'utf8');
+const nativeChecklist = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeChecklistDashboard.java', 'utf8');
+const nativeTrading = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeTradingDashboard.java', 'utf8');
+const nativeReports = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeReportsDashboard.java', 'utf8');
+const nativeTradeDialog = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeTradeEntryDialog.java', 'utf8');
+const nativeNumberParser = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeNumberParser.java', 'utf8');
 
 assert.match(html, /^\s*<!doctype html>/i, 'index.html must declare an HTML doctype');
 
@@ -107,7 +115,212 @@ for (let block = 0; block < styles.length; block++) {
   assert.equal(quote, null, 'unclosed CSS string in style block ' + (block + 1));
 }
 
-console.log('Static HTML/CSS checks passed.');
+// Android's native shell owns primary navigation; the embedded document only
+// exposes contextual sub-navigation and a narrow, explicit navigation bridge.
+assert.match(html, /<section id="s5">\s*<h2>خلاصه عملکرد<\/h2>/,
+  'the Reports subpage heading must describe its content rather than repeat the primary navigation label');
+assert.match(html, /<section id="s6"><h2>تحلیل معاملات<\/h2>/,
+  'the Analysis page heading must not repeat the native toolbar title');
+assert.match(html, /SECTION_NAMES=\['امروز','چک‌لیست','ژورنال','قوانین','پوزیشن','آمار'/,
+  'the reports subpage must not repeat the primary Reports destination label');
+assert.match(html, /Native\.sectionChanged\(i\)/,
+  'section changes must synchronize the native Android toolbar and bottom navigation');
+assert.match(html, /window\.TraderApp=\{navigate:goSection/,
+  'the native shell must use the explicit, bounded navigation bridge');
+
+// Native Android shell must use drawn icons, touch feedback and semantic labels.
+assert.match(androidShell, /class NavIcon extends View/,
+  'bottom navigation must use purpose-drawn Android icons, not text glyphs');
+assert.match(androidShell, /new RippleDrawable/,
+  'native navigation items must provide Android touch feedback');
+assert.match(androidShell, /setContentDescription\(NAV_LABELS\[i\]/,
+  'native navigation items must expose accessible labels');
+assert.match(androidShell, /label\.setText\(NAV_LABELS\[i\]\.substring\(NAV_LABELS\[i\]\.indexOf\('\\n'\) \+ 1\)\)/,
+  'native navigation labels must split on an actual newline, not a literal backslash-n sequence');
+assert.match(androidShell, /new TextView\[5\]/,
+  'the five primary navigation destinations must remain available');
+assert.match(androidShell, /46px!important/,
+  'Android content controls must preserve comfortable touch targets');
+assert.match(androidShell, /new NativeDashboard\(this, \(\) -> openHomeDetails\(\)\)/,
+  'the Home destination must render a dedicated native dashboard');
+assert.match(androidShell, /json\.length\(\) > 4096/,
+  'the read-only dashboard bridge must reject oversized payloads');
+assert.match(androidShell, /public void dashboard\(String json\)/,
+  'the native bridge must accept a read-only dashboard snapshot');
+assert.match(androidShell, /showingHomeDetails/,
+  'the user must be able to open the existing editable WebView home details');
+assert.match(nativeDashboard, /class NativeDashboard extends ScrollView/,
+  'the Home screen must be a real Android view, not a WebView CSS skin');
+assert.match(nativeDashboard, /پیگیری خواب/,
+  'the native dashboard must expose the current sleep status');
+assert.match(nativeDashboard, /جزئیات برنامه، خواب و چک‌لیست/,
+  'the native dashboard must preserve access to existing editable features');
+assert.match(androidShell, /currentSection == 0 && showingHomeDetails/,
+  'Android Back from editable Home details must return to the native dashboard');
+assert.match(html, /Native\.dashboard\(JSON\.stringify\(data\)\)/,
+  'the web layer must send a live read-only dashboard snapshot');
+assert.match(html, /clock:read\('clock'\).*date:read\('todayDate'\).*market:read\('state'\)/,
+  'native dashboard data must come from the current Tehran clock, date and market state');
+assert.match(androidShell, /new NativePlannerDashboard\(this, \(\) -> openPlannerDetails\(\),[\s\S]*?updatePlannerDone/,
+  'the Program destination must render a dedicated native planner overview');
+assert.match(androidShell, /public void planner\(String json\)/,
+  'the native planner bridge must accept a schedule snapshot');
+assert.match(androidShell, /currentSection == 7 && showingPlannerDetails/,
+  'Android Back from editable planner details must return to the native planner overview');
+assert.match(nativePlanner, /class NativePlannerDashboard extends ScrollView/,
+  'the Program overview must use a native Android ScrollView');
+assert.match(nativePlanner, /CheckBox/,
+  'Native Planner completion must use real Android CheckBox controls');
+assert.match(nativePlanner, /setOnCheckedChangeListener/,
+  'Native Planner checkboxes must invoke a controlled callback');
+assert.match(nativePlanner, /setDoneState\\(String taskKey, boolean done\\)/,
+  'Native Planner must be able to revert a failed persistence callback');
+assert.match(nativeChecklist, /setItemChecked\\(String groupId, int itemIndex, boolean checked\\)/,
+  'Native Checklist must be able to revert a failed persistence callback');
+assert.match(html, /nativeChecklistWriteSucceeded=sto\\(key,st\\)/,
+  'checklist storage failure must be returned to the native caller');
+assert.match(html, /if\\(!nativeChecklistWriteSucceeded\\)\\{st\\[i\\]=!next;c\\.checked=!next;return\\}/,
+  'checklist UI must roll back when localStorage rejects a change');
+assert.match(androidShell, /nativeChecklistDashboard\\.setItemChecked\\(groupId, itemIndex, !checked\\)[\\s\\S]*?Toast\\.makeText/,
+  'MainActivity must revert and report a failed native checklist save');
+assert.match(androidShell, /nativePlannerDashboard\\.setDoneState\\(taskKey, !checked\\)[\\s\\S]*?Toast\\.makeText/,
+  'MainActivity must revert and report a failed native planner save');
+assert.match(html, /if\\(!sto\\('rtst'\\+day,statuses\\)\\)\\{sto\\('rtd'\\+day,oldDone\\);return false\\}/,
+  'planner persistence must roll back the first daily key if the second write fails');
+assert.match(nativePlanner, /validStatus\(task\.optString\("status"/,
+  'Native Planner must validate the existing status vocabulary');
+assert.doesNotMatch(nativePlanner, /SharedPreferences|localStorage/,
+  'Native Planner must not create an independent persistence path');
+assert.match(androidShell, /private void updatePlannerDone\(String taskKey, boolean checked\)[\s\S]*?JSONObject\.quote\(taskKey\)/,
+  'MainActivity must safely quote the task key before calling JavaScript');
+assert.match(html, /setPlannerDone:\(key,checked\)=>[\s\S]*?sto\('rtd'\+day,done\)[\s\S]*?sto\('rtst'\+day,statuses\)/,
+  'Native Planner completion must use the existing daily completion and status keys');
+assert.match(html, /status:Planner\.normalizeStatus\(statuses\[x\[5\]\],!!done\[x\[5\]\]\)/,
+  'the native planner snapshot must include the current stored status');
+assert.match(html, /if\(!nativePlannerUpdatePending\)syncNativePlanner\(\)/,
+  'native planner-originated toggles must not rebuild the native view recursively');
+assert.match(html, /lastNativePlannerPayload[\s\S]*?if\(!suppressSend\)Native\.planner\(json\)/,
+  'native-originated planner updates must refresh the payload cache without rebuilding the screen');
+assert.match(html, /finally\{nativePlannerUpdatePending=false;syncNativePlanner\(true\)\}/,
+  'native planner completion must update the cached snapshot after persisting');
+assert.match(html, /S=rows\.map\(x=>\{const key=Planner\.taskKey\(x\);return\[x\[0\],x\[2\],x\[4\],x\[3\],x\[1\],key,Planner\.normalizeStatus/,
+  'the planner snapshot must carry a stable task key and normalized status');
+assert.match(androidShell, /new NativeChecklistDashboard\(this, \(\) -> openChecklistDetails\(\)\)/,
+  'the Checklist destination must render a dedicated native dashboard');
+assert.match(androidShell, /public void checklist\(String json\)/,
+  'the native checklist bridge must accept a bounded read-only snapshot');
+assert.match(androidShell, /currentSection == 1 && showingChecklistDetails/,
+  'Android Back from editable checklist details must return to the native checklist overview');
+assert.match(nativeChecklist, /class NativeChecklistDashboard extends ScrollView/,
+  'the Checklist overview must use native Android views');
+assert.match(nativeChecklist, /باز کردن و ویرایش چک‌لیست‌ها/,
+  'the native checklist must provide access to existing editable controls');
+assert.match(nativeChecklist, /CheckBox/,
+  'native checklist items must use real Android CheckBox controls');
+assert.match(nativeChecklist, /setOnCheckedChangeListener/,
+  'native checklist toggles must invoke a controlled callback');
+assert.match(nativeChecklist, /refreshProgress\(\)/,
+  'native checklist progress must update immediately after a toggle');
+assert.doesNotMatch(nativeChecklist, /SharedPreferences|localStorage/,
+  'native checklist must not create an independent persistence path');
+assert.match(androidShell, /new NativeChecklistDashboard\(this, \(\) -> openChecklistDetails\(\),[\s\S]*?updateChecklistItem/,
+  'the native checklist must be wired to the bounded JavaScript update callback');
+assert.match(androidShell, /groupId\.matches\("c\[0-5\]"\)[\s\S]*?itemIndex >= 30/,
+  'the Android callback must restrict group IDs and item indexes');
+assert.match(html, /setChecklistItem:\(groupId,index,checked\)=>[\s\S]*?dispatchEvent\(new Event\('change'/,
+  'native checkbox changes must dispatch the existing WebView change handler');
+assert.match(html, /const items=inputs\.map\(\(input,index\)=>\(\{index,label:/,
+  'the read-only snapshot must carry stable checkbox indexes');
+assert.match(html, /if\(!nativeChecklistUpdatePending\)syncNativeChecklist\(\)/,
+  'native-originated changes must not rebuild the checkbox view recursively');
+assert.match(nativeChecklist, /sections\.length\(\) > 6/,
+  'the native checklist must reject an unexpected number of groups');
+assert.match(nativeChecklist, /validatedItems > 100/,
+  'the native checklist must reject excessive item payloads');
+assert.match(nativeChecklist, /label\.length\(\) > 180/,
+  'the native checklist must bound individual item labels');
+assert.ok(nativeChecklist.indexOf('groups.removeAllViews()') > nativeChecklist.indexOf('if (sections == null || sections.length() > 6)'),
+  'the native checklist must validate payloads before replacing the last valid snapshot');
+assert.match(html, /c\.onchange=\(\)=>\{const next=c\.checked;st\[i\]=next;nativeChecklistWriteSucceeded=sto\(key,st\);if\(!nativeChecklistWriteSucceeded\)\{st\[i\]=!next;c\.checked=!next;return\}up\(\);if\(!nativeChecklistUpdatePending\)syncNativeChecklist\(\)\}/,
+  'changing a checklist checkbox must refresh the native overview immediately');
+assert.match(html, /\$\('r1'\)\.onclick=\(\)=>\{r1\(\);r2\(\);syncNativeChecklist\(\)\}/,
+  'resetting entry and management checklists must refresh the native overview');
+assert.match(html, /function syncNativeChecklist\(\)[\s\S]*?Native\.checklist\(json\)/,
+  'the web layer must send a bounded live checklist snapshot to the native dashboard');
+assert.match(html, /if\(i===1\)syncNativeChecklist\(\)/,
+  'opening the Checklist destination must refresh its native snapshot');
+assert.match(nativePlanner, /مدیریت فعالیت‌ها و نمای هفتگی/,
+  'the native planner overview must preserve access to editable activities and weekly view');
+assert.match(html, /function syncNativePlanner\(\)[\s\S]*?Native\.planner\(JSON\.stringify\(data\)\)/,
+  'the native planner must receive the current schedule through the bounded bridge');
+assert.match(androidShell, /sectionChanged\(int section\)/,
+  'the native shell must expose the section synchronization bridge');
+assert.match(androidShell, /new NativeTradingDashboard\(this, \(\) -> openTradingDetails\(\),[\s\S]*?openNativeTradeDialog/,
+  'the Trading destination must render a dedicated native dashboard');
+assert.match(androidShell, /public void trading\(String json\)/,
+  'the native trading bridge must accept a bounded snapshot');
+assert.match(androidShell, /currentSection == 2 && showingTradingDetails/,
+  'Android Back from editable trading details must return to the native trading overview');
+assert.match(nativeTrading, /class NativeTradingDashboard extends ScrollView/,
+  'the Trading overview must use native Android views');
+assert.match(nativeTrading, /ثبت معامله جدید/,
+  'the Native Trading dashboard must expose a quick journal-entry action');
+assert.match(nativeTrading, /onNewTrade\.run\(\)/,
+  'the quick journal action must invoke its native dialog callback');
+assert.match(nativeTradeDialog, /NativeNumberParser\\.parse\\(/,
+  'the native trade form must parse required numbers with the locale-tolerant parser');
+assert.match(nativeTradeDialog, /NativeNumberParser\\.parseOptionalNonNegative\\(/,
+  'the native trade form must parse optional numbers with the same parser');
+assert.match(nativeNumberParser, /\\u06F0/,
+  'the numeric parser must normalize Persian digits');
+assert.match(nativeNumberParser, /\\u0660/,
+  'the numeric parser must normalize Arabic-Indic digits');
+assert.match(nativeNumberParser, /\\u066B/,
+  'the numeric parser must normalize the Arabic decimal separator');
+assert.match(nativeNumberParser, /parseOptionalNonNegative/,
+  'the numeric parser must preserve the optional non-negative field contract');
+assert.match(nativeTradeDialog, /class NativeTradeEntryDialog/,
+  'the manual journal form must be a dedicated native dialog');
+assert.match(nativeTradeDialog, /این فرم فقط ژورنال دستی را ثبت می‌کند/,
+  'the native form must explicitly state that it only records a journal entry');
+assert.doesNotMatch(nativeTradeDialog, /OrderSend|trade\\.Buy|PositionOpen|PositionClose/,
+  'the native journal dialog must not add MT5 order or position commands');
+assert.match(androidShell, /private void openNativeTradeDialog\(\)[\s\S]*?new NativeTradeEntryDialog/,
+  'MainActivity must open the native manual journal dialog');
+assert.match(androidShell, /private void saveNativeTrade\(JSONObject payload[\s\S]*?TraderApp\.saveTrade[\s\S]*?JSONObject\.quote\(payload\.toString\(\)\)/,
+  'MainActivity must pass the validated payload to the existing JavaScript save path safely');
+assert.match(html, /saveTrade:p=>[\s\S]*?\$\('sv'\)\.click\(\)/,
+  'Native journal data must be saved through the existing WebView save handler');
+assert.match(html, /const next=J\.filter\(q=>q\.t!==EID\);next\.push\(e\);next\.sort[\s\S]*?const ok=sto\('journal',next\);if\(!ok\)[\s\S]*?return\}J=next/,
+  'journal storage failure must not mutate in-memory trades or clear the form');
+assert.match(nativeTrading, /باز کردن فرم کامل ترید و تصاویر/,
+  'the native trading dashboard must preserve access to existing trade forms');
+assert.match(nativeTrading, /open\.length\(\) > 10 \|\| recent\.length\(\) > 5/,
+  'the native trading dashboard must bound open and recent trade lists');
+assert.match(html, /function syncNativeTrading\(\)[\s\S]*?Native\.trading\(json\)/,
+  'the web layer must send a bounded live trading snapshot');
+assert.match(html, /if\(i===2\)syncNativeTrading\(\)/,
+  'opening the Trading destination must refresh its native snapshot');
+assert.match(html, /render=function\(\)\{_r\(\);rep\(\);goals\(\);syncNativeTrading\(\)\}/,
+  'journal updates must refresh the native trading dashboard');
+assert.match(androidShell, /new NativeReportsDashboard\(this, \(\) -> openReportsDetails\(\)\)/,
+  'the Reports destination must render a dedicated native dashboard');
+assert.match(androidShell, /public void reports\(String json\)/,
+  'the native reports bridge must accept a bounded snapshot');
+assert.match(androidShell, /currentSection == 5 && showingReportsDetails/,
+  'Android Back from detailed reports must return to the native reports overview');
+assert.match(nativeReports, /class NativeReportsDashboard extends ScrollView/,
+  'the Reports overview must use native Android views');
+assert.match(nativeReports, /باز کردن گزارش کامل و تحلیل‌ها/,
+  'the native reports dashboard must preserve access to detailed reports');
+assert.match(html, /function syncNativeReports\(\)[\s\S]*?Native\.reports\(json\)/,
+  'the web layer must send a bounded live reports snapshot');
+assert.match(html, /if\(i===5\)syncNativeReports\(\)/,
+  'opening the Reports destination must refresh its native snapshot');
+assert.match(html, /syncNativeTrading\(\);syncNativeReports\(\)/,
+  'journal changes must refresh both native trading and reports dashboards');
+
+console.log('Static HTML/CSS and Android native-shell checks passed.');
 
 
 // Workout persistence must be loaded before the UI and kept identical in the
@@ -158,5 +371,5 @@ assert.match(webHtml, /<section id="s5">[\s\S]*?<h2>خلاصه عملکرد<\/h2
   'the Reports page heading must not repeat the navigation label');
 assert.match(webHtml, /<section id="s6"><h2>تحلیل معاملات<\/h2>/,
   'the Analysis page heading must not repeat its navigation label');
-assert.match(webSw, /const CACHE='lta-web-v4'/,
+assert.match(webSw, /const CACHE='lta-web-v5'/,
   'the service worker cache must be versioned to invalidate stale navigation markup');

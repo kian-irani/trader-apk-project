@@ -4,6 +4,14 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.ComponentName;
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.content.res.ColorStateList;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
@@ -18,7 +26,13 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.view.Gravity;
+import android.widget.FrameLayout;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
+import org.json.JSONObject;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
@@ -26,14 +40,74 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final int PICK = 1, SAVE = 2;
     private WebView web;
+    private NativeDashboard nativeDashboard;
+    private NativePlannerDashboard nativePlannerDashboard;
+    private NativeChecklistDashboard nativeChecklistDashboard;
+    private NativeTradingDashboard nativeTradingDashboard;
+    private NativeReportsDashboard nativeReportsDashboard;
+    private boolean showingReportsDetails;
+    private boolean showingTradingDetails;
+    private boolean showingChecklistDetails;
+    private boolean showingHomeDetails;
+    private boolean showingPlannerDetails;
     private ValueCallback<Uri[]> picker;
     private String pendingSave;
+    private TextView toolbarTitle;
+    private final TextView[] navLabels = new TextView[5];
+    private final NavIcon[] navIcons = new NavIcon[5];
+    private final LinearLayout[] navContainers = new LinearLayout[5];
+    private int currentSection = 0;
+    private static final int[] NAV_DESTINATIONS = {0, 7, 1, 2, 5};
+    private static final String[] NAV_LABELS = {"⌂\nخانه", "▦\nبرنامه", "☷\nچک‌لیست", "↗\nترید", "▤\nگزارش"};
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        getWindow().setStatusBarColor(Color.rgb(11, 20, 32));
+        getWindow().setNavigationBarColor(Color.rgb(11, 20, 32));
+        getWindow().getDecorView().setSystemUiVisibility(0);
+        LinearLayout shell = new LinearLayout(this);
+        shell.setOrientation(LinearLayout.VERTICAL);
+        shell.setBackgroundColor(Color.rgb(11, 20, 32));
+        LinearLayout appBar = new LinearLayout(this);
+        appBar.setGravity(Gravity.CENTER_VERTICAL);
+        appBar.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        appBar.setPadding(dp(20), dp(10), dp(20), dp(10));
+        appBar.setBackgroundColor(Color.rgb(17, 30, 44));
+        appBar.setElevation(dp(3));
+        toolbarTitle = new TextView(this);
+        toolbarTitle.setText("خانه");
+        toolbarTitle.setTextColor(Color.rgb(231, 240, 247));
+        toolbarTitle.setTextSize(18);
+        toolbarTitle.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        toolbarTitle.setTextDirection(View.TEXT_DIRECTION_RTL);
+        toolbarTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        appBar.addView(toolbarTitle, new LinearLayout.LayoutParams(-1, -2));
+        shell.addView(appBar, new LinearLayout.LayoutParams(-1, dp(62)));
+        FrameLayout content = new FrameLayout(this);
         web = new WebView(this);
-        setContentView(web);
+        content.addView(web, new FrameLayout.LayoutParams(-1, -1));
+        nativeDashboard = new NativeDashboard(this, () -> openHomeDetails());
+        nativeDashboard.setVisibility(View.GONE);
+        content.addView(nativeDashboard, new FrameLayout.LayoutParams(-1, -1));
+        nativePlannerDashboard = new NativePlannerDashboard(this, () -> openPlannerDetails(),
+                (taskKey, checked) -> updatePlannerDone(taskKey, checked));
+        nativePlannerDashboard.setVisibility(View.GONE);
+        content.addView(nativePlannerDashboard, new FrameLayout.LayoutParams(-1, -1));
+        nativeChecklistDashboard = new NativeChecklistDashboard(this, () -> openChecklistDetails(),
+                (groupId, itemIndex, checked) -> updateChecklistItem(groupId, itemIndex, checked));
+        nativeChecklistDashboard.setVisibility(View.GONE);
+        content.addView(nativeChecklistDashboard, new FrameLayout.LayoutParams(-1, -1));
+        nativeTradingDashboard = new NativeTradingDashboard(this, () -> openTradingDetails(),
+                () -> openNativeTradeDialog());
+        nativeTradingDashboard.setVisibility(View.GONE);
+        content.addView(nativeTradingDashboard, new FrameLayout.LayoutParams(-1, -1));
+        nativeReportsDashboard = new NativeReportsDashboard(this, () -> openReportsDetails());
+        nativeReportsDashboard.setVisibility(View.GONE);
+        content.addView(nativeReportsDashboard, new FrameLayout.LayoutParams(-1, -1));
+        shell.addView(content, new LinearLayout.LayoutParams(-1, 0, 1f));
+        shell.addView(buildBottomNavigation(), new LinearLayout.LayoutParams(-1, dp(76)));
+        setContentView(shell);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -57,6 +131,29 @@ public class MainActivity extends Activity {
             }
 
             // other links open in the browser, never inside the app (it has the Native bridge)
+            @Override
+            public void onPageFinished(WebView v, String url) {
+                super.onPageFinished(v, url);
+                if (url != null && url.startsWith("https://" + HOST + "/")) {
+                    String js = "(function(){document.documentElement.classList.add('native-android');"
+                            + "var s=document.createElement('style');s.textContent="
+                            + "'html.native-android body{max-width:none!important;padding:12px 14px 28px!important;margin:0!important;font-size:15px!important;}"
+                            + "html.native-android .app-header,html.native-android #nav,html.native-android .app-footer{display:none!important;}"
+                            + "html.native-android #subnav{position:sticky!important;top:0!important;margin:0 -2px 14px!important;padding:8px 2px!important;z-index:6!important;background:var(--bg)!important;border-bottom:1px solid var(--ln)!important;}"
+                            + "html.native-android #subnav button{min-height:40px!important;padding:7px 14px!important;border-radius:999px!important;}"
+                            + "html.native-android section{scroll-margin-top:12px!important;}"
+                            + "html.native-android h2{font-size:16px!important;margin:20px 2px 10px!important;}"
+                            + "html.native-android .box{border-radius:18px!important;padding:16px!important;}"
+                            + "html.native-android .row{border-radius:14px!important;margin-bottom:8px!important;padding:11px 13px!important;}"
+                            + "html.native-android button,html.native-android select,html.native-android input:not([type=checkbox]),html.native-android textarea{min-height:46px!important;}"
+                            + "html.native-android #toast{top:8px!important;z-index:8!important;}"
+                            + "html.native-android .wrap{border-radius:14px!important;overflow-x:auto!important;}'"
+                            + ";document.head.appendChild(s);})();";
+                    v.evaluateJavascript(js, null);
+                    v.evaluateJavascript("if(window.TraderApp&&window.TraderApp.syncNative)window.TraderApp.syncNative()", null);
+                }
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 if (HOST.equals(r.getUrl().getHost())) return false;
@@ -90,9 +187,303 @@ public class MainActivity extends Activity {
         if (hasAccess()) NotificationListenerService.requestRebind(new ComponentName(this, MtListener.class));
     }
 
+    private int dp(float value) {
+        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
+    }
+
+    private GradientDrawable rounded(int color, int radiusDp) {
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(color);
+        shape.setCornerRadius(dp(radiusDp));
+        return shape;
+    }
+
+    private LinearLayout buildBottomNavigation() {
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER);
+        bar.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        bar.setPadding(dp(8), dp(7), dp(8), dp(7));
+        bar.setBackgroundColor(Color.rgb(17, 30, 44));
+        bar.setElevation(dp(8));
+        for (int i = 0; i < NAV_DESTINATIONS.length; i++) {
+            final int index = i;
+            LinearLayout item = new LinearLayout(this);
+            item.setOrientation(LinearLayout.VERTICAL);
+            item.setGravity(Gravity.CENTER);
+            item.setPadding(dp(3), dp(3), dp(3), dp(3));
+            item.setClickable(true);
+            item.setFocusable(true);
+            item.setContentDescription(NAV_LABELS[i].replace("\n", " "));
+            GradientDrawable mask = rounded(Color.WHITE, 14);
+            item.setBackground(new RippleDrawable(
+                    ColorStateList.valueOf(Color.argb(42, 55, 214, 190)), null, mask));
+            item.setOnClickListener(v -> navigateToSection(NAV_DESTINATIONS[index]));
+
+            NavIcon icon = new NavIcon(i);
+            item.addView(icon, new LinearLayout.LayoutParams(dp(25), dp(25)));
+            TextView label = new TextView(this);
+            label.setText(NAV_LABELS[i].substring(NAV_LABELS[i].indexOf('\n') + 1));
+            label.setTextSize(10);
+            label.setGravity(Gravity.CENTER);
+            label.setSingleLine(true);
+            label.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+            LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, dp(18));
+            labelParams.topMargin = dp(2);
+            item.addView(label, labelParams);
+
+            navContainers[i] = item;
+            navIcons[i] = icon;
+            navLabels[i] = label;
+            bar.addView(item, new LinearLayout.LayoutParams(0,
+                    LinearLayout.LayoutParams.MATCH_PARENT, 1f));
+        }
+        updateNativeNavigation(0);
+        return bar;
+    }
+
+    private final class NavIcon extends View {
+        private final int kind;
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private boolean active;
+
+        NavIcon(int kind) {
+            super(MainActivity.this);
+            this.kind = kind;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(dp(1.9f));
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+        }
+
+        void setActive(boolean value) {
+            if (active != value) {
+                active = value;
+                invalidate();
+            }
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            paint.setColor(active ? Color.rgb(55, 214, 190) : Color.rgb(145, 167, 186));
+            float cx = getWidth() / 2f, cy = getHeight() / 2f;
+            float u = dp(1f);
+            canvas.save();
+            canvas.translate(cx - 11 * u, cy - 11 * u);
+            switch (kind) {
+                case 0: { // Home
+                    Path roof = new Path();
+                    roof.moveTo(2*u, 10*u); roof.lineTo(11*u, 2*u); roof.lineTo(20*u, 10*u);
+                    canvas.drawPath(roof, paint);
+                    canvas.drawRoundRect(5*u, 9*u, 17*u, 20*u, 2*u, 2*u, paint);
+                    canvas.drawLine(10*u, 20*u, 10*u, 14*u, paint);
+                    break;
+                }
+                case 1: { // Planner
+                    canvas.drawRoundRect(2*u, 4*u, 20*u, 20*u, 2*u, 2*u, paint);
+                    canvas.drawLine(2*u, 9*u, 20*u, 9*u, paint);
+                    canvas.drawLine(7*u, 2*u, 7*u, 6*u, paint);
+                    canvas.drawLine(15*u, 2*u, 15*u, 6*u, paint);
+                    canvas.drawLine(6*u, 13*u, 9*u, 13*u, paint);
+                    canvas.drawLine(13*u, 13*u, 16*u, 13*u, paint);
+                    break;
+                }
+                case 2: { // Checklist
+                    for (int k = 0; k < 3; k++) {
+                        float y = (5 + k*7) * u;
+                        canvas.drawRoundRect(2*u, y-2*u, 6*u, y+2*u, 1*u, 1*u, paint);
+                        canvas.drawLine(10*u, y, 20*u, y, paint);
+                    }
+                    break;
+                }
+                case 3: { // Trading
+                    canvas.drawLine(3*u, 19*u, 3*u, 4*u, paint);
+                    canvas.drawLine(10*u, 19*u, 10*u, 2*u, paint);
+                    canvas.drawLine(17*u, 19*u, 17*u, 7*u, paint);
+                    canvas.drawLine(1*u, 19*u, 21*u, 19*u, paint);
+                    canvas.drawLine(1*u, 8*u, 5*u, 5*u, paint);
+                    canvas.drawLine(5*u, 5*u, 8*u, 8*u, paint);
+                    canvas.drawLine(8*u, 8*u, 13*u, 3*u, paint);
+                    canvas.drawLine(13*u, 3*u, 18*u, 6*u, paint);
+                    break;
+                }
+                default: { // Reports
+                    canvas.drawLine(2*u, 20*u, 20*u, 20*u, paint);
+                    canvas.drawRoundRect(3*u, 12*u, 7*u, 19*u, 1*u, 1*u, paint);
+                    canvas.drawRoundRect(9*u, 7*u, 13*u, 19*u, 1*u, 1*u, paint);
+                    canvas.drawRoundRect(15*u, 3*u, 19*u, 19*u, 1*u, 1*u, paint);
+                    break;
+                }
+            }
+            canvas.restore();
+        }
+    }
+
+    private int groupForSection(int section) {
+        if (section == 0) return 0;
+        if (section >= 7) return 1;
+        if (section == 1) return 2;
+        if (section >= 2 && section <= 4) return 3;
+        return 4;
+    }
+
+    private String titleForSection(int section) {
+        String[] titles = {"خانه", "چک‌لیست", "ژورنال معاملاتی", "قوانین ترید",
+                "پوزیشن‌ها", "آمار عملکرد", "تحلیل پیشرفته", "برنامه روزانه", "عادت‌ها", "ورزش"};
+        return section >= 0 && section < titles.length ? titles[section] : "دستیار زندگی و ترید";
+    }
+
+    private void updateNativeNavigation(int section) {
+        currentSection = Math.max(0, Math.min(9, section));
+        if (toolbarTitle != null) toolbarTitle.setText(titleForSection(currentSection));
+        int selected = groupForSection(currentSection);
+        for (int i = 0; i < navContainers.length; i++) {
+            if (navContainers[i] == null) continue;
+            boolean active = i == selected;
+            navLabels[i].setTextColor(active ? Color.rgb(75, 226, 204) : Color.rgb(145, 167, 186));
+            navIcons[i].setActive(active);
+            navContainers[i].setBackground(new RippleDrawable(
+                    ColorStateList.valueOf(Color.argb(55, 55, 214, 190)),
+                    active ? rounded(Color.rgb(27, 65, 68), 14) : null,
+                    rounded(Color.WHITE, 14)));
+            navContainers[i].setSelected(active);
+        }
+        boolean showNativeHome = currentSection == 0 && !showingHomeDetails;
+        boolean showNativePlanner = currentSection == 7 && !showingPlannerDetails;
+        boolean showNativeChecklist = currentSection == 1 && !showingChecklistDetails;
+        boolean showNativeTrading = currentSection == 2 && !showingTradingDetails;
+        boolean showNativeReports = currentSection == 5 && !showingReportsDetails;
+        if (nativeDashboard != null) nativeDashboard.setVisibility(showNativeHome ? View.VISIBLE : View.GONE);
+        if (nativePlannerDashboard != null) nativePlannerDashboard.setVisibility(showNativePlanner ? View.VISIBLE : View.GONE);
+        if (nativeChecklistDashboard != null) nativeChecklistDashboard.setVisibility(showNativeChecklist ? View.VISIBLE : View.GONE);
+        if (nativeTradingDashboard != null) nativeTradingDashboard.setVisibility(showNativeTrading ? View.VISIBLE : View.GONE);
+        if (nativeReportsDashboard != null) nativeReportsDashboard.setVisibility(showNativeReports ? View.VISIBLE : View.GONE);
+        if (web != null) web.setVisibility(showNativeHome || showNativePlanner || showNativeChecklist || showNativeTrading || showNativeReports ? View.GONE : View.VISIBLE);
+    }
+
+    private void updatePlannerDone(String taskKey, boolean checked) {
+        if (web == null || taskKey == null || taskKey.trim().isEmpty() || taskKey.length() > 160) return;
+        String script = "if(window.TraderApp&&typeof window.TraderApp.setPlannerDone==='function')"
+                + "window.TraderApp.setPlannerDone(" + JSONObject.quote(taskKey) + "," + checked + ");";
+        web.evaluateJavascript(script, result -> {
+            if ("false".equals(result)) {
+                if (nativePlannerDashboard != null) nativePlannerDashboard.setDoneState(taskKey, !checked);
+                Toast.makeText(this, "وضعیت فعالیت ذخیره نشد.", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void openPlannerDetails() {
+        showingPlannerDetails = true;
+        updateNativeNavigation(7);
+        if (web != null) web.evaluateJavascript(
+                "if(window.TraderApp)window.TraderApp.navigate(7);var p=document.querySelector('#s7');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});", null);
+    }
+
+    private void openReportsDetails() {
+        showingReportsDetails = true;
+        updateNativeNavigation(5);
+        if (web != null) web.evaluateJavascript(
+                "if(window.TraderApp)window.TraderApp.navigate(5);var p=document.querySelector('#s5');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});", null);
+    }
+
+    private void openNativeTradeDialog() {
+        new NativeTradeEntryDialog(this,
+                (payload, callback) -> saveNativeTrade(payload, callback)).show();
+    }
+
+    private void saveNativeTrade(JSONObject payload, NativeTradeEntryDialog.SaveCallback callback) {
+        if (web == null || payload == null) {
+            callback.onResult(false);
+            return;
+        }
+        String encoded = JSONObject.quote(payload.toString());
+        String script = "if(window.TraderApp&&typeof window.TraderApp.saveTrade==='function')"
+                + "window.TraderApp.saveTrade(JSON.parse(" + encoded + "));else false;";
+        web.evaluateJavascript(script, result -> {
+            boolean saved = "true".equals(result);
+            if (saved) web.evaluateJavascript("if(window.TraderApp)window.TraderApp.syncNative();", null);
+            callback.onResult(saved);
+        });
+    }
+
+    private void openTradingDetails() {
+        showingTradingDetails = true;
+        updateNativeNavigation(2);
+        if (web != null) web.evaluateJavascript(
+                "if(window.TraderApp)window.TraderApp.navigate(2);var p=document.querySelector('#s2');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});", null);
+    }
+
+    private void updateChecklistItem(String groupId, int itemIndex, boolean checked) {
+        if (web == null || groupId == null || !groupId.matches("c[0-5]")
+                || itemIndex < 0 || itemIndex >= 30) return;
+        String script = "if(window.TraderApp&&typeof window.TraderApp.setChecklistItem==='function')"
+                + "window.TraderApp.setChecklistItem('" + groupId + "'," + itemIndex + "," + checked + ");";
+        web.evaluateJavascript(script, result -> {
+            if ("false".equals(result)) {
+                if (nativeChecklistDashboard != null) nativeChecklistDashboard.setItemChecked(groupId, itemIndex, !checked);
+                Toast.makeText(this, "تغییر چک‌لیست ذخیره نشد.", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void openChecklistDetails() {
+        showingChecklistDetails = true;
+        updateNativeNavigation(1);
+        if (web != null) web.evaluateJavascript(
+                "if(window.TraderApp)window.TraderApp.navigate(1);var p=document.querySelector('#s1');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});", null);
+    }
+
+    private void openHomeDetails() {
+        showingHomeDetails = true;
+        updateNativeNavigation(0);
+        if (web != null) web.evaluateJavascript(
+                "var p=document.querySelector('.sleep-panel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});", null);
+    }
+
+    private void navigateToSection(int section) {
+        showingHomeDetails = false;
+        showingPlannerDetails = false;
+        showingChecklistDetails = false;
+        showingTradingDetails = false;
+        showingReportsDetails = false;
+        updateNativeNavigation(section);
+        if (web != null) web.evaluateJavascript(
+                "if(window.TraderApp&&window.TraderApp.navigate)window.TraderApp.navigate(" + section + ")", null);
+    }
+
     @Override
     public void onBackPressed() {
-        if (web.canGoBack()) web.goBack();
+        if (currentSection == 5 && showingReportsDetails) {
+            showingReportsDetails = false;
+            updateNativeNavigation(5);
+            return;
+        }
+        if (currentSection == 2 && showingTradingDetails) {
+            showingTradingDetails = false;
+            updateNativeNavigation(2);
+            return;
+        }
+        if (currentSection == 1 && showingChecklistDetails) {
+            showingChecklistDetails = false;
+            updateNativeNavigation(1);
+            return;
+        }
+        if (currentSection == 7 && showingPlannerDetails) {
+            showingPlannerDetails = false;
+            updateNativeNavigation(7);
+            return;
+        }
+        if (currentSection == 0 && showingHomeDetails) {
+            showingHomeDetails = false;
+            updateNativeNavigation(0);
+            return;
+        }
+        int root = NAV_DESTINATIONS[groupForSection(currentSection)];
+        if (currentSection != root) navigateToSection(root);
+        else if (currentSection != 0) navigateToSection(0);
         else super.onBackPressed();
     }
 
@@ -125,6 +516,51 @@ public class MainActivity extends Activity {
     }
 
     private class Bridge {
+        @JavascriptInterface
+        public void sectionChanged(int section) {
+            runOnUiThread(() -> updateNativeNavigation(section));
+        }
+
+        @JavascriptInterface
+        public void dashboard(String json) {
+            if (json == null || json.length() > 4096) return;
+            runOnUiThread(() -> {
+                if (nativeDashboard != null) nativeDashboard.update(json);
+            });
+        }
+
+        @JavascriptInterface
+        public void planner(String json) {
+            if (json == null || json.length() > 16384) return;
+            runOnUiThread(() -> {
+                if (nativePlannerDashboard != null) nativePlannerDashboard.update(json);
+            });
+        }
+
+        @JavascriptInterface
+        public void reports(String json) {
+            if (json == null || json.length() > 16384) return;
+            runOnUiThread(() -> {
+                if (nativeReportsDashboard != null) nativeReportsDashboard.update(json);
+            });
+        }
+
+        @JavascriptInterface
+        public void trading(String json) {
+            if (json == null || json.length() > 16384) return;
+            runOnUiThread(() -> {
+                if (nativeTradingDashboard != null) nativeTradingDashboard.update(json);
+            });
+        }
+
+        @JavascriptInterface
+        public void checklist(String json) {
+            if (json == null || json.length() > 16384) return;
+            runOnUiThread(() -> {
+                if (nativeChecklistDashboard != null) nativeChecklistDashboard.update(json);
+            });
+        }
+
         @JavascriptInterface
         public String pending() {
             return MtListener.prefs(MainActivity.this).getString("q", "[]");
