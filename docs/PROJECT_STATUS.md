@@ -329,3 +329,15 @@ Validated branch HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d`: JavaScript `47
 - Other audit issues: #49 MT5 event matching/queue reliability; #50 Health Connect pagination/timezone; #51 Native trade validation; #52 unified design/accessibility; #53 PWA cache/offline lifecycle.
 - Device QA remains pending; no screenshots or physical interaction results are claimed.
 - The retired repository Trader-j-p-w-L is excluded from all active product work; final deletion remains a manual owner action in GitHub Settings.
+
+
+## P0 #48 implementation and exact-head validation — 2026-12-06
+
+- Code/test SHA: `ed0fac420df3deb64121e136a4f29011093c3358` on PR #42 branch `feat/native-ux-finalization`.
+- Auto Journal now requires explicit consent; new installs and legacy preferences without the marker are OFF. Listener permission alone cannot enable ingestion.
+- Disabling ingestion preserves the stored notification queue. Queue clearing is a separate confirmation-gated Native Settings action showing the count and irreversible warning.
+- Native Settings now shows listener permission, Auto Journal state, stored notification count and latest received timestamp. Opening Settings refreshes the snapshot.
+- CI: JS #47639633355 PASS; Android Debug/JUnit/APK #47639633390 PASS; Web PWA #47639633382 PASS; CodeQL #47639633389 PASS.
+- Test artifact #15982494991; SHA-256 `8da572abeaf62b8945e35a5a7261db5fceba5974a7a9869dc05fb8d846b1f14c`; expires 2026-12-20. Not a public release.
+- Issue #48 and PR #42 remain open pending physical-device QA and owner review. No fresh-install/upgrade/restart/permission round-trip test was performed on the Samsung Galaxy A53 in this session.
+- Next priority: Issue #49, hardening MT5 package allowlisting, stable dedupe, persistence failures and ambiguous position matching.

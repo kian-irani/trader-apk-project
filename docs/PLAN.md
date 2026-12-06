@@ -1007,24 +1007,32 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 
 ## اجرای P0 #48 — Auto Journal opt-in و حفاظت از صف
 
-- [ ] مقدار پیش‌فرض Auto Journal در Android، WebView و مسیر Listener برای نصب تازه خاموش باشد؛ نصب‌های موجود بدون opt-in صریح نیز خاموش بمانند.
-- [ ] خاموش‌کردن ingestion فقط دریافت رویدادهای جدید را متوقف کند و هیچ‌یک از رکوردهای pending را حذف نکند.
-- [ ] پاک‌کردن صف فقط از طریق اقدام جداگانه، صریح و تأییدشده کاربر با نمایش تعداد رکوردها و هشدار انجام شود.
-- [ ] وضعیت مجوز Notification Listener، وضعیت Auto Journal، تعداد صف و آخرین اعلان دریافتی مستقل و قابل مشاهده باشد.
-- [ ] تست‌های regression برای fresh install default-off، ماندگاری پس از restart، مجوز فعال با سوییچ خاموش، خاموش‌کردن با صف غیرخالی و پاک‌سازی تأییدشده اضافه شوند.
-- [ ] سیاست opt-in، مهاجرت تنظیمات قدیمی و نگهداری داده در مستندات حریم خصوصی/راهنمای کاربر ثبت شود.
-- [ ] JavaScript، Android unit tests، Debug APK، Web PWA و CodeQL روی HEAD نهایی PR اجرا و نتیجه دقیق ثبت شود.
+- [x] مقدار پیش‌فرض Auto Journal در Android، WebView و مسیر Listener برای نصب تازه خاموش باشد؛ نصب‌های موجود بدون opt-in صریح نیز خاموش بمانند.
+- [x] خاموش‌کردن ingestion فقط دریافت رویدادهای جدید را متوقف کند و هیچ‌یک از رکوردهای pending را حذف نکند.
+- [x] پاک‌کردن صف فقط از طریق اقدام جداگانه، صریح و تأییدشده کاربر با نمایش تعداد رکوردها و هشدار انجام شود.
+- [x] وضعیت مجوز Notification Listener، وضعیت Auto Journal، تعداد صف و آخرین اعلان دریافتی مستقل و قابل مشاهده باشد.
+- [x] تست‌های regression برای fresh install default-off، ماندگاری پس از restart، مجوز فعال با سوییچ خاموش، خاموش‌کردن با صف غیرخالی و پاک‌سازی تأییدشده اضافه شوند.
+- [x] سیاست opt-in، مهاجرت تنظیمات قدیمی و نگهداری داده در مستندات حریم خصوصی/راهنمای کاربر ثبت شود.
+- [x] JavaScript، Android unit tests، Debug APK، Web PWA و CodeQL روی HEAD نهایی PR اجرا و نتیجه دقیق ثبت شود.
 
 **مسیرهای بررسی‌شده:** `MainActivity.java`، `MtListener.java`، Web canonical assets و Android asset mirror، تست‌های Android/JS، Settings dashboard و مستندات Privacy/Features.
 
 **معیار Done:** هیچ اعلان MT5 پیش از opt-in صریح جمع‌آوری نشود؛ OFF کردن سوییچ داده صف را از بین نبرد؛ پاک‌سازی فقط با تأیید مستقل کاربر باشد؛ تمام تست‌ها و CI مرتبط روی SHA دقیق PASS شوند.
 
-## Handoff نهایی نشست — 2026-12-06
+
+**نتایج اعتبارسنجی کد روی SHA `ed0fac420df3deb64121e136a4f29011093c3358`:** JavaScript #47639633355 PASS؛ Android Debug/JUnit/APK #47639633390 PASS؛ Web PWA #47639633382 PASS؛ CodeQL #47639633389 PASS. Artifact آزمایشی #15982494991 با digest `sha256:8da572abeaf62b8945e35a5a7261db5fceba5974a7a9869dc05fb8d846b1f14c`.
+
+- [ ] QA واقعی روی Samsung Galaxy A53: نصب تازه، ارتقا از نسخه قبلی، خاموش‌بودن پیش‌فرض، مجوز Listener با سوییچ خاموش، روشن/خاموش‌کردن، حفظ صف پس از restart و پاک‌سازی فقط با تأیید. این مرحله در اختیار مالک محصول است.
+
+## Handoff نهایی نشست — 2026-12-06 · P0 #48
 
 - تنها مخزن توسعه: `kian-irani/trader-apk-project`.
-- مخزن `Trader-j-p-w-L` بازنشسته و خارج از توسعه/CI/انتشار است؛ حذف Repository به‌دلیل نبود عملیات delete در اتصال GitHub باید توسط مالک در GitHub Settings انجام شود.
-- PR #42 باز و ادغام‌نشده است؛ شاخه `feat/native-ux-finalization`.
-- HEAD در زمان گزارش: `b95b02673eff04d8c214f5df215eb264f131b400`.
-- اصلاح UX-SLEEP-01 و regression test در PR موجود است؛ CI نهایی روی HEAD گزارش‌شده سبز است؛ QA واقعی گوشی باقی است.
-- اولویت بعدی بدون تغییر: Issue #48 (P0)؛ پیش از انتشار عمومی، Auto Journal باید صریحاً opt-in شود و صف pending با خاموش‌کردن سوییچ حفظ شود.
-- تمام یافته‌ها و راهکارها در گزارش ممیزی ثبت شده‌اند؛ از شروع دوباره بررسی صفر خودداری کن و از همین گزارش/Issueها ادامه بده.
+- PR #42 همچنان باز و ادغام‌نشده است؛ شاخه `feat/native-ux-finalization` و base برابر `main` با SHA `29318e9f068b1bf5799a5e889869e4fac542a417`.
+- آخرین کد P0 #48 که تست شده: `ed0fac420df3deb64121e136a4f29011093c3358`. پس از آن فقط همگام‌سازی مستندات انجام شده است.
+- P0 #48: Auto Journal در نصب تازه خاموش است؛ مقدار قدیمی بدون consent marker نیز خاموش می‌ماند؛ دریافت نیازمند مجوز Listener و رضایت صریح است؛ OFF کردن صف را تغییر نمی‌دهد؛ پاک‌سازی فقط با اقدام جداگانه و تأیید شمارش‌دار انجام می‌شود.
+- وضعیت Native Settings: مجوز Listener، وضعیت Auto Journal، تعداد اعلان‌های ذخیره‌شده و آخرین زمان دریافت مستقل نمایش داده می‌شوند.
+- CI روی SHA کد `ed0fac420df3deb64121e136a4f29011093c3358`: JS #47639633355 PASS؛ Android Debug/JUnit/APK #47639633390 PASS؛ Web PWA #47639633382 PASS؛ CodeQL #47639633389 PASS.
+- APK artifact آزمایشی #15982494991، SHA-256 `8da572abeaf62b8945e35a5a7261db5fceba5974a7a9869dc05fb8d846b1f14c`، انقضا 2026-12-20T10:41:40Z. این artifact انتشار Preview/Production نیست.
+- Issue #48 برای QA واقعی گوشی و ادغام PR باز می‌ماند. تست نصب/ارتقا، restart، مجوزها و پاک‌سازی روی Samsung Galaxy A53 هنوز توسط مالک محصول انجام نشده است.
+- اولویت بعدی پس از این فاز: Issue #49 (MT5 ingestion، dedupe و تطبیق رویدادها). سپس #50 تا #53 طبق ترتیب backlog.
+- هیچ Preview یا Production release در این نشست منتشر نشده است.

@@ -428,3 +428,15 @@ The sleep-navigation static assertions initially produced two false failures bec
 The audit identified P0/P1/P2 issues #48–#53. In particular, P0 #48 (Auto Journal default-on and pending queue deletion when disabled) must be fixed before public distribution.
 
 No physical-device visual QA, permission round-trip QA, or long-run alarm/notification QA was performed in this session.
+
+
+## P0 #48 — Auto Journal consent and queue safety — exact code-head validation
+
+Validated code SHA `ed0fac420df3deb64121e136a4f29011093c3358` on PR #42:
+- JavaScript Tests run `47639633355` — PASS, including static regressions for consent gating, queue preservation, explicit clearing and Web/Android asset parity.
+- Android Debug/JUnit/APK run `47639633390` — PASS, including AutoJournalSettings policy tests.
+- Web PWA Validation run `47639633382` — PASS.
+- CodeQL run `47639633389` — PASS for Java/Kotlin and JavaScript/TypeScript.
+- Test APK artifact `15982494991`; SHA-256 `8da572abeaf62b8945e35a5a7261db5fceba5974a7a9869dc05fb8d846b1f14c`; expires `2026-12-20T10:41:40Z`.
+
+The artifact is a CI Debug APK only, not a Preview or Production release. Physical-device QA for fresh install/upgrade, restart persistence, permission/switch independence and explicit queue clearing remains pending on the owner's Samsung Galaxy A53.

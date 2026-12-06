@@ -2,6 +2,16 @@
 
 All notable project changes are recorded here. Preview builds are not production-signed releases.
 
+## [Unreleased]
+
+### Fixed
+- MT5 Auto Journal now requires explicit user consent; fresh installs and legacy preferences without a consent marker default to OFF.
+- Disabling Auto Journal preserves previously stored notifications; queue deletion requires a separate count-aware confirmation.
+- Native Settings displays independent Listener/Auto Journal state, stored notification count and latest receive time.
+
+### Validation
+- P0 #48 code SHA `ed0fac420df3deb64121e136a4f29011093c3358` passed JavaScript, Android Debug/JUnit/APK, Web PWA and CodeQL workflows. Device QA remains pending.
+
 ## [0.26.0-preview.1] — 2026-12-05
 
 ### Added

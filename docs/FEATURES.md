@@ -163,3 +163,13 @@ CI on HEAD `e354f340...`: JavaScript, Android Debug, Web PWA and CodeQL all PASS
 - The sleep entry form remains WebView-backed and includes date, bedtime, wake time, reminder, quality and notes controls with manual save/start/wake handlers.
 - `MainActivity.openSleepSettings()` previously called `navigateToSection(0)`, which reset `showingHomeDetails` and kept the editable WebView hidden behind Native Home. This route is fixed in PR #42 by setting the detail state and calling `updateNativeNavigation(0)` before scrolling to `.sleep-panel`.
 - Static regression assertions now cover the navigation state and sleep control wiring. The assertions have not yet been executed on the newest commit; CI and physical-device verification remain pending.
+
+
+## MT5 Auto Journal consent hardening — P0 #48
+
+- **Implemented in open PR #42:** fresh installs default OFF; a separate consent marker is required alongside the enabled preference.
+- Legacy `auto_journal=true` without the marker is treated as not opted in because earlier versions could write that preference during WebView startup.
+- Android Notification Listener permission and the Auto Journal switch are independent gates.
+- Turning Auto Journal off stops new ingestion and preserves stored notifications.
+- Native Settings reports listener permission, Auto Journal state, stored queue count and latest received time; queue deletion is a separate confirmation-gated action.
+- JavaScript, Android JUnit/APK, Web PWA and CodeQL all passed on code SHA `ed0fac420df3deb64121e136a4f29011093c3358`. Physical-device QA remains pending.
