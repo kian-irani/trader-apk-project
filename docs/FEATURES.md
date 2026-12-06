@@ -100,3 +100,15 @@
 | Device QA | باز | نصب/ارتقا، حفظ داده، RTL، Back/Bottom navigation و تعامل فرم باید روی گوشی واقعی بررسی شوند |
 
 PR #42 هنوز Open و merge نشده است. CI سبز به کد/تست SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f` تعلق دارد؛ تغییرات مستنداتی بعدی CI مستقل ندارند. این قابلیت‌ها تا ادغام PR و QA، جزو نسخه منتشرشده محسوب نمی‌شوند.
+
+
+## New requested capabilities — planned
+
+| Capability | Status | Tracking |
+|---|---|---|
+| First-run welcome and resumable setup wizard | Planned | Issue #44 |
+| Dedicated Settings screen and permission center | Planned | Issue #44 |
+| MT5 auto-journal control discoverable in Settings | Existing listener/parser; UI relocation and status UX planned | Issue #45 |
+| Health Connect sleep-session import | Not implemented; manual logging remains available | Issue #46 |
+
+Health Connect must be optional and read-only for sleep. Imported sessions require provenance and deduplication; sleep quality/notes remain self-reported. Permission denied/provider unavailable must not break manual sleep logging.
