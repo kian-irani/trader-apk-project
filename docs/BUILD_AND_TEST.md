@@ -309,3 +309,14 @@ The branch received documentation-only commits after that validated code/test HE
 - PR #43 documentation merge is the single commit missing from the PR branch, but it changed nine documents also edited on the feature branch. Content-level reconciliation is required; do not force-update or merge blindly.
 - Native journal save navigation regression was fixed: successful save preserves the Trading destination instead of triggering the initial full sync and resetting to Home.
 - Physical-device install/upgrade, data preservation, RTL, bottom/back navigation and journal-entry interaction remain untested. Do not claim device QA or publish a Preview until the branch is reconciled, CI reruns and owner device QA is recorded.
+
+
+## Native UX PR #42 — synchronized branch validation
+
+- Validated PR head: `96300061adc0277c7cafad8306c874a81fea3e61`.
+- JavaScript Tests run `47628457273` — PASS.
+- Android Debug run `47628457253` — PASS; JUnit and APK build completed.
+- Web PWA Validation run `47628457366` — PASS.
+- CodeQL run `47628457260` — PASS for Java/Kotlin and JavaScript/TypeScript.
+- Android test artifact: `TraderJournal-APK`, ID `15978666448`, run `47628457253`, expiration `2026-12-20T08:33:53Z`, archive digest `sha256:b5808e1a6f16626ec33d373b47242c4f03bd26981a787296c94c980bc54ad387`.
+- Artifact is for physical-device testing only; it is not a published Preview or Production release. Device QA remains open.
