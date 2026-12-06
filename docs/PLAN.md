@@ -72,12 +72,16 @@
 - [x] نسخه یا Tag منتشرشده هرگز بازنویسی نشود؛ شکست انتشار یعنی فاز باز می‌ماند و علت/اقدام بعدی ثبت می‌شود.
 - [x] راهنمای قابل استفاده مجدد در `.github/skills/github-project-phase-delivery/SKILL.md` نگهداری شود؛ ایجنت‌ها باید آن را پیش از اجرای کار GitHub بخوانند.
 
-### 9) گزارش پیشرفت و بازبینی مستمر
-- [x] پس از **هر تسک واقعاً تکمیل‌شده**، گزارش کوتاه فارسی در گفت‌وگو ارائه شود؛ سپس در صورت نبود مانع واقعی، بدون انتظار برای پاسخ کاربر ادامه یابد.
-- [x] پس از تکمیل هر فاز، گزارش مستقل شامل دامنه انجام‌شده، Commit/PR، نتایج CI، نسخه منتشرشده و بدهی‌های باقی‌مانده ارائه شود.
-- [x] ابتدای هر چرخه ادامه، تسک‌های باز همین Plan و Master Roadmap با وضعیت کد و CI تطبیق داده شوند؛ تسک‌های منسوخ اصلاح و موارد جاافتاده اضافه شوند.
-- [x] هر مشکل جدید باید در مستندات فنی ثبت و به یک یا چند تسک قابل‌اجرا با معیار پذیرش، فایل‌های درگیر و تست مشخص تبدیل شود.
-- [x] گزارش زمان‌بندی‌شده در پس‌زمینه ممکن نیست؛ گزارش‌ها در نقاط مرزی کار (هر ۳ تسک/پایان فاز) ارائه می‌شوند و برای ادامه پاسخ کاربر لازم نیست، مگر مانع واقعی یا تصمیم محصولی برگشت‌ناپذیر وجود داشته باشد.
+### 9) گزارش پس از هر تسک و بازبینی مستمر
+- [x] **پس از هر تسک واقعاً تکمیل‌شده، بلافاصله گزارش فارسی مستقل** ارائه شود؛ شامل نتیجه، Commit SHA، تست/CI، PR و محدودیت باقی‌مانده. گزارش سه‌تسکی جای گزارش تک‌تسک را نمی‌گیرد.
+- [x] پس از هر **۳ تسک تکمیل‌شده یا پایان هر فاز، هرکدام زودتر رخ دهد**، پیش از شروع تسک بعدی، همگام‌سازی کامل مستندات پروژه انجام شود.
+- [x] همگام‌سازی کامل باید دست‌کم این اسناد را بررسی کند: `docs/PLAN.md`، `docs/MASTER_ROADMAP.md`، `docs/PROJECT_STATUS.md`، `docs/FEATURES.md`، `docs/ARCHITECTURE.md`، `docs/BUILD_AND_TEST.md`، README اصلی و ترجمه‌ها، `CHANGELOG.md`، Release Notes و اسناد Data Model/User Guide/Privacy و Workflowهای مرتبط. هر سند متأثر باید اصلاح شود؛ سند بدون تغییر نیز با دلیل در handoff فهرست شود.
+- [x] در این بازبینی، تیک‌ها، قابلیت واقعی، تست‌شمار، SHA، PR، run/job/artifact، نسخه، checksum و لینک‌ها فقط با شواهد زنده سورس و GitHub Actions تطبیق داده شوند؛ ادعای قدیمی/نامعتبر اصلاح شود.
+- [x] پس از همگام‌سازی، Commit مستندات ثبت و گزارش شامل فهرست اسناد بررسی/تغییریافته و SHA ارائه شود.
+- [x] پس از تکمیل هر فاز، گزارش مستقل شامل دامنه انجام‌شده، Commit/PR، نتایج CI روی head نهایی و main، نسخه Preview، checksum و بدهی‌های باقی‌مانده ارائه شود.
+- [x] ابتدای هر ادامه، تسک‌های باز Plan و Master Roadmap با سورس، تست، PR و Actions تطبیق داده شوند؛ تسک‌های منسوخ اصلاح و موارد جاافتاده اضافه شوند.
+- [x] هر مشکل جدید باید در سند فنی ثبت و به تسک قابل‌اجرا با معیار پذیرش، فایل‌های درگیر و تست مشخص تبدیل شود.
+- [x] گزارش پس‌زمینه/زمان‌بندی‌شده ادعا نمی‌شود؛ گزارش‌ها در مرز هر تسک، هر سه تسک و پایان فاز در جریان کار ارائه می‌شوند و ادامه بدون انتظار برای پاسخ کاربر انجام می‌شود، مگر مانع واقعی یا تصمیم برگشت‌ناپذیر وجود داشته باشد.
 
 ### 10) چک‌لیست اجباری قبل از Commit و ادغام
 - [ ] Plan به‌روز و معیار پذیرش روشن است.
@@ -326,7 +330,7 @@
 - [x] افزودن تست‌های Workouts به GitHub Actions در `.github/workflows/javascript-tests.yml`.
 - [x] **PHASE 07.1 — قرارداد داده و اعتبارسنجی:** اصلاح اعتبارسنجی تاریخ در `workouts.js`؛ فقط تاریخ تقویمی واقعی ISO `YYYY-MM-DD` پذیرفته شود؛ تست leap-year، ماه/روز نامعتبر.
 - [x] **PHASE 07.2 — اتصال مدل به رابط:** صفحه `s9`، ناوبری «ورزش»، کاتالوگ حرکت‌ها، برنامه هفتگی قدرتی، ثبت جلسه قدرتی/هوازی/پیاده‌روی، خلاصه ۷روزه و تاریخچه در `index.html` + `workout-ui.js` اضافه شدند؛ ۸ تست ورودی UI در `tests/workout-ui.js` به CI متصل‌اند. CI روی head `de520cdda63b287ecb4e0458c7991ca93f051def` سبز است: JavaScript run `47578635226` PASS؛ Android Debug run `47578635210` PASS؛ CodeQL دو زبان run `47578635219` PASS. حذف‌ها با تأیید دومرحله‌ای دکمه انجام می‌شوند؛ از `window.confirm` استفاده نمی‌شود چون `MainActivity` در `WebChromeClient`، `onJsConfirm` را پیاده نکرده است. ثبت فعالیت فقط با اقدام کاربر انجام می‌شود. Device QA تعاملی/دستگاه واقعی در PHASE 24 باز است و انجام‌شده اعلام نمی‌شود.
-- [ ] **PHASE 07.3 — ذخیره‌سازی محلی (بازبینی‌شده؛ کد پیاده‌سازی شده، منتظر CI سبز و ادغام):** ماژول `workout-store.js` باید از `web/` به‌عنوان منبع canonical بارگذاری و از `workout-ui.js` واقعاً فراخوانی شود؛ صرف وجود ماژول مستقل یا تست آن کافی نیست. سه Store `exercises`، `workoutPlans` و `workoutSessions` باید به‌صورت یک snapshot اعتبارسنجی/نرمال و با نسخه Schema ذخیره شوند. خطای JSON خراب، نسخه آینده، داده نامعتبر، ارجاع یتیم، quota و rollback باید بدون پاک‌کردن داده قبلی مدیریت شوند.
+- [ ] **PHASE 07.3 — ذخیره‌سازی محلی (کد و تست پیاده‌سازی شده؛ CI چهارگانه سبز روی head فعلی، منتظر ادغام PR):** ماژول `workout-store.js` باید از `web/` به‌عنوان منبع canonical بارگذاری و از `workout-ui.js` واقعاً فراخوانی شود؛ صرف وجود ماژول مستقل یا تست آن کافی نیست. سه Store `exercises`، `workoutPlans` و `workoutSessions` باید به‌صورت یک snapshot اعتبارسنجی/نرمال و با نسخه Schema ذخیره شوند. خطای JSON خراب، نسخه آینده، داده نامعتبر، ارجاع یتیم، quota و rollback باید بدون پاک‌کردن داده قبلی مدیریت شوند.
   - [ ] افزودن `web/workout-store.js` و آینه‌سازی خودکار آن در `app/src/main/assets/` از طریق `scripts/sync_web_to_android.py`؛ به‌روزرسانی FILES و cache فایل‌های Service Worker.
   - [ ] اتصال `WorkoutUI.init` به `WorkoutStore.load/save`؛ حذف خواندن/نوشتن مستقل و غیراتمی سه کلید از `sto` و جلوگیری از هرگونه overwrite در صورت load error.
   - [ ] حفظ سازگاری داده‌های موجود بدون schema version با مهاجرت یک‌باره و قابل rollback؛ عدم حذف کلیدها یا تغییر معنای داده قبلی.
@@ -524,12 +528,12 @@
 
 ## وضعیت نشست و تحویل به ایجنت بعدی
 
-- **آخرین main مبنای PR:** `53a0e5abf8a6df9ccee90bf2e222bce66c5e51bc`; PR #37 مستندات Deploy با موفقیت ادغام شد.
-- **شاخه فعال:** `feat/phase07-workout-storage-integration`.
-- **PR فعال:** #38 — https://github.com/kian-irani/trader-apk-project/pull/38 ؛ head کد `bdb859708440e6dd900469a8a62c81a3f53a1e91` (Plan update بعدی head را تغییر می‌دهد)؛ ۱۳ فایل کد/تست/CI تغییر کرده؛ mergeable=true؛ PR باز و ادغام‌نشده است.
-- **تغییرات PHASE 07.3:** ماژول canonical `web/workout-store.js` با schema version 1، migration از کلیدهای قبلی، validation ارجاع‌ها، write-ahead journal، rollback و recovery اضافه شد. UI اکنون از repository استفاده می‌کند و دیگر سه Store را مستقل نمی‌نویسد. فایل به Android mirror و Service Worker اضافه شد.
-- **تست‌های جدید:** `tests/workout-store.js` برای migration، invalid JSON/shape، duplicate ID، dangling reference، نسخه آینده، quota rollback، بازیابی journal و repository adapter؛ static assertions برای script order، cache و parity؛ JavaScript CI اجرای این suite را اضافه کرد.
-- **وضعیت اعتبارسنجی PR38 در head `bdb859708440e6dd900469a8a62c81a3f53a1e91`:** JavaScript run `47586794331` PASS؛ Android Debug run `47586794340` PASS؛ Web PWA run `47586794274` PASS؛ CodeQL run `47586794307` در زمان آخرین بررسی In Progress. سه اجرای قبلی head قبل از اصلاح recovery نیز موفق بودند و جایگزین head فعلی نیستند. تا پایان CodeQL و بررسی وضعیت نهایی PR هیچ checkbox تکمیل نشود.
-- **محدودیت Backup:** کلیدهای ورزش و schema هنوز در Backup allowlist نیستند؛ PHASE 07.4 باز و مانع انتشار Preview فاز 07 است.
-- **محدودیت QA:** Device QA روی Android و نصب/آفلاین PWA هنوز انجام نشده است.
-- **اقدام دقیق بعدی:** پس از ثبت این Plan update، head جدید PR38 و CodeQL را دوباره بررسی کن؛ در صورت سبز بودن همه checkهای آخرین head، PR را ادغام و CI روی main را تأیید کن. سپس PHASE 07.4: Backup/Restore امن با سازگاری backup قدیمی و تأیید سازگار با WebView.
+- **ترتیب شروع اجباری:** در این نشست `AGENTS.md` و `.github/skills/github-project-phase-delivery/SKILL.md` خوانده و هر دو برای الزام گزارش تک‌تسک و همگام‌سازی کامل اسناد پس از ۳ تسک/پایان فاز اصلاح شدند.
+- **شاخه کاری:** `feat/phase07-workout-storage-integration`.
+- **PR فعال:** #38 — https://github.com/kian-irani/trader-apk-project/pull/38 ؛ آخرین head کد/تست قبل از به‌روزرسانی اسناد: `4f6c6566549b330ee705eed47351bda09db33745`؛ PR باز و mergeable=true.
+- **PHASE 07.3:** کد canonical `web/workout-store.js`، repository integration در `workout-ui.js`، mirror اندروید، Service Worker cache، تست‌های storage و static assertions پیاده‌سازی شده‌اند. ۱۶ سناریوی تست ذخیره‌سازی در `tests/workout-store.js` پوشش داده شده است.
+- **CI روی head کد/تست `4f6c6566549b330ee705eed47351bda09db33745`:** JavaScript run `47587359391` PASS؛ Android Debug run `47587359388` PASS؛ Web PWA run `47587359389` PASS؛ CodeQL run `47587359364` PASS (Java/Kotlin و JavaScript/TypeScript). PR #38 هنوز ادغام نشده؛ پس از هر commit مستنداتی جدید، checkهای head نهایی باید دوباره تأیید شوند.
+- **تغییرات سیاستی این نشست:** گزارش بلافاصله بعد از هر تسک؛ گزارش تجمیعی پس از هر سه تسک؛ همگام‌سازی کامل اسناد بعد از هر سه تسک یا پایان فاز، هرکدام زودتر؛ گزارش Commit اسناد و فهرست فایل‌ها؛ پایان نشست فقط با handoff دقیق و بدون تغییرات uncommitted.
+- **PHASE 07.4:** هنوز شروع نشده است؛ کلیدهای ورزش و schema در Backup allowlist نیستند. پس از ادغام 07.3، تسک Backup/Restore امن با legacy compatibility، validation کامل، import اتمیک و rollback باید در شاخه مستقل آغاز شود.
+- **QA باقی‌مانده:** تعامل واقعی روی Android/WebView و تست نصب/آفلاین PWA؛ Device QA را تا اجرای واقعی Done اعلام نکن.
+- **اقدام دقیق بعدی:** دریافت وضعیت CI برای آخرین head پس از مستندات، ادغام PR38 فقط در صورت سبز بودن تمام checkهای الزامی، بررسی CI روی main و ثبت SHA/run/artifact؛ سپس شروع PHASE 07.4 طبق Plan.
