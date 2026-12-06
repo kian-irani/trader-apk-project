@@ -1,5 +1,14 @@
 # وضعیت فعلی پروژه
 
+## ادامه PHASE 29 — 2026-12-06
+- شاخه کاری: `feat/native-ux-finalization`؛ PR #42 باز است و هنوز ادغام نشده.
+- آخرین تغییرات ثبت‌شده: Native-first navigation/trading entry، اصلاح تست‌های JS، حذف الحاق payloadهای Planner/Checklist/Trade به JavaScript source و همگام‌سازی canonical web asset با Android mirror.
+- روی commit `410598e18f23f6cbbc07f0f6c1837800ed48c7dc`: Web PWA و JavaScript PASS؛ Android Debug و CodeQL در لحظه ثبت Plan در حال اجرا بودند. CodeQL قبلی سه هشدار High XSS داده بود؛ رفع ساختاری در حال اعتبارسنجی است و تا PASS اسکن جدید، امنیت این مسیر نهایی محسوب نمی‌شود.
+- Android Debug run قبلی `47596631430` پس از rerun موفق شد؛ شکست اول فقط به HTTP 429 از Maven Central مربوط بود.
+- تست فیزیکی گوشی توسط مالک محصول انجام نشده است. APK ساخته‌شده از PR artifact است و Preview انتشار عمومی/نهایی محسوب نمی‌شود.
+- مانع ادغام: تمام checkهای PR از جمله CodeQL باید روی آخرین head موفق باشند.
+
+
 آخرین بازبینی مستندات: 2026-12-06
 
 ## خلاصه
