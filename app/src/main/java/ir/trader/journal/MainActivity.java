@@ -525,6 +525,7 @@ public class MainActivity extends Activity {
         showingChecklistDetails = false;
         showingTradingDetails = false;
         showingReportsDetails = false;
+        if (section == 10) refreshNativeSettingsDashboard();
         updateNativeNavigation(section);
         if (web != null) web.evaluateJavascript(
                 "if(window.TraderApp&&window.TraderApp.navigate)window.TraderApp.navigate(" + section + ")", null);

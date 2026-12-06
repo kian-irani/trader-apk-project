@@ -412,6 +412,8 @@ assert.match(webHtml, /const GROUPS=.*name:'تنظیمات',sections:\[10\]/,
   'Settings must have its own top-level navigation group');
 assert.match(androidShell, /settingsButton\.setOnClickListener\(v -> navigateToSection\(10\)\)/,
   'Native toolbar must provide a direct Settings entry point');
+assert.match(androidShell, /if \(section == 10\) refreshNativeSettingsDashboard\(\)/,
+  'opening Native Settings must refresh the current permission and MT5 queue state');
 assert.match(androidShell, /public boolean notificationsAllowed\(\)/,
   'Settings must read the real Android notification permission state');
 assert.match(androidShell, /public void setAutoJournalEnabled\(boolean enabled\)/,
