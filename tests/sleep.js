@@ -71,6 +71,13 @@ test('preserves legacy imported sessions without offsets but marks them for revi
  const entry=S.normalizeEntry(legacy);
  return !!entry&&entry.legacyTimeMapping===true&&entry.timeZone==='legacy-assumed-Asia/Tehran'&&entry.durationMinutes===480;
 });
+test('flags old Tehran-mapped records even when their source offsets were stored',()=>{
+ const legacy={bedtime:1380,wakeTime:420,quality:null,source:'health_connect',sourceId:'legacy-with-offsets',
+ startEpochMs:Date.parse('2026-12-05T18:00:00Z'),endEpochMs:Date.parse('2026-12-06T02:00:00Z'),
+ startOffsetSeconds:12600,endOffsetSeconds:12600,timeZone:'Asia/Tehran'};
+ const entry=S.normalizeEntry(legacy);
+ return !!entry&&entry.legacyTimeMapping===true&&entry.timeZone==='recorded-offsets';
+});
 test('preserves actual duration across spring DST offset change',()=>{
  const row={sourceId:'dst-spring',startEpochMs:Date.parse('2026-03-29T00:30:00Z'),endEpochMs:Date.parse('2026-03-29T02:30:00Z'),startOffsetSeconds:3600,endOffsetSeconds:7200};
  const mapped=S.mapHealthConnectSession(row),entry=mapped&&S.normalizeEntry({...mapped,source:'health_connect'});
