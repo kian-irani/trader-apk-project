@@ -93,7 +93,7 @@ public class MtListener extends NotificationListenerService {
         // as seen while losing its journal payload.
         boolean committed = store.edit().putString("q", nextQueue.toString())
                 .putString("seen", seen.toString()).commit();
-        return committed ? MtQueuePolicy.AppendResult.ADDED : MtQueuePolicy.AppendResult.STORAGE_FAILURE;
+        return MtQueuePolicy.fromCommit(committed);
     }
 
     private static boolean contains(JSONArray values, String expected) {
