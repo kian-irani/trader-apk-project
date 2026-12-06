@@ -142,12 +142,12 @@ The app is intended to remain useful without a donation. If you choose to suppor
 Web/PWA is deferred and is not part of the Native Android product roadmap. Existing `web/` and WebView assets are legacy references only; no new product capability will be built on them.
 
 
-Latest preview: [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1) · [Download APK](https://github.com/kian-irani/trader-apk-project/releases/download/v0.7.0-preview.1/app-debug.apk).
+Latest legacy Hybrid preview (not Native): [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1) · [Download APK](https://github.com/kian-irani/trader-apk-project/releases/download/v0.7.0-preview.1/app-debug.apk).
 
 
 ## Native Android migration status
 
-[PR #42](https://github.com/kian-irani/trader-apk-project/pull/42) adds partial native screens but still depends on WebView for important flows. Direct merge is paused until NATIVE-01 audits what can be reused. No claim of full Native completion or device QA is made.
+[PR #42](https://github.com/kian-irani/trader-apk-project/pull/42) adds partial Native screens but still depends on WebView for important flows. ADR-0001 (NATIVE-01) is complete; direct merge is not planned. Only independently testable logic may be transferred selectively. No claim of full Native completion or device QA is made.
 
 
 ## Reliable long-running development workflow

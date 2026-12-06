@@ -24,11 +24,11 @@
 
 **وضعیت کاربران و داده:** در حال حاضر کاربر فعال یا داده عملیاتی وجود ندارد. بنابراین پروژه می‌تواند با رویکرد Greenfield به معماری Native منتقل شود؛ حفظ سازگاری با LocalStorage/SharedPreferences و مهاجرت داده‌های آزمایشی WebView شرط پذیرش نیست. منطق تجاری قبلی فقط پس از ممیزی و تست می‌تواند بازاستفاده شود؛ UI وب مبنای انتقال نیست. دیتابیس Native از ابتدا طراحی می‌شود، اما schema versioning و Backup/Restore معتبر از اولین نسخه الزامی است.
 
-**پشته پیشنهادی:** Kotlin-first، Jetpack Compose، Navigation بومی، Room، DataStore و لایه‌های Presentation/Domain/Data؛ نسخه دقیق ابزارها و کتابخانه‌ها در NATIVE-01 و بر اساس Gradle/AGP/JDK/SDK واقعی تثبیت می‌شود.
+**پشته مصوب:** Kotlin-first، Jetpack Compose، Navigation بومی، Room، DataStore و لایه‌های Presentation/Domain/Data؛ نسخه‌های Toolchain و مرزهای معماری در ADR-0001 (NATIVE-01) ثبت و تأیید شده‌اند.
 
 **اصول:** Local-first/Offline-first؛ فارسی/RTL درجه‌یک؛ مجوزها با توضیح و در زمان نیاز؛ بدون Backend/Cloud Sync/حساب آنلاین در MVP؛ اتصال MT5 فقط‌خواندنی و بدون ارسال یا تغییر سفارش.
 
-**PRهای Hybrid:** PR #42 و #23 مسیر نهایی معماری نیستند. ادغام مستقیم تا ممیزی NATIVE-01 متوقف است؛ فقط اجزای مستقل و مفید پس از بررسی انتخابی منتقل می‌شوند.
+**PRهای Hybrid:** ممیزی NATIVE-01 تکمیل شده است. PR #42 و #23 همچنان مقصد معماری نیستند و ادغام مستقیم نمی‌شوند؛ فقط اجزای مستقل مطابق ADR-0001 به‌صورت انتخابی منتقل خواهند شد.
 
 
 محصول باید به کاربر کمک کند به‌موقع بیدار شود و بخوابد، برنامه روزانه داشته باشد، ورزش کند، آب و تغذیه را پیگیری کند، مطالعه را به عادت تبدیل کند، کارها و رویدادها را فراموش نکند، هزینه‌ها را ثبت کند، زمان را مدیریت کند، معاملات را منظم انجام دهد، قوانین ریسک را رعایت کند، ژورنال را تا حد امکان خودکار ثبت کند و عملکرد زندگی و ترید را روزانه و هفتگی ارزیابی کند.
@@ -416,7 +416,7 @@ All development phases use the Resilient Task Execution Protocol (RTEP), documen
 
 ## PHASE 29 — Comprehensive Native Android Application | P0 — Active
 
-هدف این فاز ساخت اپلیکیشن جامع Native Android است؛ نه افزودن صفحات Native در کنار WebView. پشته هدف Kotlin-first، Jetpack Compose (پس از ADR)، Navigation بومی، Room، DataStore، Repository/UseCase و Android platform APIs است. نسخه دقیق ابزارها در NATIVE-01 از وضعیت واقعی Gradle/AGP/JDK/SDK تثبیت می‌شود.
+هدف این فاز ساخت اپلیکیشن جامع Native Android است؛ نه افزودن صفحات Native در کنار WebView. پشته هدف Kotlin-first، Jetpack Compose، Navigation بومی، Room، DataStore، Repository/UseCase و Android platform APIs است. ADR-0001 در NATIVE-01 نسخه‌های Toolchain و لایه‌بندی را تثبیت کرده؛ NATIVE-02 اجرای foundation را آغاز می‌کند.
 
 کاربر فعال و داده عملیاتی وجود ندارد؛ migration از LocalStorage/SharedPreferences یا Backupهای آزمایشی WebView در محدوده نیست. مدل Native تمیز طراحی می‌شود؛ schema versioning و Backup/Restore معتبر الزامی است. Web/PWA Deferred است. منطق قبلی فقط پس از ممیزی و تست قابل بازاستفاده است؛ UI وب و JS Bridge در معماری هدف نیستند.
 

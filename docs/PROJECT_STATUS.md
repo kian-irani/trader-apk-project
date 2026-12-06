@@ -8,7 +8,7 @@
 - main در زمان ممیزی هنوز Java + WebView با compileSdk 35 و targetSdk 34 است؛ Gradle Wrapper نیز موجود نیست.
 - PR #42 باز و ادغام‌نشده است؛ CI چهارگانه روی HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e موفق است، اما PR هنوز Hybrid/WebView-backed است و Device QA ندارد.
 - PR #23 باز و ادغام‌نشده است؛ فقط مدل JavaScript تمرین را توسعه می‌دهد و GitHub در زمان ممیزی mergeable=false گزارش می‌کند.
-- PR #55 مستندات تصمیم Native و ADR را نگهداری می‌کند؛ روی HEAD 4fe4a12f43ca11d21b7fffd8bc9579961ec30db7 همه بررسی‌ها موفق بودند (Android Debug run #47660408127 PASS؛ JavaScript Tests run #47660408157 PASS؛ CodeQL Java/Kotlin + JavaScript run #47660408318 PASS.)؛ همگام‌سازی تکمیلی مستندات در Commit بعدی است و CI آن باید روی HEAD تازه بررسی شود.
+- PR #55 مستندات تصمیم Native و ADR را نگهداری می‌کند؛ آخرین HEAD کاملاً اعتبارسنجی‌شده 4fe4a12f43ca11d21b7fffd8bc9579961ec30db7 بود و Android/JavaScript/CodeQL همگی PASS شدند. Commitهای بعدی صرفاً همگام‌سازی مستندات‌اند و CI هر HEAD جدید باید جداگانه بررسی شود.
 - Issue #48 اصلاحات کد opt-in و حفظ صف را در PR #42 دریافت کرده، اما هنوز باز است تا QA مالک محصول انجام شود. Issueهای #49 تا #52 باز و در تسک‌های Native مربوط پیگیری می‌شوند؛ #53 مربوط به PWA Deferred است.
 - NATIVE-01 Done؛ تسک بعدی NATIVE-02: افزودن Gradle Wrapper، Kotlin/Compose foundation، theme، RTL و Navigation بومی.
 
@@ -18,9 +18,9 @@
 
 هدف محصول **اپلیکیشن جامع Native Android** است. نسخه فعلی مخزن هنوز Hybrid و متکی به WebView است؛ این وضعیت موجود است، نه معماری مقصد. کاربر فعال/داده عملیاتی وجود ندارد؛ مهاجرت داده آزمایشی WebView یا حفظ سازگاری با storage قدیمی لازم نیست. منطق قبلی فقط پس از ممیزی و تست بازاستفاده می‌شود؛ UI وب و JS Bridge وارد معماری مقصد نمی‌شوند.
 
-- فاز فعال: PHASE 29؛ اولین کار NATIVE-01 (ممیزی و ADR).
+- فاز فعال: PHASE 29؛ NATIVE-01 (ممیزی و ADR-0001) تکمیل شده و NATIVE-02 تسک بعدی است.
 - Web/PWA و توسعه قابلیت‌های آن Deferred/P3 است.
-- PR #42 و #23 باز و ادغام‌نشده‌اند؛ ادغام مستقیم تا ممیزی NATIVE-01 متوقف است.
+- PR #42 و #23 باز و ادغام‌نشده‌اند؛ پس از ممیزی NATIVE-01، تصمیم ADR-0001 عدم ادغام مستقیم و انتقال انتخابی منطق مستقل است.
 - آخرین main بررسی‌شده: `ffb723326d4034d22db843dac9942ffba5495aec`. CIهای Android `47646386175`، JavaScript `47646386138` و CodeQL `47646386137` روی همین SHA PASS بوده‌اند؛ این نتایج Native بودن محصول را اثبات نمی‌کنند.
 
 آخرین بازبینی مستندات: 2026-12-06
@@ -57,7 +57,7 @@
 - آخرین merge commit روی main: `30bd9264f7c5c1eeba5156024761a0eae3844da3`.
 
 ### CI نهایی روی main
-- JavaScript Tests (شش مجموعه تست + static-assets + actionlint): run `47575197990` — PASS.
+- JavaScript Tests (۱۰ مجموعه تست در main + static-assets + actionlint): run `47575197990` — PASS.
 - Android Debug APK: run `47575198015` — PASS.
 - CodeQL Java/Kotlin و JavaScript/TypeScript: run `47575197979` — PASS.
 - Release امضاشده روی Push عادی اجرا نمی‌شود؛ فقط Workflow دستی با Secretهای معتبر مجاز است.
@@ -127,7 +127,7 @@
 
 ## وضعیت نهایی PHASE 26
 - PR #21 با merge commit `30bd9264f7c5c1eeba5156024761a0eae3844da3` ادغام شد.
-- JavaScript Tests روی main: run `47575197990` موفق؛ شامل شش مجموعه تست، `tests/static-assets.js` و actionlint.
+- JavaScript Tests روی main: run `47575197990` موفق؛ workflow فعلی شامل ۱۰ مجموعه تست، `tests/static-assets.js` و actionlint است.
 - Android Debug APK روی main: run `47575198015` موفق.
 - CodeQL روی main: run `47575197979` موفق برای Java/Kotlin و JavaScript/TypeScript.
 - Dependency Review توسط GitHub پشتیبانی نشد چون Dependency Graph این مخزن فعال/پشتیبانی‌شده نیست؛ Workflow حذف شد. در حال حاضر `app/build.gradle` وابستگی runtime ثالثی ندارد؛ با اضافه‌شدن هر dependency باید اسکن وابستگی فعال شود.
@@ -194,9 +194,9 @@
 
 ## وضعیت به‌روز Native UX — 2026-12-06 (PR #42)
 
-- PR #42: https://github.com/kian-irani/trader-apk-project/pull/42 — Open، غیر Draft، هنوز ادغام نشده؛ HEAD برابر 65f7c59c80316f13ac53263f83bf7a3916e55863.
+- PR #42: https://github.com/kian-irani/trader-apk-project/pull/42 — Open، غیر Draft، هنوز ادغام نشده؛ HEAD برابر dedd408e2b0729a8bf6ee27217f6294cafa9334e.
 - محدوده تغییر: پوسته Native و پنج مقصد Bottom Navigation؛ صفحات خلاصه بومی خانه، برنامه، چک‌لیست، ترید و گزارش؛ کنترل Planner/Checklist با استفاده از مسیر persistence موجود؛ فرم ثبت دستی ژورنال؛ parser ورودی عددی فارسی/عربی؛ JUnit برای parser؛ همگام‌سازی assetهای Web/Android و cache.
-- CI روی همین SHA: JavaScript Tests run 47597263032 PASS؛ Android Debug run 47597263009 PASS؛ Web PWA Validation run 47597263035 PASS؛ CodeQL run 47597263067 PASS.
+- CI روی همین SHA: JavaScript Tests run 47655950214 PASS؛ Android Debug/JUnit run 47655950183 PASS؛ Web PWA Validation run 47655950184 PASS؛ CodeQL run 47655950373 PASS. شاخه PR شامل ۱۱ مجموعه تست JavaScript و ۷ فایل تست JVM/JUnit است.
 - مرز عملکردی: برخی CRUDها، ویرایش معامله/تصاویر و صفحات ثانویه همچنان WebView هستند؛ PR ادعای Native کامل ندارد.
 - مرز ایمنی: فرم Native صرفاً journal entry دستی می‌سازد و هیچ عملیات سفارش/پوزیشن MT5 انجام نمی‌دهد.
 - تست نصب/ارتقا، ناوبری و تعامل واقعی روی Samsung Galaxy A53 هنوز توسط مالک محصول انجام/ثبت نشده است. هیچ ادعای Device QA یا Release جدید وجود ندارد.
@@ -232,6 +232,6 @@
 
 - قابلیت‌های Web/Hybrid قبلی تحویل Native محسوب نمی‌شوند؛ منطق مستقل و تست‌پذیر پس از ممیزی قابل انتقال است.
 - هیچ الزام مهاجرت از داده‌های آزمایشی WebView وجود ندارد؛ دیتابیس Native تمیز و نسخه‌دار طراحی خواهد شد.
-- PR #42 هنوز جریان‌های وابسته به WebView دارد؛ ادغام مستقیم متوقف تا ممیزی NATIVE-01.
+- PR #42 هنوز جریان‌های وابسته به WebView دارد؛ ادغام مستقیم پس از ممیزی NATIVE-01 نیز طبق ADR-0001 انجام نمی‌شود و منطق مستقل فقط انتخابی منتقل خواهد شد.
 - PR #23 تغییرات یادآور تمرین در مسیر قبلی است؛ بازبینی انتخابی در NATIVE-06/07.
 - QA فیزیکی Native کامل انجام نشده است.

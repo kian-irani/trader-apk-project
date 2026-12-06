@@ -8,7 +8,7 @@
 
 ## پشته فنی هدف
 
-- Kotlin-first؛ Jetpack Compose انتخاب پیش‌فرض UI، مشروط به تثبیت سازگاری در ADR NATIVE-01.
+- Kotlin-first؛ Jetpack Compose انتخاب مصوب UI طبق ADR-0001 (NATIVE-01).
 - Navigation بومی؛ بدون WebView/JS bridge در runtime نهایی.
 - Room برای داده ساختاریافته؛ DataStore برای تنظیمات سبک.
 - مرزهای Presentation، Domain، Data و Platform؛ Repository/UseCase متناسب با نیاز واقعی.
@@ -29,7 +29,7 @@ ir.trader.journal/
   platform/            # notifications, alarms, boot, MT5, permissions
 ```
 
-ساختار بالا پیشنهادی است؛ package naming و نیاز به multi-module در NATIVE-01 با ساختار واقعی پروژه تثبیت می‌شود.
+ساختار بالا طبق ADR-0001 تثبیت شده است؛ شروع با یک ماژول :app و packageهای مسئولیت‌محور، بدون multi-module زودهنگام.
 
 ## ماژول‌ها
 
@@ -54,7 +54,7 @@ ir.trader.journal/
 
 ## تست و مسیر اجرا
 
-JVM unit tests برای domain/risk/time/parser؛ Room/repository tests؛ Compose UI tests؛ instrumentation برای alarm/notification/boot؛ RTL، font scaling، accessibility و offline. مسیر اجرا: NATIVE-01 ADR → NATIVE-02/03 UI و onboarding → NATIVE-04 data → NATIVE-05/06 هسته زندگی → NATIVE-09 ترید → NATIVE-07/08 سایر ماژول‌ها → NATIVE-10/11 MT5 و Backup → NATIVE-12/13 گزارش و QA → NATIVE-14 حذف WebView → NATIVE-15 Preview.
+JVM unit tests برای domain/risk/time/parser؛ Room/repository tests؛ Compose UI tests؛ instrumentation برای alarm/notification/boot؛ RTL، font scaling، accessibility و offline. مسیر اجرا: NATIVE-01 (ADR-0001 تکمیل) → NATIVE-02/03 UI و onboarding → NATIVE-04 data → NATIVE-05/06 هسته زندگی → NATIVE-09 ترید → NATIVE-07/08 سایر ماژول‌ها → NATIVE-10/11 MT5 و Backup → NATIVE-12/13 گزارش و QA → NATIVE-14 حذف WebView → NATIVE-15 Preview.
 
 ## تصمیم معماری و Toolchain — NATIVE-01
 

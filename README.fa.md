@@ -146,9 +146,9 @@ gradle --no-daemon clean assembleDebug
 توسعه Web/PWA از مسیر اصلی خارج و Deferred شده است. پوشه `web/` و assetهای WebView فعلی فقط مرجع میراثی‌اند؛ قابلیت جدید محصول روی آن‌ها ساخته نخواهد شد.
 
 
-آخرین نسخه آزمایشی: [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1) · [دانلود مستقیم APK](https://github.com/kian-irani/trader-apk-project/releases/download/v0.7.0-preview.1/app-debug.apk).
+آخرین نسخه آزمایشی قدیمی Hybrid (نه Native): [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1) · [دانلود مستقیم APK](https://github.com/kian-irani/trader-apk-project/releases/download/v0.7.0-preview.1/app-debug.apk).
 
 
 ## وضعیت بازطراحی بومی اندروید
 
-[PR شماره ۴۲](https://github.com/kian-irani/trader-apk-project/pull/42) بخشی از صفحات Native را اضافه می‌کند، اما هنوز به WebView وابسته است. ادغام مستقیم آن تا ممیزی NATIVE-01 متوقف است و فقط اجزای مستقل و مفید ممکن است انتخابی منتقل شوند.
+[PR شماره ۴۲](https://github.com/kian-irani/trader-apk-project/pull/42) بخشی از صفحات Native را اضافه می‌کند، اما هنوز به WebView وابسته است. ممیزی NATIVE-01 در ADR-0001 تکمیل شده و تصمیم، عدم ادغام مستقیم و انتقال انتخابی منطق مستقل است.

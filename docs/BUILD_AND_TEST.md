@@ -257,7 +257,7 @@ gradle --no-daemon clean assembleDebug --stacktrace
 ## Versioned phase preview publishing
 - Build workflow: `.github/workflows/phase-preview-release.yml`.
 - Trigger: push to a branch named `release/phase-N-vX.Y.Z-preview.N`.
-- It validates JavaScript syntax, runs all six Node test suites, builds a versioned Debug APK, calculates SHA-256, uploads a 90-day artifact and publishes a GitHub prerelease.
+- Historical PHASE 26 workflow validated six Node suites; current main JavaScript workflow runs ten suites, and the PR #42 branch adds trade.js for eleven. The preview workflow builds a versioned Debug APK, calculates SHA-256, uploads an artifact and publishes a GitHub prerelease.
 - Preview APK is unsigned and labelled for testing; it is not a production-signed release.
 - Never reuse an existing tag. Increment the preview sequence for every additional preview.
 - Reproducible version example for PHASE 26: `release/phase-26-v0.26.0-preview.1`.
@@ -308,14 +308,14 @@ gradle --no-daemon clean assembleDebug --stacktrace
 
 ## شواهد CI بازطراحی Native Android — PR #42 (2026-12-06)
 
-PR: https://github.com/kian-irani/trader-apk-project/pull/42 — HEAD 65f7c59c80316f13ac53263f83bf7a3916e55863، وضعیت Open و هنوز Merge نشده.
+PR: https://github.com/kian-irani/trader-apk-project/pull/42 — HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e، وضعیت Open و هنوز Merge نشده.
 
 | Workflow | Run ID | نتیجه |
 |---|---:|---|
-| JavaScript Tests | 47597263032 | PASS |
-| Android Debug Build | 47597263009 | PASS |
-| Web PWA Validation | 47597263035 | PASS |
-| CodeQL Security Analysis | 47597263067 | PASS |
+| JavaScript Tests | 47655950214 | PASS |
+| Android Debug Build | 47655950183 | PASS |
+| Web PWA Validation | 47655950184 | PASS |
+| CodeQL Security Analysis | 47655950373 | PASS |
 
 این نتایج فقط CI روی commit فوق را اثبات می‌کنند. نصب/ارتقای APK، back navigation، تعامل RTL و حفظ داده روی Samsung Galaxy A53 هنوز Device QA نشده‌اند. تا ثبت تست دستگاه، از این CI به‌عنوان شواهد QA فیزیکی یا مجوز انتشار Preview استفاده نشود.
 
@@ -382,7 +382,7 @@ The repository's required PR CI currently includes JavaScript Tests, Android Deb
 
 ## Native Android target validation strategy — PHASE 29
 
-- NATIVE-01 باید نسخه واقعی Gradle/AGP/JDK/compileSdk/minSdk/targetSdk را استخراج و سازگاری Kotlin/Compose را ثبت کند؛ نسخه dependency حدس زده نشود.
+- NATIVE-01 تکمیل شده و ADR-0001 Toolchain/SDK را تثبیت کرده است؛ NATIVE-02 باید Wrapper، Kotlin/Compose foundation و نسخه‌های dependency سازگار را با CI اعتبارسنجی کند.
 - Debug APK بدون signing secrets ساخته شود.
 - JVM unit tests: domain/use cases، risk math، timezone/scheduling، parser و validation.
 - Room/repository tests: constraints، relations، transactions، queries و backup/restore.
