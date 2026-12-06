@@ -890,11 +890,21 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Task:** NATIVE-04 — P0 — In Progress; Domain models, Repository contracts, Room schema/DAO/database, DataStore settings and repository implementations have been added on the topic branch.
 - **Branch:** native/native-04-data-layer
 - **Base main SHA:** 9440a7642e8a780fc4aa618af88816b88dfb443e
-- **Implementation commit:** 8ab18c3e7e34263450ab7bac42359c4d3b316e3e
+- **Implementation commits:** 8ab18c3e7e34263450ab7bac42359c4d3b316e3e (initial data layer), b1bb6d50062195b12f4c94080c34e0b1d72a9ea5 (Plan checkpoint), 7d18bc28f6ce3c27226ab20160566c0bebf69a50 / a68795a7a3c5034d2f7acdf23d8c18f75bd7bbb6 (technical docs), f29b4234c5fd4d4a647b8355481af614a80156fb (schema artifact CI), d2c54e1a265e370192502f7d61ce0aac29b7c0fb (transactional status), 2b7f925dea30f993ae3a70f086254d36ef98e111 (Room import fix).
 - **Changed areas:** root/app Gradle configuration; domain models for app settings, planner/status, sleep, habits/logs and trade records; Room entities/DAOs/database factory; Room repositories; DataStore preferences repository; app data container; Robolectric/Preferences tests.
 - **Dependency decisions:** Room 2.8.5 + KSP 2.3.15 + DataStore Preferences 1.3.0. KSP is decoupled from Kotlin version from KSP 2.3.0; selected versions are compatible with the approved Kotlin 2.3.0 / AGP 8.13.0 / Gradle 8.14.8 baseline. See Android Developers Room/KSP and DataStore release notes.
 - **Schema:** initial Native schema version 1; Room Gradle Plugin exports JSON under app/schemas. The generated JSON snapshot must be checked in after the first successful CI compilation; no destructive migration or legacy WebView migration is configured.
-- **Validation:** not yet run on this branch. Android Debug/JUnit and CodeQL/JavaScript PR workflows remain pending. Local container has no network access to clone the repository or resolve Gradle dependencies; CI is the available build environment.
-- **PR:** not opened yet.
+- **Validation:** first Android build on the initial head failed only on a stale entity-package import in RoomStorage.kt; corrected in commit 2b7f925. On exact head 2b7f925, JavaScript Tests run 47671465639 passed; Android Debug/JUnit run 47671465685 and CodeQL run 47671465733 are still in progress. The previous failed run is not treated as validation. Local container has no network access to clone the repository or resolve Gradle dependencies; CI is the available build environment.
+- **PR:** #61 open — https://github.com/kian-irani/trader-apk-project/pull/61; current head 2b7f925dea30f993ae3a70f086254d36ef98e111.
 - **Known review points:** verify KSP/Room/DataStore compilation and Robolectric behavior on exact PR SHA; ensure generated schema JSON is committed; inspect any failing task/log before changing code.
 - **Next action:** inspect this branch's diff, complete Plan/technical documentation updates, open PR against main, then validate the exact PR head with Android Debug/JUnit, JavaScript and CodeQL.
+
+
+## Recovery checkpoint — PR #61 validation and compile fix (2026-12-06)
+
+- **Current branch head:** 2b7f925dea30f993ae3a70f086254d36ef98e111.
+- **PR:** #61, open against main; do not merge until the exact latest head passes Android Debug/JUnit, JavaScript and CodeQL.
+- **First CI finding:** run 47671249072 on older head f29b4234 failed at Kotlin compile because RoomStorage.kt imported a non-existent subpackage ir.trader.journal.data.local.entity while the entities were declared in ir.trader.journal.data.local.
+- **Correction:** removed the stale import and committed as 2b7f925dea30f993ae3a70f086254d36ef98e111.
+- **Current checks for exact head:** JavaScript run 47671465639 PASS; Android run 47671465685 IN_PROGRESS; CodeQL run 47671465733 IN_PROGRESS. No APK/schema artifact is yet confirmed for this head.
+- **Next:** wait for exact-head Android/CodeQL; fix any newly exposed compiler/test issues; download the generated Room schema artifact and commit its JSON snapshot under app/schemas; add repository-level tests if the current suite does not cover mapping; only then mark NATIVE-04 Done and merge PR #61.
