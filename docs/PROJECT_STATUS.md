@@ -292,3 +292,8 @@ Latest branch HEAD `640ee5e7aa001943f4b1d8afe6e09fa66458b897` passed JavaScript 
 | Onboarding review | Implemented | Reopens setup from Native Settings |
 | Web/PWA Settings | Retained | HTML fallback remains for browser build |
 | Device QA | Pending | Switch persistence, permission return, onboarding and RTL |
+
+
+## Final Native Settings validation — 2026-12-06
+
+Validated branch HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d`: JavaScript `47634474345`, Android Debug `47634474376`, Web PWA `47634474346`, CodeQL `47634474322` — all PASS. Test artifact `15981153297` expires 2026-12-20. The next documentation commit records these results only; app code is unchanged. PR #42 remains open/unmerged and physical-device QA remains pending.
