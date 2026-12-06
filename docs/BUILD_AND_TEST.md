@@ -321,3 +321,41 @@ This section concerns the development workflow, not the Trader Journal runtime.
 - Use task-sized checkpoints and one atomic commit for a coherent documentation batch. Keep full logs/diffs in GitHub rather than chat.
 - On interruption, resume from the latest committed Plan handoff. Never assume background execution continued.
 - For instruction-only changes, read back changed files, verify relative links and require relevant PR checks. Do not claim app runtime/device tests unless actually run.
+
+
+## Risk-based test selection (mandatory)
+Testing is selected by changed behavior and risk. The objective is sufficient coverage with minimum redundant execution, not maximum test count.
+
+| Change scope | Minimum appropriate validation |
+|---|---|
+| Documentation, comments, copy or links | Diff review, Markdown/relative-link checks; no app build or runtime suite |
+| Isolated JS/Java/Kotlin logic | Direct unit/parser suite plus relevant boundary cases |
+| UI/CSS/HTML | Relevant structural/static/UI checks; run app build only if build/integration inputs changed |
+| One module or user flow | Module suite and the directly affected integration path |
+| Storage/schema/backup/restore | Migration compatibility, old-data preservation, rollback/recovery and import validation |
+| Android permissions/alarms/notifications | Manifest/API compatibility and affected scheduling/permission behavior |
+| Gradle/workflow/dependency | Validate the changed configuration and the corresponding CI job |
+| Cross-module/high-risk/release | Required integration and release gates once on the final candidate SHA |
+
+### Anti-over-testing rules
+- Identify the risk covered before invoking a test.
+- Start with the narrowest relevant test and expand only when required by scope or evidence.
+- Do not rerun an unchanged passing test on the same SHA and environment.
+- Do not run full Android clean builds or every JS suite after documentation-only or isolated unrelated changes.
+- Avoid duplicate scanners and simultaneous resource-heavy builds.
+- After failure, inspect the exact job, step and logs; classify code/environment/infrastructure; fix root cause; rerun only the necessary proof.
+- Do not retry flaky tests indefinitely to obtain a green result. Track and fix flakiness.
+- Required PR workflows and branch-protection checks remain mandatory; this policy does not bypass them.
+- Record command/workflow, exact SHA, run ID, outcome and any skipped validation. SKIPPED/unavailable is not PASS.
+- Device QA is only claimed after actual device/emulator execution.
+
+### Efficient validation sequence
+1. Inspect diff and changed paths.
+2. Map changed paths to the smallest relevant test/check.
+3. Reuse valid evidence only when code, environment, dependencies and configuration are unchanged and the evidence belongs to the exact SHA being assessed.
+4. Run targeted validation.
+5. Expand to integration/build/release checks only for cross-module, high-risk or release-bound changes.
+6. On failure, diagnose logs before any retry.
+7. Record evidence in Plan and the relevant task/PR.
+
+The repository's required PR CI currently includes JavaScript Tests, Android Debug Build and CodeQL; additional workflows apply where configured by path/event. A successful check must belong to the exact PR head SHA.
