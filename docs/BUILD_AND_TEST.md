@@ -471,3 +471,14 @@ The JavaScript test suite `tests/mt.js` covers ambiguous exact-volume closes, am
 - Web PWA Validation: run 47648028588, PASS, same SHA; Android and web mt.js mirrors match.
 - CodeQL Security Analysis: run 47648028641, PASS, same SHA; Java/Kotlin and JavaScript/TypeScript analyses succeeded.
 - A follow-up JUnit test now covers the boolean SharedPreferences commit outcome mapping via MtQueuePolicy.fromCommit; exact-head CI must pass before issue #49 is closed.
+
+
+## Final exact-head validation — P1 #49
+
+All four required workflows passed on final SHA f968456b947b3c39871be8ba6834d8c301ef52a1:
+- JavaScript Tests #47648557131 — PASS.
+- Android Debug Build/JUnit/APK #47648557079 — PASS.
+- Web PWA Validation #47648557058 — PASS.
+- CodeQL Security Analysis #47648557135 — PASS (Java/Kotlin and JavaScript/TypeScript).
+
+The follow-up JUnit cases for MtQueuePolicy.fromCommit(true/false) are included in this final SHA. APK artifact 15986983663 (TraderJournal-APK), SHA-256 18f6dd0302f4d107f82798d6275a8cd9caa456bc7dafd70ca71f4b388a657243, expires 2026-12-20. This is a Debug test artifact, not a Preview/Production release.

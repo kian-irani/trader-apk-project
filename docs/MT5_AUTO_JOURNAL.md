@@ -72,3 +72,8 @@ Regression tests cover duplicate exact-volume positions, ambiguous modifications
 ## Final validation notes — P1 #49
 
 The JavaScript, Android JUnit/Debug APK, Web PWA and CodeQL workflows passed on SHA e68c491ff24063f2325c5dd42f60d4b326d02edf. The Android Debug APK artifact is 15986968115 (SHA-256 91b680f5d8f0cea68620ff4f443fd2e1a8d30ccd20f79f1ec321cc8d33b3d478). A follow-up unit test for the successful/failed SharedPreferences commit-result mapping was added afterward; final issue closure waits for its exact-head CI.
+
+
+## Final exact-head CI result — P1 #49
+
+All required workflows passed on SHA f968456b947b3c39871be8ba6834d8c301ef52a1: JavaScript Tests #47648557131, Android Debug/JUnit/APK #47648557079, Web PWA #47648557058 and CodeQL #47648557135. JUnit includes both successful and failed SharedPreferences commit-result mapping. The Debug APK artifact is 15986983663 with SHA-256 18f6dd0302f4d107f82798d6275a8cd9caa456bc7dafd70ca71f4b388a657243. Issue #49 remains open until PR #42 is merged; P0 #48 physical-device QA remains separate.

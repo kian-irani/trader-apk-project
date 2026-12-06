@@ -194,4 +194,4 @@ CI on HEAD `e354f340...`: JavaScript, Android Debug, Web PWA and CodeQL all PASS
 |---|---|---|
 | MT5 event deduplication and reconnect safety | پیاده‌سازی و CI تأییدشده | Fingerprint نسخه‌دار SHA-256، ledger پایدار محدود و عدم replay اعلان‌های فعال |
 | MT5 queue reliability | پیاده‌سازی و CI تأییدشده | صف ۵۰۰تایی بدون eviction؛ backpressure و گزارش queue-full/storage failure |
-| Conservative MT5 close/modify reconciliation | پیاده‌سازی و CI تأییدشده | candidate یکتا، Needs Review برای ابهام و جلوگیری از R جعلی؛ commit-failure mapping follow-up در انتظار CI |
+| Conservative MT5 close/modify reconciliation | پیاده‌سازی و CI تأییدشده | candidate یکتا، Needs Review برای ابهام و جلوگیری از R جعلی؛ commit-failure mapping با JUnit و CI تأیید شد |

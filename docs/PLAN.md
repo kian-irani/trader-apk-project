@@ -1044,7 +1044,7 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 - معیار پذیرش: reconnect باعث ingest مجدد اعلان‌های فعال نشود؛ یک deal/order با شناسه یکسان حتی با notification key و زمان متفاوت دوباره ثبت نشود؛ رویدادهای متفاوت (operation/package/server) با هم ادغام نشوند؛ fingerprint اطلاعات حساب/متن خام را افشا نکند؛ تست JUnit و CI روی SHA دقیق PASS شوند.
 - فایل‌ها: `MtListener.java`, `MtNotificationDeduplicator.java`, `MtNotificationDeduplicatorTest.java`, همین Plan و راهنمای MT5 در صورت نیاز.
 - اعتبارسنجی: تست‌های JUnit Android و JavaScript/Static موجود؛ Android Debug/JUnit و CodeQL روی PR نهایی. Web PWA فقط در صورت تغییر assetهای وب.
-- وضعیت: پیاده‌سازی reconnect/dedupe، queue backpressure و reconciliation محافظه‌کارانه انجام شده؛ تست‌های JS/JUnit و CI روی SHA `e68c491ff24063f2325c5dd42f60d4b326d02edf` موفق شدند. سپس تست JUnit برای نگاشت نتیجه commit موفق/ناموفق اضافه شد؛ آخرین کد `5f587084b4a498daf0cb28aa4e0e013b31f6f060` در انتظار اجرای مجدد CI است.
+- وضعیت: پیاده‌سازی reconnect/dedupe، queue backpressure و reconciliation محافظه‌کارانه انجام شده؛ تست‌های JS/JUnit و CI روی SHA `e68c491ff24063f2325c5dd42f60d4b326d02edf` موفق شدند. سپس تست JUnit برای نگاشت نتیجه commit موفق/ناموفق اضافه شد؛ کد نهایی و مستندات روی SHA `f968456b947b3c39871be8ba6834d8c301ef52a1` با هر چهار Workflow الزامی PASS شدند.
 
 
 - [x] فیلتر بسته‌ها با allowlist دقیق جایگزین شد؛ فقط `net.metaquotes.metatrader5` و `net.metaquotes.metatrader4` پذیرفته می‌شوند و نسخه‌های broker-branded بدون تأیید شناسه package مجاز نیستند. تست واحد `MtNotificationPackagePolicyTest` اضافه شد؛ CI نهایی روی HEAD `14107bab29fc2c34595edf3ba6eb819738f49f8b` PASS است.
@@ -1056,7 +1056,7 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 - [x] در `mt.js` close/modify فقط با candidate یکتا mutate می‌شود؛ ambiguity و حجم خروج ناسازگار به review می‌روند.
 - [x] تست‌ها: reconnect/replay static guard، duplicate deal/order، package spoof، hedged، partial، zero-profit، out-of-order، queue overflow و commit-failure mapping.
 - [x] راهنمای package allowlist، dedupe، queue-full، storage failure و reconciliation دستی در docs/MT5_AUTO_JOURNAL.md و docs/BUILD_AND_TEST.md ثبت شد.
-- [x] JavaScript، Android unit tests، Debug APK، Web PWA و CodeQL روی SHA e68c491ff24063f2325c5dd42f60d4b326d02edf موفق شدند؛ تست commit-failure mapping به SHA بعدی افزوده و اجرای مجدد در جریان است.
+- [x] JavaScript، Android unit tests، Debug APK، Web PWA و CodeQL روی SHA e68c491ff24063f2325c5dd42f60d4b326d02edf موفق شدند؛ تست commit-failure mapping نیز در JUnit اجرا و تأیید شد.
 
 **منابع شناسه بسته رسمی:** [MetaTrader 5 در Google Play](https://play.google.com/store/apps/details?id=net.metaquotes.metatrader5) و [MetaTrader 4 در Google Play](https://play.google.com/store/apps/details?id=net.metaquotes.metatrader4). این شناسه‌ها برای اپ‌های رسمی MetaQuotes هستند؛ نام بروکر یا سرور معاملاتی به‌تنهایی مجوز package دیگری نیست.
 
@@ -1226,6 +1226,17 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 - SHA کد قبل از تست commit-failure mapping: e68c491ff24063f2325c5dd42f60d4b326d02edf.
 - CI روی SHA e68c491ff24063f2325c5dd42f60d4b326d02edf: JavaScript Tests #47648028610 PASS؛ Android Debug Build/JUnit/APK #47648028563 PASS؛ Web PWA #47648028588 PASS؛ CodeQL #47648028641 PASS.
 - APK artifact: #15986968115، TraderJournal-APK، SHA-256 91b680f5d8f0cea68620ff4f443fd2e1a8d30ccd20f79f1ec321cc8d33b3d478. این Debug artifact است و Preview/Production release نیست.
-- پس از CI، تست واحد برای mapping نتیجه SharedPreferences.commit() به ADDED/STORAGE_FAILURE اضافه شد؛ helper MtQueuePolicy.fromCommit، تست موفق/ناموفق و static assertion به‌روزرسانی شدند. SHA کد فعلی پیش از این مستندسازی: 5f587084b4a498daf0cb28aa4e0e013b31f6f060؛ CI مجدد در انتظار اجرای دقیق است.
+- پس از CI، تست واحد برای mapping نتیجه SharedPreferences.commit() به ADDED/STORAGE_FAILURE اضافه شد؛ helper MtQueuePolicy.fromCommit، تست موفق/ناموفق و static assertion به‌روزرسانی شدند. SHA نهایی: f968456b947b3c39871be8ba6834d8c301ef52a1؛ هر چهار Workflow روی همین SHA موفق شدند.
 - P1 #49 در سطح پیاده‌سازی و آزمون‌های اصلی کامل است؛ وضعیت Done نهایی پس از CI exact-head جدید ثبت می‌شود. issue #49 تا ادغام PR #42 باز می‌ماند.
 - QA فیزیکی Samsung Galaxy A53 برای P0 #48 همچنان به مالک محصول وابسته است؛ این نشست ادعای QA دستگاه ندارد.
+
+
+## Final CI checkpoint — P1 #49
+
+Final validated SHA: f968456b947b3c39871be8ba6834d8c301ef52a1.
+- JavaScript Tests #47648557131 — PASS.
+- Android Debug/JUnit/APK #47648557079 — PASS.
+- Web PWA Validation #47648557058 — PASS.
+- CodeQL Security Analysis #47648557135 — PASS.
+- Debug APK artifact #15986983663; SHA-256 18f6dd0302f4d107f82798d6275a8cd9caa456bc7dafd70ca71f4b388a657243.
+- P1 #49 implementation and automated validation are complete. Keep issue #49 open until PR #42 merge. Do not publish Preview/Production while P0 #48 device QA remains unresolved.
