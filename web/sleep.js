@@ -24,7 +24,7 @@
         &&Math.abs(startOffsetSeconds)<=64800&&Math.abs(endOffsetSeconds)<=64800;
       const legacyTimeMapping=!offsetsValid&&x.timeZone==='Asia/Tehran';
       if(!sourceId||sourceId.length>200||!Number.isSafeInteger(startEpochMs)||!Number.isSafeInteger(endEpochMs)
-        ||endEpochMs<=startEpochMs||elapsedMs>24*60*60*1000||actualDuration<1||actualDuration>1440
+        ||endEpochMs<=startEpochMs||elapsedMs<60*1000||elapsedMs>24*60*60*1000||actualDuration<1||actualDuration>1440
         ||(!offsetsValid&&!legacyTimeMapping))return null;
       entry.source='health_connect';entry.sourceId=sourceId;
       entry.sourcePackage=String(x.sourcePackage||'').slice(0,200);
@@ -93,7 +93,7 @@
     const start=localParts(startEpochMs,startOffsetSeconds),end=localParts(endEpochMs,endOffsetSeconds);
     const sourceId=String(x.sourceId||'').trim();
     if(!sourceId||sourceId.length>200||!Number.isSafeInteger(startEpochMs)||!Number.isSafeInteger(endEpochMs)
-      ||!start||!end||endEpochMs<=startEpochMs||elapsedMs>24*60*60*1000
+      ||!start||!end||endEpochMs<=startEpochMs||elapsedMs<60*1000||elapsedMs>24*60*60*1000
       ||elapsedMinutes<1||elapsedMinutes>1440)return null;
     return {
       date:start.date,bedtime:start.minute,wakeTime:end.minute,
