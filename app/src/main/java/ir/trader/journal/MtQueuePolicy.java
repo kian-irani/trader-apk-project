@@ -16,4 +16,8 @@ final class MtQueuePolicy {
     static boolean isFull(int pendingCount) {
         return pendingCount >= MAX_PENDING;
     }
+
+    static AppendResult fromCommit(boolean committed) {
+        return committed ? AppendResult.ADDED : AppendResult.STORAGE_FAILURE;
+    }
 }
