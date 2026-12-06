@@ -623,8 +623,20 @@ assert.match(healthPaginationSource, /MAX_PAGES\s*=\s*20/,
   'Health Connect pagination must have a bounded page count');
 assert.match(healthPaginationSource, /MAX_RECORDS\s*=\s*PAGE_SIZE\s*\*\s*MAX_PAGES/,
   'Health Connect pagination must have a bounded record count');
-assert.match(healthPaginationSource, /isNotBlank\(\)/,
+assert.match(healthPaginationSource, /isNotEmpty\(\)/,
   'empty page tokens must terminate pagination');
+assert.match(healthPaginationSource, /isNotEmpty\(\)/,
+  'only an empty page token may terminate pagination');
+assert.match(healthPaginationSource, /MAX_RECORDS/,
+  'Health Connect pagination must reject excessive record counts');
+assert.match(healthBridgeSource, /withContext\(Dispatchers\.Main\)/,
+  'Health Connect callbacks must be delivered on the UI thread');
+assert.match(androidShell, /else if \("permission_required"\.equals\(status\)[\s\S]*?healthConnectReadPermission = false/,
+  'transient Health Connect read errors must not erase a still-granted permission');
+assert.doesNotMatch(androidShell, /catch \(Exception ignored\) \{ \}\s*\}\s*if \(web != null\)/,
+  'Health Connect serialization failures must not silently drop records');
+assert.match(fs.readFileSync('tests/sleep.js', 'utf8'), /if\(failed\)process\.exitCode=1;\s*$/,
+  'all sleep import regression tests must run before the test process sets its exit code');
 assert.match(healthPaginationSource, /seenTokens\.add\(nextPageToken\)/,
   'repeated page tokens must fail rather than loop');
 assert.match(sleepModuleSource, /function mapHealthConnectSession\(/,
