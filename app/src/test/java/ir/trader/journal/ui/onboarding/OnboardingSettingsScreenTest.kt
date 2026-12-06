@@ -1,14 +1,10 @@
 package ir.trader.journal.ui.onboarding
 
-import androidx.compose.ui.test.assertExists
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.onNode
-import androidx.compose.ui.test.onAllNodes
 import androidx.compose.ui.test.hasSetTextAction
 import ir.trader.journal.data.TraderAppContainer
 import ir.trader.journal.domain.model.AppSettings
@@ -41,7 +37,7 @@ class OnboardingSettingsScreenTest {
             }
         }
 
-        composeRule.onNodeWithText("به ژورنال تریدر خوش آمدید").assertExists()
+        composeRule.onNodeWithText("به ژورنال تریدر خوش آمدید").fetchSemanticsNode()
         composeRule.onNodeWithText("ذخیره و شروع").performClick()
         composeRule.runOnIdle {
             assertNotNull(completed)
