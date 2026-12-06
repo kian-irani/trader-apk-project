@@ -337,6 +337,12 @@ assert.match(html, /function syncNativeReports\(\)[\s\S]*?Native\.reports\(json\
   'the web layer must send a bounded live reports snapshot');
 assert.match(html, /if\(i===5\)syncNativeReports\(\)/,
   'opening the Reports destination must refresh its native snapshot');
+const androidShell = fs.readFileSync('app/src/main/java/ir/trader/journal/MainActivity.java', 'utf8');
+assert.match(androidShell, /if \(saved\) web\.evaluateJavascript\("if\(window\.TraderApp\)\{window\.TraderApp\.navigate\(2\);\}", null\);/,
+  'saving a native journal entry must refresh the existing Trading section without resetting navigation to Home');
+assert.doesNotMatch(androidShell, /if \(saved\) web\.evaluateJavascript\("if\(window\.TraderApp\)window\.TraderApp\.syncNative\(\);", null\);/,
+  'saving a native journal entry must not invoke the full initial native sync, which resets the active section');
+
 assert.match(html, /syncNativeTrading\(\);syncNativeReports\(\)/,
   'journal changes must refresh both native trading and reports dashboards');
 
