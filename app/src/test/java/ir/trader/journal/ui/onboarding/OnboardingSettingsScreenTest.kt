@@ -7,6 +7,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.onNode
+import androidx.compose.ui.test.onAllNodes
 import androidx.compose.ui.test.hasSetTextAction
 import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.ui.theme.TraderJournalTheme
@@ -54,8 +55,8 @@ class OnboardingSettingsScreenTest {
             }
         }
 
-        composeRule.onNode(hasSetTextAction()).performTextClearance()
-        composeRule.onNode(hasSetTextAction()).performTextInput("Not/AZone")
+        composeRule.onAllNodes(hasSetTextAction())[0].performTextClearance()
+        composeRule.onAllNodes(hasSetTextAction())[0].performTextInput("Not/AZone")
         composeRule.onNodeWithText("ذخیره و شروع").performClick()
         composeRule.onNodeWithText("منطقه زمانی معتبر نیست.").assertExists()
         composeRule.runOnIdle { assertFalse(completed?.hasCompletedOnboarding == true) }
