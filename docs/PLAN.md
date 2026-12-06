@@ -978,12 +978,12 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **GIT-05 — P1 / Needs-User:** Branch protection برای main؛ اقدام مالک مخزن با Admin.
 - **GIT-03/GIT-04 — P2:** ممیزی و پاک‌سازی انتخابی Branchهای قدیمی؛ حذف انبوه ممنوع.
 
-## Latest handoff — SYS-01 systemic quality guardrails
+## Latest handoff — repository hygiene follow-up
 
-- **Branch:** `ci/systemic-quality-guardrails`
-- **Base:** main after CI stabilization merge.
-- **PR:** [#64](https://github.com/kian-irani/trader-apk-project/pull/64), open; head `5a2b9404c69a55e185b5f2a9ba8cd6041e3d7f0d`.
-- **Scope:** Maven mirror; shared JS syntax/regression scripts; Android workflow drift validator; CI lint gate; aligned signed Release and Preview toolchains; Room preflight; Kotlin domain invariant tests; fail-closed MT5 listener; Native safety validator; quality audit and current status docs.
-- **Validation:** Earlier PR run `47676593720` validated the code before the final Native safety guard; its JS/actionlint job passed but its Android job was cancelled by a subsequent branch update. A fresh exact-head run is required. The previous main run failed only while downloading a Robolectric runtime artifact from Maven Central with HTTP 429 after Kotlin/KSP compilation succeeded. Do not mark the mirror effective until the new CI run proves it.
-- **Device QA:** not run.
-- **Next action:** inspect exact-head actionlint, JS suites, Room preflight, Native safety guard, Android lint, Domain tests and Debug APK; fix only evidence-backed failures, then merge and verify main CI.
+- **Branch:** `maintenance/branch-hygiene-automation`
+- **Base:** `main` after PR #64 merge.
+- **Scope:** run safe topic-branch cleanup on every main push (not only a manual dispatch), preserve open-PR/protected/diverged branches, and statically validate cleanup safety guards in CI.
+- **Prior milestone:** PR #64 merged; exact-head CI passed Android unit tests, lint, Debug APK, Room and Native safety checks, plus JS regression/actionlint.
+- **Main verification:** CI run on commit `74ee43bf59132d67cd552c3973f50ab5c18cab6f` passed Android Debug + Room schema and legacy JS/actionlint. CodeQL Java/Kotlin was still in progress at last check.
+- **Repository state:** 43 branches including main; merged SYS-01 branch auto-deleted. Main protection is not configured. Connected GitHub integration lacks repository Administration permission, so owner must configure the ruleset.
+- **Next:** validate this branch's exact-head CI, merge, confirm safe cleanup sweep on main, verify branch count and CodeQL; then start NATIVE-03.
