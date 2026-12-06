@@ -72,3 +72,5 @@ All notable project changes are recorded here. Preview builds are not production
 
 - Synchronized Native UX branch with main merge commit 556c07c0ea1a7b6d1288913c0260887c57c34f1a; retained WorkoutStore and Backup/Restore integrations.
 - Native branch Service Worker cache advanced to lta-web-v5 with canonical/Android asset parity.
+
+- Native Trading dashboard adds a manual journal-entry dialog backed by the existing journal save handler; no MT5 order execution is introduced.
