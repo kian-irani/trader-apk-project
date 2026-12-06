@@ -1381,6 +1381,7 @@ function mtUI(){const st=mtS(),o=$('mtopen');o.textContent='';
   const drop=()=>{const s2=mtS();s2.wait=s2.wait.filter(y=>y.deal!==x.deal);sto('mt',s2);mtUI()};
   b.onclick=()=>{const y=Object.assign({},x,{en:+en.value,sl:+sl.value,flags:(x.flags||[]).concat('ورود یا حد ضرر دستی')});if(!y.en||!y.sl||y.en===y.sl)return;toJournal(y);drop();render();guard()};del.onclick=drop;[en,sl,b,del].forEach(z=>d.appendChild(z));w.appendChild(d)});
  const l=$('mtlog');l.textContent='';st.log.slice(0,30).forEach(x=>{const d=mk('div','nt',(x.ok?'✓ ':'⚠️ ')+jd(x.t)+' '+hm(Math.round(tehM(x.t)))+' · '+x.msg),c=mk('div','',x.text);c.dir='ltr';d.appendChild(c);l.appendChild(d)})}
+if(window.Native&&typeof Native.isAutoJournalEnabled==='function'){cfg.mtoff=Native.isAutoJournalEnabled()?0:1;sto('cfg',cfg)}
 $('mton').checked=!cfg.mtoff;
 if(window.Native&&typeof Native.setAutoJournalEnabled==='function')Native.setAutoJournalEnabled(!cfg.mtoff);
 $('mton').onchange=()=>{if(window.TraderApp&&window.TraderApp.setMtAutoJournalEnabled)window.TraderApp.setMtAutoJournalEnabled($('mton').checked)};
@@ -1400,6 +1401,7 @@ $('settingsTrading').onclick=()=>goSection(3);
 $('settingsSleep').onclick=()=>{goSection(0);const panel=$('.sleep-panel');if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'})};
 $('healthConnectPermission').onclick=()=>{if(window.Native&&typeof Native.openHealthConnectSettings==='function')Native.openHealthConnectSettings()};
 let healthConnectSyncPending=false;
+if(window.Native&&typeof Native.isHealthAutoSyncEnabled==='function'){cfg.healthConnectAutoSync=Native.isHealthAutoSyncEnabled();sto('cfg',cfg)}
 $('healthConnectAuto').checked=!!cfg.healthConnectAutoSync;
 if(window.Native&&typeof Native.setHealthAutoSyncEnabled==='function')Native.setHealthAutoSyncEnabled(!!cfg.healthConnectAutoSync);
 $('healthConnectAuto').onchange=()=>{if(window.TraderApp&&window.TraderApp.setHealthConnectAutoSync)window.TraderApp.setHealthConnectAutoSync($('healthConnectAuto').checked)};
