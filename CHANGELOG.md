@@ -88,5 +88,5 @@ All notable project changes are recorded here. Preview builds are not production
 - Web PWA Validation run `47627119527` — PASS.
 - Android Debug run `47627119548` — PASS.
 - CodeQL run `47627119508` — PASS for Java/Kotlin and JavaScript/TypeScript.
-- These checks ran on code/test HEAD `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`; subsequent commits through `efcee7966b790d9bbcffb838e61df84c29fcc1ed` changed documentation only.
+- These checks ran on code/test HEAD `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`; subsequent commits through `آخرین Commit مستنداتی شاخه (مقادیر HEAD را از خود PR بخوان)` changed documentation only.
 - PR #42 is one commit behind main and currently not mergeable; physical-device QA remains pending. No Preview release is claimed.
