@@ -1024,6 +1024,21 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 
 - [ ] QA واقعی روی Samsung Galaxy A53: نصب تازه، ارتقا از نسخه قبلی، خاموش‌بودن پیش‌فرض، مجوز Listener با سوییچ خاموش، روشن/خاموش‌کردن، حفظ صف پس از restart و پاک‌سازی فقط با تأیید. این مرحله در اختیار مالک محصول است.
 
+## اجرای P1 #49 — پایایی دریافت اعلان و تطبیق امن رویدادهای MT5
+
+- [ ] فیلتر بسته‌ها با allowlist دقیق جایگزین substring شود. شناسه‌های رسمی تأییدشده: `net.metaquotes.metatrader5` و `net.metaquotes.metatrader4`. نسخه‌های broker-branded تا زمان تأیید شناسه package مجاز نشوند.
+- [ ] بازپخش `getActiveNotifications()` در `onListenerConnected` حذف یا با dedupe پایدار محافظت شود؛ رویداد قدیمی نباید با reconnect دوباره وارد صف شود.
+- [ ] کلید dedupe پایدار بر پایه package، notification key/id/tag، زمان/شناسه رویداد و شناسه deal/order ساخته و نگهداری شود؛ تکرار همان deal/order حتی با فاصله بیش از ۶۰ ثانیه حذف شود.
+- [ ] نتیجه `SharedPreferences.commit()` بررسی شود؛ storage failure و queue-full به‌صورت قابل مشاهده گزارش شوند و قدیمی‌ترین رکوردها بی‌صدا حذف نشوند.
+- [ ] در `mt.js` تطبیق close/modify فقط وقتی انجام شود که دقیقاً یک candidate معتبر وجود دارد؛ هر ambiguity باید به Needs Review برود و R/statistics جعلی تولید نکند.
+- [ ] تست‌ها: reconnect replay، event تکراری با فاصله بیش از ۶۰ ثانیه، duplicate deal/order، package spoof، چند پوزیشن hedged، partial close، zero-profit close، out-of-order، queue overflow و storage failure.
+- [ ] راهنمای package allowlist، dedupe، رفتار queue-full و reconciliation دستی در docs/MT5_AUTO_JOURNAL.md و docs/BUILD_AND_TEST.md ثبت شود.
+- [ ] JavaScript، Android unit tests، Debug APK، Web PWA و CodeQL روی HEAD نهایی اجرا و نتایج ثبت شوند.
+
+**منابع شناسه بسته رسمی:** [MetaTrader 5 در Google Play](https://play.google.com/store/apps/details?id=net.metaquotes.metatrader5) و [MetaTrader 4 در Google Play](https://play.google.com/store/apps/details?id=net.metaquotes.metatrader4). این شناسه‌ها برای اپ‌های رسمی MetaQuotes هستند؛ نام بروکر یا سرور معاملاتی به‌تنهایی مجوز package دیگری نیست.
+
+**معیار Done:** هیچ اعلان پشتیبانی‌شده‌ای بی‌صدا گم نشود؛ رویداد قدیمی دوباره ingest نشود؛ شکست ذخیره‌سازی و صف پر قابل مشاهده باشد؛ هیچ پوزیشن مبهمی خودکار بسته/تغییر داده نشود و هیچ R اشتباهی ساخته نشود.
+
 ## Handoff نهایی نشست — 2026-12-06 · P0 #48
 
 - تنها مخزن توسعه: `kian-irani/trader-apk-project`.
