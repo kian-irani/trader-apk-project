@@ -264,3 +264,8 @@ Health Connect reads from its shared on-device store. Apps such as Samsung Healt
 ## Health Connect auto-sync refinement — pending CI
 
 Added an opt-in foreground auto-sync setting. It only runs after the user has granted READ_SLEEP, when the app is opened/resumed, and at most once per local day. Manual import remains available. No background sync is claimed. This refinement was committed after the last validated code/config HEAD `0910a07d...`; CI on the latest branch head is pending.
+
+
+## Current validated product changes — 2026-12-06
+
+Health Connect now supports explicit 30-day import and optional foreground auto-sync, after the user separately grants READ_SLEEP and enables the local auto-sync toggle. Auto-sync runs on app open/resume at most once per local day; no background sync service exists. The latest code/config head `0b0b3f19...` passed JavaScript `47632120741`, Android Debug `47632120707`, Web PWA `47632120822`, and CodeQL `47632120843`. Test artifact `15980332453` expires 2026-12-20. Documentation-only commits after that code head require CI rerun; physical-device QA remains open.
