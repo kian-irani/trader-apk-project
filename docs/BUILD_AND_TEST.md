@@ -400,3 +400,13 @@ Validated HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d`:
 - CodeQL `47634474322` PASS.
 
 Artifact ID `15981153297`, expires `2026-12-20T09:43:32Z`, digest `sha256:108c8598747c64824152aba232fc04c8e89e485ffc00dff2b5d037b5f021a00a`. Subsequent commit records only this validation; app code unchanged. Device QA remains pending.
+
+
+## UX-SLEEP-01 regression coverage — 2026-12-06
+
+- `tests/sleep.js` covers the pure sleep model: overnight duration, start/wake flow, manual save/correction, quality, weekly summary, Health Connect provenance and deduplication.
+- `tests/static-assets.js` now checks that `MainActivity.openSleepSettings()` sets `showingHomeDetails`, calls `updateNativeNavigation(0)`, does not call `navigateToSection(0)`, and scrolls to `.sleep-panel`.
+- Static assertions also verify the presence and handler wiring for date, bedtime, wake time, reminder, quality, notes, manual save, start-sleep and record-wake controls.
+- The Android navigation fix is in commit `b26c571e49041fcb8142acea26883f43035b3f68`; regression assertions are in `cb3d2486d16de6ab42cadd126eee1f670816578a`.
+- The last four green workflows (JS `47635919887`, Android `47635919934`, PWA `47635919932`, CodeQL `47635919941`) ran on the earlier HEAD `e354f340...`, before this fix. No exact-head CI run has been observed for `cb3d2486...`; do not treat those older checks as validation of the new code/tests.
+- Physical-device QA is required to confirm opening Settings > Sleep, saving/editing a record, app restart persistence and the full interaction on the target Android phone.
