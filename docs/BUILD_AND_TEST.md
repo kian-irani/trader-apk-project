@@ -361,3 +361,8 @@ Validated code/config SHA `0b0b3f19b197554a331bdea7ed1f2adc73af9e6c`:
 - CodeQL `47632120843` PASS.
 
 Artifact `TraderJournal-APK` ID `15980332453`, run `47632120707`, expires `2026-12-20T09:17:21Z`, digest `sha256:9472cd103cf78cfb6393c35baea67ac30fa3cec9f16b45c34378746acf5e1261`. Documentation commits after this SHA are not covered by these runs; rerun CI on latest branch HEAD. Device QA remains required.
+
+
+## CodeQL SDK alignment — 2026-12-06
+
+The CodeQL Java/Kotlin workflow now installs Android SDK 36 and Build Tools 36.0.0, matching `compileSdk 36` required by Health Connect client 1.1.0. Earlier CodeQL success on the previous workflow is not evidence for this workflow-file change; the new CodeQL run must pass on the resulting HEAD.
