@@ -249,7 +249,7 @@ button{border-radius:10px}button.pri{background:linear-gradient(135deg,#8bd31a,#
 input:focus,select:focus,textarea:focus{border-color:var(--A);box-shadow:0 0 0 3px rgba(118,185,0,.15);outline:none}input[type=checkbox]{accent-color:#76b900}:focus-visible{outline:2px solid #a3e635;outline-offset:3px}
 .app-footer{margin-top:30px;padding:18px 8px;text-align:center;border-top:1px solid var(--ln);color:var(--mute);font-size:12px;line-height:2}.app-footer strong{color:var(--ink)}.app-footer a{color:#a3e635}
 @media(max-width:600px){body{padding:12px 12px 48px}.app-header{padding:13px 12px;border-radius:16px}.brand-mark{width:44px;height:44px}.box{padding:13px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}</style>
+.backup-confirm{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}.backup-confirm[hidden]{display:none}.backup-confirm-panel{width:min(100%,420px);padding:22px;border:1px solid var(--ln);border-radius:18px;background:var(--sf);box-shadow:0 24px 80px rgba(0,0,0,.45)}.backup-confirm-panel h2{margin-top:0}.backup-confirm-actions{display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap;margin-top:18px}.backup-fatal{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--ink)}.backup-fatal[hidden]{display:none}.backup-fatal-panel{width:min(100%,520px);padding:24px;border:1px solid #b45309;border-radius:16px;background:var(--sf)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}</style>
 </head>
 <body>
 <header class="app-header">
@@ -258,6 +258,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--A);box-shadow:0 0 0 3
  <div class="header-chip"><span class="live-dot"></span> XAUUSD</div>
 </header>
 <div class="bn warn" id="toast" role="alert" hidden></div>
+<div id="backupRecoveryFatal" class="backup-fatal" hidden role="alert"><div class="backup-fatal-panel"><h1>بازیابی ایمن اطلاعات متوقف شد</h1><p id="backupRecoveryFatalText">برای جلوگیری از تغییر یا حذف اطلاعات، برنامه تا تکمیل بازیابی باز نمی‌شود.</p><p>اطلاعات محلی را پاک نکن و برنامه را دوباره نصب نکن.</p></div></div>
 <nav role="tablist" id="nav"></nav>
 <div id="subnav" role="tablist" aria-label="زیرصفحه‌ها" hidden></div>
 
@@ -341,7 +342,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--A);box-shadow:0 0 0 3
  <h2>معاملات اخیر</h2><div class="box" id="lst"></div>
  <h2>پشتیبان‌گیری</h2>
  <div class="box" style="margin-bottom:8px"><p class="nt" style="margin:0">پشتیبان کامل: معاملات، عکس‌ها، پوزیشن‌های باز، تنظیمات و چک‌لیست‌ها.</p>
- <button class="pri" id="bkx">دانلود پشتیبان کامل</button><label class="nt" for="bki" style="display:block;margin-top:8px">بازیابی (جای داده‌های فعلی را می‌گیرد):</label><input id="bki" type="file" accept=".json,application/json"><div class="nt" id="bkm"></div></div>
+ <button class="pri" id="bkx">دانلود پشتیبان کامل</button><label class="nt" for="bki" style="display:block;margin-top:8px">بازیابی (جای داده‌های فعلی را می‌گیرد):</label><input id="bki" type="file" accept=".json,application/json"><div class="nt" id="bkm" aria-live="polite"></div></div>
+ <div id="backupConfirm" class="backup-confirm" hidden role="dialog" aria-modal="true" aria-labelledby="backupConfirmTitle" aria-describedby="backupConfirmText"><div class="backup-confirm-panel"><h2 id="backupConfirmTitle">تأیید بازیابی پشتیبان</h2><p id="backupConfirmText">داده‌های فعلی با اطلاعات داخل فایل جایگزین می‌شوند. اگر فایل قدیمی باشد، اطلاعات تمرین فعلی حفظ خواهد شد.</p><div class="backup-confirm-actions"><button id="backupCancel" type="button">انصراف</button><button id="backupApply" class="pri" type="button">تأیید و بازیابی</button></div></div></div>
  <div class="box"><p class="nt" style="margin:0 0 6px">داده‌ها فقط در حافظه همین مرورگر ذخیره می‌شوند. به‌طور منظم CSV را کپی و جایی امن نگه دار؛ برای بازیابی همان متن را اینجا بچسبان.</p>
  <textarea id="exo" rows="5" dir="ltr" placeholder="CSV"></textarea>
  <button id="ex">ساخت CSV برای کپی</button><button id="im">بازیابی از CSV</button><div class="nt" id="msg2"></div></div>
@@ -546,11 +548,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--A);box-shadow:0 0 0 3
 <script src="sleep.js"></script>
 <script src="habits.js"></script>
 <script src="workouts.js"></script>
+<script src="workout-store.js"></script>
+<script src="backup.js"></script>
 <script src="workout-ui.js"></script>
 <script>
 const $=i=>document.getElementById(i),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return fa(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'))};
-const sto=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return v===undefined?null:false}};
+let backupRecovery={ok:true};
+const sto=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');if(!backupRecovery.ok)return false;localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return v===undefined?null:false}};
+backupRecovery=Backup.recover(localStorage);
+if(!backupRecovery.ok){const panel=$('backupRecoveryFatal');$('backupRecoveryFatalText').textContent='بازیابی اطلاعات ناقص ماند ('+backupRecovery.error+'). هیچ تغییری انجام نده و داده‌های برنامه را پاک نکن.';panel.hidden=false;throw new Error('Backup recovery blocked app initialization: '+backupRecovery.error)}
 const ro=x=>Math.round(x*100)/100,rs=x=>(x>0?'+':x<0?'−':'')+fa(Math.abs(ro(x)));
 const TZ='Asia/Tehran',WN=['۱ لندن','۲ اخبار آمریکا','۳ بورس آمریکا','خارج از پنجره'];
 const MK=['بدون خطا','ورود زودهنگام','بدون تأیید تریگر','خارج از پنجره','جابه‌جایی حد ضرر','خروج زودهنگام','افزایش حجم','نگه‌داشتن بیش از برنامه','عبور از سقف روزانه','عبور از سقف معامله جلسه'];
@@ -1040,7 +1047,7 @@ function renderPlannerTasks(){
   card.appendChild(meta);card.appendChild(detail);
   const actions=mk('div','planner-task-actions'),edit=mk('button','','ویرایش'),del=mk('button','','حذف'),move=mk('button','',todayOverride?'تعویق +۱۵ دقیقه':'تعویق ۱۵ دقیقه امروز');move.disabled=!t.enabled||!t.days.includes(wdi(dk(Date.now())));move.onclick=()=>rescheduleTaskToday(t);actions.appendChild(move);if(todayOverride){const reset=mk('button','','بازگردانی زمان اصلی');reset.onclick=()=>resetTaskOverrideToday(t);actions.appendChild(reset)}
   edit.onclick=()=>{editingPlannerTask=t.id;$('ptitle').value=t.title;$('pstart').value=plannerTime(t.start);$('pduration').value=t.duration;$('ppriority').value=t.priority;$('pcategory').value=t.category||'personal';$('preminder').value=String(t.reminder);$('pnotes').value=t.notes||'';for(let i=0;i<7;i++)$('pday'+i).checked=t.days.includes(i);$('psave').textContent='ذخیره تغییرات';$('pcancel').hidden=false;$('ptitle').focus()};
-  del.onclick=()=>{if(!confirm('فعالیت «'+t.title+'» حذف شود؟'))return;if(!sto('tasks',plannerTasks().filter(x=>x.id!==t.id))){$('plannerMsg').textContent='حذف فعالیت ذخیره نشد.';return}if(editingPlannerTask===t.id)resetPlannerForm();renderPlannerTasks();renderToday();rbuild();syncAlarms()};
+  del.onclick=()=>{if(del.dataset.armed!=='1'){del.dataset.armed='1';del.textContent='برای حذف دوباره بزن';return}if(!sto('tasks',plannerTasks().filter(x=>x.id!==t.id))){$('plannerMsg').textContent='حذف فعالیت ذخیره نشد.';return}if(editingPlannerTask===t.id)resetPlannerForm();renderPlannerTasks();renderToday();rbuild();syncAlarms()};
   actions.appendChild(edit);actions.appendChild(del);card.appendChild(actions);out.appendChild(card);
  });
  renderPlannerWeek();
@@ -1082,13 +1089,44 @@ $('q_ic').onclick=()=>{const c=rcfg(),today_=dk(Date.now()),M=new Map();
   if(x[4])L.push(fold('DESCRIPTION:'+esc(x[4])));L.push('BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M',title.replace('SUMMARY','DESCRIPTION'),'END:VALARM','END:VEVENT')});
  L.push('END:VCALENDAR');$('q_ics').value=L.join('\r\n');$('q_ics').select()};
 const _al=alerts;alerts=function(){_al();const m=nowM(),d=dk(Date.now());RB.forEach(x=>{const k=d+'r'+x[0]+x[2];if(x[0]%1440===m&&!FD[k]){FD[k]=1;note('شروع: '+x[2])}})};
-const KEY=/^(mt|journal|cfg|open|tp|nw|lp|rtc|tasks|taskOverrides|sleepLog|sleepSettings|habits|habitLog|rtst\d{4}-\d{2}-\d{2}|c[12]|c[0345]\d{4}-\d\d-\d\d|rtd\d{4}-\d\d-\d\d|im\d+_[01])$/;
-const keys=()=>Object.keys(localStorage).filter(k=>KEY.test(k));
-function save(name,type,text){if(window.Native){Native.saveFile(name,type,text);return}const a=mk('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-$('bkx').onclick=()=>{const data={};keys().forEach(k=>data[k]=localStorage.getItem(k));save('trader-backup-'+dk(Date.now())+'.json','application/json',JSON.stringify({app:'trader-journal',v:1,data}));$('bkm').textContent='فایل در پوشه دانلود ذخیره شد. یک نسخه را بیرون از گوشی نگه دار.'};
-$('bki').onchange=async ev_=>{const f=ev_.target.files[0];if(!f)return;let d;try{const o=JSON.parse(await f.text());d=o.app==='trader-journal'&&o.data;if(!d||!Object.keys(d).every(k=>KEY.test(k)&&typeof d[k]==='string'))throw 0;Object.values(d).forEach(JSON.parse);if(d.journal&&!Array.isArray(JSON.parse(d.journal)))throw 0;if(d.tasks){const ts=JSON.parse(d.tasks);if(!Array.isArray(ts)||!ts.every(t=>Planner.normalizeTask(t,t&&t.id)))throw 0};if(d.taskOverrides){const ov=JSON.parse(d.taskOverrides);if(!ov||Array.isArray(ov)||typeof ov!=='object'||!Object.entries(ov).every(([day,v])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&v&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).every(x=>x&&typeof x==='object'&&Number.isInteger(Number(x.start))&&Number(x.start)>=0&&Number(x.start)<=1439)))throw 0};if(d.sleepLog){const sl=JSON.parse(d.sleepLog);if(!sl||Array.isArray(sl)||typeof sl!=='object'||!Object.entries(sl).every(([day,e])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&Sleep.normalizeEntry(e)))throw 0};if(d.sleepSettings){const ss=JSON.parse(d.sleepSettings);if(!ss||Array.isArray(ss)||typeof ss!=='object'||![0,15,30,45,60].includes(Number(ss.bedReminder)))throw 0};if(d.habits){const hs=JSON.parse(d.habits);if(!Array.isArray(hs)||!hs.every(h=>Habits.normalizeHabit(h,h&&h.id)))throw 0};if(d.habitLog&&!Habits.validateLog(JSON.parse(d.habitLog)))throw 0}catch(_){$('bkm').textContent='این فایل پشتیبان معتبر نیست؛ چیزی تغییر نکرد.';return}
- ev_.target.value='';if(!confirm('داده‌های فعلی با پشتیبان جایگزین شود؟'))return;const prev={};keys().forEach(k=>prev[k]=localStorage.getItem(k));const put=o=>{keys().forEach(k=>localStorage.removeItem(k));Object.keys(o).forEach(k=>localStorage.setItem(k,o[k]))};
- try{put(d);location.reload()}catch(_){put(prev);$('bkm').textContent='حافظه کافی نبود؛ داده‌های قبلی برگشت.'}};
+const backupModels={Planner:Planner,Sleep:Sleep,Habits:Habits,Workouts:Workouts,WorkoutStore:WorkoutStore};
+let pendingBackup=null;
+const backupErrorText=result=>({
+ invalid_backup:'ساختار فایل پشتیبان معتبر نیست.',
+ unsupported_backup_version:'نسخه فایل پشتیبان جدیدتر از این برنامه است.',
+ unknown_key:'فایل شامل کلید ناشناخته است؛ هیچ داده‌ای تغییر نکرد.',
+ invalid_json:'بخشی از فایل پشتیبان JSON معتبر نیست.',
+ invalid_workout_data:'اطلاعات تمرین یا ارتباط بین حرکت‌ها و برنامه‌ها معتبر نیست.',
+ unsupported_workout_version:'نسخه داده تمرین با این برنامه سازگار نیست.',
+ missing_key:'فایل پشتیبان ناقص است.',
+ journal_write_failed:'فضای کافی برای ایجاد نقطه بازگشت وجود ندارد؛ اطلاعات فعلی دست‌نخورده ماند.',
+ restore_failed_rolled_back:'بازیابی انجام نشد؛ اطلاعات قبلی با موفقیت بازگردانده شد.',
+ restore_failed_rollback_pending:'بازیابی متوقف شد؛ Journal بازگشت نگه داشته شده و در شروع بعدی بازیابی می‌شود.',
+ restore_recovery_failed:'بازیابی قبلی هنوز کامل نشده است؛ برنامه برای محافظت از داده‌ها متوقف شد.'
+}[result&&result.error]||'عملیات پشتیبان‌گیری انجام نشد؛ اطلاعات فعلی تغییر نکرد.');
+function closeBackupConfirm(){ $('backupConfirm').hidden=true;pendingBackup=null;$('bki').value='';$('bki').focus() }
+$('backupCancel').onclick=closeBackupConfirm;
+$('backupApply').onclick=()=>{
+ if(!pendingBackup)return;
+ const result=Backup.restore(localStorage,pendingBackup,backupModels);
+ if(!result.ok){$('bkm').textContent=backupErrorText(result);closeBackupConfirm();return}
+ pendingBackup=null;$('bkm').textContent='بازیابی با موفقیت انجام شد؛ برنامه در حال بارگذاری دوباره است.';location.reload();
+};
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('backupConfirm').hidden)closeBackupConfirm()});
+$('bkx').onclick=()=>{
+ const result=Backup.create(localStorage,backupModels);
+ if(!result.ok){$('bkm').textContent=backupErrorText(result);return}
+ save('trader-backup-'+dk(Date.now())+'.json','application/json',JSON.stringify(result.backup));
+ $('bkm').textContent='پشتیبان کامل شامل اطلاعات تمرین ساخته شد. یک نسخه را بیرون از گوشی نگه دار.';
+};
+$('bki').onchange=async event=>{
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ try{
+  const backup=JSON.parse(await file.text()),checked=Backup.validateBackup(backup,backupModels);
+  if(!checked.ok){$('bkm').textContent=backupErrorText(checked);event.target.value='';return}
+  pendingBackup=backup;$('backupConfirm').hidden=false;$('backupApply').focus();
+ }catch(error){$('bkm').textContent='خواندن فایل ممکن نشد؛ اطلاعات فعلی تغییر نکرد.';event.target.value=''}
+};
 $('q_dl').onclick=()=>{$('q_ic').onclick();if($('q_ics').value.startsWith('BEGIN'))save('routine.ics','text/calendar',$('q_ics').value)};
 $('cx').onclick=()=>{endEdit();clearForm();$('msg').textContent='ویرایش لغو شد؛ معامله تغییری نکرد.'};
 // Android back button moves between tabs
@@ -1099,7 +1137,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(d
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if(!window.Native&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(P(rcfg().w)!==null)rbuild();
-renderToday();if(window.WorkoutUI){const workoutUi=window.WorkoutUI.init({$:id=>document.getElementById(id),sto,mk,fa,dk});renderWorkouts=workoutUi.render} $('q_name').value=cfg.name;
+renderToday();if(window.WorkoutUI){const workoutUi=window.WorkoutUI.init({$:id=>document.getElementById(id),sto,mk,fa,dk,store:window.WorkoutStore,storage:window.localStorage});renderWorkouts=workoutUi.render} $('q_name').value=cfg.name;
 $('ob').hidden=!!(cfg.name||cfg.obx||sto('rtc'));$('o_w').value=rcfg().w;$('o_s').value=rcfg().s;$('o_b').value=cfg.bm;
 $('o_z').textContent='همه برنامه و یادآوری‌ها به وقت ایران (Asia/Tehran) است'+(Intl.DateTimeFormat().resolvedOptions().timeZone!==TZ?'؛ ساعت گوشی تو '+Intl.DateTimeFormat().resolvedOptions().timeZone+' است و اثری ندارد.':'.');
 $('o_no').onclick=()=>{cfg.obx=1;sto('cfg',cfg);$('ob').hidden=true};

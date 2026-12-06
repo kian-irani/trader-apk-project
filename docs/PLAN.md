@@ -1,5 +1,15 @@
 # برنامه اجرایی و وضعیت تسک‌ها
 
+## پروتکل اجباری شروع نشست — ابتدا AGENTS و Skill
+
+**این دو فایل در ابتدای هر نشست و پیش از هر عملیات GitHub باید کامل خوانده شوند؛ مراجعه به خلاصه چت قبلی جایگزین آن‌ها نیست.**
+
+1. `AGENTS.md` — قوانین سطح مخزن، ترتیب منابع حقیقت، شاخه/Commit، امنیت، تست، CI و کیفیت UI.
+2. `.github/skills/github-project-phase-delivery/SKILL.md` — گردش‌کار اجرایی ایجنت: بازیابی نشست، Plan-first، گزارش پس از هر ۳ تسک، معیار Done، PR/CI، انتشار Preview و تحویل.
+3. سپس همین `docs/PLAN.md` از ابتدا تا انتهای بخش handoff، و بعد `docs/MASTER_ROADMAP.md`، `docs/PROJECT_STATUS.md`، `docs/FEATURES.md`، `docs/ARCHITECTURE.md` و `docs/BUILD_AND_TEST.md` خوانده و با کد و Actions تطبیق داده شوند.
+
+**قانون یادآوری:** در هر نشست، ایجنت باید قبل از کدنویسی در گزارش آغازین تأیید کند که AGENTS و Skill را در همین نشست خوانده است. اگر هر کدام تغییر کرد، نسخه جاری همان شاخه دوباره خوانده شود. در صورت تعارض، قوانین AGENTS و Skill همراه شواهد زنده مخزن ملاک‌اند؛ Plan فقط وضعیت و ترتیب تسک‌ها را تعیین می‌کند.
+
 این فایل برد اجرایی زنده پروژه است. تعریف کامل دامنه و همه فازها در [مسترپلن جامع](MASTER_ROADMAP.md) نگهداری می‌شود. وضعیت هر تسک فقط پس از انجام واقعی تغییر می‌کند.
 
 ## قوانین اجباری اجرا برای تمام ایجنت‌ها و نشست‌ها
@@ -623,7 +633,7 @@
 ### تسک فوری P0 — همگام‌سازی PR #33 با main پس از PR #40 و تغییرات ذخیره‌سازی
 - [ ] merge-base، commits و فایل‌های تغییرکرده main نسبت به شاخه Native دوباره مقایسه شوند.
 - [x] PR #39 با main همگام شد و پس از موفقیت JavaScript Tests، Web PWA Validation، Android Debug و CodeQL ادغام شد؛ merge commit برابر d11871ef8f12ff9371f183b0a95b5f8a0d41be68 است.
-- [ ] آخرین main با SHA d11871ef8f12ff9371f183b0a95b5f8a0d41be68 به شاخه Native merge شود؛ اکنون PR #33 پنج commit از main عقب است.
+- [ ] آخرین main با SHA d11871ef8f12ff9371f183b0a95b5f8a0d41be68 به شاخه Native merge شود؛ tree ادغام باید WorkoutStore، Backup/Restore و Native را هم‌زمان حفظ کند.
 - [ ] تغییرات main شامل workout-store.js/workout-ui.js، Service Worker، workflowها، AGENTS/Skill و docs حفظ و با شاخه Native ادغام شوند.
 - [ ] تغییرات Native در web/index.html و app/src/main/assets/index.html حفظ شوند؛ اصلاح سربرگ‌های PR #40 نیز در همان نسخه باقی بماند.
 - [ ] PR #33 پس از همگام‌سازی، از نظر regression داده ورزش، Backup/Restore، ناوبری Native و asset parity بازبینی شود.
@@ -892,3 +902,19 @@
 - Commitهای مستندات: PLAN bb1ae64c4fb600b18e24bb57c02f07e6c40f134e؛ Roadmap f3001c473be29d42d73edd20ab94cf0e1dea310e؛ Status 460cd6d44a71de20496445b26fd4db1fc29ef4c5؛ Features 1de255ef65f7c55e877738e5ad26f165eaeb2f57؛ Architecture add36014aac34bf3e5f118abdc01970e0e9011d6؛ Build/Test 712aff888fcc6cd845dcd3c01fc19992a598409a؛ WEB_PWA 6732e16f2dcd78b747fae2861dd5252d17e4f319؛ README fabfc88b4ed09d5f977217b2c95f698c833ece03 و README.fa b0eae418c9a0ddc008bfdf90150082b05dc8e737؛ CHANGELOG 7ac8133c38eb5deb8ac80598e2ad28e32ffe201a.
 - [ ] CI روی head فعلی و Device QA هنوز اجرا نشده‌اند؛ مستندات هیچ‌کدام را PASS اعلام نمی‌کنند.
 
+
+
+### PHASE 07 — وضعیت ادغام‌شده در main (2026-12-06)
+- [x] PR #38 — WorkoutStore integration: merged؛ canonical web/workout-store.js، workout-ui.js و mirror Android در main موجودند.
+- [x] PR #39 — versioned Backup/Restore: merged؛ backup.js، journal rollback/recovery، legacy backup preservation و تست‌های backup در main موجودند.
+- [x] PR #40 — رفع سربرگ‌های تکراری: merged؛ parent «گزارش»، subpage «آمار»، H2های متمایز.
+- [x] CI روی PR #39 head cd0402bc89f42a7b0ff40a3e4e697a6cba77890a: JavaScript run 47592810414 PASS؛ Android Debug run 47592810465 PASS؛ Web PWA run 47592810432 PASS؛ CodeQL run 47592810430 PASS.
+- [x] Deploy Pages روی main d11871ef8f12ff9371f183b0a95b5f8a0d41be68: run 47593215606 PASS؛ Web PWA Validation run 47593215623 PASS.
+- [ ] ادغام همین main با شاخه Native؛ پس از ادغام، cache به lta-web-v5 ارتقا یافته و همه فایل‌های canonical/mirror parity بررسی شوند.
+
+### همگام‌سازی مستندات پس از سه تسک — 2026-12-06
+- [x] PLAN، MASTER_ROADMAP، PROJECT_STATUS و WEB_PWA با PRهای #38/#39/#40 و Native interactions تطبیق داده شدند.
+- [x] FEATURES، ARCHITECTURE، BUILD_AND_TEST، README فارسی/انگلیسی و CHANGELOG با WorkoutStore، Backup/Restore و تعاملات Native به‌روزرسانی شدند.
+- [x] Release note فاز ۷ از docs/releases/phase-7.md وارد شاخه می‌شود.
+- [x] AGENTS.md و Skill از main به‌عنوان نسخه مرجع همگام می‌شوند.
+- [ ] پس از merge commit، head نهایی، PR #33، CI و Device QA دوباره ثبت شوند.

@@ -7,13 +7,16 @@ This repository is the Life & Trading Assistant project (current Android app: Tr
 Before any GitHub maintenance, read `.github/skills/github-project-phase-delivery/SKILL.md`. It is the reusable operating procedure for session recovery, Plan-first implementation, commit discipline, phase completion, versioned preview releases and handoff. `docs/PLAN.md` remains the live task board and overrides no evidence from the current repository/CI.
 
 ## Mandatory source of truth (read at the start of every session)
-1. `docs/PLAN.md` — executable task board, mandatory agent protocol, phase checkboxes and next-session handoff.
-2. `docs/MASTER_ROADMAP.md` — complete product scope and acceptance criteria for all phases.
-3. `docs/PROJECT_STATUS.md` — verified current implementation, CI state and known risks.
-4. `docs/FEATURES.md` — feature inventory; distinguish implemented, under development and planned.
-5. `docs/ARCHITECTURE.md` — actual architecture and integration boundaries.
-6. `docs/BUILD_AND_TEST.md` — test commands and verified build evidence.
-7. Relevant source files and tests — actual code is authoritative for runtime behavior.
+Read in this exact order before any repository operation:
+1. `AGENTS.md` — this repository-wide policy.
+2. `.github/skills/github-project-phase-delivery/SKILL.md` — mandatory reusable delivery procedure.
+3. `docs/PLAN.md` from its opening protocol through the final handoff — executable task board, phase checkboxes and next action.
+4. `docs/MASTER_ROADMAP.md` — complete product scope and acceptance criteria.
+5. `docs/PROJECT_STATUS.md` — verified implementation, CI state and risks.
+6. `docs/FEATURES.md` — implemented/developing/planned feature inventory.
+7. `docs/ARCHITECTURE.md` — actual architecture and integration boundaries.
+8. `docs/BUILD_AND_TEST.md` — reproducible commands and verified build evidence.
+9. Relevant source files, callers, persistence/backup paths and tests — source is authoritative for runtime behavior.
 
 If documents disagree, do not silently guess: inspect source, tests and latest GitHub Actions evidence, then reconcile the documents in the same work branch.
 
@@ -43,6 +46,15 @@ If documents disagree, do not silently guess: inspect source, tests and latest G
 - After each completed phase, publish a versioned GitHub prerelease containing a clearly labelled unsigned Debug APK preview; record tag, source SHA, run, artifact, checksum and URL. Never overwrite a published version. Production-signed Release remains a separate manual workflow and requires secure Actions Secrets.
 - Correct stale claims, broken Markdown, wrong test counts, obsolete run IDs and inaccurate feature states when encountered.
 - End every session by updating the handoff in `docs/PLAN.md`: branch, latest commit, PR/status, changed files, test results, blockers and exact next task.
+
+
+## Mandatory progress reports and documentation synchronization
+- Immediately after **every genuinely completed task**, send the user a concise Persian report before moving to the next task. Include the task result, commit SHA, tests/CI evidence, PR state and any remaining limitation. Do not silently accumulate completed work.
+- After every **three completed tasks**, or immediately after a phase is completed (whichever occurs first), perform a full project-documentation synchronization before starting another task.
+- That synchronization must inspect and update, where relevant, all canonical project documents: `docs/PLAN.md`, `docs/MASTER_ROADMAP.md`, `docs/PROJECT_STATUS.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, `docs/BUILD_AND_TEST.md`, root `README.md` (and language variants), `CHANGELOG.md`, release notes, data-model/user-guide/privacy docs and any affected workflow/technical docs. Do not update only the Plan and call it a full documentation pass.
+- Reconcile every claim with source, tests, current PR head, Actions, artifacts and release state. Correct stale links, phase/task checkboxes, test counts, run IDs, version numbers and unsupported completion claims.
+- Commit the documentation synchronization, then send the user a report listing documents reviewed/updated and the documentation commit SHA. If a document is genuinely unaffected, record that decision in the Plan/handoff rather than inventing edits.
+- At session end, leave a durable handoff in `docs/PLAN.md` and report the exact next action. Never end a session with uncommitted changes or an undocumented completed task.
 
 ## CI/build gates
 - JavaScript unit tests and Android Debug APK must run for pull requests.

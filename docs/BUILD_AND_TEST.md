@@ -354,3 +354,11 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - بررسی ساختاری براکت‌ها/آکولادهای سه فایل Java موفق بود؛ Android compilation هنوز اجرا نشده است.
 - CI و Device QA روی head فعلی PR #33 همچنان pending هستند.
 
+
+## CI baseline پس از ادغام PR #39
+- JavaScript Tests run 47592810414: PASS (شامل workout-store، backup و static-assets).
+- Android Debug APK run 47592810465: PASS.
+- Web PWA Validation run 47592810432: PASS.
+- CodeQL run 47592810430: PASS برای Java/Kotlin و JavaScript/TypeScript.
+- Pages Deploy run 47593215606 و Web PWA Validation run 47593215623 روی main: PASS.
+- این نتایج به PR #33 تعمیم داده نمی‌شوند؛ پس از merge main با Native branch باید CI روی HEAD جدید بررسی شود.

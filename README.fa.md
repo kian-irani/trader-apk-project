@@ -145,3 +145,6 @@ gradle --no-daemon clean assembleDebug
 منبع اصلی نسخه وب در پوشه [`web/`](web/) قرار دارد و برای انتشار از GitHub Pages تنظیم شده است: https://kian-irani.github.io/trader-apk-project/. آخرین Workflow انتشار Pages روی main با run 47592366686 موفق شده است؛ بررسی مستقل HTTP/مرورگر هنوز pending است. فایل‌های Android WebView از همین منبع همگام می‌شوند. داده‌های مرورگر و Android جدا هستند؛ برای انتقال از پشتیبان‌گیری/خروجی برنامه استفاده کنید. [مستندات وب](docs/WEB_PWA.md).
 
 > **آخرین وضعیت (۱۴۰۵/۰۹/۱۵):** PR شماره ۴۰ ادغام شده و Workflow انتشار Pages موفق بوده است (run 47592366686)؛ بررسی مستقل HTTP هنوز pending است. در شاخه بازطراحی Native، برنامه و چک‌لیست اکنون کنترل تکمیل بومی دارند که از handlerهای ذخیره‌سازی فعلی WebView استفاده می‌کنند. PR بازطراحی Native همچنان به CI روی HEAD فعلی و QA دستگاه نیاز دارد.
+
+
+**وضعیت ادغام‌شده main:** WorkoutStore در PR #38، Backup/Restore در PR #39 و اصلاح سربرگ‌ها در PR #40 ادغام شده‌اند. Deploy Pages و Web PWA Validation روی main موفق‌اند (runهای 47593215606 و 47593215623). PR شماره ۳۳ تا همگام‌سازی شاخه، اجرای CI و QA دستگاه در حالت Draft باقی می‌ماند.

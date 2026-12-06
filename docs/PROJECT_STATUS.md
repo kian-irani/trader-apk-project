@@ -133,6 +133,32 @@
 - Dependency Review: محدودیت Dependency Graph در بالا ثبت شد.
 
 
+## آخرین وضعیت انتشار وب — 2026-12-06
+
+- PR #36 ادغام شد؛ Commit: `0ae83ae29c440ab45f24de20d720bbfa22e0a5cd`.
+- GitHub Pages Deploy روی main موفق است: run `47586006365`، artifact `15960486807`.
+- بسته منتشرشده شامل `web/index.html`، `manifest.webmanifest`، `sw.js`، `icon.svg` و ماژول‌های JavaScript است.
+- URL اعلام‌شده توسط GitHub Actions: https://kian-irani.github.io/trader-apk-project/.
+- دریافت HTTP از بیرون و نصب/آفلاین PWA هنوز QA مستقل نشده‌اند؛ تا آن زمان این موارد Done اعلام نمی‌شوند.
+
+
+## سیاست اجباری گزارش‌دهی و همگام‌سازی مستندات — 2026-12-06
+
+- پس از هر تسک تکمیل‌شده، گزارش مستقل فارسی شامل نتیجه، Commit SHA، تست/CI، PR و محدودیت‌ها باید به کاربر ارائه شود.
+- پس از هر سه تسک یا پایان هر فاز (هرکدام زودتر رخ دهد)، تمام اسناد مرجع و مستندات متأثر پروژه باید با سورس و GitHub Actions تطبیق داده و Commit شوند؛ این کار به به‌روزرسانی Plan محدود نیست.
+- دامنه بررسی شامل Plan، Master Roadmap، Project Status، Features، Architecture، Build/Test، READMEها، Changelog، Release Notes، Data Model، User Guide، Privacy و مستندات فنی/Workflowهای مرتبط است.
+- این قاعده در `AGENTS.md`، `.github/skills/github-project-phase-delivery/SKILL.md` و بخش قوانین `docs/PLAN.md` ثبت شده است.
+- در هر پایان نشست، handoff باید آخرین شاخه، Commit، PR، نتایج CI، فایل‌های تغییرکرده، محدودیت‌ها و اقدام دقیق بعدی را ثبت کند.
+
+## وضعیت PHASE 07.3 — Workout Storage
+
+- PR #38 باز است: https://github.com/kian-irani/trader-apk-project/pull/38
+- آخرین head کد/تست پیش از همگام‌سازی سیاست‌ها: `4f6c6566549b330ee705eed47351bda09db33745`.
+- CI روی آن head سبز است: JavaScript `47587359391`، Android Debug `47587359388`، Web PWA `47587359389`، CodeQL `47587359364`.
+- شامل schema versioning، legacy migration، validation، write-ahead journal، rollback/recovery، repository integration، Android asset mirror، offline cache و تست‌های storage/static است.
+- تا ادغام PR و تأیید CI روی main، PHASE 07.3 تکمیل‌شده نهایی محسوب نمی‌شود. PHASE 07.4 Backup/Restore هنوز باز است.
+
+
 ## بازبینی فاز ۲۹ — 2026-12-06
 
 - شاخه فعال بازطراحی Android: `feat/android-native-ux-redesign`.
@@ -259,3 +285,12 @@
 - بررسی ساختاری Java: braces/parentheses/brackets در MainActivity، NativeChecklistDashboard و NativePlannerDashboard متوازن بود؛ این بررسی جایگزین Android compile نیست.
 - CI/Android compile و Device QA روی head فعلی همچنان pending است.
 
+
+
+## وضعیت واقعی main پس از ادغام PRها — 2026-12-06
+- PR #38 WorkoutStore: merged.
+- PR #39 Backup/Restore: merged.
+- PR #40 Web navigation headings: merged.
+- Pages deploy run 47593215606 و Web PWA Validation run 47593215623 روی main SHA d11871ef8f12ff9371f183b0a95b5f8a0d41be68 هر دو PASS.
+- PR #33 Native branch باید main را دریافت کند؛ Planner و Checklist native checkboxes از storage موجود استفاده می‌کنند؛ Home/Trading/Reports summary-only.
+- CI روی head نهایی PR #33 و Device QA هنوز pending است.

@@ -130,3 +130,7 @@
 
 
 | Native toggle failure handling | پیاده‌سازی در شاخه PR؛ CI/Device QA pending | نتیجه ذخیره بررسی می‌شود؛ در شکست، checkbox وب/Native rollback و پیام خطا نمایش داده می‌شود |
+
+| WorkoutStore (PR #38) | ادغام‌شده در main | ذخیره‌سازی محلی نسخه‌بندی‌شده برای exercises/workoutPlans/workoutSessions؛ canonical web و mirror Android |
+| Backup/Restore (PR #39) | ادغام‌شده در main | allowlist، validation، legacy preservation، journal rollback/recovery و تست رگرسیون |
+| Reports navigation fix (PR #40) | ادغام‌شده در main | گروه «گزارش»، زیرصفحه «آمار»، H2های متمایز |

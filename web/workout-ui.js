@@ -29,21 +29,42 @@
 
   function init(deps){
     const $=deps.$,sto=deps.sto,mk=deps.mk,fa=deps.fa,dk=deps.dk;
+    const Store=deps.store||root.WorkoutStore,storage=deps.storage||root.localStorage;
+    const repository=Store&&storage&&typeof Store.createRepository==='function'?Store.createRepository(storage,root.Workouts):null;
+    let storeReady=!!repository,lastStoreError=null;
     if(!$('wExerciseList')||!root.Workouts)return;
     const W=root.Workouts,DAYS=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
     let exercises=[],plans=[],sessions=[],editingExerciseId=null,editingPlanId=null,planDraft=[],sessionDraft=[];
     const id=prefix=>prefix+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
     const weekday=date=>(new Date(date+'T00:00:00Z').getUTCDay()+1)%7;
-    const read=()=>({
-      exercises:(Array.isArray(sto('exercises'))?sto('exercises'):[]).map(x=>W.normalizeExercise(x,x&&x.id)).filter(Boolean),
-      plans:(Array.isArray(sto('workoutPlans'))?sto('workoutPlans'):[]).map(x=>W.normalizePlan(x,x&&x.id)).filter(Boolean),
-      sessions:(Array.isArray(sto('workoutSessions'))?sto('workoutSessions'):[]).map(W.normalizeSession).filter(Boolean)
-    });
+    const read=()=>{
+      if(!repository)return null;
+      const result=repository.load();
+      if(!result.ok){storeReady=false;lastStoreError=result;return null}
+      storeReady=true;lastStoreError=null;return result.stores;
+    };
+    function storeErrorText(result){
+      const code=result&&result.error;
+      if(code==='invalid_json'||code==='invalid_shape'||code==='invalid_data'||code==='duplicate_id'||code==='invalid_reference')return 'داده‌های تمرین معتبر نیستند؛ برای جلوگیری از حذف اطلاعات، ذخیره‌سازی متوقف شد.';
+      if(code==='unsupported_version')return 'نسخه داده تمرین جدیدتر از این برنامه است؛ تا به‌روزرسانی برنامه هیچ تغییری انجام نمی‌شود.';
+      if(code==='recovery_failed'||code==='invalid_journal')return 'بازیابی امن داده تمرین کامل نشد؛ اطلاعات فعلی دست‌نخورده نگه داشته شد.';
+      return 'خواندن یا ذخیره داده تمرین ممکن نشد؛ فضای ذخیره‌سازی را بررسی کن.';
+    }
     function persist(key,value,msgId){
-      if(sto(key,value)===false){$(msgId).textContent='ذخیره اطلاعات ممکن نشد؛ فضای ذخیره‌سازی را بررسی کن.';return false}
+      if(!storeReady||!repository){message(msgId,storeErrorText(lastStoreError));return false}
+      const field={exercises:'exercises',workoutPlans:'plans',workoutSessions:'sessions'}[key];
+      if(!field){message(msgId,'کلید ذخیره‌سازی تمرین ناشناخته است.');return false}
+      const next={exercises:exercises,plans:plans,sessions:sessions};next[field]=value;
+      const result=repository.save(next);
+      if(!result.ok){message(msgId,storeErrorText(result));return false}
+      exercises=result.stores.exercises;plans=result.stores.plans;sessions=result.stores.sessions;lastStoreError=null;
       return true;
     }
-    function refresh(){const d=read();exercises=d.exercises;plans=d.plans;sessions=d.sessions;renderExerciseOptions();render()}
+    function refresh(){
+      const d=read();
+      if(!d){const text=storeErrorText(lastStoreError);['wExerciseMsg','wPlanMsg','wSessionMsg'].forEach(id=>{const el=$(id);if(el)el.textContent=text});return false}
+      exercises=d.exercises;plans=d.plans;sessions=d.sessions;renderExerciseOptions();render();return true
+    }
     function field(parent,label,id,type,value,attrs){
       const wrap=mk('div',attrs&&attrs.full?'full':'');const l=mk('label','',label);l.htmlFor=id;const input=mk(type==='select'?'select':type==='textarea'?'textarea':'input');
       input.id=id;

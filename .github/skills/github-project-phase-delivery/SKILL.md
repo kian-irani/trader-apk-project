@@ -7,14 +7,18 @@ description: Maintain this GitHub repository across sessions and agents. Use for
 
 ## Mandatory source of truth
 
-At the start of every session, inspect the live repository and read, in order:
-1. `docs/PLAN.md` — mandatory rules, executable tasks, current phase and exact handoff.
-2. `docs/MASTER_ROADMAP.md` — complete scope and acceptance criteria.
-3. `docs/PROJECT_STATUS.md` — verified implementation and known risks.
-4. `docs/FEATURES.md` — actual feature state.
-5. `docs/ARCHITECTURE.md` — architecture and boundaries.
-6. `docs/BUILD_AND_TEST.md` — reproducible commands and CI evidence.
-7. `AGENTS.md` and the source/tests relevant to the selected task.
+At the start of every session, before any GitHub maintenance or code change, read in this exact order:
+1. `AGENTS.md` — repository-wide rules and mandatory source-of-truth sequence.
+2. `.github/skills/github-project-phase-delivery/SKILL.md` — this reusable procedure; reread the current branch version if it changed.
+3. `docs/PLAN.md` from its opening session-start protocol through the final handoff — mandatory rules, executable tasks, current phase and exact next action.
+4. `docs/MASTER_ROADMAP.md` — complete product scope and acceptance criteria.
+5. `docs/PROJECT_STATUS.md` — verified implementation and known risks.
+6. `docs/FEATURES.md` — actual feature state.
+7. `docs/ARCHITECTURE.md` — architecture and boundaries.
+8. `docs/BUILD_AND_TEST.md` — reproducible commands and CI evidence.
+9. Relevant source files, callers, persistence/backup paths and tests.
+
+The opening section of `docs/PLAN.md` is the permanent reminder for this sequence. In the first progress report of each session, explicitly confirm that both `AGENTS.md` and this Skill were read in the current session.
 
 Do not trust a previous chat summary over the current repository, commit history, PR state or Actions results. If documents conflict, inspect source, tests and the latest CI evidence, then reconcile the documents in the same branch.
 
@@ -47,11 +51,19 @@ Do not ask for screenshots or routine permission when repository contents, CI lo
 
 ## Progress reporting and continuous plan reconciliation
 
-- After every **three genuinely completed tasks** in an active session, send the user a concise Persian progress report with completed task names, commit IDs, test/CI state and the next task. Continue immediately without waiting for a reply.
+- **After every genuinely completed task**, immediately send the user a concise Persian report before proceeding. Include task result, commit SHA, tests/CI evidence, PR state and unresolved limitations. Never leave completed work unreported.
+- After every **three genuinely completed tasks**, send a consolidated progress report with the three task names, commit IDs, test/CI state and the next task. Continue immediately without waiting for a reply.
 - Send a separate report after each completed phase, including PR/merge, main-branch CI, preview release URL, APK checksum and known limitations.
+- The per-task report does not replace the three-task consolidated report; both are required at their respective boundaries.
 - At the start of every continuation, reconcile open Plan tasks against the Master Roadmap, current source, tests, PRs and Actions. Correct stale or inaccurate task status before proceeding.
 - Every newly discovered defect, limitation or technical debt must be written into the relevant technical document and converted into an actionable Plan task with acceptance criteria, affected paths and validation steps.
-- Do not claim autonomous timed/background notifications; progress reports are emitted at the three-task and phase boundaries during active work. Continue without user input unless a real blocker, missing secret, or irreversible product decision requires it.
+- Do not claim autonomous timed/background notifications; progress reports are emitted at task, three-task and phase boundaries during active work. Continue without user input unless a real blocker, missing secret, or irreversible product decision requires it.
+
+## Documentation synchronization after three tasks or a phase
+
+After every **three completed tasks OR completion of any phase, whichever occurs first**, perform a full documentation synchronization before beginning the next task. Review and reconcile all canonical project documents, not only the Plan: `docs/PLAN.md`, `docs/MASTER_ROADMAP.md`, `docs/PROJECT_STATUS.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, `docs/BUILD_AND_TEST.md`, root `README.md` and language variants, `CHANGELOG.md`, release notes, data-model/user-guide/privacy docs and affected technical/workflow docs. Update every document whose claims are affected; explicitly record why an inspected document needs no change when appropriate. Verify feature states, checkboxes, test counts, current commit/PR SHAs, Actions run/job/artifact IDs, version numbers, checksums and URLs against live repository evidence. Commit this documentation pass and report its commit SHA and the documents reviewed/updated.
+
+The three-task threshold is cumulative within the active work stream and must not be reset merely because the agent changed files, branches or subtasks.
 
 ## Phase completion and release policy
 

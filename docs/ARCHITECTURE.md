@@ -161,3 +161,9 @@
 - MainActivity نتیجه evaluateJavascript را بررسی می‌کند؛ در پاسخ false، NativePlannerDashboard/NativeChecklistDashboard کنترل را به حالت قبلی بازمی‌گردانند و Toast خطا نمایش می‌دهد.
 - این مسیرها همچنان storage موجود را استفاده می‌کنند و هیچ دیتابیس/SharedPreferences موازی اضافه نمی‌کنند.
 
+
+### WorkoutStore و Backup/Restore در main
+- WorkoutStore سه مجموعه exercises، workoutPlans و workoutSessions را با schema version ذخیره و validate می‌کند؛ ماژول canonical در web/workout-store.js است و script sync آن را به app/src/main/assets می‌برد.
+- Backup/Restore از allowlist صریح استفاده می‌کند؛ workoutStoreJournal و backupRestoreJournal هرگز export نمی‌شوند.
+- Import ابتدا کامل validate می‌شود، سپس با Journal قابل‌بازیابی نوشته می‌شود؛ خطای نوشتن باعث rollback و recovery در شروع بعدی می‌شود.
+- Backup قدیمی فاقد کلیدهای ورزش نباید داده تمرین فعلی را حذف کند.

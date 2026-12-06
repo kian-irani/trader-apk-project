@@ -53,4 +53,6 @@ jobs:
           node tests/habits.js
           node tests/workouts.js
           node tests/workout-ui.js
+          node tests/workout-store.js
+          node tests/backup.js
           node tests/static-assets.js

@@ -65,3 +65,7 @@ All notable project changes are recorded here. Preview builds are not production
 - This is an unsigned Debug preview for testing only, not a production-signed APK.
 - Dependency Review is unavailable because repository Dependency Graph is not enabled/supported; no third-party runtime dependencies are currently declared in the app module. Reassess dependency scanning before introducing dependencies.
 - PHASE 26 is complete; see `docs/PLAN.md` and `docs/releases/phase-26.md` for the final phase record.
+
+- Merged PR #38: versioned local WorkoutStore and Android asset mirror.
+- Merged PR #39: versioned Backup/Restore with validation, legacy preservation, journal rollback and recovery.
+- Merged PR #40: distinct Reports/Analysis navigation and page headings; PWA cache invalidation.
