@@ -131,3 +131,12 @@
 - `actionlint`: تمام فایل‌های `.github/workflows/*.yml` در JavaScript CI.
 - CodeQL: Java/Kotlin با build دستی Gradle و JavaScript/TypeScript.
 - Dependency Review: محدودیت Dependency Graph در بالا ثبت شد.
+
+
+## آخرین وضعیت انتشار وب — 2026-12-06
+
+- PR #36 ادغام شد؛ Commit: `0ae83ae29c440ab45f24de20d720bbfa22e0a5cd`.
+- GitHub Pages Deploy روی main موفق است: run `47586006365`، artifact `15960486807`.
+- بسته منتشرشده شامل `web/index.html`، `manifest.webmanifest`، `sw.js`، `icon.svg` و ماژول‌های JavaScript است.
+- URL اعلام‌شده توسط GitHub Actions: https://kian-irani.github.io/trader-apk-project/.
+- دریافت HTTP از بیرون و نصب/آفلاین PWA هنوز QA مستقل نشده‌اند؛ تا آن زمان این موارد Done اعلام نمی‌شوند.

@@ -8,3 +8,14 @@
 - داده مرورگر و Android مستقل است و همگام‌سازی ابری خودکار وجود ندارد.
 - اعلان‌های ورزشی در پنجره معاملاتی نباید به صف آلارم Android اضافه شوند.
 - مخزن قدیمی `Trader-j-p-w-L` تا تأیید انتشار جدید حذف نمی‌شود؛ سپس به صفحه انتقال/آرشیو تاریخی تبدیل خواهد شد.
+
+
+## استقرار GitHub Pages — 2026-12-06
+
+- Repository Pages source: GitHub Actions (تنظیم‌شده در Repository Settings توسط مالک مخزن).
+- Deploy workflow: `.github/workflows/deploy-web.yml`؛ دیگر تلاش نمی‌کند Pages site را با `GITHUB_TOKEN` ایجاد/فعال کند.
+- نتیجه: PASS — run `47586006365` روی main commit `0ae83ae29c440ab45f24de20d720bbfa22e0a5cd`.
+- Pages artifact: `15960486807`؛ archive SHA-256: `6b71bb27a31247afd40f57301974436aee9d61ce6b870ef063a5b14b68405da5`.
+- Artifact log confirms `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg` and the application JavaScript assets were packaged.
+- Environment URL reported by Actions: https://kian-irani.github.io/trader-apk-project/.
+- External HTTP fetch of the deployed URL remains pending independent browser verification; successful Actions deployment is not represented as a successful device/offline QA test.
