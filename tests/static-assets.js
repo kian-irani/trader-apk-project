@@ -489,3 +489,39 @@ assert.match(healthErrorMethods,
   /خواندن اطلاعات خواب ناموفق بود\. دوباره تلاش کن\./,
   'sleep-read failures must expose generic Persian recovery guidance');
 
+
+
+// Native Settings > Sleep must reveal the editable WebView before scrolling.
+// Calling navigateToSection(0) here would reset showingHomeDetails=false and
+// leave every sleep control behind the native Home dashboard.
+const sleepSettingsStart = androidShell.indexOf('private void openSleepSettings()');
+const sleepSettingsEnd = androidShell.indexOf('private void refreshHealthConnectStatus()', sleepSettingsStart);
+assert.ok(sleepSettingsStart >= 0 && sleepSettingsEnd > sleepSettingsStart,
+  'MainActivity must keep a dedicated Native Settings sleep-navigation handler');
+const sleepSettingsMethod = androidShell.slice(sleepSettingsStart, sleepSettingsEnd);
+assert.match(sleepSettingsMethod, /showingHomeDetails\s*=\s*true/,
+  'opening sleep settings must explicitly request editable Home details');
+assert.match(sleepSettingsMethod, /updateNativeNavigation\(0\)/,
+  'opening sleep settings must reveal the WebView through native navigation state');
+assert.doesNotMatch(sleepSettingsMethod, /navigateToSection\(0\)/,
+  'sleep navigation must not call the helper that resets showingHomeDetails');
+assert.match(sleepSettingsMethod, /sleep-panel/,
+  'opening sleep settings must scroll to the actual sleep panel');
+
+const sleepUiStart = html.indexOf('function renderSleep(');
+const sleepUiEnd = html.indexOf('let editingHabitId', sleepUiStart);
+assert.ok(sleepUiStart >= 0 && sleepUiEnd > sleepUiStart,
+  'sleep UI must expose a bounded render and action section');
+const sleepUi = html.slice(sleepUiStart, sleepUiEnd);
+for (const id of ['sleepDate', 'sleepBedtime', 'sleepWakeTime', 'sleepReminder', 'sleepQuality', 'sleepNotes', 'sleepSave']) {
+  assert.match(html, new RegExp('id="' + id + '"'),
+    'sleep UI must keep the ' + id + ' control');
+}
+assert.match(sleepUi, /sleepStart\.onclick\s*=\s*sleepStartNow/,
+  'Start Sleep must be connected to the sleep-start action');
+assert.match(sleepUi, /sleepWake\.onclick\s*=\s*sleepWakeNow/,
+  'Record Wake must be connected to the wake action');
+assert.match(sleepUi, /sleepSave\.onclick\s*=\s*saveManualSleep/,
+  'manual sleep save must be connected to its persistence action');
+assert.match(sleepUi, /sleepReminder\.onchange/,
+  'sleep reminder changes must persist and refresh alarms');
