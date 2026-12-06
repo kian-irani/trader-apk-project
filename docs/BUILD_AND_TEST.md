@@ -341,3 +341,9 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - tests/static-assets.js اکنون CheckBox واقعی، callback محدود، group id/index، dispatch رویداد change، refresh شمارنده و عدم ایجاد storage مستقل را assert می‌کند.
 - JavaScript Tests و Android Debug Build باید روی head نهایی PR #33 اجرا شوند؛ PR Draft است و check-run جدید برای این تغییرات هنوز ثبت نشده.
 - Device QA برای کلیک، حفظ scroll، بازگشت Back، تغییر هم‌زمان WebView/Native و حفظ localStorage اجرا نشده است.
+
+## Native Planner interaction — 2026-12-06
+
+- tests/static-assets.js قرارداد CheckBox، status vocabulary، key quote، key length، کلیدهای rtd/rtst، snapshot status و cache payload را assert می‌کند.
+- Android Planner dashboard دیگر فقط نمایشی نیست؛ تیک انجام‌شدن از مسیر JavaScript handler موجود ذخیره می‌شود.
+- JavaScript Tests، Android Debug Build و CodeQL روی head نهایی PR #33 هنوز اجرا/تأیید نشده‌اند؛ Device QA برای لمس، scroll، Back، تغییر هم‌زمان WebView/Native و حفظ داده نیز NOT RUN است.
