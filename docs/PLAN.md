@@ -1303,3 +1303,24 @@ Final validated SHA: f968456b947b3c39871be8ba6834d8c301ef52a1.
 - CodeQL Security Analysis #47650218306 — PASS (Java/Kotlin and JavaScript/TypeScript).
 - APK artifact #15987577803 (`TraderJournal-APK`), SHA-256 `746d715dbca0f2dcf4d67c6a54aaf980509f07f5ba18248b43da5662204fe667`, expires 2026-12-20. Debug test artifact only.
 - HC-50 implementation and automated validation are complete. Keep issue #50 open until PR #42 is merged. Samsung Galaxy A53 QA remains pending; do not publish Preview/Production until P0 #48 device QA is resolved.
+
+
+## CI-PR42-01 — رفع ناسازگاری Web/Android mirror و تست قرارداد Native Trade | P1
+
+**وضعیت:** IN_PROGRESS  
+**Branch:** `feat/native-ux-finalization`  
+**مبنای بررسی:** `19a663648f6048cbfa5facf2a996bc0466d10584`
+
+### شواهد خط پایه
+- Web PWA run `47651269047`، job `146087635601`: Step `Check canonical web assets match Android mirror` شکست خورد؛ لاگ دقیق: `stale Android mirror: index.html`.
+- JavaScript Tests run `47651269018`، job `146087635665`: Step `Run unit tests` شکست خورد؛ assertion در `tests/static-assets.js` متن `این فرم فقط ژورنال دستی را ثبت می‌کند` را انتظار دارد، اما متن NativeTradeEntryDialog با آن قرارداد هم‌خوان نیست.
+- Android Debug run `47651269118` و CodeQL run `47651269063` روی head فعلی PASS بودند.
+
+### دامنه و معیار پذیرش
+- [ ] همگام‌سازی دقیق `app/src/main/assets/index.html` با مرجع canonical یعنی `web/index.html`، بدون تغییر منطق مرجع وب.
+- [ ] اصلاح متن ایمنی فرم Native برای بیان دقیق ثبت دستی ژورنال و انطباق با assertion موجود؛ تست را بی‌دلیل تضعیف نکن.
+- [ ] اجرای بررسی byte-identical mirror و تست‌های JavaScript مرتبط؛ CI کامل PR باید روی HEAD نهایی سبز شود.
+- [ ] ثبت SHA و run IDهای exact-head در همین Plan و حفظ وضعیت Device QA به‌عنوان Pending.
+
+**ریسک/محدوده:** رفع drift دارایی و ناسازگاری متن؛ بدون تغییر Schema، داده کاربر، مجوز یا رفتار MT5.  
+**اقدام بعدی:** اعمال دو اصلاح محدود، بازبینی diff و اعتبارسنجی workflowهای شکست‌خورده روی SHA جدید.
