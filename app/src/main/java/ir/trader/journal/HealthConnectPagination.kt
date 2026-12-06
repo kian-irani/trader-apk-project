@@ -44,7 +44,7 @@ internal object HealthConnectPagination {
                 }
                 result.addAll(page.records)
 
-                val nextToken = page.nextPageToken?.takeIf { it.isNotBlank() }
+                val nextToken = page.nextPageToken?.takeIf { it.isNotEmpty() }
                     ?: return@withTimeout result
                 if (!seenTokens.add(nextToken)) {
                     throw IllegalStateException("Health Connect returned a repeated page token")
