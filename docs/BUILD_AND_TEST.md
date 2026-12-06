@@ -320,3 +320,12 @@ The branch received documentation-only commits after that validated code/test HE
 - CodeQL run `47628457260` — PASS for Java/Kotlin and JavaScript/TypeScript.
 - Android test artifact: `TraderJournal-APK`, ID `15978666448`, run `47628457253`, expiration `2026-12-20T08:33:53Z`, archive digest `sha256:b5808e1a6f16626ec33d373b47242c4f03bd26981a787296c94c980bc54ad387`.
 - Artifact is for physical-device testing only; it is not a published Preview or Production release. Device QA remains open.
+
+
+## Planned Android integration validation — not yet implemented
+
+Before enabling Health Connect, verify dependency/API compatibility with the current Android Gradle Plugin, compile SDK and minimum SDK. Add unit/instrumentation coverage for provider missing/outdated, permission grant/revoke, empty result, overlapping sessions, duplicate imports, timezone/DST and manual fallback. Validate backup/restore and schema migration for imported sleep provenance.
+
+For Settings and onboarding, test fresh install, upgrade from existing app data, process death between wizard steps, denied/permanently denied permissions, return from Android Settings, and Web/PWA unsupported states. For MT5 controls, test listener permission separately from Auto Journal preference and confirm disabled ingestion stores no new events.
+
+These are acceptance requirements for Issues #44–#46, not evidence of completed tests.
