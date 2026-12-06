@@ -404,3 +404,22 @@ Trader Journal باید از یک ژورنال معاملاتی به دستیا�
 PR #42 با عنوان «feat(android): add native-first navigation and trading entry» مرحله اول معماری Android-first را ارائه می‌کند؛ این PR هنوز باز است و ادغام نشده است. محدوده آن شامل پوسته Native، پنج مقصد Bottom Navigation، صفحات خلاصه بومی Home/Planner/Checklist/Trading/Reports، کنترل‌های تکمیل Planner و Checklist با مسیر ذخیره‌سازی فعلی WebView، فرم ثبت دستی ژورنال و نرمال‌سازی ارقام فارسی/عربی است.
 
 این تحویل به‌معنای Native شدن تمام صفحات نیست؛ CRUD تفصیلی، ویرایش معاملات/تصاویر و برخی زیرصفحه‌ها همچنان در WebView قرار دارند. هیچ فرمانی برای ارسال، ویرایش یا بستن سفارش/پوزیشن MT5 اضافه نشده است. چهار CI روی کد/تست SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f` موفق‌اند: JavaScript `47627119581`، Android Debug `47627119548`، Web PWA `47627119527` و CodeQL `47627119508`. Device QA روی گوشی واقعی هنوز ثبت نشده و مانع اعلام تکمیل تجربه Native است.
+
+
+## Product requirements added — 2026-12-06 (planned, not implemented)
+
+### PHASE 00/02 — Welcome & Settings
+- Add a first-run, resumable Welcome/Setup flow with editable profile, Asia/Tehran timezone default, sleep/wake goals, active symbols, broker server offset and notification preferences.
+- Add a dedicated Settings destination and a permission/integration center with truthful Android permission states, rationale, system-settings deep links, refresh and disable/revoke guidance.
+- Do not request sensitive permissions during the welcome screen; request only after a user-initiated integration action.
+
+### PHASE 05 — Sleep data sources
+- Keep manual sleep logging as a fallback, but add optional Health Connect read integration for sleep sessions/stages.
+- Read only the minimum sleep permission after explicit consent; retain source/provenance, timezone and stable source identifiers; deduplicate imports and handle overlap/revocation/provider-unavailable states.
+- Do not infer sleep quality or personal notes from imported sessions. Quality remains self-reported.
+
+### PHASE 16 — MT5 journal discoverability
+- Move the primary Auto Journal and Notification Listener access controls into Settings > Integrations > MetaTrader 5; expose separate system permission and in-app ingestion states.
+- Retain the existing notification parser and local-only queue; no non-MT5 notification content may be stored.
+
+Tracking: Issues [#44](https://github.com/kian-irani/trader-apk-project/issues/44), [#45](https://github.com/kian-irani/trader-apk-project/issues/45), [#46](https://github.com/kian-irani/trader-apk-project/issues/46). These are planned requirements; no implementation or Health Connect connection is claimed yet.
