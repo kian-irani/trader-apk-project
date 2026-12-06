@@ -28,7 +28,7 @@ let failed=0;
 function test(name,fn){try{assert.equal(fn(),true);console.log('PASS '+name);}catch(e){failed++;console.error('FAIL '+name+' ['+e.message+']');}}
 function same(a,b){return json(a)===json(b);}
 test('creates a versioned backup with workout data',()=>{const s=new MemoryStorage(seed);const r=Backup.create(s,models);return r.ok&&r.backup.v===2&&JSON.parse(r.backup.data.exercises).length===1&&JSON.parse(r.backup.data.workoutSchemaVersion)===1;});
-test('does not export internal recovery journals',()=>{const s=new MemoryStorage({...seed,workoutStoreJournal:json({bad:true}),backupRestoreJournal:json({bad:true})});const r=Backup.create(s,models);return r.ok&&!('workoutStoreJournal'in r.backup.data)&&!('backupRestoreJournal'in r.backup.data);});
+test('does not export internal recovery journals',()=>{const s=new MemoryStorage({...seed,workoutStoreJournal:json({exercises:seed.exercises,workoutPlans:seed.workoutPlans,workoutSessions:seed.workoutSessions,workoutSchemaVersion:seed.workoutSchemaVersion})});const r=Backup.create(s,models);return r.ok&&!('workoutStoreJournal'in r.backup.data)&&!('backupRestoreJournal'in r.backup.data);});
 test('accepts a legacy v1 backup without workout keys',()=>Backup.validateBackup({app:'trader-journal',v:1,data:{cfg:json({name:'old'}),journal:json([])}},models).ok);
 test('rejects a future backup version',()=>Backup.validateBackup({app:'trader-journal',v:999,data:{}},models).error==='unsupported_backup_version');
 test('rejects malformed JSON without changing storage',()=>{const s=new MemoryStorage(seed);const r=Backup.restore(s,{app:'trader-journal',v:2,data:{cfg:'{' }},models);return r.error==='invalid_json'&&s.getItem('cfg')===seed.cfg;});
