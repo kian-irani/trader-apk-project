@@ -618,12 +618,24 @@
 ## بهینه‌سازی عملیاتی قوانین و Skillها — AGENT-OPS-02
 
 - [x] ممیزی اولیه AGENTS، Skill تحویل، Plan، handoff و اسناد Build/Architecture انجام شد؛ تکرار RTEP و پراکندگی دستورها شناسایی شد.
-- [ ] ایجاد مرجع عملیاتی واحد در docs/AGENT_OPERATIONS.md و ساده‌سازی RTEP در AGENTS/Skill برای جلوگیری از drift.
-- [ ] بازنویسی Skill تحویل با مراحل اجرایی، معیارهای Done، اعتبار شواهد، اندازه تسک، بازیابی و قواعد batch/commit.
-- [ ] ایجاد فهرست واقعی Skills در .github/skills/README.md؛ فقط Skillهای موجود و بررسی‌شده ثبت شوند.
-- [ ] اتصال راهنمای عملیات به README و Build/Test؛ حذف تکرارهای غیرضروری بدون حذف الزامات.
+- [x] ایجاد مرجع عملیاتی واحد در docs/AGENT_OPERATIONS.md و ساده‌سازی RTEP در AGENTS/Skill برای جلوگیری از drift.
+- [x] بازنویسی Skill تحویل با مراحل اجرایی، معیارهای Done، اعتبار شواهد، اندازه تسک، بازیابی و قواعد batch/commit.
+- [x] ایجاد فهرست واقعی Skills در .github/skills/README.md؛ فقط Skillهای موجود و بررسی‌شده ثبت شوند.
+- [x] اتصال راهنمای عملیات به README و Build/Test؛ حذف تکرارهای غیرضروری بدون حذف الزامات.
 - [ ] بازخوانی فایل‌های تغییرکرده، بررسی لینک‌ها و اجرای CI روی HEAD جدید PR.
 
 **معیار پذیرش:** هر الزام مرجع مشخص داشته باشد؛ چرخه شروع/اجرا/اعتبارسنجی/Commit/گزارش/بازیابی بدون ابهام باشد؛ قوانین گزارش‌دهی با آستانه سه تسک تعارض نداشته باشند؛ Skillها جعل یا خودکاربارگذاری‌شده فرض نشوند؛ هیچ تست یا کار محصولی برای کاهش بار چت حذف نشود.
 **محدوده:** فقط قوانین، Skillها و مستندات عملیات ایجنت؛ بدون تغییر کد اپ.
 **اعتبارسنجی:** بازخوانی فایل‌های جدید/تغییریافته، بررسی مسیر لینک‌های نسبی، JavaScript CI و Android Debug CI روی SHA دقیق PR؛ Runtime تست اپ خارج از دامنه این تغییر مستنداتی است.
+
+
+### Handoff — AGENT-OPS-02 / 2026-12-06
+- Branch: docs/resilient-session-execution-2026-12-06
+- PR: https://github.com/kian-irani/trader-apk-project/pull/54 (open; not merged).
+- Last validated pre-Plan documentation commit: d791246e8ba9f9e19286bf3cd38b0696aef90892.
+- Files changed in this optimization: AGENTS.md; .github/skills/github-project-phase-delivery/SKILL.md; .github/skills/README.md; docs/AGENT_OPERATIONS.md; docs/PLAN.md; docs/BUILD_AND_TEST.md; README.md.
+- Verified readback: AGENTS retains CI, product safety and UI sections; Skill contains session bootstrap, task loop, validation, reporting, PR gates and recovery; operations reference and skill index exist; README and Build/Test link to them.
+- Verified repository Skill inventory: one Skill, github-project-phase-delivery. No additional repository Skill is claimed. Skill invocation is explicit reading, not an assumed auto-loader.
+- CI on preceding documentation head d791246e8ba9f9e19286bf3cd38b0696aef90892: JavaScript run 47642753206, Android Debug run 47642753189, CodeQL run 47642753227 — running when checked; do not mark PASS until completed on the latest PR head.
+- Runtime/product tests and physical-device QA were not run; this is a documentation-only change.
+- Next action: wait for all required checks on the final PR #54 head, inspect any failed job/log, then update this handoff with exact final SHA and results. Merge only after required checks pass; verify main CI after merge.
