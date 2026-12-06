@@ -178,3 +178,8 @@ Users can manually import sleep sessions, or opt into foreground auto-sync after
 ### Sleep form navigation fix (open PR #42)
 
 The Settings > Sleep shortcut now reveals the editable WebView details before scrolling to the sleep form. The previous navigation path could keep the WebView hidden behind Native Home. Static regression checks cover the route and the date/time/reminder/quality/notes/save controls. Exact-head CI and device verification are still pending.
+
+
+## Latest audit and CI — 2026-12-06
+
+The full source/UI/UX audit is recorded in [docs/REPOSITORY_AUDIT_2026-12-06.md](docs/REPOSITORY_AUDIT_2026-12-06.md). The audit HEAD passed JavaScript Tests, Web PWA Validation, Android Debug/JUnit/APK and both CodeQL language analyses. PR #42 remains open and unmerged; the APK is a test artifact, not a public release. Physical-device QA is pending. A P0 issue remains open: MT5 Auto Journal must become explicit opt-in and disabling it must preserve queued events (Issue #48).
