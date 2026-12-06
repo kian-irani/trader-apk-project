@@ -7,14 +7,18 @@ description: Maintain this GitHub repository across sessions and agents. Use for
 
 ## Mandatory source of truth
 
-At the start of every session, inspect the live repository and read, in order:
-1. `docs/PLAN.md` — mandatory rules, executable tasks, current phase and exact handoff.
-2. `docs/MASTER_ROADMAP.md` — complete scope and acceptance criteria.
-3. `docs/PROJECT_STATUS.md` — verified implementation and known risks.
-4. `docs/FEATURES.md` — actual feature state.
-5. `docs/ARCHITECTURE.md` — architecture and boundaries.
-6. `docs/BUILD_AND_TEST.md` — reproducible commands and CI evidence.
-7. `AGENTS.md` and the source/tests relevant to the selected task.
+At the start of every session, before any GitHub maintenance or code change, read in this exact order:
+1. `AGENTS.md` — repository-wide rules and mandatory source-of-truth sequence.
+2. `.github/skills/github-project-phase-delivery/SKILL.md` — this reusable procedure; reread the current branch version if it changed.
+3. `docs/PLAN.md` from its opening session-start protocol through the final handoff — mandatory rules, executable tasks, current phase and exact next action.
+4. `docs/MASTER_ROADMAP.md` — complete product scope and acceptance criteria.
+5. `docs/PROJECT_STATUS.md` — verified implementation and known risks.
+6. `docs/FEATURES.md` — actual feature state.
+7. `docs/ARCHITECTURE.md` — architecture and boundaries.
+8. `docs/BUILD_AND_TEST.md` — reproducible commands and CI evidence.
+9. Relevant source files, callers, persistence/backup paths and tests.
+
+The opening section of `docs/PLAN.md` is the permanent reminder for this sequence. In the first progress report of each session, explicitly confirm that both `AGENTS.md` and this Skill were read in the current session.
 
 Do not trust a previous chat summary over the current repository, commit history, PR state or Actions results. If documents conflict, inspect source, tests and the latest CI evidence, then reconcile the documents in the same branch.
 
