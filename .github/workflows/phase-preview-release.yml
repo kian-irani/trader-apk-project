@@ -16,34 +16,24 @@ jobs:
   preview:
     name: Test, build and publish phase preview APK
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 40
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Setup Node.js 20
-        uses: actions/setup-node@v4
+      - name: Validate committed Room schema snapshots
+        run: python3 scripts/validate-room-schemas.py
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Validate JavaScript syntax
-        run: |
-          for file in app/src/main/assets/*.js tests/*.js; do
-            node --check "$file"
-          done
+        run: bash scripts/check-legacy-js-syntax.sh
 
-      - name: Run all JavaScript unit tests
-        run: |
-          node tests/mt.js
-          node tests/dashboard.js
-          node tests/planner.js
-          node tests/sleep.js
-          node tests/habits.js
-          node tests/workouts.js
-          node tests/workout-ui.js
-          node tests/workout-store.js
-          node tests/backup.js
-          node tests/static-assets.js
+      - name: Run all legacy regression suites
+        run: bash scripts/test-legacy-js.sh
 
       - name: Resolve phase preview version
         id: version
@@ -61,26 +51,24 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Setup Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
+      - name: Setup Android SDK 36
         uses: android-actions/setup-android@v4
 
-      - name: Install Android SDK 35
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Install Android SDK 36
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Setup Gradle 8.13
+      - name: Setup Gradle from committed Wrapper
         uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '8.13'
 
-      - name: Build versioned preview APK
+      - name: Build and test versioned preview APK
         env:
           APP_VERSION_NAME: ${{ steps.version.outputs.version_name }}
-        run: gradle --no-daemon clean assembleDebug --stacktrace
+        run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace
 
       - name: Calculate APK checksum
         id: checksum

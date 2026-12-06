@@ -1,3 +1,15 @@
+## Current validation state — CI stabilization and SYS-01 (2026-12-06)
+
+- PR #63 exact-head CI passed after rerun: Android Debug + Room schema and legacy JavaScript/actionlint both succeeded; PR #63 was squash-merged.
+- Main push after that merge: Kotlin/KSP and Java compilation succeeded, but `testDebugUnitTest` failed because Maven Central returned HTTP 429 while resolving `org.robolectric:nativeruntime-dist-compat:1.0.18`. This was a dependency download failure, not a Kotlin compiler or test assertion failure. See [the main CI run](https://github.com/kian-irani/trader-apk-project/actions/runs/47676135876).
+- SYS-01 adds a GCS Maven Central mirror before Maven Central, with Maven Central retained as fallback. This mitigation remains unverified until the exact PR-head CI passes.
+- Current Android gate: `./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace`.
+- Current Release gate: `./gradlew --no-daemon testDebugUnitTest lintRelease assembleRelease --stacktrace` after secure signing-key validation.
+- Current Preview gate: `./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace`.
+- Shared legacy scripts: `bash scripts/check-legacy-js-syntax.sh` and `bash scripts/test-legacy-js.sh`; the latter runs all ten regression suites for CI, Release and Preview.
+- All Android workflows must use the committed Gradle Wrapper 8.14.8 and Android SDK 36; never install a separate Gradle version in a workflow.
+- SYS-01 adds Domain model validation tests. Compose UI and physical-device tests remain future tasks because the current navigation destinations are placeholders.
+
 # Build and Test Baseline
 
 ## Native Android target baseline — NATIVE-01 / ADR-0001
@@ -13,7 +25,7 @@
 - CodeQL #47655950373 — PASS
 - Physical-device QA — NOT RUN / owner validation pending.
 
-**Current main validation:** SHA `999e66e5153d2c03eff5280814b73293725fa243`; Android Debug + JUnit run [47668856239](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856239) PASS; JavaScript Tests [47668856170](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856170) PASS; CodeQL [47668856127](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856127) PASS for both Java/Kotlin and JavaScript/TypeScript.
+**Historical main validation (before the later CI consolidation):** SHA `999e66e5153d2c03eff5280814b73293725fa243`; Android Debug + JUnit run [47668856239](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856239) PASS; JavaScript Tests [47668856170](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856170) PASS; CodeQL [47668856127](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856127) PASS for both Java/Kotlin and JavaScript/TypeScript.
 
 **Release constraint:** Google Play requires target API 36 or higher for new apps and app updates from 2026-08-31. targetSdk 34 on PR #42 is therefore not a public-release target. See [ADR-0001](adr/ADR-0001-native-android-architecture.md).
 
@@ -38,8 +50,8 @@
 - Workout storage tests: `node tests/workout-store.js`
 - Backup/Restore tests: `node tests/backup.js`
 - Static HTML/CSS structure checks: `node tests/static-assets.js`
-- Android Debug APK: `gradle --no-daemon clean assembleDebug` (preview version name can be set with `APP_VERSION_NAME`; CI `versionCode` uses global `GITHUB_RUN_ID` to remain unique across workflows).
-- Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration; GitHub Release workflow is manual-only).
+- Android Debug APK: `./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug` (preview version name can be set with `APP_VERSION_NAME`; CI `versionCode` uses global `GITHUB_RUN_ID` to remain unique across workflows).
+- Android Release APK: `./gradlew :app:assembleRelease` (requires secure signing configuration; GitHub Release workflow is manual-only).
 
 ## Verified test results for PHASE 02
 
