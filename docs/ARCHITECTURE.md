@@ -96,3 +96,10 @@ The Android Native app now has a layered local data foundation:
 - TraderAppContainer composes repositories without introducing a DI framework.
 
 Room schema export is enabled and the generated v1 JSON snapshot is checked in under app/schemas. No destructive migration is configured; there is no legacy WebView-storage migration. UI screens must depend on repository interfaces/container rather than accessing DAO instances directly.
+
+
+## Native planner presentation and scheduling — NATIVE-05
+
+The Today, Planner and Checklist destinations are Jetpack Compose screens. Navigation collects task and per-date status Flows from `PlannerRepository` and passes immutable snapshots plus suspend mutation callbacks to the screens. UI code does not access Room DAOs directly.
+
+Scheduling decisions live in `domain/scheduling/PlannerSchedule.kt`: `repeatDaysMask` uses Monday bit 0 through Sunday bit 6; one-off tasks match only their configured date; recurring tasks do not appear before their configured start date. The same domain layer computes daily totals/progress and the next actionable task. NATIVE-05 reuses Room schema v1 and requires no migration. No network or broker interaction was added.
