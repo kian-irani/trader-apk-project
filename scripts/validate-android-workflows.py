@@ -72,7 +72,8 @@ def main() -> None:
         "push:\n    branches: [main]",
         "github.event_name == 'push' || github.event_name == 'workflow_dispatch'",
         "branch.name === 'main' || branch.protected || openHeads.has(branch.name)",
-        "comparison.data.ahead_by !== 0",
+        "comparison.data.ahead_by !== 0 && hasUniqueDiff",
+        "comparison.data.files.length > 0",
         "ref: `heads/${branch.name}`",
     )
     for guard in required_cleanup_guards:
