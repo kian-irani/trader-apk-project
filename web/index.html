@@ -739,7 +739,21 @@ function syncNativeReports(){
  const data={date:$('todayDate')?$('todayDate').textContent.trim():'',totalTrades:all.n,winRate:Math.round(all.wr*100),netR:all.s,expectancy:all.ex,profitFactor:all.pf===Infinity?'∞':String(ro(all.pf)),drawdown:all.dd,monthTrades:recent.n,monthNetR:recent.s,windows};
  try{const json=JSON.stringify(data);if(json.length<=16384)Native.reports(json)}catch(_){}
 }
-window.TraderApp={navigate:goSection,refreshSettings:refreshSettingsStatus,setHealthConnectStatus:(status,message)=>{
+window.TraderApp={navigate:goSection,refreshSettings:refreshSettingsStatus,
+openWelcomeFlow:()=>openWelcomeFlow(true),
+setMtAutoJournalEnabled:enabled=>{
+ const on=!!enabled;cfg.mtoff=on?0:1;sto('cfg',cfg);
+ if(window.Native&&typeof Native.setAutoJournalEnabled==='function')Native.setAutoJournalEnabled(on);
+ if($('mton'))$('mton').checked=on;
+ mtStatus();mtPull();return true;
+},
+setHealthConnectAutoSync:enabled=>{
+ const on=!!enabled;cfg.healthConnectAutoSync=on;if(on)cfg.healthConnectLastSync='';
+ sto('cfg',cfg);
+ if(window.Native&&typeof Native.setHealthAutoSyncEnabled==='function')Native.setHealthAutoSyncEnabled(on);
+ if($('healthConnectAuto'))$('healthConnectAuto').checked=on;
+ if(on)refreshSettingsStatus();return true;
+},setHealthConnectStatus:(status,message)=>{
  const label=$('healthConnectStatus'),sync=$('healthConnectSync'),permission=$('healthConnectPermission'),auto=$('healthConnectAuto');
  if(!label||!sync||!permission)return;
  label.textContent=message||'وضعیت Health Connect مشخص نیست.';
@@ -1320,7 +1334,8 @@ function closeWelcome(state){
  localStorage.setItem(WELCOME_KEY,state);
  localStorage.removeItem(WELCOME_KEY+'.step');
  cfg.obx=1;sto('cfg',cfg);$('ob').hidden=true;$('welcomeFlow').hidden=true;
- if(window.Native&&typeof Native.setOnboardingVisible==='function')Native.setOnboardingVisible(false);
+ if(window.Native&&typeof Native.finishOnboarding==='function')Native.finishOnboarding();
+ else if(window.Native&&typeof Native.setOnboardingVisible==='function')Native.setOnboardingVisible(false);
 }
 $('welcomeNext').onclick=()=>{
  if(welcomeStep===1&&(!$('welcomeWake').value||!$('welcomeSleep').value)){$('welcomeError').textContent='ساعت خواب و بیداری را مشخص کن یا بعداً از تنظیمات تکمیل کن.';return}
@@ -1339,7 +1354,8 @@ $('welcomeFinish').onclick=()=>{
  sto('cfg',cfg);
  localStorage.setItem(WELCOME_KEY,'done');
  localStorage.removeItem(WELCOME_KEY+'.step');
- if(window.Native&&typeof Native.setOnboardingVisible==='function')Native.setOnboardingVisible(false);
+ if(window.Native&&typeof Native.finishOnboarding==='function')Native.finishOnboarding();
+ else if(window.Native&&typeof Native.setOnboardingVisible==='function')Native.setOnboardingVisible(false);
  $('welcomeFlow').hidden=true;
  $('o_go').click();
 };
@@ -1367,7 +1383,7 @@ function mtUI(){const st=mtS(),o=$('mtopen');o.textContent='';
  const l=$('mtlog');l.textContent='';st.log.slice(0,30).forEach(x=>{const d=mk('div','nt',(x.ok?'✓ ':'⚠️ ')+jd(x.t)+' '+hm(Math.round(tehM(x.t)))+' · '+x.msg),c=mk('div','',x.text);c.dir='ltr';d.appendChild(c);l.appendChild(d)})}
 $('mton').checked=!cfg.mtoff;
 if(window.Native&&typeof Native.setAutoJournalEnabled==='function')Native.setAutoJournalEnabled(!cfg.mtoff);
-$('mton').onchange=()=>{cfg.mtoff=$('mton').checked?0:1;sto('cfg',cfg);if(window.Native&&typeof Native.setAutoJournalEnabled==='function')Native.setAutoJournalEnabled(!cfg.mtoff);mtPull();mtStatus()};
+$('mton').onchange=()=>{if(window.TraderApp&&window.TraderApp.setMtAutoJournalEnabled)window.TraderApp.setMtAutoJournalEnabled($('mton').checked)};
 $('mtperm').hidden=!window.Native;
 $('mtperm').onclick=()=>{if(window.Native)Native.openAccess()};
 function refreshSettingsStatus(){
@@ -1385,7 +1401,8 @@ $('settingsSleep').onclick=()=>{goSection(0);const panel=$('.sleep-panel');if(pa
 $('healthConnectPermission').onclick=()=>{if(window.Native&&typeof Native.openHealthConnectSettings==='function')Native.openHealthConnectSettings()};
 let healthConnectSyncPending=false;
 $('healthConnectAuto').checked=!!cfg.healthConnectAutoSync;
-$('healthConnectAuto').onchange=()=>{cfg.healthConnectAutoSync=$('healthConnectAuto').checked;sto('cfg',cfg);if(cfg.healthConnectAutoSync){cfg.healthConnectLastSync='';sto('cfg',cfg);refreshSettingsStatus()}};
+if(window.Native&&typeof Native.setHealthAutoSyncEnabled==='function')Native.setHealthAutoSyncEnabled(!!cfg.healthConnectAutoSync);
+$('healthConnectAuto').onchange=()=>{if(window.TraderApp&&window.TraderApp.setHealthConnectAutoSync)window.TraderApp.setHealthConnectAutoSync($('healthConnectAuto').checked)};
 $('healthConnectSync').onclick=()=>{if(window.Native&&typeof Native.importHealthSleep==='function'&&!healthConnectSyncPending){healthConnectSyncPending=true;Native.importHealthSleep()}};
 
 
