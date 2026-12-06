@@ -1,0 +1,473 @@
+package ir.trader.journal.ui.planner
+
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import ir.trader.journal.domain.model.DailyTaskState
+import ir.trader.journal.domain.model.DailyTaskStatus
+import ir.trader.journal.domain.model.PlannerTask
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
+import java.util.Locale
+import java.util.UUID
+
+@Composable
+fun TodayScreen(
+    tasks: List<PlannerTask>,
+    statuses: List<DailyTaskStatus>,
+    date: LocalDate,
+    localeTag: String,
+    currentMinuteOfDay: Int,
+    onOpenPlanner: () -> Unit,
+) {
+    val dayTasks = scheduledTasksForDate(tasks, date)
+    val summary = summarizePlannerDay(tasks, statuses, date)
+    val nextTask = nextPlannerTask(tasks, statuses, date, currentMinuteOfDay)
+    val locale = remember(localeTag) { Locale.forLanguageTag(localeTag) }
+    val dateLabel = remember(date, locale) {
+        date.format(DateTimeFormatter.ofPattern("EEEE، d MMMM yyyy", locale))
+    }
+
+    Column(
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Text("امروز", style = MaterialTheme.typography.headlineMedium)
+        Text(dateLabel, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Card {
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("پیشرفت امروز", style = MaterialTheme.typography.titleMedium)
+                Text("${summary.completed} از ${summary.total} فعالیت انجام شده")
+                LinearProgressIndicator(
+                    progress = { summary.progressPercent / 100f },
+                    modifier = Modifier.fillMaxWidth().testTag("today_progress"),
+                )
+                Text("شروع‌شده: ${summary.started}  •  ردشده: ${summary.skipped}", style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        Card {
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("اقدام بعدی", style = MaterialTheme.typography.titleMedium)
+                if (nextTask == null) {
+                    Text("برای ادامه روز فعالیت بازی وجود ندارد.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                    Text(nextTask.title, style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        nextTask.startMinuteOfDay?.let(::formatMinute) ?: "بدون ساعت مشخص",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+        Text("فعالیت‌های امروز", style = MaterialTheme.typography.titleMedium)
+        if (dayTasks.isEmpty()) {
+            Text("برای این روز فعالیتی برنامه‌ریزی نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            dayTasks.take(5).forEach { task ->
+                val state = statuses.firstOrNull { it.taskId == task.id && it.dateEpochDay == date.toEpochDay() }?.state
+                    ?: DailyTaskState.PLANNED
+                TaskSummaryRow(task, state)
+            }
+        }
+        Button(onClick = onOpenPlanner, modifier = Modifier.fillMaxWidth().testTag("today_open_planner")) {
+            Text("رفتن به برنامه‌ریز")
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun PlannerScreen(
+    tasks: List<PlannerTask>,
+    statuses: List<DailyTaskStatus>,
+    selectedDate: LocalDate,
+    localeTag: String,
+    onDateChange: (LocalDate) -> Unit,
+    onSaveTask: (PlannerTask) -> Unit,
+    onDeleteTask: (String) -> Unit,
+    onStatusChange: (DailyTaskStatus) -> Unit,
+) {
+    var editingTask by remember { mutableStateOf<PlannerTask?>(null) }
+    var showEditor by remember { mutableStateOf(false) }
+    var showDatePicker by remember { mutableStateOf(false) }
+    val locale = remember(localeTag) { Locale.forLanguageTag(localeTag) }
+    val dayTasks = scheduledTasksForDate(tasks, selectedDate)
+    val summary = summarizePlannerDay(tasks, statuses, selectedDate)
+    val label = selectedDate.format(DateTimeFormatter.ofPattern("EEEE، d MMMM yyyy", locale))
+
+    Column(
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text("برنامه‌ریز", style = MaterialTheme.typography.headlineMedium)
+        Text(label, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        WeekDateSelector(
+            selectedDate = selectedDate,
+            locale = locale,
+            onDateChange = onDateChange,
+            onPickDate = { showDatePicker = true },
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TextButton(onClick = { onDateChange(selectedDate.minusWeeks(1)) }) { Text("هفته قبل") }
+            TextButton(onClick = { onDateChange(selectedDate.plusWeeks(1)) }) { Text("هفته بعد") }
+        }
+        Text("فعالیت‌ها: ${summary.total}  •  انجام‌شده: ${summary.completed}", style = MaterialTheme.typography.bodyMedium)
+        if (dayTasks.isEmpty()) {
+            Text("برای این روز فعالیتی وجود ندارد. اولین فعالیت را اضافه کنید.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            dayTasks.forEach { task ->
+                val status = statuses.firstOrNull { it.taskId == task.id && it.dateEpochDay == selectedDate.toEpochDay() }
+                PlannerTaskCard(
+                    task = task,
+                    state = status?.state ?: DailyTaskState.PLANNED,
+                    onEdit = { editingTask = task; showEditor = true },
+                )
+            }
+        }
+        Button(
+            onClick = { editingTask = null; showEditor = true },
+            modifier = Modifier.fillMaxWidth().testTag("planner_add_task"),
+        ) { Text("افزودن فعالیت") }
+    }
+
+    if (showEditor) {
+        TaskEditorDialog(
+            task = editingTask,
+            selectedDate = selectedDate,
+            onDismiss = { showEditor = false },
+            onSave = { task -> onSaveTask(task); showEditor = false },
+            onDelete = { id -> onDeleteTask(id); showEditor = false },
+        )
+    }
+
+    if (showDatePicker) {
+        val pickerState = rememberDatePickerState(initialSelectedDateMillis = selectedDate.toEpochDay() * 86_400_000L)
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    pickerState.selectedDateMillis?.let { millis ->
+                        onDateChange(Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate())
+                    }
+                    showDatePicker = false
+                }) { Text("انتخاب") }
+            },
+            dismissButton = { TextButton(onClick = { showDatePicker = false }) { Text("انصراف") } },
+        ) { DatePicker(state = pickerState) }
+    }
+}
+
+@Composable
+fun ChecklistScreen(
+    tasks: List<PlannerTask>,
+    statuses: List<DailyTaskStatus>,
+    selectedDate: LocalDate,
+    localeTag: String,
+    onDateChange: (LocalDate) -> Unit,
+    onStatusChange: (DailyTaskStatus) -> Unit,
+) {
+    val locale = remember(localeTag) { Locale.forLanguageTag(localeTag) }
+    val dayTasks = scheduledTasksForDate(tasks, selectedDate)
+    val summary = summarizePlannerDay(tasks, statuses, selectedDate)
+    Column(
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text("چک‌لیست روزانه", style = MaterialTheme.typography.headlineMedium)
+        WeekDateSelector(selectedDate, locale, onDateChange, onPickDate = null)
+        Text("${summary.completed} از ${summary.total} انجام شده", style = MaterialTheme.typography.titleMedium)
+        LinearProgressIndicator(progress = { summary.progressPercent / 100f }, modifier = Modifier.fillMaxWidth())
+        if (dayTasks.isEmpty()) {
+            Text("چک‌لیست این روز خالی است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            dayTasks.forEach { task ->
+                val status = statuses.firstOrNull { it.taskId == task.id && it.dateEpochDay == selectedDate.toEpochDay() }
+                ChecklistTaskCard(
+                    task = task,
+                    state = status?.state ?: DailyTaskState.PLANNED,
+                    onStateChange = { state ->
+                        onStatusChange(
+                            DailyTaskStatus(
+                                taskId = task.id,
+                                dateEpochDay = selectedDate.toEpochDay(),
+                                state = state,
+                                updatedAtEpochMillis = System.currentTimeMillis(),
+                            ),
+                        )
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun WeekDateSelector(
+    selectedDate: LocalDate,
+    locale: Locale,
+    onDateChange: (LocalDate) -> Unit,
+    onPickDate: (() -> Unit)?,
+) {
+    val monday = selectedDate.minusDays((selectedDate.dayOfWeek.value - 1).toLong())
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            (0L..6L).forEach { offset ->
+                val date = monday.plusDays(offset)
+                val weekday = date.dayOfWeek.getDisplayName(TextStyle.SHORT, locale)
+                FilterChip(
+                    selected = date == selectedDate,
+                    onClick = { onDateChange(date) },
+                    label = { Text("${weekday.take(2)} ${date.dayOfMonth}") },
+                    modifier = Modifier.testTag("planner_day_${date.dayOfWeek.value}"),
+                )
+            }
+        }
+        if (onPickDate != null) {
+            TextButton(onClick = onPickDate, modifier = Modifier.testTag("planner_pick_date")) {
+                Text("انتخاب تاریخ")
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlannerTaskCard(task: PlannerTask, state: DailyTaskState, onEdit: () -> Unit) {
+    Card(onClick = onEdit, modifier = Modifier.fillMaxWidth().testTag("planner_task_${task.id}")) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(task.title, style = MaterialTheme.typography.titleMedium)
+            Text(
+                "${task.startMinuteOfDay?.let(::formatMinute) ?: "بدون ساعت"}  •  اولویت ${task.priority}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(stateLabel(state), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            TextButton(onClick = onEdit) { Text("ویرایش") }
+        }
+    }
+}
+
+@Composable
+private fun ChecklistTaskCard(
+    task: PlannerTask,
+    state: DailyTaskState,
+    onStateChange: (DailyTaskState) -> Unit,
+) {
+    Card(modifier = Modifier.fillMaxWidth().testTag("checklist_task_${task.id}")) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(task.title, style = MaterialTheme.typography.titleMedium)
+            Text(task.startMinuteOfDay?.let(::formatMinute) ?: "بدون ساعت مشخص", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(
+                    DailyTaskState.PLANNED to "برنامه",
+                    DailyTaskState.STARTED to "شروع",
+                    DailyTaskState.DONE to "انجام",
+                    DailyTaskState.SKIPPED to "رد",
+                ).forEach { (value, label) ->
+                    FilterChip(
+                        selected = state == value,
+                        onClick = { onStateChange(value) },
+                        label = { Text(label) },
+                        modifier = Modifier.testTag("checklist_${task.id}_${value.name.lowercase()}"),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TaskSummaryRow(task: PlannerTask, state: DailyTaskState) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(task.title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        Text(stateLabel(state), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun TaskEditorDialog(
+    task: PlannerTask?,
+    selectedDate: LocalDate,
+    onDismiss: () -> Unit,
+    onSave: (PlannerTask) -> Unit,
+    onDelete: (String) -> Unit,
+) {
+    var title by remember(task) { mutableStateOf(task?.title.orEmpty()) }
+    var description by remember(task) { mutableStateOf(task?.description.orEmpty()) }
+    var category by remember(task) { mutableStateOf(task?.category ?: "general") }
+    var startTime by remember(task) { mutableStateOf(task?.startMinuteOfDay?.let(::formatMinute).orEmpty()) }
+    var duration by remember(task) { mutableStateOf(task?.durationMinutes?.toString().orEmpty()) }
+    var priority by remember(task) { mutableStateOf(task?.priority ?: 2) }
+    var repeatMask by remember(task) { mutableStateOf(task?.repeatDaysMask ?: 0) }
+    var error by remember(task) { mutableStateOf<String?>(null) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(if (task == null) "فعالیت جدید" else "ویرایش فعالیت") },
+        text = {
+            Column(
+                Modifier.fillMaxWidth().heightIn(max = 520.dp).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                OutlinedTextField(
+                    value = title,
+                    onValueChange = { title = it; error = null },
+                    modifier = Modifier.fillMaxWidth().testTag("planner_title"),
+                    label = { Text("عنوان فعالیت") },
+                    singleLine = true,
+                )
+                OutlinedTextField(
+                    value = description,
+                    onValueChange = { description = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("توضیحات (اختیاری)") },
+                )
+                OutlinedTextField(
+                    value = category,
+                    onValueChange = { category = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("دسته‌بندی") },
+                    singleLine = true,
+                )
+                OutlinedTextField(
+                    value = startTime,
+                    onValueChange = { startTime = it; error = null },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("ساعت شروع (مثلاً 09:30)") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
+                    singleLine = true,
+                )
+                OutlinedTextField(
+                    value = duration,
+                    onValueChange = { duration = it.filter(Char::isDigit).take(4); error = null },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("مدت به دقیقه (اختیاری)") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    singleLine = true,
+                )
+                Text("اولویت", style = MaterialTheme.typography.titleSmall)
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    (1..5).forEach { value ->
+                        FilterChip(
+                            selected = priority == value,
+                            onClick = { priority = value },
+                            label = { Text(value.toString()) },
+                        )
+                    }
+                }
+                Text("تکرار هفتگی (اختیاری)", style = MaterialTheme.typography.titleSmall)
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    listOf("د" to 0, "س" to 1, "چ" to 2, "پ" to 3, "ج" to 4, "ش" to 5, "ی" to 6).forEach { (label, bit) ->
+                        val selected = repeatMask and (1 shl bit) != 0
+                        FilterChip(
+                            selected = selected,
+                            onClick = { repeatMask = if (selected) repeatMask and (1 shl bit).inv() else repeatMask or (1 shl bit) },
+                            label = { Text(label) },
+                        )
+                    }
+                }
+                Text("تاریخ شروع: ${selectedDate}", style = MaterialTheme.typography.bodySmall)
+                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    val parsedStart = try {
+                        if (startTime.isBlank()) null else {
+                            val parsed = LocalTime.parse(startTime, DateTimeFormatter.ofPattern("H:mm"))
+                            parsed.hour * 60 + parsed.minute
+                        }
+                    } catch (_: Exception) {
+                        error = "ساعت را با قالب 09:30 وارد کنید."
+                        return@Button
+                    }
+                    val parsedDuration = duration.toIntOrNull()
+                    if (title.isBlank()) {
+                        error = "عنوان فعالیت الزامی است."
+                    } else if (duration.isNotBlank() && (parsedDuration == null || parsedDuration !in 1..1440)) {
+                        error = "مدت باید بین ۱ تا ۱۴۴۰ دقیقه باشد."
+                    } else if (category.isBlank()) {
+                        error = "دسته‌بندی الزامی است."
+                    } else {
+                        val now = System.currentTimeMillis()
+                        val created = task?.createdAtEpochMillis ?: now
+                        onSave(
+                            PlannerTask(
+                                id = task?.id ?: UUID.randomUUID().toString(),
+                                title = title.trim(),
+                                description = description.trim().ifBlank { null },
+                                category = category.trim(),
+                                scheduledDateEpochDay = task?.scheduledDateEpochDay ?: selectedDate.toEpochDay(),
+                                startMinuteOfDay = parsedStart,
+                                durationMinutes = parsedDuration,
+                                priority = priority,
+                                repeatDaysMask = repeatMask,
+                                isEnabled = true,
+                                createdAtEpochMillis = created,
+                                updatedAtEpochMillis = maxOf(now, created),
+                            ),
+                        )
+                    }
+                },
+                modifier = Modifier.testTag("planner_save_task"),
+            ) { Text("ذخیره") }
+        },
+        dismissButton = {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (task != null) {
+                    TextButton(onClick = { onDelete(task.id) }, modifier = Modifier.testTag("planner_delete_task")) {
+                        Text("حذف")
+                    }
+                }
+                TextButton(onClick = onDismiss) { Text("انصراف") }
+            }
+        },
+    )
+}
+
+private fun stateLabel(state: DailyTaskState): String = when (state) {
+    DailyTaskState.PLANNED -> "برنامه‌ریزی‌شده"
+    DailyTaskState.STARTED -> "در حال انجام"
+    DailyTaskState.DONE -> "انجام‌شده"
+    DailyTaskState.SKIPPED -> "ردشده"
+    DailyTaskState.CANCELLED -> "لغوشده"
+    DailyTaskState.RESCHEDULED -> "منتقل‌شده"
+}
+
+private fun formatMinute(minute: Int): String =
+    "%02d:%02d".format(Locale.ROOT, minute / 60, minute % 60)
