@@ -57,6 +57,7 @@
   function save(storage,input,explicitModel){
     const W=model(explicitModel);
     if(!storage||typeof storage.getItem!=='function'||typeof storage.setItem!=='function'||typeof storage.removeItem!=='function')return fail('storage_unavailable');
+    const pending=recover(storage);if(!pending.ok)return pending;
     const normalized=normalizeStores(input,W);if(!normalized.ok)return normalized;
     const stores=normalized.stores;
     const entries=[
