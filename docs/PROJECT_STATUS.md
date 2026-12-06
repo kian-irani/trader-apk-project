@@ -219,3 +219,12 @@
 - Four PR workflows started on the merge commit: JavaScript `47628409385`, CodeQL `47628409315`, Android Debug `47628409306`, Web PWA `47628409300` (all in progress at the time of this update).
 - The prior passing CI still applies to code/test SHA `75f2c092...`; the four new runs must complete successfully on the exact merge commit before merge.
 - Physical-device QA remains unperformed and is still required before a Preview release or final Native UX completion.
+
+
+## CI and installable test artifact — PR #42 (2026-12-06)
+
+On PR HEAD `96300061adc0277c7cafad8306c874a81fea3e61`, all four required workflows passed: JavaScript `47628457273`, Android Debug `47628457253`, Web PWA `47628457366`, CodeQL `47628457260` (both Java/Kotlin and JavaScript/TypeScript).
+
+The Android Debug workflow uploaded `TraderJournal-APK`, artifact ID `15978666448`, run `47628457253`, expires `2026-12-20T08:33:53Z`, archive digest `sha256:b5808e1a6f16626ec33d373b47242c4f03bd26981a787296c94c980bc54ad387`. Download from https://github.com/kian-irani/trader-apk-project/actions/runs/47628457253.
+
+The branch is synchronized with main and GitHub reports mergeable. Physical-device QA is still pending; this artifact is for owner testing and is not a public Preview release. Documentation commits after this validated HEAD require fresh CI on the resulting head.
