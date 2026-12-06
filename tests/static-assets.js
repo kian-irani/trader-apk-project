@@ -422,3 +422,14 @@ assert.match(webHtml, /Native\.setAutoJournalEnabled\(!cfg\.mtoff\)/,
   'Auto Journal UI preference must synchronize with native notification ingestion');
 assert.match(webHtml, /function refreshSettingsStatus\(/,
   'Settings permission statuses must refresh after returning from Android settings');
+
+ 
+// First-run setup must be resumable, editable later and must not trigger permissions automatically.
+assert.match(webHtml, /id="welcomeFlow"[^>]*role="dialog"/, 'fresh installs must have a dedicated welcome dialog');
+assert.match(webHtml, /const WELCOME_KEY='lta\.onboarding\.v1'/, 'onboarding progress must have a stable local key');
+assert.match(webHtml, /localStorage\.setItem\(WELCOME_KEY\+\'.step\'/, 'wizard progress must survive process restart');
+assert.match(webHtml, /settingsOnboarding/, 'completed onboarding must be editable again from Settings');
+assert.match(webHtml, /welcomeNotify/, 'initial setup must capture notification preference without requesting permission');
+assert.match(androidShell, /public void setOnboardingVisible\(boolean visible\)/, 'Android shell must hide native chrome while the welcome screen is active');
+assert.doesNotMatch(androidShell, /web\.loadUrl\("https:\/\/" \+ HOST \+ "\/index\.html"\);\s*askNotifications\(\);/,
+  'Android must not request notification permission automatically on every launch');
