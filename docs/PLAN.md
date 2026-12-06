@@ -776,3 +776,10 @@ Artifact تست گوشی: `TraderJournal-APK`، ID `15978666448`، run `47628457
 
 **گیت انتشار:** این چهار تسک تا عبور تست‌ها و QA نصب تازه/ارتقا، مجوزها و import خواب کامل نشوند، فاز UX/Integration تکمیل و Preview نهایی اعلام نشود. تست Health Connect روی دستگاه واقعی نیازمند فعال بودن provider و منبع خواب همگام‌شده است؛ تا آن زمان تست‌های unit/instrumentation و مسیرهای no-provider/denied باید سبز باشند.
 
+
+
+### پیوند تسک‌های جدید به GitHub Issues
+- [x] UX-SET-01 و UX-SET-02 — Issue [#44](https://github.com/kian-irani/trader-apk-project/issues/44) ساخته شد.
+- [x] MT5-JOURNAL-01 — Issue [#45](https://github.com/kian-irani/trader-apk-project/issues/45) ساخته شد.
+- [x] HEALTH-01 — Issue [#46](https://github.com/kian-irani/trader-apk-project/issues/46) ساخته شد.
+- [ ] شروع پیاده‌سازی UX-SET-01 روی شاخه feature؛ ابتدا تست‌های فعلی و مسیر ذخیره onboarding را بررسی کن.
