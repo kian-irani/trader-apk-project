@@ -88,7 +88,8 @@
     data.workoutPlans=JSON.stringify(loaded.stores.plans);
     data.workoutSessions=JSON.stringify(loaded.stores.sessions);
     data.workoutSchemaVersion=JSON.stringify(Store.VERSION);
-    return {ok:true,backup:{app:'trader-journal',v:VERSION,data}};
+    const checked=validateData(data,models);if(!checked.ok)return checked;
+    return {ok:true,backup:{app:'trader-journal',v:VERSION,data:checked.data}};
   }
   function validateBackup(backup,models){
     if(!backup||backup.app!=='trader-journal'||!Number.isInteger(backup.v)||backup.v<1)return fail('invalid_backup');
