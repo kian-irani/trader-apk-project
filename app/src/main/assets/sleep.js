@@ -15,7 +15,18 @@
     if(quality!==null&&(!Number.isInteger(quality)||quality<1||quality>5))return null;
     const duration=wakeTime===null?null:durationMinutes(bedtime,wakeTime);
     if(wakeTime!==null&&duration===null)return null;
-    return {bedtime,wakeTime,durationMinutes:duration,quality,notes:String(x.notes||'').trim().slice(0,200)};
+    const entry={bedtime,wakeTime,durationMinutes:duration,quality,notes:String(x.notes||'').trim().slice(0,200)};
+    if(x.source==='health_connect'){
+      const sourceId=String(x.sourceId||'').trim(),startEpochMs=Number(x.startEpochMs),endEpochMs=Number(x.endEpochMs);
+      if(!sourceId||!Number.isFinite(startEpochMs)||!Number.isFinite(endEpochMs)||endEpochMs<=startEpochMs)return null;
+      entry.source='health_connect';entry.sourceId=sourceId;
+      entry.sourcePackage=String(x.sourcePackage||'').slice(0,200);
+      entry.startEpochMs=startEpochMs;entry.endEpochMs=endEpochMs;
+      entry.startOffsetSeconds=Number.isInteger(x.startOffsetSeconds)?x.startOffsetSeconds:null;
+      entry.endOffsetSeconds=Number.isInteger(x.endOffsetSeconds)?x.endOffsetSeconds:null;
+      entry.timeZone=String(x.timeZone||'Asia/Tehran').slice(0,64);
+    }
+    return entry;
   }
   function startSleep(log,date,minute){
     const entry=normalizeEntry({bedtime:minute,wakeTime:null});
@@ -57,6 +68,22 @@
     data[date]=normalizeEntry(Object.assign({},current,{quality:q,notes:notes===undefined?current.notes:notes}));
     return {ok:true,log:data,date,entry:data[date]};
   }
+  function importSessions(log,sessions){
+    const data=log&&typeof log==='object'&&!Array.isArray(log)?Object.assign({},log):{};
+    const rows=Array.isArray(sessions)?sessions.slice():[];
+    let imported=0,duplicates=0,conflicts=0,invalid=0;
+    rows.sort((a,b)=>(Number(b&&b.endEpochMs)-Number(b&&b.startEpochMs))-(Number(a&&a.endEpochMs)-Number(a&&a.startEpochMs)));
+    for(const row of rows){
+      const date=String(row&&row.date||''),entry=normalizeEntry(Object.assign({},row,{source:'health_connect'}));
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!entry||entry.wakeTime===null){invalid++;continue}
+      const existingEntries=Object.values(data).map(normalizeEntry).filter(Boolean);
+      if(existingEntries.some(x=>x.source==='health_connect'&&x.sourceId===entry.sourceId)){duplicates++;continue}
+      if(existingEntries.some(x=>x.source==='health_connect'&&x.startEpochMs<entry.endEpochMs&&x.endEpochMs>entry.startEpochMs)){duplicates++;continue}
+      if(data[date]&&normalizeEntry(data[date])){conflicts++;continue}
+      data[date]=entry;imported++;
+    }
+    return {ok:true,log:data,imported,duplicates,conflicts,invalid};
+  }
   function latestEntry(log){
     const data=log&&typeof log==='object'&&!Array.isArray(log)?log:{};
     const dates=Object.keys(data).sort().reverse();
@@ -72,7 +99,7 @@
     const minutes=rows.map(x=>x.entry.durationMinutes),qualities=rows.map(x=>x.entry.quality).filter(x=>x!==null);
     return {recordedDays:rows.length,averageMinutes:minutes.length?Math.round(minutes.reduce((a,b)=>a+b,0)/minutes.length):null,averageQuality:qualities.length?Math.round(qualities.reduce((a,b)=>a+b,0)/qualities.length*10)/10:null};
   }
-  const api={validMinute,preBedReminderStart,durationMinutes,normalizeEntry,startSleep,getOpenEntry,recordWake,saveManual,setQuality,latestEntry,history,weeklySummary};
+  const api={validMinute,preBedReminderStart,durationMinutes,normalizeEntry,startSleep,getOpenEntry,recordWake,saveManual,setQuality,importSessions,latestEntry,history,weeklySummary};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.Sleep=api;
 })(typeof window!=='undefined'?window:this);

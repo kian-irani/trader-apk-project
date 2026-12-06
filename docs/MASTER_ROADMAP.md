@@ -315,7 +315,7 @@ trader-apk-project/
 
 **دلیل اولویت:** قبل از گسترش قابلیت‌های کم‌اولویت، هویت قابل مشاهده محصول، تفکیک Android/PWA، کیفیت وب و ردیابی توسعه باید روشن و قابل اتکا شود.
 
-- **28.1 مرجع محصول و مخازن:** تعیین نقش مخزن Android و مخزن PWA مستقل؛ تطبیق Plan و قابلیت‌ها؛ قرارداد نام، نسخه، زبان و طراحی.
+- **28.1 مرجع محصول و مخازن — تکمیل ممیزی 2026-12-06:** `trader-apk-project` مرجع Android، مستندات و PWA canonical در `web/` است؛ `Trader-j-p-w-L` یک PWA مستقل/قدیمی و غیرمرجع است. Planها، معماری، شواهد تست، قرارداد نام «Life & Trading Assistant / دستیار زندگی و ترید»، زبان فارسی‌اول RTL، طراحی canonical، نسخه‌بندی Preview و مرز داده محلی مقایسه و در [قرارداد نقش مخازن](REPOSITORY_ROLES.md) ثبت شدند. ادغام/همگام‌سازی خودکار دو مخزن انجام نمی‌شود.
 - **28.2 هویت بصری:** Brand Kit، نشان، بنر، تصاویر معرفی و Badgeهای واقعی؛ بررسی کنتراست، RTL/LTR، موبایل و حالت روشن/تاریک.
 - **28.3 معرفی و مستندات:** README فارسی/انگلیسی هم‌ارز، معماری، امکانات موجود/آینده، نصب، دانلود، CI، مشارکت و لینک‌های عمومی تأییدشده.
 - **28.4 وب/PWA:** ممیزی صفحات، ذخیره‌سازی، Service Worker، Manifest، Offline، دسترس‌پذیری و انتشار Pages؛ حفظ داده و مهاجرت امن؛ مستندسازی تفاوت داده Web و Android.
@@ -401,11 +401,69 @@ Trader Journal باید از یک ژورنال معاملاتی به دستیا�
 
 ## وضعیت اجرای بازطراحی Native Android — 2026-12-06
 
-PR #42 با عنوان «feat(android): add native-first navigation and trading entry» مرحله اول معماری Android-first را ارائه می‌کند؛ این PR هنوز باز است و ادغام نشده است. محدوده تحویل‌شده در HEAD فعلی شامل پوسته Native، پنج مقصد Bottom Navigation، صفحات خلاصه بومی Home/Planner/Checklist/Trading/Reports، کنترل‌های تکمیل Planner و Checklist با استفاده از مسیر ذخیره‌سازی فعلی WebView، فرم ثبت دستی ژورنال و نرمال‌سازی ارقام فارسی/عربی است.
+PR #42 با عنوان «feat(android): add native-first navigation and trading entry» مرحله اول معماری Android-first را ارائه می‌کند؛ این PR هنوز باز است و ادغام نشده است. محدوده آن شامل پوسته Native، پنج مقصد Bottom Navigation، صفحات خلاصه بومی Home/Planner/Checklist/Trading/Reports، کنترل‌های تکمیل Planner و Checklist با مسیر ذخیره‌سازی فعلی WebView، فرم ثبت دستی ژورنال و نرمال‌سازی ارقام فارسی/عربی است.
 
-این تحویل به‌معنای Native شدن تمام صفحات نیست؛ CRUD تفصیلی، ویرایش معاملات/تصاویر و برخی زیرصفحه‌ها همچنان در WebView قرار دارند. هیچ فرمانی برای ارسال، ویرایش یا بستن سفارش/پوزیشن MT5 اضافه نشده است. معیارهای RTL، back navigation، چرخه‌عمر، دسترس‌پذیری و رگرسیون داده همچنان باید در QA تکمیلی بررسی شوند. چهار CI روی SHA 65f7c59c80316f13ac53263f83bf7a3916e55863 موفق‌اند؛ Device QA روی گوشی واقعی هنوز ثبت نشده و مانع اعلام تکمیل کامل تجربه Native است.
+این تحویل به‌معنای Native شدن تمام صفحات نیست؛ CRUD تفصیلی، ویرایش معاملات/تصاویر و برخی زیرصفحه‌ها همچنان در WebView قرار دارند. هیچ فرمانی برای ارسال، ویرایش یا بستن سفارش/پوزیشن MT5 اضافه نشده است. چهار CI روی کد/تست SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f` موفق‌اند: JavaScript `47627119581`، Android Debug `47627119548`، Web PWA `47627119527` و CodeQL `47627119508`. Device QA روی گوشی واقعی هنوز ثبت نشده و مانع اعلام تکمیل تجربه Native است.
 
 
-## Cross-cutting engineering policy — resilient long-task execution
+## Product requirements added — 2026-12-06 (implemented in open PR #42; device QA pending)
 
-All development phases use the Resilient Task Execution Protocol (RTEP), documented in `AGENTS.md` and `.github/skills/github-project-phase-delivery/SKILL.md`. Large tasks are decomposed into independently verifiable units without reducing scope. Each completed unit is checkpointed in `docs/PLAN.md` and committed; chat messages remain concise while detailed evidence stays in GitHub/CI. A disconnected chat is recovered from the latest committed handoff, not assumed to be running in the background. Checkpointing must not become a reason to stop: continue to the next planned unit unless blocked or explicitly asked to stop. This protocol improves recoverability and reduces oversized chat rendering, but cannot guarantee prevention of ChatGPT client/server crashes.
+### PHASE 00/02 — Welcome & Settings
+- Add a first-run, resumable Welcome/Setup flow with editable profile, Asia/Tehran timezone default, sleep/wake goals, active symbols, broker server offset and notification preferences.
+- Add a dedicated Settings destination and a permission/integration center with truthful Android permission states, rationale, system-settings deep links, refresh and disable/revoke guidance.
+- Do not request sensitive permissions during the welcome screen; request only after a user-initiated integration action.
+
+### PHASE 05 — Sleep data sources
+- Keep manual sleep logging as a fallback, but add optional Health Connect read integration for sleep sessions/stages.
+- Read only the minimum sleep permission after explicit consent; retain source/provenance, timezone and stable source identifiers; deduplicate imports and handle overlap/revocation/provider-unavailable states.
+- Do not infer sleep quality or personal notes from imported sessions. Quality remains self-reported.
+
+### PHASE 16 — MT5 journal discoverability
+- Move the primary Auto Journal and Notification Listener access controls into Settings > Integrations > MetaTrader 5; expose separate system permission and in-app ingestion states.
+- Retain the existing notification parser and local-only queue; no non-MT5 notification content may be stored.
+
+Tracking: Issues [#44](https://github.com/kian-irani/trader-apk-project/issues/44), [#45](https://github.com/kian-irani/trader-apk-project/issues/45), [#46](https://github.com/kian-irani/trader-apk-project/issues/46). Implementation is present in PR #42; automated CI evidence and physical-device QA are tracked separately in `docs/PLAN.md`.
+
+
+## Health Connect delivery — 2026-12-06
+
+Issue #46 implementation is now present in the Native UX branch. The app uses Health Connect Jetpack 1.1.0 and requests only `READ_SLEEP`. The new Kotlin bridge checks provider/permission state and reads sleep sessions for the last 30 days after the user explicitly taps Import. Source package/ID, timestamps and original UTC offsets are retained in the local sleep record; duplicate/overlapping imports are skipped and manual entries are never overwritten. There is no background auto-sync. Manual entry remains supported.
+
+Build configuration now uses compileSdk 36 while targetSdk remains 34 and minSdk 26. CI on `0910a07d...`: JavaScript `47631666994`, Android Debug `47631667060`, Web PWA `47631666985`, CodeQL `47631666980` — all PASS. Device validation with Health Connect and a synced health-source record remains open.
+
+
+## Health Connect sync behavior clarification
+
+The integration offers two user-controlled modes: manual import on demand, and optional foreground auto-sync when the app is opened/resumed. Foreground auto-sync is opt-in, requires READ_SLEEP already granted, and runs at most once per local day. No background service or scheduled health polling is enabled. The latest sleep-navigation fix is newer than the last green CI head and must be validated separately.
+
+
+## Native Settings delivery — 2026-12-06
+
+The Android Settings destination is now a true Native `NativeSettingsDashboard`; section 10 hides the WebView while the native screen is visible. It includes app notification status, MT5 listener access and Auto Journal switch, Health Connect READ_SLEEP status and foreground auto-sync, manual sleep import, and shortcuts to onboarding/trading/sleep settings. Web/PWA keeps its HTML fallback. Native preferences persist in SharedPreferences and are synchronized with WebView storage.
+
+The first-run wizard visibility bug was fixed: it now overlays the Native Home correctly and restores the Native Home shell on finish/skip. CI on `a74a2e689cc5454c83b0c389984139202897d3aa`: JS `47634124197`, Android `47634124189`, PWA `47634124208`, CodeQL `47634124188` — all PASS. Test artifact `15980692770` expires 2026-12-20. Physical-device QA remains open.
+
+
+## Sleep entry UX correction — 2026-12-06
+
+The Native Settings shortcut to sleep previously attempted to scroll the WebView after a navigation helper had hidden it. PR #42 corrects the route by explicitly revealing editable Home details before scrolling to the sleep form. Manual logging controls (date, bedtime, wake time, reminder, quality and notes) remain WebView-backed; the navigation regression is covered by new static assertions. Exact-head CI and owner device QA are still required.
+
+
+## Source audit priorities — 2026-12-06
+
+The full code/UI/UX review is recorded in `docs/REPOSITORY_AUDIT_2026-12-06.md`. Execution order is risk-based:
+1. P0 Issue #48 — make MT5 Auto Journal explicit opt-in and preserve queued records on disable.
+2. P1 Issue #49 — event dedupe, package allowlist, persistence failure and ambiguous hedged/partial matching.
+3. P1 Issue #50 — Health Connect pagination, timezone/DST and session validation.
+4. P1 Issue #51 — Native trade SL/TP geometry and optional-field contract.
+5. P1 Issue #52 — shared Android/Web design tokens, accessibility and physical-device visual QA.
+6. P2 Issue #53 — PWA cache versioning, navigation-only offline fallback and update lifecycle.
+
+Audit baseline HEAD `b95b02673eff04d8c214f5df215eb264f131b400` passed JS, Web PWA, Android Debug/JUnit/APK and CodeQL workflows. Device QA remains a separate release gate.
+
+
+## P0 #48 and P1 #49 delivery update — 2026-12-06
+
+P0 #48 implementation is present in PR #42 and passed exact-head JS, Web PWA, Android Debug/JUnit/APK and CodeQL workflows on `14107bab29fc2c34595edf3ba6eb819738f49f8b`. The remaining P0 gate is owner physical-device QA on Samsung Galaxy A53 and PR review/merge; no release is claimed.
+
+P1 #49 has started. Exact package allowlisting is implemented through `MtNotificationPackagePolicy`, accepting only the official MetaQuotes MT4/MT5 package IDs, with unit tests. Remaining acceptance criteria are persistent event dedupe, reconnect replay safety, visible storage/queue failures and deterministic handling of ambiguous close/modify matching. See the executable checklist and handoff in `docs/PLAN.md`.

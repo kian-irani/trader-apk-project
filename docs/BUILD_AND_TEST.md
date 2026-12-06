@@ -287,75 +287,178 @@ gradle --no-daemon clean assembleDebug --stacktrace
 - APK is an unsigned Debug preview. Install/upgrade, Backup/Restore, data persistence, alarms and navigation on a physical phone remain open for the product owner.
 
 
-## شواهد CI بازطراحی Native Android — PR #42 (2026-12-06)
+## Native trade-save navigation regression — 2026-12-06
 
-PR: https://github.com/kian-irani/trader-apk-project/pull/42 — HEAD 65f7c59c80316f13ac53263f83bf7a3916e55863، وضعیت Open و هنوز Merge نشده.
+Fix: after a successful Native manual journal save, refresh the existing Trading section rather than calling the initial full Native sync (which emits `sectionChanged(0)` and resets the selected destination to Home). Regression assertions live in `tests/static-assets.js`.
 
-| Workflow | Run ID | نتیجه |
-|---|---:|---|
-| JavaScript Tests | 47597263032 | PASS |
-| Android Debug Build | 47597263009 | PASS |
-| Web PWA Validation | 47597263035 | PASS |
-| CodeQL Security Analysis | 47597263067 | PASS |
+CI on code/test HEAD `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`:
+- JavaScript Tests `47627119581` — PASS.
+- Web PWA Validation `47627119527` — PASS.
+- Android Debug `47627119548` — PASS.
+- CodeQL `47627119508` — PASS for Java/Kotlin and JavaScript/TypeScript.
 
-این نتایج فقط CI روی commit فوق را اثبات می‌کنند. نصب/ارتقای APK، back navigation، تعامل RTL و حفظ داده روی Samsung Galaxy A53 هنوز Device QA نشده‌اند. تا ثبت تست دستگاه، از این CI به‌عنوان شواهد QA فیزیکی یا مجوز انتشار Preview استفاده نشود.
-
-
-## ChatGPT client freeze/crash mitigation during repository work
-
-This section concerns the development workflow, not the Trader Journal runtime.
-
-- Keep each user-facing progress report compact; avoid printing full source files, large diffs, full CI logs or repeating earlier reports.
-- Store durable details in Plan, technical docs, commits and Actions logs. Record the exact commit SHA and test/run identifiers at each checkpoint.
-- For a long task, complete a small independently verifiable unit, commit it, update the handoff, then continue. Do not stop or omit required tests merely to reduce response size.
-- If the ChatGPT mobile app freezes/closes, reopen the project and resume from the latest committed branch/Plan handoff. Do not assume an interrupted response continued executing.
-- If the app itself remains unstable, OpenAI's current guidance is to restart the app, update it, check service status, compare behavior on web and another network, and reinstall only if the issue persists. See [mobile app troubleshooting](https://help.openai.com/en/articles/7910461-troubleshooting-chatgpt-mobile-app) and [error-message troubleshooting](https://help.openai.com/en/articles/7996703-troubleshooting-chatgpt-error-messages). These steps do not replace repository checkpoints.
-- No test result, build, PR merge or release may be inferred from a checkpoint; only recorded execution evidence counts.
-
-## Agent workflow and session recovery
-- Repository rules: AGENTS.md.
-- Operational workflow: [docs/AGENT_OPERATIONS.md](AGENT_OPERATIONS.md).
-- Delivery Skill: [.github/skills/github-project-phase-delivery/SKILL.md](../.github/skills/github-project-phase-delivery/SKILL.md).
-- Skill inventory: [.github/skills/README.md](../.github/skills/README.md).
-- Before repository work, inspect the current PR head and Actions runs; a successful run for an older SHA is not proof for the current head.
-- Use task-sized checkpoints and one atomic commit for a coherent documentation batch. Keep full logs/diffs in GitHub rather than chat.
-- On interruption, resume from the latest committed Plan handoff. Never assume background execution continued.
-- For instruction-only changes, read back changed files, verify relative links and require relevant PR checks. Do not claim app runtime/device tests unless actually run.
+The branch received documentation-only commits after that validated code/test HEAD; latest docs HEAD is `آخرین Commit مستنداتی شاخه (مقادیر HEAD را از خود PR بخوان)`. PR #42 is one commit behind main and GitHub currently reports it not mergeable. Device QA remains pending; do not merge or publish a Preview until branch divergence is reconciled and device QA is recorded.
 
 
-## Risk-based test selection (mandatory)
-Testing is selected by changed behavior and risk. The objective is sufficient coverage with minimum redundant execution, not maximum test count.
+## Native UX PR #42 — current verified evidence (2026-12-06)
 
-| Change scope | Minimum appropriate validation |
-|---|---|
-| Documentation, comments, copy or links | Diff review, Markdown/relative-link checks; no app build or runtime suite |
-| Isolated JS/Java/Kotlin logic | Direct unit/parser suite plus relevant boundary cases |
-| UI/CSS/HTML | Relevant structural/static/UI checks; run app build only if build/integration inputs changed |
-| One module or user flow | Module suite and the directly affected integration path |
-| Storage/schema/backup/restore | Migration compatibility, old-data preservation, rollback/recovery and import validation |
-| Android permissions/alarms/notifications | Manifest/API compatibility and affected scheduling/permission behavior |
-| Gradle/workflow/dependency | Validate the changed configuration and the corresponding CI job |
-| Cross-module/high-risk/release | Required integration and release gates once on the final candidate SHA |
+- PR #42 is open and not merged. The branch was at `a4c83844bf553b65d35b088636ee66b1b3430cc8` before this documentation synchronization.
+- `main` is `29318e9f068b1bf5799a5e889869e4fac542a417`; the PR branch is 37 commits ahead and 1 behind (`diverged`). GitHub reports `mergeable=false`.
+- Verified CI for code/test SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`: JavaScript run `47627119581` PASS; Android Debug `47627119548` PASS; Web PWA `47627119527` PASS; CodeQL `47627119508` PASS for Java/Kotlin and JavaScript/TypeScript.
+- Documentation-only commits followed the validated code/test SHA. Do not treat those CI runs as validation of the latest documentation HEAD.
+- PR #43 documentation merge is the single commit missing from the PR branch, but it changed nine documents also edited on the feature branch. Content-level reconciliation is required; do not force-update or merge blindly.
+- Native journal save navigation regression was fixed: successful save preserves the Trading destination instead of triggering the initial full sync and resetting to Home.
+- Physical-device install/upgrade, data preservation, RTL, bottom/back navigation and journal-entry interaction remain untested. Do not claim device QA or publish a Preview until the branch is reconciled, CI reruns and owner device QA is recorded.
 
-### Anti-over-testing rules
-- Identify the risk covered before invoking a test.
-- Start with the narrowest relevant test and expand only when required by scope or evidence.
-- Do not rerun an unchanged passing test on the same SHA and environment.
-- Do not run full Android clean builds or every JS suite after documentation-only or isolated unrelated changes.
-- Avoid duplicate scanners and simultaneous resource-heavy builds.
-- After failure, inspect the exact job, step and logs; classify code/environment/infrastructure; fix root cause; rerun only the necessary proof.
-- Do not retry flaky tests indefinitely to obtain a green result. Track and fix flakiness.
-- Required PR workflows and branch-protection checks remain mandatory; this policy does not bypass them.
-- Record command/workflow, exact SHA, run ID, outcome and any skipped validation. SKIPPED/unavailable is not PASS.
-- Device QA is only claimed after actual device/emulator execution.
 
-### Efficient validation sequence
-1. Inspect diff and changed paths.
-2. Map changed paths to the smallest relevant test/check.
-3. Reuse valid evidence only when code, environment, dependencies and configuration are unchanged and the evidence belongs to the exact SHA being assessed.
-4. Run targeted validation.
-5. Expand to integration/build/release checks only for cross-module, high-risk or release-bound changes.
-6. On failure, diagnose logs before any retry.
-7. Record evidence in Plan and the relevant task/PR.
+## Native UX PR #42 — synchronized branch validation
 
-The repository's required PR CI currently includes JavaScript Tests, Android Debug Build and CodeQL; additional workflows apply where configured by path/event. A successful check must belong to the exact PR head SHA.
+- Validated PR head: `96300061adc0277c7cafad8306c874a81fea3e61`.
+- JavaScript Tests run `47628457273` — PASS.
+- Android Debug run `47628457253` — PASS; JUnit and APK build completed.
+- Web PWA Validation run `47628457366` — PASS.
+- CodeQL run `47628457260` — PASS for Java/Kotlin and JavaScript/TypeScript.
+- Android test artifact: `TraderJournal-APK`, ID `15978666448`, run `47628457253`, expiration `2026-12-20T08:33:53Z`, archive digest `sha256:b5808e1a6f16626ec33d373b47242c4f03bd26981a787296c94c980bc54ad387`.
+- Artifact is for physical-device testing only; it is not a published Preview or Production release. Device QA remains open.
+
+
+## Planned Android integration validation — not yet implemented
+
+Before enabling Health Connect, verify dependency/API compatibility with the current Android Gradle Plugin, compile SDK and minimum SDK. Add unit/instrumentation coverage for provider missing/outdated, permission grant/revoke, empty result, overlapping sessions, duplicate imports, timezone/DST and manual fallback. Validate backup/restore and schema migration for imported sleep provenance.
+
+For Settings and onboarding, test fresh install, upgrade from existing app data, process death between wizard steps, denied/permanently denied permissions, return from Android Settings, and Web/PWA unsupported states. For MT5 controls, test listener permission separately from Auto Journal preference and confirm disabled ingestion stores no new events.
+
+These are acceptance requirements for Issues #44–#46, not evidence of completed tests.
+
+
+## CI for Settings and onboarding changes — 2026-12-06
+
+Validated PR HEAD `b80ac0557281798988c6655e559d100abe8ec625`:
+- JavaScript syntax and unit tests — run `47630706580` PASS.
+- Android Debug/JUnit/APK — run `47630706582` PASS.
+- Web PWA validation — run `47630706558` PASS.
+- CodeQL — run `47630706566` PASS for Java/Kotlin and JavaScript/TypeScript.
+
+Artifact `TraderJournal-APK` ID `15978833930`, run `47630706582`, expires `2026-12-20T09:00:15Z`. It is an owner test artifact, not a release. Device QA still required: fresh install, existing-data upgrade, wizard resume/skip/edit, Settings navigation, permission grant/deny, MT5 listener off/on and data retention.
+
+
+## Health Connect sleep import (open PR #42)
+
+The development branch now supports optional, user-triggered import of the last 30 days of sleep sessions from Health Connect. It reads only sleep-session data, retains source provenance locally, deduplicates imports and preserves manual entries. Apps such as Samsung Health must sync their sleep data to Health Connect first. Background sync is not implemented. Device QA is pending; this is not yet in a published APK.
+
+
+## Health Connect foreground auto-sync validation — pending
+
+The opt-in foreground auto-sync toggle and once-per-local-day guard were added after the validated code/config SHA `0910a07d370cba534f8ac1923a36d88fcc869dc0`. The earlier CI runs and APK artifact do **not** validate these newest commits. Run JavaScript tests, Android Debug/JUnit/APK, Web PWA and CodeQL on the latest branch HEAD before sharing a new test artifact. Device QA must verify grant/revoke and foreground resume; no background-sync test is applicable because background sync is intentionally not implemented.
+
+
+## Final Health Connect auto-sync validation — 2026-12-06
+
+Validated code/config SHA `0b0b3f19b197554a331bdea7ed1f2adc73af9e6c`:
+- JavaScript tests `47632120741` PASS.
+- Android Debug/JUnit/APK `47632120707` PASS.
+- Web PWA `47632120822` PASS.
+- CodeQL `47632120843` PASS.
+
+Artifact `TraderJournal-APK` ID `15980332453`, run `47632120707`, expires `2026-12-20T09:17:21Z`, digest `sha256:9472cd103cf78cfb6393c35baea67ac30fa3cec9f16b45c34378746acf5e1261`. Documentation commits after this SHA are not covered by these runs; rerun CI on latest branch HEAD. Device QA remains required.
+
+
+## CodeQL SDK alignment — 2026-12-06
+
+The CodeQL Java/Kotlin workflow now installs Android SDK 36 and Build Tools 36.0.0, matching `compileSdk 36` required by Health Connect client 1.1.0. Earlier CodeQL success on the previous workflow is not evidence for this workflow-file change; the new CodeQL run must pass on the resulting HEAD.
+
+
+## Latest CI after SDK 36 workflow alignment — 2026-12-06
+
+Validated HEAD `757382ddfb72563626b29240cbedee490541af63`:
+- JavaScript `47632531555` PASS.
+- Android Debug/JUnit/APK `47632531597` PASS.
+- Web PWA `47632531556` PASS.
+- CodeQL `47632531558` PASS for Java/Kotlin and JavaScript/TypeScript.
+
+Artifact ID `15980163953`, expires `2026-12-20T09:21:51Z`, digest `sha256:fb1f04ab1e9addceb0d2d96799ee7785b24641f1742d7c832976d4f04afc03e5`. No physical-device QA is claimed.
+
+
+## Latest branch-head verification after docs sync — 2026-12-06
+
+HEAD `640ee5e7aa001943f4b1d8afe6e09fa66458b897`: JavaScript `47632870163` PASS; Android Debug/JUnit/APK `47632870147` PASS; Web PWA `47632870149` PASS; CodeQL `47632870144` PASS.
+
+Artifact ID `15980755663`, expires `2026-12-20T09:25:29Z`, digest `sha256:5b7316f297c4b1cd837de8170dde4cc5956570e97a7e44ac4796c586c8ecf30a`. This is not a public release. Device QA remains pending.
+
+
+## Native Settings (open PR #42)
+
+Android Settings is now a fully native RTL screen with real permission states and actions for app notifications, MT5 Auto Journal and Health Connect. The browser/PWA retains a WebView/HTML Settings fallback. The first-run wizard remains a WebView-rendered flow but is displayed full-screen above the Native shell. Automated checks pass; physical-device QA is pending. This work is not yet in a published APK.
+
+
+## Final Native Settings branch validation — 2026-12-06
+
+Validated HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d`:
+- JavaScript `47634474345` PASS.
+- Android Debug/JUnit/APK `47634474376` PASS.
+- Web PWA `47634474346` PASS.
+- CodeQL `47634474322` PASS.
+
+Artifact ID `15981153297`, expires `2026-12-20T09:43:32Z`, digest `sha256:108c8598747c64824152aba232fc04c8e89e485ffc00dff2b5d037b5f021a00a`. Subsequent commit records only this validation; app code unchanged. Device QA remains pending.
+
+
+## UX-SLEEP-01 regression coverage — 2026-12-06
+
+- `tests/sleep.js` covers the pure sleep model: overnight duration, start/wake flow, manual save/correction, quality, weekly summary, Health Connect provenance and deduplication.
+- `tests/static-assets.js` now checks that `MainActivity.openSleepSettings()` sets `showingHomeDetails`, calls `updateNativeNavigation(0)`, does not call `navigateToSection(0)`, and scrolls to `.sleep-panel`.
+- Static assertions also verify the presence and handler wiring for date, bedtime, wake time, reminder, quality, notes, manual save, start-sleep and record-wake controls.
+- The Android navigation fix is in commit `b26c571e49041fcb8142acea26883f43035b3f68`; regression assertions are in `cb3d2486d16de6ab42cadd126eee1f670816578a`.
+- The last four green workflows (JS `47635919887`, Android `47635919934`, PWA `47635919932`, CodeQL `47635919941`) ran on the earlier HEAD `e354f340...`, before this fix. No exact-head CI run has been observed for `cb3d2486...`; do not treat those older checks as validation of the new code/tests.
+- Physical-device QA is required to confirm opening Settings > Sleep, saving/editing a record, app restart persistence and the full interaction on the target Android phone.
+
+
+## Full repository audit — exact-head validation record (2026-12-06)
+
+Audit report: `docs/REPOSITORY_AUDIT_2026-12-06.md`.
+
+HEAD `b95b02673eff04d8c214f5df215eb264f131b400`:
+- JavaScript Tests run 47636921259 — PASS (includes all ten JS/static suites).
+- Web PWA Validation run 47636921262 — PASS (canonical web/Android mirror, JS syntax, Python syntax).
+- Android Debug/JUnit/APK run 47636921253 — PASS.
+- CodeQL run 47636921268 — PASS for Java/Kotlin and JavaScript/TypeScript.
+- APK artifact 15981778307; SHA-256 `81d38b8e4b74b37a8b3e8c3ed3c739a262fc0e74bea2c8ef25d29962467f3492`; expires 2026-12-20T10:11:18Z. This is a test artifact, not a Preview/Production release.
+
+The sleep-navigation static assertions initially produced two false failures because their source slicing/selector assumptions did not match the implementation. They were corrected to strip comments and assert the actual DOM selector handlers. The final JavaScript workflow above passed. Do not treat intermediate failures as product runtime failures, and do not omit them from history.
+
+The audit identified P0/P1/P2 issues #48–#53. In particular, P0 #48 (Auto Journal default-on and pending queue deletion when disabled) must be fixed before public distribution.
+
+No physical-device visual QA, permission round-trip QA, or long-run alarm/notification QA was performed in this session.
+
+
+## P0 #48 — Auto Journal consent and queue safety — exact code-head validation
+
+Validated code SHA `ed0fac420df3deb64121e136a4f29011093c3358` on PR #42:
+- JavaScript Tests run `47639633355` — PASS, including static regressions for consent gating, queue preservation, explicit clearing and Web/Android asset parity.
+- Android Debug/JUnit/APK run `47639633390` — PASS, including AutoJournalSettings policy tests.
+- Web PWA Validation run `47639633382` — PASS.
+- CodeQL run `47639633389` — PASS for Java/Kotlin and JavaScript/TypeScript.
+- Test APK artifact `15982494991`; SHA-256 `8da572abeaf62b8945e35a5a7261db5fceba5974a7a9869dc05fb8d846b1f14c`; expires `2026-12-20T10:41:40Z`.
+
+The artifact is a CI Debug APK only, not a Preview or Production release. Physical-device QA for fresh install/upgrade, restart persistence, permission/switch independence and explicit queue clearing remains pending on the owner's Samsung Galaxy A53.
+
+
+## Exact-head validation — P0 #48 + P1 #49 package allowlist — 2026-12-06
+
+Validated branch HEAD `14107bab29fc2c34595edf3ba6eb819738f49f8b`:
+- JavaScript Tests run [47640258623](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258623) — PASS.
+- Web PWA Validation run [47640258630](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258630) — PASS.
+- Android Debug/JUnit/APK run [47640258571](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258571) — PASS, including Auto Journal consent and official MT4/MT5 package policy tests.
+- CodeQL run [47640258577](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258577) — PASS for Java/Kotlin and JavaScript/TypeScript.
+- Debug APK artifact [15983653065](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258571), SHA-256 `58dfa1bc13b05dc870c91312c1caae9c9f8b15379ed2c98a03731d25113ea1f3`, expires `2026-12-20T10:48:28Z`.
+
+The artifact is a CI Debug APK, not a public Preview or Production release. Physical-device QA remains pending. P1 #49 is partially implemented: exact official package allowlisting is covered; persistent dedupe, reconnect replay, queue/storage failure and ambiguous event matching are not yet complete.
+
+
+## MT5 queue reliability regression coverage — P1 #49
+
+For changes to `MtListener` queue behavior, run the Android unit-test workflow (includes `MtQueuePolicyTest`) and JavaScript Tests workflow (includes static assertions in `tests/static-assets.js`). The queue must never evict pending events at capacity; `SharedPreferences.commit()` must be checked and failures must be surfaced. Validate both workflows against the exact final PR head SHA. A source readback or static inspection performed outside CI is not a substitute for executed JUnit/Node tests.
+
+
+## MT5 position reconciliation regression coverage — P1 #49
+
+The JavaScript test suite `tests/mt.js` covers ambiguous exact-volume closes, ambiguous position modifications, ambiguous partial closes and unique zero-profit closes. Static assertions in `tests/static-assets.js` enforce unique-candidate selection and manual-review behavior. Run the JavaScript Tests workflow on the exact final PR head; do not infer passing behavior from source inspection alone.

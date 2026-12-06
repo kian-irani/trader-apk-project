@@ -88,22 +88,95 @@
 | Progress reporting policy | ثبت‌شده در Plan و Agent Skill | گزارش پس از هر ۳ تسک و پایان فاز؛ بازبینی مداوم Plan و ثبت بدهی فنی |
 
 
-## به‌روزرسانی وضعیت Native Android — 2026-12-06
+## Native-first Android UX — PR #42 (در حال بازبینی)
 
 | قابلیت | وضعیت | یادداشت |
 |---|---|---|
-| پوسته Native Android و Bottom Navigation | در PR باز؛ CI موفق | PR #42، پنج مقصد اصلی و صفحات خلاصه بومی؛ هنوز روی main ادغام نشده است |
-| خلاصه بومی Home/Planner/Checklist/Trading/Reports | در PR باز؛ CI موفق | snapshotهای محدود از داده موجود؛ جزئیات CRUD و برخی صفحات ثانویه در WebView می‌مانند |
-| تکمیل Planner و Checklist از Native | در PR باز؛ CI موفق | از مسیر persistence موجود WebView استفاده می‌کند و در صورت شکست write rollback می‌شود؛ تست دستگاه باز است |
-| ثبت دستی ژورنال از Native | در PR باز؛ CI موفق | فقط ثبت رکورد دستی؛ بدون ارسال/تغییر/بستن سفارش یا پوزیشن MT5 |
-| نرمال‌سازی ورودی عددی فارسی/عربی | در PR باز؛ JUnit در PR | پشتیبانی از ارقام فارسی/عربی، جداکننده اعشار/گروه و علامت منفی Unicode |
+| پوسته Native و Bottom Navigation پنج‌مقصدی | پیاده‌سازی در PR باز | Toolbar و ناوبری بومی با RTL و آیکن‌های ترسیمی؛ هنوز در main ادغام نشده |
+| داشبوردهای خلاصه Native | پیاده‌سازی در PR باز | Home، Planner، Checklist، Trading و Reports؛ جزئیات CRUD و برخی صفحات ثانویه همچنان WebView هستند |
+| تکمیل Planner/Checklist از Native | پیاده‌سازی در PR باز | از مسیر persistence فعلی استفاده می‌کند و در شکست write باید rollback شود |
+| ثبت دستی ژورنال Native | پیاده‌سازی در PR باز | فقط ثبت دستی؛ هیچ سفارش یا پوزیشن MT5 را تغییر نمی‌دهد |
+| parser ارقام فارسی/عربی | پیاده‌سازی و تست CI سبز روی SHA کد/تست | تست JUnit و تست ایستای رگرسیون navigation موجود است |
+| Device QA | باز | نصب/ارتقا، حفظ داده، RTL، Back/Bottom navigation و تعامل فرم باید روی گوشی واقعی بررسی شوند |
 
-**شواهد:** PR #42 با HEAD 65f7c59c80316f13ac53263f83bf7a3916e55863؛ JS 47597263032، Android 47597263009، Web PWA 47597263035 و CodeQL 47597263067 همگی PASS. تا ادغام PR و QA فیزیکی، این موارد قابلیت‌های در صف ادغام‌اند، نه وضعیت منتشرشده main.
+PR #42 هنوز Open و merge نشده است. CI سبز به کد/تست SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f` تعلق دارد؛ تغییرات مستنداتی بعدی CI مستقل ندارند. این قابلیت‌ها تا ادغام PR و QA، جزو نسخه منتشرشده محسوب نمی‌شوند.
 
 
-## توسعه و نگهداری پروژه
+## New requested capabilities — planned
 
-| قابلیت | وضعیت | یادداشت |
+| Capability | Status | Tracking |
 |---|---|---|
-| بازیابی کارهای طولانی پس از قطع نشست (RTEP) | سیاست مستندشده | Checkpoint در Plan، Commitهای اتمیک، handoff دقیق و گزارش کوتاه؛ تضمین‌کننده رفع Crash خود اپ ChatGPT نیست |
-| فهرست مهارت‌های مخزن | ممیزی‌شده | تنها Skill تأییدشده: `.github/skills/github-project-phase-delivery/SKILL.md`; کشف Skillهای جدید در شروع نشست الزامی است |
+| First-run welcome and resumable setup wizard | Implemented in open PR #42 | Three steps, resumable, skip/edit, existing installs preserved; device QA pending |
+| Dedicated Settings screen and permission center | Implemented in open PR #42 | Native Android dashboard; HTML fallback for Web/PWA; device QA pending |
+| MT5 auto-journal control discoverable in Settings | Implemented in open PR #42 | Separate Notification Listener permission and Auto Journal switch; device QA pending |
+| Health Connect sleep-session import | Implemented in open PR #42 | READ_SLEEP only; 30-day import and opt-in foreground auto-sync; device QA pending |
+
+Health Connect must be optional and read-only for sleep. Imported sessions require provenance and deduplication; sleep quality/notes remain self-reported. Permission denied/provider unavailable must not break manual sleep logging.
+
+
+## Latest implementation status — 2026-12-06
+
+| Feature | Status | Notes |
+|---|---|---|
+| First-run welcome wizard | Implemented in open PR #42 | Three steps, resumable, skip/edit, existing installs preserved |
+| Dedicated Settings destination | Implemented in open PR #42 | NativeSettingsDashboard; WebView hidden on Android; HTML fallback for Web/PWA |
+| App notification permission control | Implemented in open PR #42 | Permission status and user-triggered request; no startup prompt |
+| MT5 Auto Journal Settings | Implemented in open PR #42 | Listener permission and ingestion toggle separate; disabled listener stops queueing |
+| Health Connect sleep import | Implemented in open PR #42 | Explicit 30-day import, provenance, deduplication and optional foreground auto-sync |
+
+CI on HEAD `e354f340...`: JavaScript, Android Debug, Web PWA and CodeQL all PASS. The later sleep-navigation fix/test commits are newer than this validated HEAD and require fresh CI. Device QA is pending.
+
+
+## Health Connect architecture — implemented in PR #42
+
+- Android dependency: `androidx.health.connect:connect-client:1.1.0`; Kotlin plugin `2.3.0`; coroutines Android `1.10.2`.
+- `compileSdk=36` is required by this Health Connect client release; `targetSdk=34` and `minSdk=26` are unchanged.
+- `HealthConnectBridge.kt` is the Android boundary. It reports SDK/provider availability, asynchronously checks `READ_SLEEP`, and reads only `SleepSessionRecord` in a bounded 30-day range.
+- Manifest permission is read-only: `android.permission.health.READ_SLEEP`. Provider package visibility and Android 13 legacy rationale/Android 14 permission-usage activity are declared.
+- User opens Health Connect permission management from Settings; after return the app refreshes granted state. Import is a separate explicit action, not an automatic background task.
+- `Sleep.importSessions` validates date/time/provenance, keeps Health Connect source ID/package, epoch times, source offsets and timezone, and rejects duplicates/overlaps. It will not overwrite a manual entry on the same date.
+- Imported records are stored in the existing local `sleepLog` store and are included in existing local export/backup paths. No cloud transmission is added.
+- The current sleep model has one record per app date. Additional same-date sessions are surfaced as conflicts; merging naps/split sessions is future work.
+
+
+## Health Connect sync modes
+
+| Mode | Status | Behavior |
+|---|---|---|
+| Manual import | Implemented in open PR #42 | User taps Import for last 30 days |
+| Foreground auto-sync | Implemented in open PR #42 | Opt-in; runs on app open/resume at most once per local day after READ_SLEEP grant |
+| Background sync | Not implemented | No background service or WorkManager job |
+
+
+
+## Native Settings architecture — PR #42
+
+- `NativeSettingsDashboard.java` is a native Android `ScrollView` with RTL cards and real controls. `MainActivity.updateNativeNavigation(10)` shows this dashboard and hides the WebView; the WebView section 10 remains the browser/PWA fallback.
+- Permission states are read from Android at display time (`POST_NOTIFICATIONS`, Notification Listener access, Health Connect READ_SLEEP). SharedPreferences are not used as a substitute for OS permission state.
+- Auto Journal and Health foreground auto-sync are persisted to Native SharedPreferences first, then synchronized with the existing WebView config. On WebView startup, Native values are read before config initialization to avoid stale localStorage overwrites.
+- The Native dashboard actions route to Android settings, Health Connect import, onboarding wizard, and existing trading/sleep detail pages.
+- The onboarding wizard remains HTML-rendered, but the Native shell is hidden and the WebView is brought above the Native Home dashboard while it is active; finish/skip restores Native Home.
+
+
+## Sleep entry navigation regression — 2026-12-06
+
+- The sleep entry form remains WebView-backed and includes date, bedtime, wake time, reminder, quality and notes controls with manual save/start/wake handlers.
+- `MainActivity.openSleepSettings()` previously called `navigateToSection(0)`, which reset `showingHomeDetails` and kept the editable WebView hidden behind Native Home. This route is fixed in PR #42 by setting the detail state and calling `updateNativeNavigation(0)` before scrolling to `.sleep-panel`.
+- Static regression assertions now cover the navigation state and sleep control wiring. Static regression assertions are covered by exact-head JavaScript CI #47640258623 PASS; Android/Web navigation behavior still requires physical-device QA.
+
+
+## MT5 Auto Journal consent hardening — P0 #48
+
+- **Implemented in open PR #42:** fresh installs default OFF; a separate consent marker is required alongside the enabled preference.
+- Legacy `auto_journal=true` without the marker is treated as not opted in because earlier versions could write that preference during WebView startup.
+- Android Notification Listener permission and the Auto Journal switch are independent gates.
+- Turning Auto Journal off stops new ingestion and preserves stored notifications.
+- Native Settings reports listener permission, Auto Journal state, stored queue count and latest received time; queue deletion is a separate confirmation-gated action.
+- JavaScript, Android JUnit/APK, Web PWA and CodeQL all passed on code SHA `ed0fac420df3deb64121e136a4f29011093c3358`. Physical-device QA remains pending.
+
+
+## MT5 package allowlist — P1 #49 (partial)
+- Implemented in PR #42: `MtNotificationPackagePolicy` accepts only official MetaQuotes Android package IDs `net.metaquotes.metatrader5` and `net.metaquotes.metatrader4`.
+- Added `MtNotificationPackagePolicyTest` for accepted official IDs and rejection of unrelated/broker-branded package names.
+- Exact-head Android/JUnit/APK and CodeQL passed on `14107bab29fc2c34595edf3ba6eb819738f49f8b`.
+- Remaining P1 #49 scope: stable event dedupe, reconnect replay protection, queue persistence/error reporting and safe ambiguous position matching.

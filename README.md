@@ -23,7 +23,7 @@
 
 The Android app is a Persian-first, RTL application built with a lightweight Android WebView shell and local web assets. The installable Web/PWA is maintained in this same repository under [web/](web/).
 
-> **Project status:** Active development. Workout planning, session logging, versioned local storage and safe Backup/Restore are implemented and covered by CI. Native Android navigation and overview screens are under review in PR #42; that PR is not merged and physical-device QA remains open. The web PWA is separate and cross-device synchronization is not provided.
+> **Project status:** Active development. Workout planning, session logging, versioned local storage and safe Backup/Restore are implemented and covered by CI. A native-first Android UX migration is under review in [PR #42](https://github.com/kian-irani/trader-apk-project/pull/42); it is not included in the published Preview APK yet. The PR's automated checks pass on its validated code/test commit, but branch reconciliation and physical-device QA remain open. The web PWA is separate and cross-device synchronization is not provided.
 
 ## Product preview
 
@@ -49,7 +49,7 @@ The Android app is a Persian-first, RTL application built with a lightweight And
 | Workouts | Exercise catalog, weekly plans, strength/cardio session logs, versioned local storage and Backup/Restore; workout reminders and device QA remain open |
 | Reports & risk | Existing journal calculations and reporting tools; validate against your own broker statements before relying on them |
 
-See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](docs/PLAN.md) for the live task board. Agent workflow is documented in [Agent Operations](docs/AGENT_OPERATIONS.md), with the verified Skill index in [.github/skills/README.md](.github/skills/README.md).
+See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](docs/PLAN.md) for the live task board.
 
 ## Safety, privacy & product principles
 
@@ -83,6 +83,7 @@ See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](d
 | [Project status](docs/PROJECT_STATUS.md) | Verified state, risks and technical debt |
 | [Feature inventory](docs/FEATURES.md) | Implemented vs planned functionality |
 | [Architecture](docs/ARCHITECTURE.md) | Android/WebView/JavaScript architecture |
+| [Repository roles](docs/REPOSITORY_ROLES.md) | Canonical Android/Web sources, versioning and platform boundaries |
 | [Design system](docs/DESIGN_SYSTEM.md) | UI tokens, RTL and component guidance |
 | [Build & test](docs/BUILD_AND_TEST.md) | Reproducible local and CI validation |
 | [Changelog](CHANGELOG.md) | Version history |
@@ -146,13 +147,44 @@ Latest preview: [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/t
 
 ## Native Android migration status
 
-The Android-first navigation and native overview screens are under review in [PR #42](https://github.com/kian-irani/trader-apk-project/pull/42). Its current head has passing JavaScript, Android Debug, Web PWA and CodeQL workflows. The PR is **not merged**; detailed CRUD and some secondary screens remain in WebView, and physical-device QA is still pending. No new preview release is claimed for this work.
+The Android-first navigation and native overview screens are under review in [PR #42](https://github.com/kian-irani/trader-apk-project/pull/42). Its validated code/test commit has passing JavaScript, Android Debug, Web PWA and CodeQL workflows. The PR is **not merged**; detailed CRUD and some secondary screens remain in WebView, and physical-device QA is still pending. No new preview release is claimed for this work.
 
 
-## Reliable long-running development workflow
+## Current development branch — PR #42
 
-Repository work follows the Resilient Task Execution Protocol (RTEP): large tasks are split into verifiable units without reducing scope; progress is checkpointed in `docs/PLAN.md` and committed to a topic branch; user-facing updates stay concise; and interrupted sessions resume from the latest committed handoff. Checkpointing is not a reason to stop work. See [AGENTS.md](AGENTS.md), the [delivery skill](.github/skills/github-project-phase-delivery/SKILL.md), and [the execution plan](docs/PLAN.md). This workflow improves recoverability but does not guarantee that the ChatGPT client itself will not freeze or crash.
+The open Native UX branch includes a resumable first-run setup wizard, a fully native Android Settings/permissions dashboard, a separate MT5 Notification Listener permission and Auto Journal switch, and optional Health Connect sleep import. These changes are implemented in source but are **not merged or included in the published Preview APK**. Automated checks passed on the preceding code head; the latest sleep-navigation fix and regression assertions still require fresh CI. Physical-device QA remains pending.
 
 
-## Project and agent instructions
-The project-level collaboration charter is [MASTER_PROJECT_INSTRUCTIONS.md](MASTER_PROJECT_INSTRUCTIONS.md). Repository execution policy, live task state and evidence remain in [AGENTS.md](AGENTS.md), [docs/AGENT_OPERATIONS.md](docs/AGENT_OPERATIONS.md), the [delivery Skill](.github/skills/github-project-phase-delivery/SKILL.md) and [docs/PLAN.md](docs/PLAN.md). Validation follows a risk-based policy: run the smallest relevant checks and reserve full suites/builds for integration, high-risk and release gates; required PR CI is never bypassed.
+## Settings and onboarding (open PR #42)
+
+The current development branch adds a resumable first-run wizard, Native Settings, separate MT5 listener/Auto Journal controls, and Health Connect READ_SLEEP import with optional once-daily foreground sync. These features remain in open PR #42 and are not in the published APK. The latest sleep-navigation fix and its new static regression checks require fresh CI; physical-device QA remains pending.
+
+
+## واردکردن خواب از Health Connect (PR باز شماره ۴۲)
+
+در شاخه توسعه، واردکردن دستی و با اقدام کاربر برای خواب ۳۰ روز اخیر از Health Connect اضافه شده است. برنامه فقط داده جلسه خواب را می‌خواند، منبع و زمان‌ها را محلی نگه می‌دارد، از ورود تکراری جلوگیری می‌کند و اطلاعات دستی قبلی را بازنویسی نمی‌کند. برنامه‌هایی مانند Samsung Health فقط در صورتی قابل خواندن‌اند که داده خواب را به Health Connect همگام کرده باشند. همگام‌سازی پس‌زمینه هنوز وجود ندارد و تست گوشی باقی است.
+
+
+## Health Connect sync options (development branch)
+
+Users can manually import sleep sessions, or opt into foreground auto-sync after granting READ_SLEEP. Auto-sync runs only when the app is opened/resumed and at most once per local day; no background service is used. The auto-sync implementation is in open PR #42, not the published APK. The latest sleep-navigation and MT5 Auto Journal/package-policy changes passed exact-head CI on 2026-12-06; physical-device QA remains pending.
+
+
+## تنظیمات Native اندروید (PR باز شماره ۴۲)
+
+صفحه تنظیمات APK اکنون یک صفحه Native واقعی با رابط راست‌چین است و وضعیت/دکمه‌های واقعی مجوز اعلان برنامه، ژورنال MT5 و Health Connect را نشان می‌دهد. نسخه وب/PWA صفحه تنظیمات HTML خودش را حفظ می‌کند. صفحه خوش‌آمدگویی هنوز با WebView رندر می‌شود، اما به‌صورت تمام‌صفحه روی پوسته Native نمایش داده می‌شود. تست خودکار موفق است؛ تست گوشی باقی مانده و این تغییر هنوز در APK منتشرشده نیست.
+
+
+### Sleep form navigation fix (open PR #42)
+
+The Settings > Sleep shortcut now reveals the editable WebView details before scrolling to the sleep form. The previous navigation path could keep the WebView hidden behind Native Home. Static regression checks cover the route and the date/time/reminder/quality/notes/save controls. Exact-head CI and device verification are still pending.
+
+
+## Latest audit and CI — 2026-12-06
+
+The full source/UI/UX audit is recorded in [docs/REPOSITORY_AUDIT_2026-12-06.md](docs/REPOSITORY_AUDIT_2026-12-06.md). The audit HEAD passed JavaScript Tests, Web PWA Validation, Android Debug/JUnit/APK and both CodeQL language analyses. PR #42 remains open and unmerged; the APK is a test artifact, not a public release. Physical-device QA is pending. P0 #48 explicit opt-in and queue-preservation implementation is complete in PR #42 and passed exact-head CI; Issue #48 remains open only for physical-device QA and owner review. P1 #49 has begun with an exact official MT4/MT5 package allowlist; event dedupe and queue reliability remain in progress.
+
+
+## Latest exact-head CI — 2026-12-06
+
+Branch `feat/native-ux-finalization`, commit `14107bab29fc2c34595edf3ba6eb819738f49f8b`: JavaScript Tests #47640258623, Web PWA #47640258630, Android Debug/JUnit/APK #47640258571 and CodeQL #47640258577 all passed. Test APK artifact #15983653065 (SHA-256 `58dfa1bc13b05dc870c91312c1caae9c9f8b15379ed2c98a03731d25113ea1f3`) is a CI artifact only, not a public release. PR #42 remains open/unmerged; physical-device QA remains pending.

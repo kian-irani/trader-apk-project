@@ -1,15 +1,5 @@
 # برنامه اجرایی و وضعیت تسک‌ها
 
-## پروتکل اجرای مقاوم و بازیابی نشست‌های طولانی (RTEP)
-
-این پروتکل برای جلوگیری از وابستگی پیشرفت پروژه به بازماندن صفحه چت اجباری است؛ **محدوده کار، تست، کیفیت یا ادامه اجرا هرگز برای سبک‌کردن چت کاهش داده نمی‌شود.**
-
-- [x] **RTEP-01 — ثبت و استقرار پروتکل مقاوم:** ثبت قوانین در `AGENTS.md`، Skill، همین Plan و مستندات فنی؛ تقسیم کار بزرگ به واحدهای قابل‌تحویل؛ Checkpoint و Commit در مرزهای پایدار؛ بازیابی از آخرین وضعیت Commit‌شده؛ گزارش کوتاه؛ عدم ادعای اجرای پس‌زمینه؛ ادامه پس از Checkpoint تا تکمیل یا مانع واقعی.
-  - معیار پذیرش: هیچ پیشرفت تکمیل‌شده‌ای فقط در متن چت باقی نماند؛ handoff دقیق و قابل بازیابی باشد؛ گزارش‌ها کوتاه و فاقد dump بزرگ باشند؛ اجرای کار به‌دلیل محدودیت چت متوقف نشود.
-  - فایل‌ها: `AGENTS.md`, `.github/skills/github-project-phase-delivery/SKILL.md`, `docs/PLAN.md`, `docs/MASTER_ROADMAP.md`, `docs/PROJECT_STATUS.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, `docs/BUILD_AND_TEST.md`, `CHANGELOG.md`.
-  - اعتبارسنجی: بازخوانی فایل‌های تغییرکرده از Branch؛ بررسی لینک‌ها/Markdown و اجرای CIهای PR؛ هیچ تست برنامه‌ای را صرفاً به‌دلیل این تغییر مستنداتی ادعای اجراشده نکن.
-
-
 این فایل برد اجرایی زنده پروژه است. تعریف کامل دامنه و همه فازها در [مسترپلن جامع](MASTER_ROADMAP.md) نگهداری می‌شود. وضعیت هر تسک فقط پس از انجام واقعی تغییر می‌کند.
 
 ## پروتکل اجباری شروع نشست — ابتدا AGENTS و Skill
@@ -120,11 +110,13 @@
 این فاز به درخواست مالک محصول به اولویت اجرایی بالاتر از توسعه قابلیت‌های جدید غیرضروری منتقل شده است. هدف، حرفه‌ای‌سازی محصول قابل مشاهده و مدیریت آن است؛ بدون ادعای قابلیت‌هایی که هنوز پیاده‌سازی یا تست نشده‌اند.
 
 ### 28.1 — ممیزی و تعیین مرجع محصول
-- [ ] تعیین نقش قطعی `trader-apk-project` به‌عنوان مخزن مرجع Android و اسناد محصول.
-- [ ] تعیین نقش `Trader-j-p-w-L` به‌عنوان PWA مستقل تا زمان تصمیم فنی مستند درباره ادغام/اشتراک کد.
-- [ ] تطبیق Plan دو مخزن و ثبت اختلاف وضعیت‌ها، قابلیت‌ها و تست‌ها.
-- [ ] تعیین قرارداد مشترک نسخه، نام محصول، زبان‌ها، طراحی و لینک‌های رسمی.
+- [x] تعیین نقش قطعی `trader-apk-project` به‌عنوان مخزن مرجع Android، مستندات محصول و PWA canonical در `web/`.
+- [x] تعیین نقش `Trader-j-p-w-L` به‌عنوان PWA مستقل/قدیمی؛ بدون ادغام یا همگام‌سازی خودکار تا زمان مهاجرت مستند.
+- [x] تطبیق Plan دو مخزن و ثبت اختلاف وضعیت‌ها، معماری و شواهد تست.
+- [x] تعیین قرارداد نام محصول، نسخه Preview، زبان‌ها، طراحی، لینک‌های رسمی و مرز داده Android/Web.
 **معیار پذیرش:** هیچ قابلیت PWA و Android به‌اشتباه معادل یا همگام معرفی نشود؛ وضعیت هر پلتفرم قابل تشخیص باشد.
+
+**نتیجه ممیزی و تصمیم‌ها:** [قرارداد نقش مخازن و پلتفرم‌ها](REPOSITORY_ROLES.md). مخزن اصلی مرجع است؛ `Trader-j-p-w-L` فقط نمونه مستقل/قدیمی است. PWA اصلی از `web/` ساخته و آینه Android با sync script کنترل می‌شود. داده Android و Web مستقل‌اند و انتقال با Backup/Restore انجام می‌شود. نام canonical محصول Life & Trading Assistant / دستیار زندگی و ترید و طراحی مرجع `docs/DESIGN_SYSTEM.md` است. جزئیات شواهد، اختلاف Planها و قرارداد نسخه در سند پیوندشده ثبت شده‌اند.
 
 ### 28.2 — هویت بصری و دارایی‌های برند | P0
 - [ ] تعریف Brand Kit مشترک با تم تیره حرفه‌ای، سبز/Teal کنترل‌شده، تایپوگرافی فارسی/لاتین و قواعد RTL/LTR.
@@ -543,7 +535,61 @@
 - [ ] تهیه Release Candidate و بستن تمام باگ‌های P0/P1.
 - [ ] انتشار عمومی فقط پس از تکمیل معیارهای نسخه 1.0.
 
+## PHASE 29 — Android-first Native UX | P0
+
+### هدف و مرز فعلی
+تبدیل تجربه صرفاً WebView به پوسته و مقصدهای اصلی Native، بدون بازنویسی عجولانه منطق داده. جزئیات CRUD و فرم‌های موجود تا زمان جایگزین بومی در WebView باقی می‌مانند؛ این فاز را تا مهاجرت و QA کامل «Native کامل» اعلام نکن.
+
+### تسک‌های پیاده‌سازی
+- [ ] PHASE 29.1 — اصلاح Assertion ایستا که اشاره مستند به WebView/localStorage را با ایجاد مسیر ذخیره‌سازی مستقل اشتباه می‌گیرد؛ معیار پذیرش: تست فقط استفاده واقعی از API ذخیره‌سازی مستقل را رد کند و هر ده مجموعه تست/اعتبارسنجی روی head نهایی اجرا شوند.
+- [ ] PHASE 29.2 — حذف ساخت JavaScript پویا با داده‌های ورودی در مسیرهای Planner، Checklist و ثبت معامله؛ انتقال payload با مصرف یک‌باره از Bridge و اجرای تابع ثابت در WebView؛ معیار پذیرش: هیچ مقدار کاربر/داده‌ای داخل source کد JS الحاق نشود و CodeQL سه هشدار XSS را رفع‌شده گزارش کند.
+- [x] PHASE 29.3 — همگام‌سازی canonical assets از `web/` با `app/src/main/assets/` و تست `scripts/sync_web_to_android.py --check`؛ PASS در Web PWA run `47597122991` روی head `e89d603f9cbe6113413cb4335a2f91d5fde9e50e`.
+- [ ] پوسته Native شامل Toolbar، پنج مقصد Bottom Navigation، آیکن Canvas، Ripple، RTL، contentDescription و Back navigation.
+- [ ] داشبوردهای Native برای Home، Planner، Checklist، Trading و Reports با snapshot زنده.
+- [ ] تعامل واقعی CheckBoxهای Planner و Checklist با استفاده از storage/handler موجود؛ rollback و Toast در صورت شکست ذخیره.
+- [ ] فرم Native ثبت معامله دستی با callback محدود به journal؛ هیچ ارسال/ویرایش سفارش یا پوزیشن MT5 مجاز نیست.
+- [ ] پشتیبانی از ارقام فارسی و عربی، جداکننده اعشاری/هزارگان و علامت منفی Unicode در ورودی‌های عددی Native؛ تست JUnit.
+- [ ] Bridge محدود و اعتبارسنجی‌شده؛ WebView external navigation خارج از bridge باز شود.
+- [ ] همگام‌سازی دقیق canonical Web assets و Android mirror و Service Worker cache.
+- [ ] اصلاح و اجرای JavaScript/static assertions؛ اجرای Android unit tests، Debug APK، CodeQL و Web PWA روی head نهایی.
+- [ ] ثبت معیارهای بصری و تعاملی؛ تست RTL، اندازه کوچک، touch target، Back، empty/error states و accessibility.
+- [ ] مهاجرت تدریجی فرم‌های CRUD، خواب، عادت‌ها، ورزش و تنظیمات به اجزای Native؛ فقط پس از معیار پذیرش مستقل و حفظ داده.
+- [ ] تست نصب تازه/ارتقا، Backup/Restore، حفظ داده و lifecycle روی دستگاه واقعی؛ مالک محصول Device QA را اجرا می‌کند.
+
+### معیار پذیرش
+- ناوبری اصلی و مقصدهای پنج‌گانه Android واقعاً Native باشند؛ تغییر رنگ CSS به‌تنهایی پذیرفته نیست.
+- Native و WebView از یک منبع داده معتبر استفاده کنند؛ storage موازی یا داده تکراری ساخته نشود.
+- ورودی فارسی/عربی در فرم Native بدون خطای parse ذخیره شود.
+- Back، RTL، touch، اسکرول، دسترس‌پذیری و حالت‌های خالی/خطا در CI/Device QA بررسی شوند.
+- عدم ارسال سفارش به MT5 حفظ شود.
+- CI کامل روی head نهایی PASS و Device QA جداگانه ثبت شود.
+
+### P1 — ورودی عددی فارسی/عربی در فرم Native
+- [ ] تبدیل `۰۱۲۳۴۵۶۷۸۹` و `٠١٢٣٤٥٦٧٨٩` به ارقام ASCII.
+- [ ] تبدیل `٫` به نقطه، حذف `٬` و فاصله‌های گروه‌بندی، و نرمال‌سازی منفی Unicode.
+- [ ] استفاده از parser واحد در مسیرهای required و optional و حفظ کنترل finite/positive.
+- [ ] تست JUnit برای ارقام فارسی/عربی، اعشار، منفی، مقدار اختیاری خالی، ورودی نامعتبر و overflow.
+- [ ] اجرای unit tests در Android Debug، Preview و Signed Release workflowها.
+
 ## وضعیت نشست و تحویل به ایجنت بعدی
+### نشست 2026-12-06 — ادامه PHASE 29 / PR #42
+- Branch فعال: `feat/native-ux-finalization`; PR [#42](https://github.com/kian-irani/trader-apk-project/pull/42) باز است و هنوز ادغام نشده.
+- Head فعلی: `e89d603f9cbe6113413cb4335a2f91d5fde9e50e`.
+- PHASE 29.3 همگام‌سازی canonical web assets با Android mirror تکمیل شد؛ Web PWA run `47597122991` روی head فعلی PASS.
+- JavaScript run `47597123086` روی head قبلی `f60c67fd0f2b1cae769018882b45fa2744708159` PASS؛ Android Debug run `47597123009` روی head قبلی PASS و artifact `15964684710` ایجاد شد (SHA-256 `464f89df629744e9fcf268a5d636a09ececf79665e4cd83ebde69c0e1afe7093`).
+- CodeQL روی commit کد `410598e18f23f6cbbc07f0f6c1837800ed48c7dc` موفق شد و عنوان نتیجه: **No new alerts in code changed by this pull request**؛ سه هشدار High قبلی با انتقال payload به data-only bridge رفع شدند. CodeQL مجدد برای head مستنداتی فعلی `e89d603f9cbe6113413cb4335a2f91d5fde9e50e` در حال اجراست (run `47597123026`).
+- JavaScript و Android و Web PWA روی head مستنداتی فعلی در runهای جدید: JS `47597123086` و Android `47597123009` روی parent `f60c67f` PASS؛ Web PWA `47597122991` روی head فعلی PASS. CodeQL هنوز pending است.
+- اصلاحات تست در commitهای `ee85edd84cc78bb766c7cbfcde22db598bb92848`، `10e07768f81eea451097907c20d9036743d861f8`، `00ebf51823ddc81e7a4a1d505c9ac2c891c2abcd`، `f5d4b1e0d32d00758407bcb97215ffc1770694f2` و `95188ecc3fea228c109eba8b4b1e4ac4c7450695` ثبت شده‌اند. تغییرات امنیتی در `c99c026afa8dee629f28743d84473f57678f3737` و `e4ccbf037411c761588b82a6a46aba86b6352dd4`؛ mirror sync در `410598e18f23f6cbbc07f0f6c1837800ed48c7dc`؛ مستندات در `f60c67fd0f2b1cae769018882b45fa2744708159` و `e89d603f9cbe6113413cb4335a2f91d5fde9e50e`.
+- تسک‌های 29.1 و 29.2 باز می‌مانند تا JavaScript، Android، Web PWA و CodeQL روی head نهایی یکسان PASS شوند. PR هنوز merge نشده و Release/Preview جدید منتشر نشده است.
+- اقدام بعدی: run CodeQL `47597123026` را تا پایان بررسی کن؛ check runs commit `e89d603f9cbe6113413cb4335a2f91d5fde9e50e` را بررسی کن. اگر همه سبز و CodeQL بدون هشدار جدید بود، Plan را با شناسه‌های نهایی به‌روز کن، PR را merge کن، سپس از main تأییدشده Preview جدید بساز و SHA-256/Artifact/Release را ثبت کن.
+- Device QA روی گوشی مالک محصول انجام نشده است و تکمیل‌شده محسوب نمی‌شود.
+
+- Device QA روی گوشی مالک محصول انجام نشده است و تکمیل‌شده محسوب نمی‌شود.
+
+- Device QA روی گوشی مالک محصول انجام نشده است و تکمیل‌شده محسوب نمی‌شود.
+
+- Device QA روی گوشی مالک محصول انجام نشده و نباید تکمیل‌شده گزارش شود.
+
 
 - Branch مستندات: `docs/phase-07-release-evidence` بر پایه main با SHA `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`.
 - آخرین main: `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`؛ PR #39 ادغام شده است.
@@ -557,115 +603,524 @@
 - اسناد بررسی‌شده: Plan، Master Roadmap، Project Status، Features، Architecture، Build/Test، READMEهای دو زبان، Changelog و Release Notes. Data Model/User Guide/Privacy مرور شدند؛ قرارداد داده عمومی و سیاست حریم خصوصی تغییر نکرده‌اند.
 
 
-## بازبینی و تحویل نشست — 2026-12-06 (PR #42)
+## نشست 2026-12-06 — اصلاح رگرسیون ناوبری ثبت ژورنال Native
 
-### تسک جاری: همگام‌سازی وضعیت Native UX و شواهد CI
-- [x] وضعیت مخزن و PRهای اخیر بررسی شد؛ PR #42 با عنوان «feat(android): add native-first navigation and trading entry» باز و هنوز ادغام‌نشده است.
-- [x] چهار Workflow روی HEAD دقیق PR #42 با SHA `65f7c59c80316f13ac53263f83bf7a3916e55863` بررسی شد: JavaScript Tests run `47597263032`، Android Debug run `47597263009`، Web PWA Validation run `47597263035` و CodeQL run `47597263067` — همگی PASS.
-- [x] تغییرات PR #42 شامل پوسته Native اندروید، پنج مقصد Bottom Navigation، صفحات خلاصه بومی، کنترل‌های Planner/Checklist با مسیر ذخیره‌سازی فعلی، ثبت دستی ژورنال و نرمال‌سازی ارقام فارسی/عربی است.
-- [x] مرز ایمنی تأیید شد: فرم Native فقط ورودی دستی ژورنال ثبت می‌کند و سفارش/پوزیشن MT5 را ارسال، ویرایش یا می‌بندد.
-- [ ] تست نصب/ارتقا و تعامل واقعی روی Samsung Galaxy A53 توسط مالک محصول؛ تا ثبت نتیجه، Device QA باز می‌ماند.
-- [ ] بررسی نهایی PR #42 و تصمیم ادغام پس از دریافت نتیجه تست دستگاه؛ تا آن زمان PR باز می‌ماند و Preview جدید از آن منتشر نمی‌شود.
+### تسک تکمیل‌شده
+- [x] بازبینی مسیر ذخیره معامله در `MainActivity.saveNativeTrade` و بررسی تعامل آن با `TraderApp.syncNative`.
+- [x] رفع رگرسیون: اجرای full `syncNative()` پس از ذخیره موفق، `Native.sectionChanged(0)` را ارسال می‌کرد و کاربر را ناخواسته به خانه می‌برد. callback اکنون `TraderApp.navigate(2)` را فراخوانی می‌کند تا تب ترید فعال بماند و snapshotهای Trading/Reports که در مسیر `saveTrade` به‌روزرسانی می‌شوند تازه شوند.
+- [x] افزودن تست رگرسیون به `tests/static-assets.js` برای جلوگیری از بازگشت full sync به callback ذخیره Native.
+- [x] ثبت نتیجه و محدوده اصلاح در گفتگو و Issue #32.
 
-### همگام‌سازی مستندات این نشست
-- [x] AGENTS.md و Skill اجرایی در همین نشست خوانده شدند.
-- [x] Plan، Master Roadmap، Project Status، Features، Architecture، Build/Test، README و Changelog با وضعیت PR #42 تطبیق داده شدند.
-- [x] چهار نتیجه CI برای SHA نهایی PR #42 ثبت شد؛ هیچ ادعای Device QA یا Release جدید اضافه نشد.
-- [x] ثبت Commit نهایی مستندات و PR مستقل؛ PR #43 باز است و CI نهایی در حال تکمیل است.
+### Commitهای این اصلاح
+- `876bbf004e8a11a337f074160d6f21ac8faf23a1` — fix(android): preserve trading tab after native journal save.
+- `e0cfb4e74360108bbcf61d73ef9d57a02a2b7744` — test(android): guard native trade save navigation.
+- `70461bd2bffd88f32cdc849b9ad316b96661679f` و `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f` — اصلاح fixture و matcher تست پس از آشکارشدن خطا در CI.
 
-### وضعیت تحویل جاری
-- Branch مستندات: `docs/2026-12-06-native-ux-status-sync` (مبنای `main`).
-- PR محصول: [#42](https://github.com/kian-irani/trader-apk-project/pull/42) — Open، غیر Draft، هنوز Merge نشده؛ HEAD `65f7c59c80316f13ac53263f83bf7a3916e55863`.
-- CI روی HEAD: JS `47597263032` PASS؛ Android `47597263009` PASS؛ Web PWA `47597263035` PASS؛ CodeQL `47597263067` PASS.
-- تست فیزیکی گوشی: انجام‌نشده/در انتظار مالک محصول.
-- اقدام بعدی دقیق: تکمیل همگام‌سازی همه اسناد مرجع در همین شاخه، Commit، بازکردن PR مستندات؛ سپس دریافت نتیجه Device QA و ادامه تکمیل شکاف‌های Native UX.
+### CI روی HEAD `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`
+- JavaScript Tests run `47627119581` — PASS.
+- Web PWA Validation run `47627119527` — PASS.
+- Android Debug run `47627119548` — در حال اجرا هنگام ثبت این گزارش.
+- CodeQL run `47627119508` — در حال اجرا هنگام ثبت این گزارش.
+- اجرای قبلی JavaScript run `47626955490` به‌ترتیب duplicate fixture و matcher نادرست را نشان داد؛ هر دو مورد اصلاح شدند و نباید به‌عنوان شکست کد محصول ثبت شوند.
 
+### موارد باز
+- [ ] تکمیل Android Debug و CodeQL روی HEAD نهایی پس از commit مستندات.
+- [ ] بازبینی نهایی PR #42 و سازگاری آن با main پس از ادغام PR #43.
+- [ ] تست نصب تازه/ارتقا، حفظ داده، RTL، Bottom/Back navigation و فرم ثبت ژورنال روی Samsung Galaxy A53 توسط مالک محصول.
+- [ ] فقط پس از تکمیل checkهای لازم و Device QA، تصمیم ادغام و ساخت Preview گرفته شود.
 
-## تکمیل همگام‌سازی و بازبینی تسک‌ها — 2026-12-06
-
-### وضعیت Issueها
-- [x] Issue #5 (تفکیک Debug/Release CI) به‌روزرسانی و بسته شد؛ شواهد main: JS 47594033434، Android 47594033372، CodeQL 47594033373 — PASS. جداسازی Release امضاشده تأیید شد؛ امضای Production فقط در زمان انتشار واقعی قابل آزمون است.
-- [x] Issue #16 (Habit Tracker) به‌روزرسانی و بسته شد؛ پیاده‌سازی و CI تکمیل است؛ QA تحویل اعلان روی دستگاه به PHASE 24 منتقل شد.
-- [x] Issue #29 (GitHub Pages) با شواهد Deploy موفق به‌روزرسانی شد؛ باز ماند چون HTTP بیرونی، نصب PWA، offline/cache و RTL هنوز تست نشده‌اند.
-- [x] Issue #32 (Android UX) با تفکیک کارهای تحویل‌شده در PR #42 و معیارهای باقیمانده Device QA/مهاجرت مرحله‌ای به‌روزرسانی شد؛ باز می‌ماند.
-
-### PR مستندات #43
-- URL: https://github.com/kian-irani/trader-apk-project/pull/43
-- Branch: docs/2026-12-06-native-ux-status-sync
-- آخرین SHA هنگام ثبت این handoff: baa56b6ebc82ace395d74128f5112fd13caf8897 (ممکن است با Commit این handoff جلو برود).
-- تغییرات: ۹ فایل مستنداتی؛ ۱۰۹ خط افزوده و ۱ خط اصلاح‌شده پیش از این handoff.
-- CI روی SHA ثبت‌شده: Android run 47626372232 PASS؛ JavaScript run 47626372522 PASS؛ CodeQL run 47626372203 در حال اجرا هنگام آخرین بررسی. Web PWA workflow برای این تغییرات مستنداتی اجرا نشده است؛ آن را PASS فرض نکن.
-- اسناد بررسی‌شده ولی بدون تغییر: README-APK، release notes مستقل، Data Model، User Guide و Privacy؛ PR محصول هنوز Merge/Release نشده و Schema/دستور نصب/سیاست حریم خصوصی تغییر نکرده است.
-
-### وضعیت تحویل
-- PR #42 همچنان باز و ادغام‌نشده است؛ چهار CI روی HEAD آن PASS هستند. تست فیزیکی Samsung Galaxy A53 در انتظار مالک محصول است.
-- PR #43 مستندات باز است؛ ادغام پس از سبزشدن بررسی‌های لازم.
-- هیچ نسخه Preview جدیدی برای Native UX منتشر نشده است.
-- اقدام بعدی: منتظر تکمیل CodeQL روی PR #43 بمان؛ سپس PR مستندات را در صورت سبز بودن بررسی‌های الزامی ادغام و CI روی main را بررسی کن. پس از آن نتیجه تست گوشی از مالک محصول گرفته شود و PR #42 بر اساس آن اصلاح/ادغام گردد.
-
-## تحویل نشست — RTEP / 2026-12-06
-
-- Branch: docs/resilient-session-execution-2026-12-06 (مبنای main با SHA زمان ایجاد PR: 29318e9f068b1bf5799a5e889869e4fac542a417).
-- PR: [#54](https://github.com/kian-irani/trader-apk-project/pull/54) — باز، ادغام‌نشده؛ HEAD هنگام ایجاد PR: d631bb477144559e9c977c668eb668895ef4812f.
-- وضعیت CI هنگام handoff: هنوز Workflow run یا commit status برای HEAD از API برنگشته است؛ PASS فرض نشود. اقدام بعدی: بررسی مجدد PR #54 و اجرای/انتظار برای همه checkهای الزامی؛ فقط پس از سبزشدن ادغام و سپس بررسی CI روی main.
-- ۱۰ فایل مستنداتی تغییر کرده‌اند: AGENTS.md، Skill تحویل، docs/PLAN.md، docs/PROJECT_STATUS.md، docs/MASTER_ROADMAP.md، docs/FEATURES.md، docs/ARCHITECTURE.md، docs/BUILD_AND_TEST.md، README.md و CHANGELOG.md.
-- Commitهای متوالی شاخه: 020afc7646b7b31eaadb46d73753eefb8533604b (AGENTS)، c33eca5c6865da17083a61873097d248726a4b69 (Skill)، 7cd3b16d3373299f383bf9954eb9748120f277bb (Plan)، 3f1e69f38c8eb7a7e6ff8ab87ab74a7b0620cef4 (Status)، 1e947cdaed17ecd6379965ad7021e07d197316cd (Roadmap)، dc0980d6909108d9c99af6d046e792a2095cc9aa (Features)، a29da5f99b5e34400ee8cb4dbcdd7bb2b6055852 (Architecture)، 5f744c8128166aaedcf0936c98f2ca0ad1947e68 (Build/Test)، a7fd8ec0678ed6bd13093cc82bd93ed0f6fedf49 (Changelog)، d631bb477144559e9c977c668eb668895ef4812f (README و HEAD نهایی).
-- Skill inventory: فهرست واقعی .github/skills/ در main بررسی شد؛ فقط github-project-phase-delivery وجود دارد. همان Skill به RTEP و الزام inventory در هر نشست گسترش یافت. هیچ Skill دیگری در مخزن شناسایی نشد.
-- تست محصول/بیلد اجرا نشده چون تغییرات صرفاً مستنداتی‌اند؛ CI مربوط به PR در انتظار است. هیچ ادعای تست Runtime یا Device QA وجود ندارد.
-- بازیابی پس از قطع: از PR #54، Branch فوق و آخرین handoff همین فایل ادامه بده؛ پس از ادغام، handoff را با SHA واقعی main و CI جایگزین کن.
+**وضعیت:** اصلاح کد و تست رگرسیون انجام شده؛ PR #42 باز است و هنوز Merge/Release نشده؛ Device QA انجام نشده است.
 
 
-## بهینه‌سازی عملیاتی قوانین و Skillها — AGENT-OPS-02
+### نتیجه نهایی CI اصلاح ناوبری — 2026-12-06
 
-- [x] ممیزی اولیه AGENTS، Skill تحویل، Plan، handoff و اسناد Build/Architecture انجام شد؛ تکرار RTEP و پراکندگی دستورها شناسایی شد.
-- [x] ایجاد مرجع عملیاتی واحد در docs/AGENT_OPERATIONS.md و ساده‌سازی RTEP در AGENTS/Skill برای جلوگیری از drift.
-- [x] بازنویسی Skill تحویل با مراحل اجرایی، معیارهای Done، اعتبار شواهد، اندازه تسک، بازیابی و قواعد batch/commit.
-- [x] ایجاد فهرست واقعی Skills در .github/skills/README.md؛ فقط Skillهای موجود و بررسی‌شده ثبت شوند.
-- [x] اتصال راهنمای عملیات به README و Build/Test؛ حذف تکرارهای غیرضروری بدون حذف الزامات.
-- [x] بازخوانی فایل‌های تغییرکرده و بررسی مسیر لینک‌های نسبی انجام شد؛ CI روی آخرین HEAD هنوز شواهد جدید ارائه نکرده و باید پیش از Merge دوباره بررسی شود.
+روی کد/تست نهایی `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f` هر چهار بررسی موفق شدند:
+- JavaScript Tests run `47627119581` — PASS.
+- Web PWA Validation run `47627119527` — PASS.
+- Android Debug run `47627119548` — PASS.
+- CodeQL run `47627119508` — هر دو تحلیل Java/Kotlin و JavaScript/TypeScript PASS.
 
-**معیار پذیرش:** هر الزام مرجع مشخص داشته باشد؛ چرخه شروع/اجرا/اعتبارسنجی/Commit/گزارش/بازیابی بدون ابهام باشد؛ قوانین گزارش‌دهی با آستانه سه تسک تعارض نداشته باشند؛ Skillها جعل یا خودکاربارگذاری‌شده فرض نشوند؛ هیچ تست یا کار محصولی برای کاهش بار چت حذف نشود.
-**محدوده:** فقط قوانین، Skillها و مستندات عملیات ایجنت؛ بدون تغییر کد اپ.
-**اعتبارسنجی:** بازخوانی فایل‌های جدید/تغییریافته، بررسی مسیر لینک‌های نسبی، JavaScript CI و Android Debug CI روی SHA دقیق PR؛ Runtime تست اپ خارج از دامنه این تغییر مستنداتی است.
+پس از آن فقط سه فایل مستنداتی در Commitهای `d6427aa3cc8587b1f65cf970b2c538924bc9b370`، `1188e141697f8e6bf38a43817938e81fbb5b9eb6` و `آخرین Commit مستنداتی شاخه (مقادیر HEAD را از خود PR بخوان)` تغییر کرده‌اند؛ بنابراین CI فوق روی آخرین تغییرات کد/تست است، نه SHA مستنداتی نهایی.
 
-
-### Handoff — AGENT-OPS-02 / 2026-12-06
-- Branch: docs/resilient-session-execution-2026-12-06
-- PR: https://github.com/kian-irani/trader-apk-project/pull/54 (open; not merged).
-- Last validated pre-Plan documentation commit: d791246e8ba9f9e19286bf3cd38b0696aef90892.
-- Files changed in this optimization: AGENTS.md; .github/skills/github-project-phase-delivery/SKILL.md; .github/skills/README.md; docs/AGENT_OPERATIONS.md; docs/PLAN.md; docs/BUILD_AND_TEST.md; README.md.
-- Verified readback: AGENTS retains CI, product safety and UI sections; Skill contains session bootstrap, task loop, validation, reporting, PR gates and recovery; operations reference and skill index exist; README and Build/Test link to them.
-- Verified repository Skill inventory: one Skill, github-project-phase-delivery. No additional repository Skill is claimed. Skill invocation is explicit reading, not an assumed auto-loader.
-- CI on preceding documentation head d791246e8ba9f9e19286bf3cd38b0696aef90892: JavaScript run 47642753206, Android Debug run 47642753189, CodeQL run 47642753227 — running when checked; do not mark PASS until completed on the latest PR head.
-- Runtime/product tests and physical-device QA were not run; this is a documentation-only change.
-- Next action: wait for all required checks on the final PR #54 head, inspect any failed job/log, then update this handoff with exact final SHA and results. Merge only after required checks pass; verify main CI after merge.
+### وضعیت همگام‌سازی با main
+- PR #43 مستندات با merge commit `29318e9f068b1bf5799a5e889869e4fac542a417` ادغام شد.
+- این شمارش (۲۹ جلو) مربوط به snapshot قدیمی است؛ وضعیت زنده در بازبینی 2026-12-06 برابر ۳۷ جلو و ۱ عقب است (`diverged`؛ merge-base `6efeb920fc415b56e4c802d9ad5eb8abb0c9157e`). GitHub در آخرین بررسی PR #42 را `mergeable=false` گزارش کرد.
+- ادغام PR #42 انجام نشود تا اختلاف base بررسی و حل شود؛ تست گوشی واقعی نیز هنوز شرط باز است.
+- آخرین HEAD مستنداتی شاخه در خود PR #42 قابل مشاهده است؛ CI کد/تست روی SHA مشخص‌شده در بالا اجرا شده است.
 
 
-### تکمیل مستندات و وضعیت اعتبارسنجی — AGENT-OPS-02
-- [x] AGENTS.md از نسخه کامل مرجع بازیابی شد؛ قوانین CI، ایمنی محصول، حریم خصوصی و کیفیت UI حفظ شده‌اند و فقط RTEP به مرجع عملیاتی واحد ارجاع می‌دهد.
-- [x] Skill تحویل بازنویسی شد؛ مراحل شروع نشست، حلقه تسک، معیار Done، اعتبار CI روی SHA دقیق، گزارش‌دهی، Commit اتمیک و بازیابی روشن هستند.
-- [x] docs/AGENT_OPERATIONS.md ایجاد شد و .github/skills/README.md فهرست واقعی Skill موجود را ثبت می‌کند.
-- [x] README.md، docs/BUILD_AND_TEST.md، docs/PROJECT_STATUS.md و CHANGELOG.md به‌روزرسانی شدند.
-- [x] فایل‌های تغییرکرده از Branch دوباره خوانده شدند؛ مسیرهای لینک نسبی جدید با ساختار پوشه‌ها تطبیق داده شدند.
-- [ ] CI نهایی روی HEAD فعلی PR #54؛ بررسی‌های قبلی روی SHAهای قدیمی‌تر موفق/در حال اجرا بودند و برای HEAD فعلی معتبر نیستند.
-- Runtime تست اپ و Device QA اجرا نشدند؛ تغییرات این تسک صرفاً قوانین و مستندات‌اند.
-- Branch: docs/resilient-session-execution-2026-12-06; PR #54 باز و ادغام‌نشده.
-- آخرین Commit ثبت‌شده پیش از این به‌روزرسانی Plan: 82669565bff441036292bae8f1aa15449a4810f9.
-- اقدام بعدی: وضعیت head واقعی PR #54 و Actions را دوباره بررسی کن؛ در صورت نبود run روی HEAD، از مسیر مجاز GitHub Actions آن را اجرا کن یا از مالک مخزن بخواه یک commit عادی روی branch push کند؛ تا سبزشدن checkهای الزامی ادغام نکن.
+## نشست ادامه پروژه — 2026-12-06 — بازبینی زنده PR #42
+
+### تسک مستنداتی: تطبیق شواهد و ثبت مانع همگام‌سازی
+- [x] خواندن مجدد `AGENTS.md`، Skill اجرایی و اسناد مرجع طبق ترتیب مخزن.
+- [x] تأیید PR #42: شاخه `feat/native-ux-finalization`، HEAD زمان بازبینی `a4c83844bf553b65d35b088636ee66b1b3430cc8`، Open و غیر Draft.
+- [x] تأیید `main` روی `29318e9f068b1bf5799a5e889869e4fac542a417`؛ شاخه PR نسبت به main تعداد ۳۷ commit جلو و ۱ commit عقب، وضعیت compare=`diverged`، merge-base=`6efeb920fc415b56e4c802d9ad5eb8abb0c9157e`.
+- [x] تأیید CI روی کد/تست HEAD `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`: JavaScript run `47627119581` PASS؛ Android Debug `47627119548` PASS؛ Web PWA `47627119527` PASS؛ CodeQL `47627119508` PASS.
+- [x] ثبت اینکه پس از HEAD معتبر CI، فقط مستندات تغییر کرده‌اند؛ CI روی آخرین HEAD مستنداتی ادعا نمی‌شود.
+- [ ] همگام‌سازی امن شاخه PR با main؛ commit جدید main فقط مستنداتی است اما ۹ فایل مستندات را تغییر داده و باید محتوای دو سمت بدون حذف اطلاعات تلفیق شود.
+- [ ] اجرای مجدد تمام PR checks روی HEAD پس از همگام‌سازی.
+- [ ] تست نصب تازه/ارتقا، حفظ داده، RTL، Bottom/Back navigation و فرم ژورنال روی Samsung Galaxy A53؛ مالک محصول انجام می‌دهد.
+- [ ] پس از رفع موارد بالا، بازبینی mergeability؛ تا آن زمان PR #42 و انتشار Preview باز بمانند.
+
+### تصمیم فنی برای همگام‌سازی
+- مقایسه `6efeb920...` تا `29318e9...` نشان داد تنها commit عقب‌افتاده، PR مستندات #43 است و دقیقاً ۹ فایل مستندات را تغییر داده: `CHANGELOG.md`، هر دو README، `docs/ARCHITECTURE.md`، `docs/BUILD_AND_TEST.md`، `docs/FEATURES.md`، `docs/MASTER_ROADMAP.md`، `docs/PLAN.md` و `docs/PROJECT_STATUS.md`.
+- چون شاخه PR #42 نیز همین اسناد را پس از merge-base ویرایش کرده، همگام‌سازی باید تلفیق محتوایی انجام دهد؛ صرفاً force-update یا جایگزینی فایل‌ها ناامن است. ابزار فعلی commit محتوا در GitHub به‌تنهایی merge conflict را حل نمی‌کند؛ در صورت استفاده از Git tree/commit باید tree تلفیقی دقیق ساخته و قبل از جابه‌جایی ref بررسی شود.
+
+### Handoff زنده
+- Branch: `feat/native-ux-finalization`.
+- PR: #42 Open، `mergeable=false` در آخرین snapshot.
+- آخرین HEAD تأییدشده: `a4c83844bf553b65d35b088636ee66b1b3430cc8`.
+- آخرین main: `29318e9f068b1bf5799a5e889869e4fac542a417`.
+- تغییر این تسک: فقط همین Plan؛ Commit در گزارش نهایی ثبت می‌شود.
+- اقدام بعدی: تلفیق ۹ سند عقب‌افتاده در شاخه کاری تازه بر مبنای main و انتقال امن محتوای PR #42، سپس اجرای CI؛ اگر تلفیق امن قابل اثبات نبود، PR #42 باز نگه داشته شود و هیچ force push انجام نشود.
 
 
-## AGENT-OPS-03 — Master project charter and risk-based test efficiency
-- [x] Add `MASTER_PROJECT_INSTRUCTIONS.md` as the Project ChatGPT-level collaboration charter, without replacing repository policy.
-- [x] Add explicit risk-based test selection and anti-over-testing rules to Agent Operations, Build/Test and delivery Skill.
-- [x] Clarify that documentation-only changes do not require app builds; targeted checks are preferred for isolated changes; full suites remain for integration, high-risk and release gates.
-- [x] Preserve mandatory PR CI, branch protection, exact-SHA evidence, product safety and data-protection requirements.
-- [x] Update status, changelog and README references.
-- **Validation:** documentation readback and PR checks on preceding exact SHA. No app runtime/device test required for instruction-only changes.
-- **Scope:** project instructions and agent process only; no app runtime code changes.
+## همگام‌سازی کامل مستندات — 2026-12-06
 
-### Handoff — AGENT-OPS-03
-- Branch: `docs/resilient-session-execution-2026-12-06`; PR #54 open, not merged.
-- Previous validated head: `62b8ecea2586ae9867c7`.
-- Previous exact-head checks: JavaScript Tests `47642887443` PASS; Android Debug `47642887396` PASS; CodeQL `47642887415` PASS.
-- Current action: read back all changed files and validate required PR checks on the final head SHA.
-- Do not merge until required checks on the exact final PR head pass.
+- اسناد بررسی‌شده: `AGENTS.md`، Skill اجرایی، `docs/PLAN.md`، `docs/MASTER_ROADMAP.md`، `docs/PROJECT_STATUS.md`، `docs/FEATURES.md`، `docs/ARCHITECTURE.md`، `docs/BUILD_AND_TEST.md`، `README.md`، `README.fa.md`، `README-APK.md`، `CHANGELOG.md`، `docs/releases/phase-26.md` و `docs/releases/phase-7.md`.
+- اسناد به‌روزشده در این pass: README انگلیسی و فارسی (مرزبندی PR #42 با Preview منتشرشده)، README-APK (جایگزینی دستورهای قدیمی و ناامن با روش فعلی)، FEATURES و ARCHITECTURE (وضعیت Native-first پیشنهادی)، PROJECT_STATUS، BUILD_AND_TEST، CHANGELOG و PLAN.
+- اسناد Release فازهای ۷ و ۲۶ تغییری نکردند؛ داده‌های انتشار آن‌ها با Releaseهای immutable موجود تطبیق دارد و PR #42 هنوز Release نشده است.
+- سند Data Model/User Guide/Privacy مستقل در فهرست فعلی این مخزن وجود ندارد؛ بنابراین تغییری برای آن‌ها لازم نبود. سیاست داده و حریم خصوصی فعلی تغییر نکرده است.
+- آخرین Release واقعی در GitHub بر اساس زمان انتشار `v0.7.0-preview.1` است؛ `v0.26.0-preview.2` نیز Release قبلی و immutable است. هیچ Preview مربوط به Native UX منتشر نشده.
+- Handoff و SHAهای معتبر CI در بخش‌های بالاتر همین Plan ثبت شده‌اند؛ وضعیت PR و main باید در شروع نشست بعد دوباره از GitHub خوانده شود.
+
+
+## Handoff نهایی ادامه — 2026-12-06 08:31 UTC
+
+- Branch: `feat/native-ux-finalization`.
+- PR #42: Open، غیر Draft، هنوز ادغام نشده؛ HEAD فعلی `9fbef5b9e21c8fc648412e6f0ee65c9d4ae46d55`.
+- main: `29318e9f068b1bf5799a5e889869e4fac542a417`.
+- Compare فعلی: `diverged`، شاخه PR برابر ۴۸ commit جلو و ۱ commit عقب؛ merge-base=`6efeb920fc415b56e4c802d9ad5eb8abb0c9157e`؛ `mergeable=false`.
+- CI معتبر کد/تست: SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f` — JavaScript `47627119581` PASS، Android Debug `47627119548` PASS، Web PWA `47627119527` PASS، CodeQL `47627119508` PASS.
+- CI برای HEAD مستنداتی `9fbef5b9...` در لحظه بررسی هنوز run ثبت نکرده است؛ باید بعد از sync branch و روی HEAD نهایی اجرا/تأیید شود.
+- Commitهای مستندات این ادامه: `c17eb22a08c59dd7b8c114696f06f6da7e4f461b`، `e8139d288e91a30ad98a2383c9d7db3ba67e1d32`، `8c0b0b6a6faaad41a75620d617ea88c46d6a5b6b`، `7dfa6a3edf079701fe7e73bc7d1e528cce8e37b1`، `7c6256d2a7a5fe7441ea912e0900574e9d5b5d2d`، `da44ead7d7497926e222427c8afddc0b69af67bc`، `70a0518f6e0e40514452b88829f83ac4317436ab`، `fa2f1f20c5928391d5d3f4bdf6cfd6adab5e697a`، `fd1abb8f5e1750f416825276252e4dedb6ec2899`، `7ca649949e5f16f55eb17c31ee1f5c7685ca8531` و `9fbef5b9e21c8fc648412e6f0ee65c9d4ae46d55`.
+- Full documentation sync completed: Plan, Master Roadmap, Project Status, Features, Architecture, Build/Test, README English/Persian, README-APK, Changelog and release notes reviewed. Files affected were updated; phase release notes unchanged because published releases remain immutable and PR #42 has no Preview. No separate Data Model/User Guide/Privacy document exists in the repository tree.
+- `README-APK.md` now explicitly labels old build instructions obsolete and points to supported GitHub Actions workflows; README bilingual status now distinguishes PR #42 from published APK.
+- GitHub PR #42 and Issue #32 received status comments; PR remains open.
+- Device QA remains owner action; no new APK Preview, no merge, no claim of device testing.
+
+### Exact next action
+Create a safe merge commit that has both PR head and main as parents only after building and inspecting a merged Git tree that preserves all nine files changed by PR #43 and the newer PR #42 edits. Then update the feature branch with a lease/expected SHA, verify the PR diff and mergeability, and wait for all four required CI workflows on the resulting exact HEAD. If a lossless merged tree cannot be proven, stop and keep PR #42 open; do not force-update or discard either side. Device QA on target phone remains a separate release gate.
+
+
+## نتیجه همگام‌سازی شاخه Native UX — 2026-12-06
+
+- [x] تغییرات `main` از PR #43 به‌صورت محتوایی با مستندات به‌روزشده شاخه Native تلفیق شدند.
+- [x] Merge Commit با دو والد ساخته شد: `c1d1b9c4786273bdb601869028f0115258f30521`؛ والد feature پیشین `63a6507f154fae6c933417ede677c6dcdf39f259` و والد main `29318e9f068b1bf5799a5e889869e4fac542a417`.
+- [x] Ref شاخه با `expected_sha` به‌روزرسانی شد؛ هیچ Force Push انجام نشد.
+- [x] Compare پس از sync: `ahead`، ۵۴ commit جلو و صفر عقب؛ merge-base برابر main `29318e9f068b1bf5799a5e889869e4fac542a417`؛ GitHub `mergeable=true`.
+- [x] چهار Workflow روی Merge Commit آغاز شده‌اند: JavaScript `47628409385`، CodeQL `47628409315`، Android Debug `47628409306`، Web PWA `47628409300` — در لحظه ثبت این یادداشت `in_progress`.
+- [ ] منتظر تکمیل چهار Workflow روی همین SHA بمان؛ هر شکست باید با Job/Step و Log واقعی بررسی شود.
+- [ ] Device QA روی گوشی مالک محصول همچنان باز است؛ ادغام PR و Preview جدید تا دریافت نتیجه تست دستگاه انجام نشود.
+
+**Handoff:** PR #42 باز و اکنون از نظر شاخه mergeable است. اقدام بعدی دقیق، بررسی نتیجه چهار run فوق روی SHA `c1d1b9c4786273bdb601869028f0115258f30521` و سپس ثبت نتیجه در Plan و PR است.
+
+
+## نتیجه نهایی CI پس از همگام‌سازی — 2026-12-06
+
+روی PR HEAD `96300061adc0277c7cafad8306c874a81fea3e61`، هر چهار Workflow موفق شدند:
+- JavaScript Tests: run `47628457273` — PASS.
+- Android Debug: run `47628457253` — PASS؛ JUnit و ساخت APK موفق.
+- Web PWA Validation: run `47628457366` — PASS.
+- CodeQL: run `47628457260` — PASS برای Java/Kotlin و JavaScript/TypeScript.
+
+Artifact تست گوشی: `TraderJournal-APK`، ID `15978666448`، run `47628457253`، انقضا `2026-12-20T08:33:53Z`، digest آرشیو `sha256:b5808e1a6f16626ec33d373b47242c4f03bd26981a787296c94c980bc54ad387`. لینک اجرا و دانلود Artifact: https://github.com/kian-irani/trader-apk-project/actions/runs/47628457253.
+
+شاخه نسبت به main همگام و GitHub آن را mergeable گزارش می‌کند؛ بااین‌حال Device QA روی گوشی مالک محصول باز است. Artifact فقط برای تست است، Preview Release عمومی/نهایی نیست. پس از این ثبت مستندات، CI باید روی HEAD مستنداتی جدید نیز دوباره تأیید شود.
+
+
+## درخواست محصول جدید — Onboarding، Settings، MT5 Journal و Health Connect — 2026-12-06
+
+**بازبینی شروع نشست:** `AGENTS.md` و Skill اجباری `.github/skills/github-project-phase-delivery/SKILL.md` در این نشست خوانده شدند. PR #42 روی شاخه `feat/native-ux-finalization` باز و mergeable است؛ HEAD زمان شروع این درخواست `70812f7d73ff7d6c64213be143f332903b5195a0` بود. سورس موجود بررسی شد: onboarding فعلی فقط یک کارت کوچک و قابل رد کردن داخل Home است؛ صفحه Settings مستقل وجود ندارد؛ کنترل `mton` و دکمه `mtperm` فقط داخل بخش Trading قرار دارند؛ `MtListener` مجوز Notification Listener را نیاز دارد و خواندن اعلان‌ها را انجام می‌دهد؛ مدل خواب فعلاً صرفاً ثبت دستی است (`sleep.js`) و هیچ اتصال Health Connect وجود ندارد.
+
+### UX-SET-01 — صفحه خوش‌آمدگویی و راه‌اندازی اولیه (P0)
+- [ ] ایجاد Welcome flow تمام‌صفحه با معرفی کوتاه محصول و مراحل قابل رد/ادامه.
+- [ ] جمع‌آوری تنظیمات پایه: نام نمایشی اختیاری، منطقه زمانی (Asia/Tehran پیش‌فرض قابل تغییر)، ساعت خواب/بیداری، نمادهای فعال، ساعت سرور بروکر و ترجیح اعلان‌ها.
+- [ ] اعتبارسنجی ورودی، امکان بازگشت و ویرایش بعدی در Settings؛ بدون درخواست مجوزهای حساس در اولین صفحه.
+- [ ] ذخیره پایدار و نسخه‌بندی‌شده؛ اجرای فقط یک‌بار در نصب تازه و عدم نمایش مجدد بعد از تکمیل، مگر Reset onboarding توسط کاربر.
+- [ ] آزمون نصب تازه، بستن/بازکردن میان مراحل، مهاجرت کاربر فعلی و عدم از دست رفتن داده.
+- پذیرش: کاربر جدید قبل از داشبورد یک Welcome/Setup واضح می‌بیند؛ کاربر ارتقادهنده بدون حذف داده وارد برنامه می‌شود و می‌تواند onboarding را بعداً تکمیل کند.
+- مسیرهای هدف: `app/src/main/assets/index.html`, `app/src/main/java/ir/trader/journal/MainActivity.java`, `tests/static-assets.js` و تست‌های جدید onboarding.
+
+### UX-SET-02 — مرکز تنظیمات و مجوزها (P0)
+- [ ] افزودن مقصد مستقل Settings در ناوبری Native و صفحه تنظیمات فارسی/RTL.
+- [ ] گروه‌بندی General, Notifications, Integrations, Health & Privacy, Data & Backup.
+- [ ] نمایش وضعیت واقعی هر مجوز/اتصال، توضیح کاربرد و داده خوانده‌شده، دکمه رفتن به تنظیمات Android، راهنمای فعال‌سازی، Refresh status و قطع/غیرفعال‌سازی.
+- [ ] درخواست هر مجوز فقط پس از اقدام کاربر و در لحظه نیاز؛ عدم درخواست مجوزهای غیرضروری.
+- [ ] حالت‌های granted/denied/permanently denied/not available و عدم دسترسی از وب/PWA.
+- پذیرش: همه دسترسی‌ها از یک صفحه قابل مشاهده و مدیریت باشند؛ وضعیت UI با وضعیت واقعی Android sync باشد.
+- مسیرهای هدف: `MainActivity.java`, `AndroidManifest.xml`, Native settings screen, JS bridge و تست‌های Android/Static.
+
+### MT5-JOURNAL-01 — انتقال کنترل ژورنال MT5 به Settings و اصلاح مسیر فعال‌سازی (P0)
+- [ ] انتقال/تکرار کنترل فعال‌سازی «ثبت خودکار معاملات از اعلان MT5» به Settings > Integrations > MetaTrader 5؛ کنترل در صفحه Trading نیز می‌تواند میانبر داشته باشد.
+- [ ] نمایش جداگانه دو وضعیت: مجوز Notification Listener در Android و سوییچ داخلی ثبت خودکار در ژورنال؛ روشن بودن یکی نباید دیگری را وانمود کند.
+- [ ] راهنمای گام‌به‌گام بازکردن Notification access و برگشت به برنامه؛ Refresh پس از بازگشت از تنظیمات.
+- [ ] نمایش آخرین اعلان معتبر/زمان آخرین دریافت، وضعیت parser/queue و هشدار محدودیت اعلان‌ها؛ هیچ متن غیر MT5 ذخیره نشود.
+- [ ] تست toggle persistence، permission denied/granted، listener reconnect، خاموش‌بودن ingest و عدم ایجاد duplicate.
+- پذیرش: کاربر بدون جست‌وجو در تب Trading، از Settings می‌تواند دسترسی را بدهد، Auto journal را روشن کند و وضعیت واقعی را ببیند.
+- مسیرهای هدف: `MainActivity.java`, `MtListener.java`, `index.html`, `mt.js`, `tests/mt.js`, `tests/static-assets.js`.
+
+### HEALTH-01 — اتصال Health Connect برای دریافت خواب (P0)
+- [ ] افزودن Health Connect Android integration به‌عنوان مسیر اصلی خواندن خواب؛ Samsung Health/سایر اپ‌ها فقط در صورت sync شدن داده به Health Connect قابل مشاهده‌اند.
+- [ ] تعریف دسترسی حداقلی `READ_SLEEP` و توضیح روشن قبل از درخواست؛ هرگز درخواست write sleep یا دسترسی‌های غیرمرتبط نکن.
+- [ ] صفحه اتصال/وضعیت Health Connect در Settings؛ تشخیص نبودن provider/app، نیاز به نصب/به‌روزرسانی، رد مجوز و داده خالی.
+- [ ] خواندن SleepSession/Stages فقط برای بازه انتخاب‌شده، محاسبه duration از sessionهای معتبر و جلوگیری از double count با هم‌پوشانی/تکرار.
+- [ ] ذخیره منبع، شناسه/زمان، timezone و وضعیت imported در مدل خواب؛ dedupe و import دستی/خودکار قابل کنترل؛ هر داده خارجی قابل اصلاح/حذف باشد.
+- [ ] حفظ ثبت دستی به‌عنوان fallback؛ داده Health Connect هرگز کیفیت خواب، ساعت به خواب رفتن یا بیداری را حدس نزند. کیفیت/یادداشت فقط self-reported باقی بماند.
+- [ ] تست permission grant/revoke، نبودن Health Connect، empty result، overlapping sessions، duplicate sync، timezone/DST و backup/restore/migration.
+- پذیرش: کاربر با اجازه صریح، خواب ثبت‌شده در Health Connect را وارد می‌کند؛ عدم اتصال باعث اختلال در برنامه نمی‌شود؛ هیچ داده سلامت خارج از دستگاه ارسال نمی‌شود.
+- مسیرهای هدف: `app/build.gradle`, `AndroidManifest.xml`, ماژول Android Health Connect جدید، `sleep.js`, مدل ذخیره‌سازی/Backup، `tests/sleep.js` و تست‌های Android.
+
+### اولویت و وابستگی اجرا
+1. UX-SET-01 و UX-SET-02: طراحی مسیر اولیه و Settings؛ Settings باید ظرفی برای مدیریت اتصال‌ها باشد.
+2. MT5-JOURNAL-01: بعد از Settings، چون listener و parser موجودند و مشکل فعلی عمدتاً discoverability و تفکیک permission/toggle است.
+3. HEALTH-01: پس از تکمیل permission center؛ Health Connect یک integration مستقل با migration و تست داده است.
+
+**گیت انتشار:** این چهار تسک تا عبور تست‌ها و QA نصب تازه/ارتقا، مجوزها و import خواب کامل نشوند، فاز UX/Integration تکمیل و Preview نهایی اعلام نشود. تست Health Connect روی دستگاه واقعی نیازمند فعال بودن provider و منبع خواب همگام‌شده است؛ تا آن زمان تست‌های unit/instrumentation و مسیرهای no-provider/denied باید سبز باشند.
+
+
+
+### پیوند تسک‌های جدید به GitHub Issues
+- [x] UX-SET-01 و UX-SET-02 — Issue [#44](https://github.com/kian-irani/trader-apk-project/issues/44) ساخته شد.
+- [x] MT5-JOURNAL-01 — Issue [#45](https://github.com/kian-irani/trader-apk-project/issues/45) ساخته شد.
+- [x] HEALTH-01 — Issue [#46](https://github.com/kian-irani/trader-apk-project/issues/46) ساخته شد.
+- [ ] شروع پیاده‌سازی UX-SET-01 روی شاخه feature؛ ابتدا تست‌های فعلی و مسیر ذخیره onboarding را بررسی کن.
+
+
+## Implementation update — onboarding, settings and MT5 controls — 2026-12-06
+
+- UX-SET-01: implemented a resumable three-step first-run welcome flow (intro, routine, trading preferences), stores progress locally, skips existing installations with existing profile/routine data, supports skip and re-open/edit from Settings. The wizard asks no Android permission. Current app timezone remains Asia/Tehran; it is displayed but not yet configurable. Broker server offset and active-symbol preferences are stored.
+- UX-SET-02: implemented a separate Settings destination via Native toolbar gear (section 10); Settings content is still rendered in the WebView, not a fully native Android view. It shows app notification permission status, integration status and links to existing trading/sleep settings.
+- MT5-JOURNAL-01: moved the Auto Journal panel into Settings > MetaTrader 5. System Notification Listener permission and in-app Auto Journal toggle are shown as separate states. The toggle is mirrored to native SharedPreferences; `MtListener` stops collecting when disabled and clears pending queue on disable. A control remains available in the Trading section only if reintroduced intentionally; current primary control is Settings.
+- Startup no longer requests POST_NOTIFICATIONS automatically. User must choose Settings > app notifications.
+- Validated HEAD `b80ac0557281798988c6655e559d100abe8ec625`: JavaScript run `47630706580` PASS; Android Debug run `47630706582` PASS; Web PWA run `47630706558` PASS; CodeQL run `47630706566` PASS.
+- Android Debug artifact `TraderJournal-APK`, ID `15978833930`, run `47630706582`, expires `2026-12-20T09:00:15Z`, digest `sha256:7acae3f7b3fc5644109a9775844d140462717012c767b2ce91122324964afcfc`. It is a test artifact, not a Preview Release.
+- Branch compare against main: 80 ahead / 0 behind, `mergeable=true`. PR #42 remains open and unmerged. Device QA on target phone is still pending.
+- HEALTH-01 remains planned/unimplemented; manual sleep logging remains the only available sleep entry path until Health Connect integration and device QA are complete.
+
+
+## HEALTH-01 implementation update — 2026-12-06
+
+- [x] Health Connect Jetpack client `androidx.health.connect:connect-client:1.1.0` added; Kotlin Android plugin `2.3.0` and coroutines Android `1.10.2` added.
+- [x] `compileSdk` upgraded to 36 (targetSdk remains 34; minSdk remains 26). Debug, signed Release and phase-preview workflows now install Android SDK/build-tools 36.
+- [x] Manifest declares only `android.permission.health.READ_SLEEP`; Health Connect provider package visibility, rationale activity, and permission-usage alias are registered.
+- [x] `HealthConnectBridge.kt` checks provider availability and READ_SLEEP grant, and reads only `SleepSessionRecord`.
+- [x] Settings exposes Health Connect status, permission-management link and explicit 30-day import action. No background/automatic sync is enabled.
+- [x] Imported records retain source ID/package, epoch timestamps, original offsets and app timezone; local `sleepLog` stores provenance. Import model deduplicates by source ID/overlap and never overwrites an existing manual entry for the same date.
+- [x] Manual sleep logging and self-reported quality/notes remain available. Health Connect import never infers quality.
+- [x] Unit tests added for provenance, overnight duration, duplicate/overlap and manual-record conflict.
+- [ ] Physical-device test with Health Connect provider and an actual synced sleep source; verify grant/revoke, empty result and Samsung Health only when its data is synced to Health Connect.
+
+Validated code/config HEAD `0910a07d370cba534f8ac1923a36d88fcc869dc0`: JavaScript `47631666994` PASS; Android Debug/JUnit/APK `47631667060` PASS; Web PWA `47631666985` PASS; CodeQL `47631666980` PASS. Test APK artifact `15979394103` expires `2026-12-20T09:11:55Z`; digest `sha256:70caa81d9c1746cd32230f8a4b9e23713a4e8a9baa20a4b016abdfaefdd59014`.
+
+Important scope: import is user-triggered for the last 30 days, not background auto-sync. Current sleep store supports one primary session per app date; additional same-day sessions are reported as conflicts rather than silently overwriting. PR #42 remains open; branch is 107 ahead / 0 behind main and mergeable. Device QA remains a release gate.
+
+
+### HEALTH-01 clarification — opt-in foreground sync
+
+- [x] Added an opt-in `healthConnectAutoSync` preference. When enabled after READ_SLEEP has been granted, the app checks/imports new sleep sessions when the app is opened/resumed in the foreground, at most once per local day.
+- [x] The setting is disabled until Health Connect reports permission granted. It never requests permission automatically.
+- [x] Manual `واردکردن خواب ۳۰ روز اخیر` remains available; background WorkManager/service sync is not implemented.
+- [ ] Verify on target device that Samsung Health (or another source) has actually synced sleep records into Health Connect, then test foreground auto sync and revocation.
+
+The previous CI/artifact on code/config HEAD `0910a07d...` predates the new opt-in foreground auto-sync toggle. The latest auto-sync commits `035022b3...`, `f219c253...`, `a2076377...` require fresh CI on the resulting branch HEAD; do not treat prior green runs as validation of this latest code.
+
+
+## Final validation of Health Connect foreground auto-sync — 2026-12-06
+
+Validated code/config HEAD `0b0b3f19b197554a331bdea7ed1f2adc73af9e6c` after the opt-in foreground auto-sync refinement:
+- JavaScript Tests `47632120741` — PASS (includes static checks and sleep import tests).
+- Android Debug/JUnit/APK `47632120707` — PASS.
+- Web PWA Validation `47632120822` — PASS.
+- CodeQL `47632120843` — PASS for Java/Kotlin and JavaScript/TypeScript.
+
+APK artifact `TraderJournal-APK`, ID `15980332453`, run `47632120707`, expires `2026-12-20T09:17:21Z`, digest `sha256:9472cd103cf78cfb6393c35baea67ac30fa3cec9f16b45c34378746acf5e1261`. It is a test artifact, not a Preview/Production release. The latest docs synchronization after this code head still needs CI rerun. Device QA remains pending.
+
+
+## CI after CodeQL SDK 36 alignment — 2026-12-06
+
+Latest validated code/config/workflow HEAD: `757382ddfb72563626b29240cbedee490541af63`.
+- JavaScript Tests `47632531555` — PASS.
+- Android Debug/JUnit/APK `47632531597` — PASS.
+- Web PWA Validation `47632531556` — PASS.
+- CodeQL `47632531558` — PASS (Java/Kotlin + JavaScript/TypeScript), with Android SDK 36 installed for the Kotlin build.
+
+Test artifact `TraderJournal-APK`, ID `15980163953`, run `47632531597`, expires `2026-12-20T09:21:51Z`, digest `sha256:fb1f04ab1e9addceb0d2d96799ee7785b24641f1742d7c832976d4f04afc03e5`. This is a Debug test artifact only. Device QA remains open. Any later documentation-only commits must be recorded distinctly from this validated HEAD.
+
+
+## Latest all-checks pass after documentation synchronization — 2026-12-06
+
+PR branch HEAD `640ee5e7aa001943f4b1d8afe6e09fa66458b897` passed all four required workflows after the prior documentation-only commits:
+- JavaScript Tests `47632870163` — PASS.
+- Android Debug/JUnit/APK `47632870147` — PASS.
+- Web PWA Validation `47632870149` — PASS.
+- CodeQL `47632870144` — PASS.
+
+Test artifact `TraderJournal-APK`, ID `15980755663`, run `47632870147`, expires `2026-12-20T09:25:29Z`, digest `sha256:5b7316f297c4b1cd837de8170dde4cc5956570e97a7e44ac4796c586c8ecf30a`. It is a Debug test artifact, not a Preview or Production release. Physical-device QA remains pending.
+
+
+## UX-SET-03 — Native Settings dashboard (P0 follow-up)
+
+- [ ] Replace the Android Settings WebView section with a true `NativeSettingsDashboard`; keep the web/PWA Settings section as browser fallback.
+- [ ] Native cards for app notifications, MT5 Notification Listener + Auto Journal, Health Connect READ_SLEEP + foreground auto-sync, and General shortcuts.
+- [ ] Read permission state from Android APIs at display time; never infer granted state from SharedPreferences.
+- [ ] Persist Auto Journal and Health auto-sync through Native SharedPreferences and synchronize the existing WebView config.
+- [ ] Every action must be wired: Android permission settings, Health Connect settings/import, onboarding review, market/risk settings, sleep settings.
+- [ ] Android Debug/JUnit/CodeQL and static regression tests pass; device QA verifies RTL, switch persistence and permission return flow.
+
+Tracking: [Issue #47](https://github.com/kian-irani/trader-apk-project/issues/47). This follow-up exists because Settings currently has a dedicated route but is still WebView-rendered in APK. It is not complete until Native UI replaces it.
+
+
+## UX-SET-03 implementation — Native Settings dashboard — 2026-12-06
+
+- [x] Added `NativeSettingsDashboard.java`; Android section 10 now hides WebView and shows a fully native RTL Settings screen. Web/PWA retains its HTML Settings fallback.
+- [x] Native cards expose app notification permission, MT5 Notification Listener permission, Auto Journal switch, Health Connect READ_SLEEP status, foreground auto-sync switch and sleep import.
+- [x] Added real actions for Android Notification Listener settings, POST_NOTIFICATIONS request, Health Connect settings/import, onboarding review, market/risk and sleep settings.
+- [x] Native switches persist first to SharedPreferences and synchronize WebView config; WebView startup reads Native preferences to avoid stale localStorage overriding native settings.
+- [x] Onboarding visibility fix: fresh-install wizard now brings WebView above native Home before hiding native toolbar/bottom navigation; finish/skip restores Native Home.
+- [x] CI on HEAD `a74a2e689cc5454c83b0c389984139202897d3aa`: JS `47634124197` PASS; Android Debug/JUnit/APK `47634124189` PASS; Web PWA `47634124208` PASS; CodeQL `47634124188` PASS.
+- [x] Test APK artifact `15980692770`, run `47634124189`, expires `2026-12-20T09:39:30Z`, digest `sha256:84acc5b164faf5b5cfde3bbb410ef540de3a71b1f2e354e3e5db210a672fd58b`.
+- [ ] Physical-device QA for Settings switches, permission return, fresh onboarding, and RTL remains open.
+
+Issue #47 remains open until target-device QA. PR #42 is not merged and no public Preview was released.
+
+
+## Final CI for Native Settings delivery — 2026-12-06
+
+Validated branch HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d` after Native Settings documentation synchronization:
+- JavaScript Tests `47634474345` PASS.
+- Android Debug/JUnit/APK `47634474376` PASS.
+- Web PWA Validation `47634474346` PASS.
+- CodeQL `47634474322` PASS.
+
+Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires `2026-12-20T09:43:32Z`, digest `sha256:108c8598747c64824152aba232fc04c8e89e485ffc00dff2b5d037b5f021a00a`. This is a Debug test artifact only. The following documentation-only commit(s) record this result; no app code changed after the validated HEAD. Device QA remains open.
+
+
+## SEC-01 — جلوگیری از افشای جزئیات خطای داخلی Health Connect
+
+- [x] حذف الحاق مستقیم exception/error به پیام وضعیت قابل نمایش در WebView؛ خطاهای بررسی مجوز و خواندن خواب باید پیام عمومی و فارسی داشته باشند.
+- [x] جزئیات فنی فقط در مسیر امن توسعه/لاگ کنترل‌شده باقی بمانند؛ هیچ متن exception یا stack trace به UI، JavaScript bridge یا داده کاربر ارسال نشود.
+- [x] افزودن تست رگرسیون ایستا برای جلوگیری از بازگشت الگوی الحاق خطا به پیام UI و بررسی هر دو مسیر permission/read.
+- [x] اجرای تست‌های مرتبط JavaScript/static، Android Debug/JUnit و CodeQL روی HEAD نهایی.
+- [ ] بررسی وضعیت نهایی هشدارهای CodeQL ایجادشده در PR #42 و ثبت وضعیت دقیق هر هشدار؛ سبز بودن Workflow به‌تنهایی به معنی بسته‌شدن Alert نیست.
+
+**فایل‌های هدف:** `app/src/main/java/ir/trader/journal/MainActivity.java`، `tests/static-assets.js` و در صورت نیاز `docs/BUILD_AND_TEST.md`.
+
+**معیار پذیرش:** هیچ داده خطای داخلی Health Connect به پیام UI یا JavaScript bridge نرسد؛ تست رگرسیون و Android Debug/JUnit موفق باشند؛ وضعیت CodeQL alertها با شواهد ثبت شود.
+
+**وضعیت آغاز:** هشدارهای CodeQL در PR #42 به `MainActivity.java`، حوالی فراخوانی `sendHealthConnectStatus` در خط 592، اشاره می‌کنند. دو مسیر خطا در بررسی مجوز و خواندن خواب، متن `error` را به پیام قابل نمایش اضافه می‌کنند. این تسک تا بررسی مجدد Alertها باز می‌ماند.
+
+
+### شواهد اجرای SEC-01 — 2026-12-06
+
+- Source/test HEAD: `5da9f31388771d350a3f0d6da118a56fa31b99a0`.
+- Code fix commit: `96c6c42594512b926e04c594ff9f2ca04180c11c`.
+- Regression test commit: `5da9f31388771d350a3f0d6da118a56fa31b99a0`.
+- JavaScript Tests run [47635144759](https://github.com/kian-irani/trader-apk-project/actions/runs/47635144759) — PASS.
+- Android Debug/JUnit/APK run [47635144795](https://github.com/kian-irani/trader-apk-project/actions/runs/47635144795) — PASS.
+- Web PWA Validation run [47635144746](https://github.com/kian-irani/trader-apk-project/actions/runs/47635144746) — PASS.
+- CodeQL run [47635144843](https://github.com/kian-irani/trader-apk-project/actions/runs/47635144843) — PASS for Java/Kotlin and JavaScript/TypeScript.
+- APK test artifact: `15981637160`, expires `2026-12-20T09:51:07Z`, digest `sha256:ef0389897af85a479bd87548c25df24470848463cdb79fc088ee798178a9a723`.
+- CodeQL review comments #8 and #9 had identified exception details flowing into Health Connect status messages. The affected UI callbacks now return fixed Persian messages. The connected GitHub interface exposes the successful workflow run but not the individual code-scanning alert lifecycle; do not claim alerts #8/#9 are dismissed or closed until their current state is verified in GitHub Security.
+
+
+## Repository scope decision — 2026-12-06
+
+- The sole canonical repository for this product is `kian-irani/trader-apk-project`.
+- `kian-irani/Trader-j-p-w-L` is retired from the development, CI, deployment, release, documentation and planning workflow. Do not create commits, releases, branches, links or feature work there.
+- The canonical web source, Android asset mirror, PWA manifest/service worker and Android application remain maintained inside the primary repository.
+- No source migration is required from the retired repository for current work; the primary repository already contains the web/PWA assets and the Android app.
+- The connected GitHub operations currently expose repository/file reads and file commits but no repository-delete/archive operation. Full deletion of the retired repository remains a manual owner action in GitHub Settings; do not claim it was deleted.
+
+## UX-SLEEP-01 — Repair access to sleep logging from Native Settings (P0)
+
+**Problem verified in source:** `MainActivity.openSleepSettings()` sets `showingHomeDetails = true` and then calls `navigateToSection(0)`; that method resets `showingHomeDetails = false`. The native Home dashboard therefore remains visible and the WebView containing `.sleep-panel` remains hidden while the code attempts to scroll it.
+
+- [x] Add a deterministic navigation path that reveals the editable Home WebView before scrolling to `.sleep-panel`.
+- [x] Keep Native Home as the default screen; only reveal WebView details when the user explicitly selects sleep settings/details.
+- [x] Add static regression coverage proving `openSleepSettings()` does not route through the state-resetting `navigateToSection(0)` path and does reveal WebView details.
+- [ ] Verify manual sleep save, start/wake buttons, date selection, reminder, quality and notes controls remain wired and persistence failures are reported.
+- [ ] Run sleep unit tests, JavaScript/static tests, Android Debug/JUnit/APK, Web PWA and CodeQL on the exact final PR head.
+- [ ] Physical-device QA remains an owner test: open sleep from Native Settings, save/edit a manual record, restart and verify persistence.
+
+**Target files:** `app/src/main/java/ir/trader/journal/MainActivity.java`, `tests/static-assets.js`, and where needed `app/src/main/assets/index.html` / `tests/sleep.js`.
+
+**Acceptance:** tapping Settings > Sleep opens the actual editable sleep form; all form actions are usable; the default Home destination remains native; regression tests and CI pass. Do not claim device QA until the owner tests the APK.
+
+## Session handoff — 2026-12-06 (updated)
+
+- Canonical repository: `kian-irani/trader-apk-project` only. Secondary `Trader-j-p-w-L` excluded; delete/archive operation is not exposed by the connected GitHub integration and must be performed manually by the owner in GitHub Settings.
+- Work branch: `feat/native-ux-finalization`; PR: [#42](https://github.com/kian-irani/trader-apk-project/pull/42), open and unmerged.
+- Main: `29318e9f068b1bf5799a5e889869e4fac542a417`; current PR HEAD after UX-SLEEP-01 code/test commits: `cb3d2486d16de6ab42cadd126eee1f670816578a`.
+- SEC-01: Health Connect internal error text is no longer forwarded to UI; static regression assertions added. Previous exact-head CI evidence is recorded above. CodeQL alert lifecycle remains unverified.
+- UX-SLEEP-01: fixed `openSleepSettings()` so it explicitly reveals editable WebView details via `updateNativeNavigation(0)`, instead of calling `navigateToSection(0)` which reset `showingHomeDetails`. Static regression coverage now checks navigation state and sleep control wiring.
+- Commits for UX-SLEEP-01: code `b26c571e49041fcb8142acea26883f43035b3f68`; tests `cb3d2486d16de6ab42cadd126eee1f670816578a`.
+- Last verified CI before UX-SLEEP-01: HEAD `e354f340f33164b21100ad4ccae51a8df6f8a913`; JavaScript `47635919887` PASS, Android Debug/JUnit/APK `47635919934` PASS, Web PWA `47635919932` PASS, CodeQL `47635919941` PASS. These runs do not validate the later sleep-navigation commits.
+- No Actions runs are currently associated with HEAD `cb3d2486...`; do not reuse older green checks as proof for the latest code. The connected integration does not expose a workflow-dispatch action; local clone attempt was blocked by unavailable network.
+- Next action: complete documentation synchronization across status/features/architecture/build/changelog, then obtain CI on the exact latest PR head before preview distribution or merge.
+- Physical-device QA remains pending for fresh install/upgrade, onboarding, native Settings, MT5 listener/Auto Journal, Health Connect import, and manual sleep save/edit/restart persistence.
+
+
+## ممیزی جامع مخزن و بک‌لاگ اولویت‌دار — 2026-12-06
+
+**گزارش مرجع:** [docs/REPOSITORY_AUDIT_2026-12-06.md](REPOSITORY_AUDIT_2026-12-06.md)
+
+### وضعیت ممیزی
+- [x] بررسی درخت کامل مخزن (128 ورودی) و PR #42 (41 فایل تغییر یافته).
+- [x] بررسی Android shell، شش Native dashboard، WebView/JS Bridge، MT5 listener/parser، Health Connect، خواب، PWA، storage، workflows و مستندات.
+- [x] بررسی همگام‌بودن web source و Android mirror؛ Web PWA Validation موفق.
+- [x] ثبت یافته‌ها، شواهد، راهکارها و معیار پذیرش در گزارش ممیزی.
+- [x] ساخت Issueهای مستقل و اولویت‌دار #48 تا #53.
+- [x] اصلاح تست‌های false-negative/false-positive مسیر خواب و اجرای موفق JS tests روی HEAD نهایی ممیزی.
+- [x] اجرای موفق Android Debug/JUnit/APK و هر دو تحلیل CodeQL روی HEAD نهایی ممیزی.
+- [ ] اجرای تست واقعی روی گوشی Samsung Galaxy A53؛ فقط مالک محصول می‌تواند این مرحله را انجام دهد.
+- [ ] بررسی و رفع Alertهای جاری در Security dashboard؛ موفقیت CodeQL workflow به‌تنهایی وضعیت Alert lifecycle را اثبات نمی‌کند.
+
+### Backlog مصوب بر اساس ریسک
+
+| اولویت | Issue | موضوع | معیار خروج |
+|---|---:|---|---|
+| P0 | [#48](https://github.com/kian-irani/trader-apk-project/issues/48) | Auto Journal باید opt-in باشد و با خاموش‌کردن صف پاک نشود | نصب تازه خاموش؛ صف حفظ؛ تست رضایت و restart |
+| P1 | [#49](https://github.com/kian-irani/trader-apk-project/issues/49) | صحت ingestion، dedupe و تطبیق رویدادهای MT5 | بدون duplicate/loss/mis-assignment؛ ابهام Needs Review |
+| P1 | [#50](https://github.com/kian-irani/trader-apk-project/issues/50) | Health Connect pagination و timezone | تمام صفحات؛ DST/offset/overlap تست‌شده |
+| P1 | [#51](https://github.com/kian-irani/trader-apk-project/issues/51) | اعتبارسنجی هندسه SL/TP و فیلدهای اختیاری Native Trade | Native/Web قرارداد یکسان و ورودی جهت‌دار معتبر |
+| P1 | [#52](https://github.com/kian-irani/trader-apk-project/issues/52) | Design System مشترک و دسترس‌پذیری | تم/توکن مشترک، 48dp، RTL، TalkBack و QA گوشی |
+| P2 | [#53](https://github.com/kian-irani/trader-apk-project/issues/53) | Service Worker، cache و offline fallback | fallback فقط navigation؛ cache lifecycle تست‌شده |
+
+### ترتیب اجرای فاز بعد
+1. P0 #48 قبل از هر Preview/Production عمومی.
+2. P1 #49 و #50 به‌دلیل صحت داده و آمار ژورنال.
+3. P1 #51 برای جلوگیری از ثبت دستی معامله نامعتبر.
+4. P1 #52 برای یکپارچگی تجربه Android/Web و QA بصری.
+5. P2 #53 برای پایداری نصب/آفلاین/به‌روزرسانی PWA.
+6. سپس Bridge hardening، refactor تدریجی index.html، instrumentation tests و performance baseline.
+
+### گزارش CI دقیق HEAD ممیزی
+- HEAD: `b95b02673eff04d8c214f5df215eb264f131b400`.
+- JavaScript Tests [47636921259](https://github.com/kian-irani/trader-apk-project/actions/runs/47636921259) — PASS.
+- Web PWA Validation [47636921262](https://github.com/kian-irani/trader-apk-project/actions/runs/47636921262) — PASS.
+- Android Debug/JUnit/APK [47636921253](https://github.com/kian-irani/trader-apk-project/actions/runs/47636921253) — PASS.
+- CodeQL [47636921268](https://github.com/kian-irani/trader-apk-project/actions/runs/47636921268) — PASS در Java/Kotlin و JavaScript/TypeScript.
+- APK artifact: `15981778307`, expires `2026-12-20T10:11:18Z`, SHA-256 `81d38b8e4b74b37a8b3e8c3ed3c739a262fc0e74bea2c8ef25d29962467f3492`.
+- این APK فقط artifact تست است؛ Preview/Production release نیست.
+- دو اجرای JS قبلی روی HEADهای میانی به دلیل assertion نادرست تست تازه اضافه‌شده شکست خوردند؛ پس از اصلاح محدوده کد اجرایی و selectorهای واقعی DOM، اجرای نهایی روی HEAD بالا PASS شد.
+
+## اجرای P0 #48 — Auto Journal opt-in و حفاظت از صف
+
+- [x] مقدار پیش‌فرض Auto Journal در Android، WebView و مسیر Listener برای نصب تازه خاموش باشد؛ نصب‌های موجود بدون opt-in صریح نیز خاموش بمانند.
+- [x] خاموش‌کردن ingestion فقط دریافت رویدادهای جدید را متوقف کند و هیچ‌یک از رکوردهای pending را حذف نکند.
+- [x] پاک‌کردن صف فقط از طریق اقدام جداگانه، صریح و تأییدشده کاربر با نمایش تعداد رکوردها و هشدار انجام شود.
+- [x] وضعیت مجوز Notification Listener، وضعیت Auto Journal، تعداد صف و آخرین اعلان دریافتی مستقل و قابل مشاهده باشد.
+- [x] تست‌های regression برای fresh install default-off، ماندگاری پس از restart، مجوز فعال با سوییچ خاموش، خاموش‌کردن با صف غیرخالی و پاک‌سازی تأییدشده اضافه شوند.
+- [x] سیاست opt-in، مهاجرت تنظیمات قدیمی و نگهداری داده در مستندات حریم خصوصی/راهنمای کاربر ثبت شود.
+- [x] JavaScript، Android unit tests، Debug APK، Web PWA و CodeQL روی HEAD نهایی PR اجرا و نتیجه دقیق ثبت شود.
+
+**مسیرهای بررسی‌شده:** `MainActivity.java`، `MtListener.java`، Web canonical assets و Android asset mirror، تست‌های Android/JS، Settings dashboard و مستندات Privacy/Features.
+
+**معیار Done:** هیچ اعلان MT5 پیش از opt-in صریح جمع‌آوری نشود؛ OFF کردن سوییچ داده صف را از بین نبرد؛ پاک‌سازی فقط با تأیید مستقل کاربر باشد؛ تمام تست‌ها و CI مرتبط روی SHA دقیق PASS شوند.
+
+
+**نتایج اعتبارسنجی کد روی SHA `ed0fac420df3deb64121e136a4f29011093c3358`:** JavaScript #47639633355 PASS؛ Android Debug/JUnit/APK #47639633390 PASS؛ Web PWA #47639633382 PASS؛ CodeQL #47639633389 PASS. Artifact آزمایشی #15982494991 با digest `sha256:8da572abeaf62b8945e35a5a7261db5fceba5974a7a9869dc05fb8d846b1f14c`.
+
+- [ ] QA واقعی روی Samsung Galaxy A53: نصب تازه، ارتقا از نسخه قبلی، خاموش‌بودن پیش‌فرض، مجوز Listener با سوییچ خاموش، روشن/خاموش‌کردن، حفظ صف پس از restart و پاک‌سازی فقط با تأیید. این مرحله در اختیار مالک محصول است.
+
+## اجرای P1 #49 — پایایی دریافت اعلان و تطبیق امن رویدادهای MT5
+
+### MT5-49.1 — جلوگیری از replay و dedupe پایدار اعلان‌ها | P1 | IN_PROGRESS
+
+- مسئله: `onListenerConnected()` تمام اعلان‌های فعال را دوباره ingest می‌کرد و dedupe فعلی فقط متن/زمان در صف جاری را برای کمتر از ۶۰ ثانیه مقایسه می‌کرد.
+- محدوده: حذف replay اعلان‌های قدیمی هنگام reconnect؛ fingerprint نسخه‌دار و hash‌شده بر پایه package/server و شناسه deal یا order؛ fallback به Android notification key/id/tag/time/payload؛ نگهداری ledger محدود و پایدار در SharedPreferences؛ commit اتمیک صف و ledger؛ backfill شناسه رویدادهای deal/order موجود در صف قدیمی.
+- خارج از محدوده این تسک: سیاست queue overflow و گزارش storage failure کامل، و اصلاح تطبیق مبهم positionها؛ این موارد تسک‌های بعدی P1 #49 باقی می‌مانند.
+- معیار پذیرش: reconnect باعث ingest مجدد اعلان‌های فعال نشود؛ یک deal/order با شناسه یکسان حتی با notification key و زمان متفاوت دوباره ثبت نشود؛ رویدادهای متفاوت (operation/package/server) با هم ادغام نشوند؛ fingerprint اطلاعات حساب/متن خام را افشا نکند؛ تست JUnit و CI روی SHA دقیق PASS شوند.
+- فایل‌ها: `MtListener.java`, `MtNotificationDeduplicator.java`, `MtNotificationDeduplicatorTest.java`, همین Plan و راهنمای MT5 در صورت نیاز.
+- اعتبارسنجی: تست‌های JUnit Android و JavaScript/Static موجود؛ Android Debug/JUnit و CodeQL روی PR نهایی. Web PWA فقط در صورت تغییر assetهای وب.
+- وضعیت فعلی: پیاده‌سازی و readback انجام شده؛ بررسی‌های ایستای مستقیم 9/9 PASS هستند، اما JUnit/Node/Android CI هنوز اجرا نشده‌اند و تسک Done نیست. Commitها: helper `f8ec289`, listener `71e45fe`, تست JUnit `db9d34d`, Plan اولیه `c4ba29c`, static test `bc49271`, اصلاح static assertions `7f6f8a1`, تفکیک order modifications `a8a0f79`, تست آن `31b58e6`. تغییرات روی شاخه PR محصول `feat/native-ux-finalization` قرار دارند؛ HEAD پیش از این checkpoint `31b58e6` است.
+
+
+- [x] فیلتر بسته‌ها با allowlist دقیق جایگزین شد؛ فقط `net.metaquotes.metatrader5` و `net.metaquotes.metatrader4` پذیرفته می‌شوند و نسخه‌های broker-branded بدون تأیید شناسه package مجاز نیستند. تست واحد `MtNotificationPackagePolicyTest` اضافه شد؛ CI نهایی روی HEAD `14107bab29fc2c34595edf3ba6eb819738f49f8b` PASS است.
+- [ ] بازپخش `getActiveNotifications()` در `onListenerConnected` حذف یا با dedupe پایدار محافظت شود؛ رویداد قدیمی نباید با reconnect دوباره وارد صف شود.
+- [ ] کلید dedupe پایدار بر پایه package، notification key/id/tag، زمان/شناسه رویداد و شناسه deal/order ساخته و نگهداری شود؛ تکرار همان deal/order حتی با فاصله بیش از ۶۰ ثانیه حذف شود.
+- [ ] نتیجه `SharedPreferences.commit()` بررسی شود؛ storage failure و queue-full به‌صورت قابل مشاهده گزارش شوند و قدیمی‌ترین رکوردها بی‌صدا حذف نشوند.
+- [ ] **MT5-49.2 — حفظ صف در overflow و گزارش شکست ذخیره‌سازی:** سقف صف فقط backpressure ایجاد کند؛ رکورد قدیمی حذف نشود؛ نتیجه‌های ADDED/DUPLICATE/QUEUE_FULL/STORAGE_FAILURE تفکیک شوند؛ شکست commit و خطای parse/storage اعلان قابل مشاهده داشته باشد؛ تست policy و static regression اضافه شود.
+- [ ] **MT5-49.3 — تطبیق محافظه‌کارانه close/modify:** در `mt.js` فقط یک candidate معتبر مجاز به mutation باشد؛ partial/zero-profit/hedged/out-of-order و duplicate cases به Needs Review بروند و هیچ R/statistics جعلی تولید نشود.
+- [ ] در `mt.js` تطبیق close/modify فقط وقتی انجام شود که دقیقاً یک candidate معتبر وجود دارد؛ هر ambiguity باید به Needs Review برود و R/statistics جعلی تولید نکند.
+- [ ] تست‌ها: reconnect replay، event تکراری با فاصله بیش از ۶۰ ثانیه، duplicate deal/order، package spoof، چند پوزیشن hedged، partial close، zero-profit close، out-of-order، queue overflow و storage failure.
+- [ ] راهنمای package allowlist، dedupe، رفتار queue-full و reconciliation دستی در docs/MT5_AUTO_JOURNAL.md و docs/BUILD_AND_TEST.md ثبت شود.
+- [ ] JavaScript، Android unit tests، Debug APK، Web PWA و CodeQL روی HEAD نهایی اجرا و نتایج ثبت شوند.
+
+**منابع شناسه بسته رسمی:** [MetaTrader 5 در Google Play](https://play.google.com/store/apps/details?id=net.metaquotes.metatrader5) و [MetaTrader 4 در Google Play](https://play.google.com/store/apps/details?id=net.metaquotes.metatrader4). این شناسه‌ها برای اپ‌های رسمی MetaQuotes هستند؛ نام بروکر یا سرور معاملاتی به‌تنهایی مجوز package دیگری نیست.
+
+**معیار Done:** هیچ اعلان پشتیبانی‌شده‌ای بی‌صدا گم نشود؛ رویداد قدیمی دوباره ingest نشود؛ شکست ذخیره‌سازی و صف پر قابل مشاهده باشد؛ هیچ پوزیشن مبهمی خودکار بسته/تغییر داده نشود و هیچ R اشتباهی ساخته نشود.
+
+## Handoff نهایی نشست — 2026-12-06 · P0 #48
+
+- تنها مخزن توسعه: `kian-irani/trader-apk-project`.
+- PR #42 همچنان باز و ادغام‌نشده است؛ شاخه `feat/native-ux-finalization` و base برابر `main` با SHA `29318e9f068b1bf5799a5e889869e4fac542a417`.
+- آخرین کد P0 #48 که تست شده: `ed0fac420df3deb64121e136a4f29011093c3358`. پس از آن فقط همگام‌سازی مستندات انجام شده است.
+- P0 #48: Auto Journal در نصب تازه خاموش است؛ مقدار قدیمی بدون consent marker نیز خاموش می‌ماند؛ دریافت نیازمند مجوز Listener و رضایت صریح است؛ OFF کردن صف را تغییر نمی‌دهد؛ پاک‌سازی فقط با اقدام جداگانه و تأیید شمارش‌دار انجام می‌شود.
+- وضعیت Native Settings: مجوز Listener، وضعیت Auto Journal، تعداد اعلان‌های ذخیره‌شده و آخرین زمان دریافت مستقل نمایش داده می‌شوند.
+- CI روی SHA کد `ed0fac420df3deb64121e136a4f29011093c3358`: JS #47639633355 PASS؛ Android Debug/JUnit/APK #47639633390 PASS؛ Web PWA #47639633382 PASS؛ CodeQL #47639633389 PASS.
+- APK artifact آزمایشی #15982494991، SHA-256 `8da572abeaf62b8945e35a5a7261db5fceba5974a7a9869dc05fb8d846b1f14c`، انقضا 2026-12-20T10:41:40Z. این artifact انتشار Preview/Production نیست.
+- Issue #48 برای QA واقعی گوشی و ادغام PR باز می‌ماند. تست نصب/ارتقا، restart، مجوزها و پاک‌سازی روی Samsung Galaxy A53 هنوز توسط مالک محصول انجام نشده است.
+- اولویت بعدی پس از این فاز: Issue #49 (MT5 ingestion، dedupe و تطبیق رویدادها). سپس #50 تا #53 طبق ترتیب backlog.
+- هیچ Preview یا Production release در این نشست منتشر نشده است.
+
+
+## Handoff نهایی نشست — 2026-12-06 · P0 #48 و شروع P1 #49
+
+- مخزن مرجع: `kian-irani/trader-apk-project`.
+- شاخه فعال: `feat/native-ux-finalization`؛ آخرین HEAD تأییدشده: `14107bab29fc2c34595edf3ba6eb819738f49f8b`.
+- PR [#42](https://github.com/kian-irani/trader-apk-project/pull/42) باز و ادغام‌نشده است؛ base/main برابر `29318e9f068b1bf5799a5e889869e4fac542a417`.
+- P0 #48 از نظر پیاده‌سازی و تست خودکار تکمیل است؛ Auto Journal نیازمند consent صریح و مجوز Android است، fresh install و legacy بدون consent خاموش‌اند، OFF صف را حفظ می‌کند و پاک‌سازی مستقل و تأییدشده است. Issue #48 تا QA واقعی Galaxy A53 و بررسی مالک باز می‌ماند.
+- P1 #49 جزئی و در حال اجراست: allowlist دقیق package رسمی MT4/MT5 و تست واحد آن تکمیل شد؛ dedupe پایدار، reconnect replay، queue/storage failure و ambiguity matching هنوز باز هستند.
+- CI دقیق HEAD: JS [#47640258623](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258623) PASS؛ Web PWA [#47640258630](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258630) PASS؛ Android Debug/JUnit/APK [#47640258571](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258571) PASS؛ CodeQL [#47640258577](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258577) PASS در هر دو زبان.
+- APK artifact [#15983653065](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258571)، SHA-256 `58dfa1bc13b05dc870c91312c1caae9c9f8b15379ed2c98a03731d25113ea1f3`، انقضا `2026-12-20T10:48:28Z`. این Debug APK فقط artifact تست CI است، نه Preview/Production release.
+- QA فیزیکی، تست نصب/ارتقا، permission round-trip، restart و حفظ صف هنوز انجام نشده است. هیچ Preview/Production release یا merge به main در این نشست انجام نشده است.
+- اقدام بعدی دقیق: ادامه Issue #49 در `MtListener.onListenerConnected()` و `MtListener.handle()` برای جلوگیری از replay و ساخت dedupe پایدار؛ سپس queue reliability و تطبیق امن رویدادها در `mt.js`.
+
+- Commitهای همگام‌سازی مستندات: `6fbcf7a` (Plan/Status/Features)، `008dd70` (Architecture/Build/MT5 guide)، `63c9c31` (Roadmap/README/Changelog)، `1fb81b8` (Audit). CI روی HEAD نهایی مستندات دوباره در حال اجراست و تا سبزشدن آن نباید ادعای exact-head CI کرد.
+
+## Handoff نشست — 2026-12-06 · MT5-49.3 reconciliation
+
+- Branch: feat/native-ux-finalization؛ PR #42 باز و ادغام‌نشده؛ base/main در وضعیت قبلی 29318e9f068b1bf5799a5e889869e4fac542a417. PR mergeable_state=dirty؛ ادغام ممنوع تا رفع تعارض.
+- آخرین Commit قبل از این checkpoint: 8f56f662c4a98df7baff4b582caffd9f517a7299.
+- MT5-49.2 کدنویسی شده: صف در سقف 500 رکورد قدیمی‌ترین داده را حذف نمی‌کند؛ backpressure اعمال می‌شود؛ commit() بررسی و نتیجه‌های failure/queue-full با اعلان Native گزارش می‌شوند. تست JUnit و static regressions اضافه شده‌اند.
+- MT5-49.3 کدنویسی شده: تغییر پوزیشن فقط با candidate یکتا انجام می‌شود؛ خروج فقط با یک candidate دقیق‌حجم، یک candidate بزرگ‌تر یکتا برای partial close یا تنها پوزیشن باز تطبیق می‌یابد؛ ابهام وارد wait/review می‌شود و پوزیشن mutate نمی‌شود؛ profit=0 دیگر به‌عنوان نبودن hint تعبیر نمی‌شود و با جهت/حجم یکتا تطبیق می‌یابد.
+- تست‌های JS اضافه شده: ambiguous exact-volume close، ambiguous modify، ambiguous partial close و unique zero-profit close. Static assertions نیز uniqueness و manual-review path را enforce می‌کنند.
+- فایل‌های تغییرکرده این بخش: mt.js، tests/mt.js، tests/static-assets.js، docs/MT5_AUTO_JOURNAL.md، docs/BUILD_AND_TEST.md و Plan.
+- بررسی مستقیم ساختاری برای صف 11/11 PASS بود؛ برای reconciliation هنوز Node/JUnit اجرا نشده است. این بررسی‌ها جایگزین CI نیستند.
+- روی SHA فعلی 8f56f662c4a98df7baff4b582caffd9f517a7299 هنوز Actions run یا check-run ثبت نشده است؛ Node، Android JUnit/Debug و CodeQL تأیید نشده‌اند. ابزار workflow_dispatch در اتصال فعلی وجود ندارد.
+- اقدام بعدی: حل تعارض main و PR #42 با حفظ تمام تغییرات feature و commit اصلی main؛ سپس اجرای JS, Android JUnit/Debug, Web PWA و CodeQL روی exact head و بررسی کامل لاگ‌های شکست.
+- پس از CI: بازبینی semantics تست‌های MT5، سپس مستندات کامل canonical و ادامه P1 #50 Health Connect.
+- QA فیزیکی Samsung Galaxy A53 و Preview release همچنان انجام نشده‌اند.
+
+## Handoff نشست — 2026-12-06 · MT5-49.2 queue reliability
+
+- مخزن مرجع: kian-irani/trader-apk-project.
+- Branch: feat/native-ux-finalization؛ PR #42 باز و ادغام‌نشده؛ base/main هنوز 29318e9f068b1bf5799a5e889869e4fac542a417. وضعیت mergeable فعلی dirty است؛ تا حل تعارض‌ها ادغام ممنوع.
+- HEAD در زمان این handoff: 22ff03485204210fb220cd3181644dc37c2720f9.
+- خواندن مجدد در این نشست: AGENTS.md و Skill .github/skills/github-project-phase-delivery/SKILL.md انجام شد؛ سپس Plan، Roadmap، Status، Features، Architecture، Build/Test، راهنمای MT5 و فایل‌های مرتبط بررسی شدند.
+- MT5-49.1: کد dedupe/reconnect در branch حاضر است اما JUnit/Node/Android CI روی SHA دقیق هنوز اجرا/تأیید نشده؛ DONE نیست.
+- MT5-49.2: صف ۵۰۰تایی دیگر قدیمی‌ترین رکورد را حذف نمی‌کند؛ در ظرفیت کامل backpressure اعمال می‌شود؛ نتایج ADDED/DUPLICATE/QUEUE_FULL/STORAGE_FAILURE تفکیک شده‌اند؛ نتیجه SharedPreferences.commit() بررسی می‌شود؛ queue-full، storage failure و exception با اعلان Native قابل مشاهده‌اند.
+- فایل‌های این برش: MtQueuePolicy.java, MtQueuePolicyTest.java, MtListener.java, tests/static-assets.js, docs/MT5_AUTO_JOURNAL.md, docs/BUILD_AND_TEST.md، همین Plan.
+- بررسی مستقیم ساختاری: 11/11 assertions برای عدم eviction، ظرفیت صف، commit result، پیام‌های خطا و تست policy PASS؛ این‌ها اجرای JUnit/Node نیستند.
+- JUnit/Node/Android/CodeQL CI روی HEAD 22ff03485204210fb220cd3181644dc37c2720f9 هنوز در GitHub Actions مشاهده نشده است. ابزار اتصال در این نشست workflow_dispatch ندارد و commitهای تولیدشده از طریق API، run جدیدی در فهرست Actions ایجاد نکرده‌اند. ادعای CI PASS ممنوع.
+- محدودیت طراحی: SharedPreferences.commit() فقط موفق/ناموفق را اعلام می‌کند؛ علت دقیق شکست از API آن قابل بازیابی نیست، پس پیام خطا عمومی است.
+- اقدام بعدی: حل تعارض PR #42 با main بدون overwrite تغییرات جدید main؛ سپس اجرای Node، Android JUnit/Debug و CodeQL روی exact head؛ پس از PASS، MT5-49.2 را تکمیل و به MT5-49.3 (candidate uniqueness در close/modify) برو.
+- QA فیزیکی Samsung Galaxy A53، تست restart/permission/queue persistence و Preview release هنوز انجام نشده‌اند.
+- تغییرات همه commit شده‌اند؛ هیچ فایل کاری uncommitted باقی نمانده است.
+
+## Handoff نشست — 2026-12-06 · MT5-49.1
+
+- مخزن مرجع: `kian-irani/trader-apk-project`.
+- main پس از ادغام PR #54: `ffb723326d4034d22db843dac9942ffba5495aec`. سه Workflow اصلی روی همین SHA موفق شدند: JavaScript Tests، Trader APK Build و CodeQL.
+- PR محصول #42 باز است؛ شاخه `feat/native-ux-finalization` و HEAD ثبت‌شده در زمان handoff: `b6aa4b88c6e7bbac2b491ca35aed41d8c01d16e7`.
+- پس از ادغام PR #54، PR #42 نسبت به main جدید در وضعیت `mergeable_state=dirty` گزارش شده است؛ تغییرات هم‌پوشان مستنداتی باید پیش از ادغام reconcile شوند. PR #42 را ادغام نکن.
+- MT5-49.1: حذف replay در reconnect، fingerprint نسخه‌دار SHA-256، dedupe شناسه deal و order، fallback شناسه Android notification، ledger محدود 2000تایی در SharedPreferences، backfill رویدادهای موجود در صف و commit هم‌زمان queue/ledger پیاده‌سازی شده‌اند.
+- اصلاح مهم: برای order modification متن رویداد نیز وارد fingerprint شد تا تغییرات SL/TP متفاوت روی یک order به‌اشتباه dedupe نشوند.
+- تست‌های JUnit اضافه‌شده: deal replay با key/time متفاوت، operation متفاوت، order modification متفاوت، fallback notification identity، scope بسته/server و عدم افشای متن/شناسه حساب.
+- Static checks مستقیم ساختار کد: 9/9 PASS؛ این بررسی جایگزین اجرای Node/JUnit نیست.
+- برای SHA دقیق `b6aa4b88c6e7bbac2b491ca35aed41d8c01d16e7` هیچ Actions run یا check-run ثبت نشده است؛ JUnit، Node و Android Debug CI هنوز تأیید نشده‌اند. این تسک DONE نیست.
+- محدودیت اجرایی: اتصال GitHub در این نشست امکان خواندن و نوشتن محتوا/ref را فراهم کرد، اما ابزار اجرای مستقیم `workflow_dispatch` در دسترس نبود؛ بنابراین نباید CI را اجراشده فرض کرد.
+- اقدام بعدی دقیق: ابتدا تغییرات مستنداتی PR #54 را با مستندات به‌روزشده PR #42 روی شاخه feature ادغام/حل تعارض کن؛ سپس CI را روی HEAD نهایی PR #42 اجرا و لاگ/نتایج JUnit و Android را بررسی کن. پس از سبزشدن CI، MT5-49.1 را Done کن و به queue overflow/storage failure برو.
+- تغییرات کد/تست/Plan همگی Commit شده‌اند؛ QA واقعی Galaxy A53 همچنان فقط با اجرای مالک محصول قابل تکمیل است.

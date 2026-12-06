@@ -107,13 +107,78 @@
 - ده مجموعه تست JavaScript/Static در CI اجرا می‌شوند؛ Device QA مستقل است.
 
 
-## مسیر مهاجرت Android-first — PR #42 (2026-12-06)
+## پوسته Native-first در Android — PR #42 (در حال بازبینی)
 
-PR #42 لایه presentation بومی را در کنار WebView معرفی می‌کند: Native toolbar، Bottom Navigation پنج‌مقصدی و overview screenهای بومی برای Home، Planner، Checklist، Trading و Reports. این صفحات از snapshotهای محدود داده استفاده می‌کنند. عملیات تکمیل Planner/Checklist به مسیر ذخیره‌سازی موجود در WebView متصل می‌شود؛ UI در صورت شکست write باید وضعیت را rollback کند. فرم Native ترید صرفاً یک رکورد دستی ژورنال ایجاد می‌کند و به API سفارش/پوزیشن MT5 متصل نیست.
+- طرح فعلی مهاجرت مرحله‌ای، یک پوسته Android بومی شامل Toolbar و Bottom Navigation پنج‌مقصدی را در بالای منطق و دارایی‌های WebView قرار می‌دهد.
+- صفحات خلاصه Home، Planner، Checklist، Trading و Reports از snapshotهای محدودشده تغذیه می‌شوند؛ برخی CRUDها، ویرایش معاملات/تصاویر و صفحات ثانویه همچنان در WebView باقی می‌مانند.
+- کنترل‌های Planner/Checklist از مسیر persistence موجود استفاده می‌کنند؛ تغییرات Native باید در صورت شکست write rollback شوند.
+- فرم Native فقط journal entry دستی می‌سازد و هیچ عملیات سفارش/پوزیشن MT5 ندارد.
+- اصلاح navigation پس از ذخیره ژورنال: callback موفق به‌جای full `syncNative()` از `TraderApp.navigate(2)` استفاده می‌کند تا تب Trading reset نشود.
+- این معماری در PR #42 پیاده‌سازی شده ولی هنوز ادغام نشده است؛ CI روی کد/تست SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f` موفق است. Device QA و همگام‌سازی branch هنوز gate هستند.
 
-این الگو یک مهاجرت تدریجی Hybrid است، نه جایگزینی کامل WebView. CRUD کامل، ویرایش معامله و تصویر و بعضی زیرصفحه‌ها فعلاً در WebView باقی می‌مانند. PR #42 هنوز ادغام نشده است؛ HEAD آن 65f7c59c80316f13ac53263f83bf7a3916e55863 و چهار CI آن موفق‌اند. بررسی چرخه‌عمر Activity، back navigation، حفظ داده در نصب/ارتقا و تعامل واقعی RTL روی دستگاه باید در QA مالک محصول تکمیل شود.
+
+## Planned integration architecture — 2026-12-06
+
+### Settings and permission center
+A dedicated Android Settings surface will act as the integration registry. The UI must query actual Android state through narrow Native bridge methods; it must not treat a stored preference as proof that a system permission is granted. Permission requests are user initiated and scoped to the requested integration. Web/PWA must show unsupported status rather than fake Android permissions.
+
+### MT5 notification ingestion
+`MtListener` already filters MetaTrader package notifications and stores a bounded local queue. The in-app Auto Journal preference and Android Notification Listener permission are separate controls and statuses. When ingestion is disabled, newly received notifications must not be added to the journal queue. Only MT5 trade messages are eligible for storage.
+
+### Sleep and Health Connect (implemented in PR #42)
+Health Connect is the Android aggregation boundary; third-party sources such as Samsung Health are available only if they publish/sync records into Health Connect. The app requests only sleep read access, queries a bounded 30-day range, deduplicates sessions, retains source identifiers and timezone, and keeps imported data local. Manual entry remains available. No quality score or subjective sleep note is inferred from session duration/stages.
+
+### First-run setup
+Onboarding completion and progress must be stored separately from profile values so that skipping a step does not falsely mark a permission as granted. Existing installs must migrate without resetting local data.
 
 
-## Operational architecture: recoverable agent execution
+## Current Settings, onboarding and integrations — 2026-12-06
 
-Repository maintenance follows RTEP. The durable state is GitHub (topic branch, atomic commits, Plan, technical docs, PR and Actions evidence); the chat is an interaction/reporting surface, not the task database or a background worker. Task state transitions are: planned → in progress → checkpointed/committed → validated → completed, with blockers and skipped tests explicitly represented. On reconnect, the agent rehydrates state from the repository and resumes the first incomplete acceptance criterion. Detailed logs and large artifacts stay in GitHub Actions or repository documents; user-facing reports contain only concise status and links. This is an operational workflow, not an application runtime feature.
+- First-run onboarding is a local-only, resumable three-step WebView flow displayed within the Android shell. Native toolbar and bottom navigation are hidden while the wizard is active. Existing installs with prior profile/routine data are not forced into the wizard; they can reopen it from Settings.
+- Settings is a separate navigation destination opened by the Native toolbar gear. Android section 10 renders `NativeSettingsDashboard` and hides the WebView; the HTML Settings section remains the browser/PWA fallback.
+- Notification permission is requested only after user action. The Android POST_NOTIFICATIONS permission and MetaTrader Notification Listener permission are distinct.
+- MT5 Auto Journal requires an explicit `auto_journal_consent` marker plus `auto_journal=true`; fresh installs default off and legacy enabled values without the marker are treated as not consented. Android Notification Listener permission and user consent are independent requirements. Disabling ingestion stops new collection but preserves the local notification queue; deletion is available only through a separate confirmation-gated Settings action. See `docs/MT5_AUTO_JOURNAL.md`.
+- `HealthConnectBridge.kt` integrates the Health Connect aggregator with read-only `READ_SLEEP`, explicit 30-day import and opt-in foreground auto-sync at most once per local day. Source/timezone provenance is retained locally; manual sleep entry remains available. Background sync is not implemented. See Issue #46.
+
+
+## Health Connect build and validation — 2026-12-06
+
+Health Connect client `1.1.0` requires compileSdk 36. Project compileSdk is now 36; targetSdk remains 34 and minSdk 26. The Debug, signed Release and Phase Preview workflows install `platforms;android-36` and `build-tools;36.0.0`.
+
+Validated head `0910a07d370cba534f8ac1923a36d88fcc869dc0`:
+- JavaScript tests `47631666994` PASS (includes Health Connect import model tests).
+- Android Debug `47631667060` PASS (JUnit + APK build).
+- Web PWA `47631666985` PASS.
+- CodeQL `47631666980` PASS.
+
+Artifact `TraderJournal-APK` ID `15979394103`, expires 2026-12-20. Physical-device permission/provider/import QA remains required. Do not claim background sync or direct Samsung Health API access.
+
+
+## Health Connect sync policy
+
+- `healthConnectAutoSync` is an explicit opt-in local preference, separate from the OS `READ_SLEEP` grant.
+- When enabled, the app checks Health Connect on foreground app resume and imports at most once per app-local day. It does not poll in the background or run a background service.
+- Manual import remains available regardless of the auto-sync preference.
+- If permission is revoked, auto-sync is disabled at runtime until the user grants access again; no permission dialog is launched automatically.
+- The last successful/empty import date is stored locally to avoid repeated reads on every resume.
+
+
+## Native Settings CI and artifact — 2026-12-06
+
+Validated HEAD `a74a2e689cc5454c83b0c389984139202897d3aa`:
+- JavaScript tests `47634124197` PASS.
+- Android Debug/JUnit/APK `47634124189` PASS.
+- Web PWA `47634124208` PASS.
+- CodeQL `47634124188` PASS.
+
+Artifact `TraderJournal-APK` ID `15980692770`, run `47634124189`, expires `2026-12-20T09:39:30Z`, digest `sha256:84acc5b164faf5b5cfde3bbb410ef540de3a71b1f2e354e3e5db210a672fd58b`. This is a test APK, not a Preview/Production release. Device QA remains required.
+
+
+## Native Settings sleep navigation — 2026-12-06
+
+`MainActivity.openSleepSettings()` must reveal editable Home details before attempting to scroll to the sleep form. The former call to `navigateToSection(0)` reset `showingHomeDetails` and kept the WebView hidden behind Native Home. PR #42 now sets the detail state and calls `updateNativeNavigation(0)` directly, then navigates the WebView to Home and scrolls to `.sleep-panel`. Native Home remains the default unless the user explicitly opens details. Static regression assertions were added; latest-head CI and device QA remain pending.
+
+
+## MT5 notification package trust boundary — P1 #49
+
+`MtListener` delegates package acceptance to `MtNotificationPackagePolicy`. Only the official MetaQuotes Android package IDs `net.metaquotes.metatrader5` and `net.metaquotes.metatrader4` are accepted. Broker-branded variants are not accepted by substring or display name; a new package must be independently verified and explicitly added with a regression test. Unit coverage is in `MtNotificationPackagePolicyTest`. Exact-head CI on `14107bab29fc2c34595edf3ba6eb819738f49f8b` passed. This is only the first slice of P1 #49; dedupe, queue failure handling and event reconciliation remain open.
