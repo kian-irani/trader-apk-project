@@ -136,3 +136,12 @@
 - قراردادها در tests/static-assets.js به‌صورت ایستا پوشش داده شده‌اند. اجرای CI روی HEAD جدید و Device QA هنوز لازم است.
 - در Android، .app-header و #nav وب مخفی می‌شوند؛ Native Toolbar/Bottom Navigation مرجع اصلی ناوبری‌اند و #subnav فقط برای جزئیات WebView باقی می‌ماند.
 
+
+### تعامل Native چک‌لیست با ذخیره‌سازی موجود
+- NativeChecklistDashboard از CheckBoxهای Android واقعی استفاده می‌کند و پیشرفت گروه/کل را بلافاصله محاسبه می‌کند.
+- snapshot شامل group id از allowlist c0 تا c5 و index ترتیبی هر checkbox است؛ Java پیش از نمایش، id/index/label و اندازه payload را اعتبارسنجی می‌کند.
+- callback Native فقط از MainActivity به TraderApp.setChecklistItem می‌رسد؛ تابع JS ورودی را محدود می‌کند و رویداد change را روی checkbox موجود dispatch می‌کند.
+- همان handler موجود WebView، localStorage را به‌روزرسانی می‌کند؛ Native هیچ SharedPreferences یا storage موازی ایجاد نمی‌کند.
+- برای جلوگیری از reset شدن scroll/focus، sync بازگشتی snapshot هنگام تغییر از Native موقتاً مهار می‌شود؛ تغییرات انجام‌شده در WebView همچنان snapshot را refresh می‌کنند.
+- CI روی head فعلی PR #33 و Device QA هنوز pending است؛ این تعامل تا اجرای واقعی تست‌ها Done نهایی محسوب نمی‌شود.
+
