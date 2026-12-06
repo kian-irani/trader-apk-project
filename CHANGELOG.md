@@ -8,6 +8,7 @@ All notable project changes are recorded here. Preview builds are not production
 - Native Android dashboard views for Checklist, Trading and Reports, completing the five-destination read-only overview set with Home and Planner.
 - Bounded read-only JavaScript Bridge snapshots for checklist progress, current trading journal/positions and report metrics.
 - Native Back navigation from editable WebView details to the corresponding Native overview.
+- Native Checklist and Planner completion controls backed by the existing WebView event handlers and daily localStorage keys; no parallel Native storage.
 - Static regression assertions for Native routes, Bridge contracts, payload limits, live synchronization and Web/Android asset parity.
 
 ### Changed
