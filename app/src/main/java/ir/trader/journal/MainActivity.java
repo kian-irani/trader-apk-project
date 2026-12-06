@@ -52,6 +52,9 @@ public class MainActivity extends Activity {
     private boolean showingPlannerDetails;
     private ValueCallback<Uri[]> picker;
     private String pendingSave;
+    private volatile String pendingPlannerDone;
+    private volatile String pendingChecklistItem;
+    private volatile String pendingNativeTrade;
     private TextView toolbarTitle;
     private final TextView[] navLabels = new TextView[5];
     private final NavIcon[] navIcons = new NavIcon[5];
@@ -365,10 +368,18 @@ public class MainActivity extends Activity {
 
     private void updatePlannerDone(String taskKey, boolean checked) {
         if (web == null || taskKey == null || taskKey.trim().isEmpty() || taskKey.length() > 160) return;
-        String script = "if(window.TraderApp&&typeof window.TraderApp.setPlannerDone==='function')"
-                + "window.TraderApp.setPlannerDone(" + JSONObject.quote(taskKey) + "," + checked + ");";
-        web.evaluateJavascript(script, result -> {
-            if ("false".equals(result)) {
+        try {
+            JSONObject pending = new JSONObject();
+            pending.put("key", taskKey);
+            pending.put("checked", checked);
+            pendingPlannerDone = pending.toString();
+        } catch (Exception e) {
+            if (nativePlannerDashboard != null) nativePlannerDashboard.setDoneState(taskKey, !checked);
+            return;
+        }
+        web.evaluateJavascript("window.TraderApp&&typeof window.TraderApp.applyNativePlannerDone==='function'?window.TraderApp.applyNativePlannerDone():false;", result -> {
+            pendingPlannerDone = null;
+            if (!"true".equals(result)) {
                 if (nativePlannerDashboard != null) nativePlannerDashboard.setDoneState(taskKey, !checked);
                 Toast.makeText(this, "وضعیت فعالیت ذخیره نشد.", Toast.LENGTH_SHORT).show();
             }
@@ -399,10 +410,9 @@ public class MainActivity extends Activity {
             callback.onResult(false);
             return;
         }
-        String encoded = JSONObject.quote(payload.toString());
-        String script = "if(window.TraderApp&&typeof window.TraderApp.saveTrade==='function')"
-                + "window.TraderApp.saveTrade(JSON.parse(" + encoded + "));else false;";
-        web.evaluateJavascript(script, result -> {
+        pendingNativeTrade = payload.toString();
+        web.evaluateJavascript("window.TraderApp&&typeof window.TraderApp.applyNativeTrade==='function'?window.TraderApp.applyNativeTrade():false;", result -> {
+            pendingNativeTrade = null;
             boolean saved = "true".equals(result);
             if (saved) web.evaluateJavascript("if(window.TraderApp)window.TraderApp.syncNative();", null);
             callback.onResult(saved);
@@ -419,10 +429,19 @@ public class MainActivity extends Activity {
     private void updateChecklistItem(String groupId, int itemIndex, boolean checked) {
         if (web == null || groupId == null || !groupId.matches("c[0-5]")
                 || itemIndex < 0 || itemIndex >= 30) return;
-        String script = "if(window.TraderApp&&typeof window.TraderApp.setChecklistItem==='function')"
-                + "window.TraderApp.setChecklistItem('" + groupId + "'," + itemIndex + "," + checked + ");";
-        web.evaluateJavascript(script, result -> {
-            if ("false".equals(result)) {
+        try {
+            JSONObject pending = new JSONObject();
+            pending.put("groupId", groupId);
+            pending.put("index", itemIndex);
+            pending.put("checked", checked);
+            pendingChecklistItem = pending.toString();
+        } catch (Exception e) {
+            if (nativeChecklistDashboard != null) nativeChecklistDashboard.setItemChecked(groupId, itemIndex, !checked);
+            return;
+        }
+        web.evaluateJavascript("window.TraderApp&&typeof window.TraderApp.applyNativeChecklistItem==='function'?window.TraderApp.applyNativeChecklistItem():false;", result -> {
+            pendingChecklistItem = null;
+            if (!"true".equals(result)) {
                 if (nativeChecklistDashboard != null) nativeChecklistDashboard.setItemChecked(groupId, itemIndex, !checked);
                 Toast.makeText(this, "تغییر چک‌لیست ذخیره نشد.", Toast.LENGTH_SHORT).show();
             }
@@ -559,6 +578,27 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 if (nativeChecklistDashboard != null) nativeChecklistDashboard.update(json);
             });
+        }
+
+        @JavascriptInterface
+        public String consumePlannerDone() {
+            String value = pendingPlannerDone;
+            pendingPlannerDone = null;
+            return value == null ? "" : value;
+        }
+
+        @JavascriptInterface
+        public String consumeChecklistItem() {
+            String value = pendingChecklistItem;
+            pendingChecklistItem = null;
+            return value == null ? "" : value;
+        }
+
+        @JavascriptInterface
+        public String consumeNativeTrade() {
+            String value = pendingNativeTrade;
+            pendingNativeTrade = null;
+            return value == null ? "" : value;
         }
 
         @JavascriptInterface
