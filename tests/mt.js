@@ -49,5 +49,11 @@ MT.apply(st,[mk('added order #931 buy 0.10 XAUUSD at market sl: 1990.00',0),
 c=MT.apply(st,[mk('deal #132 sell 0.10 XAUUSD at 2000.00 done, profit: 0.00 USD',2)]);
 ok('unique zero-profit close reconciles without false sign filtering',c.length===1&&st.open.length===0&&MT.rOf(c[0])===0);
 
+st=MT.fresh();
+MT.apply(st,[mk('deal #141 buy 0.10 XAUUSD at 2000.00 done',0)]);
+c=MT.apply(st,[mk('deal #142 sell 0.20 XAUUSD at 2010.00 done, profit: 20.00 USD',1)]);
+ok('exit volume larger than the only open position is held for review',c.length===0&&st.open.length===1&&st.open[0].vol===0.10&&st.wait.length===1);
+
+
 console.log(res.join('\n'))
 if(res.some(r=>r.startsWith('FAIL')))process.exit(1);
