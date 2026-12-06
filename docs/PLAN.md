@@ -597,14 +597,34 @@
 **فایل‌های مورد انتظار:** MainActivity.java، index.html، tests/static-assets.js و مستندات وضعیت/معماری.
 **ریسک/حفاظت داده:** هیچ کلید localStorage، schema یا داده‌ای جابه‌جا/پاک نشود؛ Bridge فقط داده خواندنی و محدود به صفحه داخلی باشد.
 
-### تسک بعدی P1 — Native Planner Overview
-- [ ] افزودن صفحه Native برای مقصد «برنامه» با فهرست زمان‌بندی‌شده فعالیت‌های امروز و نشان‌دادن فعالیت جاری.
-- [ ] ارسال snapshot فقط‌خواندنی از آرایه S (خروجی Planner موجود) از طریق Bridge؛ عنوان، بازه ساعت و توضیح فعالیت باید از داده واقعی برنامه بیایند.
-- [ ] افزودن مسیر «مدیریت فعالیت‌ها و نمای هفتگی» به WebView بخش برنامه برای حفظ CRUD، وضعیت‌ها، override و Backup فعلی.
-- [ ] مدیریت Back از جزئیات برنامه به Native Planner و از مقصد برنامه به خانه؛ جلوگیری از نمایش هم‌زمان دو صفحه.
-- [ ] افزودن تست قرارداد JSON/Bridge، حفظ مسیر WebView و Back؛ اجرای JavaScript Tests، Web PWA، Android Debug و CodeQL.
-**معیار پذیرش:** مقصد برنامه یک نمای Native واقعی از فعالیت‌های امروز نشان دهد؛ ترتیب/ساعت‌ها با برنامه فعلی یکی باشند؛ هیچ CRUD یا داده‌ای حذف نشود؛ جزئیات و نمای هفتگی از WebView قابل دسترسی باشند.
+### تسک P1 — Native Planner Overview | تکمیل کد و CI، Device QA باز
+- [x] افزودن صفحه Native برای مقصد «برنامه» با فهرست زمان‌بندی‌شده فعالیت‌های امروز و نشان‌دادن فعالیت جاری.
+- [x] ارسال snapshot فقط‌خواندنی از آرایه S (خروجی Planner موجود) از طریق Bridge؛ عنوان، بازه ساعت و توضیح فعالیت از داده واقعی برنامه می‌آیند.
+- [x] افزودن مسیر «مدیریت فعالیت‌ها و نمای هفتگی» به WebView بخش برنامه برای حفظ CRUD، وضعیت‌ها، override و Backup فعلی.
+- [x] مدیریت Back از جزئیات برنامه به Native Planner و از مقصد برنامه به خانه؛ جلوگیری از نمایش هم‌زمان دو صفحه.
+- [x] افزودن تست قرارداد JSON/Bridge، حفظ مسیر WebView و Back؛ اجرای JavaScript Tests، Web PWA، Android Debug و CodeQL.
+**معیار پذیرش کد و CI:** مقصد برنامه نمای Native فعالیت‌های امروز را از داده واقعی نشان دهد؛ ترتیب/ساعت‌ها با برنامه فعلی یکی باشند؛ CRUD حذف نشود؛ جزئیات و نمای هفتگی از WebView قابل دسترسی باشند؛ تمام چهار Workflow موفق باشند.
 **فایل‌ها:** NativePlannerDashboard.java، MainActivity.java، index.html در هر دو مسیر web و Android، tests/static-assets.js.
+**محدودیت پذیرش:** Device QA روی گوشی/شبیه‌ساز هنوز اجرا نشده و این تسک را از نظر تجربه نهایی محصول کامل نمی‌کند؛ PR #33 Draft باقی می‌ماند.
+
+### گزارش تسک Native Planner — 2026-12-06
+- Commitهای پیاده‌سازی: `b549df4`, `0a9ce8b`, `ccdba56`, `c95eee9`, `89256d7`, `0d23cca`, `3d1851c`, `08e922b`.
+- صفحه Native مبتنی بر Android View اضافه شد؛ برنامه زمان‌بندی‌شده امروز و فعالیت جاری را از آرایه اصلی `S` دریافت می‌کند.
+- دکمه مدیریت فعالیت‌ها/نمای هفتگی به WebView موجود می‌رود؛ CRUD و ساختار ذخیره‌سازی تغییر نکرده است.
+- Back از جزئیات به Native Planner و از مقصد برنامه به خانه مدیریت می‌شود؛ دو سطح هم‌زمان نمایش داده نمی‌شوند.
+- JavaScript Tests run `47584956109`: PASS؛ Web PWA Validation run `47584956173`: PASS؛ Android Debug APK run `47584956106`: PASS؛ CodeQL run `47584956097`: PASS برای Java/Kotlin و JavaScript/TypeScript.
+- Artifact APK از اجرای Android Debug با شناسه `15959014504` موجود است.
+- آخرین head کد: `08e922b0462c260c69b4ef9a7b75d6b95cbe93c2`.
+- Device QA واقعی هنوز باز است؛ PR #33 همچنان Open/Draft است.
+
+### تسک P0 — بازیابی انتشار و دسترسی وب GitHub Pages
+- [ ] تعیین علت نهایی در دسترس نبودن Pages پس از تغییر Source به GitHub Actions؛ بررسی وضعیت Pages و آخرین Deployment.
+- [ ] رفع خطای ایجاد/پیکربندی Pages در Workflow بدون افشای Token یا Secret؛ در صورت نیاز، ثبت اقدام دستی ضروری در تنظیمات Repository.
+- [ ] اجرای Deploy Web PWA روی `main` و تأیید URL عمومی با پاسخ HTTP موفق.
+- [ ] بررسی بارگذاری `index.html`، `manifest.webmanifest`، Service Worker و مسیرهای asset در آدرس Pages.
+- [ ] ثبت Run ID، URL انتشار، commit مبنا و تست لینک‌ها در مستندات.
+**شاهد اولیه:** Deploy Web PWA run `47581287425` روی main با شکست در `actions/configure-pages@v5` متوقف شد؛ Pages API ابتدا 404 برگرداند و ایجاد سایت با خطای `Resource not accessible by integration` رد شد. جزئیات در PROJECT_STATUS ثبت شود.
+**معیار پذیرش:** وب‌سایت عمومی واقعاً قابل بازشدن باشد؛ صرفاً سبز بودن Web PWA Validation یا فعال بودن Workflow کافی نیست.
 
 ### تسک بعدی P1 — حذف سربرگ‌های تکراری و یکسان‌سازی عنوان صفحه‌ها
 - [x] ممیزی تطبیقی عنوان Toolbar بومی، عنوان Bottom Navigation، برچسب زیرصفحه و اولین H2 در هر یک از ۱۰ بخش؛ دو تکرار دقیق در گزارش/تحلیل پیدا شد.
