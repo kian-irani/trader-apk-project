@@ -49,7 +49,7 @@ The Android app is a Persian-first, RTL application built with a lightweight And
 | Workouts | Exercise catalog, weekly plans, strength/cardio session logs, versioned local storage and Backup/Restore; workout reminders and device QA remain open |
 | Reports & risk | Existing journal calculations and reporting tools; validate against your own broker statements before relying on them |
 
-See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](docs/PLAN.md) for the live task board.
+See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](docs/PLAN.md) for the live task board. Agent workflow is documented in [Agent Operations](docs/AGENT_OPERATIONS.md), with the verified Skill index in [.github/skills/README.md](.github/skills/README.md).
 
 ## Safety, privacy & product principles
 
@@ -147,3 +147,12 @@ Latest preview: [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/t
 ## Native Android migration status
 
 The Android-first navigation and native overview screens are under review in [PR #42](https://github.com/kian-irani/trader-apk-project/pull/42). Its current head has passing JavaScript, Android Debug, Web PWA and CodeQL workflows. The PR is **not merged**; detailed CRUD and some secondary screens remain in WebView, and physical-device QA is still pending. No new preview release is claimed for this work.
+
+
+## Reliable long-running development workflow
+
+Repository work follows the Resilient Task Execution Protocol (RTEP): large tasks are split into verifiable units without reducing scope; progress is checkpointed in `docs/PLAN.md` and committed to a topic branch; user-facing updates stay concise; and interrupted sessions resume from the latest committed handoff. Checkpointing is not a reason to stop work. See [AGENTS.md](AGENTS.md), the [delivery skill](.github/skills/github-project-phase-delivery/SKILL.md), and [the execution plan](docs/PLAN.md). This workflow improves recoverability but does not guarantee that the ChatGPT client itself will not freeze or crash.
+
+
+## Project and agent instructions
+The project-level collaboration charter is [MASTER_PROJECT_INSTRUCTIONS.md](MASTER_PROJECT_INSTRUCTIONS.md). Repository execution policy, live task state and evidence remain in [AGENTS.md](AGENTS.md), [docs/AGENT_OPERATIONS.md](docs/AGENT_OPERATIONS.md), the [delivery Skill](.github/skills/github-project-phase-delivery/SKILL.md) and [docs/PLAN.md](docs/PLAN.md). Validation follows a risk-based policy: run the smallest relevant checks and reserve full suites/builds for integration, high-risk and release gates; required PR CI is never bypassed.

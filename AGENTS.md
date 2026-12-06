@@ -78,3 +78,22 @@ If documents disagree, do not silently guess: inspect source, tests and latest G
 - Follow the shared design system and preserve existing functional paths.
 - Verify empty, loading, success, error, disabled, permission-denied and reduced-motion states.
 - Do not claim physical-device QA when only source-level or emulator checks ran.
+
+
+## Resilient Task Execution Protocol (RTEP)
+
+For large or multi-step work, follow [docs/AGENT_OPERATIONS.md](docs/AGENT_OPERATIONS.md) and [.github/skills/github-project-phase-delivery/SKILL.md](.github/skills/github-project-phase-delivery/SKILL.md).
+
+Non-negotiable summary:
+- Do not reduce scope, omit validation, or stop useful work to shorten chat output.
+- Keep chat reports concise; store detailed evidence and recovery state in Git.
+- Checkpoint at meaningful task boundaries, not after every tool call.
+- Resume only from verified repository/CI state; never imply background work continued after disconnect.
+- Continue after a checkpoint unless the user asks to stop or a genuine blocker requires a decision.
+- Repository files are the durable project source of truth; ChatGPT account Memory is not a substitute.
+
+The Skill inventory and discovery procedure are maintained in [.github/skills/README.md](.github/skills/README.md).
+
+
+## Master project charter and risk-based testing
+The Project ChatGPT collaboration charter is `MASTER_PROJECT_INSTRUCTIONS.md`; repository execution details are governed by this file, `docs/AGENT_OPERATIONS.md` and the mandatory delivery Skill. Select tests by changed behavior and risk: avoid redundant full builds/suites for documentation-only or isolated changes, but never bypass required PR checks or release gates. See the detailed policy in `docs/BUILD_AND_TEST.md`.

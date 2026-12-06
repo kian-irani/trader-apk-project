@@ -1,125 +1,103 @@
 ---
 name: github-project-phase-delivery
-description: Maintain this GitHub repository across sessions and agents. Use for any issue, feature, bug fix, CI/build failure, phase delivery, documentation update, APK preview release, or handoff in this project.
+description: Operational workflow for all work in this repository: issue triage, implementation, tests, CI, documentation, release and session recovery. Read before any repository operation.
 ---
 
-# GitHub Project Phase Delivery
+# GitHub Project Delivery Skill
 
-## Mandatory source of truth
+## When to use
+Use this Skill for every task in this repository: bug fixes, features, audits, tests, CI, documentation, release, PR review and continuation after interruption.
 
-At the start of every session, before any GitHub maintenance or code change, read in this exact order:
-1. `AGENTS.md` — repository-wide rules and mandatory source-of-truth sequence.
-2. `.github/skills/github-project-phase-delivery/SKILL.md` — this reusable procedure; reread the current branch version if it changed.
-3. `docs/PLAN.md` from its opening session-start protocol through the final handoff — mandatory rules, executable tasks, current phase and exact next action.
-4. `docs/MASTER_ROADMAP.md` — complete product scope and acceptance criteria.
-5. `docs/PROJECT_STATUS.md` — verified implementation and known risks.
-6. `docs/FEATURES.md` — actual feature state.
-7. `docs/ARCHITECTURE.md` — architecture and boundaries.
-8. `docs/BUILD_AND_TEST.md` — reproducible commands and CI evidence.
-9. Relevant source files, callers, persistence/backup paths and tests.
+## Authority and conflict resolution
+1. Platform safety/security requirements.
+2. AGENTS.md: repository-wide non-negotiable rules.
+3. This Skill: operational procedure.
+4. docs/PLAN.md: live task state, priorities and next action.
+5. Product/technical documents and source code.
+6. GitHub Actions, tests and PR state: evidence of what actually passed.
 
-The opening section of `docs/PLAN.md` is the permanent reminder for this sequence. In the first progress report of each session, explicitly confirm that both `AGENTS.md` and this Skill were read in the current session.
+When references disagree, do not choose silently. Inspect source and current CI, record the discrepancy in Plan, then reconcile affected documents. A chat summary never overrides repository evidence.
 
-Do not trust a previous chat summary over the current repository, commit history, PR state or Actions results. If documents conflict, inspect source, tests and the latest CI evidence, then reconcile the documents in the same branch.
+## Session bootstrap (before editing)
+1. Confirm repository, default branch/head and working branch.
+2. Inspect relevant open PRs, exact head SHA, changed files, reviews and required Actions checks.
+3. Inspect latest relevant Actions runs, jobs, failed steps and logs. A run for an older SHA is not evidence for the current head.
+4. Read AGENTS.md, this Skill, and docs/PLAN.md from its opening rules through the latest handoff.
+5. Read relevant sections of MASTER_ROADMAP.md, PROJECT_STATUS.md, FEATURES.md, ARCHITECTURE.md and BUILD_AND_TEST.md; read full documents when task scope requires it.
+6. Discover actual repository Skills/instructions from the tree: .github/skills/**/SKILL.md and .github/instructions/**. Read relevant Skills in full. Update .github/skills/README.md when inventory changes.
+7. Select the first actionable Plan task. If missing, add a stable task ID, priority, scope, acceptance criteria, affected paths, dependencies and validation before implementation.
+8. Inspect relevant source, callers, persistence, backup/migration paths and tests before editing.
 
-## User authorization and working autonomy
+In the first user-facing report, briefly confirm AGENTS and the relevant Skill were read in this session. Do not paste documents into chat.
 
-The repository owner has explicitly authorized the agent to perform repository work without routine approval: create/edit/delete files, write code and tests, create branches and commits, update plans and documentation, create PRs, merge after all required checks pass, build APKs, and publish appropriate preview/prerelease packages.
+## Task execution loop
+1. Baseline: run relevant tests before editing when practical; record exact commands/results.
+2. Plan: ensure acceptance criteria and validation are explicit in Plan.
+3. Implement: make the smallest coherent change satisfying the full scope. Preserve behavior and user data; avoid unrelated refactors.
+4. Validate: run targeted/regression tests, static checks and Android/Web builds appropriate to changed paths. Inspect failures to root cause and rerun after fixes.
+5. Evidence: record PASS/FAIL/SKIPPED honestly, exact commit/head SHA, workflow run IDs and limitations. A skipped/unavailable test is never PASS.
+6. Commit: update Plan and affected docs, then create a descriptive atomic commit on a topic branch. Never commit directly to main.
+7. Report: immediately send a concise Persian report for each completed user-level task: outcome, commit, tests/CI, PR and limitations.
+8. Continue without waiting unless blocked by missing credentials, destructive/irreversible choice or genuine product decision.
 
-Do not ask for screenshots or routine permission when repository contents, CI logs and connected GitHub operations provide the needed evidence. Ask only when a genuinely irreversible product/business choice, missing credential, or decision outside the granted scope blocks safe progress. Never invent credentials or bypass security controls.
+### Task sizing and checkpoints
+- A task is one independently verifiable deliverable, not one tool call or one edited file.
+- Split large work by independently testable outcomes; preserve all acceptance criteria and dependencies.
+- Checkpoint before long/high-risk operations and after meaningful completed units. Do not create noisy commits after every read or tiny edit.
+- Prefer one coherent commit for a tightly coupled documentation batch; avoid one commit per file when a single atomic commit is possible.
+- Keep commits reviewable/revertible; use feat:, fix:, test:, ci:, docs: or refactor: prefixes.
+- Batch independent reads and safe tests. Never parallelize conflicting writes or dependent Git ref updates.
+- Keep chat compact: no full-file dumps, giant diffs or raw long logs. Store detailed evidence in repository docs or Actions.
 
-## Session-start protocol
+## Reporting and documentation cadence
+- Report after every completed user-level task; do not report every tiny substep.
+- After every three completed tasks, or immediately after a phase completes (whichever comes first), reconcile affected canonical docs before starting another task.
+- Review Plan, Master Roadmap, Project Status, Features, Architecture, Build/Test, README language variants, Changelog, release notes, data model, user guide, privacy and affected workflows. Update documents whose claims are affected; record why inspected documents remain unchanged.
+- The three-task counter is cumulative across branches/subtasks in the same work stream.
+- At phase completion, send a separate phase report with merge/main CI and release evidence.
 
-1. Read the default branch head and repository metadata.
-2. Inspect open and recently closed PRs; confirm whether each relevant PR was merged.
-3. Inspect the latest workflow runs, jobs, failed steps, logs, artifacts and commit SHAs.
-4. Read the current Plan handoff and select its exact next task.
-5. If a required task is missing, add its acceptance criteria to `docs/PLAN.md` before implementation.
-6. Inspect actual source, callers, persistence, backup/restore and tests before changing code.
+## Git, PR and CI gates
+- Use a dedicated topic branch; never push directly to main.
+- Include summary, scope, tests, risks and expected checks in the PR.
+- Before merge, verify required checks on the latest exact PR head SHA. Inspect failing job/step/log.
+- Merge only when required checks pass and no blocking review remains. After merge, verify merge SHA and main workflows.
+- Do not claim tests/build/release/device QA succeeded without direct evidence. Never tie an artifact/checksum to a different source SHA.
 
-## Plan-first, commit-as-you-go rules
+## Product safety
+- Never place, close, modify or automate MT5 orders/positions; never request broker credentials.
+- Never commit secrets, keystores, tokens, passwords or sensitive user data.
+- Schema changes require migration, backward-compatibility and backup/restore tests.
+- Preserve local-first/offline behavior unless explicitly changed in the approved Plan.
+- Validate imports, Native bridge inputs and WebView origins.
+- A reminder does not prove an activity was completed.
+- Do not claim physical-device QA from source review or emulator-only checks.
 
-- `docs/PLAN.md` is the executable task board, not an informal summary.
-- No work outside the Plan: add the task first, then implement it.
-- Work on a dedicated topic branch. Never commit directly to `main`.
-- Make small, atomic commits with conventional prefixes: `feat:`, `fix:`, `test:`, `ci:`, `docs:`, `refactor:`.
-- Run the relevant tests before editing when possible and again after each meaningful change.
-- Immediately after completing each task, tick its checkbox, record test/CI evidence and commit the Plan update. Do not defer Plan maintenance until the end of a session.
-- Do not mark work complete based on code inspection alone; require executed tests or explicitly record why execution is unavailable.
-- On failure, inspect the exact workflow, job, step and full log; determine the root cause, fix it and rerun. Never label every red build as a compiler failure.
-- Do not leave uncommitted work or undocumented partial work.
+## Phase and release gate
+A phase is complete only when acceptance criteria are met, required tests and PR checks pass on final head, PR is merged, main CI is verified, affected docs are synchronized and required preview evidence is recorded.
+- Preview APKs are unsigned Debug/test builds, never production-signed releases.
+- Use 0.<phase>.0-preview.<sequence> and v0.<phase>.0-preview.<sequence>; never overwrite a published tag.
+- Publish only from verified main after required checks pass. Record source SHA, run ID, artifact/release URL and SHA-256.
+- Signed production release remains a separate controlled workflow using GitHub Actions Secrets.
 
-## Progress reporting and continuous plan reconciliation
+## Recovery after chat/app interruption
+1. Do not assume work continued in the background.
+2. Reopen repository and inspect branch heads, PR, latest commits and Actions.
+3. Read AGENTS, this Skill and latest Plan handoff again.
+4. Resume the first incomplete acceptance criterion from the latest committed checkpoint.
+5. Do not repeat completed work; do not trust uncommitted chat-only progress.
+6. Update handoff with exact state before ending.
 
-- **After every genuinely completed task**, immediately send the user a concise Persian report before proceeding. Include task result, commit SHA, tests/CI evidence, PR state and unresolved limitations. Never leave completed work unreported.
-- After every **three genuinely completed tasks**, send a consolidated progress report with the three task names, commit IDs, test/CI state and the next task. Continue immediately without waiting for a reply.
-- Send a separate report after each completed phase, including PR/merge, main-branch CI, preview release URL, APK checksum and known limitations.
-- The per-task report does not replace the three-task consolidated report; both are required at their respective boundaries.
-- At the start of every continuation, reconcile open Plan tasks against the Master Roadmap, current source, tests, PRs and Actions. Correct stale or inaccurate task status before proceeding.
-- Every newly discovered defect, limitation or technical debt must be written into the relevant technical document and converted into an actionable Plan task with acceptance criteria, affected paths and validation steps.
-- Do not claim autonomous timed/background notifications; progress reports are emitted at task, three-task and phase boundaries during active work. Continue without user input unless a real blocker, missing secret, or irreversible product decision requires it.
+## Definition of done
+A task is done only when implementation, relevant validation, Plan status/evidence, affected documentation and commit are complete. A phase is not done until its PR is merged, main is verified and required preview evidence is recorded.
 
-## Documentation synchronization after three tasks or a phase
+## Verified Skill inventory
+The canonical inventory and discovery instructions are in .github/skills/README.md. Never invent a Skill or claim a capability is a repository Skill unless its file exists and has been read.
 
-After every **three completed tasks OR completion of any phase, whichever occurs first**, perform a full documentation synchronization before beginning the next task. Review and reconcile all canonical project documents, not only the Plan: `docs/PLAN.md`, `docs/MASTER_ROADMAP.md`, `docs/PROJECT_STATUS.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, `docs/BUILD_AND_TEST.md`, root `README.md` and language variants, `CHANGELOG.md`, release notes, data-model/user-guide/privacy docs and affected technical/workflow docs. Update every document whose claims are affected; explicitly record why an inspected document needs no change when appropriate. Verify feature states, checkboxes, test counts, current commit/PR SHAs, Actions run/job/artifact IDs, version numbers, checksums and URLs against live repository evidence. Commit this documentation pass and report its commit SHA and the documents reviewed/updated.
-
-The three-task threshold is cumulative within the active work stream and must not be reset merely because the agent changed files, branches or subtasks.
-
-## Phase completion and release policy
-
-A phase is complete only when:
-1. Every acceptance criterion in the Master Roadmap has an executable Plan item.
-2. Implementation and regression tests pass.
-3. Required CI workflows pass on the final PR head.
-4. The PR is merged and the resulting `main` commit is verified.
-5. `PLAN.md`, `PROJECT_STATUS.md`, `FEATURES.md`, `ARCHITECTURE.md`, `BUILD_AND_TEST.md`, `README.md` and relevant release notes are reconciled.
-6. A versioned build has been produced and its exact source SHA, version, workflow run, artifact/release URL, checksum and validation state are recorded.
-
-At each completed phase, publish a **GitHub prerelease** containing an installable Debug APK unless the phase changes release-critical signing/build infrastructure. Debug APKs are unsigned and must be clearly labelled preview/test builds; never describe them as production-signed releases. The signed production Release remains a separate controlled workflow and requires valid GitHub Actions Secrets. Never commit keystores or secrets.
-
-Use the phase release naming convention:
-- Android `versionName`: `0.<phase>.0-preview.<sequence>`
-- GitHub prerelease tag: `v0.<phase>.0-preview.<sequence>`
-- Increase the sequence for another preview of the same phase; do not overwrite a published version.
-- Increment the next phase version only after the previous phase is complete.
-- Release only from a verified `main` commit after required tests pass.
-- The preview workflow must build, run the full JavaScript test suite, upload the APK, calculate SHA-256, and publish the APK as a GitHub prerelease.
-- If the release workflow or publication fails, keep the phase open and record the exact failure and next action.
-
-## PR, merge and main verification
-
-- Open a PR for integration and include summary, tests, risks, and exact CI expectations.
-- Merge only when all required checks for the latest head SHA are green.
-- After merge, verify the PR merge SHA and inspect workflows triggered on `main`.
-- Confirm that normal push/PR validation does not depend on signing secrets.
-- Keep artifacts associated with their exact source commit; do not cite an artifact from a different head as proof for the current one.
-
-## Documentation and handoff
-
-After each completed phase, update all relevant project documents, feature states, architecture notes, test instructions, README and changelog/release notes. Remove stale claims, incorrect test counts and outdated run IDs.
-
-Before ending any session, update the handoff at the end of `docs/PLAN.md` with:
-- current branch and latest commit SHA;
-- phase/task in progress;
-- PR URL, state, merge SHA if applicable;
-- files changed;
-- exact test commands and results;
-- workflow run/job/artifact/release IDs and SHA-256;
-- unresolved risks/blockers;
-- one exact next task, with file/function and acceptance criteria.
-
-## Safety and product constraints
-
-- Never place, close, modify or automate MT5 orders or positions.
-- Never request broker credentials.
-- Never expose secrets in code, logs, commits, artifacts or documentation.
-- Preserve user data; schema changes require migration plus backup/restore tests.
-- A reminder is not evidence that an activity was completed.
-- Preserve local-first/offline behavior unless the product Plan explicitly changes.
-- Validate imported data and Native bridge inputs; restrict WebView origins and bridge exposure.
-- Do not claim device QA unless a real device/emulator test was run and recorded.
-- Keep Persian-first RTL, mobile-first accessibility and touch targets.
-
-## Definition of done for every task
-
-A task is done only when its implementation, tests, Plan checkbox, evidence, documentation impact and commit are all complete. A phase is not done until the versioned preview release is published and the release record is committed.
+## Risk-based validation (avoid redundant test load)
+Select validation from changed paths, behavior and risk. Documentation-only changes need diff/Markdown/link review, not app builds. Isolated logic uses its focused unit suite; module/UI changes use directly affected checks; storage/schema changes require compatibility and recovery validation; cross-module, high-risk and release changes use the required integration/release gates.
+- Start with the narrowest relevant check; expand only when required by scope or evidence.
+- Do not rerun unchanged passing checks on the same SHA/environment.
+- Avoid repeated full builds/suites, duplicate scanners, parallel heavy builds and blind flaky-test retries.
+- After failure, inspect job/step/log, classify root cause, fix it, then run only the proof needed.
+- Required PR checks and branch protection are not waived.
+- Record command/workflow, exact SHA, run ID and PASS/FAIL/SKIPPED. Skipped is never PASS.

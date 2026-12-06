@@ -299,3 +299,63 @@ PR: https://github.com/kian-irani/trader-apk-project/pull/42 — HEAD 65f7c59c80
 | CodeQL Security Analysis | 47597263067 | PASS |
 
 این نتایج فقط CI روی commit فوق را اثبات می‌کنند. نصب/ارتقای APK، back navigation، تعامل RTL و حفظ داده روی Samsung Galaxy A53 هنوز Device QA نشده‌اند. تا ثبت تست دستگاه، از این CI به‌عنوان شواهد QA فیزیکی یا مجوز انتشار Preview استفاده نشود.
+
+
+## ChatGPT client freeze/crash mitigation during repository work
+
+This section concerns the development workflow, not the Trader Journal runtime.
+
+- Keep each user-facing progress report compact; avoid printing full source files, large diffs, full CI logs or repeating earlier reports.
+- Store durable details in Plan, technical docs, commits and Actions logs. Record the exact commit SHA and test/run identifiers at each checkpoint.
+- For a long task, complete a small independently verifiable unit, commit it, update the handoff, then continue. Do not stop or omit required tests merely to reduce response size.
+- If the ChatGPT mobile app freezes/closes, reopen the project and resume from the latest committed branch/Plan handoff. Do not assume an interrupted response continued executing.
+- If the app itself remains unstable, OpenAI's current guidance is to restart the app, update it, check service status, compare behavior on web and another network, and reinstall only if the issue persists. See [mobile app troubleshooting](https://help.openai.com/en/articles/7910461-troubleshooting-chatgpt-mobile-app) and [error-message troubleshooting](https://help.openai.com/en/articles/7996703-troubleshooting-chatgpt-error-messages). These steps do not replace repository checkpoints.
+- No test result, build, PR merge or release may be inferred from a checkpoint; only recorded execution evidence counts.
+
+## Agent workflow and session recovery
+- Repository rules: AGENTS.md.
+- Operational workflow: [docs/AGENT_OPERATIONS.md](AGENT_OPERATIONS.md).
+- Delivery Skill: [.github/skills/github-project-phase-delivery/SKILL.md](../.github/skills/github-project-phase-delivery/SKILL.md).
+- Skill inventory: [.github/skills/README.md](../.github/skills/README.md).
+- Before repository work, inspect the current PR head and Actions runs; a successful run for an older SHA is not proof for the current head.
+- Use task-sized checkpoints and one atomic commit for a coherent documentation batch. Keep full logs/diffs in GitHub rather than chat.
+- On interruption, resume from the latest committed Plan handoff. Never assume background execution continued.
+- For instruction-only changes, read back changed files, verify relative links and require relevant PR checks. Do not claim app runtime/device tests unless actually run.
+
+
+## Risk-based test selection (mandatory)
+Testing is selected by changed behavior and risk. The objective is sufficient coverage with minimum redundant execution, not maximum test count.
+
+| Change scope | Minimum appropriate validation |
+|---|---|
+| Documentation, comments, copy or links | Diff review, Markdown/relative-link checks; no app build or runtime suite |
+| Isolated JS/Java/Kotlin logic | Direct unit/parser suite plus relevant boundary cases |
+| UI/CSS/HTML | Relevant structural/static/UI checks; run app build only if build/integration inputs changed |
+| One module or user flow | Module suite and the directly affected integration path |
+| Storage/schema/backup/restore | Migration compatibility, old-data preservation, rollback/recovery and import validation |
+| Android permissions/alarms/notifications | Manifest/API compatibility and affected scheduling/permission behavior |
+| Gradle/workflow/dependency | Validate the changed configuration and the corresponding CI job |
+| Cross-module/high-risk/release | Required integration and release gates once on the final candidate SHA |
+
+### Anti-over-testing rules
+- Identify the risk covered before invoking a test.
+- Start with the narrowest relevant test and expand only when required by scope or evidence.
+- Do not rerun an unchanged passing test on the same SHA and environment.
+- Do not run full Android clean builds or every JS suite after documentation-only or isolated unrelated changes.
+- Avoid duplicate scanners and simultaneous resource-heavy builds.
+- After failure, inspect the exact job, step and logs; classify code/environment/infrastructure; fix root cause; rerun only the necessary proof.
+- Do not retry flaky tests indefinitely to obtain a green result. Track and fix flakiness.
+- Required PR workflows and branch-protection checks remain mandatory; this policy does not bypass them.
+- Record command/workflow, exact SHA, run ID, outcome and any skipped validation. SKIPPED/unavailable is not PASS.
+- Device QA is only claimed after actual device/emulator execution.
+
+### Efficient validation sequence
+1. Inspect diff and changed paths.
+2. Map changed paths to the smallest relevant test/check.
+3. Reuse valid evidence only when code, environment, dependencies and configuration are unchanged and the evidence belongs to the exact SHA being assessed.
+4. Run targeted validation.
+5. Expand to integration/build/release checks only for cross-module, high-risk or release-bound changes.
+6. On failure, diagnose logs before any retry.
+7. Record evidence in Plan and the relevant task/PR.
+
+The repository's required PR CI currently includes JavaScript Tests, Android Debug Build and CodeQL; additional workflows apply where configured by path/event. A successful check must belong to the exact PR head SHA.

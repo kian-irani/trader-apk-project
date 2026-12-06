@@ -1,0 +1,77 @@
+# Agent Operations — single operational reference
+
+This document defines the practical workflow shared by repository agents. It complements the repository-wide constraints in AGENTS.md and the delivery recipe in the GitHub Project Delivery Skill.
+
+## Authority and conflict resolution
+Apply platform safety/security constraints first, then AGENTS.md, then the relevant Skill, then live task state in docs/PLAN.md. Product documents describe intended behavior; source, tests and current Actions are evidence of actual behavior. If sources conflict, inspect evidence, record the conflict and reconcile affected documents. Never silently choose the convenient instruction.
+
+## Session startup
+- Confirm repository, default branch, topic branch and current commit.
+- Inspect relevant open PRs, exact head SHAs, changed files, reviews and required checks.
+- Inspect current Actions runs/jobs and failure logs; stale-SHA success is not current evidence.
+- Read AGENTS, relevant Skill and Plan handoff; inspect other product docs based on task scope.
+- Discover actual repository Skills and instruction files. Read relevant Skills in full; maintain the inventory.
+- Select the first actionable Plan task. Add missing acceptance criteria before implementation.
+
+## Work unit contract
+Each user-level task must have a stable ID/priority, scope and exclusions, objective acceptance criteria, affected paths/dependencies, exact validation, evidence/commit SHA and remaining limitations.
+Use TODO, IN_PROGRESS, BLOCKED and DONE consistently. DONE requires all acceptance criteria and validation. If validation cannot run, leave open or BLOCKED and explain why.
+
+## Efficient execution
+- A task is a verifiable outcome, not a tool call or file edit.
+- Split broad work into deliverables with clear dependencies; never reduce scope.
+- Batch independent reads and safe tests. Serialize dependent writes and Git ref updates.
+- Prefer one atomic commit for a coherent set of related files instead of one commit per file.
+- Checkpoint before long/high-risk work and after each meaningful completed deliverable; avoid noisy checkpoints after every command.
+- Keep user-facing reports compact. Put full logs, audit tables and large diffs in GitHub files/Actions.
+- Do not paste whole source files or documents into chat unless explicitly requested.
+- Continue after checkpointing. Stop only when complete, explicitly asked to stop or genuinely blocked.
+
+## Validation and evidence
+- Run baseline tests before changes when practical and relevant tests after changes.
+- Choose validation by impact: JS tests/static checks; Android unit tests/Debug APK; PWA validation; CodeQL/actionlint; device QA only on a real device/emulator.
+- Record command/workflow, exact SHA, run ID and PASS/FAIL/SKIPPED. Missing runs or runs for another SHA are not PASS.
+- For failures, inspect job, step and logs, fix root cause and rerun. Keep task open until required validation passes.
+- Never infer runtime behavior from documentation alone.
+
+## Progress reporting
+- Immediately after each completed user-level task, send a concise Persian report with outcome, commit SHA, validation, PR state and limitations.
+- After three completed tasks or a phase, whichever comes first, synchronize all affected canonical documents before proceeding.
+- Phase reports additionally include merge SHA, main CI, preview URL and checksum where applicable.
+- No scheduled/background progress is implied. Reports occur only while the agent is actively working.
+
+## Session recovery
+The latest committed handoff in docs/PLAN.md is the recovery pointer. It must include branch and exact latest commit SHA; active task and incomplete criteria; PR URL/state/head SHA; changed paths and commits; tests and Actions results with SHA/run IDs; blockers and skipped validations; and one precise next action.
+After interruption, inspect live GitHub state first, reread AGENTS/Skill/Plan and resume the first incomplete criterion. Do not assume work continued after disconnect or redo committed work.
+
+## Skill discovery and invocation
+- Discover files under .github/skills/**/SKILL.md and .github/instructions/** from the actual repository tree.
+- Read the relevant Skill in full before the task. The verified delivery Skill is .github/skills/github-project-phase-delivery/SKILL.md.
+- A Skill is operational guidance read by the agent; do not claim a runtime auto-loader exists unless configured and tested.
+- Update .github/skills/README.md whenever inventory or invocation guidance changes.
+
+## Release and product safety
+Follow detailed release, privacy, MT5 and data-preservation requirements in AGENTS and the delivery Skill. Never expose secrets, automate MT5 orders, lose user data or claim unperformed QA.
+
+## Risk-based validation and test-efficiency policy
+The goal is sufficient risk coverage, not maximum test volume. Before each validation command, identify the changed behavior and the risk the command covers.
+- Documentation-only edits: inspect diff, Markdown and changed relative links; do not run app tests/builds.
+- Isolated logic: run the smallest relevant unit suite and important boundary cases.
+- UI or module changes: run the directly affected static/UI/module checks; build only when build inputs or integration paths changed.
+- Persistence, schema, backup or restore changes: validate migration compatibility, rollback/recovery and data preservation.
+- Permission, alarm or notification changes: validate the affected manifest/API-level behavior and scheduling path.
+- Workflow/build/dependency changes: validate the changed workflow/configuration and its directly affected job.
+- Broad architecture, release or high-risk changes: run the required integration/release suite once at the appropriate gate.
+Do not rerun an unchanged passing test on the same code/environment. Do not repeat full builds or full suites after small unrelated edits. Avoid duplicate scanners, concurrent resource-heavy builds, and retry loops. After a failure, inspect the failed job/step/log, classify code vs environment/infrastructure, fix root cause, then run only the validation needed to prove the fix. Flaky tests must be diagnosed, not blindly retried until green.
+This policy does not waive required PR checks or branch protection. Record command/workflow, exact SHA, run ID and PASS/FAIL/SKIPPED. Skipped/unavailable is never PASS. Device QA requires an actual device/emulator execution and must be labelled accurately.
+
+## Repository-wide quality and safety guardrails
+- Preserve user changes and inspect the working tree before editing.
+- Never commit directly to main; use a topic branch and coherent atomic commits.
+- Inspect callers, persistence, backup/restore and migration paths before changing shared behavior.
+- Do not introduce unnecessary dependencies, permissions, services, abstractions or broad refactors.
+- Keep MT5 integration read-only; never place, modify or close broker orders/positions or request broker credentials.
+- Protect secrets and personal data; validate imports, Native bridge inputs and WebView origins.
+- For data-destructive work, define backup, migration and recovery before implementation.
+- Distinguish source inspection, emulator validation and physical-device QA.
+- Keep user-facing reports compact; retain detailed logs and evidence in the repository.

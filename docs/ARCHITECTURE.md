@@ -112,3 +112,8 @@
 PR #42 لایه presentation بومی را در کنار WebView معرفی می‌کند: Native toolbar، Bottom Navigation پنج‌مقصدی و overview screenهای بومی برای Home، Planner، Checklist، Trading و Reports. این صفحات از snapshotهای محدود داده استفاده می‌کنند. عملیات تکمیل Planner/Checklist به مسیر ذخیره‌سازی موجود در WebView متصل می‌شود؛ UI در صورت شکست write باید وضعیت را rollback کند. فرم Native ترید صرفاً یک رکورد دستی ژورنال ایجاد می‌کند و به API سفارش/پوزیشن MT5 متصل نیست.
 
 این الگو یک مهاجرت تدریجی Hybrid است، نه جایگزینی کامل WebView. CRUD کامل، ویرایش معامله و تصویر و بعضی زیرصفحه‌ها فعلاً در WebView باقی می‌مانند. PR #42 هنوز ادغام نشده است؛ HEAD آن 65f7c59c80316f13ac53263f83bf7a3916e55863 و چهار CI آن موفق‌اند. بررسی چرخه‌عمر Activity، back navigation، حفظ داده در نصب/ارتقا و تعامل واقعی RTL روی دستگاه باید در QA مالک محصول تکمیل شود.
+
+
+## Operational architecture: recoverable agent execution
+
+Repository maintenance follows RTEP. The durable state is GitHub (topic branch, atomic commits, Plan, technical docs, PR and Actions evidence); the chat is an interaction/reporting surface, not the task database or a background worker. Task state transitions are: planned → in progress → checkpointed/committed → validated → completed, with blockers and skipped tests explicitly represented. On reconnect, the agent rehydrates state from the repository and resumes the first incomplete acceptance criterion. Detailed logs and large artifacts stay in GitHub Actions or repository documents; user-facing reports contain only concise status and links. This is an operational workflow, not an application runtime feature.
