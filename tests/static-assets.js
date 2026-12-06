@@ -117,6 +117,9 @@ const webStore = fs.readFileSync('web/workout-store.js', 'utf8');
 const androidStore = fs.readFileSync('app/src/main/assets/workout-store.js', 'utf8');
 const webUi = fs.readFileSync('web/workout-ui.js', 'utf8');
 const androidUi = fs.readFileSync('app/src/main/assets/workout-ui.js', 'utf8');
+const webSw = fs.readFileSync('web/sw.js', 'utf8');
+const androidSw = fs.readFileSync('app/src/main/assets/sw.js', 'utf8');
+const syncScript = fs.readFileSync('scripts/sync_web_to_android.py', 'utf8');
 assert.ok(webHtml.indexOf('src="workout-store.js"') < webHtml.indexOf('src="workout-ui.js"'), 'workout store must load before workout UI');
 assert.match(webHtml, /store:window\.WorkoutStore,storage:window\.localStorage/, 'workout UI must receive the validated repository and localStorage');
 assert.match(webUi, /Store=deps\.store\|\|root\.WorkoutStore/, 'workout UI must resolve the injected WorkoutStore');
@@ -135,9 +138,6 @@ assert.match(syncScript, /"workout-store\.js"/, 'canonical-to-Android sync list 
 // window.confirm, which is not implemented by the Android WebChromeClient.
 const webBackup = fs.readFileSync('web/backup.js', 'utf8');
 const androidBackup = fs.readFileSync('app/src/main/assets/backup.js', 'utf8');
-const webSw = fs.readFileSync('web/sw.js', 'utf8');
-const androidSw = fs.readFileSync('app/src/main/assets/sw.js', 'utf8');
-const syncScript = fs.readFileSync('scripts/sync_web_to_android.py', 'utf8');
 assert.ok(webHtml.indexOf('src="workout-store.js"') < webHtml.indexOf('src="backup.js"'), 'workout store must load before backup module');
 assert.ok(webHtml.indexOf('src="backup.js"') < webHtml.indexOf('src="workout-ui.js"'), 'backup module must load before app initialization');
 assert.match(webHtml, /Backup\.restore\(localStorage,pendingBackup,backupModels\)/, 'restore UI must use the backup engine');
