@@ -20,6 +20,7 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
             preferences[onboardingKey] = updated.hasCompletedOnboarding
             preferences[timezoneKey] = updated.timezoneId
             preferences[localeKey] = updated.localeTag
+            preferences[unitsKey] = updated.unitsSystem
             preferences[themeKey] = updated.themeMode
             preferences[symbolKey] = updated.primarySymbol
             preferences[brokerOffsetKey] = updated.brokerUtcOffsetHours
@@ -33,6 +34,7 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
 private val onboardingKey = booleanPreferencesKey("onboarding_complete")
 private val timezoneKey = stringPreferencesKey("timezone_id")
 private val localeKey = stringPreferencesKey("locale_tag")
+private val unitsKey = stringPreferencesKey("units_system")
 private val themeKey = stringPreferencesKey("theme_mode")
 private val symbolKey = stringPreferencesKey("primary_symbol")
 private val brokerOffsetKey = intPreferencesKey("broker_utc_offset_hours")
@@ -44,6 +46,7 @@ private fun Preferences.toAppSettings() = AppSettings(
     hasCompletedOnboarding = this[onboardingKey] ?: false,
     timezoneId = this[timezoneKey] ?: "Asia/Tehran",
     localeTag = this[localeKey] ?: "fa-IR",
+    unitsSystem = this[unitsKey] ?: "metric",
     themeMode = this[themeKey] ?: "system",
     primarySymbol = this[symbolKey] ?: "XAUUSD",
     brokerUtcOffsetHours = this[brokerOffsetKey] ?: 2,
