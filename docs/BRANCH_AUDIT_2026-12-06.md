@@ -6,7 +6,7 @@
 - Default/canonical branch: `main`
 - Snapshot SHA: `629ce6d88a88f34de746b7aad4b7e522da706492`
 - Branch refs مشاهده‌شده: ۴۱ مورد شامل main؛ ۴۰ Branch غیر از main.
-- Pull Request باز: صفر.
+- Pull Request باز در لحظه Snapshot: صفر؛ PR #57 پس از ثبت Snapshot برای تحویل همین ممیزی ایجاد شد.
 - PR #55 ادغام شده؛ PR #42 و #23 بسته و ادغام‌نشده‌اند.
 - Branch protection برای main در API برابر `protected=false` بود.
 - مقایسه `main...branch`: هفت Branch با `ahead_by=0` و سی‌وسه Branch با `ahead_by>0`/ancestry-diverged.

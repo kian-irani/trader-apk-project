@@ -11,7 +11,7 @@
 - **NATIVE-01:** Done؛ تصمیم معماری در [ADR-0001](adr/ADR-0001-native-android-architecture.md).
 - **NATIVE-02:** Done؛ Wrapper، Compose foundation، RTL theme، navigation shell، سه JUnit route test و CI wrapper-based روی main.
 - **تسک بعدی:** NATIVE-04 (P0)؛ Domain/Room/DataStore/Repository. NATIVE-03 به آن وابسته است تا Settings از ابتدا persistence معتبر داشته باشد.
-- **PRها:** صفر PR باز. PR #55 ادغام شده؛ PR #42 و #23 بسته و ادغام‌نشده‌اند و فقط مرجع بررسی انتخابی هستند.
+- **PRها:** PR #57 این همگام‌سازی مستندات را در حال بررسی دارد؛ PR #55 ادغام شده و PR #42 و #23 بسته و ادغام‌نشده‌اند و فقط مرجع بررسی انتخابی هستند.
 - **CI روی SHA دقیق main:** Android Debug #47664205296 PASS؛ JavaScript Tests #47664205302 PASS؛ CodeQL #47664205227 PASS برای Java/Kotlin و JavaScript/TypeScript.
 - **Branch hygiene:** ۴۰ Branch غیر از main ممیزی شدند؛ ۷ شاخه behind-only و ۳۳ شاخه ancestry-diverged. هیچ شاخه‌ای با ahead>0 بدون بازبینی حذف نمی‌شود. گزارش: [Branch Audit](BRANCH_AUDIT_2026-12-06.md).
 - **Branch protection:** در GitHub مقدار `main.protected=false` مشاهده شد؛ فعال‌سازی آن در GIT-05 نیازمند دسترسی Admin است.

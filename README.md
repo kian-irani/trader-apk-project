@@ -21,7 +21,7 @@
   <b>PLAN</b> → <b>REMIND</b> → <b>ACT</b> → <b>RECORD</b> → <b>REVIEW</b> → <b>IMPROVE</b>
 </p>
 
-The product target is a comprehensive **native Android application** with a Persian-first, RTL interface. `main` now launches a Native Jetpack Compose shell with five primary destinations and a Settings route; these screens are still placeholders. The legacy WebView Activity/assets remain as non-exported transition/reference code and will be retired after native feature parity in PHASE 29. Web/PWA is deferred.
+The product target is a comprehensive **native Android application** with a Persian-first, RTL interface. `main` now launches a Native Jetpack Compose shell with five primary destinations and a Settings route; these screens are still placeholders. The legacy WebView Activity remains non-exported; its assets remain as transition/reference code and will be retired after native feature parity in PHASE 29. Web/PWA is deferred.
 
 > **Project status:** Native product reset approved. There are no active users or operational data, so the Native data model can be designed cleanly without migration from experimental WebView storage. Existing Hybrid code is a reference only; reuse business logic only after audit and tests.
 
