@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- Added RTEP guidance for checkpointed, recoverable long-running repository work; concise chat reporting; and session recovery from committed GitHub state without reducing task scope.
+
+
 All notable project changes are recorded here. Preview builds are not production-signed releases.
 
 ## [0.26.0-preview.1] — 2026-12-05
