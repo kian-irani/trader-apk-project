@@ -210,3 +210,7 @@ undefined
 - Exact HEAD `14107bab29fc2c34595edf3ba6eb819738f49f8b`: JavaScript #47640258623, Web PWA #47640258630, Android Debug/JUnit/APK #47640258571, CodeQL #47640258577 — all PASS.
 - Test artifact #15983653065; SHA-256 `58dfa1bc13b05dc870c91312c1caae9c9f8b15379ed2c98a03731d25113ea1f3`; expires 2026-12-20. Not a Preview/Production release.
 - PR #42 remains open/unmerged. Physical-device QA remains pending. P1 #49 is partially complete; dedupe, reconnect replay, queue reliability and ambiguous event matching remain open.
+
+
+### Validation
+- HC-50 pagination/timezone hardening passed JavaScript Tests #47650218363, Android/JUnit #47650218287, Web PWA #47650218280 and CodeQL #47650218306 on SHA `3ca0497f5da5862da8b6ace14e9776340b1e34bf`. Debug APK artifact #15987577803 is for device testing only; Galaxy A53 QA remains pending.

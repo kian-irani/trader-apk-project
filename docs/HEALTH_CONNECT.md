@@ -30,3 +30,8 @@
 
 ## Physical-device QA still required
 On Samsung Galaxy A53 with Health Connect and a synced source app: grant/revoke READ_SLEEP; import a range with more than 100 sessions if available; check DST/cross-midnight records; verify counts and manual-record preservation; close/reopen during import and confirm no partial save.
+
+
+## Final CI evidence
+
+All four required workflows passed on SHA `3ca0497f5da5862da8b6ace14e9776340b1e34bf`: JavaScript #47650218363, Android/JUnit #47650218287, Web PWA #47650218280 and CodeQL #47650218306. APK artifact #15987577803 is an unsigned Debug test build (SHA-256 `746d715dbca0f2dcf4d67c6a54aaf980509f07f5ba18248b43da5662204fe667`). Physical Samsung Galaxy A53 QA remains required before release.

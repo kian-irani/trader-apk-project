@@ -203,3 +203,6 @@ CI on HEAD `e354f340...`: JavaScript, Android Debug, Web PWA and CodeQL all PASS
 - Start/end offsets determine local clock values independently; elapsed duration comes from epoch timestamps and remains correct across DST. Missing offsets and durations over 24 hours are rejected.
 - Duplicate IDs/exact intervals, overlaps and same-date conflicts are distinguished. Manual records remain authoritative; legacy entries are retained with a time-review warning.
 - Imported/duplicate/conflict/invalid counts appear in Native and Web Settings. Maximum 2,000 records per import; one primary sleep session per app date.
+
+
+- HC-50 Health Connect import hardening: implementation and exact-head CI verified on `3ca0497f5da5862da8b6ace14e9776340b1e34bf`; physical Galaxy A53 QA remains pending before release.

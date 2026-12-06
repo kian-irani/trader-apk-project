@@ -497,3 +497,13 @@ node tests/static-assets.js
 ```
 
 Exact-head CI and physical-device QA remain separate gates.
+
+
+## HC-50 final exact-head validation — 2026-12-06
+
+All required workflows passed on SHA `3ca0497f5da5862da8b6ace14e9776340b1e34bf`:
+- JavaScript Tests #47650218363 — PASS (includes all `tests/sleep.js` and static-assets checks).
+- Android Debug Build/JUnit #47650218287 — PASS (includes `HealthConnectPaginationTest`).
+- Web PWA Validation #47650218280 — PASS (Android/Web mirrors verified).
+- CodeQL Security Analysis #47650218306 — PASS (Java/Kotlin and JavaScript/TypeScript).
+- Debug APK artifact #15987577803; SHA-256 `746d715dbca0f2dcf4d67c6a54aaf980509f07f5ba18248b43da5662204fe667`; expires 2026-12-20. Test artifact only; no public release.

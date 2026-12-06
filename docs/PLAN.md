@@ -1262,7 +1262,7 @@ Final validated SHA: f968456b947b3c39871be8ba6834d8c301ef52a1.
 - [x] نتیجه و شمارش‌های import به هر دو رابط Native و Web منتقل می‌شوند؛ خطای فنی داخلی به UI نشت نمی‌کند.
 - [x] تست‌های pagination بیش از ۱۰۰ رکورد، token خالی/تکراری، شکست صفحه میانی، سقف، cancellation، permission revocation و timeout اضافه شدند.
 - [x] تست‌های offset مفقود، DST بهاره/پاییزه، cross-midnight، overlap، exact-interval duplicate، legacy review و حفظ رکورد دستی اضافه شدند.
-- [ ] اجرای نهایی JavaScript، JUnit/Android، Web PWA و CodeQL روی HEAD نهایی و ثبت نتایج.
+- [x] اجرای نهایی JavaScript، JUnit/Android، Web PWA و CodeQL روی SHA `3ca0497f5da5862da8b6ace14e9776340b1e34bf` موفق شد؛ run IDs در handoff نهایی ثبت شدند.
 - [x] مستندات Health Connect، Plan، Project Status، Features، Architecture، Build/Test، READMEها و Changelog متناسب با تغییر به‌روز شدند.
 
 ### فایل‌ها/وابستگی‌های هدف
@@ -1286,9 +1286,20 @@ Final validated SHA: f968456b947b3c39871be8ba6834d8c301ef52a1.
 
 ### HC-50 implementation checkpoint — 2026-12-06
 
-- Branch `feat/native-ux-finalization`; PR #42 remains open. Code checkpoint: `dbb2cb050943fc510daba64c8af2dec03ed957b3`.
+- Branch `feat/native-ux-finalization`; PR #42 remains open. Code checkpoint: `3ca0497f5da5862da8b6ace14e9776340b1e34bf`.
 - Bounded pagination: 100/page, 20 pages/2,000 records, 60-second timeout; null/empty token ends; repeated token, cap, provider failure, permission revocation or timeout aborts without partial import.
 - Start/end offsets map local clock values independently; actual duration uses epoch elapsed time. Missing offsets are invalid for new imports; legacy entries are retained with a review label. Max duration 24 hours.
 - Source-ID/exact-interval duplicates, overlaps and same-date conflicts are distinguished; manual entries are authoritative. Import counts appear in Native and Web Settings.
-- Kotlin/JUnit and JS/static tests added. Exact-head workflows queued: APK 47649764872; Web PWA 47649764905; CodeQL 47649764901; JavaScript 47649764931. Check conclusions before marking complete.
+- Kotlin/JUnit and JS/static tests added. Exact-head workflows on SHA `3ca0497f5da5862da8b6ace14e9776340b1e34bf`: JavaScript #47650218363 PASS; APK/JUnit #47650218287 PASS; Web PWA #47650218280 PASS; CodeQL #47650218306 PASS.
 - Galaxy A53 QA remains owner-only and pending. No Preview/Production release or merge while P0 #48 device QA remains open.
+
+
+### HC-50 final CI evidence — 2026-12-06
+
+- Final validated SHA: `3ca0497f5da5862da8b6ace14e9776340b1e34bf`.
+- JavaScript Tests #47650218363 — PASS.
+- Android Debug Build/JUnit #47650218287 — PASS.
+- Web PWA Validation #47650218280 — PASS.
+- CodeQL Security Analysis #47650218306 — PASS (Java/Kotlin and JavaScript/TypeScript).
+- APK artifact #15987577803 (`TraderJournal-APK`), SHA-256 `746d715dbca0f2dcf4d67c6a54aaf980509f07f5ba18248b43da5662204fe667`, expires 2026-12-20. Debug test artifact only.
+- HC-50 implementation and automated validation are complete. Keep issue #50 open until PR #42 is merged. Samsung Galaxy A53 QA remains pending; do not publish Preview/Production until P0 #48 device QA is resolved.

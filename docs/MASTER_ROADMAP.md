@@ -477,3 +477,8 @@ All development phases use the Resilient Task Execution Protocol (RTEP), documen
 ## P1 #49 — MT5 notification ingestion hardening
 
 Implementation includes exact package allowlisting, stable deal/order fingerprints, reconnect replay prevention, atomic queue/ledger persistence, non-destructive queue backpressure, visible persistence failure feedback, and conservative unique-candidate close/modify reconciliation. Required JavaScript, Android JUnit/Debug APK, Web PWA and CodeQL workflows passed on SHA e68c491ff24063f2325c5dd42f60d4b326d02edf. The follow-up unit test for commit result mapping also passed. All four required workflows passed on final SHA f968456b947b3c39871be8ba6834d8c301ef52a1.
+
+
+## HC-50 — Health Connect pagination and timezone-safe import
+
+Implementation and required CI are complete on SHA `3ca0497f5da5862da8b6ace14e9776340b1e34bf`: JavaScript #47650218363, Android/JUnit #47650218287, Web PWA #47650218280 and CodeQL #47650218306 all passed. Remaining gate is physical Galaxy A53 QA and PR #42 merge; no Preview/Production release before P0 #48 is closed.

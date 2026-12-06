@@ -394,4 +394,4 @@ Validated branch HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d`: JavaScript `47
 - Offset-aware start/end local time and epoch-derived duration preserve DST; missing offsets and sessions over 24 hours are invalid. Legacy offset-less entries are retained and visibly marked for review.
 - Source-ID/exact-interval duplicates, interval overlaps and same-date conflicts are distinguished. Manual entries are never overwritten.
 - Import counts appear in Native and Web Settings. Permission revocation during pagination is distinguished from transient read failures.
-- Kotlin/JUnit and JS/static tests are added. Exact-head CI and Galaxy A53 QA remain pending; no Preview/Production release is claimed.
+- Kotlin/JUnit and JS/static tests are added. All four required workflows passed on SHA 3ca0497f5da5862da8b6ace14e9776340b1e34bf (JS #47650218363, Android/JUnit #47650218287, Web PWA #47650218280, CodeQL #47650218306). Galaxy A53 QA remains pending; no Preview/Production release is claimed.
