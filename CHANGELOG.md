@@ -87,7 +87,7 @@ All notable project changes are recorded here. Preview builds are not production
 - Workout reminders and physical-device QA remain open.
 
 
-## Unreleased — Native Android UX (PR #42; not merged)
+## Historical — Native Android UX prototype (PR #42; closed unmerged)
 
 ### Added
 - Native Android toolbar and five-destination bottom navigation.
@@ -104,7 +104,7 @@ All notable project changes are recorded here. Preview builds are not production
 - CodeQL run 47597263067 — PASS.
 
 ### Notes
-- PR #42 remains open and is not merged.
+- PR #42 was closed without merge; its branch is retained only as historical reference and is not a release candidate.
 - Detailed CRUD, trade editing/images and some secondary screens remain in WebView.
 - Physical-device installation, upgrade and interaction QA are pending; no preview release is claimed.
 
