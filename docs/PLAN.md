@@ -1384,3 +1384,9 @@ Final validated SHA: f968456b947b3c39871be8ba6834d8c301ef52a1.
 **ریسک:** Data Integrity / P1؛ null نباید به صفر یا سود/زیان قطعی تبدیل شود.  
 **محدوده:** WebView journal form، Native bridge، analytics، CSV، Native Trading/Reports و تست‌های مستقیم؛ بدون تغییر Schema مخرب یا عملیات سفارش MT5.  
 **اقدام بعدی:** پیاده‌سازی قرارداد ذخیره‌سازی nullable و جداسازی closed/pending در همه محاسبات و نمایش‌ها.
+
+
+### P1-TRADE-51-03 validation note — 2026-12-06
+- Exact-head JS run `47655829197` reached all TradeRules unit cases successfully, including both Web and Android variants and pending-result filtering.
+- It failed at the newly added static assertion for the daily guard because the assertion searched for `const C=...`, while the actual declaration is `const T=today(),C=...`. This is a test matcher defect, not a runtime test failure.
+- Correction: assert the stable substring `C=TradeRules.closed(T)`; rerun the JS workflow on the next exact HEAD and continue with APK/CodeQL checks.
