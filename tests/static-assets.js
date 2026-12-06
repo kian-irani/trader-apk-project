@@ -655,6 +655,8 @@ assert.match(sleepModuleSource, /function mapHealthConnectSession\(/,
   'sleep import must have a pure timezone-aware mapping function');
 assert.match(sleepModuleSource, /new Date\(epochMs\+offsetSeconds\*1000\)/,
   'Health Connect local time must derive from the source record offset');
+assert.match(sleepModuleSource, /elapsedMs<60\*1000/,
+  'Health Connect must reject records shorter than one minute');
 assert.match(sleepModuleSource, /elapsedMs>24\*60\*60\*1000/,
   'Health Connect import must reject sessions longer than the documented limit');
 assert.match(sleepModuleSource, /x\.startEpochMs===entry\.startEpochMs&&x\.endEpochMs===entry\.endEpochMs/,
