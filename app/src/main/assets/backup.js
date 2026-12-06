@@ -4,7 +4,7 @@
   const JOURNAL_KEY='backupRestoreJournal';
   const WORKOUT_KEYS=['exercises','workoutPlans','workoutSessions'];
   const WORKOUT_ALL=WORKOUT_KEYS.concat(['workoutSchemaVersion']);
-  const KEY_PATTERN=/^(mt|journal|cfg|open|tp|nw|lp|rtc|tasks|taskOverrides|sleepLog|sleepSettings|habits|habitLog|rtst\\d{4}-\\d{2}-\\d{2}|c[12]|c[0345]\\d{4}-\\d\\d-\\d\\d|rtd\\d{4}-\\d\\d-\\d\\d|im\\d+_[01]|exercises|workoutPlans|workoutSessions|workoutSchemaVersion)$/;
+  const KEY_PATTERN=/^(mt|journal|cfg|open|tp|nw|lp|rtc|tasks|taskOverrides|sleepLog|sleepSettings|habits|habitLog|rtst\d{4}-\d{2}-\d{2}|c[12]|c[0345]\d{4}-\d\d-\d\d|rtd\d{4}-\d\d-\d\d|im\d+_[01]|exercises|workoutPlans|workoutSessions|workoutSchemaVersion)$/;
   const fail=(error,details)=>Object.assign({ok:false,error},details||{});
   function storageKeys(storage){
     const out=[];
@@ -30,9 +30,9 @@
     r=parse('tasks',false);if(!r.ok)return r;
     if(r.present&&(!Array.isArray(r.value)||!r.value.every(t=>models&&models.Planner&&models.Planner.normalizeTask(t,t&&t.id))))return fail('invalid_tasks');
     r=parse('taskOverrides',false);if(!r.ok)return r;
-    if(r.present&&(!r.value||Array.isArray(r.value)||typeof r.value!=='object'||!Object.entries(r.value).every(([day,v])=>/^\\d{4}-\\d{2}-\\d{2}$/.test(day)&&v&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).every(x=>x&&typeof x==='object'&&Number.isInteger(Number(x.start))&&Number(x.start)>=0&&Number(x.start)<=1439))))return fail('invalid_task_overrides');
+    if(r.present&&(!r.value||Array.isArray(r.value)||typeof r.value!=='object'||!Object.entries(r.value).every(([day,v])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&v&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).every(x=>x&&typeof x==='object'&&Number.isInteger(Number(x.start))&&Number(x.start)>=0&&Number(x.start)<=1439))))return fail('invalid_task_overrides');
     r=parse('sleepLog',false);if(!r.ok)return r;
-    if(r.present&&(!r.value||Array.isArray(r.value)||typeof r.value!=='object'||!Object.entries(r.value).every(([day,e])=>/^\\d{4}-\\d{2}-\\d{2}$/.test(day)&&models&&models.Sleep&&models.Sleep.normalizeEntry(e))))return fail('invalid_sleep_log');
+    if(r.present&&(!r.value||Array.isArray(r.value)||typeof r.value!=='object'||!Object.entries(r.value).every(([day,e])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&models&&models.Sleep&&models.Sleep.normalizeEntry(e))))return fail('invalid_sleep_log');
     r=parse('sleepSettings',false);if(!r.ok)return r;
     if(r.present&&(!r.value||Array.isArray(r.value)||typeof r.value!=='object'||! [0,15,30,45,60].includes(Number(r.value.bedReminder))))return fail('invalid_sleep_settings');
     r=parse('habits',false);if(!r.ok)return r;
