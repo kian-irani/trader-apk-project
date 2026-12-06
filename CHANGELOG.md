@@ -153,3 +153,21 @@ undefined
 ### Final Native Settings CI
 - Validated HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d`: JS `47634474345`, Android Debug `47634474376`, PWA `47634474346`, CodeQL `47634474322` — all PASS.
 - Test APK artifact `15981153297` expires 2026-12-20. Documentation-only record follows; no app code changed. No public Preview release; device QA pending.
+
+
+### Sleep form navigation and error-message hardening — open PR #42
+
+#### Fixed
+- Fixed the Native Settings > Sleep shortcut so it reveals editable WebView details before scrolling to the sleep form; the old path reset the detail state and left the form hidden behind Native Home.
+- Added static regression checks for the navigation state and sleep date/time/reminder/quality/notes/save/start/wake controls.
+- Replaced Health Connect exception text in user-facing status messages with fixed Persian recovery messages to avoid leaking internal provider details.
+
+#### Commits
+- Sleep navigation fix: `b26c571e49041fcb8142acea26883f43035b3f68`.
+- Sleep UI regression assertions: `cb3d2486d16de6ab42cadd126eee1f670816578a`.
+- Health Connect error hardening and regression test: `96c6c42594512b926e04c594ff9f2ca04180c11c` and `5da9f31388771d350a3f0d6da118a56fa31b99a0`.
+
+#### Validation status
+- Previous HEAD `e354f340...` passed JavaScript `47635919887`, Android Debug/JUnit/APK `47635919934`, Web PWA `47635919932` and CodeQL `47635919941`.
+- Those runs predate the sleep-navigation and static-test commits. Exact-head CI for the latest branch commit is still pending; no new APK or Preview release is claimed.
+- Physical-device QA remains pending.
