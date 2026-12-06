@@ -782,7 +782,7 @@ setHealthConnectAutoSync:enabled=>{
  $('healthConnectStatus').textContent=message;
  if(window.Native&&typeof Native.setHealthImportStatus==='function')Native.setHealthImportStatus(message);
  return true;
-},,saveTrade:p=>{
+},saveTrade:p=>{
  if(!p||typeof p!=='object'||Array.isArray(p)||EID||PI.some(Boolean)||EIM.some(Boolean))return false;
  const validNum=v=>typeof v==='number'&&Number.isFinite(v),validText=(v,max)=>typeof v==='string'&&v.length<=max;
  const emotions=['آرام','عجله','ترس','طمع','انتقام','خستگی'];
