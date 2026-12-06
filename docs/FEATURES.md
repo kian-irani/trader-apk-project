@@ -136,3 +136,5 @@
 | Reports navigation fix (PR #40) | ادغام‌شده در main | گروه «گزارش»، زیرصفحه «آمار»، H2های متمایز |
 
 | Native PR #33 main synchronization | انجام شد؛ PR همچنان Draft | شاخه Native اکنون WorkoutStore، Backup/Restore و اصلاح سربرگ‌ها را نیز دارد؛ CI روی head جدید و Device QA pending |
+
+| Native manual trade journal entry | پیاده‌سازی در شاخه PR؛ CI/Device QA pending | Native dialog با validation؛ ذخیره از مسیر TraderApp.saveTrade و handler فعلی sv.onclick؛ بدون ارسال سفارش MT5 |
