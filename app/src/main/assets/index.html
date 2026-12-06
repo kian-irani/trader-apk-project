@@ -578,6 +578,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--A);box-shadow:0 0 0 3
   <div class="fg">
    <div class="full"><button id="healthConnectPermission" type="button">مدیریت دسترسی خواندن خواب در Health Connect</button></div>
    <div class="full"><button id="healthConnectSync" class="pri" type="button" disabled>واردکردن خواب ۳۰ روز اخیر</button></div>
+   <div class="full"><label class="ck"><input type="checkbox" id="healthConnectAuto"><span>همگام‌سازی خودکار خواب هنگام بازکردن برنامه (در صورت داشتن مجوز)</span></label></div>
   </div>
   <p class="nt">فقط زمان شروع/پایان خواب خوانده می‌شود. Samsung Health و سایر برنامه‌ها باید ابتدا داده را با Health Connect همگام کنند. کیفیت و یادداشت خواب از منبع سلامت حدس زده نمی‌شوند؛ ثبت دستی همچنان در دسترس است.</p>
  </div>
@@ -739,11 +740,17 @@ function syncNativeReports(){
  try{const json=JSON.stringify(data);if(json.length<=16384)Native.reports(json)}catch(_){}
 }
 window.TraderApp={navigate:goSection,refreshSettings:refreshSettingsStatus,setHealthConnectStatus:(status,message)=>{
- const label=$('healthConnectStatus'),sync=$('healthConnectSync'),permission=$('healthConnectPermission');
+ const label=$('healthConnectStatus'),sync=$('healthConnectSync'),permission=$('healthConnectPermission'),auto=$('healthConnectAuto');
  if(!label||!sync||!permission)return;
  label.textContent=message||'وضعیت Health Connect مشخص نیست.';
  sync.disabled=status!=='granted';
  permission.hidden=!window.Native;
+ if(auto)auto.disabled=!window.Native||status!=='granted';
+ if(status==='error'||status==='unavailable'||status==='provider_update_required'||status==='permission_required')healthConnectSyncPending=false;
+ if(status==='granted'&&cfg.healthConnectAutoSync&&cfg.healthConnectLastSync!==dk(Date.now())&&!healthConnectSyncPending){
+  healthConnectSyncPending=true;
+  if(window.Native&&typeof Native.importHealthSleep==='function')Native.importHealthSleep();
+ }
 },importHealthSleep:raw=>{
  let records=[];try{records=JSON.parse(raw||'[]')}catch(_){records=[]}
  if(!Array.isArray(records))records=[];
@@ -757,7 +764,8 @@ window.TraderApp={navigate:goSection,refreshSettings:refreshSettingsStatus,setHe
   quality:null,notes:''
  }));
  const result=Sleep.importSessions(sleepLogStore(),sessions);
- if(!sto('sleepLog',result.log)){$('healthConnectStatus').textContent='ذخیره اطلاعات واردشده ممکن نشد؛ فضای ذخیره‌سازی را بررسی کن.';return false}
+ if(!sto('sleepLog',result.log)){$('healthConnectStatus').textContent='ذخیره اطلاعات واردشده ممکن نشد؛ فضای ذخیره‌سازی را بررسی کن.';healthConnectSyncPending=false;return false}
+ cfg.healthConnectLastSync=dk(Date.now());sto('cfg',cfg);healthConnectSyncPending=false;
  renderSleep(true);
  const summary='واردشده: '+fa(result.imported)+' · تکراری: '+fa(result.duplicates)+' · تداخل با ثبت قبلی: '+fa(result.conflicts)+' · نامعتبر: '+fa(result.invalid);
  $('healthConnectStatus').textContent=records.length?summary:'در ۳۰ روز اخیر رکورد خوابی در Health Connect پیدا نشد.';
@@ -1364,7 +1372,7 @@ $('mtperm').hidden=!window.Native;
 $('mtperm').onclick=()=>{if(window.Native)Native.openAccess()};
 function refreshSettingsStatus(){
  const status=$('appNotifyStatus'),grant=$('appNotifyGrant');
- if(!window.Native){status.textContent='این دسترسی فقط در نسخه Android قابل مدیریت است؛ نسخه وب اعلان سیستمی دریافت نمی‌کند.';grant.hidden=true;$('healthConnectStatus').textContent='اتصال Health Connect فقط در APK اندروید پشتیبانی می‌شود؛ ثبت دستی خواب در نسخه وب فعال است.';$('healthConnectPermission').hidden=true;$('healthConnectSync').disabled=true;mtStatus();return}
+ if(!window.Native){status.textContent='این دسترسی فقط در نسخه Android قابل مدیریت است؛ نسخه وب اعلان سیستمی دریافت نمی‌کند.';grant.hidden=true;$('healthConnectAuto').disabled=true;$('healthConnectStatus').textContent='اتصال Health Connect فقط در APK اندروید پشتیبانی می‌شود؛ ثبت دستی خواب در نسخه وب فعال است.';$('healthConnectPermission').hidden=true;$('healthConnectSync').disabled=true;mtStatus();return}
  const allowed=typeof Native.notificationsAllowed==='function'?Native.notificationsAllowed():false;
  status.textContent=allowed?'اجازه نمایش اعلان‌های برنامه فعال است.':'اجازه نمایش اعلان‌های برنامه فعال نیست؛ برای یادآورها آن را فعال کن.';
  grant.hidden=allowed;
@@ -1375,7 +1383,11 @@ $('appNotifyGrant').onclick=()=>{if(window.Native&&typeof Native.askNotify==='fu
 $('settingsTrading').onclick=()=>goSection(3);
 $('settingsSleep').onclick=()=>{goSection(0);const panel=$('.sleep-panel');if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'})};
 $('healthConnectPermission').onclick=()=>{if(window.Native&&typeof Native.openHealthConnectSettings==='function')Native.openHealthConnectSettings()};
-$('healthConnectSync').onclick=()=>{if(window.Native&&typeof Native.importHealthSleep==='function')Native.importHealthSleep()};
+let healthConnectSyncPending=false;
+$('healthConnectAuto').checked=!!cfg.healthConnectAutoSync;
+$('healthConnectAuto').onchange=()=>{cfg.healthConnectAutoSync=$('healthConnectAuto').checked;sto('cfg',cfg);if(cfg.healthConnectAutoSync){cfg.healthConnectLastSync='';sto('cfg',cfg);refreshSettingsStatus()}};
+$('healthConnectSync').onclick=()=>{if(window.Native&&typeof Native.importHealthSleep==='function'&&!healthConnectSyncPending){healthConnectSyncPending=true;Native.importHealthSleep()}};
+
 
 $('mtgo').onclick=()=>{const t=Date.now();mtRun($('mttx').value.split('\n').map(x=>x.trim()).filter(Boolean).map((x,i)=>({title:'دستی',text:x,time:t+i})));$('mttx').value=''};
 mtUI();mtStatus();mtPull();setInterval(mtPull,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)mtPull()});
