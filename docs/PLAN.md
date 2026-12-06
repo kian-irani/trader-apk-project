@@ -729,7 +729,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-0
 - PR #42: HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e؛ AGP 8.13.0، Kotlin 2.3.0، Gradle 8.13، JDK 17، compileSdk 36، targetSdk 34، minSdk 26؛ Native Java Views + WebView؛ Compose ندارد.
 - PR #42 CI: JS #47655950214 PASS؛ Android/JUnit #47655950183 PASS؛ Web PWA #47655950184 PASS؛ CodeQL #47655950373 PASS. Device QA اجرا نشده است.
 - PR #23: فقط workouts.js، تست JS و Plan؛ GitHub mergeable=false؛ کد آن مستقیم وارد Native نمی‌شود.
-- PR #55: آخرین HEAD اعتبارسنجی‌شده پیش از این handoff-update برابر 4fe4a12f43ca11d21b7fffd8bc9579961ec30db7 بود؛ Android Debug run #47660408127 PASS، JavaScript Tests run #47660408157 PASS و CodeQL (Java/Kotlin + JavaScript) run #47660408318 PASS.
+- PR #55: آخرین HEAD اعتبارسنجی‌شده پیش از همگام‌سازی مستندات برابر 4fe4a12f43ca11d21b7fffd8bc9579961ec30db7 بود؛ Android Debug run #47660408127 PASS، JavaScript Tests run #47660408157 PASS و CodeQL (Java/Kotlin + JavaScript) run #47660408318 PASS. Commit جدید فقط همگام‌سازی وضعیت مستندات است و CI آن باید روی HEAD تازه بررسی شود.
 
 ### تصمیم PRها و ریسک‌ها
 - PR #42 و #23 تا انتقال انتخابی منطق مستقل به معماری Native ادغام نمی‌شوند.
@@ -741,6 +741,6 @@ NATIVE-01 ممیزی/ADR → NATIVE-02/03 پایه UI و onboarding → NATIVE-0
 - اسناد بررسی/همگام‌شده: PLAN، MASTER_ROADMAP، PROJECT_STATUS، ARCHITECTURE، BUILD_AND_TEST، README انگلیسی/فارسی و CHANGELOG؛ ADR-0001 اضافه شد.
 - اسناد FEATURES و PRODUCT_SCOPE قبلاً با Native Reset هم‌راستا شده‌اند و در این تسک تغییر محتوایی نیاز نداشتند.
 - تغییرات این تسک مستنداتی‌اند؛ تست Runtime و Device QA اجرا نشده‌اند. PR CI تازه روی HEAD جدید معیار اعتبارسنجی است.
-- Branch: docs/native-android-product-reset؛ handoff-update فعلی فقط شواهد CI روی SHA قبلی 4fe4a12f43ca11d21b7fffd8bc9579961ec30db7 را ثبت می‌کند. پس از Commit این handoff، CI را روی HEAD جدید دوباره بررسی کن؛ فقط در صورت سبز بودن همه checkها PR #55 را ادغام و CI روی main را بررسی کن.
+- Branch: docs/native-android-product-reset؛ آخرین SHA اعتبارسنجی‌شده پیش از این Commit برابر 4fe4a12f43ca11d21b7fffd8bc9579961ec30db7 است. این Commit مستندات FEATURES، PRODUCT_SCOPE، ROADMAP، DESIGN_SYSTEM، PROJECT_STATUS، BUILD_AND_TEST و PLAN را همگام می‌کند؛ CI را روی HEAD جدید بررسی کن، سپس در صورت سبز بودن همه checkها PR #55 را ادغام و CI روی main را بررسی کن.
 - نقطه دقیق ادامه: پس از merge شدن PR #55 و تأیید CI روی main، شاخه مستقل NATIVE-02 را از main ایجاد کن؛ ابتدا Gradle Wrapper را اضافه و سپس foundation Compose را بساز.
 

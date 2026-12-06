@@ -21,7 +21,7 @@
 
 - مقصد، اپلیکیشن جامع Native Android است؛ نسخه فعلی هنوز Hybrid/WebView است و تحویل Native کامل محسوب نمی‌شود.
 - کاربر فعال/داده عملیاتی نداریم؛ migration از storage آزمایشی WebView لازم نیست.
-- PHASE 29 فعال است؛ اولین تسک NATIVE-01 (ممیزی و ADR).
+- PHASE 29 فعال است؛ NATIVE-01 (ممیزی و ADR) تکمیل شده و NATIVE-02 (Native Foundation و Design System) تسک بعدی است.
 - Web/PWA خارج از مسیر اصلی و Deferred/P3 است.
 
 ## وضعیت تحویل فعلی

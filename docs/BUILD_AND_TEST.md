@@ -13,7 +13,7 @@
 - CodeQL #47655950373 — PASS
 - Physical-device QA — NOT RUN / owner validation pending.
 
-**PR #55 documentation baseline:** HEAD bcaab3bd1d28375f3bc67593465d0fc5950b8869 had Android run #47658352962, JavaScript run #47658352969 and CodeQL run #47658352959 — all PASS. The NATIVE-01 ADR and documentation reconciliation in this commit will trigger fresh PR checks.
+**PR #55 latest validated head before the current documentation sync:** 4fe4a12f43ca11d21b7fffd8bc9579961ec30db7; Android Debug run #47660408127 PASS, JavaScript Tests run #47660408157 PASS, CodeQL Java/Kotlin + JavaScript run #47660408318 PASS. The current cross-document status sync requires fresh PR checks on its resulting HEAD.
 
 **Release constraint:** Google Play requires target API 36 or higher for new apps and app updates from 2026-08-31. targetSdk 34 on PR #42 is therefore not a public-release target. See [ADR-0001](adr/ADR-0001-native-android-architecture.md).
 

@@ -118,7 +118,7 @@
 
 | حوزه | وضعیت Native | Task |
 |---|---|---|
-| Foundation و Design System | برنامه‌ریزی‌شده | NATIVE-01/02 |
+| Foundation و Design System | آماده شروع | NATIVE-02؛ NATIVE-01 و ADR-0001 تکمیل شده‌اند |
 | Onboarding، Settings، Permission Center | برنامه‌ریزی‌شده | NATIVE-03 |
 | Domain، Room، DataStore و Repository | برنامه‌ریزی‌شده | NATIVE-04 |
 | Dashboard، Planner، Calendar و Checklist | برنامه‌ریزی‌شده | NATIVE-05 |
