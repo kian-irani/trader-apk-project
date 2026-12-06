@@ -176,3 +176,13 @@
 - Preview run `47593235668`: [Release](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1)، artifact `15963113462`، APK SHA-256 `5029627a96de3f4b61719c602486b07c76fa6419c5b1675cad82557be5ae5d1a`.
 - اجرای مجدد با run `47593325506` به‌علت وجود Tag immutable متوقف شد؛ انتشار اصلی سالم ماند.
 - APK یک Debug Preview بدون امضای Production است؛ تست فیزیکی گوشی به مالک محصول واگذار شده است.
+
+
+## اصلاح رگرسیون ناوبری ثبت ژورنال Native — 2026-12-06
+
+در بازبینی PR #42 مشخص شد callback ذخیره موفق فرم ژورنال Native، full `TraderApp.syncNative()` را اجرا می‌کند. این تابع در کنار refresh snapshotها، `Native.sectionChanged(0)` را ارسال می‌کند و مقصد فعال را ناخواسته از Trading به Home تغییر می‌دهد. اصلاح شد تا پس از ذخیره، فقط `TraderApp.navigate(2)` اجرا شود؛ مسیر `saveTrade` خودش snapshotهای Trading و Reports را به‌روزرسانی می‌کند.
+
+- Fix commit: `876bbf004e8a11a337f074160d6f21ac8faf23a1`.
+- Regression assertion: `tests/static-assets.js`، با commit نهایی تست `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f`.
+- CI روی این HEAD: JavaScript Tests run `47627119581` PASS؛ Web PWA Validation run `47627119527` PASS؛ Android Debug run `47627119548` و CodeQL run `47627119508` هنگام ثبت گزارش هنوز در حال اجرا بودند.
+- PR #42 باز است؛ Device QA روی Samsung Galaxy A53 انجام نشده و هیچ Preview جدیدی منتشر نشده است.
