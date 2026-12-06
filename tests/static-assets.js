@@ -175,9 +175,9 @@ assert.match(nativeChecklist, /class NativeChecklistDashboard extends ScrollView
   'the Checklist overview must use native Android views');
 assert.match(nativeChecklist, /باز کردن و ویرایش چک‌لیست‌ها/,
   'the native checklist must provide access to existing editable controls');
-assert.match(html, /function syncNativeChecklist\(\)[\s\S]*?Native\.checklist\(JSON\.stringify\(data\)\)/,
-assert.match(html, /function syncNativeChecklist\\(\\)[\\s\\S]*?Native\\.checklist\\(json\\)/,
+assert.match(html, /function syncNativeChecklist\(\)[\s\S]*?Native\.checklist\(json\)/,
   'the web layer must send a bounded live checklist snapshot to the native dashboard');
+assert.match(html, /if\(i===1\)syncNativeChecklist\(\)/,
   'opening the Checklist destination must refresh its native snapshot');
 assert.match(nativePlanner, /مدیریت فعالیت‌ها و نمای هفتگی/,
   'the native planner overview must preserve access to editable activities and weekly view');
