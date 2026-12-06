@@ -123,7 +123,7 @@
 | Foundation و Design System | تکمیل‌شده در main | NATIVE-02؛ سه JUnit route test و CI موفق |
 | Domain، Room، DataStore و Repository | تکمیل‌شده در main | NATIVE-04؛ schema v1 و Repository tests تأیید شده‌اند |
 | Onboarding، Settings، Permission Center | پیاده‌سازی‌شده؛ CI سبز | NATIVE-03؛ PR #66 merged؛ Device QA هنوز pending |
-| Dashboard، Planner، Calendar و Checklist | در حال توسعه | NATIVE-05؛ branch native/native-05-dashboard-planner |
+| Dashboard، Planner، Calendar و Checklist | پیاده‌سازی شده؛ PR #68 | NATIVE-05؛ exact code-head CI سبز؛ merge/main و device QA pending |
 | Routine، Sleep، Habits و Reminder Engine | برنامه‌ریزی‌شده | NATIVE-06 |
 | Fitness، آب/تغذیه، Study/Focus | برنامه‌ریزی‌شده | NATIVE-07 |
 | Tasks، Events و Finance | برنامه‌ریزی‌شده | NATIVE-08 |
@@ -148,3 +148,8 @@ This is an implementation checkpoint on native/native-04-data-layer, not a relea
 The initial Native persistence boundary is merged into main and validated by PR and post-merge CI. It covers planner tasks/daily status, sleep records, habits/daily logs, trade records and app settings. Room schema v1 is checked in; DataStore holds onboarding and app preferences. This is infrastructure, not a claim that the corresponding end-user screens are complete.
 
 **Still pending:** NATIVE-05 Today/Planner/Checklist screens; NATIVE-06 sleep/habits; NATIVE-09 trading journal UI; physical-device QA.
+
+
+## NATIVE-05 — Native dashboard, planner and checklist
+
+PR #68 implements the Today dashboard, Planner and Checklist in Jetpack Compose. The domain scheduling layer handles one-off and weekly tasks, start-date boundaries, daily progress and next-action selection. Planner supports task create/edit/delete, weekly navigation/date picker, optional time/duration/priority and recurrence. Checklist persists per-date status through PlannerRepository. Exact code-head Android tests, Compose UI tests, Android lint, Debug APK and legacy/workflow checks passed on run 47685873245. Physical-device QA and main merge verification remain pending.
