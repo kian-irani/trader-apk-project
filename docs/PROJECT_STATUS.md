@@ -279,3 +279,16 @@ After aligning CodeQL with Android SDK 36, HEAD `757382ddfb72563626b29240cbedee4
 ## Latest complete CI after docs sync — 2026-12-06
 
 Latest branch HEAD `640ee5e7aa001943f4b1d8afe6e09fa66458b897` passed JavaScript `47632870163`, Android Debug `47632870147`, Web PWA `47632870149`, and CodeQL `47632870144`. Debug test artifact `15980755663` expires 2026-12-20. PR #42 remains open/unmerged; physical-device QA remains the outstanding owner action.
+
+
+## Native Settings implementation status
+
+| Feature | Status | Notes |
+|---|---|---|
+| Android Settings screen | Implemented in open PR #42 | Fully native RTL `NativeSettingsDashboard`; WebView hidden on Android |
+| App notification permission | Implemented | Android permission status + user action |
+| MT5 Notification Listener | Implemented | Android settings shortcut and independent Auto Journal switch |
+| Health Connect | Implemented | READ_SLEEP status, foreground auto-sync toggle, explicit import |
+| Onboarding review | Implemented | Reopens setup from Native Settings |
+| Web/PWA Settings | Retained | HTML fallback remains for browser build |
+| Device QA | Pending | Switch persistence, permission return, onboarding and RTL |
