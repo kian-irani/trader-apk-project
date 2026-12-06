@@ -33,6 +33,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import org.json.JSONObject;
+import org.json.JSONArray;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
@@ -40,6 +41,7 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final int PICK = 1, SAVE = 2;
     private WebView web;
+    private HealthConnectBridge healthConnectBridge;
     private NativeDashboard nativeDashboard;
     private NativePlannerDashboard nativePlannerDashboard;
     private NativeChecklistDashboard nativeChecklistDashboard;
@@ -69,6 +71,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        healthConnectBridge = new HealthConnectBridge(getApplicationContext());
         getWindow().setStatusBarColor(Color.rgb(11, 20, 32));
         getWindow().setNavigationBarColor(Color.rgb(11, 20, 32));
         getWindow().getDecorView().setSystemUiVisibility(0);
@@ -206,6 +209,14 @@ public class MainActivity extends Activity {
         if (web != null) web.postDelayed(() -> web.evaluateJavascript(
                 "window.TraderApp&&window.TraderApp.refreshSettings&&window.TraderApp.refreshSettings()", null), 250);
     }
+
+    @Override
+    protected void onDestroy() {
+        if (healthConnectBridge != null) healthConnectBridge.close();
+        super.onDestroy();
+    }
+
+
 
     private int dp(float value) {
         return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
@@ -545,6 +556,87 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void sendHealthConnectStatus(String status, String message) {
+        if (web == null) return;
+        String script = "window.TraderApp&&window.TraderApp.setHealthConnectStatus("
+                + JSONObject.quote(status) + "," + JSONObject.quote(message) + ")";
+        web.post(() -> web.evaluateJavascript(script, null));
+    }
+
+    private void refreshHealthConnectStatus() {
+        if (healthConnectBridge == null) return;
+        String availability = healthConnectBridge.availabilityStatus();
+        if (!"available".equals(availability)) {
+            if ("provider_update_required".equals(availability)) {
+                sendHealthConnectStatus(availability, "برای استفاده از اطلاعات خواب باید Health Connect را نصب یا به‌روزرسانی کنی.");
+            } else {
+                sendHealthConnectStatus("unavailable", "Health Connect در این دستگاه در دسترس نیست؛ ثبت دستی خواب همچنان فعال است.");
+            }
+            return;
+        }
+        healthConnectBridge.hasSleepPermission(
+                granted -> sendHealthConnectStatus(granted ? "granted" : "permission_required",
+                        granted ? "اجازه خواندن خواب فعال است. فقط با زدن دکمه، ۳۰ روز اخیر وارد می‌شود."
+                                : "برای خواندن خواب، دسترسی READ_SLEEP را در Health Connect انتخاب کن."),
+                error -> sendHealthConnectStatus("error", "بررسی مجوز ناموفق بود: " + error));
+    }
+
+    private void openHealthConnectSettings() {
+        Intent intent;
+        if (Build.VERSION.SDK_INT >= 34) {
+            intent = new Intent("android.health.connect.action.SHOW_HEALTH_PERMISSIONS");
+            intent.putExtra(Intent.EXTRA_PACKAGE_NAME, getPackageName());
+        } else {
+            intent = new Intent("androidx.health.ACTION_HEALTH_CONNECT_SETTINGS");
+        }
+        try {
+            startActivity(intent);
+        } catch (Exception error) {
+            try {
+                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + getPackageName())));
+            } catch (Exception ignored) {
+                sendHealthConnectStatus("unavailable", "بازکردن تنظیمات Health Connect ممکن نشد.");
+            }
+        }
+    }
+
+    private void importHealthSleep() {
+        if (healthConnectBridge == null) return;
+        if (!"available".equals(healthConnectBridge.availabilityStatus())) {
+            refreshHealthConnectStatus();
+            return;
+        }
+        healthConnectBridge.hasSleepPermission(granted -> {
+            if (!granted) {
+                sendHealthConnectStatus("permission_required", "ابتدا دسترسی READ_SLEEP را در Health Connect فعال کن.");
+                return;
+            }
+            long end = System.currentTimeMillis();
+            long start = end - 30L * 24L * 60L * 60L * 1000L;
+            healthConnectBridge.readSleepSessions(start, end, sessions -> {
+                JSONArray rows = new JSONArray();
+                for (HealthConnectBridge.SleepSession session : sessions) {
+                    JSONObject row = new JSONObject();
+                    try {
+                        row.put("sourceId", session.getSourceId());
+                        row.put("sourcePackage", session.getSourcePackage());
+                        row.put("startEpochMs", session.getStartEpochMs());
+                        row.put("endEpochMs", session.getEndEpochMs());
+                        if (session.getStartOffsetSeconds() != null) row.put("startOffsetSeconds", session.getStartOffsetSeconds());
+                        if (session.getEndOffsetSeconds() != null) row.put("endOffsetSeconds", session.getEndOffsetSeconds());
+                        rows.put(row);
+                    } catch (Exception ignored) { }
+                }
+                if (web != null) {
+                    String script = "window.TraderApp&&window.TraderApp.importHealthSleep("
+                            + JSONObject.quote(rows.toString()) + ")";
+                    web.post(() -> web.evaluateJavascript(script, null));
+                }
+            }, error -> sendHealthConnectStatus("error", "خواندن اطلاعات خواب ناموفق بود: " + error));
+        }, error -> sendHealthConnectStatus("error", "بررسی مجوز خواب ناموفق بود: " + error));
+    }
+
     private boolean hasAccess() {
         String on = Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners");
         return on != null && on.contains(new ComponentName(this, MtListener.class).flattenToString());
@@ -652,6 +744,21 @@ public class MainActivity extends Activity {
                 if (appBarView != null) appBarView.setVisibility(visible ? View.GONE : View.VISIBLE);
                 if (bottomNavigationView != null) bottomNavigationView.setVisibility(visible ? View.GONE : View.VISIBLE);
             });
+        }
+
+        @JavascriptInterface
+        public void refreshHealthConnectStatus() {
+            runOnUiThread(() -> MainActivity.this.refreshHealthConnectStatus());
+        }
+
+        @JavascriptInterface
+        public void openHealthConnectSettings() {
+            runOnUiThread(() -> MainActivity.this.openHealthConnectSettings());
+        }
+
+        @JavascriptInterface
+        public void importHealthSleep() {
+            runOnUiThread(() -> MainActivity.this.importHealthSleep());
         }
 
         @JavascriptInterface
