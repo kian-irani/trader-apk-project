@@ -161,3 +161,14 @@ Artifact `TraderJournal-APK` ID `15979394103`, expires 2026-12-20. Physical-devi
 - Manual import remains available regardless of the auto-sync preference.
 - If permission is revoked, auto-sync is disabled at runtime until the user grants access again; no permission dialog is launched automatically.
 - The last successful/empty import date is stored locally to avoid repeated reads on every resume.
+
+
+## Native Settings CI and artifact — 2026-12-06
+
+Validated HEAD `a74a2e689cc5454c83b0c389984139202897d3aa`:
+- JavaScript tests `47634124197` PASS.
+- Android Debug/JUnit/APK `47634124189` PASS.
+- Web PWA `47634124208` PASS.
+- CodeQL `47634124188` PASS.
+
+Artifact `TraderJournal-APK` ID `15980692770`, run `47634124189`, expires `2026-12-20T09:39:30Z`, digest `sha256:84acc5b164faf5b5cfde3bbb410ef540de3a71b1f2e354e3e5db210a672fd58b`. This is a test APK, not a Preview/Production release. Device QA remains required.
