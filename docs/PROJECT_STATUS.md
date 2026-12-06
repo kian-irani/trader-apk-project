@@ -316,3 +316,16 @@ Validated branch HEAD `7d02fb0276c3a5dc85dd43324f795116c7b0183d`: JavaScript `47
 - Commits: Android fix `b26c571e49041fcb8142acea26883f43035b3f68`; static tests `cb3d2486d16de6ab42cadd126eee1f670816578a`.
 - Last verified workflows on prior HEAD `e354f340...`: JS `47635919887` PASS; Android Debug/JUnit/APK `47635919934` PASS; Web PWA `47635919932` PASS; CodeQL `47635919941` PASS. These runs predate the sleep fix and do not validate `cb3d2486...`.
 - No workflow run is yet associated with the latest code/test HEAD; do not claim exact-head CI success. Physical-device QA remains open for sleep manual save/edit/restart, onboarding, Native Settings, MT5 listener and Health Connect.
+
+
+## Full source/UX audit — 2026-12-06
+
+- Audit report: [REPOSITORY_AUDIT_2026-12-06.md](REPOSITORY_AUDIT_2026-12-06.md).
+- Audit baseline: branch `feat/native-ux-finalization`, HEAD `b95b02673eff04d8c214f5df215eb264f131b400`; PR #42 remains open/unmerged.
+- Scope covered: 128 repository tree entries, 41 PR files, Android Java/Kotlin shell and dashboards, WebView/Bridge, MT5 parser/listener, Health Connect/sleep, JS modules/storage, PWA/Service Worker, workflows/tests and project documentation.
+- Final CI on audit HEAD: JavaScript Tests #47636921259 PASS; Web PWA #47636921262 PASS; Android Debug/JUnit/APK #47636921253 PASS; CodeQL #47636921268 PASS for Java/Kotlin and JS/TS.
+- Test APK artifact #15981778307; SHA-256 `81d38b8e4b74b37a8b3e8c3ed3c739a262fc0e74bea2c8ef25d29962467f3492`; expires 2026-12-20. Test artifact only; no Preview/Production release.
+- Highest-risk finding: Auto Journal defaults ON and disabling it clears the pending queue. This is P0 and tracked in Issue #48; no public release until corrected.
+- Other audit issues: #49 MT5 event matching/queue reliability; #50 Health Connect pagination/timezone; #51 Native trade validation; #52 unified design/accessibility; #53 PWA cache/offline lifecycle.
+- Device QA remains pending; no screenshots or physical interaction results are claimed.
+- The retired repository Trader-j-p-w-L is excluded from all active product work; final deletion remains a manual owner action in GitHub Settings.
