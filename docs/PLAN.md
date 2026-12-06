@@ -330,13 +330,25 @@
 - [x] افزودن تست‌های Workouts به GitHub Actions در `.github/workflows/javascript-tests.yml`.
 - [x] **PHASE 07.1 — قرارداد داده و اعتبارسنجی:** اصلاح اعتبارسنجی تاریخ در `workouts.js`؛ فقط تاریخ تقویمی واقعی ISO `YYYY-MM-DD` پذیرفته شود؛ تست leap-year، ماه/روز نامعتبر.
 - [x] **PHASE 07.2 — اتصال مدل به رابط:** صفحه `s9`، ناوبری «ورزش»، کاتالوگ حرکت‌ها، برنامه هفتگی قدرتی، ثبت جلسه قدرتی/هوازی/پیاده‌روی، خلاصه ۷روزه و تاریخچه در `index.html` + `workout-ui.js` اضافه شدند؛ ۸ تست ورودی UI در `tests/workout-ui.js` به CI متصل‌اند. CI روی head `de520cdda63b287ecb4e0458c7991ca93f051def` سبز است: JavaScript run `47578635226` PASS؛ Android Debug run `47578635210` PASS؛ CodeQL دو زبان run `47578635219` PASS. حذف‌ها با تأیید دومرحله‌ای دکمه انجام می‌شوند؛ از `window.confirm` استفاده نمی‌شود چون `MainActivity` در `WebChromeClient`، `onJsConfirm` را پیاده نکرده است. ثبت فعالیت فقط با اقدام کاربر انجام می‌شود. Device QA تعاملی/دستگاه واقعی در PHASE 24 باز است و انجام‌شده اعلام نمی‌شود.
-- [ ] **PHASE 07.3 — ذخیره‌سازی محلی (کد و تست پیاده‌سازی شده؛ CI چهارگانه سبز روی head فعلی، منتظر ادغام PR):** ماژول `workout-store.js` باید از `web/` به‌عنوان منبع canonical بارگذاری و از `workout-ui.js` واقعاً فراخوانی شود؛ صرف وجود ماژول مستقل یا تست آن کافی نیست. سه Store `exercises`، `workoutPlans` و `workoutSessions` باید به‌صورت یک snapshot اعتبارسنجی/نرمال و با نسخه Schema ذخیره شوند. خطای JSON خراب، نسخه آینده، داده نامعتبر، ارجاع یتیم، quota و rollback باید بدون پاک‌کردن داده قبلی مدیریت شوند.
-  - [ ] افزودن `web/workout-store.js` و آینه‌سازی خودکار آن در `app/src/main/assets/` از طریق `scripts/sync_web_to_android.py`؛ به‌روزرسانی FILES و cache فایل‌های Service Worker.
-  - [ ] اتصال `WorkoutUI.init` به `WorkoutStore.load/save`؛ حذف خواندن/نوشتن مستقل و غیراتمی سه کلید از `sto` و جلوگیری از هرگونه overwrite در صورت load error.
-  - [ ] حفظ سازگاری داده‌های موجود بدون schema version با مهاجرت یک‌باره و قابل rollback؛ عدم حذف کلیدها یا تغییر معنای داده قبلی.
-  - [ ] تست یکپارچه UI/Store شامل load، create/update/delete، reload، invalid JSON، unsupported schema، dangling reference، quota failure و rollback.
-  - [ ] اجرای `node tests/workout-store.js`، `node tests/workout-ui.js`، `node tests/static-assets.js`، تمام JS suites، sync parity، Android Debug و CodeQL در CI.
-- [ ] **PHASE 07.4 — Backup/Restore (بازبینی‌شده):** افزودن کلیدهای ورزش و `workoutSchemaVersion` به allowlist؛ اعتبارسنجی مجموعه کامل Storeها و ارجاع‌ها پیش از تأیید/نوشتن؛ پشتیبانی از backupهای قدیمی فاقد Storeهای ورزش؛ Import اتمیک با rollback؛ تست round-trip، فایل ناقص/خراب/نسخه آینده و شکست ذخیره. تأیید واردسازی باید در WebView اندروید بدون اتکا به `window.confirm` کار کند.
+- [x] **PHASE 07.3 — ذخیره‌سازی محلی:** در PR #38 ادغام شد؛ Commit `53b3046a8396434be9fb4a3faa2288dcbf0605a1`. CI چهارگانه روی head `ac9f68df1e552e46078fc72e78559b2b25a0ce04` موفق بود؛ CI روی main پس از ادغام جداگانه در حال بررسی است. ماژول `workout-store.js` باید از `web/` به‌عنوان منبع canonical بارگذاری و از `workout-ui.js` واقعاً فراخوانی شود؛ صرف وجود ماژول مستقل یا تست آن کافی نیست. سه Store `exercises`، `workoutPlans` و `workoutSessions` باید به‌صورت یک snapshot اعتبارسنجی/نرمال و با نسخه Schema ذخیره شوند. خطای JSON خراب، نسخه آینده، داده نامعتبر، ارجاع یتیم، quota و rollback باید بدون پاک‌کردن داده قبلی مدیریت شوند.
+  - [x] افزودن `web/workout-store.js` و آینه‌سازی خودکار آن در `app/src/main/assets/` از طریق `scripts/sync_web_to_android.py`؛ به‌روزرسانی FILES و cache فایل‌های Service Worker.
+  - [x] اتصال `WorkoutUI.init` به `WorkoutStore.load/save`؛ حذف خواندن/نوشتن مستقل و غیراتمی سه کلید از `sto` و جلوگیری از هرگونه overwrite در صورت load error.
+  - [x] حفظ سازگاری داده‌های موجود بدون schema version با مهاجرت یک‌باره و قابل rollback؛ عدم حذف کلیدها یا تغییر معنای داده قبلی.
+  - [x] تست یکپارچه UI/Store شامل load، create/update/delete، reload، invalid JSON، unsupported schema، dangling reference، quota failure و rollback.
+  - [x] اجرای تست‌های Store/UI/static و CI چهارگانه روی PR #38: JavaScript `47587877904`، Android Debug `47587877868`، CodeQL `47587877818`، Web PWA `47587877811` — همگی PASS.
+- [ ] **PHASE 07.4 — Backup/Restore (در حال برنامه‌ریزی اجرایی):** افزودن کلیدهای ورزش و `workoutSchemaVersion` به allowlist؛ اعتبارسنجی مجموعه کامل Storeها و ارجاع‌ها پیش از تأیید/نوشتن؛ پشتیبانی از backupهای قدیمی فاقد Storeهای ورزش؛ Import اتمیک با rollback؛ تست round-trip، فایل ناقص/خراب/نسخه آینده و شکست ذخیره. تأیید واردسازی باید در WebView اندروید بدون اتکا به `window.confirm` کار کند.
+  - [ ] ایجاد ماژول خالص web/backup.js با allowlist نسخه‌بندی‌شده، اعتبارسنجی پیش از هر تغییر و قرارداد خروجی خطای قابل نمایش.
+  - [ ] افزودن کلیدهای exercises، workoutPlans، workoutSessions و workoutSchemaVersion به Backup؛ هرگز workoutStoreJournal یا backupRestoreJournal را Export نکن.
+  - [ ] تعریف سازگاری Backup قدیمی: اگر فایل فاقد کلیدهای ورزش است، داده‌های تمرین فعلی حفظ شوند و پاک نشوند.
+  - [ ] اجرای Import اتمیک با journal بازیابی‌پذیر؛ اگر هر نوشتن/حذف شکست خورد، تمام کلیدهای قبلی عیناً بازگردند.
+  - [ ] بازیابی journal ناقص در شروع برنامه، پیش از بارگذاری UI و پیش از Export/Import بعدی.
+  - [ ] حذف window.confirm از مسیر Restore و ساخت دیالوگ تأیید داخلی قابل استفاده در Web و Android WebView.
+  - [ ] حذف وابستگی window.confirm از حذف فعالیت‌های Planner؛ تأیید دومرحله‌ای درون‌صفحه‌ای جایگزین شود تا WebView اندروید نیز درست کار کند.
+  - [ ] تست Backup/Restore round-trip، legacy backup، JSON خراب، key ناشناخته، داده نامعتبر، schema آینده، dangling reference، quota failure، rollback و recovery پس از interruption.
+  - [ ] رخداد CI run 47589590536: ۱۴ سناریو موفق و round-trip به‌علت مقایسه متنی JSON نرمال‌شده با JSON خام شکست خورد؛ معیار تست به مقایسه معنایی داده تبدیل شود و اجرای کامل تکرار گردد.
+  - [ ] رخداد CI run 47589732379: تمام تست‌های Backup pass شدند، اما static assertion مربوط به window.confirm متن را در توضیح/رشته‌ای غیر از مسیر Restore پیدا کرد؛ دامنه assertion به کد اجرایی Restore محدود شود و CI تکرار گردد.
+  - [ ] آینه‌سازی canonical assets از web/ به Android و افزودن parity assertions؛ اجرای تمام JS suites، static-assets، actionlint و Android Debug CI.
+  - [ ] اصلاح Workflow انتشار Preview برای اجرای دقیقاً همان ۱۰ مجموعه تست JavaScript/Static موجود در CI اصلی پیش از ساخت و انتشار APK؛ هیچ انتشار فازی بدون تست backup، workout-store و static-assets مجاز نیست.
 - [ ] **PHASE 07.5 — یادآور تمرین:** اتصال به مسیر آلارم موجود، لغو/به‌روزرسانی با تغییر برنامه، مدیریت مجوزها؛ اعلان فقط یادآور باشد و جلسه را خودکار ثبت نکند.
 - [ ] **PHASE 07.6 — تست رگرسیون و انتشار:** تست‌های مدل/UI/Backup، شش مجموعه تست، static-assets، actionlint و Android Debug APK؛ PR و بررسی CI روی main؛ انتشار Preview فقط بعد از معیارهای پذیرش.
 - [ ] **PHASE 07.7 — QA دستگاه:** تعاملات، پایداری داده، Alarm و رفتار پس از reboot روی دستگاه/شبیه‌ساز واقعی در PHASE 24؛ تا اجرای واقعی، Device QA انجام‌شده اعلام نشود.
@@ -475,17 +487,15 @@
 - [ ] تست Export/Import و حفظ سازگاری داده بین Web و Android.
 - [ ] بررسی امنیت origin، cache و داده‌های حساس در مرورگر.
 
-### تسک فوری P1 — رفع سربرگ‌های تکراری وب و انتشار مستقل
-- [x] برچسب زیرصفحه «گزارش» به «آمار» تغییر کرد؛ عنوان گروه اصلی «گزارش» حفظ شد.
-- [x] H2 صفحه گزارش به «خلاصه عملکرد» و H2 تحلیل به «تحلیل معاملات» تغییر کرد.
-- [x] ساختار nav/subnav، شناسه‌ها، handlerها، محاسبات و ذخیره‌سازی تغییر نکردند.
-- [x] canonical web/index.html اصلاح و app/src/main/assets/index.html دقیقاً mirror شد.
-- [x] cache version سرویس‌ورکر از lta-web-v2 به lta-web-v3 افزایش یافت و mirror همگام شد.
-- [x] تست‌های static برای یکتایی parent/subpage، H2های متمایز و cache version اضافه شدند.
-- [ ] اجرای JavaScript Tests و Web PWA Validation روی PR.
-- [ ] پس از ادغام، Deploy Pages و بررسی HTTP واقعی/بارگذاری manifest و Service Worker.
-**علت:** main فعلی در بخش Reports برچسب «گزارش» را در نوار اصلی، زیرناوبری و H2 تکرار می‌کرد؛ این شاخه اصلاح را مستقل از PR بزرگ Native آماده می‌کند.
-**معیار پذیرش:** عنوان گروه «گزارش»، زیرصفحه‌ها «آمار/تحلیل» و H2های متمایز؛ بدون تغییر رفتار ناوبری/داده؛ Web/Android mirror و PWA cache همگام.
+### تسک P1 — رفع سربرگ‌های تکراری وب (همگام با PR #40)
+- [x] زیرصفحه «گزارش» به «آمار» تغییر کرد و عنوان گروه «گزارش» حفظ شد.
+- [x] H2 گزارش به «خلاصه عملکرد» و H2 تحلیل به «تحلیل معاملات» تغییر کرد.
+- [x] Web/Android index mirror برابر شد.
+- [x] Service Worker به lta-web-v4 ارتقا یافت؛ backup.js و workout-store.js در cache باقی ماندند.
+- [x] تست‌های static برای parent/subpage، H2 و cache version اضافه شدند.
+- [ ] JavaScript Tests، Android Debug و CodeQL روی HEAD به‌روزشده PR #39 اجرا شوند.
+- [ ] پس از merge، Deploy Pages و HTTP واقعی بررسی شوند.
+
 
 ## PHASE 24 — تست و کنترل کیفیت | P0
 - [ ] ساخت ماتریس تست برای محاسبات ریسک، حجم، P/L، R، DD و منطقه زمانی.
@@ -540,14 +550,14 @@
 
 ## وضعیت نشست و تحویل به ایجنت بعدی
 
-- **قوانین شروع نشست:** ترتیب اجباری خواندن `AGENTS.md`، Skill، Plan، Master Roadmap و مستندات وضعیت در ابتدای فایل ثبت است. در این نشست AGENTS و Skill هر دو خوانده و به‌روزرسانی شدند.
-- **قواعد گزارش‌دهی جدید:** گزارش مستقل بلافاصله بعد از هر تسک؛ گزارش تجمیعی پس از هر سه تسک؛ همگام‌سازی کامل مستندات پس از هر سه تسک یا پایان فاز (هرکدام زودتر). این قواعد در AGENTS، Skill، Plan و Project Status ثبت شده‌اند.
-- **شاخه فعال:** `feat/phase07-workout-storage-integration`.
-- **PR فعال:** #38 — https://github.com/kian-irani/trader-apk-project/pull/38 ؛ آخرین head ثبت‌شده پیش از این handoff: `f35dd94a289198835130024976ce6ca1b4b92cf4`؛ PR باز و mergeable=true.
-- **PHASE 07.3:** کد canonical `web/workout-store.js`، repository integration در `workout-ui.js`، Android mirror، Service Worker cache، تست storage و static assertions پیاده‌سازی شده‌اند. ۱۶ سناریوی تست ذخیره‌سازی در `tests/workout-store.js` وجود دارد.
-- **CI روی head `f35dd94a289198835130024976ce6ca1b4b92cf4`:** JavaScript run `47587730597` PASS؛ Android Debug run `47587730631` PASS؛ Web PWA run `47587730702` PASS؛ CodeQL run `47587730624` PASS (Java/Kotlin و JavaScript/TypeScript). این نتیجه متعلق به همین SHA است؛ هر commit جدید نیازمند بررسی مجدد checkهای همان head است.
-- **Commits مستنداتی این نشست:** `69919a93` (AGENTS)، `3065dbdd` (Skill)، `b1076ee0` (Plan)، `f35dd94a` (Project Status).
-- **PHASE 07.3 هنوز نهایی نشده:** PR38 هنوز Merge نشده؛ checkbox فقط پس از ادغام و تأیید CI روی main تکمیل می‌شود.
-- **PHASE 07.4:** هنوز شروع نشده است؛ کلیدهای ورزش و schema در Backup allowlist نیستند. پس از ادغام 07.3، Backup/Restore امن با legacy compatibility، validation کامل، import اتمیک و rollback باید در شاخه مستقل اجرا شود.
-- **QA باقی‌مانده:** تعامل واقعی روی Android/WebView و تست نصب/آفلاین PWA؛ Device QA را تا اجرای واقعی Done اعلام نکن.
-- **اقدام دقیق بعدی:** وضعیت head فعلی PR38 را پس از آخرین commit Plan دریافت کن؛ اگر تمام checkهای همان head سبز بود PR38 را ادغام کن، سپس CI روی main را بررسی و SHA/run/artifact را ثبت کن. بعد از آن PHASE 07.4 را شروع کن.
+- **Branch فعال:** feat/phase07-workout-backup-restore؛ از main با Commit مبنا 53b3046a8396434be9fb4a3faa2288dcbf0605a1 ساخته شد.
+- **PR فعال این شاخه:** هنوز ایجاد نشده؛ ابتدا Plan و معیارهای پذیرش PHASE 07.4 ثبت شده‌اند.
+- **آخرین main:** 53b3046a8396434be9fb4a3faa2288dcbf0605a1؛ PR #38 با squash merge ادغام شد.
+- **PHASE 07.3:** تکمیل و ادغام شد. چهار بررسی روی head PR موفق: JavaScript run 47587877904، Android Debug 47587877868، CodeQL 47587877818، Web PWA 47587877811.
+- **CI پس از ادغام روی main:** Web PWA Validation run 47588925706 PASS؛ JavaScript 47588925737، Android Debug 47588925726 و CodeQL 47588925786 هنگام ثبت این Plan در حال اجرا هستند؛ Deploy Web run 47588925697 نیز در حال اجراست. این موارد تا پایان واقعی نتیجه موفق تلقی نمی‌شوند.
+- **PHASE 07.4:** معیارهای اجرایی به Plan اضافه شد؛ هنوز کد تغییر نکرده است. مسیر بعدی: web/backup.js، اتصال به web/index.html، tests/backup.js و آینه Android.
+- **یافته امنیت داده:** Restore فعلی در web/index.html از window.confirm استفاده می‌کند، درحالی‌که Android WebChromeClient مسیر onJsConfirm را پیاده نکرده است؛ این تأیید در WebView قابل اتکا نیست. مسیر Restore باید دیالوگ داخلی داشته باشد.
+- **سازگاری داده:** Backup قدیمی فاقد کلیدهای ورزش نباید با Restore، داده‌های فعلی تمرین را حذف کند. Journalهای داخلی ذخیره‌سازی نباید وارد فایل پشتیبان شوند.
+- **PHASE 29 / UX:** PR #33 همچنان Draft و mergeable=false است؛ پیاده‌سازی پوسته Native موجود اما ناقص است. سربرگ‌های تکراری وب نیز باید جدا از ناوبری Native، در تست DOM و QA وب بررسی شوند.
+- **گزارش وضعیت:** CI سبز PR #38 فقط شواهد همان head است؛ CI main پس از ادغام و QA واقعی Android هنوز جداگانه نیازمند تأییدند.
+- **اقدام دقیق بعدی:** پیاده‌سازی ماژول خالص Backup/Restore و تست‌های اتمیک در همین شاخه؛ سپس اجرای تست‌ها و ثبت Commit. منتظر تکمیل CI main نمی‌مانیم و نتیجه آن را در مرحله بعد بررسی می‌کنیم.
