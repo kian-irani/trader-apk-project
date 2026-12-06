@@ -86,3 +86,17 @@
 | CodeQL | CI سبز | Java/Kotlin و JavaScript/TypeScript؛ جزئیات alert باید در Security tab بازبینی شوند |
 | Dependency Review | محدودیت مستند | GitHub Dependency Graph برای این مخزن فعال/پشتیبانی‌شده نیست؛ با اضافه‌شدن dependency بازبینی شود |
 | Progress reporting policy | ثبت‌شده در Plan و Agent Skill | گزارش پس از هر ۳ تسک و پایان فاز؛ بازبینی مداوم Plan و ثبت بدهی فنی |
+
+
+## Native-first Android UX — PR #42 (در حال بازبینی)
+
+| قابلیت | وضعیت | یادداشت |
+|---|---|---|
+| پوسته Native و Bottom Navigation پنج‌مقصدی | پیاده‌سازی در PR باز | Toolbar و ناوبری بومی با RTL و آیکن‌های ترسیمی؛ هنوز در main ادغام نشده |
+| داشبوردهای خلاصه Native | پیاده‌سازی در PR باز | Home، Planner، Checklist، Trading و Reports؛ جزئیات CRUD و برخی صفحات ثانویه همچنان WebView هستند |
+| تکمیل Planner/Checklist از Native | پیاده‌سازی در PR باز | از مسیر persistence فعلی استفاده می‌کند و در شکست write باید rollback شود |
+| ثبت دستی ژورنال Native | پیاده‌سازی در PR باز | فقط ثبت دستی؛ هیچ سفارش یا پوزیشن MT5 را تغییر نمی‌دهد |
+| parser ارقام فارسی/عربی | پیاده‌سازی و تست CI سبز روی SHA کد/تست | تست JUnit و تست ایستای رگرسیون navigation موجود است |
+| Device QA | باز | نصب/ارتقا، حفظ داده، RTL، Back/Bottom navigation و تعامل فرم باید روی گوشی واقعی بررسی شوند |
+
+PR #42 هنوز Open و merge نشده است. CI سبز به کد/تست SHA `75f2c092f91f63f2e9dd650d6aa5f6b5d29f8e8f` تعلق دارد؛ تغییرات مستنداتی بعدی CI مستقل ندارند. این قابلیت‌ها تا ادغام PR و QA، جزو نسخه منتشرشده محسوب نمی‌شوند.
