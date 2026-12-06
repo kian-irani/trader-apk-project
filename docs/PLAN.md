@@ -1064,3 +1064,5 @@ Test artifact `TraderJournal-APK`, ID `15981153297`, run `47634474376`, expires 
 - APK artifact [#15983653065](https://github.com/kian-irani/trader-apk-project/actions/runs/47640258571)، SHA-256 `58dfa1bc13b05dc870c91312c1caae9c9f8b15379ed2c98a03731d25113ea1f3`، انقضا `2026-12-20T10:48:28Z`. این Debug APK فقط artifact تست CI است، نه Preview/Production release.
 - QA فیزیکی، تست نصب/ارتقا، permission round-trip، restart و حفظ صف هنوز انجام نشده است. هیچ Preview/Production release یا merge به main در این نشست انجام نشده است.
 - اقدام بعدی دقیق: ادامه Issue #49 در `MtListener.onListenerConnected()` و `MtListener.handle()` برای جلوگیری از replay و ساخت dedupe پایدار؛ سپس queue reliability و تطبیق امن رویدادها در `mt.js`.
+
+- Commitهای همگام‌سازی مستندات: `6fbcf7a` (Plan/Status/Features)، `008dd70` (Architecture/Build/MT5 guide)، `63c9c31` (Roadmap/README/Changelog)، `1fb81b8` (Audit). CI روی HEAD نهایی مستندات دوباره در حال اجراست و تا سبزشدن آن نباید ادعای exact-head CI کرد.
