@@ -592,6 +592,7 @@ function goSection(i){
  $('subnav').hidden=GROUPS[g].sections.length===1;
  if(window.Native&&typeof Native.sectionChanged==='function')Native.sectionChanged(i);
  if(i===1)syncNativeChecklist();
+ if(i===2)syncNativeTrading();
 }
 GROUPS.forEach((g,i)=>{const b=mk('button','',g.name);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>{const target=g.sections[0];history.pushState(target,'');goSection(target)};$('nav').appendChild(b)});
 SECTION_NAMES.forEach((n,i)=>{const b=mk('button','',n);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>goSection(i);$('subnav').appendChild(b)});
@@ -616,7 +617,16 @@ function syncNativeChecklist(){
  const groups=definitions.map(([id,title])=>{const box=$(id);const items=box?[...box.querySelectorAll('label.ck')].map(label=>({label:(label.querySelector('span')||label).textContent.trim(),checked:!!(label.querySelector('input[type=checkbox]')||{}).checked})):[];return{title,items}});
  try{const json=JSON.stringify({date:read('todayDate'),groups});if(json.length<=16384)Native.checklist(json)}catch(_){}
 }
-window.TraderApp={navigate:goSection,syncNative:()=>{if(window.Native&&typeof Native.sectionChanged==='function')Native.sectionChanged(0);syncNativeDashboard();syncNativePlanner();syncNativeChecklist()}};
+function syncNativeTrading(){
+ if(!window.Native||typeof Native.trading!=='function')return;
+ const day=stats(today()),risk=GS||{};
+ const riskStatus=risk.stop?'توقف روزانه؛ ورود جدید ممنوع':risk.warn?'هشدار؛ نزدیک سقف ضرر روزانه':'سقف روزانه '+cfg.cap+'٪ · مصرف '+(Number(risk.P)||0).toFixed(2)+'٪';
+ const open=O.slice(0,10).map(p=>({symbol:String(p.s||'').slice(0,24),direction:String(p.d||'').slice(0,12),window:String(WN[p.w]||'—'),entry:String(p.en??'—'),sl:String(p.sl??'—'),tp:String(p.tp||'—'),risk:String(p.rk??'—')}));
+ const recent=J.slice().reverse().slice(0,5).map(e=>({symbol:String(e.s||'').slice(0,24),direction:String(e.d||'').slice(0,12),window:String(WN[e.w]||'—'),date:String(dk(e.t)),resultR:Number(e.r)||0}));
+ const data={date:($('todayDate')?$('todayDate').textContent.trim():''),todayCount:day.n,todayR:day.s,todayWinRate:Math.round(day.wr*100),riskStatus,stopped:!!risk.stop,warning:!!risk.warn,open,recent};
+ try{const json=JSON.stringify(data);if(json.length<=16384)Native.trading(json)}catch(_){}
+}
+window.TraderApp={navigate:goSection,syncNative:()=>{if(window.Native&&typeof Native.sectionChanged==='function')Native.sectionChanged(0);syncNativeDashboard();syncNativePlanner();syncNativeChecklist();syncNativeTrading()}};
 SEG.forEach(s=>{const i=mk('i');i.style.width=(s[1]-s[0])/14.4+'%';i.style.background=s[2]==='A'?'var(--A)':'var(--C)';$('tl').appendChild(i)});
 const pin=mk('div','pin');$('tl').appendChild(pin);
 WN.forEach(w=>$('fw').appendChild(mk('option','',w)));MK.forEach(w=>$('fm').appendChild(mk('option','',w)));
@@ -650,7 +660,7 @@ function tick(){const t=Date.now(),m=nowM(),w=winOf(m);$('sumSession').textConte
  const {activeIndex:active,nextActivity:focus}=Dashboard.getNextActivity(S,m);
  [...$('sched').children].forEach((el,i)=>el.classList.toggle('cur',i===active));
  if(focus){$('nextLabel').textContent=active>=0?'بعد از فعالیت فعلی':'اقدام بعدی';$('nextTitle').textContent=focus[1];$('nextTime').textContent=hm(focus[0])+' · '+fa(Math.max(0,focus[4]-focus[0]))+' دقیقه'}else{$('nextTitle').textContent='برنامه‌ای ثبت نشده';$('nextTime').textContent='از بخش روتین‌ساز برنامه بساز'}
- guard();alerts();syncNativeDashboard();syncNativePlanner()}
+ guard();alerts();syncNativeDashboard();syncNativePlanner();syncNativeTrading()}
 
 function stats(a){const n=a.length,s=a.reduce((x,e)=>x+e.r,0),gw=a.filter(e=>e.r>0).reduce((x,e)=>x+e.r,0),gl=-a.filter(e=>e.r<0).reduce((x,e)=>x+e.r,0);let c=0,pk=0,dd=0;a.forEach(e=>{c+=e.r;pk=Math.max(pk,c);dd=Math.max(dd,pk-c)});return{n,s,wr:n?a.filter(e=>e.r>0).length/n:0,ex:n?s/n:0,pf:gl?gw/gl:(gw?Infinity:0),dd}}
 function render(){
@@ -714,7 +724,7 @@ $('po').onclick=()=>{const en=num('pen'),sl=num('psl'),tp=num('ptp'),d=$('pd').v
  const bad=GS.stop?MK[8]:w===3?MK[3]:full?MK[9]:null;ovr=false;
  O.push({id:Date.now(),s:$('ps').value,d,en,sl,sl0:sl,tp,tp0:tp,v:num('pv'),rk:num('prk')||cfg.risk,w,u:$('pu').value.slice(0,60),e:$('pe').value,ev:$('p1').checked+$('p2').checked+$('p3').checked,evf:['p1','p2','p3'].map(k=>$(k).checked),bad,mv:[]});
  sv();['pen','psl','ptp','prk','pv','pu'].forEach(i=>$(i).value='');['p1','p2','p3'].forEach(i=>$(i).checked=false);m.textContent='پوزیشن باز شد.';lots();rO();guard()};
-function rO(){const b=$('plist');b.textContent='';PX=[];if(!O.length){b.textContent='پوزیشن بازی نیست.';return}
+function rO(){const b=$('plist');b.textContent='';PX=[];if(!O.length){b.textContent='پوزیشن بازی نیست.';syncNativeTrading();return}
  O.forEach(p=>{const d=mk('div','en'),m=mk('div','nt'),fl=mk('div','r');
   d.appendChild(mk('b','',p.s+' '+p.d+' · ورود '+fa(p.en)+' · حجم '+fa(p.v||'—')+' · '+WN[p.w]));
   d.appendChild(mk('div','nt','SL '+fa(p.sl)+' (اولیه '+fa(p.sl0)+') · TP '+(p.tp?fa(p.tp):'—')+' · ریسک '+fa(p.rk)+'٪ · '+fa(p.mv.length)+' تغییر'));
@@ -730,7 +740,8 @@ function rO(){const b=$('plist');b.textContent='';PX=[];if(!O.length){b.textCont
   bt('بستن و ثبت در ژورنال',()=>{const x=parseFloat(px.value);if(isNaN(x)){m.textContent='قیمت خروج را وارد کن.';return}
    const r=rOf(p,x),k=Math.abs(p.en-p.sl0);J.push({t:Date.now(),ot:p.id,evf:p.evf,w:p.w,s:p.s,d:p.d,en:p.en,sl:p.sl0,tp:p.tp0,v:p.v,rk:p.rk,p:p.tp0&&k?ro(Math.abs(p.tp0-p.en)/k):0,r,ev:p.ev,e:p.e,u:p.u,m:ms.value,n:'خروج '+x+(p.mv.length?'؛ '+p.mv.length+' تغییر SL/TP':'')});
    O=O.filter(q=>q.id!==p.id);sv();sto('journal',J);rO();render();guard()});
-  b.appendChild(d)})}
+  b.appendChild(d)})
+ syncNativeTrading()}
 const PER={'امروز':1,'۷ روز اخیر':7,'۳۰ روز اخیر':30,'همه':0},jd=t=>new Intl.DateTimeFormat('fa-IR',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(t);
 Object.keys(PER).forEach(k=>$('rp').appendChild(mk('option','',k)));
 function tb(el,rows,h){el.textContent='';rows.forEach((r,i)=>{const tr=el.insertRow();r.forEach(c=>{const x=document.createElement(h&&!i?'th':'td');x.textContent=c;tr.appendChild(x)})})}
@@ -745,7 +756,7 @@ function rep(){const dy=PER[$('rp').value],a=dy===1?today():dy?J.filter(e=>e.t>D
  tb($('rdy'),[['تاریخ','معامله','R','٪ حساب']].concat(Object.keys(dm).sort().reverse().slice(0,14).map(k=>[jd(dm[k][0].t),fa(dm[k].length),rs(dm[k].reduce((q,e)=>q+e.r,0)),rs(dm[k].reduce((q,e)=>q+pc(e),0))])),1);
  const bk=$('rbk');bk.textContent='';[['پنجره',e=>WN[e.w]],['احساس',e=>e.e],['خطا',e=>e.m],['ستاپ',e=>e.u]].forEach(([t,f])=>{bk.appendChild(mk('h2','','به تفکیک '+t));const tl=mk('table'),bx=mk('div','box wrap');tb(tl,[['گروه','تعداد','جمع R','برد']].concat(grp(a,f)),1);bx.appendChild(tl);bk.appendChild(bx)})}
 $('rp').onchange=rep;$('rtx').onclick=()=>{$('rto').value='گزارش '+$('rp').value+'\n'+RR.map(r=>r.join(': ')).join('\n');$('rto').select()};
-const _r=render;render=function(){_r();rep();goals()};
+const _r=render;render=function(){_r();rep();goals();syncNativeTrading()};
 let EID=0,EIM=[0,0],PI=[null,null],PX=[];
 function endEdit(){EID=0;EIM=[0,0];PI=[null,null];$('cx').hidden=true;$('sv').textContent='ذخیره معامله'}
 function clearForm(){['fv','fen','fsl','ftp','frk','fpl','fr','fu','fn','fi0','fi1'].forEach(i=>$(i).value='');['e1','e2','e3'].forEach(i=>$(i).checked=false);['fs','fd','fe','fm'].forEach(i=>$(i).selectedIndex=0);$('fw').selectedIndex=winOf(nowM())}
