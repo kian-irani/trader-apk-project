@@ -280,7 +280,7 @@ assert.match(html, /saveTrade:p=>[\s\S]*?\$\('sv'\)\.click\(\)/,
 assert.match(html, /const next=J\.filter\(q=>q\.t!==EID\);next\.push\(e\);next\.sort[\s\S]*?const ok=sto\('journal',next\);if\(!ok\)[\s\S]*?return\}J=next/,
   'journal storage failure must not mutate in-memory trades or clear the form');
   'the Trading overview must use native Android views');
-assert.match(nativeTrading, /باز کردن فرم ترید و ژورنال/,
+assert.match(nativeTrading, /باز کردن فرم کامل ترید و تصاویر/,
   'the native trading dashboard must preserve access to existing trade forms');
 assert.match(nativeTrading, /open\.length\(\) > 10 \|\| recent\.length\(\) > 5/,
   'the native trading dashboard must bound open and recent trade lists');
