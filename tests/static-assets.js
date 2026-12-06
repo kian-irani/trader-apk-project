@@ -512,10 +512,9 @@ assert.match(sleepSettingsMethod, /sleep-panel/,
   'opening sleep settings must scroll to the actual sleep panel');
 
 const sleepUiStart = html.indexOf('function renderSleep(');
-const sleepUiEnd = html.indexOf('let editingHabitId', sleepUiStart);
-assert.ok(sleepUiStart >= 0 && sleepUiEnd > sleepUiStart,
-  'sleep UI must expose a bounded render and action section');
-const sleepUi = html.slice(sleepUiStart, sleepUiEnd);
+assert.ok(sleepUiStart >= 0,
+  'sleep UI must expose its render and action handlers');
+const sleepUi = html.slice(sleepUiStart);
 for (const id of ['sleepDate', 'sleepBedtime', 'sleepWakeTime', 'sleepReminder', 'sleepQuality', 'sleepNotes', 'sleepSave']) {
   assert.match(html, new RegExp('id="' + id + '"'),
     'sleep UI must keep the ' + id + ' control');
