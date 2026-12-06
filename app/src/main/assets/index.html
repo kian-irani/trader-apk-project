@@ -768,23 +768,21 @@ setHealthConnectAutoSync:enabled=>{
 },importHealthSleep:raw=>{
  let records=[];try{records=JSON.parse(raw||'[]')}catch(_){records=[]}
  if(!Array.isArray(records))records=[];
- const sessions=records.map(x=>({
-  date:dk(Number(x.startEpochMs)),
-  bedtime:Math.floor(tehM(Number(x.startEpochMs))),
-  wakeTime:Math.floor(tehM(Number(x.endEpochMs))),
-  sourceId:x.sourceId,sourcePackage:x.sourcePackage,
-  startEpochMs:Number(x.startEpochMs),endEpochMs:Number(x.endEpochMs),
-  startOffsetSeconds:x.startOffsetSeconds,endOffsetSeconds:x.endOffsetSeconds,timeZone:TZ,
-  quality:null,notes:''
- }));
- const result=Sleep.importSessions(sleepLogStore(),sessions);
- if(!sto('sleepLog',result.log)){$('healthConnectStatus').textContent='ذخیره اطلاعات واردشده ممکن نشد؛ فضای ذخیره‌سازی را بررسی کن.';healthConnectSyncPending=false;return false}
+ const result=Sleep.importSessions(sleepLogStore(),records);
+ if(!sto('sleepLog',result.log)){
+  const message='ذخیره اطلاعات واردشده ممکن نشد؛ فضای ذخیره‌سازی را بررسی کن.';
+  $('healthConnectStatus').textContent=message;
+  if(window.Native&&typeof Native.setHealthImportStatus==='function')Native.setHealthImportStatus(message);
+  healthConnectSyncPending=false;return false;
+ }
  cfg.healthConnectLastSync=dk(Date.now());sto('cfg',cfg);healthConnectSyncPending=false;
  renderSleep(true);
  const summary='واردشده: '+fa(result.imported)+' · تکراری: '+fa(result.duplicates)+' · تداخل با ثبت قبلی: '+fa(result.conflicts)+' · نامعتبر: '+fa(result.invalid);
- $('healthConnectStatus').textContent=records.length?summary:'در ۳۰ روز اخیر رکورد خوابی در Health Connect پیدا نشد.';
+ const message=records.length?summary:'در ۳۰ روز اخیر رکورد خوابی در Health Connect پیدا نشد.';
+ $('healthConnectStatus').textContent=message;
+ if(window.Native&&typeof Native.setHealthImportStatus==='function')Native.setHealthImportStatus(message);
  return true;
-},saveTrade:p=>{
+},,saveTrade:p=>{
  if(!p||typeof p!=='object'||Array.isArray(p)||EID||PI.some(Boolean)||EIM.some(Boolean))return false;
  const validNum=v=>typeof v==='number'&&Number.isFinite(v),validText=(v,max)=>typeof v==='string'&&v.length<=max;
  const emotions=['آرام','عجله','ترس','طمع','انتقام','خستگی'];
