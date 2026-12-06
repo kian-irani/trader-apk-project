@@ -637,7 +637,7 @@ assert.doesNotMatch(androidShell, /catch \(Exception ignored\) \{ \}\s*\}\s*if \
   'Health Connect serialization failures must not silently drop records');
 assert.match(fs.readFileSync('tests/sleep.js', 'utf8'), /if\(failed\)process\.exitCode=1;\s*$/,
   'all sleep import regression tests must run before the test process sets its exit code');
-assert.match(healthPaginationSource, /seenTokens\.add\(nextPageToken\)/,
+assert.match(healthPaginationSource, /seenTokens\.add\(nextToken\)/,
   'repeated page tokens must fail rather than loop');
 assert.match(sleepModuleSource, /function mapHealthConnectSession\(/,
   'sleep import must have a pure timezone-aware mapping function');
