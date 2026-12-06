@@ -33,6 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
@@ -68,7 +69,7 @@ fun OnboardingScreen(
         OutlinedTextField(
             value = timezone,
             onValueChange = { timezone = it.trim(); error = null },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("onboarding_timezone"),
             label = { Text("منطقه زمانی") },
             supportingText = { Text("شناسه معتبر مانند Asia/Tehran یا Europe/Berlin") },
             singleLine = true,
@@ -76,7 +77,7 @@ fun OnboardingScreen(
         OutlinedTextField(
             value = symbol,
             onValueChange = { symbol = it.uppercase().filter { c -> c in 'A'..'Z' || c in '0'..'9' || c in "._-" }.take(16) },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("onboarding_symbol"),
             label = { Text("نماد اصلی بازار") },
             supportingText = { Text("مثلاً XAUUSD") },
             singleLine = true,
@@ -112,7 +113,7 @@ fun OnboardingScreen(
                     )
                 }
             },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("onboarding_save"),
         ) { Text("ذخیره و شروع") }
     }
 }
@@ -190,7 +191,7 @@ fun SettingsScreen(
                     )
                 }
             },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("settings_save"),
         ) { Text("ذخیره تنظیمات") }
     }
 }
