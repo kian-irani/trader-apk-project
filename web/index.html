@@ -1000,7 +1000,7 @@ function renderPlannerTasks(){
   card.appendChild(meta);card.appendChild(detail);
   const actions=mk('div','planner-task-actions'),edit=mk('button','','ویرایش'),del=mk('button','','حذف'),move=mk('button','',todayOverride?'تعویق +۱۵ دقیقه':'تعویق ۱۵ دقیقه امروز');move.disabled=!t.enabled||!t.days.includes(wdi(dk(Date.now())));move.onclick=()=>rescheduleTaskToday(t);actions.appendChild(move);if(todayOverride){const reset=mk('button','','بازگردانی زمان اصلی');reset.onclick=()=>resetTaskOverrideToday(t);actions.appendChild(reset)}
   edit.onclick=()=>{editingPlannerTask=t.id;$('ptitle').value=t.title;$('pstart').value=plannerTime(t.start);$('pduration').value=t.duration;$('ppriority').value=t.priority;$('pcategory').value=t.category||'personal';$('preminder').value=String(t.reminder);$('pnotes').value=t.notes||'';for(let i=0;i<7;i++)$('pday'+i).checked=t.days.includes(i);$('psave').textContent='ذخیره تغییرات';$('pcancel').hidden=false;$('ptitle').focus()};
-  del.onclick=()=>{if(!confirm('فعالیت «'+t.title+'» حذف شود؟'))return;if(!sto('tasks',plannerTasks().filter(x=>x.id!==t.id))){$('plannerMsg').textContent='حذف فعالیت ذخیره نشد.';return}if(editingPlannerTask===t.id)resetPlannerForm();renderPlannerTasks();renderToday();rbuild();syncAlarms()};
+  del.onclick=()=>{if(del.dataset.armed!=='1'){del.dataset.armed='1';del.textContent='برای حذف دوباره بزن';return}if(!sto('tasks',plannerTasks().filter(x=>x.id!==t.id))){$('plannerMsg').textContent='حذف فعالیت ذخیره نشد.';return}if(editingPlannerTask===t.id)resetPlannerForm();renderPlannerTasks();renderToday();rbuild();syncAlarms()};
   actions.appendChild(edit);actions.appendChild(del);card.appendChild(actions);out.appendChild(card);
  });
  renderPlannerWeek();
