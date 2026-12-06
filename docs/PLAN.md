@@ -671,6 +671,17 @@
 - [x] تست‌های static برای status/key، عدم نوشتن مستقیم storage، callback امن و cache payload اضافه شدند.
 - [ ] JavaScript Tests، Android Debug و CodeQL روی HEAD این تسک اجرا شوند؛ Device QA جداگانه باقی می‌ماند.
 
+#### Trading Native — فرم ثبت معامله بومی (فقط ژورنال)
+- [ ] ساخت NativeTradeEntryDialog با ورودی‌های نماد، جهت، پنجره، حجم، ورود، SL، TP، ریسک، Plan R، Result R، احساس، ستاپ، خطاهای معاملاتی، سه تأیید و یادداشت.
+- [ ] دکمه «ثبت معامله جدید» در NativeTradingDashboard؛ فرم کامل ویرایش/تصویرها همچنان در WebView باقی بماند.
+- [ ] اعتبارسنجی payload در Native و JavaScript؛ حدود طول متن، اعداد finite، حجم مثبت، جهت/پنجره/احساس/خطا در allowlist.
+- [ ] ذخیره فقط از طریق TraderApp.saveTrade و همان handler موجود sv.onclick/J/localStorage؛ Java هیچ storage مستقلی ننویسد.
+- [ ] موفقیت فقط وقتی true برگردد که journal واقعاً ذخیره شده باشد؛ در شکست، Dialog باز بماند و خطا نشان دهد.
+- [ ] پس از ذخیره موفق، Native Trading و Reports snapshot به‌روز شوند.
+- [ ] صریحاً هیچ MT5 order، position open/close/modify یا ارسال سفارش خودکار اضافه نشود؛ این فرم فقط ثبت دستی ژورنال است.
+- [ ] تست‌های static برای قرارداد فرم، allowlist، storage path، no MT5 commands و callback success/failure اضافه شوند.
+- [ ] JavaScript Tests، Android Debug و CodeQL روی HEAD این تسک اجرا شوند؛ Device QA جداگانه باقی می‌ماند.
+
 #### Trading Native
 - [x] NativeTradingDashboard.java با خلاصه معاملات امروز، نرخ برد، وضعیت ریسک، پوزیشن‌های باز و پنج معامله اخیر اضافه شد.
 - [x] Bridge فقط‌خواندنی trading با سقف 16 KiB و حداکثر ۱۰ پوزیشن/۵ معامله اخیر پیاده شد.
