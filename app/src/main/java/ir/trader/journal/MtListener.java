@@ -1,6 +1,7 @@
 package ir.trader.journal;
 
 import android.app.Notification;
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -8,6 +9,7 @@ import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import java.util.Locale;
 import java.util.regex.Pattern;
 
 /** Keeps only MetaTrader trade messages; every other notification is ignored and never stored. */
@@ -33,7 +35,7 @@ public class MtListener extends NotificationListenerService {
 
     private void handle(StatusBarNotification sbn) {
         try {
-            String pkg = sbn.getPackageName().toLowerCase();
+            String pkg = sbn.getPackageName().toLowerCase(Locale.ROOT);
             if (!pkg.contains("metaquotes") && !pkg.contains("metatrader")) return;
             Notification n = sbn.getNotification();
             if ((n.flags & Notification.FLAG_GROUP_SUMMARY) != 0) return;
@@ -50,6 +52,7 @@ public class MtListener extends NotificationListenerService {
         } catch (Exception ignored) { }
     }
 
+    @SuppressLint("ApplySharedPref") // Synchronous commit is required to know whether the notification was durably queued.
     private static synchronized boolean add(Context c, String title, String text, long time) throws Exception {
         JSONArray old = new JSONArray(prefs(c).getString("q", "[]"));
         for (int i = 0; i < old.length(); i++) {
@@ -59,7 +62,6 @@ public class MtListener extends NotificationListenerService {
         JSONArray next = new JSONArray();
         for (int i = Math.max(0, old.length() - KEEP + 1); i < old.length(); i++) next.put(old.get(i));
         next.put(new JSONObject().put("title", title).put("text", text).put("time", time));
-        prefs(c).edit().putString("q", next.toString()).commit();
-        return true;
+        return prefs(c).edit().putString("q", next.toString()).commit();
     }
 }
