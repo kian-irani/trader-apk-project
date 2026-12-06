@@ -401,7 +401,7 @@ public class MainActivity extends Activity {
         String script = "if(window.TraderApp&&typeof window.TraderApp.setChecklistItem==='function')"
                 + "window.TraderApp.setChecklistItem('" + groupId + "'," + itemIndex + "," + checked + ");";
         web.evaluateJavascript(script, result -> {
-            if ("false".equals(result) || "\\\"false\\\"".equals(result)) {
+            if ("false".equals(result)) {
                 if (nativeChecklistDashboard != null) nativeChecklistDashboard.setItemChecked(groupId, itemIndex, !checked);
                 Toast.makeText(this, "تغییر چک‌لیست ذخیره نشد.", Toast.LENGTH_SHORT).show();
             }
