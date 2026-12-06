@@ -10,6 +10,7 @@ const nativeDashboard = fs.readFileSync('app/src/main/java/ir/trader/journal/Nat
 const nativePlanner = fs.readFileSync('app/src/main/java/ir/trader/journal/NativePlannerDashboard.java', 'utf8');
 const nativeChecklist = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeChecklistDashboard.java', 'utf8');
 const nativeTrading = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeTradingDashboard.java', 'utf8');
+const nativeReports = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeReportsDashboard.java', 'utf8');
 
 assert.match(html, /^\s*<!doctype html>/i, 'index.html must declare an HTML doctype');
 
@@ -216,5 +217,21 @@ assert.match(html, /if\(i===2\)syncNativeTrading\(\)/,
   'opening the Trading destination must refresh its native snapshot');
 assert.match(html, /render=function\(\)\{_r\(\);rep\(\);goals\(\);syncNativeTrading\(\)\}/,
   'journal updates must refresh the native trading dashboard');
+assert.match(androidShell, /new NativeReportsDashboard\(this, \(\) -> openReportsDetails\(\)\)/,
+  'the Reports destination must render a dedicated native dashboard');
+assert.match(androidShell, /public void reports\(String json\)/,
+  'the native reports bridge must accept a bounded snapshot');
+assert.match(androidShell, /currentSection == 5 && showingReportsDetails/,
+  'Android Back from detailed reports must return to the native reports overview');
+assert.match(nativeReports, /class NativeReportsDashboard extends ScrollView/,
+  'the Reports overview must use native Android views');
+assert.match(nativeReports, /باز کردن گزارش کامل و تحلیل‌ها/,
+  'the native reports dashboard must preserve access to detailed reports');
+assert.match(html, /function syncNativeReports\(\)[\s\S]*?Native\.reports\(json\)/,
+  'the web layer must send a bounded live reports snapshot');
+assert.match(html, /if\(i===5\)syncNativeReports\(\)/,
+  'opening the Reports destination must refresh its native snapshot');
+assert.match(html, /syncNativeTrading\(\);syncNativeReports\(\)/,
+  'journal changes must refresh both native trading and reports dashboards');
 
 console.log('Static HTML/CSS and Android native-shell checks passed.');
