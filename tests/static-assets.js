@@ -533,7 +533,7 @@ const autoJournalListenerSource = fs.readFileSync('app/src/main/java/ir/trader/j
 const autoJournalSettingsSource = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeSettingsDashboard.java', 'utf8');
 const autoJournalPolicySource = fs.readFileSync('app/src/main/java/ir/trader/journal/AutoJournalSettings.java', 'utf8');
 
-assert.equal(html, webHtml, 'Android WebView assets must mirror the canonical web app exactly');
+assert.equal(html, fs.readFileSync('web/index.html', 'utf8'), 'Android WebView assets must mirror the canonical web app exactly');
 assert.match(autoJournalPolicySource, /return explicitConsent && enabled/,
   'Auto Journal must require a persisted, explicit user-consent marker');
 assert.match(androidShell, /putBoolean\(AutoJournalSettings\.CONSENT_KEY, true\)[\s\S]*?putBoolean\("auto_journal", enabled\)/,
