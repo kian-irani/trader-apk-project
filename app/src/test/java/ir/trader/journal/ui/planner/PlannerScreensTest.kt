@@ -13,7 +13,6 @@ import ir.trader.journal.ui.theme.TraderJournalTheme
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -51,7 +50,6 @@ class PlannerScreensTest {
                     onDateChange = {},
                     onSaveTask = { saved = it },
                     onDeleteTask = {},
-                    onStatusChange = {},
                 )
             }
         }
