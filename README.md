@@ -138,4 +138,4 @@ The app is intended to remain useful without a donation. If you choose to suppor
 
 ## Web application
 
-The canonical browser app is in [`web/`](web/), deployed with GitHub Pages at https://kian-irani.github.io/trader-apk-project/. Android's WebView assets are synchronized from this source. Browser and Android data remain separate; use the in-app backup/export flow to move data. See [Web/PWA documentation](docs/WEB_PWA.md).
+The canonical browser app is in [`web/`](web/), configured for GitHub Pages at https://kian-irani.github.io/trader-apk-project/. Public availability is currently NOT VERIFIED: the latest Pages bootstrap failed because the integration could not create the Pages site. Android's WebView assets are synchronized from this source. Browser and Android data remain separate; use the in-app backup/export flow to move data. See [Web/PWA documentation](docs/WEB_PWA.md).
