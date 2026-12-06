@@ -237,3 +237,10 @@ Three new P0 work items were accepted and tracked: [#44 Welcome/Settings](https:
 Source inspection confirms current state: onboarding is a small dismissible Home card, there is no dedicated Settings screen, the `mton` auto-ingest switch and `mtperm` permission button are embedded in Trading, and `sleep.js` supports manual logging only. `MtListener` already filters MetaTrader notifications and stores a local queue, but discoverability and independent control states need improvement.
 
 No new code has been shipped for these requests yet. Plan-first acceptance criteria are in `docs/PLAN.md`. Priority: Welcome/Settings and permission center → MT5 controls → Health Connect integration. Device QA and all required CI remain release gates.
+
+
+## Latest delivery — 2026-12-06
+
+The Native UX branch now includes a first-run welcome wizard, a dedicated Settings destination, and Settings-based MT5 Auto Journal controls. The wizard is resumable and editable from Settings; existing installations are not forced through onboarding. Android notification permission is no longer requested automatically at launch. MT5 Notification Listener permission and the in-app ingestion switch are separate; disabling Auto Journal prevents new notification collection.
+
+Validation on `b80ac0557281798988c6655e559d100abe8ec625`: JavaScript `47630706580` PASS, Android Debug `47630706582` PASS, Web PWA `47630706558` PASS, CodeQL `47630706566` PASS. Test APK artifact ID `15978833930` expires 2026-12-20; it is not a public release. PR #42 remains open; device QA is pending. Health Connect sleep import is not implemented yet (Issue #46).
