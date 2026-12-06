@@ -434,3 +434,10 @@ Trader Journal باید از یک ژورنال معاملاتی به دستیا�
 - Native Checklist و Planner کنترل‌های تکمیل بومی دارند؛ Home/Trading/Reports summary-only باقی مانده‌اند.
 - مرحله بعد: اجرای CI روی HEAD جدید PR #33، بررسی logها و سپس Device QA؛ تا پیش از آن Phase29 تکمیل اعلام نمی‌شود.
 
+
+## Native Trading — فرم ژورنال دستی
+- Native Trading اکنون فرم ثبت دستی ژورنال دارد؛ اعتبارسنجی در Native/JavaScript انجام می‌شود و ذخیره از مسیر handler فعلی WebView است.
+- فرم کامل ویرایش و پیوست تصویرها همچنان در WebView باقی مانده است.
+- هیچ عملیات سفارش MT5 یا مدیریت پوزیشن اضافه نشده است.
+- CI و Device QA برای head فعلی PR #33 pending هستند.
+
