@@ -152,3 +152,8 @@ The Android-first navigation and native overview screens are under review in [PR
 ## Planned next product improvements
 
 The next Android work includes a first-run setup wizard, a dedicated Settings/permissions center, clearer MetaTrader notification-journal controls and optional Health Connect sleep import. These are tracked in [issues #44–#46](https://github.com/kian-irani/trader-apk-project/issues) and are not included in the currently published APK.
+
+
+## Settings and onboarding (open PR #42)
+
+The current development branch adds a resumable first-run setup wizard, a dedicated Settings destination and clearer MetaTrader notification-journal controls. The work has passing automated JavaScript, Android Debug, PWA and CodeQL checks, but is not merged or included in a published APK. Health Connect sleep import is planned separately and is not yet available. Physical-device QA remains pending.
