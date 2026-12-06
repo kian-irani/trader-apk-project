@@ -145,3 +145,12 @@
 - برای جلوگیری از reset شدن scroll/focus، sync بازگشتی snapshot هنگام تغییر از Native موقتاً مهار می‌شود؛ تغییرات انجام‌شده در WebView همچنان snapshot را refresh می‌کنند.
 - CI روی head فعلی PR #33 و Device QA هنوز pending است؛ این تعامل تا اجرای واقعی تست‌ها Done نهایی محسوب نمی‌شود.
 
+
+### تعامل Native برنامه روزانه با status store موجود
+- NativePlannerDashboard از CheckBoxهای Android برای تغییر done/planned استفاده می‌کند.
+- snapshot برنامه کلید پایدار Planner.taskKey و status نرمال‌شده را از همان دو کلید روزانه rtdYYYY-MM-DD و rtstYYYY-MM-DD می‌گیرد.
+- MainActivity کلید را با JSONObject.quote به TraderApp.setPlannerDone می‌فرستد؛ Java مستقیماً localStorage یا SharedPreferences را تغییر نمی‌دهد.
+- تابع JS فقط کلیدی را می‌پذیرد که در برنامه امروز موجود باشد؛ سپس همان rtd/rtst موجود را به‌روزرسانی و نمای WebView را refresh می‌کند.
+- Native progress از روی CheckBoxهای خود صفحه به‌روز می‌شود؛ payload cache از rebuild غیرضروری و پرش scroll جلوگیری می‌کند.
+- تغییر وضعیت‌های دیگر (started/skipped/cancelled/rescheduled)، ویرایش و CRUD همچنان در فرم WebView باقی می‌مانند.
+
