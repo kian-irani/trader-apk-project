@@ -303,3 +303,14 @@
 - web/index.html و app/src/main/assets/index.html برابرند؛ web/sw.js و Android mirror برابرند؛ cache version شاخه Native lta-web-v5 است.
 - CI روی head جدید PR #33 هنوز اجرا/تأیید نشده است؛ Device QA نیز NOT RUN است.
 
+
+## PHASE 29 — فرم ثبت معامله بومی (2026-12-06)
+
+- Native Trading dashboard اکنون دکمه «ثبت معامله جدید» و NativeTradeEntryDialog دارد.
+- فیلدهای فرم: نماد، جهت، پنجره، حجم، Entry، SL، TP، Risk، Plan R، Result R، Emotion، Setup، Mistake، سه تأیید و یادداشت.
+- payload در Java و JavaScript اعتبارسنجی می‌شود؛ ذخیره فقط از طریق TraderApp.saveTrade و handler موجود sv.onclick انجام می‌شود.
+- ذخیره journal ابتدا به localStorage نوشته می‌شود و فقط پس از موفقیت، آرایه in-memory جایگزین می‌شود؛ شکست ذخیره، فرم را حفظ می‌کند.
+- Dialog فقط پس از ذخیره موفق بسته می‌شود؛ در شکست باز می‌ماند و خطا نشان می‌دهد.
+- این فرم فقط ژورنال دستی است؛ هیچ دستور MT5 یا مدیریت پوزیشن اضافه نشده است.
+- CI روی head فعلی PR #33 و Device QA هنوز pending است.
+
