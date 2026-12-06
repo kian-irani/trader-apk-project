@@ -52,3 +52,26 @@ After interruption, inspect live GitHub state first, reread AGENTS/Skill/Plan an
 
 ## Release and product safety
 Follow detailed release, privacy, MT5 and data-preservation requirements in AGENTS and the delivery Skill. Never expose secrets, automate MT5 orders, lose user data or claim unperformed QA.
+
+## Risk-based validation and test-efficiency policy
+The goal is sufficient risk coverage, not maximum test volume. Before each validation command, identify the changed behavior and the risk the command covers.
+- Documentation-only edits: inspect diff, Markdown and changed relative links; do not run app tests/builds.
+- Isolated logic: run the smallest relevant unit suite and important boundary cases.
+- UI or module changes: run the directly affected static/UI/module checks; build only when build inputs or integration paths changed.
+- Persistence, schema, backup or restore changes: validate migration compatibility, rollback/recovery and data preservation.
+- Permission, alarm or notification changes: validate the affected manifest/API-level behavior and scheduling path.
+- Workflow/build/dependency changes: validate the changed workflow/configuration and its directly affected job.
+- Broad architecture, release or high-risk changes: run the required integration/release suite once at the appropriate gate.
+Do not rerun an unchanged passing test on the same code/environment. Do not repeat full builds or full suites after small unrelated edits. Avoid duplicate scanners, concurrent resource-heavy builds, and retry loops. After a failure, inspect the failed job/step/log, classify code vs environment/infrastructure, fix root cause, then run only the validation needed to prove the fix. Flaky tests must be diagnosed, not blindly retried until green.
+This policy does not waive required PR checks or branch protection. Record command/workflow, exact SHA, run ID and PASS/FAIL/SKIPPED. Skipped/unavailable is never PASS. Device QA requires an actual device/emulator execution and must be labelled accurately.
+
+## Repository-wide quality and safety guardrails
+- Preserve user changes and inspect the working tree before editing.
+- Never commit directly to main; use a topic branch and coherent atomic commits.
+- Inspect callers, persistence, backup/restore and migration paths before changing shared behavior.
+- Do not introduce unnecessary dependencies, permissions, services, abstractions or broad refactors.
+- Keep MT5 integration read-only; never place, modify or close broker orders/positions or request broker credentials.
+- Protect secrets and personal data; validate imports, Native bridge inputs and WebView origins.
+- For data-destructive work, define backup, migration and recovery before implementation.
+- Distinguish source inspection, emulator validation and physical-device QA.
+- Keep user-facing reports compact; retain detailed logs and evidence in the repository.
