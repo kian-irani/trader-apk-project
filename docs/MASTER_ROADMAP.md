@@ -4,8 +4,8 @@
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
 **مخزن:** https://github.com/kian-irani/trader-apk-project  
-**پلتفرم‌ها:** Android و Web  
-**معماری:** Hybrid — HTML/CSS/JavaScript + Android Java + WebView + JavaScript Bridge  
+**پلتفرم هدف:** Native Android  
+**معماری هدف:** Native Android — Kotlin-first، رابط بومی و Offline-first  
 **زبان اصلی:** فارسی، RTL  
 **منطقه زمانی اصلی:** Asia/Tehran؛ زمان بروکر مستقل و قابل تنظیم  
 **سبک طراحی:** Professional, Minimal, Dark Trading & Productivity  
@@ -17,6 +17,19 @@
 ---
 
 ## 1. مأموریت و تعریف محصول
+
+## تصمیم قطعی محصول — 2026-12-06
+
+**هدف پروژه ساخت یک نرم‌افزار جامع Native Android است؛ نه وب‌اپ و نه Hybrid/WebView.** تمام قابلیت‌های اصلی باید با رابط و معماری بومی Android پیاده‌سازی شوند. WebView، HTML/JavaScript و PWA از مسیر اصلی توسعه خارج‌اند و قابلیت جدیدی روی آن‌ها ساخته نمی‌شود.
+
+**وضعیت کاربران و داده:** در حال حاضر کاربر فعال یا داده عملیاتی وجود ندارد. بنابراین پروژه می‌تواند با رویکرد Greenfield به معماری Native منتقل شود؛ حفظ سازگاری با LocalStorage/SharedPreferences و مهاجرت داده‌های آزمایشی WebView شرط پذیرش نیست. منطق تجاری قبلی فقط پس از ممیزی و تست می‌تواند بازاستفاده شود؛ UI وب مبنای انتقال نیست. دیتابیس Native از ابتدا طراحی می‌شود، اما schema versioning و Backup/Restore معتبر از اولین نسخه الزامی است.
+
+**پشته پیشنهادی:** Kotlin-first، Jetpack Compose، Navigation بومی، Room، DataStore و لایه‌های Presentation/Domain/Data؛ نسخه دقیق ابزارها و کتابخانه‌ها در NATIVE-01 و بر اساس Gradle/AGP/JDK/SDK واقعی تثبیت می‌شود.
+
+**اصول:** Local-first/Offline-first؛ فارسی/RTL درجه‌یک؛ مجوزها با توضیح و در زمان نیاز؛ بدون Backend/Cloud Sync/حساب آنلاین در MVP؛ اتصال MT5 فقط‌خواندنی و بدون ارسال یا تغییر سفارش.
+
+**PRهای Hybrid:** PR #42 و #23 مسیر نهایی معماری نیستند. ادغام مستقیم تا ممیزی NATIVE-01 متوقف است؛ فقط اجزای مستقل و مفید پس از بررسی انتخابی منتقل می‌شوند.
+
 
 محصول باید به کاربر کمک کند به‌موقع بیدار شود و بخوابد، برنامه روزانه داشته باشد، ورزش کند، آب و تغذیه را پیگیری کند، مطالعه را به عادت تبدیل کند، کارها و رویدادها را فراموش نکند، هزینه‌ها را ثبت کند، زمان را مدیریت کند، معاملات را منظم انجام دهد، قوانین ریسک را رعایت کند، ژورنال را تا حد امکان خودکار ثبت کند و عملکرد زندگی و ترید را روزانه و هفتگی ارزیابی کند.
 
@@ -276,7 +289,7 @@ trader-apk-project/
 - توضیح داده‌های ذخیره/ارسال، امکان Export و حذف
 - عدم ارسال اطلاعات بدون رضایت
 
-### PHASE 23 — Web و PWA | P2
+### PHASE 23 — Web و PWA | Deferred / P3
 - نسخه Responsive، Offline، PWA و Installable
 - Manifest و Service Worker
 - Export/Import
@@ -311,7 +324,7 @@ trader-apk-project/
 - Version، Release Notes، APK امضاشده و تست نصب/ارتقا
 - نگهداری امن کلید امضا برای نسخه‌های بعدی
 
-### PHASE 28 — هویت محصول، تجربه وب و عملیات حرفه‌ای GitHub | P0
+### PHASE 28 — هویت محصول و عملیات GitHub | Web/PWA Deferred
 
 **دلیل اولویت:** قبل از گسترش قابلیت‌های کم‌اولویت، هویت قابل مشاهده محصول، تفکیک Android/PWA، کیفیت وب و ردیابی توسعه باید روشن و قابل اتکا شود.
 
@@ -409,3 +422,12 @@ PR #42 با عنوان «feat(android): add native-first navigation and trading 
 ## Cross-cutting engineering policy — resilient long-task execution
 
 All development phases use the Resilient Task Execution Protocol (RTEP), documented in `AGENTS.md` and `.github/skills/github-project-phase-delivery/SKILL.md`. Large tasks are decomposed into independently verifiable units without reducing scope. Each completed unit is checkpointed in `docs/PLAN.md` and committed; chat messages remain concise while detailed evidence stays in GitHub/CI. A disconnected chat is recovered from the latest committed handoff, not assumed to be running in the background. Checkpointing must not become a reason to stop: continue to the next planned unit unless blocked or explicitly asked to stop. This protocol improves recoverability and reduces oversized chat rendering, but cannot guarantee prevention of ChatGPT client/server crashes.
+
+
+## PHASE 29 — Comprehensive Native Android Application | P0 — Active
+
+هدف این فاز ساخت اپلیکیشن جامع Native Android است؛ نه افزودن صفحات Native در کنار WebView. پشته هدف Kotlin-first، Jetpack Compose (پس از ADR)، Navigation بومی، Room، DataStore، Repository/UseCase و Android platform APIs است. نسخه دقیق ابزارها در NATIVE-01 از وضعیت واقعی Gradle/AGP/JDK/SDK تثبیت می‌شود.
+
+کاربر فعال و داده عملیاتی وجود ندارد؛ migration از LocalStorage/SharedPreferences یا Backupهای آزمایشی WebView در محدوده نیست. مدل Native تمیز طراحی می‌شود؛ schema versioning و Backup/Restore معتبر الزامی است. Web/PWA Deferred است. منطق قبلی فقط پس از ممیزی و تست قابل بازاستفاده است؛ UI وب و JS Bridge در معماری هدف نیستند.
+
+زیرتسک‌ها: NATIVE-01 ممیزی/ADR؛ NATIVE-02 foundation/design system؛ NATIVE-03 onboarding/settings/permissions؛ NATIVE-04 domain/Room/DataStore؛ NATIVE-05 dashboard/planner/checklist؛ NATIVE-06 routine/sleep/habits/reminders؛ NATIVE-07 fitness/health/study؛ NATIVE-08 tasks/events/finance؛ NATIVE-09 trading/risk/journal؛ NATIVE-10 MT5 read-only؛ NATIVE-11 backup/import/export؛ NATIVE-12 analytics؛ NATIVE-13 security/accessibility/performance/QA؛ NATIVE-14 حذف WebView؛ NATIVE-15 Native Preview/RC. معیارهای تفصیلی در PLAN.md هستند.
