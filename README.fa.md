@@ -8,7 +8,7 @@
 [![تست جاوااسکریپت](https://github.com/kian-irani/trader-apk-project/actions/workflows/javascript-tests.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/javascript-tests.yml)
 [![CodeQL](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml)
 
-**[English](README.md) · [نسخه وب](https://kian-irani.github.io/trader-apk-project/) · [دانلود اندروید](https://github.com/kian-irani/trader-apk-project/releases) · [مستندات](docs/)**
+**[English](README.md) · [دانلود اندروید](https://github.com/kian-irani/trader-apk-project/releases) · [مستندات](docs/)**
 
 </div>
 
@@ -24,9 +24,9 @@
   <b>برنامه‌ریزی</b> ← <b>یادآوری</b> ← <b>اقدام</b> ← <b>ثبت</b> ← <b>بازبینی</b> ← <b>بهبود</b>
 </p>
 
-نسخه اندروید، فارسی‌محور و راست‌چین است و با پوسته سبک WebView و فایل‌های HTML/CSS/JavaScript اجرا می‌شود. نسخه وب/PWA در همین مخزن و در پوشه [web/](web/) نگهداری می‌شود.
+هدف قطعی محصول، ساخت یک **اپلیکیشن جامع Native Android** با رابط بومی، فارسی‌محور و راست‌چین است. نسخه فعلی مخزن هنوز Hybrid است و صفحات مهمی در WebView اجرا می‌شوند؛ PHASE 29 مسیر فعال برای ساخت کامل اپ Native است. توسعه Web/PWA به تعویق افتاده و معماری هدف Android نیست.
 
-> **وضعیت پروژه:** توسعه فعال. برنامه‌ریزی تمرین، ثبت جلسات، ذخیره‌سازی محلی نسخه‌بندی‌شده و Backup/Restore امن پیاده‌سازی و در CI بررسی شده‌اند. یادآور تمرین و QA روی گوشی واقعی هنوز باز هستند. نسخه وب داده محلی مستقل دارد و همگام‌سازی خودکار بین وب و اندروید وجود ندارد.
+> **وضعیت پروژه:** تصمیم قطعی برای ساخت محصول Native ثبت شده است. کاربر فعال یا داده عملیاتی وجود ندارد؛ بنابراین مدل داده Native بدون مهاجرت از storage آزمایشی WebView طراحی می‌شود. کد Hybrid فعلی فقط مرجع است و منطق آن پس از ممیزی و تست قابل بازاستفاده خواهد بود.
 
 ## پیش‌نمایش محصول
 
@@ -41,6 +41,8 @@
 </div>
 
 ## قابلیت‌ها و وضعیت فعلی
+
+جدول زیر فقط وضعیت کد Legacy موجود در مخزن را توصیف می‌کند و به‌معنای تحویل این قابلیت‌ها در اپلیکیشن Native جدید نیست. جایگزین‌های Native باید در PHASE 29 پیاده‌سازی و آزموده شوند.
 
 | بخش | وضعیت |
 |---|---|
@@ -61,19 +63,18 @@
 - **اولویت با داده محلی:** داده‌های شخصی و معاملاتی تا حد امکان روی دستگاه باقی می‌مانند؛ خروجی گرفتن یا قابلیت‌های آینده فقط طبق رضایت صریح انجام می‌شوند.
 - **مزاحم نبودن هنگام ترید:** یادآوری‌های روتین و ورزش نباید وسط جلسه معاملاتی مزاحمت ایجاد کنند؛ رفتار اعلان باید قابل تنظیم و آگاه از زمینه باشد.
 - **ثبت واقعی فعالیت:** اعلان یادآوری به‌معنای انجام‌شدن کار نیست.
-- **عدم ادعای همگام‌سازی:** داده وب و اندروید فعلاً جداست؛ مسیر انتقال موجود، خروجی/پشتیبان‌گیری است مگر قابلیت همگام‌سازی واقعاً طراحی و پیاده‌سازی شود.
+- **مرز پلتفرم Legacy:** Web/PWA از MVP Native خارج و Deferred است. داده‌های نسخه قدیمی وب و Android جدا هستند و همگام‌سازی چنددستگاهی ادعا نمی‌شود.
 
 ## دریافت برنامه
 
 <div align="center">
 
 [![نسخه آزمایشی اندروید](https://img.shields.io/badge/Android-نسخه%20آزمایشی-76B900?style=for-the-badge&logo=android&logoColor=white)](https://github.com/kian-irani/trader-apk-project/releases)
-[![نسخه وب](https://img.shields.io/badge/Web-اجرای%20PWA-1F6FEB?style=for-the-badge&logo=pwa&logoColor=white)](https://kian-irani.github.io/trader-apk-project/)
 
 </div>
 
 - فایل‌های اندروید فعلی **Debug Preview و بدون امضای Production** هستند، مگر اینکه در صفحه انتشار همان نسخه خلاف آن صریحاً ذکر شده باشد.
-- نسخه وب یک PWA جداگانه است و در مرورگر سازگار قابل نصب است.
+- هنوز Native Preview منتشر نشده است. APKهای انتشار قدیمی، نسخه‌های آزمایشی Hybrid هستند و محصول Native جدید محسوب نمی‌شوند.
 - پیش از نصب APK، [راهنمای ساخت و نصب اندروید](README-APK.md) را بخوان.
 
 ## مستندات
@@ -85,7 +86,7 @@
 | [مسترپلن](docs/MASTER_ROADMAP.md) | فازها و معیارهای پذیرش |
 | [وضعیت پروژه](docs/PROJECT_STATUS.md) | وضعیت تأییدشده، ریسک‌ها و بدهی فنی |
 | [فهرست قابلیت‌ها](docs/FEATURES.md) | تفکیک امکانات موجود و برنامه‌ریزی‌شده |
-| [معماری](docs/ARCHITECTURE.md) | ساختار Android/WebView/JavaScript |
+| [معماری](docs/ARCHITECTURE.md) | معماری هدف Native و وضعیت Legacy |
 | [سیستم طراحی](docs/DESIGN_SYSTEM.md) | توکن‌ها، RTL و راهنمای اجزا |
 | [ساخت و تست](docs/BUILD_AND_TEST.md) | دستورات بازتولیدپذیر و شواهد CI |
 | [تاریخچه تغییرات](CHANGELOG.md) | سوابق نسخه‌ها |
@@ -93,7 +94,7 @@
 
 ## توسعه
 
-پروژه اندروید از Java، Gradle و فایل‌های HTML/CSS/JavaScript استفاده می‌کند. GitHub Actions مسیر مرجع ساخت و اعتبارسنجی است.
+معماری مصوب آینده Kotlin و Jetpack Compose است؛ شاخه main فعلاً نسخه Legacy مبتنی بر Java/WebView است و تا اجرای PHASE 29 جایگزین نشده است. جزئیات ممیزی و Toolchain در [ADR-0001](docs/adr/ADR-0001-native-android-architecture.md) ثبت شده‌اند. GitHub Actions مسیر مرجع ساخت و اعتبارسنجی است.
 
 اجرای تست پارسر اعلان‌ها:
 
@@ -140,14 +141,14 @@ gradle --no-daemon clean assembleDebug
 </div>
 
 
-## نسخه وب
+## جهت پلتفرم
 
-منبع اصلی نسخه وب در پوشه [`web/`](web/) قرار دارد و از GitHub Pages همین مخزن منتشر می‌شود: https://kian-irani.github.io/trader-apk-project/. فایل‌های Android WebView از همین منبع همگام می‌شوند. داده‌های مرورگر و Android جدا هستند؛ برای انتقال از پشتیبان‌گیری/خروجی برنامه استفاده کنید. [مستندات وب](docs/WEB_PWA.md).
+توسعه Web/PWA از مسیر اصلی خارج و Deferred شده است. پوشه `web/` و assetهای WebView فعلی فقط مرجع میراثی‌اند؛ قابلیت جدید محصول روی آن‌ها ساخته نخواهد شد.
 
 
-آخرین نسخه آزمایشی: [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1) · [دانلود مستقیم APK](https://github.com/kian-irani/trader-apk-project/releases/download/v0.7.0-preview.1/app-debug.apk).
+آخرین نسخه آزمایشی قدیمی Hybrid (نه Native): [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1) · [دانلود مستقیم APK](https://github.com/kian-irani/trader-apk-project/releases/download/v0.7.0-preview.1/app-debug.apk).
 
 
 ## وضعیت بازطراحی بومی اندروید
 
-بازطراحی Android-first شامل پوسته بومی، نوار ناوبری پنج‌گانه و خلاصه صفحات اصلی در [PR شماره ۴۲](https://github.com/kian-irani/trader-apk-project/pull/42) در حال بررسی است. هر چهار بررسی JavaScript، ساخت Debug اندروید، Web PWA و CodeQL روی آخرین commit این PR موفق شده‌اند؛ اما PR هنوز ادغام نشده است. بخشی از CRUD و صفحات ثانویه همچنان در WebView قرار دارند و تست نصب/تعامل روی گوشی واقعی باز است. برای این تغییر هنوز نسخه Preview جدیدی منتشر نشده است.
+[PR شماره ۴۲](https://github.com/kian-irani/trader-apk-project/pull/42) بخشی از صفحات Native را اضافه می‌کند، اما هنوز به WebView وابسته است. ممیزی NATIVE-01 در ADR-0001 تکمیل شده و تصمیم، عدم ادغام مستقیم و انتقال انتخابی منطق مستقل است.

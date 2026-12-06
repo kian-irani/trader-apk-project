@@ -1,5 +1,10 @@
 # فهرست قابلیت‌ها
 
+## تفسیر وضعیت با هدف Native — 2026-12-06
+
+قابلیت‌های موجود در WebView/JavaScript صرفاً نمونه یا منطق فعلی هستند و تحویل Native محسوب نمی‌شوند. مقصد همه قابلیت‌ها Native Android است؛ WebView/PWA خارج از مسیر اصلی‌اند. کاربر فعال/داده عملیاتی وجود ندارد، پس migration از storage آزمایشی WebView لازم نیست. هر ماژول فقط پس از پیاده‌سازی و تست واقعی Native به وضعیت «موجود» تغییر می‌کند.
+
+
 این فهرست بین وضعیت فعلی کد و هدف محصول تمایز می‌گذارد. وجود یک عنوان در این سند به‌معنای کامل‌بودن یا تست‌شدن آن قابلیت نیست.
 
 راهنمای وضعیت:
@@ -11,8 +16,8 @@
 
 | قابلیت | وضعیت | یادداشت |
 |---|---|---|
-| پوسته Android و WebView | موجود در کد | `MainActivity` |
-| پل JavaScript/Java | موجود در کد | باید مرز امنیتی آن بررسی شود |
+| پوسته Android فعلی | موجود؛ Legacy/Hybrid | مقصد، پوسته Native مستقل است |
+| پل JavaScript/Java | موجود؛ Legacy | در معماری نهایی حذف می‌شود |
 | ذخیره‌سازی محلی | موجود در کد | ساختار و مهاجرت داده نیازمند ممیزی |
 | پشتیبان و بازیابی | موجود در کد؛ CI سبز | Backup نسخه‌بندی‌شده، allowlist، validation، حفظ داده ورزش در legacy backup، Import اتمیک، journal، rollback و recovery؛ QA واقعی Restore روی گوشی باز است |
 | رابط ماژولار | برنامه‌ریزی‌شده | ابتدا نقشه‌برداری، سپس استخراج تدریجی |
@@ -74,10 +79,10 @@
 
 | قابلیت | وضعیت | یادداشت |
 |---|---|---|
-| JavaScript CI | موجود و سبز روی main | بررسی نحوی و شش مجموعه تست Node |
+| JavaScript CI | موجود و سبز روی main | بررسی Syntax و ۱۰ مجموعه تست Node در main؛ PR #42 مجموعه trade.js را اضافه کرده و به ۱۱ مجموعه می‌رساند |
 | Android Debug CI | موجود و سبز روی main | اجرا روی Push و Pull Request، مستقل از Secret امضا |
 | Signed Production Release | موجود؛ اجرای دستی | نیازمند Secretهای امن و معتبر Keystore |
-| Phase Preview Release | دو انتشار موفق | `v0.26.0-preview.1` و `v0.26.0-preview.2`؛ APK Debug بدون امضای Production، Tag نسخه‌بندی‌شده، SHA-256 و GitHub Prerelease |
+| Phase Preview Release | سه انتشار موفق | `v0.26.0-preview.1`، `v0.26.0-preview.2` و `v0.7.0-preview.1`؛ آخرین انتشار به‌ترتیب زمان انتشار، Preview قدیمی Hybrid است: run `47593235668`، source `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`، artifact `15963113462`، SHA-256 `5029627a96de3f4b61719c602486b07c76fa6419c5b1675cad82557be5ae5d1a` |
 | GitHub agent skill | موجود در مخزن | `.github/skills/github-project-phase-delivery/SKILL.md` |
 
 
@@ -98,7 +103,7 @@
 | ثبت دستی ژورنال از Native | در PR باز؛ CI موفق | فقط ثبت رکورد دستی؛ بدون ارسال/تغییر/بستن سفارش یا پوزیشن MT5 |
 | نرمال‌سازی ورودی عددی فارسی/عربی | در PR باز؛ JUnit در PR | پشتیبانی از ارقام فارسی/عربی، جداکننده اعشار/گروه و علامت منفی Unicode |
 
-**شواهد:** PR #42 با HEAD 65f7c59c80316f13ac53263f83bf7a3916e55863؛ JS 47597263032، Android 47597263009، Web PWA 47597263035 و CodeQL 47597263067 همگی PASS. تا ادغام PR و QA فیزیکی، این موارد قابلیت‌های در صف ادغام‌اند، نه وضعیت منتشرشده main.
+**شواهد:** PR #42 با HEAD `dedd408e2b0729a8bf6ee27217f6294cafa9334e`؛ JavaScript Tests `47655950214`، Android Debug/JUnit `47655950183`، Web PWA `47655950184` و CodeQL `47655950373` همگی PASS. شاخه PR شامل ۱۱ مجموعه تست JavaScript و ۷ فایل تست JVM/JUnit است. تا ادغام PR و QA فیزیکی، این موارد قابلیت‌های در صف ادغام‌اند، نه وضعیت منتشرشده main.
 
 
 ## توسعه و نگهداری پروژه
@@ -107,3 +112,23 @@
 |---|---|---|
 | بازیابی کارهای طولانی پس از قطع نشست (RTEP) | سیاست مستندشده | Checkpoint در Plan، Commitهای اتمیک، handoff دقیق و گزارش کوتاه؛ تضمین‌کننده رفع Crash خود اپ ChatGPT نیست |
 | فهرست مهارت‌های مخزن | ممیزی‌شده | تنها Skill تأییدشده: `.github/skills/github-project-phase-delivery/SKILL.md`; کشف Skillهای جدید در شروع نشست الزامی است |
+
+
+## Backlog قابلیت‌های Native
+
+| حوزه | وضعیت Native | Task |
+|---|---|---|
+| Foundation و Design System | آماده شروع | NATIVE-02؛ NATIVE-01 و ADR-0001 تکمیل شده‌اند |
+| Onboarding، Settings، Permission Center | برنامه‌ریزی‌شده | NATIVE-03 |
+| Domain، Room، DataStore و Repository | برنامه‌ریزی‌شده | NATIVE-04 |
+| Dashboard، Planner، Calendar و Checklist | برنامه‌ریزی‌شده | NATIVE-05 |
+| Routine، Sleep، Habits و Reminder Engine | برنامه‌ریزی‌شده | NATIVE-06 |
+| Fitness، آب/تغذیه، Study/Focus | برنامه‌ریزی‌شده | NATIVE-07 |
+| Tasks، Events و Finance | برنامه‌ریزی‌شده | NATIVE-08 |
+| Trading، Risk و Journal | برنامه‌ریزی‌شده | NATIVE-09 |
+| MT5 Listener فقط‌خواندنی | برنامه‌ریزی‌شده؛ منطق قبلی نیازمند ممیزی | NATIVE-10 |
+| Backup/Restore و Import/Export | برنامه‌ریزی‌شده | NATIVE-11 |
+| Reports و Weekly Review | برنامه‌ریزی‌شده | NATIVE-12 |
+| Security، Accessibility، Performance و QA | برنامه‌ریزی‌شده | NATIVE-13 |
+| حذف WebView از Runtime | برنامه‌ریزی‌شده | NATIVE-14 |
+| Native Preview/Release Candidate | برنامه‌ریزی‌شده | NATIVE-15 |

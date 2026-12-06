@@ -1,7 +1,26 @@
 # Build and Test Baseline
 
-## Repository baseline
-- Android app: Java + WebView.
+## Native Android target baseline — NATIVE-01 / ADR-0001
+
+**Approved target candidate:** JDK 17, Gradle 8.14.8, AGP 8.13.2, Kotlin 2.3.0, Compose Compiler Plugin 2.3.0, Compose 1.11.4 stable line, compileSdk 36, targetSdk 36 and minSdk 26. The Gradle Wrapper is not yet committed; adding it with the official distribution checksum is part of NATIVE-02. Compose 1.12.0+ requires compileSdk 37 and AGP 9.2+, so NATIVE-02 must pin the BOM for Compose 1.11.4 and prove the exact build.
+
+**Current main is still legacy:** Java + WebView, compileSdk 35, targetSdk 34, minSdk 26. CI installs Gradle 8.13 and JDK 17 directly. Do not describe the current main APK as the completed Native product.
+
+**PR #42 candidate:** HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e; Kotlin plugin 2.3.0, AGP 8.13.0, compileSdk 36, targetSdk 34, minSdk 26. It has seven JVM/JUnit test files and Android CI runs testDebugUnitTest before assembleDebug. Its JavaScript workflow adds trade.js, bringing the Node suite count to eleven. The branch remains WebView-backed and does not use Compose.
+- JavaScript Tests #47655950214 — PASS
+- Android Debug/JUnit/APK #47655950183 — PASS
+- Web PWA Validation #47655950184 — PASS
+- CodeQL #47655950373 — PASS
+- Physical-device QA — NOT RUN / owner validation pending.
+
+**PR #55 latest validated head before this handoff update:** 3749054a18bc3c2e72389c84cca6fce4a926d4d8; Android Debug run #47662003586 PASS, JavaScript Tests run #47662003646 PASS, CodeQL workflow #47662003577 PASS. This commit only records the final validation evidence; recheck all required PR checks on its resulting HEAD.
+
+**Release constraint:** Google Play requires target API 36 or higher for new apps and app updates from 2026-08-31. targetSdk 34 on PR #42 is therefore not a public-release target. See [ADR-0001](adr/ADR-0001-native-android-architecture.md).
+
+> **Native reset:** هدف محصول Native Android است. تست‌های JavaScript و Web/PWA فعلی baseline میراثی‌اند و به‌تنهایی معیار پذیرش قابلیت Native نیستند. کاربر فعال/داده عملیاتی وجود ندارد؛ migration از storage آزمایشی WebView لازم نیست.
+
+## Legacy repository baseline (main before NATIVE-02)
+- Android app on main: Java + WebView (legacy baseline; not the approved target architecture).
 - Main UI: app/src/main/assets/index.html.
 - MT5 parser: app/src/main/assets/mt.js.
 - Parser tests: tests/mt.js.
@@ -16,7 +35,9 @@
 - Habit helper tests: `node tests/habits.js`
 - Workout helper tests: `node tests/workouts.js`
 - Workout UI parser tests: `node tests/workout-ui.js`
-- Workout storage tests: `node tests/workout-store.js`\n- Backup/Restore tests: `node tests/backup.js`\n- Static HTML/CSS structure checks: `node tests/static-assets.js`
+- Workout storage tests: `node tests/workout-store.js`
+- Backup/Restore tests: `node tests/backup.js`
+- Static HTML/CSS structure checks: `node tests/static-assets.js`
 - Android Debug APK: `gradle --no-daemon clean assembleDebug` (preview version name can be set with `APP_VERSION_NAME`; CI `versionCode` uses global `GITHUB_RUN_ID` to remain unique across workflows).
 - Android Release APK: `gradle :app:assembleRelease` (requires secure signing configuration; GitHub Release workflow is manual-only).
 
@@ -238,7 +259,7 @@ gradle --no-daemon clean assembleDebug --stacktrace
 ## Versioned phase preview publishing
 - Build workflow: `.github/workflows/phase-preview-release.yml`.
 - Trigger: push to a branch named `release/phase-N-vX.Y.Z-preview.N`.
-- It validates JavaScript syntax, runs all six Node test suites, builds a versioned Debug APK, calculates SHA-256, uploads a 90-day artifact and publishes a GitHub prerelease.
+- Historical PHASE 26 workflow validated six Node suites; current main JavaScript workflow runs ten suites, and the PR #42 branch adds trade.js for eleven. The preview workflow builds a versioned Debug APK, calculates SHA-256, uploads an artifact and publishes a GitHub prerelease.
 - Preview APK is unsigned and labelled for testing; it is not a production-signed release.
 - Never reuse an existing tag. Increment the preview sequence for every additional preview.
 - Reproducible version example for PHASE 26: `release/phase-26-v0.26.0-preview.1`.
@@ -289,14 +310,14 @@ gradle --no-daemon clean assembleDebug --stacktrace
 
 ## شواهد CI بازطراحی Native Android — PR #42 (2026-12-06)
 
-PR: https://github.com/kian-irani/trader-apk-project/pull/42 — HEAD 65f7c59c80316f13ac53263f83bf7a3916e55863، وضعیت Open و هنوز Merge نشده.
+PR: https://github.com/kian-irani/trader-apk-project/pull/42 — HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e، وضعیت Open و هنوز Merge نشده.
 
 | Workflow | Run ID | نتیجه |
 |---|---:|---|
-| JavaScript Tests | 47597263032 | PASS |
-| Android Debug Build | 47597263009 | PASS |
-| Web PWA Validation | 47597263035 | PASS |
-| CodeQL Security Analysis | 47597263067 | PASS |
+| JavaScript Tests | 47655950214 | PASS |
+| Android Debug Build | 47655950183 | PASS |
+| Web PWA Validation | 47655950184 | PASS |
+| CodeQL Security Analysis | 47655950373 | PASS |
 
 این نتایج فقط CI روی commit فوق را اثبات می‌کنند. نصب/ارتقای APK، back navigation، تعامل RTL و حفظ داده روی Samsung Galaxy A53 هنوز Device QA نشده‌اند. تا ثبت تست دستگاه، از این CI به‌عنوان شواهد QA فیزیکی یا مجوز انتشار Preview استفاده نشود.
 
@@ -359,3 +380,19 @@ Testing is selected by changed behavior and risk. The objective is sufficient co
 7. Record evidence in Plan and the relevant task/PR.
 
 The repository's required PR CI currently includes JavaScript Tests, Android Debug Build and CodeQL; additional workflows apply where configured by path/event. A successful check must belong to the exact PR head SHA.
+
+
+## Native Android target validation strategy — PHASE 29
+
+- NATIVE-01 تکمیل شده و ADR-0001 Toolchain/SDK را تثبیت کرده است؛ NATIVE-02 باید Wrapper، Kotlin/Compose foundation و نسخه‌های dependency سازگار را با CI اعتبارسنجی کند.
+- Debug APK بدون signing secrets ساخته شود.
+- JVM unit tests: domain/use cases، risk math، timezone/scheduling، parser و validation.
+- Room/repository tests: constraints، relations، transactions، queries و backup/restore.
+- Compose UI tests: onboarding، navigation، CRUD، empty/loading/error، RTL و font scaling.
+- Instrumentation: Notification Listener، Alarm/WorkManager، boot recovery و permission lifecycle.
+- Backup: round-trip، فایل خراب/ناقص، rollback و عدم overwrite ناخواسته.
+- Quality: Android Lint، CodeQL، Manifest/permission audit و privacy/log review.
+- Web/PWA tests فقط هنگام تغییر همان بخش Deferred اجرا می‌شوند؛ شرط پذیرش Native نیستند.
+- Device QA فقط پس از نصب و اجرای واقعی روی دستگاه ثبت می‌شود.
+
+Preview فقط وقتی Native نامیده می‌شود که تمام مسیرهای اعلام‌شده واقعاً Native باشند؛ تا پیش از NATIVE-14 هر نسخه‌ای که صفحه/عملیات اصلی را در WebView اجرا کند باید Hybrid Preview نام‌گذاری شود.
