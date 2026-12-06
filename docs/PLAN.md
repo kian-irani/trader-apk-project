@@ -4,7 +4,7 @@
 
 این پروتکل برای جلوگیری از وابستگی پیشرفت پروژه به بازماندن صفحه چت اجباری است؛ **محدوده کار، تست، کیفیت یا ادامه اجرا هرگز برای سبک‌کردن چت کاهش داده نمی‌شود.**
 
-- [ ] **RTEP-01 — ثبت و استقرار پروتکل مقاوم:** ثبت قوانین در `AGENTS.md`، Skill، همین Plan و مستندات فنی؛ تقسیم کار بزرگ به واحدهای قابل‌تحویل؛ Checkpoint و Commit در مرزهای پایدار؛ بازیابی از آخرین وضعیت Commit‌شده؛ گزارش کوتاه؛ عدم ادعای اجرای پس‌زمینه؛ ادامه پس از Checkpoint تا تکمیل یا مانع واقعی.
+- [x] **RTEP-01 — ثبت و استقرار پروتکل مقاوم:** ثبت قوانین در `AGENTS.md`، Skill، همین Plan و مستندات فنی؛ تقسیم کار بزرگ به واحدهای قابل‌تحویل؛ Checkpoint و Commit در مرزهای پایدار؛ بازیابی از آخرین وضعیت Commit‌شده؛ گزارش کوتاه؛ عدم ادعای اجرای پس‌زمینه؛ ادامه پس از Checkpoint تا تکمیل یا مانع واقعی.
   - معیار پذیرش: هیچ پیشرفت تکمیل‌شده‌ای فقط در متن چت باقی نماند؛ handoff دقیق و قابل بازیابی باشد؛ گزارش‌ها کوتاه و فاقد dump بزرگ باشند؛ اجرای کار به‌دلیل محدودیت چت متوقف نشود.
   - فایل‌ها: `AGENTS.md`, `.github/skills/github-project-phase-delivery/SKILL.md`, `docs/PLAN.md`, `docs/MASTER_ROADMAP.md`, `docs/PROJECT_STATUS.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, `docs/BUILD_AND_TEST.md`, `CHANGELOG.md`.
   - اعتبارسنجی: بازخوانی فایل‌های تغییرکرده از Branch؛ بررسی لینک‌ها/Markdown و اجرای CIهای PR؛ هیچ تست برنامه‌ای را صرفاً به‌دلیل این تغییر مستنداتی ادعای اجراشده نکن.
@@ -602,3 +602,14 @@
 - PR #43 مستندات باز است؛ ادغام پس از سبزشدن بررسی‌های لازم.
 - هیچ نسخه Preview جدیدی برای Native UX منتشر نشده است.
 - اقدام بعدی: منتظر تکمیل CodeQL روی PR #43 بمان؛ سپس PR مستندات را در صورت سبز بودن بررسی‌های الزامی ادغام و CI روی main را بررسی کن. پس از آن نتیجه تست گوشی از مالک محصول گرفته شود و PR #42 بر اساس آن اصلاح/ادغام گردد.
+
+## تحویل نشست — RTEP / 2026-12-06
+
+- Branch: docs/resilient-session-execution-2026-12-06 (مبنای main با SHA زمان ایجاد PR: 29318e9f068b1bf5799a5e889869e4fac542a417).
+- PR: [#54](https://github.com/kian-irani/trader-apk-project/pull/54) — باز، ادغام‌نشده؛ HEAD هنگام ایجاد PR: d631bb477144559e9c977c668eb668895ef4812f.
+- وضعیت CI هنگام handoff: هنوز Workflow run یا commit status برای HEAD از API برنگشته است؛ PASS فرض نشود. اقدام بعدی: بررسی مجدد PR #54 و اجرای/انتظار برای همه checkهای الزامی؛ فقط پس از سبزشدن ادغام و سپس بررسی CI روی main.
+- ۱۰ فایل مستنداتی تغییر کرده‌اند: AGENTS.md، Skill تحویل، docs/PLAN.md، docs/PROJECT_STATUS.md، docs/MASTER_ROADMAP.md، docs/FEATURES.md، docs/ARCHITECTURE.md، docs/BUILD_AND_TEST.md، README.md و CHANGELOG.md.
+- Commitهای متوالی شاخه: 020afc7646b7b31eaadb46d73753eefb8533604b (AGENTS)، c33eca5c6865da17083a61873097d248726a4b69 (Skill)، 7cd3b16d3373299f383bf9954eb9748120f277bb (Plan)، 3f1e69f38c8eb7a7e6ff8ab87ab74a7b0620cef4 (Status)، 1e947cdaed17ecd6379965ad7021e07d197316cd (Roadmap)، dc0980d6909108d9c99af6d046e792a2095cc9aa (Features)، a29da5f99b5e34400ee8cb4dbcdd7bb2b6055852 (Architecture)، 5f744c8128166aaedcf0936c98f2ca0ad1947e68 (Build/Test)، a7fd8ec0678ed6bd13093cc82bd93ed0f6fedf49 (Changelog)، d631bb477144559e9c977c668eb668895ef4812f (README و HEAD نهایی).
+- Skill inventory: فهرست واقعی .github/skills/ در main بررسی شد؛ فقط github-project-phase-delivery وجود دارد. همان Skill به RTEP و الزام inventory در هر نشست گسترش یافت. هیچ Skill دیگری در مخزن شناسایی نشد.
+- تست محصول/بیلد اجرا نشده چون تغییرات صرفاً مستنداتی‌اند؛ CI مربوط به PR در انتظار است. هیچ ادعای تست Runtime یا Device QA وجود ندارد.
+- بازیابی پس از قطع: از PR #54، Branch فوق و آخرین handoff همین فایل ادامه بده؛ پس از ادغام، handoff را با SHA واقعی main و CI جایگزین کن.
