@@ -9,6 +9,8 @@ const androidShell = fs.readFileSync('app/src/main/java/ir/trader/journal/MainAc
 const nativeDashboard = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeDashboard.java', 'utf8');
 const nativePlanner = fs.readFileSync('app/src/main/java/ir/trader/journal/NativePlannerDashboard.java', 'utf8');
 const nativeChecklist = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeChecklistDashboard.java', 'utf8');
+const nativePlannerCode = nativePlanner.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, '');
+const nativeChecklistCode = nativeChecklist.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, '');
 const nativeTrading = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeTradingDashboard.java', 'utf8');
 const nativeReports = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeReportsDashboard.java', 'utf8');
 const nativeTradeDialog = fs.readFileSync('app/src/main/java/ir/trader/journal/NativeTradeEntryDialog.java', 'utf8');
@@ -189,7 +191,7 @@ assert.match(html, /if\(!sto\('rtst'\+day,statuses\)\)\{sto\('rtd'\+day,oldDone\
   'planner persistence must roll back the first daily key if the second write fails');
 assert.match(nativePlanner, /validStatus\(task\.optString\("status"/,
   'Native Planner must validate the existing status vocabulary');
-assert.doesNotMatch(nativePlanner, /SharedPreferences|localStorage/,
+assert.doesNotMatch(nativePlannerCode, /SharedPreferences|localStorage/,
   'Native Planner must not create an independent persistence path');
 assert.match(androidShell, /private void updatePlannerDone\(String taskKey, boolean checked\)[\s\S]*?JSONObject\.quote\(taskKey\)/,
   'MainActivity must safely quote the task key before calling JavaScript');
@@ -221,7 +223,7 @@ assert.match(nativeChecklist, /setOnCheckedChangeListener/,
   'native checklist toggles must invoke a controlled callback');
 assert.match(nativeChecklist, /refreshProgress\(\)/,
   'native checklist progress must update immediately after a toggle');
-assert.doesNotMatch(nativeChecklist, /SharedPreferences|localStorage/,
+assert.doesNotMatch(nativeChecklistCode, /SharedPreferences|localStorage/,
   'native checklist must not create an independent persistence path');
 assert.match(androidShell, /new NativeChecklistDashboard\(this, \(\) -> openChecklistDetails\(\),[\s\S]*?updateChecklistItem/,
   'the native checklist must be wired to the bounded JavaScript update callback');
