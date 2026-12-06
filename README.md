@@ -150,14 +150,14 @@ Latest preview: [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/t
 The Android-first navigation and native overview screens are under review in [PR #42](https://github.com/kian-irani/trader-apk-project/pull/42). Its validated code/test commit has passing JavaScript, Android Debug, Web PWA and CodeQL workflows. The PR is **not merged**; detailed CRUD and some secondary screens remain in WebView, and physical-device QA is still pending. No new preview release is claimed for this work.
 
 
-## Planned next product improvements
+## Current development branch — PR #42
 
-The next Android work includes a first-run setup wizard, a dedicated Settings/permissions center, clearer MetaTrader notification-journal controls and optional Health Connect sleep import. These are tracked in [issues #44–#46](https://github.com/kian-irani/trader-apk-project/issues) and are not included in the currently published APK.
+The open Native UX branch includes a resumable first-run setup wizard, a fully native Android Settings/permissions dashboard, a separate MT5 Notification Listener permission and Auto Journal switch, and optional Health Connect sleep import. These changes are implemented in source but are **not merged or included in the published Preview APK**. Automated checks passed on the preceding code head; the latest sleep-navigation fix and regression assertions still require fresh CI. Physical-device QA remains pending.
 
 
 ## Settings and onboarding (open PR #42)
 
-The current development branch adds a resumable first-run setup wizard, a dedicated Settings destination and clearer MetaTrader notification-journal controls. The work has passing automated JavaScript, Android Debug, PWA and CodeQL checks, but is not merged or included in a published APK. Health Connect sleep import is planned separately and is not yet available. Physical-device QA remains pending.
+The current development branch adds a resumable first-run wizard, Native Settings, separate MT5 listener/Auto Journal controls, and Health Connect READ_SLEEP import with optional once-daily foreground sync. These features remain in open PR #42 and are not in the published APK. The latest sleep-navigation fix and its new static regression checks require fresh CI; physical-device QA remains pending.
 
 
 ## واردکردن خواب از Health Connect (PR باز شماره ۴۲)
@@ -167,9 +167,14 @@ The current development branch adds a resumable first-run setup wizard, a dedica
 
 ## Health Connect sync options (development branch)
 
-Users can manually import sleep sessions, or opt into foreground auto-sync after granting READ_SLEEP. Auto-sync runs only when the app is opened/resumed and at most once per local day; no background service is used. The newest auto-sync refinement is awaiting CI and device QA, and is not included in the published APK.
+Users can manually import sleep sessions, or opt into foreground auto-sync after granting READ_SLEEP. Auto-sync runs only when the app is opened/resumed and at most once per local day; no background service is used. The auto-sync implementation is in open PR #42, not the published APK. The latest sleep-navigation fix is newer than the last green CI head and requires fresh CI; device QA remains pending.
 
 
 ## تنظیمات Native اندروید (PR باز شماره ۴۲)
 
 صفحه تنظیمات APK اکنون یک صفحه Native واقعی با رابط راست‌چین است و وضعیت/دکمه‌های واقعی مجوز اعلان برنامه، ژورنال MT5 و Health Connect را نشان می‌دهد. نسخه وب/PWA صفحه تنظیمات HTML خودش را حفظ می‌کند. صفحه خوش‌آمدگویی هنوز با WebView رندر می‌شود، اما به‌صورت تمام‌صفحه روی پوسته Native نمایش داده می‌شود. تست خودکار موفق است؛ تست گوشی باقی مانده و این تغییر هنوز در APK منتشرشده نیست.
+
+
+### Sleep form navigation fix (open PR #42)
+
+The Settings > Sleep shortcut now reveals the editable WebView details before scrolling to the sleep form. The previous navigation path could keep the WebView hidden behind Native Home. Static regression checks cover the route and the date/time/reminder/quality/notes/save controls. Exact-head CI and device verification are still pending.
