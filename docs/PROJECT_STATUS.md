@@ -209,3 +209,13 @@
 - CI فوق روی SHA کد/تست اجرا شده؛ Commitهای بعدی فقط مستندات را تغییر داده‌اند و CI روی آن‌ها هنوز اجرا نشده است.
 - اصلاح حفظ تب Trading پس از ذخیره ژورنال Native در کد و تست موجود است.
 - Device QA روی گوشی واقعی، از جمله نصب/ارتقا و حفظ داده، هنوز انجام نشده است؛ هیچ ادعای QA فیزیکی یا Preview جدید وجود ندارد.
+
+
+## Branch reconciliation — Native UX PR #42 (2026-12-06)
+
+- A content-preserving merge commit reconciled PR #43's `main` documentation commit with the Native UX branch: `c1d1b9c4786273bdb601869028f0115258f30521` (parents: feature `63a6507f154fae6c933417ede677c6dcdf39f259`, main `29318e9f068b1bf5799a5e889869e4fac542a417`).
+- Branch ref update used an expected SHA; no force push was used.
+- Compare is now `ahead` by 54 and `behind` by 0; merge-base equals current main; GitHub reports `mergeable=true`.
+- Four PR workflows started on the merge commit: JavaScript `47628409385`, CodeQL `47628409315`, Android Debug `47628409306`, Web PWA `47628409300` (all in progress at the time of this update).
+- The prior passing CI still applies to code/test SHA `75f2c092...`; the four new runs must complete successfully on the exact merge commit before merge.
+- Physical-device QA remains unperformed and is still required before a Preview release or final Native UX completion.
