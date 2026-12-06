@@ -578,7 +578,7 @@ assert.match(mtReconcilerSource, /const q=exactVolume[\s\S]*?largerVolume\.lengt
   'an oversized exit must not fall back to mutating the only smaller open position');
 assert.match(mtReconcilerSource, /largerVolume\.length===1[\s\S]*?largerVolume\.length>1\?null/,
   'partial closes must require a unique larger-volume candidate');
-assert.match(mtReconcilerSource, /چند پوزیشن مشابه؛ خروج به بررسی دستی نیاز دارد و اعمال نشد/,
+assert.match(mtReconcilerSource, /تطبیق یکتا ممکن نیست؛ خروج به بررسی دستی نیاز دارد و اعمال نشد/,
   'ambiguous exits must be held for manual review without mutating positions');
 const mtDeduplicatorSource = fs.readFileSync('app/src/main/java/ir/trader/journal/MtNotificationDeduplicator.java', 'utf8');
 const mtListenerExecutable = mtListenerSource
