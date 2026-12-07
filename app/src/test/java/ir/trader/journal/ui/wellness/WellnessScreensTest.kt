@@ -68,7 +68,7 @@ class WellnessScreensTest {
     }
 
     @Test
-    fun startsWorkoutSessionAndRecordsExerciseSet() {
+    fun startsWorkoutSession() {
         var started: WorkoutSession? = null
         render(onSaveWorkoutSession = { started = it })
         composeRule.onNodeWithTag("workout_start_session").performClick()
@@ -77,7 +77,10 @@ class WellnessScreensTest {
             assertEquals("تمرین آزاد", started!!.title)
             assertEquals(null, started!!.endedAtEpochMillis)
         }
+    }
 
+    @Test
+    fun recordsExerciseSetInActiveWorkout() {
         var savedSet: ExerciseSet? = null
         val active = WorkoutSession(id = "active-session", title = "تمرین", startedAtEpochMillis = 100L, createdAtEpochMillis = 100L)
         render(workoutSessions = listOf(active), onSaveExerciseSet = { savedSet = it })
