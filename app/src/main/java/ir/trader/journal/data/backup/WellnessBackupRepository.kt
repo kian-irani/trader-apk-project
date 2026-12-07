@@ -152,32 +152,31 @@ object WellnessBackupCodec {
 }
 
 class WellnessBackupRepository(private val database: TraderDatabase) {
-    suspend fun exportJson(exportedAtEpochMillis: Long = System.currentTimeMillis()): String {
-        val workoutDao = database.workoutDao()
-        val plans = workoutDao.observePlans(includeInactive = true).first().map {
-            WorkoutPlan(it.id, it.title, it.description, it.daysMask, it.isActive, it.createdAtEpochMillis)
-        }
-        val sessions = workoutDao.observeSessions(Long.MIN_VALUE, Long.MAX_VALUE).first().map {
-            WorkoutSession(it.id, it.planId, it.title, it.startedAtEpochMillis, it.endedAtEpochMillis, it.notes, it.createdAtEpochMillis)
-        }
-        val sets = sessions.flatMap { session ->
-            workoutDao.observeSets(session.id).first().map {
+    suspend fun exportJson(exportedAtEpochMillis: Long = System.currentTimeMillis()): String =
+        database.withTransaction {
+            val workoutDao = database.workoutDao()
+            val plans = workoutDao.observePlans(includeInactive = true).first().map {
+                WorkoutPlan(it.id, it.title, it.description, it.daysMask, it.isActive, it.createdAtEpochMillis)
+            }
+            val sessions = workoutDao.observeSessions(Long.MIN_VALUE, Long.MAX_VALUE).first().map {
+                WorkoutSession(it.id, it.planId, it.title, it.startedAtEpochMillis, it.endedAtEpochMillis, it.notes, it.createdAtEpochMillis)
+            }
+            val sets = workoutDao.observeAllSets().first().map {
                 ExerciseSet(it.id, it.sessionId, it.exerciseName, it.setNumber, it.repetitions, it.weightKg, it.durationSeconds, it.distanceMeters, it.notes)
             }
+            val hydration = database.hydrationDao().observeEntries(Long.MIN_VALUE, Long.MAX_VALUE).first().map {
+                HydrationEntry(it.id, it.consumedAtEpochMillis, it.amountMl, it.beverageType, it.notes)
+            }
+            val nutrition = database.nutritionDao().observeEntries(Long.MIN_VALUE, Long.MAX_VALUE).first().map {
+                NutritionEntry(it.id, it.consumedAtEpochMillis, it.mealType, it.description, it.caloriesKcal, it.proteinGrams, it.carbohydratesGrams, it.fatGrams, it.notes)
+            }
+            val focus = database.focusSessionDao().observeSessions(Long.MIN_VALUE, Long.MAX_VALUE).first().map {
+                FocusSession(it.id, it.subject, it.goal, it.startedAtEpochMillis, it.endedAtEpochMillis, it.interruptionCount, it.notes)
+            }
+            WellnessBackupCodec.encode(
+                WellnessBackupSnapshot(exportedAtEpochMillis, plans, sessions, sets, hydration, nutrition, focus),
+            )
         }
-        val hydration = database.hydrationDao().observeEntries(Long.MIN_VALUE, Long.MAX_VALUE).first().map {
-            HydrationEntry(it.id, it.consumedAtEpochMillis, it.amountMl, it.beverageType, it.notes)
-        }
-        val nutrition = database.nutritionDao().observeEntries(Long.MIN_VALUE, Long.MAX_VALUE).first().map {
-            NutritionEntry(it.id, it.consumedAtEpochMillis, it.mealType, it.description, it.caloriesKcal, it.proteinGrams, it.carbohydratesGrams, it.fatGrams, it.notes)
-        }
-        val focus = database.focusSessionDao().observeSessions(Long.MIN_VALUE, Long.MAX_VALUE).first().map {
-            FocusSession(it.id, it.subject, it.goal, it.startedAtEpochMillis, it.endedAtEpochMillis, it.interruptionCount, it.notes)
-        }
-        return WellnessBackupCodec.encode(
-            WellnessBackupSnapshot(exportedAtEpochMillis, plans, sessions, sets, hydration, nutrition, focus),
-        )
-    }
 
     suspend fun restoreJson(json: String) {
         val snapshot = WellnessBackupCodec.decode(json)
