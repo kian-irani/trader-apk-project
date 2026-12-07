@@ -60,7 +60,7 @@ object Mt5NotificationParser {
             "sell" -> Mt5TradeSide.SELL
             else -> return null
         }
-        if (stopLoss != null && !stopLoss.isFinite() || takeProfit != null && !takeProfit.isFinite()) return null
+        if ((stopLoss != null && !stopLoss.isFinite()) || (takeProfit != null && !takeProfit.isFinite())) return null
         when (side) {
             Mt5TradeSide.BUY -> {
                 if (stopLoss != null && stopLoss >= price) return null
