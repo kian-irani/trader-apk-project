@@ -2,9 +2,9 @@
 
 **Last verified:** 2026-12-07  
 **Canonical integration branch:** `main`  
-**Last verified main SHA:** `a4d98aa24d92b9c161899fbe97a605711dfce32f`  
-**Active documentation branch:** `docs/ux00-post-merge-sync`  
-**Active PR:** post-merge status/plan/roadmap synchronization for UX-00
+**Last verified main SHA:** `66f7c1ea59064052f0c4e8f3078fd56642788319`  
+**Active implementation branch:** `ux/ux-00-font-assets-next`  
+**Active PR:** [#93 — bundle licensed Vazirmatn and Inter fonts](https://github.com/kian-irani/trader-apk-project/pull/93)
 
 > This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
 
@@ -35,7 +35,7 @@ UX-00…UX-07 are sequenced before NATIVE-10…15. Existing NATIVE definitions a
 
 | Milestone | Status | Scope |
 |---|---|---|
-| UX-00 | PARTIAL — PR #91 merged | Source audit, native window/splash foundation, localized label, root cleanup and documentation authority are integrated. Fonts/licenses, screenshot baselines, HardcodedText lint, static-analysis/architecture gates and visual QA remain open. |
+| UX-00 | IN PROGRESS — PR #93 | PR #91 audit/theme/root cleanup merged; PR #92 status/plan/roadmap synchronization merged; PR #93 bundles licensed Vazirmatn/Inter and applies Vazirmatn weights. Screenshot baselines, HardcodedText lint, static-analysis/architecture gates and visual QA remain open. |
 | UX-01 | NEXT | Semantic Light/Dark/AMOLED design system, typography, formatters, shared components, motion and UI Gallery |
 | UX-02 | OPEN | Module registry, dependency handling, typed settings registry and native searchable Settings |
 | UX-03 | OPEN | Splash, skippable onboarding, permissions center and fail-closed MT helper |
@@ -44,32 +44,35 @@ UX-00…UX-07 are sequenced before NATIVE-10…15. Existing NATIVE definitions a
 | UX-06 | OPEN | 24-hour Planner and lifestyle modules |
 | UX-07 | OPEN | Accessibility, RTL, performance, motion and rendered visual QA |
 
-## UX-00 merged scope and validation
+## Merged UX-00 scope
 
-PR [#91](https://github.com/kian-irani/trader-apk-project/pull/91) was squash-merged into `main` as `a4d98aa24d92b9c161899fbe97a605711dfce32f`.
+- PR [#91](https://github.com/kian-irani/trader-apk-project/pull/91), squash merge `a4d98aa24d92b9c161899fbe97a605711dfce32f`: source audit P1–P16, AndroidX SplashScreen + Material 3 DayNight, localized launcher label, API-26-safe system bars, edge-to-edge and root/docs cleanup.
+- PR [#92](https://github.com/kian-irani/trader-apk-project/pull/92), squash merge `66f7c1ea59064052f0c4e8f3078fd56642788319`: synchronized STATUS, PLAN and MASTER_ROADMAP with actual merged state and validation evidence.
 
-Integrated:
-- Source-based Native UX audit (P1–P16).
-- AndroidX SplashScreen + Material 3 DayNight window theme, edge-to-edge setup and localized launcher label.
-- API-26-safe system-bar appearance using WindowCompat; no lint suppression or minSdk increase.
-- Root documentation cleanup and canonical docs taxonomy.
-- Bilingual README/FAQ/link updates and documentation link-check workflow paths.
+## Current PR #93 — font assets
 
-Exact PR-head validation on commit `2a360037256fa4b56e0527c5b60f30809894719c`:
-- Android Debug + Room schema: PASS; unit tests, lint and Debug APK steps succeeded.
-- Legacy JS regression + workflow lint: PASS.
-- Documentation local-link check: PASS.
-- Artwork export: PASS.
-- Dependency Review: PASS.
-- CodeQL Java/Kotlin and JavaScript/TypeScript: PASS.
-- PR reviews and blocking review threads: none.
+- Branch: `ux/ux-00-font-assets-next`; head `6d7d31028c8facdec8ebecb9432a6dc4c2016d92`.
+- Adds Vazirmatn Regular, Medium, SemiBold and Bold local Android font resources.
+- Adds Inter Variable local font resource for explicit Latin/numeric typography.
+- Applies Vazirmatn weights to the existing Compose typography.
+- Includes full SIL Open Font License texts and `docs/FONTS.md`.
+- No runtime network fetch, remote font provider, new permission or Room schema change.
+- PR checks are pending; do not mark the font task complete until exact-head CI and CodeQL pass and the PR is merged.
 
-Post-merge validation on `main` commit `a4d98aa24d92b9c161899fbe97a605711dfce32f`:
-- Documentation link check run [47853723425](https://github.com/kian-irani/trader-apk-project/actions/runs/47853723425): PASS.
-- Android CI run [47853723500](https://github.com/kian-irani/trader-apk-project/actions/runs/47853723500): IN PROGRESS at last check.
-- CodeQL run [47853723484](https://github.com/kian-irani/trader-apk-project/actions/runs/47853723484): IN PROGRESS at last check.
+## Validation evidence
 
-Do not infer post-merge Android/CodeQL success from PR-head success. Refresh exact main runs before declaring the integration fully verified.
+PR #91 exact-head checks passed: Android Debug + Room schema, legacy JS/workflow lint, documentation links, artwork export, Dependency Review and both CodeQL analyses.
+
+Post-merge `main` validation:
+- PR #91 merge SHA `a4d98aa24d92b9c161899fbe97a605711dfce32f`: Android CI, CodeQL and documentation link check all passed.
+- PR #92 merge SHA `66f7c1ea59064052f0c4e8f3078fd56642788319`: Android CI run [47857362835](https://github.com/kian-irani/trader-apk-project/actions/runs/47857362835), CodeQL run [47857362839](https://github.com/kian-irani/trader-apk-project/actions/runs/47857362839) and documentation link check run [47857362986](https://github.com/kian-irani/trader-apk-project/actions/runs/47857362986) all passed.
+
+## Remaining UX-00 acceptance
+
+- Bundle Vazirmatn/Inter binaries and full OFL licenses — PR #93, pending exact-head validation and merge.
+- Add Compose screenshot-test infrastructure and genuine rendered baseline images.
+- Add HardcodedText lint error and static-analysis/architecture gates.
+- Complete visual QA for RTL, font scaling, system bars, dark/light modes and edge cases.
 
 ## Repository documentation policy
 
@@ -88,7 +91,7 @@ Do not infer post-merge Android/CodeQL success from PR-head success. Refresh exa
 - Deliver unified, versioned, checksummed backup/restore for all Room tables and DataStore, with dry-run preview and migration tests.
 - Keep MT5 listener disabled until consent, redaction, retention, deduplication and review/delete controls are complete.
 - Preserve all Room data with tested migrations; never hand-edit generated schema JSON.
-- Bundle Vazirmatn and Inter with SIL OFL licenses and in-app attribution.
+- Keep font binaries and their OFL texts together with in-app attribution.
 - Generate truthful Compose screenshot renders; do not label vector concepts as screenshots.
 
 ## Needs-User
@@ -101,7 +104,9 @@ Do not infer post-merge Android/CodeQL success from PR-head success. Refresh exa
 
 ## Next actions
 
-1. Refresh post-merge Android CI and CodeQL runs for main SHA `a4d98aa24d92b9c161899fbe97a605711dfce32f`; inspect any failing job/step/log before changing code.
-2. Finish UX-00: bundle licensed Vazirmatn/Inter fonts, add Compose screenshot renderer/baselines, add HardcodedText lint and static-analysis/architecture gates.
-3. Start UX-01 only after UX-00 foundation acceptance criteria are met.
-4. Keep PR #90 and the MT5 notification listener fail-closed until UX and privacy gates are satisfied.
+1. Validate PR #93 on its exact head: Android unit tests, lint, Debug APK, unchanged Room schema, docs links and CodeQL.
+2. Merge PR #93 only after all required checks pass.
+3. Add Compose screenshot renderer and real baselines.
+4. Add HardcodedText lint and static-analysis/architecture gates.
+5. Start UX-01 only after UX-00 foundation acceptance criteria are met.
+6. Keep PR #90 and the MT5 notification listener fail-closed until consent and privacy gates pass.
