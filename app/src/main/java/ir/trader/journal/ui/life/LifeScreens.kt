@@ -5,6 +5,8 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -99,6 +101,15 @@ fun LifeScreen(
         sleepPermissionGranted = healthClient?.let {
             runCatching { sleepPermission in it.permissionController.getGrantedPermissions() }.getOrDefault(false)
         } ?: false
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        notificationsGranted = Build.VERSION.SDK_INT < 33 ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+        scope.launch {
+            sleepPermissionGranted = healthClient?.let {
+                runCatching { sleepPermission in it.permissionController.getGrantedPermissions() }.getOrDefault(false)
+            } ?: false
+        }
     }
     val syncSleep: () -> Unit = {
         val client = healthClient
