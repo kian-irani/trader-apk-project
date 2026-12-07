@@ -45,6 +45,7 @@ interface WorkoutRepository {
     suspend fun saveSet(set: ExerciseSet)
     suspend fun deletePlan(planId: String)
     suspend fun deleteSession(sessionId: String)
+    suspend fun deleteSet(setId: String)
 }
 interface HydrationRepository {
     fun observeEntries(startEpochMillis: Long, endEpochMillis: Long): Flow<List<HydrationEntry>>
