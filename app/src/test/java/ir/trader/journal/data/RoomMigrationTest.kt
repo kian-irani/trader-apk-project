@@ -66,7 +66,8 @@ class RoomMigrationTest {
             }
             assertTrue(tables.containsAll(setOf(
                 "workout_plans", "workout_sessions", "exercise_sets",
-                "hydration_entries", "nutrition_entries", "focus_sessions",\n                "calendar_events", "finance_transactions",
+                "hydration_entries", "nutrition_entries", "focus_sessions",
+                "calendar_events", "finance_transactions",
             )))
         } finally {
             room.close()
