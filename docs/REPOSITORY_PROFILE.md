@@ -1,30 +1,57 @@
 # GitHub repository profile settings
 
-This file is the prepared metadata and visual handoff for the repository owner. The README content and social-preview artwork are committed in this branch; the repository settings themselves are not writable through the currently connected GitHub actions.
+This file is the owner handoff for repository metadata. The bilingual README, original SVG artwork and static landing page are included in this branch. Repository Administration settings still require owner action.
 
-## Recommended repository metadata
+## Repository metadata
 
 **Description**
 
 `Persian-first native Android life & trading assistant built with Kotlin and Jetpack Compose. Offline-first planning, wellness, personal finance and a disciplined trading journal.`
 
-**Homepage**
+**Homepage (after verified Pages deployment)**
 
-Leave blank until a dedicated Native product landing page exists. Do not point to the legacy Web/PWA site as though it represents the Native application.
+`https://kian-irani.github.io/trader-apk-project/`
 
 **Topics**
 
-`android`, `kotlin`, `jetpack-compose`, `trading-journal`, `life-planner`, `personal-productivity`, `persian`, `rtl`, `offline-first`
+`android`, `kotlin`, `jetpack-compose`, `trading-journal`, `life-planner`, `personal-productivity`, `habit-tracker`, `offline-first`, `room-database`, `datastore`, `persian`, `farsi`, `rtl`, `risk-management`, `wellness`, `open-source`.
 
-**Social preview artwork**
+Do not add Flutter, React Native, desktop-client or implemented MT4/MT5 integration topics.
 
-Source asset: [docs/brand/social-preview.svg](brand/social-preview.svg)
+## Social preview
 
-Recommended display: 1280 × 640. Upload the rendered PNG/JPG version in:
+Source: [assets/social-preview.svg](../assets/social-preview.svg), 1280 × 640. Export to PNG/JPG at 1280 × 640 before upload:
 
-Repository → Settings → General → Social preview → Edit → Upload an image → Save.
+Repository → Settings → General → Social preview → Edit → Upload image → Save.
 
-GitHub's social preview setting is not the same as a file in the repository. The source SVG is provided for conversion/upload; do not claim the repository social preview has changed until the owner completes that setting.
+The vector source is in the repository; the GitHub social-preview setting itself is not updated until the owner uploads a raster image.
+
+## GitHub Pages
+
+The static bilingual landing page is in `docs-site/`. The `Deploy project landing page` workflow publishes it to GitHub Pages. Enable Pages with **Settings → Pages → Build and deployment → GitHub Actions**. Verify the deployment URL before setting Homepage.
+
+## Discussions and branch rules
+
+Enable Discussions in **Settings → General → Features**. Suggested categories and pinned Roadmap & feedback copy are in [DISCUSSIONS.md](DISCUSSIONS.md).
+
+Set a `main` ruleset requiring pull requests and the CI check. The connected integration cannot change repository Administration settings.
+
+## CLI metadata command
+
+If GitHub CLI is authenticated with repository-admin scope:
+
+```bash
+gh repo edit kian-irani/trader-apk-project \
+  --description "Persian-first native Android life & trading assistant built with Kotlin and Jetpack Compose." \
+  --add-topic android --add-topic kotlin --add-topic jetpack-compose \
+  --add-topic trading-journal --add-topic life-planner --add-topic personal-productivity \
+  --add-topic habit-tracker --add-topic offline-first --add-topic room-database \
+  --add-topic datastore --add-topic persian --add-topic farsi --add-topic rtl \
+  --add-topic risk-management --add-topic wellness --add-topic open-source
+gh repo edit kian-irani/trader-apk-project --homepage https://kian-irani.github.io/trader-apk-project/
+```
+
+Run the Homepage command only after a successful Pages deployment.
 
 ## Verified public identity links
 
@@ -34,11 +61,11 @@ GitHub's social preview setting is not the same as a file in the repository. The
 - Telegram discussion group: https://t.me/kiancdn_group
 - Instagram: https://www.instagram.com/kian_ghoroneh_t/
 
-## Repository presentation rules
+## Presentation rules
 
-- Keep English and Persian README content equivalent in scope and factual status.
-- Keep the Native app separate from historical Hybrid/WebView previews.
-- Never show a Native download badge until a Native artifact is published.
-- Do not use a website URL as the Homepage until a dedicated Native landing page exists.
-- Keep the TRON address only in the dedicated donation page; include network and transfer-safety instructions.
+- English and Persian README must have equivalent scope, donation information and factual status.
+- Keep Native app distinct from historical Hybrid/WebView previews.
+- Do not advertise a Native download until a Native artifact is published.
+- The current product target is Android; no desktop client is implemented.
+- Keep the donation address visible in both READMEs and in DONATE.md with network and transfer-safety instructions.
 - Do not advertise paid features, priority support or investment returns.
