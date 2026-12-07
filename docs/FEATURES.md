@@ -125,8 +125,8 @@
 | Onboarding، Settings، Permission Center | پیاده‌سازی‌شده؛ CI سبز | NATIVE-03؛ PR #66 merged؛ Device QA هنوز pending |
 | Dashboard، Planner، Calendar و Checklist | ادغام‌شده در main | NATIVE-05؛ Compose، Room repository و exact-head/post-merge CI؛ Device QA باقی است |
 | Routine، Sleep، Habits و Reminder Engine | ادغام‌شده در main | NATIVE-06؛ Health Connect opt-in، DataStore reminders، AlarmManager و چرخه Done/Skip/Snooze؛ Device QA باقی است |
-| Fitness، آب/تغذیه، Study/Focus | پیاده‌سازی Native؛ PR #73 در انتظار ادغام در این checkpoint | NATIVE-07؛ Room v2، repository، Compose UI، migration/backup tests، CRUD و confirmation UI؛ exact-head CI موفق |
-| Tasks، Events و Finance | در دست توسعه؛ PR پیش‌نویس | NATIVE-08؛ PR #72، exact-head CI موفق اما بر پایه main پیش از NATIVE-07؛ نیازمند به‌روزرسانی و اجرای مجدد CI پس از ادغام NATIVE-07 |
+| Fitness، آب/تغذیه، Study/Focus | Native پیاده‌سازی‌شده؛ Device QA و چند توسعه تکمیلی باز | NATIVE-07؛ Room v2، Repository، Compose UI، migration/backup tests، workout CRUD، hydration/nutrition edit/delete و focus history؛ exact-head CI موفق؛ بدون ادعای Device QA |
+| Tasks، Events و Finance | پیش‌نویس؛ هنوز در main ادغام نشده | NATIVE-08؛ PR #72 روی base قدیمی CI سبز دارد؛ پس از ادغام NATIVE-07 باید rebase و CI مجدد انجام شود |
 | Trading، Risk و Journal | برنامه‌ریزی‌شده | NATIVE-09 |
 | MT5 Listener فقط‌خواندنی | برنامه‌ریزی‌شده؛ منطق قبلی نیازمند ممیزی | NATIVE-10 |
 | Backup/Restore و Import/Export | برنامه‌ریزی‌شده | NATIVE-11 |
