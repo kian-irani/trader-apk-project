@@ -12,7 +12,6 @@
 - No Native public preview, production-signed release or physical-device QA is claimed.
 
 # Build and Test Baseline
-# Build and Test Baseline
 
 ## Compose screenshot capture — UX-00
 
