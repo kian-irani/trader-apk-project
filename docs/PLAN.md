@@ -1,4 +1,4 @@
-> **Current execution note (2026-12-08, session continuation):** Main is `84b106b6fcbc305c9614ca1718a550d01d1f0e99` after PR #127 was squash-merged. PR #127 exact-head CI, CodeQL, Dependency Review, documentation links and artwork export all passed on `cf1be8ca2ed1b25657bd43e5416a1582b7b63a93`. Main post-merge CI run [47908810095](https://github.com/kian-irani/trader-apk-project/actions/runs/47908810095) and CodeQL [47908810432](https://github.com/kian-irani/trader-apk-project/actions/runs/47908810432) were still running at last check; docs link check [47908810126](https://github.com/kian-irani/trader-apk-project/actions/runs/47908810126) passed. PR #127 completes repository-level pending-only MT5 inbox review/edit transitions only; notification-listener onboarding/permission, MT5-only parsing, user review/edit/discard UI, revocation behavior and retention/deletion acceptance remain open. Listener remains disabled until that end-to-end feature is ready. UX-00…UX-07 are **partially integrated, not globally complete**; see the verified UX completion matrix added at the end of this plan. Older checkpoints below are historical unless explicitly superseded here. [STATUS.md](STATUS.md) must be reconciled to this main SHA after main checks finish.
+> **Current execution note (2026-12-08):** Main is `956be20429dd8ffc6b54e6b8be0c979438124899` after PR #133. Native 11 building blocks are integrated: PR #131 adds DataStore reminder/history snapshots, PR #132 adds atomic snapshots/restores for all 15 Room tables, and PR #133 adds a versioned full-app JSON codec plus AES-GCM/PBKDF2 encrypted encode/decode. Full restore orchestration, SAF file import/export, restore preview, conflict policy and cross-store rollback remain open. Native 10 end-to-end listener implementation is in PR [#130](https://github.com/kian-irani/trader-apk-project/pull/130), latest head `62e46da46b2cbc9529c279a2e644687c90c926d4`; its CI and CodeQL were still running at last check after two test-only root-cause fixes. Main Android CI [47914880190](https://github.com/kian-irani/trader-apk-project/actions/runs/47914880190) and CodeQL [47914880158](https://github.com/kian-irani/trader-apk-project/actions/runs/47914880158) were still running. UX-00…UX-07 remain partially integrated, not complete. Older checkpoint notes below are historical unless superseded by this note.
 
 
 # برنامه اجرایی و وضعیت تسک‌ها
@@ -1364,3 +1364,20 @@ The UX redesign is **not complete**. Merged implementation slices must not be mi
 - Merge only after exact-head Android CI, tests, lint, Room schema/architecture checks, CodeQL, dependency review and documentation checks pass as applicable.
 - After merge, recheck main CI/CodeQL/docs; update PLAN, STATUS, MASTER_ROADMAP and BUILD_AND_TEST from actual source and run evidence.
 - A task is complete only with implementation + regression coverage + validation evidence + documentation. No stale or in-progress workflow is a PASS.
+
+
+## NATIVE-11 integrated checkpoint — 2026-12-08
+
+- [x] **PR #131** — DataStore reminder and reminder-log snapshot/export/restore. Both collections are read from one Preferences emission and restored in one DataStore edit after duplicate/orphan validation.
+- [x] **PR #132** — Full Room snapshot and transactionally consistent replacement restore for all 15 tables. Includes primary-key/composite-key checks, foreign-key validation, child-first deletion and parent-first insertion.
+- [x] **PR #133** — Versioned JSON envelope for all 15 Room tables plus Reminder definitions/history; nullable fields preserved; existing PBKDF2 + AES-256-GCM encryption integrated; round-trip, wrong-password and schema-version tests passed.
+- [ ] **NATIVE-11-ORCH-01** — Compose Room and DataStore snapshots into one backup payload using the live repositories; expose a validation-only restore preview.
+- [ ] **NATIVE-11-ORCH-02** — Implement cross-store restore orchestration with staged backup/rollback and recovery behavior for process interruption. Room transaction and DataStore edit are atomic individually, not together.
+- [ ] **NATIVE-11-IO-01** — Android Storage Access Framework export/import, file type/size checks, passphrase entry/confirmation, progress and actionable errors.
+- [ ] **NATIVE-11-UX-01** — Restore preview with counts, schema compatibility, Replace/Cancel decision and explicit warning before destructive replacement.
+- [ ] **NATIVE-11-QA-01** — Migration compatibility, corrupted/truncated file, wrong password, interrupted restore, large dataset and physical-device tests.
+
+### NATIVE-10 current integration handoff
+- PR #127 is merged: pending-only review/edit state transitions and repository validation are integrated.
+- PR #130 is still open; latest head `62e46da46b2cbc9529c279a2e644687c90c926d4`. It adds the Native notification listener, Android access status/settings link, in-app consent gate, exact MetaTrader package filtering, structured Room inbox and review/edit/discard UI. Latest exact-head CI and CodeQL are pending at this checkpoint.
+- Do not mark NATIVE-10 complete until PR #130 is green, end-to-end permission/revocation/process-restart tests pass, and the reviewed-event-to-TradeRecord import semantics are explicitly confirmed by the user. Open/close deal interpretation must never be guessed from notification kind alone.
