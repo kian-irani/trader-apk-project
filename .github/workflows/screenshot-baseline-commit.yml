@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   record-and-verify:
+    if: github.ref_name == 'ux/ux-00-golden-baselines'
     name: Record, commit and verify Compose baselines
     runs-on: ubuntu-latest
     timeout-minutes: 30
