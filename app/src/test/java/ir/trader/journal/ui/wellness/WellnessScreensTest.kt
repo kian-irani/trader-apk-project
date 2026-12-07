@@ -92,6 +92,7 @@ class WellnessScreensTest {
         composeRule.onNodeWithText("جلسه فعال: تمرین").fetchSemanticsNode()
         composeRule.onNodeWithTag("workout_add_set").performClick()
         composeRule.waitForIdle()
+        println("WORKOUT_TREE_AFTER_ADD_SET:\n" + composeRule.onRoot(useUnmergedTree = true).printToString())
         composeRule.onNodeWithText("ثبت حرکت / ست").fetchSemanticsNode()
         composeRule.onNodeWithTag("workout_exercise_name").performTextInput("اسکوات")
         composeRule.onNodeWithTag("workout_save_set").performClick()
