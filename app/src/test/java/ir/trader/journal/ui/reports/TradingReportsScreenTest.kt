@@ -1,0 +1,57 @@
+package ir.trader.journal.ui.reports
+
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import ir.trader.journal.domain.model.TradeDirection
+import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.ui.theme.TraderJournalTheme
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class TradingReportsScreenTest {
+    @get:Rule val compose = createComposeRule()
+
+    @Test
+    fun showsTradingMetricsFromRecordedTrades() {
+        val now = System.currentTimeMillis()
+        val trades = listOf(
+            TradeRecord(
+                id = "winner", symbol = "XAUUSD", direction = TradeDirection.BUY,
+                entryPrice = 2000.0, stopLoss = 1990.0, exitPrice = 2020.0,
+                openedAtEpochMillis = now - 3_600_000L, closedAtEpochMillis = now - 1_800_000L,
+                profitLoss = 100.0,
+            ),
+            TradeRecord(
+                id = "loser", symbol = "EURUSD", direction = TradeDirection.SELL,
+                entryPrice = 1.1, stopLoss = 1.11, exitPrice = 1.12,
+                openedAtEpochMillis = now - 7_200_000L, closedAtEpochMillis = now - 900_000L,
+                profitLoss = -40.0,
+            ),
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(trades = trades, timezoneId = "Asia/Tehran", isLoading = false)
+            }
+        }
+
+        compose.onNodeWithText("گزارش عملکرد معاملات").fetchSemanticsNode()
+        compose.onNodeWithText("خالص سود/زیان").fetchSemanticsNode()
+        compose.onNodeWithText("60").fetchSemanticsNode()
+        compose.onNodeWithText("ضریب سود").fetchSemanticsNode()
+    }
+
+    @Test
+    fun showsEmptyStateWhenNoTradesExist() {
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(emptyList(), "Asia/Tehran", false)
+            }
+        }
+        compose.onNodeWithText("داده‌ای برای این بازه وجود ندارد").fetchSemanticsNode()
+    }
+}
