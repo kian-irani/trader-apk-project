@@ -208,7 +208,8 @@ web/                 مرجع Legacy وب/PWA؛ نه محیط اجرای Native
 | [راهنمای مطالعه](Reading.md) | ترتیب پیشنهادی مطالعه برای کاربر و مشارکت‌کننده |
 | [فهرست مستندات](docs/README.md) | راهنماهای کاربر، توسعه و مخزن |
 | [راهنمای برند](docs/BRAND.md) | هویت محصول و سیستم بصری |
-| [برنامه‌ریز روتین](docs/ROUTINE-PLANNER.md) | ورودی‌های برنامه‌ریزی و مرز قابلیت‌های فعلی |\n| [ثبت MetaTrader](docs/METATRADER-LOGGING.md) | وضعیت غیرفعال فعلی و طراحی آینده |
+| [برنامه‌ریز روتین](docs/ROUTINE-PLANNER.md) | ورودی‌های برنامه‌ریزی و مرز قابلیت‌های فعلی |
+| [ثبت MetaTrader](docs/METATRADER-LOGGING.md) | وضعیت غیرفعال فعلی و طراحی آینده |
 | [تنظیمات ریپو](docs/REPO-SETTINGS.md) | متادیتا و تنظیمات مدیریتی GitHub |
 | [تنظیمات صفحه ریپو](docs/REPOSITORY_PROFILE.md) | متن معرفی، Topicها و تصویر Social Preview |
 
