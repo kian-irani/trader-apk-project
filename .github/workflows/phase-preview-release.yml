@@ -70,7 +70,7 @@ jobs:
       - name: Build and test versioned preview APK
         env:
           APP_VERSION_NAME: ${{ steps.version.outputs.version_name }}
-        run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace
+        run: ./gradlew --no-daemon -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug --stacktrace
 
       - name: Calculate APK checksum
         id: checksum

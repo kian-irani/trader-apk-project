@@ -14,10 +14,12 @@ WORKFLOWS = (
     ".github/workflows/build.yml",
     ".github/workflows/phase-preview-release.yml",
     ".github/workflows/screenshot-record.yml",
+    ".github/workflows/screenshot-baseline-commit.yml",
 )
 ANDROID_SDK = "platforms;android-36"
 GRADLE_SETUP = "uses: gradle/actions/setup-gradle@"
 WRAPPER_COMMAND = "./gradlew"
+VERIFY_FLAG = "-Proborazzi.test.verify=true"
 ROOM_PREFLIGHT = "python3 scripts/validate-room-schemas.py"
 LEGACY_WORKFLOWS = (
     ".github/workflows/ci.yml",
@@ -68,12 +70,14 @@ def main() -> None:
         for script in LEGACY_SCRIPTS:
             if script not in content:
                 fail(f"{relative} must use shared legacy regression command: {script}")
+        if VERIFY_FLAG not in content:
+            fail(f"{relative} must verify committed Roborazzi screenshot baselines")
 
     subprocess.run(
         [sys.executable, str(ROOT / "scripts/validate-native-architecture.py")],
         check=True,
     )
-    print("OK: Android workflows share the pinned Wrapper, SDK 36, Room preflight, legacy tests and Native architecture gates")
+    print("OK: Android workflows share the pinned Wrapper, SDK 36, Room preflight, legacy tests, screenshot verification and Native architecture gates")
 
 
 if __name__ == "__main__":
