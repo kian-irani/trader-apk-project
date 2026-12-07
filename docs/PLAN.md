@@ -1,5 +1,14 @@
 > **Current execution note (2026-12-08):** Main is `11d4a88bd7d63d52ac3156c4fdcd1780e443abb1` after PR #130. Native 10 now includes the Native notification listener, in-app consent gate, Android listener-access status/settings flow, exact MT4/MT5 package filter, structured Room inbox, pending review/edit/discard UI and reviewed-event history. PR #130 exact-head Android CI, CodeQL, Dependency Review, documentation links and artwork export passed. Remaining NATIVE-10 work: user-confirmed event-to-TradeRecord import, end-to-end permission/revocation/process-restart tests and physical-device verification. Native 11 building blocks are integrated through PRs #131–#133: DataStore reminder snapshots, all-15-table Room snapshot/restore, versioned JSON codec and AES-GCM/PBKDF2 integration; SAF file IO, restore preview, cross-store recovery and device QA remain open. Main CI [47916232013](https://github.com/kian-irani/trader-apk-project/actions/runs/47916232013) was pending and CodeQL [47916232104](https://github.com/kian-irani/trader-apk-project/actions/runs/47916232104) was running at last check. UX-00…UX-07 remain partially integrated, not complete. Older checkpoints below are historical unless superseded by this note.
 
+## Active continuation — NATIVE-10 permission lifecycle verification | P1
+
+- [ ] **NATIVE-10.4 — Verify Android notification-access grant/revocation and persisted in-app consent across process recreation.**
+  - Scope: add Robolectric coverage for exact listener-component detection in Android's enabled-listener setting, unrelated/multiple listener entries, revoked/empty access, and opening the system notification-listener settings screen; add DataStore persistence coverage proving the independent in-app auto-journal consent survives repository/process recreation and can be revoked.
+  - Acceptance: Android access and in-app consent remain separate gates; a revoked Android grant is reported as disabled; a revoked in-app consent remains disabled after repository recreation; no test assumes that notification access is granted by default.
+  - Files: `app/src/test/java/ir/trader/journal/ui/onboarding/NotificationListenerAccessTest.kt`, `app/src/test/java/ir/trader/journal/data/settings/AppSettingsRepositoryTest.kt`, and only if needed `scripts/validate-native-safety.py`.
+  - Validation: targeted Robolectric tests, `testDebugUnitTest`, `lintDebug`, exact-head Android CI and CodeQL. Physical-device permission/revocation/restart QA remains a separate device-only acceptance gate and must not be marked complete from Robolectric.
+
+
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
