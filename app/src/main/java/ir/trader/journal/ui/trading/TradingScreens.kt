@@ -76,7 +76,7 @@ fun TradingScreen(
                     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                         Text("${trade.symbol} • ${if (trade.direction == TradeDirection.BUY) "خرید" else "فروش"}",
                             style = MaterialTheme.typography.titleMedium)
-                        Text("ورود: ${trade.entryPrice}  |  حد ضرر: ${trade.stopLoss ?: "—"}  |  هدف: ${trade.takeProfit ?: "—"}")
+                        Text("ورود: ${formatTradePrice(trade.entryPrice)}  |  حد ضرر: ${trade.stopLoss?.let(::formatTradePrice) ?: "—"}  |  هدف: ${trade.takeProfit?.let(::formatTradePrice) ?: "—"}")
                         Text("ریسک قیمتی: ${metrics.stopDistance?.let { formatTradePrice(it) } ?: "نامشخص"}  |  نسبت سود به ریسک: ${metrics.rewardToRisk?.let { formatTradeRatio(it) } ?: "—"}")
                         if (trade.exitPrice != null) Text("خروج: ${trade.exitPrice}  |  نتیجه: ${trade.profitLoss ?: "ثبت نشده"}  |  R: ${metrics.realizedR?.let { DecimalFormat("0.00").format(it) } ?: "—"}")
                         val (plainNotes, checklist) = TradeNotesCodec.decode(trade.notes)
