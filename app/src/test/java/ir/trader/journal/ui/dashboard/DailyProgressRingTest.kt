@@ -1,10 +1,12 @@
 package ir.trader.journal.ui.dashboard
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import ir.trader.journal.ui.theme.TraderJournalTheme
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -21,7 +23,15 @@ class DailyProgressRingTest {
             TraderJournalTheme { DailyProgressRing(progressPercent = 140) }
         }
         composeRule.onNodeWithText("100%").fetchSemanticsNode()
-        composeRule.onNodeWithContentDescription("پیشرفت امروز: 100 درصد").fetchSemanticsNode()
+        val progressNode = composeRule.onNodeWithText("100%").fetchSemanticsNode()
+        val description = progressNode.config[SemanticsProperties.ContentDescription].single()
+        val normalizedDigits = description.filter { it.isDigit() }
+            .map { Character.getNumericValue(it) }
+            .joinToString("")
+        assertEquals("100", normalizedDigits)
+        val progressRange = progressNode.config[SemanticsProperties.ProgressBarRangeInfo]
+        assertEquals(1f, progressRange.current, 0.001f)
+        assertEquals(0f..1f, progressRange.range)
         composeRule.onNodeWithTag("today_progress").fetchSemanticsNode()
     }
 }

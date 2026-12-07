@@ -2,4 +2,5 @@
 <resources>
     <string name="app_name">Life &amp; Trading Assistant</string>
     <string name="theme_amoled">AMOLED black</string>
+    <string name="daily_progress_description">Daily progress: %1$d percent</string>
 </resources>
