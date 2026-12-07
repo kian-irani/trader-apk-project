@@ -34,7 +34,7 @@ jobs:
           mkdir -p release
           cp app/build/outputs/apk/debug/app-debug.apk "release/Life-Trading-Assistant-${GITHUB_REF_NAME}-debug.apk"
           cd release
-          sha256sum *.apk > SHA256SUMS
+          sha256sum -- ./*.apk > SHA256SUMS
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
