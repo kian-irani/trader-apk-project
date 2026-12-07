@@ -277,8 +277,18 @@ interface Mt5NotificationInboxDao {
     @Query("SELECT * FROM mt5_notification_inbox ORDER BY postedAtEpochMillis DESC LIMIT :limit")
     fun observeRecent(limit: Int): Flow<List<Mt5NotificationInboxEntity>>
 
-    @Upsert
-    suspend fun upsert(event: Mt5NotificationInboxEntity)
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIfNew(event: Mt5NotificationInboxEntity): Long
+
+    @Query("DELETE FROM mt5_notification_inbox WHERE id NOT IN (SELECT id FROM mt5_notification_inbox ORDER BY capturedAtEpochMillis DESC LIMIT 500)")
+    suspend fun pruneToLimit()
+
+    @Transaction
+    suspend fun insertIfNewBounded(event: Mt5NotificationInboxEntity): Long {
+        val inserted = insertIfNew(event)
+        if (inserted != -1L) pruneToLimit()
+        return inserted
+    }
 
     @Query("UPDATE mt5_notification_inbox SET reviewState = :state WHERE id = :id")
     suspend fun setReviewState(id: String, state: String)
