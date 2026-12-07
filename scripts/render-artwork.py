@@ -61,6 +61,8 @@ def shape_persian_labels(image_path: Path) -> None:
         fa_text(draw, (95, 560, 985, 640), (960, 572), "پیشرفت امروز", 44, white, surface)
         fa_text(draw, (90, 1000, 985, 1070), (960, 1008), "اقدام بعدی", 38, muted, surface)
         fa_text(draw, (90, 1110, 985, 1210), (960, 1120), "مرور بازار", 54, white, surface)
+        time_font = ImageFont.truetype(FONT_PATH, 42)
+        draw.text((132, 1230), "10:00", font=time_font, fill=(227, 179, 65), anchor="ls")
         fa_text(draw, (48, 1350, 1010, 1440), (990, 1358), "فعالیت‌های امروز", 50, white, bg)
         fa_text(draw, (70, 1500, 985, 1635), (950, 1510), "روتین صبحگاهی", 42, white, surface)
         fa_text(draw, (70, 1690, 985, 1820), (950, 1700), "آماده‌سازی ترید", 42, white, surface)
