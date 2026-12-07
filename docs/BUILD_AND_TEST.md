@@ -473,3 +473,15 @@ A green status is valid only for the exact current PR head SHA. Cancelled, pendi
 - Process cause: class-level replacement was not preceded by a full call-site/interop audit; compile was deferred to remote CI.
 - Corrective action: restore Java compatibility class; move new implementation to a distinctly named Kotlin service; keep MT5 listener disabled until consent/review UX; add compatibility regression guard.
 - Prevention: BUILD-01..08 and FLAG-00 tasks in docs/PLAN.md.
+
+
+## Verified NATIVE-10 compatibility correction — 2026-12-07
+- PR head: 512c769d6f091d28b7260f90ed4d6f0cbd58a767.
+- Android CI: run 47842825778 PASS.
+- CodeQL: run 47842825768 PASS on the same SHA.
+- Unit tests: 85 total across 18 suites; 0 failures, 0 errors, 0 skipped.
+- Lint: 0 errors, 9 warnings, 4 hints. Warning cleanup is tracked as BUILD-09.
+- Debug APK artifact: 16070173760 (15,656,061 bytes); CI-only debug artifact, not a public release.
+- Compatibility preflight passed and the Java API is preserved.
+- Room schema artifact 16070756518 generated v4.json; main artifact 16058200657 generated v3.json. Both snapshots still need to be committed to the repository; see DB-SCHEMA-01.
+- No local Gradle run, emulator visual QA, physical-device QA or production signing is claimed.

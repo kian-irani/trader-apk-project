@@ -35,3 +35,40 @@ Both the Android Debug workflow and the Java/Kotlin CodeQL job ran Gradle agains
 ## Next step
 
 Review the new PR CI jobs on the exact head, fix only failures supported by logs, then merge and verify the resulting main-branch CI and CodeQL runs.
+
+---
+
+# Build regression — 2026-12-07 / NATIVE-10 PR #90
+
+## Failure evidence
+- Workflow: Android CI run 47841126515; failed head 243d222ead97c952118164c9cc0196265ffbf41b.
+- Failed task: :app:compileDebugJavaWithJavac.
+- Four unresolved references to MtListener.prefs(Context):
+  - MainActivity.java:139 and 165
+  - Alarms.java:31 and 85
+- Direct cause: the legacy Java MtListener class was deleted/replaced with a Kotlin class of the same name without preserving the static Java API.
+- Process cause: no repository-wide reference search and no Java/Kotlin compile preflight before committing the replacement.
+
+## Corrective change
+- Restore MtListener.java unchanged from the verified main baseline.
+- Rename the new Kotlin implementation to Mt5NotificationListenerService.kt / Mt5NotificationListenerService.
+- Keep the manifest declaration for legacy MtListener disabled; the new service is not registered.
+- Add scripts/validate-native-compatibility.py and run it before Gradle in CI.
+
+## Verification
+- Corrected exact head: 512c769d6f091d28b7260f90ed4d6f0cbd58a767.
+- Compatibility preflight: PASS in Android CI.
+- Android CI run 47842825778: PASS; 85 tests, 0 failures/errors/skips; lint 0 errors, 9 warnings and 4 hints; Debug APK uploaded.
+- CodeQL run 47842825768: PASS on the same SHA.
+- Legacy JS/workflow lint, documentation links, artwork export and dependency review: PASS.
+- No local Gradle execution or physical-device QA is claimed.
+
+## Additional structural finding
+The CI artifacts generated Room schema v3 on main and v4 on this PR, but the checked-in tree still has only schema snapshots 1 and 2. The validator currently checks JSON structure but not parity with TraderDatabase.SCHEMA_VERSION. Track DB-SCHEMA-01 and do not call schema-history delivery complete until generated snapshots are committed and parity is enforced.
+
+## Process prevention
+- Require reference/call-site audit before class or API replacement.
+- Keep compatibility shims until all callers are removed in the planned legacy-retirement phase.
+- Compile Java and Kotlin on the exact PR head; no CI result from an earlier SHA counts.
+- Do not retry a failed build without a targeted code or environment correction.
+- Keep all related code, tests, and task evidence in one coherent PR commit where practical.

@@ -1147,9 +1147,9 @@ Older checkpoint/handoff entries in this file are retained as historical audit r
 - [ ] BUILD-08 — هر شکست با لاگ، علت مستقیم/فرایندی، اصلاح، تست پیشگیرانه و Run ID در CI_FAILURE_ANALYSIS ثبت شود.
 
 ### فاز 0 — ممیزی و تثبیت زیرساخت
-- [ ] FLAG-00-01 ممیزی کامل Repository، Gradle، Manifest، Room schemas، Plan/Reading/AGENTS و نقاط ورود Runtime؛ ثبت docs/AUDIT.md.
+- [x] FLAG-00-01 ممیزی کامل Repository، Gradle، Manifest، Room schemas، Plan/Reading/AGENTS و نقاط ورود Runtime؛ ثبت docs/AUDIT.md (audit head: 512c769d).
 - [ ] FLAG-00-02 تثبیت CI، formatter/lint، workflow consistency، Room schema validation و گزارش Artifactها.
-- [ ] FLAG-00-03 ثبت baseline واقعی Build/Tests، نسخه Toolchain و زمان Build.
+- [x] FLAG-00-03 ثبت baseline واقعی Build/Tests، نسخه Toolchain و زمان Build (85 tests; CI 47842825778; CodeQL 47842825768).
 
 ### فاز 1 — Design System و UI Gallery
 - [ ] FLAG-01-01 توکن‌های Light/Dark/AMOLED، رنگ معنایی، تایپوگرافی فارسی/لاتین، grid و WCAG AA.
@@ -1207,12 +1207,20 @@ Older checkpoint/handoff entries in this file are retained as historical audit r
 
 ### وضعیت جاری NATIVE-10
 - [x] علت Run 47841126515 شناسایی شد: حذف MtListener.java درحالی‌که MainActivity.java و Alarms.java به MtListener.prefs(Context) وابسته‌اند.
-- [ ] NATIVE-10-FIX-01 بازگرداندن Java compatibility class و انتقال Listener جدید به Mt5NotificationListenerService.
-- [ ] NATIVE-10-FIX-02 تست محافظ سازگاری API قدیمی تا زمان حذف WebView در NATIVE-14.
-- [ ] NATIVE-10-FIX-03 اجرای Android CI و CodeQL روی SHA اصلاح‌شده.
+- [x] NATIVE-10-FIX-01 بازگرداندن Java compatibility class و انتقال Listener جدید به Mt5NotificationListenerService.
+- [x] NATIVE-10-FIX-02 تست محافظ سازگاری API قدیمی تا زمان حذف WebView در NATIVE-14.
+- [x] NATIVE-10-FIX-03 اجرای Android CI و CodeQL روی SHA اصلاح‌شده (SHA 512c769d; CI 47842825778 PASS; CodeQL 47842825768 PASS).
 - [ ] NATIVE-10-UI-01 صف بازبینی MT5 با مشاهده، اصلاح، تأیید و حذف؛ بدون ذخیره متن خام.
 - [ ] NATIVE-10-CONSENT-01 رضایت مستقل داخل برنامه، مجوز سیستم، لغو/بازگشت و تست fail-closed.
 - [ ] NATIVE-10-CORPUS-01 corpus اعلان‌های چندزبانه، confidence scoring و جلوگیری از false positive.
 
 ### معیار Done مشترک
 فاز فقط با تست مرتبط و رگرسیون سبز، lintDebug و assembleDebug موفق روی همان SHA، Migration و حفظ داده اثبات‌شده، بررسی UI/RTL/Accessibility، مستندات همگام و CI سبز روی main پس از merge تکمیل است.
+
+
+### یافته‌های ممیزی و تسک‌های تکمیلی Phase 0
+- [ ] **DB-SCHEMA-01 — Room schema history parity (P0):** ثبت snapshotهای تولیدشده 3.json و 4.json و تغییر validator برای تطبیق بالاترین snapshot با SCHEMA_VERSION؛ هرگز JSON تولیدی را دستی ویرایش نکن.
+- [ ] **BUILD-09 — Lint warning cleanup (P2):** رفع 9 warning و 4 hint فعلی، به‌ویژه primitive Compose state و محل/شکل آیکون launcher؛ baseline و گزارش lint باید صفر warning هدف‌گذاری‌شده داشته باشند.
+- [ ] **BUILD-10 — CI duplication review (P2):** بررسی CodeQL PR build در کنار Android CI و تصمیم مستند درباره حفظ پوشش امنیتی بدون اجرای Build تکراری؛ branch protection و Required Checks قبل از تغییر بررسی شوند.
+- [ ] **FLAG-00-04 — Build artifact provenance:** نگهداری artifact، SHA مبنا، Run ID و checksum در گزارش تحویل؛ Debug artifact را با Release اشتباه نگیریم.
+- [ ] **FLAG-00-05 — Localization inventory:** فهرست hardcoded Persian strings و انتقال تدریجی به resources برای FA/EN بدون تغییر ناخواسته در منطق.
