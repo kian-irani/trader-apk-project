@@ -1171,3 +1171,17 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - PR #101 exact-head Android CI, CodeQL, docs links, Dependency Review and artwork export all passed.
 - Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246836) and CodeQL [47871246826](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246826) on main SHA `eed383536924105e950590601306472203516675` both passed.
 - Remaining UX-00 work: final visual QA; then start UX-01. Keep PR #90/MT5 listener disabled until consent and review/edit/discard privacy gates pass.
+
+
+## NATIVE-10 parallel foundation — 2026-12-07
+
+### NATIVE10-01 — Conservative parser + durable MT5 inbox | P0
+- [x] Add a strict, pure Kotlin parser for ticket-prefixed MT5 order/deal notifications; reject malformed numbers, duplicate optional fields, overlong symbols and directionally inconsistent SL/TP.
+- [x] Add a Room v4 inbox table with unique deduplication key, indexed review state/time and bounded 500-row retention.
+- [x] Add repository capture, pending/recent observation, mark-reviewed and discard operations; persist parsed fields only, never raw notification text.
+- [x] Add parser tests for order/deal parsing, malformed payloads, directional risk fields and currency handling; add repository idempotency/retention tests and V1-to-V4 migration coverage.
+- [x] Copy generated Room v3 snapshot and enable complete-history validation; generate v4 snapshot via the controlled KSP workflow.
+- [ ] Pass exact-head Android CI, lint, Debug APK, architecture, CodeQL, documentation and dependency checks.
+- [ ] Add review/edit/import-to-journal UX and explicit consent/revocation flow before any NotificationListenerService is registered or enabled.
+
+**Safety boundary:** this foundation deliberately does not add a NotificationListenerService, manifest service declaration, notification-access permission, broker credential, network call or order action. Inbox rows remain pending until the future review workflow exists; no automatic trade creation is enabled.
