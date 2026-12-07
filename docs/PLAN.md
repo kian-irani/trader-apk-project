@@ -1,8 +1,8 @@
-> **Current execution note (2026-12-07):** Main is `9b5268d9f5e3de625e3b9e9c328abcead3616c3c` after PR #119. Wellness backup export now uses one Room transaction and one all-sets query; full Room + DataStore backup/restore remains open. PR #120 carries a separate Native 13 accessibility improvement and awaits exact-head CI/CodeQL. MT5 listener remains disabled. See [STATUS.md](STATUS.md) for current evidence.
+> **Current execution note (2026-12-07 23:27 Asia/Tehran):** Main is `454839e6b60556f60fa87f9de412a1465a63c912` after PR #121; exact-main CI, CodeQL and docs link checks passed (runs 47899330790, 47899330887, 47899330768). PR #120 Native 13 accessibility checks remain queued. PR #123 Native 10 pending-only inbox review/edit has Actions `startup_failure` runs with no jobs/check-runs; classify as Actions startup/infrastructure until evidence says otherwise. MT5 listener remains disabled. See [STATUS.md](STATUS.md) for current evidence.
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
-> **وضعیت مرجع — 2026-12-07:** آخرین main برابر `53b28616c994c13f37234662c05af1eb1c55e3d2` است و PR #115 رجیستری ماژول UX-02 و تست‌های آن را با Checkهای لازم موفق بازیابی کرده است. PR #116 در شاخه `integration/ux-05-07-native-12` شامل تغییرات UX-04…UX-07 و NATIVE-10…12 است. آخرین checkpoint ثبت‌شده پیش از همگام‌سازی نهایی وضعیت `83f8854728f4cdb52459dffb90a00de2bb33b5d3` است؛ head زنده PR #116 مرجع نهایی است و Checkهای headهای قبلی پس از تغییر محتوا معتبر نیستند. وضعیت جاری در [STATUS.md](STATUS.md) ثبت می‌شود.
+> **یادداشت تاریخی:** checkpointهای قدیمی PR #115/#116 در ادامه سند برای ردگیری سابقه حفظ شده‌اند؛ وضعیت زنده و اولویت اجرا فقط از [STATUS.md](STATUS.md)، آخرین main و PR/Actions با SHA دقیق خوانده شود.
 
 ## تصمیم قطعی محصول — 2026-12-06
 
@@ -1284,6 +1284,17 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - In progress: NATIVE-13 accessibility localized progress semantics (PR #120). Validate exact PR head `457fb6ea968228870ac3d5540d3842d97647ad07`; no merge until all required checks pass.
 - Next parallel work: continue NATIVE-10 consent/revocation/review lifecycle and NATIVE-13 accessibility/security audits on separate branches with disjoint paths. Keep Manifest, Room schema, app container, settings and navigation changes serialized.
 - Never enable `MtListener` before complete explicit opt-in, permission lifecycle/revocation, structured parsing, deduplication, redaction/retention and review/edit/delete UX.
+
+
+## Current session handoff — 2026-12-07 23:27 Asia/Tehran
+
+- Main: `454839e6b60556f60fa87f9de412a1465a63c912` (PR #121 merged).
+- Main CI / CodeQL / documentation link check: PASS on exact main SHA (runs 47899330790 / 47899330887 / 47899330768).
+- PR #120 exact head `c7da1c9908902f3320c9ae0186eb3f44a53dd3f6`: checks queued; no merge until exact-head required checks pass.
+- PR #123 exact head `bb2c222ae30ad05c90276eb9c487029d62856bcb`: pending-only MT5 inbox edit/review implementation; latest Actions attempts include startup_failure with no jobs/check-runs. Treat as infrastructure/startup, not Kotlin failure. Confirm current-head CI before merge.
+- NATIVE-10: repository-level pending-only transitions are in PR #123; consent/revocation, listener lifecycle, privacy/redaction/retention, dedupe and user-facing review/edit/delete acceptance remain open. Listener stays disabled.
+- NATIVE-11: unified Room + DataStore backup/restore remains open beyond encrypted foundation and Wellness export consistency.
+- Next: (1) resolve/check Actions startup state for #123 and queued checks for #120; (2) continue disjoint NATIVE-10 lifecycle and NATIVE-11 restore work; (3) continue NATIVE-13 audit; (4) keep shared manifest/schema/app-container/settings/navigation writes serialized.
 
 ## NATIVE-10-EDIT-01 — Pending inbox review/edit state transitions
 
