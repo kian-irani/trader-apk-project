@@ -1116,5 +1116,5 @@ Older checkpoint/handoff entries in this file are retained as historical audit r
 - [x] Synchronize the current status document and changelog with NATIVE-09 merge evidence.
 - [ ] Review Markdown, relative links, language parity and rendered appearance in the pull request; merge only after required checks pass.
 - **Branch:** `docs/repository-presentation-refresh`.
-- **Scope:** README.md, README.fa.md, DONATE.md, STATUS.md, this Plan, Master Roadmap and Changelog.
+- **Scope:** README.md, README.fa.md, DONATE.md, docs/STATUS.md, docs/PROJECT_STATUS.md, docs/FEATURES.md, docs/ARCHITECTURE.md, docs/BUILD_AND_TEST.md, docs/PLAN.md, docs/MASTER_ROADMAP.md, CHANGELOG.md, docs/REPOSITORY_PROFILE.md and docs/brand/social-preview.svg.
 - **Next after merge:** NATIVE-10 from the latest main.
