@@ -119,11 +119,19 @@ Bug reports, reproducible test cases and focused contributions are welcome. Befo
 - **Direct support:** [@Kian_irani_t](https://t.me/Kian_irani_t)
 - **Instagram:** [@kian_ghoroneh_t](https://www.instagram.com/kian_ghoroneh_t/)
 
-## Support this project
+## 💝 Support / Donate
 
-The project is intended to remain usable without payment. Donations are optional and do not unlock features, change the roadmap or guarantee priority support.
+Life & Trading Assistant is free to use. Donations are **optional** and do not unlock features, change the roadmap or guarantee priority support. If this independent project is useful to you, you can support development:
 
-**[Read the support and donation details](DONATE.md)**
+**TRON network — TRC20**
+
+```text
+TEVuoZ7574341zbc8pc5jrrBrgqGGMys5q
+```
+
+[💝 Full donation details](DONATE.md) · [Telegram support](https://t.me/Kian_irani_t)
+
+> **Transfer safety:** use the TRON network and TRC20 only. Verify the complete address and network in your wallet before confirming. Blockchain transfers are generally irreversible; send only what you can comfortably afford. This is a voluntary donation, not a purchase, investment or promise of return.
 
 ---
 
