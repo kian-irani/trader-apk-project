@@ -23,6 +23,19 @@ private val TraderDarkColors = darkColorScheme(
     outline = BorderSubtle,
 )
 
+private val TraderAmoledColors = darkColorScheme(
+    primary = TealPrimary,
+    onPrimary = Color(0xFF001F1B),
+    secondary = TealSoft,
+    background = Color.Black,
+    onBackground = Color(0xFFF2F5F7),
+    surface = Color(0xFF050505),
+    onSurface = Color(0xFFF2F5F7),
+    surfaceVariant = Color(0xFF121212),
+    onSurfaceVariant = Color(0xFFB8C5CC),
+    outline = Color(0xFF34434B),
+)
+
 private val TraderLightColors = lightColorScheme(
     primary = Color(0xFF006B60),
     onPrimary = Color.White,
@@ -41,14 +54,15 @@ fun TraderJournalTheme(
     themeMode: String = "system",
     content: @Composable () -> Unit,
 ) {
-    val useDarkTheme = when (themeMode) {
-        "dark" -> true
-        "light" -> false
-        else -> isSystemInDarkTheme()
+    val colorScheme = when (themeMode) {
+        "amoled" -> TraderAmoledColors
+        "dark" -> TraderDarkColors
+        "light" -> TraderLightColors
+        else -> if (isSystemInDarkTheme()) TraderDarkColors else TraderLightColors
     }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         MaterialTheme(
-            colorScheme = if (useDarkTheme) TraderDarkColors else TraderLightColors,
+            colorScheme = colorScheme,
             typography = TraderTypography,
             content = content,
         )
