@@ -39,6 +39,7 @@ interface WorkoutRepository {
     fun observePlans(includeInactive: Boolean = false): Flow<List<WorkoutPlan>>
     fun observeSessions(startEpochMillis: Long, endEpochMillis: Long): Flow<List<WorkoutSession>>
     fun observeSets(sessionId: String): Flow<List<ExerciseSet>>
+    fun observeAllSets(): Flow<List<ExerciseSet>>
     suspend fun savePlan(plan: WorkoutPlan)
     suspend fun saveSession(session: WorkoutSession)
     suspend fun saveSet(set: ExerciseSet)
