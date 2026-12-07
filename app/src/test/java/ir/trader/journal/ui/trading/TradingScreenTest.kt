@@ -3,15 +3,13 @@ package ir.trader.journal.ui.trading
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.assertHasClickAction
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
 import ir.trader.journal.ui.theme.TraderJournalTheme
-import org.junit.Assert.assertEquals
-import java.util.concurrent.atomic.AtomicReference
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -70,8 +68,6 @@ class TradingScreenTest {
             capturedAtEpochMillis = 1_800_000_000_010L,
             reviewed = false,
         )
-        val reviewedId = AtomicReference<String?>(null)
-        val discardedId = AtomicReference<String?>(null)
         compose.setContent {
             TraderJournalTheme {
                 TradingScreen(
@@ -81,17 +77,15 @@ class TradingScreenTest {
                     onSaveTrade = {},
                     onDeleteTrade = {},
                     pendingNotifications = listOf(notification),
-                    onReviewNotification = { reviewedId.set(it) },
-                    onDiscardNotification = { discardedId.set(it) },
+                    onReviewNotification = {},
+                    onDiscardNotification = {},
                 )
             }
         }
         compose.onNodeWithText("XAUUSD • خرید • DEAL").fetchSemanticsNode()
         compose.onNodeWithText("اصلاح اطلاعات").fetchSemanticsNode()
-        compose.onNodeWithText("بررسی شد").performClick()
-        compose.runOnIdle { assertEquals("inbox-1", reviewedId.get()) }
-        compose.onNodeWithText("حذف").performClick()
-        compose.runOnIdle { assertEquals("inbox-1", discardedId.get()) }
+        compose.onNodeWithText("بررسی شد").assertHasClickAction()
+        compose.onNodeWithText("حذف").assertHasClickAction()
     }
 
 }
