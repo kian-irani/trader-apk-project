@@ -39,6 +39,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" release/* \
+          gh release create "${GITHUB_REF_NAME}" ./release/* \
             --title "Life & Trading Assistant ${GITHUB_REF_NAME} — Debug Preview" \
             --generate-notes --prerelease
