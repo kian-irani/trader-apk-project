@@ -1,0 +1,56 @@
+name: Record Room schema snapshots
+
+on:
+  push:
+    branches: [fix/room-schema-snapshot-gate]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: room-schema-record-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  export-and-commit:
+    if: github.ref_name == 'fix/room-schema-snapshot-gate'
+    name: Export, commit and validate Room schemas
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout schema branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Setup Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+      - name: Install Android SDK 36
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Export generated Room schema
+        run: ./gradlew --no-daemon :app:exportRoomSchema --stacktrace
+      - name: Validate generated Room schema history
+        run: python3 scripts/validate-room-schemas.py
+      - name: Commit generated snapshots
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          git add app/schemas/
+          if git diff --cached --quiet; then
+            echo "Room schema snapshots are already current."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore(database): record generated Room schema snapshot"
+            git push origin "HEAD:${TARGET_BRANCH}"
+          fi
+      - name: Verify committed schema history
+        run: python3 scripts/validate-room-schemas.py
