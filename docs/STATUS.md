@@ -10,8 +10,6 @@
 
 > Current implementation status is evidence-based. Historical checkpoints later in this file are not the current status unless explicitly restated here.
 
-> Current implementation status is evidence-based. Historical checkpoints later in this file are not the current status unless explicitly restated here.
-
 ## Product state
 
 - Product: **Life & Trading Assistant**, Persian-first Native Android.
