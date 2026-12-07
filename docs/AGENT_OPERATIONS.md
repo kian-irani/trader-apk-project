@@ -85,3 +85,18 @@ This policy does not waive required PR checks or branch protection. Record comma
 - For data-destructive work, define backup, migration and recovery before implementation.
 - Distinguish source inspection, emulator validation and physical-device QA.
 - Keep user-facing reports compact; retain detailed logs and evidence in the repository.
+
+
+## 2026-12-07 failure diagnosis and safe parallel integration
+
+This addendum makes the failure workflow operational and mandatory:
+
+1. Record the exact SHA, workflow/run URL and ID, failed job and step, command, and first causal error before editing.
+2. Follow the first causal exception and identify downstream failures; do not treat duplicate red jobs as separate defects without evidence.
+3. Classify source logic, test/assertion, Room/schema, Gradle/Workflow configuration, toolchain, dependency, runner/network, permission/secret, timeout, flaky test or screenshot-baseline failure.
+4. Reproduce with the narrowest relevant command and compare against a known-good SHA and environment. Write a testable root-cause hypothesis.
+5. Apply the smallest durable fix and add a regression test or preventive validator. Never disable a test, weaken an assertion, hand-edit generated Room JSON, hide errors, randomly upgrade dependencies, blindly clear caches or retry without changing the cause.
+6. Run the narrow proof, then directly affected checks, then all required PR gates on the final exact head. Re-run only when the relevant code, configuration or environment changes. Queued, skipped and stale-SHA results are not PASS.
+7. Classify infrastructure failures separately; keep unproven fixes open/blocked and record evidence.
+
+For parallel delivery, define file/module ownership and dependencies before work starts. Independent reads and lightweight checks may run concurrently; overlapping edits, dependent commits, ref updates and merges must be serialized. Avoid parallel heavy builds. The integration owner starts from latest verified main, reviews every added/modified/deleted path, transplants only intended changes and preserves unrelated files. Do not apply a stale branch tree or stale documentation snapshot wholesale. One final combined SHA must pass required checks before merge; verify main again after merge.
