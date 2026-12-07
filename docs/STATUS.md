@@ -1,11 +1,14 @@
 # Project status
 
-**Current main SHA:** `11d4a88bd7d63d52ac3156c4fdcd1780e443abb1`  
+**Current main SHA:** `4293a637b0ab182fbab35b2bde1765c1125f70c0`  
 **Canonical integration branch:** `main`  
-**Latest integration:** PR [#130](https://github.com/kian-irani/trader-apk-project/pull/130) merged successfully by squash; it adds the Native MT5 notification listener and pending Inbox review UI.  
-**Native 11 merged PRs:** [#131](https://github.com/kian-irani/trader-apk-project/pull/131), [#132](https://github.com/kian-irani/trader-apk-project/pull/132), [#133](https://github.com/kian-irani/trader-apk-project/pull/133); all exact-head checks passed. PR #130 exact-head CI, CodeQL, Dependency Review, documentation links and artwork export also passed.  
-**Post-merge main verification:** Android CI [47916232013](https://github.com/kian-irani/trader-apk-project/actions/runs/47916232013) was pending and CodeQL [47916232104](https://github.com/kian-irani/trader-apk-project/actions/runs/47916232104) was in progress at last check.  
+**Latest integration:** PR [#136](https://github.com/kian-irani/trader-apk-project/pull/136) merged successfully; it adds explicit user-confirmed import of reviewed MT5 events into open/closed TradeRecords through a single Room transaction.  
+**NATIVE-10:** PRs [#127](https://github.com/kian-irani/trader-apk-project/pull/127), [#130](https://github.com/kian-irani/trader-apk-project/pull/130) and [#136](https://github.com/kian-irani/trader-apk-project/pull/136) are integrated. Native NotificationListenerService, in-app consent, Android notification-access status/settings, exact MT4/MT5 package filtering, Room inbox, pending review/edit/discard, reviewed history and explicit open/close TradeRecord import are present. Remaining: permission grant/revocation/process-restart end-to-end coverage and physical-device verification.  
+**NATIVE-11:** PRs [#131](https://github.com/kian-irani/trader-apk-project/pull/131), [#132](https://github.com/kian-irani/trader-apk-project/pull/132) and [#133](https://github.com/kian-irani/trader-apk-project/pull/133) are integrated. PR [#137](https://github.com/kian-irani/trader-apk-project/pull/137) is open with full-app Room + DataStore orchestration, encrypted backup, validation, restore preview model and runtime compensation. It is not yet accepted as complete: exact-head checks, SAF import/export, durable crash-recovery journal, user-facing restore preview/flow and device QA remain.  
+**PR #136 exact-head checks:** Android CI [47918329292](https://github.com/kian-irani/trader-apk-project/actions/runs/47918329292) and CodeQL [47918329312](https://github.com/kian-irani/trader-apk-project/actions/runs/47918329312) passed. These runs are associated with the merged head SHA above.  
 **Latest Native preview:** [v0.7.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.2), unsigned Debug APK for testing only; source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`.
+
+> Current implementation status is evidence-based. Historical checkpoints later in this file are not the current status unless explicitly restated here.
 
 > Current implementation status is evidence-based. Historical checkpoints later in this file are not the current status unless explicitly restated here.
 
