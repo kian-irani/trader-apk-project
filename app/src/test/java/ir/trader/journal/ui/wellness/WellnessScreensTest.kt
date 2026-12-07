@@ -33,28 +33,36 @@ class WellnessScreensTest {
         onSaveNutrition: (NutritionEntry) -> Unit = {},
         onSaveFocus: (FocusSession) -> Unit = {},
         workoutSessions: List<WorkoutSession> = emptyList(),
+        exerciseSets: List<ExerciseSet> = emptyList(),
+        focusSessions: List<FocusSession> = emptyList(),
         onSaveWorkoutSession: (WorkoutSession) -> Unit = {},
+        onDeleteWorkoutSession: (String) -> Unit = {},
         onSaveExerciseSet: (ExerciseSet) -> Unit = {},
+        onDeleteExerciseSet: (String) -> Unit = {},
+        onDeleteFocusSession: (String) -> Unit = {},
     ) {
         composeRule.setContent {
             TraderJournalTheme {
                 WellnessScreen(
                     workoutPlans = emptyList(),
                     workoutSessions = workoutSessions,
-                    exerciseSets = emptyList(),
+                    exerciseSets = exerciseSets,
                     hydrationEntries = emptyList(),
                     nutritionEntries = emptyList(),
-                    focusSessions = emptyList(),
+                    focusSessions = focusSessions,
                     timezoneId = "Asia/Tehran",
                     onSaveWorkoutPlan = { onSaveWorkoutPlan(it) },
                     onDeleteWorkoutPlan = {},
                     onSaveWorkoutSession = { onSaveWorkoutSession(it) },
+                    onDeleteWorkoutSession = { onDeleteWorkoutSession(it) },
                     onSaveExerciseSet = { onSaveExerciseSet(it) },
+                    onDeleteExerciseSet = { onDeleteExerciseSet(it) },
                     onSaveHydration = { onSaveHydration(it) },
                     onDeleteHydration = {},
                     onSaveNutrition = { onSaveNutrition(it) },
                     onDeleteNutrition = {},
                     onSaveFocusSession = { onSaveFocus(it) },
+                    onDeleteFocusSession = { onDeleteFocusSession(it) },
                 )
             }
         }
@@ -102,6 +110,59 @@ class WellnessScreensTest {
             assertEquals("اسکوات", savedSet!!.exerciseName)
             assertEquals(8, savedSet!!.repetitions)
         }
+    }
+
+    @Test
+    fun deletingWorkoutSetRequiresConfirmation() {
+        var deletedId: String? = null
+        val active = WorkoutSession(id = "active-delete", title = "تمرین", startedAtEpochMillis = 100L, createdAtEpochMillis = 100L)
+        val set = ExerciseSet(id = "set-delete", sessionId = active.id, exerciseName = "اسکوات", setNumber = 1, repetitions = 8)
+        render(workoutSessions = listOf(active), exerciseSets = listOf(set), onDeleteExerciseSet = { deletedId = it })
+
+        composeRule.onNodeWithTag("workout_delete_set").performScrollTo().performClick()
+        composeRule.onNodeWithText("حذف ست تمرین", substring = false).fetchSemanticsNode()
+        composeRule.onNodeWithTag("workout_cancel_delete").performClick()
+        composeRule.runOnIdle { assertEquals(null, deletedId) }
+
+        composeRule.onNodeWithTag("workout_delete_set").performScrollTo().performClick()
+        composeRule.onNodeWithTag("workout_confirm_delete").performClick()
+        composeRule.runOnIdle { assertEquals(set.id, deletedId) }
+    }
+
+    @Test
+    fun deletingWorkoutSessionRequiresConfirmation() {
+        var deletedId: String? = null
+        val completed = WorkoutSession(
+            id = "completed-delete", title = "تمرین تمام‌شده", startedAtEpochMillis = 100L, endedAtEpochMillis = 200L, createdAtEpochMillis = 100L,
+        )
+        render(workoutSessions = listOf(completed), onDeleteWorkoutSession = { deletedId = it })
+
+        composeRule.onNodeWithTag("workout_delete_session").performScrollTo().performClick()
+        composeRule.onNodeWithText("حذف جلسه تمرین", substring = false).fetchSemanticsNode()
+        composeRule.onNodeWithTag("workout_cancel_delete").performClick()
+        composeRule.runOnIdle { assertEquals(null, deletedId) }
+
+        composeRule.onNodeWithTag("workout_delete_session").performScrollTo().performClick()
+        composeRule.onNodeWithTag("workout_confirm_delete").performClick()
+        composeRule.runOnIdle { assertEquals(completed.id, deletedId) }
+    }
+
+    @Test
+    fun deletingFocusSessionRequiresConfirmation() {
+        var deletedId: String? = null
+        val completed = FocusSession(
+            id = "focus-completed-delete", subject = "مطالعه", startedAtEpochMillis = 100L, endedAtEpochMillis = 200L,
+        )
+        render(focusSessions = listOf(completed), onDeleteFocusSession = { deletedId = it })
+        composeRule.onNodeWithText("مطالعه و تمرکز").performClick()
+        composeRule.onNodeWithTag("focus_delete_session").performScrollTo().performClick()
+        composeRule.onNodeWithText("حذف جلسه تمرکز", substring = false).fetchSemanticsNode()
+        composeRule.onNodeWithTag("focus_cancel_delete").performClick()
+        composeRule.runOnIdle { assertEquals(null, deletedId) }
+
+        composeRule.onNodeWithTag("focus_delete_session").performScrollTo().performClick()
+        composeRule.onNodeWithTag("focus_confirm_delete").performClick()
+        composeRule.runOnIdle { assertEquals(completed.id, deletedId) }
     }
 
     @Test
