@@ -118,6 +118,7 @@ class OnboardingSettingsScreenTest {
         }
 
         composeRule.onNodeWithText("مرکز دسترسی‌ها").fetchSemanticsNode()
+        composeRule.onNodeWithText("آلارم دقیق یادآورها").fetchSemanticsNode()
         composeRule.onNodeWithText("دسترسی اعلان‌های MT5").fetchSemanticsNode()
         composeRule.onNodeWithText("درخواست اجازه اعلان").fetchSemanticsNode()
         composeRule.onNodeWithText(
