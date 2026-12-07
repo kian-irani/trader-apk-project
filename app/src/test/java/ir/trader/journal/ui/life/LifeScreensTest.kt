@@ -67,6 +67,7 @@ class LifeScreensTest {
                     sleepRecords = emptyList(),
                     habits = listOf(habit),
                     todayLogs = emptyList(),
+                    reminders = emptyList(),
                     timezoneId = "Asia/Tehran",
                     onSaveSleep = {},
                     onDeleteSleep = {},
@@ -94,4 +95,38 @@ class LifeScreensTest {
             assertEquals(1.0, savedLog!!.value, 0.0)
         }
     }
+    @Test
+    fun reminderCanBeCreatedWithWeeklyRecurrence() {
+        var saved: Reminder? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                LifeScreen(
+                    sleepRecords = emptyList(),
+                    habits = emptyList(),
+                    todayLogs = emptyList(),
+                    reminders = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    onSaveSleep = {},
+                    onDeleteSleep = {},
+                    onSaveHabit = {},
+                    onSaveHabitLog = {},
+                    onSaveReminder = { saved = it },
+                    onDeleteReminder = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("یادآورها").performClick()
+        composeRule.onNodeWithTag("reminder_add").performClick()
+        composeRule.onNodeWithTag("reminder_title").performTextInput("آب خوردن")
+        composeRule.onNodeWithTag("reminder_save").performClick()
+        composeRule.runOnIdle {
+            assertNotNull(saved)
+            assertEquals("آب خوردن", saved!!.title)
+            assertEquals(8, saved!!.hour)
+            assertEquals(0, saved!!.minute)
+            assertEquals(127, saved!!.daysMask)
+        }
+    }
+
 }
