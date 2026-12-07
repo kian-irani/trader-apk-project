@@ -8,7 +8,6 @@ import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import java.time.LocalDate
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -43,10 +42,6 @@ class DailyTimelineTest {
         composeRule.onNodeWithText("انجام‌شده").fetchSemanticsNode()
         composeRule.onNodeWithTag("timeline_now").fetchSemanticsNode()
         composeRule.onNodeWithTag("timeline_task_earlier").fetchSemanticsNode()
-        composeRule.runOnIdle {
-            val root = composeRule.onNodeWithTag("timeline_task_earlier").fetchSemanticsNode()
-            assertTrue(root.config.toString().contains("timeline_task_earlier"))
-        }
     }
 
     @Test fun timelineKeepsUnscheduledTasksVisible() {
