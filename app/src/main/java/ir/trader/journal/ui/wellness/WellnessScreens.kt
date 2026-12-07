@@ -31,11 +31,10 @@ import ir.trader.journal.domain.model.HydrationEntry
 import ir.trader.journal.domain.model.NutritionEntry
 import ir.trader.journal.domain.model.WorkoutPlan
 import ir.trader.journal.domain.model.WorkoutSession
+import ir.trader.journal.ui.util.DateFormatter
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -191,7 +190,7 @@ private fun WorkoutSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("جلسه فعال: ${activeSession.title}", style = MaterialTheme.typography.titleMedium)
-                Text("شروع: ${formatTime(activeSession.startedAtEpochMillis, zone)}")
+                Text("شروع: ${DateFormatter.dateTime(activeSession.startedAtEpochMillis, zone.id)}")
                 Button(
                     onClick = { onSaveSession(activeSession.copy(endedAtEpochMillis = System.currentTimeMillis())) },
                     modifier = Modifier.fillMaxWidth().testTag("workout_finish_session"),
@@ -209,7 +208,7 @@ private fun WorkoutSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(session.title, style = MaterialTheme.typography.titleMedium)
-                Text("${formatTime(session.startedAtEpochMillis, zone)} • ${session.durationMinutes ?: 0} دقیقه")
+                Text("${DateFormatter.dateTime(session.startedAtEpochMillis, zone.id)} • ${session.durationMinutes ?: 0} دقیقه")
                 val count = sets.count { it.sessionId == session.id }
                 Text("حرکت/ست ثبت‌شده: $count")
             }
@@ -317,7 +316,7 @@ private fun HydrationSection(
             Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 Column {
                     Text("${entry.amountMl} میلی‌لیتر", style = MaterialTheme.typography.titleMedium)
-                    Text(formatTime(entry.consumedAtEpochMillis, zone), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(DateFormatter.dateTime(entry.consumedAtEpochMillis, zone.id), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 TextButton(onClick = { onDelete(entry.id) }) { Text("حذف") }
             }
@@ -427,7 +426,7 @@ private fun FocusSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(active.subject, style = MaterialTheme.typography.titleMedium)
-                Text("شروع: ${formatTime(active.startedAtEpochMillis, zone)}")
+                Text("شروع: ${DateFormatter.dateTime(active.startedAtEpochMillis, zone.id)}")
                 Text("وقفه‌ها: ${active.interruptionCount}")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextButton(onClick = { onSave(active.copy(interruptionCount = active.interruptionCount + 1)) }) { Text("ثبت وقفه") }
@@ -472,5 +471,3 @@ private fun FocusSection(
     }
 }
 
-private fun formatTime(epochMillis: Long, zone: ZoneId): String =
-    Instant.ofEpochMilli(epochMillis).atZone(zone).format(DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm", Locale.forLanguageTag("fa-IR")))
