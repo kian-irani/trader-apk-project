@@ -31,28 +31,22 @@ class TradeRiskCalculatorTest {
         assertNull(metrics.realizedR)
     }
 
-    @Test fun directionallyInvalidStopAndTargetAreNotCounted() {
-        val buy = TradeRecord(symbol="XAUUSD", direction=TradeDirection.BUY, entryPrice=2000.0,
-            stopLoss=2010.0, takeProfit=1990.0, exitPrice=2015.0, openedAtEpochMillis=1)
-        val buyMetrics = TradeRiskCalculator.calculate(buy)
-        assertNull(buyMetrics.stopDistance)
-        assertNull(buyMetrics.rewardDistance)
-        assertNull(buyMetrics.rewardToRisk)
-        assertNull(buyMetrics.realizedR)
-
-        val sell = TradeRecord(symbol="XAUUSD", direction=TradeDirection.SELL, entryPrice=2000.0,
-            stopLoss=1990.0, takeProfit=2010.0, exitPrice=1985.0, openedAtEpochMillis=1)
-        val sellMetrics = TradeRiskCalculator.calculate(sell)
-        assertNull(sellMetrics.stopDistance)
-        assertNull(sellMetrics.rewardDistance)
-        assertNull(sellMetrics.rewardToRisk)
-        assertNull(sellMetrics.realizedR)
+    @Test(expected = IllegalArgumentException::class)
+    fun directionallyInvalidBuyStopAndTargetAreRejectedByDomainModel() {
+        TradeRecord(symbol="XAUUSD", direction=TradeDirection.BUY, entryPrice=2000.0,
+            stopLoss=2010.0, takeProfit=1990.0, openedAtEpochMillis=1)
     }
 
-    @Test fun invalidExitDoesNotProduceRealizedR() {
-        val trade = TradeRecord(symbol="XAUUSD", direction=TradeDirection.BUY, entryPrice=2000.0,
+    @Test(expected = IllegalArgumentException::class)
+    fun directionallyInvalidSellStopAndTargetAreRejectedByDomainModel() {
+        TradeRecord(symbol="XAUUSD", direction=TradeDirection.SELL, entryPrice=2000.0,
+            stopLoss=1990.0, takeProfit=2010.0, openedAtEpochMillis=1)
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun nonFiniteExitIsRejectedByDomainModel() {
+        TradeRecord(symbol="XAUUSD", direction=TradeDirection.BUY, entryPrice=2000.0,
             stopLoss=1990.0, exitPrice=Double.NaN, openedAtEpochMillis=1)
-        assertNull(TradeRiskCalculator.calculate(trade).realizedR)
     }
 
     @Test fun checklistRoundTripsAndLegacyNotesRemainReadable() {
