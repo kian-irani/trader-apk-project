@@ -144,7 +144,7 @@ fun SettingsScreen(
         OutlinedTextField(timezone, { timezone = it.trim(); error = null }, modifier = Modifier.fillMaxWidth(), label = { Text("منطقه زمانی") }, supportingText = { Text("مثلاً Asia/Tehran") }, singleLine = true)
         ChoiceRow("زبان", locale, listOf("fa-IR" to "فارسی", "en-US" to "English")) { locale = it }
         ChoiceRow("واحد اندازه‌گیری", units, listOf("metric" to "متریک", "imperial" to "امپریال")) { units = it }
-        ChoiceRow("پوسته", theme, listOf("system" to "سیستم", "dark" to "تیره", "light" to "روشن")) { theme = it }
+        ChoiceRow("پوسته", theme, listOf("system" to "سیستم", "light" to "روشن", "dark" to "تیره", "amoled" to "مشکی AMOLED")) { theme = it }
         OutlinedTextField(symbol, { symbol = it.uppercase().filter { c -> c in 'A'..'Z' || c in '0'..'9' || c in "._-" }.take(16) }, modifier = Modifier.fillMaxWidth(), label = { Text("نماد اصلی") }, singleLine = true)
         OutlinedTextField(brokerOffset, { brokerOffset = it.filterIndexed { index, c -> c.isDigit() || (index == 0 && c == '-') }.take(3); error = null }, modifier = Modifier.fillMaxWidth(), label = { Text("اختلاف ساعت سرور بروکر با UTC") }, singleLine = true)
         Text("ماژول‌ها", style = MaterialTheme.typography.titleMedium)
