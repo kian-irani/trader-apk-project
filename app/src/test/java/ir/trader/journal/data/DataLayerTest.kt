@@ -171,6 +171,38 @@ class DataLayerTest {
         }
     }
 
+    @Test fun workoutRepositoryDeletesSetsAndCascadesSessionSets() = runBlocking {
+        val repository = RoomWorkoutRepository(database.workoutDao())
+        val session = WorkoutSession(
+            id = "workout-delete-session", title = "تمرین", startedAtEpochMillis = 100L, createdAtEpochMillis = 100L,
+        )
+        val set = ExerciseSet(
+            id = "workout-delete-set", sessionId = session.id, exerciseName = "اسکوات", setNumber = 1, repetitions = 8,
+        )
+        repository.saveSession(session)
+        repository.saveSet(set)
+        assertEquals(set, repository.observeSets(session.id).first().single())
+
+        repository.deleteSet(set.id)
+        assertTrue(repository.observeSets(session.id).first().isEmpty())
+
+        repository.saveSet(set)
+        repository.deleteSession(session.id)
+        assertTrue(repository.observeAllSets().first().isEmpty())
+        assertTrue(repository.observeSessions(Long.MIN_VALUE, Long.MAX_VALUE).first().isEmpty())
+    }
+
+    @Test fun focusRepositoryDeletesSessionFromHistory() = runBlocking {
+        val repository = RoomFocusRepository(database.focusSessionDao())
+        val session = FocusSession(
+            id = "focus-delete-session", subject = "مطالعه", startedAtEpochMillis = 100L, endedAtEpochMillis = 200L,
+        )
+        repository.saveSession(session)
+        assertEquals(session, repository.observeSessions(Long.MIN_VALUE, Long.MAX_VALUE).first().single())
+        repository.deleteSession(session.id)
+        assertTrue(repository.observeSessions(Long.MIN_VALUE, Long.MAX_VALUE).first().isEmpty())
+    }
+
     @Test fun repositoriesRoundTripDomainModels() = runBlocking {
         val planner = RoomPlannerRepository(database.plannerTaskDao())
         val task = PlannerTask(
