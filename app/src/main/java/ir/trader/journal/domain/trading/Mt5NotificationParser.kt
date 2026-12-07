@@ -44,9 +44,13 @@ object Mt5NotificationParser {
         if (!volume.isFinite() || volume <= 0.0 || !price.isFinite() || price <= 0.0) return null
 
         val tail = values["tail"]?.value.orEmpty()
-        val stopLoss = optionalNumber(tail, "sl", sl) ?: return null
-        val takeProfit = optionalNumber(tail, "tp", tp) ?: return null
-        val profitValue = optionalNumber(tail, "profit", profit) ?: return null
+        val stopLossField = optionalNumber(tail, "sl", sl)
+        val takeProfitField = optionalNumber(tail, "tp", tp)
+        val profitField = optionalNumber(tail, "profit", profit)
+        if (!stopLossField.valid || !takeProfitField.valid || !profitField.valid) return null
+        val stopLoss = stopLossField.value
+        val takeProfit = takeProfitField.value
+        val profitValue = profitField.value
         val profitMatch = profit.find(tail)
         val currency = profitMatch?.groupValues?.getOrNull(2)
             ?.takeIf(String::isNotBlank)?.uppercase(Locale.ROOT)
@@ -88,19 +92,22 @@ object Mt5NotificationParser {
         )
     }
 
+    private data class OptionalField(val valid: Boolean, val value: Double?)
+
     /**
-     * null means absent or invalid; field-presence is checked separately so malformed
-     * optional values cannot silently become missing data.
+     * An absent field is valid and remains null. A present but malformed/duplicate field
+     * invalidates the notification so it is queued for manual review instead of being guessed.
      */
-    private fun optionalNumber(tail: String, name: String, pattern: Regex): Double? {
-        val marker = Regex("""(?:^|\s)$name:""", RegexOption.IGNORE_CASE)
+    private fun optionalNumber(tail: String, name: String, pattern: Regex): OptionalField {
+        val marker = Regex("""(?:^|\\s)$name:""", RegexOption.IGNORE_CASE)
         val matches = pattern.findAll(tail).toList()
         val present = marker.containsMatchIn(tail)
-        if (!present) return null
-        if (matches.size != 1) return null
-        val value = matches.single().groupValues[1].toDoubleOrNull() ?: return null
-        if (!value.isFinite()) return null
-        if (name != "profit" && value <= 0.0) return null
-        return value
-    }
-}
+        if (!present) return OptionalField(valid = true, value = null)
+        if (matches.size != 1) return OptionalField(valid = false, value = null)
+        val value = matches.single().groupValues[1].toDoubleOrNull()
+            ?: return OptionalField(valid = false, value = null)
+        if (!value.isFinite() || (name != "profit" && value <= 0.0)) {
+            return OptionalField(valid = false, value = null)
+        }
+        return OptionalField(valid = true, value = value)
+    }}
