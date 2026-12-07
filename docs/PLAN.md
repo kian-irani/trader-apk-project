@@ -1295,3 +1295,12 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - NATIVE-10: repository-level pending-only transitions are in PR #123; consent/revocation, listener lifecycle, privacy/redaction/retention, dedupe and user-facing review/edit/delete acceptance remain open. Listener stays disabled.
 - NATIVE-11: unified Room + DataStore backup/restore remains open beyond encrypted foundation and Wellness export consistency.
 - Next: (1) resolve/check Actions startup state for #123 and queued checks for #120; (2) continue disjoint NATIVE-10 lifecycle and NATIVE-11 restore work; (3) continue NATIVE-13 audit; (4) keep shared manifest/schema/app-container/settings/navigation writes serialized.
+
+## NATIVE-10-EDIT-01 — Pending inbox review/edit state transitions
+
+- [ ] **Priority: P1 — implement and validate repository-level correction/review operations.** Only a PENDING inbox row may be edited or transitioned to REVIEWED; repeated actions and edits to non-pending rows must return false without changing data.
+- **Acceptance:** (1) DAO updates are conditional on reviewState = 'PENDING'; (2) edited fields are validated for ticket identifiers, symbol, side, finite positive volume/price, timestamp, SL/TP ordering and currency; (3) symbol/currency normalization is locale-stable; (4) invalid edits preserve the original pending row; (5) successful edit atomically persists corrected structured fields and closes review state; (6) mark-reviewed is idempotent; (7) tests cover success, invalid input and repeated transitions; (8) MtListener remains disabled and no raw notification text is persisted.
+- **Files:** app/src/main/java/ir/trader/journal/data/local/RoomStorage.kt, app/src/main/java/ir/trader/journal/data/repository/Mt5NotificationInboxRepository.kt, app/src/test/java/ir/trader/journal/data/Mt5NotificationInboxRepositoryTest.kt.
+- **Dependencies:** Existing NATIVE-10 parser/inbox schema v4; no schema change intended. Verify all DAO callers after replacing the previous generic review-state API.
+- **Validation:** focused Mt5NotificationInboxRepositoryTest, Android testDebugUnitTest, lint and assembleDebug, Room schema check, CodeQL, docs link check, Dependency Review and artwork export on exact PR head. Any failure remains open until root cause is fixed and exact-head checks pass.
+- **Safety boundary:** repository support only; this task does not complete consent/revocation/UI/retention lifecycle and does not authorize enabling notification listener access.
