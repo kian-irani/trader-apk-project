@@ -1,6 +1,7 @@
 package ir.trader.journal.domain.model
 
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class WellnessModelsTest {
@@ -40,7 +41,7 @@ class WellnessModelsTest {
             mealType = "lunch",
             description = "meal",
         )
-        assert(optionalNutrition.caloriesKcal == null)
-        assert(optionalNutrition.proteinGrams == null)
+        assertNull(optionalNutrition.caloriesKcal)
+        assertNull(optionalNutrition.proteinGrams)
     }
 }
