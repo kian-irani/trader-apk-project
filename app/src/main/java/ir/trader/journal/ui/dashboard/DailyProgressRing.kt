@@ -24,9 +24,10 @@ fun DailyProgressRing(
     modifier: Modifier = Modifier,
 ) {
     val progress = progressPercent.coerceIn(0, 100)
+    val progressDescription = stringResource(R.string.daily_progress_description, progress)
     Box(
         modifier = modifier.size(68.dp).semantics(mergeDescendants = true) {
-            contentDescription = stringResource(R.string.daily_progress_description, progress)
+            contentDescription = progressDescription
             progressBarRangeInfo = ProgressBarRangeInfo(progress / 100f, 0f..1f)
         },
         contentAlignment = Alignment.Center,
