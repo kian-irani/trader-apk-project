@@ -206,7 +206,7 @@ private fun EventEditorDialog(
         title = { Text(if (event.title.isBlank()) "رویداد جدید" else "ویرایش رویداد") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(title, { title = it }, label = { Text("عنوان") }, singleLine = true)
+                OutlinedTextField(title, { title = it }, label = { Text("عنوان") }, singleLine = true, modifier = Modifier.testTag("personal_event_title"))
                 OutlinedTextField(description, { description = it }, label = { Text("توضیحات") })
                 OutlinedTextField(date, { date = it }, label = { Text("تاریخ (YYYY-MM-DD)") }, singleLine = true)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -231,7 +231,7 @@ private fun EventEditorDialog(
                     endsAtEpochMillis = endAt, location = location.ifBlank { null }, reminderMinutesBefore = lead,
                     updatedAtEpochMillis = maxOf(event.updatedAtEpochMillis, System.currentTimeMillis())))
             } catch (failure: Exception) { error = failure.message ?: "اطلاعات رویداد معتبر نیست." }
-        }) { Text("ذخیره") } },
+        }, modifier = Modifier.testTag("personal_event_save")) { Text("ذخیره") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("انصراف") } },
     )
 }
@@ -259,7 +259,7 @@ private fun FinanceEditorDialog(
                     FilterChip(selected = kind == FinanceKind.INCOME, onClick = { kind = FinanceKind.INCOME }, label = { Text("درآمد") })
                     FilterChip(selected = kind == FinanceKind.EXPENSE, onClick = { kind = FinanceKind.EXPENSE }, label = { Text("هزینه") })
                 }
-                OutlinedTextField(amount, { amount = it }, label = { Text("مبلغ") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                OutlinedTextField(amount, { amount = it }, label = { Text("مبلغ") }, singleLine = true, modifier = Modifier.testTag("personal_finance_amount"), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
                 OutlinedTextField(currency, { currency = it.uppercase(Locale.ROOT) }, label = { Text("واحد پول (کد)") }, singleLine = true)
                 OutlinedTextField(category, { category = it }, label = { Text("دسته‌بندی") }, singleLine = true)
                 OutlinedTextField(date, { date = it }, label = { Text("تاریخ (YYYY-MM-DD)") }, singleLine = true)
@@ -278,7 +278,7 @@ private fun FinanceEditorDialog(
                     occurredAtEpochMillis = occurred, note = note.ifBlank { null },
                     updatedAtEpochMillis = maxOf(transaction.updatedAtEpochMillis, System.currentTimeMillis())))
             } catch (failure: Exception) { error = failure.message ?: "اطلاعات مالی معتبر نیست." }
-        }) { Text("ذخیره") } },
+        }, modifier = Modifier.testTag("personal_finance_save")) { Text("ذخیره") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("انصراف") } },
     )
 }
