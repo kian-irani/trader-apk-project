@@ -29,6 +29,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.domain.trading.Mt5NotificationEvent
+import ir.trader.journal.domain.trading.Mt5PendingNotification
+import ir.trader.journal.domain.trading.Mt5TradeSide
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.TradeChecklist
@@ -42,10 +45,16 @@ fun TradingScreen(
     isLoading: Boolean,
     onSaveTrade: (TradeRecord) -> Unit,
     onDeleteTrade: (String) -> Unit,
+    pendingNotifications: List<Mt5PendingNotification> = emptyList(),
+    recentReviewedNotifications: List<Mt5PendingNotification> = emptyList(),
+    onReviewNotification: (String) -> Unit = {},
+    onDiscardNotification: (String) -> Unit = {},
+    onEditNotification: (String, Mt5NotificationEvent) -> Unit = { _, _ -> },
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
     var showEditor by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<TradeRecord?>(null) }
+    var editingNotification by remember { mutableStateOf<Mt5PendingNotification?>(null) }
     val closed = trades.filter { it.exitPrice != null }
     val scoredClosed = closed.filter { it.profitLoss != null }
     val wins = scoredClosed.count { it.profitLoss!! > 0.0 }
@@ -62,6 +71,52 @@ fun TradingScreen(
                 Text("سود/زیان خالص ثبت‌شده: ${formatTradePrice(net)}")
                 Text("ارزش‌ها فقط از معاملات واردشده محاسبه می‌شوند؛ داده ناقص حذف یا حدس زده نمی‌شود.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        Card {
+            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("اعلان‌های معاملاتی MT5", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "رویدادهای دریافت‌شده تا زمان تأیید شما در این صف می‌مانند؛ هیچ موردی خودکار به معامله نهایی تبدیل نمی‌شود.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text("در انتظار بررسی: ${pendingNotifications.size}")
+                if (pendingNotifications.isEmpty()) {
+                    Text("اعلان معاملاتی جدیدی در صف نیست.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                pendingNotifications.forEach { event ->
+                    Card {
+                        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                            Text(
+                                "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • ${event.eventKind.name}",
+                                style = MaterialTheme.typography.titleSmall,
+                            )
+                            Text("حجم: ${formatTradePrice(event.volume)}  |  قیمت: ${formatTradePrice(event.price)}")
+                            Text("SL: ${event.stopLoss?.let(::formatTradePrice) ?: "—"}  |  TP: ${event.takeProfit?.let(::formatTradePrice) ?: "—"}")
+                            event.profit?.let { Text("سود/زیان اعلان: ${formatTradePrice(it)} ${event.profitCurrency.orEmpty()}") }
+                            Text("Ticket: ${event.referenceTicket}", style = MaterialTheme.typography.bodySmall)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TextButton(onClick = { editingNotification = event }) { Text("اصلاح اطلاعات") }
+                                TextButton(onClick = { onReviewNotification(event.id) }) { Text("بررسی شد") }
+                                TextButton(onClick = { onDiscardNotification(event.id) }) { Text("حذف") }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (recentReviewedNotifications.isNotEmpty()) {
+            Card {
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("تاریخچه اعلان‌های بررسی‌شده", style = MaterialTheme.typography.titleMedium)
+                    recentReviewedNotifications.forEach { event ->
+                        Text(
+                            "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • Ticket ${event.referenceTicket} • ${event.eventKind.name}",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                }
             }
         }
         Button(onClick = { editing = null; showEditor = true }, modifier = Modifier.fillMaxWidth().testTag("trade_add")) {
@@ -91,6 +146,16 @@ fun TradingScreen(
             }
         }
     }
+    editingNotification?.let { notification ->
+        Mt5InboxEditDialog(
+            initial = notification,
+            onDismiss = { editingNotification = null },
+            onSave = { event ->
+                onEditNotification(notification.id, event)
+                editingNotification = null
+            },
+        )
+    }
     if (showEditor) {
         TradeEditorDialog(
             initial = editing,
@@ -108,6 +173,79 @@ fun TradingScreen(
             dismissButton = { TextButton(onClick = { deleteTarget = null }) { Text("انصراف") } },
         )
     }
+}
+
+
+@Composable
+private fun Mt5InboxEditDialog(
+    initial: Mt5PendingNotification,
+    onDismiss: () -> Unit,
+    onSave: (Mt5NotificationEvent) -> Unit,
+) {
+    var symbol by remember(initial) { mutableStateOf(initial.symbol) }
+    var side by remember(initial) { mutableStateOf(initial.side) }
+    var volume by remember(initial) { mutableStateOf(initial.volume.toString()) }
+    var price by remember(initial) { mutableStateOf(initial.price.toString()) }
+    var stopLoss by remember(initial) { mutableStateOf(initial.stopLoss?.toString().orEmpty()) }
+    var takeProfit by remember(initial) { mutableStateOf(initial.takeProfit?.toString().orEmpty()) }
+    var profit by remember(initial) { mutableStateOf(initial.profit?.toString().orEmpty()) }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("اصلاح اعلان MT5") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(symbol, { symbol = it.uppercase().take(16); error = null }, label = { Text("نماد") }, singleLine = true)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(selected = side == Mt5TradeSide.BUY, onClick = { side = Mt5TradeSide.BUY }, label = { Text("خرید") })
+                    FilterChip(selected = side == Mt5TradeSide.SELL, onClick = { side = Mt5TradeSide.SELL }, label = { Text("فروش") })
+                }
+                OutlinedTextField(volume, { volume = it; error = null }, label = { Text("حجم") }, singleLine = true)
+                OutlinedTextField(price, { price = it; error = null }, label = { Text("قیمت") }, singleLine = true)
+                OutlinedTextField(stopLoss, { stopLoss = it; error = null }, label = { Text("حد ضرر") }, singleLine = true)
+                OutlinedTextField(takeProfit, { takeProfit = it; error = null }, label = { Text("حد سود") }, singleLine = true)
+                OutlinedTextField(profit, { profit = it; error = null }, label = { Text("سود/زیان (اختیاری)") }, singleLine = true)
+                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                try {
+                    val parsedVolume = volume.toDoubleOrNull()
+                    val parsedPrice = price.toDoubleOrNull()
+                    val parsedSl = stopLoss.takeIf(String::isNotBlank)?.toDoubleOrNull()
+                    val parsedTp = takeProfit.takeIf(String::isNotBlank)?.toDoubleOrNull()
+                    val parsedProfit = profit.takeIf(String::isNotBlank)?.toDoubleOrNull()
+                    require(symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) { "نماد معتبر نیست." }
+                    require(parsedVolume != null && parsedVolume.isFinite() && parsedVolume > 0.0) { "حجم معتبر نیست." }
+                    require(parsedPrice != null && parsedPrice.isFinite() && parsedPrice > 0.0) { "قیمت معتبر نیست." }
+                    require(stopLoss.isBlank() || (parsedSl != null && parsedSl.isFinite() && parsedSl > 0.0)) { "حد ضرر معتبر نیست." }
+                    require(takeProfit.isBlank() || (parsedTp != null && parsedTp.isFinite() && parsedTp > 0.0)) { "حد سود معتبر نیست." }
+                    require(profit.isBlank() || (parsedProfit != null && parsedProfit.isFinite())) { "سود/زیان معتبر نیست." }
+                    onSave(
+                        Mt5NotificationEvent(
+                            accountTicket = initial.accountTicket,
+                            eventKind = initial.eventKind,
+                            referenceTicket = initial.referenceTicket,
+                            side = side,
+                            volume = parsedVolume!!,
+                            symbol = symbol,
+                            price = parsedPrice!!,
+                            stopLoss = parsedSl,
+                            takeProfit = parsedTp,
+                            profit = parsedProfit,
+                            profitCurrency = initial.profitCurrency,
+                            postedAtEpochMillis = initial.postedAtEpochMillis,
+                        ),
+                    )
+                } catch (failure: IllegalArgumentException) {
+                    error = failure.message ?: "اطلاعات اعلان معتبر نیست."
+                }
+            }) { Text("ذخیره اصلاحات") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("انصراف") } },
+    )
 }
 
 @Composable

@@ -3,8 +3,12 @@ package ir.trader.journal.ui.trading
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.assertHasClickAction
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.trading.Mt5EventKind
+import ir.trader.journal.domain.trading.Mt5PendingNotification
+import ir.trader.journal.domain.trading.Mt5TradeSide
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Rule
 import org.junit.Test
@@ -46,4 +50,42 @@ class TradingScreenTest {
         compose.onNodeWithText("ورود: 2,650.5  |  حد ضرر: 2,640  |  هدف: 2,670").fetchSemanticsNode()
     }
     
+    @Test fun pendingMt5NotificationShowsReviewEditAndDiscardActions() {
+        val notification = Mt5PendingNotification(
+            id = "inbox-1",
+            accountTicket = "123456",
+            eventKind = Mt5EventKind.DEAL,
+            referenceTicket = "987",
+            side = Mt5TradeSide.BUY,
+            volume = 0.1,
+            symbol = "XAUUSD",
+            price = 2650.5,
+            stopLoss = 2640.0,
+            takeProfit = 2670.0,
+            profit = 4.2,
+            profitCurrency = "USD",
+            postedAtEpochMillis = 1_800_000_000_000L,
+            capturedAtEpochMillis = 1_800_000_000_010L,
+            reviewed = false,
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = emptyList(),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    pendingNotifications = listOf(notification),
+                    onReviewNotification = {},
+                    onDiscardNotification = {},
+                )
+            }
+        }
+        compose.onNodeWithText("XAUUSD • خرید • DEAL").fetchSemanticsNode()
+        compose.onNodeWithText("اصلاح اطلاعات").fetchSemanticsNode()
+        compose.onNodeWithText("بررسی شد").assertHasClickAction()
+        compose.onNodeWithText("حذف").assertHasClickAction()
+    }
+
 }

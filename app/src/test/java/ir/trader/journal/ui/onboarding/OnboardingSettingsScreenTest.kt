@@ -109,7 +109,7 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
-    fun settingsExposePermissionCenterAndKeepMt5ListenerFailClosed() {
+    fun settingsExposePermissionCenterAndMt5ConsentControls() {
         var saved: AppSettings? = null
         composeRule.setContent {
             TraderJournalTheme {
@@ -122,7 +122,7 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithText("دسترسی اعلان‌های MT5").fetchSemanticsNode()
         composeRule.onNodeWithText("درخواست اجازه اعلان").fetchSemanticsNode()
         composeRule.onNodeWithText(
-            "سرویس MT5 تا زمان پیاده‌سازی رضایت عملیاتی، مدیریت صف و امکان بازبینی/حذف رویدادها غیرفعال است؛ هیچ اعلانی در پس‌زمینه خوانده نمی‌شود.",
+            "پس از فعال‌کردن رضایت و اعطای دسترسی Android، اعلان‌های معاملاتی MT5 به صف رویدادهای در انتظار بررسی افزوده می‌شوند. اعلان برنامه‌های دیگر پردازش نمی‌شوند و هیچ معامله‌ای بدون تأیید شما نهایی نمی‌شود.",
         ).fetchSemanticsNode()
         composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
         composeRule.runOnIdle {
