@@ -29,9 +29,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import ir.trader.journal.data.local.Mt5NotificationInboxEntity
 import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
+import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
@@ -42,7 +42,7 @@ import ir.trader.journal.domain.trading.TradeRiskCalculator
 @Composable
 fun TradingScreen(
     trades: List<TradeRecord>,
-    pendingNotifications: List<Mt5NotificationInboxEntity>,
+    pendingNotifications: List<Mt5PendingNotification>,
     primarySymbol: String,
     isLoading: Boolean,
     onSaveTrade: (TradeRecord) -> Unit,
@@ -89,7 +89,7 @@ fun TradingScreen(
                     Card {
                         Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                             Text(
-                                "${event.symbol} • ${if (event.side == "BUY") "خرید" else "فروش"} • ${event.eventKind}",
+                                "${event.symbol} • ${if (event.side == "BUY") "خرید" else "فروش"} • ${event.eventKind.name}",
                                 style = MaterialTheme.typography.titleSmall,
                             )
                             Text("حجم: ${formatTradePrice(event.volume)}  |  قیمت: ${formatTradePrice(event.price)}")
@@ -213,7 +213,7 @@ private fun Mt5InboxEditDialog(
                     onSave(
                         Mt5NotificationEvent(
                             accountTicket = initial.accountTicket,
-                            eventKind = Mt5EventKind.valueOf(initial.eventKind),
+                            eventKind = initial.eventKind,
                             referenceTicket = initial.referenceTicket,
                             side = Mt5TradeSide.valueOf(side),
                             volume = parsedVolume!!,
