@@ -6,7 +6,8 @@ import ir.trader.journal.domain.model.TradeRecord
  * Deterministic analytics over user-recorded closed trades.
  *
  * Monetary metrics use only explicit TradeRecord.profitLoss values. No account balance,
- * contract size, tick value, leverage or broker metadata is inferred.
+ * contract size, tick value, leverage or broker metadata is inferred. Callers must scope input
+ * to one account/reporting currency because TradeRecord does not yet persist currency metadata.
  */
 data class TradeAnalyticsSummary(
     val openTradeCount: Int,
