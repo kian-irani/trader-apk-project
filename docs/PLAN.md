@@ -1,4 +1,4 @@
-> **Current execution note (2026-12-07):** UX-00…UX-07 are scheduled before NATIVE-10…15. The active PR is [#91](https://github.com/kian-irani/trader-apk-project/pull/91). Initial exact-head Android Lint found an API-26 compatibility error for `windowLightNavigationBar`; the fix and root/documentation cleanup must be verified by a fresh exact-head CI run. See [STATUS.md](STATUS.md) for the single live status snapshot.
+> **Current execution note (2026-12-07):** UX-00…UX-07 remain sequenced before NATIVE-10…15. PR #91 is merged into `main` at `a4d98aa24d92b9c161899fbe97a605711dfce32f`. Its exact-head Android/Room, JS/workflow, documentation, artwork, Dependency Review and both CodeQL checks passed. Post-merge documentation links passed; Android CI and CodeQL were still running at the last check. UX-00 remains partial: fonts/licenses, screenshot baselines, HardcodedText lint, static-analysis/architecture gates and visual QA are open. See [STATUS.md](STATUS.md) for the single live status snapshot.
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
@@ -1136,7 +1136,7 @@ Older checkpoint/handoff entries in this file are retained as historical audit r
 
 This workstream is scheduled before NATIVE-10…15 by explicit owner direction. Existing NATIVE milestone definitions and acceptance criteria remain unchanged; their execution is rescheduled behind UX-00…UX-07. Source and exact-head CI remain the evidence for completion.
 
-- [ ] **UX-00 — Audit & foundations (P0):** audit findings; SplashScreen + Material 3 DayNight window theme; localized app label; bundle Vazirmatn/Inter and SIL OFL licenses; screenshot-test infrastructure; legacy-theme regression test and lint rules.
+- [x] **UX-00 — Audit & foundations (P0), partial delivery merged in PR #91:** source audit P1–P16; SplashScreen + Material 3 DayNight window theme; localized app label; API-26-safe system bars; root/docs cleanup and canonical status/plan/roadmap structure. Remaining acceptance: bundle Vazirmatn/Inter + SIL OFL licenses; screenshot-test infrastructure and baseline renders; HardcodedText lint error; static-analysis/architecture gates; final visual QA.
 - [ ] **UX-01 — Design system + UI Gallery (P0):** Light/Dark/AMOLED tokens, contrast tests, typography, formatters, shared components, motion and debug Gallery.
 - [ ] **UX-02 — Module registry + native Settings (P0):** typed module registry/dependencies, hide-not-delete behavior, typed DataStore settings registry, instant apply, search and permission attention state; verify Settings route and close #47.
 - [ ] **UX-03 — Splash/onboarding/permissions/MT helper (P1):** skippable visual onboarding, auto-detected defaults, consent explanations and fail-closed MT helper.
@@ -1155,5 +1155,16 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [ ] Bundle Vazirmatn + Inter font binaries and OFL license texts.
 - [ ] Add JVM Compose screenshot renderer and initial baseline renders.
 - [ ] Add HardcodedText lint error and static-analysis/architecture gates.
-- [ ] Pass exact-head CI, merge PR, verify main and publish no preview until safety gates pass.
+- [x] Exact-head PR #91 CI passed (Android Debug + Room, legacy JS/workflow lint, documentation links, artwork export, Dependency Review, CodeQL Java/Kotlin and JavaScript/TypeScript); PR #91 squash-merged to main as `a4d98aa24d92b9c161899fbe97a605711dfce32f`.
+- [ ] Verify post-merge Android CI and CodeQL on main; documentation link check already passed (run 47853723425). No preview until all safety gates pass.
 
+
+
+## Latest checkpoint — UX-00 merge and post-merge verification (2026-12-07)
+
+- PR #91 merged by squash into `main`; merge SHA: `a4d98aa24d92b9c161899fbe97a605711dfce32f`.
+- PR-head checks on `2a360037256fa4b56e0527c5b60f30809894719c`: Android Debug + Room schema, Legacy JS regression + workflow lint, documentation links, artwork export, Dependency Review and both CodeQL language analyses all passed. No blocking review threads existed.
+- Post-merge Documentation Link Check run 47853723425 passed. Android CI run 47853723500 and CodeQL run 47853723484 were still running at the last check; refresh before marking integration verified.
+- Completed scope: UX audit P1–P16, AndroidX SplashScreen/Material 3 DayNight foundation, localized launcher label, API-26-safe system bars, edge-to-edge, root cleanup and documentation authority.
+- UX-00 remains open for licensed Vazirmatn/Inter binaries, screenshot renderer/baselines, HardcodedText lint, static-analysis/architecture gates and visual QA.
+- Next action: refresh post-merge CI; then implement the first remaining UX-00 acceptance criterion, starting with font assets/licenses. Keep PR #90/MT5 listener disabled until consent and review/edit/discard privacy gates pass.
