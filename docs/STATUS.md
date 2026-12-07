@@ -100,4 +100,4 @@ These runs apply only to main SHA `e9f658b4bf8c9f2ad73ddcaa8f381bba480c47a9`; th
 
 ## Next action
 
-Finish the remaining local-link corrections, then verify every required check on the latest PR #91 head. Merge only after exact-head CI is green; immediately verify post-merge CI on `main`. Continue UX-00 font/license, screenshot-rendering and lint/static-analysis work before UX-01. Keep PR #90 and the MT5 listener fail-closed until UX and privacy gates are satisfied.
+The documentation local-link check passed after the root-path corrections. Verify Android Debug + Room schema, Legacy JS/workflow lint, Render, Dependency Review and both CodeQL analyses on the latest PR #91 head; merge only after all exact-head checks pass, then verify post-merge CI on `main`. Continue UX-00 font/license, screenshot-rendering and lint/static-analysis work before UX-01. Keep PR #90 and the MT5 listener fail-closed until UX and privacy gates are satisfied.
