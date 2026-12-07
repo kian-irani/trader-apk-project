@@ -2,13 +2,22 @@
 
 <div align="center">
 
-<img src="docs/brand/hero.svg" alt="دستیار زندگی و ترید — برنامه‌ریزی، معامله، بازبینی" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img src="assets/banner.svg" alt="دستیار زندگی و ترید؛ برنامه‌ریزی روزانه و ثبت منظم معاملات" width="100%">
+</picture>
 
-[![ساخت اندروید](https://github.com/kian-irani/trader-apk-project/actions/workflows/android-build.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/android-build.yml)
-[![تست رگرسیون](https://github.com/kian-irani/trader-apk-project/actions/workflows/javascript-tests.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/javascript-tests.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/kian-irani/trader-apk-project/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/kian-irani/trader-apk-project/actions/workflows/ci.yml)
+[![مجوز](https://img.shields.io/badge/license-MIT-58A6FF?style=for-the-badge)](LICENSE)
+[![حداقل اندروید](https://img.shields.io/badge/Android-min%2026-3FB950?style=for-the-badge)](docs/INSTALL.md)
+[![ستاره‌ها](https://img.shields.io/github/stars/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/stargazers)
+[![Issues](https://img.shields.io/github/issues/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/issues)
 [![CodeQL](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml)
 
-**[English](README.md) · [نسخه‌ها و دریافت](https://github.com/kian-irani/trader-apk-project/releases) · [مستندات](docs/)**
+**[English](README.md) · [فارسی](README.fa.md)**
+
+[⬇️ دانلود و نسخه‌ها](https://github.com/kian-irani/trader-apk-project/releases) · [🌐 صفحه معرفی پروژه](https://kian-irani.github.io/trader-apk-project/) · [📚 مستندات](docs/README.md) · [🗺️ نقشه راه](ROADMAP.md) · [📢 کانال تلگرام](https://t.me/kian_irani_cdn_f) · [💝 حمایت مالی](DONATE.md)
 
 </div>
 
@@ -38,6 +47,21 @@
 | ترید — NATIVE-09 | ثبت، ویرایش و حذف دستی معامله، چک‌لیست معاملاتی، اعتبارسنجی جهت SL/TP و معیارهای R |
 
 این جدول وضعیت قابلیت‌های Native ادغام‌شده را نشان می‌دهد، نه تکمیل تمام اهداف محصول. فهرست دقیق‌تر در [FEATURES.md](docs/FEATURES.md) قرار دارد.
+
+### تصاویر معرفی قابلیت‌ها
+
+<picture><img src="assets/feature-planner.svg" alt="تصویر برنامه‌ریز روزانه، وظایف و یادآورها" width="49%"></picture>
+<picture><img src="assets/feature-journal.svg" alt="تصویر ژورنال دستی معاملات با معیارهای نمونه R" width="49%"></picture>
+<picture><img src="assets/feature-wellness.svg" alt="تصویر ورزش، آب و جلسات تمرکز" width="49%"></picture>
+<picture><img src="assets/feature-privacy.svg" alt="تصویر حریم خصوصی و ذخیره‌سازی محلی" width="49%"></picture>
+
+### پیش‌نمایش رابط Native
+
+این تصاویر، پیش‌نمایش‌های برداری بر اساس متن‌ها و جریان‌های فعلی Compose هستند و از اجرای واقعی برنامه یا گوشی ثبت نشده‌اند.
+
+| داشبورد امروز | ژورنال معاملاتی | تنظیمات |
+|---|---|---|
+| ![پیش‌نمایش رابط داشبورد](docs/screenshots/dashboard-preview.svg) | ![پیش‌نمایش رابط ژورنال](docs/screenshots/trading-preview.svg) | ![پیش‌نمایش رابط تنظیمات](docs/screenshots/settings-preview.svg) |
 
 ## ادامه مسیر توسعه
 
@@ -74,6 +98,23 @@
 
 اصل پروژه آفلاین و محلی‌بودن داده‌هاست. افزودن دسترسی شبکه، همگام‌سازی ابری، جمع‌آوری آمار یا ارسال داده به سرویس ثالث نیازمند تصمیم محصول و بررسی حریم خصوصی است.
 
+<picture><img src="assets/diagram-architecture.svg" alt="نمودار معماری Native شامل Compose، Domain، Repository، Room، DataStore و سرویس‌های Android" width="100%"></picture>
+
+## روند کار در یک نگاه
+
+۱. زبان، منطقه زمانی، ترجیحات و ماژول‌های فعال را تنظیم کن.  
+۲. وظایف و روتین‌های روز را برنامه‌ریزی کن.  
+۳. عادت‌ها، خواب، ورزش، آب و تمرکز را پیگیری کن.  
+۴. معاملات را دستی ثبت و چک‌لیست و معیارهای R را بررسی کن.  
+۵. سوابق را مرور و برنامه بعدی را بهتر کن.
+
+<picture><img src="assets/diagram-how-it-works.svg" alt="چرخه تنظیمات، برنامه‌ریزی، اقدام، ثبت، بازبینی و بهبود" width="100%"></picture>
+
+```mermaid
+flowchart TD
+  A[تنظیمات] --> B[برنامه‌ریزی] --> C[اقدام] --> D[ثبت] --> E[بازبینی] --> F[بهبود]
+```
+
 ## دانلود و نصب
 
 - **[صفحه نسخه‌ها در GitHub](https://github.com/kian-irani/trader-apk-project/releases)**
@@ -94,8 +135,16 @@
 | [سیستم طراحی](docs/DESIGN_SYSTEM.md) | رنگ‌ها، RTL و راهنمای رابط |
 | [ساخت و تست](docs/BUILD_AND_TEST.md) | روش ساخت و اعتبارسنجی محلی و CI |
 | [تغییرات نسخه‌ها](CHANGELOG.md) | تاریخچه تغییرات |
-| [حمایت و دونیشن](DONATE.md) | راه‌های ارتباط و حمایت اختیاری |
+| [حمایت و دونیشن](DONATE.md) | راه‌های ارتباط و حمایت اختیاری |\n| [فهرست مستندات](docs/README.md) | راهنماهای کاربر، توسعه و مخزن |\n| [راهنمای برند](docs/BRAND.md) | هویت محصول و سیستم بصری |\n| [ثبت MetaTrader](docs/METATRADER-LOGGING.md) | وضعیت غیرفعال فعلی و طراحی آینده |\n| [تنظیمات ریپو](docs/REPO-SETTINGS.md) | متادیتا و تنظیمات مدیریتی GitHub |
 | [تنظیمات صفحه ریپو](docs/REPOSITORY_PROFILE.md) | متن معرفی، Topicها و تصویر Social Preview |
+
+## حریم خصوصی و امنیت
+
+- ذخیره‌سازی محلی با Room و DataStore؛ بدون حساب Backend یا همگام‌سازی ابری در MVP فعلی.
+- دریافت خواب از Health Connect اختیاری و فقط‌خواندنی است.
+- سرویس NotificationListener متاتریدر تا تکمیل مسیر امن رضایت و بازبینی غیرفعال است.
+- بدون رمز بروکر، ثبت سفارش یا مدیریت خودکار پوزیشن.
+- [حریم خصوصی](PRIVACY.md) و [سیاست امنیتی](SECURITY.md) را بخوان.
 
 ## روند توسعه
 
