@@ -408,7 +408,12 @@ private fun NutritionSection(
                     val p = protein.toDoubleOrNull()
                     val cb = carbs.toDoubleOrNull()
                     val f = fat.toDoubleOrNull()
-                    val invalid = listOf(c, p, cb, f).any { it != null && (!it.isFinite() || it < 0.0) }
+                    val invalid = listOf(
+                        calories to c,
+                        protein to p,
+                        carbs to cb,
+                        fat to f,
+                    ).any { (raw, parsed) -> raw.isNotBlank() && (parsed == null || !parsed.isFinite() || parsed < 0.0) }
                     if (description.isBlank() || invalid) {
                         error = "شرح غذا و مقادیر عددی معتبر لازم است."
                     } else {
