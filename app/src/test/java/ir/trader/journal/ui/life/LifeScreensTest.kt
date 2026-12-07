@@ -10,6 +10,7 @@ import androidx.compose.ui.test.performTextInput
 import ir.trader.journal.domain.model.Habit
 import ir.trader.journal.domain.model.HabitLog
 import ir.trader.journal.domain.model.SleepRecord
+import ir.trader.journal.domain.model.Reminder
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import java.time.LocalDate
 import java.time.ZoneId
@@ -35,11 +36,14 @@ class LifeScreensTest {
                     sleepRecords = emptyList(),
                     habits = emptyList(),
                     todayLogs = emptyList(),
+                    reminders = emptyList(),
                     timezoneId = "Asia/Tehran",
                     onSaveSleep = {},
                     onDeleteSleep = {},
                     onSaveHabit = {},
                     onSaveHabitLog = {},
+                    onSaveReminder = {},
+                    onDeleteReminder = {},
                 )
             }
         }
@@ -68,6 +72,8 @@ class LifeScreensTest {
                     onDeleteSleep = {},
                     onSaveHabit = { savedHabit = it },
                     onSaveHabitLog = { savedLog = it },
+                    onSaveReminder = {},
+                    onDeleteReminder = {},
                 )
             }
         }
