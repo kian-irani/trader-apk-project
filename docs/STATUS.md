@@ -70,7 +70,15 @@ PR #97 exact-head checks passed:
 
 Post-merge Android CI [47867311858](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311858) and CodeQL [47867311908](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311908) on main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` both passed.
 
-## UX-00 screenshot baseline delivery — PR #101\n\n- Two reviewed Native Compose PNG baselines are committed under `app/src/screenshots/`.\n- Android CI, Build and Preview now pass `-Proborazzi.test.verify=true`; workflow consistency validation enforces this flag.\n- Dedicated baseline-recording workflow is restricted to `ux/ux-00-golden-baselines`.\n- PR #101 exact-head CI [47870411619](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411619), CodeQL [47870411635](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411635), documentation links [47870411770](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411770), Dependency Review [47870411845](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411845) and artwork export [47870411547](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411547) passed.\n- Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246836) and CodeQL [47871246826](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246826) were in progress at last observation; refresh before declaring main verification complete.\n\n## Remaining UX-00 acceptance
+## UX-00 screenshot baseline delivery — PR #101
+
+- Two reviewed Native Compose PNG baselines are committed under `app/src/screenshots/`.
+- Android CI, Build and Preview now pass `-Proborazzi.test.verify=true`; workflow consistency validation enforces this flag.
+- Dedicated baseline-recording workflow is restricted to `ux/ux-00-golden-baselines`.
+- PR #101 exact-head CI [47870411619](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411619), CodeQL [47870411635](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411635), documentation links [47870411770](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411770), Dependency Review [47870411845](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411845) and artwork export [47870411547](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411547) passed.
+- Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246836) and CodeQL [47871246826](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246826) were in progress at last observation; refresh before declaring main verification complete.
+
+## Remaining UX-00 acceptance
 
 - Complete visual QA for RTL, font scaling, system bars, light/dark/AMOLED modes, accessibility and edge cases.
 
