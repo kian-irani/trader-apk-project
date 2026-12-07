@@ -28,6 +28,9 @@ jobs:
           python3 scripts/validate-room-schemas.py
           python3 scripts/validate-native-safety.py
       - name: Test, lint and build Debug APK
+        env:
+          APP_VERSION_CODE: ${{ github.run_number }}
+          APP_VERSION_NAME: ${{ github.ref_name }}
         run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace
       - name: Prepare release files and checksums
         run: |
