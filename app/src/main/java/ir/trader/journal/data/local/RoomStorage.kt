@@ -290,8 +290,43 @@ interface Mt5NotificationInboxDao {
         return inserted
     }
 
-    @Query("UPDATE mt5_notification_inbox SET reviewState = :state WHERE id = :id")
-    suspend fun setReviewState(id: String, state: String)
+    @Query("UPDATE mt5_notification_inbox SET reviewState = 'REVIEWED' WHERE id = :id AND reviewState = 'PENDING'")
+    suspend fun markPendingReviewed(id: String): Int
+
+    @Query(
+        """
+        UPDATE mt5_notification_inbox SET
+            accountTicket = :accountTicket,
+            eventKind = :eventKind,
+            referenceTicket = :referenceTicket,
+            side = :side,
+            volume = :volume,
+            symbol = :symbol,
+            price = :price,
+            stopLoss = :stopLoss,
+            takeProfit = :takeProfit,
+            profit = :profit,
+            profitCurrency = :profitCurrency,
+            postedAtEpochMillis = :postedAtEpochMillis,
+            reviewState = 'REVIEWED'
+        WHERE id = :id AND reviewState = 'PENDING'
+        """,
+    )
+    suspend fun editPendingEvent(
+        id: String,
+        accountTicket: String,
+        eventKind: String,
+        referenceTicket: String,
+        side: String,
+        volume: Double,
+        symbol: String,
+        price: Double,
+        stopLoss: Double?,
+        takeProfit: Double?,
+        profit: Double?,
+        profitCurrency: String?,
+        postedAtEpochMillis: Long,
+    ): Int
 
     @Query("DELETE FROM mt5_notification_inbox WHERE id = :id")
     suspend fun delete(id: String)
