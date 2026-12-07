@@ -4,6 +4,9 @@ import android.database.sqlite.SQLiteConstraintException
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import ir.trader.journal.data.local.TraderDatabase
+import ir.trader.journal.data.backup.WellnessBackupRepository
+import ir.trader.journal.data.backup.WellnessBackupSnapshot
+import ir.trader.journal.data.backup.WellnessBackupCodec
 import ir.trader.journal.data.local.*
 import ir.trader.journal.data.settings.AppSettingsRepository
 import ir.trader.journal.data.repository.*
@@ -95,6 +98,57 @@ class DataLayerTest {
             scope.cancel()
             directory.deleteRecursively()
         }
+    }
+
+    @Test fun wellnessBackupRoundTripsAndInvalidRestoreRollsBack() = runBlocking {
+        val workoutDao = database.workoutDao()
+        val hydrationDao = database.hydrationDao()
+        val nutritionDao = database.nutritionDao()
+        val focusDao = database.focusSessionDao()
+        workoutDao.upsertPlan(WorkoutPlanEntity("plan-1", "قدرتی", null, 127, true, 1L))
+        workoutDao.upsertSession(WorkoutSessionEntity("session-1", "plan-1", "تمرین", 100_000L, 160_000L, null, 1L))
+        workoutDao.upsertSet(ExerciseSetEntity("set-1", "session-1", "اسکوات", 1, 8, 40.0, null, null, null))
+        hydrationDao.upsert(HydrationEntryEntity("water-1", 100_000L, 250, "water", null))
+        nutritionDao.upsert(NutritionEntryEntity("meal-1", 110_000L, "lunch", "rice", 400.0, 10.0, 70.0, 5.0, null))
+        focusDao.upsert(FocusSessionEntity("focus-1", "مطالعه", null, 120_000L, 1_920_000L, 1, null))
+
+        val backup = WellnessBackupRepository(database)
+        val json = backup.exportJson(exportedAtEpochMillis = 2_000_000L)
+        hydrationDao.upsert(HydrationEntryEntity("not-in-backup", 130_000L, 100, "water", null))
+        backup.restoreJson(json)
+
+        assertEquals(1, workoutDao.observePlans(true).first().size)
+        assertEquals(1, workoutDao.observeSessions(0L, Long.MAX_VALUE).first().size)
+        assertEquals(1, workoutDao.observeSets("session-1").first().size)
+        assertEquals(1, hydrationDao.observeEntries(0L, Long.MAX_VALUE).first().size)
+        assertEquals(1, nutritionDao.observeEntries(0L, Long.MAX_VALUE).first().size)
+        assertEquals(1, focusDao.observeSessions(0L, Long.MAX_VALUE).first().size)
+
+        try {
+            backup.restoreJson("{\"schemaVersion\":99}")
+            fail("Unsupported backup versions must be rejected before database mutation")
+        } catch (_: IllegalArgumentException) {
+            // Expected: unsupported version is rejected before the transaction.
+        }
+        assertEquals(1, workoutDao.observePlans(true).first().size)
+
+        val invalidRelations = WellnessBackupSnapshot(
+            exportedAtEpochMillis = 3_000_000L,
+            workoutPlans = emptyList(),
+            workoutSessions = emptyList(),
+            exerciseSets = listOf(ExerciseSet("orphan-set", "missing-session", "اسکوات", 1, repetitions = 5)),
+            hydrationEntries = emptyList(),
+            nutritionEntries = emptyList(),
+            focusSessions = emptyList(),
+        )
+        try {
+            backup.restoreJson(WellnessBackupCodec.encode(invalidRelations))
+            fail("Foreign-key violations must roll back a restore")
+        } catch (_: SQLiteConstraintException) {
+            // Expected: the transaction rolls back when a child row has no parent.
+        }
+        assertEquals(1, workoutDao.observePlans(true).first().size)
+        assertEquals(1, hydrationDao.observeEntries(0L, Long.MAX_VALUE).first().size)
     }
 
     @Test fun preferencesUpdatePersistsSettings() = runBlocking {
