@@ -61,6 +61,20 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun settingsCanSelectAndPersistAmoledTheme() {
+        var saved: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true)) { saved = it }
+            }
+        }
+
+        composeRule.onNodeWithText("AMOLED black").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
+        composeRule.runOnIdle { assertEquals("amoled", saved?.themeMode) }
+    }
+
+    @Test
     fun settingsExposePermissionCenterAndKeepMt5ListenerFailClosed() {
         var saved: AppSettings? = null
         composeRule.setContent {
