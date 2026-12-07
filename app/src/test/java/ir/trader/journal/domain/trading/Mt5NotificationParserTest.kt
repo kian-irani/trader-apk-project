@@ -1,0 +1,52 @@
+package ir.trader.journal.domain.trading
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class Mt5NotificationParserTest {
+    @Test fun parsesOrderWithOptionalStopAndTarget() {
+        val event = Mt5NotificationParser.parse(
+            "'123456': order #987 buy 0.10 XAUUSD at 2650.50 sl: 2640.00 tp: 2670.00",
+            1_800_000_000_000L,
+        )!!
+
+        assertEquals("123456", event.accountTicket)
+        assertEquals(Mt5EventKind.ORDER, event.eventKind)
+        assertEquals("987", event.referenceTicket)
+        assertEquals(Mt5TradeSide.BUY, event.side)
+        assertEquals(0.10, event.volume, 0.000001)
+        assertEquals("XAUUSD", event.symbol)
+        assertEquals(2650.50, event.price, 0.000001)
+        assertEquals(2640.00, event.stopLoss!!, 0.000001)
+        assertEquals(2670.00, event.takeProfit!!, 0.000001)
+        assertNull(event.profit)
+    }
+
+    @Test fun parsesClosedDealProfitWithoutInventingMissingRiskFields() {
+        val event = Mt5NotificationParser.parse(
+            "'123456': deal #987 sell 0.20 EURUSD at 1.07500 done profit: -12.34 USD",
+            1_800_000_000_001L,
+        )!!
+
+        assertEquals(Mt5EventKind.DEAL, event.eventKind)
+        assertEquals(Mt5TradeSide.SELL, event.side)
+        assertEquals("EURUSD", event.symbol)
+        assertEquals(-12.34, event.profit!!, 0.000001)
+        assertEquals("USD", event.profitCurrency)
+        assertNull(event.stopLoss)
+        assertNull(event.takeProfit)
+    }
+
+    @Test fun rejectsNonTradeAndUnrecognizedNotificationShapes() {
+        assertNull(Mt5NotificationParser.parse("Balance: 1000 USD", 1_800_000_000_000L))
+        assertNull(Mt5NotificationParser.parse("'123456': connected", 1_800_000_000_000L))
+        assertNull(Mt5NotificationParser.parse("order #987 buy 0.1 XAUUSD at 2650", 1_800_000_000_000L))
+    }
+
+    @Test fun rejectsInvalidNumericValuesAndTimestamps() {
+        assertNull(Mt5NotificationParser.parse("'123456': order #987 buy 0 XAUUSD at 2650", 1_800_000_000_000L))
+        assertNull(Mt5NotificationParser.parse("'123456': order #987 buy 0.1 XAUUSD at 0", 1_800_000_000_000L))
+        assertNull(Mt5NotificationParser.parse("'123456': order #987 buy 0.1 XAUUSD at 2650", 0))
+    }
+}
