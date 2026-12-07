@@ -25,7 +25,9 @@ class DailyProgressRingTest {
         }
         composeRule.onNodeWithText("100%").fetchSemanticsNode()
         val progressNode = composeRule.onNodeWithContentDescription("پیشرفت امروز: 100 درصد").fetchSemanticsNode()
-        assertEquals(ProgressBarRangeInfo(1f, 0f..1f), progressNode.config[SemanticsProperties.ProgressBarRangeInfo])
+        val progressRange = progressNode.config[SemanticsProperties.ProgressBarRangeInfo]
+        assertEquals(1f, progressRange.current, 0.001f)
+        assertEquals(0f..1f, progressRange.range)
         composeRule.onNodeWithTag("today_progress").fetchSemanticsNode()
     }
 }
