@@ -135,8 +135,11 @@ fun TradingReportsScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Text(symbol, style = MaterialTheme.typography.titleSmall)
-                            Text(formatTradePrice(pnl), textDirection = TextDirection.Ltr,
-                                color = if (pnl >= 0.0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
+                            Text(
+                                formatTradePrice(pnl),
+                                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
+                                color = if (pnl >= 0.0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                            )
                         }
                     }
                 }
@@ -150,7 +153,7 @@ private fun MetricCard(label: String, value: String, modifier: Modifier = Modifi
     Card(modifier) {
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(value, style = MaterialTheme.typography.titleLarge, textDirection = TextDirection.Ltr)
+            Text(value, style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Ltr))
         }
     }
 }
@@ -159,6 +162,6 @@ private fun MetricCard(label: String, value: String, modifier: Modifier = Modifi
 private fun ReportValue(label: String, value: String) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, textDirection = TextDirection.Ltr)
+        Text(value, style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr))
     }
 }
