@@ -1,7 +1,6 @@
 package ir.trader.journal.ui.onboarding
 
 import android.Manifest
-import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -40,7 +39,6 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import ir.trader.journal.MtListener
 import ir.trader.journal.domain.model.AppSettings
 import java.time.ZoneId
 
@@ -165,7 +163,7 @@ fun SettingsScreen(
                 )
             }
         }
-        PermissionCenter(autoJournalConsent = journalConsent)
+        PermissionCenter()
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         Button(
             onClick = {
@@ -199,7 +197,7 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun PermissionCenter(autoJournalConsent: Boolean) {
+private fun PermissionCenter() {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var notificationGranted by remember {
@@ -211,18 +209,11 @@ private fun PermissionCenter(autoJournalConsent: Boolean) {
     val requestNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         notificationGranted = it
     }
-    fun hasMt5NotificationAccess(): Boolean {
-        val enabled = Settings.Secure.getString(context.contentResolver, "enabled_notification_listeners").orEmpty()
-        val expected = ComponentName(context, MtListener::class.java)
-        return enabled.split(':').any { ComponentName.unflattenFromString(it) == expected }
-    }
-    var mt5AccessGranted by remember { mutableStateOf(hasMt5NotificationAccess()) }
     DisposableEffect(lifecycleOwner, context) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 notificationGranted = Build.VERSION.SDK_INT < 33 ||
                     ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
-                mt5AccessGranted = hasMt5NotificationAccess()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -248,28 +239,9 @@ private fun PermissionCenter(autoJournalConsent: Boolean) {
                 }) { Text("بازکردن تنظیمات اعلان برنامه") }
             }
             Spacer(Modifier.height(4.dp))
-            Text("اتصال فقط‌خواندنی MT5", style = MaterialTheme.typography.titleMedium)
+            Text("دسترسی اعلان‌های MT5", style = MaterialTheme.typography.titleMedium)
             Text(
-                when {
-                    !autoJournalConsent -> "رضایت داخل برنامه خاموش است؛ اعلان‌های MT5 خوانده یا ذخیره نمی‌شوند."
-                    mt5AccessGranted -> "دسترسی سیستم فعال است. فقط پیام‌های معاملاتی شناخته‌شده MT5 و با رضایت داخل برنامه پردازش می‌شوند."
-                    else -> "رضایت داخل برنامه ثبت شده، اما دسترسی سیستم هنوز داده نشده است."
-                },
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodySmall,
-            )
-            if (autoJournalConsent && !mt5AccessGranted) {
-                Button(onClick = { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }) {
-                    Text("اعطای دسترسی اعلان MT5")
-                }
-            }
-            if (mt5AccessGranted) {
-                TextButton(onClick = { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }) {
-                    Text("مدیریت یا لغو دسترسی سیستم")
-                }
-            }
-            Text(
-                "این اتصال فقط اعلان‌ها را می‌خواند؛ هیچ سفارش یا پوزیشنی ارسال، بسته یا ویرایش نمی‌شود. برای توقف کامل، رضایت داخل برنامه را خاموش و دسترسی سیستم را نیز لغو کنید.",
+                "سرویس MT5 تا زمان پیاده‌سازی رضایت عملیاتی، مدیریت صف و امکان بازبینی/حذف رویدادها غیرفعال است؛ هیچ اعلانی در پس‌زمینه خوانده نمی‌شود.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall,
             )
