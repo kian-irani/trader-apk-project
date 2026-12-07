@@ -1,52 +1,79 @@
 # Project status
 
-Last reviewed: 2026-12-07
+**Last verified:** 2026-12-07  
+**Canonical branch:** `main`  
+**Verified main SHA:** `d3e9db5c50589deeba93f6abf904a8c35d70040f`
 
 ## Current reality
-- `main` is the canonical integration and release branch; changes enter through topic branches and pull requests.
-- NATIVE-02 through NATIVE-06 and SYS-01 are merged.
-- NATIVE-05 delivers the Native Today dashboard, Planner, Calendar navigation and Checklist, backed by Room.
-- NATIVE-06 delivers Health Connect read-only sleep import with explicit consent, habits and timezone-aware local reminders.
-- NATIVE-07 is merged and integrated; Room v2 and Wellness backup codec are present.
-- Native Wellness covers workout plans/sessions/sets, hydration, optional nutrition and study/focus sessions. Destructive actions require confirmation; hydration/nutrition edits preserve identity and timestamps.
-- Room schema is v3 with reviewed v1→v2 and v2→v3 migrations. Wellness Backup codec still covers wellness records only; unified app-wide Backup/Restore remains NATIVE-11.
-- NATIVE-08 Personal events/finance merged in PR #74 at main SHA 108732d649f1f6dbb6ad01bec51e69b8130c0756. Trading is being implemented under NATIVE-09; Reports remain NATIVE-12. Legacy WebView assets remain until NATIVE-14.
-- No physical-device QA or signed production release is claimed.
+
+- Native milestones **NATIVE-01 through NATIVE-09 are integrated** into `main`.
+- NATIVE-09 was merged through [PR #75](https://github.com/kian-irani/trader-apk-project/pull/75).
+- Post-merge CI run **47815404603** completed successfully; Android/Room and legacy JS/workflow validation passed.
+- Post-merge CodeQL run **47815404631** completed successfully; Java/Kotlin and JavaScript/TypeScript analyses passed.
+- Native app scope now includes onboarding/settings, Today/Planner/Checklist, sleep/habits/reminders, workouts/hydration/optional nutrition/study-focus, personal tasks/events/finance and the first Native trading journal/risk-planning foundation.
+- NATIVE-09 adds manual trade CRUD, a persistent trading checklist and R-multiple metrics. Directional risk-level validation is present; monetary position sizing remains disabled until valid account balance and instrument contract metadata are explicitly provided.
+- NATIVE-10 MT5 notification ingestion is not implemented/activated. The existing listener must remain fail-closed until opt-in consent, parser validation, durable queueing, deduplication and review/edit/delete flow are complete.
+- NATIVE-11 unified backup/restore is not complete. The current wellness backup codec is limited to wellness records.
+- NATIVE-12 analytics/reports, NATIVE-13 security/accessibility/performance/device QA, NATIVE-14 WebView retirement and NATIVE-15 Native RC remain open.
+- No Native public preview has been published. Historical Releases contain legacy Hybrid/WebView previews only.
+- No production-signed APK, Play Store release or physical-device QA is claimed.
 
 ## Milestones
-- M0 — Process/build/CI reliability: SYS-01 guardrails complete; main branch protection remains an owner-only action. PR #65 branch-hygiene follow-up is separate.
-- NATIVE-02 — Native shell/toolchain: DONE.
-- NATIVE-03 — Onboarding, Settings and Permission Center: DONE.
-- NATIVE-04 — Room/DataStore foundation: DONE.
-- NATIVE-05 — Today dashboard, Planner, Calendar and Checklist: DONE.
-- NATIVE-06 — Sleep, Habits and Reminder Engine: DONE; physical-device QA remains pending.
-- NATIVE-07 — Fitness, hydration/nutrition and Study/Focus: DONE and merged.
-- NATIVE-08 — Tasks, Events and Personal Finance: DONE; PR #74 merged after rebase; exact-head PR CI and post-merge Android/Room CI plus CodeQL passed.
-- NATIVE-09 — Trading Planner, Risk, Checklist and Journal: IN PROGRESS on `native/native-09-trading-risk-journal`.
-- NATIVE-10 onward — MT5 integration, unified backup/restore, reports/analytics, security/QA, WebView retirement and Native RC: NOT COMPLETE.
 
-## Needs-User
-- Configure main branch protection/ruleset requiring PR CI checks; the connected GitHub integration cannot apply repository Administration settings.
-- Install a verified Debug APK and test on the physical Android phone: onboarding, RTL/font scaling, persistence, Health Connect consent/revocation, sleep import, reminders/Doze/snooze/reboot/timezone, workout/hydration/nutrition/focus CRUD and accessibility.
-- Add a public privacy policy URL in Play Console before any production Health Connect release.
-- Add release-signing secrets only when a signed production release is required.
-- Provide/approve a redistributable Vazirmatn font file if bundled font is required; system sans remains the fallback.
+| Milestone | Status | Evidence / boundary |
+|---|---|---|
+| NATIVE-01 — audit and architecture decision | DONE | ADR-0001 approved |
+| NATIVE-02 — Native shell and toolchain | DONE | Compose foundation and Android build |
+| NATIVE-03 — onboarding/settings/permissions | DONE | DataStore settings and permission rationale/status |
+| NATIVE-04 — domain/data foundation | DONE | Room/DataStore foundations and schema validation |
+| NATIVE-05 — Today/Planner/Calendar/Checklist | DONE | PR #68 merged |
+| NATIVE-06 — sleep/habits/reminders | DONE | PR #69 merged; Health Connect sleep import is read-only and opt-in |
+| NATIVE-07 — fitness/wellness/study-focus | DONE | PR #73 implementation integrated; Room v2 and wellness backup codec |
+| NATIVE-08 — tasks/events/personal finance | DONE | PR #74 merged |
+| NATIVE-09 — trading journal/risk/checklist | DONE | PR #75 merged; main SHA above; post-merge CI and CodeQL passed |
+| NATIVE-10 — MT5 read-only notification pipeline | NEXT | Consent, parser, durable queue, deduplication and review UX |
+| NATIVE-11 — unified backup/restore | OPEN | All app domains, versioning and restore safety |
+| NATIVE-12 — analytics and reports | OPEN | Life/trading/behavior summaries and validated calculations |
+| NATIVE-13 — security/accessibility/performance/QA | OPEN | Device and automated QA, privacy and usability |
+| NATIVE-14 — WebView retirement | OPEN | Remove legacy runtime only after Native parity |
+| NATIVE-15 — Native RC | OPEN | Release gates and verified preview artifact |
 
-## Decisions
-- One short-lived topic branch and one PR per coherent milestone; main is the only integration branch.
-- Android Debug, Room schema preflight, Android lint, legacy regression and actionlint belong to PR CI.
-- Release and Preview must use the committed Gradle Wrapper and the same Android SDK as CI.
-- Shared scripts are the single source of truth for legacy JS syntax and regression commands.
-- CodeQL runs on main pushes and weekly, not as a second PR build.
-- Room schema JSON is generated output: regenerate with Room; never hand-edit.
-- Health Connect sleep integration is read-only and opt-in; no background health reads or cloud sync.
-- Reminder actions are local only; no external messaging or broker automation.
-- MT5 integration stays read-only and opt-in; no automated order/position actions or broker credentials.
+## CI evidence on current main
 
-## Open pull requests
-- PR #74: NATIVE-08 merged; exact-head and post-merge checks passed.
-- PR #75: NATIVE-09 trading/journal implementation checkpoint; draft, exact-head CI running.
-- PR #65: branch-hygiene follow-up; separate from product milestones.
+| Workflow | Run | Result |
+|---|---:|---|
+| CI | [47815404603](https://github.com/kian-irani/trader-apk-project/actions/runs/47815404603) | PASS |
+| CodeQL Security Analysis | [47815404631](https://github.com/kian-irani/trader-apk-project/actions/runs/47815404631) | PASS |
+
+These results apply to the verified main SHA listed above. They do not establish physical-device behavior or production signing.
+
+## Product and safety decisions
+
+- `main` is the only integration and release branch; use short-lived topic branches and PRs.
+- Native architecture is Kotlin-first, Jetpack Compose, Room and DataStore.
+- Local-first/offline-first; no backend, account service or cloud sync in the current MVP.
+- Health Connect sleep reads are read-only and consent-based.
+- MT5 is read-only and opt-in; no broker credentials and no order/position execution.
+- Monetary risk and position sizing stay disabled until required user/account/instrument metadata exists.
+- Reminders are local; a reminder is not proof of completion.
+- Room schema JSON is generated output and must never be hand-edited.
+- Production signing requires protected secrets and a separate controlled release process.
+- Legacy WebView remains only until NATIVE-14; no new feature work belongs there.
+
+## Needs-User / external gates
+
+- Enable main branch protection/ruleset requiring the relevant PR CI checks. The current GitHub connector cannot change repository Administration settings.
+- Install a future Native Debug Preview on the physical Samsung Galaxy A53 and verify RTL, font scaling, persistence, Health Connect consent/revocation, alarms/notifications, Doze, reboot, timezone, accessibility and performance.
+- Configure a public privacy policy URL in Play Console before any production Health Connect release.
+- Add release-signing secrets only when a signed production release is intentionally prepared.
+- Provide/approve a redistributable Vazirmatn font file if the app must bundle it; system sans remains the documented fallback.
+
+## Open pull requests / operations
+
+- PR #75 — NATIVE-09 — merged.
+- PR #65 — branch-hygiene follow-up; separate from product milestones.
+- Repository metadata fields such as Description, Homepage and Topics, plus the Social Preview image setting, require repository settings/API write access not exposed by the current GitHub action set. README and a social-preview asset can be prepared in-repository; the GitHub settings themselves must be applied by an owner with the required permission.
 
 ## Next step
-Complete NATIVE-09 acceptance scope on PR #75; inspect exact-head CI and fix any root cause. Keep monetary risk and position sizing disabled until account balance and instrument contract metadata are explicitly provided. Do not activate MT5 listener or any order execution. Unified Backup/Restore and MT5 pipeline remain later milestones.
+
+Start NATIVE-10 from the latest verified `main`. First inspect the current `MtListener.java`, Manifest, Settings/Permission Center, Room entities/DAOs and legacy notification parser behavior. Implement explicit opt-in Notification Access, conservative MT5 parsing, durable idempotent event storage, queue review/edit/delete and tests. Keep the service disabled until the complete consent and safety path is enforced. Do not add broker credentials, network access or order execution.
