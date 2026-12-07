@@ -1,7 +1,7 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
-> **Current execution snapshot — 2026-12-07:** Main is at `53b28616c994c13f37234662c05af1eb1c55e3d2`; PR #115 restored UX-02 module registry and tests with all exact-head checks passing. Integration PR [#116](https://github.com/kian-irani/trader-apk-project/pull/116) consolidates UX-04…UX-07 and NATIVE-10…12 on top of current main, including MT5 parser/inbox, Room schema snapshots, encrypted backup foundation and deterministic analytics. Exact-head Android, lint, Room, architecture, CodeQL, dependency and documentation validation is running. MT5 listener remains disabled pending consent/privacy gates. No public preview, production-signed APK or physical-device QA is claimed.
+> **Current execution snapshot — 2026-12-07:** Main is at `53b28616c994c13f37234662c05af1eb1c55e3d2`; PR #115 restored UX-02 module registry and tests with all exact-head checks passing. Integration PR [#116](https://github.com/kian-irani/trader-apk-project/pull/116) consolidates UX-04…UX-07 and NATIVE-10…12 on top of current main, including MT5 parser/inbox, Room schema snapshots, encrypted backup foundation and deterministic analytics. All required workflows on the pre-documentation PR head `5b41ea2567319eb38ad6ed6ad9f02ca99b6e6bdc` passed; the documentation-only commit `9481e6e2df8b834b1dc0be0008b6f1ee444519fb` changes the head and requires fresh exact-head checks. MT5 listener remains disabled pending consent/privacy gates. No public preview, production-signed APK or physical-device QA is claimed.
 
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
