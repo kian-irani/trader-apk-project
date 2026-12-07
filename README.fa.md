@@ -16,6 +16,7 @@
 [![ستاره‌ها](https://img.shields.io/github/stars/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/stargazers)
 [![Issues](https://img.shields.io/github/issues/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/issues)
 [![آخرین Commit](https://img.shields.io/github/last-commit/kian-irani/trader-apk-project/main?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/commits/main)
+![APK Native](https://img.shields.io/badge/Native%20APK-not%20published-lightgrey?style=for-the-badge)
 [![CodeQL](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml)
 
 **[English](README.md) · [فارسی](README.fa.md)**
@@ -140,6 +141,21 @@ flowchart TD
 
 در حال حاضر **نسخه Native Preview منتشر نشده است**. نسخه آزمایشی آینده تا زمانی که امضای تولیدی آن صریحاً اعلام نشده باشد، به‌عنوان Debug/Test معرفی می‌شود. انتشار تولیدی امضاشده یا انتشار در فروشگاه‌ها ادعا نمی‌شود.
 
+### شروع سریع برای کاربران
+
+۱. صفحه [GitHub Releases](https://github.com/kian-irani/trader-apk-project/releases) را باز کن.  
+۲. فقط نسخه‌ای را نصب کن که صریحاً **Native Preview** نام‌گذاری شده باشد.  
+۳. پیش از نصب، یادداشت انتشار و SHA-256 را بررسی کن.  
+۴. فقط هنگام فعال‌کردن قابلیت مربوط، مجوز Android موردنیاز را بده.
+
+### نیازمندی‌های سیستم
+
+| هدف | نیازمندی | وضعیت |
+|---|---|---|
+| Android | اندروید ۸ / API 26 یا جدیدتر | حداقل نسخه در تنظیمات ساخت |
+| محیط ساخت | JDK 17 · Android SDK 36 | برای ساخت از سورس لازم است |
+| دسکتاپ | کلاینت دسکتاپ وجود ندارد | پیاده‌سازی نشده |
+
 ### ساخت از سورس
 
 نیازمندی‌ها: JDK 17، Android SDK Platform 36 و Gradle Wrapper موجود در مخزن.
@@ -167,6 +183,12 @@ scripts/             اسکریپت‌های تست و خروجی تصویر
 .github/workflows/   CI، امنیت، Pages و انتشار
 web/                 مرجع Legacy وب/PWA؛ نه محیط اجرای Native
 ```
+
+## ثبت اعلان‌های MetaTrader
+
+**در نسخه Native فعلی فعال نیست.** کد Legacy یعنی `MtListener.java` نام بسته‌های MetaTrader و یک الگوی محدود اعلان با شماره تیکت نقل‌قول‌شده را فیلتر می‌کند و متن را در SharedPreferences نگه می‌دارد. سرویس در Manifest غیرفعال است و این الگوی قدیمی تضمین پشتیبانی از همه قالب‌های اعلان نیست.
+
+پیش از فعال‌سازی Native، رضایت روشن برای Notification Access، پردازش محافظه‌کارانه و تست‌شده، صف ماندگار و تکراری‌زدایی‌شده در Room و امکان بازبینی/ویرایش/رد رویداد لازم است. متن اعلان ممکن است اطلاعات حساس معاملاتی داشته باشد؛ برنامه رمز بروکر نمی‌گیرد و سفارشی اجرا نمی‌کند. جزئیات در [METATRADER-LOGGING.md](docs/METATRADER-LOGGING.md).
 
 ## مستندات پروژه
 
