@@ -21,7 +21,7 @@ Last reviewed: 2026-12-07
 - NATIVE-05 — Today dashboard, Planner, Calendar and Checklist: DONE.
 - NATIVE-06 — Sleep, Habits and Reminder Engine: DONE; physical-device QA remains pending.
 - NATIVE-07 — Fitness, hydration/nutrition and Study/Focus: DONE and merged.
-- NATIVE-08 — Tasks, Events and Personal Finance: DONE; PR #74 merged after rebase; exact-head PR CI passed. Main CI is running on the merge SHA.
+- NATIVE-08 — Tasks, Events and Personal Finance: DONE; PR #74 merged after rebase; exact-head PR CI and post-merge Android/Room CI plus CodeQL passed.
 - NATIVE-09 — Trading Planner, Risk, Checklist and Journal: IN PROGRESS on `native/native-09-trading-risk-journal`.
 - NATIVE-10 onward — MT5 integration, unified backup/restore, reports/analytics, security/QA, WebView retirement and Native RC: NOT COMPLETE.
 
@@ -44,16 +44,9 @@ Last reviewed: 2026-12-07
 - MT5 integration stays read-only and opt-in; no automated order/position actions or broker credentials.
 
 ## Open pull requests
-- PR #74: NATIVE-08 merged; no longer open.
+- PR #74: NATIVE-08 merged; exact-head and post-merge checks passed.
+- PR #75: NATIVE-09 trading/journal implementation checkpoint; draft, exact-head CI running.
 - PR #65: branch-hygiene follow-up; separate from product milestones.
 
 ## Next step
-Finish NATIVE-09 trading planner/risk/checklist/journal on the topic branch; validate exact-head CI and merge only after required checks pass. Keep risk values unset until user-entered; do not activate MT5 listener or any order execution. Unified Backup/Restore and MT5 pipeline remain later milestones.
-
-
-## NATIVE-08 merge checkpoint — 2026-12-07
-- PR #74 rebased NATIVE-08 onto the latest main without reverting NATIVE-07 and merged successfully.
-- Merge SHA: `108732d649f1f6dbb6ad01bec51e69b8130c0756`.
-- Exact-head PR CI run `47791365814`: PASS (Android/Room, privacy preflight, JS regression and workflow lint).
-- Post-merge main Android/Room and CodeQL workflows were running at the start of NATIVE-09; their final result must be verified before release.
-- NATIVE-09 topic branch: `native/native-09-trading-risk-journal`, based on the NATIVE-08 merge SHA.
+Complete NATIVE-09 acceptance scope on PR #75; inspect exact-head CI and fix any root cause. Keep monetary risk and position sizing disabled until account balance and instrument contract metadata are explicitly provided. Do not activate MT5 listener or any order execution. Unified Backup/Restore and MT5 pipeline remain later milestones.
