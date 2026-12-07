@@ -248,12 +248,15 @@ fun AppNavigation(container: TraderAppContainer) {
                     onSaveWorkoutPlan = { plan -> container.workoutRepository.savePlan(plan) },
                     onDeleteWorkoutPlan = { id -> container.workoutRepository.deletePlan(id) },
                     onSaveWorkoutSession = { session -> container.workoutRepository.saveSession(session) },
+                    onDeleteWorkoutSession = { id -> container.workoutRepository.deleteSession(id) },
                     onSaveExerciseSet = { set -> container.workoutRepository.saveSet(set) },
+                    onDeleteExerciseSet = { id -> container.workoutRepository.deleteSet(id) },
                     onSaveHydration = { entry -> container.hydrationRepository.saveEntry(entry) },
                     onDeleteHydration = { id -> container.hydrationRepository.deleteEntry(id) },
                     onSaveNutrition = { entry -> container.nutritionRepository.saveEntry(entry) },
                     onDeleteNutrition = { id -> container.nutritionRepository.deleteEntry(id) },
                     onSaveFocusSession = { session -> container.focusRepository.saveSession(session) },
+                    onDeleteFocusSession = { id -> container.focusRepository.deleteSession(id) },
                 )
             }
             composable(AppDestination.PLANNER.route) {
