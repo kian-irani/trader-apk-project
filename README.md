@@ -45,7 +45,7 @@ The product is designed to help users manage the whole day—not just trading se
 
 <blockquote>
 <strong>Project state — 8 December 2026</strong><br>
-NATIVE-01 through NATIVE-09 are integrated. NATIVE-10 includes opt-in MT5 notification capture, independent Android/in-app consent, review/edit/discard, reviewed history and explicit user-confirmed import; PR #139 adds passing Robolectric permission/consent regression tests, while physical-device lifecycle QA remains open. NATIVE-11 full-app encrypted Room + DataStore restore orchestration and rollback coverage are integrated through PR #137; SAF, durable crash recovery, user-facing restore flow and device QA remain open. NATIVE-12 analytics are integrated; PR #141 adds the first Native trading reports UI and Compose tests, pending exact-head CI. Life/wellness/finance reports remain open. PR #140's DataStore singleton-test fix is merged after all exact-head checks passed. A limited PHASE 07 Wellness-only unsigned Native Debug preview is published; this is not the full product or a production-signed release.
+NATIVE-01 through NATIVE-09 are integrated. NATIVE-10 includes opt-in MT5 notification capture, independent Android/in-app consent, review/edit/discard, reviewed history and explicit user-confirmed import; PR #139 adds passing Robolectric permission/consent regression tests, while physical-device lifecycle QA remains open. NATIVE-11 full-app encrypted Room + DataStore restore orchestration and rollback coverage are integrated through PR #137; SAF, durable crash recovery, user-facing restore flow and device QA remain open. NATIVE-12 analytics and the first Native trading reports UI are integrated through PR #141; exact-head PR checks passed before merge, while post-merge main CI and CodeQL are still running. Life/wellness/finance reports remain open. PR #140's DataStore singleton-test fix is merged after all exact-head checks passed. A limited PHASE 07 Wellness-only unsigned Native Debug preview is published; this is not the full product or a production-signed release.
 </blockquote>
 
 ## What is already in the Native app?
@@ -87,7 +87,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 |---|---|---|
 | UX-00…UX-07 | Native design system, module registry, native Settings, onboarding, dashboard, trading UX, planner and quality pass | In progress — UX-00 PR #91 |\n| NATIVE-10 | Opt-in MT5 notification ingestion, review queue and confirmed import | Integrated; physical-device lifecycle QA remains |
 | NATIVE-11 | Unified encrypted Room + DataStore backup/restore orchestration | Partial; SAF, crash recovery and user-facing restore remain |
-| NATIVE-12 | Life, trading, risk and behavior analytics/reports | Partial; trading report UI in PR #141, broader reports remain |
+| NATIVE-12 | Life, trading, risk and behavior analytics/reports | Partial; first trading report UI merged in PR #141, broader reports remain |
 | NATIVE-13 | Security, accessibility, performance and quality assurance | Planned |
 | NATIVE-14 | Remove legacy WebView/runtime assets after Native feature parity | Planned |
 | NATIVE-15 | Native release candidate, final validation and preview release | Planned |
