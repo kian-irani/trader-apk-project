@@ -1,14 +1,17 @@
 package ir.trader.journal.reminders
 
+import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.pm.PackageManager
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import androidx.core.app.NotificationManagerCompat
 import ir.trader.journal.R
 import ir.trader.journal.data.TraderAppContainer
@@ -149,7 +152,11 @@ object ReminderAlarmScheduler {
             .addAction(android.R.drawable.ic_menu_close_clear_cancel, "رد کردن", actionIntent(ACTION_SKIP, notificationId + 2))
             .addAction(android.R.drawable.ic_lock_idle_alarm, "تعویق ۱۰ دقیقه", actionIntent(ACTION_SNOOZE, notificationId + 3))
             .build()
-        runCatching { NotificationManagerCompat.from(context).notify(notificationId, notification) }
+        val notificationsGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+        if (notificationsGranted && NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+            runCatching { NotificationManagerCompat.from(context).notify(notificationId, notification) }
+        }
     }
 }
 
