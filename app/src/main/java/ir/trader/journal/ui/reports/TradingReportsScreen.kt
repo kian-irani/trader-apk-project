@@ -9,7 +9,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -109,12 +108,7 @@ fun TradingReportsScreen(
                         Text("باز: ${summary.openTradeCount}  •  بسته: ${summary.closedTradeCount}  •  دارای نتیجه: ${summary.scoredTradeCount}")
                         Text("برد: ${summary.wins}  •  باخت: ${summary.losses}  •  سربه‌سر: ${summary.breakeven}")
                         Text("معاملات بسته بدون P/L: ${summary.unscoredClosedTradeCount}")
-                        val denominator = summary.scoredTradeCount.coerceAtLeast(1)
-                        Text("برد / باخت / سربه‌سر")
-                        LinearProgressIndicator(
-                            progress = { summary.wins.toFloat() / denominator },
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        Text("سهم برد از معاملات دارای نتیجه: ${summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—"}")
                         Text("سود ناخالص: ${formatTradePrice(summary.grossProfit)}  •  زیان ناخالص: ${formatTradePrice(summary.grossLoss)}")
                     }
                 }
