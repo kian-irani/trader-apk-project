@@ -121,3 +121,10 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 - UX-01 consolidation includes semantic palettes, contrast tests, persisted AMOLED mode, localized Settings selection and refreshed Settings/AMOLED screenshot baseline. Dedicated record/commit/verify workflow [47876450787](https://github.com/kian-irani/trader-apk-project/actions/runs/47876450787) passed; exact-head full CI is still required before merge.
 - PR #103 failure root cause: Roborazzi pixel-diff assertion for `settingsPersianDark` after the Settings screen changed; not a Kotlin compile, lint, schema or APK packaging failure. A new baseline is being regenerated and must be verified on the final combined head.
 - No Native public preview, production-signed release or physical-device QA is claimed.
+
+## Latest integration checkpoint — 2026-12-07
+
+- UX-02 module registry and tests restored on main by PR #115.
+- UX-05, UX-04/06/07 and NATIVE-12 are consolidated in PR #116; exact-head CI is required.
+- NATIVE-10/11 parser, durable inbox, Room schema snapshots, migration coverage and encrypted backup foundation are staged in the same integration branch; listener remains fail-closed pending privacy/consent controls.
+- No release or physical-device QA is claimed at this checkpoint.

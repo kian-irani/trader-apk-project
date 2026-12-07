@@ -1222,3 +1222,13 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [ ] Review combined UX and analytics behavior before merging to main.
 
 **Integration note:** individually green PRs were transplanted onto current main after module registry recovery. Source/test changes are retained; stale registry deletions and stale plan snapshots are excluded.
+
+## NATIVE-10 / NATIVE-11 integration checkpoint — 2026-12-07
+
+- [x] Import conservative MT5 notification parser and durable inbox repository from reviewed PR #108 / #114.
+- [x] Import encrypted backup foundation and encryption tests from reviewed PR #114.
+- [x] Preserve Room schema snapshots 3 and 4, migration tests and schema recording workflow.
+- [x] Retain the corrected Room schema validator diagnostic; do not hand-edit generated schema JSON.
+- [ ] Validate the combined UX + Native implementation on this exact head before merge.
+- [ ] Keep MT5 listener disabled/fail-closed until explicit consent, redaction, retention, deduplication and delete controls are complete.
+
