@@ -5,8 +5,10 @@ import ir.trader.journal.data.local.ExerciseSetEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -50,8 +52,9 @@ class WellnessBackupRepositoryTest {
             workout.upsertPlan(WorkoutPlanEntity("keep-plan", "Keep me", null, 1, true, 1L))
             val repository = WellnessBackupRepository(database)
 
-            runCatching { repository.restoreJson("""{"schemaVersion":99}""") }
+            val result = runCatching { repository.restoreJson("""{"schemaVersion":99}""") }
 
+            assertTrue(result.isFailure)
             assertEquals("keep-plan", workout.observePlans(includeInactive = true).first().single().id)
         } finally {
             database.close()
