@@ -2,7 +2,7 @@
 
 **Last integrated implementation SHA:** `78892d7d47df5f5bab1ee2d56556a7b49da6145c`  
 **Canonical integration branch:** `main`  
-**Last verified post-merge SHA:** `5c4389e29edaced988f67960dc5276cfb7a43b34`  
+**Last verified post-merge SHA:** `78892d7d47df5f5bab1ee2d56556a7b49da6145c`  
 **Active implementation PR:** none
 
 > This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
@@ -68,7 +68,7 @@ PR #97 exact-head checks passed:
 - Dependency Review [47866269278](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269278)
 - Artwork Export [47866269519](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269519)
 
-Post-merge Android CI for main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` was in progress at the last check (run [47867311858](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311858)). Refresh before declaring post-merge validation complete.
+Post-merge Android CI [47867311858](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311858) and CodeQL [47867311908](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311908) on main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` both passed.
 
 ## Remaining UX-00 acceptance
 
@@ -119,7 +119,6 @@ Post-merge Android CI for main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` wa
 
 ## Next actions
 
-1. Refresh post-merge Android CI on main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c`.
-2. Commit reviewed golden PNG baselines and enable the Roborazzi verify gate in CI.
-3. Complete UX-00 visual QA, then start UX-01.
-4. Keep PR #90 and the MT5 notification listener fail-closed until consent and privacy gates pass.
+1. Commit reviewed golden PNG baselines and enable the Roborazzi verify gate in CI.
+2. Complete UX-00 visual QA, then start UX-01.
+3. Keep PR #90 and the MT5 notification listener fail-closed until consent and privacy gates pass.

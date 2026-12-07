@@ -1170,5 +1170,5 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - The Native architecture validator runs in shared workflow validation: domain is platform/UI/data independent; data cannot depend on UI; UI cannot reach into data persistence/repository/backup internals.
 - `NativeReminderBootReceiver` now validates the four manifest-declared broadcast actions before starting asynchronous work; the obsolete API-26 NotificationChannel guard was removed.
 - PR #96 documentation synchronization merged; post-merge CI and CodeQL on SHA `5c4389e29edaced988f67960dc5276cfb7a43b34` passed.
-- Post-merge Android CI on current main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` was still running at the last check.
+- Post-merge Android CI [47867311858](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311858) and CodeQL [47867311908](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311908) on main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` both passed.
 - Remaining UX-00 work: commit reviewed golden PNG baselines, enable Roborazzi diff verification, complete visual QA. Keep PR #90/MT5 listener disabled until consent and review/edit/discard privacy gates pass.
