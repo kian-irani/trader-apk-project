@@ -1,10 +1,10 @@
-## Current validation state — consolidated integration PR #116 (2026-12-07)
+## Current validation state — 2026-12-07 23:27 Asia/Tehran
 
-- Canonical main before this documentation update: 53b28616c994c13f37234662c05af1eb1c55e3d2; PR #115 restored UX-02 module registry and tests, with exact-head required checks passing.
-- Active integration PR: [#116](https://github.com/kian-irani/trader-apk-project/pull/116), branch integration/ux-05-07-native-12; pre-documentation head 5b41ea2567319eb38ad6ed6ad9f02ca99b6e6bdc.
-- On that pre-documentation head, Android CI [47889799088](https://github.com/kian-irani/trader-apk-project/actions/runs/47889799088), CodeQL [47889799096](https://github.com/kian-irani/trader-apk-project/actions/runs/47889799096), Documentation Link Check [47889799098](https://github.com/kian-irani/trader-apk-project/actions/runs/47889799098), Dependency Review [47889799163](https://github.com/kian-irani/trader-apk-project/actions/runs/47889799163) and artwork export [47889799185](https://github.com/kian-irani/trader-apk-project/actions/runs/47889799185) completed successfully. These results do not validate a later documentation commit; exact-head checks must rerun.
-- Current Android gate: ./gradlew --no-daemon -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug --stacktrace; HardcodedText remains a Lint error.
-- No Native public preview, production-signed release, Play Store release or physical-device QA is claimed.
+- Canonical main: `454839e6b60556f60fa87f9de412a1465a63c912`, after PR #121.
+- Exact-main CI, CodeQL and Documentation Link Check passed: [47899330790](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330790), [47899330887](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330887), [47899330768](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330768).
+- PR #120 exact head `c7da1c9908902f3320c9ae0186eb3f44a53dd3f6`: Android CI, CodeQL, artwork and docs workflows are queued; no result is PASS until completed on this exact SHA.
+- PR #123 exact head `bb2c222ae30ad05c90276eb9c487029d62856bcb`: several workflows concluded `startup_failure` with zero jobs/check-runs. This is an Actions startup/infrastructure classification; source failure is not established. Confirm all required checks on the latest head after Actions recovers.
+- Keep queued, skipped, startup-failed and stale-SHA checks distinct from PASS. No Native public preview, production-signed release, Play Store release or physical-device QA is claimed.
 
 ## Root-cause-first failure protocol
 

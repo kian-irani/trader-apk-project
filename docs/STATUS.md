@@ -1,12 +1,12 @@
 # Project status
 
-**Current main SHA:** `9b5268d9f5e3de625e3b9e9c328abcead3616c3c`  
+**Current main SHA:** `454839e6b60556f60fa87f9de412a1465a63c912`  
 **Canonical integration branch:** `main`  
-**Latest integration:** [PR #119](https://github.com/kian-irani/trader-apk-project/pull/119), merged by squash into `main` at `9b5268d9f5e3de625e3b9e9c328abcead3616c3c`; makes Wellness backup export transaction-consistent and replaces per-session set reads with one query. Full-app backup remains incomplete.  
-**Post-merge verification:** Android CI and CodeQL were triggered on exact main SHA `9b5268d9f5e3de625e3b9e9c328abcead3616c3c`; conclusions must be rechecked before treating main as verified.  
+**Latest integration:** PR [#121](https://github.com/kian-irani/trader-apk-project/pull/121) merged at the current main SHA; it synchronizes Native 11 status and active milestones.  
+**Main verification:** CI run [47899330790](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330790), CodeQL [47899330887](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330887), and documentation link check [47899330768](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330768) all completed successfully on this exact main SHA.  
 **Latest Native preview:** [v0.7.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.2), unsigned Debug APK for testing only; source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`.
 
-> This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical. The latest post-merge checkpoint below supersedes stale execution snapshots later in this file.
+> This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
 
 ## Product state
 
@@ -165,3 +165,23 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 - Main post-merge Android CI and CodeQL for `9b5268d9f5e3de625e3b9e9c328abcead3616c3c` were triggered and require final verification.
 - MT5 notification listener remains disabled. NATIVE-10 consent, lifecycle/revocation, structured capture integration, event editing and privacy acceptance remain open. NATIVE-13 broader accessibility/security/performance/device QA, NATIVE-14 WebView retirement and NATIVE-15 release acceptance remain open.
 - No production-signed release, Play Store publication or physical-device QA is claimed.
+
+
+## Latest execution checkpoint — 2026-12-07 23:27 Asia/Tehran
+
+- Verified main is `454839e6b60556f60fa87f9de412a1465a63c912`; PR #121 is merged at this SHA.
+- Exact-main CI, CodeQL and Documentation Link Check all passed: runs 47899330790, 47899330887 and 47899330768 respectively.
+- PR [#120](https://github.com/kian-irani/trader-apk-project/pull/120), head `c7da1c9908902f3320c9ae0186eb3f44a53dd3f6`, contains localized daily-progress semantics and a locale-independent accessibility assertion. Its CI, CodeQL, artwork and docs checks remain queued; queued is not PASS.
+- PR [#123](https://github.com/kian-irani/trader-apk-project/pull/123), head `bb2c222ae30ad05c90276eb9c487029d62856bcb`, contains pending-only MT5 inbox review/edit transitions and regression tests. Multiple workflows ended with `startup_failure` and created zero jobs/check-runs (for example runs 47900046628 and 47900044874); this is an Actions startup/infrastructure failure, not evidence of a source compilation failure. A CI run for the exact latest PR #123 head has not yet been verified.
+- NATIVE-10 remains incomplete: consent, listener lifecycle/revocation, privacy/redaction/retention, deduplication and user-facing review/edit/delete flow are still required. Keep `MtListener` disabled.
+- NATIVE-11 remains incomplete: current work includes encrypted backup foundation and transaction-consistent Wellness export, not unified versioned backup/restore for all Room tables and DataStore.
+- NATIVE-13 remains in progress; broader security, accessibility, RTL, font-scale, performance and device QA remain open. NATIVE-14 WebView retirement and NATIVE-15 release acceptance remain blocked by prior parity/QA gates.
+- No production-signed release, Play Store publication or physical-device QA is claimed.
+
+### Next actions
+
+1. Recheck PR #120 exact-head queued workflows and only merge after every required check succeeds.
+2. Diagnose/recover GitHub Actions startup failures for PR #123; do not change app source to compensate for a runner startup failure. Ensure all required checks run against the exact current head.
+3. Review PR #123 validation and caller coverage, then continue NATIVE-10 consent/revocation/privacy/UI lifecycle in isolated file ownership.
+4. Continue NATIVE-11 unified Room + DataStore backup/restore and NATIVE-13 quality audits on disjoint branches; serialize schema, manifest, app-container, settings and navigation changes.
+5. Keep NATIVE-15 blocked until all preceding acceptance, exact-head CI, post-merge main verification and required physical-device QA are complete.
