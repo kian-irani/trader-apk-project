@@ -206,6 +206,8 @@ Before Native activation, the project requires explicit Notification Access cons
 | [Build & test](docs/BUILD_AND_TEST.md) | Local and CI validation instructions |
 | [Changelog](CHANGELOG.md) | Version and milestone history |
 | [Support & donations](DONATE.md) | Optional support channels and TRON address |
+| [Project plan entry point](Plan.md) | Root-level pointer to the detailed execution plan |
+| [Reading guide](Reading.md) | Recommended contributor and user reading order |
 | [Documentation index](docs/README.md) | Full user, developer and repository guides |
 | [Brand guide](docs/BRAND.md) | Product identity and visual system |
 | [MetaTrader logging](docs/METATRADER-LOGGING.md) | Current disabled state and future read-only design |
