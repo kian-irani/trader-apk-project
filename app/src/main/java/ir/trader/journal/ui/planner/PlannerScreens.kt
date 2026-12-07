@@ -59,6 +59,7 @@ fun TodayScreen(
     currentMinuteOfDay: Int,
     isLoading: Boolean = false,
     onOpenPlanner: () -> Unit,
+    onOpenLife: () -> Unit = {},
 ) {
     val dayTasks = scheduledTasksForDate(tasks, date)
     val summary = summarizePlannerDay(tasks, statuses, date)
@@ -112,6 +113,9 @@ fun TodayScreen(
         }
         Button(onClick = onOpenPlanner, modifier = Modifier.fillMaxWidth().testTag("today_open_planner")) {
             Text("رفتن به برنامه‌ریز")
+        }
+        TextButton(onClick = onOpenLife, modifier = Modifier.fillMaxWidth().testTag("today_open_life")) {
+            Text("خواب و عادت‌ها")
         }
     }
 }
