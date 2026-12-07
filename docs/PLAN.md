@@ -1171,3 +1171,14 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - PR #101 exact-head Android CI, CodeQL, docs links, Dependency Review and artwork export all passed.
 - Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246836) and CodeQL [47871246826](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246826) on main SHA `eed383536924105e950590601306472203516675` both passed.
 - Remaining UX-00 work: final visual QA; then start UX-01. Keep PR #90/MT5 listener disabled until consent and review/edit/discard privacy gates pass.
+
+
+## UX-05 parallel implementation checkpoint — 2026-12-07
+
+### UX05-01 — Trade entry numeric and financial formatting | P1
+- [x] Add locale-stable LTR financial number formatters using Western digits and a decimal point regardless of app locale.
+- [x] Apply decimal numeric keyboards and explicit LTR text direction to price, SL, TP, exit, volume and P/L inputs.
+- [x] Apply consistent financial formatting to trade cards, risk/reward metrics and summary values; non-finite values render as an em dash.
+- [x] Add formatter and Compose regression tests for precision and LTR card values.
+- [ ] Validate exact-head Android unit tests, Lint, Debug APK, architecture, CodeQL, documentation and dependency checks.
+- [ ] Follow-up UX-05: accessible picker/keypad-driven editor, trade-state filters, and journal review details.
