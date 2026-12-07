@@ -189,7 +189,7 @@ interface NutritionDao {
 
 @Dao
 interface FocusSessionDao {
-    @Query("SELECT * FROM focus_sessions WHERE startedAtEpochMillis >= :startEpochMillis AND startedAtEpochMillis < :endEpochMillis ORDER BY startedAtEpochMillis DESC")
+    @Query("SELECT * FROM focus_sessions WHERE (startedAtEpochMillis >= :startEpochMillis AND startedAtEpochMillis < :endEpochMillis) OR endedAtEpochMillis IS NULL ORDER BY startedAtEpochMillis DESC")
     fun observeSessions(startEpochMillis: Long, endEpochMillis: Long): Flow<List<FocusSessionEntity>>
     @Upsert suspend fun upsert(session: FocusSessionEntity)
     @Query("DELETE FROM focus_sessions WHERE id = :sessionId")
