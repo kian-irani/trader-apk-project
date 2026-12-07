@@ -10,6 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -19,7 +21,10 @@ fun DailyProgressRing(
 ) {
     val progress = progressPercent.coerceIn(0, 100)
     Box(
-        modifier = modifier.size(68.dp),
+        modifier = modifier.size(68.dp).semantics(mergeDescendants = true) {
+            contentDescription = "پیشرفت امروز: $progress درصد"
+            progressBarRangeInfo = ProgressBarRangeInfo(progress / 100f, 0f..1f)
+        },
         contentAlignment = Alignment.Center,
     ) {
         CircularProgressIndicator(
