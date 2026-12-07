@@ -54,12 +54,15 @@ fun WellnessScreen(
     onSaveWorkoutPlan: suspend (WorkoutPlan) -> Unit,
     onDeleteWorkoutPlan: suspend (String) -> Unit,
     onSaveWorkoutSession: suspend (WorkoutSession) -> Unit,
+    onDeleteWorkoutSession: suspend (String) -> Unit,
     onSaveExerciseSet: suspend (ExerciseSet) -> Unit,
+    onDeleteExerciseSet: suspend (String) -> Unit,
     onSaveHydration: suspend (HydrationEntry) -> Unit,
     onDeleteHydration: suspend (String) -> Unit,
     onSaveNutrition: suspend (NutritionEntry) -> Unit,
     onDeleteNutrition: suspend (String) -> Unit,
     onSaveFocusSession: suspend (FocusSession) -> Unit,
+    onDeleteFocusSession: suspend (String) -> Unit,
 ) {
     var tab by remember { mutableStateOf(WellnessTab.WORKOUT) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -104,7 +107,9 @@ fun WellnessScreen(
                     onSavePlan = { perform { onSaveWorkoutPlan(it) } },
                     onDeletePlan = { perform { onDeleteWorkoutPlan(it) } },
                     onSaveSession = { perform { onSaveWorkoutSession(it) } },
+                    onDeleteSession = { perform { onDeleteWorkoutSession(it) } },
                     onSaveSet = { perform { onSaveExerciseSet(it) } },
+                    onDeleteSet = { perform { onDeleteExerciseSet(it) } },
                 )
                 WellnessTab.HYDRATION -> HydrationSection(
                     entries = hydrationEntries,
@@ -123,6 +128,7 @@ fun WellnessScreen(
                     sessions = focusSessions,
                     zone = zone,
                     onSave = { perform { onSaveFocusSession(it) } },
+                    onDelete = { perform { onDeleteFocusSession(it) } },
                 )
             }
         }
@@ -138,8 +144,11 @@ private fun WorkoutSection(
     onSavePlan: (WorkoutPlan) -> Unit,
     onDeletePlan: (String) -> Unit,
     onSaveSession: (WorkoutSession) -> Unit,
+    onDeleteSession: (String) -> Unit,
     onSaveSet: (ExerciseSet) -> Unit,
+    onDeleteSet: (String) -> Unit,
 ) {
+    var pendingDelete by remember { mutableStateOf<Pair<String, String>?>(null) }
     var showPlanEditor by remember { mutableStateOf(false) }
     var editingPlan by remember { mutableStateOf<WorkoutPlan?>(null) }
     var showSetEditor by remember { mutableStateOf(false) }
@@ -209,7 +218,15 @@ private fun WorkoutSection(
                     Text("ثبت حرکت / ست")
                 }
                 sets.filter { it.sessionId == activeSession.id }.forEach { set ->
-                    Text("${set.exerciseName} • ست ${set.setNumber} • ${set.repetitions ?: "—"} تکرار • ${set.weightKg?.let { "$it kg" } ?: "وزن ثبت نشده"}")
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text("${set.exerciseName} • ست ${set.setNumber} • ${set.repetitions ?: "—"} تکرار • ${set.weightKg?.let { "$it kg" } ?: "وزن ثبت نشده"}")
+                        TextButton(onClick = { pendingDelete = "set" to set.id }, modifier = Modifier.testTag("workout_delete_set")) {
+                            Text("حذف")
+                        }
+                    }
+                }
+                TextButton(onClick = { pendingDelete = "session" to activeSession.id }, modifier = Modifier.testTag("workout_delete_session")) {
+                    Text("حذف جلسه فعال")
                 }
             }
         }
@@ -221,8 +238,27 @@ private fun WorkoutSection(
                 Text("${DateFormatter.dateTime(session.startedAtEpochMillis, zone.id)} • ${DateFormatter.durationMinutes(session.durationMinutes ?: 0)}")
                 val count = sets.count { it.sessionId == session.id }
                 Text("حرکت/ست ثبت‌شده: $count")
+                TextButton(onClick = { pendingDelete = "session" to session.id }, modifier = Modifier.testTag("workout_delete_session")) {
+                    Text("حذف جلسه")
+                }
             }
         }
+    }
+
+    if (pendingDelete != null) {
+        val target = pendingDelete!!
+        AlertDialog(
+            onDismissRequest = { pendingDelete = null },
+            title = { Text(if (target.first == "set") "حذف ست تمرین" else "حذف جلسه تمرین") },
+            text = { Text("این مورد و اطلاعات وابسته آن حذف شود؟ این عملیات قابل بازگشت نیست.") },
+            confirmButton = {
+                Button(onClick = {
+                    if (target.first == "set") onDeleteSet(target.second) else onDeleteSession(target.second)
+                    pendingDelete = null
+                }, modifier = Modifier.testTag("workout_confirm_delete")) { Text("حذف") }
+            },
+            dismissButton = { TextButton(onClick = { pendingDelete = null }, modifier = Modifier.testTag("workout_cancel_delete")) { Text("انصراف") } },
+        )
     }
 
     if (showPlanEditor) {
@@ -454,7 +490,9 @@ private fun FocusSection(
     sessions: List<FocusSession>,
     zone: ZoneId,
     onSave: (FocusSession) -> Unit,
+    onDelete: (String) -> Unit,
 ) {
+    var pendingDeleteId by remember { mutableStateOf<String?>(null) }
     var showEditor by remember { mutableStateOf(false) }
     var subject by remember { mutableStateOf("") }
     var goal by remember { mutableStateOf("") }
@@ -478,6 +516,9 @@ private fun FocusSection(
                         Text("پایان جلسه")
                     }
                 }
+                TextButton(onClick = { pendingDeleteId = active.id }, modifier = Modifier.testTag("focus_delete_session")) {
+                    Text("حذف جلسه فعال")
+                }
             }
         }
     }
@@ -487,8 +528,23 @@ private fun FocusSection(
                 Text(session.subject, style = MaterialTheme.typography.titleMedium)
                 Text("${DateFormatter.durationMinutes(session.durationMinutes ?: 0)} • ${session.interruptionCount} وقفه")
                 session.goal?.let { Text(it) }
+                TextButton(onClick = { pendingDeleteId = session.id }, modifier = Modifier.testTag("focus_delete_session")) {
+                    Text("حذف جلسه")
+                }
             }
         }
+    }
+    if (pendingDeleteId != null) {
+        val id = pendingDeleteId!!
+        AlertDialog(
+            onDismissRequest = { pendingDeleteId = null },
+            title = { Text("حذف جلسه تمرکز") },
+            text = { Text("این جلسه حذف شود؟ این عملیات قابل بازگشت نیست.") },
+            confirmButton = {
+                Button(onClick = { onDelete(id); pendingDeleteId = null }, modifier = Modifier.testTag("focus_confirm_delete")) { Text("حذف") }
+            },
+            dismissButton = { TextButton(onClick = { pendingDeleteId = null }, modifier = Modifier.testTag("focus_cancel_delete")) { Text("انصراف") } },
+        )
     }
     if (showEditor) {
         AlertDialog(
