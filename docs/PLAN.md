@@ -1,8 +1,8 @@
-> **Current execution note (2026-12-07):** UX-00…UX-07 remain sequenced before NATIVE-10…15. PRs #91/#92/#93/#95/#96/#97 are merged; last integrated implementation SHA is `78892d7d47df5f5bab1ee2d56556a7b49da6145c`. Licensed Vazirmatn/Inter, Compose screenshot capture, HardcodedText lint error and Native package-boundary checks are integrated. Committed golden PNG baselines/diff verification and visual QA remain open. See [STATUS.md](STATUS.md) for the single live status snapshot.
+> **Current execution note (2026-12-07):** UX-00…UX-07 remain sequenced before NATIVE-10…15. PRs #91/#92/#93/#95/#96/#97/#98/#99/#101 are merged; last integrated implementation SHA is `eed383536924105e950590601306472203516675`. Licensed Vazirmatn/Inter, Compose screenshot capture, HardcodedText lint error and Native package-boundary checks are integrated. Committed golden PNG baselines/diff verification and visual QA remain open. See [STATUS.md](STATUS.md) for the single live status snapshot.
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
-> **وضعیت مرجع — 2026-12-07:** آخرین کامیت ادغام‌شده پیاده‌سازی `main` برابر `78892d7d47df5f5bab1ee2d56556a7b49da6145c` است. PRهای #91، #92، #93، #95، #96 و #97 ادغام شده‌اند. فونت‌های محلی، زیرساخت Screenshot، خطای HardcodedText در Lint و کنترل مرز وابستگی‌های معماری فعال‌اند. Golden PNG و Pixel-Diff Verification و Visual QA باقی‌اند. وضعیت دقیق در [STATUS.md](STATUS.md) نگهداری می‌شود.
+> **وضعیت مرجع — 2026-12-07:** آخرین کامیت ادغام‌شده `main` برابر `eed383536924105e950590601306472203516675` است. PRهای #91، #92، #93، #95، #96، #97، #98، #99 و #101 ادغام شده‌اند؛ Golden Baseline و Pixel-Diff CI با PR #101 اضافه شده‌اند. فونت‌های محلی، زیرساخت Screenshot، خطای HardcodedText در Lint و کنترل مرز وابستگی‌های معماری فعال‌اند. Golden PNG و Pixel-Diff Verification و Visual QA باقی‌اند. وضعیت دقیق در [STATUS.md](STATUS.md) نگهداری می‌شود.
 
 ## تصمیم قطعی محصول — 2026-12-06
 
@@ -1137,7 +1137,7 @@ Older checkpoint/handoff entries in this file are retained as historical audit r
 This workstream is scheduled before NATIVE-10…15 by explicit owner direction. Existing NATIVE milestone definitions and acceptance criteria remain unchanged; their execution is rescheduled behind UX-00…UX-07. Source and exact-head CI remain the evidence for completion.
 
 - [x] **UX-00 — Audit, foundations, fonts, screenshot capture and quality gates (P0), partial delivery merged in PRs #91/#92/#93/#95/#96/#97:** source audit P1–P16; SplashScreen + Material 3 DayNight; localized launcher label; API-26-safe system bars; root/docs cleanup; local licensed Vazirmatn/Inter; in-app font attribution; Roborazzi/Robolectric Compose capture; HardcodedText Lint error; Native architecture boundary validator; protected broadcast action allowlist. Remaining acceptance: commit golden PNG baselines and enable diff verification; final visual QA.
-- [ ] **UX-01 — Design system + UI Gallery (P0):** Light/Dark/AMOLED tokens, contrast tests, typography, formatters, shared components, motion and debug Gallery.
+- [ ] **UX-01 — Design system + UI Gallery (P0):** Light/Dark/AMOLED tokens, contrast tests, typography, formatters, shared components, motion and debug Gallery.\n  - [ ] UX01-DS-01: Add a separately persisted AMOLED-black Material 3 scheme; preserve system/light/dark behavior; expose localized Settings choice; add model and Compose persistence tests. Branch `ux/ux-01-semantic-design-system-current`; exact-head validation pending.
 - [ ] **UX-02 — Module registry + native Settings (P0):** typed module registry/dependencies, hide-not-delete behavior, typed DataStore settings registry, instant apply, search and permission attention state; verify Settings route and close #47.
 - [ ] **UX-03 — Splash/onboarding/permissions/MT helper (P1):** skippable visual onboarding, auto-detected defaults, consent explanations and fail-closed MT helper.
 - [ ] **UX-04 — Dashboard/navigation (P1):** generated navigation and reorderable bento dashboard from enabled modules.
@@ -1154,7 +1154,7 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [x] Localize launcher app label in English and Persian.
 - [x] Bundle Vazirmatn + Inter font binaries and full OFL license texts — PR #93 merged; Compose typography and Settings attribution included.
 - [x] Add JVM Compose screenshot capture infrastructure and two rendered PNG review artifacts — PR #95 merged; run 47863309858 passed.
-- [ ] Commit reviewed golden PNG baselines and enable deterministic pixel-diff verification in CI.
+- [x] Commit reviewed Golden PNG baselines and enable deterministic Roborazzi pixel-diff verification in Android CI/Build/Preview — PR #101 merged; main CI/CodeQL post-merge verification was in progress at handoff.
 - [x] Promote Android Lint `HardcodedText` to error; latest pre-change lint report had no findings.
 - [x] Add Native package dependency-boundary validator and run it from shared Android workflow validation.
 - [x] Exact-head PR #91 CI passed (Android Debug + Room, legacy JS/workflow lint, documentation links, artwork export, Dependency Review, CodeQL Java/Kotlin and JavaScript/TypeScript); PR #91 squash-merged to main as `a4d98aa24d92b9c161899fbe97a605711dfce32f`.
