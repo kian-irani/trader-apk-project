@@ -48,6 +48,7 @@ import ir.trader.journal.domain.model.NutritionEntry
 import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.domain.model.CalendarEvent
 import ir.trader.journal.domain.model.FinanceTransaction
+import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.ui.onboarding.OnboardingScreen
 import ir.trader.journal.ui.onboarding.SettingsScreen
 import ir.trader.journal.ui.life.LifeScreen
@@ -56,6 +57,7 @@ import ir.trader.journal.ui.planner.PlannerScreen
 import ir.trader.journal.ui.planner.TodayScreen
 import ir.trader.journal.ui.wellness.WellnessScreen
 import ir.trader.journal.ui.personal.PersonalScreen
+import ir.trader.journal.ui.trading.TradingScreen
 import ir.trader.journal.reminders.ReminderAlarmScheduler
 import java.time.LocalDate
 import java.time.LocalTime
@@ -130,6 +132,8 @@ fun AppNavigation(container: TraderAppContainer) {
         container.financeRepository.observeBetween(personalStart, personalEnd)
     }
     val transactions by financeFlow.collectAsState(initial = null as List<FinanceTransaction>?)
+    val tradesFlow = remember(container) { container.tradeRepository.observeTrades() }
+    val trades by tradesFlow.collectAsState(initial = null as List<TradeRecord>?)
     val currentMinuteOfDay = LocalTime.now(zoneId).toSecondOfDay() / 60
 
     LaunchedEffect(settings.hasCompletedOnboarding, current) {
@@ -286,6 +290,15 @@ fun AppNavigation(container: TraderAppContainer) {
                     onDeleteTransaction = { id -> container.financeRepository.delete(id) },
                 )
             }
+            composable(AppDestination.TRADING.route) {
+                TradingScreen(
+                    trades = trades.orEmpty(),
+                    primarySymbol = settings.primarySymbol,
+                    isLoading = trades == null,
+                    onSaveTrade = { trade -> scope.launch { container.tradeRepository.saveTrade(trade) } },
+                    onDeleteTrade = { id -> scope.launch { container.tradeRepository.deleteTrade(id) } },
+                )
+            }
             composable(AppDestination.PLANNER.route) {
                 PlannerScreen(
                     tasks = tasks.orEmpty(),
@@ -309,7 +322,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     isLoading = tasks == null || selectedStatuses == null,
                 )
             }
-            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST - AppDestination.LIFE - AppDestination.FITNESS - AppDestination.PERSONAL).forEach { destination ->
+            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST - AppDestination.LIFE - AppDestination.FITNESS - AppDestination.PERSONAL - AppDestination.TRADING).forEach { destination ->
                 composable(destination.route) {
                     DestinationPlaceholder(
                         destination = destination,
