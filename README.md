@@ -1,12 +1,21 @@
 <div align="center">
 
-<img src="docs/brand/hero.svg" alt="Life & Trading Assistant — Plan. Trade. Reflect." width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img src="assets/banner.svg" alt="Life & Trading Assistant — Plan your day, build routines and trade with discipline" width="100%">
+</picture>
 
-[![Android CI](https://github.com/kian-irani/trader-apk-project/actions/workflows/android-build.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/android-build.yml)
-[![JavaScript Regression](https://github.com/kian-irani/trader-apk-project/actions/workflows/javascript-tests.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/javascript-tests.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/kian-irani/trader-apk-project/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/kian-irani/trader-apk-project/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-MIT-58A6FF?style=for-the-badge)](LICENSE)
+[![Min SDK](https://img.shields.io/badge/Android-min%2026-3FB950?style=for-the-badge)](docs/INSTALL.md)
+[![Stars](https://img.shields.io/github/stars/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/stargazers)
+[![Issues](https://img.shields.io/github/issues/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/issues)
 [![CodeQL](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml)
 
-**[فارسی](README.fa.md) · [Releases](https://github.com/kian-irani/trader-apk-project/releases) · [Documentation](docs/)**
+**[English](README.md) · [فارسی](README.fa.md)**
+
+[⬇️ Download / Releases](https://github.com/kian-irani/trader-apk-project/releases) · [🌐 Project site](https://kian-irani.github.io/trader-apk-project/) · [📚 Docs](docs/README.md) · [🗺️ Roadmap](ROADMAP.md) · [📢 Telegram](https://t.me/kian_irani_cdn_f) · [💝 Support / Donate](DONATE.md)
 
 </div>
 
@@ -40,6 +49,21 @@ Native milestones NATIVE-01 through NATIVE-09 are integrated into <code>main</co
 | Trading — NATIVE-09 | Manual trade journal CRUD, trading checklist, directional risk-level validation and R-multiple metrics |
 
 The table describes Native functionality integrated in the repository—not a claim that every planned product feature is complete. For the precise inventory, see [FEATURES.md](docs/FEATURES.md).
+
+### Feature visuals
+
+<picture><img src="assets/feature-planner.svg" alt="Daily planner illustration with tasks, routines and reminders" width="49%"></picture>
+<picture><img src="assets/feature-journal.svg" alt="Manual trading journal illustration with synthetic sample R metrics" width="49%"></picture>
+<picture><img src="assets/feature-wellness.svg" alt="Wellness and focus illustration for workout, hydration and study" width="49%"></picture>
+<picture><img src="assets/feature-privacy.svg" alt="Privacy illustration for local records and user-controlled access" width="49%"></picture>
+
+### Native UI previews
+
+These are illustrative vector mockups derived from current Compose labels and flows, not screenshots captured from a running device.
+
+| Today dashboard | Trading journal | Settings |
+|---|---|---|
+| ![Today dashboard UI preview](docs/screenshots/dashboard-preview.svg) | ![Trading journal UI preview](docs/screenshots/trading-preview.svg) | ![Settings UI preview](docs/screenshots/settings-preview.svg) |
 
 ## What is still being built?
 
@@ -76,6 +100,23 @@ The table describes Native functionality integrated in the repository—not a cl
 
 The app is offline-first. Do not add network access, cloud sync, analytics collection or third-party transmission without an explicit product decision and privacy review.
 
+<picture><img src="assets/diagram-architecture.svg" alt="Native architecture showing Compose, domain, repositories, Room, DataStore and Android services" width="100%"></picture>
+
+## How it works
+
+1. Configure language, timezone, preferences and enabled modules.
+2. Plan tasks and routines for the day.
+3. Track habits, sleep, workouts, hydration and focus.
+4. Record trades manually and review checklist/R metrics.
+5. Review records and improve the next plan.
+
+<picture><img src="assets/diagram-how-it-works.svg" alt="Workflow from configure and plan through action, recording, review and improvement" width="100%"></picture>
+
+```mermaid
+flowchart LR
+  A[Configure] --> B[Plan] --> C[Act] --> D[Record] --> E[Review] --> F[Improve]
+```
+
 ## Download & installation
 
 - **[Open GitHub Releases](https://github.com/kian-irani/trader-apk-project/releases)**
@@ -96,8 +137,16 @@ There is currently **no published Native Android preview**. Older APK releases i
 | [Design system](docs/DESIGN_SYSTEM.md) | Visual tokens, RTL and UI guidance |
 | [Build & test](docs/BUILD_AND_TEST.md) | Local and CI validation instructions |
 | [Changelog](CHANGELOG.md) | Version and milestone history |
-| [Support & donations](DONATE.md) | Optional support channels and TRON address |
+| [Support & donations](DONATE.md) | Optional support channels and TRON address |\n| [Documentation index](docs/README.md) | Full user, developer and repository guides |\n| [Brand guide](docs/BRAND.md) | Product identity and visual system |\n| [MetaTrader logging](docs/METATRADER-LOGGING.md) | Current disabled state and future read-only design |\n| [Repository settings](docs/REPO-SETTINGS.md) | GitHub metadata and owner-only actions |
 | [Repository profile](docs/REPOSITORY_PROFILE.md) | Prepared GitHub description, topics and social-preview handoff |
+
+## Privacy & security
+
+- Local-first storage with Room and DataStore; no backend account or cloud sync in the current Native MVP.
+- Optional Health Connect sleep import is read-only and permission-based.
+- MT5 NotificationListener is disabled until the safe opt-in pipeline is complete.
+- No broker passwords, order placement or automatic position management.
+- Read [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
 
 ## Project workflow
 
