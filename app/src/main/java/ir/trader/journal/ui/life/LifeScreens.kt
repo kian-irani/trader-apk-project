@@ -310,6 +310,7 @@ private fun HabitSection(
     onSaveLog: (HabitLog) -> Unit,
 ) {
     var showEditor by remember { mutableStateOf(false) }
+    var editingHabit by remember { mutableStateOf<Habit?>(null) }
     var title by remember { mutableStateOf("") }
     var unit by remember { mutableStateOf("بار") }
     var target by remember { mutableStateOf("1") }
@@ -328,19 +329,32 @@ private fun HabitSection(
                         onSaveLog(HabitLog(habit.id, date.toEpochDay(), (progress + 1.0).coerceAtMost(habit.targetValue)))
                     }) { Text("ثبت +۱") }
                     TextButton(onClick = {
+                        editingHabit = habit
+                        title = habit.title
+                        unit = habit.unit
+                        target = habit.targetValue.toString()
+                        showEditor = true
+                    }) { Text("ویرایش") }
+                    TextButton(onClick = {
                         onSaveHabit(habit.copy(isArchived = !habit.isArchived))
                     }) { Text(if (habit.isArchived) "فعال‌سازی" else "بایگانی") }
                 }
             }
         }
     }
-    Button(onClick = { showEditor = true }, modifier = Modifier.fillMaxWidth().testTag("habit_add")) {
+    Button(onClick = {
+        editingHabit = null
+        title = ""
+        unit = "بار"
+        target = "1"
+        showEditor = true
+    }, modifier = Modifier.fillMaxWidth().testTag("habit_add")) {
         Text("افزودن عادت")
     }
     if (showEditor) {
         AlertDialog(
             onDismissRequest = { showEditor = false },
-            title = { Text("عادت جدید") },
+            title = { Text(if (editingHabit == null) "عادت جدید" else "ویرایش عادت") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(title, { title = it; validation = null }, label = { Text("عنوان عادت") }, modifier = Modifier.fillMaxWidth().testTag("habit_title"))
@@ -355,7 +369,21 @@ private fun HabitSection(
                     if (title.isBlank() || unit.isBlank() || amount == null || !amount.isFinite() || amount <= 0.0) {
                         validation = "عنوان، واحد و هدف معتبر الزامی است."
                     } else {
-                        onSaveHabit(Habit(title = title.trim(), unit = unit.trim(), targetValue = amount))
+                        val now = System.currentTimeMillis()
+                        val existing = editingHabit
+                        onSaveHabit(
+                            Habit(
+                                id = existing?.id ?: java.util.UUID.randomUUID().toString(),
+                                title = title.trim(),
+                                unit = unit.trim(),
+                                targetValue = amount,
+                                description = existing?.description,
+                                frequencyDaysMask = existing?.frequencyDaysMask ?: 127,
+                                isArchived = false,
+                                createdAtEpochMillis = existing?.createdAtEpochMillis ?: now,
+                            ),
+                        )
+                        editingHabit = null
                         title = ""
                         unit = "بار"
                         target = "1"
