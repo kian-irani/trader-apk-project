@@ -1,7 +1,7 @@
 ## Current validation state — UX-00 quality gates (2026-12-07)
 
 - Last integrated implementation SHA: `78892d7d47df5f5bab1ee2d56556a7b49da6145c` (PR #97 merge).
-- PRs #91/#92/#93/#95 merged: Native window/splash foundation, repository documentation governance, local licensed Vazirmatn/Inter typography and Compose screenshot capture workflow.
+- PRs #91/#92/#93/#95/#96/#97 merged: Native window/splash foundation, repository documentation governance, local licensed Vazirmatn/Inter typography, Compose screenshot capture, HardcodedText lint error and Native architecture dependency gate.
 - PR #97 exact-head Android CI [47866269350](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269350), CodeQL [47866269416](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269416), documentation links [47866269886](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269886), Dependency Review [47866269278](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269278) and artwork export [47866269519](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269519) passed.
 - Screenshot capture produced two real Compose PNG renders (Persian onboarding/light and Settings/dark). They are currently uploaded as workflow review artifacts; committed golden baselines and pixel-diff verification are still pending.
 - Post-merge Android CI for current main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` was in progress at the last check. Refresh before claiming post-merge validation.
