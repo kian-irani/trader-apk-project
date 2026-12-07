@@ -4,9 +4,13 @@ The connected GitHub actions can update source files and pull requests but do no
 
 ## Suggested metadata
 
-**Description**
+**Description (English)**
 
 `Persian-first native Android life & trading assistant built with Kotlin and Jetpack Compose. Offline-first planning, wellness, personal finance and a disciplined trading journal.`
+
+**توضیح فارسی**
+
+`دستیار بومی اندروید برای برنامه‌ریزی روزانه، پیگیری عادت‌ها و سلامت و ژورنال معاملاتی؛ ساخته‌شده با Kotlin و Jetpack Compose و با ذخیره‌سازی محلی.`
 
 **Homepage**
 
@@ -25,6 +29,10 @@ Do not add Flutter, React Native, MT4/MT5 integration or desktop-client topics a
 4. After a successful deployment, verify `https://kian-irani.github.io/trader-apk-project/`.
 5. Set the Homepage field to that verified URL.
 
+## Issues and dependency review
+
+Keep **Issues** enabled under **Settings → General → Features**. The question form links to Discussions and Telegram. The dependency review workflow also expects GitHub dependency graph access for the public repository.
+
 ## Discussions
 1. Open **Settings → General → Features**.
 2. Enable **Discussions**.
@@ -32,7 +40,7 @@ Do not add Flutter, React Native, MT4/MT5 integration or desktop-client topics a
 4. Pin the Roadmap & feedback post described in [DISCUSSIONS.md](DISCUSSIONS.md).
 
 ## Social preview
-The source vector is `assets/social-preview.svg`. GitHub social preview requires PNG/JPG upload: **Settings → General → Social preview → Edit → Upload image → Save**. Export SVG at 1280×640 before upload.
+The source vector is [`assets/social-preview.svg`](../assets/social-preview.svg). GitHub social preview requires PNG/JPG upload: **Settings → General → Social preview → Edit → Upload image → Save**. Export SVG at 1280×640 before upload.
 
 ## Branch protection
 Create a ruleset for `main` requiring pull requests and the CI check. The connected integration cannot change Admin settings.
