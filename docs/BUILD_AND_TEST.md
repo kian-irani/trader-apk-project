@@ -1,9 +1,10 @@
-## Current validation state — 2026-12-07 23:27 Asia/Tehran
+## Current validation state — 2026-12-07 23:34 UTC
 
-- Canonical main: `454839e6b60556f60fa87f9de412a1465a63c912`, after PR #121.
-- Exact-main CI, CodeQL and Documentation Link Check passed: [47899330790](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330790), [47899330887](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330887), [47899330768](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330768).
-- PR #120 exact head `c7da1c9908902f3320c9ae0186eb3f44a53dd3f6`: Android CI, CodeQL, artwork and docs workflows are queued; no result is PASS until completed on this exact SHA.
-- PR #123 exact head `bb2c222ae30ad05c90276eb9c487029d62856bcb`: several workflows concluded `startup_failure` with zero jobs/check-runs. This is an Actions startup/infrastructure classification; source failure is not established. Confirm all required checks on the latest head after Actions recovers.
+- Canonical main: `ce0032bbaf3b4c9410657a43a6598f03c7caf850`, after PR #126.
+- Post-merge documentation link check passed: [47907124079](https://github.com/kian-irani/trader-apk-project/actions/runs/47907124079).
+- Post-merge Android CI [47907124090](https://github.com/kian-irani/trader-apk-project/actions/runs/47907124090) and CodeQL [47907124116](https://github.com/kian-irani/trader-apk-project/actions/runs/47907124116) are in progress.
+- PR #120 exact head `2439c9089ca804ea5223572c8b29de2ada62ea05`: docs, artwork and Dependency Review passed; Android CI and CodeQL are in progress.
+- PR #123 exact head `bb2c222ae30ad05c90276eb9c487029d62856bcb`: several Actions runs ended with `startup_failure` and zero jobs; GitHub returned HTTP 403 when asked to retry them. This is not a source test failure. A clean branch based on current main is being validated instead.
 - Keep queued, skipped, startup-failed and stale-SHA checks distinct from PASS. No Native public preview, production-signed release, Play Store release or physical-device QA is claimed.
 
 ## Root-cause-first failure protocol
