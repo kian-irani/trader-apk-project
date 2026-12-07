@@ -193,6 +193,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     onSaveHabitLog = { log -> container.habitRepository.saveLog(log) },
                     onSaveReminder = { reminder ->
                         container.reminderRepository.saveReminder(reminder)
+                        if (!reminder.isEnabled) ReminderAlarmScheduler.cancel(appContext, reminder.id)
                         ReminderAlarmScheduler.scheduleNext(appContext)
                     },
                     onDeleteReminder = { id ->
