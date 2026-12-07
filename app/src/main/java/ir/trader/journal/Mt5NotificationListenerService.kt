@@ -1,0 +1,92 @@
+package ir.trader.journal
+
+import android.app.Notification
+import android.service.notification.NotificationListenerService
+import android.service.notification.StatusBarNotification
+import ir.trader.journal.data.local.DatabaseFactory
+import ir.trader.journal.data.repository.Mt5NotificationInboxRepository
+import ir.trader.journal.data.settings.AppSettingsRepository
+import ir.trader.journal.domain.trading.Mt5NotificationParser
+import ir.trader.journal.domain.trading.Mt5NotificationSourceFilter
+import java.nio.charset.StandardCharsets
+import java.security.MessageDigest
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+
+/**
+ * Native MT5-only notification bridge.
+ *
+ * Android grants listener access at OS level. This service applies a second, in-app consent
+ * gate and an exact source-package allowlist before parsing. Notification text is transient:
+ * only validated structured fields and a one-way deduplication digest reach Room.
+ */
+class Mt5NotificationListenerService : NotificationListenerService() {
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private lateinit var settings: AppSettingsRepository
+    private lateinit var inbox: Mt5NotificationInboxRepository
+
+    override fun onCreate() {
+        super.onCreate()
+        settings = AppSettingsRepository(applicationContext)
+        inbox = Mt5NotificationInboxRepository(
+            DatabaseFactory.get(applicationContext).mt5NotificationInboxDao(),
+        )
+    }
+
+    override fun onListenerConnected() {
+        super.onListenerConnected()
+        runCatching { activeNotifications?.forEach(::capture) }
+    }
+
+    override fun onNotificationPosted(sbn: StatusBarNotification) {
+        capture(sbn)
+    }
+
+    private fun capture(sbn: StatusBarNotification) {
+        if (!Mt5NotificationSourceFilter.accepts(sbn.packageName)) return
+        val notification = sbn.notification ?: return
+        if ((notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0) return
+        val extras = notification.extras ?: return
+        val text = extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()
+            ?: extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()
+            ?: return
+        val postedAt = notification.`when`.takeIf { it > 0L } ?: sbn.postTime
+        val event = Mt5NotificationParser.parse(text, postedAt) ?: return
+        val deduplicationKey = digest(sbn.packageName, sbn.key, postedAt, text)
+
+        serviceScope.launch {
+            try {
+                if (!settings.settings.first().autoJournalEnabled) return@launch
+                inbox.capture(
+                    deduplicationKey = deduplicationKey,
+                    event = event,
+                    capturedAtEpochMillis = System.currentTimeMillis(),
+                )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                // Notification callbacks must not crash the system-bound listener service.
+                // Raw notification content is intentionally never written to logs.
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        serviceScope.cancel()
+        super.onDestroy()
+    }
+
+    private fun digest(packageName: String, notificationKey: String, postedAt: Long, text: String): String {
+        val input = listOf(packageName, notificationKey, postedAt.toString(), text)
+            .joinToString(separator = "\u0000")
+            .toByteArray(StandardCharsets.UTF_8)
+        return MessageDigest.getInstance("SHA-256").digest(input).joinToString("") {
+            (it.toInt() and 0xff).toString(16).padStart(2, '0')
+        }
+    }
+}
