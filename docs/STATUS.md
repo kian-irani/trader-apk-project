@@ -3,7 +3,7 @@
 **Last integrated implementation SHA:** `001d188b0d72f5dadb7d0f324b08fde1b67adcfd`  
 **Canonical integration branch:** `main`  
 **Last verified post-merge SHA:** `001d188b0d72f5dadb7d0f324b08fde1b67adcfd` (main CI run 47874603169 and CodeQL run 47874603430 passed)  
-**Active implementation PR:** consolidated UX-01 semantic palettes + persisted AMOLED mode — branch `fix/ux01-amoled-baseline`; exact-head checks pending
+**Active implementation PR:** consolidated UX-01 semantic palettes + persisted AMOLED mode — branch `feat/ux-01-semantic-amoled-consolidated`; exact-head checks pending
 
 > This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
 
@@ -118,6 +118,6 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 
 - Main is at `001d188b0d72f5dadb7d0f324b08fde1b67adcfd`; post-merge Android CI and CodeQL passed.
 - UX-00 Golden Screenshot record/commit/verify workflow [47875071037](https://github.com/kian-irani/trader-apk-project/actions/runs/47875071037) passed all stages on the isolated baseline branch.
-- UX-01 consolidation includes semantic palettes, contrast tests, persisted AMOLED mode and localized Settings selection. Exact-head full CI is still required before merge.
+- UX-01 consolidation includes semantic palettes, contrast tests, persisted AMOLED mode, localized Settings selection and refreshed Settings/AMOLED screenshot baseline. Dedicated record/commit/verify workflow [47876450787](https://github.com/kian-irani/trader-apk-project/actions/runs/47876450787) passed; exact-head full CI is still required before merge.
 - PR #103 failure root cause: Roborazzi pixel-diff assertion for `settingsPersianDark` after the Settings screen changed; not a Kotlin compile, lint, schema or APK packaging failure. A new baseline is being regenerated and must be verified on the final combined head.
 - No Native public preview, production-signed release or physical-device QA is claimed.
