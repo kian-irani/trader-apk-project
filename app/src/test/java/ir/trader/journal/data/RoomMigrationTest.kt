@@ -58,7 +58,6 @@ class RoomMigrationTest {
             )))
         } finally {
             migrated.close()
-            helper.closeWhenFinished(TEST_DATABASE)
         }
     }
 
