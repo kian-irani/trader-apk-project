@@ -1,3 +1,12 @@
+## Unreleased — Native fitness, hydration, nutrition and focus (NATIVE-07)
+- Completed Native Compose wellness flows for workout plans, workout sessions and exercise sets, hydration entries, optional nutrition entries, and study/focus sessions.
+- Added safe confirmation for deleting workout plans, workout sessions/sets, focus sessions, hydration and nutrition records.
+- Added hydration and nutrition editing while preserving stable record IDs and original timestamps.
+- Kept nutrition energy/macronutrient values nullable and user-entered; no automatic estimates or prescribed targets.
+- Room schema v2, v1→v2 migration tests and Wellness Backup codec coverage preserve workout, hydration, nutrition and focus data.
+- PR #71 merged; PR #73 exact-head Android/Compose tests, Android lint, Debug APK, Room preflight, privacy guardrails and legacy/workflow checks passed.
+- Physical-device QA, workout-specific reminders, expanded study library/Pomodoro and unified app-wide Backup/Restore remain open. No signed production release is claimed.
+
 ## Unreleased — Native dashboard, planner and checklist (NATIVE-05)
 - Replaced Today, Planner and Checklist placeholders with Native Compose screens backed by PlannerRepository and Room v1.
 - Added domain scheduling rules for one-off/weekly tasks, start-date boundaries, daily progress and next-action selection.
