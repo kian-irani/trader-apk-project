@@ -83,6 +83,11 @@ fun AppNavigation(container: TraderAppContainer) {
     val todayLogs by todayLogsFlow.collectAsState(initial = null as List<HabitLog>?)
     val remindersFlow = remember(container) { container.reminderRepository.observeReminders() }
     val reminders by remindersFlow.collectAsState(initial = null as List<Reminder>?)
+    LaunchedEffect(reminders, settings.timezoneId) {
+        if (reminders != null) {
+            runCatching { ReminderAlarmScheduler.scheduleNext(appContext) }
+        }
+    }
     val currentMinuteOfDay = LocalTime.now(zoneId).toSecondOfDay() / 60
 
     LaunchedEffect(settings.hasCompletedOnboarding, current) {
