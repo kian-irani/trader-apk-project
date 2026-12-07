@@ -793,7 +793,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 
 #### NATIVE-07.5 — تکمیل چرخه حذف و مدیریت تاریخچه Wellness
 
-- **Priority / Status:** P1 / Planned
+- **Priority / Status:** P1 / In Progress
 - **Scope:** تکمیل عملیات حذف برای ست‌های تمرین، جلسات تمرین (فعال و پایان‌یافته) و جلسات تمرکز؛ حفظ رفتار Cascade و جلوگیری از حذف ناخواسته با تأیید UI.
 - **Reason:** مدل و Repository حذف جلسه را پشتیبانی می‌کنند، اما UI فعلی برای همه رکوردهای تاریخچه عملیات حذف قابل‌دسترسی ندارد و ست تمرین نیز مسیر حذف Repository/DAO ندارد.
 - **Acceptance criteria:**
