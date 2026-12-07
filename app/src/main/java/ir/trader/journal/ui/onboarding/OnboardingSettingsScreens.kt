@@ -22,6 +22,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -155,6 +156,20 @@ fun SettingsScreen(
     var notifications by remember(settings) { mutableStateOf(settings.notificationsEnabled) }
     var journalConsent by remember(settings) { mutableStateOf(settings.autoJournalEnabled) }
     var error by remember { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var notificationListenerEnabled by remember(context) {
+        mutableStateOf(NotificationListenerAccess.isEnabled(context))
+    }
+    DisposableEffect(context, lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                notificationListenerEnabled = NotificationListenerAccess.isEnabled(context)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
@@ -177,10 +192,21 @@ fun SettingsScreen(
                 Text("ژورنال خودکار از اعلان‌های MT5", style = MaterialTheme.typography.titleMedium)
                 SettingSwitch("ثبت رضایت برای استفاده از اعلان‌های MT5", journalConsent) { journalConsent = it }
                 Text(
-                    "این انتخاب فقط ترجیح و رضایت شما را ذخیره می‌کند. دریافت اعلان تا زمان تکمیل کنترل صف، بررسی رویدادها و آزمون‌های ایمنی در این نسخه عمداً غیرفعال می‌ماند.",
+                    "با فعال‌کردن رضایت و اعطای دسترسی Android، اعلان‌های معاملاتی MT5 برای ساخت پیش‌نویس ژورنال خوانده می‌شوند. اعلان برنامه‌های دیگر پردازش نمی‌شوند و رویدادها پیش از ثبت نهایی در Inbox قابل بررسی هستند.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodySmall,
                 )
+                Text(
+                    if (notificationListenerEnabled) "وضعیت دسترسی Android: فعال" else "وضعیت دسترسی Android: غیرفعال",
+                    color = if (notificationListenerEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                OutlinedButton(
+                    onClick = { NotificationListenerAccess.openSettings(context) },
+                    modifier = Modifier.fillMaxWidth().testTag("settings_mt5_notification_access"),
+                ) {
+                    Text(if (notificationListenerEnabled) "مدیریت دسترسی اعلان‌ها در Android" else "اعطای دسترسی اعلان‌ها در Android")
+                }
             }
         }
         PermissionCenter()
