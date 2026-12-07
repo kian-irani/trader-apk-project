@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+<title id="title">Life &amp; Trading Assistant</title>
+<desc id="desc">Native Android workspace for life planning, wellness and disciplined trading.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#08131f"/><stop offset="1" stop-color="#111d2a"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#84cc16"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".24"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1280" height="640" rx="32" fill="url(#bg)"/>
+<circle cx="1050" cy="210" r="340" fill="url(#glow)"/>
+<path d="M0 520 C240 430 360 640 610 520 S1010 430 1280 530" fill="none" stroke="#2dd4bf" stroke-opacity=".12" stroke-width="2"/>
+<g opacity=".18" stroke="#8ba3b7"><path d="M0 100H1280M0 180H1280M0 260H1280M0 340H1280M0 420H1280M0 500H1280"/><path d="M120 0V640M240 0V640M360 0V640M480 0V640M600 0V640M720 0V640M840 0V640M960 0V640M1080 0V640M1200 0V640"/></g>
+<g transform="translate(88 90)">
+  <rect x="0" y="0" width="72" height="72" rx="20" fill="#122d3a" stroke="url(#accent)" stroke-width="2"/>
+  <path d="M18 45V27L36 16L54 27V45L36 56Z" fill="none" stroke="url(#accent)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M36 16V56M18 27L54 45M54 27L18 45" stroke="#2dd4bf" stroke-width="2" opacity=".8"/>
+  <text x="96" y="28" fill="#a8bac9" font-family="Arial,sans-serif" font-size="18" letter-spacing="4">NATIVE ANDROID PROJECT</text>
+  <text x="96" y="66" fill="#f3f7fa" font-family="Arial,sans-serif" font-size="27" font-weight="700">KIAN IRANI</text>
+</g>
+<text x="88" y="300" fill="#f8fafc" font-family="Arial,sans-serif" font-size="64" font-weight="700">Life &amp; Trading</text>
+<text x="88" y="374" fill="#f8fafc" font-family="Arial,sans-serif" font-size="64" font-weight="700">Assistant</text>
+<rect x="90" y="408" width="190" height="6" rx="3" fill="url(#accent)"/>
+<text x="88" y="465" fill="#c6d3de" font-family="Arial,sans-serif" font-size="26">Plan your day. Build routines. Trade with discipline.</text>
+<text x="88" y="510" fill="#8fa5b5" font-family="Arial,sans-serif" font-size="22">Persian-first  ·  RTL  ·  Offline-first  ·  Kotlin + Jetpack Compose</text>
+<g transform="translate(890 345)">
+  <rect width="300" height="146" rx="22" fill="#102535" stroke="#294456"/>
+  <g fill="#e8f3f5" font-family="Arial,sans-serif">
+    <text x="26" y="42" font-size="16" fill="#8fa5b5" letter-spacing="2">PRODUCT LOOP</text>
+    <text x="26" y="82" font-size="22" font-weight="700">PLAN → ACT</text>
+    <text x="26" y="116" font-size="22" font-weight="700">RECORD → REVIEW</text>
+  </g>
+  <circle cx="267" cy="32" r="7" fill="#84cc16"/>
+</g>
+<text x="88" y="592" fill="#6f8798" font-family="Arial,sans-serif" font-size="18">github.com/kian-irani/trader-apk-project</text>
+</svg>
