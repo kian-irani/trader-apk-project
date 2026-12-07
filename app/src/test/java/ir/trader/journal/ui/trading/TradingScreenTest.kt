@@ -11,6 +11,7 @@ import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertEquals
+import java.util.concurrent.atomic.AtomicReference
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -69,8 +70,8 @@ class TradingScreenTest {
             capturedAtEpochMillis = 1_800_000_000_010L,
             reviewed = false,
         )
-        var reviewedId: String? = null
-        var discardedId: String? = null
+        val reviewedId = AtomicReference<String?>(null)
+        val discardedId = AtomicReference<String?>(null)
         compose.setContent {
             TraderJournalTheme {
                 TradingScreen(
@@ -80,17 +81,17 @@ class TradingScreenTest {
                     onSaveTrade = {},
                     onDeleteTrade = {},
                     pendingNotifications = listOf(notification),
-                    onReviewNotification = { reviewedId = it },
-                    onDiscardNotification = { discardedId = it },
+                    onReviewNotification = { reviewedId.set(it) },
+                    onDiscardNotification = { discardedId.set(it) },
                 )
             }
         }
         compose.onNodeWithText("XAUUSD • خرید • DEAL").fetchSemanticsNode()
         compose.onNodeWithText("اصلاح اطلاعات").fetchSemanticsNode()
         compose.onNodeWithText("بررسی شد").performClick()
-        compose.runOnIdle { assertEquals("inbox-1", reviewedId) }
+        compose.runOnIdle { assertEquals("inbox-1", reviewedId.get()) }
         compose.onNodeWithText("حذف").performClick()
-        compose.runOnIdle { assertEquals("inbox-1", discardedId) }
+        compose.runOnIdle { assertEquals("inbox-1", discardedId.get()) }
     }
 
 }
