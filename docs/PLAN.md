@@ -1,8 +1,8 @@
-> **Current execution note (2026-12-07):** UX-00…UX-07 remain sequenced before NATIVE-10…15. PRs #91/#92/#93/#95/#96/#97 are merged; last integrated implementation SHA is `78892d7d47df5f5bab1ee2d56556a7b49da6145c`. Licensed Vazirmatn/Inter, Compose screenshot capture, HardcodedText lint error and Native package-boundary checks are integrated. Committed golden PNG baselines/diff verification and visual QA remain open. See [STATUS.md](STATUS.md) for the single live status snapshot.
+> **Current execution note (2026-12-07):** UX-00…UX-07 remain sequenced before NATIVE-10…15. PRs #91/#92/#93/#95/#96/#97/#98/#101 are merged; last integrated implementation SHA is `eed383536924105e950590601306472203516675`. Licensed local fonts, Compose screenshot tests, committed golden PNGs with CI verification, HardcodedText lint error and Native package-boundary checks are integrated. UX-00's remaining acceptance is final visual QA. See [STATUS.md](STATUS.md) for the single live status snapshot.
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
-> **وضعیت مرجع — 2026-12-07:** آخرین کامیت ادغام‌شده پیاده‌سازی `main` برابر `78892d7d47df5f5bab1ee2d56556a7b49da6145c` است. PRهای #91، #92، #93، #95، #96 و #97 ادغام شده‌اند. فونت‌های محلی، زیرساخت Screenshot، خطای HardcodedText در Lint و کنترل مرز وابستگی‌های معماری فعال‌اند. Golden PNG و Pixel-Diff Verification و Visual QA باقی‌اند. وضعیت دقیق در [STATUS.md](STATUS.md) نگهداری می‌شود.
+> **وضعیت مرجع — 2026-12-07:** آخرین کامیت ادغام‌شده پیاده‌سازی `main` برابر `eed383536924105e950590601306472203516675` است. PRهای #91، #92، #93، #95، #96، #97، #98 و #101 ادغام شده‌اند. Golden PNGهای Onboarding/Light و Settings/Dark در مخزن ثبت شده‌اند و Verify در CI، Build و Preview فعال است. HardcodedText Lint و Architecture Gate نیز فعال‌اند. تنها بخش اصلی باقی‌مانده در UX-00، Visual QA نهایی است. وضعیت دقیق در [STATUS.md](STATUS.md) نگهداری می‌شود.
 
 ## تصمیم قطعی محصول — 2026-12-06
 
@@ -1162,13 +1162,12 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 
 
 
-## Latest checkpoint — UX-00 quality gates (2026-12-07)
+## Latest checkpoint — UX-00 golden baselines (2026-12-07)
 
-- Last integrated implementation SHA: `78892d7d47df5f5bab1ee2d56556a7b49da6145c` (PR #97).
-- PR #97 exact-head Android CI, CodeQL, documentation links, Dependency Review and artwork export all passed.
-- HardcodedText Lint is now an error. The latest lint report before this change had no HardcodedText findings, so no suppression/baseline was required.
-- The Native architecture validator runs in shared workflow validation: domain is platform/UI/data independent; data cannot depend on UI; UI cannot reach into data persistence/repository/backup internals.
-- `NativeReminderBootReceiver` now validates the four manifest-declared broadcast actions before starting asynchronous work; the obsolete API-26 NotificationChannel guard was removed.
-- PR #96 documentation synchronization merged; post-merge CI and CodeQL on SHA `5c4389e29edaced988f67960dc5276cfb7a43b34` passed.
-- Post-merge Android CI [47867311858](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311858) and CodeQL [47867311908](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311908) on main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` both passed.
-- Remaining UX-00 work: commit reviewed golden PNG baselines, enable Roborazzi diff verification, complete visual QA. Keep PR #90/MT5 listener disabled until consent and review/edit/discard privacy gates pass.
+- Last integrated implementation SHA: `eed383536924105e950590601306472203516675` (PR #101).
+- Two Roborazzi golden PNGs are committed: Persian onboarding/light and Settings/dark.
+- Dedicated workflow [47869379834](https://github.com/kian-irani/trader-apk-project/actions/runs/47869379834) successfully recorded the PNGs, committed them, and ran post-commit verification.
+- Android CI, build and preview workflows now pass `-Proborazzi.test.verify=true` to unit tests; the shared workflow validator requires this flag.
+- PR #101 exact-head Android CI, CodeQL, docs links, Dependency Review and artwork export all passed.
+- Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246836) and CodeQL [47871246826](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246826) on main SHA `eed383536924105e950590601306472203516675` were queued/in progress at last check.
+- Remaining UX-00 work: final visual QA; then start UX-01. Keep PR #90/MT5 listener disabled until consent and review/edit/discard privacy gates pass.

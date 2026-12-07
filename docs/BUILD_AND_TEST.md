@@ -1,12 +1,12 @@
-## Current validation state — UX-00 quality gates (2026-12-07)
+## Current validation state — UX-00 golden screenshot verification (2026-12-07)
 
-- Last integrated implementation SHA: `78892d7d47df5f5bab1ee2d56556a7b49da6145c` (PR #97 merge).
+- Last integrated implementation SHA: `eed383536924105e950590601306472203516675` (PR #101 merge).
 - PRs #91/#92/#93/#95/#96/#97 merged: Native window/splash foundation, repository documentation governance, local licensed Vazirmatn/Inter typography, Compose screenshot capture, HardcodedText lint error and Native architecture dependency gate.
-- PR #97 exact-head Android CI [47866269350](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269350), CodeQL [47866269416](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269416), documentation links [47866269886](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269886), Dependency Review [47866269278](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269278) and artwork export [47866269519](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269519) passed.
-- Screenshot capture produced two real Compose PNG renders (Persian onboarding/light and Settings/dark). They are currently uploaded as workflow review artifacts; committed golden baselines and pixel-diff verification are still pending.
+- PR #101 exact-head Android CI [47870411619](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411619), CodeQL [47870411635](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411635), documentation links [47870411770](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411770), Dependency Review [47870411845](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411845), artwork export [47870411547](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411547) and baseline record/verify workflow [47870398269](https://github.com/kian-irani/trader-apk-project/actions/runs/47870398269) passed.
+- Two real Compose PNG golden baselines are committed under `app/src/screenshots/`; the dedicated record/commit/verify workflow passed.
 - Post-merge Android CI [47867311858](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311858) and CodeQL [47867311908](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311908) on main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` passed.
-- Current Android gate: `./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace`; `HardcodedText` is an error in the Android Lint configuration.
-- Screenshot recording: `./gradlew --no-daemon :app:recordRoborazziDebug --stacktrace`; workflow: `.github/workflows/screenshot-record.yml`.
+- Current Android gate: `./gradlew --no-daemon -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug --stacktrace`; `HardcodedText` is an error in the Android Lint configuration.
+- Screenshot recording: `./gradlew --no-daemon :app:recordRoborazziDebug --stacktrace`; verification uses `-Proborazzi.test.verify=true`. Workflows: `.github/workflows/screenshot-record.yml` and `.github/workflows/screenshot-baseline-commit.yml`.
 - Architecture gate: `scripts/validate-native-architecture.py`, invoked by `scripts/validate-android-workflows.py` in the shared CI/build/preview validation path.
 - Shared legacy scripts: `bash scripts/check-legacy-js-syntax.sh` and `bash scripts/test-legacy-js.sh`.
 - Android workflows use the committed Gradle Wrapper 8.14.8 and Android SDK 36.
