@@ -87,6 +87,8 @@ interface HabitDao {
     fun observeHabits(includeArchived: Boolean): Flow<List<HabitEntity>>
     @Query("SELECT * FROM habit_logs WHERE habitId = :habitId ORDER BY dateEpochDay DESC")
     fun observeLogs(habitId: String): Flow<List<HabitLogEntity>>
+    @Query("SELECT * FROM habit_logs WHERE dateEpochDay = :dateEpochDay")
+    fun observeLogsForDate(dateEpochDay: Long): Flow<List<HabitLogEntity>>
     @Upsert suspend fun upsertHabit(habit: HabitEntity)
     @Upsert suspend fun upsertLog(log: HabitLogEntity)
     @Query("DELETE FROM habits WHERE id = :habitId")
