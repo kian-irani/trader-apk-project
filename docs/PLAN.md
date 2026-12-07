@@ -1171,3 +1171,14 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - PR #101 exact-head Android CI, CodeQL, docs links, Dependency Review and artwork export all passed.
 - Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246836) and CodeQL [47871246826](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246826) on main SHA `eed383536924105e950590601306472203516675` both passed.
 - Remaining UX-00 work: final visual QA; then start UX-01. Keep PR #90/MT5 listener disabled until consent and review/edit/discard privacy gates pass.
+
+
+## NATIVE-12 parallel foundation — 2026-12-07
+
+### NATIVE12-01 — Deterministic trade analytics domain | P1
+- [x] Add closed/open/scored/unscored trade counts, wins/losses/breakeven and win-rate calculations.
+- [x] Add gross profit/loss, net P/L, profit factor, expectancy, average win/loss and best/worst trade metrics.
+- [x] Add chronological maximum absolute P/L drawdown and average realized-R using the existing risk calculator.
+- [x] Add tests for empty/unscored data, win/loss/breakeven, drawdown ordering and valid R calculations.
+- [x] Use only explicit recorded P/L and valid entry/SL/exit data; do not infer contract value, account balance, percentage drawdown or position sizing.
+- [ ] Integrate analytics into the Native Reports screen and validate exact-head Android CI, lint, Debug APK, architecture, CodeQL, documentation and dependency checks.
