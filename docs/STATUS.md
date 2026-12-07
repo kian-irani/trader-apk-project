@@ -2,7 +2,7 @@
 
 **Last integrated implementation SHA:** `eed383536924105e950590601306472203516675`  
 **Canonical integration branch:** `main`  
-**Last verified post-merge SHA:** `78892d7d47df5f5bab1ee2d56556a7b49da6145c`  
+**Last verified post-merge SHA:** `eed383536924105e950590601306472203516675`  
 **Active implementation PR:** none
 
 > This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
@@ -60,7 +60,7 @@ PR #97 exact-head Android CI [47866269350](https://github.com/kian-irani/trader-
 
 PR #101 exact-head Android CI, CodeQL, documentation links, Dependency Review and artwork export passed. The dedicated baseline workflow [47869379834](https://github.com/kian-irani/trader-apk-project/actions/runs/47869379834) passed all stages: render, commit, post-commit screenshot verification and artifact upload. The two PNGs are committed under `app/src/screenshots/`.
 
-Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246836) and CodeQL [47871246826](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246826) for main SHA `eed383536924105e950590601306472203516675` were queued/in progress at the last check; refresh before declaring post-merge integration verified.
+Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246836) and CodeQL [47871246826](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246826) for main SHA `eed383536924105e950590601306472203516675` both passed.
 
 ## Quality gates now enforced
 

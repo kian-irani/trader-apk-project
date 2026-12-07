@@ -1169,5 +1169,5 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - Dedicated workflow [47869379834](https://github.com/kian-irani/trader-apk-project/actions/runs/47869379834) successfully recorded the PNGs, committed them, and ran post-commit verification.
 - Android CI, build and preview workflows now pass `-Proborazzi.test.verify=true` to unit tests; the shared workflow validator requires this flag.
 - PR #101 exact-head Android CI, CodeQL, docs links, Dependency Review and artwork export all passed.
-- Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246836) and CodeQL [47871246826](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246826) on main SHA `eed383536924105e950590601306472203516675` were queued/in progress at last check.
+- Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246836) and CodeQL [47871246826](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246826) on main SHA `eed383536924105e950590601306472203516675` both passed.
 - Remaining UX-00 work: final visual QA; then start UX-01. Keep PR #90/MT5 listener disabled until consent and review/edit/discard privacy gates pass.
