@@ -60,7 +60,7 @@ fun TradingReportsScreen(
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("گزارش عملکرد معاملات", style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    "تحلیل فقط بر اساس معاملات ثبت‌شده و مقادیر سود/زیان صریح است؛ موجودی حساب، ارز گزارش و داده کارگزار حدس زده نمی‌شود.",
+                    "اعداد مالی فقط وقتی قابل تفسیرند که معاملات انتخاب‌شده متعلق به یک حساب و یک ارز گزارش باشند. این دو مشخصه در رکورد فعلی ذخیره نمی‌شوند؛ بنابراین برنامه آن‌ها را حدس نمی‌زند.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
