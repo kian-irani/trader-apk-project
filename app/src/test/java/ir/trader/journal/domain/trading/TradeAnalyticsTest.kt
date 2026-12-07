@@ -1,0 +1,83 @@
+package ir.trader.journal.domain.trading
+
+import ir.trader.journal.domain.model.TradeDirection
+import ir.trader.journal.domain.model.TradeRecord
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class TradeAnalyticsTest {
+    @Test fun summarizesWinsLossesBreakevenAndAbsoluteDrawdown() {
+        val trades = listOf(
+            trade("win", 100.0, closedAt = 10L),
+            trade("loss", -50.0, closedAt = 20L),
+            trade("flat", 0.0, closedAt = 30L),
+            openTrade("open"),
+        )
+        val summary = TradeAnalytics.summarize(trades)
+
+        assertEquals(1, summary.openTradeCount)
+        assertEquals(3, summary.closedTradeCount)
+        assertEquals(3, summary.scoredTradeCount)
+        assertEquals(1, summary.wins)
+        assertEquals(1, summary.losses)
+        assertEquals(1, summary.breakeven)
+        assertEquals(100.0 / 3.0, summary.winRatePercent!!, 0.000001)
+        assertEquals(100.0, summary.grossProfit, 0.000001)
+        assertEquals(50.0, summary.grossLoss, 0.000001)
+        assertEquals(50.0, summary.netProfit, 0.000001)
+        assertEquals(2.0, summary.profitFactor!!, 0.000001)
+        assertEquals(50.0 / 3.0, summary.expectancyPerTrade!!, 0.000001)
+        assertEquals(100.0, summary.averageWin!!, 0.000001)
+        assertEquals(-50.0, summary.averageLoss!!, 0.000001)
+        assertEquals(50.0, summary.maximumDrawdown, 0.000001)
+        assertEquals(100.0, summary.bestTradeProfitLoss!!, 0.000001)
+        assertEquals(-50.0, summary.worstTradeProfitLoss!!, 0.000001)
+    }
+
+    @Test fun separatesUnscoredClosedTradesAndDoesNotInventProfitFactor() {
+        val summary = TradeAnalytics.summarize(
+            listOf(
+                TradeRecord(
+                    id = "unscored", symbol = "XAUUSD", direction = TradeDirection.BUY,
+                    entryPrice = 2000.0, exitPrice = 2010.0, openedAtEpochMillis = 1L,
+                    closedAtEpochMillis = 2L, profitLoss = null,
+                ),
+                openTrade("open"),
+            ),
+        )
+        assertEquals(1, summary.openTradeCount)
+        assertEquals(1, summary.closedTradeCount)
+        assertEquals(0, summary.scoredTradeCount)
+        assertEquals(1, summary.unscoredClosedTradeCount)
+        assertNull(summary.winRatePercent)
+        assertNull(summary.profitFactor)
+        assertNull(summary.expectancyPerTrade)
+        assertEquals(0.0, summary.maximumDrawdown, 0.0)
+    }
+
+    @Test fun averageRealizedRUsesOnlyTradesWithValidStopRisk() {
+        val buy = TradeRecord(
+            id = "buy", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 100.0, stopLoss = 90.0, exitPrice = 110.0,
+            openedAtEpochMillis = 1L, closedAtEpochMillis = 2L, profitLoss = 20.0,
+        )
+        val sell = TradeRecord(
+            id = "sell", symbol = "EURUSD", direction = TradeDirection.SELL,
+            entryPrice = 100.0, stopLoss = 110.0, exitPrice = 90.0,
+            openedAtEpochMillis = 3L, closedAtEpochMillis = 4L, profitLoss = 10.0,
+        )
+        assertEquals(1.0, TradeAnalytics.summarize(listOf(buy, sell)).averageRealizedR!!, 0.000001)
+    }
+
+    private fun trade(id: String, pnl: Double, closedAt: Long) = TradeRecord(
+        id = id, symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2000.0,
+        exitPrice = 2001.0, openedAtEpochMillis = closedAt - 1, closedAtEpochMillis = closedAt,
+        profitLoss = pnl,
+    )
+
+    private fun openTrade(id: String) = TradeRecord(
+        id = id, symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2000.0,
+        openedAtEpochMillis = 100L,
+    )
+}

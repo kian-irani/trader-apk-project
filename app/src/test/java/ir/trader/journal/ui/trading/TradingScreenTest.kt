@@ -34,4 +34,16 @@ class TradingScreenTest {
         compose.onNodeWithText("XAUUSD • خرید").fetchSemanticsNode()
         compose.onNodeWithText("ریسک قیمتی: 10  |  نسبت سود به ریسک: 2.00").fetchSemanticsNode()
     }
+    
+    @Test fun tradeCardsKeepFinancialValuesInStableLtrFormat() {
+        val trade = TradeRecord(
+            symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2650.5,
+            stopLoss = 2640.0, takeProfit = 2670.0, openedAtEpochMillis = 1,
+        )
+        compose.setContent {
+            TraderJournalTheme { TradingScreen(listOf(trade), "XAUUSD", false, {}, {}) }
+        }
+        compose.onNodeWithText("ورود: 2,650.5  |  حد ضرر: 2,640  |  هدف: 2,670").fetchSemanticsNode()
+    }
+    
 }

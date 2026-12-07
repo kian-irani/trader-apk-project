@@ -1,17 +1,22 @@
-## Current validation state — UX-01 consolidated AMOLED delivery (2026-12-07)
+## Current validation state — consolidated integration PR #116 (2026-12-07)
 
-- Last integrated implementation SHA: `001d188b0d72f5dadb7d0f324b08fde1b67adcfd` (PR #102 docs merge; Android CI and CodeQL passed).
-- PRs #91/#92/#93/#95/#96/#97 merged: Native window/splash foundation, repository documentation governance, local licensed Vazirmatn/Inter typography, Compose screenshot capture, HardcodedText lint error and Native architecture dependency gate.
-- PR #101 exact-head Android CI [47870411619](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411619), CodeQL [47870411635](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411635), documentation links [47870411770](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411770), Dependency Review [47870411845](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411845), artwork export [47870411547](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411547) and baseline record/verify workflow [47870398269](https://github.com/kian-irani/trader-apk-project/actions/runs/47870398269) passed.
-- Two real Compose PNG golden baselines are committed under `app/src/screenshots/`; UX-00 record/commit/verify workflow [47875071037](https://github.com/kian-irani/trader-apk-project/actions/runs/47875071037) passed. UX-01 Settings baseline was regenerated on the combined semantic-palette + persisted-AMOLED head; dedicated workflow [47876450787](https://github.com/kian-irani/trader-apk-project/actions/runs/47876450787) passed render, commit and post-commit verification.
-- Post-merge Android CI [47867311858](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311858) and CodeQL [47867311908](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311908) on main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` passed.
-- Current Android gate: `./gradlew --no-daemon -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug --stacktrace`; `HardcodedText` is an error in the Android Lint configuration.
-- Screenshot recording: `./gradlew --no-daemon :app:recordRoborazziDebug --stacktrace`; verification uses `-Proborazzi.test.verify=true`. Workflows: `.github/workflows/screenshot-record.yml` and `.github/workflows/screenshot-baseline-commit.yml`.
-- Architecture gate: `scripts/validate-native-architecture.py`, invoked by `scripts/validate-android-workflows.py` in the shared CI/build/preview validation path.
-- Shared legacy scripts: `bash scripts/check-legacy-js-syntax.sh` and `bash scripts/test-legacy-js.sh`.
-- Android workflows use the committed Gradle Wrapper 8.14.8 and Android SDK 36.
-- No Native public preview, production-signed release or physical-device QA is claimed.
+- Canonical main before this documentation update: 53b28616c994c13f37234662c05af1eb1c55e3d2; PR #115 restored UX-02 module registry and tests, with exact-head required checks passing.
+- Active integration PR: [#116](https://github.com/kian-irani/trader-apk-project/pull/116), branch integration/ux-05-07-native-12; pre-documentation head 5b41ea2567319eb38ad6ed6ad9f02ca99b6e6bdc.
+- On that pre-documentation head, Android CI [47889799088](https://github.com/kian-irani/trader-apk-project/actions/runs/47889799088), CodeQL [47889799096](https://github.com/kian-irani/trader-apk-project/actions/runs/47889799096), Documentation Link Check [47889799098](https://github.com/kian-irani/trader-apk-project/actions/runs/47889799098), Dependency Review [47889799163](https://github.com/kian-irani/trader-apk-project/actions/runs/47889799163) and artwork export [47889799185](https://github.com/kian-irani/trader-apk-project/actions/runs/47889799185) completed successfully. These results do not validate a later documentation commit; exact-head checks must rerun.
+- Current Android gate: ./gradlew --no-daemon -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug --stacktrace; HardcodedText remains a Lint error.
+- No Native public preview, production-signed release, Play Store release or physical-device QA is claimed.
 
+## Root-cause-first failure protocol
+
+Before fixing a failure, capture exact SHA, workflow/run, job, step, command and first causal exception. Classify source/test/schema/configuration/toolchain/dependency/infrastructure/permission/timeout/flaky/visual-baseline failures; separate primary causes from cascading red jobs. Reproduce with the narrowest relevant command, compare against the last known-good environment and write an evidence-backed hypothesis. Fix the cause and add regression coverage. Never disable tests, weaken assertions, hand-edit generated Room JSON, randomly upgrade toolchains, blindly clear caches, repeatedly run clean builds or retry without changing the cause. Re-run the narrow proof first, then directly affected checks and required PR gates on the final exact SHA. Queued, skipped and stale-SHA checks are not PASS. If infrastructure is at fault, record it separately from source defects.
+
+## Parallel phase and integration protocol
+
+Give each workstream disjoint file/module ownership and explicit dependencies. Branch from one verified main checkpoint; avoid shared-file edits and unstable stacked branches. Parallelize independent inspection/light checks, but serialize conflicting writes, commits on the same ref, ref updates and merges. Do not run multiple resource-heavy builds concurrently without a reason. The integrator must start from latest main, transplant only intended changed paths, preserve unrelated files, review additions/modifications/deletions and never apply stale branch trees or stale docs wholesale. Validate one final combined head; any head change invalidates earlier checks.
+
+## Minimum coding and review discipline
+
+Inspect callers, contracts, lifecycle, state, persistence, permissions and data impact before editing. Keep changes minimal and coherent; add regression tests for bug fixes; validate success, error, empty, permission-denied, duplicate/incomplete and boundary states as relevant. Keep domain logic testable, errors visible/recoverable, logs free of sensitive data and UI strings localized. Schema changes require Room-generated snapshots, migrations and data-preservation tests. Do not call placeholders or disabled tests complete.
 # Build and Test Baseline
 
 ## Compose screenshot capture — UX-00

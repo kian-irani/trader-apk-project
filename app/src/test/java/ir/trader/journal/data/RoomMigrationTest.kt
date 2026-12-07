@@ -48,7 +48,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val room = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3)
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4)
             .allowMainThreadQueries()
             .build()
         try {
@@ -67,7 +67,7 @@ class RoomMigrationTest {
             assertTrue(tables.containsAll(setOf(
                 "workout_plans", "workout_sessions", "exercise_sets",
                 "hydration_entries", "nutrition_entries", "focus_sessions",
-                "calendar_events", "finance_transactions",
+                "calendar_events", "finance_transactions", "mt5_notification_inbox",
             )))
         } finally {
             room.close()

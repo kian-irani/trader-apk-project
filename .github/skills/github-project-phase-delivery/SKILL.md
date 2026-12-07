@@ -102,3 +102,10 @@ Select validation from changed paths, behavior and risk. Documentation-only chan
 - After failure, inspect job/step/log, classify root cause, fix it, then run only the proof needed.
 - Required PR checks and branch protection are not waived.
 - Record command/workflow, exact SHA, run ID and PASS/FAIL/SKIPPED. Skipped is never PASS.
+
+
+## 2026-12-07 root-cause and parallel-delivery enforcement
+
+Failure handling is evidence-led: capture exact SHA/run/job/step and first causal exception; classify the failure; separate primary cause from cascades; reproduce narrowly; state a falsifiable hypothesis; fix the root cause and add regression protection. Do not silence tests/lint, weaken assertions, hand-edit Room snapshots, randomly change toolchains, blindly clear caches or retry without changing the cause. Infrastructure failures are not code defects. Validate the narrow proof first and required gates on the final exact head; queued/skipped/stale-head checks never count as PASS.
+
+Parallel phases must have disjoint file ownership and explicit dependencies. Parallelize independent inspection only; serialize conflicting edits, commits/ref updates and merges. A single integrator reconciles intended paths onto latest verified main, checks the complete added/modified/deleted path list, preserves unrelated content and runs all required checks on the final combined SHA.

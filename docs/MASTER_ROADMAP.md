@@ -1,7 +1,7 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
-> **Current execution snapshot — 2026-12-07:** Main is at `001d188b0d72f5dadb7d0f324b08fde1b67adcfd`; post-merge Android CI and CodeQL passed. UX-00 screenshot baselines and CI pixel-diff verification are integrated; final visual QA remains open. UX-01 is in progress on the consolidated `fix/ux01-amoled-baseline` branch: semantic Light/Dark/AMOLED Material 3 palettes, WCAG contrast tests, persisted AMOLED Settings selection and localized labels are combined. PR #103's exact-head failure was a stale Roborazzi `settingsPersianDark` baseline (84 tests, one failed); baseline render/commit/verify passed on the combined implementation in workflow [47876450787](https://github.com/kian-irani/trader-apk-project/actions/runs/47876450787). UX-02…UX-07 remain queued in parallelizable workstreams; NATIVE-10…15 remain scheduled after UX-07. No Native public preview, production-signed APK or physical-device QA is claimed. The detailed, authoritative milestone table and safety gates are in [STATUS.md](STATUS.md). Older execution notes are historical and superseded where they conflict with this snapshot.
+> **Current execution snapshot — 2026-12-07:** Main is at `53b28616c994c13f37234662c05af1eb1c55e3d2`; PR #115 restored UX-02 module registry and tests with all exact-head checks passing. Integration PR [#116](https://github.com/kian-irani/trader-apk-project/pull/116) consolidates UX-04…UX-07 and NATIVE-10…12 on top of current main, including MT5 parser/inbox, Room schema snapshots, encrypted backup foundation and deterministic analytics. All required workflows on the pre-documentation PR head `5b41ea2567319eb38ad6ed6ad9f02ca99b6e6bdc` passed; subsequent documentation/status synchronization has advanced the branch beyond that checkpoint; the live PR head requires fresh exact-head checks. MT5 listener remains disabled pending consent/privacy gates. No public preview, production-signed APK or physical-device QA is claimed.
 
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
@@ -17,6 +17,10 @@
 این سند مرجع جامع دامنه، معماری هدف، فازها و معیارهای پذیرش است. وضعیت تیک‌ها و اجرای روزانه در [PLAN.md](PLAN.md) نگهداری می‌شود.
 
 ---
+
+## 0. Engineering execution and failure prevention
+
+All milestones follow the root-cause-first engineering protocol in [AGENTS.md](../AGENTS.md), [Agent Operations](AGENT_OPERATIONS.md), the [delivery Skill](../.github/skills/github-project-phase-delivery/SKILL.md) and [Build/Test guide](BUILD_AND_TEST.md). A failed check is investigated from its exact SHA, run, job, step and first causal log entry; cascading failures are not misreported as independent defects. Fixes require regression protection, generated Room schemas are never hand-edited, and no test is weakened to obtain a green build. Parallel phases require disjoint file ownership and are integrated by one owner onto latest verified main; conflicting writes and merges are serialized. Only exact-head required checks establish merge readiness.
 
 ## 1. مأموریت و تعریف محصول
 

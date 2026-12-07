@@ -1,8 +1,8 @@
-> **Current execution note (2026-12-07):** UX-00…UX-07 remain sequenced before NATIVE-10…15. PRs #91/#92/#93/#95/#96/#97/#98/#101 are merged; last integrated implementation SHA is `eed383536924105e950590601306472203516675`. Licensed local fonts, Compose screenshot tests, committed golden PNGs with CI verification, HardcodedText lint error and Native package-boundary checks are integrated. UX-00's remaining acceptance is final visual QA. See [STATUS.md](STATUS.md) for the single live status snapshot.
+> **Current execution note (2026-12-07):** Canonical main is 53b28616c994c13f37234662c05af1eb1c55e3d2; PR #115 restored UX-02 registry/tests and passed its required checks. PR [#116](https://github.com/kian-irani/trader-apk-project/pull/116) consolidates UX-04…UX-07 and NATIVE-10…12 on branch integration/ux-05-07-native-12. Its pre-documentation head 5b41ea2567319eb38ad6ed6ad9f02ca99b6e6bdc passed Android CI, CodeQL, documentation links, Dependency Review and artwork export; a new documentation commit requires fresh exact-head checks. See [STATUS.md](STATUS.md) for the live checkpoint.
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
-> **وضعیت مرجع — 2026-12-07:** آخرین کامیت ادغام‌شده پیاده‌سازی `main` برابر `eed383536924105e950590601306472203516675` است. PRهای #91، #92، #93، #95، #96، #97، #98 و #101 ادغام شده‌اند. Golden PNGهای Onboarding/Light و Settings/Dark در مخزن ثبت شده‌اند و Verify در CI، Build و Preview فعال است. HardcodedText Lint و Architecture Gate نیز فعال‌اند. تنها بخش اصلی باقی‌مانده در UX-00، Visual QA نهایی است. وضعیت دقیق در [STATUS.md](STATUS.md) نگهداری می‌شود.
+> **وضعیت مرجع — 2026-12-07:** آخرین main برابر `53b28616c994c13f37234662c05af1eb1c55e3d2` است و PR #115 رجیستری ماژول UX-02 و تست‌های آن را با Checkهای لازم موفق بازیابی کرده است. PR #116 در شاخه `integration/ux-05-07-native-12` شامل تغییرات UX-04…UX-07 و NATIVE-10…12 است. آخرین checkpoint ثبت‌شده پیش از همگام‌سازی نهایی وضعیت `83f8854728f4cdb52459dffb90a00de2bb33b5d3` است؛ head زنده PR #116 مرجع نهایی است و Checkهای headهای قبلی پس از تغییر محتوا معتبر نیستند. وضعیت جاری در [STATUS.md](STATUS.md) ثبت می‌شود.
 
 ## تصمیم قطعی محصول — 2026-12-06
 
@@ -1211,3 +1211,36 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [ ] Follow-up: add Health Connect read-only status/consent flow after reviewing current sleep-sync implementation and permissions API.
 
 **Branching:** this UX-03 branch is stacked on the UX-01 consolidated theme branch to avoid parallel edits to `OnboardingSettingsScreens.kt`; merge UX-01 first, then retarget UX-03 to main.
+
+## Consolidated integration checkpoint — 2026-12-07
+
+- [x] UX-05 trade-entry numeric formatting and screen regression coverage imported from reviewed PR #107.
+- [x] UX-04/UX-06/UX-07 dashboard progress ring, daily timeline and accessibility semantics imported from reviewed PR #112.
+- [x] NATIVE-12 deterministic trade analytics and unit tests imported from reviewed PR #113.
+- [x] Preserve AppModuleRegistry and its tests from main; obsolete stacked-branch deletions intentionally excluded.
+- [ ] Exact-head Android unit tests, lint, Debug APK, Room schema, architecture, CodeQL, dependency and documentation checks.
+- [ ] Review combined UX and analytics behavior before merging to main.
+
+**Integration note:** individually green PRs were transplanted onto current main after module registry recovery. Source/test changes are retained; stale registry deletions and stale plan snapshots are excluded.
+
+## NATIVE-10 / NATIVE-11 integration checkpoint — 2026-12-07
+
+- [x] Import conservative MT5 notification parser and durable inbox repository from reviewed PR #108 / #114.
+- [x] Import encrypted backup foundation and encryption tests from reviewed PR #114.
+- [x] Preserve Room schema snapshots 3 and 4, migration tests and schema recording workflow.
+- [x] Retain the corrected Room schema validator diagnostic; do not hand-edit generated schema JSON.
+- [ ] Validate the combined UX + Native implementation on this exact head before merge.
+- [ ] Keep MT5 listener disabled/fail-closed until explicit consent, redaction, retention, deduplication and delete controls are complete.
+
+
+
+## ENG-01 — به‌روزرسانی دستورالعمل‌های مهندسی و مدیریت خطا | P0
+
+- [x] ثبت پروتکل ریشه‌یابی خطا در AGENTS، Skill، Agent Operations، Master Project Instructions و Build/Test.
+- [x] الزام ثبت SHA/Run/Job/Step و نخستین خطای علّی؛ تفکیک خطای اصلی از خطاهای زنجیره‌ای و طبقه‌بندی کد/تست/Schema/Toolchain/زیرساخت.
+- [x] تعریف اصلاح ریشه‌ای همراه Regression Test؛ منع خاموش‌کردن تست، تضعیف Assertion، دستکاری دستی Room schema، پاک‌سازی کورکورانه Cache و Retry بی‌دلیل.
+- [x] تعریف اجرای موازی بر پایه مالکیت فایل، جلوگیری از ویرایش هم‌زمان فایل مشترک، Integration از آخرین main و بررسی دقیق فایل‌های حذف/اضافه/تغییر.
+- [x] تعریف اعتبارسنجی حداقلی مبتنی بر ریسک و الزام اجرای Gateهای PR روی آخرین SHA.
+- [x] بازخوانی فایل‌های Commit‌شده و تطبیق وضعیت شاخه/PR؛ بررسی ساختار Markdown در فایل‌های تغییرکرده.
+- [ ] تأیید Documentation Link Check و سایر Checkهای لازم روی head نهایی PR #116.
+- **محدوده:** مستندات اجرایی؛ بدون تغییر کد برنامه یا ادعای اجرای Android Build.
