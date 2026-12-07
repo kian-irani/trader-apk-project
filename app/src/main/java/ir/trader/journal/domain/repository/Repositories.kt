@@ -28,3 +28,10 @@ interface TradeRepository {
     suspend fun saveTrade(trade: TradeRecord)
     suspend fun deleteTrade(tradeId: String)
 }
+interface ReminderRepository {
+    fun observeReminders(): Flow<List<Reminder>>
+    fun observeLogs(): Flow<List<ReminderLog>>
+    suspend fun saveReminder(reminder: Reminder)
+    suspend fun deleteReminder(reminderId: String)
+    suspend fun saveLog(log: ReminderLog)
+}
