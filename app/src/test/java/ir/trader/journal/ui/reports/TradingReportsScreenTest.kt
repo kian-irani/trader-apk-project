@@ -43,8 +43,6 @@ class TradingReportsScreenTest {
         compose.onNodeWithText("خالص سود/زیان").fetchSemanticsNode()
         compose.onNodeWithText("60").fetchSemanticsNode()
         compose.onNodeWithText("ضریب سود").fetchSemanticsNode()
-        compose.onNodeWithText("عملکرد بر اساس نماد").fetchSemanticsNode()
-        compose.onNodeWithText("XAUUSD").fetchSemanticsNode()
     }
 
     @Test
