@@ -35,6 +35,7 @@ import ir.trader.journal.ui.util.DateFormatter
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
