@@ -1281,14 +1281,6 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 ## Latest execution handoff — 2026-12-07
 
 - Completed: NATIVE-11 Wellness export consistency improvement (PR #119 merged). Full-app Room + DataStore backup/restore is still open.
-- In progress: NATIVE-13 accessibility localized progress semantics (PR #120). Validate exact PR head `934474f78042386830858f21c060b11f7e2d1a2f`; no merge until all required checks pass.
-- Next parallel work: continue NATIVE-10 consent/revocation/review lifecycle and NATIVE-13 accessibility/security audits on separate branches with disjoint paths. Keep Manifest, Room schema, app container, settings and navigation changes serialized.
-- Never enable `MtListener` before complete explicit opt-in, permission lifecycle/revocation, structured parsing, deduplication, redaction/retention and review/edit/delete UX.
-
-
-## Latest execution handoff — 2026-12-07
-
-- Completed: NATIVE-11 Wellness export consistency improvement (PR #119 merged). Full-app Room + DataStore backup/restore is still open.
-- In progress: NATIVE-13 accessibility localized progress semantics (PR #120). Validate exact PR head `934474f78042386830858f21c060b11f7e2d1a2f`; no merge until all required checks pass.
+- In progress: NATIVE-13 accessibility localized progress semantics (PR #120). Validate exact PR head `457fb6ea968228870ac3d5540d3842d97647ad07`; no merge until all required checks pass.
 - Next parallel work: continue NATIVE-10 consent/revocation/review lifecycle and NATIVE-13 accessibility/security audits on separate branches with disjoint paths. Keep Manifest, Room schema, app container, settings and navigation changes serialized.
 - Never enable `MtListener` before complete explicit opt-in, permission lifecycle/revocation, structured parsing, deduplication, redaction/retention and review/edit/delete UX.
