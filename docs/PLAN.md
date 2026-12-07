@@ -1193,3 +1193,14 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [x] Replace the nonexistent exportRoomSchema task with the supported KSP generation path :app:clean :app:kspDebugKotlin.
 - [x] Generate and commit the missing Room v3 snapshot; generate and commit Room v4 with the NATIVE-10 migration.
 - [x] Verify complete schema history 1..4 through workflow 47879593907.
+
+
+## NATIVE-11 parallel foundation — 2026-12-07
+
+### NATIVE11-01 — Authenticated backup encryption | P0
+- [x] Add versioned AES-256-GCM encryption with a random per-backup salt and nonce.
+- [x] Derive encryption keys with PBKDF2-HMAC-SHA256; enforce a minimum passphrase length and never persist the passphrase.
+- [x] Authenticate ciphertext and reject wrong passwords, tampering, malformed headers and truncated payloads.
+- [x] Add unit tests for randomized ciphertext, round-trip, wrong password, tampering and weak input.
+- [ ] Integrate with a unified app-wide snapshot covering planner, habits, sleep, wellness, personal finance, trade journal, settings and MT5 review inbox.
+- [ ] Add SAF import/export UX, restore preview, conflict policy and transactional restore tests before declaring NATIVE-11 complete.
