@@ -164,7 +164,7 @@ fun TradingScreen(
 
 @Composable
 private fun Mt5InboxEditDialog(
-    initial: Mt5NotificationInboxEntity,
+    initial: Mt5PendingNotification,
     onDismiss: () -> Unit,
     onSave: (Mt5NotificationEvent) -> Unit,
 ) {
