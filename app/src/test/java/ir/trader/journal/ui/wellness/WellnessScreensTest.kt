@@ -92,8 +92,8 @@ class WellnessScreensTest {
         composeRule.onNodeWithText("جلسه فعال: تمرین").fetchSemanticsNode()
         composeRule.onNodeWithTag("workout_add_set").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("ثبت حرکت").fetchSemanticsNode()
-        composeRule.onNodeWithText("نام حرکت").performTextInput("اسکوات")
+        composeRule.onNodeWithText("ثبت حرکت / ست").fetchSemanticsNode()
+        composeRule.onNodeWithTag("workout_exercise_name").performTextInput("اسکوات")
         composeRule.onNodeWithTag("workout_save_set").performClick()
         composeRule.runOnIdle {
             assertNotNull(savedSet)
