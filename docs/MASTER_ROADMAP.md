@@ -1,7 +1,7 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
-> **Current execution snapshot — 2026-12-07:** NATIVE-01 through NATIVE-09 are integrated into `main` (verified main SHA: `e9f658b4bf8c9f2ad73ddcaa8f381bba480c47a9`). By owner direction, UX-00…UX-07 are scheduled before NATIVE-10…15; NATIVE definitions and acceptance criteria are unchanged. UX-00 is active in PR #91. The initial PR head failed Android Lint on an API-26 compatibility issue; the PR is not green and must not be merged until a fresh exact-head CI run passes. NATIVE-10…15 remain open. No Native public preview, production-signed APK or physical-device QA is claimed. The detailed, authoritative milestone table and safety gates are in [STATUS.md](STATUS.md) and the dated execution snapshot at the end of this roadmap. Older execution notes below are historical and superseded where they conflict with this snapshot.
+> **Current execution snapshot — 2026-12-07:** UX-00…UX-07 are scheduled before NATIVE-10…15 by owner direction. PRs #91/#92/#93/#95/#96/#97/#98/#99 are merged; latest main merge SHA is `103ba894f41ed1ac5eddb0b129e5ba6117dd42f0` (PR #99 documentation-only). UX-00 remains open for reviewed golden baselines, pixel-diff verification and final visual QA. UX-01 is active on `ux/ux-01-semantic-design-system`; its first slice adds a persisted AMOLED-black Material 3 theme and Settings selection, with exact-head validation pending. NATIVE-10…15 remain sequenced after UX-07. No Native public preview, production-signed APK or physical-device QA is claimed. See [STATUS.md](STATUS.md) for the canonical live status.
 
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
