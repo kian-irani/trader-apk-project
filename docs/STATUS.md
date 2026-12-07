@@ -11,7 +11,7 @@ Last reviewed: 2026-12-07
   - Habits support create/edit, configurable unit/target, per-day progress and archive/reactivation.
   - Reminders use timezone-aware weekly recurrence, DataStore persistence, daily Done/Skipped history, AlarmManager scheduling, Done/Skip/Snooze notification actions and reboot/package-replacement/clock/timezone rescheduling.
 - NATIVE-06 exact-head PR CI passed Android unit/Compose tests, Android lint, Debug APK assembly, Room schema preflight, Native privacy guards, legacy JS regression, workflow consistency validation and actionlint.
-- Post-merge main CI and CodeQL were triggered; their final results must be checked on the latest main commit before declaring the integration pipeline fully green.
+- Post-merge main CI passed after rerun on the latest main documentation commit. CodeQL Java/Kotlin and JavaScript/TypeScript analyses also passed.
 - Room schema remains v1; NATIVE-06 did not add a Room migration. Sleep and habit data reuse existing Room entities/repositories; reminders use DataStore Preferences.
 - No INTERNET permission or cloud sync was added for Health Connect or reminders. The app reads sleep data only after user consent and rechecks permission before import.
 - Exact alarms are used only when Android reports special access; otherwise reminders use inexact allow-while-idle scheduling. No restricted USE_EXACT_ALARM permission is declared.
