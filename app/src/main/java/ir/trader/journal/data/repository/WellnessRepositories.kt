@@ -41,6 +41,7 @@ class RoomWorkoutRepository(private val dao: WorkoutDao) : WorkoutRepository {
 
     override suspend fun deletePlan(planId: String) { require(planId.isNotBlank()); dao.deletePlan(planId) }
     override suspend fun deleteSession(sessionId: String) { require(sessionId.isNotBlank()); dao.deleteSession(sessionId) }
+    override suspend fun deleteSet(setId: String) { require(setId.isNotBlank()); dao.deleteSet(setId) }
 }
 
 class RoomHydrationRepository(private val dao: HydrationDao) : HydrationRepository {
