@@ -310,5 +310,5 @@ object FullAppBackupCodec {
     private fun JSONObject.doubleOrNull(key: String): Double? = if (isNull(key)) null else getDouble(key)
 
     private inline fun <T> JSONArray.decodeItems(crossinline decode: JSONObject.() -> T): List<T> =
-        buildList { for (index in 0 until length()) add(getJSONObject(index).decode()) }
+        buildList { for (index in 0 until length()) add(decode(getJSONObject(index))) }
 }
