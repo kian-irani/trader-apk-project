@@ -1,10 +1,10 @@
 # Project status
 
-**Current main SHA:** `956be20429dd8ffc6b54e6b8be0c979438124899`  
+**Current main SHA:** `11d4a88bd7d63d52ac3156c4fdcd1780e443abb1`  
 **Canonical integration branch:** `main`  
-**Latest integration:** PR [#133](https://github.com/kian-irani/trader-apk-project/pull/133) merged successfully by squash; it adds the versioned full-app backup codec and encryption integration.  
-**Native 11 merged PRs:** [#131](https://github.com/kian-irani/trader-apk-project/pull/131), [#132](https://github.com/kian-irani/trader-apk-project/pull/132), [#133](https://github.com/kian-irani/trader-apk-project/pull/133); each passed exact-head CI, CodeQL, Dependency Review, documentation links and artwork export.  
-**Post-merge main verification:** Android CI [47914880190](https://github.com/kian-irani/trader-apk-project/actions/runs/47914880190) and CodeQL [47914880158](https://github.com/kian-irani/trader-apk-project/actions/runs/47914880158) were IN_PROGRESS at last check. Recheck before further integration.  
+**Latest integration:** PR [#130](https://github.com/kian-irani/trader-apk-project/pull/130) merged successfully by squash; it adds the Native MT5 notification listener and pending Inbox review UI.  
+**Native 11 merged PRs:** [#131](https://github.com/kian-irani/trader-apk-project/pull/131), [#132](https://github.com/kian-irani/trader-apk-project/pull/132), [#133](https://github.com/kian-irani/trader-apk-project/pull/133); all exact-head checks passed. PR #130 exact-head CI, CodeQL, Dependency Review, documentation links and artwork export also passed.  
+**Post-merge main verification:** Android CI [47916232013](https://github.com/kian-irani/trader-apk-project/actions/runs/47916232013) was pending and CodeQL [47916232104](https://github.com/kian-irani/trader-apk-project/actions/runs/47916232104) was in progress at last check.  
 **Latest Native preview:** [v0.7.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.2), unsigned Debug APK for testing only; source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`.
 
 > Current implementation status is evidence-based. Historical checkpoints later in this file are not the current status unless explicitly restated here.
@@ -23,7 +23,7 @@
 | Milestone | Status | Evidence / boundary |
 |---|---|---|
 | NATIVE-01…09 | DONE / integrated | NATIVE-09 merged through PR #75 |
-| NATIVE-10 | PARTIAL — PR #127 merged; PR #130 open | Repository transitions integrated; Native listener + consent/access + inbox UI implementation is in PR #130 and awaits exact-head CI/CodeQL; E2E permission/revocation and event-to-trade import remain open |
+| NATIVE-10 | PARTIAL — PRs #127 and #130 merged | Native listener, in-app consent, Android access status, exact package filtering, structured Room inbox, review/edit/discard UI and reviewed history integrated; user-confirmed TradeRecord import, E2E permission/revocation and physical-device QA remain open |
 | NATIVE-11 | PARTIAL — PRs #131–#133 merged | Reminder DataStore snapshots, all-15-table Room snapshot/transactional restore, versioned full-app JSON codec and AES-GCM/PBKDF2 codec integration are merged; SAF IO, restore preview, cross-store orchestration/rollback and device QA remain open |
 | NATIVE-12 | STAGED in PR #116 | Deterministic trade analytics and unit tests; account/currency scoping limitations documented |
 | NATIVE-13 | OPEN | Security, accessibility, performance and device QA |
@@ -206,3 +206,13 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 - NATIVE-10 PR #130 is open at head `62e46da46b2cbc9529c279a2e644687c90c926d4`; CI and CodeQL are still running. Earlier failures were traced to stale Settings assertions and asynchronous Compose callback assertions; both tests were corrected and a fresh exact-head run is pending.
 - Main Android CI and CodeQL are in progress on the exact main SHA. Do not treat either as green until completed.
 - UX-00…UX-07 remain partially integrated. The per-milestone UX exit criteria in [PLAN.md](PLAN.md) remain the source of truth.
+
+
+## Current session handoff — 2026-12-08 (after PR #130)
+
+- Main SHA: `11d4a88bd7d63d52ac3156c4fdcd1780e443abb1`.
+- PR #130 merged with all exact-head checks green: Android unit tests, Lint, Debug APK, CodeQL, Dependency Review, docs links and artwork export.
+- NATIVE-10 is still PARTIAL: no automatic TradeRecord import has been implemented; the next step is a user-confirmed open-trade or close-existing-trade workflow. End-to-end permission/revocation/process-restart and physical-device QA remain open.
+- NATIVE-11 PRs #131–#133 are merged. Full-app JSON/encryption and all-15-table Room snapshots exist; SAF file import/export, restore preview, cross-store crash recovery and device QA remain open.
+- Main CI was pending and CodeQL was running on the exact current main SHA. Recheck before any next merge or release.
+- UX-00…UX-07 remain partial; no UX phase is considered complete until its acceptance matrix in PLAN.md is closed.
