@@ -1171,3 +1171,14 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - PR #101 exact-head Android CI, CodeQL, docs links, Dependency Review and artwork export all passed.
 - Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246836) and CodeQL [47871246826](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246826) on main SHA `eed383536924105e950590601306472203516675` both passed.
 - Remaining UX-00 work: final visual QA; then start UX-01. Keep PR #90/MT5 listener disabled until consent and review/edit/discard privacy gates pass.
+
+
+## UX-02 parallel implementation checkpoint — 2026-12-07
+
+### UX02-01 — Typed module registry and dependency semantics | P0
+- [x] Add a domain-only registry of supported module IDs, categories, defaults and dependencies; localized labels remain in the UI layer.
+- [x] Add deterministic dependency closure when enabling a module.
+- [x] Add dependent-module hiding when disabling a prerequisite; persisted feature data is never deleted.
+- [x] Add unit tests for defaults, transitive dependency resolution, dependent hiding, independent modules and unknown-ID rejection.
+- [ ] Integrate the registry into onboarding/Settings and generated navigation in a follow-up UX-02 slice; this initial branch intentionally avoids the UX-01 Theme/Settings files to prevent concurrent edits.
+- [ ] Validate exact-head Android CI, lint, Debug APK, architecture, CodeQL, documentation and dependency checks before merge.
