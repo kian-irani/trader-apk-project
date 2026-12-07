@@ -140,6 +140,7 @@ private fun WorkoutSection(
     onSaveSet: (ExerciseSet) -> Unit,
 ) {
     var showPlanEditor by remember { mutableStateOf(false) }
+    var editingPlan by remember { mutableStateOf<WorkoutPlan?>(null) }
     var showSetEditor by remember { mutableStateOf(false) }
     var planTitle by remember { mutableStateOf("") }
     var planDescription by remember { mutableStateOf("") }
@@ -158,6 +159,12 @@ private fun WorkoutSection(
                 Text(plan.title, style = MaterialTheme.typography.titleMedium)
                 plan.description?.let { Text(it) }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = {
+                        editingPlan = plan
+                        planTitle = plan.title
+                        planDescription = plan.description.orEmpty()
+                        showPlanEditor = true
+                    }) { Text("ویرایش") }
                     TextButton(onClick = { onSavePlan(plan.copy(isActive = !plan.isActive)) }) {
                         Text(if (plan.isActive) "غیرفعال‌کردن" else "فعال‌کردن")
                     }
@@ -166,7 +173,7 @@ private fun WorkoutSection(
             }
         }
     }
-    Button(onClick = { showPlanEditor = true }, modifier = Modifier.fillMaxWidth().testTag("workout_add_plan")) {
+    Button(onClick = { editingPlan = null; planTitle = ""; planDescription = ""; showPlanEditor = true }, modifier = Modifier.fillMaxWidth().testTag("workout_add_plan")) {
         Text("افزودن برنامه تمرین")
     }
 
@@ -218,7 +225,7 @@ private fun WorkoutSection(
     if (showPlanEditor) {
         AlertDialog(
             onDismissRequest = { showPlanEditor = false },
-            title = { Text("برنامه تمرین جدید") },
+            title = { Text(if (editingPlan == null) "برنامه تمرین جدید" else "ویرایش برنامه تمرین") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(planTitle, { planTitle = it; editorError = null }, label = { Text("عنوان برنامه") }, modifier = Modifier.fillMaxWidth().testTag("workout_plan_title"))
@@ -231,7 +238,18 @@ private fun WorkoutSection(
                     if (planTitle.isBlank()) editorError = "عنوان برنامه الزامی است."
                     else {
                         val now = System.currentTimeMillis()
-                        onSavePlan(WorkoutPlan(title = planTitle.trim(), description = planDescription.trim().ifBlank { null }, createdAtEpochMillis = now))
+                        val existing = editingPlan
+                        onSavePlan(
+                            WorkoutPlan(
+                                id = existing?.id ?: UUID.randomUUID().toString(),
+                                title = planTitle.trim(),
+                                description = planDescription.trim().ifBlank { null },
+                                daysMask = existing?.daysMask ?: 127,
+                                isActive = existing?.isActive ?: true,
+                                createdAtEpochMillis = existing?.createdAtEpochMillis ?: now,
+                            ),
+                        )
+                        editingPlan = null
                         planTitle = ""
                         planDescription = ""
                         showPlanEditor = false
