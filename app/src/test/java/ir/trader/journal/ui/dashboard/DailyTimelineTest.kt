@@ -30,7 +30,10 @@ class DailyTimelineTest {
             TraderJournalTheme {
                 DailyTimeline(
                     tasks = listOf(later, earlier),
-                    statuses = listOf(DailyTaskStatus("earlier", date.toEpochDay(), DailyTaskState.DONE)),
+                    statuses = listOf(
+                        DailyTaskStatus("earlier", date.toEpochDay(), DailyTaskState.DONE),
+                        DailyTaskStatus("later", date.toEpochDay(), DailyTaskState.CANCELLED),
+                    ),
                     date = date,
                     currentMinuteOfDay = 500,
                 )
@@ -41,6 +44,7 @@ class DailyTimelineTest {
         composeRule.onNodeWithText("مطالعه").fetchSemanticsNode()
         composeRule.onNodeWithText("تمرین").fetchSemanticsNode()
         composeRule.onNodeWithText("انجام‌شده").fetchSemanticsNode()
+        composeRule.onNodeWithText("لغوشده").fetchSemanticsNode()
         composeRule.onNodeWithTag("timeline_now").fetchSemanticsNode()
         composeRule.onNodeWithContentDescription("اکنون، 08:20").fetchSemanticsNode()
         composeRule.onNodeWithContentDescription("انجام‌شده").fetchSemanticsNode()
