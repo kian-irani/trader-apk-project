@@ -16,6 +16,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.time.Instant
+import java.time.ZoneId
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -42,8 +44,10 @@ class PersonalScreensTest {
         composeRule.runOnIdle {
             assertNotNull(saved)
             assertEquals("جلسه مهم", saved!!.title)
-            assertEquals("Asia/Tehran", "Asia/Tehran")
-            assertEquals(true, saved!!.endsAtEpochMillis >= saved!!.startsAtEpochMillis)
+            val zone = ZoneId.of("Asia/Tehran")
+            assertEquals(9, Instant.ofEpochMilli(saved!!.startsAtEpochMillis).atZone(zone).hour)
+            assertEquals(10, Instant.ofEpochMilli(saved!!.endsAtEpochMillis).atZone(zone).hour)
+            assertEquals(true, saved!!.endsAtEpochMillis > saved!!.startsAtEpochMillis)
         }
     }
 
@@ -63,7 +67,7 @@ class PersonalScreensTest {
         composeRule.onNodeWithText("درآمد و هزینه").performClick()
         composeRule.onNodeWithTag("personal_add_transaction").performClick()
         composeRule.onNodeWithTag("personal_finance_amount").performTextClearance()
-        composeRule.onNodeWithTag("personal_finance_amount").performTextInput("12500")
+        composeRule.onNodeWithTag("personal_finance_amount").performTextInput("125.00")
         composeRule.onNodeWithTag("personal_finance_save").performClick()
         composeRule.runOnIdle {
             assertNotNull(saved)
