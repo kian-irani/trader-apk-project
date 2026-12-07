@@ -1173,8 +1173,8 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 ## Latest checkpoint — font assets PR #93 (2026-12-07)
 
 - Main after PR #92: `66f7c1ea59064052f0c4e8f3078fd56642788319`; Android CI, CodeQL and Documentation Link Check all passed.
-- PR #93 head: `6d7d31028c8facdec8ebecb9432a6dc4c2016d92`, branch `ux/ux-00-font-assets-next`.
-- Added Vazirmatn Regular/Medium/SemiBold/Bold and Inter Variable local font assets, full OFL license texts, `docs/FONTS.md`, and updated Compose typography to use Vazirmatn weights.
+- PR #93 latest head: `5742316940cdf07681bbbb9a23367f78a76724dd`, branch `ux/ux-00-font-assets-next`.
+- Added Vazirmatn Regular/Medium/SemiBold/Bold and Inter Variable local font assets, full OFL license texts, `docs/FONTS.md`, updated Compose typography to use Vazirmatn weights, and in-app attribution in Settings.
 - No runtime network/font provider, new permission or Room schema edit.
 - PR #93 remains unmerged until exact-head Android CI, Room schema, docs links and CodeQL are green.
 - Next: refresh PR #93 workflows, inspect any failed step/log, then merge; proceed with screenshot renderer/baselines and lint/architecture gates.
