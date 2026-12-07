@@ -146,6 +146,8 @@ interface WorkoutDao {
     fun observePlans(includeInactive: Boolean): Flow<List<WorkoutPlanEntity>>
     @Query("SELECT * FROM workout_sessions WHERE startedAtEpochMillis >= :startEpochMillis AND startedAtEpochMillis < :endEpochMillis ORDER BY startedAtEpochMillis DESC")
     fun observeSessions(startEpochMillis: Long, endEpochMillis: Long): Flow<List<WorkoutSessionEntity>>
+    @Query("SELECT * FROM exercise_sets ORDER BY sessionId, setNumber ASC")
+    fun observeAllSets(): Flow<List<ExerciseSetEntity>>
     @Query("SELECT * FROM exercise_sets WHERE sessionId = :sessionId ORDER BY setNumber ASC")
     fun observeSets(sessionId: String): Flow<List<ExerciseSetEntity>>
     @Upsert suspend fun upsertPlan(plan: WorkoutPlanEntity)
