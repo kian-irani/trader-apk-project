@@ -8,8 +8,6 @@
 
 > This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
 
-> This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical. The latest post-merge checkpoint below supersedes stale execution snapshots later in this file.
-
 ## Product state
 
 - Product: **Life & Trading Assistant**, Persian-first Native Android.
