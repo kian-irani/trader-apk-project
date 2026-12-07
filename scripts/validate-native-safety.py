@@ -103,6 +103,26 @@ def main() -> None:
     ):
         if required not in service_code:
             fail(f"Native MT5 listener is missing required opt-in/structured-ingestion guard: {required}")
+    # Consent must be checked before reading notification content and re-checked before persistence.
+    first_consent = service_code.find("settings.settings.first().autoJournalEnabled")
+    extras_access = service_code.find("notification.extras")
+    parser_call = service_code.find("Mt5NotificationParser.parse(text, postedAt)")
+    consent_positions = []
+    cursor = 0
+    while True:
+        position = service_code.find("settings.settings.first().autoJournalEnabled", cursor)
+        if position < 0:
+            break
+        consent_positions.append(position)
+        cursor = position + 1
+    capture_call = service_code.find("inbox.capture(")
+    if len(consent_positions) < 2 or not (
+        first_consent < extras_access < parser_call < consent_positions[1] < capture_call
+    ):
+        fail("MT5 consent must be checked before reading notification content and again before persistence")
+    if "serviceScope.cancel()" not in service_code:
+        fail("Native MT5 listener must cancel its service scope on destruction")
+
     for forbidden in ("SharedPreferences", "putString(", "Log.d(", "Log.i(", "Log.e("):
         if forbidden in service_code:
             fail(f"Native MT5 listener must not persist/log raw notification content: {forbidden}")
