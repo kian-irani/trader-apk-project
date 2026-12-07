@@ -1,11 +1,13 @@
 # Project status
 
-**Last integrated implementation SHA:** `001d188b0d72f5dadb7d0f324b08fde1b67adcfd`  
+**Current main SHA:** `53b28616c994c13f37234662c05af1eb1c55e3d2`  
 **Canonical integration branch:** `main`  
-**Last verified post-merge SHA:** `001d188b0d72f5dadb7d0f324b08fde1b67adcfd` (main CI run 47874603169 and CodeQL run 47874603430 passed)  
-**Active implementation PR:** consolidated UX-01 semantic palettes + persisted AMOLED mode — branch `feat/ux-01-semantic-amoled-consolidated`; exact-head checks pending
+**Active integration PR:** [#116](https://github.com/kian-irani/trader-apk-project/pull/116) — `integration/ux-05-07-native-12`  
+**PR head SHA:** `314cef6a527b09c6ad4d7563ad7063d5088703ce`  
+**Exact-head CI:** Android Debug + Room schema still running; Legacy JS regression + workflow lint passed; CodeQL Java/Kotlin still running (JavaScript/TypeScript analysis passed); Dependency Review, documentation link check and artwork export passed. These are not yet a complete green gate.  
+**Latest Native preview:** [v0.7.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.2), unsigned Debug APK for testing only; source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`.
 
-> This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
+> This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical. The 2026-12-07 checkpoint below supersedes stale execution snapshots later in this file.
 
 ## Product state
 
@@ -121,3 +123,22 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 - UX-01 consolidation includes semantic palettes, contrast tests, persisted AMOLED mode, localized Settings selection and refreshed Settings/AMOLED screenshot baseline. Dedicated record/commit/verify workflow [47876450787](https://github.com/kian-irani/trader-apk-project/actions/runs/47876450787) passed; exact-head full CI is still required before merge.
 - PR #103 failure root cause: Roborazzi pixel-diff assertion for `settingsPersianDark` after the Settings screen changed; not a Kotlin compile, lint, schema or APK packaging failure. A new baseline is being regenerated and must be verified on the final combined head.
 - No Native public preview, production-signed release or physical-device QA is claimed.
+
+
+## Live execution checkpoint — 2026-12-07 22:02 (Asia/Tehran)
+
+- Main is `53b28616c994c13f37234662c05af1eb1c55e3d2`; recent integrated work includes UX-03 skippable onboarding (#110) and UX-02 typed module registry/dependency rules (#104), followed by registry restoration after integration (#115).
+- PR #116 is the active integration candidate. Its base is the current main SHA above; head is `314cef6a527b09c6ad4d7563ad7063d5088703ce`. It consolidates trade-entry polish, dashboard progress/timeline, planner semantics and deterministic trade analytics. Its body explicitly preserves current main's module registry and excludes stale Room schema / Plan snapshots.
+- PR #116 exact-head validation observed at this checkpoint: CI Android Debug + Room schema job in progress after schema preflight and Native privacy guardrails passed; Legacy JS regression/workflow lint passed. CodeQL JS/TS passed and Java/Kotlin analysis was still building. Dependency Review, documentation link check and artwork export passed. No merge is authorized until all required checks complete successfully on this exact head and no blocking review exists.
+- Native NATIVE-07 wellness preview `v0.7.0-preview.2` exists as an unsigned Debug test artifact; it is not a production release and does not represent completion of NATIVE-10…15.
+- Current confirmed work in main includes NATIVE-01…09 foundations, UX-02 registry core and UX-03 onboarding. PR #116 is the pending UX-04/05/06/07 + NATIVE-12 integration candidate. NATIVE-10 MT5 ingestion, NATIVE-11 unified backup/restore, NATIVE-13 quality/security, NATIVE-14 WebView retirement and NATIVE-15 release candidate remain open until source-level acceptance and CI evidence are reviewed.
+- Keep MT5 listener disabled/fail-closed until explicit consent, durable deduplication, review/edit/delete, privacy and revocation tests pass. Keep order execution and monetary sizing disabled.
+- Physical-device QA is not verified. The unsigned preview must be tested on the target Samsung device for install/upgrade, RTL/font scale, persistence, permission revocation, alarms/notifications, Doze and reboot before any production-readiness claim.
+- Branch inventory contains many legacy/feature refs. Do not bulk-delete or create duplicate long-lived branches. Audit existing branches and open PRs by file-level diff and unique commits before reuse or cleanup.
+
+### Next execution order
+1. Finish PR #116 exact-head CI and inspect any failure at its first causal step; do not merge while checks are pending.
+2. If all required checks pass, squash-merge #116, then verify the resulting main SHA and main-branch CI/CodeQL.
+3. Reconcile UX-00…UX-07 acceptance against source/tests and close remaining UX-00 visual QA / UX-01 integration gaps without reopening completed work.
+4. Continue Native backlog in parallel only where file ownership is disjoint: NATIVE-10 MT5 ingestion, NATIVE-11 backup/restore, NATIVE-13 security/accessibility/performance, NATIVE-14 retirement audit. Keep shared schema, navigation, settings and Gradle edits under a single integrator.
+5. Update PLAN, MASTER_ROADMAP, FEATURES, ARCHITECTURE, BUILD_AND_TEST and release notes after each completed milestone; publish no new preview until its phase acceptance and main verification are complete.
