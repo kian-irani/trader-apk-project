@@ -35,3 +35,19 @@ Both the Android Debug workflow and the Java/Kotlin CodeQL job ran Gradle agains
 ## Next step
 
 Review the new PR CI jobs on the exact head, fix only failures supported by logs, then merge and verify the resulting main-branch CI and CodeQL runs.
+
+# Room schema coverage gap — 2026-12-07
+
+## Root cause
+The previous `scripts/validate-room-schemas.py` validated each JSON file that happened to exist but did not compare the checked-in snapshots with `TraderDatabase.SCHEMA_VERSION`. The current Native database had advanced to version 3 while only snapshots 1 and 2 were committed. The earlier NATIVE-10 candidate advanced to version 4 without adding snapshots 3 and 4. CI therefore reported a green schema check despite an incomplete migration history.
+
+## Corrective action
+- Read the current schema version and `exportSchema = true` from the actual Room database source.
+- Require exactly one valid snapshot for every version from 1 through the current version; require filename and JSON version to match.
+- Generate snapshots through KSP compilation (`:app:clean :app:kspDebugKotlin`); there is no `:app:exportRoomSchema` Gradle task in this toolchain.
+- Use a controlled workflow to export, validate and commit generated snapshots. Never hand-edit Room JSON.
+
+## Evidence and remaining gate
+- The first recorder attempt failed because it called the nonexistent `:app:exportRoomSchema` task. This was a workflow implementation error, not an Android source/build regression.
+- The corrected KSP-based recorder generated and committed schema version 3 and passed complete-history validation in run 47878280013.
+- Exact-head PR CI and post-merge main validation remain required before this gate is considered integrated.
