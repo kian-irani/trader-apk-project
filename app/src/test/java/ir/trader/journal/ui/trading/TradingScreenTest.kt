@@ -10,6 +10,7 @@ import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
 import ir.trader.journal.ui.theme.TraderJournalTheme
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -87,9 +88,9 @@ class TradingScreenTest {
         compose.onNodeWithText("XAUUSD • خرید • DEAL").fetchSemanticsNode()
         compose.onNodeWithText("اصلاح اطلاعات").fetchSemanticsNode()
         compose.onNodeWithText("بررسی شد").performClick()
-        assert(reviewedId == "inbox-1")
+        assertEquals("inbox-1", reviewedId)
         compose.onNodeWithText("حذف").performClick()
-        assert(discardedId == "inbox-1")
+        assertEquals("inbox-1", discardedId)
     }
 
 }
