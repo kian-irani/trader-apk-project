@@ -33,10 +33,14 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import ir.trader.journal.data.TraderAppContainer
 import ir.trader.journal.domain.model.AppSettings
+import ir.trader.journal.domain.model.Habit
+import ir.trader.journal.domain.model.HabitLog
+import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.ui.onboarding.OnboardingScreen
 import ir.trader.journal.ui.onboarding.SettingsScreen
+import ir.trader.journal.ui.life.LifeScreen
 import ir.trader.journal.ui.planner.ChecklistScreen
 import ir.trader.journal.ui.planner.PlannerScreen
 import ir.trader.journal.ui.planner.TodayScreen
@@ -65,6 +69,14 @@ fun AppNavigation(container: TraderAppContainer) {
         container.plannerRepository.observeStatuses(today.toEpochDay())
     }
     val todayStatuses by todayStatusesFlow.collectAsState(initial = null as List<DailyTaskStatus>?)
+    val sleepFlow = remember(container) { container.sleepRepository.observeRecords() }
+    val sleepRecords by sleepFlow.collectAsState(initial = null as List<SleepRecord>?)
+    val habitsFlow = remember(container) { container.habitRepository.observeHabits(includeArchived = true) }
+    val habits by habitsFlow.collectAsState(initial = null as List<Habit>?)
+    val todayLogsFlow = remember(container, today) {
+        container.habitRepository.observeLogsForDate(today.toEpochDay())
+    }
+    val todayLogs by todayLogsFlow.collectAsState(initial = null as List<HabitLog>?)
     val currentMinuteOfDay = LocalTime.now(zoneId).toSecondOfDay() / 60
 
     LaunchedEffect(settings.hasCompletedOnboarding, current) {
@@ -154,6 +166,20 @@ fun AppNavigation(container: TraderAppContainer) {
                     currentMinuteOfDay = currentMinuteOfDay,
                     isLoading = tasks == null || todayStatuses == null,
                     onOpenPlanner = { navController.navigate(AppDestination.PLANNER.route) },
+                    onOpenLife = { navController.navigate(AppDestination.LIFE.route) },
+                )
+            }
+            composable(AppDestination.LIFE.route) {
+                LifeScreen(
+                    sleepRecords = sleepRecords.orEmpty(),
+                    habits = habits.orEmpty(),
+                    todayLogs = todayLogs.orEmpty(),
+                    timezoneId = settings.timezoneId,
+                    onSaveSleep = { record -> container.sleepRepository.saveRecord(record) },
+                    onDeleteSleep = { id -> container.sleepRepository.deleteRecord(id) },
+                    onSaveHabit = { habit -> container.habitRepository.saveHabit(habit) },
+                    onSaveHabitLog = { log -> container.habitRepository.saveLog(log) },
+                    isLoading = sleepRecords == null || habits == null || todayLogs == null,
                 )
             }
             composable(AppDestination.PLANNER.route) {
@@ -179,7 +205,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     isLoading = tasks == null || selectedStatuses == null,
                 )
             }
-            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST).forEach { destination ->
+            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST - AppDestination.LIFE).forEach { destination ->
                 composable(destination.route) {
                     DestinationPlaceholder(
                         destination = destination,
@@ -214,6 +240,7 @@ private fun DestinationPlaceholder(
                 AppDestination.TODAY -> "پایه بومی آماده است؛ داشبورد در NATIVE-05 ساخته می‌شود."
                 AppDestination.PLANNER -> "برنامه‌ریز بومی در NATIVE-05 پیاده‌سازی می‌شود."
                 AppDestination.CHECKLIST -> "چک‌لیست و ذخیره‌سازی در NATIVE-05 پیاده‌سازی می‌شوند."
+                AppDestination.LIFE -> "ثبت خواب و پیگیری عادت‌ها"
                 AppDestination.TRADING -> "برنامه‌ریز و ژورنال ترید در NATIVE-09 پیاده‌سازی می‌شوند."
                 AppDestination.REPORTS -> "گزارش‌ها و تحلیل‌ها در NATIVE-12 پیاده‌سازی می‌شوند."
                 AppDestination.SETTINGS -> "تنظیمات برنامه"
