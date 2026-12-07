@@ -1,4 +1,4 @@
-> **Current execution note (2026-12-07):** UX-00…UX-07 remain sequenced before NATIVE-10…15. PRs #91/#92/#93/#95/#96/#97/#98/#101 are merged; last integrated implementation SHA is `eed383536924105e950590601306472203516675`. Licensed local fonts, Compose screenshot tests, committed golden PNGs with CI verification, HardcodedText lint error and Native package-boundary checks are integrated. UX-00's remaining acceptance is final visual QA. See [STATUS.md](STATUS.md) for the single live status snapshot.
+> **Current execution note (2026-12-07 22:02 Asia/Tehran):** Current `main` is `53b28616c994c13f37234662c05af1eb1c55e3d2`. UX-03 skippable onboarding (#110) and UX-02 typed module registry/dependency rules (#104), including registry restoration (#115), are integrated. Active integration PR #116 (`integration/ux-05-07-native-12`, head `314cef6a527b09c6ad4d7563ad7063d5088703ce`) consolidates UX-04/05/06/07 and NATIVE-12. Its exact-head Android Debug + Room CI and Java/Kotlin CodeQL were still running at this checkpoint; Legacy JS/workflow lint, CodeQL JS/TS, Dependency Review, docs links and artwork export had passed. Do not merge until every required check passes on the exact current head. See [STATUS.md](STATUS.md) for the live evidence and next actions.
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
@@ -1211,3 +1211,32 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [ ] Follow-up: add Health Connect read-only status/consent flow after reviewing current sleep-sync implementation and permissions API.
 
 **Branching:** this UX-03 branch is stacked on the UX-01 consolidated theme branch to avoid parallel edits to `OnboardingSettingsScreens.kt`; merge UX-01 first, then retarget UX-03 to main.
+
+
+## Live handoff — 2026-12-07 22:02 Asia/Tehran
+
+### Repository checkpoint
+- Canonical branch: `main`; SHA: `53b28616c994c13f37234662c05af1eb1c55e3d2`.
+- Active integration PR: [#116](https://github.com/kian-irani/trader-apk-project/pull/116), branch `integration/ux-05-07-native-12`, exact head `314cef6a527b09c6ad4d7563ad7063d5088703ce`, base SHA equals current main at checkpoint.
+- PR scope: trade-entry polish, dashboard progress/timeline, planner semantics and deterministic trade analytics. Registry restoration from #115 and main-owned module-registry state are intentionally preserved; no Room schema changes are included.
+- Exact-head check snapshot: Android Debug + Room schema still running; Legacy JS regression/workflow lint passed; CodeQL JS/TS passed and Java/Kotlin analysis still running; Dependency Review, docs link check and artwork export passed. This is partial validation, not merge approval.
+- Existing Native preview `v0.7.0-preview.2` is unsigned Debug/test-only. Physical-device QA and production signing are not verified.
+
+### Parallel work policy for the remaining milestones
+- Use one short-lived topic branch per independently verifiable task, created from latest verified main. Reuse an existing open PR/branch only after checking its exact diff and unique commits.
+- Parallelize source inspection, test design and work in disjoint feature paths. Serialize shared changes to navigation, settings, Gradle, Room schema/migrations, app container, manifests and canonical docs.
+- Assign a single integration owner. Integrate intended path-level changes onto latest verified main; compare added/modified/deleted paths and preserve unrelated current main content. Never copy a stale full tree or old Plan/Room snapshots.
+- Keep the MT5 listener disabled until consent, durable deduplication, event review/edit/delete, redaction/retention and revocation behavior are proven. No broker credentials, order execution or automatic monetary sizing.
+- NATIVE-11 backup/restore must cover all persisted Room/DataStore state with versioning, validation, dry-run, transaction/rollback and migration compatibility. NATIVE-13 quality work must cover accessibility, RTL, font scale, privacy and performance. NATIVE-14 must prove feature parity and remove WebView only after all required Native functionality is present. NATIVE-15 requires final exact-head gates, main verification and a correctly labelled preview; production signing is separate.
+
+### Immediate ordered actions
+1. Inspect completion of PR #116 exact-head CI; if any failure occurs, capture run/job/step and first causal exception, fix root cause and rerun required gates on the new exact head.
+2. Merge #116 only after all required checks are green and review state is clear; then verify post-merge main CI and CodeQL.
+3. Reconcile UX-00…UX-07 acceptance against source/tests and close remaining UX-00 visual QA and UX-01 integration work without duplicating already merged features.
+4. Open/continue disjoint Native workstreams for NATIVE-10, NATIVE-11, NATIVE-13 and NATIVE-14; shared files require serialized ownership.
+5. Keep NATIVE-15 and release blocked until its complete acceptance criteria are met and main is verified.
+
+### Evidence integrity
+- Current main SHA and PR head SHA are recorded above; update this handoff after every merge or new commit.
+- CI results are tied to the exact PR head and are not transferable after the head changes.
+- No local build, physical-device QA, production signing or additional preview publication is claimed by this checkpoint.
