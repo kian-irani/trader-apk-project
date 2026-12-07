@@ -137,6 +137,8 @@ fun AppNavigation(container: TraderAppContainer) {
     val trades by tradesFlow.collectAsState(initial = null as List<TradeRecord>?)
     val mt5PendingFlow = remember(container) { container.mt5NotificationInboxRepository.observePending() }
     val mt5Pending by mt5PendingFlow.collectAsState(initial = emptyList())
+    val mt5RecentFlow = remember(container) { container.mt5NotificationInboxRepository.observeRecent(100) }
+    val mt5Recent by mt5RecentFlow.collectAsState(initial = emptyList())
     val currentMinuteOfDay = LocalTime.now(zoneId).toSecondOfDay() / 60
 
     LaunchedEffect(settings.hasCompletedOnboarding, current) {
@@ -297,6 +299,7 @@ fun AppNavigation(container: TraderAppContainer) {
                 TradingScreen(
                     trades = trades.orEmpty(),
                     pendingNotifications = mt5Pending,
+                    recentReviewedNotifications = mt5Recent.filter { it.reviewed },
                     primarySymbol = settings.primarySymbol,
                     isLoading = trades == null,
                     onSaveTrade = { trade -> scope.launch { container.tradeRepository.saveTrade(trade) } },
