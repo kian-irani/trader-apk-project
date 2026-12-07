@@ -1,6 +1,8 @@
 package ir.trader.journal.ui.onboarding
 
 import android.Manifest
+import android.app.AlarmManager
+import android.net.Uri
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -57,6 +59,7 @@ fun OnboardingScreen(
     var sleep by remember(initial) { mutableStateOf("sleep" in initial.enabledModules) }
     var trading by remember(initial) { mutableStateOf("trading" in initial.enabledModules) }
     var error by remember { mutableStateOf<String?>(null) }
+    var showPermissions by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp),
@@ -90,6 +93,17 @@ fun OnboardingScreen(
         SettingSwitch("برنامه‌ریزی روزانه", planner) { planner = it }
         SettingSwitch("خواب و عادت‌ها", sleep) { sleep = it }
         SettingSwitch("ترید و ژورنال", trading) { trading = it }
+        TextButton(
+            onClick = { showPermissions = !showPermissions },
+            modifier = Modifier.fillMaxWidth().testTag("onboarding_permissions_toggle"),
+        ) { Text(if (showPermissions) "بستن مدیریت دسترسی‌ها" else "مدیریت دسترسی‌های اختیاری") }
+        if (showPermissions) {
+            PermissionCenter()
+            TextButton(
+                onClick = { showPermissions = false },
+                modifier = Modifier.fillMaxWidth().testTag("onboarding_permissions_back"),
+            ) { Text("بازگشت به تنظیمات اولیه") }
+        }
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         Button(
             onClick = {
@@ -117,6 +131,10 @@ fun OnboardingScreen(
             },
             modifier = Modifier.fillMaxWidth().testTag("onboarding_save"),
         ) { Text("ذخیره و شروع") }
+        TextButton(
+            onClick = { onComplete(initial.copy(hasCompletedOnboarding = true)) },
+            modifier = Modifier.fillMaxWidth().testTag("onboarding_skip"),
+        ) { Text("رد کردن و استفاده از پیش‌فرض‌ها") }
     }
 }
 
@@ -207,11 +225,15 @@ fun SettingsScreen(
 private fun PermissionCenter() {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
+    val alarmManager = remember(context) { context.getSystemService(AlarmManager::class.java) }
     var notificationGranted by remember {
         mutableStateOf(
             Build.VERSION.SDK_INT < 33 ||
                 ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED,
         )
+    }
+    var exactAlarmGranted by remember {
+        mutableStateOf(Build.VERSION.SDK_INT < 31 || alarmManager.canScheduleExactAlarms())
     }
     val requestNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         notificationGranted = it
@@ -221,6 +243,7 @@ private fun PermissionCenter() {
             if (event == Lifecycle.Event.ON_RESUME) {
                 notificationGranted = Build.VERSION.SDK_INT < 33 ||
                     ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+                exactAlarmGranted = Build.VERSION.SDK_INT < 31 || alarmManager.canScheduleExactAlarms()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -244,6 +267,23 @@ private fun PermissionCenter() {
                         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
                     )
                 }) { Text("بازکردن تنظیمات اعلان برنامه") }
+            }
+            Spacer(Modifier.height(4.dp))
+            Text("آلارم دقیق یادآورها", style = MaterialTheme.typography.titleMedium)
+            Text(
+                if (exactAlarmGranted) "اجازه زمان‌بندی دقیق فعال است." else "برای یادآورهای دقیق، این دسترسی اختیاری است و فقط با انتخاب شما درخواست می‌شود.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (!exactAlarmGranted && Build.VERSION.SDK_INT >= 31) {
+                Button(
+                    onClick = {
+                        context.startActivity(
+                            Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM)
+                                .setData(Uri.parse("package:${context.packageName}")),
+                        )
+                    },
+                    modifier = Modifier.testTag("permission_exact_alarm_request"),
+                ) { Text("تنظیم اجازه آلارم دقیق") }
             }
             Spacer(Modifier.height(4.dp))
             Text("دسترسی اعلان‌های MT5", style = MaterialTheme.typography.titleMedium)
