@@ -1,6 +1,7 @@
 package ir.trader.journal.ui.life
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.result.contract.ActivityResultContracts
@@ -118,6 +119,12 @@ fun LifeScreen(
         } else {
             scope.launch {
                 try {
+                    val currentlyGranted = client.permissionController.getGrantedPermissions()
+                    if (sleepPermission !in currentlyGranted) {
+                        sleepPermissionGranted = false
+                        healthError = "دسترسی خواب لغو شده است؛ دوباره اجازه بدهید."
+                        return@launch
+                    }
                     val end = Instant.now()
                     val start = end.minusSeconds(30L * 24L * 60L * 60L)
                     val response = client.readRecords(
@@ -185,6 +192,10 @@ fun LifeScreen(
                 permissionGranted = sleepPermissionGranted,
                 error = healthError,
                 onRequestAccess = { permissionLauncher.launch(setOf(sleepPermission)) },
+                onOpenSettings = {
+                    runCatching { context.startActivity(Intent("androidx.health.ACTION_HEALTH_CONNECT_SETTINGS")) }
+                        .onFailure { healthError = "باز کردن تنظیمات Health Connect ممکن نشد." }
+                },
                 onImport = syncSleep,
                 onDelete = { id ->
                     scope.launch {
@@ -275,6 +286,7 @@ private fun SleepSection(
     permissionGranted: Boolean,
     error: String?,
     onRequestAccess: () -> Unit,
+    onOpenSettings: () -> Unit,
     onImport: () -> Unit,
     onDelete: (String) -> Unit,
 ) {
@@ -285,8 +297,13 @@ private fun SleepSection(
     )
     when {
         !sdkAvailable -> Text("Health Connect روی این دستگاه در دسترس نیست. ابتدا آن را نصب یا به‌روزرسانی کنید.")
-        !permissionGranted -> Button(onClick = onRequestAccess, modifier = Modifier.fillMaxWidth().testTag("sleep_connect_health")) {
-            Text("اتصال به Health Connect و اجازه خواندن خواب")
+        !permissionGranted -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Button(onClick = onRequestAccess, modifier = Modifier.fillMaxWidth().testTag("sleep_connect_health")) {
+                Text("اتصال به Health Connect و اجازه خواندن خواب")
+            }
+            TextButton(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth()) {
+                Text("باز کردن تنظیمات Health Connect")
+            }
         }
         else -> Button(onClick = onImport, modifier = Modifier.fillMaxWidth().testTag("sleep_sync_health")) {
             Text("همگام‌سازی خواب‌های ۳۰ روز اخیر")
