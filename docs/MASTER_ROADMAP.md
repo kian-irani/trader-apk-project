@@ -1,7 +1,7 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
-> **Current execution snapshot — 2026-12-07 22:02 Asia/Tehran:** Main is `76d97a16c0035c2b0c9f49699099a7b259f00b87`, following the successful squash merge of PR #116. The merged integration contains UX-04…UX-07 UI work, NATIVE-10 MT5 parser/inbox foundation, NATIVE-11 backup encryption foundation, NATIVE-12 deterministic analytics, Room schema versions 3/4 and migration coverage. All required PR-head checks passed; post-merge main CI, CodeQL and docs link checks were still running on the exact merge SHA at last observation. MT5 listener remains disabled; unified backup/restore is incomplete. NATIVE-13…15 remain open. The live task state and evidence are in [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md). This snapshot supersedes older dated execution notes below.
+> **Current execution snapshot — 2026-12-07:** Main is `9b5268d9f5e3de625e3b9e9c328abcead3616c3c` after PR #119. NATIVE-11 now includes transaction-consistent Wellness export and a multi-session regression test; unified Room + DataStore backup/restore remains incomplete. PR #120 adds localized Native 13 progress accessibility and is awaiting exact-head checks. MT5 listener remains disabled. NATIVE-10 lifecycle, remaining NATIVE-11 backup/restore, NATIVE-13 broader QA, NATIVE-14 WebView retirement and NATIVE-15 release acceptance remain open. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for executable state.
 
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
