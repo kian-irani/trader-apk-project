@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
@@ -73,7 +74,9 @@ fun DailyTimeline(
 @Composable
 private fun NowMarker(minute: Int) {
     Row(
-        modifier = Modifier.fillMaxWidth().testTag("timeline_now"),
+        modifier = Modifier.fillMaxWidth().testTag("timeline_now").semantics {
+            contentDescription = "اکنون، ${formatTimelineMinute(minute)}"
+        },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -110,7 +113,9 @@ private fun TimelineTaskRow(
         )
         Box(Modifier.width(18.dp).height(62.dp), contentAlignment = Alignment.Center) {
             Spacer(Modifier.width(2.dp).fillMaxHeight().background(MaterialTheme.colorScheme.outlineVariant))
-            Box(Modifier.size(10.dp).clip(CircleShape).background(markerColor))
+            Box(Modifier.size(10.dp).clip(CircleShape).background(markerColor).semantics {
+                contentDescription = timelineStateLabel(state)
+            })
         }
         Card(Modifier.weight(1f)) {
             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
