@@ -61,7 +61,7 @@ jobs:
         env:
           KS_FILE: ${{ runner.temp }}/key.jks
           KS_PASS: ${{ secrets.KEYSTORE_PASS }}
-        run: ./gradlew --no-daemon testDebugUnitTest lintRelease assembleRelease --stacktrace
+        run: ./gradlew --no-daemon -Proborazzi.test.verify=true testDebugUnitTest lintRelease assembleRelease --stacktrace
 
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
