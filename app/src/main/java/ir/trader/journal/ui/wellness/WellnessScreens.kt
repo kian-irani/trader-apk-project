@@ -208,7 +208,7 @@ private fun WorkoutSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(session.title, style = MaterialTheme.typography.titleMedium)
-                Text("${DateFormatter.dateTime(session.startedAtEpochMillis, zone.id)} • ${session.durationMinutes ?: 0} دقیقه")
+                Text("${DateFormatter.dateTime(session.startedAtEpochMillis, zone.id)} • ${DateFormatter.durationMinutes(session.durationMinutes ?: 0)}")
                 val count = sets.count { it.sessionId == session.id }
                 Text("حرکت/ست ثبت‌شده: $count")
             }
@@ -441,7 +441,7 @@ private fun FocusSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(session.subject, style = MaterialTheme.typography.titleMedium)
-                Text("${session.durationMinutes ?: 0} دقیقه • ${session.interruptionCount} وقفه")
+                Text("${DateFormatter.durationMinutes(session.durationMinutes ?: 0)} • ${session.interruptionCount} وقفه")
                 session.goal?.let { Text(it) }
             }
         }
