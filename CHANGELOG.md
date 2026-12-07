@@ -1,6 +1,15 @@
-## Unreleased
+# Changelog
 
-- Repository presentation refresh is under review in PR #76: bilingual README rewrite, current roadmap/status alignment, expanded donation page and social-preview artwork. It is not part of `main` until the PR is merged.
+All notable changes are recorded here. Native preview builds are test builds unless a release explicitly documents production signing.
+
+## Unreleased — repository launch presence
+
+- Reworked both README languages with matching product scope, directly visible TRON TRC20 donation information, social links and transfer-safety notes.
+- Added original SVG brand assets, architecture/workflow diagrams, feature artwork and source-derived vector UI previews clearly marked as mockups.
+- Added a bilingual static landing page, privacy/terms pages and GitHub Pages deployment workflow.
+- Added user, install, build, MetaTrader, localization, screenshot and repository-owner guides; plus contribution, privacy, Code of Conduct, store and profile drafts.
+- Added tag-triggered Debug preview release automation, SHA256SUMS, canonical documentation link checking and artwork PNG export tooling.
+- No Native APK, physical-device screenshot, production signing, Lighthouse score or device QA is claimed by this documentation/site work.
 
 ## 2026-12-07 — Native trading foundation (NATIVE-09)
 
