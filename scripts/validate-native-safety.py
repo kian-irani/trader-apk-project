@@ -65,21 +65,72 @@ def main() -> None:
         (
             node
             for node in application.findall("service")
-            if node.get(ANDROID + "name") == ".MtListener"
+            if node.get(ANDROID + "name") == ".Mt5NotificationListenerService"
         ),
         None,
     )
     if listener is None:
-        fail("MtListener declaration is missing; review the Native integration contract")
+        fail("Native Mt5NotificationListenerService declaration is missing")
     if listener.get(ANDROID + "permission") != "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE":
-        fail("MtListener must require BIND_NOTIFICATION_LISTENER_SERVICE")
-    if listener.get(ANDROID + "enabled", "true").lower() != "false":
-        fail(
-            "MtListener must remain disabled until Native Settings implements explicit opt-in, "
-            "queue review/retention and consent tests"
-        )
+        fail("Native MT5 listener must require BIND_NOTIFICATION_LISTENER_SERVICE")
+    if listener.get(ANDROID + "enabled", "false").lower() != "true":
+        fail("Native MT5 listener must be discoverable in Android notification access settings")
+    if listener.get(ANDROID + "exported", "false").lower() != "true":
+        fail("Native MT5 listener must be bindable by the Android system")
 
-    print("OK: no INTERNET permission; MT5 notification ingestion remains disabled pending explicit Native opt-in")
+    legacy_listener = next(
+        (
+            node
+            for node in application.findall("service")
+            if node.get(ANDROID + "name") == ".MtListener"
+        ),
+        None,
+    )
+    if legacy_listener is not None:
+        fail("Legacy raw-text MtListener must not be registered in the Native manifest")
+
+    service_source = ROOT / "app/src/main/java/ir/trader/journal/Mt5NotificationListenerService.kt"
+    try:
+        service_code = service_source.read_text(encoding="utf-8")
+    except OSError as exc:
+        fail(f"cannot read Native MT5 listener source: {exc}")
+    for required in (
+        "settings.settings.first().autoJournalEnabled",
+        "Mt5NotificationSourceFilter.accepts(sbn.packageName)",
+        "Mt5NotificationParser.parse(text, postedAt)",
+        "inbox.capture(",
+        "MessageDigest.getInstance(\"SHA-256\")",
+    ):
+        if required not in service_code:
+            fail(f"Native MT5 listener is missing required opt-in/structured-ingestion guard: {required}")
+    for forbidden in ("SharedPreferences", "putString(", "Log.d(", "Log.i(", "Log.e("):
+        if forbidden in service_code:
+            fail(f"Native MT5 listener must not persist/log raw notification content: {forbidden}")
+
+    access_source = ROOT / "app/src/main/java/ir/trader/journal/ui/onboarding/NotificationListenerAccess.kt"
+    settings_source = ROOT / "app/src/main/java/ir/trader/journal/ui/onboarding/OnboardingSettingsScreens.kt"
+    trading_source = ROOT / "app/src/main/java/ir/trader/journal/ui/trading/TradingScreens.kt"
+    navigation_source = ROOT / "app/src/main/java/ir/trader/journal/ui/navigation/AppNavigation.kt"
+    try:
+        access_code = access_source.read_text(encoding="utf-8")
+        settings_code = settings_source.read_text(encoding="utf-8")
+        trading_code = trading_source.read_text(encoding="utf-8")
+        navigation_code = navigation_source.read_text(encoding="utf-8")
+    except OSError as exc:
+        fail(f"cannot read Native MT5 user-flow source: {exc}")
+    if "NotificationListenerAccess.openSettings(context)" not in settings_code:
+        fail("Settings must expose the Android notification-listener access flow")
+    if "NotificationListenerAccess.isEnabled(context)" not in settings_code:
+        fail("Settings must show actual Android notification-listener access state")
+    if "Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS" not in access_code:
+        fail("Notification access helper must open Android's listener settings")
+    if "autoJournalEnabled" not in settings_code or "enabled = journalConsent" not in settings_code:
+        fail("Android listener access must be gated by the user's in-app MT5 consent")
+    for required in ("onReviewNotification", "onDiscardNotification", "onEditNotification", "pendingNotifications"):
+        if required not in trading_code or required not in navigation_code:
+            fail(f"MT5 pending inbox UI is not fully wired: {required}")
+
+    print("OK: no INTERNET permission; MT5 capture requires Android listener grant + in-app consent, exact package filtering and Native inbox review UI")
 
 
 if __name__ == "__main__":
