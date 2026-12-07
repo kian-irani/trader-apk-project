@@ -59,6 +59,21 @@ class DataLayerTest {
         assertTrue(database.habitDao().observeLogs("h1").first().isEmpty())
     }
 
+    @Test fun habitLogsCanBeObservedForAnInclusiveDateRange() = runBlocking {
+        val repository = RoomHabitRepository(database.habitDao())
+        repository.saveHabit(Habit(id = "range-habit", title = "آب"))
+        repository.saveLog(HabitLog("range-habit", 10L, 1.0))
+        repository.saveLog(HabitLog("range-habit", 20L, 2.0))
+        repository.saveLog(HabitLog("range-habit", 30L, 3.0))
+
+        val selected = repository.observeLogsBetween(15L, 25L).first()
+        assertEquals(1, selected.size)
+        assertEquals(20L, selected.single().dateEpochDay)
+        assertTrue(runCatching {
+            repository.observeLogsBetween(25L, 15L).first()
+        }.isFailure)
+    }
+
     @Test fun sleepAndTradeRecordsPersist() = runBlocking {
         database.sleepRecordDao().upsert(SleepRecordEntity("s1", 100000, 900000, 4, "rested", 1, 2))
         database.tradeRecordDao().upsert(TradeRecordEntity("tr1", "XAUUSD", "BUY", 2000.0, 1990.0, 2020.0, null, 0.1, 100000, null, null, null, 1, 2))
