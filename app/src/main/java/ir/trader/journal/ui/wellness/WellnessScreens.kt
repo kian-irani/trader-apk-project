@@ -180,7 +180,7 @@ private fun WorkoutSection(
                     TextButton(onClick = { onSavePlan(plan.copy(isActive = !plan.isActive)) }) {
                         Text(if (plan.isActive) "غیرفعال‌کردن" else "فعال‌کردن")
                     }
-                    TextButton(onClick = { onDeletePlan(plan.id) }) { Text("حذف") }
+                    TextButton(onClick = { pendingDelete = "plan" to plan.id }, modifier = Modifier.testTag("workout_delete_plan")) { Text("حذف") }
                 }
             }
         }
@@ -257,11 +257,11 @@ private fun WorkoutSection(
         val target = pendingDelete!!
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text(if (target.first == "set") "حذف ست تمرین" else "حذف جلسه تمرین") },
-            text = { Text("این مورد و اطلاعات وابسته آن حذف شود؟ این عملیات قابل بازگشت نیست.") },
+            title = { Text(when (target.first) { "set" -> "حذف ست تمرین"; "plan" -> "حذف برنامه تمرین"; else -> "حذف جلسه تمرین" }) },
+            text = { Text(if (target.first == "plan") "برنامه حذف شود؟ سوابق جلسه‌های انجام‌شده حفظ می‌شوند." else "این مورد و اطلاعات وابسته آن حذف شود؟ این عملیات قابل بازگشت نیست.") },
             confirmButton = {
                 Button(onClick = {
-                    if (target.first == "set") onDeleteSet(target.second) else onDeleteSession(target.second)
+                    when (target.first) { "set" -> onDeleteSet(target.second); "plan" -> onDeletePlan(target.second); else -> onDeleteSession(target.second) }
                     pendingDelete = null
                 }, modifier = Modifier.testTag("workout_confirm_delete")) { Text("حذف") }
             },
@@ -369,6 +369,9 @@ private fun HydrationSection(
 ) {
     var amount by remember { mutableStateOf("250") }
     var error by remember { mutableStateOf<String?>(null) }
+    var editingEntry by remember { mutableStateOf<HydrationEntry?>(null) }
+    var editingAmount by remember { mutableStateOf("") }
+    var pendingDelete by remember { mutableStateOf<HydrationEntry?>(null) }
     val todayEntries = entries.filter {
         Instant.ofEpochMilli(it.consumedAtEpochMillis).atZone(zone).toLocalDate() == today
     }
@@ -400,9 +403,39 @@ private fun HydrationSection(
                     Text("${entry.amountMl} میلی‌لیتر", style = MaterialTheme.typography.titleMedium)
                     Text(DateFormatter.dateTime(entry.consumedAtEpochMillis, zone.id), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                TextButton(onClick = { onDelete(entry.id) }) { Text("حذف") }
+                Row {
+                    TextButton(onClick = { editingEntry = entry; editingAmount = entry.amountMl.toString(); error = null }, modifier = Modifier.testTag("hydration_edit")) { Text("ویرایش") }
+                    TextButton(onClick = { pendingDelete = entry }, modifier = Modifier.testTag("hydration_delete")) { Text("حذف") }
+                }
             }
         }
+    }
+    editingEntry?.let { entry ->
+        AlertDialog(
+            onDismissRequest = { editingEntry = null },
+            title = { Text("ویرایش مقدار آب") },
+            text = {
+                OutlinedTextField(editingAmount, { editingAmount = it.filter(Char::isDigit).take(5) },
+                    label = { Text("مقدار به میلی‌لیتر") }, modifier = Modifier.testTag("hydration_edit_amount"))
+            },
+            confirmButton = {
+                Button(onClick = {
+                    val millilitres = editingAmount.toIntOrNull()
+                    if (millilitres == null || millilitres !in 1..10_000) error = "مقدار باید بین ۱ تا ۱۰٬۰۰۰ میلی‌لیتر باشد."
+                    else { onSave(entry.copy(amountMl = millilitres)); editingEntry = null; error = null }
+                }, modifier = Modifier.testTag("hydration_edit_save")) { Text("ذخیره") }
+            },
+            dismissButton = { TextButton(onClick = { editingEntry = null }) { Text("انصراف") } },
+        )
+    }
+    pendingDelete?.let { entry ->
+        AlertDialog(
+            onDismissRequest = { pendingDelete = null },
+            title = { Text("حذف ثبت آب") },
+            text = { Text("ثبت ${entry.amountMl} میلی‌لیتری حذف شود؟") },
+            confirmButton = { Button(onClick = { onDelete(entry.id); pendingDelete = null }, modifier = Modifier.testTag("hydration_confirm_delete")) { Text("حذف") } },
+            dismissButton = { TextButton(onClick = { pendingDelete = null }, modifier = Modifier.testTag("hydration_cancel_delete")) { Text("انصراف") } },
+        )
     }
 }
 
@@ -414,6 +447,8 @@ private fun NutritionSection(
     onDelete: (String) -> Unit,
 ) {
     var showEditor by remember { mutableStateOf(false) }
+    var editingEntry by remember { mutableStateOf<NutritionEntry?>(null) }
+    var pendingDelete by remember { mutableStateOf<NutritionEntry?>(null) }
     var mealType by remember { mutableStateOf("وعده") }
     var description by remember { mutableStateOf("") }
     var calories by remember { mutableStateOf("") }
@@ -422,9 +457,21 @@ private fun NutritionSection(
     var fat by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
 
+    fun openEditor(entry: NutritionEntry?) {
+        editingEntry = entry
+        mealType = entry?.mealType ?: "وعده"
+        description = entry?.description.orEmpty()
+        calories = entry?.caloriesKcal?.toString().orEmpty()
+        protein = entry?.proteinGrams?.toString().orEmpty()
+        carbs = entry?.carbohydratesGrams?.toString().orEmpty()
+        fat = entry?.fatGrams?.toString().orEmpty()
+        error = null
+        showEditor = true
+    }
+
     Text("ثبت اختیاری تغذیه", style = MaterialTheme.typography.titleLarge)
     Text("مقادیر انرژی و درشت‌مغذی‌ها اختیاری هستند؛ هیچ مقداری به‌صورت خودکار تخمین زده نمی‌شود.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-    Button(onClick = { showEditor = true }, modifier = Modifier.fillMaxWidth().testTag("nutrition_add")) {
+    Button(onClick = { openEditor(null) }, modifier = Modifier.fillMaxWidth().testTag("nutrition_add")) {
         Text("ثبت وعده")
     }
     entries.forEach { entry ->
@@ -433,14 +480,17 @@ private fun NutritionSection(
                 Text(entry.description, style = MaterialTheme.typography.titleMedium)
                 Text("${entry.mealType} • ${DateFormatter.dateTime(entry.consumedAtEpochMillis, zone.id)}")
                 entry.caloriesKcal?.let { Text("انرژی ثبت‌شده: $it kcal") }
-                TextButton(onClick = { onDelete(entry.id) }) { Text("حذف") }
+                Row {
+                    TextButton(onClick = { openEditor(entry) }, modifier = Modifier.testTag("nutrition_edit")) { Text("ویرایش") }
+                    TextButton(onClick = { pendingDelete = entry }, modifier = Modifier.testTag("nutrition_delete")) { Text("حذف") }
+                }
             }
         }
     }
     if (showEditor) {
         AlertDialog(
             onDismissRequest = { showEditor = false },
-            title = { Text("ثبت وعده غذایی") },
+            title = { Text(if (editingEntry == null) "ثبت وعده غذایی" else "ویرایش وعده غذایی") },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(mealType, { mealType = it }, label = { Text("نوع وعده") }, modifier = Modifier.fillMaxWidth())
@@ -458,16 +508,13 @@ private fun NutritionSection(
                     val p = protein.toDoubleOrNull()
                     val cb = carbs.toDoubleOrNull()
                     val f = fat.toDoubleOrNull()
-                    val invalid = listOf(
-                        calories to c,
-                        protein to p,
-                        carbs to cb,
-                        fat to f,
-                    ).any { (raw, parsed) -> raw.isNotBlank() && (parsed == null || !parsed.isFinite() || parsed < 0.0) }
+                    val invalid = listOf(calories to c, protein to p, carbs to cb, fat to f)
+                        .any { (raw, parsed) -> raw.isNotBlank() && (parsed == null || !parsed.isFinite() || parsed < 0.0) }
                     if (description.isBlank() || invalid) {
                         error = "شرح غذا و مقادیر عددی معتبر لازم است."
                     } else {
-                        onSave(
+                        val existing = editingEntry
+                        val updated = if (existing == null) {
                             NutritionEntry(
                                 consumedAtEpochMillis = System.currentTimeMillis(),
                                 mealType = mealType.trim().ifBlank { "وعده" },
@@ -476,19 +523,33 @@ private fun NutritionSection(
                                 proteinGrams = p,
                                 carbohydratesGrams = cb,
                                 fatGrams = f,
-                            ),
-                        )
-                        description = ""
-                        calories = ""
-                        protein = ""
-                        carbs = ""
-                        fat = ""
+                            )
+                        } else {
+                            existing.copy(
+                                mealType = mealType.trim().ifBlank { "وعده" },
+                                description = description.trim(),
+                                caloriesKcal = c,
+                                proteinGrams = p,
+                                carbohydratesGrams = cb,
+                                fatGrams = f,
+                            )
+                        }
+                        onSave(updated)
                         error = null
                         showEditor = false
                     }
                 }, modifier = Modifier.testTag("nutrition_save")) { Text("ذخیره وعده") }
             },
             dismissButton = { TextButton(onClick = { showEditor = false }) { Text("انصراف") } },
+        )
+    }
+    pendingDelete?.let { entry ->
+        AlertDialog(
+            onDismissRequest = { pendingDelete = null },
+            title = { Text("حذف وعده غذایی") },
+            text = { Text("«${entry.description}» حذف شود؟") },
+            confirmButton = { Button(onClick = { onDelete(entry.id); pendingDelete = null }, modifier = Modifier.testTag("nutrition_confirm_delete")) { Text("حذف") } },
+            dismissButton = { TextButton(onClick = { pendingDelete = null }, modifier = Modifier.testTag("nutrition_cancel_delete")) { Text("انصراف") } },
         )
     }
 }
