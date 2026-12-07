@@ -1,8 +1,8 @@
-> **Current execution note (2026-12-07):** UX-00…UX-07 remain sequenced before NATIVE-10…15. PRs #91, #92, #93 and #95 are merged; current main is `5f905a65065e82fb615a1fffa6c1b7e507af4d78`. Licensed Vazirmatn/Inter fonts and Compose screenshot capture infrastructure are integrated. Screenshot PNGs are currently review artifacts, not committed golden baselines. Remaining UX-00 gates: committed baselines/diff verification, HardcodedText lint, static-analysis/architecture gates and visual QA. See [STATUS.md](STATUS.md) for the single live status snapshot.
+> **Current execution note (2026-12-07):** UX-00…UX-07 remain sequenced before NATIVE-10…15. PRs #91/#92/#93/#95/#96/#97 are merged; last integrated implementation SHA is `78892d7d47df5f5bab1ee2d56556a7b49da6145c`. Licensed Vazirmatn/Inter, Compose screenshot capture, HardcodedText lint error and Native package-boundary checks are integrated. Committed golden PNG baselines/diff verification and visual QA remain open. See [STATUS.md](STATUS.md) for the single live status snapshot.
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
-> **وضعیت مرجع — 2026-12-07:** شاخه `main` روی `5f905a65065e82fb615a1fffa6c1b7e507af4d78` است. PRهای #91، #92، #93 و #95 ادغام شده‌اند. فونت‌های Vazirmatn/Inter و زیرساخت رندر Screenshot در Native اضافه شده‌اند. تصاویر فعلاً Artifact بازبینی هستند و Golden Baseline متعهدشده به مخزن و Diff Verification هنوز باقی است. همچنین HardcodedText lint، Static Analysis، Architecture Tests و Visual QA باز هستند. وضعیت دقیق در [STATUS.md](STATUS.md) نگهداری می‌شود.
+> **وضعیت مرجع — 2026-12-07:** آخرین کامیت ادغام‌شده پیاده‌سازی `main` برابر `78892d7d47df5f5bab1ee2d56556a7b49da6145c` است. PRهای #91، #92، #93، #95، #96 و #97 ادغام شده‌اند. فونت‌های محلی، زیرساخت Screenshot، خطای HardcodedText در Lint و کنترل مرز وابستگی‌های معماری فعال‌اند. Golden PNG و Pixel-Diff Verification و Visual QA باقی‌اند. وضعیت دقیق در [STATUS.md](STATUS.md) نگهداری می‌شود.
 
 ## تصمیم قطعی محصول — 2026-12-06
 
@@ -1155,20 +1155,21 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [x] Bundle Vazirmatn + Inter font binaries and full OFL license texts — PR #93 merged; Compose typography and Settings attribution included.
 - [x] Add JVM Compose screenshot capture infrastructure and two rendered PNG review artifacts — PR #95 merged; run 47863309858 passed.
 - [ ] Commit reviewed golden PNG baselines and enable deterministic pixel-diff verification in CI.
-- [ ] Add HardcodedText lint error and static-analysis/architecture gates.
+- [x] Promote Android Lint `HardcodedText` to error; latest pre-change lint report had no findings.
+- [x] Add Native package dependency-boundary validator and run it from shared Android workflow validation.
+- [ ] Commit golden screenshot PNGs and enable deterministic pixel-diff verification.
 - [x] Exact-head PR #91 CI passed (Android Debug + Room, legacy JS/workflow lint, documentation links, artwork export, Dependency Review, CodeQL Java/Kotlin and JavaScript/TypeScript); PR #91 squash-merged to main as `a4d98aa24d92b9c161899fbe97a605711dfce32f`.
 - [x] Verify post-merge Android CI, CodeQL and Documentation Link Check on main after PR #92: runs 47857362835, 47857362839 and 47857362986 all passed. No preview until all safety gates pass.
 
 
 
-## Latest checkpoint — UX-00 fonts and screenshot capture (2026-12-07)
+## Latest checkpoint — UX-00 quality gates (2026-12-07)
 
-- Current main after PR #95: `5f905a65065e82fb615a1fffa6c1b7e507af4d78`.
-- PR #91 merged source audit P1–P16, SplashScreen/Material 3 DayNight, localized launcher label, API-26-safe system bars, edge-to-edge and root/docs cleanup.
-- PR #92 merged the canonical STATUS/PLAN/ROADMAP synchronization.
-- PR #93 merged local Vazirmatn Regular/Medium/SemiBold/Bold and Inter Variable assets, full SIL OFL 1.1 texts, Compose typography and Settings attribution.
-- PR #95 merged Roborazzi 1.60.0 and Robolectric Native Graphics screenshot tests for Persian onboarding/light and Settings/dark, with a debug-only host Activity and a dedicated capture workflow.
-- Screenshot-record workflow run [47863309858](https://github.com/kian-irani/trader-apk-project/actions/runs/47863309858) succeeded and uploaded two real PNG renders. These are review artifacts only; golden PNGs are not committed and CI pixel-diff verification is not enabled yet.
-- PR #95 exact-head Android CI, CodeQL, documentation links, Dependency Review, artwork export and screenshot recording all passed.
-- Post-merge Android CI and CodeQL on main SHA `5f905a65065e82fb615a1fffa6c1b7e507af4d78` were still in progress at the last check; refresh before declaring post-merge integration verified.
-- Next: refresh post-merge checks; commit the reviewed golden images and enable the verify gate; add HardcodedText lint and architecture/static-analysis gates; then visual QA. Keep PR #90/MT5 listener disabled until consent and review/edit/discard privacy gates pass.
+- Last integrated implementation SHA: `78892d7d47df5f5bab1ee2d56556a7b49da6145c` (PR #97).
+- PR #97 exact-head Android CI, CodeQL, documentation links, Dependency Review and artwork export all passed.
+- HardcodedText Lint is now an error. The latest lint report before this change had no HardcodedText findings, so no suppression/baseline was required.
+- The Native architecture validator runs in shared workflow validation: domain is platform/UI/data independent; data cannot depend on UI; UI cannot reach into data persistence/repository/backup internals.
+- `NativeReminderBootReceiver` now validates the four manifest-declared broadcast actions before starting asynchronous work; the obsolete API-26 NotificationChannel guard was removed.
+- PR #96 documentation synchronization merged; post-merge CI and CodeQL on SHA `5c4389e29edaced988f67960dc5276cfb7a43b34` passed.
+- Post-merge Android CI on current main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` was still running at the last check.
+- Remaining UX-00 work: commit reviewed golden PNG baselines, enable Roborazzi diff verification, complete visual QA. Keep PR #90/MT5 listener disabled until consent and review/edit/discard privacy gates pass.

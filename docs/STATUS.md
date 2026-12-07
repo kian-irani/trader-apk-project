@@ -1,8 +1,8 @@
 # Project status
 
-**Last verified:** 2026-12-07  
+**Last integrated implementation SHA:** `78892d7d47df5f5bab1ee2d56556a7b49da6145c`  
 **Canonical integration branch:** `main`  
-**Last verified main SHA:** `5f905a65065e82fb615a1fffa6c1b7e507af4d78`  
+**Last verified post-merge SHA:** `5c4389e29edaced988f67960dc5276cfb7a43b34`  
 **Active implementation PR:** none
 
 > This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
@@ -34,7 +34,7 @@ UX-00…UX-07 are sequenced before NATIVE-10…15. Existing NATIVE definitions a
 
 | Milestone | Status | Scope |
 |---|---|---|
-| UX-00 | IN PROGRESS — PRs #91, #92, #93 and #95 merged | Source audit, native window/splash foundation, root/docs cleanup, bundled licensed Vazirmatn/Inter typography and Compose screenshot capture workflow are integrated. Committed golden PNG baselines/diff verification, HardcodedText lint, static-analysis/architecture gates and visual QA remain open. |
+| UX-00 | IN PROGRESS — PRs #91/#92/#93/#95/#96/#97 merged | Source audit, native window/splash foundation, root/docs cleanup, licensed local fonts, Compose screenshot capture, HardcodedText lint error, architecture dependency gate and protected broadcast validation are integrated. Committed golden PNG baselines/diff verification and final visual QA remain open. |
 | UX-01 | NEXT | Semantic Light/Dark/AMOLED design system, typography, formatters, shared components, motion and UI Gallery |
 | UX-02 | OPEN | Module registry, dependency handling, typed settings registry and native searchable Settings |
 | UX-03 | OPEN | Splash, skippable onboarding, permissions center and fail-closed MT helper |
@@ -46,41 +46,49 @@ UX-00…UX-07 are sequenced before NATIVE-10…15. Existing NATIVE definitions a
 ## Merged UX-00 scope
 
 - PR [#91](https://github.com/kian-irani/trader-apk-project/pull/91), squash merge `a4d98aa24d92b9c161899fbe97a605711dfce32f`: source audit P1–P16, AndroidX SplashScreen + Material 3 DayNight, localized launcher label, API-26-safe system bars, edge-to-edge and root/docs cleanup.
-- PR [#92](https://github.com/kian-irani/trader-apk-project/pull/92), squash merge `66f7c1ea59064052f0c4e8f3078fd56642788319`: synchronized STATUS, PLAN and MASTER_ROADMAP with actual merged state and validation evidence.
-- PR [#93](https://github.com/kian-irani/trader-apk-project/pull/93), squash merge `c3417f1b6afb5206cf66c76442ae7b385ff11ba9`: bundled Vazirmatn Regular/Medium/SemiBold/Bold and Inter Variable; full SIL OFL 1.1 texts; Compose typography and Settings attribution. No runtime network/font provider or new permission.
-- PR [#95](https://github.com/kian-irani/trader-apk-project/pull/95), squash merge `5f905a65065e82fb615a1fffa6c1b7e507af4d78`: Roborazzi 1.60.0, Robolectric Native Graphics tests for Persian onboarding/light and Settings/dark, debug-only host Activity, workflow to record and upload real PNG renders, and workflow-validator coverage.
+- PR [#92](https://github.com/kian-irani/trader-apk-project/pull/92), squash merge `66f7c1ea59064052f0c4e8f3078fd56642788319`: synchronized STATUS, PLAN and MASTER_ROADMAP.
+- PR [#93](https://github.com/kian-irani/trader-apk-project/pull/93), squash merge `c3417f1b6afb5206cf66c76442ae7b385ff11ba9`: bundled Vazirmatn Regular/Medium/SemiBold/Bold and Inter Variable; full SIL OFL 1.1 texts; Compose typography and Settings attribution.
+- PR [#95](https://github.com/kian-irani/trader-apk-project/pull/95), squash merge `5f905a65065e82fb615a1fffa6c1b7e507af4d78`: Roborazzi 1.60.0, Robolectric Native Graphics screenshot tests for Persian onboarding/light and Settings/dark, debug-only host Activity and screenshot capture workflow.
+- PR [#96](https://github.com/kian-irani/trader-apk-project/pull/96), squash merge `5c4389e29edaced988f67960dc5276cfb7a43b34`: synchronized status, roadmap and build/test guide.
+- PR [#97](https://github.com/kian-irani/trader-apk-project/pull/97), squash merge `78892d7d47df5f5bab1ee2d56556a7b49da6145c`: HardcodedText Lint promoted to error; Native architecture dependency gate; protected boot receiver action allowlist; removed obsolete API-26 SDK guard.
 
 ## Validation evidence
 
-PR #91 exact-head Android Debug + Room, legacy JS/workflow lint, documentation links, artwork export, Dependency Review and both CodeQL analyses passed. Post-merge Android CI, CodeQL and docs link checks on its main merge SHA passed.
+PR #95 exact-head Android CI, CodeQL, documentation links, Dependency Review, artwork export and screenshot recording passed. Screenshot-record workflow [47863309858](https://github.com/kian-irani/trader-apk-project/actions/runs/47863309858) produced two real Compose PNG renders as review artifacts; they are not committed golden baselines.
 
-PR #92 post-merge main runs passed:
-- Android CI [47857362835](https://github.com/kian-irani/trader-apk-project/actions/runs/47857362835)
-- CodeQL [47857362839](https://github.com/kian-irani/trader-apk-project/actions/runs/47857362839)
-- Documentation Link Check [47857362986](https://github.com/kian-irani/trader-apk-project/actions/runs/47857362986)
+PR #96 exact-head Android CI, CodeQL, documentation links, Dependency Review and artwork export passed. Post-merge main runs on SHA `5c4389e29edaced988f67960dc5276cfb7a43b34` passed:
+- Android CI [47866152197](https://github.com/kian-irani/trader-apk-project/actions/runs/47866152197)
+- CodeQL [47866152161](https://github.com/kian-irani/trader-apk-project/actions/runs/47866152161)
+- Documentation Link Check [47866152313](https://github.com/kian-irani/trader-apk-project/actions/runs/47866152313)
 
-PR #93 exact-head Android CI, Room schema, documentation links, Dependency Review, artwork export and CodeQL passed. PR #95 exact-head checks all passed:
-- Android CI [47863326868](https://github.com/kian-irani/trader-apk-project/actions/runs/47863326868)
-- CodeQL [47863327539](https://github.com/kian-irani/trader-apk-project/actions/runs/47863327539)
-- Documentation Link Check [47863327089](https://github.com/kian-irani/trader-apk-project/actions/runs/47863327089)
-- Dependency Review [47863327546](https://github.com/kian-irani/trader-apk-project/actions/runs/47863327546)
-- Screenshot recording [47863309858](https://github.com/kian-irani/trader-apk-project/actions/runs/47863309858) — two real PNG renders uploaded as a review artifact.
+PR #97 exact-head checks passed:
+- Android CI [47866269350](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269350)
+- CodeQL [47866269416](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269416)
+- Documentation Link Check [47866269886](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269886)
+- Dependency Review [47866269278](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269278)
+- Artwork Export [47866269519](https://github.com/kian-irani/trader-apk-project/actions/runs/47866269519)
 
-Post-merge Android CI and CodeQL for main SHA `5f905a65065e82fb615a1fffa6c1b7e507af4d78` were still running at the last check. Do not mark post-merge integration verified until both complete successfully.
+Post-merge Android CI for main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` was in progress at the last check (run [47867311858](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311858)). Refresh before declaring post-merge validation complete.
 
 ## Remaining UX-00 acceptance
 
 - Commit reviewed golden PNG baselines for onboarding/light and Settings/dark; enable deterministic pixel-diff verification in CI only after those files are committed.
-- Add HardcodedText lint error and static-analysis/architecture gates.
 - Complete visual QA for RTL, font scaling, system bars, light/dark/AMOLED modes, accessibility and edge cases.
+
+## Quality gates now enforced
+
+- Android Lint: `HardcodedText` is an error; no suppressions or lint baseline were added.
+- Native architecture validator: domain cannot import AndroidX/platform/data/UI; data cannot import UI; UI cannot import data persistence/repository/backup internals. The navigation composition root's `TraderAppContainer` access remains an explicit transitional boundary.
+- The shared Android workflow validator invokes the architecture check in CI, build and preview workflows.
+- `NativeReminderBootReceiver` accepts only the boot, package-replaced, time-set and timezone-changed actions declared by its manifest filter.
 
 ## Screenshot workflow
 
 - Tests: `app/src/test/java/ir/trader/journal/ui/NativeScreenshotsTest.kt`.
-- Host Activity is declared only in `app/src/debug/AndroidManifest.xml`; `debugCompileOnly` exposes its class to lint without packaging it into release.
+- Host Activity is declared in the debug-only manifest and exposed to lint through `debugCompileOnly`; it is not packaged into release.
 - Capture workflow: `.github/workflows/screenshot-record.yml`.
 - Local recording command: `./gradlew --no-daemon :app:recordRoborazziDebug --stacktrace`.
-- The workflow uploads PNGs as a short-lived review artifact. These are rendered screenshots, not committed golden baselines yet.
+- Current PNGs are review artifacts, not committed golden baselines.
 
 ## Repository documentation policy
 
@@ -100,7 +108,6 @@ Post-merge Android CI and CodeQL for main SHA `5f905a65065e82fb615a1fffa6c1b7e50
 - Keep MT5 listener disabled until consent, redaction, retention, deduplication and review/delete controls are complete.
 - Preserve all Room data with tested migrations; never hand-edit generated schema JSON.
 - Keep font binaries and their OFL texts together with in-app attribution.
-- Generate truthful Compose screenshot renders; do not label vector concepts as screenshots.
 
 ## Needs-User
 
@@ -112,8 +119,7 @@ Post-merge Android CI and CodeQL for main SHA `5f905a65065e82fb615a1fffa6c1b7e50
 
 ## Next actions
 
-1. Refresh post-merge Android CI and CodeQL for main SHA `5f905a65065e82fb615a1fffa6c1b7e507af4d78`.
+1. Refresh post-merge Android CI on main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c`.
 2. Commit reviewed golden PNG baselines and enable the Roborazzi verify gate in CI.
-3. Add HardcodedText lint and static-analysis/architecture gates.
-4. Complete UX-00 visual QA, then start UX-01.
-5. Keep PR #90 and the MT5 notification listener fail-closed until consent and privacy gates pass.
+3. Complete UX-00 visual QA, then start UX-01.
+4. Keep PR #90 and the MT5 notification listener fail-closed until consent and privacy gates pass.
