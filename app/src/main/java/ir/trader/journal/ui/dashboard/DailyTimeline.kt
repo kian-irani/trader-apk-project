@@ -27,6 +27,7 @@ import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
 import java.time.LocalDate
+import java.util.Locale
 
 /**
  * Chronological day view. The current-time marker is informational; it never changes task state.
@@ -132,7 +133,7 @@ private fun TimelineTaskRow(
 
 private fun formatTimelineMinute(value: Int): String {
     val safe = value.coerceIn(0, 1439)
-    return "%02d:%02d".format(safe / 60, safe % 60)
+    return String.format(Locale.ROOT, "%02d:%02d", safe / 60, safe % 60)
 }
 
 private fun timelineStateLabel(state: DailyTaskState): String = when (state) {
