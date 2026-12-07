@@ -19,7 +19,7 @@ data class AppSettings(
         require(timezoneId.isNotBlank() && localeTag.isNotBlank())
         require(runCatching { ZoneId.of(timezoneId) }.isSuccess) { "timezoneId must be a valid IANA/Java time-zone ID" }
         require(unitsSystem in setOf("metric", "imperial"))
-        require(themeMode in setOf("system", "light", "dark"))
+        require(themeMode in setOf("system", "light", "dark", "amoled"))
         require(primarySymbol.matches(Regex("[A-Z0-9._-]{1,16}")))
         require(brokerUtcOffsetHours in -12..14)
         require(enabledModules.none(String::isBlank))
