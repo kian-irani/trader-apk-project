@@ -39,6 +39,10 @@ Keep **Issues** enabled under **Settings → General → Features**. The questio
 3. Create categories: Announcements, Ideas, Q&A, Show and tell, Development.
 4. Pin the Roadmap & feedback post described in [DISCUSSIONS.md](DISCUSSIONS.md).
 
+## Funding and donation settings
+
+No `.github/FUNDING.yml` is added because the existing support method is a TRON/TRC20 wallet address, not a configured GitHub Sponsors/Open Collective provider. The address and safe-transfer instructions are shown directly in both READMEs and in `DONATE.md`.
+
 ## Social preview
 The source vector is [`assets/social-preview.svg`](../assets/social-preview.svg). GitHub social preview requires PNG/JPG upload: **Settings → General → Social preview → Edit → Upload image → Save**. Export SVG at 1280×640 before upload.
 
