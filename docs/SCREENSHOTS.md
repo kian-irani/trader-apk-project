@@ -22,3 +22,24 @@ Do not describe a mockup as an app screenshot. Do not fabricate screens for unim
 ## Export the PNG set
 
 Run `python3 scripts/generate-screenshots.py --out docs/screenshots/renders` after installing CairoSVG to export the vector previews at 1080×2340 (phone aspect ratio) and 1920×1080 (desktop concept). These remain illustrative mockups, not screenshots captured from a device. For the complete brand PNG export set, run `python3 scripts/render-artwork.py --out artwork-export`; the workflow `.github/workflows/artwork-export.yml` can also produce a downloadable export artifact.
+
+
+## Native Compose render evidence
+
+Two real Compose UI renders were captured by the Roborazzi/Robolectric Native Graphics test suite:
+
+- `onboardingPersianLight` — Persian onboarding, Light theme.
+- `settingsPersianDark` — Persian Settings, Dark theme.
+
+**Provenance:** screenshot-record workflow run [47863309858](https://github.com/kian-irani/trader-apk-project/actions/runs/47863309858), source commit `61eaafa9b2f024abc86a57fda3fdf5f1e825c364`, artifact `Native-Compose-Screenshot-Baselines` (artifact ID `16079129428`; SHA-256 `6b8a30fdf38fef926b4f6b0199891ce6dfa61fbba2860dcb8f35cc666c480812`). The artifact contains the two PNG renders and expires according to GitHub's artifact-retention policy.
+
+These are genuine Compose renders produced in JVM/Robolectric Native Graphics—not emulator screenshots and not physical-device captures. They use default/synthetic settings and contain no user records. They are review evidence only: they are **not committed golden baselines**, and deterministic pixel-diff verification is not enabled yet.
+
+### Initial visual review
+
+- Persian glyph rendering and RTL alignment are visible in both themes; bundled typography is being applied.
+- The current onboarding still presents timezone, symbol, language, unit and module choices in a long form.
+- Settings is also a vertically stacked form; grouping, search, progressive disclosure and instant-apply behavior remain UX redesign work.
+- These renders establish a reproducible technical capture path, not visual acceptance of the final product design.
+
+Do not promote these two images to permanent golden baselines until the UX-01 design-system and UX-02 Settings redesign have stabilized the screens. Capture and review the new screen states first, then commit a deliberately versioned golden set and enable pixel-diff verification.
