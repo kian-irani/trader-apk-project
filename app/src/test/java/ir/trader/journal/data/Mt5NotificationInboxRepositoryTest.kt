@@ -35,7 +35,7 @@ class Mt5NotificationInboxRepositoryTest {
             assertEquals("XAUUSD", saved.symbol)
             assertEquals("987", saved.referenceTicket)
             assertEquals(4.20, saved.profit!!, 0.000001)
-            assertEquals("PENDING", saved.reviewState)
+            assertFalse(saved.reviewed)
         } finally {
             database.close()
         }
@@ -92,7 +92,7 @@ class Mt5NotificationInboxRepositoryTest {
             assertEquals(1.0800, saved.price, 0.000001)
             assertEquals(3.5, saved.profit!!, 0.000001)
             assertEquals("EUR", saved.profitCurrency)
-            assertEquals("REVIEWED", saved.reviewState)
+            assertTrue(saved.reviewed)
         } finally {
             database.close()
         }
@@ -113,7 +113,7 @@ class Mt5NotificationInboxRepositoryTest {
             assertFalse(repository.editPending(pendingId, original.copy(volume = -0.1)))
             val stillPending = repository.observePending().first().single()
             assertEquals("XAUUSD", stillPending.symbol)
-            assertEquals("PENDING", stillPending.reviewState)
+            assertFalse(stillPending.reviewed)
         } finally {
             database.close()
         }
