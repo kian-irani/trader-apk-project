@@ -7,10 +7,10 @@ Last reviewed: 2026-12-07
 - NATIVE-02 through NATIVE-06 and SYS-01 are merged.
 - NATIVE-05 delivers the Native Today dashboard, Planner, Calendar navigation and Checklist, backed by Room.
 - NATIVE-06 delivers Health Connect read-only sleep import with explicit consent, habits and timezone-aware local reminders.
-- NATIVE-07 implementation is complete in PR #73; exact-head Android/Compose tests, Android lint, Debug APK, Room schema preflight, Native privacy guards, legacy JS regression, workflow consistency and actionlint passed. The PR merge and post-merge main checks are the integration gate.
+- NATIVE-07 is merged and integrated; Room v2 and Wellness backup codec are present.
 - Native Wellness covers workout plans/sessions/sets, hydration, optional nutrition and study/focus sessions. Destructive actions require confirmation; hydration/nutrition edits preserve identity and timestamps.
-- Room schema is v2 with a reviewed v1→v2 migration. Wellness Backup codec covers wellness records only; unified app-wide Backup/Restore remains NATIVE-11.
-- Trading and Reports remain unfinished Native destinations. Legacy WebView assets remain until NATIVE-14.
+- Room schema is v3 with reviewed v1→v2 and v2→v3 migrations. Wellness Backup codec still covers wellness records only; unified app-wide Backup/Restore remains NATIVE-11.
+- NATIVE-08 Personal events/finance merged in PR #74 at main SHA 108732d649f1f6dbb6ad01bec51e69b8130c0756. Trading is being implemented under NATIVE-09; Reports remain NATIVE-12. Legacy WebView assets remain until NATIVE-14.
 - No physical-device QA or signed production release is claimed.
 
 ## Milestones
@@ -20,9 +20,9 @@ Last reviewed: 2026-12-07
 - NATIVE-04 — Room/DataStore foundation: DONE.
 - NATIVE-05 — Today dashboard, Planner, Calendar and Checklist: DONE.
 - NATIVE-06 — Sleep, Habits and Reminder Engine: DONE; physical-device QA remains pending.
-- NATIVE-07 — Fitness, hydration/nutrition and Study/Focus: implementation and exact-head CI DONE; merge/main verification pending at this checkpoint.
-- NATIVE-08 — Tasks, Events and Personal Finance: draft PR #72 exists; its exact-head CI passed on an earlier main base. Rebase/update and rerun required after NATIVE-07 merges.
-- NATIVE-09 — Trading Planner, Risk, Checklist and Journal: NOT STARTED.
+- NATIVE-07 — Fitness, hydration/nutrition and Study/Focus: DONE and merged.
+- NATIVE-08 — Tasks, Events and Personal Finance: DONE; PR #74 merged after rebase; exact-head PR CI passed. Main CI is running on the merge SHA.
+- NATIVE-09 — Trading Planner, Risk, Checklist and Journal: IN PROGRESS on `native/native-09-trading-risk-journal`.
 - NATIVE-10 onward — MT5 integration, unified backup/restore, reports/analytics, security/QA, WebView retirement and Native RC: NOT COMPLETE.
 
 ## Needs-User
@@ -44,9 +44,16 @@ Last reviewed: 2026-12-07
 - MT5 integration stays read-only and opt-in; no automated order/position actions or broker credentials.
 
 ## Open pull requests
-- PR #73: NATIVE-07 implementation and exact-head checks complete; merge and post-merge verification pending at this checkpoint.
-- PR #72: draft NATIVE-08; requires update/rebase after NATIVE-07 integration.
+- PR #74: NATIVE-08 merged; no longer open.
 - PR #65: branch-hygiene follow-up; separate from product milestones.
 
 ## Next step
-Merge PR #73 only with its documentation-inclusive exact-head checks green; verify main CI and CodeQL, then publish an explicitly unsigned Native wellness preview with clear limitations. After that, update/rebase PR #72 against the verified main. Keep physical-device QA and production signing as owner actions; keep MT5 listener disabled until its separate security/consent milestone is complete.
+Finish NATIVE-09 trading planner/risk/checklist/journal on the topic branch; validate exact-head CI and merge only after required checks pass. Keep risk values unset until user-entered; do not activate MT5 listener or any order execution. Unified Backup/Restore and MT5 pipeline remain later milestones.
+
+
+## NATIVE-08 merge checkpoint — 2026-12-07
+- PR #74 rebased NATIVE-08 onto the latest main without reverting NATIVE-07 and merged successfully.
+- Merge SHA: `108732d649f1f6dbb6ad01bec51e69b8130c0756`.
+- Exact-head PR CI run `47791365814`: PASS (Android/Room, privacy preflight, JS regression and workflow lint).
+- Post-merge main Android/Room and CodeQL workflows were running at the start of NATIVE-09; their final result must be verified before release.
+- NATIVE-09 topic branch: `native/native-09-trading-risk-journal`, based on the NATIVE-08 merge SHA.
