@@ -1193,7 +1193,7 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 ### UX03-01 — Skippable onboarding and optional permission page | P0
 - [x] Add an explicit skip action that marks onboarding complete while preserving the existing default settings and enabled modules.
 - [x] Add an optional permission page within onboarding; users can return to setup without granting anything.
-- [x] Show notification and exact-alarm permission status, refresh status on resume, and request/open system settings only after an explicit user action.
+- [x] Show notification and exact-alarm permission status, refresh status on resume, and request/open system settings only after an explicit user action. No permission dialog or Settings intent is launched during initial composition.
 - [x] Keep MT5 notification access visibly fail-closed; no listener is registered or permission requested.
 - [x] Add regression tests for skip behavior and the optional permission flow.
 - [ ] Validate exact-head Android unit tests, Lint, Debug APK, architecture, CodeQL, documentation and dependency checks.
