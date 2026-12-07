@@ -34,6 +34,9 @@ class BackupEncryptionTest {
             BackupEncryption.encrypt("backup", "short".toCharArray())
         }
         assertThrows(IllegalArgumentException::class.java) {
+            BackupEncryption.encrypt("backup", CharArray(129) { 'x' })
+        }
+        assertThrows(IllegalArgumentException::class.java) {
             BackupEncryption.decrypt("OTHER_FORMAT.payload", "a-long-passphrase-123".toCharArray())
         }
         assertThrows(IllegalArgumentException::class.java) {
