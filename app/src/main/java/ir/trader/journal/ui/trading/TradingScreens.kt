@@ -14,6 +14,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -50,11 +51,15 @@ fun TradingScreen(
     onReviewNotification: (String) -> Unit = {},
     onDiscardNotification: (String) -> Unit = {},
     onEditNotification: (String, Mt5NotificationEvent) -> Unit = { _, _ -> },
+    onImportAsOpenTrade: (String) -> Unit = {},
+    onImportAsCloseTrade: (String, String) -> Unit = { _, _ -> },
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
     var showEditor by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<TradeRecord?>(null) }
     var editingNotification by remember { mutableStateOf<Mt5PendingNotification?>(null) }
+    var importOpenTarget by remember { mutableStateOf<Mt5PendingNotification?>(null) }
+    var importCloseTarget by remember { mutableStateOf<Mt5PendingNotification?>(null) }
     val closed = trades.filter { it.exitPrice != null }
     val scoredClosed = closed.filter { it.profitLoss != null }
     val wins = scoredClosed.count { it.profitLoss!! > 0.0 }
@@ -98,6 +103,8 @@ fun TradingScreen(
                             Text("Ticket: ${event.referenceTicket}", style = MaterialTheme.typography.bodySmall)
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 TextButton(onClick = { editingNotification = event }) { Text("اصلاح اطلاعات") }
+                                TextButton(onClick = { importOpenTarget = event }) { Text("ثبت معامله باز") }
+                                TextButton(onClick = { importCloseTarget = event }) { Text("ثبت خروج") }
                                 TextButton(onClick = { onReviewNotification(event.id) }) { Text("بررسی شد") }
                                 TextButton(onClick = { onDiscardNotification(event.id) }) { Text("حذف") }
                             }
@@ -145,6 +152,68 @@ fun TradingScreen(
                 }
             }
         }
+    }
+    importOpenTarget?.let { notification ->
+        AlertDialog(
+            onDismissRequest = { importOpenTarget = null },
+            title = { Text("ثبت به‌عنوان معامله باز") },
+            text = {
+                Text(
+                    "${notification.symbol} • ${if (notification.side == Mt5TradeSide.BUY) "خرید" else "فروش"}\n" +
+                        "قیمت ورود: ${formatTradePrice(notification.price)}\n" +
+                        "حجم: ${formatTradePrice(notification.volume)}\n" +
+                        "این رویداد با تأیید شما به‌عنوان معامله جدید ثبت می‌شود.",
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    onImportAsOpenTrade(notification.id)
+                    importOpenTarget = null
+                }) { Text("تأیید و ثبت") }
+            },
+            dismissButton = { TextButton(onClick = { importOpenTarget = null }) { Text("انصراف") } },
+        )
+    }
+    importCloseTarget?.let { notification ->
+        val candidates = trades.filter {
+            it.exitPrice == null && it.symbol.equals(notification.symbol, ignoreCase = true)
+        }
+        var selectedTradeId by remember(notification) { mutableStateOf<String?>(null) }
+        AlertDialog(
+            onDismissRequest = { importCloseTarget = null },
+            title = { Text("ثبت خروج روی معامله موجود") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("رویداد ${notification.symbol} با قیمت ${formatTradePrice(notification.price)}")
+                    if (candidates.isEmpty()) {
+                        Text("معامله بازی با این نماد پیدا نشد. ابتدا معامله را ثبت کنید.")
+                    } else {
+                        Text("معامله‌ای را که این اعلان می‌بندد انتخاب کنید:")
+                        candidates.forEach { trade ->
+                            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                                RadioButton(
+                                    selected = selectedTradeId == trade.id,
+                                    onClick = { selectedTradeId = trade.id },
+                                )
+                                Text(
+                                    "${if (trade.direction == TradeDirection.BUY) "خرید" else "فروش"} • ورود ${formatTradePrice(trade.entryPrice)} • حجم ${trade.volume?.let(::formatTradePrice) ?: "—"}",
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = selectedTradeId != null && candidates.isNotEmpty(),
+                    onClick = {
+                        selectedTradeId?.let { onImportAsCloseTrade(notification.id, it) }
+                        importCloseTarget = null
+                    },
+                ) { Text("تأیید خروج") }
+            },
+            dismissButton = { TextButton(onClick = { importCloseTarget = null }) { Text("انصراف") } },
+        )
     }
     editingNotification?.let { notification ->
         Mt5InboxEditDialog(

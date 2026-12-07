@@ -259,6 +259,8 @@ interface FocusSessionDao {
 interface TradeRecordDao {
     @Query("SELECT * FROM trade_records ORDER BY openedAtEpochMillis DESC")
     fun observeAll(): Flow<List<TradeRecordEntity>>
+    @Query("SELECT * FROM trade_records WHERE id = :tradeId LIMIT 1")
+    suspend fun getById(tradeId: String): TradeRecordEntity?
     @Upsert suspend fun upsert(trade: TradeRecordEntity)
     @Query("DELETE FROM trade_records WHERE id = :tradeId")
     suspend fun delete(tradeId: String)
@@ -297,6 +299,8 @@ data class Mt5NotificationInboxEntity(
 interface Mt5NotificationInboxDao {
     @Query("SELECT * FROM mt5_notification_inbox WHERE reviewState = 'PENDING' ORDER BY postedAtEpochMillis DESC")
     fun observePending(): Flow<List<Mt5NotificationInboxEntity>>
+    @Query("SELECT * FROM mt5_notification_inbox WHERE id = :id AND reviewState = 'PENDING' LIMIT 1")
+    suspend fun getPendingById(id: String): Mt5NotificationInboxEntity?
 
     @Query("SELECT * FROM mt5_notification_inbox ORDER BY postedAtEpochMillis DESC LIMIT :limit")
     fun observeRecent(limit: Int): Flow<List<Mt5NotificationInboxEntity>>
