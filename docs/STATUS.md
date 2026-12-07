@@ -73,7 +73,8 @@ These results apply to the verified main SHA listed above. They do not establish
 ## Open pull requests / operations
 
 - PR #75 — NATIVE-09 — merged.
-- PR #65 — branch-hygiene follow-up; separate from product milestones.
+- PR #90 — NATIVE-10 MT5 parser and Room inbox foundation — open; listener remains disabled and consent/privacy gates are incomplete.
+- PR #91 — UX-00 audit, launcher theme and repository documentation cleanup — open; do not merge until all exact-head checks pass.
 - Repository Description, Homepage, Topics and Social Preview cannot be changed through the currently exposed GitHub actions. Prepared exact metadata and the 1280×640 source artwork are in [REPOSITORY_PROFILE.md](REPOSITORY_PROFILE.md) and [social-preview.svg](brand/social-preview.svg); an owner must upload the rendered image and apply the metadata in repository settings.
 
 ## Next step

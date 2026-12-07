@@ -72,3 +72,10 @@ The launcher now receives a localized product label and a SplashScreen + Materia
 - GitHub Actions on this topic branch: pending after commit.
 - Physical device: **NOT TESTED**.
 - Font bundling, screenshot matrix, visual QA scoring and full settings coverage: **OPEN**.
+
+
+## Repository structure finding
+
+**R17 — Root-level planning and workflow duplication (confirmed; corrected in PR #91).**
+
+The root contained `Plan.md`, `ROADMAP.md`, `Reading.md`, `README-APK.md`, `MASTER_PROJECT_INSTRUCTIONS.md`, `DONATE.md` and an unused `workflow-copy.txt`, alongside required Gradle/build/runtime files. This made the canonical plan and workflow unclear. Durable material has been moved under `docs/`, duplicate aliases removed, and the obsolete workflow copy deleted. See [STRUCTURE.md](STRUCTURE.md).

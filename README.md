@@ -265,7 +265,7 @@ Life & Trading Assistant is free to use. Donations are **optional** and do not u
 TEVuoZ7574341zbc8pc5jrrBrgqGGMys5q
 ```
 
-[💝 Full donation details](DONATE.md) · [Telegram support](https://t.me/Kian_irani_t)
+[💝 Full donation details](docs/community/DONATE.md) · [Telegram support](https://t.me/Kian_irani_t)
 
 > **Transfer safety:** use the TRON network and TRC20 only. Verify the complete address and network in your wallet before confirming. Blockchain transfers are generally irreversible; send only what you can comfortably afford. This is a voluntary donation, not a purchase, investment or promise of return.
 

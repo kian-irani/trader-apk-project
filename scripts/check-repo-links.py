@@ -6,14 +6,14 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [
-    "README.md", "README.fa.md", "CONTRIBUTING.md", "PRIVACY.md", "ROADMAP.md",
-    "docs/README.md", "docs/BRAND.md", "docs/PLAN.md", "docs/MASTER_ROADMAP.md",
+    "README.md", "README.fa.md", "CONTRIBUTING.md", "PRIVACY.md",
+    "docs/README.md", "docs/BRAND.md", "docs/PLAN.md", "docs/MASTER_ROADMAP.md", "docs/STRUCTURE.md", "docs/DECISIONS.md", "docs/GETTING_STARTED.md",
     "docs/STATUS.md", "docs/PROJECT_STATUS.md", "docs/FEATURES.md",
     "docs/ARCHITECTURE.md", "docs/BUILD_AND_TEST.md", "docs/PRODUCT_SCOPE.md",
     "docs/INSTALL.md", "docs/USER-GUIDE.md", "docs/ROUTINE-PLANNER.md", "docs/METATRADER-LOGGING.md",
     "docs/FAQ.md", "docs/TROUBLESHOOTING.md", "docs/BUILDING.md",
     "docs/TRANSLATIONS.md", "docs/SCREENSHOTS.md", "docs/REPO-SETTINGS.md",
-    "docs/REPOSITORY_PROFILE.md", "docs/PROFILE-README-SNIPPET.md",
+    "docs/REPOSITORY_PROFILE.md", "docs/PROFILE-README-SNIPPET.md", "docs/governance/MASTER_PROJECT_INSTRUCTIONS.md", "docs/community/DONATE.md", "docs/releases/LEGACY_APK.md",
     "docs/issues-drafts.md", "docs/DISCUSSIONS.md", "docs/STORE-LISTING.md",
 ]
 MD_LINK = re.compile(r"!?(?:\[[^\]]*\])\(([^)]+)\)")
