@@ -1,44 +1,29 @@
-# PHASE 07 — Workout and Backup/Restore Preview
+# PHASE 07 — Native Fitness and Wellness Preview
 
-**Preview version:** `0.7.0-preview.1`  
-**GitHub tag:** `v0.7.0-preview.1`  
-**Release type:** unsigned Android Debug APK for preview/testing; not production-signed.
+**Preview version:** `0.7.0-preview.2`  
+**GitHub tag:** `v0.7.0-preview.2`  
+**Release type:** unsigned Native Android Debug APK for preview/testing; not production-signed.
 
-## Delivered
+## Included Native functionality
 
-- Workout catalog, weekly plans, strength/cardio sessions and workout history.
-- Versioned workout storage with validated snapshots, legacy migration and crash recovery.
-- Versioned backup/restore allowlist including exercises, workout plans, workout sessions and workout schema version.
-- Validation of imported backup structure and workout references before writes.
-- Legacy backup compatibility: backups created before workout storage do not erase current workout records.
-- Recoverable import journal with rollback when a write fails; internal recovery journals are never exported.
-- Recovery of interrupted restore operations before the application UI initializes.
-- In-app restore confirmation that works without relying on `window.confirm` in Android WebView.
-- Canonical Web assets mirrored to Android and backup module included in the PWA offline cache.
-- Automated regression coverage for backup/restore, workout storage/UI and static asset parity.
+- Native workout plans, workout sessions and exercise-set logging/history.
+- Safe confirmation before deleting workout plans, sessions, sets and focus sessions.
+- Hydration logging with daily totals, editing and confirmed deletion.
+- Nutrition meal logging with optional calories/macros, editing and confirmed deletion; no automatic estimates or prescribed targets.
+- Study/focus sessions with subject/goal, start/finish, interruption count and local history.
+- Local Room v2 persistence and reviewed v1→v2 migration.
+- Versioned Wellness Backup codec coverage for workouts, hydration, nutrition and focus.
 
 ## Validation
 
-The preview workflow must run the same ten JavaScript/static suites as the primary JavaScript CI before building:
-`mt`, `dashboard`, `planner`, `sleep`, `habits`, `workouts`, `workout-ui`, `workout-store`, `backup` and `static-assets`.
-
-The PR validation additionally requires Android Debug APK, Web PWA Validation and CodeQL to pass on the final PR head. Main-branch CI is verified after merge.
+- Exact-head PR CI passed Android unit/Compose tests, Android lint, Debug APK assembly, Room schema preflight, Native privacy guardrails, legacy JavaScript regression, workflow consistency and actionlint.
+- The release workflow must rerun the same Android test/lint/Debug build and Room/Native safety preflights on the exact main-derived release source before publishing.
+- Physical-device QA is not represented by CI and remains an owner action.
 
 ## Important limitations
 
-- The APK is an unsigned Debug preview for testing only, not a production-signed release.
-- Physical-device interaction, restore behavior and persistence QA are intentionally left for the product owner to execute on the target Android phone; automated CI does not replace this testing.
-- Android/Web data remain local and separate; no cloud sync is introduced.
-- No MT5 order or position automation is included.
-
-
-## Published preview evidence
-
-- GitHub Release: https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1
-- Successful workflow run: `47593235668`.
-- Source commit on main: `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`.
-- Workflow artifact ID: `15963113462`.
-- APK SHA-256: `5029627a96de3f4b61719c602486b07c76fa6419c5b1675cad82557be5ae5d1a`.
-- A subsequent duplicate trigger (run `47593325506`) was safely rejected because the immutable tag already existed; the original release was not modified.
-
-The APK is an unsigned Debug preview for testing only. Workout reminders and real-device QA remain open; the owner will perform physical-device testing.
+- This is an unsigned Debug preview for testing only, not a production-signed release.
+- Trading, risk management, Native MT5 ingestion, reports, unified app-wide Backup/Restore and WebView retirement are not included.
+- Workout-specific reminders, expanded hydration charts/targets, study library and full Pomodoro flows remain open.
+- No cloud sync, network data transfer, broker credentials, order automation or medical/nutrition recommendations are introduced.
+- Install/upgrade, RTL/font scaling, persistence, Health Connect permission lifecycle, notifications, Doze and reboot behavior must be tested on a physical Android device.
