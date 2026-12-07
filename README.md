@@ -44,8 +44,8 @@ Life & Trading Assistant combines personal planning, routines, wellness tracking
 The product is designed to help users manage the whole day—not just trading sessions. Life planning remains the foundation; trading tools are an integrated, safety-bounded module.
 
 <blockquote>
-<strong>Project state — 7 December 2026</strong><br>
-Native milestones NATIVE-01 through NATIVE-09 are integrated into <code>main</code>. NATIVE-09 adds the first Native trading journal and risk-planning foundation. NATIVE-10 through NATIVE-15 remain open. No Native public preview, production-signed APK or physical-device QA is claimed.
+<strong>Project state — 8 December 2026</strong><br>
+NATIVE-01 through NATIVE-09 are integrated. NATIVE-10 includes opt-in MT5 notification capture, independent Android/in-app consent, inbox review/edit/discard, reviewed history and explicit user-confirmed import (PRs #127, #130 and #136). PR #139 adds passing Robolectric coverage for listener access grant/revocation and persistent consent; system-level lifecycle and physical-device QA remain open. NATIVE-11 backup foundations are integrated; PR #137 is adding encrypted cross-store restore orchestration. SAF, durable crash recovery, user-facing restore flow and device QA remain open. A limited PHASE 07 Wellness-only unsigned Native Debug preview is published; this is not the full product or a production-signed release.
 </blockquote>
 
 ## What is already in the Native app?
@@ -58,7 +58,7 @@ Native milestones NATIVE-01 through NATIVE-09 are integrated into <code>main</co
 | Sleep & habits | Opt-in, read-only Health Connect sleep import; habit tracking and timezone-aware local reminders |
 | Wellness | Workout plans and sessions/sets, hydration records, optional nutrition logs and study/focus sessions |
 | Personal management | Personal tasks, events, calendar and finance records |
-| Trading — NATIVE-09 | Manual trade journal CRUD, trading checklist, directional risk-level validation and R-multiple metrics |
+| Trading — NATIVE-09/10 | Manual journal, checklist/R metrics, opt-in MT5 inbox, review/edit/discard and user-confirmed transactional import; permission/consent regression tests |
 
 The table describes Native functionality integrated in the repository—not a claim that every planned product feature is complete. For the precise inventory, see [FEATURES.md](docs/FEATURES.md).
 
@@ -137,11 +137,11 @@ flowchart LR
 
 | Platform | File | Notes |
 |---|---|---|
-| Android Native | Not published yet | No public Native APK is available at this time |
+| Android Native | [v0.7.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.2) | Limited PHASE 07 Wellness-only unsigned Debug APK; not the full product |
 | Historical Android preview | [GitHub Releases](https://github.com/kian-irani/trader-apk-project/releases) | Legacy Hybrid/WebView previews; not the current Native app |
 | Desktop | Not available | No desktop client is implemented |
 
-There is currently **no published Native Android preview**. A future Native preview will be clearly labelled as a Debug/test build unless production signing is explicitly documented. No production-signed APK or Play Store release is claimed.
+A limited **PHASE 07 Wellness Native preview** is published as an unsigned Debug APK for testing. It does not include the full product, MT5 journaling or unified app-wide Backup/Restore. No production-signed APK or Play Store release is claimed.
 
 ### Quick start for users
 
