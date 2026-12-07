@@ -72,7 +72,7 @@ These results apply to the verified main SHA listed above. They do not establish
 
 - PR #75 — NATIVE-09 — merged.
 - PR #65 — branch-hygiene follow-up; separate from product milestones.
-- Repository metadata fields such as Description, Homepage and Topics, plus the Social Preview image setting, require repository settings/API write access not exposed by the current GitHub action set. README and a social-preview asset can be prepared in-repository; the GitHub settings themselves must be applied by an owner with the required permission.
+- Repository Description, Homepage, Topics and Social Preview cannot be changed through the currently exposed GitHub actions. Prepared exact metadata and the 1280×640 source artwork are in [REPOSITORY_PROFILE.md](REPOSITORY_PROFILE.md) and [social-preview.svg](brand/social-preview.svg); an owner must upload the rendered image and apply the metadata in repository settings.
 
 ## Next step
 
