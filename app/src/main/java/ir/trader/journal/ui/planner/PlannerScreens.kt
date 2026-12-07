@@ -62,7 +62,7 @@ fun TodayScreen(
     onOpenLife: () -> Unit = {},
     onOpenWellness: () -> Unit = {},
     onOpenPersonal: () -> Unit = {},
-)
+) {
     val dayTasks = scheduledTasksForDate(tasks, date)
     val summary = summarizePlannerDay(tasks, statuses, date)
     val nextTask = nextPlannerTask(tasks, statuses, date, currentMinuteOfDay)
