@@ -110,6 +110,7 @@ class DataLayerTest {
         habitRepository.saveLog(log)
         assertEquals(habit, habitRepository.observeHabits().first().single())
         assertEquals(log, habitRepository.observeLogs(habit.id).first().single())
+        assertEquals(log, habitRepository.observeLogsForDate(20_000L).first().single())
 
         val trade = TradeRecord(
             id = "trade-domain", symbol = "XAUUSD", direction = TradeDirection.BUY,
