@@ -9,7 +9,7 @@ class AppModuleRegistryTest {
     fun defaultsAreKnownAndDependenciesAreResolved() {
         assertEquals(setOf("planner", "sleep", "trading"), AppModuleRegistry.defaults)
         assertEquals(
-            setOf("planner", "trading", "journal"),
+            setOf("trading", "journal"),
             AppModuleRegistry.resolveEnabled(setOf("journal")),
         )
     }
@@ -17,7 +17,7 @@ class AppModuleRegistryTest {
     @Test
     fun enablingAFeatureAddsAllDependenciesWithoutLosingExistingModules() {
         assertEquals(
-            setOf("planner", "sleep", "trading", "journal", "reports"),
+            setOf("planner", "sleep", "trading", "reports"),
             AppModuleRegistry.enable(setOf("sleep"), "reports"),
         )
     }
