@@ -121,14 +121,12 @@ object ReminderAlarmScheduler {
     }
 
     internal fun notificationChannel(context: Context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                CHANNEL_ID,
-                "یادآورهای روزانه",
-                NotificationManager.IMPORTANCE_HIGH,
-            ).apply { description = "یادآوری فعالیت‌ها و عادت‌های برنامه‌ریزی‌شده" }
-            context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
-        }
+        val channel = NotificationChannel(
+            CHANNEL_ID,
+            "یادآورهای روزانه",
+            NotificationManager.IMPORTANCE_HIGH,
+        ).apply { description = "یادآوری فعالیت‌ها و عادت‌های برنامه‌ریزی‌شده" }
+        context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
     }
 
     internal fun showNotification(context: Context, reminder: Reminder) {
@@ -226,6 +224,14 @@ class ReminderActionReceiver : BroadcastReceiver() {
 
 class NativeReminderBootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        when (intent.action) {
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            Intent.ACTION_TIME_SET,
+            Intent.ACTION_TIMEZONE_CHANGED -> Unit
+            else -> return
+        }
+
         val pending = goAsync()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         scope.launch {

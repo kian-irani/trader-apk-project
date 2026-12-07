@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -68,7 +69,11 @@ def main() -> None:
             if script not in content:
                 fail(f"{relative} must use shared legacy regression command: {script}")
 
-    print("OK: Android workflows share the pinned Wrapper, SDK 36, Room preflight and common legacy test scripts")
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts/validate-native-architecture.py")],
+        check=True,
+    )
+    print("OK: Android workflows share the pinned Wrapper, SDK 36, Room preflight, legacy tests and Native architecture gates")
 
 
 if __name__ == "__main__":
