@@ -41,15 +41,15 @@ import ir.trader.journal.domain.trading.TradeRiskCalculator
 @Composable
 fun TradingScreen(
     trades: List<TradeRecord>,
-    pendingNotifications: List<Mt5PendingNotification>,
-    recentReviewedNotifications: List<Mt5PendingNotification>,
     primarySymbol: String,
     isLoading: Boolean,
     onSaveTrade: (TradeRecord) -> Unit,
     onDeleteTrade: (String) -> Unit,
-    onReviewNotification: (String) -> Unit,
-    onDiscardNotification: (String) -> Unit,
-    onEditNotification: (String, Mt5NotificationEvent) -> Unit,
+    pendingNotifications: List<Mt5PendingNotification> = emptyList(),
+    recentReviewedNotifications: List<Mt5PendingNotification> = emptyList(),
+    onReviewNotification: (String) -> Unit = {},
+    onDiscardNotification: (String) -> Unit = {},
+    onEditNotification: (String, Mt5NotificationEvent) -> Unit = { _, _ -> },
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
     var showEditor by remember { mutableStateOf(false) }
