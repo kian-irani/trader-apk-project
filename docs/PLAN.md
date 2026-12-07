@@ -1118,3 +1118,13 @@ Older checkpoint/handoff entries in this file are retained as historical audit r
 - **Branch:** `docs/repository-presentation-refresh`.
 - **Scope:** README.md, README.fa.md, DONATE.md, docs/STATUS.md, docs/PROJECT_STATUS.md, docs/FEATURES.md, docs/ARCHITECTURE.md, docs/BUILD_AND_TEST.md, docs/PLAN.md, docs/MASTER_ROADMAP.md, CHANGELOG.md, docs/REPOSITORY_PROFILE.md and docs/brand/social-preview.svg.
 - **Next after merge:** NATIVE-10 from the latest main.
+
+
+## Latest handoff — repository launch presence overhaul
+
+- **Branch:** `docs/polish-overhaul`, based on the verified NATIVE-09 main state and the previous repository-presentation draft.
+- **Scope:** bilingual README and visible TRON TRC20 donation section; brand identity; original SVG artwork; vector UI previews; documentation index and user/developer guides; static bilingual Pages site; privacy/terms; issue/discussion/store/profile drafts; release-preview and link-check automation.
+- **Truth boundary:** Native Android remains the only implemented app target. Desktop client is not implemented. Historical Releases remain Hybrid/WebView previews. MT5 listener remains disabled. No public Native APK, physical-device QA or production signing is claimed.
+- **Validation required on final PR head:** run link-check, actionlint/workflow consistency, CI and CodeQL. Inspect the Pages workflow; verify it copies shared SVG assets into the deploy artifact. Browser/device rendering and Lighthouse have not yet been executed in this session.
+- **Owner actions:** enable GitHub Pages with GitHub Actions, enable Discussions, apply repository description/topics/homepage after deployment, upload a PNG/JPG export of `assets/social-preview.svg`, and publish the additive profile README snippet in `docs/PROFILE-README-SNIPPET.md`.
+- **Next step after merge:** verify main CI and Pages deployment; continue NATIVE-10 from latest verified main.
