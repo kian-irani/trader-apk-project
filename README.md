@@ -44,8 +44,8 @@ Life & Trading Assistant combines personal planning, routines, wellness tracking
 The product is designed to help users manage the whole day—not just trading sessions. Life planning remains the foundation; trading tools are an integrated, safety-bounded module.
 
 <blockquote>
-<strong>Project state — 7 December 2026</strong><br>
-Native milestones NATIVE-01 through NATIVE-09 are integrated into <code>main</code>. NATIVE-09 adds the first Native trading journal and risk-planning foundation. NATIVE-10 through NATIVE-15 remain open. No Native public preview, production-signed APK or physical-device QA is claimed.
+<strong>Project state — 8 December 2026</strong><br>
+NATIVE-01 through NATIVE-09 are integrated. NATIVE-10 now includes opt-in MT5 notification capture, review/edit/discard, reviewed history and explicit user-confirmed import into TradeRecords (PRs #127, #130 and #136). Permission lifecycle end-to-end tests and physical-device QA remain open. NATIVE-11 backup foundations are integrated; PR #137 is adding encrypted cross-store restore orchestration. SAF file handling, durable crash recovery, user-facing restore flow and device QA remain open. No production-signed APK or physical-device QA is claimed.
 </blockquote>
 
 ## What is already in the Native app?
@@ -58,7 +58,7 @@ Native milestones NATIVE-01 through NATIVE-09 are integrated into <code>main</co
 | Sleep & habits | Opt-in, read-only Health Connect sleep import; habit tracking and timezone-aware local reminders |
 | Wellness | Workout plans and sessions/sets, hydration records, optional nutrition logs and study/focus sessions |
 | Personal management | Personal tasks, events, calendar and finance records |
-| Trading — NATIVE-09 | Manual trade journal CRUD, trading checklist, directional risk-level validation and R-multiple metrics |
+| Trading — NATIVE-09/10 | Manual trade journal, checklist/R metrics, opt-in MT5 notification inbox, review/edit/discard and user-confirmed transactional import |
 
 The table describes Native functionality integrated in the repository—not a claim that every planned product feature is complete. For the precise inventory, see [FEATURES.md](docs/FEATURES.md).
 
