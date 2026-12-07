@@ -2,4 +2,5 @@
 <resources>
     <string name="app_name">دستیار زندگی و ترید</string>
     <string name="theme_amoled">مشکی AMOLED</string>
+    <string name="daily_progress_description">پیشرفت امروز: %1$d درصد</string>
 </resources>
