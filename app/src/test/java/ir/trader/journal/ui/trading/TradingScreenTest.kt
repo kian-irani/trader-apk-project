@@ -1,6 +1,5 @@
 package ir.trader.journal.ui.trading
 
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -16,8 +15,8 @@ class TradingScreenTest {
         compose.setContent {
             TradingScreen(emptyList(), "XAUUSD", false, {}, {})
         }
-        compose.onNodeWithText("هنوز معامله‌ای ثبت نشده است.").assertExists()
-        compose.onNodeWithTag("trade_add").assertExists()
+        compose.onNodeWithText("هنوز معامله‌ای ثبت نشده است.").fetchSemanticsNode()
+        compose.onNodeWithTag("trade_add").fetchSemanticsNode()
     }
 
     @Test fun tradeSummaryShowsCalculatedRiskAndRMultiple() {
@@ -26,7 +25,7 @@ class TradingScreenTest {
         compose.setContent {
             TradingScreen(listOf(trade), "XAUUSD", false, {}, {})
         }
-        compose.onNodeWithText("XAUUSD • خرید").assertExists()
-        compose.onNodeWithText("ریسک قیمتی: 10  |  نسبت سود به ریسک: 2.00").assertExists()
+        compose.onNodeWithText("XAUUSD • خرید").fetchSemanticsNode()
+        compose.onNodeWithText("ریسک قیمتی: 10  |  نسبت سود به ریسک: 2.00").fetchSemanticsNode()
     }
 }
