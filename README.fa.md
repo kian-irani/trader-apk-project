@@ -6,6 +6,8 @@
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
   <img src="assets/banner.svg" alt="دستیار زندگی و ترید؛ برنامه‌ریزی روزانه و ثبت منظم معاملات" width="100%">
+
+<img src="assets/logo-mark.svg" alt="نشان برنامه دستیار زندگی و ترید" width="76">
 </picture>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/kian-irani/trader-apk-project/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/kian-irani/trader-apk-project/actions/workflows/ci.yml)
@@ -27,6 +29,14 @@
 # Life & Trading Assistant — دستیار زندگی و ترید
 
 **یک فضای بومی اندروید برای نظم زندگی روزانه و معاملات منضبط.**
+
+## این پروژه چیست؟
+
+یک اپلیکیشن بومی اندروید با اولویت زبان فارسی که برنامه‌ریز روزانه، روتین‌ها، سوابق سلامت و ژورنال دستی معاملات را در یک محیط محلی کنار هم قرار می‌دهد.
+
+## چرا ساخته شده است؟
+
+انضباط معاملاتی فقط به زمان حضور پای چارت وابسته نیست؛ خواب، آمادگی، تمرکز، ورزش، مسئولیت‌های روزانه و بازبینی معاملات نیز اهمیت دارند. این برنامه کمک می‌کند این روندها در کنار ثبت دستی معاملات قابل مشاهده و پیگیری باشند؛ بدون اینکه بروکر یا سامانه معامله خودکار باشد.
 
 این پروژه برنامه‌ریزی شخصی، روتین‌ها، پیگیری سلامت و ورزش و ژورنال معاملاتی را در یک اپلیکیشن فارسی‌محور و راست‌چین کنار هم قرار می‌دهد. هدف فقط ساخت ابزار ترید نیست؛ مدیریت زندگی روزانه هسته اصلی محصول است.
 
@@ -105,7 +115,7 @@
 
 <picture><img src="assets/diagram-architecture.svg" alt="نمودار معماری Native شامل Compose، Domain، Repository، Room، DataStore و سرویس‌های Android" width="100%"></picture>
 
-## روند کار در یک نگاه
+## روند کار در ۶۰ ثانیه
 
 ۱. زبان، منطقه زمانی، ترجیحات و ماژول‌های فعال را تنظیم کن.  
 ۲. وظایف و روتین‌های روز را برنامه‌ریزی کن.  
@@ -122,10 +132,41 @@ flowchart TD
 
 ## دانلود و نصب
 
-- **[صفحه نسخه‌ها در GitHub](https://github.com/kian-irani/trader-apk-project/releases)**
-- **[راهنمای ساخت و نصب اندروید](README-APK.md)**
+| پلتفرم | فایل | توضیح |
+|---|---|---|
+| Android Native | هنوز منتشر نشده | در حال حاضر APK عمومی Native نداریم |
+| پیش‌نمایش قدیمی اندروید | [صفحه Releases](https://github.com/kian-irani/trader-apk-project/releases) | نسخه‌های Legacy مبتنی بر Hybrid/WebView؛ نه اپ Native فعلی |
+| دسکتاپ | موجود نیست | نسخه دسکتاپ پیاده‌سازی نشده است |
 
-در حال حاضر **نسخه Native Preview منتشر نشده است**. APKهای قدیمی موجود در Releases، پیش‌نمایش‌های Legacy مبتنی بر Hybrid/WebView هستند و نباید با اپلیکیشن Native فعلی اشتباه گرفته شوند. نسخه آزمایشی آینده به‌وضوح به‌عنوان Debug/Test و بدون امضای تولیدی معرفی می‌شود، مگر اینکه اطلاعات امضای تولیدی صریحاً در همان Release اعلام شده باشد. انتشار تولیدی امضاشده یا انتشار در Play Store ادعا نمی‌شود.
+در حال حاضر **نسخه Native Preview منتشر نشده است**. نسخه آزمایشی آینده تا زمانی که امضای تولیدی آن صریحاً اعلام نشده باشد، به‌عنوان Debug/Test معرفی می‌شود. انتشار تولیدی امضاشده یا انتشار در فروشگاه‌ها ادعا نمی‌شود.
+
+### ساخت از سورس
+
+نیازمندی‌ها: JDK 17، Android SDK Platform 36 و Gradle Wrapper موجود در مخزن.
+
+```bash
+git clone https://github.com/kian-irani/trader-apk-project.git
+cd trader-apk-project
+./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
+```
+
+فایل Debug در مسیر `app/build/outputs/apk/debug/app-debug.apk` ساخته می‌شود. این نسخه برای تست است و امضای تولیدی ندارد. راهنمای کامل در [BUILDING.md](docs/BUILDING.md).
+
+## ساختار مخزن
+
+```text
+app/                 اپلیکیشن بومی Android با Kotlin و Compose
+app/src/main/        Manifest، رابط کاربری، منطق و داده
+app/src/test/        تست‌های JVM، Repository و Compose
+app/schemas/         Snapshotهای Room
+docs/                مستندات محصول، معماری و راهنماها
+docs-site/           صفحه معرفی دوزبانه
+assets/              هویت بصری و نمودارهای اختصاصی
+store/               متن معرفی فروشگاه و گرافیک
+scripts/             اسکریپت‌های تست و خروجی تصویر
+.github/workflows/   CI، امنیت، Pages و انتشار
+web/                 مرجع Legacy وب/PWA؛ نه محیط اجرای Native
+```
 
 ## مستندات پروژه
 
@@ -140,7 +181,11 @@ flowchart TD
 | [سیستم طراحی](docs/DESIGN_SYSTEM.md) | رنگ‌ها، RTL و راهنمای رابط |
 | [ساخت و تست](docs/BUILD_AND_TEST.md) | روش ساخت و اعتبارسنجی محلی و CI |
 | [تغییرات نسخه‌ها](CHANGELOG.md) | تاریخچه تغییرات |
-| [حمایت و دونیشن](DONATE.md) | راه‌های ارتباط و حمایت اختیاری |\n| [فهرست مستندات](docs/README.md) | راهنماهای کاربر، توسعه و مخزن |\n| [راهنمای برند](docs/BRAND.md) | هویت محصول و سیستم بصری |\n| [ثبت MetaTrader](docs/METATRADER-LOGGING.md) | وضعیت غیرفعال فعلی و طراحی آینده |\n| [تنظیمات ریپو](docs/REPO-SETTINGS.md) | متادیتا و تنظیمات مدیریتی GitHub |
+| [حمایت و دونیشن](DONATE.md) | راه‌های ارتباط و حمایت اختیاری |
+| [فهرست مستندات](docs/README.md) | راهنماهای کاربر، توسعه و مخزن |
+| [راهنمای برند](docs/BRAND.md) | هویت محصول و سیستم بصری |
+| [ثبت MetaTrader](docs/METATRADER-LOGGING.md) | وضعیت غیرفعال فعلی و طراحی آینده |
+| [تنظیمات ریپو](docs/REPO-SETTINGS.md) | متادیتا و تنظیمات مدیریتی GitHub |
 | [تنظیمات صفحه ریپو](docs/REPOSITORY_PROFILE.md) | متن معرفی، Topicها و تصویر Social Preview |
 
 ## حریم خصوصی و امنیت
@@ -159,6 +204,10 @@ flowchart TD
 - [Pull Requests](https://github.com/kian-irani/trader-apk-project/pulls)
 - [GitHub Actions](https://github.com/kian-irani/trader-apk-project/actions)
 - [Releases](https://github.com/kian-irani/trader-apk-project/releases)
+
+## مجوز و اعتبارها
+
+این مخزن تحت [مجوز MIT](LICENSE) منتشر می‌شود. فناوری‌های اصلی شامل Kotlin، Jetpack Compose، AndroidX، Room و DataStore هستند. جزئیات پیاده‌سازی در سورس و [راهنمای معماری](docs/ARCHITECTURE.md) قرار دارد.
 
 ## مشارکت و گزارش مشکل
 
