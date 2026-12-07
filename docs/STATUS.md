@@ -1,9 +1,9 @@
 # Project status
 
-**Current main SHA:** `ce0032bbaf3b4c9410657a43a6598f03c7caf850`  
+**Current main SHA:** `d2c92d8a559aa2987e328a739963f29a728053ed`  
 **Canonical integration branch:** `main`  
-**Latest integration:** PR [#126](https://github.com/kian-irani/trader-apk-project/pull/126) merged at `ce0032bbaf3b4c9410657a43a6598f03c7caf850`; it reconciles Native milestones and exact-head CI evidence.  
-**Main verification:** documentation link check [47907124079](https://github.com/kian-irani/trader-apk-project/actions/runs/47907124079) passed on this exact main SHA; Android CI [47907124090](https://github.com/kian-irani/trader-apk-project/actions/runs/47907124090) and CodeQL [47907124116](https://github.com/kian-irani/trader-apk-project/actions/runs/47907124116) are still running.  
+**Latest integration:** PR [#120](https://github.com/kian-irani/trader-apk-project/pull/120) merged at `d2c92d8a559aa2987e328a739963f29a728053ed`; it localizes daily progress accessibility semantics and normalizes localized digits. PR #126 remains the preceding documentation synchronization.  
+**Main verification:** Android CI [47907605816](https://github.com/kian-irani/trader-apk-project/actions/runs/47907605816) and CodeQL [47907605801](https://github.com/kian-irani/trader-apk-project/actions/runs/47907605801) are running on this exact main SHA. The preceding main SHA's documentation check passed; recheck current-head documentation when the next docs change is merged.  
 **Latest Native preview:** [v0.7.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.2), unsigned Debug APK for testing only; source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`.
 
 > This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
@@ -196,3 +196,12 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 - A clean NATIVE-10 branch `native-10/review-edit-inbox-events-main-v3` was created directly from current main. It carries only three intended implementation/test files plus canonical plan/status/roadmap/build evidence. It is not yet a PR and its checks have not run.
 - MT5 listener remains disabled by manifest and guarded by `scripts/validate-native-safety.py`; no activation is authorized.
 - No production release or device QA is claimed.
+
+
+## Execution checkpoint — 2026-12-07 23:38 UTC
+
+- PR #120 merged at main SHA `d2c92d8a559aa2987e328a739963f29a728053ed`; its post-merge Android CI run 47907605816 and CodeQL run 47907605801 are still running.
+- PR #126 is merged at prior main SHA `ce0032bbaf3b4c9410657a43a6598f03c7caf850`.
+- PR #128 contains pending-only MT5 inbox repository transitions and regression tests, based on the immediately preceding main. Its latest exact-head Android CI and CodeQL are in progress; documentation, artwork and Dependency Review have passed.
+- NATIVE-10 consent/revocation, user-facing inbox review/edit/discard UI and privacy/retention acceptance remain open. `MtListener` remains disabled.
+- PR #123 remains the stale startup-failed branch and must not be merged; PR #128 is the clean replacement.
