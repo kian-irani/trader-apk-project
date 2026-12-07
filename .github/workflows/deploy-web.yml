@@ -1,10 +1,12 @@
-name: Deploy Web PWA
+name: Deploy project landing page
 
 on:
   push:
     branches: [main]
     paths:
-      - 'web/**'
+      - 'docs-site/**'
+      - 'assets/**'
+      - 'docs/screenshots/**'
       - '.github/workflows/deploy-web.yml'
   workflow_dispatch:
 
@@ -25,20 +27,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python and Node
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Validate synchronized assets
-        run: python scripts/sync_web_to_android.py --check
-      - name: Check JavaScript syntax
-        run: for f in web/*.js web/sw.js; do node --check "$f"; done
+      - name: Validate landing page files
+        run: |
+          test -s docs-site/index.html
+          test -s docs-site/privacy.html
+          test -s docs-site/terms.html
+          test -s docs-site/sitemap.xml
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path("docs-site")
+          html = (root / "index.html").read_text()
+          for value in re.findall(r'(?:src|href)="([^"]+)"', html):
+              if value.startswith(("https://", "http://", "#", "mailto:", "tel:")):
+                  continue
+              target = (root / value.split("#", 1)[0]).resolve()
+              if not target.exists():
+                  raise SystemExit(f"Missing landing page asset: {value}")
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web
+          path: docs-site
       - id: deployment
         uses: actions/deploy-pages@v4
