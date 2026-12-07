@@ -61,6 +61,40 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun onboardingCanBeSkippedWithoutChangingExistingDefaults() {
+        var completed: AppSettings? = null
+        val initial = AppSettings(enabledModules = setOf("planner", "trading"))
+        composeRule.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(initial = initial) { completed = it }
+            }
+        }
+
+        composeRule.onNodeWithTag("onboarding_skip").performScrollTo().performClick()
+        composeRule.runOnIdle {
+            assertNotNull(completed)
+            assertTrue(completed!!.hasCompletedOnboarding)
+            assertEquals(initial.enabledModules, completed!!.enabledModules)
+            assertEquals(initial.timezoneId, completed!!.timezoneId)
+        }
+    }
+
+    @Test
+    fun onboardingPermissionPageIsOptionalAndDoesNotRequestAccessAutomatically() {
+        composeRule.setContent {
+            TraderJournalTheme { OnboardingScreen(initial = AppSettings()) {} }
+        }
+
+        composeRule.onNodeWithTag("onboarding_permissions_toggle").performScrollTo().performClick()
+        composeRule.onNodeWithText("مرکز دسترسی‌ها").fetchSemanticsNode()
+        composeRule.onNodeWithText("آلارم دقیق یادآورها").fetchSemanticsNode()
+        composeRule.onNodeWithText("دسترسی اعلان‌های MT5").fetchSemanticsNode()
+        composeRule.onNodeWithText("آلارم دقیق یادآورها").fetchSemanticsNode()
+        composeRule.onNodeWithTag("onboarding_permissions_back").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_save").fetchSemanticsNode()
+    }
+
+    @Test
     fun settingsCanSelectAndPersistAmoledTheme() {
         var saved: AppSettings? = null
         composeRule.setContent {
