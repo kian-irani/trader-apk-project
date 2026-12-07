@@ -24,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -38,12 +39,14 @@ import ir.trader.journal.domain.model.HabitLog
 import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.domain.model.Reminder
 import ir.trader.journal.ui.onboarding.OnboardingScreen
 import ir.trader.journal.ui.onboarding.SettingsScreen
 import ir.trader.journal.ui.life.LifeScreen
 import ir.trader.journal.ui.planner.ChecklistScreen
 import ir.trader.journal.ui.planner.PlannerScreen
 import ir.trader.journal.ui.planner.TodayScreen
+import ir.trader.journal.reminders.ReminderAlarmScheduler
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
@@ -56,6 +59,7 @@ fun AppNavigation(container: TraderAppContainer) {
     val current = AppDestination.fromRoute(backStackEntry?.destination?.route)
     val settings by container.settings.settings.collectAsState(initial = AppSettings())
     val scope = rememberCoroutineScope()
+    val appContext = LocalContext.current.applicationContext
     val zoneId = remember(settings.timezoneId) { ZoneId.of(settings.timezoneId) }
     val today = LocalDate.now(zoneId)
     var selectedDate by remember(settings.timezoneId) { mutableStateOf(today) }
@@ -77,6 +81,8 @@ fun AppNavigation(container: TraderAppContainer) {
         container.habitRepository.observeLogsForDate(today.toEpochDay())
     }
     val todayLogs by todayLogsFlow.collectAsState(initial = null as List<HabitLog>?)
+    val remindersFlow = remember(container) { container.reminderRepository.observeReminders() }
+    val reminders by remindersFlow.collectAsState(initial = null as List<Reminder>?)
     val currentMinuteOfDay = LocalTime.now(zoneId).toSecondOfDay() / 60
 
     LaunchedEffect(settings.hasCompletedOnboarding, current) {
@@ -174,12 +180,22 @@ fun AppNavigation(container: TraderAppContainer) {
                     sleepRecords = sleepRecords.orEmpty(),
                     habits = habits.orEmpty(),
                     todayLogs = todayLogs.orEmpty(),
+                    reminders = reminders.orEmpty(),
                     timezoneId = settings.timezoneId,
                     onSaveSleep = { record -> container.sleepRepository.saveRecord(record) },
                     onDeleteSleep = { id -> container.sleepRepository.deleteRecord(id) },
                     onSaveHabit = { habit -> container.habitRepository.saveHabit(habit) },
                     onSaveHabitLog = { log -> container.habitRepository.saveLog(log) },
-                    isLoading = sleepRecords == null || habits == null || todayLogs == null,
+                    onSaveReminder = { reminder ->
+                        container.reminderRepository.saveReminder(reminder)
+                        ReminderAlarmScheduler.scheduleNext(appContext)
+                    },
+                    onDeleteReminder = { id ->
+                        container.reminderRepository.deleteReminder(id)
+                        ReminderAlarmScheduler.cancel(appContext, id)
+                        ReminderAlarmScheduler.scheduleNext(appContext)
+                    },
+                    isLoading = sleepRecords == null || habits == null || todayLogs == null || reminders == null,
                 )
             }
             composable(AppDestination.PLANNER.route) {
