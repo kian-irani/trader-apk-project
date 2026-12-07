@@ -1,9 +1,9 @@
 # Project status
 
-**Last integrated implementation SHA:** `001d188b0d72f5dadb7d0f324b08fde1b67adcfd`  
+**Last integrated implementation SHA:** `53b28616c994c13f37234662c05af1eb1c55e3d2`  
 **Canonical integration branch:** `main`  
-**Last verified post-merge SHA:** `001d188b0d72f5dadb7d0f324b08fde1b67adcfd` (main CI run 47874603169 and CodeQL run 47874603430 passed)  
-**Active implementation PR:** consolidated UX-01 semantic palettes + persisted AMOLED mode — branch `feat/ux-01-semantic-amoled-consolidated`; exact-head checks pending
+**Active integration PR:** [#116](https://github.com/kian-irani/trader-apk-project/pull/116), branch `integration/ux-05-07-native-12`; includes UX-04…UX-07 and NATIVE-10…12; exact-head CI running  
+**Latest main merge:** PR #115 restored UX-02 module registry and unit tests; exact-head Android, lint, Room schema, CodeQL, documentation and dependency checks passed
 
 > This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
 
@@ -21,27 +21,27 @@
 | Milestone | Status | Evidence / boundary |
 |---|---|---|
 | NATIVE-01…09 | DONE / integrated | NATIVE-09 merged through PR #75 |
-| NATIVE-10 | IN PROGRESS — draft PR #90 | Parser and Room inbox foundation; listener remains disabled until consent, review/edit/discard and privacy gates pass |
-| NATIVE-11 | OPEN | Unified versioned backup/restore across every Room table and DataStore |
-| NATIVE-12 | OPEN | Validated analytics and reports |
+| NATIVE-10 | STAGED in PR #116 | Conservative MT5 parser, bounded Room inbox, migration tests; listener remains disabled pending consent/privacy controls |
+| NATIVE-11 | STAGED foundation in PR #116 | AES-GCM/PBKDF2 backup encryption foundation; full versioned Room + DataStore export/restore remains open |
+| NATIVE-12 | STAGED in PR #116 | Deterministic trade analytics and unit tests; account/currency scoping limitations documented |
 | NATIVE-13 | OPEN | Security, accessibility, performance and device QA |
 | NATIVE-14 | OPEN | Retire WebView/runtime only after Native parity |
 | NATIVE-15 | OPEN | Native RC and verified release process |
 
 ## UX redesign milestones
 
-UX-00…UX-07 are sequenced before NATIVE-10…15. Existing NATIVE definitions and acceptance criteria remain unchanged.
+UX and Native workstreams are developed in parallel on isolated branches, then consolidated and validated on an exact integration head. Existing NATIVE definitions and acceptance criteria remain unchanged.
 
 | Milestone | Status | Scope |
 |---|---|---|
 | UX-00 | IN PROGRESS — PRs #91/#92/#93/#95/#96/#97/#101/#102 merged | Source audit, native window/splash foundation, root/docs cleanup, licensed local fonts, Compose screenshot capture with committed golden PNGs and CI pixel-diff verification, HardcodedText lint error, architecture dependency gate and protected broadcast validation. Final visual QA remains open. |
-| UX-01 | IN PROGRESS — consolidated branch `fix/ux01-amoled-baseline` | Semantic Light/Dark/AMOLED palettes, WCAG contrast contract and persisted AMOLED Settings selection; screenshot baseline refresh and exact-head validation pending |
-| UX-02 | OPEN | Module registry, dependency handling, typed settings registry and native searchable Settings |
-| UX-03 | OPEN | Splash, skippable onboarding, permissions center and fail-closed MT helper |
-| UX-04 | OPEN | Module-generated navigation and bento dashboard |
-| UX-05 | OPEN | Trade entry, Journal and Analytics UI |
-| UX-06 | OPEN | 24-hour Planner and lifestyle modules |
-| UX-07 | OPEN | Accessibility, RTL, performance, motion and rendered visual QA |
+| UX-01 | INTEGRATED in main | Semantic Light/Dark/AMOLED palettes, WCAG contrast tests and persisted AMOLED Settings selection |
+| UX-02 | PARTIALLY INTEGRATED — PR #115 | Module registry, dependency handling and regression tests integrated; typed settings registry and searchable Settings remain open |
+| UX-03 | INTEGRATED in main via PR #110 | Skippable onboarding and optional permission flow; MT5 access remains fail-closed |
+| UX-04 | STAGED in PR #116 | Dashboard progress ring and timeline foundations; module-generated navigation/bento completion remains open |
+| UX-05 | STAGED in PR #116 | Trade-entry numeric formatting and screen regression coverage; remaining Journal/Analytics UI remains open |
+| UX-06 | STAGED in PR #116 | Daily timeline foundation; full 24-hour Planner/lifestyle coverage remains open |
+| UX-07 | STAGED in PR #116 | Dashboard/planner semantics and accessibility tests; full RTL, performance, motion and visual QA remain open |
 
 ## Merged UX-00 scope
 
@@ -121,10 +121,3 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 - UX-01 consolidation includes semantic palettes, contrast tests, persisted AMOLED mode, localized Settings selection and refreshed Settings/AMOLED screenshot baseline. Dedicated record/commit/verify workflow [47876450787](https://github.com/kian-irani/trader-apk-project/actions/runs/47876450787) passed; exact-head full CI is still required before merge.
 - PR #103 failure root cause: Roborazzi pixel-diff assertion for `settingsPersianDark` after the Settings screen changed; not a Kotlin compile, lint, schema or APK packaging failure. A new baseline is being regenerated and must be verified on the final combined head.
 - No Native public preview, production-signed release or physical-device QA is claimed.
-
-## Latest integration checkpoint — 2026-12-07
-
-- UX-02 module registry and tests restored on main by PR #115.
-- UX-05, UX-04/06/07 and NATIVE-12 are consolidated in PR #116; exact-head CI is required.
-- NATIVE-10/11 parser, durable inbox, Room schema snapshots, migration coverage and encrypted backup foundation are staged in the same integration branch; listener remains fail-closed pending privacy/consent controls.
-- No release or physical-device QA is claimed at this checkpoint.
