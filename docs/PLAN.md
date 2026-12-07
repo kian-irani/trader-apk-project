@@ -746,7 +746,7 @@
 | NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Done | صفحه خوشامدگویی و راه‌اندازی اولیه؛ فرم تنظیمات اولیه؛ صفحه Settings دائمی؛ فعال‌سازی ماژول‌ها؛ timezone/locale/units؛ Permission Center با rationale/status و مدیریت denied/revoked؛ کنترل دسترسی MT5 با opt-in صریح |
 | NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Done | مدل‌های Domain و روابط؛ Room/DAO/Repository؛ DataStore برای تنظیمات؛ schema versioning؛ constraints، transactions و تست CRUD/migration/backup boundary |
 | NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | In Progress | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
-| NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | Backlog | فرم واقعی ثبت خواب با تاریخ، ساعت خواب/بیداری و اعتبارسنجی؛ CRUD و تاریخچه؛ تکرار، انجام/رد/تعویق، snooze و اعلان؛ تست timezone/reboot/Doze/permission |
+| NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | In Progress | خواب فقط‌خواندنی از Health Connect با رضایت READ_SLEEP و تاریخچه محلی؛ CRUD عادت و ثبت پیشرفت روزانه؛ یادآور Native با تکرار، Done/Skip/Snooze، اعلان و بازیابی پس از reboot؛ تست timezone/Doze/permission/revocation |
 | NATIVE-07 | Fitness، آب/تغذیه و Study/Focus | P1 | Backlog | برنامه و ثبت جلسه، تاریخچه، ثبت اختیاری آب/تغذیه و مطالعه/تمرکز |
 | NATIVE-08 | Tasks، Events و Personal Finance | P1 | Backlog | وظایف/رویدادها، اولویت/تاریخ/یادآور، درآمد/هزینه و تست محاسبات |
 | NATIVE-09 | Trading Planner، Risk، Checklist و Journal | P0 | Backlog | سشن/نماد، قوانین ریسک، ژورنال CRUD، Pending result، تصاویر/یادداشت و تست محاسبات R |
@@ -1035,3 +1035,18 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Duplicate branch handling:** PR #67 was closed as superseded by PR #68 without merging. Its branch remains preserved for audit/recovery; no branch deletion was performed.
 - **Limitations:** no physical-device QA or signed release is claimed. Trading and Reports remain assigned to NATIVE-09/NATIVE-12; sleep/habits/reminders remain NATIVE-06.
 - **Next action:** validate the documentation-inclusive PR #68 head; inspect any failing step/log and fix root cause. Merge only after all required checks pass; then verify main CI and update this handoff with merge SHA and artifact evidence. Physical-device RTL, scrolling, accessibility and persistence QA remains Needs-User.
+
+## Latest handoff — NATIVE-05 merged / NATIVE-06 implementation and validation (2026-12-07)
+
+- **NATIVE-05:** PR #68 merged by squash to main. Exact-head PR CI and post-merge main CI/CodeQL passed. Native Today dashboard, Planner, Calendar navigation and Checklist are integrated.
+- **NATIVE-06 branch / PR:** `native/native-06-sleep-habits-reminders`, PR #69 open against main. This milestone remains In Progress until final exact-head CI and merge/main verification pass.
+- **Read before implementation:** `AGENTS.md`, the GitHub Project Delivery Skill, live Plan/Status and the relevant architecture, build, roadmap and source files were reviewed in this session.
+- **Existing foundation reused:** SleepRecord/Habit/HabitLog models, Room entities/DAOs and repositories already exist in Room schema v1; no schema migration is needed for sleep and habit UI.
+- **Sleep:** Native read-only Health Connect integration using stable client 1.1.0; explicit READ_SLEEP consent; last-30-day import only; source record IDs are used for local deduplication. No manual sleep-entry form is provided. Permission state is refreshed on resume.
+- **Habits:** Native create/edit, configurable unit/target, per-day progress, archive/reactivation and date-scoped progress query; existing Room storage is reused.
+- **Reminders:** New domain model and timezone-aware Monday-to-Sunday recurrence; DataStore persistence for reminder definitions and daily Done/Skipped outcomes; AlarmManager with exact delivery only when OS special access exists and inexact allow-while-idle fallback otherwise; notification actions Done/Skip/Snooze-10-minutes; reboot/package-replacement receiver; rescheduling on app start and CRUD changes.
+- **Safety:** No INTERNET permission, no cloud sync, no restricted USE_EXACT_ALARM declaration. Legacy SharedPreferences-based `Alarms.java` is not reused for Native reminders. MT5 listener remains disabled fail-closed. Corrupt reminder JSON fails visibly instead of being silently overwritten.
+- **Tests added:** Compose tests for Health Connect-only sleep UI, habit creation/progress and reminder creation; Room/repository test for date-scoped habit logs; DataStore reminder persistence and deletion cleanup; domain recurrence tests for weekdays, completed dates, one-time reminders and invalid configurations.
+- **Remaining validation:** exact-head Android/Room/Native safety, Android unit/Compose tests, lint, Debug APK, legacy JS/workflow lint and CodeQL must pass after the final branch update. Any cancelled run from an earlier head is not evidence for the latest head.
+- **Device QA:** Health Connect provider availability/permission grant and revocation, actual notification delivery, Doze timing, reboot recovery, RTL and persistence remain unverified until tested on the physical Android phone.
+- **Next exact action:** trigger and inspect CI on the final NATIVE-06 head; diagnose compiler/test failures from job logs; fix only evidence-backed issues; then merge PR #69 only after all checks pass and verify main CI/CodeQL.

@@ -1,0 +1,240 @@
+package ir.trader.journal.reminders
+
+import android.Manifest
+import android.app.AlarmManager
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.pm.PackageManager
+import android.content.Intent
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
+import androidx.core.app.NotificationManagerCompat
+import ir.trader.journal.R
+import ir.trader.journal.data.TraderAppContainer
+import ir.trader.journal.domain.model.Reminder
+import ir.trader.journal.domain.model.ReminderLog
+import ir.trader.journal.domain.model.ReminderOutcome
+import ir.trader.journal.domain.scheduling.nextReminderOccurrence
+import java.time.Instant
+import java.time.ZoneId
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+
+object ReminderAlarmScheduler {
+    const val ACTION_FIRE = "ir.trader.journal.reminders.FIRE"
+    const val ACTION_SNOOZE_FIRE = "ir.trader.journal.reminders.SNOOZE_FIRE"
+    const val ACTION_DONE = "ir.trader.journal.reminders.DONE"
+    const val ACTION_SKIP = "ir.trader.journal.reminders.SKIP"
+    const val ACTION_SNOOZE = "ir.trader.journal.reminders.SNOOZE"
+    const val EXTRA_REMINDER_ID = "reminder_id"
+    const val EXTRA_SCHEDULED_AT = "scheduled_at"
+    const val EXTRA_SNOOZE_MINUTES = "snooze_minutes"
+    private const val REQUEST_CODE = 4107
+    private const val CHANNEL_ID = "routine_reminders"
+
+    suspend fun scheduleNext(context: Context, afterEpochMillis: Long = System.currentTimeMillis()) {
+        val app = TraderAppContainer(context.applicationContext)
+        val reminders = app.reminderRepository.observeReminders().first()
+        val logs = app.reminderRepository.observeLogs().first()
+        val zone = ZoneId.of(app.settings.settings.first().timezoneId)
+        val next = reminders.mapNotNull { reminder ->
+            val completedDates = logs.asSequence()
+                .filter { it.reminderId == reminder.id }
+                .map { it.dateEpochDay }
+                .toSet()
+            nextReminderOccurrence(reminder, afterEpochMillis, zone, completedDates)?.let { reminder to it }
+        }.minByOrNull { it.second }
+
+        val manager = context.getSystemService(AlarmManager::class.java) ?: return
+        val intent = Intent(context, NativeReminderReceiver::class.java).setAction(ACTION_FIRE)
+        val pending = PendingIntent.getBroadcast(
+            context,
+            REQUEST_CODE,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        if (next == null) {
+            manager.cancel(pending)
+            pending.cancel()
+            return
+        }
+        manager.cancel(pending)
+        pending.cancel()
+        val fireIntent = Intent(context, NativeReminderReceiver::class.java)
+            .setAction(ACTION_FIRE)
+            .putExtra(EXTRA_REMINDER_ID, next.first.id)
+            .putExtra(EXTRA_SCHEDULED_AT, next.second)
+        val firePending = PendingIntent.getBroadcast(
+            context,
+            REQUEST_CODE,
+            fireIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && manager.canScheduleExactAlarms()) {
+            manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.second, firePending)
+        } else {
+            manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.second, firePending)
+        }
+    }
+
+    fun scheduleSnooze(context: Context, reminderId: String, minutes: Int) {
+        val at = System.currentTimeMillis() + minutes * 60_000L
+        val intent = Intent(context, NativeReminderReceiver::class.java)
+            .setAction(ACTION_SNOOZE_FIRE)
+            .putExtra(EXTRA_REMINDER_ID, reminderId)
+            .putExtra(EXTRA_SCHEDULED_AT, at)
+        val pending = PendingIntent.getBroadcast(
+            context,
+            reminderId.hashCode(),
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val manager = context.getSystemService(AlarmManager::class.java) ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && manager.canScheduleExactAlarms()) {
+            manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
+        } else {
+            manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
+        }
+    }
+
+    fun cancel(context: Context, reminderId: String) {
+        val manager = context.getSystemService(AlarmManager::class.java) ?: return
+        val intent = Intent(context, NativeReminderReceiver::class.java).setAction(ACTION_SNOOZE_FIRE)
+        val pending = PendingIntent.getBroadcast(
+            context,
+            reminderId.hashCode(),
+            intent,
+            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
+        )
+        pending?.let {
+            manager.cancel(it)
+            it.cancel()
+        }
+    }
+
+    internal fun notificationChannel(context: Context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                CHANNEL_ID,
+                "یادآورهای روزانه",
+                NotificationManager.IMPORTANCE_HIGH,
+            ).apply { description = "یادآوری فعالیت‌ها و عادت‌های برنامه‌ریزی‌شده" }
+            context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
+        }
+    }
+
+    internal fun showNotification(context: Context, reminder: Reminder) {
+        notificationChannel(context)
+        val notificationId = reminder.id.hashCode()
+        fun actionIntent(action: String, requestCode: Int) = PendingIntent.getBroadcast(
+            context,
+            requestCode,
+            Intent(context, ReminderActionReceiver::class.java)
+                .setAction(action)
+                .putExtra(EXTRA_REMINDER_ID, reminder.id),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.icon)
+            .setContentTitle(reminder.title)
+            .setContentText(reminder.note ?: "زمان انجام فعالیت برنامه‌ریزی‌شده است.")
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true)
+            .addAction(android.R.drawable.checkbox_on_background, "انجام شد", actionIntent(ACTION_DONE, notificationId + 1))
+            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "رد کردن", actionIntent(ACTION_SKIP, notificationId + 2))
+            .addAction(android.R.drawable.ic_lock_idle_alarm, "تعویق ۱۰ دقیقه", actionIntent(ACTION_SNOOZE, notificationId + 3))
+            .build()
+        val notificationsGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+        if (notificationsGranted && NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+            runCatching { NotificationManagerCompat.from(context).notify(notificationId, notification) }
+        }
+    }
+}
+
+class NativeReminderReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val reminderId = intent.getStringExtra(ReminderAlarmScheduler.EXTRA_REMINDER_ID) ?: return
+        val pending = goAsync()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        scope.launch {
+            try {
+                val app = TraderAppContainer(context.applicationContext)
+                val reminder = app.reminderRepository.observeReminders().first().firstOrNull {
+                    it.id == reminderId && it.isEnabled
+                } ?: return@launch
+                val zone = ZoneId.of(app.settings.settings.first().timezoneId)
+                val date = Instant.now().atZone(zone).toLocalDate().toEpochDay()
+                val alreadyHandled = app.reminderRepository.observeLogs().first().any {
+                    it.reminderId == reminderId && it.dateEpochDay == date
+                }
+                if (!alreadyHandled) ReminderAlarmScheduler.showNotification(context, reminder)
+                if (intent.action == ReminderAlarmScheduler.ACTION_FIRE) {
+                    ReminderAlarmScheduler.scheduleNext(context)
+                }
+            } finally {
+                pending.finish()
+                scope.cancel()
+            }
+        }
+    }
+}
+
+class ReminderActionReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val reminderId = intent.getStringExtra(ReminderAlarmScheduler.EXTRA_REMINDER_ID) ?: return
+        val pending = goAsync()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        scope.launch {
+            try {
+                when (intent.action) {
+                    ReminderAlarmScheduler.ACTION_DONE,
+                    ReminderAlarmScheduler.ACTION_SKIP -> {
+                        val app = TraderAppContainer(context.applicationContext)
+                        val zone = ZoneId.of(app.settings.settings.first().timezoneId)
+                        val date = Instant.now().atZone(zone).toLocalDate().toEpochDay()
+                        val outcome = if (intent.action == ReminderAlarmScheduler.ACTION_DONE) {
+                            ReminderOutcome.DONE
+                        } else {
+                            ReminderOutcome.SKIPPED
+                        }
+                        app.reminderRepository.saveLog(ReminderLog(reminderId, date, outcome))
+                        NotificationManagerCompat.from(context).cancel(reminderId.hashCode())
+                        ReminderAlarmScheduler.cancel(context, reminderId)
+                        ReminderAlarmScheduler.scheduleNext(context)
+                    }
+                    ReminderAlarmScheduler.ACTION_SNOOZE -> {
+                        ReminderAlarmScheduler.scheduleSnooze(context, reminderId, 10)
+                        NotificationManagerCompat.from(context).cancel(reminderId.hashCode())
+                    }
+                }
+            } finally {
+                pending.finish()
+                scope.cancel()
+            }
+        }
+    }
+}
+
+class NativeReminderBootReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val pending = goAsync()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        scope.launch {
+            try {
+                ReminderAlarmScheduler.scheduleNext(context.applicationContext)
+            } finally {
+                pending.finish()
+                scope.cancel()
+            }
+        }
+    }
+}
