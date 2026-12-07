@@ -6,34 +6,35 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 
-private val TraderDarkColors = darkColorScheme(
-    primary = TealPrimary,
-    onPrimary = NavyBackground,
-    secondary = TealSoft,
-    background = NavyBackground,
-    onBackground = TextPrimary,
-    surface = NavySurface,
-    onSurface = TextPrimary,
-    surfaceVariant = NavySurfaceVariant,
-    onSurfaceVariant = TextSecondary,
-    outline = BorderSubtle,
+private fun TraderColorPalette.toDarkColorScheme() = darkColorScheme(
+    primary = primary,
+    onPrimary = onPrimary,
+    secondary = secondary,
+    onSecondary = onSecondary,
+    background = background,
+    onBackground = onBackground,
+    surface = surface,
+    onSurface = onSurface,
+    surfaceVariant = surfaceVariant,
+    onSurfaceVariant = onSurfaceVariant,
+    outline = outline,
 )
 
-private val TraderLightColors = lightColorScheme(
-    primary = Color(0xFF006B60),
-    onPrimary = Color.White,
-    secondary = Color(0xFF356B63),
-    background = Color(0xFFF5F7FA),
-    onBackground = Color(0xFF17232D),
-    surface = Color.White,
-    onSurface = Color(0xFF17232D),
-    surfaceVariant = Color(0xFFE7EEF3),
-    onSurfaceVariant = Color(0xFF52616D),
-    outline = Color(0xFF8A9AA6),
+private fun TraderColorPalette.toLightColorScheme() = lightColorScheme(
+    primary = primary,
+    onPrimary = onPrimary,
+    secondary = secondary,
+    onSecondary = onSecondary,
+    background = background,
+    onBackground = onBackground,
+    surface = surface,
+    onSurface = onSurface,
+    surfaceVariant = surfaceVariant,
+    onSurfaceVariant = onSurfaceVariant,
+    outline = outline,
 )
 
 @Composable
@@ -41,14 +42,20 @@ fun TraderJournalTheme(
     themeMode: String = "system",
     content: @Composable () -> Unit,
 ) {
-    val useDarkTheme = when (themeMode) {
-        "dark" -> true
-        "light" -> false
-        else -> isSystemInDarkTheme()
+    val colorScheme = when (themeMode) {
+        "light" -> TraderLightPalette.toLightColorScheme()
+        "amoled" -> TraderAmoledPalette.toDarkColorScheme()
+        "dark" -> TraderDarkPalette.toDarkColorScheme()
+        else -> if (isSystemInDarkTheme()) {
+            TraderDarkPalette.toDarkColorScheme()
+        } else {
+            TraderLightPalette.toLightColorScheme()
+        }
     }
+
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         MaterialTheme(
-            colorScheme = if (useDarkTheme) TraderDarkColors else TraderLightColors,
+            colorScheme = colorScheme,
             typography = TraderTypography,
             content = content,
         )

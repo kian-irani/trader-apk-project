@@ -1,9 +1,9 @@
-## Current validation state — UX-00 golden screenshot verification (2026-12-07)
+## Current validation state — UX-01 consolidated AMOLED delivery (2026-12-07)
 
-- Last integrated implementation SHA: `eed383536924105e950590601306472203516675` (PR #101 merge).
+- Last integrated implementation SHA: `001d188b0d72f5dadb7d0f324b08fde1b67adcfd` (PR #102 docs merge; Android CI and CodeQL passed).
 - PRs #91/#92/#93/#95/#96/#97 merged: Native window/splash foundation, repository documentation governance, local licensed Vazirmatn/Inter typography, Compose screenshot capture, HardcodedText lint error and Native architecture dependency gate.
 - PR #101 exact-head Android CI [47870411619](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411619), CodeQL [47870411635](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411635), documentation links [47870411770](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411770), Dependency Review [47870411845](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411845), artwork export [47870411547](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411547) and baseline record/verify workflow [47870398269](https://github.com/kian-irani/trader-apk-project/actions/runs/47870398269) passed.
-- Two real Compose PNG golden baselines are committed under `app/src/screenshots/`; the dedicated record/commit/verify workflow passed.
+- Two real Compose PNG golden baselines are committed under `app/src/screenshots/`; UX-00 record/commit/verify workflow [47875071037](https://github.com/kian-irani/trader-apk-project/actions/runs/47875071037) passed. UX-01 Settings baseline was regenerated on the combined semantic-palette + persisted-AMOLED head; dedicated workflow [47876450787](https://github.com/kian-irani/trader-apk-project/actions/runs/47876450787) passed render, commit and post-commit verification.
 - Post-merge Android CI [47867311858](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311858) and CodeQL [47867311908](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311908) on main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` passed.
 - Current Android gate: `./gradlew --no-daemon -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug --stacktrace`; `HardcodedText` is an error in the Android Lint configuration.
 - Screenshot recording: `./gradlew --no-daemon :app:recordRoborazziDebug --stacktrace`; verification uses `-Proborazzi.test.verify=true`. Workflows: `.github/workflows/screenshot-record.yml` and `.github/workflows/screenshot-baseline-commit.yml`.
@@ -29,7 +29,7 @@ Record locally:
 ./gradlew --no-daemon :app:recordRoborazziDebug --stacktrace
 ```
 
-The current workflow artifact is evidence of real rendering, not a committed golden baseline. Do not enable pixel-diff verification in the required CI command until the reviewed PNGs are committed under `app/src/screenshots`. Once committed, add the Roborazzi verification task to the Android CI gate and document the baseline-update procedure.
+The dedicated record/commit/verify workflow commits generated PNGs only on its restricted branch. For UX-01, regenerate after the semantic palette and persisted Settings changes are combined, then verify pixel-diff on the exact feature PR head. Never disable screenshot verification to hide a visual regression.
 
 ## Native Android target baseline — NATIVE-01 / ADR-0001
 
@@ -470,3 +470,8 @@ Local Gradle execution was unavailable in the current container because outbound
 - Artifacts: unit-test report 16002268785; lint report 16001839759; Debug APK 16002248893.
 - Initial run 47685547056 failed one Compose assertion because the test expected a different Checklist semantics tag. The tag was corrected on the PR branch; the rerun above passed.
 - These results apply to the stated code SHA. Documentation updates trigger a new run; merge only after the final documentation-inclusive PR head passes. Physical-device QA is not included.
+
+
+## UX-01 failure diagnosis
+
+PR #103 run [47872132172](https://github.com/kian-irani/trader-apk-project/actions/runs/47872132172) failed in `:app:testDebugUnitTest`: `NativeScreenshotsTest.settingsPersianDark` raised `AssertionError at RoborazziOptions.kt:331` (84 tests, one failure). This is a Roborazzi golden-image mismatch after Settings UI changed, not a compile/lint/Room/APK failure. The correct repair is to review and regenerate the changed baseline, then pass the same pixel-diff test on the consolidated PR head. The isolated baseline workflow [47875071037](https://github.com/kian-irani/trader-apk-project/actions/runs/47875071037) completed render, commit and post-commit verify successfully; final feature-head verification remains required.

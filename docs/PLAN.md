@@ -1182,3 +1182,32 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [x] Add unit tests for defaults, transitive dependency resolution, dependent hiding, independent modules and unknown-ID rejection.
 - [ ] Integrate the registry into onboarding/Settings and generated navigation in a follow-up UX-02 slice; this initial branch intentionally avoids the UX-01 Theme/Settings files to prevent concurrent edits.
 - [ ] Validate exact-head Android CI, lint, Debug APK, architecture, CodeQL, documentation and dependency checks before merge.
+
+
+## UX-01 consolidated execution checkpoint — 2026-12-07
+
+### UX01-01 — Semantic palettes + persisted AMOLED mode | P0
+- [x] Add semantic Material 3 Light, Dark and AMOLED palettes with compatibility aliases for existing Native screens.
+- [x] Add true-black AMOLED background/surface tokens and WCAG AA contrast tests for foreground/background role pairs.
+- [x] Extend validated AppSettings theme mode and localized Settings selection; preserve DataStore persistence path and system/light/dark behavior.
+- [x] Add domain validation and Compose Settings persistence regression coverage.
+- [x] Regenerate and verify the Settings/AMOLED Roborazzi baseline on the consolidated implementation head — dedicated workflow 47876450787 passed render, commit and post-commit pixel-diff verification.
+- [ ] Exact-head CI, lint, Debug APK, architecture, CodeQL, documentation and dependency checks; merge only after all required checks pass.
+
+**Failure analysis:** the first PR #103 Android CI failed only at `NativeScreenshotsTest.settingsPersianDark` with `AssertionError at RoborazziOptions.kt:331`; 84 tests ran, 1 failed. The failure is a stale screenshot baseline after the Settings theme selection changed the rendered screen. The dedicated record/commit/verify workflow [47876450787](https://github.com/kian-irani/trader-apk-project/actions/runs/47876450787) succeeded on the consolidated implementation head; generated baseline is included in this PR. Exact-head full CI remains required. No tests were disabled or weakened.
+
+**Consolidation decision:** PR #100 contains semantic palette/contrast work; PR #103 contains persisted AMOLED Settings work. Their overlapping `Theme.kt` changes are being combined into one coherent UX01-01 delivery to avoid competing theme implementations.
+
+
+## UX-03 parallel implementation checkpoint — 2026-12-07
+
+### UX03-01 — Skippable onboarding and optional permission page | P0
+- [x] Add an explicit skip action that marks onboarding complete while preserving the existing default settings and enabled modules.
+- [x] Add an optional permission page within onboarding; users can return to setup without granting anything.
+- [x] Show notification and exact-alarm permission status, refresh status on resume, and request/open system settings only after an explicit user action. No permission dialog or Settings intent is launched during initial composition.
+- [x] Keep MT5 notification access visibly fail-closed; no listener is registered or permission requested.
+- [x] Add regression tests for skip behavior and the optional permission flow.
+- [ ] Validate exact-head Android unit tests, Lint, Debug APK, architecture, CodeQL, documentation and dependency checks.
+- [ ] Follow-up: add Health Connect read-only status/consent flow after reviewing current sleep-sync implementation and permissions API.
+
+**Branching:** this UX-03 branch is stacked on the UX-01 consolidated theme branch to avoid parallel edits to `OnboardingSettingsScreens.kt`; merge UX-01 first, then retarget UX-03 to main.

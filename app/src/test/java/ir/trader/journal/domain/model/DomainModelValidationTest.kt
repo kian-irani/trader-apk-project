@@ -21,6 +21,11 @@ class DomainModelValidationTest {
     }
 
     @Test
+    fun appSettingsAcceptAmoledTheme() {
+        assertEquals("amoled", AppSettings(themeMode = "amoled").themeMode)
+    }
+
+    @Test
     fun appSettingsRejectInvalidConfiguration() {
         assertThrows(IllegalArgumentException::class.java) { AppSettings(timezoneId = " ") }
         assertThrows(IllegalArgumentException::class.java) { AppSettings(timezoneId = "Not/AZone") }
