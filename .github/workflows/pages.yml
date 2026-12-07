@@ -32,6 +32,13 @@ jobs:
           mkdir -p docs-site/assets docs-site/screenshots
           cp assets/*.svg docs-site/assets/
           cp docs/screenshots/*.svg docs-site/screenshots/
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install artwork renderer
+        run: python -m pip install --disable-pip-version-check cairosvg pillow
+      - name: Render PNG assets for Pages
+        run: python3 scripts/render-artwork.py --out docs-site/assets
       - name: Validate landing page files
         run: |
           test -s docs-site/index.html
