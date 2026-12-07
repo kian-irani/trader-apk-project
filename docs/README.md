@@ -30,8 +30,8 @@ The repository root is intentionally small. This page is the navigation hub for 
 - [Brand guide](BRAND.md)
 - [Screenshots and provenance](SCREENSHOTS.md)
 - [CI failure analysis](CI_FAILURE_ANALYSIS.md)
-- [Historical branch audit](archive/BRANCH_AUDIT_2026-12-06.md)
-- [Historical quality audit](archive/QUALITY_AUDIT_2026-12-06.md)
+- [Historical branch audit](BRANCH_AUDIT_2026-12-06.md)
+- [Historical quality audit](QUALITY_AUDIT_2026-12-06.md)
 
 ## Governance and contribution
 - [Master project instructions](governance/MASTER_PROJECT_INSTRUCTIONS.md)

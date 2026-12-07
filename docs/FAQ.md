@@ -25,4 +25,4 @@ No. It is a personal planner and journaling tool. Trading involves risk.
 Notifications, exact alarms and Health Connect sleep reads each serve a separate feature. MT5 Notification Access is not active in the current Native build.
 
 ## Can I donate?
-Yes, optionally. See [Support / Donate](../DONATE.md). Donations do not unlock features or guarantee support.
+Yes, optionally. See [Support / Donate](community/DONATE.md). Donations do not unlock features or guarantee support.

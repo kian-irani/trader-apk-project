@@ -205,9 +205,9 @@ Before Native activation, the project requires explicit Notification Access cons
 | [Design system](docs/DESIGN_SYSTEM.md) | Visual tokens, RTL and UI guidance |
 | [Build & test](docs/BUILD_AND_TEST.md) | Local and CI validation instructions |
 | [Changelog](CHANGELOG.md) | Version and milestone history |
-| [Support & donations](DONATE.md) | Optional support channels and TRON address |
-| [Project plan entry point](Plan.md) | Root-level pointer to the detailed execution plan |
-| [Reading guide](Reading.md) | Recommended contributor and user reading order |
+| [Support & donations](docs/community/DONATE.md) | Optional support channels and TRON address |
+| [Project plan entry point](docs/PLAN.md) | Root-level pointer to the detailed execution plan |
+| [Reading guide](docs/GETTING_STARTED.md) | Recommended contributor and user reading order |
 | [Documentation index](docs/README.md) | Full user, developer and repository guides |
 | [Brand guide](docs/BRAND.md) | Product identity and visual system |
 | [Routine planner](docs/ROUTINE-PLANNER.md) | Planning inputs and current schedule boundaries |
