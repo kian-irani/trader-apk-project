@@ -26,7 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.TextDirection
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.domain.model.TradeDirection
@@ -78,7 +78,7 @@ fun TradingScreen(
                             style = MaterialTheme.typography.titleMedium)
                         Text("ورود: ${formatTradePrice(trade.entryPrice)}  |  حد ضرر: ${trade.stopLoss?.let(::formatTradePrice) ?: "—"}  |  هدف: ${trade.takeProfit?.let(::formatTradePrice) ?: "—"}")
                         Text("ریسک قیمتی: ${metrics.stopDistance?.let { formatTradePrice(it) } ?: "نامشخص"}  |  نسبت سود به ریسک: ${metrics.rewardToRisk?.let { formatTradeRatio(it) } ?: "—"}")
-                        if (trade.exitPrice != null) Text("خروج: ${trade.exitPrice}  |  نتیجه: ${trade.profitLoss ?: "ثبت نشده"}  |  R: ${metrics.realizedR?.let { DecimalFormat("0.00").format(it) } ?: "—"}")
+                        if (trade.exitPrice != null) Text("خروج: ${formatTradePrice(trade.exitPrice)}  |  نتیجه: ${trade.profitLoss?.let(::formatTradePrice) ?: "ثبت نشده"}  |  R: ${metrics.realizedR?.let(::formatTradeRatio) ?: "—"}")
                         val (plainNotes, checklist) = TradeNotesCodec.decode(trade.notes)
                         Text("چک‌لیست: ${listOf(checklist.sessionTime, checklist.keyLevel, checklist.marketStructure, checklist.trigger, checklist.stopLoss, checklist.takeProfit).count { it }}/6")
                         if (plainNotes.isNotBlank()) Text(plainNotes, style = MaterialTheme.typography.bodySmall)
