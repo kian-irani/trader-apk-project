@@ -1,4 +1,5 @@
-> **Current execution note (2026-12-07 23:27 Asia/Tehran):** Main is `454839e6b60556f60fa87f9de412a1465a63c912` after PR #121; exact-main CI, CodeQL and docs link checks passed (runs 47899330790, 47899330887, 47899330768). PR #120 Native 13 accessibility checks remain queued. PR #123 Native 10 pending-only inbox review/edit has Actions `startup_failure` runs with no jobs/check-runs; classify as Actions startup/infrastructure until evidence says otherwise. MT5 listener remains disabled. See [STATUS.md](STATUS.md) for current evidence.
+> **Current execution note (2026-12-08, session continuation):** Main is `84b106b6fcbc305c9614ca1718a550d01d1f0e99` after PR #127 was squash-merged. PR #127 exact-head CI, CodeQL, Dependency Review, documentation links and artwork export all passed on `cf1be8ca2ed1b25657bd43e5416a1582b7b63a93`. Main post-merge CI run [47908810095](https://github.com/kian-irani/trader-apk-project/actions/runs/47908810095) and CodeQL [47908810432](https://github.com/kian-irani/trader-apk-project/actions/runs/47908810432) were still running at last check; docs link check [47908810126](https://github.com/kian-irani/trader-apk-project/actions/runs/47908810126) passed. PR #127 completes repository-level pending-only MT5 inbox review/edit transitions only; notification-listener onboarding/permission, MT5-only parsing, user review/edit/discard UI, revocation behavior and retention/deletion acceptance remain open. Listener remains disabled until that end-to-end feature is ready. UX-00…UX-07 are **partially integrated, not globally complete**; see the verified UX completion matrix added at the end of this plan. Older checkpoints below are historical unless explicitly superseded here. [STATUS.md](STATUS.md) must be reconciled to this main SHA after main checks finish.
+
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
@@ -1304,3 +1305,55 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - **Dependencies:** Existing NATIVE-10 parser/inbox schema v4; no schema change intended. Verify all DAO callers after replacing the previous generic review-state API.
 - **Validation:** focused Mt5NotificationInboxRepositoryTest, Android testDebugUnitTest, lint and assembleDebug, Room schema check, CodeQL, docs link check, Dependency Review and artwork export on exact PR head. Any failure remains open until root cause is fixed and exact-head checks pass.
 - **Safety boundary:** repository support only; this task does not complete consent/revocation/UI/retention lifecycle and does not authorize enabling notification listener access.
+
+
+## Current execution checkpoint — 2026-12-08 (supersedes stale handoffs above)
+
+### Verified repository state
+- Main SHA: `84b106b6fcbc305c9614ca1718a550d01d1f0e99`.
+- PR [#127](https://github.com/kian-irani/trader-apk-project/pull/127) merged successfully by squash as `84b106b6fcbc305c9614ca1718a550d01d1f0e99`.
+- PR #127 exact-head `cf1be8ca2ed1b25657bd43e5416a1582b7b63a93`: Android CI, CodeQL, Dependency Review, Documentation Link Check and artwork export all PASS.
+- Main after merge: Android CI run [47908810095](https://github.com/kian-irani/trader-apk-project/actions/runs/47908810095) and CodeQL [47908810432](https://github.com/kian-irani/trader-apk-project/actions/runs/47908810432) were IN_PROGRESS at last check; documentation link run [47908810126](https://github.com/kian-irani/trader-apk-project/actions/runs/47908810126) PASS. Recheck before any next merge/release claim.
+
+### UX acceptance matrix — current, evidence-based
+The UX redesign is **not complete**. Merged implementation slices must not be mistaken for closure of each milestone's full acceptance criteria.
+
+| Workstream | Current state | Remaining closure criteria |
+|---|---|---|
+| UX-00 foundations | PARTIAL / integrated | Final visual review of all key screens, more than the two existing golden captures, confirm deterministic baselines remain green on current main |
+| UX-01 design system | PARTIAL / integrated | Finish shared component library, typography/formatting audit, motion tokens and debug UI Gallery; verify theme coverage across every feature screen and contrast states |
+| UX-02 modules + Settings | PARTIAL / integrated | Wire registry into generated navigation and onboarding; typed DataStore settings registry, searchable Settings, dependency/permission attention UX and route coverage |
+| UX-03 onboarding + permissions | PARTIAL / integrated | Complete end-to-end notification access explanation/enable/disable/revocation flow, lifecycle refresh and permission regression coverage; add Health Connect sleep read-only integration only after API/source audit |
+| UX-04 dashboard/navigation | PARTIAL / integrated | Complete module-generated navigation, configurable/reorderable bento dashboard, empty/disabled states and navigation restoration |
+| UX-05 trade / journal / analytics | PARTIAL / integrated | Complete trade entry, journal list/detail/edit flows, filters, empty/error states, accessible charts and analytics screen integration; numeric formatting alone is not completion |
+| UX-06 planner/lifestyle | PARTIAL / integrated | Complete 24-hour planner and end-to-end routines, habits, hydration/nutrition, health, sport, study and reminder flows; verify persistence and scheduling |
+| UX-07 accessibility/RTL/performance | PARTIAL / integrated | Full Persian/English RTL/LTR matrix, bidi numbers/currency/date, large font and TalkBack checks, reduced motion, performance profiling and visual QA on representative devices |
+
+**UX exit gate:** each row is closed only when its remaining criteria have implementation, automated regression coverage where practical, visual evidence, exact-head CI and a reviewed acceptance checklist. No milestone may be marked DONE based solely on PR merge.
+
+### NATIVE-10 — MT5 notification integration
+- [x] Pending-only repository review/edit transitions merged in PR #127. DAO state guards, validation, locale-stable normalization and regression tests are included.
+- [ ] Native notification-listener permission onboarding: explain the Android-level access scope; user explicitly initiates the system Settings flow; show current access state and refresh on resume.
+- [ ] Listener lifecycle: register only after the user enables the feature and Android access is granted; stop immediately when disabled/revoked; never request access on app launch.
+- [ ] MT5 targeting: identify supported MT5 notification package/source and extract only supported structured trade events; ignore unrelated apps and unsupported notification shapes.
+- [ ] Durable inbox UX: pending list, detail, confirm, edit, discard/delete, duplicate handling, parse-failure state and clear feedback; no silent creation of final trades.
+- [ ] Data handling: persist only fields needed for trade journaling; do not retain raw notification text by default; bounded retention and user-controlled deletion; ensure logs/crash reports do not leak notification content.
+- [ ] End-to-end tests for permission absent/granted/revoked, app process restart, duplicate events, malformed payloads, unrelated app notifications and user corrections.
+- [ ] Keep manifest listener disabled until all above gates and user-facing flows are implemented and tested; then enable only through the explicit opt-in lifecycle. This is a release-readiness condition, not a requirement to remove MT5 functionality.
+
+### Parallel work plan and ownership boundaries
+1. **NATIVE-11 full backup/restore:** own backup serialization, Room table coverage, DataStore settings/reminders, versioned schema, encryption, validation, dry-run, atomic restore/rollback and migration tests. Do not edit Room entities/schema or app DI files while NATIVE-10 owns those paths; coordinate shared files before implementation.
+2. **UX-00/01 visual system:** audit all Compose screens, expand golden coverage and complete UI Gallery/shared components on a dedicated branch. Avoid UX-02 Settings/navigation files.
+3. **UX-02 Settings/module wiring:** continue after UX-01 theme ownership is stable; do not modify shared Theme/Settings files concurrently.
+4. **UX-04/05/06 screen completion:** split by screen/module ownership and file-disjoint branches; each slice includes UI, state, persistence integration tests and screenshots.
+5. **UX-07 + NATIVE-13 QA:** run independent source audits and add tests in disjoint test files; serialize shared build/CI workflow changes.
+6. **NATIVE-14 WebView retirement:** audit parity first; remove legacy runtime only when no required Native feature depends on it.
+7. **NATIVE-15 release:** blocked until UX exit gates, NATIVE-10/11 safety and restore gates, NATIVE-13 QA, NATIVE-14 parity, exact-head CI and physical-device verification pass.
+
+### Integration protocol
+- Start every branch from the latest main SHA and record branch owner + allowed paths.
+- Parallelize independent implementation and audits, not concurrent edits to shared files.
+- Before integration, compare complete changed-file lists; reject stale docs snapshots, accidental deletions and overlapping architectural changes.
+- Merge only after exact-head Android CI, tests, lint, Room schema/architecture checks, CodeQL, dependency review and documentation checks pass as applicable.
+- After merge, recheck main CI/CodeQL/docs; update PLAN, STATUS, MASTER_ROADMAP and BUILD_AND_TEST from actual source and run evidence.
+- A task is complete only with implementation + regression coverage + validation evidence + documentation. No stale or in-progress workflow is a PASS.
