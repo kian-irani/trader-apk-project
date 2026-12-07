@@ -157,6 +157,8 @@ interface WorkoutDao {
     suspend fun deletePlan(planId: String)
     @Query("DELETE FROM workout_sessions WHERE id = :sessionId")
     suspend fun deleteSession(sessionId: String)
+    @Query("DELETE FROM exercise_sets WHERE id = :setId")
+    suspend fun deleteSet(setId: String)
     @Query("DELETE FROM exercise_sets")
     suspend fun clearSets()
     @Query("DELETE FROM workout_sessions")
