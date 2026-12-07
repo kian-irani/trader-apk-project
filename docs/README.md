@@ -22,3 +22,5 @@
 | [Issue drafts](issues-drafts.md) | Good-first-issue proposals |
 | [Store listing](STORE-LISTING.md) | Bazaar, Myket and F-Droid copy drafts |
 | [Discussions](DISCUSSIONS.md) | Categories and pinned topic |
+
+Root entry points: [Plan.md](../Plan.md) and [Reading.md](../Reading.md).
