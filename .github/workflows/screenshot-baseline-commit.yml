@@ -1,4 +1,5 @@
 name: Record and commit Native screenshot baselines
+# Pushes to the dedicated baseline branch intentionally record and commit rendered PNGs.
 
 on:
   push:
