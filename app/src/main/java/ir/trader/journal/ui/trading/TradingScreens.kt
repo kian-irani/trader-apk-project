@@ -29,7 +29,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
@@ -54,7 +53,7 @@ fun TradingScreen(
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
     var showEditor by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<TradeRecord?>(null) }
-    var editingNotification by remember { mutableStateOf<Mt5NotificationInboxEntity?>(null) }
+    var editingNotification by remember { mutableStateOf<Mt5PendingNotification?>(null) }
     val closed = trades.filter { it.exitPrice != null }
     val scoredClosed = closed.filter { it.profitLoss != null }
     val wins = scoredClosed.count { it.profitLoss!! > 0.0 }
@@ -89,7 +88,7 @@ fun TradingScreen(
                     Card {
                         Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                             Text(
-                                "${event.symbol} • ${if (event.side == "BUY") "خرید" else "فروش"} • ${event.eventKind.name}",
+                                "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • ${event.eventKind.name}",
                                 style = MaterialTheme.typography.titleSmall,
                             )
                             Text("حجم: ${formatTradePrice(event.volume)}  |  قیمت: ${formatTradePrice(event.price)}")
@@ -185,8 +184,8 @@ private fun Mt5InboxEditDialog(
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(symbol, { symbol = it.uppercase().take(16); error = null }, label = { Text("نماد") }, singleLine = true)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(selected = side == "BUY", onClick = { side = "BUY" }, label = { Text("خرید") })
-                    FilterChip(selected = side == "SELL", onClick = { side = "SELL" }, label = { Text("فروش") })
+                    FilterChip(selected = side == Mt5TradeSide.BUY, onClick = { side = Mt5TradeSide.BUY }, label = { Text("خرید") })
+                    FilterChip(selected = side == Mt5TradeSide.SELL, onClick = { side = Mt5TradeSide.SELL }, label = { Text("فروش") })
                 }
                 OutlinedTextField(volume, { volume = it; error = null }, label = { Text("حجم") }, singleLine = true)
                 OutlinedTextField(price, { price = it; error = null }, label = { Text("قیمت") }, singleLine = true)
@@ -215,7 +214,7 @@ private fun Mt5InboxEditDialog(
                             accountTicket = initial.accountTicket,
                             eventKind = initial.eventKind,
                             referenceTicket = initial.referenceTicket,
-                            side = Mt5TradeSide.valueOf(side),
+                            side = side,
                             volume = parsedVolume!!,
                             symbol = symbol,
                             price = parsedPrice!!,
