@@ -405,7 +405,7 @@ Trader Journal باید از یک ژورنال معاملاتی به دستیا�
 
 NATIVE-01 (ADR-0001) و NATIVE-02 (Native Compose foundation) روی main تکمیل شده‌اند. main با SHA `5f3acf386899b70026a7c97382febf2996d2d2aa` شامل Gradle Wrapper 8.14.8، Kotlin/Compose 2.3.0، Compose BOM 2026.06.01، SDK 36، NativeMainActivity، RTL Theme و Navigation shell است. Android Debug/JUnit run `47667015833`، JavaScript Tests run `47667015818` و CodeQL run `47667015815` روی همین SHA موفق‌اند.
 
-این foundation به‌معنای تکمیل قابلیت‌های محصول نیست: پنج مقصد اصلی و Settings فعلاً placeholder هستند؛ Room/DataStore، onboarding، CRUD، reminder engine و ماژول‌های ترید هنوز در تسک‌های بعدی‌اند. Legacy WebView Activity non-exported و launcher نیست، اما assets و کد قدیمی تا NATIVE-14 باقی می‌مانند. Device QA هنوز انجام نشده است.
+این پاراگراف snapshot تاریخی بلافاصله پس از NATIVE-02 است و وضعیت فعلی را توصیف نمی‌کند. وضعیت جاری در بخش PHASE 29 execution و handoffهای انتهایی همین سند نگهداری می‌شود. در وضعیت فعلی، NATIVE-02 تا NATIVE-06 ادغام شده‌اند و NATIVE-07 پیاده‌سازی و exact-head CI آن تکمیل شده است؛ Trading/Reports و مراحل بعدی همچنان باز هستند.
 
 PR #42 و #23 بسته و ادغام‌نشده‌اند. ادغام مستقیم آن‌ها مجاز نیست؛ منطق مستقل فقط پس از ممیزی و تست در تسک Native مربوط منتقل می‌شود. PR #55 با Squash Merge در main ادغام شد.
 
@@ -416,7 +416,7 @@ All development phases use the Resilient Task Execution Protocol (RTEP), documen
 
 ## PHASE 29 — Comprehensive Native Android Application | P0 — Active
 
-هدف این فاز ساخت اپلیکیشن جامع Native Android است. NATIVE-01 معماری را تثبیت و NATIVE-02 foundation را در main پیاده‌سازی کرده است؛ مقصدهای فعلی placeholder هستند و قابلیت‌های واقعی به NATIVE-03 تا NATIVE-15 تعلق دارند.
+این پاراگراف تعریف اولیه PHASE 29 است. وضعیت اجرایی جاری: NATIVE-01 تا NATIVE-06 در main ادغام شده‌اند؛ NATIVE-07 پیاده‌سازی شده و exact-head CI موفق دارد؛ NATIVE-08 بعدی است. Trading/MT5/Analytics، QA، حذف WebView و Release Candidate هنوز کامل نیستند.
 
 کاربر فعال و داده عملیاتی وجود ندارد؛ migration از LocalStorage/SharedPreferences یا Backupهای آزمایشی WebView در محدوده نیست. مدل Native تمیز طراحی می‌شود؛ schema versioning و Backup/Restore معتبر الزامی است. Web/PWA Deferred است. منطق قبلی فقط پس از ممیزی و تست قابل بازاستفاده است؛ UI وب و JS Bridge در معماری هدف نیستند.
 
