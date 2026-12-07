@@ -77,3 +77,15 @@ These results apply to the verified main SHA listed above. They do not establish
 ## Next step
 
 Start NATIVE-10 from the latest verified `main`. First inspect the current `MtListener.java`, Manifest, Settings/Permission Center, Room entities/DAOs and legacy notification parser behavior. Implement explicit opt-in Notification Access, conservative MT5 parsing, durable idempotent event storage, queue review/edit/delete and tests. Keep the service disabled until the complete consent and safety path is enforced. Do not add broker credentials, network access or order execution.
+
+
+## Repository launch presence — working branch
+
+- The bilingual READMEs now expose the donation address directly in both languages: TRON network, TRC20 standard, plus transfer-safety guidance and a link to the full `DONATE.md`.
+- The README visual system now uses the new brand banners, diagrams, feature cards and clearly labelled vector UI previews. They are illustrative source-derived assets, not device screenshots.
+- `docs-site/` contains the bilingual interactive landing page, privacy and terms pages, sitemap and favicon. The Pages workflow stages shared artwork before deployment.
+- New guides cover install, user workflows, MetaTrader's currently disabled status, build commands, localization, screenshots and repository settings.
+- New governance files include MIT license, version marker, Code of Conduct, root contribution guide, privacy statement, issue question form, Dependabot, CODEOWNERS and labeler configuration.
+- Release automation publishes a debug-signed test APK with SHA256SUMS only for version tags; it is not a production-signed release.
+- The documentation link-check workflow validates canonical launch documents. Browser rendering, Lighthouse, real device screenshots, GitHub Pages activation and GitHub repository metadata are still unverified/owner actions.
+- Working branch: `docs/polish-overhaul`. Do not treat this branch as merged or the landing page as live until PR checks, merge and Pages deployment are verified.
