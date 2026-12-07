@@ -2,10 +2,9 @@ package ir.trader.journal.ui.wellness
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.domain.model.HydrationEntry
@@ -92,10 +91,9 @@ class WellnessScreensTest {
         val active = WorkoutSession(id = "active-session", title = "تمرین", startedAtEpochMillis = 100L, createdAtEpochMillis = 100L)
         render(workoutSessions = listOf(active), onSaveExerciseSet = { savedSet = it })
         composeRule.onNodeWithText("جلسه فعال: تمرین").fetchSemanticsNode()
-        composeRule.onNodeWithTag("workout_add_set").performClick()
+        composeRule.onNodeWithTag("workout_add_set").performScrollTo().performClick()
         composeRule.waitForIdle()
-        composeRule.onRoot(useUnmergedTree = true).printToLog("WORKOUT_TREE_AFTER_ADD_SET")
-        composeRule.onNodeWithText("ثبت حرکت / ست").fetchSemanticsNode()
+        composeRule.onNodeWithText("ثبت حرکت", substring = false).fetchSemanticsNode()
         composeRule.onNodeWithTag("workout_exercise_name").performTextInput("اسکوات")
         composeRule.onNodeWithTag("workout_save_set").performClick()
         composeRule.runOnIdle {
