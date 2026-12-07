@@ -1,7 +1,7 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
-> **Current execution snapshot — 2026-12-07:** Main is `9b5268d9f5e3de625e3b9e9c328abcead3616c3c` after PR #119. NATIVE-11 now includes transaction-consistent Wellness export and a multi-session regression test; unified Room + DataStore backup/restore remains incomplete. PR #120 adds localized Native 13 progress accessibility and is awaiting exact-head checks. MT5 listener remains disabled. NATIVE-10 lifecycle, remaining NATIVE-11 backup/restore, NATIVE-13 broader QA, NATIVE-14 WebView retirement and NATIVE-15 release acceptance remain open. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for executable state.
+> **Current execution snapshot — 2026-12-08:** Main is `4293a637b0ab182fbab35b2bde1765c1125f70c0` after PR #136. NATIVE-10 now has opt-in MT5 notification capture, review/edit/discard, reviewed history and user-confirmed transactional import into TradeRecords; permission lifecycle E2E and physical-device QA remain. NATIVE-11 foundations are integrated through PRs #131–#133; PR #137 adds cross-store encrypted restore orchestration and a non-mutating preview model, while SAF IO, durable crash recovery, user-facing restore flow, exact-head CI and device QA remain open. NATIVE-12 analytics, NATIVE-13 quality/security, NATIVE-14 WebView retirement and NATIVE-15 Native release acceptance remain open or partial. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for executable state.
 
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
