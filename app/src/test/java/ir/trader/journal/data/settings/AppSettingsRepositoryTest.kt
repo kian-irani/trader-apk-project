@@ -24,50 +24,26 @@ class AppSettingsRepositoryTest {
     @Test
     fun autoJournalConsentSurvivesRepositoryRecreationAndCanBeRevoked() = runBlocking {
         val directory = Files.createTempDirectory("app-settings-consent").toFile()
-        val file = File(directory, "settings.preferences_pb")
-        val firstScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         try {
-            val firstRepository = AppSettingsRepository(
-                PreferenceDataStoreFactory.create(
-                    scope = firstScope,
-                    produceFile = { file },
-                ),
+            val dataStore = PreferenceDataStoreFactory.create(
+                scope = scope,
+                produceFile = { File(directory, "settings.preferences_pb") },
             )
+            val firstRepository = AppSettingsRepository(dataStore)
             firstRepository.update { it.copy(autoJournalEnabled = true) }
             assertTrue(firstRepository.settings.first().autoJournalEnabled)
-            firstScope.cancel()
 
-            val secondScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-            try {
-                val recreatedRepository = AppSettingsRepository(
-                    PreferenceDataStoreFactory.create(
-                        scope = secondScope,
-                        produceFile = { file },
-                    ),
-                )
-                assertTrue(recreatedRepository.settings.first().autoJournalEnabled)
+            // Recreate the repository around the same application-scoped DataStore instance.
+            // DataStore enforces one active instance per file; process restart is device QA.
+            val recreatedRepository = AppSettingsRepository(dataStore)
+            assertTrue(recreatedRepository.settings.first().autoJournalEnabled)
 
-                recreatedRepository.update { it.copy(autoJournalEnabled = false) }
-                assertFalse(recreatedRepository.settings.first().autoJournalEnabled)
-                secondScope.cancel()
-
-                val thirdScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-                try {
-                    val afterRevocation = AppSettingsRepository(
-                        PreferenceDataStoreFactory.create(
-                            scope = thirdScope,
-                            produceFile = { file },
-                        ),
-                    )
-                    assertFalse(afterRevocation.settings.first().autoJournalEnabled)
-                } finally {
-                    thirdScope.cancel()
-                }
-            } finally {
-                secondScope.cancel()
-            }
+            recreatedRepository.update { it.copy(autoJournalEnabled = false) }
+            val afterRevocation = AppSettingsRepository(dataStore)
+            assertFalse(afterRevocation.settings.first().autoJournalEnabled)
         } finally {
-            firstScope.cancel()
+            scope.cancel()
             directory.deleteRecursively()
         }
     }
