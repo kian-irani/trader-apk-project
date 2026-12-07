@@ -1,0 +1,138 @@
+package ir.trader.journal.data.repository
+
+import androidx.room.Room
+import ir.trader.journal.data.local.Mt5NotificationInboxEntity
+import ir.trader.journal.data.local.TradeRecordEntity
+import ir.trader.journal.data.local.TraderDatabase
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class Mt5NotificationImportRepositoryTest {
+    @Test
+    fun openTradeImportCreatesTradeAndReviewsInboxInOneTransaction() = runBlocking {
+        val database = newDatabase()
+        try {
+            val inbox = database.mt5NotificationInboxDao()
+            inbox.insertIfNew(pendingEvent(id = "open-event", side = "BUY"))
+            val repository = Mt5NotificationImportRepository(database)
+
+            val tradeId = repository.importAsNewOpenTrade("open-event")
+
+            assertNotNull(tradeId)
+            val trade = database.tradeRecordDao().observeAll().first().single()
+            assertEquals(tradeId, trade.id)
+            assertEquals("XAUUSD", trade.symbol)
+            assertEquals("BUY", trade.direction)
+            assertEquals(2_650.5, trade.entryPrice, 0.0)
+            assertEquals(0.1, trade.volume!!, 0.0)
+            assertNull(trade.exitPrice)
+            assertEquals(1_800_000_000_000L, trade.openedAtEpochMillis)
+            assertTrue(inbox.observePending().first().isEmpty())
+            assertEquals("REVIEWED", inbox.observeRecent(10).first().single().reviewState)
+            assertNull(repository.importAsNewOpenTrade("open-event"))
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun closeImportRequiresExplicitOpenTradeAndReviewsOnlyAfterUpdate() = runBlocking {
+        val database = newDatabase()
+        try {
+            val inbox = database.mt5NotificationInboxDao()
+            inbox.insertIfNew(pendingEvent(id = "close-event", side = "SELL", price = 2_640.0, profit = 12.5))
+            val original = openTrade()
+            database.tradeRecordDao().upsert(original)
+            val repository = Mt5NotificationImportRepository(database)
+
+            assertTrue(repository.applyAsCloseToExistingTrade("close-event", original.id))
+
+            val closed = database.tradeRecordDao().getById(original.id)!!
+            assertEquals(2_640.0, closed.exitPrice!!, 0.0)
+            assertEquals(1_800_000_000_000L, closed.closedAtEpochMillis)
+            assertEquals(12.5, closed.profitLoss!!, 0.0)
+            assertTrue(inbox.observePending().first().isEmpty())
+            assertEquals("REVIEWED", inbox.observeRecent(10).first().single().reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun invalidCloseSelectionLeavesBothTradeAndInboxUnchanged() = runBlocking {
+        val database = newDatabase()
+        try {
+            database.mt5NotificationInboxDao().insertIfNew(
+                pendingEvent(id = "wrong-symbol", symbol = "EURUSD", side = "SELL"),
+            )
+            val original = openTrade()
+            database.tradeRecordDao().upsert(original)
+            val repository = Mt5NotificationImportRepository(database)
+
+            assertFalse(repository.applyAsCloseToExistingTrade("wrong-symbol", original.id))
+            assertEquals(original, database.tradeRecordDao().getById(original.id))
+            assertEquals(1, database.mt5NotificationInboxDao().observePending().first().size)
+        } finally {
+            database.close()
+        }
+    }
+
+    private fun pendingEvent(
+        id: String,
+        side: String,
+        symbol: String = "XAUUSD",
+        price: Double = 2_650.5,
+        profit: Double? = null,
+    ) = Mt5NotificationInboxEntity(
+        id = id,
+        deduplicationKey = "digest-$id",
+        accountTicket = "123456",
+        eventKind = "DEAL",
+        referenceTicket = "987654",
+        side = side,
+        volume = 0.1,
+        symbol = symbol,
+        price = price,
+        stopLoss = 2_640.0,
+        takeProfit = 2_670.0,
+        profit = profit,
+        profitCurrency = "USD",
+        postedAtEpochMillis = 1_800_000_000_000L,
+        capturedAtEpochMillis = 1_800_000_000_010L,
+        reviewState = "PENDING",
+    )
+
+    private fun openTrade() = TradeRecordEntity(
+        id = "existing-trade",
+        symbol = "XAUUSD",
+        direction = "BUY",
+        entryPrice = 2_600.0,
+        stopLoss = 2_580.0,
+        takeProfit = 2_650.0,
+        exitPrice = null,
+        volume = 0.1,
+        openedAtEpochMillis = 1_700_000_000_000L,
+        closedAtEpochMillis = null,
+        profitLoss = null,
+        notes = "Manual setup",
+        createdAtEpochMillis = 1_700_000_000_000L,
+        updatedAtEpochMillis = 1_700_000_000_000L,
+    )
+
+    private fun newDatabase() = Room.inMemoryDatabaseBuilder(
+        RuntimeEnvironment.getApplication(),
+        TraderDatabase::class.java,
+    ).allowMainThreadQueries().build()
+}
