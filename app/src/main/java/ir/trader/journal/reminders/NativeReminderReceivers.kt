@@ -63,6 +63,7 @@ object ReminderAlarmScheduler {
             pending.cancel()
             return
         }
+        manager.cancel(pending)
         pending.cancel()
         val fireIntent = Intent(context, NativeReminderReceiver::class.java)
             .setAction(ACTION_FIRE)
