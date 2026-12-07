@@ -42,6 +42,7 @@ import ir.trader.journal.domain.trading.TradeRiskCalculator
 fun TradingScreen(
     trades: List<TradeRecord>,
     pendingNotifications: List<Mt5PendingNotification>,
+    recentReviewedNotifications: List<Mt5PendingNotification>,
     primarySymbol: String,
     isLoading: Boolean,
     onSaveTrade: (TradeRecord) -> Unit,
@@ -101,6 +102,19 @@ fun TradingScreen(
                                 TextButton(onClick = { onDiscardNotification(event.id) }) { Text("حذف") }
                             }
                         }
+                    }
+                }
+            }
+        }
+        if (recentReviewedNotifications.isNotEmpty()) {
+            Card {
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("تاریخچه اعلان‌های بررسی‌شده", style = MaterialTheme.typography.titleMedium)
+                    recentReviewedNotifications.forEach { event ->
+                        Text(
+                            "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • Ticket ${event.referenceTicket} • ${event.eventKind.name}",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
                     }
                 }
             }
