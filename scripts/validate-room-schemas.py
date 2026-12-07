@@ -92,7 +92,7 @@ def main() -> None:
     missing = sorted(expected - actual)
     unexpected = sorted(actual - expected)
     if missing:
-        fail(SCHEMA_ROOT, f"missing checked-in schema snapshots for versions: {missing}; run :app:exportRoomSchema and commit generated JSON")
+        fail(SCHEMA_ROOT, f"missing checked-in schema snapshots for versions: {missing}; generate with :app:clean :app:kspDebugKotlin and commit the generated JSON")
     if unexpected:
         fail(SCHEMA_ROOT, f"snapshot versions exceed current database version {current_version}: {unexpected}")
     print(f"OK: complete Room schema history 1..{current_version}")
