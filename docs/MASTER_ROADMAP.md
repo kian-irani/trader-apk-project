@@ -80,7 +80,7 @@
 - نسخه Compose BOM و کتابخانه‌های دیگر در تسک پیاده‌سازی و با SDK هدف اعتبارسنجی می‌شوند.
 
 ### وضعیت موجود در برابر مقصد
-وضعیت فوق مربوط به snapshot پیش از NATIVE-02 است. در main فعلی، NativeMainActivity با Compose launcher است و MainActivity قدیمی WebView non-exported باقی مانده؛ مقصدهای Compose هنوز placeholder هستند. PR #42 و #23 بسته و ادغام‌نشده‌اند؛ کد آن‌ها فقط پس از بازبینی و تست انتخابی قابل استفاده است.
+وضعیت فوق snapshot اولیه معماری بود و اکنون superseded است. NativeMainActivity با Compose launcher است؛ Native screens شامل onboarding/settings، Today/Planner/Checklist، Sleep/Habits/Reminders و Wellness هستند. Trading و Reports هنوز کامل نیستند. MainActivity قدیمی WebView non-exported باقی مانده و حذف نهایی در NATIVE-14 انجام می‌شود. PR #42 و #23 بسته و ادغام‌نشده‌اند.
 
 ### ساختار منطقی پیشنهادی در ماژول app
 - core: design، time، validation
@@ -172,20 +172,19 @@
 - پیاده‌روی و فعالیت هوازی
 - یادآوری، ثبت واقعی و تحلیل استمرار/پیشرفت
 - توسعه آینده: Health Connect و ساعت هوشمند
-**یادداشت تحویل:** مدل، UI، ذخیره‌سازی و Backup/Restore نسخه‌بندی‌شده در PHASE 07.1 تا 07.4 پیاده‌سازی شده‌اند؛ یادآور تمرین و QA دستگاه در Plan باز هستند و تکمیل آن‌ها نباید از انتشار Preview نتیجه‌گیری شود.
+**وضعیت Native:** برنامه تمرین، جلسه/ست، تاریخچه، ویرایش و حذف امن در Native Compose پیاده‌سازی شده‌اند؛ داده در Room v2 و Wellness Backup codec نسخه‌دار ذخیره می‌شود. یادآور اختصاصی تمرین و QA دستگاه واقعی همچنان باز هستند. انتشار Preview قدیمی PHASE 07.1–07.4 مربوط به Hybrid است و نباید به‌عنوان Native release معرفی شود.
 
-### PHASE 08 — آب، تغذیه و سلامت روزانه | P1
-- هدف آب قابل تنظیم، ثبت سریع، یادآوری و نمودار
-- ثبت وعده، ساعت و توضیحات
-- وزن و انرژی به‌صورت اختیاری
-- توسعه آینده: کالری، درشت‌مغذی‌ها و Health Connect
-**اصل:** هدف پزشکی یا تغذیه‌ای ثابت برای همه تعیین نشود.
+### PHASE 08 — آب، تغذیه و سلامت روزانه | Native logging delivered; reminders remain open
+- ثبت مقدار آب و مجموع روزانه؛ ویرایش و حذف سوابق
+- ثبت وعده، زمان و توضیحات؛ ویرایش/حذف؛ انرژی و درشت‌مغذی‌ها اختیاری
+- ذخیره محلی در Room v2 و پوشش Wellness Backup codec
+- یادآوری آب، نمودارهای بازه‌ای پیشرفته و Health Connect برای داده‌های بیشتر در backlog هستند
+**اصل:** هیچ هدف پزشکی یا تغذیه‌ای ثابت یا مقدار تخمینی تحمیل نمی‌شود.
 
-### PHASE 09 — مطالعه و یادگیری | P0
-- کتاب، مقاله، دوره، موضوع و کتابخانه شخصی
-- هدف روزانه، تایمر Pomodoro/Focus/Break
-- مدت، صفحه، پیشرفت، یادداشت و خلاصه
-- Streak و گزارش ساعات/جلسات/پیشرفت
+### PHASE 09 — مطالعه و یادگیری | Focus session foundation delivered
+- ثبت موضوع/هدف و شروع/پایان جلسه تمرکز؛ ثبت مدت، وقفه و تاریخچه محلی
+- ذخیره FocusSession در Room v2 و Wellness Backup codec
+- کتابخانه کتاب/مقاله/دوره، هدف روزانه/صفحات، Pomodoro کامل، Streak و گزارش مطالعه در backlog باقی هستند
 - توسعه آینده: AI notes، فلش‌کارت و مرور فاصله‌دار
 
 ### PHASE 10 — کارها و رویدادها | P1
@@ -421,9 +420,9 @@ All development phases use the Resilient Task Execution Protocol (RTEP), documen
 
 کاربر فعال و داده عملیاتی وجود ندارد؛ migration از LocalStorage/SharedPreferences یا Backupهای آزمایشی WebView در محدوده نیست. مدل Native تمیز طراحی می‌شود؛ schema versioning و Backup/Restore معتبر الزامی است. Web/PWA Deferred است. منطق قبلی فقط پس از ممیزی و تست قابل بازاستفاده است؛ UI وب و JS Bridge در معماری هدف نیستند.
 
-زیرتسک‌ها: NATIVE-01 ممیزی/ADR؛ NATIVE-02 foundation/design system (Done)؛ NATIVE-04 domain/Room/DataStore (Done)؛ NATIVE-03 onboarding/settings/permissions (Ready)؛ NATIVE-05 dashboard/planner/checklist؛ NATIVE-06 routine/sleep/habits/reminders؛ NATIVE-07 fitness/health/study؛ NATIVE-08 tasks/events/finance؛ NATIVE-09 trading/risk/journal؛ NATIVE-10 MT5 read-only؛ NATIVE-11 backup/import/export؛ NATIVE-12 analytics؛ NATIVE-13 security/accessibility/performance/QA؛ NATIVE-14 حذف WebView؛ NATIVE-15 Native Preview/RC. معیارهای تفصیلی در PLAN.md هستند.
+زیرتسک‌ها: NATIVE-01 ممیزی/ADR؛ NATIVE-02 foundation/design system (Done)؛ NATIVE-04 domain/Room/DataStore (Done)؛ NATIVE-03 onboarding/settings/permissions (Done)؛ NATIVE-05 dashboard/planner/checklist (Done)؛ NATIVE-06 routine/sleep/habits/reminders (Done)؛ NATIVE-07 fitness/health/study-focus (Done; reminders/device QA backlog)؛ NATIVE-08 tasks/events/finance (Next); NATIVE-09 trading/risk/journal؛ NATIVE-10 MT5 read-only؛ NATIVE-11 backup/import/export؛ NATIVE-12 analytics؛ NATIVE-13 security/accessibility/performance/QA؛ NATIVE-14 حذف WebView؛ NATIVE-15 Native Preview/RC. معیارهای تفصیلی در PLAN.md هستند.
 
 
 ## PHASE 29 execution update — NATIVE-04 complete
 
-NATIVE-04 is Done and merged through PR #61 (Squash) at main SHA fb817a050e452a8ff429c9761d0556592be76e08. PR-head and post-merge Android/JUnit, JavaScript and CodeQL checks all passed. Room v1 schema JSON is checked in and byte-for-byte identical to the generated CI snapshot. The Debug APK and schema artifacts were published by main CI. No signed release or physical-device QA is claimed. NATIVE-03 (Onboarding, Settings and Permission Center) is now the next P0 Ready task; its NATIVE-04 persistence dependency is satisfied.
+NATIVE-04 is Done and merged through PR #61 (Squash) at main SHA fb817a050e452a8ff429c9761d0556592be76e08. PR-head and post-merge Android/JUnit, JavaScript and CodeQL checks all passed. Room v1 schema JSON is checked in and byte-for-byte identical to the generated CI snapshot. The Debug APK and schema artifacts were published by main CI. No signed release or physical-device QA is claimed. NATIVE-03, NATIVE-05 and NATIVE-06 have since merged. NATIVE-07 wellness screens and Room v2 are now implemented; NATIVE-08 Tasks/Events/Finance is the next Native milestone.
