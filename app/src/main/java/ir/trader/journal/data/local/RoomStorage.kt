@@ -242,12 +242,60 @@ interface TradeRecordDao {
     suspend fun delete(tradeId: String)
 }
 
+@Entity(
+    tableName = "mt5_notification_inbox",
+    indices = [
+        Index(value = ["deduplicationKey"], unique = true),
+        Index(value = ["postedAtEpochMillis"]),
+        Index(value = ["reviewState"]),
+    ],
+)
+data class Mt5NotificationInboxEntity(
+    @PrimaryKey val id: String,
+    val deduplicationKey: String,
+    val accountTicket: String,
+    val eventKind: String,
+    val referenceTicket: String,
+    val side: String,
+    val volume: Double,
+    val symbol: String,
+    val price: Double,
+    val stopLoss: Double?,
+    val takeProfit: Double?,
+    val profit: Double?,
+    val profitCurrency: String?,
+    val postedAtEpochMillis: Long,
+    val capturedAtEpochMillis: Long,
+    val reviewState: String,
+)
+
+@Dao
+interface Mt5NotificationInboxDao {
+    @Query("SELECT * FROM mt5_notification_inbox WHERE reviewState = 'PENDING' ORDER BY postedAtEpochMillis DESC")
+    fun observePending(): Flow<List<Mt5NotificationInboxEntity>>
+
+    @Query("SELECT * FROM mt5_notification_inbox ORDER BY postedAtEpochMillis DESC LIMIT :limit")
+    fun observeRecent(limit: Int): Flow<List<Mt5NotificationInboxEntity>>
+
+    @Upsert
+    suspend fun upsert(event: Mt5NotificationInboxEntity)
+
+    @Query("UPDATE mt5_notification_inbox SET reviewState = :state WHERE id = :id")
+    suspend fun setReviewState(id: String, state: String)
+
+    @Query("DELETE FROM mt5_notification_inbox WHERE id = :id")
+    suspend fun delete(id: String)
+
+    @Query("DELETE FROM mt5_notification_inbox WHERE id NOT IN (SELECT id FROM mt5_notification_inbox ORDER BY capturedAtEpochMillis DESC LIMIT :maxRows)")
+    suspend fun prune(maxRows: Int)
+}
+
 @Database(
     entities = [
         PlannerTaskEntity::class, DailyTaskStatusEntity::class, SleepRecordEntity::class, HabitEntity::class,
         HabitLogEntity::class, TradeRecordEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
         ExerciseSetEntity::class, HydrationEntryEntity::class, NutritionEntryEntity::class, FocusSessionEntity::class,
-        CalendarEventEntity::class, FinanceTransactionEntity::class,
+        CalendarEventEntity::class, FinanceTransactionEntity::class, Mt5NotificationInboxEntity::class,
     ],
     version = TraderDatabase.SCHEMA_VERSION,
     exportSchema = true,
@@ -263,8 +311,9 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun focusSessionDao(): FocusSessionDao
     abstract fun calendarEventDao(): CalendarEventDao
     abstract fun financeTransactionDao(): FinanceTransactionDao
+    abstract fun mt5NotificationInboxDao(): Mt5NotificationInboxDao
     companion object {
-        const val SCHEMA_VERSION = 3
+        const val SCHEMA_VERSION = 4
         const val DATABASE_NAME = "trader-journal.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -294,6 +343,14 @@ abstract class TraderDatabase : RoomDatabase() {
                 database.execSQL("CREATE INDEX IF NOT EXISTS index_finance_transactions_kind_currencyCode ON finance_transactions(kind, currencyCode)")
             }
         }
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("CREATE TABLE IF NOT EXISTS mt5_notification_inbox (id TEXT NOT NULL, deduplicationKey TEXT NOT NULL, accountTicket TEXT NOT NULL, eventKind TEXT NOT NULL, referenceTicket TEXT NOT NULL, side TEXT NOT NULL, volume REAL NOT NULL, symbol TEXT NOT NULL, price REAL NOT NULL, stopLoss REAL, takeProfit REAL, profit REAL, profitCurrency TEXT, postedAtEpochMillis INTEGER NOT NULL, capturedAtEpochMillis INTEGER NOT NULL, reviewState TEXT NOT NULL, PRIMARY KEY(id))")
+                database.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_mt5_notification_inbox_deduplicationKey ON mt5_notification_inbox(deduplicationKey)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_mt5_notification_inbox_postedAtEpochMillis ON mt5_notification_inbox(postedAtEpochMillis)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_mt5_notification_inbox_reviewState ON mt5_notification_inbox(reviewState)")
+            }
+        }
     }
 }
 
@@ -301,6 +358,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3).build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4).build().also { instance = it }
     }
 }
