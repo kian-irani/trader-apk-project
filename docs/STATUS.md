@@ -1,10 +1,10 @@
 # Project status
 
-**Current main SHA:** `84b106b6fcbc305c9614ca1718a550d01d1f0e99`  
+**Current main SHA:** `956be20429dd8ffc6b54e6b8be0c979438124899`  
 **Canonical integration branch:** `main`  
-**Latest integration:** PR [#127](https://github.com/kian-irani/trader-apk-project/pull/127) merged successfully by squash.  
-**PR #127 exact-head verification:** Android CI, CodeQL, Dependency Review, Documentation Link Check and artwork export all passed on `cf1be8ca2ed1b25657bd43e5416a1582b7b63a93`.  
-**Post-merge main verification:** Android CI [47908810095](https://github.com/kian-irani/trader-apk-project/actions/runs/47908810095) and CodeQL [47908810432](https://github.com/kian-irani/trader-apk-project/actions/runs/47908810432) were IN_PROGRESS at last check; documentation link check [47908810126](https://github.com/kian-irani/trader-apk-project/actions/runs/47908810126) passed. Recheck these exact runs before further integration.  
+**Latest integration:** PR [#133](https://github.com/kian-irani/trader-apk-project/pull/133) merged successfully by squash; it adds the versioned full-app backup codec and encryption integration.  
+**Native 11 merged PRs:** [#131](https://github.com/kian-irani/trader-apk-project/pull/131), [#132](https://github.com/kian-irani/trader-apk-project/pull/132), [#133](https://github.com/kian-irani/trader-apk-project/pull/133); each passed exact-head CI, CodeQL, Dependency Review, documentation links and artwork export.  
+**Post-merge main verification:** Android CI [47914880190](https://github.com/kian-irani/trader-apk-project/actions/runs/47914880190) and CodeQL [47914880158](https://github.com/kian-irani/trader-apk-project/actions/runs/47914880158) were IN_PROGRESS at last check. Recheck before further integration.  
 **Latest Native preview:** [v0.7.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.2), unsigned Debug APK for testing only; source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`.
 
 > Current implementation status is evidence-based. Historical checkpoints later in this file are not the current status unless explicitly restated here.
@@ -23,8 +23,8 @@
 | Milestone | Status | Evidence / boundary |
 |---|---|---|
 | NATIVE-01…09 | DONE / integrated | NATIVE-09 merged through PR #75 |
-| NATIVE-10 | PARTIALLY INTEGRATED — PR #127 merged | Parser/inbox foundation plus pending-only review/edit repository transitions; permission lifecycle, MT5-targeted capture, user-facing review/edit/discard UI, revocation and end-to-end tests remain open |
-| NATIVE-11 | PARTIAL | Encryption foundation and Wellness export consistency improvement integrated; full versioned Room + DataStore backup/restore, dry-run, atomic restore/rollback and migration coverage remain open |
+| NATIVE-10 | PARTIAL — PR #127 merged; PR #130 open | Repository transitions integrated; Native listener + consent/access + inbox UI implementation is in PR #130 and awaits exact-head CI/CodeQL; E2E permission/revocation and event-to-trade import remain open |
+| NATIVE-11 | PARTIAL — PRs #131–#133 merged | Reminder DataStore snapshots, all-15-table Room snapshot/transactional restore, versioned full-app JSON codec and AES-GCM/PBKDF2 codec integration are merged; SAF IO, restore preview, cross-store orchestration/rollback and device QA remain open |
 | NATIVE-12 | STAGED in PR #116 | Deterministic trade analytics and unit tests; account/currency scoping limitations documented |
 | NATIVE-13 | OPEN | Security, accessibility, performance and device QA |
 | NATIVE-14 | OPEN | Retire WebView/runtime only after Native parity |
@@ -196,3 +196,13 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 - UX-00…UX-07 are not complete as a workstream. Each is partially integrated; see [PLAN.md](PLAN.md) for the milestone-by-milestone exit criteria.
 - MT5 is a required product capability. The Android notification-listener permission is broad at OS level; implementation should clearly explain the scope, capture supported MT5 events, ignore unrelated app notifications, extract structured trade fields, and provide user-controlled enable/disable/revocation and review/edit/discard. Do not remove the feature or treat permission scope as a reason to avoid implementation.
 - NATIVE-11 full Room + DataStore backup/restore remains open. NATIVE-13 quality audits, NATIVE-14 WebView parity/retirement and NATIVE-15 release gates remain open.
+
+
+## Current session handoff — 2026-12-08
+
+- Main SHA: `956be20429dd8ffc6b54e6b8be0c979438124899`.
+- NATIVE-11 PRs #131, #132 and #133 are merged with exact-head Android CI, CodeQL, Dependency Review, documentation and artwork checks passed.
+- NATIVE-11 is not complete: no user-facing file import/export, restore preview, cross-store recovery protocol or physical-device QA yet.
+- NATIVE-10 PR #130 is open at head `62e46da46b2cbc9529c279a2e644687c90c926d4`; CI and CodeQL are still running. Earlier failures were traced to stale Settings assertions and asynchronous Compose callback assertions; both tests were corrected and a fresh exact-head run is pending.
+- Main Android CI and CodeQL are in progress on the exact main SHA. Do not treat either as green until completed.
+- UX-00…UX-07 remain partially integrated. The per-milestone UX exit criteria in [PLAN.md](PLAN.md) remain the source of truth.
