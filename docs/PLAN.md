@@ -1180,9 +1180,9 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [x] Add true-black AMOLED background/surface tokens and WCAG AA contrast tests for foreground/background role pairs.
 - [x] Extend validated AppSettings theme mode and localized Settings selection; preserve DataStore persistence path and system/light/dark behavior.
 - [x] Add domain validation and Compose Settings persistence regression coverage.
-- [ ] Regenerate and verify the Settings/AMOLED Roborazzi baseline on the consolidated implementation head.
+- [x] Regenerate and verify the Settings/AMOLED Roborazzi baseline on the consolidated implementation head — dedicated workflow 47876450787 passed render, commit and post-commit pixel-diff verification.
 - [ ] Exact-head CI, lint, Debug APK, architecture, CodeQL, documentation and dependency checks; merge only after all required checks pass.
 
-**Failure analysis:** the first PR #103 Android CI failed only at `NativeScreenshotsTest.settingsPersianDark` with `AssertionError at RoborazziOptions.kt:331`; 84 tests ran, 1 failed. The failure is a stale screenshot baseline after the Settings theme selection changed the rendered screen. The dedicated record/commit/verify workflow succeeded on an isolated branch; its generated image is diagnostic until it is included in the consolidated PR and exact-head verification passes. No tests were disabled or weakened.
+**Failure analysis:** the first PR #103 Android CI failed only at `NativeScreenshotsTest.settingsPersianDark` with `AssertionError at RoborazziOptions.kt:331`; 84 tests ran, 1 failed. The failure is a stale screenshot baseline after the Settings theme selection changed the rendered screen. The dedicated record/commit/verify workflow [47876450787](https://github.com/kian-irani/trader-apk-project/actions/runs/47876450787) succeeded on the consolidated implementation head; generated baseline is included in this PR. Exact-head full CI remains required. No tests were disabled or weakened.
 
 **Consolidation decision:** PR #100 contains semantic palette/contrast work; PR #103 contains persisted AMOLED Settings work. Their overlapping `Theme.kt` changes are being combined into one coherent UX01-01 delivery to avoid competing theme implementations.
