@@ -1186,3 +1186,17 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 **Failure analysis:** the first PR #103 Android CI failed only at `NativeScreenshotsTest.settingsPersianDark` with `AssertionError at RoborazziOptions.kt:331`; 84 tests ran, 1 failed. The failure is a stale screenshot baseline after the Settings theme selection changed the rendered screen. The dedicated record/commit/verify workflow [47876450787](https://github.com/kian-irani/trader-apk-project/actions/runs/47876450787) succeeded on the consolidated implementation head; generated baseline is included in this PR. Exact-head full CI remains required. No tests were disabled or weakened.
 
 **Consolidation decision:** PR #100 contains semantic palette/contrast work; PR #103 contains persisted AMOLED Settings work. Their overlapping `Theme.kt` changes are being combined into one coherent UX01-01 delivery to avoid competing theme implementations.
+
+
+## UX-03 parallel implementation checkpoint — 2026-12-07
+
+### UX03-01 — Skippable onboarding and optional permission page | P0
+- [x] Add an explicit skip action that marks onboarding complete while preserving the existing default settings and enabled modules.
+- [x] Add an optional permission page within onboarding; users can return to setup without granting anything.
+- [x] Show notification and exact-alarm permission status, refresh status on resume, and request/open system settings only after an explicit user action.
+- [x] Keep MT5 notification access visibly fail-closed; no listener is registered or permission requested.
+- [x] Add regression tests for skip behavior and the optional permission flow.
+- [ ] Validate exact-head Android unit tests, Lint, Debug APK, architecture, CodeQL, documentation and dependency checks.
+- [ ] Follow-up: add Health Connect read-only status/consent flow after reviewing current sleep-sync implementation and permissions API.
+
+**Branching:** this UX-03 branch is stacked on the UX-01 consolidated theme branch to avoid parallel edits to `OnboardingSettingsScreens.kt`; merge UX-01 first, then retarget UX-03 to main.
