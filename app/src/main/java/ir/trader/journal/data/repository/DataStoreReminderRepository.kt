@@ -60,7 +60,7 @@ class DataStoreReminderRepository internal constructor(
         }
     }
 
-    private fun decodeReminders(raw: String): List<Reminder> = runCatching {
+    private fun decodeReminders(raw: String): List<Reminder> = if (raw.isBlank()) emptyList() else runCatching {
         val array = JSONArray(raw)
         buildList {
             for (index in 0 until array.length()) {
@@ -102,7 +102,7 @@ class DataStoreReminderRepository internal constructor(
         }
     }.toString()
 
-    private fun decodeLogs(raw: String): List<ReminderLog> = runCatching {
+    private fun decodeLogs(raw: String): List<ReminderLog> = if (raw.isBlank()) emptyList() else runCatching {
         val array = JSONArray(raw)
         buildList {
             for (index in 0 until array.length()) {
