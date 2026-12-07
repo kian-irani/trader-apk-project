@@ -73,11 +73,11 @@ def main() -> None:
     if not DATABASE_SOURCE.is_file():
         fail(DATABASE_SOURCE, "Room database source is missing")
     source = DATABASE_SOURCE.read_text(encoding="utf-8")
-    version_match = re.search(r"const\${token}+val\${token}+SCHEMA_VERSION\${token}*=\${token}*(\${token}+)", source)
+    version_match = re.search(r"const\s+val\s+SCHEMA_VERSION\s*=\s*(\d+)", source)
     if not version_match:
         fail(DATABASE_SOURCE, "could not determine TraderDatabase.SCHEMA_VERSION")
     current_version = int(version_match.group(1))
-    if not re.search(r"exportSchema\${token}*=\${token}*true", source):
+    if not re.search(r"exportSchema\s*=\s*true", source):
         fail(DATABASE_SOURCE, "Room exportSchema must remain enabled")
     if not SCHEMA_ROOT.is_dir():
         fail(SCHEMA_ROOT, "schema directory does not exist")
