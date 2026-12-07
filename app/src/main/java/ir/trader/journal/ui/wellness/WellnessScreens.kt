@@ -145,6 +145,7 @@ private fun WorkoutSection(
     var showSetEditor by remember { mutableStateOf(false) }
     var planTitle by remember { mutableStateOf("") }
     var planDescription by remember { mutableStateOf("") }
+    var daysMask by remember { mutableStateOf(127) }
     var exerciseName by remember { mutableStateOf("") }
     var repetitions by remember { mutableStateOf("8") }
     var weight by remember { mutableStateOf("") }
@@ -164,6 +165,7 @@ private fun WorkoutSection(
                         editingPlan = plan
                         planTitle = plan.title
                         planDescription = plan.description.orEmpty()
+                        daysMask = plan.daysMask
                         showPlanEditor = true
                     }) { Text("ویرایش") }
                     TextButton(onClick = { onSavePlan(plan.copy(isActive = !plan.isActive)) }) {
@@ -174,7 +176,7 @@ private fun WorkoutSection(
             }
         }
     }
-    Button(onClick = { editingPlan = null; planTitle = ""; planDescription = ""; showPlanEditor = true }, modifier = Modifier.fillMaxWidth().testTag("workout_add_plan")) {
+    Button(onClick = { editingPlan = null; planTitle = ""; planDescription = ""; daysMask = 127; showPlanEditor = true }, modifier = Modifier.fillMaxWidth().testTag("workout_add_plan")) {
         Text("افزودن برنامه تمرین")
     }
 
@@ -231,12 +233,23 @@ private fun WorkoutSection(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(planTitle, { planTitle = it; editorError = null }, label = { Text("عنوان برنامه") }, modifier = Modifier.fillMaxWidth().testTag("workout_plan_title"))
                     OutlinedTextField(planDescription, { planDescription = it }, label = { Text("توضیحات (اختیاری)") }, modifier = Modifier.fillMaxWidth())
+                    Text("روزهای تمرین")
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        listOf(1 to "د", 2 to "س", 4 to "چ", 8 to "پ", 16 to "ج", 32 to "ش", 64 to "ی").forEach { (bit, label) ->
+                            FilterChip(
+                                selected = (daysMask and bit) != 0,
+                                onClick = { daysMask = daysMask xor bit; editorError = null },
+                                label = { Text(label) },
+                            )
+                        }
+                    }
                     editorError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 }
             },
             confirmButton = {
                 Button(onClick = {
                     if (planTitle.isBlank()) editorError = "عنوان برنامه الزامی است."
+                    else if (daysMask == 0) editorError = "حداقل یک روز تمرین انتخاب کنید."
                     else {
                         val now = System.currentTimeMillis()
                         val existing = editingPlan
@@ -245,7 +258,7 @@ private fun WorkoutSection(
                                 id = existing?.id ?: UUID.randomUUID().toString(),
                                 title = planTitle.trim(),
                                 description = planDescription.trim().ifBlank { null },
-                                daysMask = existing?.daysMask ?: 127,
+                                daysMask = daysMask,
                                 isActive = existing?.isActive ?: true,
                                 createdAtEpochMillis = existing?.createdAtEpochMillis ?: now,
                             ),
