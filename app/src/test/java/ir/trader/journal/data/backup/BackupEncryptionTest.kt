@@ -21,7 +21,9 @@ class BackupEncryptionTest {
         assertThrows(IllegalArgumentException::class.java) {
             BackupEncryption.decrypt(encrypted, "incorrect-passphrase".toCharArray())
         }
-        val tampered = encrypted.dropLast(1) + if (encrypted.last() == 'A') "B" else "A"
+        val index = encrypted.length - 5
+        val replacement = if (encrypted[index] == 'A') "B" else "A"
+        val tampered = encrypted.replaceRange(index, index + 1, replacement)
         assertThrows(IllegalArgumentException::class.java) {
             BackupEncryption.decrypt(tampered, "correct-horse-battery".toCharArray())
         }
