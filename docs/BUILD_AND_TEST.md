@@ -1,16 +1,34 @@
-## Current validation state — NATIVE-09 integrated (2026-12-07)
+## Current validation state — UX-00 Native foundations (2026-12-07)
 
-- Verified main SHA: `d3e9db5c50589deeba93f6abf904a8c35d70040f`.
-- NATIVE-09 merged through PR #75. Post-merge CI run [47815404603](https://github.com/kian-irani/trader-apk-project/actions/runs/47815404603) passed; CodeQL run [47815404631](https://github.com/kian-irani/trader-apk-project/actions/runs/47815404631) passed.
-- Native integrated scope: onboarding/settings, Today/Planner/Checklist, sleep/habits/reminders, wellness, personal tasks/events/finance and the first trading journal/checklist/R metrics foundation.
+- Verified main SHA: `5f905a65065e82fb615a1fffa6c1b7e507af4d78` (PR #95 merge).
+- PRs #91/#92/#93/#95 merged: Native window/splash foundation, repository documentation governance, local licensed Vazirmatn/Inter typography and Compose screenshot capture workflow.
+- PR #95 exact-head Android CI [47863326868](https://github.com/kian-irani/trader-apk-project/actions/runs/47863326868), CodeQL [47863327539](https://github.com/kian-irani/trader-apk-project/actions/runs/47863327539), documentation links [47863327089](https://github.com/kian-irani/trader-apk-project/actions/runs/47863327089), Dependency Review [47863327546](https://github.com/kian-irani/trader-apk-project/actions/runs/47863327546) and screenshot capture [47863309858](https://github.com/kian-irani/trader-apk-project/actions/runs/47863309858) passed.
+- Screenshot capture produced two real Compose PNG renders (Persian onboarding/light and Settings/dark). They are currently uploaded as workflow review artifacts; committed golden baselines and pixel-diff verification are still pending.
+- Post-merge Android CI and CodeQL for main SHA `5f905a65065e82fb615a1fffa6c1b7e507af4d78` were in progress at the last check. Refresh before claiming post-merge validation.
 - Current Android gate: `./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace`.
-- Current Release gate: `./gradlew --no-daemon testDebugUnitTest lintRelease assembleRelease --stacktrace` after secure signing-key validation.
-- Shared legacy scripts: `bash scripts/check-legacy-js-syntax.sh` and `bash scripts/test-legacy-js.sh`; legacy regression remains useful until NATIVE-14 retires the WebView/legacy assets.
+- Screenshot recording: `./gradlew --no-daemon :app:recordRoborazziDebug --stacktrace`; workflow: `.github/workflows/screenshot-record.yml`.
+- Shared legacy scripts: `bash scripts/check-legacy-js-syntax.sh` and `bash scripts/test-legacy-js.sh`.
 - Android workflows use the committed Gradle Wrapper 8.14.8 and Android SDK 36.
-- The repository presentation PR #76 is documentation-only; its exact-head CI must pass before merge. No Android app test is claimed from the documentation edits themselves.
 - No Native public preview, production-signed release or physical-device QA is claimed.
 
 # Build and Test Baseline
+
+## Compose screenshot capture — UX-00
+
+Roborazzi 1.60.0 + Robolectric Native Graphics renders two deterministic Persian-first Compose screens:
+
+- `NativeScreenshotsTest.onboardingPersianLight`
+- `NativeScreenshotsTest.settingsPersianDark`
+
+The host activity is declared in the debug-only manifest and exposed to lint through `debugCompileOnly`; it is not packaged into release. The screenshot-record workflow validates Room snapshots, uses the committed Gradle Wrapper and uploads PNG renders as a review artifact.
+
+Record locally:
+
+```bash
+./gradlew --no-daemon :app:recordRoborazziDebug --stacktrace
+```
+
+The current workflow artifact is evidence of real rendering, not a committed golden baseline. Do not enable pixel-diff verification in the required CI command until the reviewed PNGs are committed under `app/src/screenshots`. Once committed, add the Roborazzi verification task to the Android CI gate and document the baseline-update procedure.
 
 ## Native Android target baseline — NATIVE-01 / ADR-0001
 
