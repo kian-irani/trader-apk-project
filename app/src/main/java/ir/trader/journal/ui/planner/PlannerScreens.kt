@@ -36,6 +36,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.ui.dashboard.DailyProgressRing
+import ir.trader.journal.ui.dashboard.DailyTimeline
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.domain.scheduling.nextPlannerTask
@@ -111,16 +112,13 @@ fun TodayScreen(
                 }
             }
         }
-        Text("فعالیت‌های امروز", style = MaterialTheme.typography.titleMedium)
-        if (dayTasks.isEmpty()) {
-            Text("برای این روز فعالیتی برنامه‌ریزی نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-        } else {
-            dayTasks.take(5).forEach { task ->
-                val state = statuses.firstOrNull { it.taskId == task.id && it.dateEpochDay == date.toEpochDay() }?.state
-                    ?: DailyTaskState.PLANNED
-                TaskSummaryRow(task, state)
-            }
-        }
+        Text("برنامه زمانی امروز", style = MaterialTheme.typography.titleMedium)
+        DailyTimeline(
+            tasks = dayTasks,
+            statuses = statuses,
+            date = date,
+            currentMinuteOfDay = currentMinuteOfDay,
+        )
         Button(onClick = onOpenPlanner, modifier = Modifier.fillMaxWidth().testTag("today_open_planner")) {
             Text("رفتن به برنامه‌ریز")
         }
