@@ -17,3 +17,8 @@ adb exec-out screencap -p > docs/screenshots/device-capture.png
 6. Replace preview assets only after the actual screen exists and has been visually reviewed.
 
 Do not describe a mockup as an app screenshot. Do not fabricate screens for unimplemented features. Dark/light captures should only be published if both themes are implemented and captured.
+
+
+## Export the PNG set
+
+Run `python3 scripts/generate-screenshots.py --out docs/screenshots/renders` after installing CairoSVG to export the vector previews at 1080×2340 (phone aspect ratio) and 1920×1080 (desktop concept). These remain illustrative mockups, not screenshots captured from a device. For the complete brand PNG export set, run `python3 scripts/render-artwork.py --out artwork-export`; the workflow `.github/workflows/artwork-export.yml` can also produce a downloadable export artifact.
