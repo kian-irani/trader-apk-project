@@ -144,7 +144,7 @@ interface HabitDao {
 interface WorkoutDao {
     @Query("SELECT * FROM workout_plans WHERE (:includeInactive = 1 OR isActive = 1) ORDER BY createdAtEpochMillis DESC")
     fun observePlans(includeInactive: Boolean): Flow<List<WorkoutPlanEntity>>
-    @Query("SELECT * FROM workout_sessions WHERE startedAtEpochMillis >= :startEpochMillis AND startedAtEpochMillis < :endEpochMillis ORDER BY startedAtEpochMillis DESC")
+    @Query("SELECT * FROM workout_sessions WHERE (startedAtEpochMillis >= :startEpochMillis AND startedAtEpochMillis < :endEpochMillis) OR endedAtEpochMillis IS NULL ORDER BY startedAtEpochMillis DESC")
     fun observeSessions(startEpochMillis: Long, endEpochMillis: Long): Flow<List<WorkoutSessionEntity>>
     @Query("SELECT * FROM exercise_sets ORDER BY sessionId, setNumber ASC")
     fun observeAllSets(): Flow<List<ExerciseSetEntity>>
