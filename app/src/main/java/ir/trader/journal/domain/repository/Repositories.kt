@@ -62,3 +62,15 @@ interface FocusRepository {
     suspend fun saveSession(session: FocusSession)
     suspend fun deleteSession(sessionId: String)
 }
+
+interface CalendarEventRepository {
+    fun observeBetween(startEpochMillis: Long, endEpochMillis: Long): Flow<List<CalendarEvent>>
+    suspend fun save(event: CalendarEvent)
+    suspend fun delete(eventId: String)
+}
+
+interface FinanceRepository {
+    fun observeBetween(startEpochMillis: Long, endEpochMillis: Long): Flow<List<FinanceTransaction>>
+    suspend fun save(transaction: FinanceTransaction)
+    suspend fun delete(transactionId: String)
+}
