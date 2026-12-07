@@ -2,16 +2,17 @@
 
 ## تصمیم معماری
 
-**هدف نهایی: اپلیکیشن مستقل Native Android.** WebView، رابط HTML/CSS/JavaScript و JavaScript Bridge در معماری هدف وجود ندارند. در main فعلی، `NativeMainActivity` با Compose launcher است؛ مقصدهای ناوبری فعلاً placeholder هستند. `MainActivity` قدیمی WebView با `exported=false` به‌عنوان کد انتقالی باقی مانده و assets وب هنوز در مخزن/بسته هستند؛ حذف کامل در NATIVE-14 انجام می‌شود.
+**هدف نهایی: اپلیکیشن مستقل Native Android.** WebView، رابط HTML/CSS/JavaScript و JavaScript Bridge در معماری هدف وجود ندارند. `NativeMainActivity` با Compose launcher است؛ Native screens اکنون onboarding/settings، Today/Planner/Checklist، Sleep/Habits/Reminders و Wellness (workout/hydration/nutrition/focus) را پوشش می‌دهند. Trading و Reports هنوز کامل نیستند. `MainActivity` قدیمی WebView با `exported=false` به‌عنوان کد انتقالی باقی مانده و assets وب تا NATIVE-14 حذف نمی‌شوند.
 
 کاربر فعال یا داده عملیاتی وجود ندارد؛ مهاجرت LocalStorage/SharedPreferences و Backupهای آزمایشی WebView لازم نیست. مدل داده Native از ابتدا طراحی می‌شود. منطق موجود فقط پس از ممیزی و تست قابل استفاده مجدد است؛ UI وب منتقل نمی‌شود.
 
-## وضعیت قابلیت‌های Native — 2026-12-06
+## وضعیت قابلیت‌های Native — 2026-12-07
 
 - NATIVE-03 روی main ادغام شده است: first-run onboarding، Settings، Permission Center و ذخیره تنظیمات با DataStore.
 - مجوز اعلان Android فقط پس از اقدام صریح کاربر درخواست می‌شود و وضعیت پس از بازگشت از System Settings refresh می‌شود.
 - رضایت MT5 صرفاً یک preference است؛ NotificationListener در Manifest همچنان disabled fail-closed است و تا تکمیل صف امن، retention، enforcement و تست pipeline فعال نمی‌شود.
-- NATIVE-05 در حال پیاده‌سازی است: Today، Planner، Calendar و Checklist باید از PlannerRepository/Room استفاده کنند.
+- NATIVE-05 و NATIVE-06 ادغام شده‌اند: Today/Planner/Checklist و Sleep/Habits/Reminders با Room/DataStore/AlarmManager.
+- NATIVE-07 شامل workout plan/session/set، ثبت آب، وعده غذایی اختیاری و focus session است؛ Room v2 و Wellness Backup codec این داده‌ها را پوشش می‌دهند. PR #73 مسیر ویرایش/حذف امن و آزمون‌های UI را تکمیل می‌کند.
 - Trading و Reports همچنان به NATIVE-09 و NATIVE-12 موکول‌اند؛ هیچ‌کدام را قابلیت Native کامل فرض نکنید.
 
 ## پشته فنی هدف
@@ -62,7 +63,7 @@ ir.trader.journal/
 
 ## تست و مسیر اجرا
 
-JVM unit tests برای domain/risk/time/parser؛ Room/repository tests؛ Compose UI tests؛ instrumentation برای alarm/notification/boot؛ RTL، font scaling، accessibility و offline. مسیر اجرا: NATIVE-01 → NATIVE-02 foundation (Done) → NATIVE-04 data → NATIVE-03 onboarding/settings → NATIVE-05/06 هسته زندگی → NATIVE-09 ترید → NATIVE-07/08 سایر ماژول‌ها → NATIVE-10/11 MT5 و Backup → NATIVE-12/13 گزارش و QA → NATIVE-14 حذف WebView → NATIVE-15 Preview.
+JVM unit tests برای domain/risk/time/parser؛ Room/repository tests؛ Compose UI tests؛ instrumentation برای alarm/notification/boot؛ RTL، font scaling، accessibility و offline. مسیر اجرا: NATIVE-01 → NATIVE-02 foundation → NATIVE-04 data → NATIVE-03 onboarding/settings → NATIVE-05/06 هسته زندگی → NATIVE-07 fitness/wellness → NATIVE-08 tasks/events/finance → NATIVE-09 trading → NATIVE-10/11 MT5 و Backup → NATIVE-12/13 گزارش و QA → NATIVE-14 حذف WebView → NATIVE-15 Preview.
 
 ## تصمیم معماری و Toolchain — NATIVE-01
 
@@ -78,7 +79,7 @@ PR #42 پوسته Hybrid و Native Viewهای اولیه است؛ مرجع رف�
 
 The Native :app module now has a first data boundary:
 - domain models and repository contracts for planner/status, sleep, habits/logs and trade records;
-- Room v1 entities, DAO interfaces, database factory and explicit foreign-key cascade behavior;
+- Room v2 entities, DAO interfaces, database factory, reviewed v1→v2 migration and explicit foreign-key cascade behavior;
 - DataStore Preferences repository for first-run state and user-configurable app preferences;
 - a lightweight TraderAppContainer to compose repositories without introducing a DI framework.
 
@@ -90,7 +91,7 @@ Room schema export is configured through the Room Gradle Plugin. Schema version 
 The Android Native app now has a layered local data foundation:
 - Domain models: AppSettings, PlannerTask/DailyTaskStatus, SleepRecord, Habit/HabitLog and TradeRecord.
 - Repository contracts are defined in the domain layer; Room implementations live in data/repository.
-- Room v1 entities/DAOs and a singleton database factory live in data/local. Planner daily-status and habit-log rows use composite keys and cascading foreign keys.
+- Room v2 entities/DAOs and a singleton database factory live in data/local. Planner daily-status and habit-log rows use composite keys and cascading foreign keys; wellness tables cover workout plans/sessions/sets, hydration, nutrition and focus.
 - Planner status writes use a Room transaction and reject unknown parent tasks.
 - DataStore Preferences persists onboarding completion, timezone, locale, theme, primary symbol, broker UTC offset, enabled modules, auto-journal and notification preferences.
 - TraderAppContainer composes repositories without introducing a DI framework.
