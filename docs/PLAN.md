@@ -1180,5 +1180,5 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [x] Add gross profit/loss, net P/L, profit factor, expectancy, average win/loss and best/worst trade metrics.
 - [x] Add chronological maximum absolute P/L drawdown and average realized-R using the existing risk calculator.
 - [x] Add tests for empty/unscored data, win/loss/breakeven, drawdown ordering and valid R calculations.
-- [x] Use only explicit recorded P/L and valid entry/SL/exit data; do not infer contract value, account balance, percentage drawdown or position sizing.
+- [x] Use only explicit recorded P/L and valid entry/SL/exit data; do not infer contract value, account balance, percentage drawdown or position sizing. Analytics callers must scope inputs to one account/reporting currency because TradeRecord does not yet store currency metadata.
 - [ ] Integrate analytics into the Native Reports screen and validate exact-head Android CI, lint, Debug APK, architecture, CodeQL, documentation and dependency checks.
