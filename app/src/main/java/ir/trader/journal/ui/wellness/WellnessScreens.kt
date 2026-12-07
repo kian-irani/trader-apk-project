@@ -324,11 +324,13 @@ private fun HydrationSection(
     onDelete: (String) -> Unit,
 ) {
     var amount by remember { mutableStateOf("250") }
+    var error by remember { mutableStateOf<String?>(null) }
     val todayEntries = entries.filter {
         Instant.ofEpochMilli(it.consumedAtEpochMillis).atZone(zone).toLocalDate() == today
     }
     Text("ثبت آب و نوشیدنی", style = MaterialTheme.typography.titleLarge)
     Text("مجموع ثبت‌شده امروز: ${todayEntries.sumOf { it.amountMl }} میلی‌لیتر")
+    error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(250, 500, 750).forEach { value ->
             FilterChip(selected = amount == value.toString(), onClick = { amount = value.toString() }, label = { Text("$value ml") })
@@ -337,8 +339,12 @@ private fun HydrationSection(
     OutlinedTextField(amount, { amount = it.filter(Char::isDigit).take(5) }, label = { Text("مقدار به میلی‌لیتر") }, modifier = Modifier.fillMaxWidth().testTag("hydration_amount"))
     Button(
         onClick = {
-            amount.toIntOrNull()?.takeIf { it in 1..10_000 }?.let {
-                onSave(HydrationEntry(consumedAtEpochMillis = System.currentTimeMillis(), amountMl = it))
+            val millilitres = amount.toIntOrNull()
+            if (millilitres == null || millilitres !in 1..10_000) {
+                error = "مقدار باید بین ۱ تا ۱۰٬۰۰۰ میلی‌لیتر باشد."
+            } else {
+                onSave(HydrationEntry(consumedAtEpochMillis = System.currentTimeMillis(), amountMl = millilitres))
+                error = null
             }
         },
         modifier = Modifier.fillMaxWidth().testTag("hydration_save"),
