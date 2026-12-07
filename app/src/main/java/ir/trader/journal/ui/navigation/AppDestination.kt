@@ -9,6 +9,7 @@ enum class AppDestination(
     TODAY("today", "امروز", "⌂"),
     PLANNER("planner", "برنامه", "▦"),
     CHECKLIST("checklist", "چک‌لیست", "✓"),
+    LIFE("life", "سلامت", "♡"),
     TRADING("trading", "ترید", "↗"),
     REPORTS("reports", "گزارش", "▤"),
     SETTINGS("settings", "تنظیمات", "⚙");
