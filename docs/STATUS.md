@@ -1,9 +1,9 @@
 # Project status
 
-**Current main SHA:** `76d97a16c0035c2b0c9f49699099a7b259f00b87`  
+**Current main SHA:** `9b5268d9f5e3de625e3b9e9c328abcead3616c3c`  
 **Canonical integration branch:** `main`  
-**Latest integration:** [PR #116](https://github.com/kian-irani/trader-apk-project/pull/116), merged by squash; includes UX-04…UX-07, NATIVE-10/11 foundations and NATIVE-12 analytics.  
-**Post-merge verification:** main CI, CodeQL and documentation link check were started on exact SHA `76d97a16c0035c2b0c9f49699099a7b259f00b87` and were still running at the last observation. Do not treat them as PASS until completed.  
+**Latest integration:** [PR #119](https://github.com/kian-irani/trader-apk-project/pull/119), merged by squash into `main` at `9b5268d9f5e3de625e3b9e9c328abcead3616c3c`; makes Wellness backup export transaction-consistent and replaces per-session set reads with one query. Full-app backup remains incomplete.  
+**Post-merge verification:** Android CI and CodeQL were triggered on exact main SHA `9b5268d9f5e3de625e3b9e9c328abcead3616c3c`; conclusions must be rechecked before treating main as verified.  
 **Latest Native preview:** [v0.7.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.2), unsigned Debug APK for testing only; source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`.
 
 > This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical. The latest post-merge checkpoint below supersedes stale execution snapshots later in this file.
@@ -155,3 +155,13 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 3. Continue NATIVE-10 and NATIVE-11 remaining safety/restore criteria in disjoint branches; serialize edits to Room schema, manifest, app container, settings and navigation.
 4. Continue NATIVE-13/14 audits independently where file ownership is disjoint; keep NATIVE-15 blocked until evidence is complete.
 5. Keep the working tree and branch inventory clean by auditing existing topic branches before creating duplicates or deleting any branch.
+
+
+## Latest execution checkpoint — 2026-12-07 (Native 11 follow-up)
+
+- PR [#119](https://github.com/kian-irani/trader-apk-project/pull/119) merged by squash at `9b5268d9f5e3de625e3b9e9c328abcead3616c3c`. Exact PR-head checks passed: Android CI, CodeQL, documentation links, Dependency Review and artwork export. The final regression test covers three exercise sets across two sessions and verifies invalid restore preserves existing wellness records.
+- NATIVE-11 scope delivered by this PR is limited to transaction-consistent Wellness export and query efficiency. It does not complete unified export/restore for all Room tables and DataStore, checksums, dry-run, rollback or migration recovery.
+- PR [#120](https://github.com/kian-irani/trader-apk-project/pull/120) is open for NATIVE-13 accessibility: localized daily progress semantics in Persian/English and a range semantics regression assertion. Its exact-head Android CI and CodeQL are still running; do not merge until all required checks pass.
+- Main post-merge Android CI and CodeQL for `9b5268d9f5e3de625e3b9e9c328abcead3616c3c` were triggered and require final verification.
+- MT5 notification listener remains disabled. NATIVE-10 consent, lifecycle/revocation, structured capture integration, event editing and privacy acceptance remain open. NATIVE-13 broader accessibility/security/performance/device QA, NATIVE-14 WebView retirement and NATIVE-15 release acceptance remain open.
+- No production-signed release, Play Store publication or physical-device QA is claimed.
