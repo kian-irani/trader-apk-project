@@ -40,9 +40,48 @@ class Mt5NotificationInboxRepository(
 
     fun observeRecent(limit: Int = MAX_VISIBLE_EVENTS) = dao.observeRecent(limit.coerceIn(1, MAX_VISIBLE_EVENTS))
 
-    suspend fun markReviewed(id: String) = dao.setReviewState(id, "REVIEWED")
+    suspend fun markReviewed(id: String): Boolean =
+        id.isNotBlank() && dao.markPendingReviewed(id) > 0
+
+    /** Applies user-corrected parsed fields only to a pending item and closes its review state. */
+    suspend fun editPending(id: String, event: Mt5NotificationEvent): Boolean {
+        if (id.isBlank() || !event.isValidForReview()) return false
+        return dao.editPendingEvent(
+            id = id,
+            accountTicket = event.accountTicket,
+            eventKind = event.eventKind.name,
+            referenceTicket = event.referenceTicket,
+            side = event.side.name,
+            volume = event.volume,
+            symbol = event.symbol.uppercase(java.util.Locale.ROOT),
+            price = event.price,
+            stopLoss = event.stopLoss,
+            takeProfit = event.takeProfit,
+            profit = event.profit,
+            profitCurrency = event.profitCurrency?.uppercase(java.util.Locale.ROOT),
+            postedAtEpochMillis = event.postedAtEpochMillis,
+        ) > 0
+    }
 
     suspend fun discard(id: String) = dao.delete(id)
+
+    private fun Mt5NotificationEvent.isValidForReview(): Boolean {
+        if (!accountTicket.matches(Regex("[0-9]{1,32}"))) return false
+        if (!referenceTicket.matches(Regex("[0-9]{1,32}"))) return false
+        if (!symbol.matches(Regex("[A-Za-z0-9._-]{1,16}"))) return false
+        if (!volume.isFinite() || volume <= 0.0 || !price.isFinite() || price <= 0.0) return false
+        if (postedAtEpochMillis <= 0L) return false
+        if (stopLoss != null && (!stopLoss.isFinite() || stopLoss <= 0.0)) return false
+        if (takeProfit != null && (!takeProfit.isFinite() || takeProfit <= 0.0)) return false
+        if (profit != null && !profit.isFinite()) return false
+        if (profitCurrency != null && !profitCurrency.matches(Regex("[A-Za-z]{3}"))) return false
+        return when (side) {
+            ir.trader.journal.domain.trading.Mt5TradeSide.BUY ->
+                (stopLoss == null || stopLoss < price) && (takeProfit == null || takeProfit > price)
+            ir.trader.journal.domain.trading.Mt5TradeSide.SELL ->
+                (stopLoss == null || stopLoss > price) && (takeProfit == null || takeProfit < price)
+        }
+    }
 
     private companion object {
         const val MAX_VISIBLE_EVENTS = 500
