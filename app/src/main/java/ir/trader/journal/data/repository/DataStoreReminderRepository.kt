@@ -6,7 +6,6 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import ir.trader.journal.domain.model.Reminder
 import ir.trader.journal.domain.model.ReminderLog
 import ir.trader.journal.domain.model.ReminderOutcome
@@ -18,8 +17,10 @@ import org.json.JSONObject
 
 private val Context.nativeReminderStore by preferencesDataStore(name = "native-reminders")
 
-class DataStoreReminderRepository(context: Context) : ReminderRepository {
-    private val store: DataStore<Preferences> = context.applicationContext.nativeReminderStore
+class DataStoreReminderRepository internal constructor(
+    private val store: DataStore<Preferences>,
+) : ReminderRepository {
+    constructor(context: Context) : this(context.applicationContext.nativeReminderStore)
     private val remindersKey = stringPreferencesKey("reminders_json")
     private val logsKey = stringPreferencesKey("reminder_logs_json")
 
