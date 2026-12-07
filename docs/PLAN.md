@@ -1173,6 +1173,17 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - Remaining UX-00 work: final visual QA; then start UX-01. Keep PR #90/MT5 listener disabled until consent and review/edit/discard privacy gates pass.
 
 
+## UX-02 parallel implementation checkpoint — 2026-12-07
+
+### UX02-01 — Typed module registry and dependency semantics | P0
+- [x] Add a domain-only registry of supported module IDs, categories, defaults and dependencies; localized labels remain in the UI layer.
+- [x] Add deterministic dependency closure when enabling a module.
+- [x] Add dependent-module hiding when disabling a prerequisite; persisted feature data is never deleted.
+- [x] Add unit tests for defaults, transitive dependency resolution, dependent hiding, independent modules and unknown-ID rejection.
+- [ ] Integrate the registry into onboarding/Settings and generated navigation in a follow-up UX-02 slice; this initial branch intentionally avoids the UX-01 Theme/Settings files to prevent concurrent edits.
+- [ ] Validate exact-head Android CI, lint, Debug APK, architecture, CodeQL, documentation and dependency checks before merge.
+
+
 ## NATIVE-10 parallel foundation — 2026-12-07
 
 ### NATIVE10-01 — Conservative parser + durable MT5 inbox | P0
