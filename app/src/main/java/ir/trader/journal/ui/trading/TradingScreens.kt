@@ -178,7 +178,7 @@ fun TradingScreen(
         val candidates = trades.filter {
             it.exitPrice == null && it.symbol.equals(notification.symbol, ignoreCase = true)
         }
-        var selectedTradeId by remember(notification) { mutableStateOf(candidates.firstOrNull()?.id) }
+        var selectedTradeId by remember(notification) { mutableStateOf<String?>(null) }
         AlertDialog(
             onDismissRequest = { importCloseTarget = null },
             title = { Text("ثبت خروج روی معامله موجود") },
