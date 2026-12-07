@@ -11,7 +11,7 @@
 | [Architecture](ARCHITECTURE.md) | Native layers and data flow |
 | [Install](INSTALL.md) | Installation and release boundaries |
 | [User guide](USER-GUIDE.md) | Native app workflows |
-| [MetaTrader logging](METATRADER-LOGGING.md) | Read-only import design |
+| [Routine planner](ROUTINE-PLANNER.md) | Planning inputs, schedule boundaries and Mermaid flow |\n| [MetaTrader logging](METATRADER-LOGGING.md) | Read-only import design |
 | [Building](BUILDING.md) | Verified Gradle commands |
 | [FAQ](FAQ.md) | Common questions |
 | [Troubleshooting](TROUBLESHOOTING.md) | Build and runtime issues |
