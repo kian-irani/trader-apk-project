@@ -44,7 +44,7 @@ Keep **Issues** enabled under **Settings → General → Features**. The questio
 No `.github/FUNDING.yml` is added because the existing support method is a TRON/TRC20 wallet address, not a configured GitHub Sponsors/Open Collective provider. The address and safe-transfer instructions are shown directly in both READMEs and in `DONATE.md`.
 
 ## Social preview
-The source vector is [`assets/social-preview.svg`](../assets/social-preview.svg). GitHub social preview requires PNG/JPG upload: **Settings → General → Social preview → Edit → Upload image → Save**. Export SVG at 1280×640 before upload.
+The source vector is [`assets/social-preview.svg`](../assets/social-preview.svg). Run the **Export artwork PNGs** workflow from Actions and download the `Life-Trading-Assistant-Artwork-PNG` artifact; it contains `social-preview.png` at exactly 1280×640. Then upload it through **Settings → General → Social preview → Edit → Upload image → Save**. The same artifact contains banner, app icon, store graphic and preview PNGs.
 
 ## Branch protection
 Create a ruleset for `main` requiring pull requests and the CI check. The connected integration cannot change Admin settings.
