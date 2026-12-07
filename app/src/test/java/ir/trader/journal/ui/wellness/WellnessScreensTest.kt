@@ -215,4 +215,91 @@ class WellnessScreensTest {
             assertEquals(null, saved!!.endedAtEpochMillis)
         }
     }
+    @Test
+    fun deletingWorkoutPlanRequiresConfirmation() {
+        var deletedId: String? = null
+        val plan = WorkoutPlan(id = "plan-delete", title = "برنامه حذف", createdAtEpochMillis = 100L)
+        render(workoutPlans = listOf(plan), onDeleteWorkoutPlan = { deletedId = it })
+        composeRule.onNodeWithTag("workout_delete_plan").performScrollTo().performClick()
+        composeRule.onNodeWithText("حذف برنامه تمرین", substring = false).fetchSemanticsNode()
+        composeRule.onNodeWithTag("workout_cancel_delete").performClick()
+        composeRule.runOnIdle { assertEquals(null, deletedId) }
+        composeRule.onNodeWithTag("workout_delete_plan").performScrollTo().performClick()
+        composeRule.onNodeWithTag("workout_confirm_delete").performClick()
+        composeRule.runOnIdle { assertEquals(plan.id, deletedId) }
+    }
+
+    @Test
+    fun editsHydrationEntryWithoutChangingItsIdentityOrTimestamp() {
+        var saved: HydrationEntry? = null
+        val original = HydrationEntry(id = "water-edit", consumedAtEpochMillis = 1_700_000_000_000L, amountMl = 250)
+        render(hydrationEntries = listOf(original), onSaveHydration = { saved = it })
+        composeRule.onNodeWithText("آب").performClick()
+        composeRule.onNodeWithTag("hydration_edit").performScrollTo().performClick()
+        composeRule.onNodeWithTag("hydration_edit_amount").performTextClearance()
+        composeRule.onNodeWithTag("hydration_edit_amount").performTextInput("500")
+        composeRule.onNodeWithTag("hydration_edit_save").performClick()
+        composeRule.runOnIdle {
+            assertNotNull(saved)
+            assertEquals(original.id, saved!!.id)
+            assertEquals(original.consumedAtEpochMillis, saved!!.consumedAtEpochMillis)
+            assertEquals(500, saved!!.amountMl)
+        }
+    }
+
+    @Test
+    fun deletingHydrationEntryRequiresConfirmation() {
+        var deletedId: String? = null
+        val entry = HydrationEntry(id = "water-delete", consumedAtEpochMillis = 1_700_000_000_000L, amountMl = 250)
+        render(hydrationEntries = listOf(entry), onDeleteHydration = { deletedId = it })
+        composeRule.onNodeWithText("آب").performClick()
+        composeRule.onNodeWithTag("hydration_delete").performScrollTo().performClick()
+        composeRule.onNodeWithTag("hydration_cancel_delete").performClick()
+        composeRule.runOnIdle { assertEquals(null, deletedId) }
+        composeRule.onNodeWithTag("hydration_delete").performScrollTo().performClick()
+        composeRule.onNodeWithTag("hydration_confirm_delete").performClick()
+        composeRule.runOnIdle { assertEquals(entry.id, deletedId) }
+    }
+
+    @Test
+    fun editsNutritionEntryAndPreservesOptionalFieldsAndIdentity() {
+        var saved: NutritionEntry? = null
+        val original = NutritionEntry(
+            id = "meal-edit", consumedAtEpochMillis = 1_700_000_000_000L,
+            mealType = "ناهار", description = "غذای قبلی", caloriesKcal = 420.0,
+            proteinGrams = 20.0,
+        )
+        render(nutritionEntries = listOf(original), onSaveNutrition = { saved = it })
+        composeRule.onNodeWithText("تغذیه").performClick()
+        composeRule.onNodeWithTag("nutrition_edit").performScrollTo().performClick()
+        composeRule.onNodeWithTag("nutrition_description").performTextClearance()
+        composeRule.onNodeWithTag("nutrition_description").performTextInput("غذای اصلاح‌شده")
+        composeRule.onNodeWithTag("nutrition_save").performClick()
+        composeRule.runOnIdle {
+            assertNotNull(saved)
+            assertEquals(original.id, saved!!.id)
+            assertEquals(original.consumedAtEpochMillis, saved!!.consumedAtEpochMillis)
+            assertEquals("غذای اصلاح‌شده", saved!!.description)
+            assertEquals(420.0, saved!!.caloriesKcal!!, 0.0)
+            assertEquals(20.0, saved!!.proteinGrams!!, 0.0)
+        }
+    }
+
+    @Test
+    fun deletingNutritionEntryRequiresConfirmation() {
+        var deletedId: String? = null
+        val entry = NutritionEntry(
+            id = "meal-delete", consumedAtEpochMillis = 1_700_000_000_000L,
+            mealType = "ناهار", description = "غذای حذف",
+        )
+        render(nutritionEntries = listOf(entry), onDeleteNutrition = { deletedId = it })
+        composeRule.onNodeWithText("تغذیه").performClick()
+        composeRule.onNodeWithTag("nutrition_delete").performScrollTo().performClick()
+        composeRule.onNodeWithTag("nutrition_cancel_delete").performClick()
+        composeRule.runOnIdle { assertEquals(null, deletedId) }
+        composeRule.onNodeWithTag("nutrition_delete").performScrollTo().performClick()
+        composeRule.onNodeWithTag("nutrition_confirm_delete").performClick()
+        composeRule.runOnIdle { assertEquals(entry.id, deletedId) }
+    }
+
 }
