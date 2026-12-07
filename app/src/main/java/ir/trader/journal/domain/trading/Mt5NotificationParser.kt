@@ -99,7 +99,7 @@ object Mt5NotificationParser {
      * invalidates the notification so it is queued for manual review instead of being guessed.
      */
     private fun optionalNumber(tail: String, name: String, pattern: Regex): OptionalField {
-        val marker = Regex("""(?:^|\\s)$name:""", RegexOption.IGNORE_CASE)
+        val marker = Regex("""(?:^|\s)$name:""", RegexOption.IGNORE_CASE)
         val matches = pattern.findAll(tail).toList()
         val present = marker.containsMatchIn(tail)
         if (!present) return OptionalField(valid = true, value = null)
@@ -110,4 +110,5 @@ object Mt5NotificationParser {
             return OptionalField(valid = false, value = null)
         }
         return OptionalField(valid = true, value = value)
-    }}
+    }
+}
