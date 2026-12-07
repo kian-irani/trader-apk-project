@@ -12,6 +12,7 @@ WORKFLOWS = (
     ".github/workflows/codeql.yml",
     ".github/workflows/build.yml",
     ".github/workflows/phase-preview-release.yml",
+    ".github/workflows/screenshot-record.yml",
 )
 ANDROID_SDK = "platforms;android-36"
 GRADLE_SETUP = "uses: gradle/actions/setup-gradle@"
