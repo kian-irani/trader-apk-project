@@ -1332,6 +1332,13 @@ The UX redesign is **not complete**. Merged implementation slices must not be mi
 **UX exit gate:** each row is closed only when its remaining criteria have implementation, automated regression coverage where practical, visual evidence, exact-head CI and a reviewed acceptance checklist. No milestone may be marked DONE based solely on PR merge.
 
 ### NATIVE-10 — MT5 notification integration
+
+**Source audit findings (main SHA `84b106b6fcbc305c9614ca1718a550d01d1f0e99`):**
+- The current Settings switch only persists `AppSettings.autoJournalEnabled`; its UI explicitly says it does not activate notification capture. It does not yet query Android's enabled notification-listener packages or launch the notification-listener Settings page.
+- The manifest keeps the legacy `MtListener` service `android:enabled="false"`.
+- The legacy Java service writes notification title and raw text to a SharedPreferences queue and is not wired to the newer `Mt5NotificationParser` + Room `Mt5NotificationInboxRepository`. Simply flipping the manifest flag would therefore activate the wrong pipeline.
+- The replacement must be a Native listener pipeline: explicit enable action → OS access status → exact MT5 package allowlist → parse to structured event → deduplicated bounded Room inbox → user review. Keep raw text in transient memory only; never bridge legacy raw queue data into the Native journal.
+
 - [x] Pending-only repository review/edit transitions merged in PR #127. DAO state guards, validation, locale-stable normalization and regression tests are included.
 - [ ] Native notification-listener permission onboarding: explain the Android-level access scope; user explicitly initiates the system Settings flow; show current access state and refresh on resume.
 - [ ] Listener lifecycle: register only after the user enables the feature and Android access is granted; stop immediately when disabled/revoked; never request access on app launch.
