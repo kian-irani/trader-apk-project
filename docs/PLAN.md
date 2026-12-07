@@ -1185,3 +1185,11 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [ ] Add review/edit/import-to-journal UX and explicit consent/revocation flow before any NotificationListenerService is registered or enabled.
 
 **Safety boundary:** this foundation deliberately does not add a NotificationListenerService, manifest service declaration, notification-access permission, broker credential, network call or order action. Inbox rows remain pending until the future review workflow exists; no automatic trade creation is enabled.
+
+
+## BUILD-DB-01 — Enforce complete Room schema history | P0
+- [x] Identify the validator blind spot: it checked existing JSON syntax but did not require a snapshot for the current Room database version.
+- [x] Require one generated snapshot for every version 1..SCHEMA_VERSION and verify filename/version consistency and exportSchema=true.
+- [x] Replace the nonexistent exportRoomSchema task with the supported KSP generation path :app:clean :app:kspDebugKotlin.
+- [x] Generate and commit the missing Room v3 snapshot; generate and commit Room v4 with the NATIVE-10 migration.
+- [x] Verify complete schema history 1..4 through workflow 47879593907.
