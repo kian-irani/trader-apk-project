@@ -26,7 +26,7 @@
 | NATIVE-01…09 | DONE / integrated | NATIVE-09 merged through PR #75 |
 | NATIVE-10 | PARTIAL — PRs #127 and #130 merged | Native listener, in-app consent, Android access status, exact package filtering, structured Room inbox, review/edit/discard UI and reviewed history integrated; user-confirmed TradeRecord import, E2E permission/revocation and physical-device QA remain open |
 | NATIVE-11 | PARTIAL — PRs #131–#133 merged | Reminder DataStore snapshots, all-15-table Room snapshot/transactional restore, versioned full-app JSON codec and AES-GCM/PBKDF2 codec integration are merged; SAF IO, restore preview, cross-store orchestration/rollback and device QA remain open |
-| NATIVE-12 | STAGED in PR #116 | Deterministic trade analytics and unit tests; account/currency scoping limitations documented |
+| NATIVE-12 | PARTIAL — PR #116 merged | Deterministic trade analytics and unit tests are integrated; complete life/trading report coverage, UX acceptance and account/currency scoping remain open |
 | NATIVE-13 | OPEN | Security, accessibility, performance and device QA |
 | NATIVE-14 | OPEN | Retire WebView/runtime only after Native parity |
 | NATIVE-15 | OPEN | Native RC and verified release process |
