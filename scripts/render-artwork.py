@@ -2,6 +2,7 @@
 """Render SVG artwork and source-derived UI previews into PNG export files."""
 from pathlib import Path
 import argparse
+import xml.etree.ElementTree as ET
 import cairosvg
 from PIL import Image, ImageDraw, ImageFont, features
 
@@ -14,6 +15,7 @@ out.mkdir(parents=True, exist_ok=True)
 
 JOBS = {
     "assets/banner.svg": ("banner.png", 1600, 500),
+    "assets/banner-light.svg": ("banner-light.png", 1600, 500),
     "assets/social-preview.svg": ("social-preview.png", 1280, 640),
     "assets/logo-mark.svg": ("icon-512.png", 512, 512),
     "assets/apple-touch-icon.svg": ("apple-touch-icon.png", 180, 180),
@@ -27,6 +29,7 @@ JOBS = {
     "docs/screenshots/trading-preview.svg": ("trading-preview.png", 1080, 2340),
     "docs/screenshots/settings-preview.svg": ("settings-preview.png", 1080, 2340),
     "docs/screenshots/desktop-preview.svg": ("desktop-preview.png", 1920, 1080),
+    "docs-site/favicon.svg": ("favicon.png", 64, 64),
 }
 
 FONT_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -88,6 +91,8 @@ for source, (name, width, height) in JOBS.items():
     if not path.is_file():
         raise SystemExit(f"Missing SVG source: {source}")
     target = out / name
+    print(f"Rendering {source}", flush=True)
+    ET.parse(path)
     cairosvg.svg2png(url=str(path), write_to=str(target), output_width=width, output_height=height)
     if name in {"banner.png", "social-preview.png", "store-feature.png", "dashboard-preview.png", "trading-preview.png", "settings-preview.png"}:
         shape_persian_labels(target)
