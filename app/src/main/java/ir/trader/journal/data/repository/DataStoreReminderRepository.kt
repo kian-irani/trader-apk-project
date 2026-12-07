@@ -82,7 +82,7 @@ class DataStoreReminderRepository internal constructor(
                 )
             }
         }
-    }.getOrDefault(emptyList())
+    }.getOrElse { throw IllegalStateException("Reminder definitions are corrupt", it) }
 
     private fun encodeReminders(items: List<Reminder>): String = JSONArray().apply {
         items.forEach { reminder ->
@@ -117,7 +117,7 @@ class DataStoreReminderRepository internal constructor(
                 )
             }
         }
-    }.getOrDefault(emptyList())
+    }.getOrElse { throw IllegalStateException("Reminder history is corrupt", it) }
 
     private fun encodeLogs(items: List<ReminderLog>): String = JSONArray().apply {
         items.forEach { log ->
