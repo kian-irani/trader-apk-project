@@ -1,10 +1,10 @@
 ## Current validation state — 2026-12-07 23:34 UTC
 
-- Canonical main: `ce0032bbaf3b4c9410657a43a6598f03c7caf850`, after PR #126.
-- Post-merge documentation link check passed: [47907124079](https://github.com/kian-irani/trader-apk-project/actions/runs/47907124079).
-- Post-merge Android CI [47907124090](https://github.com/kian-irani/trader-apk-project/actions/runs/47907124090) and CodeQL [47907124116](https://github.com/kian-irani/trader-apk-project/actions/runs/47907124116) are in progress.
-- PR #120 exact head `2439c9089ca804ea5223572c8b29de2ada62ea05`: docs, artwork and Dependency Review passed; Android CI and CodeQL are in progress.
-- PR #123 exact head `bb2c222ae30ad05c90276eb9c487029d62856bcb`: several Actions runs ended with `startup_failure` and zero jobs; GitHub returned HTTP 403 when asked to retry them. This is not a source test failure. A clean branch based on current main is being validated instead.
+- Canonical main: `d2c92d8a559aa2987e328a739963f29a728053ed`, after PR #120.
+- PR #120 is merged; post-merge Android CI [47907605816](https://github.com/kian-irani/trader-apk-project/actions/runs/47907605816) and CodeQL [47907605801](https://github.com/kian-irani/trader-apk-project/actions/runs/47907605801) are in progress on the exact current main SHA.
+- 
+- PR #120 exact head `2439c9089ca804ea5223572c8b29de2ada62ea05` passed required exact-head checks and is merged.
+- PR #123 exact head `bb2c222ae30ad05c90276eb9c487029d62856bcb`: several Actions runs ended with `startup_failure` and zero jobs; GitHub returned HTTP 403 when asked to retry them. This is not a source test failure. PR #128 is the clean replacement branch; its exact-head Android CI and CodeQL are in progress while docs, artwork and Dependency Review passed.
 - Keep queued, skipped, startup-failed and stale-SHA checks distinct from PASS. No Native public preview, production-signed release, Play Store release or physical-device QA is claimed.
 
 ## Root-cause-first failure protocol
