@@ -63,6 +63,40 @@ class DataLayerTest {
         assertEquals("XAUUSD", database.tradeRecordDao().observeAll().first().single().symbol)
     }
 
+    @Test fun reminderDataStorePersistsDefinitionsAndOutcomes() = runBlocking {
+        val directory = Files.createTempDirectory("trader-reminders-test").toFile()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            val store = PreferenceDataStoreFactory.create(
+                scope = scope,
+                produceFile = { File(directory, "reminders.preferences_pb") },
+            )
+            val repository = DataStoreReminderRepository(store)
+            val reminder = Reminder(
+                id = "water-reminder",
+                title = "آب خوردن",
+                hour = 9,
+                minute = 30,
+                daysMask = 127,
+                createdAtEpochMillis = 1L,
+                updatedAtEpochMillis = 1L,
+            )
+            repository.saveReminder(reminder)
+            assertEquals(reminder, repository.observeReminders().first().single())
+
+            val log = ReminderLog("water-reminder", 20_000L, ReminderOutcome.DONE, updatedAtEpochMillis = 2L)
+            repository.saveLog(log)
+            assertEquals(log, repository.observeLogs().first().single())
+
+            repository.deleteReminder(reminder.id)
+            assertTrue(repository.observeReminders().first().isEmpty())
+            assertTrue(repository.observeLogs().first().isEmpty())
+        } finally {
+            scope.cancel()
+            directory.deleteRecursively()
+        }
+    }
+
     @Test fun preferencesUpdatePersistsSettings() = runBlocking {
         val directory = Files.createTempDirectory("trader-settings-test").toFile()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
