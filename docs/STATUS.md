@@ -112,3 +112,11 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 1. Complete UX-00 visual QA for RTL, font scaling, system bars, light/dark/AMOLED modes, accessibility and edge cases.
 2. Start UX-01 Design System and UI Gallery after the visual acceptance review.
 3. Keep PR #90 and the MT5 notification listener fail-closed until consent and privacy gates pass.
+
+
+## Database quality-gate checkpoint — 2026-12-07
+
+- Root cause found: Room schema validator did not require snapshots to cover the current database version; main database v3 had only snapshots v1/v2.
+- Corrected validator enforces continuous v1..SCHEMA_VERSION coverage and filename/version consistency.
+- KSP-based recorder generated missing v3 snapshot; workflow [47878280013](https://github.com/kian-irani/trader-apk-project/actions/runs/47878280013) passed export, validation, commit and post-commit validation.
+- Schema gate PR is not yet merged. NATIVE-10 schema v4 remains blocked on integrating this gate and generating its own v4 snapshot.
