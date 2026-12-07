@@ -96,7 +96,7 @@ fun PersonalScreen(
                         }
                     }
                 }
-                Button(onClick = { editingEvent = CalendarEvent(title = "", startsAtEpochMillis = today.atTime(9, 0).atZone(zone).toInstant().toEpochMilli(), endsAtEpochMillis = today.atTime(10, 0).atZone(zone).toInstant().toEpochMilli()); error = null }, modifier = Modifier.fillMaxWidth().testTag("personal_add_event")) {
+                Button(onClick = { editingEvent = CalendarEvent(title = "رویداد جدید", startsAtEpochMillis = today.atTime(9, 0).atZone(zone).toInstant().toEpochMilli(), endsAtEpochMillis = today.atTime(10, 0).atZone(zone).toInstant().toEpochMilli()); error = null }, modifier = Modifier.fillMaxWidth().testTag("personal_add_event")) {
                     Text("افزودن رویداد")
                 }
             }
@@ -259,7 +259,7 @@ private fun FinanceEditorDialog(
                     FilterChip(selected = kind == FinanceKind.INCOME, onClick = { kind = FinanceKind.INCOME }, label = { Text("درآمد") })
                     FilterChip(selected = kind == FinanceKind.EXPENSE, onClick = { kind = FinanceKind.EXPENSE }, label = { Text("هزینه") })
                 }
-                OutlinedTextField(amount, { amount = it }, label = { Text("مبلغ") }, singleLine = true, modifier = Modifier.testTag("personal_finance_amount"), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                OutlinedTextField(amount, { amount = it }, label = { Text("مبلغ (با واحد اصلی)") }, singleLine = true, modifier = Modifier.testTag("personal_finance_amount"), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
                 OutlinedTextField(currency, { currency = it.uppercase(Locale.ROOT) }, label = { Text("واحد پول (کد)") }, singleLine = true)
                 OutlinedTextField(category, { category = it }, label = { Text("دسته‌بندی") }, singleLine = true)
                 OutlinedTextField(date, { date = it }, label = { Text("تاریخ (YYYY-MM-DD)") }, singleLine = true)
