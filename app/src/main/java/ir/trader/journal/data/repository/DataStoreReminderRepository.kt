@@ -49,7 +49,7 @@ class DataStoreReminderRepository internal constructor(
      * Replaces reminder definitions and logs in one DataStore edit. Validation happens before
      * mutation so malformed or orphaned records cannot partially overwrite the current store.
      */
-    suspend fun restoreBackupSnapshot(snapshot: ReminderBackupSnapshot) {
+    fun validateBackupSnapshot(snapshot: ReminderBackupSnapshot) {
         require(snapshot.reminders.map { it.id }.distinct().size == snapshot.reminders.size) {
             "Duplicate reminder IDs in backup"
         }
@@ -60,6 +60,10 @@ class DataStoreReminderRepository internal constructor(
         require(snapshot.logs.all { it.reminderId in reminderIds }) {
             "Reminder log references a missing reminder"
         }
+    }
+
+    suspend fun restoreBackupSnapshot(snapshot: ReminderBackupSnapshot) {
+        validateBackupSnapshot(snapshot)
         store.edit { preferences ->
             preferences[remindersKey] = encodeReminders(snapshot.reminders)
             preferences[logsKey] = encodeLogs(snapshot.logs)
