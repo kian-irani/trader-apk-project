@@ -1090,3 +1090,29 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Remaining PHASE 07/08/09 items:** workout-specific reminders, advanced hydration charts/targets, study library/Pomodoro, and physical-device QA remain open; they are not prerequisites for the NATIVE-07 session/foundation scope.
 - **NATIVE-08:** PR #72 is a draft with an exact-head CI pass on its earlier main base. It must be reviewed/rebased or recreated from post-NATIVE-07 main and all required checks rerun before merge.
 - **Next exact action:** merge PR #73 after documentation-inclusive checks pass; verify post-merge main CI and CodeQL; publish an explicitly unsigned Native wellness preview with limitations; then rebase NATIVE-08.
+
+
+---
+
+## Authoritative snapshot — 2026-12-07 (supersedes older handoffs below)
+
+- **Verified main:** `d3e9db5c50589deeba93f6abf904a8c35d70040f`.
+- **NATIVE-01 through NATIVE-09:** integrated. NATIVE-09 is PR #75, merged; manual Native trade journal CRUD, trading checklist and R metrics are present.
+- **Post-merge validation:** CI run [47815404603](https://github.com/kian-irani/trader-apk-project/actions/runs/47815404603) PASS; CodeQL run [47815404631](https://github.com/kian-irani/trader-apk-project/actions/runs/47815404631) PASS, both on this main commit.
+- **Next milestone:** NATIVE-10 — read-only, opt-in MT5 notification pipeline. Do not activate the existing listener until consent enforcement, parser tests, durable/idempotent queue and review UX are complete.
+- **Remaining:** NATIVE-11 unified app backup/restore; NATIVE-12 analytics; NATIVE-13 security/accessibility/performance/device QA; NATIVE-14 WebView retirement; NATIVE-15 Native RC.
+- **Release truth:** no Native public preview, production-signed APK or physical-device QA is currently verified. Existing old Releases are legacy Hybrid previews.
+- **Safety:** monetary position sizing remains disabled until valid account balance and instrument contract metadata are explicitly supplied. No broker credentials or order execution.
+
+Older checkpoint/handoff entries in this file are retained as historical audit records. Where they conflict with this snapshot, this snapshot and the latest verified GitHub evidence take precedence.
+
+### REPO-PRESENTATION-01 — bilingual repository presentation and support page
+
+- [x] Rebuild the English and Persian README around the current Native product and clearly separate shipped functionality from future milestones.
+- [x] Align the project status, next milestone, release caveats, architecture and safety boundaries with current main and CI evidence.
+- [x] Expand the support page with the public TRON TRC20 address and verified social/contact links; explain optionality and irreversible-transfer precautions.
+- [x] Synchronize the current status document and changelog with NATIVE-09 merge evidence.
+- [ ] Review Markdown, relative links, language parity and rendered appearance in the pull request; merge only after required checks pass.
+- **Branch:** `docs/repository-presentation-refresh`.
+- **Scope:** README.md, README.fa.md, DONATE.md, STATUS.md, this Plan, Master Roadmap and Changelog.
+- **Next after merge:** NATIVE-10 from the latest main.
