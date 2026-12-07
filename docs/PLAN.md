@@ -1181,3 +1181,14 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [x] Add an isolated component test for progress clamping; existing TodayScreen test continues to verify the actual daily summary and progress component.
 - [ ] Validate exact-head Android unit tests, Lint, Debug APK, architecture, CodeQL, documentation and dependency checks.
 - [ ] Follow-up UX-04: generated module navigation and configurable bento dashboard layout after UX-02 registry integration.
+
+
+## UX-06 parallel implementation checkpoint — 2026-12-07
+
+### UX06-01 — Chronological Today timeline | P1
+- [x] Add a reusable chronological timeline for scheduled daily tasks, grouped by time and current task state.
+- [x] Insert a read-only current-time marker at the correct point in the schedule; it never mutates task state.
+- [x] Keep unscheduled tasks visible in a separate group rather than dropping them from the Today view.
+- [x] Replace the previous Today list that showed only the first five tasks with the complete timeline.
+- [x] Add Robolectric Compose tests for chronological ordering, current marker, state label and unscheduled tasks.
+- [ ] Validate exact-head Android unit tests, Lint, Debug APK, architecture, CodeQL, documentation and dependency checks.
