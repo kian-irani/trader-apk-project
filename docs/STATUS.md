@@ -165,3 +165,11 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 - Main post-merge Android CI and CodeQL for `9b5268d9f5e3de625e3b9e9c328abcead3616c3c` were triggered and require final verification.
 - MT5 notification listener remains disabled. NATIVE-10 consent, lifecycle/revocation, structured capture integration, event editing and privacy acceptance remain open. NATIVE-13 broader accessibility/security/performance/device QA, NATIVE-14 WebView retirement and NATIVE-15 release acceptance remain open.
 - No production-signed release, Play Store publication or physical-device QA is claimed.
+
+## Execution checkpoint — 2026-12-07 (after PR #121)
+
+- Main is `454839e6b60556f60fa87f9de412a1465a63c912` after PR #121 documentation sync. Exact-main Android CI, CodeQL and documentation link check passed (runs 47899330790, 47899330887 and 47899330768).
+- PR #120 Native 13 localized progress semantics: an initial test failed because it queried a Persian hard-coded content description while the test runtime may resolve English resources. The test now obtains the merged node through visible `100%` text and checks localized description presence plus progress range fields. Latest head `c7da1c9908902f3320c9ae0186eb3f44a53dd3f6`; CI, CodeQL, docs links and artwork checks are queued, not passed.
+- PR #123 Native 10 pending-only inbox review/edit: latest head is tracked in the PR. It adds repository validation, conditional DAO transitions and regression tests; all required checks are pending. No schema change or listener activation is intended.
+- PR #122 was closed without merge because its branch was based before PR #121 and had a documentation conflict; PR #123 is the clean replacement based on current main.
+- MT5 listener remains disabled. Full consent/revocation/privacy lifecycle, review UI, full-app backup/restore, broader accessibility/device QA, WebView retirement and Native 15 release acceptance remain open.
