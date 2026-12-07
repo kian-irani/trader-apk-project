@@ -61,7 +61,7 @@ object BackupEncryption {
     }
 
     private fun validatePassphrase(passphrase: CharArray) {
-        require(passphrase.size >= 12) { "Backup passphrase must contain at least 12 characters" }
+        require(passphrase.size in 12..128) { "Backup passphrase must contain 12 to 128 characters" }
     }
 
     private fun deriveKey(passphrase: CharArray, salt: ByteArray): SecretKeySpec {
@@ -70,7 +70,11 @@ object BackupEncryption {
         return try {
             val encoded = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
                 .generateSecret(spec).encoded
-            SecretKeySpec(encoded, "AES")
+            try {
+                SecretKeySpec(encoded, "AES")
+            } finally {
+                encoded.fill(0)
+            }
         } finally {
             spec.clearPassword()
             copy.fill('\u0000')
