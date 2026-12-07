@@ -8,7 +8,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.RoborazziActivity
-import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.RoborazziRule
 import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.ui.onboarding.OnboardingScreen
 import ir.trader.journal.ui.onboarding.SettingsScreen
@@ -26,6 +26,15 @@ class NativeScreenshotsTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<RoborazziActivity>()
 
+    @get:Rule
+    val roborazziRule = RoborazziRule(
+        composeRule = composeRule,
+        captureRoot = composeRule.onRoot(),
+        options = RoborazziRule.Options(
+            captureType = RoborazziRule.CaptureType.LastImage(),
+        ),
+    )
+
     @Test
     fun onboardingPersianLight() {
         composeRule.setContent {
@@ -41,9 +50,7 @@ class NativeScreenshotsTest {
                 }
             }
         }
-
         composeRule.waitForIdle()
-        composeRule.onRoot().captureRoboImage()
     }
 
     @Test
@@ -61,8 +68,6 @@ class NativeScreenshotsTest {
                 }
             }
         }
-
         composeRule.waitForIdle()
-        composeRule.onRoot().captureRoboImage()
     }
 }

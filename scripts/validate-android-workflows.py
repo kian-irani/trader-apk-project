@@ -69,3 +69,7 @@ def main() -> None:
                 fail(f"{relative} must use shared legacy regression command: {script}")
 
     print("OK: Android workflows share the pinned Wrapper, SDK 36, Room preflight and common legacy test scripts")
+
+
+if __name__ == "__main__":
+    main()
