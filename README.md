@@ -97,6 +97,7 @@ There is currently **no published Native Android preview**. Older APK releases i
 | [Build & test](docs/BUILD_AND_TEST.md) | Local and CI validation instructions |
 | [Changelog](CHANGELOG.md) | Version and milestone history |
 | [Support & donations](DONATE.md) | Optional support channels and TRON address |
+| [Repository profile](docs/REPOSITORY_PROFILE.md) | Prepared GitHub description, topics and social-preview handoff |
 
 ## Project workflow
 
