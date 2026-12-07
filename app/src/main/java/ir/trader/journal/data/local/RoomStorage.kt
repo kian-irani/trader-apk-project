@@ -155,6 +155,12 @@ interface WorkoutDao {
     suspend fun deletePlan(planId: String)
     @Query("DELETE FROM workout_sessions WHERE id = :sessionId")
     suspend fun deleteSession(sessionId: String)
+    @Query("DELETE FROM exercise_sets")
+    suspend fun clearSets()
+    @Query("DELETE FROM workout_sessions")
+    suspend fun clearSessions()
+    @Query("DELETE FROM workout_plans")
+    suspend fun clearPlans()
 }
 
 @Dao
@@ -164,6 +170,8 @@ interface HydrationDao {
     @Upsert suspend fun upsert(entry: HydrationEntryEntity)
     @Query("DELETE FROM hydration_entries WHERE id = :entryId")
     suspend fun delete(entryId: String)
+    @Query("DELETE FROM hydration_entries")
+    suspend fun clearAll()
 }
 
 @Dao
@@ -173,6 +181,8 @@ interface NutritionDao {
     @Upsert suspend fun upsert(entry: NutritionEntryEntity)
     @Query("DELETE FROM nutrition_entries WHERE id = :entryId")
     suspend fun delete(entryId: String)
+    @Query("DELETE FROM nutrition_entries")
+    suspend fun clearAll()
 }
 
 @Dao
@@ -182,6 +192,8 @@ interface FocusSessionDao {
     @Upsert suspend fun upsert(session: FocusSessionEntity)
     @Query("DELETE FROM focus_sessions WHERE id = :sessionId")
     suspend fun delete(sessionId: String)
+    @Query("DELETE FROM focus_sessions")
+    suspend fun clearAll()
 }
 
 @Dao
