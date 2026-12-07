@@ -67,7 +67,7 @@ class FullAppRoomBackupRepository(
                 calendarEvents = database.calendarEventDao().observeAll().first(),
                 financeTransactions = database.financeTransactionDao().observeAll().first(),
                 mt5InboxEvents = database.mt5NotificationInboxDao().observeRecent(500).first(),
-            ).also(::validate)
+            ).also(::validateSnapshot)
         }
 
     /**
@@ -75,7 +75,7 @@ class FullAppRoomBackupRepository(
      * transaction. The transaction replaces every Room table as one unit.
      */
     suspend fun restoreSnapshot(snapshot: FullAppRoomSnapshot) {
-        validate(snapshot)
+        validateSnapshot(snapshot)
         database.withTransaction {
             val planner = database.plannerTaskDao()
             val habits = database.habitDao()
@@ -120,7 +120,7 @@ class FullAppRoomBackupRepository(
         }
     }
 
-    private fun validate(snapshot: FullAppRoomSnapshot) {
+    fun validateSnapshot(snapshot: FullAppRoomSnapshot) {
         require(snapshot.exportedAtEpochMillis > 0L) { "Backup timestamp is invalid" }
         fun unique(label: String, ids: List<String>) {
             require(ids.none(String::isBlank) && ids.size == ids.distinct().size) {
