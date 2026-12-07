@@ -1,8 +1,8 @@
-> **Current execution note (2026-12-07):** UX-00…UX-07 remain sequenced before NATIVE-10…15. PRs #91/#92/#93/#95/#96/#97/#98/#99/#101 are merged; last integrated implementation SHA is `eed383536924105e950590601306472203516675`. Licensed Vazirmatn/Inter, Compose screenshot capture, HardcodedText lint error and Native package-boundary checks are integrated. Committed golden PNG baselines/diff verification and visual QA remain open. See [STATUS.md](STATUS.md) for the single live status snapshot.
+> **Current execution note (2026-12-07):** UX-00…UX-07 remain sequenced before NATIVE-10…15. PRs #91/#92/#93/#95/#96/#97/#98/#99/#101 are merged; last integrated implementation SHA is `eed383536924105e950590601306472203516675`. Licensed Vazirmatn/Inter, Compose screenshot capture, HardcodedText lint error and Native package-boundary checks are integrated. PR #101 has committed golden PNG baselines and enabled pixel-diff verification; final visual QA remains open. See [STATUS.md](STATUS.md) for the single live status snapshot.
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
-> **وضعیت مرجع — 2026-12-07:** آخرین کامیت ادغام‌شده `main` برابر `eed383536924105e950590601306472203516675` است. PRهای #91، #92، #93، #95، #96، #97، #98، #99 و #101 ادغام شده‌اند؛ Golden Baseline و Pixel-Diff CI با PR #101 اضافه شده‌اند. فونت‌های محلی، زیرساخت Screenshot، خطای HardcodedText در Lint و کنترل مرز وابستگی‌های معماری فعال‌اند. Golden PNG و Pixel-Diff Verification و Visual QA باقی‌اند. وضعیت دقیق در [STATUS.md](STATUS.md) نگهداری می‌شود.
+> **وضعیت مرجع — 2026-12-07:** آخرین کامیت ادغام‌شده `main` برابر `eed383536924105e950590601306472203516675` است. PRهای #91، #92، #93، #95، #96، #97، #98، #99 و #101 ادغام شده‌اند؛ Golden Baseline و Pixel-Diff CI با PR #101 اضافه شده‌اند. فونت‌های محلی، زیرساخت Screenshot، خطای HardcodedText در Lint و کنترل مرز وابستگی‌های معماری فعال‌اند. Golden PNG و Pixel-Diff Verification با PR #101 اضافه شده‌اند؛ Visual QA نهایی باقی است. وضعیت دقیق در [STATUS.md](STATUS.md) نگهداری می‌شود.
 
 ## تصمیم قطعی محصول — 2026-12-06
 
