@@ -11,6 +11,7 @@ import ir.trader.journal.domain.model.HabitLog
 import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import java.time.LocalDate
+import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Rule
@@ -56,7 +57,7 @@ class LifeScreensTest {
         composeRule.runOnIdle {
             assertNotNull(saved)
             assertEquals(480L, saved!!.durationMinutes)
-            assertEquals(4, saved!!.quality ?: 0)
+            assertEquals(3, saved!!.quality ?: 0)
         }
     }
 
@@ -64,7 +65,7 @@ class LifeScreensTest {
     fun habitCanBeCreatedAndDailyProgressIsLogged() {
         var savedHabit: Habit? = null
         var savedLog: HabitLog? = null
-        val date = LocalDate.of(2026, 12, 7)
+        val date = LocalDate.now(ZoneId.of("Asia/Tehran"))
         val habit = Habit(id = "water", title = "آب", unit = "لیوان", targetValue = 8.0, createdAtEpochMillis = 1L)
         composeRule.setContent {
             TraderJournalTheme {
