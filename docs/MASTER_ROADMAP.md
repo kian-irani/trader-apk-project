@@ -477,3 +477,8 @@ No Native public preview, production-signed APK, Play Store publication or physi
 ### Immediate next milestone: NATIVE-10
 
 Inspect the current listener, Manifest, settings/permission UX, Room persistence and legacy notification parsing behavior. Implement conservative parsing, explicit notification-access opt-in, idempotent durable ingestion, duplicate/incomplete-event handling, review/edit/delete, lifecycle/revocation handling and focused tests. Only then enable the service behind explicit user consent.
+
+
+## Repository identity and launch surface
+
+The public identity is **Life & Trading Assistant** with the tagline “Plan your day. Build routines. Trade with discipline.” / «برنامه‌ریزی زندگی، ساخت عادت‌های پایدار و ثبت منظم معاملات». The product remains native Android (Kotlin/Jetpack Compose), Persian-first, RTL-friendly and local-first. The brand system is documented in [BRAND.md](BRAND.md); repository metadata and owner-only actions are in [REPO-SETTINGS.md](REPO-SETTINGS.md). The static Pages site is a documentation/marketing landing page, not a desktop app or WebView runtime.
