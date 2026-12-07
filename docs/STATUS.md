@@ -1,9 +1,9 @@
 # Project status
 
-**Last integrated implementation SHA:** `eed383536924105e950590601306472203516675`  
+**Last integrated implementation SHA:** `001d188b0d72f5dadb7d0f324b08fde1b67adcfd`  
 **Canonical integration branch:** `main`  
-**Last verified post-merge SHA:** `eed383536924105e950590601306472203516675`  
-**Active implementation PR:** none
+**Last verified post-merge SHA:** `001d188b0d72f5dadb7d0f324b08fde1b67adcfd` (main CI run 47874603169 and CodeQL run 47874603430 passed)  
+**Active implementation PR:** consolidated UX-01 semantic palettes + persisted AMOLED mode — branch `fix/ux01-amoled-baseline`; exact-head checks pending
 
 > This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
 
@@ -34,8 +34,8 @@ UX-00…UX-07 are sequenced before NATIVE-10…15. Existing NATIVE definitions a
 
 | Milestone | Status | Scope |
 |---|---|---|
-| UX-00 | IN PROGRESS — PRs #91/#92/#93/#95/#96/#97/#101 merged | Source audit, native window/splash foundation, root/docs cleanup, licensed local fonts, Compose screenshot capture with committed golden PNGs and CI pixel-diff verification, HardcodedText lint error, architecture dependency gate and protected broadcast validation. Final visual QA remains open. |
-| UX-01 | NEXT | Semantic Light/Dark/AMOLED design system, typography, formatters, shared components, motion and UI Gallery |
+| UX-00 | IN PROGRESS — PRs #91/#92/#93/#95/#96/#97/#101/#102 merged | Source audit, native window/splash foundation, root/docs cleanup, licensed local fonts, Compose screenshot capture with committed golden PNGs and CI pixel-diff verification, HardcodedText lint error, architecture dependency gate and protected broadcast validation. Final visual QA remains open. |
+| UX-01 | IN PROGRESS — consolidated branch `fix/ux01-amoled-baseline` | Semantic Light/Dark/AMOLED palettes, WCAG contrast contract and persisted AMOLED Settings selection; screenshot baseline refresh and exact-head validation pending |
 | UX-02 | OPEN | Module registry, dependency handling, typed settings registry and native searchable Settings |
 | UX-03 | OPEN | Splash, skippable onboarding, permissions center and fail-closed MT helper |
 | UX-04 | OPEN | Module-generated navigation and bento dashboard |
@@ -112,3 +112,12 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 1. Complete UX-00 visual QA for RTL, font scaling, system bars, light/dark/AMOLED modes, accessibility and edge cases.
 2. Start UX-01 Design System and UI Gallery after the visual acceptance review.
 3. Keep PR #90 and the MT5 notification listener fail-closed until consent and privacy gates pass.
+
+
+## Latest execution checkpoint — 2026-12-07
+
+- Main is at `001d188b0d72f5dadb7d0f324b08fde1b67adcfd`; post-merge Android CI and CodeQL passed.
+- UX-00 Golden Screenshot record/commit/verify workflow [47875071037](https://github.com/kian-irani/trader-apk-project/actions/runs/47875071037) passed all stages on the isolated baseline branch.
+- UX-01 consolidation includes semantic palettes, contrast tests, persisted AMOLED mode and localized Settings selection. Exact-head full CI is still required before merge.
+- PR #103 failure root cause: Roborazzi pixel-diff assertion for `settingsPersianDark` after the Settings screen changed; not a Kotlin compile, lint, schema or APK packaging failure. A new baseline is being regenerated and must be verified on the final combined head.
+- No Native public preview, production-signed release or physical-device QA is claimed.
