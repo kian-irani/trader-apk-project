@@ -1,4 +1,4 @@
-> **Current execution note (2026-12-07 23:27 Asia/Tehran):** Main is `454839e6b60556f60fa87f9de412a1465a63c912` after PR #121; exact-main CI, CodeQL and docs link checks passed (runs 47899330790, 47899330887, 47899330768). PR #120 Native 13 accessibility checks remain queued. PR #123 Native 10 pending-only inbox review/edit has Actions `startup_failure` runs with no jobs/check-runs; classify as Actions startup/infrastructure until evidence says otherwise. MT5 listener remains disabled. See [STATUS.md](STATUS.md) for current evidence.
+> **Current execution note (2026-12-07 23:34 UTC):** Main is `ce0032bbaf3b4c9410657a43a6598f03c7caf850` after PR #126. Post-merge docs check passed; main Android CI and CodeQL are running. PR #120 head `2439c9089ca804ea5223572c8b29de2ada62ea05` has Android CI and CodeQL in progress. PR #123 stale-head startup failures could not be retried (GitHub 403); a clean NATIVE-10 branch has been recreated from latest main. MT5 listener remains disabled. See [STATUS.md](STATUS.md).
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
@@ -1295,3 +1295,26 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - NATIVE-10: repository-level pending-only transitions are in PR #123; consent/revocation, listener lifecycle, privacy/redaction/retention, dedupe and user-facing review/edit/delete acceptance remain open. Listener stays disabled.
 - NATIVE-11: unified Room + DataStore backup/restore remains open beyond encrypted foundation and Wellness export consistency.
 - Next: (1) resolve/check Actions startup state for #123 and queued checks for #120; (2) continue disjoint NATIVE-10 lifecycle and NATIVE-11 restore work; (3) continue NATIVE-13 audit; (4) keep shared manifest/schema/app-container/settings/navigation writes serialized.
+
+
+## NATIVE-10-EDIT-01 — Pending-only inbox review/edit operations
+
+- [x] Implement conditional DAO updates: only PENDING rows can transition to REVIEWED or accept corrected structured fields.
+- [x] Validate ticket identifiers, symbol, side-dependent SL/TP ordering, finite positive volume/price, timestamp and profit currency; normalize symbol/currency with Locale.ROOT.
+- [x] Add regression coverage for idempotent capture, bounded retention, successful edit, invalid edit preservation and repeated review transition.
+- [ ] Pass focused repository test, complete Android CI (unit tests, lint, assembleDebug, Room schema/privacy gates), CodeQL, Dependency Review, documentation and artwork checks on the final exact PR head.
+- [ ] Review all DAO callers and UI path; add user-facing pending inbox review/edit/discard UI and acceptance tests.
+- [ ] Complete explicit consent, listener lifecycle/revocation, data minimization, redaction/retention and delete behavior before any listener activation.
+- **Implementation files:** `RoomStorage.kt`, `Mt5NotificationInboxRepository.kt`, `Mt5NotificationInboxRepositoryTest.kt`.
+- **Branch:** `native-10/review-edit-inbox-events-main-v3`, based directly on main `ce0032bbaf3b4c9410657a43a6598f03c7caf850`.
+- **Safety:** `MtListener` remains disabled. No raw notification text may be persisted or exposed.
+
+
+## Current session handoff — 2026-12-07 23:34 UTC
+
+- PR #126 merged; main SHA `ce0032bbaf3b4c9410657a43a6598f03c7caf850`.
+- Exact-main docs link check passed; Android CI and CodeQL remain in progress.
+- PR #120 exact head `2439c9089ca804ea5223572c8b29de2ada62ea05`: docs, artwork and Dependency Review passed; Android CI and CodeQL still running.
+- PR #123 head `bb2c222ae30ad05c90276eb9c487029d62856bcb` had multiple startup_failure attempts with no jobs; GitHub rejected retry (403). Do not merge this stale PR.
+- NATIVE-10 pending-only repository operations are ported to a clean branch based on latest main; validate exact branch/PR head before merge.
+- NATIVE-11 unified Room + DataStore backup/restore, NATIVE-10 consent/UI lifecycle, NATIVE-13 broader QA, NATIVE-14 WebView retirement and NATIVE-15 release gates remain open.
