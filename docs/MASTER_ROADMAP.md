@@ -1,7 +1,7 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
-> **Current execution snapshot — 2026-12-07:** Main is at `53b28616c994c13f37234662c05af1eb1c55e3d2`; PR #115 restored UX-02 module registry and tests with all exact-head checks passing. Integration PR [#116](https://github.com/kian-irani/trader-apk-project/pull/116) consolidates UX-04…UX-07 and NATIVE-10…12 on top of current main, including MT5 parser/inbox, Room schema snapshots, encrypted backup foundation and deterministic analytics. All required workflows on the pre-documentation PR head `5b41ea2567319eb38ad6ed6ad9f02ca99b6e6bdc` passed; subsequent documentation/status synchronization has advanced the branch beyond that checkpoint; the live PR head requires fresh exact-head checks. MT5 listener remains disabled pending consent/privacy gates. No public preview, production-signed APK or physical-device QA is claimed.
+> **Current execution snapshot — 2026-12-07 22:02 Asia/Tehran:** Main is `76d97a16c0035c2b0c9f49699099a7b259f00b87`, following the successful squash merge of PR #116. The merged integration contains UX-04…UX-07 UI work, NATIVE-10 MT5 parser/inbox foundation, NATIVE-11 backup encryption foundation, NATIVE-12 deterministic analytics, Room schema versions 3/4 and migration coverage. All required PR-head checks passed; post-merge main CI, CodeQL and docs link checks were still running on the exact merge SHA at last observation. MT5 listener remains disabled; unified backup/restore is incomplete. NATIVE-13…15 remain open. The live task state and evidence are in [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md). This snapshot supersedes older dated execution notes below.
 
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
@@ -504,3 +504,37 @@ This workstream changes sequencing, not the existing NATIVE milestone definition
 | UX-07 | Accessibility, RTL, performance, motion and real screenshot QA | Open |
 
 After UX-07, continue NATIVE-10 through NATIVE-15 using the established design system. Unified backup/restore and receiver, exact-alarm and MT5 privacy safety gates remain prerequisites before any public Native preview.
+
+
+---
+
+## Post-integration milestone checkpoint — 2026-12-07
+
+| Milestone | Current verified state | Remaining acceptance |
+|---|---|---|
+| UX-00 | Fonts, screenshot infrastructure, golden baselines, lint and architecture gates integrated | Final visual QA: RTL, font scale, system bars, accessibility and theme edge cases |
+| UX-01 | Partial semantic theme and settings foundation in repository history | Complete design system, shared components/gallery and verify all acceptance criteria |
+| UX-02 | Typed module registry and dependency rules integrated; restoration fix in #115 | Finish registry-driven Settings/navigation and persisted enable/disable behavior |
+| UX-03 | Skippable onboarding and optional permission flow integrated | Health Connect read-only consent/status follow-up; keep MT5 fail-closed |
+| UX-04…UX-07 | UI slices integrated by PR #116: dashboard progress/timeline, planner semantics and trade-entry presentation | Audit remaining visual, interaction, accessibility and motion criteria before marking complete |
+| NATIVE-01…09 | Core Native foundation and life/trading workflows integrated | Regression and end-to-end parity audit |
+| NATIVE-10 | Conservative MT5 parser and Room inbox foundation integrated | Explicit consent, listener lifecycle/revocation, privacy, dedupe and event review/edit/delete before enabling listener |
+| NATIVE-11 | Backup encryption foundation integrated | Complete versioned unified Room + DataStore backup/restore, validation, dry-run, rollback and migration coverage |
+| NATIVE-12 | Deterministic trade analytics integrated | Confirm full report coverage and acceptance against source/tests |
+| NATIVE-13 | Open | Security, accessibility, RTL, font scale, performance and QA |
+| NATIVE-14 | Open | Prove Native feature parity, then retire WebView and legacy runtime safely |
+| NATIVE-15 | Open / release blocked | Complete all prior acceptance, exact-head CI, post-merge main verification, physical-device QA and preview evidence |
+
+### Integration evidence and boundaries
+- PR #116 merged as `76d97a16c0035c2b0c9f49699099a7b259f00b87`; exact PR head `314cef6a527b09c6ad4d7563ad7063d5088703ce` passed required Android Debug + Room, legacy regression/workflow lint, CodeQL, dependency and documentation checks.
+- Post-merge main CI, CodeQL and documentation link check were still running on the merge SHA at last observation; verify before subsequent integration.
+- MT5 is read-only and opt-in. The parser/inbox foundation does not authorize enabling the listener until consent, review and privacy controls are complete.
+- Encryption is only one part of Backup/Restore. No complete backup feature should be claimed until all persisted data and recovery cases are covered.
+- `v0.7.0-preview.2` remains an unsigned Debug test artifact for the earlier wellness milestone, not a production release or completion of NATIVE-10…15.
+- No physical-device QA, production signing or Play Store publication is claimed.
+
+### Parallel workstream constraints
+- Parallelize independent feature code and audits only when file ownership is disjoint.
+- Serialize changes to Room schema/migrations, Gradle/toolchain, manifests, app container, settings contracts, navigation and canonical docs.
+- Use one integrator to reconcile intended file paths on latest verified main; compare additions/modifications/deletions and preserve unrelated content.
+- Never merge a stale tree or treat queued, cancelled, skipped, stale-SHA or still-running checks as PASS.

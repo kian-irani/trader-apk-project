@@ -1,11 +1,12 @@
 # Project status
 
-**Last integrated implementation SHA:** `53b28616c994c13f37234662c05af1eb1c55e3d2`  
+**Current main SHA:** `76d97a16c0035c2b0c9f49699099a7b259f00b87`  
 **Canonical integration branch:** `main`  
-**Active integration PR:** [#116](https://github.com/kian-irani/trader-apk-project/pull/116), branch `integration/ux-05-07-native-12`; includes UX-04…UX-07 and NATIVE-10…12; latest prior checkpoint `83f8854728f4cdb52459dffb90a00de2bb33b5d3`; the live PR head is authoritative and exact-head checks must rerun after this final status sync  
-**Latest main merge:** PR #115 restored UX-02 module registry and unit tests; exact-head Android, lint, Room schema, CodeQL, documentation and dependency checks passed
+**Latest integration:** [PR #116](https://github.com/kian-irani/trader-apk-project/pull/116), merged by squash; includes UX-04…UX-07, NATIVE-10/11 foundations and NATIVE-12 analytics.  
+**Post-merge verification:** main CI, CodeQL and documentation link check were started on exact SHA `76d97a16c0035c2b0c9f49699099a7b259f00b87` and were still running at the last observation. Do not treat them as PASS until completed.  
+**Latest Native preview:** [v0.7.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.2), unsigned Debug APK for testing only; source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`.
 
-> This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
+> This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical. The latest post-merge checkpoint below supersedes stale execution snapshots later in this file.
 
 ## Product state
 
@@ -131,3 +132,26 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 - PR #116 pre-documentation head 5b41ea2567319eb38ad6ed6ad9f02ca99b6e6bdc had all listed workflows complete successfully (Android CI, CodeQL, documentation links, Dependency Review, artwork export). This documentation commit changes the head; those results are historical for the prior SHA and do not validate the new head.
 - No Android build/test was run for this documentation-only task. Required next validation is documentation link/Markdown checks on the new exact PR head; Android CI remains a required PR gate if configured.
 - **Session handoff:** branch integration/ux-05-07-native-12; PR [#116](https://github.com/kian-irani/trader-apk-project/pull/116); prior checkpoint `83f8854728f4cdb52459dffb90a00de2bb33b5d3`; next action: verify all checks on the live exact PR head, then integrate only after every required check passes.
+
+
+## Post-merge execution checkpoint — 2026-12-07 22:02 Asia/Tehran
+
+- PR #116 merged successfully as commit `76d97a16c0035c2b0c9f49699099a7b259f00b87` after exact-head Android Debug + Room CI, Legacy JS regression/workflow lint, CodeQL, Dependency Review and documentation link checks passed on PR head `314cef6a527b09c6ad4d7563ad7063d5088703ce`. No blocking reviews were present.
+- Integrated scope verified from the merged file list: UX dashboard progress/timeline, planner semantics, trade-entry formatting, deterministic trade analytics; Native MT5 parser and Room inbox foundation; encrypted backup foundation; Room schema snapshots 3/4 and migration tests; schema validator/recording workflow and updated engineering governance.
+- Important boundaries: MT5 notification listener remains disabled/fail-closed. Parser and durable inbox foundation do not mean the complete user-consent/review/edit/delete/revocation lifecycle is finished. Backup encryption foundation does not mean unified app-wide backup/restore is complete.
+- Main post-merge CI run `47892383965`, CodeQL run `47892384189` and documentation link check `47892384014` were still in progress at last observation on exact main SHA `76d97a16c0035c2b0c9f49699099a7b259f00b87`. Verify their final conclusions before the next integration.
+- UX-02 registry core and UX-03 skippable onboarding are integrated. UX-01 semantic theme/gallery completion and UX-00 final visual QA remain subject to the live Plan and source-level acceptance review; do not infer completion from a later UX PR title alone.
+- NATIVE-10: parser/inbox foundation integrated; finish explicit opt-in, listener lifecycle/revocation, privacy, dedupe and event review/edit/delete before enabling listener.
+- NATIVE-11: encryption/backup foundation integrated; complete versioned unified Room + DataStore backup/restore, validation, dry-run, rollback and migration coverage.
+- NATIVE-12: deterministic trade analytics implementation integrated; validate full report coverage and UX acceptance against roadmap.
+- NATIVE-13: security, accessibility, RTL, font scale, performance and device QA remain open.
+- NATIVE-14: retire WebView only after Native feature parity is demonstrated.
+- NATIVE-15: Native release candidate remains blocked on all prior acceptance, exact-head CI, post-merge main verification and required physical-device QA.
+- Native preview `v0.7.0-preview.2` remains unsigned Debug/test-only and predates this merge. No production-signed release, Play Store publication or physical-device QA is claimed.
+
+### Next actions
+1. Verify main CI/CodeQL/docs checks on SHA `76d97a16c0035c2b0c9f49699099a7b259f00b87`; investigate any failure at its first causal job/step.
+2. Resume the first incomplete UX-01/UX-00 acceptance item from Plan; avoid reimplementing already integrated UX-02/03/04…07.
+3. Continue NATIVE-10 and NATIVE-11 remaining safety/restore criteria in disjoint branches; serialize edits to Room schema, manifest, app container, settings and navigation.
+4. Continue NATIVE-13/14 audits independently where file ownership is disjoint; keep NATIVE-15 blocked until evidence is complete.
+5. Keep the working tree and branch inventory clean by auditing existing topic branches before creating duplicates or deleting any branch.

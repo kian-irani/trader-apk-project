@@ -1,4 +1,4 @@
-> **Current execution note (2026-12-07):** Canonical main is 53b28616c994c13f37234662c05af1eb1c55e3d2; PR #115 restored UX-02 registry/tests and passed its required checks. PR [#116](https://github.com/kian-irani/trader-apk-project/pull/116) consolidates UX-04…UX-07 and NATIVE-10…12 on branch integration/ux-05-07-native-12. Its pre-documentation head 5b41ea2567319eb38ad6ed6ad9f02ca99b6e6bdc passed Android CI, CodeQL, documentation links, Dependency Review and artwork export; a new documentation commit requires fresh exact-head checks. See [STATUS.md](STATUS.md) for the live checkpoint.
+> **Current execution note (2026-12-07 22:02 Asia/Tehran):** Current `main` is `76d97a16c0035c2b0c9f49699099a7b259f00b87`, created by merging PR #116. The merged integration includes UX-04…UX-07, NATIVE-10 MT5 parser/inbox foundation, NATIVE-11 backup encryption foundation, and NATIVE-12 deterministic analytics, plus Room schema 3/4 and migration coverage. PR-head checks passed; post-merge main CI, CodeQL and docs link checks were still running on this exact main SHA at the latest observation. MT5 listener remains disabled and unified backup/restore remains incomplete. See [STATUS.md](STATUS.md) for the current evidence and next actions.
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
@@ -1244,3 +1244,35 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [x] بازخوانی فایل‌های Commit‌شده و تطبیق وضعیت شاخه/PR؛ بررسی ساختار Markdown در فایل‌های تغییرکرده.
 - [ ] تأیید Documentation Link Check و سایر Checkهای لازم روی head نهایی PR #116.
 - **محدوده:** مستندات اجرایی؛ بدون تغییر کد برنامه یا ادعای اجرای Android Build.
+
+
+## Post-merge handoff — 2026-12-07 22:02 Asia/Tehran
+
+### Verified integration
+- PR [#116](https://github.com/kian-irani/trader-apk-project/pull/116) merged by squash into main.
+- Merge commit / current main at checkpoint: `76d97a16c0035c2b0c9f49699099a7b259f00b87`.
+- PR exact head: `314cef6a527b09c6ad4d7563ad7063d5088703ce`; exact-head Android Debug + Room, Legacy JS regression/workflow lint, CodeQL, Dependency Review and docs link checks passed.
+- Integrated feature paths include dashboard progress/timeline, planner semantics, trade-entry formatting, deterministic analytics, MT5 parser/inbox foundation, backup encryption foundation, Room schema versions 3/4 and migration tests.
+- Main post-merge CI run `47892383965`, CodeQL run `47892384189`, docs link run `47892384014` were still in progress at last observation on the exact merge SHA. These are pending, not PASS.
+
+### Acceptance state — do not overstate
+- UX-02 registry core and UX-03 skippable onboarding are integrated.
+- UX-04…UX-07 implementation slices and NATIVE-12 deterministic analytics are integrated by #116; reconcile each roadmap acceptance item with source/tests before marking the entire workstream complete.
+- UX-00 final visual QA and UX-01 design-system/gallery completion remain open until their full acceptance is verified.
+- NATIVE-10 parser/inbox foundation is integrated, but listener opt-in/lifecycle/revocation, privacy, dedupe and review/edit/delete gates remain before enabling notification access.
+- NATIVE-11 backup encryption foundation is integrated, but complete versioned unified Room + DataStore backup/restore, validation, dry-run, rollback and migration coverage remain.
+- NATIVE-13 security/accessibility/performance/device QA, NATIVE-14 WebView retirement after feature parity, and NATIVE-15 release candidate remain open.
+- `v0.7.0-preview.2` is an earlier unsigned Debug test artifact; no production signing, Play Store release or physical-device QA is claimed.
+
+### Next tasks
+1. Inspect the final outcome of main CI/CodeQL/docs checks on SHA `76d97a16c0035c2b0c9f49699099a7b259f00b87`. For any failure, capture run/job/step and first causal exception, classify it and add a regression guard before retrying.
+2. Resume the first incomplete UX-00/UX-01 acceptance item; avoid duplicating merged UX-02/03/04…07 functionality.
+3. Complete NATIVE-10 safety lifecycle and NATIVE-11 unified backup/restore in separate branches with disjoint ownership; schema, manifest, app container, settings and navigation changes must be serialized.
+4. Execute NATIVE-13 risk-based quality audits and NATIVE-14 parity/retirement audit independently where paths do not overlap.
+5. Keep NATIVE-15 blocked until all preceding acceptance, exact-head gates, post-merge main checks and physical-device QA are complete.
+
+### Integration protocol
+- Every topic branch must start from latest verified main. Reuse an existing branch only after reviewing its exact file diff and unique commits.
+- Parallelize inspection and isolated feature work, not shared file writes. One integrator reconciles only intended paths on latest main.
+- Compare complete added/modified/deleted path lists before merge. Never transplant stale full trees, Room snapshots or Plan/status copies.
+- No queued, cancelled, skipped, stale-SHA or still-running check counts as PASS. Any new commit invalidates previous exact-head check evidence.
