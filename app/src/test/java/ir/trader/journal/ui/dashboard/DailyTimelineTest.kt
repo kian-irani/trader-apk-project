@@ -2,6 +2,7 @@ package ir.trader.journal.ui.dashboard
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
@@ -41,6 +42,8 @@ class DailyTimelineTest {
         composeRule.onNodeWithText("تمرین").fetchSemanticsNode()
         composeRule.onNodeWithText("انجام‌شده").fetchSemanticsNode()
         composeRule.onNodeWithTag("timeline_now").fetchSemanticsNode()
+        composeRule.onNodeWithContentDescription("اکنون، 08:20").fetchSemanticsNode()
+        composeRule.onNodeWithContentDescription("انجام‌شده").fetchSemanticsNode()
         composeRule.onNodeWithTag("timeline_task_earlier").fetchSemanticsNode()
     }
 
