@@ -231,6 +231,14 @@ Development uses short-lived topic branches and Pull Requests into the sole cano
 - [GitHub Actions](https://github.com/kian-irani/trader-apk-project/actions)
 - [Releases](https://github.com/kian-irani/trader-apk-project/releases)
 
+## Repository activity
+
+![Star History Chart](https://api.star-history.com/svg?repos=kian-irani/trader-apk-project&type=Date)
+
+[GitHub activity pulse](https://github.com/kian-irani/trader-apk-project/pulse) · [Star history](https://star-history.com/#kian-irani/trader-apk-project&Date)
+
+A Repobeats embed is not configured for this repository; no project-specific embed URL is fabricated.
+
 ## License & credits
 
 Released under the [MIT License](LICENSE). Built with Kotlin, Jetpack Compose, AndroidX, Room and DataStore. See the project source and [architecture guide](docs/ARCHITECTURE.md) for implementation details.
@@ -261,6 +269,10 @@ TEVuoZ7574341zbc8pc5jrrBrgqGGMys5q
 > **Transfer safety:** use the TRON network and TRC20 only. Verify the complete address and network in your wallet before confirming. Blockchain transfers are generally irreversible; send only what you can comfortably afford. This is a voluntary donation, not a purchase, investment or promise of return.
 
 ---
+
+## Disclaimer
+
+This is a personal planning and trade-journaling tool, not financial advice, a broker, a signal service or an automated trading system. Trading involves substantial risk, including loss of capital. Verify calculations independently and never rely on the app as the sole basis for a financial decision.
 
 <div align="center">
 
