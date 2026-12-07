@@ -458,6 +458,7 @@ private fun FocusSection(
     var showEditor by remember { mutableStateOf(false) }
     var subject by remember { mutableStateOf("") }
     var goal by remember { mutableStateOf("") }
+    var error by remember { mutableStateOf<String?>(null) }
     val active = sessions.firstOrNull { it.endedAtEpochMillis == null }
 
     Text("مطالعه و تمرکز", style = MaterialTheme.typography.titleLarge)
@@ -495,16 +496,20 @@ private fun FocusSection(
             title = { Text("جلسه تمرکز جدید") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(subject, { subject = it }, label = { Text("موضوع") }, modifier = Modifier.fillMaxWidth().testTag("focus_subject"))
+                    OutlinedTextField(subject, { subject = it; error = null }, label = { Text("موضوع") }, modifier = Modifier.fillMaxWidth().testTag("focus_subject"))
+                    error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                     OutlinedTextField(goal, { goal = it }, label = { Text("هدف (اختیاری)") }, modifier = Modifier.fillMaxWidth())
                 }
             },
             confirmButton = {
                 Button(onClick = {
-                    if (subject.isNotBlank()) {
+                    if (subject.isBlank()) {
+                        error = "موضوع جلسه الزامی است."
+                    } else {
                         onSave(FocusSession(subject = subject.trim(), goal = goal.trim().ifBlank { null }, startedAtEpochMillis = System.currentTimeMillis()))
                         subject = ""
                         goal = ""
+                        error = null
                         showEditor = false
                     }
                 }, modifier = Modifier.testTag("focus_save")) { Text("شروع") }
