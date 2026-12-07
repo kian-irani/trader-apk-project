@@ -1,4 +1,4 @@
-> **Current execution note (2026-12-07 22:02 Asia/Tehran):** Current `main` is `76d97a16c0035c2b0c9f49699099a7b259f00b87`, created by merging PR #116. The merged integration includes UX-04…UX-07, NATIVE-10 MT5 parser/inbox foundation, NATIVE-11 backup encryption foundation, and NATIVE-12 deterministic analytics, plus Room schema 3/4 and migration coverage. PR-head checks passed; post-merge main CI, CodeQL and docs link checks were still running on this exact main SHA at the latest observation. MT5 listener remains disabled and unified backup/restore remains incomplete. See [STATUS.md](STATUS.md) for the current evidence and next actions.
+> **Current execution note (2026-12-07):** Main is `9b5268d9f5e3de625e3b9e9c328abcead3616c3c` after PR #119. Wellness backup export now uses one Room transaction and one all-sets query; full Room + DataStore backup/restore remains open. PR #120 carries a separate Native 13 accessibility improvement and awaits exact-head CI/CodeQL. MT5 listener remains disabled. See [STATUS.md](STATUS.md) for current evidence.
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
@@ -1276,3 +1276,28 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - Parallelize inspection and isolated feature work, not shared file writes. One integrator reconciles only intended paths on latest main.
 - Compare complete added/modified/deleted path lists before merge. Never transplant stale full trees, Room snapshots or Plan/status copies.
 - No queued, cancelled, skipped, stale-SHA or still-running check counts as PASS. Any new commit invalidates previous exact-head check evidence.
+
+
+## Latest execution handoff — 2026-12-07
+
+- Completed: NATIVE-11 Wellness export consistency improvement (PR #119 merged). Full-app Room + DataStore backup/restore is still open.
+- In progress: NATIVE-13 accessibility localized progress semantics (PR #120). Validate exact PR head `457fb6ea968228870ac3d5540d3842d97647ad07`; no merge until all required checks pass.
+- Next parallel work: continue NATIVE-10 consent/revocation/review lifecycle and NATIVE-13 accessibility/security audits on separate branches with disjoint paths. Keep Manifest, Room schema, app container, settings and navigation changes serialized.
+- Never enable `MtListener` before complete explicit opt-in, permission lifecycle/revocation, structured parsing, deduplication, redaction/retention and review/edit/delete UX.
+
+## NATIVE-10-EDIT-01 — Pending inbox review/edit state transitions
+
+- [ ] **Priority: P1 — implement and validate repository-level correction/review operations.** Only a PENDING inbox row may be edited or transitioned to REVIEWED; repeated actions and edits to non-pending rows must return false without changing data.
+- **Acceptance:** (1) DAO updates are conditional on reviewState = 'PENDING'; (2) edited fields are validated for ticket identifiers, symbol, side, finite positive volume/price, timestamp, SL/TP ordering and currency; (3) symbol/currency normalization is locale-stable; (4) invalid edits preserve the original pending row; (5) successful edit atomically persists corrected structured fields and closes review state; (6) mark-reviewed is idempotent; (7) tests cover success, invalid input and repeated transitions; (8) MtListener remains disabled and no raw notification text is persisted.
+- **Files:** app/src/main/java/ir/trader/journal/data/local/RoomStorage.kt, app/src/main/java/ir/trader/journal/data/repository/Mt5NotificationInboxRepository.kt, app/src/test/java/ir/trader/journal/data/Mt5NotificationInboxRepositoryTest.kt.
+- **Dependencies:** Existing NATIVE-10 parser/inbox schema v4; no schema change intended. Verify all DAO callers after replacing the previous generic review-state API.
+- **Validation:** focused Mt5NotificationInboxRepositoryTest, Android testDebugUnitTest, lint and assembleDebug, Room schema check, CodeQL, docs link check, Dependency Review and artwork export on exact PR head. Any failure remains open until root cause is fixed and exact-head checks pass.
+- **Safety boundary:** repository support only; this task does not complete consent/revocation/UI/retention lifecycle and does not authorize enabling notification listener access.
+
+## Latest execution handoff — 2026-12-07 (after PR #121)
+
+- PR #119 merged at 9b5268d9f5e3de625e3b9e9c328abcead3616c3c; transaction-consistent Wellness export only, not unified full-app backup/restore.
+- PR #121 merged at 454839e6b60556f60fa87f9de412a1465a63c912; docs sync. Its exact-head Android CI, CodeQL, Dependency Review, documentation links and artwork export passed.
+- PR #120 accessibility test initially failed on direct ProgressBarRangeInfo object equality (117 tests, one failure). Test now compares current progress and range independently in commit 6716e79ca15faa49feb8d2fa04b619246fef07e2; new exact-head CI and CodeQL are running. Do not merge until green.
+- NATIVE-10 review/edit implementation exists on branch native-10/review-edit-inbox-events at commit b03cc995dadb2b4934cf9b6ddef52508e301dc0c; Plan task NATIVE-10-EDIT-01 added in this branch. It is not yet a PR and has not been validated by CI.
+- MtListener remains disabled. Consent/revocation, privacy lifecycle, retention, UI review/edit/delete and full Native 10 acceptance remain open.
