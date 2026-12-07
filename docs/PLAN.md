@@ -791,6 +791,21 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Risks:** درخواست زودهنگام مجوز باعث رد دسترسی می‌شود؛ Permission Center نباید به یک مسیر بن‌بست تبدیل شود.
 - **Documentation:** FEATURES، DESIGN_SYSTEM، BUILD_AND_TEST و راهنمای مجوزها.
 
+#### NATIVE-07.5 — تکمیل چرخه حذف و مدیریت تاریخچه Wellness
+
+- **Priority / Status:** P1 / Planned
+- **Scope:** تکمیل عملیات حذف برای ست‌های تمرین، جلسات تمرین (فعال و پایان‌یافته) و جلسات تمرکز؛ حفظ رفتار Cascade و جلوگیری از حذف ناخواسته با تأیید UI.
+- **Reason:** مدل و Repository حذف جلسه را پشتیبانی می‌کنند، اما UI فعلی برای همه رکوردهای تاریخچه عملیات حذف قابل‌دسترسی ندارد و ست تمرین نیز مسیر حذف Repository/DAO ندارد.
+- **Acceptance criteria:**
+  1. حذف ست از DAO تا Repository و Compose UI به‌صورت end-to-end پیاده‌سازی شود.
+  2. حذف جلسه تمرین و جلسه تمرکز از تاریخچه با تأیید صریح انجام شود؛ حذف جلسه تمرین باید ست‌های وابسته را با FK cascade پاک کند.
+  3. حذف جلسه فعال فقط پس از تأیید انجام شود و UI پس از حذف به حالت شروع جلسه برگردد.
+  4. تست Room/Repository برای حذف ست، حذف جلسه و Cascade؛ Compose tests برای تأیید/لغو و حذف موفق.
+  5. Backup codec و migration schema v2 بدون تغییر باقی بمانند؛ هیچ destructive migration اضافه نشود.
+- **Affected paths:** `RoomStorage.kt`, `Repositories.kt`, `WellnessRepositories.kt`, `WellnessScreens.kt`, `AppNavigation.kt`, `DataLayerTest.kt`, `WellnessScreensTest.kt`.
+- **Validation:** Android unit/Compose tests، Room persistence/cascade tests، lint، Debug APK، Room schema preflight، privacy guardrails، legacy JS/actionlint CI.
+- **Branch / checkpoint:** `native/native-07-crud-completion`, based on merged NATIVE-07 main SHA `c5f5ae89e6ebaf5ea83b05a58b4dc795ead3982e`.
+
 #### NATIVE-05 — Dashboard امروز، Planner، Calendar view و Checklist
 - **Priority / Status:** P0 / In Progress
 - **Description:** جایگزینی placeholderهای Today، Planner و Checklist با جریان‌های Native واقعی متصل به Room Repository؛ نمایش تقویم روزانه/هفتگی و خلاصه اقدام‌های امروز.
