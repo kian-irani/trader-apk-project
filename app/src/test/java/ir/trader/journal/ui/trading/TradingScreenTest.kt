@@ -88,9 +88,9 @@ class TradingScreenTest {
         compose.onNodeWithText("XAUUSD • خرید • DEAL").fetchSemanticsNode()
         compose.onNodeWithText("اصلاح اطلاعات").fetchSemanticsNode()
         compose.onNodeWithText("بررسی شد").performClick()
-        assertEquals("inbox-1", reviewedId)
+        compose.runOnIdle { assertEquals("inbox-1", reviewedId) }
         compose.onNodeWithText("حذف").performClick()
-        assertEquals("inbox-1", discardedId)
+        compose.runOnIdle { assertEquals("inbox-1", discardedId) }
     }
 
 }
