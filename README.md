@@ -4,6 +4,8 @@
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
   <img src="assets/banner.svg" alt="Life & Trading Assistant — Plan your day, build routines and trade with discipline" width="100%">
+
+<img src="assets/logo-mark.svg" alt="Life & Trading Assistant app mark" width="76">
 </picture>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/kian-irani/trader-apk-project/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/kian-irani/trader-apk-project/actions/workflows/ci.yml)
@@ -25,6 +27,14 @@
 # Life & Trading Assistant
 
 **A native Android workspace for everyday structure and disciplined trading.**
+
+## What is it?
+
+A Persian-first native Android application that combines a personal day planner, routines, wellness records and a manual trading journal in one local-first workspace.
+
+## Why it exists
+
+Trading discipline is affected by the full day: sleep, preparation, focus, exercise, responsibilities and post-trade review. The app keeps those routines visible alongside manual trade records, without acting as a broker or automated trading system.
 
 Life & Trading Assistant combines personal planning, routines, wellness tracking and a structured trading journal in one Persian-first, RTL-friendly application. It is built around a practical cycle:
 
@@ -107,7 +117,7 @@ The app is offline-first. Do not add network access, cloud sync, analytics colle
 
 <picture><img src="assets/diagram-architecture.svg" alt="Native architecture showing Compose, domain, repositories, Room, DataStore and Android services" width="100%"></picture>
 
-## How it works
+## How it works in 60 seconds
 
 1. Configure language, timezone, preferences and enabled modules.
 2. Plan tasks and routines for the day.
@@ -122,12 +132,43 @@ flowchart LR
   A[Configure] --> B[Plan] --> C[Act] --> D[Record] --> E[Review] --> F[Improve]
 ```
 
-## Download & installation
+## Downloads & installation
 
-- **[Open GitHub Releases](https://github.com/kian-irani/trader-apk-project/releases)**
-- **[Android build and installation guide](README-APK.md)**
+| Platform | File | Notes |
+|---|---|---|
+| Android Native | Not published yet | No public Native APK is available at this time |
+| Historical Android preview | [GitHub Releases](https://github.com/kian-irani/trader-apk-project/releases) | Legacy Hybrid/WebView previews; not the current Native app |
+| Desktop | Not available | No desktop client is implemented |
 
-There is currently **no published Native Android preview**. Older APK releases in this repository are legacy Hybrid/WebView previews and must not be mistaken for the current Native application. A future Native preview will be clearly labelled as an unsigned Debug/test build unless a release explicitly documents production signing. No production-signed APK or Play Store release is currently claimed.
+There is currently **no published Native Android preview**. A future Native preview will be clearly labelled as a Debug/test build unless production signing is explicitly documented. No production-signed APK or Play Store release is claimed.
+
+### Build from source
+
+Requirements: JDK 17, Android SDK Platform 36 and the committed Gradle Wrapper.
+
+```bash
+git clone https://github.com/kian-irani/trader-apk-project.git
+cd trader-apk-project
+./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
+```
+
+The Debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`. It is debug-signed and intended for testing, not production distribution. See [BUILDING.md](docs/BUILDING.md).
+
+## Repository layout
+
+```text
+app/                 Native Android app (Kotlin / Compose)
+app/src/main/        Manifest, UI, domain and data layers
+app/src/test/        JVM, repository and Compose tests
+app/schemas/         Room schema snapshots
+docs/                Product, architecture and user documentation
+docs-site/           Static bilingual project landing page
+assets/              Original brand artwork and diagrams
+store/               Store listing drafts and feature artwork
+scripts/             Validation and artwork export scripts
+.github/workflows/   CI, security, Pages and release automation
+web/                 Legacy web/PWA reference; not the Native runtime
+```
 
 ## Documentation
 
@@ -142,7 +183,11 @@ There is currently **no published Native Android preview**. Older APK releases i
 | [Design system](docs/DESIGN_SYSTEM.md) | Visual tokens, RTL and UI guidance |
 | [Build & test](docs/BUILD_AND_TEST.md) | Local and CI validation instructions |
 | [Changelog](CHANGELOG.md) | Version and milestone history |
-| [Support & donations](DONATE.md) | Optional support channels and TRON address |\n| [Documentation index](docs/README.md) | Full user, developer and repository guides |\n| [Brand guide](docs/BRAND.md) | Product identity and visual system |\n| [MetaTrader logging](docs/METATRADER-LOGGING.md) | Current disabled state and future read-only design |\n| [Repository settings](docs/REPO-SETTINGS.md) | GitHub metadata and owner-only actions |
+| [Support & donations](DONATE.md) | Optional support channels and TRON address |
+| [Documentation index](docs/README.md) | Full user, developer and repository guides |
+| [Brand guide](docs/BRAND.md) | Product identity and visual system |
+| [MetaTrader logging](docs/METATRADER-LOGGING.md) | Current disabled state and future read-only design |
+| [Repository settings](docs/REPO-SETTINGS.md) | GitHub metadata and owner-only actions |
 | [Repository profile](docs/REPOSITORY_PROFILE.md) | Prepared GitHub description, topics and social-preview handoff |
 
 ## Privacy & security
@@ -161,6 +206,10 @@ Development uses short-lived topic branches and Pull Requests into the sole cano
 - [Pull requests](https://github.com/kian-irani/trader-apk-project/pulls)
 - [GitHub Actions](https://github.com/kian-irani/trader-apk-project/actions)
 - [Releases](https://github.com/kian-irani/trader-apk-project/releases)
+
+## License & credits
+
+Released under the [MIT License](LICENSE). Built with Kotlin, Jetpack Compose, AndroidX, Room and DataStore. See the project source and [architecture guide](docs/ARCHITECTURE.md) for implementation details.
 
 ## Contributing
 
