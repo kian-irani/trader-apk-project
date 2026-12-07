@@ -9,6 +9,8 @@ import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.domain.model.HydrationEntry
 import ir.trader.journal.domain.model.NutritionEntry
 import ir.trader.journal.domain.model.WorkoutPlan
+import ir.trader.journal.domain.model.WorkoutSession
+import ir.trader.journal.domain.model.ExerciseSet
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -24,12 +26,15 @@ class WellnessScreensTest {
         onSaveHydration: (HydrationEntry) -> Unit = {},
         onSaveNutrition: (NutritionEntry) -> Unit = {},
         onSaveFocus: (FocusSession) -> Unit = {},
+        workoutSessions: List<WorkoutSession> = emptyList(),
+        onSaveWorkoutSession: (WorkoutSession) -> Unit = {},
+        onSaveExerciseSet: (ExerciseSet) -> Unit = {},
     ) {
         composeRule.setContent {
             TraderJournalTheme {
                 WellnessScreen(
                     workoutPlans = emptyList(),
-                    workoutSessions = emptyList(),
+                    workoutSessions = workoutSessions,
                     exerciseSets = emptyList(),
                     hydrationEntries = emptyList(),
                     nutritionEntries = emptyList(),
@@ -37,8 +42,8 @@ class WellnessScreensTest {
                     timezoneId = "Asia/Tehran",
                     onSaveWorkoutPlan = { onSaveWorkoutPlan(it) },
                     onDeleteWorkoutPlan = {},
-                    onSaveWorkoutSession = {},
-                    onSaveExerciseSet = {},
+                    onSaveWorkoutSession = { onSaveWorkoutSession(it) },
+                    onSaveExerciseSet = { onSaveExerciseSet(it) },
                     onSaveHydration = { onSaveHydration(it) },
                     onDeleteHydration = {},
                     onSaveNutrition = { onSaveNutrition(it) },
@@ -59,6 +64,31 @@ class WellnessScreensTest {
         composeRule.runOnIdle {
             assertNotNull(saved)
             assertEquals("تمرین قدرتی", saved!!.title)
+        }
+    }
+
+    @Test
+    fun startsWorkoutSessionAndRecordsExerciseSet() {
+        var started: WorkoutSession? = null
+        render(onSaveWorkoutSession = { started = it })
+        composeRule.onNodeWithTag("workout_start_session").performClick()
+        composeRule.runOnIdle {
+            assertNotNull(started)
+            assertEquals("تمرین آزاد", started!!.title)
+            assertEquals(null, started!!.endedAtEpochMillis)
+        }
+
+        var savedSet: ExerciseSet? = null
+        val active = WorkoutSession(id = "active-session", title = "تمرین", startedAtEpochMillis = 100L, createdAtEpochMillis = 100L)
+        render(workoutSessions = listOf(active), onSaveExerciseSet = { savedSet = it })
+        composeRule.onNodeWithTag("workout_add_set").performClick()
+        composeRule.onNodeWithTag("workout_exercise_name").performTextInput("اسکوات")
+        composeRule.onNodeWithTag("workout_save_set").performClick()
+        composeRule.runOnIdle {
+            assertNotNull(savedSet)
+            assertEquals(active.id, savedSet!!.sessionId)
+            assertEquals("اسکوات", savedSet!!.exerciseName)
+            assertEquals(8, savedSet!!.repetitions)
         }
     }
 
