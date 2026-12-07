@@ -1,0 +1,108 @@
+package ir.trader.journal.ui.wellness
+
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import ir.trader.journal.domain.model.FocusSession
+import ir.trader.journal.domain.model.HydrationEntry
+import ir.trader.journal.domain.model.NutritionEntry
+import ir.trader.journal.domain.model.WorkoutPlan
+import ir.trader.journal.ui.theme.TraderJournalTheme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Rule
+import org.junit.Test
+
+class WellnessScreensTest {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    private fun render(
+        onSaveWorkoutPlan: (WorkoutPlan) -> Unit = {},
+        onSaveHydration: (HydrationEntry) -> Unit = {},
+        onSaveNutrition: (NutritionEntry) -> Unit = {},
+        onSaveFocus: (FocusSession) -> Unit = {},
+    ) {
+        composeRule.setContent {
+            TraderJournalTheme {
+                WellnessScreen(
+                    workoutPlans = emptyList(),
+                    workoutSessions = emptyList(),
+                    exerciseSets = emptyList(),
+                    hydrationEntries = emptyList(),
+                    nutritionEntries = emptyList(),
+                    focusSessions = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    onSaveWorkoutPlan = { onSaveWorkoutPlan(it) },
+                    onDeleteWorkoutPlan = {},
+                    onSaveWorkoutSession = {},
+                    onSaveExerciseSet = {},
+                    onSaveHydration = { onSaveHydration(it) },
+                    onDeleteHydration = {},
+                    onSaveNutrition = { onSaveNutrition(it) },
+                    onDeleteNutrition = {},
+                    onSaveFocusSession = { onSaveFocus(it) },
+                )
+            }
+        }
+    }
+
+    @Test
+    fun createsWorkoutPlan() {
+        var saved: WorkoutPlan? = null
+        render(onSaveWorkoutPlan = { saved = it })
+        composeRule.onNodeWithTag("workout_add_plan").performClick()
+        composeRule.onNodeWithTag("workout_plan_title").performTextInput("تمرین قدرتی")
+        composeRule.onNodeWithTag("workout_save_plan").performClick()
+        composeRule.runOnIdle {
+            assertNotNull(saved)
+            assertEquals("تمرین قدرتی", saved!!.title)
+        }
+    }
+
+    @Test
+    fun logsHydrationInMillilitres() {
+        var saved: HydrationEntry? = null
+        render(onSaveHydration = { saved = it })
+        composeRule.onNodeWithText("آب").performClick()
+        composeRule.onNodeWithText("500 ml").performClick()
+        composeRule.onNodeWithTag("hydration_save").performClick()
+        composeRule.runOnIdle {
+            assertNotNull(saved)
+            assertEquals(500, saved!!.amountMl)
+        }
+    }
+
+    @Test
+    fun nutritionFieldsRemainOptional() {
+        var saved: NutritionEntry? = null
+        render(onSaveNutrition = { saved = it })
+        composeRule.onNodeWithText("تغذیه").performClick()
+        composeRule.onNodeWithTag("nutrition_add").performClick()
+        composeRule.onNodeWithTag("nutrition_description").performTextInput("عدس پلو")
+        composeRule.onNodeWithTag("nutrition_save").performClick()
+        composeRule.runOnIdle {
+            assertNotNull(saved)
+            assertEquals("عدس پلو", saved!!.description)
+            assertEquals(null, saved!!.caloriesKcal)
+            assertEquals(null, saved!!.proteinGrams)
+        }
+    }
+
+    @Test
+    fun startsFocusSessionWithExplicitSubject() {
+        var saved: FocusSession? = null
+        render(onSaveFocus = { saved = it })
+        composeRule.onNodeWithText("مطالعه و تمرکز").performClick()
+        composeRule.onNodeWithTag("focus_start").performClick()
+        composeRule.onNodeWithTag("focus_subject").performTextInput("مطالعه زبان")
+        composeRule.onNodeWithTag("focus_save").performClick()
+        composeRule.runOnIdle {
+            assertNotNull(saved)
+            assertEquals("مطالعه زبان", saved!!.subject)
+            assertEquals(null, saved!!.endedAtEpochMillis)
+        }
+    }
+}
