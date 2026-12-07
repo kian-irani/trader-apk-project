@@ -151,6 +151,47 @@ class DataLayerTest {
         assertEquals(1, hydrationDao.observeEntries(0L, Long.MAX_VALUE).first().size)
     }
 
+
+    @Test fun calendarEventsPersistByOverlappingDateRangeAndDelete() = runBlocking {
+        val repository = RoomCalendarEventRepository(database.calendarEventDao())
+        val event = CalendarEvent(
+            id = "event-1", title = "قرار", startsAtEpochMillis = 100_000L,
+            endsAtEpochMillis = 200_000L, reminderMinutesBefore = 15,
+            createdAtEpochMillis = 1L, updatedAtEpochMillis = 1L,
+        )
+        repository.save(event)
+        assertEquals(event, repository.observeBetween(150_000L, 250_000L).first().single())
+        assertTrue(repository.observeBetween(250_001L, 300_000L).first().isEmpty())
+        repository.delete(event.id)
+        assertTrue(repository.observeBetween(0L, 300_000L).first().isEmpty())
+    }
+
+    @Test fun financeUsesIntegerMinorUnitsAndPersistsKindAndCurrency() = runBlocking {
+        val repository = RoomFinanceRepository(database.financeTransactionDao())
+        val transaction = FinanceTransaction(
+            id = "finance-1", kind = FinanceKind.EXPENSE, amountMinor = 12345L,
+            currencyCode = "IRR", category = "household", occurredAtEpochMillis = 100_000L,
+            createdAtEpochMillis = 1L, updatedAtEpochMillis = 1L,
+        )
+        repository.save(transaction)
+        assertEquals(transaction, repository.observeBetween(0L, 200_000L).first().single())
+        repository.delete(transaction.id)
+        assertTrue(repository.observeBetween(0L, 200_000L).first().isEmpty())
+    }
+
+    @Test fun personalFinanceDomainRejectsInvalidMoneyAndCurrency() {
+        try {
+            FinanceTransaction(kind = FinanceKind.INCOME, amountMinor = 0L, currencyCode = "IRR",
+                category = "salary", occurredAtEpochMillis = 1L, createdAtEpochMillis = 1L)
+            fail("Zero-value transactions must be rejected")
+        } catch (_: IllegalArgumentException) { }
+        try {
+            FinanceTransaction(kind = FinanceKind.INCOME, amountMinor = 100L, currencyCode = "irr",
+                category = "salary", occurredAtEpochMillis = 1L, createdAtEpochMillis = 1L)
+            fail("Currency codes must be normalized uppercase ISO-style codes")
+        } catch (_: IllegalArgumentException) { }
+    }
+
     @Test fun preferencesUpdatePersistsSettings() = runBlocking {
         val directory = Files.createTempDirectory("trader-settings-test").toFile()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)

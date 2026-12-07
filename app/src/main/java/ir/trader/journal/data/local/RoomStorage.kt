@@ -97,6 +97,39 @@ data class FocusSessionEntity(
     val endedAtEpochMillis: Long?, val interruptionCount: Int, val notes: String?,
 )
 
+
+@Entity(tableName = "calendar_events", indices = [Index(value = ["startsAtEpochMillis"]), Index(value = ["endsAtEpochMillis"])])
+data class CalendarEventEntity(
+    @PrimaryKey val id: String, val title: String, val description: String?,
+    val startsAtEpochMillis: Long, val endsAtEpochMillis: Long, val location: String?,
+    val reminderMinutesBefore: Int?, val createdAtEpochMillis: Long, val updatedAtEpochMillis: Long,
+)
+
+@Entity(tableName = "finance_transactions", indices = [Index(value = ["occurredAtEpochMillis"]), Index(value = ["kind", "currencyCode"])])
+data class FinanceTransactionEntity(
+    @PrimaryKey val id: String, val kind: String, val amountMinor: Long, val currencyCode: String,
+    val category: String, val occurredAtEpochMillis: Long, val note: String?,
+    val createdAtEpochMillis: Long, val updatedAtEpochMillis: Long,
+)
+
+@Dao
+interface CalendarEventDao {
+    @Query("SELECT * FROM calendar_events WHERE startsAtEpochMillis < :endEpochMillis AND endsAtEpochMillis >= :startEpochMillis ORDER BY startsAtEpochMillis ASC")
+    fun observeBetween(startEpochMillis: Long, endEpochMillis: Long): Flow<List<CalendarEventEntity>>
+    @Upsert suspend fun upsert(event: CalendarEventEntity)
+    @Query("DELETE FROM calendar_events WHERE id = :eventId")
+    suspend fun delete(eventId: String)
+}
+
+@Dao
+interface FinanceTransactionDao {
+    @Query("SELECT * FROM finance_transactions WHERE occurredAtEpochMillis >= :startEpochMillis AND occurredAtEpochMillis < :endEpochMillis ORDER BY occurredAtEpochMillis DESC")
+    fun observeBetween(startEpochMillis: Long, endEpochMillis: Long): Flow<List<FinanceTransactionEntity>>
+    @Upsert suspend fun upsert(transaction: FinanceTransactionEntity)
+    @Query("DELETE FROM finance_transactions WHERE id = :transactionId")
+    suspend fun delete(transactionId: String)
+}
+
 @Dao
 interface PlannerTaskDao {
     @Query("SELECT * FROM planner_tasks ORDER BY priority DESC, title COLLATE NOCASE")
@@ -214,6 +247,7 @@ interface TradeRecordDao {
         PlannerTaskEntity::class, DailyTaskStatusEntity::class, SleepRecordEntity::class, HabitEntity::class,
         HabitLogEntity::class, TradeRecordEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
         ExerciseSetEntity::class, HydrationEntryEntity::class, NutritionEntryEntity::class, FocusSessionEntity::class,
+        CalendarEventEntity::class, FinanceTransactionEntity::class,
     ],
     version = TraderDatabase.SCHEMA_VERSION,
     exportSchema = true,
@@ -227,8 +261,10 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun hydrationDao(): HydrationDao
     abstract fun nutritionDao(): NutritionDao
     abstract fun focusSessionDao(): FocusSessionDao
+    abstract fun calendarEventDao(): CalendarEventDao
+    abstract fun financeTransactionDao(): FinanceTransactionDao
     companion object {
-        const val SCHEMA_VERSION = 2
+        const val SCHEMA_VERSION = 3
         const val DATABASE_NAME = "trader-journal.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -248,6 +284,16 @@ abstract class TraderDatabase : RoomDatabase() {
                 database.execSQL("CREATE INDEX IF NOT EXISTS index_focus_sessions_startedAtEpochMillis ON focus_sessions(startedAtEpochMillis)")
             }
         }
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("CREATE TABLE IF NOT EXISTS calendar_events (id TEXT NOT NULL, title TEXT NOT NULL, description TEXT, startsAtEpochMillis INTEGER NOT NULL, endsAtEpochMillis INTEGER NOT NULL, location TEXT, reminderMinutesBefore INTEGER, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_calendar_events_startsAtEpochMillis ON calendar_events(startsAtEpochMillis)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_calendar_events_endsAtEpochMillis ON calendar_events(endsAtEpochMillis)")
+                database.execSQL("CREATE TABLE IF NOT EXISTS finance_transactions (id TEXT NOT NULL, kind TEXT NOT NULL, amountMinor INTEGER NOT NULL, currencyCode TEXT NOT NULL, category TEXT NOT NULL, occurredAtEpochMillis INTEGER NOT NULL, note TEXT, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_finance_transactions_occurredAtEpochMillis ON finance_transactions(occurredAtEpochMillis)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_finance_transactions_kind_currencyCode ON finance_transactions(kind, currencyCode)")
+            }
+        }
     }
 }
 
@@ -255,6 +301,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .addMigrations(TraderDatabase.MIGRATION_1_2).build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3).build().also { instance = it }
     }
 }
