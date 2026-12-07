@@ -19,7 +19,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class WellnessBackupRepositoryTest {
     @Test
-    fun exportIncludesAllExerciseSetsFromTheConsistentDatabaseSnapshot() = runBlocking {
+    fun exportIncludesAllExerciseSetsFromEverySession() = runBlocking {
         val database = Room.inMemoryDatabaseBuilder(
             RuntimeEnvironment.getApplication(),
             TraderDatabase::class.java,
