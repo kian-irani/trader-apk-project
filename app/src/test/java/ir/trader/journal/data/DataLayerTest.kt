@@ -1,5 +1,6 @@
 package ir.trader.journal.data
 
+import android.database.sqlite.SQLiteConstraintException
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import ir.trader.journal.data.local.TraderDatabase
