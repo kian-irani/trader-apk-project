@@ -1211,3 +1211,14 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [ ] Follow-up: add Health Connect read-only status/consent flow after reviewing current sleep-sync implementation and permissions API.
 
 **Branching:** this UX-03 branch is stacked on the UX-01 consolidated theme branch to avoid parallel edits to `OnboardingSettingsScreens.kt`; merge UX-01 first, then retarget UX-03 to main.
+
+## Consolidated integration checkpoint — 2026-12-07
+
+- [x] UX-05 trade-entry numeric formatting and screen regression coverage imported from reviewed PR #107.
+- [x] UX-04/UX-06/UX-07 dashboard progress ring, daily timeline and accessibility semantics imported from reviewed PR #112.
+- [x] NATIVE-12 deterministic trade analytics and unit tests imported from reviewed PR #113.
+- [x] Preserve AppModuleRegistry and its tests from main; obsolete stacked-branch deletions intentionally excluded.
+- [ ] Exact-head Android unit tests, lint, Debug APK, Room schema, architecture, CodeQL, dependency and documentation checks.
+- [ ] Review combined UX and analytics behavior before merging to main.
+
+**Integration note:** individually green PRs were transplanted onto current main after module registry recovery. Source/test changes are retained; stale registry deletions and stale plan snapshots are excluded.

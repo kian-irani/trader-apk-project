@@ -18,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,13 +26,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.TradeChecklist
 import ir.trader.journal.domain.trading.TradeNotesCodec
 import ir.trader.journal.domain.trading.TradeRiskCalculator
-import java.text.DecimalFormat
 
 @Composable
 fun TradingScreen(
@@ -56,8 +58,8 @@ fun TradingScreen(
         Card {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("خلاصه معاملات بسته‌شده", style = MaterialTheme.typography.titleMedium)
-                Text("بسته‌شده: ${closed.size}  |  دارای نتیجه: ${scoredClosed.size}  |  برد: ${wins}  |  نرخ برد: ${if (scoredClosed.isEmpty()) "—" else DecimalFormat("0.0").format(wins * 100.0 / scoredClosed.size) + "%"}")
-                Text("سود/زیان خالص ثبت‌شده: ${DecimalFormat("0.00").format(net)}")
+                Text("بسته‌شده: ${closed.size}  |  دارای نتیجه: ${scoredClosed.size}  |  برد: ${wins}  |  نرخ برد: ${if (scoredClosed.isEmpty()) "—" else formatTradePercent(wins * 100.0 / scoredClosed.size) + "%"}")
+                Text("سود/زیان خالص ثبت‌شده: ${formatTradePrice(net)}")
                 Text("ارزش‌ها فقط از معاملات واردشده محاسبه می‌شوند؛ داده ناقص حذف یا حدس زده نمی‌شود.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -74,9 +76,9 @@ fun TradingScreen(
                     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                         Text("${trade.symbol} • ${if (trade.direction == TradeDirection.BUY) "خرید" else "فروش"}",
                             style = MaterialTheme.typography.titleMedium)
-                        Text("ورود: ${trade.entryPrice}  |  حد ضرر: ${trade.stopLoss ?: "—"}  |  هدف: ${trade.takeProfit ?: "—"}")
-                        Text("ریسک قیمتی: ${metrics.stopDistance?.let { DecimalFormat("0.#####").format(it) } ?: "نامشخص"}  |  نسبت سود به ریسک: ${metrics.rewardToRisk?.let { DecimalFormat("0.00").format(it) } ?: "—"}")
-                        if (trade.exitPrice != null) Text("خروج: ${trade.exitPrice}  |  نتیجه: ${trade.profitLoss ?: "ثبت نشده"}  |  R: ${metrics.realizedR?.let { DecimalFormat("0.00").format(it) } ?: "—"}")
+                        Text("ورود: ${formatTradePrice(trade.entryPrice)}  |  حد ضرر: ${trade.stopLoss?.let(::formatTradePrice) ?: "—"}  |  هدف: ${trade.takeProfit?.let(::formatTradePrice) ?: "—"}")
+                        Text("ریسک قیمتی: ${metrics.stopDistance?.let { formatTradePrice(it) } ?: "نامشخص"}  |  نسبت سود به ریسک: ${metrics.rewardToRisk?.let { formatTradeRatio(it) } ?: "—"}")
+                        if (trade.exitPrice != null) Text("خروج: ${formatTradePrice(trade.exitPrice)}  |  نتیجه: ${trade.profitLoss?.let(::formatTradePrice) ?: "ثبت نشده"}  |  R: ${metrics.realizedR?.let(::formatTradeRatio) ?: "—"}")
                         val (plainNotes, checklist) = TradeNotesCodec.decode(trade.notes)
                         Text("چک‌لیست: ${listOf(checklist.sessionTime, checklist.keyLevel, checklist.marketStructure, checklist.trigger, checklist.stopLoss, checklist.takeProfit).count { it }}/6")
                         if (plainNotes.isNotBlank()) Text(plainNotes, style = MaterialTheme.typography.bodySmall)
@@ -139,12 +141,12 @@ private fun TradeEditorDialog(
                     FilterChip(selected = direction == TradeDirection.BUY, onClick = { direction = TradeDirection.BUY }, label = { Text("خرید") })
                     FilterChip(selected = direction == TradeDirection.SELL, onClick = { direction = TradeDirection.SELL }, label = { Text("فروش") })
                 }
-                OutlinedTextField(entry, { entry = it }, label = { Text("قیمت ورود") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(stop, { stop = it }, label = { Text("حد ضرر (اختیاری)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(target, { target = it }, label = { Text("حد سود (اختیاری)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(exit, { exit = it }, label = { Text("قیمت خروج؛ خالی = باز") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(volume, { volume = it }, label = { Text("حجم (اختیاری)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(pnl, { pnl = it }, label = { Text("سود/زیان پولی (اختیاری)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(entry, { entry = it }, label = { Text("قیمت ورود") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(stop, { stop = it }, label = { Text("حد ضرر (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(target, { target = it }, label = { Text("حد سود (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(exit, { exit = it }, label = { Text("قیمت خروج؛ خالی = باز") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(volume, { volume = it }, label = { Text("حجم (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(pnl, { pnl = it }, label = { Text("سود/زیان پولی (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
                 Text("چک‌لیست پیش از ورود", style = MaterialTheme.typography.titleSmall)
                 ChecklistRow("زمان مجاز سشن", checklist.sessionTime) { checklist = checklist.copy(sessionTime = it) }
                 ChecklistRow("سطح کلیدی", checklist.keyLevel) { checklist = checklist.copy(keyLevel = it) }
