@@ -41,7 +41,7 @@ class MtListener : NotificationListenerService() {
         val deduplicationKey = deduplicationKey(event.accountTicket, event.eventKind.name, event.referenceTicket)
 
         serviceScope.launch {
-            runCatching {
+            try {
                 val settings = container.settings.settings.first()
                 if (!settings.autoJournalEnabled) return@launch
                 container.mt5NotificationInboxRepository.capture(
@@ -49,6 +49,8 @@ class MtListener : NotificationListenerService() {
                     event = event,
                     capturedAtEpochMillis = System.currentTimeMillis(),
                 )
+            } catch (_: Exception) {
+                // Fail closed: malformed preferences or storage failures never trigger fallback ingestion.
             }
         }
     }
