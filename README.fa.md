@@ -6,9 +6,9 @@
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
   <img src="assets/banner.svg" alt="دستیار زندگی و ترید؛ برنامه‌ریزی روزانه و ثبت منظم معاملات" width="100%">
-
-<img src="assets/logo-mark.svg" alt="نشان برنامه دستیار زندگی و ترید" width="76">
 </picture>
+
+<p align="center"><img src="assets/logo-mark.svg" alt="نشان برنامه دستیار زندگی و ترید" width="76"></p>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/kian-irani/trader-apk-project/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/kian-irani/trader-apk-project/actions/workflows/ci.yml)
 [![مجوز](https://img.shields.io/badge/license-MIT-58A6FF?style=for-the-badge)](LICENSE)
