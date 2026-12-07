@@ -1,10 +1,10 @@
-## Current validation state — NATIVE-03 merged (2026-12-06)
+## Current validation state — NATIVE-07 implementation (2026-12-07)
 
 - PR #64 SYS-01 is merged. The GCS Maven Central mirror, explicit Robolectric runtime mirror, shared legacy JS scripts, workflow drift validator, aligned Wrapper/SDK, Room preflight, Android lint and Native safety guard are in main.
 - PR #66 NATIVE-03 is merged. Exact-head PR CI and post-merge main CI passed: Room schema preflight, Native privacy guardrails, Android unit/Compose tests, Android lint, Debug APK, legacy JavaScript regression, workflow consistency validation and actionlint.
 - Post-merge CodeQL passed for Java/Kotlin and JavaScript/TypeScript.
 - The initial NATIVE-03 Compose test failures were test-design defects: field selection depended on node order and save actions were off-screen. Stable semantics tags and explicit scroll-to-action fixed the tests; assertions were retained.
-- Current main runtime: NativeMainActivity is the Compose launcher; Onboarding, Settings and Permission Center are implemented and DataStore-backed. Today, Planner, Checklist, Trading and Reports remain placeholders. Legacy assets remain until NATIVE-14.
+- Current Native runtime: NativeMainActivity is the Compose launcher. Onboarding/Settings/Permission Center, Today/Planner/Checklist, Sleep/Habits/Reminders and Wellness (workouts, hydration, nutrition and focus) use Compose and local repositories. Trading and Reports remain placeholders. Legacy assets remain until NATIVE-14.
 - Current Android gate: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace.
 - Current Release gate: ./gradlew --no-daemon testDebugUnitTest lintRelease assembleRelease --stacktrace after secure signing-key validation.
 - Current Preview gate: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace.
@@ -18,7 +18,7 @@
 
 **Current main toolchain (NATIVE-02 Done):** JDK 17, Gradle Wrapper 8.14.8, AGP 8.13.0, Kotlin 2.3.0, Compose Compiler Plugin 2.3.0, Compose BOM 2026.06.01 (Compose 1.11.4 line), Activity Compose 1.13.0, Navigation Compose 2.9.8, compileSdk 36, targetSdk 36 and minSdk 26. Wrapper distribution SHA-256: `94da89692fc3ca6d2d0ce6bb48548762ea0f1897ba444286f5c7f3759c7af651`. CI executes `./gradlew`. Compose 1.12.0+ requires compileSdk 37 and AGP 9.2+, so the 1.11.4 line remains pinned.
 
-**Current main runtime:** `NativeMainActivity` is the Compose launcher and legacy `MainActivity` is non-exported. Compose destinations are placeholders; the full Native product is not complete. Legacy assets remain until NATIVE-14.
+**Current Native runtime:** `NativeMainActivity` is the Compose launcher and legacy `MainActivity` is non-exported. Compose screens cover onboarding/settings, Today/Planner/Checklist, Sleep/Habits/Reminders and Wellness. Trading and Reports remain placeholders; the full Native product is not complete. Legacy assets remain until NATIVE-14.
 
 **Historical PR #42 candidate (closed unmerged; reference only):** HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e; Kotlin plugin 2.3.0, AGP 8.13.0, compileSdk 36, targetSdk 34, minSdk 26. It has seven JVM/JUnit test files and Android CI runs testDebugUnitTest before assembleDebug. Its JavaScript workflow adds trade.js, bringing the Node suite count to eleven. The branch remains WebView-backed and does not use Compose.
 - JavaScript Tests #47655950214 — PASS
@@ -32,6 +32,13 @@
 **Release constraint:** Google Play requires target API 36 or higher for new apps and app updates from 2026-08-31. targetSdk 34 on PR #42 is therefore not a public-release target. See [ADR-0001](adr/ADR-0001-native-android-architecture.md).
 
 > **Native reset:** هدف محصول Native Android است. تست‌های JavaScript و Web/PWA فعلی baseline میراثی‌اند و به‌تنهایی معیار پذیرش قابلیت Native نیستند. کاربر فعال/داده عملیاتی وجود ندارد؛ migration از storage آزمایشی WebView لازم نیست.
+
+## NATIVE-07 validation baseline
+
+- Room schema v2 adds workout plans/sessions/exercise sets, hydration entries, nutrition entries and focus sessions through the reviewed v1→v2 migration. Migration tests preserve every v1 table and row.
+- `WellnessBackupCodec` schema v1 covers workout plans/sessions/sets, hydration, nutrition and focus. Round-trip and invalid-reference tests run in Android unit tests. This is a wellness-domain backup boundary, not the unified app-wide NATIVE-11 backup/restore.
+- NATIVE-07 Compose tests cover workout plan/session/set creation, confirmed deletion of sets/sessions/focus, hydration logging/edit/delete confirmation, nutrition optional values/edit/delete confirmation and focus session creation.
+- Exact-head PR checks for NATIVE-07 passed Android unit/Compose tests, Android lint, Debug APK, Room schema preflight, Native privacy guards, legacy JS regression, workflow consistency and actionlint. No physical-device QA is included.
 
 ## Legacy repository baseline (main before NATIVE-02)
 - Android app on main: Java + WebView (legacy baseline; not the approved target architecture).

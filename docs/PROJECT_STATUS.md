@@ -28,21 +28,18 @@
 
 
 - **Default branch:** `main`
-- **آخرین Commit بررسی‌شده در main:** `999e66e5153d2c03eff5280814b73293725fa243` — `docs: record post-snapshot branch cleanup outcomes`؛ آخرین Commit کد/ممیزی مخزن `5f3acf386899b70026a7c97382febf2996d2d2aa` و آخرین Commit پیاده‌سازی Native foundation `629ce6d88a88f34de746b7aad4b7e522da706492` است.
-- **وضعیت محصول:** Native Compose shell اکنون launcher برنامه است؛ پنج مقصد اصلی و صفحه Settings فعلاً placeholder هستند. قابلیت‌های اصلی هنوز کامل نشده‌اند.
-- **وضعیت Legacy:** `MainActivity` و WebView/assets برای انتقال مرحله‌ای در مخزن باقی‌اند؛ Activity قدیمی `exported=false` است و launcher نیست. حذف کامل در NATIVE-14.
-- **Toolchain واقعی main:** JDK 17، Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin/Compose Compiler 2.3.0، Compose BOM 2026.06.01 (Compose 1.11.4)، Activity Compose 1.13.0، Navigation Compose 2.9.8، compileSdk/targetSdk 36 و minSdk 26.
-- **NATIVE-01:** Done؛ تصمیم معماری در [ADR-0001](adr/ADR-0001-native-android-architecture.md).
-- **NATIVE-02:** Done؛ Wrapper، Compose foundation، RTL theme، navigation shell، سه JUnit route test و CI wrapper-based روی main.
-- **تسک بعدی:** NATIVE-04 (P0)؛ Domain/Room/DataStore/Repository. NATIVE-03 به آن وابسته است تا Settings از ابتدا persistence معتبر داشته باشد.
-- **PRها:** PRهای #57، #58 و #59 با موفقیت ادغام شدند؛ PR بازی باقی نمانده است. PR #55 نیز ادغام شده و PR #42 و #23 بسته و ادغام‌نشده‌اند و فقط مرجع بررسی انتخابی هستند.
-- **CI روی SHA دقیق main:** Android Debug + JUnit run [47668856239](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856239) PASS؛ JavaScript Tests [47668856170](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856170) PASS؛ CodeQL [47668856127](https://github.com/kian-irani/trader-apk-project/actions/runs/47668856127) PASS برای Java/Kotlin و JavaScript/TypeScript.
-- **Branch hygiene:** پس از حذف خودکار Branchهای ادغام‌شده PRهای #57، #58 و #59، ۴۰ Branch قدیمی غیر از main باقی مانده‌اند؛ inventory شامل ۷ شاخه ahead=0 و ۳۳ شاخه ancestry-diverged است. پاک‌سازی دستی ۷ شاخه هنوز اجرا نشده و حذف شاخه‌های diverged بدون بازبینی ممنوع است. گزارش: [Branch Audit](BRANCH_AUDIT_2026-12-06.md).
-- **Branch protection:** در GitHub مقدار `main.protected=false` مشاهده شد؛ فعال‌سازی آن در GIT-05 نیازمند دسترسی Admin است.
-- **Branch cleanup:** Workflow خودکار پس از Merge PRهای #57، #58 و #59 در runهای `47667016061`، `47667609021` و `47668855802` موفق شد و Branchهای کاری را حذف کرد. اجرای دستی پاک‌سازی ۷ شاخه قدیمی از طریق ابزار متصل در دسترس نبود؛ GIT-04 باز می‌ماند.
-- **QA دستگاه:** هنوز انجام نشده؛ موفقیت CI به‌معنای تأیید رندر RTL، فونت یا رفتار روی گوشی واقعی نیست.
+- **Default branch:** `main` تنها شاخه canonical برای ادغام و انتشار است.
+- **وضعیت محصول Native:** NATIVE-02 تا NATIVE-06 در main ادغام شده‌اند. Compose شامل Onboarding/Settings/Permission Center، Today/Planner/Checklist، Sleep/Habits/Reminders و Wellness است. Trading و Reports هنوز کامل نیستند.
+- **NATIVE-07:** workout plans/sessions/sets، ثبت آب، وعده‌های تغذیه اختیاری و focus sessions با Room v2 و Wellness Backup codec پیاده‌سازی شده‌اند. PR #71 تکمیل حذف سوابق را ادغام کرد؛ PR #73 تکمیل ویرایش آب/تغذیه و تأیید حذف برنامه/ثبت‌ها را دارد و exact-head CI آن سبز است؛ ادغام و post-merge verification مرحله بعدی است.
+- **Room:** schema v2؛ migration v1→v2 تست‌شده و حفظ ردیف‌های قبلی؛ Backup codec سلامت/ورزش نسخه 1 است و جایگزین Backup جامع NATIVE-11 نیست.
+- **Toolchain:** JDK 17، Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin/Compose Compiler 2.3.0، Compose BOM 2026.06.01، compileSdk/targetSdk 36 و minSdk 26.
+- **NATIVE-01 تا NATIVE-06:** Done و ادغام‌شده؛ NATIVE-07 در PR #73 در مرحله نهایی است؛ NATIVE-08 بعدی است. PR #72 پیش‌نویس NATIVE-08 است و پس از ادغام NATIVE-07 باید با main به‌روز و CI آن مجدداً اجرا شود.
+- **PRهای دیگر:** PR #65 branch-hygiene follow-up باز است؛ PR #42 و #23 بسته و ادغام‌نشده‌اند و فقط مرجع تاریخی هستند.
+- **Main CI فعلی:** آخرین Android/Room CI و CodeQL روی main پیش از PR #73 موفق بوده‌اند؛ CI بعد از merge این PR باید دوباره بررسی شود.
+- **Branch protection:** فعال‌سازی Required Checks برای main همچنان نیازمند دسترسی Admin مالک مخزن است؛ ابزار GitHub متصل مجوز Administration ندارد.
+- **QA دستگاه:** هنوز انجام نشده؛ موفقیت CI به‌معنای تأیید RTL، اعلان‌ها، Doze، reboot یا پایداری روی گوشی واقعی نیست.
 
-آخرین بازبینی: 2026-12-06
+آخرین بازبینی: 2026-12-07
 
 ## جهت قطعی محصول — 2026-12-06
 
@@ -50,7 +47,7 @@
 
 ## خلاصه
 
-main اکنون با Native Compose shell اجرا می‌شود؛ مقصدهای اصلی هنوز placeholder هستند و قابلیت‌های اصلی محصول در PHASE 29 در حال بازپیاده‌سازی‌اند. WebView/JavaScript موجود، Legacy reference است و نباید با محصول Native تکمیل‌شده اشتباه گرفته شود.
+main اکنون Native Compose runtime دارد: onboarding/settings، Today/Planner/Checklist، Sleep/Habits/Reminders و Wellness. Trading/Reports، MT5، Backup جامع، Analytics و حذف WebView هنوز در فازهای بعدی‌اند. WebView/JavaScript موجود Legacy reference است و نباید با محصول Native کامل اشتباه گرفته شود.
 
 ## موجودی کد Legacy و مرزهای فعلی
 

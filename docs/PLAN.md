@@ -343,7 +343,7 @@
 
 **معیار پذیرش:** روز استراحت شکست محسوب نشود؛ Missed فقط برای روز برنامه‌ریزی‌شده گذشته و بدون ثبت ایجاد شود؛ تغییر یا بایگانی عادت سوابق قبلی را حذف نکند.
 
-## PHASE 07 — ورزش و فعالیت بدنی | پیاده‌سازی و Preview منتشر شد؛ یادآور و QA دستگاه باز است
+## PHASE 07 — ورزش و فعالیت بدنی | Native implementation delivered; reminder and device QA open
 - [x] مدل تمرین، کاتالوگ، برنامه هفتگی، ثبت جلسه قدرتی/هوازی، تاریخچه و تحلیل پایه.
 - [x] PHASE 07.1 — اعتبارسنجی تاریخ واقعی ISO و تست تاریخ‌های مرزی.
 - [x] PHASE 07.2 — اتصال مدل به رابط، CRUD تمرین، خلاصه ۷روزه و تست‌های UI.
@@ -356,25 +356,30 @@
 - [x] PR CI: JS `47593048997`، Android `47593048960`، Web PWA `47593048959`، CodeQL `47593048953` — PASS.
 - [x] Main CI: JS `47593215591`، Android `47593215567`، Web PWA `47593215623`، CodeQL `47593215581`، Pages `47593215606` — PASS.
 - [x] Preview `v0.7.0-preview.1` منتشر شد؛ run `47593235668`، source `d11871ef8f12ff9371f183b0a95b5f8a0d41be68`، artifact `15963113462`، SHA-256 `5029627a96de3f4b61719c602486b07c76fa6419c5b1675cad82557be5ae5d1a`.
-- [ ] PHASE 07.5 — یادآور تمرین، به‌روزرسانی/لغو آلارم و مجوزها.
+- [x] Native Wellness: برنامه تمرین، ویرایش و حذف امن برنامه، شروع/پایان جلسه، ثبت/حذف ست و تاریخچه در Compose/Room v2.
+- [x] Native Hydration: ثبت سریع، مجموع روزانه، ویرایش و حذف با تأیید؛ ذخیره محلی و بازه ۳۰ روزه.
+- [x] Native Nutrition: ثبت وعده و ویرایش/حذف؛ انرژی و درشت‌مغذی‌ها nullable و بدون تخمین خودکار.
+- [x] Native Study/Focus foundation: شروع/پایان جلسه با موضوع/هدف، شمارنده وقفه و تاریخچه محلی.
+- [x] Room v1→v2 migration و Wellness Backup codec round-trip/validation tests برای workout، hydration، nutrition و focus.
+- [x] PR #71 و PR #73 مسیرهای حذف/ویرایش امن و تست‌های Compose/Room را تکمیل کردند؛ exact-head CI برای PR #73 سبز است.
+- [ ] PHASE 07.5 — یادآور اختصاصی تمرین، به‌روزرسانی/لغو آلارم و مجوزها.
 - [ ] PHASE 07.7 — QA گوشی واقعی؛ تست تعامل، Restore، ماندگاری داده، Alarm و reboot توسط مالک محصول انجام می‌شود.
 - [ ] Health Connect و ساعت هوشمند خارج از محدوده فعلی.
 
 **یادداشت:** اجرای تکراری Preview با run `47593325506` به‌دلیل وجود Tag immutable متوقف شد؛ انتشار اصلی سالم ماند و overwrite نشد.
 
 ## PHASE 08 — آب و تغذیه
-- [ ] هدف آب قابل تنظیم و ثبت سریع مقدار.
-- [ ] مجموع مصرف و نمودار روزانه/هفتگی.
-- [ ] ثبت وعده‌ها و توضیحات.
-- [ ] یادآوری قابل تنظیم و کنترل مزاحمت.
-- [ ] عدم تجویز هدف پزشکی یا تغذیه‌ای ثابت.
+- [x] Native: ثبت مقدار آب، مجموع روزانه، ویرایش و حذف.
+- [x] Native: ثبت وعده و ویرایش/حذف؛ کالری و درشت‌مغذی‌ها اختیاری و nullable.
+- [x] ذخیره محلی Room v2 و پوشش Wellness Backup codec.
+- [ ] هدف/یادآوری قابل تنظیم و نمودارهای بازه‌ای پیشرفته.
+- [x] عدم تجویز هدف پزشکی یا تغذیه‌ای ثابت؛ هیچ مقدار تغذیه‌ای به‌صورت خودکار تخمین زده نمی‌شود.
 
 ## PHASE 09 — مطالعه و یادگیری
-- [ ] ثبت کتاب، مقاله، دوره و موضوع.
-- [ ] هدف مطالعه، تایمر Focus/Pomodoro و استراحت.
-- [ ] ثبت مدت، صفحات، درصد پیشرفت و یادداشت.
+- [x] Native foundation: شروع/پایان Focus session با موضوع و هدف اختیاری، وقفه و تاریخچه.
+- [ ] ثبت کتاب، مقاله، دوره و کتابخانه منابع.
+- [ ] هدف مطالعه/صفحات، تایمر Pomodoro کامل و استراحت.
 - [ ] گزارش ساعات، جلسات و پیشرفت هفتگی.
-- [ ] کتابخانه منابع و تاریخچه مطالعه.
 - [ ] توسعه آینده: خلاصه‌سازی، فلش‌کارت و مرور فاصله‌دار.
 
 ## PHASE 10 — وظایف و رویدادها
@@ -747,8 +752,8 @@
 | NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Done | مدل‌های Domain و روابط؛ Room/DAO/Repository؛ DataStore برای تنظیمات؛ schema versioning؛ constraints، transactions و تست CRUD/migration/backup boundary |
 | NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | Done | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
 | NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | Done | خواب فقط‌خواندنی از Health Connect با رضایت READ_SLEEP و تاریخچه محلی؛ CRUD عادت و ثبت پیشرفت روزانه؛ یادآور Native با تکرار، Done/Skip/Snooze، اعلان و بازیابی پس از reboot؛ تست timezone/Doze/permission/revocation |
-| NATIVE-07 | Fitness، آب/تغذیه و Study/Focus | P1 | In Progress | برنامه تمرین و ثبت جلسه/تاریخچه؛ ثبت روزانه آب و تغذیه اختیاری؛ جلسات مطالعه/تمرکز با زمان و تاریخچه؛ طراحی مدل، migration، backup/restore coverage، Repository و Compose UI؛ تست timezone/unit/RTL |
-| NATIVE-08 | Tasks، Events و Personal Finance | P1 | Backlog | وظایف/رویدادها، اولویت/تاریخ/یادآور، درآمد/هزینه و تست محاسبات |
+| NATIVE-07 | Fitness، آب/تغذیه و Study/Focus | P1 | Done | Room v2، migration v1→v2، Repository و Wellness Backup codec؛ workout CRUD/session/set؛ hydration/nutrition create/edit/delete؛ focus session/history؛ Compose/Room tests و exact-head CI موفق. Workout-specific reminder و Device QA در backlog جدا باقی‌اند |
+| NATIVE-08 | Tasks، Events و Personal Finance | P1 | In Progress (Draft PR #72) | رویداد/تقویم و درآمد/هزینه با Room v3 و migration v2→v3؛ PR #72 exact-head CI موفق روی base قدیمی؛ پس از ادغام NATIVE-07 باید با main به‌روز، diff بازبینی و CI مجدداً اجرا شود |
 | NATIVE-09 | Trading Planner، Risk، Checklist و Journal | P0 | Backlog | سشن/نماد، قوانین ریسک، ژورنال CRUD، Pending result، تصاویر/یادداشت و تست محاسبات R |
 | NATIVE-10 | MT5 Notification Listener و pipeline | P1 | Backlog | کلید روشن/خاموش Journal در Settings؛ وضعیت و درخواست دسترسی Notification Listener با توضیح و مسیر Settings سیستم؛ parser مستقل، dedup/idempotency، صف پایدار و Needs Review؛ فقط‌خواندنی |
 | NATIVE-11 | Backup/Restore و Import/Export | P0 | Backlog | فرمت نسخه‌دار، validate-before-write، atomic import/rollback، round-trip و corruption tests |
@@ -758,7 +763,7 @@
 | NATIVE-15 | Native Preview و Release Candidate | P1 | Backlog | APK از SHA مشخص، CI سبز، Release Notes/checksum و QA نصب؛ بدون ادعای Production signing |
 
 ### ترتیب اجرا
-NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Room/DataStore → NATIVE-03 onboarding/settings/permissions → NATIVE-05/06 هسته زندگی → NATIVE-09 ترید → NATIVE-07/08 سایر حوزه‌ها → NATIVE-10/11 MT5 و Backup → NATIVE-12/13 گزارش و QA → NATIVE-14/15 حذف WebView و Preview.
+NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Room/DataStore → NATIVE-03 onboarding/settings/permissions → NATIVE-05/06 هسته زندگی → NATIVE-07 fitness/wellness → NATIVE-08 tasks/events/finance → NATIVE-09 ترید → NATIVE-10/11 MT5 و Backup → NATIVE-12/13 گزارش و QA → NATIVE-14/15 حذف WebView و Preview.
 
 ### Definition of Done
 همه جریان‌های اصلی Native؛ داده محلی و Backup/Restore نسخه‌دار و تست‌شده؛ مجوزهای شفاف؛ Unit/DB/UI/Instrumentation tests و CI روی SHA نهایی؛ RTL/accessibility/offline/device QA؛ نبود WebView/JS bridge در runtime؛ مستندات و handoff کامل.
@@ -793,8 +798,8 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 
 #### NATIVE-07.5 — تکمیل چرخه حذف و مدیریت تاریخچه Wellness
 
-- **Priority / Status:** P1 / In Progress
-- **Scope:** تکمیل عملیات حذف برای ست‌های تمرین، جلسات تمرین (فعال و پایان‌یافته) و جلسات تمرکز؛ حفظ رفتار Cascade و جلوگیری از حذف ناخواسته با تأیید UI.
+- **Priority / Status:** P1 / Done
+- **Scope:** تکمیل عملیات حذف برای ست‌های تمرین، جلسات تمرین (فعال و پایان‌یافته) و جلسات تمرکز؛ حفظ رفتار Cascade و جلوگیری از حذف ناخواسته با تأیید UI. PR #71 ادغام شد؛ PR #73 حذف امن برنامه تمرین، آب و تغذیه و ویرایش آب/تغذیه را تکمیل کرد.
 - **Reason:** مدل و Repository حذف جلسه را پشتیبانی می‌کنند، اما UI فعلی برای همه رکوردهای تاریخچه عملیات حذف قابل‌دسترسی ندارد و ست تمرین نیز مسیر حذف Repository/DAO ندارد.
 - **Acceptance criteria:**
   1. حذف ست از DAO تا Repository و Compose UI به‌صورت end-to-end پیاده‌سازی شود.
@@ -805,7 +810,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Affected paths:** `RoomStorage.kt`, `Repositories.kt`, `WellnessRepositories.kt`, `WellnessScreens.kt`, `AppNavigation.kt`, `DataLayerTest.kt`, `WellnessScreensTest.kt`.
 - **Validation:** Android unit/Compose tests، Room persistence/cascade tests، lint، Debug APK، Room schema preflight، privacy guardrails، legacy JS/actionlint CI.
 - **Branch / checkpoint:** `native/native-07-crud-completion`, PR [#71](https://github.com/kian-irani/trader-apk-project/pull/71), based on merged NATIVE-07 main SHA `c5f5ae89e6ebaf5ea83b05a58b4dc795ead3982e`.
-- **Session handoff (2026-12-07):** DAO/repository/UI wiring and Room/Compose tests are committed. PR CI run `47775893494` was still running at handoff; legacy JS/workflow lint passed, Android Debug + Room schema job was in progress. Do not merge until the complete CI matrix passes and review confirms the Compose deletion flows and Room cascade test. If CI fails, fix the root cause on this branch, rerun the full checks, and update this checkpoint.
+- **Completion evidence:** PR #71 merged; Room/Repository cascade tests and Compose confirm/cancel tests passed in the merged main history. PR #73 adds the remaining plan/hydration/nutrition confirmation and edit paths; exact-head Android/Compose, lint, Debug APK, Room preflight, privacy, legacy JS and workflow checks passed.
 
 #### NATIVE-05 — Dashboard امروز، Planner، Calendar view و Checklist
 - **Priority / Status:** P0 / In Progress
@@ -1075,3 +1080,13 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Proposed data:** workout plan/session with exercise/duration/notes; hydration amount with unit normalization; optional nutrition entries with nullable calories/macros; focus session with subject, start/end/duration and interruption count. Store timestamps UTC and display in configured timezone.
 - **Acceptance:** CRUD and date-range history; metric/imperial conversion only when unit is explicit; optional nutrition fields remain nullable; no invented targets or health recommendations; Persian RTL and accessibility; offline persistence; unit, DAO, migration, backup/restore and Compose tests.
 - **Next exact action:** inspect current backup/export architecture and Room migration test harness; design schema v2 plus backup compatibility before writing UI.
+
+
+## Latest handoff — NATIVE-07 wellness completed / NATIVE-08 next (2026-12-07)
+
+- **NATIVE-07:** implementation complete in PR #73; PR #71 already merged. Scope includes Native workout plan/session/set management, hydration logging/editing, optional nutrition entries, focus sessions/history, Room v2, v1→v2 migration and Wellness Backup codec.
+- **Safety/UX:** destructive actions for workout plans, workout sessions/sets, focus sessions, hydration and nutrition require confirmation. Editing hydration/nutrition preserves record identity and original timestamps. Nutrition values remain optional; no target or value is inferred.
+- **Validation:** PR #73 exact-head CI passed Android unit/Compose tests, Android lint, Debug APK, Room schema preflight, Native privacy guardrails, legacy JS regression, workflow consistency and actionlint. No physical-device QA is claimed.
+- **Remaining PHASE 07/08/09 items:** workout-specific reminders, advanced hydration charts/targets, study library/Pomodoro, and physical-device QA remain open; they are not prerequisites for the NATIVE-07 session/foundation scope.
+- **NATIVE-08:** PR #72 is a draft with an exact-head CI pass on its earlier main base. It must be reviewed/rebased or recreated from post-NATIVE-07 main and all required checks rerun before merge.
+- **Next exact action:** merge PR #73 after documentation-inclusive checks pass; verify post-merge main CI and CodeQL; publish an explicitly unsigned Native wellness preview with limitations; then rebase NATIVE-08.

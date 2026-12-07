@@ -29,13 +29,13 @@
 | برنامه روز و چک‌لیست | موجود در کد | رفتار فعلی ثبت و ارزیابی شود |
 | روتین و یادآورها | موجود در کد | پایداری آلارم روی دستگاه واقعی بررسی شود |
 | برنامه هفتگی | نیازمند ممیزی | تکرارها و ویرایش برنامه تست شوند |
-| خواب و بیداری | برنامه‌ریزی‌شده | قابل تنظیم و بدون فرض انجام خودکار |
-| عادت‌ها با ثبت انجام/رد/تعویق | برنامه‌ریزی‌شده | چرخه کامل اقدام |
-| ورزش و تحرک | موجود در کد؛ توسعه تکمیلی باز | کاتالوگ، برنامه هفتگی، ثبت قدرتی/هوازی، تاریخچه، storage نسخه‌بندی‌شده و Backup/Restore در PR #39 ادغام شده‌اند؛ یادآور تمرین و Device QA باز است |
-| مطالعه و یادگیری | برنامه‌ریزی‌شده | هدف و زمان واقعی |
-| آب و تغذیه | برنامه‌ریزی‌شده | یادآوری و ثبت اختیاری، بدون ادعای پزشکی |
-| وظایف و رویدادها | برنامه‌ریزی‌شده | تاریخ، اولویت و یادآور |
-| هزینه‌های شخصی | برنامه‌ریزی‌شده | ثبت و مرور دوره‌ای |
+| خواب و بیداری | Native پیاده‌سازی‌شده؛ Device QA باز | Health Connect فقط‌خواندنی با رضایت READ_SLEEP، واردسازی محلی و یادآورهای Native؛ بدون فرم ثبت خواب دستی |
+| عادت‌ها با ثبت انجام/رد/تعویق | Native پیاده‌سازی‌شده؛ Device QA باز | ایجاد/ویرایش، هدف و واحد قابل تنظیم، ثبت روزانه، بایگانی/فعال‌سازی مجدد و تاریخچه Room |
+| ورزش و تحرک | Native پیاده‌سازی‌شده؛ Device QA و یادآور اختصاصی تمرین باز | برنامه تمرین، ویرایش/فعال‌سازی/حذف امن، جلسه و ست، تاریخچه، Room v2 و Wellness Backup codec؛ PR #71 و #73 مسیرهای حذف/ویرایش را تکمیل می‌کنند |
+| مطالعه و یادگیری | Focus session موجود؛ کتابخانه مطالعه برنامه‌ریزی‌شده | شروع/پایان جلسه تمرکز، موضوع/هدف، تاریخچه و شمارنده وقفه؛ کتابخانه، هدف صفحات و Pomodoro کامل هنوز پیاده‌سازی نشده‌اند |
+| آب و تغذیه | Native پیاده‌سازی‌شده؛ بدون توصیه پزشکی | ثبت و ویرایش/حذف آب؛ ثبت و ویرایش/حذف وعده با کالری/درشت‌مغذی اختیاری؛ هیچ مقدار یا هدفی تخمین زده نمی‌شود |
+| وظایف و رویدادها | برنامه‌ریزی‌شده | NATIVE-08؛ PR #72 پیش‌نویس است و پس از NATIVE-07 باید با main به‌روز و اعتبارسنجی شود |
+| هزینه‌های شخصی | برنامه‌ریزی‌شده | NATIVE-08؛ هنوز در main ادغام نشده است |
 
 ## ترید و MT5
 
@@ -101,8 +101,8 @@
 | Native Compose entry Activity | موجود در main | `NativeMainActivity` launcher است؛ Activity قدیمی WebView non-exported باقی مانده |
 | RTL Theme و Typography tokens | foundation موجود | RTL صریح و dark Material 3 color scheme؛ FontFamily.SansSerif با fallback سیستم؛ فونت اختصاصی هنوز bundle نشده |
 | Navigation | shell موجود | پنج مقصد اصلی + Settings؛ route metadata با سه JUnit test پوشش داده شده |
-| صفحات اصلی محصول | جزئی | Onboarding/Settings/Permission Center در NATIVE-03 پیاده‌سازی و merge شده‌اند؛ Today/Planner/Checklist/Trading/Reports هنوز placeholder هستند |
-| Data layer (Room/DataStore) | پیاده‌سازی و بخشی متصل | NATIVE-04 Done؛ Onboarding/Settings به DataStore متصل‌اند؛ PlannerRepository و Room v1 برای NATIVE-05 آماده‌اند |
+| صفحات اصلی محصول | Native پیاده‌سازی جزئی | Onboarding/Settings/Permission Center، Today/Planner/Checklist، Life/Sleep/Habits و Wellness/Focus در Compose فعال‌اند؛ Trading و Reports هنوز placeholder هستند |
+| Data layer (Room/DataStore) | Native پیاده‌سازی‌شده | Room schema v2 شامل planner، sleep، habits، workouts، hydration، nutrition و focus؛ DataStore برای settings/reminders؛ migration v1→v2 و Wellness Backup codec تست دارند |
 | حذف WebView و assets قدیمی | برنامه‌ریزی‌شده | NATIVE-14؛ تا تکمیل جایگزین‌های Native حذف نمی‌شوند |
 | PR #42 و #23 | بسته، ادغام‌نشده | هیچ‌کدام مقصد ادغام نیستند؛ منطق مستقل فقط پس از بازبینی و تست منتقل می‌شود |
 
@@ -123,10 +123,10 @@
 | Foundation و Design System | تکمیل‌شده در main | NATIVE-02؛ سه JUnit route test و CI موفق |
 | Domain، Room، DataStore و Repository | تکمیل‌شده در main | NATIVE-04؛ schema v1 و Repository tests تأیید شده‌اند |
 | Onboarding، Settings، Permission Center | پیاده‌سازی‌شده؛ CI سبز | NATIVE-03؛ PR #66 merged؛ Device QA هنوز pending |
-| Dashboard، Planner، Calendar و Checklist | پیاده‌سازی شده؛ PR #68 | NATIVE-05؛ exact code-head CI سبز؛ merge/main و device QA pending |
-| Routine، Sleep، Habits و Reminder Engine | برنامه‌ریزی‌شده | NATIVE-06 |
-| Fitness، آب/تغذیه، Study/Focus | برنامه‌ریزی‌شده | NATIVE-07 |
-| Tasks، Events و Finance | برنامه‌ریزی‌شده | NATIVE-08 |
+| Dashboard، Planner، Calendar و Checklist | ادغام‌شده در main | NATIVE-05؛ Compose، Room repository و exact-head/post-merge CI؛ Device QA باقی است |
+| Routine، Sleep، Habits و Reminder Engine | ادغام‌شده در main | NATIVE-06؛ Health Connect opt-in، DataStore reminders، AlarmManager و چرخه Done/Skip/Snooze؛ Device QA باقی است |
+| Fitness، آب/تغذیه، Study/Focus | Native پیاده‌سازی‌شده؛ Device QA و چند توسعه تکمیلی باز | NATIVE-07؛ Room v2، Repository، Compose UI، migration/backup tests، workout CRUD، hydration/nutrition edit/delete و focus history؛ exact-head CI موفق؛ بدون ادعای Device QA |
+| Tasks، Events و Finance | پیش‌نویس؛ هنوز در main ادغام نشده | NATIVE-08؛ PR #72 روی base قدیمی CI سبز دارد؛ پس از ادغام NATIVE-07 باید rebase و CI مجدد انجام شود |
 | Trading، Risk و Journal | برنامه‌ریزی‌شده | NATIVE-09 |
 | MT5 Listener فقط‌خواندنی | برنامه‌ریزی‌شده؛ منطق قبلی نیازمند ممیزی | NATIVE-10 |
 | Backup/Restore و Import/Export | برنامه‌ریزی‌شده | NATIVE-11 |
@@ -136,11 +136,11 @@
 | Native Preview/Release Candidate | برنامه‌ریزی‌شده | NATIVE-15 |
 
 
-## NATIVE-04 implementation checkpoint — pending validation
+## Historical NATIVE-04 implementation checkpoint — superseded
 
 Domain models now cover planner tasks and daily states, sleep records, habits and daily logs, app preferences and read-only trade journal records. Room v1 defines indexed tables and cascading foreign keys for planner status and habit logs. DataStore persists onboarding, timezone, locale, theme, primary symbol, broker offset, enabled modules, auto-journal and notification preferences.
 
-This is an implementation checkpoint on native/native-04-data-layer, not a released feature claim. Exact-head Android/JUnit CI and the generated Room schema JSON must pass/be committed before NATIVE-04 is marked Done. The UI remains placeholder until NATIVE-03/05/06/09.
+This checkpoint predates the merged Native foundation and is retained for audit history only. NATIVE-04 is Done; current Room schema is v2 and current Native UI status is recorded in the table above.
 
 
 ## NATIVE-04 — delivered data foundation
@@ -152,4 +152,4 @@ The initial Native persistence boundary is merged into main and validated by PR 
 
 ## NATIVE-05 — Native dashboard, planner and checklist
 
-PR #68 implements the Today dashboard, Planner and Checklist in Jetpack Compose. The domain scheduling layer handles one-off and weekly tasks, start-date boundaries, daily progress and next-action selection. Planner supports task create/edit/delete, weekly navigation/date picker, optional time/duration/priority and recurrence. Checklist persists per-date status through PlannerRepository. Exact code-head Android tests, Compose UI tests, Android lint, Debug APK and legacy/workflow checks passed on run 47685873245. Physical-device QA and main merge verification remain pending.
+PR #68 is merged. Today dashboard, Planner and Checklist run in Jetpack Compose, backed by PlannerRepository and Room v1. The domain scheduling layer handles one-off and weekly tasks, start-date boundaries, daily progress and next-action selection. Planner supports task create/edit/delete, weekly navigation/date picker, optional time/duration/priority and recurrence. Checklist persists per-date status. Exact-head and post-merge CI passed; physical-device QA remains pending.

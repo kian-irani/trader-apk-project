@@ -21,7 +21,7 @@
   <b>PLAN</b> → <b>REMIND</b> → <b>ACT</b> → <b>RECORD</b> → <b>REVIEW</b> → <b>IMPROVE</b>
 </p>
 
-The product target is a comprehensive **native Android application** with a Persian-first, RTL interface. `main` now launches a Native Jetpack Compose shell with five primary destinations and a Settings route; these screens are still placeholders. The legacy WebView Activity remains non-exported; its assets remain as transition/reference code and will be retired after native feature parity in PHASE 29. Web/PWA is deferred.
+The product target is a comprehensive **native Android application** with a Persian-first, RTL interface. The Native app now includes onboarding/settings, Today and Planner, daily Checklist, sleep and habits, local reminders, workout plans and sessions, hydration and optional nutrition logs, and study/focus sessions. Trading and Reports remain unfinished Native destinations. The legacy WebView Activity remains non-exported; its assets remain transition/reference code until NATIVE-14. Web/PWA is deferred.
 
 > **Project status:** Native product reset approved. There are no active users or operational data, so the Native data model can be designed cleanly without migration from experimental WebView storage. Existing Hybrid code is a reference only; reuse business logic only after audit and tests.
 
@@ -91,7 +91,7 @@ See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](d
 
 ## Development
 
-The approved stack is Kotlin + Jetpack Compose. NATIVE-02 is implemented on main with Gradle Wrapper 8.14.8, Kotlin/Compose 2.3.0, SDK 36, RTL theme and native navigation; product screens and persistence remain future work. See [ADR-0001](docs/adr/ADR-0001-native-android-architecture.md) and [Project Status](docs/PROJECT_STATUS.md). GitHub Actions is the canonical build and validation environment.
+The approved stack is Kotlin + Jetpack Compose. The current Native runtime includes Compose screens backed by Room v2 and DataStore for life planning, routines and wellness. Trading and Reports are not yet implemented. See [ADR-0001](docs/adr/ADR-0001-native-android-architecture.md) and [Project Status](docs/PROJECT_STATUS.md). GitHub Actions is the canonical build and validation environment.
 
 Run the notification parser tests:
 
@@ -147,7 +147,7 @@ Latest legacy Hybrid preview (not Native): [Trader Journal 0.7.0-preview.1](http
 
 ## Native Android migration status
 
-PR #42 and PR #23 are closed without merge. Their Hybrid/WebView and JavaScript changes are reference material only; independently testable business logic may be ported selectively after review. NATIVE-02 is complete on main, but current Compose destinations remain placeholders. No claim of full Native completion or physical-device QA is made.
+PR #42 and PR #23 are closed without merge. Their Hybrid/WebView and JavaScript changes are reference material only; independently testable business logic may be ported selectively after review. NATIVE-02 through NATIVE-06 are merged; NATIVE-07 wellness CRUD completion is in PR #73 with exact-head Android and legacy workflow checks passing. Trading, MT5 ingestion, full backup/restore, analytics and WebView retirement remain future milestones. No claim of full Native completion or physical-device QA is made.
 
 
 ## Reliable long-running development workflow
