@@ -1284,3 +1284,20 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - In progress: NATIVE-13 accessibility localized progress semantics (PR #120). Validate exact PR head `457fb6ea968228870ac3d5540d3842d97647ad07`; no merge until all required checks pass.
 - Next parallel work: continue NATIVE-10 consent/revocation/review lifecycle and NATIVE-13 accessibility/security audits on separate branches with disjoint paths. Keep Manifest, Room schema, app container, settings and navigation changes serialized.
 - Never enable `MtListener` before complete explicit opt-in, permission lifecycle/revocation, structured parsing, deduplication, redaction/retention and review/edit/delete UX.
+
+## NATIVE-10-EDIT-01 — Pending inbox review/edit state transitions
+
+- [ ] **Priority: P1 — implement and validate repository-level correction/review operations.** Only a PENDING inbox row may be edited or transitioned to REVIEWED; repeated actions and edits to non-pending rows must return false without changing data.
+- **Acceptance:** (1) DAO updates are conditional on reviewState = 'PENDING'; (2) edited fields are validated for ticket identifiers, symbol, side, finite positive volume/price, timestamp, SL/TP ordering and currency; (3) symbol/currency normalization is locale-stable; (4) invalid edits preserve the original pending row; (5) successful edit atomically persists corrected structured fields and closes review state; (6) mark-reviewed is idempotent; (7) tests cover success, invalid input and repeated transitions; (8) MtListener remains disabled and no raw notification text is persisted.
+- **Files:** app/src/main/java/ir/trader/journal/data/local/RoomStorage.kt, app/src/main/java/ir/trader/journal/data/repository/Mt5NotificationInboxRepository.kt, app/src/test/java/ir/trader/journal/data/Mt5NotificationInboxRepositoryTest.kt.
+- **Dependencies:** Existing NATIVE-10 parser/inbox schema v4; no schema change intended. Verify all DAO callers after replacing the previous generic review-state API.
+- **Validation:** focused Mt5NotificationInboxRepositoryTest, Android testDebugUnitTest, lint and assembleDebug, Room schema check, CodeQL, docs link check, Dependency Review and artwork export on exact PR head. Any failure remains open until root cause is fixed and exact-head checks pass.
+- **Safety boundary:** repository support only; this task does not complete consent/revocation/UI/retention lifecycle and does not authorize enabling notification listener access.
+
+
+## Latest execution handoff — 2026-12-07
+
+- PR #119 merged at 9b5268d9f5e3de625e3b9e9c328abcead3616c3c; transaction-consistent Wellness export only.
+- PR #121 merged at 454839e6b60556f60fa87f9de412a1465a63c912; documentation synchronization and exact-head checks passed.
+- PR #120 accessibility test fix is committed at 6716e79ca15faa49feb8d2fa04b619246fef07e2; exact-head CI and CodeQL remain in progress.
+- NATIVE-10-EDIT-01 implementation is being validated on a clean branch based on the latest main. Listener remains disabled; consent/revocation and UI lifecycle are still incomplete.
