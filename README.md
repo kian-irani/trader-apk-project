@@ -210,7 +210,8 @@ Before Native activation, the project requires explicit Notification Access cons
 | [Reading guide](Reading.md) | Recommended contributor and user reading order |
 | [Documentation index](docs/README.md) | Full user, developer and repository guides |
 | [Brand guide](docs/BRAND.md) | Product identity and visual system |
-| [Routine planner](docs/ROUTINE-PLANNER.md) | Planning inputs and current schedule boundaries |\n| [MetaTrader logging](docs/METATRADER-LOGGING.md) | Current disabled state and future read-only design |
+| [Routine planner](docs/ROUTINE-PLANNER.md) | Planning inputs and current schedule boundaries |
+| [MetaTrader logging](docs/METATRADER-LOGGING.md) | Current disabled state and future read-only design |
 | [Repository settings](docs/REPO-SETTINGS.md) | GitHub metadata and owner-only actions |
 | [Repository profile](docs/REPOSITORY_PROFILE.md) | Prepared GitHub description, topics and social-preview handoff |
 
