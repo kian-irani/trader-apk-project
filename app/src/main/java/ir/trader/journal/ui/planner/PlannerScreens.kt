@@ -2,6 +2,8 @@ package ir.trader.journal.ui.planner
 
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Alignment
+import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,6 +36,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.domain.model.DailyTaskState
+import ir.trader.journal.ui.dashboard.DailyProgressRing
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.domain.scheduling.nextPlannerTask
@@ -79,14 +82,20 @@ fun TodayScreen(
         Text(dateLabel, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (isLoading) Text("در حال بارگذاری اطلاعات روز…", color = MaterialTheme.colorScheme.onSurfaceVariant)
         Card {
-            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("پیشرفت امروز", style = MaterialTheme.typography.titleMedium)
-                Text("${summary.completed} از ${summary.total} فعالیت انجام شده")
-                LinearProgressIndicator(
-                    progress = { summary.progressPercent / 100f },
-                    modifier = Modifier.fillMaxWidth().testTag("today_progress"),
-                )
-                Text("شروع‌شده: ${summary.started}  •  ردشده: ${summary.skipped}", style = MaterialTheme.typography.bodySmall)
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                DailyProgressRing(progressPercent = summary.progressPercent)
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text("پیشرفت امروز", style = MaterialTheme.typography.titleMedium)
+                    Text("${summary.completed} از ${summary.total} فعالیت انجام شده")
+                    Text("شروع‌شده: ${summary.started}  •  ردشده: ${summary.skipped}", style = MaterialTheme.typography.bodySmall)
+                }
             }
         }
         Card {
