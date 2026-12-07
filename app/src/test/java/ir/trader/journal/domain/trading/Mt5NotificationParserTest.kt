@@ -49,4 +49,36 @@ class Mt5NotificationParserTest {
         assertNull(Mt5NotificationParser.parse("'123456': order #987 buy 0.1 XAUUSD at 0", 1_800_000_000_000L))
         assertNull(Mt5NotificationParser.parse("'123456': order #987 buy 0.1 XAUUSD at 2650", 0))
     }
+    @Test fun rejectsDirectionallyInvalidOrMalformedOptionalRiskFields() {
+        assertNull(Mt5NotificationParser.parse(
+            "'123456': order #987 buy 0.10 XAUUSD at 2650.50 sl: 2660.00",
+            1_800_000_000_000L,
+        ))
+        assertNull(Mt5NotificationParser.parse(
+            "'123456': order #987 sell 0.10 XAUUSD at 2650.50 tp: 2660.00",
+            1_800_000_000_000L,
+        ))
+        assertNull(Mt5NotificationParser.parse(
+            "'123456': order #987 buy 0.10 XAUUSD at 2650.50 sl: unknown",
+            1_800_000_000_000L,
+        ))
+        assertNull(Mt5NotificationParser.parse(
+            "'123456': order #987 buy 0.10 XAUUSD at 2650.50 sl: 2640.00 sl: 2630.00",
+            1_800_000_000_000L,
+        ))
+    }
+
+    @Test fun rejectsSymbolsOutsideNativeTradeModelAndDoesNotGuessProfitCurrency() {
+        assertNull(Mt5NotificationParser.parse(
+            "'123456': deal #987 buy 0.10 THIS_SYMBOL_IS_TOO_LONG at 2650.50",
+            1_800_000_000_000L,
+        ))
+        val event = Mt5NotificationParser.parse(
+            "'123456': deal #987 buy 0.10 XAUUSD at 2650.50 profit: 3.00 done",
+            1_800_000_000_000L,
+        )!!
+        assertEquals(3.0, event.profit!!, 0.000001)
+        assertNull(event.profitCurrency)
+    }
+
 }
