@@ -6,10 +6,8 @@
 - [ ] **NATIVE-10.5 — Physical-device permission lifecycle QA.** Verify real notification access grant, revoke, app restart, consent revoke and no-capture behavior after either gate is disabled.
 - [ ] **NATIVE-11.4 — SAF file import/export and crash-safe restore journal.** Add durable restore journal and recovery after process death; keep current two-store rollback tests.
 - [ ] **NATIVE-12.1 — Native trading reports UI.** PR #141 introduces period filters, P/L and risk metrics, symbol breakdown and Compose empty/populated tests; exact-head CI and product UX review remain.
-  - Scope: add Robolectric coverage for exact listener-component detection in Android's enabled-listener setting, unrelated/multiple listener entries, revoked/empty access, and opening the system notification-listener settings screen; add DataStore persistence coverage proving the independent in-app auto-journal consent survives repository recreation and can be revoked.
-  - Acceptance: Android access and in-app consent remain separate gates; a revoked Android grant is reported as disabled; a revoked in-app consent remains disabled after repository recreation; no test assumes that notification access is granted by default.
-  - Files: `app/src/test/java/ir/trader/journal/ui/onboarding/NotificationListenerAccessTest.kt`, `app/src/test/java/ir/trader/journal/data/settings/AppSettingsRepositoryTest.kt`, and only if needed `scripts/validate-native-safety.py`.
-  - Validation: targeted Robolectric tests, `testDebugUnitTest`, `lintDebug`, exact-head Android CI and CodeQL. Physical-device permission/revocation/restart QA remains a separate device-only acceptance gate and must not be marked complete from Robolectric.
+  - Device acceptance: grant Android Notification Access, enable in-app auto-journal consent, receive an MT5 notification, revoke each gate independently, force-stop/restart the app and confirm capture remains disabled whenever either gate is off.
+  - Evidence: record Android version, MT5 package, permission state before/after, app restart result and whether any new inbox row was created. Do not use real account credentials or expose private notification content in test artifacts.
 
 
 
