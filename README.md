@@ -14,6 +14,7 @@
 [![Stars](https://img.shields.io/github/stars/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/stargazers)
 [![Issues](https://img.shields.io/github/issues/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/issues)
 [![Last commit](https://img.shields.io/github/last-commit/kian-irani/trader-apk-project/main?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/commits/main)
+![Native APK](https://img.shields.io/badge/Native%20APK-not%20published-lightgrey?style=for-the-badge)
 [![CodeQL](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml)
 
 **[English](README.md) · [فارسی](README.fa.md)**
@@ -142,6 +143,21 @@ flowchart LR
 
 There is currently **no published Native Android preview**. A future Native preview will be clearly labelled as a Debug/test build unless production signing is explicitly documented. No production-signed APK or Play Store release is claimed.
 
+### Quick start for users
+
+1. Open [GitHub Releases](https://github.com/kian-irani/trader-apk-project/releases).
+2. Install only a release explicitly labelled **Native Preview**.
+3. Review the release notes and SHA-256 checksum before installation.
+4. Grant Android permissions only when enabling the feature that needs them.
+
+### System requirements
+
+| Target | Requirement | Status |
+|---|---|---|
+| Android | Android 8.0 / API 26 or newer | Supported minimum in build configuration |
+| Build environment | JDK 17 · Android SDK 36 | Required to build from source |
+| Desktop | No desktop client | Not implemented | 
+
 ### Build from source
 
 Requirements: JDK 17, Android SDK Platform 36 and the committed Gradle Wrapper.
@@ -169,6 +185,12 @@ scripts/             Validation and artwork export scripts
 .github/workflows/   CI, security, Pages and release automation
 web/                 Legacy web/PWA reference; not the Native runtime
 ```
+
+## MetaTrader notification logging
+
+**Not active in the current Native build.** The legacy `MtListener.java` filters MetaTrader package names and a narrow quoted-ticket notification pattern, then queues text in SharedPreferences. The manifest keeps the listener disabled. This legacy pattern is not a supported-format guarantee.
+
+Before Native activation, the project requires explicit Notification Access consent, conservative tested parsing, durable idempotent Room queueing, and a user review/edit/discard flow. Notification text can contain sensitive trading data; no broker credentials or order execution are involved. See [METATRADER-LOGGING.md](docs/METATRADER-LOGGING.md).
 
 ## Documentation
 
