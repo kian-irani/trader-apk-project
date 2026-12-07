@@ -10,7 +10,7 @@ FILES = [
     "docs/README.md", "docs/BRAND.md", "docs/PLAN.md", "docs/MASTER_ROADMAP.md",
     "docs/STATUS.md", "docs/PROJECT_STATUS.md", "docs/FEATURES.md",
     "docs/ARCHITECTURE.md", "docs/BUILD_AND_TEST.md", "docs/PRODUCT_SCOPE.md",
-    "docs/INSTALL.md", "docs/USER-GUIDE.md", "docs/METATRADER-LOGGING.md",
+    "docs/INSTALL.md", "docs/USER-GUIDE.md", "docs/ROUTINE-PLANNER.md", "docs/METATRADER-LOGGING.md",
     "docs/FAQ.md", "docs/TROUBLESHOOTING.md", "docs/BUILDING.md",
     "docs/TRANSLATIONS.md", "docs/SCREENSHOTS.md", "docs/REPO-SETTINGS.md",
     "docs/REPOSITORY_PROFILE.md", "docs/PROFILE-README-SNIPPET.md",
