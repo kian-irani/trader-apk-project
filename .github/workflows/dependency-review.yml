@@ -13,7 +13,23 @@ jobs:
     name: Review dependency changes
     runs-on: ubuntu-latest
     steps:
+      - name: Check whether GitHub Dependency Graph is enabled
+        id: graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          status=$(curl -sS -o /tmp/dependency-sbom.json -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/dependency-graph/sbom")
+          if [ "$status" = "200" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Dependency Review skipped (HTTP $status). Enable Dependency Graph under repository Settings → Security & analysis to activate this check."
+          fi
       - uses: actions/checkout@v5
       - uses: actions/dependency-review-action@v4
+        if: steps.graph.outputs.enabled == 'true'
         with:
           fail-on-severity: high
