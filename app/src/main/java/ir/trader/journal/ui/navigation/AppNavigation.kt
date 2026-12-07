@@ -40,12 +40,19 @@ import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.domain.model.Reminder
+import ir.trader.journal.domain.model.WorkoutPlan
+import ir.trader.journal.domain.model.WorkoutSession
+import ir.trader.journal.domain.model.ExerciseSet
+import ir.trader.journal.domain.model.HydrationEntry
+import ir.trader.journal.domain.model.NutritionEntry
+import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.ui.onboarding.OnboardingScreen
 import ir.trader.journal.ui.onboarding.SettingsScreen
 import ir.trader.journal.ui.life.LifeScreen
 import ir.trader.journal.ui.planner.ChecklistScreen
 import ir.trader.journal.ui.planner.PlannerScreen
 import ir.trader.journal.ui.planner.TodayScreen
+import ir.trader.journal.ui.wellness.WellnessScreen
 import ir.trader.journal.reminders.ReminderAlarmScheduler
 import java.time.LocalDate
 import java.time.LocalTime
@@ -88,6 +95,28 @@ fun AppNavigation(container: TraderAppContainer) {
             runCatching { ReminderAlarmScheduler.scheduleNext(appContext) }
         }
     }
+    val wellnessStart = remember(today, zoneId) { today.minusDays(30).atStartOfDay(zoneId).toInstant().toEpochMilli() }
+    val wellnessEnd = remember(today, zoneId) { today.plusDays(1).atStartOfDay(zoneId).toInstant().toEpochMilli() }
+    val workoutPlansFlow = remember(container) { container.workoutRepository.observePlans(includeInactive = true) }
+    val workoutPlans by workoutPlansFlow.collectAsState(initial = null as List<WorkoutPlan>?)
+    val workoutSessionsFlow = remember(container, wellnessStart, wellnessEnd) {
+        container.workoutRepository.observeSessions(wellnessStart, wellnessEnd)
+    }
+    val workoutSessions by workoutSessionsFlow.collectAsState(initial = null as List<WorkoutSession>?)
+    val exerciseSetsFlow = remember(container) { container.workoutRepository.observeAllSets() }
+    val exerciseSets by exerciseSetsFlow.collectAsState(initial = null as List<ExerciseSet>?)
+    val hydrationFlow = remember(container, wellnessStart, wellnessEnd) {
+        container.hydrationRepository.observeEntries(wellnessStart, wellnessEnd)
+    }
+    val hydrationEntries by hydrationFlow.collectAsState(initial = null as List<HydrationEntry>?)
+    val nutritionFlow = remember(container, wellnessStart, wellnessEnd) {
+        container.nutritionRepository.observeEntries(wellnessStart, wellnessEnd)
+    }
+    val nutritionEntries by nutritionFlow.collectAsState(initial = null as List<NutritionEntry>?)
+    val focusFlow = remember(container, wellnessStart, wellnessEnd) {
+        container.focusRepository.observeSessions(wellnessStart, wellnessEnd)
+    }
+    val focusSessions by focusFlow.collectAsState(initial = null as List<FocusSession>?)
     val currentMinuteOfDay = LocalTime.now(zoneId).toSecondOfDay() / 60
 
     LaunchedEffect(settings.hasCompletedOnboarding, current) {
@@ -178,6 +207,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     isLoading = tasks == null || todayStatuses == null,
                     onOpenPlanner = { navController.navigate(AppDestination.PLANNER.route) },
                     onOpenLife = { navController.navigate(AppDestination.LIFE.route) },
+                    onOpenWellness = { navController.navigate(AppDestination.FITNESS.route) },
                 )
             }
             composable(AppDestination.LIFE.route) {
@@ -204,6 +234,28 @@ fun AppNavigation(container: TraderAppContainer) {
                     isLoading = sleepRecords == null || habits == null || todayLogs == null || reminders == null,
                 )
             }
+            composable(AppDestination.FITNESS.route) {
+                WellnessScreen(
+                    workoutPlans = workoutPlans.orEmpty(),
+                    workoutSessions = workoutSessions.orEmpty(),
+                    exerciseSets = exerciseSets.orEmpty(),
+                    hydrationEntries = hydrationEntries.orEmpty(),
+                    nutritionEntries = nutritionEntries.orEmpty(),
+                    focusSessions = focusSessions.orEmpty(),
+                    timezoneId = settings.timezoneId,
+                    isLoading = workoutPlans == null || workoutSessions == null || exerciseSets == null ||
+                        hydrationEntries == null || nutritionEntries == null || focusSessions == null,
+                    onSaveWorkoutPlan = { plan -> container.workoutRepository.savePlan(plan) },
+                    onDeleteWorkoutPlan = { id -> container.workoutRepository.deletePlan(id) },
+                    onSaveWorkoutSession = { session -> container.workoutRepository.saveSession(session) },
+                    onSaveExerciseSet = { set -> container.workoutRepository.saveSet(set) },
+                    onSaveHydration = { entry -> container.hydrationRepository.saveEntry(entry) },
+                    onDeleteHydration = { id -> container.hydrationRepository.deleteEntry(id) },
+                    onSaveNutrition = { entry -> container.nutritionRepository.saveEntry(entry) },
+                    onDeleteNutrition = { id -> container.nutritionRepository.deleteEntry(id) },
+                    onSaveFocusSession = { session -> container.focusRepository.saveSession(session) },
+                )
+            }
             composable(AppDestination.PLANNER.route) {
                 PlannerScreen(
                     tasks = tasks.orEmpty(),
@@ -227,7 +279,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     isLoading = tasks == null || selectedStatuses == null,
                 )
             }
-            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST - AppDestination.LIFE).forEach { destination ->
+            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST - AppDestination.LIFE - AppDestination.FITNESS).forEach { destination ->
                 composable(destination.route) {
                     DestinationPlaceholder(
                         destination = destination,
@@ -263,6 +315,7 @@ private fun DestinationPlaceholder(
                 AppDestination.PLANNER -> "برنامه‌ریز بومی در NATIVE-05 پیاده‌سازی می‌شود."
                 AppDestination.CHECKLIST -> "چک‌لیست و ذخیره‌سازی در NATIVE-05 پیاده‌سازی می‌شوند."
                 AppDestination.LIFE -> "ثبت خواب و پیگیری عادت‌ها"
+                AppDestination.FITNESS -> "ورزش، آب، تغذیه و تمرکز"
                 AppDestination.TRADING -> "برنامه‌ریز و ژورنال ترید در NATIVE-09 پیاده‌سازی می‌شوند."
                 AppDestination.REPORTS -> "گزارش‌ها و تحلیل‌ها در NATIVE-12 پیاده‌سازی می‌شوند."
                 AppDestination.SETTINGS -> "تنظیمات برنامه"

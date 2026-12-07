@@ -35,3 +35,29 @@ interface ReminderRepository {
     suspend fun deleteReminder(reminderId: String)
     suspend fun saveLog(log: ReminderLog)
 }
+interface WorkoutRepository {
+    fun observePlans(includeInactive: Boolean = false): Flow<List<WorkoutPlan>>
+    fun observeSessions(startEpochMillis: Long, endEpochMillis: Long): Flow<List<WorkoutSession>>
+    fun observeSets(sessionId: String): Flow<List<ExerciseSet>>
+    fun observeAllSets(): Flow<List<ExerciseSet>>
+    suspend fun savePlan(plan: WorkoutPlan)
+    suspend fun saveSession(session: WorkoutSession)
+    suspend fun saveSet(set: ExerciseSet)
+    suspend fun deletePlan(planId: String)
+    suspend fun deleteSession(sessionId: String)
+}
+interface HydrationRepository {
+    fun observeEntries(startEpochMillis: Long, endEpochMillis: Long): Flow<List<HydrationEntry>>
+    suspend fun saveEntry(entry: HydrationEntry)
+    suspend fun deleteEntry(entryId: String)
+}
+interface NutritionRepository {
+    fun observeEntries(startEpochMillis: Long, endEpochMillis: Long): Flow<List<NutritionEntry>>
+    suspend fun saveEntry(entry: NutritionEntry)
+    suspend fun deleteEntry(entryId: String)
+}
+interface FocusRepository {
+    fun observeSessions(startEpochMillis: Long, endEpochMillis: Long): Flow<List<FocusSession>>
+    suspend fun saveSession(session: FocusSession)
+    suspend fun deleteSession(sessionId: String)
+}

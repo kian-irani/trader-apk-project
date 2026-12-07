@@ -10,6 +10,7 @@ enum class AppDestination(
     PLANNER("planner", "برنامه", "▦"),
     CHECKLIST("checklist", "چک‌لیست", "✓"),
     LIFE("life", "سلامت", "♡"),
+    FITNESS("fitness", "ورزش و تمرکز", "◉"),
     TRADING("trading", "ترید", "↗"),
     REPORTS("reports", "گزارش", "▤"),
     SETTINGS("settings", "تنظیمات", "⚙");

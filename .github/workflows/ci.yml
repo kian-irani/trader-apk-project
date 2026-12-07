@@ -39,6 +39,14 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
       - name: Run unit tests, Android lint and assemble Debug APK
         run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace
+      - name: Upload generated Room schema snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Room-Schema-Snapshots
+          path: app/schemas/**/*.json
+          if-no-files-found: warn
+          retention-days: 7
       - name: Upload Android unit test report
         if: always()
         uses: actions/upload-artifact@v4

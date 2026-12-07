@@ -747,7 +747,7 @@
 | NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Done | مدل‌های Domain و روابط؛ Room/DAO/Repository؛ DataStore برای تنظیمات؛ schema versioning؛ constraints، transactions و تست CRUD/migration/backup boundary |
 | NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | Done | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
 | NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | Done | خواب فقط‌خواندنی از Health Connect با رضایت READ_SLEEP و تاریخچه محلی؛ CRUD عادت و ثبت پیشرفت روزانه؛ یادآور Native با تکرار، Done/Skip/Snooze، اعلان و بازیابی پس از reboot؛ تست timezone/Doze/permission/revocation |
-| NATIVE-07 | Fitness، آب/تغذیه و Study/Focus | P1 | Backlog | برنامه و ثبت جلسه، تاریخچه، ثبت اختیاری آب/تغذیه و مطالعه/تمرکز |
+| NATIVE-07 | Fitness، آب/تغذیه و Study/Focus | P1 | In Progress | برنامه تمرین و ثبت جلسه/تاریخچه؛ ثبت روزانه آب و تغذیه اختیاری؛ جلسات مطالعه/تمرکز با زمان و تاریخچه؛ طراحی مدل، migration، backup/restore coverage، Repository و Compose UI؛ تست timezone/unit/RTL |
 | NATIVE-08 | Tasks، Events و Personal Finance | P1 | Backlog | وظایف/رویدادها، اولویت/تاریخ/یادآور، درآمد/هزینه و تست محاسبات |
 | NATIVE-09 | Trading Planner، Risk، Checklist و Journal | P0 | Backlog | سشن/نماد، قوانین ریسک، ژورنال CRUD، Pending result، تصاویر/یادداشت و تست محاسبات R |
 | NATIVE-10 | MT5 Notification Listener و pipeline | P1 | Backlog | کلید روشن/خاموش Journal در Settings؛ وضعیت و درخواست دسترسی Notification Listener با توضیح و مسیر Settings سیستم؛ parser مستقل، dedup/idempotency، صف پایدار و Needs Review؛ فقط‌خواندنی |
@@ -1048,3 +1048,14 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Post-merge verification:** main CI passed after rerun on the latest main documentation commit; both CodeQL analyses passed.
 - **Device QA / owner actions:** Health Connect provider/permission flow and revocation, actual notification delivery, Doze timing, reboot recovery, RTL, scrolling, accessibility and persistence must still be verified on the physical Android phone. Configure a public privacy policy URL in Play Console before production Health Connect release. Main branch protection remains owner action.
 - **Next milestone:** NATIVE-07 — Fitness, water/nutrition and Study/Focus. Keep legacy WebView as reference only; no new product feature work there.
+
+
+## Latest handoff — NATIVE-06 complete / NATIVE-07 in progress (2026-12-07)
+
+- **NATIVE-06:** PR #69 merged. Exact-head Android/Compose tests, Android lint, Debug APK, Room schema preflight, Native privacy guards and legacy JS/workflow lint passed. Post-merge main CI and both CodeQL analyses passed. Physical-device QA remains owner action.
+- **NATIVE-07 branch:** `native/native-07-fitness-focus`, based on latest verified main.
+- **Scope:** Native workout planning/session history; optional daily hydration and nutrition entries; study/focus sessions and history. No coaching, medical claims or inferred nutrition targets.
+- **Architecture gate:** existing Room schema is v1. Before adding structured tables, design a reviewed v2 migration and explicit backup/restore format coverage. Never hand-edit Room schema JSON; generate it from Room and verify migration preserves every v1 table/row.
+- **Proposed data:** workout plan/session with exercise/duration/notes; hydration amount with unit normalization; optional nutrition entries with nullable calories/macros; focus session with subject, start/end/duration and interruption count. Store timestamps UTC and display in configured timezone.
+- **Acceptance:** CRUD and date-range history; metric/imperial conversion only when unit is explicit; optional nutrition fields remain nullable; no invented targets or health recommendations; Persian RTL and accessibility; offline persistence; unit, DAO, migration, backup/restore and Compose tests.
+- **Next exact action:** inspect current backup/export architecture and Room migration test harness; design schema v2 plus backup compatibility before writing UI.
