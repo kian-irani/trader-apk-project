@@ -16,7 +16,7 @@
 [![ستاره‌ها](https://img.shields.io/github/stars/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/stargazers)
 [![Issues](https://img.shields.io/github/issues/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/issues)
 [![آخرین Commit](https://img.shields.io/github/last-commit/kian-irani/trader-apk-project/main?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/commits/main)
-![APK Native](https://img.shields.io/badge/Native%20APK-not%20published-lightgrey?style=for-the-badge)
+![پیش‌نمایش Native](https://img.shields.io/badge/Native%20Preview-Wellness%20only-2EA043?style=for-the-badge)
 [![CodeQL](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml)
 
 **[English](README.md) · [فارسی](README.fa.md)**
@@ -44,7 +44,7 @@
 <p align="center"><b>برنامه‌ریزی ← یادآوری ← اقدام ← ثبت ← بازبینی ← بهبود</b></p>
 
 > **وضعیت پروژه — ۱۷ آذر ۱۴۰۵ / ۸ دسامبر ۲۰۲۶**  
-> NATIVE-01 تا NATIVE-09 در main ادغام شده‌اند. NATIVE-10 اکنون دریافت اختیاری اعلان‌های MT5، رضایت مستقل داخل برنامه، صف بازبینی، ویرایش/حذف، تاریخچه و واردسازی صریح و تراکنشی رویداد تأییدشده به معامله را دارد (PRهای #127، #130 و #136). تست End-to-End اعطای/لغو مجوز، راه‌اندازی مجدد و QA گوشی واقعی باقی است. زیرساخت Backup در NATIVE-11 ادغام شده و PR #137 هماهنگ‌سازی Restore رمزگذاری‌شده Room و DataStore را پیش می‌برد؛ SAF، بازیابی مقاوم در برابر بسته‌شدن ناگهانی فرایند، رابط کاربری Restore و QA دستگاه باز هستند. هنوز APK امضاشده تولیدی یا QA گوشی واقعی تأیید نشده است.
+> NATIVE-01 تا NATIVE-09 در main ادغام شده‌اند. NATIVE-10 اکنون دریافت اختیاری اعلان‌های MT5، رضایت مستقل داخل برنامه، صف بازبینی، ویرایش/حذف، تاریخچه و واردسازی صریح و تراکنشی رویداد تأییدشده به معامله را دارد (PRهای #127، #130 و #136). PR #139 تست‌های Robolectric برای تشخیص دقیق دسترسی Listener، لغو مجوز، بازکردن تنظیمات سیستم و ماندگاری/لغو رضایت داخل برنامه را اضافه کرده و همه بررسی‌های آن موفق شده‌اند؛ تست End-to-End چرخه واقعی مجوز و QA گوشی واقعی باقی است. زیرساخت Backup در NATIVE-11 ادغام شده و PR #137 هماهنگ‌سازی Restore رمزگذاری‌شده Room و DataStore را پیش می‌برد؛ SAF، journal بازیابی crash، رابط Restore و QA دستگاه باز هستند. فقط پیش‌نمایش محدود Wellness از فاز ۰۷ به‌صورت Debug منتشر شده؛ این نسخه محصول کامل یا APK امضاشده تولیدی نیست.
 
 ## امکانات پیاده‌سازی‌شده در نسخه Native
 
@@ -135,11 +135,11 @@ flowchart TD
 
 | پلتفرم | فایل | توضیح |
 |---|---|---|
-| Android Native | هنوز منتشر نشده | در حال حاضر APK عمومی Native نداریم |
+| Android Native | [v0.7.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.2) | APK آزمایشی Debug فقط برای Wellness فاز ۰۷؛ نه محصول کامل |
 | پیش‌نمایش قدیمی اندروید | [صفحه Releases](https://github.com/kian-irani/trader-apk-project/releases) | نسخه‌های Legacy مبتنی بر Hybrid/WebView؛ نه اپ Native فعلی |
 | دسکتاپ | موجود نیست | نسخه دسکتاپ پیاده‌سازی نشده است |
 
-در حال حاضر **نسخه Native Preview منتشر نشده است**. نسخه آزمایشی آینده تا زمانی که امضای تولیدی آن صریحاً اعلام نشده باشد، به‌عنوان Debug/Test معرفی می‌شود. انتشار تولیدی امضاشده یا انتشار در فروشگاه‌ها ادعا نمی‌شود.
+یک **پیش‌نمایش محدود Native برای Wellness فاز ۰۷** به‌صورت APK آزمایشی Debug منتشر شده است. این نسخه شامل محصول کامل، ژورنال MT5 یا Backup/Restore یکپارچه نیست. APK امضاشده تولیدی یا انتشار در فروشگاه‌ها ادعا نمی‌شود.
 
 ### شروع سریع برای کاربران
 
