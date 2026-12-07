@@ -4,6 +4,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import ir.trader.journal.domain.model.Habit
@@ -27,8 +28,7 @@ class LifeScreensTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun sleepFormValidatesAndPersistsUtcInstants() {
-        var saved: SleepRecord? = null
+    fun sleepTrackingUsesHealthConnectInsteadOfManualEntry() {
         composeRule.setContent {
             TraderJournalTheme {
                 LifeScreen(
@@ -36,7 +36,7 @@ class LifeScreensTest {
                     habits = emptyList(),
                     todayLogs = emptyList(),
                     timezoneId = "Asia/Tehran",
-                    onSaveSleep = { saved = it },
+                    onSaveSleep = {},
                     onDeleteSleep = {},
                     onSaveHabit = {},
                     onSaveHabitLog = {},
@@ -44,21 +44,11 @@ class LifeScreensTest {
             }
         }
 
-        composeRule.onNodeWithTag("sleep_date").performTextClearance()
-        composeRule.onNodeWithTag("sleep_date").performTextInput("2026-12-06")
-        composeRule.onNodeWithTag("sleep_bedtime").performTextClearance()
-        composeRule.onNodeWithTag("sleep_bedtime").performTextInput("23:00")
-        composeRule.onNodeWithTag("sleep_wake_date").performTextClearance()
-        composeRule.onNodeWithTag("sleep_wake_date").performTextInput("2026-12-07")
-        composeRule.onNodeWithTag("sleep_wake_time").performTextClearance()
-        composeRule.onNodeWithTag("sleep_wake_time").performTextInput("07:00")
-        composeRule.onNodeWithTag("sleep_save").performClick()
-
-        composeRule.runOnIdle {
-            assertNotNull(saved)
-            assertEquals(480L, saved!!.durationMinutes)
-            assertEquals(3, saved!!.quality ?: 0)
-        }
+        composeRule.onNodeWithText("ثبت خودکار خواب").fetchSemanticsNode()
+        composeRule.onNodeWithText(
+            "اطلاعات خواب از برنامه‌های سلامت متصل به Health Connect خوانده می‌شود؛ ثبت دستی خواب در این بخش انجام نمی‌شود.",
+        ).fetchSemanticsNode()
+        composeRule.onNodeWithTag("sleep_date").assertDoesNotExist()
     }
 
     @Test
