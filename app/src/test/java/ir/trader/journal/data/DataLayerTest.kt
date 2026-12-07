@@ -100,6 +100,48 @@ class DataLayerTest {
         }
     }
 
+    @Test fun reminderBackupSnapshotRoundTripsAndRejectsOrphanLogsBeforeMutation() = runBlocking {
+        val directory = Files.createTempDirectory("trader-reminders-backup-test").toFile()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            val store = PreferenceDataStoreFactory.create(
+                scope = scope,
+                produceFile = { File(directory, "reminders.preferences_pb") },
+            )
+            val repository = DataStoreReminderRepository(store)
+            val reminder = Reminder(
+                id = "water-backup",
+                title = "آب خوردن",
+                hour = 8,
+                minute = 30,
+                daysMask = 127,
+                createdAtEpochMillis = 10L,
+                updatedAtEpochMillis = 10L,
+            )
+            val log = ReminderLog("water-backup", 20_000L, ReminderOutcome.DONE, updatedAtEpochMillis = 11L)
+            repository.saveReminder(reminder)
+            repository.saveLog(log)
+            val snapshot = repository.exportBackupSnapshot()
+            assertEquals(listOf(reminder), snapshot.reminders)
+            assertEquals(listOf(log), snapshot.logs)
+
+            repository.deleteReminder(reminder.id)
+            repository.restoreBackupSnapshot(snapshot)
+            assertEquals(listOf(reminder), repository.observeReminders().first())
+            assertEquals(listOf(log), repository.observeLogs().first())
+
+            val invalid = snapshot.copy(
+                logs = listOf(ReminderLog("missing-reminder", 20_001L, ReminderOutcome.SKIPPED, updatedAtEpochMillis = 12L)),
+            )
+            assertTrue(runCatching { repository.restoreBackupSnapshot(invalid) }.isFailure)
+            assertEquals(listOf(reminder), repository.observeReminders().first())
+            assertEquals(listOf(log), repository.observeLogs().first())
+        } finally {
+            scope.cancel()
+            directory.deleteRecursively()
+        }
+    }
+
     @Test fun wellnessBackupRoundTripsAndRejectsInvalidRestoreBeforeMutation() = runBlocking {
         val workoutDao = database.workoutDao()
         val hydrationDao = database.hydrationDao()
