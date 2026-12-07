@@ -9,7 +9,6 @@ import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import ir.trader.journal.domain.model.Habit
 import ir.trader.journal.domain.model.HabitLog
-import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.domain.model.Reminder
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import java.time.LocalDate
