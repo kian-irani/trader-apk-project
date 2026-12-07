@@ -62,6 +62,10 @@ The table describes Native functionality integrated in the repository—not a cl
 
 These are illustrative vector mockups derived from current Compose labels and flows, not screenshots captured from a running device.
 
+![Three-screen showcase collage](assets/showcase-collage.svg)
+
+Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.svg) — this is not an implemented desktop client.
+
 | Today dashboard | Trading journal | Settings |
 |---|---|---|
 | ![Today dashboard UI preview](docs/screenshots/dashboard-preview.svg) | ![Trading journal UI preview](docs/screenshots/trading-preview.svg) | ![Settings UI preview](docs/screenshots/settings-preview.svg) |
