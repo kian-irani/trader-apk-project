@@ -346,6 +346,7 @@ private fun DestinationPlaceholder(
                 AppDestination.CHECKLIST -> "چک‌لیست و ذخیره‌سازی در NATIVE-05 پیاده‌سازی می‌شوند."
                 AppDestination.LIFE -> "ثبت خواب و پیگیری عادت‌ها"
                 AppDestination.FITNESS -> "ورزش، آب، تغذیه و تمرکز"
+                AppDestination.PERSONAL -> "رویدادها، قرارها و مدیریت درآمد و هزینه"
                 AppDestination.TRADING -> "برنامه‌ریز و ژورنال ترید در NATIVE-09 پیاده‌سازی می‌شوند."
                 AppDestination.REPORTS -> "گزارش‌ها و تحلیل‌ها در NATIVE-12 پیاده‌سازی می‌شوند."
                 AppDestination.SETTINGS -> "تنظیمات برنامه"
