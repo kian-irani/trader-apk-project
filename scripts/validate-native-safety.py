@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail closed on notification ingestion until Native consent controls are implemented."""
+"""Validate Native MT5 consent, notification-ingestion and local-only safety contracts."""
 from __future__ import annotations
 
 import sys
