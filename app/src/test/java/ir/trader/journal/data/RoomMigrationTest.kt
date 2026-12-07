@@ -15,7 +15,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class RoomMigrationTest {
     @Test
-    fun migrationFromV1PreservesAllExistingRowsAndCreatesWellnessTables() {
+    fun migrationFromV1PreservesExistingRowsAndCreatesWellnessAndPersonalTables() {
         val context = RuntimeEnvironment.getApplication()
         val databaseFile = context.getDatabasePath(TEST_DATABASE)
         databaseFile.parentFile?.mkdirs()
@@ -48,7 +48,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val room = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE)
-            .addMigrations(TraderDatabase.MIGRATION_1_2)
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3)
             .allowMainThreadQueries()
             .build()
         try {
@@ -66,7 +66,7 @@ class RoomMigrationTest {
             }
             assertTrue(tables.containsAll(setOf(
                 "workout_plans", "workout_sessions", "exercise_sets",
-                "hydration_entries", "nutrition_entries", "focus_sessions",
+                "hydration_entries", "nutrition_entries", "focus_sessions",\n                "calendar_events", "finance_transactions",
             )))
         } finally {
             room.close()
