@@ -27,15 +27,18 @@ class WellnessBackupRepositoryTest {
         try {
             val workout = database.workoutDao()
             workout.upsertPlan(WorkoutPlanEntity("plan-1", "Strength", null, 21, true, 1L))
-            workout.upsertSession(WorkoutSessionEntity("session-1", "plan-1", "Workout", 100L, 200L, null, 1L))
+            workout.upsertSession(WorkoutSessionEntity("session-1", "plan-1", "Workout A", 100L, 200L, null, 1L))
+            workout.upsertSession(WorkoutSessionEntity("session-2", "plan-1", "Workout B", 210L, 300L, null, 1L))
             workout.upsertSet(ExerciseSetEntity("set-1", "session-1", "Squat", 1, 8, 40.0, null, null, null))
             workout.upsertSet(ExerciseSetEntity("set-2", "session-1", "Row", 2, 10, 25.0, null, null, null))
+            workout.upsertSet(ExerciseSetEntity("set-3", "session-2", "Deadlift", 1, 5, 60.0, null, null, null))
 
             val json = WellnessBackupRepository(database).exportJson(exportedAtEpochMillis = 300L)
             val snapshot = WellnessBackupCodec.decode(json)
 
-            assertEquals(listOf("set-1", "set-2"), snapshot.exerciseSets.map { it.id })
-            assertEquals("plan-1", snapshot.workoutSessions.single().planId)
+            assertEquals(listOf("set-1", "set-2", "set-3"), snapshot.exerciseSets.map { it.id })
+            assertEquals(2, snapshot.workoutSessions.size)
+            assertTrue(snapshot.workoutSessions.all { it.planId == "plan-1" })
         } finally {
             database.close()
         }
