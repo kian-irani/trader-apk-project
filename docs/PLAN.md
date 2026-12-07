@@ -1172,3 +1172,15 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - PR #96 documentation synchronization merged; post-merge CI and CodeQL on SHA `5c4389e29edaced988f67960dc5276cfb7a43b34` passed.
 - Post-merge Android CI [47867311858](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311858) and CodeQL [47867311908](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311908) on main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` both passed.
 - Remaining UX-00 work: commit reviewed golden PNG baselines, enable Roborazzi diff verification, complete visual QA. Keep PR #90/MT5 listener disabled until consent and review/edit/discard privacy gates pass.
+
+
+## UX-01 execution — first implementation slice
+
+### UX01-01 — Semantic theme palettes and contrast contract | P0
+- [ ] Replace ad-hoc Light/Dark colors with named semantic palettes for Light, Dark and AMOLED; preserve existing visual intent while making all Material 3 roles explicit.
+- [ ] Add AMOLED pure-black background/surface tokens and make `TraderJournalTheme(themeMode = "amoled")` render the AMOLED palette for Gallery/previews. Do not expose a persisted setting until UX-02's typed Settings registry accepts and validates the mode.
+- [ ] Add WCAG 2.1 AA contrast tests for primary, secondary, background, surface and surface-variant foreground pairs in all three palettes (minimum 4.5:1 for normal text).
+- [ ] Keep typography assets and current Vazirmatn/Inter assignments unchanged; no Room/DataStore schema change and no new permission/network access.
+- **Files:** `app/src/main/java/ir/trader/journal/ui/theme/Color.kt`, `Theme.kt`; new `app/src/test/java/ir/trader/journal/ui/theme/TraderColorContrastTest.kt`; this Plan.
+- **Validation:** focused contrast JUnit test, `./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --stacktrace`; run shared architecture/workflow validators if any touched path requires them.
+- **Dependencies:** UX-00 typography and quality gates integrated on main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c`.
