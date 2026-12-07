@@ -1,4 +1,4 @@
-> **Current execution note (2026-12-07 22:02 Asia/Tehran):** Current `main` is `76d97a16c0035c2b0c9f49699099a7b259f00b87`, created by merging PR #116. The merged integration includes UX-04…UX-07, NATIVE-10 MT5 parser/inbox foundation, NATIVE-11 backup encryption foundation, and NATIVE-12 deterministic analytics, plus Room schema 3/4 and migration coverage. PR-head checks passed; post-merge main CI, CodeQL and docs link checks were still running on this exact main SHA at the latest observation. MT5 listener remains disabled and unified backup/restore remains incomplete. See [STATUS.md](STATUS.md) for the current evidence and next actions.
+> **Current execution note (2026-12-07):** Main is `9b5268d9f5e3de625e3b9e9c328abcead3616c3c` after PR #119. Wellness backup export now uses one Room transaction and one all-sets query; full Room + DataStore backup/restore remains open. PR #120 carries a separate Native 13 accessibility improvement and awaits exact-head CI/CodeQL. MT5 listener remains disabled. See [STATUS.md](STATUS.md) for current evidence.
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
@@ -1276,3 +1276,11 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - Parallelize inspection and isolated feature work, not shared file writes. One integrator reconciles only intended paths on latest main.
 - Compare complete added/modified/deleted path lists before merge. Never transplant stale full trees, Room snapshots or Plan/status copies.
 - No queued, cancelled, skipped, stale-SHA or still-running check counts as PASS. Any new commit invalidates previous exact-head check evidence.
+
+
+## Latest execution handoff — 2026-12-07
+
+- Completed: NATIVE-11 Wellness export consistency improvement (PR #119 merged). Full-app Room + DataStore backup/restore is still open.
+- In progress: NATIVE-13 accessibility localized progress semantics (PR #120). Validate exact PR head `934474f78042386830858f21c060b11f7e2d1a2f`; no merge until all required checks pass.
+- Next parallel work: continue NATIVE-10 consent/revocation/review lifecycle and NATIVE-13 accessibility/security audits on separate branches with disjoint paths. Keep Manifest, Room schema, app container, settings and navigation changes serialized.
+- Never enable `MtListener` before complete explicit opt-in, permission lifecycle/revocation, structured parsing, deduplication, redaction/retention and review/edit/delete UX.
