@@ -12,10 +12,16 @@ import ir.trader.journal.domain.model.ReminderOutcome
 import ir.trader.journal.domain.repository.ReminderRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.first
 import org.json.JSONArray
 import org.json.JSONObject
 
 private val Context.nativeReminderStore by preferencesDataStore(name = "native-reminders")
+
+data class ReminderBackupSnapshot(
+    val reminders: List<Reminder>,
+    val logs: List<ReminderLog>,
+)
 
 class DataStoreReminderRepository internal constructor(
     private val store: DataStore<Preferences>,
@@ -29,6 +35,36 @@ class DataStoreReminderRepository internal constructor(
 
     override fun observeLogs(): Flow<List<ReminderLog>> =
         store.data.map { decodeLogs(it[logsKey].orEmpty()) }
+
+    /** Snapshot both DataStore collections from one consistent Preferences emission. */
+    suspend fun exportBackupSnapshot(): ReminderBackupSnapshot {
+        val preferences = store.data.first()
+        return ReminderBackupSnapshot(
+            reminders = decodeReminders(preferences[remindersKey].orEmpty()),
+            logs = decodeLogs(preferences[logsKey].orEmpty()),
+        )
+    }
+
+    /**
+     * Replaces reminder definitions and logs in one DataStore edit. Validation happens before
+     * mutation so malformed or orphaned records cannot partially overwrite the current store.
+     */
+    suspend fun restoreBackupSnapshot(snapshot: ReminderBackupSnapshot) {
+        require(snapshot.reminders.map { it.id }.distinct().size == snapshot.reminders.size) {
+            "Duplicate reminder IDs in backup"
+        }
+        require(snapshot.logs.map { it.reminderId to it.dateEpochDay }.distinct().size == snapshot.logs.size) {
+            "Duplicate reminder log keys in backup"
+        }
+        val reminderIds = snapshot.reminders.map { it.id }.toSet()
+        require(snapshot.logs.all { it.reminderId in reminderIds }) {
+            "Reminder log references a missing reminder"
+        }
+        store.edit { preferences ->
+            preferences[remindersKey] = encodeReminders(snapshot.reminders)
+            preferences[logsKey] = encodeLogs(snapshot.logs)
+        }
+    }
 
     override suspend fun saveReminder(reminder: Reminder) {
         store.edit { preferences ->
