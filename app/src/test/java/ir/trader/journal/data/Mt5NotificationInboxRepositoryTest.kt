@@ -62,6 +62,84 @@ class Mt5NotificationInboxRepositoryTest {
         }
     }
 
+
+    @Test
+    fun editPendingEventUpdatesStructuredFieldsAndClosesReview() = runBlocking {
+        val database = newDatabase()
+        try {
+            val repository = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
+            val original = Mt5NotificationParser.parse(
+                "'123456': deal #987 buy 0.10 XAUUSD at 2650.50 sl: 2640.00 tp: 2670.00 profit: 4.20 USD",
+                1_800_000_000_000L,
+            )!!
+            assertTrue(repository.capture("notification-key-edit", original, 1_800_000_000_010L))
+            val pendingId = repository.observePending().first().single().id
+
+            val corrected = original.copy(
+                symbol = "eurusd",
+                price = 1.0800,
+                stopLoss = 1.0700,
+                takeProfit = 1.0900,
+                profit = 3.5,
+                profitCurrency = "eur",
+            )
+            assertTrue(repository.editPending(pendingId, corrected))
+            assertFalse(repository.editPending(pendingId, corrected))
+            assertTrue(repository.observePending().first().isEmpty())
+
+            val saved = repository.observeRecent().first().single()
+            assertEquals("EURUSD", saved.symbol)
+            assertEquals(1.0800, saved.price, 0.000001)
+            assertEquals(3.5, saved.profit!!, 0.000001)
+            assertEquals("EUR", saved.profitCurrency)
+            assertEquals("REVIEWED", saved.reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun invalidEditDoesNotChangePendingEvent() = runBlocking {
+        val database = newDatabase()
+        try {
+            val repository = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
+            val original = Mt5NotificationParser.parse(
+                "'123456': deal #988 buy 0.10 XAUUSD at 2650.50",
+                1_800_000_000_000L,
+            )!!
+            assertTrue(repository.capture("notification-key-invalid-edit", original, 1_800_000_000_010L))
+            val pendingId = repository.observePending().first().single().id
+
+            assertFalse(repository.editPending(pendingId, original.copy(volume = -0.1)))
+            val stillPending = repository.observePending().first().single()
+            assertEquals("XAUUSD", stillPending.symbol)
+            assertEquals("PENDING", stillPending.reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun markReviewedIsIdempotentAndOnlyTransitionsPendingItems() = runBlocking {
+        val database = newDatabase()
+        try {
+            val repository = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
+            val event = Mt5NotificationParser.parse(
+                "'123456': deal #989 sell 0.10 XAUUSD at 2650.50",
+                1_800_000_000_000L,
+            )!!
+            assertTrue(repository.capture("notification-key-review", event, 1_800_000_000_010L))
+            val id = repository.observePending().first().single().id
+
+            assertTrue(repository.markReviewed(id))
+            assertFalse(repository.markReviewed(id))
+            assertTrue(repository.observePending().first().isEmpty())
+            assertEquals("REVIEWED", repository.observeRecent().first().single().reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
     private fun newDatabase() = Room.inMemoryDatabaseBuilder(
         RuntimeEnvironment.getApplication(),
         TraderDatabase::class.java,
