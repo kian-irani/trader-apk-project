@@ -9,7 +9,12 @@ import ir.trader.journal.domain.model.WorkoutSession
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
 class WellnessBackupCodecTest {
     @Test
     fun roundTripPreservesAllWellnessRecordsAndNullableNutritionValues() {
