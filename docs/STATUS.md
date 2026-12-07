@@ -21,7 +21,7 @@
 | Milestone | Status | Evidence / boundary |
 |---|---|---|
 | NATIVE-01…09 | DONE / integrated | NATIVE-09 merged through PR #75 |
-| NATIVE-10 | IN PROGRESS — draft PR #90 | Parser and Room inbox foundation; listener remains disabled until consent, review/edit/discard and privacy gates pass |
+| NATIVE-10 | IN PROGRESS — branch `feat/native-10-mt5-inbox-foundation` | Strict parser and bounded/idempotent Room v4 inbox foundation; NotificationListenerService and manifest registration are intentionally excluded until review/edit/import and consent/revocation gates pass |
 | NATIVE-11 | OPEN | Unified versioned backup/restore across every Room table and DataStore |
 | NATIVE-12 | OPEN | Validated analytics and reports |
 | NATIVE-13 | OPEN | Security, accessibility, performance and device QA |
@@ -112,3 +112,12 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 1. Complete UX-00 visual QA for RTL, font scaling, system bars, light/dark/AMOLED modes, accessibility and edge cases.
 2. Start UX-01 Design System and UI Gallery after the visual acceptance review.
 3. Keep PR #90 and the MT5 notification listener fail-closed until consent and privacy gates pass.
+
+
+## NATIVE-10 parallel foundation checkpoint — 2026-12-07
+
+- New isolated branch: `feat/native-10-mt5-inbox-foundation`; parser and Room inbox are being rebuilt on current main rather than merging the diverged legacy PR #90.
+- Parser rejects malformed/duplicate optional fields, invalid numeric values, symbols beyond Native trade model limits and SL/TP inconsistent with side/price.
+- Inbox persists normalized fields only, deduplicates events and bounds retention to 500 records.
+- Listener service/manifest registration are intentionally not included. No MT5 notification is ingested automatically until the consent, review/edit/discard and explicit import flow is complete.
+- Room v3 baseline is generated; Room v4 generation/commit is running via the controlled KSP workflow. Exact-head tests and CI remain pending.
