@@ -1192,3 +1192,13 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [x] Replace the previous Today list that showed only the first five tasks with the complete timeline.
 - [x] Add Robolectric Compose tests for chronological ordering, current marker, state label and unscheduled tasks.
 - [ ] Validate exact-head Android unit tests, Lint, Debug APK, architecture, CodeQL, documentation and dependency checks.
+
+
+## UX-07 parallel implementation checkpoint — 2026-12-07
+
+### UX07-01 — Dashboard/timeline accessibility semantics | P1
+- [x] Add an explicit accessible progress label and 0..1 progress range to the Today progress ring.
+- [x] Expose the current-time marker and task-state indicator as accessible descriptions.
+- [x] Add Compose accessibility assertions for progress, current time and completed-state semantics.
+- [ ] Validate exact-head Android unit tests, Lint, Debug APK, architecture, CodeQL, documentation and dependency checks.
+- [ ] Follow-up UX-07: audit dynamic font scaling, contrast across theme modes, touch targets and TalkBack traversal on physical Android devices.
