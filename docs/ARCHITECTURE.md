@@ -2,18 +2,30 @@
 
 ## تصمیم معماری
 
-**هدف نهایی: اپلیکیشن مستقل Native Android.** WebView، رابط HTML/CSS/JavaScript و JavaScript Bridge در معماری هدف وجود ندارند. `NativeMainActivity` با Compose launcher است؛ Native screens اکنون onboarding/settings، Today/Planner/Checklist، Sleep/Habits/Reminders و Wellness (workout/hydration/nutrition/focus) را پوشش می‌دهند. Trading و Reports هنوز کامل نیستند. `MainActivity` قدیمی WebView با `exported=false` به‌عنوان کد انتقالی باقی مانده و assets وب تا NATIVE-14 حذف نمی‌شوند.
+**هدف نهایی: اپلیکیشن مستقل Native Android.** WebView، رابط HTML/CSS/JavaScript و JavaScript Bridge در معماری هدف وجود ندارند. `NativeMainActivity` با Compose launcher است؛ `MainActivity` قدیمی WebView با `exported=false` فقط تا NATIVE-14 به‌عنوان کد انتقالی باقی می‌ماند.
 
 کاربر فعال یا داده عملیاتی وجود ندارد؛ مهاجرت LocalStorage/SharedPreferences و Backupهای آزمایشی WebView لازم نیست. مدل داده Native از ابتدا طراحی می‌شود. منطق موجود فقط پس از ممیزی و تست قابل استفاده مجدد است؛ UI وب منتقل نمی‌شود.
 
 ## وضعیت قابلیت‌های Native — 2026-12-07
 
-- NATIVE-03 روی main ادغام شده است: first-run onboarding، Settings، Permission Center و ذخیره تنظیمات با DataStore.
-- مجوز اعلان Android فقط پس از اقدام صریح کاربر درخواست می‌شود و وضعیت پس از بازگشت از System Settings refresh می‌شود.
-- رضایت MT5 صرفاً یک preference است؛ NotificationListener در Manifest همچنان disabled fail-closed است و تا تکمیل صف امن، retention، enforcement و تست pipeline فعال نمی‌شود.
-- NATIVE-05 و NATIVE-06 ادغام شده‌اند: Today/Planner/Checklist و Sleep/Habits/Reminders با Room/DataStore/AlarmManager.
-- NATIVE-07 شامل workout plan/session/set، ثبت آب، وعده غذایی اختیاری و focus session است؛ Room v2 و Wellness Backup codec این داده‌ها را پوشش می‌دهند. PR #73 مسیر ویرایش/حذف امن و آزمون‌های UI را تکمیل می‌کند.
-- Trading و Reports همچنان به NATIVE-09 و NATIVE-12 موکول‌اند؛ هیچ‌کدام را قابلیت Native کامل فرض نکنید.
+- NATIVE-03: onboarding، Settings، Permission Center و تنظیمات پایدار DataStore.
+- NATIVE-05: Today، Planner، Calendar navigation و Checklist با Compose و Room.
+- NATIVE-06: Health Connect sleep import فقط‌خواندنی و opt-in، عادت‌ها و یادآورهای محلی timezone-aware.
+- NATIVE-07: workout plans/sessions/sets، hydration، nutrition اختیاری و focus/study؛ Room v2 و Wellness Backup codec.
+- NATIVE-08: personal tasks، events و finance.
+- NATIVE-09: Native manual trade CRUD، trading checklist پایدار، R metrics و directional SL/TP validation.
+- NATIVE-10 هنوز پیاده‌سازی/فعال نشده است. Listener قدیمی فقط مرجع است و باید disabled fail-closed بماند تا opt-in consent، parser، durable/idempotent queue و review/edit/delete flow تکمیل شوند.
+- NATIVE-11 unified backup/restore همه حوزه‌ها را اضافه می‌کند؛ codec فعلی فقط Wellness را پوشش می‌دهد.
+- NATIVE-12 analytics/reports، NATIVE-13 security/accessibility/performance/QA، NATIVE-14 حذف WebView و NATIVE-15 Native RC باز هستند.
+
+## مرزهای ایمنی و داده
+
+- Local-first/Offline-first؛ Backend و Cloud Sync جزو MVP نیستند.
+- هیچ رمز بروکر یا دسترسی معاملاتی دریافت نمی‌شود؛ هیچ سفارش یا پوزیشنی باز/بسته/ویرایش نمی‌شود.
+- Monetary position sizing تا ورود موجودی حساب و مشخصات قراردادی معتبر نماد غیرفعال است.
+- Health Connect فقط با رضایت و read-only؛ Notification Listener فقط با رضایت صریح و فقط برای خواندن اعلان‌های MT5.
+- Permissionها باید با rationale، درخواست زمان‌مند و امکان مشاهده/تشخیص revoke مدیریت شوند.
+- Room schema JSON generated است و فقط از مسیر Room به‌روزرسانی می‌شود.
 
 ## پشته فنی هدف
 
