@@ -2,6 +2,7 @@ package ir.trader.journal.data
 
 import android.content.Context
 import ir.trader.journal.data.local.DatabaseFactory
+import ir.trader.journal.data.backup.WellnessBackupRepository
 import ir.trader.journal.data.repository.*
 import ir.trader.journal.data.settings.AppSettingsRepository
 
@@ -17,4 +18,5 @@ class TraderAppContainer(context: Context) {
     val hydrationRepository = RoomHydrationRepository(database.hydrationDao())
     val nutritionRepository = RoomNutritionRepository(database.nutritionDao())
     val focusRepository = RoomFocusRepository(database.focusSessionDao())
+    val wellnessBackupRepository = WellnessBackupRepository(database)
 }
