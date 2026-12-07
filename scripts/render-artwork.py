@@ -65,6 +65,7 @@ def shape_persian_labels(image_path: Path) -> None:
     elif image_path.name == "trading-preview.png":
         fa_text(draw, (58, 250, 1010, 370), (1000, 260), "ژورنال معاملاتی", 66, white, bg)
         fa_text(draw, (58, 375, 1010, 450), (1000, 384), "ثبت دستی و بازبینی معاملات", 35, muted, bg)
+        fa_text(draw, (90, 560, 985, 640), (960, 572), "معاملات ثبت‌شده", 39, muted, surface)
         for top, baseline in [(1000, 1008), (1315, 1323), (1630, 1638)]:
             fa_text(draw, (90, top, 985, top + 72), (960, baseline), "نمونه نمایشی · اطلاعات ساختگی", 32, muted, surface)
     elif image_path.name == "settings-preview.png":
