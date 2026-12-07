@@ -49,6 +49,7 @@ import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.domain.model.CalendarEvent
 import ir.trader.journal.domain.model.FinanceTransaction
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.ui.onboarding.OnboardingScreen
 import ir.trader.journal.ui.onboarding.SettingsScreen
 import ir.trader.journal.ui.life.LifeScreen
@@ -134,6 +135,8 @@ fun AppNavigation(container: TraderAppContainer) {
     val transactions by financeFlow.collectAsState(initial = null as List<FinanceTransaction>?)
     val tradesFlow = remember(container) { container.tradeRepository.observeTrades() }
     val trades by tradesFlow.collectAsState(initial = null as List<TradeRecord>?)
+    val mt5PendingFlow = remember(container) { container.mt5NotificationInboxRepository.observePending() }
+    val mt5Pending by mt5PendingFlow.collectAsState(initial = emptyList())
     val currentMinuteOfDay = LocalTime.now(zoneId).toSecondOfDay() / 60
 
     LaunchedEffect(settings.hasCompletedOnboarding, current) {
@@ -293,10 +296,14 @@ fun AppNavigation(container: TraderAppContainer) {
             composable(AppDestination.TRADING.route) {
                 TradingScreen(
                     trades = trades.orEmpty(),
+                    pendingNotifications = mt5Pending,
                     primarySymbol = settings.primarySymbol,
                     isLoading = trades == null,
                     onSaveTrade = { trade -> scope.launch { container.tradeRepository.saveTrade(trade) } },
                     onDeleteTrade = { id -> scope.launch { container.tradeRepository.deleteTrade(id) } },
+                    onReviewNotification = { id -> scope.launch { container.mt5NotificationInboxRepository.markReviewed(id) } },
+                    onDiscardNotification = { id -> scope.launch { container.mt5NotificationInboxRepository.discard(id) } },
+                    onEditNotification = { id, event -> scope.launch { container.mt5NotificationInboxRepository.editPending(id, event) } },
                 )
             }
             composable(AppDestination.PLANNER.route) {
