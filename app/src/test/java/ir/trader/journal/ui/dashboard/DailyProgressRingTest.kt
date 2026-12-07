@@ -7,7 +7,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -26,7 +25,10 @@ class DailyProgressRingTest {
         composeRule.onNodeWithText("100%").fetchSemanticsNode()
         val progressNode = composeRule.onNodeWithText("100%").fetchSemanticsNode()
         val description = progressNode.config[SemanticsProperties.ContentDescription].single()
-        assertTrue(description.contains("100"))
+        val normalizedDigits = description.filter { it.isDigit() }
+            .map { Character.getNumericValue(it) }
+            .joinToString("")
+        assertEquals("100", normalizedDigits)
         val progressRange = progressNode.config[SemanticsProperties.ProgressBarRangeInfo]
         assertEquals(1f, progressRange.current, 0.001f)
         assertEquals(0f..1f, progressRange.range)
