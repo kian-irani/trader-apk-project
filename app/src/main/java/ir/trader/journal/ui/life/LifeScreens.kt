@@ -1,5 +1,7 @@
 package ir.trader.journal.ui.life
 
+import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,24 +18,28 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.domain.model.Habit
 import ir.trader.journal.domain.model.HabitLog
 import ir.trader.journal.domain.model.SleepRecord
+import androidx.health.connect.client.HealthConnectClient
+import androidx.health.connect.client.permission.HealthPermission
+import androidx.health.connect.client.permission.PermissionController
+import androidx.health.connect.client.records.SleepSessionRecord
+import androidx.health.connect.client.request.ReadRecordsRequest
+import androidx.health.connect.client.time.TimeRangeFilter
 import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.LocalTime
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -56,7 +62,77 @@ fun LifeScreen(
     val scope = rememberCoroutineScope()
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
     val today = remember(zone) { LocalDate.now(zone) }
-    val formatter = remember { DateTimeFormatter.ofPattern("yyyy-MM-dd", Locale.ROOT) }
+    val context = LocalContext.current
+    val healthStatus = remember {
+        runCatching {
+            HealthConnectClient.getSdkStatus(context, "com.google.android.apps.healthdata")
+        }.getOrDefault(HealthConnectClient.SDK_UNAVAILABLE)
+    }
+    val healthClient = remember(healthStatus) {
+        if (healthStatus == HealthConnectClient.SDK_AVAILABLE) {
+            runCatching { HealthConnectClient.getOrCreate(context) }.getOrNull()
+        } else null
+    }
+    val sleepPermission = remember { HealthPermission.getReadPermission(SleepSessionRecord::class) }
+    var sleepPermissionGranted by remember { mutableStateOf(false) }
+    var healthError by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(healthClient) {
+        sleepPermissionGranted = healthClient?.let {
+            runCatching { sleepPermission in it.permissionController.getGrantedPermissions() }.getOrDefault(false)
+        } ?: false
+    }
+    val syncSleep: () -> Unit = {
+        val client = healthClient
+        if (client == null) {
+            healthError = "Health Connect در دسترس نیست."
+        } else {
+            scope.launch {
+                try {
+                    val end = Instant.now()
+                    val start = end.minusSeconds(30L * 24L * 60L * 60L)
+                    val response = client.readRecords(
+                        ReadRecordsRequest<SleepSessionRecord>(
+                            timeRangeFilter = TimeRangeFilter.between(start, end),
+                            pageSize = 1000,
+                        ),
+                    )
+                    response.records.forEach { source ->
+                        val now = System.currentTimeMillis()
+                        onSaveSleep(
+                            SleepRecord(
+                                id = "health-connect-${source.metadata.id}",
+                                bedtimeEpochMillis = source.startTime.toEpochMilli(),
+                                wakeTimeEpochMillis = source.endTime.toEpochMilli(),
+                                note = source.metadata.dataOrigin.packageName,
+                                createdAtEpochMillis = now,
+                                updatedAtEpochMillis = now,
+                            ),
+                        )
+                    }
+                    healthError = if (response.records.isEmpty()) {
+                        "در ۳۰ روز اخیر رکورد خوابی در Health Connect پیدا نشد."
+                    } else {
+                        "${response.records.size} رکورد خواب همگام‌سازی شد."
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    healthError = "خواندن خواب از Health Connect ناموفق بود. دسترسی را بررسی و دوباره تلاش کنید."
+                }
+            }
+        }
+    }
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = PermissionController.createRequestPermissionResultContract(),
+    ) { granted ->
+        sleepPermissionGranted = sleepPermission in granted
+        if (sleepPermissionGranted) {
+            healthError = null
+            syncSleep()
+        } else {
+            healthError = "اجازه خواندن داده خواب داده نشد."
+        }
+    }
 
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
@@ -73,20 +149,12 @@ fun LifeScreen(
         } else if (tab == LifeTab.SLEEP) {
             SleepSection(
                 records = sleepRecords,
-                today = today,
-                dateFormatter = formatter,
-                onSave = { record ->
-                    scope.launch {
-                        try {
-                            onSaveSleep(record)
-                            error = null
-                        } catch (cancelled: CancellationException) {
-                            throw cancelled
-                        } catch (_: Exception) {
-                            error = "ذخیره اطلاعات خواب انجام نشد. دوباره تلاش کنید."
-                        }
-                    }
-                },
+                zone = zone,
+                sdkAvailable = healthStatus == HealthConnectClient.SDK_AVAILABLE && healthClient != null,
+                permissionGranted = sleepPermissionGranted,
+                error = healthError,
+                onRequestAccess = { permissionLauncher.launch(setOf(sleepPermission)) },
+                onImport = syncSleep,
                 onDelete = { id ->
                     scope.launch {
                         try {
@@ -95,11 +163,10 @@ fun LifeScreen(
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
-                            error = "حذف رکورد خواب انجام نشد."
+                            error = "حذف رکورد محلی انجام نشد."
                         }
                     }
                 },
-                zone = zone,
             )
         } else {
             HabitSection(
@@ -138,57 +205,42 @@ fun LifeScreen(
 @Composable
 private fun SleepSection(
     records: List<SleepRecord>,
-    today: LocalDate,
-    dateFormatter: DateTimeFormatter,
-    onSave: (SleepRecord) -> Unit,
-    onDelete: (String) -> Unit,
     zone: ZoneId,
+    sdkAvailable: Boolean,
+    permissionGranted: Boolean,
+    error: String?,
+    onRequestAccess: () -> Unit,
+    onImport: () -> Unit,
+    onDelete: (String) -> Unit,
 ) {
-    var sleepDate by remember { mutableStateOf(today.minusDays(1).format(dateFormatter)) }
-    var wakeDate by remember { mutableStateOf(today.format(dateFormatter)) }
-    var bedtime by remember { mutableStateOf("23:00") }
-    var wakeTime by remember { mutableStateOf("07:00") }
-    var quality by remember { mutableStateOf("3") }
-    var note by remember { mutableStateOf("") }
-    var validation by remember { mutableStateOf<String?>(null) }
-
-    Text("ثبت خواب", style = MaterialTheme.typography.titleLarge)
-    OutlinedTextField(sleepDate, { sleepDate = it; validation = null }, label = { Text("تاریخ خواب (YYYY-MM-DD)") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("sleep_date"))
-    OutlinedTextField(bedtime, { bedtime = it; validation = null }, label = { Text("ساعت خواب (HH:mm)") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("sleep_bedtime"))
-    OutlinedTextField(wakeDate, { wakeDate = it; validation = null }, label = { Text("تاریخ بیداری (YYYY-MM-DD)") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("sleep_wake_date"))
-    OutlinedTextField(wakeTime, { wakeTime = it; validation = null }, label = { Text("ساعت بیداری (HH:mm)") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("sleep_wake_time"))
-    OutlinedTextField(quality, { quality = it.filter(Char::isDigit).take(1); validation = null }, label = { Text("کیفیت خواب از ۱ تا ۵ (اختیاری)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-    OutlinedTextField(note, { note = it }, label = { Text("یادداشت (اختیاری)") }, modifier = Modifier.fillMaxWidth())
-    validation?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-    Button(
-        onClick = {
-            val parsed = runCatching {
-                val bed = LocalDateTime.of(LocalDate.parse(sleepDate, dateFormatter), LocalTime.parse(bedtime))
-                    .atZone(zone).toInstant().toEpochMilli()
-                val wake = LocalDateTime.of(LocalDate.parse(wakeDate, dateFormatter), LocalTime.parse(wakeTime))
-                    .atZone(zone).toInstant().toEpochMilli()
-                val q = quality.toIntOrNull()
-                SleepRecord(bedtimeEpochMillis = bed, wakeTimeEpochMillis = wake, quality = q, note = note.trim().ifBlank { null })
-            }
-            parsed.onSuccess(onSave).onFailure { validation = "تاریخ یا ساعت نامعتبر است؛ بازه خواب باید حداکثر ۳۶ ساعت باشد." }
-        },
-        modifier = Modifier.fillMaxWidth().testTag("sleep_save"),
-    ) { Text("ذخیره خواب") }
-
+    Text("ثبت خودکار خواب", style = MaterialTheme.typography.titleLarge)
+    Text(
+        "اطلاعات خواب از برنامه‌های سلامت متصل به Health Connect خوانده می‌شود؛ ثبت دستی خواب در این بخش انجام نمی‌شود.",
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    when {
+        !sdkAvailable -> Text("Health Connect روی این دستگاه در دسترس نیست. ابتدا آن را نصب یا به‌روزرسانی کنید.")
+        !permissionGranted -> Button(onClick = onRequestAccess, modifier = Modifier.fillMaxWidth().testTag("sleep_connect_health")) {
+            Text("اتصال به Health Connect و اجازه خواندن خواب")
+        }
+        else -> Button(onClick = onImport, modifier = Modifier.fillMaxWidth().testTag("sleep_sync_health")) {
+            Text("همگام‌سازی خواب‌های ۳۰ روز اخیر")
+        }
+    }
+    error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     Text("تاریخچه خواب", style = MaterialTheme.typography.titleLarge)
     if (records.isEmpty()) {
-        Text("هنوز رکورد خوابی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("هنوز داده‌ای از Health Connect وارد نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
     } else {
         records.forEach { record ->
             val start = Instant.ofEpochMilli(record.bedtimeEpochMillis).atZone(zone)
             val end = Instant.ofEpochMilli(record.wakeTimeEpochMillis).atZone(zone)
             Card {
                 Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("${start.toLocalDate()}  •  ${start.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm"))} تا ${end.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm"))}", style = MaterialTheme.typography.titleMedium)
+                    Text("${start.toLocalDate()}  •  ${start.toLocalTime()} تا ${end.toLocalTime()}", style = MaterialTheme.typography.titleMedium)
                     Text("مدت خواب: ${record.durationMinutes / 60} ساعت و ${record.durationMinutes % 60} دقیقه")
-                    record.quality?.let { Text("کیفیت: $it از ۵") }
                     record.note?.takeIf(String::isNotBlank)?.let { Text(it) }
-                    TextButton(onClick = { onDelete(record.id) }) { Text("حذف رکورد") }
+                    TextButton(onClick = { onDelete(record.id) }) { Text("حذف رکورد محلی") }
                 }
             }
         }
