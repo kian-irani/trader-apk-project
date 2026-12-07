@@ -1,4 +1,4 @@
-> **Current execution note (2026-12-07 23:34 UTC):** Main is `ce0032bbaf3b4c9410657a43a6598f03c7caf850` after PR #126. Post-merge docs check passed; main Android CI and CodeQL are running. PR #120 head `2439c9089ca804ea5223572c8b29de2ada62ea05` has Android CI and CodeQL in progress. PR #123 stale-head startup failures could not be retried (GitHub 403); a clean NATIVE-10 branch has been recreated from latest main. MT5 listener remains disabled. See [STATUS.md](STATUS.md).
+> **Current execution note (2026-12-07 23:34 UTC):** Main is `d2c92d8a559aa2987e328a739963f29a728053ed` after PR #120. Its post-merge Android CI and CodeQL are running. PR #120 is merged. PR #123 stale-head startup failures could not be retried (GitHub 403); PR #128 is the clean NATIVE-10 replacement, with Android CI and CodeQL in progress and docs/artwork/dependency checks passed. MT5 listener remains disabled. See [STATUS.md](STATUS.md).
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
@@ -1306,7 +1306,7 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [ ] Review all DAO callers and UI path; add user-facing pending inbox review/edit/discard UI and acceptance tests.
 - [ ] Complete explicit consent, listener lifecycle/revocation, data minimization, redaction/retention and delete behavior before any listener activation.
 - **Implementation files:** `RoomStorage.kt`, `Mt5NotificationInboxRepository.kt`, `Mt5NotificationInboxRepositoryTest.kt`.
-- **Branch:** `native-10/review-edit-inbox-events-main-v3`, based directly on main `ce0032bbaf3b4c9410657a43a6598f03c7caf850`.
+- **Branch:** `native-10/review-edit-inbox-events-main-v3`, created from main `ce0032bbaf3b4c9410657a43a6598f03c7caf850`, immediately before PR #120 merged; PR #128 base is latest main `d2c92d8a559aa2987e328a739963f29a728053ed`.
 - **Safety:** `MtListener` remains disabled. No raw notification text may be persisted or exposed.
 
 
@@ -1318,3 +1318,10 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - PR #123 head `bb2c222ae30ad05c90276eb9c487029d62856bcb` had multiple startup_failure attempts with no jobs; GitHub rejected retry (403). Do not merge this stale PR.
 - NATIVE-10 pending-only repository operations are ported to a clean branch based on latest main; validate exact branch/PR head before merge.
 - NATIVE-11 unified Room + DataStore backup/restore, NATIVE-10 consent/UI lifecycle, NATIVE-13 broader QA, NATIVE-14 WebView retirement and NATIVE-15 release gates remain open.
+
+
+## Latest integration checkpoint — 2026-12-07 23:38 UTC
+
+- PR #120 merged at main `d2c92d8a559aa2987e328a739963f29a728053ed`; post-merge CI and CodeQL are running.
+- PR #128: pending-only MT5 inbox repository operations; exact-head CI and CodeQL are running, while docs, artwork and Dependency Review passed. Merge only after all required checks pass and latest-main comparison is clean.
+- PR #123 is stale and startup-failed; do not merge.
