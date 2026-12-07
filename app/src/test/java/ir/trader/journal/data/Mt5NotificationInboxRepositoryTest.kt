@@ -134,7 +134,7 @@ class Mt5NotificationInboxRepositoryTest {
             assertTrue(repository.markReviewed(id))
             assertFalse(repository.markReviewed(id))
             assertTrue(repository.observePending().first().isEmpty())
-            assertEquals("REVIEWED", repository.observeRecent().first().single().reviewState)
+            assertTrue(repository.observeRecent().first().single().reviewed)
         } finally {
             database.close()
         }
