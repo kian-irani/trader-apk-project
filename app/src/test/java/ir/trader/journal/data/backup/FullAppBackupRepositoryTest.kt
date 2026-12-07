@@ -1,6 +1,7 @@
 package ir.trader.journal.data.backup
 
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import ir.trader.journal.data.local.TradeRecordEntity
@@ -11,11 +12,13 @@ import ir.trader.journal.domain.model.Reminder
 import ir.trader.journal.domain.model.ReminderLog
 import ir.trader.journal.domain.model.ReminderOutcome
 import java.io.File
+import java.io.IOException
 import java.nio.file.Files
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -83,6 +86,38 @@ class FullAppBackupRepositoryTest {
     }
 
     @Test
+    fun datastoreFailureAfterRoomRestoreCompensatesBothStores() = runBlocking {
+        withFailOnceDataStore { database, reminders, failingStore, repository ->
+            val backupTrade = sampleTrade().copy(id = "backup-trade")
+            val backupReminder = sampleReminder().copy(id = "backup-reminder")
+            val backupLog = ReminderLog(backupReminder.id, 20_001L, ReminderOutcome.DONE, 3L)
+            database.tradeRecordDao().upsert(backupTrade)
+            reminders.saveReminder(backupReminder)
+            reminders.saveLog(backupLog)
+            val encrypted = repository.createEncryptedBackup(PASSPHRASE)
+
+            val previousTrade = sampleTrade().copy(id = "previous-trade", symbol = "EURUSD")
+            val previousReminder = sampleReminder().copy(id = "previous-reminder", title = "Previous")
+            val previousLog = ReminderLog(previousReminder.id, 19_999L, ReminderOutcome.SKIPPED, 4L)
+            database.tradeRecordDao().clearAll()
+            database.tradeRecordDao().upsert(previousTrade)
+            reminders.deleteReminder(backupReminder.id)
+            reminders.saveReminder(previousReminder)
+            reminders.saveLog(previousLog)
+
+            failingStore.failNextUpdate = true
+            val failure = runCatching {
+                repository.restoreEncryptedBackup(encrypted, PASSPHRASE)
+            }.exceptionOrNull() as FullAppBackupRestoreException
+
+            assertTrue(failure.rollbackSucceeded)
+            assertEquals(listOf(previousTrade), database.tradeRecordDao().observeAll().first())
+            assertEquals(listOf(previousReminder), reminders.observeReminders().first())
+            assertEquals(listOf(previousLog), reminders.observeLogs().first())
+        }
+    }
+
+    @Test
     fun wrongPassphraseCannotMutateCurrentData() = runBlocking {
         withRepositories { database, reminders, repository ->
             database.tradeRecordDao().upsert(sampleTrade())
@@ -98,6 +133,56 @@ class FullAppBackupRepositoryTest {
 
     private suspend fun repositoryRoomSnapshot(database: TraderDatabase) =
         FullAppRoomBackupRepository(database).exportSnapshot(2_000L)
+
+    private class FailOnceDataStore(
+        private val delegate: DataStore<Preferences>,
+    ) : DataStore<Preferences> {
+        var failNextUpdate = false
+
+        override val data: Flow<Preferences>
+            get() = delegate.data
+
+        override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences {
+            if (failNextUpdate) {
+                failNextUpdate = false
+                throw IOException("Injected DataStore restore failure")
+            }
+            return delegate.updateData(transform)
+        }
+    }
+
+    private suspend fun withFailOnceDataStore(
+        block: suspend (
+            TraderDatabase,
+            DataStoreReminderRepository,
+            FailOnceDataStore,
+            FullAppBackupRepository,
+        ) -> Unit,
+    ) {
+        val database = Room.inMemoryDatabaseBuilder(
+            RuntimeEnvironment.getApplication(),
+            TraderDatabase::class.java,
+        ).allowMainThreadQueries().build()
+        val directory = Files.createTempDirectory("full-app-backup-rollback").toFile()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            val delegate = PreferenceDataStoreFactory.create(
+                scope = scope,
+                produceFile = { File(directory, "reminders.preferences_pb") },
+            )
+            val failingStore = FailOnceDataStore(delegate)
+            val reminderRepository = DataStoreReminderRepository(failingStore)
+            val repository = FullAppBackupRepository(
+                FullAppRoomBackupRepository(database),
+                reminderRepository,
+            )
+            block(database, reminderRepository, failingStore, repository)
+        } finally {
+            scope.cancel()
+            database.close()
+            directory.deleteRecursively()
+        }
+    }
 
     private suspend fun withRepositories(
         block: suspend (TraderDatabase, DataStoreReminderRepository, FullAppBackupRepository) -> Unit,
