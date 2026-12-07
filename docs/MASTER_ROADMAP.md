@@ -490,7 +490,7 @@ This workstream changes sequencing, not the existing NATIVE milestone definition
 
 | UX milestone | Scope | State |
 |---|---|---|
-| UX-00 | Source audit, window theme, fonts, screenshot-test and lint foundations, repository documentation governance | Partial — PR #91 merged; fonts, screenshot and static-analysis gates open |
+| UX-00 | Source audit, window theme, fonts, screenshot-test and lint foundations, repository documentation governance | In progress — PR #93 adds local font assets; screenshot, lint and architecture gates remain open |
 | UX-01 | Semantic Light/Dark/AMOLED design system, typography, formatters, shared components, motion and UI Gallery | Open |
 | UX-02 | Feature registry, dependency behavior, typed DataStore settings and native searchable Settings | Open |
 | UX-03 | Splash, skippable onboarding, permissions center and fail-closed MT helper | Open |

@@ -165,6 +165,11 @@ fun SettingsScreen(
         }
         PermissionCenter()
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        Text(
+            "فونت فارسی: Vazirmatn • فونت لاتین: Inter • مجوز هر دو: SIL Open Font License 1.1",
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodySmall,
+        )
         Button(
             onClick = {
                 val offset = brokerOffset.toIntOrNull()

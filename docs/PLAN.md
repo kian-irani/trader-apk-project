@@ -1,8 +1,8 @@
-> **Current execution note (2026-12-07):** UX-00…UX-07 remain sequenced before NATIVE-10…15. PR #91 is merged into `main` at `a4d98aa24d92b9c161899fbe97a605711dfce32f`. Its exact-head Android/Room, JS/workflow, documentation, artwork, Dependency Review and both CodeQL checks passed. Post-merge documentation links passed; Android CI and CodeQL were still running at the last check. UX-00 remains partial: fonts/licenses, screenshot baselines, HardcodedText lint, static-analysis/architecture gates and visual QA are open. See [STATUS.md](STATUS.md) for the single live status snapshot.
+> **Current execution note (2026-12-07):** UX-00…UX-07 remain sequenced before NATIVE-10…15. PR #91 and PR #92 are merged; current main is `66f7c1ea59064052f0c4e8f3078fd56642788319`. PR #93 adds locally bundled Vazirmatn/Inter fonts and is awaiting exact-head CI. Remaining UX-00 gates are screenshot baselines, HardcodedText lint, static-analysis/architecture gates and visual QA. See [STATUS.md](STATUS.md) for the single live status snapshot.
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
-> **وضعیت مرجع — 2026-12-07:** شاخه مرجع `main` روی `e9f658b4bf8c9f2ad73ddcaa8f381bba480c47a9` است. NATIVE-01 تا NATIVE-09 ادغام شده‌اند؛ NATIVE-09 از طریق PR #75 ادغام شده و CI run 47815404603 و CodeQL run 47815404631 روی main موفق‌اند. تسک فعال UX-00 است؛ NATIVE-10 پس از UX و دروازه‌های ایمنی ادامه می‌یابد. NATIVE-11 تا NATIVE-15 باز هستند. هنوز Native Preview عمومی، APK امضاشده تولیدی یا QA گوشی واقعی تأیید نشده است. موقعیت‌یابی پولی/حجم پوزیشن تا ورود موجودی حساب و مشخصات قراردادی نماد غیرفعال می‌ماند. جزئیات و شواهد در [STATUS.md](STATUS.md) و بخش «Authoritative snapshot» در انتهای این فایل آمده‌اند. دست‌نوشته‌ها و handoffهای قدیمی‌تر فقط تاریخچه‌اند و در تعارض با این Snapshot معتبر نیستند.
+> **وضعیت مرجع — 2026-12-07:** شاخه `main` روی `66f7c1ea59064052f0c4e8f3078fd56642788319` است. PR #91 و PR #92 ادغام شده‌اند و Android CI، CodeQL و Documentation Link Check روی main موفق‌اند. PR #93 برای افزودن فونت‌های Vazirmatn و Inter در انتظار بررسی CI است. UX-00 هنوز به screenshot baselines، HardcodedText lint، static-analysis/architecture gates و visual QA نیاز دارد. وضعیت دقیق در [STATUS.md](STATUS.md) نگهداری می‌شود.
 
 ## تصمیم قطعی محصول — 2026-12-06
 
@@ -1152,11 +1152,11 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [x] Add source-based UX debt audit and record P1…P16 review findings.
 - [x] Replace legacy launcher theme with SplashScreen + Material 3 DayNight and edge-to-edge setup.
 - [x] Localize launcher app label in English and Persian.
-- [ ] Bundle Vazirmatn + Inter font binaries and OFL license texts.
+- [ ] Bundle Vazirmatn + Inter font binaries and OFL license texts — PR #93 open; exact-head CI pending.
 - [ ] Add JVM Compose screenshot renderer and initial baseline renders.
 - [ ] Add HardcodedText lint error and static-analysis/architecture gates.
 - [x] Exact-head PR #91 CI passed (Android Debug + Room, legacy JS/workflow lint, documentation links, artwork export, Dependency Review, CodeQL Java/Kotlin and JavaScript/TypeScript); PR #91 squash-merged to main as `a4d98aa24d92b9c161899fbe97a605711dfce32f`.
-- [ ] Verify post-merge Android CI and CodeQL on main; documentation link check already passed (run 47853723425). No preview until all safety gates pass.
+- [x] Verify post-merge Android CI, CodeQL and Documentation Link Check on main after PR #92: runs 47857362835, 47857362839 and 47857362986 all passed. No preview until all safety gates pass.
 
 
 
@@ -1168,3 +1168,13 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - Completed scope: UX audit P1–P16, AndroidX SplashScreen/Material 3 DayNight foundation, localized launcher label, API-26-safe system bars, edge-to-edge, root cleanup and documentation authority.
 - UX-00 remains open for licensed Vazirmatn/Inter binaries, screenshot renderer/baselines, HardcodedText lint, static-analysis/architecture gates and visual QA.
 - Next action: refresh post-merge CI; then implement the first remaining UX-00 acceptance criterion, starting with font assets/licenses. Keep PR #90/MT5 listener disabled until consent and review/edit/discard privacy gates pass.
+
+
+## Latest checkpoint — font assets PR #93 (2026-12-07)
+
+- Main after PR #92: `66f7c1ea59064052f0c4e8f3078fd56642788319`; Android CI, CodeQL and Documentation Link Check all passed.
+- PR #93 latest head: `5742316940cdf07681bbbb9a23367f78a76724dd`, branch `ux/ux-00-font-assets-next`.
+- Added Vazirmatn Regular/Medium/SemiBold/Bold and Inter Variable local font assets, full OFL license texts, `docs/FONTS.md`, updated Compose typography to use Vazirmatn weights, and in-app attribution in Settings.
+- No runtime network/font provider, new permission or Room schema edit.
+- PR #93 remains unmerged until exact-head Android CI, Room schema, docs links and CodeQL are green.
+- Next: refresh PR #93 workflows, inspect any failed step/log, then merge; proceed with screenshot renderer/baselines and lint/architecture gates.
