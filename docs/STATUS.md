@@ -2,17 +2,17 @@
 
 **Last verified:** 2026-12-07  
 **Canonical integration branch:** `main`  
-**Verified main SHA:** `e9f658b4bf8c9f2ad73ddcaa8f381bba480c47a9`  
-**Active work branch:** `ux/ux-00-audit-foundations`  
-**Active PR:** [#91 — UX-00 audit, repository cleanup and theme foundations](https://github.com/kian-irani/trader-apk-project/pull/91)
+**Last verified main SHA:** `a4d98aa24d92b9c161899fbe97a605711dfce32f`  
+**Active documentation branch:** `docs/ux00-post-merge-sync`  
+**Active PR:** post-merge status/plan/roadmap synchronization for UX-00
 
-> This is the single source of truth for current implementation status. Historical plans, archived audits and old handoffs never override this file, the current source, tests or exact-head GitHub Actions.
+> This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
 
 ## Product state
 
-- Product: **Life & Trading Assistant** — Persian-first Native Android application.
+- Product: **Life & Trading Assistant**, Persian-first Native Android.
 - Stack: Kotlin, Jetpack Compose, Room, DataStore, Android SDK 36, min SDK 26, JDK 17, Gradle Wrapper 8.14.8.
-- Product constraints: local/offline-first; no INTERNET permission, accounts, tracking, analytics or cloud SDKs.
+- Local/offline-first; no INTERNET permission, accounts, tracking, analytics or cloud SDKs.
 - MT5 is read-only and opt-in. No broker credentials and no order placement, modification or closing.
 - Monetary position sizing remains disabled until valid account and instrument contract metadata exist.
 - No Native public preview, production-signed APK, Play Store release or physical-device QA is claimed.
@@ -21,8 +21,8 @@
 
 | Milestone | Status | Evidence / boundary |
 |---|---|---|
-| NATIVE-01…09 | DONE / integrated | NATIVE-09 merged through PR #75; main CI and CodeQL passed on the verified main SHA |
-| NATIVE-10 | IN PROGRESS — PR #90 | Parser and Room inbox foundation under review; listener remains disabled until consent/privacy gates pass |
+| NATIVE-01…09 | DONE / integrated | NATIVE-09 merged through PR #75 |
+| NATIVE-10 | IN PROGRESS — draft PR #90 | Parser and Room inbox foundation; listener remains disabled until consent, review/edit/discard and privacy gates pass |
 | NATIVE-11 | OPEN | Unified versioned backup/restore across every Room table and DataStore |
 | NATIVE-12 | OPEN | Validated analytics and reports |
 | NATIVE-13 | OPEN | Security, accessibility, performance and device QA |
@@ -31,34 +31,45 @@
 
 ## UX redesign milestones
 
-By owner direction, UX-00…UX-07 are sequenced before NATIVE-10…15. Existing NATIVE definitions and acceptance criteria remain unchanged.
+UX-00…UX-07 are sequenced before NATIVE-10…15. Existing NATIVE definitions and acceptance criteria remain unchanged.
 
 | Milestone | Status | Scope |
 |---|---|---|
-| UX-00 | IN PROGRESS — PR #91 | Source audit, native window/splash foundation, root cleanup and documentation authority |
-| UX-01 | OPEN | Semantic Light/Dark/AMOLED design system, typography, formatters, shared components, motion and UI Gallery |
+| UX-00 | PARTIAL — PR #91 merged | Source audit, native window/splash foundation, localized label, root cleanup and documentation authority are integrated. Fonts/licenses, screenshot baselines, HardcodedText lint, static-analysis/architecture gates and visual QA remain open. |
+| UX-01 | NEXT | Semantic Light/Dark/AMOLED design system, typography, formatters, shared components, motion and UI Gallery |
 | UX-02 | OPEN | Module registry, dependency handling, typed settings registry and native searchable Settings |
-| UX-03 | OPEN | Splash, onboarding, permissions center and fail-closed MT helper |
+| UX-03 | OPEN | Splash, skippable onboarding, permissions center and fail-closed MT helper |
 | UX-04 | OPEN | Module-generated navigation and bento dashboard |
 | UX-05 | OPEN | Trade entry, Journal and Analytics UI |
 | UX-06 | OPEN | 24-hour Planner and lifestyle modules |
 | UX-07 | OPEN | Accessibility, RTL, performance, motion and rendered visual QA |
 
-## Active PR #91 — exact validation boundary
+## UX-00 merged scope and validation
 
-The first PR head exposed a real Android Lint failure: `android:windowLightNavigationBar` requires API 27 but had been declared in base resources while minSdk is 26. It has been removed from the XML theme and system-bar appearance is now configured through `WindowCompat.getInsetsController`.
+PR [#91](https://github.com/kian-irani/trader-apk-project/pull/91) was squash-merged into `main` as `a4d98aa24d92b9c161899fbe97a605711dfce32f`.
 
-The first repository-cleanup link-check also exposed references to the deleted root docs. README links, FAQ, docs index and the link-check input list were corrected in follow-up commits.
+Integrated:
+- Source-based Native UX audit (P1–P16).
+- AndroidX SplashScreen + Material 3 DayNight window theme, edge-to-edge setup and localized launcher label.
+- API-26-safe system-bar appearance using WindowCompat; no lint suppression or minSdk increase.
+- Root documentation cleanup and canonical docs taxonomy.
+- Bilingual README/FAQ/link updates and documentation link-check workflow paths.
 
-**Do not merge PR #91 until fresh checks pass on its latest head.** The previous failures belong to earlier PR heads and must not be mistaken for the final result.
+Exact PR-head validation on commit `2a360037256fa4b56e0527c5b60f30809894719c`:
+- Android Debug + Room schema: PASS; unit tests, lint and Debug APK steps succeeded.
+- Legacy JS regression + workflow lint: PASS.
+- Documentation local-link check: PASS.
+- Artwork export: PASS.
+- Dependency Review: PASS.
+- CodeQL Java/Kotlin and JavaScript/TypeScript: PASS.
+- PR reviews and blocking review threads: none.
 
-Required exact-head checks:
-- Android Debug + Room schema (unit tests, lint, Debug APK)
-- Legacy JS regression + workflow lint
-- Documentation local-link check
-- Render/artwork export
-- Dependency Review
-- CodeQL Java/Kotlin and JavaScript/TypeScript
+Post-merge validation on `main` commit `a4d98aa24d92b9c161899fbe97a605711dfce32f`:
+- Documentation link check run [47853723425](https://github.com/kian-irani/trader-apk-project/actions/runs/47853723425): PASS.
+- Android CI run [47853723500](https://github.com/kian-irani/trader-apk-project/actions/runs/47853723500): IN PROGRESS at last check.
+- CodeQL run [47853723484](https://github.com/kian-irani/trader-apk-project/actions/runs/47853723484): IN PROGRESS at last check.
+
+Do not infer post-merge Android/CodeQL success from PR-head success. Refresh exact main runs before declaring the integration fully verified.
 
 ## Repository documentation policy
 
@@ -67,11 +78,10 @@ Required exact-head checks:
 - `docs/MASTER_ROADMAP.md`: product scope, milestones and sequencing.
 - `docs/DECISIONS.md`: durable architecture and product decisions.
 - `docs/STRUCTURE.md`: root allowlist and documentation taxonomy.
-- Root-level project instructions and long-form planning are not permitted; keep only the platform-required root files listed in STRUCTURE.md.
-- The unused `workflow-copy.txt` was removed. Active GitHub workflows live only in `.github/workflows/`.
-- `docs/PROJECT_STATUS.md` is a compatibility pointer to this file, not a second status document.
+- Long-form plans, policies, guides and release records belong under `docs/`; active workflows belong only in `.github/workflows/`.
+- `docs/PROJECT_STATUS.md` is a compatibility pointer, not a second status source.
 
-## Safety and data gates before any public Native preview
+## Safety and preview gates
 
 - Remove duplicate boot-rescheduling ownership and prove reminder scheduling idempotent.
 - Verify exact-alarm permission and visible WorkManager/inexact fallback behavior.
@@ -84,20 +94,14 @@ Required exact-head checks:
 ## Needs-User
 
 - Enable a `main` branch ruleset requiring pull requests and stable CI checks; the connected GitHub integration cannot change repository Administration settings.
-- Install a future Native Debug build on the Samsung Galaxy A53 and perform the physical-device checklist: RTL, font scaling, persistence, Health Connect consent/revocation, alarms, Doze, reboot, timezone, accessibility and performance.
-- Apply repository Description, Topics, social preview upload and Pages source/deployment settings; see [REPOSITORY_PROFILE.md](REPOSITORY_PROFILE.md).
+- Install a future Native Debug build on the Samsung Galaxy A53 and perform physical-device QA: RTL, font scaling, persistence, Health Connect consent/revocation, alarms, Doze, reboot, timezone, accessibility and performance.
+- Apply repository Description, Topics, social preview upload and Pages source/deployment settings; see `docs/REPOSITORY_PROFILE.md`.
 - Add production signing secrets only when a production-signed release is intentionally prepared.
 - Configure a public privacy policy URL before any production Health Connect release.
 
-## Main-branch CI evidence
+## Next actions
 
-| Workflow | Run | Result |
-|---|---:|---|
-| CI | [47815404603](https://github.com/kian-irani/trader-apk-project/actions/runs/47815404603) | PASS |
-| CodeQL | [47815404631](https://github.com/kian-irani/trader-apk-project/actions/runs/47815404631) | PASS |
-
-These runs apply only to main SHA `e9f658b4bf8c9f2ad73ddcaa8f381bba480c47a9`; they do not prove the latest PR build or physical-device behavior.
-
-## Next action
-
-The documentation local-link check passed after the root-path corrections. Verify Android Debug + Room schema, Legacy JS/workflow lint, Render, Dependency Review and both CodeQL analyses on the latest PR #91 head; merge only after all exact-head checks pass, then verify post-merge CI on `main`. Continue UX-00 font/license, screenshot-rendering and lint/static-analysis work before UX-01. Keep PR #90 and the MT5 listener fail-closed until UX and privacy gates are satisfied.
+1. Refresh post-merge Android CI and CodeQL runs for main SHA `a4d98aa24d92b9c161899fbe97a605711dfce32f`; inspect any failing job/step/log before changing code.
+2. Finish UX-00: bundle licensed Vazirmatn/Inter fonts, add Compose screenshot renderer/baselines, add HardcodedText lint and static-analysis/architecture gates.
+3. Start UX-01 only after UX-00 foundation acceptance criteria are met.
+4. Keep PR #90 and the MT5 notification listener fail-closed until UX and privacy gates are satisfied.
