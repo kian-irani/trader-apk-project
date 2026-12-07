@@ -2,8 +2,8 @@
 
 ## Active continuation — NATIVE-10 permission lifecycle verification | P1
 
-- [ ] **NATIVE-10.4 — Verify Android notification-access grant/revocation and persisted in-app consent across process recreation.**
-  - Scope: add Robolectric coverage for exact listener-component detection in Android's enabled-listener setting, unrelated/multiple listener entries, revoked/empty access, and opening the system notification-listener settings screen; add DataStore persistence coverage proving the independent in-app auto-journal consent survives repository/process recreation and can be revoked.
+- [ ] **NATIVE-10.4 — Verify Android notification-access grant/revocation and persisted in-app consent across repository recreation.**
+  - Scope: add Robolectric coverage for exact listener-component detection in Android's enabled-listener setting, unrelated/multiple listener entries, revoked/empty access, and opening the system notification-listener settings screen; add DataStore persistence coverage proving the independent in-app auto-journal consent survives repository recreation and can be revoked.
   - Acceptance: Android access and in-app consent remain separate gates; a revoked Android grant is reported as disabled; a revoked in-app consent remains disabled after repository recreation; no test assumes that notification access is granted by default.
   - Files: `app/src/test/java/ir/trader/journal/ui/onboarding/NotificationListenerAccessTest.kt`, `app/src/test/java/ir/trader/journal/data/settings/AppSettingsRepositoryTest.kt`, and only if needed `scripts/validate-native-safety.py`.
   - Validation: targeted Robolectric tests, `testDebugUnitTest`, `lintDebug`, exact-head Android CI and CodeQL. Physical-device permission/revocation/restart QA remains a separate device-only acceptance gate and must not be marked complete from Robolectric.
