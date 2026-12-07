@@ -16,6 +16,7 @@ JOBS = {
     "assets/banner.svg": ("banner.png", 1600, 500),
     "assets/social-preview.svg": ("social-preview.png", 1280, 640),
     "assets/logo-mark.svg": ("icon-512.png", 512, 512),
+    "assets/apple-touch-icon.svg": ("apple-touch-icon.png", 180, 180),
     "assets/store-feature.svg": ("store-feature.png", 1024, 500),
     "assets/showcase-collage.svg": ("showcase-collage.png", 1200, 650),
     "assets/feature-planner.svg": ("feature-planner.png", 600, 340),
