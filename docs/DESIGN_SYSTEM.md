@@ -5,7 +5,7 @@
 این سند شامل دو نوع مرجع است: خط پایه بصری و رفتار رابط Legacy مبتنی بر WebView، و اصولی که باید در Native بازپیاده‌سازی شوند. وضعیت‌های شاخه‌های قدیمی و CSS موجود به‌معنای تحویل Compose نیستند.
 
 - ADR-0001 معماری Kotlin-first و Jetpack Compose را تثبیت کرده است.
-- پیاده‌سازی پایه Compose Theme، Typography و Navigation در NATIVE-02 روی main انجام شده است؛ اجزای محصول و صفحه‌های واقعی هنوز placeholder هستند.
+- پیاده‌سازی پایه Compose Theme، Typography و Navigation در NATIVE-02 انجام شده است. NATIVE-03 صفحات Onboarding، Settings و Permission Center را به‌صورت Native اضافه کرده؛ Today، Planner، Checklist، Trading و Reports هنوز placeholder هستند.
 - جهت بصری قابل استفاده مجدد: Navy/Charcoal و Teal/Emerald. فونت Vazirmatn در Legacy Web استفاده شده؛ Compose فعلاً از SansSerif سیستم و fallback Android استفاده می‌کند و فونت اختصاصی bundle نشده است.
 - هدف دسترس‌پذیری Native: حداقل Touch Target برابر 48dp، پشتیبانی Font Scaling، TalkBack، فوکوس صفحه‌کلید، کنتراست و RTL/LTR ترکیبی.
 - تم روشن/تیره باید با انتخاب کاربر و وضعیت سیستم سازگار باشد؛ رنگ‌ها نباید Hardcode پراکنده در Screenها شوند.
@@ -84,16 +84,16 @@ Snapshot: `629ce6d88a88f34de746b7aad4b7e522da706492`.
 - `TraderJournalTheme` از Material 3 `darkColorScheme` و `LocalLayoutDirection.Rtl` استفاده می‌کند.
 - رنگ‌های واقعی Compose: Primary `#35C7B4`، Teal Soft `#8AE0D4`، Background `#09131F`، Surface `#111E2B`، Surface Variant `#1B2B3A`، Text Primary `#EAF0F6`، Text Secondary `#B7C4D0` و Border `#34485A`.
 - Typography tokens برای headline/title/body/label تعریف شده‌اند؛ FontFamily فعلی `SansSerif` است. Vazirmatn هنوز در منابع Native قرار نگرفته است.
-- Navigation shell فعلی پنج مقصد placeholder دارد: Today، Planner، Checklist، Trading و Reports؛ Settings مسیر جداگانه است و از NATIVE-03 به بعد تکمیل می‌شود.
+- Navigation shell پنج مقصد اصلی دارد: Today، Planner، Checklist، Trading و Reports. Onboarding/Settings در NATIVE-03 پیاده‌سازی شده‌اند؛ Today/Planner/Checklist در NATIVE-05، Trading در NATIVE-09 و Reports در NATIVE-12 تکمیل می‌شوند.
 - Theme روشن، Design System کامل، اجزای فرم/کارت مشترک، Font QA و Compose UI tests هنوز تکمیل نشده‌اند.
 - Android Debug/JUnit، JavaScript Tests و CodeQL روی SHA فوق موفق‌اند؛ این شواهد رندر واقعی فونت/RTL یا Device QA را تأیید نمی‌کنند.
 
 ## معماری اطلاعات و ناوبری هدف
 
 پوسته Native فعلی پنج مقصد placeholder دارد:
-- **Today:** خلاصه روز؛ تکمیل در NATIVE-05.
-- **Planner:** تقویم/برنامه روز و هفته؛ تکمیل در NATIVE-05.
-- **Checklist:** چک‌لیست و اقدام‌های روز؛ تکمیل در NATIVE-05.
+- **Today:** خلاصه روز، تاریخ انتخاب‌شده، اقدام بعدی و پیشرفت روزانه؛ Native Compose در NATIVE-05 پیاده‌سازی شده است.
+- **Planner:** انتخاب تاریخ/هفته، فعالیت‌ها با زمان/مدت/اولویت/تکرار و CRUD؛ Native Compose در NATIVE-05 پیاده‌سازی شده است.
+- **Checklist:** وضعیت روزانه فعالیت‌ها (برنامه‌ریزی‌شده، شروع‌شده، انجام‌شده، ردشده)؛ Native Compose در NATIVE-05 پیاده‌سازی شده است.
 - **Trading:** برنامه‌ریز و ژورنال؛ تکمیل در NATIVE-09.
 - **Reports:** گزارش‌ها و تحلیل‌ها؛ تکمیل در NATIVE-12.
 - **Settings:** مسیر جداگانه و دائمی؛ تکمیل در NATIVE-03.
@@ -140,3 +140,8 @@ Snapshot: `629ce6d88a88f34de746b7aad4b7e522da706492`.
 4. از تست خودکار و Build برای کشف رگرسیون استفاده کن.
 5. در صورت وجود محیط شبیه‌ساز یا دستگاه، تست بصری را نیز اجرا کن؛ نبود آن نباید کار روی کد و تست‌های قابل اجرا را متوقف کند.
 6. پس از تأیید معیارهای فنی، الگو را به سایر صفحات گسترش بده.
+
+
+## NATIVE-05 implementation note
+
+Today, Planner and Checklist use the shared Native Compose design system and the existing Room repository boundary. Automated Compose tests cover primary flows and status states. RTL rendering, narrow-device scrolling, touch targets and accessibility still require physical-device QA; passing CI is not a visual-device sign-off.

@@ -16,7 +16,7 @@
 
 | قابلیت | وضعیت | یادداشت |
 |---|---|---|
-| پوسته Android فعلی | موجود؛ Legacy/Hybrid | مقصد، پوسته Native مستقل است |
+| پوسته Android فعلی | Native shell + Legacy transition | NativeMainActivity launcher است؛ MainActivity قدیمی WebView فقط کد انتقالی و non-exported است |
 | پل JavaScript/Java | موجود؛ Legacy | در معماری نهایی حذف می‌شود |
 | ذخیره‌سازی محلی | موجود در کد | ساختار و مهاجرت داده نیازمند ممیزی |
 | پشتیبان و بازیابی | موجود در کد؛ CI سبز | Backup نسخه‌بندی‌شده، allowlist، validation، حفظ داده ورزش در legacy backup، Import اتمیک، journal، rollback و recovery؛ QA واقعی Restore روی گوشی باز است |
@@ -101,8 +101,8 @@
 | Native Compose entry Activity | موجود در main | `NativeMainActivity` launcher است؛ Activity قدیمی WebView non-exported باقی مانده |
 | RTL Theme و Typography tokens | foundation موجود | RTL صریح و dark Material 3 color scheme؛ FontFamily.SansSerif با fallback سیستم؛ فونت اختصاصی هنوز bundle نشده |
 | Navigation | shell موجود | پنج مقصد اصلی + Settings؛ route metadata با سه JUnit test پوشش داده شده |
-| صفحات اصلی محصول | Placeholder | Dashboard/Planner/Checklist/Trading/Reports/Settings هنوز منطق و persistence واقعی ندارند |
-| Data layer (Room/DataStore) | پیاده‌سازی شده در main | NATIVE-04 Done؛ Room v1، DAOها، Repositoryها، DataStore، تست‌ها و schema snapshot تأیید شده‌اند؛ UI هنوز به این لایه متصل نشده است |
+| صفحات اصلی محصول | جزئی | Onboarding/Settings/Permission Center در NATIVE-03 پیاده‌سازی و merge شده‌اند؛ Today/Planner/Checklist/Trading/Reports هنوز placeholder هستند |
+| Data layer (Room/DataStore) | پیاده‌سازی و بخشی متصل | NATIVE-04 Done؛ Onboarding/Settings به DataStore متصل‌اند؛ PlannerRepository و Room v1 برای NATIVE-05 آماده‌اند |
 | حذف WebView و assets قدیمی | برنامه‌ریزی‌شده | NATIVE-14؛ تا تکمیل جایگزین‌های Native حذف نمی‌شوند |
 | PR #42 و #23 | بسته، ادغام‌نشده | هیچ‌کدام مقصد ادغام نیستند؛ منطق مستقل فقط پس از بازبینی و تست منتقل می‌شود |
 
@@ -121,9 +121,9 @@
 | حوزه | وضعیت Native | Task |
 |---|---|---|
 | Foundation و Design System | تکمیل‌شده در main | NATIVE-02؛ سه JUnit route test و CI موفق |
-| Domain، Room، DataStore و Repository | آماده شروع | NATIVE-04؛ تسک بعدی P0 |
-| Onboarding، Settings، Permission Center | برنامه‌ریزی‌شده؛ وابسته به DataStore | NATIVE-03 |
-| Dashboard، Planner، Calendar و Checklist | برنامه‌ریزی‌شده | NATIVE-05 |
+| Domain، Room، DataStore و Repository | تکمیل‌شده در main | NATIVE-04؛ schema v1 و Repository tests تأیید شده‌اند |
+| Onboarding، Settings، Permission Center | پیاده‌سازی‌شده؛ CI سبز | NATIVE-03؛ PR #66 merged؛ Device QA هنوز pending |
+| Dashboard، Planner، Calendar و Checklist | پیاده‌سازی شده؛ PR #68 | NATIVE-05؛ exact code-head CI سبز؛ merge/main و device QA pending |
 | Routine، Sleep، Habits و Reminder Engine | برنامه‌ریزی‌شده | NATIVE-06 |
 | Fitness، آب/تغذیه، Study/Focus | برنامه‌ریزی‌شده | NATIVE-07 |
 | Tasks، Events و Finance | برنامه‌ریزی‌شده | NATIVE-08 |
@@ -147,4 +147,9 @@ This is an implementation checkpoint on native/native-04-data-layer, not a relea
 
 The initial Native persistence boundary is merged into main and validated by PR and post-merge CI. It covers planner tasks/daily status, sleep records, habits/daily logs, trade records and app settings. Room schema v1 is checked in; DataStore holds onboarding and app preferences. This is infrastructure, not a claim that the corresponding end-user screens are complete.
 
-**Still pending:** NATIVE-03 onboarding/settings/permissions UI; NATIVE-05/06 planner and sleep screens; NATIVE-09 trading journal UI; physical-device QA.
+**Still pending:** NATIVE-05 Today/Planner/Checklist screens; NATIVE-06 sleep/habits; NATIVE-09 trading journal UI; physical-device QA.
+
+
+## NATIVE-05 — Native dashboard, planner and checklist
+
+PR #68 implements the Today dashboard, Planner and Checklist in Jetpack Compose. The domain scheduling layer handles one-off and weekly tasks, start-date boundaries, daily progress and next-action selection. Planner supports task create/edit/delete, weekly navigation/date picker, optional time/duration/priority and recurrence. Checklist persists per-date status through PlannerRepository. Exact code-head Android tests, Compose UI tests, Android lint, Debug APK and legacy/workflow checks passed on run 47685873245. Physical-device QA and main merge verification remain pending.

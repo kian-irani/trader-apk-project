@@ -1,14 +1,16 @@
-## Current validation state — CI stabilization and SYS-01 (2026-12-06)
+## Current validation state — NATIVE-03 merged (2026-12-06)
 
-- PR #63 exact-head CI passed after rerun: Android Debug + Room schema and legacy JavaScript/actionlint both succeeded; PR #63 was squash-merged.
-- Main push after that merge: Kotlin/KSP and Java compilation succeeded, but `testDebugUnitTest` failed because Maven Central returned HTTP 429 while resolving `org.robolectric:nativeruntime-dist-compat:1.0.18`. This was a dependency download failure, not a Kotlin compiler or test assertion failure. See [the main CI run](https://github.com/kian-irani/trader-apk-project/actions/runs/47676135876).
-- SYS-01 adds a GCS Maven Central mirror before Maven Central, with Maven Central retained as fallback. This mitigation remains unverified until the exact PR-head CI passes.
-- Current Android gate: `./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace`.
-- Current Release gate: `./gradlew --no-daemon testDebugUnitTest lintRelease assembleRelease --stacktrace` after secure signing-key validation.
-- Current Preview gate: `./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace`.
-- Shared legacy scripts: `bash scripts/check-legacy-js-syntax.sh` and `bash scripts/test-legacy-js.sh`; the latter runs all ten regression suites for CI, Release and Preview.
-- All Android workflows must use the committed Gradle Wrapper 8.14.8 and Android SDK 36; never install a separate Gradle version in a workflow.
-- SYS-01 adds Domain model validation tests. Compose UI and physical-device tests remain future tasks because the current navigation destinations are placeholders.
+- PR #64 SYS-01 is merged. The GCS Maven Central mirror, explicit Robolectric runtime mirror, shared legacy JS scripts, workflow drift validator, aligned Wrapper/SDK, Room preflight, Android lint and Native safety guard are in main.
+- PR #66 NATIVE-03 is merged. Exact-head PR CI and post-merge main CI passed: Room schema preflight, Native privacy guardrails, Android unit/Compose tests, Android lint, Debug APK, legacy JavaScript regression, workflow consistency validation and actionlint.
+- Post-merge CodeQL passed for Java/Kotlin and JavaScript/TypeScript.
+- The initial NATIVE-03 Compose test failures were test-design defects: field selection depended on node order and save actions were off-screen. Stable semantics tags and explicit scroll-to-action fixed the tests; assertions were retained.
+- Current main runtime: NativeMainActivity is the Compose launcher; Onboarding, Settings and Permission Center are implemented and DataStore-backed. Today, Planner, Checklist, Trading and Reports remain placeholders. Legacy assets remain until NATIVE-14.
+- Current Android gate: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace.
+- Current Release gate: ./gradlew --no-daemon testDebugUnitTest lintRelease assembleRelease --stacktrace after secure signing-key validation.
+- Current Preview gate: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace.
+- Shared legacy scripts: bash scripts/check-legacy-js-syntax.sh and bash scripts/test-legacy-js.sh; the latter runs all ten regression suites for CI, Release and Preview.
+- All Android workflows must use the committed Gradle Wrapper 8.14.8 and Android SDK 36.
+- Physical-device QA, signed production release and real-device permission/alarm/reboot testing are not claimed.
 
 # Build and Test Baseline
 
@@ -433,3 +435,14 @@ Local Gradle execution was unavailable in the current container because outbound
 **Artifacts:** main APK artifact 15997556913 (12,656,134-byte artifact ZIP); Room schema artifact 15997023301. The checked-in Room schema JSON and the generated main CI snapshot have the same Git blob SHA: d6a158bd3cd8c0a3318d4e0933e9f9ab6aa4ee24.
 
 **Tests added:** Robolectric Room tests for planner/status CRUD, foreign-key rejection and cascade deletion; habit-log cascade; sleep/trade persistence; repository round trips across planner, sleep, habit and trade models; Preferences DataStore update/persistence. Physical-device QA is not included in this CI result.
+
+
+## NATIVE-05 exact code-head validation — 2026-12-06
+
+- PR: #68; code SHA `e3c6ef63d70c9219d5c6a52123c8951f2cdac9c8`.
+- Workflow run: 47685873245 — PASS.
+- Android job: Room schema preflight PASS; Native privacy guardrails PASS; `./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace` completed with BUILD SUCCESSFUL in 1m 2s; unit-test report, lint report and Debug APK artifacts uploaded.
+- Legacy job: Android workflow consistency validation, actionlint, JavaScript syntax and legacy regression PASS.
+- Artifacts: unit-test report 16002268785; lint report 16001839759; Debug APK 16002248893.
+- Initial run 47685547056 failed one Compose assertion because the test expected a different Checklist semantics tag. The tag was corrected on the PR branch; the rerun above passed.
+- These results apply to the stated code SHA. Documentation updates trigger a new run; merge only after the final documentation-inclusive PR head passes. Physical-device QA is not included.
