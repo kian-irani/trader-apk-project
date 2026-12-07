@@ -45,8 +45,9 @@ fun TradingScreen(
     var showEditor by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<TradeRecord?>(null) }
     val closed = trades.filter { it.exitPrice != null }
-    val wins = closed.count { (it.profitLoss ?: 0.0) > 0.0 }
-    val net = closed.sumOf { it.profitLoss ?: 0.0 }
+    val scoredClosed = closed.filter { it.profitLoss != null }
+    val wins = scoredClosed.count { it.profitLoss!! > 0.0 }
+    val net = scoredClosed.sumOf { it.profitLoss!! }
 
     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("برنامه‌ریزی و ژورنال معاملات", style = MaterialTheme.typography.headlineSmall)
@@ -55,7 +56,7 @@ fun TradingScreen(
         Card {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("خلاصه معاملات بسته‌شده", style = MaterialTheme.typography.titleMedium)
-                Text("تعداد: ${closed.size}  |  برد: ${wins}  |  نرخ برد: ${if (closed.isEmpty()) "—" else DecimalFormat("0.0").format(wins * 100.0 / closed.size) + "%"}")
+                Text("بسته‌شده: ${closed.size}  |  دارای نتیجه: ${scoredClosed.size}  |  برد: ${wins}  |  نرخ برد: ${if (scoredClosed.isEmpty()) "—" else DecimalFormat("0.0").format(wins * 100.0 / scoredClosed.size) + "%"}")
                 Text("سود/زیان خالص ثبت‌شده: ${DecimalFormat("0.00").format(net)}")
                 Text("ارزش‌ها فقط از معاملات واردشده محاسبه می‌شوند؛ داده ناقص حذف یا حدس زده نمی‌شود.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
