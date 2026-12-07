@@ -3,38 +3,32 @@
 Last reviewed: 2026-12-07
 
 ## Current reality
-- `main` is the canonical integration branch.
-- NATIVE-02, NATIVE-03, NATIVE-04, NATIVE-05, NATIVE-06 and SYS-01 are merged.
-- NATIVE-05 is delivered as Native Compose Today dashboard, Planner, Calendar navigation and Checklist, backed by Room v1.
-- NATIVE-06 is delivered as Native Sleep, Habits and Reminders:
-  - Sleep sessions are imported read-only from Health Connect after explicit READ_SLEEP consent; no manual sleep-entry form is provided. Initial import is limited to the last 30 days and records are stored locally in Room.
-  - Habits support create/edit, configurable unit/target, per-day progress and archive/reactivation.
-  - Reminders use timezone-aware weekly recurrence, DataStore persistence, daily Done/Skipped history, AlarmManager scheduling, Done/Skip/Snooze notification actions and reboot/package-replacement/clock/timezone rescheduling.
-- NATIVE-06 exact-head PR CI passed Android unit/Compose tests, Android lint, Debug APK assembly, Room schema preflight, Native privacy guards, legacy JS regression, workflow consistency validation and actionlint.
-- Post-merge main CI passed after rerun on the latest main documentation commit. CodeQL Java/Kotlin and JavaScript/TypeScript analyses also passed.
-- Room schema remains v1; NATIVE-06 did not add a Room migration. Sleep and habit data reuse existing Room entities/repositories; reminders use DataStore Preferences.
-- No INTERNET permission or cloud sync was added for Health Connect or reminders. The app reads sleep data only after user consent and rechecks permission before import.
-- Exact alarms are used only when Android reports special access; otherwise reminders use inexact allow-while-idle scheduling. No restricted USE_EXACT_ALARM permission is declared.
-- Legacy `Alarms.java` is not reused by Native reminders. Legacy MT5 NotificationListener remains disabled fail-closed; user consent alone does not activate it.
-- Legacy WebView/Java/JavaScript remains a transition/reference surface. No new product features should be built there.
+- `main` is the canonical integration and release branch; changes enter through topic branches and pull requests.
+- NATIVE-02 through NATIVE-06 and SYS-01 are merged.
+- NATIVE-05 delivers the Native Today dashboard, Planner, Calendar navigation and Checklist, backed by Room.
+- NATIVE-06 delivers Health Connect read-only sleep import with explicit consent, habits and timezone-aware local reminders.
+- NATIVE-07 implementation is complete in PR #73; exact-head Android/Compose tests, Android lint, Debug APK, Room schema preflight, Native privacy guards, legacy JS regression, workflow consistency and actionlint passed. The PR merge and post-merge main checks are the integration gate.
+- Native Wellness covers workout plans/sessions/sets, hydration, optional nutrition and study/focus sessions. Destructive actions require confirmation; hydration/nutrition edits preserve identity and timestamps.
+- Room schema is v2 with a reviewed v1→v2 migration. Wellness Backup codec covers wellness records only; unified app-wide Backup/Restore remains NATIVE-11.
+- Trading and Reports remain unfinished Native destinations. Legacy WebView assets remain until NATIVE-14.
 - No physical-device QA or signed production release is claimed.
 
 ## Milestones
-- M0 — Process/build/CI reliability: SYS-01 guardrails complete; main branch protection remains an owner-only action. PR #65 branch-hygiene follow-up is still separate.
+- M0 — Process/build/CI reliability: SYS-01 guardrails complete; main branch protection remains an owner-only action. PR #65 branch-hygiene follow-up is separate.
 - NATIVE-02 — Native shell/toolchain: DONE.
 - NATIVE-03 — Onboarding, Settings and Permission Center: DONE.
 - NATIVE-04 — Room/DataStore foundation: DONE.
-- NATIVE-05 — Today dashboard, Planner, Calendar and Checklist: DONE; PR #68 merged.
-- NATIVE-06 — Sleep, Habits and Reminder Engine: DONE in code and exact-head CI; PR #69 merged. Physical-device QA remains pending.
-- NATIVE-07 — Fitness, water/nutrition and Study/Focus: NEXT, not started.
-- NATIVE-08 — Tasks, Events and Personal Finance: NOT STARTED.
+- NATIVE-05 — Today dashboard, Planner, Calendar and Checklist: DONE.
+- NATIVE-06 — Sleep, Habits and Reminder Engine: DONE; physical-device QA remains pending.
+- NATIVE-07 — Fitness, hydration/nutrition and Study/Focus: implementation and exact-head CI DONE; merge/main verification pending at this checkpoint.
+- NATIVE-08 — Tasks, Events and Personal Finance: draft PR #72 exists; its exact-head CI passed on an earlier main base. Rebase/update and rerun required after NATIVE-07 merges.
 - NATIVE-09 — Trading Planner, Risk, Checklist and Journal: NOT STARTED.
-- NATIVE-10 onward — MT5 integration, reports/analytics, backup/restore, health integrations and WebView retirement: NOT COMPLETE.
+- NATIVE-10 onward — MT5 integration, unified backup/restore, reports/analytics, security/QA, WebView retirement and Native RC: NOT COMPLETE.
 
 ## Needs-User
 - Configure main branch protection/ruleset requiring PR CI checks; the connected GitHub integration cannot apply repository Administration settings.
-- Install the Debug APK artifact from the successful PR #69 Actions run and test on the physical Android phone: Health Connect provider availability, READ_SLEEP grant/revocation, sleep import, RTL, scrolling, habit persistence, notification permission, reminder delivery, Doze delay, snooze, Done/Skip actions, reboot and timezone changes.
-- Add a public privacy policy URL in Play Console before any production Health Connect release; the in-app rationale is not a substitute for store policy metadata.
+- Install a verified Debug APK and test on the physical Android phone: onboarding, RTL/font scaling, persistence, Health Connect consent/revocation, sleep import, reminders/Doze/snooze/reboot/timezone, workout/hydration/nutrition/focus CRUD and accessibility.
+- Add a public privacy policy URL in Play Console before any production Health Connect release.
 - Add release-signing secrets only when a signed production release is required.
 - Provide/approve a redistributable Vazirmatn font file if bundled font is required; system sans remains the fallback.
 
@@ -50,13 +44,9 @@ Last reviewed: 2026-12-07
 - MT5 integration stays read-only and opt-in; no automated order/position actions or broker credentials.
 
 ## Open pull requests
-- PR #65: safe pruning of fully merged topic branches; remains separate from product milestones and requires revalidation against current main.
-- PR #68: NATIVE-05 merged.
-- PR #69: NATIVE-06 merged.
-- PR #67: closed as a duplicate of PR #68; its branch is preserved for audit/recovery.
-
-## Post-v1 backlog
-Biometric lock, today widget, Jalali calendar display, weekly review, CSV export, additional broker formats, Health Connect history/extra data types, personal finance, nutrition and assistant features.
+- PR #73: NATIVE-07 implementation and exact-head checks complete; merge and post-merge verification pending at this checkpoint.
+- PR #72: draft NATIVE-08; requires update/rebase after NATIVE-07 integration.
+- PR #65: branch-hygiene follow-up; separate from product milestones.
 
 ## Next step
-Verify the post-merge main CI and CodeQL results after the latest documentation commit. Then start NATIVE-07. Keep physical-device QA and production signing as explicit owner actions; keep MT5 listener disabled until the separate security/consent milestone is complete.
+Merge PR #73 only with its documentation-inclusive exact-head checks green; verify main CI and CodeQL, then publish an explicitly unsigned Native wellness preview with clear limitations. After that, update/rebase PR #72 against the verified main. Keep physical-device QA and production signing as owner actions; keep MT5 listener disabled until its separate security/consent milestone is complete.
