@@ -1,9 +1,9 @@
 # Project status
 
-**Current main SHA:** `454839e6b60556f60fa87f9de412a1465a63c912`  
+**Current main SHA:** `ce0032bbaf3b4c9410657a43a6598f03c7caf850`  
 **Canonical integration branch:** `main`  
-**Latest integration:** PR [#121](https://github.com/kian-irani/trader-apk-project/pull/121) merged at the current main SHA; it synchronizes Native 11 status and active milestones.  
-**Main verification:** CI run [47899330790](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330790), CodeQL [47899330887](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330887), and documentation link check [47899330768](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330768) all completed successfully on this exact main SHA.  
+**Latest integration:** PR [#126](https://github.com/kian-irani/trader-apk-project/pull/126) merged at `ce0032bbaf3b4c9410657a43a6598f03c7caf850`; it reconciles Native milestones and exact-head CI evidence.  
+**Main verification:** documentation link check [47907124079](https://github.com/kian-irani/trader-apk-project/actions/runs/47907124079) passed on this exact main SHA; Android CI [47907124090](https://github.com/kian-irani/trader-apk-project/actions/runs/47907124090) and CodeQL [47907124116](https://github.com/kian-irani/trader-apk-project/actions/runs/47907124116) are still running.  
 **Latest Native preview:** [v0.7.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.2), unsigned Debug APK for testing only; source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`.
 
 > This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
@@ -22,7 +22,7 @@
 | Milestone | Status | Evidence / boundary |
 |---|---|---|
 | NATIVE-01…09 | DONE / integrated | NATIVE-09 merged through PR #75 |
-| NATIVE-10 | STAGED in PR #116 | Conservative MT5 parser, bounded Room inbox, migration tests; listener remains disabled pending consent/privacy controls |
+| NATIVE-10 | IN PROGRESS — repository review/edit implementation under exact-head validation | Parser, bounded Room inbox and conditional pending-only review/edit DAO/repository operations; consent, lifecycle/revocation, privacy and user-facing UI remain open; listener disabled |
 | NATIVE-11 | STAGED foundation in PR #116 | AES-GCM/PBKDF2 backup encryption foundation; full versioned Room + DataStore export/restore remains open |
 | NATIVE-12 | STAGED in PR #116 | Deterministic trade analytics and unit tests; account/currency scoping limitations documented |
 | NATIVE-13 | OPEN | Security, accessibility, performance and device QA |
@@ -185,3 +185,14 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 3. Review PR #123 validation and caller coverage, then continue NATIVE-10 consent/revocation/privacy/UI lifecycle in isolated file ownership.
 4. Continue NATIVE-11 unified Room + DataStore backup/restore and NATIVE-13 quality audits on disjoint branches; serialize schema, manifest, app-container, settings and navigation changes.
 5. Keep NATIVE-15 blocked until all preceding acceptance, exact-head CI, post-merge main verification and required physical-device QA are complete.
+
+
+## Execution checkpoint — 2026-12-07 23:34 UTC
+
+- PR #126 merged at main SHA `ce0032bbaf3b4c9410657a43a6598f03c7caf850`.
+- Post-merge docs link check passed (run 47907124079); Android CI (47907124090) and CodeQL (47907124116) are still running and must not be reported as passed.
+- PR #120 latest head is `2439c9089ca804ea5223572c8b29de2ada62ea05`; docs, artwork and Dependency Review passed; Android CI and CodeQL are running.
+- PR #123 remains open on stale branch/head `bb2c222ae30ad05c90276eb9c487029d62856bcb`; earlier Actions runs failed at startup with zero jobs. GitHub rejected retry of those runs (HTTP 403: run cannot be retried), confirming a fresh exact-head validation is required rather than blind retry.
+- A clean NATIVE-10 branch `native-10/review-edit-inbox-events-main-v3` was created directly from current main. It carries only three intended implementation/test files plus canonical plan/status/roadmap/build evidence. It is not yet a PR and its checks have not run.
+- MT5 listener remains disabled by manifest and guarded by `scripts/validate-native-safety.py`; no activation is authorized.
+- No production release or device QA is claimed.
