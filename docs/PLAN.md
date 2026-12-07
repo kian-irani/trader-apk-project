@@ -1136,7 +1136,7 @@ Older checkpoint/handoff entries in this file are retained as historical audit r
 
 This workstream is scheduled before NATIVE-10…15 by explicit owner direction. Existing NATIVE milestone definitions and acceptance criteria remain unchanged; their execution is rescheduled behind UX-00…UX-07. Source and exact-head CI remain the evidence for completion.
 
-- [x] **UX-00 — Audit, foundations, fonts and screenshot capture (P0), partial delivery merged in PRs #91/#92/#93/#95:** source audit P1–P16; SplashScreen + Material 3 DayNight; localized launcher label; API-26-safe system bars; root/docs cleanup; local licensed Vazirmatn/Inter; in-app font attribution; Roborazzi/Robolectric Compose capture workflow for Persian onboarding/light and Settings/dark. Remaining acceptance: commit golden PNG baselines and enable diff verification; HardcodedText lint; static-analysis/architecture gates; final visual QA.
+- [x] **UX-00 — Audit, foundations, fonts, screenshot capture and quality gates (P0), partial delivery merged in PRs #91/#92/#93/#95/#96/#97:** source audit P1–P16; SplashScreen + Material 3 DayNight; localized launcher label; API-26-safe system bars; root/docs cleanup; local licensed Vazirmatn/Inter; in-app font attribution; Roborazzi/Robolectric Compose capture; HardcodedText Lint error; Native architecture boundary validator; protected broadcast action allowlist. Remaining acceptance: commit golden PNG baselines and enable diff verification; final visual QA.
 - [ ] **UX-01 — Design system + UI Gallery (P0):** Light/Dark/AMOLED tokens, contrast tests, typography, formatters, shared components, motion and debug Gallery.
 - [ ] **UX-02 — Module registry + native Settings (P0):** typed module registry/dependencies, hide-not-delete behavior, typed DataStore settings registry, instant apply, search and permission attention state; verify Settings route and close #47.
 - [ ] **UX-03 — Splash/onboarding/permissions/MT helper (P1):** skippable visual onboarding, auto-detected defaults, consent explanations and fail-closed MT helper.
@@ -1157,7 +1157,6 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [ ] Commit reviewed golden PNG baselines and enable deterministic pixel-diff verification in CI.
 - [x] Promote Android Lint `HardcodedText` to error; latest pre-change lint report had no findings.
 - [x] Add Native package dependency-boundary validator and run it from shared Android workflow validation.
-- [ ] Commit golden screenshot PNGs and enable deterministic pixel-diff verification.
 - [x] Exact-head PR #91 CI passed (Android Debug + Room, legacy JS/workflow lint, documentation links, artwork export, Dependency Review, CodeQL Java/Kotlin and JavaScript/TypeScript); PR #91 squash-merged to main as `a4d98aa24d92b9c161899fbe97a605711dfce32f`.
 - [x] Verify post-merge Android CI, CodeQL and Documentation Link Check on main after PR #92: runs 47857362835, 47857362839 and 47857362986 all passed. No preview until all safety gates pass.
 
