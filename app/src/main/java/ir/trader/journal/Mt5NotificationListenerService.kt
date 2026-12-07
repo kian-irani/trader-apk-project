@@ -22,8 +22,8 @@ import kotlinx.coroutines.launch
  * Native MT5-only notification bridge.
  *
  * Android grants listener access at OS level. This service applies a second, in-app consent
- * gate and an exact source-package allowlist before parsing. Notification text is transient:
- * only validated structured fields and a one-way deduplication digest reach Room.
+ * gate and an exact source-package allowlist before reading notification content. Raw text is
+ * transient: only validated structured fields and a one-way deduplication digest reach Room.
  */
 class Mt5NotificationListenerService : NotificationListenerService() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -49,19 +49,26 @@ class Mt5NotificationListenerService : NotificationListenerService() {
 
     private fun capture(sbn: StatusBarNotification) {
         if (!Mt5NotificationSourceFilter.accepts(sbn.packageName)) return
-        val notification = sbn.notification ?: return
-        if ((notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0) return
-        val extras = notification.extras ?: return
-        val text = extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()
-            ?: extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()
-            ?: return
-        val postedAt = notification.`when`.takeIf { it > 0L } ?: sbn.postTime
-        val event = Mt5NotificationParser.parse(text, postedAt) ?: return
-        val deduplicationKey = digest(sbn.packageName, sbn.key, postedAt, text)
 
         serviceScope.launch {
             try {
+                // Do not inspect notification extras or parse content until both consent
+                // and Android's listener grant are active. The OS grant is enforced by binding.
                 if (!settings.settings.first().autoJournalEnabled) return@launch
+
+                val notification = sbn.notification ?: return@launch
+                if ((notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0) return@launch
+                val extras = notification.extras ?: return@launch
+                val text = extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()
+                    ?: extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()
+                    ?: return@launch
+                val postedAt = notification.`when`.takeIf { it > 0L } ?: sbn.postTime
+                val event = Mt5NotificationParser.parse(text, postedAt) ?: return@launch
+
+                // Re-check immediately before persistence so a consent revocation during
+                // parsing prevents the pending callback from writing a new inbox row.
+                if (!settings.settings.first().autoJournalEnabled) return@launch
+                val deduplicationKey = digest(sbn.packageName, sbn.key, postedAt, text)
                 inbox.capture(
                     deduplicationKey = deduplicationKey,
                     event = event,
