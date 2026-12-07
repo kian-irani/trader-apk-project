@@ -804,7 +804,8 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
   5. Backup codec و migration schema v2 بدون تغییر باقی بمانند؛ هیچ destructive migration اضافه نشود.
 - **Affected paths:** `RoomStorage.kt`, `Repositories.kt`, `WellnessRepositories.kt`, `WellnessScreens.kt`, `AppNavigation.kt`, `DataLayerTest.kt`, `WellnessScreensTest.kt`.
 - **Validation:** Android unit/Compose tests، Room persistence/cascade tests، lint، Debug APK، Room schema preflight، privacy guardrails، legacy JS/actionlint CI.
-- **Branch / checkpoint:** `native/native-07-crud-completion`, based on merged NATIVE-07 main SHA `c5f5ae89e6ebaf5ea83b05a58b4dc795ead3982e`.
+- **Branch / checkpoint:** `native/native-07-crud-completion`, PR [#71](https://github.com/kian-irani/trader-apk-project/pull/71), based on merged NATIVE-07 main SHA `c5f5ae89e6ebaf5ea83b05a58b4dc795ead3982e`.
+- **Session handoff (2026-12-07):** DAO/repository/UI wiring and Room/Compose tests are committed. PR CI run `47775893494` was still running at handoff; legacy JS/workflow lint passed, Android Debug + Room schema job was in progress. Do not merge until the complete CI matrix passes and review confirms the Compose deletion flows and Room cascade test. If CI fails, fix the root cause on this branch, rerun the full checks, and update this checkpoint.
 
 #### NATIVE-05 — Dashboard امروز، Planner، Calendar view و Checklist
 - **Priority / Status:** P0 / In Progress
