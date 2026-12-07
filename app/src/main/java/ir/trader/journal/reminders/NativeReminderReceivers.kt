@@ -201,6 +201,7 @@ class ReminderActionReceiver : BroadcastReceiver() {
                         }
                         app.reminderRepository.saveLog(ReminderLog(reminderId, date, outcome))
                         NotificationManagerCompat.from(context).cancel(reminderId.hashCode())
+                        ReminderAlarmScheduler.cancel(context, reminderId)
                         ReminderAlarmScheduler.scheduleNext(context)
                     }
                     ReminderAlarmScheduler.ACTION_SNOOZE -> {
