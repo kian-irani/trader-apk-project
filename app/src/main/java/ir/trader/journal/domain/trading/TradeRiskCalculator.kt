@@ -7,12 +7,24 @@ data class TradeRiskMetrics(val stopDistance: Double?, val rewardDistance: Doubl
 
 object TradeRiskCalculator {
     fun calculate(trade: TradeRecord): TradeRiskMetrics {
-        val risk = trade.stopLoss?.let { kotlin.math.abs(trade.entryPrice - it) }?.takeIf { it.isFinite() && it > 0.0 }
-        val reward = trade.takeProfit?.let { kotlin.math.abs(it - trade.entryPrice) }?.takeIf { it.isFinite() && it > 0.0 }
-        val realized = if (risk != null && trade.exitPrice != null) {
+        val entry = trade.entryPrice.takeIf { it.isFinite() && it > 0.0 }
+        val stop = trade.stopLoss?.takeIf { it.isFinite() && it > 0.0 }
+        val target = trade.takeProfit?.takeIf { it.isFinite() && it > 0.0 }
+        val validStop = entry != null && stop != null && when (trade.direction) {
+            TradeDirection.BUY -> stop < entry
+            TradeDirection.SELL -> stop > entry
+        }
+        val validTarget = entry != null && target != null && when (trade.direction) {
+            TradeDirection.BUY -> target > entry
+            TradeDirection.SELL -> target < entry
+        }
+        val risk = if (validStop) kotlin.math.abs(entry!! - stop!!) else null
+        val reward = if (validTarget) kotlin.math.abs(target!! - entry!!) else null
+        val exit = trade.exitPrice?.takeIf { it.isFinite() && it > 0.0 }
+        val realized = if (risk != null && entry != null && exit != null) {
             val move = when (trade.direction) {
-                TradeDirection.BUY -> trade.exitPrice - trade.entryPrice
-                TradeDirection.SELL -> trade.entryPrice - trade.exitPrice
+                TradeDirection.BUY -> exit - entry
+                TradeDirection.SELL -> entry - exit
             }
             (move / risk).takeIf { it.isFinite() }
         } else null
