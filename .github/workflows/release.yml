@@ -1,0 +1,47 @@
+name: Native Debug Preview Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build, test and publish Debug preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK 36
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Validate Room and Native safety
+        run: |
+          python3 scripts/validate-room-schemas.py
+          python3 scripts/validate-native-safety.py
+      - name: Test, lint and build Debug APK
+        env:
+          APP_VERSION_CODE: ${{ github.run_number }}
+          APP_VERSION_NAME: ${{ github.ref_name }}
+        run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace
+      - name: Prepare release files and checksums
+        run: |
+          mkdir -p release
+          cp app/build/outputs/apk/debug/app-debug.apk "release/Life-Trading-Assistant-${GITHUB_REF_NAME}-debug.apk"
+          cd release
+          sha256sum -- ./*.apk > SHA256SUMS
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" ./release/* \
+            --title "Life & Trading Assistant ${GITHUB_REF_NAME} — Debug Preview" \
+            --generate-notes --prerelease

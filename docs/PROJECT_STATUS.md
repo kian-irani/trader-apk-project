@@ -1,4 +1,31 @@
-## Verified development checkpoint — 2026-12-06
+# وضعیت پروژه — Project Status
+
+> **Snapshot معتبر — 2026-12-07:** NATIVE-01 تا NATIVE-09 در `main` ادغام شده‌اند. NATIVE-09 از طریق PR #75 ادغام شده است. SHA اصلی: `d3e9db5c50589deeba93f6abf904a8c35d70040f`. اجرای CI شماره 47815404603 و CodeQL شماره 47815404631 روی همین SHA موفق‌اند. گام بعد NATIVE-10 است. NATIVE-11 تا NATIVE-15 باز هستند. هنوز Native Preview عمومی، APK امضاشده تولیدی یا QA روی گوشی واقعی تأیید نشده است. وضعیت قدیمی‌تر این سند تاریخچه است و در صورت تعارض، [STATUS.md](STATUS.md) مرجع جاری است.
+
+## وضعیت Native تأییدشده
+
+- NATIVE-01 تا NATIVE-04: ممیزی معماری، پوسته Native و زیرساخت داده.
+- NATIVE-05: داشبورد امروز، Planner، Calendar navigation و Checklist.
+- NATIVE-06: Health Connect خواب به‌صورت read-only و opt-in، عادت‌ها و یادآورهای محلی timezone-aware.
+- NATIVE-07: برنامه و جلسات ورزش/ست‌ها، آب، تغذیه اختیاری و Focus/Study؛ Room v2 و Wellness Backup codec.
+- NATIVE-08: وظایف، رویدادها و امور مالی شخصی.
+- NATIVE-09: ژورنال دستی معاملات، CRUD، چک‌لیست پایدار و معیارهای R؛ اعتبارسنجی جهت SL/TP.
+- NATIVE-10: اتصال اعلان MT5 هنوز کامل/فعال نشده؛ Listener موجود باید تا تکمیل رضایت، parser، صف پایدار و بازبینی fail-closed بماند.
+- NATIVE-11: Backup/Restore فعلی فقط Wellness را پوشش می‌دهد؛ Backup یکپارچه همه داده‌ها باز است.
+- NATIVE-12 تا NATIVE-15: Analytics، امنیت/دسترس‌پذیری/کارایی/QA، حذف WebView و Native RC باز هستند.
+
+## دروازه‌های انتشار و ایمنی
+
+- هیچ Native Preview عمومی منتشر نشده است؛ Releases قدیمی متعلق به نسخه Legacy Hybrid/WebView هستند.
+- امضای Production، انتشار Play Store و QA گوشی واقعی تأیید نشده‌اند.
+- محاسبه حجم پوزیشن و ریسک پولی تا ورود موجودی حساب و مشخصات قراردادی معتبر نماد غیرفعال است.
+- MT5 فقط‌خواندنی و opt-in خواهد بود؛ بدون رمز بروکر و بدون ثبت/ویرایش/بستن سفارش.
+- پروژه local-first/offline-first است؛ Backend و Cloud Sync جزو MVP نیستند.
+- Room schema فقط با ابزار تولیدی Room به‌روزرسانی می‌شود؛ ویرایش دستی فایل generated ممنوع است.
+
+---
+
+## Historical checkpoints (superseded by the current snapshot)
 
 - Current main: fb817a050e452a8ff429c9761d0556592be76e08.
 - PR #61 merged: Native Room/DataStore foundation.

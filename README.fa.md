@@ -2,160 +2,283 @@
 
 <div align="center">
 
-<img src="docs/brand/hero.svg" alt="دستیار زندگی و ترید" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img src="assets/banner.svg" alt="دستیار زندگی و ترید؛ برنامه‌ریزی روزانه و ثبت منظم معاملات" width="100%">
+</picture>
 
-[![ساخت اندروید](https://github.com/kian-irani/trader-apk-project/actions/workflows/android-build.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/android-build.yml)
-[![تست جاوااسکریپت](https://github.com/kian-irani/trader-apk-project/actions/workflows/javascript-tests.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/javascript-tests.yml)
+<p align="center"><img src="assets/logo-mark.svg" alt="نشان برنامه دستیار زندگی و ترید" width="76"></p>
+
+[![CI](https://img.shields.io/github/actions/workflow/status/kian-irani/trader-apk-project/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/kian-irani/trader-apk-project/actions/workflows/ci.yml)
+[![مجوز](https://img.shields.io/badge/license-MIT-58A6FF?style=for-the-badge)](LICENSE)
+[![حداقل اندروید](https://img.shields.io/badge/Android-min%2026-3FB950?style=for-the-badge)](docs/INSTALL.md)
+[![ستاره‌ها](https://img.shields.io/github/stars/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/stargazers)
+[![Issues](https://img.shields.io/github/issues/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/issues)
+[![آخرین Commit](https://img.shields.io/github/last-commit/kian-irani/trader-apk-project/main?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/commits/main)
+![APK Native](https://img.shields.io/badge/Native%20APK-not%20published-lightgrey?style=for-the-badge)
 [![CodeQL](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml)
 
-**[English](README.md) · [دانلود اندروید](https://github.com/kian-irani/trader-apk-project/releases) · [مستندات](docs/)**
+**[English](README.md) · [فارسی](README.fa.md)**
+
+[⬇️ دانلود و نسخه‌ها](https://github.com/kian-irani/trader-apk-project/releases) · [🌐 صفحه معرفی (در انتظار فعال‌سازی Pages)](https://kian-irani.github.io/trader-apk-project/) · [📚 مستندات](docs/README.md) · [🗺️ نقشه راه](ROADMAP.md) · [📢 کانال تلگرام](https://t.me/kian_irani_cdn_f) · [💝 دونیت · TRON/TRC20](DONATE.md)
 
 </div>
 
 ---
 
-## یک سیستم آرام‌تر برای زندگی و ترید
+# Life & Trading Assistant — دستیار زندگی و ترید
 
-**Life & Trading Assistant — دستیار زندگی و ترید** برنامه‌ریزی روزانه و نظم معاملاتی را در یک فضای موبایل‌محور کنار هم قرار می‌دهد.
+**یک فضای بومی اندروید برای نظم زندگی روزانه و معاملات منضبط.**
 
-چرخه اصلی محصول:
+## این پروژه چیست؟
 
-<p align="center">
-  <b>برنامه‌ریزی</b> ← <b>یادآوری</b> ← <b>اقدام</b> ← <b>ثبت</b> ← <b>بازبینی</b> ← <b>بهبود</b>
-</p>
+یک اپلیکیشن بومی اندروید با اولویت زبان فارسی که برنامه‌ریز روزانه، روتین‌ها، سوابق سلامت و ژورنال دستی معاملات را در یک محیط محلی کنار هم قرار می‌دهد.
 
-هدف قطعی محصول، ساخت یک **اپلیکیشن جامع Native Android** با رابط بومی، فارسی‌محور و راست‌چین است. نسخه Native اکنون راه‌اندازی اولیه و تنظیمات، داشبورد امروز و برنامه‌ریز، چک‌لیست، خواب و عادت‌ها، یادآورهای محلی، برنامه و جلسات تمرین، ثبت آب و تغذیه اختیاری و جلسات مطالعه/تمرکز را دارد. بخش‌های ترید و گزارش هنوز تکمیل نشده‌اند. Activity قدیمی WebView با `exported=false` و assets آن تا NATIVE-14 به‌عنوان کد انتقالی باقی می‌مانند. توسعه Web/PWA به تعویق افتاده است.
+## چرا ساخته شده است؟
 
-> **وضعیت پروژه:** تصمیم قطعی برای ساخت محصول Native ثبت شده است. کاربر فعال یا داده عملیاتی وجود ندارد؛ بنابراین مدل داده Native بدون مهاجرت از storage آزمایشی WebView طراحی می‌شود. کد Hybrid فعلی فقط مرجع است و منطق آن پس از ممیزی و تست قابل بازاستفاده خواهد بود.
+انضباط معاملاتی فقط به زمان حضور پای چارت وابسته نیست؛ خواب، آمادگی، تمرکز، ورزش، مسئولیت‌های روزانه و بازبینی معاملات نیز اهمیت دارند. این برنامه کمک می‌کند این روندها در کنار ثبت دستی معاملات قابل مشاهده و پیگیری باشند؛ بدون اینکه بروکر یا سامانه معامله خودکار باشد.
 
-## پیش‌نمایش محصول
+این پروژه برنامه‌ریزی شخصی، روتین‌ها، پیگیری سلامت و ورزش و ژورنال معاملاتی را در یک اپلیکیشن فارسی‌محور و راست‌چین کنار هم قرار می‌دهد. هدف فقط ساخت ابزار ترید نیست؛ مدیریت زندگی روزانه هسته اصلی محصول است.
 
-<div align="center">
+<p align="center"><b>برنامه‌ریزی ← یادآوری ← اقدام ← ثبت ← بازبینی ← بهبود</b></p>
 
-| امروز و روتین | متاتریدر و پوزیشن‌ها | ژورنال معاملات |
-|:---:|:---:|:---:|
-| <img src="docs/today.png" alt="داشبورد امروز" width="250"> | <img src="docs/mt5.png" alt="فعالیت متاتریدر" width="250"> | <img src="docs/journal.png" alt="ژورنال معاملاتی" width="250"> |
+> **وضعیت پروژه — ۱۶ آذر ۱۴۰۵ / ۷ دسامبر ۲۰۲۶**  
+> تسک‌های Native از NATIVE-01 تا NATIVE-09 در شاخه اصلی ادغام شده‌اند. NATIVE-09 پایه ژورنال معاملاتی و برنامه‌ریزی ریسک را اضافه کرده است. NATIVE-10 تا NATIVE-15 هنوز باز هستند. تاکنون Native Preview عمومی، APK امضاشده تولیدی یا QA روی گوشی واقعی تأیید نشده است.
 
-<sub>تصاویر، نمایی از رابط فعلی مخزن هستند؛ وضعیت دقیق هر نسخه را در یادداشت انتشار همان نسخه بررسی کن.</sub>
+## امکانات پیاده‌سازی‌شده در نسخه Native
 
-</div>
-
-## قابلیت‌ها و وضعیت فعلی
-
-جدول زیر فقط وضعیت کد Legacy موجود در مخزن را توصیف می‌کند و با قابلیت‌های Native جدید یکی نیست. وضعیت Native پس از این جدول جداگانه آمده است.
-
-| بخش | وضعیت |
+| بخش | قابلیت‌های ادغام‌شده |
 |---|---|
-| ژورنال معاملاتی | ثبت و ویرایش معاملات، تصویر، فیلدهای R، CSV و مسیرهای پشتیبان‌گیری موجود در رابط فعلی |
-| متاتریدر ۵ | پردازش فقط‌خواندنی اعلان‌های معاملاتی پشتیبانی‌شده با مجوز Notification Access اندروید |
-| برنامه روزانه | فعالیت‌های تکرارشونده، وضعیت روزانه، نمای هفتگی و یادآور اندروید |
-| خواب | ثبت خواب و بیداری، خلاصه مدت خواب و یادآور قابل تنظیم |
-| عادت‌ها | پایه ثبت دودویی/مقداری، تاریخچه و Streak |
-| ورزش | کاتالوگ حرکت، برنامه هفتگی، ثبت تمرین قدرتی/هوازی، ذخیره‌سازی نسخه‌بندی‌شده و Backup/Restore؛ یادآور تمرین و QA دستگاه باز است |
-| ریسک و گزارش | ابزارهای موجود ژورنال و محاسبات؛ پیش از اتکا، با صورت‌حساب بروکر خود تطبیق بده |
+| زیرساخت | اپلیکیشن Kotlin و Jetpack Compose، ناوبری بومی و لایه ذخیره‌سازی محلی |
+| راه‌اندازی و تنظیمات | راه‌اندازی اولیه، تنظیمات پایدار، منطقه زمانی، زبان، واحدها، پوسته، ماژول‌ها و توضیح مجوزها |
+| خانه و برنامه‌ریزی | داشبورد امروز، برنامه‌ریز، ناوبری تقویم، کارهای تکرارشونده و چک‌لیست روزانه |
+| خواب و عادت | دریافت اختیاری و فقط‌خواندنی خواب از Health Connect، پیگیری عادت‌ها و یادآورهای محلی وابسته به منطقه زمانی |
+| سلامت و تمرکز | برنامه و جلسات ورزش و ست‌ها، ثبت آب، تغذیه اختیاری و جلسات مطالعه/تمرکز |
+| مدیریت شخصی | وظایف، رویدادها، تقویم و ثبت امور مالی شخصی |
+| ترید — NATIVE-09 | ثبت، ویرایش و حذف دستی معامله، چک‌لیست معاملاتی، اعتبارسنجی جهت SL/TP و معیارهای R |
 
-فهرست دقیق قابلیت‌های تأییدشده در [FEATURES](docs/FEATURES.md) و وضعیت کارها در [PLAN](docs/PLAN.md) قرار دارد.
+این جدول وضعیت قابلیت‌های Native ادغام‌شده را نشان می‌دهد، نه تکمیل تمام اهداف محصول. فهرست دقیق‌تر در [FEATURES.md](docs/FEATURES.md) قرار دارد.
 
-## وضعیت Native Android
+### تصاویر معرفی قابلیت‌ها
 
-- NATIVE-02 تا NATIVE-06 در `main` ادغام شده‌اند.
-- NATIVE-07: برنامه تمرین، ثبت جلسه و ست، آب، تغذیه اختیاری و Focus/Study به Room v2 و Backup نسخه‌بندی‌شده متصل‌اند. ویرایش و حذف امن سوابق آب/تغذیه و تأیید حذف برنامه تمرین در PR #73 با CI موفق تکمیل شده‌اند؛ ادغام و بررسی main پس از آن انجام می‌شود.
-- NATIVE-08 تا NATIVE-15 هنوز کامل نشده‌اند. اتصال MT5 همچنان فقط‌خواندنی و غیرفعال تا تکمیل کنترل‌های رضایت/صف است.
-- تست CI جایگزین QA روی گوشی واقعی نیست؛ نصب، RTL، اعلان‌ها و پایداری باید جداگانه بررسی شوند.
+<picture><img src="assets/feature-planner.svg" alt="تصویر برنامه‌ریز روزانه، وظایف و یادآورها" width="49%"></picture>
+<picture><img src="assets/feature-journal.svg" alt="تصویر ژورنال دستی معاملات با معیارهای نمونه R" width="49%"></picture>
+<picture><img src="assets/feature-wellness.svg" alt="تصویر ورزش، آب و جلسات تمرکز" width="49%"></picture>
+<picture><img src="assets/feature-privacy.svg" alt="تصویر حریم خصوصی و ذخیره‌سازی محلی" width="49%"></picture>
 
-## اصول ایمنی و حریم خصوصی
+### پیش‌نمایش رابط Native
 
-- **بدون معامله خودکار:** برنامه سفارش یا پوزیشن MT5 را باز، بسته یا ویرایش نمی‌کند.
-- **بدون رمز بروکر:** رمز حساب معاملاتی درخواست نمی‌شود.
-- **اولویت با داده محلی:** داده‌های شخصی و معاملاتی تا حد امکان روی دستگاه باقی می‌مانند؛ خروجی گرفتن یا قابلیت‌های آینده فقط طبق رضایت صریح انجام می‌شوند.
-- **مزاحم نبودن هنگام ترید:** یادآوری‌های روتین و ورزش نباید وسط جلسه معاملاتی مزاحمت ایجاد کنند؛ رفتار اعلان باید قابل تنظیم و آگاه از زمینه باشد.
-- **ثبت واقعی فعالیت:** اعلان یادآوری به‌معنای انجام‌شدن کار نیست.
-- **مرز پلتفرم Legacy:** Web/PWA از MVP Native خارج و Deferred است. داده‌های نسخه قدیمی وب و Android جدا هستند و همگام‌سازی چنددستگاهی ادعا نمی‌شود.
+این تصاویر، پیش‌نمایش‌های برداری بر اساس متن‌ها و جریان‌های فعلی Compose هستند و از اجرای واقعی برنامه یا گوشی ثبت نشده‌اند.
 
-## دریافت برنامه
+![کلاژ سه نمای نمونه رابط](assets/showcase-collage.svg)
 
-<div align="center">
+طرح مفهومی چیدمان دسکتاپ: [desktop-preview.svg](docs/screenshots/desktop-preview.svg) — این تصویر به معنی وجود نسخه دسکتاپ نیست.
 
-[![نسخه آزمایشی اندروید](https://img.shields.io/badge/Android-نسخه%20آزمایشی-76B900?style=for-the-badge&logo=android&logoColor=white)](https://github.com/kian-irani/trader-apk-project/releases)
+| داشبورد امروز | ژورنال معاملاتی | تنظیمات |
+|---|---|---|
+| ![پیش‌نمایش رابط داشبورد](docs/screenshots/dashboard-preview.svg) | ![پیش‌نمایش رابط ژورنال](docs/screenshots/trading-preview.svg) | ![پیش‌نمایش رابط تنظیمات](docs/screenshots/settings-preview.svg) |
 
-</div>
+## ادامه مسیر توسعه
 
-- فایل‌های اندروید فعلی **Debug Preview و بدون امضای Production** هستند، مگر اینکه در صفحه انتشار همان نسخه خلاف آن صریحاً ذکر شده باشد.
-- هنوز Native Preview منتشر نشده است. APKهای انتشار قدیمی، نسخه‌های آزمایشی Hybrid هستند و محصول Native جدید محسوب نمی‌شوند.
-- پیش از نصب APK، [راهنمای ساخت و نصب اندروید](README-APK.md) را بخوان.
+| تسک | محدوده | وضعیت |
+|---|---|---|
+| NATIVE-10 | دریافت اختیاری و فقط‌خواندنی اعلان‌های MetaTrader 5، صف بازبینی و اتصال به Room | گام بعدی |
+| NATIVE-11 | پشتیبان‌گیری، بازیابی، Import و Export یکپارچه کل داده‌های اپ | برنامه‌ریزی‌شده |
+| NATIVE-12 | گزارش و تحلیل زندگی، ترید، ریسک و رفتار | برنامه‌ریزی‌شده |
+| NATIVE-13 | امنیت، دسترس‌پذیری، کارایی و QA | برنامه‌ریزی‌شده |
+| NATIVE-14 | حذف WebView و کدهای Legacy پس از برابری قابلیت‌های Native | برنامه‌ریزی‌شده |
+| NATIVE-15 | Release Candidate بومی، اعتبارسنجی نهایی و انتشار Preview | برنامه‌ریزی‌شده |
 
-## مستندات
+**مرز ایمنی معاملات:** محاسبه حجم پوزیشن و ریسک پولی تا زمان ورود موجودی معتبر حساب و مشخصات قراردادی نماد فعال نمی‌شود. اتصال MT5 فقط برای خواندن اعلان‌های پشتیبانی‌شده طراحی شده است؛ برنامه نباید رمز بروکر بگیرد یا سفارشی ثبت، ویرایش یا ببندد.
 
-| سند | کاربرد |
+## اصول طراحی و حریم خصوصی
+
+- **Native Android:** رابط و منطق اصلی با Kotlin، Jetpack Compose و APIهای بومی اندروید ساخته می‌شوند. WebView و HTML/JavaScript فقط مرجع Legacy هستند.
+- **Local-first و Offline-first:** اطلاعات شخصی و معاملاتی روی دستگاه نگهداری می‌شوند. Backend، حساب آنلاین و Cloud Sync جزو MVP فعلی نیستند.
+- **فارسی و RTL درجه‌یک:** زبان فارسی و چیدمان راست‌چین اولویت دارند؛ قیمت‌ها، نمادها و مقادیر فنی با جهت صحیح نمایش داده می‌شوند.
+- **مجوز با رضایت:** هر مجوز باید کاربرد مشخص داشته باشد، هنگام نیاز درخواست شود و امکان بررسی لغو آن وجود داشته باشد.
+- **بدون معامله خودکار:** هیچ رمز بروکر، ثبت سفارش، تغییر یا بستن پوزیشن در محدوده محصول نیست.
+- **ثبت صادقانه:** یادآور به معنی انجام فعالیت نیست؛ اعلان مبهم وارد ژورنال قطعی نمی‌شود و باید بازبینی شود.
+- **بدون هدف‌سازی ساختگی:** مقادیر سلامت، تغذیه و ریسک از طرف برنامه حدس زده نمی‌شوند.
+
+## معماری و فناوری
+
+| بخش | فناوری و وضعیت |
+|---|---|
+| زبان و رابط | Kotlin · Jetpack Compose · Material 3 |
+| ذخیره‌سازی | Room · DataStore · Repository |
+| پلتفرم | APIهای Native اندروید؛ اعلان محلی و Health Connect اختیاری |
+| ساخت | JDK 17 · Gradle Wrapper 8.14.8 · Android SDK 36 |
+| کنترل کیفیت | تست‌های Android و Compose، Android lint، بررسی Schema دیتابیس، تست رگرسیون و CodeQL |
+
+اصل پروژه آفلاین و محلی‌بودن داده‌هاست. افزودن دسترسی شبکه، همگام‌سازی ابری، جمع‌آوری آمار یا ارسال داده به سرویس ثالث نیازمند تصمیم محصول و بررسی حریم خصوصی است.
+
+<picture><img src="assets/diagram-architecture.svg" alt="نمودار معماری Native شامل Compose، Domain، Repository، Room، DataStore و سرویس‌های Android" width="100%"></picture>
+
+## روند کار در ۶۰ ثانیه
+
+۱. زبان، منطقه زمانی، ترجیحات و ماژول‌های فعال را تنظیم کن.  
+۲. وظایف و روتین‌های روز را برنامه‌ریزی کن.  
+۳. عادت‌ها، خواب، ورزش، آب و تمرکز را پیگیری کن.  
+۴. معاملات را دستی ثبت و چک‌لیست و معیارهای R را بررسی کن.  
+۵. سوابق را مرور و برنامه بعدی را بهتر کن.
+
+<picture><img src="assets/diagram-how-it-works.svg" alt="چرخه تنظیمات، برنامه‌ریزی، اقدام، ثبت، بازبینی و بهبود" width="100%"></picture>
+
+```mermaid
+flowchart TD
+  A[تنظیمات] --> B[برنامه‌ریزی] --> C[اقدام] --> D[ثبت] --> E[بازبینی] --> F[بهبود]
+```
+
+## دانلود و نصب
+
+| پلتفرم | فایل | توضیح |
+|---|---|---|
+| Android Native | هنوز منتشر نشده | در حال حاضر APK عمومی Native نداریم |
+| پیش‌نمایش قدیمی اندروید | [صفحه Releases](https://github.com/kian-irani/trader-apk-project/releases) | نسخه‌های Legacy مبتنی بر Hybrid/WebView؛ نه اپ Native فعلی |
+| دسکتاپ | موجود نیست | نسخه دسکتاپ پیاده‌سازی نشده است |
+
+در حال حاضر **نسخه Native Preview منتشر نشده است**. نسخه آزمایشی آینده تا زمانی که امضای تولیدی آن صریحاً اعلام نشده باشد، به‌عنوان Debug/Test معرفی می‌شود. انتشار تولیدی امضاشده یا انتشار در فروشگاه‌ها ادعا نمی‌شود.
+
+### شروع سریع برای کاربران
+
+۱. صفحه [GitHub Releases](https://github.com/kian-irani/trader-apk-project/releases) را باز کن.  
+۲. فقط نسخه‌ای را نصب کن که صریحاً **Native Preview** نام‌گذاری شده باشد.  
+۳. پیش از نصب، یادداشت انتشار و SHA-256 را بررسی کن.  
+۴. فقط هنگام فعال‌کردن قابلیت مربوط، مجوز Android موردنیاز را بده.
+
+### نیازمندی‌های سیستم
+
+| هدف | نیازمندی | وضعیت |
+|---|---|---|
+| Android | اندروید ۸ / API 26 یا جدیدتر | حداقل نسخه در تنظیمات ساخت |
+| محیط ساخت | JDK 17 · Android SDK 36 | برای ساخت از سورس لازم است |
+| دسکتاپ | کلاینت دسکتاپ وجود ندارد | پیاده‌سازی نشده |
+
+### ساخت از سورس
+
+نیازمندی‌ها: JDK 17، Android SDK Platform 36 و Gradle Wrapper موجود در مخزن.
+
+```bash
+git clone https://github.com/kian-irani/trader-apk-project.git
+cd trader-apk-project
+./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
+```
+
+فایل Debug در مسیر `app/build/outputs/apk/debug/app-debug.apk` ساخته می‌شود. این نسخه برای تست است و امضای تولیدی ندارد. راهنمای کامل در [BUILDING.md](docs/BUILDING.md).
+
+## ساختار مخزن
+
+```text
+app/                 اپلیکیشن بومی Android با Kotlin و Compose
+app/src/main/        Manifest، رابط کاربری، منطق و داده
+app/src/test/        تست‌های JVM، Repository و Compose
+app/schemas/         Snapshotهای Room
+docs/                مستندات محصول، معماری و راهنماها
+docs-site/           صفحه معرفی دوزبانه
+assets/              هویت بصری و نمودارهای اختصاصی
+store/               متن معرفی فروشگاه و گرافیک
+scripts/             اسکریپت‌های تست و خروجی تصویر
+.github/workflows/   CI، امنیت، Pages و انتشار
+web/                 مرجع Legacy وب/PWA؛ نه محیط اجرای Native
+```
+
+## ثبت اعلان‌های MetaTrader
+
+**در نسخه Native فعلی فعال نیست.** کد Legacy یعنی `MtListener.java` نام بسته‌های MetaTrader و یک الگوی محدود اعلان با شماره تیکت نقل‌قول‌شده را فیلتر می‌کند و متن را در SharedPreferences نگه می‌دارد. سرویس در Manifest غیرفعال است و این الگوی قدیمی تضمین پشتیبانی از همه قالب‌های اعلان نیست.
+
+پیش از فعال‌سازی Native، رضایت روشن برای Notification Access، پردازش محافظه‌کارانه و تست‌شده، صف ماندگار و تکراری‌زدایی‌شده در Room و امکان بازبینی/ویرایش/رد رویداد لازم است. متن اعلان ممکن است اطلاعات حساس معاملاتی داشته باشد؛ برنامه رمز بروکر نمی‌گیرد و سفارشی اجرا نمی‌کند. جزئیات در [METATRADER-LOGGING.md](docs/METATRADER-LOGGING.md).
+
+## مستندات پروژه
+
+| سند | توضیح |
 |---|---|
 | [محدوده محصول](docs/PRODUCT_SCOPE.md) | مأموریت، مرزها و موارد خارج از هدف |
-| [برنامه اجرایی](docs/PLAN.md) | برد تسک‌های اولویت‌بندی‌شده |
-| [مسترپلن](docs/MASTER_ROADMAP.md) | فازها و معیارهای پذیرش |
-| [وضعیت پروژه](docs/PROJECT_STATUS.md) | وضعیت تأییدشده، ریسک‌ها و بدهی فنی |
-| [فهرست قابلیت‌ها](docs/FEATURES.md) | تفکیک امکانات موجود و برنامه‌ریزی‌شده |
-| [معماری](docs/ARCHITECTURE.md) | معماری هدف Native و وضعیت Legacy |
-| [سیستم طراحی](docs/DESIGN_SYSTEM.md) | توکن‌ها، RTL و راهنمای اجزا |
-| [ساخت و تست](docs/BUILD_AND_TEST.md) | دستورات بازتولیدپذیر و شواهد CI |
-| [تاریخچه تغییرات](CHANGELOG.md) | سوابق نسخه‌ها |
-| [راهنمای مشارکت](docs/CONTRIBUTING.md) | شاخه، Commit، تست و Pull Request |
+| [برنامه اجرایی](docs/PLAN.md) | تسک‌های اولویت‌بندی‌شده، معیار پذیرش و نقطه ادامه |
+| [مستررودمپ](docs/MASTER_ROADMAP.md) | فازها و معیارهای هر مرحله |
+| [وضعیت فعلی](docs/STATUS.md) | وضعیت تأییدشده، محدودیت‌ها و موانع |
+| [فهرست قابلیت‌ها](docs/FEATURES.md) | امکانات پیاده‌سازی‌شده، ناقص و برنامه‌ریزی‌شده |
+| [معماری](docs/ARCHITECTURE.md) | معماری Native و مرز Legacy |
+| [سیستم طراحی](docs/DESIGN_SYSTEM.md) | رنگ‌ها، RTL و راهنمای رابط |
+| [ساخت و تست](docs/BUILD_AND_TEST.md) | روش ساخت و اعتبارسنجی محلی و CI |
+| [تغییرات نسخه‌ها](CHANGELOG.md) | تاریخچه تغییرات |
+| [حمایت و دونیشن](DONATE.md) | راه‌های ارتباط و حمایت اختیاری |
+| [ورودی برنامه پروژه](Plan.md) | پیوند به برنامه اجرایی تفصیلی |
+| [راهنمای مطالعه](Reading.md) | ترتیب پیشنهادی مطالعه برای کاربر و مشارکت‌کننده |
+| [فهرست مستندات](docs/README.md) | راهنماهای کاربر، توسعه و مخزن |
+| [راهنمای برند](docs/BRAND.md) | هویت محصول و سیستم بصری |
+| [برنامه‌ریز روتین](docs/ROUTINE-PLANNER.md) | ورودی‌های برنامه‌ریزی و مرز قابلیت‌های فعلی |
+| [ثبت MetaTrader](docs/METATRADER-LOGGING.md) | وضعیت غیرفعال فعلی و طراحی آینده |
+| [تنظیمات ریپو](docs/REPO-SETTINGS.md) | متادیتا و تنظیمات مدیریتی GitHub |
+| [تنظیمات صفحه ریپو](docs/REPOSITORY_PROFILE.md) | متن معرفی، Topicها و تصویر Social Preview |
 
-## توسعه
+## حریم خصوصی و امنیت
 
-معماری مصوب Kotlin و Jetpack Compose است. Native Foundation، DataStore، Room v2، داشبورد، برنامه‌ریز، خواب/عادت‌ها/یادآورها و ماژول Wellness در حال حاضر در مسیر Native پیاده‌سازی شده‌اند. ترید، MT5، Backup جامع و گزارش‌ها هنوز در تسک‌های بعدی‌اند. جزئیات در [ADR-0001](docs/adr/ADR-0001-native-android-architecture.md) و [وضعیت پروژه](docs/PROJECT_STATUS.md) آمده است. GitHub Actions مرجع Build و اعتبارسنجی است.
+- ذخیره‌سازی محلی با Room و DataStore؛ بدون حساب Backend یا همگام‌سازی ابری در MVP فعلی.
+- دریافت خواب از Health Connect اختیاری و فقط‌خواندنی است.
+- سرویس NotificationListener متاتریدر تا تکمیل مسیر امن رضایت و بازبینی غیرفعال است.
+- بدون رمز بروکر، ثبت سفارش یا مدیریت خودکار پوزیشن.
+- [حریم خصوصی](PRIVACY.md) و [سیاست امنیتی](SECURITY.md) را بخوان.
 
-اجرای تست پارسر اعلان‌ها:
+## روند توسعه
 
-\`\`\`bash
-node tests/mt.js
-\`\`\`
+توسعه در شاخه‌های کوتاه‌مدت انجام می‌شود و فقط از طریق Pull Request وارد شاخه اصلی `main` خواهد شد. یک مرحله زمانی Done است که پیاده‌سازی، تست‌های مرتبط، CI روی آخرین commit، ادغام و بررسی پس از ادغام انجام شده باشد. گزارش‌های قدیمی برای حفظ تاریخچه باقی می‌مانند؛ آخرین Snapshot وضعیت، مرجع تصمیم‌گیری است.
 
-ساخت Debug APK محلی (نیازمند JDK، Android SDK و Gradle سازگار):
-
-\`\`\`bash
-gradle --no-daemon clean assembleDebug
-\`\`\`
-
-کلید امضا، رمز، توکن یا Secret را وارد مخزن نکن. امضای نسخه Production به‌صورت جداگانه و با GitHub Actions Secrets محافظت‌شده انجام می‌شود.
-
-## نقشه راه و مدیریت پروژه
-
-برد اجرایی زنده در [docs/PLAN.md](docs/PLAN.md) قرار دارد. کارها با معیار پذیرش، تست و شواهد انتشار پیگیری می‌شوند. هر تغییر از شاخه مستقل و Pull Request عبور می‌کند و تنها پس از اعتبارسنجی واقعی تکمیل محسوب می‌شود.
-
-- [Issues و درخواست‌ها](https://github.com/kian-irani/trader-apk-project/issues)
+- [Issues و پیگیری کارها](https://github.com/kian-irani/trader-apk-project/issues)
 - [Pull Requests](https://github.com/kian-irani/trader-apk-project/pulls)
 - [GitHub Actions](https://github.com/kian-irani/trader-apk-project/actions)
-- [نسخه‌ها و دانلودها](https://github.com/kian-irani/trader-apk-project/releases)
+- [Releases](https://github.com/kian-irani/trader-apk-project/releases)
 
-## ارتباط و پشتیبانی
+## فعالیت مخزن
 
+![نمودار تاریخچه ستاره‌ها](https://api.star-history.com/svg?repos=kian-irani/trader-apk-project&type=Date)
+
+[نمای فعالیت GitHub](https://github.com/kian-irani/trader-apk-project/pulse) · [تاریخچه ستاره‌ها](https://star-history.com/#kian-irani/trader-apk-project&Date)
+
+کد اختصاصی Repobeats برای این مخزن تنظیم نشده است؛ بنابراین آدرس ساختگی برای نمودار فعالیت درج نشده.
+
+## مجوز و اعتبارها
+
+این مخزن تحت [مجوز MIT](LICENSE) منتشر می‌شود. فناوری‌های اصلی شامل Kotlin، Jetpack Compose، AndroidX، Room و DataStore هستند. جزئیات پیاده‌سازی در سورس و [راهنمای معماری](docs/ARCHITECTURE.md) قرار دارد.
+
+## مشارکت و گزارش مشکل
+
+گزارش باگ، تست قابل بازتولید و مشارکت محدود و مشخص ارزشمند است. پیش از تغییرات بزرگ، [AGENTS.md](AGENTS.md)، [راهنمای مشارکت](docs/CONTRIBUTING.md) و [گردش‌کار تحویل](.github/skills/github-project-phase-delivery/SKILL.md) را بخوان. هیچ رمز، توکن، کلید امضا یا داده شخصی معاملاتی را در مخزن Commit نکن.
+
+## ارتباط با توسعه‌دهنده
+
+- **پروفایل GitHub:** [kian-irani](https://github.com/kian-irani)
 - **کانال تلگرام:** [@kian_irani_cdn_f](https://t.me/kian_irani_cdn_f)
 - **پشتیبانی مستقیم:** [@Kian_irani_t](https://t.me/Kian_irani_t)
-- **کد منبع:** [GitHub · kian-irani](https://github.com/kian-irani)
+- **اینستاگرام:** [@kian_ghoroneh_t](https://www.instagram.com/kian_ghoroneh_t/)
 
-## حمایت اختیاری
+## 💝 حمایت مالی و دونیت
 
-استفاده از برنامه به دونیت وابسته نیست. اگر مایل بودی از هزینه‌های توسعه و زیرساخت حمایت کنی، صفحه [حمایت و دونیت](DONATE.md) را ببین. حمایت مالی هیچ قابلیت ویژه‌ای را فعال نمی‌کند و اولویت پشتیبانی را تغییر نمی‌دهد.
+استفاده از Life & Trading Assistant رایگان است. دونیشن **کاملاً اختیاری** است و قابلیت خاصی را باز نمی‌کند، نقشه راه را تغییر نمی‌دهد و پشتیبانی ویژه را تضمین نمی‌کند. اگر این پروژه مستقل برایت مفید بوده، می‌توانی از توسعه آن حمایت کنی:
+
+**شبکه TRON — استاندارد TRC20**
+
+```text
+TEVuoZ7574341zbc8pc5jrrBrgqGGMys5q
+```
+
+[💝 جزئیات کامل حمایت مالی](DONATE.md) · [پشتیبانی تلگرام](https://t.me/Kian_irani_t)
+
+> **نکته مهم انتقال:** فقط از شبکه TRON و استاندارد TRC20 استفاده کن. پیش از تأیید، شبکه و تمام حروف آدرس را در کیف پول بررسی کن. تراکنش‌های بلاک‌چینی معمولاً برگشت‌ناپذیرند؛ فقط مبلغی را ارسال کن که از دست‌دادنش برایت مشکل ایجاد نمی‌کند. این حمایت، خرید محصول، سرمایه‌گذاری یا وعده بازده مالی نیست.
 
 ---
 
+## سلب مسئولیت
+
+این برنامه ابزار برنامه‌ریزی شخصی و ثبت معاملات است؛ مشاوره مالی، بروکر، سرویس سیگنال یا سامانه معامله خودکار نیست. معامله‌گری ریسک قابل‌توجهی دارد و ممکن است به از دست‌رفتن سرمایه منجر شود. محاسبات را مستقل بررسی کن و برنامه را تنها مبنای تصمیم مالی قرار نده.
+
 <div align="center">
 
-**ساخته‌شده با دقت توسط [کیان ایرانی](https://github.com/kian-irani)**
+**ساخته‌شده توسط [Kian Irani](https://github.com/kian-irani)**
 
-[کانال تلگرام](https://t.me/kian_irani_cdn_f) · [پشتیبانی](https://t.me/Kian_irani_t)
+[GitHub](https://github.com/kian-irani) · [کانال تلگرام](https://t.me/kian_irani_cdn_f) · [پشتیبانی](https://t.me/Kian_irani_t) · [English](README.md)
 
 </div>
+
 </div>
-
-
-## جهت پلتفرم
-
-توسعه Web/PWA از مسیر اصلی خارج و Deferred شده است. پوشه `web/` و assetهای WebView فعلی فقط مرجع میراثی‌اند؛ قابلیت جدید محصول روی آن‌ها ساخته نخواهد شد.
-
-
-آخرین نسخه آزمایشی قدیمی Hybrid (نه Native): [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1) · [دانلود مستقیم APK](https://github.com/kian-irani/trader-apk-project/releases/download/v0.7.0-preview.1/app-debug.apk).
-
-
-## وضعیت بازطراحی بومی اندروید
-
-[PR شماره ۴۲](https://github.com/kian-irani/trader-apk-project/pull/42) بخشی از صفحات Native را اضافه می‌کند، اما هنوز به WebView وابسته است. ممیزی NATIVE-01 در ADR-0001 تکمیل شده و تصمیم، عدم ادغام مستقیم و انتقال انتخابی منطق مستقل است.

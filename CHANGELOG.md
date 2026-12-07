@@ -1,4 +1,25 @@
-## Unreleased — Native fitness, hydration, nutrition and focus (NATIVE-07)
+# Changelog
+
+All notable changes are recorded here. Native preview builds are test builds unless a release explicitly documents production signing.
+
+## Unreleased — repository launch presence
+
+- Reworked both README languages with matching product scope, directly visible TRON TRC20 donation information, social links and transfer-safety notes.
+- Added original SVG brand assets, architecture/workflow diagrams, feature artwork and source-derived vector UI previews clearly marked as mockups.
+- Added a bilingual static landing page, privacy/terms pages and GitHub Pages deployment workflow.
+- Added user, install, build, MetaTrader, localization, screenshot and repository-owner guides; plus contribution, privacy, Code of Conduct, store and profile drafts.
+- Added tag-triggered Debug preview release automation, SHA256SUMS, canonical documentation link checking and artwork PNG export tooling.
+- No Native APK, physical-device screenshot, production signing, Lighthouse score or device QA is claimed by this documentation/site work.
+
+## 2026-12-07 — Native trading foundation (NATIVE-09)
+
+### Added
+- Integrated NATIVE-09 through PR #75: Native manual trade journal CRUD, persistent trading checklist and R-multiple metrics.
+
+### Validation evidence
+- Main CI run 47815404603: success.
+- Main CodeQL run 47815404631: success.
+## 2026-12-07 — Native fitness, hydration, nutrition and focus (NATIVE-07)
 - Completed Native Compose wellness flows for workout plans, workout sessions and exercise sets, hydration entries, optional nutrition entries, and study/focus sessions.
 - Added safe confirmation for deleting workout plans, workout sessions/sets, focus sessions, hydration and nutrition records.
 - Added hydration and nutrition editing while preserving stable record IDs and original timestamps.

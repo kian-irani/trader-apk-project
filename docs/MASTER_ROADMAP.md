@@ -1,6 +1,8 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
+> **Current execution snapshot — 2026-12-07:** NATIVE-01 through NATIVE-09 are integrated into `main` (current verified SHA: `d3e9db5c50589deeba93f6abf904a8c35d70040f`). NATIVE-09 merged in PR #75. Post-merge CI run 47815404603 and CodeQL run 47815404631 both succeeded. NATIVE-10 is next; NATIVE-11 through NATIVE-15 remain open. No Native public preview, production-signed APK or physical-device QA is claimed. The detailed, authoritative milestone table and safety gates are in [STATUS.md](STATUS.md) and the dated execution snapshot at the end of this roadmap. Older execution notes below are historical and superseded where they conflict with this snapshot.
+
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
 **مخزن:** https://github.com/kian-irani/trader-apk-project  
@@ -426,3 +428,57 @@ All development phases use the Resilient Task Execution Protocol (RTEP), documen
 ## PHASE 29 execution update — NATIVE-04 complete
 
 NATIVE-04 is Done and merged through PR #61 (Squash) at main SHA fb817a050e452a8ff429c9761d0556592be76e08. PR-head and post-merge Android/JUnit, JavaScript and CodeQL checks all passed. Room v1 schema JSON is checked in and byte-for-byte identical to the generated CI snapshot. The Debug APK and schema artifacts were published by main CI. No signed release or physical-device QA is claimed. NATIVE-03, NATIVE-05 and NATIVE-06 have since merged. NATIVE-07 wellness screens and Room v2 are now implemented; NATIVE-08 Tasks/Events/Finance is the next Native milestone.
+
+
+---
+
+## Authoritative Native execution snapshot — 2026-12-07
+
+This section supersedes earlier PHASE 29 execution snapshots and handoffs where they conflict. The historical notes remain for traceability.
+
+### Verified progress
+
+| Milestone | Current state | Evidence / scope |
+|---|---|---|
+| NATIVE-01 | DONE | Native architecture audit and ADR-0001 |
+| NATIVE-02 | DONE | Compose shell and pinned toolchain |
+| NATIVE-03 | DONE | Onboarding, persistent settings and permission rationale/status |
+| NATIVE-04 | DONE | Room/DataStore foundation and schema validation |
+| NATIVE-05 | DONE | Today, Planner, Calendar navigation and Checklist; PR #68 |
+| NATIVE-06 | DONE | Sleep, habits and reminders; read-only opt-in Health Connect; PR #69 |
+| NATIVE-07 | DONE | Workouts, hydration, optional nutrition, focus/study; Room v2; PR #73 |
+| NATIVE-08 | DONE | Tasks, events and personal finance; PR #74 |
+| NATIVE-09 | DONE | Native manual trade journal, checklist and R metrics; PR #75 |
+| NATIVE-10 | NEXT | MT5 read-only notification ingestion and review pipeline |
+| NATIVE-11 | OPEN | Unified app-wide backup/restore/import/export |
+| NATIVE-12 | OPEN | Analytics and reports |
+| NATIVE-13 | OPEN | Security, accessibility, performance and QA |
+| NATIVE-14 | OPEN | Retire WebView after Native feature parity |
+| NATIVE-15 | OPEN | Native Release Candidate and verified preview |
+
+### Main verification evidence
+
+- Main SHA: `d3e9db5c50589deeba93f6abf904a8c35d70040f`.
+- CI: [run 47815404603](https://github.com/kian-irani/trader-apk-project/actions/runs/47815404603) — success.
+- CodeQL: [run 47815404631](https://github.com/kian-irani/trader-apk-project/actions/runs/47815404631) — success.
+- NATIVE-09 PR: [#75](https://github.com/kian-irani/trader-apk-project/pull/75) — merged.
+
+### Current release and QA boundaries
+
+No Native public preview, production-signed APK, Play Store publication or physical-device QA is verified. Historical Releases are legacy Hybrid previews. Native preview publication remains gated by NATIVE-15 and the repository release policy. No checksum or artifact is attributed to this milestone because this task did not publish a release.
+
+### Mandatory safety constraints
+
+- MT5 remains read-only and opt-in; no broker credentials and no order/position execution.
+- The current notification listener must remain disabled until the complete consent, parsing, durable queue and review path is tested.
+- Monetary position sizing remains disabled until valid account balance and instrument contract metadata are supplied.
+- Local-first/offline-first and no backend/cloud sync remain the MVP boundary.
+
+### Immediate next milestone: NATIVE-10
+
+Inspect the current listener, Manifest, settings/permission UX, Room persistence and legacy notification parsing behavior. Implement conservative parsing, explicit notification-access opt-in, idempotent durable ingestion, duplicate/incomplete-event handling, review/edit/delete, lifecycle/revocation handling and focused tests. Only then enable the service behind explicit user consent.
+
+
+## Repository identity and launch surface
+
+The public identity is **Life & Trading Assistant** with the tagline “Plan your day. Build routines. Trade with discipline.” / «برنامه‌ریزی زندگی، ساخت عادت‌های پایدار و ثبت منظم معاملات». The product remains native Android (Kotlin/Jetpack Compose), Persian-first, RTL-friendly and local-first. The brand system is documented in [BRAND.md](BRAND.md); repository metadata and owner-only actions are in [REPO-SETTINGS.md](REPO-SETTINGS.md). The static Pages site is a documentation/marketing landing page, not a desktop app or WebView runtime.

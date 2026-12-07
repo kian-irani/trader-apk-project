@@ -1,4 +1,26 @@
+# Gradle / Android generated files
+.gradle/
+**/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+
+# Signing material and secrets
 *.jks
 *.keystore
 signing-key*
+*.pem
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+
+# Private user exports / logs
+*.log
 trader-backup-*.json
+*.trade-export.csv
+*.health-export.json

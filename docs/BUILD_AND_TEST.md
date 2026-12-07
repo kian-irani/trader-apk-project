@@ -1,16 +1,14 @@
-## Current validation state — NATIVE-07 implementation (2026-12-07)
+## Current validation state — NATIVE-09 integrated (2026-12-07)
 
-- PR #64 SYS-01 is merged. The GCS Maven Central mirror, explicit Robolectric runtime mirror, shared legacy JS scripts, workflow drift validator, aligned Wrapper/SDK, Room preflight, Android lint and Native safety guard are in main.
-- PR #66 NATIVE-03 is merged. Exact-head PR CI and post-merge main CI passed: Room schema preflight, Native privacy guardrails, Android unit/Compose tests, Android lint, Debug APK, legacy JavaScript regression, workflow consistency validation and actionlint.
-- Post-merge CodeQL passed for Java/Kotlin and JavaScript/TypeScript.
-- The initial NATIVE-03 Compose test failures were test-design defects: field selection depended on node order and save actions were off-screen. Stable semantics tags and explicit scroll-to-action fixed the tests; assertions were retained.
-- Current Native runtime: NativeMainActivity is the Compose launcher. Onboarding/Settings/Permission Center, Today/Planner/Checklist, Sleep/Habits/Reminders and Wellness (workouts, hydration, nutrition and focus) use Compose and local repositories. Trading and Reports remain placeholders. Legacy assets remain until NATIVE-14.
-- Current Android gate: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace.
-- Current Release gate: ./gradlew --no-daemon testDebugUnitTest lintRelease assembleRelease --stacktrace after secure signing-key validation.
-- Current Preview gate: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace.
-- Shared legacy scripts: bash scripts/check-legacy-js-syntax.sh and bash scripts/test-legacy-js.sh; the latter runs all ten regression suites for CI, Release and Preview.
-- All Android workflows must use the committed Gradle Wrapper 8.14.8 and Android SDK 36.
-- Physical-device QA, signed production release and real-device permission/alarm/reboot testing are not claimed.
+- Verified main SHA: `d3e9db5c50589deeba93f6abf904a8c35d70040f`.
+- NATIVE-09 merged through PR #75. Post-merge CI run [47815404603](https://github.com/kian-irani/trader-apk-project/actions/runs/47815404603) passed; CodeQL run [47815404631](https://github.com/kian-irani/trader-apk-project/actions/runs/47815404631) passed.
+- Native integrated scope: onboarding/settings, Today/Planner/Checklist, sleep/habits/reminders, wellness, personal tasks/events/finance and the first trading journal/checklist/R metrics foundation.
+- Current Android gate: `./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace`.
+- Current Release gate: `./gradlew --no-daemon testDebugUnitTest lintRelease assembleRelease --stacktrace` after secure signing-key validation.
+- Shared legacy scripts: `bash scripts/check-legacy-js-syntax.sh` and `bash scripts/test-legacy-js.sh`; legacy regression remains useful until NATIVE-14 retires the WebView/legacy assets.
+- Android workflows use the committed Gradle Wrapper 8.14.8 and Android SDK 36.
+- The repository presentation PR #76 is documentation-only; its exact-head CI must pass before merge. No Android app test is claimed from the documentation edits themselves.
+- No Native public preview, production-signed release or physical-device QA is claimed.
 
 # Build and Test Baseline
 

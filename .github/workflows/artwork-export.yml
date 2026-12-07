@@ -1,0 +1,28 @@
+name: Export artwork PNGs
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install SVG renderer
+        run: python -m pip install --disable-pip-version-check cairosvg pillow
+      - name: Render PNG artwork
+        run: python3 scripts/render-artwork.py --out artwork-export
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Life-Trading-Assistant-Artwork-PNG
+          path: artwork-export/*.png
+          if-no-files-found: error
+          retention-days: 30

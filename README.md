@@ -1,159 +1,284 @@
 <div align="center">
 
-<img src="docs/brand/hero.svg" alt="Life & Trading Assistant — Plan. Trade. Reflect." width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img src="assets/banner.svg" alt="Life & Trading Assistant — Plan your day, build routines and trade with discipline" width="100%">
+</picture>
 
-[![Android Build](https://github.com/kian-irani/trader-apk-project/actions/workflows/android-build.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/android-build.yml)
-[![JavaScript Tests](https://github.com/kian-irani/trader-apk-project/actions/workflows/javascript-tests.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/javascript-tests.yml)
+<p align="center"><img src="assets/logo-mark.svg" alt="Life & Trading Assistant app mark" width="76"></p>
+
+[![CI](https://img.shields.io/github/actions/workflow/status/kian-irani/trader-apk-project/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/kian-irani/trader-apk-project/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-MIT-58A6FF?style=for-the-badge)](LICENSE)
+[![Min SDK](https://img.shields.io/badge/Android-min%2026-3FB950?style=for-the-badge)](docs/INSTALL.md)
+[![Stars](https://img.shields.io/github/stars/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/stargazers)
+[![Issues](https://img.shields.io/github/issues/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/issues)
+[![Last commit](https://img.shields.io/github/last-commit/kian-irani/trader-apk-project/main?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/commits/main)
+![Native APK](https://img.shields.io/badge/Native%20APK-not%20published-lightgrey?style=for-the-badge)
 [![CodeQL](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml)
-[![Latest Preview](https://img.shields.io/github/v/release/kian-irani/trader-apk-project?include_prereleases&label=latest%20preview&color=76B900)](https://github.com/kian-irani/trader-apk-project/releases)
 
-**[فارسی](README.fa.md) · [Android Releases](https://github.com/kian-irani/trader-apk-project/releases) · [Documentation](docs/)**
+**[English](README.md) · [فارسی](README.fa.md)**
+
+[⬇️ Download / Releases](https://github.com/kian-irani/trader-apk-project/releases) · [🌐 Landing page (Pages activation pending)](https://kian-irani.github.io/trader-apk-project/) · [📚 Docs](docs/README.md) · [🗺️ Roadmap](ROADMAP.md) · [📢 Telegram](https://t.me/kian_irani_cdn_f) · [💝 Donate · TRON/TRC20](DONATE.md)
 
 </div>
 
 ---
 
-## A calmer system for life and trading
+# Life & Trading Assistant
 
-**Life & Trading Assistant** brings daily planning and trading discipline into one mobile-first workspace. It is designed around a simple loop:
+**A native Android workspace for everyday structure and disciplined trading.**
 
-<p align="center">
-  <b>PLAN</b> → <b>REMIND</b> → <b>ACT</b> → <b>RECORD</b> → <b>REVIEW</b> → <b>IMPROVE</b>
-</p>
+## What is it?
 
-The product target is a comprehensive **native Android application** with a Persian-first, RTL interface. The Native app now includes onboarding/settings, Today and Planner, daily Checklist, sleep and habits, local reminders, workout plans and sessions, hydration and optional nutrition logs, and study/focus sessions. Trading and Reports remain unfinished Native destinations. The legacy WebView Activity remains non-exported; its assets remain transition/reference code until NATIVE-14. Web/PWA is deferred.
+A Persian-first native Android application that combines a personal day planner, routines, wellness records and a manual trading journal in one local-first workspace.
 
-> **Project status:** Native product reset approved. There are no active users or operational data, so the Native data model can be designed cleanly without migration from experimental WebView storage. Existing Hybrid code is a reference only; reuse business logic only after audit and tests.
+## Why it exists
 
-## Product preview
+Trading discipline is affected by the full day: sleep, preparation, focus, exercise, responsibilities and post-trade review. The app keeps those routines visible alongside manual trade records, without acting as a broker or automated trading system.
 
-<div align="center">
+Life & Trading Assistant combines personal planning, routines, wellness tracking and a structured trading journal in one Persian-first, RTL-friendly application. It is built around a practical cycle:
 
-| Today & routine | MT5 & positions | Trading journal |
-|:---:|:---:|:---:|
-| <img src="docs/today.png" alt="Today dashboard" width="250"> | <img src="docs/mt5.png" alt="MT5 activity" width="250"> | <img src="docs/journal.png" alt="Trading journal" width="250"> |
+<p align="center"><b>PLAN → REMIND → ACT → RECORD → REVIEW → IMPROVE</b></p>
 
-<sub>Repository screenshots are illustrative snapshots of the current interface; see the app and release notes for the exact state of each build.</sub>
+The product is designed to help users manage the whole day—not just trading sessions. Life planning remains the foundation; trading tools are an integrated, safety-bounded module.
 
-</div>
+<blockquote>
+<strong>Project state — 7 December 2026</strong><br>
+Native milestones NATIVE-01 through NATIVE-09 are integrated into <code>main</code>. NATIVE-09 adds the first Native trading journal and risk-planning foundation. NATIVE-10 through NATIVE-15 remain open. No Native public preview, production-signed APK or physical-device QA is claimed.
+</blockquote>
 
-## Existing codebase (legacy reference)
+## What is already in the Native app?
 
-The items below describe the current legacy Hybrid codebase, not completed features in the new Native Android application. Native replacements are tracked in PHASE 29 and must not be assumed available until implemented and tested.
-
-| Area | Current state |
+| Area | Integrated functionality |
 |---|---|
-| Trading journal | Trade records, editing, screenshots, R-multiple fields, CSV and backup workflows in the existing interface |
-| MetaTrader 5 | Read-only parsing of supported trade notifications through Android notification access |
-| Daily planner | Recurring activities, daily status, weekly view and Android reminders |
-| Sleep | Sleep/wake records, duration summaries and configurable reminders |
-| Habits | Binary/quantitative tracking, streak and history foundations |
-| Workouts | Exercise catalog, weekly plans, strength/cardio session logs, versioned local storage and Backup/Restore; workout reminders and device QA remain open |
-| Reports & risk | Existing journal calculations and reporting tools; validate against your own broker statements before relying on them |
+| Foundation | Kotlin-first Android app, Jetpack Compose navigation, design foundation and local data layer |
+| Onboarding & settings | First-run onboarding, persistent preferences, timezone/locale/units/theme/module settings and permission explanations |
+| Today & planning | Today dashboard, Planner, calendar navigation, recurring tasks and daily checklist |
+| Sleep & habits | Opt-in, read-only Health Connect sleep import; habit tracking and timezone-aware local reminders |
+| Wellness | Workout plans and sessions/sets, hydration records, optional nutrition logs and study/focus sessions |
+| Personal management | Personal tasks, events, calendar and finance records |
+| Trading — NATIVE-09 | Manual trade journal CRUD, trading checklist, directional risk-level validation and R-multiple metrics |
 
-See [FEATURES](docs/FEATURES.md) for the verified feature inventory and [PLAN](docs/PLAN.md) for the live task board. Agent workflow is documented in [Agent Operations](docs/AGENT_OPERATIONS.md), with the verified Skill index in [.github/skills/README.md](.github/skills/README.md).
+The table describes Native functionality integrated in the repository—not a claim that every planned product feature is complete. For the precise inventory, see [FEATURES.md](docs/FEATURES.md).
 
-## Safety, privacy & product principles
+### Feature visuals
 
-- **No automated trading:** the app does not place, close, or modify MT5 orders or positions.
-- **No broker password:** trading-account credentials are not requested.
-- **Local-first:** personal and trading data are intended to remain on the device unless an explicit export or future opt-in feature says otherwise.
-- **Quiet during trading:** routine and fitness prompts should not interrupt an active trading session; notification behavior is configurable and must remain context-aware.
-- **Honest activity tracking:** a reminder is not proof that an activity was completed.
-- **Legacy platform boundary:** Web/PWA artifacts are deferred and are not part of the Native MVP. The legacy Web and Android stores are separate; no cross-device sync is claimed.
+<picture><img src="assets/feature-planner.svg" alt="Daily planner illustration with tasks, routines and reminders" width="49%"></picture>
+<picture><img src="assets/feature-journal.svg" alt="Manual trading journal illustration with synthetic sample R metrics" width="49%"></picture>
+<picture><img src="assets/feature-wellness.svg" alt="Wellness and focus illustration for workout, hydration and study" width="49%"></picture>
+<picture><img src="assets/feature-privacy.svg" alt="Privacy illustration for local records and user-controlled access" width="49%"></picture>
 
-## Get the app
+### Native UI previews
 
-<div align="center">
+These are illustrative vector mockups derived from current Compose labels and flows, not screenshots captured from a running device.
 
-[![Download Android Preview](https://img.shields.io/badge/Android-Preview%20Releases-76B900?style=for-the-badge&logo=android&logoColor=white)](https://github.com/kian-irani/trader-apk-project/releases)
+![Three-screen showcase collage](assets/showcase-collage.svg)
 
-</div>
+Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.svg) — this is not an implemented desktop client.
 
-- Android downloads are currently **unsigned Debug Preview builds** unless a release explicitly states otherwise. They are for testing, not production distribution.
-- No Native Preview has been published yet. Existing APK releases are legacy Hybrid previews and are not the new Native product.
-- Read [Android build & install guide](README-APK.md) before installing an APK.
+| Today dashboard | Trading journal | Settings |
+|---|---|---|
+| ![Today dashboard UI preview](docs/screenshots/dashboard-preview.svg) | ![Trading journal UI preview](docs/screenshots/trading-preview.svg) | ![Settings UI preview](docs/screenshots/settings-preview.svg) |
+
+## What is still being built?
+
+| Milestone | Scope | State |
+|---|---|---|
+| NATIVE-10 | Opt-in, read-only MetaTrader 5 notification ingestion, review queue and Room integration | Next |
+| NATIVE-11 | Unified app-wide backup, restore, import and export | Planned |
+| NATIVE-12 | Life, trading, risk and behavior analytics/reports | Planned |
+| NATIVE-13 | Security, accessibility, performance and quality assurance | Planned |
+| NATIVE-14 | Remove legacy WebView/runtime assets after Native feature parity | Planned |
+| NATIVE-15 | Native release candidate, final validation and preview release | Planned |
+
+**Important trading boundary:** monetary position sizing remains disabled until the user supplies valid account and instrument contract metadata. The MT5 integration is intended to read supported notifications only. The app must never request broker passwords or place, modify or close orders.
+
+## Product principles
+
+- **Native Android:** Kotlin, Jetpack Compose and native Android APIs; WebView/HTML/JavaScript are legacy reference material, not the target runtime.
+- **Local-first and offline-first:** personal and trading records are stored locally. No backend, account system or cloud synchronization is part of the current MVP.
+- **Persian-first and RTL:** Persian is a first-class interface language; symbols, prices and technical values retain correct LTR presentation.
+- **Consent-based permissions:** explain each permission, request it only when needed and show how to revoke it.
+- **No automated trading:** no broker credentials, order placement, position modification or automatic execution.
+- **Honest records:** a reminder does not mean an activity was completed; uncertain imported events must be reviewed.
+- **No invented financial or health targets:** user-defined values remain configurable and missing risk metadata is not guessed.
+
+## Architecture & development
+
+| Component | Current direction |
+|---|---|
+| Language & UI | Kotlin · Jetpack Compose · Material 3 |
+| Persistence | Room · DataStore · Repository layer |
+| Platform | Native Android APIs; local notifications and opt-in Health Connect |
+| Build | JDK 17 · Gradle Wrapper 8.14.8 · Android SDK 36 |
+| Quality gates | Android unit/Compose tests, Android lint, Room schema preflight, legacy regression checks and CodeQL |
+
+The app is offline-first. Do not add network access, cloud sync, analytics collection or third-party transmission without an explicit product decision and privacy review.
+
+<picture><img src="assets/diagram-architecture.svg" alt="Native architecture showing Compose, domain, repositories, Room, DataStore and Android services" width="100%"></picture>
+
+## How it works in 60 seconds
+
+1. Configure language, timezone, preferences and enabled modules.
+2. Plan tasks and routines for the day.
+3. Track habits, sleep, workouts, hydration and focus.
+4. Record trades manually and review checklist/R metrics.
+5. Review records and improve the next plan.
+
+<picture><img src="assets/diagram-how-it-works.svg" alt="Workflow from configure and plan through action, recording, review and improvement" width="100%"></picture>
+
+```mermaid
+flowchart LR
+  A[Configure] --> B[Plan] --> C[Act] --> D[Record] --> E[Review] --> F[Improve]
+```
+
+## Downloads & installation
+
+| Platform | File | Notes |
+|---|---|---|
+| Android Native | Not published yet | No public Native APK is available at this time |
+| Historical Android preview | [GitHub Releases](https://github.com/kian-irani/trader-apk-project/releases) | Legacy Hybrid/WebView previews; not the current Native app |
+| Desktop | Not available | No desktop client is implemented |
+
+There is currently **no published Native Android preview**. A future Native preview will be clearly labelled as a Debug/test build unless production signing is explicitly documented. No production-signed APK or Play Store release is claimed.
+
+### Quick start for users
+
+1. Open [GitHub Releases](https://github.com/kian-irani/trader-apk-project/releases).
+2. Install only a release explicitly labelled **Native Preview**.
+3. Review the release notes and SHA-256 checksum before installation.
+4. Grant Android permissions only when enabling the feature that needs them.
+
+### System requirements
+
+| Target | Requirement | Status |
+|---|---|---|
+| Android | Android 8.0 / API 26 or newer | Supported minimum in build configuration |
+| Build environment | JDK 17 · Android SDK 36 | Required to build from source |
+| Desktop | No desktop client | Not implemented | 
+
+### Build from source
+
+Requirements: JDK 17, Android SDK Platform 36 and the committed Gradle Wrapper.
+
+```bash
+git clone https://github.com/kian-irani/trader-apk-project.git
+cd trader-apk-project
+./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
+```
+
+The Debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`. It is debug-signed and intended for testing, not production distribution. See [BUILDING.md](docs/BUILDING.md).
+
+## Repository layout
+
+```text
+app/                 Native Android app (Kotlin / Compose)
+app/src/main/        Manifest, UI, domain and data layers
+app/src/test/        JVM, repository and Compose tests
+app/schemas/         Room schema snapshots
+docs/                Product, architecture and user documentation
+docs-site/           Static bilingual project landing page
+assets/              Original brand artwork and diagrams
+store/               Store listing drafts and feature artwork
+scripts/             Validation and artwork export scripts
+.github/workflows/   CI, security, Pages and release automation
+web/                 Legacy web/PWA reference; not the Native runtime
+```
+
+## MetaTrader notification logging
+
+**Not active in the current Native build.** The legacy `MtListener.java` filters MetaTrader package names and a narrow quoted-ticket notification pattern, then queues text in SharedPreferences. The manifest keeps the listener disabled. This legacy pattern is not a supported-format guarantee.
+
+Before Native activation, the project requires explicit Notification Access consent, conservative tested parsing, durable idempotent Room queueing, and a user review/edit/discard flow. Notification text can contain sensitive trading data; no broker credentials or order execution are involved. See [METATRADER-LOGGING.md](docs/METATRADER-LOGGING.md).
 
 ## Documentation
 
-| Document | Purpose |
+| Document | What it contains |
 |---|---|
-| [Product scope](docs/PRODUCT_SCOPE.md) | Product mission, boundaries and non-goals |
-| [Execution plan](docs/PLAN.md) | Prioritized, checkable task board |
-| [Master roadmap](docs/MASTER_ROADMAP.md) | Full product phases and acceptance criteria |
-| [Project status](docs/PROJECT_STATUS.md) | Verified state, risks and technical debt |
-| [Feature inventory](docs/FEATURES.md) | Implemented vs planned functionality |
-| [Architecture](docs/ARCHITECTURE.md) | Native target architecture and legacy baseline |
-| [Design system](docs/DESIGN_SYSTEM.md) | UI tokens, RTL and component guidance |
-| [Build & test](docs/BUILD_AND_TEST.md) | Reproducible local and CI validation |
-| [Changelog](CHANGELOG.md) | Version history |
-| [Contribution guide](docs/CONTRIBUTING.md) | Branch, commit, tests and PR workflow |
+| [Product scope](docs/PRODUCT_SCOPE.md) | Mission, boundaries and non-goals |
+| [Execution plan](docs/PLAN.md) | Prioritized tasks, acceptance criteria and next handoff |
+| [Master roadmap](docs/MASTER_ROADMAP.md) | Product phases and milestone definitions |
+| [Current status](docs/STATUS.md) | Verified implementation state and blockers |
+| [Feature inventory](docs/FEATURES.md) | Implemented, partial and planned features |
+| [Architecture](docs/ARCHITECTURE.md) | Native architecture and legacy boundary |
+| [Design system](docs/DESIGN_SYSTEM.md) | Visual tokens, RTL and UI guidance |
+| [Build & test](docs/BUILD_AND_TEST.md) | Local and CI validation instructions |
+| [Changelog](CHANGELOG.md) | Version and milestone history |
+| [Support & donations](DONATE.md) | Optional support channels and TRON address |
+| [Project plan entry point](Plan.md) | Root-level pointer to the detailed execution plan |
+| [Reading guide](Reading.md) | Recommended contributor and user reading order |
+| [Documentation index](docs/README.md) | Full user, developer and repository guides |
+| [Brand guide](docs/BRAND.md) | Product identity and visual system |
+| [Routine planner](docs/ROUTINE-PLANNER.md) | Planning inputs and current schedule boundaries |
+| [MetaTrader logging](docs/METATRADER-LOGGING.md) | Current disabled state and future read-only design |
+| [Repository settings](docs/REPO-SETTINGS.md) | GitHub metadata and owner-only actions |
+| [Repository profile](docs/REPOSITORY_PROFILE.md) | Prepared GitHub description, topics and social-preview handoff |
 
-## Development
+## Privacy & security
 
-The approved stack is Kotlin + Jetpack Compose. The current Native runtime includes Compose screens backed by Room v2 and DataStore for life planning, routines and wellness. Trading and Reports are not yet implemented. See [ADR-0001](docs/adr/ADR-0001-native-android-architecture.md) and [Project Status](docs/PROJECT_STATUS.md). GitHub Actions is the canonical build and validation environment.
+- Local-first storage with Room and DataStore; no backend account or cloud sync in the current Native MVP.
+- Optional Health Connect sleep import is read-only and permission-based.
+- MT5 NotificationListener is disabled until the safe opt-in pipeline is complete.
+- No broker passwords, order placement or automatic position management.
+- Read [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
 
-Run the notification parser tests:
+## Project workflow
 
-\`\`\`bash
-node tests/mt.js
-\`\`\`
+Development uses short-lived topic branches and Pull Requests into the sole canonical `main` branch. A milestone is complete only after implementation, relevant tests, exact-head CI, merge and post-merge verification. Historical notes in the Plan/Roadmap are retained for traceability; the latest status snapshot is authoritative.
 
-Build a local Debug APK (requires a compatible JDK/Android SDK and Gradle installation):
-
-\`\`\`bash
-gradle --no-daemon clean assembleDebug
-\`\`\`
-
-Do not add signing keys, passwords, tokens or other secrets to the repository. Production signing is handled separately through protected GitHub Actions Secrets.
-
-## Roadmap & project operations
-
-The live execution board is [docs/PLAN.md](docs/PLAN.md). Product work is organized into phases with explicit acceptance criteria, tests and release evidence. Work is delivered through short-lived topic branches and Pull Requests into the sole canonical `main`; a task is marked complete only after its actual validation.
-
-- [Open Issues](https://github.com/kian-irani/trader-apk-project/issues)
-- [Pull Requests](https://github.com/kian-irani/trader-apk-project/pulls)
+- [Issues & task tracking](https://github.com/kian-irani/trader-apk-project/issues)
+- [Pull requests](https://github.com/kian-irani/trader-apk-project/pulls)
 - [GitHub Actions](https://github.com/kian-irani/trader-apk-project/actions)
 - [Releases](https://github.com/kian-irani/trader-apk-project/releases)
 
+## Repository activity
+
+![Star History Chart](https://api.star-history.com/svg?repos=kian-irani/trader-apk-project&type=Date)
+
+[GitHub activity pulse](https://github.com/kian-irani/trader-apk-project/pulse) · [Star history](https://star-history.com/#kian-irani/trader-apk-project&Date)
+
+A Repobeats embed is not configured for this repository; no project-specific embed URL is fabricated.
+
+## License & credits
+
+Released under the [MIT License](LICENSE). Built with Kotlin, Jetpack Compose, AndroidX, Room and DataStore. See the project source and [architecture guide](docs/ARCHITECTURE.md) for implementation details.
+
+## Contributing
+
+Bug reports, reproducible test cases and focused contributions are welcome. Before opening a large change, review [AGENTS.md](AGENTS.md), the [contribution guide](docs/CONTRIBUTING.md) and the [delivery workflow](.github/skills/github-project-phase-delivery/SKILL.md). Never commit credentials, signing keys, tokens or personal trading data.
+
 ## Community & contact
 
+- **GitHub profile:** [kian-irani](https://github.com/kian-irani)
 - **Telegram channel:** [@kian_irani_cdn_f](https://t.me/kian_irani_cdn_f)
 - **Direct support:** [@Kian_irani_t](https://t.me/Kian_irani_t)
-- **Source code:** [GitHub · kian-irani](https://github.com/kian-irani)
+- **Instagram:** [@kian_ghoroneh_t](https://www.instagram.com/kian_ghoroneh_t/)
 
-## Support the work
+## 💝 Support / Donate
 
-The app is intended to remain useful without a donation. If you choose to support development and infrastructure costs, see the optional [Support & Donation page](DONATE.md). Donations do not unlock features or affect support priority.
+Life & Trading Assistant is free to use. Donations are **optional** and do not unlock features, change the roadmap or guarantee priority support. If this independent project is useful to you, you can support development:
+
+**TRON network — TRC20**
+
+```text
+TEVuoZ7574341zbc8pc5jrrBrgqGGMys5q
+```
+
+[💝 Full donation details](DONATE.md) · [Telegram support](https://t.me/Kian_irani_t)
+
+> **Transfer safety:** use the TRON network and TRC20 only. Verify the complete address and network in your wallet before confirming. Blockchain transfers are generally irreversible; send only what you can comfortably afford. This is a voluntary donation, not a purchase, investment or promise of return.
 
 ---
 
+## Disclaimer
+
+This is a personal planning and trade-journaling tool, not financial advice, a broker, a signal service or an automated trading system. Trading involves substantial risk, including loss of capital. Verify calculations independently and never rely on the app as the sole basis for a financial decision.
+
 <div align="center">
 
-**Built with care by [Kian Irani](https://github.com/kian-irani)**
+**Built by [Kian Irani](https://github.com/kian-irani)**
 
-[فارسی](README.fa.md) · [Telegram](https://t.me/kian_irani_cdn_f) · [Support](https://t.me/Kian_irani_t)
+[GitHub](https://github.com/kian-irani) · [Telegram](https://t.me/kian_irani_cdn_f) · [Support](https://t.me/Kian_irani_t) · [فارسی](README.fa.md)
 
 </div>
-
-
-## Platform direction
-
-Web/PWA is deferred and is not part of the Native Android product roadmap. Existing `web/` and WebView assets are legacy references only; no new product capability will be built on them.
-
-
-Latest legacy Hybrid preview (not Native): [Trader Journal 0.7.0-preview.1](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.1) · [Download APK](https://github.com/kian-irani/trader-apk-project/releases/download/v0.7.0-preview.1/app-debug.apk).
-
-
-## Native Android migration status
-
-PR #42 and PR #23 are closed without merge. Their Hybrid/WebView and JavaScript changes are reference material only; independently testable business logic may be ported selectively after review. NATIVE-02 through NATIVE-06 are merged; NATIVE-07 wellness CRUD completion is in PR #73 with exact-head Android and legacy workflow checks passing. Trading, MT5 ingestion, full backup/restore, analytics and WebView retirement remain future milestones. No claim of full Native completion or physical-device QA is made.
-
-
-## Reliable long-running development workflow
-
-Repository work follows the Resilient Task Execution Protocol (RTEP): large tasks are split into verifiable units without reducing scope; progress is checkpointed in `docs/PLAN.md` and committed to a topic branch; user-facing updates stay concise; and interrupted sessions resume from the latest committed handoff. Checkpointing is not a reason to stop work. See [AGENTS.md](AGENTS.md), the [delivery skill](.github/skills/github-project-phase-delivery/SKILL.md), and [the execution plan](docs/PLAN.md). This workflow improves recoverability but does not guarantee that the ChatGPT client itself will not freeze or crash.
-
-
-## Project and agent instructions
-The project-level collaboration charter is [MASTER_PROJECT_INSTRUCTIONS.md](MASTER_PROJECT_INSTRUCTIONS.md). Repository execution policy, live task state and evidence remain in [AGENTS.md](AGENTS.md), [docs/AGENT_OPERATIONS.md](docs/AGENT_OPERATIONS.md), the [delivery Skill](.github/skills/github-project-phase-delivery/SKILL.md) and [docs/PLAN.md](docs/PLAN.md). Validation follows a risk-based policy: run the smallest relevant checks and reserve full suites/builds for integration, high-risk and release gates; required PR CI is never bypassed.
