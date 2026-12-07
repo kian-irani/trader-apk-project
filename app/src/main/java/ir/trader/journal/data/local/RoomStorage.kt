@@ -116,18 +116,26 @@ data class FinanceTransactionEntity(
 interface CalendarEventDao {
     @Query("SELECT * FROM calendar_events WHERE startsAtEpochMillis < :endEpochMillis AND endsAtEpochMillis >= :startEpochMillis ORDER BY startsAtEpochMillis ASC")
     fun observeBetween(startEpochMillis: Long, endEpochMillis: Long): Flow<List<CalendarEventEntity>>
+    @Query("SELECT * FROM calendar_events ORDER BY startsAtEpochMillis ASC")
+    fun observeAll(): Flow<List<CalendarEventEntity>>
     @Upsert suspend fun upsert(event: CalendarEventEntity)
     @Query("DELETE FROM calendar_events WHERE id = :eventId")
     suspend fun delete(eventId: String)
+    @Query("DELETE FROM calendar_events")
+    suspend fun clearAll()
 }
 
 @Dao
 interface FinanceTransactionDao {
     @Query("SELECT * FROM finance_transactions WHERE occurredAtEpochMillis >= :startEpochMillis AND occurredAtEpochMillis < :endEpochMillis ORDER BY occurredAtEpochMillis DESC")
     fun observeBetween(startEpochMillis: Long, endEpochMillis: Long): Flow<List<FinanceTransactionEntity>>
+    @Query("SELECT * FROM finance_transactions ORDER BY occurredAtEpochMillis DESC")
+    fun observeAll(): Flow<List<FinanceTransactionEntity>>
     @Upsert suspend fun upsert(transaction: FinanceTransactionEntity)
     @Query("DELETE FROM finance_transactions WHERE id = :transactionId")
     suspend fun delete(transactionId: String)
+    @Query("DELETE FROM finance_transactions")
+    suspend fun clearAll()
 }
 
 @Dao
@@ -136,6 +144,8 @@ interface PlannerTaskDao {
     fun observeAll(): Flow<List<PlannerTaskEntity>>
     @Query("SELECT * FROM daily_task_status WHERE dateEpochDay = :dateEpochDay")
     fun observeStatuses(dateEpochDay: Long): Flow<List<DailyTaskStatusEntity>>
+    @Query("SELECT * FROM daily_task_status ORDER BY dateEpochDay ASC")
+    fun observeAllStatuses(): Flow<List<DailyTaskStatusEntity>>
     @Query("SELECT * FROM planner_tasks WHERE id = :taskId LIMIT 1")
     suspend fun getById(taskId: String): PlannerTaskEntity?
     @Upsert suspend fun upsertTask(task: PlannerTaskEntity)
@@ -148,6 +158,10 @@ interface PlannerTaskDao {
     }
     @Query("DELETE FROM planner_tasks WHERE id = :taskId")
     suspend fun deleteTask(taskId: String)
+    @Query("DELETE FROM daily_task_status")
+    suspend fun clearAllStatuses()
+    @Query("DELETE FROM planner_tasks")
+    suspend fun clearAllTasks()
 }
 
 @Dao
@@ -157,6 +171,8 @@ interface SleepRecordDao {
     @Upsert suspend fun upsert(record: SleepRecordEntity)
     @Query("DELETE FROM sleep_records WHERE id = :recordId")
     suspend fun delete(recordId: String)
+    @Query("DELETE FROM sleep_records")
+    suspend fun clearAll()
 }
 
 @Dao
@@ -167,10 +183,16 @@ interface HabitDao {
     fun observeLogs(habitId: String): Flow<List<HabitLogEntity>>
     @Query("SELECT * FROM habit_logs WHERE dateEpochDay = :dateEpochDay")
     fun observeLogsForDate(dateEpochDay: Long): Flow<List<HabitLogEntity>>
+    @Query("SELECT * FROM habit_logs ORDER BY dateEpochDay ASC")
+    fun observeAllLogs(): Flow<List<HabitLogEntity>>
     @Upsert suspend fun upsertHabit(habit: HabitEntity)
     @Upsert suspend fun upsertLog(log: HabitLogEntity)
     @Query("DELETE FROM habits WHERE id = :habitId")
     suspend fun deleteHabit(habitId: String)
+    @Query("DELETE FROM habit_logs")
+    suspend fun clearAllLogs()
+    @Query("DELETE FROM habits")
+    suspend fun clearAllHabits()
 }
 
 @Dao
@@ -240,6 +262,8 @@ interface TradeRecordDao {
     @Upsert suspend fun upsert(trade: TradeRecordEntity)
     @Query("DELETE FROM trade_records WHERE id = :tradeId")
     suspend fun delete(tradeId: String)
+    @Query("DELETE FROM trade_records")
+    suspend fun clearAll()
 }
 
 @Entity(
@@ -330,6 +354,8 @@ interface Mt5NotificationInboxDao {
 
     @Query("DELETE FROM mt5_notification_inbox WHERE id = :id")
     suspend fun delete(id: String)
+    @Query("DELETE FROM mt5_notification_inbox")
+    suspend fun clearAll()
 
     @Query("DELETE FROM mt5_notification_inbox WHERE id NOT IN (SELECT id FROM mt5_notification_inbox ORDER BY capturedAtEpochMillis DESC LIMIT :maxRows)")
     suspend fun prune(maxRows: Int)

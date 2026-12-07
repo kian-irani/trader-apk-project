@@ -1,0 +1,147 @@
+package ir.trader.journal.data.backup
+
+import androidx.room.Room
+import ir.trader.journal.data.local.CalendarEventEntity
+import ir.trader.journal.data.local.DailyTaskStatusEntity
+import ir.trader.journal.data.local.ExerciseSetEntity
+import ir.trader.journal.data.local.FinanceTransactionEntity
+import ir.trader.journal.data.local.FocusSessionEntity
+import ir.trader.journal.data.local.HabitEntity
+import ir.trader.journal.data.local.HabitLogEntity
+import ir.trader.journal.data.local.HydrationEntryEntity
+import ir.trader.journal.data.local.Mt5NotificationInboxEntity
+import ir.trader.journal.data.local.NutritionEntryEntity
+import ir.trader.journal.data.local.PlannerTaskEntity
+import ir.trader.journal.data.local.SleepRecordEntity
+import ir.trader.journal.data.local.TradeRecordEntity
+import ir.trader.journal.data.local.TraderDatabase
+import ir.trader.journal.data.local.WorkoutPlanEntity
+import ir.trader.journal.data.local.WorkoutSessionEntity
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class FullAppRoomBackupRepositoryTest {
+    @Test
+    fun exportsAndAtomicallyRestoresAllFifteenRoomTables() = runBlocking {
+        val database = newDatabase()
+        try {
+            seedAllTables(database)
+            val repository = FullAppRoomBackupRepository(database)
+            val snapshot = repository.exportSnapshot(exportedAtEpochMillis = 2_000L)
+
+            assertEquals(1, snapshot.plannerTasks.size)
+            assertEquals(1, snapshot.dailyTaskStatuses.size)
+            assertEquals(1, snapshot.sleepRecords.size)
+            assertEquals(1, snapshot.habits.size)
+            assertEquals(1, snapshot.habitLogs.size)
+            assertEquals(1, snapshot.tradeRecords.size)
+            assertEquals(1, snapshot.workoutPlans.size)
+            assertEquals(1, snapshot.workoutSessions.size)
+            assertEquals(1, snapshot.exerciseSets.size)
+            assertEquals(1, snapshot.hydrationEntries.size)
+            assertEquals(1, snapshot.nutritionEntries.size)
+            assertEquals(1, snapshot.focusSessions.size)
+            assertEquals(1, snapshot.calendarEvents.size)
+            assertEquals(1, snapshot.financeTransactions.size)
+            assertEquals(1, snapshot.mt5InboxEvents.size)
+
+            database.plannerTaskDao().upsertTask(
+                PlannerTaskEntity("extra-task", "Extra", null, "general", null, null, null, 1, 0, true, 3L, 3L),
+            )
+            repository.restoreSnapshot(snapshot)
+
+            assertEquals(listOf("task-1"), database.plannerTaskDao().observeAll().first().map { it.id })
+            assertEquals(1, database.plannerTaskDao().observeAllStatuses().first().size)
+            assertEquals(1, database.sleepRecordDao().observeAll().first().size)
+            assertEquals(1, database.habitDao().observeHabits(true).first().size)
+            assertEquals(1, database.habitDao().observeAllLogs().first().size)
+            assertEquals(1, database.tradeRecordDao().observeAll().first().size)
+            assertEquals(1, database.workoutDao().observePlans(true).first().size)
+            assertEquals(1, database.workoutDao().observeSessions(Long.MIN_VALUE, Long.MAX_VALUE).first().size)
+            assertEquals(1, database.workoutDao().observeAllSets().first().size)
+            assertEquals(1, database.hydrationDao().observeEntries(Long.MIN_VALUE, Long.MAX_VALUE).first().size)
+            assertEquals(1, database.nutritionDao().observeEntries(Long.MIN_VALUE, Long.MAX_VALUE).first().size)
+            assertEquals(1, database.focusSessionDao().observeSessions(Long.MIN_VALUE, Long.MAX_VALUE).first().size)
+            assertEquals(1, database.calendarEventDao().observeAll().first().size)
+            assertEquals(1, database.financeTransactionDao().observeAll().first().size)
+            assertEquals(1, database.mt5NotificationInboxDao().observeRecent(500).first().size)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun invalidForeignKeySnapshotIsRejectedBeforeAnyTableIsChanged() = runBlocking {
+        val database = newDatabase()
+        try {
+            seedAllTables(database)
+            val repository = FullAppRoomBackupRepository(database)
+            val valid = repository.exportSnapshot(exportedAtEpochMillis = 2_000L)
+            val invalid = valid.copy(
+                habitLogs = listOf(HabitLogEntity("missing-habit", 20_000L, 1.0, null, 3L)),
+            )
+
+            assertTrue(runCatching { repository.restoreSnapshot(invalid) }.isFailure)
+            assertEquals(listOf("task-1"), database.plannerTaskDao().observeAll().first().map { it.id })
+            assertEquals(listOf("habit-1"), database.habitDao().observeHabits(true).first().map { it.id })
+            assertEquals(1, database.habitDao().observeAllLogs().first().size)
+        } finally {
+            database.close()
+        }
+    }
+
+    private suspend fun seedAllTables(database: TraderDatabase) {
+        database.plannerTaskDao().upsertTask(
+            PlannerTaskEntity("task-1", "Planner", null, "general", 20_000L, 480, 30, 2, 127, true, 1L, 1L),
+        )
+        database.plannerTaskDao().upsertStatus(DailyTaskStatusEntity("task-1", 20_000L, "DONE", null, 2L))
+        database.sleepRecordDao().upsert(SleepRecordEntity("sleep-1", 100_000L, 900_000L, 4, null, 1L, 2L))
+        database.habitDao().upsertHabit(HabitEntity("habit-1", "Water", null, "ml", 2_000.0, 127, false, 1L))
+        database.habitDao().upsertLog(HabitLogEntity("habit-1", 20_000L, 500.0, null, 2L))
+        database.tradeRecordDao().upsert(
+            TradeRecordEntity("trade-1", "XAUUSD", "BUY", 2_000.0, 1_990.0, 2_020.0, null, 0.1, 100_000L, null, null, null, 1L, 2L),
+        )
+        database.workoutDao().upsertPlan(WorkoutPlanEntity("plan-1", "Strength", null, 127, true, 1L))
+        database.workoutDao().upsertSession(WorkoutSessionEntity("session-1", "plan-1", "Workout", 100_000L, 200_000L, null, 1L))
+        database.workoutDao().upsertSet(ExerciseSetEntity("set-1", "session-1", "Squat", 1, 8, 40.0, null, null, null))
+        database.hydrationDao().upsert(HydrationEntryEntity("water-1", 100_000L, 250, "water", null))
+        database.nutritionDao().upsert(NutritionEntryEntity("meal-1", 110_000L, "lunch", "rice", 400.0, 10.0, 70.0, 5.0, null))
+        database.focusSessionDao().upsert(FocusSessionEntity("focus-1", "Study", null, 120_000L, 180_000L, 0, null))
+        database.calendarEventDao().upsert(CalendarEventEntity("event-1", "Appointment", null, 100_000L, 200_000L, null, 15, 1L, 2L))
+        database.financeTransactionDao().upsert(FinanceTransactionEntity("finance-1", "EXPENSE", 1000L, "IRR", "food", 100_000L, null, 1L, 2L))
+        database.mt5NotificationInboxDao().insertIfNew(
+            Mt5NotificationInboxEntity(
+                id = "inbox-1",
+                deduplicationKey = "digest-1",
+                accountTicket = "123456",
+                eventKind = "DEAL",
+                referenceTicket = "987",
+                side = "BUY",
+                volume = 0.1,
+                symbol = "XAUUSD",
+                price = 2_000.0,
+                stopLoss = 1_990.0,
+                takeProfit = 2_020.0,
+                profit = 1.0,
+                profitCurrency = "USD",
+                postedAtEpochMillis = 100_000L,
+                capturedAtEpochMillis = 101_000L,
+                reviewState = "PENDING",
+            ),
+        )
+    }
+
+    private fun newDatabase() = Room.inMemoryDatabaseBuilder(
+        RuntimeEnvironment.getApplication(),
+        TraderDatabase::class.java,
+    ).allowMainThreadQueries().build()
+}
