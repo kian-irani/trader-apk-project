@@ -1201,4 +1201,4 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [x] Expose the current-time marker and task-state indicator as accessible descriptions.
 - [x] Add Compose accessibility assertions for progress, current time and completed-state semantics.
 - [ ] Validate exact-head Android unit tests, Lint, Debug APK, architecture, CodeQL, documentation and dependency checks.
-- [ ] Follow-up UX-07: audit dynamic font scaling, contrast across theme modes, touch targets and TalkBack traversal on physical Android devices.
+- [ ] Follow-up UX-07: audit dynamic font scaling, contrast across theme modes, touch targets and TalkBack traversal on physical Android devices. These require real-device verification and are not inferred from Robolectric.
