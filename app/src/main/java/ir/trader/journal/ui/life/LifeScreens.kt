@@ -1,6 +1,10 @@
 package ir.trader.journal.ui.life
 
-import android.content.Intent
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import ir.trader.journal.domain.model.Habit
 import ir.trader.journal.domain.model.HabitLog
 import ir.trader.journal.domain.model.SleepRecord
+import ir.trader.journal.domain.model.Reminder
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.permission.PermissionController
@@ -43,18 +48,21 @@ import java.time.ZoneId
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-private enum class LifeTab { SLEEP, HABITS }
+private enum class LifeTab { SLEEP, HABITS, REMINDERS }
 
 @Composable
 fun LifeScreen(
     sleepRecords: List<SleepRecord>,
     habits: List<Habit>,
     todayLogs: List<HabitLog>,
+    reminders: List<Reminder>,
     timezoneId: String,
     onSaveSleep: suspend (SleepRecord) -> Unit,
     onDeleteSleep: suspend (String) -> Unit,
     onSaveHabit: suspend (Habit) -> Unit,
     onSaveHabitLog: suspend (HabitLog) -> Unit,
+    onSaveReminder: suspend (Reminder) -> Unit,
+    onDeleteReminder: suspend (String) -> Unit,
     isLoading: Boolean = false,
 ) {
     var tab by remember { mutableStateOf(LifeTab.SLEEP) }
@@ -63,6 +71,15 @@ fun LifeScreen(
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
     val today = remember(zone) { LocalDate.now(zone) }
     val context = LocalContext.current
+    var notificationsGranted by remember {
+        mutableStateOf(
+            Build.VERSION.SDK_INT < 33 ||
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED,
+        )
+    }
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) { granted -> notificationsGranted = granted }
     val healthStatus = remember {
         runCatching {
             HealthConnectClient.getSdkStatus(context, "com.google.android.apps.healthdata")
@@ -142,6 +159,7 @@ fun LifeScreen(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = tab == LifeTab.SLEEP, onClick = { tab = LifeTab.SLEEP }, label = { Text("خواب") })
             FilterChip(selected = tab == LifeTab.HABITS, onClick = { tab = LifeTab.HABITS }, label = { Text("عادت‌ها") })
+            FilterChip(selected = tab == LifeTab.REMINDERS, onClick = { tab = LifeTab.REMINDERS }, label = { Text("یادآورها") })
         }
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         if (isLoading) {
@@ -168,7 +186,7 @@ fun LifeScreen(
                     }
                 },
             )
-        } else {
+        } else if (tab == LifeTab.HABITS) {
             HabitSection(
                 habits = habits,
                 logs = todayLogs,
@@ -194,6 +212,40 @@ fun LifeScreen(
                             throw cancelled
                         } catch (_: Exception) {
                             error = "ثبت پیشرفت عادت انجام نشد."
+                        }
+                    }
+                },
+            )
+        } else {
+            ReminderSection(
+                reminders = reminders,
+                notificationsGranted = notificationsGranted,
+                onRequestNotificationPermission = {
+                    if (Build.VERSION.SDK_INT >= 33) {
+                        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                },
+                onSave = { reminder ->
+                    scope.launch {
+                        try {
+                            onSaveReminder(reminder)
+                            error = null
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            error = "ذخیره یادآور انجام نشد."
+                        }
+                    }
+                },
+                onDelete = { id ->
+                    scope.launch {
+                        try {
+                            onDeleteReminder(id)
+                            error = null
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            error = "حذف یادآور انجام نشد."
                         }
                     }
                 },
@@ -309,6 +361,103 @@ private fun HabitSection(
                         showEditor = false
                     }
                 }, modifier = Modifier.testTag("habit_save")) { Text("ذخیره") }
+            },
+            dismissButton = { TextButton(onClick = { showEditor = false }) { Text("انصراف") } },
+        )
+    }
+}
+
+@Composable
+private fun ReminderSection(
+    reminders: List<Reminder>,
+    notificationsGranted: Boolean,
+    onRequestNotificationPermission: () -> Unit,
+    onSave: (Reminder) -> Unit,
+    onDelete: (String) -> Unit,
+) {
+    var showEditor by remember { mutableStateOf(false) }
+    var title by remember { mutableStateOf("") }
+    var note by remember { mutableStateOf("") }
+    var time by remember { mutableStateOf("08:00") }
+    var daysMask by remember { mutableStateOf(127) }
+    var validation by remember { mutableStateOf<String?>(null) }
+    val days = listOf("دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه", "یکشنبه")
+
+    Text("یادآورهای روزانه", style = MaterialTheme.typography.titleLarge)
+    Text("یادآورها با زمان محلی دستگاه زمان‌بندی می‌شوند. در صورت نداشتن مجوز اعلان، ابتدا اعلان‌ها را فعال کنید.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (!notificationsGranted) {
+        Button(onClick = onRequestNotificationPermission, modifier = Modifier.fillMaxWidth().testTag("reminder_notification_permission")) {
+            Text("فعال‌سازی اعلان‌ها")
+        }
+    }
+    if (reminders.isEmpty()) Text("یادآوری فعالی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    reminders.forEach { reminder ->
+        Card {
+            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(reminder.title, style = MaterialTheme.typography.titleMedium)
+                Text("%02d:%02d".format(Locale.ROOT, reminder.hour, reminder.minute))
+                reminder.note?.takeIf(String::isNotBlank)?.let { Text(it) }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = {
+                        onSave(reminder.copy(isEnabled = !reminder.isEnabled, updatedAtEpochMillis = maxOf(System.currentTimeMillis(), reminder.createdAtEpochMillis)))
+                    }) { Text(if (reminder.isEnabled) "خاموش‌کردن" else "روشن‌کردن") }
+                    TextButton(onClick = { onDelete(reminder.id) }) { Text("حذف") }
+                }
+            }
+        }
+    }
+    Button(onClick = { showEditor = true }, modifier = Modifier.fillMaxWidth().testTag("reminder_add")) {
+        Text("افزودن یادآور")
+    }
+    if (showEditor) {
+        AlertDialog(
+            onDismissRequest = { showEditor = false },
+            title = { Text("یادآور جدید") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(title, { title = it; validation = null }, label = { Text("عنوان") }, modifier = Modifier.fillMaxWidth().testTag("reminder_title"))
+                    OutlinedTextField(note, { note = it }, label = { Text("توضیحات (اختیاری)") }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(time, { time = it; validation = null }, label = { Text("ساعت (HH:mm)") }, modifier = Modifier.fillMaxWidth().testTag("reminder_time"))
+                    Text("روزهای تکرار")
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        days.forEachIndexed { index, day ->
+                            val bit = 1 shl index
+                            FilterChip(
+                                selected = daysMask and bit != 0,
+                                onClick = { daysMask = daysMask xor bit; validation = null },
+                                label = { Text(day.take(1)) },
+                            )
+                        }
+                    }
+                    validation?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                }
+            },
+            confirmButton = {
+                Button(onClick = {
+                    val parsed = runCatching { LocalTime.parse(time) }.getOrNull()
+                    if (title.isBlank() || parsed == null || daysMask == 0) {
+                        validation = "عنوان، ساعت معتبر و حداقل یک روز تکرار الزامی است."
+                    } else {
+                        val now = System.currentTimeMillis()
+                        onSave(
+                            Reminder(
+                                title = title.trim(),
+                                note = note.trim().ifBlank { null },
+                                hour = parsed.hour,
+                                minute = parsed.minute,
+                                daysMask = daysMask,
+                                createdAtEpochMillis = now,
+                                updatedAtEpochMillis = now,
+                            ),
+                        )
+                        title = ""
+                        note = ""
+                        time = "08:00"
+                        daysMask = 127
+                        validation = null
+                        showEditor = false
+                    }
+                }, modifier = Modifier.testTag("reminder_save")) { Text("ذخیره") }
             },
             dismissButton = { TextButton(onClick = { showEditor = false }) { Text("انصراف") } },
         )
