@@ -59,6 +59,7 @@ import ir.trader.journal.ui.planner.TodayScreen
 import ir.trader.journal.ui.wellness.WellnessScreen
 import ir.trader.journal.ui.personal.PersonalScreen
 import ir.trader.journal.ui.trading.TradingScreen
+import ir.trader.journal.ui.reports.TradingReportsScreen
 import ir.trader.journal.reminders.ReminderAlarmScheduler
 import java.time.LocalDate
 import java.time.LocalTime
@@ -311,6 +312,13 @@ fun AppNavigation(container: TraderAppContainer) {
                     onImportAsCloseTrade = { id, tradeId -> scope.launch { container.mt5NotificationImportRepository.applyAsCloseToExistingTrade(id, tradeId) } },
                 )
             }
+            composable(AppDestination.REPORTS.route) {
+                TradingReportsScreen(
+                    trades = trades.orEmpty(),
+                    timezoneId = settings.timezoneId,
+                    isLoading = trades == null,
+                )
+            }
             composable(AppDestination.PLANNER.route) {
                 PlannerScreen(
                     tasks = tasks.orEmpty(),
@@ -334,7 +342,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     isLoading = tasks == null || selectedStatuses == null,
                 )
             }
-            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST - AppDestination.LIFE - AppDestination.FITNESS - AppDestination.PERSONAL - AppDestination.TRADING).forEach { destination ->
+            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST - AppDestination.LIFE - AppDestination.FITNESS - AppDestination.PERSONAL - AppDestination.TRADING - AppDestination.REPORTS).forEach { destination ->
                 composable(destination.route) {
                     DestinationPlaceholder(
                         destination = destination,
