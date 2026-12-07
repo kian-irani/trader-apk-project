@@ -192,7 +192,7 @@ fun SettingsScreen(
                 Text("ژورنال خودکار از اعلان‌های MT5", style = MaterialTheme.typography.titleMedium)
                 SettingSwitch("ثبت رضایت برای استفاده از اعلان‌های MT5", journalConsent) { journalConsent = it }
                 Text(
-                    "با فعال‌کردن رضایت و اعطای دسترسی Android، اعلان‌های معاملاتی MT5 برای ساخت پیش‌نویس ژورنال خوانده می‌شوند. اعلان برنامه‌های دیگر پردازش نمی‌شوند و رویدادها پیش از ثبت نهایی در Inbox قابل بررسی هستند.",
+                    "پس از فعال‌کردن رضایت و اعطای دسترسی Android، اعلان‌های معاملاتی MT5 به صف رویدادهای در انتظار بررسی افزوده می‌شوند. اعلان برنامه‌های دیگر پردازش نمی‌شوند و هیچ معامله‌ای بدون تأیید شما نهایی نمی‌شود.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodySmall,
                 )
@@ -269,6 +269,9 @@ private fun PermissionCenter() {
     var exactAlarmGranted by remember {
         mutableStateOf(Build.VERSION.SDK_INT < 31 || alarmManager.canScheduleExactAlarms())
     }
+    var mt5ListenerGranted by remember {
+        mutableStateOf(NotificationListenerAccess.isEnabled(context))
+    }
     val requestNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         notificationGranted = it
     }
@@ -278,6 +281,7 @@ private fun PermissionCenter() {
                 notificationGranted = Build.VERSION.SDK_INT < 33 ||
                     ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
                 exactAlarmGranted = Build.VERSION.SDK_INT < 31 || alarmManager.canScheduleExactAlarms()
+                mt5ListenerGranted = NotificationListenerAccess.isEnabled(context)
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -322,7 +326,7 @@ private fun PermissionCenter() {
             Spacer(Modifier.height(4.dp))
             Text("دسترسی اعلان‌های MT5", style = MaterialTheme.typography.titleMedium)
             Text(
-                "سرویس MT5 تا زمان پیاده‌سازی رضایت عملیاتی، مدیریت صف و امکان بازبینی/حذف رویدادها غیرفعال است؛ هیچ اعلانی در پس‌زمینه خوانده نمی‌شود.",
+                if (mt5ListenerGranted) "دسترسی اعلان‌های MT5 در Android فعال است." else "برای دریافت اعلان‌های MT5، رضایت را در تنظیمات برنامه فعال و ذخیره کنید؛ سپس از همان‌جا دسترسی Notification Listener را در Android اعطا کنید.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall,
             )
