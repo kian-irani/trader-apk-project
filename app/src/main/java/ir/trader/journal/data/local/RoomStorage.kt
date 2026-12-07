@@ -2,6 +2,8 @@ package ir.trader.journal.data.local
 
 import android.content.Context
 import androidx.room.*
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "planner_tasks", indices = [Index(value = ["scheduledDateEpochDay"]), Index(value = ["isEnabled"])])
@@ -52,6 +54,49 @@ data class TradeRecordEntity(
     val notes: String?, val createdAtEpochMillis: Long, val updatedAtEpochMillis: Long,
 )
 
+@Entity(tableName = "workout_plans", indices = [Index(value = ["isActive"])])
+data class WorkoutPlanEntity(
+    @PrimaryKey val id: String, val title: String, val description: String?,
+    val daysMask: Int, val isActive: Boolean, val createdAtEpochMillis: Long,
+)
+
+@Entity(
+    tableName = "workout_sessions",
+    foreignKeys = [ForeignKey(entity = WorkoutPlanEntity::class, parentColumns = ["id"], childColumns = ["planId"], onDelete = ForeignKey.SET_NULL)],
+    indices = [Index(value = ["startedAtEpochMillis"]), Index(value = ["planId"])],
+)
+data class WorkoutSessionEntity(
+    @PrimaryKey val id: String, val planId: String?, val title: String,
+    val startedAtEpochMillis: Long, val endedAtEpochMillis: Long?, val notes: String?, val createdAtEpochMillis: Long,
+)
+
+@Entity(
+    tableName = "exercise_sets",
+    foreignKeys = [ForeignKey(entity = WorkoutSessionEntity::class, parentColumns = ["id"], childColumns = ["sessionId"], onDelete = ForeignKey.CASCADE)],
+    indices = [Index(value = ["sessionId"])],
+)
+data class ExerciseSetEntity(
+    @PrimaryKey val id: String, val sessionId: String, val exerciseName: String, val setNumber: Int,
+    val repetitions: Int?, val weightKg: Double?, val durationSeconds: Int?, val distanceMeters: Double?, val notes: String?,
+)
+
+@Entity(tableName = "hydration_entries", indices = [Index(value = ["consumedAtEpochMillis"])])
+data class HydrationEntryEntity(
+    @PrimaryKey val id: String, val consumedAtEpochMillis: Long, val amountMl: Int, val beverageType: String, val notes: String?,
+)
+
+@Entity(tableName = "nutrition_entries", indices = [Index(value = ["consumedAtEpochMillis"])])
+data class NutritionEntryEntity(
+    @PrimaryKey val id: String, val consumedAtEpochMillis: Long, val mealType: String, val description: String,
+    val caloriesKcal: Double?, val proteinGrams: Double?, val carbohydratesGrams: Double?, val fatGrams: Double?, val notes: String?,
+)
+
+@Entity(tableName = "focus_sessions", indices = [Index(value = ["startedAtEpochMillis"])])
+data class FocusSessionEntity(
+    @PrimaryKey val id: String, val subject: String, val goal: String?, val startedAtEpochMillis: Long,
+    val endedAtEpochMillis: Long?, val interruptionCount: Int, val notes: String?,
+)
+
 @Dao
 interface PlannerTaskDao {
     @Query("SELECT * FROM planner_tasks ORDER BY priority DESC, title COLLATE NOCASE")
@@ -96,6 +141,50 @@ interface HabitDao {
 }
 
 @Dao
+interface WorkoutDao {
+    @Query("SELECT * FROM workout_plans WHERE (:includeInactive = 1 OR isActive = 1) ORDER BY createdAtEpochMillis DESC")
+    fun observePlans(includeInactive: Boolean): Flow<List<WorkoutPlanEntity>>
+    @Query("SELECT * FROM workout_sessions WHERE startedAtEpochMillis >= :startEpochMillis AND startedAtEpochMillis < :endEpochMillis ORDER BY startedAtEpochMillis DESC")
+    fun observeSessions(startEpochMillis: Long, endEpochMillis: Long): Flow<List<WorkoutSessionEntity>>
+    @Query("SELECT * FROM exercise_sets WHERE sessionId = :sessionId ORDER BY setNumber ASC")
+    fun observeSets(sessionId: String): Flow<List<ExerciseSetEntity>>
+    @Upsert suspend fun upsertPlan(plan: WorkoutPlanEntity)
+    @Upsert suspend fun upsertSession(session: WorkoutSessionEntity)
+    @Upsert suspend fun upsertSet(set: ExerciseSetEntity)
+    @Query("DELETE FROM workout_plans WHERE id = :planId")
+    suspend fun deletePlan(planId: String)
+    @Query("DELETE FROM workout_sessions WHERE id = :sessionId")
+    suspend fun deleteSession(sessionId: String)
+}
+
+@Dao
+interface HydrationDao {
+    @Query("SELECT * FROM hydration_entries WHERE consumedAtEpochMillis >= :startEpochMillis AND consumedAtEpochMillis < :endEpochMillis ORDER BY consumedAtEpochMillis DESC")
+    fun observeEntries(startEpochMillis: Long, endEpochMillis: Long): Flow<List<HydrationEntryEntity>>
+    @Upsert suspend fun upsert(entry: HydrationEntryEntity)
+    @Query("DELETE FROM hydration_entries WHERE id = :entryId")
+    suspend fun delete(entryId: String)
+}
+
+@Dao
+interface NutritionDao {
+    @Query("SELECT * FROM nutrition_entries WHERE consumedAtEpochMillis >= :startEpochMillis AND consumedAtEpochMillis < :endEpochMillis ORDER BY consumedAtEpochMillis DESC")
+    fun observeEntries(startEpochMillis: Long, endEpochMillis: Long): Flow<List<NutritionEntryEntity>>
+    @Upsert suspend fun upsert(entry: NutritionEntryEntity)
+    @Query("DELETE FROM nutrition_entries WHERE id = :entryId")
+    suspend fun delete(entryId: String)
+}
+
+@Dao
+interface FocusSessionDao {
+    @Query("SELECT * FROM focus_sessions WHERE startedAtEpochMillis >= :startEpochMillis AND startedAtEpochMillis < :endEpochMillis ORDER BY startedAtEpochMillis DESC")
+    fun observeSessions(startEpochMillis: Long, endEpochMillis: Long): Flow<List<FocusSessionEntity>>
+    @Upsert suspend fun upsert(session: FocusSessionEntity)
+    @Query("DELETE FROM focus_sessions WHERE id = :sessionId")
+    suspend fun delete(sessionId: String)
+}
+
+@Dao
 interface TradeRecordDao {
     @Query("SELECT * FROM trade_records ORDER BY openedAtEpochMillis DESC")
     fun observeAll(): Flow<List<TradeRecordEntity>>
@@ -105,7 +194,11 @@ interface TradeRecordDao {
 }
 
 @Database(
-    entities = [PlannerTaskEntity::class, DailyTaskStatusEntity::class, SleepRecordEntity::class, HabitEntity::class, HabitLogEntity::class, TradeRecordEntity::class],
+    entities = [
+        PlannerTaskEntity::class, DailyTaskStatusEntity::class, SleepRecordEntity::class, HabitEntity::class,
+        HabitLogEntity::class, TradeRecordEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
+        ExerciseSetEntity::class, HydrationEntryEntity::class, NutritionEntryEntity::class, FocusSessionEntity::class,
+    ],
     version = TraderDatabase.SCHEMA_VERSION,
     exportSchema = true,
 )
@@ -114,9 +207,31 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun sleepRecordDao(): SleepRecordDao
     abstract fun habitDao(): HabitDao
     abstract fun tradeRecordDao(): TradeRecordDao
+    abstract fun workoutDao(): WorkoutDao
+    abstract fun hydrationDao(): HydrationDao
+    abstract fun nutritionDao(): NutritionDao
+    abstract fun focusSessionDao(): FocusSessionDao
     companion object {
-        const val SCHEMA_VERSION = 1
+        const val SCHEMA_VERSION = 2
         const val DATABASE_NAME = "trader-journal.db"
+
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("CREATE TABLE IF NOT EXISTS workout_plans (id TEXT NOT NULL, title TEXT NOT NULL, description TEXT, daysMask INTEGER NOT NULL, isActive INTEGER NOT NULL, createdAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_workout_plans_isActive ON workout_plans(isActive)")
+                database.execSQL("CREATE TABLE IF NOT EXISTS workout_sessions (id TEXT NOT NULL, planId TEXT, title TEXT NOT NULL, startedAtEpochMillis INTEGER NOT NULL, endedAtEpochMillis INTEGER, notes TEXT, createdAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id), FOREIGN KEY(planId) REFERENCES workout_plans(id) ON UPDATE NO ACTION ON DELETE SET NULL)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_workout_sessions_startedAtEpochMillis ON workout_sessions(startedAtEpochMillis)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_workout_sessions_planId ON workout_sessions(planId)")
+                database.execSQL("CREATE TABLE IF NOT EXISTS exercise_sets (id TEXT NOT NULL, sessionId TEXT NOT NULL, exerciseName TEXT NOT NULL, setNumber INTEGER NOT NULL, repetitions INTEGER, weightKg REAL, durationSeconds INTEGER, distanceMeters REAL, notes TEXT, PRIMARY KEY(id), FOREIGN KEY(sessionId) REFERENCES workout_sessions(id) ON UPDATE NO ACTION ON DELETE CASCADE)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_exercise_sets_sessionId ON exercise_sets(sessionId)")
+                database.execSQL("CREATE TABLE IF NOT EXISTS hydration_entries (id TEXT NOT NULL, consumedAtEpochMillis INTEGER NOT NULL, amountMl INTEGER NOT NULL, beverageType TEXT NOT NULL, notes TEXT, PRIMARY KEY(id))")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_hydration_entries_consumedAtEpochMillis ON hydration_entries(consumedAtEpochMillis)")
+                database.execSQL("CREATE TABLE IF NOT EXISTS nutrition_entries (id TEXT NOT NULL, consumedAtEpochMillis INTEGER NOT NULL, mealType TEXT NOT NULL, description TEXT NOT NULL, caloriesKcal REAL, proteinGrams REAL, carbohydratesGrams REAL, fatGrams REAL, notes TEXT, PRIMARY KEY(id))")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_nutrition_entries_consumedAtEpochMillis ON nutrition_entries(consumedAtEpochMillis)")
+                database.execSQL("CREATE TABLE IF NOT EXISTS focus_sessions (id TEXT NOT NULL, subject TEXT NOT NULL, goal TEXT, startedAtEpochMillis INTEGER NOT NULL, endedAtEpochMillis INTEGER, interruptionCount INTEGER NOT NULL, notes TEXT, PRIMARY KEY(id))")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_focus_sessions_startedAtEpochMillis ON focus_sessions(startedAtEpochMillis)")
+            }
+        }
     }
 }
 
@@ -124,6 +239,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2).build().also { instance = it }
     }
 }
