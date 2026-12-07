@@ -1,6 +1,8 @@
 ## Unreleased
 
-## 2026-12-07 — Native trading foundation and repository presentation
+- Repository presentation refresh is under review in PR #76: bilingual README rewrite, current roadmap/status alignment, expanded donation page and social-preview artwork. It is not part of `main` until the PR is merged.
+
+## 2026-12-07 — Native trading foundation (NATIVE-09)
 
 ### Added
 - Integrated NATIVE-09 through PR #75: Native manual trade journal CRUD, persistent trading checklist and R-multiple metrics.
@@ -12,7 +14,7 @@
 - Main CI run 47815404603: success.
 - Main CodeQL run 47815404631: success.
 - This documentation refresh is validated separately on its PR head; no Native preview, production signing or physical-device QA is implied.
- — Native fitness, hydration, nutrition and focus (NATIVE-07)
+## 2026-12-07 — Native fitness, hydration, nutrition and focus (NATIVE-07)
 - Completed Native Compose wellness flows for workout plans, workout sessions and exercise sets, hydration entries, optional nutrition entries, and study/focus sessions.
 - Added safe confirmation for deleting workout plans, workout sessions/sets, focus sessions, hydration and nutrition records.
 - Added hydration and nutrition editing while preserving stable record IDs and original timestamps.
