@@ -28,7 +28,7 @@ fun nextReminderOccurrence(
     for (offset in 0L..7L) {
         val date = localAfter.toLocalDate().plusDays(offset)
         val dayBit = 1 shl (date.dayOfWeek.value - 1)
-        if (reminder.daysMask and dayBit == 0 || date.toEpochDay() in completedDates) continue
+        if ((reminder.daysMask and dayBit) == 0 || date.toEpochDay() in completedDates) continue
         val candidate = date.atTime(time).atZone(zoneId).toInstant().toEpochMilli()
         if (candidate > afterEpochMillis) return candidate
     }
