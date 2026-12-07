@@ -1,7 +1,7 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
-> **Current execution snapshot — 2026-12-07:** Main is at `001d188b0d72f5dadb7d0f324b08fde1b67adcfd`; post-merge Android CI and CodeQL passed. UX-00 screenshot baselines and CI pixel-diff verification are integrated; final visual QA remains open. UX-01 is in progress on the consolidated `fix/ux01-amoled-baseline` branch: semantic Light/Dark/AMOLED Material 3 palettes, WCAG contrast tests, persisted AMOLED Settings selection and localized labels are combined. PR #103's exact-head failure was a stale Roborazzi `settingsPersianDark` baseline (84 tests, one failed); baseline render/commit/verify passed on the combined implementation in workflow [47876450787](https://github.com/kian-irani/trader-apk-project/actions/runs/47876450787). UX-02…UX-07 remain queued in parallelizable workstreams; NATIVE-10…15 remain scheduled after UX-07. No Native public preview, production-signed APK or physical-device QA is claimed. The detailed, authoritative milestone table and safety gates are in [STATUS.md](STATUS.md). Older execution notes are historical and superseded where they conflict with this snapshot.
+> **Current execution snapshot — 2026-12-07 22:02 Asia/Tehran:** Canonical main is `53b28616c994c13f37234662c05af1eb1c55e3d2`. UX-02 typed module registry/dependency rules (#104), restoration after integration (#115), and UX-03 skippable onboarding/optional permissions (#110) are integrated. Active PR [#116](https://github.com/kian-irani/trader-apk-project/pull/116), based on current main, consolidates UX-04/05/06/07 and NATIVE-12. Its exact-head Android Debug + Room and Java/Kotlin CodeQL checks were still running at this checkpoint; Legacy JS/workflow lint, CodeQL JS/TS, Dependency Review, documentation links and artwork export passed. PR #116 is not merged and no all-green gate is claimed. Native preview `v0.7.0-preview.2` is an unsigned Debug test artifact only. The detailed live status, evidence and next actions are maintained in [STATUS.md](STATUS.md); the execution checklist is in [PLAN.md](PLAN.md). This snapshot supersedes older dated execution snapshots below.
 
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
@@ -500,3 +500,36 @@ This workstream changes sequencing, not the existing NATIVE milestone definition
 | UX-07 | Accessibility, RTL, performance, motion and real screenshot QA | Open |
 
 After UX-07, continue NATIVE-10 through NATIVE-15 using the established design system. Unified backup/restore and receiver, exact-alarm and MT5 privacy safety gates remain prerequisites before any public Native preview.
+
+
+---
+
+## Integrated execution checkpoint — 2026-12-07 22:02
+
+### Current milestone map
+| Workstream | Verified state at checkpoint | Next gate |
+|---|---|---|
+| UX-00 | Fonts, Compose screenshot capture, golden baselines, lint/architecture gates integrated; final visual QA remains open | Visual review on target form factors and theme/RTL/accessibility cases |
+| UX-01 | Semantic theme work and persisted AMOLED mode are in the integration history; reconcile exact current source and remaining gallery/shared components | Confirm all required UX-01 acceptance on main after PR #116 gate |
+| UX-02 | Typed module registry and dependency rules integrated; registry restoration fix integrated in #115 | Finish Settings/navigation integration and test persisted module enable/disable semantics |
+| UX-03 | Skippable onboarding and optional permission flow integrated via #110 | Health Connect consent/status follow-up; preserve fail-closed MT5 |
+| UX-04…UX-07 | Consolidated integration candidate in PR #116 | Exact-head Android/CodeQL and all required checks; merge only after green |
+| NATIVE-01…09 | Native foundation and core life/trading workflows implemented in main | Regression and parity audit while advancing remaining Native milestones |
+| NATIVE-10 | Open: MT5 read-only notification ingestion and review pipeline | Consent, parsing, durable dedupe, review/edit/delete, privacy and revocation tests before enabling listener |
+| NATIVE-11 | Open: unified app-wide backup/restore | Versioned all-data export/import, validation, dry-run, rollback and migration coverage |
+| NATIVE-12 | Included in PR #116 analytics integration candidate | Exact-head tests and integration verification |
+| NATIVE-13 | Open: security, accessibility, performance and QA | Risk-based static/UI/instrumentation and device QA evidence |
+| NATIVE-14 | Open: WebView retirement | Demonstrate Native feature parity first; remove only legacy runtime and related assets safely |
+| NATIVE-15 | Open: Native Release Candidate and verified preview | Final acceptance, all required CI on exact head, post-merge main verification and preview evidence |
+
+### Parallel execution and integration boundaries
+- Independent feature modules may be developed concurrently only with disjoint file ownership and explicit acceptance tests.
+- Shared Room schema/migrations, Gradle/toolchain, manifest, app container, navigation, settings contracts and canonical docs are serialized integration surfaces.
+- One integrator reconciles only intended paths onto latest verified main; no stale branch tree or stale schema/Plan snapshot is copied wholesale.
+- Every PR must prove its exact head. Queued, cancelled, skipped, stale-SHA or still-running checks are not PASS.
+- Main is the only integration/release branch; short-lived topic branches and reviewed PRs are used for all work.
+- MT5 remains read-only, opt-in and fail-closed; no credentials, order placement/modification/closing or speculative account sizing.
+- Local-first/offline-first remains the MVP boundary. No cloud sync, backend, tracking or analytics is introduced.
+
+### Release boundary
+The existing `v0.7.0-preview.2` is a test-only unsigned Debug artifact for the Native wellness milestone. It does not complete NATIVE-10…15 and must not be described as a production release. Physical-device QA, production signing and Play Store publication remain unverified.
