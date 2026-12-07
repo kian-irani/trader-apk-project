@@ -1,8 +1,8 @@
 # Project status
 
-**Last integrated implementation SHA:** `78892d7d47df5f5bab1ee2d56556a7b49da6145c`  
+**Last integrated implementation SHA:** `103ba894f41ed1ac5eddb0b129e5ba6117dd42f0`  
 **Canonical integration branch:** `main`  
-**Last verified post-merge SHA:** `78892d7d47df5f5bab1ee2d56556a7b49da6145c`  
+**Last verified post-merge SHA:** `103ba894f41ed1ac5eddb0b129e5ba6117dd42f0` (PR #99 documentation-only merge; post-merge workflows not yet observed)  
 **Active implementation PR:** none
 
 > This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
@@ -35,7 +35,7 @@ UX-00…UX-07 are sequenced before NATIVE-10…15. Existing NATIVE definitions a
 | Milestone | Status | Scope |
 |---|---|---|
 | UX-00 | IN PROGRESS — PRs #91/#92/#93/#95/#96/#97 merged | Source audit, native window/splash foundation, root/docs cleanup, licensed local fonts, Compose screenshot capture, HardcodedText lint error, architecture dependency gate and protected broadcast validation are integrated. Committed golden PNG baselines/diff verification and final visual QA remain open. |
-| UX-01 | NEXT | Semantic Light/Dark/AMOLED design system, typography, formatters, shared components, motion and UI Gallery |
+| UX-01 | IN PROGRESS — branch `ux/ux-01-semantic-design-system` | First design-system slice: distinct AMOLED-black Material 3 scheme, persisted `amoled` theme mode, Settings selector, localized label and model/UI regression tests. Exact-head CI pending. |
 | UX-02 | OPEN | Module registry, dependency handling, typed settings registry and native searchable Settings |
 | UX-03 | OPEN | Splash, skippable onboarding, permissions center and fail-closed MT helper |
 | UX-04 | OPEN | Module-generated navigation and bento dashboard |
@@ -70,7 +70,7 @@ PR #97 exact-head checks passed:
 
 Post-merge Android CI [47867311858](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311858) and CodeQL [47867311908](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311908) on main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` both passed.
 
-## Remaining UX-00 acceptance
+## UX-01 active implementation\n\n- Added `amoled` as a validated persisted theme mode without changing existing `system`, `light` or `dark` values.\n- Added a true black AMOLED Material 3 color scheme with near-black elevated surfaces; existing dark and light schemes remain separate.\n- Exposed the new mode in Settings and added English/Persian resource labels.\n- Added domain validation and Compose Settings persistence coverage.\n- Branch: `ux/ux-01-semantic-design-system`; exact-head CI and visual screenshot validation are pending.\n\n## Remaining UX-00 acceptance
 
 - Commit reviewed golden PNG baselines for onboarding/light and Settings/dark; enable deterministic pixel-diff verification in CI only after those files are committed.
 - Complete visual QA for RTL, font scaling, system bars, light/dark/AMOLED modes, accessibility and edge cases.
@@ -120,5 +120,5 @@ Post-merge Android CI [47867311858](https://github.com/kian-irani/trader-apk-pro
 ## Next actions
 
 1. Commit reviewed golden PNG baselines and enable the Roborazzi verify gate in CI.
-2. Complete UX-00 visual QA, then start UX-01.
+2. Complete UX-00 visual QA in parallel with UX-01; do not mark UX-00 complete until golden/diff and visual acceptance are evidenced.
 3. Keep PR #90 and the MT5 notification listener fail-closed until consent and privacy gates pass.
