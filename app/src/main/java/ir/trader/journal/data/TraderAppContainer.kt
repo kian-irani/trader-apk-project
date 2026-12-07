@@ -22,4 +22,5 @@ class TraderAppContainer(context: Context) {
     val calendarEventRepository = RoomCalendarEventRepository(database.calendarEventDao())
     val financeRepository = RoomFinanceRepository(database.financeTransactionDao())
     val mt5NotificationInboxRepository = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
+    val mt5NotificationImportRepository = Mt5NotificationImportRepository(database)
 }
