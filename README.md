@@ -14,7 +14,7 @@
 [![Stars](https://img.shields.io/github/stars/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/stargazers)
 [![Issues](https://img.shields.io/github/issues/kian-irani/trader-apk-project?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/issues)
 [![Last commit](https://img.shields.io/github/last-commit/kian-irani/trader-apk-project/main?style=for-the-badge)](https://github.com/kian-irani/trader-apk-project/commits/main)
-![Native APK](https://img.shields.io/badge/Native%20APK-not%20published-lightgrey?style=for-the-badge)
+![Native Preview](https://img.shields.io/badge/Native%20Preview-Wellness%20only-2EA043?style=for-the-badge)
 [![CodeQL](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/kian-irani/trader-apk-project/actions/workflows/codeql.yml)
 
 **[English](README.md) · [فارسی](README.fa.md)**
