@@ -1,6 +1,5 @@
 package ir.trader.journal.data
 
-import android.database.sqlite.SQLiteConstraintException
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import ir.trader.journal.data.local.TraderDatabase
@@ -142,10 +141,10 @@ class DataLayerTest {
             focusSessions = emptyList(),
         )
         try {
-            backup.restoreJson(WellnessBackupCodec.encode(invalidRelations))
-            fail("Foreign-key violations must roll back a restore")
-        } catch (_: SQLiteConstraintException) {
-            // Expected: the transaction rolls back when a child row has no parent.
+            WellnessBackupCodec.encode(invalidRelations)
+            fail("Orphan exercise sets must be rejected before restore")
+        } catch (_: IllegalArgumentException) {
+            // Expected: the backup is validated before any database mutation.
         }
         assertEquals(1, workoutDao.observePlans(true).first().size)
         assertEquals(1, hydrationDao.observeEntries(0L, Long.MAX_VALUE).first().size)
