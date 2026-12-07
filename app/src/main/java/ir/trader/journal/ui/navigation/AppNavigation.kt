@@ -46,6 +46,8 @@ import ir.trader.journal.domain.model.ExerciseSet
 import ir.trader.journal.domain.model.HydrationEntry
 import ir.trader.journal.domain.model.NutritionEntry
 import ir.trader.journal.domain.model.FocusSession
+import ir.trader.journal.domain.model.CalendarEvent
+import ir.trader.journal.domain.model.FinanceTransaction
 import ir.trader.journal.ui.onboarding.OnboardingScreen
 import ir.trader.journal.ui.onboarding.SettingsScreen
 import ir.trader.journal.ui.life.LifeScreen
@@ -53,6 +55,7 @@ import ir.trader.journal.ui.planner.ChecklistScreen
 import ir.trader.journal.ui.planner.PlannerScreen
 import ir.trader.journal.ui.planner.TodayScreen
 import ir.trader.journal.ui.wellness.WellnessScreen
+import ir.trader.journal.ui.personal.PersonalScreen
 import ir.trader.journal.reminders.ReminderAlarmScheduler
 import java.time.LocalDate
 import java.time.LocalTime
@@ -117,6 +120,16 @@ fun AppNavigation(container: TraderAppContainer) {
         container.focusRepository.observeSessions(wellnessStart, wellnessEnd)
     }
     val focusSessions by focusFlow.collectAsState(initial = null as List<FocusSession>?)
+    val personalStart = remember(today, zoneId) { today.minusDays(365).atStartOfDay(zoneId).toInstant().toEpochMilli() }
+    val personalEnd = remember(today, zoneId) { today.plusDays(60).atStartOfDay(zoneId).toInstant().toEpochMilli() }
+    val eventsFlow = remember(container, personalStart, personalEnd) {
+        container.calendarEventRepository.observeBetween(personalStart, personalEnd)
+    }
+    val events by eventsFlow.collectAsState(initial = null as List<CalendarEvent>?)
+    val financeFlow = remember(container, personalStart, personalEnd) {
+        container.financeRepository.observeBetween(personalStart, personalEnd)
+    }
+    val transactions by financeFlow.collectAsState(initial = null as List<FinanceTransaction>?)
     val currentMinuteOfDay = LocalTime.now(zoneId).toSecondOfDay() / 60
 
     LaunchedEffect(settings.hasCompletedOnboarding, current) {
@@ -208,6 +221,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     onOpenPlanner = { navController.navigate(AppDestination.PLANNER.route) },
                     onOpenLife = { navController.navigate(AppDestination.LIFE.route) },
                     onOpenWellness = { navController.navigate(AppDestination.FITNESS.route) },
+                    onOpenPersonal = { navController.navigate(AppDestination.PERSONAL.route) },
                 )
             }
             composable(AppDestination.LIFE.route) {
@@ -259,6 +273,19 @@ fun AppNavigation(container: TraderAppContainer) {
                     onDeleteFocusSession = { id -> container.focusRepository.deleteSession(id) },
                 )
             }
+            composable(AppDestination.PERSONAL.route) {
+                PersonalScreen(
+                    events = events.orEmpty(),
+                    transactions = transactions.orEmpty(),
+                    timezoneId = settings.timezoneId,
+                    localeTag = settings.localeTag,
+                    isLoading = events == null || transactions == null,
+                    onSaveEvent = { event -> container.calendarEventRepository.save(event) },
+                    onDeleteEvent = { id -> container.calendarEventRepository.delete(id) },
+                    onSaveTransaction = { transaction -> container.financeRepository.save(transaction) },
+                    onDeleteTransaction = { id -> container.financeRepository.delete(id) },
+                )
+            }
             composable(AppDestination.PLANNER.route) {
                 PlannerScreen(
                     tasks = tasks.orEmpty(),
@@ -282,7 +309,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     isLoading = tasks == null || selectedStatuses == null,
                 )
             }
-            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST - AppDestination.LIFE - AppDestination.FITNESS).forEach { destination ->
+            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST - AppDestination.LIFE - AppDestination.FITNESS - AppDestination.PERSONAL).forEach { destination ->
                 composable(destination.route) {
                     DestinationPlaceholder(
                         destination = destination,
