@@ -3,7 +3,6 @@ package ir.trader.journal.data.backup
 import androidx.room.withTransaction
 import ir.trader.journal.data.local.*
 import ir.trader.journal.domain.model.*
-import java.time.Instant
 import kotlinx.coroutines.flow.first
 import org.json.JSONArray
 import org.json.JSONObject
@@ -22,7 +21,7 @@ object WellnessBackupCodec {
     const val SCHEMA_VERSION = 1
 
     fun encode(snapshot: WellnessBackupSnapshot): String {
-        require(snapshot.exportedAtEpochMillis > 0)
+        validate(snapshot)
         return JSONObject()
             .put("schemaVersion", SCHEMA_VERSION)
             .put("exportedAtEpochMillis", snapshot.exportedAtEpochMillis)
@@ -40,14 +39,33 @@ object WellnessBackupCodec {
         val root = JSONObject(json)
         require(root.getInt("schemaVersion") == SCHEMA_VERSION) { "Unsupported wellness backup version" }
         return WellnessBackupSnapshot(
-            exportedAtEpochMillis = root.getLong("exportedAtEpochMillis").also { require(it > 0) },
+            exportedAtEpochMillis = root.getLong("exportedAtEpochMillis"),
             workoutPlans = root.getJSONArray("workoutPlans").objects().map { it.toWorkoutPlan() },
             workoutSessions = root.getJSONArray("workoutSessions").objects().map { it.toWorkoutSession() },
             exerciseSets = root.getJSONArray("exerciseSets").objects().map { it.toExerciseSet() },
             hydrationEntries = root.getJSONArray("hydrationEntries").objects().map { it.toHydrationEntry() },
             nutritionEntries = root.getJSONArray("nutritionEntries").objects().map { it.toNutritionEntry() },
             focusSessions = root.getJSONArray("focusSessions").objects().map { it.toFocusSession() },
-        )
+        ).also(::validate)
+    }
+
+    private fun validate(snapshot: WellnessBackupSnapshot) {
+        require(snapshot.exportedAtEpochMillis > 0)
+        fun unique(ids: List<String>) = require(ids.size == ids.distinct().size) { "Duplicate IDs in wellness backup" }
+        unique(snapshot.workoutPlans.map { it.id })
+        unique(snapshot.workoutSessions.map { it.id })
+        unique(snapshot.exerciseSets.map { it.id })
+        unique(snapshot.hydrationEntries.map { it.id })
+        unique(snapshot.nutritionEntries.map { it.id })
+        unique(snapshot.focusSessions.map { it.id })
+        val planIds = snapshot.workoutPlans.map { it.id }.toSet()
+        val sessionIds = snapshot.workoutSessions.map { it.id }.toSet()
+        require(snapshot.workoutSessions.all { it.planId == null || it.planId in planIds }) {
+            "Workout session references a missing plan"
+        }
+        require(snapshot.exerciseSets.all { it.sessionId in sessionIds }) {
+            "Exercise set references a missing session"
+        }
     }
 
     private fun JSONArray.objects(): List<JSONObject> = buildList {
