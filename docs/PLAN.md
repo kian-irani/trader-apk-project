@@ -747,8 +747,8 @@
 | NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Done | مدل‌های Domain و روابط؛ Room/DAO/Repository؛ DataStore برای تنظیمات؛ schema versioning؛ constraints، transactions و تست CRUD/migration/backup boundary |
 | NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | Done | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
 | NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | Done | خواب فقط‌خواندنی از Health Connect با رضایت READ_SLEEP و تاریخچه محلی؛ CRUD عادت و ثبت پیشرفت روزانه؛ یادآور Native با تکرار، Done/Skip/Snooze، اعلان و بازیابی پس از reboot؛ تست timezone/Doze/permission/revocation |
-| NATIVE-07 | Fitness، آب/تغذیه و Study/Focus | P1 | In Progress | برنامه تمرین و ثبت جلسه/تاریخچه؛ ثبت روزانه آب و تغذیه اختیاری؛ جلسات مطالعه/تمرکز با زمان و تاریخچه؛ طراحی مدل، migration، backup/restore coverage، Repository و Compose UI؛ تست timezone/unit/RTL |
-| NATIVE-08 | Tasks، Events و Personal Finance | P1 | Backlog | وظایف/رویدادها، اولویت/تاریخ/یادآور، درآمد/هزینه و تست محاسبات |
+| NATIVE-07 | Fitness، آب/تغذیه و Study/Focus | P1 | Done | برنامه تمرین و ثبت جلسه/تاریخچه؛ ثبت روزانه آب و تغذیه اختیاری؛ جلسات مطالعه/تمرکز با زمان و تاریخچه؛ طراحی مدل، migration، backup/restore coverage، Repository و Compose UI؛ تست timezone/unit/RTL |
+| NATIVE-08 | Tasks، Events و Personal Finance | P1 | In Progress | وظایف/رویدادها، اولویت/تاریخ/یادآور، درآمد/هزینه و تست محاسبات |
 | NATIVE-09 | Trading Planner، Risk، Checklist و Journal | P0 | Backlog | سشن/نماد، قوانین ریسک، ژورنال CRUD، Pending result، تصاویر/یادداشت و تست محاسبات R |
 | NATIVE-10 | MT5 Notification Listener و pipeline | P1 | Backlog | کلید روشن/خاموش Journal در Settings؛ وضعیت و درخواست دسترسی Notification Listener با توضیح و مسیر Settings سیستم؛ parser مستقل، dedup/idempotency، صف پایدار و Needs Review؛ فقط‌خواندنی |
 | NATIVE-11 | Backup/Restore و Import/Export | P0 | Backlog | فرمت نسخه‌دار، validate-before-write، atomic import/rollback، round-trip و corruption tests |
@@ -1075,3 +1075,18 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Proposed data:** workout plan/session with exercise/duration/notes; hydration amount with unit normalization; optional nutrition entries with nullable calories/macros; focus session with subject, start/end/duration and interruption count. Store timestamps UTC and display in configured timezone.
 - **Acceptance:** CRUD and date-range history; metric/imperial conversion only when unit is explicit; optional nutrition fields remain nullable; no invented targets or health recommendations; Persian RTL and accessibility; offline persistence; unit, DAO, migration, backup/restore and Compose tests.
 - **Next exact action:** inspect current backup/export architecture and Room migration test harness; design schema v2 plus backup compatibility before writing UI.
+
+
+#### NATIVE-07.5 — تکمیل چرخه حذف تاریخچه Wellness
+- **Priority / Status:** P1 / Done
+- **PR:** [#71](https://github.com/kian-irani/trader-apk-project/pull/71), merged as `2e2e0e31a99f9f6848ac0a4265551b74b31c702e`.
+- **Exact-head validation:** CI run `47776227045`, both jobs PASS (Android Debug + Room schema; legacy JS regression + workflow lint). Post-merge main CI and CodeQL were queued/in progress at handoff; do not mark post-merge checks complete until verified.
+- **Delivered:** end-to-end exercise-set deletion; confirmed deletion for active/completed workout and focus sessions; repository wiring; Room cascade and Compose confirmation/cancellation/success tests.
+
+#### NATIVE-08.1 — Personal data persistence foundation
+- **Priority / Status:** P1 / In Progress
+- **Branch:** `native/native-08-tasks-events-finance`, based on NATIVE-07.5 merge SHA above.
+- **Scope delivered in current checkpoint:** domain models for calendar events and finance transactions; Room v3 entities/DAOs; v2→v3 migration; repository contracts/implementations; AppContainer wiring; Robolectric coverage for event date-range overlap, finance CRUD, exact minor-unit money and v1→v3 row preservation.
+- **Data decisions:** event timestamps are epoch milliseconds; event range queries include events overlapping the requested interval; reminders are represented as an optional lead-time field but scheduling integration remains pending. Money is stored as positive integer minor units with an uppercase three-letter currency code; no floating-point arithmetic is used for balances.
+- **Not yet complete:** Compose UI, task/event linking and reminder delivery; monthly/category summaries; backup/export inclusion under NATIVE-11; generated Room v3 schema snapshot; exact-head CI and post-merge CI. Do not mark NATIVE-08 Done.
+- **Next action:** run PR CI, retrieve and review the generated Room v3 schema artifact, commit the generated snapshot (never hand-edit it), then complete Compose CRUD UI and acceptance tests.
