@@ -59,7 +59,7 @@ import ir.trader.journal.ui.planner.TodayScreen
 import ir.trader.journal.ui.wellness.WellnessScreen
 import ir.trader.journal.ui.personal.PersonalScreen
 import ir.trader.journal.ui.trading.TradingScreen
-import ir.trader.journal.ui.reports.TradingReportsScreen
+import ir.trader.journal.ui.reports.LifeAndFinanceReportsScreen
 import ir.trader.journal.reminders.ReminderAlarmScheduler
 import java.time.LocalDate
 import java.time.LocalTime
@@ -95,6 +95,10 @@ fun AppNavigation(container: TraderAppContainer) {
         container.habitRepository.observeLogsForDate(today.toEpochDay())
     }
     val todayLogs by todayLogsFlow.collectAsState(initial = null as List<HabitLog>?)
+    val reportHabitLogsFlow = remember(container, today) {
+        container.habitRepository.observeLogsBetween(today.minusDays(29).toEpochDay(), today.toEpochDay())
+    }
+    val reportHabitLogs by reportHabitLogsFlow.collectAsState(initial = null as List<HabitLog>?)
     val remindersFlow = remember(container) { container.reminderRepository.observeReminders() }
     val reminders by remindersFlow.collectAsState(initial = null as List<Reminder>?)
     LaunchedEffect(reminders, settings.timezoneId) {
@@ -313,10 +317,20 @@ fun AppNavigation(container: TraderAppContainer) {
                 )
             }
             composable(AppDestination.REPORTS.route) {
-                TradingReportsScreen(
+                LifeAndFinanceReportsScreen(
                     trades = trades.orEmpty(),
+                    sleepRecords = sleepRecords.orEmpty(),
+                    habits = habits.orEmpty(),
+                    habitLogs = reportHabitLogs.orEmpty(),
+                    workoutSessions = workoutSessions.orEmpty(),
+                    hydrationEntries = hydrationEntries.orEmpty(),
+                    nutritionEntries = nutritionEntries.orEmpty(),
+                    focusSessions = focusSessions.orEmpty(),
+                    financeTransactions = transactions.orEmpty(),
                     timezoneId = settings.timezoneId,
-                    isLoading = trades == null,
+                    isLoading = trades == null || sleepRecords == null || habits == null ||
+                        reportHabitLogs == null || workoutSessions == null || hydrationEntries == null ||
+                        nutritionEntries == null || focusSessions == null || transactions == null,
                 )
             }
             composable(AppDestination.PLANNER.route) {

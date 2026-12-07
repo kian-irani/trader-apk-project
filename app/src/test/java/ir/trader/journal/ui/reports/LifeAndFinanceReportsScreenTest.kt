@@ -1,0 +1,109 @@
+package ir.trader.journal.ui.reports
+
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import ir.trader.journal.domain.model.FinanceKind
+import ir.trader.journal.domain.model.FinanceTransaction
+import ir.trader.journal.domain.model.SleepRecord
+import ir.trader.journal.ui.theme.TraderJournalTheme
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class LifeAndFinanceReportsScreenTest {
+    @get:Rule val compose = createComposeRule()
+
+    @Test
+    fun financeTotalsRemainSeparatedByCurrency() {
+        val now = System.currentTimeMillis()
+        val rows = listOf(
+            FinanceTransaction(
+                id = "usd-income",
+                kind = FinanceKind.INCOME,
+                amountMinor = 125_000L,
+                currencyCode = "USD",
+                category = "salary",
+                occurredAtEpochMillis = now,
+            ),
+            FinanceTransaction(
+                id = "usd-expense",
+                kind = FinanceKind.EXPENSE,
+                amountMinor = 25_000L,
+                currencyCode = "USD",
+                category = "food",
+                occurredAtEpochMillis = now,
+            ),
+            FinanceTransaction(
+                id = "eur-income",
+                kind = FinanceKind.INCOME,
+                amountMinor = 90_000L,
+                currencyCode = "EUR",
+                category = "other",
+                occurredAtEpochMillis = now,
+            ),
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                LifeAndFinanceReportsScreen(
+                    trades = emptyList(),
+                    sleepRecords = emptyList(),
+                    habits = emptyList(),
+                    habitLogs = emptyList(),
+                    workoutSessions = emptyList(),
+                    hydrationEntries = emptyList(),
+                    nutritionEntries = emptyList(),
+                    focusSessions = emptyList(),
+                    financeTransactions = rows,
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                )
+            }
+        }
+
+        compose.onNodeWithText("مالی").performClick()
+        compose.onNodeWithText("USD").fetchSemanticsNode()
+        compose.onNodeWithText("EUR").fetchSemanticsNode()
+        compose.onNodeWithText("100,000").fetchSemanticsNode()
+        compose.onAllNodesWithText("90,000").assertCountEquals(2)
+        compose.onNodeWithText("هر ارز جداگانه محاسبه می‌شود؛ مقادیر ارزهای متفاوت با یکدیگر جمع یا تبدیل نمی‌شوند. مبالغ به واحد خرد ذخیره‌شده نمایش داده می‌شوند.").fetchSemanticsNode()
+    }
+
+    @Test
+    fun lifeReportUsesOnlyRecordedSleepAndHabitData() {
+        val now = System.currentTimeMillis()
+        compose.setContent {
+            TraderJournalTheme {
+                LifeAndFinanceReportsScreen(
+                    trades = emptyList(),
+                    sleepRecords = listOf(
+                        SleepRecord(
+                            id = "sleep",
+                            bedtimeEpochMillis = now - 9L * 60L * 60L * 1000L,
+                            wakeTimeEpochMillis = now,
+                        ),
+                    ),
+                    habits = emptyList(),
+                    habitLogs = emptyList(),
+                    workoutSessions = emptyList(),
+                    hydrationEntries = emptyList(),
+                    nutritionEntries = emptyList(),
+                    focusSessions = emptyList(),
+                    financeTransactions = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                )
+            }
+        }
+
+        compose.onNodeWithText("زندگی").performClick()
+        compose.onNodeWithText("میانگین خواب").fetchSemanticsNode()
+        compose.onNodeWithText("9 ساعت و 0 دقیقه").fetchSemanticsNode()
+        compose.onNodeWithText("شب‌های ثبت‌شده").fetchSemanticsNode()
+    }
+}
