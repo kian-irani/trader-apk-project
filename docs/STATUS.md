@@ -51,13 +51,14 @@ UX-00…UX-07 are sequenced before NATIVE-10…15. Existing NATIVE definitions a
 
 ## Current PR #93 — font assets
 
-- Branch: `ux/ux-00-font-assets-next`; head `6d7d31028c8facdec8ebecb9432a6dc4c2016d92`.
+- Branch: `ux/ux-00-font-assets-next`; head `5742316940cdf07681bbbb9a23367f78a76724dd`.
 - Adds Vazirmatn Regular, Medium, SemiBold and Bold local Android font resources.
 - Adds Inter Variable local font resource for explicit Latin/numeric typography.
 - Applies Vazirmatn weights to the existing Compose typography.
 - Includes full SIL Open Font License texts and `docs/FONTS.md`.
+- Displays Vazirmatn/Inter and SIL OFL 1.1 attribution in the Settings screen.
 - No runtime network fetch, remote font provider, new permission or Room schema change.
-- PR checks are pending; do not mark the font task complete until exact-head CI and CodeQL pass and the PR is merged.
+- PR checks for the latest head are pending; do not mark the font task complete until exact-head CI and CodeQL pass and the PR is merged.
 
 ## Validation evidence
 
