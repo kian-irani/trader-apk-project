@@ -1,8 +1,10 @@
 # Project status
 
 **Last verified:** 2026-12-07  
-**Canonical branch:** `main`  
-**Verified main SHA:** `e9f658b4bf8c9f2ad73ddcaa8f381bba480c47a9`
+**Canonical integration branch:** `main`  
+**Verified main SHA:** `e9f658b4bf8c9f2ad73ddcaa8f381bba480c47a9`  
+**Active work branch:** `ux/ux-00-audit-foundations`  
+**Active PR:** [#91 — UX-00 audit and foundations](https://github.com/kian-irani/trader-apk-project/pull/91)
 
 ## Current reality
 
@@ -76,7 +78,7 @@ These results apply to the verified main SHA listed above. They do not establish
 
 ## Next step
 
-Start UX-00 on `ux/ux-00-audit-foundations` before advancing NATIVE-10…15. The source audit and initial theme/label foundation are tracked in `docs/AUDIT_UX.md`; complete font bundling, screenshot renderer and lint/static-analysis gates. Keep PR #90 open and the MT5 listener disabled until UX and consent/privacy gates are satisfied. Do not add broker credentials, network access or order execution.
+Continue UX-00 on `ux/ux-00-audit-foundations`: fix the API-26 lint failure found on the initial PR #91 head (`android:windowLightNavigationBar` was declared in unqualified resources although it requires API 27), complete the root/documentation cleanup, then re-run exact-head CI. Keep PR #90 open and the MT5 listener disabled until UX and consent/privacy gates are satisfied. Do not add broker credentials, network access or order execution.
 
 
 ## UX redesign workstream — 2026-12-07
@@ -96,3 +98,21 @@ Start UX-00 on `ux/ux-00-audit-foundations` before advancing NATIVE-10…15. The
 - Release automation publishes a debug-signed test APK with SHA256SUMS only for version tags; it is not a production-signed release.
 - The documentation link-check workflow validates canonical launch documents. Browser rendering, Lighthouse, real device screenshots, GitHub Pages activation and GitHub repository metadata are still unverified/owner actions.
 - Working branch: `docs/polish-overhaul`. Do not treat this branch as merged or the landing page as live until PR checks, merge and Pages deployment are verified.
+
+
+## UX and repository governance checkpoint — 2026-12-07
+
+- UX-00…UX-07 are sequenced ahead of NATIVE-10…15. Existing NATIVE definitions and acceptance criteria remain unchanged.
+- PR #91 is the active UX-00 PR. Its initial exact-head CI had one real failure: Android Lint rejected `android:windowLightNavigationBar` in unqualified resources because the attribute requires API 27 while minSdk is 26. The targeted correction is to put this attribute in API-27-qualified resources; no suppression is accepted.
+- Initial PR head passed Render, Local Links, Legacy JS/Workflow Lint, Dependency Review and both CodeQL analyses. Android Debug + Room schema failed at `:app:lintDebug`; do not call the PR green.
+- Root cleanup policy: only build/runtime-required files, GitHub configuration, primary bilingual README, standard legal/community files and the root AGENTS entry point remain at repository root. Planning, agent policy, reading guide, legacy APK instructions and donation details move under docs/.
+- `workflow-copy.txt` was an obsolete duplicate workflow using a separate Gradle install and release-signing secrets; it is removed. Active workflows remain only in `.github/workflows/`.
+- `docs/STATUS.md` is the single source of truth; `docs/PLAN.md` is the execution checklist; `docs/MASTER_ROADMAP.md` is the scope/milestone roadmap. Historical snapshots are explicitly labelled archives.
+- No public Native preview, physical-device QA, production signing or final visual QA is claimed.
+
+## Next step
+
+1. Confirm the API-27 resource overlay fix and documentation/root cleanup on the latest PR #91 head.
+2. Require Android Debug + Room schema, Legacy JS/Workflow Lint, Render, Local Links, Dependency Review and CodeQL to pass on that exact head.
+3. Merge only after all required checks pass; then verify post-merge CI on `main`.
+4. Complete remaining UX-00 work (local fonts/licenses, screenshot renderer and lint/static-analysis guardrails) before UX-01.

@@ -1,6 +1,8 @@
+> **Current execution note (2026-12-07):** UX-00…UX-07 are scheduled before NATIVE-10…15. The active PR is [#91](https://github.com/kian-irani/trader-apk-project/pull/91). Initial exact-head Android Lint found an API-26 compatibility error for `windowLightNavigationBar`; the fix and root/documentation cleanup must be verified by a fresh exact-head CI run. See [STATUS.md](STATUS.md) for the single live status snapshot.
+
 # برنامه اجرایی و وضعیت تسک‌ها
 
-> **وضعیت مرجع — 2026-12-07:** شاخه `main` روی `d3e9db5c50589deeba93f6abf904a8c35d70040f` است. NATIVE-01 تا NATIVE-09 ادغام شده‌اند؛ NATIVE-09 از طریق PR #75 ادغام شده و CI run 47815404603 و CodeQL run 47815404631 روی main موفق‌اند. تسک بعدی NATIVE-10 است. NATIVE-11 تا NATIVE-15 باز هستند. هنوز Native Preview عمومی، APK امضاشده تولیدی یا QA گوشی واقعی تأیید نشده است. موقعیت‌یابی پولی/حجم پوزیشن تا ورود موجودی حساب و مشخصات قراردادی نماد غیرفعال می‌ماند. جزئیات و شواهد در [STATUS.md](STATUS.md) و بخش «Authoritative snapshot» در انتهای این فایل آمده‌اند. دست‌نوشته‌ها و handoffهای قدیمی‌تر فقط تاریخچه‌اند و در تعارض با این Snapshot معتبر نیستند.
+> **وضعیت مرجع — 2026-12-07:** شاخه مرجع `main` روی `e9f658b4bf8c9f2ad73ddcaa8f381bba480c47a9` است. NATIVE-01 تا NATIVE-09 ادغام شده‌اند؛ NATIVE-09 از طریق PR #75 ادغام شده و CI run 47815404603 و CodeQL run 47815404631 روی main موفق‌اند. تسک فعال UX-00 است؛ NATIVE-10 پس از UX و دروازه‌های ایمنی ادامه می‌یابد. NATIVE-11 تا NATIVE-15 باز هستند. هنوز Native Preview عمومی، APK امضاشده تولیدی یا QA گوشی واقعی تأیید نشده است. موقعیت‌یابی پولی/حجم پوزیشن تا ورود موجودی حساب و مشخصات قراردادی نماد غیرفعال می‌ماند. جزئیات و شواهد در [STATUS.md](STATUS.md) و بخش «Authoritative snapshot» در انتهای این فایل آمده‌اند. دست‌نوشته‌ها و handoffهای قدیمی‌تر فقط تاریخچه‌اند و در تعارض با این Snapshot معتبر نیستند.
 
 ## تصمیم قطعی محصول — 2026-12-06
 

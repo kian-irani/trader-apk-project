@@ -1,7 +1,7 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
-> **Current execution snapshot — 2026-12-07:** NATIVE-01 through NATIVE-09 are integrated into `main` (current verified SHA: `d3e9db5c50589deeba93f6abf904a8c35d70040f`). NATIVE-09 merged in PR #75. Post-merge CI run 47815404603 and CodeQL run 47815404631 both succeeded. NATIVE-10 is next; NATIVE-11 through NATIVE-15 remain open. No Native public preview, production-signed APK or physical-device QA is claimed. The detailed, authoritative milestone table and safety gates are in [STATUS.md](STATUS.md) and the dated execution snapshot at the end of this roadmap. Older execution notes below are historical and superseded where they conflict with this snapshot.
+> **Current execution snapshot — 2026-12-07:** NATIVE-01 through NATIVE-09 are integrated into `main` (verified main SHA: `e9f658b4bf8c9f2ad73ddcaa8f381bba480c47a9`). By owner direction, UX-00…UX-07 are scheduled before NATIVE-10…15; NATIVE definitions and acceptance criteria are unchanged. UX-00 is active in PR #91. The initial PR head failed Android Lint on an API-26 compatibility issue; the PR is not green and must not be merged until a fresh exact-head CI run passes. NATIVE-10…15 remain open. No Native public preview, production-signed APK or physical-device QA is claimed. The detailed, authoritative milestone table and safety gates are in [STATUS.md](STATUS.md) and the dated execution snapshot at the end of this roadmap. Older execution notes below are historical and superseded where they conflict with this snapshot.
 
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
@@ -482,3 +482,21 @@ Inspect the current listener, Manifest, settings/permission UX, Room persistence
 ## Repository identity and launch surface
 
 The public identity is **Life & Trading Assistant** with the tagline “Plan your day. Build routines. Trade with discipline.” / «برنامه‌ریزی زندگی، ساخت عادت‌های پایدار و ثبت منظم معاملات». The product remains native Android (Kotlin/Jetpack Compose), Persian-first, RTL-friendly and local-first. The brand system is documented in [BRAND.md](BRAND.md); repository metadata and owner-only actions are in [REPO-SETTINGS.md](REPO-SETTINGS.md). The static Pages site is a documentation/marketing landing page, not a desktop app or WebView runtime.
+
+
+## UX redesign workstream — priority override (2026-12-07)
+
+This workstream changes sequencing, not the existing NATIVE milestone definitions.
+
+| UX milestone | Scope | State |
+|---|---|---|
+| UX-00 | Source audit, window theme, fonts, screenshot-test and lint foundations, repository documentation governance | In progress — PR #91 |
+| UX-01 | Semantic Light/Dark/AMOLED design system, typography, formatters, shared components, motion and UI Gallery | Open |
+| UX-02 | Feature registry, dependency behavior, typed DataStore settings and native searchable Settings | Open |
+| UX-03 | Splash, skippable onboarding, permissions center and fail-closed MT helper | Open |
+| UX-04 | Module-generated navigation and bento dashboard | Open |
+| UX-05 | Trade entry, Journal and Analytics visual layer | Open |
+| UX-06 | 24-hour Planner and lifestyle modules | Open |
+| UX-07 | Accessibility, RTL, performance, motion and real screenshot QA | Open |
+
+After UX-07, continue NATIVE-10 through NATIVE-15 using the established design system. Unified backup/restore and receiver, exact-alarm and MT5 privacy safety gates remain prerequisites before any public Native preview.

@@ -21,7 +21,7 @@
 
 **[English](README.md) · [فارسی](README.fa.md)**
 
-[⬇️ دانلود و نسخه‌ها](https://github.com/kian-irani/trader-apk-project/releases) · [🌐 صفحه معرفی (در انتظار فعال‌سازی Pages)](https://kian-irani.github.io/trader-apk-project/) · [📚 مستندات](docs/README.md) · [🗺️ نقشه راه](ROADMAP.md) · [📢 کانال تلگرام](https://t.me/kian_irani_cdn_f) · [💝 دونیت · TRON/TRC20](DONATE.md)
+[⬇️ دانلود و نسخه‌ها](https://github.com/kian-irani/trader-apk-project/releases) · [🌐 صفحه معرفی (در انتظار فعال‌سازی Pages)](https://kian-irani.github.io/trader-apk-project/) · [📚 مستندات](docs/README.md) · [🗺️ نقشه راه](docs/MASTER_ROADMAP.md) · [📢 کانال تلگرام](https://t.me/kian_irani_cdn_f) · [💝 دونیت · TRON/TRC20](docs/community/DONATE.md)
 
 </div>
 
@@ -44,7 +44,7 @@
 <p align="center"><b>برنامه‌ریزی ← یادآوری ← اقدام ← ثبت ← بازبینی ← بهبود</b></p>
 
 > **وضعیت پروژه — ۱۶ آذر ۱۴۰۵ / ۷ دسامبر ۲۰۲۶**  
-> تسک‌های Native از NATIVE-01 تا NATIVE-09 در شاخه اصلی ادغام شده‌اند. NATIVE-09 پایه ژورنال معاملاتی و برنامه‌ریزی ریسک را اضافه کرده است. NATIVE-10 تا NATIVE-15 هنوز باز هستند. تاکنون Native Preview عمومی، APK امضاشده تولیدی یا QA روی گوشی واقعی تأیید نشده است.
+> تسک‌های Native از NATIVE-01 تا NATIVE-09 در شاخه اصلی ادغام شده‌اند. ممیزی UX-00 و پایه تم لانچر در [PR شماره ۹۱](https://github.com/kian-irani/trader-apk-project/pull/91) در حال بازبینی است و تا سبزشدن CI تکمیل‌شده محسوب نمی‌شود. مراحل UX-00 تا UX-07 پیش از NATIVE-10 تا NATIVE-15 اجرا می‌شوند. هنوز Native Preview عمومی، APK امضاشده تولیدی یا QA گوشی واقعی تأیید نشده است.
 
 ## امکانات پیاده‌سازی‌شده در نسخه Native
 

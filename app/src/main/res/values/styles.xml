@@ -6,7 +6,6 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
     </style>
     <style name="Theme.Trader.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">#0B0F14</item>

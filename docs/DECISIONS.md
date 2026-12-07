@@ -1,0 +1,19 @@
+# Project decisions
+
+Current implementation state belongs in [STATUS.md](STATUS.md), task progress in [PLAN.md](PLAN.md), and milestone scope in [MASTER_ROADMAP.md](MASTER_ROADMAP.md).
+
+## DEC-2026-12-07-01 — Documentation authority and repository root
+- **Context:** Root-level plan, roadmap, reading, APK, policy and workflow-copy files duplicated or contradicted docs under `docs/`.
+- **Options:** Keep aliases at root; delete duplicates; or move durable documents into categorized docs paths and keep a minimal root.
+- **Decision:** Keep only platform-required build/runtime files, GitHub configuration, bilingual primary README, standard legal/community entry points and the single root `AGENTS.md`. Move planning, policies, guides, release and community documents under `docs/`. Delete the unused `workflow-copy.txt`.
+- **Consequence:** `docs/STATUS.md` is the only current status source; `docs/PLAN.md` is the execution plan; `docs/MASTER_ROADMAP.md` is the milestone roadmap.
+
+## DEC-2026-12-07-02 — UX milestone sequencing
+- **Context:** The installed Native preview was judged visually weak, and the owner supplied a detailed UX/UI master brief.
+- **Decision:** Execute UX-00…UX-07 before NATIVE-10…15. Preserve NATIVE definitions and acceptance criteria. No public Native preview before safety gates, unified backup and consent/privacy requirements pass.
+- **Consequence:** Existing NATIVE work remains open/deferred; sequencing does not imply completion.
+
+## DEC-2026-12-07-03 — Android 26 navigation-bar theme compatibility
+- **Context:** Exact-head CI for PR #91 reported `android:windowLightNavigationBar` requires API 27 while minSdk is 26.
+- **Decision:** Put this attribute only in API-27-qualified resource overlays; do not suppress Lint or raise minSdk.
+- **Consequence:** API 26 retains the base theme and higher APIs receive the navigation-bar appearance override.

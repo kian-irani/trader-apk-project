@@ -19,7 +19,7 @@
 
 **[English](README.md) · [فارسی](README.fa.md)**
 
-[⬇️ Download / Releases](https://github.com/kian-irani/trader-apk-project/releases) · [🌐 Landing page (Pages activation pending)](https://kian-irani.github.io/trader-apk-project/) · [📚 Docs](docs/README.md) · [🗺️ Roadmap](ROADMAP.md) · [📢 Telegram](https://t.me/kian_irani_cdn_f) · [💝 Donate · TRON/TRC20](DONATE.md)
+[⬇️ Download / Releases](https://github.com/kian-irani/trader-apk-project/releases) · [🌐 Landing page (Pages activation pending)](https://kian-irani.github.io/trader-apk-project/) · [📚 Docs](docs/README.md) · [🗺️ Roadmap](docs/MASTER_ROADMAP.md) · [📢 Telegram](https://t.me/kian_irani_cdn_f) · [💝 Donate · TRON/TRC20](docs/community/DONATE.md)
 
 </div>
 
@@ -85,7 +85,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 
 | Milestone | Scope | State |
 |---|---|---|
-| NATIVE-10 | Opt-in, read-only MetaTrader 5 notification ingestion, review queue and Room integration | Next |
+| UX-00…UX-07 | Native design system, module registry, native Settings, onboarding, dashboard, trading UX, planner and quality pass | In progress — UX-00 PR #91 |\n| NATIVE-10 | Opt-in, read-only MetaTrader 5 notification ingestion, review queue and Room integration | Deferred until UX and consent gates |
 | NATIVE-11 | Unified app-wide backup, restore, import and export | Planned |
 | NATIVE-12 | Life, trading, risk and behavior analytics/reports | Planned |
 | NATIVE-13 | Security, accessibility, performance and quality assurance | Planned |
