@@ -538,7 +538,3 @@ After UX-07, continue NATIVE-10 through NATIVE-15 using the established design s
 - Serialize changes to Room schema/migrations, Gradle/toolchain, manifests, app container, settings contracts, navigation and canonical docs.
 - Use one integrator to reconcile intended file paths on latest verified main; compare additions/modifications/deletions and preserve unrelated content.
 - Never merge a stale tree or treat queued, cancelled, skipped, stale-SHA or still-running checks as PASS.
-
-## Current execution snapshot — 2026-12-07 (after PR #121)
-
-Main is `454839e6b60556f60fa87f9de412a1465a63c912`. PR #121 documentation synchronization is merged; exact-main Android CI, CodeQL and documentation links passed. PR #120 Native 13 localized progress semantics has a second test correction for locale-independent semantics lookup; its latest exact-head checks are queued. PR #123 carries Native 10 pending-only inbox review/edit repository behavior and tests, with exact-head checks pending. PR #122 was closed unmerged because it had a stale base and documentation conflict; PR #123 is the clean replacement. MT5 listener remains disabled. NATIVE-10 lifecycle, remaining NATIVE-11 unified backup/restore, broader NATIVE-13 QA, NATIVE-14 WebView retirement and NATIVE-15 release acceptance remain open. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for executable state.
