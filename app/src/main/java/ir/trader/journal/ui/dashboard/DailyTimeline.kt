@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
@@ -99,6 +100,8 @@ private fun TimelineTaskRow(
         DailyTaskState.DONE -> MaterialTheme.colorScheme.primary
         DailyTaskState.STARTED -> MaterialTheme.colorScheme.tertiary
         DailyTaskState.SKIPPED -> MaterialTheme.colorScheme.error
+        DailyTaskState.CANCELLED -> MaterialTheme.colorScheme.error
+        DailyTaskState.RESCHEDULED -> MaterialTheme.colorScheme.secondary
         DailyTaskState.PLANNED -> MaterialTheme.colorScheme.outline
     }
     Row(
@@ -140,5 +143,7 @@ private fun timelineStateLabel(state: DailyTaskState): String = when (state) {
     DailyTaskState.DONE -> "انجام‌شده"
     DailyTaskState.STARTED -> "شروع‌شده"
     DailyTaskState.SKIPPED -> "ردشده"
+    DailyTaskState.CANCELLED -> "لغوشده"
+    DailyTaskState.RESCHEDULED -> "تغییرزمان‌یافته"
     DailyTaskState.PLANNED -> "در انتظار"
 }
