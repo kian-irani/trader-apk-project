@@ -33,7 +33,7 @@ class Mt5NotificationInboxRepository(
             capturedAtEpochMillis = capturedAtEpochMillis,
             reviewState = "PENDING",
         )
-        return dao.insertIfNew(entity) != -1L
+        return dao.insertIfNewBounded(entity) != -1L
     }
 
     fun observePending() = dao.observePending()
