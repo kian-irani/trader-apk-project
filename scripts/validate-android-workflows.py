@@ -12,6 +12,7 @@ WORKFLOWS = (
     ".github/workflows/codeql.yml",
     ".github/workflows/build.yml",
     ".github/workflows/phase-preview-release.yml",
+    ".github/workflows/screenshot-record.yml",
 )
 ANDROID_SDK = "platforms;android-36"
 GRADLE_SETUP = "uses: gradle/actions/setup-gradle@"
@@ -68,7 +69,3 @@ def main() -> None:
                 fail(f"{relative} must use shared legacy regression command: {script}")
 
     print("OK: Android workflows share the pinned Wrapper, SDK 36, Room preflight and common legacy test scripts")
-
-
-if __name__ == "__main__":
-    main()

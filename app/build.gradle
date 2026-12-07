@@ -4,6 +4,7 @@ plugins {
     id 'org.jetbrains.kotlin.plugin.compose'
     id 'com.google.devtools.ksp'
     id 'androidx.room'
+    id 'io.github.takahirom.roborazzi'
 }
 android {
     namespace 'ir.trader.journal'
@@ -53,6 +54,9 @@ kotlin {
     compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 }
 }
 room { schemaDirectory("$projectDir/schemas") }
+roborazzi {
+    outputDir.set(file("src/screenshots"))
+}
 dependencies {
     implementation 'androidx.core:core-splashscreen:1.0.1'
     implementation 'com.google.android.material:material:1.13.0'
@@ -73,4 +77,8 @@ dependencies {
     testImplementation 'androidx.compose.ui:ui-test-junit4'
     debugImplementation 'androidx.compose.ui:ui-test-manifest'
     testImplementation 'org.robolectric:robolectric:4.16.1'
+    testImplementation 'androidx.test.ext:junit:1.2.1'
+    testImplementation 'androidx.test:core:1.6.1'
+    testImplementation 'io.github.takahirom.roborazzi:roborazzi:1.60.0'
+    testImplementation 'io.github.takahirom.roborazzi:roborazzi-compose:1.60.0'
 }
