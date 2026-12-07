@@ -99,7 +99,7 @@ class DataLayerTest {
         }
     }
 
-    @Test fun wellnessBackupRoundTripsAndInvalidRestoreRollsBack() = runBlocking {
+    @Test fun wellnessBackupRoundTripsAndRejectsInvalidRestoreBeforeMutation() = runBlocking {
         val workoutDao = database.workoutDao()
         val hydrationDao = database.hydrationDao()
         val nutritionDao = database.nutritionDao()
