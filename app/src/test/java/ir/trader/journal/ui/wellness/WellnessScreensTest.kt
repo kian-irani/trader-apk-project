@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextClearance
 import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.domain.model.HydrationEntry
 import ir.trader.journal.domain.model.NutritionEntry
@@ -29,8 +30,14 @@ class WellnessScreensTest {
 
     private fun render(
         onSaveWorkoutPlan: (WorkoutPlan) -> Unit = {},
+        onDeleteWorkoutPlan: (String) -> Unit = {},
+        workoutPlans: List<WorkoutPlan> = emptyList(),
+        hydrationEntries: List<HydrationEntry> = emptyList(),
+        nutritionEntries: List<NutritionEntry> = emptyList(),
         onSaveHydration: (HydrationEntry) -> Unit = {},
+        onDeleteHydration: (String) -> Unit = {},
         onSaveNutrition: (NutritionEntry) -> Unit = {},
+        onDeleteNutrition: (String) -> Unit = {},
         onSaveFocus: (FocusSession) -> Unit = {},
         workoutSessions: List<WorkoutSession> = emptyList(),
         exerciseSets: List<ExerciseSet> = emptyList(),
@@ -44,23 +51,23 @@ class WellnessScreensTest {
         composeRule.setContent {
             TraderJournalTheme {
                 WellnessScreen(
-                    workoutPlans = emptyList(),
+                    workoutPlans = workoutPlans,
                     workoutSessions = workoutSessions,
                     exerciseSets = exerciseSets,
-                    hydrationEntries = emptyList(),
-                    nutritionEntries = emptyList(),
+                    hydrationEntries = hydrationEntries,
+                    nutritionEntries = nutritionEntries,
                     focusSessions = focusSessions,
                     timezoneId = "Asia/Tehran",
                     onSaveWorkoutPlan = { onSaveWorkoutPlan(it) },
-                    onDeleteWorkoutPlan = {},
+                    onDeleteWorkoutPlan = { onDeleteWorkoutPlan(it) },
                     onSaveWorkoutSession = { onSaveWorkoutSession(it) },
                     onDeleteWorkoutSession = { onDeleteWorkoutSession(it) },
                     onSaveExerciseSet = { onSaveExerciseSet(it) },
                     onDeleteExerciseSet = { onDeleteExerciseSet(it) },
                     onSaveHydration = { onSaveHydration(it) },
-                    onDeleteHydration = {},
+                    onDeleteHydration = { onDeleteHydration(it) },
                     onSaveNutrition = { onSaveNutrition(it) },
-                    onDeleteNutrition = {},
+                    onDeleteNutrition = { onDeleteNutrition(it) },
                     onSaveFocusSession = { onSaveFocus(it) },
                     onDeleteFocusSession = { onDeleteFocusSession(it) },
                 )
