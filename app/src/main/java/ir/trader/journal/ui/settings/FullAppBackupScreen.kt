@@ -31,8 +31,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import ir.trader.journal.data.backup.FullAppBackupRestorePreview
-import ir.trader.journal.data.backup.FullAppBackupRestoreResult
+import ir.trader.journal.domain.model.FullAppBackupRestorePreview
+import ir.trader.journal.domain.model.FullAppBackupRestoreResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
