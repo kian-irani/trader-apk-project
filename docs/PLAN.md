@@ -1,4 +1,4 @@
-> **Current execution note (2026-12-07):** UX-00…UX-07 remain sequenced before NATIVE-10…15. PRs #91/#92/#93/#95/#96/#97/#98/#101 are merged; last integrated implementation SHA is `eed383536924105e950590601306472203516675`. Licensed local fonts, Compose screenshot tests, committed golden PNGs with CI verification, HardcodedText lint error and Native package-boundary checks are integrated. UX-00's remaining acceptance is final visual QA. See [STATUS.md](STATUS.md) for the single live status snapshot.
+> **Current execution note (2026-12-07):** Canonical main is 53b28616c994c13f37234662c05af1eb1c55e3d2; PR #115 restored UX-02 registry/tests and passed its required checks. PR [#116](https://github.com/kian-irani/trader-apk-project/pull/116) consolidates UX-04…UX-07 and NATIVE-10…12 on branch integration/ux-05-07-native-12. Its pre-documentation head 5b41ea2567319eb38ad6ed6ad9f02ca99b6e6bdc passed Android CI, CodeQL, documentation links, Dependency Review and artwork export; a new documentation commit requires fresh exact-head checks. See [STATUS.md](STATUS.md) for the live checkpoint.
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
@@ -1232,3 +1232,14 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - [ ] Validate the combined UX + Native implementation on this exact head before merge.
 - [ ] Keep MT5 listener disabled/fail-closed until explicit consent, redaction, retention, deduplication and delete controls are complete.
 
+
+
+## ENG-01 — به‌روزرسانی دستورالعمل‌های مهندسی و مدیریت خطا | P0
+
+- [x] ثبت پروتکل ریشه‌یابی خطا در AGENTS، Skill، Agent Operations، Master Project Instructions و Build/Test.
+- [x] الزام ثبت SHA/Run/Job/Step و نخستین خطای علّی؛ تفکیک خطای اصلی از خطاهای زنجیره‌ای و طبقه‌بندی کد/تست/Schema/Toolchain/زیرساخت.
+- [x] تعریف اصلاح ریشه‌ای همراه Regression Test؛ منع خاموش‌کردن تست، تضعیف Assertion، دستکاری دستی Room schema، پاک‌سازی کورکورانه Cache و Retry بی‌دلیل.
+- [x] تعریف اجرای موازی بر پایه مالکیت فایل، جلوگیری از ویرایش هم‌زمان فایل مشترک، Integration از آخرین main و بررسی دقیق فایل‌های حذف/اضافه/تغییر.
+- [x] تعریف اعتبارسنجی حداقلی مبتنی بر ریسک و الزام اجرای Gateهای PR روی آخرین SHA.
+- [ ] بازخوانی فایل‌های Commit‌شده و بررسی Markdown/لینک‌ها؛ تأیید CI مستندات روی head نهایی PR #116.
+- **محدوده:** مستندات اجرایی؛ بدون تغییر کد برنامه یا ادعای اجرای Android Build.

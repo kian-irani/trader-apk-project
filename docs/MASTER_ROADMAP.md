@@ -18,6 +18,10 @@
 
 ---
 
+## 0. Engineering execution and failure prevention
+
+All milestones follow the root-cause-first engineering protocol in [AGENTS.md](../AGENTS.md), [Agent Operations](AGENT_OPERATIONS.md), the [delivery Skill](../.github/skills/github-project-phase-delivery/SKILL.md) and [Build/Test guide](BUILD_AND_TEST.md). A failed check is investigated from its exact SHA, run, job, step and first causal log entry; cascading failures are not misreported as independent defects. Fixes require regression protection, generated Room schemas are never hand-edited, and no test is weakened to obtain a green build. Parallel phases require disjoint file ownership and are integrated by one owner onto latest verified main; conflicting writes and merges are serialized. Only exact-head required checks establish merge readiness.
+
 ## 1. مأموریت و تعریف محصول
 
 ## تصمیم قطعی محصول — 2026-12-06

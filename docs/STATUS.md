@@ -121,3 +121,13 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 - UX-01 consolidation includes semantic palettes, contrast tests, persisted AMOLED mode, localized Settings selection and refreshed Settings/AMOLED screenshot baseline. Dedicated record/commit/verify workflow [47876450787](https://github.com/kian-irani/trader-apk-project/actions/runs/47876450787) passed; exact-head full CI is still required before merge.
 - PR #103 failure root cause: Roborazzi pixel-diff assertion for `settingsPersianDark` after the Settings screen changed; not a Kotlin compile, lint, schema or APK packaging failure. A new baseline is being regenerated and must be verified on the final combined head.
 - No Native public preview, production-signed release or physical-device QA is claimed.
+
+
+## Engineering governance update — 2026-12-07
+
+- ENG-01 updates the execution contract across AGENTS.md, the delivery Skill, docs/AGENT_OPERATIONS.md, docs/governance/MASTER_PROJECT_INSTRUCTIONS.md, docs/BUILD_AND_TEST.md, this Plan and the Master Roadmap.
+- New controls: evidence-first root-cause analysis; classification of source/test/schema/toolchain/configuration/infrastructure failures; narrow reproduction; regression protection; no test weakening, generated-schema hand edits, blind cache cleaning or blind retries.
+- Parallel work requires disjoint file ownership, independent branches from a verified checkpoint, serialized conflicting writes/ref updates and one integration owner reconciling intended paths on latest main.
+- PR #116 pre-documentation head 5b41ea2567319eb38ad6ed6ad9f02ca99b6e6bdc had all listed workflows complete successfully (Android CI, CodeQL, documentation links, Dependency Review, artwork export). This documentation commit changes the head; those results are historical for the prior SHA and do not validate the new head.
+- No Android build/test was run for this documentation-only task. Required next validation is documentation link/Markdown checks on the new exact PR head; Android CI remains a required PR gate if configured.
+- **Session handoff:** branch integration/ux-05-07-native-12; PR [#116](https://github.com/kian-irani/trader-apk-project/pull/116); prior head 5b41ea2567319eb38ad6ed6ad9f02ca99b6e6bdc; next action: verify all checks on the new head, then integrate only after every required check passes.
