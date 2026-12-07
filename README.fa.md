@@ -60,6 +60,10 @@
 
 این تصاویر، پیش‌نمایش‌های برداری بر اساس متن‌ها و جریان‌های فعلی Compose هستند و از اجرای واقعی برنامه یا گوشی ثبت نشده‌اند.
 
+![کلاژ سه نمای نمونه رابط](assets/showcase-collage.svg)
+
+طرح مفهومی چیدمان دسکتاپ: [desktop-preview.svg](docs/screenshots/desktop-preview.svg) — این تصویر به معنی وجود نسخه دسکتاپ نیست.
+
 | داشبورد امروز | ژورنال معاملاتی | تنظیمات |
 |---|---|---|
 | ![پیش‌نمایش رابط داشبورد](docs/screenshots/dashboard-preview.svg) | ![پیش‌نمایش رابط ژورنال](docs/screenshots/trading-preview.svg) | ![پیش‌نمایش رابط تنظیمات](docs/screenshots/settings-preview.svg) |
