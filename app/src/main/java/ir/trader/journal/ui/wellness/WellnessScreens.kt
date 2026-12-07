@@ -236,8 +236,16 @@ private fun WorkoutSection(
             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(session.title, style = MaterialTheme.typography.titleMedium)
                 Text("${DateFormatter.dateTime(session.startedAtEpochMillis, zone.id)} • ${DateFormatter.durationMinutes(session.durationMinutes ?: 0)}")
-                val count = sets.count { it.sessionId == session.id }
-                Text("حرکت/ست ثبت‌شده: $count")
+                val sessionSets = sets.filter { it.sessionId == session.id }
+                Text("حرکت/ست ثبت‌شده: ${sessionSets.size}")
+                sessionSets.forEach { set ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text("${set.exerciseName} • ست ${set.setNumber} • ${set.repetitions ?: "—"} تکرار • ${set.weightKg?.let { "$it kg" } ?: "وزن ثبت نشده"}")
+                        TextButton(onClick = { pendingDelete = "set" to set.id }, modifier = Modifier.testTag("workout_delete_set")) {
+                            Text("حذف")
+                        }
+                    }
+                }
                 TextButton(onClick = { pendingDelete = "session" to session.id }, modifier = Modifier.testTag("workout_delete_session")) {
                     Text("حذف جلسه")
                 }
