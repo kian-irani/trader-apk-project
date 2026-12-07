@@ -4,6 +4,8 @@ import ir.trader.journal.data.local.Mt5NotificationInboxDao
 import ir.trader.journal.data.local.Mt5NotificationInboxEntity
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import java.util.UUID
+import kotlinx.coroutines.flow.map
+import ir.trader.journal.domain.trading.Mt5PendingNotification
 
 /** Stores parsed fields only; raw notification text and unrelated notification content are never persisted. */
 class Mt5NotificationInboxRepository(
@@ -36,9 +38,28 @@ class Mt5NotificationInboxRepository(
         return dao.insertIfNewBounded(entity) != -1L
     }
 
-    fun observePending() = dao.observePending()
+    fun observePending() = dao.observePending().map { rows -> rows.map(Mt5NotificationInboxEntity::toDomain) }
 
-    fun observeRecent(limit: Int = MAX_VISIBLE_EVENTS) = dao.observeRecent(limit.coerceIn(1, MAX_VISIBLE_EVENTS))
+    fun observeRecent(limit: Int = MAX_VISIBLE_EVENTS) =
+        dao.observeRecent(limit.coerceIn(1, MAX_VISIBLE_EVENTS)).map { rows -> rows.map(Mt5NotificationInboxEntity::toDomain) }
+
+    private fun Mt5NotificationInboxEntity.toDomain() = Mt5PendingNotification(
+        id = id,
+        accountTicket = accountTicket,
+        eventKind = ir.trader.journal.domain.trading.Mt5EventKind.valueOf(eventKind),
+        referenceTicket = referenceTicket,
+        side = ir.trader.journal.domain.trading.Mt5TradeSide.valueOf(side),
+        volume = volume,
+        symbol = symbol,
+        price = price,
+        stopLoss = stopLoss,
+        takeProfit = takeProfit,
+        profit = profit,
+        profitCurrency = profitCurrency,
+        postedAtEpochMillis = postedAtEpochMillis,
+        capturedAtEpochMillis = capturedAtEpochMillis,
+        reviewed = reviewState == "REVIEWED",
+    )
 
     suspend fun markReviewed(id: String): Boolean =
         id.isNotBlank() && dao.markPendingReviewed(id) > 0
