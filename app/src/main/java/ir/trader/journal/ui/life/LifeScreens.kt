@@ -464,7 +464,7 @@ private fun ReminderSection(
                         days.forEachIndexed { index, day ->
                             val bit = 1 shl index
                             FilterChip(
-                                selected = daysMask and bit != 0,
+                                selected = (daysMask and bit) != 0,
                                 onClick = { daysMask = daysMask xor bit; validation = null },
                                 label = { Text(day.take(1)) },
                             )
