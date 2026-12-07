@@ -42,11 +42,9 @@ fun DailyTimeline(
     val scheduled = tasks.filter { it.startMinuteOfDay != null }.sortedBy { it.startMinuteOfDay }
     val unscheduled = tasks.filter { it.startMinuteOfDay == null }
     val now = currentMinuteOfDay.coerceIn(0, 1439)
-    varNow@ run {
-        if (scheduled.isEmpty() && unscheduled.isEmpty()) {
-            Text("برای این روز فعالیتی برنامه‌ریزی نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            return@run
-        }
+    if (scheduled.isEmpty() && unscheduled.isEmpty()) {
+        Text("برای این روز فعالیتی برنامه‌ریزی نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = modifier)
+    } else {
         Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             var markerShown = false
             scheduled.forEach { task ->
