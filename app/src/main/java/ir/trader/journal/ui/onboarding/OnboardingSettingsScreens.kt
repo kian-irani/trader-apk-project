@@ -201,8 +201,16 @@ fun SettingsScreen(
                     color = if (notificationListenerEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodyMedium,
                 )
+                if (!journalConsent) {
+                    Text(
+                        "برای فعال‌کردن دسترسی، ابتدا رضایت را روشن و تنظیمات را ذخیره کنید.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
                 OutlinedButton(
                     onClick = { NotificationListenerAccess.openSettings(context) },
+                    enabled = journalConsent,
                     modifier = Modifier.fillMaxWidth().testTag("settings_mt5_notification_access"),
                 ) {
                     Text(if (notificationListenerEnabled) "مدیریت دسترسی اعلان‌ها در Android" else "اعطای دسترسی اعلان‌ها در Android")
