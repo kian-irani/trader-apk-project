@@ -18,6 +18,7 @@ interface SleepRepository {
 interface HabitRepository {
     fun observeHabits(includeArchived: Boolean = false): Flow<List<Habit>>
     fun observeLogs(habitId: String): Flow<List<HabitLog>>
+    fun observeLogsForDate(dateEpochDay: Long): Flow<List<HabitLog>>
     suspend fun saveHabit(habit: Habit)
     suspend fun saveLog(log: HabitLog)
     suspend fun deleteHabit(habitId: String)
