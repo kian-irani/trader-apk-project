@@ -1,0 +1,82 @@
+package ir.trader.journal.data.backup
+
+import ir.trader.journal.data.local.*
+import ir.trader.journal.data.repository.ReminderBackupSnapshot
+import ir.trader.journal.domain.model.Reminder
+import ir.trader.journal.domain.model.ReminderLog
+import ir.trader.journal.domain.model.ReminderOutcome
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class FullAppBackupCodecTest {
+    @Test
+    fun versionedJsonRoundTripsAllRoomTablesAndDataStoreReminders() {
+        val payload = samplePayload()
+
+        val encoded = FullAppBackupCodec.encode(payload)
+        val decoded = FullAppBackupCodec.decode(encoded)
+
+        assertEquals(payload, decoded)
+        assertTrue(encoded.contains("\"schemaVersion\":1"))
+        assertTrue(encoded.contains("\"mt5InboxEvents\""))
+        assertTrue(encoded.contains("\"reminderLogs\""))
+    }
+
+    @Test
+    fun encryptedBackupRoundTripsAndRejectsWrongPassphrase() {
+        val payload = samplePayload()
+        val encrypted = FullAppBackupCodec.encodeEncrypted(payload, "correct horse battery".toCharArray())
+
+        assertEquals(payload, FullAppBackupCodec.decodeEncrypted(encrypted, "correct horse battery".toCharArray()))
+        assertTrue(runCatching {
+            FullAppBackupCodec.decodeEncrypted(encrypted, "incorrect password".toCharArray())
+        }.isFailure)
+    }
+
+    @Test
+    fun rejectsUnsupportedSchemaAndMalformedPayload() {
+        val payload = FullAppBackupCodec.encode(samplePayload())
+        val futureVersion = payload.replace("\"schemaVersion\":1", "\"schemaVersion\":99")
+
+        assertTrue(runCatching { FullAppBackupCodec.decode(futureVersion) }.isFailure)
+        assertTrue(runCatching { FullAppBackupCodec.decode("{broken") }.isFailure)
+    }
+
+    private fun samplePayload(): FullAppBackupPayload {
+        val room = FullAppRoomSnapshot(
+            exportedAtEpochMillis = 2_000L,
+            plannerTasks = listOf(PlannerTaskEntity("task-1", "Planner", "note", "general", 20_000L, 480, 30, 2, 127, true, 1L, 2L)),
+            dailyTaskStatuses = listOf(DailyTaskStatusEntity("task-1", 20_000L, "DONE", "done", 2L)),
+            sleepRecords = listOf(SleepRecordEntity("sleep-1", 100L, 900L, 4, "rested", 1L, 2L)),
+            habits = listOf(HabitEntity("habit-1", "Water", null, "ml", 500.0, 127, false, 1L)),
+            habitLogs = listOf(HabitLogEntity("habit-1", 20_000L, 250.0, "glass", 2L)),
+            tradeRecords = listOf(TradeRecordEntity("trade-1", "XAUUSD", "BUY", 2_000.0, 1_990.0, 2_020.0, null, 0.1, 100L, null, null, "plan", 1L, 2L)),
+            workoutPlans = listOf(WorkoutPlanEntity("plan-1", "Strength", null, 127, true, 1L)),
+            workoutSessions = listOf(WorkoutSessionEntity("session-1", "plan-1", "Workout", 100L, 200L, null, 1L)),
+            exerciseSets = listOf(ExerciseSetEntity("set-1", "session-1", "Squat", 1, 8, 40.0, null, null, null)),
+            hydrationEntries = listOf(HydrationEntryEntity("water-1", 100L, 250, "water", null)),
+            nutritionEntries = listOf(NutritionEntryEntity("meal-1", 110L, "lunch", "rice", 400.0, 10.0, 70.0, 5.0, null)),
+            focusSessions = listOf(FocusSessionEntity("focus-1", "Study", null, 120L, 180L, 0, null)),
+            calendarEvents = listOf(CalendarEventEntity("event-1", "Meeting", null, 100L, 200L, "Home", 10, 1L, 2L)),
+            financeTransactions = listOf(FinanceTransactionEntity("finance-1", "EXPENSE", 1_000L, "IRR", "food", 100L, null, 1L, 2L)),
+            mt5InboxEvents = listOf(Mt5NotificationInboxEntity(
+                "inbox-1", "digest-1", "123456", "DEAL", "987", "BUY", 0.1, "XAUUSD", 2_000.0,
+                1_990.0, 2_020.0, 1.5, "USD", 100L, 101L, "PENDING",
+            )),
+        )
+        val reminders = ReminderBackupSnapshot(
+            reminders = listOf(Reminder(
+                id = "reminder-1", title = "Water", note = "drink", hour = 8, minute = 30,
+                daysMask = 127, createdAtEpochMillis = 1L, updatedAtEpochMillis = 2L,
+            )),
+            logs = listOf(ReminderLog("reminder-1", 20_000L, ReminderOutcome.DONE, 2L)),
+        )
+        return FullAppBackupPayload(room, reminders)
+    }
+}
