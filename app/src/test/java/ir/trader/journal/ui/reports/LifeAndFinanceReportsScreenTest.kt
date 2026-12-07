@@ -8,6 +8,7 @@ import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
 import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.ui.theme.TraderJournalTheme
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -70,7 +71,7 @@ class LifeAndFinanceReportsScreenTest {
         compose.onNodeWithText("USD").fetchSemanticsNode()
         compose.onNodeWithText("EUR").fetchSemanticsNode()
         compose.onNodeWithText("100,000").fetchSemanticsNode()
-        compose.onAllNodesWithText("90,000").assertCountEquals(2)
+        assertEquals(2, compose.onAllNodesWithText("90,000").fetchSemanticsNodes().size)
         compose.onNodeWithText("هر ارز جداگانه محاسبه می‌شود؛ مقادیر ارزهای متفاوت با یکدیگر جمع یا تبدیل نمی‌شوند. مبالغ به واحد خرد ذخیره‌شده نمایش داده می‌شوند.").fetchSemanticsNode()
     }
 
