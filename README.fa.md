@@ -229,6 +229,14 @@ web/                 مرجع Legacy وب/PWA؛ نه محیط اجرای Native
 - [GitHub Actions](https://github.com/kian-irani/trader-apk-project/actions)
 - [Releases](https://github.com/kian-irani/trader-apk-project/releases)
 
+## فعالیت مخزن
+
+![نمودار تاریخچه ستاره‌ها](https://api.star-history.com/svg?repos=kian-irani/trader-apk-project&type=Date)
+
+[نمای فعالیت GitHub](https://github.com/kian-irani/trader-apk-project/pulse) · [تاریخچه ستاره‌ها](https://star-history.com/#kian-irani/trader-apk-project&Date)
+
+کد اختصاصی Repobeats برای این مخزن تنظیم نشده است؛ بنابراین آدرس ساختگی برای نمودار فعالیت درج نشده.
+
 ## مجوز و اعتبارها
 
 این مخزن تحت [مجوز MIT](LICENSE) منتشر می‌شود. فناوری‌های اصلی شامل Kotlin، Jetpack Compose، AndroidX، Room و DataStore هستند. جزئیات پیاده‌سازی در سورس و [راهنمای معماری](docs/ARCHITECTURE.md) قرار دارد.
@@ -259,6 +267,10 @@ TEVuoZ7574341zbc8pc5jrrBrgqGGMys5q
 > **نکته مهم انتقال:** فقط از شبکه TRON و استاندارد TRC20 استفاده کن. پیش از تأیید، شبکه و تمام حروف آدرس را در کیف پول بررسی کن. تراکنش‌های بلاک‌چینی معمولاً برگشت‌ناپذیرند؛ فقط مبلغی را ارسال کن که از دست‌دادنش برایت مشکل ایجاد نمی‌کند. این حمایت، خرید محصول، سرمایه‌گذاری یا وعده بازده مالی نیست.
 
 ---
+
+## سلب مسئولیت
+
+این برنامه ابزار برنامه‌ریزی شخصی و ثبت معاملات است؛ مشاوره مالی، بروکر، سرویس سیگنال یا سامانه معامله خودکار نیست. معامله‌گری ریسک قابل‌توجهی دارد و ممکن است به از دست‌رفتن سرمایه منجر شود. محاسبات را مستقل بررسی کن و برنامه را تنها مبنای تصمیم مالی قرار نده.
 
 <div align="center">
 
