@@ -6,10 +6,10 @@ enum class Mt5EventKind { ORDER, DEAL }
 enum class Mt5TradeSide { BUY, SELL }
 
 /**
- * A deliberately conservative projection of an MT5 push notification.
+ * Conservative projection of a recognized MT5 trade notification.
  *
- * The parser accepts only the documented, ticket-prefixed trade-line shape. It does not
- * infer missing prices, account metadata, position state, or monetary risk.
+ * The parser never infers missing prices, account metadata, position state or monetary risk.
+ * Unrecognized or internally inconsistent notifications are rejected for manual review.
  */
 data class Mt5NotificationEvent(
     val accountTicket: String,
@@ -28,12 +28,12 @@ data class Mt5NotificationEvent(
 
 object Mt5NotificationParser {
     private val header = Regex(
-        """^\s*'(?<account>\d+)'\s*:\s*(?<kind>order|deal)\s*#(?<ticket>\d+)\s+(?<side>buy|sell)\s+(?<volume>\d+(?:\.\d+)?)\s+(?<symbol>[A-Za-z0-9._-]{1,24})\s+at\s+(?<price>\d+(?:\.\d+)?)(?<tail>.*)$""",
+        """^\\s*'(?<account>\\d+)'\\s*:\\s*(?<kind>order|deal)\\s*#(?<ticket>\\d+)\\s+(?<side>buy|sell)\\s+(?<volume>\\d+(?:\\.\\d+)?)\\s+(?<symbol>[A-Za-z0-9._-]{1,16})\\s+at\\s+(?<price>\\d+(?:\\.\\d+)?)(?<tail>.*)$""",
         RegexOption.IGNORE_CASE,
     )
-    private val sl = Regex("""(?:^|\s)sl:\s*(\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
-    private val tp = Regex("""(?:^|\s)tp:\s*(\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
-    private val profit = Regex("""(?:^|\s)profit:\s*(-?\d+(?:\.\d+)?)\s*([A-Za-z]{3,8})?""", RegexOption.IGNORE_CASE)
+    private val sl = Regex("""(?:^|\\s)sl:\\s*(-?\\d+(?:\\.\\d+)?)""", RegexOption.IGNORE_CASE)
+    private val tp = Regex("""(?:^|\\s)tp:\\s*(-?\\d+(?:\\.\\d+)?)""", RegexOption.IGNORE_CASE)
+    private val profit = Regex("""(?:^|\\s)profit:\\s*(-?\\d+(?:\\.\\d+)?)(?:\\s*([A-Za-z]{3,8}))?""", RegexOption.IGNORE_CASE)
 
     fun parse(text: String, postedAtEpochMillis: Long): Mt5NotificationEvent? {
         if (text.isBlank() || postedAtEpochMillis <= 0L) return null
@@ -44,11 +44,29 @@ object Mt5NotificationParser {
         if (!volume.isFinite() || volume <= 0.0 || !price.isFinite() || price <= 0.0) return null
 
         val tail = values["tail"]?.value.orEmpty()
-        val stopLoss = sl.find(tail)?.groupValues?.get(1)?.toDoubleOrNull()
-        val takeProfit = tp.find(tail)?.groupValues?.get(1)?.toDoubleOrNull()
+        val stopLoss = optionalNumber(tail, "sl", sl) ?: return null
+        val takeProfit = optionalNumber(tail, "tp", tp) ?: return null
+        val profitValue = optionalNumber(tail, "profit", profit) ?: return null
         val profitMatch = profit.find(tail)
-        val profitValue = profitMatch?.groupValues?.get(1)?.toDoubleOrNull()
-        val currency = profitMatch?.groupValues?.getOrNull(2)?.takeIf { it.isNotBlank() }?.uppercase(Locale.ROOT)
+        val currency = profitMatch?.groupValues?.getOrNull(2)
+            ?.takeIf(String::isNotBlank)?.uppercase(Locale.ROOT)
+
+        val side = when (values["side"]?.value?.lowercase(Locale.ROOT)) {
+            "buy" -> Mt5TradeSide.BUY
+            "sell" -> Mt5TradeSide.SELL
+            else -> return null
+        }
+        if (stopLoss != null && !stopLoss.isFinite() || takeProfit != null && !takeProfit.isFinite()) return null
+        when (side) {
+            Mt5TradeSide.BUY -> {
+                if (stopLoss != null && stopLoss >= price) return null
+                if (takeProfit != null && takeProfit <= price) return null
+            }
+            Mt5TradeSide.SELL -> {
+                if (stopLoss != null && stopLoss <= price) return null
+                if (takeProfit != null && takeProfit >= price) return null
+            }
+        }
 
         return Mt5NotificationEvent(
             accountTicket = values["account"]?.value ?: return null,
@@ -58,11 +76,7 @@ object Mt5NotificationParser {
                 else -> return null
             },
             referenceTicket = values["ticket"]?.value ?: return null,
-            side = when (values["side"]?.value?.lowercase(Locale.ROOT)) {
-                "buy" -> Mt5TradeSide.BUY
-                "sell" -> Mt5TradeSide.SELL
-                else -> return null
-            },
+            side = side,
             volume = volume,
             symbol = values["symbol"]?.value?.uppercase(Locale.ROOT) ?: return null,
             price = price,
@@ -72,5 +86,21 @@ object Mt5NotificationParser {
             profitCurrency = currency,
             postedAtEpochMillis = postedAtEpochMillis,
         )
+    }
+
+    /**
+     * null means absent or invalid; field-presence is checked separately so malformed
+     * optional values cannot silently become missing data.
+     */
+    private fun optionalNumber(tail: String, name: String, pattern: Regex): Double? {
+        val marker = Regex("""(?:^|\\s)$name:""", RegexOption.IGNORE_CASE)
+        val matches = pattern.findAll(tail).toList()
+        val present = marker.containsMatchIn(tail)
+        if (!present) return null
+        if (matches.size != 1) return null
+        val value = matches.single().groupValues[1].toDoubleOrNull() ?: return null
+        if (!value.isFinite()) return null
+        if (name != "profit" && value <= 0.0) return null
+        return value
     }
 }
