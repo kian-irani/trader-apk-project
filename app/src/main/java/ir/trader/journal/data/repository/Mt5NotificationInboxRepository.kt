@@ -38,7 +38,7 @@ class Mt5NotificationInboxRepository(
         return dao.insertIfNewBounded(entity) != -1L
     }
 
-    fun observePending() = dao.observePending().map { rows -> rows.map(Mt5NotificationInboxEntity::toDomain) }
+    fun observePending() = dao.observePending().map { rows -> rows.map { it.toDomain() } }
 
     fun observeRecent(limit: Int = MAX_VISIBLE_EVENTS) =
         dao.observeRecent(limit.coerceIn(1, MAX_VISIBLE_EVENTS)).map { rows -> rows.map(Mt5NotificationInboxEntity::toDomain) }
