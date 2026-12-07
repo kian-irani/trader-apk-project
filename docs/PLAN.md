@@ -1,4 +1,4 @@
-> **Current execution note (2026-12-07):** Main is `9b5268d9f5e3de625e3b9e9c328abcead3616c3c` after PR #119. Wellness backup export now uses one Room transaction and one all-sets query; full Room + DataStore backup/restore remains open. PR #120 carries a separate Native 13 accessibility improvement and awaits exact-head CI/CodeQL. MT5 listener remains disabled. See [STATUS.md](STATUS.md) for current evidence.
+> **Current execution note (2026-12-07):** Main is `454839e6b60556f60fa87f9de412a1465a63c912` after PR #121. Wellness backup export is transaction-consistent; full Room + DataStore backup/restore remains open. PR #120 carries localized Native 13 progress semantics at head `c7da1c9908902f3320c9ae0186eb3f44a53dd3f6`; its new exact-head checks are queued. PR #124 carries Native 10 pending inbox review/edit at head `82fb79d9777ee14be8ebe4fb9074d63d0e0d41a3`; validation is pending. MT5 listener remains disabled. See [STATUS.md](STATUS.md) for canonical current evidence.
 
 # برنامه اجرایی و وضعیت تسک‌ها
 
@@ -1281,7 +1281,7 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 ## Latest execution handoff — 2026-12-07
 
 - Completed: NATIVE-11 Wellness export consistency improvement (PR #119 merged). Full-app Room + DataStore backup/restore is still open.
-- In progress: NATIVE-13 accessibility localized progress semantics (PR #120). Validate exact PR head `457fb6ea968228870ac3d5540d3842d97647ad07`; no merge until all required checks pass.
+- In progress: NATIVE-13 accessibility localized progress semantics (PR #120), latest head `c7da1c9908902f3320c9ae0186eb3f44a53dd3f6`. Earlier head `6716e79...` failed one test because the assertion assumed ASCII digits; latest commit removes locale dependence. New exact-head checks are queued; no merge until all required checks pass.
 - Next parallel work: continue NATIVE-10 consent/revocation/review lifecycle and NATIVE-13 accessibility/security audits on separate branches with disjoint paths. Keep Manifest, Room schema, app container, settings and navigation changes serialized.
 - Never enable `MtListener` before complete explicit opt-in, permission lifecycle/revocation, structured parsing, deduplication, redaction/retention and review/edit/delete UX.
 
@@ -1299,5 +1299,5 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 - PR #119 merged at 9b5268d9f5e3de625e3b9e9c328abcead3616c3c; transaction-consistent Wellness export only, not unified full-app backup/restore.
 - PR #121 merged at 454839e6b60556f60fa87f9de412a1465a63c912; docs sync. Its exact-head Android CI, CodeQL, Dependency Review, documentation links and artwork export passed.
 - PR #120 accessibility test initially failed on direct ProgressBarRangeInfo object equality (117 tests, one failure). Test now compares current progress and range independently in commit 6716e79ca15faa49feb8d2fa04b619246fef07e2; new exact-head CI and CodeQL are running. Do not merge until green.
-- NATIVE-10 review/edit implementation exists on branch native-10/review-edit-inbox-events at commit b03cc995dadb2b4934cf9b6ddef52508e301dc0c; Plan task NATIVE-10-EDIT-01 added in this branch. It is not yet a PR and has not been validated by CI.
+- NATIVE-10 review/edit implementation is proposed in [PR #124](https://github.com/kian-irani/trader-apk-project/pull/124), head `82fb79d9777ee14be8ebe4fb9074d63d0e0d41a3`. Plan task NATIVE-10-EDIT-01 is tracked here. Exact-head validation has not yet completed.
 - MtListener remains disabled. Consent/revocation, privacy lifecycle, retention, UI review/edit/delete and full Native 10 acceptance remain open.
