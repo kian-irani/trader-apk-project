@@ -22,6 +22,11 @@ class RoomWorkoutRepository(private val dao: WorkoutDao) : WorkoutRepository {
             ExerciseSet(it.id, it.sessionId, it.exerciseName, it.setNumber, it.repetitions, it.weightKg, it.durationSeconds, it.distanceMeters, it.notes)
         } }
 
+    override fun observeAllSets(): Flow<List<ExerciseSet>> =
+        dao.observeAllSets().map { rows -> rows.map {
+            ExerciseSet(it.id, it.sessionId, it.exerciseName, it.setNumber, it.repetitions, it.weightKg, it.durationSeconds, it.distanceMeters, it.notes)
+        } }
+
     override suspend fun savePlan(plan: WorkoutPlan) {
         dao.upsertPlan(WorkoutPlanEntity(plan.id, plan.title, plan.description, plan.daysMask, plan.isActive, plan.createdAtEpochMillis))
     }
