@@ -1,6 +1,8 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
+> **Current execution snapshot — 2026-12-07:** NATIVE-01 through NATIVE-09 are integrated into `main` (current verified SHA: `d3e9db5c50589deeba93f6abf904a8c35d70040f`). NATIVE-09 merged in PR #75. Post-merge CI run 47815404603 and CodeQL run 47815404631 both succeeded. NATIVE-10 is next; NATIVE-11 through NATIVE-15 remain open. No Native public preview, production-signed APK or physical-device QA is claimed. The detailed, authoritative milestone table and safety gates are in [STATUS.md](STATUS.md) and the dated execution snapshot at the end of this roadmap. Older execution notes below are historical and superseded where they conflict with this snapshot.
+
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
 **مخزن:** https://github.com/kian-irani/trader-apk-project  
