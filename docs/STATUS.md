@@ -2,7 +2,7 @@
 
 **Last integrated implementation SHA:** `53b28616c994c13f37234662c05af1eb1c55e3d2`  
 **Canonical integration branch:** `main`  
-**Active integration PR:** [#116](https://github.com/kian-irani/trader-apk-project/pull/116), branch `integration/ux-05-07-native-12`; includes UX-04…UX-07 and NATIVE-10…12; current documentation head `9481e6e2df8b834b1dc0be0008b6f1ee444519fb`; exact-head checks must rerun after this documentation commit  
+**Active integration PR:** [#116](https://github.com/kian-irani/trader-apk-project/pull/116), branch `integration/ux-05-07-native-12`; includes UX-04…UX-07 and NATIVE-10…12; latest prior checkpoint `83f8854728f4cdb52459dffb90a00de2bb33b5d3`; the live PR head is authoritative and exact-head checks must rerun after this final status sync  
 **Latest main merge:** PR #115 restored UX-02 module registry and unit tests; exact-head Android, lint, Room schema, CodeQL, documentation and dependency checks passed
 
 > This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
@@ -130,4 +130,4 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 - Parallel work requires disjoint file ownership, independent branches from a verified checkpoint, serialized conflicting writes/ref updates and one integration owner reconciling intended paths on latest main.
 - PR #116 pre-documentation head 5b41ea2567319eb38ad6ed6ad9f02ca99b6e6bdc had all listed workflows complete successfully (Android CI, CodeQL, documentation links, Dependency Review, artwork export). This documentation commit changes the head; those results are historical for the prior SHA and do not validate the new head.
 - No Android build/test was run for this documentation-only task. Required next validation is documentation link/Markdown checks on the new exact PR head; Android CI remains a required PR gate if configured.
-- **Session handoff:** branch integration/ux-05-07-native-12; PR [#116](https://github.com/kian-irani/trader-apk-project/pull/116); documentation commit `9481e6e2df8b834b1dc0be0008b6f1ee444519fb`; next action: verify all checks on the exact current head, then integrate only after every required check passes.
+- **Session handoff:** branch integration/ux-05-07-native-12; PR [#116](https://github.com/kian-irani/trader-apk-project/pull/116); prior checkpoint `83f8854728f4cdb52459dffb90a00de2bb33b5d3`; next action: verify all checks on the live exact PR head, then integrate only after every required check passes.
