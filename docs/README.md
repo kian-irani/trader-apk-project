@@ -1,27 +1,51 @@
-# Documentation index
+# Documentation hub
 
-| Document | Purpose |
+The repository root is intentionally small. This page is the navigation hub for project documentation.
+
+## Current source of truth
+
+| Document | Responsibility |
 |---|---|
-| [Brand](BRAND.md) | Naming, colors, voice and asset rules |
-| [Product scope](PRODUCT_SCOPE.md) | Mission and non-goals |
-| [Plan](PLAN.md) | Execution tasks and acceptance criteria |
-| [Master roadmap](MASTER_ROADMAP.md) | Milestones |
-| [Status](STATUS.md) | Verified implementation snapshot |
-| [Features](FEATURES.md) | Implemented, partial and planned features |
-| [Architecture](ARCHITECTURE.md) | Native layers and data flow |
-| [Install](INSTALL.md) | Installation and release boundaries |
-| [User guide](USER-GUIDE.md) | Native app workflows |
-| [Routine planner](ROUTINE-PLANNER.md) | Planning inputs, schedule boundaries and Mermaid flow |
-| [MetaTrader logging](METATRADER-LOGGING.md) | Read-only import design |
-| [Building](BUILDING.md) | Verified Gradle commands |
-| [FAQ](FAQ.md) | Common questions |
-| [Troubleshooting](TROUBLESHOOTING.md) | Build and runtime issues |
-| [Translations](TRANSLATIONS.md) | English, Persian and RTL |
-| [Screenshots](SCREENSHOTS.md) | Preview provenance and capture guide |
-| [Repository settings](REPO-SETTINGS.md) | Owner-only GitHub settings |
-| [Profile README snippet](PROFILE-README-SNIPPET.md) | Additive profile project card |
-| [Issue drafts](issues-drafts.md) | Good-first-issue proposals |
-| [Store listing](STORE-LISTING.md) | Bazaar, Myket and F-Droid copy drafts |
-| [Discussions](DISCUSSIONS.md) | Categories and pinned topic |
+| [Status](STATUS.md) | The only current implementation/CI/Needs-User snapshot |
+| [Execution plan](PLAN.md) | Task checklist, acceptance criteria and next executable work |
+| [Master roadmap](MASTER_ROADMAP.md) | Product scope, milestone sequence and release gates |
+| [Features](FEATURES.md) | Implemented, partial, deferred and planned capability inventory |
+| [Architecture](ARCHITECTURE.md) | Native app layers, data ownership and boundaries |
+| [Decisions](DECISIONS.md) | Durable architecture/product decisions |
+| [UX audit](AUDIT_UX.md) | Verified UX debt and required corrections |
+| [Design system](DESIGN_SYSTEM.md) | Visual tokens, typography and component rules |
+| [Build and test](BUILD_AND_TEST.md) | Reproducible build, test and CI commands |
 
-Root entry points: [Plan.md](../Plan.md) and [Reading.md](../Reading.md).
+## Guides
+- [Getting started / reading order](GETTING_STARTED.md)
+- [Install and release policy](INSTALL.md)
+- [Native user guide](USER-GUIDE.md)
+- [FAQ](FAQ.md)
+- [Troubleshooting](TROUBLESHOOTING.md)
+- [Translations and RTL](TRANSLATIONS.md)
+- [Routine planner](ROUTINE-PLANNER.md)
+- [MetaTrader logging](METATRADER-LOGGING.md)
+
+## Design and QA
+- [Brand guide](BRAND.md)
+- [Screenshots and provenance](SCREENSHOTS.md)
+- [CI failure analysis](CI_FAILURE_ANALYSIS.md)
+- [Historical branch audit](BRANCH_AUDIT_2026-12-06.md)
+- [Historical quality audit](QUALITY_AUDIT_2026-12-06.md)
+
+## Governance and contribution
+- [Master project instructions](governance/MASTER_PROJECT_INSTRUCTIONS.md)
+- [Agent operations](AGENT_OPERATIONS.md)
+- [Contribution guide](CONTRIBUTING.md)
+- [Repository settings handoff](REPO-SETTINGS.md)
+- [Repository profile metadata](REPOSITORY_PROFILE.md)
+- [Discussions](DISCUSSIONS.md)
+- [Issue drafts](issues-drafts.md)
+
+## Releases and community
+- [Legacy APK notice](releases/LEGACY_APK.md)
+- [Release records](releases/)
+- [Store listing drafts](STORE-LISTING.md)
+- [Optional support](community/DONATE.md)
+
+See [STRUCTURE.md](STRUCTURE.md) for the root allowlist and docs taxonomy. Historical snapshots are not authoritative; STATUS, PLAN and MASTER_ROADMAP take precedence.

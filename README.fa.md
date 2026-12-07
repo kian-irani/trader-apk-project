@@ -21,7 +21,7 @@
 
 **[English](README.md) · [فارسی](README.fa.md)**
 
-[⬇️ دانلود و نسخه‌ها](https://github.com/kian-irani/trader-apk-project/releases) · [🌐 صفحه معرفی (در انتظار فعال‌سازی Pages)](https://kian-irani.github.io/trader-apk-project/) · [📚 مستندات](docs/README.md) · [🗺️ نقشه راه](ROADMAP.md) · [📢 کانال تلگرام](https://t.me/kian_irani_cdn_f) · [💝 دونیت · TRON/TRC20](DONATE.md)
+[⬇️ دانلود و نسخه‌ها](https://github.com/kian-irani/trader-apk-project/releases) · [🌐 صفحه معرفی (در انتظار فعال‌سازی Pages)](https://kian-irani.github.io/trader-apk-project/) · [📚 مستندات](docs/README.md) · [🗺️ نقشه راه](docs/MASTER_ROADMAP.md) · [📢 کانال تلگرام](https://t.me/kian_irani_cdn_f) · [💝 دونیت · TRON/TRC20](docs/community/DONATE.md)
 
 </div>
 
@@ -44,7 +44,7 @@
 <p align="center"><b>برنامه‌ریزی ← یادآوری ← اقدام ← ثبت ← بازبینی ← بهبود</b></p>
 
 > **وضعیت پروژه — ۱۶ آذر ۱۴۰۵ / ۷ دسامبر ۲۰۲۶**  
-> تسک‌های Native از NATIVE-01 تا NATIVE-09 در شاخه اصلی ادغام شده‌اند. NATIVE-09 پایه ژورنال معاملاتی و برنامه‌ریزی ریسک را اضافه کرده است. NATIVE-10 تا NATIVE-15 هنوز باز هستند. تاکنون Native Preview عمومی، APK امضاشده تولیدی یا QA روی گوشی واقعی تأیید نشده است.
+> تسک‌های Native از NATIVE-01 تا NATIVE-09 در شاخه اصلی ادغام شده‌اند. ممیزی UX-00 و پایه تم لانچر در [PR شماره ۹۱](https://github.com/kian-irani/trader-apk-project/pull/91) در حال بازبینی است و تا سبزشدن CI تکمیل‌شده محسوب نمی‌شود. مراحل UX-00 تا UX-07 پیش از NATIVE-10 تا NATIVE-15 اجرا می‌شوند. هنوز Native Preview عمومی، APK امضاشده تولیدی یا QA گوشی واقعی تأیید نشده است.
 
 ## امکانات پیاده‌سازی‌شده در نسخه Native
 
@@ -203,9 +203,9 @@ web/                 مرجع Legacy وب/PWA؛ نه محیط اجرای Native
 | [سیستم طراحی](docs/DESIGN_SYSTEM.md) | رنگ‌ها، RTL و راهنمای رابط |
 | [ساخت و تست](docs/BUILD_AND_TEST.md) | روش ساخت و اعتبارسنجی محلی و CI |
 | [تغییرات نسخه‌ها](CHANGELOG.md) | تاریخچه تغییرات |
-| [حمایت و دونیشن](DONATE.md) | راه‌های ارتباط و حمایت اختیاری |
-| [ورودی برنامه پروژه](Plan.md) | پیوند به برنامه اجرایی تفصیلی |
-| [راهنمای مطالعه](Reading.md) | ترتیب پیشنهادی مطالعه برای کاربر و مشارکت‌کننده |
+| [حمایت و دونیشن](docs/community/DONATE.md) | راه‌های ارتباط و حمایت اختیاری |
+| [ورودی برنامه پروژه](docs/PLAN.md) | پیوند به برنامه اجرایی تفصیلی |
+| [راهنمای مطالعه](docs/GETTING_STARTED.md) | ترتیب پیشنهادی مطالعه برای کاربر و مشارکت‌کننده |
 | [فهرست مستندات](docs/README.md) | راهنماهای کاربر، توسعه و مخزن |
 | [راهنمای برند](docs/BRAND.md) | هویت محصول و سیستم بصری |
 | [برنامه‌ریز روتین](docs/ROUTINE-PLANNER.md) | ورودی‌های برنامه‌ریزی و مرز قابلیت‌های فعلی |
@@ -263,7 +263,7 @@ web/                 مرجع Legacy وب/PWA؛ نه محیط اجرای Native
 TEVuoZ7574341zbc8pc5jrrBrgqGGMys5q
 ```
 
-[💝 جزئیات کامل حمایت مالی](DONATE.md) · [پشتیبانی تلگرام](https://t.me/Kian_irani_t)
+[💝 جزئیات کامل حمایت مالی](docs/community/DONATE.md) · [پشتیبانی تلگرام](https://t.me/Kian_irani_t)
 
 > **نکته مهم انتقال:** فقط از شبکه TRON و استاندارد TRC20 استفاده کن. پیش از تأیید، شبکه و تمام حروف آدرس را در کیف پول بررسی کن. تراکنش‌های بلاک‌چینی معمولاً برگشت‌ناپذیرند؛ فقط مبلغی را ارسال کن که از دست‌دادنش برایت مشکل ایجاد نمی‌کند. این حمایت، خرید محصول، سرمایه‌گذاری یا وعده بازده مالی نیست.
 

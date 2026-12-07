@@ -19,7 +19,7 @@
 
 **[English](README.md) · [فارسی](README.fa.md)**
 
-[⬇️ Download / Releases](https://github.com/kian-irani/trader-apk-project/releases) · [🌐 Landing page (Pages activation pending)](https://kian-irani.github.io/trader-apk-project/) · [📚 Docs](docs/README.md) · [🗺️ Roadmap](ROADMAP.md) · [📢 Telegram](https://t.me/kian_irani_cdn_f) · [💝 Donate · TRON/TRC20](DONATE.md)
+[⬇️ Download / Releases](https://github.com/kian-irani/trader-apk-project/releases) · [🌐 Landing page (Pages activation pending)](https://kian-irani.github.io/trader-apk-project/) · [📚 Docs](docs/README.md) · [🗺️ Roadmap](docs/MASTER_ROADMAP.md) · [📢 Telegram](https://t.me/kian_irani_cdn_f) · [💝 Donate · TRON/TRC20](docs/community/DONATE.md)
 
 </div>
 
@@ -85,7 +85,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 
 | Milestone | Scope | State |
 |---|---|---|
-| NATIVE-10 | Opt-in, read-only MetaTrader 5 notification ingestion, review queue and Room integration | Next |
+| UX-00…UX-07 | Native design system, module registry, native Settings, onboarding, dashboard, trading UX, planner and quality pass | In progress — UX-00 PR #91 |\n| NATIVE-10 | Opt-in, read-only MetaTrader 5 notification ingestion, review queue and Room integration | Deferred until UX and consent gates |
 | NATIVE-11 | Unified app-wide backup, restore, import and export | Planned |
 | NATIVE-12 | Life, trading, risk and behavior analytics/reports | Planned |
 | NATIVE-13 | Security, accessibility, performance and quality assurance | Planned |
@@ -205,9 +205,9 @@ Before Native activation, the project requires explicit Notification Access cons
 | [Design system](docs/DESIGN_SYSTEM.md) | Visual tokens, RTL and UI guidance |
 | [Build & test](docs/BUILD_AND_TEST.md) | Local and CI validation instructions |
 | [Changelog](CHANGELOG.md) | Version and milestone history |
-| [Support & donations](DONATE.md) | Optional support channels and TRON address |
-| [Project plan entry point](Plan.md) | Root-level pointer to the detailed execution plan |
-| [Reading guide](Reading.md) | Recommended contributor and user reading order |
+| [Support & donations](docs/community/DONATE.md) | Optional support channels and TRON address |
+| [Project plan entry point](docs/PLAN.md) | Root-level pointer to the detailed execution plan |
+| [Reading guide](docs/GETTING_STARTED.md) | Recommended contributor and user reading order |
 | [Documentation index](docs/README.md) | Full user, developer and repository guides |
 | [Brand guide](docs/BRAND.md) | Product identity and visual system |
 | [Routine planner](docs/ROUTINE-PLANNER.md) | Planning inputs and current schedule boundaries |
@@ -265,7 +265,7 @@ Life & Trading Assistant is free to use. Donations are **optional** and do not u
 TEVuoZ7574341zbc8pc5jrrBrgqGGMys5q
 ```
 
-[💝 Full donation details](DONATE.md) · [Telegram support](https://t.me/Kian_irani_t)
+[💝 Full donation details](docs/community/DONATE.md) · [Telegram support](https://t.me/Kian_irani_t)
 
 > **Transfer safety:** use the TRON network and TRC20 only. Verify the complete address and network in your wallet before confirming. Blockchain transfers are generally irreversible; send only what you can comfortably afford. This is a voluntary donation, not a purchase, investment or promise of return.
 

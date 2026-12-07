@@ -1,41 +1,34 @@
 # Agent guide
 
-Project: Persian-first, RTL, local-first native Android app built with Kotlin and Compose. Core scope: trading journal, routine/planner, checklists, read-only MT5 logging, health, sport, study and backup. Legacy WebView/JS is reference-only; do not build new product features there.
+This is the only repository-root agent instruction file. Long-form policy lives in [docs/governance/MASTER_PROJECT_INSTRUCTIONS.md](docs/governance/MASTER_PROJECT_INSTRUCTIONS.md).
 
-## Session start
-- On `continue`, read only `AGENTS.md` and `docs/STATUS.md`, then resume from **Next step**.
-- Verify live `main`, active branch, open PRs and latest relevant Actions before editing.
-- Read other docs/source only when required by the active task.
-
-## Autonomy
-- Do not ask routine questions. Choose the simpler established option and record consequential decisions in STATUS.
-- Owner-only actions (secrets, phone QA, GitHub Admin settings, external downloads) go to Needs-User; continue independent work.
-- At most one milestone per session. Never imply work continued after a disconnect.
+## Start and source of truth
+1. Read this file and [docs/STATUS.md](docs/STATUS.md).
+2. Read the relevant skill in `.github/skills/` before using its workflow.
+3. Use [docs/PLAN.md](docs/PLAN.md) for executable tasks and [docs/MASTER_ROADMAP.md](docs/MASTER_ROADMAP.md) for scope and sequencing.
+4. Source code, tests, generated schemas and exact-head GitHub Actions are evidence. Old handoffs are historical, not current state.
+5. After a disconnect, resume only from the latest committed branch/PR checkpoint. Never claim background work continued.
 
 ## Workflow
-- One topic branch and one PR per milestone; use coherent commits.
-- No docs-only PRs. Do not put commit SHAs or Actions run IDs in operational docs.
-- Update `docs/STATUS.md` once at milestone end in the same PR.
-- Review imports, nullability, Android APIs, dependency versions and generated artifacts before pushing.
-- On CI failure, inspect the failed job/step/log, identify the root cause, make one targeted fix and retry at most twice per error. If logs are unavailable, record Needs-User and continue independent work.
-- Test real logic and validate generated files before build tools consume them. Never hand-edit generated Room schema JSON; regenerate it and review the diff.
-- No demo-only screens or inert buttons in the main app.
+- Use a short-lived topic branch from latest verified `main`; one coherent milestone per PR. Never commit directly to `main`, force-push, or overwrite owner work.
+- Plan each task with scope, acceptance criteria, files and validation. Commit completed slices and keep the handoff in `docs/STATUS.md`.
+- Inspect the exact failed job, step and log before fixing CI. Queued or skipped checks are not passes.
+- Preserve user data. Every Room schema change needs a generated snapshot, migration and migration test. Never hand-edit Room schema JSON.
+- Keep documentation aligned with code; avoid new documents unless a code/governance change requires one.
+- Do not put commit SHAs or Actions run IDs in long-lived plan text except dated current-status checkpoints.
 
-## Hard rules
-- No automated trading or broker credentials.
-- No `INTERNET` permission; data stays on-device.
-- No secrets in code; no force-push.
-- Preserve user data; schema changes require reviewed migrations and backup/restore coverage.
-- Debug builds must not depend on release-signing secrets.
+## Product and security constraints
+- Native Android target: Kotlin, Jetpack Compose, Room and DataStore. No new WebView/HTML features; legacy runtime remains only until NATIVE-14.
+- Offline-first/local-only: no `INTERNET` permission, analytics, tracking, accounts, cloud SDKs or network-dependent market data.
+- MT5 is read-only and opt-in. Never store broker credentials or place, modify or close orders. Keep NotificationListener disabled until the complete consent/privacy path is enforced.
+- Never invent account balances, contract sizes, lot sizes or monetary position sizing. Keep sizing disabled until valid account and instrument metadata exist.
+- Explain permissions before requesting them; exact-alarm fallback and battery restrictions must be visible.
+- Every user-visible string belongs in localized Android resources (fa/en). Keep RTL, LTR financial values and accessibility in scope.
+- Bundle SIL OFL fonts locally: Vazirmatn for Persian and Inter for Latin; include licenses and in-app attribution.
+- Do not claim device QA, production readiness, Native public release or real screenshots without evidence.
 
-## Defaults
-- Room 2.8.x with KSP 2.3.x, DataStore, ViewModel/StateFlow, coroutines and kotlinx-serialization.
-- Manual DI through AppContainer; no Hilt, Retrofit or Firebase.
-- Dark theme, edge-to-edge, navy window background, Persian strings in `strings.xml`, vector icons.
-- Bundle Vazirmatn only when a redistributable font file is available; otherwise document system-sans fallback.
-- Store timestamps in UTC; default display timezone Asia/Tehran; centralize formatting in DateFormatter; isolate symbols/prices as LTR.
-- Risk settings remain unset until entered by the user. Risk calculations stay disabled until then; never invent risk values.
+## Root and docs layout
+See [docs/STRUCTURE.md](docs/STRUCTURE.md). Keep root limited to platform-required build/runtime files, GitHub configuration, bilingual primary README, standard legal/community entry points and this AGENTS file. Plans, policies, guides, release notes and operational records belong under `docs/`.
 
-## Session end
-- Update only `docs/STATUS.md`: completed work, missing items, Needs-User and one exact next step.
-- Report to the user in no more than five concise lines.
+## Session handoff
+At session end update `docs/STATUS.md` with completed work, exact branch/PR state, checks/failures, unverified items, Needs-User and one precise next action. Update `docs/PLAN.md` and `docs/MASTER_ROADMAP.md` when scope or sequencing changes. Report only committed and verified work.

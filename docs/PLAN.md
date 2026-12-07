@@ -1,6 +1,8 @@
+> **Current execution note (2026-12-07):** UX-00…UX-07 are scheduled before NATIVE-10…15. The active PR is [#91](https://github.com/kian-irani/trader-apk-project/pull/91). Initial exact-head Android Lint found an API-26 compatibility error for `windowLightNavigationBar`; the fix and root/documentation cleanup must be verified by a fresh exact-head CI run. See [STATUS.md](STATUS.md) for the single live status snapshot.
+
 # برنامه اجرایی و وضعیت تسک‌ها
 
-> **وضعیت مرجع — 2026-12-07:** شاخه `main` روی `d3e9db5c50589deeba93f6abf904a8c35d70040f` است. NATIVE-01 تا NATIVE-09 ادغام شده‌اند؛ NATIVE-09 از طریق PR #75 ادغام شده و CI run 47815404603 و CodeQL run 47815404631 روی main موفق‌اند. تسک بعدی NATIVE-10 است. NATIVE-11 تا NATIVE-15 باز هستند. هنوز Native Preview عمومی، APK امضاشده تولیدی یا QA گوشی واقعی تأیید نشده است. موقعیت‌یابی پولی/حجم پوزیشن تا ورود موجودی حساب و مشخصات قراردادی نماد غیرفعال می‌ماند. جزئیات و شواهد در [STATUS.md](STATUS.md) و بخش «Authoritative snapshot» در انتهای این فایل آمده‌اند. دست‌نوشته‌ها و handoffهای قدیمی‌تر فقط تاریخچه‌اند و در تعارض با این Snapshot معتبر نیستند.
+> **وضعیت مرجع — 2026-12-07:** شاخه مرجع `main` روی `e9f658b4bf8c9f2ad73ddcaa8f381bba480c47a9` است. NATIVE-01 تا NATIVE-09 ادغام شده‌اند؛ NATIVE-09 از طریق PR #75 ادغام شده و CI run 47815404603 و CodeQL run 47815404631 روی main موفق‌اند. تسک فعال UX-00 است؛ NATIVE-10 پس از UX و دروازه‌های ایمنی ادامه می‌یابد. NATIVE-11 تا NATIVE-15 باز هستند. هنوز Native Preview عمومی، APK امضاشده تولیدی یا QA گوشی واقعی تأیید نشده است. موقعیت‌یابی پولی/حجم پوزیشن تا ورود موجودی حساب و مشخصات قراردادی نماد غیرفعال می‌ماند. جزئیات و شواهد در [STATUS.md](STATUS.md) و بخش «Authoritative snapshot» در انتهای این فایل آمده‌اند. دست‌نوشته‌ها و handoffهای قدیمی‌تر فقط تاریخچه‌اند و در تعارض با این Snapshot معتبر نیستند.
 
 ## تصمیم قطعی محصول — 2026-12-06
 
@@ -1128,3 +1130,30 @@ Older checkpoint/handoff entries in this file are retained as historical audit r
 - **Validation required on final PR head:** run link-check, actionlint/workflow consistency, CI and CodeQL. Inspect the Pages workflow; verify it copies shared SVG assets into the deploy artifact. Browser/device rendering and Lighthouse have not yet been executed in this session.
 - **Owner actions:** enable GitHub Pages with GitHub Actions, enable Discussions, apply repository description/topics/homepage after deployment, upload a PNG/JPG export of `assets/social-preview.svg`, and publish the additive profile README snippet in `docs/PROFILE-README-SNIPPET.md`.
 - **Next step after merge:** verify main CI and Pages deployment; continue NATIVE-10 from latest verified main.
+
+
+## UX redesign workstream — owner-approved master brief (2026-12-07)
+
+This workstream is scheduled before NATIVE-10…15 by explicit owner direction. Existing NATIVE milestone definitions and acceptance criteria remain unchanged; their execution is rescheduled behind UX-00…UX-07. Source and exact-head CI remain the evidence for completion.
+
+- [ ] **UX-00 — Audit & foundations (P0):** audit findings; SplashScreen + Material 3 DayNight window theme; localized app label; bundle Vazirmatn/Inter and SIL OFL licenses; screenshot-test infrastructure; legacy-theme regression test and lint rules.
+- [ ] **UX-01 — Design system + UI Gallery (P0):** Light/Dark/AMOLED tokens, contrast tests, typography, formatters, shared components, motion and debug Gallery.
+- [ ] **UX-02 — Module registry + native Settings (P0):** typed module registry/dependencies, hide-not-delete behavior, typed DataStore settings registry, instant apply, search and permission attention state; verify Settings route and close #47.
+- [ ] **UX-03 — Splash/onboarding/permissions/MT helper (P1):** skippable visual onboarding, auto-detected defaults, consent explanations and fail-closed MT helper.
+- [ ] **UX-04 — Dashboard/navigation (P1):** generated navigation and reorderable bento dashboard from enabled modules.
+- [ ] **UX-05 — Trade entry/Journal/Analytics UI (P1):** picker/keypad-driven trade entry, journal cards and accessible visual analytics.
+- [ ] **UX-06 — Planner and lifestyle modules (P1):** 24-hour ring/timeline and polished routines, habits, health, sport and study flows.
+- [ ] **UX-07 — Accessibility/RTL/performance/visual QA (P1):** font-scale matrix, bidi formatting, motion settings, real Roborazzi renders and README replacement.
+- [ ] **NATIVE-10…NATIVE-15:** retain existing acceptance criteria; resume after UX work, with P3/P4/P9/P14 and unified backup safety gates before any public Native preview.
+
+### UX-00 checkpoint
+
+- [x] Verify repository facts against main source and current GitHub state.
+- [x] Add source-based UX debt audit and record P1…P16 review findings.
+- [x] Replace legacy launcher theme with SplashScreen + Material 3 DayNight and edge-to-edge setup.
+- [x] Localize launcher app label in English and Persian.
+- [ ] Bundle Vazirmatn + Inter font binaries and OFL license texts.
+- [ ] Add JVM Compose screenshot renderer and initial baseline renders.
+- [ ] Add HardcodedText lint error and static-analysis/architecture gates.
+- [ ] Pass exact-head CI, merge PR, verify main and publish no preview until safety gates pass.
+
