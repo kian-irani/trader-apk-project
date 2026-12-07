@@ -1,9 +1,9 @@
 # Project status
 
-**Last integrated implementation SHA:** `78892d7d47df5f5bab1ee2d56556a7b49da6145c`  
+**Last integrated implementation SHA:** `eed383536924105e950590601306472203516675`  
 **Canonical integration branch:** `main`  
-**Last verified post-merge SHA:** `78892d7d47df5f5bab1ee2d56556a7b49da6145c`  
-**Active implementation PR:** none
+**Last verified post-merge SHA:** `eed383536924105e950590601306472203516675` (PR #101; post-merge CI and CodeQL were in progress at handoff)  
+**Active implementation PR:** UX-01 branch `ux/ux-01-semantic-design-system-current` (PR not yet opened)
 
 > This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
 
@@ -34,7 +34,7 @@ UX-00…UX-07 are sequenced before NATIVE-10…15. Existing NATIVE definitions a
 
 | Milestone | Status | Scope |
 |---|---|---|
-| UX-00 | IN PROGRESS — PRs #91/#92/#93/#95/#96/#97 merged | Source audit, native window/splash foundation, root/docs cleanup, licensed local fonts, Compose screenshot capture, HardcodedText lint error, architecture dependency gate and protected broadcast validation are integrated. Committed golden PNG baselines/diff verification and final visual QA remain open. |
+| UX-00 | IN PROGRESS — PRs #91/#92/#93/#95/#96/#97/#98/#99/#101 merged | Source audit, native window/splash foundation, licensed local fonts, screenshot capture, HardcodedText lint, architecture gate and protected broadcast validation are integrated. Two committed Roborazzi PNG baselines and CI pixel-diff verification are now integrated by PR #101; final visual QA remains open. |
 | UX-01 | NEXT | Semantic Light/Dark/AMOLED design system, typography, formatters, shared components, motion and UI Gallery |
 | UX-02 | OPEN | Module registry, dependency handling, typed settings registry and native searchable Settings |
 | UX-03 | OPEN | Splash, skippable onboarding, permissions center and fail-closed MT helper |
@@ -70,7 +70,7 @@ PR #97 exact-head checks passed:
 
 Post-merge Android CI [47867311858](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311858) and CodeQL [47867311908](https://github.com/kian-irani/trader-apk-project/actions/runs/47867311908) on main SHA `78892d7d47df5f5bab1ee2d56556a7b49da6145c` both passed.
 
-## Remaining UX-00 acceptance
+## UX-00 screenshot baseline delivery — PR #101\n\n- Two reviewed Native Compose PNG baselines are committed under `app/src/screenshots/`.\n- Android CI, Build and Preview now pass `-Proborazzi.test.verify=true`; workflow consistency validation enforces this flag.\n- Dedicated baseline-recording workflow is restricted to `ux/ux-00-golden-baselines`.\n- PR #101 exact-head CI [47870411619](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411619), CodeQL [47870411635](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411635), documentation links [47870411770](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411770), Dependency Review [47870411845](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411845) and artwork export [47870411547](https://github.com/kian-irani/trader-apk-project/actions/runs/47870411547) passed.\n- Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246836) and CodeQL [47871246826](https://github.com/kian-irani/trader-apk-project/actions/runs/47871246826) were in progress at last observation; refresh before declaring main verification complete.\n\n## Remaining UX-00 acceptance
 
 - Commit reviewed golden PNG baselines for onboarding/light and Settings/dark; enable deterministic pixel-diff verification in CI only after those files are committed.
 - Complete visual QA for RTL, font scaling, system bars, light/dark/AMOLED modes, accessibility and edge cases.
