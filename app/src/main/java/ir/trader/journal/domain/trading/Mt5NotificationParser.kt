@@ -28,12 +28,12 @@ data class Mt5NotificationEvent(
 
 object Mt5NotificationParser {
     private val header = Regex(
-        """^\\s*'(?<account>\\d+)'\\s*:\\s*(?<kind>order|deal)\\s*#(?<ticket>\\d+)\\s+(?<side>buy|sell)\\s+(?<volume>\\d+(?:\\.\\d+)?)\\s+(?<symbol>[A-Za-z0-9._-]{1,16})\\s+at\\s+(?<price>\\d+(?:\\.\\d+)?)(?<tail>.*)$""",
+        """^\s*'(?<account>\d+)'\s*:\s*(?<kind>order|deal)\s*#(?<ticket>\d+)\s+(?<side>buy|sell)\s+(?<volume>\d+(?:\.\d+)?)\s+(?<symbol>[A-Za-z0-9._-]{1,16})\s+at\s+(?<price>\d+(?:\.\d+)?)(?<tail>.*)$""",
         RegexOption.IGNORE_CASE,
     )
-    private val sl = Regex("""(?:^|\\s)sl:\\s*(-?\\d+(?:\\.\\d+)?)""", RegexOption.IGNORE_CASE)
-    private val tp = Regex("""(?:^|\\s)tp:\\s*(-?\\d+(?:\\.\\d+)?)""", RegexOption.IGNORE_CASE)
-    private val profit = Regex("""(?:^|\\s)profit:\\s*(-?\\d+(?:\\.\\d+)?)(?:\\s*([A-Za-z]{3,8}))?""", RegexOption.IGNORE_CASE)
+    private val sl = Regex("""(?:^|\s)sl:\s*(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
+    private val tp = Regex("""(?:^|\s)tp:\s*(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
+    private val profit = Regex("""(?:^|\s)profit:\s*(-?\d+(?:\.\d+)?)(?:\s*([A-Za-z]{3,8}))?""", RegexOption.IGNORE_CASE)
 
     fun parse(text: String, postedAtEpochMillis: Long): Mt5NotificationEvent? {
         if (text.isBlank() || postedAtEpochMillis <= 0L) return null
@@ -93,7 +93,7 @@ object Mt5NotificationParser {
      * optional values cannot silently become missing data.
      */
     private fun optionalNumber(tail: String, name: String, pattern: Regex): Double? {
-        val marker = Regex("""(?:^|\\s)$name:""", RegexOption.IGNORE_CASE)
+        val marker = Regex("""(?:^|\s)$name:""", RegexOption.IGNORE_CASE)
         val matches = pattern.findAll(tail).toList()
         val present = marker.containsMatchIn(tail)
         if (!present) return null
