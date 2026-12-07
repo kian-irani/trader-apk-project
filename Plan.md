@@ -17,3 +17,10 @@ The canonical, detailed execution plan is maintained in [docs/PLAN.md](docs/PLAN
 - [Feature inventory](docs/FEATURES.md)
 
 Do not treat this summary as a replacement for the detailed task plan or as evidence that planned work has shipped.
+
+
+## Flagship 2026 requirements
+
+- Product requirements and Phases 0–8: docs/PRODUCT_REQUIREMENTS_2026.md
+- Build quality gates and failure analysis: docs/BUILD_AND_TEST.md
+- Decision log: docs/DECISIONS.md

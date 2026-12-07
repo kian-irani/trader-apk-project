@@ -1128,3 +1128,91 @@ Older checkpoint/handoff entries in this file are retained as historical audit r
 - **Validation required on final PR head:** run link-check, actionlint/workflow consistency, CI and CodeQL. Inspect the Pages workflow; verify it copies shared SVG assets into the deploy artifact. Browser/device rendering and Lighthouse have not yet been executed in this session.
 - **Owner actions:** enable GitHub Pages with GitHub Actions, enable Discussions, apply repository description/topics/homepage after deployment, upload a PNG/JPG export of `assets/social-preview.svg`, and publish the additive profile README snippet in `docs/PROFILE-README-SNIPPET.md`.
 - **Next step after merge:** verify main CI and Pages deployment; continue NATIVE-10 from latest verified main.
+
+
+---
+
+## الحاقیه اجرایی محصول Flagship 2026 و کیفیت ساخت — 2026-12-07
+
+مشخصات محصول و معیارهای پذیرش در docs/PRODUCT_REQUIREMENTS_2026.md ثبت شده‌اند. تصمیم‌های معماری در docs/DECISIONS.md و گیت‌های Build در docs/BUILD_AND_TEST.md نگهداری می‌شوند.
+
+### گیت‌های اجباری کیفیت ساخت
+- [ ] BUILD-01 — سازگاری Java/Kotlin: پیش از تغییر یا حذف کلاس، تمام ارجاعات، مصرف‌کنندگان، Manifest، Receiverها و Bridgeها بررسی شوند.
+- [ ] BUILD-02 — Preflight: اعتبارسنجی schema/privacy/manifest، سپس compileDebugKotlin و compileDebugJavaWithJavac، تست‌های مرتبط، lintDebug و assembleDebug.
+- [ ] BUILD-03 — CI فقط برای SHA دقیق PR معتبر است؛ stale/cancelled/pending هرگز PASS نیست.
+- [ ] BUILD-04 — JDK/Gradle/AGP/Kotlin/Compose/SDK pin و سازگار؛ ارتقا فقط در تسک مستقل.
+- [ ] BUILD-05 — تغییرات مرتبط در یک commit منسجم روی topic branch؛ از commitهای پراکنده و اجرای CI تکراری پرهیز شود.
+- [ ] BUILD-06 — تغییرات داده/سرویس تست Repository، Room Migration، API compatibility و Manifest داشته باشند.
+- [ ] BUILD-07 — ادغام فقط با CI سبز روی head فعلی، بررسی diff و نبود حذف ناخواسته؛ پس از ادغام CI روی main تأیید شود.
+- [ ] BUILD-08 — هر شکست با لاگ، علت مستقیم/فرایندی، اصلاح، تست پیشگیرانه و Run ID در CI_FAILURE_ANALYSIS ثبت شود.
+
+### فاز 0 — ممیزی و تثبیت زیرساخت
+- [ ] FLAG-00-01 ممیزی کامل Repository، Gradle، Manifest، Room schemas، Plan/Reading/AGENTS و نقاط ورود Runtime؛ ثبت docs/AUDIT.md.
+- [ ] FLAG-00-02 تثبیت CI، formatter/lint، workflow consistency، Room schema validation و گزارش Artifactها.
+- [ ] FLAG-00-03 ثبت baseline واقعی Build/Tests، نسخه Toolchain و زمان Build.
+
+### فاز 1 — Design System و UI Gallery
+- [ ] FLAG-01-01 توکن‌های Light/Dark/AMOLED، رنگ معنایی، تایپوگرافی فارسی/لاتین، grid و WCAG AA.
+- [ ] FLAG-01-02 کتابخانه کامپوننت Compose Material 3 و حالت‌های Loading/Empty/Error/Offline.
+- [ ] FLAG-01-03 UI Gallery در Debug و تست Preview/Screenshot برای FA/EN و تم‌ها.
+- [ ] FLAG-01-04 لوگو، آیکون Adaptive/Monochrome و تصویرسازی برداری اختصاصی.
+
+### فاز 2 — Settings و Feature Module Registry
+- [ ] FLAG-02-01 تنظیمات typed/versioned در DataStore، جست‌وجو، Reset section، Undo و اعمال فوری.
+- [ ] FLAG-02-02 Registry ماژول با dependency، permission، navigation، widget، worker و channel metadata.
+- [ ] FLAG-02-03 خاموش‌کردن ماژول، حذف UI/worker/reminder مربوط و حفظ داده برای فعال‌سازی مجدد.
+- [ ] FLAG-02-04 Navigation تطبیقی حداکثر ۵ مقصد اصلی، More hub، reorder و pin/unpin.
+
+### فاز 3 — Onboarding و Permission Center
+- [ ] FLAG-03-01 Splash/Welcome بومی و onboarding قابل Skip زیر ۹۰ ثانیه.
+- [ ] FLAG-03-02 زبان/منطقه/تقویم/اعداد، preset ماژول‌ها، پروفایل ترید و ریتم روزانه بصری.
+- [ ] FLAG-03-03 راهنمای مجوزها با توضیح قبل از درخواست، وضعیت زنده و راهنمای OEM.
+- [ ] FLAG-03-04 Setup meter، ویرایش انتخاب‌ها در Settings، coach marks و What's New.
+
+### فاز 4 — بازطراحی هسته محصول
+- [ ] FLAG-04-01 Dashboard شخصی با برنامه امروز، نشست بعدی، Equity/PnL، نظم، اهداف و Smart cards.
+- [ ] FLAG-04-02 Journal و Trade Entry با picker/slider/keypad، auto-fill، undo و validation.
+- [ ] FLAG-04-03 Analytics با equity، expectancy، drawdown، R، heatmap و export.
+- [ ] FLAG-04-04 CRUD معامله، tag، emotion، screenshot و filter با تست.
+
+### فاز 5 — ماژول‌های مستقل زندگی و ترید
+- [ ] FLAG-05-01 Routine Planner و scheduler محدودیت‌محور، conflict resolution و auto-reschedule.
+- [ ] FLAG-05-02 Goals، Rules & Discipline، Checklist و Habits.
+- [ ] FLAG-05-03 Health/Sleep/Hydration/Workout؛ Health Connect اختیاری و حداقل‌دسترسی.
+- [ ] FLAG-05-04 Study/Learning/Pomodoro، Watchlist/Price Alerts و Notification Hub.
+- [ ] FLAG-05-05 Screenshots Vault و Backup/Sync با حفظ local-first.
+- [ ] FLAG-05-06 تست Registry و dependency؛ خاموش‌کردن ماژول داده را حذف نکند.
+
+### فاز 6 — موتورهای هوشمند و Import
+- [ ] FLAG-06-01 Parser pluggable برای MT4/MT5، چندزبانه، confidence score، dedup، corpus و diagnostics امن.
+- [ ] FLAG-06-02 رضایت MT5، lifecycle/revocation، queue و review/edit/discard؛ فقط read-only.
+- [ ] FLAG-06-03 Insights محلی rule-based با شواهد و اقدام قابل رد.
+- [ ] FLAG-06-04 Planner/Alert engines، Doze/OEM handling، quiet hours و snooze.
+- [ ] FLAG-06-05 CSV/HTML import برای MT4/MT5 با auto mapping، preview، validation و rollback.
+- [ ] FLAG-06-06 Backup رمزنگاری‌شده و migration/corruption/round-trip tests.
+
+### فاز 7 — Motion، Accessibility، Performance و Adaptive UI
+- [ ] FLAG-07-01 Motion system با Reduce Motion و spring/stagger/number transitions.
+- [ ] FLAG-07-02 RTL/LTR، TalkBack، font scaling، color-blind palette و touch target حداقل 48dp.
+- [ ] FLAG-07-03 Macrobenchmark، baseline profiles، cold start، StrictMode، memory و ANR audit.
+- [ ] FLAG-07-04 Phone/foldable/tablet/desktop adaptive UI، keyboard/mouse و drag/drop import.
+- [ ] FLAG-07-05 Home widgets، shortcuts، Quick Settings tile و rich notifications.
+
+### فاز 8 — Release و پذیرش نهایی
+- [ ] FLAG-08-01 Unit/DB/migration/Compose UI/screenshot tests در تم‌ها و زبان‌ها.
+- [ ] FLAG-08-02 Release build، R8، license/security review و privacy audit.
+- [ ] FLAG-08-03 تست نصب/ارتقا/Backup Restore روی emulator و دستگاه واقعی در صورت دسترسی.
+- [ ] FLAG-08-04 README/docs/Store listing/screenshots/changelog دوزبانه.
+- [ ] FLAG-08-05 Tag و APK با SHA-256، commit، CI Run و گزارش محدودیت‌ها.
+
+### وضعیت جاری NATIVE-10
+- [x] علت Run 47841126515 شناسایی شد: حذف MtListener.java درحالی‌که MainActivity.java و Alarms.java به MtListener.prefs(Context) وابسته‌اند.
+- [ ] NATIVE-10-FIX-01 بازگرداندن Java compatibility class و انتقال Listener جدید به Mt5NotificationListenerService.
+- [ ] NATIVE-10-FIX-02 تست محافظ سازگاری API قدیمی تا زمان حذف WebView در NATIVE-14.
+- [ ] NATIVE-10-FIX-03 اجرای Android CI و CodeQL روی SHA اصلاح‌شده.
+- [ ] NATIVE-10-UI-01 صف بازبینی MT5 با مشاهده، اصلاح، تأیید و حذف؛ بدون ذخیره متن خام.
+- [ ] NATIVE-10-CONSENT-01 رضایت مستقل داخل برنامه، مجوز سیستم، لغو/بازگشت و تست fail-closed.
+- [ ] NATIVE-10-CORPUS-01 corpus اعلان‌های چندزبانه، confidence scoring و جلوگیری از false positive.
+
+### معیار Done مشترک
+فاز فقط با تست مرتبط و رگرسیون سبز، lintDebug و assembleDebug موفق روی همان SHA، Migration و حفظ داده اثبات‌شده، بررسی UI/RTL/Accessibility، مستندات همگام و CI سبز روی main پس از merge تکمیل است.

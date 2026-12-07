@@ -20,7 +20,7 @@ import java.security.MessageDigest
  * independent in-app consent flag is checked again for every notification. No raw text,
  * broker credentials, or order/position commands are persisted or executed.
  */
-class MtListener : NotificationListenerService() {
+class Mt5NotificationListenerService : NotificationListenerService() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private lateinit var container: TraderAppContainer
 

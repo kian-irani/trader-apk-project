@@ -451,3 +451,25 @@ Local Gradle execution was unavailable in the current container because outbound
 - Artifacts: unit-test report 16002268785; lint report 16001839759; Debug APK 16002248893.
 - Initial run 47685547056 failed one Compose assertion because the test expected a different Checklist semantics tag. The tag was corrected on the PR branch; the rerun above passed.
 - These results apply to the stated code SHA. Documentation updates trigger a new run; merge only after the final documentation-inclusive PR head passes. Physical-device QA is not included.
+
+
+## Mandatory pre-merge build gate (2026-12-07)
+
+A green status is valid only for the exact current PR head SHA. Cancelled, pending, skipped, or stale-SHA runs are not passes.
+
+1. Read the full failure log for every failed job before changing code or retrying.
+2. Run static/schema/privacy/manifest compatibility preflight.
+3. Run ./gradlew --no-daemon :app:compileDebugKotlin :app:compileDebugJavaWithJavac.
+4. Run relevant unit and Room migration tests.
+5. Run ./gradlew --no-daemon lintDebug assembleDebug.
+6. Inspect the complete PR diff for accidental deletes, Java/Kotlin API breaks, manifest drift, schema changes, generated files and data-loss risk.
+7. Wait for Android CI, legacy/workflow validation, CodeQL and dependency review on the same SHA.
+8. After merge, verify main CI and security workflow on the merge commit.
+
+### Build incident — 2026-12-07 / Run 47841126515
+- Failed task: :app:compileDebugJavaWithJavac.
+- Direct cause: MtListener.prefs(Context) no longer existed after Java class replacement with Kotlin service.
+- Call sites: MainActivity.java:139,165; Alarms.java:31,85.
+- Process cause: class-level replacement was not preceded by a full call-site/interop audit; compile was deferred to remote CI.
+- Corrective action: restore Java compatibility class; move new implementation to a distinctly named Kotlin service; keep MT5 listener disabled until consent/review UX; add compatibility regression guard.
+- Prevention: BUILD-01..08 and FLAG-00 tasks in docs/PLAN.md.
