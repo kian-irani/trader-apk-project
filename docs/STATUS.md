@@ -1,12 +1,14 @@
 # Project status
 
-**Current main SHA:** `4293a637b0ab182fbab35b2bde1765c1125f70c0`  
+**Current main SHA:** `13950048a744cd26914b90f3cb9adb1c78496f55`  
 **Canonical integration branch:** `main`  
-**Latest integration:** PR [#136](https://github.com/kian-irani/trader-apk-project/pull/136) merged successfully; it adds explicit user-confirmed import of reviewed MT5 events into open/closed TradeRecords through a single Room transaction.  
-**NATIVE-10:** PRs [#127](https://github.com/kian-irani/trader-apk-project/pull/127), [#130](https://github.com/kian-irani/trader-apk-project/pull/130) and [#136](https://github.com/kian-irani/trader-apk-project/pull/136) are integrated. Native NotificationListenerService, in-app consent, Android notification-access status/settings, exact MT4/MT5 package filtering, Room inbox, pending review/edit/discard, reviewed history and explicit open/close TradeRecord import are present. Remaining: permission grant/revocation/process-restart end-to-end coverage and physical-device verification.  
-**NATIVE-11:** PRs [#131](https://github.com/kian-irani/trader-apk-project/pull/131), [#132](https://github.com/kian-irani/trader-apk-project/pull/132) and [#133](https://github.com/kian-irani/trader-apk-project/pull/133) are integrated. PR [#137](https://github.com/kian-irani/trader-apk-project/pull/137) is open with full-app Room + DataStore orchestration, encrypted backup, validation, restore preview model and runtime compensation. It is not yet accepted as complete: exact-head checks, SAF import/export, durable crash-recovery journal, user-facing restore preview/flow and device QA remain.  
-**PR #136 exact-head checks:** Android CI [47918329292](https://github.com/kian-irani/trader-apk-project/actions/runs/47918329292) and CodeQL [47918329312](https://github.com/kian-irani/trader-apk-project/actions/runs/47918329312) passed. These runs are associated with the merged head SHA above.  
-**Latest Native preview:** [v0.7.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.2), unsigned Debug APK for testing only; source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`.
+**Latest integration:** PR [#139](https://github.com/kian-irani/trader-apk-project/pull/139) merged successfully; it adds regression coverage for Android notification-listener access and persistent in-app MT5 consent.  
+**NATIVE-10:** PRs [#127](https://github.com/kian-irani/trader-apk-project/pull/127), [#130](https://github.com/kian-irani/trader-apk-project/pull/130), [#136](https://github.com/kian-irani/trader-apk-project/pull/136) and [#139](https://github.com/kian-irani/trader-apk-project/pull/139) are integrated. Native NotificationListenerService, independent Android access + in-app consent gates, exact MT4/MT5 package filtering, Room inbox, pending review/edit/discard, reviewed history and explicit open/close TradeRecord import are present. Robolectric tests cover exact component matching, grant/revocation state, Settings navigation and consent persistence/revocation across repository recreation. System-level permission lifecycle and physical-device verification remain open.  
+**NATIVE-11:** PRs [#131](https://github.com/kian-irani/trader-apk-project/pull/131), [#132](https://github.com/kian-irani/trader-apk-project/pull/132) and [#133](https://github.com/kian-irani/trader-apk-project/pull/133) are integrated. PR [#137](https://github.com/kian-irani/trader-apk-project/pull/137) is open with full-app Room + DataStore orchestration, encrypted backup, validation, restore preview model and runtime compensation. The branch is synchronized with main at merge commit `67d8fc2c2ce9b4ace4e313c8bc3df0e6c7ebf84c`; exact-head CI is running/not yet verified. SAF import/export, durable crash-recovery journal, user-facing restore preview/flow and device QA remain.  
+**PR #139 exact-head checks:** Android CI [47922086591](https://github.com/kian-irani/trader-apk-project/actions/runs/47922086591), CodeQL [47922086602](https://github.com/kian-irani/trader-apk-project/actions/runs/47922086602), documentation links [47922086637](https://github.com/kian-irani/trader-apk-project/actions/runs/47922086637), Dependency Review [47922086589](https://github.com/kian-irani/trader-apk-project/actions/runs/47922086589) and artwork export [47922086771](https://github.com/kian-irani/trader-apk-project/actions/runs/47922086771) passed. Post-merge main CodeQL [47923078431](https://github.com/kian-irani/trader-apk-project/actions/runs/47923078431) and documentation links [47923078517](https://github.com/kian-irani/trader-apk-project/actions/runs/47923078517) were in progress at last check.  
+**Latest limited Native preview:** [v0.7.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.2) is a PHASE 07 Wellness-only unsigned Debug APK, not a full-product Native preview; source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`.
+
+> Current implementation status is evidence-based. Historical checkpoints later in this file are not the current status unless explicitly restated here.
 
 > Current implementation status is evidence-based. Historical checkpoints later in this file are not the current status unless explicitly restated here.
 
@@ -17,15 +19,15 @@
 - Local/offline-first; no INTERNET permission, accounts, tracking, analytics or cloud SDKs.
 - MT5 is read-only and opt-in. No broker credentials and no order placement, modification or closing.
 - Monetary position sizing remains disabled until valid account and instrument contract metadata exist.
-- No Native public preview, production-signed APK, Play Store release or physical-device QA is claimed.
+- Only a limited PHASE 07 Wellness Native Debug preview is published; no full-product Native preview, production-signed APK, Play Store release or physical-device QA is claimed.
 
 ## Native milestones
 
 | Milestone | Status | Evidence / boundary |
 |---|---|---|
 | NATIVE-01…09 | DONE / integrated | NATIVE-09 merged through PR #75 |
-| NATIVE-10 | PARTIAL — PRs #127 and #130 merged | Native listener, in-app consent, Android access status, exact package filtering, structured Room inbox, review/edit/discard UI and reviewed history integrated; user-confirmed TradeRecord import, E2E permission/revocation and physical-device QA remain open |
-| NATIVE-11 | PARTIAL — PRs #131–#133 merged | Reminder DataStore snapshots, all-15-table Room snapshot/transactional restore, versioned full-app JSON codec and AES-GCM/PBKDF2 codec integration are merged; SAF IO, restore preview, cross-store orchestration/rollback and device QA remain open |
+| NATIVE-10 | PARTIAL — PRs #127, #130, #136 and #139 merged | Listener, independent consent gates, structured inbox, review/edit/discard, history and user-confirmed trade import integrated; Robolectric permission/consent lifecycle tests pass; system E2E and physical-device QA remain open |
+| NATIVE-11 | PARTIAL — PRs #131–#133 merged; PR #137 open | Room/DataStore snapshots, versioned encrypted codec and cross-store restore orchestration/preview model; exact-head checks, SAF, durable crash recovery, user-facing restore flow and device QA remain open |
 | NATIVE-12 | PARTIAL — PR #116 merged | Deterministic trade analytics and unit tests are integrated; complete life/trading report coverage, UX acceptance and account/currency scoping remain open |
 | NATIVE-13 | OPEN | Security, accessibility, performance and device QA |
 | NATIVE-14 | OPEN | Retire WebView/runtime only after Native parity |
