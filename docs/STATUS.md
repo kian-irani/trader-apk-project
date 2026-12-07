@@ -2,7 +2,7 @@
 
 **Last verified:** 2026-12-07  
 **Canonical branch:** `main`  
-**Verified main SHA:** `d3e9db5c50589deeba93f6abf904a8c35d70040f`
+**Verified main SHA:** `e9f658b4bf8c9f2ad73ddcaa8f381bba480c47a9`
 
 ## Current reality
 
@@ -12,7 +12,7 @@
 - Post-merge CodeQL run **47815404631** completed successfully; Java/Kotlin and JavaScript/TypeScript analyses passed.
 - Native app scope now includes onboarding/settings, Today/Planner/Checklist, sleep/habits/reminders, workouts/hydration/optional nutrition/study-focus, personal tasks/events/finance and the first Native trading journal/risk-planning foundation.
 - NATIVE-09 adds manual trade CRUD, a persistent trading checklist and R-multiple metrics. Directional risk-level validation is present; monetary position sizing remains disabled until valid account balance and instrument contract metadata are explicitly provided.
-- NATIVE-10 MT5 notification ingestion is not implemented/activated. The existing listener must remain fail-closed until opt-in consent, parser validation, durable queueing, deduplication and review/edit/delete flow are complete.
+- NATIVE-10 MT5 notification ingestion is in progress on open PR #90 (`5edeca8e4df5f39696648fe4c474c417e6232273`); CI, CodeQL, Dependency Review and link-check passed on that PR head. The listener remains disabled. The existing listener must remain fail-closed until opt-in consent, parser validation, durable queueing, deduplication and review/edit/delete flow are complete.
 - NATIVE-11 unified backup/restore is not complete. The current wellness backup codec is limited to wellness records.
 - NATIVE-12 analytics/reports, NATIVE-13 security/accessibility/performance/device QA, NATIVE-14 WebView retirement and NATIVE-15 Native RC remain open.
 - No Native public preview has been published. Historical Releases contain legacy Hybrid/WebView previews only.
@@ -31,7 +31,7 @@
 | NATIVE-07 — fitness/wellness/study-focus | DONE | PR #73 implementation integrated; Room v2 and wellness backup codec |
 | NATIVE-08 — tasks/events/personal finance | DONE | PR #74 merged |
 | NATIVE-09 — trading journal/risk/checklist | DONE | PR #75 merged; main SHA above; post-merge CI and CodeQL passed |
-| NATIVE-10 — MT5 read-only notification pipeline | NEXT | Consent, parser, durable queue, deduplication and review UX |
+| NATIVE-10 — MT5 read-only notification pipeline | IN PROGRESS | Open PR #90; checks passed on PR head, not merged to main |
 | NATIVE-11 — unified backup/restore | OPEN | All app domains, versioning and restore safety |
 | NATIVE-12 — analytics and reports | OPEN | Life/trading/behavior summaries and validated calculations |
 | NATIVE-13 — security/accessibility/performance/QA | OPEN | Device and automated QA, privacy and usability |
@@ -66,7 +66,7 @@ These results apply to the verified main SHA listed above. They do not establish
 - Install a future Native Debug Preview on the physical Samsung Galaxy A53 and verify RTL, font scaling, persistence, Health Connect consent/revocation, alarms/notifications, Doze, reboot, timezone, accessibility and performance.
 - Configure a public privacy policy URL in Play Console before any production Health Connect release.
 - Add release-signing secrets only when a signed production release is intentionally prepared.
-- Provide/approve a redistributable Vazirmatn font file if the app must bundle it; system sans remains the documented fallback.
+- Bundle Vazirmatn + Inter locally with SIL OFL license texts; owner approval is resolved by the 2026-12-07 master brief.
 
 ## Open pull requests / operations
 
@@ -76,8 +76,15 @@ These results apply to the verified main SHA listed above. They do not establish
 
 ## Next step
 
-Start NATIVE-10 from the latest verified `main`. First inspect the current `MtListener.java`, Manifest, Settings/Permission Center, Room entities/DAOs and legacy notification parser behavior. Implement explicit opt-in Notification Access, conservative MT5 parsing, durable idempotent event storage, queue review/edit/delete and tests. Keep the service disabled until the complete consent and safety path is enforced. Do not add broker credentials, network access or order execution.
+Start UX-00 on `ux/ux-00-audit-foundations` before advancing NATIVE-10…15. The source audit and initial theme/label foundation are tracked in `docs/AUDIT_UX.md`; complete font bundling, screenshot renderer and lint/static-analysis gates. Keep PR #90 open and the MT5 listener disabled until UX and consent/privacy gates are satisfied. Do not add broker credentials, network access or order execution.
 
+
+## UX redesign workstream — 2026-12-07
+
+- UX-00…UX-07 are scheduled ahead of NATIVE-10…15 by explicit owner direction; NATIVE acceptance criteria remain unchanged.
+- UX-00 audit is in `docs/AUDIT_UX.md`. Source audit confirms legacy window theme, duplicate boot receivers, missing local fonts, wellness-only backup, and form-like onboarding/settings.
+- This checkpoint changes launcher theme to SplashScreen + Material 3 DayNight, enables edge-to-edge on NativeMainActivity and localizes the launcher label. Font binaries, screenshot rendering, HardcodedText lint and visual QA remain open.
+- PR #90 is the active NATIVE-10 implementation branch; CI and CodeQL passed on its exact head, but it is not merged.
 
 ## Repository launch presence — working branch
 

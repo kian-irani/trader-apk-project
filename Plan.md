@@ -17,3 +17,8 @@ The canonical, detailed execution plan is maintained in [docs/PLAN.md](docs/PLAN
 - [Feature inventory](docs/FEATURES.md)
 
 Do not treat this summary as a replacement for the detailed task plan or as evidence that planned work has shipped.
+
+
+## UX redesign priority (2026-12-07)
+
+The owner-approved UX-00…UX-07 workstream is scheduled before NATIVE-10…NATIVE-15. Existing NATIVE acceptance criteria remain unchanged. Current next task: UX-00 audit and foundations. See [docs/AUDIT_UX.md](docs/AUDIT_UX.md), [docs/PLAN.md](docs/PLAN.md) and [docs/STATUS.md](docs/STATUS.md). NATIVE-10 is represented by open PR #90 and remains fail-closed until UX and consent/privacy gates are satisfied.
