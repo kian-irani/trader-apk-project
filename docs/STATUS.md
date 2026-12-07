@@ -121,3 +121,8 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 - Inbox persists normalized fields only, deduplicates events and bounds retention to 500 records.
 - Listener service/manifest registration are intentionally not included. No MT5 notification is ingested automatically until the consent, review/edit/discard and explicit import flow is complete.
 - Room v3 baseline is generated; Room v4 generation/commit is running via the controlled KSP workflow. Exact-head tests and CI remain pending.
+
+
+## Room schema gate checkpoint — 2026-12-07
+
+The prior validator could pass with missing current-version snapshots because it validated only files present. It now requires complete v1..SCHEMA_VERSION coverage. KSP generated and committed snapshots v3 and v4; workflow [47879593907](https://github.com/kian-irani/trader-apk-project/actions/runs/47879593907) passed export, validation, commit and post-commit validation. The same complete-history validator is part of this NATIVE-10 PR, so no separate schema-only merge is needed.
