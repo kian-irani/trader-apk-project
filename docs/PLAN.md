@@ -746,7 +746,7 @@
 | NATIVE-03 | Onboarding، پروفایل محلی، Settings و Permission Center | P0 | Done | صفحه خوشامدگویی و راه‌اندازی اولیه؛ فرم تنظیمات اولیه؛ صفحه Settings دائمی؛ فعال‌سازی ماژول‌ها؛ timezone/locale/units؛ Permission Center با rationale/status و مدیریت denied/revoked؛ کنترل دسترسی MT5 با opt-in صریح |
 | NATIVE-04 | Domain Model، Room، DataStore و Repository | P0 | Done | مدل‌های Domain و روابط؛ Room/DAO/Repository؛ DataStore برای تنظیمات؛ schema versioning؛ constraints، transactions و تست CRUD/migration/backup boundary |
 | NATIVE-05 | Dashboard امروز، Planner، Calendar view و Checklist | P0 | In Progress | امروز/هفته، اولویت و اقدام بعدی، CRUD و persistence واقعی؛ بدون WebView |
-| NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | Backlog | فرم واقعی ثبت خواب با تاریخ، ساعت خواب/بیداری و اعتبارسنجی؛ CRUD و تاریخچه؛ تکرار، انجام/رد/تعویق، snooze و اعلان؛ تست timezone/reboot/Doze/permission |
+| NATIVE-06 | Routine، Sleep، Habits و Reminder Engine | P0 | In Progress | خواب فقط‌خواندنی از Health Connect با رضایت READ_SLEEP و تاریخچه محلی؛ CRUD عادت و ثبت پیشرفت روزانه؛ یادآور Native با تکرار، Done/Skip/Snooze، اعلان و بازیابی پس از reboot؛ تست timezone/Doze/permission/revocation |
 | NATIVE-07 | Fitness، آب/تغذیه و Study/Focus | P1 | Backlog | برنامه و ثبت جلسه، تاریخچه، ثبت اختیاری آب/تغذیه و مطالعه/تمرکز |
 | NATIVE-08 | Tasks، Events و Personal Finance | P1 | Backlog | وظایف/رویدادها، اولویت/تاریخ/یادآور، درآمد/هزینه و تست محاسبات |
 | NATIVE-09 | Trading Planner، Risk، Checklist و Journal | P0 | Backlog | سشن/نماد، قوانین ریسک، ژورنال CRUD، Pending result، تصاویر/یادداشت و تست محاسبات R |
@@ -1035,3 +1035,14 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **Duplicate branch handling:** PR #67 was closed as superseded by PR #68 without merging. Its branch remains preserved for audit/recovery; no branch deletion was performed.
 - **Limitations:** no physical-device QA or signed release is claimed. Trading and Reports remain assigned to NATIVE-09/NATIVE-12; sleep/habits/reminders remain NATIVE-06.
 - **Next action:** validate the documentation-inclusive PR #68 head; inspect any failing step/log and fix root cause. Merge only after all required checks pass; then verify main CI and update this handoff with merge SHA and artifact evidence. Physical-device RTL, scrolling, accessibility and persistence QA remains Needs-User.
+
+## Latest handoff — NATIVE-05 merged / NATIVE-06 in progress (2026-12-07)
+
+- **NATIVE-05:** PR #68 merged by squash; merge commit `ac9653e4113781595180b44875ed8c7d54a4df00`. Exact-head PR CI run `47686401869` passed both Android Debug + Room schema and Legacy JS regression + workflow lint jobs. Post-merge main CI run `47750721308` and CodeQL run `47750721248` passed.
+- **NATIVE-06 branch:** `native/native-06-sleep-habits-reminders`, based on the verified NATIVE-05 merge commit.
+- **Architecture inspection:** SleepRecord/Habit/HabitLog models, Room entities/DAOs and repositories already exist in Room schema v1; no schema migration is required for this first UI integration.
+- **Implemented so far:** Native Life route and Compose screen for habits, daily progress logging, archive/reactivation, sleep history and Health Connect read-only import path; daily habit-log query exposed through DAO/repository; READ_SLEEP permission and Health Connect package visibility declared; Health Connect client 1.1.0 added.
+- **Product constraint:** sleep is imported from Health Connect after explicit READ_SLEEP consent; no manual sleep-entry form. Only the last 30 days are queried, avoiding the separate history permission.
+- **Important follow-up:** implement reminder persistence/scheduling/notification actions and reboot recovery without reusing the legacy SharedPreferences-based `Alarms.java`; add Health Connect and habit UI tests; verify exact-head Android/Room/lint/Debug APK/legacy workflow and CodeQL.
+- **Known state:** NATIVE-06 is not complete. Physical-device permission/provider behavior and alarm delivery under Doze/reboot remain unverified until device QA.
+- **Next exact action:** complete the Health Connect import UI/API compile validation and add a focused Room test for date-scoped habit logs; then implement the Native reminder engine and tests.
