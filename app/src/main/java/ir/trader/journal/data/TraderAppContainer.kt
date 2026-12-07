@@ -13,4 +13,8 @@ class TraderAppContainer(context: Context) {
     val habitRepository = RoomHabitRepository(database.habitDao())
     val tradeRepository = RoomTradeRepository(database.tradeRecordDao())
     val reminderRepository = DataStoreReminderRepository(context)
+    val workoutRepository = RoomWorkoutRepository(database.workoutDao())
+    val hydrationRepository = RoomHydrationRepository(database.hydrationDao())
+    val nutritionRepository = RoomNutritionRepository(database.nutritionDao())
+    val focusRepository = RoomFocusRepository(database.focusSessionDao())
 }
