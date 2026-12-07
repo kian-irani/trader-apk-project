@@ -71,6 +71,10 @@ def shape_persian_labels(image_path: Path) -> None:
         fa_text(draw, (90, 560, 985, 640), (960, 572), "معاملات ثبت‌شده", 39, muted, surface)
         for top, baseline in [(1000, 1008), (1315, 1323), (1630, 1638)]:
             fa_text(draw, (90, top, 985, top + 72), (960, baseline), "نمونه نمایشی · اطلاعات ساختگی", 32, muted, surface)
+        # Repaint the trade CTA with a shaped Persian label; CairoSVG does not shape complex scripts.
+        draw.rectangle((72, 1880, 1008, 2005), fill=(27, 42, 23))
+        cta_font = ImageFont.truetype(FONT_PATH, 42)
+        draw.text((540, 1962), "افزودن معامله", font=cta_font, fill=white, anchor="mm", direction="rtl", language="fa")
     elif image_path.name == "settings-preview.png":
         fa_text(draw, (58, 250, 1010, 370), (1000, 260), "تنظیمات", 66, white, bg)
         fa_text(draw, (58, 375, 1010, 450), (1000, 384), "ترجیحات و مرکز دسترسی‌ها", 35, muted, bg)
