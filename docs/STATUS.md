@@ -1,12 +1,13 @@
 # Project status
 
-**Current main SHA:** `454839e6b60556f60fa87f9de412a1465a63c912`  
+**Current main SHA:** `84b106b6fcbc305c9614ca1718a550d01d1f0e99`  
 **Canonical integration branch:** `main`  
-**Latest integration:** PR [#121](https://github.com/kian-irani/trader-apk-project/pull/121) merged at the current main SHA; it synchronizes Native 11 status and active milestones.  
-**Main verification:** CI run [47899330790](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330790), CodeQL [47899330887](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330887), and documentation link check [47899330768](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330768) all completed successfully on this exact main SHA.  
+**Latest integration:** PR [#127](https://github.com/kian-irani/trader-apk-project/pull/127) merged successfully by squash.  
+**PR #127 exact-head verification:** Android CI, CodeQL, Dependency Review, Documentation Link Check and artwork export all passed on `cf1be8ca2ed1b25657bd43e5416a1582b7b63a93`.  
+**Post-merge main verification:** Android CI [47908810095](https://github.com/kian-irani/trader-apk-project/actions/runs/47908810095) and CodeQL [47908810432](https://github.com/kian-irani/trader-apk-project/actions/runs/47908810432) were IN_PROGRESS at last check; documentation link check [47908810126](https://github.com/kian-irani/trader-apk-project/actions/runs/47908810126) passed. Recheck these exact runs before further integration.  
 **Latest Native preview:** [v0.7.0-preview.2](https://github.com/kian-irani/trader-apk-project/releases/tag/v0.7.0-preview.2), unsigned Debug APK for testing only; source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`.
 
-> This is the single source of truth for current implementation status. Source, tests and exact-head GitHub Actions are the evidence; older handoffs are historical.
+> Current implementation status is evidence-based. Historical checkpoints later in this file are not the current status unless explicitly restated here.
 
 ## Product state
 
@@ -22,8 +23,8 @@
 | Milestone | Status | Evidence / boundary |
 |---|---|---|
 | NATIVE-01…09 | DONE / integrated | NATIVE-09 merged through PR #75 |
-| NATIVE-10 | STAGED in PR #116 | Conservative MT5 parser, bounded Room inbox, migration tests; listener remains disabled pending consent/privacy controls |
-| NATIVE-11 | STAGED foundation in PR #116 | AES-GCM/PBKDF2 backup encryption foundation; full versioned Room + DataStore export/restore remains open |
+| NATIVE-10 | PARTIALLY INTEGRATED — PR #127 merged | Parser/inbox foundation plus pending-only review/edit repository transitions; permission lifecycle, MT5-targeted capture, user-facing review/edit/discard UI, revocation and end-to-end tests remain open |
+| NATIVE-11 | PARTIAL | Encryption foundation and Wellness export consistency improvement integrated; full versioned Room + DataStore backup/restore, dry-run, atomic restore/rollback and migration coverage remain open |
 | NATIVE-12 | STAGED in PR #116 | Deterministic trade analytics and unit tests; account/currency scoping limitations documented |
 | NATIVE-13 | OPEN | Security, accessibility, performance and device QA |
 | NATIVE-14 | OPEN | Retire WebView/runtime only after Native parity |
@@ -35,14 +36,14 @@ UX and Native workstreams are developed in parallel on isolated branches, then c
 
 | Milestone | Status | Scope |
 |---|---|---|
-| UX-00 | IN PROGRESS — PRs #91/#92/#93/#95/#96/#97/#101/#102 merged | Source audit, native window/splash foundation, root/docs cleanup, licensed local fonts, Compose screenshot capture with committed golden PNGs and CI pixel-diff verification, HardcodedText lint error, architecture dependency gate and protected broadcast validation. Final visual QA remains open. |
-| UX-01 | INTEGRATED in main | Semantic Light/Dark/AMOLED palettes, WCAG contrast tests and persisted AMOLED Settings selection |
-| UX-02 | PARTIALLY INTEGRATED — PR #115 | Module registry, dependency handling and regression tests integrated; typed settings registry and searchable Settings remain open |
-| UX-03 | INTEGRATED in main via PR #110 | Skippable onboarding and optional permission flow; MT5 access remains fail-closed |
-| UX-04 | STAGED in PR #116 | Dashboard progress ring and timeline foundations; module-generated navigation/bento completion remains open |
-| UX-05 | STAGED in PR #116 | Trade-entry numeric formatting and screen regression coverage; remaining Journal/Analytics UI remains open |
-| UX-06 | STAGED in PR #116 | Daily timeline foundation; full 24-hour Planner/lifestyle coverage remains open |
-| UX-07 | STAGED in PR #116 | Dashboard/planner semantics and accessibility tests; full RTL, performance, motion and visual QA remain open |
+| UX-00 | PARTIAL / integrated | Source audit, native window/splash foundation, root/docs cleanup, licensed local fonts, Compose screenshot capture with committed golden PNGs and CI pixel-diff verification, HardcodedText lint error, architecture dependency gate and protected broadcast validation. Final visual QA remains open. |
+| UX-01 | PARTIAL / integrated | Semantic Light/Dark/AMOLED palettes, WCAG contrast tests and persisted AMOLED Settings selection; shared component library, motion tokens, UI Gallery and full-screen theme coverage remain open |
+| UX-02 | PARTIAL / integrated | Module registry, dependency handling and regression tests integrated; typed settings registry and searchable Settings remain open |
+| UX-03 | PARTIAL / integrated | Skippable onboarding and optional permission flow; MT5 access remains fail-closed |
+| UX-04 | PARTIAL / integrated via PR #116 | Dashboard progress ring and timeline foundations; module-generated navigation/bento completion remains open |
+| UX-05 | PARTIAL / integrated via PR #116 | Trade-entry numeric formatting and screen regression coverage; remaining Journal/Analytics UI remains open |
+| UX-06 | PARTIAL / integrated via PR #116 | Daily timeline foundation; full 24-hour Planner/lifestyle coverage remains open |
+| UX-07 | PARTIAL / integrated via PR #116 and #120 | Dashboard/planner semantics and accessibility tests; full RTL, performance, motion and visual QA remain open |
 
 ## Merged UX-00 scope
 
@@ -185,3 +186,13 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 3. Review PR #123 validation and caller coverage, then continue NATIVE-10 consent/revocation/privacy/UI lifecycle in isolated file ownership.
 4. Continue NATIVE-11 unified Room + DataStore backup/restore and NATIVE-13 quality audits on disjoint branches; serialize schema, manifest, app-container, settings and navigation changes.
 5. Keep NATIVE-15 blocked until all preceding acceptance, exact-head CI, post-merge main verification and required physical-device QA are complete.
+
+
+## Current session handoff — 2026-12-08
+
+- Main SHA: `84b106b6fcbc305c9614ca1718a550d01d1f0e99`.
+- PR #127 merged: pending-only MT5 inbox review/edit state transitions are now integrated. This does **not** complete the full notification access workflow.
+- Main Android CI and CodeQL were still running at last check; documentation link check passed. Do not treat in-progress runs as green.
+- UX-00…UX-07 are not complete as a workstream. Each is partially integrated; see [PLAN.md](PLAN.md) for the milestone-by-milestone exit criteria.
+- MT5 is a required product capability. The Android notification-listener permission is broad at OS level; implementation should clearly explain the scope, capture supported MT5 events, ignore unrelated app notifications, extract structured trade fields, and provide user-controlled enable/disable/revocation and review/edit/discard. Do not remove the feature or treat permission scope as a reason to avoid implementation.
+- NATIVE-11 full Room + DataStore backup/restore remains open. NATIVE-13 quality audits, NATIVE-14 WebView parity/retirement and NATIVE-15 release gates remain open.
