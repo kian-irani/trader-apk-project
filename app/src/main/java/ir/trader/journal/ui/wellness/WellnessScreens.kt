@@ -349,7 +349,7 @@ private fun NutritionSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(entry.description, style = MaterialTheme.typography.titleMedium)
-                Text("${entry.mealType} • ${formatTime(entry.consumedAtEpochMillis, zone)}")
+                Text("${entry.mealType} • ${DateFormatter.dateTime(entry.consumedAtEpochMillis, zone.id)}")
                 entry.caloriesKcal?.let { Text("انرژی ثبت‌شده: $it kcal") }
                 TextButton(onClick = { onDelete(entry.id) }) { Text("حذف") }
             }
