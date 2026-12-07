@@ -1,0 +1,167 @@
+package ir.trader.journal.ui.reports
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.dp
+import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.trading.TradeAnalytics
+import ir.trader.journal.ui.trading.formatTradePercent
+import ir.trader.journal.ui.trading.formatTradePrice
+import ir.trader.journal.ui.trading.formatTradeRatio
+import java.time.Instant
+import java.time.ZoneId
+
+private enum class ReportPeriod(val label: String, val days: Long?) {
+    WEEK("۷ روز", 7L),
+    MONTH("۳۰ روز", 30L),
+    ALL("همه", null),
+}
+
+@Composable
+fun TradingReportsScreen(
+    trades: List<TradeRecord>,
+    timezoneId: String,
+    isLoading: Boolean,
+) {
+    var period by remember { mutableStateOf(ReportPeriod.MONTH) }
+    val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
+    val now = remember { System.currentTimeMillis() }
+    val cutoff = period.days?.let { now - it * 24L * 60L * 60L * 1000L } ?: 0L
+    val scopedTrades = trades.filter { (it.closedAtEpochMillis ?: it.openedAtEpochMillis) >= cutoff }
+    val summary = remember(scopedTrades) { TradeAnalytics.summarize(scopedTrades) }
+    val scoredClosed = scopedTrades.filter { (it.closedAtEpochMillis != null || it.exitPrice != null) && it.profitLoss != null }
+    val symbolRows = scoredClosed.groupBy { it.symbol }.mapValues { (_, rows) -> rows.sumOf { it.profitLoss ?: 0.0 } }
+        .toList().sortedByDescending { it.second }
+    val firstDay = remember(cutoff, zone) {
+        if (cutoff == 0L) "تمام سوابق ثبت‌شده" else Instant.ofEpochMilli(cutoff).atZone(zone).toLocalDate().toString()
+    }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("گزارش عملکرد معاملات", style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    "اعداد مالی فقط وقتی قابل تفسیرند که معاملات انتخاب‌شده متعلق به یک حساب و یک ارز گزارش باشند. این دو مشخصه در رکورد فعلی ذخیره نمی‌شوند؛ بنابراین برنامه آن‌ها را حدس نمی‌زند.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ReportPeriod.entries.forEach { option ->
+                        FilterChip(
+                            selected = period == option,
+                            onClick = { period = option },
+                            label = { Text(option.label) },
+                        )
+                    }
+                }
+                Text("شروع بازه: $firstDay", style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        if (isLoading) {
+            item { Text("در حال بارگذاری معاملات…") }
+        } else if (scopedTrades.isEmpty()) {
+            item {
+                Card {
+                    Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("داده‌ای برای این بازه وجود ندارد", style = MaterialTheme.typography.titleMedium)
+                        Text("ابتدا معاملات را در بخش ترید ثبت کنید.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        } else {
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    MetricCard("خالص سود/زیان", formatTradePrice(summary.netProfit), Modifier.weight(1f))
+                    MetricCard("نرخ برد", summary.winRatePercent?.let { "${formatTradePercent(it)}%" } ?: "—", Modifier.weight(1f))
+                }
+            }
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    MetricCard("ضریب سود", summary.profitFactor?.let(::formatTradeRatio) ?: "—", Modifier.weight(1f))
+                    MetricCard("امید ریاضی", summary.expectancyPerTrade?.let(::formatTradePrice) ?: "—", Modifier.weight(1f))
+                }
+            }
+            item {
+                Card {
+                    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("کیفیت نمونه", style = MaterialTheme.typography.titleMedium)
+                        Text("باز: ${summary.openTradeCount}  •  بسته: ${summary.closedTradeCount}  •  دارای نتیجه: ${summary.scoredTradeCount}")
+                        Text("برد: ${summary.wins}  •  باخت: ${summary.losses}  •  سربه‌سر: ${summary.breakeven}")
+                        Text("معاملات بسته بدون P/L: ${summary.unscoredClosedTradeCount}")
+                        Text("سهم برد از معاملات دارای نتیجه: ${summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—"}")
+                        Text("سود ناخالص: ${formatTradePrice(summary.grossProfit)}  •  زیان ناخالص: ${formatTradePrice(summary.grossLoss)}")
+                    }
+                }
+            }
+            item {
+                Card {
+                    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("ریسک و بازده", style = MaterialTheme.typography.titleMedium)
+                        ReportValue("حداکثر افت سرمایه مطلق", formatTradePrice(summary.maximumDrawdown))
+                        ReportValue("میانگین R تحقق‌یافته", summary.averageRealizedR?.let(::formatTradeRatio) ?: "—")
+                        ReportValue("میانگین معامله برنده", summary.averageWin?.let(::formatTradePrice) ?: "—")
+                        ReportValue("میانگین معامله بازنده", summary.averageLoss?.let(::formatTradePrice) ?: "—")
+                        ReportValue("بهترین معامله", summary.bestTradeProfitLoss?.let(::formatTradePrice) ?: "—")
+                        ReportValue("ضعیف‌ترین معامله", summary.worstTradeProfitLoss?.let(::formatTradePrice) ?: "—")
+                    }
+                }
+            }
+            if (symbolRows.isNotEmpty()) {
+                item { Text("عملکرد بر اساس نماد", style = MaterialTheme.typography.titleMedium) }
+                items(symbolRows, key = { it.first }) { (symbol, pnl) ->
+                    Card {
+                        Row(
+                            Modifier.fillMaxWidth().padding(14.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(symbol, style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                formatTradePrice(pnl),
+                                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
+                                color = if (pnl >= 0.0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MetricCard(label: String, value: String, modifier: Modifier = Modifier) {
+    Card(modifier) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(value, style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Ltr))
+        }
+    }
+}
+
+@Composable
+private fun ReportValue(label: String, value: String) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(value, style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr))
+    }
+}
