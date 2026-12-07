@@ -2,3 +2,4 @@
 *.keystore
 signing-key*
 trader-backup-*.json
+.gradle/**/build/local.properties.idea/.DS_Store*.iml*.log.env.env.*!.env.example*.pem*.p12*.pfx*.trade-export.csv*.health-export.jsoncaptures/.externalNativeBuild/
