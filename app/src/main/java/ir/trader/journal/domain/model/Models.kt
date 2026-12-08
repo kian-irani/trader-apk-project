@@ -70,6 +70,10 @@ data class SleepRecord(
     val note: String? = null,
     val createdAtEpochMillis: Long = System.currentTimeMillis(),
     val updatedAtEpochMillis: Long = createdAtEpochMillis,
+    val sourceRecordId: String? = null,
+    val sourceProviderPackageName: String? = null,
+    val sourceStartZoneOffsetSeconds: Int? = null,
+    val sourceEndZoneOffsetSeconds: Int? = null,
 ) {
     val durationMinutes: Long get() = (wakeTimeEpochMillis - bedtimeEpochMillis) / 60_000L
     init {
@@ -77,6 +81,11 @@ data class SleepRecord(
         require(wakeTimeEpochMillis - bedtimeEpochMillis <= 36L * 60L * 60L * 1000L)
         require(quality == null || quality in 1..5)
         require(updatedAtEpochMillis >= createdAtEpochMillis)
+        require((sourceRecordId == null) == (sourceProviderPackageName == null))
+        require(sourceRecordId == null || sourceRecordId.isNotBlank())
+        require(sourceProviderPackageName == null || sourceProviderPackageName.isNotBlank())
+        require(sourceStartZoneOffsetSeconds == null || sourceStartZoneOffsetSeconds in -64_800..64_800)
+        require(sourceEndZoneOffsetSeconds == null || sourceEndZoneOffsetSeconds in -64_800..64_800)
     }
 }
 

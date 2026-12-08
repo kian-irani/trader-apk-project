@@ -104,13 +104,17 @@ class DataLayerTest {
             quality = null,
             note = "com.example.health",
             createdAtEpochMillis = 30L,
+            sourceRecordId = "source-1",
+            sourceProviderPackageName = "com.example.health",
+            sourceStartZoneOffsetSeconds = 12_600,
+            sourceEndZoneOffsetSeconds = 12_600,
             updatedAtEpochMillis = 30L,
         )
 
         assertFalse(repository.importRecordIfAbsent(repeatedImport))
         assertEquals(original, repository.observeRecords().first().single())
 
-        val firstImport = repeatedImport.copy(id = "health-connect-source-2")
+        val firstImport = repeatedImport.copy(id = "health-connect-source-2", sourceRecordId = "source-2")
         assertTrue(repository.importRecordIfAbsent(firstImport))
         assertEquals(2, repository.observeRecords().first().size)
         assertEquals(firstImport, repository.observeRecords().first().first { it.id == firstImport.id })
