@@ -39,6 +39,9 @@ class Mt5NotificationImportRepositoryTest {
             assertEquals(0.1, trade.volume!!, 0.0)
             assertNull(trade.exitPrice)
             assertEquals(1_800_000_000_000L, trade.openedAtEpochMillis)
+            assertNull(trade.accountAlias)
+            assertEquals("USD", trade.profitCurrencyCode)
+            assertFalse(trade.notes.orEmpty().contains("123456"))
             assertTrue(inbox.observePending().first().isEmpty())
             assertEquals("REVIEWED", inbox.observeRecent(10).first().single().reviewState)
             assertNull(repository.importAsNewOpenTrade("open-event"))
@@ -63,6 +66,7 @@ class Mt5NotificationImportRepositoryTest {
             assertEquals(2_640.0, closed.exitPrice!!, 0.0)
             assertEquals(1_800_000_000_000L, closed.closedAtEpochMillis)
             assertEquals(12.5, closed.profitLoss!!, 0.0)
+            assertEquals("USD", closed.profitCurrencyCode)
             assertTrue(inbox.observePending().first().isEmpty())
             assertEquals("REVIEWED", inbox.observeRecent(10).first().single().reviewState)
         } finally {
@@ -82,6 +86,25 @@ class Mt5NotificationImportRepositoryTest {
             val repository = Mt5NotificationImportRepository(database)
 
             assertFalse(repository.applyAsCloseToExistingTrade("wrong-symbol", original.id))
+            assertEquals(original, database.tradeRecordDao().getById(original.id))
+            assertEquals(1, database.mt5NotificationInboxDao().observePending().first().size)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun closeImportRejectsConflictingExplicitCurrencyWithoutMutatingEitherRecord() = runBlocking {
+        val database = newDatabase()
+        try {
+            database.mt5NotificationInboxDao().insertIfNew(
+                pendingEvent(id = "currency-mismatch", side = "SELL", profit = 12.5),
+            )
+            val original = openTrade().copy(profitCurrencyCode = "EUR")
+            database.tradeRecordDao().upsert(original)
+            val repository = Mt5NotificationImportRepository(database)
+
+            assertFalse(repository.applyAsCloseToExistingTrade("currency-mismatch", original.id))
             assertEquals(original, database.tradeRecordDao().getById(original.id))
             assertEquals(1, database.mt5NotificationInboxDao().observePending().first().size)
         } finally {
