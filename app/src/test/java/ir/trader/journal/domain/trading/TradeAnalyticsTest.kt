@@ -4,6 +4,7 @@ import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TradeAnalyticsTest {
@@ -56,24 +57,60 @@ class TradeAnalyticsTest {
         assertEquals(0.0, summary.maximumDrawdown, 0.0)
     }
 
+    @Test fun monetaryMetricsStaySeparatedByAccountAliasAndCurrency() {
+        val trades = listOf(
+            trade("usd-win", 100.0, closedAt = 10L, accountAlias = "Monta Primary", currency = "USD"),
+            trade("usd-loss", -20.0, closedAt = 20L, accountAlias = "monta primary", currency = "USD"),
+            trade("eur-win", 50.0, closedAt = 30L, accountAlias = "Monta Primary", currency = "EUR"),
+            trade("unknown-currency", 900.0, closedAt = 40L, accountAlias = "Monta Primary", currency = null),
+            trade("other-account", 7.0, closedAt = 50L, accountAlias = "Other Account", currency = "USD"),
+        )
+
+        val groups = TradeAnalytics.groupByAccountAndCurrency(trades)
+
+        assertEquals(4, groups.size)
+        assertEquals(80.0, groups.single { it.profitCurrencyCode == "USD" }.summary.netProfit, 0.000001)
+        assertEquals(50.0, groups.single { it.profitCurrencyCode == "EUR" }.summary.netProfit, 0.000001)
+        assertEquals(0.0, groups.single { it.profitCurrencyCode == null }.summary.netProfit, 0.000001)
+        assertEquals(1, groups.single { it.profitCurrencyCode == null }.summary.unknownCurrencyTradeCount)
+        assertEquals(7.0, groups.single { it.accountAlias == "Other Account" }.summary.netProfit, 0.000001)
+        assertTrue(runCatching { TradeAnalytics.summarize(trades) }.isFailure)
+    }
+
     @Test fun averageRealizedRUsesOnlyTradesWithValidStopRisk() {
         val buy = TradeRecord(
             id = "buy", symbol = "XAUUSD", direction = TradeDirection.BUY,
             entryPrice = 100.0, stopLoss = 90.0, exitPrice = 110.0,
             openedAtEpochMillis = 1L, closedAtEpochMillis = 2L, profitLoss = 20.0,
+            profitCurrencyCode = "USD",
         )
         val sell = TradeRecord(
             id = "sell", symbol = "EURUSD", direction = TradeDirection.SELL,
             entryPrice = 100.0, stopLoss = 110.0, exitPrice = 90.0,
             openedAtEpochMillis = 3L, closedAtEpochMillis = 4L, profitLoss = 10.0,
+            profitCurrencyCode = "USD",
         )
         assertEquals(1.0, TradeAnalytics.summarize(listOf(buy, sell)).averageRealizedR!!, 0.000001)
+        val unknownCurrency = TradeRecord(
+            id = "unknown-currency-r", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 100.0, stopLoss = 90.0, exitPrice = 120.0,
+            openedAtEpochMillis = 5L, closedAtEpochMillis = 6L, profitLoss = 30.0,
+        )
+        val unknownGroup = TradeAnalytics.groupByAccountAndCurrency(listOf(unknownCurrency)).single()
+        assertNull(unknownGroup.summary.winRatePercent)
+        assertEquals(2.0, unknownGroup.summary.averageRealizedR!!, 0.000001)
     }
 
-    private fun trade(id: String, pnl: Double, closedAt: Long) = TradeRecord(
+    private fun trade(
+        id: String,
+        pnl: Double,
+        closedAt: Long,
+        accountAlias: String? = null,
+        currency: String? = "USD",
+    ) = TradeRecord(
         id = id, symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2000.0,
         exitPrice = 2001.0, openedAtEpochMillis = closedAt - 1, closedAtEpochMillis = closedAt,
-        profitLoss = pnl,
+        profitLoss = pnl, accountAlias = accountAlias, profitCurrencyCode = currency,
     )
 
     private fun openTrade(id: String) = TradeRecord(
