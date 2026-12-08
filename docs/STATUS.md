@@ -1,16 +1,25 @@
 # Project status
 
-**Current main SHA:** `7361a5e9c14f24d54315ea0191bf44c58f111a1e`  
+**Current main SHA:** `8ff40ad2bc72ebb3d16f503eeec041b4838779fa`  
 **Canonical integration branch:** `main`  
-**Latest integration:** PR #163 merged as `7361a5e9c14f24d54315ea0191bf44c58f111a1e`; it fixes Trading screen reachability by adding vertical scrolling while retaining a bounded lazy trade list, and adds a native confirmation flow for clearing reviewed MT5 history only. Exact-head PR checks passed on `1fcf9dc2441a75c7e0c2020d0601b0c755e0533f`: Android CI run `48015480817`, CodeQL run `48015480571`, Dependency Review `48015480660`, documentation links `48015480763` and render `48015480549`. Post-merge main CI `48016118749` and CodeQL `48016118625` both completed successfully on merged SHA `7361a5e9c14f24d54315ea0191bf44c58f111a1e`. PR #160 security/runtime guardrails, PR #156 Native-only runtime retirement and PR #154 large backup round-trip coverage remain integrated.  
+**Latest integrations:** PR #170 merged as `92f5cfd4be40f09019442564d88cebdae3b54ba6` (bilingual searchable Native Settings), PR #171 merged as `7c23885aa6ed8e1f718435d3470cdef1f287054c` (Planner/Today RTL and large-font reachability regression), and PR #165 merged as `8ff40ad2bc72ebb3d16f503eeec041b4838779fa` (account/currency normalization). PR #170 exact-head checks passed on `d17fcd6d64ec0c9633d6b341eba0fa26e378c686`: CI `48026859770`, CodeQL `48026859780`, Dependency Review `48026859775`, docs links `48026859901`, artwork `48026859782`. PR #171 exact-head checks passed on `62b0def4038b5fa34dd7af400378d4872396b5f9`: CI `48027108656`, CodeQL `48027108768`, Dependency Review `48027108742`, docs links `48027108684`, artwork `48027108730`. PR #165 exact-head checks passed on `f99c0464cb0c9e20842f847a39fefdda4c12d6b4`: CI `48027856963`, CodeQL `48027857093`, Dependency Review `48027856935`, docs links `48027857078`, artwork `48027856966`. Post-merge main CI `48028864973` and CodeQL `48028864997` are still running on `8ff40ad2bc72ebb3d16f503eeec041b4838779fa`.  
 **NATIVE-10:** PRs #127, #130, #136, #139 and #163 are integrated; opt-in listener, independent Android/in-app consent, exact MT5 package filtering, Room inbox, review/edit/discard, confirmed trade import and user-confirmed reviewed-history cleanup are present. Pending notifications are preserved when reviewed history is cleared. Automated permission/consent coverage is integrated; listener lifecycle/revocation/process-restart E2E and physical-device MT5 format/lifecycle QA remain open.  
 **NATIVE-11:** PRs #131–#137, #146, #147, #150 and #154 are integrated. Full-app Room + DataStore backup, passphrase-encrypted export, SAF, restore preview/confirmation, Settings navigation and AtomicFile process-death rollback are present. Automated migration, corrupted/truncated file, wrong password, unsupported schema and large-data tests pass; physical-device recovery QA remains open.  
-**NATIVE-12:** PRs #141 and #144 are merged; Trading, Life, Wellness and Finance reports are integrated. Account/currency normalization and final QA remain open.  
-**NATIVE-13:** PR #145 and PR #160 harden MT5 consent/source filtering, exported components, runtime guards and large-font Settings behavior. Full TalkBack/RTL, broad screen, performance and physical-device QA remain open.  
+**NATIVE-12:** PRs #141 and #144 reports plus PR #165 account/currency normalization are integrated. Room v4→v5 migration preserves null legacy values; backup codec/import/editor/report grouping are updated; unknown monetary values are not combined or rendered as verified zero. Post-merge main checks and device/final QA remain.  
+**NATIVE-13:** PR #145 and PR #160 harden MT5 consent/source filtering, exported components, runtime guards and large-font Settings behavior. PR #171 adds Planner/Today RTL + 1.8–2.0 font-scale automated reachability coverage. Full TalkBack, broad screen, performance and physical-device QA remain open.  
+**NATIVE-14:** PR #156 removes the legacy Android WebView runtime and APK asset mirror; NativeMainActivity is the sole Android entry point. Device smoke QA and final feature-parity audit remain open.  
+**NATIVE-15:** Full-product Native preview/release remains blocked until all acceptance gates and device QA pass. Current public preview remains Wellness-only unsigned Debug APK.
 **NATIVE-14:** PR #156 removes the legacy Android WebView runtime and APK asset mirror; NativeMainActivity is the sole Android entry point. Device smoke QA and final feature-parity audit remain open.  
 **NATIVE-15:** Full-product Native preview/release remains blocked until all acceptance gates and device QA pass. Current public preview remains Wellness-only unsigned Debug APK.
 
  > Current implementation status is evidence-based. Historical checkpoints later in this file are historical unless explicitly superseded here.
+
+## Current integration checkpoint — 2026-12-08
+
+- Main is `8ff40ad2bc72ebb3d16f503eeec041b4838779fa`; post-merge CI `48028864973` and CodeQL `48028864997` were still running at this checkpoint.
+- PR #165 merges account/currency normalization. Exact-head tests, schema checks, CodeQL, dependency review, docs links and artwork all passed; physical-device acceptance remains open.
+- PR #169 UX-01 is open at `ee0b4e60d64514e7e0e17fac6126118c4405ab85`; dedicated Roborazzi baseline workflow `48027875566` passed render, PNG commit and post-commit verify; exact-head Android CI/CodeQL remain in progress.
+
 ## Product state
 
 - Product: **Life & Trading Assistant**, Persian-first Native Android.
@@ -27,8 +36,8 @@
 | NATIVE-01…09 | DONE / integrated | NATIVE-09 merged through PR #75 |
 | NATIVE-10 | PARTIAL — PRs #127/#130/#136/#139/#163 merged | Listener, consent gates, inbox, review/edit/discard, confirmed trade import and clear-reviewed-history action integrated; lifecycle/revocation E2E and physical-device QA remain open |
 | NATIVE-11 | PARTIAL — PRs #131–#137, #146, #147, #150 and #154 merged | Encrypted Room/DataStore backup, SAF, preview/confirmation, Settings wiring, process-death recovery and automated migration/corruption/large-data tests integrated; physical-device recovery QA remains |
-| NATIVE-12 | PARTIAL — PRs #116, #141 and #144 merged | Trading + life/wellness/finance reports and Compose coverage integrated; account/currency normalization and final QA remain open |
-| NATIVE-13 | PARTIAL — PR #160 merged | MT5 consent/privacy, WCAG AA contrast, exported-component and non-blocking-runtime guards plus large-font Settings test integrated. Full TalkBack/RTL, broad-screen, performance and physical-device QA remain |
+| NATIVE-12 | PARTIAL — PRs #116, #141, #144 and #165 merged | Trading + life/wellness/finance reports and account/currency normalization integrated; post-merge/device/final QA remains open |
+| NATIVE-13 | PARTIAL — PRs #160 and #171 merged | MT5 consent/privacy, WCAG AA contrast, exported-component/runtime guards, large-font Settings and Planner/Today RTL + large-font reachability tests integrated. Full TalkBack, broad-screen, performance and physical-device QA remain |
 | NATIVE-14 | PARTIAL — PR #156 merged | Legacy Android WebView Activity, JavaScript bridge, old MT listener/alarm classes and APK asset packaging removed; Native MT5/reminder services remain. Exact-head CI passed; physical-device smoke QA remains |
 | NATIVE-15 | OPEN | Native RC and verified release process |
 
@@ -39,13 +48,13 @@ UX and Native workstreams are developed in parallel on isolated branches, then c
 | Milestone | Status | Scope |
 |---|---|---|
 | UX-00 | PARTIAL / integrated | Source audit, native window/splash foundation, root/docs cleanup, licensed local fonts, Compose screenshot capture with committed golden PNGs and CI pixel-diff verification, HardcodedText lint error, architecture dependency gate and protected broadcast validation. Final visual QA remains open. |
-| UX-01 | PARTIAL / integrated | Semantic Light/Dark/AMOLED palettes, WCAG contrast tests and persisted AMOLED Settings selection; shared component library, motion tokens, UI Gallery and full-screen theme coverage remain open |
-| UX-02 | PARTIAL / integrated | Module registry, dependency handling and regression tests integrated; typed settings registry and searchable Settings remain open |
+| UX-01 | PARTIAL / PR #169 open | Existing semantic palette and contrast coverage remain integrated; PR #169 adds broader theme roles, typography scale, shared components and internal gallery. Baseline workflow passed; exact-head CI/CodeQL remain in progress; full screen migration/visual QA remain open |
+| UX-02 | PARTIAL / PR #170 merged | Bilingual Persian/English searchable Settings and empty-result/filter regression tests integrated; typed settings registry and full module dependency/hide-not-delete behavior remain open |
 | UX-03 | PARTIAL / integrated | Skippable onboarding and optional permission flow; MT5 access remains fail-closed |
 | UX-04 | PARTIAL / integrated via PR #116 | Dashboard progress ring and timeline foundations; module-generated navigation/bento completion remains open |
 | UX-05 | PARTIAL / integrated via PR #116 | Trade-entry numeric formatting and screen regression coverage; remaining Journal/Analytics UI remains open |
 | UX-06 | PARTIAL / integrated via PR #116 | Daily timeline foundation; full 24-hour Planner/lifestyle coverage remains open |
-| UX-07 | PARTIAL / integrated via PR #116 and #120 | Dashboard/planner semantics and accessibility tests; full RTL, performance, motion and visual QA remain open |
+| UX-07 | PARTIAL / PRs #116/#120/#171 merged | Dashboard/planner semantics plus RTL/large-font Planner/Today reachability tests; full bidi matrix, TalkBack manual acceptance, performance, motion and visual QA remain open |
 
 ## Merged UX-00 scope
 
