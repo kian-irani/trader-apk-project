@@ -34,6 +34,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.ui.dashboard.DailyProgressRing
 import ir.trader.journal.ui.dashboard.DailyTimeline
@@ -75,7 +76,7 @@ fun TodayScreen(
     }
 
     Column(
-        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Text("امروز", style = MaterialTheme.typography.headlineMedium)
@@ -83,14 +84,14 @@ fun TodayScreen(
         if (isLoading) Text("در حال بارگذاری اطلاعات روز…", color = MaterialTheme.colorScheme.onSurfaceVariant)
         Card {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                modifier = Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                horizontalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 DailyProgressRing(progressPercent = summary.progressPercent)
                 Column(
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
                 ) {
                     Text("پیشرفت امروز", style = MaterialTheme.typography.titleMedium)
                     Text("${summary.completed} از ${summary.total} فعالیت انجام شده")
@@ -99,7 +100,7 @@ fun TodayScreen(
             }
         }
         Card {
-            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text("اقدام بعدی", style = MaterialTheme.typography.titleMedium)
                 if (nextTask == null) {
                     Text("برای ادامه روز فعالیت باقی نمانده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -155,8 +156,8 @@ fun PlannerScreen(
     val label = selectedDate.format(DateTimeFormatter.ofPattern("EEEE، d MMMM yyyy", locale))
 
     Column(
-        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
+        verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
         Text("برنامه‌ریز", style = MaterialTheme.typography.headlineMedium)
         Text(label, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -166,7 +167,7 @@ fun PlannerScreen(
             onDateChange = onDateChange,
             onPickDate = { showDatePicker = true },
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             TextButton(onClick = { onDateChange(selectedDate.minusWeeks(1)) }) { Text("هفته قبل") }
             TextButton(onClick = { onDateChange(selectedDate.plusWeeks(1)) }) { Text("هفته بعد") }
         }
@@ -234,8 +235,8 @@ fun ChecklistScreen(
     val dayTasks = scheduledTasksForDate(tasks, selectedDate)
     val summary = summarizePlannerDay(tasks, statuses, selectedDate)
     Column(
-        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
+        verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
         Text("چک‌لیست روزانه", style = MaterialTheme.typography.headlineMedium)
         WeekDateSelector(selectedDate, locale, onDateChange, onPickDate = null)
@@ -284,7 +285,7 @@ private fun WeekDateSelector(
     onPickDate: (() -> Unit)?,
 ) {
     val monday = selectedDate.minusDays((selectedDate.dayOfWeek.value - 1).toLong())
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             (0L..6L).forEach { offset ->
                 val date = monday.plusDays(offset)
@@ -309,7 +310,7 @@ private fun WeekDateSelector(
 @Composable
 private fun PlannerTaskCard(task: PlannerTask, state: DailyTaskState, onEdit: () -> Unit) {
     Card(onClick = onEdit, modifier = Modifier.fillMaxWidth().testTag("planner_task_${task.id}")) {
-        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
             Text(task.title, style = MaterialTheme.typography.titleMedium)
             Text(
                 "${task.startMinuteOfDay?.let(::formatMinute) ?: "بدون ساعت"}  •  اولویت ${task.priority}",
@@ -329,7 +330,7 @@ private fun ChecklistTaskCard(
     onStateChange: (DailyTaskState) -> Unit,
 ) {
     Card(modifier = Modifier.fillMaxWidth().testTag("checklist_task_${task.id}")) {
-        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             Text(task.title, style = MaterialTheme.typography.titleMedium)
             Text(task.startMinuteOfDay?.let(::formatMinute) ?: "بدون ساعت مشخص", color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -386,7 +387,7 @@ private fun TaskEditorDialog(
         text = {
             Column(
                 Modifier.fillMaxWidth().heightIn(max = 520.dp).verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
             ) {
                 OutlinedTextField(
                     value = title,
@@ -435,7 +436,7 @@ private fun TaskEditorDialog(
                     }
                 }
                 Text("تکرار هفتگی (اختیاری)", style = MaterialTheme.typography.titleSmall)
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                     listOf("د" to 0, "س" to 1, "چ" to 2, "پ" to 3, "ج" to 4, "ش" to 5, "ی" to 6).forEach { (label, bit) ->
                         val selected = repeatMask and (1 shl bit) != 0
                         FilterChip(
@@ -512,7 +513,7 @@ private fun TaskEditorDialog(
             ) { Text("ذخیره") }
         },
         dismissButton = {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 if (task != null) {
                     TextButton(
                         onClick = { confirmDelete = true },

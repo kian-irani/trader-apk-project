@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — UX-01 shared Native spacing tokens
+
+- Replaced repeated 4/8/12/16/20/24/32dp layout gaps and content insets with the existing `TraderSpacing` tokens across Planner, Life, Personal, Wellness, Trading, Dashboard timeline, Onboarding/Settings and Reports Compose screens.
+- Preserved the exact dp values and left component geometry, divider/icon sizing and bespoke dimensions unchanged; no feature behavior or stored data was modified.
+- Roborazzi pixel-diff and exact-head Android CI are pending PR validation; physical-device visual QA remains separate.
+
 All notable changes are recorded here. Native preview builds are test builds unless a release explicitly documents production signing.
 
 ## 2026-12-08 — MT5 reviewed-history retention and Trading reachability

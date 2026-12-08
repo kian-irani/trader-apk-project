@@ -35,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.Habit
 import ir.trader.journal.domain.model.HabitLog
 import ir.trader.journal.domain.model.SleepRecord
@@ -172,11 +173,11 @@ fun LifeScreen(
     }
 
     Column(
-        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
+        verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
         Text("سلامت و عادت‌ها", style = MaterialTheme.typography.headlineMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             FilterChip(selected = tab == LifeTab.SLEEP, onClick = { tab = LifeTab.SLEEP }, label = { Text("خواب") })
             FilterChip(selected = tab == LifeTab.HABITS, onClick = { tab = LifeTab.HABITS }, label = { Text("عادت‌ها") })
             FilterChip(selected = tab == LifeTab.REMINDERS, onClick = { tab = LifeTab.REMINDERS }, label = { Text("یادآورها") })
@@ -318,7 +319,7 @@ private fun SleepSection(
             val start = Instant.ofEpochMilli(record.bedtimeEpochMillis).atZone(zone)
             val end = Instant.ofEpochMilli(record.wakeTimeEpochMillis).atZone(zone)
             Card {
-                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                     Text("${start.toLocalDate()}  •  ${start.toLocalTime()} تا ${end.toLocalTime()}", style = MaterialTheme.typography.titleMedium)
                     Text("مدت خواب: ${record.durationMinutes / 60} ساعت و ${record.durationMinutes % 60} دقیقه")
                     record.note?.takeIf(String::isNotBlank)?.let { Text(it) }
@@ -352,7 +353,7 @@ private fun HabitSection(
             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(habit.title, style = MaterialTheme.typography.titleMedium)
                 Text("پیشرفت امروز: ${progress.toString().removeSuffix(".0")} از ${habit.targetValue.toString().removeSuffix(".0")} ${habit.unit}")
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     TextButton(onClick = {
                         onSaveLog(HabitLog(habit.id, date.toEpochDay(), (progress + 1.0).coerceAtMost(habit.targetValue)))
                     }) { Text("ثبت +۱") }
@@ -384,7 +385,7 @@ private fun HabitSection(
             onDismissRequest = { showEditor = false },
             title = { Text(if (editingHabit == null) "عادت جدید" else "ویرایش عادت") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     OutlinedTextField(title, { title = it; validation = null }, label = { Text("عنوان عادت") }, modifier = Modifier.fillMaxWidth().testTag("habit_title"))
                     OutlinedTextField(unit, { unit = it }, label = { Text("واحد (مثلاً لیوان، دقیقه، بار)") }, modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(target, { target = it.filter { c -> c.isDigit() || c == '.' }.take(8); validation = null }, label = { Text("هدف روزانه") }, modifier = Modifier.fillMaxWidth())
@@ -455,7 +456,7 @@ private fun ReminderSection(
                 Text(reminder.title, style = MaterialTheme.typography.titleMedium)
                 Text("%02d:%02d".format(Locale.ROOT, reminder.hour, reminder.minute))
                 reminder.note?.takeIf(String::isNotBlank)?.let { Text(it) }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     TextButton(onClick = {
                         onSave(reminder.copy(isEnabled = !reminder.isEnabled, updatedAtEpochMillis = maxOf(System.currentTimeMillis(), reminder.createdAtEpochMillis)))
                     }) { Text(if (reminder.isEnabled) "خاموش‌کردن" else "روشن‌کردن") }
@@ -472,12 +473,12 @@ private fun ReminderSection(
             onDismissRequest = { showEditor = false },
             title = { Text("یادآور جدید") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     OutlinedTextField(title, { title = it; validation = null }, label = { Text("عنوان") }, modifier = Modifier.fillMaxWidth().testTag("reminder_title"))
                     OutlinedTextField(note, { note = it }, label = { Text("توضیحات (اختیاری)") }, modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(time, { time = it; validation = null }, label = { Text("ساعت (HH:mm)") }, modifier = Modifier.fillMaxWidth().testTag("reminder_time"))
                     Text("روزهای تکرار")
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                         days.forEachIndexed { index, day ->
                             val bit = 1 shl index
                             FilterChip(

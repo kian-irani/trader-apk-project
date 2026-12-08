@@ -25,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.ExerciseSet
 import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.domain.model.HydrationEntry
@@ -84,8 +85,8 @@ fun WellnessScreen(
     }
 
     Column(
-        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
+        verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
         Text("ورزش، تغذیه و تمرکز", style = MaterialTheme.typography.headlineMedium)
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -166,10 +167,10 @@ private fun WorkoutSection(
     if (plans.isEmpty()) Text("هنوز برنامه تمرینی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
     plans.forEach { plan ->
         Card {
-            Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                 Text(plan.title, style = MaterialTheme.typography.titleMedium)
                 plan.description?.let { Text(it) }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     TextButton(onClick = {
                         editingPlan = plan
                         planTitle = plan.title
@@ -207,7 +208,7 @@ private fun WorkoutSection(
         ) { Text("شروع جلسه تمرین") }
     } else {
         Card {
-            Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("جلسه فعال: ${activeSession.title}", style = MaterialTheme.typography.titleMedium)
                 Text("شروع: ${DateFormatter.dateTime(activeSession.startedAtEpochMillis, zone.id)}")
                 Button(
@@ -233,7 +234,7 @@ private fun WorkoutSection(
     }
     sessions.filter { it.endedAtEpochMillis != null }.forEach { session ->
         Card {
-            Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                 Text(session.title, style = MaterialTheme.typography.titleMedium)
                 Text("${DateFormatter.dateTime(session.startedAtEpochMillis, zone.id)} • ${DateFormatter.durationMinutes(session.durationMinutes ?: 0)}")
                 val sessionSets = sets.filter { it.sessionId == session.id }
@@ -274,11 +275,11 @@ private fun WorkoutSection(
             onDismissRequest = { showPlanEditor = false },
             title = { Text(if (editingPlan == null) "برنامه تمرین جدید" else "ویرایش برنامه تمرین") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     OutlinedTextField(planTitle, { planTitle = it; editorError = null }, label = { Text("عنوان برنامه") }, modifier = Modifier.fillMaxWidth().testTag("workout_plan_title"))
                     OutlinedTextField(planDescription, { planDescription = it }, label = { Text("توضیحات (اختیاری)") }, modifier = Modifier.fillMaxWidth())
                     Text("روزهای تمرین")
-                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                         listOf(1 to "د", 2 to "س", 4 to "چ", 8 to "پ", 16 to "ج", 32 to "ش", 64 to "ی").forEach { (bit, label) ->
                             FilterChip(
                                 selected = (daysMask and bit) != 0,
@@ -323,7 +324,7 @@ private fun WorkoutSection(
             onDismissRequest = { showSetEditor = false },
             title = { Text("ثبت حرکت") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     OutlinedTextField(exerciseName, { exerciseName = it; editorError = null }, label = { Text("نام حرکت") }, modifier = Modifier.fillMaxWidth().testTag("workout_exercise_name"))
                     OutlinedTextField(repetitions, { repetitions = it.filter(Char::isDigit).take(4); editorError = null }, label = { Text("تکرار") }, modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(weight, { weight = it.filter { ch -> ch.isDigit() || ch == '.' }.take(8); editorError = null }, label = { Text("وزن (کیلوگرم، اختیاری)") }, modifier = Modifier.fillMaxWidth())
@@ -378,7 +379,7 @@ private fun HydrationSection(
     Text("ثبت آب و نوشیدنی", style = MaterialTheme.typography.titleLarge)
     Text("مجموع ثبت‌شده امروز: ${todayEntries.sumOf { it.amountMl }} میلی‌لیتر")
     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
         listOf(250, 500, 750).forEach { value ->
             FilterChip(selected = amount == value.toString(), onClick = { amount = value.toString() }, label = { Text("$value ml") })
         }
@@ -398,7 +399,7 @@ private fun HydrationSection(
     ) { Text("ثبت مقدار") }
     entries.forEach { entry ->
         Card {
-            Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            Row(Modifier.fillMaxWidth().padding(TraderSpacing.md), horizontalArrangement = Arrangement.SpaceBetween) {
                 Column {
                     Text("${entry.amountMl} میلی‌لیتر", style = MaterialTheme.typography.titleMedium)
                     Text(DateFormatter.dateTime(entry.consumedAtEpochMillis, zone.id), color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -476,7 +477,7 @@ private fun NutritionSection(
     }
     entries.forEach { entry ->
         Card {
-            Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                 Text(entry.description, style = MaterialTheme.typography.titleMedium)
                 Text("${entry.mealType} • ${DateFormatter.dateTime(entry.consumedAtEpochMillis, zone.id)}")
                 entry.caloriesKcal?.let { Text("انرژی ثبت‌شده: $it kcal") }
@@ -492,7 +493,7 @@ private fun NutritionSection(
             onDismissRequest = { showEditor = false },
             title = { Text(if (editingEntry == null) "ثبت وعده غذایی" else "ویرایش وعده غذایی") },
             text = {
-                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     OutlinedTextField(mealType, { mealType = it }, label = { Text("نوع وعده") }, modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(description, { description = it; error = null }, label = { Text("شرح غذا") }, modifier = Modifier.fillMaxWidth().testTag("nutrition_description"))
                     OutlinedTextField(calories, { calories = it.filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text("کالری (اختیاری)") }, modifier = Modifier.fillMaxWidth())
@@ -575,11 +576,11 @@ private fun FocusSection(
         }
     } else {
         Card {
-            Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(active.subject, style = MaterialTheme.typography.titleMedium)
                 Text("شروع: ${DateFormatter.dateTime(active.startedAtEpochMillis, zone.id)}")
                 Text("وقفه‌ها: ${active.interruptionCount}")
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     TextButton(onClick = { onSave(active.copy(interruptionCount = active.interruptionCount + 1)) }) { Text("ثبت وقفه") }
                     Button(onClick = { onSave(active.copy(endedAtEpochMillis = System.currentTimeMillis())) }, modifier = Modifier.testTag("focus_finish")) {
                         Text("پایان جلسه")
@@ -593,7 +594,7 @@ private fun FocusSection(
     }
     sessions.filter { it.endedAtEpochMillis != null }.forEach { session ->
         Card {
-            Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                 Text(session.subject, style = MaterialTheme.typography.titleMedium)
                 Text("${DateFormatter.durationMinutes(session.durationMinutes ?: 0)} • ${session.interruptionCount} وقفه")
                 session.goal?.let { Text(it) }
@@ -620,7 +621,7 @@ private fun FocusSection(
             onDismissRequest = { showEditor = false },
             title = { Text("جلسه تمرکز جدید") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     OutlinedTextField(subject, { subject = it; error = null }, label = { Text("موضوع") }, modifier = Modifier.fillMaxWidth().testTag("focus_subject"))
                     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                     OutlinedTextField(goal, { goal = it }, label = { Text("هدف (اختیاری)") }, modifier = Modifier.fillMaxWidth())
