@@ -1,6 +1,8 @@
 package ir.trader.journal.data.settings
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.toMutablePreferences
 import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import java.io.File
 import java.nio.file.Files
@@ -57,7 +59,7 @@ class Mt5CaptureStatusRepositoryTest {
             // Future warning values must not crash app startup on an older app version.
             dataStore.updateData { preferences ->
                 preferences.toMutablePreferences().apply {
-                    this[androidx.datastore.preferences.core.stringPreferencesKey("last_mt5_capture_warning")] =
+                    this[stringPreferencesKey("last_mt5_capture_warning")] =
                         "FUTURE_WARNING"
                 }
             }
