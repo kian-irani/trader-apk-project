@@ -396,8 +396,8 @@ interface Mt5NotificationInboxDao {
         postedAtEpochMillis: Long,
     ): Int
 
-    @Query("DELETE FROM mt5_notification_inbox WHERE id = :id")
-    suspend fun delete(id: String)
+    @Query("DELETE FROM mt5_notification_inbox WHERE id = :id AND reviewState = 'PENDING'")
+    suspend fun deletePending(id: String): Int
     @Query("DELETE FROM mt5_notification_inbox WHERE reviewState = 'REVIEWED'")
     suspend fun clearReviewed()
     @Query("DELETE FROM mt5_notification_inbox")
