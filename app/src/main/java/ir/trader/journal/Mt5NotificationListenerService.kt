@@ -6,10 +6,13 @@ import android.service.notification.StatusBarNotification
 import ir.trader.journal.data.local.DatabaseFactory
 import ir.trader.journal.data.repository.Mt5NotificationInboxRepository
 import ir.trader.journal.data.settings.AppSettingsRepository
+import ir.trader.journal.data.settings.Mt5CaptureStatusRepository
+import ir.trader.journal.domain.trading.Mt5CaptureWarning
+import ir.trader.journal.domain.trading.Mt5NotificationCaptureOutcome
+import ir.trader.journal.domain.trading.Mt5NotificationSourceFilter
 import ir.trader.journal.platform.Mt5NotificationCaptureCoordinator
 import ir.trader.journal.platform.Mt5RawNotificationPayload
 import ir.trader.journal.platform.NotificationListenerAccess
-import ir.trader.journal.domain.trading.Mt5NotificationSourceFilter
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -25,12 +28,13 @@ import kotlinx.coroutines.launch
  * Android grants listener access at OS level. The capture coordinator applies a second,
  * in-app consent gate and an exact source-package allowlist before reading notification text.
  * Raw text is transient: only validated structured fields and a one-way deduplication digest
- * reach Room.
+ * reach Room. Queue/storage warnings are persisted separately from the Room inbox.
  */
 class Mt5NotificationListenerService : NotificationListenerService() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private lateinit var settings: AppSettingsRepository
     private lateinit var inbox: Mt5NotificationInboxRepository
+    private lateinit var captureStatus: Mt5CaptureStatusRepository
     private lateinit var captureCoordinator: Mt5NotificationCaptureCoordinator
 
     override fun onCreate() {
@@ -39,6 +43,7 @@ class Mt5NotificationListenerService : NotificationListenerService() {
         inbox = Mt5NotificationInboxRepository(
             DatabaseFactory.get(applicationContext).mt5NotificationInboxDao(),
         )
+        captureStatus = Mt5CaptureStatusRepository(applicationContext)
         captureCoordinator = Mt5NotificationCaptureCoordinator(
             isAndroidListenerEnabled = {
                 NotificationListenerAccess.isEnabled(applicationContext)
@@ -68,7 +73,7 @@ class Mt5NotificationListenerService : NotificationListenerService() {
         if (!Mt5NotificationSourceFilter.accepts(sbn.packageName)) return
         serviceScope.launch {
             try {
-                captureCoordinator.capture(
+                val outcome = captureCoordinator.capture(
                     sourcePackage = sbn.packageName,
                     notificationKey = sbn.key,
                     capturedAtEpochMillis = System.currentTimeMillis(),
@@ -94,12 +99,30 @@ class Mt5NotificationListenerService : NotificationListenerService() {
                         }
                     },
                 )
+                when (outcome) {
+                    Mt5NotificationCaptureOutcome.CAPTURED -> captureStatus.clearWarning()
+                    Mt5NotificationCaptureOutcome.QUEUE_FULL ->
+                        captureStatus.recordWarning(Mt5CaptureWarning.QUEUE_FULL)
+                    Mt5NotificationCaptureOutcome.DUPLICATE,
+                    Mt5NotificationCaptureOutcome.REJECTED -> Unit
+                }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                // Notification callbacks must not crash the system-bound listener service.
-                // Raw notification content is intentionally never written to logs.
+                // Keep the system-bound listener alive. Persist only a generic warning code;
+                // raw notification content and exception messages are intentionally not logged.
+                recordStorageWarning()
             }
+        }
+    }
+
+    private suspend fun recordStorageWarning() {
+        try {
+            captureStatus.recordWarning(Mt5CaptureWarning.STORAGE_ERROR)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // The independent warning store may itself be unavailable; never crash the listener.
         }
     }
 
