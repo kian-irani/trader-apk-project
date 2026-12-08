@@ -156,3 +156,21 @@ The initial Native persistence boundary is merged into main and validated by PR 
 ## NATIVE-05 — Native dashboard, planner and checklist
 
 PR #68 is merged. Today dashboard, Planner and Checklist run in Jetpack Compose, backed by PlannerRepository and Room v1. The domain scheduling layer handles one-off and weekly tasks, start-date boundaries, daily progress and next-action selection. Planner supports task create/edit/delete, weekly navigation/date picker, optional time/duration/priority and recurrence. Checklist persists per-date status. Exact-head and post-merge CI passed; physical-device QA remains pending.
+
+## Native UX and trading-report integration update — 2026-12-08
+
+### Trade account and P/L currency — PR #165
+
+Trade records now support a non-sensitive local account alias and an explicit nullable ISO-4217 P/L currency. Room migration v4→v5 is additive and the generated v5 schema is committed. Backup serialization preserves both new fields and null legacy values. MT5 import maps only explicit currency metadata; report groups are separated by account and currency. Financial records with unknown account/currency are isolated rather than combined, and unverified monetary totals display as unavailable instead of zero. Exact-head Android CI, schema, CodeQL, dependency, documentation and artwork checks passed; post-merge main CI/CodeQL and physical-device acceptance remain.
+
+### Searchable Settings — PR #170
+
+Native Settings now includes bilingual Persian/English search. Search normalizes whitespace and Persian ZWNJ, filters existing settings groups without changing saved preferences and displays an explicit no-results state. Functional and Compose regression tests cover normalization, filtering, empty results and preservation of state. Typed settings schema and complete module dependency/hide-not-delete behavior remain open UX-02 acceptance items.
+
+### Planner and Today accessibility regression — PR #171
+
+Automated Compose/Robolectric tests verify RTL direction and reachability of Planner/Today timeline and primary actions at large font scales. Timeline items expose a complete screen-reader announcement. This improves automated coverage but does not replace manual TalkBack, device-size, performance or physical-device testing.
+
+### UX-01 design-system work — PR #169 pending
+
+A separate open PR adds semantic Light/Dark/AMOLED roles, typography roles using the local Vazirmatn family, shared shape/spacing/motion tokens, reusable Compose components and an internal gallery. The dedicated Roborazzi baseline workflow has committed and verified the updated onboarding screenshot; exact-head feature CI/CodeQL and final visual review are still required.
