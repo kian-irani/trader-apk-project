@@ -140,6 +140,35 @@ class Mt5NotificationInboxRepositoryTest {
         }
     }
 
+    @Test
+    fun clearReviewedHistoryPreservesPendingEvents() = runBlocking {
+        val database = newDatabase()
+        try {
+            val repository = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
+            val pendingEvent = Mt5NotificationParser.parse(
+                "'123456': deal #990 buy 0.10 XAUUSD at 2650.50",
+                1_800_000_000_000L,
+            )!!
+            val reviewedEvent = Mt5NotificationParser.parse(
+                "'123456': deal #991 sell 0.10 EURUSD at 1.07500",
+                1_800_000_000_100L,
+            )!!
+            repository.capture("pending-to-keep", pendingEvent, 1_800_000_000_010L)
+            repository.capture("reviewed-to-clear", reviewedEvent, 1_800_000_000_110L)
+            val reviewedId = repository.observePending().first().first { it.referenceTicket == "991" }.id
+            assertTrue(repository.markReviewed(reviewedId))
+
+            repository.clearReviewedHistory()
+
+            val remainingPending = repository.observePending().first()
+            assertEquals(1, remainingPending.size)
+            assertEquals("990", remainingPending.single().referenceTicket)
+            assertEquals(1, repository.observeRecent().first().size)
+        } finally {
+            database.close()
+        }
+    }
+
     private fun newDatabase() = Room.inMemoryDatabaseBuilder(
         RuntimeEnvironment.getApplication(),
         TraderDatabase::class.java,
