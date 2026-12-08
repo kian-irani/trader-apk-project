@@ -26,7 +26,7 @@
 
 | حوزه | وضعیت | توضیح |
 |---|---|---|
-| NATIVE-01 تا NATIVE-09 | پایه Native ادغام‌شده؛ Health Connect sleep import ناقص | ماژول‌های زندگی، شخصی، مالی و ژورنال دستی موجودند؛ NATIVE-06.5 برای مسیر واقعی Health Connect باز است |
+| NATIVE-01 تا NATIVE-09 | پایه Native ادغام‌شده؛ Health Connect import اولیه موجود و pagination در حال اصلاح | ماژول‌های زندگی، شخصی، مالی و واردسازی اولیه خواب موجودند؛ تکمیل pagination، provenance و Device QA در NATIVE-06.5 باز است |
 | NATIVE-10 | پیاده‌سازی یکپارچه؛ پذیرش دستگاه باز | Listener بومی، رضایت دوگانه، صف Room، بررسی/ویرایش/حذف و واردسازی تأییدشده؛ چرخه واقعی مجوز و قالب اعلان‌ها نیازمند Device QA |
 | NATIVE-11 | پیاده‌سازی و تست خودکار ادغام‌شده | Backup کامل Room/DataStore، رمزگذاری، SAF، Preview/Restore و recovery؛ QA گوشی واقعی باز |
 | NATIVE-12 | گزارش‌ها ادغام‌شده؛ پذیرش نهایی باز | Trading/Life/Wellness/Finance و جداسازی حساب/ارز؛ بازبینی صحت و UX نهایی |
@@ -112,13 +112,13 @@
   - شاهد: PR #191 ادغام شد؛ head `5b1eff86dbfe73eae00bb3a46cab60efd0e1cf87` تمام Checkها از جمله Android Debug + Room schema و CodeQL را PASS کرد.
   - محدودیت: ترجمه کامل متن‌ها، قالب‌بندی locale-sensitive و Device QA هنوز بخشی از UX-07 باز هستند.
 
-- [ ] **NATIVE-06.5 — پیاده‌سازی واقعی Health Connect Sleep Import (شکاف فعلی)**
-  - یافته ممیزی: در `app/src/main/java` هیچ استفاده‌ای از `HealthConnectClient`، `ReadRecordsRequest` یا `SleepSessionRecord` و هیچ Reader/Repository متصل به Health Connect وجود ندارد. فقط dependency در `app/build.gradle`، مجوز `READ_SLEEP`، package query و `HealthPermissionRationaleActivity` موجودند. `RoomSleepRepository` صرفاً CRUD رکورد محلی است.
-  - Scope: پیاده‌سازی adapter بومی و read-only، بررسی availability/permission، خواندن بازه محدود ۳۰ روزه با page-token، mapping زمان با offset معتبر، dedupe و حفظ رکوردهای دستی؛ در صورت نیاز طراحی migration برای source/provenance بدون حدس‌زدن metadata.
-  - پذیرش: import فقط با opt-in و مجوز معتبر؛ pagination بیش از ۱۰۰ session؛ cross-midnight و DST؛ timestamp بدون offset حدس زده نشود؛ revoke/cancellation بدون partial invalid writes؛ manual recordها حفظ شوند؛ منبع و زمان import قابل ممیزی باشد.
-  - فایل‌ها: Health Connect platform adapter، repository/domain mapping، schema فقط در صورت نیاز، permission/onboarding UI و تست‌ها.
-  - Validation: fake/client contract tests برای pagination، overlap/dedupe، missing offsets، invalid/overlap sessions، permission revoke و backup/restore provenance؛ سپس Device QA با Health Connect واقعی.
-  - وضعیت: پیاده‌سازی انجام‌نشده؛ dependency و rationale به‌تنهایی قابلیت import محسوب نمی‌شوند.
+- [ ] **NATIVE-06.5 — تکمیل Health Connect Sleep Import و یکپارچگی داده**
+  - یافته ممیزی اصلاح‌شده: `LifeScreens.kt` از قبل availability و READ_SLEEP opt-in را بررسی می‌کند و `SleepSessionRecord` را به Room می‌نویسد؛ اما فقط یک درخواست `pageSize = 1000` اجرا می‌شود و `pageToken` دنبال نمی‌شود. پس واردسازی اولیه موجود است، نه پیاده‌سازی کامل.
+  - Scope: جایگزینی درخواست تک‌صفحه‌ای با reader صفحه‌بندی‌شده، محدودیت ۳۰ روز پیش‌فرض/۹۰ روز حداکثر، dedupe بر اساس source ID، حفظ package name و nullable offsets، و بررسی رفتار revoke/resume. PR #196 این اصلاح را پیاده‌سازی کرده و منتظر CI است.
+  - پذیرش: بیش از ۱۰۰ session بدون truncation؛ blank terminal token پایان صفحه‌ها محسوب شود؛ token تکراری حلقه بی‌نهایت نسازد؛ timestampها از Instant منبع گرفته شوند و offset گمشده حدس زده نشود؛ manual/local rows حفظ شوند؛ منبع و زمان import قابل ممیزی باشد.
+  - فایل‌ها: `data/health/HealthConnectSleepReader.kt`، `ui/life/LifeScreens.kt`، تست‌های reader؛ گام بعدی schema/provenance ساختاریافته و backup/restore در صورت نیاز.
+  - Validation: تست pagination، duplicate IDs، repeated token، invalid lookback، missing offsets، permission revoke و Device QA با Health Connect واقعی.
+  - وضعیت: مسیر اولیه موجود؛ pagination در PR #196 در حال تکمیل؛ Device QA و structured provenance هنوز باز.
 
 - [x] **NATIVE-09.5 — تأیید UX و پوشش تست اعتبارسنجی معامله**
   - شاهد Issue #51: یافته قدیمی درباره Java `NativeTradeEntryDialog` به فرم فعلی Kotlin/Compose مربوط نیست. `TradeRecord.init` هم‌اکنون BUY/SELL geometry، مثبت/finite بودن قیمت‌ها و optional بودن SL/TP را enforce می‌کند؛ `TradeRiskCalculatorTest` نیز تست‌های Domain جهت‌دار دارد.
