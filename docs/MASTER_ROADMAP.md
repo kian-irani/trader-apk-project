@@ -5,7 +5,7 @@
 
 ## وضعیت تحویل در main — 2026-12-09
 
-آخرین main: `cbfd63f9b88771c0c2268176602324200d351fff`؛ PRهای #211، #212 و #214 پس از #209 ادغام شدند. PR #214 شناسه حساب MT5 را روی معامله واردشده نگه می‌دارد و Close با حساب متفاوت را رد می‌کند؛ Room schema به v7 با migration 6→7 ارتقا یافته است. تمام Checkهای exact-head PR #214 موفق بودند. پس از Merge، Legacy JS/workflow lint، JavaScript CodeQL و safe branch cleanup موفق شده‌اند؛ Android CI و Java/Kotlin CodeQL هنوز در حال اجرا هستند. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
+آخرین main: `cbfd63f9b88771c0c2268176602324200d351fff`؛ PRهای #211، #212 و #214 پس از #209 ادغام شدند. PR #214 شناسه حساب MT5 را روی معامله واردشده نگه می‌دارد و Close با حساب متفاوت را رد می‌کند؛ Room schema به v7 با migration 6→7 ارتقا یافته است. تمام Checkهای exact-head PR #214 و post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe branch cleanup روی main موفق شده‌اند. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
 
 ## 1. تعریف محصول و تصمیم پلتفرم
 
