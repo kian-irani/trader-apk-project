@@ -77,6 +77,25 @@ class TradeAnalyticsTest {
         assertTrue(runCatching { TradeAnalytics.summarize(trades) }.isFailure)
     }
 
+    @Test fun monetaryTradesWithUnknownAccountOrCurrencyRemainIndividuallyScoped() {
+        val unknownAccountTrades = listOf(
+            trade("unknown-account-a", 100.0, 10L, accountAlias = null, currency = "USD"),
+            trade("unknown-account-b", 200.0, 20L, accountAlias = null, currency = "USD"),
+        )
+        val unknownCurrencyTrades = listOf(
+            trade("unknown-currency-a", 300.0, 30L, accountAlias = "Monta Primary", currency = null),
+            trade("unknown-currency-b", 400.0, 40L, accountAlias = "Monta Primary", currency = null),
+        )
+
+        val groups = TradeAnalytics.groupByAccountAndCurrency(unknownAccountTrades + unknownCurrencyTrades)
+
+        assertEquals(4, groups.size)
+        assertEquals(listOf(100.0, 200.0), groups.take(2).map { it.summary.netProfit }.sorted())
+        assertEquals(listOf(300.0, 400.0), groups.drop(2).map { it.summary.netProfit }.sorted())
+        assertTrue(runCatching { TradeAnalytics.summarize(unknownAccountTrades) }.isFailure)
+        assertTrue(runCatching { TradeAnalytics.summarize(unknownCurrencyTrades) }.isFailure)
+    }
+
     @Test fun averageRealizedRUsesOnlyTradesWithValidStopRisk() {
         val buy = TradeRecord(
             id = "buy", symbol = "XAUUSD", direction = TradeDirection.BUY,
