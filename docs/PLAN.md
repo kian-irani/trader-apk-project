@@ -158,12 +158,33 @@
 - [ ] **GIT-06 — Branch inventory تازه و پاک‌سازی امن**
   - پذیرش: هر Branch با PR باز و Diff فایل‌به‌فایل مقایسه شود؛ فقط Branch بدون PR باز، محافظت‌نشده و بدون Commit/File diff منحصربه‌فرد حذف شود؛ ancestry divergence ناشی از squash به‌تنهایی دلیل حذف/ادغام نیست.
 
-## 5. PRهای باز و تصمیم جاری
+## 5. GitHub Issue tracker alignment
+
+Issueهای باز اکنون با مسیر Native هم‌راستا شده‌اند:
+
+| Issue | دامنه جاری |
+|---|---|
+| #52 | Native Design System، RTL، Accessibility و Device QA |
+| #49 | Native MT5 dedupe، queue reliability و event review |
+| #48 | Native MT5 opt-in و حفظ pending events؛ implementation انجام شده، QA باز |
+| #51 | اعتبارسنجی هندسه BUY/SELL و optional fields |
+| #50 | Native Health Connect pagination، timezone و import integrity |
+| #32 | Native runtime parity و Device QA |
+| #47 | Native Settings و permission lifecycle |
+| #46 | Health Connect Native sleep import و Device QA |
+| #45 | Native MT5 consent controls و lifecycle QA |
+| #44 | Native onboarding، settings و permission acceptance |
+| #31 | UX umbrella برای معیارهای Native UX-00…07 |
+| #4 | Native Today dashboard acceptance |
+
+Issueهای #53 و #29 (PWA)، #2 (Legacy WebView baseline) و #30 (مهاجرت مخزن قدیمی) با دلیل not planned بسته شدند؛ هیچ Repository خارجی حذف یا Archive نشده است.
+
+## 6. PRهای باز و تصمیم جاری
 
 | PR | موضوع | وضعیت/اقدام |
 |---|---|---|
-| #179 | Native Preview workflow | در بررسی؛ Gateهای مشاهده‌شده سبز به‌جز CodeQL که در حال اجرا بود |
-| #178 | Trading RTL/Font Scale test | CI شکست؛ QA-01 باید علت را اصلاح کند |
+| #180 | ممیزی و همگام‌سازی مستندات Native | PR مستندات؛ CI روی آخرین head در حال اجرا/اعتبارسنجی است |\n| #179 | Native Preview workflow | آخرین head `491e16db893d9c06008bdfe96a7a818ebd4d27a2`؛ Android CI، CodeQL، Dependency Review، Docs و Artwork PASS |
+| #178 | Trading RTL/Font Scale test | اصلاح semantics/scroll در commit `fd64f695e2745884a61f1c1d16fa9fc2accf44be`؛ CI جدید در حال اجراست |
 | #81 | setup-java 5→6 | Base قدیمی؛ rebase و سازگاری بررسی شود |
 | #78–#80, #82–#85 | GitHub Actions / Gradle upgrades | Base قدیمی یا غیرقابل Merge؛ بررسی گروهی و کنترل‌شده |
 | #86 | Robolectric 4.16.1→4.18.1 | Base قدیمی؛ تست سازگاری لازم |
@@ -208,5 +229,5 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 ## 11. Handoff
 
 - نقطه شروع: [STATUS.md](STATUS.md) و آخرین main/PR/Actions.
-- اولین کار اجرایی: DOC-01 تا DOC-03 در شاخه مستندات؛ هم‌زمان بررسی ریشه‌ای QA-01 و CI-01 فقط روی مسیرهای مستقل.
+- DOC-01 تا DOC-03 در PR #180 پیاده‌سازی شده‌اند؛ پس از عبور exact-head CI ادغام شوند. هم‌زمان QA-01 در PR #178 و CI-01 در PR #179 روی مسیرهای مستقل پیگیری شوند.
 - نیاز به مالک: فعال‌سازی Branch protection و انجام تست‌های فیزیکی Android/MT5/Backup.
