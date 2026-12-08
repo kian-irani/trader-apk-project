@@ -25,6 +25,7 @@ import ir.trader.journal.data.TraderAppContainer
 import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.ui.navigation.AppNavigation
 import ir.trader.journal.ui.theme.TraderJournalTheme
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 class NativeMainActivity : ComponentActivity() {
@@ -50,7 +51,9 @@ class NativeMainActivity : ComponentActivity() {
                 appContainer.fullAppBackupRepository.recoverInterruptedRestore()
                 startupReady = true
                 showAppContent()
-            } catch (_: Throwable) {
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
                 startupReady = true
                 showRecoveryFailure()
             }
