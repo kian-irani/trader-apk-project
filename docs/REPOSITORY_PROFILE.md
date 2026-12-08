@@ -1,6 +1,6 @@
 # GitHub repository profile settings
 
-This file is the owner handoff for repository metadata. The bilingual README, original SVG artwork and static landing page are included in this branch. Repository Administration settings still require owner action.
+This file is the owner handoff for repository metadata. The bilingual README, original SVG artwork and optional static informational landing page are maintained separately from the Native Android app. Repository Administration settings still require owner action.
 
 ## Repository metadata
 
@@ -28,7 +28,7 @@ The vector source is in the repository; the GitHub social-preview setting itself
 
 ## GitHub Pages
 
-The static bilingual landing page is in `docs-site/`. The `Deploy project landing page` workflow publishes it to GitHub Pages. Enable Pages with **Settings → Pages → Build and deployment → GitHub Actions**. Verify the deployment URL before setting Homepage.
+The optional static bilingual project landing page is in `docs-site/`. It is only an informational repository page, not a PWA or web client for the product. The `Deploy project landing page` workflow may publish it to GitHub Pages; this does not create an app runtime or feature surface.
 
 ## Discussions and branch rules
 
@@ -65,7 +65,7 @@ Run the Homepage command only after a successful Pages deployment.
 
 - English and Persian README must have equivalent scope, donation information and factual status.
 - Keep Native app distinct from historical Hybrid/WebView previews.
-- Do not advertise a Native download until a Native artifact is published.
+- The published Native artifact is a limited Wellness-only unsigned Debug preview; do not advertise it as the full product or production-signed release.
 - The current product target is Android; no desktop client is implemented.
 - Keep the donation address visible in both READMEs and in DONATE.md with network and transfer-safety instructions.
 - Do not advertise paid features, priority support or investment returns.

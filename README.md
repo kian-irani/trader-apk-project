@@ -45,7 +45,7 @@ The product is designed to help users manage the whole day—not just trading se
 
 <blockquote>
 <strong>Project state — 8 December 2026</strong><br>
-NATIVE-01 through NATIVE-09 are integrated. NATIVE-10 includes opt-in MT5 notification capture, independent Android/in-app consent, a Room review inbox, explicit user-confirmed open/close trade import and bounded history. A confirmed clear-reviewed-history action is in PR #157 with Android CI in progress; physical-device listener lifecycle and MT5 format QA remain open. NATIVE-11 full-app Room + DataStore backup/restore is integrated: passphrase-encrypted export, SAF import/export, restore preview/confirmation, Settings entry and AtomicFile-backed rollback after process death. Automated migration, corrupted/truncated file, wrong-password, process-death and large-data tests (1,500 trades + 300 reminders) are covered; physical-device recovery QA remains open. NATIVE-12 Trading, Life, Wellness and Finance reports are integrated; account/currency normalization and final QA remain open. NATIVE-13 security hardening is in progress. PR #156 removed the Android WebView Activity, JavaScript bridge, legacy listener/alarm classes and web asset mirror; device smoke and parity QA remain open. UX-00…UX-07 are partially integrated, not complete. The published Native preview remains a limited Wellness-only unsigned Debug APK, not a full-product or production-signed release.
+The Android application is Native-only (Kotlin/Jetpack Compose). NATIVE-01…09 are integrated. NATIVE-10 provides an opt-in MT5 notification listener with independent Android and in-app consent, a local Room review inbox, structured-only persistence, deduplication and explicit user-confirmed trade import; physical-device lifecycle and real-notification QA remain open. NATIVE-11 full Room + DataStore backup/restore, encryption, SAF and recovery are implemented with automated migration/corruption/process-death/large-data coverage; physical-device recovery QA remains open. NATIVE-12 Life, Trading, Wellness and Finance reports are integrated; final correctness and UX review remain. NATIVE-13 and UX-00…UX-07 are not complete. PR #156 removed WebView, JavaScript bridge and web assets from Android runtime. The limited published Native preview is Wellness-only and unsigned; it is not the complete product.
 </blockquote>
 
 ## What is already in the Native app?
@@ -76,7 +76,7 @@ These are illustrative vector mockups derived from current Compose labels and fl
 
 ![Three-screen showcase collage](assets/showcase-collage.svg)
 
-Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.svg) — this is not an implemented desktop client.
+Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.svg) — illustration only; no desktop client is planned or implemented.
 
 | Today dashboard | Trading journal | Settings |
 |---|---|---|
@@ -86,18 +86,19 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 
 | Milestone | Scope | State |
 |---|---|---|
-| UX-00…UX-07 | Native design system, module registry, native Settings, onboarding, dashboard, trading UX, planner and quality pass | In progress — UX-00 PR #91 |\n| NATIVE-10 | Opt-in MT5 notification ingestion, review queue, confirmed import and history controls | Integrated; PR #157 clear-reviewed-history UI in CI; physical-device lifecycle QA remains |
-| NATIVE-11 | Unified encrypted Room + DataStore backup/restore orchestration | Integrated with automated migration/corruption/process-death/large-data tests; physical-device recovery QA remains |
-| NATIVE-12 | Life, trading, risk and behavior analytics/reports | Trading, life, wellness and finance reports integrated; account/currency normalization and QA remain |
-| NATIVE-13 | Security, accessibility, performance and quality assurance | Security guardrails integrated; full accessibility/performance/device audit remains |
-| NATIVE-14 | Remove legacy WebView/runtime assets after Native feature parity | WebView Activity/bridge and APK web assets removed in PR #156; device smoke and parity QA remain |
-| NATIVE-15 | Native release candidate, final validation and preview release | Planned |
+| UX-00…UX-07 | Native design system, modules/settings, onboarding, dashboard, trading, planner and accessibility | Partial; acceptance criteria remain open |
+| NATIVE-10 | MT5 notification listener and review/import pipeline | Implemented; physical-device permission lifecycle and real-format QA remain |
+| NATIVE-11 | Encrypted Room/DataStore backup and restore | Implemented with automated recovery tests; physical-device QA remains |
+| NATIVE-12 | Life, trading, wellness and finance reports | Integrated; final calculation and UX review remain |
+| NATIVE-13 | Security, accessibility and performance | Partial; full audit and device QA remain |
+| NATIVE-14 | Native parity and legacy retirement audit | WebView/JS bridge/assets removed from Android runtime; dependency audit and device smoke remain |
+| NATIVE-15 | Native Release Candidate and Preview | Blocked until all quality and device gates pass |
 
 **Important trading boundary:** monetary position sizing remains disabled until the user supplies valid account and instrument contract metadata. The MT5 integration is intended to read supported notifications only. The app must never request broker passwords or place, modify or close orders.
 
 ## Product principles
 
-- **Native Android:** Kotlin, Jetpack Compose and native Android APIs; WebView/HTML/JavaScript are legacy reference material, not the target runtime.
+- **Native Android:** Kotlin, Jetpack Compose and native Android APIs; WebView, HTML and JavaScript are outside the Android product roadmap; no new feature development is performed there.
 - **Local-first and offline-first:** personal and trading records are stored locally. No backend, account system or cloud synchronization is part of the current MVP.
 - **Persian-first and RTL:** Persian is a first-class interface language; symbols, prices and technical values retain correct LTR presentation.
 - **Consent-based permissions:** explain each permission, request it only when needed and show how to revoke it.
@@ -189,16 +190,14 @@ web/                 Legacy web/PWA reference; not the Native runtime
 
 ## MetaTrader notification logging
 
-**Not active in the current Native build.** The legacy `MtListener.java` filters MetaTrader package names and a narrow quoted-ticket notification pattern, then queues text in SharedPreferences. The manifest keeps the listener disabled. This legacy pattern is not a supported-format guarantee.
-
-Before Native activation, the project requires explicit Notification Access consent, conservative tested parsing, durable idempotent Room queueing, and a user review/edit/discard flow. Notification text can contain sensitive trading data; no broker credentials or order execution are involved. See [METATRADER-LOGGING.md](docs/METATRADER-LOGGING.md).
+The Native listener is implemented as an opt-in feature. Capture requires both Android Notification Access and explicit in-app consent. The service filters MetaTrader sources, parses supported notification formats and stores structured fields plus a deduplication digest in Room; raw notification text is transient. Events remain pending until user review, and trade import requires explicit confirmation. Physical-device permission/revocation/restart and real-format QA remain open. See [METATRADER-LOGGING.md](docs/METATRADER-LOGGING.md).
 
 ## Documentation
 
 | Document | What it contains |
 |---|---|
 | [Product scope](docs/PRODUCT_SCOPE.md) | Mission, boundaries and non-goals |
-| [Execution plan](docs/PLAN.md) | Prioritized tasks, acceptance criteria and next handoff |
+| [Execution plan](docs/PLAN.md) | Live task board, acceptance criteria and next action |
 | [Master roadmap](docs/MASTER_ROADMAP.md) | Product phases and milestone definitions |
 | [Current status](docs/STATUS.md) | Verified implementation state and blockers |
 | [Feature inventory](docs/FEATURES.md) | Implemented, partial and planned features |
@@ -207,26 +206,26 @@ Before Native activation, the project requires explicit Notification Access cons
 | [Build & test](docs/BUILD_AND_TEST.md) | Local and CI validation instructions |
 | [Changelog](CHANGELOG.md) | Version and milestone history |
 | [Support & donations](docs/community/DONATE.md) | Optional support channels and TRON address |
-| [Project plan entry point](docs/PLAN.md) | Root-level pointer to the detailed execution plan |
 | [Reading guide](docs/GETTING_STARTED.md) | Recommended contributor and user reading order |
 | [Documentation index](docs/README.md) | Full user, developer and repository guides |
 | [Brand guide](docs/BRAND.md) | Product identity and visual system |
 | [Routine planner](docs/ROUTINE-PLANNER.md) | Planning inputs and current schedule boundaries |
-| [MetaTrader logging](docs/METATRADER-LOGGING.md) | Current disabled state and future read-only design |
+| [MetaTrader logging](docs/METATRADER-LOGGING.md) | Implemented Native opt-in listener, structured inbox and physical QA |
 | [Repository settings](docs/REPO-SETTINGS.md) | GitHub metadata and owner-only actions |
 | [Repository profile](docs/REPOSITORY_PROFILE.md) | Prepared GitHub description, topics and social-preview handoff |
+| [Project audit](docs/PROJECT_AUDIT_2026-12-08.md) | Documentation and repository findings from 8 December 2026 |
 
 ## Privacy & security
 
 - Local-first storage with Room and DataStore; no backend account or cloud sync in the current Native MVP.
 - Optional Health Connect sleep import is read-only and permission-based.
-- MT5 NotificationListener is disabled until the safe opt-in pipeline is complete.
+- MT5 notification capture requires both Android Notification Access and explicit in-app consent; only structured events are retained locally.
 - No broker passwords, order placement or automatic position management.
 - Read [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
 
 ## Project workflow
 
-Development uses short-lived topic branches and Pull Requests into the sole canonical `main` branch. A milestone is complete only after implementation, relevant tests, exact-head CI, merge and post-merge verification. Historical notes in the Plan/Roadmap are retained for traceability; the latest status snapshot is authoritative.
+Development uses short-lived topic branches and Pull Requests into the sole canonical `main` branch. A milestone is complete only after implementation, relevant tests, exact-head CI, merge and post-merge verification. Historical session records remain in Git history; the live Plan and Roadmap contain only current work.
 
 - [Issues & task tracking](https://github.com/kian-irani/trader-apk-project/issues)
 - [Pull requests](https://github.com/kian-irani/trader-apk-project/pulls)

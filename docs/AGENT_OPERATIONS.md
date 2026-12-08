@@ -39,7 +39,7 @@ Use TODO, IN_PROGRESS, BLOCKED and DONE consistently. DONE requires all acceptan
 
 ## Validation and evidence
 - Run baseline tests before changes when practical and relevant tests after changes.
-- Choose validation by impact: JS tests/static checks; Android unit tests/Debug APK; PWA validation; CodeQL/actionlint; device QA only on a real device/emulator.
+- Choose validation by impact: Native Android unit/Compose tests, lint, Room schema and Debug APK; legacy JavaScript regression only when frozen reference assets/shared workflows are touched; CodeQL/actionlint; physical-device QA only on a real device.
 - Record command/workflow, exact SHA, run ID and PASS/FAIL/SKIPPED. Missing runs or runs for another SHA are not PASS.
 - For failures, inspect job, step and logs, fix root cause and rerun. Keep task open until required validation passes.
 - Never infer runtime behavior from documentation alone.
@@ -81,7 +81,7 @@ This policy does not waive required PR checks or branch protection. Record comma
 - Inspect callers, persistence, backup/restore and migration paths before changing shared behavior.
 - Do not introduce unnecessary dependencies, permissions, services, abstractions or broad refactors.
 - Keep MT5 integration read-only; never place, modify or close broker orders/positions or request broker credentials.
-- Protect secrets and personal data; validate imports, Native bridge inputs and WebView origins.
+- Protect secrets and personal data; validate imported files, external intents/deep links and NotificationListener payloads at Native platform boundaries; WebView is not in the Android runtime.
 - For data-destructive work, define backup, migration and recovery before implementation.
 - Distinguish source inspection, emulator validation and physical-device QA.
 - Keep user-facing reports compact; retain detailed logs and evidence in the repository.

@@ -1,30 +1,49 @@
-# MetaTrader notification logging
+# ثبت اعلان‌های MetaTrader در اپلیکیشن Native
 
-## Status
-**Not implemented as an active Native feature.** `MtListener.java` is legacy code that stores candidate notification text in SharedPreferences. The Android manifest explicitly sets the service to `enabled=false`. A Native Settings consent preference exists, but it does not enable the service.
+## وضعیت فعلی
 
-## Legacy behavior observed in source
-- Package name must contain `metaquotes` or `metatrader`.
-- Group-summary notifications are ignored.
-- Text is accepted only when it matches the legacy pattern beginning with a quoted numeric ticket followed by a colon.
-- The legacy queue is held in SharedPreferences under `mt/q`, capped at 500 entries, with a short time-window duplicate check.
-- A legacy completion notification is shown for a narrow condition involving `deal #` and `profit:`.
+قابلیت دریافت اعلان MT5 در Android Native پیاده‌سازی شده و فقط‌خواندنی است. کلاس اصلی سرویس `Mt5NotificationListenerService` است. در Manifest سرویس با مجوز سیستمی `BIND_NOTIFICATION_LISTENER_SERVICE` تعریف شده است؛ این تعریف به معنی دسترسی خودکار نیست.
 
-This is not a supported-format guarantee. Broker/app versions, localization and notification layouts can change.
+**برای Capture هر دو شرط لازم‌اند:**
+1. کاربر دسترسی Notification Access را در تنظیمات Android اعطا کرده باشد.
+2. کاربر گزینه رضایت MT5/Auto Journal را داخل خود برنامه فعال کرده باشد.
 
-## Required Native design before enablement
-1. Explicit in-app explanation and opt-in.
-2. Android Notification Access granted by the user in system settings.
-3. Service-side consent enforcement and fail-closed behavior after revocation.
-4. Strict package/message filtering.
-5. Conservative versioned parser with synthetic unit-test fixtures.
-6. Durable Room inbox with stable idempotency key and bounded retention.
-7. Review queue where each event can be inspected, edited, accepted or discarded.
-8. No silent journal creation from ambiguous notifications.
-9. Local deletion and privacy controls.
-10. No broker credentials, INTERNET permission, order placement or position modification.
+در نبود هرکدام، Capture باید متوقف بماند. کاربر می‌تواند هر Gate را مستقل لغو کند. تست چرخه واقعی اعطا/لغو و Restart روی گوشی هنوز باز است.
 
-## Privacy
-Notification text may reveal account identifiers, symbols, trade direction, prices and P/L. The user must understand this before granting access. Events remain local. A notification alone must never prove that a trade is complete.
+## جریان فنی
 
-Keep the service disabled until all acceptance criteria and tests pass.
+1. Android اعلان را به Native NotificationListenerService می‌رساند.
+2. فیلتر بسته در مرز callback فقط منبع MetaTrader مجاز را می‌پذیرد.
+3. Capture coordinator وضعیت Android access و in-app consent را بررسی می‌کند؛ متن اعلان فقط پس از عبور از هر دو Gate خوانده می‌شود.
+4. متن خام به‌صورت transient به parser محافظه‌کارانه داده می‌شود.
+5. فقط فیلدهای ساختاریافته معتبر و digest یک‌طرفه deduplication به Room می‌روند؛ متن خام اعلان در Room ذخیره نمی‌شود.
+6. رویداد جدید در صف بررسی قرار می‌گیرد. کاربر می‌تواند آن را اصلاح، تأیید، حذف یا به‌صورت صریح به معامله باز/خروج متصل کند.
+7. پاک‌سازی تاریخچه فقط رویدادهای بررسی‌شده را با تأیید کاربر حذف می‌کند؛ pendingها باقی می‌مانند.
+
+## محدوده Parser
+
+Parser فقط قالب شناخته‌شده و محدود اعلان MetaTrader را استخراج می‌کند: account/ticket، نوع order/deal، side، volume، symbol، price و فیلدهای اختیاری SL/TP/profit/currency. مقدار ناموجود حدس زده نمی‌شود. فیلد تکراری، malformed، ناسازگار یا خارج از قواعد اعتبارسنجی باید رد شود و هرگز به معامله قطعی تبدیل نشود.
+
+قالب اعلان می‌تواند بر اساس نسخه برنامه، بروکر، زبان و تنظیمات کاربر تغییر کند. پشتیبانی از تمام قالب‌ها ادعا نمی‌شود؛ نمونه‌های واقعی فقط با حذف اطلاعات شناسایی‌کننده و در تست کنترل‌شده قابل افزودن‌اند.
+
+## ایمنی و حریم خصوصی
+
+- هیچ رمز بروکر یا اطلاعات ورود حساب درخواست نمی‌شود.
+- هیچ سفارش یا پوزیشنی باز، بسته یا ویرایش نمی‌شود.
+- رویداد اعلان به‌تنهایی اثبات تکمیل معامله نیست.
+- هیچ متن خام اعلان در Log، Crash report یا Artifact تست قرار نمی‌گیرد.
+- فقط فیلدهای لازم برای ژورنال و digest dedupe ذخیره می‌شوند.
+- صف Room محدود و قابل بازبینی/حذف است.
+- داده‌ها محلی می‌مانند؛ هیچ ارسال شبکه‌ای در مسیر اعلان وجود ندارد.
+
+## QA باز
+
+- اعطای Android Notification Access و رضایت داخل برنامه به‌صورت مستقل.
+- لغو هرکدام در حالی که دیگری روشن است.
+- Force-stop، restart و اتصال مجدد Listener.
+- اعلان تکراری، گروهی، malformed و اعلان اپلیکیشن غیر MetaTrader.
+- قالب‌های واقعی MT5 و محدودیت‌های نسخه/بروکر.
+- اصلاح/حذف/واردسازی تأییدشده و نگهداری صف pending.
+- بررسی Logها برای عدم افشای متن خام.
+
+این قابلیت فقط پس از عبور از تست‌های فیزیکی و پذیرش امنیتی برای انتشار کامل تلقی می‌شود.

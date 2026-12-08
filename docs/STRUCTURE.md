@@ -1,39 +1,41 @@
-# Repository structure
+# ساختار مخزن
 
-The repository root is an integration surface, not a document archive. New long-form material belongs in `docs/`.
+Root مخزن محل فایل‌های ضروری Build، ورودی‌های استاندارد GitHub و معرفی پروژه است؛ محل نگهداری Plan، handoff یا گزارش نشست نیست.
 
 ## Root allowlist
 
-| Entry | Reason |
+| مسیر | مسئولیت |
 |---|---|
-| `.github/` | GitHub workflows, templates, skills and automation |
-| `app/` | Android application source and Room schema snapshots |
-| `gradle/`, `gradlew`, `gradlew.bat` | Reproducible Gradle Wrapper |
-| `build.gradle`, `settings.gradle`, `gradle.properties` | Root Gradle configuration |
-| `.gitignore` | Git ignore rules |
-| `README.md`, `README.fa.md` | Primary English and Persian landing pages |
-| `AGENTS.md` | Single agent entry point |
-| `LICENSE`, `SECURITY.md`, `PRIVACY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` | Standard legal/community entry points |
-| `CHANGELOG.md`, `VERSION` | Release history and version marker |
-| `assets/` | Artwork referenced by the README |
-| `docs/` | Product and engineering documentation |
-| `docs-site/` | Static GitHub Pages landing site |
-| `web/`, `tests/` | Legacy Web/PWA reference and regression fixtures retained until NATIVE-14 |
+| `.github/` | Workflowها، Templateها، Skillها و تنظیمات GitHub |
+| `app/` | سورس Native Android، تست‌ها و Room schema snapshots |
+| `gradle/`, `gradlew`, `gradlew.bat` | Gradle Wrapper |
+| `build.gradle`, `app/build.gradle`, `settings.gradle`, `gradle.properties` | پیکربندی Gradle |
+| `README.md`, `README.fa.md` | معرفی اصلی دوزبانه |
+| `AGENTS.md` | تنها ورودی دستورالعمل Agent در Root |
+| `LICENSE`, `SECURITY.md`, `PRIVACY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` | اسناد استاندارد قانونی/جامعه |
+| `CHANGELOG.md`, `VERSION` | تاریخچه تغییرات و نسخه |
+| `assets/` | Artworkهای استفاده‌شده در README |
+| `docs/` | تمام مستندات محصول و مهندسی |
+| `docs-site/` | صفحه معرفی/مستندات مستقل؛ بخشی از APK یا کلاینت محصول نیست |
 
-## Canonical docs
-Top-level canonical documents are `STATUS.md`, `PLAN.md`, `MASTER_ROADMAP.md`, `FEATURES.md`, `ARCHITECTURE.md`, `BUILD_AND_TEST.md`, `DESIGN_SYSTEM.md`, `AUDIT_UX.md`, `DECISIONS.md` and this index.
+## مرز Legacy
 
-- `governance/`: long-form agent policy and project governance.
-- `community/`: optional support and public community details.
-- `releases/`: release notes and legacy release notices.
-- `archive/`: dated snapshots and superseded documents. Historical only.
-- `screenshots/`: rendered evidence, clearly distinguished from concepts.
+`web/` و فایل‌های مرتبط Legacy Web/PWA هستند؛ بخشی از Android APK نیستند و مسیر توسعه قابلیت محصول محسوب نمی‌شوند. تا پایان ممیزی NATIVE-14 فقط برای تست تاریخی، حفظ شواهد یا حذف ایمن باقی می‌مانند. هیچ کد یا قابلیت جدیدی در آن‌ها ساخته نشود. تست‌های JavaScript موجود صرفاً Regression/Workflow guard هستند و هدف محصول را تغییر نمی‌دهند.
 
-Existing specialist guides remain in `docs/` until a link-safe taxonomy migration is performed.
+## Taxonomy مستندات
 
-## Rules
-1. Do not add plans, roadmaps, session logs, handoffs, workflow copies or agent policy files to root.
-2. Do not create a second status source; update `docs/STATUS.md`.
-3. Keep active workflows only in `.github/workflows/`.
-4. Do not remove runtime folders or generated Room schema history during docs cleanup.
-5. Every move must update Markdown links and pass link-check CI.
+- اسناد جاری مرجع در ریشه `docs/`: STATUS، PLAN، MASTER_ROADMAP، FEATURES، ARCHITECTURE، BUILD_AND_TEST، DESIGN_SYSTEM، PRODUCT_SCOPE و این فایل.
+- `governance/`: دستورالعمل‌های Agent و سیاست‌های پروژه.
+- `community/`: اطلاعات حمایت اختیاری.
+- `releases/`: اطلاعیه‌ها و سوابق نسخه‌ها.
+- `screenshots/`: تصاویر و شواهد با منشأ مشخص.
+- سایر راهنماهای تخصصی تا زمان مهاجرت لینک‌محور در `docs/` باقی می‌مانند.
+
+## قواعد
+
+1. سند بلند، Plan، Roadmap، handoff یا سیاست جدید به Root اضافه نشود.
+2. برای وضعیت جاری، سند موازی ساخته نشود؛ فقط `docs/STATUS.md` به‌روز شود.
+3. Workflow اجرایی فقط در `.github/workflows/` نگهداری شود.
+4. پاک‌سازی مستندات نباید سورس، تست یا Room schema history را حذف کند.
+5. هر جابه‌جایی فایل نیازمند اصلاح تمام لینک‌ها و عبور Documentation Link Check است.
+6. ساختار فعلی سورس را بدون refactor مصوب به ساختار چندماژولی فرضی تبدیل نکن.
