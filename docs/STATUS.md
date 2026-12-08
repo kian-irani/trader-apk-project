@@ -1,10 +1,10 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-> آخرین بازبینی: 2026-12-09؛ PRهای #211، #212 و #214 نیز ادغام شدند.  
+> آخرین بازبینی: 2026-12-09؛ PRهای #211، #212، #214، #215 و #216 ادغام شدند.  
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
-> آخرین main: `cbfd63f9b88771c0c2268176602324200d351fff` (ادغام PR #214؛ Room schema v7 و تطبیق حساب MT5 در ژورنال)  
-> آخرین SHA کد Native با تمام Checkهای exact-head موفق: `442fb555e5aae42cbd7786d7892b1b388001ea57` (PR #214؛ Android Debug + Room schema، Java/Kotlin و JavaScript CodeQL و سایر Checkها PASS). Post-merge روی main SHA `cbfd63f9b88771c0c2268176602324200d351fff` نیز Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و Safe cleanup همگی PASS شدند (Runs: `48165297149`، `48165297065`، `48165297298`).
+> آخرین main: `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` (ادغام PR #216؛ UI واردسازی MT5 برای ORDER غیرفعال است)  
+> آخرین SHA کد Native با تمام Checkهای exact-head موفق: `93d6cf6db98b7da5f0b7e6a06261146a8a5fe38a` (PR #216؛ Android Debug + Room schema، Java/Kotlin و JavaScript CodeQL و سایر Checkها PASS). Post-merge روی main SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` نیز Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و Safe cleanup همگی PASS شدند (Runs: `48168793615`، `48168793612`، `48168793769`).
 
 ## خلاصه اجرایی
 
@@ -33,6 +33,7 @@
 | NATIVE-10 | Implemented; physical lifecycle QA open | NotificationListener، dual consent، MT5 inbox، review/edit/discard و confirmed import |
 | NATIVE-10.6 | Queue reliability + automated replay regression integrated; physical lifecycle QA open | PR #186: سقف ۵۰۰ Pending، dedupe پیش از ظرفیت، عدم حذف خودکار Pending و هشدار queue-full/storage failure؛ PR #204 بازپخش پس از ۲۴ ساعت را در تست coordinator پوشش می‌دهد؛ اتصال مجدد واقعی Listener و Device QA باز است |
 | NATIVE-10.7 | Implemented; physical account-matching QA open | PR #212: فقط DEAL برای واردسازی معامله باز؛ PR #214: ذخیره شناسه حساب MT5 روی معامله واردشده، رد Close از حساب متفاوت، مهاجرت Room 6→7 و حفظ فیلد در backup؛ partial close همچنان Pending می‌ماند |
+| NATIVE-10.8 | Implemented; physical UI/lifecycle QA open | PR #216: دکمه‌های «ثبت معامله باز» و «ثبت خروج» فقط برای DEAL نمایش داده می‌شوند؛ ORDER فقط قابل اصلاح/بررسی/حذف است؛ تست Compose مثبت DEAL و منفی ORDER؛ تمام exact-head و post-merge checks موفق |
 | NATIVE-11 | Implemented; physical recovery QA open | Room + DataStore backup/restore، encryption، SAF و recovery journal؛ تست خودکار ادغام شده |
 | NATIVE-12 | Implemented; correctness/UX QA open | گزارش‌های Trading/Life/Wellness/Finance و جداسازی حساب/ارز |
 | NATIVE-13 | Partial | security guardrails موجود؛ TalkBack، RTL/font-scale، performance و Device QA باز |
@@ -43,16 +44,16 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 ## CI — آخرین شواهد واقعی main
 
-**Post-merge verification پس از PR #214:** روی main SHA `cbfd63f9b88771c0c2268176602324200d351fff` تمام workflowهای زیر PASS شدند؛ شامل Android Debug + Room schema، هر دو CodeQL، Legacy JS/workflow lint و Safe topic branch cleanup.
+**Post-merge verification پس از PR #216:** روی main SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` تمام workflowهای زیر PASS شدند؛ شامل Android Debug + Room schema، هر دو CodeQL، Legacy JS/workflow lint و Safe topic branch cleanup.
 
 | Workflow | Run | نتیجه |
 |---|---:|---|
-| Android Debug + Room schema / CI | [48165297149](https://github.com/kian-irani/trader-apk-project/actions/runs/48165297149) | PASS |
-| CodeQL Security Analysis (Java/Kotlin + JavaScript/TypeScript) | [48165297065](https://github.com/kian-irani/trader-apk-project/actions/runs/48165297065) | PASS |
-| Legacy JS regression + workflow lint | [48165297149](https://github.com/kian-irani/trader-apk-project/actions/runs/48165297149) | PASS |
-| Safe topic branch cleanup | [48165297298](https://github.com/kian-irani/trader-apk-project/actions/runs/48165297298) | PASS |
+| Android Debug + Room schema / CI | [48168793615](https://github.com/kian-irani/trader-apk-project/actions/runs/48168793615) | PASS |
+| CodeQL Security Analysis (Java/Kotlin + JavaScript/TypeScript) | [48168793612](https://github.com/kian-irani/trader-apk-project/actions/runs/48168793612) | PASS |
+| Legacy JS regression + workflow lint | [48168793615](https://github.com/kian-irani/trader-apk-project/actions/runs/48168793615) | PASS |
+| Safe topic branch cleanup | [48168793769](https://github.com/kian-irani/trader-apk-project/actions/runs/48168793769) | PASS |
 
-**Exact-head validation پیش از Merge:** PR #214 روی SHA `442fb555e5aae42cbd7786d7892b1b388001ea57` تمام Checkهای خود را PASS کرد؛ از جمله Android unit tests، lint، assembleDebug، Room schema validation، CodeQL هر دو زبان، Dependency Review، artwork و local links. Merge SHA اصلی اکنون `cbfd63f9b88771c0c2268176602324200d351fff` است.
+**Exact-head validation پیش از Merge:** PR #216 روی SHA `93d6cf6db98b7da5f0b7e6a06261146a8a5fe38a` تمام ۸ Check خود را PASS کرد؛ از جمله Android unit tests، lint، assembleDebug، Room schema validation، CodeQL هر دو زبان، Dependency Review، artwork و local links. Merge SHA اصلی اکنون `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` است.
 
 **سوابق تاریخی:** روی main SHA `dce79e37c9f2681e793580722099586b428ac935`، تمام workflowهای زیر PASS شدند:
 
@@ -94,11 +95,13 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 | [#211](https://github.com/kian-irani/trader-apk-project/pull/211) | Reconcile docs after PR #209 | Merged؛ STATUS/PLAN/ROADMAP و راهنمای MT5 با main پس از #209 همگام شدند |
 | [#212](https://github.com/kian-irani/trader-apk-project/pull/212) | Require DEAL before importing open trade | Merged؛ ORDER دیگر به‌عنوان معامله باز وارد ژورنال نمی‌شود |
 | [#214](https://github.com/kian-irani/trader-apk-project/pull/214) | Bind imported journal trades to source MT5 account | Merged؛ Room schema v7، migration 6→7، رد Close بین حساب‌ها و حفظ شناسه در backup؛ تمام exact-head checks موفق |
+| [#215](https://github.com/kian-irani/trader-apk-project/pull/215) | Reconcile docs after MT5 account matching | Merged؛ STATUS/PLAN/ROADMAP و راهنمای MT5 با main پس از #214 همگام شدند |
+| [#216](https://github.com/kian-irani/trader-apk-project/pull/216) | Hide journal import actions for ORDER notifications | Merged؛ Compose UI فقط برای DEAL گزینه‌های واردسازی باز/خروج را نشان می‌دهد؛ تمام ۸ exact-head checks موفق |
 
 ### PRهای باز
 
-- PRهای #208، #209، #211، #212 و #214 در این زنجیره ادغام شده‌اند؛ PR باز محصولی دیگری در این زنجیره باقی نمانده است. ۱۱ PR باز Dependabot از #78 تا #88 همچنان نیازمند بررسی جداگانه‌اند.
-- PRهای #201، #203، #204، #205، #206، #207، #208، #209، #211، #212 و #214 ادغام شده‌اند؛ #197 و #198 superseded/بسته‌اند و #199 نیز ادغام شده است.
+- PRهای #208، #209، #211، #212، #214، #215 و #216 در این زنجیره ادغام شده‌اند؛ PR باز محصولی دیگری در این زنجیره باقی نمانده است. ۱۱ PR باز Dependabot از #78 تا #88 همچنان نیازمند بررسی جداگانه‌اند.
+- PRهای #201، #203، #204، #205، #206، #207، #208، #209، #211، #212، #214، #215 و #216 ادغام شده‌اند؛ #197 و #198 superseded/بسته‌اند و #199 نیز ادغام شده است.
 - PR #192 بسته شد چون پس از merge شدن PR #191 شاخه‌اش stale شد؛ همان تغییر تستی بدون تغییر در PR #193 منتقل و ادغام شد.
 - ۱۱ مورد Dependabot از #78 تا #88 هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
 
@@ -144,9 +147,9 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 ## نقطه ادامه
 
-1. PR #214 روی main SHA `cbfd63f9b88771c0c2268176602324200d351fff` ادغام شده است. تمام ۹ Check exact-head روی SHA `442fb555e5aae42cbd7786d7892b1b388001ea57` موفق بودند؛ post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe cleanup نیز روی همین merge SHA PASS شدند.
+1. PR #216 روی main SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` ادغام شده است. تمام ۸ Check exact-head روی SHA `93d6cf6db98b7da5f0b7e6a06261146a8a5fe38a` موفق بودند؛ post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe cleanup نیز روی همین merge SHA PASS شدند.
 2. انجام Device QA برای Health Connect provenance، pagination، offsets، DST، overlap و حفظ رکوردهای دستی؛ Issueهای #50 و #46.
-3. تکمیل MT5 lifecycle QA روی گوشی: اعطا/لغو مستقل دو Gate، اعلان واقعی، reconnect/replay، force-stop و تأیید عدم Capture پس از revoke. PR #209 Close را به DEAL و حجم کامل محدود کرد؛ PR #212 ORDER را از مسیر open import رد می‌کند؛ PR #214 Close از حساب متفاوت را برای معامله MT5 متصل رد می‌کند. Partial close هنوز پشتیبانی نمی‌شود و باید Pending بماند؛ Issueهای #49 و #45.
+3. تکمیل MT5 lifecycle و UI QA روی گوشی: اعطا/لغو مستقل دو Gate، اعلان واقعی، reconnect/replay، force-stop و تأیید عدم Capture پس از revoke. PR #209 Close را به DEAL و حجم کامل محدود کرد؛ PR #212 ORDER را از مسیر open import رد می‌کند؛ PR #214 Close از حساب متفاوت را برای معامله MT5 متصل رد می‌کند؛ PR #216 دکمه‌های import را برای ORDER پنهان می‌کند. Partial close هنوز پشتیبانی نمی‌شود و باید Pending بماند؛ Issueهای #49 و #45.
 4. ادامه UX-00…UX-07، Settings/Permission Center، Backup/Restore و Reminders با تست‌های مستقل و بدون ادعای Device QA پیش از اجرای واقعی.
 5. بررسی ۱۱ PR Dependabot با compatibility matrix؛ به‌ویژه Kotlin 2.5، AGP 9.5 و Gradle 9.9 به‌صورت هماهنگ و بدون ادغام خودکار.
 6. اجرای branch inventory؛ Workflow پاک‌سازی فعلی فقط شاخه‌های کاملاً contained در main را حذف می‌کند و شاخه‌های دارای diff منحصربه‌فرد یا PR باز را حفظ می‌کند. فعال‌سازی Branch protection/required checks توسط مالک باقی است.
