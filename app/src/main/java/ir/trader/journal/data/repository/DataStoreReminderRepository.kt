@@ -29,6 +29,7 @@ class DataStoreReminderRepository internal constructor(
     constructor(context: Context) : this(context.applicationContext.nativeReminderStore)
     private val remindersKey = stringPreferencesKey("reminders_json")
     private val logsKey = stringPreferencesKey("reminder_logs_json")
+    private val restorePendingKey = androidx.datastore.preferences.core.booleanPreferencesKey("full_app_restore_pending_v1")
 
     override fun observeReminders(): Flow<List<Reminder>> =
         store.data.map { decodeReminders(it[remindersKey].orEmpty()) }
@@ -62,12 +63,24 @@ class DataStoreReminderRepository internal constructor(
         }
     }
 
-    suspend fun restoreBackupSnapshot(snapshot: ReminderBackupSnapshot) {
+    suspend fun restoreBackupSnapshot(
+        snapshot: ReminderBackupSnapshot,
+        markRestorePending: Boolean = false,
+    ) {
         validateBackupSnapshot(snapshot)
         store.edit { preferences ->
             preferences[remindersKey] = encodeReminders(snapshot.reminders)
             preferences[logsKey] = encodeLogs(snapshot.logs)
+            if (markRestorePending) preferences[restorePendingKey] = true
         }
+    }
+
+    /** Marker is committed atomically with the target reminder snapshot. */
+    suspend fun hasPendingFullAppRestore(): Boolean =
+        store.data.first()[restorePendingKey] == true
+
+    suspend fun clearPendingFullAppRestore() {
+        store.edit { preferences -> preferences.remove(restorePendingKey) }
     }
 
     override suspend fun saveReminder(reminder: Reminder) {
