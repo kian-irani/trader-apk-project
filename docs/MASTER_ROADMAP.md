@@ -1,7 +1,7 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
-> **Current execution snapshot — 2026-12-08:** `main` is `bea4b9a9faa135fe8fe8537391c77ba2ba3e1202`. PR #150 is merged; durable cross-store restore recovery, startup gating and process-restart regression coverage are integrated, with exact-head and post-merge CI passed. PR #152 refreshed execution documentation. PR #156 removes the legacy Android WebView runtime and APK asset mirror; exact-head CI and device smoke QA are pending. PRs #144, #146 and #147 are also integrated. Physical-device QA, NATIVE-13 hardening, NATIVE-14 WebView retirement and NATIVE-15 release remain open. The limited Wellness-only unsigned Debug preview is not a full-product release. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for executable state.
+> **Current execution snapshot — 2026-12-08:** `main` is `711db3e3ea558968148599fd67ec5d68687c6156`. PR #156 is merged; the Android WebView Activity/JavaScript bridge, legacy MT listener/alarm classes and APK asset mirror are removed. Exact-head Android build, tests, lint, Native-runtime guard, Kotlin/Java analysis, CodeQL, dependency review and documentation checks passed; post-merge main CI is running. PRs #150, #152, #147, #146 and #144 are also integrated. Physical-device QA, NATIVE-13 hardening, NATIVE-14 device smoke QA and NATIVE-15 release remain open. Physical-device QA, NATIVE-13 hardening, NATIVE-14 WebView retirement and NATIVE-15 release remain open. The limited Wellness-only unsigned Debug preview is not a full-product release. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for executable state.
 
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
@@ -86,7 +86,7 @@ All milestones follow the root-cause-first engineering protocol in [AGENTS.md](.
 - نسخه Compose BOM و کتابخانه‌های دیگر در تسک پیاده‌سازی و با SDK هدف اعتبارسنجی می‌شوند.
 
 ### وضعیت موجود در برابر مقصد
-وضعیت فوق snapshot اولیه معماری بود و اکنون superseded است. NativeMainActivity با Compose launcher است؛ Native screens شامل onboarding/settings، Today/Planner/Checklist، Sleep/Habits/Reminders و Wellness هستند. Trading و Reports هنوز کامل نیستند. MainActivity قدیمی WebView non-exported باقی مانده و حذف نهایی در NATIVE-14 انجام می‌شود. PR #42 و #23 بسته و ادغام‌نشده‌اند.
+وضعیت فوق snapshot اولیه معماری بود و اکنون superseded است. PR #156 مسیر Android WebView و پل JavaScript را حذف کرده؛ NativeMainActivity تنها launcher است. Web/PWA source برای تست/مسیر مستقل در مخزن باقی می‌ماند و در APK بسته‌بندی نمی‌شود. PR #42 و #23 بسته و ادغام‌نشده‌اند.
 
 ### ساختار منطقی پیشنهادی در ماژول app
 - core: design، time، validation
@@ -457,7 +457,7 @@ This section supersedes earlier PHASE 29 execution snapshots and handoffs where 
 | NATIVE-11 | OPEN | Unified app-wide backup/restore/import/export |
 | NATIVE-12 | OPEN | Analytics and reports |
 | NATIVE-13 | OPEN | Security, accessibility, performance and QA |
-| NATIVE-14 | OPEN | Retire WebView after Native feature parity |
+| NATIVE-14 | PARTIAL — runtime retired in PR #156 | Physical-device smoke QA and final parity acceptance remain |
 | NATIVE-15 | OPEN | Native Release Candidate and verified preview |
 
 ### Main verification evidence
