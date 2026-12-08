@@ -54,6 +54,38 @@ class TradingScreenTest {
         compose.onNodeWithText("ورود: 2,650.5  |  حد ضرر: 2,640  |  هدف: 2,670").fetchSemanticsNode()
     }
     
+    @Test fun tradeSummaryKeepsDifferentCurrencyBucketsSeparate() {
+        val usd = TradeRecord(
+            id = "usd", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 2000.0, exitPrice = 2010.0, profitLoss = 100.0,
+            openedAtEpochMillis = 1L, closedAtEpochMillis = 2L,
+            accountAlias = "Monta Primary", profitCurrencyCode = "USD",
+        )
+        val eur = TradeRecord(
+            id = "eur", symbol = "EURUSD", direction = TradeDirection.SELL,
+            entryPrice = 1.1, exitPrice = 1.09, profitLoss = 40.0,
+            openedAtEpochMillis = 3L, closedAtEpochMillis = 4L,
+            accountAlias = "Monta Primary", profitCurrencyCode = "EUR",
+        )
+        compose.setContent {
+            TraderJournalTheme { TradingScreen(listOf(usd, eur), "XAUUSD", false, {}, {}) }
+        }
+
+        compose.onNodeWithText("حساب: Monta Primary  •  ارز: USD").fetchSemanticsNode()
+        compose.onNodeWithText("حساب: Monta Primary  •  ارز: EUR").fetchSemanticsNode()
+        compose.onNodeWithText("خالص: 100  •  برد: 1  •  نرخ برد: 100%").fetchSemanticsNode()
+        compose.onNodeWithText("خالص: 40  •  برد: 1  •  نرخ برد: 100%").fetchSemanticsNode()
+    }
+
+    @Test fun tradeEditorExposesAccountAndCurrencyFields() {
+        compose.setContent {
+            TraderJournalTheme { TradingScreen(emptyList(), "XAUUSD", false, {}, {}) }
+        }
+        compose.onNodeWithTag("trade_add").performClick()
+        compose.onNodeWithText("نام حساب (اختیاری)").fetchSemanticsNode()
+        compose.onNodeWithText("ارز سود/زیان (کد ISO 4217)").fetchSemanticsNode()
+    }
+
     @Test fun pendingMt5NotificationShowsReviewEditAndDiscardActions() {
         val notification = Mt5PendingNotification(
             id = "inbox-1",
