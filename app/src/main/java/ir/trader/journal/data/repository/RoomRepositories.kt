@@ -30,6 +30,10 @@ class RoomSleepRepository(private val dao: SleepRecordDao) : SleepRepository {
     override suspend fun saveRecord(record: SleepRecord) {
         dao.upsert(SleepRecordEntity(record.id, record.bedtimeEpochMillis, record.wakeTimeEpochMillis, record.quality, record.note, record.createdAtEpochMillis, record.updatedAtEpochMillis))
     }
+    override suspend fun importRecordIfAbsent(record: SleepRecord): Boolean {
+        val entity = SleepRecordEntity(record.id, record.bedtimeEpochMillis, record.wakeTimeEpochMillis, record.quality, record.note, record.createdAtEpochMillis, record.updatedAtEpochMillis)
+        return dao.insertIfAbsent(entity) != -1L
+    }
     override suspend fun deleteRecord(recordId: String) { require(recordId.isNotBlank()); dao.delete(recordId) }
 }
 

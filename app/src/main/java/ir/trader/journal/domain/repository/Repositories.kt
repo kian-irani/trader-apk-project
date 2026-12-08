@@ -13,6 +13,8 @@ interface PlannerRepository {
 interface SleepRepository {
     fun observeRecords(): Flow<List<SleepRecord>>
     suspend fun saveRecord(record: SleepRecord)
+    /** Inserts imported records only when their stable source ID is not already present. */
+    suspend fun importRecordIfAbsent(record: SleepRecord): Boolean
     suspend fun deleteRecord(recordId: String)
 }
 interface HabitRepository {

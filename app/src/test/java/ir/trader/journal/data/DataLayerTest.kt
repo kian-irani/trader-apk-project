@@ -84,6 +84,38 @@ class DataLayerTest {
         assertEquals("USD", persistedTrade.profitCurrencyCode)
     }
 
+    @Test fun healthConnectImportIsIdempotentAndDoesNotOverwriteEditedRecords() = runBlocking {
+        val repository = RoomSleepRepository(database.sleepRecordDao())
+        val original = SleepRecord(
+            id = "health-connect-source-1",
+            bedtimeEpochMillis = 100_000L,
+            wakeTimeEpochMillis = 900_000L,
+            quality = 5,
+            note = "user-edited note",
+            createdAtEpochMillis = 10L,
+            updatedAtEpochMillis = 20L,
+        )
+        repository.saveRecord(original)
+
+        val repeatedImport = SleepRecord(
+            id = original.id,
+            bedtimeEpochMillis = 110_000L,
+            wakeTimeEpochMillis = 910_000L,
+            quality = null,
+            note = "com.example.health",
+            createdAtEpochMillis = 30L,
+            updatedAtEpochMillis = 30L,
+        )
+
+        assertFalse(repository.importRecordIfAbsent(repeatedImport))
+        assertEquals(original, repository.observeRecords().first().single())
+
+        val firstImport = repeatedImport.copy(id = "health-connect-source-2")
+        assertTrue(repository.importRecordIfAbsent(firstImport))
+        assertEquals(2, repository.observeRecords().first().size)
+        assertEquals(firstImport, repository.observeRecords().first().first { it.id == firstImport.id })
+    }
+
     @Test fun reminderDataStorePersistsDefinitionsAndOutcomes() = runBlocking {
         val directory = Files.createTempDirectory("trader-reminders-test").toFile()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
