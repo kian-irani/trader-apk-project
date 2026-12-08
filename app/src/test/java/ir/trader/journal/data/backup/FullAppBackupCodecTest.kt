@@ -63,10 +63,12 @@ class FullAppBackupCodecTest {
             .replace("\"schemaVersion\":3", "\"schemaVersion\":1")
             .replace(",\"accountAlias\":\"Monta Primary\"", "")
             .replace(",\"profitCurrencyCode\":\"USD\"", "")
+            .replace(",\"mt5AccountTicket\":\"123456\"", "")
 
         val decoded = FullAppBackupCodec.decode(legacy)
         assertNull(decoded.room.tradeRecords.single().accountAlias)
         assertNull(decoded.room.tradeRecords.single().profitCurrencyCode)
+        assertNull(decoded.room.tradeRecords.single().mt5AccountTicket)
     }
 
     @Test
@@ -86,7 +88,7 @@ class FullAppBackupCodecTest {
             sleepRecords = listOf(SleepRecordEntity("sleep-1", 100L, 900L, 4, "rested", 1L, 2L, "source-1", "com.example.health", 12_600, 12_600)),
             habits = listOf(HabitEntity("habit-1", "Water", null, "ml", 500.0, 127, false, 1L)),
             habitLogs = listOf(HabitLogEntity("habit-1", 20_000L, 250.0, "glass", 2L)),
-            tradeRecords = listOf(TradeRecordEntity("trade-1", "XAUUSD", "BUY", 2_000.0, 1_990.0, 2_020.0, null, 0.1, 100L, null, null, "plan", 1L, 2L, "Monta Primary", "USD")),
+            tradeRecords = listOf(TradeRecordEntity("trade-1", "XAUUSD", "BUY", 2_000.0, 1_990.0, 2_020.0, null, 0.1, 100L, null, null, "plan", 1L, 2L, "Monta Primary", "USD", "123456")),
             workoutPlans = listOf(WorkoutPlanEntity("plan-1", "Strength", null, 127, true, 1L)),
             workoutSessions = listOf(WorkoutSessionEntity("session-1", "plan-1", "Workout", 100L, 200L, null, 1L)),
             exerciseSets = listOf(ExerciseSetEntity("set-1", "session-1", "Squat", 1, 8, 40.0, null, null, null)),
