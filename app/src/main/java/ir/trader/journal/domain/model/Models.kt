@@ -12,7 +12,7 @@ data class AppSettings(
     val themeMode: String = "system",
     val primarySymbol: String = "XAUUSD",
     val brokerUtcOffsetHours: Int = 2,
-    val enabledModules: Set<String> = setOf("planner", "sleep", "trading"),
+    val enabledModules: Set<String> = AppModuleRegistry.defaults,
     val autoJournalEnabled: Boolean = false,
     val notificationsEnabled: Boolean = true,
 ) {

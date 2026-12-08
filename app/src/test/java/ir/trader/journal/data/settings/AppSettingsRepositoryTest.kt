@@ -1,6 +1,7 @@
 package ir.trader.journal.data.settings
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import ir.trader.journal.domain.model.AppModuleRegistry
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.CoroutineScope
@@ -9,11 +10,52 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AppSettingsRepositoryTest {
+    @Test
+    fun settingsDefaultsUseTheSingleModuleRegistrySource() = runBlocking {
+        withRepository { repository ->
+            assertEquals(AppModuleRegistry.defaults, repository.settings.first().enabledModules)
+        }
+    }
+
+    @Test
+    fun settingsUpdatesExpandModuleDependenciesBeforePersistence() = runBlocking {
+        withRepository { repository ->
+            repository.update { it.copy(enabledModules = setOf("reports")) }
+
+            assertEquals(
+                setOf("planner", "trading", "reports"),
+                repository.settings.first().enabledModules,
+            )
+        }
+    }
+
+    @Test
+    fun unknownModuleUpdateIsRejectedWithoutPartiallyChangingSettings() = runBlocking {
+        withRepository { repository ->
+            val before = repository.settings.first()
+            var rejected = false
+            try {
+                repository.update {
+                    it.copy(
+                        localeTag = "en-US",
+                        enabledModules = setOf("not-a-registered-module"),
+                    )
+                }
+            } catch (_: IllegalArgumentException) {
+                rejected = true
+            }
+
+            assertTrue(rejected)
+            assertEquals(before, repository.settings.first())
+        }
+    }
+
     @Test
     fun autoJournalConsentDefaultsToOff() = runBlocking {
         withRepository { repository ->
