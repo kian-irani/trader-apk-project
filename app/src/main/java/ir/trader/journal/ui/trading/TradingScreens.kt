@@ -263,19 +263,31 @@ fun TradingScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     Text("رویداد ${notification.symbol} با قیمت ${formatTradePrice(notification.price)}")
+                    Text(
+                        "حساب MT5: ${notification.accountTicket} • تیکت: ${notification.referenceTicket}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     if (candidates.isEmpty()) {
                         Text("معامله بازی با این نماد پیدا نشد. ابتدا معامله را ثبت کنید.")
                     } else {
-                        Text("معامله‌ای را که این اعلان می‌بندد انتخاب کنید:")
+                        Text("حساب و مشخصات معامله را با اعلان MT5 تطبیق دهید؛ انتخاب نهایی با شماست:")
                         candidates.forEach { trade ->
                             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                                 RadioButton(
                                     selected = selectedTradeId == trade.id,
                                     onClick = { selectedTradeId = trade.id },
                                 )
-                                Text(
-                                    "${if (trade.direction == TradeDirection.BUY) "خرید" else "فروش"} • ورود ${formatTradePrice(trade.entryPrice)} • حجم ${trade.volume?.let(::formatTradePrice) ?: "—"}",
-                                )
+                                Column {
+                                    Text(
+                                        "${if (trade.direction == TradeDirection.BUY) "خرید" else "فروش"} • ورود ${formatTradePrice(trade.entryPrice)} • حجم ${trade.volume?.let(::formatTradePrice) ?: "—"}",
+                                    )
+                                    Text(
+                                        "حساب ژورنال: ${trade.accountAlias ?: "مشخص‌نشده"}",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
                             }
                         }
                     }
