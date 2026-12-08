@@ -10,7 +10,7 @@ These are draft texts, not evidence of store approval or availability.
 **توضیحات:**  
 دستیار زندگی و ترید فضایی برای مدیریت برنامه روزانه و ثبت منظم معاملات فراهم می‌کند. وظایف و روتین‌ها را برنامه‌ریزی کن، پیشرفت روزانه را در چک‌لیست ببین، خواب و عادت‌ها را پیگیری کن و تمرین، آب و جلسات تمرکز را ثبت کن. ژورنال معاملاتی امکان ثبت دستی معاملات و بازبینی معیارهای R را فراهم می‌کند.
 
-این برنامه بروکر نیست، سفارش ثبت نمی‌کند و مشاوره مالی ارائه نمی‌دهد. دریافت اعلان‌های MetaTrader تا تکمیل مسیر امن و رضایت کاربر فعال نیست.
+این برنامه بروکر نیست، سفارش ثبت نمی‌کند و مشاوره مالی ارائه نمی‌دهد. دریافت اعلان‌های MetaTrader اختیاری است و به مجوز Android و رضایت مستقل داخل برنامه نیاز دارد؛ واردسازی معامله فقط با تأیید کاربر انجام می‌شود. QA فیزیکی این قابلیت هنوز در حال تکمیل است.
 
 ## Myket — Persian
 
@@ -23,7 +23,7 @@ These are draft texts, not evidence of store approval or availability.
 **Summary:** A Persian-first native Android planner and manual trading journal.
 
 **Description:**  
-Plan routines, track habits and wellness records, and keep a structured manual trading journal in one local-first Android app. Built with Kotlin and Jetpack Compose. No broker credentials, automated orders or cloud account are part of the current product scope.
+Plan routines, track habits and wellness records, and keep a structured manual trading journal in one local-first Android app. Built with Kotlin and Jetpack Compose. Optional MT5 notification ingestion requires dual consent and explicit user confirmation before journal import. No broker credentials, automated orders or cloud account are part of the current product scope.
 
 F-Droid submission requires reproducible-build, dependency and metadata review. No submission is claimed.
 
