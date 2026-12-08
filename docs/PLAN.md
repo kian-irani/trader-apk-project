@@ -113,10 +113,10 @@
   - محدودیت: ترجمه کامل متن‌ها، قالب‌بندی locale-sensitive و Device QA هنوز بخشی از UX-07 باز هستند.
 
 - [ ] **NATIVE-06.5 — تکمیل Health Connect Sleep Import و یکپارچگی داده**
-  - یافته ممیزی اصلاح‌شده: `LifeScreens.kt` از قبل availability و READ_SLEEP opt-in را بررسی می‌کند و `SleepSessionRecord` را به Room می‌نویسد؛ اما فقط یک درخواست `pageSize = 1000` اجرا می‌شود و `pageToken` دنبال نمی‌شود. پس واردسازی اولیه موجود است، نه پیاده‌سازی کامل.
+  - یافته ممیزی اصلاح‌شده: `LifeScreens.kt` availability و READ_SLEEP opt-in را بررسی می‌کند؛ reader صفحه‌بندی‌شده در PR #196 ادغام شده و source record ID، provider package و zone offsets در PR #201 به Room و backup پایدار شده‌اند. پیاده‌سازی خودکار یکپارچه شده است؛ Device QA و بررسی revoke/resume همچنان باز هستند.
   - Scope: reader صفحه‌بندی‌شده، محدودیت ۳۰ روز پیش‌فرض/۹۰ روز حداکثر، dedupe بر اساس source ID، حفظ package name و nullable offsets، و بررسی رفتار revoke/resume. PR #196 pagination و تست‌های بیش از ۱۰۰ session را ادغام کرد؛ PR #201 ذخیره ساختاریافته source ID، provider package و start/end zone offsets را با migration 5→6 و backup schema v3 اضافه کرد. Device QA واقعی باز است.
   - پذیرش: بیش از ۱۰۰ session بدون truncation؛ blank terminal token پایان صفحه‌ها محسوب شود؛ token تکراری حلقه بی‌نهایت نسازد؛ timestampها از Instant منبع گرفته شوند و offset گمشده حدس زده نشود؛ manual/local rows حفظ شوند؛ منبع و زمان import قابل ممیزی باشد.
-  - فایل‌ها: `data/health/HealthConnectSleepReader.kt`، `ui/life/LifeScreens.kt`، تست‌های reader؛ گام بعدی schema/provenance ساختاریافته و backup/restore در صورت نیاز.
+  - فایل‌ها: `data/health/HealthConnectSleepReader.kt`، `ui/life/LifeScreens.kt`، تست‌های reader؛ گام بعدی Device QA واقعی، بررسی revoke/resume و تأیید حفظ provenance در Backup/Restore است.
   - Validation: تست pagination، duplicate IDs، repeated token، invalid lookback، missing offsets، permission revoke و Device QA با Health Connect واقعی.
   - وضعیت: مسیر اولیه موجود؛ pagination در PR #196 در حال تکمیل؛ Device QA و structured provenance هنوز باز.
 
