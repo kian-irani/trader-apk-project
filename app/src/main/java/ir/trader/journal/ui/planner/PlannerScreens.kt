@@ -83,7 +83,7 @@ fun TodayScreen(
 
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
     ) {
         Text("امروز", style = MaterialTheme.typography.headlineMedium)
         Text(dateLabel, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -305,7 +305,7 @@ private fun WeekDateSelector(
 ) {
     val monday = selectedDate.minusDays((selectedDate.dayOfWeek.value - 1).toLong())
     Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             (0L..6L).forEach { offset ->
                 val date = monday.plusDays(offset)
                 val weekday = date.dayOfWeek.getDisplayName(TextStyle.SHORT, locale)
@@ -329,7 +329,7 @@ private fun WeekDateSelector(
 @Composable
 private fun PlannerTaskCard(task: PlannerTask, state: DailyTaskState, onEdit: () -> Unit) {
     Card(onClick = onEdit, modifier = Modifier.fillMaxWidth().testTag("planner_task_${task.id}")) {
-        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+        Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
             Text(task.title, style = MaterialTheme.typography.titleMedium)
             Text(
                 "${task.startMinuteOfDay?.let(::formatMinute) ?: "بدون ساعت"}  •  اولویت ${task.priority}",
@@ -349,10 +349,10 @@ private fun ChecklistTaskCard(
     onStateChange: (DailyTaskState) -> Unit,
 ) {
     Card(modifier = Modifier.fillMaxWidth().testTag("checklist_task_${task.id}")) {
-        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+        Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             Text(task.title, style = MaterialTheme.typography.titleMedium)
             Text(task.startMinuteOfDay?.let(::formatMinute) ?: "بدون ساعت مشخص", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 listOf(
                     DailyTaskState.PLANNED to "برنامه",
                     DailyTaskState.STARTED to "شروع",
@@ -445,7 +445,7 @@ private fun TaskEditorDialog(
                     singleLine = true,
                 )
                 Text("اولویت", style = MaterialTheme.typography.titleSmall)
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     (1..5).forEach { value ->
                         FilterChip(
                             selected = priority == value,
