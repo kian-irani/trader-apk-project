@@ -18,7 +18,10 @@
 - NATIVE-11: snapshot تمام ۱۵ جدول Room و یادآورها/DataStore، فایل پشتیبان خارجی نسخه‌دار و passphrase-encrypted، SAF import/export، preview/confirmation، Settings integration و AtomicFile pre-restore journal با startup rollback؛ تست‌های migration، wrong password، corrupted/truncated، process-death و large dataset ادغام شده‌اند؛ QA دستگاه باز است.
 - NATIVE-12: گزارش‌های Trading، Life، Wellness و Finance ادغام شده‌اند؛ نرمال‌سازی حساب/ارز و QA نهایی بازند.
 - NATIVE-14: WebView Activity، JavaScript bridge و asset mirror از Android runtime حذف شده‌اند؛ Native parity و device smoke QA باقی است.
-- NATIVE-12 analytics/reports، NATIVE-13 security/accessibility/performance/QA، NATIVE-14 حذف WebView و NATIVE-15 Native RC باز هستند.
+- NATIVE-12: گزارش‌های ترید، زندگی، سلامت و مالی ادغام شده‌اند؛ نرمال‌سازی حساب/ارز و QA نهایی بازند.
+- NATIVE-13: PR #145 hardening مرز رضایت MT5 و guardrailهای privacy ادغام شده؛ ممیزی کامل accessibility، RTL/font-scale و performance باز است.
+- NATIVE-14: PR #156 WebView Activity/bridge و asset mirror را از Android runtime حذف کرده؛ smoke QA و parity audit دستگاه باقی است.
+- NATIVE-15: Native RC و release تا تکمیل UX acceptance و device QA مسدود است.
 
 ## مرزهای ایمنی و داده
 
@@ -43,7 +46,7 @@
 
 ```text
 ir.trader.journal/
-  app/                 # Application, MainActivity, navigation
+  app/                 # Application, NativeMainActivity, Compose navigation
   core/                # theme, design system, time, validation, common UI
   domain/              # entities, policies, use cases
   data/                # Room, DAO, repositories, backup/import/export
