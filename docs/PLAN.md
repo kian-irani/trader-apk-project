@@ -168,7 +168,7 @@ Issueهای باز اکنون با مسیر Native هم‌راستا شده‌ا
 | #52 | Native Design System، RTL، Accessibility و Device QA |
 | #49 | Native MT5 dedupe، queue reliability و event review |
 | #48 | Native MT5 opt-in و حفظ pending events؛ implementation انجام شده، QA باز |
-| #51 | اعتبارسنجی هندسه BUY/SELL و optional fields |
+| #51 | تکمیل‌شده؛ اعتبارسنجی Compose و خطاهای محلی‌سازی‌شده در PR #183؛ Issue بسته شد |
 | #50 | Native Health Connect pagination، timezone و import integrity |
 | #32 | Native runtime parity و Device QA |
 | #47 | Native Settings و permission lifecycle |
@@ -178,7 +178,7 @@ Issueهای باز اکنون با مسیر Native هم‌راستا شده‌ا
 | #31 | UX umbrella برای معیارهای Native UX-00…07 |
 | #4 | Native Today dashboard acceptance |
 
-Issueهای #53 و #29 (PWA)، #2 (Legacy WebView baseline) و #30 (مهاجرت مخزن قدیمی) با دلیل not planned بسته شدند؛ هیچ Repository خارجی حذف یا Archive نشده است.
+Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغام PR #183 بسته شد. Issueهای #53 و #29 (PWA)، #2 (Legacy WebView baseline) و #30 (مهاجرت مخزن قدیمی) با دلیل not planned بسته شدند؛ هیچ Repository خارجی حذف یا Archive نشده است.
 
 ## 6. PRهای باز و تصمیم جاری
 
