@@ -125,7 +125,7 @@ class TradingScreenTest {
 
         compose.onNodeWithTag("mt5_clear_reviewed_history").assertHasClickAction().performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("mt5_clear_history_confirmation").fetchSemanticsNode()
+        compose.onNodeWithText("پاک‌سازی تاریخچه اعلان‌ها", substring = false).fetchSemanticsNode()
         compose.onNodeWithTag("mt5_confirm_clear_reviewed_history").assertHasClickAction().performClick()
         compose.waitForIdle()
         compose.runOnIdle { assertTrue(cleared) }
