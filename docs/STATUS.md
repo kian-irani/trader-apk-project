@@ -142,7 +142,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 2. رفتار reconnect/replay و چرخه‌عمر Listener MT5 روی گوشی واقعی؛ queue-full و persistence warning در PR #186 پوشش خودکار گرفته‌اند.
 3. Device QA واقعی برای MT5، Backup/Restore، reminders و accessibility.
 4. بررسی compatibility PRهای Dependabot بدون تغییر تصادفی Toolchain.
-5. فعال‌سازی/تأیید Branch protection و required checks در GitHub Settings.
+5. بررسی Branch protection و required checks توسط مالک: Ruleset موجود با نام `Allow` و شناسه `28878097` در GitHub API با `enforcement=disabled` و بدون Rule فعال دیده می‌شود؛ endpoint خواندن Branch protection برای اتصال فعلی 403 می‌دهد، بنابراین وضعیت نهایی محافظت main هنوز تأیید نشده است. مالک باید تنظیمات را در GitHub Settings بررسی و Ruleset معتبر با required checks را فعال کند.
 6. اجرای Branch inventory نهایی؛ Workflow #184 فقط شاخه‌های کاملاً contained در main را حذف می‌کند و شاخه‌های دارای diff منحصربه‌فرد را حفظ می‌کند.
 
 ## نقطه ادامه
