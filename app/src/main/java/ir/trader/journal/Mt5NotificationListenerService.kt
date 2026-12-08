@@ -7,7 +7,8 @@ import ir.trader.journal.data.local.DatabaseFactory
 import ir.trader.journal.data.repository.Mt5NotificationInboxRepository
 import ir.trader.journal.data.settings.AppSettingsRepository
 import ir.trader.journal.domain.trading.Mt5NotificationParser
-import ir.trader.journal.domain.trading.Mt5NotificationSourceFilter
+import ir.trader.journal.domain.trading.Mt5NotificationCapturePolicy
+import ir.trader.journal.ui.onboarding.NotificationListenerAccess
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import kotlinx.coroutines.CancellationException
@@ -15,6 +16,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -48,13 +50,10 @@ class Mt5NotificationListenerService : NotificationListenerService() {
     }
 
     private fun capture(sbn: StatusBarNotification) {
-        if (!Mt5NotificationSourceFilter.accepts(sbn.packageName)) return
-
         serviceScope.launch {
             try {
-                // Do not inspect notification extras or parse content until both consent
-                // and Android's listener grant are active. The OS grant is enforced by binding.
-                if (!settings.settings.first().autoJournalEnabled) return@launch
+                // Check both independent gates before inspecting notification content.
+                if (!hasCaptureConsent(sbn.packageName)) return@launch
 
                 val notification = sbn.notification ?: return@launch
                 if ((notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0) return@launch
@@ -65,9 +64,9 @@ class Mt5NotificationListenerService : NotificationListenerService() {
                 val postedAt = notification.`when`.takeIf { it > 0L } ?: sbn.postTime
                 val event = Mt5NotificationParser.parse(text, postedAt) ?: return@launch
 
-                // Re-check immediately before persistence so a consent revocation during
-                // parsing prevents the pending callback from writing a new inbox row.
-                if (!settings.settings.first().autoJournalEnabled) return@launch
+                // Re-check both gates immediately before persistence. Revocation while parsing
+                // must prevent this callback from creating a new inbox row.
+                if (!hasCaptureConsent(sbn.packageName)) return@launch
                 val deduplicationKey = digest(sbn.packageName, sbn.key, postedAt, text)
                 inbox.capture(
                     deduplicationKey = deduplicationKey,
@@ -82,6 +81,19 @@ class Mt5NotificationListenerService : NotificationListenerService() {
             }
         }
     }
+
+    override fun onListenerDisconnected() {
+        // Drop queued callbacks immediately when Android revokes/disconnects listener access.
+        serviceScope.coroutineContext.cancelChildren()
+        super.onListenerDisconnected()
+    }
+
+    private suspend fun hasCaptureConsent(sourcePackage: String): Boolean =
+        Mt5NotificationCapturePolicy.canCapture(
+            sourcePackage = sourcePackage,
+            androidListenerEnabled = NotificationListenerAccess.isEnabled(applicationContext),
+            inAppConsentEnabled = settings.settings.first().autoJournalEnabled,
+        )
 
     override fun onDestroy() {
         serviceScope.cancel()
