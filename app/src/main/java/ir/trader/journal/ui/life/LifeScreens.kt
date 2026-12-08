@@ -329,7 +329,7 @@ private fun SleepSection(
     )
     when {
         !sdkAvailable -> Text("Health Connect روی این دستگاه در دسترس نیست. ابتدا آن را نصب یا به‌روزرسانی کنید.")
-        !permissionGranted -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        !permissionGranted -> Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             Button(onClick = onRequestAccess, modifier = Modifier.fillMaxWidth().testTag("sleep_connect_health")) {
                 Text("اتصال به Health Connect و اجازه خواندن خواب")
             }
@@ -350,7 +350,7 @@ private fun SleepSection(
             val start = Instant.ofEpochMilli(record.bedtimeEpochMillis).atZone(zone)
             val end = Instant.ofEpochMilli(record.wakeTimeEpochMillis).atZone(zone)
             Card {
-                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                     Text("${start.toLocalDate()}  •  ${start.toLocalTime()} تا ${end.toLocalTime()}", style = MaterialTheme.typography.titleMedium)
                     Text("مدت خواب: ${record.durationMinutes / 60} ساعت و ${record.durationMinutes % 60} دقیقه")
                     record.note?.takeIf(String::isNotBlank)?.let { Text(it) }
@@ -381,7 +381,7 @@ private fun HabitSection(
     habits.forEach { habit ->
         val progress = logs.firstOrNull { it.habitId == habit.id }?.value ?: 0.0
         Card {
-            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text(habit.title, style = MaterialTheme.typography.titleMedium)
                 Text("پیشرفت امروز: ${progress.toString().removeSuffix(".0")} از ${habit.targetValue.toString().removeSuffix(".0")} ${habit.unit}")
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
@@ -483,7 +483,7 @@ private fun ReminderSection(
     if (reminders.isEmpty()) Text("یادآوری فعالی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
     reminders.forEach { reminder ->
         Card {
-            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text(reminder.title, style = MaterialTheme.typography.titleMedium)
                 Text("%02d:%02d".format(Locale.ROOT, reminder.hour, reminder.minute))
                 reminder.note?.takeIf(String::isNotBlank)?.let { Text(it) }
