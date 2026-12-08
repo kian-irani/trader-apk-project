@@ -2,7 +2,7 @@ name: Record Room schema snapshots
 
 on:
   push:
-    branches: [fix/room-schema-snapshot-gate, feat/native-10-mt5-inbox-foundation]
+    branches: [fix/room-schema-snapshot-gate, feat/native-10-mt5-inbox-foundation, 'work/native-*']
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   export-and-commit:
-    if: github.ref_name == 'fix/room-schema-snapshot-gate' || github.ref_name == 'feat/native-10-mt5-inbox-foundation'
+    if: github.ref_name == 'fix/room-schema-snapshot-gate' || github.ref_name == 'feat/native-10-mt5-inbox-foundation' || startsWith(github.ref_name, 'work/native-')
     name: Export, commit and validate Room schemas
     runs-on: ubuntu-latest
     timeout-minutes: 30
