@@ -1,8 +1,8 @@
 # Project status
 
-**Current main SHA:** `711db3e3ea558968148599fd67ec5d68687c6156`  
+**Current main SHA:** `d4e180786e59674705822520a671223f0f770629`  
 **Canonical integration branch:** `main`  
-**Latest integration:** PR #156 merged as `711db3e3ea558968148599fd67ec5d68687c6156`; Android WebView Activity/bridge, legacy listener/alarm classes and APK web asset mirror are removed. Exact-head PR checks passed; post-merge main Android CI is still running. PR #154 adds and passes a 1,500-trade/300-reminder backup round-trip regression. PR #157 adds user-confirmed clearing of reviewed MT5 history while preserving pending events; its first Android run exposed a Compose dialog test failure, now being corrected.  
+**Latest integration:** PR #156 merged as `d4e180786e59674705822520a671223f0f770629`; Android WebView Activity/bridge, legacy listener/alarm classes and APK web asset mirror are removed. Exact-head PR checks passed; post-merge main Android CI passed on the merge SHA. PR #154 adds and passes a 1,500-trade/300-reminder backup round-trip regression. PR #157 adds user-confirmed clearing of reviewed MT5 history while preserving pending events; its first Android run exposed a Compose dialog test failure, now being corrected.  
 **NATIVE-10:** PRs #127, #130, #136 and #139 are integrated; opt-in listener, independent Android/in-app consent, exact package filtering, Room inbox, review/edit/discard, history and confirmed open/close trade import are present. PR #157 retention cleanup is in progress. Lifecycle/revocation/process-restart E2E and physical-device MT5 format/lifecycle QA remain open.  
 **NATIVE-11:** PRs #131–#137, #146, #147, #150 and #154 are integrated. Full-app Room + DataStore backup, passphrase-encrypted export, SAF, restore preview/confirmation, Settings navigation and AtomicFile process-death rollback are present. Automated migration, corrupted/truncated file, wrong password, unsupported schema and large-data tests pass; physical-device recovery QA remains open.  
 **NATIVE-12:** PRs #141 and #144 are merged; Trading, Life, Wellness and Finance reports are integrated. Account/currency normalization and final QA remain open.  
