@@ -9,6 +9,7 @@ import ir.trader.journal.data.settings.AppSettingsRepository
 import ir.trader.journal.platform.Mt5NotificationCaptureCoordinator
 import ir.trader.journal.platform.Mt5RawNotificationPayload
 import ir.trader.journal.platform.NotificationListenerAccess
+import ir.trader.journal.domain.trading.Mt5NotificationSourceFilter
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -63,6 +64,8 @@ class Mt5NotificationListenerService : NotificationListenerService() {
     }
 
     private fun capture(sbn: StatusBarNotification) {
+        // Keep a cheap exact-package guard at the Android callback boundary as defense in depth.
+        if (!Mt5NotificationSourceFilter.accepts(sbn.packageName)) return
         serviceScope.launch {
             try {
                 captureCoordinator.capture(
