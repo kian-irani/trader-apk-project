@@ -5,6 +5,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import ir.trader.journal.domain.model.TradeDirection
@@ -14,6 +15,8 @@ import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -77,13 +80,39 @@ class TradingScreenTest {
         compose.onNodeWithText("خالص: 40  •  برد: 1  •  نرخ برد: 100.0%").fetchSemanticsNode()
     }
 
-    @Test fun tradeEditorExposesAccountAndCurrencyFields() {
+    @Test fun tradeEditorSavesNormalizedAccountAliasAndIsoCurrency() {
+        var saved: TradeRecord? = null
         compose.setContent {
-            TraderJournalTheme { TradingScreen(emptyList(), "XAUUSD", false, {}, {}) }
+            TraderJournalTheme {
+                TradingScreen(emptyList(), "XAUUSD", false, { saved = it }, {})
+            }
         }
         compose.onNodeWithTag("trade_add").performClick()
-        compose.onNodeWithText("نام حساب (اختیاری)").fetchSemanticsNode()
-        compose.onNodeWithText("ارز سود/زیان (کد ISO 4217)").fetchSemanticsNode()
+        compose.onNodeWithTag("trade_entry_price").performTextInput("2000")
+        compose.onNodeWithTag("trade_account_alias").performTextInput("  Monta   Primary ")
+        compose.onNodeWithTag("trade_profit_currency").performTextInput("usd")
+        compose.onNodeWithText("ذخیره").performClick()
+
+        compose.runOnIdle {
+            assertEquals("Monta Primary", saved?.accountAlias)
+            assertEquals("USD", saved?.profitCurrencyCode)
+        }
+    }
+
+    @Test fun tradeEditorRejectsUnknownCurrencyCode() {
+        var saved: TradeRecord? = null
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(emptyList(), "XAUUSD", false, { saved = it }, {})
+            }
+        }
+        compose.onNodeWithTag("trade_add").performClick()
+        compose.onNodeWithTag("trade_entry_price").performTextInput("2000")
+        compose.onNodeWithTag("trade_profit_currency").performTextInput("ZZZ")
+        compose.onNodeWithText("ذخیره").performClick()
+
+        compose.onNodeWithText("کد ارز معتبر ISO 4217 وارد کنید.").fetchSemanticsNode()
+        compose.runOnIdle { assertNull(saved) }
     }
 
     @Test fun pendingMt5NotificationShowsReviewEditAndDiscardActions() {
