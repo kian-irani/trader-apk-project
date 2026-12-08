@@ -1,10 +1,10 @@
-## Current validation state — 2026-12-07 23:27 Asia/Tehran
+## Current validation state — 2026-12-08
 
-- Canonical main: `454839e6b60556f60fa87f9de412a1465a63c912`, after PR #121.
-- Exact-main CI, CodeQL and Documentation Link Check passed: [47899330790](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330790), [47899330887](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330887), [47899330768](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330768).
-- PR #120 exact head `c7da1c9908902f3320c9ae0186eb3f44a53dd3f6`: Android CI, CodeQL, artwork and docs workflows are queued; no result is PASS until completed on this exact SHA.
-- PR #123 exact head `bb2c222ae30ad05c90276eb9c487029d62856bcb`: several workflows concluded `startup_failure` with zero jobs/check-runs. This is an Actions startup/infrastructure classification; source failure is not established. Confirm all required checks on the latest head after Actions recovers.
-- Keep queued, skipped, startup-failed and stale-SHA checks distinct from PASS. No Native public preview, production-signed release, Play Store release or physical-device QA is claimed.
+- Canonical main: `c3843043069e80db691628ac4a748e21ef954d5f` (PR #150 merged).
+- PR #150 exact-head Android Debug + Room schema, Java/Kotlin analysis, JavaScript/TypeScript analysis, legacy regression and local-links checks were still running at last poll; local-links and legacy regression had passed. Do not treat in-progress checks as PASS.
+- Post-merge main CI for the PR #150 merge SHA was also in progress. Recheck exact-main runs before another integration or release claim.
+- PR #150 adds an AtomicFile-backed pre-restore snapshot and startup rollback; external backup files remain passphrase-encrypted. Physical-device interruption testing and migration/corruption/large-data validation remain open.
+- No production-signed release, Play Store release or physical-device QA is claimed.
 
 ## Root-cause-first failure protocol
 
