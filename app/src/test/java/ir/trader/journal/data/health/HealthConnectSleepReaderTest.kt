@@ -49,19 +49,21 @@ class HealthConnectSleepReaderTest {
     }
 
     @Test
-    fun repeatedPageTokenFailsInsteadOfLoopingForever() = runBlocking {
-        val source = FakePageSource(
-            listOf(
-                HealthConnectSleepPage(emptyList(), "repeat"),
-                HealthConnectSleepPage(emptyList(), "repeat"),
-            ),
-        )
+    fun repeatedPageTokenFailsInsteadOfLoopingForever() {
+        runBlocking {
+            val source = FakePageSource(
+                listOf(
+                    HealthConnectSleepPage(emptyList(), "repeat"),
+                    HealthConnectSleepPage(emptyList(), "repeat"),
+                ),
+            )
 
-        assertThrows(IllegalStateException::class.java) {
-            runBlocking {
-                HealthConnectSleepReader(source).readRecent(
-                    now = Instant.parse("2026-12-08T00:00:00Z"),
-                )
+            assertThrows(IllegalStateException::class.java) {
+                runBlocking {
+                    HealthConnectSleepReader(source).readRecent(
+                        now = Instant.parse("2026-12-08T00:00:00Z"),
+                    )
+                }
             }
         }
     }
