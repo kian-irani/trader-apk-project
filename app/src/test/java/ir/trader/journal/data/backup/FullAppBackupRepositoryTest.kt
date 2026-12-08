@@ -84,7 +84,7 @@ class FullAppBackupRepositoryTest {
                     minute = index % 60,
                 )
             }
-            reminderRecords.forEach { reminders.saveReminder(it) }
+            reminders.restoreBackupSnapshot(ReminderBackupSnapshot(reminderRecords, emptyList()))
 
             val encrypted = repository.createEncryptedBackup(PASSPHRASE)
             val preview = repository.previewEncryptedBackup(encrypted, PASSPHRASE)
@@ -92,7 +92,7 @@ class FullAppBackupRepositoryTest {
             assertEquals(300, preview.reminderCount)
 
             database.tradeRecordDao().clearAll()
-            reminderRecords.forEach { reminders.deleteReminder(it.id) }
+            reminders.restoreBackupSnapshot(ReminderBackupSnapshot(emptyList(), emptyList()))
             assertTrue(database.tradeRecordDao().observeAll().first().isEmpty())
             assertTrue(reminders.observeReminders().first().isEmpty())
 
