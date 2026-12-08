@@ -1,13 +1,12 @@
 package ir.trader.journal.platform
 
 import ir.trader.journal.domain.trading.Mt5EventKind
+import ir.trader.journal.domain.trading.Mt5NotificationCaptureOutcome
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5TradeSide
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class Mt5NotificationCaptureCoordinatorTest {
@@ -26,7 +25,7 @@ class Mt5NotificationCaptureCoordinatorTest {
         val coordinator = coordinator(
             androidGrant = { androidChecks++; true },
             consent = { consentChecks++; true },
-            persist = { _, _, _ -> writes++; true },
+            persist = { _, _, _ -> writes++; Mt5NotificationCaptureOutcome.CAPTURED },
         )
 
         val captured = coordinator.capture(
@@ -36,7 +35,7 @@ class Mt5NotificationCaptureCoordinatorTest {
             notificationPayload = { payloadReads++; payload(rawTradeNotification) },
         )
 
-        assertFalse(captured)
+        assertEquals(Mt5NotificationCaptureOutcome.REJECTED, captured)
         assertEquals(0, androidChecks)
         assertEquals(0, consentChecks)
         assertEquals(0, payloadReads)
@@ -62,7 +61,7 @@ class Mt5NotificationCaptureCoordinatorTest {
             notificationPayload = { payloadReads++; payload(rawTradeNotification) },
         )
 
-        assertFalse(captured)
+        assertEquals(Mt5NotificationCaptureOutcome.REJECTED, captured)
         assertEquals(1, androidChecks)
         assertEquals(0, consentChecks)
         assertEquals(0, payloadReads)
@@ -86,7 +85,7 @@ class Mt5NotificationCaptureCoordinatorTest {
             notificationPayload = { payloadReads++; payload(rawTradeNotification) },
         )
 
-        assertFalse(captured)
+        assertEquals(Mt5NotificationCaptureOutcome.REJECTED, captured)
         assertEquals(0, payloadReads)
         assertEquals(0, writes)
     }
@@ -108,7 +107,7 @@ class Mt5NotificationCaptureCoordinatorTest {
             notificationPayload = { payload(rawTradeNotification) },
         )
 
-        assertFalse(captured)
+        assertEquals(Mt5NotificationCaptureOutcome.REJECTED, captured)
         assertEquals(2, androidChecks)
         assertEquals(0, writes)
     }
@@ -130,7 +129,7 @@ class Mt5NotificationCaptureCoordinatorTest {
             notificationPayload = { payload(rawTradeNotification) },
         )
 
-        assertFalse(captured)
+        assertEquals(Mt5NotificationCaptureOutcome.REJECTED, captured)
         assertEquals(2, consentChecks)
         assertEquals(0, writes)
     }
@@ -157,8 +156,8 @@ class Mt5NotificationCaptureCoordinatorTest {
             notificationPayload = { null },
         )
 
-        assertFalse(malformed)
-        assertFalse(missing)
+        assertEquals(Mt5NotificationCaptureOutcome.REJECTED, malformed)
+        assertEquals(Mt5NotificationCaptureOutcome.REJECTED, missing)
         assertEquals(0, writes)
     }
 
@@ -174,9 +173,9 @@ class Mt5NotificationCaptureCoordinatorTest {
                 persistenceAttempts += 1
                 if (persistedKeys.add(key)) {
                     persistedEvents += event
-                    true
+                    Mt5NotificationCaptureOutcome.CAPTURED
                 } else {
-                    false
+                    Mt5NotificationCaptureOutcome.DUPLICATE
                 }
             },
         )
@@ -194,14 +193,48 @@ class Mt5NotificationCaptureCoordinatorTest {
             notificationPayload = { payload(rawTradeNotification) },
         )
 
-        assertTrue(first)
-        assertFalse(replay)
+        assertEquals(Mt5NotificationCaptureOutcome.CAPTURED, first)
+        assertEquals(Mt5NotificationCaptureOutcome.DUPLICATE, replay)
         assertEquals(2, persistenceAttempts)
         assertEquals(1, persistedKeys.size)
         assertEquals(1, persistedEvents.size)
         assertEquals(Mt5EventKind.DEAL, persistedEvents.first().eventKind)
         assertEquals(Mt5TradeSide.BUY, persistedEvents.first().side)
         assertEquals("XAUUSD", persistedEvents.first().symbol)
+    }
+
+    @Test
+    fun queueFullOutcomeIsReturnedToTheListenerForUserVisibleHandling() = runBlocking {
+        val coordinator = coordinator(
+            androidGrant = { true },
+            consent = { true },
+            persist = { _, _, _ -> Mt5NotificationCaptureOutcome.QUEUE_FULL },
+        )
+
+        val outcome = coordinator.capture(
+            sourcePackage,
+            "queue-full-key",
+            capturedAt,
+            notificationPayload = { payload(rawTradeNotification) },
+        )
+
+        assertEquals(Mt5NotificationCaptureOutcome.QUEUE_FULL, outcome)
+    }
+
+    @Test(expected = IllegalStateException::class)
+    fun persistenceFailuresPropagateToTheListenerErrorHandler() = runBlocking {
+        val coordinator = coordinator(
+            androidGrant = { true },
+            consent = { true },
+            persist = { _, _, _ -> throw IllegalStateException("database unavailable") },
+        )
+
+        coordinator.capture(
+            sourcePackage,
+            "storage-failure-key",
+            capturedAt,
+            notificationPayload = { payload(rawTradeNotification) },
+        )
     }
 
     @Test
@@ -227,8 +260,8 @@ class Mt5NotificationCaptureCoordinatorTest {
             notificationPayload = { payloadReads++; payload(rawTradeNotification) },
         )
 
-        assertFalse(blankKey)
-        assertFalse(invalidCaptureTime)
+        assertEquals(Mt5NotificationCaptureOutcome.REJECTED, blankKey)
+        assertEquals(Mt5NotificationCaptureOutcome.REJECTED, invalidCaptureTime)
         assertEquals(0, payloadReads)
         assertEquals(0, writes)
     }
@@ -238,7 +271,7 @@ class Mt5NotificationCaptureCoordinatorTest {
         val coordinator = coordinator(
             androidGrant = { true },
             consent = { throw CancellationException("listener disconnected") },
-            persist = { _, _, _ -> true },
+            persist = { _, _, _ -> Mt5NotificationCaptureOutcome.CAPTURED },
         )
 
         coordinator.capture(
@@ -252,7 +285,7 @@ class Mt5NotificationCaptureCoordinatorTest {
     private fun coordinator(
         androidGrant: () -> Boolean,
         consent: suspend () -> Boolean,
-        persist: suspend (String, Mt5NotificationEvent, Long) -> Boolean,
+        persist: suspend (String, Mt5NotificationEvent, Long) -> Mt5NotificationCaptureOutcome,
     ) = Mt5NotificationCaptureCoordinator(
         isAndroidListenerEnabled = androidGrant,
         isInAppConsentEnabled = consent,
