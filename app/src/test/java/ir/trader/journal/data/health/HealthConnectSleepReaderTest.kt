@@ -67,6 +67,25 @@ class HealthConnectSleepReaderTest {
     }
 
     @Test
+    fun preservesMissingOffsetsAndProviderProvenanceWithoutGuessing() = runBlocking {
+        val record = HealthConnectSleepSession(
+            sourceRecordId = "provider-session",
+            startTime = Instant.parse("2026-12-01T22:30:00Z"),
+            endTime = Instant.parse("2026-12-02T06:30:00Z"),
+            startZoneOffsetSeconds = null,
+            endZoneOffsetSeconds = null,
+            dataOriginPackageName = "com.example.sleep",
+        )
+        val result = HealthConnectSleepReader(
+            FakePageSource(listOf(HealthConnectSleepPage(listOf(record), null))),
+        ).readRecent(now = Instant.parse("2026-12-08T00:00:00Z"))
+
+        assertEquals(null, result.single().startZoneOffsetSeconds)
+        assertEquals(null, result.single().endZoneOffsetSeconds)
+        assertEquals("com.example.sleep", result.single().dataOriginPackageName)
+    }
+
+    @Test
     fun rejectsInvalidLookbackWindow() {
         assertThrows(IllegalArgumentException::class.java) {
             runBlocking {
