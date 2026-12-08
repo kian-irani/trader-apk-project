@@ -2,7 +2,7 @@
 
 > آخرین بازبینی: 2026-12-08؛ PR #208 و #209 ادغام شدند؛ آخرین main: `8589dd23e3653fb9ada09bfb3ac7a0a930f6b6bb`؛ Android CI و CodeQL پس از merge PASS.
 
-> آخرین بازبینی: 2026-12-08 (پس از ادغام PRهای #201، #203، #204، #205، #206 و #207؛ Android CI، CodeQL، Documentation Link Check و Safe Cleanup روی main PASS)  
+> آخرین بازبینی: 2026-12-08؛ PRهای #208 و #209 نیز ادغام شدند؛ آخرین main `8589dd23e3653fb9ada09bfb3ac7a0a930f6b6bb` و Android CI/CodeQL/Safe Cleanup پس از merge PASS هستند.  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
