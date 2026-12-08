@@ -5,7 +5,7 @@
 
 ## وضعیت تحویل در main — 2026-12-08
 
-آخرین main مستنداتی: `95de29d91dc6494cd9979aad1b22714cb5e71d36`؛ آخرین SHA کد Native: `b8f77b911e853a5285872aca42483b8421298509`. PR #186 صف MT5 را در برابر حذف ناخواستهٔ رویدادهای Pending مقاوم کرد؛ Android CI و CodeQL روی هر دو SHA موفق‌اند. موارد reconnect/replay و Device QA همچنان Gate باز هستند. جزئیات اجرایی در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
+آخرین main: `33b6ad35c00f7608c89858ce3a37d71cafb7ba5c` (PR #195 و #196 ادغام شده‌اند؛ CI پس از merge در حال اجراست). آخرین SHA کد Native با CI کامل PASS پیش از PR #196: `b8f77b911e853a5285872aca42483b8421298509`. PR #186 صف MT5 را در برابر حذف ناخواستهٔ رویدادهای Pending مقاوم کرد؛ Android CI و CodeQL روی هر دو SHA موفق‌اند. موارد reconnect/replay و Device QA همچنان Gate باز هستند. جزئیات اجرایی در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
 
 ## 1. تعریف محصول و تصمیم پلتفرم
 
