@@ -82,6 +82,14 @@ PR #169 (Design System foundation)، #170 (Settings search) و #171 (Planner/Tod
 - تنظیم `LocalLayoutDirection = Rtl` در تست حاضر است؛ بنابراین نسبت‌دادن شکست به نبود RTL در Robolectric اثبات نشده است.
 - فرضیه‌های قابل بررسی: semantics/متن واقعی UI، lazy item composition و nested scroll، fixture/model fields. تا زمان بازتولید و تأیید، Root Cause نهایی نامشخص است.
 
+## GitHub Issues
+
+**Open Native issues:** #52 (UX/accessibility), #49 (MT5 queue reliability), #48 (MT5 opt-in QA), #51 (trade geometry), #50 (Health Connect pagination/time mapping), #32 (Native device QA), #47 (Settings QA), #46 (Health Connect device QA), #45 (MT5 lifecycle QA), #44 (onboarding/settings QA), #31 (UX umbrella), #4 (Today acceptance).
+
+**Closed as not planned:** #53 and #29 (PWA work), #2 (Legacy WebView baseline), #30 (old repository consolidation). Closing #30 does not archive/delete the separate legacy repository.
+
+Detailed current acceptance criteria are in [PLAN.md](PLAN.md) and each linked issue.
+
 ## Release و Device QA
 
 - یک Native Preview محدود Wellness-only و Debug/unsigned قبلی وجود دارد؛ این نسخه نماینده اپلیکیشن کامل نیست.
