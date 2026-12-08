@@ -3,10 +3,10 @@ package ir.trader.journal.ui.trading
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import ir.trader.journal.domain.model.TradeDirection
@@ -217,8 +217,8 @@ class TradingScreenTest {
         }
         compose.onNodeWithText("XAUUSD • خرید • ORDER").fetchSemanticsNode()
         compose.onNodeWithText("اصلاح اطلاعات").assertHasClickAction()
-        compose.onNodeWithText("ثبت معامله باز").assertDoesNotExist()
-        compose.onNodeWithText("ثبت خروج").assertDoesNotExist()
+        assertTrue(compose.onAllNodesWithText("ثبت معامله باز").fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodesWithText("ثبت خروج").fetchSemanticsNodes().isEmpty())
         compose.onNodeWithText("بررسی شد").assertHasClickAction()
         compose.onNodeWithText("حذف").assertHasClickAction()
     }
