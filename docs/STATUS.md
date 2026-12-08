@@ -1,10 +1,10 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-  > آخرین بازبینی: 2026-12-08 (PRهای #201، #203، #204، #205، #206 و #207 ادغام شده‌اند؛ Android CI و CodeQL پس از merge روی main PASS شدند)  
+  > آخرین بازبینی: 2026-12-08 (PRهای #208 و #209 نیز ادغام شدند؛ Android CI و CodeQL روی merge SHA مربوط به #209 PASS شدند)  
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
-> آخرین main: `dce79e37c9f2681e793580722099586b428ac935` (ادغام PR #207؛ Android CI و CodeQL پس از merge موفق شدند)  
-> آخرین SHA کد Native با CI کامل PASS قبلی: `b8f77b911e853a5285872aca42483b8421298509`؛ post-merge Documentation link check و Safe topic branch cleanup روی main مستنداتی `dce79e37c9f2681e793580722099586b428ac935` PASS شدند؛ Android CI و CodeQL نیز PASS شدند.
+> آخرین main: `8589dd23e3653fb9ada09bfb3ac7a0a930f6b6bb` (ادغام PR #209؛ Android CI، CodeQL، Documentation link check و Safe cleanup پس از merge موفق شدند)  
+> آخرین SHA کد Native با CI کامل PASS: `8589dd23e3653fb9ada09bfb3ac7a0a930f6b6bb`؛ Runs پس از merge: CI `48137760691`، CodeQL `48137760714`، Safe topic branch cleanup `48137760745`؛ Documentation link check روی PR #209 و پیش از merge موفق بود.
 
 ## خلاصه اجرایی
 
@@ -77,10 +77,12 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 | [#205](https://github.com/kian-irani/trader-apk-project/pull/205) | Reconcile docs after PR #204 | Merged |
 | [#206](https://github.com/kian-irani/trader-apk-project/pull/206) | Reconcile live status after PR #205 | Merged؛ تمام ۸ check روی exact head موفق |
 | [#207](https://github.com/kian-irani/trader-apk-project/pull/207) | Reconcile Native status and branch audit | Merged؛ exact-head checks و post-merge CI موفق |
+| [#208](https://github.com/kian-irani/trader-apk-project/pull/208) | Reconcile docs after PR #207 | Merged؛ سه سند Plan/Status/Roadmap همگام شدند |
+| [#209](https://github.com/kian-irani/trader-apk-project/pull/209) | Validate MT5 close event kind and volume | Merged؛ ORDER و partial-volume به‌عنوان Close رد می‌شوند؛ exact-head Android CI و CodeQL PASS |
 
 ### PRهای باز
 
-- PRهای #205، #206 و #207 (همگام‌سازی وضعیت و Roadmap) ادغام شده‌اند. PR #208 یک تغییر مستنداتی برای همگام‌سازی وضعیت پس از #207 است و در انتظار تکمیل review/merge است؛ ۱۱ PR باز Dependabot از #78 تا #88 نیز باقی مانده‌اند.
+- PRهای #205 تا #209 ادغام شده‌اند؛ PR باز محصولی دیگری در این زنجیره باقی نمانده است. ۱۱ PR باز Dependabot از #78 تا #88 همچنان نیازمند بررسی جداگانه‌اند.
 - PRهای #201، #203، #204، #205، #206 و #207 ادغام شده‌اند؛ #197 و #198 superseded/بسته‌اند و #199 نیز ادغام شده است.
 - PR #192 بسته شد چون پس از merge شدن PR #191 شاخه‌اش stale شد؛ همان تغییر تستی بدون تغییر در PR #193 منتقل و ادغام شد.
 - ۱۱ مورد Dependabot از #78 تا #88 هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
@@ -103,7 +105,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 - Gradle با `assets.srcDirs = []` assetهای قدیمی Web/PWA را از APK خارج می‌کند.
 - فایل‌های Legacy هنوز در repository source موجودند؛ صرف وجود فایل در Git به معنی بسته‌بندی‌شدن آن در APK نیست. حذف آن‌ها فقط پس از بررسی وابستگی‌های Regression/Workflow انجام شود.
 - Offline-first/local-only؛ بدون INTERNET permission، analytics، account/cloud یا online market data.
-- MT5 فقط‌خواندنی، opt-in و دوگیت؛ هیچ سفارش/پوزیشن باز، بسته یا ویرایش نمی‌شود.
+- MT5 فقط‌خواندنی، opt-in و دوگیت است؛ اپ هیچ فرمانی به بروکر نمی‌فرستد و هیچ پوزیشن واقعی را تغییر نمی‌دهد. ثبت/بستن معامله در ژورنال فقط با تأیید کاربر انجام می‌شود.
 
 ## QA و Release باقیمانده
 
@@ -127,9 +129,9 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 ## نقطه ادامه
 
-1. post-merge Android CI (Run 48128452310)، CodeQL (Run 48128452390)، Documentation link check (Run 48128452440) و Safe topic branch cleanup (Run 48128452407) روی main SHA `dce79e37c9f2681e793580722099586b428ac935` همگی PASS شدند.
+1. پس از PR #209، Android CI (Run 48137760691)، CodeQL (Run 48137760714) و Safe topic branch cleanup (Run 48137760745) روی main SHA `8589dd23e3653fb9ada09bfb3ac7a0a930f6b6bb` PASS شدند؛ Documentation link check روی exact head PR #209 نیز PASS بود.
 2. انجام Device QA برای Health Connect provenance، pagination، offsets، DST، overlap و حفظ رکوردهای دستی؛ Issueهای #50 و #46.
-3. تکمیل reconnect/replay و lifecycle QA برای MT5؛ تست بازپخش ۲۴ ساعته PR #204 اضافه شده، اما آزمون اعلان واقعی، revoke/resume و force-stop روی گوشی لازم است؛ Issueهای #49 و #45.
+3. تکمیل reconnect/replay و lifecycle QA برای MT5؛ تست بازپخش ۲۴ ساعته PR #204 اضافه شده؛ PR #209 مسیر بستن ژورنال را به رویداد DEAL با حجم کامل محدود می‌کند و ORDER/partial close را در صف نگه می‌دارد. آزمون اعلان واقعی، revoke/resume و force-stop روی گوشی لازم است؛ Issueهای #49 و #45.
 4. ادامه UX-00…UX-07، Settings/Permission Center، Backup/Restore و Reminders با تست‌های مستقل و بدون ادعای Device QA پیش از اجرای واقعی.
 5. بررسی ۱۱ PR Dependabot با compatibility matrix؛ به‌ویژه Kotlin 2.5، AGP 9.5 و Gradle 9.9 به‌صورت هماهنگ و بدون ادغام خودکار.
 6. اجرای branch inventory؛ Workflow پاک‌سازی فعلی فقط شاخه‌های کاملاً contained در main را حذف می‌کند و شاخه‌های دارای diff منحصربه‌فرد یا PR باز را حفظ می‌کند. فعال‌سازی Branch protection/required checks توسط مالک باقی است.
