@@ -14,7 +14,8 @@ enum class AppDestination(
     PERSONAL("personal", "امور شخصی", "▣"),
     TRADING("trading", "ترید", "↗"),
     REPORTS("reports", "گزارش", "▤"),
-    SETTINGS("settings", "تنظیمات", "⚙");
+    SETTINGS("settings", "تنظیمات", "⚙"),
+    BACKUP("backup", "پشتیبان‌گیری", "⬡");
 
     companion object {
         val primary: List<AppDestination> = listOf(TODAY, PLANNER, CHECKLIST, TRADING, REPORTS)
