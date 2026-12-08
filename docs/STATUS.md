@@ -3,7 +3,7 @@
 > آخرین بازبینی: 2026-12-08  
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
-> Commit مرجع main در بررسی فعلی: `bd3ddbc60f9c30bc817dc2599e132d18b87c7abe`
+> آخرین merge SHA روی main؛ post-merge CI در حال اجرا: `98d51cc31821ec4045e29357ad16b5076ecac0a8`
 
 ## ممیزی مستندات
 
@@ -62,8 +62,8 @@ PR #169 (Design System foundation)، #170 (Settings search) و #171 (Planner/Tod
 
 | PR | موضوع | آخرین وضعیت مشاهده‌شده | اقدام |
 |---|---|---|---|
-| [#179](https://github.com/kian-irani/trader-apk-project/pull/179) | Native Preview publishing hardening | Android CI، Dependency Review، Docs Link و Artwork PASS؛ CodeQL در حال اجرا | پس از تکمیل CodeQL و بازبینی Diff ادامه |
-| [#178](https://github.com/kian-irani/trader-apk-project/pull/178) | Trading RTL/large-font regression | Android CI FAIL؛ سایر checkهای مشاهده‌شده PASS | رفع علت شکست تست؛ عدم تضعیف assertion |
+| [#179](https://github.com/kian-irani/trader-apk-project/pull/179) | Native Preview publishing hardening | پنج Check روی head `491e16db893d9c06008bdfe96a7a818ebd4d27a2` PASS؛ پس از ادغام #178 شاخه behind/non-mergeable شده | روی main جدید بازسازی و CI مجدد |
+| [#178](https://github.com/kian-irani/trader-apk-project/pull/178) | Trading RTL/large-font regression | Merged به main با SHA `98d51cc31821ec4045e29357ad16b5076ecac0a8`; پنج Check روی exact head PASS | post-merge main CI را تأیید کن |
 | #81 | setup-java 5→6 | Open؛ base قدیمی | rebase/compatibility review |
 | #78–#80، #82–#85 | GitHub Actions / Gradle | Open؛ چند مورد non-mergeable و base قدیمی | گروه‌بندی بر اساس runtime/toolchain و تست مستقل |
 | #86 | Robolectric 4.16.1→4.18.1 | Open؛ base قدیمی | compatibility review |
