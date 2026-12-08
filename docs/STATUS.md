@@ -5,7 +5,11 @@
 > شاخه اصلی: `main`  
 > Commit مرجع main در بررسی فعلی: `bd3ddbc60f9c30bc817dc2599e132d18b87c7abe`
 
-## ممیزی مستندات\n\nگزارش یافته‌ها و دامنه اصلاحات این نشست در [PROJECT_AUDIT_2026-12-08.md](PROJECT_AUDIT_2026-12-08.md) ثبت شده است.\n\n## خلاصه
+## ممیزی مستندات
+
+گزارش یافته‌ها و دامنه اصلاحات این نشست در [PROJECT_AUDIT_2026-12-08.md](PROJECT_AUDIT_2026-12-08.md) ثبت شده است.
+
+## خلاصه
 
 پروژه در مسیر ساخت **اپلیکیشن جامع Native Android** است. Android Runtime با Kotlin/Compose است؛ WebView و JavaScript Bridge از Runtime حذف شده‌اند. هیچ توسعه قابلیت محصول روی WebView/HTML/JS/PWA انجام نمی‌شود. Web/PWA قدیمی هدف محصول نیست.
 
