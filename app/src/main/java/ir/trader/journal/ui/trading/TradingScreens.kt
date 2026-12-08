@@ -75,7 +75,7 @@ fun TradingScreen(
         Text("ثبت دستی و محلی؛ هیچ سفارش یا پوزیشنی از این صفحه ارسال یا تغییر داده نمی‌شود.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Card {
-            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text("خلاصه معاملات بسته‌شده", style = MaterialTheme.typography.titleMedium)
                 Text("بسته‌شده: ${closed.size}  |  دارای ارز معتبر: ${closed.count { it.profitLoss != null && it.profitCurrencyCode != null }}  |  P/L بدون ارز: ${closed.count { it.profitLoss != null && it.profitCurrencyCode == null }}")
                 if (closedGroups.isEmpty()) {
@@ -99,7 +99,7 @@ fun TradingScreen(
             }
         }
         Card {
-            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text("اعلان‌های معاملاتی MT5", style = MaterialTheme.typography.titleMedium)
                 Text(
                     "رویدادهای دریافت‌شده تا زمان تأیید شما در این صف می‌مانند؛ هیچ موردی خودکار به معامله نهایی تبدیل نمی‌شود.",
@@ -112,7 +112,7 @@ fun TradingScreen(
                 }
                 pendingNotifications.forEach { event ->
                     Card {
-                        Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             Text(
                                 "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • ${event.eventKind.name}",
                                 style = MaterialTheme.typography.titleSmall,
@@ -135,7 +135,7 @@ fun TradingScreen(
         }
         if (recentReviewedNotifications.isNotEmpty()) {
             Card {
-                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -167,7 +167,7 @@ fun TradingScreen(
             items(trades, key = { it.id }) { trade ->
                 val metrics = TradeRiskCalculator.calculate(trade)
                 Card {
-                    Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                         Text("${trade.symbol} • ${if (trade.direction == TradeDirection.BUY) "خرید" else "فروش"}",
                             style = MaterialTheme.typography.titleMedium)
                         trade.accountAlias?.let { Text("حساب: $it", style = MaterialTheme.typography.bodySmall) }
