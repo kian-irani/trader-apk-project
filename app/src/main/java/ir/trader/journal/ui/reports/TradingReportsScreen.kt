@@ -135,13 +135,19 @@ fun TradingReportsScreen(
                             Text("معاملات بسته بدون P/L: ${summary.unscoredClosedTradeCount}")
                             Text("نتیجهٔ ثبت‌شده بدون کد ارز: ${summary.unknownCurrencyTradeCount}")
                             Text("سهم برد از معاملات دارای نتیجه: ${summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—"}")
-                            Text("سود ناخالص: ${formatTradePrice(summary.grossProfit)} $currencyLabel  •  زیان ناخالص: ${formatTradePrice(summary.grossLoss)} $currencyLabel")
+                            Text(
+                            "سود ناخالص: ${summary.scoredTradeCount.takeIf { it > 0 }?.let { formatTradePrice(summary.grossProfit) } ?: "—"} $currencyLabel" +
+                                "  •  زیان ناخالص: ${summary.scoredTradeCount.takeIf { it > 0 }?.let { formatTradePrice(summary.grossLoss) } ?: "—"} $currencyLabel",
+                        )
                         }
                     }
                     Card {
                         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text("ریسک و بازده", style = MaterialTheme.typography.titleMedium)
-                            ReportValue("حداکثر افت سرمایه مطلق", "${formatTradePrice(summary.maximumDrawdown)} $currencyLabel")
+                            ReportValue(
+                                "حداکثر افت سرمایه مطلق",
+                                summary.scoredTradeCount.takeIf { it > 0 }?.let { "${formatTradePrice(summary.maximumDrawdown)} $currencyLabel" } ?: "—",
+                            )
                             ReportValue("میانگین R تحقق‌یافته", summary.averageRealizedR?.let(::formatTradeRatio) ?: "—")
                             ReportValue("میانگین معامله برنده", summary.averageWin?.let { "${formatTradePrice(it)} $currencyLabel" } ?: "—")
                             ReportValue("میانگین معامله بازنده", summary.averageLoss?.let { "${formatTradePrice(it)} $currencyLabel" } ?: "—")
