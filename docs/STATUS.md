@@ -3,7 +3,7 @@
 > آخرین بازبینی: 2026-12-08  
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
-> آخرین SHA تأییدشده main: `a4fccc6fff5241180c3fed74f3423b847a080040` (ادغام PR #184)
+> آخرین SHA تأییدشده main: `b8f77b911e853a5285872aca42483b8421298509` (ادغام PR #186؛ Android CI و CodeQL پس از ادغام PASS)
 
 ## خلاصه اجرایی
 
@@ -30,7 +30,7 @@
 | NATIVE-09 | Integrated; UX acceptance open | Manual trade journal، CRUD، checklist و R metrics |
 | NATIVE-09.5 | Done | تست Compose برای BUY/SELL invalid geometry، عدم ذخیره، optional stops و P/L بدون Exit؛ PR #183 |
 | NATIVE-10 | Implemented; physical lifecycle QA open | NotificationListener، dual consent، MT5 inbox، review/edit/discard و confirmed import |
-| NATIVE-10.6 | Open | queue-full، persistence failure، reconnect/replay و رفتار قابل بازیابی هنوز باید پوشش داده شوند |
+| NATIVE-10.6 | Core queue fix merged; lifecycle QA open | PR #186: سقف ۵۰۰ Pending، dedupe پیش از ظرفیت، عدم حذف خودکار Pending، prune فقط history بازبینی‌شده و هشدار پایدار برای queue-full/storage failure؛ reconnect/replay و Device QA هنوز باز است |
 | NATIVE-11 | Implemented; physical recovery QA open | Room + DataStore backup/restore، encryption، SAF و recovery journal؛ تست خودکار ادغام شده |
 | NATIVE-12 | Implemented; correctness/UX QA open | گزارش‌های Trading/Life/Wellness/Finance و جداسازی حساب/ارز |
 | NATIVE-13 | Partial | security guardrails موجود؛ TalkBack، RTL/font-scale، performance و Device QA باز |
@@ -41,7 +41,7 @@ UX-00 تا UX-07 همگی Partial هستند؛ ادغام PRهای Design System
 
 ## CI — آخرین شواهد واقعی main
 
-SHA جاری: `a4fccc6fff5241180c3fed74f3423b847a080040`
+SHA جاری: `b8f77b911e853a5285872aca42483b8421298509`
 
 | Workflow | Run | نتیجه | پوشش مشاهده‌شده |
 |---|---:|---|---|
@@ -49,7 +49,7 @@ SHA جاری: `a4fccc6fff5241180c3fed74f3423b847a080040`
 | CodeQL | [48055310945](https://github.com/kian-irani/trader-apk-project/actions/runs/48055310945) | PASS | Java/Kotlin و JavaScript/TypeScript |
 | Safe topic branch cleanup | [48055310843](https://github.com/kian-irani/trader-apk-project/actions/runs/48055310843) | PASS | اجرای Workflow پاک‌سازی امن پس از push به main |
 
-در Android CI، گام‌های validate Room، Native privacy، Native-only runtime، Native security/quality، unit tests، Android lint و assembleDebug موفق بوده‌اند. در CodeQL هر دو Job تحلیل موفق‌اند. Documentation Link Check روی head مربوط به PR #184 با Run [48054798874](https://github.com/kian-irani/trader-apk-project/actions/runs/48054798874) موفق بوده است.
+در Android CI روی merge SHA، validate Room، Native privacy، Native-only runtime، Native security/quality، unit tests، Android lint، assembleDebug و Legacy regression/workflow lint موفق بوده‌اند. هر دو Job CodeQL نیز PASS هستند. Checkهای PR #186 روی head `58f4ac7111e9bdee25feb59c58a74200cfb71c16` شامل Dependency Review، Documentation link check و Artwork export نیز موفق بوده‌اند (Runs: [48076907055](https://github.com/kian-irani/trader-apk-project/actions/runs/48076907055)، [48076906903](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906903)، [48076906782](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906782)).
 
 این شواهد فقط SHA اعلام‌شده را پوشش می‌دهند؛ هر تغییر جدید باید روی exact head خودش اعتبارسنجی شود.
 
@@ -63,7 +63,7 @@ SHA جاری: `a4fccc6fff5241180c3fed74f3423b847a080040`
 | [#181](https://github.com/kian-irani/trader-apk-project/pull/181) | Native Debug Preview publisher hardening | Merged؛ انتشار واقعی همچنان gate دارد |
 | [#182](https://github.com/kian-irani/trader-apk-project/pull/182) | Native product/repository documentation audit | Merged |
 | [#183](https://github.com/kian-irani/trader-apk-project/pull/183) | Native trade validation feedback tests | Merged؛ exact-main CI موفق |
-| [#184](https://github.com/kian-irani/trader-apk-project/pull/184) | Safe main-push topic branch cleanup | Merged؛ Workflow روی main فعال است |
+| [#184](https://github.com/kian-irani/trader-apk-project/pull/184) | Safe main-push topic branch cleanup | Merged؛ Workflow روی main فعال است |\n| [#185](https://github.com/kian-irani/trader-apk-project/pull/185) | Reconcile live status, plan and roadmap | Merged؛ مستندات با شواهد قبل از PR #186 همگام شدند |\n| [#186](https://github.com/kian-irani/trader-apk-project/pull/186) | MT5 pending inbox queue reliability | Merged؛ pending eviction متوقف شد و queue/storage warnings افزوده شدند؛ Device reconnect QA باز است |
 
 ### PRهای باز
 
@@ -101,7 +101,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 ## ریسک‌ها و نیازمندی مالک
 
 1. UX acceptance debt در UX-00…UX-07.
-2. رفتار صف MT5 در storage failure/full queue و reconnect.
+2. رفتار reconnect/replay و چرخه‌عمر Listener MT5 روی گوشی واقعی؛ queue-full و persistence warning در PR #186 پوشش خودکار گرفته‌اند.
 3. Device QA واقعی برای MT5، Backup/Restore، reminders و accessibility.
 4. بررسی compatibility PRهای Dependabot بدون تغییر تصادفی Toolchain.
 5. فعال‌سازی/تأیید Branch protection و required checks در GitHub Settings.
@@ -109,7 +109,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 ## نقطه ادامه
 
-1. بررسی ریشه‌ای و تست‌محور NATIVE-10.6 (صف MT5 و persistence failure).
+1. تکمیل reconnect/replay، اعلان تکراری در بازه طولانی و Device QA برای NATIVE-10.6 / Issue #49.
 2. ادامه UX-00…UX-07 با مالکیت فایل/ماژول مستقل و integration روی main تازه.
 3. تکمیل NATIVE-06.5، NATIVE-10.5، NATIVE-11.5، NATIVE-12.4 و NATIVE-13/14.
 4. بررسی Dependabot compatibility matrix و Branch protection.
