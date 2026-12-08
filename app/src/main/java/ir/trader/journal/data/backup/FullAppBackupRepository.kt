@@ -16,13 +16,14 @@ class FullAppBackupRestoreException(
 /**
  * Coordinates the Room and DataStore parts of a full-app backup.
  *
- * Each store has its own atomic write boundary. If the second store fails, the previous
- * snapshots are restored as compensation. A process kill between the two store commits is
- * not crash-atomic; the restore journal/recovery marker is a separate remaining task.
+ * The encrypted redo journal is durable before DataStore's pending marker is committed.
+ * The marker is written atomically with the target reminder snapshot. On process restart,
+ * recoverPendingRestore replays the Room snapshot before navigation is allowed.
  */
 class FullAppBackupRepository(
     private val roomRepository: FullAppRoomBackupRepository,
     private val reminderRepository: DataStoreReminderRepository,
+    private val journalStore: FullAppRestoreJournalStore,
 ) {
     suspend fun createEncryptedBackup(passphrase: CharArray): String {
         val payload = FullAppBackupPayload(
@@ -40,6 +41,26 @@ class FullAppBackupRepository(
         return payload.toPreview()
     }
 
+    /**
+     * Replays an interrupted restore before any feature screen or reminder alarm is started.
+     * A pending marker without a readable authenticated journal is a hard recovery error;
+     * callers must keep the app behind its recovery gate rather than expose mixed-store data.
+     */
+    suspend fun recoverPendingRestore() {
+        if (!reminderRepository.hasPendingFullAppRestore()) {
+            // A crash before the marker commit can leave only an unused staged file.
+            journalStore.delete()
+            return
+        }
+        val payload = journalStore.read()
+            ?: throw IllegalStateException("A restore is pending but its recovery journal is missing")
+        validate(payload)
+        roomRepository.restoreSnapshot(payload.room)
+        reminderRepository.restoreBackupSnapshot(payload.reminders)
+        reminderRepository.clearPendingFullAppRestore()
+        journalStore.delete()
+    }
+
     suspend fun restoreEncryptedBackup(
         encrypted: String,
         passphrase: CharArray,
@@ -49,14 +70,31 @@ class FullAppBackupRepository(
 
         val previousRoom = roomRepository.exportSnapshot()
         val previousReminders = reminderRepository.exportBackupSnapshot()
+
+        // Stage and fsync the encrypted redo journal before the first live-store mutation.
+        journalStore.write(payload)
         try {
+            // The marker and target reminder data share one DataStore atomic edit.
+            reminderRepository.restoreBackupSnapshot(payload.reminders, markRestorePending = true)
             roomRepository.restoreSnapshot(payload.room)
-            reminderRepository.restoreBackupSnapshot(payload.reminders)
-        } catch (failure: Throwable) {
+            reminderRepository.clearPendingFullAppRestore()
+            journalStore.delete()
+        } catch (failure: Exception) {
             val rollbackSucceeded = withContext(NonCancellable) {
                 val roomRollback = runCatching { roomRepository.restoreSnapshot(previousRoom) }
                 val reminderRollback = runCatching { reminderRepository.restoreBackupSnapshot(previousReminders) }
-                roomRollback.isSuccess && reminderRollback.isSuccess
+                val markerCleanup = if (roomRollback.isSuccess && reminderRollback.isSuccess) {
+                    runCatching { reminderRepository.clearPendingFullAppRestore() }
+                } else {
+                    Result.failure(IllegalStateException("Rollback incomplete; recovery journal retained"))
+                }
+                val journalCleanup = if (markerCleanup.isSuccess) {
+                    runCatching { journalStore.delete() }
+                } else {
+                    Result.failure(IllegalStateException("Recovery journal retained for startup replay"))
+                }
+                roomRollback.isSuccess && reminderRollback.isSuccess &&
+                    markerCleanup.isSuccess && journalCleanup.isSuccess
             }
             if (failure is CancellationException) {
                 if (!rollbackSucceeded) failure.addSuppressed(
@@ -68,7 +106,7 @@ class FullAppBackupRepository(
                 message = if (rollbackSucceeded) {
                     "Backup restore failed; previous data was restored"
                 } else {
-                    "Backup restore failed and rollback was incomplete"
+                    "Backup restore failed and the recovery journal was retained"
                 },
                 cause = failure,
                 rollbackSucceeded = rollbackSucceeded,
