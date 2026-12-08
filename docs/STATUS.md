@@ -71,7 +71,8 @@ PR #201 روی exact head `afa9fd4d323cbf435c43fd2d6b96061a50077ab8` تمام Ch
 | [#186](https://github.com/kian-irani/trader-apk-project/pull/186) | MT5 pending inbox queue reliability | Merged؛ pending eviction متوقف شد و queue/storage warnings افزوده شدند؛ Device reconnect QA باز است |
 | [#191](https://github.com/kian-irani/trader-apk-project/pull/191) | Locale-aware RTL/LTR root layout | Merged؛ exact-head Android CI و CodeQL PASS؛ localization کامل و Device QA باز است |
 | [#193](https://github.com/kian-irani/trader-apk-project/pull/193) | MT5 pending inbox validation tests | Merged؛ دو regression test برای capture key/timestamp و invalid review mutation؛ exact-head Android CI و CodeQL PASS |
-| [#195](https://github.com/kian-irani/trader-apk-project/pull/195) | Reconcile PLAN/ROADMAP/STATUS with main | Merged با SHA `a392d6a`؛ اصلاح یافته Health Connect و ثبت شواهد واقعی |\n| [#201](https://github.com/kian-irani/trader-apk-project/pull/201) | Persist Health Connect sleep provenance | Merged با SHA `c608239`؛ Room migration 5→6، schema v6 و backup schema v3؛ Device QA باز |
+| [#195](https://github.com/kian-irani/trader-apk-project/pull/195) | Reconcile PLAN/ROADMAP/STATUS with main | Merged با SHA `a392d6a`؛ اصلاح یافته Health Connect و ثبت شواهد واقعی |
+| [#201](https://github.com/kian-irani/trader-apk-project/pull/201) | Persist Health Connect sleep provenance | Merged با SHA `c608239`؛ Room migration 5→6، schema v6 و backup schema v3؛ Device QA باز |
 
 ### PRهای باز
 
