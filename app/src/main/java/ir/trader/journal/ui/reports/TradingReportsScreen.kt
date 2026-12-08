@@ -44,10 +44,7 @@ fun TradingReportsScreen(
     val now = remember { System.currentTimeMillis() }
     val cutoff = period.days?.let { now - it * 24L * 60L * 60L * 1000L } ?: 0L
     val scopedTrades = trades.filter { (it.closedAtEpochMillis ?: it.openedAtEpochMillis) >= cutoff }
-    val summary = remember(scopedTrades) { TradeAnalytics.summarize(scopedTrades) }
-    val scoredClosed = scopedTrades.filter { (it.closedAtEpochMillis != null || it.exitPrice != null) && it.profitLoss != null }
-    val symbolRows = scoredClosed.groupBy { it.symbol }.mapValues { (_, rows) -> rows.sumOf { it.profitLoss ?: 0.0 } }
-        .toList().sortedByDescending { it.second }
+    val analyticsGroups = remember(scopedTrades) { TradeAnalytics.groupByAccountAndCurrency(scopedTrades) }
     val firstDay = remember(cutoff, zone) {
         if (cutoff == 0L) "تمام سوابق ثبت‌شده" else Instant.ofEpochMilli(cutoff).atZone(zone).toLocalDate().toString()
     }
@@ -60,7 +57,7 @@ fun TradingReportsScreen(
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("گزارش عملکرد معاملات", style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    "اعداد مالی فقط وقتی قابل تفسیرند که معاملات انتخاب‌شده متعلق به یک حساب و یک ارز گزارش باشند. این دو مشخصه در رکورد فعلی ذخیره نمی‌شوند؛ بنابراین برنامه آن‌ها را حدس نمی‌زند.",
+                    "هر حساب و ارز در گروه مستقل گزارش می‌شود؛ حساب یا ارز نامشخص جدا می‌ماند و هیچ تبدیل یا جمع بین‌ارزی انجام نمی‌شود.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -89,57 +86,85 @@ fun TradingReportsScreen(
                 }
             }
         } else {
-            item {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    MetricCard("خالص سود/زیان", formatTradePrice(summary.netProfit), Modifier.weight(1f))
-                    MetricCard("نرخ برد", summary.winRatePercent?.let { "${formatTradePercent(it)}%" } ?: "—", Modifier.weight(1f))
+            items(analyticsGroups, key = { it.trades.first().id }) { group ->
+                val summary = group.summary
+                val currencyLabel = group.profitCurrencyCode ?: "ارز نامشخص"
+                val scoredClosed = group.trades.filter {
+                    (it.closedAtEpochMillis != null || it.exitPrice != null) && it.profitLoss != null && it.profitCurrencyCode != null
                 }
-            }
-            item {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    MetricCard("ضریب سود", summary.profitFactor?.let(::formatTradeRatio) ?: "—", Modifier.weight(1f))
-                    MetricCard("امید ریاضی", summary.expectancyPerTrade?.let(::formatTradePrice) ?: "—", Modifier.weight(1f))
-                }
-            }
-            item {
-                Card {
-                    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("کیفیت نمونه", style = MaterialTheme.typography.titleMedium)
-                        Text("باز: ${summary.openTradeCount}  •  بسته: ${summary.closedTradeCount}  •  دارای نتیجه: ${summary.scoredTradeCount}")
-                        Text("برد: ${summary.wins}  •  باخت: ${summary.losses}  •  سربه‌سر: ${summary.breakeven}")
-                        Text("معاملات بسته بدون P/L: ${summary.unscoredClosedTradeCount}")
-                        Text("سهم برد از معاملات دارای نتیجه: ${summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—"}")
-                        Text("سود ناخالص: ${formatTradePrice(summary.grossProfit)}  •  زیان ناخالص: ${formatTradePrice(summary.grossLoss)}")
-                    }
-                }
-            }
-            item {
-                Card {
-                    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("ریسک و بازده", style = MaterialTheme.typography.titleMedium)
-                        ReportValue("حداکثر افت سرمایه مطلق", formatTradePrice(summary.maximumDrawdown))
-                        ReportValue("میانگین R تحقق‌یافته", summary.averageRealizedR?.let(::formatTradeRatio) ?: "—")
-                        ReportValue("میانگین معامله برنده", summary.averageWin?.let(::formatTradePrice) ?: "—")
-                        ReportValue("میانگین معامله بازنده", summary.averageLoss?.let(::formatTradePrice) ?: "—")
-                        ReportValue("بهترین معامله", summary.bestTradeProfitLoss?.let(::formatTradePrice) ?: "—")
-                        ReportValue("ضعیف‌ترین معامله", summary.worstTradeProfitLoss?.let(::formatTradePrice) ?: "—")
-                    }
-                }
-            }
-            if (symbolRows.isNotEmpty()) {
-                item { Text("عملکرد بر اساس نماد", style = MaterialTheme.typography.titleMedium) }
-                items(symbolRows, key = { it.first }) { (symbol, pnl) ->
+                val symbolRows = scoredClosed.groupBy { it.symbol }
+                    .mapValues { (_, rows) -> rows.sumOf { it.profitLoss ?: 0.0 } }
+                    .toList().sortedByDescending { it.second }
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Card {
-                        Row(
-                            Modifier.fillMaxWidth().padding(14.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            Text(symbol, style = MaterialTheme.typography.titleSmall)
+                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
-                                formatTradePrice(pnl),
-                                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
-                                color = if (pnl >= 0.0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                                "حساب: ${group.accountAlias ?: "مشخص‌نشده"}",
+                                style = MaterialTheme.typography.titleMedium,
                             )
+                            Text("ارز سود/زیان: $currencyLabel", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        MetricCard(
+                            "خالص سود/زیان",
+                            if (summary.scoredTradeCount == 0) "—" else "${formatTradePrice(summary.netProfit)} $currencyLabel",
+                            Modifier.weight(1f),
+                        )
+                        MetricCard(
+                            "نرخ برد",
+                            summary.winRatePercent?.let { "${formatTradePercent(it)}%" } ?: "—",
+                            Modifier.weight(1f),
+                        )
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        MetricCard("ضریب سود", summary.profitFactor?.let(::formatTradeRatio) ?: "—", Modifier.weight(1f))
+                        MetricCard(
+                            "امید ریاضی",
+                            summary.expectancyPerTrade?.let { "${formatTradePrice(it)} $currencyLabel" } ?: "—",
+                            Modifier.weight(1f),
+                        )
+                    }
+                    Card {
+                        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("کیفیت نمونه", style = MaterialTheme.typography.titleMedium)
+                            Text("باز: ${summary.openTradeCount}  •  بسته: ${summary.closedTradeCount}  •  دارای نتیجه: ${summary.scoredTradeCount}")
+                            Text("برد: ${summary.wins}  •  باخت: ${summary.losses}  •  سربه‌سر: ${summary.breakeven}")
+                            Text("معاملات بسته بدون P/L: ${summary.unscoredClosedTradeCount}")
+                            Text("نتیجهٔ ثبت‌شده بدون کد ارز: ${summary.unknownCurrencyTradeCount}")
+                            Text("سهم برد از معاملات دارای نتیجه: ${summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—"}")
+                            Text("سود ناخالص: ${formatTradePrice(summary.grossProfit)} $currencyLabel  •  زیان ناخالص: ${formatTradePrice(summary.grossLoss)} $currencyLabel")
+                        }
+                    }
+                    Card {
+                        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("ریسک و بازده", style = MaterialTheme.typography.titleMedium)
+                            ReportValue("حداکثر افت سرمایه مطلق", "${formatTradePrice(summary.maximumDrawdown)} $currencyLabel")
+                            ReportValue("میانگین R تحقق‌یافته", summary.averageRealizedR?.let(::formatTradeRatio) ?: "—")
+                            ReportValue("میانگین معامله برنده", summary.averageWin?.let { "${formatTradePrice(it)} $currencyLabel" } ?: "—")
+                            ReportValue("میانگین معامله بازنده", summary.averageLoss?.let { "${formatTradePrice(it)} $currencyLabel" } ?: "—")
+                            ReportValue("بهترین معامله", summary.bestTradeProfitLoss?.let { "${formatTradePrice(it)} $currencyLabel" } ?: "—")
+                            ReportValue("ضعیف‌ترین معامله", summary.worstTradeProfitLoss?.let { "${formatTradePrice(it)} $currencyLabel" } ?: "—")
+                        }
+                    }
+                    if (symbolRows.isNotEmpty()) {
+                        Card {
+                            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text("عملکرد بر اساس نماد", style = MaterialTheme.typography.titleMedium)
+                                symbolRows.forEach { (symbol, pnl) ->
+                                    Row(
+                                        Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                    ) {
+                                        Text(symbol, style = MaterialTheme.typography.titleSmall)
+                                        Text(
+                                            "${formatTradePrice(pnl)} $currencyLabel",
+                                            style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
+                                            color = if (pnl >= 0.0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }
