@@ -2,7 +2,8 @@ package ir.trader.journal.ui.reports
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollToIndex
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.ui.theme.TraderJournalTheme
@@ -71,7 +72,8 @@ class TradingReportsScreenTest {
             }
         }
 
-        compose.onNodeWithText("100 USD").performScrollTo().fetchSemanticsNode()
+        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(1)
+        compose.onNodeWithText("100 USD").fetchSemanticsNode()
         compose.onNodeWithText("40 EUR").fetchSemanticsNode()
     }
 
