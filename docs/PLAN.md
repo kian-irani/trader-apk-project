@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-08  
+> آخرین بازبینی: 2026-12-08 (پس از PR #191؛ PR #193 در CI)  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -26,14 +26,14 @@
 
 | حوزه | وضعیت | توضیح |
 |---|---|---|
-| NATIVE-01 تا NATIVE-09 | ادغام‌شده | پایه Native، ماژول‌های زندگی، شخصی، مالی و ژورنال دستی |
+| NATIVE-01 تا NATIVE-09 | پایه Native ادغام‌شده؛ Health Connect import اولیه موجود و pagination در حال اصلاح | ماژول‌های زندگی، شخصی، مالی و واردسازی اولیه خواب موجودند؛ تکمیل pagination، provenance و Device QA در NATIVE-06.5 باز است |
 | NATIVE-10 | پیاده‌سازی یکپارچه؛ پذیرش دستگاه باز | Listener بومی، رضایت دوگانه، صف Room، بررسی/ویرایش/حذف و واردسازی تأییدشده؛ چرخه واقعی مجوز و قالب اعلان‌ها نیازمند Device QA |
 | NATIVE-11 | پیاده‌سازی و تست خودکار ادغام‌شده | Backup کامل Room/DataStore، رمزگذاری، SAF، Preview/Restore و recovery؛ QA گوشی واقعی باز |
 | NATIVE-12 | گزارش‌ها ادغام‌شده؛ پذیرش نهایی باز | Trading/Life/Wellness/Finance و جداسازی حساب/ارز؛ بازبینی صحت و UX نهایی |
 | NATIVE-13 | در حال تکمیل | امنیت، دسترس‌پذیری، RTL/LTR، فونت بزرگ، TalkBack و کارایی |
 | NATIVE-14 | حذف WebView از Android Runtime انجام‌شده؛ ممیزی نهایی باز | PR #156؛ فقط parity audit، بررسی وابستگی‌های Legacy و Device smoke باقی است؛ توسعه WebView ممنوع |
 | NATIVE-15 | مسدود تا عبور از Gateها | publisher در PR #181 ادغام شده؛ RC کامل تا QA و پذیرش نهایی مجاز نیست |
-| UX-00…UX-07 | جزئی/در حال تکمیل | ادغام چند برش پیاده‌سازی به معنی تکمیل معیارهای UX نیست |
+| UX-00…UX-07 | جزئی/در حال تکمیل | PR #191 جهت RTL/LTR را بر اساس locale اصلاح کرد؛ localization کامل و Device QA هنوز باز است |
 | مستندات و ریپو | DOC-01..04 ادغام‌شده؛ نگهداری پیوسته فعال | PR #185 و این بازبینی پس از PR #186، STATUS/PLAN/ROADMAP را با main و CI واقعی همگام کردند |
 
 ## 4. تسک‌های اولویت‌دار
@@ -107,12 +107,18 @@
 
 ### P1 — یکپارچگی و پذیرش دستگاه
 
-- [ ] **NATIVE-06.5 — Health Connect pagination و time mapping**
-  - شاهد Issue #50: نقص تاریخی در JavaScript bridge گزارش شده بود؛ مسیر جاری Kotlin باید مستقل بررسی شود.
-  - Scope: تأیید page-token handling و پوشش بیش از ۱۰۰ session، DST، cross-midnight، missing offsets، overlap، permission revoke و provenance.
-  - پذیرش: هیچ session معتبر در بازه انتخابی بی‌صدا حذف نشود؛ timestamp حدس زده نشود؛ manual record حفظ شود؛ تست واحد/Repository و Device QA ثبت شود.
-  - فایل‌ها: Native Health Connect reader، Domain mapping، Repository و tests.
-  - Validation: تست pagination بیش از ۱۰۰ رکورد، DST/offset، duplicate/conflict و revoke.
+- [x] **UX-07.a — جهت ریشه‌ای RTL/LTR بر اساس زبان انتخاب‌شده**
+  - نتیجه: `TraderJournalTheme` اکنون `settings.localeTag` را دریافت می‌کند و `LayoutDirection` را از Android locale directionality تعیین می‌کند؛ تست Robolectric برای فارسی، عربی، عبری، اردو، انگلیسی، فرانسوی و آلمانی اضافه شد.
+  - شاهد: PR #191 ادغام شد؛ head `5b1eff86dbfe73eae00bb3a46cab60efd0e1cf87` تمام Checkها از جمله Android Debug + Room schema و CodeQL را PASS کرد.
+  - محدودیت: ترجمه کامل متن‌ها، قالب‌بندی locale-sensitive و Device QA هنوز بخشی از UX-07 باز هستند.
+
+- [ ] **NATIVE-06.5 — تکمیل Health Connect Sleep Import و یکپارچگی داده**
+  - یافته ممیزی اصلاح‌شده: `LifeScreens.kt` از قبل availability و READ_SLEEP opt-in را بررسی می‌کند و `SleepSessionRecord` را به Room می‌نویسد؛ اما فقط یک درخواست `pageSize = 1000` اجرا می‌شود و `pageToken` دنبال نمی‌شود. پس واردسازی اولیه موجود است، نه پیاده‌سازی کامل.
+  - Scope: جایگزینی درخواست تک‌صفحه‌ای با reader صفحه‌بندی‌شده، محدودیت ۳۰ روز پیش‌فرض/۹۰ روز حداکثر، dedupe بر اساس source ID، حفظ package name و nullable offsets، و بررسی رفتار revoke/resume. PR #196 این اصلاح را پیاده‌سازی کرده و منتظر CI است.
+  - پذیرش: بیش از ۱۰۰ session بدون truncation؛ blank terminal token پایان صفحه‌ها محسوب شود؛ token تکراری حلقه بی‌نهایت نسازد؛ timestampها از Instant منبع گرفته شوند و offset گمشده حدس زده نشود؛ manual/local rows حفظ شوند؛ منبع و زمان import قابل ممیزی باشد.
+  - فایل‌ها: `data/health/HealthConnectSleepReader.kt`، `ui/life/LifeScreens.kt`، تست‌های reader؛ گام بعدی schema/provenance ساختاریافته و backup/restore در صورت نیاز.
+  - Validation: تست pagination، duplicate IDs، repeated token، invalid lookback، missing offsets، permission revoke و Device QA با Health Connect واقعی.
+  - وضعیت: مسیر اولیه موجود؛ pagination در PR #196 در حال تکمیل؛ Device QA و structured provenance هنوز باز.
 
 - [x] **NATIVE-09.5 — تأیید UX و پوشش تست اعتبارسنجی معامله**
   - شاهد Issue #51: یافته قدیمی درباره Java `NativeTradeEntryDialog` به فرم فعلی Kotlin/Compose مربوط نیست. `TradeRecord.init` هم‌اکنون BUY/SELL geometry، مثبت/finite بودن قیمت‌ها و optional بودن SL/TP را enforce می‌کند؛ `TradeRiskCalculatorTest` نیز تست‌های Domain جهت‌دار دارد.

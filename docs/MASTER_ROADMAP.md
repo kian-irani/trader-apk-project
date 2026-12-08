@@ -69,7 +69,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 | Home / Today | خلاصه روز، اقدام بعدی، پیشرفت، هشدارهای مهم و دسترسی سریع |
 | Planner / Calendar | برنامه روز/هفته، وظایف، رویدادها، تکرار و زمان‌بندی |
 | Routines / Habits | فعالیت‌های تکرارشونده، وضعیت Done/Skip/Snooze و تاریخچه |
-| Sleep / Wellness | ورود خواب از Health Connect با رضایت و فقط‌خواندنی، ورزش، آب و تغذیه اختیاری |
+| Sleep / Wellness | Health Connect read-only import اولیه در LifeScreen فعال؛ pagination و structured provenance در حال تکمیل؛ ورزش، آب و تغذیه اختیاری |
 | Study / Focus | جلسه تمرکز، مطالعه و تاریخچه |
 | Personal / Finance | وظایف، قرارها، رویدادها، هزینه و گزارش |
 | Trading | پلن معاملاتی، چک‌لیست، ژورنال دستی، مدیریت ریسک و معیارهای R |
@@ -93,8 +93,8 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 
 ### PHASE C — Life Core
 **شناسه:** NATIVE-05/06/07/08 و UX-04/06  
-**وضعیت:** قابلیت‌های پایه Native ادغام‌شده؛ پذیرش UX و دستگاه باز  
-خروجی: Today، Planner، Calendar، Checklist، Routine، Sleep، Habits، Wellness، Focus، Tasks، Events و Finance.  
+**وضعیت:** قابلیت‌های پایه Native ادغام‌شده؛ Health Connect import اولیه موجود است؛ pagination در PR #196 و Device QA باز است؛ پذیرش UX و دستگاه باز  
+خروجی: Today، Planner، Calendar، Checklist، Routine، ثبت خواب Health Connect و رکوردهای محلی، Habits، Wellness، Focus، Tasks، Events و Finance؛ Health Connect import فقط پس از تکمیل NATIVE-06.5.  
 خروج: چرخه کامل برنامه‌ریزی/یادآوری/اقدام/ثبت، persistence، timezone، backup و UX بدون placeholder.
 
 ### PHASE D — Trading Journal & Risk
@@ -123,7 +123,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 
 ### PHASE H — Security, Accessibility & Performance
 **شناسه:** NATIVE-13 و UX-07  
-**وضعیت:** Guardrailهای پایه ادغام‌شده؛ ممیزی جامع باز  
+**وضعیت:** Guardrailهای پایه ادغام‌شده؛ جهت RTL/LTR ریشه در PR #191 اصلاح شد؛ ممیزی جامع و Device QA باز  
 خروج: بررسی مجوز/سرویس/exported components، storage/backup، parser، log redaction، RTL/LTR، Font Scale، TalkBack، reduced motion و profiling دستگاه.
 
 ### PHASE I — Native Parity & Legacy Retirement
@@ -149,7 +149,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 | UX-04 | Dashboard و navigation یکپارچه و قابل تنظیم | Partial |
 | UX-05 | Trading journal و analytics کامل و accessible | Partial |
 | UX-06 | Planner و lifestyle flows end-to-end | Partial |
-| UX-07 | RTL/LTR، TalkBack، font scale، reduced motion و performance | Partial |
+| UX-07 | RTL/LTR، TalkBack، font scale، reduced motion و performance | Partial؛ PR #191 جهت ریشه را بر اساس locale اصلاح کرد؛ localization کامل و Device QA باز |
 
 هیچ UX milestone فقط با Merge شدن یک PR Done نمی‌شود؛ تمام معیارهای خروج و شواهد باید بررسی شوند.
 
