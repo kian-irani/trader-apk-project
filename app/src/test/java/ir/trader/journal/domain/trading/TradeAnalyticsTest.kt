@@ -91,7 +91,9 @@ class TradeAnalyticsTest {
 
         assertEquals(4, groups.size)
         assertEquals(listOf(100.0, 200.0), groups.take(2).map { it.summary.netProfit }.sorted())
-        assertEquals(listOf(300.0, 400.0), groups.drop(2).map { it.summary.netProfit }.sorted())
+        assertEquals(listOf(0.0, 0.0), groups.drop(2).map { it.summary.netProfit }.sorted())
+        assertEquals(listOf(300.0, 400.0), groups.drop(2).map { it.trades.single().profitLoss!! }.sorted())
+        assertEquals(listOf(1, 1), groups.drop(2).map { it.summary.unknownCurrencyTradeCount })
         assertTrue(runCatching { TradeAnalytics.summarize(unknownAccountTrades) }.isFailure)
         assertTrue(runCatching { TradeAnalytics.summarize(unknownCurrencyTrades) }.isFailure)
     }
@@ -101,12 +103,14 @@ class TradeAnalyticsTest {
             id = "buy", symbol = "XAUUSD", direction = TradeDirection.BUY,
             entryPrice = 100.0, stopLoss = 90.0, exitPrice = 110.0,
             openedAtEpochMillis = 1L, closedAtEpochMillis = 2L, profitLoss = 20.0,
+            accountAlias = "Test Account",
             profitCurrencyCode = "USD",
         )
         val sell = TradeRecord(
             id = "sell", symbol = "EURUSD", direction = TradeDirection.SELL,
             entryPrice = 100.0, stopLoss = 110.0, exitPrice = 90.0,
             openedAtEpochMillis = 3L, closedAtEpochMillis = 4L, profitLoss = 10.0,
+            accountAlias = "Test Account",
             profitCurrencyCode = "USD",
         )
         assertEquals(1.0, TradeAnalytics.summarize(listOf(buy, sell)).averageRealizedR!!, 0.000001)
@@ -129,11 +133,11 @@ class TradeAnalyticsTest {
     ) = TradeRecord(
         id = id, symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2000.0,
         exitPrice = 2001.0, openedAtEpochMillis = closedAt - 1, closedAtEpochMillis = closedAt,
-        profitLoss = pnl, accountAlias = accountAlias, profitCurrencyCode = currency,
+        profitLoss = pnl, accountAlias = accountAlias ?: "Test Account", profitCurrencyCode = currency,
     )
 
     private fun openTrade(id: String, currency: String? = null) = TradeRecord(
         id = id, symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2000.0,
-        openedAtEpochMillis = 100L, profitCurrencyCode = currency,
+        openedAtEpochMillis = 100L, accountAlias = "Test Account", profitCurrencyCode = currency,
     )
 }
