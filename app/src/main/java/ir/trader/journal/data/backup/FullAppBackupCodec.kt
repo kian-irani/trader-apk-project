@@ -147,6 +147,9 @@ object FullAppBackupCodec {
         id = getString("id"), bedtimeEpochMillis = getLong("bedtimeEpochMillis"), wakeTimeEpochMillis = getLong("wakeTimeEpochMillis"),
         quality = intOrNull("quality"), note = stringOrNull("note"),
         createdAtEpochMillis = getLong("createdAtEpochMillis"), updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
+        sourceRecordId = stringOrNull("sourceRecordId"), sourceProviderPackageName = stringOrNull("sourceProviderPackageName"),
+        sourceStartZoneOffsetSeconds = intOrNull("sourceStartZoneOffsetSeconds"),
+        sourceEndZoneOffsetSeconds = intOrNull("sourceEndZoneOffsetSeconds"),
     )
 
     private fun HabitEntity.toJson() = JSONObject()
