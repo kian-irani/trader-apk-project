@@ -49,14 +49,16 @@ class Mt5NotificationImportRepository(
     }
 
     /**
-     * Close only the open trade explicitly selected by the user. Symbol and time are checked;
-     * direction is not inferred because MT5 close-side notifications can be opposite to position side.
+     * Close only an explicitly selected open trade using a DEAL notification.
+     * ORDER notifications describe order activity, not a confirmed execution/close.
+     * Direction is not inferred because MT5 close-side notifications can oppose position side.
      */
     suspend fun applyAsCloseToExistingTrade(notificationId: String, tradeId: String): Boolean =
         database.withTransaction {
             val inbox = database.mt5NotificationInboxDao()
             val tradeDao = database.tradeRecordDao()
             val event = inbox.getPendingById(notificationId) ?: return@withTransaction false
+            if (event.eventKind != "DEAL") return@withTransaction false
             val trade = tradeDao.getById(tradeId) ?: return@withTransaction false
             if (trade.closedAtEpochMillis != null) return@withTransaction false
             if (!trade.symbol.equals(event.symbol, ignoreCase = true)) return@withTransaction false
