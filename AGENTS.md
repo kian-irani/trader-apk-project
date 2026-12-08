@@ -60,7 +60,7 @@ This is the only repository-root agent instruction file. Long-form policy lives 
 - Do not put commit SHAs or Actions run IDs in long-lived plan text except dated current-status checkpoints.
 
 ## Product and security constraints
-- Native Android target: Kotlin, Jetpack Compose, Room and DataStore. No new WebView/HTML features; legacy runtime remains only until NATIVE-14.
+- Native Android target: Kotlin, Jetpack Compose, Room and DataStore. WebView Activity, JavaScript bridge and web assets have been removed from Android runtime (PR #156). No new WebView/HTML/PWA feature work; remaining web source is frozen Legacy outside the APK and is audited only for safe retirement.
 - Offline-first/local-only: no `INTERNET` permission, analytics, tracking, accounts, cloud SDKs or network-dependent market data.
 - MT5 is read-only and opt-in. Never store broker credentials or place, modify or close orders. Keep NotificationListener disabled until the complete consent/privacy path is enforced.
 - Never invent account balances, contract sizes, lot sizes or monetary position sizing. Keep sizing disabled until valid account and instrument metadata exist.
