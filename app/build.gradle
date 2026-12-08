@@ -32,6 +32,12 @@ android {
             minifyEnabled false
         }
     }
+    // The Native Android APK no longer bundles the retired WebView/PWA asset mirror.
+    sourceSets {
+        main {
+            assets.srcDirs = []
+        }
+    }
     buildFeatures { compose true }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
