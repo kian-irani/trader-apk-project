@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import ir.trader.journal.domain.model.AppSettings
+import ir.trader.journal.domain.model.AppModuleRegistry
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -17,6 +18,8 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
     suspend fun update(transform: (AppSettings) -> AppSettings) {
         dataStore.edit { preferences ->
             val updated = transform(preferences.toAppSettings())
+            // Validate and expand module dependencies before mutating any preference.
+            val resolvedModules = AppModuleRegistry.resolveEnabled(updated.enabledModules)
             preferences[onboardingKey] = updated.hasCompletedOnboarding
             preferences[timezoneKey] = updated.timezoneId
             preferences[localeKey] = updated.localeTag
@@ -24,7 +27,7 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
             preferences[themeKey] = updated.themeMode
             preferences[symbolKey] = updated.primarySymbol
             preferences[brokerOffsetKey] = updated.brokerUtcOffsetHours
-            preferences[modulesKey] = updated.enabledModules.toSet()
+            preferences[modulesKey] = resolvedModules
             preferences[autoJournalKey] = updated.autoJournalEnabled
             preferences[notificationsKey] = updated.notificationsEnabled
         }
@@ -50,7 +53,7 @@ private fun Preferences.toAppSettings() = AppSettings(
     themeMode = this[themeKey] ?: "system",
     primarySymbol = this[symbolKey] ?: "XAUUSD",
     brokerUtcOffsetHours = this[brokerOffsetKey] ?: 2,
-    enabledModules = this[modulesKey] ?: setOf("planner", "sleep", "trading"),
+    enabledModules = this[modulesKey] ?: AppModuleRegistry.defaults,
     autoJournalEnabled = this[autoJournalKey] ?: false,
     notificationsEnabled = this[notificationsKey] ?: true,
 )
