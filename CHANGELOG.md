@@ -2,6 +2,15 @@
 
 All notable changes are recorded here. Native preview builds are test builds unless a release explicitly documents production signing.
 
+## 2026-12-08 — MT5 reviewed-history retention and Trading reachability
+
+- Added a user-confirmed action to clear reviewed MT5 notification history while preserving pending notifications.
+- Fixed the underlying Trading screen reachability defect: the screen now scrolls and the trade list remains lazy within a bounded region.
+- Added Compose regression coverage for scrolling to the action, confirming the dialog and verifying the clear callback.
+- PR #163 merged as `7361a5e9c14f24d54315ea0191bf44c58f111a1e`; exact-head Android CI, lint, Debug APK, Room schema, CodeQL, dependency review, documentation links, render and JS/workflow regression passed.
+- MT5 lifecycle and physical-device validation remain open; no device QA or full-product release is claimed.
+
+
 ## Unreleased — repository launch presence
 
 - Reworked both README languages with matching product scope, directly visible TRON TRC20 donation information, social links and transfer-safety notes.
