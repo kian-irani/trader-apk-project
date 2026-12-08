@@ -3,4 +3,6 @@
     <string name="app_name">دستیار زندگی و ترید</string>
     <string name="theme_amoled">مشکی AMOLED</string>
     <string name="daily_progress_description">پیشرفت امروز: %1$d درصد</string>
+    <string name="restore_recovery_failed">بازیابی ایمن اطلاعات پس از قطع ناگهانی عملیات کامل نشد. تا زمان تکمیل بازیابی، اطلاعات برنامه در صفحه‌ها نمایش داده نمی‌شوند.</string>
+    <string name="restore_recovery_retry">تلاش دوباره برای بازیابی</string>
 </resources>

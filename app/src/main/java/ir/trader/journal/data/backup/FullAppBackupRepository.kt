@@ -3,8 +3,12 @@ package ir.trader.journal.data.backup
 import ir.trader.journal.data.repository.DataStoreReminderRepository
 import ir.trader.journal.domain.model.FullAppBackupRestorePreview
 import ir.trader.journal.domain.model.FullAppBackupRestoreResult
+import java.io.FileNotFoundException
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 class FullAppBackupRestoreException(
@@ -14,24 +18,27 @@ class FullAppBackupRestoreException(
 ) : IllegalStateException(message, cause)
 
 /**
- * Coordinates the Room and DataStore parts of a full-app backup.
+ * Coordinates Room and DataStore restore as one recoverable operation.
  *
- * Each store has its own atomic write boundary. If the second store fails, the previous
- * snapshots are restored as compensation. A process kill between the two store commits is
- * not crash-atomic; the restore journal/recovery marker is a separate remaining task.
+ * A durable pre-restore snapshot is committed before either store is changed. If the process
+ * dies between the Room transaction and DataStore edit (or before journal deletion), startup
+ * restores the previous snapshot to both stores before the app UI is exposed.
  */
 class FullAppBackupRepository(
     private val roomRepository: FullAppRoomBackupRepository,
     private val reminderRepository: DataStoreReminderRepository,
+    private val restoreJournal: FullAppRestoreJournal? = null,
 ) {
-    suspend fun createEncryptedBackup(passphrase: CharArray): String {
+    private val restoreMutex = Mutex()
+
+    suspend fun createEncryptedBackup(passphrase: CharArray): String = restoreMutex.withLock {
         val payload = FullAppBackupPayload(
             room = roomRepository.exportSnapshot(),
             reminders = reminderRepository.exportBackupSnapshot(),
         )
         roomRepository.validateSnapshot(payload.room)
         reminderRepository.validateBackupSnapshot(payload.reminders)
-        return FullAppBackupCodec.encodeEncrypted(payload, passphrase)
+        FullAppBackupCodec.encodeEncrypted(payload, passphrase)
     }
 
     fun previewEncryptedBackup(encrypted: String, passphrase: CharArray): FullAppBackupRestorePreview {
@@ -40,27 +47,58 @@ class FullAppBackupRepository(
         return payload.toPreview()
     }
 
+    /**
+     * Rolls back a restore interrupted by process death. The caller must invoke this before
+     * exposing repository-backed screens or allowing user mutations.
+     */
+    suspend fun recoverInterruptedRestore(): Boolean = restoreMutex.withLock {
+        val previous = withContext(Dispatchers.IO) {
+            try {
+                restoreJournal?.read()
+            } catch (missing: FileNotFoundException) {
+                null
+            }
+        } ?: return@withLock false
+
+        withContext(NonCancellable) {
+            roomRepository.restoreSnapshot(previous.room)
+            reminderRepository.restoreBackupSnapshot(previous.reminders)
+            withContext(Dispatchers.IO) { restoreJournal?.clear() }
+        }
+        true
+    }
+
     suspend fun restoreEncryptedBackup(
         encrypted: String,
         passphrase: CharArray,
-    ): FullAppBackupRestoreResult {
+    ): FullAppBackupRestoreResult = restoreMutex.withLock {
         val payload = FullAppBackupCodec.decodeEncrypted(encrypted, passphrase)
         validate(payload)
 
-        val previousRoom = roomRepository.exportSnapshot()
-        val previousReminders = reminderRepository.exportBackupSnapshot()
+        val previous = FullAppBackupPayload(
+            room = roomRepository.exportSnapshot(),
+            reminders = reminderRepository.exportBackupSnapshot(),
+        )
+        // A failed journal write aborts before any live data is changed.
+        withContext(Dispatchers.IO) { restoreJournal?.write(previous) }
+
         try {
             roomRepository.restoreSnapshot(payload.room)
             reminderRepository.restoreBackupSnapshot(payload.reminders)
+            withContext(Dispatchers.IO) { restoreJournal?.clear() }
         } catch (failure: Throwable) {
             val rollbackSucceeded = withContext(NonCancellable) {
-                val roomRollback = runCatching { roomRepository.restoreSnapshot(previousRoom) }
-                val reminderRollback = runCatching { reminderRepository.restoreBackupSnapshot(previousReminders) }
-                roomRollback.isSuccess && reminderRollback.isSuccess
+                val roomRollback = runCatching { roomRepository.restoreSnapshot(previous.room) }
+                val reminderRollback = runCatching { reminderRepository.restoreBackupSnapshot(previous.reminders) }
+                val restored = roomRollback.isSuccess && reminderRollback.isSuccess
+                if (restored) {
+                    withContext(Dispatchers.IO) { runCatching { restoreJournal?.clear() } }
+                }
+                restored
             }
             if (failure is CancellationException) {
                 if (!rollbackSucceeded) failure.addSuppressed(
-                    IllegalStateException("Full-app backup rollback did not fully complete"),
+                    IllegalStateException("Full-app backup rollback did not fully complete; recovery journal retained"),
                 )
                 throw failure
             }
@@ -68,13 +106,13 @@ class FullAppBackupRepository(
                 message = if (rollbackSucceeded) {
                     "Backup restore failed; previous data was restored"
                 } else {
-                    "Backup restore failed and rollback was incomplete"
+                    "Backup restore failed and recovery journal was retained"
                 },
                 cause = failure,
                 rollbackSucceeded = rollbackSucceeded,
             )
         }
-        return payload.toResult()
+        payload.toResult()
     }
 
     private fun validate(payload: FullAppBackupPayload) {
