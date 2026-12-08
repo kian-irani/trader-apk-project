@@ -32,7 +32,7 @@ class DesignSystemGalleryTest {
         composeRule.onNodeWithContentDescription("مانده حساب، ۱۲٬۵۰۰ USD").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("در حال بررسی").assertIsDisplayed()
         composeRule.onNodeWithText("معامله‌ای ثبت نشده است").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("نمونه کنترل غیرفعال").assertIsDisplayed()
+        composeRule.onNodeWithText("نمونه کنترل غیرفعال").performScrollTo().assertIsDisplayed()
     }
 
     @Test
