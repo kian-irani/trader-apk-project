@@ -1,9 +1,9 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-> آخرین بازبینی: 2026-12-08  
+ > آخرین بازبینی: 2026-12-08 (پس از PR #191)  
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
-> آخرین main: `95de29d91dc6494cd9979aad1b22714cb5e71d36` (به‌روزرسانی اسناد پس از ادغام PR #186)  
+> آخرین main: `f30f8df0e95716fe2dc6dd188becad3a9934c027` (PR #191 و PR #193 ادغام شدند؛ post-merge CI در حال اجرا)  
 > آخرین SHA کد Native با CI کامل PASS: `b8f77b911e853a5285872aca42483b8421298509`
 
 ## خلاصه اجرایی
@@ -25,7 +25,7 @@
 | NATIVE-03 | Integrated; UX/device QA open | Onboarding، Settings و Permission Center |
 | NATIVE-04 | Done | Domain، Room، DataStore و Repository؛ Schema v5 |
 | NATIVE-05 | Integrated; UX/device QA open | Today، Planner، Calendar و Checklist |
-| NATIVE-06 | Integrated; device QA open | Health Connect sleep import، Habits و reminders |
+| NATIVE-06 | Partial; Health Connect import not implemented | ثبت دستی خواب، Habits و reminders موجودند؛ dependency/READ_SLEEP/rationale هست اما هیچ HealthConnectClient/Reader/ReadRecordsRequest/SleepSessionRecord در Native source وجود ندارد؛ NATIVE-06.5 باز است |
 | NATIVE-07 | Integrated; UX/device QA open | Workout، hydration، optional nutrition و focus |
 | NATIVE-08 | Integrated; UX/device QA open | Tasks، Events و Finance |
 | NATIVE-09 | Integrated; UX acceptance open | Manual trade journal، CRUD، checklist و R metrics |
@@ -38,12 +38,12 @@
 | NATIVE-14 | Runtime boundary verified; final audit open | Manifest/NativeMainActivity، حذف APIهای WebView/Bridge و `assets.srcDirs = []`؛ Legacy source خارج از APK، smoke و audit نهایی باز |
 | NATIVE-15 | Blocked by quality/device gates | publisher برای نسخه‌های Debug Preview سخت‌سازی شده؛ RC کامل هنوز مجاز نیست |
 
-UX-00 تا UX-07 همگی Partial هستند؛ ادغام PRهای Design System، Settings و Planner به‌تنهایی معیار پذیرش کامل هر جریان را پوشش نمی‌دهد.
+UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه Layout را از locale انتخابی مشتق می‌کند و ترجمه کامل متن‌ها را انجام نمی‌دهد؛ ادغام PRهای Design System، Settings و Planner به‌تنهایی معیار پذیرش کامل هر جریان را پوشش نمی‌دهد.
 
 ## CI — آخرین شواهد واقعی main
 
-آخرین main: `95de29d91dc6494cd9979aad1b22714cb5e71d36`  
-SHA کد Native تأییدشده: `b8f77b911e853a5285872aca42483b8421298509`
+آخرین main: `f30f8df0e95716fe2dc6dd188becad3a9934c027` (PR #191؛ post-merge CI در حال اجرا)  
+SHA کد Native تأییدشده پیشین: `b8f77b911e853a5285872aca42483b8421298509`
 
 | Workflow | Run | نتیجه | پوشش مشاهده‌شده |
 |---|---:|---|---|
@@ -51,6 +51,8 @@ SHA کد Native تأییدشده: `b8f77b911e853a5285872aca42483b8421298509`
 | CodeQL | [48079356369](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356369) | PASS | تحلیل Java/Kotlin و JavaScript/TypeScript روی SHA `95de29d` |
 | Documentation link check | [48079356452](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356452) | PASS | لینک‌های مستندات روی SHA `95de29d` |
 | Safe topic branch cleanup | [48079356334](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356334) | PASS | پاک‌سازی امن پس از push به main روی SHA `95de29d` |
+
+**CI پس از PR #191 (هنوز در حال اجرا):** Android CI run `48088112627`، CodeQL run `48088112676` و safe branch cleanup run `48088112574` روی main SHA `f30f8df0e95716fe2dc6dd188becad3a9934c027`. تا تکمیل این Runها، این SHA را PASS اعلام نکنید.
 
 در Android CI روی SHA کد `b8f77b9` و سپس main مستنداتی `95de29d`، validate Room، Native privacy، Native-only runtime، Native security/quality، unit tests، Android lint، assembleDebug و Legacy regression/workflow lint موفق بوده‌اند. هر دو Job CodeQL روی هر دو SHA موفق‌اند. Checkهای PR #186 روی head `58f4ac7111e9bdee25feb59c58a74200cfb71c16` شامل Dependency Review، Documentation link check و Artwork export نیز موفق بوده‌اند (Runs: [48076907055](https://github.com/kian-irani/trader-apk-project/actions/runs/48076907055)، [48076906903](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906903)، [48076906782](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906782)).
 
@@ -69,10 +71,14 @@ SHA کد Native تأییدشده: `b8f77b911e853a5285872aca42483b8421298509`
 | [#184](https://github.com/kian-irani/trader-apk-project/pull/184) | Safe main-push topic branch cleanup | Merged؛ Workflow روی main فعال است |
 | [#185](https://github.com/kian-irani/trader-apk-project/pull/185) | Reconcile live status, plan and roadmap | Merged؛ مستندات با شواهد قبل از PR #186 همگام شدند |
 | [#186](https://github.com/kian-irani/trader-apk-project/pull/186) | MT5 pending inbox queue reliability | Merged؛ pending eviction متوقف شد و queue/storage warnings افزوده شدند؛ Device reconnect QA باز است |
+| [#191](https://github.com/kian-irani/trader-apk-project/pull/191) | Locale-aware RTL/LTR root layout | Merged؛ exact-head Android CI و CodeQL PASS؛ localization کامل و Device QA باز است |
+| [#193](https://github.com/kian-irani/trader-apk-project/pull/193) | MT5 pending inbox validation tests | Merged؛ دو regression test برای capture key/timestamp و invalid review mutation؛ exact-head Android CI و CodeQL PASS |
 
 ### PRهای باز
 
-تنها PRهای باز فعلی، ۱۱ مورد Dependabot از #78 تا #88 هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
+- [#193](https://github.com/kian-irani/trader-apk-project/pull/193) — MT5 pending inbox validation tests؛ روی main جدید ساخته شده؛ exact-head Android CI و CodeQL در حال اجرا.
+- PR #192 بسته شد چون پس از merge شدن PR #191 شاخه‌اش stale شد؛ همان تغییر تستی بدون تغییر در PR #193 منتقل شده است.
+- ۱۱ مورد Dependabot از #78 تا #88 هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
 
 PRهای فوق باید با آخرین main مقایسه شوند. ارتقای Gradle/AGP/Kotlin به‌صورت هماهنگ و در یک compatibility matrix بررسی شود؛ ادغام گروهی یا Major upgrade بدون CI مستقل ممنوع است.
 
@@ -114,8 +120,8 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 ## نقطه ادامه
 
-1. تکمیل reconnect/replay، اعلان تکراری در بازه طولانی و Device QA برای NATIVE-10.6 / Issue #49.
+1. تکمیل reconnect/replay، اعلان تکراری در بازه طولانی و Device QA برای NATIVE-10.6 / Issue #49؛ PR #193 پوشش تستی اعتبارسنجی ورودی را اضافه کرد و CI exact-head آن PASS شد.
 2. ادامه UX-00…UX-07 با مالکیت فایل/ماژول مستقل و integration روی main تازه.
-3. تکمیل NATIVE-06.5، NATIVE-10.5، NATIVE-11.5، NATIVE-12.4 و NATIVE-13/14.
+3. پیاده‌سازی Health Connect sleep import در NATIVE-06.5 (فعلاً وجود ندارد)، سپس pagination/time mapping و Device QA؛ تکمیل NATIVE-10.5، NATIVE-11.5، NATIVE-12.4 و NATIVE-13/14.
 4. بررسی Dependabot compatibility matrix و Branch protection.
 5. پس از عبور تمام Gateها، Native-15 Release Candidate و Preview کنترل‌شده.
