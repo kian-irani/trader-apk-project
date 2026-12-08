@@ -91,6 +91,14 @@ class TradeAnalyticsTest {
             profitCurrencyCode = "USD",
         )
         assertEquals(1.0, TradeAnalytics.summarize(listOf(buy, sell)).averageRealizedR!!, 0.000001)
+        val unknownCurrency = TradeRecord(
+            id = "unknown-currency-r", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 100.0, stopLoss = 90.0, exitPrice = 120.0,
+            openedAtEpochMillis = 5L, closedAtEpochMillis = 6L, profitLoss = 30.0,
+        )
+        val unknownGroup = TradeAnalytics.groupByAccountAndCurrency(listOf(unknownCurrency)).single()
+        assertNull(unknownGroup.summary.winRatePercent)
+        assertEquals(2.0, unknownGroup.summary.averageRealizedR!!, 0.000001)
     }
 
     private fun trade(
