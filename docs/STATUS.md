@@ -28,7 +28,7 @@
 | NATIVE-11 | PARTIAL — PRs #131–#137, #146, #147 and #150 merged | Encrypted Room/DataStore backup, SAF, preview/confirmation, Settings wiring, runtime compensation and durable process-death recovery integrated; exact-head CI passed; physical-device recovery and migration acceptance remain |
 | NATIVE-12 | PARTIAL — PRs #116, #141 and #144 merged | Trading + life/wellness/finance reports and Compose coverage integrated; account/currency normalization and final QA remain open |
 | NATIVE-13 | OPEN | Security, accessibility, performance and device QA |
-| NATIVE-14 | OPEN | Retire WebView/runtime only after Native parity |
+| NATIVE-14 | PARTIAL — PR #156 in review | Retires the legacy Android WebView Activity, JavaScript bridge, legacy MT listener/alarm classes and APK asset packaging; Native MT5/reminder services remain. Exact-head CI and device smoke QA pending |
 | NATIVE-15 | OPEN | Native RC and verified release process |
 
 ## UX redesign milestones
