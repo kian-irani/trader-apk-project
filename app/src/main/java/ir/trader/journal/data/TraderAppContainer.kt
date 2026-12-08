@@ -1,5 +1,7 @@
 package ir.trader.journal.data
 
+import ir.trader.journal.data.settings.Mt5CaptureStatusRepository
+
 import android.content.Context
 import ir.trader.journal.data.local.DatabaseFactory
 import ir.trader.journal.data.backup.WellnessBackupRepository
@@ -30,5 +32,6 @@ class TraderAppContainer(context: Context) {
     val calendarEventRepository = RoomCalendarEventRepository(database.calendarEventDao())
     val financeRepository = RoomFinanceRepository(database.financeTransactionDao())
     val mt5NotificationInboxRepository = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
+    val mt5CaptureStatusRepository = Mt5CaptureStatusRepository(context)
     val mt5NotificationImportRepository = Mt5NotificationImportRepository(database)
 }
