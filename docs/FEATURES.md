@@ -45,8 +45,8 @@
 |---|---|---|
 | دریافت اعلان MT5 در Native | پیاده‌سازی‌شده؛ opt-in و fail-closed | NotificationListenerService با رضایت مستقل داخل برنامه و مجوز Android، فیلتر بسته‌های MT4/MT5 و صف پایدار Room؛ lifecycle/revocation و QA گوشی واقعی باز است |
 | فیلتر اعلان MT5 | Native پیاده‌سازی‌شده؛ device validation باز | فقط بسته‌های MetaTrader مجاز پردازش می‌شوند؛ نمونه‌های واقعی نسخه‌های MT5 و بروکرها باید روی گوشی بررسی شوند |
-| پارسر اعلان Legacy | موجود در کد قدیمی | معادل Native در NATIVE-10 هنوز باید پیاده‌سازی و تست شود |
-| ژورنال معاملات Native | پیاده‌سازی‌شده در NATIVE-09 | ثبت دستی، ویرایش/حذف، معیارهای R و تست‌های Domain/Compose؛ تطبیق خودکار MT5 در NATIVE-10 است |
+| پارسر اعلان MT5 | Native پیاده‌سازی‌شده؛ قالب‌های واقعی نیازمند QA | Parser ساختاریافته برای eventهای پشتیبانی‌شده، validation و deduplication؛ پیام‌های مبهم به صف بررسی می‌روند |
+| ژورنال معاملات Native | پیاده‌سازی‌شده؛ MT5 import تأییدشده | ثبت دستی، ویرایش/حذف، معیارهای R و ثبت صریح open/close از inbox با انتخاب کاربر و تراکنش Room؛ بدون اجرای سفارش |
 | محاسبه R | Native پیاده‌سازی‌شده؛ تحلیل جامع باز | معیارهای R و اعتبارسنجی جهت SL/TP موجود است؛ گزارش‌های جامع NATIVE-12 هستند |
 | تصاویر و خروجی CSV | موجود در کد | آزمون رفت و برگشت داده لازم است |
 | برنامه جلسات بازار | موجود در کد | زمان‌ها و تغییر منطقه زمانی ممیزی شوند |
@@ -104,7 +104,7 @@
 | RTL Theme و Typography tokens | foundation موجود | RTL صریح و dark Material 3 color scheme؛ FontFamily.SansSerif با fallback سیستم؛ فونت اختصاصی هنوز bundle نشده |
 | Navigation | shell موجود | پنج مقصد اصلی + Settings؛ route metadata با سه JUnit test پوشش داده شده |
 | صفحات اصلی محصول | Native پیاده‌سازی جزئی | Onboarding/Settings/Permission Center، Today/Planner/Checklist، Life/Sleep/Habits و Wellness/Focus در Compose فعال‌اند؛ Trading و Reports هنوز placeholder هستند |
-| Data layer (Room/DataStore) | Native پیاده‌سازی‌شده | Room schema v2 شامل planner، sleep، habits، workouts، hydration، nutrition و focus؛ DataStore برای settings/reminders؛ migration v1→v2 و Wellness Backup codec تست دارند |
+| Data layer (Room/DataStore) | Native پیاده‌سازی‌شده | Room schema v4 شامل planner، sleep، habits، workouts، hydration، nutrition، focus، calendar، finance و MT5 inbox؛ migration chain v1→v4 تست دارد؛ DataStore برای settings/reminders |
 | حذف WebView و assets قدیمی | برنامه‌ریزی‌شده | NATIVE-14؛ تا تکمیل جایگزین‌های Native حذف نمی‌شوند |
 | PR #42 و #23 | بسته، ادغام‌نشده | هیچ‌کدام مقصد ادغام نیستند؛ منطق مستقل فقط پس از بازبینی و تست منتقل می‌شود |
 
@@ -131,7 +131,7 @@
 | Tasks، Events و Finance | Native پیاده‌سازی‌شده | NATIVE-08 در PR #74 ادغام شده است |
 | Trading Journal، Checklist و R metrics | Native پیاده‌سازی‌شده | NATIVE-09 در PR #75 ادغام شده است؛ گزارش‌ها در NATIVE-12 باز هستند |
 | MT5 Listener فقط‌خواندنی | Native پیاده‌سازی‌شده؛ opt-in و fail-closed | رضایت داخل برنامه و Notification Access مستقل، deduplication، review/edit/discard و import تأییدشده؛ lifecycle و retention QA باز است |
-| Backup/Restore و Import/Export | برنامه‌ریزی‌شده | NATIVE-11 |
+| Backup/Restore و Import/Export | Native پیاده‌سازی‌شده؛ QA کامل باز | NATIVE-11؛ snapshot تمام Room/DataStore، رمزگذاری فایل خارجی، SAF، preview/confirmation، Settings و AtomicFile recovery؛ migration/corruption/large-data/device QA باقی است |
 | Reports و Weekly Review | برنامه‌ریزی‌شده | NATIVE-12 |
 | Security، Accessibility، Performance و QA | برنامه‌ریزی‌شده | NATIVE-13 |
 | حذف WebView از Runtime | برنامه‌ریزی‌شده | NATIVE-14 |
