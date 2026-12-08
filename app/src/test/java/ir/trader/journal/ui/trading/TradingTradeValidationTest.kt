@@ -33,7 +33,7 @@ class TradingTradeValidationTest {
         composeRule.onNodeWithTag("trade_stop_loss").performScrollTo().performTextInput("2010")
         composeRule.onNodeWithTag("trade_save").performClick()
 
-        composeRule.onNodeWithText("حد ضرر خرید باید پایین‌تر از قیمت ورود باشد.").assertIsDisplayed()
+        composeRule.onNodeWithText("حد ضرر خرید باید پایین‌تر از قیمت ورود باشد.").performScrollTo().assertIsDisplayed()
         composeRule.runOnIdle { assertNull(saved) }
     }
 
@@ -48,7 +48,7 @@ class TradingTradeValidationTest {
         composeRule.onNodeWithTag("trade_take_profit").performScrollTo().performTextInput("2010")
         composeRule.onNodeWithTag("trade_save").performClick()
 
-        composeRule.onNodeWithText("حد سود فروش باید پایین‌تر از قیمت ورود باشد.").assertIsDisplayed()
+        composeRule.onNodeWithText("حد سود فروش باید پایین‌تر از قیمت ورود باشد.").performScrollTo().assertIsDisplayed()
         composeRule.runOnIdle { assertNull(saved) }
     }
 
@@ -81,7 +81,7 @@ class TradingTradeValidationTest {
         composeRule.onNodeWithTag("trade_profit_loss").performScrollTo().performTextInput("10")
         composeRule.onNodeWithTag("trade_save").performClick()
 
-        composeRule.onNodeWithText("برای ثبت سود/زیان، قیمت خروج را هم وارد کنید.").assertIsDisplayed()
+        composeRule.onNodeWithText("برای ثبت سود/زیان، قیمت خروج را هم وارد کنید.").performScrollTo().assertIsDisplayed()
         composeRule.runOnIdle { assertNull(saved) }
     }
 
