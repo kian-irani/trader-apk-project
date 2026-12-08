@@ -1,28 +1,37 @@
 # FAQ
 
 ## Is a Native APK available?
-Not yet. Historical Releases contain legacy Hybrid/WebView previews. Wait for a release explicitly labelled Native Preview.
+
+A limited **Wellness-only Native Debug preview** is available from the official Releases page. It is unsigned/test-only and does not represent the complete Life & Trading Assistant. Older releases may be Hybrid/WebView builds; check each release note and SHA-256 before installation.
 
 ## Is this a desktop application?
-No. The current implemented target is native Android. A desktop client is not present.
+
+No. The current product target is Native Android. A desktop client is not implemented or in the current roadmap.
 
 ## Does the app connect to my broker?
-No. It does not request broker credentials or connect to a broker backend.
+
+No. It does not request broker credentials or connect to a broker backend. MT5 integration reads supported notifications only; it never places, modifies or closes orders.
 
 ## Does MetaTrader auto-logging work?
-Not in the current Native build. The listener is disabled until opt-in, parser, Room queue and review controls are complete.
+
+The Native notification pipeline is implemented as an optional feature. It requires both Android Notification Access and explicit in-app Auto Journal consent. Supported notifications are parsed into a local Room review inbox; raw text is not persisted. Trade import requires explicit user confirmation. Real-device grant/revoke/restart and broker-format QA remain open.
 
 ## Are my records synced to the cloud?
-No cloud account or synchronization service is part of the current Native MVP. Current records are stored locally.
+
+No. No cloud account or synchronization service is part of the current Native MVP. Records are stored locally in Room/DataStore.
 
 ## Does it calculate position size?
+
 Monetary position sizing is disabled until valid account balance and instrument contract metadata are explicitly available.
 
 ## Is the app financial advice?
+
 No. It is a personal planner and journaling tool. Trading involves risk.
 
 ## Why does Android ask for permissions?
-Notifications, exact alarms and Health Connect sleep reads each serve a separate feature. MT5 Notification Access is not active in the current Native build.
+
+Notifications, exact alarms, Health Connect sleep reads and MT5 Notification Access serve separate optional features. MT5 access additionally requires the in-app consent switch; either gate can be revoked.
 
 ## Can I donate?
+
 Yes, optionally. See [Support / Donate](community/DONATE.md). Donations do not unlock features or guarantee support.
