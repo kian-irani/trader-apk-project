@@ -288,9 +288,9 @@ class TradingScreenTest {
         }
 
         compose.onNodeWithText("ثبت خروج").performClick()
-        compose.onNodeWithTag("mt5_close_candidate_same-account").assertIsDisplayed()
+        compose.onNodeWithTag("mt5_close_candidate_same-account").performScrollTo().assertIsDisplayed()
         // Manual/legacy rows without an MT5 account binding stay available only by explicit selection.
-        compose.onNodeWithTag("mt5_close_candidate_unbound-manual").assertIsDisplayed()
+        compose.onNodeWithTag("mt5_close_candidate_unbound-manual").performScrollTo().assertIsDisplayed()
         assertTrue(compose.onAllNodesWithTag("mt5_close_candidate_wrong-volume").fetchSemanticsNodes().isEmpty())
         assertTrue(compose.onAllNodesWithTag("mt5_close_candidate_wrong-account").fetchSemanticsNodes().isEmpty())
         assertTrue(compose.onAllNodesWithTag("mt5_close_candidate_opened-after-event").fetchSemanticsNodes().isEmpty())
