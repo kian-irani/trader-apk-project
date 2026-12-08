@@ -210,7 +210,7 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 - #78 تا #88 (۱۱ PR): به‌روزرسانی GitHub Actions، Navigation Compose، Robolectric، Gradle، AGP و Kotlin؛ همه باید با main فعلی بازبینی شوند.
 - همه PRهای Dependabot باید با SHA فعلی main مقایسه و روی head تازه اعتبارسنجی شوند.
 - Gradle/AGP/Kotlin تغییرات هماهنگ Toolchain هستند و فقط با compatibility matrix و CI مستقل قابل Merge‌اند.
-- PRهای محصولی #201، #203 و #204 ادغام شده‌اند؛ PR باز عملیاتی/محصولی دیگری در فهرست فعلی وجود ندارد.
+- PRهای محصولی #201، #203 و #204 و PR همگام‌سازی مستندات #207 ادغام شده‌اند؛ PR #208 برای reconciliation مستندات پس از #207 باز است. یازده PR Dependabot از #78 تا #88 نیز باز هستند.
 
 PR صرفاً با بازبودن یا سبز بودن Check قدیمی قابل Merge نیست؛ mergeability و تمام required checks باید روی آخرین head بررسی شوند.
 
