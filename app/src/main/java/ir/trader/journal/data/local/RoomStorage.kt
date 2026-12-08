@@ -314,17 +314,48 @@ interface Mt5NotificationInboxDao {
     @Query("SELECT * FROM mt5_notification_inbox ORDER BY postedAtEpochMillis DESC LIMIT :limit")
     fun observeRecent(limit: Int): Flow<List<Mt5NotificationInboxEntity>>
 
+    @Query("SELECT EXISTS(SELECT 1 FROM mt5_notification_inbox WHERE deduplicationKey = :key)")
+    suspend fun hasDeduplicationKey(key: String): Boolean
+
+    @Query("SELECT COUNT(*) FROM mt5_notification_inbox WHERE reviewState = 'PENDING'")
+    suspend fun countPendingEvents(): Int
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertIfNew(event: Mt5NotificationInboxEntity): Long
 
-    @Query("DELETE FROM mt5_notification_inbox WHERE id NOT IN (SELECT id FROM mt5_notification_inbox ORDER BY capturedAtEpochMillis DESC LIMIT 500)")
-    suspend fun pruneToLimit()
+    /** Retain only the newest reviewed rows; pending events are never part of this pruning query. */
+    @Query(
+        """
+        DELETE FROM mt5_notification_inbox
+        WHERE reviewState = 'REVIEWED'
+          AND id NOT IN (
+              SELECT id FROM mt5_notification_inbox
+              WHERE reviewState = 'REVIEWED'
+              ORDER BY capturedAtEpochMillis DESC
+              LIMIT 500
+          )
+        """,
+    )
+    suspend fun pruneReviewedHistory()
 
+    /**
+     * Adds an event atomically. Duplicate detection precedes the capacity check so replayed
+     * notifications remain idempotent even when the pending queue is full.
+     */
     @Transaction
     suspend fun insertIfNewBounded(event: Mt5NotificationInboxEntity): Long {
+        if (hasDeduplicationKey(event.deduplicationKey)) return DUPLICATE_ROW_ID
+        if (countPendingEvents() >= MAX_PENDING_EVENTS) return QUEUE_FULL_ROW_ID
+
         val inserted = insertIfNew(event)
-        if (inserted != -1L) pruneToLimit()
+        if (inserted > 0L) pruneReviewedHistory()
         return inserted
+    }
+
+    companion object {
+        const val MAX_PENDING_EVENTS = 500
+        const val DUPLICATE_ROW_ID = -1L
+        const val QUEUE_FULL_ROW_ID = -2L
     }
 
     @Query("UPDATE mt5_notification_inbox SET reviewState = 'REVIEWED' WHERE id = :id AND reviewState = 'PENDING'")
@@ -372,8 +403,6 @@ interface Mt5NotificationInboxDao {
     @Query("DELETE FROM mt5_notification_inbox")
     suspend fun clearAll()
 
-    @Query("DELETE FROM mt5_notification_inbox WHERE id NOT IN (SELECT id FROM mt5_notification_inbox ORDER BY capturedAtEpochMillis DESC LIMIT :maxRows)")
-    suspend fun prune(maxRows: Int)
 }
 
 @Database(
