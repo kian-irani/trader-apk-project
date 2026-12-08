@@ -32,7 +32,7 @@ jobs:
         run: python3 scripts/validate-native-safety.py
 
       - name: Setup Java 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'

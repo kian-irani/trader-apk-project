@@ -31,7 +31,7 @@ jobs:
       - name: Validate Native security and runtime quality
         run: python3 scripts/validate-native-quality.py
       - name: Setup Java 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
