@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -67,7 +68,7 @@ fun TradingScreen(
     val wins = scoredClosed.count { it.profitLoss!! > 0.0 }
     val net = scoredClosed.sumOf { it.profitLoss!! }
 
-    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("برنامه‌ریزی و ژورنال معاملات", style = MaterialTheme.typography.headlineSmall)
         Text("ثبت دستی و محلی؛ هیچ سفارش یا پوزیشنی از این صفحه ارسال یا تغییر داده نمی‌شود.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -145,7 +146,7 @@ fun TradingScreen(
         }
         if (isLoading) Text("در حال بارگذاری…")
         else if (trades.isEmpty()) Text("هنوز معامله‌ای ثبت نشده است.")
-        else LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        else LazyColumn(modifier = Modifier.heightIn(max = 480.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(trades, key = { it.id }) { trade ->
                 val metrics = TradeRiskCalculator.calculate(trade)
                 Card {
@@ -169,7 +170,6 @@ fun TradingScreen(
     }
     if (showClearHistoryConfirmation) {
         AlertDialog(
-            modifier = Modifier.testTag("mt5_clear_history_confirmation"),
             onDismissRequest = { showClearHistoryConfirmation = false },
             title = { Text("پاک‌سازی تاریخچه اعلان‌ها") },
             text = { Text("فقط رویدادهای بررسی‌شده حذف می‌شوند؛ اعلان‌های در انتظار بررسی باقی می‌مانند.") },
