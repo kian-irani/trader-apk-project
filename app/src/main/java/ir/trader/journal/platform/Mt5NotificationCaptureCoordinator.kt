@@ -1,5 +1,6 @@
 package ir.trader.journal.platform
 
+import ir.trader.journal.domain.trading.Mt5NotificationCaptureOutcome
 import ir.trader.journal.domain.trading.Mt5NotificationCapturePolicy
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5NotificationParser
@@ -21,25 +22,26 @@ internal class Mt5NotificationCaptureCoordinator(
         deduplicationKey: String,
         event: Mt5NotificationEvent,
         capturedAtEpochMillis: Long,
-    ) -> Boolean,
+    ) -> Mt5NotificationCaptureOutcome,
 ) {
     suspend fun capture(
         sourcePackage: String,
         notificationKey: String,
         capturedAtEpochMillis: Long,
         notificationPayload: () -> Mt5RawNotificationPayload?,
-    ): Boolean {
-        if (!Mt5NotificationSourceFilter.accepts(sourcePackage)) return false
-        if (notificationKey.isBlank() || capturedAtEpochMillis <= 0L) return false
-        if (!hasCaptureConsent(sourcePackage)) return false
+    ): Mt5NotificationCaptureOutcome {
+        if (!Mt5NotificationSourceFilter.accepts(sourcePackage)) return Mt5NotificationCaptureOutcome.REJECTED
+        if (notificationKey.isBlank() || capturedAtEpochMillis <= 0L) return Mt5NotificationCaptureOutcome.REJECTED
+        if (!hasCaptureConsent(sourcePackage)) return Mt5NotificationCaptureOutcome.REJECTED
 
         // Do not access Android notification extras until the initial consent check passes.
-        val payload = notificationPayload() ?: return false
-        if (payload.postedAtEpochMillis <= 0L || payload.text.isBlank()) return false
-        val event = Mt5NotificationParser.parse(payload.text, payload.postedAtEpochMillis) ?: return false
+        val payload = notificationPayload() ?: return Mt5NotificationCaptureOutcome.REJECTED
+        if (payload.postedAtEpochMillis <= 0L || payload.text.isBlank()) return Mt5NotificationCaptureOutcome.REJECTED
+        val event = Mt5NotificationParser.parse(payload.text, payload.postedAtEpochMillis)
+            ?: return Mt5NotificationCaptureOutcome.REJECTED
 
         // Re-check after parsing. Revocation while parsing must prevent any Room write.
-        if (!hasCaptureConsent(sourcePackage)) return false
+        if (!hasCaptureConsent(sourcePackage)) return Mt5NotificationCaptureOutcome.REJECTED
 
         val deduplicationKey = digest(
             packageName = sourcePackage,
