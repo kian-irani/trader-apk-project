@@ -66,11 +66,11 @@
   - وضعیت فعلی: Android CI، Dependency Review، Documentation Link Check و Artwork روی PR head موفق‌اند؛ CodeQL در آخرین مشاهده در حال اجرا بود.
   - ممنوع: معرفی Preview به‌عنوان Release تولیدی یا اپ کامل.
 
-- [ ] **QA-01 — رفع شکست PR #178 بدون تضعیف تست**
+- [x] **QA-01 — رفع شکست PR #178 بدون تضعیف تست**
   - شاهد: Run `48045732333`، Job `147406289731`، Step 11؛ `testDebugUnitTest` با ۲۰۰ تست، ۱ شکست و ۱ skipped.
   - خطا: `TradingAccessibilityRegressionTest`، خط ۶۴؛ Assertion یافتن متن کارت `XAUUSD • خرید` شکست خورده است. تنظیم RTL در CompositionLocal صریح است؛ بنابراین فرضیه قبلیِ صرفاً RTL نبودن محیط تست، علت اثبات‌شده نیست.
   - اقدام: بررسی semantics و ساختار nested scroll/LazyColumn، fixture معامله و متن واقعی UI؛ بازتولید تست حداقلی؛ اصلاح علت و افزودن Regression Test.
-  - پذیرش: تست منفرد، کل Android unit/Compose tests، Lint و Debug APK روی آخرین SHA موفق؛ هیچ Assertion حذف یا تضعیف نشود.
+  - نتیجه: افزودن testTag به LazyColumn و اسکرول کانتینر بیرونی پیش از assert؛ PR #178 روی head `fd64f695e2745884a61f1c1d16fa9fc2accf44be` با Android CI `48048649230`، CodeQL `48048649240`، Dependency Review `48048649237`، Docs `48048649218` و Artwork `48048649259` موفق و سپس با merge SHA `98d51cc31821ec4045e29357ad16b5076ecac0a8` ادغام شد. Main CI/CodeQL پس از ادغام در حال اجرا هستند.
 
 - [ ] **CI-02 — تعیین تکلیف PRهای Dependabot قدیمی**
   - PRهای باز: #78 تا #88 و #81 (جزئیات دقیق در STATUS).
@@ -183,9 +183,9 @@ Issueهای #53 و #29 (PWA)، #2 (Legacy WebView baseline) و #30 (مهاجرت
 
 | PR | موضوع | وضعیت/اقدام |
 |---|---|---|
-| #180 | ممیزی و همگام‌سازی مستندات Native | PR مستندات؛ CI روی آخرین head در حال اجرا/اعتبارسنجی است |
-| #179 | Native Preview workflow | آخرین head `491e16db893d9c06008bdfe96a7a818ebd4d27a2`؛ Android CI، CodeQL، Dependency Review، Docs و Artwork PASS |
-| #178 | Trading RTL/Font Scale test | اصلاح semantics/scroll در commit `fd64f695e2745884a61f1c1d16fa9fc2accf44be`؛ CI جدید در حال اجراست |
+| #180 | ممیزی و همگام‌سازی مستندات Native | Branch بر مبنای main قبلی و پس از PR #178 stale شده؛ تغییرات مستندات باید روی main تأییدشده جدید بازسازی شوند |
+| #179 | Native Preview workflow | همه پنج Check روی head `491e16db893d9c06008bdfe96a7a818ebd4d27a2` PASS؛ پس از ادغام #178 شاخه behind/non-mergeable است و باید روی main جدید بازسازی و دوباره CI شود |
+| #178 | Trading RTL/Font Scale test | Merged به main با `98d51cc31821ec4045e29357ad16b5076ecac0a8`؛ پنج Check روی exact head موفق |
 | #81 | setup-java 5→6 | Base قدیمی؛ rebase و سازگاری بررسی شود |
 | #78–#80, #82–#85 | GitHub Actions / Gradle upgrades | Base قدیمی یا غیرقابل Merge؛ بررسی گروهی و کنترل‌شده |
 | #86 | Robolectric 4.16.1→4.18.1 | Base قدیمی؛ تست سازگاری لازم |
@@ -195,7 +195,7 @@ Issueهای #53 و #29 (PWA)، #2 (Legacy WebView baseline) و #30 (مهاجرت
 
 PRهای Dependabot صرفاً به‌دلیل باز بودن، اولویت یا اعتبار ندارند. قبل از هر Merge باید head/base و CI جدید بررسی شود.
 
-## 8. ترتیب توسعه موازی و Integration
+## 7. ترتیب توسعه موازی و Integration
 
 | Workstream | مالکیت | وابستگی/تداخل |
 |---|---|---|
@@ -211,7 +211,7 @@ PRهای Dependabot صرفاً به‌دلیل باز بودن، اولویت ی
 
 Integrator فقط تغییرات تأییدشده را روی آخرین main ادغام می‌کند. قبل از Merge، فهرست Added/Modified/Deleted باید با Scope PR تطبیق یابد. پس از هر سه تسک یا پایان فاز، اسناد وابسته دوباره همگام شوند.
 
-## 9. Definition of Done
+## 8. Definition of Done
 
 یک تسک فقط وقتی Done است که:
 1. معیارهای پذیرش کامل باشند.
@@ -223,11 +223,11 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 
 یک فاز فقط بعد از Merge، بررسی post-merge روی main و تکمیل تمام Gateهای فاز Done می‌شود.
 
-## 10. ممیزی مستندات
+## 9. ممیزی مستندات
 
 یافته‌ها و شواهد اصلاح اسناد در [PROJECT_AUDIT_2026-12-08.md](PROJECT_AUDIT_2026-12-08.md) ثبت شده‌اند.
 
-## 11. Handoff
+## 10. Handoff
 
 - نقطه شروع: [STATUS.md](STATUS.md) و آخرین main/PR/Actions.
 - DOC-01 تا DOC-03 در PR #180 پیاده‌سازی شده‌اند؛ پس از عبور exact-head CI ادغام شوند. هم‌زمان QA-01 در PR #178 و CI-01 در PR #179 روی مسیرهای مستقل پیگیری شوند.
