@@ -56,6 +56,23 @@ class TradeAnalyticsTest {
         assertEquals(0.0, summary.maximumDrawdown, 0.0)
     }
 
+    @Test fun monetaryMetricsStaySeparatedByAccountAliasAndCurrency() {
+        val trades = listOf(
+            trade("usd-win", 100.0, closedAt = 10L, accountAlias = "Monta Primary", currency = "USD"),
+            trade("usd-loss", -20.0, closedAt = 20L, accountAlias = "monta primary", currency = "USD"),
+            trade("eur-win", 50.0, closedAt = 30L, accountAlias = "Monta Primary", currency = "EUR"),
+            trade("unknown-currency", 900.0, closedAt = 40L, accountAlias = "Monta Primary", currency = null),
+        )
+
+        val groups = TradeAnalytics.groupByAccountAndCurrency(trades)
+
+        assertEquals(3, groups.size)
+        assertEquals(80.0, groups.single { it.profitCurrencyCode == "USD" }.summary.netProfit, 0.000001)
+        assertEquals(50.0, groups.single { it.profitCurrencyCode == "EUR" }.summary.netProfit, 0.000001)
+        assertEquals(900.0, groups.single { it.profitCurrencyCode == null }.summary.netProfit, 0.000001)
+        assertTrue(runCatching { TradeAnalytics.summarize(trades) }.isFailure)
+    }
+
     @Test fun averageRealizedRUsesOnlyTradesWithValidStopRisk() {
         val buy = TradeRecord(
             id = "buy", symbol = "XAUUSD", direction = TradeDirection.BUY,
@@ -70,10 +87,16 @@ class TradeAnalyticsTest {
         assertEquals(1.0, TradeAnalytics.summarize(listOf(buy, sell)).averageRealizedR!!, 0.000001)
     }
 
-    private fun trade(id: String, pnl: Double, closedAt: Long) = TradeRecord(
+    private fun trade(
+        id: String,
+        pnl: Double,
+        closedAt: Long,
+        accountAlias: String? = null,
+        currency: String? = null,
+    ) = TradeRecord(
         id = id, symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2000.0,
         exitPrice = 2001.0, openedAtEpochMillis = closedAt - 1, closedAtEpochMillis = closedAt,
-        profitLoss = pnl,
+        profitLoss = pnl, accountAlias = accountAlias, profitCurrencyCode = currency,
     )
 
     private fun openTrade(id: String) = TradeRecord(
