@@ -1,6 +1,7 @@
 package ir.trader.journal.data.settings
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import java.io.File
