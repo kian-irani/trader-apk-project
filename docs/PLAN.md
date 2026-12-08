@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-08 (پس از ادغام PR #199؛ CI پس از merge در حال اجرا)  
+> آخرین بازبینی: 2026-12-08 (پس از ادغام PRهای #201، #203 و #204؛ post-merge CI در حال اجرا)  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -112,13 +112,13 @@
   - شاهد: PR #191 ادغام شد؛ head `5b1eff86dbfe73eae00bb3a46cab60efd0e1cf87` تمام Checkها از جمله Android Debug + Room schema و CodeQL را PASS کرد.
   - محدودیت: ترجمه کامل متن‌ها، قالب‌بندی locale-sensitive و Device QA هنوز بخشی از UX-07 باز هستند.
 
-- [ ] **NATIVE-06.5 — تکمیل Health Connect Sleep Import و یکپارچگی داده**
-  - یافته ممیزی اصلاح‌شده: `LifeScreens.kt` از قبل availability و READ_SLEEP opt-in را بررسی می‌کند و `SleepSessionRecord` را به Room می‌نویسد؛ اما فقط یک درخواست `pageSize = 1000` اجرا می‌شود و `pageToken` دنبال نمی‌شود. پس واردسازی اولیه موجود است، نه پیاده‌سازی کامل.
-  - Scope: جایگزینی درخواست تک‌صفحه‌ای با reader صفحه‌بندی‌شده، محدودیت ۳۰ روز پیش‌فرض/۹۰ روز حداکثر، dedupe بر اساس source ID، حفظ package name و nullable offsets، و بررسی رفتار revoke/resume. PR #196 reader صفحه‌بندی‌شده و تست‌های بیش از ۱۰۰ session را با موفقیت CI پاس کرد و ادغام شد؛ structured provenance/offset persistence و Device QA باز هستند.
+- [x] **NATIVE-06.5 — تکمیل پیاده‌سازی Health Connect Sleep Import و یکپارچگی داده (Device QA باز)**
+  - نتیجه: مسیر Native availability و READ_SLEEP opt-in، واردسازی SleepSessionRecord، صفحه‌بندی pageToken، dedupe و حفظ manual rows ادغام شده‌اند.
+  - Scope تکمیل‌شده: PR #196 صفحه‌بندی و تست ۱۲۵ session، blank terminal token، repeated token و dedupe را اضافه کرد؛ PR #201 source record ID، provider package، start/end zone offsets را در Room با migration 5→6 و backup schema v3 پایدار کرد. Device QA، DST/overlap و revoke/resume همچنان باز هستند.
   - پذیرش: بیش از ۱۰۰ session بدون truncation؛ blank terminal token پایان صفحه‌ها محسوب شود؛ token تکراری حلقه بی‌نهایت نسازد؛ timestampها از Instant منبع گرفته شوند و offset گمشده حدس زده نشود؛ manual/local rows حفظ شوند؛ منبع و زمان import قابل ممیزی باشد.
   - فایل‌ها: `data/health/HealthConnectSleepReader.kt`، `ui/life/LifeScreens.kt`، تست‌های reader؛ گام بعدی schema/provenance ساختاریافته و backup/restore در صورت نیاز.
   - Validation: تست pagination، duplicate IDs، repeated token، invalid lookback، missing offsets، permission revoke و Device QA با Health Connect واقعی.
-  - وضعیت: مسیر اولیه موجود؛ pagination در PR #196 در حال تکمیل؛ Device QA و structured provenance هنوز باز.
+  - وضعیت: پیاده‌سازی و persistence ادغام‌شده؛ فقط Device QA و بررسی رفتار واقعی Health Connect/provider باز است.
 
 - [x] **NATIVE-09.5 — تأیید UX و پوشش تست اعتبارسنجی معامله**
   - شاهد Issue #51: یافته قدیمی درباره Java `NativeTradeEntryDialog` به فرم فعلی Kotlin/Compose مربوط نیست. `TradeRecord.init` هم‌اکنون BUY/SELL geometry، مثبت/finite بودن قیمت‌ها و optional بودن SL/TP را enforce می‌کند؛ `TradeRiskCalculatorTest` نیز تست‌های Domain جهت‌دار دارد.
@@ -197,10 +197,10 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 - #184 — Safe main-push topic branch cleanup؛ ادغام‌شده.
 
 ### باز
-- #78 تا #88 (۱۰ PR): به‌روزرسانی GitHub Actions، Navigation Compose، Robolectric، Gradle، AGP و Kotlin.
+- #78 تا #88 (۱۱ PR): به‌روزرسانی GitHub Actions، Navigation Compose، Robolectric، Gradle، AGP و Kotlin؛ همه باید با main فعلی بازبینی شوند.
 - همه PRهای Dependabot باید با SHA فعلی main مقایسه و روی head تازه اعتبارسنجی شوند.
 - Gradle/AGP/Kotlin تغییرات هماهنگ Toolchain هستند و فقط با compatibility matrix و CI مستقل قابل Merge‌اند.
-- PR باز عملیاتی/محصولی دیگری در فهرست فعلی وجود ندارد.
+- PRهای محصولی #201، #203 و #204 ادغام شده‌اند؛ PR باز عملیاتی/محصولی دیگری در فهرست فعلی وجود ندارد.
 
 PR صرفاً با بازبودن یا سبز بودن Check قدیمی قابل Merge نیست؛ mergeability و تمام required checks باید روی آخرین head بررسی شوند.
 
