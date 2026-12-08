@@ -1,7 +1,7 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
-> **Current execution snapshot — 2026-12-08:** `main` is `711db3e3ea558968148599fd67ec5d68687c6156`. PR #156 is merged; the Android WebView Activity/JavaScript bridge, legacy MT listener/alarm classes and APK asset mirror are removed. Exact-head Android build, tests, lint, Native-runtime guard, Kotlin/Java analysis, CodeQL, dependency review and documentation checks passed; post-merge main CI is running. PRs #150, #152, #147, #146 and #144 are also integrated. Physical-device QA, NATIVE-13 hardening, NATIVE-14 device smoke QA and NATIVE-15 release remain open. Physical-device QA, NATIVE-13 hardening, NATIVE-14 WebView retirement and NATIVE-15 release remain open. The limited Wellness-only unsigned Debug preview is not a full-product release. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for executable state.
+> **Current execution snapshot — 2026-12-08:** Main is `711db3e3ea558968148599fd67ec5d68687c6156`. PR #156 removed the Android WebView Activity/JavaScript bridge, legacy listener/alarm classes and APK web asset mirror; exact-head CI passed and post-merge main CI is running. PR #154 adds a passing large backup round-trip test (1,500 trades + 300 reminders). PR #157 adds user-confirmed clearing of reviewed MT5 history while preserving pending events; its first Android run exposed a Compose dialog test failure that is being corrected. NATIVE-10 lifecycle/device QA, NATIVE-11 physical-device recovery, NATIVE-12 account/currency normalization, NATIVE-13 accessibility/performance, NATIVE-14 device smoke/parity and NATIVE-15 release gates remain open. No full-product Native release or device QA is claimed. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for current evidence.
 
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
@@ -453,8 +453,8 @@ This section supersedes earlier PHASE 29 execution snapshots and handoffs where 
 | NATIVE-07 | DONE | Workouts, hydration, optional nutrition, focus/study; Room v2; PR #73 |
 | NATIVE-08 | DONE | Tasks, events and personal finance; PR #74 |
 | NATIVE-09 | DONE | Native manual trade journal, checklist and R metrics; PR #75 |
-| NATIVE-10 | NEXT | MT5 read-only notification ingestion and review pipeline |
-| NATIVE-11 | OPEN | Unified app-wide backup/restore/import/export |
+| NATIVE-10 | PARTIAL — listener, consent, inbox and user-confirmed import integrated; PR #157 retention cleanup in CI | Physical-device lifecycle/revocation QA remains |
+| NATIVE-11 | PARTIAL — unified encrypted backup, SAF, Settings and crash recovery integrated; PR #154 large-data test passed | Physical-device recovery QA remains |
 | NATIVE-12 | OPEN | Analytics and reports |
 | NATIVE-13 | OPEN | Security, accessibility, performance and QA |
 | NATIVE-14 | PARTIAL — runtime retired in PR #156 | Physical-device smoke QA and final parity acceptance remain |
