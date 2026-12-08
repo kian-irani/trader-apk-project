@@ -1379,11 +1379,11 @@ The UX redesign is **not complete**. Merged implementation slices must not be mi
 - [x] **PR #131** — DataStore reminder and reminder-log snapshot/export/restore. Both collections are read from one Preferences emission and restored in one DataStore edit after duplicate/orphan validation.
 - [x] **PR #132** — Full Room snapshot and transactionally consistent replacement restore for all 15 tables. Includes primary-key/composite-key checks, foreign-key validation, child-first deletion and parent-first insertion.
 - [x] **PR #133** — Versioned JSON envelope for all 15 Room tables plus Reminder definitions/history; nullable fields preserved; existing PBKDF2 + AES-256-GCM encryption integrated; round-trip, wrong-password and schema-version tests passed.
-- [ ] **NATIVE-11-ORCH-01** — Compose Room and DataStore snapshots into one backup payload using the live repositories; expose a validation-only restore preview.
-- [ ] **NATIVE-11-ORCH-02** — Implement cross-store restore orchestration with staged backup/rollback and recovery behavior for process interruption. Room transaction and DataStore edit are atomic individually, not together.
-- [ ] **NATIVE-11-IO-01** — Android Storage Access Framework export/import, file type/size checks, passphrase entry/confirmation, progress and actionable errors.
-- [ ] **NATIVE-11-UX-01** — Restore preview with counts, schema compatibility, Replace/Cancel decision and explicit warning before destructive replacement.
-- [ ] **NATIVE-11-QA-01** — Migration compatibility, corrupted/truncated file, wrong password, interrupted restore, large dataset and physical-device tests.
+- [x] **NATIVE-11-ORCH-01** — Compose Room and DataStore snapshots into one backup payload using the live repositories; expose a validation-only restore preview (PR #137).
+- [x] **NATIVE-11-ORCH-02-RUNTIME** — Implement cross-store restore orchestration with compensating rollback for runtime failures (PR #137). [ ] **NATIVE-11-ORCH-02-CRASH** — Add durable process-death recovery journal; Room transaction and DataStore edit are atomic individually, not together.
+- [x] **NATIVE-11-IO-01** — Android Storage Access Framework export/import, file type/size checks, passphrase entry/confirmation, progress and actionable errors (PR #146).
+- [x] **NATIVE-11-UX-01** — Restore preview with counts, schema compatibility, Replace/Cancel decision and explicit warning before destructive replacement (PR #146).
+- [ ] **NATIVE-11-QA-01** — Migration compatibility, corrupted/truncated file, wrong password, interrupted/process-death restore, large dataset and physical-device tests. Unit coverage and CI for codec/SAF screen are integrated; cross-store process-death recovery/device validation remain.
 
 ### NATIVE-10 current integration handoff
 - PR #127 is merged: pending-only review/edit state transitions and repository validation are integrated.

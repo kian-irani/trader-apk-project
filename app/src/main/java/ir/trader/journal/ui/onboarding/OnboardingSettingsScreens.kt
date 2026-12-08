@@ -142,6 +142,7 @@ fun OnboardingScreen(
 @Composable
 fun SettingsScreen(
     settings: AppSettings,
+    onOpenBackup: () -> Unit = {},
     onSave: (AppSettings) -> Unit,
 ) {
     var timezone by remember(settings) { mutableStateOf(settings.timezoneId) }
@@ -176,6 +177,9 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Text("تنظیمات برنامه", style = MaterialTheme.typography.headlineMedium)
+        OutlinedButton(onClick = onOpenBackup, modifier = Modifier.fillMaxWidth().testTag("settings_open_backup")) {
+            Text("پشتیبان‌گیری و بازیابی اطلاعات")
+        }
         OutlinedTextField(timezone, { timezone = it.trim(); error = null }, modifier = Modifier.fillMaxWidth(), label = { Text("منطقه زمانی") }, supportingText = { Text("مثلاً Asia/Tehran") }, singleLine = true)
         ChoiceRow("زبان", locale, listOf("fa-IR" to "فارسی", "en-US" to "English")) { locale = it }
         ChoiceRow("واحد اندازه‌گیری", units, listOf("metric" to "متریک", "imperial" to "امپریال")) { units = it }

@@ -60,6 +60,7 @@ import ir.trader.journal.ui.wellness.WellnessScreen
 import ir.trader.journal.ui.personal.PersonalScreen
 import ir.trader.journal.ui.trading.TradingScreen
 import ir.trader.journal.ui.reports.LifeAndFinanceReportsScreen
+import ir.trader.journal.ui.settings.FullAppBackupScreen
 import ir.trader.journal.reminders.ReminderAlarmScheduler
 import java.time.LocalDate
 import java.time.LocalTime
@@ -168,7 +169,7 @@ fun AppNavigation(container: TraderAppContainer) {
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
                     )
-                    if (current == AppDestination.SETTINGS) {
+                    if (current == AppDestination.SETTINGS || current == AppDestination.BACKUP) {
                         TextButton(onClick = { navController.popBackStack() }) { Text("بازگشت") }
                     } else {
                         TextButton(onClick = { navController.navigate(AppDestination.SETTINGS.route) }) {
@@ -179,7 +180,7 @@ fun AppNavigation(container: TraderAppContainer) {
             }
         },
         bottomBar = {
-            if (current != AppDestination.SETTINGS && current != AppDestination.ONBOARDING) {
+            if (current != AppDestination.SETTINGS && current != AppDestination.BACKUP && current != AppDestination.ONBOARDING) {
                 NavigationBar {
                     AppDestination.primary.forEach { destination ->
                         NavigationBarItem(
@@ -221,6 +222,18 @@ fun AppNavigation(container: TraderAppContainer) {
                     settings = settings,
                     onSave = { updated ->
                         scope.launch { container.settings.update { updated } }
+                    },
+                    onOpenBackup = { navController.navigate(AppDestination.BACKUP.route) },
+                )
+            }
+            composable(AppDestination.BACKUP.route) {
+                FullAppBackupScreen(
+                    onCreateBackup = { passphrase -> container.fullAppBackupRepository.createEncryptedBackup(passphrase) },
+                    onPreviewBackup = { encrypted, passphrase -> container.fullAppBackupRepository.previewEncryptedBackup(encrypted, passphrase) },
+                    onRestoreBackup = { encrypted, passphrase ->
+                        container.fullAppBackupRepository.restoreEncryptedBackup(encrypted, passphrase).also {
+                            ReminderAlarmScheduler.scheduleNext(appContext)
+                        }
                     },
                 )
             }
@@ -356,7 +369,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     isLoading = tasks == null || selectedStatuses == null,
                 )
             }
-            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST - AppDestination.LIFE - AppDestination.FITNESS - AppDestination.PERSONAL - AppDestination.TRADING - AppDestination.REPORTS).forEach { destination ->
+            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST - AppDestination.LIFE - AppDestination.FITNESS - AppDestination.PERSONAL - AppDestination.TRADING - AppDestination.REPORTS - AppDestination.BACKUP).forEach { destination ->
                 composable(destination.route) {
                     DestinationPlaceholder(
                         destination = destination,
@@ -397,6 +410,7 @@ private fun DestinationPlaceholder(
                 AppDestination.TRADING -> "برنامه‌ریز و ژورنال ترید در NATIVE-09 پیاده‌سازی می‌شوند."
                 AppDestination.REPORTS -> "گزارش‌ها و تحلیل‌ها در NATIVE-12 پیاده‌سازی می‌شوند."
                 AppDestination.SETTINGS -> "تنظیمات برنامه"
+                AppDestination.BACKUP -> "پشتیبان‌گیری و بازیابی اطلاعات"
             },
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

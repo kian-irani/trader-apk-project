@@ -109,6 +109,22 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun settingsExposeBackupAndRestoreEntryPoint() {
+        var opened = false
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true),
+                    onSave = {},
+                    onOpenBackup = { opened = true },
+                )
+            }
+        }
+        composeRule.onNodeWithTag("settings_open_backup").performScrollTo().performClick()
+        composeRule.runOnIdle { assertTrue(opened) }
+    }
+
+    @Test
     fun settingsExposePermissionCenterAndMt5ConsentControls() {
         var saved: AppSettings? = null
         composeRule.setContent {
