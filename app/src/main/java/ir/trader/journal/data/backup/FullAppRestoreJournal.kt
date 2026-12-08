@@ -3,6 +3,7 @@ package ir.trader.journal.data.backup
 import android.content.Context
 import android.util.AtomicFile
 import java.io.File
+import java.io.FileNotFoundException
 import java.nio.charset.StandardCharsets
 
 /**
@@ -19,7 +20,7 @@ class FullAppRestoreJournal private constructor(
         AtomicFile(File(context.applicationContext.filesDir, FILE_NAME)),
     )
 
-    internal constructor(file: File, useFile: Boolean = true) : this(AtomicFile(file))
+    internal constructor(file: File) : this(AtomicFile(file))
 
     @Synchronized
     fun write(previous: FullAppBackupPayload) {
@@ -35,11 +36,12 @@ class FullAppRestoreJournal private constructor(
     }
 
     @Synchronized
-    fun read(): FullAppBackupPayload? {
-        if (!atomicFile.baseFile.exists() && !atomicFile.backupFile.exists()) return null
-        return atomicFile.openRead().bufferedReader(StandardCharsets.UTF_8).use { reader ->
+    fun read(): FullAppBackupPayload? = try {
+        atomicFile.openRead().bufferedReader(StandardCharsets.UTF_8).use { reader ->
             FullAppBackupCodec.decode(reader.readText())
         }
+    } catch (missing: FileNotFoundException) {
+        null
     }
 
     @Synchronized
