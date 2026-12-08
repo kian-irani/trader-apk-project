@@ -1,51 +1,57 @@
 # Documentation hub
 
-The repository root is intentionally small. This page is the navigation hub for project documentation.
+این صفحه فهرست مرجع مستندات پروژه است. برای جلوگیری از چندگانگی، هر سند فقط یک مسئولیت دارد.
 
-## Current source of truth
+## منابع حقیقت
 
-| Document | Responsibility |
+| سند | مسئولیت |
 |---|---|
-| [Status](STATUS.md) | The only current implementation/CI/Needs-User snapshot |
-| [Execution plan](PLAN.md) | Task checklist, acceptance criteria and next executable work |
-| [Master roadmap](MASTER_ROADMAP.md) | Product scope, milestone sequence and release gates |
-| [Features](FEATURES.md) | Implemented, partial, deferred and planned capability inventory |
-| [Architecture](ARCHITECTURE.md) | Native app layers, data ownership and boundaries |
-| [Decisions](DECISIONS.md) | Durable architecture/product decisions |
-| [UX audit](AUDIT_UX.md) | Verified UX debt and required corrections |
-| [Design system](DESIGN_SYSTEM.md) | Visual tokens, typography and component rules |
-| [Build and test](BUILD_AND_TEST.md) | Reproducible build, test and CI commands |
+| [وضعیت جاری](STATUS.md) | آخرین وضعیت main، PR، CI، محدودیت‌ها و Needs-User |
+| [برنامه اجرایی](PLAN.md) | تسک‌های فعال، معیار پذیرش و اقدام بعدی |
+| [مستررودمپ](MASTER_ROADMAP.md) | دامنه محصول، معماری هدف، فازها و معیار خروج |
+| [فهرست قابلیت‌ها](FEATURES.md) | موجود، ناقص، برنامه‌ریزی‌شده و خارج از Scope |
+| [معماری](ARCHITECTURE.md) | لایه‌ها، ذخیره‌سازی و مرزهای Platform |
+| [محدوده محصول](PRODUCT_SCOPE.md) | مأموریت و اصول محصول |
+| [سیستم طراحی](DESIGN_SYSTEM.md) | توکن‌ها، تایپوگرافی و قواعد UI |
+| [ساخت و تست](BUILD_AND_TEST.md) | Toolchain، فرمان‌ها و Gateهای CI |
+| [تغییرات](../CHANGELOG.md) | تاریخچه قابلیت‌ها و انتشار |
 
-## Guides
-- [Getting started / reading order](GETTING_STARTED.md)
-- [Install and release policy](INSTALL.md)
-- [Native user guide](USER-GUIDE.md)
-- [FAQ](FAQ.md)
-- [Troubleshooting](TROUBLESHOOTING.md)
-- [Translations and RTL](TRANSLATIONS.md)
-- [Routine planner](ROUTINE-PLANNER.md)
-- [MetaTrader logging](METATRADER-LOGGING.md)
+## راهنماهای کاربر و قابلیت‌ها
 
-## Design and QA
-- [Brand guide](BRAND.md)
-- [Screenshots and provenance](SCREENSHOTS.md)
-- [CI failure analysis](CI_FAILURE_ANALYSIS.md)
-- [Historical branch audit](BRANCH_AUDIT_2026-12-06.md)
-- [Historical quality audit](QUALITY_AUDIT_2026-12-06.md)
+- [شروع و ترتیب مطالعه](GETTING_STARTED.md)
+- [نصب و سیاست انتشار](INSTALL.md)
+- [راهنمای کاربر Native](USER-GUIDE.md)
+- [پرسش‌های متداول](FAQ.md)
+- [عیب‌یابی](TROUBLESHOOTING.md)
+- [ترجمه و RTL](TRANSLATIONS.md)
+- [برنامه‌ریز روتین](ROUTINE-PLANNER.md)
+- [ثبت اعلان MetaTrader](METATRADER-LOGGING.md)
 
-## Governance and contribution
-- [Master project instructions](governance/MASTER_PROJECT_INSTRUCTIONS.md)
-- [Agent operations](AGENT_OPERATIONS.md)
-- [Contribution guide](CONTRIBUTING.md)
-- [Repository settings handoff](REPO-SETTINGS.md)
-- [Repository profile metadata](REPOSITORY_PROFILE.md)
-- [Discussions](DISCUSSIONS.md)
-- [Issue drafts](issues-drafts.md)
+## طراحی، کیفیت و عملیات
 
-## Releases and community
-- [Legacy APK notice](releases/LEGACY_APK.md)
-- [Release records](releases/)
-- [Store listing drafts](STORE-LISTING.md)
-- [Optional support](community/DONATE.md)
+- [راهنمای برند](BRAND.md)
+- [منشأ تصاویر و Screenshotها](SCREENSHOTS.md)
+- [تحلیل شکست CI](CI_FAILURE_ANALYSIS.md)
+- [ممیزی مستندات و ریپو — 2026-12-08](PROJECT_AUDIT_2026-12-08.md)
+- [ساختار ریپو](STRUCTURE.md)
+- [ممیزی شاخه‌های تاریخی](BRANCH_AUDIT_2026-12-06.md)
+- [ممیزی کیفیت تاریخی](QUALITY_AUDIT_2026-12-06.md)
+- [دستورالعمل جامع Agent](governance/MASTER_PROJECT_INSTRUCTIONS.md)
+- [عملیات Agent](AGENT_OPERATIONS.md)
+- [راهنمای مشارکت](CONTRIBUTING.md)
+- [تنظیمات ریپو](REPO-SETTINGS.md)
+- [متادیتای پروفایل مخزن](REPOSITORY_PROFILE.md)
 
-See [STRUCTURE.md](STRUCTURE.md) for the root allowlist and docs taxonomy. Historical snapshots are not authoritative; STATUS, PLAN and MASTER_ROADMAP take precedence.
+## انتشار و جامعه
+
+- [اطلاعیه APKهای قدیمی](releases/LEGACY_APK.md)
+- [متن‌های فروشگاه](STORE-LISTING.md)
+- [حمایت اختیاری](community/DONATE.md)
+
+## قاعده استفاده
+
+- وضعیت روز فقط از STATUS خوانده شود.
+- تسک‌ها فقط در PLAN مدیریت شوند.
+- Roadmap دامنه و ترتیب فازها را تعریف می‌کند و جایگزین وضعیت اجرایی نیست.
+- گزارش‌های تاریخی صرفاً سابقه‌اند و بر main/Actions جاری اولویت ندارند.
+- WebView/PWA هیچ مسیر توسعه محصول ندارند؛ اسناد آن‌ها فقط در صورت نیاز تاریخی باقی می‌مانند.
