@@ -1,10 +1,12 @@
-## Current validation state — 2026-12-07 23:27 Asia/Tehran
+## Current validation state — 2026-12-08
 
-- Canonical main: `454839e6b60556f60fa87f9de412a1465a63c912`, after PR #121.
-- Exact-main CI, CodeQL and Documentation Link Check passed: [47899330790](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330790), [47899330887](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330887), [47899330768](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330768).
-- PR #120 exact head `c7da1c9908902f3320c9ae0186eb3f44a53dd3f6`: Android CI, CodeQL, artwork and docs workflows are queued; no result is PASS until completed on this exact SHA.
-- PR #123 exact head `bb2c222ae30ad05c90276eb9c487029d62856bcb`: several workflows concluded `startup_failure` with zero jobs/check-runs. This is an Actions startup/infrastructure classification; source failure is not established. Confirm all required checks on the latest head after Actions recovers.
-- Keep queued, skipped, startup-failed and stale-SHA checks distinct from PASS. No Native public preview, production-signed release, Play Store release or physical-device QA is claimed.
+- Canonical main: `711db3e3ea558968148599fd67ec5d68687c6156` (PR #156 merged).
+- PR #156 exact-head Android Debug + Room schema, Kotlin/Java and JavaScript/TypeScript analysis, CodeQL, legacy regression/workflow lint, dependency review, render and local-links passed. It removes the Android WebView Activity/bridge, legacy listener/alarm classes and APK web asset mirror.
+- PR #154 exact-head Android unit tests, lint, Debug APK, Room schema, CodeQL, dependency review, render and local-links passed; it adds a 1,500-trade/300-reminder full backup round-trip regression.
+- Post-merge main Android Debug + Room schema and CodeQL for PR #156 are still running; JavaScript/TypeScript, legacy regression and local-links have passed.
+- PR #157 reviewed-history cleanup exact-head Android build/tests and Kotlin analysis are in progress; render, legacy regression, local-links, JavaScript/TypeScript and dependency review have passed.
+- PR #150 restore-journal exact-head and post-merge main CI passed. Backup migration/corruption/wrong-password/process-death/large-data automation is covered; physical-device recovery and MT5 lifecycle smoke tests remain open.
+- No production-signed release, Play Store release or physical-device QA is claimed. Current published preview remains limited Wellness-only unsigned Debug APK.
 
 ## Root-cause-first failure protocol
 
