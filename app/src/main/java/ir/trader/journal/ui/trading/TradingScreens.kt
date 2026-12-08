@@ -124,7 +124,10 @@ fun TradingScreen(
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                     ) {
                         Text("تاریخچه اعلان‌های بررسی‌شده", style = MaterialTheme.typography.titleMedium)
-                        TextButton(onClick = { showClearHistoryConfirmation = true }) {
+                        TextButton(
+                            onClick = { showClearHistoryConfirmation = true },
+                            modifier = Modifier.testTag("mt5_clear_reviewed_history"),
+                        ) {
                             Text("پاک‌سازی تاریخچه")
                         }
                     }
@@ -138,22 +141,24 @@ fun TradingScreen(
             }
         }
         if (showClearHistoryConfirmation) {
-            AlertDialog(
-                onDismissRequest = { showClearHistoryConfirmation = false },
-                title = { Text("پاک‌سازی تاریخچه اعلان‌ها") },
-                text = {
+            Card(Modifier.fillMaxWidth().testTag("mt5_clear_history_confirmation")) {
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("پاک‌سازی تاریخچه اعلان‌ها", style = MaterialTheme.typography.titleSmall)
                     Text("فقط رویدادهای بررسی‌شده حذف می‌شوند؛ اعلان‌های در انتظار بررسی باقی می‌مانند.")
-                },
-                confirmButton = {
-                    TextButton(onClick = {
-                        onClearReviewedHistory()
-                        showClearHistoryConfirmation = false
-                    }) { Text("پاک‌سازی") }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showClearHistoryConfirmation = false }) { Text("انصراف") }
-                },
-            )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(
+                            onClick = {
+                                onClearReviewedHistory()
+                                showClearHistoryConfirmation = false
+                            },
+                            modifier = Modifier.testTag("mt5_confirm_clear_reviewed_history"),
+                        ) { Text("پاک‌سازی") }
+                        TextButton(onClick = { showClearHistoryConfirmation = false }) {
+                            Text("انصراف")
+                        }
+                    }
+                }
+            }
         }
         Button(onClick = { editing = null; showEditor = true }, modifier = Modifier.fillMaxWidth().testTag("trade_add")) {
             Text("ثبت معامله")
