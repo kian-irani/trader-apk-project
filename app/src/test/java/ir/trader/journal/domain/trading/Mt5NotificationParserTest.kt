@@ -38,6 +38,15 @@ class Mt5NotificationParserTest {
         assertNull(event.takeProfit)
     }
 
+    @Test fun keepsNonIsoProfitCodesUnknownInsteadOfPersistingThem() {
+        val event = Mt5NotificationParser.parse(
+            "'123456': deal #987 buy 0.10 XAUUSD at 2650.50 profit: 3.00 ZZZ done",
+            1_800_000_000_000L,
+        )!!
+        assertEquals(3.0, event.profit!!, 0.000001)
+        assertNull(event.profitCurrency)
+    }
+
     @Test fun rejectsNonTradeAndUnrecognizedNotificationShapes() {
         assertNull(Mt5NotificationParser.parse("Balance: 1000 USD", 1_800_000_000_000L))
         assertNull(Mt5NotificationParser.parse("'123456': connected", 1_800_000_000_000L))
