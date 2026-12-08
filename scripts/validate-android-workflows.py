@@ -96,7 +96,7 @@ def main() -> None:
     )
     cleanup = (ROOT / ".github/workflows/delete-merged-topic-branch.yml").read_text(encoding="utf-8")
     required_cleanup_guards = (
-        "push:\\n    branches: [main]",
+        "push:\n    branches: [main]",
         "github.event_name == 'push' || github.event_name == 'workflow_dispatch'",
         "branch.name === 'main' || branch.protected || openHeads.has(branch.name)",
         "comparison.data.ahead_by !== 0 && hasUniqueDiff",
