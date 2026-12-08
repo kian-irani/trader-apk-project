@@ -1,5 +1,13 @@
 ## Current validation state — 2026-12-08
 
+- Canonical main: `7361a5e9c14f24d54315ea0191bf44c58f111a1e` (PR #163 merged).
+- PR #163 exact-head: `1fcf9dc2441a75c7e0c2020d0601b0c755e0533f`. Android CI run `48015480817` passed: 155 tests, 0 failures, 0 errors, 1 skipped; Android lint, Debug APK and Room schema preflight/upload passed. Artifacts: test report `16147681136`, lint report `16147217109`, Debug APK `16147601302`, Room schema `16148740225`.
+- PR #163 CodeQL run `48015480571`, Dependency Review `48015480660`, documentation link check `48015480763`, render `48015480549`, JavaScript/TypeScript analysis and legacy JS/workflow regression all passed on the exact PR head.
+- PR #163 root-cause diagnosis: the reviewed-history action existed in Compose semantics but was outside the visible viewport because the Trading screen used a non-scrollable Column. The final change adds vertical scrolling, retains a bounded lazy trade list, and tests scrolling the action into view before confirming cleanup. The confirmation deletes reviewed events only and preserves pending notifications.
+- Post-merge main CI run `48016118749` and CodeQL `48016118625` both passed on merged SHA `7361a5e9c14f24d54315ea0191bf44c58f111a1e`.
+- PR #160 security/runtime guardrails, PR #156 Native-only runtime retirement and PR #154 large backup round-trip coverage are integrated. PR #150 restore-journal exact-head and post-merge CI passed; physical-device recovery and MT5 lifecycle smoke tests remain open.
+- No production-signed release, Play Store release or physical-device QA is claimed. Current published preview remains limited Wellness-only unsigned Debug APK.
+
 - Canonical main: `d4e180786e59674705822520a671223f0f770629` (PR #156 merged).
 - PR #156 exact-head Android Debug + Room schema, Kotlin/Java and JavaScript/TypeScript analysis, CodeQL, legacy regression/workflow lint, dependency review, render and local-links passed. It removes the Android WebView Activity/bridge, legacy listener/alarm classes and APK web asset mirror.
 - PR #154 exact-head Android unit tests, lint, Debug APK, Room schema, CodeQL, dependency review, render and local-links passed; it adds a 1,500-trade/300-reminder full backup round-trip regression.
@@ -482,3 +490,13 @@ Local Gradle execution was unavailable in the current container because outbound
 ## UX-01 failure diagnosis
 
 PR #103 run [47872132172](https://github.com/kian-irani/trader-apk-project/actions/runs/47872132172) failed in `:app:testDebugUnitTest`: `NativeScreenshotsTest.settingsPersianDark` raised `AssertionError at RoborazziOptions.kt:331` (84 tests, one failure). This is a Roborazzi golden-image mismatch after Settings UI changed, not a compile/lint/Room/APK failure. The correct repair is to review and regenerate the changed baseline, then pass the same pixel-diff test on the consolidated PR head. The isolated baseline workflow [47875071037](https://github.com/kian-irani/trader-apk-project/actions/runs/47875071037) completed render, commit and post-commit verify successfully; final feature-head verification remains required.
+
+
+## PR #163 — reviewed MT5 history and Trading screen reachability
+
+- Merged commit: `7361a5e9c14f24d54315ea0191bf44c58f111a1e`; exact PR head: `1fcf9dc2441a75c7e0c2020d0601b0c755e0533f`.
+- Root cause: a reviewed-history clear action was outside the viewport in a non-scrollable Trading `Column`; a semantics-only click test had hidden the real reachability defect.
+- Fix: scrollable Trading screen, bounded lazy trade list, explicit Material 3 confirmation dialog, and a Compose regression test that scrolls the clear action into view before activating it.
+- Android CI `48015480817`: 155 tests, 0 failures, 0 errors, 1 skipped; lint and Debug APK successful.
+- Exact-head security/quality checks: CodeQL `48015480571` PASS; Dependency Review `48015480660` PASS; documentation links `48015480763` PASS; render `48015480549` PASS; legacy JS/workflow regression PASS.
+- Post-merge main CI and CodeQL must be verified independently; a PR-head PASS does not substitute for post-merge validation.
