@@ -181,7 +181,9 @@
 
 - [ ] **GIT-05 — Branch protection / Ruleset برای main**
   - پذیرش: Require PR، required checks واقعی، جلوگیری از force push/deletion و سیاست Review متناسب با مالکیت تک‌نفره.
-  - محدودیت: تنظیمات Admin از GitHub connector قابل اعمال نیست؛ وضعیت باید توسط مالک در Settings بررسی و فعال شود.
+  - وضعیت مشاهده‌شده: Ruleset `Allow` با شناسه `28878097` در مخزن موجود است، اما `enforcement=disabled` و `rules=[]` دارد. Branch protection API برای اتصال فعلی 403 می‌دهد؛ پس وجود protection فعال را نمی‌توان تأیید کرد.
+  - اقدام مالک: در Settings → Rulesets / Branches، وجود قواعد فعال برای `main` را بررسی کند، required checks را پس از مشاهده نام دقیق Workflowها ثبت کند و enforcement را فقط بعد از آزمون Merge Queue/PR فعال کند.
+  - محدودیت: تنظیمات Admin از اتصال فعلی قابل اعمال نیست؛ من هیچ قاعده محافظتی را تغییر نداده‌ام.
 
 - [ ] **GIT-06 — Branch inventory تازه و پاک‌سازی امن**
   - پذیرش: هر Branch با PR باز و Diff فایل‌به‌فایل مقایسه شود؛ فقط Branch بدون PR باز، محافظت‌نشده و بدون Commit/File diff منحصربه‌فرد حذف شود؛ ancestry divergence ناشی از squash به‌تنهایی دلیل حذف/ادغام نیست.
