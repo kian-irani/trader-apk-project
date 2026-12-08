@@ -1,11 +1,11 @@
 ## Current validation state — 2026-12-08
 
-- Canonical main: `8ff40ad2bc72ebb3d16f503eeec041b4838779fa`.
+- Canonical main: `6e042a703fad3adb578d4cc22414a759ebdb0487`.
 - PR #170 exact head `d17fcd6d64ec0c9633d6b341eba0fa26e378c686`: Android CI `48026859770`, CodeQL `48026859780`, Dependency Review `48026859775`, docs links `48026859901` and artwork export `48026859782` passed. It adds bilingual Persian/English Settings search, ZWNJ/whitespace normalization, filtered sections and explicit no-result UX.
 - PR #171 exact head `62b0def4038b5fa34dd7af400378d4872396b5f9`: Android CI `48027108656`, CodeQL `48027108768`, Dependency Review `48027108742`, docs links `48027108684` and artwork export `48027108730` passed. It adds Planner/Today RTL and large-font scroll reachability regression coverage; this is automated Compose/Robolectric QA, not physical-device TalkBack QA.
 - PR #165 exact head `f99c0464cb0c9e20842f847a39fefdda4c12d6b4`: Android CI `48027856963`, CodeQL `48027857093`, Dependency Review `48027856935`, docs links `48027857078` and artwork export `48027856966` passed. It adds Room v4→v5 migration/schema v5, nullable account/currency fields, full backup round-trip, explicit MT5 mapping and account/currency-specific financial grouping.
-- Latest post-merge main CI `48028864973` and CodeQL `48028864997` were still running on `8ff40ad2bc72ebb3d16f503eeec041b4838779fa`; recheck these before the next integration.
-- PR #169 latest head `ee0b4e60d64514e7e0e17fac6126118c4405ab85`: baseline workflow `48027875566` successfully rendered, committed and verified the updated onboarding PNG. Exact-head feature CI `48028904846` and CodeQL `48028904852` are running; Dependency Review `48028904876`, documentation links `48028904771` and artwork export `48028904881` passed. Do not mark UX-01 complete until exact-head CI/CodeQL and final visual review pass.
+- Post-merge main CI `48028864973` and CodeQL `48028864997` passed on `8ff40ad2bc72ebb3d16f503eeec041b4838779fa`. After PR #169, current main CI `48029718029` and CodeQL `48029718777` are running on `6e042a703fad3adb578d4cc22414a759ebdb0487`; recheck before the next integration.
+- PR #169 merged as `6e042a703fad3adb578d4cc22414a759ebdb0487`; baseline workflow `48027875566` successfully rendered, committed and verified the updated onboarding PNG. Exact-head feature CI `48028904846`, CodeQL `48028904852`, Dependency Review `48028904876`, documentation links `48028904771` and artwork export `48028904881` all passed. UX-01 remains partial until full feature-screen migration and visual review are accepted.
 - No production-signed release, Play Store release or physical-device QA is claimed. Current published preview remains limited Wellness-only unsigned Debug APK.
 
 
