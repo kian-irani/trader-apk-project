@@ -45,11 +45,12 @@ class Mt5NotificationCaptureCoordinatorTest {
 
     @Test
     fun disabledAndroidGrantPreventsConsentReadAndPayloadInspection() = runBlocking {
+        var androidChecks = 0
         var consentChecks = 0
         var payloadReads = 0
         var writes = 0
         val coordinator = coordinator(
-            androidGrant = { false },
+            androidGrant = { androidChecks++; false },
             consent = { consentChecks++; true },
             persist = { _, _, _ -> writes++; true },
         )
@@ -62,6 +63,7 @@ class Mt5NotificationCaptureCoordinatorTest {
         )
 
         assertFalse(captured)
+        assertEquals(1, androidChecks)
         assertEquals(0, consentChecks)
         assertEquals(0, payloadReads)
         assertEquals(0, writes)
