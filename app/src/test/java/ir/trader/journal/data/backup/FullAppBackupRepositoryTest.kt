@@ -14,6 +14,9 @@ import ir.trader.journal.domain.model.ReminderOutcome
 import java.io.File
 import java.io.IOException
 import java.nio.file.Files
+import javax.crypto.Cipher
+import javax.crypto.spec.GCMParameterSpec
+import javax.crypto.spec.SecretKeySpec
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -34,7 +37,7 @@ import org.robolectric.annotation.Config
 class FullAppBackupRepositoryTest {
     @Test
     fun encryptedBackupPreviewsAndRestoresRoomAndReminderData() = runBlocking {
-        withRepositories { database, reminders, repository ->
+        withRepositories { database, reminders, repository, _ ->
             database.tradeRecordDao().upsert(sampleTrade())
             val reminder = sampleReminder()
             reminders.saveReminder(reminder)
@@ -118,6 +121,47 @@ class FullAppBackupRepositoryTest {
     }
 
     @Test
+    fun pendingJournalReplaysRoomSnapshotAfterProcessRestart() = runBlocking {
+        withRepositories { database, reminders, _, journalStore ->
+            val previousTrade = sampleTrade().copy(id = "before-restore", symbol = "EURUSD")
+            val targetTrade = sampleTrade().copy(id = "after-restore", symbol = "XAUUSD")
+            val previousReminder = sampleReminder().copy(id = "before-reminder")
+            val targetReminder = sampleReminder().copy(id = "after-reminder")
+
+            database.tradeRecordDao().upsert(previousTrade)
+            reminders.saveReminder(previousReminder)
+
+            database.tradeRecordDao().upsert(targetTrade)
+            reminders.saveReminder(targetReminder)
+            val targetPayload = FullAppBackupPayload(
+                room = repositoryRoomSnapshot(database),
+                reminders = reminders.exportBackupSnapshot(),
+            )
+
+            // Simulate process death after the journal + DataStore marker commit but before
+            // the Room replacement transaction begins.
+            database.tradeRecordDao().clearAll()
+            database.tradeRecordDao().upsert(previousTrade)
+            reminders.restoreBackupSnapshot(ReminderBackupSnapshot(listOf(previousReminder), emptyList()))
+            journalStore.write(targetPayload)
+            reminders.restoreBackupSnapshot(targetPayload.reminders, markRestorePending = true)
+
+            val processRestartedRepository = FullAppBackupRepository(
+                FullAppRoomBackupRepository(database),
+                reminders,
+                journalStore,
+            )
+            processRestartedRepository.recoverPendingRestore()
+
+            assertEquals(listOf(targetTrade), database.tradeRecordDao().observeAll().first())
+            assertEquals(listOf(targetReminder), reminders.observeReminders().first())
+            assertTrue(reminders.observeLogs().first().isEmpty())
+            assertTrue(!reminders.hasPendingFullAppRestore())
+            assertTrue(journalStore.read() == null)
+        }
+    }
+
+    @Test
     fun wrongPassphraseCannotMutateCurrentData() = runBlocking {
         withRepositories { database, reminders, repository ->
             database.tradeRecordDao().upsert(sampleTrade())
@@ -133,6 +177,25 @@ class FullAppBackupRepositoryTest {
 
     private suspend fun repositoryRoomSnapshot(database: TraderDatabase) =
         FullAppRoomBackupRepository(database).exportSnapshot(2_000L)
+
+    private class TestJournalCipher : RestoreJournalCipher {
+        private val key = SecretKeySpec(ByteArray(32) { (it + 1).toByte() }, "AES")
+
+        override fun encrypt(plainText: ByteArray): ByteArray {
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(Cipher.ENCRYPT_MODE, key)
+            return cipher.iv + cipher.doFinal(plainText)
+        }
+
+        override fun decrypt(cipherText: ByteArray): ByteArray {
+            require(cipherText.size > 12)
+            val iv = cipherText.copyOfRange(0, 12)
+            val encrypted = cipherText.copyOfRange(12, cipherText.size)
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, iv))
+            return cipher.doFinal(encrypted)
+        }
+    }
 
     private class FailOnceDataStore(
         private val delegate: DataStore<Preferences>,
@@ -172,9 +235,14 @@ class FullAppBackupRepositoryTest {
             )
             val failingStore = FailOnceDataStore(delegate)
             val reminderRepository = DataStoreReminderRepository(failingStore)
+            val journalStore = EncryptedFileFullAppRestoreJournalStore(
+                File(directory, "restore-journal.bin"),
+                TestJournalCipher(),
+            )
             val repository = FullAppBackupRepository(
                 FullAppRoomBackupRepository(database),
                 reminderRepository,
+                journalStore,
             )
             block(database, reminderRepository, failingStore, repository)
         } finally {
@@ -185,7 +253,12 @@ class FullAppBackupRepositoryTest {
     }
 
     private suspend fun withRepositories(
-        block: suspend (TraderDatabase, DataStoreReminderRepository, FullAppBackupRepository) -> Unit,
+        block: suspend (
+            TraderDatabase,
+            DataStoreReminderRepository,
+            FullAppBackupRepository,
+            FullAppRestoreJournalStore,
+        ) -> Unit,
     ) {
         val database = Room.inMemoryDatabaseBuilder(
             RuntimeEnvironment.getApplication(),
@@ -199,11 +272,16 @@ class FullAppBackupRepositoryTest {
                 produceFile = { File(directory, "reminders.preferences_pb") },
             )
             val reminderRepository = DataStoreReminderRepository(store)
+            val journalStore = EncryptedFileFullAppRestoreJournalStore(
+                File(directory, "restore-journal.bin"),
+                TestJournalCipher(),
+            )
             val repository = FullAppBackupRepository(
                 FullAppRoomBackupRepository(database),
                 reminderRepository,
+                journalStore,
             )
-            block(database, reminderRepository, repository)
+            block(database, reminderRepository, repository, journalStore)
         } finally {
             scope.cancel()
             database.close()
