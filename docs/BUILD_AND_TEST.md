@@ -4,7 +4,7 @@
 - PR #163 exact-head: `1fcf9dc2441a75c7e0c2020d0601b0c755e0533f`. Android CI run `48015480817` passed: 155 tests, 0 failures, 0 errors, 1 skipped; Android lint, Debug APK and Room schema preflight/upload passed. Artifacts: test report `16147681136`, lint report `16147217109`, Debug APK `16147601302`, Room schema `16148740225`.
 - PR #163 CodeQL run `48015480571`, Dependency Review `48015480660`, documentation link check `48015480763`, render `48015480549`, JavaScript/TypeScript analysis and legacy JS/workflow regression all passed on the exact PR head.
 - PR #163 root-cause diagnosis: the reviewed-history action existed in Compose semantics but was outside the visible viewport because the Trading screen used a non-scrollable Column. The final change adds vertical scrolling, retains a bounded lazy trade list, and tests scrolling the action into view before confirming cleanup. The confirmation deletes reviewed events only and preserves pending notifications.
-- Post-merge main CI run `48016118749` was queued and CodeQL `48016118625` was running at this documentation checkpoint; neither is recorded as PASS until rechecked on the merged SHA.
+- Post-merge main CI run `48016118749` and CodeQL `48016118625` both passed on merged SHA `7361a5e9c14f24d54315ea0191bf44c58f111a1e`.
 - PR #160 security/runtime guardrails, PR #156 Native-only runtime retirement and PR #154 large backup round-trip coverage are integrated. PR #150 restore-journal exact-head and post-merge CI passed; physical-device recovery and MT5 lifecycle smoke tests remain open.
 - No production-signed release, Play Store release or physical-device QA is claimed. Current published preview remains limited Wellness-only unsigned Debug APK.
 
