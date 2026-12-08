@@ -176,6 +176,8 @@ interface SleepRecordDao {
     @Query("SELECT * FROM sleep_records ORDER BY wakeTimeEpochMillis DESC")
     fun observeAll(): Flow<List<SleepRecordEntity>>
     @Upsert suspend fun upsert(record: SleepRecordEntity)
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIfAbsent(record: SleepRecordEntity): Long
     @Query("DELETE FROM sleep_records WHERE id = :recordId")
     suspend fun delete(recordId: String)
     @Query("DELETE FROM sleep_records")
