@@ -212,8 +212,8 @@ class OnboardingSettingsScreenTest {
         }
 
         composeRule.onNodeWithTag("settings_module_planner").performScrollTo().performClick()
-        composeRule.onNodeWithTag("settings_module_dependency_notice").assertIsDisplayed()
-        composeRule.onNodeWithText("داده‌های ثبت‌شده حذف نمی‌شوند", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_module_dependency_notice").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("داده‌های ثبت‌شده حذف نمی‌شوند", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
         composeRule.runOnIdle {
             assertEquals(setOf("trading", "journal"), saved?.enabledModules)
