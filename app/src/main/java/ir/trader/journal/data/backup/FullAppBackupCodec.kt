@@ -33,7 +33,7 @@ data class FullAppBackupPayload(
  */
 object FullAppBackupCodec {
     private const val FORMAT = "life-trading-assistant-full-backup"
-    const val SCHEMA_VERSION = 2
+    const val SCHEMA_VERSION = 3
     private const val MAX_JSON_CHARS = 10_000_000
 
     fun encode(payload: FullAppBackupPayload): String {
@@ -121,6 +121,9 @@ object FullAppBackupCodec {
         startMinuteOfDay = intOrNull("startMinuteOfDay"), durationMinutes = intOrNull("durationMinutes"),
         priority = getInt("priority"), repeatDaysMask = getInt("repeatDaysMask"), isEnabled = getBoolean("isEnabled"),
         createdAtEpochMillis = getLong("createdAtEpochMillis"), updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
+        sourceRecordId = stringOrNull("sourceRecordId"), sourceProviderPackageName = stringOrNull("sourceProviderPackageName"),
+        sourceStartZoneOffsetSeconds = intOrNull("sourceStartZoneOffsetSeconds"),
+        sourceEndZoneOffsetSeconds = intOrNull("sourceEndZoneOffsetSeconds"),
     )
 
     private fun DailyTaskStatusEntity.toJson() = JSONObject()
@@ -136,6 +139,9 @@ object FullAppBackupCodec {
         .put("id", id).put("bedtimeEpochMillis", bedtimeEpochMillis).put("wakeTimeEpochMillis", wakeTimeEpochMillis)
         .putNullable("quality", quality).putNullable("note", note)
         .put("createdAtEpochMillis", createdAtEpochMillis).put("updatedAtEpochMillis", updatedAtEpochMillis)
+        .putNullable("sourceRecordId", sourceRecordId).putNullable("sourceProviderPackageName", sourceProviderPackageName)
+        .putNullable("sourceStartZoneOffsetSeconds", sourceStartZoneOffsetSeconds)
+        .putNullable("sourceEndZoneOffsetSeconds", sourceEndZoneOffsetSeconds)
 
     private fun JSONObject.toSleepRecord() = SleepRecordEntity(
         id = getString("id"), bedtimeEpochMillis = getLong("bedtimeEpochMillis"), wakeTimeEpochMillis = getLong("wakeTimeEpochMillis"),
