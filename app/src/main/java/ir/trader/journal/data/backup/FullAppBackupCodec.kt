@@ -33,7 +33,7 @@ data class FullAppBackupPayload(
  */
 object FullAppBackupCodec {
     private const val FORMAT = "life-trading-assistant-full-backup"
-    const val SCHEMA_VERSION = 1
+    const val SCHEMA_VERSION = 2
     private const val MAX_JSON_CHARS = 10_000_000
 
     fun encode(payload: FullAppBackupPayload): String {
@@ -73,7 +73,8 @@ object FullAppBackupCodec {
             throw IllegalArgumentException("Backup JSON is malformed", error)
         }
         require(root.getString("format") == FORMAT) { "Unsupported backup format" }
-        require(root.getInt("schemaVersion") == SCHEMA_VERSION) { "Unsupported backup schema version" }
+        val schemaVersion = root.getInt("schemaVersion")
+        require(schemaVersion in 1..SCHEMA_VERSION) { "Unsupported backup schema version" }
         val exportedAt = root.getLong("exportedAtEpochMillis")
         val room = root.getJSONObject("room")
         val snapshot = FullAppRoomSnapshot(
@@ -168,6 +169,7 @@ object FullAppBackupCodec {
         .putNullable("volume", volume).put("openedAtEpochMillis", openedAtEpochMillis)
         .putNullable("closedAtEpochMillis", closedAtEpochMillis).putNullable("profitLoss", profitLoss)
         .putNullable("notes", notes).put("createdAtEpochMillis", createdAtEpochMillis).put("updatedAtEpochMillis", updatedAtEpochMillis)
+        .putNullable("accountAlias", accountAlias).putNullable("profitCurrencyCode", profitCurrencyCode)
 
     private fun JSONObject.toTradeRecord() = TradeRecordEntity(
         id = getString("id"), symbol = getString("symbol"), direction = getString("direction"),
@@ -175,6 +177,7 @@ object FullAppBackupCodec {
         exitPrice = doubleOrNull("exitPrice"), volume = doubleOrNull("volume"), openedAtEpochMillis = getLong("openedAtEpochMillis"),
         closedAtEpochMillis = longOrNull("closedAtEpochMillis"), profitLoss = doubleOrNull("profitLoss"),
         notes = stringOrNull("notes"), createdAtEpochMillis = getLong("createdAtEpochMillis"), updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
+        accountAlias = stringOrNull("accountAlias"), profitCurrencyCode = stringOrNull("profitCurrencyCode"),
     )
 
     private fun WorkoutPlanEntity.toJson() = JSONObject()
