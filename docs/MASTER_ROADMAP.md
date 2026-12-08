@@ -5,7 +5,7 @@
 
 ## وضعیت تحویل در main — 2026-12-08
 
-آخرین main: `6be49fd813b2a704e028c71b0322c36ebb27d27a` (PR #195 و #196 ادغام شده‌اند؛ CI پس از merge در حال اجراست). آخرین SHA کد Native با CI کامل PASS پیش از PR #196: `b8f77b911e853a5285872aca42483b8421298509`. PR #186 صف MT5 را در برابر حذف ناخواستهٔ رویدادهای Pending مقاوم کرد؛ Android CI و CodeQL روی هر دو SHA موفق‌اند. موارد reconnect/replay و Device QA همچنان Gate باز هستند. جزئیات اجرایی در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
+آخرین main: `65665bbc3b0142af9a148d91da87143be723abcd`؛ PR #201 provenance ساختاریافته Health Connect و PR #204 تست replay ۲۴ ساعته MT5 را ادغام کردند؛ PR #203 مستندات را reconciled کرد. CI پس از merge روی main در حال اجراست. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
 
 ## 1. تعریف محصول و تصمیم پلتفرم
 
@@ -44,7 +44,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 - Room و DataStore
 - Coroutines/Flow و معماری Presentation/Domain/Data
 - JDK 17، Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin 2.3.0 و Android SDK 36 طبق وضعیت Toolchain فعلی ثبت‌شده در CI/ADR.
-- Room schema فعلی v5؛ Migrationهای قبلی باید از زنجیره واقعی بررسی شوند، نه از Snapshotهای قدیمی Roadmap.
+- Room schema فعلی v6؛ migration 5→6 در PR #201 ادغام شده و backup schema v3 است.
 
 نسخه Toolchain تنها پس از بررسی سازگاری Kotlin/Compose/AGP/Gradle/JDK و CI تغییر می‌کند. PRهای Major Dependabot به‌صورت گروهی Merge نمی‌شوند.
 
@@ -69,7 +69,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 | Home / Today | خلاصه روز، اقدام بعدی، پیشرفت، هشدارهای مهم و دسترسی سریع |
 | Planner / Calendar | برنامه روز/هفته، وظایف، رویدادها، تکرار و زمان‌بندی |
 | Routines / Habits | فعالیت‌های تکرارشونده، وضعیت Done/Skip/Snooze و تاریخچه |
-| Sleep / Wellness | Health Connect read-only import اولیه در LifeScreen فعال؛ pagination و structured provenance در حال تکمیل؛ ورزش، آب و تغذیه اختیاری |
+| Sleep / Wellness | Health Connect read-only import، pagination و structured provenance ادغام‌شده؛ Device QA، DST/overlap و revoke/resume باز؛ ورزش، آب و تغذیه اختیاری |
 | Study / Focus | جلسه تمرکز، مطالعه و تاریخچه |
 | Personal / Finance | وظایف، قرارها، رویدادها، هزینه و گزارش |
 | Trading | پلن معاملاتی، چک‌لیست، ژورنال دستی، مدیریت ریسک و معیارهای R |
@@ -93,7 +93,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 
 ### PHASE C — Life Core
 **شناسه:** NATIVE-05/06/07/08 و UX-04/06  
-**وضعیت:** قابلیت‌های پایه Native ادغام‌شده؛ Health Connect import اولیه موجود است؛ pagination در PR #196 و Device QA باز است؛ پذیرش UX و دستگاه باز  
+**وضعیت:** Health Connect pagination و structured provenance ادغام شده‌اند (PR #196 و #201)؛ Device QA، timezone/DST و UX acceptance باز  
 خروجی: Today، Planner، Calendar، Checklist، Routine، ثبت خواب Health Connect و رکوردهای محلی، Habits، Wellness، Focus، Tasks، Events و Finance؛ Health Connect import فقط پس از تکمیل NATIVE-06.5.  
 خروج: چرخه کامل برنامه‌ریزی/یادآوری/اقدام/ثبت، persistence، timezone، backup و UX بدون placeholder.
 
