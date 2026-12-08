@@ -123,10 +123,9 @@ class TradingScreenTest {
             }
         }
 
-        compose.onNodeWithText("پاک‌سازی تاریخچه").performClick()
-        compose.waitForIdle()
-        compose.onNodeWithText("پاک‌سازی تاریخچه اعلان‌ها").fetchSemanticsNode()
-        compose.onNodeWithText("پاک‌سازی").performClick()
+        compose.onNodeWithTag("mt5_clear_reviewed_history").performClick()
+        compose.onNodeWithTag("mt5_clear_history_confirmation").fetchSemanticsNode()
+        compose.onNodeWithTag("mt5_confirm_clear_reviewed_history").performClick()
         compose.waitForIdle()
         compose.runOnIdle { assertTrue(cleared) }
     }
