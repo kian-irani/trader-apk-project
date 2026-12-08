@@ -1,6 +1,6 @@
 # Master Roadmap — Life & Trading Assistant
 
- > بازبینی دامنه و ترتیب اجرا: 2026-12-08  
+> بازبینی دامنه و ترتیب اجرا: 2026-12-08  
 > مرجع وضعیت اجرا: [STATUS.md](STATUS.md) · برد تسک‌ها: [PLAN.md](PLAN.md)
 
 ## وضعیت تحویل در main — 2026-12-08\n\nآخرین main: `b8f77b911e853a5285872aca42483b8421298509`. PR #186 صف MT5 را در برابر حذف ناخواستهٔ رویدادهای Pending مقاوم کرد؛ CI و CodeQL پس از ادغام روی همین SHA موفق‌اند. موارد reconnect/replay و Device QA همچنان Gate باز هستند. جزئیات اجرایی در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.\n\n## 1. تعریف محصول و تصمیم پلتفرم
