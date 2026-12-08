@@ -106,6 +106,28 @@
 
 ### P1 — یکپارچگی و پذیرش دستگاه
 
+- [ ] **NATIVE-06.5 — Health Connect pagination و time mapping**
+  - شاهد Issue #50: نقص تاریخی در JavaScript bridge گزارش شده بود؛ مسیر جاری Kotlin باید مستقل بررسی شود.
+  - Scope: تأیید page-token handling و پوشش بیش از ۱۰۰ session، DST، cross-midnight، missing offsets، overlap، permission revoke و provenance.
+  - پذیرش: هیچ session معتبر در بازه انتخابی بی‌صدا حذف نشود؛ timestamp حدس زده نشود؛ manual record حفظ شود؛ تست واحد/Repository و Device QA ثبت شود.
+  - فایل‌ها: Native Health Connect reader، Domain mapping، Repository و tests.
+  - Validation: تست pagination بیش از ۱۰۰ رکورد، DST/offset، duplicate/conflict و revoke.
+
+- [ ] **NATIVE-09.5 — اعتبارسنجی هندسه معاملاتی BUY/SELL**
+  - شاهد Issue #51: فرم Native فعلی optional SL/TP را می‌پذیرد، اما جهت هندسی SL/TP را در مسیر Save enforce نمی‌کند.
+  - Scope: BUY باید SL < Entry < TP و SELL باید TP < Entry < SL را برای مقادیر ارائه‌شده enforce کند؛ فیلدهای خالی optional بمانند.
+  - پذیرش: SL/TP برابر یا در سمت نامعتبر رد شوند؛ open trade بدون Exit/P&L معتبر بماند؛ P/L بدون Exit رد شود؛ هیچ contract/lot precision حدس زده نشود.
+  - فایل‌ها: Domain trade validation، `TradingScreens.kt` و تست‌های Domain/Compose.
+  - Validation: تست هر دو جهت، optional fields، open/closed، مقادیر مرزی و Persian digits.
+
+- [ ] **NATIVE-10.6 — مدیریت شکست ذخیره‌سازی و ظرفیت صف MT5**
+  - شاهد Issue #49: allowlist دقیق، consent coordinator، digest dedupe و Room inbox پیاده‌سازی شده‌اند؛ رفتار queue-full/storage failure و Device reconnect هنوز باید اثبات شود.
+  - Scope: نتیجه capture/persist به‌صورت قابل مشاهده و قابل بازیابی مدیریت شود؛ رویداد pending هرگز بی‌صدا حذف یا به معامله نهایی تبدیل نشود.
+  - پذیرش: queue cap، database error، duplicate/reconnect، payload malformed و ambiguous close تست شوند؛ خطاها بدون افشای متن خام اعلان گزارش شوند.
+  - فایل‌ها: MT5 capture coordinator، Inbox repository/DAO، UI state و تست‌ها.
+  - Validation: تست ظرفیت، persistence failure، reconnect، replay و دستگاه واقعی.
+
+
 - [ ] **NATIVE-10.5 — MT5 listener lifecycle روی گوشی واقعی**
   - تست: اعطای Android Notification Access، فعال‌سازی رضایت داخل برنامه، دریافت اعلان MT5، لغو هر Gate به‌صورت مستقل، Force-stop/Restart و تأیید عدم Capture پس از خاموش‌شدن هر Gate.
   - پذیرش: فقط بسته‌های MetaTrader مجاز؛ هیچ متن خام/اطلاعات حساس در Log یا Artifact؛ dedupe و retention محدود؛ رویداد مبهم فقط در صف بررسی؛ هیچ معامله بدون تأیید کاربر ساخته نشود.
@@ -151,7 +173,7 @@
 
 PRهای Dependabot صرفاً به‌دلیل باز بودن، اولویت یا اعتبار ندارند. قبل از هر Merge باید head/base و CI جدید بررسی شود.
 
-## 6. ترتیب توسعه موازی و Integration
+## 8. ترتیب توسعه موازی و Integration
 
 | Workstream | مالکیت | وابستگی/تداخل |
 |---|---|---|
@@ -167,7 +189,7 @@ PRهای Dependabot صرفاً به‌دلیل باز بودن، اولویت ی
 
 Integrator فقط تغییرات تأییدشده را روی آخرین main ادغام می‌کند. قبل از Merge، فهرست Added/Modified/Deleted باید با Scope PR تطبیق یابد. پس از هر سه تسک یا پایان فاز، اسناد وابسته دوباره همگام شوند.
 
-## 7. Definition of Done
+## 9. Definition of Done
 
 یک تسک فقط وقتی Done است که:
 1. معیارهای پذیرش کامل باشند.
@@ -179,11 +201,11 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 
 یک فاز فقط بعد از Merge، بررسی post-merge روی main و تکمیل تمام Gateهای فاز Done می‌شود.
 
-## 8. ممیزی مستندات
+## 10. ممیزی مستندات
 
 یافته‌ها و شواهد اصلاح اسناد در [PROJECT_AUDIT_2026-12-08.md](PROJECT_AUDIT_2026-12-08.md) ثبت شده‌اند.
 
-## 9. Handoff
+## 11. Handoff
 
 - نقطه شروع: [STATUS.md](STATUS.md) و آخرین main/PR/Actions.
 - اولین کار اجرایی: DOC-01 تا DOC-03 در شاخه مستندات؛ هم‌زمان بررسی ریشه‌ای QA-01 و CI-01 فقط روی مسیرهای مستقل.
