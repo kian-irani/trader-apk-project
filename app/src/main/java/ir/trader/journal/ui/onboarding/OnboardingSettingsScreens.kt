@@ -139,12 +139,23 @@ fun OnboardingScreen(
     }
 }
 
+internal fun settingsSearchMatches(query: String, vararg keywords: String): Boolean {
+    val normalizedQuery = normalizeSettingsSearchText(query)
+    return normalizedQuery.isBlank() || keywords.any {
+        normalizeSettingsSearchText(it).contains(normalizedQuery)
+    }
+}
+
+private fun normalizeSettingsSearchText(value: String): String =
+    value.lowercase(java.util.Locale.ROOT).filter(Char::isLetterOrDigit)
+
 @Composable
 fun SettingsScreen(
     settings: AppSettings,
     onOpenBackup: () -> Unit = {},
     onSave: (AppSettings) -> Unit,
 ) {
+    var searchQuery by remember(settings) { mutableStateOf("") }
     var timezone by remember(settings) { mutableStateOf(settings.timezoneId) }
     var locale by remember(settings) { mutableStateOf(settings.localeTag) }
     var units by remember(settings) { mutableStateOf(settings.unitsSystem) }
@@ -172,62 +183,139 @@ fun SettingsScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    val showBackup = settingsSearchMatches(searchQuery, "backup", "restore", "پشتیبان‌گیری", "بازیابی اطلاعات")
+    val showTimezone = settingsSearchMatches(searchQuery, "timezone", "time zone", "منطقه زمانی", "زمان")
+    val showLocale = settingsSearchMatches(searchQuery, "language", "locale", "زبان")
+    val showUnits = settingsSearchMatches(searchQuery, "units", "measurement", "واحد اندازه‌گیری")
+    val showTheme = settingsSearchMatches(searchQuery, "theme", "appearance", "پوسته", "تم")
+    val showSymbol = settingsSearchMatches(searchQuery, "symbol", "market", "نماد بازار")
+    val showBrokerOffset = settingsSearchMatches(searchQuery, "broker", "utc", "اختلاف ساعت", "بروکر")
+    val showModules = settingsSearchMatches(searchQuery, "modules", "module", "ماژول‌ها", "بخش‌های فعال", "برنامه‌ریزی", "خواب", "ترید")
+    val showNotifications = settingsSearchMatches(searchQuery, "notifications", "اعلان‌های برنامه", "اعلان‌ها", "نوتیفیکیشن")
+    val showMt5Consent = settingsSearchMatches(searchQuery, "mt5", "auto journal", "ژورنال خودکار", "رضایت اعلان", "ترید")
+    val showPermissionCenter = settingsSearchMatches(searchQuery, "permissions", "permission", "access", "مجوز", "دسترسی", "آلارم", "اعلان")
+    val hasSearchResults = showBackup || showTimezone || showLocale || showUnits || showTheme ||
+        showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter
+
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Text("تنظیمات برنامه", style = MaterialTheme.typography.headlineMedium)
-        OutlinedButton(onClick = onOpenBackup, modifier = Modifier.fillMaxWidth().testTag("settings_open_backup")) {
-            Text("پشتیبان‌گیری و بازیابی اطلاعات")
-        }
-        OutlinedTextField(timezone, { timezone = it.trim(); error = null }, modifier = Modifier.fillMaxWidth(), label = { Text("منطقه زمانی") }, supportingText = { Text("مثلاً Asia/Tehran") }, singleLine = true)
-        ChoiceRow("زبان", locale, listOf("fa-IR" to "فارسی", "en-US" to "English")) { locale = it }
-        ChoiceRow("واحد اندازه‌گیری", units, listOf("metric" to "متریک", "imperial" to "امپریال")) { units = it }
-        ChoiceRow("پوسته", theme, listOf("system" to "سیستم", "light" to "روشن", "dark" to "تیره", "amoled" to stringResource(R.string.theme_amoled))) { theme = it }
-        OutlinedTextField(symbol, { symbol = it.uppercase().filter { c -> c in 'A'..'Z' || c in '0'..'9' || c in "._-" }.take(16) }, modifier = Modifier.fillMaxWidth(), label = { Text("نماد اصلی") }, singleLine = true)
-        OutlinedTextField(brokerOffset, { brokerOffset = it.filterIndexed { index, c -> c.isDigit() || (index == 0 && c == '-') }.take(3); error = null }, modifier = Modifier.fillMaxWidth(), label = { Text("اختلاف ساعت سرور بروکر با UTC") }, singleLine = true)
-        Text("ماژول‌ها", style = MaterialTheme.typography.titleMedium)
-        SettingSwitch("برنامه‌ریزی روزانه", planner) { planner = it }
-        SettingSwitch("خواب و عادت‌ها", sleep) { sleep = it }
-        SettingSwitch("ترید و ژورنال", trading) { trading = it }
-        SettingSwitch("اعلان‌های برنامه", notifications) { notifications = it }
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("ژورنال خودکار از اعلان‌های MT5", style = MaterialTheme.typography.titleMedium)
-                SettingSwitch("ثبت رضایت برای استفاده از اعلان‌های MT5", journalConsent) { journalConsent = it }
-                Text(
-                    "پس از فعال‌کردن رضایت و اعطای دسترسی Android، اعلان‌های معاملاتی MT5 به صف رویدادهای در انتظار بررسی افزوده می‌شوند. اعلان برنامه‌های دیگر پردازش نمی‌شوند و هیچ معامله‌ای بدون تأیید شما نهایی نمی‌شود.",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                Text(
-                    if (notificationListenerEnabled) "وضعیت دسترسی Android: فعال" else "وضعیت دسترسی Android: غیرفعال",
-                    color = if (notificationListenerEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                if (!journalConsent) {
+        OutlinedTextField(
+            value = searchQuery,
+            onValueChange = { searchQuery = it },
+            modifier = Modifier.fillMaxWidth().testTag("settings_search"),
+            label = { Text("جست‌وجو در تنظیمات") },
+            supportingText = { Text("نام گزینه را فارسی یا انگلیسی بنویسید.") },
+            singleLine = true,
+        )
+        if (searchQuery.isNotBlank() && !hasSearchResults) {
+            Card(
+                modifier = Modifier.fillMaxWidth().testTag("settings_search_empty_state"),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+            ) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("نتیجه‌ای پیدا نشد", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "برای فعال‌کردن دسترسی، ابتدا رضایت را روشن و تنظیمات را ذخیره کنید.",
+                        "واژه دیگری را امتحان کنید؛ جست‌وجو در این صفحه فقط گزینه‌ها را فیلتر می‌کند و تنظیمات را تغییر نمی‌دهد.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.bodySmall,
                     )
-                }
-                OutlinedButton(
-                    onClick = { NotificationListenerAccess.openSettings(context) },
-                    enabled = journalConsent,
-                    modifier = Modifier.fillMaxWidth().testTag("settings_mt5_notification_access"),
-                ) {
-                    Text(if (notificationListenerEnabled) "مدیریت دسترسی اعلان‌ها در Android" else "اعطای دسترسی اعلان‌ها در Android")
                 }
             }
         }
-        PermissionCenter()
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        Text(
-            "فونت فارسی: Vazirmatn • فونت لاتین: Inter • مجوز هر دو: SIL Open Font License 1.1",
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.bodySmall,
-        )
+        if (showBackup) {
+            OutlinedButton(onClick = onOpenBackup, modifier = Modifier.fillMaxWidth().testTag("settings_open_backup")) {
+                Text("پشتیبان‌گیری و بازیابی اطلاعات")
+            }
+        }
+        if (showTimezone) {
+            OutlinedTextField(
+                timezone,
+                { timezone = it.trim(); error = null },
+                modifier = Modifier.fillMaxWidth().testTag("settings_timezone"),
+                label = { Text("منطقه زمانی") },
+                supportingText = { Text("مثلاً Asia/Tehran") },
+                singleLine = true,
+            )
+        }
+        if (showLocale) {
+            ChoiceRow("زبان", locale, listOf("fa-IR" to "فارسی", "en-US" to "English")) { locale = it }
+        }
+        if (showUnits) {
+            ChoiceRow("واحد اندازه‌گیری", units, listOf("metric" to "متریک", "imperial" to "امپریال")) { units = it }
+        }
+        if (showTheme) {
+            ChoiceRow("پوسته", theme, listOf("system" to "سیستم", "light" to "روشن", "dark" to "تیره", "amoled" to stringResource(R.string.theme_amoled))) { theme = it }
+        }
+        if (showSymbol) {
+            OutlinedTextField(
+                symbol,
+                { symbol = it.uppercase().filter { c -> c in 'A'..'Z' || c in '0'..'9' || c in "._-" }.take(16) },
+                modifier = Modifier.fillMaxWidth().testTag("settings_primary_symbol"),
+                label = { Text("نماد اصلی") },
+                singleLine = true,
+            )
+        }
+        if (showBrokerOffset) {
+            OutlinedTextField(
+                brokerOffset,
+                { brokerOffset = it.filterIndexed { index, c -> c.isDigit() || (index == 0 && c == '-') }.take(3); error = null },
+                modifier = Modifier.fillMaxWidth().testTag("settings_broker_offset"),
+                label = { Text("اختلاف ساعت سرور بروکر با UTC") },
+                singleLine = true,
+            )
+        }
+        if (showModules) {
+            Text("ماژول‌ها", style = MaterialTheme.typography.titleMedium)
+            SettingSwitch("برنامه‌ریزی روزانه", planner) { planner = it }
+            SettingSwitch("خواب و عادت‌ها", sleep) { sleep = it }
+            SettingSwitch("ترید و ژورنال", trading) { trading = it }
+        }
+        if (showNotifications) {
+            SettingSwitch("اعلان‌های برنامه", notifications) { notifications = it }
+        }
+        if (showMt5Consent) {
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("ژورنال خودکار از اعلان‌های MT5", style = MaterialTheme.typography.titleMedium)
+                    SettingSwitch("ثبت رضایت برای استفاده از اعلان‌های MT5", journalConsent) { journalConsent = it }
+                    Text(
+                        "پس از فعال‌کردن رضایت و اعطای دسترسی Android، اعلان‌های معاملاتی MT5 به صف رویدادهای در انتظار بررسی افزوده می‌شوند. اعلان برنامه‌های دیگر پردازش نمی‌شوند و هیچ معامله‌ای بدون تأیید شما نهایی نمی‌شود.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    Text(
+                        if (notificationListenerEnabled) "وضعیت دسترسی Android: فعال" else "وضعیت دسترسی Android: غیرفعال",
+                        color = if (notificationListenerEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    if (!journalConsent) {
+                        Text(
+                            "برای فعال‌کردن دسترسی، ابتدا رضایت را روشن و تنظیمات را ذخیره کنید.",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                    OutlinedButton(
+                        onClick = { NotificationListenerAccess.openSettings(context) },
+                        enabled = journalConsent,
+                        modifier = Modifier.fillMaxWidth().testTag("settings_mt5_notification_access"),
+                    ) {
+                        Text(if (notificationListenerEnabled) "مدیریت دسترسی اعلان‌ها در Android" else "اعطای دسترسی اعلان‌ها در Android")
+                    }
+                }
+            }
+        }
+        if (showPermissionCenter) PermissionCenter()
+        if (error != null) Text(error!!, color = MaterialTheme.colorScheme.error)
+        if (searchQuery.isBlank()) {
+            Text(
+                "فونت فارسی: Vazirmatn • فونت لاتین: Inter • مجوز هر دو: SIL Open Font License 1.1",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
         Button(
             onClick = {
                 val offset = brokerOffset.toIntOrNull()
