@@ -1,11 +1,11 @@
 # Master Roadmap — Life & Trading Assistant
 
-> بازبینی دامنه و ترتیب اجرا: 2026-12-09؛ وضعیت همگام‌شده پس از PR #214  
+> بازبینی دامنه و ترتیب اجرا: 2026-12-09؛ وضعیت همگام‌شده پس از PR #216  
 > مرجع وضعیت اجرا: [STATUS.md](STATUS.md) · برد تسک‌ها: [PLAN.md](PLAN.md)
 
 ## وضعیت تحویل در main — 2026-12-09
 
-آخرین main: `cbfd63f9b88771c0c2268176602324200d351fff`؛ PRهای #211، #212 و #214 پس از #209 ادغام شدند. PR #214 شناسه حساب MT5 را روی معامله واردشده نگه می‌دارد و Close با حساب متفاوت را رد می‌کند؛ Room schema به v7 با migration 6→7 ارتقا یافته است. تمام Checkهای exact-head PR #214 و post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe branch cleanup روی main موفق شده‌اند. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
+آخرین main: `4b8487aa3e08906819da7e6ffd117f5f82cb1da4`؛ PRهای #215 و #216 پس از #214 ادغام شدند. PR #214 شناسه حساب MT5 را روی معامله واردشده نگه می‌دارد و Close با حساب متفاوت را رد می‌کند؛ Room schema به v7 با migration 6→7 ارتقا یافته است. PR #216 گزینه‌های ثبت معامله باز/خروج را در UI فقط برای DEAL نمایش می‌دهد و ORDER همچنان در صف review/edit/discard باقی می‌ماند. تمام Checkهای exact-head PR #216 و post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe branch cleanup روی main موفق شده‌اند. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
 
 ## 1. تعریف محصول و تصمیم پلتفرم
 
@@ -106,8 +106,8 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 ### PHASE E — MT5 Read-only Integration
 **شناسه:** NATIVE-10  
 **وضعیت:** pipeline Native پیاده‌سازی‌شده؛ Device QA باز  
-خروجی: NotificationListenerService، دو Gate رضایت، allowlist بسته‌ها، parser ساختاریافته، dedupe، Room inbox، review/edit/discard و import صریح. واردسازی معامله باز فقط از DEAL انجام می‌شود؛ شناسه حساب MT5 روی رکورد واردشده ذخیره می‌شود و Close ژورنال فقط برای DEAL با حجم کامل و حساب منطبق پذیرفته می‌شود.  
-خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. PR #186 بخش bounded pending queue و هشدار queue-full/storage failure را پیاده‌سازی کرده؛ PR #204 بازپخش خودکار پس از ۲۴ ساعت و dedupe را با تست پوشش داده است؛ PR #209 نوع DEAL و حجم کامل را برای Close enforce می‌کند؛ PR #212 ORDER را از مسیر open import رد می‌کند؛ PR #214 تطبیق account ticket را با Room migration 6→7 و backup round-trip اضافه می‌کند. اتصال مجدد واقعی Listener و Device QA هنوز شرط خروج‌اند. Partial close هنوز پشتیبانی نمی‌شود و در Pending باقی می‌ماند؛ رکوردهای دستی/قدیمیِ بدون account binding فقط با تأیید صریح کاربر قابل انتخاب‌اند.
+خروجی: NotificationListenerService، دو Gate رضایت، allowlist بسته‌ها، parser ساختاریافته، dedupe، Room inbox، review/edit/discard و import صریح. واردسازی معامله باز فقط از DEAL انجام می‌شود؛ شناسه حساب MT5 روی رکورد واردشده ذخیره می‌شود و Close ژورنال فقط برای DEAL با حجم کامل و حساب منطبق پذیرفته می‌شود. در UI نیز دکمه‌های «ثبت معامله باز» و «ثبت خروج» فقط برای DEAL نمایش داده می‌شوند؛ ORDER فقط قابل اصلاح/بررسی/حذف است.  
+خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. PR #186 بخش bounded pending queue و هشدار queue-full/storage failure را پیاده‌سازی کرده؛ PR #204 بازپخش خودکار پس از ۲۴ ساعت و dedupe را با تست پوشش داده است؛ PR #209 نوع DEAL و حجم کامل را برای Close enforce می‌کند؛ PR #212 ORDER را از مسیر open import رد می‌کند؛ PR #214 تطبیق account ticket را با Room migration 6→7 و backup round-trip اضافه می‌کند؛ PR #216 گزینه‌های journal import را برای ORDER از UI حذف می‌کند و تست‌های Compose مثبت/منفی دارد. اتصال مجدد واقعی Listener و Device QA هنوز شرط خروج‌اند. Partial close هنوز پشتیبانی نمی‌شود و در Pending باقی می‌ماند؛ رکوردهای دستی/قدیمیِ بدون account binding فقط با تأیید صریح کاربر قابل انتخاب‌اند.
 
 ### PHASE F — Backup, Restore & Data Portability
 **شناسه:** NATIVE-11  
