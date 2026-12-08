@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 — Native Preview workflow and Trading accessibility
+
+- Merged PR #181: immutable unsigned Native Debug preview publisher, exact-main/tag validation, Native safety/quality checks, artifact SHA-256/provenance and release-notes template.
+- Merged PR #178: Trading RTL/large-font regression now scrolls the outer container before asserting a lazy item; all exact-head checks and post-merge main CI/CodeQL passed.
+- No production-signed release or full-product Preview was published.
+
 ## 2026-12-08 — Native documentation and roadmap reconciliation
 
 - Replaced the oversized execution plan and accumulated session handoffs with a compact live task board; historical commits remain available in Git history.
