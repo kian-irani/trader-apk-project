@@ -3,8 +3,9 @@
 ## Unreleased — UX-02 registry-driven module picker
 
 - Replaced the three fixed Settings module switches with a searchable category-grouped picker generated from `AppModuleRegistry` metadata.
-- Enabling a dependent module activates its prerequisites; disabling a parent hides its transitive dependents while explicitly retaining their saved data.
-- Added Compose regression coverage for dependency activation, dependent hiding, data-preservation messaging and module-specific search. Exact-head Android CI, Roborazzi and CodeQL remain the acceptance gates.
+- Enabling a dependent module activates its prerequisites; disabling a parent removes dependent Navigation routes and sub-tabs while explicitly retaining their saved data.
+- Gated Today entry points, bottom navigation, Life tabs and Wellness tabs from the same enabled-module set; a route redirects to Today if its module is disabled while open. Today and Settings remain available so modules can be re-enabled.
+- Added Compose regression coverage for dependency activation, dependent route/tab hiding, data-preservation messaging and module-specific search. Exact-head Android CI, Roborazzi and CodeQL remain the acceptance gates.
 
 ## Unreleased — UX-01 shared Native spacing tokens
 

@@ -232,9 +232,9 @@ fun SettingsScreen(
                     added.joinToString("، ") { moduleTitle(it) }
             removed.isNotEmpty() ->
                 "با غیرفعال‌کردن " + moduleTitle(moduleId) +
-                    "، بخش‌های وابسته پنهان شدند: " +
+                    "، مسیرهای وابسته از بخش‌های اصلی برنامه پنهان شدند: " +
                     removed.joinToString("، ") { moduleTitle(it) } +
-                    ". داده‌های ثبت‌شده حذف نمی‌شوند."
+                    ". گزینه‌ها برای فعال‌سازی دوباره باقی می‌مانند و داده‌ها حذف نمی‌شوند."
             else -> null
         }
     }
@@ -378,7 +378,7 @@ fun SettingsScreen(
                 )
             }
             Text(
-                "غیرفعال‌کردن یک ماژول فقط آن بخش و وابسته‌هایش را پنهان می‌کند؛ داده‌های ثبت‌شده حذف نمی‌شوند.",
+                "ماژول‌های خاموش از مسیرها و تب‌های اصلی برنامه پنهان می‌شوند؛ گزینه‌های این فهرست برای فعال‌سازی دوباره باقی می‌مانند و داده‌های ثبت‌شده حذف نمی‌شوند.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall,
             )
