@@ -103,13 +103,18 @@ fun LifeScreen(
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
     ) { granted -> notificationsGranted = granted }
-    val healthStatus = remember {
-        runCatching {
-            HealthConnectClient.getSdkStatus(context, "com.google.android.apps.healthdata")
-        }.getOrDefault(HealthConnectClient.SDK_UNAVAILABLE)
+    val sleepModuleEnabled = "sleep" in enabledModules
+    val healthStatus = remember(sleepModuleEnabled) {
+        if (sleepModuleEnabled) {
+            runCatching {
+                HealthConnectClient.getSdkStatus(context, "com.google.android.apps.healthdata")
+            }.getOrDefault(HealthConnectClient.SDK_UNAVAILABLE)
+        } else {
+            HealthConnectClient.SDK_UNAVAILABLE
+        }
     }
-    val healthClient = remember(healthStatus) {
-        if (healthStatus == HealthConnectClient.SDK_AVAILABLE) {
+    val healthClient = remember(healthStatus, sleepModuleEnabled) {
+        if (sleepModuleEnabled && healthStatus == HealthConnectClient.SDK_AVAILABLE) {
             runCatching { HealthConnectClient.getOrCreate(context) }.getOrNull()
         } else null
     }
