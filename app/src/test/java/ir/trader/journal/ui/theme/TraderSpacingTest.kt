@@ -10,6 +10,7 @@ class TraderSpacingTest {
         val tokens = listOf(
             TraderSpacing.xxs,
             TraderSpacing.xs,
+            TraderSpacing.compact,
             TraderSpacing.sm,
             TraderSpacing.md,
             TraderSpacing.lg,
@@ -19,7 +20,7 @@ class TraderSpacingTest {
         )
         val values = tokens.map { it.value }
 
-        assertEquals(listOf(2f, 4f, 8f, 12f, 16f, 20f, 24f, 32f), values)
+        assertEquals(listOf(2f, 4f, 6f, 8f, 12f, 16f, 20f, 24f, 32f), values)
         assertTrue(values.zipWithNext().all { (left, right) -> left < right })
     }
 }
