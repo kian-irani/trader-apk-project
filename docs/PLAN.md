@@ -60,17 +60,17 @@
 
 ### P0 — کیفیت و انتشار
 
-- [ ] **CI-01 — بستن PR #179: Native Preview publisher**
+- [x] **CI-01 — Native Preview publisher hardening**
   - Scope: بررسی نهایی Workflow انتشار Debug Preview بدون امضای تولیدی.
   - پذیرش: محدود به tagهای `vX.Y.Z-preview.N`؛ Tag دقیقاً روی HEAD جاری main؛ Checkهای main موفق؛ اعتبارسنجی Wrapper/SDK/Room/Native safety؛ APK، SHA-256، SHA و Run metadata ثبت‌شده؛ هر انتشار immutable.
-  - وضعیت فعلی: Android CI، Dependency Review، Documentation Link Check و Artwork روی PR head موفق‌اند؛ CodeQL در آخرین مشاهده در حال اجرا بود.
+  - نتیجه: پیاده‌سازی workflow، validator و release-notes template در PR #181 ادغام شد؛ head `389a19332da8f5f4803ef67aeffd187fc703bc61` تمام Checkها را پاس کرد. Merge SHA: `3b006eea20df654e5209beb713e7d733c762ede0`. Post-merge main Android CI `48051405629`، CodeQL `48051405663` و Documentation Link Check `48051405493` همگی PASS هستند. هنوز Preview tag منتشر نشده؛ انتشار واقعی تا عبور از NATIVE-15/Device QA مسدود است.
   - ممنوع: معرفی Preview به‌عنوان Release تولیدی یا اپ کامل.
 
 - [x] **QA-01 — رفع شکست PR #178 بدون تضعیف تست**
   - شاهد: Run `48045732333`، Job `147406289731`، Step 11؛ `testDebugUnitTest` با ۲۰۰ تست، ۱ شکست و ۱ skipped.
   - خطا: `TradingAccessibilityRegressionTest`، خط ۶۴؛ Assertion یافتن متن کارت `XAUUSD • خرید` شکست خورده است. تنظیم RTL در CompositionLocal صریح است؛ بنابراین فرضیه قبلیِ صرفاً RTL نبودن محیط تست، علت اثبات‌شده نیست.
   - اقدام: بررسی semantics و ساختار nested scroll/LazyColumn، fixture معامله و متن واقعی UI؛ بازتولید تست حداقلی؛ اصلاح علت و افزودن Regression Test.
-  - نتیجه: افزودن testTag به LazyColumn و اسکرول کانتینر بیرونی پیش از assert؛ PR #178 روی head `fd64f695e2745884a61f1c1d16fa9fc2accf44be` با Android CI `48048649230`، CodeQL `48048649240`، Dependency Review `48048649237`، Docs `48048649218` و Artwork `48048649259` موفق و سپس با merge SHA `98d51cc31821ec4045e29357ad16b5076ecac0a8` ادغام شد. Main CI/CodeQL پس از ادغام در حال اجرا هستند.
+  - نتیجه: افزودن testTag به LazyColumn و اسکرول کانتینر بیرونی پیش از assert؛ PR #178 روی head `fd64f695e2745884a61f1c1d16fa9fc2accf44be` با Android CI `48048649230`، CodeQL `48048649240`، Dependency Review `48048649237`، Docs `48048649218` و Artwork `48048649259` موفق و سپس با merge SHA `98d51cc31821ec4045e29357ad16b5076ecac0a8` ادغام شد. Post-merge main CI `48049541320` و CodeQL `48049541305` نیز PASS شدند.
 
 - [ ] **CI-02 — تعیین تکلیف PRهای Dependabot قدیمی**
   - PRهای باز: #78 تا #88 و #81 (جزئیات دقیق در STATUS).
@@ -183,9 +183,9 @@ Issueهای #53 و #29 (PWA)، #2 (Legacy WebView baseline) و #30 (مهاجرت
 
 | PR | موضوع | وضعیت/اقدام |
 |---|---|---|
-| #180 | ممیزی و همگام‌سازی مستندات Native | Branch بر مبنای main قبلی و پس از PR #178 stale شده؛ تغییرات مستندات باید روی main تأییدشده جدید بازسازی شوند |
-| #179 | Native Preview workflow | همه پنج Check روی head `491e16db893d9c06008bdfe96a7a818ebd4d27a2` PASS؛ پس از ادغام #178 شاخه behind/non-mergeable است و باید روی main جدید بازسازی و دوباره CI شود |
-| #178 | Trading RTL/Font Scale test | Merged به main با `98d51cc31821ec4045e29357ad16b5076ecac0a8`؛ پنج Check روی exact head موفق |
+| #182 | ممیزی و همگام‌سازی کامل مستندات Native | شاخه جدید بر مبنای main `3b006eea`؛ PR بعد از انتقال نهایی مستندات ساخته می‌شود |\n| #181 | Native Preview workflow | Merged با SHA `3b006eea20df654e5209beb713e7d733c762ede0`؛ شش Check و post-merge main CI/CodeQL/Docs PASS |\n| #180 | ممیزی مستندات قدیمی | شاخه stale؛ پس از ایجاد PR #182 بسته می‌شود |
+| #179 | Native Preview workflow | Closed as superseded by PR #181؛ تغییرات release workflow روی main جدید ادغام شدند |
+| #178 | Trading RTL/Font Scale test | Merged به main با `98d51cc31821ec4045e29357ad16b5076ecac0a8`؛ پنج Check و post-merge CI/CodeQL موفق |
 | #81 | setup-java 5→6 | Base قدیمی؛ rebase و سازگاری بررسی شود |
 | #78–#80, #82–#85 | GitHub Actions / Gradle upgrades | Base قدیمی یا غیرقابل Merge؛ بررسی گروهی و کنترل‌شده |
 | #86 | Robolectric 4.16.1→4.18.1 | Base قدیمی؛ تست سازگاری لازم |
@@ -230,5 +230,5 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 ## 10. Handoff
 
 - نقطه شروع: [STATUS.md](STATUS.md) و آخرین main/PR/Actions.
-- DOC-01 تا DOC-03 در PR #180 پیاده‌سازی شده‌اند؛ پس از عبور exact-head CI ادغام شوند. هم‌زمان QA-01 در PR #178 و CI-01 در PR #179 روی مسیرهای مستقل پیگیری شوند.
+- DOC-01 تا DOC-03 در شاخه `docs/native-project-reconciliation-mainline-20261208` بازسازی شده‌اند؛ پس از ساخت PR #182 و عبور exact-head CI ادغام شوند. QA-01 و CI-01 تکمیل و روی main تأیید شده‌اند.
 - نیاز به مالک: فعال‌سازی Branch protection و انجام تست‌های فیزیکی Android/MT5/Backup.
