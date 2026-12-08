@@ -47,9 +47,10 @@ SHA کد Native تأییدشده: `b8f77b911e853a5285872aca42483b8421298509`
 
 | Workflow | Run | نتیجه | پوشش مشاهده‌شده |
 |---|---:|---|---|
-| Android CI | [48055310862](https://github.com/kian-irani/trader-apk-project/actions/runs/48055310862) | PASS | Android Debug + Room schema و Legacy JS regression + workflow lint |
-| CodeQL | [48055310945](https://github.com/kian-irani/trader-apk-project/actions/runs/48055310945) | PASS | Java/Kotlin و JavaScript/TypeScript |
-| Safe topic branch cleanup | [48055310843](https://github.com/kian-irani/trader-apk-project/actions/runs/48055310843) | PASS | اجرای Workflow پاک‌سازی امن پس از push به main |
+| Android CI | [48079356351](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356351) | PASS | Android Debug + Room schema، unit tests، Android lint، assembleDebug و Legacy regression/workflow lint روی SHA `95de29d` |
+| CodeQL | [48079356369](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356369) | PASS | تحلیل Java/Kotlin و JavaScript/TypeScript روی SHA `95de29d` |
+| Documentation link check | [48079356452](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356452) | PASS | لینک‌های مستندات روی SHA `95de29d` |
+| Safe topic branch cleanup | [48079356334](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356334) | PASS | پاک‌سازی امن پس از push به main روی SHA `95de29d` |
 
 در Android CI روی SHA کد `b8f77b9` و سپس main مستنداتی `95de29d`، validate Room، Native privacy، Native-only runtime، Native security/quality، unit tests، Android lint، assembleDebug و Legacy regression/workflow lint موفق بوده‌اند. هر دو Job CodeQL روی هر دو SHA موفق‌اند. Checkهای PR #186 روی head `58f4ac7111e9bdee25feb59c58a74200cfb71c16` شامل Dependency Review، Documentation link check و Artwork export نیز موفق بوده‌اند (Runs: [48076907055](https://github.com/kian-irani/trader-apk-project/actions/runs/48076907055)، [48076906903](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906903)، [48076906782](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906782)).
 
