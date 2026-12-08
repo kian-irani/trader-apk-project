@@ -1,8 +1,8 @@
 ## Current validation state — 2026-12-08
 
 - Canonical main: `c3843043069e80db691628ac4a748e21ef954d5f` (PR #150 merged).
-- PR #150 exact-head Android Debug + Room schema, Java/Kotlin analysis, JavaScript/TypeScript analysis, legacy regression and local-links checks were still running at last poll; local-links and legacy regression had passed. Do not treat in-progress checks as PASS.
-- Post-merge main CI for the PR #150 merge SHA was also in progress. Recheck exact-main runs before another integration or release claim.
+- PR #150 exact-head checks all passed: Android Debug + Room schema, Java/Kotlin and JavaScript/TypeScript analysis, legacy regression/workflow lint, CodeQL, Dependency Review, render and local-links.
+- Post-merge main Android Debug + Room schema remains in progress; Java/Kotlin and JavaScript/TypeScript analysis, legacy regression and local-links have passed. Recheck the remaining main run before another integration or release claim.
 - PR #150 adds an AtomicFile-backed pre-restore snapshot and startup rollback; external backup files remain passphrase-encrypted. Physical-device interruption testing and migration/corruption/large-data validation remain open.
 - No production-signed release, Play Store release or physical-device QA is claimed.
 
