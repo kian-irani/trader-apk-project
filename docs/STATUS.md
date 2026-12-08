@@ -25,10 +25,10 @@
 | Milestone | Status | Evidence / boundary |
 |---|---|---|
 | NATIVE-01…09 | DONE / integrated | NATIVE-09 merged through PR #75 |
-| NATIVE-10 | PARTIAL — PRs #127, #130, #136 and #139 merged | Listener, independent consent gates, structured inbox, review/edit/discard, history and user-confirmed trade import integrated; Robolectric permission/consent lifecycle tests pass; system E2E and physical-device QA remain open |
-| NATIVE-11 | PARTIAL — PRs #131–#137, #146, #147 and #150 merged | Encrypted Room/DataStore backup, SAF, preview/confirmation, Settings wiring, runtime compensation and durable process-death recovery integrated; exact-head CI passed; physical-device recovery and migration acceptance remain |
+| NATIVE-10 | PARTIAL — PRs #127, #130, #136 and #139 merged; #157 in CI | Listener, independent consent gates, structured inbox, review/edit/discard, history and user-confirmed trade import integrated; reviewed-history cleanup is in PR #157; system E2E and physical-device QA remain open |
+| NATIVE-11 | PARTIAL — PRs #131–#137, #146, #147, #150 and #154 merged | Encrypted Room/DataStore backup, SAF, preview/confirmation, Settings wiring, runtime compensation, process-death recovery and automated migration/corruption/large-data tests integrated; physical-device recovery QA remains |
 | NATIVE-12 | PARTIAL — PRs #116, #141 and #144 merged | Trading + life/wellness/finance reports and Compose coverage integrated; account/currency normalization and final QA remain open |
-| NATIVE-13 | OPEN | Security, accessibility, performance and device QA |
+| NATIVE-13 | PARTIAL — PR #145 merged | MT5 consent/source filtering and local-only safety guardrails integrated; full security, accessibility, performance and device QA remain |
 | NATIVE-14 | PARTIAL — PR #156 merged | Legacy Android WebView Activity, JavaScript bridge, old listener/alarm classes and APK asset packaging removed; NativeMainActivity is sole entry point. Device smoke QA and parity acceptance remain |
 | NATIVE-15 | OPEN | Native RC and verified release process |
 
