@@ -69,7 +69,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 | Home / Today | خلاصه روز، اقدام بعدی، پیشرفت، هشدارهای مهم و دسترسی سریع |
 | Planner / Calendar | برنامه روز/هفته، وظایف، رویدادها، تکرار و زمان‌بندی |
 | Routines / Habits | فعالیت‌های تکرارشونده، وضعیت Done/Skip/Snooze و تاریخچه |
-| Sleep / Wellness | ورود خواب از Health Connect با رضایت و فقط‌خواندنی، ورزش، آب و تغذیه اختیاری |
+| Sleep / Wellness | ثبت دستی خواب محلی فعال؛ Health Connect read-only import برنامه‌ریزی‌شده و هنوز پیاده‌سازی نشده؛ ورزش، آب و تغذیه اختیاری |
 | Study / Focus | جلسه تمرکز، مطالعه و تاریخچه |
 | Personal / Finance | وظایف، قرارها، رویدادها، هزینه و گزارش |
 | Trading | پلن معاملاتی، چک‌لیست، ژورنال دستی، مدیریت ریسک و معیارهای R |
@@ -93,8 +93,8 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 
 ### PHASE C — Life Core
 **شناسه:** NATIVE-05/06/07/08 و UX-04/06  
-**وضعیت:** قابلیت‌های پایه Native ادغام‌شده؛ پذیرش UX و دستگاه باز  
-خروجی: Today، Planner، Calendar، Checklist، Routine، Sleep، Habits، Wellness، Focus، Tasks، Events و Finance.  
+**وضعیت:** قابلیت‌های پایه Native ادغام‌شده؛ Health Connect sleep import در سورس فعلی پیاده‌سازی نشده؛ پذیرش UX و دستگاه باز  
+خروجی: Today، Planner، Calendar، Checklist، Routine، ثبت خواب محلی، Habits، Wellness، Focus، Tasks، Events و Finance؛ Health Connect import فقط پس از تکمیل NATIVE-06.5.  
 خروج: چرخه کامل برنامه‌ریزی/یادآوری/اقدام/ثبت، persistence، timezone، backup و UX بدون placeholder.
 
 ### PHASE D — Trading Journal & Risk
