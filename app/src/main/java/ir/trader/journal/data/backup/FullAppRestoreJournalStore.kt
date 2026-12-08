@@ -110,6 +110,7 @@ class EncryptedFileFullAppRestoreJournalStore(
                 StandardCopyOption.ATOMIC_MOVE,
                 StandardCopyOption.REPLACE_EXISTING,
             )
+            Unit
         } finally {
             if (temporary.exists()) temporary.delete()
         }
