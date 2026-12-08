@@ -51,7 +51,7 @@ class Mt5NotificationCaptureCoordinatorTest {
         val coordinator = coordinator(
             androidGrant = { androidChecks++; false },
             consent = { consentChecks++; true },
-            persist = { _, _, _ -> writes++; true },
+            persist = { _, _, _ -> writes++; Mt5NotificationCaptureOutcome.CAPTURED },
         )
 
         val captured = coordinator.capture(
@@ -75,7 +75,7 @@ class Mt5NotificationCaptureCoordinatorTest {
         val coordinator = coordinator(
             androidGrant = { true },
             consent = { false },
-            persist = { _, _, _ -> writes++; true },
+            persist = { _, _, _ -> writes++; Mt5NotificationCaptureOutcome.CAPTURED },
         )
 
         val captured = coordinator.capture(
@@ -97,7 +97,7 @@ class Mt5NotificationCaptureCoordinatorTest {
         val coordinator = coordinator(
             androidGrant = { ++androidChecks == 1 },
             consent = { true },
-            persist = { _, _, _ -> writes++; true },
+            persist = { _, _, _ -> writes++; Mt5NotificationCaptureOutcome.CAPTURED },
         )
 
         val captured = coordinator.capture(
@@ -119,7 +119,7 @@ class Mt5NotificationCaptureCoordinatorTest {
         val coordinator = coordinator(
             androidGrant = { true },
             consent = { ++consentChecks == 1 },
-            persist = { _, _, _ -> writes++; true },
+            persist = { _, _, _ -> writes++; Mt5NotificationCaptureOutcome.CAPTURED },
         )
 
         val captured = coordinator.capture(
@@ -140,7 +140,7 @@ class Mt5NotificationCaptureCoordinatorTest {
         val coordinator = coordinator(
             androidGrant = { true },
             consent = { true },
-            persist = { _, _, _ -> writes++; true },
+            persist = { _, _, _ -> writes++; Mt5NotificationCaptureOutcome.CAPTURED },
         )
 
         val malformed = coordinator.capture(
@@ -244,7 +244,7 @@ class Mt5NotificationCaptureCoordinatorTest {
         val coordinator = coordinator(
             androidGrant = { true },
             consent = { true },
-            persist = { _, _, _ -> writes++; true },
+            persist = { _, _, _ -> writes++; Mt5NotificationCaptureOutcome.CAPTURED },
         )
 
         val blankKey = coordinator.capture(
