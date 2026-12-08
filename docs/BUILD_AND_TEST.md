@@ -1,10 +1,12 @@
-## Current validation state — 2026-12-07 23:27 Asia/Tehran
+## Current validation state — 2026-12-08
 
-- Canonical main: `454839e6b60556f60fa87f9de412a1465a63c912`, after PR #121.
-- Exact-main CI, CodeQL and Documentation Link Check passed: [47899330790](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330790), [47899330887](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330887), [47899330768](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330768).
-- PR #120 exact head `c7da1c9908902f3320c9ae0186eb3f44a53dd3f6`: Android CI, CodeQL, artwork and docs workflows are queued; no result is PASS until completed on this exact SHA.
-- PR #123 exact head `bb2c222ae30ad05c90276eb9c487029d62856bcb`: several workflows concluded `startup_failure` with zero jobs/check-runs. This is an Actions startup/infrastructure classification; source failure is not established. Confirm all required checks on the latest head after Actions recovers.
-- Keep queued, skipped, startup-failed and stale-SHA checks distinct from PASS. No Native public preview, production-signed release, Play Store release or physical-device QA is claimed.
+- Canonical main: `d4e180786e59674705822520a671223f0f770629` (PR #156 merged).
+- PR #156 exact-head Android Debug + Room schema, Kotlin/Java and JavaScript/TypeScript analysis, CodeQL, legacy regression/workflow lint, dependency review, render and local-links passed. It removes the Android WebView Activity/bridge, legacy listener/alarm classes and APK web asset mirror.
+- PR #154 exact-head Android unit tests, lint, Debug APK, Room schema, CodeQL, dependency review, render and local-links passed; it adds a 1,500-trade/300-reminder full backup round-trip regression.
+- Post-merge main Android Debug + Room schema and CodeQL for PR #156 are still running; JavaScript/TypeScript, legacy regression and local-links have passed.
+- PR #157 reviewed-history cleanup exact-head Android build/tests and Kotlin analysis are in progress; render, legacy regression, local-links, JavaScript/TypeScript and dependency review have passed.
+- PR #150 restore-journal exact-head and post-merge main CI passed. Backup migration/corruption/wrong-password/process-death/large-data automation is covered; physical-device recovery and MT5 lifecycle smoke tests remain open.
+- No production-signed release, Play Store release or physical-device QA is claimed. Current published preview remains limited Wellness-only unsigned Debug APK.
 
 ## Root-cause-first failure protocol
 
@@ -40,7 +42,7 @@ The dedicated record/commit/verify workflow commits generated PNGs only on its r
 
 **Current main toolchain (NATIVE-02 Done):** JDK 17, Gradle Wrapper 8.14.8, AGP 8.13.0, Kotlin 2.3.0, Compose Compiler Plugin 2.3.0, Compose BOM 2026.06.01 (Compose 1.11.4 line), Activity Compose 1.13.0, Navigation Compose 2.9.8, compileSdk 36, targetSdk 36 and minSdk 26. Wrapper distribution SHA-256: `94da89692fc3ca6d2d0ce6bb48548762ea0f1897ba444286f5c7f3759c7af651`. CI executes `./gradlew`. Compose 1.12.0+ requires compileSdk 37 and AGP 9.2+, so the 1.11.4 line remains pinned.
 
-**Current Native runtime:** `NativeMainActivity` is the Compose launcher and legacy `MainActivity` is non-exported. Compose screens cover onboarding/settings, Today/Planner/Checklist, Sleep/Habits/Reminders and Wellness. Trading and Reports remain placeholders; the full Native product is not complete. Legacy assets remain until NATIVE-14.
+**Current Native runtime:** `NativeMainActivity` is the sole Android launcher. PR #156 removed the legacy WebView Activity, JavaScript bridge, old listener/alarm classes and web asset mirror from the APK. Compose screens include onboarding/settings, Today/Planner/Checklist, Sleep/Habits/Reminders, Wellness, Trading, Reports and Backup/Restore. NATIVE-10 lifecycle/device QA, NATIVE-11 physical-device recovery, NATIVE-12 account/currency normalization, NATIVE-13 accessibility/performance, NATIVE-14 device smoke/parity and NATIVE-15 release gates remain open.
 
 **Historical PR #42 candidate (closed unmerged; reference only):** HEAD dedd408e2b0729a8bf6ee27217f6294cafa9334e; Kotlin plugin 2.3.0, AGP 8.13.0, compileSdk 36, targetSdk 34, minSdk 26. It has seven JVM/JUnit test files and Android CI runs testDebugUnitTest before assembleDebug. Its JavaScript workflow adds trade.js, bringing the Node suite count to eleven. The branch remains WebView-backed and does not use Compose.
 - JavaScript Tests #47655950214 — PASS
