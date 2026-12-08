@@ -237,6 +237,57 @@ class Mt5NotificationInboxRepositoryTest {
         }
     }
 
+    @Test
+    fun captureRejectsBlankDeduplicationKeyAndInvalidCaptureTimestamp() = runBlocking {
+        val database = newDatabase()
+        try {
+            val repository = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
+            val event = Mt5NotificationParser.parse(
+                "'123456': deal #992 buy 0.10 XAUUSD at 2650.50",
+                1_800_000_000_000L,
+            )!!
+
+            assertEquals(Mt5NotificationCaptureOutcome.REJECTED, repository.capture(" ", event, 1_800_000_000_010L))
+            assertEquals(Mt5NotificationCaptureOutcome.REJECTED, repository.capture("valid-key", event, 0L))
+            assertEquals(Mt5NotificationCaptureOutcome.REJECTED, repository.capture("valid-key", event, -1L))
+            assertTrue(repository.observePending().first().isEmpty())
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun invalidTradeGeometryAndMetadataCannotCloseOrMutatePendingReview() = runBlocking {
+        val database = newDatabase()
+        try {
+            val repository = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
+            val original = Mt5NotificationParser.parse(
+                "'123456': deal #993 buy 0.10 XAUUSD at 2650.50 sl: 2640.00 tp: 2670.00",
+                1_800_000_000_000L,
+            )!!
+            assertEquals(
+                Mt5NotificationCaptureOutcome.CAPTURED,
+                repository.capture("notification-key-geometry", original, 1_800_000_000_010L),
+            )
+            val pendingId = repository.observePending().first().single().id
+
+            assertFalse(repository.editPending(pendingId, original.copy(stopLoss = 2660.0)))
+            assertFalse(repository.editPending(pendingId, original.copy(takeProfit = 2640.0)))
+            assertFalse(repository.editPending(pendingId, original.copy(accountTicket = "not-a-ticket")))
+            assertFalse(repository.editPending(pendingId, original.copy(profitCurrency = "USDT")))
+
+            val unchanged = repository.observePending().first().single()
+            assertEquals("993", unchanged.referenceTicket)
+            assertEquals("XAUUSD", unchanged.symbol)
+            assertEquals(2650.50, unchanged.price, 0.000001)
+            assertEquals(2640.00, unchanged.stopLoss!!, 0.000001)
+            assertEquals(2670.00, unchanged.takeProfit!!, 0.000001)
+            assertFalse(unchanged.reviewed)
+        } finally {
+            database.close()
+        }
+    }
+
     private fun newDatabase() = Room.inMemoryDatabaseBuilder(
         RuntimeEnvironment.getApplication(),
         TraderDatabase::class.java,
