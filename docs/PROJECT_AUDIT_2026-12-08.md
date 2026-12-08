@@ -83,3 +83,18 @@
 - Post-merge main CI `48049541320` و CodeQL `48049541305` در زمان این به‌روزرسانی هنوز در حال اجرا بودند.
 - PR #179 روی head `491e16db893d9c06008bdfe96a7a818ebd4d27a2` تمام پنج Check را پاس کرده، اما پس از پیشروی main به‌علت PR #178 شاخه آن behind/non-mergeable شده است. باید تغییرات release workflow و validator روی آخرین main بازسازی و دوباره اعتبارسنجی شوند.
 - PR #180 مستندات نیز بر مبنای main پیش از PR #178 ساخته شده و باید روی آخرین main تأییدشده بازسازی شود؛ تغییرات محتوایی آن حفظ می‌شوند.
+
+## بررسی تکمیلی راهنماها و سیاست‌های مخزن
+
+در دور دوم، `AGENTS.md`، Skill تحویل، Agent Operations، Master Project Instructions، Design System، Getting Started، FAQ، Troubleshooting، Building، User Guide، Contributing، Brand، Store Listing، Repository Profile و Repository Settings بررسی شدند.
+
+یافته‌ها و اصلاحات:
+- راهنمای Agent هنوز می‌گفت NotificationListener تا آینده غیرفعال بماند؛ این دستور با capture coordinator fail-closed و consent دوگانه فعلی ناسازگار بود. اکنون الزام دقیق «عدم Capture بدون هر دو Gate» جایگزین شده است؛ Device QA همچنان باز است.
+- Skill و Governance به `PROJECT_STATUS.md` اشاره می‌کردند؛ منبع زنده اکنون `STATUS.md` است و لینک‌ها اصلاح شدند.
+- دستورالعمل‌ها از WebView origins/Native bridge و PWA validation به مرزهای واقعی Native (imports، external intents/deep links و NotificationListener payloads) تغییر کردند.
+- Design System قدیمی Web/CSS و placeholderهای اولیه Native را به‌عنوان وضعیت جاری معرفی می‌کرد؛ سند با tokenهای Compose، paletteهای Light/Dark/AMOLED، Vazirmatn/Inter، TraderSpacing و QA ماتریس Native بازنویسی شد.
+- Brand Guide از رنگ سبز قدیمی `#76B900` استفاده می‌کرد؛ palette واقعی در `ui/theme/Color.kt` اکنون مرجع برند است.
+- FAQ، Troubleshooting، Getting Started و User Guide ادعا می‌کردند Native APK یا MT5 pipeline در دسترس نیست/غیرفعال است؛ وضعیت Preview محدود Wellness-only و MT5 opt-in با QA فیزیکی باز جایگزین شد.
+- Contributing هنوز دستورات Gradle سیستمی و checklist مبتنی بر WebView/PWA داشت؛ با فرمان‌های Wrapper و Gateهای Native بازنویسی شد.
+- Store listing و Repository Profile اکنون MT5 dual-consent و محدودیت Preview را صادقانه بیان می‌کنند. GitHub Pages صرفاً صفحه معرفی ثابت و مستقل است، نه کلاینت وب/PWA محصول.
+
