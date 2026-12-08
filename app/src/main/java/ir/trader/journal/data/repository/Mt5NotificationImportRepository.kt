@@ -62,17 +62,30 @@ class Mt5NotificationImportRepository(
             if (!trade.symbol.equals(event.symbol, ignoreCase = true)) return@withTransaction false
             if (event.price <= 0.0 || !event.price.isFinite()) return@withTransaction false
             if (event.postedAtEpochMillis < trade.openedAtEpochMillis) return@withTransaction false
-            if (trade.profitCurrencyCode != null && event.profitCurrency != null &&
-                !trade.profitCurrencyCode.equals(event.profitCurrency, ignoreCase = true)
-            ) return@withTransaction false
-
+            val currencyCompatible = when {
+                event.profit == null -> true
+                event.profitCurrency == null && trade.profitCurrencyCode == null -> true
+                event.profitCurrency == null -> false
+                trade.profitCurrencyCode == null -> true
+                else -> trade.profitCurrencyCode.equals(event.profitCurrency, ignoreCase = true)
+            }
             val closeNote = "MT5 close ticket ${event.referenceTicket}"
-            val notes = listOfNotNull(trade.notes?.takeIf(String::isNotBlank), closeNote).joinToString("\n")
+            val currencyWarning = if (event.profit != null && !currencyCompatible) {
+                "MT5 P/L not imported: notification currency ${event.profitCurrency ?: "unknown"} " +
+                    "does not match trade currency ${trade.profitCurrencyCode ?: "unknown"}"
+            } else {
+                null
+            }
+            val notes = listOfNotNull(
+                trade.notes?.takeIf(String::isNotBlank),
+                closeNote,
+                currencyWarning,
+            ).joinToString("\n")
             tradeDao.upsert(
                 trade.copy(
                     exitPrice = event.price,
                     closedAtEpochMillis = event.postedAtEpochMillis,
-                    profitLoss = event.profit ?: trade.profitLoss,
+                    profitLoss = if (currencyCompatible) event.profit ?: trade.profitLoss else trade.profitLoss,
                     profitCurrencyCode = trade.profitCurrencyCode ?: event.profitCurrency,
                     notes = notes,
                     updatedAtEpochMillis = System.currentTimeMillis(),
