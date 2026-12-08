@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -69,6 +71,43 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun AppNavigation(container: TraderAppContainer) {
+    var recoveryComplete by remember(container) { mutableStateOf(false) }
+    var recoveryFailure by remember(container) { mutableStateOf<String?>(null) }
+    var retryToken by remember { mutableStateOf(0) }
+
+    LaunchedEffect(container, retryToken) {
+        recoveryFailure = null
+        try {
+            container.fullAppBackupRepository.recoverPendingRestore()
+            recoveryComplete = true
+        } catch (error: Exception) {
+            recoveryFailure = error.message ?: "بازیابی داده‌های برنامه ناموفق بود."
+        }
+    }
+
+    if (!recoveryComplete) {
+        Column(
+            modifier = Modifier.fillMaxSize().padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            if (recoveryFailure == null) {
+                CircularProgressIndicator()
+                Text("در حال بررسی و بازیابی اطلاعات…")
+            } else {
+                Text("بازیابی امن اطلاعات کامل نشد.")
+                Text(recoveryFailure.orEmpty(), color = MaterialTheme.colorScheme.error)
+                Button(onClick = { retryToken += 1 }) { Text("تلاش دوباره") }
+            }
+        }
+        return
+    }
+
+    AppNavigationContent(container)
+}
+
+@Composable
+private fun AppNavigationContent(container: TraderAppContainer) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val current = AppDestination.fromRoute(backStackEntry?.destination?.route)
