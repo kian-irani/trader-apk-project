@@ -51,6 +51,23 @@ class Mt5NotificationImportRepositoryTest {
     }
 
     @Test
+    fun orderNotificationCannotBeImportedAsNewOpenTrade() = runBlocking {
+        val database = newDatabase()
+        try {
+            val inbox = database.mt5NotificationInboxDao()
+            inbox.insertIfNew(pendingEvent(id = "order-open", side = "BUY", eventKind = "ORDER"))
+            val repository = Mt5NotificationImportRepository(database)
+
+            assertNull(repository.importAsNewOpenTrade("order-open"))
+            assertTrue(database.tradeRecordDao().observeAll().first().isEmpty())
+            assertEquals(1, inbox.observePending().first().size)
+            assertEquals("PENDING", inbox.observeRecent(10).first().single().reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
     fun closeImportRequiresExplicitOpenTradeAndReviewsOnlyAfterUpdate() = runBlocking {
         val database = newDatabase()
         try {
