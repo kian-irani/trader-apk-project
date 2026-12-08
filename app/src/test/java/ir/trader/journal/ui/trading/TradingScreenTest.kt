@@ -124,10 +124,10 @@ class TradingScreenTest {
         }
 
         compose.onNodeWithText("پاک‌سازی تاریخچه").performClick()
-        compose.onNodeWithText(
-            "فقط رویدادهای بررسی‌شده حذف می‌شوند؛ اعلان‌های در انتظار بررسی باقی می‌مانند.",
-        ).fetchSemanticsNode()
+        compose.waitForIdle()
+        compose.onNodeWithText("پاک‌سازی تاریخچه اعلان‌ها").fetchSemanticsNode()
         compose.onNodeWithText("پاک‌سازی").performClick()
+        compose.waitForIdle()
         compose.runOnIdle { assertTrue(cleared) }
     }
 
