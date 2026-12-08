@@ -3,4 +3,6 @@
     <string name="app_name">Life &amp; Trading Assistant</string>
     <string name="theme_amoled">AMOLED black</string>
     <string name="daily_progress_description">Daily progress: %1$d percent</string>
+    <string name="restore_recovery_failed">The app could not safely finish recovering an interrupted restore. Your data has not been exposed to the app screens.</string>
+    <string name="restore_recovery_retry">Retry recovery</string>
 </resources>
