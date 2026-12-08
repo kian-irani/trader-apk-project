@@ -1,6 +1,6 @@
 # وضعیت پروژه — مرجع واحد جاری
 
- > آخرین بازبینی: 2026-12-08 (پس از ادغام PR #196؛ CI پس از merge در حال اجرا)  
+  > آخرین بازبینی: 2026-12-08 (PR #196 ادغام شده؛ CI دقیق PRهای #198 و #199 موفق)  
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
 > آخرین main: `33b6ad35c00f7608c89858ce3a37d71cafb7ba5c` (PR #195 و #196 ادغام شدند؛ post-merge CI در حال اجراست)  
@@ -77,7 +77,9 @@ SHA کد Native تأییدشده پیشین: `b8f77b911e853a5285872aca42483b8421
 
 ### PRهای باز
 
-- [#197](https://github.com/kian-irani/trader-apk-project/pull/197) — همگام‌سازی PLAN/ROADMAP/STATUS با ادغام PR #195؛ پس از ادغام PR #196 باید با آخرین main بازپایه‌گذاری/به‌روزرسانی و CI نهایی شود.
+- [#198](https://github.com/kian-irani/trader-apk-project/pull/198) — همگام‌سازی PLAN/ROADMAP/STATUS پس از ادغام PR #196؛ CI دقیق head موفق است.
+- [#199](https://github.com/kian-irani/trader-apk-project/pull/199) — جلوگیری از overwrite شدن ویرایش‌های دستی در import مجدد Health Connect؛ CI دقیق head موفق است.
+- [#197](https://github.com/kian-irani/trader-apk-project/pull/197) بسته و superseded شد؛ نباید ادغام شود.
 - PR #195 و #196 ادغام شدند و دیگر PR باز محسوب نمی‌شوند.
 - PR #192 بسته شد چون پس از merge شدن PR #191 شاخه‌اش stale شد؛ همان تغییر تستی بدون تغییر در PR #193 منتقل و ادغام شد.
 - ۱۱ مورد Dependabot از #78 تا #88 هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
@@ -122,7 +124,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 ## نقطه ادامه
 
-1. بررسی CI پس از ادغام PR #196 روی main SHA `33b6ad3` و تکمیل بازپایه‌گذاری PR مستندات.
+1. ادغام PR #198 و سپس PR #199 پس از موفقیت CI exact-head؛ پس از ادغام، SHA و CI جدید main را ثبت کن.
 2. افزودن structured Health Connect provenance و zone offsets به Room با migration سازگار، idempotent import و حفظ رکوردهای دستی؛ سپس backup/restore و Device QA.
 3. ادامه reconnect/replay و Device QA برای NATIVE-10.6 / Issue #49؛ PR #193 پوشش تستی اعتبارسنجی ورودی را اضافه کرد و CI exact-head آن PASS شد.
 4. ادامه UX-00…UX-07 و NATIVE-10.5، NATIVE-11.5، NATIVE-12.4 و NATIVE-13/14 با مالکیت فایل/ماژول مستقل.
