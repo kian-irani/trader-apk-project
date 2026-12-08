@@ -8,6 +8,7 @@ import ir.trader.journal.data.repository.Mt5NotificationInboxRepository
 import ir.trader.journal.data.settings.AppSettingsRepository
 import ir.trader.journal.domain.trading.Mt5NotificationParser
 import ir.trader.journal.domain.trading.Mt5NotificationCapturePolicy
+import ir.trader.journal.domain.trading.Mt5NotificationSourceFilter
 import ir.trader.journal.platform.NotificationListenerAccess
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
@@ -50,6 +51,7 @@ class Mt5NotificationListenerService : NotificationListenerService() {
     }
 
     private fun capture(sbn: StatusBarNotification) {
+        if (!Mt5NotificationSourceFilter.accepts(sbn.packageName)) return
         serviceScope.launch {
             try {
                 // Check both independent gates before inspecting notification content.
