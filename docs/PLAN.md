@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-08 (پس از ادغام PRهای #201، #203، #204، #205 و #206؛ post-merge CI روی main SHA جاری PASS)  
+> آخرین بازبینی: 2026-12-08 (پس از ادغام PRهای #201، #203، #204، #205، #206 و #207؛ Documentation Link Check و Safe Cleanup روی main PASS، Android CI و CodeQL در حال اجرا)  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -136,11 +136,12 @@
   - نتیجه: PR #183 تست‌های Compose برای SL نامعتبر BUY، TP نامعتبر SELL، معامله باز بدون SL/TP و P/L بدون Exit را اضافه کرد؛ هر دو تست UI و عدم ذخیره در callback را بررسی می‌کنند. PR #183 ادغام شد و Android CI روی main جدید PASS است.
 
 - [ ] **NATIVE-10.6 — تکمیل قابلیت اطمینان صف MT5 و چرخهٔ بازیابی**
-  - شاهد Issue #49: allowlist دقیق، consent coordinator، digest dedupe و Room inbox پیاده‌سازی شده‌اند؛ رفتار queue-full/storage failure و Device reconnect هنوز باید اثبات شود.
+  - شاهد Issue #49: allowlist دقیق، consent coordinator، digest dedupe و Room inbox در main ادغام شده‌اند.
   - Scope: نتیجه capture/persist به‌صورت قابل مشاهده و قابل بازیابی مدیریت شود؛ رویداد pending هرگز بی‌صدا حذف یا به معامله نهایی تبدیل نشود.
-  - پذیرش: queue cap، database error، duplicate/reconnect، payload malformed و ambiguous close تست شوند؛ خطاها بدون افشای متن خام اعلان گزارش شوند.
-  - فایل‌ها: MT5 capture coordinator، Inbox repository/DAO، UI state و تست‌ها.
-  - Validation: تست ظرفیت، persistence failure، reconnect، replay و دستگاه واقعی.
+  - انجام‌شده: PR #186 سقف ۵۰۰ رویداد pending، جلوگیری از حذف بی‌صدای رویدادهای pending، آزادشدن ظرفیت پس از review، نتیجه‌های صریح duplicate/queue-full و warning پایدار جدا از Room برای queue-full/storage failure را پیاده‌سازی و تست کرد. PR #204 replay همان اعلان پس از ۲۴ ساعت را با یک رویداد منطقی و dedupe تأیید کرد.
+  - پذیرش باقیمانده: malformed/grouped/unsupported notification، ambiguous close و چند پوزیشن هم‌زمان، خطای واقعی DB و بازیابی Listener روی دستگاه؛ بدون افشای متن خام اعلان.
+  - فایل‌ها: MT5 capture coordinator، Inbox repository/DAO، warning state، UI state و تست‌ها.
+  - Validation خودکار: تست ظرفیت، عدم eviction، آزادشدن ظرفیت، warning persistence/dismissal، propagation خطای persistence و replay ۲۴ ساعته؛ Device QA فیزیکی همچنان لازم است.
 
 
 - [ ] **NATIVE-10.5 — MT5 listener lifecycle روی گوشی واقعی**
@@ -172,7 +173,7 @@
 
 - [ ] **GIT-06 — Branch inventory تازه و پاک‌سازی امن**
   - پذیرش: هر Branch با PR باز و Diff فایل‌به‌فایل مقایسه شود؛ فقط Branch بدون PR باز، محافظت‌نشده و بدون Commit/File diff منحصربه‌فرد حذف شود؛ ancestry divergence ناشی از squash به‌تنهایی دلیل حذف/ادغام نیست.
-  - نتیجه ممیزی: Safe cleanup run `48122504974` موفق؛ `Deleted 0; preserved 110`. همه شاخه‌های باقی‌مانده diff/Commit منحصربه‌فرد یا PR باز دارند؛ شاخه‌های diverged عمداً حفظ شده‌اند. شاخه `chore/disable-dependabot-automation` نیز حذف نشد چون یک تغییر منحصربه‌فرد برای حذف `.github/dependabot.yml` دارد.
+  - نتیجه ممیزی: Safe cleanup run `48128452407` موفق؛ `Deleted 0; preserved 111`. همه شاخه‌های باقی‌مانده diff/Commit منحصربه‌فرد یا PR باز دارند؛ شاخه‌های diverged عمداً حفظ شده‌اند. شاخه `chore/disable-dependabot-automation` نیز حذف نشد چون یک تغییر منحصربه‌فرد برای حذف `.github/dependabot.yml` دارد.
   - وضعیت: بررسی و اجرای پاک‌سازی امن انجام شد؛ بازبینی انسانی و تصمیم درباره شاخه‌های قدیمی diverged همچنان لازم است.
 
 ## 5. GitHub Issue tracker alignment
