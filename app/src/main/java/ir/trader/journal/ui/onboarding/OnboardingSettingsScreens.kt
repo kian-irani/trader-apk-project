@@ -442,11 +442,7 @@ fun SettingsScreen(
                             themeMode = theme,
                             primarySymbol = symbol,
                             brokerUtcOffsetHours = offset,
-                            enabledModules = buildSet {
-                                if (planner) add("planner")
-                                if (sleep) add("sleep")
-                                if (trading) add("trading")
-                            },
+                            enabledModules = enabledModules,
                             notificationsEnabled = notifications,
                             autoJournalEnabled = journalConsent,
                         ),
@@ -563,8 +559,8 @@ private fun ChoiceRow(
 private fun SettingSwitch(
     label: String,
     checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
     switchTag: String? = null,
+    onCheckedChange: (Boolean) -> Unit,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
