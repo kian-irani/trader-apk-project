@@ -142,8 +142,8 @@ fun OnboardingScreen(
 @Composable
 fun SettingsScreen(
     settings: AppSettings,
-    onSave: (AppSettings) -> Unit,
     onOpenBackup: () -> Unit = {},
+    onSave: (AppSettings) -> Unit,
 ) {
     var timezone by remember(settings) { mutableStateOf(settings.timezoneId) }
     var locale by remember(settings) { mutableStateOf(settings.localeTag) }
