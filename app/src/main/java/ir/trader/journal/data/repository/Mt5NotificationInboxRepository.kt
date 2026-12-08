@@ -86,6 +86,9 @@ class Mt5NotificationInboxRepository(
 
     suspend fun discard(id: String) = dao.delete(id)
 
+    /** Clears only reviewed history; pending events remain available for user review. */
+    suspend fun clearReviewedHistory() = dao.clearReviewed()
+
     private fun Mt5NotificationEvent.isValidForReview(): Boolean {
         if (!accountTicket.matches(Regex("[0-9]{1,32}"))) return false
         if (!referenceTicket.matches(Regex("[0-9]{1,32}"))) return false
