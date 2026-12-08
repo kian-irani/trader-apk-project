@@ -116,8 +116,8 @@
   - نتیجه: مسیر Native availability و READ_SLEEP opt-in، واردسازی SleepSessionRecord، صفحه‌بندی pageToken، dedupe و حفظ manual rows ادغام شده‌اند.
   - Scope تکمیل‌شده: PR #196 صفحه‌بندی و تست ۱۲۵ session، blank terminal token، repeated token و dedupe را اضافه کرد؛ PR #201 source record ID، provider package، start/end zone offsets را در Room با migration 5→6 و backup schema v3 پایدار کرد. Device QA، DST/overlap و revoke/resume همچنان باز هستند.
   - پذیرش: بیش از ۱۰۰ session بدون truncation؛ blank terminal token پایان صفحه‌ها محسوب شود؛ token تکراری حلقه بی‌نهایت نسازد؛ timestampها از Instant منبع گرفته شوند و offset گمشده حدس زده نشود؛ manual/local rows حفظ شوند؛ منبع و زمان import قابل ممیزی باشد.
-  - فایل‌ها: `data/health/HealthConnectSleepReader.kt`، `ui/life/LifeScreens.kt`، تست‌های reader؛ گام بعدی schema/provenance ساختاریافته و backup/restore در صورت نیاز.
-  - Validation: تست pagination، duplicate IDs، repeated token، invalid lookback، missing offsets، permission revoke و Device QA با Health Connect واقعی.
+  - فایل‌ها: `data/health/HealthConnectSleepReader.kt`، مدل/DAO/Repository مربوط به Health Connect، Room migration 5→6، backup codec و تست‌های reader/repository/backup؛ پیاده‌سازی ساختاریافته در PR #201 ادغام شده است.
+  - Validation خودکار: pagination، ۱۲۵ session، duplicate IDs، repeated token، invalid lookback، nullable offsets، repository mapping و backup regression؛ Device QA با Health Connect واقعی، revoke/resume، DST و overlap همچنان لازم است.
   - وضعیت: پیاده‌سازی و persistence ادغام‌شده؛ فقط Device QA و بررسی رفتار واقعی Health Connect/provider باز است.
 
 - [x] **NATIVE-09.5 — تأیید UX و پوشش تست اعتبارسنجی معامله**
