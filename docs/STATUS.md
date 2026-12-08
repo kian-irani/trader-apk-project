@@ -1,8 +1,8 @@
 # Project status
 
-**Current main SHA:** `d4e180786e59674705822520a671223f0f770629`  
+**Current main SHA:** `4327f8c255c1a095c6084196ee219e9ec27598f9`  
 **Canonical integration branch:** `main`  
-**Latest integration:** PR [#158](https://github.com/kian-irani/trader-apk-project/pull/158) merged as `d4e180786e59674705822520a671223f0f770629`, synchronizing runtime-retirement status and roadmap. PR #156 removed the Android WebView Activity/JavaScript bridge, legacy MT listener/alarm classes and APK Web asset packaging; exact-head and post-merge CI passed. PRs #150, #152, #147, #146 and #144 are also integrated. PR #160 adds security/runtime quality gates and large-font Settings coverage; exact-head CI is pending.  
+**Latest integration:** PR [#158](https://github.com/kian-irani/trader-apk-project/pull/158) merged as `d4e180786e59674705822520a671223f0f770629`, synchronizing runtime-retirement status and roadmap. PR #156 removed the Android WebView Activity/JavaScript bridge, legacy MT listener/alarm classes and APK Web asset packaging; exact-head and post-merge CI passed. PRs #150, #152, #147, #146 and #144 are also integrated. PR [#160](https://github.com/kian-irani/trader-apk-project/pull/160) merged as `4327f8c255c1a095c6084196ee219e9ec27598f9`, adding exported-component/security/runtime checks and large-font Settings coverage. Exact-head tests, lint, Debug APK, CodeQL, documentation and dependency checks passed; post-merge main CI is running.  
 **NATIVE-10:** PRs [#127](https://github.com/kian-irani/trader-apk-project/pull/127), [#130](https://github.com/kian-irani/trader-apk-project/pull/130), [#136](https://github.com/kian-irani/trader-apk-project/pull/136) and [#139](https://github.com/kian-irani/trader-apk-project/pull/139) are integrated. Native NotificationListenerService, independent Android access + in-app consent gates, exact MT4/MT5 package filtering, Room inbox, pending review/edit/discard, reviewed history and explicit open/close TradeRecord import are present. Robolectric tests cover exact component matching, grant/revocation state, Settings navigation and consent persistence/revocation across repository recreation. Physical-device permission lifecycle, process restart and device QA remain open.  
 **NATIVE-11:** PRs #131–#137 and #146 are integrated. Full-app Room + DataStore snapshots, encrypted codec, SAF file import/export, passphrase handling, restore preview/confirmation and runtime compensation are integrated. PR #147 wires the feature into Settings and is integrated. PR #150 adds an AtomicFile-backed pre-restore snapshot, rollback after process death and a startup gate that prevents repository-backed screens from appearing until recovery succeeds. Exact-head tests and static checks passed; physical-device recovery QA remains open. Physical-device QA remains open. MT5 inbox retention is bounded to the latest 500 records; backup exports the retained rows.  
 **NATIVE-12:** PRs #116, #141 and [#144](https://github.com/kian-irani/trader-apk-project/pull/144) are integrated. Native reports cover trading, life, wellness and finance with date filters, recorded-data-only health metrics and currency-separated finance totals. Account identity/currency normalization and final QA remain open.  
@@ -27,7 +27,7 @@
 | NATIVE-10 | PARTIAL — PRs #127, #130, #136 and #139 merged | Listener, independent consent gates, structured inbox, review/edit/discard, history and user-confirmed trade import integrated; Robolectric permission/consent lifecycle tests pass; system E2E and physical-device QA remain open |
 | NATIVE-11 | PARTIAL — PRs #131–#137, #146, #147 and #150 merged | Encrypted Room/DataStore backup, SAF, preview/confirmation, Settings wiring, runtime compensation and durable process-death recovery integrated; exact-head CI passed; physical-device recovery and migration acceptance remain |
 | NATIVE-12 | PARTIAL — PRs #116, #141 and #144 merged | Trading + life/wellness/finance reports and Compose coverage integrated; account/currency normalization and final QA remain open |
-| NATIVE-13 | PARTIAL — PR #160 in review | Existing MT5 consent/privacy and WCAG contrast guards; new exported-component, non-blocking-runtime, private-journal checks and large-font Settings test. Broader RTL/accessibility/performance/device QA remains |
+| NATIVE-13 | PARTIAL — PR #160 merged | MT5 consent/privacy, WCAG AA contrast, exported-component and non-blocking-runtime guards plus large-font Settings test integrated. Full TalkBack/RTL, broad-screen, performance and physical-device QA remain |
 | NATIVE-14 | PARTIAL — PR #156 merged | Legacy Android WebView Activity, JavaScript bridge, old MT listener/alarm classes and APK asset packaging removed; Native MT5/reminder services remain. Exact-head CI passed; physical-device smoke QA remains |
 | NATIVE-15 | OPEN | Native RC and verified release process |
 
@@ -165,7 +165,7 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 - NATIVE-11 scope delivered by this PR is limited to transaction-consistent Wellness export and query efficiency. It does not complete unified export/restore for all Room tables and DataStore, checksums, dry-run, rollback or migration recovery.
 - PR [#120](https://github.com/kian-irani/trader-apk-project/pull/120) merged on 2026-12-07 and added localized daily-progress semantics plus a range semantics regression assertion. PR #160 extends the NATIVE-13 quality gates; broader accessibility, font-scale, RTL, performance and physical-device acceptance remain open.
 - Main post-merge Android CI and CodeQL for `9b5268d9f5e3de625e3b9e9c328abcead3616c3c` were triggered and require final verification.
-- MT5 notification listener remains disabled. NATIVE-10 consent, lifecycle/revocation, structured capture integration, event editing and privacy acceptance remain open. NATIVE-13 broader accessibility/security/performance/device QA, NATIVE-14 WebView retirement and NATIVE-15 release acceptance remain open.
+- MT5 notification capture remains opt-in and disabled by default until both Android listener access and in-app consent are enabled. NATIVE-10 physical-device lifecycle acceptance remains open. NATIVE-13 broader accessibility/security/performance/device QA, NATIVE-14 device smoke QA and NATIVE-15 release acceptance remain open.
 - No production-signed release, Play Store publication or physical-device QA is claimed.
 
 
@@ -177,12 +177,12 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 - PR [#123](https://github.com/kian-irani/trader-apk-project/pull/123), head `bb2c222ae30ad05c90276eb9c487029d62856bcb`, contains pending-only MT5 inbox review/edit transitions and regression tests. Multiple workflows ended with `startup_failure` and created zero jobs/check-runs (for example runs 47900046628 and 47900044874); this is an Actions startup/infrastructure failure, not evidence of a source compilation failure. A CI run for the exact latest PR #123 head has not yet been verified.
 - NATIVE-10 remains incomplete: consent, listener lifecycle/revocation, privacy/redaction/retention, deduplication and user-facing review/edit/delete flow are still required. Keep `MtListener` disabled.
 - NATIVE-11 remains incomplete: current work includes encrypted backup foundation and transaction-consistent Wellness export, not unified versioned backup/restore for all Room tables and DataStore.
-- NATIVE-13 remains in progress; PR #160 adds static security/runtime guards and large-font Settings coverage; broader RTL, accessibility, performance and device QA remain open. NATIVE-14 WebView retirement and NATIVE-15 release acceptance remain blocked by prior parity/QA gates.
+- NATIVE-13 remains in progress; PR #160 static security/runtime guards and large-font Settings coverage are integrated. Full TalkBack/RTL, performance profiling and device QA remain open. NATIVE-14 WebView retirement and NATIVE-15 release acceptance remain blocked by prior parity/QA gates.
 - No production-signed release, Play Store publication or physical-device QA is claimed.
 
 ### Next actions
 
-1. Recheck PR #120 exact-head queued workflows and only merge after every required check succeeds.
+1. PR #120 localized progress semantics is merged; retain its accessibility regression coverage.
 2. Diagnose/recover GitHub Actions startup failures for PR #123; do not change app source to compensate for a runner startup failure. Ensure all required checks run against the exact current head.
 3. Review PR #123 validation and caller coverage, then continue NATIVE-10 consent/revocation/privacy/UI lifecycle in isolated file ownership.
 4. Continue NATIVE-11 unified Room + DataStore backup/restore and NATIVE-13 quality audits on disjoint branches; serialize schema, manifest, app-container, settings and navigation changes.
@@ -196,7 +196,7 @@ Post-merge Android CI [47871246836](https://github.com/kian-irani/trader-apk-pro
 - Main Android CI and CodeQL were still running at last check; documentation link check passed. Do not treat in-progress runs as green.
 - UX-00…UX-07 are not complete as a workstream. Each is partially integrated; see [PLAN.md](PLAN.md) for the milestone-by-milestone exit criteria.
 - MT5 is a required product capability. The Android notification-listener permission is broad at OS level; implementation should clearly explain the scope, capture supported MT5 events, ignore unrelated app notifications, extract structured trade fields, and provide user-controlled enable/disable/revocation and review/edit/discard. Do not remove the feature or treat permission scope as a reason to avoid implementation.
-- NATIVE-11 full Room + DataStore backup/restore remains open. NATIVE-13 quality audits, NATIVE-14 WebView parity/retirement and NATIVE-15 release gates remain open.
+- NATIVE-11 encrypted Room + DataStore backup/restore and process-death recovery are integrated; physical-device/migration acceptance remains open. NATIVE-13 broader accessibility/performance QA, NATIVE-14 device smoke QA and NATIVE-15 release gates remain open.
 
 
 ## Current session handoff — 2026-12-08
