@@ -10,4 +10,7 @@
     <string name="trade_validation_sell_stop_loss">Sell stop loss must be above entry price.</string>
     <string name="trade_validation_sell_take_profit">Sell take profit must be below entry price.</string>
     <string name="trade_validation_generic">Trade details are invalid.</string>
+    <string name="mt5_capture_warning_queue_full">The MT5 review queue has reached 500 pending events. New alerts will not be saved until you review or remove an item.</string>
+    <string name="mt5_capture_warning_storage_error">An MT5 notification could not be saved. Some alerts may not have reached the review queue; check the app storage state.</string>
+    <string name="mt5_capture_warning_dismiss">Dismiss warning</string>
 </resources>

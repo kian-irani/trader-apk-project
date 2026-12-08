@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
@@ -61,6 +62,8 @@ fun TradingScreen(
     onImportAsOpenTrade: (String) -> Unit = {},
     onImportAsCloseTrade: (String, String) -> Unit = { _, _ -> },
     onClearReviewedHistory: () -> Unit = {},
+    mt5CaptureWarning: Mt5CaptureWarning? = null,
+    onDismissMt5CaptureWarning: () -> Unit = {},
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
     var showEditor by remember { mutableStateOf(false) }
@@ -108,6 +111,25 @@ fun TradingScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                mt5CaptureWarning?.let { warning ->
+                    Text(
+                        text = stringResource(
+                            id = when (warning) {
+                                Mt5CaptureWarning.QUEUE_FULL -> R.string.mt5_capture_warning_queue_full
+                                Mt5CaptureWarning.STORAGE_ERROR -> R.string.mt5_capture_warning_storage_error
+                            },
+                        ),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.testTag("mt5_capture_warning"),
+                    )
+                    TextButton(
+                        onClick = onDismissMt5CaptureWarning,
+                        modifier = Modifier.testTag("mt5_capture_warning_dismiss"),
+                    ) {
+                        Text(stringResource(R.string.mt5_capture_warning_dismiss))
+                    }
+                }
                 Text("در انتظار بررسی: ${pendingNotifications.size}")
                 if (pendingNotifications.isEmpty()) {
                     Text("اعلان معاملاتی جدیدی در صف نیست.", color = MaterialTheme.colorScheme.onSurfaceVariant)

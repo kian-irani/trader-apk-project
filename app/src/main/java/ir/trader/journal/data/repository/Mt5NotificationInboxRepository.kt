@@ -3,9 +3,10 @@ package ir.trader.journal.data.repository
 import ir.trader.journal.data.local.Mt5NotificationInboxDao
 import ir.trader.journal.data.local.Mt5NotificationInboxEntity
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
+import ir.trader.journal.domain.trading.Mt5NotificationCaptureOutcome
+import ir.trader.journal.domain.trading.Mt5PendingNotification
 import java.util.UUID
 import kotlinx.coroutines.flow.map
-import ir.trader.journal.domain.trading.Mt5PendingNotification
 
 /** Stores parsed fields only; raw notification text and unrelated notification content are never persisted. */
 class Mt5NotificationInboxRepository(
@@ -15,8 +16,10 @@ class Mt5NotificationInboxRepository(
         deduplicationKey: String,
         event: Mt5NotificationEvent,
         capturedAtEpochMillis: Long,
-    ): Boolean {
-        if (deduplicationKey.isBlank() || capturedAtEpochMillis <= 0L) return false
+    ): Mt5NotificationCaptureOutcome {
+        if (deduplicationKey.isBlank() || capturedAtEpochMillis <= 0L) {
+            return Mt5NotificationCaptureOutcome.REJECTED
+        }
         val entity = Mt5NotificationInboxEntity(
             id = UUID.randomUUID().toString(),
             deduplicationKey = deduplicationKey,
@@ -35,7 +38,12 @@ class Mt5NotificationInboxRepository(
             capturedAtEpochMillis = capturedAtEpochMillis,
             reviewState = "PENDING",
         )
-        return dao.insertIfNewBounded(entity) != -1L
+        return when (dao.insertIfNewBounded(entity)) {
+            Mt5NotificationInboxDao.DUPLICATE_ROW_ID -> Mt5NotificationCaptureOutcome.DUPLICATE
+            Mt5NotificationInboxDao.QUEUE_FULL_ROW_ID -> Mt5NotificationCaptureOutcome.QUEUE_FULL
+            in 1L..Long.MAX_VALUE -> Mt5NotificationCaptureOutcome.CAPTURED
+            else -> error("Unexpected MT5 inbox insert result")
+        }
     }
 
     fun observePending() = dao.observePending().map { rows -> rows.map { it.toDomain() } }
@@ -84,7 +92,7 @@ class Mt5NotificationInboxRepository(
         ) > 0
     }
 
-    suspend fun discard(id: String) = dao.delete(id)
+    suspend fun discard(id: String): Boolean = id.isNotBlank() && dao.deletePending(id) > 0
 
     /** Clears only reviewed history; pending events remain available for user review. */
     suspend fun clearReviewedHistory() = dao.clearReviewed()

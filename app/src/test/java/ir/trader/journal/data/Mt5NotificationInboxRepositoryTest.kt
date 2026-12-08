@@ -3,6 +3,7 @@ package ir.trader.journal.data
 import androidx.room.Room
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.repository.Mt5NotificationInboxRepository
+import ir.trader.journal.domain.trading.Mt5NotificationCaptureOutcome
 import ir.trader.journal.domain.trading.Mt5NotificationParser
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -28,8 +29,8 @@ class Mt5NotificationInboxRepositoryTest {
                 1_800_000_000_000L,
             )!!
 
-            assertTrue(repository.capture("notification-key-1", event, 1_800_000_000_010L))
-            assertFalse(repository.capture("notification-key-1", event, 1_800_000_000_020L))
+            assertEquals(Mt5NotificationCaptureOutcome.CAPTURED, repository.capture("notification-key-1", event, 1_800_000_000_010L))
+            assertEquals(Mt5NotificationCaptureOutcome.DUPLICATE, repository.capture("notification-key-1", event, 1_800_000_000_020L))
 
             val saved = repository.observePending().first().single()
             assertEquals("XAUUSD", saved.symbol)
@@ -42,21 +43,88 @@ class Mt5NotificationInboxRepositoryTest {
     }
 
     @Test
-    fun inboxRetentionIsBoundedToFiveHundredEvents() = runBlocking {
+    fun pendingQueueRejectsOverflowAndNeverEvictsUnreviewedEvents() = runBlocking {
         val database = newDatabase()
         try {
             val repository = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
-            repeat(510) { index ->
+            repeat(500) { index ->
                 val postedAt = 1_800_000_000_000L + index
                 val event = Mt5NotificationParser.parse(
                     "'123456': deal #$index sell 0.01 EURUSD at 1.07500 profit: 1.00 USD",
                     postedAt,
                 )!!
-                assertTrue(repository.capture("notification-key-$index", event, postedAt + 1))
+                assertEquals(
+                    Mt5NotificationCaptureOutcome.CAPTURED,
+                    repository.capture("notification-key-$index", event, postedAt + 1),
+                )
             }
 
+            val overflowEvent = Mt5NotificationParser.parse(
+                "'123456': deal #500 sell 0.01 EURUSD at 1.07500 profit: 1.00 USD",
+                1_800_000_000_500L,
+            )!!
+            assertEquals(
+                Mt5NotificationCaptureOutcome.DUPLICATE,
+                repository.capture(
+                    "notification-key-0",
+                    Mt5NotificationParser.parse(
+                        "'123456': deal #0 sell 0.01 EURUSD at 1.07500 profit: 1.00 USD",
+                        1_800_000_000_000L,
+                    )!!,
+                    1_800_000_000_600L,
+                ),
+            )
+            assertEquals(
+                Mt5NotificationCaptureOutcome.QUEUE_FULL,
+                repository.capture("notification-key-500", overflowEvent, 1_800_000_000_501L),
+            )
+
+            val pending = repository.observePending().first()
+            assertEquals(500, pending.size)
+            assertTrue(pending.any { it.referenceTicket == "0" })
+            assertFalse(pending.any { it.referenceTicket == "500" })
             assertEquals(500, repository.observeRecent(600).first().size)
-            assertEquals(500, repository.observePending().first().size)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun reviewingAnEventFreesCapacityWithoutDeletingOtherPendingEvents() = runBlocking {
+        val database = newDatabase()
+        try {
+            val repository = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
+            var lastPendingId = ""
+            repeat(500) { index ->
+                val postedAt = 1_800_000_000_000L + index
+                val event = Mt5NotificationParser.parse(
+                    "'123456': deal #$index buy 0.01 XAUUSD at 2650.50",
+                    postedAt,
+                )!!
+                assertEquals(
+                    Mt5NotificationCaptureOutcome.CAPTURED,
+                    repository.capture("capacity-key-$index", event, postedAt + 1),
+                )
+                if (index == 499) lastPendingId = repository.observePending().first().first { it.referenceTicket == "499" }.id
+            }
+
+            assertTrue(repository.markReviewed(lastPendingId))
+            val nextEvent = Mt5NotificationParser.parse(
+                "'123456': deal #500 buy 0.01 XAUUSD at 2650.50",
+                1_800_000_000_500L,
+            )!!
+            assertEquals(
+                Mt5NotificationCaptureOutcome.CAPTURED,
+                repository.capture("capacity-key-500", nextEvent, 1_800_000_000_501L),
+            )
+
+            val pending = repository.observePending().first()
+            assertEquals(500, pending.size)
+            assertTrue(pending.any { it.referenceTicket == "0" })
+            assertFalse(pending.any { it.referenceTicket == "499" })
+            assertTrue(pending.any { it.referenceTicket == "1" })
+            assertTrue(pending.any { it.referenceTicket == "500" })
+            assertEquals(1, repository.observeRecent(500).first().count { it.reviewed })
         } finally {
             database.close()
         }
@@ -72,7 +140,7 @@ class Mt5NotificationInboxRepositoryTest {
                 "'123456': deal #987 buy 0.10 XAUUSD at 2650.50 sl: 2640.00 tp: 2670.00 profit: 4.20 USD",
                 1_800_000_000_000L,
             )!!
-            assertTrue(repository.capture("notification-key-edit", original, 1_800_000_000_010L))
+            assertEquals(Mt5NotificationCaptureOutcome.CAPTURED, repository.capture("notification-key-edit", original, 1_800_000_000_010L))
             val pendingId = repository.observePending().first().single().id
 
             val corrected = original.copy(
@@ -107,7 +175,7 @@ class Mt5NotificationInboxRepositoryTest {
                 "'123456': deal #988 buy 0.10 XAUUSD at 2650.50",
                 1_800_000_000_000L,
             )!!
-            assertTrue(repository.capture("notification-key-invalid-edit", original, 1_800_000_000_010L))
+            assertEquals(Mt5NotificationCaptureOutcome.CAPTURED, repository.capture("notification-key-invalid-edit", original, 1_800_000_000_010L))
             val pendingId = repository.observePending().first().single().id
 
             assertFalse(repository.editPending(pendingId, original.copy(volume = -0.1)))
@@ -128,7 +196,7 @@ class Mt5NotificationInboxRepositoryTest {
                 "'123456': deal #989 sell 0.10 XAUUSD at 2650.50",
                 1_800_000_000_000L,
             )!!
-            assertTrue(repository.capture("notification-key-review", event, 1_800_000_000_010L))
+            assertEquals(Mt5NotificationCaptureOutcome.CAPTURED, repository.capture("notification-key-review", event, 1_800_000_000_010L))
             val id = repository.observePending().first().single().id
 
             assertTrue(repository.markReviewed(id))
@@ -153,8 +221,8 @@ class Mt5NotificationInboxRepositoryTest {
                 "'123456': deal #991 sell 0.10 EURUSD at 1.07500",
                 1_800_000_000_100L,
             )!!
-            repository.capture("pending-to-keep", pendingEvent, 1_800_000_000_010L)
-            repository.capture("reviewed-to-clear", reviewedEvent, 1_800_000_000_110L)
+            assertEquals(Mt5NotificationCaptureOutcome.CAPTURED, repository.capture("pending-to-keep", pendingEvent, 1_800_000_000_010L))
+            assertEquals(Mt5NotificationCaptureOutcome.CAPTURED, repository.capture("reviewed-to-clear", reviewedEvent, 1_800_000_000_110L))
             val reviewedId = repository.observePending().first().first { it.referenceTicket == "991" }.id
             assertTrue(repository.markReviewed(reviewedId))
 
