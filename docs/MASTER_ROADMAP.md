@@ -1,7 +1,7 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
-> **Current execution snapshot — 2026-12-08:** `main` is `711db3e3ea558968148599fd67ec5d68687c6156`. PR #156 is merged; the Android WebView Activity/JavaScript bridge, legacy MT listener/alarm classes and APK asset mirror are removed. Exact-head Android build, tests, lint, Native-runtime guard, Kotlin/Java analysis, CodeQL, dependency review and documentation checks passed; post-merge main CI is running. PRs #150, #152, #147, #146 and #144 are also integrated. Physical-device QA, NATIVE-13 hardening, NATIVE-14 device smoke QA and NATIVE-15 release remain open. Physical-device QA, NATIVE-13 hardening, NATIVE-14 WebView retirement and NATIVE-15 release remain open. The limited Wellness-only unsigned Debug preview is not a full-product release. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for executable state.
+> **Current execution snapshot — 2026-12-08:** `main` is `d4e180786e59674705822520a671223f0f770629`. PR #156 is merged and its exact-head/post-merge CI passed; PR #158 refreshed execution documentation. PR #160 adds NATIVE-13 security/runtime guardrails and large-font Settings coverage; broader accessibility/performance/device QA remain open. PRs #150, #152, #147, #146 and #144 are integrated. NATIVE-14 device smoke QA and NATIVE-15 release remain open. Physical-device QA, NATIVE-13 hardening, NATIVE-14 WebView retirement and NATIVE-15 release remain open. The limited Wellness-only unsigned Debug preview is not a full-product release. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for executable state.
 
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
@@ -456,7 +456,7 @@ This section supersedes earlier PHASE 29 execution snapshots and handoffs where 
 | NATIVE-10 | NEXT | MT5 read-only notification ingestion and review pipeline |
 | NATIVE-11 | OPEN | Unified app-wide backup/restore/import/export |
 | NATIVE-12 | OPEN | Analytics and reports |
-| NATIVE-13 | OPEN | Security, accessibility, performance and QA |
+| NATIVE-13 | PARTIAL — PR #160 in review | Security/runtime guardrails and large-font Settings coverage; broader accessibility/performance/device QA remain |
 | NATIVE-14 | PARTIAL — runtime retired in PR #156 | Physical-device smoke QA and final parity acceptance remain |
 | NATIVE-15 | OPEN | Native Release Candidate and verified preview |
 

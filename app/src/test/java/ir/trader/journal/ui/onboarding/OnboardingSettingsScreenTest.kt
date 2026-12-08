@@ -3,10 +3,14 @@ package ir.trader.journal.ui.onboarding
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertEquals
@@ -122,6 +126,27 @@ class OnboardingSettingsScreenTest {
         }
         composeRule.onNodeWithTag("settings_open_backup").performScrollTo().performClick()
         composeRule.runOnIdle { assertTrue(opened) }
+    }
+
+    @Test
+    fun settingsRemainScrollableAtLargeSystemFontScale() {
+        composeRule.setContent {
+            val currentDensity = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(currentDensity.density, fontScale = 1.8f),
+            ) {
+                TraderJournalTheme {
+                    SettingsScreen(
+                        settings = AppSettings(hasCompletedOnboarding = true),
+                        onSave = {},
+                        onOpenBackup = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_open_backup").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_save").performScrollTo().assertIsDisplayed()
     }
 
     @Test

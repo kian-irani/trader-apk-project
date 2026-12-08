@@ -1,4 +1,4 @@
-> **Current execution note (2026-12-08):** `main` is `711db3e3ea558968148599fd67ec5d68687c6156`. PR #156 is merged, retiring the Android WebView Activity/JavaScript bridge, legacy MT listener/alarm classes and APK asset mirror. Exact-head Android tests, lint, Debug APK, Native-runtime guard, Kotlin/Java analysis, CodeQL, JS regression, dependency, links and render checks passed; post-merge main CI is running. PRs #150, #152, #147, #146 and #144 are integrated. NATIVE-10 device permission QA, NATIVE-11 migration/device acceptance, NATIVE-12 account/currency normalization, NATIVE-13 security/accessibility/performance, NATIVE-14 device smoke QA and NATIVE-15 release gates remain open. NATIVE-10 physical-device permission lifecycle QA, NATIVE-11 migration/device acceptance, NATIVE-12 account/currency normalization, NATIVE-13 security/accessibility/performance, NATIVE-14 WebView retirement and NATIVE-15 release gates remain open. UX-00…UX-07 are partially integrated, not complete. The latest published Native preview remains limited Wellness-only unsigned Debug APK, not a full-product release.
+> **Current execution note (2026-12-08):** `main` is `d4e180786e59674705822520a671223f0f770629`. PR #156 is merged and exact-head plus post-merge CI passed; PR #158 synchronized the roadmap. PR #160 adds NATIVE-13 exported-component/security/runtime checks and large-font Settings coverage; exact-head CI is pending. PRs #150, #152, #147, #146 and #144 are integrated. NATIVE-10 device permission QA, NATIVE-11 migration/device acceptance, NATIVE-12 account/currency normalization, NATIVE-13 broader accessibility/performance/device QA, NATIVE-14 device smoke QA and NATIVE-15 release gates remain open. NATIVE-10 physical-device permission lifecycle QA, NATIVE-11 migration/device acceptance, NATIVE-12 account/currency normalization, NATIVE-13 security/accessibility/performance, NATIVE-14 WebView retirement and NATIVE-15 release gates remain open. UX-00…UX-07 are partially integrated, not complete. The latest published Native preview remains limited Wellness-only unsigned Debug APK, not a full-product release.
 
 ## Active continuation — Native lifecycle, backup and reporting | P1
 
@@ -773,7 +773,7 @@
 | NATIVE-10 | MT5 Notification Listener و pipeline | P1 | Backlog | کلید روشن/خاموش Journal در Settings؛ وضعیت و درخواست دسترسی Notification Listener با توضیح و مسیر Settings سیستم؛ parser مستقل، dedup/idempotency، صف پایدار و Needs Review؛ فقط‌خواندنی |
 | NATIVE-11 | Backup/Restore و Import/Export | P0 | Backlog | فرمت نسخه‌دار، validate-before-write، atomic import/rollback، round-trip و corruption tests |
 | NATIVE-12 | Reports، Analytics و Weekly Review | P1 | Backlog | گزارش زندگی/ترید با شاخص‌های روشن و تست فرمول/بازه زمانی |
-| NATIVE-13 | Security، Accessibility، Performance و QA | P0 | Backlog | کمینه‌سازی مجوز، privacy/log review، RTL، font scaling، offline، عملکرد و تست‌های unit/db/UI |
+| NATIVE-13 | Security، Accessibility، Performance و QA | P0 | In review — PR #160 | exported-component/privacy/runtime guards، WCAG contrast، font-scale، RTL، offline/performance و device QA |
 | NATIVE-14 | حذف WebView از Runtime | P1 | PARTIAL — integrated in PR #156 | NativeMainActivity تنها entry point؛ حذف Activity/JS bridge و کلاس‌های legacy؛ عدم بسته‌بندی mirror وب در APK؛ static audit passed؛ device smoke QA remains |
 | NATIVE-15 | Native Preview و Release Candidate | P1 | Backlog | APK از SHA مشخص، CI سبز، Release Notes/checksum و QA نصب؛ بدون ادعای Production signing |
 
@@ -1292,7 +1292,7 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 ## Latest execution handoff — 2026-12-07
 
 - Completed: NATIVE-11 Wellness export consistency improvement (PR #119 merged). Full-app Room + DataStore backup/restore is still open.
-- In progress: NATIVE-13 accessibility localized progress semantics (PR #120). Validate exact PR head `457fb6ea968228870ac3d5540d3842d97647ad07`; no merge until all required checks pass.
+- Completed: PR #120 merged localized daily-progress semantics and range accessibility assertions. In progress: PR #160 adds security/runtime static checks and large-font Settings regression coverage; broader device and RTL QA remain.
 - Next parallel work: continue NATIVE-10 consent/revocation/review lifecycle and NATIVE-13 accessibility/security audits on separate branches with disjoint paths. Keep Manifest, Room schema, app container, settings and navigation changes serialized.
 - Never enable `MtListener` before complete explicit opt-in, permission lifecycle/revocation, structured parsing, deduplication, redaction/retention and review/edit/delete UX.
 
