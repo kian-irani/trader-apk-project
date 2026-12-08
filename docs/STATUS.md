@@ -3,7 +3,7 @@
 > آخرین بازبینی: 2026-12-08  
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
-> آخرین merge SHA روی main؛ post-merge CI در حال اجرا: `98d51cc31821ec4045e29357ad16b5076ecac0a8`
+> آخرین merge SHA روی main؛ post-merge CI/CodeQL/Docs PASS: `3b006eea20df654e5209beb713e7d733c762ede0`
 
 ## ممیزی مستندات
 
@@ -54,16 +54,18 @@ PR #169 (Design System foundation)، #170 (Settings search) و #171 (Planner/Tod
 
 ### main
 
-- Android CI: Run [48045750118](https://github.com/kian-irani/trader-apk-project/actions/runs/48045750118) — PASS روی SHA `bd3ddbc60f9c30bc817dc2599e132d18b87c7abe`.
-- CodeQL: Run [48045750113](https://github.com/kian-irani/trader-apk-project/actions/runs/48045750113) — PASS روی همان SHA.
-- این دو Run فقط وضعیت main در همان SHA را ثابت می‌کنند؛ تغییرات PRهای باز باید روی head خودشان بررسی شوند.
+- Android CI: Run [48051405629](https://github.com/kian-irani/trader-apk-project/actions/runs/48051405629) — PASS روی SHA `3b006eea20df654e5209beb713e7d733c762ede0`.
+- CodeQL: Run [48051405663](https://github.com/kian-irani/trader-apk-project/actions/runs/48051405663) — PASS روی همان SHA.
+- Documentation Link Check: Run [48051405493](https://github.com/kian-irani/trader-apk-project/actions/runs/48051405493) — PASS.
+- این Runها وضعیت main پس از PR #181 را ثابت می‌کنند؛ هر تغییر جدید باید روی exact head خودش اعتبارسنجی شود.
 
 ### Pull Requests
 
 | PR | موضوع | آخرین وضعیت مشاهده‌شده | اقدام |
 |---|---|---|---|
-| [#179](https://github.com/kian-irani/trader-apk-project/pull/179) | Native Preview publishing hardening | پنج Check روی head `491e16db893d9c06008bdfe96a7a818ebd4d27a2` PASS؛ پس از ادغام #178 شاخه behind/non-mergeable شده | روی main جدید بازسازی و CI مجدد |
-| [#178](https://github.com/kian-irani/trader-apk-project/pull/178) | Trading RTL/large-font regression | Merged به main با SHA `98d51cc31821ec4045e29357ad16b5076ecac0a8`; پنج Check روی exact head PASS | post-merge main CI را تأیید کن |
+| [#181](https://github.com/kian-irani/trader-apk-project/pull/181) | Native Preview publishing hardening | Merged با SHA `3b006eea20df654e5209beb713e7d733c762ede0`؛ شش Check و post-merge main CI/CodeQL/Docs PASS | workflow آماده است؛ انتشار واقعی تا NATIVE-15 مسدود |
+| [#178](https://github.com/kian-irani/trader-apk-project/pull/178) | Trading RTL/large-font regression | Merged با SHA `98d51cc31821ec4045e29357ad16b5076ecac0a8`; پنج Check و post-merge CI/CodeQL PASS | Done |
+| #182 | ممیزی و همگام‌سازی مستندات Native | شاخه جدید بر مبنای main `3b006eea`؛ PR در مرحله ساخت/اعتبارسنجی | پس از PR #182 exact-head checks |
 | #81 | setup-java 5→6 | Open؛ base قدیمی | rebase/compatibility review |
 | #78–#80، #82–#85 | GitHub Actions / Gradle | Open؛ چند مورد non-mergeable و base قدیمی | گروه‌بندی بر اساس runtime/toolchain و تست مستقل |
 | #86 | Robolectric 4.16.1→4.18.1 | Open؛ base قدیمی | compatibility review |
@@ -71,16 +73,12 @@ PR #169 (Design System foundation)، #170 (Settings search) و #171 (Planner/Tod
 | #88 | Kotlin 2.3.0→2.5.0 | Open؛ Major، non-mergeable | فعلاً Merge نشود |
 | #65 | branch pruning | Open؛ non-mergeable و قدیمی | بازبینی ارزش/تداخل با Workflow فعلی |
 
-### تشخیص دقیق شکست PR #178
+### رفع شکست PR #178
 
-- PR head: `7a9022150108d6039e486d37294a390069ea559c`.
-- Android CI Run: [48045732333](https://github.com/kian-irani/trader-apk-project/actions/runs/48045732333).
-- Job: `147406289731`، Step 11.
-- فرمان: `./gradlew --no-daemon -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug --stacktrace`.
-- نتیجه: ۲۰۰ تست، ۱ شکست، ۱ skipped.
-- شکست: `TradingAccessibilityRegressionTest` در خط ۶۴؛ متن کارت معامله `XAUUSD • خرید` پیدا نشده است.
-- تنظیم `LocalLayoutDirection = Rtl` در تست حاضر است؛ بنابراین نسبت‌دادن شکست به نبود RTL در Robolectric اثبات نشده است.
-- فرضیه‌های قابل بررسی: semantics/متن واقعی UI، lazy item composition و nested scroll، fixture/model fields. تا زمان بازتولید و تأیید، Root Cause نهایی نامشخص است.
+- شکست اولیه در `TradingAccessibilityRegressionTest` به این دلیل بود که آیتم LazyColumn پیش از اسکرول کانتینر بیرونی در semantics tree قابل یافتن نبود.
+- اصلاح: افزودن testTag به لیست و اسکرول کانتینر بیرونی پیش از assert؛ Assertionهای RTL، Font Scale و reachability حفظ شدند.
+- PR #178 روی head `fd64f695e2745884a61f1c1d16fa9fc2accf44be` با پنج Check موفق و merge SHA `98d51cc31821ec4045e29357ad16b5076ecac0a8` ادغام شد.
+- Post-merge main CI `48049541320` و CodeQL `48049541305` هر دو PASS شدند.
 
 ## GitHub Issues
 
