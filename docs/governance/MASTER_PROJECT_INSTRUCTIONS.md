@@ -24,7 +24,7 @@
 3. Skill واقعی و مرتبط در `.github/skills/**/SKILL.md`.
 4. `docs/AGENT_OPERATIONS.md`.
 5. `docs/PLAN.md` و آخرین handoff.
-6. `docs/MASTER_ROADMAP.md`، `docs/PROJECT_STATUS.md`، `docs/FEATURES.md`، `docs/ARCHITECTURE.md` و `docs/BUILD_AND_TEST.md`.
+6. `docs/MASTER_ROADMAP.md`، `docs/STATUS.md`، `docs/FEATURES.md`، `docs/ARCHITECTURE.md` و `docs/BUILD_AND_TEST.md`.
 7. سورس، تست‌ها، تنظیمات، PR و Actions جاری به‌عنوان شواهد رفتار واقعی.
 8. مستندات رسمی و به‌روز پلتفرم‌ها و وابستگی‌ها، در صورت نیاز.
 Skill فقط وقتی معتبر است که فایل آن واقعاً وجود داشته و خوانده شده باشد. وجود فایل به معنی auto-load شدن نیست. تناقض‌ها را با بررسی سورس و شواهد حل و در اسناد ثبت کن؛ حدس نزن.
@@ -79,7 +79,7 @@ Skill فقط وقتی معتبر است که فایل آن واقعاً وجود
 - Reminder به معنی انجام فعالیت نیست؛ فقط اقدام/شواهد معتبر کاربر می‌تواند وضعیت را Done کند.
 - مجوزها را حداقلی، توضیح‌دار و هنگام نیاز درخواست کن؛ رد مجوز نباید تا جای ممکن کل برنامه را از کار بیندازد.
 - اعلان‌ها نباید تکراری یا تنها مسیر دسترسی به قابلیت باشند.
-- WebView origin، Native bridge، ورودی‌ها و فایل‌های Import را محدود و اعتبارسنجی کن.
+- ورودی فایل‌های Import، external intents/deep links و payloadهای NotificationListener را در مرز Native اعتبارسنجی کن؛ WebView و JavaScript bridge از Android Runtime حذف شده‌اند.
 - هیچ داده‌ای را بدون مسیر Backup/Recovery و بررسی سازگاری حذف یا تخریب نکن.
 
 ## 8. امنیت، حریم خصوصی و داده
