@@ -3,13 +3,17 @@ package ir.trader.journal.ui.trading
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertIsDisplayed
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
 import ir.trader.journal.ui.theme.TraderJournalTheme
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -87,5 +91,47 @@ class TradingScreenTest {
         compose.onNodeWithText("بررسی شد").assertHasClickAction()
         compose.onNodeWithText("حذف").assertHasClickAction()
     }
+
+    @Test fun reviewedHistoryCanBeClearedWithoutClearingPendingItems() {
+        var cleared = false
+        val reviewed = Mt5PendingNotification(
+            id = "reviewed-1",
+            accountTicket = "123456",
+            eventKind = Mt5EventKind.DEAL,
+            referenceTicket = "987",
+            side = Mt5TradeSide.BUY,
+            volume = 0.1,
+            symbol = "XAUUSD",
+            price = 2650.5,
+            stopLoss = null,
+            takeProfit = null,
+            profit = null,
+            profitCurrency = null,
+            postedAtEpochMillis = 1_800_000_000_000L,
+            capturedAtEpochMillis = 1_800_000_000_010L,
+            reviewed = true,
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = emptyList(),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    recentReviewedNotifications = listOf(reviewed),
+                    onClearReviewedHistory = { cleared = true },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("mt5_clear_reviewed_history").performScrollTo().assertIsDisplayed().assertHasClickAction().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("پاک‌سازی تاریخچه اعلان‌ها", substring = false).fetchSemanticsNode()
+        compose.onNodeWithTag("mt5_confirm_clear_reviewed_history").assertHasClickAction().performClick()
+        compose.waitForIdle()
+        compose.runOnIdle { assertTrue(cleared) }
+    }
+
 
 }

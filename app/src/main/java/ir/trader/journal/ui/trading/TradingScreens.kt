@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -53,6 +54,7 @@ fun TradingScreen(
     onEditNotification: (String, Mt5NotificationEvent) -> Unit = { _, _ -> },
     onImportAsOpenTrade: (String) -> Unit = {},
     onImportAsCloseTrade: (String, String) -> Unit = { _, _ -> },
+    onClearReviewedHistory: () -> Unit = {},
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
     var showEditor by remember { mutableStateOf(false) }
@@ -60,12 +62,13 @@ fun TradingScreen(
     var editingNotification by remember { mutableStateOf<Mt5PendingNotification?>(null) }
     var importOpenTarget by remember { mutableStateOf<Mt5PendingNotification?>(null) }
     var importCloseTarget by remember { mutableStateOf<Mt5PendingNotification?>(null) }
+    var showClearHistoryConfirmation by remember { mutableStateOf(false) }
     val closed = trades.filter { it.exitPrice != null }
     val scoredClosed = closed.filter { it.profitLoss != null }
     val wins = scoredClosed.count { it.profitLoss!! > 0.0 }
     val net = scoredClosed.sumOf { it.profitLoss!! }
 
-    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("برنامه‌ریزی و ژورنال معاملات", style = MaterialTheme.typography.headlineSmall)
         Text("ثبت دستی و محلی؛ هیچ سفارش یا پوزیشنی از این صفحه ارسال یا تغییر داده نمی‌شود.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -116,7 +119,19 @@ fun TradingScreen(
         if (recentReviewedNotifications.isNotEmpty()) {
             Card {
                 Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("تاریخچه اعلان‌های بررسی‌شده", style = MaterialTheme.typography.titleMedium)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    ) {
+                        Text("تاریخچه اعلان‌های بررسی‌شده", style = MaterialTheme.typography.titleMedium)
+                        TextButton(
+                            onClick = { showClearHistoryConfirmation = true },
+                            modifier = Modifier.testTag("mt5_clear_reviewed_history"),
+                        ) {
+                            Text("پاک‌سازی تاریخچه")
+                        }
+                    }
                     recentReviewedNotifications.forEach { event ->
                         Text(
                             "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • Ticket ${event.referenceTicket} • ${event.eventKind.name}",
@@ -131,7 +146,7 @@ fun TradingScreen(
         }
         if (isLoading) Text("در حال بارگذاری…")
         else if (trades.isEmpty()) Text("هنوز معامله‌ای ثبت نشده است.")
-        else LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        else LazyColumn(modifier = Modifier.heightIn(max = 480.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(trades, key = { it.id }) { trade ->
                 val metrics = TradeRiskCalculator.calculate(trade)
                 Card {
@@ -152,6 +167,27 @@ fun TradingScreen(
                 }
             }
         }
+    }
+    if (showClearHistoryConfirmation) {
+        AlertDialog(
+            onDismissRequest = { showClearHistoryConfirmation = false },
+            title = { Text("پاک‌سازی تاریخچه اعلان‌ها") },
+            text = { Text("فقط رویدادهای بررسی‌شده حذف می‌شوند؛ اعلان‌های در انتظار بررسی باقی می‌مانند.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onClearReviewedHistory()
+                        showClearHistoryConfirmation = false
+                    },
+                    modifier = Modifier.testTag("mt5_confirm_clear_reviewed_history"),
+                ) { Text("پاک‌سازی") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showClearHistoryConfirmation = false }) {
+                    Text("انصراف")
+                }
+            },
+        )
     }
     importOpenTarget?.let { notification ->
         AlertDialog(
