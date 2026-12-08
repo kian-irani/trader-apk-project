@@ -327,6 +327,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     onEditNotification = { id, event -> scope.launch { container.mt5NotificationInboxRepository.editPending(id, event) } },
                     onImportAsOpenTrade = { id -> scope.launch { container.mt5NotificationImportRepository.importAsNewOpenTrade(id) } },
                     onImportAsCloseTrade = { id, tradeId -> scope.launch { container.mt5NotificationImportRepository.applyAsCloseToExistingTrade(id, tradeId) } },
+                    onClearReviewedHistory = { scope.launch { container.mt5NotificationInboxRepository.clearReviewedHistory() } },
                 )
             }
             composable(AppDestination.REPORTS.route) {
