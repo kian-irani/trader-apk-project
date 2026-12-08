@@ -3,8 +3,8 @@ package ir.trader.journal.ui.settings
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import ir.trader.journal.data.backup.FullAppBackupRestorePreview
-import ir.trader.journal.data.backup.FullAppBackupRestoreResult
+import ir.trader.journal.domain.model.FullAppBackupRestorePreview
+import ir.trader.journal.domain.model.FullAppBackupRestoreResult
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
