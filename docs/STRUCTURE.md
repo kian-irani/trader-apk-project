@@ -9,7 +9,7 @@ Root مخزن محل فایل‌های ضروری Build، ورودی‌های ا
 | `.github/` | Workflowها، Templateها، Skillها و تنظیمات GitHub |
 | `app/` | سورس Native Android، تست‌ها و Room schema snapshots |
 | `gradle/`, `gradlew`, `gradlew.bat` | Gradle Wrapper |
-| `build.gradle.kts`, `settings.gradle.kts`, `gradle.properties` | پیکربندی Gradle |
+| `build.gradle`, `app/build.gradle`, `settings.gradle`, `gradle.properties` | پیکربندی Gradle |
 | `README.md`, `README.fa.md` | معرفی اصلی دوزبانه |
 | `AGENTS.md` | تنها ورودی دستورالعمل Agent در Root |
 | `LICENSE`, `SECURITY.md`, `PRIVACY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` | اسناد استاندارد قانونی/جامعه |
