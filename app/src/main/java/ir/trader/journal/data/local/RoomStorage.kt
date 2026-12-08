@@ -360,6 +360,8 @@ interface Mt5NotificationInboxDao {
 
     @Query("DELETE FROM mt5_notification_inbox WHERE id = :id")
     suspend fun delete(id: String)
+    @Query("DELETE FROM mt5_notification_inbox WHERE reviewState = 'REVIEWED'")
+    suspend fun clearReviewed()
     @Query("DELETE FROM mt5_notification_inbox")
     suspend fun clearAll()
 
