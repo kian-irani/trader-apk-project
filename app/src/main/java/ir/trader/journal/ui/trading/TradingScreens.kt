@@ -318,7 +318,7 @@ private fun Mt5InboxEditDialog(
         onDismissRequest = onDismiss,
         title = { Text("اصلاح اعلان MT5") },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+            Column(Modifier.verticalScroll(rememberScrollState()).testTag("trade_form_scroll"), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 OutlinedTextField(symbol, { symbol = it.uppercase().take(16); error = null }, label = { Text("نماد") }, singleLine = true)
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     FilterChip(selected = side == Mt5TradeSide.BUY, onClick = { side = Mt5TradeSide.BUY }, label = { Text("خرید") })
