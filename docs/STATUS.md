@@ -3,7 +3,8 @@
 > آخرین بازبینی: 2026-12-08  
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
-> آخرین SHA تأییدشده main: `b8f77b911e853a5285872aca42483b8421298509` (ادغام PR #186؛ Android CI و CodeQL پس از ادغام PASS)
+> آخرین main: `95de29d91dc6494cd9979aad1b22714cb5e71d36` (به‌روزرسانی اسناد پس از ادغام PR #186)  
+> آخرین SHA کد Native با CI کامل PASS: `b8f77b911e853a5285872aca42483b8421298509`
 
 ## خلاصه اجرایی
 
@@ -41,7 +42,8 @@ UX-00 تا UX-07 همگی Partial هستند؛ ادغام PRهای Design System
 
 ## CI — آخرین شواهد واقعی main
 
-SHA جاری: `b8f77b911e853a5285872aca42483b8421298509`
+آخرین main: `95de29d91dc6494cd9979aad1b22714cb5e71d36`  
+SHA کد Native تأییدشده: `b8f77b911e853a5285872aca42483b8421298509`
 
 | Workflow | Run | نتیجه | پوشش مشاهده‌شده |
 |---|---:|---|---|
@@ -49,7 +51,7 @@ SHA جاری: `b8f77b911e853a5285872aca42483b8421298509`
 | CodeQL | [48055310945](https://github.com/kian-irani/trader-apk-project/actions/runs/48055310945) | PASS | Java/Kotlin و JavaScript/TypeScript |
 | Safe topic branch cleanup | [48055310843](https://github.com/kian-irani/trader-apk-project/actions/runs/48055310843) | PASS | اجرای Workflow پاک‌سازی امن پس از push به main |
 
-در Android CI روی merge SHA، validate Room، Native privacy، Native-only runtime، Native security/quality، unit tests، Android lint، assembleDebug و Legacy regression/workflow lint موفق بوده‌اند. هر دو Job CodeQL نیز PASS هستند. Checkهای PR #186 روی head `58f4ac7111e9bdee25feb59c58a74200cfb71c16` شامل Dependency Review، Documentation link check و Artwork export نیز موفق بوده‌اند (Runs: [48076907055](https://github.com/kian-irani/trader-apk-project/actions/runs/48076907055)، [48076906903](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906903)، [48076906782](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906782)).
+در Android CI روی SHA کد `b8f77b9` و سپس main مستنداتی `95de29d`، validate Room، Native privacy، Native-only runtime، Native security/quality، unit tests، Android lint، assembleDebug و Legacy regression/workflow lint موفق بوده‌اند. هر دو Job CodeQL روی هر دو SHA موفق‌اند. Checkهای PR #186 روی head `58f4ac7111e9bdee25feb59c58a74200cfb71c16` شامل Dependency Review، Documentation link check و Artwork export نیز موفق بوده‌اند (Runs: [48076907055](https://github.com/kian-irani/trader-apk-project/actions/runs/48076907055)، [48076906903](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906903)، [48076906782](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906782)).
 
 این شواهد فقط SHA اعلام‌شده را پوشش می‌دهند؛ هر تغییر جدید باید روی exact head خودش اعتبارسنجی شود.
 
