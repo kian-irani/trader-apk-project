@@ -3,6 +3,7 @@ package ir.trader.journal.ui.reports
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.performScrollToIndex
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
@@ -72,9 +73,9 @@ class TradingReportsScreenTest {
             }
         }
 
-        compose.onNodeWithText("40 EUR").fetchSemanticsNode()
+        compose.onNodeWithTag("report_net_eur").assertTextContains("40 EUR")
         compose.onNodeWithTag("trading_reports_list").performScrollToIndex(1)
-        compose.onNodeWithText("100 USD").fetchSemanticsNode()
+        compose.onNodeWithTag("report_net_usd").assertTextContains("100 USD")
     }
 
     @Test
@@ -100,7 +101,10 @@ class TradingReportsScreenTest {
             }
         }
 
-        compose.onNodeWithText("100 USD").fetchSemanticsNode()
+        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(1)
+        compose.onNodeWithTag("report_net_known-usd").assertTextContains("100 USD")
+        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(0)
+        compose.onNodeWithTag("report_net_unknown-currency").assertTextContains("—")
         compose.onNodeWithText("نتیجهٔ ثبت‌شده بدون کد ارز: 1").fetchSemanticsNode()
     }
 
