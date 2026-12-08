@@ -1,6 +1,7 @@
 package ir.trader.journal.domain.model
 
 import java.util.UUID
+import java.util.Currency
 import java.time.ZoneId
 
 data class AppSettings(
@@ -126,6 +127,10 @@ data class TradeRecord(
     val notes: String? = null,
     val createdAtEpochMillis: Long = System.currentTimeMillis(),
     val updatedAtEpochMillis: Long = createdAtEpochMillis,
+    /** User-defined local label only; never inferred from broker credentials or account numbers. */
+    val accountAlias: String? = null,
+    /** Explicit ISO-4217 currency for profitLoss; null means unknown and must not be aggregated with another currency. */
+    val profitCurrencyCode: String? = null,
 ) {
     init {
         require(id.isNotBlank() && symbol.matches(Regex("[A-Z0-9._-]{1,16}")))
@@ -135,6 +140,8 @@ data class TradeRecord(
         require(exitPrice == null || (exitPrice.isFinite() && exitPrice > 0.0))
         require(volume == null || (volume.isFinite() && volume > 0.0))
         require(profitLoss == null || profitLoss.isFinite())
+        require(accountAlias == null || (accountAlias == accountAlias.trim() && accountAlias.isNotBlank() && accountAlias.length <= 64))
+        require(profitCurrencyCode == null || runCatching { Currency.getInstance(profitCurrencyCode) }.isSuccess)
         require(openedAtEpochMillis > 0)
         require(closedAtEpochMillis == null || closedAtEpochMillis >= openedAtEpochMillis)
         when (direction) {
