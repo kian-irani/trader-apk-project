@@ -545,7 +545,7 @@ private fun ChoiceRow(
     choices: List<Pair<String, String>>,
     onSelected: (String) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+    Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.compact)) {
         Text(title, style = MaterialTheme.typography.titleSmall)
         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm), verticalAlignment = Alignment.CenterVertically) {
             choices.forEach { (value, label) ->
