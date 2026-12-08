@@ -154,6 +154,26 @@ class Mt5NotificationImportRepositoryTest {
     }
 
     @Test
+    fun tradeWithExitPriceButMissingClosedTimestampCannotBeClosedAgain() = runBlocking {
+        val database = newDatabase()
+        try {
+            database.mt5NotificationInboxDao().insertIfNew(
+                pendingEvent(id = "orphan-exit-price", side = "SELL"),
+            )
+            val original = openTrade().copy(exitPrice = 2_645.0)
+            database.tradeRecordDao().upsert(original)
+            val repository = Mt5NotificationImportRepository(database)
+
+            assertFalse(repository.applyAsCloseToExistingTrade("orphan-exit-price", original.id))
+            assertEquals(original, database.tradeRecordDao().getById(original.id))
+            assertEquals(1, database.mt5NotificationInboxDao().observePending().first().size)
+            assertEquals("PENDING", database.mt5NotificationInboxDao().observeRecent(10).first().single().reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
     fun partialCloseNotificationCannotCloseFullTradeOrLeavePendingQueue() = runBlocking {
         val database = newDatabase()
         try {
