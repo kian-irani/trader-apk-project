@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-08 — Native documentation and roadmap reconciliation
+
+- Replaced the oversized execution plan and accumulated session handoffs with a compact live task board; historical commits remain available in Git history.
+- Reconciled the Master Roadmap around the comprehensive Native Android product. WebView, JavaScript bridge, HTML/PWA feature development are explicitly out of scope.
+- Updated the current status with exact main CI evidence, open PR states and the verified Trading accessibility test failure.
+- Refreshed architecture, feature inventory, MT5 listener, privacy, install and build/test guidance against current Native source and manifest.
+- Added explicit work items for UX acceptance, physical-device MT5/backup QA, release provenance, dependency upgrade review and repository protection.
+- No application code or Room schema was changed by this documentation update.
+
 ## Unreleased — UX-02.1 Registry-backed module persistence
 
 - Switched `AppSettings` and DataStore defaults to `AppModuleRegistry.defaults`, removing duplicated module-default lists.
