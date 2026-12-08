@@ -4,7 +4,7 @@
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
 > آخرین main: `36638475059e74094b1b8c811cc9b6a1f7e6df31` (ادغام PR #206؛ CI پس از merge در حال اجراست)  
-> آخرین SHA کد Native با CI کامل PASS قبلی: `b8f77b911e853a5285872aca42483b8421298509`؛ CI روی main جاری `36638475059e74094b1b8c811cc9b6a1f7e6df31` هنوز در حال اجراست.
+> آخرین SHA کد Native با CI کامل PASS قبلی: `b8f77b911e853a5285872aca42483b8421298509`؛ post-merge Android CI و CodeQL روی main مستنداتی `36638475059e74094b1b8c811cc9b6a1f7e6df31` نیز PASS شدند.
 
 ## خلاصه اجرایی
 
@@ -41,6 +41,9 @@
 UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه Layout را از locale انتخابی مشتق می‌کند و ترجمه کامل متن‌ها را انجام نمی‌دهد؛ ادغام PRهای Design System، Settings و Planner به‌تنهایی معیار پذیرش کامل هر جریان را پوشش نمی‌دهد.
 
 ## CI — آخرین شواهد واقعی main
+
+**Post-merge verification پس از PR #206:** روی main SHA `36638475059e74094b1b8c811cc9b6a1f7e6df31`، Android CI [48122505090](https://github.com/kian-irani/trader-apk-project/actions/runs/48122505090)، CodeQL [48122504966](https://github.com/kian-irani/trader-apk-project/actions/runs/48122504966)، Documentation link check [48122504996](https://github.com/kian-irani/trader-apk-project/actions/runs/48122504996) و Safe topic branch cleanup [48122504974](https://github.com/kian-irani/trader-apk-project/actions/runs/48122504974) همگی PASS شدند. بنابراین CI پس از merge روی این SHA تکمیل شده است. این نتیجه، PR #207 یا هر SHA بعدی را پوشش نمی‌دهد.
+
 
 آخرین main: `2872039da1be94f2be4b10541111ff14f23f640f` (پس از ادغام PR #205؛ post-merge CI در حال اجرا)  
 SHA کد Native: `2872039da1be94f2be4b10541111ff14f23f640f`؛ این تغییر صرفاً مستنداتی است و CI پس از merge هنوز در حال اجراست.
@@ -87,7 +90,9 @@ SHA کد Native: `2872039da1be94f2be4b10541111ff14f23f640f`؛ این تغییر 
 - PR #192 بسته شد چون پس از merge شدن PR #191 شاخه‌اش stale شد؛ همان تغییر تستی بدون تغییر در PR #193 منتقل و ادغام شد.
 - ۱۱ مورد Dependabot از #78 تا #88 هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
 
-PRهای فوق باید با آخرین main مقایسه شوند. ارتقای Gradle/AGP/Kotlin به‌صورت هماهنگ و در یک compatibility matrix بررسی شود؛ ادغام گروهی یا Major upgrade بدون CI مستقل ممنوع است.
+PRهای فوق با main SHA `36638475059e74094b1b8c811cc9b6a1f7e6df31` مقایسه شدند: هر ۱۱ شاخه Dependabot یک Commit جلوتر و ۲۸ تا ۹۲ Commit عقب‌تر هستند؛ هرکدام فقط یک Commit تغییر دارند. Checkهای تاریخی #78، #80–#84 و #86 روی head قدیمی موفق‌اند؛ #79، #85، #87 و #88 دارای شکست در Android/Kotlin یا workflow lint هستند. این نتایج قدیمی، اعتبارسنجی روی main فعلی محسوب نمی‌شوند. هیچ PR یا شاخه Dependabot ادغام/حذف نشد.
+
+**Branch cleanup audit:** Workflow [48122504974](https://github.com/kian-irani/trader-apk-project/actions/runs/48122504974) با موفقیت اجرا شد و گزارش نهایی آن `Deleted 0; preserved 110` بود. تمام شاخه‌های باقی‌مانده به‌علت PR باز یا diff/Commit منحصربه‌فرد حفظ شدند؛ حذف دستی شاخه‌های diverged خلاف سیاست مخزن است. شاخه `chore/disable-dependabot-automation` نیز یک Commit منحصربه‌فرد دارد که `.github/dependabot.yml` را حذف می‌کند؛ این تغییر در main ادغام نشده و عمداً دست‌نخورده باقی مانده است. فایل فعلی `.github/dependabot.yml` همچنان زمان‌بندی هفتگی دارد؛ توقف کامل زمان‌بندی نیازمند تصمیم/اقدام جداگانه مالک است.
 
 ## GitHub Issues
 
@@ -127,7 +132,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 ## نقطه ادامه
 
-1. ثبت نتیجه post-merge Android CI و CodeQL روی main SHA `36638475059e74094b1b8c811cc9b6a1f7e6df31` پس از تکمیل Runهای `481210`؛ Checkهای PR #206 روی exact head موفق‌اند، اما main CI هنوز در حال اجراست.
+1. post-merge Android CI، CodeQL، Documentation link check و safe cleanup روی main SHA `36638475059e74094b1b8c811cc9b6a1f7e6df31` همگی PASS شدند (Runs: 48122505090، 48122504966، 48122504996، 48122504974).
 2. انجام Device QA برای Health Connect provenance، pagination، offsets، DST، overlap و حفظ رکوردهای دستی؛ Issueهای #50 و #46.
 3. تکمیل reconnect/replay و lifecycle QA برای MT5؛ تست بازپخش ۲۴ ساعته PR #204 اضافه شده، اما آزمون اعلان واقعی، revoke/resume و force-stop روی گوشی لازم است؛ Issueهای #49 و #45.
 4. ادامه UX-00…UX-07، Settings/Permission Center، Backup/Restore و Reminders با تست‌های مستقل و بدون ادعای Device QA پیش از اجرای واقعی.
