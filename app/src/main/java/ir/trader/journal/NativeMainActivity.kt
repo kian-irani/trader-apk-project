@@ -63,7 +63,10 @@ class NativeMainActivity : ComponentActivity() {
     private fun showAppContent() {
         setContent {
             val settings by appContainer.settings.settings.collectAsState(initial = AppSettings())
-            TraderJournalTheme(themeMode = settings.themeMode) {
+            TraderJournalTheme(
+                themeMode = settings.themeMode,
+                localeTag = settings.localeTag,
+            ) {
                 AppNavigation(appContainer)
             }
         }

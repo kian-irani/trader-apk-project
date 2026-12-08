@@ -1,5 +1,7 @@
 package ir.trader.journal.ui.theme
 
+import android.text.TextUtils
+import android.view.View
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -11,6 +13,16 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import java.util.Locale
+
+internal fun layoutDirectionForLocale(localeTag: String): LayoutDirection {
+    val locale = Locale.forLanguageTag(localeTag)
+    return if (TextUtils.getLayoutDirectionFromLocale(locale) == View.LAYOUT_DIRECTION_RTL) {
+        LayoutDirection.Rtl
+    } else {
+        LayoutDirection.Ltr
+    }
+}
 
 private fun TraderColorPalette.toDarkColorScheme() = darkColorScheme(
     primary = primary,
@@ -73,6 +85,7 @@ val TraderShapes = Shapes(
 @Composable
 fun TraderJournalTheme(
     themeMode: String = "system",
+    localeTag: String = "fa-IR",
     content: @Composable () -> Unit,
 ) {
     val colorScheme = when (themeMode) {
@@ -86,7 +99,7 @@ fun TraderJournalTheme(
         }
     }
 
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+    CompositionLocalProvider(LocalLayoutDirection provides layoutDirectionForLocale(localeTag)) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = TraderTypography,
