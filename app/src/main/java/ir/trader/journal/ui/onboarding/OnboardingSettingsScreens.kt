@@ -283,7 +283,7 @@ fun SettingsScreen(
 
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
     ) {
         Text("تنظیمات برنامه", style = MaterialTheme.typography.headlineMedium)
         OutlinedTextField(
@@ -545,7 +545,7 @@ private fun ChoiceRow(
     choices: List<Pair<String, String>>,
     onSelected: (String) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
         Text(title, style = MaterialTheme.typography.titleSmall)
         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm), verticalAlignment = Alignment.CenterVertically) {
             choices.forEach { (value, label) ->
