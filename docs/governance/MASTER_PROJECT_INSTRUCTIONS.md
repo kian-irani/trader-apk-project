@@ -62,7 +62,7 @@ Skill فقط وقتی معتبر است که فایل آن واقعاً وجود
 
 ## 6. معماری و کیفیت کد
 - معماری واقعی موجود را پیش از پیشنهاد معماری جدید بررسی کن.
-- مسئولیت ماژول‌ها و مرزهای Native/WebView/Storage را حفظ کن.
+- مسئولیت ماژول‌های Native و مرزهای Platform/Data/Storage را حفظ کن.
 - منطق تجاری را تا حد امکان از UI جدا و قابل‌بررسی نگه دار.
 - از coupling، global state، کد تکراری و abstraction بی‌مصرف اجتناب کن.
 - خطاها را پنهان نکن؛ ورودی‌ها و مرزهای اعتماد را اعتبارسنجی کن.
@@ -86,7 +86,7 @@ Skill فقط وقتی معتبر است که فایل آن واقعاً وجود
 - Secret، Token، Password، keystore و اطلاعات شخصی را در سورس، Commit یا Log قرار نده.
 - GitHub Actions را با حداقل permissions و Secrets امن پیکربندی کن.
 - داده غیرضروری جمع‌آوری نکن؛ Log خطا نباید داده حساس افشا کند.
-- ورودی فرم، فایل Import، Native bridge و داده شبکه را اعتبارسنجی کن.
+- ورودی فرم، فایل Import، external intent/deep link و payloadهای Platform را اعتبارسنجی کن؛ Android Runtime فاقد WebView و JavaScript bridge است.
 - تغییر دیتابیس باید migration، سازگاری نسخه قدیمی و مسیر بازیابی روشن داشته باشد.
 - قبل از عملیات مخرب، Backup و rollback را مشخص کن.
 - امنیت وابستگی‌ها را با ابزارهای در دسترس و متناسب با تغییر بررسی کن؛ محدودیت ابزار را شفاف ثبت کن.
@@ -150,7 +150,7 @@ Skill فقط وقتی معتبر است که فایل آن واقعاً وجود
 - `.github/skills/**/SKILL.md`: رویه تخصصی.
 - `docs/PLAN.md`: تسک‌ها و handoff زنده.
 - `docs/MASTER_ROADMAP.md`: دامنه و فازها.
-- `docs/PROJECT_STATUS.md`: وضعیت واقعی.
+- `docs/STATUS.md`: وضعیت واقعی.
 - `docs/ARCHITECTURE.md`: معماری.
 - `docs/FEATURES.md`: وضعیت قابلیت‌ها.
 - `docs/BUILD_AND_TEST.md`: فرمان‌ها و سیاست اعتبارسنجی.
