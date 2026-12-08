@@ -34,7 +34,7 @@
 | NATIVE-14 | حذف WebView از Android Runtime انجام‌شده؛ ممیزی نهایی باز | PR #156؛ فقط parity audit، بررسی وابستگی‌های Legacy و Device smoke باقی است؛ توسعه WebView ممنوع |
 | NATIVE-15 | مسدود تا عبور از Gateها | publisher در PR #181 ادغام شده؛ RC کامل تا QA و پذیرش نهایی مجاز نیست |
 | UX-00…UX-07 | جزئی/در حال تکمیل | ادغام چند برش پیاده‌سازی به معنی تکمیل معیارهای UX نیست |
-| مستندات و ریپو | DOC-01..03 ادغام‌شده؛ DOC-04 فعال | PR #182 ادغام شد؛ این شاخه STATUS/PLAN/ROADMAP را با mergeهای #182 تا #184 همگام می‌کند |
+| مستندات و ریپو | DOC-01..04 ادغام‌شده؛ نگهداری پیوسته فعال | PR #185 و این بازبینی پس از PR #186، STATUS/PLAN/ROADMAP را با main و CI واقعی همگام کردند |
 
 ## 4. تسک‌های اولویت‌دار
 
@@ -52,11 +52,11 @@
   - نتیجه: taxonomy و root allowlist بازبینی شد؛ سندهای جاری/تاریخی تفکیک و PR #182 ادغام شد.
   - Validation: Documentation Link Check موفق؛ هیچ source، Room schema یا workflow به‌عنوان پاک‌سازی مستندات حذف نشد.
 
-- [ ] **DOC-04 — همگام‌سازی پیوسته شواهد و Snapshotهای جاری**
+- [x] **DOC-04 — همگام‌سازی پیوسته شواهد و Snapshotهای جاری**
   - Scope: پس از هر merge، STATUS/PLAN/ROADMAP و جدول PR/CI با SHA و وضعیت واقعی به‌روز بمانند؛ متن‌های تاریخی از سند جاری جدا باشند.
   - پذیرش: هیچ PR ادغام‌شده به‌عنوان باز نمایش داده نشود؛ Run قدیمی به main جدید نسبت داده نشود؛ تناقض PLAN/ROADMAP/STATUS باقی نماند.
   - فایل‌ها: `docs/STATUS.md`, `docs/PLAN.md`, `docs/MASTER_ROADMAP.md`, `docs/ROADMAP.md`.
-  - Validation: بازخوانی exact-main و Documentation Link Check.
+  - نتیجه: PR #185 وضعیت تا PR #184 را reconcile کرد؛ پس از ادغام PR #186، STATUS/PLAN/ROADMAP با main SHA `b8f77b911e853a5285872aca42483b8421298509` و Runهای CI `48077823966`، CodeQL `48077823869` و cleanup `48077824297` همگام شدند. PR #186 روی head خودش نیز تمام Checkهای لازم را پاس کرد.\n  - Validation: بازخوانی exact-main؛ Documentation link check روی PR #186 موفق بود. پس از این به‌روزرسانی، Link Check جدید لازم است.
 
 ### P0 — کیفیت و انتشار
 
@@ -73,7 +73,7 @@
   - نتیجه: افزودن testTag به LazyColumn و اسکرول کانتینر بیرونی پیش از assert؛ PR #178 روی head `fd64f695e2745884a61f1c1d16fa9fc2accf44be` با Android CI `48048649230`، CodeQL `48048649240`، Dependency Review `48048649237`، Docs `48048649218` و Artwork `48048649259` موفق و سپس با merge SHA `98d51cc31821ec4045e29357ad16b5076ecac0a8` ادغام شد. Post-merge main CI `48049541320` و CodeQL `48049541305` نیز PASS شدند.
 
 - [ ] **CI-02 — تعیین تکلیف PRهای Dependabot قدیمی**
-  - PRهای باز: #78 تا #88 و #81 (جزئیات دقیق در STATUS).
+  - PRهای باز: #78 تا #88 (۱۱ مورد Dependabot؛ جزئیات دقیق و head SHAها در STATUS).
   - پذیرش: هر PR با آخرین main مقایسه شود؛ Major upgradeهای AGP/Kotlin/Gradle به‌صورت یک Toolchain matrix مستقل و هماهنگ بررسی شوند؛ Actions major upgradeها با Runtime/Runner و syntax سازگار باشند؛ PRهای stale یا redundant بدون ادغام کورکورانه بسته/بازسازی شوند.
   - ممنوع: ادغام دسته‌جمعی نسخه‌ها یا ارتقای تصادفی Toolchain.
   - Validation: Android CI، schema، CodeQL، actionlint و تست‌های مرتبط برای هر تغییر.
@@ -121,7 +121,7 @@
   - Validation: تست Compose برای invalid BUY/SELL، error feedback، عدم فراخوانی onSave، optional fields و open/closed trade؛ از تکرار validator موجود در UI پرهیز شود.
   - نتیجه: PR #183 تست‌های Compose برای SL نامعتبر BUY، TP نامعتبر SELL، معامله باز بدون SL/TP و P/L بدون Exit را اضافه کرد؛ هر دو تست UI و عدم ذخیره در callback را بررسی می‌کنند. PR #183 ادغام شد و Android CI روی main جدید PASS است.
 
-- [ ] **NATIVE-10.6 — مدیریت شکست ذخیره‌سازی و ظرفیت صف MT5**
+- [ ] **NATIVE-10.6 — تکمیل قابلیت اطمینان صف MT5 و چرخهٔ بازیابی**
   - شاهد Issue #49: allowlist دقیق، consent coordinator، digest dedupe و Room inbox پیاده‌سازی شده‌اند؛ رفتار queue-full/storage failure و Device reconnect هنوز باید اثبات شود.
   - Scope: نتیجه capture/persist به‌صورت قابل مشاهده و قابل بازیابی مدیریت شود؛ رویداد pending هرگز بی‌صدا حذف یا به معامله نهایی تبدیل نشود.
   - پذیرش: queue cap، database error، duplicate/reconnect، payload malformed و ambiguous close تست شوند؛ خطاها بدون افشای متن خام اعلان گزارش شوند.
@@ -232,5 +232,5 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 ## 10. Handoff
 
 - نقطه شروع: [STATUS.md](STATUS.md) و آخرین main/PR/Actions.
-- DOC-01 تا DOC-03 در PR #182 ادغام شده‌اند؛ QA-01 در PR #178 و CI-01 در PR #181 تکمیل شده‌اند. NATIVE-09.5 در PR #183 و Branch cleanup در PR #184 روی main ادغام شده‌اند. گام بعد: DOC-04، NATIVE-10.6 و Workstreamهای UX/Device QA از آخرین main.
+- DOC-01 تا DOC-04 تکمیل شده‌اند؛ QA-01 در PR #178 و CI-01 در PR #181 تکمیل شده‌اند. NATIVE-09.5 در PR #183، Branch cleanup در PR #184، مستندات زنده در PR #185 و اصلاح صف Pending در PR #186 روی main ادغام شده‌اند. گام بعد: reconnect/replay و Device QA برای MT5، سپس Workstreamهای UX/Device QA از آخرین main.
 - نیاز به مالک: فعال‌سازی Branch protection و انجام تست‌های فیزیکی Android/MT5/Backup.
