@@ -352,11 +352,27 @@ fun AppNavigation(container: TraderAppContainer) {
                     isLoading = trades == null,
                     onSaveTrade = { trade -> scope.launch { container.tradeRepository.saveTrade(trade) } },
                     onDeleteTrade = { id -> scope.launch { container.tradeRepository.deleteTrade(id) } },
-                    onReviewNotification = { id -> scope.launch { container.mt5NotificationInboxRepository.markReviewed(id) } },
-                    onDiscardNotification = { id -> scope.launch { container.mt5NotificationInboxRepository.discard(id) } },
+                    onReviewNotification = { id -> scope.launch {
+                        if (container.mt5NotificationInboxRepository.markReviewed(id)) {
+                            container.mt5CaptureStatusRepository.clearWarning()
+                        }
+                    } },
+                    onDiscardNotification = { id -> scope.launch {
+                        if (container.mt5NotificationInboxRepository.discard(id)) {
+                            container.mt5CaptureStatusRepository.clearWarning()
+                        }
+                    } },
                     onEditNotification = { id, event -> scope.launch { container.mt5NotificationInboxRepository.editPending(id, event) } },
-                    onImportAsOpenTrade = { id -> scope.launch { container.mt5NotificationImportRepository.importAsNewOpenTrade(id) } },
-                    onImportAsCloseTrade = { id, tradeId -> scope.launch { container.mt5NotificationImportRepository.applyAsCloseToExistingTrade(id, tradeId) } },
+                    onImportAsOpenTrade = { id -> scope.launch {
+                        if (container.mt5NotificationImportRepository.importAsNewOpenTrade(id) != null) {
+                            container.mt5CaptureStatusRepository.clearWarning()
+                        }
+                    } },
+                    onImportAsCloseTrade = { id, tradeId -> scope.launch {
+                        if (container.mt5NotificationImportRepository.applyAsCloseToExistingTrade(id, tradeId)) {
+                            container.mt5CaptureStatusRepository.clearWarning()
+                        }
+                    } },
                     onClearReviewedHistory = { scope.launch { container.mt5NotificationInboxRepository.clearReviewedHistory() } },
                     onDismissMt5CaptureWarning = { scope.launch { container.mt5CaptureStatusRepository.clearWarning() } },
                 )
