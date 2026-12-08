@@ -105,7 +105,12 @@ private fun TimelineTaskRow(
         DailyTaskState.PLANNED -> MaterialTheme.colorScheme.outline
     }
     Row(
-        modifier = Modifier.fillMaxWidth().testTag("timeline_task_${task.id}"),
+        modifier = Modifier.fillMaxWidth()
+            .testTag("timeline_task_${task.id}")
+            .semantics(mergeDescendants = true) {
+                val time = if (showUnscheduledTime) "بدون زمان" else formatTimelineMinute(task.startMinuteOfDay ?: 0)
+                contentDescription = "$time، ${task.title}، ${timelineStateLabel(state)}"
+            },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {

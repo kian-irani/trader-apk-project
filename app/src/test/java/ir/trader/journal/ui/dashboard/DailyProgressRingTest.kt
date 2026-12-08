@@ -18,6 +18,17 @@ import org.junit.Test
 class DailyProgressRingTest {
     @get:Rule val composeRule = createComposeRule()
 
+    @Test fun zeroProgressIsAnnouncedAsAnEmptyProgressRange() {
+        composeRule.setContent {
+            TraderJournalTheme { DailyProgressRing(progressPercent = -20) }
+        }
+
+        val progressNode = composeRule.onNodeWithText("0%").fetchSemanticsNode()
+        val progressRange = progressNode.config[SemanticsProperties.ProgressBarRangeInfo]
+        assertEquals(0f, progressRange.current, 0.001f)
+        assertEquals(0f..1f, progressRange.range)
+    }
+
     @Test fun clampsProgressToValidPercentage() {
         composeRule.setContent {
             TraderJournalTheme { DailyProgressRing(progressPercent = 140) }

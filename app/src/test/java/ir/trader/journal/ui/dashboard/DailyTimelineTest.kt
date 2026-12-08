@@ -47,8 +47,34 @@ class DailyTimelineTest {
         composeRule.onNodeWithText("لغوشده").fetchSemanticsNode()
         composeRule.onNodeWithTag("timeline_now").fetchSemanticsNode()
         composeRule.onNodeWithContentDescription("اکنون، 08:20").fetchSemanticsNode()
-        composeRule.onNodeWithContentDescription("انجام‌شده").fetchSemanticsNode()
+        composeRule.onNodeWithContentDescription("10:00، مطالعه، انجام‌شده").fetchSemanticsNode()
         composeRule.onNodeWithTag("timeline_task_earlier").fetchSemanticsNode()
+    }
+
+
+    @Test fun timelineRowsExposeOneCompleteScreenReaderAnnouncement() {
+        val date = LocalDate.of(2026, 12, 8)
+        val task = PlannerTask(
+            id = "screen-reader",
+            title = "تمرین قدرتی",
+            scheduledDateEpochDay = date.toEpochDay(),
+            startMinuteOfDay = 450,
+            priority = 1,
+            createdAtEpochMillis = 1,
+            updatedAtEpochMillis = 1,
+        )
+        composeRule.setContent {
+            TraderJournalTheme {
+                DailyTimeline(
+                    tasks = listOf(task),
+                    statuses = listOf(DailyTaskStatus("screen-reader", date.toEpochDay(), DailyTaskState.STARTED)),
+                    date = date,
+                    currentMinuteOfDay = 420,
+                )
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("07:30، تمرین قدرتی، شروع‌شده").fetchSemanticsNode()
     }
 
     @Test fun timelineKeepsUnscheduledTasksVisible() {
