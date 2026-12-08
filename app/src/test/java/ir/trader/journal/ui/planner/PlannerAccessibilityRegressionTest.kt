@@ -72,7 +72,7 @@ class PlannerAccessibilityRegressionTest {
 
         composeRule.onNodeWithText("امروز").assertIsDisplayed()
         composeRule.onNodeWithText("پیشرفت امروز").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("10:00، تمرین قدرتی، انجام‌شده").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("10:00، تمرین قدرتی، انجام‌شده").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("today_open_planner").performScrollTo().assertIsDisplayed()
         composeRule.runOnIdle {
             assertEquals(LayoutDirection.Rtl, renderedDirection)
