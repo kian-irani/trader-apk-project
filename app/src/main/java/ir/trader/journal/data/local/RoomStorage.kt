@@ -56,9 +56,11 @@ data class TradeRecordEntity(
     val openedAtEpochMillis: Long, val closedAtEpochMillis: Long?, val profitLoss: Double?,
     val notes: String?, val createdAtEpochMillis: Long, val updatedAtEpochMillis: Long,
     val accountAlias: String? = null, val profitCurrencyCode: String? = null,
+    val mt5AccountTicket: String? = null,
 ) {
     init {
         require(accountAlias == null || (accountAlias == accountAlias.trim() && accountAlias.isNotBlank() && accountAlias.length <= 64))
+        require(mt5AccountTicket == null || mt5AccountTicket.matches(Regex("[0-9]{1,32}")))
         require(profitCurrencyCode == null || runCatching { Currency.getInstance(profitCurrencyCode) }.isSuccess)
     }
 }
@@ -432,7 +434,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun financeTransactionDao(): FinanceTransactionDao
     abstract fun mt5NotificationInboxDao(): Mt5NotificationInboxDao
     companion object {
-        const val SCHEMA_VERSION = 6
+        const val SCHEMA_VERSION = 7
         const val DATABASE_NAME = "trader-journal.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -484,6 +486,11 @@ abstract class TraderDatabase : RoomDatabase() {
                 database.execSQL("ALTER TABLE sleep_records ADD COLUMN sourceEndZoneOffsetSeconds INTEGER")
             }
         }
+        val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("ALTER TABLE trade_records ADD COLUMN mt5AccountTicket TEXT")
+            }
+        }
     }
 }
 
@@ -491,6 +498,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6).build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7).build().also { instance = it }
     }
 }
