@@ -61,7 +61,8 @@ class TradingAccessibilityRegressionTest {
         }
 
         composeRule.onNodeWithText("خلاصه معاملات بسته‌شده").assertIsDisplayed()
-        composeRule.onNodeWithText("XAUUSD • خرید").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("trade_list").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("XAUUSD • خرید").assertIsDisplayed()
         composeRule.onNodeWithTag("trade_add").performScrollTo().assertIsDisplayed()
         composeRule.runOnIdle {
             assertEquals(LayoutDirection.Rtl, renderedDirection)
