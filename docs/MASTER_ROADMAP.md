@@ -1,7 +1,7 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
-> **Current execution snapshot — 2026-12-08:** `main` is `d4e180786e59674705822520a671223f0f770629`. PR #156 is merged and its exact-head/post-merge CI passed; PR #158 refreshed execution documentation. PR #160 adds NATIVE-13 security/runtime guardrails and large-font Settings coverage; broader accessibility/performance/device QA remain open. PRs #150, #152, #147, #146 and #144 are integrated. NATIVE-14 device smoke QA and NATIVE-15 release remain open. Physical-device QA, NATIVE-13 hardening, NATIVE-14 WebView retirement and NATIVE-15 release remain open. The limited Wellness-only unsigned Debug preview is not a full-product release. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for executable state.
+> **Current execution snapshot — 2026-12-08:** Main is `4327f8c255c1a095c6084196ee219e9ec27598f9`. PR #160 security/runtime guardrails and large-font Settings regression are merged; exact-head and post-merge CI passed. PR #156 Native-only Android runtime retirement and PR #154 large backup round-trip coverage are integrated. PR #157 reviewed-history cleanup is under CI after replacing a failing Dialog semantics assertion with an inline confirmation card. NATIVE-10 lifecycle/device QA, NATIVE-11 physical-device recovery, NATIVE-12 account/currency normalization, NATIVE-13 broad accessibility/performance, NATIVE-14 device smoke/parity and NATIVE-15 release gates remain open. No full-product Native release or device QA is claimed. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for current evidence.
 
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
@@ -453,10 +453,10 @@ This section supersedes earlier PHASE 29 execution snapshots and handoffs where 
 | NATIVE-07 | DONE | Workouts, hydration, optional nutrition, focus/study; Room v2; PR #73 |
 | NATIVE-08 | DONE | Tasks, events and personal finance; PR #74 |
 | NATIVE-09 | DONE | Native manual trade journal, checklist and R metrics; PR #75 |
-| NATIVE-10 | NEXT | MT5 read-only notification ingestion and review pipeline |
-| NATIVE-11 | OPEN | Unified app-wide backup/restore/import/export |
+| NATIVE-10 | PARTIAL — listener, consent, inbox and user-confirmed import integrated; PR #157 retention cleanup in CI | Physical-device lifecycle/revocation QA remains |
+| NATIVE-11 | PARTIAL — unified encrypted backup, SAF, Settings and crash recovery integrated; PR #154 large-data test passed | Physical-device recovery QA remains |
 | NATIVE-12 | OPEN | Analytics and reports |
-| NATIVE-13 | PARTIAL — PR #160 in review | Security/runtime guardrails and large-font Settings coverage; broader accessibility/performance/device QA remain |
+| NATIVE-13 | PARTIAL — PR #160 merged | Security/runtime guardrails and large-font Settings coverage; broader accessibility/performance/device QA remain |
 | NATIVE-14 | PARTIAL — runtime retired in PR #156 | Physical-device smoke QA and final parity acceptance remain |
 | NATIVE-15 | OPEN | Native Release Candidate and verified preview |
 

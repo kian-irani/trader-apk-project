@@ -1,12 +1,13 @@
-> **Current execution note (2026-12-08):** `main` is `d4e180786e59674705822520a671223f0f770629`. PR #156 is merged and exact-head plus post-merge CI passed; PR #158 synchronized the roadmap. PR #160 adds NATIVE-13 exported-component/security/runtime checks and large-font Settings coverage; exact-head CI is pending. PRs #150, #152, #147, #146 and #144 are integrated. NATIVE-10 device permission QA, NATIVE-11 migration/device acceptance, NATIVE-12 account/currency normalization, NATIVE-13 broader accessibility/performance/device QA, NATIVE-14 device smoke QA and NATIVE-15 release gates remain open. NATIVE-10 physical-device permission lifecycle QA, NATIVE-11 migration/device acceptance, NATIVE-12 account/currency normalization, NATIVE-13 security/accessibility/performance, NATIVE-14 WebView retirement and NATIVE-15 release gates remain open. UX-00…UX-07 are partially integrated, not complete. The latest published Native preview remains limited Wellness-only unsigned Debug APK, not a full-product release.
+> **Current execution note — 2026-12-08:** `main` is `4327f8c255c1a095c6084196ee219e9ec27598f9`. PR #156 removed the Android WebView Activity/bridge and APK web asset mirror; exact-head and post-merge CI passed. PR #160 adds exported-component/privacy/runtime guardrails and large-font Settings coverage; exact-head and post-merge CI passed. PR #154 adds a 1,500-trade/300-reminder backup round-trip test. PR #157 adds confirmed clearing of reviewed MT5 history while preserving pending notifications; the first test failure was traced to the dialog semantics test and replaced with an inline confirmation flow; latest CI is running. NATIVE-10 listener lifecycle/device QA, NATIVE-11 physical-device recovery, NATIVE-12 account/currency normalization, NATIVE-13 broad accessibility/performance audit, NATIVE-14 device smoke/parity and NATIVE-15 release gates remain open. UX-00…UX-07 are partial, not complete. The public Native preview remains Wellness-only unsigned Debug APK.
 
 ## Active continuation — Native lifecycle, backup and reporting | P1
 
 - [x] **NATIVE-10.4 — Robolectric permission/consent regression coverage.** PR #139 is integrated; tests cover exact listener component matching, grant/revocation state, Settings navigation and consent persistence/revocation across repository recreation. Physical-device E2E remains separate.
 - [ ] **NATIVE-10.5 — Physical-device permission lifecycle QA.** Verify real notification access grant, revoke, app restart, consent revoke and no-capture behavior after either gate is disabled.
 - [x] **NATIVE-11.4a — SAF file import/export and user-facing restore preview.** PR #146 is integrated.
-- [x] **NATIVE-11.4b — Durable cross-store restore journal.** PR #150 is merged; it atomically persists the pre-restore Room + DataStore snapshot, rolls both stores back on startup after process death, and gates app UI until recovery succeeds. Exact-head CI passed; physical-device and migration acceptance remain open.
-- [ ] **NATIVE-11.5 — Backup recovery acceptance.** Verify migration compatibility, corrupt/truncated files, wrong password, interrupted restore, large datasets and physical-device recovery.
+- [x] **NATIVE-11.4b — Durable cross-store restore journal.** PR #150 is merged; it atomically persists the pre-restore Room + DataStore snapshot, rolls both stores back on startup after process death, and gates app UI until recovery succeeds. Exact-head CI passed; physical-device recovery acceptance remains open.
+- [x] **NATIVE-11.5a — Automated backup recovery acceptance.** Room migration v1→v4, wrong passphrase, tampered/truncated ciphertext, malformed/unsupported schema, process-death rollback and large dataset round-trip (1,500 trades + 300 reminders) are covered by tests; PR #154 exact-head CI passed.
+- [ ] **NATIVE-11.5b — Physical-device backup recovery acceptance.** Verify SAF import/export, passphrase handling, interrupted restore/restart, reminder rescheduling and recovery UI on a physical Android device.
 - [x] **NATIVE-12.1 — Native trading reports UI.** PR #141 merged as `43464e3960e6ceb6b1b52433bba1411baf237138`; exact-head Android CI, Compose tests, lint, Debug APK and CodeQL passed before merge. Post-merge main CI and CodeQL are still running at the current main SHA.
 - [x] **NATIVE-12.2 — Native life, wellness and finance reports.** PR #144 is integrated; reports use existing Room records, keep currencies separate and do not infer missing sleep/activity values. Account/currency normalization and QA remain separate follow-ups.
   - Device acceptance: grant Android Notification Access, enable in-app auto-journal consent, receive an MT5 notification, revoke each gate independently, force-stop/restart the app and confirm capture remains disabled whenever either gate is off.
@@ -770,10 +771,10 @@
 | NATIVE-07 | Fitness، آب/تغذیه و Study/Focus | P1 | Done | Room v2، migration v1→v2، Repository و Wellness Backup codec؛ workout CRUD/session/set؛ hydration/nutrition create/edit/delete؛ focus session/history؛ Compose/Room tests و exact-head CI موفق. Workout-specific reminder و Device QA در backlog جدا باقی‌اند |
 | NATIVE-08 | Tasks، Events و Personal Finance | P1 | Done (PR #74 merged) | Room v3 و migration v2→v3؛ رویداد/تقویم و درآمد/هزینه؛ Compose CRUD و تست‌های DAO/UI؛ PR #74 exact-head CI و merge به main موفق؛ post-merge main CI در حال تکمیل هنگام handoff |
 | NATIVE-09 | Trading Planner، Risk، Checklist و Journal | P0 | In Progress (PR preparation) | صفحه Native ترید با CRUD معامله، چک‌لیست پایدار در notes، محاسبه R/R و realized-R؛ ریسک پولی/حجم فقط با داده حساب و مشخصات قرارداد معتبر؛ تست‌های Domain/Compose و CI دقیق PR لازم است |
-| NATIVE-10 | MT5 Notification Listener و pipeline | P1 | Backlog | کلید روشن/خاموش Journal در Settings؛ وضعیت و درخواست دسترسی Notification Listener با توضیح و مسیر Settings سیستم؛ parser مستقل، dedup/idempotency، صف پایدار و Needs Review؛ فقط‌خواندنی |
-| NATIVE-11 | Backup/Restore و Import/Export | P0 | Backlog | فرمت نسخه‌دار، validate-before-write، atomic import/rollback، round-trip و corruption tests |
+| NATIVE-10 | MT5 Notification Listener و pipeline | P1 | Partial — PRs #127/#130/#136/#139 merged; #157 in CI | رضایت دوگانه، parser، dedup، Room inbox، review/edit/discard و import تأییدشده ادغام شده؛ clear-reviewed-history در PR #157؛ lifecycle/revocation و device QA باز |
+| NATIVE-11 | Backup/Restore و Import/Export | P0 | Partial — PRs #131–#137/#146/#147/#150/#154 merged | Room/DataStore backup، encryption، SAF، preview/confirmation، Settings، process-death rollback و automated migration/corruption/large-data tests ادغام شده؛ physical-device recovery QA باز |
 | NATIVE-12 | Reports، Analytics و Weekly Review | P1 | Backlog | گزارش زندگی/ترید با شاخص‌های روشن و تست فرمول/بازه زمانی |
-| NATIVE-13 | Security، Accessibility، Performance و QA | P0 | In review — PR #160 | exported-component/privacy/runtime guards، WCAG contrast، font-scale، RTL، offline/performance و device QA |
+| NATIVE-13 | Security، Accessibility، Performance و QA | P0 | PARTIAL — PR #160 merged | exported-component/privacy/runtime guards، WCAG contrast، large-font Settings regression؛ full TalkBack/RTL، offline/performance profiling و device QA remain |
 | NATIVE-14 | حذف WebView از Runtime | P1 | PARTIAL — integrated in PR #156 | NativeMainActivity تنها entry point؛ حذف Activity/JS bridge و کلاس‌های legacy؛ عدم بسته‌بندی mirror وب در APK؛ static audit passed؛ device smoke QA remains |
 | NATIVE-15 | Native Preview و Release Candidate | P1 | Backlog | APK از SHA مشخص، CI سبز، Release Notes/checksum و QA نصب؛ بدون ادعای Production signing |
 
@@ -1115,7 +1116,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 - **NATIVE-01 through NATIVE-09:** integrated. NATIVE-09 is PR #75, merged; manual Native trade journal CRUD, trading checklist and R metrics are present.
 - **Post-merge validation:** CI run [47815404603](https://github.com/kian-irani/trader-apk-project/actions/runs/47815404603) PASS; CodeQL run [47815404631](https://github.com/kian-irani/trader-apk-project/actions/runs/47815404631) PASS, both on this main commit.
 - **Next milestone:** NATIVE-10 — read-only, opt-in MT5 notification pipeline. Do not activate the existing listener until consent enforcement, parser tests, durable/idempotent queue and review UX are complete.
-- **Remaining:** NATIVE-11 unified app backup/restore; NATIVE-12 analytics; NATIVE-13 security/accessibility/performance/device QA; NATIVE-14 WebView retirement; NATIVE-15 Native RC.
+- **Remaining:** NATIVE-10 physical-device consent QA; NATIVE-11 migration/device acceptance; NATIVE-12 account/currency normalization; NATIVE-13 full accessibility/performance/device QA; NATIVE-14 device smoke QA; NATIVE-15 Native RC.
 - **Release truth:** no Native public preview, production-signed APK or physical-device QA is currently verified. Existing old Releases are legacy Hybrid previews.
 - **Safety:** monetary position sizing remains disabled until valid account balance and instrument contract metadata are explicitly supplied. No broker credentials or order execution.
 
@@ -1292,7 +1293,7 @@ This workstream is scheduled before NATIVE-10…15 by explicit owner direction. 
 ## Latest execution handoff — 2026-12-07
 
 - Completed: NATIVE-11 Wellness export consistency improvement (PR #119 merged). Full-app Room + DataStore backup/restore is still open.
-- Completed: PR #120 merged localized daily-progress semantics and range accessibility assertions. In progress: PR #160 adds security/runtime static checks and large-font Settings regression coverage; broader device and RTL QA remain.
+- Completed: PR #120 localized daily-progress semantics/range accessibility assertions and PR #160 static security/runtime checks plus large-font Settings regression. Remaining: full TalkBack/RTL, broad-screen and performance/device QA.
 - Next parallel work: continue NATIVE-10 consent/revocation/review lifecycle and NATIVE-13 accessibility/security audits on separate branches with disjoint paths. Keep Manifest, Room schema, app container, settings and navigation changes serialized.
 - Never enable `MtListener` before complete explicit opt-in, permission lifecycle/revocation, structured parsing, deduplication, redaction/retention and review/edit/delete UX.
 
@@ -1385,7 +1386,8 @@ The UX redesign is **not complete**. Merged implementation slices must not be mi
 - [x] **NATIVE-11-ORCH-02-RUNTIME** — Implement cross-store restore orchestration with compensating rollback for runtime failures (PR #137). [ ] **NATIVE-11-ORCH-02-CRASH** — Add durable process-death recovery journal; Room transaction and DataStore edit are atomic individually, not together.
 - [x] **NATIVE-11-IO-01** — Android Storage Access Framework export/import, file type/size checks, passphrase entry/confirmation, progress and actionable errors (PR #146).
 - [x] **NATIVE-11-UX-01** — Restore preview with counts, schema compatibility, Replace/Cancel decision and explicit warning before destructive replacement (PR #146).
-- [ ] **NATIVE-11-QA-01** — Migration compatibility, corrupted/truncated file, wrong password, interrupted/process-death restore, large dataset and physical-device tests. Unit coverage and CI for codec/SAF screen are integrated; cross-store process-death recovery/device validation remain.
+- [x] **NATIVE-11-QA-01a** — Automated migration, corrupted/truncated file, wrong password, unsupported schema, interrupted/process-death restore and large dataset tests; PRs #150 and #154 exact-head CI passed.
+- [ ] **NATIVE-11-QA-01b** — Physical-device validation of SAF, restore interruption/restart, reminder rescheduling and recovery UI.
 
 ### NATIVE-10 current integration handoff
 - PR #127 is merged: pending-only review/edit state transitions and repository validation are integrated.
@@ -1400,5 +1402,5 @@ The UX redesign is **not complete**. Merged implementation slices must not be mi
 - [ ] **NATIVE-10-IMPORT-01** — Add an explicit user-confirmed import flow from reviewed MT5 events to TradeRecord. For open events, confirm a new trade with editable entry/SL/TP/volume. For close events, require the user to select the matching open trade and confirm exit price/profit; never infer or pair automatically from an ambiguous notification ticket.
 - [ ] **NATIVE-10-LIFECYCLE-01** — Add end-to-end tests for permission absent/granted/revoked, app resume, service disconnect/reconnect, process restart, duplicate active notifications, malformed payloads and unrelated package notifications.
 - [ ] **NATIVE-10-DEVICE-01** — Verify the actual MetaTrader 5 Android app notification formats and listener lifecycle on a physical Android device; confirm user can enable and revoke access.
-- [ ] **NATIVE-10-RETENTION-01** — Add user-facing clear-inbox/history action and verify bounded retention and backup/restore behavior.
+- [ ] **NATIVE-10-RETENTION-01** — Add user-facing clear-reviewed-history action that preserves pending events and verify bounded retention/backup behavior (PR #157; latest CI in progress).
 - [ ] Keep NATIVE-10 partial until import, lifecycle and device gates pass.
