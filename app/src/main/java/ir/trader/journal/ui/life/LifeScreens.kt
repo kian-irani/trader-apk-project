@@ -40,13 +40,13 @@ import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.Habit
 import ir.trader.journal.domain.model.HabitLog
 import ir.trader.journal.domain.model.SleepRecord
+import ir.trader.journal.data.health.AndroidHealthConnectSleepPageSource
+import ir.trader.journal.data.health.HealthConnectSleepReader
 import ir.trader.journal.domain.model.Reminder
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.PermissionController
 import androidx.health.connect.client.records.SleepSessionRecord
-import androidx.health.connect.client.request.ReadRecordsRequest
-import androidx.health.connect.client.time.TimeRangeFilter
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -148,31 +148,28 @@ fun LifeScreen(
                         healthError = "دسترسی خواب لغو شده است؛ دوباره اجازه بدهید."
                         return@launch
                     }
-                    val end = Instant.now()
-                    val start = end.minusSeconds(30L * 24L * 60L * 60L)
-                    val response = client.readRecords(
-                        ReadRecordsRequest<SleepSessionRecord>(
-                            timeRangeFilter = TimeRangeFilter.between(start, end),
-                            pageSize = 1000,
-                        ),
-                    )
-                    response.records.forEach { source ->
+                    val pageSource = AndroidHealthConnectSleepPageSource(context)
+                    check(pageSource.hasReadSleepPermission()) {
+                        "Sleep permission has not been granted"
+                    }
+                    val imported = HealthConnectSleepReader(pageSource).readRecent()
+                    imported.forEach { source ->
                         val now = System.currentTimeMillis()
                         onSaveSleep(
                             SleepRecord(
-                                id = "health-connect-${source.metadata.id}",
+                                id = "health-connect-${source.sourceRecordId}",
                                 bedtimeEpochMillis = source.startTime.toEpochMilli(),
                                 wakeTimeEpochMillis = source.endTime.toEpochMilli(),
-                                note = source.metadata.dataOrigin.packageName,
+                                note = source.dataOriginPackageName,
                                 createdAtEpochMillis = now,
                                 updatedAtEpochMillis = now,
                             ),
                         )
                     }
-                    healthError = if (response.records.isEmpty()) {
+                    healthError = if (imported.isEmpty()) {
                         "در ۳۰ روز اخیر رکورد خوابی در Health Connect پیدا نشد."
                     } else {
-                        "${response.records.size} رکورد خواب همگام‌سازی شد."
+                        "${imported.size} رکورد خواب همگام‌سازی شد."
                     }
                 } catch (cancelled: CancellationException) {
                     throw cancelled
