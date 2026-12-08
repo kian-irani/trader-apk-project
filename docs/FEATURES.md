@@ -1,6 +1,6 @@
 # فهرست قابلیت‌ها
 
-> **وضعیت Native — 2026-12-08:** NATIVE-01 تا NATIVE-09 ادغام شده‌اند. NATIVE-10 اکنون شامل دریافت اختیاری اعلان‌های MT4/MT5 با Notification Access اندروید و رضایت مستقل داخل برنامه، صف Room، بازبینی/ویرایش/حذف، تاریخچه و واردسازی صریح رویداد تأییدشده به معامله است (PRهای #127، #130 و #136). تست‌های Robolectric برای تشخیص دقیق مجوز، لغو دسترسی، صفحه تنظیمات سیستم و ماندگاری/لغو رضایت داخل برنامه اضافه شده‌اند؛ تست End-to-End چرخه واقعی مجوز و QA گوشی واقعی هنوز بازند. NATIVE-11 شامل زیرساخت snapshot همه ۱۵ جدول Room، snapshot یادآورها و تاریخچه DataStore، codec نسخه‌دار و رمزگذاری AES-GCM/PBKDF2 است؛ PR #137 هماهنگ‌سازی Restore دو مخزن و مدل پیش‌نمایش را اضافه می‌کند، اما SAF، journal بازیابی پس از crash، رابط Restore و QA دستگاه باز هستند. NATIVE-12 تا NATIVE-15 و UX-00 تا UX-07 طبق [STATUS.md](STATUS.md) هنوز کامل نشده‌اند.
+> **وضعیت Native — 2026-12-08:** NATIVE-01 تا NATIVE-09 ادغام شده‌اند. NATIVE-10 شامل NotificationListenerService اختیاری، رضایت مستقل داخل برنامه، فیلتر بسته‌های MT4/MT5، صف Room، بازبینی/ویرایش/حذف و واردسازی صریح معامله باز یا خروج روی معامله انتخاب‌شده با تأیید کاربر است؛ lifecycle و QA گوشی واقعی هنوز بازند. NATIVE-11 شامل snapshot تمام ۱۵ جدول Room و DataStore، رمزگذاری نسخه‌دار برای فایل پشتیبان خارجی، SAF import/export، پیش‌نمایش Restore، اتصال به Settings و AtomicFile-backed recovery journal با startup rollback است (PRهای #131–#137، #146، #147 و #150). تست‌های مهاجرت/خرابی/حجم بالا و QA دستگاه بازند. NATIVE-12 شامل گزارش‌های Trading، Life، Wellness و Finance است؛ نرمال‌سازی حساب/ارز و QA نهایی بازند. UX-00 تا UX-07 و NATIVE-13 تا NATIVE-15 طبق [STATUS.md](STATUS.md) کامل نیستند.
 
 ## تفسیر وضعیت با هدف Native — 2026-12-06
 
@@ -21,7 +21,7 @@
 | پوسته Android فعلی | Native shell + Legacy transition | NativeMainActivity launcher است؛ MainActivity قدیمی WebView فقط کد انتقالی و non-exported است |
 | پل JavaScript/Java | موجود؛ Legacy | در معماری نهایی حذف می‌شود |
 | ذخیره‌سازی محلی | موجود در کد | ساختار و مهاجرت داده نیازمند ممیزی |
-| پشتیبان و بازیابی | جزئی؛ فقط Wellness در Native | Wellness Backup codec نسخه‌دار موجود است؛ Backup/Restore یکپارچه همه ماژول‌ها در NATIVE-11 باز است؛ QA واقعی Restore روی گوشی باز است |
+| پشتیبان و بازیابی | Native؛ جزئی تا تکمیل QA | Snapshot تمام ۱۵ جدول Room و DataStore reminders، فایل خارجی رمزگذاری‌شده، SAF export/import، پیش‌نمایش/تأیید Restore و journal بازیابی process-death در PRهای #131–#137 و #146/#147/#150؛ تست‌های جامع و QA دستگاه باز است |
 | رابط ماژولار | برنامه‌ریزی‌شده | ابتدا نقشه‌برداری، سپس استخراج تدریجی |
 
 ## زندگی روزمره
@@ -43,8 +43,8 @@
 
 | قابلیت | وضعیت | یادداشت |
 |---|---|---|
-| دریافت اعلان MT5 در Legacy | موجود در کد قدیمی؛ Native هنوز تحویل نشده | Native NATIVE-10 باید opt-in، fail-closed و فقط‌خواندنی باشد؛ Listener فعلی نباید زودتر فعال شود |
-| فیلتر اعلان MT5 در Legacy | موجود در کد قدیمی | رفتار باید پیش از انتقال به Native ممیزی و با نمونه‌های واقعی تست شود |
+| دریافت اعلان MT5 در Native | پیاده‌سازی‌شده؛ opt-in و fail-closed | NotificationListenerService با رضایت مستقل داخل برنامه و مجوز Android، فیلتر بسته‌های MT4/MT5 و صف پایدار Room؛ lifecycle/revocation و QA گوشی واقعی باز است |
+| فیلتر اعلان MT5 | Native پیاده‌سازی‌شده؛ device validation باز | فقط بسته‌های MetaTrader مجاز پردازش می‌شوند؛ نمونه‌های واقعی نسخه‌های MT5 و بروکرها باید روی گوشی بررسی شوند |
 | پارسر اعلان Legacy | موجود در کد قدیمی | معادل Native در NATIVE-10 هنوز باید پیاده‌سازی و تست شود |
 | ژورنال معاملات Native | پیاده‌سازی‌شده در NATIVE-09 | ثبت دستی، ویرایش/حذف، معیارهای R و تست‌های Domain/Compose؛ تطبیق خودکار MT5 در NATIVE-10 است |
 | محاسبه R | Native پیاده‌سازی‌شده؛ تحلیل جامع باز | معیارهای R و اعتبارسنجی جهت SL/TP موجود است؛ گزارش‌های جامع NATIVE-12 هستند |
@@ -52,7 +52,7 @@
 | برنامه جلسات بازار | موجود در کد | زمان‌ها و تغییر منطقه زمانی ممیزی شوند |
 | چک‌لیست معامله Native | پیاده‌سازی‌شده در NATIVE-09 | چک‌لیست پایدار در notes معامله ذخیره می‌شود؛ QA دستگاه باز است |
 | برنامه‌ریزی ریسک Native | پایه پیاده‌سازی‌شده | اعتبارسنجی جهت SL/TP موجود است؛ position sizing و ریسک پولی تا ورود موجودی و contract metadata غیرفعال می‌ماند |
-| تطبیق خودکار رویدادهای MT5 | نیازمند ممیزی | خروج جزئی، netting و قالب بروکر تست شوند |
+| واردسازی رویداد MT5 به ژورنال | Native پیاده‌سازی‌شده؛ lifecycle QA باز | ثبت صریح معامله باز یا خروج روی معامله انتخاب‌شده با تأیید کاربر و تراکنش اتمیک؛ بدون تطبیق خودکار ticket یا اجرای سفارش |
 | اجرای خودکار سفارش | خارج از محدوده | برنامه نباید معامله را باز/بسته/ویرایش کند |
 
 | Manifest و Service Worker برای PWA | در کد ارجاع شده اما فایل‌ها موجود نیستند | index.html به manifest.webmanifest و sw.js اشاره می‌کند؛ در PHASE 23 باید اضافه و تست شوند |
@@ -130,7 +130,7 @@
 | Fitness، آب/تغذیه، Study/Focus | Native پیاده‌سازی‌شده؛ Device QA و چند توسعه تکمیلی باز | NATIVE-07؛ Room v2، Repository، Compose UI، migration/backup tests، workout CRUD، hydration/nutrition edit/delete و focus history؛ exact-head CI موفق؛ بدون ادعای Device QA |
 | Tasks، Events و Finance | Native پیاده‌سازی‌شده | NATIVE-08 در PR #74 ادغام شده است |
 | Trading Journal، Checklist و R metrics | Native پیاده‌سازی‌شده | NATIVE-09 در PR #75 ادغام شده است؛ گزارش‌ها در NATIVE-12 باز هستند |
-| MT5 Listener فقط‌خواندنی | برنامه‌ریزی‌شده؛ فعلاً disabled fail-closed | NATIVE-10؛ opt-in، صف پایدار، deduplication و review UX الزامی است |
+| MT5 Listener فقط‌خواندنی | Native پیاده‌سازی‌شده؛ opt-in و fail-closed | رضایت داخل برنامه و Notification Access مستقل، deduplication، review/edit/discard و import تأییدشده؛ lifecycle و retention QA باز است |
 | Backup/Restore و Import/Export | برنامه‌ریزی‌شده | NATIVE-11 |
 | Reports و Weekly Review | برنامه‌ریزی‌شده | NATIVE-12 |
 | Security، Accessibility، Performance و QA | برنامه‌ریزی‌شده | NATIVE-13 |
