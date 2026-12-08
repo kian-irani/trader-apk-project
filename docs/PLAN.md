@@ -1414,4 +1414,5 @@ The UX redesign is **not complete**. Merged implementation slices must not be mi
 - Full-app backup codec and restore journal must round-trip new fields and preserve null legacy values.
 - Reports must aggregate only within a single account alias and currency bucket. No cross-currency sum or conversion without a separately approved, sourced FX-rate model.
 - Validation includes domain constraints, editor/import UI, MT5 import currency mapping only where explicit in the parsed event, report calculations and full backup/restore regression.
+- **Execution checkpoint — 2026-12-08:** implementation is in progress on `work/native-12-3-account-currency-20261208`. The additive v4→v5 migration, nullable account/currency metadata, backup codec, explicit MT5 currency mapping and per-account/currency report grouping are staged for exact-head CI; generated schema v5 is pending Room/KSP export and must not be hand-edited.
 
