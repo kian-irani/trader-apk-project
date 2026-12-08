@@ -73,8 +73,8 @@ class TradingScreenTest {
 
         compose.onNodeWithText("حساب: Monta Primary  •  ارز: USD").fetchSemanticsNode()
         compose.onNodeWithText("حساب: Monta Primary  •  ارز: EUR").fetchSemanticsNode()
-        compose.onNodeWithText("خالص: 100  •  برد: 1  •  نرخ برد: 100%").fetchSemanticsNode()
-        compose.onNodeWithText("خالص: 40  •  برد: 1  •  نرخ برد: 100%").fetchSemanticsNode()
+        compose.onNodeWithText("خالص: 100  •  برد: 1  •  نرخ برد: 100.0%").fetchSemanticsNode()
+        compose.onNodeWithText("خالص: 40  •  برد: 1  •  نرخ برد: 100.0%").fetchSemanticsNode()
     }
 
     @Test fun tradeEditorExposesAccountAndCurrencyFields() {
