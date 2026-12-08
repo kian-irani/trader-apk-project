@@ -17,14 +17,17 @@ class FullAppRestoreJournal private constructor(
     private val atomicFile: AtomicFile,
 ) {
     constructor(context: Context) : this(
-        AtomicFile(File(context.applicationContext.filesDir, FILE_NAME)),
+        AtomicFile(File(context.applicationContext.noBackupFilesDir, FILE_NAME)),
     )
 
     internal constructor(file: File) : this(AtomicFile(file))
 
     @Synchronized
     fun write(previous: FullAppBackupPayload) {
-        val bytes = FullAppBackupCodec.encode(previous).toByteArray(StandardCharsets.UTF_8)
+        val encoded = FullAppBackupCodec.encode(previous)
+        // Never persist a recovery point that the bounded decoder cannot read after restart.
+        FullAppBackupCodec.decode(encoded)
+        val bytes = encoded.toByteArray(StandardCharsets.UTF_8)
         val output = atomicFile.startWrite()
         try {
             output.write(bytes)
