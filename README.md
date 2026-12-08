@@ -197,7 +197,7 @@ The Native listener is implemented as an opt-in feature. Capture requires both A
 | Document | What it contains |
 |---|---|
 | [Product scope](docs/PRODUCT_SCOPE.md) | Mission, boundaries and non-goals |
-| [Execution plan](docs/PLAN.md) | Prioritized tasks, acceptance criteria and next handoff |
+| [Execution plan](docs/PLAN.md) | Live task board, acceptance criteria and next action |
 | [Master roadmap](docs/MASTER_ROADMAP.md) | Product phases and milestone definitions |
 | [Current status](docs/STATUS.md) | Verified implementation state and blockers |
 | [Feature inventory](docs/FEATURES.md) | Implemented, partial and planned features |
@@ -206,14 +206,14 @@ The Native listener is implemented as an opt-in feature. Capture requires both A
 | [Build & test](docs/BUILD_AND_TEST.md) | Local and CI validation instructions |
 | [Changelog](CHANGELOG.md) | Version and milestone history |
 | [Support & donations](docs/community/DONATE.md) | Optional support channels and TRON address |
-| [Execution plan](docs/PLAN.md) | Live task board, acceptance criteria and next action |
 | [Reading guide](docs/GETTING_STARTED.md) | Recommended contributor and user reading order |
 | [Documentation index](docs/README.md) | Full user, developer and repository guides |
 | [Brand guide](docs/BRAND.md) | Product identity and visual system |
 | [Routine planner](docs/ROUTINE-PLANNER.md) | Planning inputs and current schedule boundaries |
 | [MetaTrader logging](docs/METATRADER-LOGGING.md) | Implemented Native opt-in listener, structured inbox and physical QA |
 | [Repository settings](docs/REPO-SETTINGS.md) | GitHub metadata and owner-only actions |
-| [Repository profile](docs/REPOSITORY_PROFILE.md) | Prepared GitHub description, topics and social-preview handoff |\n| [Project audit](docs/PROJECT_AUDIT_2026-12-08.md) | Documentation and repository findings from 8 December 2026 |
+| [Repository profile](docs/REPOSITORY_PROFILE.md) | Prepared GitHub description, topics and social-preview handoff |
+| [Project audit](docs/PROJECT_AUDIT_2026-12-08.md) | Documentation and repository findings from 8 December 2026 |
 
 ## Privacy & security
 
