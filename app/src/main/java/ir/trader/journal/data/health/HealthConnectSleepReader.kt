@@ -24,6 +24,7 @@ data class HealthConnectSleepSession(
 ) {
     init {
         require(sourceRecordId.isNotBlank())
+        require(dataOriginPackageName.isNotBlank())
         require(endTime.isAfter(startTime))
     }
 }
