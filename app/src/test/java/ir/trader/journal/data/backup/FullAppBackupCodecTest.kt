@@ -24,9 +24,25 @@ class FullAppBackupCodecTest {
         val decoded = FullAppBackupCodec.decode(encoded)
 
         assertEquals(payload, decoded)
-        assertTrue(encoded.contains("\"schemaVersion\":2"))
+        assertTrue(encoded.contains("\"schemaVersion\":3"))
         assertTrue(encoded.contains("\"mt5InboxEvents\""))
         assertTrue(encoded.contains("\"reminderLogs\""))
+    }
+
+    @Test
+    fun legacyBackupWithoutSleepProvenanceDecodesWithNullMetadata() {
+        val current = FullAppBackupCodec.encode(samplePayload())
+        val legacy = current
+            .replace(",\"sourceRecordId\":\"source-1\"", "")
+            .replace(",\"sourceProviderPackageName\":\"com.example.health\"", "")
+            .replace(",\"sourceStartZoneOffsetSeconds\":12600", "")
+            .replace(",\"sourceEndZoneOffsetSeconds\":12600", "")
+        val decoded = FullAppBackupCodec.decode(legacy)
+        val sleep = decoded.room.sleepRecords.single()
+        assertNull(sleep.sourceRecordId)
+        assertNull(sleep.sourceProviderPackageName)
+        assertNull(sleep.sourceStartZoneOffsetSeconds)
+        assertNull(sleep.sourceEndZoneOffsetSeconds)
     }
 
     @Test
@@ -67,7 +83,7 @@ class FullAppBackupCodecTest {
             exportedAtEpochMillis = 2_000L,
             plannerTasks = listOf(PlannerTaskEntity("task-1", "Planner", "note", "general", 20_000L, 480, 30, 2, 127, true, 1L, 2L)),
             dailyTaskStatuses = listOf(DailyTaskStatusEntity("task-1", 20_000L, "DONE", "done", 2L)),
-            sleepRecords = listOf(SleepRecordEntity("sleep-1", 100L, 900L, 4, "rested", 1L, 2L)),
+            sleepRecords = listOf(SleepRecordEntity("sleep-1", 100L, 900L, 4, "rested", 1L, 2L, "source-1", "com.example.health", 12_600, 12_600)),
             habits = listOf(HabitEntity("habit-1", "Water", null, "ml", 500.0, 127, false, 1L)),
             habitLogs = listOf(HabitLogEntity("habit-1", 20_000L, 250.0, "glass", 2L)),
             tradeRecords = listOf(TradeRecordEntity("trade-1", "XAUUSD", "BUY", 2_000.0, 1_990.0, 2_020.0, null, 0.1, 100L, null, null, "plan", 1L, 2L, "Monta Primary", "USD")),
