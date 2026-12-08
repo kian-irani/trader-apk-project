@@ -76,7 +76,7 @@ These are illustrative vector mockups derived from current Compose labels and fl
 
 ![Three-screen showcase collage](assets/showcase-collage.svg)
 
-Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.svg) — this is not an implemented desktop client.
+Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.svg) — illustration only; no desktop client is planned or implemented.
 
 | Today dashboard | Trading journal | Settings |
 |---|---|---|
@@ -97,7 +97,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 
 ## Product principles
 
-- **Native Android:** Kotlin, Jetpack Compose and native Android APIs; WebView/HTML/JavaScript are legacy reference material, not the target runtime.
+- **Native Android:** Kotlin, Jetpack Compose and native Android APIs; WebView, HTML and JavaScript are outside the Android product roadmap; no new feature development is performed there.
 - **Local-first and offline-first:** personal and trading records are stored locally. No backend, account system or cloud synchronization is part of the current MVP.
 - **Persian-first and RTL:** Persian is a first-class interface language; symbols, prices and technical values retain correct LTR presentation.
 - **Consent-based permissions:** explain each permission, request it only when needed and show how to revoke it.
@@ -207,12 +207,12 @@ Before Native activation, the project requires explicit Notification Access cons
 | [Build & test](docs/BUILD_AND_TEST.md) | Local and CI validation instructions |
 | [Changelog](CHANGELOG.md) | Version and milestone history |
 | [Support & donations](docs/community/DONATE.md) | Optional support channels and TRON address |
-| [Project plan entry point](docs/PLAN.md) | Root-level pointer to the detailed execution plan |
+| [Execution plan](docs/PLAN.md) | Live task board, acceptance criteria and next action |
 | [Reading guide](docs/GETTING_STARTED.md) | Recommended contributor and user reading order |
 | [Documentation index](docs/README.md) | Full user, developer and repository guides |
 | [Brand guide](docs/BRAND.md) | Product identity and visual system |
 | [Routine planner](docs/ROUTINE-PLANNER.md) | Planning inputs and current schedule boundaries |
-| [MetaTrader logging](docs/METATRADER-LOGGING.md) | Current disabled state and future read-only design |
+| [MetaTrader logging](docs/METATRADER-LOGGING.md) | Implemented Native opt-in listener, structured inbox and physical QA |
 | [Repository settings](docs/REPO-SETTINGS.md) | GitHub metadata and owner-only actions |
 | [Repository profile](docs/REPOSITORY_PROFILE.md) | Prepared GitHub description, topics and social-preview handoff |
 
@@ -226,7 +226,7 @@ Before Native activation, the project requires explicit Notification Access cons
 
 ## Project workflow
 
-Development uses short-lived topic branches and Pull Requests into the sole canonical `main` branch. A milestone is complete only after implementation, relevant tests, exact-head CI, merge and post-merge verification. Historical notes in the Plan/Roadmap are retained for traceability; the latest status snapshot is authoritative.
+Development uses short-lived topic branches and Pull Requests into the sole canonical `main` branch. A milestone is complete only after implementation, relevant tests, exact-head CI, merge and post-merge verification. Historical session records remain in Git history; the live Plan and Roadmap contain only current work.
 
 - [Issues & task tracking](https://github.com/kian-irani/trader-apk-project/issues)
 - [Pull requests](https://github.com/kian-irani/trader-apk-project/pulls)
