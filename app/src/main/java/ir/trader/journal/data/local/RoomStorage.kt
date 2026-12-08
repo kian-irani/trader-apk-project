@@ -52,6 +52,7 @@ data class TradeRecordEntity(
     val stopLoss: Double?, val takeProfit: Double?, val exitPrice: Double?, val volume: Double?,
     val openedAtEpochMillis: Long, val closedAtEpochMillis: Long?, val profitLoss: Double?,
     val notes: String?, val createdAtEpochMillis: Long, val updatedAtEpochMillis: Long,
+    val accountAlias: String? = null, val profitCurrencyCode: String? = null,
 )
 
 @Entity(tableName = "workout_plans", indices = [Index(value = ["isActive"])])
@@ -392,7 +393,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun financeTransactionDao(): FinanceTransactionDao
     abstract fun mt5NotificationInboxDao(): Mt5NotificationInboxDao
     companion object {
-        const val SCHEMA_VERSION = 4
+        const val SCHEMA_VERSION = 5
         const val DATABASE_NAME = "trader-journal.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -430,6 +431,12 @@ abstract class TraderDatabase : RoomDatabase() {
                 database.execSQL("CREATE INDEX IF NOT EXISTS index_mt5_notification_inbox_reviewState ON mt5_notification_inbox(reviewState)")
             }
         }
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("ALTER TABLE trade_records ADD COLUMN accountAlias TEXT")
+                database.execSQL("ALTER TABLE trade_records ADD COLUMN profitCurrencyCode TEXT")
+            }
+        }
     }
 }
 
@@ -437,6 +444,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4).build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5).build().also { instance = it }
     }
 }
