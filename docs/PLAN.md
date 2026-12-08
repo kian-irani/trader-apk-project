@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-08 (پس از ادغام PRهای #201، #203، #204، #205، #206 و #207؛ Documentation Link Check و Safe Cleanup روی main PASS، Android CI و CodeQL در حال اجرا)  
+> آخرین بازبینی: 2026-12-08 (پس از ادغام PRهای #201، #203، #204، #205، #206 و #207؛ Android CI، CodeQL، Documentation Link Check و Safe Cleanup روی main PASS)  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
