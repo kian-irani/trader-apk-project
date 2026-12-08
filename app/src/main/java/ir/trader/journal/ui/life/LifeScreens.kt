@@ -71,6 +71,7 @@ fun LifeScreen(
     reminders: List<Reminder>,
     timezoneId: String,
     onSaveSleep: suspend (SleepRecord) -> Unit,
+    onImportSleep: suspend (SleepRecord) -> Boolean = { record -> onSaveSleep(record); true },
     onDeleteSleep: suspend (String) -> Unit,
     onSaveHabit: suspend (Habit) -> Unit,
     onSaveHabitLog: suspend (HabitLog) -> Unit,
@@ -153,23 +154,23 @@ fun LifeScreen(
                         "Sleep permission has not been granted"
                     }
                     val imported = HealthConnectSleepReader(pageSource).readRecent()
+                    var newlyImportedCount = 0
                     imported.forEach { source ->
                         val now = System.currentTimeMillis()
-                        onSaveSleep(
-                            SleepRecord(
-                                id = "health-connect-${source.sourceRecordId}",
-                                bedtimeEpochMillis = source.startTime.toEpochMilli(),
-                                wakeTimeEpochMillis = source.endTime.toEpochMilli(),
-                                note = source.dataOriginPackageName,
-                                createdAtEpochMillis = now,
-                                updatedAtEpochMillis = now,
-                            ),
+                        val record = SleepRecord(
+                            id = "health-connect-${source.sourceRecordId}",
+                            bedtimeEpochMillis = source.startTime.toEpochMilli(),
+                            wakeTimeEpochMillis = source.endTime.toEpochMilli(),
+                            note = source.dataOriginPackageName,
+                            createdAtEpochMillis = now,
+                            updatedAtEpochMillis = now,
                         )
+                        if (onImportSleep(record)) newlyImportedCount++
                     }
                     healthError = if (imported.isEmpty()) {
                         "در ۳۰ روز اخیر رکورد خوابی در Health Connect پیدا نشد."
                     } else {
-                        "${imported.size} رکورد خواب همگام‌سازی شد."
+                        "$newlyImportedCount رکورد خواب جدید وارد شد؛ ${imported.size - newlyImportedCount} مورد قبلاً ثبت شده بود."
                     }
                 } catch (cancelled: CancellationException) {
                     throw cancelled
