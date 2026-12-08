@@ -4,7 +4,7 @@
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
 > آخرین main: `cbfd63f9b88771c0c2268176602324200d351fff` (ادغام PR #214؛ Room schema v7 و تطبیق حساب MT5 در ژورنال)  
-> آخرین SHA کد Native با تمام Checkهای exact-head موفق: `442fb555e5aae42cbd7786d7892b1b388001ea57` (PR #214؛ Android Debug + Room schema، Java/Kotlin و JavaScript CodeQL و سایر Checkها PASS). Post-merge روی main: Legacy JS/workflow lint، JavaScript CodeQL و Safe cleanup PASS؛ Android CI و Java/Kotlin CodeQL هنوز در حال اجرا هستند (Runs: `48165297149`، `48165297065`، `48165297298`).
+> آخرین SHA کد Native با تمام Checkهای exact-head موفق: `442fb555e5aae42cbd7786d7892b1b388001ea57` (PR #214؛ Android Debug + Room schema، Java/Kotlin و JavaScript CodeQL و سایر Checkها PASS). Post-merge روی main SHA `cbfd63f9b88771c0c2268176602324200d351fff` نیز Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و Safe cleanup همگی PASS شدند (Runs: `48165297149`، `48165297065`، `48165297298`).
 
 ## خلاصه اجرایی
 
@@ -43,12 +43,12 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 ## CI — آخرین شواهد واقعی main
 
-**Post-merge verification پس از PR #214:** روی main SHA `cbfd63f9b88771c0c2268176602324200d351fff`، Legacy JS/workflow lint، JavaScript CodeQL و Safe topic branch cleanup PASS شده‌اند. Android Debug + Room schema و Analyze java-kotlin هنوز در حال اجرا هستند؛ تا پایان آن‌ها، post-merge CI کامل PASS محسوب نمی‌شود.
+**Post-merge verification پس از PR #214:** روی main SHA `cbfd63f9b88771c0c2268176602324200d351fff` تمام workflowهای زیر PASS شدند؛ شامل Android Debug + Room schema، هر دو CodeQL، Legacy JS/workflow lint و Safe topic branch cleanup.
 
 | Workflow | Run | نتیجه |
 |---|---:|---|
-| Android CI | [48165297149](https://github.com/kian-irani/trader-apk-project/actions/runs/48165297149) | در حال اجرا |
-| CodeQL Security Analysis | [48165297065](https://github.com/kian-irani/trader-apk-project/actions/runs/48165297065) | JavaScript PASS؛ Java/Kotlin در حال اجرا |
+| Android Debug + Room schema / CI | [48165297149](https://github.com/kian-irani/trader-apk-project/actions/runs/48165297149) | PASS |
+| CodeQL Security Analysis (Java/Kotlin + JavaScript/TypeScript) | [48165297065](https://github.com/kian-irani/trader-apk-project/actions/runs/48165297065) | PASS |
 | Legacy JS regression + workflow lint | [48165297149](https://github.com/kian-irani/trader-apk-project/actions/runs/48165297149) | PASS |
 | Safe topic branch cleanup | [48165297298](https://github.com/kian-irani/trader-apk-project/actions/runs/48165297298) | PASS |
 
@@ -97,7 +97,7 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 ### PRهای باز
 
-- PRهای #205 تا #214 که در این زنجیره ثبت شده‌اند، شامل #208 تا #212 و #214، ادغام شده‌اند؛ PR باز محصولی دیگری در این زنجیره باقی نمانده است. ۱۱ PR باز Dependabot از #78 تا #88 همچنان نیازمند بررسی جداگانه‌اند.
+- PRهای #208، #209، #211، #212 و #214 در این زنجیره ادغام شده‌اند؛ PR باز محصولی دیگری در این زنجیره باقی نمانده است. ۱۱ PR باز Dependabot از #78 تا #88 همچنان نیازمند بررسی جداگانه‌اند.
 - PRهای #201، #203، #204، #205، #206، #207، #208، #209، #211، #212 و #214 ادغام شده‌اند؛ #197 و #198 superseded/بسته‌اند و #199 نیز ادغام شده است.
 - PR #192 بسته شد چون پس از merge شدن PR #191 شاخه‌اش stale شد؛ همان تغییر تستی بدون تغییر در PR #193 منتقل و ادغام شد.
 - ۱۱ مورد Dependabot از #78 تا #88 هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
@@ -144,7 +144,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 ## نقطه ادامه
 
-1. PR #214 روی main SHA `cbfd63f9b88771c0c2268176602324200d351fff` ادغام شده است. تمام ۹ Check exact-head روی SHA `442fb555e5aae42cbd7786d7892b1b388001ea57` موفق بودند؛ بررسی post-merge Android CI و Java/Kotlin CodeQL هنوز در حال اجراست. وضعیت جاری در جدول CI بالاتر ثبت شده است.
+1. PR #214 روی main SHA `cbfd63f9b88771c0c2268176602324200d351fff` ادغام شده است. تمام ۹ Check exact-head روی SHA `442fb555e5aae42cbd7786d7892b1b388001ea57` موفق بودند؛ post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe cleanup نیز روی همین merge SHA PASS شدند.
 2. انجام Device QA برای Health Connect provenance، pagination، offsets، DST، overlap و حفظ رکوردهای دستی؛ Issueهای #50 و #46.
 3. تکمیل MT5 lifecycle QA روی گوشی: اعطا/لغو مستقل دو Gate، اعلان واقعی، reconnect/replay، force-stop و تأیید عدم Capture پس از revoke. PR #209 Close را به DEAL و حجم کامل محدود کرد؛ PR #212 ORDER را از مسیر open import رد می‌کند؛ PR #214 Close از حساب متفاوت را برای معامله MT5 متصل رد می‌کند. Partial close هنوز پشتیبانی نمی‌شود و باید Pending بماند؛ Issueهای #49 و #45.
 4. ادامه UX-00…UX-07، Settings/Permission Center، Backup/Restore و Reminders با تست‌های مستقل و بدون ادعای Device QA پیش از اجرای واقعی.
