@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ PRهای #211، #212 و #214 ادغام شده‌اند. آخرین main: `cbfd63f9b88771c0c2268176602324200d351fff`. تمام Checkهای exact-head PR #214 موفق بودند؛ بررسی post-merge Android CI و Java/Kotlin CodeQL هنوز در حال اجراست.  
+> آخرین بازبینی: 2026-12-09؛ PRهای #211، #212 و #214 ادغام شده‌اند. آخرین main: `cbfd63f9b88771c0c2268176602324200d351fff`. تمام Checkهای exact-head و post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe cleanup موفق‌اند.  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
