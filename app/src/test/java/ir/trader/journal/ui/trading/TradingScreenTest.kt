@@ -88,7 +88,7 @@ class TradingScreenTest {
             }
         }
         compose.onNodeWithTag("trade_add").performClick()
-        compose.onNodeWithTag("trade_entry_price").performTextInput("2000")
+        compose.onNodeWithTag("trade_entry_price").performScrollTo().performTextInput("2000")
         compose.onNodeWithTag("trade_account_alias").performTextInput("  Monta   Primary ")
         compose.onNodeWithTag("trade_profit_currency").performTextInput("usd")
         compose.onNodeWithText("ذخیره").performClick()
