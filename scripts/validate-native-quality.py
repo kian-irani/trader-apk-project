@@ -93,10 +93,19 @@ def main() -> None:
                 fail(f"{description} found in production source: {source.relative_to(ROOT)}")
 
     service = (JAVA_ROOT / "Mt5NotificationListenerService.kt").read_text(encoding="utf-8")
+    coordinator_path = JAVA_ROOT / "platform/Mt5NotificationCaptureCoordinator.kt"
+    try:
+        coordinator = coordinator_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        fail(f"cannot read Native MT5 capture coordinator: {exc}")
     if "Log." in service or "android.util.Log" in service:
         fail("MT5 notification content must never be logged")
-    if "MessageDigest.getInstance(\"SHA-256\")" not in service:
+    if "Log." in coordinator or "android.util.Log" in coordinator:
+        fail("MT5 notification content must never be logged by the capture coordinator")
+    if "MessageDigest.getInstance(\"SHA-256\")" not in coordinator:
         fail("MT5 deduplication must use a one-way digest rather than storing raw notification text")
+    if "payload.text" not in coordinator or "persistParsedEvent(deduplicationKey, event, capturedAtEpochMillis)" not in coordinator:
+        fail("MT5 coordinator must persist structured parsed fields, never raw notification text")
 
     journal = JAVA_ROOT / "data/backup/FullAppRestoreJournal.kt"
     journal_text = journal.read_text(encoding="utf-8")
