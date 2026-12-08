@@ -3,7 +3,7 @@
  > آخرین بازبینی: 2026-12-08 (پس از PR #191)  
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
-> آخرین main: `f30f8df0e95716fe2dc6dd188becad3a9934c027` (PR #191 و PR #193 ادغام شدند؛ post-merge CI در حال اجرا)  
+> آخرین main: `f30f8df0e95716fe2dc6dd188becad3a9934c027` (PR #191 و PR #193 ادغام شدند؛ post-merge CI PASS)  
 > آخرین SHA کد Native با CI کامل PASS: `b8f77b911e853a5285872aca42483b8421298509`
 
 ## خلاصه اجرایی
@@ -42,7 +42,7 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 ## CI — آخرین شواهد واقعی main
 
-آخرین main: `f30f8df0e95716fe2dc6dd188becad3a9934c027` (PR #191؛ post-merge CI در حال اجرا)  
+آخرین main: `f30f8df0e95716fe2dc6dd188becad3a9934c027` (PR #191 و #193؛ post-merge CI PASS)  
 SHA کد Native تأییدشده پیشین: `b8f77b911e853a5285872aca42483b8421298509`
 
 | Workflow | Run | نتیجه | پوشش مشاهده‌شده |
@@ -52,7 +52,7 @@ SHA کد Native تأییدشده پیشین: `b8f77b911e853a5285872aca42483b8421
 | Documentation link check | [48079356452](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356452) | PASS | لینک‌های مستندات روی SHA `95de29d` |
 | Safe topic branch cleanup | [48079356334](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356334) | PASS | پاک‌سازی امن پس از push به main روی SHA `95de29d` |
 
-**CI پس از PR #191 و #193:** Android CI run `48088112627`، CodeQL run `48088112676` و safe branch cleanup run `48088112574` روی main SHA `f30f8df0e95716fe2dc6dd188becad3a9934c027`. تا تکمیل این Runها، این SHA را PASS اعلام نکنید.
+**CI پس از PR #191 و #193:** روی main SHA `f30f8df0e95716fe2dc6dd188becad3a9934c027`، بررسی‌های Android Debug + Room schema، Java/Kotlin و JavaScript/TypeScript، Legacy JS regression/workflow lint و safe branch cleanup همگی PASS شدند.
 
 در Android CI روی SHA کد `b8f77b9` و سپس main مستنداتی `95de29d`، validate Room، Native privacy، Native-only runtime، Native security/quality، unit tests، Android lint، assembleDebug و Legacy regression/workflow lint موفق بوده‌اند. هر دو Job CodeQL روی هر دو SHA موفق‌اند. Checkهای PR #186 روی head `58f4ac7111e9bdee25feb59c58a74200cfb71c16` شامل Dependency Review، Documentation link check و Artwork export نیز موفق بوده‌اند (Runs: [48076907055](https://github.com/kian-irani/trader-apk-project/actions/runs/48076907055)، [48076906903](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906903)، [48076906782](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906782)).
 
@@ -76,8 +76,9 @@ SHA کد Native تأییدشده پیشین: `b8f77b911e853a5285872aca42483b8421
 
 ### PRهای باز
 
-- [#193](https://github.com/kian-irani/trader-apk-project/pull/193) — MT5 pending inbox validation tests؛ روی main جدید ساخته شده؛ exact-head Android CI و CodeQL در حال اجرا.
-- PR #192 بسته شد چون پس از merge شدن PR #191 شاخه‌اش stale شد؛ همان تغییر تستی بدون تغییر در PR #193 منتقل شده است.
+- [#195](https://github.com/kian-irani/trader-apk-project/pull/195) — plan/roadmap/status reconciliation؛ اصلاح یافته Health Connect و ثبت شواهد CI؛ در حال اعتبارسنجی.
+- [#196](https://github.com/kian-irani/trader-apk-project/pull/196) — Native Health Connect paginated sleep reader؛ Android CI و CodeQL در حال اجرا.
+- PR #192 بسته شد چون پس از merge شدن PR #191 شاخه‌اش stale شد؛ همان تغییر تستی بدون تغییر در PR #193 منتقل و ادغام شد.
 - ۱۱ مورد Dependabot از #78 تا #88 هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
 
 PRهای فوق باید با آخرین main مقایسه شوند. ارتقای Gradle/AGP/Kotlin به‌صورت هماهنگ و در یک compatibility matrix بررسی شود؛ ادغام گروهی یا Major upgrade بدون CI مستقل ممنوع است.
