@@ -1,7 +1,7 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
-> **Current execution snapshot — 2026-12-08:** `main` is `bea4b9a9faa135fe8fe8537391c77ba2ba3e1202`. PR #150 is merged; durable cross-store restore recovery, startup gating and process-restart regression coverage are integrated, with exact-head and post-merge CI passed. PR #152 refreshed execution documentation. PR #156 removes the legacy Android WebView runtime and APK asset mirror; exact-head CI and device smoke QA are pending. PRs #144, #146 and #147 are also integrated. Physical-device QA, NATIVE-13 hardening, NATIVE-14 WebView retirement and NATIVE-15 release remain open. The limited Wellness-only unsigned Debug preview is not a full-product release. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for executable state.
+> **Current execution snapshot — 2026-12-08:** Main is `711db3e3ea558968148599fd67ec5d68687c6156`. PR #156 removed the legacy Android WebView Activity/JavaScript bridge, legacy listener/alarm classes and APK web asset mirror; exact-head CI passed and post-merge main CI is running. PR #154 adds large backup restore coverage (1,500 trades + 300 reminders). PR #157 adds user-confirmed clearing of reviewed MT5 history while preserving pending events; CI is in progress. NATIVE-10 listener lifecycle/device QA, NATIVE-11 physical-device recovery, NATIVE-12 account/currency normalization, NATIVE-13 accessibility/performance, NATIVE-14 device smoke/parity and NATIVE-15 release gates remain open. No full-product Native release or device QA is claimed. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for current evidence.
 
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
