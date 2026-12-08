@@ -315,11 +315,6 @@ private fun Mt5InboxEditDialog(
     var takeProfit by remember(initial) { mutableStateOf(initial.takeProfit?.toString().orEmpty()) }
     var profit by remember(initial) { mutableStateOf(initial.profit?.toString().orEmpty()) }
     var error by remember { mutableStateOf<String?>(null) }
-    val buyStopLossError = stringResource(R.string.trade_validation_buy_stop_loss)
-    val buyTakeProfitError = stringResource(R.string.trade_validation_buy_take_profit)
-    val sellStopLossError = stringResource(R.string.trade_validation_sell_stop_loss)
-    val sellTakeProfitError = stringResource(R.string.trade_validation_sell_take_profit)
-    val genericTradeValidationError = stringResource(R.string.trade_validation_generic)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -399,6 +394,11 @@ private fun TradeEditorDialog(
     var notes by remember(initial) { mutableStateOf(decoded.first) }
     var checklist by remember(initial) { mutableStateOf(decoded.second) }
     var error by remember { mutableStateOf<String?>(null) }
+    val buyStopLossError = stringResource(R.string.trade_validation_buy_stop_loss)
+    val buyTakeProfitError = stringResource(R.string.trade_validation_buy_take_profit)
+    val sellStopLossError = stringResource(R.string.trade_validation_sell_stop_loss)
+    val sellTakeProfitError = stringResource(R.string.trade_validation_sell_take_profit)
+    val genericTradeValidationError = stringResource(R.string.trade_validation_generic)
 
     AlertDialog(
         onDismissRequest = onDismiss,
