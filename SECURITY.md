@@ -1,7 +1,7 @@
 # Security Policy / سیاست امنیتی
 
 ## Supported scope
-Security reports are welcome for the Android application, Web/PWA, build workflows and repository configuration.
+Security reports are welcome for the Native Android application, GitHub Actions workflows and repository configuration. Legacy Web/PWA files are not an active product target.
 
 ## Reporting a vulnerability
 Please do not publish exploit details, broker credentials, tokens, keystores, account identifiers or private notification contents in a public Issue.
