@@ -63,3 +63,16 @@
 ## خروجی این ممیزی
 
 اسناد جاری `PLAN.md`, `MASTER_ROADMAP.md`, `STATUS.md`, `BUILD_AND_TEST.md`, `ARCHITECTURE.md`, `FEATURES.md`, `METATRADER-LOGGING.md`, `PRIVACY.md`, `INSTALL.md`, `README.md`, `README.fa.md`, `STRUCTURE.md` و `CHANGELOG.md` بازنویسی/همگام شدند. این گزارش ممیزی، دلیل تغییرات و شواهد زمان بررسی را نگه می‌دارد؛ وضعیت زنده همچنان فقط در STATUS است.
+
+## GitHub Issue backlog reconciliation
+
+در ادامه ممیزی، ۱۶ Issue باز مرتبط با پروژه بررسی شدند:
+
+- ۱۲ Issue Native به‌روزرسانی شدند: #52, #49, #48, #51, #50, #32, #47, #46, #45, #44, #31 و #4.
+- Issue #48 اکنون implementation را تکمیل‌شده ثبت می‌کند و فقط lifecycle/device QA باز است؛ default DataStore برابر false و دو Gate مستقل در capture coordinator بررسی شدند.
+- Issue #49 با exact package allowlist، consent recheck، digest dedupe، Room inbox و confirmed import همگام شد؛ queue failure/reconnect/device QA باز است.
+- Issue #51 نقص واقعی اعتبارسنجی جهت SL/TP در فرم Native Kotlin/Compose ثبت شد؛ این یک تسک کدنویسی جدید است.
+- Issue #50 از مسیر قدیمی JavaScript به Kotlin/Native تغییر دامنه یافت؛ pagination بیش از ۱۰۰ session باید در سورس جاری اثبات شود.
+- Issueهای #53 و #29 مربوط به PWA، #2 مربوط به Legacy baseline و #30 مربوط به انتقال مخزن قدیمی با دلیل `not_planned` بسته شدند. بستن #30 هیچ تغییری در مخزن قدیمی ایجاد نکرد.
+- هیچ Issue یا سابقه‌ای حذف نشده است؛ شرح و معیارهای جدید در GitHub حفظ شده‌اند.
+
