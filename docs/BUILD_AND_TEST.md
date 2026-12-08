@@ -1,13 +1,20 @@
 ## Current validation state — 2026-12-08
 
-- Canonical main: `6e042a703fad3adb578d4cc22414a759ebdb0487`.
-- PR #170 exact head `d17fcd6d64ec0c9633d6b341eba0fa26e378c686`: Android CI `48026859770`, CodeQL `48026859780`, Dependency Review `48026859775`, docs links `48026859901` and artwork export `48026859782` passed. It adds bilingual Persian/English Settings search, ZWNJ/whitespace normalization, filtered sections and explicit no-result UX.
-- PR #171 exact head `62b0def4038b5fa34dd7af400378d4872396b5f9`: Android CI `48027108656`, CodeQL `48027108768`, Dependency Review `48027108742`, docs links `48027108684` and artwork export `48027108730` passed. It adds Planner/Today RTL and large-font scroll reachability regression coverage; this is automated Compose/Robolectric QA, not physical-device TalkBack QA.
-- PR #165 exact head `f99c0464cb0c9e20842f847a39fefdda4c12d6b4`: Android CI `48027856963`, CodeQL `48027857093`, Dependency Review `48027856935`, docs links `48027857078` and artwork export `48027856966` passed. It adds Room v4→v5 migration/schema v5, nullable account/currency fields, full backup round-trip, explicit MT5 mapping and account/currency-specific financial grouping.
-- Post-merge main CI `48028864973` and CodeQL `48028864997` passed on `8ff40ad2bc72ebb3d16f503eeec041b4838779fa`. After PR #169, current main CI `48029718029` and CodeQL `48029718777` are running on `6e042a703fad3adb578d4cc22414a759ebdb0487`; recheck before the next integration.
-- PR #169 merged as `6e042a703fad3adb578d4cc22414a759ebdb0487`; baseline workflow `48027875566` successfully rendered, committed and verified the updated onboarding PNG. Exact-head feature CI `48028904846`, CodeQL `48028904852`, Dependency Review `48028904876`, documentation links `48028904771` and artwork export `48028904881` all passed. UX-01 remains partial until full feature-screen migration and visual review are accepted.
-- No production-signed release, Play Store release or physical-device QA is claimed. Current published preview remains limited Wellness-only unsigned Debug APK.
+- Canonical `main`: `2a3c132d2d986552a0a4714ef730de8f3f2897a4`.
+- PR #173 merged as `a76ecb575e84037fe48fd8780795ed5bb812cb49`; exact-head Android/Room, legacy JS/workflow lint, CodeQL Java/Kotlin + JavaScript/TypeScript, dependency review, documentation links and artwork checks passed.
+- PR #174 merged as `536525d4483e77b873cca78656d6901747f83a11ab`; exact-head Android/Room, legacy JS/workflow lint, both CodeQL languages, dependency review, documentation links and artwork checks passed.
+- PR #175 merged as `edcd0a9a901c43f7c62f4ed0bc8266c2516e32a7`; exact-head Android/Room, legacy JS/workflow lint, both CodeQL languages, dependency review, documentation links and artwork checks passed.
+- PR #176 merged as `2a3c132d2d986552a0a4714ef730de8f3f2897a4` from final PR head `2c5cd99fc1f2a7cbbc7b349975cfc5aed3313c3c`. Android CI run `48043303836`, CodeQL run `48043303794`, Dependency Review `48043303956`, documentation links `48043303880` and artwork export `48043304114` passed; the check-run set also records the JS/workflow lint and both CodeQL language jobs as successful.
+- Post-merge main CI `48044382712`, CodeQL `48044382576` and documentation-link check `48044382530` all passed on `2a3c132d2d986552a0a4714ef730de8f3f2897a4`.
+- No full-product Native Preview, production-signed APK, Play Store release or physical-device QA is claimed. The currently documented public APK remains an older limited-scope unsigned Debug preview.
 
+## Native Preview release gate — NATIVE-15
+
+- The current `.github/workflows/release.yml` is being hardened to publish only versioned `vX.Y.Z-preview.N` tags. Stable-looking tags such as `v1.0.0` must not invoke an unsigned Debug publisher.
+- The release workflow requires the tag SHA to equal the exact current `main` HEAD and checks the current-main results for Android Debug/Room, legacy JS/workflow lint, both CodeQL languages and documentation links before it builds.
+- It reruns Room/Native architecture/runtime/privacy/quality checks, shared JavaScript syntax/regression suites, workflow consistency/actionlint, Android unit/Compose tests, lint, Roborazzi screenshot verification and Debug APK assembly.
+- A successful preview package includes the APK, `SHA256SUMS`, source SHA and workflow-run metadata, with release notes that state clearly that the APK is unsigned and for testing only.
+- This workflow does not produce a production-signed APK. Physical-device install/upgrade, notification/Health Connect behavior, backup recovery, TalkBack, performance and feature-parity checks remain separate NATIVE-15 prerequisites. No preview tag has been created or published by this work.
 
 ## Root-cause-first failure protocol
 

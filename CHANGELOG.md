@@ -1,23 +1,45 @@
 # Changelog
 
-## Unreleased — UX-02.1 Registry-backed module persistence
+## Unreleased — NATIVE-15 preview release gate hardening
 
-- Switched `AppSettings` and DataStore defaults to `AppModuleRegistry.defaults`, removing duplicated module-default lists.
-- Resolve transitive prerequisites before updating the DataStore module set; reject unknown IDs before any preference mutation so invalid updates cannot partially persist.
-- Added repository regression tests for default parity, prerequisite resolution and atomic rejection. Full module-picker UI, dependent visibility and physical-device acceptance remain separate.
+- Restrict the Native Debug publisher to immutable `vX.Y.Z-preview.N` tags; require exact current-main source and successful Android/Room, legacy JS/workflow-lint, both CodeQL languages and documentation-link checks before any preview is built.
+- Align release validation with Room/Native architecture/runtime/privacy/quality preflights, shared JS regression suites, Android lint, Roborazzi verification and Debug APK artifact metadata/checksum.
+- Keep the artifact explicitly unsigned and test-only. No tag or release was published; physical-device and full Native product gates remain open.
 
-## Unreleased — UX-02 registry-driven module picker
+## Unreleased — UX-02 Registry + Settings integrated
 
-- Replaced the three fixed Settings module switches with a searchable category-grouped picker generated from `AppModuleRegistry` metadata.
-- Enabling a dependent module activates its prerequisites; disabling a parent removes dependent Navigation routes and sub-tabs while explicitly retaining their saved data.
-- Gated Today entry points, bottom navigation, Life tabs and Wellness tabs from the same enabled-module set; a route redirects to Today if its module is disabled while open. Today and Settings remain available so modules can be re-enabled.
-- Added Compose/unit regression coverage for dependency activation, dependent route/tab hiding, data-preservation messaging and module-specific search. Exact-head Android CI, Roborazzi and CodeQL remain the acceptance gates.
+- PR #175 made `AppModuleRegistry` the single source of module defaults and validates/resolves dependencies atomically at the DataStore boundary.
+- PR #176 added the searchable nine-module picker and registry-driven Navigation, Today, Life/Wellness and Reports visibility. Turning modules off hides dependent UI without deleting saved data.
+- PR #176 exact-head Android/Room, JS/workflow lint, CodeQL Java/Kotlin and JavaScript/TypeScript, Dependency Review, documentation links and artwork checks all passed; merge SHA `2a3c132d2d986552a0a4714ef730de8f3f2897a4`.
+- Parent UX-02 remains partial for instant DataStore application and permission-attention UX.
+
+## Unreleased — NATIVE-10 capture lifecycle testability
+
+- PR #173 short-circuits Android Notification Listener access before reading in-app consent, preventing consent/settings reads when OS access is revoked; JUnit regression coverage confirms payload inspection and persistence remain skipped.
+- PR #173 exact-head Android/Room, JS/workflow lint, both CodeQL languages, Dependency Review, docs and artwork checks passed. Real-device grant/revoke/restart/MT5-format QA remains open.
+
+## Unreleased — UX-01.3 shared spacing tokens
+
+- PR #174 migrated repeated 4/8/12/16/20/24/32dp layout gaps and content insets to the shared `TraderSpacing` tokens across nine Native Compose screen files, preserving exact dimensions.
+- PR #174 exact-head Android/Room, JS/workflow lint, both CodeQL languages, Dependency Review, docs and artwork checks passed. Broader theme/visual and physical-device QA remain open.
+
+## UX-02.1 — Registry-backed module persistence (merged in PR #175)
+
+- `AppModuleRegistry.defaults` is the sole source for the default enabled-module set in `AppSettings` and DataStore.
+- Resolve prerequisites before writing preferences and reject unknown IDs atomically.
+- Repository regression tests cover defaults, dependency resolution and no-partial-write behavior; exact-head required checks passed.
+
+## UX-02.2 — Registry-driven module picker (merged in PR #176)
+
+- Replaced fixed Settings module switches with a searchable, category-grouped picker driven by all nine `AppModuleRegistry` entries.
+- Enabling resolves prerequisites; disabling hides dependent navigation, Today entries, Life/Wellness tabs and Reports sections/metrics without deleting stored records.
+- Added Compose/unit regression coverage for prerequisite activation, route/tab availability, report filtering, search and data-retention messaging. Exact-head checks passed; see `docs/STATUS.md` for the merged SHA and evidence.
 
 ## Unreleased — UX-01 shared Native spacing tokens
 
 - Replaced repeated 4/8/12/16/20/24/32dp layout gaps and content insets with the existing `TraderSpacing` tokens across Planner, Life, Personal, Wellness, Trading, Dashboard timeline, Onboarding/Settings and Reports Compose screens.
 - Preserved the exact dp values and left component geometry, divider/icon sizing and bespoke dimensions unchanged; no feature behavior or stored data was modified.
-- Roborazzi pixel-diff and exact-head Android CI are pending PR validation; physical-device visual QA remains separate.
+- PR #174 exact-head Android/Room, JS/workflow lint, both CodeQL languages, Dependency Review, documentation links and artwork rendering passed; physical-device visual QA remains separate.
 
 All notable changes are recorded here. Native preview builds are test builds unless a release explicitly documents production signing.
 
