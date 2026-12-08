@@ -156,3 +156,17 @@ The initial Native persistence boundary is merged into main and validated by PR 
 ## NATIVE-05 — Native dashboard, planner and checklist
 
 PR #68 is merged. Today dashboard, Planner and Checklist run in Jetpack Compose, backed by PlannerRepository and Room v1. The domain scheduling layer handles one-off and weekly tasks, start-date boundaries, daily progress and next-action selection. Planner supports task create/edit/delete, weekly navigation/date picker, optional time/duration/priority and recurrence. Checklist persists per-date status. Exact-head and post-merge CI passed; physical-device QA remains pending.
+
+## Native UX integration update — 2026-12-08
+
+### Searchable Settings — PR #170
+
+Native Settings now includes a bilingual Persian/English search field. Search normalizes whitespace and Persian ZWNJ, filters relevant settings groups without changing saved preferences and displays an explicit no-results state. The settings Save action remains available. Functional and Compose regression tests cover normalization, filtering, empty results and preservation of state. Typed settings schema, module dependency/hide-not-delete behavior and instant apply remain open UX-02 acceptance items.
+
+### Planner and Today accessibility regression — PR #171
+
+Automated Compose/Robolectric tests verify RTL direction and reachability of Planner/Today timeline and primary actions at large font scales. Timeline items expose a complete screen-reader announcement. This improves automated coverage but does not replace manual TalkBack, device-size, performance or physical-device testing.
+
+### UX-01 design-system work — PR #169 pending
+
+A separate open PR adds semantic Light/Dark/AMOLED roles, typography roles using the local Vazirmatn family, shared shape/spacing/motion tokens, reusable section/metric/empty/status components and an internal gallery. Final Roborazzi baseline refresh and exact-head CI are not yet complete; do not mark UX-01 Done.
