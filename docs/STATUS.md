@@ -3,118 +3,114 @@
 > آخرین بازبینی: 2026-12-08  
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
-> آخرین merge SHA روی main؛ post-merge CI/CodeQL/Docs PASS: `3b006eea20df654e5209beb713e7d733c762ede0`
+> آخرین SHA تأییدشده main: `a4fccc6fff5241180c3fed74f3423b847a080040` (ادغام PR #184)
 
-## ممیزی مستندات
+## خلاصه اجرایی
 
-گزارش یافته‌ها و دامنه اصلاحات این نشست در [PROJECT_AUDIT_2026-12-08.md](PROJECT_AUDIT_2026-12-08.md) ثبت شده است.
+پروژه یک اپلیکیشن جامع **Native Android** با Kotlin و Jetpack Compose است. WebView و JavaScript Bridge جزو Runtime نیستند و هیچ قابلیت جدیدی روی WebView/HTML/JS/PWA ساخته نمی‌شود. Life Planner هسته محصول است؛ Trading و MT5 ماژول‌های مکمل هستند.
 
-## خلاصه
+- NATIVE-01 تا NATIVE-09 در main ادغام شده‌اند.
+- NATIVE-10 تا NATIVE-12 پیاده‌سازی شده‌اند؛ QA واقعی دستگاه و پذیرش‌های نهایی باز هستند.
+- NATIVE-13 و UX-00…UX-07 هنوز در وضعیت Partial هستند.
+- NATIVE-14: Native entry point، نبود WebView/JS bridge در سورس اجرایی و خارج‌کردن assetهای Legacy از APK با Gradle و CI guard تأیید شده؛ smoke/device QA و ممیزی باقیمانده‌های Legacy هنوز باز است.
+- NATIVE-15: مسیر Native Debug Preview سخت‌سازی شده، اما انتشار Preview واقعی و RC کامل تا عبور از Gateها مجاز نیست.
 
-پروژه در مسیر ساخت **اپلیکیشن جامع Native Android** است. Android Runtime با Kotlin/Compose است؛ WebView و JavaScript Bridge از Runtime حذف شده‌اند. هیچ توسعه قابلیت محصول روی WebView/HTML/JS/PWA انجام نمی‌شود. Web/PWA قدیمی هدف محصول نیست.
+## وضعیت Native و UX
 
-NATIVE-01 تا NATIVE-09 ادغام شده‌اند. NATIVE-10 تا NATIVE-12 قابلیت‌های اصلی را دارند، اما پذیرش فیزیکی و QA نهایی باز است. NATIVE-13 و UX-00…UX-07 هنوز به‌طور کامل بسته نشده‌اند. NATIVE-15 تا عبور از Gateهای کیفیت و Device QA مسدود است.
-
-## وضعیت Native
-
-| شناسه | وضعیت | شواهد/باقی‌مانده |
+| شناسه | وضعیت جاری | شواهد / مانده |
 |---|---|---|
-| NATIVE-01 | Done | ADR-0001 و ممیزی معماری |
-| NATIVE-02 | Done | Native shell و Design foundation |
-| NATIVE-03 | Integrated; UX acceptance open | Onboarding، Settings و Permission Center؛ end-to-end lifecycle باز |
-| NATIVE-04 | Done | Domain، Room، DataStore و Repository؛ Schema فعلی v5 |
-| NATIVE-05 | Integrated; device/UX QA open | Today، Planner، Calendar و Checklist |
-| NATIVE-06 | Integrated; device/UX QA open | Sleep/Health Connect read-only، Habits و reminders |
-| NATIVE-07 | Integrated; device/UX QA open | Workout، hydration، optional nutrition و focus |
-| NATIVE-08 | Integrated; device/UX QA open | Tasks، Events و Finance |
-| NATIVE-09 | Integrated; UX acceptance open | Manual trade journal، checklist، R metrics |
-| NATIVE-10 | Implemented; physical lifecycle QA open | Native NotificationListener، consent دوگانه، MT5 inbox، review/edit/discard و import تأییدشده |
-| NATIVE-11 | Implemented; physical recovery QA open | Backup/Restore کامل Room + DataStore، encryption، SAF و recovery journal؛ تست خودکار migration/corruption/process-death/large data |
-| NATIVE-12 | Implemented; final correctness/UX QA open | گزارش‌های Trading/Life/Wellness/Finance؛ تفکیک حساب و ارز صریح |
-| NATIVE-13 | Partial | security guardrails موجود؛ TalkBack، full RTL/font-scale، performance و Device QA باز |
-| NATIVE-14 | Runtime removal done; audit open | PR #156، حذف WebView Activity/JS bridge و asset mirror؛ parity/device smoke و Legacy dependency audit باز |
-| NATIVE-15 | Blocked by gates | PR #179 سخت‌سازی Native Preview publisher؛ RC کامل تا تکمیل QA مجاز نیست |
+| NATIVE-01 | Done | ADR-0001 و تصمیم معماری Native |
+| NATIVE-02 | Done | Kotlin/Compose shell و Design foundation |
+| NATIVE-03 | Integrated; UX/device QA open | Onboarding، Settings و Permission Center |
+| NATIVE-04 | Done | Domain، Room، DataStore و Repository؛ Schema v5 |
+| NATIVE-05 | Integrated; UX/device QA open | Today، Planner، Calendar و Checklist |
+| NATIVE-06 | Integrated; device QA open | Health Connect sleep import، Habits و reminders |
+| NATIVE-07 | Integrated; UX/device QA open | Workout، hydration، optional nutrition و focus |
+| NATIVE-08 | Integrated; UX/device QA open | Tasks، Events و Finance |
+| NATIVE-09 | Integrated; UX acceptance open | Manual trade journal، CRUD، checklist و R metrics |
+| NATIVE-09.5 | Done | تست Compose برای BUY/SELL invalid geometry، عدم ذخیره، optional stops و P/L بدون Exit؛ PR #183 |
+| NATIVE-10 | Implemented; physical lifecycle QA open | NotificationListener، dual consent، MT5 inbox، review/edit/discard و confirmed import |
+| NATIVE-10.6 | Open | queue-full، persistence failure، reconnect/replay و رفتار قابل بازیابی هنوز باید پوشش داده شوند |
+| NATIVE-11 | Implemented; physical recovery QA open | Room + DataStore backup/restore، encryption، SAF و recovery journal؛ تست خودکار ادغام شده |
+| NATIVE-12 | Implemented; correctness/UX QA open | گزارش‌های Trading/Life/Wellness/Finance و جداسازی حساب/ارز |
+| NATIVE-13 | Partial | security guardrails موجود؛ TalkBack، RTL/font-scale، performance و Device QA باز |
+| NATIVE-14 | Runtime boundary verified; final audit open | Manifest/NativeMainActivity، حذف APIهای WebView/Bridge و `assets.srcDirs = []`؛ Legacy source خارج از APK، smoke و audit نهایی باز |
+| NATIVE-15 | Blocked by quality/device gates | publisher برای نسخه‌های Debug Preview سخت‌سازی شده؛ RC کامل هنوز مجاز نیست |
 
-## UX workstream
+UX-00 تا UX-07 همگی Partial هستند؛ ادغام PRهای Design System، Settings و Planner به‌تنهایی معیار پذیرش کامل هر جریان را پوشش نمی‌دهد.
 
-تمام موارد زیر **Partial** هستند تا معیارهای کاملشان با تست و بازبینی بصری تأیید شود:
+## CI — آخرین شواهد واقعی main
 
-- UX-00: Golden baseline و visual audit سراسری.
-- UX-01: semantic theme، typography، components، gallery و پوشش تمام صفحه‌ها.
-- UX-02: registry-driven Settings/Navigation، typed preferences و dependency behavior.
-- UX-03: onboarding، permission rationale، opt-in/revocation lifecycle.
-- UX-04: dashboard قابل تنظیم، empty/disabled states و navigation restoration.
-- UX-05: trade CRUD، فیلتر/جزئیات، نمودار و accessibility.
-- UX-06: planner/lifestyle end-to-end و persistence/scheduling.
-- UX-07: RTL/LTR، اعداد مالی، font scale، TalkBack، reduced motion و performance.
+SHA جاری: `a4fccc6fff5241180c3fed74f3423b847a080040`
 
-PR #169 (Design System foundation)، #170 (Settings search) و #171 (Planner/Today accessibility regression) ادغام شده‌اند؛ این PRها به‌تنهایی کل UX milestoneها را Done نمی‌کنند.
+| Workflow | Run | نتیجه | پوشش مشاهده‌شده |
+|---|---:|---|---|
+| Android CI | [48055310862](https://github.com/kian-irani/trader-apk-project/actions/runs/48055310862) | PASS | Android Debug + Room schema و Legacy JS regression + workflow lint |
+| CodeQL | [48055310945](https://github.com/kian-irani/trader-apk-project/actions/runs/48055310945) | PASS | Java/Kotlin و JavaScript/TypeScript |
+| Safe topic branch cleanup | [48055310843](https://github.com/kian-irani/trader-apk-project/actions/runs/48055310843) | PASS | اجرای Workflow پاک‌سازی امن پس از push به main |
 
-## CI و PRهای باز
+در Android CI، گام‌های validate Room، Native privacy، Native-only runtime، Native security/quality، unit tests، Android lint و assembleDebug موفق بوده‌اند. در CodeQL هر دو Job تحلیل موفق‌اند. Documentation Link Check روی head مربوط به PR #184 با Run [48054798874](https://github.com/kian-irani/trader-apk-project/actions/runs/48054798874) موفق بوده است.
 
-### main
+این شواهد فقط SHA اعلام‌شده را پوشش می‌دهند؛ هر تغییر جدید باید روی exact head خودش اعتبارسنجی شود.
 
-- Android CI: Run [48051405629](https://github.com/kian-irani/trader-apk-project/actions/runs/48051405629) — PASS روی SHA `3b006eea20df654e5209beb713e7d733c762ede0`.
-- CodeQL: Run [48051405663](https://github.com/kian-irani/trader-apk-project/actions/runs/48051405663) — PASS روی همان SHA.
-- Documentation Link Check: Run [48051405493](https://github.com/kian-irani/trader-apk-project/actions/runs/48051405493) — PASS.
-- این Runها وضعیت main پس از PR #181 را ثابت می‌کنند؛ هر تغییر جدید باید روی exact head خودش اعتبارسنجی شود.
+## Pull Requests
 
-### Pull Requests
+### ادغام‌شده در آخرین زنجیره
 
-| PR | موضوع | آخرین وضعیت مشاهده‌شده | اقدام |
-|---|---|---|---|
-| [#181](https://github.com/kian-irani/trader-apk-project/pull/181) | Native Preview publishing hardening | Merged با SHA `3b006eea20df654e5209beb713e7d733c762ede0`؛ شش Check و post-merge main CI/CodeQL/Docs PASS | workflow آماده است؛ انتشار واقعی تا NATIVE-15 مسدود |
-| [#178](https://github.com/kian-irani/trader-apk-project/pull/178) | Trading RTL/large-font regression | Merged با SHA `98d51cc31821ec4045e29357ad16b5076ecac0a8`; پنج Check و post-merge CI/CodeQL PASS | Done |
-| #182 | ممیزی و همگام‌سازی مستندات Native | شاخه جدید بر مبنای main `3b006eea`؛ PR در مرحله ساخت/اعتبارسنجی | پس از PR #182 exact-head checks |
-| #81 | setup-java 5→6 | Open؛ base قدیمی | rebase/compatibility review |
-| #78–#80، #82–#85 | GitHub Actions / Gradle | Open؛ چند مورد non-mergeable و base قدیمی | گروه‌بندی بر اساس runtime/toolchain و تست مستقل |
-| #86 | Robolectric 4.16.1→4.18.1 | Open؛ base قدیمی | compatibility review |
-| #87 | AGP 8.13.0→9.5.3 | Open؛ Major، non-mergeable | فعلاً Merge نشود |
-| #88 | Kotlin 2.3.0→2.5.0 | Open؛ Major، non-mergeable | فعلاً Merge نشود |
-| #65 | branch pruning | Open؛ non-mergeable و قدیمی | بازبینی ارزش/تداخل با Workflow فعلی |
+| PR | موضوع | نتیجه |
+|---|---|---|
+| [#178](https://github.com/kian-irani/trader-apk-project/pull/178) | Trading RTL / large-font regression | Merged؛ تست دسترس‌پذیری اصلاح شد |
+| [#181](https://github.com/kian-irani/trader-apk-project/pull/181) | Native Debug Preview publisher hardening | Merged؛ انتشار واقعی همچنان gate دارد |
+| [#182](https://github.com/kian-irani/trader-apk-project/pull/182) | Native product/repository documentation audit | Merged |
+| [#183](https://github.com/kian-irani/trader-apk-project/pull/183) | Native trade validation feedback tests | Merged؛ exact-main CI موفق |
+| [#184](https://github.com/kian-irani/trader-apk-project/pull/184) | Safe main-push topic branch cleanup | Merged؛ Workflow روی main فعال است |
 
-### رفع شکست PR #178
+### PRهای باز
 
-- شکست اولیه در `TradingAccessibilityRegressionTest` به این دلیل بود که آیتم LazyColumn پیش از اسکرول کانتینر بیرونی در semantics tree قابل یافتن نبود.
-- اصلاح: افزودن testTag به لیست و اسکرول کانتینر بیرونی پیش از assert؛ Assertionهای RTL، Font Scale و reachability حفظ شدند.
-- PR #178 روی head `fd64f695e2745884a61f1c1d16fa9fc2accf44be` با پنج Check موفق و merge SHA `98d51cc31821ec4045e29357ad16b5076ecac0a8` ادغام شد.
-- Post-merge main CI `48049541320` و CodeQL `48049541305` هر دو PASS شدند.
+تنها PRهای باز فعلی، ۱۱ مورد Dependabot از #78 تا #88 هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
+
+PRهای فوق باید با آخرین main مقایسه شوند. ارتقای Gradle/AGP/Kotlin به‌صورت هماهنگ و در یک compatibility matrix بررسی شود؛ ادغام گروهی یا Major upgrade بدون CI مستقل ممنوع است.
 
 ## GitHub Issues
 
-**Open Native issues:** #52 (UX/accessibility), #49 (MT5 queue reliability), #48 (MT5 opt-in QA), #51 (trade geometry), #50 (Health Connect pagination/time mapping), #32 (Native device QA), #47 (Settings QA), #46 (Health Connect device QA), #45 (MT5 lifecycle QA), #44 (onboarding/settings QA), #31 (UX umbrella), #4 (Today acceptance).
+Issueهای باز Native: #52 (Design System/accessibility)، #50 (Health Connect pagination/time mapping)، #49 (MT5 queue reliability)، #48 (MT5 pending-event preservation)، #47 (Settings QA)، #46 (Health Connect device QA)، #45 (MT5 lifecycle QA)، #44 (onboarding/settings QA)، #32 (device QA/runtime parity)، #31 (UX umbrella) و #4 (Today acceptance).
 
-**Closed as not planned:** #53 and #29 (PWA work), #2 (Legacy WebView baseline), #30 (old repository consolidation). Closing #30 does not archive/delete the separate legacy repository.
+Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل تست‌های Compose در PR #183 بسته شد. Issueهای Dependabot نیز در backlog باز هستند. شرح و معیار پذیرش هر Issue باید از همان Issue جاری خوانده شود؛ Legacy findings که با Native supersede شده‌اند، معیار فنی جاری محسوب نمی‌شوند.
 
-Detailed current acceptance criteria are in [PLAN.md](PLAN.md) and each linked issue.
+## معماری و مرز Legacy
 
-## Release و Device QA
+- Android entry point: `.NativeMainActivity`.
+- Manifest فاقد WebView Activity و JavaScript Bridge است.
+- Native runtime source با guard از importهای `android.webkit`، `@JavascriptInterface` و ساخت WebView محافظت می‌شود.
+- Gradle با `assets.srcDirs = []` assetهای قدیمی Web/PWA را از APK خارج می‌کند.
+- فایل‌های Legacy هنوز در repository source موجودند؛ صرف وجود فایل در Git به معنی بسته‌بندی‌شدن آن در APK نیست. حذف آن‌ها فقط پس از بررسی وابستگی‌های Regression/Workflow انجام شود.
+- Offline-first/local-only؛ بدون INTERNET permission، analytics، account/cloud یا online market data.
+- MT5 فقط‌خواندنی، opt-in و دوگیت؛ هیچ سفارش/پوزیشن باز، بسته یا ویرایش نمی‌شود.
 
-- یک Native Preview محدود Wellness-only و Debug/unsigned قبلی وجود دارد؛ این نسخه نماینده اپلیکیشن کامل نیست.
-- PR #179 مسیر انتشار Preview را محدود به tag نسخه‌دار، HEAD دقیق main و checkهای موفق می‌کند؛ هنوز همه Gateهای PR تکمیل نشده‌اند.
-- هیچ ادعایی درباره Production signing، Play Store release یا QA کامل گوشی واقعی وجود ندارد.
-- Device QA باز: چرخه واقعی Notification Access/MT5، Backup/Restore و recovery، Alarm/Doze/Restart، TalkBack، Font Scale و performance.
-- تست‌های Robolectric/Compose فقط QA خودکار هستند و جای تست روی گوشی واقعی را نمی‌گیرند.
+## QA و Release باقیمانده
 
-## ریسک‌ها و موانع
+- MT5: اعطا/لغو مستقل Notification Access و consent داخل اپ، دریافت واقعی اعلان MetaTrader، restart/force-stop، dedupe، malformed/duplicate/reconnect و حفظ pending events.
+- Backup/Restore: SAF export/import، passphrase درست/غلط، فایل خراب، process death، rollback و بازیابی Reminder.
+- Reminders: reboot، Doze، timezone/DST، exact-alarm permission و fallback.
+- UX/Accessibility: RTL/LTR، mixed financial values، font scale، TalkBack، touch targets، reduced motion و small-screen scrolling.
+- Native parity: نصب تازه، upgrade، process death/restart و بررسی APK واقعی.
+- Release: provenance، SHA-256، release notes و unsigned Debug Preview؛ هیچ ادعای Production signing یا Play Store بدون شواهد مجاز نیست.
 
-1. **UX acceptance debt:** چندین PR مستقل ادغام شده‌اند، اما پوشش تمام صفحه‌ها و معیارهای end-to-end کامل نیست.
-2. **MT5 real-world lifecycle:** تست واقعی grant/revoke/restart و payloadهای واقعی هنوز ثبت نشده است.
-3. **Backup device recovery:** تست خودکار خوب است، اما SAF و recovery واقعی گوشی تأیید نشده است.
-4. **Toolchain upgrade PRs:** چند PR Major/Actions stale و non-mergeable هستند؛ ادغام گروهی خطرناک است.
-5. **Branch protection:** وضعیت Ruleset باید با دسترسی مالک در GitHub Settings بررسی و فعال شود؛ دسترسی Admin از اتصال فعلی اثبات نشده است.
-6. **Legacy web residue:** WebView runtime حذف شده؛ باقی‌مانده‌های source/docs فقط با هدف حذف ایمن یا حفظ تست تاریخی ممیزی شوند، نه توسعه.
+تست‌های Robolectric/Compose و CI جایگزین Device QA فیزیکی نیستند.
 
-## Needs-User
+## ریسک‌ها و نیازمندی مالک
 
-- فعال‌سازی Branch protection/Ruleset از GitHub Settings با دسترسی مالک.
-- انجام و ثبت تست روی دستگاه Android واقعی برای MT5، Backup/Restore، Reminder/Doze و TalkBack.
-- در صورت نیاز به Production release، تنظیم Secretهای signing فقط در GitHub Actions Secrets؛ Secret در چت یا مخزن ارسال نشود.
+1. UX acceptance debt در UX-00…UX-07.
+2. رفتار صف MT5 در storage failure/full queue و reconnect.
+3. Device QA واقعی برای MT5، Backup/Restore، reminders و accessibility.
+4. بررسی compatibility PRهای Dependabot بدون تغییر تصادفی Toolchain.
+5. فعال‌سازی/تأیید Branch protection و required checks در GitHub Settings.
+6. اجرای Branch inventory نهایی؛ Workflow #184 فقط شاخه‌های کاملاً contained در main را حذف می‌کند و شاخه‌های دارای diff منحصربه‌فرد را حفظ می‌کند.
 
 ## نقطه ادامه
 
-1. تکمیل ممیزی/همگام‌سازی مستندات از شاخه `docs/native-plan-roadmap-reconciliation-2026-12-08`.
-2. رفع ریشه‌ای QA-01 در PR #178.
-3. تکمیل CodeQL و بازبینی نهایی PR #179.
-4. بررسی Toolchain PRهای Dependabot با یک ماتریس سازگاری؛ بدون ارتقای تصادفی.
-5. ادامه UX-00…UX-07 و NATIVE-10.5/11.5/12.4/13/14/15 با مالکیت فایل مستقل.
+1. بررسی ریشه‌ای و تست‌محور NATIVE-10.6 (صف MT5 و persistence failure).
+2. ادامه UX-00…UX-07 با مالکیت فایل/ماژول مستقل و integration روی main تازه.
+3. تکمیل NATIVE-06.5، NATIVE-10.5، NATIVE-11.5، NATIVE-12.4 و NATIVE-13/14.
+4. بررسی Dependabot compatibility matrix و Branch protection.
+5. پس از عبور تمام Gateها، Native-15 Release Candidate و Preview کنترل‌شده.

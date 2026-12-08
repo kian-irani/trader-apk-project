@@ -130,8 +130,8 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 
 ### PHASE J — Release Candidate & Preview
 **شناسه:** NATIVE-15  
-**وضعیت:** در انتظار Gateها؛ PR #179 برای سخت‌سازی publisher باز است  
-خروج: تمام فازهای لازم بسته، exact-head CI و main CI سبز، Device QA ثبت‌شده، artifact provenance و SHA-256، release notes و برچسب unsigned Preview.  
+**وضعیت:** publisher در PR #181 ادغام شده؛ NATIVE-15 تا عبور Gateهای کیفیت و Device QA مسدود است  
+خروج: تمام فازهای لازم بسته، exact-head CI و main CI سبز، Device QA ثبت‌شده، artifact provenance و SHA-256، release notes و برچسب unsigned Preview. Workflow publisher روی main ادغام شده، اما هنوز Preview جدید منتشر نشده است.  
 انتشار تولیدی امضاشده فرایندی جداگانه و نیازمند Secretهای امن است.
 
 ## 6. جریان‌های UX سراسری
