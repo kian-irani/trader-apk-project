@@ -1,6 +1,6 @@
 # فهرست قابلیت‌ها
 
-> **وضعیت Native — 2026-12-08:** NATIVE-01 تا NATIVE-09 ادغام شده‌اند. NATIVE-10 اکنون شامل دریافت اختیاری اعلان‌های MT4/MT5 با Notification Access اندروید و رضایت مستقل داخل برنامه، صف Room، بازبینی/ویرایش/حذف، تاریخچه و واردسازی صریح رویداد تأییدشده به معامله است (PRهای #127، #130 و #136). تست‌های Robolectric برای تشخیص دقیق مجوز، لغو دسترسی، صفحه تنظیمات سیستم و ماندگاری/لغو رضایت داخل برنامه اضافه شده‌اند؛ تست End-to-End چرخه واقعی مجوز و QA گوشی واقعی هنوز بازند. NATIVE-11 شامل زیرساخت snapshot همه ۱۵ جدول Room، snapshot یادآورها و تاریخچه DataStore، codec نسخه‌دار و رمزگذاری AES-GCM/PBKDF2 است؛ PR #137 هماهنگ‌سازی Restore دو مخزن و مدل پیش‌نمایش را اضافه می‌کند، اما SAF، journal بازیابی پس از crash، رابط Restore و QA دستگاه باز هستند. NATIVE-12 تا NATIVE-15 و UX-00 تا UX-07 طبق [STATUS.md](STATUS.md) هنوز کامل نشده‌اند.
+> **وضعیت Native — 2026-12-08:** NATIVE-01 تا NATIVE-09 ادغام شده‌اند. NATIVE-10 شامل NotificationListenerService اختیاری، رضایت مستقل داخل برنامه، فیلتر بسته‌های MT4/MT5، صف Room، بازبینی/ویرایش/حذف، تاریخچه و واردسازی صریح معامله باز یا خروج روی معامله انتخاب‌شده با تأیید کاربر است؛ پاک‌سازی تاریخچه بررسی‌شده در PR #157 در حال بررسی CI است. lifecycle و QA گوشی واقعی هنوز بازند. NATIVE-11 شامل snapshot تمام ۱۵ جدول Room و DataStore، رمزگذاری نسخه‌دار برای فایل پشتیبان خارجی، SAF import/export، پیش‌نمایش Restore، اتصال به Settings و AtomicFile recovery journal است؛ تست مهاجرت، خرابی/رمز اشتباه، process-death و مجموعه‌داده بزرگ پوشش داده شده‌اند؛ QA دستگاه باز است. NATIVE-12 شامل گزارش‌های Trading، Life، Wellness و Finance است؛ نرمال‌سازی حساب/ارز و QA نهایی بازند. NATIVE-13 امنیت/دسترس‌پذیری/کارایی در حال ممیزی است. NATIVE-14 WebView و JS bridge از Runtime حذف شده‌اند (PR #156)؛ smoke test دستگاه و parity audit باز است. NATIVE-15 release هنوز مسدود است.
 
 ## تفسیر وضعیت با هدف Native — 2026-12-06
 
@@ -18,7 +18,7 @@
 
 | قابلیت | وضعیت | یادداشت |
 |---|---|---|
-| پوسته Android فعلی | Native shell + Legacy transition | NativeMainActivity launcher است؛ MainActivity قدیمی WebView فقط کد انتقالی و non-exported است |
+| پوسته Android فعلی | Native-only runtime | NativeMainActivity تنها launcher است؛ MainActivity، JavaScript bridge و asset mirror از APK/runtime حذف شده‌اند (PR #156) |
 | پل JavaScript/Java | موجود؛ Legacy | در معماری نهایی حذف می‌شود |
 | ذخیره‌سازی محلی | موجود در کد | ساختار و مهاجرت داده نیازمند ممیزی |
 | پشتیبان و بازیابی | جزئی؛ فقط Wellness در Native | Wellness Backup codec نسخه‌دار موجود است؛ Backup/Restore یکپارچه همه ماژول‌ها در NATIVE-11 باز است؛ QA واقعی Restore روی گوشی باز است |
@@ -100,11 +100,11 @@
 | قابلیت | وضعیت | یادداشت |
 |---|---|---|
 | Gradle Wrapper و Toolchain | موجود در main | Gradle 8.14.8 با checksum؛ AGP 8.13.0؛ Kotlin/Compose 2.3.0؛ SDK 36 |
-| Native Compose entry Activity | موجود در main | `NativeMainActivity` launcher است؛ Activity قدیمی WebView non-exported باقی مانده |
+| Native Compose entry Activity | Native-only | `NativeMainActivity` تنها Activity ورودی محصول است؛ WebView Activity حذف شده است |
 | RTL Theme و Typography tokens | foundation موجود | RTL صریح و dark Material 3 color scheme؛ FontFamily.SansSerif با fallback سیستم؛ فونت اختصاصی هنوز bundle نشده |
 | Navigation | shell موجود | پنج مقصد اصلی + Settings؛ route metadata با سه JUnit test پوشش داده شده |
 | صفحات اصلی محصول | Native پیاده‌سازی جزئی | Onboarding/Settings/Permission Center، Today/Planner/Checklist، Life/Sleep/Habits و Wellness/Focus در Compose فعال‌اند؛ Trading و Reports هنوز placeholder هستند |
-| Data layer (Room/DataStore) | Native پیاده‌سازی‌شده | Room schema v2 شامل planner، sleep، habits، workouts، hydration، nutrition و focus؛ DataStore برای settings/reminders؛ migration v1→v2 و Wellness Backup codec تست دارند |
+| Data layer (Room/DataStore) | Native پیاده‌سازی‌شده | Room schema v4 شامل planner، sleep، habits، workouts، hydration، nutrition، focus، calendar، finance و MT5 inbox؛ migration chain v1→v4 تست دارد؛ DataStore برای settings/reminders |
 | حذف WebView و assets قدیمی | برنامه‌ریزی‌شده | NATIVE-14؛ تا تکمیل جایگزین‌های Native حذف نمی‌شوند |
 | PR #42 و #23 | بسته، ادغام‌نشده | هیچ‌کدام مقصد ادغام نیستند؛ منطق مستقل فقط پس از بازبینی و تست منتقل می‌شود |
 
@@ -131,10 +131,10 @@
 | Tasks، Events و Finance | Native پیاده‌سازی‌شده | NATIVE-08 در PR #74 ادغام شده است |
 | Trading Journal، Checklist و R metrics | Native پیاده‌سازی‌شده | NATIVE-09 در PR #75 ادغام شده است؛ گزارش‌ها در NATIVE-12 باز هستند |
 | MT5 Listener فقط‌خواندنی | برنامه‌ریزی‌شده؛ فعلاً disabled fail-closed | NATIVE-10؛ opt-in، صف پایدار، deduplication و review UX الزامی است |
-| Backup/Restore و Import/Export | برنامه‌ریزی‌شده | NATIVE-11 |
+| Backup/Restore و Import/Export | Native پیاده‌سازی‌شده؛ QA دستگاه باز | NATIVE-11؛ snapshot تمام Room/DataStore، فایل خارجی رمزگذاری‌شده، SAF، preview/confirmation، Settings و AtomicFile recovery؛ automated tests include 1,500 trades + 300 reminders |
 | Reports و Weekly Review | برنامه‌ریزی‌شده | NATIVE-12 |
 | Security، Accessibility، Performance و QA | برنامه‌ریزی‌شده | NATIVE-13 |
-| حذف WebView از Runtime | برنامه‌ریزی‌شده | NATIVE-14 |
+| حذف WebView از Runtime | انجام‌شده؛ smoke QA باز | PR #156؛ WebView Activity/bridge و asset packaging حذف شده‌اند؛ device smoke و parity audit باقی است |
 | Native Preview/Release Candidate | برنامه‌ریزی‌شده | NATIVE-15 |
 
 
