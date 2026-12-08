@@ -124,7 +124,11 @@ fun OnboardingScreen(
                             localeTag = locale,
                             unitsSystem = units,
                             primarySymbol = symbol,
-                            enabledModules = enabledModules,
+                            enabledModules = buildSet {
+                                if (planner) add("planner")
+                                if (sleep) add("sleep")
+                                if (trading) add("trading")
+                            },
                         ),
                     )
                 }
