@@ -2,21 +2,26 @@
 
 ## تصمیم معماری
 
-**هدف نهایی: اپلیکیشن مستقل Native Android.** WebView، رابط HTML/CSS/JavaScript و JavaScript Bridge در معماری هدف وجود ندارند. `NativeMainActivity` با Compose launcher است؛ `MainActivity` قدیمی WebView با `exported=false` فقط تا NATIVE-14 به‌عنوان کد انتقالی باقی می‌ماند.
+**هدف و Runtime فعلی: اپلیکیشن مستقل Native Android.** `NativeMainActivity` تنها launcher است. WebView Activity، JavaScript Bridge، legacy notification listener/alarm classes و mirror وب از APK/runtime حذف شده‌اند (PR #156). وب‌سایت/PWA می‌تواند به‌صورت مستقل در وب باقی بماند، اما بخشی از Android APK نیست.
 
 کاربر فعال یا داده عملیاتی وجود ندارد؛ مهاجرت LocalStorage/SharedPreferences و Backupهای آزمایشی WebView لازم نیست. مدل داده Native از ابتدا طراحی می‌شود. منطق موجود فقط پس از ممیزی و تست قابل استفاده مجدد است؛ UI وب منتقل نمی‌شود.
 
-## وضعیت قابلیت‌های Native — 2026-12-07
+## وضعیت قابلیت‌های Native — 2026-12-08
 
 - NATIVE-03: onboarding، Settings، Permission Center و تنظیمات پایدار DataStore.
 - NATIVE-05: Today، Planner، Calendar navigation و Checklist با Compose و Room.
 - NATIVE-06: Health Connect sleep import فقط‌خواندنی و opt-in، عادت‌ها و یادآورهای محلی timezone-aware.
-- NATIVE-07: workout plans/sessions/sets، hydration، nutrition اختیاری و focus/study؛ Room v2 و Wellness Backup codec.
+- NATIVE-07/08: planner، calendar، finance، workout plans/sessions/sets، hydration، nutrition اختیاری و focus/study؛ Room schema v4 و migration v1→v4.
 - NATIVE-08: personal tasks، events و finance.
 - NATIVE-09: Native manual trade CRUD، trading checklist پایدار، R metrics و directional SL/TP validation.
-- NATIVE-10 هنوز پیاده‌سازی/فعال نشده است. Listener قدیمی فقط مرجع است و باید disabled fail-closed بماند تا opt-in consent، parser، durable/idempotent queue و review/edit/delete flow تکمیل شوند.
-- NATIVE-11 unified backup/restore همه حوزه‌ها را اضافه می‌کند؛ codec فعلی فقط Wellness را پوشش می‌دهد.
-- NATIVE-12 analytics/reports، NATIVE-13 security/accessibility/performance/QA، NATIVE-14 حذف WebView و NATIVE-15 Native RC باز هستند.
+- NATIVE-10: Native NotificationListenerService با مجوز Android و رضایت مستقل داخل برنامه، allowlist بسته‌های MetaTrader، parser ساختاریافته، deduplication، Room inbox، review/edit/discard و واردسازی صریح معامله باز/خروج با تأیید کاربر؛ clear-reviewed-history در PR #157 در CI است. lifecycle و QA دستگاه بازند.
+- NATIVE-11: snapshot تمام ۱۵ جدول Room و یادآورها/DataStore، فایل پشتیبان خارجی نسخه‌دار و passphrase-encrypted، SAF import/export، preview/confirmation، Settings integration و AtomicFile pre-restore journal با startup rollback؛ تست‌های migration، wrong password، corrupted/truncated، process-death و large dataset ادغام شده‌اند؛ QA دستگاه باز است.
+- NATIVE-12: گزارش‌های Trading، Life، Wellness و Finance ادغام شده‌اند؛ نرمال‌سازی حساب/ارز و QA نهایی بازند.
+- NATIVE-14: WebView Activity، JavaScript bridge و asset mirror از Android runtime حذف شده‌اند؛ Native parity و device smoke QA باقی است.
+- NATIVE-12: گزارش‌های ترید، زندگی، سلامت و مالی ادغام شده‌اند؛ نرمال‌سازی حساب/ارز و QA نهایی بازند.
+- NATIVE-13: PR #145 hardening مرز رضایت MT5 و guardrailهای privacy ادغام شده؛ ممیزی کامل accessibility، RTL/font-scale و performance باز است.
+- NATIVE-14: PR #156 WebView Activity/bridge و asset mirror را از Android runtime حذف کرده؛ smoke QA و parity audit دستگاه باقی است.
+- NATIVE-15: Native RC و release تا تکمیل UX acceptance و device QA مسدود است.
 
 ## مرزهای ایمنی و داده
 
@@ -41,7 +46,7 @@
 
 ```text
 ir.trader.journal/
-  app/                 # Application, MainActivity, navigation
+  app/                 # Application, NativeMainActivity, Compose navigation
   core/                # theme, design system, time, validation, common UI
   domain/              # entities, policies, use cases
   data/                # Room, DAO, repositories, backup/import/export
