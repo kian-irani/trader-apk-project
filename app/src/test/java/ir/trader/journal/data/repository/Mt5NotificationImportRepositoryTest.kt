@@ -41,6 +41,7 @@ class Mt5NotificationImportRepositoryTest {
             assertEquals(1_800_000_000_000L, trade.openedAtEpochMillis)
             assertNull(trade.accountAlias)
             assertEquals("USD", trade.profitCurrencyCode)
+            assertEquals("123456", trade.mt5AccountTicket)
             assertFalse(trade.notes.orEmpty().contains("123456"))
             assertTrue(inbox.observePending().first().isEmpty())
             assertEquals("REVIEWED", inbox.observeRecent(10).first().single().reviewState)
@@ -103,6 +104,26 @@ class Mt5NotificationImportRepositoryTest {
             val repository = Mt5NotificationImportRepository(database)
 
             assertFalse(repository.applyAsCloseToExistingTrade("order-event", original.id))
+            assertEquals(original, database.tradeRecordDao().getById(original.id))
+            assertEquals(1, database.mt5NotificationInboxDao().observePending().first().size)
+            assertEquals("PENDING", database.mt5NotificationInboxDao().observeRecent(10).first().single().reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun closeEventFromDifferentMt5AccountCannotCloseImportedTrade() = runBlocking {
+        val database = newDatabase()
+        try {
+            database.mt5NotificationInboxDao().insertIfNew(
+                pendingEvent(id = "wrong-account", side = "SELL"),
+            )
+            val original = openTrade().copy(mt5AccountTicket = "654321")
+            database.tradeRecordDao().upsert(original)
+            val repository = Mt5NotificationImportRepository(database)
+
+            assertFalse(repository.applyAsCloseToExistingTrade("wrong-account", original.id))
             assertEquals(original, database.tradeRecordDao().getById(original.id))
             assertEquals(1, database.mt5NotificationInboxDao().observePending().first().size)
             assertEquals("PENDING", database.mt5NotificationInboxDao().observeRecent(10).first().single().reviewState)
