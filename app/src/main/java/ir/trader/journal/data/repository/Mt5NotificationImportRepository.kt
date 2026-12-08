@@ -17,6 +17,7 @@ class Mt5NotificationImportRepository(
         val inbox = database.mt5NotificationInboxDao()
         val tradeDao = database.tradeRecordDao()
         val event = inbox.getPendingById(notificationId) ?: return@withTransaction null
+        if (event.eventKind != "DEAL") return@withTransaction null
         if (event.symbol.isBlank() || event.volume <= 0.0 || !event.volume.isFinite() ||
             event.price <= 0.0 || !event.price.isFinite() || event.postedAtEpochMillis <= 0L
         ) return@withTransaction null
