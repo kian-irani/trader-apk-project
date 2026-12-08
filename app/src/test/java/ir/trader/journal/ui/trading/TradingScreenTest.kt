@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import ir.trader.journal.domain.model.TradeDirection
@@ -176,6 +177,48 @@ class TradingScreenTest {
         }
         compose.onNodeWithText("XAUUSD • خرید • DEAL").fetchSemanticsNode()
         compose.onNodeWithText("اصلاح اطلاعات").fetchSemanticsNode()
+        compose.onNodeWithText("ثبت معامله باز").assertHasClickAction()
+        compose.onNodeWithText("ثبت خروج").assertHasClickAction()
+        compose.onNodeWithText("بررسی شد").assertHasClickAction()
+        compose.onNodeWithText("حذف").assertHasClickAction()
+    }
+
+    @Test fun orderMt5NotificationOffersReviewButNoJournalImportActions() {
+        val notification = Mt5PendingNotification(
+            id = "order-inbox-1",
+            accountTicket = "123456",
+            eventKind = Mt5EventKind.ORDER,
+            referenceTicket = "987",
+            side = Mt5TradeSide.BUY,
+            volume = 0.1,
+            symbol = "XAUUSD",
+            price = 2650.5,
+            stopLoss = 2640.0,
+            takeProfit = 2670.0,
+            profit = null,
+            profitCurrency = null,
+            postedAtEpochMillis = 1_800_000_000_000L,
+            capturedAtEpochMillis = 1_800_000_000_010L,
+            reviewed = false,
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = emptyList(),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    pendingNotifications = listOf(notification),
+                    onReviewNotification = {},
+                    onDiscardNotification = {},
+                )
+            }
+        }
+        compose.onNodeWithText("XAUUSD • خرید • ORDER").fetchSemanticsNode()
+        compose.onNodeWithText("اصلاح اطلاعات").assertHasClickAction()
+        compose.onNodeWithText("ثبت معامله باز").assertDoesNotExist()
+        compose.onNodeWithText("ثبت خروج").assertDoesNotExist()
         compose.onNodeWithText("بررسی شد").assertHasClickAction()
         compose.onNodeWithText("حذف").assertHasClickAction()
     }
