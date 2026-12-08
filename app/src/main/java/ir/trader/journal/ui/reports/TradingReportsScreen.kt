@@ -90,7 +90,7 @@ fun TradingReportsScreen(
                 val summary = group.summary
                 val currencyLabel = group.profitCurrencyCode ?: "ارز نامشخص"
                 val scoredClosed = group.trades.filter {
-                    (it.closedAtEpochMillis != null || it.exitPrice != null) && it.profitLoss != null
+                    (it.closedAtEpochMillis != null || it.exitPrice != null) && it.profitLoss != null && it.profitCurrencyCode != null
                 }
                 val symbolRows = scoredClosed.groupBy { it.symbol }
                     .mapValues { (_, rows) -> rows.sumOf { it.profitLoss ?: 0.0 } }
@@ -131,6 +131,7 @@ fun TradingReportsScreen(
                             Text("باز: ${summary.openTradeCount}  •  بسته: ${summary.closedTradeCount}  •  دارای نتیجه: ${summary.scoredTradeCount}")
                             Text("برد: ${summary.wins}  •  باخت: ${summary.losses}  •  سربه‌سر: ${summary.breakeven}")
                             Text("معاملات بسته بدون P/L: ${summary.unscoredClosedTradeCount}")
+                            Text("نتیجهٔ ثبت‌شده بدون کد ارز: ${summary.unknownCurrencyTradeCount}")
                             Text("سهم برد از معاملات دارای نتیجه: ${summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—"}")
                             Text("سود ناخالص: ${formatTradePrice(summary.grossProfit)} $currencyLabel  •  زیان ناخالص: ${formatTradePrice(summary.grossLoss)} $currencyLabel")
                         }
