@@ -145,3 +145,9 @@ Snapshot: `629ce6d88a88f34de746b7aad4b7e522da706492`.
 ## NATIVE-05 implementation note
 
 Today, Planner and Checklist use the shared Native Compose design system and the existing Room repository boundary. Automated Compose tests cover primary flows and status states. RTL rendering, narrow-device scrolling, touch targets and accessibility still require physical-device QA; passing CI is not a visual-device sign-off.
+
+## Shared spacing token adoption — Native Compose (2026-12-08)
+
+Use `TraderSpacing` for repeated layout gaps and content insets in feature screens. The established exact-value mapping is: 4dp → `xs`, 8dp → `sm`, 12dp → `md`, 16dp → `lg`, 20dp → `xl`, 24dp → `xxl`, and 32dp → `xxxl`. Prefer token values in `Arrangement.spacedBy`, `Modifier.padding` and spacer heights rather than introducing screen-local spacing constants.
+
+This rule does not turn every dimension into spacing: icon/ring geometry, divider thickness, bounded heights, touch targets, and bespoke values such as 5dp/6dp/14dp remain explicit until their component contract is reviewed. Material 3 semantic color roles remain the source for foreground, surface and status colors. Token adoption is a consistency/refactoring step; it does not by itself establish visual sign-off or physical-device QA.

@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.CalendarEvent
 import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
@@ -66,11 +67,11 @@ fun PersonalScreen(
     val dateFormatter = remember(locale) { DateTimeFormatter.ofPattern("yyyy/MM/dd", locale) }
 
     Column(
-        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
+        verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
         Text("امور شخصی", style = MaterialTheme.typography.headlineMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             FilterChip(selected = tab == PersonalTab.EVENTS, onClick = { tab = PersonalTab.EVENTS }, label = { Text("رویدادها") })
             FilterChip(selected = tab == PersonalTab.FINANCE, onClick = { tab = PersonalTab.FINANCE }, label = { Text("درآمد و هزینه") })
         }
@@ -89,7 +90,7 @@ fun PersonalScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             event.location?.takeIf { it.isNotBlank() }?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                                 TextButton(onClick = { editingEvent = event; error = null }) { Text("ویرایش") }
                                 TextButton(onClick = { deleteEvent = event }) { Text("حذف") }
                             }
@@ -107,7 +108,7 @@ fun PersonalScreen(
                     val income = rows.filter { it.kind == FinanceKind.INCOME }.sumOf { it.amountMinor }
                     val expense = rows.filter { it.kind == FinanceKind.EXPENSE }.sumOf { it.amountMinor }
                     Card {
-                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             Text(currency, style = MaterialTheme.typography.titleMedium)
                             Text("درآمد: ${formatMinor(income, currency)}")
                             Text("هزینه: ${formatMinor(expense, currency)}")
@@ -122,7 +123,7 @@ fun PersonalScreen(
                             Text(if (transaction.kind == FinanceKind.INCOME) "درآمد · ${transaction.category}" else "هزینه · ${transaction.category}", style = MaterialTheme.typography.titleMedium)
                             Text("${formatMinor(transaction.amountMinor, transaction.currencyCode)} ${transaction.currencyCode}")
                             Text(java.time.Instant.ofEpochMilli(transaction.occurredAtEpochMillis).atZone(zone).format(dateFormatter), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                                 TextButton(onClick = { editingTransaction = transaction; error = null }) { Text("ویرایش") }
                                 TextButton(onClick = { deleteTransaction = transaction }) { Text("حذف") }
                             }
@@ -205,11 +206,11 @@ private fun EventEditorDialog(
         onDismissRequest = onDismiss,
         title = { Text(if (event.title.isBlank()) "رویداد جدید" else "ویرایش رویداد") },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 OutlinedTextField(title, { title = it }, label = { Text("عنوان") }, singleLine = true, modifier = Modifier.testTag("personal_event_title"))
                 OutlinedTextField(description, { description = it }, label = { Text("توضیحات") })
                 OutlinedTextField(date, { date = it }, label = { Text("تاریخ (YYYY-MM-DD)") }, singleLine = true)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     OutlinedTextField(start, { start = it }, label = { Text("شروع HH:mm") }, modifier = Modifier.weight(1f), singleLine = true)
                     OutlinedTextField(end, { end = it }, label = { Text("پایان HH:mm") }, modifier = Modifier.weight(1f), singleLine = true)
                 }
@@ -254,8 +255,8 @@ private fun FinanceEditorDialog(
         onDismissRequest = onDismiss,
         title = { Text("تراکنش مالی") },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     FilterChip(selected = kind == FinanceKind.INCOME, onClick = { kind = FinanceKind.INCOME }, label = { Text("درآمد") })
                     FilterChip(selected = kind == FinanceKind.EXPENSE, onClick = { kind = FinanceKind.EXPENSE }, label = { Text("هزینه") })
                 }

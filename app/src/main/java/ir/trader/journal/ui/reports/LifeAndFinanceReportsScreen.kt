@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
 import ir.trader.journal.domain.model.FocusSession
@@ -81,8 +82,8 @@ fun LifeAndFinanceReportsScreen(
     val financeByCurrency = recentFinance.groupBy { it.currencyCode }.toSortedMap()
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxSize().padding(horizontal = TraderSpacing.lg, vertical = TraderSpacing.md),
+        verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
         Text("گزارش‌ها", style = MaterialTheme.typography.headlineSmall)
         Text(
@@ -197,7 +198,7 @@ private fun FinanceReportContent(byCurrency: Map<String, List<FinanceTransaction
             val expense = rows.filter { it.kind == FinanceKind.EXPENSE }.sumOf { it.amountMinor }
             Card {
                 Column(
-                    Modifier.fillMaxWidth().padding(16.dp),
+                    Modifier.fillMaxWidth().padding(TraderSpacing.lg),
                     verticalArrangement = Arrangement.spacedBy(7.dp),
                 ) {
                     Text(currency, style = MaterialTheme.typography.titleMedium)
@@ -227,7 +228,7 @@ private fun FinanceValue(label: String, amountMinor: Long) {
 private fun MetricCard(label: String, value: String) {
     Card {
         Column(
-            Modifier.fillMaxWidth().padding(16.dp),
+            Modifier.fillMaxWidth().padding(TraderSpacing.lg),
             verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             Text(label, style = MaterialTheme.typography.labelMedium,
