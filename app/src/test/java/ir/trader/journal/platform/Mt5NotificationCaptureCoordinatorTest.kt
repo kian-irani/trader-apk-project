@@ -164,12 +164,18 @@ class Mt5NotificationCaptureCoordinatorTest {
     fun reconnectReplayProducesTheSameDeduplicationKeyAndPersistsOnlyOnce() = runBlocking {
         val persistedKeys = linkedSetOf<String>()
         val persistedEvents = mutableListOf<Mt5NotificationEvent>()
+        var persistenceAttempts = 0
         val coordinator = coordinator(
             androidGrant = { true },
             consent = { true },
             persist = { key, event, _ ->
-                persistedEvents += event
-                persistedKeys.add(key)
+                persistenceAttempts += 1
+                if (persistedKeys.add(key)) {
+                    persistedEvents += event
+                    true
+                } else {
+                    false
+                }
             },
         )
 
@@ -188,8 +194,9 @@ class Mt5NotificationCaptureCoordinatorTest {
 
         assertTrue(first)
         assertFalse(replay)
+        assertEquals(2, persistenceAttempts)
         assertEquals(1, persistedKeys.size)
-        assertEquals(2, persistedEvents.size)
+        assertEquals(1, persistedEvents.size)
         assertEquals(Mt5EventKind.DEAL, persistedEvents.first().eventKind)
         assertEquals(Mt5TradeSide.BUY, persistedEvents.first().side)
         assertEquals("XAUUSD", persistedEvents.first().symbol)
