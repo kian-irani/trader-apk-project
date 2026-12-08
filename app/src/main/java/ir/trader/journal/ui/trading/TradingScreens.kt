@@ -254,7 +254,9 @@ fun TradingScreen(
     }
     importCloseTarget?.let { notification ->
         val candidates = trades.filter {
-            it.exitPrice == null && it.symbol.equals(notification.symbol, ignoreCase = true)
+            it.exitPrice == null &&
+                it.symbol.equals(notification.symbol, ignoreCase = true) &&
+                (it.mt5AccountTicket == null || it.mt5AccountTicket == notification.accountTicket)
         }
         var selectedTradeId by remember(notification) { mutableStateOf<String?>(null) }
         AlertDialog(
@@ -263,6 +265,7 @@ fun TradingScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     Text("رویداد ${notification.symbol} با قیمت ${formatTradePrice(notification.price)}")
+                    Text("اعلان متعلق به حساب MT5 ••••${notification.accountTicket.takeLast(4)} است. معاملات متصل به حساب دیگر نمایش داده نمی‌شوند.")
                     if (candidates.isEmpty()) {
                         Text("معامله بازی با این نماد پیدا نشد. ابتدا معامله را ثبت کنید.")
                     } else {
@@ -273,8 +276,11 @@ fun TradingScreen(
                                     selected = selectedTradeId == trade.id,
                                     onClick = { selectedTradeId = trade.id },
                                 )
+                                val accountLabel = trade.mt5AccountTicket?.let {
+                                    "حساب MT5 ••••${it.takeLast(4)}"
+                                } ?: "معامله دستی/قدیمی؛ حساب MT5 پیوند نشده"
                                 Text(
-                                    "${if (trade.direction == TradeDirection.BUY) "خرید" else "فروش"} • ورود ${formatTradePrice(trade.entryPrice)} • حجم ${trade.volume?.let(::formatTradePrice) ?: "—"}",
+                                    "${if (trade.direction == TradeDirection.BUY) "خرید" else "فروش"} • ورود ${formatTradePrice(trade.entryPrice)} • حجم ${trade.volume?.let(::formatTradePrice) ?: "—"}\n$accountLabel",
                                 )
                             }
                         }
@@ -498,6 +504,7 @@ private fun TradeEditorDialog(
                         closedAtEpochMillis = if (ex == null) null else maxOf(initial?.closedAtEpochMillis ?: System.currentTimeMillis(), opened),
                         profitLoss = result, notes = encodedNotes,
                         accountAlias = normalizedAlias, profitCurrencyCode = normalizedCurrency,
+                        mt5AccountTicket = initial?.mt5AccountTicket,
                         createdAtEpochMillis = initial?.createdAtEpochMillis ?: System.currentTimeMillis(),
                         updatedAtEpochMillis = System.currentTimeMillis(),
                     ))

@@ -48,7 +48,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val room = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6)
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7)
             .allowMainThreadQueries()
             .build()
         try {
@@ -66,12 +66,13 @@ class RoomMigrationTest {
             assertEquals(1, migrated.query("SELECT id FROM habits WHERE id='habit-v1'").use { it.count })
             assertEquals(1, migrated.query("SELECT habitId FROM habit_logs WHERE habitId='habit-v1'").use { it.count })
             assertEquals(1, migrated.query("SELECT id FROM trade_records WHERE id='trade-v1'").use { it.count })
-            migrated.query("SELECT accountAlias, profitCurrencyCode FROM trade_records WHERE id='trade-v1'").use { cursor ->
+            migrated.query("SELECT accountAlias, profitCurrencyCode, mt5AccountTicket FROM trade_records WHERE id='trade-v1'").use { cursor ->
                 assertTrue(cursor.moveToFirst())
                 assertTrue(cursor.isNull(0))
                 assertTrue(cursor.isNull(1))
+                assertTrue(cursor.isNull(2))
             }
-            assertEquals(6, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(7, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
             val tables = migrated.query("SELECT name FROM sqlite_master WHERE type='table'").use { cursor ->
                 buildSet {
                     while (cursor.moveToNext()) add(cursor.getString(0))

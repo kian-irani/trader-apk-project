@@ -176,6 +176,7 @@ object FullAppBackupCodec {
         .putNullable("closedAtEpochMillis", closedAtEpochMillis).putNullable("profitLoss", profitLoss)
         .putNullable("notes", notes).put("createdAtEpochMillis", createdAtEpochMillis).put("updatedAtEpochMillis", updatedAtEpochMillis)
         .putNullable("accountAlias", accountAlias).putNullable("profitCurrencyCode", profitCurrencyCode)
+        .putNullable("mt5AccountTicket", mt5AccountTicket)
 
     private fun JSONObject.toTradeRecord() = TradeRecordEntity(
         id = getString("id"), symbol = getString("symbol"), direction = getString("direction"),
@@ -184,6 +185,7 @@ object FullAppBackupCodec {
         closedAtEpochMillis = longOrNull("closedAtEpochMillis"), profitLoss = doubleOrNull("profitLoss"),
         notes = stringOrNull("notes"), createdAtEpochMillis = getLong("createdAtEpochMillis"), updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
         accountAlias = stringOrNull("accountAlias"), profitCurrencyCode = stringOrNull("profitCurrencyCode"),
+        mt5AccountTicket = stringOrNull("mt5AccountTicket"),
     )
 
     private fun WorkoutPlanEntity.toJson() = JSONObject()

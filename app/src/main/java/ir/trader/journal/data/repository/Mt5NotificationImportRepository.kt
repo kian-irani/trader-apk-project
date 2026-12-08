@@ -18,6 +18,7 @@ class Mt5NotificationImportRepository(
         val tradeDao = database.tradeRecordDao()
         val event = inbox.getPendingById(notificationId) ?: return@withTransaction null
         if (event.eventKind != "DEAL") return@withTransaction null
+        if (!event.accountTicket.matches(Regex("[0-9]{1,32}"))) return@withTransaction null
         if (event.symbol.isBlank() || event.volume <= 0.0 || !event.volume.isFinite() ||
             event.price <= 0.0 || !event.price.isFinite() || event.postedAtEpochMillis <= 0L
         ) return@withTransaction null
@@ -40,6 +41,7 @@ class Mt5NotificationImportRepository(
                 profitLoss = null,
                 notes = "MT5 ticket ${event.referenceTicket}",
                 profitCurrencyCode = event.profitCurrency,
+                mt5AccountTicket = event.accountTicket,
                 createdAtEpochMillis = now,
                 updatedAtEpochMillis = now,
             ),
@@ -62,8 +64,14 @@ class Mt5NotificationImportRepository(
             val tradeDao = database.tradeRecordDao()
             val event = inbox.getPendingById(notificationId) ?: return@withTransaction false
             if (event.eventKind != "DEAL") return@withTransaction false
+            if (!event.accountTicket.matches(Regex("[0-9]{1,32}"))) return@withTransaction false
             val trade = tradeDao.getById(tradeId) ?: return@withTransaction false
             if (trade.closedAtEpochMillis != null) return@withTransaction false
+            // Imported trades are bound to their exact MT5 account. Manual/legacy records have
+            // no account identity and remain eligible only through explicit user selection.
+            if (trade.mt5AccountTicket != null && trade.mt5AccountTicket != event.accountTicket) {
+                return@withTransaction false
+            }
             if (!trade.symbol.equals(event.symbol, ignoreCase = true)) return@withTransaction false
             if (event.price <= 0.0 || !event.price.isFinite()) return@withTransaction false
             if (!event.volume.isFinite() || event.volume <= 0.0) return@withTransaction false
