@@ -5,6 +5,7 @@ import androidx.room.*
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
+import java.util.Currency
 
 @Entity(tableName = "planner_tasks", indices = [Index(value = ["scheduledDateEpochDay"]), Index(value = ["isEnabled"])])
 data class PlannerTaskEntity(
@@ -53,7 +54,12 @@ data class TradeRecordEntity(
     val openedAtEpochMillis: Long, val closedAtEpochMillis: Long?, val profitLoss: Double?,
     val notes: String?, val createdAtEpochMillis: Long, val updatedAtEpochMillis: Long,
     val accountAlias: String? = null, val profitCurrencyCode: String? = null,
-)
+) {
+    init {
+        require(accountAlias == null || (accountAlias == accountAlias.trim() && accountAlias.isNotBlank() && accountAlias.length <= 64))
+        require(profitCurrencyCode == null || runCatching { Currency.getInstance(profitCurrencyCode) }.isSuccess)
+    }
+}
 
 @Entity(tableName = "workout_plans", indices = [Index(value = ["isActive"])])
 data class WorkoutPlanEntity(
