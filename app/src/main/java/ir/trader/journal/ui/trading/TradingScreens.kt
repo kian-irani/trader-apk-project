@@ -39,6 +39,9 @@ import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.TradeChecklist
 import ir.trader.journal.domain.trading.TradeNotesCodec
 import ir.trader.journal.domain.trading.TradeRiskCalculator
+import ir.trader.journal.domain.trading.TradeAnalytics
+import java.util.Currency
+import java.util.Locale
 
 @Composable
 fun TradingScreen(
@@ -63,10 +66,8 @@ fun TradingScreen(
     var importOpenTarget by remember { mutableStateOf<Mt5PendingNotification?>(null) }
     var importCloseTarget by remember { mutableStateOf<Mt5PendingNotification?>(null) }
     var showClearHistoryConfirmation by remember { mutableStateOf(false) }
-    val closed = trades.filter { it.exitPrice != null }
-    val scoredClosed = closed.filter { it.profitLoss != null }
-    val wins = scoredClosed.count { it.profitLoss!! > 0.0 }
-    val net = scoredClosed.sumOf { it.profitLoss!! }
+    val closed = trades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
+    val closedGroups = TradeAnalytics.groupByAccountAndCurrency(closed)
 
     Column(Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("برنامه‌ریزی و ژورنال معاملات", style = MaterialTheme.typography.headlineSmall)
@@ -75,10 +76,25 @@ fun TradingScreen(
         Card {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("خلاصه معاملات بسته‌شده", style = MaterialTheme.typography.titleMedium)
-                Text("بسته‌شده: ${closed.size}  |  دارای نتیجه: ${scoredClosed.size}  |  برد: ${wins}  |  نرخ برد: ${if (scoredClosed.isEmpty()) "—" else formatTradePercent(wins * 100.0 / scoredClosed.size) + "%"}")
-                Text("سود/زیان خالص ثبت‌شده: ${formatTradePrice(net)}")
-                Text("ارزش‌ها فقط از معاملات واردشده محاسبه می‌شوند؛ داده ناقص حذف یا حدس زده نمی‌شود.",
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("بسته‌شده: ${closed.size}  |  دارای نتیجه: ${closed.count { it.profitLoss != null }}")
+                if (closedGroups.isEmpty()) {
+                    Text("هنوز نتیجهٔ مالی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                    closedGroups.forEach { group ->
+                        Text(
+                            "حساب: ${group.accountAlias ?: "مشخص‌نشده"}  •  ارز: ${group.profitCurrencyCode ?: "نامشخص"}",
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                        Text(
+                            "خالص: ${formatTradePrice(group.summary.netProfit)}  •  برد: ${group.summary.wins}  •  نرخ برد: ${group.summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—"}",
+                        )
+                    }
+                }
+                Text(
+                    "سود/زیان فقط در همان حساب و ارز جمع می‌شود؛ مقادیر با ارز نامشخص در گروه جدا می‌مانند.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
         Card {
