@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-08 (پس از ادغام PRهای #201، #203، #204، #205 و #206؛ post-merge CI در حال اجرا)  
+> آخرین بازبینی: 2026-12-08 (پس از ادغام PRهای #201، #203، #204، #205 و #206؛ post-merge CI روی main SHA جاری PASS)  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -56,8 +56,8 @@
   - Scope: پس از هر merge، STATUS/PLAN/ROADMAP و جدول PR/CI با SHA و وضعیت واقعی به‌روز بمانند؛ متن‌های تاریخی از سند جاری جدا باشند.
   - پذیرش: هیچ PR ادغام‌شده به‌عنوان باز نمایش داده نشود؛ Run قدیمی به main جدید نسبت داده نشود؛ تناقض PLAN/ROADMAP/STATUS باقی نماند.
   - فایل‌ها: `docs/STATUS.md`, `docs/PLAN.md`, `docs/MASTER_ROADMAP.md`, `docs/ROADMAP.md`.
-  - نتیجه: PRهای #205 و #206 پس از PR #204 ادغام شدند. STATUS/PLAN/MASTER_ROADMAP در این بازبینی با main SHA `36638475059e74094b1b8c811cc9b6a1f7e6df31` و وضعیت PRها همگام می‌شوند؛ CI پس از merge هنوز در حال اجراست. همه ۸ check روی exact head PR #206 با موفقیت پایان یافتند.
-  - Validation: Documentation link check، Android CI و CodeQL روی PR #206 exact head PASS؛ post-merge main CI روی SHA `36638475059e74094b1b8c811cc9b6a1f7e6df31` تا زمان ثبت این بازبینی در حال اجراست.
+  - نتیجه: PRهای #205 و #206 پس از PR #204 ادغام شدند. مستندات با main SHA `36638475059e74094b1b8c811cc9b6a1f7e6df31` همگام شدند؛ Android CI، CodeQL، Documentation link check و safe cleanup پس از merge همگی PASS شدند (Runs: 48122505090، 48122504966، 48122504996، 48122504974).
+  - Validation: Documentation link check، Android CI و CodeQL روی PR #206 exact head PASS؛ post-merge main CI روی SHA `36638475059e74094b1b8c811cc9b6a1f7e6df31` نیز PASS.
 
 ### P0 — کیفیت و انتشار
 
@@ -74,10 +74,13 @@
   - نتیجه: افزودن testTag به LazyColumn و اسکرول کانتینر بیرونی پیش از assert؛ PR #178 روی head `fd64f695e2745884a61f1c1d16fa9fc2accf44be` با Android CI `48048649230`، CodeQL `48048649240`، Dependency Review `48048649237`، Docs `48048649218` و Artwork `48048649259` موفق و سپس با merge SHA `98d51cc31821ec4045e29357ad16b5076ecac0a8` ادغام شد. Post-merge main CI `48049541320` و CodeQL `48049541305` نیز PASS شدند.
 
 - [ ] **CI-02 — تعیین تکلیف PRهای Dependabot قدیمی**
-  - PRهای باز: #78 تا #88 (۱۱ مورد Dependabot؛ جزئیات دقیق و head SHAها در STATUS).
-  - پذیرش: هر PR با آخرین main مقایسه شود؛ Major upgradeهای AGP/Kotlin/Gradle به‌صورت یک Toolchain matrix مستقل و هماهنگ بررسی شوند؛ Actions major upgradeها با Runtime/Runner و syntax سازگار باشند؛ PRهای stale یا redundant بدون ادغام کورکورانه بسته/بازسازی شوند.
+  - PRهای باز: #78 تا #88 (۱۱ مورد Dependabot؛ جزئیات دقیق در STATUS).
+  - بررسی انجام‌شده روی main `36638475059e74094b1b8c811cc9b6a1f7e6df31`: هر ۱۱ شاخه یک Commit ahead و ۲۸ تا ۹۲ Commit behind هستند؛ هیچ‌کدام به‌صورت خودکار merge یا delete نمی‌شوند.
+  - Checkهای تاریخی روی headهای قدیمی: #78، #80–#84 و #86 سبز؛ #79، #85، #87 و #88 دارای شکست در Android/Kotlin یا workflow lint. این نتایج تا rebase/update و CI exact-head جدید قابل اتکا برای Merge نیستند.
+  - Toolchain baseline: AGP 8.13.0، Kotlin/Compose plugin 2.3.0، KSP 2.3.15، Gradle Wrapper 8.14.8، JDK 17؛ AGP/Kotlin/Gradle باید در یک compatibility matrix هماهنگ ارزیابی شوند.
   - ممنوع: ادغام دسته‌جمعی نسخه‌ها یا ارتقای تصادفی Toolchain.
-  - Validation: Android CI، schema، CodeQL، actionlint و تست‌های مرتبط برای هر تغییر.
+  - اقدام مالک: فایل `.github/dependabot.yml` در main هنوز schedule هفتگی دارد؛ شاخه `chore/disable-dependabot-automation` حذف آن فایل را پیشنهاد می‌کند اما ادغام نشده است. توقف زمان‌بندی با حذف collaborator یکی نیست و باید جداگانه توسط مالک تصمیم‌گیری شود.
+  - Validation: مقایسه refها و file diff انجام شد؛ برای هیچ PR وابسته‌ای CI جدید روی main جاری اجرا نشده است.
 
 ### P0 — تجربه و قابلیت‌های Native
 
@@ -165,6 +168,8 @@
 
 - [ ] **GIT-06 — Branch inventory تازه و پاک‌سازی امن**
   - پذیرش: هر Branch با PR باز و Diff فایل‌به‌فایل مقایسه شود؛ فقط Branch بدون PR باز، محافظت‌نشده و بدون Commit/File diff منحصربه‌فرد حذف شود؛ ancestry divergence ناشی از squash به‌تنهایی دلیل حذف/ادغام نیست.
+  - نتیجه ممیزی: Safe cleanup run `48122504974` موفق؛ `Deleted 0; preserved 110`. همه شاخه‌های باقی‌مانده diff/Commit منحصربه‌فرد یا PR باز دارند؛ شاخه‌های diverged عمداً حفظ شده‌اند. شاخه `chore/disable-dependabot-automation` نیز حذف نشد چون یک تغییر منحصربه‌فرد برای حذف `.github/dependabot.yml` دارد.
+  - وضعیت: بررسی و اجرای پاک‌سازی امن انجام شد؛ بازبینی انسانی و تصمیم درباره شاخه‌های قدیمی diverged همچنان لازم است.
 
 ## 5. GitHub Issue tracker alignment
 
