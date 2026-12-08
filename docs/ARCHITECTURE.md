@@ -121,3 +121,9 @@ Room schema export is enabled and the generated v1 JSON snapshot is checked in u
 The Today, Planner and Checklist destinations are Jetpack Compose screens. Navigation collects task and per-date status Flows from `PlannerRepository` and passes immutable snapshots plus suspend mutation callbacks to the screens. UI code does not access Room DAOs directly.
 
 Scheduling decisions live in `domain/scheduling/PlannerSchedule.kt`: `repeatDaysMask` uses Monday bit 0 through Sunday bit 6; one-off tasks match only their configured date; recurring tasks do not appear before their configured start date. The same domain layer computes daily totals/progress and the next actionable task. NATIVE-05 reuses Room schema v1 and requires no migration. No network or broker interaction was added.
+
+## UX design-system and Settings search checkpoint — 2026-12-08
+
+- PR #170 integrates bilingual Settings search in the Compose presentation layer. Search normalization is a pure helper; query state filters existing controls and does not write DataStore or mutate AppSettings. The settings Save callback remains the sole persistence path.
+- PR #171 adds UI regression coverage for RTL and large-font reachability on Today and Planner; this is test coverage, not a new domain or persistence layer.
+- PR #169 remains open. Its proposed expanded semantic palette, complete Material 3 typography mapping, shape/spacing/motion tokens and reusable gallery components are pending final screenshot-baseline verification and merge. Do not treat PR branch source as integrated architecture until it lands on main.
