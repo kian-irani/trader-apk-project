@@ -171,6 +171,6 @@ Native Settings now includes bilingual Persian/English search. Search normalizes
 
 Automated Compose/Robolectric tests verify RTL direction and reachability of Planner/Today timeline and primary actions at large font scales. Timeline items expose a complete screen-reader announcement. This improves automated coverage but does not replace manual TalkBack, device-size, performance or physical-device testing.
 
-### UX-01 design-system work — PR #169 pending
+### UX-01 design-system foundation — PR #169 merged
 
-A separate open PR adds semantic Light/Dark/AMOLED roles, typography roles using the local Vazirmatn family, shared shape/spacing/motion tokens, reusable Compose components and an internal gallery. The dedicated Roborazzi baseline workflow has committed and verified the updated onboarding screenshot; exact-head feature CI/CodeQL and final visual review are still required.
+A separate open PR adds semantic Light/Dark/AMOLED roles, typography roles using the local Vazirmatn family, shared shape/spacing/motion tokens, reusable Compose components and an internal gallery. The dedicated Roborazzi baseline workflow committed and verified the updated onboarding screenshot; exact-head Android CI, CodeQL, dependency review, documentation links and artwork export passed. Full feature-screen theme migration and visual review remain open.
