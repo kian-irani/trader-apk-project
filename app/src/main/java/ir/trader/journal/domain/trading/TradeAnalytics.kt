@@ -82,7 +82,7 @@ object TradeAnalytics {
             openTradeCount = openCount,
             closedTradeCount = closed.size,
             scoredTradeCount = scored.size,
-            unscoredClosedTradeCount = closed.size - scored.size,
+            unscoredClosedTradeCount = closed.count { it.profitLoss == null },
             unknownCurrencyTradeCount = closed.count { it.profitLoss != null && it.profitCurrencyCode == null },
             wins = wins,
             losses = losses,
