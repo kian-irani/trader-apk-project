@@ -21,7 +21,7 @@
 | پوسته Android فعلی | Native-only runtime | NativeMainActivity تنها launcher است؛ MainActivity، JavaScript bridge و asset mirror از APK/runtime حذف شده‌اند (PR #156) |
 | پل JavaScript/Java | موجود؛ Legacy | در معماری نهایی حذف می‌شود |
 | ذخیره‌سازی محلی | موجود در کد | ساختار و مهاجرت داده نیازمند ممیزی |
-| پشتیبان و بازیابی | جزئی؛ فقط Wellness در Native | Wellness Backup codec نسخه‌دار موجود است؛ Backup/Restore یکپارچه همه ماژول‌ها در NATIVE-11 باز است؛ QA واقعی Restore روی گوشی باز است |
+| پشتیبان و بازیابی | Native پیاده‌سازی‌شده؛ QA دستگاه باز | Snapshot تمام ۱۵ جدول Room و DataStore reminders، فایل خارجی رمزگذاری‌شده، SAF export/import، preview/confirmation، Settings و AtomicFile recovery؛ تست مهاجرت/خرابی/رمز اشتباه/process-death و داده بزرگ ادغام شده‌اند |
 | رابط ماژولار | برنامه‌ریزی‌شده | ابتدا نقشه‌برداری، سپس استخراج تدریجی |
 
 ## زندگی روزمره
@@ -45,7 +45,7 @@
 |---|---|---|
 | دریافت اعلان MT5 در Legacy | موجود در کد قدیمی؛ Native هنوز تحویل نشده | Native NATIVE-10 باید opt-in، fail-closed و فقط‌خواندنی باشد؛ Listener فعلی نباید زودتر فعال شود |
 | فیلتر اعلان MT5 در Legacy | موجود در کد قدیمی | رفتار باید پیش از انتقال به Native ممیزی و با نمونه‌های واقعی تست شود |
-| پارسر اعلان Legacy | موجود در کد قدیمی | معادل Native در NATIVE-10 هنوز باید پیاده‌سازی و تست شود |
+| پارسر اعلان MT5 | Native پیاده‌سازی‌شده؛ قالب‌های واقعی نیازمند QA | Parser ساختاریافته برای eventهای پشتیبانی‌شده، validation و deduplication؛ پیام‌های مبهم به صف بررسی می‌روند |
 | ژورنال معاملات Native | پیاده‌سازی‌شده در NATIVE-09 | ثبت دستی، ویرایش/حذف، معیارهای R و تست‌های Domain/Compose؛ تطبیق خودکار MT5 در NATIVE-10 است |
 | محاسبه R | Native پیاده‌سازی‌شده؛ تحلیل جامع باز | معیارهای R و اعتبارسنجی جهت SL/TP موجود است؛ گزارش‌های جامع NATIVE-12 هستند |
 | تصاویر و خروجی CSV | موجود در کد | آزمون رفت و برگشت داده لازم است |
@@ -105,7 +105,7 @@
 | Navigation | shell موجود | پنج مقصد اصلی + Settings؛ route metadata با سه JUnit test پوشش داده شده |
 | صفحات اصلی محصول | Native پیاده‌سازی جزئی | Onboarding/Settings/Permission Center، Today/Planner/Checklist، Life/Sleep/Habits و Wellness/Focus در Compose فعال‌اند؛ Trading و Reports هنوز placeholder هستند |
 | Data layer (Room/DataStore) | Native پیاده‌سازی‌شده | Room schema v4 شامل planner، sleep، habits، workouts، hydration، nutrition، focus، calendar، finance و MT5 inbox؛ migration chain v1→v4 تست دارد؛ DataStore برای settings/reminders |
-| حذف WebView و assets قدیمی | برنامه‌ریزی‌شده | NATIVE-14؛ تا تکمیل جایگزین‌های Native حذف نمی‌شوند |
+| حذف WebView و assets قدیمی | انجام‌شده؛ smoke QA باز | PR #156؛ Activity/bridge و asset packaging از APK/runtime حذف شده‌اند؛ device smoke و parity audit باقی است |
 | PR #42 و #23 | بسته، ادغام‌نشده | هیچ‌کدام مقصد ادغام نیستند؛ منطق مستقل فقط پس از بازبینی و تست منتقل می‌شود |
 
 **شواهد:** main SHA `5f3acf386899b70026a7c97382febf2996d2d2aa`. Android Debug + JUnit run `47667015833` PASS؛ JavaScript Tests `47667015818` PASS؛ CodeQL `47667015815` PASS برای هر دو زبان. Device QA انجام نشده است.
@@ -130,7 +130,7 @@
 | Fitness، آب/تغذیه، Study/Focus | Native پیاده‌سازی‌شده؛ Device QA و چند توسعه تکمیلی باز | NATIVE-07؛ Room v2، Repository، Compose UI، migration/backup tests، workout CRUD، hydration/nutrition edit/delete و focus history؛ exact-head CI موفق؛ بدون ادعای Device QA |
 | Tasks، Events و Finance | Native پیاده‌سازی‌شده | NATIVE-08 در PR #74 ادغام شده است |
 | Trading Journal، Checklist و R metrics | Native پیاده‌سازی‌شده | NATIVE-09 در PR #75 ادغام شده است؛ گزارش‌ها در NATIVE-12 باز هستند |
-| MT5 Listener فقط‌خواندنی | برنامه‌ریزی‌شده؛ فعلاً disabled fail-closed | NATIVE-10؛ opt-in، صف پایدار، deduplication و review UX الزامی است |
+| MT5 Listener فقط‌خواندنی | Native پیاده‌سازی‌شده؛ opt-in و fail-closed | رضایت داخل برنامه و Notification Access مستقل، deduplication، review/edit/discard و import تأییدشده؛ lifecycle و retention QA باز است |
 | Backup/Restore و Import/Export | Native پیاده‌سازی‌شده؛ QA دستگاه باز | NATIVE-11؛ snapshot تمام Room/DataStore، فایل خارجی رمزگذاری‌شده، SAF، preview/confirmation، Settings و AtomicFile recovery؛ automated tests include 1,500 trades + 300 reminders |
 | Reports و Weekly Review | برنامه‌ریزی‌شده | NATIVE-12 |
 | Security، Accessibility، Performance و QA | برنامه‌ریزی‌شده | NATIVE-13 |
