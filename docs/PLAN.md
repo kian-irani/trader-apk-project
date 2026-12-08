@@ -1382,15 +1382,16 @@ The UX redesign is **not complete**. Merged implementation slices must not be mi
 - [x] **PR #132** — Full Room snapshot and transactionally consistent replacement restore for all 15 tables. Includes primary-key/composite-key checks, foreign-key validation, child-first deletion and parent-first insertion.
 - [x] **PR #133** — Versioned JSON envelope for all 15 Room tables plus Reminder definitions/history; nullable fields preserved; existing PBKDF2 + AES-256-GCM encryption integrated; round-trip, wrong-password and schema-version tests passed.
 - [x] **NATIVE-11-ORCH-01** — Compose Room and DataStore snapshots into one backup payload using the live repositories; expose a validation-only restore preview (PR #137).
-- [x] **NATIVE-11-ORCH-02-RUNTIME** — Implement cross-store restore orchestration with compensating rollback for runtime failures (PR #137). [ ] **NATIVE-11-ORCH-02-CRASH** — Add durable process-death recovery journal; Room transaction and DataStore edit are atomic individually, not together.
+- [x] **NATIVE-11-ORCH-02-RUNTIME** — Implement cross-store restore orchestration with compensating rollback for runtime failures (PR #137).
+- [x] **NATIVE-11-ORCH-02-CRASH** — Add durable AtomicFile pre-restore snapshot and startup rollback across Room + DataStore; block feature UI until recovery succeeds (PR #150).
 - [x] **NATIVE-11-IO-01** — Android Storage Access Framework export/import, file type/size checks, passphrase entry/confirmation, progress and actionable errors (PR #146).
 - [x] **NATIVE-11-UX-01** — Restore preview with counts, schema compatibility, Replace/Cancel decision and explicit warning before destructive replacement (PR #146).
-- [ ] **NATIVE-11-QA-01** — Migration compatibility, corrupted/truncated file, wrong password, interrupted/process-death restore, large dataset and physical-device tests. Unit coverage and CI for codec/SAF screen are integrated; cross-store process-death recovery/device validation remain.
+- [ ] **NATIVE-11-QA-01** — Migration compatibility, corrupted/truncated file, wrong password, interrupted restore, large dataset and physical-device tests. Process-death rollback has a Robolectric regression test; migration/corruption/large-data/device acceptance remains.
 
 ### NATIVE-10 current integration handoff
 - PR #127 is merged: pending-only review/edit state transitions and repository validation are integrated.
-- PR #130 is still open; latest head `62e46da46b2cbc9529c279a2e644687c90c926d4`. It adds the Native notification listener, Android access status/settings link, in-app consent gate, exact MetaTrader package filtering, structured Room inbox and review/edit/discard UI. Latest exact-head CI and CodeQL are pending at this checkpoint.
-- Do not mark NATIVE-10 complete until PR #130 is green, end-to-end permission/revocation/process-restart tests pass, and the reviewed-event-to-TradeRecord import semantics are explicitly confirmed by the user. Open/close deal interpretation must never be guessed from notification kind alone.
+- PRs #130, #136 and #139 are merged. Native NotificationListenerService, independent Android access + in-app consent gates, exact MetaTrader package filtering, structured Room inbox, review/edit/discard and consent lifecycle tests are integrated.
+- User-confirmed open-trade and selected-existing-trade close import are implemented transactionally in `Mt5NotificationImportRepository` and exposed through confirmation dialogs in TradingScreens. Remaining gates: full permission/revocation/process-restart E2E, user-facing retention controls and physical-device MT5 format/lifecycle validation.
 
 
 ## NATIVE-10 integration checkpoint — 2026-12-08
@@ -1401,4 +1402,4 @@ The UX redesign is **not complete**. Merged implementation slices must not be mi
 - [ ] **NATIVE-10-LIFECYCLE-01** — Add end-to-end tests for permission absent/granted/revoked, app resume, service disconnect/reconnect, process restart, duplicate active notifications, malformed payloads and unrelated package notifications.
 - [ ] **NATIVE-10-DEVICE-01** — Verify the actual MetaTrader 5 Android app notification formats and listener lifecycle on a physical Android device; confirm user can enable and revoke access.
 - [ ] **NATIVE-10-RETENTION-01** — Add user-facing clear-inbox/history action and verify bounded retention and backup/restore behavior.
-- [ ] Keep NATIVE-10 partial until import, lifecycle and device gates pass.
+- [ ] Keep NATIVE-10 partial until lifecycle/revocation/process-restart E2E, user-facing retention controls and physical-device validation pass.
