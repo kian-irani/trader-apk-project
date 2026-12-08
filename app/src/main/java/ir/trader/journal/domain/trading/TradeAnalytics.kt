@@ -43,7 +43,13 @@ data class TradeAnalyticsGroup(
 object TradeAnalytics {
     /** Group trades before computing monetary metrics; null account/currency stays its own bucket. */
     fun groupByAccountAndCurrency(trades: List<TradeRecord>): List<TradeAnalyticsGroup> =
-        trades.groupBy { accountCurrencyKey(it) }
+        trades.groupBy { trade ->
+            val key = accountCurrencyKey(trade)
+            // A recorded monetary value without either dimension cannot be safely combined:
+            // two unknown accounts may be different accounts, and unknown P/L currencies may differ.
+            val isolateUnknownMoney = trade.profitLoss != null && (key.first == null || key.second == null)
+            Triple(key.first, key.second, trade.id.takeIf { isolateUnknownMoney })
+        }
             .map { (_, rows) ->
                 TradeAnalyticsGroup(
                     accountAlias = rows.firstOrNull()?.accountAlias,
@@ -55,11 +61,19 @@ object TradeAnalytics {
             .sortedWith(compareBy<TradeAnalyticsGroup>(
                 { it.accountAlias?.lowercase(Locale.ROOT).orEmpty() },
                 { it.profitCurrencyCode.orEmpty() },
+                { it.trades.firstOrNull()?.id.orEmpty() },
             ))
 
     fun summarize(trades: List<TradeRecord>): TradeAnalyticsSummary {
         require(trades.map(::accountCurrencyKey).distinct().size <= 1) {
             "Trade analytics must be scoped to one account alias and P/L currency"
+        }
+        val unsafeUnknownMoney = trades.count { trade ->
+            trade.profitLoss != null &&
+                (trade.accountAlias.isNullOrBlank() || trade.profitCurrencyCode.isNullOrBlank())
+        }
+        require(unsafeUnknownMoney <= 1) {
+            "Trades with unknown account or P/L currency must not be financially aggregated"
         }
         return summarizeSingleGroup(trades)
     }
