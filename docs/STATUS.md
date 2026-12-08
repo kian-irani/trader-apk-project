@@ -42,24 +42,18 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 ## CI — آخرین شواهد واقعی main
 
-**Post-merge verification پس از PR #206:** روی main SHA `36638475059e74094b1b8c811cc9b6a1f7e6df31`، Android CI [48122505090](https://github.com/kian-irani/trader-apk-project/actions/runs/48122505090)، CodeQL [48122504966](https://github.com/kian-irani/trader-apk-project/actions/runs/48122504966)، Documentation link check [48122504996](https://github.com/kian-irani/trader-apk-project/actions/runs/48122504996) و Safe topic branch cleanup [48122504974](https://github.com/kian-irani/trader-apk-project/actions/runs/48122504974) همگی PASS شدند. بنابراین CI پس از merge روی این SHA تکمیل شده است. این نتیجه، PR #207 یا هر SHA بعدی را پوشش نمی‌دهد.
+**Post-merge verification پس از PR #206:** روی main SHA `36638475059e74094b1b8c811cc9b6a1f7e6df31`، تمام workflowهای زیر PASS شدند:
 
+| Workflow | Run | نتیجه |
+|---|---:|---|
+| Android CI | [48122505090](https://github.com/kian-irani/trader-apk-project/actions/runs/48122505090) | PASS |
+| CodeQL Security Analysis | [48122504966](https://github.com/kian-irani/trader-apk-project/actions/runs/48122504966) | PASS |
+| Documentation link check | [48122504996](https://github.com/kian-irani/trader-apk-project/actions/runs/48122504996) | PASS |
+| Safe topic branch cleanup | [48122504974](https://github.com/kian-irani/trader-apk-project/actions/runs/48122504974) | PASS؛ Deleted 0 / preserved 110 |
 
-آخرین main: `2872039da1be94f2be4b10541111ff14f23f640f` (پس از ادغام PR #205؛ post-merge CI در حال اجرا)  
-SHA کد Native: `2872039da1be94f2be4b10541111ff14f23f640f`؛ این تغییر صرفاً مستنداتی است و CI پس از merge هنوز در حال اجراست.
+Checkهای PR #206 روی exact head `62b5249ed1d5b2f0a2c5b778236b67078ba92a03` نیز همگی PASS شدند: Android Debug + Room schema، Legacy JS regression/workflow lint، CodeQL، Dependency Review، Documentation link check و Artwork export. این شواهد به همان SHAها محدودند؛ PR #207 و هر تغییر بعدی باید روی head خودش اعتبارسنجی شود.
 
-| Workflow | Run | نتیجه | پوشش مشاهده‌شده |
-|---|---:|---|---|
-| Android CI | [48079356351](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356351) | PASS | Android Debug + Room schema، unit tests، Android lint، assembleDebug و Legacy regression/workflow lint روی SHA `95de29d` |
-| CodeQL | [48079356369](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356369) | PASS | تحلیل Java/Kotlin و JavaScript/TypeScript روی SHA `95de29d` |
-| Documentation link check | [48079356452](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356452) | PASS | لینک‌های مستندات روی SHA `95de29d` |
-| Safe topic branch cleanup | [48079356334](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356334) | PASS | پاک‌سازی امن پس از push به main روی SHA `95de29d` |
-
-**CI پس از PR #204:** روی main SHA `65665bbc3b0142af9a148d91da87143be723abcd`، Android CI، CodeQL و safe topic branch cleanup در آخرین بررسی در حال اجرا بودند؛ Documentation link check موفق شده است. نتیجه نهایی Android CI و CodeQL هنوز ثبت نشده است. Runها: [Android CI](https://github.com/kian-irani/trader-apk-project/actions/runs/48117597064)، [CodeQL](https://github.com/kian-irani/trader-apk-project/actions/runs/48117597160)، [Documentation link check](https://github.com/kian-irani/trader-apk-project/actions/runs/48117597186)، [Safe topic branch cleanup](https://github.com/kian-irani/trader-apk-project/actions/runs/48117597187).
-
-در Android CI روی SHA کد `b8f77b9` و سپس main مستنداتی `95de29d`، validate Room، Native privacy، Native-only runtime، Native security/quality، unit tests، Android lint، assembleDebug و Legacy regression/workflow lint موفق بوده‌اند. هر دو Job CodeQL روی هر دو SHA موفق‌اند. Checkهای PR #186 روی head `58f4ac7111e9bdee25feb59c58a74200cfb71c16` شامل Dependency Review، Documentation link check و Artwork export نیز موفق بوده‌اند (Runs: [48076907055](https://github.com/kian-irani/trader-apk-project/actions/runs/48076907055)، [48076906903](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906903)، [48076906782](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906782)).
-
-این شواهد فقط SHA اعلام‌شده را پوشش می‌دهند؛ هر تغییر جدید باید روی exact head خودش اعتبارسنجی شود.
+**Baseline Native قبلی:** Android CI کامل شامل Room schema validation، Native privacy/runtime/security guards، unit tests، Android lint و assembleDebug روی SHA `b8f77b911e853a5285872aca42483b8421298509` موفق بوده است. Device QA فیزیکی همچنان جداگانه لازم است.
 
 ## Pull Requests
 
