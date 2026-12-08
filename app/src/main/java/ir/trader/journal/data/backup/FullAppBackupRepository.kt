@@ -48,8 +48,8 @@ class FullAppBackupRepository(
      */
     suspend fun recoverPendingRestore() {
         if (!reminderRepository.hasPendingFullAppRestore()) {
-            // A crash before the marker commit can leave only an unused staged file.
-            journalStore.delete()
+            // A crash before the marker commit can leave an unused encrypted journal.
+            // It is harmless and will be atomically replaced by the next restore.
             return
         }
         val payload = journalStore.read()
