@@ -34,7 +34,7 @@ In the first user-facing report, briefly confirm AGENTS and the relevant Skill w
 1. Baseline: run relevant tests before editing when practical; record exact commands/results.
 2. Plan: ensure acceptance criteria and validation are explicit in Plan.
 3. Implement: make the smallest coherent change satisfying the full scope. Preserve behavior and user data; avoid unrelated refactors.
-4. Validate: run targeted/regression tests, static checks and Android/Web builds appropriate to changed paths. Inspect failures to root cause and rerun after fixes.
+4. Validate: run targeted/regression tests, static checks and Native Android builds appropriate to changed paths; legacy web regression scripts run only when their frozen reference assets or shared workflows are affected. Inspect failures to root cause and rerun after fixes.
 5. Evidence: record PASS/FAIL/SKIPPED honestly, exact commit/head SHA, workflow run IDs and limitations. A skipped/unavailable test is never PASS.
 6. Commit: update Plan and affected docs, then create a descriptive atomic commit on a topic branch. Never commit directly to main.
 7. Report: immediately send a concise Persian report for each completed user-level task: outcome, commit, tests/CI, PR and limitations.
@@ -69,7 +69,7 @@ In the first user-facing report, briefly confirm AGENTS and the relevant Skill w
 - Never commit secrets, keystores, tokens, passwords or sensitive user data.
 - Schema changes require migration, backward-compatibility and backup/restore tests.
 - Preserve local-first/offline behavior unless explicitly changed in the approved Plan.
-- Validate imports, Native bridge inputs and WebView origins.
+- Validate imported files, external intents/deep links and NotificationListener payloads at Native platform boundaries; there is no WebView bridge/origin in the Android runtime.
 - A reminder does not prove an activity was completed.
 - Do not claim physical-device QA from source review or emulator-only checks.
 
