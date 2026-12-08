@@ -76,10 +76,19 @@ def main() -> None:
             fail(f"{relative} must verify committed Roborazzi screenshot baselines")
 
     release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
-    if "v*-preview.*" not in release or r"^v[0-9]+\\.[0-9]+\\.[0-9]+-preview\\.[0-9]+$" not in release:
+    if "v*-preview.*" not in release or r"^v[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+$" not in release:
         fail("Native Debug release must accept only versioned vX.Y.Z-preview.N tags")
     if "--prerelease" not in release or '--target "$GITHUB_SHA"' not in release:
         fail("Native Debug release must publish a prerelease tied to the exact tagged source SHA")
+    for required_check in (
+        "Android Debug + Room schema",
+        "Legacy JS regression + workflow lint",
+        "Analyze java-kotlin",
+        "Analyze javascript-typescript",
+        "local-links",
+    ):
+        if required_check not in release:
+            fail(f"Native Debug release must require the current-main check: {required_check}")
 
     subprocess.run(
         [sys.executable, str(ROOT / "scripts/validate-native-architecture.py")],
