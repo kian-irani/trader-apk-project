@@ -1,5 +1,7 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
+> آخرین بازبینی: 2026-12-08؛ PR #208 و #209 ادغام شدند؛ آخرین main: `8589dd23e3653fb9ada09bfb3ac7a0a930f6b6bb`؛ Android CI و CodeQL پس از merge PASS.
+
 > آخرین بازبینی: 2026-12-08 (پس از ادغام PRهای #201، #203، #204، #205، #206 و #207؛ Android CI، CodeQL، Documentation Link Check و Safe Cleanup روی main PASS)  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
@@ -210,7 +212,7 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 - #78 تا #88 (۱۱ PR): به‌روزرسانی GitHub Actions، Navigation Compose، Robolectric، Gradle، AGP و Kotlin؛ همه باید با main فعلی بازبینی شوند.
 - همه PRهای Dependabot باید با SHA فعلی main مقایسه و روی head تازه اعتبارسنجی شوند.
 - Gradle/AGP/Kotlin تغییرات هماهنگ Toolchain هستند و فقط با compatibility matrix و CI مستقل قابل Merge‌اند.
-- PRهای محصولی #201، #203 و #204 و PR همگام‌سازی مستندات #207 ادغام شده‌اند؛ PR #208 برای reconciliation مستندات پس از #207 باز است. یازده PR Dependabot از #78 تا #88 نیز باز هستند.
+- PRهای محصولی #201، #203، #204 و #209 و PRهای مستنداتی #207 و #208 ادغام شده‌اند. PR #209 اعتبارسنجی Close را به DEAL و تطبیق حجم کامل محدود می‌کند؛ ORDER و partial close در صف Pending باقی می‌مانند. یازده PR Dependabot از #78 تا #88 باز هستند.
 
 PR صرفاً با بازبودن یا سبز بودن Check قدیمی قابل Merge نیست؛ mergeability و تمام required checks باید روی آخرین head بررسی شوند.
 
@@ -249,5 +251,5 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 ## 10. Handoff
 
 - نقطه شروع: [STATUS.md](STATUS.md) و آخرین main/PR/Actions.
-- DOC-01 تا DOC-04 تکمیل شده‌اند؛ QA-01 در PR #178 و CI-01 در PR #181 تکمیل شده‌اند. NATIVE-09.5 در PR #183، Branch cleanup در PR #184، مستندات زنده در PR #185 و اصلاح صف Pending در PR #186 روی main ادغام شده‌اند. گام بعد: reconnect/replay و Device QA برای MT5، سپس Workstreamهای UX/Device QA از آخرین main.
+- DOC-01 تا DOC-04 تکمیل شده‌اند؛ QA-01 در PR #178 و CI-01 در PR #181 تکمیل شده‌اند. NATIVE-09.5 در PR #183، Branch cleanup در PR #184، اصلاح صف Pending در PR #186، Health Connect provenance در PR #201 و محافظت از Close ژورنال در PR #209 روی main ادغام شده‌اند. گام بعد: تکمیل matcher/partial-close semantics و Device QA برای MT5، سپس Workstreamهای UX/Device QA از آخرین main.
 - نیاز به مالک: فعال‌سازی Branch protection و انجام تست‌های فیزیکی Android/MT5/Backup.
