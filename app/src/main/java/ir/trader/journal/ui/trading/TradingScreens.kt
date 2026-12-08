@@ -35,6 +35,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.trading.Mt5CaptureWarning
+import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
@@ -147,8 +148,10 @@ fun TradingScreen(
                             Text("Ticket: ${event.referenceTicket}", style = MaterialTheme.typography.bodySmall)
                             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                                 TextButton(onClick = { editingNotification = event }) { Text("اصلاح اطلاعات") }
-                                TextButton(onClick = { importOpenTarget = event }) { Text("ثبت معامله باز") }
-                                TextButton(onClick = { importCloseTarget = event }) { Text("ثبت خروج") }
+                                if (event.eventKind == Mt5EventKind.DEAL) {
+                                    TextButton(onClick = { importOpenTarget = event }) { Text("ثبت معامله باز") }
+                                    TextButton(onClick = { importCloseTarget = event }) { Text("ثبت خروج") }
+                                }
                                 TextButton(onClick = { onReviewNotification(event.id) }) { Text("بررسی شد") }
                                 TextButton(onClick = { onDiscardNotification(event.id) }) { Text("حذف") }
                             }
