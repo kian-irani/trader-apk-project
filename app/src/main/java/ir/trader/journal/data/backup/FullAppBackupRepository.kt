@@ -31,14 +31,14 @@ class FullAppBackupRepository(
 ) {
     private val restoreMutex = Mutex()
 
-    suspend fun createEncryptedBackup(passphrase: CharArray): String {
+    suspend fun createEncryptedBackup(passphrase: CharArray): String = restoreMutex.withLock {
         val payload = FullAppBackupPayload(
             room = roomRepository.exportSnapshot(),
             reminders = reminderRepository.exportBackupSnapshot(),
         )
         roomRepository.validateSnapshot(payload.room)
         reminderRepository.validateBackupSnapshot(payload.reminders)
-        return FullAppBackupCodec.encodeEncrypted(payload, passphrase)
+        FullAppBackupCodec.encodeEncrypted(payload, passphrase)
     }
 
     fun previewEncryptedBackup(encrypted: String, passphrase: CharArray): FullAppBackupRestorePreview {
