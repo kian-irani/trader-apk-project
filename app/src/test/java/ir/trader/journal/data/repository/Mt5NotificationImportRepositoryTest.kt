@@ -93,6 +93,27 @@ class Mt5NotificationImportRepositoryTest {
     }
 
     @Test
+    fun closeEventFromSameMt5AccountCanCloseBoundTrade() = runBlocking {
+        val database = newDatabase()
+        try {
+            database.mt5NotificationInboxDao().insertIfNew(
+                pendingEvent(id = "same-account-close", side = "SELL"),
+            )
+            val original = openTrade().copy(mt5AccountTicket = "123456")
+            database.tradeRecordDao().upsert(original)
+            val repository = Mt5NotificationImportRepository(database)
+
+            assertTrue(repository.applyAsCloseToExistingTrade("same-account-close", original.id))
+            val closed = database.tradeRecordDao().getById(original.id)!!
+            assertEquals(2_650.5, closed.exitPrice!!, 0.0)
+            assertEquals("123456", closed.mt5AccountTicket)
+            assertTrue(database.mt5NotificationInboxDao().observePending().first().isEmpty())
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
     fun orderNotificationCannotCloseTradeOrLeavePendingQueue() = runBlocking {
         val database = newDatabase()
         try {
