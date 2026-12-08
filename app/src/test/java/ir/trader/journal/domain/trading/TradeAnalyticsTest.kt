@@ -13,7 +13,7 @@ class TradeAnalyticsTest {
             trade("win", 100.0, closedAt = 10L),
             trade("loss", -50.0, closedAt = 20L),
             trade("flat", 0.0, closedAt = 30L),
-            openTrade("open"),
+            openTrade("open", currency = "USD"),
         )
         val summary = TradeAnalytics.summarize(trades)
 
@@ -69,7 +69,7 @@ class TradeAnalyticsTest {
         val groups = TradeAnalytics.groupByAccountAndCurrency(trades)
 
         assertEquals(4, groups.size)
-        assertEquals(80.0, groups.single { it.profitCurrencyCode == "USD" }.summary.netProfit, 0.000001)
+        assertEquals(80.0, groups.single { it.accountAlias == "Monta Primary" && it.profitCurrencyCode == "USD" }.summary.netProfit, 0.000001)
         assertEquals(50.0, groups.single { it.profitCurrencyCode == "EUR" }.summary.netProfit, 0.000001)
         assertEquals(0.0, groups.single { it.profitCurrencyCode == null }.summary.netProfit, 0.000001)
         assertEquals(1, groups.single { it.profitCurrencyCode == null }.summary.unknownCurrencyTradeCount)
@@ -113,8 +113,8 @@ class TradeAnalyticsTest {
         profitLoss = pnl, accountAlias = accountAlias, profitCurrencyCode = currency,
     )
 
-    private fun openTrade(id: String) = TradeRecord(
+    private fun openTrade(id: String, currency: String? = null) = TradeRecord(
         id = id, symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2000.0,
-        openedAtEpochMillis = 100L,
+        openedAtEpochMillis = 100L, profitCurrencyCode = currency,
     )
 }
