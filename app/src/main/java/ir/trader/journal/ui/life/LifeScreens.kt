@@ -36,6 +36,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.Habit
 import ir.trader.journal.domain.model.HabitLog
 import ir.trader.journal.domain.model.SleepRecord
@@ -56,6 +57,12 @@ import kotlinx.coroutines.launch
 
 private enum class LifeTab { SLEEP, HABITS, REMINDERS }
 
+private fun lifeTabTitle(tab: LifeTab): String = when (tab) {
+    LifeTab.SLEEP -> "خواب"
+    LifeTab.HABITS -> "عادت‌ها"
+    LifeTab.REMINDERS -> "یادآورها"
+}
+
 @Composable
 fun LifeScreen(
     sleepRecords: List<SleepRecord>,
@@ -70,8 +77,18 @@ fun LifeScreen(
     onSaveReminder: suspend (Reminder) -> Unit,
     onDeleteReminder: suspend (String) -> Unit,
     isLoading: Boolean = false,
+    enabledModules: Set<String> = AppModuleRegistry.ids,
 ) {
-    var tab by remember { mutableStateOf(LifeTab.SLEEP) }
+    val visibleTabs = LifeTab.entries.filter { option ->
+        when (option) {
+            LifeTab.SLEEP -> "sleep" in enabledModules
+            LifeTab.HABITS -> "habits" in enabledModules
+            LifeTab.REMINDERS -> "planner" in enabledModules
+        }
+    }
+    var tab by remember(enabledModules) {
+        mutableStateOf(visibleTabs.firstOrNull() ?: LifeTab.SLEEP)
+    }
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
@@ -177,13 +194,22 @@ fun LifeScreen(
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
         Text("سلامت و عادت‌ها", style = MaterialTheme.typography.headlineMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-            FilterChip(selected = tab == LifeTab.SLEEP, onClick = { tab = LifeTab.SLEEP }, label = { Text("خواب") })
-            FilterChip(selected = tab == LifeTab.HABITS, onClick = { tab = LifeTab.HABITS }, label = { Text("عادت‌ها") })
-            FilterChip(selected = tab == LifeTab.REMINDERS, onClick = { tab = LifeTab.REMINDERS }, label = { Text("یادآورها") })
+        if (visibleTabs.isNotEmpty()) {
+            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                visibleTabs.forEach { option ->
+                    FilterChip(
+                        selected = tab == option,
+                        onClick = { tab = option },
+                        modifier = Modifier.testTag("life_tab_" + option.name.lowercase()),
+                        label = { Text(lifeTabTitle(option)) },
+                    )
+                }
+            }
         }
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        if (isLoading) {
+        if (visibleTabs.isEmpty()) {
+            Text("هیچ بخش فعالی در این صفحه وجود ندارد؛ ماژول‌ها را از تنظیمات دوباره فعال کنید.")
+        } else if (isLoading) {
             Text("در حال بارگذاری اطلاعات…", color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else if (tab == LifeTab.SLEEP) {
             SleepSection(

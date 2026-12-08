@@ -17,6 +17,16 @@ enum class AppDestination(
     SETTINGS("settings", "تنظیمات", "⚙"),
     BACKUP("backup", "پشتیبان‌گیری", "⬡");
 
+    fun isAvailable(enabledModules: Set<String>): Boolean = when (this) {
+        ONBOARDING, TODAY, SETTINGS, BACKUP -> true
+        PLANNER, CHECKLIST -> "planner" in enabledModules
+        LIFE -> "planner" in enabledModules || "sleep" in enabledModules || "habits" in enabledModules
+        FITNESS -> "fitness" in enabledModules || "study" in enabledModules
+        PERSONAL -> "personal" in enabledModules
+        TRADING -> "trading" in enabledModules
+        REPORTS -> "reports" in enabledModules
+    }
+
     companion object {
         val primary: List<AppDestination> = listOf(TODAY, PLANNER, CHECKLIST, TRADING, REPORTS)
 

@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.ExerciseSet
 import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.domain.model.HydrationEntry
@@ -41,6 +42,13 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 private enum class WellnessTab { WORKOUT, HYDRATION, NUTRITION, FOCUS }
+
+private fun wellnessTabTitle(tab: WellnessTab): String = when (tab) {
+    WellnessTab.WORKOUT -> "تمرین"
+    WellnessTab.HYDRATION -> "آب"
+    WellnessTab.NUTRITION -> "تغذیه"
+    WellnessTab.FOCUS -> "مطالعه و تمرکز"
+}
 
 @Composable
 fun WellnessScreen(
@@ -64,8 +72,17 @@ fun WellnessScreen(
     onDeleteNutrition: suspend (String) -> Unit,
     onSaveFocusSession: suspend (FocusSession) -> Unit,
     onDeleteFocusSession: suspend (String) -> Unit,
+    enabledModules: Set<String> = AppModuleRegistry.ids,
 ) {
-    var tab by remember { mutableStateOf(WellnessTab.WORKOUT) }
+    val visibleTabs = WellnessTab.entries.filter { option ->
+        when (option) {
+            WellnessTab.WORKOUT, WellnessTab.HYDRATION, WellnessTab.NUTRITION -> "fitness" in enabledModules
+            WellnessTab.FOCUS -> "study" in enabledModules
+        }
+    }
+    var tab by remember(enabledModules) {
+        mutableStateOf(visibleTabs.firstOrNull() ?: WellnessTab.WORKOUT)
+    }
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
@@ -89,14 +106,22 @@ fun WellnessScreen(
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
         Text("ورزش، تغذیه و تمرکز", style = MaterialTheme.typography.headlineMedium)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            FilterChip(selected = tab == WellnessTab.WORKOUT, onClick = { tab = WellnessTab.WORKOUT }, label = { Text("تمرین") })
-            FilterChip(selected = tab == WellnessTab.HYDRATION, onClick = { tab = WellnessTab.HYDRATION }, label = { Text("آب") })
-            FilterChip(selected = tab == WellnessTab.NUTRITION, onClick = { tab = WellnessTab.NUTRITION }, label = { Text("تغذیه") })
-            FilterChip(selected = tab == WellnessTab.FOCUS, onClick = { tab = WellnessTab.FOCUS }, label = { Text("مطالعه و تمرکز") })
+        if (visibleTabs.isNotEmpty()) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                visibleTabs.forEach { option ->
+                    FilterChip(
+                        selected = tab == option,
+                        onClick = { tab = option },
+                        modifier = Modifier.testTag("wellness_tab_" + option.name.lowercase()),
+                        label = { Text(wellnessTabTitle(option)) },
+                    )
+                }
+            }
         }
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        if (isLoading) {
+        if (visibleTabs.isEmpty()) {
+            Text("هیچ بخش فعالی در این صفحه وجود ندارد؛ ماژول‌ها را از تنظیمات دوباره فعال کنید.")
+        } else if (isLoading) {
             Text("در حال بارگذاری اطلاعات…", color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
             when (tab) {
