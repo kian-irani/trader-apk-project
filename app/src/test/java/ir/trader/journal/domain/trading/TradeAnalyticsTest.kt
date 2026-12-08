@@ -71,7 +71,8 @@ class TradeAnalyticsTest {
         assertEquals(4, groups.size)
         assertEquals(80.0, groups.single { it.profitCurrencyCode == "USD" }.summary.netProfit, 0.000001)
         assertEquals(50.0, groups.single { it.profitCurrencyCode == "EUR" }.summary.netProfit, 0.000001)
-        assertEquals(900.0, groups.single { it.profitCurrencyCode == null }.summary.netProfit, 0.000001)
+        assertEquals(0.0, groups.single { it.profitCurrencyCode == null }.summary.netProfit, 0.000001)
+        assertEquals(1, groups.single { it.profitCurrencyCode == null }.summary.unknownCurrencyTradeCount)
         assertEquals(7.0, groups.single { it.accountAlias == "Other Account" }.summary.netProfit, 0.000001)
         assertTrue(runCatching { TradeAnalytics.summarize(trades) }.isFailure)
     }
@@ -81,11 +82,13 @@ class TradeAnalyticsTest {
             id = "buy", symbol = "XAUUSD", direction = TradeDirection.BUY,
             entryPrice = 100.0, stopLoss = 90.0, exitPrice = 110.0,
             openedAtEpochMillis = 1L, closedAtEpochMillis = 2L, profitLoss = 20.0,
+            profitCurrencyCode = "USD",
         )
         val sell = TradeRecord(
             id = "sell", symbol = "EURUSD", direction = TradeDirection.SELL,
             entryPrice = 100.0, stopLoss = 110.0, exitPrice = 90.0,
             openedAtEpochMillis = 3L, closedAtEpochMillis = 4L, profitLoss = 10.0,
+            profitCurrencyCode = "USD",
         )
         assertEquals(1.0, TradeAnalytics.summarize(listOf(buy, sell)).averageRealizedR!!, 0.000001)
     }
@@ -95,7 +98,7 @@ class TradeAnalyticsTest {
         pnl: Double,
         closedAt: Long,
         accountAlias: String? = null,
-        currency: String? = null,
+        currency: String? = "USD",
     ) = TradeRecord(
         id = id, symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2000.0,
         exitPrice = 2001.0, openedAtEpochMillis = closedAt - 1, closedAtEpochMillis = closedAt,
