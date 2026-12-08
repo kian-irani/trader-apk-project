@@ -55,7 +55,13 @@ class Mt5NotificationListenerService : NotificationListenerService() {
         serviceScope.launch {
             try {
                 // Check both independent gates before inspecting notification content.
-                if (!hasCaptureConsent(sbn.packageName)) return@launch
+                val initialInAppConsent = settings.settings.first().autoJournalEnabled
+                if (!Mt5NotificationCapturePolicy.canCapture(
+                        sbn.packageName,
+                        NotificationListenerAccess.isEnabled(applicationContext),
+                        initialInAppConsent,
+                    )
+                ) return@launch
 
                 val notification = sbn.notification ?: return@launch
                 if ((notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0) return@launch
@@ -68,7 +74,13 @@ class Mt5NotificationListenerService : NotificationListenerService() {
 
                 // Re-check both gates immediately before persistence. Revocation while parsing
                 // must prevent this callback from creating a new inbox row.
-                if (!hasCaptureConsent(sbn.packageName)) return@launch
+                val finalInAppConsent = settings.settings.first().autoJournalEnabled
+                if (!Mt5NotificationCapturePolicy.canCapture(
+                        sbn.packageName,
+                        NotificationListenerAccess.isEnabled(applicationContext),
+                        finalInAppConsent,
+                    )
+                ) return@launch
                 val deduplicationKey = digest(sbn.packageName, sbn.key, postedAt, text)
                 inbox.capture(
                     deduplicationKey = deduplicationKey,
@@ -89,13 +101,6 @@ class Mt5NotificationListenerService : NotificationListenerService() {
         serviceScope.coroutineContext.cancelChildren()
         super.onListenerDisconnected()
     }
-
-    private suspend fun hasCaptureConsent(sourcePackage: String): Boolean =
-        Mt5NotificationCapturePolicy.canCapture(
-            sourcePackage = sourcePackage,
-            androidListenerEnabled = NotificationListenerAccess.isEnabled(applicationContext),
-            inAppConsentEnabled = settings.settings.first().autoJournalEnabled,
-        )
 
     override fun onDestroy() {
         serviceScope.cancel()
