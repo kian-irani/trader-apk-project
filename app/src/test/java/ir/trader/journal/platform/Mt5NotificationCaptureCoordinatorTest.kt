@@ -3,7 +3,6 @@ package ir.trader.journal.platform
 import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5TradeSide
-import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
