@@ -46,6 +46,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import ir.trader.journal.domain.model.AppSettings
+import ir.trader.journal.domain.model.AppModuleRegistry
+import ir.trader.journal.domain.model.ModuleCategory
 import java.time.ZoneId
 
 @Composable
@@ -122,11 +124,7 @@ fun OnboardingScreen(
                             localeTag = locale,
                             unitsSystem = units,
                             primarySymbol = symbol,
-                            enabledModules = buildSet {
-                                if (planner) add("planner")
-                                if (sleep) add("sleep")
-                                if (trading) add("trading")
-                            },
+                            enabledModules = enabledModules,
                         ),
                     )
                 }
@@ -150,6 +148,53 @@ internal fun settingsSearchMatches(query: String, vararg keywords: String): Bool
 private fun normalizeSettingsSearchText(value: String): String =
     value.lowercase(java.util.Locale.ROOT).filter(Char::isLetterOrDigit)
 
+private fun moduleTitle(id: String): String = when (id) {
+    "planner" -> "برنامه‌ریزی روزانه"
+    "sleep" -> "خواب"
+    "habits" -> "عادت‌ها"
+    "fitness" -> "ورزش و تحرک"
+    "study" -> "مطالعه و تمرکز"
+    "personal" -> "رویدادها و امور مالی"
+    "trading" -> "ترید"
+    "journal" -> "ژورنال معاملات"
+    "reports" -> "گزارش‌ها و تحلیل"
+    else -> id
+}
+
+private fun moduleDescription(id: String): String = when (id) {
+    "planner" -> "برنامه روزانه، زمان‌بندی و چک‌لیست فعالیت‌ها"
+    "sleep" -> "خواب و بیداری و داده‌های واردشده از Health Connect"
+    "habits" -> "عادت‌های روزانه و پیگیری روند انجام آن‌ها"
+    "fitness" -> "برنامه تمرین، جلسه‌ها و ثبت فعالیت ورزشی"
+    "study" -> "مطالعه، یادگیری و جلسه‌های تمرکز"
+    "personal" -> "رویدادها، درآمد و هزینه‌های شخصی"
+    "trading" -> "تنظیمات بازار و بخش اصلی معاملات"
+    "journal" -> "ثبت، بررسی و ارزیابی معاملات"
+    "reports" -> "گزارش‌های زندگی، مالی و معاملاتی"
+    else -> ""
+}
+
+private fun moduleCategoryTitle(category: ModuleCategory): String = when (category) {
+    ModuleCategory.LIFE -> "زندگی روزمره"
+    ModuleCategory.WELLNESS -> "سلامت و عادت‌ها"
+    ModuleCategory.PRODUCTIVITY -> "تمرکز و یادگیری"
+    ModuleCategory.TRADING -> "معاملات"
+    ModuleCategory.INSIGHTS -> "گزارش و تحلیل"
+}
+
+private fun moduleSearchKeywords(id: String): Array<String> = when (id) {
+    "planner" -> arrayOf("برنامه", "چک‌لیست", "روزانه", "schedule", "checklist")
+    "sleep" -> arrayOf("خواب", "بیداری", "sleep", "health connect")
+    "habits" -> arrayOf("عادت", "habit", "streak")
+    "fitness" -> arrayOf("ورزش", "تمرین", "fitness", "workout")
+    "study" -> arrayOf("مطالعه", "تمرکز", "study", "focus")
+    "personal" -> arrayOf("رویداد", "درآمد", "هزینه", "مالی", "event", "expense")
+    "trading" -> arrayOf("ترید", "معامله", "بازار", "trade", "market")
+    "journal" -> arrayOf("ژورنال", "معاملات", "trade journal")
+    "reports" -> arrayOf("گزارش", "تحلیل", "report", "analytics")
+    else -> emptyArray()
+}
+
 @Composable
 fun SettingsScreen(
     settings: AppSettings,
@@ -163,12 +208,36 @@ fun SettingsScreen(
     var theme by remember(settings) { mutableStateOf(settings.themeMode) }
     var symbol by remember(settings) { mutableStateOf(settings.primarySymbol) }
     var brokerOffset by remember(settings) { mutableStateOf(settings.brokerUtcOffsetHours.toString()) }
-    var planner by remember(settings) { mutableStateOf("planner" in settings.enabledModules) }
-    var sleep by remember(settings) { mutableStateOf("sleep" in settings.enabledModules) }
-    var trading by remember(settings) { mutableStateOf("trading" in settings.enabledModules) }
+    var enabledModules by remember(settings) {
+        mutableStateOf(AppModuleRegistry.resolveEnabled(settings.enabledModules))
+    }
+    var moduleChangeNotice by remember(settings) { mutableStateOf<String?>(null) }
     var notifications by remember(settings) { mutableStateOf(settings.notificationsEnabled) }
     var journalConsent by remember(settings) { mutableStateOf(settings.autoJournalEnabled) }
     var error by remember { mutableStateOf<String?>(null) }
+    fun setModuleEnabled(moduleId: String, checked: Boolean) {
+        val before = enabledModules
+        val updated = if (checked) {
+            AppModuleRegistry.enable(before, moduleId)
+        } else {
+            AppModuleRegistry.disable(before, moduleId)
+        }
+        val added = updated - before
+        val removed = before - updated
+        enabledModules = updated
+        moduleChangeNotice = when {
+            added.isNotEmpty() ->
+                "برای فعال‌کردن " + moduleTitle(moduleId) +
+                    "، پیش‌نیازهای زیر هم فعال شدند: " +
+                    added.joinToString("، ") { moduleTitle(it) }
+            removed.isNotEmpty() ->
+                "با غیرفعال‌کردن " + moduleTitle(moduleId) +
+                    "، بخش‌های وابسته پنهان شدند: " +
+                    removed.joinToString("، ") { moduleTitle(it) } +
+                    ". داده‌های ثبت‌شده حذف نمی‌شوند."
+            else -> null
+        }
+    }
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var notificationListenerEnabled by remember(context) {
@@ -191,7 +260,17 @@ fun SettingsScreen(
     val showTheme = settingsSearchMatches(searchQuery, "theme", "appearance", "پوسته", "تم")
     val showSymbol = settingsSearchMatches(searchQuery, "symbol", "market", "نماد بازار")
     val showBrokerOffset = settingsSearchMatches(searchQuery, "broker", "utc", "اختلاف ساعت", "بروکر")
-    val showModules = settingsSearchMatches(searchQuery, "modules", "module", "ماژول‌ها", "بخش‌های فعال", "برنامه‌ریزی", "خواب", "ترید")
+    val showAllModules = settingsSearchMatches(searchQuery, "modules", "module", "ماژول‌ها", "بخش‌های فعال")
+    val visibleModules = AppModuleRegistry.modules.filter { module ->
+        searchQuery.isBlank() || showAllModules ||
+            settingsSearchMatches(
+                searchQuery,
+                module.id,
+                moduleTitle(module.id),
+                *moduleSearchKeywords(module.id),
+            )
+    }
+    val showModules = visibleModules.isNotEmpty()
     val showNotifications = settingsSearchMatches(searchQuery, "notifications", "اعلان‌های برنامه", "اعلان‌ها", "نوتیفیکیشن")
     val showMt5Consent = settingsSearchMatches(searchQuery, "mt5", "auto journal", "ژورنال خودکار", "رضایت اعلان", "ترید")
     val showPermissionCenter = settingsSearchMatches(searchQuery, "permissions", "permission", "access", "مجوز", "دسترسی", "آلارم", "اعلان")
@@ -269,9 +348,40 @@ fun SettingsScreen(
         }
         if (showModules) {
             Text("ماژول‌ها", style = MaterialTheme.typography.titleMedium)
-            SettingSwitch("برنامه‌ریزی روزانه", planner) { planner = it }
-            SettingSwitch("خواب و عادت‌ها", sleep) { sleep = it }
-            SettingSwitch("ترید و ژورنال", trading) { trading = it }
+            ModuleCategory.values().forEach { category ->
+                val categoryModules = visibleModules.filter { it.category == category }
+                if (categoryModules.isNotEmpty()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                        Text(moduleCategoryTitle(category), style = MaterialTheme.typography.titleSmall)
+                        categoryModules.forEach { module ->
+                            SettingSwitch(
+                                label = moduleTitle(module.id),
+                                checked = module.id in enabledModules,
+                                onCheckedChange = { setModuleEnabled(module.id, it) },
+                                switchTag = "settings_module_" + module.id,
+                            )
+                            Text(
+                                moduleDescription(module.id),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                    }
+                }
+            }
+            moduleChangeNotice?.let {
+                Text(
+                    it,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.testTag("settings_module_dependency_notice"),
+                )
+            }
+            Text(
+                "غیرفعال‌کردن یک ماژول فقط آن بخش و وابسته‌هایش را پنهان می‌کند؛ داده‌های ثبت‌شده حذف نمی‌شوند.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodySmall,
+            )
         }
         if (showNotifications) {
             SettingSwitch("اعلان‌های برنامه", notifications) { notifications = it }
@@ -450,13 +560,22 @@ private fun ChoiceRow(
 }
 
 @Composable
-private fun SettingSwitch(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+private fun SettingSwitch(
+    label: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    switchTag: String? = null,
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            modifier = if (switchTag == null) Modifier else Modifier.testTag(switchTag),
+        )
     }
 }

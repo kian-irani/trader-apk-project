@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — UX-02 registry-driven module picker
+
+- Replaced the three fixed Settings module switches with a searchable category-grouped picker generated from `AppModuleRegistry` metadata.
+- Enabling a dependent module activates its prerequisites; disabling a parent hides its transitive dependents while explicitly retaining their saved data.
+- Added Compose regression coverage for dependency activation, dependent hiding, data-preservation messaging and module-specific search. Exact-head Android CI, Roborazzi and CodeQL remain the acceptance gates.
+
 ## Unreleased — UX-01 shared Native spacing tokens
 
 - Replaced repeated 4/8/12/16/20/24/32dp layout gaps and content insets with the existing `TraderSpacing` tokens across Planner, Life, Personal, Wellness, Trading, Dashboard timeline, Onboarding/Settings and Reports Compose screens.

@@ -54,6 +54,23 @@ class SettingsSearchTest {
     }
 
     @Test
+    fun searchingModuleNameFiltersTheRegistryBackedPicker() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true), onSave = {})
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_search").performTextInput("fitness")
+        composeRule.onNodeWithTag("settings_module_fitness").performScrollTo().assertIsDisplayed()
+        composeRule.runOnIdle {
+            assertTrue(
+                composeRule.onAllNodesWithTag("settings_module_sleep").fetchSemanticsNodes().isEmpty(),
+            )
+        }
+    }
+
+    @Test
     fun unmatchedSearchShowsAnExplicitEmptyState() {
         composeRule.setContent {
             TraderJournalTheme {
