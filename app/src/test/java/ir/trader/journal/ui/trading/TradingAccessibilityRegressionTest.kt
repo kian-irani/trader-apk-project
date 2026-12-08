@@ -45,6 +45,7 @@ class TradingAccessibilityRegressionTest {
             val currentDensity = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(currentDensity.density, fontScale = 1.8f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
             ) {
                 TraderJournalTheme {
                     renderedDirection = LocalLayoutDirection.current
