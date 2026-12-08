@@ -25,7 +25,7 @@
 | NATIVE-03 | Integrated; UX/device QA open | Onboarding، Settings و Permission Center |
 | NATIVE-04 | Done | Domain، Room، DataStore و Repository؛ Schema v5 |
 | NATIVE-05 | Integrated; UX/device QA open | Today، Planner، Calendar و Checklist |
-| NATIVE-06 | Partial; Health Connect import not implemented | ثبت دستی خواب، Habits و reminders موجودند؛ dependency/READ_SLEEP/rationale هست اما هیچ HealthConnectClient/Reader/ReadRecordsRequest/SleepSessionRecord در Native source وجود ندارد؛ NATIVE-06.5 باز است |
+| NATIVE-06 | Partial; initial Health Connect import exists; pagination pending | `LifeScreens.kt` availability/READ_SLEEP را بررسی و SleepSessionRecord را به Room می‌نویسد؛ اما فقط یک صفحه با pageSize=1000 می‌خواند. PR #196 reader صفحه‌بندی‌شده و تست‌های >100 session را اضافه می‌کند؛ CI و Device QA بازند |
 | NATIVE-07 | Integrated; UX/device QA open | Workout، hydration، optional nutrition و focus |
 | NATIVE-08 | Integrated; UX/device QA open | Tasks، Events و Finance |
 | NATIVE-09 | Integrated; UX acceptance open | Manual trade journal، CRUD، checklist و R metrics |
@@ -52,7 +52,7 @@ SHA کد Native تأییدشده پیشین: `b8f77b911e853a5285872aca42483b8421
 | Documentation link check | [48079356452](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356452) | PASS | لینک‌های مستندات روی SHA `95de29d` |
 | Safe topic branch cleanup | [48079356334](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356334) | PASS | پاک‌سازی امن پس از push به main روی SHA `95de29d` |
 
-**CI پس از PR #191 (هنوز در حال اجرا):** Android CI run `48088112627`، CodeQL run `48088112676` و safe branch cleanup run `48088112574` روی main SHA `f30f8df0e95716fe2dc6dd188becad3a9934c027`. تا تکمیل این Runها، این SHA را PASS اعلام نکنید.
+**CI پس از PR #191 و #193:** Android CI run `48088112627`، CodeQL run `48088112676` و safe branch cleanup run `48088112574` روی main SHA `f30f8df0e95716fe2dc6dd188becad3a9934c027`. تا تکمیل این Runها، این SHA را PASS اعلام نکنید.
 
 در Android CI روی SHA کد `b8f77b9` و سپس main مستنداتی `95de29d`، validate Room، Native privacy، Native-only runtime، Native security/quality، unit tests، Android lint، assembleDebug و Legacy regression/workflow lint موفق بوده‌اند. هر دو Job CodeQL روی هر دو SHA موفق‌اند. Checkهای PR #186 روی head `58f4ac7111e9bdee25feb59c58a74200cfb71c16` شامل Dependency Review، Documentation link check و Artwork export نیز موفق بوده‌اند (Runs: [48076907055](https://github.com/kian-irani/trader-apk-project/actions/runs/48076907055)، [48076906903](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906903)، [48076906782](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906782)).
 
@@ -122,6 +122,6 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 1. تکمیل reconnect/replay، اعلان تکراری در بازه طولانی و Device QA برای NATIVE-10.6 / Issue #49؛ PR #193 پوشش تستی اعتبارسنجی ورودی را اضافه کرد و CI exact-head آن PASS شد.
 2. ادامه UX-00…UX-07 با مالکیت فایل/ماژول مستقل و integration روی main تازه.
-3. پیاده‌سازی Health Connect sleep import در NATIVE-06.5 (فعلاً وجود ندارد)، سپس pagination/time mapping و Device QA؛ تکمیل NATIVE-10.5، NATIVE-11.5، NATIVE-12.4 و NATIVE-13/14.
+3. تکمیل pagination Health Connect در PR #196، سپس structured provenance/backup و Device QA؛ تکمیل NATIVE-10.5، NATIVE-11.5، NATIVE-12.4 و NATIVE-13/14.
 4. بررسی Dependabot compatibility matrix و Branch protection.
 5. پس از عبور تمام Gateها، Native-15 Release Candidate و Preview کنترل‌شده.
