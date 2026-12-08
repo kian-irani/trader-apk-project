@@ -1,0 +1,1 @@
+Temporary trigger for the Room schema export workflow; this file is removed after schema generation.
