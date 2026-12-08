@@ -1,11 +1,11 @@
 # Master Roadmap — Life & Trading Assistant
 
-> بازبینی دامنه و ترتیب اجرا: 2026-12-08 (وضعیت همگام‌شده پس از PR #207)  
+> بازبینی دامنه و ترتیب اجرا: 2026-12-08 (پس از ادغام PR #208 و #209؛ post-merge CI روی main جدید در انتظار تأیید)  
 > مرجع وضعیت اجرا: [STATUS.md](STATUS.md) · برد تسک‌ها: [PLAN.md](PLAN.md)
 
 ## وضعیت تحویل در main — 2026-12-08
 
-آخرین main: `dce79e37c9f2681e793580722099586b428ac935`؛ PRهای #201، #203، #204، #205، #206 و #207 ادغام شده‌اند. تمام ۸ check روی exact-head PR #207 موفق شدند؛ post-merge Android CI، CodeQL، Documentation link check و safe cleanup روی main همگی PASS شدند. Device QA همچنان Gate باز است. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
+آخرین main: `8589dd23e3653fb9ada09bfb3ac7a0a930f6b6bb`؛ PRهای #201، #203، #204، #205، #206، #207، #208 و #209 ادغام شده‌اند. PR #209 روی exact head تمام ۸ check را PASS کرد؛ post-merge Android CI و CodeQL روی main SHA جدید هنوز باید نهایی شوند. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
 
 ## 1. تعریف محصول و تصمیم پلتفرم
 
@@ -107,7 +107,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 **شناسه:** NATIVE-10  
 **وضعیت:** pipeline Native پیاده‌سازی‌شده؛ Device QA باز  
 خروجی: NotificationListenerService، دو Gate رضایت، allowlist بسته‌ها، parser ساختاریافته، dedupe، Room inbox، review/edit/discard و import صریح.  
-خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. PR #186 بخش bounded pending queue و هشدار queue-full/storage failure را پیاده‌سازی کرده؛ PR #204 بازپخش خودکار پس از ۲۴ ساعت و dedupe را با تست پوشش داده است؛ اتصال مجدد واقعی Listener و Device QA هنوز شرط خروج‌اند.
+خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. PR #186 صف bounded و هشدار queue/storage failure را پیاده‌سازی کرده؛ PR #204 بازپخش ۲۴ ساعته و dedupe را تست کرده؛ PR #209 مانع استفاده از ORDER برای بستن معامله و ثبت partial-volume به‌عنوان close کامل می‌شود. اتصال مجدد واقعی Listener، پشتیبانی مدل‌سازی partial close و Device QA هنوز شرط خروج‌اند.
 
 ### PHASE F — Backup, Restore & Data Portability
 **شناسه:** NATIVE-11  
