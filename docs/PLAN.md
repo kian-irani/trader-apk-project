@@ -1,4 +1,4 @@
-> **Current execution note (2026-12-08):** `main` is `c3843043069e80db691628ac4a748e21ef954d5f`. PR #150 is merged, completing durable Room + DataStore restore recovery. Its exact-head Android unit tests, lint, Debug APK, Room schema, Kotlin/Java analysis, CodeQL, dependency review, documentation links and workflow checks passed. Post-merge main CI run [48004844387](https://github.com/kian-irani/trader-apk-project/actions/runs/48004844387) is queued. PRs #144, #146 and #147 are also integrated. NATIVE-10 physical-device permission lifecycle QA, NATIVE-11 migration/device acceptance, NATIVE-12 account/currency normalization, NATIVE-13 security/accessibility/performance, NATIVE-14 WebView retirement and NATIVE-15 release gates remain open. UX-00…UX-07 are partially integrated, not complete. The latest published Native preview remains limited Wellness-only unsigned Debug APK, not a full-product release.
+> **Current execution note (2026-12-08):** `main` is `bea4b9a9faa135fe8fe8537391c77ba2ba3e1202`. PR #150 is merged, completing durable Room + DataStore restore recovery; exact-head and post-merge CI passed. PR #152 refreshed execution documentation and is merged. PRs #144, #146 and #147 are also integrated. PR #156 is removing the retired Android WebView Activity/bridge, old notification listener/alarm classes and APK asset mirror; exact-head CI and device smoke QA remain pending. NATIVE-10 physical-device permission lifecycle QA, NATIVE-11 migration/device acceptance, NATIVE-12 account/currency normalization, NATIVE-13 security/accessibility/performance, NATIVE-14 WebView retirement and NATIVE-15 release gates remain open. UX-00…UX-07 are partially integrated, not complete. The latest published Native preview remains limited Wellness-only unsigned Debug APK, not a full-product release.
 
 ## Active continuation — Native lifecycle, backup and reporting | P1
 
@@ -774,7 +774,7 @@
 | NATIVE-11 | Backup/Restore و Import/Export | P0 | Backlog | فرمت نسخه‌دار، validate-before-write، atomic import/rollback، round-trip و corruption tests |
 | NATIVE-12 | Reports، Analytics و Weekly Review | P1 | Backlog | گزارش زندگی/ترید با شاخص‌های روشن و تست فرمول/بازه زمانی |
 | NATIVE-13 | Security، Accessibility، Performance و QA | P0 | Backlog | کمینه‌سازی مجوز، privacy/log review، RTL، font scaling، offline، عملکرد و تست‌های unit/db/UI |
-| NATIVE-14 | حذف WebView از Runtime | P1 | Backlog | تمام جریان‌های ضروری Native؛ حذف WebView/JS bridge/assets از APK؛ static audit |
+| NATIVE-14 | حذف WebView از Runtime | P1 | In review — PR #156 | NativeMainActivity تنها entry point؛ حذف Activity/JS bridge و کلاس‌های legacy؛ عدم بسته‌بندی mirror وب در APK؛ static audit و device smoke QA |
 | NATIVE-15 | Native Preview و Release Candidate | P1 | Backlog | APK از SHA مشخص، CI سبز، Release Notes/checksum و QA نصب؛ بدون ادعای Production signing |
 
 ### ترتیب اجرا
@@ -925,7 +925,7 @@ NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Ro
 
 #### ریسک‌ها و محدودیت‌ها
 - Native Compose shell فعلاً placeholder است؛ Dashboard/Planner/Sleep/Trading و persistence محصول هنوز تکمیل نشده‌اند.
-- Legacy MainActivity/WebView/assets باقی‌اند؛ Activity قدیمی non-exported و launcher جدید Native است؛ حذف کامل در NATIVE-14.
+- PR #156 حذف Activity/JavaScript bridge و کلاس‌های legacy را انجام می‌دهد و asset mirror وب را از APK خارج می‌کند؛ Web/PWA source به‌عنوان مسیر مستقل/legacy در مخزن باقی می‌ماند تا آزمون‌های موجود حفظ شوند. Device smoke QA هنوز باز است.
 - یادداشت تاریخی: در زمان نگارش این بخش، Vazirmatn هنوز در Compose bundle نشده بود؛ این مورد بعداً در PR #93 با فونت‌های محلی و مجوز OFL تکمیل شد.
 - Native Preview/Release منتشر نشده است؛ Preview فقط پس از تکمیل معیارهای PHASE 29 و از main تأییدشده مجاز است.
 - اتصال MT5 در آینده فقط‌خواندنی خواهد بود؛ هیچ عملیات سفارش/پوزیشن مجاز نیست.
@@ -1364,7 +1364,7 @@ The UX redesign is **not complete**. Merged implementation slices must not be mi
 3. **UX-02 Settings/module wiring:** continue after UX-01 theme ownership is stable; do not modify shared Theme/Settings files concurrently.
 4. **UX-04/05/06 screen completion:** split by screen/module ownership and file-disjoint branches; each slice includes UI, state, persistence integration tests and screenshots.
 5. **UX-07 + NATIVE-13 QA:** run independent source audits and add tests in disjoint test files; serialize shared build/CI workflow changes.
-6. **NATIVE-14 WebView retirement:** audit parity first; remove legacy runtime only when no required Native feature depends on it.
+6. **NATIVE-14 WebView retirement:** PR #156 removes the legacy Android runtime after the Native flows were integrated; exact-head CI and device smoke QA remain.
 7. **NATIVE-15 release:** blocked until UX exit gates, NATIVE-10/11 safety and restore gates, NATIVE-13 QA, NATIVE-14 parity, exact-head CI and physical-device verification pass.
 
 ### Integration protocol
