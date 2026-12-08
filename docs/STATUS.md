@@ -1,10 +1,10 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-  > آخرین بازبینی: 2026-12-08 (PRهای #201، #203، #204، #205، #206 و #207 ادغام شده‌اند؛ Android CI و CodeQL پس از merge روی main در حال اجرا هستند)  
+  > آخرین بازبینی: 2026-12-08 (PRهای #201، #203، #204، #205، #206 و #207 ادغام شده‌اند؛ Android CI و CodeQL پس از merge روی main PASS شدند)  
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
 > آخرین main: `dce79e37c9f2681e793580722099586b428ac935` (ادغام PR #207؛ Android CI و CodeQL پس از merge در حال اجرا هستند)  
-> آخرین SHA کد Native با CI کامل PASS قبلی: `b8f77b911e853a5285872aca42483b8421298509`؛ post-merge Documentation link check و Safe topic branch cleanup روی main مستنداتی `dce79e37c9f2681e793580722099586b428ac935` PASS شدند؛ Android CI و CodeQL هنوز در حال اجرا هستند.
+> آخرین SHA کد Native با CI کامل PASS قبلی: `b8f77b911e853a5285872aca42483b8421298509`؛ post-merge Documentation link check و Safe topic branch cleanup روی main مستنداتی `dce79e37c9f2681e793580722099586b428ac935` PASS شدند؛ Android CI و CodeQL نیز PASS شدند.
 
 ## خلاصه اجرایی
 
@@ -42,16 +42,16 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 ## CI — آخرین شواهد واقعی main
 
-**Post-merge verification پس از PR #206:** روی main SHA `dce79e37c9f2681e793580722099586b428ac935`، تمام workflowهای زیر PASS شدند:
+**Post-merge verification پس از PR #207:** روی main SHA `dce79e37c9f2681e793580722099586b428ac935`، تمام workflowهای زیر PASS شدند:
 
 | Workflow | Run | نتیجه |
 |---|---:|---|
-| Android CI | [48122505090](https://github.com/kian-irani/trader-apk-project/actions/runs/48122505090) | PASS |
-| CodeQL Security Analysis | [48122504966](https://github.com/kian-irani/trader-apk-project/actions/runs/48122504966) | PASS |
-| Documentation link check | [48122504996](https://github.com/kian-irani/trader-apk-project/actions/runs/48122504996) | PASS |
-| Safe topic branch cleanup | [48122504974](https://github.com/kian-irani/trader-apk-project/actions/runs/48122504974) | PASS؛ Deleted 0 / preserved 110 |
+| Android CI | [48128452310](https://github.com/kian-irani/trader-apk-project/actions/runs/48128452310) | PASS |
+| CodeQL Security Analysis | [48128452390](https://github.com/kian-irani/trader-apk-project/actions/runs/48128452390) | PASS |
+| Documentation link check | [48128452440](https://github.com/kian-irani/trader-apk-project/actions/runs/48128452440) | PASS |
+| Safe topic branch cleanup | [48128452407](https://github.com/kian-irani/trader-apk-project/actions/runs/48128452407) | PASS؛ Deleted 0 / preserved 111 |
 
-Checkهای PR #206 روی exact head `62b5249ed1d5b2f0a2c5b778236b67078ba92a03` نیز همگی PASS شدند: Android Debug + Room schema، Legacy JS regression/workflow lint، CodeQL، Dependency Review، Documentation link check و Artwork export. این شواهد به همان SHAها محدودند؛ PR #207 و هر تغییر بعدی باید روی head خودش اعتبارسنجی شود.
+تمام ۸ check روی exact head PR #207 (`4ac6cc791917f55db7ddab3c858a85d9a02c4b52`) نیز PASS شدند: Android Debug + Room schema، Legacy JS regression/workflow lint، CodeQL، Dependency Review، Documentation link check و Artwork export. این شواهد به همان SHAها محدودند؛ PR #208 و هر تغییر بعدی باید روی head خودش اعتبارسنجی شود.
 
 **Baseline Native قبلی:** Android CI کامل شامل Room schema validation، Native privacy/runtime/security guards، unit tests، Android lint و assembleDebug روی SHA `b8f77b911e853a5285872aca42483b8421298509` موفق بوده است. Device QA فیزیکی همچنان جداگانه لازم است.
 
@@ -126,7 +126,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 ## نقطه ادامه
 
-1. post-merge Documentation link check (Run 48128452440) و Safe topic branch cleanup (Run 48128452407) روی main SHA `dce79e37c9f2681e793580722099586b428ac935` PASS شدند؛ Android CI (Run 48128452310) و CodeQL (Run 48128452390) هنگام آخرین بررسی در حال اجرا بودند.
+1. post-merge Android CI (Run 48128452310)، CodeQL (Run 48128452390)، Documentation link check (Run 48128452440) و Safe topic branch cleanup (Run 48128452407) روی main SHA `dce79e37c9f2681e793580722099586b428ac935` همگی PASS شدند.
 2. انجام Device QA برای Health Connect provenance، pagination، offsets، DST، overlap و حفظ رکوردهای دستی؛ Issueهای #50 و #46.
 3. تکمیل reconnect/replay و lifecycle QA برای MT5؛ تست بازپخش ۲۴ ساعته PR #204 اضافه شده، اما آزمون اعلان واقعی، revoke/resume و force-stop روی گوشی لازم است؛ Issueهای #49 و #45.
 4. ادامه UX-00…UX-07، Settings/Permission Center، Backup/Restore و Reminders با تست‌های مستقل و بدون ادعای Device QA پیش از اجرای واقعی.
