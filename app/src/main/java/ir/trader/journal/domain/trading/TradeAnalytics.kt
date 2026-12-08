@@ -1,13 +1,14 @@
 package ir.trader.journal.domain.trading
 
 import ir.trader.journal.domain.model.TradeRecord
+import java.util.Locale
 
 /**
  * Deterministic analytics over user-recorded closed trades.
  *
  * Monetary metrics use only explicit TradeRecord.profitLoss values. No account balance,
- * contract size, tick value, leverage or broker metadata is inferred. Callers must scope input
- * to one account/reporting currency because TradeRecord does not yet persist currency metadata.
+ * contract size, tick value, leverage or broker metadata is inferred. Monetary analytics are
+ * strictly scoped to one normalized account alias and explicit P/L currency.
  */
 data class TradeAnalyticsSummary(
     val openTradeCount: Int,
@@ -31,8 +32,38 @@ data class TradeAnalyticsSummary(
     val worstTradeProfitLoss: Double?,
 )
 
+data class TradeAnalyticsGroup(
+    val accountAlias: String?,
+    val profitCurrencyCode: String?,
+    val trades: List<TradeRecord>,
+    val summary: TradeAnalyticsSummary,
+)
+
 object TradeAnalytics {
+    /** Group trades before computing monetary metrics; null account/currency stays its own bucket. */
+    fun groupByAccountAndCurrency(trades: List<TradeRecord>): List<TradeAnalyticsGroup> =
+        trades.groupBy { accountCurrencyKey(it) }
+            .map { (_, rows) ->
+                TradeAnalyticsGroup(
+                    accountAlias = rows.firstOrNull()?.accountAlias,
+                    profitCurrencyCode = rows.firstOrNull()?.profitCurrencyCode,
+                    trades = rows,
+                    summary = summarizeSingleGroup(rows),
+                )
+            }
+            .sortedWith(compareBy<TradeAnalyticsGroup>(
+                { it.accountAlias?.lowercase(Locale.ROOT).orEmpty() },
+                { it.profitCurrencyCode.orEmpty() },
+            ))
+
     fun summarize(trades: List<TradeRecord>): TradeAnalyticsSummary {
+        require(trades.map(::accountCurrencyKey).distinct().size <= 1) {
+            "Trade analytics must be scoped to one account alias and P/L currency"
+        }
+        return summarizeSingleGroup(trades)
+    }
+
+    private fun summarizeSingleGroup(trades: List<TradeRecord>): TradeAnalyticsSummary {
         val closed = trades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
         val openCount = trades.size - closed.size
         val scored = closed.filter { it.profitLoss != null }
@@ -68,6 +99,9 @@ object TradeAnalytics {
             worstTradeProfitLoss = values.minOrNull(),
         )
     }
+
+    private fun accountCurrencyKey(trade: TradeRecord): Pair<String?, String?> =
+        trade.accountAlias?.trim()?.lowercase(Locale.ROOT) to trade.profitCurrencyCode
 
     /**
      * Absolute currency drawdown from the highest cumulative recorded P/L peak.
