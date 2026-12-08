@@ -92,7 +92,7 @@ class Mt5NotificationInboxRepository(
         ) > 0
     }
 
-    suspend fun discard(id: String) = dao.delete(id)
+    suspend fun discard(id: String): Boolean = id.isNotBlank() && dao.deletePending(id) > 0
 
     /** Clears only reviewed history; pending events remain available for user review. */
     suspend fun clearReviewedHistory() = dao.clearReviewed()
