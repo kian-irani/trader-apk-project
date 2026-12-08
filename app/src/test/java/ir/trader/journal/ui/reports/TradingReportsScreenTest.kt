@@ -106,6 +106,8 @@ class TradingReportsScreenTest {
         compose.onNodeWithTag("trading_reports_list").performScrollToIndex(1)
         compose.onNodeWithTag("report_net_unknown-currency").assertTextContains("—")
         compose.onNodeWithText("نتیجهٔ ثبت‌شده بدون کد ارز: 1").fetchSemanticsNode()
+        compose.onNodeWithText("سود ناخالص: — ارز نامشخص", substring = true).fetchSemanticsNode()
+        compose.onNodeWithText("حداکثر افت سرمایه مطلق").fetchSemanticsNode()
     }
 
     @Test
