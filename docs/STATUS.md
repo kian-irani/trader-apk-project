@@ -3,7 +3,7 @@
   > آخرین بازبینی: 2026-12-08 (PRهای #201، #203، #204، #205، #206 و #207 ادغام شده‌اند؛ Android CI و CodeQL پس از merge روی main PASS شدند)  
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
-> آخرین main: `dce79e37c9f2681e793580722099586b428ac935` (ادغام PR #207؛ Android CI و CodeQL پس از merge در حال اجرا هستند)  
+> آخرین main: `dce79e37c9f2681e793580722099586b428ac935` (ادغام PR #207؛ Android CI و CodeQL پس از merge موفق شدند)  
 > آخرین SHA کد Native با CI کامل PASS قبلی: `b8f77b911e853a5285872aca42483b8421298509`؛ post-merge Documentation link check و Safe topic branch cleanup روی main مستنداتی `dce79e37c9f2681e793580722099586b428ac935` PASS شدند؛ Android CI و CodeQL نیز PASS شدند.
 
 ## خلاصه اجرایی
@@ -76,10 +76,11 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 | [#204](https://github.com/kian-irani/trader-apk-project/pull/204) | MT5 reconnect/replay after 24-hour delay | Merged؛ regression test روی exact head PASS؛ Device QA همچنان باز است |
 | [#205](https://github.com/kian-irani/trader-apk-project/pull/205) | Reconcile docs after PR #204 | Merged |
 | [#206](https://github.com/kian-irani/trader-apk-project/pull/206) | Reconcile live status after PR #205 | Merged؛ تمام ۸ check روی exact head موفق |
+| [#207](https://github.com/kian-irani/trader-apk-project/pull/207) | Reconcile Native status and branch audit | Merged؛ exact-head checks و post-merge CI موفق |
 
 ### PRهای باز
 
-- PRهای #205، #206 و #207 (همگام‌سازی وضعیت و Roadmap) ادغام شده‌اند. PR باز محصولی/عملیاتی دیگری ثبت نشده؛ ۱۱ PR باز Dependabot از #78 تا #88 باقی مانده‌اند.
+- PRهای #205، #206 و #207 (همگام‌سازی وضعیت و Roadmap) ادغام شده‌اند. PR #208 یک تغییر مستنداتی برای همگام‌سازی وضعیت پس از #207 است و در انتظار تکمیل review/merge است؛ ۱۱ PR باز Dependabot از #78 تا #88 نیز باقی مانده‌اند.
 - PRهای #201، #203، #204، #205، #206 و #207 ادغام شده‌اند؛ #197 و #198 superseded/بسته‌اند و #199 نیز ادغام شده است.
 - PR #192 بسته شد چون پس از merge شدن PR #191 شاخه‌اش stale شد؛ همان تغییر تستی بدون تغییر در PR #193 منتقل و ادغام شد.
 - ۱۱ مورد Dependabot از #78 تا #88 هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
