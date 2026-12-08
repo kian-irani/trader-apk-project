@@ -1,16 +1,16 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-  > آخرین بازبینی: 2026-12-08 (PR #196 ادغام شده؛ CI دقیق PRهای #198 و #199 موفق)  
+  > آخرین بازبینی: 2026-12-08 (PR #201 ادغام شد؛ CI پس از merge در حال اجرا)  
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
-> آخرین main: `6be49fd813b2a704e028c71b0322c36ebb27d27a` (PR #195 و #196 ادغام شدند؛ post-merge CI در حال اجراست)  
+> آخرین main: `c608239767290d195f61d1f65770e1239f12f0cc` (PR #201 ادغام شد؛ post-merge CI در حال اجراست)  
 > آخرین SHA کد Native با CI کامل PASS: `b8f77b911e853a5285872aca42483b8421298509`
 
 ## خلاصه اجرایی
 
 پروژه یک اپلیکیشن جامع **Native Android** با Kotlin و Jetpack Compose است. WebView و JavaScript Bridge جزو Runtime نیستند و هیچ قابلیت جدیدی روی WebView/HTML/JS/PWA ساخته نمی‌شود. Life Planner هسته محصول است؛ Trading و MT5 ماژول‌های مکمل هستند.
 
-- NATIVE-01 تا NATIVE-09 در main ادغام شده‌اند.
+- NATIVE-01 تا NATIVE-09 در main ادغام شده‌اند؛ NATIVE-06.5 اکنون provenance ساختاریافته Health Connect را نیز در PR #201 دریافت کرده است.
 - NATIVE-10 تا NATIVE-12 پیاده‌سازی شده‌اند؛ QA واقعی دستگاه و پذیرش‌های نهایی باز هستند.
 - NATIVE-13 و UX-00…UX-07 هنوز در وضعیت Partial هستند.
 - NATIVE-14: Native entry point، نبود WebView/JS bridge در سورس اجرایی و خارج‌کردن assetهای Legacy از APK با Gradle و CI guard تأیید شده؛ smoke/device QA و ممیزی باقیمانده‌های Legacy هنوز باز است.
@@ -25,7 +25,7 @@
 | NATIVE-03 | Integrated; UX/device QA open | Onboarding، Settings و Permission Center |
 | NATIVE-04 | Done | Domain، Room، DataStore و Repository؛ Schema v5 |
 | NATIVE-05 | Integrated; UX/device QA open | Today، Planner، Calendar و Checklist |
-| NATIVE-06 | Pagination integrated; provenance/device QA open | PR #196 reader صفحه‌بندی‌شده را ادغام کرد؛ ۱۲۵ رکورد در چند صفحه، token تکراری، dedupe و offsets خالی تست شده‌اند. ذخیره ساختاریافته provenance/offset و Device QA باز است |
+| NATIVE-06 | Pagination + structured provenance integrated; device QA open | PR #196 pagination و PR #201 source record ID، provider package و start/end zone offsets را با Room migration 5→6 و backup schema v3 اضافه کردند؛ Device QA واقعی باز است |
 | NATIVE-07 | Integrated; UX/device QA open | Workout، hydration، optional nutrition و focus |
 | NATIVE-08 | Integrated; UX/device QA open | Tasks، Events و Finance |
 | NATIVE-09 | Integrated; UX acceptance open | Manual trade journal، CRUD، checklist و R metrics |
@@ -73,7 +73,7 @@ SHA کد Native تأییدشده پیشین: `b8f77b911e853a5285872aca42483b8421
 | [#186](https://github.com/kian-irani/trader-apk-project/pull/186) | MT5 pending inbox queue reliability | Merged؛ pending eviction متوقف شد و queue/storage warnings افزوده شدند؛ Device reconnect QA باز است |
 | [#191](https://github.com/kian-irani/trader-apk-project/pull/191) | Locale-aware RTL/LTR root layout | Merged؛ exact-head Android CI و CodeQL PASS؛ localization کامل و Device QA باز است |
 | [#193](https://github.com/kian-irani/trader-apk-project/pull/193) | MT5 pending inbox validation tests | Merged؛ دو regression test برای capture key/timestamp و invalid review mutation؛ exact-head Android CI و CodeQL PASS |
-| [#195](https://github.com/kian-irani/trader-apk-project/pull/195) | Reconcile PLAN/ROADMAP/STATUS with main | Merged با SHA `a392d6a`؛ اصلاح یافته Health Connect و ثبت شواهد واقعی |
+| [#195](https://github.com/kian-irani/trader-apk-project/pull/195) | Reconcile PLAN/ROADMAP/STATUS with main | Merged با SHA `a392d6a`؛ اصلاح یافته Health Connect و ثبت شواهد واقعی |\n| [#201](https://github.com/kian-irani/trader-apk-project/pull/201) | Persist Health Connect sleep provenance | Merged با SHA `c608239`؛ Room migration 5→6، schema v6 و backup schema v3؛ Device QA باز |
 
 ### PRهای باز
 
