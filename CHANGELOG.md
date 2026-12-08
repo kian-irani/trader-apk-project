@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — NATIVE-15 preview release gate hardening
+
+- Restrict the Native Debug publisher to versioned preview tags only and require the tagged source to equal current `main` with successful exact-SHA Android, JS, CodeQL and documentation checks.
+- Align the release workflow with Native runtime/privacy/schema validators, shared regression suites, Android lint, Roborazzi verification and artifact metadata/checksum evidence.
+- Keep the published artifact explicitly non-production-signed; physical-device QA and the full Native release exit gates remain open.
+
 ## Unreleased — UX-02.1 Registry-backed module persistence
 
 - Switched `AppSettings` and DataStore defaults to `AppModuleRegistry.defaults`, removing duplicated module-default lists.

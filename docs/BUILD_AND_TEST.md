@@ -9,6 +9,14 @@
 - No production-signed release, Play Store release or physical-device QA is claimed. Current published preview remains limited Wellness-only unsigned Debug APK.
 
 
+## Native Preview release gate — NATIVE-15
+
+- `.github/workflows/release.yml` is a **Debug-preview-only** publisher. It accepts tags matching `vX.Y.Z-preview.N`; stable-looking tags such as `v1.0.0` must not trigger it.
+- A preview tag must point to the exact current `main` HEAD. The workflow checks the existing main check-runs for Android Debug/Room, legacy JS/workflow lint, both CodeQL languages and documentation links before it builds.
+- The publisher reruns Room/Native architecture/runtime/privacy/quality checks, shared JavaScript syntax/regression suites, workflow consistency/actionlint, Android unit/Compose tests, lint, Roborazzi verification and Debug APK assembly.
+- The artifact and prerelease include the APK, `SHA256SUMS`, source commit and workflow-run metadata. The preview tag is immutable; increment the preview sequence instead of replacing a published version.
+- This workflow does **not** sign a production APK. No production-signed release workflow or Play Store publication is implied. Physical-device installation/upgrade, notification/Health Connect, restore, TalkBack and performance QA remain independent acceptance gates.
+
 ## Root-cause-first failure protocol
 
 Before fixing a failure, capture exact SHA, workflow/run, job, step, command and first causal exception. Classify source/test/schema/configuration/toolchain/dependency/infrastructure/permission/timeout/flaky/visual-baseline failures; separate primary causes from cascading red jobs. Reproduce with the narrowest relevant command, compare against the last known-good environment and write an evidence-backed hypothesis. Fix the cause and add regression coverage. Never disable tests, weaken assertions, hand-edit generated Room JSON, randomly upgrade toolchains, blindly clear caches, repeatedly run clean builds or retry without changing the cause. Re-run the narrow proof first, then directly affected checks and required PR gates on the final exact SHA. Queued, skipped and stale-SHA checks are not PASS. If infrastructure is at fault, record it separately from source defects.

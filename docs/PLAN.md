@@ -781,6 +781,14 @@
 | NATIVE-14 | حذف WebView از Runtime | P1 | PARTIAL — integrated in PR #156 | NativeMainActivity تنها entry point؛ حذف Activity/JS bridge و کلاس‌های legacy؛ عدم بسته‌بندی mirror وب در APK؛ static audit passed؛ device smoke QA remains |
 | NATIVE-15 | Native Preview و Release Candidate | P1 | Backlog | APK از SHA مشخص، CI سبز، Release Notes/checksum و QA نصب؛ بدون ادعای Production signing |
 
+### NATIVE-15.1 — Preview release workflow hardening
+
+- [ ] Restrict the Debug publisher to immutable `vX.Y.Z-preview.N` tags; reject stable tags and any source SHA that is not the exact current `main` HEAD.
+- [ ] Require successful current-main Android Debug/Room, legacy JS/workflow-lint, Java/Kotlin CodeQL, JavaScript/TypeScript CodeQL and documentation-link check-runs before publication.
+- [ ] Rerun Room/Native safety/runtime/quality preflights, workflow consistency/actionlint, shared JS regression suites, Android unit/Compose tests, lint, Roborazzi verification and APK assembly.
+- [ ] Publish APK, SHA-256, source SHA and workflow run metadata together with explicit unsigned-preview release notes; do not imply production signing or physical-device QA.
+- **Acceptance:** release workflow validator and actionlint pass; exact-tag CI builds one artifact; release is a prerelease tied to the exact source SHA. Physical-device and product exit gates remain required before NATIVE-15 can be closed.
+
 ### ترتیب اجرا
 NATIVE-01 ممیزی/ADR → NATIVE-02 foundation (Done) → NATIVE-04 Domain/Room/DataStore → NATIVE-03 onboarding/settings/permissions → NATIVE-05/06 هسته زندگی → NATIVE-07 fitness/wellness → NATIVE-08 tasks/events/finance → NATIVE-09 ترید → NATIVE-10/11 MT5 و Backup → NATIVE-12/13 گزارش و QA → NATIVE-14/15 حذف WebView و Preview.
 
