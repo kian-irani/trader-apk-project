@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-08 (پس از ادغام PRهای #201، #203، #204، #205، #206 و #207؛ Android CI، CodeQL، Documentation Link Check و Safe Cleanup روی main PASS)  
+> آخرین بازبینی: 2026-12-08 (پس از ادغام PRهای #208 و #209؛ exact-head checks مربوط به PR #209 موفق، post-merge CI روی main SHA جدید در انتظار تأیید)  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -138,10 +138,10 @@
 - [ ] **NATIVE-10.6 — تکمیل قابلیت اطمینان صف MT5 و چرخهٔ بازیابی**
   - شاهد Issue #49: allowlist دقیق، consent coordinator، digest dedupe و Room inbox در main ادغام شده‌اند.
   - Scope: نتیجه capture/persist به‌صورت قابل مشاهده و قابل بازیابی مدیریت شود؛ رویداد pending هرگز بی‌صدا حذف یا به معامله نهایی تبدیل نشود.
-  - انجام‌شده: PR #186 سقف ۵۰۰ رویداد pending، جلوگیری از حذف بی‌صدای رویدادهای pending، آزادشدن ظرفیت پس از review، نتیجه‌های صریح duplicate/queue-full و warning پایدار جدا از Room برای queue-full/storage failure را پیاده‌سازی و تست کرد. PR #204 replay همان اعلان پس از ۲۴ ساعت را با یک رویداد منطقی و dedupe تأیید کرد.
-  - پذیرش باقیمانده: malformed/grouped/unsupported notification، ambiguous close و چند پوزیشن هم‌زمان، خطای واقعی DB و بازیابی Listener روی دستگاه؛ بدون افشای متن خام اعلان.
-  - فایل‌ها: MT5 capture coordinator، Inbox repository/DAO، warning state، UI state و تست‌ها.
-  - Validation خودکار: تست ظرفیت، عدم eviction، آزادشدن ظرفیت، warning persistence/dismissal، propagation خطای persistence و replay ۲۴ ساعته؛ Device QA فیزیکی همچنان لازم است.
+  - انجام‌شده: PR #186 سقف ۵۰۰ رویداد pending، جلوگیری از حذف بی‌صدای رویدادهای pending، آزادشدن ظرفیت پس از review، نتیجه‌های صریح duplicate/queue-full و warning پایدار جدا از Room برای queue-full/storage failure را پیاده‌سازی و تست کرد. PR #204 replay همان اعلان پس از ۲۴ ساعت را با یک رویداد منطقی و dedupe تأیید کرد. PR #209 مسیر close را به رویداد DEAL محدود کرد و تا زمان پشتیبانی از partial close، حجم نامنطبق را رد می‌کند تا کل معامله اشتباهاً بسته نشود.
+  - پذیرش باقیمانده: malformed/grouped/unsupported notification، ambiguous close و چند پوزیشن هم‌زمان، ثبت واقعی partial close، خطای واقعی DB و بازیابی Listener روی دستگاه؛ بدون افشای متن خام اعلان.
+  - فایل‌ها: MT5 capture coordinator، Inbox repository/DAO، warning state، import repository، UI state و تست‌ها.
+  - Validation خودکار: تست ظرفیت، عدم eviction، آزادشدن ظرفیت، warning persistence/dismissal، propagation خطای persistence، replay ۲۴ ساعته و رد ORDER/partial-volume close؛ Device QA فیزیکی همچنان لازم است.
 
 
 - [ ] **NATIVE-10.5 — MT5 listener lifecycle روی گوشی واقعی**
@@ -210,7 +210,7 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 - #78 تا #88 (۱۱ PR): به‌روزرسانی GitHub Actions، Navigation Compose، Robolectric، Gradle، AGP و Kotlin؛ همه باید با main فعلی بازبینی شوند.
 - همه PRهای Dependabot باید با SHA فعلی main مقایسه و روی head تازه اعتبارسنجی شوند.
 - Gradle/AGP/Kotlin تغییرات هماهنگ Toolchain هستند و فقط با compatibility matrix و CI مستقل قابل Merge‌اند.
-- PRهای محصولی #201، #203 و #204 و PR همگام‌سازی مستندات #207 ادغام شده‌اند؛ PR #208 برای reconciliation مستندات پس از #207 باز است. یازده PR Dependabot از #78 تا #88 نیز باز هستند.
+- PRهای محصولی #201، #203، #204 و اصلاح MT5 در PR #209، به‌همراه PRهای مستنداتی #207 و #208 ادغام شده‌اند. PR محصولی دیگری در این زنجیره باز نیست؛ یازده PR Dependabot از #78 تا #88 همچنان باز هستند.
 
 PR صرفاً با بازبودن یا سبز بودن Check قدیمی قابل Merge نیست؛ mergeability و تمام required checks باید روی آخرین head بررسی شوند.
 
@@ -249,5 +249,5 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 ## 10. Handoff
 
 - نقطه شروع: [STATUS.md](STATUS.md) و آخرین main/PR/Actions.
-- DOC-01 تا DOC-04 تکمیل شده‌اند؛ QA-01 در PR #178 و CI-01 در PR #181 تکمیل شده‌اند. NATIVE-09.5 در PR #183، Branch cleanup در PR #184، مستندات زنده در PR #185 و اصلاح صف Pending در PR #186 روی main ادغام شده‌اند. گام بعد: reconnect/replay و Device QA برای MT5، سپس Workstreamهای UX/Device QA از آخرین main.
+- DOC-01 تا DOC-04 تکمیل شده‌اند؛ QA-01 در PR #178 و CI-01 در PR #181 تکمیل شده‌اند. NATIVE-09.5 در PR #183، Branch cleanup در PR #184، مستندات زنده در PR #185 و اصلاح صف Pending در PR #186 روی main ادغام شده‌اند. PR #208 اسناد را پس از #207 همگام کرد و PR #209 محافظ close MT5 برای event kind و volume را افزود. گام بعد: device QA برای MT5/Health Connect/Backup و ادامه UX از آخرین main.
 - نیاز به مالک: فعال‌سازی Branch protection و انجام تست‌های فیزیکی Android/MT5/Backup.
