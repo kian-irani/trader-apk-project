@@ -15,6 +15,7 @@ data class TradeAnalyticsSummary(
     val closedTradeCount: Int,
     val scoredTradeCount: Int,
     val unscoredClosedTradeCount: Int,
+    val unknownCurrencyTradeCount: Int,
     val wins: Int,
     val losses: Int,
     val breakeven: Int,
@@ -66,7 +67,7 @@ object TradeAnalytics {
     private fun summarizeSingleGroup(trades: List<TradeRecord>): TradeAnalyticsSummary {
         val closed = trades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
         val openCount = trades.size - closed.size
-        val scored = closed.filter { it.profitLoss != null }
+        val scored = closed.filter { it.profitLoss != null && it.profitCurrencyCode != null }
             .sortedBy { it.closedAtEpochMillis ?: it.openedAtEpochMillis }
         val values = scored.mapNotNull(TradeRecord::profitLoss)
         val wins = values.count { it > 0.0 }
@@ -82,6 +83,7 @@ object TradeAnalytics {
             closedTradeCount = closed.size,
             scoredTradeCount = scored.size,
             unscoredClosedTradeCount = closed.size - scored.size,
+            unknownCurrencyTradeCount = closed.count { it.profitLoss != null && it.profitCurrencyCode == null },
             wins = wins,
             losses = losses,
             breakeven = breakeven,
