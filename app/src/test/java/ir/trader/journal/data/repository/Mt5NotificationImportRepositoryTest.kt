@@ -75,6 +75,26 @@ class Mt5NotificationImportRepositoryTest {
     }
 
     @Test
+    fun orderNotificationCannotCloseTradeOrLeavePendingQueue() = runBlocking {
+        val database = newDatabase()
+        try {
+            database.mt5NotificationInboxDao().insertIfNew(
+                pendingEvent(id = "order-event", side = "SELL", eventKind = "ORDER"),
+            )
+            val original = openTrade()
+            database.tradeRecordDao().upsert(original)
+            val repository = Mt5NotificationImportRepository(database)
+
+            assertFalse(repository.applyAsCloseToExistingTrade("order-event", original.id))
+            assertEquals(original, database.tradeRecordDao().getById(original.id))
+            assertEquals(1, database.mt5NotificationInboxDao().observePending().first().size)
+            assertEquals("PENDING", database.mt5NotificationInboxDao().observeRecent(10).first().single().reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
     fun invalidCloseSelectionLeavesBothTradeAndInboxUnchanged() = runBlocking {
         val database = newDatabase()
         try {
@@ -122,11 +142,12 @@ class Mt5NotificationImportRepositoryTest {
         symbol: String = "XAUUSD",
         price: Double = 2_650.5,
         profit: Double? = null,
+        eventKind: String = "DEAL",
     ) = Mt5NotificationInboxEntity(
         id = id,
         deduplicationKey = "digest-$id",
         accountTicket = "123456",
-        eventKind = "DEAL",
+        eventKind = eventKind,
         referenceTicket = "987654",
         side = side,
         volume = 0.1,
