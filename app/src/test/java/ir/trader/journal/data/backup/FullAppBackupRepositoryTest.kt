@@ -66,7 +66,7 @@ class FullAppBackupRepositoryTest {
 
     @Test
     fun invalidReminderSnapshotIsRejectedBeforeRoomOrDataStoreMutation() = runBlocking {
-        withRepositories { database, reminders, repository ->
+        withRepositories { database, reminders, repository, _ ->
             database.tradeRecordDao().upsert(sampleTrade())
             val currentReminder = sampleReminder()
             reminders.saveReminder(currentReminder)
@@ -163,7 +163,7 @@ class FullAppBackupRepositoryTest {
 
     @Test
     fun wrongPassphraseCannotMutateCurrentData() = runBlocking {
-        withRepositories { database, reminders, repository ->
+        withRepositories { database, reminders, repository, _ ->
             database.tradeRecordDao().upsert(sampleTrade())
             val encrypted = repository.createEncryptedBackup(PASSPHRASE)
             database.tradeRecordDao().delete("trade-1")
