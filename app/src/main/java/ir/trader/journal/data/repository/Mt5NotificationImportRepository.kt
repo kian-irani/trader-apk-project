@@ -4,6 +4,7 @@ import androidx.room.withTransaction
 import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.TraderDatabase
 import java.util.UUID
+import kotlin.math.abs
 
 /**
  * User-confirmed import bridge. Open and close interpretation is explicit at the UI boundary;
@@ -49,18 +50,25 @@ class Mt5NotificationImportRepository(
     }
 
     /**
-     * Close only the open trade explicitly selected by the user. Symbol and time are checked;
-     * direction is not inferred because MT5 close-side notifications can be opposite to position side.
+     * Close only an explicitly selected open trade using a full-volume DEAL notification.
+     * ORDER notifications are not confirmed executions; partial closes remain pending until
+     * the journal can represent them without silently closing the entire position.
+     * Direction is not inferred because MT5 close-side notifications can oppose position side.
      */
     suspend fun applyAsCloseToExistingTrade(notificationId: String, tradeId: String): Boolean =
         database.withTransaction {
             val inbox = database.mt5NotificationInboxDao()
             val tradeDao = database.tradeRecordDao()
             val event = inbox.getPendingById(notificationId) ?: return@withTransaction false
+            if (event.eventKind != "DEAL") return@withTransaction false
             val trade = tradeDao.getById(tradeId) ?: return@withTransaction false
             if (trade.closedAtEpochMillis != null) return@withTransaction false
             if (!trade.symbol.equals(event.symbol, ignoreCase = true)) return@withTransaction false
             if (event.price <= 0.0 || !event.price.isFinite()) return@withTransaction false
+            if (!event.volume.isFinite() || event.volume <= 0.0) return@withTransaction false
+            val openVolume = trade.volume ?: return@withTransaction false
+            if (!openVolume.isFinite() || openVolume <= 0.0) return@withTransaction false
+            if (abs(event.volume - openVolume) > VOLUME_MATCH_TOLERANCE) return@withTransaction false
             if (event.postedAtEpochMillis < trade.openedAtEpochMillis) return@withTransaction false
             val currencyCompatible = when {
                 event.profit == null -> true
@@ -96,4 +104,8 @@ class Mt5NotificationImportRepository(
             }
             true
         }
+
+    private companion object {
+        const val VOLUME_MATCH_TOLERANCE = 0.00000001
+    }
 }
