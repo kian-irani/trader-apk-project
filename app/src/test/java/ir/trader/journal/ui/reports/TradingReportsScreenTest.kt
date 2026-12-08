@@ -74,7 +74,7 @@ class TradingReportsScreenTest {
         }
 
         compose.onNodeWithTag("report_net_eur").assertTextContains("40 EUR")
-        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(1)
+        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(2)
         compose.onNodeWithTag("report_net_usd").assertTextContains("100 USD")
     }
 
@@ -101,9 +101,9 @@ class TradingReportsScreenTest {
             }
         }
 
-        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(1)
+        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(2)
         compose.onNodeWithTag("report_net_known-usd").assertTextContains("100 USD")
-        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(0)
+        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(1)
         compose.onNodeWithTag("report_net_unknown-currency").assertTextContains("—")
         compose.onNodeWithText("نتیجهٔ ثبت‌شده بدون کد ارز: 1").fetchSemanticsNode()
     }
