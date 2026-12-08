@@ -111,6 +111,7 @@ fun TradingReportsScreen(
                             "خالص سود/زیان",
                             if (summary.scoredTradeCount == 0) "—" else "${formatTradePrice(summary.netProfit)} $currencyLabel",
                             Modifier.weight(1f),
+                            valueTag = "report_net_${group.trades.first().id}",
                         )
                         MetricCard(
                             "نرخ برد",
@@ -175,11 +176,20 @@ fun TradingReportsScreen(
 }
 
 @Composable
-private fun MetricCard(label: String, value: String, modifier: Modifier = Modifier) {
+private fun MetricCard(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+    valueTag: String? = null,
+) {
     Card(modifier) {
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(value, style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Ltr))
+            Text(
+                value,
+                modifier = valueTag?.let { Modifier.testTag(it) } ?: Modifier,
+                style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Ltr),
+            )
         }
     }
 }
