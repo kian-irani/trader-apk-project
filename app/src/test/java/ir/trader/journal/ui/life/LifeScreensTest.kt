@@ -1,7 +1,9 @@
 package ir.trader.journal.ui.life
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextClearance
@@ -50,7 +52,7 @@ class LifeScreensTest {
         composeRule.onNodeWithText(
             "اطلاعات خواب از برنامه‌های سلامت متصل به Health Connect خوانده می‌شود؛ ثبت دستی خواب در این بخش انجام نمی‌شود.",
         ).fetchSemanticsNode()
-        composeRule.onNodeWithTag("sleep_date").assertDoesNotExist()
+        assertEquals(0, composeRule.onAllNodesWithTag("sleep_date").fetchSemanticsNodes().size)
     }
 
     @Test
@@ -93,6 +95,32 @@ class LifeScreensTest {
             assertEquals(1.0, savedLog!!.value, 0.0)
         }
     }
+    @Test
+    fun disabledSleepModuleHidesOnlySleepTab() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                LifeScreen(
+                    sleepRecords = emptyList(),
+                    habits = emptyList(),
+                    todayLogs = emptyList(),
+                    reminders = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    onSaveSleep = {},
+                    onDeleteSleep = {},
+                    onSaveHabit = {},
+                    onSaveHabitLog = {},
+                    onSaveReminder = {},
+                    onDeleteReminder = {},
+                    enabledModules = setOf("planner", "habits"),
+                )
+            }
+        }
+
+        assertEquals(0, composeRule.onAllNodesWithTag("life_tab_sleep").fetchSemanticsNodes().size)
+        composeRule.onNodeWithTag("life_tab_habits").assertIsDisplayed()
+        composeRule.onNodeWithTag("life_tab_reminders").assertIsDisplayed()
+    }
+
     @Test
     fun reminderCanBeCreatedWithWeeklyRecurrence() {
         var saved: Reminder? = null

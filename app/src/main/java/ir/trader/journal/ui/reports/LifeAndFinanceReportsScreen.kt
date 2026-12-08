@@ -20,9 +20,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
 import ir.trader.journal.domain.model.FocusSession
@@ -57,8 +59,19 @@ fun LifeAndFinanceReportsScreen(
     financeTransactions: List<FinanceTransaction>,
     timezoneId: String,
     isLoading: Boolean,
+    enabledModules: Set<String> = AppModuleRegistry.ids,
 ) {
-    var section by remember { mutableStateOf(ReportSection.TRADING) }
+    val visibleSections = ReportSection.entries.filter { option ->
+        when (option) {
+            ReportSection.TRADING -> "trading" in enabledModules
+            ReportSection.LIFE -> "sleep" in enabledModules || "habits" in enabledModules
+            ReportSection.WELLNESS -> "fitness" in enabledModules || "study" in enabledModules
+            ReportSection.FINANCE -> "personal" in enabledModules
+        }
+    }
+    var section by remember(enabledModules) {
+        mutableStateOf(visibleSections.firstOrNull() ?: ReportSection.TRADING)
+    }
     val now = System.currentTimeMillis()
     val cutoff = now - 30L * 24L * 60L * 60L * 1000L
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
@@ -95,16 +108,19 @@ fun LifeAndFinanceReportsScreen(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            ReportSection.entries.forEach { item ->
+            visibleSections.forEach { item ->
                 FilterChip(
                     selected = section == item,
                     onClick = { section = item },
+                    modifier = Modifier.testTag("reports_section_" + item.name.lowercase()),
                     label = { Text(item.title) },
                 )
             }
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
-            if (isLoading) {
+            if (visibleSections.isEmpty()) {
+                Text("برای نمایش گزارش، ابتدا یک ماژول گزارش‌پذیر را در تنظیمات فعال کنید.")
+            } else if (isLoading) {
                 Text("در حال بارگذاری داده‌ها…")
             } else if (section == ReportSection.TRADING) {
                 TradingReportsScreen(trades, timezoneId, false)
@@ -120,6 +136,8 @@ fun LifeAndFinanceReportsScreen(
                     activeHabits = activeHabits,
                     completedHabitLogs = completedHabitLogs,
                     sleepCount = recentSleep.size,
+                    showSleep = "sleep" in enabledModules,
+                    showHabits = "habits" in enabledModules,
                 )
                 ReportSection.WELLNESS -> WellnessReportContent(
                     completedWorkouts = completedWorkouts,
@@ -130,6 +148,8 @@ fun LifeAndFinanceReportsScreen(
                     calories = caloriesTotal,
                     focusCount = recentFocus.size,
                     focusMinutes = focusMinutes,
+                    showFitness = "fitness" in enabledModules,
+                    showStudy = "study" in enabledModules,
                 )
                 ReportSection.FINANCE -> FinanceReportContent(financeByCurrency)
                     }
@@ -145,17 +165,23 @@ private fun LifeReportContent(
     activeHabits: Int,
     completedHabitLogs: Int,
     sleepCount: Int,
+    showSleep: Boolean,
+    showHabits: Boolean,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        MetricCard("میانگین خواب", averageSleepMinutes?.let { formatDuration(it.toLong()) } ?: "داده‌ای ثبت نشده")
-        MetricCard("شب‌های ثبت‌شده", sleepCount.toString())
-        MetricCard("عادت‌های فعال", activeHabits.toString())
-        MetricCard("ثبت‌های مثبت عادت در ۳۰ روز", completedHabitLogs.toString())
-        Text(
-            "ثبت مثبت عادت الزاماً به معنی رسیدن به هدف روزانه نیست؛ فقط تعداد رکوردهای دارای مقدار بیشتر از صفر نمایش داده می‌شود.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        if (showSleep) {
+            MetricCard("میانگین خواب", averageSleepMinutes?.let { formatDuration(it.toLong()) } ?: "داده‌ای ثبت نشده")
+            MetricCard("شب‌های ثبت‌شده", sleepCount.toString())
+        }
+        if (showHabits) {
+            MetricCard("عادت‌های فعال", activeHabits.toString())
+            MetricCard("ثبت‌های مثبت عادت در ۳۰ روز", completedHabitLogs.toString())
+            Text(
+                "ثبت مثبت عادت الزاماً به معنی رسیدن به هدف روزانه نیست؛ فقط تعداد رکوردهای دارای مقدار بیشتر از صفر نمایش داده می‌شود.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 
@@ -169,15 +195,21 @@ private fun WellnessReportContent(
     calories: Double?,
     focusCount: Int,
     focusMinutes: Long,
+    showFitness: Boolean,
+    showStudy: Boolean,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        MetricCard("جلسه‌های تمرین تکمیل‌شده", "$completedWorkouts از $workoutCount")
-        MetricCard("زمان تمرین ثبت‌شده", formatDuration(workoutMinutes))
-        MetricCard("آب و نوشیدنی ثبت‌شده", "$hydrationMl میلی‌لیتر")
-        MetricCard("وعده‌های ثبت‌شده", nutritionCount.toString())
-        MetricCard("کالری ثبت‌شده", calories?.let { number(it) + " کیلوکالری" } ?: "داده‌ای ثبت نشده")
-        MetricCard("جلسه‌های تمرکز", "$focusCount")
-        MetricCard("زمان تمرکز ثبت‌شده", formatDuration(focusMinutes))
+        if (showFitness) {
+            MetricCard("جلسه‌های تمرین تکمیل‌شده", "$completedWorkouts از $workoutCount")
+            MetricCard("زمان تمرین ثبت‌شده", formatDuration(workoutMinutes))
+            MetricCard("آب و نوشیدنی ثبت‌شده", "$hydrationMl میلی‌لیتر")
+            MetricCard("وعده‌های ثبت‌شده", nutritionCount.toString())
+            MetricCard("کالری ثبت‌شده", calories?.let { number(it) + " کیلوکالری" } ?: "داده‌ای ثبت نشده")
+        }
+        if (showStudy) {
+            MetricCard("جلسه‌های تمرکز", "$focusCount")
+            MetricCard("زمان تمرکز ثبت‌شده", formatDuration(focusMinutes))
+        }
     }
 }
 

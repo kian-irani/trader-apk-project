@@ -1,9 +1,12 @@
 package ir.trader.journal.ui.reports
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
 import ir.trader.journal.domain.model.SleepRecord
@@ -19,6 +22,40 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class LifeAndFinanceReportsScreenTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test
+    fun disabledSleepFitnessAndFinanceModulesHideTheirReportSectionsAndMetrics() {
+        val enabledModules = AppModuleRegistry.resolveEnabled(
+            setOf("planner", "trading", "reports", "habits", "study"),
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                LifeAndFinanceReportsScreen(
+                    trades = emptyList(),
+                    sleepRecords = emptyList(),
+                    habits = emptyList(),
+                    habitLogs = emptyList(),
+                    workoutSessions = emptyList(),
+                    hydrationEntries = emptyList(),
+                    nutritionEntries = emptyList(),
+                    focusSessions = emptyList(),
+                    financeTransactions = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                    enabledModules = enabledModules,
+                )
+            }
+        }
+
+        compose.onNodeWithTag("reports_section_life").performClick()
+        compose.onNodeWithText("عادت‌های فعال").fetchSemanticsNode()
+        assertEquals(0, compose.onAllNodesWithText("میانگین خواب").fetchSemanticsNodes().size)
+        assertEquals(0, compose.onAllNodesWithTag("reports_section_finance").fetchSemanticsNodes().size)
+
+        compose.onNodeWithTag("reports_section_wellness").performClick()
+        compose.onNodeWithText("جلسه‌های تمرکز").fetchSemanticsNode()
+        assertEquals(0, compose.onAllNodesWithText("جلسه‌های تمرین تکمیل‌شده").fetchSemanticsNodes().size)
+    }
 
     @Test
     fun financeTotalsRemainSeparatedByCurrency() {

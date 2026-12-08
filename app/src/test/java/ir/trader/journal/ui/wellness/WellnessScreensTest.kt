@@ -1,12 +1,15 @@
 package ir.trader.journal.ui.wellness
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextClearance
+import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.domain.model.HydrationEntry
 import ir.trader.journal.domain.model.NutritionEntry
@@ -47,6 +50,7 @@ class WellnessScreensTest {
         onSaveExerciseSet: (ExerciseSet) -> Unit = {},
         onDeleteExerciseSet: (String) -> Unit = {},
         onDeleteFocusSession: (String) -> Unit = {},
+        enabledModules: Set<String> = AppModuleRegistry.ids,
     ) {
         composeRule.setContent {
             TraderJournalTheme {
@@ -58,6 +62,7 @@ class WellnessScreensTest {
                     nutritionEntries = nutritionEntries,
                     focusSessions = focusSessions,
                     timezoneId = "Asia/Tehran",
+                    enabledModules = enabledModules,
                     onSaveWorkoutPlan = { onSaveWorkoutPlan(it) },
                     onDeleteWorkoutPlan = { onDeleteWorkoutPlan(it) },
                     onSaveWorkoutSession = { onSaveWorkoutSession(it) },
@@ -73,6 +78,16 @@ class WellnessScreensTest {
                 )
             }
         }
+    }
+
+    @Test
+    fun studyOnlyModuleHidesFitnessTabsAndKeepsFocusAvailable() {
+        render(enabledModules = setOf("planner", "study"))
+
+        composeRule.onNodeWithTag("wellness_tab_focus").assertIsDisplayed()
+        assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_workout").fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_hydration").fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_nutrition").fetchSemanticsNodes().size)
     }
 
     @Test

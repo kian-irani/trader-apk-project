@@ -1,6 +1,7 @@
 package ir.trader.journal.ui.planner
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -37,6 +38,34 @@ class PlannerScreensTest {
         createdAtEpochMillis = 1L,
         updatedAtEpochMillis = 1L,
     )
+
+    @Test
+    fun disabledModulesRemoveTheirTodayEntryPointsAndPlannerSummary() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                TodayScreen(
+                    tasks = emptyList(),
+                    statuses = emptyList(),
+                    date = date,
+                    localeTag = "fa-IR",
+                    currentMinuteOfDay = 500,
+                    onOpenPlanner = {},
+                    plannerEnabled = false,
+                    showLifeEntry = false,
+                    showWellnessEntry = false,
+                    showPersonalEntry = false,
+                )
+            }
+        }
+
+        composeRule.onNodeWithText(
+            "ماژول برنامه‌ریزی غیرفعال است؛ برای فعال‌سازی دوباره به تنظیمات بروید.",
+        ).fetchSemanticsNode()
+        assertEquals(0, composeRule.onAllNodesWithTag("today_open_planner").fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithTag("today_open_life").fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithTag("today_open_wellness").fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithTag("today_open_personal").fetchSemanticsNodes().size)
+    }
 
     @Test
     fun plannerCreatesTaskThroughTheEditor() {

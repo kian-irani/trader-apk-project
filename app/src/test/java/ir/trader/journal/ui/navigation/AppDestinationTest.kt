@@ -2,6 +2,8 @@ package ir.trader.journal.ui.navigation
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import ir.trader.journal.domain.model.AppModuleRegistry
 import org.junit.Test
 
 class AppDestinationTest {
@@ -17,6 +19,30 @@ class AppDestinationTest {
             assertFalse(destination.label.isBlank())
             assertFalse(destination.route.isBlank())
         }
+    }
+
+    @Test
+    fun disablingPlannerHidesDependentDestinationsButKeepsTradingAndSettings() {
+        val allEnabled = AppModuleRegistry.resolveEnabled(AppModuleRegistry.ids)
+        val withoutPlanner = AppModuleRegistry.disable(allEnabled, "planner")
+
+        assertTrue(AppDestination.TODAY.isAvailable(withoutPlanner))
+        assertTrue(AppDestination.SETTINGS.isAvailable(withoutPlanner))
+        assertFalse(AppDestination.PLANNER.isAvailable(withoutPlanner))
+        assertFalse(AppDestination.CHECKLIST.isAvailable(withoutPlanner))
+        assertFalse(AppDestination.LIFE.isAvailable(withoutPlanner))
+        assertFalse(AppDestination.FITNESS.isAvailable(withoutPlanner))
+        assertFalse(AppDestination.PERSONAL.isAvailable(withoutPlanner))
+        assertFalse(AppDestination.REPORTS.isAvailable(withoutPlanner))
+        assertTrue(AppDestination.TRADING.isAvailable(withoutPlanner))
+    }
+
+    @Test
+    fun combinedDestinationsRemainAvailableForAnEnabledChildModule() {
+        assertTrue(AppDestination.LIFE.isAvailable(AppModuleRegistry.resolveEnabled(setOf("habits"))))
+        assertTrue(AppDestination.LIFE.isAvailable(AppModuleRegistry.resolveEnabled(setOf("sleep"))))
+        assertTrue(AppDestination.FITNESS.isAvailable(AppModuleRegistry.resolveEnabled(setOf("study"))))
+        assertTrue(AppDestination.FITNESS.isAvailable(AppModuleRegistry.resolveEnabled(setOf("fitness"))))
     }
 
     @Test
