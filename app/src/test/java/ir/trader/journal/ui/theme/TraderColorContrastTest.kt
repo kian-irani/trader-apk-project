@@ -14,9 +14,14 @@ class TraderColorContrastTest {
         ).forEach { (name, palette) ->
             assertAa("$name primary", palette.onPrimary, palette.primary)
             assertAa("$name secondary", palette.onSecondary, palette.secondary)
+            assertAa("$name tertiary", palette.onTertiary, palette.tertiary)
+            assertAa("$name tertiary container", palette.onTertiaryContainer, palette.tertiaryContainer)
+            assertAa("$name error", palette.onError, palette.error)
+            assertAa("$name error container", palette.onErrorContainer, palette.errorContainer)
             assertAa("$name background", palette.onBackground, palette.background)
             assertAa("$name surface", palette.onSurface, palette.surface)
             assertAa("$name surface variant", palette.onSurfaceVariant, palette.surfaceVariant)
+            assertAa("$name inverse surface", palette.inverseOnSurface, palette.inverseSurface)
         }
     }
 
