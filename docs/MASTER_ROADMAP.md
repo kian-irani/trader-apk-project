@@ -1,11 +1,11 @@
 # Master Roadmap — Life & Trading Assistant
 
-> بازبینی دامنه و ترتیب اجرا: 2026-12-08 (وضعیت همگام‌شده پس از PR #209)  
+> بازبینی دامنه و ترتیب اجرا: 2026-12-09؛ وضعیت همگام‌شده پس از PR #214  
 > مرجع وضعیت اجرا: [STATUS.md](STATUS.md) · برد تسک‌ها: [PLAN.md](PLAN.md)
 
-## وضعیت تحویل در main — 2026-12-08
+## وضعیت تحویل در main — 2026-12-09
 
-آخرین main: `8589dd23e3653fb9ada09bfb3ac7a0a930f6b6bb`؛ PRهای #208 و #209 پس از #207 ادغام شدند. PR #209 محافظت Close ژورنال در برابر ORDER و حجم جزئی را افزود؛ exact-head Android CI و CodeQL و post-merge Android CI، CodeQL و safe cleanup روی main PASS شدند. Device QA همچنان Gate باز است. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
+آخرین main: `cbfd63f9b88771c0c2268176602324200d351fff`؛ PRهای #211، #212 و #214 پس از #209 ادغام شدند. PR #214 شناسه حساب MT5 را روی معامله واردشده نگه می‌دارد و Close با حساب متفاوت را رد می‌کند؛ Room schema به v7 با migration 6→7 ارتقا یافته است. تمام Checkهای exact-head PR #214 و post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe branch cleanup روی main موفق شده‌اند. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
 
 ## 1. تعریف محصول و تصمیم پلتفرم
 
@@ -44,7 +44,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 - Room و DataStore
 - Coroutines/Flow و معماری Presentation/Domain/Data
 - JDK 17، Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin 2.3.0 و Android SDK 36 طبق وضعیت Toolchain فعلی ثبت‌شده در CI/ADR.
-- Room schema فعلی v6؛ migration 5→6 در PR #201 ادغام شده و backup schema v3 است.
+- Room schema فعلی v7؛ migration 5→6 در PR #201 و migration 6→7 در PR #214 ادغام شده‌اند؛ backup schema نسخه ۳ با فیلد nullable جدید و سازگاری backward باقی مانده است.
 
 نسخه Toolchain تنها پس از بررسی سازگاری Kotlin/Compose/AGP/Gradle/JDK و CI تغییر می‌کند. PRهای Major Dependabot به‌صورت گروهی Merge نمی‌شوند.
 
@@ -106,8 +106,8 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 ### PHASE E — MT5 Read-only Integration
 **شناسه:** NATIVE-10  
 **وضعیت:** pipeline Native پیاده‌سازی‌شده؛ Device QA باز  
-خروجی: NotificationListenerService، دو Gate رضایت، allowlist بسته‌ها، parser ساختاریافته، dedupe، Room inbox، review/edit/discard و import صریح.  
-خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. PR #186 بخش bounded pending queue و هشدار queue-full/storage failure را پیاده‌سازی کرده؛ PR #204 بازپخش خودکار پس از ۲۴ ساعت و dedupe را با تست پوشش داده است؛ اتصال مجدد واقعی Listener و Device QA هنوز شرط خروج‌اند.
+خروجی: NotificationListenerService، دو Gate رضایت، allowlist بسته‌ها، parser ساختاریافته، dedupe، Room inbox، review/edit/discard و import صریح. واردسازی معامله باز فقط از DEAL انجام می‌شود؛ شناسه حساب MT5 روی رکورد واردشده ذخیره می‌شود و Close ژورنال فقط برای DEAL با حجم کامل و حساب منطبق پذیرفته می‌شود.  
+خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. PR #186 بخش bounded pending queue و هشدار queue-full/storage failure را پیاده‌سازی کرده؛ PR #204 بازپخش خودکار پس از ۲۴ ساعت و dedupe را با تست پوشش داده است؛ PR #209 نوع DEAL و حجم کامل را برای Close enforce می‌کند؛ PR #212 ORDER را از مسیر open import رد می‌کند؛ PR #214 تطبیق account ticket را با Room migration 6→7 و backup round-trip اضافه می‌کند. اتصال مجدد واقعی Listener و Device QA هنوز شرط خروج‌اند. Partial close هنوز پشتیبانی نمی‌شود و در Pending باقی می‌ماند؛ رکوردهای دستی/قدیمیِ بدون account binding فقط با تأیید صریح کاربر قابل انتخاب‌اند.
 
 ### PHASE F — Backup, Restore & Data Portability
 **شناسه:** NATIVE-11  
