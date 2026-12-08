@@ -75,12 +75,16 @@
 
 - [ ] **CI-02 — تعیین تکلیف PRهای Dependabot قدیمی**
   - PRهای باز: #78 تا #88 (۱۱ مورد Dependabot؛ جزئیات دقیق در STATUS).
-  - بررسی انجام‌شده روی main `36638475059e74094b1b8c811cc9b6a1f7e6df31`: هر ۱۱ شاخه یک Commit ahead و ۲۸ تا ۹۲ Commit behind هستند؛ هیچ‌کدام به‌صورت خودکار merge یا delete نمی‌شوند.
-  - Checkهای تاریخی روی headهای قدیمی: #78، #80–#84 و #86 سبز؛ #79، #85، #87 و #88 دارای شکست در Android/Kotlin یا workflow lint. این نتایج تا rebase/update و CI exact-head جدید قابل اتکا برای Merge نیستند.
+  - بررسی refها روی main `36638475059e74094b1b8c811cc9b6a1f7e6df31`: هر ۱۱ شاخه یک Commit ahead و ۲۸ تا ۹۲ Commit behind هستند؛ هیچ‌کدام به‌صورت خودکار merge یا delete نمی‌شوند.
+  - Checkهای تاریخی روی headهای قدیمی: #78، #80–#84 و #86 موفق؛ #79، #85 و #87 در Android/Toolchain شکست دارند؛ #88 Android CI موفق ولی CodeQL Java/Kotlin شکست دارد. این نتایج قدیمی، اعتبارسنجی روی main فعلی محسوب نمی‌شوند.
+  - ریشه شکست #79: Navigation Compose 2.10.2 و lifecycle 2.11.0 به compileSdk 37 و AGP حداقل 9.1 نیاز دارند؛ baseline فعلی compileSdk 36 و AGP 8.13.0 است.
+  - ریشه شکست #85: Gradle 9.9.3 با AGP 8.13.0 ناسازگار است؛ AGP به Gradle internal API متکی است که در Gradle 9.6 حذف شده. workflow guard نیز Wrapper 8.14.8 را تا تصویب ارتقای Toolchain pin می‌کند.
+  - ریشه شکست #87: AGP 9.5.3 حداقل Gradle 9.6 می‌خواهد، درحالی‌که Wrapper فعلی 8.14.8 است.
+  - #88: CI عادی روی head قدیمی موفق شد، اما CodeQL Java/Kotlin در build با Kotlin daemon failure متوقف شد؛ علت دقیق compiler diagnostic در شواهد فعلی مشخص نیست و نباید حدس زده شود.
   - Toolchain baseline: AGP 8.13.0، Kotlin/Compose plugin 2.3.0، KSP 2.3.15، Gradle Wrapper 8.14.8، JDK 17؛ AGP/Kotlin/Gradle باید در یک compatibility matrix هماهنگ ارزیابی شوند.
   - ممنوع: ادغام دسته‌جمعی نسخه‌ها یا ارتقای تصادفی Toolchain.
   - اقدام مالک: فایل `.github/dependabot.yml` در main هنوز schedule هفتگی دارد؛ شاخه `chore/disable-dependabot-automation` حذف آن فایل را پیشنهاد می‌کند اما ادغام نشده است. توقف زمان‌بندی با حذف collaborator یکی نیست و باید جداگانه توسط مالک تصمیم‌گیری شود.
-  - Validation: مقایسه refها و file diff انجام شد؛ برای هیچ PR وابسته‌ای CI جدید روی main جاری اجرا نشده است.
+  - Validation: مقایسه refها، file diff و logهای failure انجام شد؛ برای هیچ PR وابسته‌ای CI جدید روی main جاری اجرا نشده است.
 
 ### P0 — تجربه و قابلیت‌های Native
 
