@@ -1,7 +1,7 @@
 # MASTER ROADMAP
 ## LIFE & TRADING ASSISTANT
 
-> **Current execution snapshot — 2026-12-08:** `main` is `bf986fcc17092f5af06c4ba0e786c409806d099e`. PR #147 is merged after exact-head Android build, tests, lint, Room schema, Kotlin/Java analysis, CodeQL, documentation and dependency checks passed. PR #144 life/wellness/finance reports and PR #146 encrypted SAF backup/restore UI are also integrated. A follow-up branch implements durable cross-store restore recovery with an AtomicFile journal and startup gate; its exact-head CI is pending. Physical-device QA, NATIVE-13 hardening, NATIVE-14 WebView retirement and NATIVE-15 release remain open. The limited Wellness-only unsigned Debug preview is not a full-product release. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for executable state.
+> **Current execution snapshot — 2026-12-08:** `main` is `bf986fcc17092f5af06c4ba0e786c409806d099e`. PR #147 is merged after exact-head Android build, tests, lint, Room schema, Kotlin/Java analysis, CodeQL, documentation and dependency checks passed. PR #144 life/wellness/finance reports and PR #146 encrypted SAF backup/restore UI are also integrated. PR #150 implements durable cross-store restore recovery with an AtomicFile journal and startup gate; its exact-head CI is pending. Physical-device QA, NATIVE-13 hardening, NATIVE-14 WebView retirement and NATIVE-15 release remain open. The limited Wellness-only unsigned Debug preview is not a full-product release. See [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) for executable state.
 
 **نام فعلی:** Trader Journal  
 **نام کامل محصول:** Life & Trading Assistant  
