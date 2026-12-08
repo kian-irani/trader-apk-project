@@ -1,9 +1,9 @@
 # Master Roadmap — Life & Trading Assistant
 
-> بازبینی دامنه و ترتیب اجرا: 2026-12-08  
+ > بازبینی دامنه و ترتیب اجرا: 2026-12-08  
 > مرجع وضعیت اجرا: [STATUS.md](STATUS.md) · برد تسک‌ها: [PLAN.md](PLAN.md)
 
-## 1. تعریف محصول و تصمیم پلتفرم
+## وضعیت تحویل در main — 2026-12-08\n\nآخرین main: `b8f77b911e853a5285872aca42483b8421298509`. PR #186 صف MT5 را در برابر حذف ناخواستهٔ رویدادهای Pending مقاوم کرد؛ CI و CodeQL پس از ادغام روی همین SHA موفق‌اند. موارد reconnect/replay و Device QA همچنان Gate باز هستند. جزئیات اجرایی در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.\n\n## 1. تعریف محصول و تصمیم پلتفرم
 
 Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با اولویت فارسی است. هدف آن یکپارچه‌کردن مدیریت زندگی روزمره، عادت‌ها، برنامه‌ریزی، سلامت/ورزش، امور شخصی و ژورنال معاملاتی در یک تجربه بومی، سریع و قابل اعتماد است.
 
@@ -103,7 +103,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 **شناسه:** NATIVE-10  
 **وضعیت:** pipeline Native پیاده‌سازی‌شده؛ Device QA باز  
 خروجی: NotificationListenerService، دو Gate رضایت، allowlist بسته‌ها، parser ساختاریافته، dedupe، Room inbox، review/edit/discard و import صریح.  
-خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی.
+خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. PR #186 بخش bounded pending queue و هشدار queue-full/storage failure را پیاده‌سازی کرده؛ reconnect/replay و Device QA هنوز شرط خروج‌اند.
 
 ### PHASE F — Backup, Restore & Data Portability
 **شناسه:** NATIVE-11  
