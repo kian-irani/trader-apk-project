@@ -72,9 +72,9 @@ class TradingReportsScreenTest {
             }
         }
 
+        compose.onNodeWithText("40 EUR").fetchSemanticsNode()
         compose.onNodeWithTag("trading_reports_list").performScrollToIndex(1)
         compose.onNodeWithText("100 USD").fetchSemanticsNode()
-        compose.onNodeWithText("40 EUR").fetchSemanticsNode()
     }
 
     @Test
