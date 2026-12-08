@@ -1,8 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-08؛ PR #208 و #209 ادغام شدند؛ آخرین main: `8589dd23e3653fb9ada09bfb3ac7a0a930f6b6bb`؛ Android CI و CodeQL پس از merge PASS.
-
-> آخرین بازبینی: 2026-12-08؛ PRهای #208 و #209 نیز ادغام شدند؛ آخرین main `8589dd23e3653fb9ada09bfb3ac7a0a930f6b6bb` و Android CI/CodeQL/Safe Cleanup پس از merge PASS هستند.  
+> آخرین بازبینی: 2026-12-09؛ PRهای #211، #212 و #214 ادغام شده‌اند. آخرین main: `cbfd63f9b88771c0c2268176602324200d351fff`. تمام Checkهای exact-head PR #214 موفق بودند؛ بررسی post-merge Android CI و Java/Kotlin CodeQL هنوز در حال اجراست.  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -141,10 +139,16 @@
   - شاهد Issue #49: allowlist دقیق، consent coordinator، digest dedupe و Room inbox در main ادغام شده‌اند.
   - Scope: نتیجه capture/persist به‌صورت قابل مشاهده و قابل بازیابی مدیریت شود؛ رویداد pending هرگز بی‌صدا حذف یا به معامله نهایی تبدیل نشود.
   - انجام‌شده: PR #186 سقف ۵۰۰ رویداد pending، جلوگیری از حذف بی‌صدای رویدادهای pending، آزادشدن ظرفیت پس از review، نتیجه‌های صریح duplicate/queue-full و warning پایدار جدا از Room برای queue-full/storage failure را پیاده‌سازی و تست کرد. PR #204 replay همان اعلان پس از ۲۴ ساعت را با یک رویداد منطقی و dedupe تأیید کرد.
-  - پذیرش باقیمانده: malformed/grouped/unsupported notification، ambiguous close و چند پوزیشن هم‌زمان، خطای واقعی DB و بازیابی Listener روی دستگاه؛ بدون افشای متن خام اعلان.
+  - پذیرش باقیمانده: malformed/grouped/unsupported notification، انتخاب دستی بین چند پوزیشن هم‌نماد، خطای واقعی DB و بازیابی Listener روی دستگاه؛ partial close تا زمان مدل‌سازی حجم باقیمانده در Pending می‌ماند؛ بدون افشای متن خام اعلان.
   - فایل‌ها: MT5 capture coordinator، Inbox repository/DAO، warning state، UI state و تست‌ها.
   - Validation خودکار: تست ظرفیت، عدم eviction، آزادشدن ظرفیت، warning persistence/dismissal، propagation خطای persistence و replay ۲۴ ساعته؛ Device QA فیزیکی همچنان لازم است.
 
+- [x] **NATIVE-10.7 — تطبیق حساب MT5 در واردسازی ژورنال**
+  - Scope: جلوگیری از اتصال اعلان خروج یک حساب MT5 به معامله‌ای که از حساب دیگری وارد شده است، بدون شکستن معاملات دستی و داده‌های قدیمی.
+  - نتیجه: PR #214 فیلد nullable و اعتبارسنجی‌شده `mt5AccountTicket` را به مدل و `trade_records` افزود؛ migration 6→7 و snapshot تولیدشده Room v7 ثبت شدند. شناسه حساب روی معامله‌ای که از DEAL تأییدشده وارد می‌شود ذخیره می‌شود؛ Repository هنگام Close شناسه حساب را دقیقاً تطبیق می‌دهد و mismatch را رد می‌کند. UI گزینه‌های دارای حساب ناسازگار را پنهان و شماره حساب را به چهار رقم آخر محدود می‌کند.
+  - سازگاری: رکوردهای دستی/قدیمی با حساب null حفظ می‌شوند و فقط با انتخاب صریح کاربر قابل انتخاب‌اند؛ هشدار می‌دهیم که حساب آن‌ها به MT5 پیوند نشده است. ویرایش و Full Backup/Restore شناسه اتصال را حفظ می‌کنند؛ بکاپ قدیمی و رکورد قدیمی مقدار null می‌گیرند.
+  - Validation: تست mismatch که معامله و رویداد pending را بدون تغییر نگه می‌دارد؛ تست تطبیق مثبت same-account؛ تست migration از نسخه ۱ تا ۷؛ round-trip بکاپ و decode بکاپ legacy. تمام Checkهای exact-head PR #214 روی SHA `442fb555e5aae42cbd7786d7892b1b388001ea57` موفق و PR با merge SHA `cbfd63f9b88771c0c2268176602324200d351fff` ادغام شد.
+  - محدودیت: این کار auto-matching تیکت/پوزیشن یا partial-close accounting را پیاده‌سازی نمی‌کند. معامله دستی/قدیمی account-bound نیست و تأیید کاربر همچنان ضروری است؛ Device QA واقعی باز است.
 
 - [ ] **NATIVE-10.5 — MT5 listener lifecycle روی گوشی واقعی**
   - تست: اعطای Android Notification Access، فعال‌سازی رضایت داخل برنامه، دریافت اعلان MT5، لغو هر Gate به‌صورت مستقل، Force-stop/Restart و تأیید عدم Capture پس از خاموش‌شدن هر Gate.
@@ -207,12 +211,16 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 - #182 — Native product/repository documentation audit؛ ادغام‌شده.
 - #183 — Native trade validation feedback tests؛ ادغام‌شده.
 - #184 — Safe main-push topic branch cleanup؛ ادغام‌شده.
+- #209 — MT5 close import guard: DEAL و تطبیق حجم کامل؛ ادغام‌شده.
+- #211 — Reconcile docs after PR #209؛ ادغام‌شده.
+- #212 — Require DEAL before importing open trade؛ ادغام‌شده.
+- #214 — Bind imported journal trades to source MT5 account؛ Room schema v7 و migration 6→7؛ ادغام‌شده.
 
 ### باز
 - #78 تا #88 (۱۱ PR): به‌روزرسانی GitHub Actions، Navigation Compose، Robolectric، Gradle، AGP و Kotlin؛ همه باید با main فعلی بازبینی شوند.
 - همه PRهای Dependabot باید با SHA فعلی main مقایسه و روی head تازه اعتبارسنجی شوند.
 - Gradle/AGP/Kotlin تغییرات هماهنگ Toolchain هستند و فقط با compatibility matrix و CI مستقل قابل Merge‌اند.
-- PRهای محصولی #201، #203، #204 و #209 و PRهای مستنداتی #207 و #208 ادغام شده‌اند. PR #209 اعتبارسنجی Close را به DEAL و تطبیق حجم کامل محدود می‌کند؛ ORDER و partial close در صف Pending باقی می‌مانند. یازده PR Dependabot از #78 تا #88 باز هستند.
+- PRهای #201، #203، #204، #209، #211، #212 و #214 ادغام شده‌اند. #209 Close را به DEAL و تطبیق حجم کامل محدود می‌کند؛ #212 ورود معامله باز را نیز به DEAL محدود می‌کند؛ #214 تطبیق دقیق account ticket برای معامله‌های MT5 متصل را اضافه می‌کند. ORDER و partial close در صف Pending باقی می‌مانند. یازده PR Dependabot از #78 تا #88 باز هستند و دست‌نخورده باقی مانده‌اند.
 
 PR صرفاً با بازبودن یا سبز بودن Check قدیمی قابل Merge نیست؛ mergeability و تمام required checks باید روی آخرین head بررسی شوند.
 
@@ -251,5 +259,5 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 ## 10. Handoff
 
 - نقطه شروع: [STATUS.md](STATUS.md) و آخرین main/PR/Actions.
-- DOC-01 تا DOC-04 تکمیل شده‌اند؛ QA-01 در PR #178 و CI-01 در PR #181 تکمیل شده‌اند. NATIVE-09.5 در PR #183، Branch cleanup در PR #184، اصلاح صف Pending در PR #186، Health Connect provenance در PR #201 و محافظت از Close ژورنال در PR #209 روی main ادغام شده‌اند. گام بعد: تکمیل matcher/partial-close semantics و Device QA برای MT5، سپس Workstreamهای UX/Device QA از آخرین main.
+- DOC-01 تا DOC-04 تکمیل شده‌اند؛ QA-01 در PR #178 و CI-01 در PR #181 تکمیل شده‌اند. NATIVE-09.5 در PR #183، Branch cleanup در PR #184، اصلاح صف Pending در PR #186، Health Connect provenance در PR #201، محافظت از نوع/حجم Close در PR #209، DEAL-only open import در PR #212 و تطبیق حساب MT5 در PR #214 روی main ادغام شده‌اند. گام بعد: تکمیل معنای matcher برای چند پوزیشن/معاملات دستی و تصمیم طراحی partial close، سپس Device QA برای MT5، Backup/Restore، Health Connect و Workstreamهای UX.
 - نیاز به مالک: فعال‌سازی Branch protection و انجام تست‌های فیزیکی Android/MT5/Backup.
