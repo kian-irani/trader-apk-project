@@ -274,7 +274,10 @@ fun TradingScreen(
             onDismissRequest = { importCloseTarget = null },
             title = { Text("ثبت خروج روی معامله موجود") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                Column(
+                    modifier = Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                ) {
                     Text("رویداد ${notification.symbol} با قیمت ${formatTradePrice(notification.price)}")
                     Text("اعلان متعلق به حساب MT5 ••••${notification.accountTicket.takeLast(4)} است. معاملات متصل به حساب دیگر نمایش داده نمی‌شوند.")
                     if (candidates.isEmpty()) {
