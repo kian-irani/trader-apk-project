@@ -163,7 +163,7 @@ fun TradingScreen(
         }
         if (isLoading) Text("در حال بارگذاری…")
         else if (trades.isEmpty()) Text("هنوز معامله‌ای ثبت نشده است.")
-        else LazyColumn(modifier = Modifier.heightIn(max = 480.dp), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+        else LazyColumn(modifier = Modifier.heightIn(max = 480.dp).testTag("trade_list"), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             items(trades, key = { it.id }) { trade ->
                 val metrics = TradeRiskCalculator.calculate(trade)
                 Card {
