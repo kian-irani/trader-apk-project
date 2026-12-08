@@ -183,7 +183,8 @@ Issueهای #53 و #29 (PWA)، #2 (Legacy WebView baseline) و #30 (مهاجرت
 
 | PR | موضوع | وضعیت/اقدام |
 |---|---|---|
-| #180 | ممیزی و همگام‌سازی مستندات Native | PR مستندات؛ CI روی آخرین head در حال اجرا/اعتبارسنجی است |\n| #179 | Native Preview workflow | آخرین head `491e16db893d9c06008bdfe96a7a818ebd4d27a2`؛ Android CI، CodeQL، Dependency Review، Docs و Artwork PASS |
+| #180 | ممیزی و همگام‌سازی مستندات Native | PR مستندات؛ CI روی آخرین head در حال اجرا/اعتبارسنجی است |
+| #179 | Native Preview workflow | آخرین head `491e16db893d9c06008bdfe96a7a818ebd4d27a2`؛ Android CI، CodeQL، Dependency Review، Docs و Artwork PASS |
 | #178 | Trading RTL/Font Scale test | اصلاح semantics/scroll در commit `fd64f695e2745884a61f1c1d16fa9fc2accf44be`؛ CI جدید در حال اجراست |
 | #81 | setup-java 5→6 | Base قدیمی؛ rebase و سازگاری بررسی شود |
 | #78–#80, #82–#85 | GitHub Actions / Gradle upgrades | Base قدیمی یا غیرقابل Merge؛ بررسی گروهی و کنترل‌شده |
