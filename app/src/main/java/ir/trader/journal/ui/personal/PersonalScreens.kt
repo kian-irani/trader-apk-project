@@ -83,7 +83,7 @@ fun PersonalScreen(
                 if (events.isEmpty()) Text("رویدادی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 events.forEach { event ->
                     Card {
-                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             Text(event.title, style = MaterialTheme.typography.titleMedium)
                             Text(
                                 "${java.time.Instant.ofEpochMilli(event.startsAtEpochMillis).atZone(zone).format(DateTimeFormatter.ofPattern("yyyy/MM/dd  HH:mm", locale))} – ${java.time.Instant.ofEpochMilli(event.endsAtEpochMillis).atZone(zone).format(DateTimeFormatter.ofPattern("HH:mm", locale))}",
@@ -108,7 +108,7 @@ fun PersonalScreen(
                     val income = rows.filter { it.kind == FinanceKind.INCOME }.sumOf { it.amountMinor }
                     val expense = rows.filter { it.kind == FinanceKind.EXPENSE }.sumOf { it.amountMinor }
                     Card {
-                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                        Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             Text(currency, style = MaterialTheme.typography.titleMedium)
                             Text("درآمد: ${formatMinor(income, currency)}")
                             Text("هزینه: ${formatMinor(expense, currency)}")
@@ -119,7 +119,7 @@ fun PersonalScreen(
                 if (transactions.isEmpty()) Text("تراکنشی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 transactions.forEach { transaction ->
                     Card {
-                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             Text(if (transaction.kind == FinanceKind.INCOME) "درآمد · ${transaction.category}" else "هزینه · ${transaction.category}", style = MaterialTheme.typography.titleMedium)
                             Text("${formatMinor(transaction.amountMinor, transaction.currencyCode)} ${transaction.currencyCode}")
                             Text(java.time.Instant.ofEpochMilli(transaction.occurredAtEpochMillis).atZone(zone).format(dateFormatter), color = MaterialTheme.colorScheme.onSurfaceVariant)
