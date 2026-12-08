@@ -112,12 +112,13 @@
   - شاهد: PR #191 ادغام شد؛ head `5b1eff86dbfe73eae00bb3a46cab60efd0e1cf87` تمام Checkها از جمله Android Debug + Room schema و CodeQL را PASS کرد.
   - محدودیت: ترجمه کامل متن‌ها، قالب‌بندی locale-sensitive و Device QA هنوز بخشی از UX-07 باز هستند.
 
-- [ ] **NATIVE-06.5 — Health Connect pagination و time mapping**
-  - شاهد Issue #50: نقص تاریخی در JavaScript bridge گزارش شده بود؛ مسیر جاری Kotlin باید مستقل بررسی شود.
-  - Scope: تأیید page-token handling و پوشش بیش از ۱۰۰ session، DST، cross-midnight، missing offsets، overlap، permission revoke و provenance.
-  - پذیرش: هیچ session معتبر در بازه انتخابی بی‌صدا حذف نشود؛ timestamp حدس زده نشود؛ manual record حفظ شود؛ تست واحد/Repository و Device QA ثبت شود.
-  - فایل‌ها: Native Health Connect reader، Domain mapping، Repository و tests.
-  - Validation: تست pagination بیش از ۱۰۰ رکورد، DST/offset، duplicate/conflict و revoke.
+- [ ] **NATIVE-06.5 — پیاده‌سازی واقعی Health Connect Sleep Import (شکاف فعلی)**
+  - یافته ممیزی: در `app/src/main/java` هیچ استفاده‌ای از `HealthConnectClient`، `ReadRecordsRequest` یا `SleepSessionRecord` و هیچ Reader/Repository متصل به Health Connect وجود ندارد. فقط dependency در `app/build.gradle`، مجوز `READ_SLEEP`، package query و `HealthPermissionRationaleActivity` موجودند. `RoomSleepRepository` صرفاً CRUD رکورد محلی است.
+  - Scope: پیاده‌سازی adapter بومی و read-only، بررسی availability/permission، خواندن بازه محدود ۳۰ روزه با page-token، mapping زمان با offset معتبر، dedupe و حفظ رکوردهای دستی؛ در صورت نیاز طراحی migration برای source/provenance بدون حدس‌زدن metadata.
+  - پذیرش: import فقط با opt-in و مجوز معتبر؛ pagination بیش از ۱۰۰ session؛ cross-midnight و DST؛ timestamp بدون offset حدس زده نشود؛ revoke/cancellation بدون partial invalid writes؛ manual recordها حفظ شوند؛ منبع و زمان import قابل ممیزی باشد.
+  - فایل‌ها: Health Connect platform adapter، repository/domain mapping، schema فقط در صورت نیاز، permission/onboarding UI و تست‌ها.
+  - Validation: fake/client contract tests برای pagination، overlap/dedupe، missing offsets، invalid/overlap sessions، permission revoke و backup/restore provenance؛ سپس Device QA با Health Connect واقعی.
+  - وضعیت: پیاده‌سازی انجام‌نشده؛ dependency و rationale به‌تنهایی قابلیت import محسوب نمی‌شوند.
 
 - [x] **NATIVE-09.5 — تأیید UX و پوشش تست اعتبارسنجی معامله**
   - شاهد Issue #51: یافته قدیمی درباره Java `NativeTradeEntryDialog` به فرم فعلی Kotlin/Compose مربوط نیست. `TradeRecord.init` هم‌اکنون BUY/SELL geometry، مثبت/finite بودن قیمت‌ها و optional بودن SL/TP را enforce می‌کند؛ `TradeRiskCalculatorTest` نیز تست‌های Domain جهت‌دار دارد.
