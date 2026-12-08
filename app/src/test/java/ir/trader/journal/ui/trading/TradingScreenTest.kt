@@ -4,6 +4,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import ir.trader.journal.domain.model.TradeDirection
@@ -124,7 +125,7 @@ class TradingScreenTest {
             }
         }
 
-        compose.onNodeWithTag("mt5_clear_reviewed_history").assertIsDisplayed().assertHasClickAction().performClick()
+        compose.onNodeWithTag("mt5_clear_reviewed_history").performScrollTo().assertIsDisplayed().assertHasClickAction().performClick()
         compose.waitForIdle()
         compose.onNodeWithText("پاک‌سازی تاریخچه اعلان‌ها", substring = false).fetchSemanticsNode()
         compose.onNodeWithTag("mt5_confirm_clear_reviewed_history").assertHasClickAction().performClick()
