@@ -90,42 +90,75 @@ def main() -> None:
         fail("Legacy raw-text MtListener must not be registered in the Native manifest")
 
     service_source = ROOT / "app/src/main/java/ir/trader/journal/Mt5NotificationListenerService.kt"
+    coordinator_source = ROOT / "app/src/main/java/ir/trader/journal/platform/Mt5NotificationCaptureCoordinator.kt"
     try:
         service_code = service_source.read_text(encoding="utf-8")
+        coordinator_code = coordinator_source.read_text(encoding="utf-8")
     except OSError as exc:
-        fail(f"cannot read Native MT5 listener source: {exc}")
+        fail(f"cannot read Native MT5 capture source: {exc}")
+
+    # The Android service owns lifecycle/callback filtering. The coordinator owns the
+    # fail-closed read/parse/recheck/persist sequence so that it can be unit tested without
+    # constructing Android NotificationListenerService.
     for required in (
-        "settings.settings.first().autoJournalEnabled",
         "Mt5NotificationSourceFilter.accepts(sbn.packageName)",
-        "Mt5NotificationParser.parse(text, postedAt)",
-        "inbox.capture(",
-        "MessageDigest.getInstance(\"SHA-256\")",
+        "captureCoordinator.capture(",
+        "notificationPayload = {",
+        "serviceScope.coroutineContext.cancelChildren()",
+        "serviceScope.cancel()",
     ):
         if required not in service_code:
-            fail(f"Native MT5 listener is missing required opt-in/structured-ingestion guard: {required}")
-    # Consent must be checked before reading notification content and re-checked before persistence.
-    first_consent = service_code.find("settings.settings.first().autoJournalEnabled")
-    extras_access = service_code.find("notification.extras")
-    parser_call = service_code.find("Mt5NotificationParser.parse(text, postedAt)")
+            fail(f"Native MT5 listener is missing required lifecycle/callback guard: {required}")
+
+    source_guard = service_code.find("Mt5NotificationSourceFilter.accepts(sbn.packageName)")
+    launch_callback = service_code.find("serviceScope.launch")
+    if source_guard < 0 or launch_callback < 0 or source_guard > launch_callback:
+        fail("Native MT5 listener must reject unrelated source packages before scheduling callback work")
+
+    for required in (
+        "Mt5NotificationSourceFilter.accepts(sourcePackage)",
+        "Mt5NotificationCapturePolicy.canCapture(",
+        "notificationPayload()",
+        "Mt5NotificationParser.parse(payload.text, payload.postedAtEpochMillis)",
+        "return persistParsedEvent(deduplicationKey, event, capturedAtEpochMillis)",
+        "MessageDigest.getInstance(\"SHA-256\")",
+    ):
+        if required not in coordinator_code:
+            fail(f"Native MT5 capture coordinator is missing required opt-in/structured-ingestion guard: {required}")
+
+    consent_call = "hasCaptureConsent(sourcePackage)"
     consent_positions = []
     cursor = 0
     while True:
-        position = service_code.find("settings.settings.first().autoJournalEnabled", cursor)
+        position = coordinator_code.find(consent_call, cursor)
         if position < 0:
             break
         consent_positions.append(position)
-        cursor = position + 1
-    capture_call = service_code.find("inbox.capture(")
+        cursor = position + len(consent_call)
+    payload_read = coordinator_code.find("notificationPayload()")
+    parser_call = coordinator_code.find("Mt5NotificationParser.parse(payload.text, payload.postedAtEpochMillis)")
+    persist_call = coordinator_code.find("return persistParsedEvent(deduplicationKey, event, capturedAtEpochMillis)")
     if len(consent_positions) < 2 or not (
-        first_consent < extras_access < parser_call < consent_positions[1] < capture_call
+        consent_positions[0] < payload_read < parser_call < consent_positions[1] < persist_call
     ):
-        fail("MT5 consent must be checked before reading notification content and again before persistence")
-    if "serviceScope.cancel()" not in service_code:
-        fail("Native MT5 listener must cancel its service scope on destruction")
+        fail("MT5 capture must check both consent gates before reading payload and re-check them before persistence")
 
-    for forbidden in ("SharedPreferences", "putString(", "Log.d(", "Log.i(", "Log.e("):
-        if forbidden in service_code:
-            fail(f"Native MT5 listener must not persist/log raw notification content: {forbidden}")
+    policy_start = coordinator_code.find("private suspend fun hasCaptureConsent")
+    policy_end = coordinator_code.find("private fun digest", policy_start)
+    policy_code = coordinator_code[policy_start:policy_end]
+    if not all(
+        required in policy_code
+        for required in ("isAndroidListenerEnabled()", "isInAppConsentEnabled()")
+    ):
+        fail("MT5 capture coordinator must require both Android listener grant and in-app consent")
+
+    for source_name, source_code in (
+        ("Native MT5 listener", service_code),
+        ("Native MT5 capture coordinator", coordinator_code),
+    ):
+        for forbidden in ("SharedPreferences", "putString(", "Log.d(", "Log.i(", "Log.e("):
+            if forbidden in source_code:
+                fail(f"{source_name} must not persist/log raw notification content: {forbidden}")
 
     access_source = ROOT / "app/src/main/java/ir/trader/journal/ui/onboarding/NotificationListenerAccess.kt"
     settings_source = ROOT / "app/src/main/java/ir/trader/journal/ui/onboarding/OnboardingSettingsScreens.kt"
