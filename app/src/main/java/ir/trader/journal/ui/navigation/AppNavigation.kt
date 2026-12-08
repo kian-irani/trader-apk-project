@@ -286,6 +286,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     reminders = reminders.orEmpty(),
                     timezoneId = settings.timezoneId,
                     onSaveSleep = { record -> container.sleepRepository.saveRecord(record) },
+                    onImportSleep = { record -> container.sleepRepository.importRecordIfAbsent(record) },
                     onDeleteSleep = { id -> container.sleepRepository.deleteRecord(id) },
                     onSaveHabit = { habit -> container.habitRepository.saveHabit(habit) },
                     onSaveHabitLog = { log -> container.habitRepository.saveLog(log) },
