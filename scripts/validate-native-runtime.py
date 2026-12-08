@@ -48,10 +48,10 @@ def main() -> None:
         if source.suffix not in {".kt", ".java"}:
             continue
         text = source.read_text(encoding="utf-8")
-        if re.search(r"import\\s+android\\.webkit\\.|@JavascriptInterface|\\bnew\\s+WebView\\b", text):
+        if re.search(r"import\s+android\.webkit\.|@JavascriptInterface|\bnew\s+WebView\b", text):
             fail(f"WebView/JavaScript bridge API remains in Android runtime source: {source.relative_to(ROOT)}")
 
-    if not re.search(r"assets\\.srcDirs\\s*=\\s*\\[\\s*\\]", build):
+    if not re.search(r"assets\.srcDirs\s*=\s*\[\s*\]", build):
         fail("legacy Web/PWA asset mirror must not be packaged into the Native Android APK")
 
     print("OK: Native-only Android entry point; WebView bridge and legacy asset packaging are retired")
