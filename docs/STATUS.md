@@ -23,7 +23,7 @@
 | NATIVE-01 | Done | ADR-0001 و تصمیم معماری Native |
 | NATIVE-02 | Done | Kotlin/Compose shell و Design foundation |
 | NATIVE-03 | Integrated; UX/device QA open | Onboarding، Settings و Permission Center |
-| NATIVE-04 | Done | Domain، Room، DataStore و Repository؛ Schema v5 |
+| NATIVE-04 | Done | Domain، Room، DataStore و Repository؛ Schema v6 (migration 5→6 در PR #201) |
 | NATIVE-05 | Integrated; UX/device QA open | Today، Planner، Calendar و Checklist |
 | NATIVE-06 | Pagination + structured provenance integrated; device QA open | PR #196 pagination و PR #201 source record ID، provider package و start/end zone offsets را با Room migration 5→6 و backup schema v3 اضافه کردند؛ Device QA واقعی باز است |
 | NATIVE-07 | Integrated; UX/device QA open | Workout، hydration، optional nutrition و focus |
