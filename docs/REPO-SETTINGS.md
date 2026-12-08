@@ -1,6 +1,6 @@
 # Repository settings handoff
 
-The connected GitHub actions can update source files and pull requests but do not expose repository Administration settings. Apply these settings after the site PR is merged.
+The connected GitHub actions can update source files and pull requests but do not expose repository Administration settings. These settings are optional repository-presentation actions; GitHub Pages is an informational landing page only, not a PWA or app client.
 
 ## Suggested metadata
 
@@ -25,7 +25,7 @@ Do not add Flutter, React Native, MT4/MT5 integration or desktop-client topics a
 ## GitHub Pages
 1. Open repository **Settings → Pages**.
 2. Under Build and deployment, choose **GitHub Actions**.
-3. Ensure **Deploy project landing page** is enabled.
+3. If desired, enable **Deploy project landing page** for the static informational page only. This is separate from the Native Android application.
 4. After a successful deployment, verify `https://kian-irani.github.io/trader-apk-project/`.
 5. Set the Homepage field to that verified URL.
 
