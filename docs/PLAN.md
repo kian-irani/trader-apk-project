@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-08  
+> آخرین بازبینی: 2026-12-08 (پس از PR #191؛ PR #193 در CI)  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -33,7 +33,7 @@
 | NATIVE-13 | در حال تکمیل | امنیت، دسترس‌پذیری، RTL/LTR، فونت بزرگ، TalkBack و کارایی |
 | NATIVE-14 | حذف WebView از Android Runtime انجام‌شده؛ ممیزی نهایی باز | PR #156؛ فقط parity audit، بررسی وابستگی‌های Legacy و Device smoke باقی است؛ توسعه WebView ممنوع |
 | NATIVE-15 | مسدود تا عبور از Gateها | publisher در PR #181 ادغام شده؛ RC کامل تا QA و پذیرش نهایی مجاز نیست |
-| UX-00…UX-07 | جزئی/در حال تکمیل | ادغام چند برش پیاده‌سازی به معنی تکمیل معیارهای UX نیست |
+| UX-00…UX-07 | جزئی/در حال تکمیل | PR #191 جهت RTL/LTR را بر اساس locale اصلاح کرد؛ localization کامل و Device QA هنوز باز است |
 | مستندات و ریپو | DOC-01..04 ادغام‌شده؛ نگهداری پیوسته فعال | PR #185 و این بازبینی پس از PR #186، STATUS/PLAN/ROADMAP را با main و CI واقعی همگام کردند |
 
 ## 4. تسک‌های اولویت‌دار
@@ -106,6 +106,11 @@
   - پذیرش: ماتریس فارسی/انگلیسی RTL/LTR، اعداد و مقادیر مالی، تاریخ/زمان، Font Scale بزرگ، TalkBack، Touch target، Reduced Motion و پروفایل کارایی روی دستگاه واقعی بررسی شوند. Robolectric جایگزین Device QA نیست.
 
 ### P1 — یکپارچگی و پذیرش دستگاه
+
+- [x] **UX-07.a — جهت ریشه‌ای RTL/LTR بر اساس زبان انتخاب‌شده**
+  - نتیجه: `TraderJournalTheme` اکنون `settings.localeTag` را دریافت می‌کند و `LayoutDirection` را از Android locale directionality تعیین می‌کند؛ تست Robolectric برای فارسی، عربی، عبری، اردو، انگلیسی، فرانسوی و آلمانی اضافه شد.
+  - شاهد: PR #191 ادغام شد؛ head `5b1eff86dbfe73eae00bb3a46cab60efd0e1cf87` تمام Checkها از جمله Android Debug + Room schema و CodeQL را PASS کرد.
+  - محدودیت: ترجمه کامل متن‌ها، قالب‌بندی locale-sensitive و Device QA هنوز بخشی از UX-07 باز هستند.
 
 - [ ] **NATIVE-06.5 — Health Connect pagination و time mapping**
   - شاهد Issue #50: نقص تاریخی در JavaScript bridge گزارش شده بود؛ مسیر جاری Kotlin باید مستقل بررسی شود.
