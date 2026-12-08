@@ -107,7 +107,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 **شناسه:** NATIVE-10  
 **وضعیت:** pipeline Native پیاده‌سازی‌شده؛ Device QA باز  
 خروجی: NotificationListenerService، دو Gate رضایت، allowlist بسته‌ها، parser ساختاریافته، dedupe، Room inbox، review/edit/discard و import صریح.  
-خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. PR #186 بخش bounded pending queue و هشدار queue-full/storage failure را پیاده‌سازی کرده؛ reconnect/replay و Device QA هنوز شرط خروج‌اند.
+خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. PR #186 بخش bounded pending queue و هشدار queue-full/storage failure را پیاده‌سازی کرده؛ PR #204 بازپخش خودکار پس از ۲۴ ساعت و dedupe را با تست پوشش داده است؛ اتصال مجدد واقعی Listener و Device QA هنوز شرط خروج‌اند.
 
 ### PHASE F — Backup, Restore & Data Portability
 **شناسه:** NATIVE-11  
