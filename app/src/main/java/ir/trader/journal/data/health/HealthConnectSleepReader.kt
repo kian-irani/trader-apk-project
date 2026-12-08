@@ -20,6 +20,7 @@ data class HealthConnectSleepSession(
     val endTime: Instant,
     val startZoneOffsetSeconds: Int?,
     val endZoneOffsetSeconds: Int?,
+    val dataOriginPackageName: String,
 ) {
     init {
         require(sourceRecordId.isNotBlank())
@@ -128,6 +129,7 @@ class AndroidHealthConnectSleepPageSource(context: Context) : HealthConnectSleep
                     endTime = record.endTime,
                     startZoneOffsetSeconds = record.startZoneOffset?.totalSeconds,
                     endZoneOffsetSeconds = record.endZoneOffset?.totalSeconds,
+                    dataOriginPackageName = record.metadata.dataOrigin.packageName,
                 )
             },
             nextPageToken = response.pageToken,
