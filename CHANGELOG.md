@@ -96,9 +96,8 @@ All notable changes are recorded here. Native preview builds are test builds unl
 - Confirmed there are no active users or operational data; migration/backward compatibility for experimental WebView storage is not required. Existing business logic may be reused only after audit and tests.
 - Paused direct integration of Hybrid PRs #42 and #23 pending NATIVE-01 audit.
 
-# Changelog
+## Historical repository governance and release notes
 
-## Unreleased
 - Consolidated agent operating rules into a single operational reference; streamlined the delivery Skill, added a verified Skill index, and documented task-sized commits, evidence-based CI gates and interruption recovery.
 - Added RTEP guidance for checkpointed, recoverable long-running repository work; concise chat reporting; and session recovery from committed GitHub state without reducing task scope.
 
