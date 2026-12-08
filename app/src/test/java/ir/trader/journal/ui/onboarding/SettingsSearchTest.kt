@@ -1,6 +1,6 @@
 package ir.trader.journal.ui.onboarding
 
-import androidx.compose.ui.test.assertDoesNotExist
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -43,14 +43,14 @@ class SettingsSearchTest {
 
         composeRule.onNodeWithTag("settings_search").performTextInput("پشتیبان")
         composeRule.onNodeWithTag("settings_open_backup").assertIsDisplayed()
-        composeRule.onNodeWithTag("settings_timezone").assertDoesNotExist()
+        composeRule.runOnIdle { assertTrue(composeRule.onAllNodesWithTag("settings_timezone").fetchSemanticsNodes().isEmpty()) }
         composeRule.onNodeWithTag("settings_save").assertIsDisplayed()
         composeRule.runOnIdle { assertTrue(saved == null) }
 
         composeRule.onNodeWithTag("settings_search").performTextClearance()
         composeRule.onNodeWithTag("settings_search").performTextInput("timezone")
         composeRule.onNodeWithTag("settings_timezone").assertIsDisplayed()
-        composeRule.onNodeWithTag("settings_open_backup").assertDoesNotExist()
+        composeRule.runOnIdle { assertTrue(composeRule.onAllNodesWithTag("settings_open_backup").fetchSemanticsNodes().isEmpty()) }
     }
 
     @Test
