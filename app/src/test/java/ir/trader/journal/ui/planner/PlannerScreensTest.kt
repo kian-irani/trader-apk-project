@@ -1,8 +1,8 @@
 package ir.trader.journal.ui.planner
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -61,10 +61,10 @@ class PlannerScreensTest {
         composeRule.onNodeWithText(
             "ماژول برنامه‌ریزی غیرفعال است؛ برای فعال‌سازی دوباره به تنظیمات بروید.",
         ).fetchSemanticsNode()
-        composeRule.onNodeWithTag("today_open_planner").assertDoesNotExist()
-        composeRule.onNodeWithTag("today_open_life").assertDoesNotExist()
-        composeRule.onNodeWithTag("today_open_wellness").assertDoesNotExist()
-        composeRule.onNodeWithTag("today_open_personal").assertDoesNotExist()
+        assertEquals(0, composeRule.onAllNodesWithTag("today_open_planner").fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithTag("today_open_life").fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithTag("today_open_wellness").fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithTag("today_open_personal").fetchSemanticsNodes().size)
     }
 
     @Test

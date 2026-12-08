@@ -1,8 +1,8 @@
 package ir.trader.journal.ui.wellness
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -85,9 +85,9 @@ class WellnessScreensTest {
         render(enabledModules = setOf("planner", "study"))
 
         composeRule.onNodeWithTag("wellness_tab_focus").assertIsDisplayed()
-        composeRule.onNodeWithTag("wellness_tab_workout").assertDoesNotExist()
-        composeRule.onNodeWithTag("wellness_tab_hydration").assertDoesNotExist()
-        composeRule.onNodeWithTag("wellness_tab_nutrition").assertDoesNotExist()
+        assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_workout").fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_hydration").fetchSemanticsNodes().size)
+        assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_nutrition").fetchSemanticsNodes().size)
     }
 
     @Test

@@ -1,7 +1,7 @@
 package ir.trader.journal.ui.reports
 
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.assertDoesNotExist
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -49,12 +49,12 @@ class LifeAndFinanceReportsScreenTest {
 
         compose.onNodeWithTag("reports_section_life").performClick()
         compose.onNodeWithText("عادت‌های فعال").fetchSemanticsNode()
-        compose.onNodeWithText("میانگین خواب").assertDoesNotExist()
-        compose.onNodeWithTag("reports_section_finance").assertDoesNotExist()
+        assertEquals(0, compose.onAllNodesWithText("میانگین خواب").fetchSemanticsNodes().size)
+        assertEquals(0, compose.onAllNodesWithTag("reports_section_finance").fetchSemanticsNodes().size)
 
         compose.onNodeWithTag("reports_section_wellness").performClick()
         compose.onNodeWithText("جلسه‌های تمرکز").fetchSemanticsNode()
-        compose.onNodeWithText("جلسه‌های تمرین تکمیل‌شده").assertDoesNotExist()
+        assertEquals(0, compose.onAllNodesWithText("جلسه‌های تمرین تکمیل‌شده").fetchSemanticsNodes().size)
     }
 
     @Test
