@@ -140,28 +140,6 @@ fun TradingScreen(
                 }
             }
         }
-        if (showClearHistoryConfirmation) {
-            AlertDialog(
-                modifier = Modifier.testTag("mt5_clear_history_confirmation"),
-                onDismissRequest = { showClearHistoryConfirmation = false },
-                title = { Text("پاک‌سازی تاریخچه اعلان‌ها") },
-                text = { Text("فقط رویدادهای بررسی‌شده حذف می‌شوند؛ اعلان‌های در انتظار بررسی باقی می‌مانند.") },
-                confirmButton = {
-                    TextButton(
-                        onClick = {
-                            onClearReviewedHistory()
-                            showClearHistoryConfirmation = false
-                        },
-                        modifier = Modifier.testTag("mt5_confirm_clear_reviewed_history"),
-                    ) { Text("پاک‌سازی") }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showClearHistoryConfirmation = false }) {
-                        Text("انصراف")
-                    }
-                },
-            )
-        }
         Button(onClick = { editing = null; showEditor = true }, modifier = Modifier.fillMaxWidth().testTag("trade_add")) {
             Text("ثبت معامله")
         }
@@ -188,6 +166,28 @@ fun TradingScreen(
                 }
             }
         }
+    }
+    if (showClearHistoryConfirmation) {
+        AlertDialog(
+            modifier = Modifier.testTag("mt5_clear_history_confirmation"),
+            onDismissRequest = { showClearHistoryConfirmation = false },
+            title = { Text("پاک‌سازی تاریخچه اعلان‌ها") },
+            text = { Text("فقط رویدادهای بررسی‌شده حذف می‌شوند؛ اعلان‌های در انتظار بررسی باقی می‌مانند.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onClearReviewedHistory()
+                        showClearHistoryConfirmation = false
+                    },
+                    modifier = Modifier.testTag("mt5_confirm_clear_reviewed_history"),
+                ) { Text("پاک‌سازی") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showClearHistoryConfirmation = false }) {
+                    Text("انصراف")
+                }
+            },
+        )
     }
     importOpenTarget?.let { notification ->
         AlertDialog(
