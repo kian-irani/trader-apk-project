@@ -1,6 +1,7 @@
 package ir.trader.journal.ui.trading
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithText
@@ -221,6 +222,79 @@ class TradingScreenTest {
         assertTrue(compose.onAllNodesWithText("ثبت خروج").fetchSemanticsNodes().isEmpty())
         compose.onNodeWithText("بررسی شد").assertHasClickAction()
         compose.onNodeWithText("حذف").assertHasClickAction()
+    }
+
+    @Test fun mt5CloseDialogOnlyShowsCandidatesMatchingRepositoryGuards() {
+        val notification = Mt5PendingNotification(
+            id = "close-candidate-event",
+            accountTicket = "123456",
+            eventKind = Mt5EventKind.DEAL,
+            referenceTicket = "999",
+            side = Mt5TradeSide.SELL,
+            volume = 0.1,
+            symbol = "XAUUSD",
+            price = 2650.0,
+            stopLoss = null,
+            takeProfit = null,
+            profit = null,
+            profitCurrency = null,
+            postedAtEpochMillis = 1_800_000_000_000L,
+            capturedAtEpochMillis = 1_800_000_000_010L,
+            reviewed = false,
+        )
+        val sameAccount = TradeRecord(
+            id = "same-account", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 2600.0, volume = 0.1, openedAtEpochMillis = 1_700_000_000_000L,
+            mt5AccountTicket = "123456",
+        )
+        val unboundManual = TradeRecord(
+            id = "unbound-manual", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 2590.0, volume = 0.1, openedAtEpochMillis = 1_700_000_000_000L,
+        )
+        val wrongVolume = TradeRecord(
+            id = "wrong-volume", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 2580.0, volume = 0.2, openedAtEpochMillis = 1_700_000_000_000L,
+            mt5AccountTicket = "123456",
+        )
+        val wrongAccount = TradeRecord(
+            id = "wrong-account", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 2570.0, volume = 0.1, openedAtEpochMillis = 1_700_000_000_000L,
+            mt5AccountTicket = "654321",
+        )
+        val openedAfterEvent = TradeRecord(
+            id = "opened-after-event", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 2560.0, volume = 0.1, openedAtEpochMillis = 1_900_000_000_000L,
+            mt5AccountTicket = "123456",
+        )
+        val alreadyClosed = TradeRecord(
+            id = "already-closed", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 2550.0, exitPrice = 2560.0, volume = 0.1,
+            openedAtEpochMillis = 1_700_000_000_000L, closedAtEpochMillis = 1_750_000_000_000L,
+            mt5AccountTicket = "123456",
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = listOf(sameAccount, unboundManual, wrongVolume, wrongAccount, openedAfterEvent, alreadyClosed),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    pendingNotifications = listOf(notification),
+                    onReviewNotification = {},
+                    onDiscardNotification = {},
+                )
+            }
+        }
+
+        compose.onNodeWithText("ثبت خروج").performClick()
+        compose.onNodeWithTag("mt5_close_candidate_same-account").assertIsDisplayed()
+        // Manual/legacy rows without an MT5 account binding stay available only by explicit selection.
+        compose.onNodeWithTag("mt5_close_candidate_unbound-manual").assertIsDisplayed()
+        assertTrue(compose.onAllNodesWithTag("mt5_close_candidate_wrong-volume").fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodesWithTag("mt5_close_candidate_wrong-account").fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodesWithTag("mt5_close_candidate_opened-after-event").fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodesWithTag("mt5_close_candidate_already-closed").fetchSemanticsNodes().isEmpty())
     }
 
     @Test fun reviewedHistoryCanBeClearedWithoutClearingPendingItems() {
