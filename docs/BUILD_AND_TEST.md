@@ -2,7 +2,7 @@
 
 - Canonical `main`: `2a3c132d2d986552a0a4714ef730de8f3f2897a4`.
 - PR #173 merged as `a76ecb575e84037fe48fd8780795ed5bb812cb49`; exact-head Android/Room, legacy JS/workflow lint, CodeQL Java/Kotlin + JavaScript/TypeScript, dependency review, documentation links and artwork checks passed.
-- PR #174 merged as `536525d4483e77b873cca78656d6901747f83a11ab`; exact-head Android/Room, legacy JS/workflow lint, both CodeQL languages, dependency review, documentation links and artwork checks passed.
+- PR #174 merged as `536525d4480e169f52f2d4b5372d7a5e7fd2eed9`; exact-head Android/Room, legacy JS/workflow lint, both CodeQL languages, dependency review, documentation links and artwork checks passed.
 - PR #175 merged as `edcd0a9a901c43f7c62f4ed0bc8266c2516e32a7`; exact-head Android/Room, legacy JS/workflow lint, both CodeQL languages, dependency review, documentation links and artwork checks passed.
 - PR #176 merged as `2a3c132d2d986552a0a4714ef730de8f3f2897a4` from final PR head `2c5cd99fc1f2a7cbbc7b349975cfc5aed3313c3c`. Android CI run `48043303836`, CodeQL run `48043303794`, Dependency Review `48043303956`, documentation links `48043303880` and artwork export `48043304114` passed; the check-run set also records the JS/workflow lint and both CodeQL language jobs as successful.
 - Post-merge main CI `48044382712`, CodeQL `48044382576` and documentation-link check `48044382530` all passed on `2a3c132d2d986552a0a4714ef730de8f3f2897a4`.
