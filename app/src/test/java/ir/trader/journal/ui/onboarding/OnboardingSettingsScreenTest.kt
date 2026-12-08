@@ -174,6 +174,53 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun enablingJournalAutomaticallyEnablesItsTradingPrerequisite() {
+        var saved: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(
+                        hasCompletedOnboarding = true,
+                        enabledModules = setOf("planner"),
+                    ),
+                    onSave = { saved = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_module_journal").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
+        composeRule.runOnIdle {
+            assertEquals(setOf("planner", "trading", "journal"), saved?.enabledModules)
+        }
+    }
+
+    @Test
+    fun disablingPlannerHidesDependentModulesAndPreservesSavedDataNotice() {
+        var saved: AppSettings? = null
+        val allModules = setOf(
+            "planner", "sleep", "habits", "fitness", "study",
+            "personal", "trading", "journal", "reports",
+        )
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true, enabledModules = allModules),
+                    onSave = { saved = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_module_planner").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_module_dependency_notice").assertIsDisplayed()
+        composeRule.onNodeWithText("داده‌های ثبت‌شده حذف نمی‌شوند", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
+        composeRule.runOnIdle {
+            assertEquals(setOf("trading", "journal"), saved?.enabledModules)
+        }
+    }
+
+    @Test
     fun settingsExposePermissionCenterAndMt5ConsentControls() {
         var saved: AppSettings? = null
         composeRule.setContent {

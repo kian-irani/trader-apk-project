@@ -73,6 +73,7 @@ fun AppNavigation(container: TraderAppContainer) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val current = AppDestination.fromRoute(backStackEntry?.destination?.route)
     val settings by container.settings.settings.collectAsState(initial = AppSettings())
+    val visiblePrimaryDestinations = AppDestination.primary.filter { it.isAvailable(settings.enabledModules) }
     val scope = rememberCoroutineScope()
     val appContext = LocalContext.current.applicationContext
     val zoneId = remember(settings.timezoneId) { ZoneId.of(settings.timezoneId) }
@@ -147,11 +148,19 @@ fun AppNavigation(container: TraderAppContainer) {
     val mt5Recent by mt5RecentFlow.collectAsState(initial = emptyList())
     val currentMinuteOfDay = LocalTime.now(zoneId).toSecondOfDay() / 60
 
-    LaunchedEffect(settings.hasCompletedOnboarding, current) {
-        if (settings.hasCompletedOnboarding && current == AppDestination.ONBOARDING) {
-            navController.navigate(AppDestination.TODAY.route) {
-                popUpTo(AppDestination.ONBOARDING.route) { inclusive = true }
-                launchSingleTop = true
+    LaunchedEffect(settings.hasCompletedOnboarding, settings.enabledModules, current) {
+        when {
+            settings.hasCompletedOnboarding && current == AppDestination.ONBOARDING -> {
+                navController.navigate(AppDestination.TODAY.route) {
+                    popUpTo(AppDestination.ONBOARDING.route) { inclusive = true }
+                    launchSingleTop = true
+                }
+            }
+            settings.hasCompletedOnboarding && !current.isAvailable(settings.enabledModules) -> {
+                navController.navigate(AppDestination.TODAY.route) {
+                    popUpTo(AppDestination.TODAY.route) { inclusive = false }
+                    launchSingleTop = true
+                }
             }
         }
     }
@@ -182,7 +191,7 @@ fun AppNavigation(container: TraderAppContainer) {
         bottomBar = {
             if (current != AppDestination.SETTINGS && current != AppDestination.BACKUP && current != AppDestination.ONBOARDING) {
                 NavigationBar {
-                    AppDestination.primary.forEach { destination ->
+                    visiblePrimaryDestinations.forEach { destination ->
                         NavigationBarItem(
                             selected = current == destination,
                             onClick = {
@@ -249,6 +258,21 @@ fun AppNavigation(container: TraderAppContainer) {
                     onOpenLife = { navController.navigate(AppDestination.LIFE.route) },
                     onOpenWellness = { navController.navigate(AppDestination.FITNESS.route) },
                     onOpenPersonal = { navController.navigate(AppDestination.PERSONAL.route) },
+                    plannerEnabled = "planner" in settings.enabledModules,
+                    showLifeEntry = "planner" in settings.enabledModules ||
+                        "sleep" in settings.enabledModules || "habits" in settings.enabledModules,
+                    lifeEntryLabel = if ("sleep" in settings.enabledModules || "habits" in settings.enabledModules) {
+                        "خواب و عادت‌ها"
+                    } else {
+                        "یادآورها"
+                    },
+                    showWellnessEntry = "fitness" in settings.enabledModules || "study" in settings.enabledModules,
+                    wellnessEntryLabel = when {
+                        "fitness" in settings.enabledModules && "study" in settings.enabledModules -> "ورزش، آب، تغذیه و تمرکز"
+                        "fitness" in settings.enabledModules -> "ورزش، آب و تغذیه"
+                        else -> "مطالعه و تمرکز"
+                    },
+                    showPersonalEntry = "personal" in settings.enabledModules,
                 )
             }
             composable(AppDestination.LIFE.route) {
@@ -273,6 +297,7 @@ fun AppNavigation(container: TraderAppContainer) {
                         ReminderAlarmScheduler.scheduleNext(appContext)
                     },
                     isLoading = sleepRecords == null || habits == null || todayLogs == null || reminders == null,
+                    enabledModules = settings.enabledModules,
                 )
             }
             composable(AppDestination.FITNESS.route) {
@@ -298,6 +323,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     onDeleteNutrition = { id -> container.nutritionRepository.deleteEntry(id) },
                     onSaveFocusSession = { session -> container.focusRepository.saveSession(session) },
                     onDeleteFocusSession = { id -> container.focusRepository.deleteSession(id) },
+                    enabledModules = settings.enabledModules,
                 )
             }
             composable(AppDestination.PERSONAL.route) {

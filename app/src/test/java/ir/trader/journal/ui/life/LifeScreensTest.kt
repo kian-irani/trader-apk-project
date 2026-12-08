@@ -2,6 +2,8 @@ package ir.trader.journal.ui.life
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assertDoesNotExist
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextClearance
@@ -93,6 +95,32 @@ class LifeScreensTest {
             assertEquals(1.0, savedLog!!.value, 0.0)
         }
     }
+    @Test
+    fun disabledSleepModuleHidesOnlySleepTab() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                LifeScreen(
+                    sleepRecords = emptyList(),
+                    habits = emptyList(),
+                    todayLogs = emptyList(),
+                    reminders = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    onSaveSleep = {},
+                    onDeleteSleep = {},
+                    onSaveHabit = {},
+                    onSaveHabitLog = {},
+                    onSaveReminder = {},
+                    onDeleteReminder = {},
+                    enabledModules = setOf("planner", "habits"),
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("life_tab_sleep").assertDoesNotExist()
+        composeRule.onNodeWithTag("life_tab_habits").assertIsDisplayed()
+        composeRule.onNodeWithTag("life_tab_reminders").assertIsDisplayed()
+    }
+
     @Test
     fun reminderCanBeCreatedWithWeeklyRecurrence() {
         var saved: Reminder? = null
