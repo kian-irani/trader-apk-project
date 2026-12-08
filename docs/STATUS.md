@@ -63,7 +63,9 @@ SHA جاری: `b8f77b911e853a5285872aca42483b8421298509`
 | [#181](https://github.com/kian-irani/trader-apk-project/pull/181) | Native Debug Preview publisher hardening | Merged؛ انتشار واقعی همچنان gate دارد |
 | [#182](https://github.com/kian-irani/trader-apk-project/pull/182) | Native product/repository documentation audit | Merged |
 | [#183](https://github.com/kian-irani/trader-apk-project/pull/183) | Native trade validation feedback tests | Merged؛ exact-main CI موفق |
-| [#184](https://github.com/kian-irani/trader-apk-project/pull/184) | Safe main-push topic branch cleanup | Merged؛ Workflow روی main فعال است |\n| [#185](https://github.com/kian-irani/trader-apk-project/pull/185) | Reconcile live status, plan and roadmap | Merged؛ مستندات با شواهد قبل از PR #186 همگام شدند |\n| [#186](https://github.com/kian-irani/trader-apk-project/pull/186) | MT5 pending inbox queue reliability | Merged؛ pending eviction متوقف شد و queue/storage warnings افزوده شدند؛ Device reconnect QA باز است |
+| [#184](https://github.com/kian-irani/trader-apk-project/pull/184) | Safe main-push topic branch cleanup | Merged؛ Workflow روی main فعال است |
+| [#185](https://github.com/kian-irani/trader-apk-project/pull/185) | Reconcile live status, plan and roadmap | Merged؛ مستندات با شواهد قبل از PR #186 همگام شدند |
+| [#186](https://github.com/kian-irani/trader-apk-project/pull/186) | MT5 pending inbox queue reliability | Merged؛ pending eviction متوقف شد و queue/storage warnings افزوده شدند؛ Device reconnect QA باز است |
 
 ### PRهای باز
 
