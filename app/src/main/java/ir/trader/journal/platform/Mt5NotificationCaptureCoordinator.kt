@@ -50,12 +50,18 @@ internal class Mt5NotificationCaptureCoordinator(
         return persistParsedEvent(deduplicationKey, event, capturedAtEpochMillis)
     }
 
-    private suspend fun hasCaptureConsent(sourcePackage: String): Boolean =
-        Mt5NotificationCapturePolicy.canCapture(
+    private suspend fun hasCaptureConsent(sourcePackage: String): Boolean {
+        // Check the Android-level grant first. Kotlin evaluates function arguments eagerly,
+        // so passing both lambdas directly to canCapture would read in-app settings even
+        // after the OS-level permission had already been revoked.
+        if (!isAndroidListenerEnabled()) return false
+        val inAppConsentEnabled = isInAppConsentEnabled()
+        return Mt5NotificationCapturePolicy.canCapture(
             sourcePackage = sourcePackage,
-            androidListenerEnabled = isAndroidListenerEnabled(),
-            inAppConsentEnabled = isInAppConsentEnabled(),
+            androidListenerEnabled = true,
+            inAppConsentEnabled = inAppConsentEnabled,
         )
+    }
 
     private fun digest(
         packageName: String,
