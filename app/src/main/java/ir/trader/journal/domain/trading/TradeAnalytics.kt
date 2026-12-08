@@ -76,7 +76,7 @@ object TradeAnalytics {
         val grossProfit = values.filter { it > 0.0 }.sum()
         val grossLoss = values.filter { it < 0.0 }.sumOf { -it }
         val netProfit = values.sum()
-        val realizedRs = scored.mapNotNull { TradeRiskCalculator.calculate(it).realizedR }
+        val realizedRs = closed.mapNotNull { TradeRiskCalculator.calculate(it).realizedR }
         val drawdown = maximumAbsoluteDrawdown(values)
         return TradeAnalyticsSummary(
             openTradeCount = openCount,
