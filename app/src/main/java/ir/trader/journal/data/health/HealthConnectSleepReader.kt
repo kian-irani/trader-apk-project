@@ -91,16 +91,15 @@ class AndroidHealthConnectSleepPageSource(context: Context) : HealthConnectSleep
     private val appContext = context.applicationContext
 
     private fun requireAvailable() {
-        check(HealthConnectClient.getSdkStatus(appContext) == HealthConnectClient.SDK_AVAILABLE) {
+        check(HealthConnectClient.getSdkStatus(appContext, HEALTH_CONNECT_PROVIDER_PACKAGE) == HealthConnectClient.SDK_AVAILABLE) {
             "Health Connect is not available on this device"
         }
     }
 
     suspend fun hasReadSleepPermission(): Boolean {
         requireAvailable()
-        return READ_SLEEP_PERMISSIONS.all {
-            HealthConnectClient.getOrCreate(appContext).permissionController.getGrantedPermissions().contains(it)
-        }
+        val granted = HealthConnectClient.getOrCreate(appContext).permissionController.getGrantedPermissions()
+        return READ_SLEEP_PERMISSIONS.all(granted::contains)
     }
 
     override suspend fun readPage(
@@ -137,6 +136,7 @@ class AndroidHealthConnectSleepPageSource(context: Context) : HealthConnectSleep
     }
 
     companion object {
+        const val HEALTH_CONNECT_PROVIDER_PACKAGE = "com.google.android.apps.healthdata"
         val READ_SLEEP_PERMISSIONS: Set<String> =
             setOf(HealthPermission.getReadPermission(SleepSessionRecord::class))
     }
