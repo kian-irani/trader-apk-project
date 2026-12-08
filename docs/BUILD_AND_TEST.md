@@ -1,20 +1,13 @@
 ## Current validation state — 2026-12-08
 
-- Canonical main: `7361a5e9c14f24d54315ea0191bf44c58f111a1e` (PR #163 merged).
-- PR #163 exact-head: `1fcf9dc2441a75c7e0c2020d0601b0c755e0533f`. Android CI run `48015480817` passed: 155 tests, 0 failures, 0 errors, 1 skipped; Android lint, Debug APK and Room schema preflight/upload passed. Artifacts: test report `16147681136`, lint report `16147217109`, Debug APK `16147601302`, Room schema `16148740225`.
-- PR #163 CodeQL run `48015480571`, Dependency Review `48015480660`, documentation link check `48015480763`, render `48015480549`, JavaScript/TypeScript analysis and legacy JS/workflow regression all passed on the exact PR head.
-- PR #163 root-cause diagnosis: the reviewed-history action existed in Compose semantics but was outside the visible viewport because the Trading screen used a non-scrollable Column. The final change adds vertical scrolling, retains a bounded lazy trade list, and tests scrolling the action into view before confirming cleanup. The confirmation deletes reviewed events only and preserves pending notifications.
-- Post-merge main CI run `48016118749` and CodeQL `48016118625` both passed on merged SHA `7361a5e9c14f24d54315ea0191bf44c58f111a1e`.
-- PR #160 security/runtime guardrails, PR #156 Native-only runtime retirement and PR #154 large backup round-trip coverage are integrated. PR #150 restore-journal exact-head and post-merge CI passed; physical-device recovery and MT5 lifecycle smoke tests remain open.
+- Canonical main: `8ff40ad2bc72ebb3d16f503eeec041b4838779fa`.
+- PR #170 exact head `d17fcd6d64ec0c9633d6b341eba0fa26e378c686`: Android CI `48026859770`, CodeQL `48026859780`, Dependency Review `48026859775`, docs links `48026859901` and artwork export `48026859782` passed. It adds bilingual Persian/English Settings search, ZWNJ/whitespace normalization, filtered sections and explicit no-result UX.
+- PR #171 exact head `62b0def4038b5fa34dd7af400378d4872396b5f9`: Android CI `48027108656`, CodeQL `48027108768`, Dependency Review `48027108742`, docs links `48027108684` and artwork export `48027108730` passed. It adds Planner/Today RTL and large-font scroll reachability regression coverage; this is automated Compose/Robolectric QA, not physical-device TalkBack QA.
+- PR #165 exact head `f99c0464cb0c9e20842f847a39fefdda4c12d6b4`: Android CI `48027856963`, CodeQL `48027857093`, Dependency Review `48027856935`, docs links `48027857078` and artwork export `48027856966` passed. It adds Room v4→v5 migration/schema v5, nullable account/currency fields, full backup round-trip, explicit MT5 mapping and account/currency-specific financial grouping.
+- Latest post-merge main CI `48028864973` and CodeQL `48028864997` were still running on `8ff40ad2bc72ebb3d16f503eeec041b4838779fa`; recheck these before the next integration.
+- PR #169 latest head `ee0b4e60d64514e7e0e17fac6126118c4405ab85`: baseline workflow `48027875566` successfully rendered, committed and verified the updated onboarding PNG. Exact-head feature CI `48028904846` and CodeQL `48028904852` are running; Dependency Review `48028904876`, documentation links `48028904771` and artwork export `48028904881` passed. Do not mark UX-01 complete until exact-head CI/CodeQL and final visual review pass.
 - No production-signed release, Play Store release or physical-device QA is claimed. Current published preview remains limited Wellness-only unsigned Debug APK.
 
-- Canonical main: `d4e180786e59674705822520a671223f0f770629` (PR #156 merged).
-- PR #156 exact-head Android Debug + Room schema, Kotlin/Java and JavaScript/TypeScript analysis, CodeQL, legacy regression/workflow lint, dependency review, render and local-links passed. It removes the Android WebView Activity/bridge, legacy listener/alarm classes and APK web asset mirror.
-- PR #154 exact-head Android unit tests, lint, Debug APK, Room schema, CodeQL, dependency review, render and local-links passed; it adds a 1,500-trade/300-reminder full backup round-trip regression.
-- Post-merge main Android Debug + Room schema and CodeQL for PR #156 are still running; JavaScript/TypeScript, legacy regression and local-links have passed.
-- PR #157 reviewed-history cleanup exact-head Android build/tests and Kotlin analysis are in progress; render, legacy regression, local-links, JavaScript/TypeScript and dependency review have passed.
-- PR #150 restore-journal exact-head and post-merge main CI passed. Backup migration/corruption/wrong-password/process-death/large-data automation is covered; physical-device recovery and MT5 lifecycle smoke tests remain open.
-- No production-signed release, Play Store release or physical-device QA is claimed. Current published preview remains limited Wellness-only unsigned Debug APK.
 
 ## Root-cause-first failure protocol
 
@@ -500,3 +493,22 @@ PR #103 run [47872132172](https://github.com/kian-irani/trader-apk-project/actio
 - Android CI `48015480817`: 155 tests, 0 failures, 0 errors, 1 skipped; lint and Debug APK successful.
 - Exact-head security/quality checks: CodeQL `48015480571` PASS; Dependency Review `48015480660` PASS; documentation links `48015480763` PASS; render `48015480549` PASS; legacy JS/workflow regression PASS.
 - Post-merge main CI and CodeQL must be verified independently; a PR-head PASS does not substitute for post-merge validation.
+
+
+## PR #170 — searchable Native Settings
+
+- Merged as `92f5cfd4be40f09019442564d88cebdae3b54ba6`; exact head `d17fcd6d64ec0c9633d6b341eba0fa26e378c686`.
+- Android CI `48026859770`, CodeQL `48026859780`, Dependency Review `48026859775`, docs links `48026859901` and artwork `48026859782` passed.
+- Tests cover Persian/English matching, whitespace and ZWNJ normalization, filtering without mutating persisted settings and explicit empty results.
+
+## PR #171 — Planner RTL and large-font reachability
+
+- Merged as `7c23885aa6ed8e1f718435d3470cdef1f287054c`; exact head `62b0def4038b5fa34dd7af400378d4872396b5f9`.
+- Android CI `48027108656`, CodeQL `48027108768`, Dependency Review `48027108742`, docs links `48027108684` and artwork `48027108730` passed.
+- Robolectric Compose tests verify Persian RTL direction, timeline screen-reader announcement semantics and scroll reachability at large font scale. Manual TalkBack and physical-device QA remain outstanding.
+
+## PR #165 — account and P/L currency normalization
+
+- Merged as `8ff40ad2bc72ebb3d16f503eeec041b4838779fa`; exact head `f99c0464cb0c9e20842f847a39fefdda4c12d6b4`.
+- Android CI `48027856963`, CodeQL `48027857093`, Dependency Review `48027856935`, docs links `48027857078` and artwork `48027856966` passed.
+- Room schema v5 is generated from Room/KSP; the additive v4→v5 migration, full backup round-trip, parser/import mapping, manual editor validation, separate account/currency analytics and unknown-currency display protections are covered. Post-merge main CI/CodeQL still need to pass.
