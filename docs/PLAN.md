@@ -113,12 +113,12 @@
   - فایل‌ها: Native Health Connect reader، Domain mapping، Repository و tests.
   - Validation: تست pagination بیش از ۱۰۰ رکورد، DST/offset، duplicate/conflict و revoke.
 
-- [ ] **NATIVE-09.5 — اعتبارسنجی هندسه معاملاتی BUY/SELL**
-  - شاهد Issue #51: فرم Native فعلی optional SL/TP را می‌پذیرد، اما جهت هندسی SL/TP را در مسیر Save enforce نمی‌کند.
-  - Scope: BUY باید SL < Entry < TP و SELL باید TP < Entry < SL را برای مقادیر ارائه‌شده enforce کند؛ فیلدهای خالی optional بمانند.
-  - پذیرش: SL/TP برابر یا در سمت نامعتبر رد شوند؛ open trade بدون Exit/P&L معتبر بماند؛ P/L بدون Exit رد شود؛ هیچ contract/lot precision حدس زده نشود.
-  - فایل‌ها: Domain trade validation، `TradingScreens.kt` و تست‌های Domain/Compose.
-  - Validation: تست هر دو جهت، optional fields، open/closed، مقادیر مرزی و Persian digits.
+- [ ] **NATIVE-09.5 — تأیید UX و پوشش تست اعتبارسنجی معامله**
+  - شاهد Issue #51: یافته قدیمی درباره Java `NativeTradeEntryDialog` به فرم فعلی Kotlin/Compose مربوط نیست. `TradeRecord.init` هم‌اکنون BUY/SELL geometry، مثبت/finite بودن قیمت‌ها و optional بودن SL/TP را enforce می‌کند؛ `TradeRiskCalculatorTest` نیز تست‌های Domain جهت‌دار دارد.
+  - Scope: تست end-to-end مسیر Save در `TradeEditorDialog`؛ خطای Domain باید در UI قابل‌فهم نمایش داده شود و داده نامعتبر ذخیره نشود.
+  - پذیرش: BUY باید SL < Entry و TP > Entry را برای فیلدهای واردشده رعایت کند؛ SELL برعکس؛ SL/TP خالی مجاز؛ معامله باز بدون Exit/P&L معتبر؛ P/L بدون Exit رد شود؛ هیچ lot/contract precision حدس زده نشود.
+  - فایل‌ها: `TradingScreens.kt` و تست‌های Compose/Domain فقط در صورت نیاز.
+  - Validation: تست Compose برای invalid BUY/SELL، error feedback، عدم فراخوانی onSave، optional fields و open/closed trade؛ از تکرار validator موجود در UI پرهیز شود.
 
 - [ ] **NATIVE-10.6 — مدیریت شکست ذخیره‌سازی و ظرفیت صف MT5**
   - شاهد Issue #49: allowlist دقیق، consent coordinator، digest dedupe و Room inbox پیاده‌سازی شده‌اند؛ رفتار queue-full/storage failure و Device reconnect هنوز باید اثبات شود.
