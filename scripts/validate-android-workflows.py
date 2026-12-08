@@ -13,6 +13,7 @@ WORKFLOWS = (
     ".github/workflows/codeql.yml",
     ".github/workflows/build.yml",
     ".github/workflows/phase-preview-release.yml",
+    ".github/workflows/release.yml",
     ".github/workflows/screenshot-record.yml",
     ".github/workflows/screenshot-baseline-commit.yml",
 )
@@ -25,6 +26,7 @@ LEGACY_WORKFLOWS = (
     ".github/workflows/ci.yml",
     ".github/workflows/build.yml",
     ".github/workflows/phase-preview-release.yml",
+    ".github/workflows/release.yml",
 )
 LEGACY_SCRIPTS = (
     "bash scripts/check-legacy-js-syntax.sh",
@@ -73,11 +75,26 @@ def main() -> None:
         if VERIFY_FLAG not in content:
             fail(f"{relative} must verify committed Roborazzi screenshot baselines")
 
+    release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+    if "v*-preview.*" not in release or r"^v[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+$" not in release:
+        fail("Native Debug release must accept only versioned vX.Y.Z-preview.N tags")
+    if "--prerelease" not in release or '--target "$GITHUB_SHA"' not in release:
+        fail("Native Debug release must publish a prerelease tied to the exact tagged source SHA")
+    for required_check in (
+        "Android Debug + Room schema",
+        "Legacy JS regression + workflow lint",
+        "Analyze java-kotlin",
+        "Analyze javascript-typescript",
+        "local-links",
+    ):
+        if required_check not in release:
+            fail(f"Native Debug release must require the current-main check: {required_check}")
+
     subprocess.run(
         [sys.executable, str(ROOT / "scripts/validate-native-architecture.py")],
         check=True,
     )
-    print("OK: Android workflows share the pinned Wrapper, SDK 36, Room preflight, legacy tests, screenshot verification and Native architecture gates")
+    print("OK: Android workflows share the pinned Wrapper, SDK 36, Room preflight, legacy tests, screenshot verification, Native architecture gates and preview-only release tags")
 
 
 if __name__ == "__main__":
