@@ -102,3 +102,11 @@
 ### اصلاح یافته Issue #51 پس از بررسی مستقیم سورس
 
 بازبینی `app/src/main/java/ir/trader/journal/domain/model/Models.kt` نشان داد `TradeRecord.init` از قبل قیمت‌های مثبت/finite و هندسه BUY/SELL را enforce می‌کند؛ `TradeRiskCalculatorTest` نیز تست‌های Domain برای هر دو جهت دارد. بنابراین توصیف قبلی Issue #51 که آن را نقص واقعی منطق Domain معرفی می‌کرد، از Legacy form به ارث رسیده و برای Native نادرست بود. Issue و Plan اصلاح شدند تا فقط Compose-level error feedback، عدم فراخوانی onSave و optional/open-trade UX را پوشش دهند. از افزودن validator تکراری خودداری شد.
+
+## Follow-up نهایی انتشار Native Preview
+
+- PR #181 شامل `.github/workflows/release.yml`، `scripts/validate-android-workflows.py` و قالب Release Notes بود و با شش Check موفق ادغام شد.
+- Merge SHA: `3b006eea20df654e5209beb713e7d733c762ede0`.
+- Post-merge main Android CI `48051405629`, CodeQL `48051405663` و Documentation Link Check `48051405493` همگی PASS شدند.
+- PR #179 به‌دلیل تکراری/قدیمی بودن پس از انتقال تغییرات به PR #181 بسته شد.
+- PR #180 شاخه مستندات قدیمی بر مبنای main قبل از PR #178 بود؛ محتوای آن روی شاخه تازه از main جدید بازسازی می‌شود و PR قدیمی بسته خواهد شد.
