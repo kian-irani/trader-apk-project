@@ -279,7 +279,8 @@ fun TradingScreen(
                     verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
                 ) {
                     Text("رویداد ${notification.symbol} با قیمت ${formatTradePrice(notification.price)}")
-                    Text("اعلان متعلق به حساب MT5 ••••${notification.accountTicket.takeLast(4)} است. معاملات متصل به حساب دیگر نمایش داده نمی‌شوند.")
+                    Text("حساب MT5: ${notification.accountTicket} • تیکت مرجع: ${notification.referenceTicket}")
+                    Text("معاملات متصل به حساب دیگر نمایش داده نمی‌شوند؛ معاملات دستی/قدیمی بدون پیوند حساب فقط با انتخاب صریح شما قابل بررسی‌اند.")
                     if (candidates.isEmpty()) {
                         Text("معامله باز سازگار با نماد، حساب، زمان و حجم کامل پیدا نشد. رویداد را در صف نگه دارید یا اطلاعات معامله را بررسی کنید.")
                     } else {
