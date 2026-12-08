@@ -61,6 +61,8 @@ class FullAppBackupRepositoryTest {
             assertEquals(listOf(sampleTrade()), database.tradeRecordDao().observeAll().first())
             assertEquals(listOf(reminder), reminders.observeReminders().first())
             assertEquals(1, reminders.observeLogs().first().size)
+            assertTrue(!reminders.hasPendingFullAppRestore())
+            assertTrue(journalStore.read() == null)
         }
     }
 
@@ -158,6 +160,27 @@ class FullAppBackupRepositoryTest {
             assertTrue(reminders.observeLogs().first().isEmpty())
             assertTrue(!reminders.hasPendingFullAppRestore())
             assertTrue(journalStore.read() == null)
+        }
+    }
+
+    @Test
+    fun pendingMarkerWithoutJournalFailsClosedAndKeepsMarker() = runBlocking {
+        withRepositories { database, reminders, _, _ ->
+            reminders.restoreBackupSnapshot(
+                ReminderBackupSnapshot(emptyList(), emptyList()),
+                markRestorePending = true,
+            )
+            val repository = FullAppBackupRepository(
+                FullAppRoomBackupRepository(database),
+                reminders,
+                EncryptedFileFullAppRestoreJournalStore(
+                    File.createTempFile("missing-restore-journal", ".bin"),
+                    TestJournalCipher(),
+                ),
+            )
+
+            assertTrue(runCatching { repository.recoverPendingRestore() }.isFailure)
+            assertTrue(reminders.hasPendingFullAppRestore())
         }
     }
 
