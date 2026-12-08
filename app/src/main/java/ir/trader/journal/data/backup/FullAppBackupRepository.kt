@@ -1,23 +1,11 @@
 package ir.trader.journal.data.backup
 
 import ir.trader.journal.data.repository.DataStoreReminderRepository
+import ir.trader.journal.domain.model.FullAppBackupRestorePreview
+import ir.trader.journal.domain.model.FullAppBackupRestoreResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
-
-data class FullAppBackupRestorePreview(
-    val schemaVersion: Int,
-    val exportedAtEpochMillis: Long,
-    val roomTableCounts: Map<String, Int>,
-    val reminderCount: Int,
-    val reminderLogCount: Int,
-)
-
-data class FullAppBackupRestoreResult(
-    val restoredTableCounts: Map<String, Int>,
-    val restoredReminderCount: Int,
-    val restoredReminderLogCount: Int,
-)
 
 class FullAppBackupRestoreException(
     message: String,
