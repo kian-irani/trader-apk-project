@@ -56,7 +56,7 @@ fun TradingReportsScreen(
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text("گزارش عملکرد معاملات", style = MaterialTheme.typography.headlineSmall)
                 Text(
                     "هر حساب و ارز در گروه مستقل گزارش می‌شود؛ حساب یا ارز نامشخص جدا می‌ماند و هیچ تبدیل یا جمع بین‌ارزی انجام نمی‌شود.",
@@ -81,7 +81,7 @@ fun TradingReportsScreen(
         } else if (scopedTrades.isEmpty()) {
             item {
                 Card {
-                    Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                         Text("داده‌ای برای این بازه وجود ندارد", style = MaterialTheme.typography.titleMedium)
                         Text("ابتدا معاملات را در بخش ترید ثبت کنید.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -97,9 +97,9 @@ fun TradingReportsScreen(
                 val symbolRows = scoredClosed.groupBy { it.symbol }
                     .mapValues { (_, rows) -> rows.sumOf { it.profitLoss ?: 0.0 } }
                     .toList().sortedByDescending { it.second }
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
                     Card {
-                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                        Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             Text(
                                 "حساب: ${group.accountAlias ?: "مشخص‌نشده"}",
                                 style = MaterialTheme.typography.titleMedium,
@@ -143,7 +143,7 @@ fun TradingReportsScreen(
                         }
                     }
                     Card {
-                        Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                             Text("ریسک و بازده", style = MaterialTheme.typography.titleMedium)
                             ReportValue(
                                 "حداکثر افت سرمایه مطلق",
@@ -190,7 +190,7 @@ private fun MetricCard(
     valueTag: String? = null,
 ) {
     Card(modifier) {
-        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
             Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
                 value,
