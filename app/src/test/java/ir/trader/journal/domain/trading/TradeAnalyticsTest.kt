@@ -63,14 +63,16 @@ class TradeAnalyticsTest {
             trade("usd-loss", -20.0, closedAt = 20L, accountAlias = "monta primary", currency = "USD"),
             trade("eur-win", 50.0, closedAt = 30L, accountAlias = "Monta Primary", currency = "EUR"),
             trade("unknown-currency", 900.0, closedAt = 40L, accountAlias = "Monta Primary", currency = null),
+            trade("other-account", 7.0, closedAt = 50L, accountAlias = "Other Account", currency = "USD"),
         )
 
         val groups = TradeAnalytics.groupByAccountAndCurrency(trades)
 
-        assertEquals(3, groups.size)
+        assertEquals(4, groups.size)
         assertEquals(80.0, groups.single { it.profitCurrencyCode == "USD" }.summary.netProfit, 0.000001)
         assertEquals(50.0, groups.single { it.profitCurrencyCode == "EUR" }.summary.netProfit, 0.000001)
         assertEquals(900.0, groups.single { it.profitCurrencyCode == null }.summary.netProfit, 0.000001)
+        assertEquals(7.0, groups.single { it.accountAlias == "Other Account" }.summary.netProfit, 0.000001)
         assertTrue(runCatching { TradeAnalytics.summarize(trades) }.isFailure)
     }
 
