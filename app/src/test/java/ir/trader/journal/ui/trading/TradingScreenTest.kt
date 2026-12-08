@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
@@ -34,6 +35,29 @@ class TradingScreenTest {
         }
         compose.onNodeWithText("هنوز معامله‌ای ثبت نشده است.").fetchSemanticsNode()
         compose.onNodeWithTag("trade_add").fetchSemanticsNode()
+    }
+
+    @Test fun mt5QueueWarningIsVisibleAndDismissible() {
+        var dismissed = false
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = emptyList(),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    mt5CaptureWarning = Mt5CaptureWarning.QUEUE_FULL,
+                    onDismissMt5CaptureWarning = { dismissed = true },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("mt5_capture_warning").assertIsDisplayed()
+        compose.onNodeWithTag("mt5_capture_warning_dismiss")
+            .assertIsDisplayed()
+            .performClick()
+        compose.runOnIdle { assertTrue(dismissed) }
     }
 
     @Test fun tradeSummaryShowsCalculatedRiskAndRMultiple() {
