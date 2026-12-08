@@ -1,6 +1,6 @@
 ## Current validation state — 2026-12-08
 
-- Canonical main: `711db3e3ea558968148599fd67ec5d68687c6156` (PR #156 merged).
+- Canonical main: `d4e180786e59674705822520a671223f0f770629` (PR #156 merged).
 - PR #156 exact-head Android Debug + Room schema, Kotlin/Java and JavaScript/TypeScript analysis, CodeQL, legacy regression/workflow lint, dependency review, render and local-links passed. It removes the Android WebView Activity/bridge, legacy listener/alarm classes and APK web asset mirror.
 - PR #154 exact-head Android unit tests, lint, Debug APK, Room schema, CodeQL, dependency review, render and local-links passed; it adds a 1,500-trade/300-reminder full backup round-trip regression.
 - Post-merge main Android Debug + Room schema and CodeQL for PR #156 are still running; JavaScript/TypeScript, legacy regression and local-links have passed.
