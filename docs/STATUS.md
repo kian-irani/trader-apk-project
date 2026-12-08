@@ -4,7 +4,7 @@
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
 > آخرین main: `c608239767290d195f61d1f65770e1239f12f0cc` (PR #201 ادغام شد؛ post-merge CI در حال اجراست)  
-> آخرین SHA کد Native با CI کامل PASS: `b8f77b911e853a5285872aca42483b8421298509`
+> آخرین SHA کد Native با CI کامل PASS پیش از PR #201: `b8f77b911e853a5285872aca42483b8421298509`; PR #201 exact-head CI PASS است و post-merge CI روی main جدید در حال اجراست.
 
 ## خلاصه اجرایی
 
@@ -77,10 +77,8 @@ SHA کد Native تأییدشده پیشین: `b8f77b911e853a5285872aca42483b8421
 
 ### PRهای باز
 
-- [#198](https://github.com/kian-irani/trader-apk-project/pull/198) — مستندات وضعیت پس از ادغام PR #196؛ شاخه قبلی به‌روزرسانی‌اش متوقف شد و PR جایگزین از main جدید ساخته می‌شود.
-- [#199](https://github.com/kian-irani/trader-apk-project/pull/199) — جلوگیری از overwrite شدن ویرایش‌های دستی در import مجدد Health Connect؛ ادغام شد.
 - [#197](https://github.com/kian-irani/trader-apk-project/pull/197) بسته و superseded شد؛ نباید ادغام شود.
-- PR #195، #196 و #199 ادغام شدند و دیگر PR باز محسوب نمی‌شوند.
+- PR #195، #196، #199 و #201 ادغام شدند و دیگر PR باز محسوب نمی‌شوند.
 - PR #192 بسته شد چون پس از merge شدن PR #191 شاخه‌اش stale شد؛ همان تغییر تستی بدون تغییر در PR #193 منتقل و ادغام شد.
 - ۱۱ مورد Dependabot از #78 تا #88 هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
 
