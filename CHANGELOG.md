@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — UX-02.1 Registry-backed module persistence
+
+- Switched `AppSettings` and DataStore defaults to `AppModuleRegistry.defaults`, removing duplicated module-default lists.
+- Resolve transitive prerequisites before updating the DataStore module set; reject unknown IDs before any preference mutation so invalid updates cannot partially persist.
+- Added repository regression tests for default parity, prerequisite resolution and atomic rejection. Full module-picker UI, dependent visibility and physical-device acceptance remain separate.
+
 ## Unreleased — UX-01 shared Native spacing tokens
 
 - Replaced repeated 4/8/12/16/20/24/32dp layout gaps and content insets with the existing `TraderSpacing` tokens across Planner, Life, Personal, Wellness, Trading, Dashboard timeline, Onboarding/Settings and Reports Compose screens.
