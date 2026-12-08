@@ -45,7 +45,7 @@ The product is designed to help users manage the whole day—not just trading se
 
 <blockquote>
 <strong>Project state — 8 December 2026</strong><br>
-NATIVE-01 through NATIVE-09 are integrated. NATIVE-10 includes opt-in MT5 notification capture, independent Android/in-app consent, a Room review inbox, explicit user-confirmed open/close trade import and bounded history. A confirmed clear-reviewed-history action is in PR #157 with Android CI in progress; physical-device listener lifecycle and MT5 format QA remain open. NATIVE-11 full-app Room + DataStore backup/restore is integrated: passphrase-encrypted export, SAF import/export, restore preview/confirmation, Settings entry and AtomicFile-backed rollback after process death. Automated migration, corrupted/truncated file, wrong-password, process-death and large-data tests (1,500 trades + 300 reminders) are covered; physical-device recovery QA remains open. NATIVE-12 Trading, Life, Wellness and Finance reports are integrated; account/currency normalization and final QA remain open. NATIVE-13 security hardening is in progress. PR #156 removed the Android WebView Activity, JavaScript bridge, legacy listener/alarm classes and web asset mirror; device smoke and parity QA remain open. UX-00…UX-07 are partially integrated, not complete. The published Native preview remains a limited Wellness-only unsigned Debug APK, not a full-product or production-signed release.
+The Android application is Native-only (Kotlin/Jetpack Compose). NATIVE-01…09 are integrated. NATIVE-10 provides an opt-in MT5 notification listener with independent Android and in-app consent, a local Room review inbox, structured-only persistence, deduplication and explicit user-confirmed trade import; physical-device lifecycle and real-notification QA remain open. NATIVE-11 full Room + DataStore backup/restore, encryption, SAF and recovery are implemented with automated migration/corruption/process-death/large-data coverage; physical-device recovery QA remains open. NATIVE-12 Life, Trading, Wellness and Finance reports are integrated; final correctness and UX review remain. NATIVE-13 and UX-00…UX-07 are not complete. PR #156 removed WebView, JavaScript bridge and web assets from Android runtime. The limited published Native preview is Wellness-only and unsigned; it is not the complete product.
 </blockquote>
 
 ## What is already in the Native app?
@@ -90,7 +90,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | NATIVE-11 | Unified encrypted Room + DataStore backup/restore orchestration | Integrated with automated migration/corruption/process-death/large-data tests; physical-device recovery QA remains |
 | NATIVE-12 | Life, trading, risk and behavior analytics/reports | Trading, life, wellness and finance reports integrated; account/currency normalization and QA remain |
 | NATIVE-13 | Security, accessibility, performance and quality assurance | Security guardrails integrated; full accessibility/performance/device audit remains |
-| NATIVE-14 | Remove legacy WebView/runtime assets after Native feature parity | WebView Activity/bridge and APK web assets removed in PR #156; device smoke and parity QA remain |
+| NATIVE-14 | Native parity and legacy retirement audit | WebView/JS bridge and web asset mirror already removed from Android runtime; final dependency and physical-device smoke audit remains |
 | NATIVE-15 | Native release candidate, final validation and preview release | Planned |
 
 **Important trading boundary:** monetary position sizing remains disabled until the user supplies valid account and instrument contract metadata. The MT5 integration is intended to read supported notifications only. The app must never request broker passwords or place, modify or close orders.
@@ -220,7 +220,7 @@ Before Native activation, the project requires explicit Notification Access cons
 
 - Local-first storage with Room and DataStore; no backend account or cloud sync in the current Native MVP.
 - Optional Health Connect sleep import is read-only and permission-based.
-- MT5 NotificationListener is disabled until the safe opt-in pipeline is complete.
+- MT5 notification capture requires both Android Notification Access and explicit in-app consent; only structured events are retained locally.
 - No broker passwords, order placement or automatic position management.
 - Read [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
 
