@@ -94,7 +94,7 @@ class Mt5NotificationImportRepositoryTest {
     }
 
     @Test
-    fun closeImportRejectsConflictingExplicitCurrencyWithoutMutatingEitherRecord() = runBlocking {
+    fun closeImportPreservesTradeCurrencyAndSkipsConflictingNotificationPnl() = runBlocking {
         val database = newDatabase()
         try {
             database.mt5NotificationInboxDao().insertIfNew(
@@ -104,9 +104,13 @@ class Mt5NotificationImportRepositoryTest {
             database.tradeRecordDao().upsert(original)
             val repository = Mt5NotificationImportRepository(database)
 
-            assertFalse(repository.applyAsCloseToExistingTrade("currency-mismatch", original.id))
-            assertEquals(original, database.tradeRecordDao().getById(original.id))
-            assertEquals(1, database.mt5NotificationInboxDao().observePending().first().size)
+            assertTrue(repository.applyAsCloseToExistingTrade("currency-mismatch", original.id))
+            val closed = database.tradeRecordDao().getById(original.id)!!
+            assertEquals(2_650.5, closed.exitPrice!!, 0.0)
+            assertNull(closed.profitLoss)
+            assertEquals("EUR", closed.profitCurrencyCode)
+            assertTrue(closed.notes.orEmpty().contains("P/L not imported"))
+            assertTrue(database.mt5NotificationInboxDao().observePending().first().isEmpty())
         } finally {
             database.close()
         }
