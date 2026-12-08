@@ -49,6 +49,7 @@ import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.domain.model.CalendarEvent
 import ir.trader.journal.domain.model.FinanceTransaction
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.ui.onboarding.OnboardingScreen
 import ir.trader.journal.ui.onboarding.SettingsScreen
@@ -146,6 +147,8 @@ fun AppNavigation(container: TraderAppContainer) {
     val mt5Pending by mt5PendingFlow.collectAsState(initial = emptyList())
     val mt5RecentFlow = remember(container) { container.mt5NotificationInboxRepository.observeRecent(100) }
     val mt5Recent by mt5RecentFlow.collectAsState(initial = emptyList())
+    val mt5CaptureWarningFlow = remember(container) { container.mt5CaptureStatusRepository.warning }
+    val mt5CaptureWarning by mt5CaptureWarningFlow.collectAsState(initial = null as Mt5CaptureWarning?)
     val currentMinuteOfDay = LocalTime.now(zoneId).toSecondOfDay() / 60
 
     LaunchedEffect(settings.hasCompletedOnboarding, settings.enabledModules, current) {
@@ -344,6 +347,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     trades = trades.orEmpty(),
                     pendingNotifications = mt5Pending,
                     recentReviewedNotifications = mt5Recent.filter { it.reviewed },
+                    mt5CaptureWarning = mt5CaptureWarning,
                     primarySymbol = settings.primarySymbol,
                     isLoading = trades == null,
                     onSaveTrade = { trade -> scope.launch { container.tradeRepository.saveTrade(trade) } },
@@ -354,6 +358,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     onImportAsOpenTrade = { id -> scope.launch { container.mt5NotificationImportRepository.importAsNewOpenTrade(id) } },
                     onImportAsCloseTrade = { id, tradeId -> scope.launch { container.mt5NotificationImportRepository.applyAsCloseToExistingTrade(id, tradeId) } },
                     onClearReviewedHistory = { scope.launch { container.mt5NotificationInboxRepository.clearReviewedHistory() } },
+                    onDismissMt5CaptureWarning = { scope.launch { container.mt5CaptureStatusRepository.clearWarning() } },
                 )
             }
             composable(AppDestination.REPORTS.route) {
