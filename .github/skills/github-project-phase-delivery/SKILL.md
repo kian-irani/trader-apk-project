@@ -23,7 +23,7 @@ When references disagree, do not choose silently. Inspect source and current CI,
 2. Inspect relevant open PRs, exact head SHA, changed files, reviews and required Actions checks.
 3. Inspect latest relevant Actions runs, jobs, failed steps and logs. A run for an older SHA is not evidence for the current head.
 4. Read AGENTS.md, this Skill, and docs/PLAN.md from its opening rules through the latest handoff.
-5. Read relevant sections of MASTER_ROADMAP.md, PROJECT_STATUS.md, FEATURES.md, ARCHITECTURE.md and BUILD_AND_TEST.md; read full documents when task scope requires it.
+5. Read relevant sections of MASTER_ROADMAP.md, STATUS.md, FEATURES.md, ARCHITECTURE.md and BUILD_AND_TEST.md; read full documents when task scope requires it.
 6. Discover actual repository Skills/instructions from the tree: .github/skills/**/SKILL.md and .github/instructions/**. Read relevant Skills in full. Update .github/skills/README.md when inventory changes.
 7. Select the first actionable Plan task. If missing, add a stable task ID, priority, scope, acceptance criteria, affected paths, dependencies and validation before implementation.
 8. Inspect relevant source, callers, persistence, backup/migration paths and tests before editing.
