@@ -8,7 +8,7 @@ import ir.trader.journal.data.repository.Mt5NotificationInboxRepository
 import ir.trader.journal.data.settings.AppSettingsRepository
 import ir.trader.journal.domain.trading.Mt5NotificationParser
 import ir.trader.journal.domain.trading.Mt5NotificationCapturePolicy
-import ir.trader.journal.ui.onboarding.NotificationListenerAccess
+import ir.trader.journal.platform.NotificationListenerAccess
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import kotlinx.coroutines.CancellationException
