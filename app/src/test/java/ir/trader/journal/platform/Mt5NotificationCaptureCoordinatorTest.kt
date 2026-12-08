@@ -162,7 +162,7 @@ class Mt5NotificationCaptureCoordinatorTest {
     }
 
     @Test
-    fun reconnectReplayProducesTheSameDeduplicationKeyAndPersistsOnlyOnce() = runBlocking {
+    fun reconnectReplayAfterLongDelayProducesTheSameDeduplicationKeyAndPersistsOnlyOnce() = runBlocking {
         val persistedKeys = linkedSetOf<String>()
         val persistedEvents = mutableListOf<Mt5NotificationEvent>()
         var persistenceAttempts = 0
@@ -189,7 +189,7 @@ class Mt5NotificationCaptureCoordinatorTest {
         val replay = coordinator.capture(
             sourcePackage,
             "android-notification-key",
-            capturedAt + 50L,
+            capturedAt + 24L * 60L * 60L * 1000L,
             notificationPayload = { payload(rawTradeNotification) },
         )
 

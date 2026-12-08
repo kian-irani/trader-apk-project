@@ -5,7 +5,7 @@
 
 ## وضعیت تحویل در main — 2026-12-08
 
-آخرین main: `c608239767290d195f61d1f65770e1239f12f0cc` (PR #201 ادغام شده؛ post-merge CI در حال اجراست). آخرین SHA کد Native با CI کامل PASS پیش از PR #201: `b8f77b911e853a5285872aca42483b8421298509`. PR #201 روی exact head تمام Checkها را پاس کرد و structured Health Connect provenance، Room migration 5→6 و backup schema v3 را اضافه کرد؛ Device QA واقعی همچنان باز است. PR #186 صف MT5 را در برابر حذف ناخواستهٔ رویدادهای Pending مقاوم کرد؛ Android CI و CodeQL روی هر دو SHA موفق‌اند. موارد reconnect/replay و Device QA همچنان Gate باز هستند. جزئیات اجرایی در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
+آخرین main: `6be49fd813b2a704e028c71b0322c36ebb27d27a` (PR #195 و #196 ادغام شده‌اند؛ CI پس از merge در حال اجراست). آخرین SHA کد Native با CI کامل PASS پیش از PR #196: `b8f77b911e853a5285872aca42483b8421298509`. PR #186 صف MT5 را در برابر حذف ناخواستهٔ رویدادهای Pending مقاوم کرد؛ Android CI و CodeQL روی هر دو SHA موفق‌اند. موارد reconnect/replay و Device QA همچنان Gate باز هستند. جزئیات اجرایی در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
 
 ## 1. تعریف محصول و تصمیم پلتفرم
 
@@ -44,7 +44,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 - Room و DataStore
 - Coroutines/Flow و معماری Presentation/Domain/Data
 - JDK 17، Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin 2.3.0 و Android SDK 36 طبق وضعیت Toolchain فعلی ثبت‌شده در CI/ADR.
-- Room schema فعلی v6 (PR #201؛ migration 5→6)؛ Migrationهای قبلی باید از زنجیره واقعی بررسی شوند، نه از Snapshotهای قدیمی Roadmap.
+- Room schema فعلی v5؛ Migrationهای قبلی باید از زنجیره واقعی بررسی شوند، نه از Snapshotهای قدیمی Roadmap.
 
 نسخه Toolchain تنها پس از بررسی سازگاری Kotlin/Compose/AGP/Gradle/JDK و CI تغییر می‌کند. PRهای Major Dependabot به‌صورت گروهی Merge نمی‌شوند.
 
@@ -93,7 +93,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 
 ### PHASE C — Life Core
 **شناسه:** NATIVE-05/06/07/08 و UX-04/06  
-**وضعیت:** قابلیت‌های پایه Native ادغام‌شده؛ Health Connect pagination در PR #196 و structured provenance در PR #201 ادغام شده‌اند؛ Device QA و پذیرش UX باز  
+**وضعیت:** قابلیت‌های پایه Native ادغام‌شده؛ Health Connect import اولیه موجود است؛ pagination در PR #196 و Device QA باز است؛ پذیرش UX و دستگاه باز  
 خروجی: Today، Planner، Calendar، Checklist، Routine، ثبت خواب Health Connect و رکوردهای محلی، Habits، Wellness، Focus، Tasks، Events و Finance؛ Health Connect import فقط پس از تکمیل NATIVE-06.5.  
 خروج: چرخه کامل برنامه‌ریزی/یادآوری/اقدام/ثبت، persistence، timezone، backup و UX بدون placeholder.
 

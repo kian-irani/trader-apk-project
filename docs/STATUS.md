@@ -1,16 +1,16 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-  > آخرین بازبینی: 2026-12-08 (PR #201 ادغام شد؛ CI پس از merge در حال اجرا)  
+  > آخرین بازبینی: 2026-12-08 (PR #196 ادغام شده؛ CI دقیق PRهای #198 و #199 موفق)  
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
-> آخرین main: `c608239767290d195f61d1f65770e1239f12f0cc` (PR #201 ادغام شد؛ post-merge CI در حال اجراست)  
-> آخرین SHA کد Native با CI کامل PASS پیش از PR #201: `b8f77b911e853a5285872aca42483b8421298509`; PR #201 exact-head CI PASS است و post-merge CI روی main جدید در حال اجراست.
+> آخرین main: `6be49fd813b2a704e028c71b0322c36ebb27d27a` (PR #195 و #196 ادغام شدند؛ post-merge CI در حال اجراست)  
+> آخرین SHA کد Native با CI کامل PASS: `b8f77b911e853a5285872aca42483b8421298509`
 
 ## خلاصه اجرایی
 
 پروژه یک اپلیکیشن جامع **Native Android** با Kotlin و Jetpack Compose است. WebView و JavaScript Bridge جزو Runtime نیستند و هیچ قابلیت جدیدی روی WebView/HTML/JS/PWA ساخته نمی‌شود. Life Planner هسته محصول است؛ Trading و MT5 ماژول‌های مکمل هستند.
 
-- NATIVE-01 تا NATIVE-09 در main ادغام شده‌اند؛ NATIVE-06.5 اکنون provenance ساختاریافته Health Connect را نیز در PR #201 دریافت کرده است.
+- NATIVE-01 تا NATIVE-09 در main ادغام شده‌اند.
 - NATIVE-10 تا NATIVE-12 پیاده‌سازی شده‌اند؛ QA واقعی دستگاه و پذیرش‌های نهایی باز هستند.
 - NATIVE-13 و UX-00…UX-07 هنوز در وضعیت Partial هستند.
 - NATIVE-14: Native entry point، نبود WebView/JS bridge در سورس اجرایی و خارج‌کردن assetهای Legacy از APK با Gradle و CI guard تأیید شده؛ smoke/device QA و ممیزی باقیمانده‌های Legacy هنوز باز است.
@@ -23,9 +23,9 @@
 | NATIVE-01 | Done | ADR-0001 و تصمیم معماری Native |
 | NATIVE-02 | Done | Kotlin/Compose shell و Design foundation |
 | NATIVE-03 | Integrated; UX/device QA open | Onboarding، Settings و Permission Center |
-| NATIVE-04 | Done | Domain، Room، DataStore و Repository؛ Schema v6 (migration 5→6 در PR #201) |
+| NATIVE-04 | Done | Domain، Room، DataStore و Repository؛ Schema v5 |
 | NATIVE-05 | Integrated; UX/device QA open | Today، Planner، Calendar و Checklist |
-| NATIVE-06 | Pagination + structured provenance integrated; device QA open | PR #196 pagination و PR #201 source record ID، provider package و start/end zone offsets را با Room migration 5→6 و backup schema v3 اضافه کردند؛ Device QA واقعی باز است |
+| NATIVE-06 | Pagination integrated; provenance/device QA open | PR #196 reader صفحه‌بندی‌شده را ادغام کرد؛ ۱۲۵ رکورد در چند صفحه، token تکراری، dedupe و offsets خالی تست شده‌اند. ذخیره ساختاریافته provenance/offset و Device QA باز است |
 | NATIVE-07 | Integrated; UX/device QA open | Workout، hydration، optional nutrition و focus |
 | NATIVE-08 | Integrated; UX/device QA open | Tasks، Events و Finance |
 | NATIVE-09 | Integrated; UX acceptance open | Manual trade journal، CRUD، checklist و R metrics |
@@ -42,17 +42,19 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 ## CI — آخرین شواهد واقعی main
 
-آخرین main: `c608239767290d195f61d1f65770e1239f12f0cc` (PR #201 ادغام شد).  
-آخرین SHA کد Native با CI کامل PASS پیش از PR #201: `b8f77b911e853a5285872aca42483b8421298509`.  
-PR #201 روی exact head `afa9fd4d323cbf435c43fd2d6b96061a50077ab8` تمام Checkهای خود را PASS کرد؛ Android Debug + Room schema، unit tests، lint، assembleDebug، Legacy regression/workflow lint، CodeQL، Dependency Review، Documentation link check و Artwork export موفق بودند.
+آخرین main: `6be49fd813b2a704e028c71b0322c36ebb27d27a` (PR #195 و #196؛ post-merge CI در حال اجرا)  
+SHA کد Native تأییدشده پیشین: `b8f77b911e853a5285872aca42483b8421298509`
 
-| Workflow پس از merge #201 | Run | وضعیت در آخرین بررسی | SHA |
+| Workflow | Run | نتیجه | پوشش مشاهده‌شده |
 |---|---:|---|---|
-| Android CI | [48114507064](https://github.com/kian-irani/trader-apk-project/actions/runs/48114507064) | In progress | `c608239` |
-| CodeQL Security Analysis | [48114507164](https://github.com/kian-irani/trader-apk-project/actions/runs/48114507164) | In progress | `c608239` |
-| Safe topic branch cleanup | [48114507042](https://github.com/kian-irani/trader-apk-project/actions/runs/48114507042) | In progress | `c608239` |
+| Android CI | [48079356351](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356351) | PASS | Android Debug + Room schema، unit tests، Android lint، assembleDebug و Legacy regression/workflow lint روی SHA `95de29d` |
+| CodeQL | [48079356369](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356369) | PASS | تحلیل Java/Kotlin و JavaScript/TypeScript روی SHA `95de29d` |
+| Documentation link check | [48079356452](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356452) | PASS | لینک‌های مستندات روی SHA `95de29d` |
+| Safe topic branch cleanup | [48079356334](https://github.com/kian-irani/trader-apk-project/actions/runs/48079356334) | PASS | پاک‌سازی امن پس از push به main روی SHA `95de29d` |
 
-نتیجه نهایی post-merge هنوز ثبت نشده است؛ PASS بودن PR head جایگزین بررسی CI روی merge SHA نیست. پس از تکمیل Runها، همین جدول باید با نتیجه واقعی به‌روزرسانی شود.
+**CI پس از PR #196:** روی main SHA `6be49fd813b2a704e028c71b0322c36ebb27d27a`، Android Debug + Room schema، تحلیل Java/Kotlin، تحلیل JavaScript/TypeScript، Legacy regression/workflow lint و safe topic branch cleanup در آخرین بررسی در حال اجرا بودند؛ نتیجه نهایی هنوز ثبت نشده است.
+
+در Android CI روی SHA کد `b8f77b9` و سپس main مستنداتی `95de29d`، validate Room، Native privacy، Native-only runtime، Native security/quality، unit tests، Android lint، assembleDebug و Legacy regression/workflow lint موفق بوده‌اند. هر دو Job CodeQL روی هر دو SHA موفق‌اند. Checkهای PR #186 روی head `58f4ac7111e9bdee25feb59c58a74200cfb71c16` شامل Dependency Review، Documentation link check و Artwork export نیز موفق بوده‌اند (Runs: [48076907055](https://github.com/kian-irani/trader-apk-project/actions/runs/48076907055)، [48076906903](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906903)، [48076906782](https://github.com/kian-irani/trader-apk-project/actions/runs/48076906782)).
 
 این شواهد فقط SHA اعلام‌شده را پوشش می‌دهند؛ هر تغییر جدید باید روی exact head خودش اعتبارسنجی شود.
 
@@ -72,12 +74,13 @@ PR #201 روی exact head `afa9fd4d323cbf435c43fd2d6b96061a50077ab8` تمام Ch
 | [#191](https://github.com/kian-irani/trader-apk-project/pull/191) | Locale-aware RTL/LTR root layout | Merged؛ exact-head Android CI و CodeQL PASS؛ localization کامل و Device QA باز است |
 | [#193](https://github.com/kian-irani/trader-apk-project/pull/193) | MT5 pending inbox validation tests | Merged؛ دو regression test برای capture key/timestamp و invalid review mutation؛ exact-head Android CI و CodeQL PASS |
 | [#195](https://github.com/kian-irani/trader-apk-project/pull/195) | Reconcile PLAN/ROADMAP/STATUS with main | Merged با SHA `a392d6a`؛ اصلاح یافته Health Connect و ثبت شواهد واقعی |
-| [#201](https://github.com/kian-irani/trader-apk-project/pull/201) | Persist Health Connect sleep provenance | Merged با SHA `c608239`؛ Room migration 5→6، schema v6 و backup schema v3؛ Device QA باز |
 
 ### PRهای باز
 
+- [#198](https://github.com/kian-irani/trader-apk-project/pull/198) — مستندات وضعیت پس از ادغام PR #196؛ شاخه قبلی به‌روزرسانی‌اش متوقف شد و PR جایگزین از main جدید ساخته می‌شود.
+- [#199](https://github.com/kian-irani/trader-apk-project/pull/199) — جلوگیری از overwrite شدن ویرایش‌های دستی در import مجدد Health Connect؛ ادغام شد.
 - [#197](https://github.com/kian-irani/trader-apk-project/pull/197) بسته و superseded شد؛ نباید ادغام شود.
-- PR #195، #196، #199 و #201 ادغام شدند و دیگر PR باز محسوب نمی‌شوند.
+- PR #195، #196 و #199 ادغام شدند و دیگر PR باز محسوب نمی‌شوند.
 - PR #192 بسته شد چون پس از merge شدن PR #191 شاخه‌اش stale شد؛ همان تغییر تستی بدون تغییر در PR #193 منتقل و ادغام شد.
 - ۱۱ مورد Dependabot از #78 تا #88 هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
 
