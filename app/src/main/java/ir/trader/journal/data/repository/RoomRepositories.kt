@@ -43,6 +43,12 @@ class RoomHabitRepository(private val dao: HabitDao) : HabitRepository {
     override fun observeLogsForDate(dateEpochDay: Long): Flow<List<HabitLog>> = dao.observeLogsForDate(dateEpochDay).map { rows -> rows.map {
         HabitLog(it.habitId, it.dateEpochDay, it.value, it.note, it.updatedAtEpochMillis)
     } }
+    override fun observeLogsBetween(startEpochDay: Long, endEpochDay: Long): Flow<List<HabitLog>> {
+        require(startEpochDay <= endEpochDay)
+        return dao.observeLogsBetween(startEpochDay, endEpochDay).map { rows -> rows.map {
+            HabitLog(it.habitId, it.dateEpochDay, it.value, it.note, it.updatedAtEpochMillis)
+        } }
+    }
     override suspend fun saveHabit(habit: Habit) {
         dao.upsertHabit(HabitEntity(habit.id, habit.title, habit.description, habit.unit, habit.targetValue, habit.frequencyDaysMask, habit.isArchived, habit.createdAtEpochMillis))
     }
