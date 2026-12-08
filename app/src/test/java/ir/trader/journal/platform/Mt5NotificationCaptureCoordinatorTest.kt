@@ -222,7 +222,7 @@ class Mt5NotificationCaptureCoordinatorTest {
     }
 
     @Test(expected = IllegalStateException::class)
-    fun persistenceFailuresPropagateToTheListenerErrorHandler() = runBlocking {
+    fun persistenceFailuresPropagateToTheListenerErrorHandler() = runBlocking<Unit> {
         val coordinator = coordinator(
             androidGrant = { true },
             consent = { true },
