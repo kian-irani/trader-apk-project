@@ -62,7 +62,7 @@ This is the only repository-root agent instruction file. Long-form policy lives 
 ## Product and security constraints
 - Native Android target: Kotlin, Jetpack Compose, Room and DataStore. WebView Activity, JavaScript bridge and web assets have been removed from Android runtime (PR #156). No new WebView/HTML/PWA feature work; remaining web source is frozen Legacy outside the APK and is audited only for safe retirement.
 - Offline-first/local-only: no `INTERNET` permission, analytics, tracking, accounts, cloud SDKs or network-dependent market data.
-- MT5 is read-only and opt-in. Never store broker credentials or place, modify or close orders. Keep NotificationListener disabled until the complete consent/privacy path is enforced.
+- MT5 is read-only and opt-in. Never store broker credentials or place, modify or close orders. The Native NotificationListener service may be declared in the Manifest, but capture must fail closed unless Android Notification Access and explicit in-app consent are both enabled; re-check both gates before persistence. Physical-device lifecycle QA remains required.
 - Never invent account balances, contract sizes, lot sizes or monetary position sizing. Keep sizing disabled until valid account and instrument metadata exist.
 - Explain permissions before requesting them; exact-alarm fallback and battery restrictions must be visible.
 - Every user-visible string belongs in localized Android resources (fa/en). Keep RTL, LTR financial values and accessibility in scope.
