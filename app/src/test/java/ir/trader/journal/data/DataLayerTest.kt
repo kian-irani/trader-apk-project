@@ -76,9 +76,12 @@ class DataLayerTest {
 
     @Test fun sleepAndTradeRecordsPersist() = runBlocking {
         database.sleepRecordDao().upsert(SleepRecordEntity("s1", 100000, 900000, 4, "rested", 1, 2))
-        database.tradeRecordDao().upsert(TradeRecordEntity("tr1", "XAUUSD", "BUY", 2000.0, 1990.0, 2020.0, null, 0.1, 100000, null, null, null, 1, 2))
+        database.tradeRecordDao().upsert(TradeRecordEntity("tr1", "XAUUSD", "BUY", 2000.0, 1990.0, 2020.0, null, 0.1, 100000, null, null, null, 1, 2, "Monta Primary", "USD"))
         assertEquals(1, database.sleepRecordDao().observeAll().first().size)
-        assertEquals("XAUUSD", database.tradeRecordDao().observeAll().first().single().symbol)
+        val persistedTrade = database.tradeRecordDao().observeAll().first().single()
+        assertEquals("XAUUSD", persistedTrade.symbol)
+        assertEquals("Monta Primary", persistedTrade.accountAlias)
+        assertEquals("USD", persistedTrade.profitCurrencyCode)
     }
 
     @Test fun reminderDataStorePersistsDefinitionsAndOutcomes() = runBlocking {
@@ -334,6 +337,7 @@ class DataLayerTest {
             id = "trade-domain", symbol = "XAUUSD", direction = TradeDirection.BUY,
             entryPrice = 2_000.0, stopLoss = 1_990.0, takeProfit = 2_020.0,
             openedAtEpochMillis = 1_000_000L, createdAtEpochMillis = 1L, updatedAtEpochMillis = 1L,
+            accountAlias = "Monta Primary", profitCurrencyCode = "USD",
         )
         val tradeRepository = RoomTradeRepository(database.tradeRecordDao())
         tradeRepository.saveTrade(trade)
