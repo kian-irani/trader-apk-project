@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-08 (پس از ادغام PRهای #201، #203 و #204؛ post-merge CI در حال اجرا)  
+> آخرین بازبینی: 2026-12-08 (پس از ادغام PRهای #201، #203، #204، #205 و #206؛ post-merge CI در حال اجرا)  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -56,8 +56,8 @@
   - Scope: پس از هر merge، STATUS/PLAN/ROADMAP و جدول PR/CI با SHA و وضعیت واقعی به‌روز بمانند؛ متن‌های تاریخی از سند جاری جدا باشند.
   - پذیرش: هیچ PR ادغام‌شده به‌عنوان باز نمایش داده نشود؛ Run قدیمی به main جدید نسبت داده نشود؛ تناقض PLAN/ROADMAP/STATUS باقی نماند.
   - فایل‌ها: `docs/STATUS.md`, `docs/PLAN.md`, `docs/MASTER_ROADMAP.md`, `docs/ROADMAP.md`.
-  - نتیجه: PR #185 وضعیت تا PR #184 را reconcile کرد؛ پس از ادغام PR #186، STATUS/PLAN/ROADMAP با کد main SHA `b8f77b911e853a5285872aca42483b8421298509` و سپس docs-only main SHA `95de29d91dc6494cd9979aad1b22714cb5e71d36` همگام شدند. Android CI `48079356351`، CodeQL `48079356369`، Documentation link check `48079356452` و safe cleanup `48079356334` روی آخرین main مستنداتی PASS هستند. PR #186 روی head خودش نیز تمام Checkهای لازم را پاس کرد.
-  - Validation: بازخوانی exact-main؛ Android CI، CodeQL، Documentation link check و safe cleanup روی SHA `95de29d` همگی PASS هستند.
+  - نتیجه: PRهای #205 و #206 پس از PR #204 ادغام شدند. STATUS/PLAN/MASTER_ROADMAP در این بازبینی با main SHA `36638475059e74094b1b8c811cc9b6a1f7e6df31` و وضعیت PRها همگام می‌شوند؛ CI پس از merge هنوز در حال اجراست. همه ۸ check روی exact head PR #206 با موفقیت پایان یافتند.
+  - Validation: Documentation link check، Android CI و CodeQL روی PR #206 exact head PASS؛ post-merge main CI روی SHA `36638475059e74094b1b8c811cc9b6a1f7e6df31` تا زمان ثبت این بازبینی در حال اجراست.
 
 ### P0 — کیفیت و انتشار
 
