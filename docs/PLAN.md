@@ -32,31 +32,31 @@
 | NATIVE-12 | گزارش‌ها ادغام‌شده؛ پذیرش نهایی باز | Trading/Life/Wellness/Finance و جداسازی حساب/ارز؛ بازبینی صحت و UX نهایی |
 | NATIVE-13 | در حال تکمیل | امنیت، دسترس‌پذیری، RTL/LTR، فونت بزرگ، TalkBack و کارایی |
 | NATIVE-14 | حذف WebView از Android Runtime انجام‌شده؛ ممیزی نهایی باز | PR #156؛ فقط parity audit، بررسی وابستگی‌های Legacy و Device smoke باقی است؛ توسعه WebView ممنوع |
-| NATIVE-15 | مسدود تا عبور از Gateها | سخت‌سازی انتشار Preview در PR #179؛ RC کامل تا QA و پذیرش نهایی مجاز نیست |
+| NATIVE-15 | مسدود تا عبور از Gateها | publisher در PR #181 ادغام شده؛ RC کامل تا QA و پذیرش نهایی مجاز نیست |
 | UX-00…UX-07 | جزئی/در حال تکمیل | ادغام چند برش پیاده‌سازی به معنی تکمیل معیارهای UX نیست |
-| مستندات و ریپو | در حال ممیزی/همگام‌سازی | این شاخه Plan/Roadmap/Status و اسناد وابسته را یکپارچه می‌کند |
+| مستندات و ریپو | DOC-01..03 ادغام‌شده؛ DOC-04 فعال | PR #182 ادغام شد؛ این شاخه STATUS/PLAN/ROADMAP را با mergeهای #182 تا #184 همگام می‌کند |
 
 ## 4. تسک‌های اولویت‌دار
 
 ### P0 — ممیزی و همگام‌سازی مستندات
 
-- [ ] **DOC-01 — بازنویسی مرجع اجرایی Plan و Roadmap**
-  - Scope: حذف Snapshotها و handoffهای تکراری از اسناد جاری؛ حفظ تاریخچه در Git؛ تعریف یک مرجع زنده و وضعیت شفاف.
-  - پذیرش: Plan فقط تسک‌های جاری؛ Roadmap فقط دامنه/فاز/معیار خروج؛ Status فقط آخرین وضعیت و شواهد؛ لینک‌های داخلی معتبر.
-  - فایل‌ها: `docs/PLAN.md`, `docs/MASTER_ROADMAP.md`, `docs/STATUS.md`.
-  - Validation: Markdown/link check و بازخوانی کامل فایل‌های Commit‌شده.
+- [x] **DOC-01 — بازنویسی مرجع اجرایی Plan و Roadmap**
+  - نتیجه: اسناد جاری از handoffهای تاریخی جدا و نقش PLAN/MASTER_ROADMAP/STATUS شفاف شد؛ PR #182 ادغام شد.
+  - Validation: Documentation Link Check روی PR #182 و PR #184 موفق؛ وضعیت زنده اکنون در STATUS ثبت می‌شود.
 
-- [ ] **DOC-02 — تطبیق اسناد محصول و معماری با Native-only**
-  - Scope: حذف ادعاهای WebView/PWA به‌عنوان مسیر آینده؛ ثبت دقیق مرز Legacy و Android Runtime.
-  - پذیرش: READMEهای دوزبانه، Features، Architecture، Product Scope، MetaTrader guide، Privacy و Install با کد و Manifest هم‌راستا باشند.
-  - فایل‌ها: `README.md`, `README.fa.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, `docs/PRODUCT_SCOPE.md`, `docs/METATRADER-LOGGING.md`, `PRIVACY.md`, `docs/INSTALL.md`.
-  - Validation: Link check، تطبیق با AndroidManifest و سورس Native.
+- [x] **DOC-02 — تطبیق اسناد محصول و معماری با Native-only**
+  - نتیجه: READMEهای دوزبانه، Features، Architecture، Product Scope، MetaTrader guide، Privacy، Install و راهنماهای اصلی با Kotlin/Compose و مرز Legacy همگام شدند؛ PR #182 ادغام شد.
+  - Validation: Android Manifest، Native source و build packaging guard بازبینی شد؛ CI Native-only runtime روی main موفق است.
 
-- [ ] **DOC-03 — پاک‌سازی ساختار مستندات و فهرست**
-  - Scope: رفع لینک تکراری/ناموجود، طبقه‌بندی اسناد جاری و تاریخی، کوچک نگه‌داشتن Root.
-  - پذیرش: هر سند یک مالک/نقش مشخص داشته باشد؛ سند وضعیت موازی یا فهرست ناقص ساخته نشود؛ هیچ فایل سورس/Schema/Workflow در پاک‌سازی مستندات حذف نشود.
-  - فایل‌ها: `docs/README.md`, `docs/STRUCTURE.md`, READMEها.
-  - Validation: Documentation Link Check.
+- [x] **DOC-03 — پاک‌سازی ساختار مستندات و فهرست**
+  - نتیجه: taxonomy و root allowlist بازبینی شد؛ سندهای جاری/تاریخی تفکیک و PR #182 ادغام شد.
+  - Validation: Documentation Link Check موفق؛ هیچ source، Room schema یا workflow به‌عنوان پاک‌سازی مستندات حذف نشد.
+
+- [ ] **DOC-04 — همگام‌سازی پیوسته شواهد و Snapshotهای جاری**
+  - Scope: پس از هر merge، STATUS/PLAN/ROADMAP و جدول PR/CI با SHA و وضعیت واقعی به‌روز بمانند؛ متن‌های تاریخی از سند جاری جدا باشند.
+  - پذیرش: هیچ PR ادغام‌شده به‌عنوان باز نمایش داده نشود؛ Run قدیمی به main جدید نسبت داده نشود؛ تناقض PLAN/ROADMAP/STATUS باقی نماند.
+  - فایل‌ها: `docs/STATUS.md`, `docs/PLAN.md`, `docs/MASTER_ROADMAP.md`, `docs/ROADMAP.md`.
+  - Validation: بازخوانی exact-main و Documentation Link Check.
 
 ### P0 — کیفیت و انتشار
 
@@ -113,12 +113,13 @@
   - فایل‌ها: Native Health Connect reader، Domain mapping، Repository و tests.
   - Validation: تست pagination بیش از ۱۰۰ رکورد، DST/offset، duplicate/conflict و revoke.
 
-- [ ] **NATIVE-09.5 — تأیید UX و پوشش تست اعتبارسنجی معامله**
+- [x] **NATIVE-09.5 — تأیید UX و پوشش تست اعتبارسنجی معامله**
   - شاهد Issue #51: یافته قدیمی درباره Java `NativeTradeEntryDialog` به فرم فعلی Kotlin/Compose مربوط نیست. `TradeRecord.init` هم‌اکنون BUY/SELL geometry، مثبت/finite بودن قیمت‌ها و optional بودن SL/TP را enforce می‌کند؛ `TradeRiskCalculatorTest` نیز تست‌های Domain جهت‌دار دارد.
   - Scope: تست end-to-end مسیر Save در `TradeEditorDialog`؛ خطای Domain باید در UI قابل‌فهم نمایش داده شود و داده نامعتبر ذخیره نشود.
   - پذیرش: BUY باید SL < Entry و TP > Entry را برای فیلدهای واردشده رعایت کند؛ SELL برعکس؛ SL/TP خالی مجاز؛ معامله باز بدون Exit/P&L معتبر؛ P/L بدون Exit رد شود؛ هیچ lot/contract precision حدس زده نشود.
   - فایل‌ها: `TradingScreens.kt` و تست‌های Compose/Domain فقط در صورت نیاز.
   - Validation: تست Compose برای invalid BUY/SELL، error feedback، عدم فراخوانی onSave، optional fields و open/closed trade؛ از تکرار validator موجود در UI پرهیز شود.
+  - نتیجه: PR #183 تست‌های Compose برای SL نامعتبر BUY، TP نامعتبر SELL، معامله باز بدون SL/TP و P/L بدون Exit را اضافه کرد؛ هر دو تست UI و عدم ذخیره در callback را بررسی می‌کنند. PR #183 ادغام شد و Android CI روی main جدید PASS است.
 
 - [ ] **NATIVE-10.6 — مدیریت شکست ذخیره‌سازی و ظرفیت صف MT5**
   - شاهد Issue #49: allowlist دقیق، consent coordinator، digest dedupe و Room inbox پیاده‌سازی شده‌اند؛ رفتار queue-full/storage failure و Device reconnect هنوز باید اثبات شود.
@@ -181,28 +182,27 @@ Issueهای #53 و #29 (PWA)، #2 (Legacy WebView baseline) و #30 (مهاجرت
 
 ## 6. PRهای باز و تصمیم جاری
 
-| PR | موضوع | وضعیت/اقدام |
-|---|---|---|
-| #182 | ممیزی و همگام‌سازی کامل مستندات Native | شاخه جدید بر مبنای main `3b006eea`؛ PR بعد از انتقال نهایی مستندات ساخته می‌شود |
-| #181 | Native Preview workflow | Merged با SHA `3b006eea20df654e5209beb713e7d733c762ede0`؛ شش Check و post-merge main CI/CodeQL/Docs PASS |
-| #180 | ممیزی مستندات قدیمی | شاخه stale؛ پس از ایجاد PR #182 بسته می‌شود |
-| #179 | Native Preview workflow | Closed as superseded by PR #181؛ تغییرات release workflow روی main جدید ادغام شدند |
-| #178 | Trading RTL/Font Scale test | Merged به main با `98d51cc31821ec4045e29357ad16b5076ecac0a8`؛ پنج Check و post-merge CI/CodeQL موفق |
-| #81 | setup-java 5→6 | Base قدیمی؛ rebase و سازگاری بررسی شود |
-| #78–#80, #82–#85 | GitHub Actions / Gradle upgrades | Base قدیمی یا غیرقابل Merge؛ بررسی گروهی و کنترل‌شده |
-| #86 | Robolectric 4.16.1→4.18.1 | Base قدیمی؛ تست سازگاری لازم |
-| #87 | AGP 8.13.0→9.5.3 | Major؛ فعلاً ادغام نشود |
-| #88 | Kotlin 2.3.0→2.5.0 | Major؛ فعلاً ادغام نشود |
-| #65 | branch-prune automation | PR قدیمی و غیرقابل Merge؛ ارزش ادامه در برابر Workflow جاری بررسی شود |
+### ادغام‌شده
+- #178 — Trading RTL/Font Scale regression؛ ادغام‌شده.
+- #181 — Native Debug Preview publisher hardening؛ ادغام‌شده.
+- #182 — Native product/repository documentation audit؛ ادغام‌شده.
+- #183 — Native trade validation feedback tests؛ ادغام‌شده.
+- #184 — Safe main-push topic branch cleanup؛ ادغام‌شده.
 
-PRهای Dependabot صرفاً به‌دلیل باز بودن، اولویت یا اعتبار ندارند. قبل از هر Merge باید head/base و CI جدید بررسی شود.
+### باز
+- #78 تا #88 (۱۰ PR): به‌روزرسانی GitHub Actions، Navigation Compose، Robolectric، Gradle، AGP و Kotlin.
+- همه PRهای Dependabot باید با SHA فعلی main مقایسه و روی head تازه اعتبارسنجی شوند.
+- Gradle/AGP/Kotlin تغییرات هماهنگ Toolchain هستند و فقط با compatibility matrix و CI مستقل قابل Merge‌اند.
+- PR باز عملیاتی/محصولی دیگری در فهرست فعلی وجود ندارد.
+
+PR صرفاً با بازبودن یا سبز بودن Check قدیمی قابل Merge نیست؛ mergeability و تمام required checks باید روی آخرین head بررسی شوند.
 
 ## 7. ترتیب توسعه موازی و Integration
 
 | Workstream | مالکیت | وابستگی/تداخل |
 |---|---|---|
-| مستندات DOC-01..03 | docs و README | مستقل از کد؛ یک شاخه و یک ادغام |
-| QA-01 | تست Trading اختصاصی | فایل تست مستقل؛ تغییر UI مشترک فقط با هماهنگی |
+| مستندات DOC-04 | docs و README | نگهداری پیوسته STATUS/PLAN/ROADMAP پس از هر ادغام |
+| NATIVE-09.5 | تست Trading اختصاصی | PR #183 ادغام‌شده؛ برای regression بعدی به تست‌های Compose موجود اضافه شود |
 | CI-01 | release workflow و release docs | Workflow انتشار؛ با CI-02 در فایل‌های Workflow تداخل نکند |
 | UX-00/01 | Design System و golden tests | Theme/Components؛ UX-02 روی Theme هم‌زمان ننویسد |
 | UX-02/03 | Registry/Settings/Onboarding | Navigation/Settings/Manifest؛ با هم سریالی در فایل مشترک |
@@ -232,5 +232,5 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 ## 10. Handoff
 
 - نقطه شروع: [STATUS.md](STATUS.md) و آخرین main/PR/Actions.
-- DOC-01 تا DOC-03 در شاخه `docs/native-project-reconciliation-mainline-20261208` بازسازی شده‌اند؛ پس از ساخت PR #182 و عبور exact-head CI ادغام شوند. QA-01 و CI-01 تکمیل و روی main تأیید شده‌اند.
+- DOC-01 تا DOC-03 در PR #182 ادغام شده‌اند؛ QA-01 در PR #178 و CI-01 در PR #181 تکمیل شده‌اند. NATIVE-09.5 در PR #183 و Branch cleanup در PR #184 روی main ادغام شده‌اند. گام بعد: DOC-04، NATIVE-10.6 و Workstreamهای UX/Device QA از آخرین main.
 - نیاز به مالک: فعال‌سازی Branch protection و انجام تست‌های فیزیکی Android/MT5/Backup.
