@@ -4,7 +4,7 @@
 > مخزن: `kian-irani/trader-apk-project`  
 > شاخه اصلی: `main`  
 > آخرین main: `65665bbc3b0142af9a148d91da87143be723abcd` (PR #201، #203 و #204 در این زنجیره ادغام شده‌اند؛ CI پس از merge در حال اجراست)  
-> آخرین SHA کد Native با CI کامل PASS: `b8f77b911e853a5285872aca42483b8421298509`
+> آخرین SHA کد Native که CI کامل PASS آن قبلاً تأیید شده: `b8f77b911e853a5285872aca42483b8421298509`؛ CI main جدید `65665bbc3b0142af9a148d91da87143be723abcd` هنوز در حال اجراست.
 
 ## خلاصه اجرایی
 
@@ -31,7 +31,7 @@
 | NATIVE-09 | Integrated; UX acceptance open | Manual trade journal، CRUD، checklist و R metrics |
 | NATIVE-09.5 | Done | تست Compose برای BUY/SELL invalid geometry، عدم ذخیره، optional stops و P/L بدون Exit؛ PR #183 |
 | NATIVE-10 | Implemented; physical lifecycle QA open | NotificationListener، dual consent، MT5 inbox، review/edit/discard و confirmed import |
-| NATIVE-10.6 | Core queue fix merged; lifecycle QA open | PR #186: سقف ۵۰۰ Pending، dedupe پیش از ظرفیت، عدم حذف خودکار Pending، prune فقط history بازبینی‌شده و هشدار پایدار برای queue-full/storage failure؛ reconnect/replay و Device QA هنوز باز است |
+| NATIVE-10.6 | Queue reliability + automated replay regression integrated; physical lifecycle QA open | PR #186: سقف ۵۰۰ Pending، dedupe پیش از ظرفیت، عدم حذف خودکار Pending و هشدار queue-full/storage failure؛ PR #204 بازپخش پس از ۲۴ ساعت را در تست coordinator پوشش می‌دهد؛ اتصال مجدد واقعی Listener و Device QA باز است |
 | NATIVE-11 | Implemented; physical recovery QA open | Room + DataStore backup/restore، encryption، SAF و recovery journal؛ تست خودکار ادغام شده |
 | NATIVE-12 | Implemented; correctness/UX QA open | گزارش‌های Trading/Life/Wellness/Finance و جداسازی حساب/ارز |
 | NATIVE-13 | Partial | security guardrails موجود؛ TalkBack، RTL/font-scale، performance و Device QA باز |
