@@ -28,6 +28,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -313,6 +315,11 @@ private fun Mt5InboxEditDialog(
     var takeProfit by remember(initial) { mutableStateOf(initial.takeProfit?.toString().orEmpty()) }
     var profit by remember(initial) { mutableStateOf(initial.profit?.toString().orEmpty()) }
     var error by remember { mutableStateOf<String?>(null) }
+    val buyStopLossError = stringResource(R.string.trade_validation_buy_stop_loss)
+    val buyTakeProfitError = stringResource(R.string.trade_validation_buy_take_profit)
+    val sellStopLossError = stringResource(R.string.trade_validation_sell_stop_loss)
+    val sellTakeProfitError = stringResource(R.string.trade_validation_sell_take_profit)
+    val genericTradeValidationError = stringResource(R.string.trade_validation_generic)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -474,11 +481,11 @@ private fun TradeEditorDialog(
                     ))
                 } catch (failure: IllegalArgumentException) {
                     error = when (failure.message) {
-                        "Buy stop loss must be below entry price" -> "حد ضرر خرید باید پایین‌تر از قیمت ورود باشد."
-                        "Buy take profit must be above entry price" -> "حد سود خرید باید بالاتر از قیمت ورود باشد."
-                        "Sell stop loss must be above entry price" -> "حد ضرر فروش باید بالاتر از قیمت ورود باشد."
-                        "Sell take profit must be below entry price" -> "حد سود فروش باید پایین‌تر از قیمت ورود باشد."
-                        else -> failure.message ?: "اطلاعات معامله معتبر نیست."
+                        "Buy stop loss must be below entry price" -> buyStopLossError
+                        "Buy take profit must be above entry price" -> buyTakeProfitError
+                        "Sell stop loss must be above entry price" -> sellStopLossError
+                        "Sell take profit must be below entry price" -> sellTakeProfitError
+                        else -> failure.message ?: genericTradeValidationError
                     }
                 }
             }, modifier = Modifier.testTag("trade_save")) { Text("ذخیره") }
