@@ -95,6 +95,26 @@ class Mt5NotificationImportRepositoryTest {
     }
 
     @Test
+    fun partialCloseNotificationCannotCloseFullTradeOrLeavePendingQueue() = runBlocking {
+        val database = newDatabase()
+        try {
+            database.mt5NotificationInboxDao().insertIfNew(
+                pendingEvent(id = "partial-close", side = "SELL", volume = 0.05),
+            )
+            val original = openTrade()
+            database.tradeRecordDao().upsert(original)
+            val repository = Mt5NotificationImportRepository(database)
+
+            assertFalse(repository.applyAsCloseToExistingTrade("partial-close", original.id))
+            assertEquals(original, database.tradeRecordDao().getById(original.id))
+            assertEquals(1, database.mt5NotificationInboxDao().observePending().first().size)
+            assertEquals("PENDING", database.mt5NotificationInboxDao().observeRecent(10).first().single().reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
     fun invalidCloseSelectionLeavesBothTradeAndInboxUnchanged() = runBlocking {
         val database = newDatabase()
         try {
@@ -143,6 +163,7 @@ class Mt5NotificationImportRepositoryTest {
         price: Double = 2_650.5,
         profit: Double? = null,
         eventKind: String = "DEAL",
+        volume: Double = 0.1,
     ) = Mt5NotificationInboxEntity(
         id = id,
         deduplicationKey = "digest-$id",
@@ -150,7 +171,7 @@ class Mt5NotificationImportRepositoryTest {
         eventKind = eventKind,
         referenceTicket = "987654",
         side = side,
-        volume = 0.1,
+        volume = volume,
         symbol = symbol,
         price = price,
         stopLoss = 2_640.0,
