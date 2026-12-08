@@ -124,6 +124,7 @@ class TradingScreenTest {
         }
 
         compose.onNodeWithTag("mt5_clear_reviewed_history").performClick()
+        compose.waitForIdle()
         compose.onNodeWithTag("mt5_clear_history_confirmation").fetchSemanticsNode()
         compose.onNodeWithTag("mt5_confirm_clear_reviewed_history").performClick()
         compose.waitForIdle()
