@@ -232,7 +232,7 @@ class Mt5NotificationCaptureCoordinatorTest {
     }
 
     @Test(expected = CancellationException::class)
-    fun cancellationFromConsentReadIsNotConvertedIntoAnOrdinaryCaptureFailure() = runBlocking {
+    fun cancellationFromConsentReadIsNotConvertedIntoAnOrdinaryCaptureFailure() = runBlocking<Unit> {
         val coordinator = coordinator(
             androidGrant = { true },
             consent = { throw CancellationException("listener disconnected") },
