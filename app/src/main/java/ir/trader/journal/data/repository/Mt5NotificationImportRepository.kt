@@ -36,7 +36,8 @@ class Mt5NotificationImportRepository(
                 openedAtEpochMillis = event.postedAtEpochMillis,
                 closedAtEpochMillis = null,
                 profitLoss = null,
-                notes = "MT5 ticket ${event.referenceTicket} • account ${event.accountTicket}",
+                notes = "MT5 ticket ${event.referenceTicket}",
+                profitCurrencyCode = event.profitCurrency,
                 createdAtEpochMillis = now,
                 updatedAtEpochMillis = now,
             ),
@@ -61,14 +62,31 @@ class Mt5NotificationImportRepository(
             if (!trade.symbol.equals(event.symbol, ignoreCase = true)) return@withTransaction false
             if (event.price <= 0.0 || !event.price.isFinite()) return@withTransaction false
             if (event.postedAtEpochMillis < trade.openedAtEpochMillis) return@withTransaction false
-
-            val closeNote = "MT5 close ticket ${event.referenceTicket} • account ${event.accountTicket}"
-            val notes = listOfNotNull(trade.notes?.takeIf(String::isNotBlank), closeNote).joinToString("\n")
+            val currencyCompatible = when {
+                event.profit == null -> true
+                event.profitCurrency == null && trade.profitCurrencyCode == null -> true
+                event.profitCurrency == null -> false
+                trade.profitCurrencyCode == null -> true
+                else -> trade.profitCurrencyCode.equals(event.profitCurrency, ignoreCase = true)
+            }
+            val closeNote = "MT5 close ticket ${event.referenceTicket}"
+            val currencyWarning = if (event.profit != null && !currencyCompatible) {
+                "MT5 P/L not imported: notification currency ${event.profitCurrency ?: "unknown"} " +
+                    "does not match trade currency ${trade.profitCurrencyCode ?: "unknown"}"
+            } else {
+                null
+            }
+            val notes = listOfNotNull(
+                trade.notes?.takeIf(String::isNotBlank),
+                closeNote,
+                currencyWarning,
+            ).joinToString("\n")
             tradeDao.upsert(
                 trade.copy(
                     exitPrice = event.price,
                     closedAtEpochMillis = event.postedAtEpochMillis,
-                    profitLoss = event.profit ?: trade.profitLoss,
+                    profitLoss = if (currencyCompatible) event.profit ?: trade.profitLoss else trade.profitLoss,
+                    profitCurrencyCode = trade.profitCurrencyCode ?: event.profitCurrency,
                     notes = notes,
                     updatedAtEpochMillis = System.currentTimeMillis(),
                 ),

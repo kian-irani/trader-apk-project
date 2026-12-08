@@ -1,6 +1,7 @@
 package ir.trader.journal.domain.trading
 
 import java.util.Locale
+import java.util.Currency
 
 enum class Mt5EventKind { ORDER, DEAL }
 enum class Mt5TradeSide { BUY, SELL }
@@ -53,7 +54,9 @@ object Mt5NotificationParser {
         val profitValue = profitField.value
         val profitMatch = profit.find(tail)
         val currency = profitMatch?.groupValues?.getOrNull(2)
-            ?.takeIf(String::isNotBlank)?.uppercase(Locale.ROOT)
+            ?.takeIf(String::isNotBlank)
+            ?.uppercase(Locale.ROOT)
+            ?.takeIf { code -> runCatching { Currency.getInstance(code) }.isSuccess }
 
         val side = when (values["side"]?.value?.lowercase(Locale.ROOT)) {
             "buy" -> Mt5TradeSide.BUY

@@ -5,6 +5,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import ir.trader.journal.domain.model.TradeDirection
@@ -14,6 +15,8 @@ import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -54,6 +57,66 @@ class TradingScreenTest {
         compose.onNodeWithText("ورود: 2,650.5  |  حد ضرر: 2,640  |  هدف: 2,670").fetchSemanticsNode()
     }
     
+    @Test fun tradeSummaryKeepsDifferentCurrencyBucketsSeparate() {
+        val usd = TradeRecord(
+            id = "usd", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 2000.0, exitPrice = 2010.0, profitLoss = 100.0,
+            openedAtEpochMillis = 1L, closedAtEpochMillis = 2L,
+            accountAlias = "Monta Primary", profitCurrencyCode = "USD",
+        )
+        val eur = TradeRecord(
+            id = "eur", symbol = "EURUSD", direction = TradeDirection.SELL,
+            entryPrice = 1.1, exitPrice = 1.09, profitLoss = 40.0,
+            openedAtEpochMillis = 3L, closedAtEpochMillis = 4L,
+            accountAlias = "Monta Primary", profitCurrencyCode = "EUR",
+        )
+        compose.setContent {
+            TraderJournalTheme { TradingScreen(listOf(usd, eur), "XAUUSD", false, {}, {}) }
+        }
+
+        compose.onNodeWithText("حساب: Monta Primary  •  ارز: USD").fetchSemanticsNode()
+        compose.onNodeWithText("حساب: Monta Primary  •  ارز: EUR").fetchSemanticsNode()
+        compose.onNodeWithText("خالص: 100  •  برد: 1  •  نرخ برد: 100.0%").fetchSemanticsNode()
+        compose.onNodeWithText("خالص: 40  •  برد: 1  •  نرخ برد: 100.0%").fetchSemanticsNode()
+    }
+
+    @Test fun tradeEditorSavesNormalizedAccountAliasAndIsoCurrency() {
+        var saved: TradeRecord? = null
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(emptyList(), "XAUUSD", false, { saved = it }, {})
+            }
+        }
+        compose.onNodeWithTag("trade_add").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("trade_entry_price").performScrollTo().performTextInput("2000")
+        compose.onNodeWithTag("trade_account_alias").performScrollTo().performTextInput("  Monta   Primary ")
+        compose.onNodeWithTag("trade_profit_currency").performScrollTo().performTextInput("usd")
+        compose.onNodeWithText("ذخیره").performClick()
+
+        compose.runOnIdle {
+            assertEquals("Monta Primary", saved?.accountAlias)
+            assertEquals("USD", saved?.profitCurrencyCode)
+        }
+    }
+
+    @Test fun tradeEditorRejectsUnknownCurrencyCode() {
+        var saved: TradeRecord? = null
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(emptyList(), "XAUUSD", false, { saved = it }, {})
+            }
+        }
+        compose.onNodeWithTag("trade_add").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("trade_entry_price").performScrollTo().performTextInput("2000")
+        compose.onNodeWithTag("trade_profit_currency").performScrollTo().performTextInput("ZZZ")
+        compose.onNodeWithText("ذخیره").performClick()
+
+        compose.onNodeWithText("کد ارز معتبر ISO 4217 وارد کنید.").fetchSemanticsNode()
+        compose.runOnIdle { assertNull(saved) }
+    }
+
     @Test fun pendingMt5NotificationShowsReviewEditAndDiscardActions() {
         val notification = Mt5PendingNotification(
             id = "inbox-1",

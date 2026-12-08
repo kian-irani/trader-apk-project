@@ -2,6 +2,9 @@ package ir.trader.journal.ui.reports
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.performScrollToIndex
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.ui.theme.TraderJournalTheme
@@ -24,13 +27,13 @@ class TradingReportsScreenTest {
                 id = "winner", symbol = "XAUUSD", direction = TradeDirection.BUY,
                 entryPrice = 2000.0, stopLoss = 1990.0, exitPrice = 2020.0,
                 openedAtEpochMillis = now - 3_600_000L, closedAtEpochMillis = now - 1_800_000L,
-                profitLoss = 100.0,
+                profitLoss = 100.0, accountAlias = "Monta Primary", profitCurrencyCode = "USD",
             ),
             TradeRecord(
                 id = "loser", symbol = "EURUSD", direction = TradeDirection.SELL,
                 entryPrice = 1.1, stopLoss = 1.11, exitPrice = 1.12,
                 openedAtEpochMillis = now - 7_200_000L, closedAtEpochMillis = now - 900_000L,
-                profitLoss = -40.0,
+                profitLoss = -40.0, accountAlias = "Monta Primary", profitCurrencyCode = "USD",
             ),
         )
         compose.setContent {
@@ -41,8 +44,70 @@ class TradingReportsScreenTest {
 
         compose.onNodeWithText("گزارش عملکرد معاملات").fetchSemanticsNode()
         compose.onNodeWithText("خالص سود/زیان").fetchSemanticsNode()
-        compose.onNodeWithText("60").fetchSemanticsNode()
+        compose.onNodeWithText("60 USD").fetchSemanticsNode()
         compose.onNodeWithText("ضریب سود").fetchSemanticsNode()
+        compose.onNodeWithText("حساب: Monta Primary").fetchSemanticsNode()
+        compose.onNodeWithText("ارز سود/زیان: USD").fetchSemanticsNode()
+    }
+
+    @Test
+    fun keepsDifferentCurrenciesInSeparateReportGroups() {
+        val now = System.currentTimeMillis()
+        val trades = listOf(
+            TradeRecord(
+                id = "usd", symbol = "XAUUSD", direction = TradeDirection.BUY,
+                entryPrice = 2000.0, exitPrice = 2010.0,
+                openedAtEpochMillis = now - 3_600_000L, closedAtEpochMillis = now - 1_800_000L,
+                profitLoss = 100.0, accountAlias = "Monta Primary", profitCurrencyCode = "USD",
+            ),
+            TradeRecord(
+                id = "eur", symbol = "EURUSD", direction = TradeDirection.SELL,
+                entryPrice = 1.1, exitPrice = 1.09,
+                openedAtEpochMillis = now - 7_200_000L, closedAtEpochMillis = now - 900_000L,
+                profitLoss = 40.0, accountAlias = "Monta Primary", profitCurrencyCode = "EUR",
+            ),
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(trades = trades, timezoneId = "Asia/Tehran", isLoading = false)
+            }
+        }
+
+        compose.onNodeWithTag("report_net_eur").assertTextContains("40 EUR")
+        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(2)
+        compose.onNodeWithTag("report_net_usd").assertTextContains("100 USD")
+    }
+
+    @Test
+    fun doesNotAggregateProfitLossWithoutAnExplicitCurrency() {
+        val now = System.currentTimeMillis()
+        val trades = listOf(
+            TradeRecord(
+                id = "known-usd", symbol = "XAUUSD", direction = TradeDirection.BUY,
+                entryPrice = 2_000.0, exitPrice = 2_010.0,
+                openedAtEpochMillis = now - 3_600_000L, closedAtEpochMillis = now - 1_800_000L,
+                profitLoss = 100.0, accountAlias = "Monta Primary", profitCurrencyCode = "USD",
+            ),
+            TradeRecord(
+                id = "unknown-currency", symbol = "EURUSD", direction = TradeDirection.SELL,
+                entryPrice = 1.1, exitPrice = 1.09,
+                openedAtEpochMillis = now - 7_200_000L, closedAtEpochMillis = now - 900_000L,
+                profitLoss = 900.0, accountAlias = "Monta Primary",
+            ),
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(trades = trades, timezoneId = "Asia/Tehran", isLoading = false)
+            }
+        }
+
+        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(2)
+        compose.onNodeWithTag("report_net_known-usd").assertTextContains("100 USD")
+        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(1)
+        compose.onNodeWithTag("report_net_unknown-currency").assertTextContains("—")
+        compose.onNodeWithText("نتیجهٔ ثبت‌شده بدون کد ارز: 1").fetchSemanticsNode()
+        compose.onNodeWithText("سود ناخالص: — ارز نامشخص", substring = true).fetchSemanticsNode()
+        compose.onNodeWithText("حداکثر افت سرمایه مطلق").fetchSemanticsNode()
     }
 
     @Test

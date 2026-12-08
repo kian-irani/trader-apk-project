@@ -39,6 +39,9 @@ import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.TradeChecklist
 import ir.trader.journal.domain.trading.TradeNotesCodec
 import ir.trader.journal.domain.trading.TradeRiskCalculator
+import ir.trader.journal.domain.trading.TradeAnalytics
+import java.util.Currency
+import java.util.Locale
 
 @Composable
 fun TradingScreen(
@@ -63,10 +66,8 @@ fun TradingScreen(
     var importOpenTarget by remember { mutableStateOf<Mt5PendingNotification?>(null) }
     var importCloseTarget by remember { mutableStateOf<Mt5PendingNotification?>(null) }
     var showClearHistoryConfirmation by remember { mutableStateOf(false) }
-    val closed = trades.filter { it.exitPrice != null }
-    val scoredClosed = closed.filter { it.profitLoss != null }
-    val wins = scoredClosed.count { it.profitLoss!! > 0.0 }
-    val net = scoredClosed.sumOf { it.profitLoss!! }
+    val closed = trades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
+    val closedGroups = TradeAnalytics.groupByAccountAndCurrency(closed)
 
     Column(Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("برنامه‌ریزی و ژورنال معاملات", style = MaterialTheme.typography.headlineSmall)
@@ -75,10 +76,25 @@ fun TradingScreen(
         Card {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("خلاصه معاملات بسته‌شده", style = MaterialTheme.typography.titleMedium)
-                Text("بسته‌شده: ${closed.size}  |  دارای نتیجه: ${scoredClosed.size}  |  برد: ${wins}  |  نرخ برد: ${if (scoredClosed.isEmpty()) "—" else formatTradePercent(wins * 100.0 / scoredClosed.size) + "%"}")
-                Text("سود/زیان خالص ثبت‌شده: ${formatTradePrice(net)}")
-                Text("ارزش‌ها فقط از معاملات واردشده محاسبه می‌شوند؛ داده ناقص حذف یا حدس زده نمی‌شود.",
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("بسته‌شده: ${closed.size}  |  دارای ارز معتبر: ${closed.count { it.profitLoss != null && it.profitCurrencyCode != null }}  |  P/L بدون ارز: ${closed.count { it.profitLoss != null && it.profitCurrencyCode == null }}")
+                if (closedGroups.isEmpty()) {
+                    Text("هنوز نتیجهٔ مالی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                    closedGroups.forEach { group ->
+                        Text(
+                            "حساب: ${group.accountAlias ?: "مشخص‌نشده"}  •  ارز: ${group.profitCurrencyCode ?: "نامشخص"}",
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                        Text(
+                            "خالص: ${if (group.summary.scoredTradeCount == 0) "—" else formatTradePrice(group.summary.netProfit)}  •  برد: ${group.summary.wins}  •  نرخ برد: ${group.summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—"}",
+                        )
+                    }
+                }
+                Text(
+                    "سود/زیان فقط در همان حساب و ارز جمع می‌شود؛ مقادیر با ارز نامشخص در گروه جدا می‌مانند.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
         Card {
@@ -153,9 +169,10 @@ fun TradingScreen(
                     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                         Text("${trade.symbol} • ${if (trade.direction == TradeDirection.BUY) "خرید" else "فروش"}",
                             style = MaterialTheme.typography.titleMedium)
+                        trade.accountAlias?.let { Text("حساب: $it", style = MaterialTheme.typography.bodySmall) }
                         Text("ورود: ${formatTradePrice(trade.entryPrice)}  |  حد ضرر: ${trade.stopLoss?.let(::formatTradePrice) ?: "—"}  |  هدف: ${trade.takeProfit?.let(::formatTradePrice) ?: "—"}")
                         Text("ریسک قیمتی: ${metrics.stopDistance?.let { formatTradePrice(it) } ?: "نامشخص"}  |  نسبت سود به ریسک: ${metrics.rewardToRisk?.let { formatTradeRatio(it) } ?: "—"}")
-                        if (trade.exitPrice != null) Text("خروج: ${formatTradePrice(trade.exitPrice)}  |  نتیجه: ${trade.profitLoss?.let(::formatTradePrice) ?: "ثبت نشده"}  |  R: ${metrics.realizedR?.let(::formatTradeRatio) ?: "—"}")
+                        if (trade.exitPrice != null) Text("خروج: ${formatTradePrice(trade.exitPrice)}  |  نتیجه: ${trade.profitLoss?.let(::formatTradePrice) ?: "ثبت نشده"} ${trade.profitCurrencyCode ?: "ارز نامشخص"}  |  R: ${metrics.realizedR?.let(::formatTradeRatio) ?: "—"}")
                         val (plainNotes, checklist) = TradeNotesCodec.decode(trade.notes)
                         Text("چک‌لیست: ${listOf(checklist.sessionTime, checklist.keyLevel, checklist.marketStructure, checklist.trigger, checklist.stopLoss, checklist.takeProfit).count { it }}/6")
                         if (plainNotes.isNotBlank()) Text(plainNotes, style = MaterialTheme.typography.bodySmall)
@@ -368,6 +385,8 @@ private fun TradeEditorDialog(
     var exit by remember(initial) { mutableStateOf(initial?.exitPrice?.toString().orEmpty()) }
     var volume by remember(initial) { mutableStateOf(initial?.volume?.toString().orEmpty()) }
     var pnl by remember(initial) { mutableStateOf(initial?.profitLoss?.toString().orEmpty()) }
+    var accountAlias by remember(initial) { mutableStateOf(initial?.accountAlias.orEmpty()) }
+    var profitCurrencyCode by remember(initial) { mutableStateOf(initial?.profitCurrencyCode.orEmpty()) }
     val decoded = remember(initial) { TradeNotesCodec.decode(initial?.notes) }
     var notes by remember(initial) { mutableStateOf(decoded.first) }
     var checklist by remember(initial) { mutableStateOf(decoded.second) }
@@ -384,12 +403,29 @@ private fun TradeEditorDialog(
                     FilterChip(selected = direction == TradeDirection.BUY, onClick = { direction = TradeDirection.BUY }, label = { Text("خرید") })
                     FilterChip(selected = direction == TradeDirection.SELL, onClick = { direction = TradeDirection.SELL }, label = { Text("فروش") })
                 }
-                OutlinedTextField(entry, { entry = it }, label = { Text("قیمت ورود") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(entry, { entry = it }, label = { Text("قیمت ورود") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth().testTag("trade_entry_price"))
                 OutlinedTextField(stop, { stop = it }, label = { Text("حد ضرر (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(target, { target = it }, label = { Text("حد سود (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(exit, { exit = it }, label = { Text("قیمت خروج؛ خالی = باز") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(volume, { volume = it }, label = { Text("حجم (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(pnl, { pnl = it }, label = { Text("سود/زیان پولی (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(
+                    accountAlias,
+                    { accountAlias = it.take(64) },
+                    label = { Text("نام حساب (اختیاری)") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth().testTag("trade_account_alias"),
+                )
+                OutlinedTextField(
+                    profitCurrencyCode,
+                    { profitCurrencyCode = it.filter(Char::isLetter).take(3).uppercase(Locale.ROOT) },
+                    label = { Text("ارز سود/زیان (کد ISO 4217)") },
+                    supportingText = { Text("مثال: USD یا EUR؛ خالی یعنی ارز نامشخص") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr),
+                    modifier = Modifier.fillMaxWidth().testTag("trade_profit_currency"),
+                )
                 Text("چک‌لیست پیش از ورود", style = MaterialTheme.typography.titleSmall)
                 ChecklistRow("زمان مجاز سشن", checklist.sessionTime) { checklist = checklist.copy(sessionTime = it) }
                 ChecklistRow("سطح کلیدی", checklist.keyLevel) { checklist = checklist.copy(keyLevel = it) }
@@ -417,6 +453,12 @@ private fun TradeEditorDialog(
                     require(exit.isBlank() || (ex != null && ex.isFinite() && ex > 0.0)) { "قیمت خروج معتبر نیست." }
                     require(volume.isBlank() || (vol != null && vol.isFinite() && vol > 0.0)) { "حجم معتبر نیست." }
                     require(pnl.isBlank() || (result != null && result.isFinite() && ex != null)) { "برای ثبت سود/زیان، قیمت خروج را هم وارد کنید." }
+                    val normalizedAlias = accountAlias.trim().replace(Regex("\\s+"), " ").takeIf(String::isNotBlank)
+                    val normalizedCurrency = profitCurrencyCode.trim().uppercase(Locale.ROOT).takeIf(String::isNotBlank)
+                    require(normalizedAlias == null || normalizedAlias.length <= 64) { "نام حساب بیش از حد طولانی است." }
+                    require(normalizedCurrency == null || runCatching { Currency.getInstance(normalizedCurrency) }.isSuccess) {
+                        "کد ارز معتبر ISO 4217 وارد کنید."
+                    }
                     val opened = initial?.openedAtEpochMillis ?: System.currentTimeMillis()
                     val encodedNotes = TradeNotesCodec.encode(notes, checklist)
                     onSave(TradeRecord(
@@ -425,6 +467,7 @@ private fun TradeEditorDialog(
                         exitPrice = ex, volume = vol, openedAtEpochMillis = opened,
                         closedAtEpochMillis = if (ex == null) null else maxOf(initial?.closedAtEpochMillis ?: System.currentTimeMillis(), opened),
                         profitLoss = result, notes = encodedNotes,
+                        accountAlias = normalizedAlias, profitCurrencyCode = normalizedCurrency,
                         createdAtEpochMillis = initial?.createdAtEpochMillis ?: System.currentTimeMillis(),
                         updatedAtEpochMillis = System.currentTimeMillis(),
                     ))

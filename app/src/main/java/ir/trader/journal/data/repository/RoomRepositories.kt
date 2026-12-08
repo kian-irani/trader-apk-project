@@ -60,10 +60,10 @@ class RoomHabitRepository(private val dao: HabitDao) : HabitRepository {
 
 class RoomTradeRepository(private val dao: TradeRecordDao) : TradeRepository {
     override fun observeTrades(): Flow<List<TradeRecord>> = dao.observeAll().map { rows -> rows.map {
-        TradeRecord(it.id, it.symbol, TradeDirection.valueOf(it.direction), it.entryPrice, it.stopLoss, it.takeProfit, it.exitPrice, it.volume, it.openedAtEpochMillis, it.closedAtEpochMillis, it.profitLoss, it.notes, it.createdAtEpochMillis, it.updatedAtEpochMillis)
+        TradeRecord(it.id, it.symbol, TradeDirection.valueOf(it.direction), it.entryPrice, it.stopLoss, it.takeProfit, it.exitPrice, it.volume, it.openedAtEpochMillis, it.closedAtEpochMillis, it.profitLoss, it.notes, it.createdAtEpochMillis, it.updatedAtEpochMillis, it.accountAlias, it.profitCurrencyCode)
     } }
     override suspend fun saveTrade(trade: TradeRecord) {
-        dao.upsert(TradeRecordEntity(trade.id, trade.symbol, trade.direction.name, trade.entryPrice, trade.stopLoss, trade.takeProfit, trade.exitPrice, trade.volume, trade.openedAtEpochMillis, trade.closedAtEpochMillis, trade.profitLoss, trade.notes, trade.createdAtEpochMillis, trade.updatedAtEpochMillis))
+        dao.upsert(TradeRecordEntity(trade.id, trade.symbol, trade.direction.name, trade.entryPrice, trade.stopLoss, trade.takeProfit, trade.exitPrice, trade.volume, trade.openedAtEpochMillis, trade.closedAtEpochMillis, trade.profitLoss, trade.notes, trade.createdAtEpochMillis, trade.updatedAtEpochMillis, trade.accountAlias, trade.profitCurrencyCode))
     }
     override suspend fun deleteTrade(tradeId: String) { require(tradeId.isNotBlank()); dao.delete(tradeId) }
 }

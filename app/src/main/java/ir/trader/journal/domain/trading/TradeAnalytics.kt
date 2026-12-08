@@ -1,19 +1,21 @@
 package ir.trader.journal.domain.trading
 
 import ir.trader.journal.domain.model.TradeRecord
+import java.util.Locale
 
 /**
  * Deterministic analytics over user-recorded closed trades.
  *
  * Monetary metrics use only explicit TradeRecord.profitLoss values. No account balance,
- * contract size, tick value, leverage or broker metadata is inferred. Callers must scope input
- * to one account/reporting currency because TradeRecord does not yet persist currency metadata.
+ * contract size, tick value, leverage or broker metadata is inferred. Monetary analytics are
+ * strictly scoped to one normalized account alias and explicit P/L currency.
  */
 data class TradeAnalyticsSummary(
     val openTradeCount: Int,
     val closedTradeCount: Int,
     val scoredTradeCount: Int,
     val unscoredClosedTradeCount: Int,
+    val unknownCurrencyTradeCount: Int,
     val wins: Int,
     val losses: Int,
     val breakeven: Int,
@@ -31,11 +33,55 @@ data class TradeAnalyticsSummary(
     val worstTradeProfitLoss: Double?,
 )
 
+data class TradeAnalyticsGroup(
+    val accountAlias: String?,
+    val profitCurrencyCode: String?,
+    val trades: List<TradeRecord>,
+    val summary: TradeAnalyticsSummary,
+)
+
 object TradeAnalytics {
+    /** Group trades before computing monetary metrics; null account/currency stays its own bucket. */
+    fun groupByAccountAndCurrency(trades: List<TradeRecord>): List<TradeAnalyticsGroup> =
+        trades.groupBy { trade ->
+            val key = accountCurrencyKey(trade)
+            // A recorded monetary value without either dimension cannot be safely combined:
+            // two unknown accounts may be different accounts, and unknown P/L currencies may differ.
+            val isolateUnknownMoney = trade.profitLoss != null && (key.first == null || key.second == null)
+            Triple(key.first, key.second, trade.id.takeIf { isolateUnknownMoney })
+        }
+            .map { (_, rows) ->
+                TradeAnalyticsGroup(
+                    accountAlias = rows.firstOrNull()?.accountAlias,
+                    profitCurrencyCode = rows.firstOrNull()?.profitCurrencyCode,
+                    trades = rows,
+                    summary = summarizeSingleGroup(rows),
+                )
+            }
+            .sortedWith(compareBy<TradeAnalyticsGroup>(
+                { it.accountAlias?.lowercase(Locale.ROOT).orEmpty() },
+                { it.profitCurrencyCode.orEmpty() },
+                { it.trades.firstOrNull()?.id.orEmpty() },
+            ))
+
     fun summarize(trades: List<TradeRecord>): TradeAnalyticsSummary {
+        require(trades.map(::accountCurrencyKey).distinct().size <= 1) {
+            "Trade analytics must be scoped to one account alias and P/L currency"
+        }
+        val unsafeUnknownMoney = trades.count { trade ->
+            trade.profitLoss != null &&
+                (trade.accountAlias.isNullOrBlank() || trade.profitCurrencyCode.isNullOrBlank())
+        }
+        require(unsafeUnknownMoney <= 1) {
+            "Trades with unknown account or P/L currency must not be financially aggregated"
+        }
+        return summarizeSingleGroup(trades)
+    }
+
+    private fun summarizeSingleGroup(trades: List<TradeRecord>): TradeAnalyticsSummary {
         val closed = trades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
         val openCount = trades.size - closed.size
-        val scored = closed.filter { it.profitLoss != null }
+        val scored = closed.filter { it.profitLoss != null && it.profitCurrencyCode != null }
             .sortedBy { it.closedAtEpochMillis ?: it.openedAtEpochMillis }
         val values = scored.mapNotNull(TradeRecord::profitLoss)
         val wins = values.count { it > 0.0 }
@@ -44,13 +90,14 @@ object TradeAnalytics {
         val grossProfit = values.filter { it > 0.0 }.sum()
         val grossLoss = values.filter { it < 0.0 }.sumOf { -it }
         val netProfit = values.sum()
-        val realizedRs = scored.mapNotNull { TradeRiskCalculator.calculate(it).realizedR }
+        val realizedRs = closed.mapNotNull { TradeRiskCalculator.calculate(it).realizedR }
         val drawdown = maximumAbsoluteDrawdown(values)
         return TradeAnalyticsSummary(
             openTradeCount = openCount,
             closedTradeCount = closed.size,
             scoredTradeCount = scored.size,
-            unscoredClosedTradeCount = closed.size - scored.size,
+            unscoredClosedTradeCount = closed.count { it.profitLoss == null },
+            unknownCurrencyTradeCount = closed.count { it.profitLoss != null && it.profitCurrencyCode == null },
             wins = wins,
             losses = losses,
             breakeven = breakeven,
@@ -68,6 +115,9 @@ object TradeAnalytics {
             worstTradeProfitLoss = values.minOrNull(),
         )
     }
+
+    private fun accountCurrencyKey(trade: TradeRecord): Pair<String?, String?> =
+        trade.accountAlias?.trim()?.replace(Regex("\\s+"), " ")?.lowercase(Locale.ROOT) to trade.profitCurrencyCode
 
     /**
      * Absolute currency drawdown from the highest cumulative recorded P/L peak.
