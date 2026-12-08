@@ -106,7 +106,7 @@ fun LifeAndFinanceReportsScreen(
         )
         Row(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
         ) {
             visibleSections.forEach { item ->
                 FilterChip(
@@ -127,7 +127,7 @@ fun LifeAndFinanceReportsScreen(
             } else {
                 Column(
                     Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
                 ) {
                     when (section) {
                 ReportSection.TRADING -> Unit
@@ -168,7 +168,7 @@ private fun LifeReportContent(
     showSleep: Boolean,
     showHabits: Boolean,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
         if (showSleep) {
             MetricCard("میانگین خواب", averageSleepMinutes?.let { formatDuration(it.toLong()) } ?: "داده‌ای ثبت نشده")
             MetricCard("شب‌های ثبت‌شده", sleepCount.toString())
@@ -198,7 +198,7 @@ private fun WellnessReportContent(
     showFitness: Boolean,
     showStudy: Boolean,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
         if (showFitness) {
             MetricCard("جلسه‌های تمرین تکمیل‌شده", "$completedWorkouts از $workoutCount")
             MetricCard("زمان تمرین ثبت‌شده", formatDuration(workoutMinutes))
@@ -219,7 +219,7 @@ private fun FinanceReportContent(byCurrency: Map<String, List<FinanceTransaction
         Text("تراکنش مالی در ۳۰ روز اخیر ثبت نشده است.")
         return
     }
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
         Text(
             "هر ارز جداگانه محاسبه می‌شود؛ مقادیر ارزهای متفاوت با یکدیگر جمع یا تبدیل نمی‌شوند. مبالغ به واحد خرد ذخیره‌شده نمایش داده می‌شوند.",
             style = MaterialTheme.typography.bodySmall,
@@ -231,7 +231,7 @@ private fun FinanceReportContent(byCurrency: Map<String, List<FinanceTransaction
             Card {
                 Column(
                     Modifier.fillMaxWidth().padding(TraderSpacing.lg),
-                    verticalArrangement = Arrangement.spacedBy(7.dp),
+                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
                 ) {
                     Text(currency, style = MaterialTheme.typography.titleMedium)
                     FinanceValue("درآمد", income)
@@ -261,7 +261,7 @@ private fun MetricCard(label: String, value: String) {
     Card {
         Column(
             Modifier.fillMaxWidth().padding(TraderSpacing.lg),
-            verticalArrangement = Arrangement.spacedBy(5.dp),
+            verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
         ) {
             Text(label, style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
