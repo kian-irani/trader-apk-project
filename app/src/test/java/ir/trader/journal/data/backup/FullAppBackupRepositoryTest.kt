@@ -22,6 +22,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -128,6 +130,60 @@ class FullAppBackupRepositoryTest {
                 repository.restoreEncryptedBackup(encrypted, "wrong passphrase".toCharArray())
             }.isFailure)
             assertTrue(database.tradeRecordDao().observeAll().first().isEmpty())
+        }
+    }
+
+    @Test
+    fun interruptedRestoreIsRolledBackFromDurableJournalBeforeStartup() = runBlocking {
+        val database = Room.inMemoryDatabaseBuilder(
+            RuntimeEnvironment.getApplication(),
+            TraderDatabase::class.java,
+        ).allowMainThreadQueries().build()
+        val directory = Files.createTempDirectory("full-app-restore-journal").toFile()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            val store = PreferenceDataStoreFactory.create(
+                scope = scope,
+                produceFile = { File(directory, "reminders.preferences_pb") },
+            )
+            val reminders = DataStoreReminderRepository(store)
+            val roomBackup = FullAppRoomBackupRepository(database)
+            val journalFile = File(directory, "restore-journal.json")
+            val journal = FullAppRestoreJournal(journalFile)
+            val previousTrade = sampleTrade().copy(id = "before-restore", symbol = "XAUUSD")
+            val previousReminder = sampleReminder().copy(id = "before-reminder", title = "Before")
+            database.tradeRecordDao().upsert(previousTrade)
+            reminders.saveReminder(previousReminder)
+
+            // This is the durable point written immediately before a real restore mutates either store.
+            journal.write(
+                FullAppBackupPayload(
+                    room = roomBackup.exportSnapshot(),
+                    reminders = reminders.exportBackupSnapshot(),
+                ),
+            )
+
+            // Simulate process death after Room committed a replacement and before DataStore did.
+            database.tradeRecordDao().clearAll()
+            database.tradeRecordDao().upsert(sampleTrade().copy(id = "partially-restored", symbol = "EURUSD"))
+            reminders.deleteReminder(previousReminder.id)
+            reminders.saveReminder(sampleReminder().copy(id = "partially-restored-reminder", title = "Partial"))
+
+            // A new repository instance represents the next process start.
+            val restartedRepository = FullAppBackupRepository(
+                roomBackup,
+                reminders,
+                FullAppRestoreJournal(journalFile),
+            )
+            assertTrue(restartedRepository.recoverInterruptedRestore())
+            assertEquals(listOf(previousTrade), database.tradeRecordDao().observeAll().first())
+            assertEquals(listOf(previousReminder), reminders.observeReminders().first())
+            assertNull(FullAppRestoreJournal(journalFile).read())
+            assertFalse(restartedRepository.recoverInterruptedRestore())
+        } finally {
+            scope.cancel()
+            database.close()
+            directory.deleteRecursively()
         }
     }
 
