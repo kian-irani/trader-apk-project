@@ -121,9 +121,6 @@ object FullAppBackupCodec {
         startMinuteOfDay = intOrNull("startMinuteOfDay"), durationMinutes = intOrNull("durationMinutes"),
         priority = getInt("priority"), repeatDaysMask = getInt("repeatDaysMask"), isEnabled = getBoolean("isEnabled"),
         createdAtEpochMillis = getLong("createdAtEpochMillis"), updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
-        sourceRecordId = stringOrNull("sourceRecordId"), sourceProviderPackageName = stringOrNull("sourceProviderPackageName"),
-        sourceStartZoneOffsetSeconds = intOrNull("sourceStartZoneOffsetSeconds"),
-        sourceEndZoneOffsetSeconds = intOrNull("sourceEndZoneOffsetSeconds"),
     )
 
     private fun DailyTaskStatusEntity.toJson() = JSONObject()
