@@ -1,11 +1,11 @@
 # Master Roadmap — Life & Trading Assistant
 
-> بازبینی دامنه و ترتیب اجرا: 2026-12-08 (وضعیت همگام‌شده پس از PR #207)  
+> بازبینی دامنه و ترتیب اجرا: 2026-12-08 (وضعیت همگام‌شده پس از PR #209)  
 > مرجع وضعیت اجرا: [STATUS.md](STATUS.md) · برد تسک‌ها: [PLAN.md](PLAN.md)
 
 ## وضعیت تحویل در main — 2026-12-08
 
-آخرین main: `dce79e37c9f2681e793580722099586b428ac935`؛ PRهای #201، #203، #204، #205، #206 و #207 ادغام شده‌اند. تمام ۸ check روی exact-head PR #207 موفق شدند؛ post-merge Android CI، CodeQL، Documentation link check و safe cleanup روی main همگی PASS شدند. Device QA همچنان Gate باز است. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
+آخرین main: `8589dd23e3653fb9ada09bfb3ac7a0a930f6b6bb`؛ PRهای #208 و #209 پس از #207 ادغام شدند. PR #209 محافظت Close ژورنال در برابر ORDER و حجم جزئی را افزود؛ exact-head Android CI و CodeQL و post-merge Android CI، CodeQL و safe cleanup روی main PASS شدند. Device QA همچنان Gate باز است. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
 
 ## 1. تعریف محصول و تصمیم پلتفرم
 
