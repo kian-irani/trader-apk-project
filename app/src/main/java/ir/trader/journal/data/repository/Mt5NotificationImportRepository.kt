@@ -36,7 +36,8 @@ class Mt5NotificationImportRepository(
                 openedAtEpochMillis = event.postedAtEpochMillis,
                 closedAtEpochMillis = null,
                 profitLoss = null,
-                notes = "MT5 ticket ${event.referenceTicket} • account ${event.accountTicket}",
+                notes = "MT5 ticket ${event.referenceTicket}",
+                profitCurrencyCode = event.profitCurrency,
                 createdAtEpochMillis = now,
                 updatedAtEpochMillis = now,
             ),
@@ -61,14 +62,18 @@ class Mt5NotificationImportRepository(
             if (!trade.symbol.equals(event.symbol, ignoreCase = true)) return@withTransaction false
             if (event.price <= 0.0 || !event.price.isFinite()) return@withTransaction false
             if (event.postedAtEpochMillis < trade.openedAtEpochMillis) return@withTransaction false
+            if (trade.profitCurrencyCode != null && event.profitCurrency != null &&
+                !trade.profitCurrencyCode.equals(event.profitCurrency, ignoreCase = true)
+            ) return@withTransaction false
 
-            val closeNote = "MT5 close ticket ${event.referenceTicket} • account ${event.accountTicket}"
+            val closeNote = "MT5 close ticket ${event.referenceTicket}"
             val notes = listOfNotNull(trade.notes?.takeIf(String::isNotBlank), closeNote).joinToString("\n")
             tradeDao.upsert(
                 trade.copy(
                     exitPrice = event.price,
                     closedAtEpochMillis = event.postedAtEpochMillis,
                     profitLoss = event.profit ?: trade.profitLoss,
+                    profitCurrencyCode = trade.profitCurrencyCode ?: event.profitCurrency,
                     notes = notes,
                     updatedAtEpochMillis = System.currentTimeMillis(),
                 ),
