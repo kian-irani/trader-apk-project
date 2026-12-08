@@ -67,15 +67,15 @@ SHA جاری: `a4fccc6fff5241180c3fed74f3423b847a080040`
 
 ### PRهای باز
 
-تنها PRهای باز فعلی، ۱۰ مورد Dependabot یعنی #78 تا #88 (به‌جز #89 که وجود ندارد) هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
+تنها PRهای باز فعلی، ۱۱ مورد Dependabot از #78 تا #88 هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
 
 PRهای فوق باید با آخرین main مقایسه شوند. ارتقای Gradle/AGP/Kotlin به‌صورت هماهنگ و در یک compatibility matrix بررسی شود؛ ادغام گروهی یا Major upgrade بدون CI مستقل ممنوع است.
 
 ## GitHub Issues
 
-Issueهای باز Native: #52 (Design System/accessibility)، #50 (Health Connect pagination/time mapping)، #49 (MT5 queue reliability)، #48 (MT5 pending-event preservation)، #51 (trade validation)، #47 (Settings QA)، #46 (Health Connect device QA)، #45 (MT5 lifecycle QA)، #44 (onboarding/settings QA)، #32 (device QA/runtime parity)، #31 (UX umbrella) و #4 (Today acceptance).
+Issueهای باز Native: #52 (Design System/accessibility)، #50 (Health Connect pagination/time mapping)، #49 (MT5 queue reliability)، #48 (MT5 pending-event preservation)، #47 (Settings QA)، #46 (Health Connect device QA)، #45 (MT5 lifecycle QA)، #44 (onboarding/settings QA)، #32 (device QA/runtime parity)، #31 (UX umbrella) و #4 (Today acceptance).
 
-Issueهای Dependabot نیز در backlog باز هستند. شرح و معیار پذیرش هر Issue باید از همان Issue جاری خوانده شود؛ Legacy findings که با Native supersede شده‌اند، معیار فنی جاری محسوب نمی‌شوند.
+Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل تست‌های Compose در PR #183 بسته شد. Issueهای Dependabot نیز در backlog باز هستند. شرح و معیار پذیرش هر Issue باید از همان Issue جاری خوانده شود؛ Legacy findings که با Native supersede شده‌اند، معیار فنی جاری محسوب نمی‌شوند.
 
 ## معماری و مرز Legacy
 
