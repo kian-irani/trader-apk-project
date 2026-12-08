@@ -87,11 +87,11 @@ class TradingScreenTest {
                 TradingScreen(emptyList(), "XAUUSD", false, { saved = it }, {})
             }
         }
-        compose.onNodeWithTag("trade_add").performClick()
+        compose.onNodeWithTag("trade_add").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("trade_entry_price").performScrollTo().performTextInput("2000")
-        compose.onNodeWithTag("trade_account_alias").performTextInput("  Monta   Primary ")
-        compose.onNodeWithTag("trade_profit_currency").performTextInput("usd")
+        compose.onNodeWithTag("trade_account_alias").performScrollTo().performTextInput("  Monta   Primary ")
+        compose.onNodeWithTag("trade_profit_currency").performScrollTo().performTextInput("usd")
         compose.onNodeWithText("ذخیره").performClick()
 
         compose.runOnIdle {
@@ -107,9 +107,10 @@ class TradingScreenTest {
                 TradingScreen(emptyList(), "XAUUSD", false, { saved = it }, {})
             }
         }
-        compose.onNodeWithTag("trade_add").performClick()
-        compose.onNodeWithTag("trade_entry_price").performTextInput("2000")
-        compose.onNodeWithTag("trade_profit_currency").performTextInput("ZZZ")
+        compose.onNodeWithTag("trade_add").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("trade_entry_price").performScrollTo().performTextInput("2000")
+        compose.onNodeWithTag("trade_profit_currency").performScrollTo().performTextInput("ZZZ")
         compose.onNodeWithText("ذخیره").performClick()
 
         compose.onNodeWithText("کد ارز معتبر ISO 4217 وارد کنید.").fetchSemanticsNode()
