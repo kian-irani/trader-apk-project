@@ -5,4 +5,9 @@
     <string name="daily_progress_description">Daily progress: %1$d percent</string>
     <string name="restore_recovery_failed">The app could not safely finish recovering an interrupted restore. Your data has not been exposed to the app screens.</string>
     <string name="restore_recovery_retry">Retry recovery</string>
+    <string name="trade_validation_buy_stop_loss">Buy stop loss must be below entry price.</string>
+    <string name="trade_validation_buy_take_profit">Buy take profit must be above entry price.</string>
+    <string name="trade_validation_sell_stop_loss">Sell stop loss must be above entry price.</string>
+    <string name="trade_validation_sell_take_profit">Sell take profit must be below entry price.</string>
+    <string name="trade_validation_generic">Trade details are invalid.</string>
 </resources>

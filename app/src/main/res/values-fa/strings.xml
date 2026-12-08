@@ -5,4 +5,9 @@
     <string name="daily_progress_description">پیشرفت امروز: %1$d درصد</string>
     <string name="restore_recovery_failed">بازیابی ایمن اطلاعات پس از قطع ناگهانی عملیات کامل نشد. تا زمان تکمیل بازیابی، اطلاعات برنامه در صفحه‌ها نمایش داده نمی‌شوند.</string>
     <string name="restore_recovery_retry">تلاش دوباره برای بازیابی</string>
+    <string name="trade_validation_buy_stop_loss">حد ضرر خرید باید پایین‌تر از قیمت ورود باشد.</string>
+    <string name="trade_validation_buy_take_profit">حد سود خرید باید بالاتر از قیمت ورود باشد.</string>
+    <string name="trade_validation_sell_stop_loss">حد ضرر فروش باید بالاتر از قیمت ورود باشد.</string>
+    <string name="trade_validation_sell_take_profit">حد سود فروش باید پایین‌تر از قیمت ورود باشد.</string>
+    <string name="trade_validation_generic">اطلاعات معامله معتبر نیست.</string>
 </resources>
