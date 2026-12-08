@@ -9,8 +9,6 @@
 **NATIVE-13:** PR #145 and PR #160 harden MT5 consent/source filtering, exported components, runtime guards and large-font Settings behavior. PR #171 adds Planner/Today RTL + 1.8–2.0 font-scale automated reachability coverage. Full TalkBack, broad screen, performance and physical-device QA remain open.  
 **NATIVE-14:** PR #156 removes the legacy Android WebView runtime and APK asset mirror; NativeMainActivity is the sole Android entry point. Device smoke QA and final feature-parity audit remain open.  
 **NATIVE-15:** Full-product Native preview/release remains blocked until all acceptance gates and device QA pass. Current public preview remains Wellness-only unsigned Debug APK.
-**NATIVE-14:** PR #156 removes the legacy Android WebView runtime and APK asset mirror; NativeMainActivity is the sole Android entry point. Device smoke QA and final feature-parity audit remain open.  
-**NATIVE-15:** Full-product Native preview/release remains blocked until all acceptance gates and device QA pass. Current public preview remains Wellness-only unsigned Debug APK.
 
  > Current implementation status is evidence-based. Historical checkpoints later in this file are historical unless explicitly superseded here.
 
