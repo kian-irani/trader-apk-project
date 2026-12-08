@@ -64,6 +64,47 @@ class FullAppBackupRepositoryTest {
     }
 
     @Test
+    fun largeDatasetBackupRestoresAllTradeAndReminderRows() = runBlocking {
+        withRepositories { database, reminders, repository ->
+            val trades = (0 until 1_500).map { index ->
+                sampleTrade().copy(
+                    id = "bulk-trade-$index",
+                    symbol = if (index % 2 == 0) "XAUUSD" else "EURUSD",
+                    openedAtEpochMillis = 1_700_000_000_000L + index,
+                    notes = "Large backup fixture row $index",
+                )
+            }
+            trades.forEach { database.tradeRecordDao().upsert(it) }
+
+            val reminderRecords = (0 until 300).map { index ->
+                sampleReminder().copy(
+                    id = "bulk-reminder-$index",
+                    title = "Reminder $index",
+                    hour = index % 24,
+                    minute = index % 60,
+                )
+            }
+            reminders.restoreBackupSnapshot(ReminderBackupSnapshot(reminderRecords, emptyList()))
+
+            val encrypted = repository.createEncryptedBackup(PASSPHRASE)
+            val preview = repository.previewEncryptedBackup(encrypted, PASSPHRASE)
+            assertEquals(1_500, preview.roomTableCounts["trade_records"])
+            assertEquals(300, preview.reminderCount)
+
+            database.tradeRecordDao().clearAll()
+            reminders.restoreBackupSnapshot(ReminderBackupSnapshot(emptyList(), emptyList()))
+            assertTrue(database.tradeRecordDao().observeAll().first().isEmpty())
+            assertTrue(reminders.observeReminders().first().isEmpty())
+
+            val restored = repository.restoreEncryptedBackup(encrypted, PASSPHRASE)
+            assertEquals(1_500, restored.restoredTableCounts["trade_records"])
+            assertEquals(300, restored.restoredReminderCount)
+            assertEquals(1_500, database.tradeRecordDao().observeAll().first().size)
+            assertEquals(300, reminders.observeReminders().first().size)
+        }
+    }
+
+    @Test
     fun invalidReminderSnapshotIsRejectedBeforeRoomOrDataStoreMutation() = runBlocking {
         withRepositories { database, reminders, repository ->
             database.tradeRecordDao().upsert(sampleTrade())
