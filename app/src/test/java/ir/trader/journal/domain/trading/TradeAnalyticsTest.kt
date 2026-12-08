@@ -42,7 +42,7 @@ class TradeAnalyticsTest {
                 TradeRecord(
                     id = "unscored", symbol = "XAUUSD", direction = TradeDirection.BUY,
                     entryPrice = 2000.0, exitPrice = 2010.0, openedAtEpochMillis = 1L,
-                    closedAtEpochMillis = 2L, profitLoss = null,
+                    closedAtEpochMillis = 2L, profitLoss = null, accountAlias = "Test Account",
                 ),
                 openTrade("open"),
             ),
@@ -128,12 +128,12 @@ class TradeAnalyticsTest {
         id: String,
         pnl: Double,
         closedAt: Long,
-        accountAlias: String? = null,
+        accountAlias: String? = "Test Account",
         currency: String? = "USD",
     ) = TradeRecord(
         id = id, symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2000.0,
         exitPrice = 2001.0, openedAtEpochMillis = closedAt - 1, closedAtEpochMillis = closedAt,
-        profitLoss = pnl, accountAlias = accountAlias ?: "Test Account", profitCurrencyCode = currency,
+        profitLoss = pnl, accountAlias = accountAlias, profitCurrencyCode = currency,
     )
 
     private fun openTrade(id: String, currency: String? = null) = TradeRecord(
