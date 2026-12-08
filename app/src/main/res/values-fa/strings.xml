@@ -10,4 +10,7 @@
     <string name="trade_validation_sell_stop_loss">حد ضرر فروش باید بالاتر از قیمت ورود باشد.</string>
     <string name="trade_validation_sell_take_profit">حد سود فروش باید پایین‌تر از قیمت ورود باشد.</string>
     <string name="trade_validation_generic">اطلاعات معامله معتبر نیست.</string>
+    <string name="mt5_capture_warning_queue_full">صف بررسی MT5 به سقف ۵۰۰ رویداد رسیده است. اعلان‌های جدید تا بررسی یا حذف حداقل یک رویداد ذخیره نمی‌شوند.</string>
+    <string name="mt5_capture_warning_storage_error">ذخیره‌سازی اعلان MT5 ناموفق بود. ممکن است بعضی اعلان‌ها وارد صف نشده باشند؛ وضعیت فضای ذخیره‌سازی را بررسی کنید.</string>
+    <string name="mt5_capture_warning_dismiss">بستن هشدار</string>
 </resources>
