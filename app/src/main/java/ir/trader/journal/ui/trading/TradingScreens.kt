@@ -76,7 +76,7 @@ fun TradingScreen(
         Card {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("خلاصه معاملات بسته‌شده", style = MaterialTheme.typography.titleMedium)
-                Text("بسته‌شده: ${closed.size}  |  دارای نتیجه: ${closed.count { it.profitLoss != null }}")
+                Text("بسته‌شده: ${closed.size}  |  دارای ارز معتبر: ${closed.count { it.profitLoss != null && it.profitCurrencyCode != null }}  |  P/L بدون ارز: ${closed.count { it.profitLoss != null && it.profitCurrencyCode == null }}")
                 if (closedGroups.isEmpty()) {
                     Text("هنوز نتیجهٔ مالی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
