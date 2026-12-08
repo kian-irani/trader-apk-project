@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-08 (پس از PR #191؛ PR #193 در CI)  
+> آخرین بازبینی: 2026-12-08 (پس از ادغام PR #199؛ CI پس از merge در حال اجرا)  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -114,7 +114,7 @@
 
 - [ ] **NATIVE-06.5 — تکمیل Health Connect Sleep Import و یکپارچگی داده**
   - یافته ممیزی اصلاح‌شده: `LifeScreens.kt` از قبل availability و READ_SLEEP opt-in را بررسی می‌کند و `SleepSessionRecord` را به Room می‌نویسد؛ اما فقط یک درخواست `pageSize = 1000` اجرا می‌شود و `pageToken` دنبال نمی‌شود. پس واردسازی اولیه موجود است، نه پیاده‌سازی کامل.
-  - Scope: جایگزینی درخواست تک‌صفحه‌ای با reader صفحه‌بندی‌شده، محدودیت ۳۰ روز پیش‌فرض/۹۰ روز حداکثر، dedupe بر اساس source ID، حفظ package name و nullable offsets، و بررسی رفتار revoke/resume. PR #196 این اصلاح را پیاده‌سازی کرده و منتظر CI است.
+  - Scope: جایگزینی درخواست تک‌صفحه‌ای با reader صفحه‌بندی‌شده، محدودیت ۳۰ روز پیش‌فرض/۹۰ روز حداکثر، dedupe بر اساس source ID، حفظ package name و nullable offsets، و بررسی رفتار revoke/resume. PR #196 reader صفحه‌بندی‌شده و تست‌های بیش از ۱۰۰ session را با موفقیت CI پاس کرد و ادغام شد؛ structured provenance/offset persistence و Device QA باز هستند.
   - پذیرش: بیش از ۱۰۰ session بدون truncation؛ blank terminal token پایان صفحه‌ها محسوب شود؛ token تکراری حلقه بی‌نهایت نسازد؛ timestampها از Instant منبع گرفته شوند و offset گمشده حدس زده نشود؛ manual/local rows حفظ شوند؛ منبع و زمان import قابل ممیزی باشد.
   - فایل‌ها: `data/health/HealthConnectSleepReader.kt`، `ui/life/LifeScreens.kt`، تست‌های reader؛ گام بعدی schema/provenance ساختاریافته و backup/restore در صورت نیاز.
   - Validation: تست pagination، duplicate IDs، repeated token، invalid lookback، missing offsets، permission revoke و Device QA با Health Connect واقعی.
