@@ -1,5 +1,7 @@
 # ADR-0001: معماری Native Android
 
+> **یادداشت تاریخی:** بخش 1 این ADR، وضعیت مخزن پیش از مهاجرت Native در 2026-12-06 را ثبت می‌کند و snapshot فعلی نیست. تصمیم معماری بخش 2 همچنان مرجع است؛ وضعیت سورس، Manifest، مجوز MT5 و Toolchain جاری را از [ARCHITECTURE.md](../ARCHITECTURE.md)، [STATUS.md](../STATUS.md) و فایل‌های فعلی بخوانید. مواردی مانند غیرفعال‌بودن MtListener و نبود Gradle Wrapper در بخش 1.4/1.1 مربوط به همان snapshot قدیمی‌اند.
+
 - **وضعیت:** Accepted
 - **تاریخ:** 2026-12-06
 - **فاز:** PHASE 29
