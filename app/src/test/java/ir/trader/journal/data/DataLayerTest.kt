@@ -252,6 +252,21 @@ class DataLayerTest {
         } catch (_: IllegalArgumentException) { }
     }
 
+    @Test fun tradeAccountAliasAndCurrencyMustBeExplicitlyValid() {
+        assertTrue(runCatching {
+            TradeRecord(symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2_000.0,
+                openedAtEpochMillis = 1L, accountAlias = "   ")
+        }.isFailure)
+        assertTrue(runCatching {
+            TradeRecord(symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2_000.0,
+                openedAtEpochMillis = 1L, profitCurrencyCode = "ZZZ")
+        }.isFailure)
+        assertTrue(runCatching {
+            TradeRecord(symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2_000.0,
+                openedAtEpochMillis = 1L, accountAlias = "Monta Primary", profitCurrencyCode = "USD")
+        }.isSuccess)
+    }
+
     @Test fun preferencesUpdatePersistsSettings() = runBlocking {
         val directory = Files.createTempDirectory("trader-settings-test").toFile()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
