@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
@@ -69,12 +70,12 @@ fun TradingScreen(
     val closed = trades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
     val closedGroups = TradeAnalytics.groupByAccountAndCurrency(closed)
 
-    Column(Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
         Text("برنامه‌ریزی و ژورنال معاملات", style = MaterialTheme.typography.headlineSmall)
         Text("ثبت دستی و محلی؛ هیچ سفارش یا پوزیشنی از این صفحه ارسال یا تغییر داده نمی‌شود.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Card {
-            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("خلاصه معاملات بسته‌شده", style = MaterialTheme.typography.titleMedium)
                 Text("بسته‌شده: ${closed.size}  |  دارای ارز معتبر: ${closed.count { it.profitLoss != null && it.profitCurrencyCode != null }}  |  P/L بدون ارز: ${closed.count { it.profitLoss != null && it.profitCurrencyCode == null }}")
                 if (closedGroups.isEmpty()) {
@@ -98,7 +99,7 @@ fun TradingScreen(
             }
         }
         Card {
-            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text("اعلان‌های معاملاتی MT5", style = MaterialTheme.typography.titleMedium)
                 Text(
                     "رویدادهای دریافت‌شده تا زمان تأیید شما در این صف می‌مانند؛ هیچ موردی خودکار به معامله نهایی تبدیل نمی‌شود.",
@@ -111,7 +112,7 @@ fun TradingScreen(
                 }
                 pendingNotifications.forEach { event ->
                     Card {
-                        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                             Text(
                                 "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • ${event.eventKind.name}",
                                 style = MaterialTheme.typography.titleSmall,
@@ -120,7 +121,7 @@ fun TradingScreen(
                             Text("SL: ${event.stopLoss?.let(::formatTradePrice) ?: "—"}  |  TP: ${event.takeProfit?.let(::formatTradePrice) ?: "—"}")
                             event.profit?.let { Text("سود/زیان اعلان: ${formatTradePrice(it)} ${event.profitCurrency.orEmpty()}") }
                             Text("Ticket: ${event.referenceTicket}", style = MaterialTheme.typography.bodySmall)
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                                 TextButton(onClick = { editingNotification = event }) { Text("اصلاح اطلاعات") }
                                 TextButton(onClick = { importOpenTarget = event }) { Text("ثبت معامله باز") }
                                 TextButton(onClick = { importCloseTarget = event }) { Text("ثبت خروج") }
@@ -162,7 +163,7 @@ fun TradingScreen(
         }
         if (isLoading) Text("در حال بارگذاری…")
         else if (trades.isEmpty()) Text("هنوز معامله‌ای ثبت نشده است.")
-        else LazyColumn(modifier = Modifier.heightIn(max = 480.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        else LazyColumn(modifier = Modifier.heightIn(max = 480.dp), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             items(trades, key = { it.id }) { trade ->
                 val metrics = TradeRiskCalculator.calculate(trade)
                 Card {
@@ -176,7 +177,7 @@ fun TradingScreen(
                         val (plainNotes, checklist) = TradeNotesCodec.decode(trade.notes)
                         Text("چک‌لیست: ${listOf(checklist.sessionTime, checklist.keyLevel, checklist.marketStructure, checklist.trigger, checklist.stopLoss, checklist.takeProfit).count { it }}/6")
                         if (plainNotes.isNotBlank()) Text(plainNotes, style = MaterialTheme.typography.bodySmall)
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                             TextButton(onClick = { editing = trade; showEditor = true }) { Text("ویرایش") }
                             TextButton(onClick = { deleteTarget = trade }) { Text("حذف") }
                         }
@@ -236,7 +237,7 @@ fun TradingScreen(
             onDismissRequest = { importCloseTarget = null },
             title = { Text("ثبت خروج روی معامله موجود") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     Text("رویداد ${notification.symbol} با قیمت ${formatTradePrice(notification.price)}")
                     if (candidates.isEmpty()) {
                         Text("معامله بازی با این نماد پیدا نشد. ابتدا معامله را ثبت کنید.")
@@ -317,9 +318,9 @@ private fun Mt5InboxEditDialog(
         onDismissRequest = onDismiss,
         title = { Text("اصلاح اعلان MT5") },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 OutlinedTextField(symbol, { symbol = it.uppercase().take(16); error = null }, label = { Text("نماد") }, singleLine = true)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     FilterChip(selected = side == Mt5TradeSide.BUY, onClick = { side = Mt5TradeSide.BUY }, label = { Text("خرید") })
                     FilterChip(selected = side == Mt5TradeSide.SELL, onClick = { side = Mt5TradeSide.SELL }, label = { Text("فروش") })
                 }
@@ -396,10 +397,10 @@ private fun TradeEditorDialog(
         onDismissRequest = onDismiss,
         title = { Text(if (initial == null) "ثبت معامله" else "ویرایش معامله") },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 OutlinedTextField(symbol, { symbol = it.uppercase().filter { c -> c.isLetterOrDigit() || c in "._-" }.take(16) },
                     label = { Text("نماد") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("trade_symbol"))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     FilterChip(selected = direction == TradeDirection.BUY, onClick = { direction = TradeDirection.BUY }, label = { Text("خرید") })
                     FilterChip(selected = direction == TradeDirection.SELL, onClick = { direction = TradeDirection.SELL }, label = { Text("فروش") })
                 }
@@ -482,8 +483,8 @@ private fun TradeEditorDialog(
 
 @Composable
 private fun ChecklistRow(label: String, checked: Boolean, onChecked: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
         Checkbox(checked = checked, onCheckedChange = onChecked)
-        Text(label, modifier = Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodyMedium)
+        Text(label, modifier = Modifier.padding(top = TraderSpacing.md), style = MaterialTheme.typography.bodyMedium)
     }
 }

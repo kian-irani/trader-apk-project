@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
@@ -48,7 +49,7 @@ fun DailyTimeline(
     if (scheduled.isEmpty() && unscheduled.isEmpty()) {
         Text("برای این روز فعالیتی برنامه‌ریزی نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = modifier)
     } else {
-        Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             var markerShown = false
             scheduled.forEach { task ->
                 val minute = task.startMinuteOfDay ?: 0
@@ -80,7 +81,7 @@ private fun NowMarker(minute: Int) {
             contentDescription = "اکنون، ${formatTimelineMinute(minute)}"
         },
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
     ) {
         Text(formatTimelineMinute(minute), modifier = Modifier.width(58.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         Box(Modifier.size(18.dp), contentAlignment = Alignment.Center) {
@@ -112,7 +113,7 @@ private fun TimelineTaskRow(
                 contentDescription = "$time، ${task.title}، ${timelineStateLabel(state)}"
             },
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
     ) {
         Text(
             if (showUnscheduledTime) "—" else formatTimelineMinute(task.startMinuteOfDay ?: 0),
@@ -127,7 +128,7 @@ private fun TimelineTaskRow(
             })
         }
         Card(Modifier.weight(1f)) {
-            Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                 Text(task.title, style = MaterialTheme.typography.titleSmall)
                 Text(
                     timelineStateLabel(state),

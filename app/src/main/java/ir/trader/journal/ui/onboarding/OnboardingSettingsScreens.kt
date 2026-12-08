@@ -40,6 +40,7 @@ import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.theme.TraderSpacing
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -63,8 +64,8 @@ fun OnboardingScreen(
     var showPermissions by remember { mutableStateOf(false) }
 
     Column(
-        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xxl),
+        verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
     ) {
         Text("به ژورنال تریدر خوش آمدید", style = MaterialTheme.typography.headlineMedium)
         Text(
@@ -198,7 +199,7 @@ fun SettingsScreen(
         showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter
 
     Column(
-        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Text("تنظیمات برنامه", style = MaterialTheme.typography.headlineMedium)
@@ -215,7 +216,7 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth().testTag("settings_search_empty_state"),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                     Text("نتیجه‌ای پیدا نشد", style = MaterialTheme.typography.titleMedium)
                     Text(
                         "واژه دیگری را امتحان کنید؛ جست‌وجو در این صفحه فقط گزینه‌ها را فیلتر می‌کند و تنظیمات را تغییر نمی‌دهد.",
@@ -277,7 +278,7 @@ fun SettingsScreen(
         }
         if (showMt5Consent) {
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     Text("ژورنال خودکار از اعلان‌های MT5", style = MaterialTheme.typography.titleMedium)
                     SettingSwitch("ثبت رضایت برای استفاده از اعلان‌های MT5", journalConsent) { journalConsent = it }
                     Text(
@@ -381,7 +382,7 @@ private fun PermissionCenter() {
     }
 
     Card {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             Text("مرکز دسترسی‌ها", style = MaterialTheme.typography.titleLarge)
             Text("اعلان‌های برنامه", style = MaterialTheme.typography.titleMedium)
             Text(
@@ -398,7 +399,7 @@ private fun PermissionCenter() {
                     )
                 }) { Text("بازکردن تنظیمات اعلان برنامه") }
             }
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(TraderSpacing.xs))
             Text("آلارم دقیق یادآورها", style = MaterialTheme.typography.titleMedium)
             Text(
                 if (exactAlarmGranted) "اجازه زمان‌بندی دقیق فعال است." else "برای یادآورهای دقیق، این دسترسی اختیاری است و فقط با انتخاب شما درخواست می‌شود.",
@@ -415,7 +416,7 @@ private fun PermissionCenter() {
                     modifier = Modifier.testTag("permission_exact_alarm_request"),
                 ) { Text("تنظیم اجازه آلارم دقیق") }
             }
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(TraderSpacing.xs))
             Text("دسترسی اعلان‌های MT5", style = MaterialTheme.typography.titleMedium)
             Text(
                 if (mt5ListenerGranted) "دسترسی اعلان‌های MT5 در Android فعال است." else "برای دریافت اعلان‌های MT5، رضایت را در تنظیمات برنامه فعال و ذخیره کنید؛ سپس از همان‌جا دسترسی Notification Listener را در Android اعطا کنید.",
@@ -436,7 +437,7 @@ private fun ChoiceRow(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(title, style = MaterialTheme.typography.titleSmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm), verticalAlignment = Alignment.CenterVertically) {
             choices.forEach { (value, label) ->
                 androidx.compose.material3.FilterChip(
                     selected = selected == value,

@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.TradeAnalytics
 import ir.trader.journal.ui.trading.formatTradePercent
@@ -51,8 +52,8 @@ fun TradingReportsScreen(
     }
 
     LazyColumn(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).testTag("trading_reports_list"),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = TraderSpacing.lg, vertical = TraderSpacing.md).testTag("trading_reports_list"),
+        verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -62,7 +63,7 @@ fun TradingReportsScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     ReportPeriod.entries.forEach { option ->
                         FilterChip(
                             selected = period == option,
@@ -98,7 +99,7 @@ fun TradingReportsScreen(
                     .toList().sortedByDescending { it.second }
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Card {
-                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             Text(
                                 "حساب: ${group.accountAlias ?: "مشخص‌نشده"}",
                                 style = MaterialTheme.typography.titleMedium,
@@ -106,7 +107,7 @@ fun TradingReportsScreen(
                             Text("ارز سود/زیان: $currencyLabel", color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                         MetricCard(
                             "خالص سود/زیان",
                             if (summary.scoredTradeCount == 0) "—" else "${formatTradePrice(summary.netProfit)} $currencyLabel",
@@ -119,7 +120,7 @@ fun TradingReportsScreen(
                             Modifier.weight(1f),
                         )
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                         MetricCard("ضریب سود", summary.profitFactor?.let(::formatTradeRatio) ?: "—", Modifier.weight(1f))
                         MetricCard(
                             "امید ریاضی",
@@ -128,7 +129,7 @@ fun TradingReportsScreen(
                         )
                     }
                     Card {
-                        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                             Text("کیفیت نمونه", style = MaterialTheme.typography.titleMedium)
                             Text("باز: ${summary.openTradeCount}  •  بسته: ${summary.closedTradeCount}  •  دارای نتیجه: ${summary.scoredTradeCount}")
                             Text("برد: ${summary.wins}  •  باخت: ${summary.losses}  •  سربه‌سر: ${summary.breakeven}")
@@ -142,7 +143,7 @@ fun TradingReportsScreen(
                         }
                     }
                     Card {
-                        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text("ریسک و بازده", style = MaterialTheme.typography.titleMedium)
                             ReportValue(
                                 "حداکثر افت سرمایه مطلق",
@@ -157,7 +158,7 @@ fun TradingReportsScreen(
                     }
                     if (symbolRows.isNotEmpty()) {
                         Card {
-                            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                                 Text("عملکرد بر اساس نماد", style = MaterialTheme.typography.titleMedium)
                                 symbolRows.forEach { (symbol, pnl) ->
                                     Row(
