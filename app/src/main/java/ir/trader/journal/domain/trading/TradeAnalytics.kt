@@ -101,7 +101,7 @@ object TradeAnalytics {
     }
 
     private fun accountCurrencyKey(trade: TradeRecord): Pair<String?, String?> =
-        trade.accountAlias?.trim()?.lowercase(Locale.ROOT) to trade.profitCurrencyCode
+        trade.accountAlias?.trim()?.replace(Regex("\\s+"), " ")?.lowercase(Locale.ROOT) to trade.profitCurrencyCode
 
     /**
      * Absolute currency drawdown from the highest cumulative recorded P/L peak.
