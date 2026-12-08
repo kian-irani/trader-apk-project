@@ -53,6 +53,7 @@ fun TradingScreen(
     onEditNotification: (String, Mt5NotificationEvent) -> Unit = { _, _ -> },
     onImportAsOpenTrade: (String) -> Unit = {},
     onImportAsCloseTrade: (String, String) -> Unit = { _, _ -> },
+    onClearReviewedHistory: () -> Unit = {},
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
     var showEditor by remember { mutableStateOf(false) }
@@ -60,6 +61,7 @@ fun TradingScreen(
     var editingNotification by remember { mutableStateOf<Mt5PendingNotification?>(null) }
     var importOpenTarget by remember { mutableStateOf<Mt5PendingNotification?>(null) }
     var importCloseTarget by remember { mutableStateOf<Mt5PendingNotification?>(null) }
+    var showClearHistoryConfirmation by remember { mutableStateOf(false) }
     val closed = trades.filter { it.exitPrice != null }
     val scoredClosed = closed.filter { it.profitLoss != null }
     val wins = scoredClosed.count { it.profitLoss!! > 0.0 }
@@ -116,7 +118,19 @@ fun TradingScreen(
         if (recentReviewedNotifications.isNotEmpty()) {
             Card {
                 Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("تاریخچه اعلان‌های بررسی‌شده", style = MaterialTheme.typography.titleMedium)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    ) {
+                        Text("تاریخچه اعلان‌های بررسی‌شده", style = MaterialTheme.typography.titleMedium)
+                        TextButton(
+                            onClick = { showClearHistoryConfirmation = true },
+                            modifier = Modifier.testTag("mt5_clear_reviewed_history"),
+                        ) {
+                            Text("پاک‌سازی تاریخچه")
+                        }
+                    }
                     recentReviewedNotifications.forEach { event ->
                         Text(
                             "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • Ticket ${event.referenceTicket} • ${event.eventKind.name}",
@@ -125,6 +139,28 @@ fun TradingScreen(
                     }
                 }
             }
+        }
+        if (showClearHistoryConfirmation) {
+            AlertDialog(
+                modifier = Modifier.testTag("mt5_clear_history_confirmation"),
+                onDismissRequest = { showClearHistoryConfirmation = false },
+                title = { Text("پاک‌سازی تاریخچه اعلان‌ها") },
+                text = { Text("فقط رویدادهای بررسی‌شده حذف می‌شوند؛ اعلان‌های در انتظار بررسی باقی می‌مانند.") },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            onClearReviewedHistory()
+                            showClearHistoryConfirmation = false
+                        },
+                        modifier = Modifier.testTag("mt5_confirm_clear_reviewed_history"),
+                    ) { Text("پاک‌سازی") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showClearHistoryConfirmation = false }) {
+                        Text("انصراف")
+                    }
+                },
+            )
         }
         Button(onClick = { editing = null; showEditor = true }, modifier = Modifier.fillMaxWidth().testTag("trade_add")) {
             Text("ثبت معامله")
