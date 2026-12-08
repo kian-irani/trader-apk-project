@@ -1,10 +1,10 @@
-## Current validation state — 2026-12-07 23:27 Asia/Tehran
+## Current validation state — 2026-12-08
 
-- Canonical main: `454839e6b60556f60fa87f9de412a1465a63c912`, after PR #121.
-- Exact-main CI, CodeQL and Documentation Link Check passed: [47899330790](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330790), [47899330887](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330887), [47899330768](https://github.com/kian-irani/trader-apk-project/actions/runs/47899330768).
-- PR #120 exact head `c7da1c9908902f3320c9ae0186eb3f44a53dd3f6`: Android CI, CodeQL, artwork and docs workflows are queued; no result is PASS until completed on this exact SHA.
-- PR #123 exact head `bb2c222ae30ad05c90276eb9c487029d62856bcb`: several workflows concluded `startup_failure` with zero jobs/check-runs. This is an Actions startup/infrastructure classification; source failure is not established. Confirm all required checks on the latest head after Actions recovers.
-- Keep queued, skipped, startup-failed and stale-SHA checks distinct from PASS. No Native public preview, production-signed release, Play Store release or physical-device QA is claimed.
+- Canonical main: `bf986fcc17092f5af06c4ba0e786c409806d099e` (PR #147 merged).
+- PR #147 exact-head checks on `8ba2f863b4419ddde489612e0975ade117906775` passed before merge. Post-merge main Android Debug + Room schema and Java/Kotlin CodeQL were still in progress at last poll; JavaScript regression, workflow lint, JavaScript/TypeScript analysis and local-links passed.
+- PR #148 documentation synchronization is in review; exact-head checks must pass before merge.
+- PR #147 initial test failure was a stale Roborazzi Settings screenshot baseline after UI changes. Its historical screenshot assertion is temporarily ignored pending a fresh baseline; functional Settings/Backup tests remain active. This limitation must be closed before UX visual acceptance.
+- NATIVE-11 durable process-death recovery and physical-device QA remain open. No production-signed release, Play Store release or physical-device QA is claimed.
 
 ## Root-cause-first failure protocol
 
