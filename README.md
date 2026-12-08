@@ -86,12 +86,13 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 
 | Milestone | Scope | State |
 |---|---|---|
-| UX-00…UX-07 | Native design system, module registry, native Settings, onboarding, dashboard, trading UX, planner and quality pass | In progress — UX-00 PR #91 |\n| NATIVE-10 | Opt-in MT5 notification ingestion, review queue, confirmed import and history controls | Integrated; PR #157 clear-reviewed-history UI in CI; physical-device lifecycle QA remains |
-| NATIVE-11 | Unified encrypted Room + DataStore backup/restore orchestration | Integrated with automated migration/corruption/process-death/large-data tests; physical-device recovery QA remains |
-| NATIVE-12 | Life, trading, risk and behavior analytics/reports | Trading, life, wellness and finance reports integrated; account/currency normalization and QA remain |
-| NATIVE-13 | Security, accessibility, performance and quality assurance | Security guardrails integrated; full accessibility/performance/device audit remains |
-| NATIVE-14 | Native parity and legacy retirement audit | WebView/JS bridge and web asset mirror already removed from Android runtime; final dependency and physical-device smoke audit remains |
-| NATIVE-15 | Native release candidate, final validation and preview release | Planned |
+| UX-00…UX-07 | Native design system, modules/settings, onboarding, dashboard, trading, planner and accessibility | Partial; acceptance criteria remain open |
+| NATIVE-10 | MT5 notification listener and review/import pipeline | Implemented; physical-device permission lifecycle and real-format QA remain |
+| NATIVE-11 | Encrypted Room/DataStore backup and restore | Implemented with automated recovery tests; physical-device QA remains |
+| NATIVE-12 | Life, trading, wellness and finance reports | Integrated; final calculation and UX review remain |
+| NATIVE-13 | Security, accessibility and performance | Partial; full audit and device QA remain |
+| NATIVE-14 | Native parity and legacy retirement audit | WebView/JS bridge/assets removed from Android runtime; dependency audit and device smoke remain |
+| NATIVE-15 | Native Release Candidate and Preview | Blocked until all quality and device gates pass |
 
 **Important trading boundary:** monetary position sizing remains disabled until the user supplies valid account and instrument contract metadata. The MT5 integration is intended to read supported notifications only. The app must never request broker passwords or place, modify or close orders.
 
@@ -189,9 +190,7 @@ web/                 Legacy web/PWA reference; not the Native runtime
 
 ## MetaTrader notification logging
 
-**Not active in the current Native build.** The legacy `MtListener.java` filters MetaTrader package names and a narrow quoted-ticket notification pattern, then queues text in SharedPreferences. The manifest keeps the listener disabled. This legacy pattern is not a supported-format guarantee.
-
-Before Native activation, the project requires explicit Notification Access consent, conservative tested parsing, durable idempotent Room queueing, and a user review/edit/discard flow. Notification text can contain sensitive trading data; no broker credentials or order execution are involved. See [METATRADER-LOGGING.md](docs/METATRADER-LOGGING.md).
+The Native listener is implemented as an opt-in feature. Capture requires both Android Notification Access and explicit in-app consent. The service filters MetaTrader sources, parses supported notification formats and stores structured fields plus a deduplication digest in Room; raw notification text is transient. Events remain pending until user review, and trade import requires explicit confirmation. Physical-device permission/revocation/restart and real-format QA remain open. See [METATRADER-LOGGING.md](docs/METATRADER-LOGGING.md).
 
 ## Documentation
 
@@ -214,7 +213,7 @@ Before Native activation, the project requires explicit Notification Access cons
 | [Routine planner](docs/ROUTINE-PLANNER.md) | Planning inputs and current schedule boundaries |
 | [MetaTrader logging](docs/METATRADER-LOGGING.md) | Implemented Native opt-in listener, structured inbox and physical QA |
 | [Repository settings](docs/REPO-SETTINGS.md) | GitHub metadata and owner-only actions |
-| [Repository profile](docs/REPOSITORY_PROFILE.md) | Prepared GitHub description, topics and social-preview handoff |
+| [Repository profile](docs/REPOSITORY_PROFILE.md) | Prepared GitHub description, topics and social-preview handoff |\n| [Project audit](docs/PROJECT_AUDIT_2026-12-08.md) | Documentation and repository findings from 8 December 2026 |
 
 ## Privacy & security
 
