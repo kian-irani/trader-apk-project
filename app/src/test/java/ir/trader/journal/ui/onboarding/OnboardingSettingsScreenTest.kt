@@ -10,6 +10,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Density
 import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.ui.theme.TraderJournalTheme
@@ -146,6 +148,28 @@ class OnboardingSettingsScreenTest {
         }
 
         composeRule.onNodeWithTag("settings_open_backup").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_save").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun settingsRemainReadableAndScrollableInRtlAtLargeFontScale() {
+        composeRule.setContent {
+            val currentDensity = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(currentDensity.density, fontScale = 1.6f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                TraderJournalTheme {
+                    SettingsScreen(
+                        settings = AppSettings(hasCompletedOnboarding = true),
+                        onSave = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("تنظیمات برنامه").assertIsDisplayed()
+        composeRule.onNodeWithText("پوسته").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("settings_save").performScrollTo().assertIsDisplayed()
     }
 
