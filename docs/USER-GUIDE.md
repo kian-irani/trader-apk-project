@@ -25,7 +25,7 @@ Personal tasks, calendar events and finance transactions are available in the Na
 Trades are manually entered and can be edited/deleted. The trading checklist and R-multiple metrics support post-trade review. Monetary position sizing is intentionally unavailable until valid account balance and instrument contract metadata are explicitly configured and validated.
 
 ## MetaTrader
-Native MT5 notification ingestion is not enabled. The service remains disabled in the manifest pending explicit Notification Access, parser validation, durable idempotent queueing and review/edit/discard flow.
+MT5 notification capture is optional and requires both Android Notification Access and explicit in-app Auto Journal consent. The Native listener accepts supported MetaTrader 4/5 packages, parses recognized formats into a local Room review inbox and does not persist raw notification text. Review, edit, discard and trade import are user-controlled; import requires confirmation. Real-device grant/revoke/restart and broker-format QA remain open.
 
 ## Data and privacy
-Records are local-first. No cloud account, backend or multi-device sync is provided by the current Native MVP. Full app export/restore is a separate planned milestone.
+Records are local-first. No cloud account, backend or multi-device sync is provided by the current Native MVP. Full-app Backup/Restore is implemented with encrypted SAF export/import and recovery safeguards; physical-device recovery QA remains open. Export a backup before uninstalling or changing devices.
