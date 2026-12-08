@@ -31,7 +31,7 @@
 
 - [راهنمای برند](BRAND.md)
 - [منشأ تصاویر و Screenshotها](SCREENSHOTS.md)
-- [تحلیل شکست CI](CI_FAILURE_ANALYSIS.md)
+- [تحلیل شکست CI](CI_FAILURE_ANALYSIS.md)\n- [ممیزی مستندات و ریپو — 2026-12-08](PROJECT_AUDIT_2026-12-08.md)
 - [ساختار ریپو](STRUCTURE.md)
 - [ممیزی شاخه‌های تاریخی](BRANCH_AUDIT_2026-12-06.md)
 - [ممیزی کیفیت تاریخی](QUALITY_AUDIT_2026-12-06.md)
