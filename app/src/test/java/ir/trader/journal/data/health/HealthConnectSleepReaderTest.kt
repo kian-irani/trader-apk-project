@@ -86,6 +86,7 @@ class HealthConnectSleepReaderTest {
         endTime = start.plusSeconds(8 * 60 * 60L),
         startZoneOffsetSeconds = 3_600,
         endZoneOffsetSeconds = 3_600,
+        dataOriginPackageName = "test.health.provider",
     )
 
     private class FakePageSource(
