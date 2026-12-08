@@ -25,7 +25,7 @@
 | NATIVE-03 | Integrated; UX/device QA open | Onboarding، Settings و Permission Center |
 | NATIVE-04 | Done | Domain، Room، DataStore و Repository؛ Schema v5 |
 | NATIVE-05 | Integrated; UX/device QA open | Today، Planner، Calendar و Checklist |
-| NATIVE-06 | Integrated; device QA open | Health Connect sleep import، Habits و reminders |
+| NATIVE-06 | Partial; Health Connect import not implemented | ثبت دستی خواب، Habits و reminders موجودند؛ dependency/READ_SLEEP/rationale هست اما هیچ HealthConnectClient/Reader/ReadRecordsRequest/SleepSessionRecord در Native source وجود ندارد؛ NATIVE-06.5 باز است |
 | NATIVE-07 | Integrated; UX/device QA open | Workout، hydration، optional nutrition و focus |
 | NATIVE-08 | Integrated; UX/device QA open | Tasks، Events و Finance |
 | NATIVE-09 | Integrated; UX acceptance open | Manual trade journal، CRUD، checklist و R metrics |
@@ -121,6 +121,6 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 1. تکمیل reconnect/replay، اعلان تکراری در بازه طولانی و Device QA برای NATIVE-10.6 / Issue #49؛ PR #193 پوشش تستی اعتبارسنجی ورودی را اضافه می‌کند و هنوز منتظر CI است.
 2. ادامه UX-00…UX-07 با مالکیت فایل/ماژول مستقل و integration روی main تازه.
-3. تکمیل NATIVE-06.5، NATIVE-10.5، NATIVE-11.5، NATIVE-12.4 و NATIVE-13/14.
+3. پیاده‌سازی Health Connect sleep import در NATIVE-06.5 (فعلاً وجود ندارد)، سپس pagination/time mapping و Device QA؛ تکمیل NATIVE-10.5، NATIVE-11.5، NATIVE-12.4 و NATIVE-13/14.
 4. بررسی Dependabot compatibility matrix و Branch protection.
 5. پس از عبور تمام Gateها، Native-15 Release Candidate و Preview کنترل‌شده.
