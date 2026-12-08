@@ -180,7 +180,7 @@ fun AppNavigation(container: TraderAppContainer) {
             }
         },
         bottomBar = {
-            if (current != AppDestination.SETTINGS && current != AppDestination.ONBOARDING) {
+            if (current != AppDestination.SETTINGS && current != AppDestination.BACKUP && current != AppDestination.ONBOARDING) {
                 NavigationBar {
                     AppDestination.primary.forEach { destination ->
                         NavigationBarItem(
@@ -410,6 +410,7 @@ private fun DestinationPlaceholder(
                 AppDestination.TRADING -> "برنامه‌ریز و ژورنال ترید در NATIVE-09 پیاده‌سازی می‌شوند."
                 AppDestination.REPORTS -> "گزارش‌ها و تحلیل‌ها در NATIVE-12 پیاده‌سازی می‌شوند."
                 AppDestination.SETTINGS -> "تنظیمات برنامه"
+                AppDestination.BACKUP -> "پشتیبان‌گیری و بازیابی اطلاعات"
             },
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
