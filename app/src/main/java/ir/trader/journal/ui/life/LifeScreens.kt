@@ -164,6 +164,10 @@ fun LifeScreen(
                             note = source.dataOriginPackageName,
                             createdAtEpochMillis = now,
                             updatedAtEpochMillis = now,
+                            sourceRecordId = source.sourceRecordId,
+                            sourceProviderPackageName = source.dataOriginPackageName,
+                            sourceStartZoneOffsetSeconds = source.startZoneOffsetSeconds,
+                            sourceEndZoneOffsetSeconds = source.endZoneOffsetSeconds,
                         )
                         if (onImportSleep(record)) newlyImportedCount++
                     }
