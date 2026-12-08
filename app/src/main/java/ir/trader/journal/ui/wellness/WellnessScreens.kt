@@ -107,7 +107,7 @@ fun WellnessScreen(
     ) {
         Text("ورزش، تغذیه و تمرکز", style = MaterialTheme.typography.headlineMedium)
         if (visibleTabs.isNotEmpty()) {
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 visibleTabs.forEach { option ->
                     FilterChip(
                         selected = tab == option,
@@ -233,7 +233,7 @@ private fun WorkoutSection(
         ) { Text("شروع جلسه تمرین") }
     } else {
         Card {
-            Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text("جلسه فعال: ${activeSession.title}", style = MaterialTheme.typography.titleMedium)
                 Text("شروع: ${DateFormatter.dateTime(activeSession.startedAtEpochMillis, zone.id)}")
                 Button(
@@ -601,7 +601,7 @@ private fun FocusSection(
         }
     } else {
         Card {
-            Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text(active.subject, style = MaterialTheme.typography.titleMedium)
                 Text("شروع: ${DateFormatter.dateTime(active.startedAtEpochMillis, zone.id)}")
                 Text("وقفه‌ها: ${active.interruptionCount}")
