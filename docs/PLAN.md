@@ -183,7 +183,9 @@ Issueهای #53 و #29 (PWA)، #2 (Legacy WebView baseline) و #30 (مهاجرت
 
 | PR | موضوع | وضعیت/اقدام |
 |---|---|---|
-| #182 | ممیزی و همگام‌سازی کامل مستندات Native | شاخه جدید بر مبنای main `3b006eea`؛ PR بعد از انتقال نهایی مستندات ساخته می‌شود |\n| #181 | Native Preview workflow | Merged با SHA `3b006eea20df654e5209beb713e7d733c762ede0`؛ شش Check و post-merge main CI/CodeQL/Docs PASS |\n| #180 | ممیزی مستندات قدیمی | شاخه stale؛ پس از ایجاد PR #182 بسته می‌شود |
+| #182 | ممیزی و همگام‌سازی کامل مستندات Native | شاخه جدید بر مبنای main `3b006eea`؛ PR بعد از انتقال نهایی مستندات ساخته می‌شود |
+| #181 | Native Preview workflow | Merged با SHA `3b006eea20df654e5209beb713e7d733c762ede0`؛ شش Check و post-merge main CI/CodeQL/Docs PASS |
+| #180 | ممیزی مستندات قدیمی | شاخه stale؛ پس از ایجاد PR #182 بسته می‌شود |
 | #179 | Native Preview workflow | Closed as superseded by PR #181؛ تغییرات release workflow روی main جدید ادغام شدند |
 | #178 | Trading RTL/Font Scale test | Merged به main با `98d51cc31821ec4045e29357ad16b5076ecac0a8`؛ پنج Check و post-merge CI/CodeQL موفق |
 | #81 | setup-java 5→6 | Base قدیمی؛ rebase و سازگاری بررسی شود |
