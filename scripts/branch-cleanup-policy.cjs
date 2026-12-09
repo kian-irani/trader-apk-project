@@ -9,7 +9,7 @@ const SHA1 = /^[0-9a-f]{40}$/i;
 function hasRecordedExactSha(inventoryText, sha) {
   if (typeof inventoryText !== 'string' || !SHA1.test(sha || '')) return false;
   // A validated hexadecimal SHA contains no regular-expression metacharacters.
-  return new RegExp(`(^|[^0-9a-f])${sha}($|[^0-9a-f])`, 'i').test(inventoryText);
+  return new RegExp(`(^|[^0-9a-z])${sha}($|[^0-9a-z])`, 'i').test(inventoryText);
 }
 
 /**
