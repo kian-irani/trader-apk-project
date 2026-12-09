@@ -17,6 +17,8 @@ object TraderSpacing {
     val xl = 20.dp
     val xxl = 24.dp
     val xxxl = 32.dp
+    val formGap = 10.dp
+    val sectionGap = 14.dp
 }
 
 /** Standard motion durations and easing; screens should not invent local timing values. */
