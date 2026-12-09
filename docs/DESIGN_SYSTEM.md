@@ -10,7 +10,7 @@
 - PR #171 تست رگرسیون RTL و Font Scale بزرگ برای Today/Planner را اضافه کرده است.
 - مهاجرت تمام Feature screenها به توکن‌های مشترک و بازبینی بصری سراسری هنوز کامل نیست.
 - PR #178 تست Trading RTL/Font Scale را اصلاح و با CI موفق ادغام کرده است؛ این تست خودکار، جایگزین QA گوشی واقعی نیست.
-- Font resources اختصاصی Vazirmatn/Inter و نسبت‌دادن دقیق attribution/license باید پیش از اعلام تکمیل Typography از سورس بررسی شوند؛ fallback سیستم به‌تنهایی تکمیل فونت فارسی محسوب نمی‌شود.
+- فایل‌های Vazirmatn Regular/Medium/SemiBold/Bold و Inter Variable در `app/src/main/res/font/` bundle شده‌اند؛ `TraderTypography` و `TraderLatinFontFamily` آن‌ها را مصرف/ارائه می‌کنند. متن کامل SIL OFL 1.1 برای هر دو خانواده در `docs/licenses/` و فهرست منابع در `docs/FONTS.md` موجود است. **Attribution قابل مشاهده داخل برنامه هنوز پیاده‌سازی نشده** و باید به UX-01/Settings-About اضافه شود؛ بنابراین Typography از نظر asset/license آماده است اما پذیرش attribution کامل نیست.
 
 ## اصول طراحی
 
@@ -36,7 +36,7 @@
 
 ## Typography و Locale
 
-- فارسی با فونت Vazirmatn هدف طراحی است؛ لاتین با Inter هدف طراحی است، مشروط به bundle، مجوز SIL OFL و attribution داخل برنامه.
+- فارسی از Vazirmatn و محتوای صریحاً لاتین/عددی از Inter استفاده می‌کند؛ هر دو فونت به‌صورت محلی bundle شده و تحت SIL OFL 1.1 هستند. attribution داخل برنامه هنوز یک پذیرش باز UX-01 است.
 - وزن/اندازه متن از Material 3 typography roles پیروی کند؛ اندازه‌های محلی و Hardcoded تا حد ممکن حذف شوند.
 - 1.0x، 1.3x و 1.8x font scale بررسی شود.
 - اعداد و واحدهای مالی LTR؛ متن پیرامونی فارسی RTL؛ از bidi isolation/semantic formatting متناسب استفاده شود.
