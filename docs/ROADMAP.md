@@ -13,6 +13,20 @@
 - آخرین بررسی Pull Requestهای باز، فهرست خالی برگرداند. این مورد باید پیش از هر merge/cleanup بعدی دوباره بررسی شود.
 - CI سبز یا ادغام کد به‌تنهایی به معنی انتشار نیست. پذیرش واقعی دستگاه، مجوزها، MT5، Health Connect، Backup/Restore، accessibility و Doze همچنان مانع RC کامل‌اند.
 
+## برنامه تکمیلی مصوب — 2026-12-10
+
+این محدوده قبل از Release Candidate اولویت دارد و به‌صورت مرحله‌ای اجرا می‌شود:
+
+| مرحله | شناسه‌های اجرایی | خروجی و وابستگی |
+|---|---|---|
+| P0 Legacy audit | SCOPE-02.1–02.7 | استخراج ZIP، تحلیل کامل فایل‌ها، ماتریس LEG، fixture ناشناس و baseline regression |
+| P1 MT5 | MT5-01.1–MT5-05.5 | Parser، event model، ticket/account/server matching، SL/TP lifecycle، review و تست |
+| P2 Planner | PLAN-01.1–PLAN-05.3 | تنظیمات، قالب‌ها، generator، conflict preview، safe regeneration و reminders |
+| P3 Setup | ONB-01.1–ONB-03.2، SET-01.1–SET-03.2 | Welcome، onboarding قابل Resume/Skip، preview و Settings typed |
+| P4 UX/QA | UX-15.1–UX-16.1، QA-15.1–QA-17.2 | تکمیل همه stateها، accessibility، exact-head CI و Galaxy A53 |
+
+ریزتسک، مالکیت، ترتیب PR و Definition of Done در [PLAN.md بخش 4A](PLAN.md) است. تحلیل قابلیت‌های نسخه قدیمی و ماتریس انتقال در [LEGACY-WEBVIEW-ANALYSIS.md](LEGACY-WEBVIEW-ANALYSIS.md) قرار دارد. ZIP مستقیم هنوز نیازمند استخراج است و تا آن زمان ممیزی Java/JS آن باز می‌ماند.
+
 ## نقشه نسخه‌ها
 
 
