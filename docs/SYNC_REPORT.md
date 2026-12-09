@@ -547,3 +547,107 @@ PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `482
 - Exact-head checks: Android CI `48280230799` PASS (unit tests, Android lint, Debug APK and Room schema artifacts); CodeQL `48280230340` PASS (Java/Kotlin and JavaScript/TypeScript); Documentation Link Check `48280230548` PASS; Dependency Review `48280230443` PASS; Artwork export `48280230426` PASS.
 - Post-merge safe cleanup run `48280811167` PASS with 0 deleted / 85 preserved. The PR #242 source branch was preserved because this exact tip was not yet present in the committed inventory at execution time; it is recorded here for a future guarded cleanup run. No divergent or unreviewed branch is authorized for deletion.
 - Post-merge CI run `48280811226` and CodeQL run `48280810963` were still running at the time this record was authored; do not mark them PASS until completed.
+
+
+## Current branch-tip inventory — pre-cleanup snapshot (2026-12-09)
+
+- Snapshot base main SHA: `8c2c37b6dde65da0119295b6c4f2fef4e254db84`.
+- Live refs at capture: 88 (main + 87 topic refs). The temporary documentation audit branch `docs/phase-a-j-audit-and-branch-inventory-20261209` is intentionally excluded because this snapshot describes refs present before its own PR is merged.
+- Each row records the exact current branch tip SHA returned by GitHub at capture time. This is the required exact-tip evidence for the safe cleanup guard, not authorization to delete every listed branch.
+- Deletion remains restricted to the workflow policy: exact same-repository merged PR head to main with reachable merge commit, or a complete empty diff against main; branch must have no open PR, not be protected, and its tip must remain unchanged during the final recheck. Unique/diverged and policy branches are preserved.
+- `chore/disable-dependabot-automation` is intentionally preserved pending the repository owner policy decision. Old dependency branches with unique or unreviewed content are also preserved unless the guard proves exact safe deletion.
+
+| Branch | Exact tip SHA |
+|---|---|
+| chore/deps-github-script-v9-current-main | `8294d5c6d31fc13f23a707629ad22fe9f64fce8f` |
+| chore/deps-github-script-v9-final | `c20c61c0dfb340108b8ab5db982b86214c415be9` |
+| chore/deps-github-script-v9-refresh | `a29ab5f98aa17bb6b3f1e54234a792c3dbdfeada` |
+| chore/deps-review-action-v5-refresh | `185055807dacf652503e5529da95f25a07b41076` |
+| chore/deps-robolectric-4.18.1-refresh | `02dc3f18f6cbfd4a1abb655694ce35140c6fcbde` |
+| chore/deps-setup-go-v7-refresh | `dae5dfc63510e1f5a9112afa88938798fb2296c6` |
+| chore/deps-setup-java-v6-current-main | `4b3ce475ff27eaa1fe2d1b3a6682a64e40c144f3` |
+| chore/deps-setup-java-v6-refresh | `9239c9ff28111ed0a1737d474166134e92a88d1a` |
+| chore/disable-dependabot-automation | `0a62809a0d67155c60f7ba17eebd6de961c38c07` |
+| chore/phase0-repository-sync | `7f89259f78b58b1c87a8b524503d2f99d4bfd1ad` |
+| dependabot/github_actions/actions/setup-go-7 | `753f642526d37956a4938e98d89b2256802a66bb` |
+| dependabot/github_actions/actions/setup-node-7 | `c84616201e89eae683c1df34ee3e1ff879ddbf93` |
+| dependabot/gradle/gradle-wrapper-9.9.3 | `9d934bd181cd0b420ab59a40b79a7f58f1d1b5e8` |
+| dependabot/gradle/org.jetbrains.kotlin.android-2.5.0 | `a757a774555d76004afca26c4b71ce760fe262dc` |
+| docs/live-status-reconciliation-2026-12-07 | `e17383ee8861e60e7ac63949c488a3542dfc8f13` |
+| docs/native14-runtime-and-qa-status | `64e0913c91758129e78e76943465d46e2385aba2` |
+| docs/native-11-backup-navigation-status | `2cbda3ed037666060947bb31a8d40d852b6f7f25` |
+| docs/native-11-recovery-status-main | `bc883885cac416094cb6f078cd314edcfb4aab7d` |
+| docs/native-plan-roadmap-reconciliation-2026-12-08 | `860796e006d293c7f57e42a76e057d15d4b53c49` |
+| docs/phase-26-finalize-handoff | `2f2beb942bb5a4d7509a6a26fc5238d3a9ce32fb` |
+| docs/post-phase0-merge-sync | `a8741127ecff157f1c536daac2db34882b1e1f96` |
+| docs/post-pr242-main-sync-20261209 | `7078c91a548aa1902eb52949ad01bb04af9f4457` |
+| docs/post-pr244-status-and-font-attribution-20261209 | `a0ad2a384036ed9b3482b27691e27404f128e625` |
+| docs/reconcile-after-health-connect-merge | `de7b37bd54c05787958d3f35da7a854934243c27` |
+| docs/reconcile-main-after-pr209 | `040016a0e2dc8a04cfcd002ad0f9536f8d0a0e4d` |
+| docs/reconcile-main-and-orphan-audit-20261209 | `2be5e39de2698fb7c3f496f9219c378f6f6d461a` |
+| docs/reconcile-pr191-pr193-ci | `7283831c78d1c417e8d6b2dbd859e1510d384b78` |
+| docs/reconcile-pr195-main-a392d6a | `86d0d1dd0776cd41e9a89faf04ff47c53b990fc8` |
+| docs/repository-presentation-refresh | `f9448ecf38dbef0f04a2b9217ecd646784aebfb5` |
+| docs/2026-12-08-integrate-ux-pr170-171 | `7a2530217a056c81c8cf7bdb7ffe015c585392f6` |
+| docs-native14-qa-current | `58419d07dbdc649c9622557f356451dba95bb8c4` |
+| docs-native14-qa-v2 | `2abd8459b9b23e076370d5ece538c9f9afbe4f99` |
+| feat/android-native-ux-redesign | `c4b1f4c948af696a3953b037a52c44f358526cc4` |
+| feat/native-05-dashboard-planner-checklist | `8d8bc978232e3dfd89feeefc4c05b4db5204fd8b` |
+| feat/native-10-clear-reviewed-history | `86ffda3dd8b6d883c465788d8cf369df1991a27d` |
+| feat/native-10-mt5-inbox | `5edeca8e4df5f39696648fe4c474c417e6232273` |
+| feat/native-10-mt5-inbox-foundation | `f7bbd45cff91b52ecfd222120eb0c57057ca04b0` |
+| feat/native-11-backup-crypto | `2799e10580e1a407f709b302d75119ed6778633a` |
+| feat/native-11-crash-recovery | `770f143de91026d041d7a5e9da2553c3d8f753b1` |
+| feat/native-11-crash-recovery-journal | `e107b8f819e51f70af074c2e315395dbde55ad4f` |
+| feat/native-12-3-trade-account-currency | `dcc36284089def7216a087ad8399e40337287647` |
+| feat/native-12-trade-analytics | `1baba6f1a4dc747b9a848527e288075e01e02304` |
+| feat/native-14-retire-webview-runtime | `3b25a4e303f69ad6e9d93596c9e8614de9fe58f5` |
+| feat/native-ux-finalization | `dedd408e2b0729a8bf6ee27217f6294cafa9334e` |
+| feat/phase07-backup-restore | `4f6c6566549b330ee705eed47351bda09db33745` |
+| feat/phase07-workout-storage | `67d91524e9f1db15eadec1b231953f1cf4340c86` |
+| feat/phase07-workouts-ui-integration | `a0b6cce5554c3297b5db913e4b0665f8e6bd1092` |
+| feat/ux-01-semantic-amoled-consolidated | `0b6ced646dd633534bfb485a005d71dc8d28a5e0` |
+| feat/ux-01-semantic-theme-foundation | `35d8d81476ecda424fbc0d69c8375ec959e4a13a` |
+| feat/ux-04-dashboard-bento | `47d0d23cdbdcb6d9590ad6e0e9936751bcd2590f` |
+| feat/ux-05-trade-entry-polish | `9d681b2b9796c32f9e2f03acf1c1f19c66de503e` |
+| feat/ux-06-daily-timeline | `138c42ba5d192c0884f46b2aa0000942b0fcc794` |
+| feat/ux-07-accessibility-semantics | `0342b7114a2356bd6584adf1c89eb9d95b6a7707` |
+| fix/cleanup-merged-pr-sha-guard-20261209 | `6d9f048cba618dea304e7ecb4756a14fdf89a5b3` |
+| fix/docs-sync-api-batching-20261209 | `a5b931ebfbeef327c55745ca1b7f4a52bd1964f4` |
+| fix/mt5-close-candidate-filter | `8e75970ac3d72666def1b48925b573d6c2869553` |
+| fix/mt5-close-confirmation-context | `b8f1c4ad1e091ca6cc6b96f0b0ad1bf72ee39b73` |
+| fix/mt5-order-actions-ui | `ce2f3fbfc9dea7361b414ff653437980eeb7e8d8` |
+| fix/mt5-persistent-dedupe-2026-12-06 | `bc49271db8e0ee6ef1b98c7729f18c6c256116f3` |
+| fix/pages-first-time-setup | `95f5d5a809e5cba5c3fbc7fb1b6eb67f5a300eb9` |
+| fix/room-schema-snapshot-gate | `595a28778fdc32a304fe3d0159ad7214044d9fb8` |
+| fix/squash-merged-branch-cleanup-guard-20261209 | `05ba7ad3279cf3903e1c06025744fbcfa46f38a7` |
+| fix/today-loading-empty-state-20261209 | `ae1cc7bd6c20d9c8c05e43840344505dad78ea6e` |
+| fix/ux01-amoled-baseline | `454d00b4cbbb4b2e874e8a718a04c024105b4d2d` |
+| main | `8c2c37b6dde65da0119295b6c4f2fef4e254db84` |
+| maintenance/branch-hygiene-automation | `e0e4cbfa131b218d9de8ee07ea253e64d81c3cc6` |
+| native/native-08-tasks-events-finance | `eaf906cc4452ec27ea841c01ad805d181d978775` |
+| native-10/review-edit-inbox-events | `ddaa92bbcd47dfdf79a7e26a8d037e996a04283e` |
+| native-10/review-edit-inbox-events-main | `68d4b2d59836c94fe30a4bf83ed7036fb66a2470` |
+| native-10/review-edit-inbox-events-main-v3 | `e4eaa6f75cc49040ae1123fca8cd509d45670b35` |
+| native-10/review-edit-inbox-events-v2 | `f33e03ba54352f38e3fdebd2a13f41ae4db2bdec` |
+| release/phase-7-v0.7.0-preview.1 | `17cca69c636b45499ab3fef734983c3ae01c829a` |
+| release/phase-26-v0.26.0-preview.1 | `baf182ae0cab72599a6eb9f51c8cd50a9446edc8` |
+| test/mt5-hedged-explicit-close-20261209 | `cb7aa51879561578b914f8b88c03719e707f4696` |
+| test/mt5-parser-ambiguity-guards-20261209 | `2247a0665c5db163b7040ff5a2c71bec9ba9c13f` |
+| test/mt5-zero-profit-out-of-order-20261209 | `419e0bb062642ce40a905ff9ab520cd46b70288d` |
+| test/native-10-mt5-review-validation | `d89a1cc19898bea0b4cbb2a994dfdc0aa799c898` |
+| test/native-trade-validation-ui-20261208 | `c3942ba7261976e8f31661747bfb8d8ca4debff2` |
+| test/settings-font-attribution-regression-20261209 | `3a2d51013b3080459d63b9f28ca67df9f96a284b` |
+| test/today-enabled-module-entrypoints-20261209 | `d58c81325b9aea6d7e3cf578e67a5044fba1e86c` |
+| ux/ux-00-font-assets | `8dfced09fc7969b2c1734df9d43004e431000c73` |
+| ux/ux-00-golden-baselines | `ee0b4e60d64514e7e0e17fac6126118c4405ab85` |
+| ux/ux-00-screenshot-baselines | `77af0f0c91d041b5962df2ea5d99274f0c3d0ef8` |
+| ux/ux-00-screenshot-baselines-main | `e2ce1f99a0cd45688b0b356c7bee6816e2985843` |
+| ux/ux-01-semantic-design-system | `4c10eb9c4f3aeb068d5d1dc6303fe5d997eeb819` |
+| ux/ux-01-semantic-design-system-current | `b3d58ec3e66cc2175fc81156db6dec335782001b` |
+| work/native15-preview-release-hardening-20261208 | `491e16db893d9c06008bdfe96a7a818ebd4d27a2` |
+| work/native-health-connect-schema-v6 | `31d2138a7e387f9961692b102373a7184baf2159` |
+
+### Post-merge cleanup follow-up
+- Safe cleanup run `48297258384` on main `8c2c37b6dde65da0119295b6c4f2fef4e254db84` completed successfully with `Deleted 0; preserved 88`, because the previous committed inventory did not contain these exact current tips.
+- After this snapshot merges, verify the next push-triggered cleanup run. Record exact deleted and preserved counts from its job log; do not infer deletion from a successful workflow conclusion alone.

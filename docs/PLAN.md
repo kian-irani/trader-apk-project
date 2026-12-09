@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main `b8b6656c07a8b77368e2861fe35473abfa1f787f` پس از ادغام PR #244 است. PR #242 و #244 تست‌های breakeven، رویداد خارج از ترتیب و انتخاب صریح پوزیشن Hedging را پوشش می‌دهند؛ تمام بررسی‌های exact-head هر دو PR موفق شدند. CI، CodeQL و safe cleanup پس از ادغام #244 روی main همگی موفق شدند (runها `48285424071`، `48285424121` و `48285424077`).
+> آخرین بازبینی: 2026-12-09؛ main 8c2c37b6dde65da0119295b6c4f2fef4e254db84 پس از merge شدن PR #246 است. PR #246 regression test ورودی‌های Life/Wellness/Personal را هنگام غیرفعال‌بودن Planner افزود؛ تمام exact-head checks آن موفق‌اند. پس از merge، CI 48297258354 و CodeQL 48297258313 نیز PASS شدند. Safe cleanup 48297258384 با ۰ حذف / ۸۸ حفظ موفق شد؛ snapshot SHAها برای اجرای بعدی cleanup در همین بازبینی ثبت می‌شود.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -26,15 +26,16 @@
 
 | حوزه | وضعیت | توضیح |
 |---|---|---|
-| NATIVE-01 تا NATIVE-09 | پایه Native ادغام‌شده؛ Health Connect import اولیه موجود و pagination در حال اصلاح | ماژول‌های زندگی، شخصی، مالی و واردسازی اولیه خواب موجودند؛ تکمیل pagination، provenance و Device QA در NATIVE-06.5 باز است |
-| NATIVE-10 | پیاده‌سازی یکپارچه؛ پذیرش دستگاه باز | Listener بومی، رضایت دوگانه، صف Room، بررسی/ویرایش/حذف و واردسازی تأییدشده؛ چرخه واقعی مجوز و قالب اعلان‌ها نیازمند Device QA |
-| NATIVE-11 | پیاده‌سازی و تست خودکار ادغام‌شده | Backup کامل Room/DataStore، رمزگذاری، SAF، Preview/Restore و recovery؛ QA گوشی واقعی باز |
-| NATIVE-12 | گزارش‌ها ادغام‌شده؛ پذیرش نهایی باز | Trading/Life/Wellness/Finance و جداسازی حساب/ارز؛ بازبینی صحت و UX نهایی |
-| NATIVE-13 | در حال تکمیل | امنیت، دسترس‌پذیری، RTL/LTR، فونت بزرگ، TalkBack و کارایی |
-| NATIVE-14 | حذف WebView از Android Runtime انجام‌شده؛ ممیزی نهایی باز | PR #156؛ فقط parity audit، بررسی وابستگی‌های Legacy و Device smoke باقی است؛ توسعه WebView ممنوع |
-| NATIVE-15 | مسدود تا عبور از Gateها | publisher در PR #181 ادغام شده؛ آخرین Preview محدود `v0.7.0-preview.2` یک APK unsigned Debug و Wellness-only است؛ RC/Production تا QA و پذیرش نهایی مجاز نیست |
-| UX-00…UX-07 | جزئی/در حال تکمیل | PR #191 جهت RTL/LTR را بر اساس locale اصلاح کرد؛ localization کامل و Device QA هنوز باز است |
-| مستندات و ریپو | DOC-01..04 ادغام‌شده؛ نگهداری پیوسته فعال | PR #185 و این بازبینی پس از PR #186، STATUS/PLAN/ROADMAP را با main و CI واقعی همگام کردند |
+| NATIVE-01/02/04 | Implemented | تصمیم Native، Kotlin/Compose، Domain، Room/DataStore/Repository و Toolchain پایه در main |
+| NATIVE-03 + UX-02/03 | Integrated; acceptance open | onboarding، Settings، module registry و Permission Center پیاده‌سازی شده؛ dependency/permission lifecycle و Device QA باز |
+| NATIVE-05/06/07/08 | Integrated; acceptance open | Today/Planner/Calendar/Checklist، Life/Wellness/Personal، Health Connect pagination و provenance موجود؛ timezone/DST، lifecycle و UX/device QA باز |
+| NATIVE-09 + UX-05 | Core integrated; acceptance open | ژورنال دستی، validation و گزارش‌های پایه موجود؛ محاسبات/ارز/حساب/UX نهایی باز |
+| NATIVE-10 | Implemented; physical QA open | MT5 listener، consent دوگانه، bounded Room inbox و review/import؛ close ambiguity/breakeven/order/stale/hedged regressions در #237/#242/#244 |
+| NATIVE-11 | Implemented; physical QA open | encrypted Room/DataStore backup، SAF و crash recovery؛ پذیرش واقعی دستگاه باز |
+| NATIVE-12 | Integrated; correctness/UX open | گزارش‌های Trading/Life/Wellness/Finance ادغام شده‌اند؛ صحت و edge caseها باز |
+| NATIVE-13 + UX-00…07 | Partial | semantic design/accessibility tests بخشی از پوشش خودکارند؛ migration تمام screenها، localization، TalkBack و performance/device QA باز |
+| NATIVE-14 | Runtime boundary complete; final audit open | WebView Activity/JS bridge از Runtime حذف شده؛ dependency/artifact و device smoke باز |
+| NATIVE-15 | Blocked | RC کامل تا عبور از تمام کیفیت‌سنجی‌ها و Device QA مجاز نیست |
 
 ## 4. تسک‌های اولویت‌دار
 
@@ -52,6 +53,9 @@
   - نتیجه: taxonomy و root allowlist بازبینی شد؛ سندهای جاری/تاریخی تفکیک و PR #182 ادغام شد.
   - Validation: Documentation Link Check موفق؛ هیچ source، Room schema یا workflow به‌عنوان پاک‌سازی مستندات حذف نشد.
 
+- [x] **PHASE-AJ-01 — ممیزی ابتدا تا انتهای فازهای A تا J**
+  - نتیجه: وضعیت پیاده‌سازی، تست‌های ادغام‌شده و Gateهای باز برای هر ۱۰ فاز با سورس و Issueهای باز تطبیق داده شد؛ پیاده‌سازی ادغام‌شده از پذیرش نهایی/Device QA تفکیک شد.
+  - مرجع: جدول Phase-by-phase acceptance audit در docs/STATUS.md و معیارهای خروج در docs/MASTER_ROADMAP.md.
 - [x] **DOC-04 — همگام‌سازی پیوسته شواهد و Snapshotهای جاری**
   - Scope: پس از هر merge، STATUS/PLAN/ROADMAP و جدول PR/CI با SHA و وضعیت واقعی به‌روز بمانند؛ متن‌های تاریخی از سند جاری جدا باشند.
   - پذیرش: هیچ PR ادغام‌شده به‌عنوان باز نمایش داده نشود؛ Run قدیمی به main جدید نسبت داده نشود؛ تناقض PLAN/ROADMAP/STATUS باقی نماند.
@@ -73,18 +77,12 @@
   - اقدام: بررسی semantics و ساختار nested scroll/LazyColumn، fixture معامله و متن واقعی UI؛ بازتولید تست حداقلی؛ اصلاح علت و افزودن Regression Test.
   - نتیجه: افزودن testTag به LazyColumn و اسکرول کانتینر بیرونی پیش از assert؛ PR #178 روی head `fd64f695e2745884a61f1c1d16fa9fc2accf44be` با Android CI `48048649230`، CodeQL `48048649240`، Dependency Review `48048649237`، Docs `48048649218` و Artwork `48048649259` موفق و سپس با merge SHA `98d51cc31821ec4045e29357ad16b5076ecac0a8` ادغام شد. Post-merge main CI `48049541320` و CodeQL `48049541305` نیز PASS شدند.
 
-- [ ] **CI-02 — تعیین تکلیف PRهای Dependabot قدیمی**
-  - PRهای باز: #78 تا #88 (۱۱ مورد Dependabot؛ جزئیات دقیق در STATUS).
-  - بررسی refها روی main `36638475059e74094b1b8c811cc9b6a1f7e6df31`: هر ۱۱ شاخه یک Commit ahead و ۲۸ تا ۹۲ Commit behind هستند؛ هیچ‌کدام به‌صورت خودکار merge یا delete نمی‌شوند.
-  - Checkهای تاریخی روی headهای قدیمی: #78، #80–#84 و #86 موفق؛ #79، #85 و #87 در Android/Toolchain شکست دارند؛ #88 Android CI موفق ولی CodeQL Java/Kotlin شکست دارد. این نتایج قدیمی، اعتبارسنجی روی main فعلی محسوب نمی‌شوند.
-  - ریشه شکست #79: Navigation Compose 2.10.2 و lifecycle 2.11.0 به compileSdk 37 و AGP حداقل 9.1 نیاز دارند؛ baseline فعلی compileSdk 36 و AGP 8.13.0 است.
-  - ریشه شکست #85: Gradle 9.9.3 با AGP 8.13.0 ناسازگار است؛ AGP به Gradle internal API متکی است که در Gradle 9.6 حذف شده. workflow guard نیز Wrapper 8.14.8 را تا تصویب ارتقای Toolchain pin می‌کند.
-  - ریشه شکست #87: AGP 9.5.3 حداقل Gradle 9.6 می‌خواهد، درحالی‌که Wrapper فعلی 8.14.8 است.
-  - #88: CI عادی روی head قدیمی موفق شد، اما CodeQL Java/Kotlin در build با Kotlin daemon failure متوقف شد؛ علت دقیق compiler diagnostic در شواهد فعلی مشخص نیست و نباید حدس زده شود.
-  - Toolchain baseline: AGP 8.13.0، Kotlin/Compose plugin 2.3.0، KSP 2.3.15، Gradle Wrapper 8.14.8، JDK 17؛ AGP/Kotlin/Gradle باید در یک compatibility matrix هماهنگ ارزیابی شوند.
-  - ممنوع: ادغام دسته‌جمعی نسخه‌ها یا ارتقای تصادفی Toolchain.
-  - اقدام مالک: فایل `.github/dependabot.yml` در main هنوز schedule هفتگی دارد؛ شاخه `chore/disable-dependabot-automation` حذف آن فایل را پیشنهاد می‌کند اما ادغام نشده است. توقف زمان‌بندی با حذف collaborator یکی نیست و باید جداگانه توسط مالک تصمیم‌گیری شود.
-  - Validation: مقایسه refها، file diff و logهای failure انجام شد؛ برای هیچ PR وابسته‌ای CI جدید روی main جاری اجرا نشده است.
+- [x] **CI-02 — بازبینی وضعیت PRها و dependency branches**
+  - وضعیت زنده پس از merge PR #246: هیچ PR بازی در مخزن باقی نمانده است.
+  - PRهای قدیمی dependency بسته‌اند؛ شاخه‌های با tip متفاوت از PR head یا محتوای یکتا حذف نمی‌شوند. هیچ ارتقای Major برای Gradle/AGP/Kotlin به‌صورت گروهی یا بدون compatibility matrix انجام نمی‌شود.
+  - فقط branchهایی برای حذف به cleanup سپرده می‌شوند که SHA دقیق ثبت‌شده، نبود PR باز و اثبات merge/reachability یا diff خالی نسبت به main داشته باشند.
+  - شواهد: docs/SYNC_REPORT.md snapshot فعلی SHAها را نگه می‌دارد؛ cleanup run بعدی باید نتیجه حذف/حفظ را ثبت کند.
+
 
 ### P0 — تجربه و قابلیت‌های Native
 

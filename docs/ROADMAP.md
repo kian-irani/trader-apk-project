@@ -19,22 +19,15 @@
 
 این جدول هدف نسخه‌ها را نشان می‌دهد؛ ادغام کد یا CI سبز به‌تنهایی به معنی تکمیل نسخه یا انتشار APK نیست.
 
-## وضعیت واقعی در ۹ دسامبر ۲۰۲۶ — آخرین main `32938b8938373530016a21cea237380b87365cca`
+## وضعیت واقعی در ۹ دسامبر ۲۰۲۶ — main 8c2c37b6dde65da0119295b6c4f2fef4e254db84
 
-- **NATIVE-01 تا NATIVE-09:** در main ادغام شده‌اند.
-- **NATIVE-09.5:** تست‌های Compose اعتبارسنجی معامله (خطای SL/TP جهت BUY/SELL، معامله باز با SL/TP خالی، و P/L بدون Exit) در PR #183 ادغام شده‌اند؛ Android CI روی main جدید موفق بوده است.
-- **NATIVE-10:** دریافت اعلان MT5 با دو Gate رضایت، صف بازبینی، تاریخچه، dedupe و واردسازی تأییدشده پیاده‌سازی شده است؛ چرخه واقعی مجوز و payloadهای واقعی به Device QA نیاز دارند.
-- **NATIVE-10.7/10.8:** تطبیق حساب MT5 در Repository و محدودکردن عملیات import در UI به DEAL در PRهای #214 و #216 ادغام شده‌اند.
-- **NATIVE-10.9:** PR #219 فهرست Close candidateها را با guardهای کامل Repository هم‌راستا کرد و حالت exitPrice بدون closedAt را نیز در Repository محافظت می‌کند؛ PR #219 با merge SHA `32938b8938373530016a21cea237380b87365cca` ادغام شد؛ head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9`. تست Dialog ناپایدار با domain policy خالص و تست ماتریسی جایگزین شد؛ تمام Checkهای exact-head PASS هستند. Post-merge Android CI `48197569461` و CodeQL `48197569460` هر دو PASS شدند؛ تسک روی main کامل است.
-- **NATIVE-10.6:** هستهٔ queue reliability در PR #186 پیاده‌سازی و در main ادغام شد: سقف ۵۰۰ Pending، dedupe پیش از ظرفیت، عدم حذف خودکار Pending، prune فقط history بازبینی‌شده و هشدار پایدار queue-full/storage failure. reconnect/replay، تکرار بلندمدت و Device QA هنوز باز است.
-- **NATIVE-11:** Full Room + DataStore backup/restore، رمزگذاری و recovery journal پیاده‌سازی و تست خودکار شده‌اند؛ SAF و recovery فیزیکی روی دستگاه باید تأیید شوند.
-- **NATIVE-12:** گزارش‌های Trading/Life/Wellness/Finance ادغام شده‌اند؛ صحت نهایی edge caseها، UX و Device QA باز است.
-- **NATIVE-13:** ممیزی امنیت، TalkBack، RTL/LTR، font scale، عملکرد و QA دستگاه تکمیل نشده است.
-- **NATIVE-13.1:** PR #220 تست‌های خودکار TalkBack semantics برای metric/status و fontScale=2.0 را به‌عنوان workstream مستقل اضافه کرده؛ PR #220 با merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد و تمام Checkهای exact-head موفق‌اند؛ post-merge CI و CodeQL PASS شده‌اند؛ Device QA همچنان لازم است.
-- **NATIVE-14:** WebView Activity و JavaScript Bridge از Android runtime حذف شده‌اند؛ Gradle asset mirror قدیمی را از APK کنار می‌گذارد و CI این مرز را کنترل می‌کند. Legacy source هنوز در مخزن است و فقط برای ممیزی/تست تاریخی باقی می‌ماند.
-- **NATIVE-15:** Workflow انتشار Debug Preview در PR #181 سخت‌سازی و ادغام شده است؛ آخرین Preview محدود `v0.7.0-preview.2` (Wellness-only، unsigned Debug) موجود است؛ RC و Preview جدید تا تکمیل Gateها مسدود است.
-- **UX-00 تا UX-07:** به‌صورت برش‌های مستقل پیش می‌روند؛ هیچ‌کدام صرفاً با ادغام یک PR Done محسوب نمی‌شوند.
-
+- PR #246 ادغام شد؛ regression test تضمین می‌کند ورودی‌های Life، Wellness و Personal در Today با خاموش‌بودن Planner همچنان نمایش داده شوند و callback صحیح اجرا شود.
+- Post-merge Android CI و CodeQL هر دو PASS هستند. Safe cleanup موفق شد اما تا ثبت SHAهای تازه در SYNC_REPORT هیچ شاخه‌ای حذف نکرد.
+- PHASE A پایه Native تکمیل؛ PHASE B/C یکپارچه با UX و Device QA باز؛ PHASE D/G هسته ژورنال و گزارش ادغام‌شده با پذیرش محاسبات/UX باز؛ PHASE E/F پیاده‌سازی و تست خودکار ادغام‌شده با Device QA باز؛ PHASE H جزئی؛ PHASE I Runtime مرزبندی شده ولی audit نهایی باز؛ PHASE J تا عبور از تمام Gateها مسدود است.
+- MT5 automated close regressions: PR #237 ambiguity/safe selection، PR #242 breakeven/out-of-order و PR #244 explicit hedged selection.
+- Health Connect و Backup/Restore پیاده‌سازی و تست خودکار دارند؛ اعتبارسنجی provider واقعی، permissions، interruptions و restore باید روی دستگاه واقعی انجام شود.
+- Preview فعلی v0.7.0-preview.2 فقط Wellness-only و unsigned Debug است؛ انتشار RC یا نسخه کامل ادعا نمی‌شود.
+- وضعیت جزئی و Gateهای دقیق هر فاز در [STATUS.md](STATUS.md) و [MASTER_ROADMAP.md](MASTER_ROADMAP.md) است؛ CI به‌تنهایی به معنی تکمیل فاز نیست.
 ## اصول تحویل
 
 1. مقصد محصول Native Android با Kotlin و Jetpack Compose است؛ قابلیت جدید روی WebView/PWA ساخته نمی‌شود.

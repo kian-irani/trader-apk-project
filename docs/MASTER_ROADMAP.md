@@ -1,9 +1,23 @@
 # Master Roadmap — Life & Trading Assistant
-> بازبینی دامنه و ترتیب اجرا: 2026-12-09؛ PRهای #223، #221، #220، #219 و #80 ادغام شده‌اند؛ main `02ddb492b5944fd80471fd7322352ee1fd568543` است؛ CI `48206784958`، CodeQL `48206785099`، Docs Sync `147972578168`، Web `48206784954` و Pages `48206784899` PASS شدند؛ cleanup `48206784999` به‌علت 404 بدون حذف شاخه شکست خورد.
-> مرجع وضعیت اجرا: [STATUS.md](STATUS.md) · برد تسک‌ها: [PLAN.md](PLAN.md)
+> آخرین ممیزی فازها: 2026-12-09؛ main برابر 8c2c37b6dde65da0119295b6c4f2fef4e254db84 است. PR #246 ادغام شده، تمام exact-head checks موفق و post-merge CI 48297258354 و CodeQL 48297258313 نیز PASS هستند.
+> وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
 
-آخرین main: `02ddb492b5944fd80471fd7322352ee1fd568543`؛ PRهای #223 و #80 ادغام شده‌اند، 6 PR و 12 issue باز هستند و Phase 0 هنوز refresh وابستگی‌ها و orphan audit دارد. آخرین Native Preview منتشرشده `v0.7.0-preview.2`، یک Debug unsigned و Wellness-only است؛ نسخه production/Play Store وجود ندارد و از main فعلی preview جدیدی منتشر نشده است.  PR #220 و #219 پس از PASS تمام Checkهای exact-head با squash merge ادغام شدند. Post-merge Android CI `48197569461`، CodeQL `48197569460` و Safe cleanup `48197569529` همگی PASS شدند؛ PR #219 روی main کامل تأیید شد. PR #219 با head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9` و merge SHA `32938b8938373530016a21cea237380b87365cca` ادغام شد؛ فیلتر eligibility به domain policy خالص منتقل و ماتریس آن تست شد، UI همان policy را مصرف می‌کند. گزارش Android آن PR: ۲۳۳ تست، صفر شکست و یک skipped. PR #214 تطبیق حساب MT5 و migration Room v7 را اضافه کرد؛ PR #216 عملیات ثبت را به DEAL محدود کرد. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
+## Latest phase acceptance audit — 2026-12-09
 
+| فاز | وضعیت | موارد باقی‌مانده برای خروج |
+|---|---|---|
+| A — Foundation | Implementation complete | کنترل پیوسته Toolchain/CI و schema؛ بدون تغییر Major بدون ماتریس سازگاری |
+| B — Onboarding/Settings/Permissions | Integrated; acceptance open | module dependencies، denied/revoked، resume/skip، timezone و permission lifecycle روی دستگاه؛ Issues #44/#47 |
+| C — Life Core | Integrated; acceptance open | Today end-to-end، reminders، timezone/DST، restart و Health Connect واقعی؛ Issues #4/#46/#50؛ PR #246 تست مستقل بودن ورودی‌های Life/Wellness/Personal از Planner را افزود |
+| D — Trading Journal/Risk | Core integrated; acceptance open | گزارش‌ها، حساب/ارز، edge cases مالی، filters، detail screens و UX نهایی؛ Issues #31/#52 |
+| E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، واقعی بودن notification variants و عدم افشای raw payload؛ Issues #45/#48/#49. Automated tests #237/#242/#244 cover ambiguity, breakeven, ordering and hedged selection |
+| F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device؛ Issue #32 |
+| G — Reports | Basic reports integrated | calculation correctness, date-window edges, currency/account separation and empty/error UX |
+| H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization, RTL/LTR, TalkBack, focus/touch targets, 1.0x/1.3x/1.8x font scale and profiling; Issues #31/#52/#32 |
+| I — Native/Legacy retirement | Android Runtime boundary complete | dependency/APK audit and fresh install/upgrade/restart/device smoke; Issue #32 |
+| J — Release Candidate | Blocked by A–I acceptance | device evidence, all exact-head/main gates, artifact provenance and explicit release approval; current v0.7.0-preview.2 remains Wellness-only unsigned Debug |
+
+Automated CI and source audits are not substitutes for physical-device acceptance. No phase is marked fully accepted when its remaining device gates have no evidence.
 
 ## 1. تعریف محصول و تصمیم پلتفرم
 
