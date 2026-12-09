@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main جاری `97a654cecc08009ca2d74b2af69d7f99824b27a5` پس از PR #235 است. PR #235 حالت Loading و روز بدون فعالیت را در Today اصلاح کرد. Post-merge CI `48262090413` و CodeQL `48262090507` هنگام snapshot در حال اجرا بودند؛ cleanup `48262090587` موفق (۰ حذف / ۱۳۲ حفظ). Issue #224/#225 بسته؛ ۱ PR مستنداتی (#236) و ۱۱ Issue باز.
+> آخرین بازبینی: 2026-12-09؛ main جاری `97a654cecc08009ca2d74b2af69d7f99824b27a5` پس از PR #235 است. PR #235 حالت Loading و روز بدون فعالیت را در Today اصلاح کرد. Post-merge CI `48262090413` و CodeQL `48262090507` هر دو PASS شدند؛ cleanup `48262090587` موفق (۰ حذف / ۱۳۲ حفظ). Issue #224/#225 بسته؛ ۱ PR مستنداتی (#236) و ۱۱ Issue باز.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
