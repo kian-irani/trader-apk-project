@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ آخرین main `d45da8339194c632151c4142b7bac553399f95f6` است؛ PR #221 پس از PRهای #220 و #219 ادغام شد. Post-merge Android CI `48198920946`، CodeQL `48198920956`، Documentation Link Check `48198920902` و Safe cleanup `48198920973` همگی PASS شدند. PR #223 روی head فعلی `dfecaeb868b0a0ccf9437404b9933000651951e1` هنوز منتظر exact-head CI/CodeQL است. PR #219 روی head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9` تمام Checkهای exact-head را PASS کرد (CI `48197086138`، CodeQL `48197086061`، Docs `48197086117`، Dependency Review `48197086126`، Artwork `48197086120`؛ Android tests: ۲۳۳ اجرا، صفر شکست و یک skipped). تست Dialog ناپایدار با domain policy خالص و تست ماتریسی جایگزین شد؛ UI همان policy را مصرف می‌کند.
+> آخرین بازبینی: 2026-12-09؛ main `02ddb492b5944fd80471fd7322352ee1fd568543` پس از ادغام PR #80 است. CI `48206784958`، CodeQL `48206785099`، Docs Sync `147972578168`، Web `48206784954` و Pages `48206784899` PASS شدند؛ آخرین Link Check `48205475114` روی main قبلی PASS است؛ cleanup `48206784999` به‌علت 404 شکست امن داشت و صفر شاخه حذف کرد. PR #219 و PR #80 هر دو exact-head green merge شدند.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -64,7 +64,7 @@
 - [x] **CI-01 — Native Preview publisher hardening**
   - Scope: بررسی نهایی Workflow انتشار Debug Preview بدون امضای تولیدی.
   - پذیرش: محدود به tagهای `vX.Y.Z-preview.N`؛ Tag دقیقاً روی HEAD جاری main؛ Checkهای main موفق؛ اعتبارسنجی Wrapper/SDK/Room/Native safety؛ APK، SHA-256، SHA و Run metadata ثبت‌شده؛ هر انتشار immutable.
-  - نتیجه: پیاده‌سازی workflow، validator و release-notes template در PR #181 ادغام شد؛ head `389a19332da8f5f4803ef67aeffd187fc703bc61` تمام Checkها را پاس کرد. Merge SHA: `3b006eea20df654e5209beb713e7d733c762ede0`. Post-merge main Android CI `48051405629`، CodeQL `48051405663` و Documentation Link Check `48051405493` همگی PASS هستند. هنوز Preview tag منتشر نشده؛ انتشار واقعی تا عبور از NATIVE-15/Device QA مسدود است.
+  - نتیجه: پیاده‌سازی workflow، validator و release-notes template در PR #181 ادغام شد؛ head `389a19332da8f5f4803ef67aeffd187fc703bc61` تمام Checkها را پاس کرد. Merge SHA: `3b006eea20df654e5209beb713e7d733c762ede0`. Post-merge main Android CI `48051405629`، CodeQL `48051405663` و Documentation Link Check `48051405493` همگی PASS هستند. Preview محدود `v0.7.0-preview.2` در 2026-12-07 منتشر شده است (Wellness-only، unsigned Debug، منبع `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`). انتشار Preview جدید، RC و Production تا عبور از NATIVE-15/Device QA مسدود است.
   - ممنوع: معرفی Preview به‌عنوان Release تولیدی یا اپ کامل.
 
 - [x] **QA-01 — رفع شکست PR #178 بدون تضعیف تست**

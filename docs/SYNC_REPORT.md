@@ -8,7 +8,7 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 
 ## Executive findings
 - PR #221 was merged as squash commit `d45da8339194c632151c4142b7bac553399f95f6`; the previous STATUS/PLAN SHA reference (32938b8) is now stale by one commit.
-- 127 branches returned across two pages (100 + 27); no branch is deleted by this inventory.
+- 125 branches returned across two pages (100 + 25); no branch is deleted by this inventory.
 - 11 open pull requests; 11 open issues (excluding pull requests).
 - 14 GitHub Actions workflows; 4 tags; 4 releases.
 - Main's post-merge CI, CodeQL, documentation link check and safe cleanup were still running at snapshot time; see run table below.
@@ -19,7 +19,7 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | Branch | Tip SHA | PR association / decision |
 |---|---|---|
 | `chore/disable-dependabot-automation` | `0a62809a0d67155c60f7ba17eebd6de961c38c07` | 2026-12-08T16:38:21Z; diverged, ahead 1/behind 17; 1 files (+0/-12); preserve pending PR/unique-content review |
-| `chore/phase0-repository-sync` | `d45da8339194c632151c4142b7bac553399f95f6` | 2026-12-09T00:45:48Z; identical at baseline (ahead 0/behind 0; 0 files); working branch subsequently advanced; retain and record final SHA after merge |
+| `chore/phase0-repository-sync` | `d45da8339194c632151c4142b7bac553399f95f6` | Baseline tip; branch later advanced to `395613ca72262a626d9d5619fe30a369885559de` and merged via PR #223 (`8342b57e`); final SHA recorded in post-merge table; safe to delete via owner UI |
 | `chore/safe-main-branch-cleanup-20261208` | `6712f0b84178979473df4436dc3c1b2bee0b091a` | 2026-12-08T11:57:22Z; diverged, ahead 3/behind 38; 2 files (+20/-30); preserve pending PR/unique-content review |
 | `ci/phase26-static-security-validation` | `23e54305f2aa4b4fdce3cc1f9c3465c79ba48cca` | 2026-12-05T22:07:15Z; diverged, ahead 25/behind 186; 9 files (+235/-7); preserve pending PR/unique-content review |
 | `dashboard/today-summary` | `37f2c8814af9091e60d5cafe7b999149e4fb6994` | 2026-12-05T20:22:11Z; diverged, ahead 9/behind 271; 6 files (+86/-16); preserve pending PR/unique-content review |
@@ -28,7 +28,7 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `dependabot/github_actions/actions/setup-go-7` | `753f642526d37956a4938e98d89b2256802a66bb` | 2026-12-08T11:38:40Z; diverged, ahead 1/behind 40; 2 files (+2/-2); preserve pending PR/unique-content review |
 | `dependabot/github_actions/actions/setup-java-6` | `b225716f7ffe3167bfd567fa77e0b75cb70333b0` | 2026-12-08T11:38:33Z; diverged, ahead 1/behind 40; 8 files (+8/-8); preserve pending PR/unique-content review |
 | `dependabot/github_actions/actions/setup-node-7` | `9d5a1ef30ccdec68baad79d63868d9eb0a573a53` | 2026-12-08T11:38:36Z; diverged, ahead 1/behind 40; 5 files (+5/-5); preserve pending PR/unique-content review |
-| `dependabot/github_actions/actions/setup-python-7` | `12aecf2efa248284e02eea455970eae569a2904f` | 2026-12-07T13:54:14Z; diverged, ahead 1/behind 104; 4 files (+4/-4); preserve pending PR/unique-content review |
+| `dependabot/github_actions/actions/setup-python-7` | baseline tip `12aecf2efa248284e02eea455970eae569a2904f`; final PR head `542d8200300a8d635094e32f7ac8c195eb275c50` | PR #80 merged at `02ddb492b5944fd80471fd7322352ee1fd568543`; Dependabot auto-deleted the branch after merge; final head SHA recorded |
 | `dependabot/gradle/androidx.navigation-navigation-compose-2.10.2` | `0d66f457f15af29f9828cdc683444c14289d2cd2` | 2026-12-07T13:54:13Z; diverged, ahead 1/behind 104; 1 files (+1/-1); preserve pending PR/unique-content review |
 | `dependabot/gradle/com.android.application-9.5.3` | `f4fb5bcde9390331b212fd19f3a2ebf7294ab05b` | 2026-12-07T13:54:51Z; diverged, ahead 1/behind 104; 1 files (+1/-1); preserve pending PR/unique-content review |
 | `dependabot/gradle/gradle-wrapper-9.9.3` | `9d934bd181cd0b420ab59a40b79a7f58f1d1b5e8` | 2026-12-07T13:54:37Z; diverged, ahead 1/behind 104; 4 files (+58/-43); preserve pending PR/unique-content review |
@@ -111,15 +111,15 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `fix/ux-07-locale-layout-direction` | `5b1eff86dbfe73eae00bb3a46cab60efd0e1cf87` | 2026-12-08T14:54:35Z; diverged, ahead 3/behind 23; 3 files (+44/-2); preserve pending PR/unique-content review |
 | `fix/web-nav-duplicate-labels` | `031b1a1faf2471a192e0ed2ad53695e27a08fbf6` | 2026-12-06T01:15:42Z; diverged, ahead 9/behind 131; 7 files (+42/-8); preserve pending PR/unique-content review |
 | `habits/habit-tracker` | `3e257a6e46920d1b85cfc8d74696585ebb1f0d3e` | 2026-12-05T20:57:17Z; diverged, ahead 26/behind 232; 8 files (+318/-17); preserve pending PR/unique-content review |
-| `main` | `d45da8339194c632151c4142b7bac553399f95f6` | 2026-12-09T00:45:48Z; identical, ahead 0/behind 0; 0 files (+0/-0); preserve pending PR/unique-content review |
-| `maintenance/branch-hygiene-automation` | `e0e4cbfa131b218d9de8ee07ea253e64d81c3cc6` | 2026-12-06T17:24:02Z; diverged, ahead 11/behind 116; 4 files (+39/-46); preserve pending PR/unique-content review |
+| `main` | `d45da8339194c632151c4142b7bac553399f95f6` | Baseline main tip; advanced by merged PR #223 to `8342b57e420c55077088baf0f1cccffacd81d55b`; protected canonical branch, never delete |
+| `maintenance/branch-hygiene-automation` | `e0e4cbfa131b218d9de8ee07ea253e64d81c3cc6` | Diverged, ahead 11/behind 116; 4 files (+39/-46); unique cleanup behavior verified superseded by PR #184/current main; safe to delete via owner UI after SHA record |
 | `native/native-08-tasks-events-finance` | `eaf906cc4452ec27ea841c01ad805d181d978775` | 2026-12-07T08:23:31Z; diverged, ahead 20/behind 108; 13 files (+623/-7); preserve pending PR/unique-content review |
 | `native-10/review-edit-inbox-events` | `ddaa92bbcd47dfdf79a7e26a8d037e996a04283e` | 2026-12-07T19:59:19Z; diverged, ahead 5/behind 87; 4 files (+181/-4); preserve pending PR/unique-content review |
 | `native-10/review-edit-inbox-events-main` | `68d4b2d59836c94fe30a4bf83ed7036fb66a2470` | 2026-12-07T20:05:18Z; diverged, ahead 9/behind 86; 5 files (+209/-9); preserve pending PR/unique-content review |
-| `native-10/review-edit-inbox-events-main-v3` | `e4eaa6f75cc49040ae1123fca8cd509d45670b35` | 2026-12-07T20:08:44Z; diverged, ahead 11/behind 85; 6 files (+216/-13); preserve pending PR/unique-content review |
-| `native-10/review-edit-inbox-events-v2` | `f33e03ba54352f38e3fdebd2a13f41ae4db2bdec` | 2026-12-07T20:01:18Z; diverged, ahead 5/behind 86; 4 files (+174/-5); preserve pending PR/unique-content review |
-| `planner/one-day-reschedule` | `10e856bdb9ec48c2dce8ec38b47c2dd571d1e355` | 2026-12-05T20:39:40Z; diverged, ahead 30/behind 247; 8 files (+158/-26); preserve pending PR/unique-content review |
-| `planner/status-weekly-view` | `77a7d220e0be27c04394efd2f5d6a0c16f4fba29` | 2026-12-05T20:32:28Z; diverged, ahead 12/behind 248; 7 files (+56/-10); preserve pending PR/unique-content review |
+| `native-10/review-edit-inbox-events-main-v3` | `e4eaa6f75cc49040ae1123fca8cd509d45670b35` | 2026-12-07T20:08:44Z; diverged, ahead 11/behind 87; 6 files (+216/-13); preserve pending review |
+| `native-10/review-edit-inbox-events-v2` | `f33e03ba54352f38e3fdebd2a13f41ae4db2bdec` | 2026-12-07T20:01:18Z; diverged, ahead 5/behind 88; 4 files (+174/-5); preserve pending review |
+| `planner/one-day-reschedule` | `10e856bdb9ec48c2dce8ec38b47c2dd571d1e355` | 2026-12-05T20:39:40Z; diverged, ahead 30/behind 249; 8 files (+158/-26); preserve pending review |
+| `planner/status-weekly-view` | `77a7d220e0be27c04394efd2f5d6a0c16f4fba29` | 2026-12-05T20:32:28Z; diverged, ahead 12/behind 250; 7 files (+56/-10); preserve pending review |
 | `planner/structured-tasks` | `5f0fc03426e80ecc30d1a001d674b07b754182ac` | 2026-12-05T20:28:01Z; diverged, ahead 11/behind 253; 8 files (+200/-18); preserve pending PR/unique-content review |
 | `planner/task-categories` | `744b8e3bd7ce45efa68789f20bab1b902cc1abbb` | 2026-12-05T20:30:11Z; diverged, ahead 7/behind 249; 6 files (+28/-13); preserve pending PR/unique-content review |
 | `release/phase-7-v0.7.0-preview.1` | `17cca69c636b45499ab3fef734983c3ae01c829a` | 2026-12-06T01:29:20Z; diverged, ahead 1/behind 129; 1 files (+6/-0); preserve pending PR/unique-content review |
@@ -157,9 +157,9 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | [#83](https://github.com/kian-irani/trader-apk-project/pull/83) | chore(deps): bump actions/setup-go from 6 to 7 | `dependabot/github_actions/actions/setup-go-7` | `753f642526d37956a4938e98d89b2256802a66bb` | `main` | Open; inspect exact-head checks and diff before merge |
 | [#82](https://github.com/kian-irani/trader-apk-project/pull/82) | chore(deps): bump actions/dependency-review-action from 4 to 5 | `dependabot/github_actions/actions/dependency-review-action-5` | `deaa00bd46bf1b58e1aff714772e8af5a4db2d62` | `main` | Open; inspect exact-head checks and diff before merge |
 | [#81](https://github.com/kian-irani/trader-apk-project/pull/81) | chore(deps): bump actions/setup-java from 5 to 6 | `dependabot/github_actions/actions/setup-java-6` | `b225716f7ffe3167bfd567fa77e0b75cb70333b0` | `main` | Open; inspect exact-head checks and diff before merge |
-| [#80](https://github.com/kian-irani/trader-apk-project/pull/80) | chore(deps): bump actions/setup-python from 5 to 7 | `dependabot/github_actions/actions/setup-python-7` | `12aecf2efa248284e02eea455970eae569a2904f` | `main` | Open; inspect exact-head checks and diff before merge |
+| [#80](https://github.com/kian-irani/trader-apk-project/pull/80) | chore(deps): bump actions/setup-python from 5 to 7 | `dependabot/github_actions/actions/setup-python-7` | `542d8200300a8d635094e32f7ac8c195eb275c50` | `main` | Merged at `02ddb492b5944fd80471fd7322352ee1fd568543`; exact-head CI/CodeQL/docs/Web/dependency/artwork checks PASS; branch auto-deleted |
 | [#79](https://github.com/kian-irani/trader-apk-project/pull/79) | chore(deps): bump androidx.navigation:navigation-compose from 2.9.8 to 2.10.2 | `dependabot/gradle/androidx.navigation-navigation-compose-2.10.2` | `0d66f457f15af29f9828cdc683444c14289d2cd2` | `main` | Open; inspect exact-head checks and diff before merge |
-| [#78](https://github.com/kian-irani/trader-apk-project/pull/78) | chore(deps): bump actions/github-script from 7 to 9 | `dependabot/github_actions/actions/github-script-9` | `cbac6a1d9eba06d78fc19fd612dfddbbafbac3ef` | `main` | Open; inspect exact-head checks and diff before merge |
+| [#78](https://github.com/kian-irani/trader-apk-project/pull/78) | chore(deps): bump actions/github-script from 7 to 9 | `dependabot/github_actions/actions/github-script-9` | `cbac6a1d9eba06d78fc19fd612dfddbbafbac3ef` | `main` | Closed; stale head superseded by fresh PR #227; original SHA preserved |
 
 ## Open issues
 | Issue | Title | Labels | Milestone |
@@ -310,20 +310,20 @@ Current `VERSION=1.0-dev` and default Gradle `versionName=1.0-dev`; the four tag
 ## Workflows and latest visible runs
 | Workflow | Path | Enabled/state | Latest visible run(s) |
 |---|---|---|---|
-| artwork-export.yml | `.github/workflows/artwork-export.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206697 PASS |
+| artwork-export.yml | `.github/workflows/artwork-export.yml` | file present; enabled state not exposed | PR #223 exact head `395613ca`: run 48204920878 PASS; PR #80 exact head: run 48205767265 PASS |
 | build.yml | `.github/workflows/build.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
-| ci.yml | `.github/workflows/ci.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206737 PASS; Android unit tests, lint, Debug assembly, Room preflight and Roborazzi verify all passed |
-| codeql.yml | `.github/workflows/codeql.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206705 PASS |
-| delete-merged-topic-branch.yml | `.github/workflows/delete-merged-topic-branch.yml` | file present; enabled state not exposed | Main `d45da833`: run 48198920973 PASS; 0 branches deleted. SHA-gated cleanup will run after merge |
-| dependency-review.yml | `.github/workflows/dependency-review.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206702 PASS |
-| link-check.yml | `.github/workflows/link-check.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206715 PASS across tracked Markdown/HTML/XML files |
-| pages.yml | `.github/workflows/pages.yml` | file present; enabled state not exposed | Per-workflow history and Pages deployment state not exposed; owner UI verification required |
+| ci.yml | `.github/workflows/ci.yml` | file present; enabled state not exposed | PR #223 run 48204920915 PASS; PR #80 run 48205767292 PASS; main `02ddb492`: run 48206784958 PASS (Android tests/lint/Debug assembly/Room/Roborazzi) |
+| codeql.yml | `.github/workflows/codeql.yml` | file present; enabled state not exposed | PR #223 run 48204920940 PASS; PR #80 run 48205767187 PASS; main `02ddb492`: run 48206785099 PASS |
+| delete-merged-topic-branch.yml | `.github/workflows/delete-merged-topic-branch.yml` | file present; enabled state not exposed | Main `8342b57e`: run 48205475168 PASS (0 deleted/125 preserved); main `02ddb492`: run 48206784999 FAILURE on 404 for branch removed during inventory; 0 deletions. 404 skip fix is pending in PR #226 |
+| dependency-review.yml | `.github/workflows/dependency-review.yml` | file present; enabled state not exposed | PR #223 run 48204920941 PASS; PR #80 run 48205767384 PASS |
+| link-check.yml | `.github/workflows/link-check.yml` | file present; enabled state not exposed | PR #223 run 48204920930 PASS; PR #80 run 48205767220 PASS; latest main link run 48205475114 PASS |
+| pages.yml | `.github/workflows/pages.yml` | file present; enabled state not exposed | Main `02ddb492`: run 48206784899 PASS; deployed environment URL `https://kian-irani.github.io/trader-apk-project/`; browser-level reachability not independently verified |
 | phase-preview-release.yml | `.github/workflows/phase-preview-release.yml` | file present; enabled state not exposed | Native Wellness preview `v0.7.0-preview.2`: run 47782662244 PASS |
 | release.yml | `.github/workflows/release.yml` | file present; enabled state not exposed | Manual production-release workflow; per-workflow history not exposed |
 | room-schema-record.yml | `.github/workflows/room-schema-record.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
 | screenshot-baseline-commit.yml | `.github/workflows/screenshot-baseline-commit.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
 | screenshot-record.yml | `.github/workflows/screenshot-record.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
-| web-validation.yml | `.github/workflows/web-validation.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206682 PASS; Legacy web/Android asset mirror synchronized |
+| web-validation.yml | `.github/workflows/web-validation.yml` | file present; enabled state not exposed | PR #223 run 48204920964 PASS; PR #80 run 48205767212 PASS; main `02ddb492`: run 48206784954 PASS |
 
 ## Root and top-level file map
 - `.github` (dir)
@@ -433,7 +433,7 @@ All 11 open PRs were compared against current main. Each is one commit ahead and
 | #81 | `b225716f7ffe3167bfd567fa77e0b75cb70333b0` | 1 | 40 | 8 | 16 | Keep open; inspect all setup-java references before update |
 | #80 | `12aecf2efa248284e02eea455970eae569a2904f` | 1 | 104 | 4 | 8 | Keep open; refresh workflow update and validate action compatibility |
 | #79 | `0d66f457f15af29f9828cdc683444c14289d2cd2` | 1 | 104 | 1 | 2 | Keep open; Navigation Compose 2.10.2 compatibility review required |
-| #78 | `cbac6a1d9eba06d78fc19fd612dfddbbafbac3ef` | 1 | 104 | 1 | 2 | Keep open; inspect action breaking changes and refresh |
+| #78 | `cbac6a1d9eba06d78fc19fd612dfddbbafbac3ef` | 1 | 104 | 1 | 2 | Closed as superseded by PR #227; original SHA preserved; branch auto-cleaned after closure |
 
 ## Post-snapshot changes
 - Issue #222, `PHASE 0 — Complete repository synchronization and governance audit`, created after the inventory snapshot and labelled `documentation`, `github_actions`.
@@ -453,20 +453,21 @@ PR #65 patch review: its cleanup trigger/unique-diff checks and validator guards
 
 
 ## Post-snapshot reconciliation (2026-12-09)
-- Issue #224 was created for dependency PR triage. The seven remaining open Dependabot PRs (#78, #80, #81, #82, #83, #84, #86) are labelled `dependencies` and link to #224.
+- Issue #224 was created for dependency PR triage. At creation time, seven open Dependabot PRs (#78, #80, #81, #82, #83, #84, #86) were labelled `dependencies` and link to #224.
 - PR #223 was opened from `chore/phase0-repository-sync`, links to Issue #222, and carries the Phase 0 inventory, repo map, docs-sync guard and governance changes.
 - PR #79 was closed after exact-head Android CI proved Navigation Compose 2.10.2 and Lifecycle 2.11.0 require AGP 9.1.0+ and compileSdk 37+, while main remains AGP 8.13.0 / compileSdk 36. Preserved head: `0d66f457f15af29f9828cdc683444c14289d2cd2`.
 - PR #85 was closed because Gradle Wrapper 9.9.3 cannot be merged independently with AGP 8.13.0. Preserved head: `9d934bd181cd0b420ab59a40b79a7f58f1d1b5e8`.
 - PR #87 (AGP 9.5.3) and #88 (Kotlin 2.5.0) were closed as standalone toolchain updates with failing exact-head checks; they require one coordinated Gradle/AGP/Kotlin/SDK matrix. Preserved heads: `f4fb5bcde9390331b212fd19f3a2ebf7294ab05b`, `a757a774555d76004afca26c4b71ce760fe262dc`.
-- Latest open state after these decisions: 8 PRs (#223 plus #78, #80–#84 and #86) and 13 Issues (#222, #224 plus the 11 pre-existing issues). No branch was deleted.
+- Historical open state immediately after issue creation: 8 PRs (#223 plus #78, #80–#84 and #86) and 13 Issues (#222, #224 plus 11 pre-existing). PR #223 and PR #80 subsequently merged; current open state is 7 PRs / 13 issues. No branch was deleted.
 
 
 ## Post-snapshot issue inventory
 | Issue | Labels | Milestone | Decision |
 |---:|---|---|---|
-| [#222](https://github.com/kian-irani/trader-apk-project/issues/222) | documentation, github_actions | none | Keep; Phase 0 tracking issue, closed by PR #223 |
-| [#224](https://github.com/kian-irani/trader-apk-project/issues/224) | dependencies | none | Keep open; tracks seven remaining Dependabot PR refreshes |
-Issue #4 received the existing `enhancement` label after the baseline snapshot. All 13 current open issues have at least one existing label; no milestone is assigned because milestone creation is owner-only in this integration.
+| [#222](https://github.com/kian-irani/trader-apk-project/issues/222) | documentation, github_actions | none | Closed automatically by merged PR #223 on 2026-12-09 |
+| [#224](https://github.com/kian-irani/trader-apk-project/issues/224) | dependencies | none | Keep open; tracks six remaining Dependabot PR refreshes |
+| [#225](https://github.com/kian-irani/trader-apk-project/issues/225) | documentation, github_actions | none | Keep open until PR #226 merges and the next main cleanup run passes; then close |
+Issue #4 received the existing `enhancement` label after the baseline snapshot. Current open state: 7 PRs and 13 issues; all 13 open issues have at least one label. Six dependency PRs link to #224; PR #226 tracks Issue #225. No milestone is assigned because milestone creation is owner-only in this integration.
 
 
 ## Additional legacy Dependabot policy branch
@@ -479,3 +480,61 @@ Issue #4 received the existing `enhancement` label after the baseline snapshot. 
 - Head: `f3f0f50bf1bc097e550d018bfd5cb0ef73ae309c` — all six required workflow runs passed: CI `48204206737`, CodeQL `48204206705`, Documentation link check `48204206715`, Dependency Review `48204206702`, Web PWA Validation `48204206682`, Export artwork `48204206697`.
 - CI job `147964012227` passed Room schema preflight, Native privacy/runtime/quality guards and `./gradlew --no-daemon -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug`; Gradle reported BUILD SUCCESSFUL in 3m 15s. Roborazzi finalization completed successfully.
 - CI subjobs Documentation sync guard `147964011809` and Legacy JS regression/workflow lint `147964012140` passed. This is exact-head validation; it does not claim physical-device QA.
+
+
+## Post-merge reconciliation — 2026-12-09
+| Item | Verified state | Decision |
+|---|---|---|
+| PR #223 | Merged squash as `8342b57e420c55077088baf0f1cccffacd81d55b`; exact source branch head `395613ca72262a626d9d5619fe30a369885559de`; Issue #222 closed | Record final branch SHA; branch deletion is owner-only because no delete-ref action is available |
+| Issue #222 | Closed automatically by PR #223 | Complete |
+| Issue #224 | Open, label `dependencies`; six open Dependabot PRs linked | Keep open until all six updates are refreshed and validated |
+| Current open state | 7 PRs (#226, #227, #81–#84, #86), 13 issues, 125 branches | All open issues labelled; no milestones assigned (owner-only) |
+| Main tree | 431 entries, 333 blobs, 98 directories; largest file 879,708 bytes; no file over 1 MiB | `docs/REPO_MAP.md` refreshed |
+| Branch cleanup | Run `48205475168`: `Deleted 0; preserved 125` | Safe; no branch was deleted |
+| Pages | Run `48205475148` succeeded and created deployment for main SHA `8342b57e`; environment URL reported | Owner should confirm public browser access and set repository homepage |
+| Workflow configuration | All 14 workflow files have explicit permissions and concurrency groups | Keep; per-workflow last-10 history and security alert state require owner UI verification |
+
+### Final branch tips and owner-side deletion
+| Branch | Final tip SHA | Decision |
+|---|---|---|
+| `chore/phase0-repository-sync` | `395613ca72262a626d9d5619fe30a369885559de` | Fully merged through PR #223; safe to delete after this SHA is recorded (connector has no delete-ref action) |
+| `maintenance/branch-hygiene-automation` | `e0e4cbfa131b218d9de8ee07ea253e64d81c3cc6` | Unique cleanup behavior is superseded by PR #184/current main; safe to delete after SHA record, but requires owner UI |
+| `chore/disable-dependabot-automation` | `0a62809a0d67155c60f7ba17eebd6de961c38c07` | Preserve: unique policy change deleting Dependabot config; PR #202 closed unmerged pending owner decision |
+| `maintenance/branch-hygiene-automation` and `chore/phase0-repository-sync` are the only branches identified as safe-to-delete in this snapshot; do not delete the policy or incompatible toolchain branches. |
+
+PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `48204920915`, CodeQL `48204920940`, link check `48204920930`, dependency review `48204920941`, Web validation `48204920964`, artwork `48204920878` all PASS. CI subjobs docs-sync `147966396106` and legacy/workflow lint `147966395809` PASS. Main post-merge CI `48205475176`, CodeQL `48205475199`, docs links `48205475114`, Web validation `48205475281`, Pages `48205475148` and cleanup `48205475168` all PASS.
+
+
+## PR #80 post-merge
+- PR #80 merged at `02ddb492b5944fd80471fd7322352ee1fd568543`; source head `542d8200300a8d635094e32f7ac8c195eb275c50`.
+- Exact-head runs: Web PWA `48205767212`, Documentation links `48205767220`, CodeQL `48205767187`, CI `48205767292`, Dependency Review `48205767384`, artwork `48205767265` — all PASS.
+- Dependabot automatically removed the merged branch. Its final tip SHA is preserved above.
+- Remaining open dependency PRs: #78, #81, #82, #83, #84 and #86 (six total), all linked to Issue #224.
+- Main cleanup run `48206784999` failed with HTTP 404 because the already-merged Dependabot branch disappeared between inventory and comparison; log confirms no branch deletion occurred. PR #226 adds a guarded 404 skip and a validator assertion.
+
+
+## Post-PR #80 cleanup race
+- Main push run `48206784999` failed because the Dependabot `setup-python` branch was automatically removed after PR #80 merged, between branch inventory and compare. The log shows no branch was deleted by the workflow.
+- PR #226 adds a `404` catch that logs and skips an already-removed branch, plus a validator regression guard. Do not treat the failed run as a branch deletion or data loss.
+- PR #80 final head SHA `542d8200300a8d635094e32f7ac8c195eb275c50` is recorded; its branch was auto-deleted after merge. Remaining open dependency PRs are #78, #81, #82, #83, #84 and #86.
+
+
+## Follow-up PR #226
+- PR #226 links to Issue #225 and adds a guarded skip for HTTP 404 when a branch disappears after inventory, plus a validator regression assertion.
+- Issue #225 remains open until the next main-push cleanup workflow succeeds. The failed run `48206784999` deleted zero branches.
+
+
+## Follow-up audit branch preservation (2026-12-09)
+- The inventory branch `chore/phase0-repository-sync` was subsequently advanced after its Phase 0 work had already been merged by PR #223. Its latest observed tip is `7f89259f78b58b1c87a8b524503d2f99d4bfd1ad` (created 2026-12-09T07:33:01Z). This SHA is recorded here before any cleanup action.
+- The post-PR #223 follow-up branch `docs/post-phase0-merge-sync` (PR #226) contains the authoritative, newer reconciliation: it updates the same governance, STATUS, SYNC_REPORT and REPO_MAP surfaces with current main SHA `02ddb492b5944fd80471fd7322352ee1fd568543`, the newer 125-branch inventory, six remaining dependency PRs, and the stronger 404-safe branch cleanup validator. CODEOWNERS and PR-template changes are identical across the two branches. The older Phase 0 branch's remaining docs/workflow deltas are therefore superseded by PR #226; do not merge its stale inventory separately.
+- Decision: preserve the latest tip SHA above in this audit, keep the branch until PR #226 is merged and current main confirms the newer inventory/guard, then delete only after verifying all unique content is superseded. No force-push or history rewrite.
+
+
+## PR #227 — refreshed GitHub Script action update
+| Item | Verified state | Decision |
+|---|---|---|
+| PR #227 | Open; branch `chore/deps-github-script-v9-refresh`; head `a29ab5f98aa17bb6b3f1e54234a792c3dbdfeada`; one-line update on current main | Keep pending exact-head CI and CodeQL |
+| PR #78 | Closed; old head `cbac6a1d9eba06d78fc19fd612dfddbbafbac3ef` | Superseded by PR #227; old branch auto-cleaned after closure |
+| Issue #224 | Updated scope: #81–#84, #86 and #227; PR #80 merged, #78 superseded | Keep open until dependency updates are reconciled |
+| PR #227 current checks | CI `48254477568` pending; CodeQL `48254477526` pending; Docs `48254477461`, Dependency Review `48254477519`, Artwork `48254477511` passed | No merge before all required checks pass |
+| Open inventory | 7 PRs (#226, #227, #81–#84, #86); 13 issues; 125 branches | Counts fetched live on 2026-12-09 |

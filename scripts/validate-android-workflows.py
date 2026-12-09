@@ -101,6 +101,8 @@ def main() -> None:
         "branch.name === 'main' || branch.protected || openHeads.has(branch.name)",
         "comparison.data.ahead_by !== 0 && hasUniqueDiff",
         "comparison.data.files.length > 0",
+        "if (error.status === 404)",
+        "branch disappeared after inventory; no deletion attempted.",
         "ref: `heads/${branch.name}`",
     )
     for guard in required_cleanup_guards:
