@@ -4,6 +4,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performScrollTo
@@ -277,6 +279,36 @@ class OnboardingSettingsScreenTest {
                 setOf("planner", "sleep", "habits", "fitness", "study", "personal"),
                 saved?.enabledModules,
             )
+        }
+    }
+
+    @Test
+    fun mt5ConsentMustBeEnabledBeforeOpeningAndroidNotificationSettingsAndIsPersisted() {
+        var saved: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(
+                        hasCompletedOnboarding = true,
+                        autoJournalEnabled = false,
+                    ),
+                    onSave = { saved = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_mt5_notification_access")
+            .performScrollTo()
+            .assertIsNotEnabled()
+        composeRule.onNodeWithTag("settings_mt5_consent")
+            .performScrollTo()
+            .performClick()
+        composeRule.onNodeWithTag("settings_mt5_notification_access")
+            .assertIsEnabled()
+        composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
+        composeRule.runOnIdle {
+            assertNotNull(saved)
+            assertTrue(saved!!.autoJournalEnabled)
         }
     }
 
