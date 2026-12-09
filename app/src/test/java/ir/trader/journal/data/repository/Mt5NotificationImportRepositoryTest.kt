@@ -114,6 +114,45 @@ class Mt5NotificationImportRepositoryTest {
     }
 
     @Test
+    fun hedgedSameSymbolAccountClosesOnlyTheExplicitlySelectedTrade() = runBlocking {
+        val database = newDatabase()
+        try {
+            val inbox = database.mt5NotificationInboxDao()
+            inbox.insertIfNew(
+                pendingEvent(id = "hedged-close", side = "SELL"),
+            )
+            val selected = openTrade().copy(
+                id = "selected-hedged-trade",
+                mt5AccountTicket = "123456",
+            )
+            val other = openTrade().copy(
+                id = "other-hedged-trade",
+                entryPrice = 2_610.0,
+                mt5AccountTicket = "123456",
+            )
+            database.tradeRecordDao().upsert(selected)
+            database.tradeRecordDao().upsert(other)
+            val repository = Mt5NotificationImportRepository(database)
+
+            assertTrue(
+                repository.applyAsCloseToExistingTrade("hedged-close", selected.id),
+            )
+
+            val closedSelected = database.tradeRecordDao().getById(selected.id)!!
+            val untouchedOther = database.tradeRecordDao().getById(other.id)!!
+            assertEquals(2_650.5, closedSelected.exitPrice!!, 0.0)
+            assertNotNull(closedSelected.closedAtEpochMillis)
+            assertNull(untouchedOther.exitPrice)
+            assertNull(untouchedOther.closedAtEpochMillis)
+            assertEquals(other.volume, untouchedOther.volume)
+            assertTrue(inbox.observePending().first().isEmpty())
+            assertEquals("REVIEWED", inbox.observeRecent(10).first().single().reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
     fun orderNotificationCannotCloseTradeOrLeavePendingQueue() = runBlocking {
         val database = newDatabase()
         try {
