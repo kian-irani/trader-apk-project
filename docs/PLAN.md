@@ -199,12 +199,12 @@
 
 - [ ] **GIT-06 — Branch inventory تازه و پاک‌سازی امن**
   - پذیرش: هر Branch با PR باز و Diff فایل‌به‌فایل مقایسه شود؛ فقط Branch بدون PR باز، محافظت‌نشده و بدون Commit/File diff منحصربه‌فرد حذف شود؛ ancestry divergence ناشی از squash به‌تنهایی دلیل حذف/ادغام نیست.
-  - نتیجه ممیزی: Safe cleanup run `48128452407` موفق؛ `Deleted 0; preserved 111`. همه شاخه‌های باقی‌مانده diff/Commit منحصربه‌فرد یا PR باز دارند؛ شاخه‌های diverged عمداً حفظ شده‌اند. شاخه `chore/disable-dependabot-automation` نیز حذف نشد چون یک تغییر منحصربه‌فرد برای حذف `.github/dependabot.yml` دارد.
+  - نتیجه ممیزی جاری: cleanup run `48267979150` موفق؛ `Deleted 0; preserved 82`. یازده exact branch tip مربوط به PRهای merged و merge-reachable در `SYNC_REPORT.md` ثبت شده‌اند تا اجرای بعدی workflow آن‌ها را با re-fetch و open-PR/protection guard حذف کند. سایر شاخه‌های diverged/unique از جمله `chore/disable-dependabot-automation` تا بررسی محتوایی حفظ می‌شوند.
   - وضعیت: بررسی و اجرای پاک‌سازی امن انجام شد؛ بازبینی انسانی و تصمیم درباره شاخه‌های قدیمی diverged همچنان لازم است.
 
 ## 5. GitHub Issue tracker alignment
 
-Issueهای باز Native و UX در مسیر اصلی محصول باقی مانده‌اند؛ inventory زندهٔ 2026-12-09 شامل ۱۱ Issue باز، دو PR باز (#236 مستندات و #237 تست MT5) و ۸۲ branch ref در main SHA `41531f82b5e9e0d850c722bfb1c42b564686cdc4` است؛ PR #239 ادغام و PR #238 closed-unmerged/superseded شده است.
+Issueهای باز Native و UX در مسیر اصلی محصول باقی مانده‌اند؛ inventory زندهٔ 2026-12-09 شامل ۱۱ Issue باز، یک PR باز (#236 مستندات)، ۸۲ branch ref و main SHA `d569e45e8084277903785a03f3f88a9f4a0c1dcf` است؛ PRهای #237 و #239 ادغام و PR #238 closed-unmerged/superseded شده است.
 
 | Issue | دامنه جاری |
 |---|---|
@@ -284,7 +284,7 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 
 ## 10. Handoff
 
-- نقطه شروع: [STATUS.md](STATUS.md)، main SHA `41531f82b5e9e0d850c722bfb1c42b564686cdc4` و Actions همان SHA. PR #239 ادغام شد و cleanup run `48265932429` تعداد ۵۳ شاخهٔ Squash-merged را با guard دقیق حذف کرد؛ ممیزی کامل ۸۲ شاخهٔ باقی‌مانده هنوز لازم است.
+- نقطه شروع: [STATUS.md](STATUS.md)، main SHA `d569e45e8084277903785a03f3f88a9f4a0c1dcf`. Post-merge CI `48267978956` و CodeQL `48267979105` PASS؛ cleanup `48267979150` با ۰ حذف / ۸۲ حفظ PASS شد. یازده exact merged-PR branch tip با SHA کامل و اثبات reachability در `SYNC_REPORT.md` ثبت شده‌اند و اجرای بعدی cleanup آن‌ها را دوباره اعتبارسنجی می‌کند؛ شاخه‌های diverged/unique نیازمند بررسی جداگانه‌اند.
 - Dependency refresh (#228/#229/#231/#232/#233)، cleanup race (#226)، Settings font attribution regression (#234) و Today Loading/Empty-state fix (#235) روی main هستند؛ Issueهای #224 و #225 بسته شده‌اند.
-- PR #236 آخرین reconciliation اسنادی است؛ پس از Merge آن، گام محصولی بعدی P0.5 semantic orphan/reference graph، UX acceptance و Device QA واقعی برای MT5، Backup/Restore، Health Connect، reminders و Accessibility است.
+- PR #236 آخرین reconciliation اسنادی است؛ پس از Merge و اجرای guarded cleanup، گام محصولی بعدی P0.5 semantic orphan/reference graph، UX acceptance و Device QA واقعی برای MT5، Backup/Restore، Health Connect، reminders و Accessibility است.
 - نیاز به مالک: فعال‌سازی Branch protection، ایجاد/انتساب milestones، بررسی امنیت و انجام تست‌های فیزیکی Android/MT5/Backup/Health Connect.
