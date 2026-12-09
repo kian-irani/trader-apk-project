@@ -465,7 +465,8 @@ PR #65 patch review: its cleanup trigger/unique-diff checks and validator guards
 | Issue | Labels | Milestone | Decision |
 |---:|---|---|---|
 | [#222](https://github.com/kian-irani/trader-apk-project/issues/222) | documentation, github_actions | none | Closed automatically by merged PR #223 on 2026-12-09 |
-| [#224](https://github.com/kian-irani/trader-apk-project/issues/224) | dependencies | none | Keep open; tracks seven remaining Dependabot PR refreshes |
+| [#224](https://github.com/kian-irani/trader-apk-project/issues/224) | dependencies | none | Keep open; tracks six remaining Dependabot PR refreshes |
+| [#225](https://github.com/kian-irani/trader-apk-project/issues/225) | documentation, github_actions | none | Keep open until PR #226 merges and the next main cleanup run passes; then close |
 Issue #4 received the existing `enhancement` label after the baseline snapshot. Current open state: 7 PRs and 13 issues; all 13 open issues have at least one label. Six dependency PRs link to #224; PR #226 tracks Issue #225. No milestone is assigned because milestone creation is owner-only in this integration.
 
 
