@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main `9e37465022c5d9fb6cec40833c9892247cf714d3` پس از merge PR #249 است. PR #248 dependency Registry را اصلاح کرد تا Sleep/Habits/Fitness/Study/Personal بدون Planner فعال شوند؛ Journal→Trading و Reports→Planner+Trading حفظ شدند. PR #249 اسناد و inventory را sync کرد. Post-merge CI `48301797829`، CodeQL `48301797881`، Docs `48301798080` و cleanup `48301797768` همگی PASS؛ cleanup دقیقاً ۲ شاخهٔ ادغام‌شده را حذف و ۷۳ را حفظ کرد.
+> آخرین بازبینی: 2026-12-09؛ main `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` پس از merge PR #251 است. PR #251 استقلال صفحات Life و Wellness از Planner را با Compose/Robolectric regression پوشش داد. PR #251 was squash-merged as `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` on 2026-12-09. Exact-head Android CI, CodeQL, Dependency Review, Documentation Link Check and Artwork checks all passed. Post-merge CI `48305625324` and CodeQL `48305625258` were still running at this snapshot; safe cleanup `48305625353` passed and preserved 74 refs (0 deleted) because the newly merged PR branch tip was not yet present in the exact-SHA inventory.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -36,6 +36,10 @@
 | NATIVE-13 + UX-00…07 | Partial | semantic design/accessibility tests بخشی از پوشش خودکارند؛ migration تمام screenها، localization، TalkBack و performance/device QA باز |
 | NATIVE-14 | Runtime boundary complete; final audit open | WebView Activity/JS bridge از Runtime حذف شده؛ dependency/artifact و device smoke باز |
 | NATIVE-15 | Blocked | RC کامل تا عبور از تمام کیفیت‌سنجی‌ها و Device QA مجاز نیست |
+
+## 4. تسک‌های اولویت‌دار
+
+- [x] **QA-02 — Screen-level module independence regression (PR #251)**: Sleep/Habits در Life، Study و Fitness در Wellness بدون Planner بررسی شدند؛ empty state نیز پوشش داده شد. Exact-head checks PASS؛ post-merge CI/CodeQL در زمان این snapshot در حال اجرا هستند.
 
 ## 4. تسک‌های اولویت‌دار
 
