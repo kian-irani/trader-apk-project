@@ -2,6 +2,8 @@
 
 ## Unreleased — MT5 close eligibility and shared accessibility regressions
 
+- Merged PR #221 (`d45da8339194c632151c4142b7bac553399f95f6`): reconciled README, roadmap, execution plan and status after PRs #219/#220; Phase 0 inventory and current Native acceptance gates remain active.
+
 - Merged PR #219 (`32938b8938373530016a21cea237380b87365cca`): align the Native MT5 Close candidate list with repository eligibility guards for DEAL events, valid account/price/volume, exact account and symbol, full-volume matching, open-trade state and event chronology.
 - Extracted close-candidate eligibility into a deterministic domain policy used by the UI; added policy matrix tests and a Room regression preventing a second close when an exit price exists without a close timestamp.
 - Merged PR #220 (`8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02`): added TalkBack semantic-announcement and 2.0 system-font-scale regression coverage for shared metric/status components.
