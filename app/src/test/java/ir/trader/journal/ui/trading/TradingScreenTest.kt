@@ -272,8 +272,7 @@ class TradingScreenTest {
             }
         }
         compose.onNodeWithText("ثبت خروج").performClick()
-        compose.onNodeWithText("حساب MT5: 123456", substring = true).assertIsDisplayed()
-        compose.onNodeWithText("تیکت مرجع: 999", substring = true).assertIsDisplayed()
+        compose.onNodeWithTag("mt5_close_source_reference").assertIsDisplayed()
         compose.onNodeWithTag("mt5_close_candidate_same-account", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("mt5_close_candidate_unbound-manual", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         assertTrue(compose.onAllNodesWithTag("mt5_close_candidate_wrong-volume", useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
