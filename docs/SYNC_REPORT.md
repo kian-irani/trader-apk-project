@@ -74,14 +74,14 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `feat/native-10-clear-reviewed-history` | `86ffda3dd8b6d883c465788d8cf369df1991a27d` | 2026-12-08T07:19:15Z; diverged, ahead 11/behind 61; 6 files (+114/-1); preserve pending PR/unique-content review |
 | `feat/native-10-mt5-inbox` | `5edeca8e4df5f39696648fe4c474c417e6232273` | 2026-12-07T14:38:02Z; diverged, ahead 20/behind 103; 17 files (+810/-6); preserve pending PR/unique-content review |
 | `feat/native-10-mt5-inbox-foundation` | `f7bbd45cff91b52ecfd222120eb0c57057ca04b0` | 2026-12-07T17:38:44Z; diverged, ahead 24/behind 93; 15 files (+2813/-16); preserve pending PR/unique-content review |
-| `feat/native-11-backup-crypto` | `2799e10580e1a407f709b302d75119ed6778633a` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/native-11-crash-recovery` | `770f143de91026d041d7a5e9da2553c3d8f753b1` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/native-11-crash-recovery-journal` | `e107b8f819e51f70af074c2e315395dbde55ad4f` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/native-12-3-trade-account-currency` | `dcc36284089def7216a087ad8399e40337287647` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/native-12-trade-analytics` | `1baba6f1a4dc747b9a848527e288075e01e02304` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/native-14-retire-webview-runtime` | `3b25a4e303f69ad6e9d93596c9e8614de9fe58f5` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/native-health-connect-sleep-reader` | `b3ac0e8b6321dda9d5979ec6cc53bfb426ae11e2` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/native-ux-finalization` | `dedd408e2b0729a8bf6ee27217f6294cafa9334e` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `feat/native-11-backup-crypto` | `2799e10580e1a407f709b302d75119ed6778633a` | 2026-12-07T18:12:16Z; diverged, ahead 34/behind 92; 19 files (+2956/-163); preserve pending PR/unique-content review |
+| `feat/native-11-crash-recovery` | `770f143de91026d041d7a5e9da2553c3d8f753b1` | 2026-12-08T06:38:47Z; diverged, ahead 28/behind 65; 15 files (+307/-37); preserve pending PR/unique-content review |
+| `feat/native-11-crash-recovery-journal` | `e107b8f819e51f70af074c2e315395dbde55ad4f` | 2026-12-08T06:45:08Z; diverged, ahead 10/behind 64; 6 files (+347/-14); preserve pending PR/unique-content review |
+| `feat/native-12-3-trade-account-currency` | `dcc36284089def7216a087ad8399e40337287647` | 2026-12-08T08:31:55Z; diverged, ahead 40/behind 55; 18 files (+473/-93); preserve pending PR/unique-content review |
+| `feat/native-12-trade-analytics` | `1baba6f1a4dc747b9a848527e288075e01e02304` | 2026-12-07T18:09:44Z; diverged, ahead 7/behind 92; 5 files (+182/-147); preserve pending PR/unique-content review |
+| `feat/native-14-retire-webview-runtime` | `3b25a4e303f69ad6e9d93596c9e8614de9fe58f5` | 2026-12-08T06:54:08Z; diverged, ahead 12/behind 63; 11 files (+80/-409); preserve pending PR/unique-content review |
+| `feat/native-health-connect-sleep-reader` | `b3ac0e8b6321dda9d5979ec6cc53bfb426ae11e2` | 2026-12-08T16:16:47Z; diverged, ahead 9/behind 21; 3 files (+284/-15); preserve pending PR/unique-content review |
+| `feat/native-ux-finalization` | `dedd408e2b0729a8bf6ee27217f6294cafa9334e` | 2026-12-06T13:36:12Z; diverged, ahead 341/behind 126; 66 files (+7277/-378); preserve pending PR/unique-content review |
 | `feat/phase07-backup-restore` | `4f6c6566549b330ee705eed47351bda09db33745` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `feat/phase07-workout-backup-restore` | `67511852c05004a6bcff5c7b61e1c104f7273384` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `feat/phase07-workout-storage` | `67d91524e9f1db15eadec1b231953f1cf4340c86` | Preserve; compare ahead/behind, diff and commit date before any action |
