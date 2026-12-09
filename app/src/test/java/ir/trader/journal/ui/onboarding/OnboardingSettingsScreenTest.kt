@@ -192,6 +192,39 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun settingsRemainReadableAndReachableInRtlAtIntermediateFontScale() {
+        var renderedDirection: LayoutDirection? = null
+        composeRule.setContent {
+            val currentDensity = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(currentDensity.density, fontScale = 1.3f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                TraderJournalTheme {
+                    renderedDirection = LocalLayoutDirection.current
+                    SettingsScreen(
+                        settings = AppSettings(
+                            hasCompletedOnboarding = true,
+                            enabledModules = setOf("planner", "sleep", "trading", "journal", "reports"),
+                        ),
+                        onSave = {},
+                        onOpenBackup = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("تنظیمات برنامه").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_module_category_life").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_module_category_trading").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_open_backup").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_save").performScrollTo().assertIsDisplayed()
+        composeRule.runOnIdle {
+            assertEquals(LayoutDirection.Rtl, renderedDirection)
+        }
+    }
+
+    @Test
     fun settingsShowBundledFontAttributionAndLicense() {
         composeRule.setContent {
             TraderJournalTheme {
