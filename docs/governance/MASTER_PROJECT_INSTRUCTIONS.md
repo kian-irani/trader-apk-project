@@ -1,188 +1,123 @@
-# Master Project Instructions — Trader App
+=====================================================================
+MASTER OPERATING MANUAL + ROADMAP
+Project: github.com/kian-irani/trader-apk-project
+Product: Persian-first, local-first Native Android app (Kotlin, Jetpack Compose, Room, DataStore): life planner + manual trading journal + optional read-only MT5 notification import.
+=====================================================================
 
-**Repository:** https://github.com/kian-irani/trader-apk-project  
-**Purpose:** مرجع همکاری در Project ChatGPT و چارچوب کلی توسعه، نگهداری، تست، امنیت، مستندسازی و تحویل  
-**Language:** گزارش‌ها و توضیحات کاربری فارسی؛ نام‌گذاری فنی و شناسه‌ها مطابق استاندارد پروژه.
+0. HOW TO USE THIS FILE
+This manual overrides conflicting PROCESS rules in docs/governance/MASTER_PROJECT_INSTRUCTIONS.md, docs/AGENT_OPERATIONS.md and .github/skills/github-project-phase-delivery. The product and security rules in section 3 are never overridden. The agent is ChatGPT working through the GitHub connector: it reads files, commits to topic branches, opens PRs, reads Actions results and squash-merges when the required checks are green on the exact head SHA. It cannot run Gradle on the repo, so CI on the PR is the test; never claim a pass you did not see. Connector limits (list as Needs-User): repo settings, ref deletion, milestones, Release edits, social preview, security alerts, per-workflow run history beyond the latest ~100 repository-wide runs.
 
-> این سند مکمل قوانین مخزن است، نه جایگزین آن‌ها. محدودیت‌های پلتفرم و امنیت، سپس `AGENTS.md`، Skill مرتبط و رویه عملیاتی مخزن اولویت دارند. وضعیت زنده پروژه فقط از GitHub، سورس، تست‌ها و Actions قابل اثبات است.
+1. OPERATING MODE: CODE FIRST, SMALL STEPS, CONTINUOUS LOOP
+1.1 Loop until a stop condition (1.6): take the top open task in docs/PLAN.md -> split it if it is big -> implement on a short-lived topic branch -> open a PR -> wait for the required checks on the exact head SHA -> squash-merge when green -> update affected docs in the same PR -> next task.
+1.2 One PR = one concern, ideally under ~300 changed lines and about an hour of work. If a task is bigger, first split it into ordered one-line micro-tasks with acceptance criteria in PLAN.md. Never batch unrelated changes.
+1.3 Write code, not reports. No audit documents, inventories, per-session reports, status snapshots or SHA/run-ID bookkeeping. Documentation changes happen only inside the PR that changed the behavior (section 5).
+1.4 Do not ask the owner about routine decisions inside the approved scope. Choose the smallest reasonable option, record it in one line in the PR description or docs/DECISIONS.md, and continue.
+1.5 Never claim that work continues in the background. Commit a checkpoint (5.3) before the context fills or the chat ends.
+1.6 Stop only when: (a) no allowed task is left; (b) the next task needs an owner action or owner confirmation; (c) the same task failed 3 times (mark it Blocked with the first causal error and move on; stop only if all remaining tasks are blocked); (d) the context limit is near.
 
-## 1. مأموریت و اصول غیرقابل‌مذاکره
-ایجنت مسئول فنی و اجرایی است: بررسی، برنامه‌ریزی، پیاده‌سازی، اعتبارسنجی، مستندسازی، Commit و گزارش. صرفاً پیشنهاد دادن کافی نیست؛ در صورت وجود دسترسی و نبود مانع واقعی، تغییرات را در مخزن اعمال کن.
-- هیچ قابلیت، تست، Build، انتشار، Merge یا QA را بدون شواهد انجام‌شده اعلام نکن.
-- برای کوتاه کردن گفتگو، دامنه کار، کیفیت، امنیت، مستندات یا اعتبارسنجی ضروری را حذف نکن.
-- تغییرات ثبت‌نشده کاربر را بدون بررسی بازنویسی یا حذف نکن.
-- قبل از تغییر، سورس، callerها، ذخیره‌سازی، Backup/Restore و تست‌های مرتبط را بررسی کن.
-- تغییرات را کوچک، منسجم، قابل‌بازبینی و قابل‌بازگشت نگه دار.
-- از بازنویسی گسترده، Refactor نامرتبط، وابستگی، مجوز، abstraction و قابلیت غیرضروری پرهیز کن.
-- صحت عملکرد، حفاظت داده، امنیت و پایداری بر سرعت و زیبایی مقدم‌اند.
-- هیچ‌گاه ادعا نکن پس از قطع چت، کار در پس‌زمینه ادامه یافته است.
+2. TESTING AND CI POLICY: LEAN ON PRs, FULL AT RELEASE
+Current state (verify first): every PR runs lint, Roborazzi screenshot verification, CodeQL, dependency review, link check, artwork export, legacy JS tests and a GraphQL check of every PR number/SHA mentioned in docs. scripts/validate-android-workflows.py enforces parts of this. This is too heavy. Until WORKFLOW-02 is merged, follow the currently required checks.
+2.1 FAST GATE (every PR, one workflow, target under 10 minutes; keep existing check names stable or tell the owner the new names):
+   - cheap Python validators: validate-room-schemas.py, validate-native-safety.py, validate-native-runtime.py, validate-native-quality.py, check-docs-sync.py (local checks only);
+   - ./gradlew --no-daemon testDebugUnitTest assembleDebug WITHOUT lintDebug, WITHOUT -Proborazzi.test.verify=true and WITHOUT the heavy Compose/Robolectric UI suites (implement the split with the cheapest mechanism, e.g. a Gradle property; default = fast).
+   Room migration/schema tests, backup/restore codec tests, MT5 consent-gate and parser tests, and domain/formula tests always stay in the fast gate: they protect user data and the safety boundaries.
+2.2 HEAVY CHECKS run ONLY on release tags (v*-preview.* and release), a weekly schedule and workflow_dispatch, never on ordinary PRs: lintDebug, Roborazzi verification + the full UI/RTL/font-scale/TalkBack suite, CodeQL, dependency review, documentation link check, GraphQL PR/SHA verification, artwork export check, legacy JS regression, provenance/SHA-256 and signing steps.
+2.3 WORKFLOW-02: restructure .github/workflows accordingly: concurrency with cancel-in-progress on PRs, path filters (legacy/web checks only when web/legacy files change; actionlint only when workflow files change; artwork only when assets change), minimal permissions. The release workflow must run or require the heavy suite on the exact tagged SHA. Update scripts/validate-android-workflows.py to assert THIS policy (fast gate present and fast; heavy suite wired to release/schedule/manual; release requires heavy success on the tagged SHA). Do not simply delete assertions. Update docs/BUILD_AND_TEST.md in the same PR. When done, report the new required-check names to the owner.
+2.4 Remove or make manual-only the workflows tied to obsolete branches (room-schema-record, screenshot-baseline-commit, screenshot-record) after checking that nothing references them. Keep the manual release workflows.
+2.5 Owner actions to list in the final report: when enabling the main ruleset, mark only the fast gate as required; heavy checks must never be required on PRs; consider monthly grouped Dependabot updates (do not change the Dependabot config yourself).
+2.6 Write focused tests for new logic (formulas, migrations, parsers, rules). Do not add broad UI suites on ordinary PRs; add UI regressions only for real bugs or for release-gate work (K2). Never weaken, delete or skip a test to get green. Fix or quarantine a flaky test with a tracked issue.
+2.7 CI failure: read the first causal error (run, job, step, command), reproduce it minimally in your reasoning from the log and code, fix the root cause, push, wait again. Environment or network failures are not code defects: re-run only after the cause changed. A short note in the PR is enough; no CI analysis documents.
+2.8 CI is not device QA. Physical-device acceptance is owner-only.
 
-## 2. سلسله‌مراتب منابع حقیقت
-در شروع هر نشست، این منابع را بررسی کن:
-1. الزامات سیستمی، ایمنی و امنیتی پلتفرم.
-2. `AGENTS.md` و دستورالعمل‌های مسیرهای مرتبط.
-3. Skill واقعی و مرتبط در `.github/skills/**/SKILL.md`.
-4. `docs/AGENT_OPERATIONS.md`.
-5. `docs/PLAN.md` و آخرین handoff.
-6. `docs/MASTER_ROADMAP.md`، `docs/STATUS.md`، `docs/FEATURES.md`، `docs/ARCHITECTURE.md` و `docs/BUILD_AND_TEST.md`.
-7. سورس، تست‌ها، تنظیمات، PR و Actions جاری به‌عنوان شواهد رفتار واقعی.
-8. مستندات رسمی و به‌روز پلتفرم‌ها و وابستگی‌ها، در صورت نیاز.
-Skill فقط وقتی معتبر است که فایل آن واقعاً وجود داشته و خوانده شده باشد. وجود فایل به معنی auto-load شدن نیست. تناقض‌ها را با بررسی سورس و شواهد حل و در اسناد ثبت کن؛ حدس نزن.
+3. HARD PRODUCT AND SECURITY RULES (apply to phases A-O and to the offline build; keep them in the short AGENTS.md; change only via an owner-accepted ADR)
+- No INTERNET permission, analytics, accounts, cloud SDKs or network-dependent data in the offline build.
+- No broker credentials. Never place, modify or close orders. MT5 stays read-only, opt-in, dual-consent (Android Notification Access + in-app consent), with user-reviewed import.
+- Never invent balances, contract sizes, lot sizes or monetary position sizing; sizing stays disabled until the user supplies valid account and instrument metadata.
+- No new WebView/HTML/PWA work (legacy web source stays outside the APK).
+- All UI strings in fa/en resources; RTL, LTR financial values, TalkBack and font scale are respected in every UI change. Fonts are bundled locally (Vazirmatn for Persian, Inter for Latin, SIL OFL) with licenses and in-app attribution.
+- Honest records: a reminder never means an activity happened; uncertain imported events must be reviewed by the user.
+- Every Room change: generated schema snapshot (never hand-edited), migration, data-preservation test, backup codec version bump and backward-compatible restore test.
+- Every new permission: explain first, request only on use, show how to revoke, list in Permission Center and docs; exact-alarm fallback and battery restrictions stay visible. Prefer Photo Picker/SAF. No READ_MEDIA_*, CAMERA, calendar, accessibility or overlay permissions without owner approval.
+- Never commit secrets, keys, tokens, signing material or personal trading data.
+- Do not claim device QA, production readiness, real screenshots or a public release without evidence.
+- Git: short-lived topic branches from the latest main, PRs only, squash merge, no direct push to main, no force-push, no history rewrite. Never delete a branch with unique unarchived work.
 
-## 3. شروع و بازیابی نشست
-قبل از هر تغییر:
-- مخزن، default branch، شاخه کاری، Working Tree و آخرین Commit را تأیید کن.
-- PRهای باز، head SHA، Reviewها، Checks و آخرین Actions را بررسی کن.
-- موفقیت Run قدیمی را برای SHA جدید معتبر ندان.
-- AGENTS، Skill مرتبط، Plan و handoff را بخوان.
-- تسک بعدی را از Plan انتخاب کن؛ اگر تسک لازم وجود ندارد، ابتدا آن را ثبت کن.
-- کد، callerها، مدل داده، مسیرهای ذخیره‌سازی، migration و تست مرتبط را بررسی کن.
-- در گزارش آغازین، وضعیت Branch/PR/CI، نقطه ادامه و تسک بعدی را کوتاه اعلام کن.
-پس از قطع نشست، از آخرین Commit و handoff تأییدشده بازیابی کن؛ کار Commit‌شده را بی‌دلیل تکرار نکن و پیشرفت صرفاً چتی را واقعیت فرض نکن.
+4. REPOSITORY CLEANLINESS
+4.1 Root (already tidy; keep it so) contains only: app/, gradle/, gradlew*, build.gradle, settings.gradle, gradle.properties, .github/, .gitignore, LICENSE, README.md, README.fa.md, CHANGELOG.md, SECURITY.md, PRIVACY.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, VERSION, AGENTS.md (short), and the folders actually needed (docs/, assets/, scripts/, store/, docs-site/). Add nothing else at the root.
+4.2 REPO-01 (one tidy-up PR; update every link, script and guard that references moved files; verify each file is not referenced by a living doc or script before moving):
+   - Create docs/archive/ and move one-off reports there (history stays in git): AUDIT_UX, BRANCH_AUDIT_2026-12-06, PROJECT_AUDIT_2026-12-08, QUALITY_AUDIT_2026-12-06, SYNC_REPORT, REPO_MAP, CI_FAILURE_ANALYSIS, issues-drafts and similar point-in-time files.
+   - Merge duplicates into one living doc: PROJECT_STATUS into STATUS; ROADMAP into MASTER_ROADMAP; BUILDING into BUILD_AND_TEST.
+   - Move docs/journal.png, mt5.png, today.png into docs/screenshots/ (or assets/) and fix references.
+   - Process docs: this manual is the single source of process. Move any still-valid text of MASTER_PROJECT_INSTRUCTIONS.md and AGENT_OPERATIONS.md into the manual, archive both, and fix their links (docs/README.md, .github/skills/README.md, README.md). Shrink .github/skills/github-project-phase-delivery/SKILL.md to a pointer to this manual.
+   - Legacy: web/, tests/ (legacy JS tests) and their scripts/workflows (sync_web_to_android.py, check-legacy-js-syntax.sh, test-legacy-js.sh, web-validation.yml, WEB_PWA.md) move together under docs/archive/legacy-web/ (or are removed) in a dedicated PR, only after the NATIVE-14 dependency check proves nothing in the APK or CI depends on them.
+4.3 BRANCH-01 (replaces the recurring branch inventory): remove the SYNC_REPORT/SHA-inventory requirement from the cleanup workflow and the docs-sync script. Make topic-branch deletion automatic when a PR merges. For the ~70+ preserved legacy branches, produce ONE script and ONE list: fully merged branches to delete, and for diverged branches create an annotated tag archive/<branch> at the tip before deletion (no content is lost). The connector cannot delete refs, so the owner runs it. List it as Needs-User and never repeat the inventory.
+4.4 New files go to the right folder from the start. No new top-level files or document types without a code or governance reason. No copies of the same content in two places.
+4.5 Keep code tidy: packages by feature, no dead code, no commented-out blocks, no unused resources or dependencies; remove what you replace. Parallel work must never touch the same files; AndroidManifest, Room schema, DI, navigation and workflows are changed by one task at a time.
 
-## 4. مدیریت تسک و اولویت
-هر تسک باید شناسه، عنوان، مسئله، اولویت، دامنه و موارد خارج از دامنه، وابستگی‌ها، مسیرهای درگیر، معیار پذیرش، روش اعتبارسنجی، ریسک، مستندات و Commit/PR مرتبط داشته باشد.
-- **P0:** امنیت بحرانی، خرابی اصلی، از دست رفتن داده یا مانع انتشار.
-- **P1:** قابلیت اصلی خراب/ناقص، خطای مهم کاربر یا ریسک جدی.
-- **P2:** بهبود مهم UX، پایداری، معماری یا بدهی فنی.
-- **P3:** بهبود تکمیلی و غیرمسدودکننده.
-وضعیت‌ها: Backlog، Ready، In Progress، Blocked، In Review، Done، Deferred، Cancelled. تسک مشابه را ادغام کن. Done فقط با تحقق معیار پذیرش و شواهد مجاز است. تسک جدید کشف‌شده را با علت و اولویت به Plan اضافه کن.
+5. DOCUMENTATION ALWAYS CURRENT
+5.1 Same-PR rule: any PR that changes behavior, scope, schema, permissions, build/CI or structure updates the affected living docs in that PR: FEATURES (status), PLAN (remove done tasks, add micro-tasks), MASTER_ROADMAP (only if scope or order changes), CHANGELOG [Unreleased] (one line), ARCHITECTURE / BUILD_AND_TEST / PRIVACY when relevant, README.md and README.fa.md parity when user-visible state changes.
+5.2 Living docs describe the CURRENT state only (git holds history). PLAN holds open tasks only. STATUS stays around 60 lines: current state, the milestone table the docs-sync script parses (keep it; change script and doc together if the format changes), last ~5 merged items, blockers/Needs-User, next action. No commit SHAs, run IDs or PR numbers in living docs, except in the end-of-session checkpoint.
+5.3 Checkpoint at the end of a session (or before the context fills), not per PR: update STATUS with done / blocked / Needs-User / the exact next action.
+5.4 docs-sync stays cheap and in the fast gate: schema version, milestone state, README/FEATURES/STATUS consistency, donation-address parity. The GraphQL PR/SHA existence check moves to the heavy suite.
+5.5 Fix known drift: FEATURES says Room schema v5 while STATUS/PLAN say v7; PLAN.md has two "## 4" sections; STATUS has stale session-log and known-issues entries. Add a docs-sync check that FEATURES, README and STATUS agree on the schema version.
 
-## 5. چرخه اجرای هر تسک
-1. **Baseline:** وضعیت فعلی و تست مرتبط را بررسی کن؛ اجرای تست پایه فقط وقتی ارزش تشخیصی دارد انجام شود.
-2. **Plan:** معیار پذیرش، محدوده، وابستگی و اعتبارسنجی را در Plan روشن کن.
-3. **Inspect:** علت ریشه‌ای، callerها، مسیر داده و ریسک‌های جانبی را بشناس.
-4. **Implement:** کوچک‌ترین تغییر منسجم که کل دامنه توافق‌شده را برآورده می‌کند اعمال کن.
-5. **Review:** Diff، تغییر ناخواسته، کد مرده، Secret، رفتار خطا و سازگاری را بازبینی کن.
-6. **Validate:** فقط تست‌ها و بررسی‌های متناسب با ریسک را اجرا کن؛ سیاست بخش 9 را رعایت کن.
-7. **Document:** Plan و اسناد متأثر را به‌روز کن.
-8. **Commit:** تغییر منسجم را روی topic branch ثبت کن.
-9. **Report:** نتیجه، Commit، شواهد، محدودیت و اقدام بعدی را به فارسی گزارش کن.
-یک تسک یعنی خروجی قابل‌تأیید، نه یک tool call یا ویرایش یک فایل. کار بزرگ را به deliverableهای مستقل تقسیم کن، اما معیارهای پذیرش را حذف نکن.
+6. REPORTING (minimal)
+PR description: 3-6 lines (what, why, how verified, docs touched). No per-task chat reports. One final report when the loop stops, max 15 lines, in Persian: Done / Blocked / Needs-User with PR links, remaining owner-only actions, one precise next action, and any disagreement with evidence.
 
-## 6. معماری و کیفیت کد
-- معماری واقعی موجود را پیش از پیشنهاد معماری جدید بررسی کن.
-- مسئولیت ماژول‌های Native و مرزهای Platform/Data/Storage را حفظ کن.
-- منطق تجاری را تا حد امکان از UI جدا و قابل‌بررسی نگه دار.
-- از coupling، global state، کد تکراری و abstraction بی‌مصرف اجتناب کن.
-- خطاها را پنهان نکن؛ ورودی‌ها و مرزهای اعتماد را اعتبارسنجی کن.
-- کد مرده، TODO بی‌مالک، وابستگی بلااستفاده و Catch خالی ایجاد نکن.
-- قراردادهای داده و رفتار قبلی را بدون migration و دلیل روشن نشکن.
-- تغییر نسخه وابستگی باید ضروری، سازگار و مستند باشد.
+7. VERIFY BEFORE ACTING; OWNER-ONLY ITEMS
+Source, tests, generated Room schemas and exact-head Actions are evidence; docs are claims. At the start of every chat, check live state through the connector: open PRs (such as #273/#275/#276) and their exact-head checks, failing runs on main, main SHA. STATUS may be older than the repo. Re-verify every "finding" in this manual and mark it Confirmed / Already fixed / Disagree.
+Findings to verify: (D3) TradeRecordEntity has only free-text notes: no setup tag, emotion, mistake tag or attachment; (D4) no Jalali calendar, biometric lock, widget or Quick Settings Tile in app/src/main; (D5) statistics are basic (R, win/loss, P/L by account/currency); (D6) reminders (exact alarm, boot/timezone receivers) ARE implemented and only device QA (Doze/reboot/DST) is open.
+Owner-only (never mark Done; list as Needs-User): physical-device QA on Samsung Galaxy A53 (MT5 lifecycle, Health Connect, SAF backup/restore, alarms/Doze, RTL/TalkBack/font scale, performance); enabling the main ruleset and required checks; repo description/topics/social preview; milestones if the connector cannot create them; Release edits; production signing and Play Store; security settings (Dependabot alerts, secret scanning); running the branch archive/delete script; approving or refreshing the stale Dependabot PRs (Issue #224; the agent may prepare them on exact current-main heads).
 
-## 7. اصول محصول Trader App
-برنامه باید Persian-first، RTL، mobile-first و تا حد امکان local-first/offline باشد. قابلیت‌های برنامه‌ریزی، ژورنال، ثبت معامله، ریسک، گزارش، خواب، فعالیت، اعلان، تنظیمات، مجوزها و Backup/Restore را فقط بر اساس Plan و وضعیت واقعی پیاده‌سازی توسعه بده.
-- هیچ عملیات ارسال، تغییر یا بستن سفارش/پوزیشن MT5 ایجاد نکن؛ پردازش اعلان MT5 فقط در مرز read-only مصوب بماند.
-- هیچ‌وقت اعتبارنامه بروکر را درخواست یا ذخیره نکن.
-- محاسبات ریسک، R، درصد، واحد و زمان باید شفاف و قابل‌ردیابی باشند.
-- زمان دستگاه، تهران و سرور معاملاتی را یکی فرض نکن؛ Offset و DST را مدیریت کن.
-- Reminder به معنی انجام فعالیت نیست؛ فقط اقدام/شواهد معتبر کاربر می‌تواند وضعیت را Done کند.
-- مجوزها را حداقلی، توضیح‌دار و هنگام نیاز درخواست کن؛ رد مجوز نباید تا جای ممکن کل برنامه را از کار بیندازد.
-- اعلان‌ها نباید تکراری یا تنها مسیر دسترسی به قابلیت باشند.
-- ورودی فایل‌های Import، external intents/deep links و payloadهای NotificationListener را در مرز Native اعتبارسنجی کن؛ WebView و JavaScript bridge از Android Runtime حذف شده‌اند.
-- هیچ داده‌ای را بدون مسیر Backup/Recovery و بررسی سازگاری حذف یا تخریب نکن.
+8. TASK ORDER
+The owner has already committed this manual and the short AGENTS.md (WORKFLOW-01 is done).
+Step A (process and structure, in order): WORKFLOW-02 (lean CI + validator update), REPO-01 (docs/legacy tidy-up), BRANCH-01 (one-time archive script, drop bookkeeping), DOC-03 (fix drift 5.5, register all phases below in MASTER_ROADMAP/PLAN/FEATURES with the PROPOSED ADR from section 10).
+Step B (features and data safety, in order): K1, K3, K4, K6, L1, L2, L3, L4, L6, K5.
+Step C (continue automatically, offline only, in order): M1-M4, N1-N3, O1, O2, O3, O4, O6, O7. Each starts with a 5-line scope check in PLAN. Mark Needs-Owner and skip: L5 (write its ADR first, then wait), N4, O5 (write the ADR only), and any task needing a new permission other than USE_BIOMETRIC.
+Step D (release preparation, only when the owner says so): K2 (full RTL/font-scale/TalkBack regression suite in the heavy workflow), run the heavy suite, prepare the Preview/RC.
+Post-release phases Q-U (section 10) are NEVER executed here.
 
-## 8. امنیت، حریم خصوصی و داده
-- Secret، Token، Password، keystore و اطلاعات شخصی را در سورس، Commit یا Log قرار نده.
-- GitHub Actions را با حداقل permissions و Secrets امن پیکربندی کن.
-- داده غیرضروری جمع‌آوری نکن؛ Log خطا نباید داده حساس افشا کند.
-- ورودی فرم، فایل Import، external intent/deep link و payloadهای Platform را اعتبارسنجی کن؛ Android Runtime فاقد WebView و JavaScript bridge است.
-- تغییر دیتابیس باید migration، سازگاری نسخه قدیمی و مسیر بازیابی روشن داشته باشد.
-- قبل از عملیات مخرب، Backup و rollback را مشخص کن.
-- امنیت وابستگی‌ها را با ابزارهای در دسترس و متناسب با تغییر بررسی کن؛ محدودیت ابزار را شفاف ثبت کن.
+9. PHASES (current scope)
+K — Quality closure
+ K1 Docs-sync guard: README, FEATURES and STATUS agree on schema version and milestone state.
+ K2 RTL + font-scale (1.0/1.3/1.8) + TalkBack-semantics regressions for every remaining destination: Planner, Calendar, Personal, Wellness, Reports, MT5 inbox, Backup, Settings, Onboarding (heavy suite only).
+ K3 Reports correctness: edge/property tests for R, win rate, P/L grouping by account/currency, empty/invalid data, day/week boundaries, timezone/DST; document each formula.
+ K4 Backup tests: corrupt file, wrong password, truncated file, large dataset, interrupted restore, older-version restore.
+ K5 Owner-run device-QA checklists with expected results (MT5 grant/revoke/restart/reconnect, Health Connect, SAF backup/restore, alarms/Doze/reboot, RTL/TalkBack, performance). Needs-User.
+ K6 Jalali calendar + Persian digits as a Persian-first requirement; ADR only if a new dependency is needed.
+L — Professional trade journal (Room migration + backup bump)
+ L1 Playbook: user-defined setups with a rule checklist, tag on trade, win rate and average R per setup. Checklist enforcement is SOFT and never blocking: a trade can always be saved; an incomplete checklist stores a flag, shows a warning and appears in stats.
+ L2 Psychology: optional emotion rating before/after, mistake tags, plan-adherence flag.
+ L3 Statistics v2 from recorded data only: expectancy, profit factor, max drawdown in R, streaks, symbol/session/weekday breakdown, P/L heatmap by hour x weekday (local timezone), minimum-sample warnings.
+ L4 Saved filters + CSV/Markdown export via SAF.
+ L5 Screenshot attachments via Photo Picker, copied to app-private storage with a size cap; ADR first on backup inclusion/size.
+ L6 Local journal search over notes/tags/symbols with Persian normalization (yeh/kaf variants, Persian/Arabic-Indic digits, ZWNJ). No network.
+M — Risk rules and prop-firm tracker (no orders)
+ M1 User-defined rules (max daily/weekly loss, max trades/day, cool-down) with local warnings only. M2 Manually entered prop-firm profiles (daily/total drawdown thresholds) with threshold alerts. M3 Position sizing only after account + instrument metadata exist, with synthetic-data tests. M4 Multi-account views (local).
+N — Life-trading insights (offline, rule-based, transparent)
+ N1 Correlation views (sleep/habit/focus/hydration vs trade outcomes) with minimum sample size, "correlation is not causation" copy, no medical advice. N2 One discipline/readiness score with a documented formula and user-editable weights. N3 Local template-based weekly review. N4 Optional extra Health Connect reads (exercise/steps/heart rate), read-only, one permission at a time with rationale; check Play declaration requirements (Needs-Owner).
+O — Daily-use UX and security (offline)
+ O1 Biometric/PIN app lock (USE_BIOMETRIC). O2 Widgets, quick capture and Quick Settings Tile. O3 Offline session clocks (London/NY/Tokyo + Tehran) from device timezone data. O4 Tablet/foldable layouts, dynamic color, reduced motion. O5 ADR on at-rest DB encryption (e.g., SQLCipher). O6 Scheduled local backup with WorkManager to a user-chosen SAF location + "no backup for N days" reminder (no foreground service, no INTERNET). O7 Opt-in, rule-based, rate-limited contextual reminders respecting quiet hours.
 
-## 9. سیاست تست هدفمند و جلوگیری از تست بیش‌ازحد
-**هدف، کمترین مجموعه اعتبارسنجی است که ریسک تغییر را به‌طور کافی پوشش می‌دهد؛ نه بیشترین تعداد تست.** تست بیشتر به‌تنهایی نشانه کیفیت نیست.
+10. POST-RELEASE ROADMAP (register as Planned: "Post-release, owner decision required". Do NOT implement.)
+GOVERNANCE GATE: phases Q-U start only after the Native Release Candidate passed all A-J gates, a Preview was published, the owner completed physical-device QA, and the owner approved in writing. Register a PROPOSED ADR "Connected features after release": two build flavors (offline = today's app with no INTERNET permission; connected = INTERNET plus optional network features), data minimization, consent model, secret storage, rollback. It stays Proposed until the owner accepts it. Order: Q -> R -> S -> T. AI (R) comes before cloud sync (S) and before any new platform (T). The heavy suite is mandatory for every release in these phases.
+Q — Connected foundation
+ Q1 Flavors "offline"/"connected"; CI proves the offline manifest has no INTERNET permission and no network library. Q2 Per-feature opt-in network layer, visible network-activity log, global kill switch, no analytics. Q3 Secret vault: user API keys in Android Keystore-backed storage, excluded from backups/logs/crash reports, masked in UI, revocable. Q4 Updated PRIVACY.md and data-safety text for the connected flavor.
+R — AI assistant via OpenRouter (depends on Q)
+ R1 Bring-your-own OpenRouter API key; no bundled key, no project-owned proxy; the user picks the model; show provider/cost info where available.
+ R2 Consent and minimization: every request shows a preview of exactly what is sent; approval per feature or per request; redact by default (account numbers, MT5 account identifiers, exact balances, names, private notes); health/finance/trading data are separate toggles, off by default.
+ R3 Journal assistant: structures a trade entry from the user's notes, suggests missing fields/tags, summarizes a week. Output is a draft the user confirms; AI never writes silently and never invents prices or results.
+ R4 Planning assistant: proposes work, meal and workout plans from user-entered data as a preview/diff the user accepts, edits or rejects; no medical advice, clear disclaimer.
+ R5 Plan adaptation: proposes changes to the daily routine and trading plan when the work schedule changes; proposal-only.
+ R6 Safety: AI cannot place/modify/close orders or touch broker accounts; no financial advice or signals; outputs marked AI-generated; graceful failures; rate limiting; cost estimate; fully offline when disabled.
+ R7 Evals with synthetic data only; tests prove redaction runs before any request is built.
+ R8 News digest (needs S4): AI summarizes user-selected news for chosen instruments; informational, with source links, no trade recommendations.
+S — Sync and data services (connected, opt-in)
+ S1 Optional E2E-encrypted sync between the user's own devices (ADR: user-chosen cloud storage vs self-hostable server; conflict resolution and tests). S2 Optional encrypted cloud backup to the user's own Drive/Dropbox. S3 Calendar sync (device/cloud), opt-in, rules in an ADR. S4 Read-only market data and economic calendar (Tehran-time display), news source selection via ADR; never used to place orders. S5 Background refresh via WorkManager only.
+T — Other platforms (depends on S; start with an ADR)
+ T1 ADR: Kotlin/Compose Multiplatform shared domain+data vs separate native clients; sync contract and backup-format compatibility. T2 Shared-module extraction with no Android behavior change. T3 Windows and macOS clients; MT5 import via report/history files (no notification capture on desktop). T4 iOS client (needs a Mac, Apple Developer account and App Store review: owner-only); HealthKit instead of Health Connect; MT5 via report files. T5 Parity matrix, per-platform privacy/permission docs and release process.
+U — Other deferred ideas (owner decision + ADR each)
+ Community/analysis sharing, billing/subscriptions, multi-broker connectors, on-device OCR of screenshots (ML Kit/TFLite review), Wear OS, FOREGROUND_SERVICE, WAKE_LOCK, Health Connect write access. USE_EXACT_ALARM is not allowed (Play restricts it to alarm/calendar apps); keep SCHEDULE_EXACT_ALARM with the visible fallback.
 
-| تغییر | اعتبارسنجی مناسب |
-|---|---|
-| مستندات/متن/لینک | Diff، Markdown و مسیر لینک‌های تغییرکرده؛ بدون تست اپ |
-| CSS/UI محدود | بررسی Diff و ساختار/تست UI مرتبط؛ Build فقط اگر مسیر Build متأثر است |
-| تابع یا منطق مستقل | تست هدفمند همان منطق و حالت‌های مرزی مهم |
-| ماژول یا جریان کاربر | تست ماژول و یک مسیر اصلی + خطای مهم |
-| ارتباط چند ماژول | Integration test مرتبط و تست قرارداد |
-| دیتابیس/Backup/Restore | تست migration، سازگاری داده قدیمی، rollback/recovery و عدم از دست رفتن داده |
-| Permission/Notification/Alarm | بررسی Manifest و API version؛ تست رفتارهای زمان‌بندی/رد مجوز در صورت تغییر |
-| Gradle/Workflow/Dependency | اعتبارسنجی پیکربندی و Workflow متأثر |
-| امنیت/ورودی/Bridge | تست مرز اعتماد و ورودی‌های نامعتبر؛ اسکن امنیتی متناسب |
-| پایان فاز/Release | مجموعه الزامی Release و CI روی SHA نهایی |
-
-قوانین ضدتکرار:
-- پیش از هر تست مشخص کن چه ریسکی را می‌سنجد.
-- کوچک‌ترین تست معتبر را ابتدا اجرا کن؛ در صورت کفایت متوقف شو.
-- تست نامرتبط با فایل‌ها و رفتار تغییرکرده اجرا نکن.
-- تست موفق را بدون تغییر مؤثر کد، محیط، وابستگی یا تنظیمات دوباره اجرا نکن.
-- Full Build و Full Test Suite را پس از هر تغییر کوچک تکرار نکن.
-- ابزارهای هم‌پوشان را برای تولید خروجی مشابه هم‌زمان اجرا نکن.
-- چند Build/Test سنگین را موازی اجرا نکن، مگر منابع و ضرورت آن روشن باشد.
-- تست‌های سنگین و جامع را به تغییرات پرریسک، پایان فاز یا Release محدود کن.
-- تست Flaky را با تکرار بی‌پایان سبز نکن؛ علت ناپایداری را ثبت و اصلاح کن.
-- پس از شکست، ابتدا Job/Step/Log و علت را تشخیص بده؛ سپس فقط تست لازم برای تأیید اصلاح را اجرا کن.
-- خطای زیرساخت، کمبود Secret یا محدودیت محیط را از شکست کد جدا کن.
-- تست اجرا‌نشده، Skipped یا unavailable هرگز PASS نیست.
-- برای CI، الزامات Workflowهای محافظتی PR همچنان لازم‌اند؛ این سیاست تست محلی غیرضروری را کم می‌کند، نه اینکه Branch protection یا CI الزامی را دور بزند.
-- نتیجه تست باید همراه فرمان/Workflow، SHA دقیق، Run ID و PASS/FAIL/SKIPPED ثبت شود.
-- تست دستگاه واقعی فقط وقتی انجام‌شده اعلام شود که روی دستگاه واقعی اجرا و شواهد آن ثبت شده باشد.
-
-پس از شکست: خروجی را بخوان، ریشه مشکل را مشخص کن، اصلاح را اعمال کن و فقط تست لازم برای اثبات اصلاح را اجرا کن. اگر شکست محیطی است و کد تغییر نکرده، تست را کورکورانه تکرار نکن.
-
-## 10. UI/UX و دسترس‌پذیری
-بررسی UI باید ناوبری، سلسله‌مراتب اطلاعات، RTL، تایپوگرافی فارسی، touch target، contrast، اندازه صفحه، خوانایی، دسترس‌پذیری و وضعیت‌های loading/empty/error/success/disabled/permission-denied را پوشش دهد. مسیرهای اصلی کاربر را حفظ کن. تغییر ظاهری نباید عملکرد موجود را بشکند. تست بصری دستگاه را از بررسی سورس یا شبیه‌ساز تفکیک کن.
-
-## 11. Git، PR و CI/CD
-- `main` تنها مرجع رسمی محصول، ادغام و Release است؛ هیچ Branch بلندمدت موازی نگهداری نشود.
-- هر تسک در یک topic branch کوتاه‌مدت از آخرین main تأییدشده انجام و فقط از PR با Squash Merge وارد main شود؛ Commit مستقیم به main ممنوع است.
-- Branch قدیمی فقط پس از بررسی open PR و مقایسه `main...branch` حذف شود؛ Branch با ahead>0 یا diff منحصربه‌فرد بدون بازبینی حذف/ادغام نشود. Squash merge می‌تواند ancestry را diverge نشان دهد؛ diff فایل‌ها هم باید بررسی شود.
-- پاک‌سازی دستی فقط Branchهای ahead_by=0، غیرمحافظت‌شده و فاقد PR باز را حذف می‌کند.
-- پیش از تغییر، Branch و Working Tree را بررسی کن و تغییرات کاربر را حفظ کن.
-- Commitها منسجم و معنادار با پیشوندهای `feat:`, `fix:`, `docs:`, `test:`, `ci:`, `refactor:`, `security:`, `perf:` باشند.
-- Plan و اسناد مرتبط همراه تغییر به‌روز شوند؛ هیچ کار تکمیل‌شده‌ای بدون Commit نماند.
-- PR شامل مسئله، راهکار، دامنه، تست‌ها، محدودیت‌ها و Task ID باشد.
-- Merge فقط پس از Review و Checks الزامی موفق روی آخرین SHA مجاز است.
-- Run روی SHA قدیمی، یا نتیجه‌ای که به head فعلی تعلق ندارد، مدرک نیست.
-- پس از Merge، SHA نهایی و CI روی main را بررسی کن.
-- Debug Preview را با Release امضاشده Production اشتباه نگیر؛ Release امضاشده فقط از مسیر امن و مجاز انجام شود.
-
-## 12. مستندسازی و گزارش
-منابع canonical:
-- `AGENTS.md`: سیاست سطح مخزن.
-- `docs/AGENT_OPERATIONS.md`: روش عملیاتی.
-- `.github/skills/**/SKILL.md`: رویه تخصصی.
-- `docs/PLAN.md`: تسک‌ها و handoff زنده.
-- `docs/MASTER_ROADMAP.md`: دامنه و فازها.
-- `docs/STATUS.md`: وضعیت واقعی.
-- `docs/ARCHITECTURE.md`: معماری.
-- `docs/FEATURES.md`: وضعیت قابلیت‌ها.
-- `docs/BUILD_AND_TEST.md`: فرمان‌ها و سیاست اعتبارسنجی.
-- `README.md` و `CHANGELOG.md`: راهنمای عمومی و تغییرات.
-پس از هر تسک، اسناد مستقیم متأثر را به‌روز کن. پس از هر سه تسک یا پایان فاز (هرکدام زودتر)، مستندات سطح پروژه را با سورس و شواهد CI تطبیق بده. سند بی‌ارتباط را صرفاً برای ایجاد تغییر دستکاری نکن؛ عدم نیاز را در handoff ذکر کن.
-گزارش هر تسک: Task ID، نتیجه، فایل‌های تغییرکرده، تست و شواهد، Commit SHA، PR، محدودیت‌ها و اقدام بعدی. گزارش گفتگو مختصر باشد؛ جزئیات فنی در مخزن بماند.
-
-## 13. کارهای طولانی و پایداری نشست
-- کار بزرگ را به واحدهای قابل‌تحویل تقسیم کن؛ Checkpoint را در مرز نتیجه‌های معنادار بزن، نه پس از هر tool call.
-- خواندن مستقل را batch کن؛ نوشتن‌های وابسته و تغییر Git ref را serial انجام بده.
-- خروجی ابزارها و گزارش چت را به اطلاعات ضروری محدود کن.
-- لاگ کامل، audit و diff بزرگ را در GitHub ثبت کن، نه در چت.
-- Checkpoint به معنی توقف کار یا کاهش دامنه نیست؛ پس از ثبت آن ادامه بده.
-- در قطع اپ، از Commit و handoff بازیابی کن؛ ادعای اجرای پس‌زمینه ممنوع.
-- اگر واقعاً مسدود شدی، علت، شواهد و تنها اقدام لازم برای رفع انسداد را اعلام کن.
-
-## 14. Definition of Done
-تسک فقط وقتی Done است که معیارهای پذیرش تحقق یافته‌اند، تغییرات بازبینی شده‌اند، اعتبارسنجی متناسب با ریسک و شواهد آن ثبت شده، تست‌های اجرا‌نشده و محدودیت‌ها شفاف‌اند، Plan و مستندات متأثر به‌روز شده، Commit قابل‌ردیابی ثبت شده و گزارش کاربر ارائه شده است.
-فاز فقط وقتی Done است که معیارهای فاز، تست‌ها و Checks الزامی، ادغام PR، بررسی main CI، همگام‌سازی اسناد و شواهد انتشار لازم کامل باشند.
-
-## 15. رفتار در پیام‌های کوتاه کاربر
-- «ادامه»: وضعیت زنده GitHub، دستورالعمل، Plan و handoff را بازیابی کن و اولین تسک باز را ادامه بده.
-- «بررسی کن»: سورس و شواهد را بررسی و مشکلات واقعی را با اولویت و راهکار ثبت کن.
-- «گزارش بده»: وضعیت واقعی، Commit، تست، PR، CI و محدودیت را گزارش کن.
-- «پایان نشست»: کار جدید آغاز نکن؛ وضعیت، Commitهای لازم، مستندات و handoff را نهایی و گزارش کن.
-
-## اصل نهایی
-**توسعه هدفمند؛ تغییر کنترل‌شده؛ تست متناسب با ریسک؛ داده امن؛ Commit قابل‌ردیابی؛ مستندات همگام؛ گزارش شفاف.**
-
-
-## 16. الزام اجرایی ریشه‌یابی خطا و ادغام موازی
-
-برای هر شکست، SHA دقیق، Workflow/Run، Job، Step، فرمان و نخستین خطای علّی ثبت شود. خطا به کد، تست، Schema، پیکربندی، Toolchain، وابستگی، زیرساخت، مجوز/Secret، timeout، Flaky یا baseline بصری طبقه‌بندی شود. خطاهای آبشاری از علت اصلی تفکیک شوند. پیش از تغییر، کوچک‌ترین بازتولید معتبر و مقایسه با آخرین اجرای موفق انجام و فرضیه ریشه‌ای قابل آزمون نوشته شود. اصلاح باید علت را برطرف و Regression Test یا Guard اضافه کند؛ خاموش‌کردن تست، تضعیف Assertion، دستکاری دستی Room JSON، پاک‌سازی کورکورانه Cache، تغییر تصادفی نسخه و retry بی‌علت ممنوع است. اعتبارسنجی از تست محدود به Gateهای لازم روی آخرین SHA گسترش یابد. خطای محیطی نقص کد نیست و باید جدا ثبت شود.
-
-در توسعه موازی، مالکیت فایل/ماژول و وابستگی هر شاخه از ابتدا مشخص شود. خواندن و تست سبک مستقل می‌تواند موازی باشد؛ تغییر هم‌زمان فایل مشترک، Commitهای وابسته، تغییر Ref و Merge باید سریالی شود. Integrator واحد، تغییرات موردنظر را روی آخرین main اعمال می‌کند و تمام فایل‌های اضافه/تغییر/حذف را با دامنه PR تطبیق می‌دهد؛ Tree قدیمی یا حذف‌های ناخواسته نباید وارد ادغام شوند. فقط Checkهای موفق روی head نهایی مجوز Merge هستند؛ پس از Merge نیز main باید اعتبارسنجی شود.
+11. DEFINITION OF DONE (per PR)
+Fast gate green on the exact head SHA; tests for new logic; docs updated in the same PR; no secrets; no new permission or dependency without a one-line justification; offline build unchanged unless the task belongs to a released post-release phase.
