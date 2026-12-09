@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ آخرین main تأییدشده `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` است. PR #219 برای هم‌راستاسازی کامل فیلتر انتخاب Close در UI با guardهای Repository باز است؛ head `93c8ac2ceb529046d408788cc97513b4e6972692`، CI run `48194735745` (Android test شکست داشت؛ علت مشخص‌شده semantics tree برای tag داخل AlertDialog بود و assertion به unmerged tree اصلاح شد؛ commit جدید head `93c8ac2ceb529046d408788cc97513b4e6972692` هنوز منتظر اجرای مجدد است) و CodeQL run `48194735764` هنوز در حال اجرا هستند؛ بنابراین این تغییر ادغام‌شده یا PASS محسوب نمی‌شود.  
+> آخرین بازبینی: 2026-12-09؛ آخرین main تأییدشده `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` است. PR #219 برای هم‌راستاسازی کامل فیلتر انتخاب Close در UI با guardهای Repository باز است؛ head فعلی `93c8ac2ceb529046d408788cc97513b4e6972692`. اجرای قبلی CI `48194735745` در تست Compose شکست داشت (tag در AlertDialog باید از unmerged semantics tree خوانده می‌شد)؛ assertion اصلاح و CI جدید `48195397179` و CodeQL جدید `48195397305` برای head فعلی در حال اجرا هستند. CodeQL قبلی روی head قبلی موفق بود؛ تا PASS همه Checkهای exact-head و post-merge، PR ادغام‌شده یا PASS محسوب نمی‌شود.  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -154,7 +154,7 @@
   - Scope: فهرست انتخاب معامله برای رویداد Close باید دقیقاً با guardهای import سازگار باشد؛ هیچ گزینه‌ای که Repository رد می‌کند نباید به کاربر پیشنهاد شود.
   - پیاده‌سازی در PR #219: فقط DEAL، account ticket عددی معتبر، قیمت/حجم finite و مثبت، معامله باز بدون exit price و closedAt، تطبیق نماد و حساب، تطبیق full-volume با tolerance مشترک، و timestamp رویداد پس از زمان بازشدن معامله. رکورد دستی/قدیمی بدون account binding فقط با انتخاب صریح کاربر باقی می‌ماند؛ حساب منبع و reference ticket در Dialog نمایش داده می‌شود.
   - Regression: رویداد Close نباید معامله‌ای را که exitPrice دارد—even اگر closedAt ناقص باشد—دوباره ببندد؛ تست Repository و Compose برای candidate filtering اضافه شده‌اند.
-  - وضعیت: PR #219 باز؛ head `24b3dc930ef86da3c812c4054d861dac2edf5300`. تست Compose اولیه یک شکست assertion داشت؛ selector با semantics testTag مستقل اصلاح شده است. CI run `48194735745` و CodeQL run `48194735764` در آخرین بررسی هنوز در حال اجرا بودند. فقط پس از PASS تمام Checkهای exact-head و post-merge CI روی main می‌توان این تسک را [x] کرد.
+  - وضعیت: PR #219 باز؛ head فعلی `93c8ac2ceb529046d408788cc97513b4e6972692`. تست Compose اولیه در PR run `48194735745` شکست داشت؛ بررسی نشان داد assertion از merged tree استفاده می‌کرد، در حالی‌که tag داخل Dialog در unmerged tree است. assertion اصلاح شد؛ CI جدید `48195397179` و CodeQL جدید `48195397305` در حال اجرا هستند. فقط پس از PASS تمام Checkهای exact-head و post-merge CI روی main می‌توان این تسک را [x] کرد.
   - فایل‌ها: `Mt5NotificationImportRepository.kt`, `TradingScreens.kt`, تست‌های Repository و Compose.
   - محدودیت: partial close و auto-match بر اساس position ticket هنوز پیاده‌سازی نشده‌اند؛ partial close باید Pending بماند.
   
