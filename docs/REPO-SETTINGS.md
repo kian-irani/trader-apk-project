@@ -108,16 +108,15 @@ Owner-only verification:
 
 ## Milestones and issue triage
 
-The current issue inventory contains 12 open issues: #224 plus the 11 Native/UX issues listed below. Issue #222 closed automatically after PR #223; Issue #225 closed after PR #226 and successful cleanup run `48255645436`. Five dependency PRs were refreshed on current main: #228–#232; after merges #228, #229 and #231, the remaining open PRs are #232 and #233. PR #80 (`setup-python@v7`), #84 (`setup-node@v7`), #226 (404-safe cleanup), #228 (`dependency-review-action@v5`), #229 (`setup-go@v7`) and #231 (Robolectric 4.18.1) are merged. The connector can read and label issues but cannot create milestones in this session.
+The current issue inventory contains 13 open issues: 11 pre-existing plus dependency-triage issue #224 and cleanup-reliability issue #225; Phase 0 issue #222 closed automatically by merged PR #223. Seven open PRs comprise six Dependabot updates (#78, #81–#84 and #86) linked to #224 plus PR #226 linked to #225. PR #80 merged at `02ddb492b5944fd80471fd7322352ee1fd568543`. The connector can read and label issues but cannot create milestones in this session.
 
 Owner-only steps:
 
 1. Open **Issues → Milestones → New milestone**.
 2. Create `NATIVE-10`, `NATIVE-11`, `NATIVE-12`, `NATIVE-13`, `NATIVE-14`, `NATIVE-15`, `UX` and `DOCS / PHASE 0`.
-3. Assign issues using this proposed mapping (review before saving): #49/#48/#45 → `NATIVE-10`; #50/#46/#32 → `NATIVE-13` (Health Connect/runtime device QA); #52/#47/#44/#31/#4 → `UX`; #224 → `DOCS / PHASE 0`. Keep `NATIVE-11`, `NATIVE-12`, `NATIVE-14` and `NATIVE-15` available for their own acceptance issues rather than misclassifying existing ones.
-4. Open each active issue and assign exactly one milestone based on its acceptance scope; do not close device-QA issues merely because CI passes.
-5. Add missing area/severity/type labels where useful (for example `area:mt5`, `area:backup`, `area:ux`, `area:security`, `severity:high`, `type:qa`).
-6. Link every open PR to its tracking issue and keep the issue open until its acceptance criteria are verified.
+3. Open each active issue and assign exactly one milestone based on its acceptance scope; do not close device-QA issues merely because CI passes.
+4. Add missing area/severity/type labels where useful (for example `area:mt5`, `area:backup`, `area:ux`, `area:security`, `severity:high`, `type:qa`).
+5. Link every open PR to its tracking issue and keep the issue open until its acceptance criteria are verified.
 
 ## Branch protection / ruleset for `main`
 
