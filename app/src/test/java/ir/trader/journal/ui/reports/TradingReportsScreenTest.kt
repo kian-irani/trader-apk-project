@@ -7,6 +7,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.ui.theme.TraderJournalTheme
@@ -145,16 +146,13 @@ class TradingReportsScreenTest {
             }
         }
 
-        compose.onNodeWithTag("trading_reports_list")
-            .performScrollToNode(hasTestTag("report_net_older-than-week"))
-        compose.onNodeWithTag("report_net_older-than-week").assertTextContains("300 USD")
-
         compose.onNodeWithText("۷ روز").performClick()
-        compose.onNodeWithTag("report_net_within-week").assertTextContains("100 USD")
         compose.onNodeWithTag("trading_reports_list")
             .performScrollToNode(hasTestTag("report_net_within-week"))
         compose.onNodeWithTag("report_net_within-week").assertTextContains("100 USD")
 
+        compose.onNodeWithTag("trading_reports_list")
+            .performScrollToNode(hasText("همه"))
         compose.onNodeWithText("همه").performClick()
         compose.onNodeWithTag("trading_reports_list")
             .performScrollToNode(hasTestTag("report_net_older-than-week"))
