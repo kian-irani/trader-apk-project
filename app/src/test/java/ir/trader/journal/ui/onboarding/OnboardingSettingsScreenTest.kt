@@ -50,6 +50,22 @@ class OnboardingSettingsScreenTest {
         }
     }
 
+
+    @Test
+    fun onboardingCanKeepSleepEnabledWhenDailyPlannerIsDisabled() {
+        var completed: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme { OnboardingScreen(initial = AppSettings()) { completed = it } }
+        }
+
+        composeRule.onNodeWithTag("onboarding_module_planner").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+        composeRule.runOnIdle {
+            assertNotNull(completed)
+            assertEquals(setOf("sleep", "trading"), completed!!.enabledModules)
+        }
+    }
+
     @Test
     fun invalidTimezoneDoesNotCompleteOnboarding() {
         var completed: AppSettings? = null
