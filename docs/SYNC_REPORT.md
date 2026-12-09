@@ -26,14 +26,14 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `dependabot/github_actions/actions/dependency-review-action-5` | `deaa00bd46bf1b58e1aff714772e8af5a4db2d62` | 2026-12-07T13:54:18Z; diverged, ahead 1/behind 104; 1 files (+1/-1); preserve pending PR/unique-content review |
 | `dependabot/github_actions/actions/github-script-9` | `cbac6a1d9eba06d78fc19fd612dfddbbafbac3ef` | 2026-12-07T13:54:10Z; diverged, ahead 1/behind 104; 1 files (+1/-1); preserve pending PR/unique-content review |
 | `dependabot/github_actions/actions/setup-go-7` | `753f642526d37956a4938e98d89b2256802a66bb` | 2026-12-08T11:38:40Z; diverged, ahead 1/behind 40; 2 files (+2/-2); preserve pending PR/unique-content review |
-| `dependabot/github_actions/actions/setup-java-6` | `b225716f7ffe3167bfd567fa77e0b75cb70333b0` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `dependabot/github_actions/actions/setup-node-7` | `9d5a1ef30ccdec68baad79d63868d9eb0a573a53` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `dependabot/github_actions/actions/setup-python-7` | `12aecf2efa248284e02eea455970eae569a2904f` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `dependabot/gradle/androidx.navigation-navigation-compose-2.10.2` | `0d66f457f15af29f9828cdc683444c14289d2cd2` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `dependabot/gradle/com.android.application-9.5.3` | `f4fb5bcde9390331b212fd19f3a2ebf7294ab05b` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `dependabot/gradle/gradle-wrapper-9.9.3` | `9d934bd181cd0b420ab59a40b79a7f58f1d1b5e8` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `dependabot/gradle/org.jetbrains.kotlin.android-2.5.0` | `a757a774555d76004afca26c4b71ce760fe262dc` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `dependabot/gradle/org.robolectric-robolectric-4.18.1` | `194e47a9d57222ac4c17d265249a9908d10e6c3a` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `dependabot/github_actions/actions/setup-java-6` | `b225716f7ffe3167bfd567fa77e0b75cb70333b0` | 2026-12-08T11:38:33Z; diverged, ahead 1/behind 40; 8 files (+8/-8); preserve pending PR/unique-content review |
+| `dependabot/github_actions/actions/setup-node-7` | `9d5a1ef30ccdec68baad79d63868d9eb0a573a53` | 2026-12-08T11:38:36Z; diverged, ahead 1/behind 40; 5 files (+5/-5); preserve pending PR/unique-content review |
+| `dependabot/github_actions/actions/setup-python-7` | `12aecf2efa248284e02eea455970eae569a2904f` | 2026-12-07T13:54:14Z; diverged, ahead 1/behind 104; 4 files (+4/-4); preserve pending PR/unique-content review |
+| `dependabot/gradle/androidx.navigation-navigation-compose-2.10.2` | `0d66f457f15af29f9828cdc683444c14289d2cd2` | 2026-12-07T13:54:13Z; diverged, ahead 1/behind 104; 1 files (+1/-1); preserve pending PR/unique-content review |
+| `dependabot/gradle/com.android.application-9.5.3` | `f4fb5bcde9390331b212fd19f3a2ebf7294ab05b` | 2026-12-07T13:54:51Z; diverged, ahead 1/behind 104; 1 files (+1/-1); preserve pending PR/unique-content review |
+| `dependabot/gradle/gradle-wrapper-9.9.3` | `9d934bd181cd0b420ab59a40b79a7f58f1d1b5e8` | 2026-12-07T13:54:37Z; diverged, ahead 1/behind 104; 4 files (+58/-43); preserve pending PR/unique-content review |
+| `dependabot/gradle/org.jetbrains.kotlin.android-2.5.0` | `a757a774555d76004afca26c4b71ce760fe262dc` | 2026-12-07T13:56:57Z; diverged, ahead 1/behind 104; 1 files (+1/-1); preserve pending PR/unique-content review |
+| `dependabot/gradle/org.robolectric-robolectric-4.18.1` | `194e47a9d57222ac4c17d265249a9908d10e6c3a` | 2026-12-07T16:19:22Z; diverged, ahead 1/behind 99; 1 files (+1/-1); preserve pending PR/unique-content review |
 | `docs/live-status-after-186-20261208` | `6e093a94492362cd0f72c446c848283faa629c3d` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `docs/live-status-reconciliation-2026-12-07` | `e17383ee8861e60e7ac63949c488a3542dfc8f13` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `docs/live-status-reconciliation-20261208` | `1f1d3ac88c905e3a0a64c32cca5dd66ed767abbb` | Preserve; compare ahead/behind, diff and commit date before any action |
