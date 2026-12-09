@@ -122,14 +122,14 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `planner/status-weekly-view` | `77a7d220e0be27c04394efd2f5d6a0c16f4fba29` | 2026-12-05T20:32:28Z; diverged, ahead 12/behind 248; 7 files (+56/-10); preserve pending PR/unique-content review |
 | `planner/structured-tasks` | `5f0fc03426e80ecc30d1a001d674b07b754182ac` | 2026-12-05T20:28:01Z; diverged, ahead 11/behind 253; 8 files (+200/-18); preserve pending PR/unique-content review |
 | `planner/task-categories` | `744b8e3bd7ce45efa68789f20bab1b902cc1abbb` | 2026-12-05T20:30:11Z; diverged, ahead 7/behind 249; 6 files (+28/-13); preserve pending PR/unique-content review |
-| `release/phase-7-v0.7.0-preview.1` | `17cca69c636b45499ab3fef734983c3ae01c829a` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `release/phase-26-v0.26.0-preview.1` | `baf182ae0cab72599a6eb9f51c8cd50a9446edc8` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `sleep/sleep-tracking` | `1b867436e9dabaa2438a6460613379298a8e9c16` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `test/mt5-reconnect-replay-long-interval` | `f755ef784928d9bd8f73b922142192c65d369d40` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `test/native-10-mt5-review-validation` | `d89a1cc19898bea0b4cbb2a994dfdc0aa799c898` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `test/native-10-mt5-review-validation-main-sync` | `f4f9f83eda6bf9da5a0878aee0ff33bf059ead60` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `test/native-accessibility-components` | `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `test/native-trade-validation-ui-20261208` | `c3942ba7261976e8f31661747bfb8d8ca4debff2` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `release/phase-7-v0.7.0-preview.1` | `17cca69c636b45499ab3fef734983c3ae01c829a` | 2026-12-06T01:29:20Z; diverged, ahead 1/behind 129; 1 files (+6/-0); preserve pending PR/unique-content review |
+| `release/phase-26-v0.26.0-preview.1` | `baf182ae0cab72599a6eb9f51c8cd50a9446edc8` | 2026-12-05T21:57:06Z; diverged, ahead 1/behind 187; 1 files (+7/-0); preserve pending PR/unique-content review |
+| `sleep/sleep-tracking` | `1b867436e9dabaa2438a6460613379298a8e9c16` | 2026-12-05T20:47:25Z; diverged, ahead 24/behind 240; 7 files (+217/-20); preserve pending PR/unique-content review |
+| `test/mt5-reconnect-replay-long-interval` | `f755ef784928d9bd8f73b922142192c65d369d40` | 2026-12-08T17:17:27Z; diverged, ahead 2/behind 15; 4 files (+29/-26); preserve pending PR/unique-content review |
+| `test/native-10-mt5-review-validation` | `d89a1cc19898bea0b4cbb2a994dfdc0aa799c898` | 2026-12-08T14:54:47Z; diverged, ahead 1/behind 23; 1 files (+51/-0); preserve pending PR/unique-content review |
+| `test/native-10-mt5-review-validation-main-sync` | `f4f9f83eda6bf9da5a0878aee0ff33bf059ead60` | 2026-12-08T15:00:20Z; diverged, ahead 1/behind 22; 1 files (+51/-0); preserve pending PR/unique-content review |
+| `test/native-accessibility-components` | `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4` | 2026-12-09T00:21:40Z; diverged, ahead 1/behind 3; 1 files (+65/-0); preserve pending PR/unique-content review |
+| `test/native-trade-validation-ui-20261208` | `c3942ba7261976e8f31661747bfb8d8ca4debff2` | 2026-12-08T11:39:48Z; diverged, ahead 4/behind 41; 2 files (+119/-8); preserve pending PR/unique-content review |
 | `ui/design-system-refresh` | `3533302add58fde8b26303e8a89fbc004e2aee4c` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `ui/five-tab-navigation` | `e785625c6f9ed8da02428b2681aa8c7d0283f7bb` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `ux/ux-00-font-assets` | `8dfced09fc7969b2c1734df9d43004e431000c73` | Preserve; compare ahead/behind, diff and commit date before any action |
