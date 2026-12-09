@@ -1,6 +1,6 @@
 # فهرست قابلیت‌ها — وضعیت Native
 
-> بازبینی: 2026-12-08  
+> بازبینی: 2026-12-10  
 > این سند بین قابلیت ادغام‌شده، پذیرش باز و برنامه‌ریزی‌شده تمایز می‌گذارد. وجود کد به‌تنهایی اثبات کیفیت یا تکمیل محصول نیست.
 
 ## راهنمای وضعیت
@@ -16,9 +16,9 @@
 |---|---|---|
 | Android app runtime | Integrated | Kotlin/Compose؛ `NativeMainActivity` تنها launcher |
 | WebView / JavaScript Bridge | Removed from Android runtime | PR #156؛ هیچ توسعه جدیدی مجاز نیست |
-| Room / DataStore | Integrated | Room schema فعلی v5؛ Migration و snapshotهای تولیدشده |
+| Room / DataStore | Integrated | Room schema فعلی v7؛ Migration و snapshotهای تولیدشده |
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
-| Onboarding / Settings | Integrated; UX QA open | تنظیمات پایدار، راه‌اندازی اولیه، Permission Center و جست‌وجوی تنظیمات |
+| Onboarding / Settings | Partial; completion planned | هسته راه‌اندازی، تنظیمات پایدار و Permission Center موجود است؛ Welcome معرفی‌محور، setup هدایت‌شده کامل و گروه‌بندی جامع Settings هنوز Planned است |
 | Module registry | Partial | Registry و جست‌وجوی Settings ادغام شده‌اند؛ تمام dependency/navigation/typed preference acceptance هنوز نیازمند بازبینی است |
 | Design system | Partial | semantic theme، typography، spacing/shape/motion و component gallery؛ پوشش همه صفحه‌ها و visual QA باز است |
 
@@ -27,10 +27,11 @@
 | قابلیت | وضعیت | توضیح |
 |---|---|---|
 | Today dashboard | Integrated; UX/device QA open | خلاصه روز، پیشرفت و اقدام بعدی |
-| Planner / weekly schedule | Integrated; QA open | ایجاد/ویرایش/حذف، تاریخ/هفته، زمان و تکرار |
+| Planner / weekly schedule | Partial; automatic generation planned | ایجاد/ویرایش/حذف، تاریخ/هفته، زمان و تکرار موجود است؛ تولید خودکار برنامه از قالب‌های آماده و بازتنظیم ایمن هنوز Planned است |
 | Calendar / events | Integrated; QA open | ناوبری تقویم و رویدادهای شخصی |
 | Checklist / daily status | Integrated; QA open | وضعیت روزانه و ثبت اقدام |
-| Routines / reminders | Integrated; device QA open | زمان‌بندی محلی، وضعیت‌ها و receiverهای reboot/timezone |
+| Routines / reminders | Integrated; device QA open | زمان‌بندی محلی، وضعیت‌ها و receiverهای reboot/timezone؛ اتصال قالب‌های روزانه به تولید خودکار برنامه Planned است |
+| Built-in planner templates | Planned | قالب روز معاملاتی، بدون معامله، Pre-market، تمرین/Backtest، Post-market، استراحت و روز شخصی با Preview و امکان شخصی‌سازی |
 | Sleep | Integrated; device QA open | واردسازی اختیاری و read-only از Health Connect؛ ثبت دستی خواب مسیر اصلی نیست |
 | Habits | Integrated; UX/device QA open | تعریف عادت، ثبت روزانه و تاریخچه |
 | Fitness | Integrated; QA open | برنامه تمرین، جلسه و ست |
@@ -50,9 +51,10 @@
 | Trading reports | Integrated; final QA open | گزارش‌های بسته‌شده، برد/باخت و P/L تفکیک‌شده بر اساس حساب/ارز |
 | Native MT5 NotificationListener | Implemented; physical lifecycle QA open | Android Notification Access + رضایت داخل برنامه؛ هر دو Gate لازم‌اند |
 | MT5 package filter | Implemented; real-device format QA open | فیلتر منبع MetaTrader و دفاع در مرز callback |
-| MT5 parser | Implemented; supported-format scope limited | parser محافظه‌کارانه برای قالب مشخص؛ داده ناقص/ناسازگار نباید حدس زده شود |
+| MT5 parser | Partial; event grammar expansion planned | parser محافظه‌کارانه برای قالب مشخص؛ تشخیص کامل operation/type سفارش، position modification و تغییرات قبل/بعد SL/TP هنوز Planned است |
 | MT5 inbox | Integrated; device QA open | Room، dedupe، صف pending، review/edit/discard و تاریخچه محدود |
 | MT5 trade import | Integrated; user confirmation required | ثبت معامله باز یا خروج روی معامله انتخاب‌شده؛ رویداد مبهم خودکار وارد ژورنال نمی‌شود |
+| MT5 automatic matching and SL/TP lifecycle | Planned | تطبیق مبتنی بر ticket/account/server، تشخیص تغییرات SL/TP، حفظ Initial/Current values و اعمال پس از Review کاربر |
 | Clear reviewed history | Integrated | حذف فقط رویدادهای بررسی‌شده با تأیید کاربر؛ pending حفظ می‌شود |
 | Automatic order execution | Out of scope | برنامه هرگز سفارش یا پوزیشن را باز/بسته/ویرایش نمی‌کند |
 
