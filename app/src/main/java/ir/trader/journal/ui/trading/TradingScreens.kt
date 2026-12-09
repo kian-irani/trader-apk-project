@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
@@ -96,9 +97,10 @@ fun TradingScreen(
     val closedGroups = TradeAnalytics.groupByAccountAndCurrency(closed)
 
     Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
-        Text("برنامه‌ریزی و ژورنال معاملات", style = MaterialTheme.typography.headlineSmall)
-        Text("ثبت دستی و محلی؛ هیچ سفارش یا پوزیشنی از این صفحه ارسال یا تغییر داده نمی‌شود.",
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        TraderSectionHeader(
+            title = "برنامه‌ریزی و ژورنال معاملات",
+            subtitle = "ثبت دستی و محلی؛ هیچ سفارش یا پوزیشنی از این صفحه ارسال یا تغییر داده نمی‌شود.",
+        )
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
                 Text("خلاصه معاملات بسته‌شده", style = MaterialTheme.typography.titleMedium)
