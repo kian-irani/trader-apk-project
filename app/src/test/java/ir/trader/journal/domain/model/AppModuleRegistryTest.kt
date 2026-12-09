@@ -2,30 +2,50 @@ package ir.trader.journal.domain.model
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AppModuleRegistryTest {
     @Test
     fun defaultsAreKnownAndDependenciesAreResolved() {
         assertEquals(setOf("planner", "sleep", "trading"), AppModuleRegistry.defaults)
+        assertEquals(setOf("trading", "journal"), AppModuleRegistry.resolveEnabled(setOf("journal")))
         assertEquals(
-            setOf("trading", "journal"),
-            AppModuleRegistry.resolveEnabled(setOf("journal")),
+            setOf("planner", "trading", "reports"),
+            AppModuleRegistry.resolveEnabled(setOf("reports")),
         )
     }
 
     @Test
-    fun enablingAFeatureAddsAllDependenciesWithoutLosingExistingModules() {
+    fun enablingAFeatureAddsOnlyItsActualDependenciesAndPreservesExistingModules() {
         assertEquals(
-            setOf("planner", "sleep", "trading", "reports"),
-            AppModuleRegistry.enable(setOf("sleep"), "reports"),
+            setOf("sleep", "fitness", "personal", "planner", "trading", "reports"),
+            AppModuleRegistry.enable(setOf("sleep", "fitness", "personal"), "reports"),
         )
     }
 
     @Test
-    fun disablingARequiredModuleHidesDependentsWithoutDeletingTheirData() {
-        val current = setOf("planner", "sleep", "trading", "journal", "reports")
-        assertEquals(setOf("planner", "sleep"), AppModuleRegistry.disable(current, "trading"))
+    fun lifeWellnessAndPersonalModulesCanBeEnabledWithoutPlanner() {
+        val independent = setOf("sleep", "habits", "fitness", "study", "personal")
+        assertEquals(independent, AppModuleRegistry.resolveEnabled(independent))
+    }
+
+    @Test
+    fun disablingPlannerPreservesIndependentLifeWellnessAndPersonalModules() {
+        val all = AppModuleRegistry.resolveEnabled(AppModuleRegistry.ids)
+        assertEquals(
+            setOf("sleep", "habits", "fitness", "study", "personal", "trading", "journal"),
+            AppModuleRegistry.disable(all, "planner"),
+        )
+    }
+
+    @Test
+    fun disablingTradingHidesOnlyTradingDependentsAndKeepsIndependentModules() {
+        val all = AppModuleRegistry.resolveEnabled(AppModuleRegistry.ids)
+        assertEquals(
+            setOf("planner", "sleep", "habits", "fitness", "study", "personal"),
+            AppModuleRegistry.disable(all, "trading"),
+        )
     }
 
     @Test
@@ -50,7 +70,7 @@ class AppModuleRegistryTest {
     fun everyRegisteredDependencyIsKnown() {
         assertEquals(AppModuleRegistry.ids, AppModuleRegistry.modules.map { it.id }.toSet())
         AppModuleRegistry.modules.forEach { module ->
-            assertEquals(true, module.dependencies.all(AppModuleRegistry.ids::contains))
+            assertTrue(module.dependencies.all(AppModuleRegistry.ids::contains))
         }
     }
 }
