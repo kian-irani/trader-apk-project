@@ -1,4 +1,6 @@
-# یکپارچه‌سازی وب و Android
+> **وضعیت فعلی:** اپلیکیشن Android اکنون Native Kotlin/Jetpack Compose است. WebView، JavaScript Bridge و آینه‌سازی assetهای وب در Android Runtime حذف شده‌اند (PR #156). این سند فقط سابقهٔ طراحی/انتشار وب و PWA را نگه می‌دارد؛ دستورهای آن را معماری یا مسیر فعال توسعهٔ اپ Android تلقی نکنید.
+
+# Web/PWA — آرشیو تاریخی (خارج از مسیر توسعه Android)
 
 - مخزن مرجع محصول: `trader-apk-project`.
 - منبع canonical رابط وب/PWA: `web/`.
