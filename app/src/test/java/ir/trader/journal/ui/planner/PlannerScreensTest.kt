@@ -1,7 +1,9 @@
 package ir.trader.journal.ui.planner
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -188,6 +190,35 @@ class PlannerScreensTest {
             assertEquals(date.toEpochDay(), saved!!.dateEpochDay)
             assertEquals(DailyTaskState.DONE, saved!!.state)
         }
+    }
+
+    @Test
+    fun todayDashboardDoesNotShowAnEmptySummaryWhileInitialDataLoads() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                TodayScreen(
+                    tasks = emptyList(),
+                    statuses = emptyList(),
+                    date = date,
+                    localeTag = "fa-IR",
+                    currentMinuteOfDay = 500,
+                    isLoading = true,
+                    onOpenPlanner = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("today_loading").assertIsDisplayed()
+        assertEquals(0, composeRule.onAllNodesWithTag("today_progress").fetchSemanticsNodes().size)
+        assertEquals(
+            0,
+            composeRule.onAllNodesWithText("0 از 0 فعالیت انجام شده").fetchSemanticsNodes().size,
+        )
+        assertEquals(
+            0,
+            composeRule.onAllNodesWithText("برای ادامه روز فعالیت باقی نمانده است.").fetchSemanticsNodes().size,
+        )
+        assertEquals(0, composeRule.onAllNodesWithTag("timeline_now").fetchSemanticsNodes().size)
     }
 
     @Test
