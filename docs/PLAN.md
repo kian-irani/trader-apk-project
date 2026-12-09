@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main جاری `41531f82b5e9e0d850c722bfb1c42b564686cdc4` پس از PR #239 است. PR #239 پاک‌سازی شاخه‌های Squash-merged را با evidence guard کامل کرد؛ cleanup `48265932429` با ۵۳ حذف / ۸۲ حفظ PASS شد؛ CI `48265932347` و CodeQL `48265932368` نیز PASS شدند. دو PR باز (#236 مستندات و #237 MT5) و ۱۱ Issue باز؛ PR #238 closed-unmerged/superseded است.
+> آخرین بازبینی: 2026-12-09؛ main جاری `d569e45e8084277903785a03f3f88a9f4a0c1dcf` پس از ادغام PR #237 است. PR #237 تست‌های Parser/close-selection MT5 را با تمام exact-head checks موفق ادغام کرد؛ post-merge CI/CodeQL/cleanup روی main جدید در آخرین snapshot در حال اجرا بودند. یک PR باز (#236 مستندات) و ۱۱ Issue باز؛ PR #238 closed-unmerged/superseded است.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -241,7 +241,7 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 - #223، #221، #220، #219 و workstreamهای Native قبلی نیز طبق تاریخچهٔ main ادغام شده‌اند.
 
 ### باز
-- PR #236 — docs reconciliation/reference audit و PR #237 — MT5 grouped-alert/ambiguous-close regression tests هنوز باز هستند و باید exact-head CI/CodeQL و سایر required checks را PASS کنند. PR #239 ادغام شد؛ PR #238 نسخهٔ اولیهٔ ضعیف‌تر بود و بدون ادغام بسته شد.
+- PR #236 — docs reconciliation/reference audit باز است و باید exact-head CI/CodeQL و سایر required checks را PASS کند. PR #237 MT5 grouped-alert/ambiguous-close regression tests با موفقیت ادغام شد؛ PR #239 نیز ادغام و PR #238 نسخهٔ اولیهٔ ضعیف‌تر بدون ادغام بسته شد.
 - #230 و #227 closed-unmerged هستند؛ به‌روزرسانی‌های جایگزین #233 و #232 ادغام شده‌اند.
 - #79، #85، #87 و #88 closed-incompatible هستند؛ branch tipهای آن‌ها به‌عنوان سابقه حفظ شده‌اند.
 - باز بودن Issueهای Native به معنی PR قابل ادغام نیست؛ UX و Device QA در Issueهای #4، #31، #32، #44–#50 و #52 ادامه دارند.
