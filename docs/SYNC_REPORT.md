@@ -675,7 +675,7 @@ Comparisons below use main 97a654cecc08009ca2d74b2af69d7f99824b27a5. The exact c
 | main | 97a654cecc08009ca2d74b2af69d7f99824b27a5 | 2026-12-09 08:34:11 | 0 / 0 | 0 files | KEEP — canonical branch; never delete |
 | chore/phase0-repository-sync | 7f89259f78b58b1c87a8b524503d2f99d4bfd1ad | 2026-12-09 07:33:20 | 126 / 11 | 37 (+1428/-65) | KEEP — branch advanced after PR #223 merge and still has unique divergent content; inspect before any archive/delete |
 | dependabot/github_actions/actions/setup-node-7 | c84616201e89eae683c1df34ee3e1ff879ddbf93 | 2026-12-09 01:42:15 | 1 / 9 | 5 (+5/-5) | PR #84 merged; record exact head and delete only through corrected merged-PR cleanup workflow |
-| test/mt5-parser-ambiguity-guards-20261209 | 97a654cecc08009ca2d74b2af69d7f99824b27a5 | 2026-12-09 08:34:11 | 0 / 0 | 0 files | KEEP in inventory until exact SHA is consumed by safe cleanup; zero-diff branch is eligible for deletion once recorded |
+| test/mt5-parser-ambiguity-guards-20261209 | 137d37337d71ba6d81e1fea948ffea864daa6dd9 | 2026-12-09 08:44:51 | 1 / 0 | 3 (+101/-0) | PR #237 open; KEEP while tests run; exact head recorded |
 
 ### Current absence and reclassification
 | Historical row / ref | Live result | Action |
@@ -695,4 +695,25 @@ Comparisons below use main 97a654cecc08009ca2d74b2af69d7f99824b27a5. The exact c
 - Ten stale table entries were classified above: six no-longer-present Dependabot refs and four release tags misread by the broad historical table parser. The historical rows remain as an audit trail and are not evidence that those refs still exist.
 - The old tip of chore/phase0-repository-sync was not deleted because its live ref advanced to 7f89259f and has 126 commits ahead / 37 changed files relative to main. Preserve for content review.
 - The test/mt5-parser branch is identical to main and has no open PR association in the live open-PR inventory. It is safe to remove only after this exact SHA is consumed by the corrected cleanup workflow.
+
+
+
+---
+
+## Live snapshot after PRs #237 and #238 opened (2026-12-09)
+
+**Main:** 97a654cecc08009ca2d74b2af69d7f99824b27a5 (post-merge CI 48262090413 PASS; CodeQL 48262090507 PASS; cleanup 48262090587 PASS).  
+**Live inventory:** 135 branch refs · 3 open PRs (#236, #237, #238) · 11 open non-PR Issues · 4 releases · 14 workflow files.
+
+| PR | Head branch / SHA | Diff | Exact-head checks at snapshot | Decision |
+|---|---|---|---|---|
+| #236 documentation reconciliation | docs/reconcile-main-and-orphan-audit-20261209 / ad8cef8dece33d69f481c0f8eee74b9469f7529c | 11 files; documentation/status/audit | CI 48263910909 in progress; CodeQL 48263910877 in progress; Docs 48263911142 PASS; Dependency Review 48263910988 PASS; Artwork 48263910894 PASS | KEEP open; merge only after CI and CodeQL pass on final head |
+| #237 MT5 parser and ambiguous-close regression tests | test/mt5-parser-ambiguity-guards-20261209 / 137d37337d71ba6d81e1fea948ffea864daa6dd9 | 3 test files; +101/-0 | CI 48263861556 in progress; CodeQL 48263861606 in progress; Docs 48263861854 PASS; Dependency Review 48263861623 PASS; Artwork 48263861609 PASS | KEEP open; valuable safety regression coverage; merge after exact-head CI/CodeQL pass |
+| #238 safe squash-merged branch cleanup | fix/cleanup-merged-pr-sha-guard-20261209 / 862c9281efd2ab2f1940dfd00bd9d100e256c342 | 1 workflow; +60/-28 | CI 48264056134 in progress; CodeQL 48264056255 queued; Docs 48264056228 in progress; Dependency Review 48264056183 in progress; Artwork 48264056107 in progress | KEEP open; workflow is fail-closed and requires same-repo merged PR + exact tip SHA + recorded inventory SHA |
+
+### Updated branch decisions
+- The branch test/mt5-parser-ambiguity-guards-20261209 advanced from main SHA 97a654ce to 137d3733 and now backs PR #237. The earlier zero-diff observation is historical and no longer authorizes cleanup; preserve it while its open PR exists.
+- Branch fix/cleanup-merged-pr-sha-guard-20261209 is a new open-PR head for #238; preserve it until merged and its exact tip is recorded in the canonical report.
+- PR #236's documentation branch remains open. Its current head is one commit behind main and reports mergeable=true; re-check exact-head validations after any further documentation update.
+- All three open PR heads are same-repository branches. No open Issue currently has a milestone assigned; milestone creation/assignment remains owner-only under the available connector surface.
 
