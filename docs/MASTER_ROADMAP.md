@@ -4,14 +4,14 @@
 
 ## Direct ZIP audit — confirmed findings (2026-12-10)
 
-- آرشیو ۳۵ ورودی و SHA-256 ثبت‌شده دارد؛ سورس Listener، parser، تست‌ها، Activity/Bridge، Alarm، Manifest و HTML مستقیماً بررسی شده‌اند.
+- آرشیو ۳۵ ورودی داشت؛ سورس Listener، parser، تست‌ها، Activity/Bridge، Alarm، Manifest و HTML مستقیماً بررسی شده‌اند. SHA/file inventory در سند زنده نگهداری نمی‌شود.
 - Legacy parser سه خانواده ORDER/DEAL/POSITION MODIFIED را دارد؛ ورود/خروج را از وجود profit حدس می‌زند، close matching ticket قطعی ندارد، position modification را با symbol/side/volume/old SL/TP heuristic match می‌کند و null/zero را تفکیک نمی‌کند.
-- تست Node فعلی تمام assertionهای موجود را PASS می‌کند؛ این فقط baseline Legacy است، نه پذیرش Native.
+- اجرای `node tests/mt.js` روی آرشیو استخراج‌شده 19 assertion را PASS کرد؛ این فقط baseline Legacy است، نه پذیرش Native یا CI اندروید.
 - صف Legacy متن خام اعلان را در SharedPreferences نگه می‌دارد؛ این رفتار ممنوع است و Native باید raw text را transient نگه دارد.
 - Alarms نسخه قدیمی Tehran/Saturday based است و exact/inexact fallback، skip دیرکرد ۱۵ دقیقه و receiver reboot/update دارد؛ Native باید lifecycle را با تست مستقل بازتولید کند.
-- گپ‌های اضافه MT5-01.11…MT5-05.6 و PLAN-01.5/02.5/03.6/05.4/05.5 در PLAN ثبت شده‌اند.
+- ریزتسک‌های MT5-01.11…MT5-05.8 و PLAN-05.4…PLAN-05.7، همراه با fixtureهای ناشناس و حفظ داده، در PLAN بخش 4A ثبت شده‌اند.
 
-## Latest phase acceptance audit — 2026-12-09 (post PR #259)
+## Phase acceptance audit — 2026-12-10
 
 | فاز | وضعیت | موارد باقی‌مانده برای خروج |
 |---|---|---|
