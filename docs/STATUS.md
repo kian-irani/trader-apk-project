@@ -266,8 +266,8 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 ## نقطه ادامه — بازبینی 2026-12-09
 
-1. PRهای باز فعلی در آخرین بررسی: #273 (Onboarding/Settings shared headers)، #275 (Backup shared components)، #276 (همگام‌سازی مستندات) و #277 (سربرگ مشترک گزارش معاملات). تا عبور از checks روی exact head و تأیید merge هیچ‌کدام Done محسوب نمی‌شوند؛ فهرست را پیش از هر ادغام دوباره بررسی کنید.
-2. #276 شامل اصلاح `docs/FEATURES.md` و ثبت وضعیت جاری در همین سند است؛ از این شاخه فقط همین PR برای تغییرات مستنداتی استفاده شود.
+1. PRهای #276 (همگام‌سازی مستندات)، #277 (سربرگ گزارش معاملات)، #278 (تست هدر Life) و #279 (هدر مشترک Planner) در 2026-12-09 با CI، CodeQL و Dependency Review سبز روی exact head ادغام شدند؛ merge SHAها به‌ترتیب `25abe241ea5289d06eb7c0193d8fcdba7bea42df`، `a6df89495f4b6cd4577abdd17eeb02dd184eba58`، `ff0528ff6e6fd7272b4330ce33c0954f79ed0892` و `5d1fd1e5f095dd857c0c1cb827495a3bb210d10` هستند.
+2. PRهای باز فعلی: #273 (Onboarding/Settings)، #275 (Backup) و #280 (Today header regression). قبل از هر ادغام، checks و mergeability روی exact head دوباره بررسی شوند.
 3. پس از ادغام هر PR، post-merge Android CI و CodeQL روی merge SHA بررسی و وضعیت STATUS/PLAN/ROADMAP به‌روزرسانی شود.
 4. گام‌های توسعه بعدی: تکمیل یکپارچگی Design System در صفحات باقیمانده، بازبینی صحت محاسبات/فیلترهای ژورنال و گزارش، سپس ممیزی Security/Accessibility و Native parity.
 5. Gateهای فیزیکی همچنان مالک‌محورند: Galaxy A53 برای MT5 permission/consent/reconnect و redaction، Health Connect، SAF backup/restore، reminders/Doze/reboot، RTL/TalkBack و performance.
@@ -278,3 +278,10 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 - PR #273 (Onboarding/Settings shared headers), #275 (Backup shared components) and #276 (RTL/font-scale feature inventory correction) are open; do not describe them as merged until exact-head checks pass and GitHub confirms merge.
 - `docs/FEATURES.md` reflects merged RTL/font-scale regressions #257/#258; full destination coverage, TalkBack and physical-device acceptance remain open.
 - Physical acceptance remains owner/device dependent: Samsung permission lifecycle, MT5 notification capture/redaction, Health Connect, SAF backup/restore, alarms/Doze/reboot, accessibility and performance.
+
+
+## Repository continuation — 2026-12-09 (post-merge)
+- Merged after exact-head CI, CodeQL and Dependency Review passed: #276, #277, #278, #279.
+- Remaining open UI PRs at this checkpoint: #273 (Onboarding/Settings), #275 (Backup), #280 (Today header regression); verify fresh checks before merge.
+- #280 extends the shared-header regression coverage to Today; the source UI was already using `TraderSectionHeader`.
+- Device acceptance gates remain open; automated Compose/Robolectric tests do not replace Galaxy A53 validation.
