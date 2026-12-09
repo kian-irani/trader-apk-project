@@ -1,8 +1,8 @@
 # Master Roadmap — Life & Trading Assistant
-> آخرین ممیزی فازها: 2026-12-09؛ main برابر `af48b4f9b01836dfed975332181516c2d27653b2` است. PR #252 پس از تمام exact-head checks ادغام شد. Safe cleanup `48308431941` فقط شاخه‌های دقیق PR #250/#251 را حذف کرد و ۷۳ شاخه را حفظ کرد. هیچ‌یک از شاخه‌های واگرا/منحصربه‌فرد حذف نشدند.
+> آخرین ممیزی فازها: 2026-12-09؛ PRهای #255 تا #257 ادغام شده‌اند؛ آخرین merge SHA ثبت‌شده `a180805f0c787c87494eff6e4d01ba4e550835b1` است. PR #257 پوشش خودکار font scale 1.3x را برای Today و Trading تکمیل کرد؛ پذیرش تمام صفحه‌ها و Device QA همچنان باز است.
 > وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
 
-## Latest phase acceptance audit — 2026-12-09 (post PR #252)
+## Latest phase acceptance audit — 2026-12-09 (post PR #257)
 
 | فاز | وضعیت | موارد باقی‌مانده برای خروج |
 |---|---|---|
@@ -13,7 +13,7 @@
 | E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، notification variants و عدم افشای raw payload؛ Issues #45/#48/#49. Automated tests #237/#242/#244 cover ambiguity, breakeven, ordering and hedged selection |
 | F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device؛ Issue #32 |
 | G — Reports | Basic reports integrated | calculation correctness, date-window edges, currency/account separation and empty/error UX |
-| H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization, RTL/LTR, TalkBack, focus/touch targets, 1.0x/1.3x/1.8x font scale and profiling; Issues #31/#52/#32 |
+| H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization, RTL/LTR, TalkBack, focus/touch targets, 1.0x/1.3x/1.8x font scale and profiling; automated 1.3x coverage now includes Today and Trading only; Issues #31/#52/#32 |
 | I — Native/Legacy retirement | Android Runtime boundary complete | dependency/APK audit and fresh install/upgrade/restart/device smoke; Issue #32 |
 | J — Release Candidate | Blocked by A–I acceptance | device evidence, all exact-head/main gates, artifact provenance and explicit release approval; current v0.7.0-preview.2 remains Wellness-only unsigned Debug |
 
