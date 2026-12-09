@@ -92,6 +92,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | NATIVE-11 | Encrypted Room/DataStore backup and restore | Implemented with automated recovery tests; physical-device QA remains |
 | NATIVE-12 | Life, trading, wellness and finance reports | Integrated; final calculation and UX review remain |
 | NATIVE-13 | Security, accessibility and performance | Partial; full audit and device QA remain |
+| NATIVE-13.1 | Shared component accessibility regression | PR #220 adds TalkBack semantics and 2.0 font-scale tests; CI pending; device QA remains |
 | NATIVE-14 | Native parity and legacy retirement audit | WebView/JS bridge/assets removed from Android runtime; dependency audit and device smoke remain |
 | NATIVE-15 | Native Release Candidate and Preview | Blocked until all quality and device gates pass |
 
