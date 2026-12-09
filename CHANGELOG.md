@@ -190,6 +190,15 @@ All notable project changes are recorded here. Preview builds are not production
 - Workout reminders and physical-device QA remain open.
 
 
+## [0.7.0-preview.2] — 2026-12-07 — Native Fitness and Wellness Preview
+
+- Published an unsigned Native Android Debug APK for preview/testing only; not production-signed.
+- Included native workout plans/sessions/set history, hydration logs, nutrition meal logs and study/focus sessions, backed by Room v2 and reviewed v1→v2 migration.
+- Backup codec coverage includes Wellness records; this release does not include Native MT5 ingestion, trading/risk reports, unified app-wide backup/restore or WebView retirement.
+- Exact source commit: `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`; release workflow run: [47782662244](https://github.com/kian-irani/trader-apk-project/actions/runs/47782662244).
+- Asset: `app-debug.apk` (15,492,233 bytes); SHA-256: `52e33ab771509de463b76cadb2e3ed4695cd0aa33d9c0410a29cdd23ea042185`.
+- CI is not physical-device QA. RTL/font scaling, permission lifecycle, notifications, Doze, reboot and install/upgrade still require device verification.
+
 ## Historical — Native Android UX prototype (PR #42; closed unmerged)
 
 ### Added
