@@ -271,7 +271,9 @@ class TradingScreenTest {
                 )
             }
         }
-        compose.onNodeWithText("ثبت خروج").performClick()
+        compose.onNodeWithText("ثبت خروج").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("ثبت خروج روی معامله موجود").fetchSemanticsNode()
         assertTrue(compose.onAllNodesWithText("حساب MT5: 123456", substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
         assertTrue(compose.onAllNodesWithText("تیکت مرجع: 999", substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
         compose.onNodeWithTag("mt5_close_candidate_same-account", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
