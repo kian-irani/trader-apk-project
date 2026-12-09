@@ -80,4 +80,18 @@ class Mt5CloseCandidatePolicyTest {
         closedAtEpochMillis = closedAt,
         mt5AccountTicket = account,
     )
+
+    @Test
+    fun keepsEveryEligibleSameSymbolPositionForExplicitUserSelection() {
+        val candidates = filterMt5CloseCandidates(
+            notification(),
+            listOf(
+                openTrade("position-1", account = "123456"),
+                openTrade("position-2", account = "123456"),
+            ),
+        )
+
+        // The policy returns the full candidate set; it never chooses a position implicitly.
+        assertEquals(listOf("position-1", "position-2"), candidates.map(TradeRecord::id))
+    }
 }
