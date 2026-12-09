@@ -2,7 +2,7 @@
 
 Inventory snapshot: 2026-12-09
 Current main SHA: `d569e45e8084277903785a03f3f88a9f4a0c1dcf`
-Inventory snapshot: main after PR #237 merge. PR #239 added the branch cleanup policy module and Node regression suite; PR #237 added MT5 grouped/malformed notification and explicit-close regression coverage. Safe cleanup run `48267979150` left 82 branch refs; 11 merged-PR tip SHAs and sampled diverged-branch triage are recorded in SYNC_REPORT.
+Inventory snapshot: main after PR #237 merge. PR #239 added the branch cleanup policy module and Node regression suite; PR #237 added MT5 grouped/malformed notification and explicit-close regression coverage. Safe cleanup run `48267979150` preserved all 82 branch refs; 11 exact merged-PR tip SHAs and seven sampled diverged-branch triage records are in SYNC_REPORT. The remaining diverged refs still require per-branch review.
 Recursive Git tree: 433 entries, 335 tracked blobs and 98 directories.
 
 ## Inventory summary
