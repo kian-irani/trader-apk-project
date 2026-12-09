@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Post-PR #252 repository sync
+
+- Merged PR #252 as `af48b4f9b01836dfed975332181516c2d27653b2` on 2026-12-09. Synced STATUS, PLAN, MASTER_ROADMAP, ROADMAP, CHANGELOG and exact branch inventory.
+- Exact-head CI, CodeQL (Java/Kotlin and JavaScript/TypeScript), Dependency Review, Documentation Link Check and Artwork export passed for PR #252. Post-merge CI and CodeQL were still running when this entry was prepared.
+- Safe cleanup run `48308431941` deleted only the exact squash-merged branches for PR #250 and #251; 73 refs were preserved, including all divergent/unique work.
+
+# Changelog
+
 ## Unreleased — Post-PR #251 verification
 
 - Merged PR #251 as `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` on 2026-12-09. Added Compose/Robolectric regressions for Life Sleep/Habits and Wellness Study/Fitness independence from Planner, plus the no-enabled-module empty state.
