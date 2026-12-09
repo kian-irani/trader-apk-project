@@ -42,14 +42,14 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `docs/native-11-recovery-status-main` | `bc883885cac416094cb6f078cd314edcfb4aab7d` | 2026-12-08T06:53:55Z; diverged, ahead 17/behind 63; 7 files (+39/-38); preserve pending PR/unique-content review |
 | `docs/native-android-product-reset` | `8c215c4605d7bfe0b9d2bb0c1af485e51918e5c1` | 2026-12-06T14:40:03Z; diverged, ahead 25/behind 126; 14 files (+593/-253); preserve pending PR/unique-content review |
 | `docs/native-plan-roadmap-reconciliation-2026-12-08` | `860796e006d293c7f57e42a76e057d15d4b53c49` | 2026-12-08T11:36:16Z; diverged, ahead 61/behind 42; 32 files (+1303/-3313); preserve pending PR/unique-content review |
-| `docs/pages-deployment-evidence` | `fdd2a1d2d9d8af50ac579ddaa6bc2e62830c7a5d` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/phase-07-release-evidence` | `ceea066b1b4e828f7909a7d921719e4ff43a09b3` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/phase-26-finalize-handoff` | `2f2beb942bb5a4d7509a6a26fc5238d3a9ce32fb` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/phase-26-preview-release-record` | `3ff5840e906e538400f4a7d76bdf7b82c4787cb3` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/project-roadmap` | `89e965074e14a728ed55819b5afef73000bd1e57` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/reconcile-after-health-connect-idempotency` | `563c5e86a337b22575fe760edb43ed87ffe3a504` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/reconcile-after-health-connect-merge` | `de7b37bd54c05787958d3f35da7a854934243c27` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/reconcile-after-health-provenance-merge` | `fff238702d274e3ccaad725a381d62288715baff` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `docs/pages-deployment-evidence` | `fdd2a1d2d9d8af50ac579ddaa6bc2e62830c7a5d` | 2026-12-06T00:08:09Z; diverged, ahead 3/behind 133; 3 files (+26/-5); preserve pending PR/unique-content review |
+| `docs/phase-07-release-evidence` | `ceea066b1b4e828f7909a7d921719e4ff43a09b3` | 2026-12-06T01:35:35Z; diverged, ahead 1/behind 129; 10 files (+125/-68); preserve pending PR/unique-content review |
+| `docs/phase-26-finalize-handoff` | `2f2beb942bb5a4d7509a6a26fc5238d3a9ce32fb` | 2026-12-05T22:18:56Z; diverged, ahead 23/behind 185; 9 files (+186/-79); preserve pending PR/unique-content review |
+| `docs/phase-26-preview-release-record` | `3ff5840e906e538400f4a7d76bdf7b82c4787cb3` | 2026-12-05T21:59:20Z; diverged, ahead 8/behind 187; 8 files (+73/-12); preserve pending PR/unique-content review |
+| `docs/project-roadmap` | `89e965074e14a728ed55819b5afef73000bd1e57` | 2026-12-05T20:10:52Z; diverged, ahead 20/behind 285; 12 files (+1331/-30); preserve pending PR/unique-content review |
+| `docs/reconcile-after-health-connect-idempotency` | `563c5e86a337b22575fe760edb43ed87ffe3a504` | 2026-12-08T16:28:52Z; diverged, ahead 3/behind 18; 3 files (+18/-13); preserve pending PR/unique-content review |
+| `docs/reconcile-after-health-connect-merge` | `de7b37bd54c05787958d3f35da7a854934243c27` | 2026-12-08T16:27:54Z; diverged, ahead 4/behind 19; 3 files (+18/-13); preserve pending PR/unique-content review |
+| `docs/reconcile-after-health-provenance-merge` | `fff238702d274e3ccaad725a381d62288715baff` | 2026-12-08T17:10:09Z; diverged, ahead 10/behind 16; 3 files (+24/-27); preserve pending PR/unique-content review |
 | `docs/reconcile-after-pr209` | `779b9c00a50f527694780611033942d9db5481fe` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `docs/reconcile-after-pr214` | `72d775d61f700983bedd1c766432eb29f56eaf62` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `docs/reconcile-after-pr216` | `fe247926a01afc16a3793b4683046e9816dc2e87` | Preserve; compare ahead/behind, diff and commit date before any action |
