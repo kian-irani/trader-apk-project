@@ -126,9 +126,9 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `release/phase-26-v0.26.0-preview.1` | `baf182ae0cab72599a6eb9f51c8cd50a9446edc8` | 2026-12-05T21:57:06Z; diverged, ahead 1/behind 189; 1 files (+7/-0); preserve pending review |
 | `sleep/sleep-tracking` | `1b867436e9dabaa2438a6460613379298a8e9c16` | 2026-12-05T20:47:25Z; diverged, ahead 24/behind 242; 7 files (+217/-20); preserve pending review |
 | `test/mt5-reconnect-replay-long-interval` | `f755ef784928d9bd8f73b922142192c65d369d40` | 2026-12-08T17:17:27Z; diverged, ahead 2/behind 17; 4 files (+29/-26); preserve pending review |
-| `test/native-10-mt5-review-validation` | `d89a1cc19898bea0b4cbb2a994dfdc0aa799c898` | 2026-12-08T14:54:47Z; diverged, ahead 1/behind 23; 1 files (+51/-0); preserve pending PR/unique-content review |
-| `test/native-10-mt5-review-validation-main-sync` | `f4f9f83eda6bf9da5a0878aee0ff33bf059ead60` | 2026-12-08T15:00:20Z; diverged, ahead 1/behind 22; 1 files (+51/-0); preserve pending PR/unique-content review |
-| `test/native-accessibility-components` | `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4` | 2026-12-09T00:21:40Z; diverged, ahead 1/behind 3; 1 files (+65/-0); preserve pending PR/unique-content review |
+| `test/native-10-mt5-review-validation` | `d89a1cc19898bea0b4cbb2a994dfdc0aa799c898` | 2026-12-08T14:54:47Z; diverged, ahead 1/behind 25; 1 files (+51/-0); preserve pending review |
+| `test/native-10-mt5-review-validation-main-sync` | `f4f9f83eda6bf9da5a0878aee0ff33bf059ead60` | 2026-12-08T15:00:20Z; diverged, ahead 1/behind 24; 1 files (+51/-0); preserve pending review |
+| `test/native-accessibility-components` | `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4` | 2026-12-09T00:21:40Z; diverged, ahead 1/behind 5; 1 files (+65/-0); preserve pending review |
 | `test/native-trade-validation-ui-20261208` | `c3942ba7261976e8f31661747bfb8d8ca4debff2` | 2026-12-08T11:39:48Z; diverged, ahead 4/behind 41; 2 files (+119/-8); preserve pending PR/unique-content review |
 | `ui/design-system-refresh` | `3533302add58fde8b26303e8a89fbc004e2aee4c` | 2026-12-05T20:16:28Z; diverged, ahead 20/behind 284; 6 files (+157/-26); preserve pending PR/unique-content review |
 | `ui/five-tab-navigation` | `e785625c6f9ed8da02428b2681aa8c7d0283f7bb` | 2026-12-05T20:18:11Z; diverged, ahead 9/behind 283; 4 files (+51/-7); preserve pending PR/unique-content review |
