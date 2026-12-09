@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main جاری `97a654cecc08009ca2d74b2af69d7f99824b27a5` پس از PR #235 است. PR #235 حالت Loading و روز بدون فعالیت را در Today اصلاح کرد. Post-merge CI `48262090413` و CodeQL `48262090507` هر دو PASS شدند؛ cleanup `48262090587` موفق (۰ حذف / ۱۳۲ حفظ). Issue #224/#225 بسته؛ ۱ PR مستنداتی (#236) و ۱۱ Issue باز.
+> آخرین بازبینی: 2026-12-09؛ main جاری `41531f82b5e9e0d850c722bfb1c42b564686cdc4` پس از PR #239 است. PR #239 پاک‌سازی شاخه‌های Squash-merged را با evidence guard کامل کرد؛ cleanup `48265932429` تعداد ۵۳ حذف / ۸۲ حفظ را گزارش کرد. CI `48265932347` و CodeQL `48265932368` در حال اجرا در آخرین مشاهده بودند. دو PR باز (#236 مستندات و #237 MT5) و ۱۱ Issue باز؛ PR #238 closed-unmerged/superseded است.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -204,7 +204,7 @@
 
 ## 5. GitHub Issue tracker alignment
 
-Issueهای باز Native و UX در مسیر اصلی محصول باقی مانده‌اند؛ inventory زندهٔ 2026-12-09 شامل ۱۱ Issue باز و سه PR باز (#236 مستندات، #237 تست MT5، #239 cleanup)؛ #238 closed-unmerged و superseded است در main SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5` است.
+Issueهای باز Native و UX در مسیر اصلی محصول باقی مانده‌اند؛ inventory زندهٔ 2026-12-09 شامل ۱۱ Issue باز، دو PR باز (#236 مستندات و #237 تست MT5) و ۸۲ branch ref در main SHA `41531f82b5e9e0d850c722bfb1c42b564686cdc4` است؛ PR #239 ادغام و PR #238 closed-unmerged/superseded شده است.
 
 | Issue | دامنه جاری |
 |---|---|
@@ -236,11 +236,12 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 - #232 — `actions/github-script@v9`؛ merge SHA `e78a93963db4f48bbd67ab9bf96a2a66b825c3a0`.
 - #234 — Settings bundled-font attribution Compose regression؛ merge SHA `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc`.
 - #235 — Today loading / explicit empty-state Compose regressions؛ merge SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5`.
+- #239 — Evidence-based squash-merged branch cleanup؛ merge SHA `41531f82b5e9e0d850c722bfb1c42b564686cdc4`; cleanup run `48265932429` removed 53 / preserved 82.
 - #226 — 404-safe cleanup race fix؛ merged؛ post-merge cleanup سبز است و Issue #225 بسته شد.
 - #223، #221، #220، #219 و workstreamهای Native قبلی نیز طبق تاریخچهٔ main ادغام شده‌اند.
 
 ### باز
-- PR #236 — docs reconciliation/reference audit؛ PR #237 — MT5 grouped-alert/ambiguous-close regression tests؛ PR #239 — exact merged-PR SHA branch cleanup با reachability proof و Node policy regression. هر سه باید exact-head CI/CodeQL و سایر required checks را PASS کنند. PR #238 نسخهٔ اولیهٔ ضعیف‌تر بود و بدون ادغام بسته شد.
+- PR #236 — docs reconciliation/reference audit و PR #237 — MT5 grouped-alert/ambiguous-close regression tests هنوز باز هستند و باید exact-head CI/CodeQL و سایر required checks را PASS کنند. PR #239 ادغام شد؛ PR #238 نسخهٔ اولیهٔ ضعیف‌تر بود و بدون ادغام بسته شد.
 - #230 و #227 closed-unmerged هستند؛ به‌روزرسانی‌های جایگزین #233 و #232 ادغام شده‌اند.
 - #79، #85، #87 و #88 closed-incompatible هستند؛ branch tipهای آن‌ها به‌عنوان سابقه حفظ شده‌اند.
 - باز بودن Issueهای Native به معنی PR قابل ادغام نیست؛ UX و Device QA در Issueهای #4، #31، #32، #44–#50 و #52 ادامه دارند.
@@ -283,7 +284,7 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 
 ## 10. Handoff
 
-- نقطه شروع: [STATUS.md](STATUS.md)، main SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5` و Actions همان SHA.
+- نقطه شروع: [STATUS.md](STATUS.md)، main SHA `41531f82b5e9e0d850c722bfb1c42b564686cdc4` و Actions همان SHA. PR #239 ادغام شد و cleanup run `48265932429` تعداد ۵۳ شاخهٔ Squash-merged را با guard دقیق حذف کرد؛ ممیزی کامل ۸۲ شاخهٔ باقی‌مانده هنوز لازم است.
 - Dependency refresh (#228/#229/#231/#232/#233)، cleanup race (#226)، Settings font attribution regression (#234) و Today Loading/Empty-state fix (#235) روی main هستند؛ Issueهای #224 و #225 بسته شده‌اند.
 - PR #236 آخرین reconciliation اسنادی است؛ پس از Merge آن، گام محصولی بعدی P0.5 semantic orphan/reference graph، UX acceptance و Device QA واقعی برای MT5، Backup/Restore، Health Connect، reminders و Accessibility است.
 - نیاز به مالک: فعال‌سازی Branch protection، ایجاد/انتساب milestones، بررسی امنیت و انجام تست‌های فیزیکی Android/MT5/Backup/Health Connect.
