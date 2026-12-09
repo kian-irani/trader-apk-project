@@ -394,7 +394,11 @@ fun SettingsScreen(
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                 Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     Text("ژورنال خودکار از اعلان‌های MT5", style = MaterialTheme.typography.titleMedium)
-                    SettingSwitch("ثبت رضایت برای استفاده از اعلان‌های MT5", journalConsent) { journalConsent = it }
+                    SettingSwitch(
+                        "ثبت رضایت برای استفاده از اعلان‌های MT5",
+                        journalConsent,
+                        switchTag = "settings_mt5_consent",
+                    ) { journalConsent = it }
                     Text(
                         "پس از فعال‌کردن رضایت و اعطای دسترسی Android، اعلان‌های معاملاتی MT5 به صف رویدادهای در انتظار بررسی افزوده می‌شوند. اعلان برنامه‌های دیگر پردازش نمی‌شوند و هیچ معامله‌ای بدون تأیید شما نهایی نمی‌شود.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
