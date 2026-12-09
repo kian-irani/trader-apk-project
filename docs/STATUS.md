@@ -76,7 +76,7 @@
 - NATIVE-10 تا NATIVE-12 پیاده‌سازی شده‌اند؛ QA واقعی دستگاه و پذیرش‌های نهایی باز هستند.
 - NATIVE-13 و UX-00…UX-07 هنوز در وضعیت Partial هستند.
 - NATIVE-14: Native entry point، نبود WebView/JS bridge در سورس اجرایی و خارج‌کردن assetهای Legacy از APK با Gradle و CI guard تأیید شده؛ smoke/device QA و ممیزی باقیمانده‌های Legacy هنوز باز است.
-- NATIVE-15: مسیر Native Debug Preview سخت‌سازی شده، اما انتشار Preview واقعی و RC کامل تا عبور از Gateها مجاز نیست.
+- NATIVE-15: مسیر Publisher سخت‌سازی شده؛ آخرین Preview منتشرشده `v0.7.0-preview.2` فقط Wellness و unsigned Debug است. Preview جدید، RC کامل و Production Release تا عبور از Gateها مجاز نیست.
 
 ## وضعیت Native و UX
 
