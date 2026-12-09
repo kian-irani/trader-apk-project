@@ -2,6 +2,10 @@
 
 ## Unreleased — MT5 close eligibility and shared accessibility regressions
 
+- Merged compatible dependency refreshes: PR #228 (`actions/dependency-review-action@v5`), #229 (`actions/setup-go@v7`), #231 (Robolectric `4.18.1`), #232 (`actions/github-script@v9`) and #233 (`actions/setup-java@v6` across eight workflows). Coordinated Gradle/AGP/Kotlin/SDK upgrades remain deferred pending a compatibility matrix.
+- Merged PR #234: added a Compose regression verifying that Settings visibly attributes the bundled Vazirmatn and Inter font families and their SIL Open Font License 1.1 terms.
+- Merged PR #235 (`97a654cecc08009ca2d74b2af69d7f99824b27a5`): Today now shows a loading state without rendering a misleading 0-of-0 summary; after loading, a truly empty day displays an explicit empty state and a working action to open Planner. Added Compose regression tests for both states. No Room schema change.
+
 - Merged PR #221 (`d45da8339194c632151c4142b7bac553399f95f6`): reconciled README, roadmap, execution plan and status after PRs #219/#220; Phase 0 inventory and current Native acceptance gates remain active.
 - Added Phase 0 repository inventory (`docs/SYNC_REPORT.md`), full tracked-file map, SHA-gated branch cleanup, bilingual milestone/status synchronization, wallet-integrity guard and docs-sync CI validation; repaired static-site assets and legacy web icon references.
 - Merged PR #223 as `8342b57e420c55077088baf0f1cccffacd81d55b`: completed the 125-branch baseline inventory, refreshed the 333-file repository map, added explicit permissions/concurrency to all 14 workflows, and verified main CI/CodeQL/docs/Web/Pages/cleanup.
