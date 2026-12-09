@@ -47,7 +47,8 @@
 | NATIVE-09/10 | Partial | ژورنال دستی و MT5 Inbox موجود؛ grammar کامل و lifecycle باز است. |
 | NATIVE-10 | Partial | operation/type، Position Modified و ticket matching باز است. |
 | NATIVE-10.9 | Implemented | eligibility فیلتر candidate خروج و regression آن ادغام شده است. |
-| NATIVE-11/12 | Implemented | Backup/Restore و Reports وجود دارند؛ پذیرش فیزیکی و صحت نهایی باز است. |
+| NATIVE-11 | Implemented | Room/DataStore Backup/Restore و recovery tests موجودند؛ پذیرش فیزیکی SAF باز است. |
+| NATIVE-12 | Implemented | Reports برای Life/Trading/Wellness/Finance موجودند؛ صحت نهایی فرمول‌ها و UX باز است. |
 | NATIVE-13 | Partial | بخشی از security/accessibility موجود؛ audit کامل و Device QA باز است. |
 | NATIVE-13.1 | Implemented | regression دسترس‌پذیری component مشترک ادغام شده؛ Device QA باز است. |
 | NATIVE-14 | Partial | WebView/JS از Runtime حذف شده؛ dependency audit و device smoke باز است. |
