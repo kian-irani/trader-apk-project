@@ -104,6 +104,8 @@ jobs:
           node-version: '22'
       - name: Validate JavaScript syntax
         run: bash scripts/check-legacy-js-syntax.sh
+      - name: Run safe branch cleanup policy regression tests
+        run: node --test scripts/branch-cleanup-policy.test.cjs
       - name: Run legacy regression tests
         run: bash scripts/test-legacy-js.sh
 
