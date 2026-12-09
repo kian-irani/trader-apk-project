@@ -110,7 +110,7 @@
 
 | شناسه | قابلیت | وضعیت واقعی | وابستگی/معیار |
 |---|---|---|---|
-| SCOPE-02.1–02.7 | استخراج ZIP، تحلیل Legacy، ماتریس و fixture ناشناس | Partial / ZIP direct extraction blocked in this session | docs/LEGACY-WEBVIEW-ANALYSIS.md؛ fixtureها فقط synthetic |
+| SCOPE-02.1–02.5، 02.7–02.8 | استخراج ZIP، تحلیل مستقیم سورس، ماتریس، baseline Legacy و تطبیق دو تصویر اعلان | Audit integrated; Kotlin fixture implementation planned | docs/LEGACY-WEBVIEW-ANALYSIS.md؛ 20 assertion Legacy PASS؛ فقط synthetic fixtures به Native منتقل می‌شوند؛ login تصویرها در repo ذخیره نمی‌شود |
 | MT5-01.1–01.10 | Grammar، operation/type، ticket، identity، position old/new، null/zero و volume | Planned | Parser unit matrix؛ بدون raw text persistence |
 | MT5-02.1–02.3 | Typed event model و parse diagnostics | Planned | Parser مستقل از Room و Journal |
 | MT5-03.1–03.6 | Lifecycle, identity guards, exact ticket matching, idempotency, replay | Planned | ambiguity هرگز auto-apply نمی‌شود |
