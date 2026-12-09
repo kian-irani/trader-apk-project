@@ -740,3 +740,29 @@ Comparisons below use main 97a654cecc08009ca2d74b2af69d7f99824b27a5. The exact c
 - PR #237 is limited to parser ambiguity rejection and user-confirmed close-candidate selection; no automated trade execution is introduced.
 - The 135-ref count is the exact API result for this snapshot, not completion of the full 135-ref ancestry/content audit. Closed-unmerged #238 and older dependency-policy refs remain preserved until exact content and lineage review.
 - Do not treat cancelled checks on previous branch heads as validation of the latest head. Exact-head checks must be refreshed after any new commit.
+
+
+---
+
+## Full live branch comparison snapshot — 2026-12-09 (main `97a654cecc08009ca2d74b2af69d7f99824b27a5`)
+
+Every row below is fetched from the live GitHub branches API. Comparison is `main...branch`; ahead/behind and file deltas are GitHub compare results. Dates are UTC. **A branch with no open PR is not treated as disposable**: divergent/unique tips remain preserved until closed-PR lineage review; fully-contained refs require the safe cleanup workflow and a recorded exact tip SHA.
+
+| Branch | Tip SHA | Last commit UTC | Ahead/behind | Diff files (+/-) | Open PR | Executed disposition |
+|---|---|---|---:|---:|---|---|
+| `main` | `97a654cecc08009ca2d74b2af69d7f99824b27a5` | 2026-12-09T08:34:11Z | 0/0 | 0 (0/0) | No | KEEP — canonical branch; never delete |
+| `chore/deps-github-script-v9-current-main` | `8294d5c6d31fc13f23a707629ad22fe9f64fce8f` | date pending commit metadata | 10/3 | 1 (+1/-1) | No | KEEP — no open PR; preserve unique/diverged tip pending lineage review |
+| `chore/deps-github-script-v9-final` | `c20c61c0dfb340108b8ab5db982b86214c415be9` | date pending commit metadata | 2/3 | 2 (+2/-1) | No | KEEP — no open PR; preserve unique/diverged tip pending lineage review |
+| `chore/deps-github-script-v9-refresh` | `a29ab5f98aa17bb6b3f1e54234a792c3dbdfeada` | date pending commit metadata | 1/9 | 1 (+1/-1) | No | KEEP — no open PR; preserve unique/diverged tip pending lineage review |
+| `chore/deps-review-action-v5-refresh` | `185055807dacf652503e5529da95f25a07b41076` | date pending commit metadata | 1/8 | 1 (+1/-1) | No | KEEP — no open PR; preserve unique/diverged tip pending lineage review |
+| `chore/deps-robolectric-4.18.1-refresh` | `02dc3f18f6cbfd4a1abb655694ce35140c6fcbde` | date pending commit metadata | 1/8 | 1 (+1/-1) | No | KEEP — no open PR; preserve unique/diverged tip pending lineage review |
+| `chore/deps-setup-go-v7-refresh` | `dae5dfc63510e1f5a9112afa88938798fb2296c6` | date pending commit metadata | 2/8 | 2 (+2/-2) | No | KEEP — no open PR; preserve unique/diverged tip pending lineage review |
+| `chore/deps-setup-java-v6-current-main` | `4b3ce475ff27eaa1fe2d1b3a6682a64e40c144f3` | date pending commit metadata | 8/4 | 8 (+8/-8) | No | KEEP — no open PR; preserve unique/diverged tip pending lineage review |
+| `chore/deps-setup-java-v6-refresh` | `9239c9ff28111ed0a1737d474166134e92a88d1a` | date pending commit metadata | 8/8 | 8 (+8/-8) | No | KEEP — no open PR; preserve unique/diverged tip pending lineage review |
+| `chore/disable-dependabot-automation` | `0a62809a0d67155c60f7ba17eebd6de961c38c07` | 2026-12-08T16:38:21Z | 1/28 | 1 (+0/-12) | No | KEEP — no open PR; preserve unique/diverged tip pending lineage review |
+| `chore/phase0-repository-sync` | `7f89259f78b58b1c87a8b524503d2f99d4bfd1ad` | 2026-12-09T07:33:20Z | 126/11 | 37 (+1428/-65) | No | KEEP — no open PR; preserve unique/diverged tip pending lineage review |
+| `chore/safe-main-branch-cleanup-20261208` | `6712f0b84178979473df4436dc3c1b2bee0b091a` | 2026-12-08T11:57:22Z | 3/49 | 2 (+20/-30) | No | KEEP — no open PR; preserve unique/diverged tip pending lineage review |
+| `ci/phase26-static-security-validation` | `23e54305f2aa4b4fdce3cc1f9c3465c79ba48cca` | 2026-12-05T22:07:15Z | 25/197 | 9 (+235/-7) | No | KEEP — no open PR; preserve unique/diverged tip pending lineage review |
+| `dashboard/today-summary` | `37f2c8814af9091e60d5cafe7b999149e4fb6994` | 2026-12-05T20:22:11Z | 9/282 | 6 (+86/-16) | No | KEEP — no open PR; preserve unique/diverged tip pending lineage review |
+| `dependabot/github_actions/actions/setup-go-7` | `753f642526d37956a4938e98d89b2256802a66bb` | 2026-12-08T11:38:40Z | 1/51 | 2 (+2/-2) | No | KEEP — no open PR; preserve unique/diverged tip pending lineage review |
+| `dependabot/github_actions/actions/setup-node-7` | `c84616201e89eae683c1df34ee3e1ff879ddbf93` | 2026-12-09T01:42:15Z | 1/9 | 5 (+5/-5) | No | KEEP — no open PR; preserve unique/diverged tip pending lineage review |
