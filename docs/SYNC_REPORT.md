@@ -144,7 +144,7 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `work/native15-preview-release-hardening-20261208` | `491e16db893d9c06008bdfe96a7a818ebd4d27a2` | 2026-12-08T11:11:44Z; diverged, ahead 6/behind 44; 8 files (+263/-64); preserve pending review |
 | `work/native-health-connect-provenance` | `afa9fd4d323cbf435c43fd2d6b96061a50077ab8` | 2026-12-08T16:45:07Z; diverged, ahead 15/behind 20; 9 files (+1301/-13); preserve pending review |
 | `work/native-health-connect-schema-v6` | `31d2138a7e387f9961692b102373a7184baf2159` | 2026-12-08T16:36:47Z; diverged, ahead 13/behind 20; 9 files (+1290/-8); preserve pending review |
-| `work/native-mt5-account-match` | `442fb555e5aae42cbd7786d7892b1b388001ea57` | 2026-12-08T21:22:46Z; diverged, ahead 12/behind 7; 11 files (+1321/-11); preserve pending PR/unique-content review |
+| `work/native-mt5-account-match` | `442fb555e5aae42cbd7786d7892b1b388001ea57` | 2026-12-08T21:22:46Z; diverged, ahead 12/behind 9; 11 files (+1321/-11); preserve pending review |
 
 ## Open pull requests
 | PR | Title | Head | Head SHA | Base | CI / decision |
