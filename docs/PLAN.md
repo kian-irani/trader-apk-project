@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main `8342b57e420c55077088baf0f1cccffacd81d55b` پس از ادغام PR #223 است. Main CI `48205475176`، CodeQL `48205475199`، Docs `48205475114`، Web `48205475281` و Pages `48205475148` PASS شدند؛ branch cleanup `48205475168` صفر حذف و 125 حفظ کرد. PR #219 روی head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9` تمام exact-head checks را PASS کرد (Android tests: 233 اجرا، صفر شکست و یک skipped).
+> آخرین بازبینی: 2026-12-09؛ main `02ddb492b5944fd80471fd7322352ee1fd568543` پس از ادغام PR #80 است. CI `48206784958`، CodeQL `48206785099`، Docs Sync `147972578168`، Web `48206784954` و Pages `48206784899` PASS شدند؛ آخرین Link Check `48205475114` روی main قبلی PASS است؛ cleanup `48206784999` به‌علت 404 شکست امن داشت و صفر شاخه حذف کرد. PR #219 و PR #80 هر دو exact-head green merge شدند.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
