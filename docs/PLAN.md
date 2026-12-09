@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ آخرین main `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` است (ادغام PR #220؛ post-merge Android CI و CodeQL در حال اجرا هستند). PR #219 برای هم‌راستاسازی کامل فیلتر انتخاب Close در UI با guardهای Repository باز است؛ head فعلی `a0ff38ac88bc0585f98163ca80377654e91765a9`. تست Dialog در Robolectric چند بار به‌علت semantics/viewport ناپایدار شکست خورد؛ به‌جای تضعیف assertionهای UI، eligibility به تابع خالص domain در `Mt5CloseCandidatePolicy.kt` منتقل شد و ماتریس ورودی/خروجی در `Mt5CloseCandidatePolicyTest` تست می‌شود. UI همان policy را فراخوانی می‌کند؛ تست‌های قبلی Dialog حذف شدند و تست‌های موجود visibility عملیات DEAL/ORDER حفظ شدند. CI `48197086138` و CodeQL `48197086061` روی head فعلی در حال اجرا هستند؛ تا PASS همه Checkهای exact-head و post-merge، PR ادغام‌شده یا PASS محسوب نمی‌شود.  
+> آخرین بازبینی: 2026-12-09؛ آخرین main `32938b8938373530016a21cea237380b87365cca` است (ادغام PR #219 پس از PR #220؛ post-merge Android CI `48197569461`، CodeQL `48197569460` و Safe cleanup `48197569529` در حال اجرا هستند). PR #219 برای هم‌راستاسازی کامل فیلتر انتخاب Close در UI با guardهای Repository باز است؛ head فعلی `a0ff38ac88bc0585f98163ca80377654e91765a9`. تست Dialog در Robolectric چند بار به‌علت semantics/viewport ناپایدار شکست خورد؛ به‌جای تضعیف assertionهای UI، eligibility به تابع خالص domain در `Mt5CloseCandidatePolicy.kt` منتقل شد و ماتریس ورودی/خروجی در `Mt5CloseCandidatePolicyTest` تست می‌شود. UI همان policy را فراخوانی می‌کند؛ تست‌های قبلی Dialog حذف شدند و تست‌های موجود visibility عملیات DEAL/ORDER حفظ شدند. CI `48197086138` و CodeQL `48197086061` روی head فعلی در حال اجرا هستند؛ تا PASS همه Checkهای exact-head و post-merge، PR ادغام‌شده یا PASS محسوب نمی‌شود.  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -238,7 +238,7 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 - #215 — Reconcile docs after MT5 account matching؛ ادغام‌شده.
 - #216 — Hide journal import actions for ORDER notifications؛ تست‌های Compose مثبت/منفی؛ ادغام‌شده.
 - #220 — Compose accessibility semantics and large-font regression coverage؛ squash merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02`؛ exact-head checks PASS؛ post-merge CI/CodeQL در حال اجرا.
-- #219 — Filter MT5 close candidates by full import eligibility؛ باز؛ assertion semantics اصلاح شده و منتظر CI جدید exact-head است؛ ادغام‌نشده.
+- #219 — Filter MT5 close candidates by full import eligibility؛ squash merge SHA `32938b8938373530016a21cea237380b87365cca`؛ تمام Checkهای exact-head PASS؛ post-merge CI/CodeQL در حال اجرا.
 
 ### باز
 - #78 تا #88 (۱۱ PR): به‌روزرسانی GitHub Actions، Navigation Compose، Robolectric، Gradle، AGP و Kotlin؛ همه باید با main فعلی بازبینی شوند.
