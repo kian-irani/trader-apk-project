@@ -141,10 +141,15 @@ gh_env = os.environ.copy()
 if token:
     gh_env["GH_TOKEN"] = token
 if token and subprocess.run(["gh", "--version"], capture_output=True).returncode == 0:
-    docs = ["README.md", "README.fa.md", "CHANGELOG.md", "docs/STATUS.md",
-            "docs/PLAN.md", "docs/MASTER_ROADMAP.md", "docs/ROADMAP.md",
-            "docs/REPO-SETTINGS.md"]
-    corpus = "\n".join(read(path) for path in docs)
+    tracked_docs = subprocess.check_output(
+        ["git", "ls-files", "*.md"], cwd=ROOT, text=True
+    ).splitlines()
+    docs = [
+        path for path in tracked_docs
+        if not path.startswith("docs/archive/")
+        and path not in {"docs/SYNC_REPORT.md", "docs/REPO_MAP.md"}
+    ]
+    corpus = "\n".join(CODE_FENCE.sub("", read(path)) for path in docs)
     pr_numbers = sorted(set(re.findall(r"\bPR\s*#(\d+)\b", corpus)))
     shas = sorted(set(re.findall(r"\b[0-9a-f]{40}\b", corpus, re.IGNORECASE)))
     for number in pr_numbers:
