@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Legacy MT5 fixture baseline
+
+- Added identity-free Kotlin regression fixtures for legacy Added/Modified/Canceled/Expired order, Deal linked to order, Position Modified, and pending-order grammars. The test records which formats the current Native parser still rejects; no parser behavior or Room schema changed.
+
 ## Unreleased — K-U roadmap registration
 
 - Registered granular K–O quality/offline feature work and Q–U post-release governance phases in PLAN, MASTER_ROADMAP and FEATURES; Q–U remain blocked until Native RC, Preview, owner device QA and written approval.
