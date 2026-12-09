@@ -272,7 +272,7 @@ class TradingScreenTest {
             }
         }
         compose.onNodeWithText("ثبت خروج").performClick()
-        compose.onNodeWithTag("mt5_close_source_reference").assertIsDisplayed()
+        compose.onNodeWithTag("mt5_close_source_reference", useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithTag("mt5_close_candidate_same-account", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("mt5_close_candidate_unbound-manual", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         assertTrue(compose.onAllNodesWithTag("mt5_close_candidate_wrong-volume", useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
