@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ آخرین main `d45da8339194c632151c4142b7bac553399f95f6` است؛ PR #221 پس از PRهای #220 و #219 ادغام شد. Android CI و CodeQL روی merge SHA جدید در حال اجرا هستند؛ Documentation Link Check `48198920902` و Safe cleanup `48198920973` موفق شدند. PR #219 روی head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9` تمام Checkهای exact-head را PASS کرد (CI `48197086138`، CodeQL `48197086061`، Docs `48197086117`، Dependency Review `48197086126`، Artwork `48197086120`؛ Android tests: ۲۳۳ اجرا، صفر شکست و یک skipped). تست Dialog ناپایدار با domain policy خالص و تست ماتریسی جایگزین شد؛ UI همان policy را مصرف می‌کند.
+> آخرین بازبینی: 2026-12-09؛ آخرین main `d45da8339194c632151c4142b7bac553399f95f6` است؛ PR #221 پس از PRهای #220 و #219 ادغام شد. Post-merge Android CI `48198920946`، CodeQL `48198920956`، Documentation Link Check `48198920902` و Safe cleanup `48198920973` همگی PASS شدند. PR #223 روی head فعلی `dfecaeb868b0a0ccf9437404b9933000651951e1` هنوز منتظر exact-head CI/CodeQL است. PR #219 روی head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9` تمام Checkهای exact-head را PASS کرد (CI `48197086138`، CodeQL `48197086061`، Docs `48197086117`، Dependency Review `48197086126`، Artwork `48197086120`؛ Android tests: ۲۳۳ اجرا، صفر شکست و یک skipped). تست Dialog ناپایدار با domain policy خالص و تست ماتریسی جایگزین شد؛ UI همان policy را مصرف می‌کند.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -32,7 +32,7 @@
 | NATIVE-12 | گزارش‌ها ادغام‌شده؛ پذیرش نهایی باز | Trading/Life/Wellness/Finance و جداسازی حساب/ارز؛ بازبینی صحت و UX نهایی |
 | NATIVE-13 | در حال تکمیل | امنیت، دسترس‌پذیری، RTL/LTR، فونت بزرگ، TalkBack و کارایی |
 | NATIVE-14 | حذف WebView از Android Runtime انجام‌شده؛ ممیزی نهایی باز | PR #156؛ فقط parity audit، بررسی وابستگی‌های Legacy و Device smoke باقی است؛ توسعه WebView ممنوع |
-| NATIVE-15 | مسدود تا عبور از Gateها | publisher در PR #181 ادغام شده؛ RC کامل تا QA و پذیرش نهایی مجاز نیست |
+| NATIVE-15 | مسدود تا عبور از Gateها | publisher در PR #181 ادغام شده؛ آخرین Preview محدود `v0.7.0-preview.2` یک APK unsigned Debug و Wellness-only است؛ RC/Production تا QA و پذیرش نهایی مجاز نیست |
 | UX-00…UX-07 | جزئی/در حال تکمیل | PR #191 جهت RTL/LTR را بر اساس locale اصلاح کرد؛ localization کامل و Device QA هنوز باز است |
 | مستندات و ریپو | DOC-01..04 ادغام‌شده؛ نگهداری پیوسته فعال | PR #185 و این بازبینی پس از PR #186، STATUS/PLAN/ROADMAP را با main و CI واقعی همگام کردند |
 
