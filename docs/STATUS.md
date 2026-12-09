@@ -1,16 +1,18 @@
-> آخرین بازبینی: 2026-12-09؛ PR #246 و PR #248 در main ادغام شده‌اند. آخرین main SHA: `0059ce155225de7efba2990a7e398fd876798cc4`.
-> PR #248 با head `2d33b47e01c7d4262eee62fe52adce4dec739681` ادغام شد؛ Android CI، CodeQL هر دو زبان، Dependency Review، Documentation Link Check و Artwork روی exact head همگی PASS.
-> Post-merge runs روی SHA فعلی هنگام snapshot: CI `48300532780` و CodeQL `48300532697` هنوز در حال اجرا؛ Safe cleanup `48300532638` موفق با ۰ حذف / ۷۴ حفظ، چون SYNC_REPORT هنوز tip SHAهای پس از snapshot پیشین را نداشت.
-> Cleanup run `48299182537` پس از PR #247 قبلاً ۱۶ شاخهٔ دقیقاً ادغام‌شده حذف و ۷۳ شاخه را حفظ کرد. فهرست و tip SHAهای تازه برای حذف امن شاخه‌های #247 و #248 در snapshot جدید ثبت می‌شوند.
-> وضعیت مرجع فازها و Device QA در ادامه؛ جزئیات وظایف در [PLAN.md](PLAN.md) و معیارهای خروج در [MASTER_ROADMAP.md](MASTER_ROADMAP.md).
+> آخرین بازبینی: 2026-12-09؛ PRهای #246 تا #249 در main ادغام شده‌اند. آخرین main SHA: `9e37465022c5d9fb6cec40833c9892247cf714d3`.
+> PR #248 و #249 با تمام exact-head checks موفق ادغام شدند؛ PR #249 head `a46dd948c384d1100562fd7a60f85f8d9c7033a3` با merge SHA همین main.
+> Post-merge main runs PASS: CI `48301797829`، CodeQL `48301797881`، Documentation Link Check `48301798080` و Safe topic cleanup `48301797768`.
+> Cleanup `48301797768` دقیقاً دو شاخهٔ ادغام‌شدهٔ #247 و #248 را حذف و ۷۳ شاخه را حفظ کرد. snapshot جدید ۷۳ ref با exact tip SHA ثبت شده؛ شاخهٔ همین PR مستندات برای جلوگیری از self-reference حذف شده است.
+> پذیرش فیزیکی Android، Health Connect، MT5 notification listener، RTL/TalkBack و Doze همچنان باز است و با CI جایگزین نشده است.
+> جزئیات فازها در [MASTER_ROADMAP.md](MASTER_ROADMAP.md) و تسک‌ها در [PLAN.md](PLAN.md).
 
 ## Current real state
-- Main: `0059ce155225de7efba2990a7e398fd876798cc4`; PR #246 و PR #248 ادغام شده‌اند؛ در زمان snapshot هیچ PR باز نبود.
-- PR #246 پوشش Compose داشبورد Today را تکمیل کرد: ورودی‌های Life، Wellness و Personal در زمان غیرفعال‌بودن Planner همچنان نمایش داده و callback متناظر را اجرا می‌کنند.
-- PR #248 ناسازگاری Registry را رفع کرد: Sleep، Habits، Fitness، Study و Personal دیگر به Planner وابسته نیستند؛ Journal همچنان به Trading و Reports همچنان به Planner و Trading وابسته است.
-- Regression coverage در PR #248: resolve/enable/disable وابستگی‌های واقعی، persistence در DataStore، Onboarding با sleep فعال و planner خاموش، Settings persistence و availability مقصدهای LIFE/FITNESS/PERSONAL.
-- Exact-head checks PR #248 همگی PASS؛ post-merge CI `48300532780` و CodeQL `48300532697` هنگام snapshot هنوز در حال اجرا؛ cleanup `48300532638` موفق با ۰ حذف / ۷۴ حفظ.
-- Safe cleanup run `48299182537` پس از PR #247: ۱۶ شاخه حذف‌شده با exact merged PR-head و ۷۳ شاخه حفظ‌شده به‌علت unique/diverged work، PR/سیاست یا SHA gating؛ جزئیات در SYNC_REPORT.
+- Main: `9e37465022c5d9fb6cec40833c9892247cf714d3`; PR #246، #247، #248 و #249 ادغام شده‌اند؛ در زمان snapshot هیچ PR باز نبود.
+- #246: Compose regression برای Today تضمین می‌کند ورودی‌های Life، Wellness و Personal در زمان غیرفعال‌بودن Planner همچنان نمایش داده و callback متناظر را اجرا کنند.
+- #248: Registry اصلاح شد؛ Sleep، Habits، Fitness، Study و Personal مستقل از Planner هستند؛ Journal→Trading و Reports→Planner+Trading حفظ شده‌اند.
+- #249: مستندات A–J، وضعیت زنده و inventory دقیق SHA شاخه‌ها همگام شدند.
+- Exact-head #248: Android CI، CodeQL هر دو زبان، Dependency Review، Documentation Link Check و Artwork PASS؛ post-merge CI `48300532780` و CodeQL `48300532697` PASS.
+- Exact-head #249: Android CI، CodeQL هر دو زبان، Dependency Review، Documentation Link Check و Artwork PASS؛ post-merge CI `48301797829`، CodeQL `48301797881`، Documentation Link Check `48301798080` و cleanup `48301797768` PASS.
+- Safe cleanup: `48299182537` حذف ۱۶ / حفظ ۷۳؛ `48300532638` حذف ۰ / حفظ ۷۴ (snapshot کهنه)؛ `48301797768` حذف ۲ / حفظ ۷۳. دو حذف اخیر فقط شاخه‌های دقیق PR #247/#248 بودند.
 - ۱۱ Issue باز Native UX/Device acceptance: #4، #31، #32، #44، #45، #46، #47، #48، #49، #50، #52؛ موارد فیزیکی به‌عنوان Done ثبت نشده‌اند.
 - MT5 close import automated regressions: ambiguity/safe selection (#237)، breakeven و out-of-order (#242)، hedged explicit position selection (#244) پوشش داده شده‌اند؛ grant/revoke/reconnect/restart و raw-payload privacy QA واقعی باز است.
 - Health Connect، Backup/Restore، permission lifecycle، RTL/font-scale/TalkBack، reminders/Doze و performance به پذیرش روی دستگاه واقعی نیاز دارند؛ CI جایگزین Device QA نیست.
@@ -33,7 +35,7 @@
 | J — Release Candidate & Preview | مسدود | عبور از تمام Gateهای A–I، پذیرش دستگاه، artifact provenance و تأیید انتشار؛ Preview موجود فقط Wellness-only و unsigned Debug است |
 
 ## Prioritized micro-task backlog
-- [x] P0.1 — Snapshot فعلی ۷۴ ref (main + شاخه‌های موجود هنگام ثبت، به‌جز همین شاخهٔ مستندات) با tip SHA دقیق در docs/SYNC_REPORT.md ثبت شد.
+- [x] P0.1 — Snapshot فعلی ۷۳ ref (main + ۷۲ شاخه، به‌جز شاخهٔ جاری مستندات) با tip SHA دقیق در docs/SYNC_REPORT.md ثبت شد.
 - [x] P0.2 — پس از merge PR #248 فهرست زنده PRهای باز خالی بود؛ شاخه‌های مستقل و policy branches فقط با diff/PR association حفظ می‌شوند و شاخه‌های ادغام‌شده صرفاً از طریق exact-SHA cleanup حذف خواهند شد.
 - [x] P0.3a — Triage all 13 open issues, ensure each has a label and link every open PR to its tracking issue; close only proven duplicates/obsolete records.
 - [ ] P0.3b — Create NATIVE-10..15, UX and DOCS/PHASE 0 milestones and attach all open issues; milestone creation/assignment is owner-only.
