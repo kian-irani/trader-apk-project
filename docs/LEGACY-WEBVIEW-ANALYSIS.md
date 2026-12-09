@@ -20,7 +20,7 @@
 فایل‌های دیگر آرشیو شامل `Notes.java`، آیکون‌ها، تصاویر مستندات، تنظیمات Gradle و کپی workflow هستند. این فهرست، موجودی خود آرشیو است و به معنی قابل انتقال بودن آن‌ها به محصول Native نیست.
 
 ### تصاویر موجود در ZIP و ارتباط با درخواست عکس اعلان
-آرشیو سه تصویر مستندات دارد: `docs/today.png` (156,318 B)، `docs/journal.png` (156,900 B) و `docs/mt5.png` (178,408 B). هر سه Screenshot از رابط خود نرم‌افزار هستند؛ `mt5.png` صفحه Positions/MT5 و نمونه وضعیت «ثبت خودکار از متاتریدر ۵» را نشان می‌دهد، نه تصویر خام Notification اندروید با متن کامل اعلان. بنابراین منطق Parser را از روی `tests/mt.js` و رشته‌های نمونه بررسی کردم؛ ادعای تطبیق تصویری regexها با عکس اعلان‌ها ممکن نیست، چون تصویر اعلان در ZIP وجود ندارد. خود تست‌ها در توضیح منبع می‌گویند متن‌ها از اعلان‌های واقعی LiteFinance MT5 گوشی گرفته شده‌اند و شماره حساب جایگزین شده است. لینک گفت‌وگوی قبلی نیز در ابزار بررسی من قابل بازشدن نبود؛ متن آن در درخواست فعلی مبنای تصمیم محصول قرار گرفت.
+آرشیو سه تصویر مستندات دارد: `docs/today.png` (156,318 B)، `docs/journal.png` (156,900 B) و `docs/mt5.png` (178,408 B). هر سه Screenshot داخل ZIP از رابط خود نرم‌افزار هستند؛ `mt5.png` صفحه Positions/MT5 است و تصویر خام Notification اندروید نیست. علاوه بر ZIP، مالک در همین گفتگو دو Screenshot مستقل از Notification Shade گوشی ارسال کرد. در آن‌ها عنوان `LiteFinance-MT5-Demo` و پیام‌های واقعی Added Market، Deal entry/close، دو Position Modified و Added/Canceled Sell Limit دیده می‌شوند؛ متن/Regex و ترتیب رویدادهای قابل مشاهده با fixtureهای `tests/mt.js` تطبیق دارند. تصویرها شامل login کامل هستند؛ این شناسه در این سند، fixture، Log یا سورس تکرار نشده است. تست Legacy نیز تصریح می‌کند account در fixture جایگزین شده است.
 
 ## 2. موتور واقعی تشخیص اعلان MT5 در نسخه اولیه
 
@@ -77,7 +77,7 @@ Parser ابتدا پیشوند حساب را از متن جدا می‌کند، 
 
 ### 2.5 تست‌های Legacy — `tests/mt.js`
 
-فرمان `node tests/mt.js` در این بازبینی اجرا شد؛ 19 assertion چاپ‌شده PASS شدند. پوشش مشاهده‌شده:
+فرمان `node tests/mt.js` در این بازبینی اجرا شد؛ 20 assertion چاپ‌شده PASS شدند. پوشش مشاهده‌شده:
 
 - هشت اعلان نمونه: Added Market، Deal entry، دو Position Modified، Deal close، Added Buy Market، Added Sell Limit و Canceled.
 - پردازش batch، تک‌به‌تک و batch معکوس؛ یک معامله بسته، مقدارهای Entry/Exit/SL اولیه/R/Profit.
@@ -186,7 +186,7 @@ Parser ابتدا پیشوند حساب را از متن جدا می‌کند، 
 - [x] MtListener.java، mt.js و tests/mt.js خط‌به‌خط بررسی شدند.
 - [x] MainActivity.java، Alarms.java و AndroidManifest.xml بررسی شدند.
 - [x] index.html و ساختار workflow/build بررسی شدند.
-- [x] تست Legacy با Node اجرا شد؛ همه assertionهای موجود PASS شدند.
+- [x] تست Legacy با Node اجرا شد؛ هر 20 assertion موجود PASS شدند.
 - [ ] fixtureهای Native مستقل با داده ساختگی و پوشش گپ‌های بخش 7 ساخته شوند.
 - [ ] ماتریس LEG با مسیر سورس و تست Native موجود در هر PR پیاده‌سازی sync شود.
 - [x] WebView/JS/PWA به‌عنوان مرجع باقی می‌مانند و به Runtime Native بازنمی‌گردند.
