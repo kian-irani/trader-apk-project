@@ -66,7 +66,7 @@ class Mt5NotificationImportRepository(
             if (event.eventKind != "DEAL") return@withTransaction false
             if (!event.accountTicket.matches(Regex("[0-9]{1,32}"))) return@withTransaction false
             val trade = tradeDao.getById(tradeId) ?: return@withTransaction false
-            if (trade.closedAtEpochMillis != null) return@withTransaction false
+            if (trade.closedAtEpochMillis != null || trade.exitPrice != null) return@withTransaction false
             // Imported trades are bound to their exact MT5 account. Manual/legacy records have
             // no account identity and remain eligible only through explicit user selection.
             if (trade.mt5AccountTicket != null && trade.mt5AccountTicket != event.accountTicket) {

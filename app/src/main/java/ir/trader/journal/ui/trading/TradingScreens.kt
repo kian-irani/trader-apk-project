@@ -39,6 +39,7 @@ import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
+import ir.trader.journal.domain.trading.filterMt5CloseCandidates
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.TradeChecklist
@@ -256,25 +257,29 @@ fun TradingScreen(
         )
     }
     importCloseTarget?.let { notification ->
-        val candidates = trades.filter {
-            it.exitPrice == null &&
-                it.symbol.equals(notification.symbol, ignoreCase = true) &&
-                (it.mt5AccountTicket == null || it.mt5AccountTicket == notification.accountTicket)
-        }
+        val candidates = filterMt5CloseCandidates(notification, trades)
         var selectedTradeId by remember(notification) { mutableStateOf<String?>(null) }
         AlertDialog(
             onDismissRequest = { importCloseTarget = null },
             title = { Text("ثبت خروج روی معامله موجود") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                Column(
+                    modifier = Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                ) {
                     Text("رویداد ${notification.symbol} با قیمت ${formatTradePrice(notification.price)}")
-                    Text("اعلان متعلق به حساب MT5 ••••${notification.accountTicket.takeLast(4)} است. معاملات متصل به حساب دیگر نمایش داده نمی‌شوند.")
+                    Text(
+                        "حساب MT5: ${notification.accountTicket} • تیکت مرجع: ${notification.referenceTicket}",
+                    )
+                    Text("معاملات متصل به حساب دیگر نمایش داده نمی‌شوند؛ معاملات دستی/قدیمی بدون پیوند حساب فقط با انتخاب صریح شما قابل بررسی‌اند.")
                     if (candidates.isEmpty()) {
-                        Text("معامله بازی با این نماد پیدا نشد. ابتدا معامله را ثبت کنید.")
+                        Text("معامله باز سازگار با نماد، حساب، زمان و حجم کامل پیدا نشد. رویداد را در صف نگه دارید یا اطلاعات معامله را بررسی کنید.")
                     } else {
                         Text("معامله‌ای را که این اعلان می‌بندد انتخاب کنید:")
                         candidates.forEach { trade ->
-                            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                            Row(
+                                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                            ) {
                                 RadioButton(
                                     selected = selectedTradeId == trade.id,
                                     onClick = { selectedTradeId = trade.id },
