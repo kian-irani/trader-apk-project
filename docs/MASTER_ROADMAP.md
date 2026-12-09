@@ -1,11 +1,11 @@
 # Master Roadmap — Life & Trading Assistant
 
-> بازبینی دامنه و ترتیب اجرا: 2026-12-09؛ وضعیت همگام‌شده پس از PR #216  
+> بازبینی دامنه و ترتیب اجرا: 2026-12-09؛ PR #219 در حال اعتبارسنجی exact-head است و هنوز ادغام نشده.  
 > مرجع وضعیت اجرا: [STATUS.md](STATUS.md) · برد تسک‌ها: [PLAN.md](PLAN.md)
 
 ## وضعیت تحویل در main — 2026-12-09
 
-آخرین main: `4b8487aa3e08906819da7e6ffd117f5f82cb1da4`؛ PRهای #215 و #216 پس از #214 ادغام شدند. PR #214 شناسه حساب MT5 را روی معامله واردشده نگه می‌دارد و Close با حساب متفاوت را رد می‌کند؛ Room schema به v7 با migration 6→7 ارتقا یافته است. PR #216 گزینه‌های ثبت معامله باز/خروج را در UI فقط برای DEAL نمایش می‌دهد و ORDER همچنان در صف review/edit/discard باقی می‌ماند. تمام Checkهای exact-head PR #216 و post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe branch cleanup روی main موفق شده‌اند. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
+آخرین main تأییدشده: `4b8487aa3e08906819da7e6ffd117f5f82cb1da4`؛ PRهای #215 و #216 پس از #214 ادغام شدند. PR #219 با head `24b3dc930ef86da3c812c4054d861dac2edf5300` باز است؛ CI run `48194735745` و CodeQL run `48194735764` هنوز در حال اجرا هستند و نتیجه PASS یا Merge برای آن ثبت نشده است. PR #214 شناسه حساب MT5 را روی معامله واردشده نگه می‌دارد و Close با حساب متفاوت را رد می‌کند؛ Room schema به v7 با migration 6→7 ارتقا یافته است. PR #216 گزینه‌های ثبت معامله باز/خروج را در UI فقط برای DEAL نمایش می‌دهد و ORDER همچنان در صف review/edit/discard باقی می‌ماند. PR #219 فیلتر انتخاب معامله برای Close را با همه guardهای Repository هم‌راستا می‌کند: نوع DEAL، حساب معتبر، قیمت/حجم معتبر، نماد/حساب منطبق، حجم کامل و زمان معتبر؛ این تغییر تا عبور CI/CodeQL و merge در وضعیت pending است. تمام Checkهای exact-head PR #216 و post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe branch cleanup روی main موفق شده‌اند. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
 
 ## 1. تعریف محصول و تصمیم پلتفرم
 
