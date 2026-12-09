@@ -130,7 +130,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 خروجی: NotificationListenerService، دو Gate رضایت، allowlist بسته‌ها، parser ساختاریافته، dedupe، Room inbox، review/edit/discard و import صریح. واردسازی معامله باز فقط از DEAL انجام می‌شود؛ شناسه حساب MT5 روی رکورد واردشده ذخیره می‌شود و Close ژورنال فقط برای DEAL با حجم کامل و حساب منطبق پذیرفته می‌شود. در UI نیز دکمه‌های «ثبت معامله باز» و «ثبت خروج» فقط برای DEAL نمایش داده می‌شوند؛ ORDER فقط قابل اصلاح/بررسی/حذف است.  
 خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. PR #186 بخش bounded pending queue و هشدار queue-full/storage failure را پیاده‌سازی کرده؛ PR #204 بازپخش خودکار پس از ۲۴ ساعت و dedupe را با تست پوشش داده است؛ PR #209 نوع DEAL و حجم کامل را برای Close enforce می‌کند؛ PR #212 ORDER را از مسیر open import رد می‌کند؛ PR #214 تطبیق account ticket را با Room migration 6→7 و backup round-trip اضافه می‌کند؛ PR #216 گزینه‌های journal import را برای ORDER از UI حذف می‌کند و تست‌های Compose مثبت/منفی دارد. اتصال مجدد واقعی Listener و Device QA هنوز شرط خروج‌اند. Partial close هنوز پشتیبانی نمی‌شود و در Pending باقی می‌ماند؛ رکوردهای دستی/قدیمیِ بدون account binding فقط با تأیید صریح کاربر قابل انتخاب‌اند.
 
-Workstream NATIVE-10.10: PR #259 با merge SHA `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c` test tag سوییچ consent و regression برای disabled/enabled Notification Access و persistence هنگام Save را اضافه کرد. این فقط رفتار UI/Settings را می‌سنجد؛ مجوز Android خودکار اعطا نمی‌شود و QA فیزیکی grant/revoke/restart همچنان شرط خروج است.
+Workstream NATIVE-10.10: PR #259 test tag سوییچ consent و regression برای disabled/enabled Notification Access و persistence هنگام Save را اضافه کرد. این فقط رفتار UI/Settings را می‌سنجد؛ مجوز Android خودکار اعطا نمی‌شود و QA فیزیکی grant/revoke/restart همچنان شرط خروج است.
 
 ### PHASE F — Backup, Restore & Data Portability
 **شناسه:** NATIVE-11  
@@ -149,9 +149,9 @@ Workstream NATIVE-10.10: PR #259 با merge SHA `df1db0c9bb595ac0e68ef9ec4db25e6
 **وضعیت:** Guardrailهای پایه ادغام‌شده؛ جهت RTL/LTR ریشه در PR #191 اصلاح شد؛ ممیزی جامع و Device QA باز  
 خروج: بررسی مجوز/سرویس/exported components، storage/backup، parser، log redaction، RTL/LTR، Font Scale، TalkBack، reduced motion و profiling دستگاه.
 
-Workstream موازی NATIVE-13.1: PR #220 با merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد. تست‌های semantics برای TalkBack در `TraderMetricCard` و `TraderStatusChip` و نمایش محتوا در fontScale=2.0 اضافه شده‌اند؛ تمام Checkهای exact-head و post-merge CI/CodeQL PASS هستند. این تست‌ها پوشش خودکار را افزایش می‌دهند اما جایگزین TalkBack و بررسی فونت روی دستگاه واقعی نیستند.
+Workstream موازی NATIVE-13.1: PR #220 ادغام شد. تست‌های semantics برای TalkBack در `TraderMetricCard` و `TraderStatusChip` و نمایش محتوا در fontScale=2.0 اضافه شده‌اند؛ تمام Checkهای exact-head و post-merge CI/CodeQL PASS هستند. این تست‌ها پوشش خودکار را افزایش می‌دهند اما جایگزین TalkBack و بررسی فونت روی دستگاه واقعی نیستند.
 
-Workstream UX-09: PR #258 با merge SHA `cf62a74de8f76a95efa1aa1b00ffeedcdb6fa23e` در font scale 1.3x جهت RTL را در Today و Trading صریحاً set و assert می‌کند. این دو صفحه تنها پوشش جدید هستند و به معنی پذیرش تمام مقصدها نیست.
+Workstream UX-09: PR #258 در font scale 1.3x جهت RTL را در Today و Trading صریحاً set و assert می‌کند. این دو صفحه تنها پوشش جدید هستند و به معنی پذیرش تمام مقصدها نیست.
 
 ### PHASE I — Native Parity & Legacy Retirement
 **شناسه:** NATIVE-14  
