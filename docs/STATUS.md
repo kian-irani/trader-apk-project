@@ -266,15 +266,16 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 ## نقطه ادامه — بازبینی 2026-12-09
 
-1. PRهای #273، #275، #276، #277، #278 و #279 با CI، CodeQL و Dependency Review موفق روی exact head ادغام شدند. merge SHAها: #273 `61e0ea3e7e2502324110e6c948b943c786be3da7`؛ #275 `49c210552b36251084bbca4eaa952b74662a10b7`؛ #276 `25abe241ea5289d06eb7c0193d8fcdba7bea42df`؛ #277 `a6df89495f4b6cd4577abdd17eeb02dd184eba58`؛ #278 `ff0528ff6e6fd7272b4330ce33c0954f79ed0892`؛ #279 `5d1fd1e5f095dd857c0c1cb827495a3bb210d10`.
-2. PR #280 (Today shared-header regression) با CI، CodeQL، Dependency Review و Documentation Link Check موفق روی exact head ادغام شد؛ merge SHA: `a92c5b72eab2e1ce7ba26779d53b84d7d23de65f`. PR #281 به‌دلیل handoff منسوخ بسته شد؛ #282 مستندات جاری را همگام می‌کند و #283 تست مرز ۳۰روزه گزارش مالی را اضافه کرده است.
-3. پس از ادغام #280، CI و CodeQL روی main SHA `a92c5b72eab2e1ce7ba26779d53b84d7d23de65f` در حال اجرا هستند؛ نتیجه نهایی هنوز تأیید نشده است. اجرای‌های cancelled قبلی PASS محسوب نمی‌شوند.
-4. گام بعدی پس از پایان UI: تست‌های مرزی محاسبات/فیلترهای Trading Journal و Reports، سپس Security/Accessibility و Native parity.
-5. Gateهای فیزیکی همچنان مالک‌محورند: Galaxy A53 برای MT5 permission/consent/reconnect و redaction، Health Connect، SAF backup/restore، reminders/Doze/reboot، RTL/TalkBack و performance.
-6. هیچ نسخه Release Candidate یا Production تا عبور از Gateهای A–I و ثبت provenance، source SHA و SHA-256 قابل اعلام نیست.
+1. PRهای #273، #275، #276، #277، #278، #279، #280 و #282 با بررسی‌های exact-head موفق ادغام شدند. merge SHAها: #273 `61e0ea3e7e2502324110e6c948b943c786be3da7`؛ #275 `49c210552b36251084bbca4eaa952b74662a10b7`؛ #276 `25abe241ea5289d06eb7c0193d8fcdba7bea42df`؛ #277 `a6df89495f4b6cd4577abdd17eeb02dd184eba58`؛ #278 `ff0528ff6e6fd7272b4330ce33c0954f79ed0892`؛ #279 `5d1fd1e5f095dd857c0c1cb827495a3bb210d10`.
+2. PR #280 با موفقیت ادغام شد (merge SHA: `a92c5b72eab2e1ce7ba26779d53b84d7d23de65f`). PR #282 نیز مستندات STATUS/PLAN/ROADMAP را به‌روزرسانی و با موفقیت ادغام کرد (merge SHA: `e52015b1f5ebb4f705443d5a19736750873ab074`).
+3. CI و CodeQL روی main SHA `e52015b1f5ebb4f705443d5a19736750873ab074` در آخرین بررسی در حال اجرا بودند؛ نتیجه نهایی باید از GitHub روی همین SHA دوباره بررسی شود. اجرای‌های cancelled قبلی PASS محسوب نمی‌شوند.
+4. PR #283 و PR #284 به‌دلیل مبنای قدیمی/جایگزینی بسته شدند؛ هیچ‌کدام merge نشده‌اند. PR #285 روی آخرین main تست فیلتر گزارش معاملات (۷ روز و همه سوابق) را اضافه کرده و CI آن در حال اجراست.
+5. گام بعدی: تکمیل تست‌های مرزی گزارش معاملات و مالی، سپس Security/Accessibility و Native parity.
+6. Gateهای فیزیکی همچنان مالک‌محورند: Galaxy A53 برای MT5 permission/consent/reconnect و redaction، Health Connect، SAF backup/restore، reminders/Doze/reboot، RTL/TalkBack و performance.
+7. هیچ نسخه Release Candidate یا Production تا عبور از Gateهای A–I و ثبت provenance، source SHA و SHA-256 قابل اعلام نیست.
 
 ## Repository continuation — 2026-12-09
-- PR #273 (Onboarding/Settings shared headers), #275 (Backup shared components) and #276 (RTL/font-scale feature inventory correction) are open; do not describe them as merged until exact-head checks pass and GitHub confirms merge.
+- PR #273 (Onboarding/Settings shared headers), #275 (Backup shared components) and #276 (RTL/font-scale feature inventory correction) are merged; their merge SHAs are recorded above. This historical handoff is superseded by the current status section.
 - `docs/FEATURES.md` reflects merged RTL/font-scale regressions #257/#258; full destination coverage, TalkBack and physical-device acceptance remain open.
 - Physical acceptance remains owner/device dependent: Samsung permission lifecycle, MT5 notification capture/redaction, Health Connect, SAF backup/restore, alarms/Doze/reboot, accessibility and performance.
 
@@ -282,4 +283,8 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 - PR #275 (Backup shared components) squash-merged: `49c210552b36251084bbca4eaa952b74662a10b7`.
 
 - PR #280 squash-merged: `a92c5b72eab2e1ce7ba26779d53b84d7d23de65f`; Today dashboard header now has a stable Compose regression assertion.
-- PR #283 adds a stale (>30-day) USD finance row to the report test and asserts it is excluded; production aggregation logic is unchanged.
+- PR #283/#284 were superseded and closed without merging; their unique changes are not part of main. PR #285 is the active report-period regression.
+
+- PR #282 merged at `e52015b1f5ebb4f705443d5a19736750873ab074`; STATUS/PLAN/ROADMAP were refreshed.
+- PR #285 (`test/reports/trading period filters`) adds coverage for the 7-day filter excluding older closed trades and the All filter restoring full history. Exact-head CI is pending; production behavior is unchanged.
+- PR #283/#284 are closed and unmerged; PR #285 is the active report-filter test.
