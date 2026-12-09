@@ -54,11 +54,20 @@ jobs:
                 continue;
               }
 
-              const comparison = await github.rest.repos.compareCommitsWithBasehead({
-                owner,
-                repo,
-                basehead: `main...${branch.name}`,
-              });
+              let comparison;
+              try {
+                comparison = await github.rest.repos.compareCommitsWithBasehead({
+                  owner,
+                  repo,
+                  basehead: `main...${branch.name}`,
+                });
+              } catch (error) {
+                if (error.status === 404) {
+                  core.info(`Skipping ${branch.name}: branch disappeared after inventory; no deletion attempted.`);
+                  continue;
+                }
+                throw error;
+              }
 
               const hasUniqueDiff =
                 !Array.isArray(comparison.data.files) || comparison.data.files.length > 0;
