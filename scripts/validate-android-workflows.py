@@ -99,6 +99,7 @@ def main() -> None:
         "push:\n    branches: [main]",
         "github.event_name == 'push' || github.event_name == 'workflow_dispatch'",
         "uses: actions/checkout@v5",
+        "if (branchName === 'main' || branch.protected || openHeads.has(branchName))",
         "findSafeSquashMergePr",
         "hasRecordedExactSha",
         "isMergeCommitReachableFromMain",
