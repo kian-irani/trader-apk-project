@@ -37,7 +37,6 @@ A Persian-first native Android application that combines a personal day planner,
 
 Trading discipline is affected by the full day: sleep, preparation, focus, exercise, responsibilities and post-trade review. The app keeps those routines visible alongside manual trade records, without acting as a broker or automated trading system.
 
-Life & Trading Assistant combines personal planning, routines, wellness tracking and a structured trading journal in one Persian-first, RTL-friendly application. It is built around a practical cycle:
 
 <p align="center"><b>PLAN → REMIND → ACT → RECORD → REVIEW → IMPROVE</b></p>
 
