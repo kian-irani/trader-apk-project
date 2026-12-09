@@ -21,7 +21,7 @@
 
 **[English](README.md) · [فارسی](README.fa.md)**
 
-[⬇️ دانلود و نسخه‌ها](https://github.com/kian-irani/trader-apk-project/releases) · [🌐 صفحه معرفی (در انتظار فعال‌سازی Pages)](https://kian-irani.github.io/trader-apk-project/) · [📚 مستندات](docs/README.md) · [🗺️ نقشه راه](docs/MASTER_ROADMAP.md) · [📢 کانال تلگرام](https://t.me/kian_irani_cdn_f) · [💝 دونیت · TRON/TRC20](docs/community/DONATE.md)
+[⬇️ دانلود و نسخه‌ها](https://github.com/kian-irani/trader-apk-project/releases) · [🌐 صفحه معرفی](https://kian-irani.github.io/trader-apk-project/) · [📚 مستندات](docs/README.md) · [🗺️ نقشه راه](docs/MASTER_ROADMAP.md) · [📢 کانال تلگرام](https://t.me/kian_irani_cdn_f) · [💝 دونیت · TRON/TRC20](docs/community/DONATE.md)
 
 </div>
 
