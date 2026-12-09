@@ -17,6 +17,10 @@ on:
       - '.github/workflows/web-validation.yml'
   workflow_dispatch:
 
+concurrency:
+  group: web-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 

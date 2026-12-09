@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ آخرین main `32938b8938373530016a21cea237380b87365cca` است؛ PRهای #220 و #219 ادغام شده‌اند. Post-merge Android CI `48197569461`، CodeQL `48197569460` و Safe cleanup `48197569529` همگی PASS شدند. PR #219 روی head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9` تمام Checkهای exact-head را PASS کرد (CI `48197086138`، CodeQL `48197086061`، Docs `48197086117`، Dependency Review `48197086126`، Artwork `48197086120`؛ Android tests: ۲۳۳ اجرا، صفر شکست و یک skipped). تست Dialog ناپایدار با domain policy خالص و تست ماتریسی جایگزین شد؛ UI همان policy را مصرف می‌کند.
+> آخرین بازبینی: 2026-12-09؛ آخرین main `d45da8339194c632151c4142b7bac553399f95f6` است؛ PR #221 پس از PRهای #220 و #219 ادغام شد. Post-merge Android CI `48198920946`، CodeQL `48198920956`، Documentation Link Check `48198920902` و Safe cleanup `48198920973` همگی PASS شدند. PR #223 روی head فعلی `dfecaeb868b0a0ccf9437404b9933000651951e1` هنوز منتظر exact-head CI/CodeQL است. PR #219 روی head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9` تمام Checkهای exact-head را PASS کرد (CI `48197086138`، CodeQL `48197086061`، Docs `48197086117`، Dependency Review `48197086126`، Artwork `48197086120`؛ Android tests: ۲۳۳ اجرا، صفر شکست و یک skipped). تست Dialog ناپایدار با domain policy خالص و تست ماتریسی جایگزین شد؛ UI همان policy را مصرف می‌کند.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -32,7 +32,7 @@
 | NATIVE-12 | گزارش‌ها ادغام‌شده؛ پذیرش نهایی باز | Trading/Life/Wellness/Finance و جداسازی حساب/ارز؛ بازبینی صحت و UX نهایی |
 | NATIVE-13 | در حال تکمیل | امنیت، دسترس‌پذیری، RTL/LTR، فونت بزرگ، TalkBack و کارایی |
 | NATIVE-14 | حذف WebView از Android Runtime انجام‌شده؛ ممیزی نهایی باز | PR #156؛ فقط parity audit، بررسی وابستگی‌های Legacy و Device smoke باقی است؛ توسعه WebView ممنوع |
-| NATIVE-15 | مسدود تا عبور از Gateها | publisher در PR #181 ادغام شده؛ RC کامل تا QA و پذیرش نهایی مجاز نیست |
+| NATIVE-15 | مسدود تا عبور از Gateها | publisher در PR #181 ادغام شده؛ آخرین Preview محدود `v0.7.0-preview.2` یک APK unsigned Debug و Wellness-only است؛ RC/Production تا QA و پذیرش نهایی مجاز نیست |
 | UX-00…UX-07 | جزئی/در حال تکمیل | PR #191 جهت RTL/LTR را بر اساس locale اصلاح کرد؛ localization کامل و Device QA هنوز باز است |
 | مستندات و ریپو | DOC-01..04 ادغام‌شده؛ نگهداری پیوسته فعال | PR #185 و این بازبینی پس از PR #186، STATUS/PLAN/ROADMAP را با main و CI واقعی همگام کردند |
 
@@ -92,7 +92,8 @@
   - پذیرش: همه صفحه‌های اصلی و حالت‌های Empty/Loading/Error/Disabled بررسی شوند؛ Screenshotها از Compose واقعی باشند؛ Baseline فقط پس از بازبینی تغییر مورد انتظار ثبت شود؛ Roborazzi روی head نهایی سبز باشد.
 
 - [ ] **UX-01 — تکمیل Design System**
-  - پذیرش: Light/Dark/AMOLED، typography فارسی/لاتین، Vazirmatn/Inter، spacing/shape/motion، contrast و component gallery در همه صفحه‌های اصلی یکپارچه باشند؛ صفحه‌ای با رنگ/فونت hard-coded خارج از قرارداد باقی نماند.
+  - وضعیت سورس: تم‌های System/Light/Dark/AMOLED و palette true-black پیاده‌سازی شده‌اند؛ `TraderColorContrastTest` نسبت 4.5:1 را برای جفت‌های متنی اصلی در هر palette می‌سنجد. Vazirmatn چهار وزن و Inter Variable bundle شده‌اند؛ مجوزهای SIL OFL 1.1 و مستند `docs/FONTS.md` موجودند. attribution قابل مشاهده داخل برنامه هنوز وجود ندارد و مهاجرت همه Screenها به tokenها ناقص است.
+  - پذیرش: Light/Dark/AMOLED، typography فارسی/لاتین، Vazirmatn/Inter، attribution داخل برنامه، spacing/shape/motion، contrast و component gallery در همه صفحه‌های اصلی یکپارچه باشند؛ صفحه‌ای با رنگ/فونت hard-coded خارج از قرارداد باقی نماند.
 
 - [ ] **UX-02 — Registry و Settings**
   - پذیرش: module registry مرجع واحد Navigation، onboarding و Settings باشد؛ dependencyها درست فعال شوند؛ مخفی‌کردن ماژول داده را حذف نکند؛ جست‌وجوی فارسی/انگلیسی و empty state کار کنند؛ تنظیمات Typed و پایدار باشند.

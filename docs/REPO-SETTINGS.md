@@ -33,6 +33,31 @@ Do not add Flutter, React Native, MT4/MT5 integration or desktop-client topics a
 
 Keep **Issues** enabled under **Settings → General → Features**. The question form links to Discussions and Telegram. The dependency review workflow also expects GitHub dependency graph access for the public repository.
 
+## Historical release-note cleanup
+
+The release inventory contains four prereleases. The connector can read release metadata/assets but cannot edit release notes in this session.
+
+Owner-only steps:
+
+1. Open **Releases** and edit `v0.7.0-preview.1`, `v0.26.0-preview.1` and `v0.26.0-preview.2`.
+2. Mark each clearly as **Legacy Hybrid/WebView/PWA preview — not the Native app**; preserve the existing assets and checksums.
+3. In `v0.26.0-preview.2`, correct the body heading that currently says `0.26.0-preview.1` to `0.26.0-preview.2`.
+4. Keep `v0.7.0-preview.2` labelled **Native Wellness-only unsigned Debug preview**. Do not describe it as production-signed, full-product, Play Store or device-QA verified.
+5. Keep all four tags immutable; do not retag or rewrite history. `VERSION=1.0-dev` is the current development version, while these tags remain historical previews.
+
+## Workflow history audit
+
+The integration can list workflow definitions and the latest 100 repository-wide runs, but it does not expose a reliable per-workflow `workflow_id` run-history filter in this session. Therefore a complete last-10-runs ledger for each of the 14 workflows is not asserted from partial results.
+
+Owner-only verification:
+
+1. Open the repository **Actions** tab.
+2. Select each workflow from the left-hand workflow list (14 workflows in the 2026-12-09 inventory).
+3. Review its latest 10 runs; record run ID, head SHA, event, conclusion and any retry/cancellation.
+4. For every failure or cancellation, inspect job logs and determine whether it is a code defect, stale head, permissions issue or infrastructure failure.
+5. Update `docs/SYNC_REPORT.md` with the verified run ledger and `docs/STATUS.md` with only the latest verified state.
+6. Verify all workflow permissions are least-privilege, action references are pinned to reviewed major versions, concurrency groups do not cancel required checks unexpectedly, and Gradle caching is bounded.
+
 ## Discussions
 1. Open **Settings → General → Features**.
 2. Enable **Discussions**.
@@ -46,8 +71,57 @@ No `.github/FUNDING.yml` is added because the existing support method is a TRON/
 ## Social preview
 The source vector is [`assets/social-preview.svg`](../assets/social-preview.svg). Run the **Export artwork PNGs** workflow from Actions and download the `Life-Trading-Assistant-Artwork-PNG` artifact; it contains `social-preview.png` at exactly 1280×640. Then upload it through **Settings → General → Social preview → Edit → Upload image → Save**. The same artifact contains banner, app icon, store graphic and preview PNGs.
 
-## Branch protection
-Create a ruleset for `main` requiring pull requests and the CI check. The connected integration cannot change Admin settings.
+## Security features and alert review
+
+The repository has an active `.github/workflows/codeql.yml` workflow for Java/Kotlin and JavaScript/TypeScript, and `.github/dependabot.yml` still schedules weekly Gradle and GitHub Actions updates. The connected integration could not read the repository's Code Scanning Alerts, Dependabot Alerts or Pages settings endpoints; their enabled/disabled state is not asserted here.
+
+Owner-only verification:
+
+1. Open **Settings → Code security and analysis**.
+2. Under **Dependency graph**, verify it is enabled.
+3. Under **Dependabot**, enable **Dependabot alerts** and **Dependabot security updates** if available. Review security advisories separately from routine version-bump PRs.
+4. Under **Code scanning**, verify the existing CodeQL workflow is enabled and current alerts are reviewed. Do not enable a second overlapping default setup without checking for duplicate analyses.
+5. Under **Secret scanning**, enable secret scanning and push protection if available for this public repository.
+6. Review open alerts, dismiss only with a documented reason, and rotate any credential that was ever committed. Never copy secrets into Issues, PR comments or this repository.
+7. Record the enabled state and any alert disposition in a dated security review entry in `docs/STATUS.md`.
+
+## Milestones and issue triage
+
+The live issue inventory contains 11 pre-existing open issues plus Phase 0 issue #222 and dependency-triage issue #224 (13 open issues total at the latest check). The connector can read and label issues but cannot create milestones in this session.
+
+Owner-only steps:
+
+1. Open **Issues → Milestones → New milestone**.
+2. Create `NATIVE-10`, `NATIVE-11`, `NATIVE-12`, `NATIVE-13`, `NATIVE-14`, `NATIVE-15`, `UX` and `DOCS / PHASE 0`.
+3. Open each active issue and assign exactly one milestone based on its acceptance scope; do not close device-QA issues merely because CI passes.
+4. Add missing area/severity/type labels where useful (for example `area:mt5`, `area:backup`, `area:ux`, `area:security`, `severity:high`, `type:qa`).
+5. Link every open PR to its tracking issue and keep the issue open until its acceptance criteria are verified.
+
+## Branch protection / ruleset for `main`
+
+The live repository inventory on 2026-12-09 found ruleset `Allow` (`28878097`) with `enforcement=disabled` and `rules=[]`. This is not active branch protection. The connected GitHub integration cannot enable or edit repository Administration settings.
+
+Owner-only activation steps:
+
+1. Open `https://github.com/kian-irani/trader-apk-project/settings/rules`.
+2. Select **New branch ruleset** and name it `Protect main`.
+3. Set **Enforcement status** to **Active** and target the branch name pattern `main`.
+4. Enable **Require a pull request before merging**. For this single-owner repository, do not require an additional approving reviewer unless a second trusted reviewer is configured; require conversation resolution if available.
+5. Enable **Require status checks to pass** and add the exact check contexts after they appear on a current PR:
+   - `Android Debug + Room schema`
+   - `Legacy JS regression + workflow lint`
+   - `Analyze java-kotlin`
+   - `Analyze javascript-typescript`
+   - `Documentation link check`
+   - `Dependency Review`
+6. Enable **Block force pushes** and **Restrict deletions** (or the equivalent ruleset toggles). Do not apply a rule that blocks the owner from emergency recovery without a documented bypass policy.
+7. Save the ruleset. Re-open it and verify it is **Active**, targets only `main`, and lists the intended checks.
+8. Open a small test PR and verify that merging is blocked while required checks are pending/failing and allowed only after the exact head passes. Never test by pushing directly to `main`.
+
+The current workflow check names above come from `.github/workflows/ci.yml`, `codeql.yml` and `link-check.yml`. Check names must be selected from GitHub's live UI, not typed from memory if GitHub presents a different context string.
+
+Linear history is optional; do not enable merge queue until it has been tested with the existing PR workflow.
+
 
 ## CLI
 If GitHub CLI has repository-admin scope:

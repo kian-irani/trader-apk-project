@@ -37,16 +37,14 @@ A Persian-first native Android application that combines a personal day planner,
 
 Trading discipline is affected by the full day: sleep, preparation, focus, exercise, responsibilities and post-trade review. The app keeps those routines visible alongside manual trade records, without acting as a broker or automated trading system.
 
-Life & Trading Assistant combines personal planning, routines, wellness tracking and a structured trading journal in one Persian-first, RTL-friendly application. It is built around a practical cycle:
 
 <p align="center"><b>PLAN → REMIND → ACT → RECORD → REVIEW → IMPROVE</b></p>
 
 The product is designed to help users manage the whole day—not just trading sessions. Life planning remains the foundation; trading tools are an integrated, safety-bounded module.
 
-<blockquote>
-<strong>Project state — 9 December 2026</strong><br>
-The Android application is Native-only (Kotlin/Jetpack Compose). NATIVE-01…09 are integrated. PRs #214 and #216 bind imported MT5 trades to their source account and restrict journal import actions to DEAL events. PR #219 merged after exact-head CI/CodeQL passed; it aligns Close candidate filtering with repository import guards through a shared domain policy and regression matrix. Post-merge main Android CI and CodeQL passed. PR #220 merged the shared-component TalkBack semantics and 2.0 font-scale regression tests; exact-head and post-merge Android CI/CodeQL passed. NATIVE-10 provides an opt-in MT5 notification listener with independent Android and in-app consent, a local Room review inbox, structured-only persistence, deduplication and explicit user-confirmed trade import; physical-device lifecycle and real-notification QA remain open. NATIVE-11 full Room + DataStore backup/restore, encryption, SAF and recovery are implemented with automated migration/corruption/process-death/large-data coverage; physical-device recovery QA remains open. NATIVE-12 Life, Trading, Wellness and Finance reports are integrated; final correctness and UX review remain. NATIVE-13 and UX-00…UX-07 are not complete. PR #156 removed WebView, JavaScript bridge and web assets from Android runtime. The limited published Native preview is Wellness-only and unsigned; it is not the complete product.
-</blockquote>
+> **Current delivery status**
+> For the latest verified repository state, milestones, blockers and CI evidence, see [docs/STATUS.md](docs/STATUS.md).
+> The feature tables below summarize integrated capabilities; milestone acceptance remains governed by STATUS.
 
 ## What is already in the Native app?
 
