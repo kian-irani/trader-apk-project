@@ -244,6 +244,225 @@
 - اگر Device QA لازم است، task همچنان Needs-User باقی می‌ماند.
 
 
+
+## 4B. فازهای کیفیت، تکمیل ژورنال و قابلیت‌های آفلاین (K تا O)
+
+> این فازها طبق ترتیب Manual اجرا می‌شوند. هر زیرتسک باید PR مستقل و معیار پذیرش قابل‌آزمون داشته باشد. K2 فقط در مسیر Heavy/Release اجرا می‌شود. K5 و تست فیزیکی Needs-User هستند. هیچ‌یک از این موارد مجوز افزودن Permission جدید نیست.
+
+### Step A — تثبیت فرایند و ساختار (قبل از قابلیت‌ها)
+- [ ] **WORKFLOW-02.1 — ثبت baseline workflowها**: تمام workflowهای فعال، triggerها، check nameها، permissions، path dependencies و مصرف‌کنندگان workflow را از سورس استخراج کن؛ هیچ check موجودی را صرفاً بر اساس نام حذف نکن.
+- [ ] **WORKFLOW-02.2 — تعریف Fast Gate**: یک workflow PR با نام پایدار ایجاد/تنظیم کن که Python validatorهای Room، Native safety/runtime/quality و docs-sync محلی را اجرا کند.
+- [ ] **WORKFLOW-02.3 — Gradle fast mode**: testDebugUnitTest و assembleDebug را بدون lintDebug، Roborazzi verify و suite سنگین Compose/Robolectric اجرا کن؛ migration/schema، backup/restore، MT5 consent/parser و domain/formula tests داخل Fast Gate باقی بمانند.
+- [ ] **WORKFLOW-02.4 — Heavy suite routing**: lint، Roborazzi، UI/RTL/font-scale/TalkBack، CodeQL، Dependency Review، لینک‌ها، GraphQL PR/SHA، Artwork و Legacy JS را فقط به release tags، schedule هفتگی و workflow_dispatch وصل کن.
+- [ ] **WORKFLOW-02.5 — exact tagged-SHA release gate**: انتشار Preview/Release باید Heavy suite موفق را روی همان SHA تگ‌شده الزام کند؛ tag قابل جابه‌جایی یا نتیجه SHA دیگر پذیرفته نیست.
+- [ ] **WORKFLOW-02.6 — path filters و concurrency**: PR concurrency با cancel-in-progress، حداقل permissions و path filter مجزا برای Legacy، actionlint و Artwork اضافه کن؛ مسیرهای مشترک و reusable workflowها را در نظر بگیر.
+- [ ] **WORKFLOW-02.7 — validator policy tests**: validate-android-workflows.py را طوری تغییر بده که Fast/Heavy split، release dependency، exact-SHA و عدم اجرای Heavy روی PR عادی را assert کند؛ تست‌های validator برای workflow اشتباه اضافه کن.
+- [ ] **WORKFLOW-02.8 — workflowهای منسوخ**: مصرف‌کنندگان room-schema-record، screenshot-baseline-commit و screenshot-record را جست‌وجو کن؛ فقط پس از اثبات بی‌مصرفی آن‌ها را manual-only یا حذف کن؛ workflowهای انتشار دستی حفظ شوند.
+- [ ] **WORKFLOW-02.9 — مستندات و تحویل check names**: BUILD_AND_TEST، PLAN، STATUS و CHANGELOG را در همان PR به‌روز کن؛ نام دقیق check اجباری جدید را در PR و گزارش مالک اعلام کن.
+
+- [ ] **REPO-01.1 — reference scan پیش از جابه‌جایی**: تمام مسیرهای نامزد archive را در Markdown، YAML، Python، shell، workflow و Skill جست‌وجو کن؛ هیچ فایل زنده یا مرجع build بدون جایگزین جابه‌جا نشود.
+- [ ] **REPO-01.2 — archive reports**: docs/archive/ بساز و گزارش‌های نقطه‌ای مانند AUDIT_UX، BRANCH_AUDIT، PROJECT_AUDIT، QUALITY_AUDIT، SYNC_REPORT، REPO_MAP، CI_FAILURE_ANALYSIS و issues-drafts را با حفظ Git history منتقل کن.
+- [ ] **REPO-01.3 — canonical docs**: محتوای معتبر PROJECT_STATUS را در STATUS، ROADMAP را در MASTER_ROADMAP و BUILDING را در BUILD_AND_TEST ادغام کن؛ duplicate زنده باقی نماند.
+- [ ] **REPO-01.4 — screenshots**: journal.png، mt5.png و today.png را به docs/screenshots/ یا assets/ منتقل کن؛ تمام لینک‌ها و guardها را اصلاح کن.
+- [ ] **REPO-01.5 — governance consolidation**: متن معتبر MASTER_PROJECT_INSTRUCTIONS و AGENT_OPERATIONS را در Manual واحد ادغام، نسخه‌های قبلی را archive و لینک‌های README/docs/Skill را اصلاح کن.
+- [ ] **REPO-01.6 — delivery Skill pointer**: Skill تحویل فاز را به pointer کوتاه به Manual تبدیل کن؛ دستور موازی یا متناقض در Skill باقی نماند.
+- [ ] **REPO-01.7 — Legacy dependency proof**: قبل از انتقال web/، tests/، legacy scripts و WEB_PWA.md، تمام APK packaging، CI، script و docs references را بررسی کن؛ خروجی NATIVE-14 باید اثبات کند هیچ وابستگی runtime/build باقی نیست.
+- [ ] **REPO-01.8 — dedicated legacy retirement PR**: فقط پس از REPO-01.7، Legacy source/tests/scripts/workflows را یک‌جا به archive منتقل یا حذف کن؛ هیچ قابلیت Native یا تست محافظتی را حذف نکن.
+- [ ] **BRANCH-01.1 — حذف bookkeeping تکراری**: الزام SYNC_REPORT/SHA inventory را از cleanup workflow و docs-sync بردار؛ docs-sync فقط guardهای ارزان و جاری را اجرا کند.
+- [ ] **BRANCH-01.2 — merge cleanup trigger**: حذف خودکار topic branch پس از merge را بررسی و فقط با محافظت main، PR باز، tip ثابت و اثبات merge/diff خالی فعال کن.
+- [ ] **BRANCH-01.3 — one-time archive script**: یک script واحد بساز که branchهای کاملاً merged را دسته‌بندی کند و برای branchهای diverged پیش از حذف، annotated tag archive/<branch> بسازد؛ هیچ unique work از بین نرود.
+- [ ] **BRANCH-01.4 — script regression**: main/protected/open-PR/changed-tip/404/network race و branch با diff مستقل را با تست مصنوعی پوشش بده؛ dry-run پیش‌فرض باشد.
+- [ ] **BRANCH-01.5 — owner execution**: اجرای حذف refها و tag archive به مالک واگذار شود؛ فهرست و script یک‌بار تحویل شوند؛ این کار از دسترسی Agent خارج است.
+- [ ] **DOC-03.1 — schema drift**: اختلاف schema v5/v7 را با Room snapshot تولیدشده و build config حل کن؛ schema را دستی ویرایش نکن.
+- [ ] **DOC-03.2 — Plan structure**: headingهای تکراری ## 4 و ترتیب شماره‌گذاری Plan را اصلاح کن.
+- [ ] **DOC-03.3 — Status cleanup**: session log، known issues و handoff منسوخ را حذف/ادغام کن؛ STATUS جاری حدود ۶۰ خط بماند.
+- [ ] **DOC-03.4 — docs-sync schema parity**: guard اضافه کن که README، FEATURES و STATUS نسخه schema و milestone state یکسان داشته باشند.
+- [ ] **DOC-03.5 — local-only docs guard**: docs-sync فقط schema، milestone، README/FEATURES/STATUS و donation parity را بررسی کند؛ GraphQL PR/SHA به Heavy suite منتقل شود.
+- [ ] **DOC-03.6 — roadmap registration**: فازهای K–O را Current/Planned و Q–U را Post-release/Owner approval required در PLAN، MASTER_ROADMAP و FEATURES ثبت کن.
+- [ ] **DOC-03.7 — Proposed ADR registration**: ADR مربوط به connected features بعد از Release Candidate را با وضعیت Proposed ثبت کن؛ تا پذیرش کتبی مالک هیچ تغییر connected اجرا نشود.
+
+### Step B — K: بستن کیفیت و صحت
+- [ ] **K1.1** — schema version را از Room generated snapshots استخراج و با FEATURES/README/STATUS مقایسه کن؛ منبع دستی جدا نساز.
+- [ ] **K1.2** — milestone stateهای قابل‌اعتبارسنجی را از STATUS استخراج و با README تطبیق بده؛ قالب parser را با تست ثابت کن.
+- [ ] **K1.3** — docs-sync را برای schema/milestone/README parity با fixtureهای mismatch و success تست کن.
+- [ ] **K2.1** — تست‌های destinationهای Planner و Calendar را در font scaleهای 1.0/1.3/1.8 و RTL/LTR اضافه کن؛ فقط در Heavy suite.
+- [ ] **K2.2** — تست Personal و Wellness را برای RTL/LTR، اندازه فونت، empty/error/disabled و semantics اضافه کن؛ فقط در Heavy suite.
+- [ ] **K2.3** — تست Reports و MT5 Inbox را برای متن مالی LTR داخل رابط RTL، TalkBack labels و font scale اضافه کن؛ فقط در Heavy suite.
+- [ ] **K2.4** — تست Backup، Settings و Onboarding را برای focus order، permission denied، بزرگ‌نمایی و semantics اضافه کن؛ فقط در Heavy suite.
+- [ ] **K2.5** — ماتریس مقصدها را در validator/مستندات تثبیت کن تا صفحه جدید بدون تست دسترس‌پذیری وارد release نشود.
+- [ ] **K3.1** — فرمول R را برای Long/Short، SL نامعتبر/صفر، Entry=SL و داده ناقص با edge/property tests تثبیت کن.
+- [ ] **K3.2** — Win rate را برای tradeهای بسته، بدون R، breakeven و مجموعه خالی تعریف و تست کن.
+- [ ] **K3.3** — P/L را بر اساس account و currency جداگانه گروه‌بندی کن؛ ارز null/متفاوت هرگز با هم جمع نشوند.
+- [ ] **K3.4** — مرز روز/هفته، timezone محلی، DST و معامله عبوری از نیمه‌شب را برای گزارش‌ها تست کن.
+- [ ] **K3.5** — فرمول‌ها، مخرج، سیاست داده نامعتبر و معنی sample size را در مستند گزارش‌ها بنویس.
+- [ ] **K4.1** — backup خراب، magic/version نامعتبر و checksum اشتباه را تست کن؛ restore نباید DB فعلی را تغییر دهد.
+- [ ] **K4.2** — passphrase اشتباه، فایل truncated و payload ناقص را تست کن؛ خطا باید بدون افشای جزئیات حساس نمایش داده شود.
+- [ ] **K4.3** — dataset بزرگ و محدودیت حافظه/زمان را با fixture مصنوعی تست کن.
+- [ ] **K4.4** — قطع فرایند در هر مرحله restore، rollback/startup recovery و عدم نیمه‌نویسی را تست کن.
+- [ ] **K4.5** — restore از نسخه‌های قدیمی‌تر را با fixture نسخه‌دار و حفظ داده تست کن.
+- [ ] **K6.1** — نیازمندی Jalali calendar را در Date domain/formatting جدا از storage میلادی تعریف کن.
+- [ ] **K6.2** — تبدیل Jalali/Gregorian، leap year، ماه‌های مرزی، timezone و DST را با جدول آزمون تثبیت کن.
+- [ ] **K6.3** — Persian digits را در نمایش و ورودی normalize کن؛ ذخیره‌سازی عددی/ISO و شناسه‌های مالی canonical باقی بماند.
+- [ ] **K6.4** — RTL/LTR و TalkBack برای DatePicker/Calendar فارسی regression بگذار؛ اگر dependency جدید لازم شد ADR پیش از افزودن.
+- [ ] **K5.1 — owner checklist**: چک‌لیست مورد انتظار grant/revoke/restart/reconnect MT5، Health Connect، SAF backup/restore، alarms/Doze/reboot، RTL/TalkBack و performance را آماده کن؛ اجرا Needs-User.
+
+### Step C — L: ژورنال حرفه‌ای، سپس M/N/O
+- [ ] **L1.1** — مدل Playbook setup محلی با نام، توضیح، فعال/غیرفعال و ترتیب نمایش تعریف کن.
+- [ ] **L1.2** — rule checklist هر setup را با شناسه پایدار و متن قابل‌ویرایش بساز.
+- [ ] **L1.3** — setup انتخابی و snapshot چک‌لیست را به Trade متصل کن؛ تغییر بعدی Playbook سوابق قبلی را تغییر ندهد.
+- [ ] **L1.4** — اجرای checklist را Soft enforcement کن: ذخیره معامله همیشه مجاز؛ ناقص‌بودن فقط warning و flag پایدار تولید کند.
+- [ ] **L1.5** — وضعیت checklist ناقص را در جزئیات معامله و آمار setup نمایش بده.
+- [ ] **L1.6** — win rate و average R هر setup را فقط از داده معتبر محاسبه کن؛ نمونه کم هشدار داشته باشد.
+- [ ] **L1.7** — Room impact audit؛ اگر schema تغییر کرد migration، generated snapshot، data-preservation، backup version bump و backward restore test اجباری است.
+- [ ] **L2.1** — emotion قبل/بعد معامله را optional و nullable تعریف کن؛ نبود مقدار معادل صفر یا خنثی فرض نشود.
+- [ ] **L2.2** — mistake tags محلی و قابل‌ویرایش با stable ID بساز؛ حذف tag نباید متن snapshot معاملات قبلی را پاک کند.
+- [ ] **L2.3** — plan-adherence flag را با حالت‌های صریح Yes/No/Unknown تعریف کن.
+- [ ] **L2.4** — فرم ثبت/ویرایش معامله را با فیلدهای اختیاری سازگار کن؛ هیچ فیلدی مانع ذخیره معامله نشود.
+- [ ] **L2.5** — backup codec، migration و تست حفظ داده برای فیلدهای جدید اضافه کن.
+- [ ] **L3.1** — Expectancy را با تعریف Rهای معتبر، breakeven و داده خالی مستند و تست کن.
+- [ ] **L3.2** — Profit Factor را با gross profit/loss و حالت مخرج صفر/بدون loss تست کن؛ مقدار بی‌نهایت را بی‌توضیح نمایش نده.
+- [ ] **L3.3** — max drawdown را فقط بر مبنای توالی معاملات بسته و R ثبت‌شده محاسبه کن؛ ترتیب زمانی پایدار باشد.
+- [ ] **L3.4** — win/loss streak را برای breakeven، داده ناقص و مرز حساب مستقل تست کن.
+- [ ] **L3.5** — breakdown نماد، session و weekday را با timezone محلی و DST تست کن.
+- [ ] **L3.6** — heatmap ساعت × روز هفته را با داده مصنوعی و عدم وجود معامله در خانه‌ها تست کن؛ واحد و timezone در UI مشخص باشد.
+- [ ] **L3.7** — minimum sample warning و empty state را برای هر شاخص تعریف کن؛ نمونه کم نباید نتیجه قطعی القا کند.
+- [ ] **L3.8** — فرمول‌ها و limitations را در مستندات Reports ثبت کن؛ داده واقعی کاربر وارد fixture نشود.
+- [ ] **L4.1** — فیلترهای ترکیبی تاریخ/نماد/حساب/ستاپ/نتیجه را به‌صورت محلی تعریف کن.
+- [ ] **L4.2** — ذخیره، rename، duplicate و delete فیلتر را تست کن؛ حذف فیلتر داده معامله را حذف نکند.
+- [ ] **L4.3** — CSV export را با UTF-8، escaping، Persian digits policy و LTR مالی تست کن.
+- [ ] **L4.4** — Markdown export را با RTL، تاریخ، مقادیر مالی و فیلدهای nullable تست کن؛ خروجی فقط از طریق SAF نوشته شود.
+- [ ] **L5.1 — Needs-Owner**: ADR درباره اندازه فایل، تعداد attachment، backup inclusion، restore behavior و حذف/retention را بنویس؛ تا پذیرش کتبی مالک پیاده‌سازی نکن.
+- [ ] **L5.2 — after ADR only**: در صورت پذیرش، Photo Picker، copy به app-private storage، MIME/size validation، thumbnail و حذف امن را بدون READ_MEDIA/CAMERA پیاده‌سازی کن.
+- [ ] **L5.3 — after ADR only**: backup codec، restore compatibility، quota و orphan cleanup attachmentها را تست کن.
+- [ ] **L6.1** — جست‌وجوی local روی notes/tags/symbols را با index و pagination طراحی کن.
+- [ ] **L6.2** — normalization فارسی ی/ي، ک/ك، Persian/Arabic-Indic digits و ZWNJ را به‌صورت search key اعمال کن؛ متن اصلی را تغییر نده.
+- [ ] **L6.3** — query خالی، عبارت چندکلمه‌ای، نیم‌فاصله، اعداد و نتیجه بدون match را تست کن.
+- [ ] **L6.4** — هیچ query یا محتوای ژورنال به شبکه/Log/Analytics ارسال نشود؛ privacy regression اضافه کن.
+
+### M — قوانین ریسک و Prop-firm tracker (هشدار محلی، بدون سفارش)
+- [ ] **M1.1** — مدل rule برای max daily/weekly loss، max trades/day و cooldown را با واحد و timezone صریح تعریف کن.
+- [ ] **M1.2** — محاسبه وضعیت rule فقط از معاملات ثبت‌شده و ورودی کاربر باشد؛ balance/contract/lot حدس زده نشود.
+- [ ] **M1.3** — هشدار محلی برای نزدیک‌شدن/عبور از threshold با dedupe و quiet hours اضافه کن؛ هیچ order action وجود نداشته باشد.
+- [ ] **M1.4** — تغییر rule، روز معاملاتی، DST، معامله حذف‌شده و داده ناقص را تست کن.
+- [ ] **M2.1** — فرم پروفایل Prop Firm کاملاً دستی با نام، currency، daily/overall drawdown و reset timezone بساز.
+- [ ] **M2.2** — profile را versioned و local-only نگه دار؛ قوانین شرکت از اینترنت یا پیش‌فرض فرضی دریافت نشوند.
+- [ ] **M2.3** — threshold alerts را با داده واردشده و warning-only تست کن؛ breach هیچ سفارش یا معامله‌ای را مسدود/تغییر ندهد.
+- [ ] **M2.4** — تغییر profile و اختلاف timezone/reset day را با synthetic fixtures تست کن.
+- [ ] **M3.1** — metadata حساب و ابزار را به‌صورت nullable و user-entered مدل کن؛ منبع و زمان آخرین تأیید ثبت شود.
+- [ ] **M3.2** — پیش‌شرط sizing را fail-closed کن: account balance/equity، tick/contract size، tick value، lot step/min/max و currency باید معتبر باشند.
+- [ ] **M3.3** — محاسبه را فقط پس از تکمیل metadata فعال کن؛ داده ناقص یا ناسازگار باید disabled و explanatory باشد.
+- [ ] **M3.4** — فرمول‌ها را با synthetic fixtures، rounding، currency conversion unavailable و حدود lot تست کن؛ هیچ مقدار واقعی/فرضی ساخته نشود.
+- [ ] **M4.1** — چند حساب محلی و alias را بدون ذخیره broker credentials پشتیبانی کن.
+- [ ] **M4.2** — فیلتر و گزارش حساب را مستقل نگه دار؛ currencyهای متفاوت جمع نشوند.
+- [ ] **M4.3** — migration/backup compatibility و account isolation tests را اجرا کن.
+
+### N — بینش زندگی و ترید (آفلاین و شفاف)
+- [ ] **N1.1** — ورودی‌های ثبت‌شده sleep/habit/focus/hydration را با trade outcome از طریق بازه زمانی صریح join کن.
+- [ ] **N1.2** — حداقل sample size و missing-data policy برای هر correlation تعریف کن.
+- [ ] **N1.3** — فقط correlation توصیفی نمایش بده و متن «همبستگی علت و معلول نیست» را در UI بیاور؛ هیچ توصیه پزشکی ارائه نشود.
+- [ ] **N1.4** — timezone، روز ناقص، داده بدون sleep و حساب/نمادهای متعدد را تست کن.
+- [ ] **N2.1** — readiness/discipline score واحد با formula versioned و مستند تعریف کن.
+- [ ] **N2.2** — وزن‌ها را user-editable و bounded کن؛ مجموع وزن صفر/نامعتبر و داده مفقود را مدیریت کن.
+- [ ] **N2.3** — score را فقط از داده ثبت‌شده محاسبه کن؛ هیچ health inference یا financial advice نده.
+- [ ] **N2.4** — synthetic tests برای formula، weight extremes، missing data و نسخه فرمول بنویس.
+- [ ] **N3.1** — قالب weekly review محلی برای planner، habit، wellness و trading تعریف کن.
+- [ ] **N3.2** — بازه هفته، timezone و داده ناقص را صریح نمایش بده؛ گزارش بدون داده را خالی نشان بده.
+- [ ] **N3.3** — خروجی مرور را پیش‌نویس قابل‌ویرایش و export محلی قرار بده؛ خودکار داده‌ای را تغییر نده.
+- [ ] **N4.1 — Needs-Owner**: نیاز permissionهای اضافی Health Connect (exercise/steps/heart rate)، rationale و Play declaration را بررسی و ADR/درخواست مالک آماده کن.
+- [ ] **N4.2 — Needs-Owner**: بدون approval کتبی و بررسی Play policy هیچ permission جدیدی اضافه نشود؛ پس از approval هر permission جداگانه و read-only پیاده شود.
+
+### O — UX روزمره و امنیت آفلاین
+- [ ] **O1.1** — BiometricPrompt با USE_BIOMETRIC را با fallback PIN محلی و fail-closed behavior طراحی کن.
+- [ ] **O1.2** — lock timeout، app background/resume، biometric unavailable/enrollment changed و recovery flow را تست کن.
+- [ ] **O1.3** — وضعیت lock و راهنمای بازیابی را در Settings/Permission Center توضیح بده؛ secret یا biometric data ذخیره نشود.
+- [ ] **O2.1** — widgetهای خلاصه Today/Next task را با data snapshot محلی و empty state طراحی کن.
+- [ ] **O2.2** — quick capture برای task/trade note را بدون بازکردن مسیر order execution پیاده کن.
+- [ ] **O2.3** — Quick Settings Tile را فقط برای actionهای بی‌خطر (بازکردن صفحه/quick capture) طراحی کن؛ هیچ متن حساس روی lock screen نشت نکند.
+- [ ] **O2.4** — widget update، process death، stale data و privacy preview را تست کن.
+- [ ] **O3.1** — session clock لندن/نیویورک/توکیو/تهران را با IANA ZoneId دستگاه محاسبه کن.
+- [ ] **O3.2** — DST و تغییرات آینده timezone را از داده منطقه زمانی سیستم بگیر؛ offset ثابت را برای London/NY hardcode نکن.
+- [ ] **O3.3** — اختلاف زمان سرور بروکر را جدا و user-configurable نگه دار؛ نمایش offline و بدون market data باشد.
+- [ ] **O3.4** — مرز روز، DST switch و timezone change را با unit tests پوشش بده.
+- [ ] **O4.1** — adaptive layout برای tablet/foldable و window size classes اضافه کن.
+- [ ] **O4.2** — dynamic color را opt-in و سازگار با contrast semantic حفظ کن.
+- [ ] **O4.3** — reduced-motion setting/system preference را برای animationها رعایت کن.
+- [ ] **O4.4** — resize، fold/unfold، multi-window، RTL/LTR و font scale را در Heavy UI suite تست کن.
+- [ ] **O5.1 — Needs-Owner / ADR only**: گزینه‌های encryption-at-rest، threat model، performance، migration و recovery را در ADR مقایسه کن؛ SQLCipher یا dependency را بدون پذیرش مالک اضافه نکن.
+- [ ] **O5.2 — Needs-Owner**: تا تصمیم کتبی مالک، دیتابیس فعلی را تغییر نده.
+- [ ] **O6.1** — WorkManager backup policy با زمان‌بندی محلی و بدون foreground service تعریف کن.
+- [ ] **O6.2** — SAF destination را با user-granted URI permission نگه دار؛ revoke/invalid destination را قابل‌بازیابی کن.
+- [ ] **O6.3** — backup را با codec فعلی و atomic temp/replace اجرا کن؛ فایل ناقص جایگزین آخرین backup نشود.
+- [ ] **O6.4** — آخرین backup time، نتیجه، خطا و «بدون پشتیبان برای N روز» را محلی نمایش بده.
+- [ ] **O6.5** — process death، reboot، WorkManager retry، storage full، SAF revoke و restore compatibility را تست کن.
+- [ ] **O7.1** — contextual reminder rules را فقط از رویدادها/داده محلی و opt-in تولید کن.
+- [ ] **O7.2** — rate limit، dedupe، quiet hours، timezone و notification channel را اعمال کن.
+- [ ] **O7.3** — snooze/disable/revoke و عدم نمایش هنگام quiet hours را تست کن؛ reminder هیچ‌وقت completion را ثبت نکند.
+
+## 4C. نقشه پس از انتشار — Q تا U (ثبت‌شده، اجرا ممنوع)
+
+> وضعیت همه این موارد Planned — Post-release, owner decision required است. Governance gate: فازهای Q–U فقط پس از تکمیل Gateهای A–J، عبور Native Release Candidate، انتشار Preview، انجام Device QA توسط مالک و تأیید کتبی او آغاز می‌شوند. در این گفتگو هیچ task از Q–U پیاده‌سازی نمی‌شود.
+
+- [ ] **POST-RELEASE-ADR.1** — ADR «Connected features after release» را با دو flavor، جداسازی permission/network، data minimization، consent، secret storage و rollback ثبت کن؛ وضعیت Proposed تا پذیرش کتبی مالک باقی بماند.
+- [ ] **Q1.1** — offline/connected product flavors را طراحی کن؛ flavor offline همان محصول امروز و فاقد INTERNET permission باقی بماند.
+- [ ] **Q1.2** — CI manifest و dependency graph هر flavor را بررسی کند؛ offline نباید INTERNET یا network library داشته باشد.
+- [ ] **Q1.3** — build/install/test هر flavor و عدم نشت کد connected به offline را تست کن.
+- [ ] **Q2.1** — network layer opt-in به تفکیک feature و default-off طراحی کن.
+- [ ] **Q2.2** — network activity log قابل‌مشاهده و global kill switch بساز؛ analytics ممنوع بماند.
+- [ ] **Q2.3** — disable/revoke/offline transition و عدم network call پس از kill switch را تست کن.
+- [ ] **Q3.1** — BYO secrets را در Android Keystore-backed vault طراحی کن؛ key material در source/build ممنوع.
+- [ ] **Q3.2** — secret را در backup، log، crash report و clipboard ناخواسته مستثنا کن؛ UI masked و revoke پذیر باشد.
+- [ ] **Q3.3** — lockscreen/device change/key invalidation و deletion را تست کن.
+- [ ] **Q4.1** — PRIVACY و data-safety متن flavor connected را با data flow واقعی به‌روز کن.
+- [ ] **Q4.2** — offline/connected permissions، network destinations، retention و consent را در docs و UI شفاف کن.
+- [ ] **R1.1** — OpenRouter BYO key، انتخاب مدل توسط کاربر و نمایش provider/cost metadata را طراحی کن؛ هیچ key مشترک یا proxy پروژه‌ای نباشد.
+- [ ] **R1.2** — secret را فقط از Q vault بخوان؛ key هرگز در prompt، log یا analytics ظاهر نشود.
+- [ ] **R2.1** — پیش‌نمایش دقیق payload ارسالی قبل از هر request بساز؛ approval per feature/request الزامی باشد.
+- [ ] **R2.2** — redaction پیش‌فرض برای account/MT5 identifiers، balance، names و private notes بساز.
+- [ ] **R2.3** — health/finance/trading data را toggleهای جدا و default-off قرار بده.
+- [ ] **R2.4** — تست کن redaction پیش از ساخت request اجرا می‌شود؛ synthetic data فقط.
+- [ ] **R3.1** — Journal assistant را برای draft ساختاریافته از یادداشت کاربر طراحی کن.
+- [ ] **R3.2** — missing fields/tags را پیشنهاد بده و خلاصه هفتگی را draft کن؛ هیچ تغییر ژورنال بدون تأیید نوشته نشود.
+- [ ] **R3.3** — تست کن قیمت، نتیجه، balance یا fact ناموجود جعل نمی‌شود.
+- [ ] **R4.1** — Planning assistant پیشنهاد کار/غذا/ورزش را فقط از داده واردشده بسازد.
+- [ ] **R4.2** — خروجی را preview/diff قابل قبول/ویرایش/رد قرار بده؛ توصیه پزشکی ممنوع و disclaimer روشن.
+- [ ] **R5.1** — تغییر ساعت کاری/برنامه را به proposal برای routine/trading plan تبدیل کن؛ هیچ auto-apply انجام نشود.
+- [ ] **R5.2** — diff و حفظ completed/manual/personal activities را تست کن.
+- [ ] **R6.1** — safety boundary را در prompt/API/UI enforce کن: بدون broker access، order action، signal یا financial advice.
+- [ ] **R6.2** — AI output را label کن؛ timeout/error، rate limit، cost estimate و graceful offline fallback بساز.
+- [ ] **R6.3** — تست کن AI disable شده کاملاً offline می‌ماند و هیچ broker/account integration ندارد.
+- [ ] **R7.1** — eval suite را فقط با synthetic journal/planner/health fixtures بساز.
+- [ ] **R7.2** — redaction-before-request، draft-only writes و non-fabrication را به eval gates تبدیل کن.
+- [ ] **R8.1** — فقط پس از S4، digest خبرهای انتخابی کاربر را با source links بساز.
+- [ ] **R8.2** — محتوا را اطلاعاتی نگه دار؛ هیچ trade recommendation یا signal تولید نشود.
+- [ ] **S1.1** — ADR برای user-owned cloud storage در برابر self-hosted server و E2E encryption بنویس.
+- [ ] **S1.2** — conflict resolution، device identity، key rotation و backup compatibility را طراحی کن.
+- [ ] **S1.3** — sync opt-in، merge conflict و حذف/restore را با دو دستگاه مصنوعی تست کن.
+- [ ] **S2.1** — encrypted cloud backup به Drive/Dropbox را فقط پس از consent و انتخاب کاربر طراحی کن.
+- [ ] **S2.2** — revoke، provider outage، duplicate backup و restore conflict را تست کن.
+- [ ] **S3.1** — ADR تقویم device/cloud، permission و conflict policy را بنویس.
+- [ ] **S3.2** — calendar sync را opt-in و قابل revoke بساز؛ eventهای شخصی بدون رضایت export نشوند.
+- [ ] **S4.1** — ADR برای read-only market data/economic calendar/news sources بنویس؛ منطقه زمانی نمایش Tehran باشد.
+- [ ] **S4.2** — source attribution، freshness، missing data و provider outage را نمایش بده.
+- [ ] **S4.3** — هیچ market/news data به order placement یا سیگنال تبدیل نشود.
+- [ ] **S5.1** — refresh زمان‌بندی‌شده را فقط با WorkManager و constraints مناسب طراحی کن.
+- [ ] **S5.2** — retry/backoff، battery، network opt-in و kill switch را تست کن.
+- [ ] **T1.1** — ADR انتخاب Kotlin/Compose Multiplatform shared domain/data در برابر native clients جداگانه بنویس.
+- [ ] **T1.2** — sync contract و backup-format compatibility را قبل از استخراج module تعریف کن.
+- [ ] **T2.1** — shared module را بدون تغییر رفتار Android استخراج کن؛ parity tests نگه داشته شوند.
+- [ ] **T2.2** — dependency graph و platform-specific boundary را در CI enforce کن.
+- [ ] **T3.1** — Windows/macOS client scope و privacy/release model را تعریف کن.
+- [ ] **T3.2** — MT5 desktop import فقط از report/history file باشد؛ notification capture و broker command وجود نداشته باشد.
+- [ ] **T4.1** — iOS فقط با Mac، Apple Developer account و تأیید مالک شروع شود؛ HealthKit جایگزین Health Connect شود.
+- [ ] **T4.2** — MT5 در iOS فقط از report/history file import شود؛ notification capture وجود نداشته باشد.
+- [ ] **T4.3** — parity matrix و privacy/permission/release docs برای هر platform بساز.
+- [ ] **U1** — Community/analysis sharing فقط با تصمیم مالک و ADR مستقل.
+- [ ] **U2** — billing/subscription فقط با تصمیم مالک و ADR مستقل.
+- [ ] **U3** — multi-broker connectors فقط read-only و پس از ADR مستقل.
+- [ ] **U4** — on-device OCR با ML Kit/TFLite فقط پس از privacy, model-size و offline ADR.
+- [ ] **U5** — Wear OS فقط پس از platform/parity ADR.
+- [ ] **U6** — FOREGROUND_SERVICE و WAKE_LOCK ممنوع تا approval و policy review مستقل.
+- [ ] **U7** — Health Connect write access ممنوع تا approval و permission/Play review مستقل؛ USE_EXACT_ALARM ممنوع و SCHEDULE_EXACT_ALARM fallback حفظ شود.
+
 ## 5. ترتیب اجرای بعدی
 
 1. تکمیل SCOPE-02.6: fixtureهای ساختگی برای Order Added/Modified/Canceled/Expired، چهار Order Type، Deal entry/exit/zero-profit، Position Modified، SL/TP removal و malformed.
