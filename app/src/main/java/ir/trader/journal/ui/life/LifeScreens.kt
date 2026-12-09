@@ -35,6 +35,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.components.TraderSectionHeader
+import ir.trader.journal.ui.components.TraderStatusChip
+import ir.trader.journal.ui.components.TraderStatusTone
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.Habit
@@ -200,7 +203,7 @@ fun LifeScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
-        Text("سلامت و عادت‌ها", style = MaterialTheme.typography.headlineMedium)
+        TraderSectionHeader(title = "سلامت و عادت‌ها", subtitle = "خواب، عادت‌های روزانه و یادآورها")
         if (visibleTabs.isNotEmpty()) {
             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 visibleTabs.forEach { option ->
@@ -213,7 +216,7 @@ fun LifeScreen(
                 }
             }
         }
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        error?.let { TraderStatusChip(label = it, tone = TraderStatusTone.NEGATIVE) }
         if (visibleTabs.isEmpty()) {
             Text("هیچ بخش فعالی در این صفحه وجود ندارد؛ ماژول‌ها را از تنظیمات دوباره فعال کنید.")
         } else if (isLoading) {
