@@ -717,3 +717,26 @@ Comparisons below use main 97a654cecc08009ca2d74b2af69d7f99824b27a5. The exact c
 - PR #236's documentation branch remains open. Its current head is one commit behind main and reports mergeable=true; re-check exact-head validations after any further documentation update.
 - All three open PR heads are same-repository branches. No open Issue currently has a milestone assigned; milestone creation/assignment remains owner-only under the available connector surface.
 
+---
+
+## Live reconciliation after PR #239 opened and PR #238 superseded — 2026-12-09
+
+**Main:** `97a654cecc08009ca2d74b2af69d7f99824b27a5` (post-merge CI `48262090413` PASS; CodeQL `48262090507` PASS; cleanup `48262090587` PASS, 0 deleted / 132 preserved).  
+**Live branch API:** 135 refs over two pages.  
+**Open PRs:** #236 documentation reconciliation, #237 MT5 parser/close-selection regressions, #239 evidence-based squash-merged cleanup.  
+**Open non-PR Issues:** 11. PR #238 was closed unmerged as a weaker duplicate of #239; its source branch remains preserved pending audit.
+
+| PR / branch | Exact current tip | Ahead / behind main | Changed files | Current decision |
+|---|---|---:|---:|---|
+| #236 `docs/reconcile-main-and-orphan-audit-20261209` | `94544d3c19625722d100fa8e37fb70840ce0b119` | 30 / 1 | 11 documentation files | KEEP; docs-only, latest observed exact-head checks all green; merge only after final head recheck |
+| #237 `test/mt5-parser-ambiguity-guards-20261209` | `f729b86849e8ac27ff6c987d2baac45b8255aee6` | 4 / 0 | 4 files (+112 / -1) | KEEP; latest parser rejects comma-grouped and whitespace-grouped price tokens; exact-head CI/CodeQL pending after latest commit |
+| #238 `fix/cleanup-merged-pr-sha-guard-20261209` | `6d9f048cba618dea304e7ecb4756a14fdf89a5b3` | 3 / 0 | 2 files (+68 / -31) | CLOSED UNMERGED / SUPERSEDED; preserve branch for audit; do not merge |
+| #239 `fix/squash-merged-branch-cleanup-guard-20261209` | `05ba7ad3279cf3903e1c06025744fbcfa46f38a7` | 9 / 0 | 5 files (+330 / -38) | KEEP; exact-PR-head, recorded-SHA, main-reachability proof, immediate pre-delete recheck and Node regression tests; latest-head CI/CodeQL pending |
+
+### Notes and safeguards
+- PR #238 was closed because its first implementation lacked a proof that the associated squash merge commit was reachable from main, omitted an immediate branch-tip re-fetch, and had no pure deletion-policy regression suite. No code was merged; branch ref remains untouched.
+- PR #239 is the replacement implementation. Its pure policy requires: same-repository merged PR to main, exact PR-head ref and SHA matching the live branch tip, standalone 40-character SHA recorded in this report, merge commit reachable from main, and no protected/main/open-PR reference. It then re-fetches the branch and open-PR state immediately before deletion.
+- Normal ancestry cleanup now requires an exact zero-ahead comparison with an explicitly empty file list; incomplete compare data fails closed. Tests cover fork PRs, wrong base, closed-unmerged PRs, stale tip, unrecorded SHA, open PR, protected/main, unreachable merge commit and incomplete comparison responses.
+- PR #237 is limited to parser ambiguity rejection and user-confirmed close-candidate selection; no automated trade execution is introduced.
+- The 135-ref count is the exact API result for this snapshot, not completion of the full 135-ref ancestry/content audit. Closed-unmerged #238 and older dependency-policy refs remain preserved until exact content and lineage review.
+- Do not treat cancelled checks on previous branch heads as validation of the latest head. Exact-head checks must be refreshed after any new commit.
