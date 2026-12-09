@@ -34,6 +34,7 @@
 - MT5 automated close regressions: PR #237 ambiguity/safe selection، PR #242 breakeven/out-of-order و PR #244 explicit hedged selection.
 - Health Connect و Backup/Restore پیاده‌سازی و تست خودکار دارند؛ اعتبارسنجی provider واقعی، permissions، interruptions و restore باید روی دستگاه انجام شود.
 - Preview فعلی `v0.7.0-preview.2` فقط Wellness-only و unsigned Debug است؛ انتشار RC یا نسخه کامل ادعا نمی‌شود.
+- UI integrations merged on 2026-12-09: #273, #275, #276, #277, #278, #279. PR #280 adds a Today shared-header regression and was awaiting CI/CodeQL at the latest checkpoint. Rapid sequential merges cancelled some post-merge runs; the latest main SHA still needs a complete green CI/CodeQL confirmation.
 - وضعیت جزئی و Gateهای دقیق هر فاز در [STATUS.md](STATUS.md) و [MASTER_ROADMAP.md](MASTER_ROADMAP.md) است؛ CI به‌تنهایی به معنی تکمیل فاز نیست.
 ## اصول تحویل
 
