@@ -15,7 +15,7 @@
 - The current native product milestones NATIVE-10..12 are implemented with physical QA/correctness acceptance open; NATIVE-13..15 and UX acceptance remain incomplete as detailed below.
 
 ## Prioritized micro-task backlog
-- [ ] P0.1 — Finish full branch inventory: per-branch last commit date, ahead/behind, diff stat, PR association and decision; record every tip SHA before any deletion.
+- [x] P0.1 — Complete baseline inventory for all 127 branches: tip SHA, last-commit date, ahead/behind, aggregate diff stats and preserve/keep decision recorded in `docs/SYNC_REPORT.md`. The temporary Phase 0 branch is retained; its final SHA will be recorded after merge.
 - [ ] P0.2 — Audit open PRs #78–#88 (Dependabot) against current main, exact-head CI and toolchain compatibility; no automatic merge.
 - [ ] P0.3 — Verify all open issues, linked PRs, labels and milestones; close only proven duplicates/obsolete records.
 - [ ] P0.4 — Verify all workflow definitions, last ten runs, Pages deployments, CodeQL/Dependabot alerts and branch rulesets.
@@ -57,7 +57,7 @@
 - Native physical-device QA remains open; CI is not device QA.
 
 ## Session log
-- 2026-12-09 — Merged PR #221; created Issue #222; inventoried repository metadata, 127 branches, PRs, issues, tags, releases, workflows and 417 tree entries; created initial SYNC_REPORT/REPO_MAP; compared all 11 open Dependabot PRs; next: complete branch comparisons/dates and merge the SHA-gated cleanup guard.
+- 2026-12-09 — Merged PR #221; created Issue #222; inventoried repository metadata, 127 branches, PRs, issues, tags, releases, workflows and 417 tree entries; created SYNC_REPORT/REPO_MAP; populated all branch compare/date rows; compared all 11 open Dependabot PRs; added SHA-gated cleanup, CODEOWNERS and PR docs-sync checklist; next: validate exact-head PR and implement docs-sync checker.
 
 ## خلاصه اجرایی
 
