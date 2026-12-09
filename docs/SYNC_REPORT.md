@@ -13,13 +13,13 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 - 14 GitHub Actions workflows; 4 tags; 4 releases.
 - Main's post-merge CI, CodeQL, documentation link check and safe cleanup were still running at snapshot time; see run table below.
 - `docs/SYNC_REPORT.md` and `docs/REPO_MAP.md` did not exist before this inventory.
-- Full branch ahead/behind/diff and last-commit-date comparisons remain a tracked Phase 0.1 task; branch rows deliberately say pending rather than inventing metrics.
+- All 127 branch rows now have tip SHA, last-commit date, ahead/behind counts and aggregate file diff stats against main at the snapshot. The temporary Phase 0 working branch has since advanced; its final post-merge SHA will be recorded in a later snapshot.
 
 ## Branch inventory
 | Branch | Tip SHA | PR association / decision |
 |---|---|---|
 | `chore/disable-dependabot-automation` | `0a62809a0d67155c60f7ba17eebd6de961c38c07` | 2026-12-08T16:38:21Z; diverged, ahead 1/behind 17; 1 files (+0/-12); preserve pending PR/unique-content review |
-| `chore/phase0-repository-sync` | `d45da8339194c632151c4142b7bac553399f95f6` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `chore/phase0-repository-sync` | `d45da8339194c632151c4142b7bac553399f95f6` | 2026-12-09T00:45:48Z; identical at baseline (ahead 0/behind 0; 0 files); working branch subsequently advanced; retain and record final SHA after merge |
 | `chore/safe-main-branch-cleanup-20261208` | `6712f0b84178979473df4436dc3c1b2bee0b091a` | 2026-12-08T11:57:22Z; diverged, ahead 3/behind 38; 2 files (+20/-30); preserve pending PR/unique-content review |
 | `ci/phase26-static-security-validation` | `23e54305f2aa4b4fdce3cc1f9c3465c79ba48cca` | 2026-12-05T22:07:15Z; diverged, ahead 25/behind 186; 9 files (+235/-7); preserve pending PR/unique-content review |
 | `dashboard/today-summary` | `37f2c8814af9091e60d5cafe7b999149e4fb6994` | 2026-12-05T20:22:11Z; diverged, ahead 9/behind 271; 6 files (+86/-16); preserve pending PR/unique-content review |
@@ -403,7 +403,7 @@ The most recent 100 PR records were returned by `state=all` (newest updated firs
 - Closed/merged PRs: retain history; branch deletion only after this report contains the exact branch tip SHA and the branch is confirmed fully merged or superseded.
 
 ## Known inventory limitations / next actions
-- Branch last-commit dates and per-branch compare metrics are not yet populated; complete these before Phase 0.1 is marked done.
+- Branch comparison/date inventory is complete for all 127 branches at the baseline snapshot. The temporary Phase 0 working branch is intentionally retained and its final head SHA will be added after merge.
 - PR records above cover the latest 100; paginate older history if "recently closed" review requires a longer time window.
 - Workflow run table is limited to the latest 100 repository runs; workflows with no run in that window need direct per-workflow run history.
 - Repository administration settings, Dependabot alerts, CodeQL alert details and Pages deployment state require separate verification.
@@ -427,6 +427,6 @@ All 11 open PRs were compared against current main. Each is one commit ahead and
 
 ## Post-snapshot changes
 - Issue #222, `PHASE 0 — Complete repository synchronization and governance audit`, created after the inventory snapshot and labelled `documentation`, `github_actions`.
-- PR #221 merged at `d45da8339194c632151c4142b7bac553399f95f6`.
+- PR #221 was merged immediately before this inventory at `d45da8339194c632151c4142b7bac553399f95f6`.
 - No branch was deleted by the post-merge cleanup run observed after PR #221; branch count remained 127 including the temporary Phase 0 branch.
 - The 11 Dependabot PRs remain open and are intentionally not merged or closed based on stale historical checks.
