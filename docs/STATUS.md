@@ -74,7 +74,7 @@
 - Native physical-device QA remains open; CI is not device QA.
 
 ## Session log
-- 2026-12-09 — Merged PR #221, PR #223 (`8342b57e`) and PR #80 (`02ddb492`); issue #222 closed; open state now 6 PRs / 12 issues / 125 branches. Main CI `48206784958`, CodeQL `48206785099`, Docs Sync `147972578168`, Web `48206784954` and Pages `48206784899` passed. Cleanup run `48206784999` failed safely on an already-removed Dependabot branch (zero deletions); 404 guard is in PR #225. Next: merge cleanup fix, refresh six Dependabot PRs and finish orphan audit.
+- 2026-12-09 — Merged PR #221, PR #223 (`8342b57e`) and PR #80 (`02ddb492`); issue #222 closed; open state now 7 PRs / 13 issues / 125 branches. Main CI `48206784958`, CodeQL `48206785099`, Docs Sync `147972578168`, Web `48206784954` and Pages `48206784899` passed. Cleanup run `48206784999` failed safely on an already-removed Dependabot branch (zero deletions); 404 guard is in PR #226. Next: merge cleanup fix, refresh six Dependabot PRs and finish orphan audit.
 
 ## خلاصه اجرایی
 
