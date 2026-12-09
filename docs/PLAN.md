@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main جاری `41531f82b5e9e0d850c722bfb1c42b564686cdc4` پس از PR #239 است. PR #239 پاک‌سازی شاخه‌های Squash-merged را با evidence guard کامل کرد؛ cleanup `48265932429` تعداد ۵۳ حذف / ۸۲ حفظ را گزارش کرد. CI `48265932347` و CodeQL `48265932368` در حال اجرا در آخرین مشاهده بودند. دو PR باز (#236 مستندات و #237 MT5) و ۱۱ Issue باز؛ PR #238 closed-unmerged/superseded است.
+> آخرین بازبینی: 2026-12-09؛ main جاری `41531f82b5e9e0d850c722bfb1c42b564686cdc4` پس از PR #239 است. PR #239 پاک‌سازی شاخه‌های Squash-merged را با evidence guard کامل کرد؛ cleanup `48265932429` با ۵۳ حذف / ۸۲ حفظ PASS شد؛ CI `48265932347` و CodeQL `48265932368` نیز PASS شدند. دو PR باز (#236 مستندات و #237 MT5) و ۱۱ Issue باز؛ PR #238 closed-unmerged/superseded است.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
