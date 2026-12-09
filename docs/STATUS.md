@@ -57,17 +57,17 @@
 - Physical Samsung Galaxy A53 QA: MT5 notification permissions/consent/revoke, real notifications, backup SAF restore, Health Connect, alarms/Doze/reboot, RTL/font scale/TalkBack and performance.
 - GitHub Administration: verify/enable main ruleset and required checks; connector cannot safely alter branch protection settings.
 - Repository profile: set description, homepage and topics from `docs/REPOSITORY_PROFILE.md` in Settings → General; connector cannot update repository metadata.
-- GitHub Pages: deployment run `48206784899` succeeded for main SHA `02ddb492b5944fd80471fd7322352ee1fd568543` and reported the URL above. Open it in a browser to confirm public reachability; the web lookup in this session could not fetch it.
+- GitHub Pages: deployment run `48206784899` succeeded and reported `https://kian-irani.github.io/trader-apk-project/`; browser-level reachability remains owner verification.
 - GitHub Releases: mark `v0.7.0-preview.1` and `v0.26.0-preview.1/.2` as Legacy Hybrid/WebView/PWA, correct the `.2` release-note version typo, and preserve `v0.7.0-preview.2` as Wellness-only unsigned Native Debug preview; release editing is unavailable to this integration.
 - Branch deletion: the connector has no delete-ref action. In **Code → Branches**, verify SHA and absence of an open PR, then delete `maintenance/branch-hygiene-automation` (`e0e4cbfa131b218d9de8ee07ea253e64d81c3cc6`) because PR #184/current main supersedes its unique changes, and `chore/phase0-repository-sync` (`395613ca72262a626d9d5619fe30a369885559de`) because PR #223 is merged. Do not delete `chore/disable-dependabot-automation` or the preserved incompatible dependency branches.
 - Social preview: upload the 1280×640 rendered image from `assets/social-preview.svg` through Settings → General → Social preview; the integration cannot upload it.
 - GitHub Security: verify Dependency Graph, Dependabot alerts/security updates, CodeQL alert state, secret scanning and push protection in Settings → Code security and analysis; alert endpoints are unavailable to this integration.
-- GitHub Issues: create NATIVE-10..15, UX and DOCS/PHASE 0 milestones and attach all active issues; milestone creation is unavailable to this integration.
+- GitHub Issues: create NATIVE-10..15, UX and DOCS/PHASE 0 milestones and attach all 12 active issues using the proposed mapping in `docs/REPO-SETTINGS.md`; milestone creation is unavailable to this integration.
 - GitHub Actions: inspect the last 10 runs for each of the 14 workflows in the Actions UI; the integration only exposes the latest 100 repository-wide runs, not a reliable per-workflow history.
 - Production signing secrets remain owner-controlled; no signing secret is to be committed.
 
 ## Known issues
-- Baseline branch comparisons and dates are complete for all 125 branches; PR #223's SHA-recording cleanup guard is active. Main cleanup run `48205475168` preserved all 125 branches and deleted zero.
+- Baseline branch comparisons and dates are complete for all 127 current branches; PR #223's SHA-recording cleanup guard is active. Latest main cleanup `48257093982` preserved 128 branches and deleted zero (the branch count was re-fetched as 128 after the run).
 - Five refreshed dependency PRs (#228–#232) are tracked by Issue #224; their exact-head checks and compatibility review are in progress.
 - Cleanup run `48206784999` failed safely on HTTP 404 with zero deletions. PR #226 merged the 404 skip and validator guard; main run `48255645436` passed and Issue #225 is closed.
 - Public Pages reachability and GitHub security alert/secret-scanning settings remain owner-verification items; deployment itself succeeded.
