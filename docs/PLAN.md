@@ -92,7 +92,7 @@
   - پذیرش: همه صفحه‌های اصلی و حالت‌های Empty/Loading/Error/Disabled بررسی شوند؛ Screenshotها از Compose واقعی باشند؛ Baseline فقط پس از بازبینی تغییر مورد انتظار ثبت شود؛ Roborazzi روی head نهایی سبز باشد.
 
 - [ ] **UX-01 — تکمیل Design System**
-  - وضعیت سورس: Vazirmatn چهار وزن و Inter Variable bundle شده‌اند؛ مجوزهای SIL OFL 1.1 و مستند `docs/FONTS.md` موجودند. attribution قابل مشاهده داخل برنامه هنوز وجود ندارد.
+  - وضعیت سورس: تم‌های System/Light/Dark/AMOLED و palette true-black پیاده‌سازی شده‌اند؛ `TraderColorContrastTest` نسبت 4.5:1 را برای جفت‌های متنی اصلی در هر palette می‌سنجد. Vazirmatn چهار وزن و Inter Variable bundle شده‌اند؛ مجوزهای SIL OFL 1.1 و مستند `docs/FONTS.md` موجودند. attribution قابل مشاهده داخل برنامه هنوز وجود ندارد و مهاجرت همه Screenها به tokenها ناقص است.
   - پذیرش: Light/Dark/AMOLED، typography فارسی/لاتین، Vazirmatn/Inter، attribution داخل برنامه، spacing/shape/motion، contrast و component gallery در همه صفحه‌های اصلی یکپارچه باشند؛ صفحه‌ای با رنگ/فونت hard-coded خارج از قرارداد باقی نماند.
 
 - [ ] **UX-02 — Registry و Settings**
