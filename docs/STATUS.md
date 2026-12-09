@@ -1,12 +1,12 @@
-> آخرین بازبینی: 2026-12-09؛ PRهای #246 تا #251 در main ادغام شده‌اند. آخرین main SHA: `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd`.
-> PR #251 (آزمون استقلال Life/Wellness از Planner) با تمام exact-head checks موفق ادغام شد؛ PR #251 was squash-merged as `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` on 2026-12-09. Exact-head Android CI, CodeQL, Dependency Review, Documentation Link Check and Artwork checks all passed. Post-merge CI `48305625324` and CodeQL `48305625258` were still running at this snapshot; safe cleanup `48305625353` passed and preserved 74 refs (0 deleted) because the newly merged PR branch tip was not yet present in the exact-SHA inventory.
+> آخرین بازبینی: 2026-12-09؛ PRهای #246 تا #252 در main ادغام شده‌اند. آخرین main SHA: `af48b4f9b01836dfed975332181516c2d27653b2`.
+> PR #252 (همگام‌سازی STATUS/PLAN/Roadmap و inventory شاخه‌ها) با تمام exact-head checks موفق ادغام شد؛ merge SHA: `af48b4f9b01836dfed975332181516c2d27653b2`؛ PR head: `52394294e02cb25e102010b2700fc7affcadcb2b`.
 > Post-merge Android CI `48305625324` و CodeQL `48305625258` روی main SHA `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` هر دو PASS شدند.
-> Cleanup `48305625353` موفق شد؛ ۰ شاخه حذف و ۷۴ ref حفظ شد. شاخه ادغام‌شده PR #251 تا ثبت tip دقیق در snapshot بعدی حفظ می‌شود.
+> Safe cleanup run `48308431941` موفق شد: ۲ شاخه دقیقاً ادغام‌شده (#250 و #251) حذف و ۷۳ شاخه حفظ شدند؛ هیچ شاخه دارای تغییر منحصربه‌فرد حذف نشد.
 > پذیرش فیزیکی Android، Health Connect، MT5 notification listener، RTL/TalkBack و Doze همچنان باز است و با CI جایگزین نشده است.
 > جزئیات فازها در [MASTER_ROADMAP.md](MASTER_ROADMAP.md) و تسک‌ها در [PLAN.md](PLAN.md).
 
 ## Current real state
-- Main: `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd`; PRهای #246 تا #251 ادغام شده‌اند؛ در زمان snapshot هیچ PR باز نبود.
+- Main: `af48b4f9b01836dfed975332181516c2d27653b2`; PRهای #246 تا #252 ادغام شده‌اند؛ در زمان snapshot هیچ PR باز نبود.
 - #251: آزمون Compose برای Sleep/Habits بدون Planner، Study-only و Fitness-only Wellness، و empty state برای Wellness بدون ماژول فعال؛ تمام exact-head checks PASS.
 - #246: Compose regression برای Today تضمین می‌کند ورودی‌های Life، Wellness و Personal در زمان غیرفعال‌بودن Planner همچنان نمایش داده و callback متناظر را اجرا کنند.
 - #248: Registry اصلاح شد؛ Sleep، Habits، Fitness، Study و Personal مستقل از Planner هستند؛ Journal→Trading و Reports→Planner+Trading حفظ شده‌اند.
@@ -14,7 +14,7 @@
 - #251: screen-level regressions استقلال Life و Wellness از Planner اضافه شد؛ هیچ کد production، schema، dependency، permission یا MT5 behavior تغییر نکرد.
 - Exact-head #248: Android CI، CodeQL هر دو زبان، Dependency Review، Documentation Link Check و Artwork PASS؛ post-merge CI `48300532780` و CodeQL `48300532697` PASS.
 - Exact-head #249: Android CI، CodeQL هر دو زبان، Dependency Review، Documentation Link Check و Artwork PASS؛ post-merge CI `48301797829`، CodeQL `48301797881`، Documentation Link Check `48301798080` و cleanup `48301797768` PASS.
-- Safe cleanup: `48299182537` حذف ۱۶ / حفظ ۷۳؛ `48300532638` حذف ۰ / حفظ ۷۴ (snapshot کهنه)؛ `48301797768` حذف ۲ / حفظ ۷۳. دو حذف اخیر فقط شاخه‌های دقیق PR #247/#248 بودند.
+- Safe cleanup: `48308431941` حذف ۲ / حفظ ۷۳؛ فقط شاخه‌های دقیق PR #250 و #251 حذف شدند؛ شاخه‌های واگرا/منحصربه‌فرد حفظ شدند.
 - ۱۱ Issue باز Native UX/Device acceptance: #4، #31، #32، #44، #45، #46، #47، #48، #49، #50، #52؛ موارد فیزیکی به‌عنوان Done ثبت نشده‌اند.
 - MT5 close import automated regressions: ambiguity/safe selection (#237)، breakeven و out-of-order (#242)، hedged explicit position selection (#244) پوشش داده شده‌اند؛ grant/revoke/reconnect/restart و raw-payload privacy QA واقعی باز است.
 - Health Connect، Backup/Restore، permission lifecycle، RTL/font-scale/TalkBack، reminders/Doze و performance به پذیرش روی دستگاه واقعی نیاز دارند؛ CI جایگزین Device QA نیست.
