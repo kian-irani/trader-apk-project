@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main جاری `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc` است. PR #234 تست انتساب فونت Settings را افزود؛ CI `48260111185`، CodeQL `48260111148`، Documentation Link Check `48260111630` و cleanup `48260111092` روی main همگی PASS شدند. Cleanup: ۰ حذف / ۱۳۱ شاخهٔ غیر-main حفظ. Issue #224/#225 بسته؛ snapshot مبنا ۰ PR باز و ۱۱ Issue باز.
+> آخرین بازبینی: 2026-12-09؛ main جاری `97a654cecc08009ca2d74b2af69d7f99824b27a5` پس از PR #235 است. PR #235 حالت Loading و روز بدون فعالیت را در Today اصلاح کرد. Post-merge CI `48262090413` و CodeQL `48262090507` هنگام snapshot در حال اجرا بودند؛ cleanup `48262090587` موفق (۰ حذف / ۱۳۲ حفظ). Issue #224/#225 بسته؛ ۱ PR مستنداتی (#236) و ۱۱ Issue باز.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -81,6 +81,7 @@
   - Post-merge main e78: CI `48259314748`، CodeQL `48259314811` و cleanup `48259314817` PASS؛ cleanup ۰ حذف / ۱۲۹ حفظ.
   - Issue #224 در 2026-12-09 با reason=completed بسته شد؛ بدنه‌اش برای تمایز #230 closed-unmerged از #233 merged تصحیح شد. فایل `.github/dependabot.yml` دست‌نخورده باقی مانده و schedule هفتگی آن تا تصمیم مالک فعال است.
   - Latest baseline بعدی: PR #234 با head `3a2d51013b3080459d63b9f28ca67df9f96a284b` و merge SHA `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc` تست Compose attribution فونت Settings را اضافه کرد؛ هر پنج exact-head checks موفق شدند. Post-merge CI `48260111185`، CodeQL `48260111148`، Docs `48260111630` و cleanup `48260111092` همگی PASS.
+  - Latest baseline: PR #235 با head `ae1cc7bd6c20d9c8c05e43840344505dad78ea6e` و merge SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5`؛ پنج exact-head checks PASS شدند. CI `48261318890` شامل تست Compose، lint، Room schema و Debug APK، CodeQL `48261318521`، Docs `48261318686`، Dependency Review `48261318557` و Artwork `48261318977` همگی موفق‌اند.
   - وضعیت snapshot: صفر PR باز و ۱۱ Issue باز؛ dependency refresh دیگری در صف PR نیست.
 
 
@@ -203,7 +204,7 @@
 
 ## 5. GitHub Issue tracker alignment
 
-Issueهای باز Native و UX در مسیر اصلی محصول باقی مانده‌اند؛ inventory زندهٔ 2026-12-09 شامل ۱۱ Issue باز و صفر PR باز در main SHA `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc` است.
+Issueهای باز Native و UX در مسیر اصلی محصول باقی مانده‌اند؛ inventory زندهٔ 2026-12-09 شامل ۱۱ Issue باز و یک PR باز مستنداتی (#236) در main SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5` است.
 
 | Issue | دامنه جاری |
 |---|---|
@@ -234,11 +235,12 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 - #233 — `actions/setup-java@v6` در ۸ workflow؛ merge SHA `07d7846775a28ac54f2530c4e3ea794b664e27b9`.
 - #232 — `actions/github-script@v9`؛ merge SHA `e78a93963db4f48bbd67ab9bf96a2a66b825c3a0`.
 - #234 — Settings bundled-font attribution Compose regression؛ merge SHA `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc`.
+- #235 — Today loading / explicit empty-state Compose regressions؛ merge SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5`.
 - #226 — 404-safe cleanup race fix؛ merged؛ post-merge cleanup سبز است و Issue #225 بسته شد.
 - #223، #221، #220، #219 و workstreamهای Native قبلی نیز طبق تاریخچهٔ main ادغام شده‌اند.
 
 ### باز
-- در snapshot روی main `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc`: **هیچ PR بازی وجود ندارد**.
+- PR #236 — docs reconciliation/reference audit؛ تنها PR باز، تغییرات documentation-only، لینک‌چک و CI روی head نهایی باید PASS باشد.
 - #230 و #227 closed-unmerged هستند؛ به‌روزرسانی‌های جایگزین #233 و #232 ادغام شده‌اند.
 - #79، #85، #87 و #88 closed-incompatible هستند؛ branch tipهای آن‌ها به‌عنوان سابقه حفظ شده‌اند.
 - باز بودن Issueهای Native به معنی PR قابل ادغام نیست؛ UX و Device QA در Issueهای #4، #31، #32، #44–#50 و #52 ادامه دارند.
@@ -281,7 +283,7 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 
 ## 10. Handoff
 
-- نقطه شروع: [STATUS.md](STATUS.md)، main SHA `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc` و Actions همان SHA.
-- Dependency refresh (#228/#229/#231/#232/#233)، cleanup race (#226) و Settings font attribution regression (#234) روی main هستند؛ Issueهای #224 و #225 بسته شده‌اند.
-- گام بعد: P0.5 semantic orphan/reference graph و current branch inventory را کامل کن؛ سپس UX acceptance و Device QA واقعی برای MT5، Backup/Restore، Health Connect، reminders و Accessibility.
+- نقطه شروع: [STATUS.md](STATUS.md)، main SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5` و Actions همان SHA.
+- Dependency refresh (#228/#229/#231/#232/#233)، cleanup race (#226)، Settings font attribution regression (#234) و Today Loading/Empty-state fix (#235) روی main هستند؛ Issueهای #224 و #225 بسته شده‌اند.
+- PR #236 آخرین reconciliation اسنادی است؛ پس از Merge آن، گام محصولی بعدی P0.5 semantic orphan/reference graph، UX acceptance و Device QA واقعی برای MT5، Backup/Restore، Health Connect، reminders و Accessibility است.
 - نیاز به مالک: فعال‌سازی Branch protection، ایجاد/انتساب milestones، بررسی امنیت و انجام تست‌های فیزیکی Android/MT5/Backup/Health Connect.
