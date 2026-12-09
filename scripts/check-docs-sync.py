@@ -118,6 +118,7 @@ if not re.search(r"^##\s+Unreleased\b", changelog, re.MULTILINE):
     errors.append("CHANGELOG.md must start its change history with an Unreleased section")
 
 # Donation address is a protected value: all public copies must match exactly.
+CODE_FENCE = re.compile(r"(?ms)^\s*\x60{3}.*?^\s*\x60{3}")
 wallet_pattern = re.compile(r"\bT[A-Za-z0-9]{33}\b")
 wallet_files = ["README.md", "README.fa.md", "docs/community/DONATE.md"]
 wallets = {}
