@@ -222,6 +222,31 @@ class PlannerScreensTest {
     }
 
     @Test
+    fun todayDashboardShowsAnExplicitEmptyStateWhenNoTasksAreScheduled() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                TodayScreen(
+                    tasks = emptyList(),
+                    statuses = emptyList(),
+                    date = date,
+                    localeTag = "fa-IR",
+                    currentMinuteOfDay = 500,
+                    onOpenPlanner = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("هنوز فعالیتی برای امروز برنامه‌ریزی نشده است.").assertIsDisplayed()
+        composeRule.onNodeWithText("برای ساختن برنامه روزانه، یک فعالیت اضافه کنید.").assertIsDisplayed()
+        composeRule.onNodeWithTag("today_open_planner").performScrollTo().assertIsDisplayed()
+        assertEquals(0, composeRule.onAllNodesWithTag("today_progress").fetchSemanticsNodes().size)
+        assertEquals(
+            0,
+            composeRule.onAllNodesWithText("برای ادامه روز فعالیت باقی نمانده است.").fetchSemanticsNodes().size,
+        )
+    }
+
+    @Test
     fun todayDashboardShowsActualDailyProgress() {
         val task = sampleTask()
         composeRule.setContent {
