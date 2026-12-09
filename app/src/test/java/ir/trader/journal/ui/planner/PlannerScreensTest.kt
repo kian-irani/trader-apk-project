@@ -265,4 +265,45 @@ class PlannerScreensTest {
         composeRule.onNodeWithTag("today_progress").fetchSemanticsNode()
         composeRule.onNodeWithText("مطالعه").fetchSemanticsNode()
     }
+
+    @Test
+    fun todayDashboardShowsOnlyEnabledLifeWellnessAndPersonalEntryPoints() {
+        var lifeOpened = false
+        var wellnessOpened = false
+        var personalOpened = false
+        composeRule.setContent {
+            TraderJournalTheme {
+                TodayScreen(
+                    tasks = emptyList(),
+                    statuses = emptyList(),
+                    date = date,
+                    localeTag = "fa-IR",
+                    currentMinuteOfDay = 500,
+                    onOpenPlanner = {},
+                    onOpenLife = { lifeOpened = true },
+                    onOpenWellness = { wellnessOpened = true },
+                    onOpenPersonal = { personalOpened = true },
+                    plannerEnabled = false,
+                    showLifeEntry = true,
+                    lifeEntryLabel = "خواب و عادت‌ها",
+                    showWellnessEntry = true,
+                    wellnessEntryLabel = "ورزش، آب و تغذیه",
+                    showPersonalEntry = true,
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("ماژول برنامه‌ریزی غیرفعال است؛ برای فعال‌سازی دوباره به تنظیمات بروید.")
+            .assertIsDisplayed()
+        assertEquals(0, composeRule.onAllNodesWithTag("today_open_planner").fetchSemanticsNodes().size)
+        composeRule.onNodeWithText("خواب و عادت‌ها").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.onNodeWithText("ورزش، آب و تغذیه").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.onNodeWithText("رویدادها، درآمد و هزینه").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.runOnIdle {
+            assertEquals(true, lifeOpened)
+            assertEquals(true, wellnessOpened)
+            assertEquals(true, personalOpened)
+        }
+    }
+
 }
