@@ -91,7 +91,7 @@
 | T — Other platforms | Post-release; owner approval required | Multiplatform ADR، Windows/macOS و iOS؛ owner-only dependencies |
 | U — Deferred ideas | Deferred; individual ADR required | sharing، billing، broker connectors، OCR، Wear OS و permissionهای پرریسک |
 
-این جدول برنامه را نشان می‌دهد، نه پیاده‌سازی موجود. فازهای Q–U در Native offline build فعلی اجرا نمی‌شوند و فقط پس از Governance gate و approval کتبی مالک قابل شروع‌اند.
+این جدول برنامه را نشان می‌دهد، نه پیاده‌سازی موجود. فازهای Q–U در Native offline build فعلی اجرا نمی‌شوند و فقط پس از Governance gate و approval کتبی مالک قابل شروع‌اند. تصمیم پیشنهادی در [ADR Connected features after release](ADR-CONNECTED-FEATURES-AFTER-RELEASE.md) با وضعیت Proposed ثبت شده است.
 
 ## خارج از Scope
 
