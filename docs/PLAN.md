@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ PRهای #255 تا #257 ادغام شده‌اند؛ آخرین merge SHA برابر `a180805f0c787c87494eff6e4d01ba4e550835b1` است. PR #257 تمام ۹ exact-head check را PASS کرد؛ post-merge main checks برای همین SHA باید جداگانه تأیید شوند.
+> آخرین بازبینی: 2026-12-09؛ PRهای #255 تا #259 ادغام شده‌اند؛ آخرین merge SHA برابر `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c` است. PRهای #258 و #259 تمام exact-head checks را PASS کردند؛ post-merge main CI/CodeQL برای merge جدید در حال اجراست.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -33,7 +33,7 @@
 | NATIVE-10 | Implemented; physical QA open | MT5 listener، consent دوگانه، bounded Room inbox و review/import؛ close ambiguity/breakeven/order/stale/hedged regressions در #237/#242/#244 |
 | NATIVE-11 | Implemented; physical QA open | encrypted Room/DataStore backup، SAF و crash recovery؛ پذیرش واقعی دستگاه باز |
 | NATIVE-12 | Integrated; correctness/UX open | گزارش‌های Trading/Life/Wellness/Finance ادغام شده‌اند؛ صحت و edge caseها باز |
-| NATIVE-13 + UX-00…07 | Partial | PR #256 توکن‌های spacing را در دو صفحه مهاجرت داد؛ PR #257 آزمون 1.3x Today/Trading را افزود؛ migration تمام screenها، localization، TalkBack و performance/device QA باز |
+| NATIVE-13 + UX-00…07 | Partial | PR #256 توکن‌های spacing را در دو صفحه مهاجرت داد؛ PR #257 آزمون 1.3x Today/Trading و PR #258 assert صریح RTL را افزودند؛ PR #259 رضایت دو مرحله‌ای MT5 را regression-test کرد؛ migration تمام screenها، localization، TalkBack و performance/device QA باز |
 | NATIVE-14 | Runtime boundary complete; final audit open | WebView Activity/JS bridge از Runtime حذف شده؛ dependency/artifact و device smoke باز |
 | NATIVE-15 | Blocked | RC کامل تا عبور از تمام کیفیت‌سنجی‌ها و Device QA مجاز نیست |
 
@@ -91,6 +91,10 @@
 
 
 ### P0 — تجربه و قابلیت‌های Native
+
+- [x] **NATIVE-10.10 — MT5 consent gate regression (PR #259)**: برای سوییچ رضایت یک test tag پایدار اضافه شد؛ تست Compose غیرفعال‌بودن Android Notification Access تا opt-in داخل برنامه و persistence رضایت هنگام Save را بررسی می‌کند. تمام ۹ exact-head check از جمله Android unit tests/lint/Debug APK و CodeQL موفق شدند؛ merge SHA `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c`. این تست جایگزین grant/revoke و listener lifecycle QA روی دستگاه نیست.
+
+- [x] **UX-09 — Explicit RTL assertion at 1.3x for Today and Trading (PR #258)**: تست‌های font scale 1.3x جهت RTL را صریحاً set و assert می‌کنند؛ merge SHA `cf62a74de8f76a95efa1aa1b00ffeedcdb6fa23e`. پوشش فقط Today و Trading است.
 
 - [x] **UX-08 — Font scale 1.3x regression for Today and Trading (PR #257)**: تست‌های Compose/Robolectric در font scale برابر 1.3x با RTL فارسی، خلاصه/محتوای اصلی و دسترسی به اقدام اصلی افزوده شدند. Android Debug + Room schema، lint، CodeQL هر دو زبان، Documentation sync، Dependency Review، render و local-links روی exact head `691f3d181b009bce5c1781ff65591a0fe6bbc0e1` موفق؛ PR با merge SHA `a180805f0c787c87494eff6e4d01ba4e550835b1` ادغام شد. این پوشش فقط دو مقصد Today و Trading را تأیید می‌کند و جایگزین Device QA یا آزمون تمام صفحات نیست.
 
@@ -233,6 +237,8 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 ## 6. PRهای باز و تصمیم جاری
 
 ### ادغام‌شده
+- #258 — Explicit RTL direction regression at 1.3x for Today and Trading؛ merge SHA `cf62a74de8f76a95efa1aa1b00ffeedcdb6fa23e`؛ exact-head checks PASS.
+- #259 — MT5 dual-consent gate Settings regression؛ merge SHA `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c`؛ exact-head Android/CodeQL and all other checks PASS.
 - #178 — Trading RTL/Font Scale regression؛ ادغام‌شده.
 - #181 — Native Debug Preview publisher hardening؛ ادغام‌شده.
 - #182 — Native product/repository documentation audit؛ ادغام‌شده.
@@ -290,5 +296,5 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 ## 10. Handoff
 
 - نقطه شروع: [STATUS.md](STATUS.md) و آخرین main/PR/Actions.
-- DOC-01 تا DOC-04 تکمیل شده‌اند؛ QA-01 در PR #178 و CI-01 در PR #181 تکمیل شده‌اند. NATIVE-09.5 در PR #183، Branch cleanup در PR #184، اصلاح صف Pending در PR #186، Health Connect provenance در PR #201، محافظت از نوع/حجم Close در PR #209، DEAL-only open import در PR #212، تطبیق حساب MT5 در PR #214 و پنهان‌سازی گزینه‌های import برای ORDER در PR #216 روی main ادغام شده‌اند. گام بعد: تکمیل معنای matcher برای چند پوزیشن/معاملات دستی و تصمیم طراحی partial close، سپس Device QA برای MT5، Backup/Restore، Health Connect و Workstreamهای UX.
+- DOC-01 تا DOC-04 تکمیل شده‌اند؛ QA-01 در PR #178 و CI-01 در PR #181 تکمیل شده‌اند. NATIVE-09.5 در PR #183، Branch cleanup در PR #184، اصلاح صف Pending در PR #186، Health Connect provenance در PR #201، محافظت از نوع/حجم Close در PR #209، DEAL-only open import در PR #212، تطبیق حساب MT5 در PR #214 و پنهان‌سازی گزینه‌های import برای ORDER در PR #216 روی main ادغام شده‌اند. گام بعد: تکمیل معنای matcher برای چند پوزیشن/معاملات دستی و تصمیم طراحی partial close، سپس Device QA برای MT5 (از جمله grant/revoke دو Gate)، Backup/Restore، Health Connect و Workstreamهای UX.
 - نیاز به مالک: فعال‌سازی Branch protection و انجام تست‌های فیزیکی Android/MT5/Backup.
