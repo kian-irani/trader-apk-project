@@ -67,17 +67,26 @@ def main():
         remote = run(["git", "ls-remote", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}"]).stdout
         remote_lines = [line.split()[0] for line in remote.splitlines() if line.strip()]
         if remote_lines:
-            peeled = remote_lines[-1]
-            if peeled != sha:
-                print(f"KEEP tag collision (remote archive tag does not point to current tip): {name}"); continue
+            # Annotated tags have both a tag-object ref and a peeled commit ref.
+            if len(remote_lines) != 2 or remote_lines[-1] != sha or remote_lines[0] == remote_lines[-1]:
+                print(f"KEEP tag collision/non-annotated archive tag: {name}"); continue
         print(f"{'ARCHIVE+DELETE' if args.apply else 'WOULD ARCHIVE+DELETE'} diverged: {name} -> {tag} ({sha})")
         if args.apply:
             if not remote_lines:
-                run(["git", "tag", "-a", tag, sha, "-m", f"Archived branch {name} before one-time cleanup"])
+                local_tag = run(["git", "rev-parse", "--verify", f"refs/tags/{tag}^{{}}"], check=False)
+                if local_tag.returncode == 0:
+                    if local_tag.stdout.strip() != sha:
+                        print(f"KEEP local tag collision: {name}"); continue
+                    tag_object = run(["git", "cat-file", "-t", f"refs/tags/{tag}"]).stdout.strip()
+                    if tag_object != "tag":
+                        print(f"KEEP local tag is not annotated: {name}"); continue
+                else:
+                    run(["git", "tag", "-a", tag, sha, "-m", f"Archived branch {name} before one-time cleanup"])
                 run(["git", "push", "origin", f"refs/tags/{tag}"])
-                verify = run(["git", "ls-remote", "origin", f"refs/tags/{tag}^{{}}"]).stdout.split()
-                if not verify or verify[0] != sha:
-                    raise RuntimeError(f"archive tag verification failed; branch retained: {name}")
+                verify = run(["git", "ls-remote", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}"]).stdout
+                verified_lines = [line.split()[0] for line in verify.splitlines() if line.strip()]
+                if len(verified_lines) != 2 or verified_lines[-1] != sha or verified_lines[0] == verified_lines[-1]:
+                    raise RuntimeError(f"annotated archive tag verification failed; branch retained: {name}")
             run(["gh", "api", "--method", "DELETE",
                  f"repos/{REPO}/git/refs/heads/{quote(name, safe='')}"])
     print("Finished. Refs not in the checked-in manifest were not touched.")
