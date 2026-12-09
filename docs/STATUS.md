@@ -1,6 +1,6 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-> آخرین بازبینی: 2026-12-09؛ PRهای #241 و #242 ادغام شدند؛ آخرین main `57822fcafa7e8f222178ace32770bdfbcd0c8efd` است. PR #236 به‌عنوان قدیمی و جایگزین‌شده بسته شد؛ PR #243 مستنداتِ مبتنی بر main جاری را اعتبارسنجی می‌کند؛ ۱۱ Issue پذیرش Native/UX/device همچنان بازند.
+> آخرین بازبینی: 2026-12-09؛ PRهای #241 تا #244 ادغام شدند؛ آخرین main `b8b6656c07a8b77368e2861fe35473abfa1f787f` است. Issue #49 با پوشش خودکار close edge cases به‌روزرسانی شد؛ آزمون‌های واقعی MT5 و سایر پذیرش‌های Native روی دستگاه همچنان بازند.
 > مخزن: `kian-irani/trader-apk-project` · شاخه اصلی: `main`  
 > آخرین SHA کد Native با تمام Checkهای exact-head موفق: `a0ff38ac88bc0585f98163ca80377654e91765a9` (PR #219؛ merge SHA `32938b8938373530016a21cea237380b87365cca`). PR #220 نیز با head `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4` و merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` exact-head و post-merge CI/CodeQL را PASS کرده است.
 > **تأیید پس از ادغام:** PR #219 با squash merge SHA `32938b8938373530016a21cea237380b87365cca` ادغام شد؛ head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9`. تست Dialog ناپایدار با domain policy خالص و تست ماتریسی جایگزین شد. تمام Checkهای exact-head موفق شدند (CI `48197086138`، CodeQL `48197086061`، Docs `48197086117`، Dependency Review `48197086126`، Artwork `48197086120`). Android tests: ۲۳۳ اجرا، صفر شکست، یک skipped؛ هر دو تست جدید policy پاس شدند. Post-merge Android CI `48197569461`، CodeQL هر دو زبان `48197569460` و Safe cleanup `48197569529` همگی PASS شدند؛ PR #219 روی main کامل تأیید شد.
@@ -8,16 +8,14 @@
 
 
 ## Current real state
-- Main: `57822fcafa7e8f222178ace32770bdfbcd0c8efd` (PR #241 docs CI batching and PR #242 MT5 zero-profit/out-of-order regressions merged).
-- Open pull requests: 1 (fresh-main docs PR #243); open issues excluding PRs: 11 (Native UX/device acceptance); last safe-cleanup snapshot: 85 refs preserved / 0 deleted in run `48280811167`, before PR #243's branch was created; tags: 4; releases: 4; workflows: 14.
+- Main: `b8b6656c07a8b77368e2861fe35473abfa1f787f` (PR #244 hedged MT5 explicit-close regression merged; PR #243 docs sync and PR #242 close-event regressions are already on main).
+- Open pull requests: none known immediately after PR #244 merge; open issues: 11 Native UX/device acceptance items.
+- PR #244 exact-head checks: all nine passed, including Android Debug + Room schema, CodeQL Java/Kotlin and JavaScript/TypeScript, documentation sync/link validation, dependency review, legacy/workflow lint and artwork render.
+- Post-merge main CI `48285424071`, CodeQL `48285424121` and safe cleanup `48285424077` all completed successfully on `b8b6656c07a8b77368e2861fe35473abfa1f787f`.
+- Safe cleanup previously completed on the pre-#244 main with 0 deleted / 85 preserved (`48280811167`); no unsafe branch deletion is authorized.
 - Native stack remains Kotlin/Jetpack Compose/Room/DataStore; WebView/HTML/JS is frozen Legacy and excluded from Android runtime.
-- Latest published Native preview: `v0.7.0-preview.2` — unsigned Debug APK, Wellness-only, source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`, workflow `47782662244`, APK SHA-256 `52e33ab771509de463b76cadb2e3ed4695cd0aa33d9c0410a29cdd23ea042185`. This is a limited test preview, not production-signed, not Play Store, and does not imply physical-device QA.
-- `v0.7.0-preview.1` and `v0.26.0-preview.1/.2` are historical Hybrid/WebView/PWA previews; release notes need owner-side legacy labels and one version-heading correction.
-- Main checks on `02ddb492b5944fd80471fd7322352ee1fd568543`: CI `48206784958` PASS, CodeQL `48206785099` PASS, Web validation `48206784954` PASS, Pages deployment `48206784899` PASS, docs-sync subjob `147972578168` PASS. Latest link check remains `48205475114` on the preceding main; cleanup run `48206784999` failed safely on a missing-branch 404 (zero deletions).
-- PR #223 merged at `8342b57e420c55077088b0f1cccffacd81d55b`; final source branch tip `395613ca72262a626d9d5619fe30a369885559de` is recorded for owner-side cleanup.
-- PR #80 merged at `02ddb492b5944fd80471fd7322352ee1fd568543`; exact head `542d8200300a8d635094e32f7ac8c195eb275c50` passed all six checks and its branch was auto-deleted.
-- Issue #224 tracks the remaining six Dependabot PRs (#78, #81–#84, #86); each open PR links to #224 and has the `dependencies` label. Issue #225 tracks PR #226's cleanup race fix.
-- The current native product milestones NATIVE-10..12 are implemented with physical QA/correctness acceptance open; NATIVE-13..15 and UX acceptance remain incomplete as detailed below.
+- MT5 automated close-import coverage now includes partial-close rejection, breakeven close, stale out-of-order rejection and hedged-account explicit selection. Physical listener lifecycle, consent grant/revoke, force-stop/restart, supported notification variants and raw-payload leakage checks remain open.
+- Physical-device QA for Health Connect, backup/restore, permission lifecycle, RTL/font-scale/TalkBack, alarms/Doze and performance remains owner-side; automated CI is not device QA.
 
 ## Prioritized micro-task backlog
 - [x] P0.1 — Complete baseline inventory for all 125 current branches: tip SHA, last-commit date, ahead/behind and aggregate diff stats recorded in `docs/SYNC_REPORT.md`; post-merge cleanup verified 125 preserved / 0 deleted.
