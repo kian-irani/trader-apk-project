@@ -98,14 +98,14 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `fix/health-connect-import-idempotency` | `fd850a51967e155554093bef98ba233fad4870d3` | 2026-12-08T16:24:19Z; diverged, ahead 6/behind 19; 6 files (+52/-10); preserve pending PR/unique-content review |
 | `fix/mt5-close-candidate-eligibility` | `a0ff38ac88bc0585f98163ca80377654e91765a9` | 2026-12-09T00:33:24Z; diverged, ahead 17/behind 3; 5 files (+145/-10); preserve pending PR/unique-content review |
 | `fix/mt5-close-candidate-filter` | `8e75970ac3d72666def1b48925b573d6c2869553` | 2026-12-08T22:18:55Z; diverged, ahead 8/behind 3; 4 files (+118/-9); preserve pending PR/unique-content review |
-| `fix/mt5-close-confirmation-context` | `b8f1c4ad1e091ca6cc6b96f0b0ad1bf72ee39b73` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `fix/mt5-order-actions-ui` | `ce2f3fbfc9dea7361b414ff653437980eeb7e8d8` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `fix/mt5-order-actions-ui-main` | `93d6cf6db98b7da5f0b7e6a06261146a8a5fe38a` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `fix/mt5-persistent-dedupe-2026-12-06` | `bc49271db8e0ee6ef1b98c7729f18c6c256116f3` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `fix/mt5-reject-order-as-close` | `98308d4edfa3ff6688f19dd4f69d0ae970080904` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `fix/mt5-require-deal-for-open-import` | `301a62d906ecf4e9298023dd96acf299d80b5ad3` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `fix/native-mt5-queue-capacity-20261208` | `58f4ac7111e9bdee25feb59c58a74200cfb71c16` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `fix/pages-first-time-setup` | `95f5d5a809e5cba5c3fbc7fb1b6eb67f5a300eb9` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `fix/mt5-close-confirmation-context` | `b8f1c4ad1e091ca6cc6b96f0b0ad1bf72ee39b73` | 2026-12-08T20:24:05Z; diverged, ahead 1/behind 7; 1 files (+16/-4); preserve pending PR/unique-content review |
+| `fix/mt5-order-actions-ui` | `ce2f3fbfc9dea7361b414ff653437980eeb7e8d8` | 2026-12-08T21:35:41Z; diverged, ahead 10/behind 6; 6 files (+107/-30); preserve pending PR/unique-content review |
+| `fix/mt5-order-actions-ui-main` | `93d6cf6db98b7da5f0b7e6a06261146a8a5fe38a` | 2026-12-08T21:41:00Z; diverged, ahead 3/behind 5; 2 files (+48/-2); preserve pending PR/unique-content review |
+| `fix/mt5-persistent-dedupe-2026-12-06` | `bc49271db8e0ee6ef1b98c7729f18c6c256116f3` | 2026-12-06T11:58:18Z; diverged, ahead 225/behind 127; 51 files (+5727/-242); preserve pending PR/unique-content review |
+| `fix/mt5-reject-order-as-close` | `98308d4edfa3ff6688f19dd4f69d0ae970080904` | 2026-12-08T19:01:56Z; diverged, ahead 4/behind 10; 2 files (+58/-4); preserve pending PR/unique-content review |
+| `fix/mt5-require-deal-for-open-import` | `301a62d906ecf4e9298023dd96acf299d80b5ad3` | 2026-12-08T20:06:22Z; diverged, ahead 2/behind 9; 2 files (+18/-0); preserve pending PR/unique-content review |
+| `fix/native-mt5-queue-capacity-20261208` | `58f4ac7111e9bdee25feb59c58a74200cfb71c16` | 2026-12-08T14:03:10Z; diverged, ahead 25/behind 36; 15 files (+430/-65); preserve pending PR/unique-content review |
+| `fix/pages-first-time-setup` | `95f5d5a809e5cba5c3fbc7fb1b6eb67f5a300eb9` | 2026-12-05T23:15:30Z; diverged, ahead 3/behind 134; 3 files (+30/-2); preserve pending PR/unique-content review |
 | `fix/room-schema-snapshot-gate` | `595a28778fdc32a304fe3d0159ad7214044d9fb8` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `fix/ux01-amoled-baseline` | `454d00b4cbbb4b2e874e8a718a04c024105b4d2d` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `fix/ux-07-locale-layout-direction` | `5b1eff86dbfe73eae00bb3a46cab60efd0e1cf87` | Preserve; compare ahead/behind, diff and commit date before any action |
