@@ -33,7 +33,7 @@ jobs:
             echo "::warning::Dependency Review skipped (HTTP $status). Enable Dependency Graph under repository Settings → Security & analysis to activate this check."
           fi
       - uses: actions/checkout@v5
-      - uses: actions/dependency-review-action@v4
+      - uses: actions/dependency-review-action@v5
         if: steps.graph.outputs.enabled == 'true'
         with:
           fail-on-severity: high
