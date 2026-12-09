@@ -6,7 +6,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.ui.theme.TraderJournalTheme
@@ -117,6 +119,45 @@ class TradingReportsScreenTest {
         compose.onNodeWithText("نتیجهٔ ثبت‌شده بدون کد ارز: 1").fetchSemanticsNode()
         compose.onNodeWithText("سود ناخالص: — ارز نامشخص", substring = true).fetchSemanticsNode()
         compose.onNodeWithText("حداکثر افت سرمایه مطلق").fetchSemanticsNode()
+    }
+
+
+    @Test
+    fun periodFiltersScopeTradesByTheirCloseTimeAndAllShowsFullHistory() {
+        val now = System.currentTimeMillis()
+        val trades = listOf(
+            TradeRecord(
+                id = "older-than-week", symbol = "XAUUSD", direction = TradeDirection.BUY,
+                entryPrice = 2_000.0, exitPrice = 2_010.0,
+                openedAtEpochMillis = now - 11L * 24L * 60L * 60L * 1000L,
+                closedAtEpochMillis = now - 10L * 24L * 60L * 60L * 1000L,
+                profitLoss = 200.0, accountAlias = "Period Test", profitCurrencyCode = "USD",
+            ),
+            TradeRecord(
+                id = "within-week", symbol = "EURUSD", direction = TradeDirection.SELL,
+                entryPrice = 1.1, exitPrice = 1.09,
+                openedAtEpochMillis = now - 3L * 24L * 60L * 60L * 1000L,
+                closedAtEpochMillis = now - 2L * 24L * 60L * 60L * 1000L,
+                profitLoss = 100.0, accountAlias = "Period Test", profitCurrencyCode = "USD",
+            ),
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(trades = trades, timezoneId = "Asia/Tehran", isLoading = false)
+            }
+        }
+
+        compose.onNodeWithText("۷ روز").performClick()
+        compose.onNodeWithTag("trading_reports_list")
+            .performScrollToNode(hasTestTag("report_net_within-week"))
+        compose.onNodeWithTag("report_net_within-week").assertTextContains("100 USD")
+
+        compose.onNodeWithTag("trading_reports_list")
+            .performScrollToNode(hasText("همه"))
+        compose.onNodeWithText("همه").performClick()
+        compose.onNodeWithTag("trading_reports_list")
+            .performScrollToNode(hasTestTag("report_net_older-than-week"))
+        compose.onNodeWithTag("report_net_older-than-week").assertTextContains("300 USD")
     }
 
     @Test
