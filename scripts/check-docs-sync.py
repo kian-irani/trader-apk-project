@@ -2,6 +2,7 @@
 """Fail CI when repository documentation drifts from its declared sources of truth."""
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
@@ -138,7 +139,10 @@ link_check = subprocess.run(
 if link_check.returncode:
     errors.append("relative link validation failed: " + (link_check.stdout + link_check.stderr).strip())
 
-# In CI, verify every explicit PR reference and full commit SHA in current governance docs exists.
+# In CI, verify every explicit PR reference and full commit SHA in current governance docs.
+# Batch lookups through GitHub GraphQL instead of issuing one REST request per reference.
+# The old per-reference REST loop exhausted the GitHub App installation rate limit on
+# the repository's historical-but-valid PR/SHA corpus and falsely reported references missing.
 repo = os.environ.get("GITHUB_REPOSITORY", "kian-irani/trader-apk-project")
 token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
 gh_env = os.environ.copy()
@@ -154,22 +158,60 @@ if token and subprocess.run(["gh", "--version"], capture_output=True).returncode
         and path not in {"docs/SYNC_REPORT.md", "docs/REPO_MAP.md"}
     ]
     corpus = "\n".join(CODE_FENCE.sub("", read(path)) for path in docs)
-    pr_numbers = sorted(set(re.findall(r"\bPR\s*#(\d+)\b", corpus)))
+    pr_numbers = sorted(set(re.findall(r"\bPR\s*#(\d+)\b", corpus)), key=int)
     shas = sorted(set(re.findall(r"\b[0-9a-f]{40}\b", corpus, re.IGNORECASE)))
+
+    owner, repository_name = repo.split("/", 1)
+    fields: list[tuple[str, str, str]] = []
     for number in pr_numbers:
-        result = subprocess.run(["gh", "api", f"repos/{repo}/pulls/{number}"],
-                                cwd=ROOT, env=gh_env, stdout=subprocess.DEVNULL,
-                                stderr=subprocess.PIPE, text=True)
+        alias = f"pr_{number}"
+        fields.append((alias, f"{alias}: pullRequest(number: {int(number)}) {{ number }}", f"PR #{number}"))
+    for index, sha in enumerate(shas):
+        alias = f"commit_{index}"
+        fields.append((alias, f"{alias}: object(expression: {json.dumps(sha)}) {{ oid }}", f"commit SHA {sha}"))
+
+    batch_size = 40
+    for offset in range(0, len(fields), batch_size):
+        batch = fields[offset:offset + batch_size]
+        selections = " ".join(field[1] for field in batch)
+        query = (
+            "query { repository("
+            f"owner: {json.dumps(owner)}, name: {json.dumps(repository_name)}"
+            f") {{ {selections} }} }}"
+        )
+        result = subprocess.run(
+            ["gh", "api", "graphql", "-f", f"query={query}"],
+            cwd=ROOT, env=gh_env, capture_output=True, text=True,
+        )
         if result.returncode:
-            errors.append(f"referenced PR #{number} does not exist or is inaccessible")
-    for sha in shas:
-        result = subprocess.run(["gh", "api", f"repos/{repo}/commits/{sha}"],
-                                cwd=ROOT, env=gh_env, stdout=subprocess.DEVNULL,
-                                stderr=subprocess.PIPE, text=True)
-        if result.returncode:
-            errors.append(f"referenced commit SHA {sha} does not exist or is inaccessible")
+            detail = (result.stderr or result.stdout).strip().splitlines()
+            errors.append(
+                "GitHub GraphQL reference validation failed for batch "
+                f"{offset // batch_size + 1}: " + (detail[-1] if detail else "unknown API error")
+            )
+            continue
+        try:
+            payload = json.loads(result.stdout)
+        except json.JSONDecodeError as exc:
+            errors.append(f"GitHub GraphQL reference validation returned invalid JSON: {exc}")
+            continue
+        if payload.get("errors"):
+            messages = "; ".join(
+                str(item.get("message", "unknown GraphQL error"))
+                for item in payload["errors"]
+            )
+            errors.append(f"GitHub GraphQL reference validation failed: {messages}")
+            continue
+        repository = (payload.get("data") or {}).get("repository")
+        if repository is None:
+            errors.append("GitHub GraphQL reference validation returned no repository object")
+            continue
+        for alias, _, label in batch:
+            if repository.get(alias) is None:
+                errors.append(f"referenced {label} does not exist or is inaccessible")
 else:
     warnings.append("GitHub PR/SHA existence checks skipped outside authenticated GitHub Actions")
+
 
 if warnings:
     print("\n".join(f"WARNING: {item}" for item in warnings))
