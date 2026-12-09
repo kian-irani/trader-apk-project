@@ -1,8 +1,8 @@
 # Repository file map
 
 Inventory snapshot: 2026-12-09
-Current main SHA: `02ddb492b5944fd80471fd7322352ee1fd568543`
-Inventory snapshot: main after PR #223 merge; the path set is verified against this commit.
+Current main SHA: `97a654cecc08009ca2d74b2af69d7f99824b27a5`
+Inventory snapshot: main after PR #235 merge; PR #234 and PR #235 modified existing source/test files without adding or deleting paths. Tree counts below remain 431 entries / 333 blobs / 98 directories; a complete 132-branch reference audit remains in SYNC_REPORT.
 Recursive Git tree: 431 entries, 333 tracked blobs and 98 directories.
 
 ## Inventory summary
