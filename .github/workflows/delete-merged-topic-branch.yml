@@ -66,13 +66,35 @@ jobs:
                 continue;
               }
 
+              // Governance guard: never delete a branch unless its exact tip SHA
+              // is already preserved in the committed Phase 0 inventory on main.
+              let inventory;
+              try {
+                inventory = await github.rest.repos.getContent({
+                  owner,
+                  repo,
+                  path: 'docs/SYNC_REPORT.md',
+                  ref: 'main',
+                });
+              } catch (error) {
+                preserved++;
+                core.warning(`Preserved ${branch.name}: docs/SYNC_REPORT.md is unavailable`);
+                continue;
+              }
+              const inventoryText = Buffer.from(inventory.data.content, 'base64').toString('utf8');
+              if (!inventoryText.includes(branch.commit.sha)) {
+                preserved++;
+                core.warning(`Preserved ${branch.name}: tip SHA ${branch.commit.sha} is not recorded in docs/SYNC_REPORT.md`);
+                continue;
+              }
+
               await github.rest.git.deleteRef({
                 owner,
                 repo,
                 ref: `heads/${branch.name}`,
               });
               deleted++;
-              core.info(`Deleted branch fully contained in main: ${branch.name}`);
+              core.info(`Deleted branch fully contained in main with recorded tip SHA ${branch.commit.sha}: ${branch.name}`);
             }
 
             core.notice(`Cleanup complete. Deleted ${deleted}; preserved ${preserved}.`);
