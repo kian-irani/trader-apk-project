@@ -108,7 +108,7 @@ Owner-only verification:
 
 ## Milestones and issue triage
 
-The current issue inventory contains 12 open issues: 11 pre-existing plus dependency-triage issue #224; Phase 0 issue #222 closed automatically by merged PR #223. Six open Dependabot PRs (#78, #81–#84 and #86) all link to #224; PR #80 merged at `02ddb492b5944fd80471fd7322352ee1fd568543`. The connector can read and label issues but cannot create milestones in this session.
+The current issue inventory contains 13 open issues: 11 pre-existing plus dependency-triage issue #224 and cleanup-reliability issue #225; Phase 0 issue #222 closed automatically by merged PR #223. Seven open PRs comprise six Dependabot updates (#78, #81–#84 and #86) linked to #224 plus PR #226 linked to #225. PR #80 merged at `02ddb492b5944fd80471fd7322352ee1fd568543`. The connector can read and label issues but cannot create milestones in this session.
 
 Owner-only steps:
 
