@@ -11,7 +11,7 @@
 - Room schema فعلی v7 است؛ هر تغییر Room نیازمند snapshot تولیدشده، migration، data-preservation test، backup version bump و backward-compatible restore test است.
 - هیچ INTERNET permission، Analytics، cloud SDK، broker credential یا اجرای سفارش MT5 مجاز نیست.
 
-## وضعیت دامنه مصوب P0 تا P4
+## وضعیت دامنه مصوب P0 تا P4 و فازهای K تا U
 
 | مرحله | وضعیت | خروجی باقی‌مانده |
 |---|---|---|
@@ -21,14 +21,14 @@
 | P3 — Welcome/Settings | Partial | Welcome چندمرحله‌ای، guided setup، Preview برنامه و Settings جامع |
 | P4 — UX/QA | Partial | یکپارچگی صفحات، state matrix، RTL/LTR، TalkBack، font scale و APK آزمایشی |
 
-## یافته‌های تأییدشده از ZIP اولیه
+## یافته‌های تأییدشده از ZIP و تصاویر اعلان
 
 - آرشیو 35 ورودی داشت؛ MtListener.java، mt.js، tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest مستقیماً بررسی شدند.
 - Legacy Listener package را با substring فیلتر می‌کرد، متن خام را در صف SharedPreferences تا 500 مورد نگه می‌داشت و صف را acknowledge نمی‌کرد.
 - Legacy parser سه خانواده Order، Deal و Position Modified را تشخیص می‌داد؛ عملیات سفارش و چهار نوع Market/Limit/Stop/Stop Limit را در Regex داشت.
 - matching قدیمی از چهار رقم آخر حساب و انتخاب candidate اول استفاده می‌کرد؛ این رفتار مبهم و ناامن است و نباید به Native منتقل شود.
-- تست Legacy از اعلان‌های واقعی گوشی مالک به‌عنوان رشته متنی ناشناس‌شده یاد می‌کند؛ اجرای محلی آن 19 assertion را PASS کرد.
-- ZIP سه تصویر رابط Today/MT5/Journal داشت، نه تصویر خام اعلان MT5؛ تطبیق بصری با عکس اعلان هنوز قابل تأیید نیست.
+- تست Legacy صریحاً می‌گوید رشته‌ها از اعلان‌های واقعی LiteFinance گوشی مالک آمده و login در fixture به مقدار ساختگی تبدیل شده است؛ اجرای مستقیم node tests/mt.js در این بازبینی 20 assertion را PASS کرد.
+- خود ZIP سه تصویر رابط Today/MT5/Journal داشت؛ علاوه بر آن، مالک دو Screenshot جداگانه از Notification Shade گوشی فرستاد. هر دو تصویر، اعلان‌های واقعی LiteFinance-MT5-Demo شامل Added Market، Deal، Position Modified و Added/Canceled Sell Limit را نشان می‌دهند؛ login کامل فقط در تصویر دیده می‌شود و در سورس/Log/fixture ذخیره نمی‌شود.
 - جزئیات grammar، ایرادهای state machine، رفتار آلارم و ماتریس Legacy→Native در [تحلیل WebView قدیمی](LEGACY-WEBVIEW-ANALYSIS.md) ثبت شده‌اند.
 
 ## وضعیت واقعی Native
@@ -43,14 +43,17 @@
 
 ## ترتیب اجرای بعدی
 
-1. تکمیل fixtureهای ناشناس Kotlin برای تمام grammarهای Legacy و malformed cases؛ هیچ شماره حساب واقعی یا raw payload وارد repo نشود.
-2. توسعه Parser مستقل و typed event model؛ تست Operation، Order Type، Deal entry/exit و Position Modified.
-3. ساخت matcher قطعی بر اساس account/server/ticket؛ ambiguity فقط به Review برود.
-4. پیاده‌سازی replay، history و Initial/Current SL/TP با حفظ محاسبه R اولیه.
-5. تکمیل Planner generator و سپس Welcome/Settings طبق PLAN.md بخش 4A.
+1. Step A طبق Manual: WORKFLOW-02، سپس REPO-01، BRANCH-01 و DOC-03؛ ریزتسک و معیار پذیرش در PLAN بخش 4B ثبت شده است.
+2. Step B: K1، K3، K4، K6، L1، L2، L3، L4، L6 و سپس K5؛ K2 فقط در Release preparation.
+3. Step C: M1–M4، N1–N3، O1–O4، O6 و O7؛ L5/N4/O5 تا ADR و approval مالک Needs-Owner.
+4. دامنه مصوب P0–P4 شامل تطبیق Legacy، موتور MT5، Planner خودکار، Onboarding/Settings و UX همچنان فعال است و در PLAN بخش‌های 4 و 4A نگهداری می‌شود.
+5. Q–U صرفاً Post-release و Owner approval required هستند؛ هیچ‌کدام در offline build فعلی اجرا نمی‌شوند.
 6. پس از هر PR، Required Checks روی exact head و سپس CI روی main بررسی شود.
 
 ## موانع پذیرش و مالکیت
+
+- WORKFLOW-02، REPO-01، BRANCH-01 و DOC-03 هنوز در صف اجرا هستند؛ CI فعلی هنوز Heavy checks را روی PR اجرا می‌کند.
+- K–O در دامنه فعلی و Q–U فقط پس از RC/Preview/Device QA و approval کتبی مالک هستند؛ K2 فقط release-heavy و L5/N4/O5 نیازمند ADR/Owner هستند.
 
 - Galaxy A53 physical QA: grant/revoke Notification Access، MT5 واقعی، Health Connect، SAF backup/restore، Doze/reboot/timezone، RTL/TalkBack/font scale و install/upgrade — **Needs-User**.
 - Production signing، Play Store، Release/RC approval، repo rulesets/security settings و تغییرات owner-only — **Needs-User**.
