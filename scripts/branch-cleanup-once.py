@@ -50,6 +50,12 @@ def main():
         sha = item["sha"]
         refspec = f"+refs/heads/{name}:refs/remotes/origin/{name}"
         run(["git", "fetch", "--no-tags", "origin", refspec, "+refs/heads/main:refs/remotes/origin/main"])
+        fetched_main = run(["git", "rev-parse", "refs/remotes/origin/main"]).stdout.strip()
+        if fetched_main != main_sha:
+            raise RuntimeError("main moved during cleanup; abort and regenerate the candidate snapshot")
+        fetched_tip = run(["git", "rev-parse", f"refs/remotes/origin/{name}"]).stdout.strip()
+        if fetched_tip != sha:
+            print(f"KEEP changed-tip race: {name}; rerun with a fresh snapshot"); continue
         if run(["git", "merge-base", "--is-ancestor", f"refs/remotes/origin/{name}",
                 "refs/remotes/origin/main"], check=False).returncode == 0:
             print(f"{'DELETE' if args.apply else 'WOULD DELETE'} merged: {name} ({sha})")
