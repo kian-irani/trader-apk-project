@@ -163,20 +163,65 @@ fun TodayScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (showLifeEntry) {
-            TextButton(onClick = onOpenLife, modifier = Modifier.fillMaxWidth().testTag("today_open_life")) {
-                Text(lifeEntryLabel)
+        if (showLifeEntry || showWellnessEntry || showPersonalEntry) {
+            Text("بخش‌های زندگی", style = MaterialTheme.typography.titleMedium)
+            if (showLifeEntry) {
+                TodayEntryCard(
+                    title = lifeEntryLabel,
+                    description = "خواب، عادت‌ها و برنامه‌های شخصی",
+                    testTag = "today_open_life",
+                    onClick = onOpenLife,
+                )
+            }
+            if (showWellnessEntry) {
+                TodayEntryCard(
+                    title = wellnessEntryLabel,
+                    description = "تمرین، آب، تغذیه و تمرکز روزانه",
+                    testTag = "today_open_wellness",
+                    onClick = onOpenWellness,
+                )
+            }
+            if (showPersonalEntry) {
+                TodayEntryCard(
+                    title = "رویدادها، درآمد و هزینه",
+                    description = "مدیریت اتفاق‌ها و جریان مالی زندگی",
+                    testTag = "today_open_personal",
+                    onClick = onOpenPersonal,
+                )
             }
         }
-        if (showWellnessEntry) {
-            TextButton(onClick = onOpenWellness, modifier = Modifier.fillMaxWidth().testTag("today_open_wellness")) {
-                Text(wellnessEntryLabel)
+    }
+}
+
+
+@Composable
+private fun TodayEntryCard(
+    title: String,
+    description: String,
+    testTag: String,
+    onClick: () -> Unit,
+) {
+    Card(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp).testTag(testTag),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = TraderSpacing.lg, vertical = TraderSpacing.md),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
+            ) {
+                Text(title, style = MaterialTheme.typography.titleSmall)
+                Text(
+                    description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
-        }
-        if (showPersonalEntry) {
-            TextButton(onClick = onOpenPersonal, modifier = Modifier.fillMaxWidth().testTag("today_open_personal")) {
-                Text("رویدادها، درآمد و هزینه")
-            }
+            Text("←", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
         }
     }
 }
