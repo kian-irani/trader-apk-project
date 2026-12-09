@@ -407,3 +407,26 @@ The most recent 100 PR records were returned by `state=all` (newest updated firs
 - PR records above cover the latest 100; paginate older history if "recently closed" review requires a longer time window.
 - Workflow run table is limited to the latest 100 repository runs; workflows with no run in that window need direct per-workflow run history.
 - Repository administration settings, Dependabot alerts, CodeQL alert details and Pages deployment state require separate verification.
+
+
+## Open Dependabot PR comparison against main SHA `d45da8339194c632151c4142b7bac553399f95f6`
+All 11 open PRs were compared against current main. Each is one commit ahead and materially behind; none is eligible for merge without rebase/regeneration and exact-head checks.
+| PR | Head SHA | Ahead | Behind | Changed files | Change count | Decision |
+|---:|---|---:|---:|---:|---:|---|
+| #88 | `a757a774555d76004afca26c4b71ce760fe262dc` | 1 | 104 | 1 | 2 | Keep open; Kotlin 2.5 toolchain compatibility review required |
+| #87 | `f4fb5bcde9390331b212fd19f3a2ebf7294ab05b` | 1 | 104 | 1 | 2 | Keep open; AGP 9.5 compatibility review required |
+| #86 | `194e47a9d57222ac4c17d265249a9908d10e6c3a` | 1 | 99 | 1 | 2 | Keep open; evaluate Robolectric update on current main |
+| #85 | `9d934bd181cd0b420ab59a40b79a7f58f1d1b5e8` | 1 | 104 | 4 | 101 | Keep open; Gradle 9.9 wrapper/toolchain change is high impact |
+| #84 | `9d5a1ef30ccdec68baad79d63868d9eb0a573a53` | 1 | 40 | 5 | 10 | Keep open; refresh workflow update and validate action compatibility |
+| #83 | `753f642526d37956a4938e98d89b2256802a66bb` | 1 | 40 | 2 | 4 | Keep open; refresh workflow update and validate action compatibility |
+| #82 | `deaa00bd46bf1b58e1aff714772e8af5a4db2d62` | 1 | 104 | 1 | 2 | Keep open; refresh workflow update and validate action compatibility |
+| #81 | `b225716f7ffe3167bfd567fa77e0b75cb70333b0` | 1 | 40 | 8 | 16 | Keep open; inspect all setup-java references before update |
+| #80 | `12aecf2efa248284e02eea455970eae569a2904f` | 1 | 104 | 4 | 8 | Keep open; refresh workflow update and validate action compatibility |
+| #79 | `0d66f457f15af29f9828cdc683444c14289d2cd2` | 1 | 104 | 1 | 2 | Keep open; Navigation Compose 2.10.2 compatibility review required |
+| #78 | `cbac6a1d9eba06d78fc19fd612dfddbbafbac3ef` | 1 | 104 | 1 | 2 | Keep open; inspect action breaking changes and refresh |
+
+## Post-snapshot changes
+- Issue #222, `PHASE 0 — Complete repository synchronization and governance audit`, created after the inventory snapshot and labelled `documentation`, `github_actions`.
+- PR #221 merged at `d45da8339194c632151c4142b7bac553399f95f6`.
+- No branch was deleted by the post-merge cleanup run observed after PR #221; branch count remained 127 including the temporary Phase 0 branch.
+- The 11 Dependabot PRs remain open and are intentionally not merged or closed based on stale historical checks.
