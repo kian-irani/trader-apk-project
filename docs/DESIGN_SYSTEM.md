@@ -30,8 +30,8 @@
 - Navy/Charcoal برای پس‌زمینه و سطوح تیره.
 - Teal/Emerald برای Primary action و وضعیت فعال.
 - رنگ‌های موفقیت/هشدار/خطا فقط برای معنای واقعی؛ رنگ به‌تنهایی حامل معنی نباشد.
-- تم‌های System، Light و Dark باید از semantic Material 3 roles پیروی کنند.
-- AMOLED mode فقط در صورت تعریف token/contrast مشخص ارائه شود؛ از Hardcode رنگ در Screenها پرهیز شود.
+- تم‌های System، Light، Dark و AMOLED در `Theme.kt` پیاده‌سازی شده‌اند و از semantic Material 3 roles در `Color.kt` استفاده می‌کنند.
+- `TraderAmoledPalette` پس‌زمینه و سطح true-black دارد؛ `TraderColorContrastTest` نسبت حداقل 4.5:1 را برای جفت‌های متنی اصلی در هر سه palette (Light/Dark/AMOLED) بررسی می‌کند. مهاجرت همه Screenها به این نقش‌ها و بررسی بصری همچنان باز است.
 - توکن‌های Theme در کد منبع Compose مرجع نهایی‌اند؛ این سند جایگزین سورس token نیست.
 
 ## Typography و Locale
@@ -78,7 +78,7 @@
 | Font scale | 1.0x، 1.3x، 1.8x |
 | TalkBack | ترتیب focus، label، role، state و action |
 | Touch target | هدف حداقل 48dp؛ استثناها مستند شوند |
-| Contrast | متن و وضعیت‌ها در Light/Dark |
+| Contrast | متن و وضعیت‌ها در Light/Dark/AMOLED؛ تست خودکار WCAG AA برای جفت‌های اصلی |
 | Layout | عرض‌های کوچک و بزرگ، landscape و insetها |
 | Motion | reduced motion و عدم حرکت مزاحم |
 | Screens | Today، Planner، Calendar، Settings، Wellness، Personal، Trading و Reports |
