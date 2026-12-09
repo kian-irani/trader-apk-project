@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Post-PR #251 verification
+
+- Merged PR #251 as `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` on 2026-12-09. Added Compose/Robolectric regressions for Life Sleep/Habits and Wellness Study/Fitness independence from Planner, plus the no-enabled-module empty state.
+- Exact-head Android CI, CodeQL, Dependency Review, Documentation Link Check and Artwork checks passed. Post-merge Android CI `48305625324` and CodeQL `48305625258` both passed on main SHA `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd`.
+- Safe cleanup run `48305625353` passed with 0 deleted / 74 preserved because PR #251's exact branch tip was not yet present in the inventory. No unique/diverged branch was deleted.
+
 ## Unreleased — Post-PR #249 main verification and branch cleanup
 
 - Merged PR #249 as `9e37465022c5d9fb6cec40833c9892247cf714d3` on 2026-12-09. Post-merge Android CI `48301797829`, CodeQL `48301797881`, Documentation Link Check `48301798080` and Safe topic branch cleanup `48301797768` all passed.
