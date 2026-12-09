@@ -105,4 +105,38 @@ class PlannerAccessibilityRegressionTest {
         composeRule.onNodeWithTag("planner_task_${scheduledTask.id}").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("planner_add_task").performScrollTo().assertIsDisplayed()
     }
+
+    @Test
+    fun todayDashboardRemainsReachableAtIntermediateFontScale() {
+        val scheduledTask = task("medium-font-task", "مطالعه روزانه", 600)
+        composeRule.setContent {
+            val currentDensity = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(currentDensity.density, fontScale = 1.3f),
+            ) {
+                TraderJournalTheme {
+                    TodayScreen(
+                        tasks = listOf(scheduledTask),
+                        statuses = listOf(
+                            DailyTaskStatus(
+                                taskId = scheduledTask.id,
+                                dateEpochDay = date.toEpochDay(),
+                                state = DailyTaskState.DONE,
+                            ),
+                        ),
+                        date = date,
+                        localeTag = "fa-IR",
+                        currentMinuteOfDay = 500,
+                        onOpenPlanner = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("امروز").assertIsDisplayed()
+        composeRule.onNodeWithText("پیشرفت امروز").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("10:00، مطالعه روزانه، انجام‌شده").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("today_open_planner").performScrollTo().assertIsDisplayed()
+    }
+
 }

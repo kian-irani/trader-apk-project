@@ -68,4 +68,43 @@ class TradingAccessibilityRegressionTest {
             assertEquals(LayoutDirection.Rtl, renderedDirection)
         }
     }
+
+    @Test
+    fun tradingSummaryAndPrimaryActionRemainReachableAtIntermediateFontScale() {
+        val trade = TradeRecord(
+            id = "medium-font-trade",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_650.5,
+            stopLoss = 2_640.0,
+            takeProfit = 2_670.0,
+            exitPrice = 2_660.0,
+            profitLoss = 9.5,
+            openedAtEpochMillis = 1_800_000_000_000L,
+            closedAtEpochMillis = 1_800_000_060_000L,
+        )
+
+        composeRule.setContent {
+            val currentDensity = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(currentDensity.density, fontScale = 1.3f),
+            ) {
+                TraderJournalTheme {
+                    TradingScreen(
+                        trades = listOf(trade),
+                        primarySymbol = "XAUUSD",
+                        isLoading = false,
+                        onSaveTrade = {},
+                        onDeleteTrade = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("خلاصه معاملات بسته‌شده").assertIsDisplayed()
+        composeRule.onNodeWithTag("trade_list").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("XAUUSD • خرید").assertIsDisplayed()
+        composeRule.onNodeWithTag("trade_add").performScrollTo().assertIsDisplayed()
+    }
+
 }
