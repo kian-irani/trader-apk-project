@@ -801,3 +801,21 @@ Cleanup run `48267979150` completed successfully with **0 deleted / 82 preserved
 
 The following refs were deliberately excluded from this safe-delete set because their PRs were closed without merge or their tips do not match a merged PR head: `chore/deps-github-script-v9-final`, `chore/deps-setup-java-v6-refresh`, `fix/cleanup-merged-pr-sha-guard-20261209`. Other divergent branches remain preserved pending per-branch diff review; do not delete based only on age, name, or a high behind count.
 
+
+
+## Diverged-branch content triage — sampled high-impact refs (2026-12-09)
+
+The current cleanup run classified all 82 refs as preserved. A targeted diff review was performed for the largest/highest-risk diverged branches; high ahead/behind counts are not treated as proof of safe integration.
+
+| Branch | Compare vs main `d569e45e` | Diff signal | Decision |
+|---|---:|---|---|
+| `feat/native-ux-finalization` | 341 ahead / 139 behind | 66 changed files; Java `MainActivity`, Java MT5 listener, WebView/HTML asset mirror, legacy Native* Java dashboards, and large stale docs | Preserve as historical source; do not merge wholesale. Current Kotlin/Compose Native runtime supersedes its Java/WebView implementation. |
+| `feat/android-native-ux-redesign` | 191 ahead / 141 behind | 29 changed files; Java `MainActivity`, WebView/HTML and legacy dashboard classes | Preserve; no wholesale merge. Review only an isolated design idea if current Compose screens lack it. |
+| `fix/mt5-persistent-dedupe-2026-12-06` | 225 ahead / 140 behind | 51 changed files; Java `MtListener`, Java `MainActivity`, old HTML/web mirror and legacy dedupe classes | Preserve for historical audit; current Kotlin listener/coordinator/Room inbox supersedes this pipeline. Do not transplant its persistence implementation. |
+| `feat/native-11-backup-crypto` | 34 ahead / 105 behind | 19 changed files; obsolete Room schema 3/4 snapshots and removal of current `AppModuleRegistry` | Preserve; current main is on newer Room schema and has different DI/module registry. No schema or DI cherry-pick without a fresh migration review. |
+| `feat/native-12-3-trade-account-currency` | 40 ahead / 68 behind | 18 changed files; earlier versions of `TradeAnalytics`, report UI, backup codec and MT5 import | Preserve; sampled current main implementations are newer and include additional correctness guards. Do not merge the branch snapshot. |
+| `chore/phase0-repository-sync` | 126 ahead / 13 behind | 37 changed files; CODEOWNERS, docs-site artwork, repository map, sync/link scripts and governance workflows | Preserve; contains unique repository/governance content. Cherry-pick only after per-file comparison against the current docs/governance implementation. |
+| `docs/native-plan-roadmap-reconciliation-2026-12-08` | 61 ahead / 55 behind | 32 changed files; broad edits to Plan/Roadmap/Status, architecture, design system and agent operations | Preserve as audit source; large stale snapshot must not overwrite the current live docs. Extract only individually validated missing facts. |
+
+The above seven are samples, not a complete review of all 70 diverged/unique refs. All other preserved refs remain untouched until branch-specific PR association, exact tip SHA, commit graph, and file-level diff have been reviewed. The cleanup workflow is intentionally not a substitute for that content review.
+
