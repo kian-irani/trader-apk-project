@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ آخرین main تأییدشده `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` است. PR #219 برای هم‌راستاسازی کامل فیلتر انتخاب Close در UI با guardهای Repository باز است؛ head فعلی `93c8ac2ceb529046d408788cc97513b4e6972692`. اجرای قبلی CI `48194735745` در تست Compose شکست داشت (tag در AlertDialog باید از unmerged semantics tree خوانده می‌شد)؛ assertion اصلاح و CI جدید `48195397179` و CodeQL جدید `48195397305` برای head فعلی در حال اجرا هستند. CodeQL قبلی روی head قبلی موفق بود؛ تا PASS همه Checkهای exact-head و post-merge، PR ادغام‌شده یا PASS محسوب نمی‌شود.  
+> آخرین بازبینی: 2026-12-09؛ آخرین main `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` است (ادغام PR #220؛ post-merge Android CI و CodeQL در حال اجرا هستند). PR #219 برای هم‌راستاسازی کامل فیلتر انتخاب Close در UI با guardهای Repository باز است؛ head فعلی `93c8ac2ceb529046d408788cc97513b4e6972692`. اجرای قبلی CI `48194735745` در تست Compose شکست داشت (tag در AlertDialog باید از unmerged semantics tree خوانده می‌شد)؛ assertion اصلاح و CI جدید `48195397179` و CodeQL جدید `48195397305` برای head فعلی در حال اجرا هستند. CodeQL قبلی روی head قبلی موفق بود؛ تا PASS همه Checkهای exact-head و post-merge، PR ادغام‌شده یا PASS محسوب نمی‌شود.  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -180,7 +180,7 @@
 - [ ] **NATIVE-13.1 — Regression semantics و Font Scale برای اجزای مشترک**
   - Scope: اجزای metric/status باید به TalkBack معنای مستقل از رنگ ارائه دهند و در system font scale بزرگ محتوای اصلی را از دست ندهند.
   - پیاده‌سازی: PR #220 تست Compose/Robolectric برای announcement ادغام‌شده `TraderMetricCard`، وضعیت متنی `TraderStatusChip` و نمایش label/value/supporting text در fontScale=2.0 اضافه کرده است.
-  - وضعیت: PR #220 باز؛ head `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4`؛ تمام Checkهای exact-head موفق‌اند: Android CI `48195324206`، CodeQL `48195324122`، Documentation Link Check `48195324123`، Dependency Review `48195324112` و Artwork `48195324145`. منتظر ادغام نهایی و post-merge CI است؛ TalkBack واقعی و font scale روی دستگاه همچنان لازم است.
+  - وضعیت: PR #220 با squash merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد؛ تمام Checkهای exact-head موفق‌اند: Android CI `48195324206`، CodeQL `48195324122`، Documentation Link Check `48195324123`، Dependency Review `48195324112` و Artwork `48195324145`. Post-merge Android CI `48196233158` و CodeQL `48196233352` در حال اجرا هستند؛ پس از PASS، regression خودکار بسته می‌شود. TalkBack واقعی و font scale روی دستگاه همچنان لازم است.
 
 - [ ] **NATIVE-14 — Native parity و حذف باقیمانده‌های Legacy**
   - پذیرش: هیچ WebView Activity/JS bridge یا asset وبی در APK/runtime نباشد؛ Manifest و Gradle dependency audit؛ smoke test نصب/اجرا/Upgrade/Backup/Reminder/MT5؛ legacy web source فقط در صورت نیاز تاریخی/تست باقی بماند و توسعه محصول روی آن متوقف باشد.
@@ -237,8 +237,8 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 - #214 — Bind imported journal trades to source MT5 account؛ Room schema v7 و migration 6→7؛ ادغام‌شده.
 - #215 — Reconcile docs after MT5 account matching؛ ادغام‌شده.
 - #216 — Hide journal import actions for ORDER notifications؛ تست‌های Compose مثبت/منفی؛ ادغام‌شده.
+- #220 — Compose accessibility semantics and large-font regression coverage؛ squash merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02`؛ exact-head checks PASS؛ post-merge CI/CodeQL در حال اجرا.
 - #219 — Filter MT5 close candidates by full import eligibility؛ باز؛ assertion semantics اصلاح شده و منتظر CI جدید exact-head است؛ ادغام‌نشده.
-- #220 — Compose accessibility semantics and large-font regression coverage؛ تمام Checkهای exact-head PASS؛ باز و منتظر ادغام و post-merge CI.
 
 ### باز
 - #78 تا #88 (۱۱ PR): به‌روزرسانی GitHub Actions، Navigation Compose، Robolectric، Gradle، AGP و Kotlin؛ همه باید با main فعلی بازبینی شوند.
