@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Post-PR #249 main verification and branch cleanup
+
+- Merged PR #249 as `9e37465022c5d9fb6cec40833c9892247cf714d3` on 2026-12-09. Post-merge Android CI `48301797829`, CodeQL `48301797881`, Documentation Link Check `48301798080` and Safe topic branch cleanup `48301797768` all passed.
+- Cleanup run `48301797768` deleted exactly two topic branches whose recorded tip SHAs matched merged PR #247 and #248; it preserved 73 refs including main and unique/diverged/policy branches. No branch was deleted outside the SHA-gated workflow.
+
 ## Unreleased — Phase B/C module dependency correction
 
 - Merged PR #248 as `0059ce155225de7efba2990a7e398fd876798cc4` on 2026-12-09. Removed the unnecessary Planner prerequisite from Sleep, Habits, Fitness, Study and Personal modules while preserving Journal→Trading and Reports→Planner+Trading dependencies. Added regressions for module resolution/disable behavior, Settings/DataStore persistence, Onboarding, and Navigation destinations. Exact-head Android CI, both CodeQL analyses, Dependency Review, documentation links and Artwork all passed. No Room schema, dependency or permission changes.
