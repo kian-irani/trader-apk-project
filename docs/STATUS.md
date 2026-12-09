@@ -1,77 +1,61 @@
 # وضعیت جاری پروژه — 2026-12-10
 
-> این فایل فقط وضعیت فعلی را نگه می‌دارد؛ تاریخچه commit/PR/Run در GitHub است و در این سند کپی نمی‌شود.
-> وضعیت CI روی آخرین main بررسی‌شده: Android CI، CodeQL، Documentation Link Check و Safe topic branch cleanup موفق بوده‌اند. این نتیجه به head شاخه‌های دیگر تعمیم داده نمی‌شود.
+> این سند فقط وضعیت جاری و موانع را نگه می‌دارد؛ SHA، Run ID و تاریخچه کامل در GitHub هستند.
+> آخرین main بررسی‌شده: Android CI، CodeQL، Documentation Link Check و Safe topic branch cleanup موفق بوده‌اند؛ این نتیجه به PRها تعمیم داده نمی‌شود.
 
 ## خلاصه محصول
+- محصول: Native Android فارسی‌محور و Offline-first با Kotlin، Jetpack Compose، Room و DataStore.
+- WebView/HTML/JavaScript Bridge/PWA از Runtime و مسیر توسعه خارج‌اند.
+- Life Planner، Planner دستی، Journal، Reports، Health Connect read-only و Backup/Restore در Native وجود دارند؛ UX و پذیرش نهایی باز است.
+- Room schema فعلی v7؛ هر تغییر Room نیازمند generated snapshot، migration، حفظ داده و backup/restore سازگار است.
+- INTERNET، Analytics، cloud SDK، broker credentials و هرگونه اجرای سفارش MT5 ممنوع‌اند.
 
-- محصول هدف: اپلیکیشن Native Android فارسی‌محور و Offline-first با Kotlin، Jetpack Compose، Room و DataStore.
-- WebView، HTML، JavaScript Bridge و PWA خارج از Runtime و مسیر توسعه هستند.
-- هسته Life Planner، Planner دستی/تکرارشونده، Journal دستی، Reports، Health Connect read-only و Backup/Restore در Native وجود دارند؛ تکمیل UX و پذیرش واقعی همچنان باز است.
-- Room schema فعلی v7 است؛ هر تغییر Room نیازمند snapshot تولیدشده، migration، data-preservation test، backup version bump و backward-compatible restore test است.
-- هیچ INTERNET permission، Analytics، cloud SDK، broker credential یا اجرای سفارش MT5 مجاز نیست.
-
-## وضعیت دامنه مصوب P0 تا P4 و فازهای K تا U
-
+## وضعیت دامنه مصوب P0 تا P4
 | مرحله | وضعیت | خروجی باقی‌مانده |
 |---|---|---|
-| P0 — Legacy audit | ممیزی مستقیم ZIP انجام شد | fixtureهای Kotlin، تکمیل تست‌های parity و بستن gapهای ثبت‌شده |
-| P1 — MT5 engine | Planned | parser کامل Order/Deal/Position Modified، ticket matching، replay، SL/TP history و review |
-| P2 — Automatic planner | Planned | قالب‌های آماده، generator قطعی، conflict preview و regeneration امن |
-| P3 — Welcome/Settings | Partial | Welcome چندمرحله‌ای، guided setup، Preview برنامه و Settings جامع |
-| P4 — UX/QA | Partial | یکپارچگی صفحات، state matrix، RTL/LTR، TalkBack، font scale و APK آزمایشی |
+| P0 — Legacy audit | ممیزی ZIP و تصاویر انجام شد | fixtureهای Kotlin و parity tests |
+| P1 — MT5 engine | Planned | parser کامل، ticket matching، replay و SL/TP history |
+| P2 — Automatic planner | Planned | template catalog، generator، preview و regeneration امن |
+| P3 — Welcome/Settings | Partial | wizard کامل، resume و Settings جامع |
+| P4 — UX/QA | Partial | state matrix، RTL/LTR، TalkBack، font scale و APK آزمایشی |
 
-## یافته‌های تأییدشده از ZIP و تصاویر اعلان
+## شواهد Legacy
+- ZIP با ۳۵ ورودی استخراج شد؛ MtListener.java، mt.js، tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest بررسی شدند.
+- Listener قدیمی متن خام را در SharedPreferences نگه می‌داشت؛ این روش به Native منتقل نمی‌شود. Parser سه خانواده Order/Deal/Position Modified را تشخیص می‌داد.
+- اجرای مستقیم node tests/mt.js تعداد ۲۰ assertion را PASS کرد؛ این فقط baseline Legacy است، نه تست Kotlin یا Android CI.
+- دو Screenshot مستقل گوشی، هشت اعلان MetaTrader 5/LiteFinance-MT5-Demo را نشان می‌دهند: Market Buy/Sell، Deal، دو Position Modified (تغییر مستقل SL و TP)، و Added/Canceled Sell Limit. login، ticket و مقادیر مالی تصویرها در repo ذخیره نمی‌شوند.
 
-- آرشیو 35 ورودی داشت؛ MtListener.java، mt.js، tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest مستقیماً بررسی شدند.
-- Legacy Listener package را با substring فیلتر می‌کرد، متن خام را در صف SharedPreferences تا 500 مورد نگه می‌داشت و صف را acknowledge نمی‌کرد.
-- Legacy parser سه خانواده Order، Deal و Position Modified را تشخیص می‌داد؛ عملیات سفارش و چهار نوع Market/Limit/Stop/Stop Limit را در Regex داشت.
-- matching قدیمی از چهار رقم آخر حساب و انتخاب candidate اول استفاده می‌کرد؛ این رفتار مبهم و ناامن است و نباید به Native منتقل شود.
-- تست Legacy صریحاً می‌گوید رشته‌ها از اعلان‌های واقعی LiteFinance گوشی مالک آمده و login در fixture به مقدار ساختگی تبدیل شده است؛ اجرای مستقیم node tests/mt.js در این بازبینی 20 assertion را PASS کرد.
-- خود ZIP سه تصویر رابط Today/MT5/Journal داشت؛ علاوه بر آن، مالک دو Screenshot جداگانه از Notification Shade گوشی فرستاد. هر دو تصویر، اعلان‌های واقعی LiteFinance-MT5-Demo شامل Added Market، Deal، Position Modified و Added/Canceled Sell Limit را نشان می‌دهند؛ login کامل فقط در تصویر دیده می‌شود و در سورس/Log/fixture ذخیره نمی‌شود.
-- جزئیات grammar، ایرادهای state machine، رفتار آلارم و ماتریس Legacy→Native در [تحلیل WebView قدیمی](LEGACY-WEBVIEW-ANALYSIS.md) ثبت شده‌اند.
+## وضعیت Native
+- MT5: NotificationListener، دو Gate رضایت، فیلتر منبع، parser محدود ORDER/DEAL، Room Inbox و import با تأیید کاربر موجودند.
+- MT5 gap: operation/type کامل، based-on-order ticket، Position Modified، explicit zero/removal، matching قطعی و partial close هنوز بازند.
+- Planner: task، recurring item و checklist موجودند؛ template catalog و auto-generation/regeneration بازند.
+- Onboarding/Settings: هسته و Permission Center وجود دارند؛ Welcome معرفی‌محور و wizard قابل Resume کامل نیستند.
+- Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
-## وضعیت واقعی Native
+## اقدام بعدی
+1. Step A: WORKFLOW-02 → REPO-01 → BRANCH-01 → DOC-03.
+2. Step B/C: K1، K3، K4، K6، L1–L4، L6، K5؛ سپس M1–M4، N1–N3 و O1–O4/O6/O7.
+3. P0–P4 همچنان فعال‌اند و طبق PLAN بعد از تثبیت فرایند ادامه می‌یابند؛ Q–U فقط پس از RC/Preview/Device QA و approval کتبی مالک.
+4. K2 فقط در Release preparation؛ L5/N4/O5 تا ADR و approval مالک Needs-Owner.
 
-- MT5: NotificationListener، دو Gate رضایت، فیلتر منبع، parser محدود ORDER/DEAL، dedupe، Room Inbox و import با اقدام صریح کاربر موجودند.
-- MT5 gap: Added/Modified/Canceled/Expired، Market/Limit/Stop/Stop Limit، based-on-order ticket، Position Modified old→new، حذف SL/TP با صفر صریح و ticket-based auto-matching هنوز پیاده‌سازی نشده‌اند.
-- MT5 close import فعلی full-volume و با انتخاب صریح معامله است؛ partial close باید Pending بماند.
-- Planner: task، recurring item و checklist موجودند؛ template catalog و auto-generation/regeneration هنوز Planned هستند.
-- Onboarding/Settings: هسته اولیه و Permission Center موجود است؛ Welcome معرفی‌محور، wizard قابل Resume و Settings کامل باقی مانده‌اند.
-- Backup/Restore: پیاده‌سازی و تست خودکار موجود است؛ پذیرش SAF، فایل خراب/رمز اشتباه و recovery روی دستگاه باز است.
-- UI/UX: Design System و برخی regressionهای RTL/font scale ادغام شده‌اند؛ تمام صفحات، TalkBack، فونت بزرگ و performance هنوز پذیرفته نشده‌اند.
-
-## ترتیب اجرای بعدی
-
-1. Step A طبق Manual: WORKFLOW-02، سپس REPO-01، BRANCH-01 و DOC-03؛ ریزتسک و معیار پذیرش در PLAN بخش 4B ثبت شده است.
-2. Step B: K1، K3، K4، K6، L1، L2، L3، L4، L6 و سپس K5؛ K2 فقط در Release preparation.
-3. Step C: M1–M4، N1–N3، O1–O4، O6 و O7؛ L5/N4/O5 تا ADR و approval مالک Needs-Owner.
-4. دامنه مصوب P0–P4 شامل تطبیق Legacy، موتور MT5، Planner خودکار، Onboarding/Settings و UX همچنان فعال است و در PLAN بخش‌های 4 و 4A نگهداری می‌شود.
-5. Q–U صرفاً Post-release و Owner approval required هستند؛ هیچ‌کدام در offline build فعلی اجرا نمی‌شوند.
-6. پس از هر PR، Required Checks روی exact head و سپس CI روی main بررسی شود.
-
+## آخرین پنج تغییر ادغام‌شده
+- ترمیم لینک‌های Documentation Hub؛ همگام‌سازی STATUS/ROADMAP پس از اصلاح امنیت Backup؛ ثبت یادداشت‌های Native Preview و چک‌لیست Galaxy A53؛ پاک‌سازی داده حساس موقت Export؛ تکمیل handoff و regression فیلتر گزارش‌ها.
 
 ## Milestone states — canonical docs-sync table
-
 | شناسه | وضعیت نرمال‌شده | شاهد / خروجی باقی‌مانده |
 |---|---|---|
-| NATIVE-09/10 | Partial | ژورنال دستی و MT5 Inbox وجود دارند؛ grammar کامل، order lifecycle و ticket matching باز است. |
-| NATIVE-10 | Partial | parser Native فقط بخشی از ORDER/DEAL را می‌خواند؛ operation/type، Position Modified و exact ticket matching باز است. |
-| NATIVE-10.9 | Implemented | eligibility فیلتر candidate خروج پیاده‌سازی و regression آن ادغام شده است. |
-| NATIVE-11 | Implemented | Room/DataStore backup و restore recovery تست خودکار دارند؛ پذیرش فیزیکی SAF باز است. |
-| NATIVE-12 | Implemented | گزارش‌های Life/Trading/Wellness/Finance وجود دارند؛ صحت نهایی فرمول‌ها و UX باز است. |
-| NATIVE-13 | Partial | guardهای امنیتی و بخشی از accessibility موجودند؛ audit کامل و device QA باز است. |
-| NATIVE-13.1 | Implemented | regression دسترس‌پذیری component مشترک اضافه شده؛ device QA باز است. |
-| NATIVE-14 | Partial | WebView/JS از runtime حذف شده؛ dependency audit و device smoke هنوز باز است. |
-| NATIVE-15 | Blocked | RC/Preview تا عبور تمام gateهای کیفیت و Device QA آماده اعلام نمی‌شود. |
-| UX-00…UX-07 | Partial | Design System، module/settings، onboarding، dashboard، trading، planner و accessibility پیاده‌سازی پایه دارند؛ acceptance criteria باز است. |
+| NATIVE-09/10 | Partial | ژورنال دستی و MT5 Inbox موجود؛ grammar کامل و lifecycle باز است. |
+| NATIVE-10 | Partial | operation/type، Position Modified و ticket matching باز است. |
+| NATIVE-10.9 | Implemented | eligibility فیلتر candidate خروج و regression آن ادغام شده است. |
+| NATIVE-11/12 | Implemented | Backup/Restore و Reports وجود دارند؛ پذیرش فیزیکی و صحت نهایی باز است. |
+| NATIVE-13 | Partial | بخشی از security/accessibility موجود؛ audit کامل و Device QA باز است. |
+| NATIVE-13.1 | Implemented | regression دسترس‌پذیری component مشترک ادغام شده؛ Device QA باز است. |
+| NATIVE-14 | Partial | WebView/JS از Runtime حذف شده؛ dependency audit و device smoke باز است. |
+| NATIVE-15 | Blocked | RC/Preview تا عبور کیفیت و Device QA آماده اعلام نمی‌شود. |
+| UX-00…UX-07 | Partial | Design System، modules، onboarding، dashboard، trading، planner و accessibility پایه دارند؛ acceptance باز است. |
 
-## موانع پذیرش و مالکیت
-
-- WORKFLOW-02، REPO-01، BRANCH-01 و DOC-03 هنوز در صف اجرا هستند؛ CI فعلی هنوز Heavy checks را روی PR اجرا می‌کند.
-- K–O در دامنه فعلی و Q–U فقط پس از RC/Preview/Device QA و approval کتبی مالک هستند؛ K2 فقط release-heavy و L5/N4/O5 نیازمند ADR/Owner هستند.
-
-- Galaxy A53 physical QA: grant/revoke Notification Access، MT5 واقعی، Health Connect، SAF backup/restore، Doze/reboot/timezone، RTL/TalkBack/font scale و install/upgrade — **Needs-User**.
-- Owner-only: main ruleset (فقط Fast Gate required)، branch archive/delete script، Dependabot PR review، repo security settings، Production signing، Play Store و Release/RC approval — **Needs-User**.
-- پیشنهاد نگهداری: grouped Dependabot updates ماهانه بررسی شود؛ فایل تنظیمات توسط Agent تغییر نمی‌کند.
-- Debug APK از CI فقط artifact آزمایشی unsigned است؛ ساخت آن Device QA، Production readiness یا انتشار عمومی را اثبات نمی‌کند.
+## Needs-User / مالک‌محور
+- Galaxy A53: MT5 grant/revoke/restart، Health Connect، SAF، alarms/Doze/reboot، RTL/TalkBack/font scale و install/upgrade.
+- Main ruleset: فقط Fast Gate required؛ Heavy checks هرگز برای PR required نشوند. grouped Dependabot updates ماهانه بررسی شود؛ تغییر config با مالک است.
+- اجرای one-time branch archive/delete script، review/refresh Dependabot PRهای قدیمی، repo security settings، milestones و Release edits با مالک است.
+- Production signing، Play Store و Release/RC approval مالک‌محورند؛ Debug APK unsigned، Device QA یا آمادگی انتشار را ثابت نمی‌کند.
