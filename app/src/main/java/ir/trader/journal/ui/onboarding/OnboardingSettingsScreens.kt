@@ -351,24 +351,33 @@ fun SettingsScreen(
             )
         }
         if (showModules) {
-            Text("ماژول‌ها", style = MaterialTheme.typography.titleMedium)
+            Text("بخش‌های برنامه", style = MaterialTheme.typography.titleMedium)
             ModuleCategory.values().forEach { category ->
                 val categoryModules = visibleModules.filter { it.category == category }
                 if (categoryModules.isNotEmpty()) {
-                    Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                        Text(moduleCategoryTitle(category), style = MaterialTheme.typography.titleSmall)
-                        categoryModules.forEach { module ->
-                            SettingSwitch(
-                                label = moduleTitle(module.id),
-                                checked = module.id in enabledModules,
-                                onCheckedChange = { setModuleEnabled(module.id, it) },
-                                switchTag = "settings_module_" + module.id,
-                            )
-                            Text(
-                                moduleDescription(module.id),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                style = MaterialTheme.typography.bodySmall,
-                            )
+                    Card(
+                        modifier = Modifier.fillMaxWidth().testTag("settings_module_category_" + category.name.lowercase()),
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                            verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                        ) {
+                            Text(moduleCategoryTitle(category), style = MaterialTheme.typography.titleSmall)
+                            categoryModules.forEach { module ->
+                                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                                    SettingSwitch(
+                                        label = moduleTitle(module.id),
+                                        checked = module.id in enabledModules,
+                                        onCheckedChange = { setModuleEnabled(module.id, it) },
+                                        switchTag = "settings_module_" + module.id,
+                                    )
+                                    Text(
+                                        moduleDescription(module.id),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        style = MaterialTheme.typography.bodySmall,
+                                    )
+                                }
+                            }
                         }
                     }
                 }
