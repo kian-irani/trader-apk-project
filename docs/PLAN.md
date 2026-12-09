@@ -5,7 +5,7 @@
 
 ## 0. وضعیت اجرایی جاری
 
-- [x] **DOC-05 — همگام‌سازی handoff پس از PR #285 و #287**: STATUS/PLAN/ROADMAP با main SHA و ادغام‌های واقعی به‌روز می‌شوند.
+- [ ] **DOC-05 — همگام‌سازی handoff پس از PR #285 و #287**: STATUS/PLAN/ROADMAP با main SHA و ادغام‌های واقعی به‌روز می‌شوند.
 - [x] **QA-REPORT-01 — regression فیلتر گزارش**: تست Compose برای بازه ۷ روز و بازگشت به همه تاریخچه؛ بدون تغییر محاسبات تولید.
 - [x] **UX-12 — هدرهای Trading/Reports**: PR #277 ادغام شد.
 - [x] **UX-13 — هدرهای Onboarding/Settings**: PR #273 ادغام شد.
