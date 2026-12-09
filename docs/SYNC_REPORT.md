@@ -310,20 +310,20 @@ Current `VERSION=1.0-dev` and default Gradle `versionName=1.0-dev`; the four tag
 ## Workflows and latest visible runs
 | Workflow | Path | Enabled/state | Latest visible run(s) |
 |---|---|---|---|
-| artwork-export.yml | `.github/workflows/artwork-export.yml` | file present; enabled state not exposed | PR #223 old head `8b1d7f1b`: run 48203223143 PASS; superseded by later head |
+| artwork-export.yml | `.github/workflows/artwork-export.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206697 PASS |
 | build.yml | `.github/workflows/build.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
-| ci.yml | `.github/workflows/ci.yml` | file present; enabled state not exposed | Main `d45da833`: run 48198920946 PASS; PR #223 run 48203223168 on old head was cancelled after branch advanced |
-| codeql.yml | `.github/workflows/codeql.yml` | file present; enabled state not exposed | Main `d45da833`: run 48198920956 PASS; PR #223 old-head run 48203223064 superseded |
-| delete-merged-topic-branch.yml | `.github/workflows/delete-merged-topic-branch.yml` | file present; enabled state not exposed | Main `d45da833`: run 48198920973 PASS; 0 branches deleted |
-| dependency-review.yml | `.github/workflows/dependency-review.yml` | file present; enabled state not exposed | PR #223 old head: run 48203223119 PASS; superseded by later head |
-| link-check.yml | `.github/workflows/link-check.yml` | file present; enabled state not exposed | Main `d45da833`: run 48198920902 PASS; PR #223 old head run 48203222974 PASS |
+| ci.yml | `.github/workflows/ci.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206737 PASS; Android unit tests, lint, Debug assembly, Room preflight and Roborazzi verify all passed |
+| codeql.yml | `.github/workflows/codeql.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206705 PASS |
+| delete-merged-topic-branch.yml | `.github/workflows/delete-merged-topic-branch.yml` | file present; enabled state not exposed | Main `d45da833`: run 48198920973 PASS; 0 branches deleted. SHA-gated cleanup will run after merge |
+| dependency-review.yml | `.github/workflows/dependency-review.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206702 PASS |
+| link-check.yml | `.github/workflows/link-check.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206715 PASS across tracked Markdown/HTML/XML files |
 | pages.yml | `.github/workflows/pages.yml` | file present; enabled state not exposed | Per-workflow history and Pages deployment state not exposed; owner UI verification required |
 | phase-preview-release.yml | `.github/workflows/phase-preview-release.yml` | file present; enabled state not exposed | Native Wellness preview `v0.7.0-preview.2`: run 47782662244 PASS |
 | release.yml | `.github/workflows/release.yml` | file present; enabled state not exposed | Manual production-release workflow; per-workflow history not exposed |
 | room-schema-record.yml | `.github/workflows/room-schema-record.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
 | screenshot-baseline-commit.yml | `.github/workflows/screenshot-baseline-commit.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
 | screenshot-record.yml | `.github/workflows/screenshot-record.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
-| web-validation.yml | `.github/workflows/web-validation.yml` | file present; enabled state not exposed | PR #223 old head: run 48203223191 PASS; superseded by later head |
+| web-validation.yml | `.github/workflows/web-validation.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206682 PASS; Legacy web/Android asset mirror synchronized |
 
 ## Root and top-level file map
 - `.github` (dir)
@@ -473,3 +473,9 @@ Issue #4 received the existing `enhancement` label after the baseline snapshot. 
 | Branch | PR | Verified state | Tip SHA | Decision |
 |---|---:|---|---|---|
 | `chore/disable-dependabot-automation` | [#202](https://github.com/kian-irani/trader-apk-project/pull/202) | PR closed unmerged; branch 1 ahead/17 behind; one-file diff deletes `.github/dependabot.yml` | `0a62809a0d67155c60f7ba17eebd6de961c38c07` | Preserve. This is a unique repository-policy change, not a routine dependency bump. Keep the current weekly config until the owner decides whether scheduled updates should stop; do not delete or merge this branch by assumption.
+
+
+## PR #223 exact-head verification
+- Head: `f3f0f50bf1bc097e550d018bfd5cb0ef73ae309c` — all six required workflow runs passed: CI `48204206737`, CodeQL `48204206705`, Documentation link check `48204206715`, Dependency Review `48204206702`, Web PWA Validation `48204206682`, Export artwork `48204206697`.
+- CI job `147964012227` passed Room schema preflight, Native privacy/runtime/quality guards and `./gradlew --no-daemon -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug`; Gradle reported BUILD SUCCESSFUL in 3m 15s. Roborazzi finalization completed successfully.
+- CI subjobs Documentation sync guard `147964011809` and Legacy JS regression/workflow lint `147964012140` passed. This is exact-head validation; it does not claim physical-device QA.
