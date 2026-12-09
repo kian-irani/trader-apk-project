@@ -5,7 +5,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
-import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasTestTag
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.ui.theme.TraderJournalTheme
@@ -79,9 +80,9 @@ class TradingReportsScreenTest {
             }
         }
 
-        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(3)
+        compose.onNodeWithTag("trading_reports_list").performScrollToNode(hasTestTag("report_net_eur"))
         compose.onNodeWithTag("report_net_eur").assertTextContains("40 EUR")
-        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(2)
+        compose.onNodeWithTag("trading_reports_list").performScrollToNode(hasTestTag("report_net_usd"))
         compose.onNodeWithTag("report_net_usd").assertTextContains("100 USD")
     }
 
@@ -108,9 +109,9 @@ class TradingReportsScreenTest {
             }
         }
 
-        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(2)
+        compose.onNodeWithTag("trading_reports_list").performScrollToNode(hasTestTag("report_net_known-usd"))
         compose.onNodeWithTag("report_net_known-usd").assertTextContains("100 USD")
-        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(3)
+        compose.onNodeWithTag("trading_reports_list").performScrollToNode(hasTestTag("report_net_unknown-currency"))
         compose.onNodeWithTag("report_net_unknown-currency").assertTextContains("—")
         compose.onNodeWithText("نتیجهٔ ثبت‌شده بدون کد ارز: 1").fetchSemanticsNode()
         compose.onNodeWithText("سود ناخالص: — ارز نامشخص", substring = true).fetchSemanticsNode()
