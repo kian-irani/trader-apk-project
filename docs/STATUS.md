@@ -34,12 +34,12 @@
 - [ ] NATIVE-15 — Release-candidate gates only after all quality/device acceptance.
 
 ## Findings
-- PR #221 was merged at `d45da8339194c632151c4142b7bac553399f95f6`; STATUS/PLAN/README references to `32938b8` are one commit stale unless updated in this commit. Issue #222 now tracks the remaining Phase 0 work.
-- Initial branch inventory contains 127 refs; comparison metrics are not yet complete.
-- `.github/workflows/delete-merged-topic-branch.yml` can delete branches without checking whether their tip SHA is recorded in SYNC_REPORT; this violates the current governance rule and is being hardened.
-- Root `CONTRIBUTING.md` and `docs/CONTRIBUTING.md` coexist; `docs/BUILDING.md` and `docs/BUILD_AND_TEST.md` coexist.
-- `.github/dependabot.yml` still schedules weekly Gradle and GitHub Actions updates; PR #202 to disable it was not merged.
-- Repository description is empty and topics are empty; Pages is configured as a capability but live deployment status is not yet verified.
+- PR #221 merged at `d45da8339194c632151c4142b7bac553399f95f6`; README files now link mutable status to this document, and docs/PLAN/MASTER_ROADMAP/CHANGELOG were reconciled.
+- Baseline inventory and compare/date metrics are complete for all 127 branch refs; see `docs/SYNC_REPORT.md`. PR #223 adds the current file map and docs-sync/branch-cleanup guards but is not yet merged.
+- Main's previous cleanup run `48198920973` deleted zero branches. The new SHA-recording gate is pending PR #223 merge; no branch has been deleted in this session.
+- Root `CONTRIBUTING.md` and `docs/CONTRIBUTING.md`, and `docs/BUILDING.md` and `docs/BUILD_AND_TEST.md`, are complementary and now cross-link.
+- `.github/dependabot.yml` still schedules weekly Gradle and GitHub Actions updates. PR #202 is closed unmerged; branch `chore/disable-dependabot-automation` remains one commit ahead/17 behind and deletes only the config. Preserve it until the owner decides whether scheduled updates should be disabled.
+- Repository description/topics are empty; Pages deployment and GitHub security alert settings remain owner-verification items.
 
 ## Decisions & Assumptions
 - Keep `main` immutable except through reviewed PRs; no force-push or history rewrite.
@@ -177,14 +177,15 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 ### PRهای باز
 
 - [#223](https://github.com/kian-irani/trader-apk-project/pull/223) — Phase 0 inventory, docs-sync guard and branch cleanup SHA gate; exact-head checks pending.
-- PRهای #208، #209، #211، #212، #214، #215 و #216 در این زنجیره ادغام شده‌اند؛ ۷ PR باز Dependabot (#78، #80–#84 و #86) همچنان نیازمند refresh و بررسی روی main جاری‌اند؛ #79 به‌دلیل نیاز Navigation 2.10.2/Lifecycle 2.11 به AGP 9.1 و SDK 37، و #85/#87/#88 به‌دلیل نیاز به ارتقای هماهنگ Toolchain بسته شدند؛ SHA همه شاخه‌ها حفظ شده است.
-- PRهای #201، #203، #204، #205، #206، #207، #208، #209، #211، #212، #214، #215 و #216 ادغام شده‌اند؛ #197 و #198 superseded/بسته‌اند و #199 نیز ادغام شده است.
-- PR #192 بسته شد چون پس از merge شدن PR #191 شاخه‌اش stale شد؛ همان تغییر تستی بدون تغییر در PR #193 منتقل و ادغام شد.
-- ۱۱ مورد Dependabot از #78 تا #88 هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
+- ۷ PR باز Dependabot (#78، #80–#84 و #86) همگی به Issue #224 متصل‌اند؛ باید روی main فعلی refresh و exact-head CI شوند.
+- PRهای #79، #85، #87 و #88 بسته شدند: #79 به‌دلیل نیاز Navigation 2.10.2/Lifecycle 2.11 به AGP 9.1 و SDK 37؛ #85/#87/#88 به‌دلیل ارتقای Toolchain ناسازگار به‌صورت مستقل. SHA شاخه‌ها در SYNC_REPORT حفظ شده است.
+- PR #202 برای غیرفعال‌کردن Dependabot بسته شد؛ شاخه `chore/disable-dependabot-automation` با SHA `0a62809a0d67155c60f7ba17eebd6de961c38c07` یک Commit جلوتر/۱۷ عقب‌تر و دارای diff حذف `.github/dependabot.yml` است؛ تا تصمیم مالک حفظ می‌شود.
+- PR #65 بسته و تغییرات cleanup آن با PR #184/current main superseded شده؛ شاخه `maintenance/branch-hygiene-automation` پس از merge گزارش Phase 0 و ثبت SHA حذف خواهد شد. PR #77 ادغام شده و شاخه `docs/polish-overhaul` دیگر وجود ندارد.
+- PRهای #201، #203، #204، #205، #206، #207، #208، #209، #211، #212، #214، #215، #216، #219، #220 و #221 ادغام شده‌اند؛ #197 و #198 superseded/بسته‌اند و #199 نیز ادغام شده است. PR #192 پس از merge شدن #191 بسته شد و تست آن در #193 منتقل شد.
 
-Snapshot تاریخی مقایسه Dependabot با main SHA `dce79e37c9f2681e793580722099586b428ac935` نشان می‌داد هر ۱۱ شاخه یک Commit جلوتر و ۲۸ تا ۹۲ Commit عقب‌تر هستند؛ هرکدام فقط یک Commit تغییر داشتند. Checkهای تاریخی #78، #80–#84 و #86 روی head قدیمی موفق بودند؛ #79، #85، #87 و #88 دارای شکست در Android/Kotlin یا workflow lint بودند. این مقایسه قدیمی، اعتبارسنجی روی main فعلی محسوب نمی‌شود و باید پیش از هر تصمیم دوباره انجام شود. هیچ PR یا شاخه Dependabot ادغام/حذف نشده است.
+**تاریخچه Dependabot:** Snapshot قدیمی روی main SHA `dce79e37c9f2681e793580722099586b428ac935` هر ۱۱ PR اولیه را یک Commit جلوتر و ۲۸ تا ۹۲ Commit عقب‌تر نشان می‌داد؛ نتایج آن فقط تاریخی‌اند. مقایسه کامل baseline جدید و تصمیم هر PR در `docs/SYNC_REPORT.md` ثبت شده است.
 
-**Branch cleanup audit تاریخی:** Workflow [48128452407](https://github.com/kian-irani/trader-apk-project/actions/runs/48128452407) روی main SHA `dce79e37c9f2681e793580722099586b428ac935` با موفقیت اجرا شد و گزارش نهایی آن `Deleted 0; preserved 111` بود. تمام شاخه‌های باقی‌مانده به‌علت PR باز یا diff/Commit منحصربه‌فرد حفظ شدند؛ حذف دستی شاخه‌های diverged خلاف سیاست مخزن است. شاخه `chore/disable-dependabot-automation` نیز یک Commit منحصربه‌فرد دارد که `.github/dependabot.yml` را حذف می‌کند؛ این تغییر در main ادغام نشده و عمداً دست‌نخورده باقی مانده است. فایل فعلی `.github/dependabot.yml` همچنان زمان‌بندی هفتگی دارد؛ توقف کامل زمان‌بندی نیازمند تصمیم/اقدام جداگانه مالک است.
+**Branch cleanup audit:** Workflow تاریخی [48128452407](https://github.com/kian-irani/trader-apk-project/actions/runs/48128452407) روی SHA قدیمی `dce79e37c9f2681e793580722099586b428ac935`، `Deleted 0; preserved 111` گزارش کرد. آخرین main cleanup run [48198920973](https://github.com/kian-irani/trader-apk-project/actions/runs/48198920973) روی `d45da8339194c632151c4142b7bac553399f95f6` نیز صفر شاخه حذف کرد. شاخه‌های دارای diff منحصربه‌فرد حفظ شدند.
 
 ## GitHub Issues
 
@@ -223,6 +224,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 6. اجرای Branch inventory نهایی؛ Workflow #184 فقط شاخه‌های کاملاً contained در main را حذف می‌کند و شاخه‌های دارای diff منحصربه‌فرد را حفظ می‌کند.
 
 ## نقطه ادامه
-1. Main جاری: `d45da8339194c632151c4142b7bac553399f95f6`; PR #221 ادغام شده است. Post-merge workflowهای اصلی در زمان snapshot در حال اجرا بودند و باید نتیجه نهایی بررسی شود.
-2. ادامه Phase 0.1 از `docs/SYNC_REPORT.md`: تکمیل branch compare/date و بررسی همه open PR/issue/workflow.
-3. سپس Phase 0.2–0.6؛ هیچ Feature work جدیدی تا تکمیل Phase 0 آغاز نشود.
+1. Main جاری `d45da8339194c632151c4142b7bac553399f95f6` و post-merge CI/CodeQL/docs/safe-cleanup همگی PASS هستند.
+2. PR #223 را فقط پس از سبزشدن CI، CodeQL، Docs Sync، link check، Web validation و Room/Roborazzi exact-head checks ادغام کن.
+3. پس از ادغام، ثبت SHA نهایی شاخه و نتیجه cleanup؛ سپس Issue #224 و هفت Dependabot PR با refresh روی main جاری.
+4. تکمیل Phase 0.3–0.7 و owner-only steps؛ تا تکمیل Phase 0 کار Feature جدید شروع نشود.
