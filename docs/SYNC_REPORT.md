@@ -522,3 +522,9 @@ PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `482
 ## Follow-up PR #226
 - PR #226 links to Issue #225 and adds a guarded skip for HTTP 404 when a branch disappears after inventory, plus a validator regression assertion.
 - Issue #225 remains open until the next main-push cleanup workflow succeeds. The failed run `48206784999` deleted zero branches.
+
+
+## Follow-up audit branch preservation (2026-12-09)
+- The inventory branch `chore/phase0-repository-sync` was subsequently advanced after its Phase 0 work had already been merged by PR #223. Its latest observed tip is `7f89259f78b58b1c87a8b524503d2f99d4bfd1ad` (created 2026-12-09T07:33:01Z). This SHA is recorded here before any cleanup action.
+- The post-PR #223 follow-up branch `docs/post-phase0-merge-sync` (PR #226) contains the authoritative, newer reconciliation: it updates the same governance, STATUS, SYNC_REPORT and REPO_MAP surfaces with current main SHA `02ddb492b5944fd80471fd7322352ee1fd568543`, the newer 125-branch inventory, six remaining dependency PRs, and the stronger 404-safe branch cleanup validator. CODEOWNERS and PR-template changes are identical across the two branches. The older Phase 0 branch's remaining docs/workflow deltas are therefore superseded by PR #226; do not merge its stale inventory separately.
+- Decision: preserve the latest tip SHA above in this audit, keep the branch until PR #226 is merged and current main confirms the newer inventory/guard, then delete only after verifying all unique content is superseded. No force-push or history rewrite.
