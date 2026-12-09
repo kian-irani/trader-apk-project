@@ -1,5 +1,5 @@
 # Master Roadmap — Life & Trading Assistant
-> بازبینی دامنه و ترتیب اجرا: 2026-12-09؛ main `41531f82b5e9e0d850c722bfb1c42b564686cdc4` پس از PR #239 است. Safe cleanup `48265932429` با ۵۳ حذف / ۸۲ حفظ موفق شد؛ CI `48265932347` و CodeQL `48265932368` در آخرین snapshot در حال اجرا بودند.
+> بازبینی دامنه و ترتیب اجرا: 2026-12-09؛ main `41531f82b5e9e0d850c722bfb1c42b564686cdc4` پس از PR #239 است. Safe cleanup `48265932429` با ۵۳ حذف / ۸۲ حفظ موفق شد؛ CI `48265932347` و CodeQL `48265932368` هر دو PASS شدند.
 > PRهای وابستگی سازگار #228، #229، #231، #232 و #233 ادغام شده‌اند؛ #230 و #227 closed-unmerged/superseded. Issue #224 (dependencies) و #225 (cleanup race) completed/closed هستند.
 > مرجع وضعیت اجرا: [STATUS.md](STATUS.md) · برد تسک‌ها: [PLAN.md](PLAN.md)
 
