@@ -258,3 +258,36 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - MT5 opt-in، محدود، قابل لغو و بدون اجرای سفارش.
 - تجربه فارسی/RTL با دسترس‌پذیری و عملکرد مناسب روی گوشی واقعی.
 - انتشار قابل نصب با provenance و وضعیت امنیتی روشن.
+
+
+## Approved Native completion sequence — P0 to P4
+
+این مسیر پیش از RC و مطابق تأیید مالک اجرا می‌شود. هر مرحله فقط پس از خروج مرحله قبل وارد پیاده‌سازی می‌شود؛ ریزتسک‌ها، مالکیت فایل و تست‌های هر PR در [PLAN.md بخش 4A](PLAN.md) ثبت شده‌اند.
+
+| مرحله | تحویل قابل مشاهده | وابستگی و Gate خروج |
+|---|---|---|
+| P0 — Legacy evidence | استخراج واقعی ZIP، grammar اعلان، behavior matrix، مقایسه Native و fixtureهای ناشناس | منبع و شواهد باید مشخص باشند؛ نبود عکس اعلان در ZIP ثبت شده؛ fixtureهای Kotlin قبل از parser port ساخته شوند |
+| P1 — MT5 event engine | Order operation/type، Deal relation، Position Modified، ticket/account/server matching، replay، initial/current SL/TP و review proposal | parser tests + matcher tests + privacy tests؛ ابهام فقط Pending؛ Room migration فقط در صورت نیاز و با تمام الزامات backup |
+| P2 — Automatic planner | قالب‌های آماده، generator قطعی، conflict preview، regeneration امن و reminder reconciliation | tests برای تاریخ/هفته، timezone/DST، نیمه‌شب، تعهد ثابت و preservation؛ no network |
+| P3 — Welcome and Settings | Welcome چندمرحله‌ای، onboarding قابل Resume، Preview برنامه، Settings گروه‌بندی‌شده و single source of truth | DataStore/Compose tests، skip/denied/revoked، process recreation؛ permission جدید بدون approval ممنوع |
+| P4 — UX and handoff | یکپارچگی صفحات، حالت‌های Empty/Error/Disabled، RTL/LTR، فونت، TalkBack و Debug APK | fast gate و required checks روی exact head؛ Device QA فقط با شواهد مالک؛ APK unsigned تستی است نه RC |
+
+### P0/P1 — نکات فنی غیرقابل حذف
+- Legacy Listener فقط package substring و header حساب را فیلتر می‌کرد و متن خام را در صف 500تایی SharedPreferences نگه می‌داشت؛ Native باید package filter دقیق، دو consent gate، payload transient، dedupe پایدار و retention محدود داشته باشد.
+- Legacy parser از `added/canceled/cancelled/modified/expired order`، چهار pending type، Deal، Position Modified و old/new SL/TP پشتیبانی می‌کرد؛ Native فعلی هنوز این grammar را پوشش نمی‌دهد.
+- Legacy matching با چهار رقم آخر حساب و candidate اول می‌توانست collision/ambiguous match بسازد؛ این رفتار مرجع parity نیست و نباید به Kotlin منتقل شود.
+- Related order/deal/position tickets مستقل بمانند؛ symbol/side/volume/time فقط candidate guard هستند، نه مجوز auto-apply.
+- مقدار SL/TP ناموجود، صفر صریح (Remove) و مقدار مثبت (Set) سه وضعیت متفاوت‌اند؛ Initial values و history هرگز با current values بازنویسی نمی‌شوند.
+- هیچ معامله‌ای خودکار و بی‌بازبینی به ژورنال نوشته نمی‌شود؛ event parsing/matching می‌تواند خودکار باشد اما import/change به Preview و تأیید کاربر نیاز دارد.
+
+### P2/P3 — نکات محصولی غیرقابل حذف
+- قالب پیش‌فرض باید روز معاملاتی، بدون معامله، تمرین/Backtest، تعطیل و استراحت را پوشش دهد؛ ساعت‌ها از timezoneهای IANA و ورودی کاربر ساخته شوند، نه از ثابت‌های غیرقابل ویرایش.
+- regeneration فقط آینده و template-generated/untouched را تغییر می‌دهد؛ Completed، Historical، Manual، Personal و Fixed Commitment حفظ می‌شوند.
+- Onboarding و Settings باید از یک مدل/Repository استفاده کنند؛ بازگشت، Skip، Resume، denial و process recreation نباید داده کاربر را پاک کنند.
+- مجوزهای Notification/MT5/Health Connect اختیاری‌اند؛ نبود آن‌ها نباید Life Planner را مسدود کند.
+
+### خروج از P4 و آمادگی نسخه آزمایشی
+- تمام unit/domain/repository/Compose tests و required checks روی exact PR head موفق باشند.
+- Room تغییرکرده فقط با schema snapshot تولیدشده، migration، data-preservation، backup version bump و restore compatibility پذیرفته شود.
+- APK Debug unsigned از CI برای نصب مالک آماده شود؛ Device QA روی Galaxy A53، signing، Play Store و انتشار عمومی Owner-only هستند.
+- تا بسته‌شدن Gateهای A–I و پذیرش واقعی، RC/Production آماده اعلام نمی‌شود.
