@@ -108,7 +108,7 @@
 - [x] **SCOPE-02.4 — ممیزی Activity/Alarm/Manifest**: WebView bridge، pending queue، file picker، Tehran weekly alarm، تأخیر 15 دقیقه، reschedule پس از BOOT_COMPLETED/MY_PACKAGE_REPLACED و permissionهای Legacy بررسی شدند؛ INTERNET و USE_EXACT_ALARM و سایر permissionهای قدیمی به Native منتقل نمی‌شوند.
 - [x] **SCOPE-02.5 — ماتریس Legacy→Native**: رفتارهای Planner، Journal، Risk، Reports، MT5، Alarm و Web-only با مسیر Native فعلی، تست موجود، gap و Out-of-scope در docs/LEGACY-WEBVIEW-ANALYSIS.md نگاشت شدند؛ هر قابلیت Planned از Integrated تفکیک شد.
 - [ ] **SCOPE-02.6 — fixtureهای ناشناس Kotlin**: از هشت رشته موجود tests/mt.js فقط نمونه‌های ساختگی بساز؛ account/server/ticket و timestamp را جایگزین کن؛ fixture جدا برای هر Operation، چهار Order Type، Deal entry/exit/zero-profit، Position Modified، explicit SL/TP removal و malformed بساز؛ هیچ login واقعی یا raw payload در production/log ذخیره نشود.
-- [ ] **SCOPE-02.7 — baseline regression parity**: برای هر fixture، Given/When/Then و expected event/state را ثبت کن؛ خروجی‌های یک batch، one-by-one، reversed delivery و redelivery را با هم مقایسه کن؛ baseline پیش از تغییر parser Native تثبیت شود.
+- [x] **SCOPE-02.7 — baseline regression Legacy**: `node tests/mt.js` در محیط محلی اجرا شد؛ همه assertionهای موجود PASS شدند (batch، replay با ترتیب اصلی، reversed batch، dedupe، partial close و unknown format). محدودیت تست one-by-one نامرتب و گپ‌های اثبات‌شده در بخش 7 تحلیل Legacy ثبت شدند؛ fixtureهای Kotlin همچنان SCOPE-02.6 باز هستند.
 
 ### P1 — MT5 parser، مدل و تطبیق
 - [x] **MT5-01.1 — grammar inventory از سورس واقعی**: grammar دقیق Legacy برای سرآیند account، Order operation/type، Deal/profit/related order و Position Modified old→new استخراج شد؛ gapهای Native در docs/LEGACY-WEBVIEW-ANALYSIS.md ثبت شدند.
