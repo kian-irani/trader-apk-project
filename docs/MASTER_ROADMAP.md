@@ -1,19 +1,19 @@
 # Master Roadmap — Life & Trading Assistant
-> آخرین ممیزی فازها: 2026-12-09؛ PRهای #255 تا #257 ادغام شده‌اند؛ آخرین merge SHA ثبت‌شده `a180805f0c787c87494eff6e4d01ba4e550835b1` است. PR #257 پوشش خودکار font scale 1.3x را برای Today و Trading تکمیل کرد؛ پذیرش تمام صفحه‌ها و Device QA همچنان باز است.
+> آخرین ممیزی فازها: 2026-12-09؛ PRهای #255 تا #259 ادغام شده‌اند؛ آخرین merge SHA ثبت‌شده `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c` است. PR #257 پوشش font scale 1.3x، PR #258 assert صریح RTL برای Today/Trading و PR #259 regression رضایت دو مرحله‌ای MT5 را اضافه کردند؛ پذیرش تمام صفحه‌ها و Device QA همچنان باز است.
 > وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
 
-## Latest phase acceptance audit — 2026-12-09 (post PR #257)
+## Latest phase acceptance audit — 2026-12-09 (post PR #259)
 
 | فاز | وضعیت | موارد باقی‌مانده برای خروج |
 |---|---|---|
 | A — Foundation | Implementation complete | کنترل پیوسته Toolchain/CI و schema؛ بدون تغییر Major بدون ماتریس سازگاری |
-| B — Onboarding/Settings/Permissions | Integrated; module dependency mismatch fixed in PR #248 | permission denied/revoked، resume/skip، timezone و permission lifecycle روی دستگاه؛ Issues #44/#47 |
+| B — Onboarding/Settings/Permissions | Integrated; module dependency mismatch fixed in PR #248 | permission denied/revoked، resume/skip، timezone و permission lifecycle روی دستگاه؛ PR #259 تست خودکار gate رضایت MT5 را افزوده اما grant/revoke واقعی همچنان Device QA است؛ Issues #44/#47 |
 | C — Life Core | Integrated; standalone module registry fixed in PR #248; Today entry test #246 | Today end-to-end، reminders، timezone/DST، restart و Health Connect واقعی؛ Issues #4/#46/#50 |
 | D — Trading Journal/Risk | Core integrated; acceptance open | گزارش‌ها، حساب/ارز، edge cases مالی، filters، detail screens و UX نهایی؛ Issues #31/#52 |
-| E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، notification variants و عدم افشای raw payload؛ Issues #45/#48/#49. Automated tests #237/#242/#244 cover ambiguity, breakeven, ordering and hedged selection |
+| E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، notification variants و عدم افشای raw payload؛ PR #259 consent gating/persistence را در Compose regression پوشش می‌دهد؛ grant/revoke واقعی و lifecycle هنوز Device QA هستند؛ Issues #45/#48/#49. Automated tests #237/#242/#244 cover ambiguity, breakeven, ordering and hedged selection |
 | F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device؛ Issue #32 |
 | G — Reports | Basic reports integrated | calculation correctness, date-window edges, currency/account separation and empty/error UX |
-| H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization, RTL/LTR, TalkBack, focus/touch targets, 1.0x/1.3x/1.8x font scale and profiling; automated 1.3x coverage now includes Today and Trading only; Issues #31/#52/#32 |
+| H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization, RTL/LTR, TalkBack, focus/touch targets, 1.0x/1.3x/1.8x font scale and profiling; automated 1.3x coverage includes Today and Trading only, with explicit RTL assertions in PR #258; other destinations, TalkBack and physical QA remain open; Issues #31/#52/#32 |
 | I — Native/Legacy retirement | Android Runtime boundary complete | dependency/APK audit and fresh install/upgrade/restart/device smoke; Issue #32 |
 | J — Release Candidate | Blocked by A–I acceptance | device evidence, all exact-head/main gates, artifact provenance and explicit release approval; current v0.7.0-preview.2 remains Wellness-only unsigned Debug |
 
@@ -121,6 +121,8 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 خروجی: NotificationListenerService، دو Gate رضایت، allowlist بسته‌ها، parser ساختاریافته، dedupe، Room inbox، review/edit/discard و import صریح. واردسازی معامله باز فقط از DEAL انجام می‌شود؛ شناسه حساب MT5 روی رکورد واردشده ذخیره می‌شود و Close ژورنال فقط برای DEAL با حجم کامل و حساب منطبق پذیرفته می‌شود. در UI نیز دکمه‌های «ثبت معامله باز» و «ثبت خروج» فقط برای DEAL نمایش داده می‌شوند؛ ORDER فقط قابل اصلاح/بررسی/حذف است.  
 خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. PR #186 بخش bounded pending queue و هشدار queue-full/storage failure را پیاده‌سازی کرده؛ PR #204 بازپخش خودکار پس از ۲۴ ساعت و dedupe را با تست پوشش داده است؛ PR #209 نوع DEAL و حجم کامل را برای Close enforce می‌کند؛ PR #212 ORDER را از مسیر open import رد می‌کند؛ PR #214 تطبیق account ticket را با Room migration 6→7 و backup round-trip اضافه می‌کند؛ PR #216 گزینه‌های journal import را برای ORDER از UI حذف می‌کند و تست‌های Compose مثبت/منفی دارد. اتصال مجدد واقعی Listener و Device QA هنوز شرط خروج‌اند. Partial close هنوز پشتیبانی نمی‌شود و در Pending باقی می‌ماند؛ رکوردهای دستی/قدیمیِ بدون account binding فقط با تأیید صریح کاربر قابل انتخاب‌اند.
 
+Workstream NATIVE-10.10: PR #259 با merge SHA `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c` test tag سوییچ consent و regression برای disabled/enabled Notification Access و persistence هنگام Save را اضافه کرد. این فقط رفتار UI/Settings را می‌سنجد؛ مجوز Android خودکار اعطا نمی‌شود و QA فیزیکی grant/revoke/restart همچنان شرط خروج است.
+
 ### PHASE F — Backup, Restore & Data Portability
 **شناسه:** NATIVE-11  
 **وضعیت:** پیاده‌سازی و تست خودکار ادغام‌شده؛ Device QA باز  
@@ -139,6 +141,8 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 خروج: بررسی مجوز/سرویس/exported components، storage/backup، parser، log redaction، RTL/LTR، Font Scale، TalkBack، reduced motion و profiling دستگاه.
 
 Workstream موازی NATIVE-13.1: PR #220 با merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد. تست‌های semantics برای TalkBack در `TraderMetricCard` و `TraderStatusChip` و نمایش محتوا در fontScale=2.0 اضافه شده‌اند؛ تمام Checkهای exact-head و post-merge CI/CodeQL PASS هستند. این تست‌ها پوشش خودکار را افزایش می‌دهند اما جایگزین TalkBack و بررسی فونت روی دستگاه واقعی نیستند.
+
+Workstream UX-09: PR #258 با merge SHA `cf62a74de8f76a95efa1aa1b00ffeedcdb6fa23e` در font scale 1.3x جهت RTL را در Today و Trading صریحاً set و assert می‌کند. این دو صفحه تنها پوشش جدید هستند و به معنی پذیرش تمام مقصدها نیست.
 
 ### PHASE I — Native Parity & Legacy Retirement
 **شناسه:** NATIVE-14  
