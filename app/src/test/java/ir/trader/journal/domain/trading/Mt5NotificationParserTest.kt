@@ -102,6 +102,16 @@ class Mt5NotificationParserTest {
     }
 
     @Test
+    fun rejectsWhitespaceThousandsSeparatorWithoutGuessing() {
+        assertNull(
+            Mt5NotificationParser.parse(
+                "'123456': deal #987 buy 0.10 XAUUSD at 2 650.50",
+                1_800_000_000_000L,
+            ),
+        )
+    }
+
+    @Test
     fun rejectsLocaleSpecificDecimalAndThousandsSeparatorsWithoutGuessing() {
         assertNull(
             Mt5NotificationParser.parse(
