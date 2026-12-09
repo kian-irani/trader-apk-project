@@ -27,6 +27,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.ui.components.TraderEmptyState
+import ir.trader.journal.ui.components.TraderMetricCard
+import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.domain.model.CalendarEvent
 import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
@@ -70,7 +73,7 @@ fun PersonalScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
-        Text("امور شخصی", style = MaterialTheme.typography.headlineMedium)
+        TraderSectionHeader(title = "امور شخصی", subtitle = "رویدادها و مدیریت مالی روزمره")
         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             FilterChip(selected = tab == PersonalTab.EVENTS, onClick = { tab = PersonalTab.EVENTS }, label = { Text("رویدادها") })
             FilterChip(selected = tab == PersonalTab.FINANCE, onClick = { tab = PersonalTab.FINANCE }, label = { Text("درآمد و هزینه") })
@@ -79,8 +82,8 @@ fun PersonalScreen(
         if (isLoading) Text("در حال بارگذاری اطلاعات…", color = MaterialTheme.colorScheme.onSurfaceVariant)
         when (tab) {
             PersonalTab.EVENTS -> {
-                Text("تقویم و قرارها", style = MaterialTheme.typography.titleLarge)
-                if (events.isEmpty()) Text("رویدادی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                TraderSectionHeader(title = "تقویم و قرارها", subtitle = "برنامه‌ها و رویدادهای ثبت‌شده")
+                if (events.isEmpty()) TraderEmptyState(title = "هنوز رویدادی ثبت نشده", message = "قرارها و برنامه‌های شخصی را از این بخش اضافه کنید.", modifier = Modifier.testTag("personal_events_empty"))
                 events.forEach { event ->
                     Card {
                         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
@@ -102,21 +105,33 @@ fun PersonalScreen(
                 }
             }
             PersonalTab.FINANCE -> {
-                Text("ثبت مالی", style = MaterialTheme.typography.titleLarge)
+                TraderSectionHeader(title = "ثبت مالی", subtitle = "جمع‌بندی جداگانه برای هر واحد پول")
                 val totals = transactions.groupBy { it.currencyCode }
                 totals.forEach { (currency, rows) ->
                     val income = rows.filter { it.kind == FinanceKind.INCOME }.sumOf { it.amountMinor }
                     val expense = rows.filter { it.kind == FinanceKind.EXPENSE }.sumOf { it.amountMinor }
-                    Card {
-                        Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                            Text(currency, style = MaterialTheme.typography.titleMedium)
-                            Text("درآمد: ${formatMinor(income, currency)}")
-                            Text("هزینه: ${formatMinor(expense, currency)}")
-                            Text("مانده: ${formatMinor(income - expense, currency)}", color = MaterialTheme.colorScheme.primary)
+                    Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                        Text(currency, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                            TraderMetricCard(
+                                label = "درآمد",
+                                value = formatMinor(income, currency),
+                                modifier = Modifier.weight(1f).testTag("personal_income_$currency"),
+                            )
+                            TraderMetricCard(
+                                label = "هزینه",
+                                value = formatMinor(expense, currency),
+                                modifier = Modifier.weight(1f).testTag("personal_expense_$currency"),
+                            )
+                            TraderMetricCard(
+                                label = "مانده",
+                                value = formatMinor(income - expense, currency),
+                                modifier = Modifier.weight(1f).testTag("personal_balance_$currency"),
+                            )
                         }
                     }
                 }
-                if (transactions.isEmpty()) Text("تراکنشی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (transactions.isEmpty()) TraderEmptyState(title = "هنوز تراکنشی ثبت نشده", message = "درآمدها و هزینه‌ها را ثبت کنید؛ جمع‌بندی هر ارز جداگانه نمایش داده می‌شود.", modifier = Modifier.testTag("personal_transactions_empty"))
                 transactions.forEach { transaction ->
                     Card {
                         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
