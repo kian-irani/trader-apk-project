@@ -2,6 +2,8 @@
 
 Thank you for considering a contribution to Life & Trading Assistant.
 
+For the detailed Persian-first Native Android workflow and QA policy, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
+
 ## Before you start
 - Read [AGENTS.md](AGENTS.md), [the Plan](docs/PLAN.md) and [the architecture](docs/ARCHITECTURE.md).
 - Open an issue or discussion for substantial proposals.
