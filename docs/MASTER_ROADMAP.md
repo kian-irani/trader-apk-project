@@ -126,7 +126,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 **وضعیت:** Guardrailهای پایه ادغام‌شده؛ جهت RTL/LTR ریشه در PR #191 اصلاح شد؛ ممیزی جامع و Device QA باز  
 خروج: بررسی مجوز/سرویس/exported components، storage/backup، parser، log redaction، RTL/LTR، Font Scale، TalkBack، reduced motion و profiling دستگاه.
 
-Workstream موازی NATIVE-13.1: PR #220 تست‌های semantics برای TalkBack در `TraderMetricCard` و `TraderStatusChip` و نمایش محتوا در fontScale=2.0 را اضافه کرده است؛ head `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4` هنوز در انتظار CI/CodeQL exact-head است. این تست‌ها پوشش خودکار را افزایش می‌دهند اما جایگزین TalkBack و بررسی فونت روی دستگاه واقعی نیستند.
+Workstream موازی NATIVE-13.1: PR #220 تست‌های semantics برای TalkBack در `TraderMetricCard` و `TraderStatusChip` و نمایش محتوا در fontScale=2.0 را اضافه کرده است؛ head `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4` تمام Checkهای exact-head را PASS کرده است (CI `48195324206`، CodeQL `48195324122`، Docs `48195324123`، Dependency Review `48195324112`، Artwork `48195324145`) و فقط merge/post-merge verification و Device QA باقی است. این تست‌ها پوشش خودکار را افزایش می‌دهند اما جایگزین TalkBack و بررسی فونت روی دستگاه واقعی نیستند.
 
 ### PHASE I — Native Parity & Legacy Retirement
 **شناسه:** NATIVE-14  
