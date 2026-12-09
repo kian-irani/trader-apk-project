@@ -273,6 +273,7 @@ class PlannerScreensTest {
             }
         }
 
+        composeRule.onNodeWithTag("today_empty_state").assertIsDisplayed()
         composeRule.onNodeWithText("هنوز فعالیتی برای امروز برنامه‌ریزی نشده است.").assertIsDisplayed()
         composeRule.onNodeWithText("برای ساختن برنامه روزانه، یک فعالیت اضافه کنید.").assertIsDisplayed()
         composeRule.onNodeWithTag("today_open_planner").performScrollTo().assertIsDisplayed()
