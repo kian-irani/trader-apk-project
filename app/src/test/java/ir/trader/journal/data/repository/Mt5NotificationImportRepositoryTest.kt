@@ -235,6 +235,61 @@ class Mt5NotificationImportRepositoryTest {
         }
     }
 
+    @Test
+    fun zeroProfitCloseIsRecordedAsBreakevenAndReviewsTheEvent() = runBlocking {
+        val database = newDatabase()
+        try {
+            val inbox = database.mt5NotificationInboxDao()
+            inbox.insertIfNew(
+                pendingEvent(id = "zero-profit-close", side = "SELL", profit = 0.0),
+            )
+            val original = openTrade()
+            database.tradeRecordDao().upsert(original)
+            val repository = Mt5NotificationImportRepository(database)
+
+            assertTrue(repository.applyAsCloseToExistingTrade("zero-profit-close", original.id))
+
+            val closed = database.tradeRecordDao().getById(original.id)!!
+            assertEquals(2_650.5, closed.exitPrice!!, 0.0)
+            assertEquals(0.0, closed.profitLoss!!, 0.0)
+            assertEquals("USD", closed.profitCurrencyCode)
+            assertTrue(database.mt5NotificationInboxDao().observePending().first().isEmpty())
+            assertEquals(
+                "REVIEWED",
+                database.mt5NotificationInboxDao().observeRecent(10).first().single().reviewState,
+            )
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun outOfOrderCloseEventCannotCloseTradeAndRemainsPending() = runBlocking {
+        val database = newDatabase()
+        try {
+            val inbox = database.mt5NotificationInboxDao()
+            inbox.insertIfNew(
+                pendingEvent(id = "out-of-order-close", side = "SELL").copy(
+                    postedAtEpochMillis = 1_600_000_000_000L,
+                ),
+            )
+            val original = openTrade()
+            database.tradeRecordDao().upsert(original)
+            val repository = Mt5NotificationImportRepository(database)
+
+            assertFalse(repository.applyAsCloseToExistingTrade("out-of-order-close", original.id))
+
+            assertEquals(original, database.tradeRecordDao().getById(original.id))
+            assertEquals(1, inbox.observePending().first().size)
+            assertEquals(
+                "PENDING",
+                inbox.observeRecent(10).first().single().reviewState,
+            )
+        } finally {
+            database.close()
+        }
+    }
+
     private fun pendingEvent(
         id: String,
         side: String,
