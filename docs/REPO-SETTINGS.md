@@ -68,6 +68,8 @@ Safe-to-delete candidates recorded after PR #223:
 
 The integration can list workflow definitions and the latest 100 repository-wide runs, but it does not expose a reliable per-workflow `workflow_id` run-history filter in this session. Therefore a complete last-10-runs ledger for each of the 14 workflows is not asserted from partial results.
 
+Configuration audit: all 14 workflow files now declare explicit least-privilege permissions and concurrency groups. Main CI/CodeQL/docs/Web/Pages passed on `02ddb492b5944fd80471fd7322352ee1fd568543`. The safe cleanup workflow's run `48206784999` failed on a 404 because Dependabot removed the merged setup-python branch between inventory and comparison; no deletion occurred. The follow-up branch adds a 404 skip and a validator assertion before the next cleanup run.
+
 Owner-only verification:
 
 1. Open the repository **Actions** tab.
