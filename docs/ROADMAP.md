@@ -29,7 +29,7 @@
 
 این جدول هدف نسخه‌ها را نشان می‌دهد؛ ادغام کد یا CI سبز به‌تنهایی به معنی تکمیل نسخه یا انتشار APK نیست.
 
-## وضعیت واقعی در ۹ دسامبر ۲۰۲۶ — main پس از PRهای #264 تا #272
+## Historical snapshot — وضعیت قدیمی پیش از PRهای #273 تا #287 (superseded)
 
 - PR #246 ورودی‌های فعال Life، Wellness و Personal در Today را هنگام خاموش‌بودن Planner تست می‌کند.
 - PR #248 Registry را اصلاح کرد تا Sleep/Habits/Fitness/Study/Personal مستقل از Planner باشند؛ dependencyهای Journal→Trading و Reports→Planner+Trading حفظ شدند.
