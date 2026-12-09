@@ -147,7 +147,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 ## نقطه ادامه
 
-1. PR #216 روی main SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` ادغام شده است. PR #219 برای فیلتر کامل گزینه‌های Close در UI باز است؛ head و وضعیت Checkها در Snapshot بالای سند ثبت شده و تا سبزشدن همه Checkها ادغام نمی‌شود. تمام ۸ Check exact-head روی SHA `93d6cf6db98b7da5f0b7e6a06261146a8a5fe38a` موفق بودند؛ post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe cleanup نیز روی همین merge SHA PASS شدند.
+1. آخرین main `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` با PR #220 به‌روزرسانی شد؛ exact-head checks آن PASS هستند و post-merge Android CI/CodeQL در Snapshot بالای سند در حال اجرا ثبت شده‌اند. PR #219 برای فیلتر کامل گزینه‌های Close در UI باز است؛ head و وضعیت Checkهای آن در Snapshot بالا ثبت شده و تا سبزشدن همه Checkهای exact-head ادغام نمی‌شود. PR #216 و post-merge main پیشین نیز با تمام Checkها PASS بودند.
 2. انجام Device QA برای Health Connect provenance، pagination، offsets، DST، overlap و حفظ رکوردهای دستی؛ Issueهای #50 و #46.
 3. تکمیل MT5 lifecycle و UI QA روی گوشی: اعطا/لغو مستقل دو Gate، اعلان واقعی، reconnect/replay، force-stop و تأیید عدم Capture پس از revoke. PR #209 Close را به DEAL و حجم کامل محدود کرد؛ PR #212 ORDER را از مسیر open import رد می‌کند؛ PR #214 Close از حساب متفاوت را برای معامله MT5 متصل رد می‌کند؛ PR #216 دکمه‌های import را برای ORDER پنهان می‌کند. Partial close هنوز پشتیبانی نمی‌شود و باید Pending بماند؛ Issueهای #49 و #45.
 4. ادامه UX-00…UX-07، Settings/Permission Center، Backup/Restore و Reminders با تست‌های مستقل و بدون ادعای Device QA پیش از اجرای واقعی.
