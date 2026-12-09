@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` پس از merge PR #251 است. PR #251 استقلال صفحات Life و Wellness از Planner را با Compose/Robolectric regression پوشش داد. PR #251 was squash-merged as `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` on 2026-12-09. Exact-head Android CI, CodeQL, Dependency Review, Documentation Link Check and Artwork checks all passed. Post-merge CI `48305625324` and CodeQL `48305625258` were still running at this snapshot; safe cleanup `48305625353` passed and preserved 74 refs (0 deleted) because the newly merged PR branch tip was not yet present in the exact-SHA inventory.
+> آخرین بازبینی: 2026-12-09؛ main `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` پس از merge PR #251 است. PR #251 استقلال صفحات Life و Wellness از Planner را با Compose/Robolectric regression پوشش داد. PR #251 was squash-merged as `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` on 2026-12-09. Exact-head Android CI, CodeQL, Dependency Review, Documentation Link Check and Artwork checks all passed. Post-merge Android CI `48305625324` and CodeQL `48305625258` both passed; safe cleanup `48305625353` passed and preserved 74 refs (0 deleted) because the newly merged PR branch tip was not yet present in the exact-SHA inventory.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -39,9 +39,7 @@
 
 ## 4. تسک‌های اولویت‌دار
 
-- [x] **QA-02 — Screen-level module independence regression (PR #251)**: Sleep/Habits در Life، Study و Fitness در Wellness بدون Planner بررسی شدند؛ empty state نیز پوشش داده شد. Exact-head checks PASS؛ post-merge CI/CodeQL در زمان این snapshot در حال اجرا هستند.
-
-## 4. تسک‌های اولویت‌دار
+- [x] **QA-02 — Screen-level module independence regression (PR #251)**: Sleep/Habits در Life، Study و Fitness در Wellness بدون Planner بررسی شدند؛ empty state نیز پوشش داده شد. Exact-head checks PASS؛ post-merge Android CI `48305625324` و CodeQL `48305625258` نیز PASS شدند.
 
 ### P0 — ممیزی و همگام‌سازی مستندات
 
