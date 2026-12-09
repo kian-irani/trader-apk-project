@@ -19,7 +19,7 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | Branch | Tip SHA | PR association / decision |
 |---|---|---|
 | `chore/disable-dependabot-automation` | `0a62809a0d67155c60f7ba17eebd6de961c38c07` | 2026-12-08T16:38:21Z; diverged, ahead 1/behind 17; 1 files (+0/-12); preserve pending PR/unique-content review |
-| `chore/phase0-repository-sync` | `d45da8339194c632151c4142b7bac553399f95f6` | 2026-12-09T00:45:48Z; identical at baseline (ahead 0/behind 0; 0 files); working branch subsequently advanced; retain and record final SHA after merge |
+| `chore/phase0-repository-sync` | `d45da8339194c632151c4142b7bac553399f95f6` | Baseline tip; branch later advanced to `395613ca72262a626d9d5619fe30a369885559de` and merged via PR #223 (`8342b57e`); final SHA recorded in post-merge table; safe to delete via owner UI |
 | `chore/safe-main-branch-cleanup-20261208` | `6712f0b84178979473df4436dc3c1b2bee0b091a` | 2026-12-08T11:57:22Z; diverged, ahead 3/behind 38; 2 files (+20/-30); preserve pending PR/unique-content review |
 | `ci/phase26-static-security-validation` | `23e54305f2aa4b4fdce3cc1f9c3465c79ba48cca` | 2026-12-05T22:07:15Z; diverged, ahead 25/behind 186; 9 files (+235/-7); preserve pending PR/unique-content review |
 | `dashboard/today-summary` | `37f2c8814af9091e60d5cafe7b999149e4fb6994` | 2026-12-05T20:22:11Z; diverged, ahead 9/behind 271; 6 files (+86/-16); preserve pending PR/unique-content review |
@@ -111,8 +111,8 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `fix/ux-07-locale-layout-direction` | `5b1eff86dbfe73eae00bb3a46cab60efd0e1cf87` | 2026-12-08T14:54:35Z; diverged, ahead 3/behind 23; 3 files (+44/-2); preserve pending PR/unique-content review |
 | `fix/web-nav-duplicate-labels` | `031b1a1faf2471a192e0ed2ad53695e27a08fbf6` | 2026-12-06T01:15:42Z; diverged, ahead 9/behind 131; 7 files (+42/-8); preserve pending PR/unique-content review |
 | `habits/habit-tracker` | `3e257a6e46920d1b85cfc8d74696585ebb1f0d3e` | 2026-12-05T20:57:17Z; diverged, ahead 26/behind 232; 8 files (+318/-17); preserve pending PR/unique-content review |
-| `main` | `d45da8339194c632151c4142b7bac553399f95f6` | 2026-12-09T00:45:48Z; identical, ahead 0/behind 0; 0 files (+0/-0); preserve pending PR/unique-content review |
-| `maintenance/branch-hygiene-automation` | `e0e4cbfa131b218d9de8ee07ea253e64d81c3cc6` | 2026-12-06T17:24:02Z; diverged, ahead 11/behind 116; 4 files (+39/-46); preserve pending PR/unique-content review |
+| `main` | `d45da8339194c632151c4142b7bac553399f95f6` | Baseline main tip; advanced by merged PR #223 to `8342b57e420c55077088baf0f1cccffacd81d55b`; protected canonical branch, never delete |
+| `maintenance/branch-hygiene-automation` | `e0e4cbfa131b218d9de8ee07ea253e64d81c3cc6` | Diverged, ahead 11/behind 116; 4 files (+39/-46); unique cleanup behavior verified superseded by PR #184/current main; safe to delete via owner UI after SHA record |
 | `native/native-08-tasks-events-finance` | `eaf906cc4452ec27ea841c01ad805d181d978775` | 2026-12-07T08:23:31Z; diverged, ahead 20/behind 108; 13 files (+623/-7); preserve pending PR/unique-content review |
 | `native-10/review-edit-inbox-events` | `ddaa92bbcd47dfdf79a7e26a8d037e996a04283e` | 2026-12-07T19:59:19Z; diverged, ahead 5/behind 87; 4 files (+181/-4); preserve pending PR/unique-content review |
 | `native-10/review-edit-inbox-events-main` | `68d4b2d59836c94fe30a4bf83ed7036fb66a2470` | 2026-12-07T20:05:18Z; diverged, ahead 9/behind 86; 5 files (+209/-9); preserve pending PR/unique-content review |
