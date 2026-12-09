@@ -94,6 +94,26 @@ fun TodayScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.testTag("today_loading"),
                 )
+            } else if (dayTasks.isEmpty()) {
+                Card {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                        verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                    ) {
+                        Text("هنوز فعالیتی برای امروز برنامه‌ریزی نشده است.", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "برای ساختن برنامه روزانه، یک فعالیت اضافه کنید.",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                        Button(
+                            onClick = onOpenPlanner,
+                            modifier = Modifier.fillMaxWidth().testTag("today_open_planner"),
+                        ) {
+                            Text("افزودن فعالیت")
+                        }
+                    }
+                }
             } else {
                 Card {
                     Row(
