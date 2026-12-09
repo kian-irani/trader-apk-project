@@ -94,9 +94,9 @@ fun OnboardingScreen(
         ChoiceRow("زبان", locale, listOf("fa-IR" to "فارسی", "en-US" to "English")) { locale = it }
         ChoiceRow("واحد اندازه‌گیری", units, listOf("metric" to "متریک", "imperial" to "امپریال")) { units = it }
         Text("بخش‌های فعال", style = MaterialTheme.typography.titleMedium)
-        SettingSwitch("برنامه‌ریزی روزانه", planner) { planner = it }
-        SettingSwitch("خواب و عادت‌ها", sleep) { sleep = it }
-        SettingSwitch("ترید و ژورنال", trading) { trading = it }
+        SettingSwitch("برنامه‌ریزی روزانه", planner, switchTag = "onboarding_module_planner") { planner = it }
+        SettingSwitch("خواب و عادت‌ها", sleep, switchTag = "onboarding_module_sleep") { sleep = it }
+        SettingSwitch("ترید و ژورنال", trading, switchTag = "onboarding_module_trading") { trading = it }
         TextButton(
             onClick = { showPermissions = !showPermissions },
             modifier = Modifier.fillMaxWidth().testTag("onboarding_permissions_toggle"),
