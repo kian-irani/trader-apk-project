@@ -1,11 +1,20 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
- > آخرین بازبینی: 2026-12-09؛ PRهای #264، #267، #268، #269، #270 و #272 ادغام شده‌اند؛ آخرین merge SHA برابر `f9fe6a95be546990ba5e3a8cadb5228f2aead31f` است. PRهای #258 و #259 تمام exact-head checks را PASS کردند؛ post-merge main CI/CodeQL برای merge جدید در حال اجراست.
-> مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
-> شاخه ادغام: `main`  
-> وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
+> آخرین بازبینی: 2026-12-09؛ main: `df5d85db17b6394a7869fd2fcb23868a993ff380`. PR #287 با ۹ بررسی exact-head موفق ادغام شد؛ PR #285 تست فیلتر ۷ روز/همه تاریخچه را اضافه کرد. آخرین inventory هیچ PR بازی نشان نداد.
+> مرجع وضعیت و موانع انتشار: [STATUS.md](STATUS.md)؛ معیارهای خروج فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md).
+
+## 0. وضعیت اجرایی جاری
+
+- [x] **DOC-05 — همگام‌سازی handoff پس از PR #285 و #287**: STATUS/PLAN/ROADMAP با main SHA و ادغام‌های واقعی به‌روز می‌شوند.
+- [x] **QA-REPORT-01 — regression فیلتر گزارش**: تست Compose برای بازه ۷ روز و بازگشت به همه تاریخچه؛ بدون تغییر محاسبات تولید.
+- [x] **UX-12 — هدرهای Trading/Reports**: PR #277 ادغام شد.
+- [x] **UX-13 — هدرهای Onboarding/Settings**: PR #273 ادغام شد.
+- [x] **UX-14 — هدرهای Life/Planner/Today**: PRهای #278/#279/#280 ادغام شدند.
+- [ ] **DEVICE-ACCEPTANCE — پذیرش فیزیکی**: تست روی Galaxy A53 و شواهد واقعی برای مجوزها، NotificationListener، Health Connect، SAF، Doze/reboot، RTL/TalkBack و install/upgrade.
+- [ ] **RELEASE-GATE — RC کامل**: تا بسته‌شدن تمام Gateهای STATUS و MASTER_ROADMAP مسدود است.
 
 ## 1. تصمیم قطعی محصول
+
 
 **محصول فقط یک اپلیکیشن جامع Native Android است.** پشته هدف Kotlin، Jetpack Compose، AndroidX، Room و DataStore است. WebView، JavaScript Bridge، HTML و PWA جزو Runtime یا مسیر توسعه قابلیت‌های محصول نیستند. هیچ قابلیت جدیدی برای WebView/PWA ساخته نمی‌شود. هر کد وب باقی‌مانده صرفاً Legacy/تاریخی و خارج از APK است و فقط در حدی نگهداری می‌شود که حذف ایمن، تست یا لینک‌های تاریخی لازم دارند.
 
