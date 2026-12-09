@@ -1,6 +1,15 @@
 # Master Roadmap — Life & Trading Assistant
-> آخرین بازبینی: 2026-12-10؛ محدوده تکمیلی Native برای موتور MT5، برنامه‌ریز خودکار، Onboarding و Settings به‌عنوان اولویت پیش از RC ثبت شد. این موارد تا ادغام پیاده‌سازی Planned هستند.
+> آخرین بازبینی: 2026-12-10؛ ممیزی مستقیم ZIP انجام شد و گپ‌های اثبات‌شده به فاز P و PLAN افزوده شدند. موتور MT5، Planner خودکار، Welcome/Settings و UI/UX تا پیاده‌سازی و تست همچنان Planned هستند.
 > وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
+
+## Direct ZIP audit — confirmed findings (2026-12-10)
+
+- آرشیو ۳۵ ورودی و SHA-256 ثبت‌شده دارد؛ سورس Listener، parser، تست‌ها، Activity/Bridge، Alarm، Manifest و HTML مستقیماً بررسی شده‌اند.
+- Legacy parser سه خانواده ORDER/DEAL/POSITION MODIFIED را دارد؛ ورود/خروج را از وجود profit حدس می‌زند، close matching ticket قطعی ندارد، position modification را با symbol/side/volume/old SL/TP heuristic match می‌کند و null/zero را تفکیک نمی‌کند.
+- تست Node فعلی تمام assertionهای موجود را PASS می‌کند؛ این فقط baseline Legacy است، نه پذیرش Native.
+- صف Legacy متن خام اعلان را در SharedPreferences نگه می‌دارد؛ این رفتار ممنوع است و Native باید raw text را transient نگه دارد.
+- Alarms نسخه قدیمی Tehran/Saturday based است و exact/inexact fallback، skip دیرکرد ۱۵ دقیقه و receiver reboot/update دارد؛ Native باید lifecycle را با تست مستقل بازتولید کند.
+- گپ‌های اضافه MT5-01.11…MT5-05.6 و PLAN-01.5/02.5/03.6/05.4/05.5 در PLAN ثبت شده‌اند.
 
 ## Latest phase acceptance audit — 2026-12-09 (post PR #259)
 
