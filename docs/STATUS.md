@@ -72,5 +72,6 @@
 - K–O در دامنه فعلی و Q–U فقط پس از RC/Preview/Device QA و approval کتبی مالک هستند؛ K2 فقط release-heavy و L5/N4/O5 نیازمند ADR/Owner هستند.
 
 - Galaxy A53 physical QA: grant/revoke Notification Access، MT5 واقعی، Health Connect، SAF backup/restore، Doze/reboot/timezone، RTL/TalkBack/font scale و install/upgrade — **Needs-User**.
-- Production signing، Play Store، Release/RC approval، repo rulesets/security settings و تغییرات owner-only — **Needs-User**.
+- Owner-only: main ruleset (فقط Fast Gate required)، branch archive/delete script، Dependabot PR review، repo security settings، Production signing، Play Store و Release/RC approval — **Needs-User**.
+- پیشنهاد نگهداری: grouped Dependabot updates ماهانه بررسی شود؛ فایل تنظیمات توسط Agent تغییر نمی‌کند.
 - Debug APK از CI فقط artifact آزمایشی unsigned است؛ ساخت آن Device QA، Production readiness یا انتشار عمومی را اثبات نمی‌کند.
