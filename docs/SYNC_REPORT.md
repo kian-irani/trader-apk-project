@@ -297,23 +297,33 @@ The most recent 100 PR records were returned by `state=all` (newest updated firs
 | `v0.26.0-preview.2` | Trader Journal 0.26.0-preview.2 (Preview) | true | false | app-debug.apk, SHA256SUMS.txt |
 | `v0.26.0-preview.1` | Trader Journal 0.26.0-preview.1 (Preview) | true | false | app-debug.apk, SHA256SUMS.txt |
 
+
+
+## Release classification and version alignment
+| Release | Classification | Evidence/decision |
+|---|---|---|
+| `v0.7.0-preview.2` | Native Android Debug preview | Wellness-only, unsigned; source `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`; run `47782662244`; APK SHA-256 `52e33ab771509de463b76cadb2e3ed4695cd0aa33d9c0410a29cdd23ea042185` |
+| `v0.7.0-preview.1` | Legacy Hybrid/WebView preview | Release notes mention WebView asset mirroring and restore confirmation; owner should label as Legacy |
+| `v0.26.0-preview.1`, `v0.26.0-preview.2` | Legacy Hybrid/WebView/PWA previews | Owner should label as Legacy; `v0.26.0-preview.2` body incorrectly says version `0.26.0-preview.1` |
+Current `VERSION=1.0-dev` and default Gradle `versionName=1.0-dev`; the four tags are immutable historical previews, not the current development version. All four releases are prereleases with Debug APK and SHA256SUMS assets. Production signing and Play Store publication are not claimed.
+
 ## Workflows and latest visible runs
 | Workflow | Path | Enabled/state | Latest visible run(s) |
 |---|---|---|---|
-| artwork-export.yml | `.github/workflows/artwork-export.yml` | undefined | No run in latest 100 repository runs |
-| build.yml | `.github/workflows/build.yml` | undefined | No run in latest 100 repository runs |
-| ci.yml | `.github/workflows/ci.yml` | undefined | No run in latest 100 repository runs |
-| codeql.yml | `.github/workflows/codeql.yml` | undefined | No run in latest 100 repository runs |
-| delete-merged-topic-branch.yml | `.github/workflows/delete-merged-topic-branch.yml` | undefined | No run in latest 100 repository runs |
-| dependency-review.yml | `.github/workflows/dependency-review.yml` | undefined | No run in latest 100 repository runs |
-| link-check.yml | `.github/workflows/link-check.yml` | undefined | No run in latest 100 repository runs |
-| pages.yml | `.github/workflows/pages.yml` | undefined | No run in latest 100 repository runs |
-| phase-preview-release.yml | `.github/workflows/phase-preview-release.yml` | undefined | No run in latest 100 repository runs |
-| release.yml | `.github/workflows/release.yml` | undefined | No run in latest 100 repository runs |
-| room-schema-record.yml | `.github/workflows/room-schema-record.yml` | undefined | No run in latest 100 repository runs |
-| screenshot-baseline-commit.yml | `.github/workflows/screenshot-baseline-commit.yml` | undefined | No run in latest 100 repository runs |
-| screenshot-record.yml | `.github/workflows/screenshot-record.yml` | undefined | No run in latest 100 repository runs |
-| web-validation.yml | `.github/workflows/web-validation.yml` | undefined | No run in latest 100 repository runs |
+| artwork-export.yml | `.github/workflows/artwork-export.yml` | file present; enabled state not exposed | PR #223 old head `8b1d7f1b`: run 48203223143 PASS; superseded by later head |
+| build.yml | `.github/workflows/build.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
+| ci.yml | `.github/workflows/ci.yml` | file present; enabled state not exposed | Main `d45da833`: run 48198920946 PASS; PR #223 run 48203223168 on old head was cancelled after branch advanced |
+| codeql.yml | `.github/workflows/codeql.yml` | file present; enabled state not exposed | Main `d45da833`: run 48198920956 PASS; PR #223 old-head run 48203223064 superseded |
+| delete-merged-topic-branch.yml | `.github/workflows/delete-merged-topic-branch.yml` | file present; enabled state not exposed | Main `d45da833`: run 48198920973 PASS; 0 branches deleted |
+| dependency-review.yml | `.github/workflows/dependency-review.yml` | file present; enabled state not exposed | PR #223 old head: run 48203223119 PASS; superseded by later head |
+| link-check.yml | `.github/workflows/link-check.yml` | file present; enabled state not exposed | Main `d45da833`: run 48198920902 PASS; PR #223 old head run 48203222974 PASS |
+| pages.yml | `.github/workflows/pages.yml` | file present; enabled state not exposed | Per-workflow history and Pages deployment state not exposed; owner UI verification required |
+| phase-preview-release.yml | `.github/workflows/phase-preview-release.yml` | file present; enabled state not exposed | Native Wellness preview `v0.7.0-preview.2`: run 47782662244 PASS |
+| release.yml | `.github/workflows/release.yml` | file present; enabled state not exposed | Manual production-release workflow; per-workflow history not exposed |
+| room-schema-record.yml | `.github/workflows/room-schema-record.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
+| screenshot-baseline-commit.yml | `.github/workflows/screenshot-baseline-commit.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
+| screenshot-record.yml | `.github/workflows/screenshot-record.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
+| web-validation.yml | `.github/workflows/web-validation.yml` | file present; enabled state not exposed | PR #223 old head: run 48203223191 PASS; superseded by later head |
 
 ## Root and top-level file map
 - `.github` (dir)
@@ -449,3 +459,11 @@ PR #65 patch review: its cleanup trigger/unique-diff checks and validator guards
 - PR #85 was closed because Gradle Wrapper 9.9.3 cannot be merged independently with AGP 8.13.0. Preserved head: `9d934bd181cd0b420ab59a40b79a7f58f1d1b5e8`.
 - PR #87 (AGP 9.5.3) and #88 (Kotlin 2.5.0) were closed as standalone toolchain updates with failing exact-head checks; they require one coordinated Gradle/AGP/Kotlin/SDK matrix. Preserved heads: `f4fb5bcde9390331b212fd19f3a2ebf7294ab05b`, `a757a774555d76004afca26c4b71ce760fe262dc`.
 - Latest open state after these decisions: 8 PRs (#223 plus #78, #80–#84 and #86) and 13 Issues (#222, #224 plus the 11 pre-existing issues). No branch was deleted.
+
+
+## Post-snapshot issue inventory
+| Issue | Labels | Milestone | Decision |
+|---:|---|---|---|
+| [#222](https://github.com/kian-irani/trader-apk-project/issues/222) | documentation, github_actions | none | Keep; Phase 0 tracking issue, closed by PR #223 |
+| [#224](https://github.com/kian-irani/trader-apk-project/issues/224) | dependencies | none | Keep open; tracks seven remaining Dependabot PR refreshes |
+Issue #4 received the existing `enhancement` label after the baseline snapshot. All 13 current open issues have at least one existing label; no milestone is assigned because milestone creation is owner-only in this integration.
