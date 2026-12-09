@@ -1,7 +1,7 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-> آخرین بازبینی: 2026-12-09؛ main جاری `41531f82b5e9e0d850c722bfb1c42b564686cdc4` پس از ادغام PR #239 است؛ CI/CodeQL push-run در آخرین مشاهده در حال اجرا بودند؛ cleanup `48265932429` موفق شد و ۵۳ شاخه را حذف و ۸۲ شاخه را حفظ کرد.
-> بررسی post-merge روی main: CI `48262090413` و CodeQL `48262090507` اکنون هر دو PASS هستند؛ Safe topic branch cleanup `48262090587` نیز PASS شد و ۰ شاخه حذف / ۱۳۲ شاخه حفظ کرد.
+> آخرین بازبینی: 2026-12-09؛ main جاری `41531f82b5e9e0d850c722bfb1c42b564686cdc4` پس از ادغام PR #239 است؛ CI `48265932347` و CodeQL `48265932368` هر دو PASS شدند؛ Safe topic branch cleanup `48265932429` نیز PASS شد و ۵۳ شاخه حذف / ۸۲ شاخه حفظ کرد.
+
 > PRهای وابستگی سازگار #228، #229، #231، #232 و #233 ادغام شده‌اند؛ #230 و #227 بستهٔ بدون ادغام و جایگزین‌شده‌اند. Issueهای #224 و #225 بسته شده‌اند.
 > مخزن: `kian-irani/trader-apk-project` · شاخهٔ اصلی: `main` · مرجع برنامه: [PLAN.md](PLAN.md) · دامنه: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
 
@@ -42,7 +42,7 @@
 ## Findings
 - آخرین main `41531f82b5e9e0d850c722bfb1c42b564686cdc4` از ادغام PR #239 حاصل شد؛ PR #235 وضعیت Loading و Empty واقعی Today را اصلاح کرده و PR #239 branch cleanup را با evidence guard امن کرده است.
 - PR #235 exact-head validation: CI `48261318890`، CodeQL `48261318521`، Documentation Link Check `48261318686`، Dependency Review `48261318557` و Artwork `48261318977` همگی PASS؛ تست/لینت/ساخت APK/Room schema و upload artifactها موفق بودند.
-- Post-merge روی `41531f82b5e9e0d850c722bfb1c42b564686cdc4`: CI run `48265932347` و CodeQL run `48265932368` در آخرین مشاهده در حال اجرا بودند؛ cleanup run `48265932429` PASS با ۵۳ حذف / ۸۲ حفظ.
+- Post-merge روی `41531f82b5e9e0d850c722bfb1c42b564686cdc4`: CI run `48265932347` PASS، CodeQL run `48265932368` PASS و cleanup run `48265932429` PASS با ۵۳ حذف / ۸۲ حفظ.
 - Dependency refresh کامل است: #228 dependency-review v5، #229 setup-go v7، #231 Robolectric 4.18.1، #233 setup-java v6 و #232 github-script v9 روی current-main baseline ادغام شدند. #230 و #227 closed-unmerged و superseded هستند؛ PR #230 نباید به‌عنوان merged گزارش شود.
 - Issue #224 و #225 با reason=completed بسته شده‌اند. بدنهٔ #224 تصحیح شد تا وضعیت واقعی PR #230 (closed-unmerged) و #233 (merged) را نشان دهد.
 - شمارش زندهٔ فعلی: ۱۳۵ branch ref؛ سه PR باز (#236/#237/#239) و ۱۱ Issue باز؛ #238 closed-unmerged/superseded و branch آن برای ممیزی حفظ شده است. cleanup run قبلی ۰ حذف / ۱۳۲ حفظ کرد؛ شاخه‌های #237 و #238 بعد از آن اضافه شدند.
