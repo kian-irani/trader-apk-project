@@ -1,7 +1,6 @@
 package ir.trader.journal.ui.personal
 
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -88,7 +87,7 @@ class PersonalScreensTest {
                 )
             }
         }
-        composeRule.onNodeWithTag("personal_events_empty").assertExists()
+        composeRule.onNodeWithTag("personal_events_empty").fetchSemanticsNode()
         composeRule.onNodeWithText("تقویم و قرارها").assertExists()
         composeRule.onNodeWithText("درآمد و هزینه").performClick()
         composeRule.onNodeWithTag("personal_transactions_empty").assertExists()
