@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ PRهای #255 تا #259 ادغام شده‌اند؛ آخرین merge SHA برابر `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c` است. PRهای #258 و #259 تمام exact-head checks را PASS کردند؛ post-merge main CI/CodeQL برای merge جدید در حال اجراست.
+ > آخرین بازبینی: 2026-12-09؛ PRهای #264، #267، #268، #269، #270 و #272 ادغام شده‌اند؛ آخرین merge SHA برابر `f9fe6a95be546990ba5e3a8cadb5228f2aead31f` است. PRهای #258 و #259 تمام exact-head checks را PASS کردند؛ post-merge main CI/CodeQL برای merge جدید در حال اجراست.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -38,6 +38,12 @@
 | NATIVE-15 | Blocked | RC کامل تا عبور از تمام کیفیت‌سنجی‌ها و Device QA مجاز نیست |
 
 ## 4. تسک‌های اولویت‌دار
+
+- [x] **UX-10 — Trading reports summary cards (PR #264)**: کارت‌های خلاصه به گزارش معاملاتی افزوده شدند؛ تست Compose با semantic tags و scroll-to-node اصلاح شد؛ Android CI و CodeQL روی exact head PASS.
+- [x] **UX-11 — Shared design system adoption (PR #267–#270)**: Personal، Life، Wellness، Today و گزارش‌های زندگی/مالی به SectionHeader، MetricCard، EmptyState و StatusChip مشترک منتقل شدند؛ تست‌های regression مربوطه افزوده شدند.
+- [x] **CI-03 — Safe branch cleanup API resilience (PR #272)**: مدیریت خطاهای گذرای API و رگرسیون policy؛ تمام checkهای exact head PASS.
+- [ ] **UX-12 — Trading/Reports section headers (PR #271)**: منتظر Android Debug + Room schema روی exact head.
+- [ ] **UX-13 — Onboarding/Settings shared headers (PR #273)**: منتظر Android Debug + Room schema و تحلیل Kotlin؛ CodeQL نتیجه neutral نیازمند تأیید.
 
 - [x] **DOC-02 — Post-PR #252 repository state and exact branch inventory**: STATUS/PLAN/Roadmap/Changelog/SYNC_REPORT synced; safe cleanup deleted only exact merged branches #250/#251 and preserved 73 refs.
 

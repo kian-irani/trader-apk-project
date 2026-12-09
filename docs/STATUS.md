@@ -1,4 +1,4 @@
-> آخرین بازبینی: 2026-12-09؛ PRهای #246 تا #259 در main ادغام شده‌اند. آخرین merge ثبت‌شده: `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c`.
+ > آخرین بازبینی: 2026-12-09؛ PRهای #264، #267، #268، #269، #270 و #272 ادغام شده‌اند. آخرین merge ثبت‌شده: `f9fe6a95be546990ba5e3a8cadb5228f2aead31f`.
 > PR #252 (همگام‌سازی STATUS/PLAN/Roadmap و inventory شاخه‌ها) با تمام exact-head checks موفق ادغام شد؛ merge SHA: `af48b4f9b01836dfed975332181516c2d27653b2`؛ PR head: `52394294e02cb25e102010b2700fc7affcadcb2b`.
 > Post-merge Android CI `48305625324` و CodeQL `48305625258` روی main SHA `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` هر دو PASS شدند.
 > Safe cleanup run `48308431941` موفق شد: ۲ شاخه دقیقاً ادغام‌شده (#250 و #251) حذف و ۷۳ شاخه حفظ شدند؛ هیچ شاخه دارای تغییر منحصربه‌فرد حذف نشد.
@@ -7,6 +7,14 @@
 > جزئیات فازها در [MASTER_ROADMAP.md](MASTER_ROADMAP.md) و تسک‌ها در [PLAN.md](PLAN.md).
 
 ## Current real state
+- PR #264 کارت‌های خلاصه گزارش‌های معاملاتی را اضافه کرد؛ CI و CodeQL روی exact head `7e47620de485804ac0ba4780f423f6d0851ecc43` PASS؛ merge SHA `5afeb776c95e33775fd20b84109626fc3295f7c4`.
+- PR #267 اجزای Design System را در صفحات Personal اعمال کرد؛ merge SHA `cf9a91b3c49ed45d83d6fae6043c26e7ae900a51`.
+- PR #268 هدرها و پیام‌های وضعیت Life و Wellness را با اجزای مشترک همسان کرد؛ merge SHA `72eacb6b8e4f325d8ac76a5bfae29189be0d5e1b`.
+- PR #269 داشبورد Today را به SectionHeader و EmptyState مشترک منتقل کرد؛ ادغام‌شده.
+- PR #270 گزارش‌های زندگی و مالی را با MetricCard و SectionHeader مشترک همسان کرد؛ exact-head checks PASS؛ merge SHA `a2a393844fcd2a03ccc7a7b31bdd819e5762347d`.
+- PR #272 پاک‌سازی شاخه‌ها را در برابر خطاهای گذرای API مقاوم کرد؛ تمام exact-head checks PASS؛ merge SHA `f9fe6a95be546990ba5e3a8cadb5228f2aead31f`.
+- PR #271 هدرهای بخش Trading و Reports را همسان می‌کند؛ Android Debug + Room schema هنوز در حال اجراست.
+- PR #273 هدرهای Onboarding و Settings را همسان می‌کند؛ Android Debug + Room schema و تحلیل Kotlin هنوز در حال اجراست؛ CodeQL نتیجه neutral دارد و نیازمند بررسی نهایی است.
 - Main: آخرین merge ثبت‌شده `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c`; PRهای #246 تا #259 از جمله #258 (RTL صریح در آزمون‌های font scale 1.3x برای Today و Trading) و #259 (رگرسیون دو مرحله رضایت MT5) و #255 (نمایش حساب ژورنال در MT5 close import)، #256 (توکن‌های معنایی فاصله‌گذاری) و #257 (آزمون font scale 1.3x برای Today و Trading) ادغام شده‌اند.
 - #251: آزمون Compose برای Sleep/Habits بدون Planner، Study-only و Fitness-only Wellness، و empty state برای Wellness بدون ماژول فعال؛ تمام exact-head checks PASS.
 - #246: Compose regression برای Today تضمین می‌کند ورودی‌های Life، Wellness و Personal در زمان غیرفعال‌بودن Planner همچنان نمایش داده و callback متناظر را اجرا کنند.
