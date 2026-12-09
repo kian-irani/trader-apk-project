@@ -85,6 +85,14 @@ class LifeAndFinanceReportsScreenTest {
                 category = "other",
                 occurredAtEpochMillis = now,
             ),
+            FinanceTransaction(
+                id = "stale-usd-income",
+                kind = FinanceKind.INCOME,
+                amountMinor = 999_000L,
+                currencyCode = "USD",
+                category = "other",
+                occurredAtEpochMillis = now - 31L * 24L * 60L * 60L * 1000L,
+            ),
         )
         compose.setContent {
             TraderJournalTheme {
@@ -108,6 +116,8 @@ class LifeAndFinanceReportsScreenTest {
         compose.onNodeWithText("USD").fetchSemanticsNode()
         compose.onNodeWithText("EUR").fetchSemanticsNode()
         compose.onNodeWithText("100,000").fetchSemanticsNode()
+        assertEquals(0, compose.onAllNodesWithText("999,000").fetchSemanticsNodes().size)
+        compose.onNodeWithText("تعداد تراکنش: 2").fetchSemanticsNode()
         assertEquals(2, compose.onAllNodesWithText("90,000").fetchSemanticsNodes().size)
         compose.onNodeWithText("هر ارز جداگانه محاسبه می‌شود؛ مقادیر ارزهای متفاوت با یکدیگر جمع یا تبدیل نمی‌شوند. مبالغ به واحد خرد ذخیره‌شده نمایش داده می‌شوند.").fetchSemanticsNode()
     }
