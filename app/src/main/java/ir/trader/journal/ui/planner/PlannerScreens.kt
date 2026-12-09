@@ -34,6 +34,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.components.TraderEmptyState
+import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.ui.dashboard.DailyProgressRing
@@ -85,7 +87,7 @@ fun TodayScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
     ) {
-        Text("امروز", style = MaterialTheme.typography.headlineMedium)
+        TraderSectionHeader(title = "امروز", subtitle = "نمای کلی برنامه و فعالیت‌های روزانه")
         Text(dateLabel, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (plannerEnabled) {
             if (isLoading) {
@@ -95,23 +97,17 @@ fun TodayScreen(
                     modifier = Modifier.testTag("today_loading"),
                 )
             } else if (dayTasks.isEmpty()) {
-                Card {
-                    Column(
-                        modifier = Modifier.fillMaxWidth().padding(TraderSpacing.lg),
-                        verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                    TraderEmptyState(
+                        title = "هنوز فعالیتی برای امروز برنامه‌ریزی نشده است.",
+                        message = "برای ساختن برنامه روزانه، یک فعالیت اضافه کنید.",
+                        modifier = Modifier.testTag("today_empty_state"),
+                    )
+                    Button(
+                        onClick = onOpenPlanner,
+                        modifier = Modifier.fillMaxWidth().testTag("today_open_planner"),
                     ) {
-                        Text("هنوز فعالیتی برای امروز برنامه‌ریزی نشده است.", style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            "برای ساختن برنامه روزانه، یک فعالیت اضافه کنید.",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                        Button(
-                            onClick = onOpenPlanner,
-                            modifier = Modifier.fillMaxWidth().testTag("today_open_planner"),
-                        ) {
-                            Text("افزودن فعالیت")
-                        }
+                        Text("افزودن فعالیت")
                     }
                 }
             } else {
