@@ -24,6 +24,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.ui.components.TraderMetricCard
+import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
@@ -98,11 +100,9 @@ fun LifeAndFinanceReportsScreen(
         modifier = Modifier.fillMaxSize().padding(horizontal = TraderSpacing.lg, vertical = TraderSpacing.md),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
-        Text("گزارش‌ها", style = MaterialTheme.typography.headlineSmall)
-        Text(
-            "شاخص‌ها فقط از داده‌های ثبت‌شده محاسبه می‌شوند؛ داده ناموجود تخمین زده نمی‌شود. بازه گزارش‌های زندگی، سلامت و مالی ۳۰ روز اخیر است.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        TraderSectionHeader(
+            title = "گزارش‌ها",
+            subtitle = "شاخص‌ها فقط از داده‌های ثبت‌شده محاسبه می‌شوند؛ داده ناموجود تخمین زده نمی‌شود. بازه گزارش‌های زندگی، سلامت و مالی ۳۰ روز اخیر است.",
         )
         Row(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
@@ -258,16 +258,7 @@ private fun FinanceValue(label: String, amountMinor: Long) {
 
 @Composable
 private fun MetricCard(label: String, value: String) {
-    Card {
-        Column(
-            Modifier.fillMaxWidth().padding(TraderSpacing.lg),
-            verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
-        ) {
-            Text(label, style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(value, style = MaterialTheme.typography.titleLarge)
-        }
-    }
+    TraderMetricCard(label = label, value = value)
 }
 
 private fun formatDuration(minutes: Long): String {
