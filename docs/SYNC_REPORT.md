@@ -748,3 +748,33 @@ Comparisons below use main 97a654cecc08009ca2d74b2af69d7f99824b27a5. The exact c
 
 A paginated comparison began against main `97a654cecc08009ca2d74b2af69d7f99824b27a5`. While processing the branch pages, PR #239 merged and advanced main to `41531f82b5e9e0d850c722bfb1c42b564686cdc4`; the in-flight table therefore contained rows computed against two different base SHAs and was deliberately removed before it could be treated as authoritative. The earlier individual branch snapshots elsewhere in this report remain historical evidence only. The complete current snapshot must be regenerated against the stable post-cleanup main SHA and current branch refs.
 
+---
+
+## Current-main reconciliation after PR #239 merge and guarded cleanup — 2026-12-09
+
+**Main:** `41531f82b5e9e0d850c722bfb1c42b564686cdc4` (PR #239 squash merge).  
+**Post-merge runs:** CI `48265932347` and CodeQL `48265932368` were still running at the latest poll; do not label either PASS until the push-event run completes.  
+**Cleanup:** run [`48265932429`](https://github.com/kian-irani/trader-apk-project/actions/runs/48265932429) completed successfully: **53 deleted / 82 preserved**.  
+**Live inventory:** 82 branch refs, 2 open PRs (#236 docs, #237 MT5), 11 open non-PR issues, 4 tags, 4 releases, 14 workflows.
+
+### Exact merged branch tips now recorded for guarded cleanup
+| Branch | PR | Exact tip SHA | Merge SHA | Current disposition |
+|---|---:|---|---|---|
+| `test/settings-font-attribution-regression-20261209` | #234 | `3a2d51013b3080459d63b9f28ca67df9f96a284b` | `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc` | Merged; preserved by run 48265932429 because its tip was not yet in committed inventory at that moment; eligible for a later run after this record reaches main |
+| `fix/today-loading-empty-state-20261209` | #235 | `ae1cc7bd6c20d9c8c05e43840344505dad78ea6e` | `97a654cecc08009ca2d74b2af69d7f99824b27a5` | Merged; preserved by run 48265932429 because its tip was not yet in committed inventory; eligible for a later run after this record reaches main |
+| `fix/squash-merged-branch-cleanup-guard-20261209` | #239 | `05ba7ad3279cf3903e1c06025744fbcfa46f38a7` | `41531f82b5e9e0d850c722bfb1c42b564686cdc4` | Merged; preserved by run 48265932429 because its tip was not yet in committed inventory; eligible for a later run after this record reaches main |
+| `test/mt5-parser-ambiguity-guards-20261209` | #237 | `90c39f3519fbaa368c9e0b38b4fa7754c51a5294` | — | Open PR; preserve while open. Exact current tip recorded for future review |
+| `docs/reconcile-main-and-orphan-audit-20261209` | #236 | `1b92714b1e9bbd7f068351a3fe3ff550f0567f58` | — | Open docs PR; preserve. This self-updating documentation branch is not authorized for automated deletion by this record |
+| `fix/cleanup-merged-pr-sha-guard-20261209` | #238 | `6d9f048cba618dea304e7ecb4756a14fdf89a5b3` | — | Closed unmerged / superseded; preserve, because no merged PR authorizes deletion |
+
+### Cleanup safety evidence
+- Workflow run `48265932429` used exact same-repository PR-head SHA evidence, confirmed each merge commit is reachable from `main`, and re-fetched current branch SHA/protection/open-PR status immediately before deletion.
+- Open PR branches #236 and #237, unmerged/superseded #238, the three newly merged branches whose exact SHAs had not yet reached committed `main` inventory, and all divergent/unique branches were preserved.
+- The 53 removals were logged per branch with PR number, exact head SHA and merge SHA. The 82 remaining refs have not yet received a complete ancestry/content audit.
+- Post-merge main CI/CodeQL results must be refreshed after completion. Exact-head PR checks are not substitutes for push-event validation on `41531f82b5e9e0d850c722bfb1c42b564686cdc4`.
+
+### Remaining open PRs
+| PR | Current head | Exact-head checks at latest inspection | Decision |
+|---|---|---|---|
+| #236 documentation reconciliation | `1b92714b1e9bbd7f068351a3fe3ff550f0567f58` | CI/CodeQL running; Docs, Dependency Review and Artwork passed on this head | Keep open until final documentation snapshot and all exact-head checks pass |
+| #237 MT5 parser ambiguity/close-selection regression | `90c39f3519fbaa368c9e0b38b4fa7754c51a5294` | CI/CodeQL running after test-annotation correction; Docs, Dependency Review and Artwork passed on this head | Keep open until Android test and all exact-head checks pass |
