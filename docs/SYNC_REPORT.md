@@ -430,3 +430,13 @@ All 11 open PRs were compared against current main. Each is one commit ahead and
 - PR #221 was merged immediately before this inventory at `d45da8339194c632151c4142b7bac553399f95f6`.
 - No branch was deleted by the post-merge cleanup run observed after PR #221; branch count remained 127 including the temporary Phase 0 branch.
 - The 11 Dependabot PRs remain open and are intentionally not merged or closed based on stale historical checks.
+
+
+## Explicit legacy branch/PR checks from the handoff
+| Branch | PR | Verified state | Tip SHA | Decision |
+|---|---:|---|---|---|
+| `docs/polish-overhaul` | [#77](https://github.com/kian-irani/trader-apk-project/pull/77) | PR merged; branch is absent from the live branch list | `8021bcc1d05f0104905ecc4f7030c69b0285d94e` | Already merged; retain the tip and merge SHA below as history; no branch deletion needed |
+| `maintenance/branch-hygiene-automation` | [#65](https://github.com/kian-irani/trader-apk-project/pull/65) | PR closed unmerged; branch remains, ahead 11/behind 116, 4 files (+39/-46) | `e0e4cbfa131b218d9de8ee07ea253e64d81c3cc6` | Unique cleanup behavior is superseded by merged PR #184/current main: push-triggered safe cleanup and validator guard already exist. Preserve this SHA; delete only after this report is merged and final main confirms the same guards |
+
+PR #77 merge commit: `ad8ce16dfea497ead5c669e050fe822a58413d76`.
+PR #65 patch review: its cleanup trigger/unique-diff checks and validator guards are already present in current main; its old PLAN/STATUS handoff content is superseded by the current governance docs. No unique product implementation is being discarded.
