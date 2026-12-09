@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ PRهای #211، #212، #214، #215 و #216 ادغام شده‌اند. آخرین main: `4b8487aa3e08906819da7e6ffd117f5f82cb1da4`. تمام Checkهای exact-head PR #216 و post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe cleanup موفق‌اند.  
+> آخرین بازبینی: 2026-12-09؛ آخرین main `32938b8938373530016a21cea237380b87365cca` است؛ PRهای #220 و #219 ادغام شده‌اند. Post-merge Android CI `48197569461`، CodeQL `48197569460` و Safe cleanup `48197569529` همگی PASS شدند. PR #219 روی head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9` تمام Checkهای exact-head را PASS کرد (CI `48197086138`، CodeQL `48197086061`، Docs `48197086117`، Dependency Review `48197086126`، Artwork `48197086120`؛ Android tests: ۲۳۳ اجرا، صفر شکست و یک skipped). تست Dialog ناپایدار با domain policy خالص و تست ماتریسی جایگزین شد؛ UI همان policy را مصرف می‌کند.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -156,6 +156,13 @@
   - Validation: تست Compose حالت مثبت DEAL (هر دو دکمه موجود) و حالت منفی ORDER (هر دو دکمه غایب، edit/review/delete موجود)؛ exact-head checks روی SHA `93d6cf6db98b7da5f0b7e6a06261146a8a5fe38a` همگی موفق؛ PR با merge SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` ادغام شد. Post-merge Android CI و هر دو CodeQL نیز روی main موفق‌اند.
   - محدودیت: تست Compose جایگزین Device QA برای اعلان واقعی، دسترس‌پذیری، فونت بزرگ و گردش کامل کاربر نیست.
 
+- [x] **NATIVE-10.9 — هم‌راستاسازی کامل انتخاب Close در UI با eligibility Repository**
+  - Scope: فهرست انتخاب معامله برای رویداد Close باید دقیقاً با guardهای import سازگار باشد؛ هیچ گزینه‌ای که Repository رد می‌کند نباید به کاربر پیشنهاد شود.
+  - پیاده‌سازی در PR #219: فقط DEAL، account ticket عددی معتبر، قیمت/حجم finite و مثبت، معامله باز بدون exit price و closedAt، تطبیق نماد و حساب، تطبیق full-volume با tolerance مشترک، و timestamp رویداد پس از زمان بازشدن معامله. رکورد دستی/قدیمی بدون account binding فقط با انتخاب صریح کاربر باقی می‌ماند؛ حساب منبع و reference ticket در Dialog نمایش داده می‌شود.
+  - Regression: رویداد Close نباید معامله‌ای را که exitPrice دارد—even اگر closedAt ناقص باشد—دوباره ببندد؛ تست Repository برای guard و تست domain policy برای eligibility matrix اضافه شده‌اند. Compose UI مستقیماً از همین policy استفاده می‌کند.
+  - وضعیت: PR #219 با squash merge SHA `32938b8938373530016a21cea237380b87365cca` ادغام شد؛ head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9`. تمام Checkهای exact-head PASS شدند و ۲۳۳ تست Android با صفر شکست/یک skipped اجرا شدند؛ دو تست جدید policy نیز PASS شدند. Post-merge Android CI `48197569461` و CodeQL هر دو زبان `48197569460` PASS شدند؛ تسک روی main تأیید شد.
+  - فایل‌ها: `Mt5NotificationImportRepository.kt`, `TradingScreens.kt`, `Mt5CloseCandidatePolicy.kt` و تست‌های Repository/domain policy.
+  - محدودیت: partial close و auto-match بر اساس position ticket هنوز پیاده‌سازی نشده‌اند؛ partial close باید Pending بماند.
 - [ ] **NATIVE-10.5 — MT5 listener lifecycle روی گوشی واقعی**
   - تست: اعطای Android Notification Access، فعال‌سازی رضایت داخل برنامه، دریافت اعلان MT5، لغو هر Gate به‌صورت مستقل، Force-stop/Restart و تأیید عدم Capture پس از خاموش‌شدن هر Gate.
   - پذیرش: فقط بسته‌های MetaTrader مجاز؛ هیچ متن خام/اطلاعات حساس در Log یا Artifact؛ dedupe و retention محدود؛ رویداد مبهم فقط در صف بررسی؛ هیچ معامله بدون تأیید کاربر ساخته نشود.
@@ -169,6 +176,11 @@
 
 - [ ] **NATIVE-13 — Security, Accessibility, Performance**
   - پذیرش: permission/consent، exported components، storage، backup، logs، parser، dependency و attack surface ممیزی؛ TalkBack/RTL/Font Scale و performance profile ثبت شوند.
+
+- [x] **NATIVE-13.1 — Regression semantics و Font Scale برای اجزای مشترک**
+  - Scope: اجزای metric/status باید به TalkBack معنای مستقل از رنگ ارائه دهند و در system font scale بزرگ محتوای اصلی را از دست ندهند.
+  - پیاده‌سازی: PR #220 تست Compose/Robolectric برای announcement ادغام‌شده `TraderMetricCard`، وضعیت متنی `TraderStatusChip` و نمایش label/value/supporting text در fontScale=2.0 اضافه کرده است.
+  - وضعیت: PR #220 با squash merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد؛ تمام Checkهای exact-head موفق‌اند: Android CI `48195324206`، CodeQL `48195324122`، Documentation Link Check `48195324123`، Dependency Review `48195324112` و Artwork `48195324145`. Post-merge Android CI `48196233158` و CodeQL هر دو زبان `48196233352` موفق شدند؛ regression خودکار در main تأیید شد. TalkBack واقعی و font scale روی دستگاه همچنان لازم است.
 
 - [ ] **NATIVE-14 — Native parity و حذف باقیمانده‌های Legacy**
   - پذیرش: هیچ WebView Activity/JS bridge یا asset وبی در APK/runtime نباشد؛ Manifest و Gradle dependency audit؛ smoke test نصب/اجرا/Upgrade/Backup/Reminder/MT5؛ legacy web source فقط در صورت نیاز تاریخی/تست باقی بماند و توسعه محصول روی آن متوقف باشد.
@@ -225,6 +237,8 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 - #214 — Bind imported journal trades to source MT5 account؛ Room schema v7 و migration 6→7؛ ادغام‌شده.
 - #215 — Reconcile docs after MT5 account matching؛ ادغام‌شده.
 - #216 — Hide journal import actions for ORDER notifications؛ تست‌های Compose مثبت/منفی؛ ادغام‌شده.
+- #220 — Compose accessibility semantics and large-font regression coverage؛ squash merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02`؛ exact-head checks PASS؛ post-merge CI/CodeQL در حال اجرا.
+- #219 — Filter MT5 close candidates by full import eligibility؛ squash merge SHA `32938b8938373530016a21cea237380b87365cca`؛ تمام Checkهای exact-head PASS؛ post-merge CI/CodeQL در حال اجرا.
 
 ### باز
 - #78 تا #88 (۱۱ PR): به‌روزرسانی GitHub Actions، Navigation Compose، Robolectric، Gradle، AGP و Kotlin؛ همه باید با main فعلی بازبینی شوند.

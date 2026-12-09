@@ -44,8 +44,8 @@ Life & Trading Assistant combines personal planning, routines, wellness tracking
 The product is designed to help users manage the whole day—not just trading sessions. Life planning remains the foundation; trading tools are an integrated, safety-bounded module.
 
 <blockquote>
-<strong>Project state — 8 December 2026</strong><br>
-The Android application is Native-only (Kotlin/Jetpack Compose). NATIVE-01…09 are integrated. NATIVE-10 provides an opt-in MT5 notification listener with independent Android and in-app consent, a local Room review inbox, structured-only persistence, deduplication and explicit user-confirmed trade import; physical-device lifecycle and real-notification QA remain open. NATIVE-11 full Room + DataStore backup/restore, encryption, SAF and recovery are implemented with automated migration/corruption/process-death/large-data coverage; physical-device recovery QA remains open. NATIVE-12 Life, Trading, Wellness and Finance reports are integrated; final correctness and UX review remain. NATIVE-13 and UX-00…UX-07 are not complete. PR #156 removed WebView, JavaScript bridge and web assets from Android runtime. The limited published Native preview is Wellness-only and unsigned; it is not the complete product.
+<strong>Project state — 9 December 2026</strong><br>
+The Android application is Native-only (Kotlin/Jetpack Compose). NATIVE-01…09 are integrated. PRs #214 and #216 bind imported MT5 trades to their source account and restrict journal import actions to DEAL events. PR #219 merged after exact-head CI/CodeQL passed; it aligns Close candidate filtering with repository import guards through a shared domain policy and regression matrix. Post-merge main Android CI and CodeQL passed. PR #220 merged the shared-component TalkBack semantics and 2.0 font-scale regression tests; exact-head and post-merge Android CI/CodeQL passed. NATIVE-10 provides an opt-in MT5 notification listener with independent Android and in-app consent, a local Room review inbox, structured-only persistence, deduplication and explicit user-confirmed trade import; physical-device lifecycle and real-notification QA remain open. NATIVE-11 full Room + DataStore backup/restore, encryption, SAF and recovery are implemented with automated migration/corruption/process-death/large-data coverage; physical-device recovery QA remains open. NATIVE-12 Life, Trading, Wellness and Finance reports are integrated; final correctness and UX review remain. NATIVE-13 and UX-00…UX-07 are not complete. PR #156 removed WebView, JavaScript bridge and web assets from Android runtime. The limited published Native preview is Wellness-only and unsigned; it is not the complete product.
 </blockquote>
 
 ## What is already in the Native app?
@@ -88,9 +88,11 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 |---|---|---|
 | UX-00…UX-07 | Native design system, modules/settings, onboarding, dashboard, trading, planner and accessibility | Partial; acceptance criteria remain open |
 | NATIVE-10 | MT5 notification listener and review/import pipeline | Implemented; physical-device permission lifecycle and real-format QA remain |
+| NATIVE-10.9 | Close candidate eligibility | PR #219 merged; exact-head and post-merge main CI/CodeQL PASS |
 | NATIVE-11 | Encrypted Room/DataStore backup and restore | Implemented with automated recovery tests; physical-device QA remains |
 | NATIVE-12 | Life, trading, wellness and finance reports | Integrated; final calculation and UX review remain |
 | NATIVE-13 | Security, accessibility and performance | Partial; full audit and device QA remain |
+| NATIVE-13.1 | Shared component accessibility regression | PR #220 merged with exact-head and post-merge CI/CodeQL PASS; device QA remains |
 | NATIVE-14 | Native parity and legacy retirement audit | WebView/JS bridge/assets removed from Android runtime; dependency audit and device smoke remain |
 | NATIVE-15 | Native Release Candidate and Preview | Blocked until all quality and device gates pass |
 

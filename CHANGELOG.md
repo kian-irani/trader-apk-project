@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — MT5 close eligibility and shared accessibility regressions
+
+- Merged PR #219 (`32938b8938373530016a21cea237380b87365cca`): align the Native MT5 Close candidate list with repository eligibility guards for DEAL events, valid account/price/volume, exact account and symbol, full-volume matching, open-trade state and event chronology.
+- Extracted close-candidate eligibility into a deterministic domain policy used by the UI; added policy matrix tests and a Room regression preventing a second close when an exit price exists without a close timestamp.
+- Merged PR #220 (`8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02`): added TalkBack semantic-announcement and 2.0 system-font-scale regression coverage for shared metric/status components.
+- Exact-head and post-merge Android CI/CodeQL passed for both PRs. Physical-device TalkBack/font-scale/MT5 QA remains open; partial-close accounting remains unsupported and such events stay pending. No Room schema change was introduced.
+
+
 ## 2026-12-08 — Native Preview workflow and Trading accessibility
 
 - Merged PR #181: immutable unsigned Native Debug preview publisher, exact-main/tag validation, Native safety/quality checks, artifact SHA-256/provenance and release-notes template.

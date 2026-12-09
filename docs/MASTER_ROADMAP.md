@@ -1,11 +1,9 @@
 # Master Roadmap — Life & Trading Assistant
-
-> بازبینی دامنه و ترتیب اجرا: 2026-12-09؛ وضعیت همگام‌شده پس از PR #216  
+> بازبینی دامنه و ترتیب اجرا: 2026-12-09؛ PRهای #220 و #219 ادغام شده‌اند؛ exact-head و post-merge Android CI/CodeQL هر دو PASS هستند.
 > مرجع وضعیت اجرا: [STATUS.md](STATUS.md) · برد تسک‌ها: [PLAN.md](PLAN.md)
 
-## وضعیت تحویل در main — 2026-12-09
+آخرین main: `32938b8938373530016a21cea237380b87365cca`؛ PR #220 و #219 پس از PASS تمام Checkهای exact-head با squash merge ادغام شدند. Post-merge Android CI `48197569461`، CodeQL `48197569460` و Safe cleanup `48197569529` همگی PASS شدند؛ PR #219 روی main کامل تأیید شد. PR #219 با head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9` و merge SHA `32938b8938373530016a21cea237380b87365cca` ادغام شد؛ فیلتر eligibility به domain policy خالص منتقل و ماتریس آن تست شد، UI همان policy را مصرف می‌کند. گزارش Android آن PR: ۲۳۳ تست، صفر شکست و یک skipped. PR #214 تطبیق حساب MT5 و migration Room v7 را اضافه کرد؛ PR #216 عملیات ثبت را به DEAL محدود کرد. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
 
-آخرین main: `4b8487aa3e08906819da7e6ffd117f5f82cb1da4`؛ PRهای #215 و #216 پس از #214 ادغام شدند. PR #214 شناسه حساب MT5 را روی معامله واردشده نگه می‌دارد و Close با حساب متفاوت را رد می‌کند؛ Room schema به v7 با migration 6→7 ارتقا یافته است. PR #216 گزینه‌های ثبت معامله باز/خروج را در UI فقط برای DEAL نمایش می‌دهد و ORDER همچنان در صف review/edit/discard باقی می‌ماند. تمام Checkهای exact-head PR #216 و post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe branch cleanup روی main موفق شده‌اند. Device QA برای Health Connect، MT5، Backup/Restore و UX همچنان Gate باز است. جزئیات در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) ثبت می‌شوند.
 
 ## 1. تعریف محصول و تصمیم پلتفرم
 
@@ -125,6 +123,8 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 **شناسه:** NATIVE-13 و UX-07  
 **وضعیت:** Guardrailهای پایه ادغام‌شده؛ جهت RTL/LTR ریشه در PR #191 اصلاح شد؛ ممیزی جامع و Device QA باز  
 خروج: بررسی مجوز/سرویس/exported components، storage/backup، parser، log redaction، RTL/LTR، Font Scale، TalkBack، reduced motion و profiling دستگاه.
+
+Workstream موازی NATIVE-13.1: PR #220 با merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد. تست‌های semantics برای TalkBack در `TraderMetricCard` و `TraderStatusChip` و نمایش محتوا در fontScale=2.0 اضافه شده‌اند؛ تمام Checkهای exact-head و post-merge CI/CodeQL PASS هستند. این تست‌ها پوشش خودکار را افزایش می‌دهند اما جایگزین TalkBack و بررسی فونت روی دستگاه واقعی نیستند.
 
 ### PHASE I — Native Parity & Legacy Retirement
 **شناسه:** NATIVE-14  
