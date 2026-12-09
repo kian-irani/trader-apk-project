@@ -112,6 +112,6 @@ Parser فقط قالب شناخته‌شده و محدود اعلان MetaTrader
 - صفر صریح برای حذف SL/TP با null/unspecified جدا نشده است؛ parser فعلی SL/TP غیرمثبت را رد می‌کند.
 - Repository باید entry/exit semantics را enforce کند؛ وجود DEAL به‌تنهایی برای تشخیص نوع import کافی نیست.
 
-**شواهد تصویری:** ZIP سه تصویر رابط Today/MT5/Journal دارد، نه تصویر اعلان MT5. fixtureهای متنی `tests/mt.js` در توضیح فایل به‌عنوان اعلان‌های واقعی گوشی مالک (با شماره حساب جایگزین‌شده) معرفی شده‌اند. تا وقتی عکس‌های اعلان جداگانه ارائه نشوند، تطبیق بصری OCR/line-wrap قابل ادعا نیست.
+**شواهد تصویری:** ZIP سه تصویر UI دارد؛ مالک دو Screenshot مستقل Notification Shade نیز ارسال کرده است. این تصاویر هشت اعلان را نشان می‌دهند: Market Buy/Sell، Dealهای دارای based-on-order، دو Position Modified (یکی تغییر SL و دیگری تغییر TP) و Added/Canceled Sell Limit. این‌ها نیازهای grammar را تأیید می‌کنند؛ login، ticket، قیمت و مقدار مالی تصویرها در سند یا fixture کپی نمی‌شوند.
 
 مرجع ریزتسک‌ها: [PLAN.md بخش 4A](PLAN.md)؛ مرجع کامل grammar و ایرادهای state machine: [LEGACY-WEBVIEW-ANALYSIS.md](LEGACY-WEBVIEW-ANALYSIS.md).
