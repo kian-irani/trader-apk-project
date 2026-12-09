@@ -266,9 +266,9 @@
 - [ ] **REPO-01.8 — dedicated legacy retirement PR**: فقط پس از REPO-01.7، Legacy source/tests/scripts/workflows را یک‌جا به archive منتقل یا حذف کن؛ هیچ قابلیت Native یا تست محافظتی را حذف نکن.
 - [ ] **BRANCH-01.1 — حذف bookkeeping تکراری**: الزام SYNC_REPORT/SHA inventory را از cleanup workflow و docs-sync بردار؛ docs-sync فقط guardهای ارزان و جاری را اجرا کند.
 - [ ] **BRANCH-01.2 — merge cleanup trigger**: حذف خودکار topic branch پس از merge را بررسی و فقط با محافظت main، PR باز، tip ثابت و اثبات merge/diff خالی فعال کن.
-- [ ] **BRANCH-01.3 — one-time archive script**: یک script واحد بساز که branchهای کاملاً merged را دسته‌بندی کند و برای branchهای diverged پیش از حذف، annotated tag archive/<branch> بسازد؛ هیچ unique work از بین نرود.
-- [ ] **BRANCH-01.4 — script regression**: main/protected/open-PR/changed-tip/404/network race و branch با diff مستقل را با تست مصنوعی پوشش بده؛ dry-run پیش‌فرض باشد.
-- [ ] **BRANCH-01.5 — owner execution**: اجرای حذف refها و tag archive به مالک واگذار شود؛ فهرست و script یک‌بار تحویل شوند؛ این کار از دسترسی Agent خارج است.
+- [x] **BRANCH-01.3 — one-time archive script**: یک script واحد بساز که branchهای کاملاً merged را دسته‌بندی کند و برای branchهای diverged پیش از حذف، annotated tag archive/<branch> بسازد؛ هیچ unique work از بین نرود.
+- [ ] **BRANCH-01.4 — script regression**: main/protected/open-PR/changed-tip/404/network race و branch با diff مستقل را با تست مصنوعی پوشش بده؛ dry-run پیش‌فرض باشد. اسکریپت اولیه اکنون main/tip drift را fail-closed می‌کند؛ تست‌های خودکار سیاست هنوز بازند.
+- [ ] **BRANCH-01.5 — owner execution**: مالک پس از بررسی dry-run، `python3 scripts/branch-cleanup-once.py --apply` را با GitHub CLI احراز‌شده اجرا کند؛ اسکریپت برای ۱۰۹ شاخهٔ snapshot‌شده فقط شاخه‌های موجود و بدون PR باز را بررسی می‌کند؛ شاخه‌های ادغام‌شده حذف و شاخه‌های واگرا ابتدا با annotated tag در `archive/<branch>` حفظ و سپس حذف می‌شوند. `main`، شاخه‌های protected و PRهای باز حذف نمی‌شوند.
 - [ ] **DOC-03.1 — schema drift**: اختلاف schema v5/v7 را با Room snapshot تولیدشده و build config حل کن؛ schema را دستی ویرایش نکن.
 - [ ] **DOC-03.2 — Plan structure**: headingهای تکراری ## 4 و ترتیب شماره‌گذاری Plan را اصلاح کن.
 - [ ] **DOC-03.3 — Status cleanup**: session log، known issues و handoff منسوخ را حذف/ادغام کن؛ STATUS جاری حدود ۶۰ خط بماند.

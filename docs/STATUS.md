@@ -59,5 +59,5 @@
 ## Needs-User / مالک‌محور
 - Galaxy A53: MT5 grant/revoke/restart، Health Connect، SAF، alarms/Doze/reboot، RTL/TalkBack/font scale و install/upgrade.
 - Main ruleset: فقط Fast Gate required؛ Heavy checks هرگز برای PR required نشوند. grouped Dependabot updates ماهانه بررسی شود؛ تغییر config با مالک است.
-- اجرای one-time branch archive/delete script، review/refresh Dependabot PRهای قدیمی، repo security settings، milestones و Release edits با مالک است.
+- BRANCH-01: اسکریپت fail-closed و فهرست snapshot‌شدهٔ ۱۰۹ شاخه در PR آماده شده‌اند؛ حذف واقعی refها هنوز اجرا نشده و باید مالک پس از مشاهدهٔ dry-run، فرمان `python3 scripts/branch-cleanup-once.py --apply` را با GitHub CLI احراز‌شده اجرا کند. شاخه‌های واگرا پیش از حذف در Tag آرشیو می‌شوند.
 - Production signing، Play Store و Release/RC approval مالک‌محورند؛ Debug APK unsigned، Device QA یا آمادگی انتشار را ثابت نمی‌کند.

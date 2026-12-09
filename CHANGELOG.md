@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — One-time branch cleanup preparation
+
+- Added a dry-run-first, fail-closed cleanup script and a one-time snapshot of 109 candidate topic branches. It skips main, protected branches and open-PR heads; checks main/tip stability; deletes fully-contained branches and archives diverged tips as annotated `archive/<branch>` tags before deletion. Actual ref deletion remains an owner-run action because the GitHub connector has no ref-delete operation.
+
+
 ## Unreleased — Legacy MT5 fixture baseline
 
 - Added identity-free Kotlin regression fixtures for legacy Added/Modified/Canceled/Expired order, Deal linked to order, Position Modified, and pending-order grammars. The test records which formats the current Native parser still rejects; no parser behavior or Room schema changed.
