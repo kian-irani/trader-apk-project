@@ -9,7 +9,7 @@
 - PR #236 remains open for documentation/reference reconciliation. Its checks are rerun on every latest documentation commit; do not merge until CI, CodeQL, Documentation Link Check, Dependency Review and Artwork all pass on the final head.
 - Main: `41531f82b5e9e0d850c722bfb1c42b564686cdc4`؛ PR #235 حالت Loading و روز بدون فعالیت را در Native Today اصلاح کرد و PR #239 پاک‌سازی امن شاخه‌های Squash-merged را با اثبات PR/SHA و reachability به main اضافه کرد.
 - وضعیت زندهٔ مخزن: **۲ PR باز (#236 مستندات، #237 تست MT5)، ۱۱ Issue باز، ۸۲ branch ref، ۴ tag، ۴ release و ۱۴ workflow**؛ PR #239 ادغام شده و #238 closed-unmerged/superseded باقی مانده است.
-- Post-merge checks روی SHA جاری: CI `48262090413` و CodeQL `48262090507` روی SHA جاری هر دو PASS شدند؛ Safe cleanup `48262090587` نیز PASS شد (۰ حذف / ۱۳۲ حفظ).
+- سابقهٔ main قبلی `97a654cecc08009ca2d74b2af69d7f99824b27a5`: CI `48262090413`، CodeQL `48262090507` و cleanup `48262090587` PASS شدند (۰ حذف / ۱۳۲ حفظ). این Runها به SHA جاری `41531f82` نسبت داده نمی‌شوند؛ شواهد main جاری در سربرگ و ردیف Post-merge پایین ثبت شده‌اند.
 - PR #234: head `3a2d51013b3080459d63b9f28ca67df9f96a284b`، merge SHA `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc`. Exact-head checks: CI `48259490022`، CodeQL `48259490053`، Docs `48259490086`، Dependency Review `48259490004` و Artwork `48259490008` همگی PASS.
 - PR #232: `actions/github-script@v9`؛ merge SHA `e78a93963db4f48bbd67ab9bf96a2a66b825c3a0`. Diff نهایی یک خط در یک workflow بود؛ exact-head CI/CodeQL/docs/dependency/artwork و post-merge CI/CodeQL/cleanup همگی PASS شدند.
 - PR #233: `actions/setup-java@v6` در ۸ workflow؛ merge SHA `07d7846775a28ac54f2530c4e3ea794b664e27b9` و exact-head checks موفق.
