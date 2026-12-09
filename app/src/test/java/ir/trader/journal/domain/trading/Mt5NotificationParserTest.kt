@@ -112,6 +112,17 @@ class Mt5NotificationParserTest {
     }
 
     @Test
+
+    @Test
+    fun rejectsPricePrefixesFollowedByUnexpectedLetters() {
+        assertNull(
+            Mt5NotificationParser.parse(
+                "'123456': deal #987 buy 0.10 XAUUSD at 2650.50USD",
+                1_800_000_000_000L,
+            ),
+        )
+    }
+
     fun rejectsLocaleSpecificDecimalAndThousandsSeparatorsWithoutGuessing() {
         assertNull(
             Mt5NotificationParser.parse(
