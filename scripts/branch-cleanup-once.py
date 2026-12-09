@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""One-time, fail-closed branch cleanup. Dry-run by default; requires gh + git."""
+from __future__ import annotations
+import argparse, json, subprocess, sys
+from urllib.parse import quote
+
+REPO = "kian-irani/trader-apk-project"
+MANIFEST = "docs/archive/branch-cleanup-candidates.txt"
+
+def run(args, *, check=True, capture=True):
+    p = subprocess.run(args, text=True, stdout=subprocess.PIPE if capture else None,
+                       stderr=subprocess.PIPE if capture else None)
+    if check and p.returncode:
+        raise RuntimeError(f"command failed ({p.returncode}): {' '.join(args)}\n{p.stderr or ''}")
+    return p
+
+def gh_json(endpoint):
+    return json.loads(run(["gh", "api", endpoint]).stdout)
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--apply", action="store_true", help="archive diverged tips and delete approved refs")
+    args = ap.parse_args()
+    run(["gh", "auth", "status"])
+    run(["git", "remote", "get-url", "origin"])
+    with open(MANIFEST, encoding="utf-8") as f:
+        candidates = [line.strip() for line in f if line.strip() and not line.lstrip().startswith("#")]
+    if len(candidates) != len(set(candidates)):
+        raise SystemExit("duplicate branch names in manifest; aborting")
+    main_sha = gh_json(f"repos/{REPO}/git/ref/heads/main")["object"]["sha"]
+    branches = {}
+    # GitHub CLI handles pagination; each line is one JSON object.
+    raw = run(["gh", "api", "--paginate", f"repos/{REPO}/branches?per_page=100",
+               "--jq", '.[] | {name, sha: .commit.sha, protected} | @json']).stdout
+    for line in raw.splitlines():
+        item = json.loads(line)
+        branches[item["name"]] = item
+    open_raw = run(["gh", "api", "--paginate", f"repos/{REPO}/pulls?state=open&per_page=100",
+                    "--jq", f'.[] | select(.head.repo.full_name == "{REPO}") | .head.ref']).stdout
+    open_heads = set(open_raw.splitlines())
+    print(f"main={main_sha}; candidates={len(candidates)}; open_pr_heads={len(open_heads)}; mode={'APPLY' if args.apply else 'DRY-RUN'}")
+    for name in candidates:
+        if name == "main" or name in open_heads:
+            print(f"KEEP protected/open-PR: {name}"); continue
+        item = branches.get(name)
+        if not item:
+            print(f"SKIP already absent: {name}"); continue
+        if item.get("protected"):
+            print(f"KEEP protected: {name}"); continue
+        sha = item["sha"]
+        refspec = f"+refs/heads/{name}:refs/remotes/origin/{name}"
+        run(["git", "fetch", "--no-tags", "origin", refspec, "+refs/heads/main:refs/remotes/origin/main"])
+        if run(["git", "merge-base", "--is-ancestor", f"refs/remotes/origin/{name}",
+                "refs/remotes/origin/main"], check=False).returncode == 0:
+            print(f"{'DELETE' if args.apply else 'WOULD DELETE'} merged: {name} ({sha})")
+            if args.apply:
+                run(["gh", "api", "--method", "DELETE",
+                     f"repos/{REPO}/git/refs/heads/{quote(name, safe='')}"])
+            continue
+        tag = f"archive/{name}"
+        remote = run(["git", "ls-remote", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}"]).stdout
+        remote_lines = [line.split()[0] for line in remote.splitlines() if line.strip()]
+        if remote_lines:
+            peeled = remote_lines[-1]
+            if peeled != sha:
+                print(f"KEEP tag collision (remote archive tag does not point to current tip): {name}"); continue
+        print(f"{'ARCHIVE+DELETE' if args.apply else 'WOULD ARCHIVE+DELETE'} diverged: {name} -> {tag} ({sha})")
+        if args.apply:
+            if not remote_lines:
+                run(["git", "tag", "-a", tag, sha, "-m", f"Archived branch {name} before one-time cleanup"])
+                run(["git", "push", "origin", f"refs/tags/{tag}"])
+                verify = run(["git", "ls-remote", "origin", f"refs/tags/{tag}^{{}}"]).stdout.split()
+                if not verify or verify[0] != sha:
+                    raise RuntimeError(f"archive tag verification failed; branch retained: {name}")
+            run(["gh", "api", "--method", "DELETE",
+                 f"repos/{REPO}/git/refs/heads/{quote(name, safe='')}"])
+    print("Finished. Refs not in the checked-in manifest were not touched.")
+
+if __name__ == "__main__":
+    try: main()
+    except Exception as exc:
+        print(f"ABORTED: {exc}", file=sys.stderr); sys.exit(1)
