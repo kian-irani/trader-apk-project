@@ -50,6 +50,22 @@
 5. Q–U صرفاً Post-release و Owner approval required هستند؛ هیچ‌کدام در offline build فعلی اجرا نمی‌شوند.
 6. پس از هر PR، Required Checks روی exact head و سپس CI روی main بررسی شود.
 
+
+## Milestone states — canonical docs-sync table
+
+| شناسه | وضعیت نرمال‌شده | شاهد / خروجی باقی‌مانده |
+|---|---|---|
+| NATIVE-09/10 | Partial | ژورنال دستی و MT5 Inbox وجود دارند؛ grammar کامل، order lifecycle و ticket matching باز است. |
+| NATIVE-10 | Partial | parser Native فقط بخشی از ORDER/DEAL را می‌خواند؛ operation/type، Position Modified و exact ticket matching باز است. |
+| NATIVE-10.9 | Implemented | eligibility فیلتر candidate خروج پیاده‌سازی و regression آن ادغام شده است. |
+| NATIVE-11 | Implemented | Room/DataStore backup و restore recovery تست خودکار دارند؛ پذیرش فیزیکی SAF باز است. |
+| NATIVE-12 | Implemented | گزارش‌های Life/Trading/Wellness/Finance وجود دارند؛ صحت نهایی فرمول‌ها و UX باز است. |
+| NATIVE-13 | Partial | guardهای امنیتی و بخشی از accessibility موجودند؛ audit کامل و device QA باز است. |
+| NATIVE-13.1 | Implemented | regression دسترس‌پذیری component مشترک اضافه شده؛ device QA باز است. |
+| NATIVE-14 | Partial | WebView/JS از runtime حذف شده؛ dependency audit و device smoke هنوز باز است. |
+| NATIVE-15 | Blocked | RC/Preview تا عبور تمام gateهای کیفیت و Device QA آماده اعلام نمی‌شود. |
+| UX-00…UX-07 | Partial | Design System، module/settings، onboarding، dashboard، trading، planner و accessibility پیاده‌سازی پایه دارند؛ acceptance criteria باز است. |
+
 ## موانع پذیرش و مالکیت
 
 - WORKFLOW-02، REPO-01، BRANCH-01 و DOC-03 هنوز در صف اجرا هستند؛ CI فعلی هنوز Heavy checks را روی PR اجرا می‌کند.
