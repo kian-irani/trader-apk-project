@@ -87,7 +87,11 @@ fun TodayScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
     ) {
-        TraderSectionHeader(title = "امروز", subtitle = "نمای کلی برنامه و فعالیت‌های روزانه")
+        TraderSectionHeader(
+            title = "امروز",
+            subtitle = "نمای کلی برنامه و فعالیت‌های روزانه",
+            modifier = Modifier.testTag("today_screen_header"),
+        )
         Text(dateLabel, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (plannerEnabled) {
             if (isLoading) {
