@@ -440,3 +440,12 @@ All 11 open PRs were compared against current main. Each is one commit ahead and
 
 PR #77 merge commit: `ad8ce16dfea497ead5c669e050fe822a58413d76`.
 PR #65 patch review: its cleanup trigger/unique-diff checks and validator guards are already present in current main; its old PLAN/STATUS handoff content is superseded by the current governance docs. No unique product implementation is being discarded.
+
+
+## Post-snapshot reconciliation (2026-12-09)
+- Issue #224 was created for dependency PR triage. The seven remaining open Dependabot PRs (#78, #80, #81, #82, #83, #84, #86) are labelled `dependencies` and link to #224.
+- PR #223 was opened from `chore/phase0-repository-sync`, links to Issue #222, and carries the Phase 0 inventory, repo map, docs-sync guard and governance changes.
+- PR #79 was closed after exact-head Android CI proved Navigation Compose 2.10.2 and Lifecycle 2.11.0 require AGP 9.1.0+ and compileSdk 37+, while main remains AGP 8.13.0 / compileSdk 36. Preserved head: `0d66f457f15af29f9828cdc683444c14289d2cd2`.
+- PR #85 was closed because Gradle Wrapper 9.9.3 cannot be merged independently with AGP 8.13.0. Preserved head: `9d934bd181cd0b420ab59a40b79a7f58f1d1b5e8`.
+- PR #87 (AGP 9.5.3) and #88 (Kotlin 2.5.0) were closed as standalone toolchain updates with failing exact-head checks; they require one coordinated Gradle/AGP/Kotlin/SDK matrix. Preserved heads: `f4fb5bcde9390331b212fd19f3a2ebf7294ab05b`, `a757a774555d76004afca26c4b71ce760fe262dc`.
+- Latest open state after these decisions: 8 PRs (#223 plus #78, #80–#84 and #86) and 13 Issues (#222, #224 plus the 11 pre-existing issues). No branch was deleted.
