@@ -18,7 +18,7 @@
 | WebView / JavaScript Bridge | Removed from Android runtime | PR #156؛ هیچ توسعه جدیدی مجاز نیست |
 | Room / DataStore | Integrated | Room schema فعلی v7؛ Migration و snapshotهای تولیدشده |
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
-| Onboarding / Settings | Partial; completion planned | هسته راه‌اندازی، تنظیمات پایدار و Permission Center موجود است؛ Welcome معرفی‌محور، setup هدایت‌شده کامل و گروه‌بندی جامع Settings هنوز Planned است |
+| Onboarding / Settings | Partial; completion planned | هسته راه‌اندازی، تنظیمات پایدار و Permission Center موجود است؛ Welcome چندمرحله‌ای، setup هدایت‌شده، Preview برنامه اولیه، resume و گروه‌بندی جامع Settings هنوز Planned است |
 | Module registry | Partial | Registry و جست‌وجوی Settings ادغام شده‌اند؛ تمام dependency/navigation/typed preference acceptance هنوز نیازمند بازبینی است |
 | Design system | Partial | semantic theme، typography، spacing/shape/motion و component gallery؛ پوشش همه صفحه‌ها و visual QA باز است |
 
@@ -31,7 +31,8 @@
 | Calendar / events | Integrated; QA open | ناوبری تقویم و رویدادهای شخصی |
 | Checklist / daily status | Integrated; QA open | وضعیت روزانه و ثبت اقدام |
 | Routines / reminders | Integrated; device QA open | زمان‌بندی محلی، وضعیت‌ها و receiverهای reboot/timezone؛ اتصال قالب‌های روزانه به تولید خودکار برنامه Planned است |
-| Built-in planner templates | Planned | قالب روز معاملاتی، بدون معامله، Pre-market، تمرین/Backtest، Post-market، استراحت و روز شخصی با Preview و امکان شخصی‌سازی |
+| Built-in planner templates | Planned | قالب‌های versioned روز معاملاتی، بدون معامله، تمرین/Backtest، Pre-market/Post-market، تعطیل و استراحت؛ Preview، conflict report و شخصی‌سازی |
+| Automatic planner regeneration | Planned | فقط آیتم‌های آینده و دست‌نخورده تولیدشده از قالب تغییر می‌کنند؛ Completed، Manual و Personal بدون تأیید حذف/جابجا نمی‌شوند |
 | Sleep | Integrated; device QA open | واردسازی اختیاری و read-only از Health Connect؛ ثبت دستی خواب مسیر اصلی نیست |
 | Habits | Integrated; UX/device QA open | تعریف عادت، ثبت روزانه و تاریخچه |
 | Fitness | Integrated; QA open | برنامه تمرین، جلسه و ست |
