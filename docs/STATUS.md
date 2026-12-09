@@ -11,7 +11,7 @@
 - Main: `b8b6656c07a8b77368e2861fe35473abfa1f787f` (PR #244 hedged MT5 explicit-close regression merged; PR #243 docs sync and PR #242 close-event regressions are already on main).
 - Open pull requests: none known immediately after PR #244 merge; open issues: 11 Native UX/device acceptance items.
 - PR #244 exact-head checks: all nine passed, including Android Debug + Room schema, CodeQL Java/Kotlin and JavaScript/TypeScript, documentation sync/link validation, dependency review, legacy/workflow lint and artwork render.
-- Post-merge main CI run `48285424071` and safe cleanup run `48285424077` were still in progress at the time of this snapshot; do not treat them as PASS until their conclusions are recorded.
+- Post-merge main CI `48285424071`, CodeQL `48285424121` and safe cleanup `48285424077` all completed successfully on `b8b6656c07a8b77368e2861fe35473abfa1f787f`.
 - Safe cleanup previously completed on the pre-#244 main with 0 deleted / 85 preserved (`48280811167`); no unsafe branch deletion is authorized.
 - Native stack remains Kotlin/Jetpack Compose/Room/DataStore; WebView/HTML/JS is frozen Legacy and excluded from Android runtime.
 - MT5 automated close-import coverage now includes partial-close rejection, breakeven close, stale out-of-order rejection and hedged-account explicit selection. Physical listener lifecycle, consent grant/revoke, force-stop/restart, supported notification variants and raw-payload leakage checks remain open.
