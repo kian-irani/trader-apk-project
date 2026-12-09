@@ -99,24 +99,28 @@ fun TradingReportsScreen(
                         MetricCard(
                             "معاملات بسته",
                             closedCount.toString(),
-                            Modifier.weight(1f).testTag("report_overview_closed"),
+                            Modifier.weight(1f),
+                            valueTag = "report_overview_closed",
                         )
                         MetricCard(
                             "نتیجه معتبر",
                             scoredCount.toString(),
-                            Modifier.weight(1f).testTag("report_overview_scored"),
+                            Modifier.weight(1f),
+                            valueTag = "report_overview_scored",
                         )
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                         MetricCard(
                             "تعداد برد",
                             winCount.toString(),
-                            Modifier.weight(1f).testTag("report_overview_wins"),
+                            Modifier.weight(1f),
+                            valueTag = "report_overview_wins",
                         )
                         MetricCard(
                             "نرخ برد",
                             winRate?.let { "${formatTradePercent(it)}%" } ?: "—",
-                            Modifier.weight(1f).testTag("report_overview_win_rate"),
+                            Modifier.weight(1f),
+                            valueTag = "report_overview_win_rate",
                         )
                     }
                     Text(
