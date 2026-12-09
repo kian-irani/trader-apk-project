@@ -90,4 +90,50 @@ class Mt5NotificationParserTest {
         assertNull(event.profitCurrency)
     }
 
+
+    @Test
+    fun rejectsGroupedNotificationsInsteadOfParsingOnlyTheFirstTrade() {
+        val grouped = listOf(
+            "'123456': deal #987 buy 0.10 XAUUSD at 2650.50",
+            "'123456': deal #988 sell 0.10 EURUSD at 1.07500",
+        ).joinToString(separator = "\n")
+
+        assertNull(Mt5NotificationParser.parse(grouped, 1_800_000_000_000L))
+    }
+
+    @Test
+    fun rejectsWhitespaceThousandsSeparatorWithoutGuessing() {
+        assertNull(
+            Mt5NotificationParser.parse(
+                "'123456': deal #987 buy 0.10 XAUUSD at 2 650.50",
+                1_800_000_000_000L,
+            ),
+        )
+    }
+
+    @Test
+    fun rejectsPricePrefixesFollowedByUnexpectedLetters() {
+        assertNull(
+            Mt5NotificationParser.parse(
+                "'123456': deal #987 buy 0.10 XAUUSD at 2650.50USD",
+                1_800_000_000_000L,
+            ),
+        )
+    }
+
+    @Test
+    fun rejectsLocaleSpecificDecimalAndThousandsSeparatorsWithoutGuessing() {
+        assertNull(
+            Mt5NotificationParser.parse(
+                "'123456': deal #987 buy 0,10 XAUUSD at 2650.50",
+                1_800_000_000_000L,
+            ),
+        )
+        assertNull(
+            Mt5NotificationParser.parse(
+                "'123456': deal #987 buy 0.10 XAUUSD at 2,650.50",
+                1_800_000_000_000L,
+            ),
+        )
+    }
 }

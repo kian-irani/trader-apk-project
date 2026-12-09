@@ -265,4 +265,65 @@ class TradingScreenTest {
     }
 
 
+
+    @Test
+    fun closeImportShowsAllMatchingSameSymbolPositionsAndWaitsForUserChoice() {
+        var importedTradeId: String? = null
+        val notification = Mt5PendingNotification(
+            id = "ambiguous-close",
+            accountTicket = "123456",
+            eventKind = Mt5EventKind.DEAL,
+            referenceTicket = "close-987",
+            side = Mt5TradeSide.SELL,
+            volume = 0.1,
+            symbol = "XAUUSD",
+            price = 2_650.0,
+            stopLoss = null,
+            takeProfit = null,
+            profit = 0.0,
+            profitCurrency = "USD",
+            postedAtEpochMillis = 1_800_000_000_000L,
+            capturedAtEpochMillis = 1_800_000_000_010L,
+            reviewed = false,
+        )
+        val firstPosition = TradeRecord(
+            id = "position-1",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_600.0,
+            volume = 0.1,
+            openedAtEpochMillis = 1_700_000_000_000L,
+            mt5AccountTicket = "123456",
+        )
+        val secondPosition = TradeRecord(
+            id = "position-2",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_610.0,
+            volume = 0.1,
+            openedAtEpochMillis = 1_710_000_000_000L,
+            mt5AccountTicket = "123456",
+        )
+
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = listOf(firstPosition, secondPosition),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    pendingNotifications = listOf(notification),
+                    onImportAsCloseTrade = { _, tradeId -> importedTradeId = tradeId },
+                )
+            }
+        }
+
+        compose.onNodeWithText("ثبت خروج").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("معامله‌ای را که این اعلان می‌بندد انتخاب کنید:").assertIsDisplayed()
+        compose.onNodeWithText("ورود 2,600 • حجم 0.1", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("ورود 2,610 • حجم 0.1", substring = true).assertIsDisplayed()
+        compose.runOnIdle { assertNull(importedTradeId) }
+    }
 }

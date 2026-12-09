@@ -29,7 +29,7 @@ data class Mt5NotificationEvent(
 
 object Mt5NotificationParser {
     private val header = Regex(
-        """^\s*'(?<account>\d+)'\s*:\s*(?<kind>order|deal)\s*#(?<ticket>\d+)\s+(?<side>buy|sell)\s+(?<volume>\d+(?:\.\d+)?)\s+(?<symbol>[A-Za-z0-9._-]{1,16})\s+at\s+(?<price>\d+(?:\.\d+)?)(?<tail>.*)$""",
+        """^\s*'(?<account>\d+)'\s*:\s*(?<kind>order|deal)\s*#(?<ticket>\d+)\s+(?<side>buy|sell)\s+(?<volume>\d+(?:\.\d+)?)\s+(?<symbol>[A-Za-z0-9._-]{1,16})\s+at\s+(?<price>\d+(?:\.\d+)?)(?=$|\s+(?!\d))(?<tail>.*)$""",
         RegexOption.IGNORE_CASE,
     )
     private val sl = Regex("""(?:^|\s)sl:\s*(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
@@ -37,7 +37,7 @@ object Mt5NotificationParser {
     private val profit = Regex("""(?:^|\s)profit:\s*(-?\d+(?:\.\d+)?)(?:\s+([A-Za-z]{3})(?![A-Za-z]))?""", RegexOption.IGNORE_CASE)
 
     fun parse(text: String, postedAtEpochMillis: Long): Mt5NotificationEvent? {
-        if (text.isBlank() || postedAtEpochMillis <= 0L) return null
+        if (text.isBlank() || postedAtEpochMillis <= 0L || '\n' in text || '\r' in text) return null
         val match = header.matchEntire(text) ?: return null
         val values = match.groups
         val volume = values["volume"]?.value?.toDoubleOrNull() ?: return null
