@@ -264,9 +264,17 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 5. بررسی Branch protection و required checks توسط مالک: Ruleset موجود با نام `Allow` و شناسه `28878097` در GitHub API با `enforcement=disabled` و بدون Rule فعال دیده می‌شود؛ endpoint خواندن Branch protection برای اتصال فعلی 403 می‌دهد، بنابراین وضعیت نهایی محافظت main هنوز تأیید نشده است. مالک باید تنظیمات را در GitHub Settings بررسی و Ruleset معتبر با required checks را فعال کند.
 6. اجرای Branch inventory نهایی؛ Workflow #184 فقط شاخه‌های کاملاً contained در main را حذف می‌کند و شاخه‌های دارای diff منحصربه‌فرد را حفظ می‌کند.
 
-## نقطه ادامه
-1. Main جاری `02ddb492b5944fd80471fd7322352ee1fd568543`؛ CI `48206784958`، CodeQL `48206785099`، Docs Sync `147972578168`، Web `48206784954` و Pages `48206784899` PASS هستند؛ cleanup 404 fix در PR #226 pending است.
-2. PR #226 را پس از سبزشدن exact-head checks ادغام کن؛ سپس main cleanup را بررسی و در صورت موفقیت Issue #225 را ببند.
-3. Issue #224 را با شش Dependabot PR باقی‌مانده ادامه بده.
-3. شش Dependabot PR را روی main `02ddb492` refresh کن؛ فقط PRهای سازگار و exact-head green را ادغام کن.
-4. تکمیل Phase 0.3–0.7 و owner-only steps؛ تا تکمیل Phase 0 کار Feature جدید شروع نشود.
+## نقطه ادامه — بازبینی 2026-12-09
+
+1. PRهای باز فعلی در آخرین بررسی: #273 (Onboarding/Settings shared headers)، #275 (Backup shared components)، #276 (همگام‌سازی مستندات) و #277 (سربرگ مشترک گزارش معاملات). تا عبور از checks روی exact head و تأیید merge هیچ‌کدام Done محسوب نمی‌شوند؛ فهرست را پیش از هر ادغام دوباره بررسی کنید.
+2. #276 شامل اصلاح `docs/FEATURES.md` و ثبت وضعیت جاری در همین سند است؛ از این شاخه فقط همین PR برای تغییرات مستنداتی استفاده شود.
+3. پس از ادغام هر PR، post-merge Android CI و CodeQL روی merge SHA بررسی و وضعیت STATUS/PLAN/ROADMAP به‌روزرسانی شود.
+4. گام‌های توسعه بعدی: تکمیل یکپارچگی Design System در صفحات باقیمانده، بازبینی صحت محاسبات/فیلترهای ژورنال و گزارش، سپس ممیزی Security/Accessibility و Native parity.
+5. Gateهای فیزیکی همچنان مالک‌محورند: Galaxy A53 برای MT5 permission/consent/reconnect و redaction، Health Connect، SAF backup/restore، reminders/Doze/reboot، RTL/TalkBack و performance.
+6. هیچ نسخه Release Candidate یا Production تا عبور از Gateهای A–I و ثبت provenance، source SHA و SHA-256 قابل اعلام نیست.
+
+
+## Repository continuation — 2026-12-09
+- PR #273 (Onboarding/Settings shared headers), #275 (Backup shared components) and #276 (RTL/font-scale feature inventory correction) are open; do not describe them as merged until exact-head checks pass and GitHub confirms merge.
+- `docs/FEATURES.md` reflects merged RTL/font-scale regressions #257/#258; full destination coverage, TalkBack and physical-device acceptance remain open.
+- Physical acceptance remains owner/device dependent: Samsung permission lifecycle, MT5 notification capture/redaction, Health Connect, SAF backup/restore, alarms/Doze/reboot, accessibility and performance.

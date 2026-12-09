@@ -299,8 +299,10 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 
 یافته‌ها و شواهد اصلاح اسناد در [PROJECT_AUDIT_2026-12-08.md](PROJECT_AUDIT_2026-12-08.md) ثبت شده‌اند.
 
-## 10. Handoff
+## 10. Handoff — بازبینی 2026-12-09
 
-- نقطه شروع: [STATUS.md](STATUS.md) و آخرین main/PR/Actions.
-- DOC-01 تا DOC-04 تکمیل شده‌اند؛ QA-01 در PR #178 و CI-01 در PR #181 تکمیل شده‌اند. NATIVE-09.5 در PR #183، Branch cleanup در PR #184، اصلاح صف Pending در PR #186، Health Connect provenance در PR #201، محافظت از نوع/حجم Close در PR #209، DEAL-only open import در PR #212، تطبیق حساب MT5 در PR #214 و پنهان‌سازی گزینه‌های import برای ORDER در PR #216 روی main ادغام شده‌اند. گام بعد: تکمیل معنای matcher برای چند پوزیشن/معاملات دستی و تصمیم طراحی partial close، سپس Device QA برای MT5 (از جمله grant/revoke دو Gate)، Backup/Restore، Health Connect و Workstreamهای UX.
-- نیاز به مالک: فعال‌سازی Branch protection و انجام تست‌های فیزیکی Android/MT5/Backup.
+- نقطه شروع: `docs/STATUS.md` و آخرین PRها/Actions روی exact SHA؛ از handoffهای تاریخی پایین‌تر به‌عنوان وضعیت زنده استفاده نکنید.
+- PRهای باز در آخرین بررسی: #273 (Onboarding/Settings shared headers)، #275 (Backup shared components)، #276 (همگام‌سازی inventory RTL/font-scale و وضعیت مخزن)، #277 (سربرگ مشترک Trading Reports). پیش از هر merge فهرست را تازه‌سازی کنید؛ تا تأیید merge و post-merge checks هیچ‌کدام Done نیستند.
+- توسعه بعدی پس از ادغام این PRها: ادامه visual audit و یکپارچگی Design System در صفحات باقیمانده، سپس بررسی محاسبات/فیلترهای Trading Journal و Reports با تست‌های مرزی؛ هر تغییر کد باید topic branch، تست هدفمند و PR مستقل داشته باشد.
+- Gateهای مالک‌محور: فعال‌سازی/تأیید Branch protection و required checks؛ تست فیزیکی Galaxy A53 برای MT5 permission/consent/reconnect و redaction، Backup/Restore، Health Connect، reminders/Doze/reboot، RTL/TalkBack و performance.
+- Release Candidate تنها پس از عبور از Gateهای A–I، بررسی post-merge روی main و ثبت provenance، source SHA و SHA-256 مجاز است.
