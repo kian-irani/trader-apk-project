@@ -71,6 +71,7 @@ class TradingAccessibilityRegressionTest {
 
     @Test
     fun tradingSummaryAndPrimaryActionRemainReachableAtIntermediateFontScale() {
+        var renderedDirection: LayoutDirection? = null
         val trade = TradeRecord(
             id = "medium-font-trade",
             symbol = "XAUUSD",
@@ -88,8 +89,10 @@ class TradingAccessibilityRegressionTest {
             val currentDensity = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(currentDensity.density, fontScale = 1.3f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
             ) {
                 TraderJournalTheme {
+                    renderedDirection = LocalLayoutDirection.current
                     TradingScreen(
                         trades = listOf(trade),
                         primarySymbol = "XAUUSD",
@@ -105,6 +108,9 @@ class TradingAccessibilityRegressionTest {
         composeRule.onNodeWithTag("trade_list").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("XAUUSD • خرید").assertIsDisplayed()
         composeRule.onNodeWithTag("trade_add").performScrollTo().assertIsDisplayed()
+        composeRule.runOnIdle {
+            assertEquals(LayoutDirection.Rtl, renderedDirection)
+        }
     }
 
 }

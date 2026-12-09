@@ -108,13 +108,16 @@ class PlannerAccessibilityRegressionTest {
 
     @Test
     fun todayDashboardRemainsReachableAtIntermediateFontScale() {
+        var renderedDirection: LayoutDirection? = null
         val scheduledTask = task("medium-font-task", "مطالعه روزانه", 600)
         composeRule.setContent {
             val currentDensity = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(currentDensity.density, fontScale = 1.3f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
             ) {
                 TraderJournalTheme {
+                    renderedDirection = LocalLayoutDirection.current
                     TodayScreen(
                         tasks = listOf(scheduledTask),
                         statuses = listOf(
@@ -137,6 +140,9 @@ class PlannerAccessibilityRegressionTest {
         composeRule.onNodeWithText("پیشرفت امروز").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("10:00، مطالعه روزانه، انجام‌شده").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("today_open_planner").performScrollTo().assertIsDisplayed()
+        composeRule.runOnIdle {
+            assertEquals(LayoutDirection.Rtl, renderedDirection)
+        }
     }
 
 }
