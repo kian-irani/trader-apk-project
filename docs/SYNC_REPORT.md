@@ -467,3 +467,9 @@ PR #65 patch review: its cleanup trigger/unique-diff checks and validator guards
 | [#222](https://github.com/kian-irani/trader-apk-project/issues/222) | documentation, github_actions | none | Keep; Phase 0 tracking issue, closed by PR #223 |
 | [#224](https://github.com/kian-irani/trader-apk-project/issues/224) | dependencies | none | Keep open; tracks seven remaining Dependabot PR refreshes |
 Issue #4 received the existing `enhancement` label after the baseline snapshot. All 13 current open issues have at least one existing label; no milestone is assigned because milestone creation is owner-only in this integration.
+
+
+## Additional legacy Dependabot policy branch
+| Branch | PR | Verified state | Tip SHA | Decision |
+|---|---:|---|---|---|
+| `chore/disable-dependabot-automation` | [#202](https://github.com/kian-irani/trader-apk-project/pull/202) | PR closed unmerged; branch 1 ahead/17 behind; one-file diff deletes `.github/dependabot.yml` | `0a62809a0d67155c60f7ba17eebd6de961c38c07` | Preserve. This is a unique repository-policy change, not a routine dependency bump. Keep the current weekly config until the owner decides whether scheduled updates should stop; do not delete or merge this branch by assumption.
