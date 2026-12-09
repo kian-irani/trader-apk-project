@@ -1,37 +1,91 @@
-# Routine planner concept
+# Routine planner — قالب‌های آماده و تولید خودکار برنامه
 
-The planner combines time constraints and user-entered activities to organize a day. The current Native implementation supports tasks, date navigation, recurring items and checklist state. The fully configurable chart-window optimizer and automatic schedule generator are not claimed as implemented; this document describes the planning model and current scope.
+> وضعیت در 2026-12-10: Planner Native از قبل task، date navigation، recurring item و checklist state را پشتیبانی می‌کند. تولید خودکار برنامه از قالب‌های داخلی و بازتنظیم هوشمند هنوز Planned است و نباید به‌عنوان قابلیت پیاده‌سازی‌شده معرفی شود.
 
-## Inputs
+## هدف محصول
 
-- Wake and sleep preferences
-- Trading/chart windows entered by the user
-- Free-time blocks
-- Recurring routines and personal tasks
-- One-off events and appointments
-- Priority, estimated duration and reminder preference
+کاربر نباید هر روز همه فعالیت‌ها را از صفر وارد کند. برنامه باید با دریافت تنظیمات پایه و انتخاب یک قالب، پیش‌نویس برنامه روزانه/هفتگی بسازد؛ کاربر آن را بازبینی و تأیید کند و بعداً بتواند تنظیمات یا قالب را تغییر دهد.
 
-## Conceptual flow
+این قابلیت ابزار سازمان‌دهی شخصی است، نه سیگنال معاملاتی، تضمین حضور بازار یا توصیه پزشکی/مالی.
 
-```mermaid
+## ورودی‌های تنظیمات
+
+- زمان بیداری و خواب و منطقه زمانی دستگاه/کاربر.
+- روزهای فعال، روزهای استراحت و نوع روز: معاملاتی، بدون معامله، تمرین/Backtest، شخصی یا استراحت.
+- بازارها، نمادها، timezone سرور چارت و پنجره‌های معاملاتی که کاربر تعیین می‌کند.
+- مدت و ترجیح زمانی ورزش، تمرین، مطالعه، Pre-market و Post-market.
+- تعهدهای ثابت، رویدادهای یک‌باره، زمان خانواده و بلوک‌های آزاد.
+- اولویت، مدت، تکرار، قابلیت جابه‌جایی و ترجیح یادآور هر فعالیت.
+
+مقادیر مالی، ساعات بازار، timezone بروکر و برنامه شخصی نباید حدس زده شوند. اگر اطلاعاتی تنظیم نشده باشد، قالب باید آن قسمت را خالی/قابل تنظیم نگه دارد.
+
+## قالب‌های داخلی
+
+1. **Trading day:** آماده‌سازی بازار، بررسی اخبار/تقویم واردشده توسط کاربر، مرور چارت و سناریو، پنجره‌های معاملاتی، استراحت بین پنجره‌ها و ژورنال پایان روز.
+2. **Pre-market preparation:** مرور تایم‌فریم‌ها و سطوح، چک‌لیست آمادگی، بررسی ریسک و آماده‌سازی سناریو؛ هیچ سیگنال یا دستور معامله تولید نمی‌کند.
+3. **Practice / Backtest:** تمرین روی داده تاریخی یا حساب Demo، ثبت نتیجه تمرین و مرور اشتباهات.
+4. **Non-trading day:** تمرین سبک، مطالعه، مرور هفتگی، امور شخصی و فعالیت‌های زندگی.
+5. **Rest / personal day:** خواب، خانواده، استراحت و رویدادهای شخصی؛ فعالیت معاملاتی به‌صورت پیش‌فرض اضافه نمی‌شود.
+6. **Custom template:** نسخه قابل ویرایش از قالب‌های داخلی یا ترکیب فعالیت‌های انتخابی کاربر.
+
+## جریان تولید و تغییر برنامه
+
+\`\`\`mermaid
 flowchart TD
-  A[Wake / sleep preferences] --> G[Daily planning inputs]
-  B[Chart / market windows] --> G
-  C[Free-time blocks] --> G
-  D[Recurring routines] --> G
-  E[One-off events] --> G
-  F[Priority and duration] --> G
-  G --> H[Time-conflict review]
-  H --> I[User-adjusted daily plan]
-  I --> J[Checklist and reminders]
-  J --> K[End-of-day review]
-```
+  A[Profile and schedule settings] --> B[Select built-in template]
+  B --> C[Generate proposed day/week]
+  C --> D[Resolve fixed commitments and conflicts]
+  D --> E[Preview and edit]
+  E --> F{User approves?}
+  F -->|Yes| G[Persist generated activities]
+  F -->|Edit| E
+  F -->|No| H[Keep current plan unchanged]
+  G --> I[Reminders and daily checklist]
+  I --> J[User records actual completion]
+  J --> K[Review and future-only adaptation]
+\`\`\`
 
-![Routine planner input/output diagram](../assets/diagram-routine-planner.svg)
+- تولید اولیه فقط یک Preview است؛ تا زمان تأیید کاربر چیزی به برنامه موجود اضافه یا جایگزین نمی‌شود.
+- هر فعالیت باید منبع خود را مشخص کند: template-generated، recurring، personal یا manually edited.
+- تغییر تنظیمات، فقط فعالیت‌های آینده‌ای را که از قالب تولید شده‌اند بازتنظیم می‌کند.
+- فعالیت انجام‌شده، تاریخچه، رویداد شخصی و فعالیت دستی بدون تأیید کاربر حذف یا جابه‌جا نمی‌شود.
+- تعارض با تعهد ثابت باید نمایش داده شود؛ برنامه نباید بی‌صدا زمان را جابه‌جا کند.
+- تغییر منطقه زمانی و DST باید با حفظ زمان محلی و timestamp معتبر مدیریت شود.
+- Reminder فقط یادآوری است؛ انجام فعالیت تنها با اقدام صریح کاربر ثبت می‌شود.
 
-## Safety and scope
+## معماری و حفظ داده
 
-- The plan is a personal organization aid, not a trade signal or a guarantee of market availability.
-- The user remains responsible for confirming chart windows, appointments and conflicts.
-- No live market feed or broker connection is required by this planning model.
-- Automated chart-window optimization remains planned; the current app should not be described as generating an optimized trading schedule.
+- قالب‌های داخلی می‌توانند تعریف ثابت نسخه‌دار داشته باشند؛ ترجیحات کاربر و انتخاب قالب در ذخیره‌سازی محلی باقی می‌مانند.
+- از Planner repository/entityهای موجود تا حد امکان استفاده شود.
+- اگر مدل Room تغییر کرد، snapshot تولیدشده، migration، data-preservation test، افزایش نسخه Backup و تست restore نسخه‌های قبلی الزامی است.
+- هیچ شبکه، market feed، backend، calendar cloud sync یا broker integration برای تولید برنامه لازم نیست.
+
+## تست‌های پذیرش
+
+- تولید قالب معاملاتی و غیرمعاملاتی با ورودی‌های متفاوت.
+- Preview بدون تغییر داده موجود؛ تأیید، رد و ویرایش خروجی.
+- تغییر ساعت خواب، روز تمرین یا پنجره معاملاتی و بازتنظیم فقط آینده.
+- حفظ فعالیت دستی، شخصی، انجام‌شده و تاریخچه.
+- تشخیص تداخل و نمایش زمان‌های غیرقابل‌جایگذاری.
+- تکرار روزانه/هفتگی، نیمه‌شب، timezone، DST و تغییر ساعت تابستانی.
+- عدم ثبت خودکار completion و عدم ایجاد duplicate reminder.
+- فارسی/انگلیسی، RTL/LTR، font scale و TalkBack semantics.
+
+
+
+## جزئیات استخراج‌شده از index.html داخل ZIP
+
+نسخه قدیمی Routine Builder برنامه را از زمان بیداری/خواب، روزهای تمرین، دو پنجره بازار، تعهدهای شخصی و فعالیت‌های قابل ویرایش می‌ساخت. منطقه پایه `Asia/Tehran` و شروع هفته شنبه بود؛ برای لندن و نیویورک timezoneهای `Europe/London` و `America/New_York` و محاسبه DST-aware وجود داشت. خروجی شامل Preview روز، چک‌لیست وضعیت فعالیت و فایل ICS هفتگی با VALARM بود.
+
+قابلیت‌های زیر باید در Native به‌صورت ریزتسک تحویل شوند (جزئیات و IDها در [PLAN.md بخش 4A](PLAN.md) است):
+- مدل مستقل برای Trading Day، No-Trade Day، Practice/Backtest، تعطیل، Rest و Personal Day.
+- activity provenance و generation batch ID؛ تشخیص template-generated، recurring، manual، personal و manually edited.
+- constraint priority برای خواب، تعهد ثابت، خانواده و recovery؛ conflict باید قبل از apply نمایش داده شود.
+- preview diff شامل Added/Changed/Unchanged/Protected/Conflict و Apply اتمیک.
+- regeneration فقط برای آیتم‌های آینده تولیدشده و دست‌نخورده؛ Completed، Historical، Manual و Personal بدون اجازه تغییر نکنند.
+- timezone بازار از timezone سرور بروکر جدا بماند؛ تغییر DST لندن/نیویورک و نیمه‌شب تست شود.
+- Reminder با item ID پایدار reschedule شود؛ notification هرگز completion را ثبت نکند.
+- مسیر قیمت بیرونی XAUUSD و هر fetch خبر/بازار از Legacy به Native منتقل نشود.
+
+### ورودی‌های اولیه پیشنهادی
+مقادیر ساعت بیداری/خواب، روز تمرین، پنجره‌ها و timezone باید از Settings/Onboarding خوانده شوند. نمونه ساعت‌ها صرفاً seed قابل ویرایش‌اند و نباید به‌عنوان تنظیم قطعی همه کاربران hardcode شوند. اگر داده‌ای وارد نشده، قالب باید آن بخش را خالی/قابل تنظیم نگه دارد.

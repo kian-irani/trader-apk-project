@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased — Direct Legacy ZIP source verification
+
+- Extracted and reviewed the uploaded archive directly: MT5 listener filtering/queue/dedupe, JavaScript event grammar/state machine, all existing parser assertions, WebView bridge, Tehran alarm scheduling and legacy manifest permissions.
+- Recorded the exact gap between Legacy and Native: order operations/types, related tickets, Position Modified old/new SL/TP, explicit zero/removal semantics and deterministic out-of-order replay are not yet implemented in the Native parser/matcher.
+- Confirmed that the ZIP contains three application UI screenshots but no raw MT5 notification screenshots; the Legacy test fixture itself states its strings came from real phone notifications with the account number replaced.
+- No runtime code, permission, schema or dependency changed in this documentation update. WebView/JavaScript, INTERNET, USE_EXACT_ALARM and external price/news fetch remain excluded from Native.
+
+## Unreleased — Direct legacy ZIP audit and approved Native completion scope
+
+- Extracted and reviewed all relevant ZIP sources: MT5 notification listener/parser/tests, WebView bridge, weekly Tehran alarm scheduler, Manifest, HTML planner and build workflow; archive SHA-256 and file hashes are recorded in `docs/LEGACY-WEBVIEW-ANALYSIS.md`.
+- Executed the existing Node parser suite; all existing assertions passed. Recorded uncovered risks: profit-based DEAL classification, heuristic close matching without authoritative order-ticket matching, null/zero SL/TP ambiguity, per-batch-only ordering, raw notification persistence and incomplete event history.
+- Added granular MT5 parser/matcher/privacy and Planner DST/reminder lifecycle microtasks. Legacy WebView, raw notification storage, INTERNET-dependent quote retrieval and PWA behavior remain excluded from Native.
+
 ## Unreleased — Post-PR #252 repository sync
 
 - Merged PR #252 as `af48b4f9b01836dfed975332181516c2d27653b2` on 2026-12-09. Synced STATUS, PLAN, MASTER_ROADMAP, ROADMAP, CHANGELOG and exact branch inventory.

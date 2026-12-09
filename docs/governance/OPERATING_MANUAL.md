@@ -71,6 +71,8 @@ Owner-only (never mark Done; list as Needs-User): physical-device QA on Samsung 
 
 8. TASK ORDER
 The owner has already committed this manual and the short AGENTS.md (WORKFLOW-01 is done).
+
+Owner-approved scope override — 2026-12-10: execute the approved P0–P4 delivery sequence in docs/PLAN.md and PHASE P in docs/MASTER_ROADMAP.md before returning to the generic Step A–D backlog. The sequence is legacy behavior mapping (reference only) → Native MT5 parser/matching and SL/TP lifecycle → template-driven planner → full Welcome/Onboarding and Settings → UI/UX and QA. This changes priority only; every hard product/security rule in section 3 remains mandatory. Legacy WebView/HTML/JavaScript must not return to the Android runtime.
 Step A (process and structure, in order): WORKFLOW-02 (lean CI + validator update), REPO-01 (docs/legacy tidy-up), BRANCH-01 (one-time archive script, drop bookkeeping), DOC-03 (fix drift 5.5, register all phases below in MASTER_ROADMAP/PLAN/FEATURES with the PROPOSED ADR from section 10).
 Step B (features and data safety, in order): K1, K3, K4, K6, L1, L2, L3, L4, L6, K5.
 Step C (continue automatically, offline only, in order): M1-M4, N1-N3, O1, O2, O3, O4, O6, O7. Each starts with a 5-line scope check in PLAN. Mark Needs-Owner and skip: L5 (write its ADR first, then wait), N4, O5 (write the ADR only), and any task needing a new permission other than USE_BIOMETRIC.

@@ -1,6 +1,6 @@
 # فهرست قابلیت‌ها — وضعیت Native
 
-> بازبینی: 2026-12-08  
+> بازبینی: 2026-12-10  
 > این سند بین قابلیت ادغام‌شده، پذیرش باز و برنامه‌ریزی‌شده تمایز می‌گذارد. وجود کد به‌تنهایی اثبات کیفیت یا تکمیل محصول نیست.
 
 ## راهنمای وضعیت
@@ -16,9 +16,9 @@
 |---|---|---|
 | Android app runtime | Integrated | Kotlin/Compose؛ `NativeMainActivity` تنها launcher |
 | WebView / JavaScript Bridge | Removed from Android runtime | PR #156؛ هیچ توسعه جدیدی مجاز نیست |
-| Room / DataStore | Integrated | Room schema فعلی v5؛ Migration و snapshotهای تولیدشده |
+| Room / DataStore | Integrated | Room schema فعلی v7؛ Migration و snapshotهای تولیدشده |
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
-| Onboarding / Settings | Integrated; UX QA open | تنظیمات پایدار، راه‌اندازی اولیه، Permission Center و جست‌وجوی تنظیمات |
+| Onboarding / Settings | Partial; completion planned | هسته راه‌اندازی، تنظیمات پایدار و Permission Center موجود است؛ Welcome چندمرحله‌ای، setup هدایت‌شده، Preview برنامه اولیه، resume و گروه‌بندی جامع Settings هنوز Planned است |
 | Module registry | Partial | Registry و جست‌وجوی Settings ادغام شده‌اند؛ تمام dependency/navigation/typed preference acceptance هنوز نیازمند بازبینی است |
 | Design system | Partial | semantic theme، typography، spacing/shape/motion و component gallery؛ پوشش همه صفحه‌ها و visual QA باز است |
 
@@ -27,10 +27,12 @@
 | قابلیت | وضعیت | توضیح |
 |---|---|---|
 | Today dashboard | Integrated; UX/device QA open | خلاصه روز، پیشرفت و اقدام بعدی |
-| Planner / weekly schedule | Integrated; QA open | ایجاد/ویرایش/حذف، تاریخ/هفته، زمان و تکرار |
+| Planner / weekly schedule | Partial; automatic generation planned | ایجاد/ویرایش/حذف، تاریخ/هفته، زمان و تکرار موجود است؛ تولید خودکار برنامه از قالب‌های آماده و بازتنظیم ایمن هنوز Planned است |
 | Calendar / events | Integrated; QA open | ناوبری تقویم و رویدادهای شخصی |
 | Checklist / daily status | Integrated; QA open | وضعیت روزانه و ثبت اقدام |
-| Routines / reminders | Integrated; device QA open | زمان‌بندی محلی، وضعیت‌ها و receiverهای reboot/timezone |
+| Routines / reminders | Integrated; device QA open | زمان‌بندی محلی، وضعیت‌ها و receiverهای reboot/timezone؛ اتصال قالب‌های روزانه به تولید خودکار برنامه Planned است |
+| Built-in planner templates | Planned | قالب‌های versioned روز معاملاتی، بدون معامله، تمرین/Backtest، Pre-market/Post-market، تعطیل و استراحت؛ Preview، conflict report و شخصی‌سازی |
+| Automatic planner regeneration | Planned | فقط آیتم‌های آینده و دست‌نخورده تولیدشده از قالب تغییر می‌کنند؛ Completed، Manual و Personal بدون تأیید حذف/جابجا نمی‌شوند |
 | Sleep | Integrated; device QA open | واردسازی اختیاری و read-only از Health Connect؛ ثبت دستی خواب مسیر اصلی نیست |
 | Habits | Integrated; UX/device QA open | تعریف عادت، ثبت روزانه و تاریخچه |
 | Fitness | Integrated; QA open | برنامه تمرین، جلسه و ست |
@@ -50,9 +52,10 @@
 | Trading reports | Integrated; final QA open | گزارش‌های بسته‌شده، برد/باخت و P/L تفکیک‌شده بر اساس حساب/ارز |
 | Native MT5 NotificationListener | Implemented; physical lifecycle QA open | Android Notification Access + رضایت داخل برنامه؛ هر دو Gate لازم‌اند |
 | MT5 package filter | Implemented; real-device format QA open | فیلتر منبع MetaTrader و دفاع در مرز callback |
-| MT5 parser | Implemented; supported-format scope limited | parser محافظه‌کارانه برای قالب مشخص؛ داده ناقص/ناسازگار نباید حدس زده شود |
+| MT5 parser | Partial; event grammar expansion planned | ZIP قدیمی سه grammar ORDER/DEAL/POSITION MODIFIED را با regex دارد؛ parser Native باید operation/type، old/new SL/TP، null/zero و ticket identity را با fixture Kotlin پوشش دهد |
 | MT5 inbox | Integrated; device QA open | Room، dedupe، صف pending، review/edit/discard و تاریخچه محدود |
 | MT5 trade import | Integrated; user confirmation required | ثبت معامله باز یا خروج روی معامله انتخاب‌شده؛ رویداد مبهم خودکار وارد ژورنال نمی‌شود |
+| MT5 automatic matching and SL/TP lifecycle | Planned | Legacy از heuristic symbol/side/volume/old SL/TP استفاده می‌کرد و close ticket قطعی نداشت؛ Native باید ticket/account/server را دقیق تطبیق دهد، Initial/Current را جدا نگه دارد و تغییر را پس از Review کاربر اعمال کند |
 | Clear reviewed history | Integrated | حذف فقط رویدادهای بررسی‌شده با تأیید کاربر؛ pending حفظ می‌شود |
 | Automatic order execution | Out of scope | برنامه هرگز سفارش یا پوزیشن را باز/بسته/ویرایش نمی‌کند |
 
@@ -83,3 +86,33 @@
 ## مرجع وضعیت
 
 برای آخرین شواهد CI، PR، محدودیت‌ها و Device QA به [STATUS.md](STATUS.md) مراجعه کنید. تسک‌های باز در [PLAN.md](PLAN.md) و ترتیب فازها در [MASTER_ROADMAP.md](MASTER_ROADMAP.md) قرار دارند.
+
+## Approved product-completion scope — detailed backlog
+
+| شناسه | قابلیت | وضعیت واقعی | وابستگی/معیار |
+|---|---|---|---|
+| SCOPE-02.1–02.7 | استخراج ZIP، تحلیل Legacy، ماتریس و fixture ناشناس | Partial / ZIP direct extraction blocked in this session | docs/LEGACY-WEBVIEW-ANALYSIS.md؛ fixtureها فقط synthetic |
+| MT5-01.1–01.10 | Grammar، operation/type، ticket، identity، position old/new، null/zero و volume | Planned | Parser unit matrix؛ بدون raw text persistence |
+| MT5-02.1–02.3 | Typed event model و parse diagnostics | Planned | Parser مستقل از Room و Journal |
+| MT5-03.1–03.6 | Lifecycle, identity guards, exact ticket matching, idempotency, replay | Planned | ambiguity هرگز auto-apply نمی‌شود |
+| MT5-04.1–04.6 | Initial/Current SL/TP، history، review، atomic apply، partial close | Planned | R و risk-at-entry از Initial values |
+| MT5-05.1–05.5 | Schema/backup impact، inbox UI، device/privacy QA | Planned / Needs-User for physical QA | Migration فقط در صورت نیاز |
+| PLAN-01.1–01.4 | ورودی‌ها، timezone/session، fixed commitments و provenance | Planned | Local-first؛ هیچ مقدار مالی حدس زده نشود |
+| PLAN-02.1–02.4 | کاتالوگ قالب‌ها و بلوک‌های قابل ویرایش | Planned | Trading/No-trade/Practice/Rest/Personal |
+| PLAN-03.1–03.5 | Generator، constraints، conflict، preview و atomic apply | Planned | خروجی deterministic و تأیید کاربر |
+| PLAN-04.1–04.4 | Safe regeneration، حفظ تاریخچه و diff preview | Planned | فقط generated future untouched |
+| PLAN-05.1–05.3 | DST، reminder identity و data preservation | Planned | Unit + repository + device tests |
+| ONB-01.1–ONB-03.2 | Welcome، tour، setup، resume/skip، preview و optional permissions | Planned | مجوزها مانع Life Planner نیستند |
+| SET-01.1–SET-03.2 | taxonomy، typed settings، single source، reset و Permission Center | Planned | DataStore source of truth؛ عدم پاک‌سازی ضمنی |
+| UX-15.1–UX-16.1 | route inventory، design coverage، navigation و state matrix | Planned | تمام صفحه‌ها و stateها |
+| QA-15.1–QA-17.2 | تست‌های دامنه/DB/Compose/accessibility/CI و Galaxy A53 | Planned / Needs-User | Debug APK unsigned فقط برای تست |
+
+جزئیات کامل در PLAN.md بخش 4A و تحلیل رفتار نسخه قبلی در LEGACY-WEBVIEW-ANALYSIS.md است.
+
+
+## Direct legacy ZIP audit (2026-12-10)
+
+- ZIP با ۳۵ ورودی مستقیماً استخراج و Listener، Parser، Legacy tests، MainActivity/Bridge، Alarms، Manifest و HTML بررسی شدند؛ گزارش کامل در [تحلیل Legacy](LEGACY-WEBVIEW-ANALYSIS.md) است.
+- `node tests/mt.js` تمام assertionهای موجود را PASS کرد؛ این نتیجه فقط baseline نسخه قدیمی است.
+- صف خام اعلان و WebView Bridge از نظر معماری Legacy هستند و نباید به Native منتقل شوند. مسیر قیمت خارجی XAUUSD، INTERNET، Web Notification، PWA و JavaScript bridge خارج از Scope آفلاین Native هستند.
+- گپ‌های parser/matcher و planner/reminder در بخش 4A برنامه اجرایی به‌صورت micro-taskهای مستقل ثبت شده‌اند.

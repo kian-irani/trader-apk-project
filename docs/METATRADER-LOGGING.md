@@ -42,6 +42,32 @@ Parser فقط قالب شناخته‌شده و محدود اعلان MetaTrader
 - Full App Backup/Restore فیلد `mt5AccountTicket` را صادر و بازیابی می‌کند؛ رکوردهای قدیمی و بکاپ‌هایی که این فیلد را ندارند با مقدار null باقی می‌مانند. Room schema اکنون v7 است.
 - این پیاده‌سازی auto-matching بر پایه ticket را انجام نمی‌دهد و partial-close accounting هم هنوز وجود ندارد؛ رویداد اعلان به‌تنهایی اثبات تکمیل معامله نیست.
 
+## توسعه مصوب بعدی — Parser، تطبیق و چرخه SL/TP
+
+قابلیت‌های زیر در محدوده مصوب توسعه قرار دارند و در وضعیت فعلی نباید به‌عنوان پیاده‌سازی‌شده معرفی شوند:
+
+1. **عملیات سفارش:** تشخیص added، modified، canceled/cancelled و expired.
+2. **نوع سفارش:** تشخیص MARKET، BUY/SELL LIMIT، BUY/SELL STOP و STOP_LIMIT؛ مقدار market نباید به‌عنوان قیمت Pending تفسیر شود.
+3. **تغییر پوزیشن:** خواندن مقادیر قبل و بعد از فلش old -> new برای SL و TP؛ مقدار خالی و صفر صریح معانی متفاوت دارند و صفر می‌تواند نشان‌دهنده حذف حد باشد.
+4. **مدل حدها:** Initial SL/TP، Current SL/TP و تاریخچه تغییرات باید مستقل نگهداری شوند. تغییر فعلی نباید مقدار اولیه مورد استفاده در محاسبه R را بازنویسی کند.
+5. **تطبیق رویداد:** ticket سفارش/معامله/پوزیشن همراه با account و server مبنای اصلی است؛ نماد، جهت، حجم و زمان guardهای تکمیلی‌اند. اگر ticket یا هویت حساب/سرور کافی نباشد، رویداد به صف Review می‌رود.
+6. **ترتیب و تکرار:** پردازش batch و تک‌به‌تک، اعلان تکراری، out-of-order، تغییرات ازدست‌رفته و replay باید idempotent و قابل آزمون باشند.
+7. **برابری با موتور مرجع:** بسته اولیه شامل منطق pending order، dedupe، مرتب‌سازی رویدادها، صف خروج قبل از ورود، تغییر چندباره SL/TP، تشخیص دورترشدن SL، partial close و محاسبه R بر پایه حد اولیه است. هر رفتار باید جداگانه با fixture ماسک‌شده ارزیابی شود؛ تا زمان تکمیل مدل و تست‌ها، رفتار پشتیبانی‌نشده Pending باقی می‌ماند.
+8. **اعمال تغییر:** Parser و matcher می‌توانند پیشنهاد ساختاریافته تولید کنند؛ تغییر ژورنال تنها پس از Preview و تأیید کاربر اعمال می‌شود. این جریان هیچ API معاملاتی یا عملیات broker ندارد.
+
+### قرارداد تست
+
+- added/modified/canceled/expired برای Market و هر نوع Pending.
+- BUY و SELL برای LIMIT، STOP و STOP_LIMIT.
+- SL/TP اختیاری، مقدار صفر برای حذف، تغییر فقط SL، فقط TP و هر دو.
+- چند تغییر متوالی، اعلان تکراری، ترتیب معکوس، ورود/خروج خارج از ترتیب و چند پوزیشن مشابه.
+- account/server/ticket mismatch، چند کاندیدا و نبود ticket.
+- حفظ initial stop، current stop، تاریخچه و R؛ هیچ مقدار مالی یا قیمت ناموجود حدس زده نشود.
+- خروج جزئی فقط پس از مدل‌سازی حجم باقی‌مانده، تاریخچه و restore سازگار فعال شود.
+- متن خام اعلان، شماره حساب واقعی و شناسه‌های قابل‌شناسایی در تست‌ها یا Logها ذخیره نشوند.
+
+پیاده‌سازی باید در Kotlin Native انجام شود؛ فایل mt.js فقط مرجع رفتاری برای انتقال سناریوهاست و نباید به APK یا WebView برگردد.
+
 ## ایمنی و حریم خصوصی
 
 - هیچ رمز بروکر یا اطلاعات ورود حساب درخواست نمی‌شود.
@@ -65,3 +91,27 @@ Parser فقط قالب شناخته‌شده و محدود اعلان MetaTrader
 - بررسی Logها برای عدم افشای متن خام.
 
 این قابلیت فقط پس از عبور از تست‌های فیزیکی و پذیرش امنیتی برای انتشار کامل تلقی می‌شود.
+
+
+## تطبیق مستقیم با بسته Legacy بررسی‌شده در 2026-12-10
+
+فایل `my-project.zip` مستقیماً استخراج شد. `MtListener.java` اعلان‌های packageهایی را که نامشان شامل metaquotes/metatrader است می‌گرفت، Group Summary را رد می‌کرد، متن را از BIG_TEXT سپس TEXT می‌خواند و پیام‌هایی را می‌پذیرفت که با `'account':` شروع می‌شدند. صف SharedPreferences تا 500 پیام را با متن خام نگه می‌داشت؛ duplicate متن یکسان در فاصله کمتر از 60 ثانیه حذف می‌شد. WebView کل صف را هر 5 ثانیه می‌خواند و صف را acknowledge نمی‌کرد.
+
+`mt.js` grammarهای زیر را parse می‌کرد:
+- Order: added/modified/canceled/cancelled/expired؛ Buy/Sell؛ Market یا Limit/Stop/Stop Limit؛ volume/symbol/price/SL/TP.
+- Deal: deal ticket، side، volume، symbol، price، profit/currency و based-on-order ticket اختیاری.
+- Position Modified: before/after برای SL و TP در قالب old → new.
+
+تست Legacy شامل 8 رشته اعلان بود و batch، one-by-one، reversed delivery، redelivery، pending order، exit-before-entry، late SL، widened SL، partial close و profit هزارگان‌دار را بررسی می‌کرد. پوشش صریح تمام Order Typeها و Operationها هنوز ناقص بود.
+
+### اختلاف دقیق با Native فعلی
+- Parser فعلی فقط `ORDER` و `DEAL` عمومی را مدل می‌کند؛ operationهای Added/Modified/Canceled/Expired و چهار نوع سفارش را نمی‌شناسد.
+- `at market`، trigger price و execution price تفکیک نشده‌اند.
+- `based on order #` و Position Modified old/new parse نمی‌شوند.
+- مدل فعلی یک `referenceTicket` دارد؛ order/deal/position identity مستقل نیست.
+- صفر صریح برای حذف SL/TP با null/unspecified جدا نشده است؛ parser فعلی SL/TP غیرمثبت را رد می‌کند.
+- Repository باید entry/exit semantics را enforce کند؛ وجود DEAL به‌تنهایی برای تشخیص نوع import کافی نیست.
+
+**شواهد تصویری:** ZIP سه تصویر رابط Today/MT5/Journal دارد، نه تصویر اعلان MT5. fixtureهای متنی `tests/mt.js` در توضیح فایل به‌عنوان اعلان‌های واقعی گوشی مالک (با شماره حساب جایگزین‌شده) معرفی شده‌اند. تا وقتی عکس‌های اعلان جداگانه ارائه نشوند، تطبیق بصری OCR/line-wrap قابل ادعا نیست.
+
+مرجع ریزتسک‌ها: [PLAN.md بخش 4A](PLAN.md)؛ مرجع کامل grammar و ایرادهای state machine: [LEGACY-WEBVIEW-ANALYSIS.md](LEGACY-WEBVIEW-ANALYSIS.md).

@@ -1,6 +1,15 @@
 # Master Roadmap — Life & Trading Assistant
-> آخرین ممیزی فازها: 2026-12-09؛ PRهای #255 تا #259 ادغام شده‌اند؛ آخرین merge SHA ثبت‌شده `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c` است. PR #257 پوشش font scale 1.3x، PR #258 assert صریح RTL برای Today/Trading و PR #259 regression رضایت دو مرحله‌ای MT5 را اضافه کردند؛ پذیرش تمام صفحه‌ها و Device QA همچنان باز است.
+> آخرین بازبینی: 2026-12-10؛ ممیزی مستقیم ZIP انجام شد و گپ‌های اثبات‌شده به فاز P و PLAN افزوده شدند. موتور MT5، Planner خودکار، Welcome/Settings و UI/UX تا پیاده‌سازی و تست همچنان Planned هستند.
 > وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
+
+## Direct ZIP audit — confirmed findings (2026-12-10)
+
+- آرشیو ۳۵ ورودی و SHA-256 ثبت‌شده دارد؛ سورس Listener، parser، تست‌ها، Activity/Bridge، Alarm، Manifest و HTML مستقیماً بررسی شده‌اند.
+- Legacy parser سه خانواده ORDER/DEAL/POSITION MODIFIED را دارد؛ ورود/خروج را از وجود profit حدس می‌زند، close matching ticket قطعی ندارد، position modification را با symbol/side/volume/old SL/TP heuristic match می‌کند و null/zero را تفکیک نمی‌کند.
+- تست Node فعلی تمام assertionهای موجود را PASS می‌کند؛ این فقط baseline Legacy است، نه پذیرش Native.
+- صف Legacy متن خام اعلان را در SharedPreferences نگه می‌دارد؛ این رفتار ممنوع است و Native باید raw text را transient نگه دارد.
+- Alarms نسخه قدیمی Tehran/Saturday based است و exact/inexact fallback، skip دیرکرد ۱۵ دقیقه و receiver reboot/update دارد؛ Native باید lifecycle را با تست مستقل بازتولید کند.
+- گپ‌های اضافه MT5-01.11…MT5-05.6 و PLAN-01.5/02.5/03.6/05.4/05.5 در PLAN ثبت شده‌اند.
 
 ## Latest phase acceptance audit — 2026-12-09 (post PR #259)
 
@@ -182,6 +191,54 @@ Workstream UX-09: PR #258 با merge SHA `cf62a74de8f76a95efa1aa1b00ffeedcdb6fa2
 
 Static landing page یا اسناد عمومی GitHub، در صورت باقی‌ماندن، صرفاً سطح معرفی/مستندات مستقل هستند و بخشی از اپلیکیشن نیستند.
 
+## PHASE P — تکمیل محصول مصوب پیش از Release Candidate
+
+**وضعیت:** Approved scope / Planned implementation  
+**هدف:** بازگرداندن قابلیت‌های کاربردی ازدست‌رفته در انتقال محصول اولیه به Native، بدون بازگرداندن WebView و بدون نقض Offline-first.
+
+### P0 — مرجع‌سازی و تطبیق Legacy
+- P0.1 ثبت محدوده و معیارهای پذیرش در PLAN، FEATURES، CHANGELOG و راهنماهای فنی.
+- P0.2 تهیه ماتریس رفتار بین بسته اولیه و Native: اعلان MT5، رویدادهای سفارش/معامله، اصلاح SL/TP، pendingها، dedupe، ترتیب رویدادها، قالب‌های روزانه، Pre-market، Trading Windows، تمرین و یادآورها.
+- P0.3 انتقال fixtureهای ماسک‌شده به تست‌های Kotlin؛ هیچ HTML/JavaScript یا WebView وارد Runtime اندروید نمی‌شود.
+
+### P1 — MT5 event intelligence (read-only)
+- P1.1 تشخیص operationهای added/modified/canceled/expired و نوع MARKET/LIMIT/STOP/STOP_LIMIT برای Buy/Sell.
+- P1.2 تشخیص DEAL و Position Modified؛ استخراج مقدار قبل/بعد SL و TP، با تمایز null از صفر صریح (حذف حد).
+- P1.3 مدل‌سازی ticketهای order/deal/position و هویت server/account؛ داده ناقص یا مبهم هرگز با حدس تکمیل نمی‌شود.
+- P1.4 تطبیق idempotent و ترتیب‌پذیر با اولویت ticket و account/server؛ تطبیق چندکاندیدایی به صف Review می‌رود.
+- P1.5 نگهداری Initial SL/TP، Current SL/TP و تاریخچه تغییرات جداگانه؛ پیشنهاد تغییر به کاربر نمایش داده می‌شود و اعمال به ژورنال نیازمند تأیید اوست.
+- P1.6 انتقال امن قابلیت‌های نسخه اولیه شامل duplicate suppression، event ordering، pending/wait queues و بررسی partial close؛ هر قابلیت تا عبور از تست‌های مالی و حفظ داده فعال نمی‌شود.
+- P1.7 تست fixtureهای مصنوعی، account mismatch، duplicate/out-of-order، حذف حد، تغییر چندباره حد، ابهام و privacy؛ سپس Device QA توسط مالک.
+
+### P2 — Template-driven automatic planner
+- P2.1 تنظیمات پایه شامل wake/sleep، timezone، روزهای فعال، نمادها، بازارها و نوع روز.
+- P2.2 قالب‌های داخلی قابل ویرایش: trading day، non-trading day، pre-market preparation، practice/backtest، post-market review، rest day و personal day.
+- P2.3 تولید برنامه روزانه/هفتگی با بلوک‌های آماده برای ورزش، تمرین، اخبار، پنجره‌های معاملاتی، ژورنال، مطالعه، خانواده، آب/تغذیه اختیاری و استراحت.
+- P2.4 نمایش Preview، تشخیص تداخل و تأیید قبل از ذخیره؛ تغییر تنظیمات فقط آینده را بازتنظیم می‌کند و سوابق/فعالیت‌های شخصی را حفظ می‌کند.
+- P2.5 تست timezone/DST، مرز روز، تکرار، تعارض، حفظ تاریخچه و عدم ثبت خودکار completion.
+
+### P3 — Welcome, guided setup and complete Settings
+- P3.1 معرفی برنامه، مأموریت، ماژول‌ها، Local-first و تفاوت MT5 read-only در Welcome.
+- P3.2 راه‌اندازی مرحله‌ای برای پروفایل، برنامه روزانه، تمرین، بازار، نماد، پنجره زمانی و انتخاب قالب.
+- P3.3 نمایش Preview برنامه اولیه؛ امکان Skip/Back و ادامه بدون فعال‌کردن مجوزهای اختیاری.
+- P3.4 Settings مرجع واحد و Typed برای عمومی، زبان/زمان، ظاهر، برنامه، ترید، ریسک، اعلان‌ها، MT5، سلامت، ماژول‌ها، Backup و Privacy.
+- P3.5 Permission Center با rationale، درخواست on-use، وضعیت واقعی و revoke path؛ هیچ مجوز جدیدی بدون owner approval.
+
+### P4 — UI/UX and quality closure
+- P4.1 یکپارچه‌سازی Welcome، Onboarding، Today، Planner، Trading، MT5 Inbox و Settings با Design System و حذف header/tab تکراری.
+- P4.2 تکمیل Empty/Loading/Error/Disabled/Permission-denied و first-use guidance.
+- P4.3 تست unit/domain/repository/Compose برای مسیرهای مثبت/منفی، fa/en، RTL/LTR، font scale و TalkBack semantics.
+- P4.4 تولید Debug APK unsigned از CI پس از سبزشدن exact-head checks؛ نصب، upgrade، مجوزها و پذیرش فیزیکی Galaxy A53 توسط مالک انجام می‌شود.
+
+### قواعد مشترک و معیار خروج
+- هر PR یک concern کوچک و مستقل است؛ ترتیب اجرا از PLAN پیروی می‌کند.
+- MT5 فقط‌خواندنی و opt-in با دو Gate باقی می‌ماند؛ هیچ سفارش یا پوزیشنی باز، بسته یا ویرایش نمی‌شود.
+- رویدادهای MT5 مبهم فقط Pending/Review می‌مانند؛ هیچ تغییر ژورنالی بدون تأیید کاربر اعمال نمی‌شود.
+- برنامه‌ریز از قالب‌های محلی و تنظیمات کاربر استفاده می‌کند؛ بدون شبکه، market feed یا trade signal.
+- هر Room change نیازمند generated schema، migration، data-preservation test، backup version bump و backward-compatible restore test است.
+- هیچ مجوز، SDK ابری، اینترنت، Analytics یا credential broker اضافه نمی‌شود.
+- هر مرحله پس از تست‌های مرتبط و Required Checks روی exact head و بررسی CI روی main بسته می‌شود؛ Device QA و انتشار تولیدی Owner-only است.
+
 ## 8. Release strategy
 
 1. توسعه در topic branch و PR به main.
@@ -201,3 +258,36 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - MT5 opt-in، محدود، قابل لغو و بدون اجرای سفارش.
 - تجربه فارسی/RTL با دسترس‌پذیری و عملکرد مناسب روی گوشی واقعی.
 - انتشار قابل نصب با provenance و وضعیت امنیتی روشن.
+
+
+## Approved Native completion sequence — P0 to P4
+
+این مسیر پیش از RC و مطابق تأیید مالک اجرا می‌شود. هر مرحله فقط پس از خروج مرحله قبل وارد پیاده‌سازی می‌شود؛ ریزتسک‌ها، مالکیت فایل و تست‌های هر PR در [PLAN.md بخش 4A](PLAN.md) ثبت شده‌اند.
+
+| مرحله | تحویل قابل مشاهده | وابستگی و Gate خروج |
+|---|---|---|
+| P0 — Legacy evidence | استخراج واقعی ZIP، grammar اعلان، behavior matrix، مقایسه Native و fixtureهای ناشناس | منبع و شواهد باید مشخص باشند؛ نبود عکس اعلان در ZIP ثبت شده؛ fixtureهای Kotlin قبل از parser port ساخته شوند |
+| P1 — MT5 event engine | Order operation/type، Deal relation، Position Modified، ticket/account/server matching، replay، initial/current SL/TP و review proposal | parser tests + matcher tests + privacy tests؛ ابهام فقط Pending؛ Room migration فقط در صورت نیاز و با تمام الزامات backup |
+| P2 — Automatic planner | قالب‌های آماده، generator قطعی، conflict preview، regeneration امن و reminder reconciliation | tests برای تاریخ/هفته، timezone/DST، نیمه‌شب، تعهد ثابت و preservation؛ no network |
+| P3 — Welcome and Settings | Welcome چندمرحله‌ای، onboarding قابل Resume، Preview برنامه، Settings گروه‌بندی‌شده و single source of truth | DataStore/Compose tests، skip/denied/revoked، process recreation؛ permission جدید بدون approval ممنوع |
+| P4 — UX and handoff | یکپارچگی صفحات، حالت‌های Empty/Error/Disabled، RTL/LTR، فونت، TalkBack و Debug APK | fast gate و required checks روی exact head؛ Device QA فقط با شواهد مالک؛ APK unsigned تستی است نه RC |
+
+### P0/P1 — نکات فنی غیرقابل حذف
+- Legacy Listener فقط package substring و header حساب را فیلتر می‌کرد و متن خام را در صف 500تایی SharedPreferences نگه می‌داشت؛ Native باید package filter دقیق، دو consent gate، payload transient، dedupe پایدار و retention محدود داشته باشد.
+- Legacy parser از `added/canceled/cancelled/modified/expired order`، چهار pending type، Deal، Position Modified و old/new SL/TP پشتیبانی می‌کرد؛ Native فعلی هنوز این grammar را پوشش نمی‌دهد.
+- Legacy matching با چهار رقم آخر حساب و candidate اول می‌توانست collision/ambiguous match بسازد؛ این رفتار مرجع parity نیست و نباید به Kotlin منتقل شود.
+- Related order/deal/position tickets مستقل بمانند؛ symbol/side/volume/time فقط candidate guard هستند، نه مجوز auto-apply.
+- مقدار SL/TP ناموجود، صفر صریح (Remove) و مقدار مثبت (Set) سه وضعیت متفاوت‌اند؛ Initial values و history هرگز با current values بازنویسی نمی‌شوند.
+- هیچ معامله‌ای خودکار و بی‌بازبینی به ژورنال نوشته نمی‌شود؛ event parsing/matching می‌تواند خودکار باشد اما import/change به Preview و تأیید کاربر نیاز دارد.
+
+### P2/P3 — نکات محصولی غیرقابل حذف
+- قالب پیش‌فرض باید روز معاملاتی، بدون معامله، تمرین/Backtest، تعطیل و استراحت را پوشش دهد؛ ساعت‌ها از timezoneهای IANA و ورودی کاربر ساخته شوند، نه از ثابت‌های غیرقابل ویرایش.
+- regeneration فقط آینده و template-generated/untouched را تغییر می‌دهد؛ Completed، Historical، Manual، Personal و Fixed Commitment حفظ می‌شوند.
+- Onboarding و Settings باید از یک مدل/Repository استفاده کنند؛ بازگشت، Skip، Resume، denial و process recreation نباید داده کاربر را پاک کنند.
+- مجوزهای Notification/MT5/Health Connect اختیاری‌اند؛ نبود آن‌ها نباید Life Planner را مسدود کند.
+
+### خروج از P4 و آمادگی نسخه آزمایشی
+- تمام unit/domain/repository/Compose tests و required checks روی exact PR head موفق باشند.
+- Room تغییرکرده فقط با schema snapshot تولیدشده، migration، data-preservation، backup version bump و restore compatibility پذیرفته شود.
+- APK Debug unsigned از CI برای نصب مالک آماده شود؛ Device QA روی Galaxy A53، signing، Play Store و انتشار عمومی Owner-only هستند.
+- تا بسته‌شدن Gateهای A–I و پذیرش واقعی، RC/Production آماده اعلام نمی‌شود.
