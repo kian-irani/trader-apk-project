@@ -1,26 +1,27 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-> آخرین بازبینی: 2026-12-09؛ main جاری `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc` است. PR #234 پس از تأیید Checkهای exact-head ادغام شده است.
-> بررسی پس از ادغام روی main: CI `48260111185` PASS، CodeQL `48260111148` PASS، Documentation Link Check `48260111630` PASS و Safe topic branch cleanup `48260111092` PASS (صفر حذف / ۱۳۱ شاخهٔ غیر-main حفظ‌شده).
+> آخرین بازبینی: 2026-12-09؛ main جاری `97a654cecc08009ca2d74b2af69d7f99824b27a5` پس از ادغام PR #235 است.
+> بررسی post-merge روی main: CI `48262090413` و CodeQL `48262090507` هنگام این snapshot هنوز در حال اجرا هستند؛ Safe topic branch cleanup `48262090587` موفق شد و ۰ شاخه حذف / ۱۳۲ شاخه حفظ کرد.
 > PRهای وابستگی سازگار #228، #229، #231، #232 و #233 ادغام شده‌اند؛ #230 و #227 بستهٔ بدون ادغام و جایگزین‌شده‌اند. Issueهای #224 و #225 بسته شده‌اند.
 > مخزن: `kian-irani/trader-apk-project` · شاخهٔ اصلی: `main` · مرجع برنامه: [PLAN.md](PLAN.md) · دامنه: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
 
 ## Current real state
-- Main: `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc`؛ آخرین تغییر PR #234 تست Compose برای انتساب فونت‌های Vazirmatn/Inter در Settings و اصلاح توصیف UX-01 است.
-- وضعیت مخزن در snapshot جاری: **۰ PR باز، ۱۱ Issue باز، ۱۳۲ branch ref، ۴ tag، ۴ release و ۱۴ workflow**؛ درخت Git شامل ۴۳۱ entry / ۳۳۳ blob است.
-- Main checks روی SHA جاری: Android Debug + Room schema / Legacy JS regression + workflow lint / Documentation sync guard همگی در CI `48260111185` موفق؛ CodeQL دو زبان در `48260111148` موفق؛ لینک‌های مستندات در `48260111630` موفق؛ پاک‌سازی امن در `48260111092` موفق و **۰ حذف / ۱۳۱ شاخه حفظ‌شده**.
-- PR #234: head `3a2d51013b3080459d63b9f28ca67df9f96a284b`، merge SHA برابر با main جاری. Exact-head checks: CI `48259490022`، CodeQL `48259490053`، Docs `48259490086`، Dependency Review `48259490004` و Artwork `48259490008` همگی PASS.
+- Main: `97a654cecc08009ca2d74b2af69d7f99824b27a5`؛ PR #235 حالت Loading و روز بدون فعالیت را در Native Today اصلاح کرد و دو regression test Compose افزود.
+- وضعیت زندهٔ مخزن در snapshot: **۱ PR باز (#236، فقط مستندات)، ۱۱ Issue باز، ۱۳۲ branch ref، ۴ tag، ۴ release و ۱۴ workflow**؛ درخت Git در آخرین نقشهٔ ثبت‌شده ۴۳۱ entry / ۳۳۳ blob داشت.
+- Post-merge checks روی SHA جاری: CI `48262090413` و CodeQL `48262090507` هنوز در حال اجرا هستند؛ Safe cleanup `48262090587` PASS شد (۰ حذف / ۱۳۲ حفظ). بررسی‌های Documentation Sync داخل CI main هنوز PASS است؛ لینک-check مستقل PR #236 برای head نهایی آن اجرا می‌شود.
+- PR #234: head `3a2d51013b3080459d63b9f28ca67df9f96a284b`، merge SHA `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc`. Exact-head checks: CI `48259490022`، CodeQL `48259490053`، Docs `48259490086`، Dependency Review `48259490004` و Artwork `48259490008` همگی PASS.
 - PR #232: `actions/github-script@v9`؛ merge SHA `e78a93963db4f48bbd67ab9bf96a2a66b825c3a0`. Diff نهایی یک خط در یک workflow بود؛ exact-head CI/CodeQL/docs/dependency/artwork و post-merge CI/CodeQL/cleanup همگی PASS شدند.
 - PR #233: `actions/setup-java@v6` در ۸ workflow؛ merge SHA `07d7846775a28ac54f2530c4e3ea794b664e27b9` و exact-head checks موفق.
+- PR #235: head `ae1cc7bd6c20d9c8c05e43840344505dad78ea6e`، squash merge و main SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5`. Exact-head CI `48261318890`، CodeQL `48261318521`، Docs `48261318686`، Dependency Review `48261318557` و Artwork `48261318977` همگی PASS؛ Android tests، Lint، Room schema و APK artifact upload کامل شدند. Loading/empty state اکنون تفکیک شده‌اند.
 - Dependency refreshهای سازگار #228، #229، #231، #232 و #233 تمام شده‌اند. PR #230 (setup-java قدیمی) و #227 (github-script قدیمی) بسته و بدون ادغام ماندند؛ به‌روزرسانی‌های ناسازگار Toolchain از #79، #85، #87 و #88 نیز بسته و شاخه‌هایشان حفظ شده‌اند.
 - Issue #224 (وابستگی‌ها) در 2026-12-09 با reason=completed بسته شد؛ بدنهٔ آن برای ثبت درست وضعیت #230/#233 اصلاح شده است. Issue #225 (رفع race در cleanup) نیز پس از PASS شدن پاک‌سازی main بسته شد.
 - آخرین Native Preview منتشرشده همچنان `v0.7.0-preview.2` است: unsigned Debug، محدود به Wellness، source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`، workflow `47782662244` و APK SHA-256 `52e33ab771509de463b76cadb2e3ed4695cd0aa33d9c0410a29cdd23ea042185`. این نسخه Production، Play Store یا تأیید Device QA نیست.
 - `v0.7.0-preview.1` و `v0.26.0-preview.1/.2` پیش‌نمایش‌های تاریخی Hybrid/WebView/PWA هستند و به برچسب Legacy در GitHub Releases نیاز دارند.
 - محصول همچنان Native Kotlin/Jetpack Compose/Room/DataStore و offline-first است؛ WebView/HTML/JS فقط Legacy تاریخی و خارج از Android runtime است.
-- ۱۱ Issue باز فعلی مربوط به پذیرش Native/UX/Device QA هستند؛ هیچ PR بازی در snapshot مبنا وجود ندارد.
+- ۱۱ Issue باز فعلی مربوط به پذیرش Native/UX/Device QA هستند؛ تنها PR باز #236 برای همگام‌سازی مستندات و ممیزی ارجاع‌هاست.
 
 ## Prioritized micro-task backlog
-- [ ] P0.1 — شمارش زنده ۱۳۲ branch ref و cleanup امن انجام شد (۰ حذف / ۱۳۱ حفظ)؛ snapshot تاریخ‌دار تفصیلی tip SHA/date/ahead-behind/diff برای همهٔ refهای فعلی هنوز باید refresh شود؛ تا آن زمان ممیزی branch-level کامل نیست.
+- [ ] P0.1 — API فهرست ۱۳۲ branch ref را برگرداند و cleanup run `48262090587` با ۰ حذف / ۱۳۲ حفظ موفق شد؛ snapshot تفصیلی tip SHA/date/ahead-behind/diff برای همهٔ refهای فعلی هنوز باید refresh شود؛ ممیزی branch-level کامل نیست.
 - [x] P0.2 — Dependency refreshهای سازگار بررسی و ادغام شدند؛ Issue #224 بسته است. #228، #229، #231، #232 و #233 merged؛ #230 و #227 closed-unmerged/superseded؛ #79/#85/#87/#88 closed-incompatible و branch tipها حفظ شده‌اند.
 - [x] P0.3a — وضعیت Issueهای فعال بازبینی شد؛ ۱۱ Issue باز باقی مانده‌اند و dependency/cleanup issueها (#224/#225) بسته شده‌اند. هر Issue Native باز باید milestone و label مناسب داشته باشد؛ انتساب milestone همچنان owner-only است.
 - [ ] P0.3b — ایجاد NATIVE-10..15، UX و DOCS/PHASE 0 milestone و انتساب Issueها؛ این قابلیت از اتصال فعلی قابل انجام نیست و نیازمند مالک است.
@@ -28,7 +29,7 @@
 - [ ] P0.5 — ممیزی semantic orphan/reference graph کامل نشده است. تعداد مستندات tracked برابر ۴۹ است؛ در نسخهٔ قبلی hub، ۳۲ سند مستقیم فهرست شده بود و این reconciliation تعداد لینک‌های مستقیم به ۴۶ سند را رساند؛ دو مورد PROJECT_STATUS و issues-drafts عمداً فقط در توضیح آرشیو/پیش‌نویس ذکر شده‌اند. مسیرهای legacy، draft، snapshot و template باید از اسناد عملیاتی تفکیک و همهٔ ارجاع‌های داخلی cross-check شوند.
 - [x] P0.6 — docs-sync script/CI، PR checklist، bilingual milestone guard، relative-link validation و donation-address guard در main فعال‌اند؛ Documentation sync در CI جاری PASS است.
 - [x] P0.7a — guard حذف branch فقط وقتی SHA دقیق tip در `docs/SYNC_REPORT.md` ثبت شده باشد.
-- [x] P0.7b — race/404 branch cleanup در PR #226 اصلاح شد؛ run `48260111092` روی main جاری PASS شد و صفر branch حذف کرد؛ ۱۳۱ شاخه غیر-main حفظ شدند.
+- [x] P0.7b — race/404 branch cleanup در PR #226 اصلاح شد؛ run `48262090587` پس از PR #235 روی main PASS شد و ۰ شاخه حذف / ۱۳۲ شاخه حفظ کرد.
 - [ ] NATIVE-10 — QA فیزیکی Notification Access/consent/reconnect/real-format و partial-close safety.
 - [ ] NATIVE-11 — QA فیزیکی Backup/Restore/Recovery.
 - [ ] NATIVE-12 — صحت گزارش، حساب/ارز و edge caseها.
@@ -37,11 +38,12 @@
 - [ ] NATIVE-15 — Release Candidate فقط پس از عبور از تمام Gateهای کیفیت و Device QA.
 
 ## Findings
-- آخرین main `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc` از PR #234 حاصل شد؛ تغییر کد آن فقط یک Compose regression test برای نمایش انتساب فونت‌های bundled در Settings بود. توضیح UX-01 در PLAN نیز اصلاح شد.
-- Main exact-sha validation: CI `48260111185` PASS؛ CodeQL `48260111148` PASS؛ Documentation Link Check `48260111630` PASS؛ Safe cleanup `48260111092` PASS با ۰ حذف / ۱۳۱ حفظ.
+- آخرین main `97a654cecc08009ca2d74b2af69d7f99824b27a5` از PR #235 حاصل شد؛ Today اکنون هنگام Loading مقادیر derived را نشان نمی‌دهد و روز واقعاً خالی را با Empty State و CTA به Planner نمایش می‌دهد.
+- PR #235 exact-head validation: CI `48261318890`، CodeQL `48261318521`، Documentation Link Check `48261318686`، Dependency Review `48261318557` و Artwork `48261318977` همگی PASS؛ تست/لینت/ساخت APK/Room schema و upload artifactها موفق بودند.
+- Post-merge روی `97a654cecc08009ca2d74b2af69d7f99824b27a5`: CI `48262090413` و CodeQL `48262090507` در حال اجرا در زمان snapshot؛ Safe cleanup `48262090587` PASS با ۰ حذف / ۱۳۲ حفظ.
 - Dependency refresh کامل است: #228 dependency-review v5، #229 setup-go v7، #231 Robolectric 4.18.1، #233 setup-java v6 و #232 github-script v9 روی current-main baseline ادغام شدند. #230 و #227 closed-unmerged و superseded هستند؛ PR #230 نباید به‌عنوان merged گزارش شود.
 - Issue #224 و #225 با reason=completed بسته شده‌اند. بدنهٔ #224 تصحیح شد تا وضعیت واقعی PR #230 (closed-unmerged) و #233 (merged) را نشان دهد.
-- شمارش زنده: ۱۳۲ branch ref؛ آخرین cleanup run تعداد ۱۳۱ شاخهٔ غیر-main را بررسی/حفظ کرد و هیچ refی را حذف نکرد. ۰ PR باز و ۱۱ Issue باز در snapshot جاری.
+- شمارش زنده: ۱۳۲ branch ref؛ Safe cleanup پس از PR #235 تعداد ۰ حذف / ۱۳۲ حفظ را گزارش کرد. ۱ PR باز (#236) و ۱۱ Issue باز در snapshot جاری.
 - درخت repo شامل ۴۳۱ entry / ۳۳۳ blob و ۱۴ workflow است. آخرین تعداد مستندات داخل `docs/` در ممیزی ساختار ۴۹ است؛ بررسی معنایی همهٔ ارجاع‌ها هنوز کامل نیست.
 - P0.5 audit finding: `docs/WEB_PWA.md` متن تاریخی WebView/PWA را به‌عنوان راهنمای فعال عرضه می‌کرد؛ در این PR به‌صراحت آرشیوی می‌شود. `docs/PROFILE-README-SNIPPET.md` لینک Donate را به مسیر ناموجود root اشاره می‌داد؛ مسیر واقعی `docs/community/DONATE.md` است. اسناد `PROJECT_STATUS.md` (compatibility pointer) و `issues-drafts.md` (پیشنهادهای تأییدنشده) عمداً به‌عنوان منابع جاری معرفی نمی‌شوند.
 - `docs/README.md` به‌عنوان Documentation hub کامل‌تر می‌شود تا معماری/تصمیم‌ها/فونت‌ها، نقشه و snapshotها، snippet پروفایل، template و release notes تاریخی را تفکیک‌شده فهرست کند.
@@ -124,16 +126,17 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 ## CI — آخرین شواهد واقعی main
 
-**main تأییدشده:** `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc`؛ تمام Gateهای پس از PR #234 موفق‌اند.
+**آخرین main:** `97a654cecc08009ca2d74b2af69d7f99824b27a5` پس از PR #235؛ post-merge CI `48262090413` و CodeQL `48262090507` در زمان این snapshot هنوز in progress بودند؛ Safe cleanup `48262090587` PASS شد (۰ حذف / ۱۳۲ حفظ).
 
 | Workflow | Run | نتیجه |
 |---|---:|---|
-| Android Debug + Room schema / CI | [48260111185](https://github.com/kian-irani/trader-apk-project/actions/runs/48260111185) | PASS |
-| Legacy JS regression + workflow lint | [48260111185](https://github.com/kian-irani/trader-apk-project/actions/runs/48260111185) | PASS |
-| Documentation sync guard | [48260111185](https://github.com/kian-irani/trader-apk-project/actions/runs/48260111185) | PASS |
-| CodeQL Java/Kotlin + JavaScript/TypeScript | [48260111148](https://github.com/kian-irani/trader-apk-project/actions/runs/48260111148) | PASS |
-| Documentation link check | [48260111630](https://github.com/kian-irani/trader-apk-project/actions/runs/48260111630) | PASS |
-| Safe topic branch cleanup | [48260111092](https://github.com/kian-irani/trader-apk-project/actions/runs/48260111092) | PASS؛ ۰ حذف / ۱۳۱ حفظ |
+| Android Debug + Room schema / CI | [48262090413](https://github.com/kian-irani/trader-apk-project/actions/runs/48262090413) | In progress در زمان snapshot |
+| Legacy JS regression + workflow lint | [48262090413](https://github.com/kian-irani/trader-apk-project/actions/runs/48262090413) | PASS (subjob) |
+| Documentation sync guard | [48262090413](https://github.com/kian-irani/trader-apk-project/actions/runs/48262090413) | PASS (subjob) |
+| CodeQL Java/Kotlin + JavaScript/TypeScript | [48262090507](https://github.com/kian-irani/trader-apk-project/actions/runs/48262090507) | In progress در زمان snapshot |
+| Safe topic branch cleanup | [48262090587](https://github.com/kian-irani/trader-apk-project/actions/runs/48262090587) | PASS؛ ۰ حذف / ۱۳۲ حفظ |
+
+**Exact-head PR #235:** head `ae1cc7bd6c20d9c8c05e43840344505dad78ea6e`؛ CI `48261318890`، CodeQL `48261318521`، Docs `48261318686`، Dependency Review `48261318557` و Artwork `48261318977` همگی PASS. تست‌ها حالت Loading را از روز خالی تفکیک می‌کنند و برای حالت خالی CTA به Planner وجود دارد.
 
 **Exact-head PR #234:** head `3a2d51013b3080459d63b9f28ca67df9f96a284b`؛ CI `48259490022`، CodeQL `48259490053`، Docs `48259490086`، Dependency Review `48259490004` و Artwork `48259490008` همگی PASS. تغییر Compose test نمایش فونت‌های Vazirmatn/Inter و مجوز SIL OFL 1.1 را در Settings اثبات می‌کند.
 
@@ -150,10 +153,11 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 | #231 | Robolectric `4.18.1` | Merged |
 | #232 | `actions/github-script@v9` | Merged؛ SHA `e78a93963db4f48bbd67ab9bf96a2a66b825c3a0` |
 | #233 | `actions/setup-java@v6` در ۸ workflow | Merged؛ SHA `07d7846775a28ac54f2530c4e3ea794b664e27b9` |
-| #234 | Settings font attribution Compose regression | Merged؛ main SHA `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc` |
+| #234 | Settings font attribution Compose regression | Merged؛ merge SHA `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc` |
+| #235 | Today loading + explicit empty-state regression | Merged؛ main SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5` |
 
 ### وضعیت PRهای باز
-در snapshot مبنا هیچ PR بازی وجود ندارد. PRهای #227 و #230 بستهٔ بدون ادغام و superseded هستند؛ #79، #85، #87 و #88 به‌دلیل ناسازگاری مستقل Toolchain بسته شدند و branch tipهایشان حفظ شده است.
+تنها PR باز #236 با عنوان مستندسازی و ممیزی ارجاع‌هاست؛ head آن پس از PR #235 در حال به‌روزرسانی است. PRهای #227 و #230 بستهٔ بدون ادغام و superseded هستند؛ #79، #85، #87 و #88 به‌دلیل ناسازگاری مستقل Toolchain بسته شدند و branch tipهایشان حفظ شده است.
 
 ## GitHub Issues
 
@@ -193,8 +197,8 @@ Issue #224 (dependency refresh) و #225 (cleanup 404 race) در 2026-12-09 با 
 6. اجرای Branch inventory نهایی؛ Workflow #184 فقط شاخه‌های کاملاً contained در main را حذف می‌کند و شاخه‌های دارای diff منحصربه‌فرد را حفظ می‌کند.
 
 ## نقطه ادامه
-1. Main جاری `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc`؛ CI `48260111185`، CodeQL `48260111148`، Docs link `48260111630` و cleanup `48260111092` همگی PASS هستند.
-2. Dependency refresh و cleanup reliability بسته شده‌اند؛ Issueهای #224 و #225 completed هستند و snapshot PR باز صفر است.
+1. Main جاری `97a654cecc08009ca2d74b2af69d7f99824b27a5` پس از PR #235 است؛ CI `48262090413` و CodeQL `48262090507` هنگام snapshot در حال اجرا بودند؛ cleanup `48262090587` PASS (۰ حذف / ۱۳۲ حفظ).
+2. Dependency refresh و cleanup reliability بسته شده‌اند؛ Issueهای #224 و #225 completed هستند؛ PR #236 فقط مستندات/ممیزی ارجاع‌ها را همگام می‌کند.
 3. P0.5 را با تکمیل semantic link/reference graph، تفکیک archive/template/draft از مستندات فعال و refresh کردن branch inventory ادامه بده.
 4. Workstreamهای بعدی محصول: UX acceptance و Device QA برای MT5، Health Connect، Backup/Restore، reminders و accessibility؛ تا وقتی گیت‌های NATIVE-10..15/UX کامل نشده‌اند ادعای Production/RC نکن.
 5. Owner-only: فعال‌سازی Ruleset، ایجاد milestones، بررسی security alerts، Homepage/Pages reachability و QA فیزیکی.
