@@ -23,6 +23,7 @@
 - ZIP با ۳۵ ورودی استخراج شد؛ MtListener.java، mt.js، tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest بررسی شدند.
 - Listener قدیمی متن خام را در SharedPreferences نگه می‌داشت؛ این روش به Native منتقل نمی‌شود. Parser سه خانواده Order/Deal/Position Modified را تشخیص می‌داد.
 - اجرای مستقیم node tests/mt.js تعداد ۲۰ assertion را PASS کرد؛ این فقط baseline Legacy است، نه تست Kotlin یا Android CI.
+- Baseline fixtureهای Kotlin برای grammarهای Added/Modified/Canceled/Expired، Deal مبتنی بر Order، Position Modified و pending order اضافه شده‌اند؛ fixtureها فقط شناسه و قیمت ساختگی دارند. malformed، replay/out-of-order و نگاشت کامل اعلان‌های تصویری هنوز بازند.
 - دو Screenshot مستقل گوشی، هشت اعلان MetaTrader 5/LiteFinance-MT5-Demo را نشان می‌دهند: Market Buy/Sell، Deal، دو Position Modified (تغییر مستقل SL و TP)، و Added/Canceled Sell Limit. login، ticket و مقادیر مالی تصویرها در repo ذخیره نمی‌شوند.
 
 ## وضعیت Native
