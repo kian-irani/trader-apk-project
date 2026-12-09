@@ -1,6 +1,6 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-> آخرین بازبینی: 2026-12-09؛ main جاری `d569e45e8084277903785a03f3f88a9f4a0c1dcf` پس از ادغام PR #237 است؛ PR #237 تست‌های محافظه‌کارانه MT5 را با exact-head CI/CodeQL/Docs/Dependency/Artwork همگی PASS وارد main کرد؛ cleanup run `48267979150` موفق شد اما ۰ حذف / ۸۲ حفظ داشت؛ ۱۱ شاخهٔ دقیقاً ادغام‌شده اکنون در `SYNC_REPORT.md` با SHA کامل و اثبات reachability ثبت شده‌اند تا اجرای cleanup بعد از ادغام این مستندات بتواند آن‌ها را با گارد مجدد بررسی کند. Post-merge CI/CodeQL روی SHA جاری هنوز در حال اجرا هستند.
+> آخرین بازبینی: 2026-12-09؛ main جاری `d569e45e8084277903785a03f3f88a9f4a0c1dcf` پس از ادغام PR #237 است؛ PR #237 تست‌های محافظه‌کارانه MT5 را با exact-head CI/CodeQL/Docs/Dependency/Artwork همگی PASS وارد main کرد؛ cleanup run `48267979150` موفق شد اما ۰ حذف / ۸۲ حفظ داشت؛ ۱۱ شاخهٔ دقیقاً ادغام‌شده اکنون در `SYNC_REPORT.md` با SHA کامل و اثبات reachability ثبت شده‌اند تا اجرای cleanup بعد از ادغام این مستندات بتواند آن‌ها را با گارد مجدد بررسی کند. Post-merge CI `48267978956` و CodeQL `48267979105` روی SHA جاری `d569e45e8084277903785a03f3f88a9f4a0c1dcf` هر دو PASS شدند؛ cleanup `48267979150` نیز PASS با ۰ حذف / ۸۲ حفظ.
 
 > PRهای وابستگی سازگار #228، #229، #231، #232 و #233 ادغام شده‌اند؛ #230 و #227 بستهٔ بدون ادغام و جایگزین‌شده‌اند. Issueهای #224 و #225 بسته شده‌اند.
 > مخزن: `kian-irani/trader-apk-project` · شاخهٔ اصلی: `main` · مرجع برنامه: [PLAN.md](PLAN.md) · دامنه: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -44,7 +44,7 @@
 - PR #235 exact-head validation: CI `48261318890`، CodeQL `48261318521`، Documentation Link Check `48261318686`، Dependency Review `48261318557` و Artwork `48261318977` همگی PASS؛ تست/لینت/ساخت APK/Room schema و upload artifactها موفق بودند.
 - Post-merge روی `41531f82b5e9e0d850c722bfb1c42b564686cdc4`: CI `48265932347`، CodeQL `48265932368` و cleanup `48265932429` هر سه PASS شدند؛ این SHA قبل از ادغام PR #237 است.
 - PR #237 head `2247a0665c5db163b7040ff5a2c71bec9ba9c13f` merged as `d569e45e8084277903785a03f3f88a9f4a0c1dcf`; Android CI `48266826595`, CodeQL `48266826760`, Docs `48266826524`, Dependency Review `48266826627` and Artwork `48266826472` all PASS. New regressions reject grouped/malformed numeric notifications and require explicit close-position selection.
-- Main post-merge runs on `d569e45e8084277903785a03f3f88a9f4a0c1dcf`: CI `48267978956`, CodeQL `48267979105`, cleanup `48267979150` were in progress at last observation.
+- Main post-merge runs on `d569e45e8084277903785a03f3f88a9f4a0c1dcf`: CI `48267978956` PASS, CodeQL `48267979105` PASS, cleanup `48267979150` PASS (0 deleted / 82 preserved). Eleven merged branch tips are now recorded for the next guarded cleanup.
 - Dependency refresh کامل است: #228 dependency-review v5، #229 setup-go v7، #231 Robolectric 4.18.1، #233 setup-java v6 و #232 github-script v9 روی current-main baseline ادغام شدند. #230 و #227 closed-unmerged و superseded هستند؛ PR #230 نباید به‌عنوان merged گزارش شود.
 - Issue #224 و #225 با reason=completed بسته شده‌اند. بدنهٔ #224 تصحیح شد تا وضعیت واقعی PR #230 (closed-unmerged) و #233 (merged) را نشان دهد.
 - شمارش زندهٔ فعلی: ۱۳۵ branch ref؛ سه PR باز (#236/#237/#239) و ۱۱ Issue باز؛ #238 closed-unmerged/superseded و branch آن برای ممیزی حفظ شده است. cleanup run قبلی ۰ حذف / ۱۳۲ حفظ کرد؛ شاخه‌های #237 و #238 بعد از آن اضافه شدند.
