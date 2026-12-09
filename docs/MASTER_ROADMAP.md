@@ -287,7 +287,7 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 
 ## 7. نقشه پس از انتشار — Q تا U (Planned؛ اجرا ممنوع تا Gate مالک)
 
-**Governance gate:** Q–U فقط پس از عبور Release Candidate Native از تمام Gateهای A–J، انتشار Preview، تکمیل Device QA توسط مالک و تأیید کتبی مالک آغاز می‌شوند. ADR پیشنهادی «Connected features after release» دو flavor offline/connected، data minimization، consent، secret storage و rollback را تعریف می‌کند و تا پذیرش مالک Proposed می‌ماند. ترتیب وابستگی Q → R → S → T است؛ AI پیش از Cloud sync و platform expansion قرار می‌گیرد. Heavy suite برای هر Release در این فازها اجباری است.
+**Governance gate:** Q–U فقط پس از عبور Release Candidate Native از تمام Gateهای A–J، انتشار Preview، تکمیل Device QA توسط مالک و تأیید کتبی مالک آغاز می‌شوند. ADR پیشنهادی [Connected features after release](ADR-CONNECTED-FEATURES-AFTER-RELEASE.md) دو flavor offline/connected، data minimization، consent، secret storage و rollback را تعریف می‌کند و تا پذیرش مالک Proposed می‌ماند. ترتیب وابستگی Q → R → S → T است؛ AI پیش از Cloud sync و platform expansion قرار می‌گیرد. Heavy suite برای هر Release در این فازها اجباری است.
 
 ### Q — Connected foundation (بعد از Gate)
 - **Q1 Flavors:** offline/connected؛ CI ثابت کند offline فاقد INTERNET و network library است.
