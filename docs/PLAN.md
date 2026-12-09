@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main `57822fcafa7e8f222178ace32770bdfbcd0c8efd` پس از ادغام PR #242 است. Exact-head Android CI، CodeQL، Documentation Link Check، Dependency Review و Artwork برای PR #242 همگی PASS شدند؛ post-merge CI/CodeQL و safe cleanup در حال اجرا/تکمیل هستند و نتایج در `docs/STATUS.md` ثبت می‌شوند. PR #236 docs روی base قدیمی مانده و تا بازسازی snapshot آن ادغام نمی‌شود.
+> آخرین بازبینی: 2026-12-09؛ main `b8b6656c07a8b77368e2861fe35473abfa1f787f` پس از ادغام PR #244 است. PR #242 و #244 تست‌های breakeven، رویداد خارج از ترتیب و انتخاب صریح پوزیشن Hedging را پوشش می‌دهند؛ تمام بررسی‌های exact-head هر دو PR موفق شدند. CI و CodeQL پس از ادغام #244 روی main در حال اجرا هستند.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
