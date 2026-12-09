@@ -1,5 +1,7 @@
 # Building from source — Native Android
 
+This is the concise build quickstart. For the full CI, security, device-QA and release acceptance guide, see [BUILD_AND_TEST.md](BUILD_AND_TEST.md).
+
 ## Toolchain declared in project configuration
 
 - JDK 17
