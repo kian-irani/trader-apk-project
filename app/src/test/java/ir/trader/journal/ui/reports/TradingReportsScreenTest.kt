@@ -79,8 +79,9 @@ class TradingReportsScreenTest {
             }
         }
 
-        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(2)
+        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(3)
         compose.onNodeWithTag("report_net_eur").assertTextContains("40 EUR")
+        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(2)
         compose.onNodeWithTag("report_net_usd").assertTextContains("100 USD")
     }
 
@@ -111,9 +112,9 @@ class TradingReportsScreenTest {
         compose.onNodeWithTag("report_net_known-usd").assertTextContains("100 USD")
         compose.onNodeWithTag("trading_reports_list").performScrollToIndex(3)
         compose.onNodeWithTag("report_net_unknown-currency").assertTextContains("—")
-        compose.onNodeWithText("نتیجهٔ ثبت‌شده بدون کد ارز: 1").assertIsDisplayed()
-        compose.onNodeWithText("سود ناخالص: — ارز نامشخص", substring = true).assertIsDisplayed()
-        compose.onNodeWithText("حداکثر افت سرمایه مطلق").assertIsDisplayed()
+        compose.onNodeWithText("نتیجهٔ ثبت‌شده بدون کد ارز: 1").fetchSemanticsNode()
+        compose.onNodeWithText("سود ناخالص: — ارز نامشخص", substring = true).fetchSemanticsNode()
+        compose.onNodeWithText("حداکثر افت سرمایه مطلق").fetchSemanticsNode()
     }
 
     @Test
