@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Approved Native product-completion scope
+
+- Registered the owner-approved delivery sequence for MT5 event/type and SL/TP lifecycle parsing, safe ticket-based matching, legacy behavior parity, template-driven automatic planning, full Welcome/Onboarding and complete Settings. These capabilities remain Planned until implementation and exact-head validation are complete; Native-only, offline-first and user-reviewed MT5 boundaries are unchanged.
+
 ## Unreleased — Post-PR #252 repository sync
 
 - Merged PR #252 as `af48b4f9b01836dfed975332181516c2d27653b2` on 2026-12-09. Synced STATUS, PLAN, MASTER_ROADMAP, ROADMAP, CHANGELOG and exact branch inventory.
