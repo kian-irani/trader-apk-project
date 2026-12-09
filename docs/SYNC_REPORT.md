@@ -602,11 +602,11 @@ The docs tree contains 49 documents. Before this update, the Documentation hub d
 ### Post-merge main workflow evidence
 | Workflow | Run | Snapshot result |
 |---|---:|---|
-| CI — Android Debug + Room schema | [48262090413](https://github.com/kian-irani/trader-apk-project/actions/runs/48262090413) | In progress at snapshot; legacy/workflow lint and Documentation sync subjobs passed |
-| CodeQL Security Analysis | [48262090507](https://github.com/kian-irani/trader-apk-project/actions/runs/48262090507) | In progress at snapshot |
+| CI — Android Debug + Room schema | [48262090413](https://github.com/kian-irani/trader-apk-project/actions/runs/48262090413) | PASS on exact main SHA 97a654ce |
+| CodeQL Security Analysis | [48262090507](https://github.com/kian-irani/trader-apk-project/actions/runs/48262090507) | PASS on exact main SHA 97a654ce |
 | Safe topic branch cleanup | [48262090587](https://github.com/kian-irani/trader-apk-project/actions/runs/48262090587) | PASS; 0 deleted / 132 preserved |
 
-These main runs all target the exact post-merge SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5`. Do not infer CI or CodeQL success from the PR checks; update this row only after the push-event runs complete.
+These main runs all target the exact post-merge SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5`; both push-event CI and CodeQL runs are now completed successfully.
 
 ### PR #236 — documentation reconciliation
 - PR #236 remains open and documentation-only; it refreshes STATUS, PLAN, MASTER_ROADMAP, REPO-SETTINGS, Documentation hub, profile snippet, Web/PWA historical labeling and Donate link; it also appends the post-#234 snapshot above.
@@ -632,7 +632,7 @@ These main runs all target the exact post-merge SHA `97a654cecc08009ca2d74b2af69
 |---|---|---|
 | PR #235 | Merged 2026-12-09T08:34:12Z; head ae1cc7bd6c20d9c8c05e43840344505dad78ea6e; merge SHA 97a654cecc08009ca2d74b2af69d7f99824b27a5 | Exact-head CI 48261318890, CodeQL 48261318521, Documentation 48261318686, Dependency Review 48261318557, Artwork 48261318977: all PASS. Keep source tip recorded until safe cleanup can recognize merged PR heads. |
 | PR #236 | Open, docs reconciliation; head 61e5f229715d9cd72b703722cc6a6499e44e77a8 | Exact-head Documentation 48261831889, Dependency Review 48261831928, Artwork 48261831901, CodeQL 48261832225, CI 48261831886: all PASS on that head before the latest base advance. Refresh/revalidate after any additional commit or base change; keep open until exact latest-head checks are green. |
-| Main 97a654ce | Post-merge CI 48262090413 and CodeQL 48262090507 were still in progress at last read | Do not call current main fully green until both runs finish successfully. |
+| Main 97a654ce | Post-merge CI 48262090413 and CodeQL 48262090507 both completed successfully | Main is green for these two required workflows. |
 | Safe topic branch cleanup | Run 48262090587 completed successfully | Job log: “Cleanup complete. Deleted 0; preserved 132.” This is not branch-cleanup completion: merged squash heads were preserved because the workflow only tests main ancestry and sees their original head commits as diverged. |
 | Open Issues | #4, #31, #32, #44, #45, #46, #47, #48, #49, #50, #52 | All 11 remain open; none has a GitHub milestone assigned. Labels are present. Milestone creation/assignment is owner-only with current connector actions. |
 
