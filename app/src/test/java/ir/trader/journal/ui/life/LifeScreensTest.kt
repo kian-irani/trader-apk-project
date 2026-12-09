@@ -96,7 +96,7 @@ class LifeScreensTest {
         }
     }
     @Test
-    fun disabledSleepModuleHidesOnlySleepTab() {
+    fun sleepAndHabitsStayAvailableAndRemindersStayHiddenWithoutPlanner() {
         composeRule.setContent {
             TraderJournalTheme {
                 LifeScreen(
@@ -111,14 +111,14 @@ class LifeScreensTest {
                     onSaveHabitLog = {},
                     onSaveReminder = {},
                     onDeleteReminder = {},
-                    enabledModules = setOf("planner", "habits"),
+                    enabledModules = setOf("sleep", "habits"),
                 )
             }
         }
 
-        assertEquals(0, composeRule.onAllNodesWithTag("life_tab_sleep").fetchSemanticsNodes().size)
+        composeRule.onNodeWithTag("life_tab_sleep").assertIsDisplayed()
         composeRule.onNodeWithTag("life_tab_habits").assertIsDisplayed()
-        composeRule.onNodeWithTag("life_tab_reminders").assertIsDisplayed()
+        assertEquals(0, composeRule.onAllNodesWithTag("life_tab_reminders").fetchSemanticsNodes().size)
     }
 
     @Test
