@@ -29,7 +29,7 @@ data class Mt5NotificationEvent(
 
 object Mt5NotificationParser {
     private val header = Regex(
-        """^\s*'(?<account>\d+)'\s*:\s*(?<kind>order|deal)\s*#(?<ticket>\d+)\s+(?<side>buy|sell)\s+(?<volume>\d+(?:\.\d+)?)\s+(?<symbol>[A-Za-z0-9._-]{1,16})\s+at\s+(?<price>\d+(?:\.\d+)?)(?<tail>.*)$""",
+        """^\s*'(?<account>\d+)'\s*:\s*(?<kind>order|deal)\s*#(?<ticket>\d+)\s+(?<side>buy|sell)\s+(?<volume>\d+(?:\.\d+)?)\s+(?<symbol>[A-Za-z0-9._-]{1,16})\s+at\s+(?<price>\d+(?:\.\d+)?)(?=\s|$)(?<tail>.*)$""",
         RegexOption.IGNORE_CASE,
     )
     private val sl = Regex("""(?:^|\s)sl:\s*(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
