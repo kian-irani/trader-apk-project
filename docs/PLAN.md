@@ -1,13 +1,10 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
 > آخرین بازبینی: 2026-12-10؛ مبنا شامل استخراج مستقیم ZIP، تحلیل Legacy و محدوده مصوب P0 تا P4 است.
-> مرجع وضعیت: [STATUS.md](STATUS.md) · معیار خروج: [MASTER_ROADMAP.md](MASTER_ROADMAP.md).
+> مرجع وضعیت: [STATUS.md](STATUS.md) · معیار خروج: [MASTER_ROADMAP.md](MASTER_ROADMAP.md). تکمیل ممیزی Legacy و baseline آن در docs/LEGACY-WEBVIEW-ANALYSIS.md ثبت شده است؛ PLAN فقط کارهای باز را نگه می‌دارد.
 
 ## 0. وضعیت اجرایی جاری
 
-- [x] **SCOPE-02.1 تا SCOPE-02.5 — ممیزی منبع Legacy**: ZIP استخراج شد؛ Java/JS/HTML/Manifest/Alarm و ماتریس Legacy→Native بررسی شدند.
-- [x] **SCOPE-02.7 — baseline تست Legacy**: 20 assertion در `node tests/mt.js` روی آرشیو استخراج‌شده PASS شدند؛ این نتیجه فقط baseline Legacy است.
-- [x] **SCOPE-02.8 — مرز شواهد تصویری**: ZIP سه تصویر UI دارد؛ دو Screenshot مستقل اعلان MT5 نیز از مالک دریافت و با هشت fixture متنی تطبیق داده شدند. login کامل در repo/fixture/log کپی نمی‌شود.
 - [ ] **SCOPE-02.6 — fixtureهای Kotlin**: ساخت fixture ناشناس برای تمام grammarها، حالت‌های malformed و eventهای نامرتب.
 - [ ] **P1 — MT5 engine**: parser operation/type، related ticket، Position Modified، matching قطعی، replay و SL/TP history.
 - [ ] **P2 — automatic planner**: قالب‌های versioned، generator قطعی، Preview، conflict resolution و regeneration امن.
@@ -54,8 +51,6 @@
 این محدوده با تأیید مالک محصول فعال شده است. ترتیب زیر مبنای اجراست؛ هر ردیف به PR کوچک و مستقل شکسته می‌شود و هیچ قابلیت Planned نباید در FEATURES به‌عنوان تحویل‌شده معرفی شود.
 
 ### P0 — تثبیت مبنا و حفظ قابلیت‌های نسخه اولیه
-- [x] **SCOPE-01 — ثبت محدوده مصوب در اسناد مرجع**: PLAN، MASTER_ROADMAP، FEATURES، CHANGELOG و راهنماهای مرتبط باید یک تعریف واحد از MT5، برنامه‌ریز، Onboarding و Settings داشته باشند.
-- [x] **SCOPE-02 — ماتریس تطبیق Legacy با Native**: رفتارهای MtListener.java، mt.js، tests/mt.js، Alarms.java، MainActivity.java، Manifest و index.html به قابلیت Native، gap، تست و Out-of-scope نگاشت شدند؛ کد WebView/JavaScript به APK برنمی‌گردد.
 - [ ] **SCOPE-03 — استخراج fixtureهای امن**: نمونه‌های اعلان و سناریوهای نسخه اولیه را با شناسه‌های ساختگی/ماسک‌شده به تست‌های Kotlin منتقل کن؛ متن خام یا شماره حساب واقعی در سورس، Log یا Artifact قرار نگیرد.
 
 ### P1 — موتور MT5: تشخیص، تطبیق و به‌روزرسانی امن
@@ -103,17 +98,9 @@
 > این بخش عمداً از عنوان‌های کلی به کارهای کوچک قابل تحویل شکسته شده است. هر ریزتسک باید در PR، commit، test و status قابل ردیابی باشد. «بررسی شد» بدون فایل/شاهد و «کار می‌کند» بدون تست، Done نیست.
 
 ### P0 — Legacy audit و آماده‌سازی fixture
-- [x] **SCOPE-02.1 — استخراج مستقیم آرشیو**: ZIP واقعاً استخراج شد؛ 35 ورودی بررسی شدند و فایل‌های MtListener.java، mt.js، tests/mt.js، index.html، MainActivity.java، Alarms.java و AndroidManifest.xml بازبینی شدند. هیچ SHA/file inventory جداگانه‌ای در سند زنده نگهداری نمی‌شود؛ مرجع جزئیات docs/LEGACY-WEBVIEW-ANALYSIS.md است.
-- [x] **SCOPE-02.2 — ممیزی HTML داخل ZIP**: هشت مقصد Today/Checklist/Journal/Rules/Positions/Reports/Advanced Analytics/Routine Builder، توابع کلیدی، storage helper و key allowlist، reminder hooks، backup/restore، CSV و ICS در LEGACY-WEBVIEW-ANALYSIS.md ثبت شدند؛ مسیر قیمت بیرونی XAUUSD صریحاً Out of scope است.
-- [x] **SCOPE-02.3 — ممیزی مستقیم MT5 Legacy**: Regex و grammar مربوط به Order/Deal/Position Modified، queue با سقف 500، dedupe زمانی، sort/rank، state machine و assertionهای tests/mt.js استخراج شدند؛ محدودیت‌ها و regressionهای پوشش‌نداده‌شده نیز ثبت شدند.
-- [x] **SCOPE-02.4 — ممیزی Activity/Alarm/Manifest**: WebView bridge، pending queue، file picker، Tehran weekly alarm، تأخیر 15 دقیقه، reschedule پس از BOOT_COMPLETED/MY_PACKAGE_REPLACED و permissionهای Legacy بررسی شدند؛ INTERNET و USE_EXACT_ALARM و سایر permissionهای قدیمی به Native منتقل نمی‌شوند.
-- [x] **SCOPE-02.5 — ماتریس Legacy→Native**: رفتارهای Planner، Journal، Risk، Reports، MT5، Alarm و Web-only با مسیر Native فعلی، تست موجود، gap و Out-of-scope در docs/LEGACY-WEBVIEW-ANALYSIS.md نگاشت شدند؛ هر قابلیت Planned از Integrated تفکیک شد.
 - [ ] **SCOPE-02.6 — fixtureهای ناشناس Kotlin**: از هشت رشته موجود tests/mt.js فقط نمونه‌های ساختگی بساز؛ account/server/ticket و timestamp را جایگزین کن؛ fixture جدا برای هر Operation، چهار Order Type، Deal entry/exit/zero-profit، Position Modified، explicit SL/TP removal و malformed بساز؛ هیچ login واقعی یا raw payload در production/log ذخیره نشود.
-- [x] **SCOPE-02.7 — baseline regression Legacy**: `node tests/mt.js` روی فایل‌های استخراج‌شده اجرا شد؛ 20 assertion چاپ‌شده PASS شدند (batch، one-by-one، reversed batch، redelivery/dedupe، pending، exit-before-entry، late SL، widened SL، partial close و unknown format). محدودیت replay برای اصلاحات دیررس و fixtureهای Kotlin همچنان باز هستند؛ جزئیات در بخش 5 تحلیل Legacy ثبت شده‌اند.
-- [x] **SCOPE-02.8 — مرز شواهد تصویری**: ZIP سه تصویر UI دارد؛ دو Screenshot جداگانه Notification Shade از مالک دریافت و با fixtureها تطبیق داده شدند. login کامل در سند یا fixture ذخیره نمی‌شود.
 
 ### P1 — MT5 parser، مدل و تطبیق
-- [x] **MT5-01.1 — grammar inventory از سورس واقعی**: grammar دقیق Legacy برای سرآیند account، Order operation/type، Deal/profit/related order و Position Modified old→new استخراج شد؛ gapهای Native در docs/LEGACY-WEBVIEW-ANALYSIS.md ثبت شدند.
 - [ ] **MT5-01.2 — normalization**: فاصله، case، اعداد، جداکننده اعشار، نماد suffix/prefix و متن چندخطی را normalize کن؛ متن اصلی فقط در حافظه parser بماند.
 - [ ] **MT5-01.3 — order operation parser**: Added/Modified/Canceled/Expired را استخراج کن؛ رویداد ناشناخته به UNKNOWN/Pending برود.
 - [ ] **MT5-01.4 — order type parser**: Market/Limit/Stop/Stop Limit و Buy/Sell را جداگانه استخراج کن؛ type و side مستقل باشند.
