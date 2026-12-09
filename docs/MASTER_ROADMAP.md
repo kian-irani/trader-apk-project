@@ -1,16 +1,16 @@
 # Master Roadmap — Life & Trading Assistant
-> آخرین ممیزی فازها: 2026-12-09؛ main برابر 8c2c37b6dde65da0119295b6c4f2fef4e254db84 است. PR #246 ادغام شده، تمام exact-head checks موفق و post-merge CI 48297258354 و CodeQL 48297258313 نیز PASS هستند.
+> آخرین ممیزی فازها: 2026-12-09؛ main برابر `0059ce155225de7efba2990a7e398fd876798cc4` است. PR #246 Today entry regression و PR #248 standalone module registry fix ادغام شده‌اند؛ exact-head checks مربوط به #248 همگی PASS.
 > وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
 
-## Latest phase acceptance audit — 2026-12-09
+## Latest phase acceptance audit — 2026-12-09 (post PR #248)
 
 | فاز | وضعیت | موارد باقی‌مانده برای خروج |
 |---|---|---|
 | A — Foundation | Implementation complete | کنترل پیوسته Toolchain/CI و schema؛ بدون تغییر Major بدون ماتریس سازگاری |
-| B — Onboarding/Settings/Permissions | Integrated; acceptance open | module dependencies، denied/revoked، resume/skip، timezone و permission lifecycle روی دستگاه؛ Issues #44/#47 |
-| C — Life Core | Integrated; acceptance open | Today end-to-end، reminders، timezone/DST، restart و Health Connect واقعی؛ Issues #4/#46/#50؛ PR #246 تست مستقل بودن ورودی‌های Life/Wellness/Personal از Planner را افزود |
+| B — Onboarding/Settings/Permissions | Integrated; module dependency mismatch fixed in PR #248 | permission denied/revoked، resume/skip، timezone و permission lifecycle روی دستگاه؛ Issues #44/#47 |
+| C — Life Core | Integrated; standalone module registry fixed in PR #248; Today entry test #246 | Today end-to-end، reminders، timezone/DST، restart و Health Connect واقعی؛ Issues #4/#46/#50 |
 | D — Trading Journal/Risk | Core integrated; acceptance open | گزارش‌ها، حساب/ارز، edge cases مالی، filters، detail screens و UX نهایی؛ Issues #31/#52 |
-| E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، واقعی بودن notification variants و عدم افشای raw payload؛ Issues #45/#48/#49. Automated tests #237/#242/#244 cover ambiguity, breakeven, ordering and hedged selection |
+| E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، notification variants و عدم افشای raw payload؛ Issues #45/#48/#49. Automated tests #237/#242/#244 cover ambiguity, breakeven, ordering and hedged selection |
 | F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device؛ Issue #32 |
 | G — Reports | Basic reports integrated | calculation correctness, date-window edges, currency/account separation and empty/error UX |
 | H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization, RTL/LTR, TalkBack, focus/touch targets, 1.0x/1.3x/1.8x font scale and profiling; Issues #31/#52/#32 |

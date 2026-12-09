@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased — Phase B/C module dependency correction
+
+- Merged PR #248 as `0059ce155225de7efba2990a7e398fd876798cc4` on 2026-12-09. Removed the unnecessary Planner prerequisite from Sleep, Habits, Fitness, Study and Personal modules while preserving Journal→Trading and Reports→Planner+Trading dependencies. Added regressions for module resolution/disable behavior, Settings/DataStore persistence, Onboarding, and Navigation destinations. Exact-head Android CI, both CodeQL analyses, Dependency Review, documentation links and Artwork all passed. No Room schema, dependency or permission changes.
+
+## Unreleased — Phase A-J audit, branch inventory and cleanup
+
+- Merged PR #247 as `d84c27e7074c4d7198d9fa082c546a18619e0cc6` on 2026-12-09. Added the current phase-by-phase acceptance audit and exact-tip inventory snapshot. Safe cleanup run `48299182537` deleted 16 exactly merged topic branches and preserved 73 unique, diverged, protected or policy branches. The following run `48300532638` safely deleted 0 / preserved 74 because the inventory needed refreshing after PR #248; a new exact-tip snapshot is added in this documentation update.
+
+## Unreleased — Today dashboard module entry-point regression
+
+- Merged PR #246 as 8c2c37b6dde65da0119295b6c4f2fef4e254db84 on 2026-12-09 after all exact-head checks passed. Added a Compose regression proving that enabled Life, Wellness and Personal entry points remain visible and invoke their callbacks when Planner is disabled. Test-only change; no runtime behavior, schema, dependency or permission changes.
+
 ## Unreleased — Today dashboard module entry-point regression
 
 - Merged PR #246 as 8c2c37b6dde65da0119295b6c4f2fef4e254db84 on 2026-12-09 after all exact-head checks passed. Added a Compose regression proving that enabled Life, Wellness and Personal entry points remain visible and invoke their callbacks when Planner is disabled. Test-only change; no runtime behavior, schema, dependency or permission changes.

@@ -1,17 +1,20 @@
-> آخرین بازبینی: 2026-12-09؛ PR #246 با head d58c81325b9aea6d7e3cf578e67a5044fba1e86c به‌صورت squash در 8c2c37b6dde65da0119295b6c4f2fef4e254db84 ادغام شد.
-> مخزن: kian-irani/trader-apk-project · شاخه اصلی: main
-> Exact-head checks مربوط به PR #246 (Android Debug + Room schema، CodeQL، Documentation Link Check، Dependency Review و Artwork) همگی PASS شدند.
-> پس از merge روی main: CI 48297258354 و CodeQL 48297258313 موفق شدند؛ safe cleanup 48297258384 با موفقیت اجرا شد و به دلیل نبود SHA دقیق refهای جدید در SYNC_REPORT هیچ شاخه‌ای حذف نکرد (۰ حذف / ۸۸ حفظ).
-> این سند مرجع وضعیت اجراست؛ محدوده و معیار خروج فازها در MASTER_ROADMAP.md و تسک‌ها در PLAN.md هستند.
+> آخرین بازبینی: 2026-12-09؛ PR #246 و PR #248 در main ادغام شده‌اند. آخرین main SHA: `0059ce155225de7efba2990a7e398fd876798cc4`.
+> PR #248 با head `2d33b47e01c7d4262eee62fe52adce4dec739681` ادغام شد؛ Android CI، CodeQL هر دو زبان، Dependency Review، Documentation Link Check و Artwork روی exact head همگی PASS.
+> Post-merge runs روی SHA فعلی هنگام snapshot: CI `48300532780` و CodeQL `48300532697` هنوز در حال اجرا؛ Safe cleanup `48300532638` موفق با ۰ حذف / ۷۴ حفظ، چون SYNC_REPORT هنوز tip SHAهای پس از snapshot پیشین را نداشت.
+> Cleanup run `48299182537` پس از PR #247 قبلاً ۱۶ شاخهٔ دقیقاً ادغام‌شده حذف و ۷۳ شاخه را حفظ کرد. فهرست و tip SHAهای تازه برای حذف امن شاخه‌های #247 و #248 در snapshot جدید ثبت می‌شوند.
+> وضعیت مرجع فازها و Device QA در ادامه؛ جزئیات وظایف در [PLAN.md](PLAN.md) و معیارهای خروج در [MASTER_ROADMAP.md](MASTER_ROADMAP.md).
 
 ## Current real state
-- Main: 8c2c37b6dde65da0119295b6c4f2fef4e254db84؛ PR #246 ادغام شده و PR بازی باقی نمانده است.
-- PR #246: regression test در PlannerScreensTest.kt تضمین می‌کند با غیرفعال‌بودن Planner، ورودی‌های فعال Life، Wellness و Personal همچنان ظاهر و قابل کلیک بمانند و callback متناظر را اجرا کنند.
-- Post-merge CI 48297258354 و CodeQL 48297258313 روی SHA فعلی هر دو PASS؛ safe topic cleanup 48297258384 موفق با ۰ حذف / ۸۸ حفظ.
-- ۱۱ Issue باز Native UX/Device acceptance باقی مانده‌اند: #4، #31، #32، #44، #45، #46، #47، #48، #49، #50، #52.
-- MT5 automated close regressions: ambiguity/safe selection (#237)، breakeven و out-of-order (#242)، hedged explicit position selection (#244) پوشش داده شده‌اند؛ grant/revoke/reconnect/restart و payload QA واقعی باز است.
+- Main: `0059ce155225de7efba2990a7e398fd876798cc4`; PR #246 و PR #248 ادغام شده‌اند؛ در زمان snapshot هیچ PR باز نبود.
+- PR #246 پوشش Compose داشبورد Today را تکمیل کرد: ورودی‌های Life، Wellness و Personal در زمان غیرفعال‌بودن Planner همچنان نمایش داده و callback متناظر را اجرا می‌کنند.
+- PR #248 ناسازگاری Registry را رفع کرد: Sleep، Habits، Fitness، Study و Personal دیگر به Planner وابسته نیستند؛ Journal همچنان به Trading و Reports همچنان به Planner و Trading وابسته است.
+- Regression coverage در PR #248: resolve/enable/disable وابستگی‌های واقعی، persistence در DataStore، Onboarding با sleep فعال و planner خاموش، Settings persistence و availability مقصدهای LIFE/FITNESS/PERSONAL.
+- Exact-head checks PR #248 همگی PASS؛ post-merge CI `48300532780` و CodeQL `48300532697` هنگام snapshot هنوز در حال اجرا؛ cleanup `48300532638` موفق با ۰ حذف / ۷۴ حفظ.
+- Safe cleanup run `48299182537` پس از PR #247: ۱۶ شاخه حذف‌شده با exact merged PR-head و ۷۳ شاخه حفظ‌شده به‌علت unique/diverged work، PR/سیاست یا SHA gating؛ جزئیات در SYNC_REPORT.
+- ۱۱ Issue باز Native UX/Device acceptance: #4، #31، #32، #44، #45، #46، #47، #48، #49، #50، #52؛ موارد فیزیکی به‌عنوان Done ثبت نشده‌اند.
+- MT5 close import automated regressions: ambiguity/safe selection (#237)، breakeven و out-of-order (#242)، hedged explicit position selection (#244) پوشش داده شده‌اند؛ grant/revoke/reconnect/restart و raw-payload privacy QA واقعی باز است.
 - Health Connect، Backup/Restore، permission lifecycle، RTL/font-scale/TalkBack، reminders/Doze و performance به پذیرش روی دستگاه واقعی نیاز دارند؛ CI جایگزین Device QA نیست.
-- Native runtime همچنان Kotlin/Compose/Room/DataStore است؛ WebView/HTML/JS از Android runtime حذف شده و خارج از scope اپ است.
+- Runtime همچنان Kotlin/Compose/Room/DataStore است؛ WebView/HTML/JS از Android runtime حذف شده و خارج از Scope اپ است.
 
 ## Phase-by-phase acceptance audit — 2026-12-09
 پیاده‌سازی ادغام‌شده معادل پذیرش نهایی فاز نیست. وضعیت زیر از سورس، تست‌ها، PRهای ادغام‌شده و Issueهای باز استخراج شده است.
@@ -19,8 +22,8 @@
 | فاز | وضعیت پیاده‌سازی | مانده واقعی برای خروج |
 |---|---|---|
 | A — Product & Architecture | پایه Native تکمیل؛ Kotlin/Compose، Room، DataStore، Repository و Toolchain در main | فقط کنترل پیوسته کیفیت و سازگاری؛ تغییر Toolchain نیازمند compatibility matrix است |
-| B — Onboarding, Settings & Permissions | یکپارچه؛ پذیرش باز | وابستگی ماژول‌ها، denied/revoked، بازگشت از تنظیمات Android، resume/skip، timezone و TalkBack روی دستگاه؛ #44/#47 |
-| C — Life Core | یکپارچه؛ PR #246 مسیر Life/Wellness/Personal در نبود Planner را تست می‌کند | چرخه end-to-end برنامه/یادآور/ثبت، حالت خطا، timezone/DST، restart و QA فیزیکی؛ #4/#46/#50 |
+| B — Onboarding, Settings & Permissions | یکپارچه؛ ناسازگاری dependency ماژول‌ها در #248 رفع و تست شده | denied/revoked، بازگشت از تنظیمات Android، resume/skip، timezone، Permission Center و TalkBack روی دستگاه؛ #44/#47 |
+| C — Life Core | ورودی‌های مستقل Life/Wellness/Personal در #246 و registry مستقل از Planner در #248 پوشش داده شدند | چرخه end-to-end برنامه/یادآور/ثبت، حالت خطا، timezone/DST، restart و Health Connect واقعی؛ #4/#46/#50 |
 | D — Trading Journal & Risk | هسته پیاده‌سازی‌شده؛ پذیرش UX/محاسبات باز | محاسبات گزارش، حساب/ارز، edge case عددی، فیلتر/جزئیات/فرمت و UX نهایی؛ #31/#52 |
 | E — MT5 Read-only | pipeline و محافظت‌های واردسازی ادغام‌شده؛ #237/#242/#244 | grant/revoke مستقل، force-stop/restart، reconnect، قالب واقعی اعلان و اثبات عدم ذخیره/Log متن خام؛ #45/#48/#49 |
 | F — Backup & Restore | پیاده‌سازی و تست خودکار ادغام‌شده؛ encryption، SAF و crash recovery در کد | قطع فرایند، رمز/فایل خراب، داده بزرگ، Reminder و restore واقعی روی گوشی؛ #32 |
@@ -30,15 +33,15 @@
 | J — Release Candidate & Preview | مسدود | عبور از تمام Gateهای A–I، پذیرش دستگاه، artifact provenance و تأیید انتشار؛ Preview موجود فقط Wellness-only و unsigned Debug است |
 
 ## Prioritized micro-task backlog
-- [x] P0.1 — Baseline قدیمی ۱۲۵ ref به‌عنوان تاریخچه نگهداری شده است؛ snapshot تازهٔ ۸۸ ref روی main با SHA دقیق در docs/SYNC_REPORT.md ثبت و آماده اجرای guard شده است.
-- [x] P0.2 — بررسی فهرست زنده پس از merge #246: هیچ PR بازی باقی نمانده است؛ شاخه‌های قدیمی dependency صرفاً به‌خاطر نام یا سن حذف نمی‌شوند و محتوای مستقلشان حفظ می‌شود.
+- [x] P0.1 — Snapshot فعلی ۷۴ ref (main + شاخه‌های موجود هنگام ثبت، به‌جز همین شاخهٔ مستندات) با tip SHA دقیق در docs/SYNC_REPORT.md ثبت شد.
+- [x] P0.2 — پس از merge PR #248 فهرست زنده PRهای باز خالی بود؛ شاخه‌های مستقل و policy branches فقط با diff/PR association حفظ می‌شوند و شاخه‌های ادغام‌شده صرفاً از طریق exact-SHA cleanup حذف خواهند شد.
 - [x] P0.3a — Triage all 13 open issues, ensure each has a label and link every open PR to its tracking issue; close only proven duplicates/obsolete records.
 - [ ] P0.3b — Create NATIVE-10..15, UX and DOCS/PHASE 0 milestones and attach all open issues; milestone creation/assignment is owner-only.
 - [ ] P0.4 — Verify the last ten runs per workflow, CodeQL/Dependabot/secret-scanning alerts and branch rulesets. Pages deployment succeeded on main; owner should confirm public reachability and set repository homepage.
 - [ ] P0.5 — Finish semantic orphan/reference-graph audit. Completed and recorded: 333-file/431-entry tree map, duplicate-basename review, no files over 1 MiB, README parity, BUILDING/BUILD_AND_TEST and CONTRIBUTING pointers, and tracked Markdown/HTML/XML relative-link validation.
 - [x] P0.6 — Add docs-sync script and CI job, PR template checklist, bilingual milestone-state guard, relative-link validation and donation-address guard; main docs-sync passed.
 - [x] P0.7a — Require exact branch tip SHA to be present in docs/SYNC_REPORT.md before deletion; guard is on main.
-- [x] P0.7b — guard مربوط به 404 و regression validator روی main ادغام شده‌اند؛ اجرای 48297258384 بدون حذف ناایمن موفق شد. ثبت SHAهای تازه برای دور بعدی cleanup انجام می‌شود.
+- [x] P0.7b — guard مربوط به 404 و regression validator روی main ادغام شده‌اند؛ run `48299182537` با حذف ۱۶ و حفظ ۷۳ موفق شد؛ run `48300532638` نیز با ۰ حذف / ۷۴ حفظ موفق بود، چون snapshot به‌روزرسانی نشده بود.
 - [ ] NATIVE-10 — تست‌های خودکار close edge cases در #237/#242/#244 ادغام شده‌اند؛ QA فیزیکی access/consent/reconnect/قالب واقعی و payload-redaction باقی است.
 - [ ] NATIVE-11 — پیاده‌سازی و تست خودکار ادغام شده؛ QA واقعی SAF، رمز، خرابی فایل و recovery باقی است.
 - [ ] NATIVE-12 — گزارش‌ها ادغام شده‌اند؛ صحت محاسبات، جداسازی حساب/ارز و edge caseها باید بازبینی شود.

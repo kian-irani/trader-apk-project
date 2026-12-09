@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main 8c2c37b6dde65da0119295b6c4f2fef4e254db84 پس از merge شدن PR #246 است. PR #246 regression test ورودی‌های Life/Wellness/Personal را هنگام غیرفعال‌بودن Planner افزود؛ تمام exact-head checks آن موفق‌اند. پس از merge، CI 48297258354 و CodeQL 48297258313 نیز PASS شدند. Safe cleanup 48297258384 با ۰ حذف / ۸۸ حفظ موفق شد؛ snapshot SHAها برای اجرای بعدی cleanup در همین بازبینی ثبت می‌شود.
+> آخرین بازبینی: 2026-12-09؛ main `0059ce155225de7efba2990a7e398fd876798cc4` پس از merge PR #248 است. PR #246 ورودی‌های Today را پوشش داد؛ PR #248 dependency Registry را اصلاح کرد تا Sleep/Habits/Fitness/Study/Personal بدون Planner قابل فعال‌سازی باشند؛ Journal→Trading و Reports→Planner+Trading حفظ شدند. Exact-head Android CI، هر دو CodeQL، Dependency Review، Documentation Link و Artwork برای #248 موفق شدند. Post-merge CI `48300532780` و CodeQL `48300532697` هنگام snapshot در حال اجرا؛ cleanup `48300532638` موفق با ۰ حذف / ۷۴ حفظ. آخرین cleanup inventory کامل قبلی: run `48299182537`، ۱۶ حذف / ۷۳ حفظ.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -27,8 +27,8 @@
 | حوزه | وضعیت | توضیح |
 |---|---|---|
 | NATIVE-01/02/04 | Implemented | تصمیم Native، Kotlin/Compose، Domain، Room/DataStore/Repository و Toolchain پایه در main |
-| NATIVE-03 + UX-02/03 | Integrated; acceptance open | onboarding، Settings، module registry و Permission Center پیاده‌سازی شده؛ dependency/permission lifecycle و Device QA باز |
-| NATIVE-05/06/07/08 | Integrated; acceptance open | Today/Planner/Calendar/Checklist، Life/Wellness/Personal، Health Connect pagination و provenance موجود؛ timezone/DST، lifecycle و UX/device QA باز |
+| NATIVE-03 + UX-02/03 | Integrated; module dependency mismatch fixed in #248; acceptance open | onboarding، Settings، module registry و Permission Center؛ Settings/DataStore/Onboarding/Navigation tests pass؛ denied/revoked، resume و Device QA باز |
+| NATIVE-05/06/07/08 | Integrated; module independence fixed in #248; acceptance open | Today/Planner/Calendar/Checklist، Life/Wellness/Personal، Health Connect؛ Today test #246 و Registry tests #248 pass؛ end-to-end/timezone/DST/lifecycle/device QA باز |
 | NATIVE-09 + UX-05 | Core integrated; acceptance open | ژورنال دستی، validation و گزارش‌های پایه موجود؛ محاسبات/ارز/حساب/UX نهایی باز |
 | NATIVE-10 | Implemented; physical QA open | MT5 listener، consent دوگانه، bounded Room inbox و review/import؛ close ambiguity/breakeven/order/stale/hedged regressions در #237/#242/#244 |
 | NATIVE-11 | Implemented; physical QA open | encrypted Room/DataStore backup، SAF و crash recovery؛ پذیرش واقعی دستگاه باز |
@@ -78,10 +78,10 @@
   - نتیجه: افزودن testTag به LazyColumn و اسکرول کانتینر بیرونی پیش از assert؛ PR #178 روی head `fd64f695e2745884a61f1c1d16fa9fc2accf44be` با Android CI `48048649230`، CodeQL `48048649240`، Dependency Review `48048649237`، Docs `48048649218` و Artwork `48048649259` موفق و سپس با merge SHA `98d51cc31821ec4045e29357ad16b5076ecac0a8` ادغام شد. Post-merge main CI `48049541320` و CodeQL `48049541305` نیز PASS شدند.
 
 - [x] **CI-02 — بازبینی وضعیت PRها و dependency branches**
-  - وضعیت زنده پس از merge PR #246: هیچ PR بازی در مخزن باقی نمانده است.
-  - PRهای قدیمی dependency بسته‌اند؛ شاخه‌های با tip متفاوت از PR head یا محتوای یکتا حذف نمی‌شوند. هیچ ارتقای Major برای Gradle/AGP/Kotlin به‌صورت گروهی یا بدون compatibility matrix انجام نمی‌شود.
-  - فقط branchهایی برای حذف به cleanup سپرده می‌شوند که SHA دقیق ثبت‌شده، نبود PR باز و اثبات merge/reachability یا diff خالی نسبت به main داشته باشند.
-  - شواهد: docs/SYNC_REPORT.md snapshot فعلی SHAها را نگه می‌دارد؛ cleanup run بعدی باید نتیجه حذف/حفظ را ثبت کند.
+  - پس از merge PR #248 فهرست زنده Pull Requestهای باز خالی بود.
+  - PRهای dependency قدیمیِ دارای diff مستقل (از جمله نسخه‌های جلوتر از main) و policy branch `chore/disable-dependabot-automation` حفظ شدند؛ هیچ ارتقای Major برای Gradle/AGP/Kotlin بدون compatibility matrix انجام نمی‌شود.
+  - حذف فقط با SHA دقیق ثبت‌شده، نبود PR باز، همان tip unchanged و اثبات merged PR/reachable merge commit یا diff خالی مجاز است.
+  - نتیجه cleanup: run `48299182537` حذف ۱۶ و حفظ ۷۳؛ run `48300532638` حذف ۰ و حفظ ۷۴ به‌دلیل snapshot قدیمی؛ snapshot جدید ۷۴ ref در SYNC_REPORT برای دور بعد ثبت شد.
 
 
 ### P0 — تجربه و قابلیت‌های Native

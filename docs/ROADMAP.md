@@ -19,14 +19,17 @@
 
 این جدول هدف نسخه‌ها را نشان می‌دهد؛ ادغام کد یا CI سبز به‌تنهایی به معنی تکمیل نسخه یا انتشار APK نیست.
 
-## وضعیت واقعی در ۹ دسامبر ۲۰۲۶ — main 8c2c37b6dde65da0119295b6c4f2fef4e254db84
+## وضعیت واقعی در ۹ دسامبر ۲۰۲۶ — main `0059ce155225de7efba2990a7e398fd876798cc4`
 
-- PR #246 ادغام شد؛ regression test تضمین می‌کند ورودی‌های Life، Wellness و Personal در Today با خاموش‌بودن Planner همچنان نمایش داده شوند و callback صحیح اجرا شود.
-- Post-merge Android CI و CodeQL هر دو PASS هستند. Safe cleanup موفق شد اما تا ثبت SHAهای تازه در SYNC_REPORT هیچ شاخه‌ای حذف نکرد.
-- PHASE A پایه Native تکمیل؛ PHASE B/C یکپارچه با UX و Device QA باز؛ PHASE D/G هسته ژورنال و گزارش ادغام‌شده با پذیرش محاسبات/UX باز؛ PHASE E/F پیاده‌سازی و تست خودکار ادغام‌شده با Device QA باز؛ PHASE H جزئی؛ PHASE I Runtime مرزبندی شده ولی audit نهایی باز؛ PHASE J تا عبور از تمام Gateها مسدود است.
+- PR #246 ادغام شد؛ regression test تضمین می‌کند ورودی‌های فعال Life، Wellness و Personal در Today وقتی Planner خاموش است، نمایش داده شوند و callback درست اجرا شود.
+- PR #248 Registry را اصلاح کرد تا Sleep/Habits/Fitness/Study/Personal مستقل از Planner باشند؛ dependencyهای واقعی Journal→Trading و Reports→Planner+Trading حفظ شدند.
+- Exact-head Android CI، CodeQL Java/Kotlin و JavaScript/TypeScript، Dependency Review، Documentation Link Check و Artwork برای PR #248 PASS شدند.
+- Post-merge CI `48300532780` و CodeQL `48300532697` هنگام snapshot در حال اجرا بودند؛ safe cleanup `48300532638` موفق شد اما با ۰ حذف / ۷۴ حفظ، چون snapshot شاخه‌ها هنوز از قبل از merge بود.
+- Safe cleanup قبلی پس از #247: ۱۶ شاخه حذف و ۷۳ حفظ؛ snapshot جدید refها و tip SHAهای دقیق را برای پاک‌سازی شاخه‌های ادغام‌شده #247/#248 ثبت می‌کند.
+- PHASE A پایه Native تکمیل؛ PHASE B/C یکپارچه و dependency registry اصلاح‌شده با پذیرش فیزیکی باز؛ PHASE D/G هسته ژورنال/گزارش با صحت محاسبات و UX باز؛ PHASE E/F پیاده‌سازی و تست خودکار با Device QA باز؛ PHASE H جزئی؛ PHASE I Runtime مرزبندی شده ولی audit نهایی باز؛ PHASE J تا عبور از Gateها مسدود است.
 - MT5 automated close regressions: PR #237 ambiguity/safe selection، PR #242 breakeven/out-of-order و PR #244 explicit hedged selection.
-- Health Connect و Backup/Restore پیاده‌سازی و تست خودکار دارند؛ اعتبارسنجی provider واقعی، permissions، interruptions و restore باید روی دستگاه واقعی انجام شود.
-- Preview فعلی v0.7.0-preview.2 فقط Wellness-only و unsigned Debug است؛ انتشار RC یا نسخه کامل ادعا نمی‌شود.
+- Health Connect و Backup/Restore پیاده‌سازی و تست خودکار دارند؛ اعتبارسنجی provider واقعی، permissions، interruptions و restore باید روی دستگاه انجام شود.
+- Preview فعلی `v0.7.0-preview.2` فقط Wellness-only و unsigned Debug است؛ انتشار RC یا نسخه کامل ادعا نمی‌شود.
 - وضعیت جزئی و Gateهای دقیق هر فاز در [STATUS.md](STATUS.md) و [MASTER_ROADMAP.md](MASTER_ROADMAP.md) است؛ CI به‌تنهایی به معنی تکمیل فاز نیست.
 ## اصول تحویل
 
