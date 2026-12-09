@@ -24,7 +24,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
-import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
@@ -99,9 +98,11 @@ fun LifeAndFinanceReportsScreen(
         modifier = Modifier.fillMaxSize().padding(horizontal = TraderSpacing.lg, vertical = TraderSpacing.md),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
-        TraderSectionHeader(
-            title = "گزارش‌ها",
-            subtitle = "شاخص‌ها فقط از داده‌های ثبت‌شده محاسبه می‌شوند؛ داده ناموجود تخمین زده نمی‌شود. بازه گزارش‌های زندگی، سلامت و مالی ۳۰ روز اخیر است.",
+        Text("گزارش‌ها", style = MaterialTheme.typography.headlineSmall)
+        Text(
+            "شاخص‌ها فقط از داده‌های ثبت‌شده محاسبه می‌شوند؛ داده ناموجود تخمین زده نمی‌شود. بازه گزارش‌های زندگی، سلامت و مالی ۳۰ روز اخیر است.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Row(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
