@@ -581,3 +581,40 @@ The docs tree contains 49 documents. Before this update, the Documentation hub d
 - Latest main cleanup run `48260111092`: success; **0 deleted / 131 preserved**. No topic branch was removed.
 - Current branch refs: 132 including `main`. Do not infer branch deletion from age or naming; the unique Dependabot policy branch and divergent Native/UX work branches remain preserved.
 - Weekly Dependabot schedule remains unchanged pending the repository owner's decision on the unique `chore/disable-dependabot-automation` policy branch.
+
+
+---
+
+## Current-main reconciliation snapshot — 2026-12-09 (after PR #235)
+
+**Snapshot main:** `97a654cecc08009ca2d74b2af69d7f99824b27a5`  
+**PR #235 head:** `ae1cc7bd6c20d9c8c05e43840344505dad78ea6e`  
+**Live inventory at snapshot:** 1 open PR (#236, documentation/reference audit) · 11 open non-PR Issues · 132 branch refs · 4 tags · 4 Releases · 14 workflows. The branch API count is a live ref count, not a complete per-branch ancestry/diff audit.
+
+### PR #235 — Native Today loading and empty state
+- Exact PR head `ae1cc7bd6c20d9c8c05e43840344505dad78ea6e`; squash merge SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5`.
+- Exact-head Android CI `48261318890`, CodeQL `48261318521`, Documentation Link Check `48261318686`, Dependency Review `48261318557` and Artwork export `48261318977` all PASS.
+- Android Debug + Room schema job completed the unit tests, Android Lint, Debug APK assembly, Room schema validation and upload of Room schema, unit-test report, lint report and Debug APK artifacts.
+- The initial loading state no longer renders derived 0/0 progress, next-action empty messaging or a timeline from placeholder lists. Once loaded, a genuinely unplanned day gets a distinct empty-state explanation and an actionable Planner CTA.
+- Compose regression coverage verifies both loading and truly empty states. No persistence schema, permissions, external integration or trading behavior changed.
+- Issue #4 remains open for remaining error/retry behavior, module integration, date/timezone/reminder/process-restart coverage and physical-device QA.
+
+### Post-merge main workflow evidence
+| Workflow | Run | Snapshot result |
+|---|---:|---|
+| CI — Android Debug + Room schema | [48262090413](https://github.com/kian-irani/trader-apk-project/actions/runs/48262090413) | In progress at snapshot; legacy/workflow lint and Documentation sync subjobs passed |
+| CodeQL Security Analysis | [48262090507](https://github.com/kian-irani/trader-apk-project/actions/runs/48262090507) | In progress at snapshot |
+| Safe topic branch cleanup | [48262090587](https://github.com/kian-irani/trader-apk-project/actions/runs/48262090587) | PASS; 0 deleted / 132 preserved |
+
+These main runs all target the exact post-merge SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5`. Do not infer CI or CodeQL success from the PR checks; update this row only after the push-event runs complete.
+
+### PR #236 — documentation reconciliation
+- PR #236 remains open and documentation-only; it refreshes STATUS, PLAN, MASTER_ROADMAP, REPO-SETTINGS, Documentation hub, profile snippet, Web/PWA historical labeling and Donate link; it also appends the post-#234 snapshot above.
+- Its original snapshot was based on `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc`; this follow-up updates the live source-of-truth docs to `97a654cecc08009ca2d74b2af69d7f99824b27a5`, records #235 and current check state, and retains earlier snapshots as historical evidence.
+- The current PR head changes as this follow-up is committed; use live PR metadata for its final head SHA and exact-head checks. No branch is deleted by this reconciliation.
+
+### Safe preservation
+- Safe cleanup run `48262090587` completed successfully with **0 deleted / 132 preserved**.
+- The live branch API returned 132 refs. The squash-merged source branch `fix/today-loading-empty-state-20261209` remains visible; preserve it until its final tip and diff are recorded and the automated cleanup policy proves it safe. Do not force-delete it based on its merged PR alone.
+- PR #236's documentation branch remains preserved while the PR is open. Other diverged Native/UX branches and the unique Dependabot policy branch remain untouched.
+- Current open issues: #4, #31, #32, #44, #45, #46, #47, #48, #49, #50 and #52. All are Native feature, UX or physical QA acceptance items; CI does not close them.
