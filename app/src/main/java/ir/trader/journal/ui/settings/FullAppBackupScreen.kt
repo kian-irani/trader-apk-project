@@ -90,21 +90,23 @@ fun FullAppBackupScreen(
             payload?.fill(0)
             if (pendingExport === payload) pendingExport = null
         } else {
+            val writePayload = payload.copyOf()
+            payload.fill(0)
+            pendingExport = null
             scope.launch {
                 busy = true
                 try {
                     withContext(Dispatchers.IO) {
                         val output = context.contentResolver.openOutputStream(uri, "wt")
                             ?: throw IOException("امکان نوشتن فایل پشتیبان وجود ندارد.")
-                        output.use { it.write(payload) }
+                        output.use { it.write(writePayload) }
                     }
                     status = "فایل پشتیبان رمزگذاری‌شده ذخیره شد."
                     failure = null
                 } catch (error: Exception) {
                     failure = error.message ?: "ذخیره فایل پشتیبان ناموفق بود."
                 } finally {
-                    payload.fill(0)
-                    if (pendingExport === payload) pendingExport = null
+                    writePayload.fill(0)
                     busy = false
                 }
             }
