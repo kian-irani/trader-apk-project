@@ -270,3 +270,9 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 3. Issue #224 را با شش Dependabot PR باقی‌مانده ادامه بده.
 3. شش Dependabot PR را روی main `02ddb492` refresh کن؛ فقط PRهای سازگار و exact-head green را ادغام کن.
 4. تکمیل Phase 0.3–0.7 و owner-only steps؛ تا تکمیل Phase 0 کار Feature جدید شروع نشود.
+
+
+## Repository continuation — 2026-12-09
+- PR #273 (Onboarding/Settings shared headers), #275 (Backup shared components) and #276 (RTL/font-scale feature inventory correction) are open; do not describe them as merged until exact-head checks pass and GitHub confirms merge.
+- `docs/FEATURES.md` reflects merged RTL/font-scale regressions #257/#258; full destination coverage, TalkBack and physical-device acceptance remain open.
+- Physical acceptance remains owner/device dependent: Samsung permission lifecycle, MT5 notification capture/redaction, Health Connect, SAF backup/restore, alarms/Doze/reboot, accessibility and performance.
