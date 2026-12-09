@@ -3,7 +3,7 @@
 > PRهای وابستگی سازگار #228، #229، #231، #232 و #233 ادغام شده‌اند؛ #230 و #227 closed-unmerged/superseded. Issue #224 (dependencies) و #225 (cleanup race) completed/closed هستند.
 > مرجع وضعیت اجرا: [STATUS.md](STATUS.md) · برد تسک‌ها: [PLAN.md](PLAN.md)
 
-آخرین main: `97a654cecc08009ca2d74b2af69d7f99824b27a5`؛ snapshot زنده شامل ۱ PR باز مستنداتی (#236)، ۱۱ Issue باز، ۱۳۳ branch ref و ۱۴ workflow است. PR #235 حالت Loading و Empty واقعی در Today را از هم جدا و برای هر دو Compose regression test اضافه کرد. آخرین Native Preview همچنان `v0.7.0-preview.2`، unsigned Debug و محدود به Wellness است؛ نسخه Production/Play Store وجود ندارد و Device QA روی دستگاه واقعی همچنان Gate باز است. Dependency refreshهای سازگار و اصلاح cleanup race تکمیل شده‌اند؛ Phase 0 هنوز orphan/reference audit و owner-only controls را دارد. Post-merge CI/CodeQL برای SHA جاری هر دو PASS شدند؛ جزئیات دقیق SHA و Checkها فقط در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) نگهداری می‌شوند.
+آخرین main: `97a654cecc08009ca2d74b2af69d7f99824b27a5`؛ snapshot زنده شامل ۳ PR باز (#236 مستندات، #237 تست MT5، #238 cleanup)، ۱۱ Issue باز، ۱۳۵ branch ref و ۱۴ workflow است. PR #235 حالت Loading و Empty واقعی در Today را از هم جدا و برای هر دو Compose regression test اضافه کرد. آخرین Native Preview همچنان `v0.7.0-preview.2`، unsigned Debug و محدود به Wellness است؛ نسخه Production/Play Store وجود ندارد و Device QA روی دستگاه واقعی همچنان Gate باز است. Dependency refreshهای سازگار و اصلاح cleanup race تکمیل شده‌اند؛ Phase 0 هنوز orphan/reference audit و owner-only controls را دارد. Post-merge CI/CodeQL برای SHA جاری هر دو PASS شدند؛ جزئیات دقیق SHA و Checkها فقط در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) نگهداری می‌شوند.
 
 ## 1. تعریف محصول و تصمیم پلتفرم
 
