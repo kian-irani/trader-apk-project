@@ -75,4 +75,23 @@ class PersonalScreensTest {
             assertEquals("IRR", saved!!.currencyCode)
         }
     }
+    @Test
+    fun showsDesignSystemEmptyStatesForEventsAndFinance() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                PersonalScreen(
+                    events = emptyList(), transactions = emptyList(),
+                    timezoneId = "Asia/Tehran", localeTag = "fa-IR",
+                    onSaveEvent = {}, onDeleteEvent = {},
+                    onSaveTransaction = {}, onDeleteTransaction = {},
+                )
+            }
+        }
+        composeRule.onNodeWithTag("personal_events_empty").fetchSemanticsNode()
+        composeRule.onNodeWithText("تقویم و قرارها").assertExists()
+        composeRule.onNodeWithText("درآمد و هزینه").performClick()
+        composeRule.onNodeWithTag("personal_transactions_empty").assertExists()
+        composeRule.onNodeWithText("ثبت مالی").assertExists()
+    }
+
 }
