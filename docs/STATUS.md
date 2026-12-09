@@ -266,7 +266,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 ## نقطه ادامه — بازبینی 2026-12-09
 
-1. PRهای باز فعلی در مخزن: #273 (Onboarding/Settings shared headers)، #275 (Backup shared components)، #276 (اصلاح inventory دسترس‌پذیری و همگام‌سازی مستندات). هر سه تا زمان عبور از تمام checks روی exact head و تأیید merge باز محسوب می‌شوند.
+1. PRهای باز فعلی در آخرین بررسی: #273 (Onboarding/Settings shared headers)، #275 (Backup shared components)، #276 (همگام‌سازی مستندات) و #277 (سربرگ مشترک گزارش معاملات). تا عبور از checks روی exact head و تأیید merge هیچ‌کدام Done محسوب نمی‌شوند؛ فهرست را پیش از هر ادغام دوباره بررسی کنید.
 2. #276 شامل اصلاح `docs/FEATURES.md` و ثبت وضعیت جاری در همین سند است؛ از این شاخه فقط همین PR برای تغییرات مستنداتی استفاده شود.
 3. پس از ادغام هر PR، post-merge Android CI و CodeQL روی merge SHA بررسی و وضعیت STATUS/PLAN/ROADMAP به‌روزرسانی شود.
 4. گام‌های توسعه بعدی: تکمیل یکپارچگی Design System در صفحات باقیمانده، بازبینی صحت محاسبات/فیلترهای ژورنال و گزارش، سپس ممیزی Security/Accessibility و Native parity.
