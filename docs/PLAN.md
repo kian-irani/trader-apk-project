@@ -247,6 +247,10 @@
 - [ ] **WORKFLOW-02.7 — validator policy tests**: validate-android-workflows.py را طوری تغییر بده که Fast/Heavy split، release dependency، exact-SHA و عدم اجرای Heavy روی PR عادی را assert کند؛ تست‌های validator برای workflow اشتباه اضافه کن.
 - [ ] **WORKFLOW-02.8 — workflowهای منسوخ**: مصرف‌کنندگان room-schema-record، screenshot-baseline-commit و screenshot-record را جست‌وجو کن؛ فقط پس از اثبات بی‌مصرفی آن‌ها را manual-only یا حذف کن؛ workflowهای انتشار دستی حفظ شوند.
 - [ ] **WORKFLOW-02.9 — مستندات و تحویل check names**: BUILD_AND_TEST، PLAN، STATUS و CHANGELOG را در همان PR به‌روز کن؛ نام دقیق check اجباری جدید را در PR و گزارش مالک اعلام کن.
+- [ ] **WORKFLOW-02.10 — phase preview trigger audit**: workflow مربوط به release/phase-* را بررسی کن؛ heavy suite نباید با push هر شاخه اجرا شود. آن را به workflow_dispatch یا tag immutable منتقل کن و مسیر انتشار دستی Preview را حفظ کن.
+- [ ] **WORKFLOW-02.11 — signed manual release gate**: build.yml را طوری اصلاح کن که پیش از دسترسی به signing secrets، اجرای Heavy suite موفق روی همان source SHA را الزام کند؛ workflow دستی حفظ شود و هیچ راه bypass برای Release باقی نماند.
+- [ ] **WORKFLOW-02.12 — exact tagged-SHA heavy suite**: release.yml باید Heavy suite را روی خود tag SHA اجرا یا با نتیجه موفق همان SHA require کند؛ صرفاً بررسی checkهای قبلی main کافی نیست. CodeQL، Dependency Review، لینک/GraphQL، Artwork، Legacy و Android UI/lint/screenshot verification باید پوشش داده شوند.
+- [ ] **WORKFLOW-02.13 — scheduled/manual heavy workflow**: schedule هفتگی و workflow_dispatch برای اجرای کامل Heavy suite با artifact و retention روشن اضافه کن؛ workflow نباید روی PR عادی اجرا شود.
 
 - [ ] **REPO-01.1 — reference scan پیش از جابه‌جایی**: تمام مسیرهای نامزد archive را در Markdown، YAML، Python، shell، workflow و Skill جست‌وجو کن؛ هیچ فایل زنده یا مرجع build بدون جایگزین جابه‌جا نشود.
 - [ ] **REPO-01.2 — archive reports**: docs/archive/ بساز و گزارش‌های نقطه‌ای مانند AUDIT_UX، BRANCH_AUDIT، PROJECT_AUDIT، QUALITY_AUDIT، SYNC_REPORT، REPO_MAP، CI_FAILURE_ANALYSIS و issues-drafts را با حفظ Git history منتقل کن.
