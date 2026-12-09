@@ -106,3 +106,22 @@ jobs:
         run: bash scripts/check-legacy-js-syntax.sh
       - name: Run legacy regression tests
         run: bash scripts/test-legacy-js.sh
+
+  docs-sync:
+    name: Documentation sync guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout full history for commit-reference validation
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate bilingual docs, milestones, versions, wallet and references
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 scripts/check-docs-sync.py
