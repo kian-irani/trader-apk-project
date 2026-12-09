@@ -6,13 +6,14 @@
 ## 0. وضعیت اجرایی جاری
 
 - [x] **SCOPE-02.1 تا SCOPE-02.5 — ممیزی منبع Legacy**: ZIP استخراج شد؛ Java/JS/HTML/Manifest/Alarm و ماتریس Legacy→Native بررسی شدند.
-- [x] **SCOPE-02.7 — baseline تست Legacy**: 19 assertion در `node tests/mt.js` روی آرشیو استخراج‌شده PASS شدند؛ این نتیجه فقط baseline Legacy است.
-- [x] **SCOPE-02.8 — مرز شواهد تصویری**: ZIP سه تصویر رابط دارد و تصویر خام اعلان ندارد؛ fixture متنی به‌عنوان اعلان واقعی ناشناس‌شده معرفی شده است.
+- [x] **SCOPE-02.7 — baseline تست Legacy**: 20 assertion در `node tests/mt.js` روی آرشیو استخراج‌شده PASS شدند؛ این نتیجه فقط baseline Legacy است.
+- [x] **SCOPE-02.8 — مرز شواهد تصویری**: ZIP سه تصویر UI دارد؛ دو Screenshot مستقل اعلان MT5 نیز از مالک دریافت و با هشت fixture متنی تطبیق داده شدند. login کامل در repo/fixture/log کپی نمی‌شود.
 - [ ] **SCOPE-02.6 — fixtureهای Kotlin**: ساخت fixture ناشناس برای تمام grammarها، حالت‌های malformed و eventهای نامرتب.
 - [ ] **P1 — MT5 engine**: parser operation/type، related ticket، Position Modified، matching قطعی، replay و SL/TP history.
 - [ ] **P2 — automatic planner**: قالب‌های versioned، generator قطعی، Preview، conflict resolution و regeneration امن.
 - [ ] **P3 — Welcome/Settings**: wizard قابل Resume، preview برنامه اولیه و Settings با منبع حقیقت واحد.
 - [ ] **P4 — UI/UX and QA**: یکپارچگی screenها، RTL/LTR، font scale، TalkBack، state matrix و Debug APK.
+- [ ] **WORKFLOW-02**: اولین کار اجرایی؛ Fast Gate و Heavy suite طبق Manual تفکیک شوند.
 - [ ] **CI gate**: همه Required Checks باید روی آخرین exact PR head اجرا و موفق شوند؛ نتیجه SHA قدیمی قابل استفاده نیست.
 
 ## 1. تصمیم قطعی محصول
@@ -109,7 +110,7 @@
 - [x] **SCOPE-02.5 — ماتریس Legacy→Native**: رفتارهای Planner، Journal، Risk، Reports، MT5، Alarm و Web-only با مسیر Native فعلی، تست موجود، gap و Out-of-scope در docs/LEGACY-WEBVIEW-ANALYSIS.md نگاشت شدند؛ هر قابلیت Planned از Integrated تفکیک شد.
 - [ ] **SCOPE-02.6 — fixtureهای ناشناس Kotlin**: از هشت رشته موجود tests/mt.js فقط نمونه‌های ساختگی بساز؛ account/server/ticket و timestamp را جایگزین کن؛ fixture جدا برای هر Operation، چهار Order Type، Deal entry/exit/zero-profit، Position Modified، explicit SL/TP removal و malformed بساز؛ هیچ login واقعی یا raw payload در production/log ذخیره نشود.
 - [x] **SCOPE-02.7 — baseline regression Legacy**: `node tests/mt.js` روی فایل‌های استخراج‌شده اجرا شد؛ 20 assertion چاپ‌شده PASS شدند (batch، one-by-one، reversed batch، redelivery/dedupe، pending، exit-before-entry، late SL، widened SL، partial close و unknown format). محدودیت replay برای اصلاحات دیررس و fixtureهای Kotlin همچنان باز هستند؛ جزئیات در بخش 5 تحلیل Legacy ثبت شده‌اند.
-- [x] **SCOPE-02.8 — مرز شواهد تصویری**: ZIP سه تصویر UI دارد و هیچ تصویر خام اعلان MT5 ندارد؛ توضیح tests/mt.js می‌گوید رشته‌های fixture از اعلان واقعی گوشی مالک آمده و شماره حساب جایگزین شده است. تطبیق تصویری با عکس اعلان تا دریافت فایل عکس مستقل قابل ادعا نیست.
+- [x] **SCOPE-02.8 — مرز شواهد تصویری**: ZIP سه تصویر UI دارد؛ دو Screenshot جداگانه Notification Shade از مالک دریافت و با fixtureها تطبیق داده شدند. login کامل در سند یا fixture ذخیره نمی‌شود.
 
 ### P1 — MT5 parser، مدل و تطبیق
 - [x] **MT5-01.1 — grammar inventory از سورس واقعی**: grammar دقیق Legacy برای سرآیند account، Order operation/type، Deal/profit/related order و Position Modified old→new استخراج شد؛ gapهای Native در docs/LEGACY-WEBVIEW-ANALYSIS.md ثبت شدند.
@@ -304,7 +305,8 @@
 - [ ] **K6.2** — تبدیل Jalali/Gregorian، leap year، ماه‌های مرزی، timezone و DST را با جدول آزمون تثبیت کن.
 - [ ] **K6.3** — Persian digits را در نمایش و ورودی normalize کن؛ ذخیره‌سازی عددی/ISO و شناسه‌های مالی canonical باقی بماند.
 - [ ] **K6.4** — RTL/LTR و TalkBack برای DatePicker/Calendar فارسی regression بگذار؛ اگر dependency جدید لازم شد ADR پیش از افزودن.
-- [ ] **K5.1 — owner checklist**: چک‌لیست مورد انتظار grant/revoke/restart/reconnect MT5، Health Connect، SAF backup/restore، alarms/Doze/reboot، RTL/TalkBack و performance را آماده کن؛ اجرا Needs-User.
+- [ ] **K5.1 — owner checklist**: چک‌لیست مورد انتظار grant/revoke/restart/reconnect MT5، Health Connect، SAF backup/restore، alarms/Doze/reboot، RTL/TalkBack و performance را با نتیجه مورد انتظار هر گام آماده کن.
+- [ ] **K5.2 — owner device execution**: مالک چک‌لیست را روی Galaxy A53 اجرا و نتیجه/نسخه Android/app/source را ثبت کند؛ Agent حق ادعای اجرای این QA را ندارد؛ Needs-User.
 
 ### Step C — L: ژورنال حرفه‌ای، سپس M/N/O
 - [ ] **L1.1** — مدل Playbook setup محلی با نام، توضیح، فعال/غیرفعال و ترتیب نمایش تعریف کن.
@@ -455,13 +457,22 @@
 - [ ] **T4.1** — iOS فقط با Mac، Apple Developer account و تأیید مالک شروع شود؛ HealthKit جایگزین Health Connect شود.
 - [ ] **T4.2** — MT5 در iOS فقط از report/history file import شود؛ notification capture وجود نداشته باشد.
 - [ ] **T4.3** — parity matrix و privacy/permission/release docs برای هر platform بساز.
-- [ ] **U1** — Community/analysis sharing فقط با تصمیم مالک و ADR مستقل.
-- [ ] **U2** — billing/subscription فقط با تصمیم مالک و ADR مستقل.
-- [ ] **U3** — multi-broker connectors فقط read-only و پس از ADR مستقل.
-- [ ] **U4** — on-device OCR با ML Kit/TFLite فقط پس از privacy, model-size و offline ADR.
-- [ ] **U5** — Wear OS فقط پس از platform/parity ADR.
-- [ ] **U6** — FOREGROUND_SERVICE و WAKE_LOCK ممنوع تا approval و policy review مستقل.
-- [ ] **U7** — Health Connect write access ممنوع تا approval و permission/Play review مستقل؛ USE_EXACT_ALARM ممنوع و SCHEDULE_EXACT_ALARM fallback حفظ شود.
+- [ ] **U1.1** — scope و data-sharing boundary برای Community/analysis sharing تعریف و threat model بنویس؛ پیش‌فرض private بماند.
+- [ ] **U1.2** — consent، preview، revoke/delete و moderation/abuse handling را در ADR مستقل تعریف کن؛ بدون approval چیزی share نشود.
+- [ ] **U2.1** — billing/subscription model، entitlement و store policy را در ADR بررسی کن؛ offline core بدون paywall اجباری بماند.
+- [ ] **U2.2** — purchase validation، restore purchase، cancellation و data minimization را فقط پس از owner approval طراحی کن.
+- [ ] **U3.1** — هر broker connector را جداگانه به‌عنوان read-only adapter با data contract و permission audit تعریف کن.
+- [ ] **U3.2** — credentials ممنوع؛ اگر provider نیازمند credential باشد، task تا ADR امنیتی و approval متوقف بماند.
+- [ ] **U3.3** — import dedupe، account isolation، source provenance و user review را با synthetic fixtures تست کن.
+- [ ] **U4.1** — OCR on-device را از نظر model size، offline inference، retention و حذف تصویر threat-model کن.
+- [ ] **U4.2** — ML Kit/TFLite را از نظر license، dependency، privacy و performance در ADR مقایسه کن؛ هیچ تصویر به cloud ارسال نشود.
+- [ ] **U4.3** — خروجی OCR فقط draft قابل‌تأیید باشد؛ confidence پایین و فیلد نامعلوم به Review برود.
+- [ ] **U5.1** — Wear OS parity/use cases و داده حداقلی مورد نیاز را در ADR تعریف کن.
+- [ ] **U5.2** — sync/companion behavior را فقط پس از S1 و با consent جدا طراحی کن.
+- [ ] **U6.1** — FOREGROUND_SERVICE و WAKE_LOCK را از نظر Play policy، battery impact و necessity بررسی کن؛ ADR و owner approval لازم است.
+- [ ] **U6.2** — تا approval کتبی هیچ manifest permission یا foreground service اضافه نکن.
+- [ ] **U7.1** — Health Connect write access را با purpose limitation، consent، revoke و Play declaration بررسی کن.
+- [ ] **U7.2** — USE_EXACT_ALARM ممنوع باقی بماند؛ SCHEDULE_EXACT_ALARM و fallback فعلی حفظ شوند.
 
 ## 5. ترتیب اجرای بعدی
 
