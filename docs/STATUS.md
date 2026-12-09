@@ -68,8 +68,8 @@
 
 ## Known issues
 - Baseline branch comparisons and dates are complete for all 125 branches; PR #223's SHA-recording cleanup guard is active. Main cleanup run `48205475168` preserved all 125 branches and deleted zero.
-- Six remaining Dependabot PRs are stale (42–101 commits behind) and tracked by Issue #224; they must be refreshed and tested on exact current-main heads before merge.
-- Cleanup run `48206784999` failed on HTTP 404 for an already-removed Dependabot branch; no deletion occurred. PR #226 contains a 404 skip plus a validator regression guard; Issue #225 remains open until the next main cleanup run passes.
+- Five refreshed dependency PRs (#228–#232) are tracked by Issue #224; their exact-head checks and compatibility review are in progress.
+- Cleanup run `48206784999` failed safely on HTTP 404 with zero deletions. PR #226 merged the 404 skip and validator guard; main run `48255645436` passed and Issue #225 is closed.
 - Public Pages reachability and GitHub security alert/secret-scanning settings remain owner-verification items; deployment itself succeeded.
 - Native physical-device QA remains open; CI is not device QA.
 
@@ -186,9 +186,9 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 ### PRهای باز
 
-- PR #223 merged at `8342b57e`; PR #80 merged at `02ddb492b5944fd80471fd7322352ee1fd568543`. PR #226 is open and tracks Issue #225; six remaining open Dependabot PRs (#78, #81, #82, #83, #84 and #86) all link to Issue #224.
-- ۶ PR باز Dependabot (#78، #81–#84 و #86) همگی به Issue #224 متصل‌اند؛ باید روی main فعلی refresh و exact-head CI شوند.
-- PR #80 پس از سبزشدن همه checkها ادغام شد و شاخه‌اش به‌صورت خودکار حذف شد.
+- PRs #223, #80, #84 and #226 are merged. Five refreshed dependency PRs #228–#232 are open and tracked by Issue #224.
+- پنج PR تازه‌سازی‌شده #228–#232 به Issue #224 متصل‌اند و باید روی exact head تأیید شوند.
+- PR #80 و #84 پس از سبزشدن همه checkها ادغام شدند؛ PRهای قدیمی وابستگی با حفظ SHA بسته و روی main فعلی بازسازی شدند.
 - PRهای #79، #85، #87 و #88 بسته شدند: #79 به‌دلیل نیاز Navigation 2.10.2/Lifecycle 2.11 به AGP 9.1 و SDK 37؛ #85/#87/#88 به‌دلیل ارتقای Toolchain ناسازگار به‌صورت مستقل. SHA شاخه‌ها در SYNC_REPORT حفظ شده است.
 - PR #202 برای غیرفعال‌کردن Dependabot بسته شد؛ شاخه `chore/disable-dependabot-automation` با SHA `0a62809a0d67155c60f7ba17eebd6de961c38c07` یک Commit جلوتر/۱۷ عقب‌تر و دارای diff حذف `.github/dependabot.yml` است؛ تا تصمیم مالک حفظ می‌شود.
 - PR #65 بسته و تغییرات cleanup آن با PR #184/current main superseded شده؛ SHA شاخه `maintenance/branch-hygiene-automation` ثبت شده و حذف آن owner-only است. PR #77 ادغام شده و شاخه `docs/polish-overhaul` دیگر وجود ندارد.
@@ -196,7 +196,7 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 **تاریخچه Dependabot:** Snapshot قدیمی روی main SHA `dce79e37c9f2681e793580722099586b428ac935` هر ۱۱ PR اولیه را یک Commit جلوتر و ۲۸ تا ۹۲ Commit عقب‌تر نشان می‌داد؛ نتایج آن فقط تاریخی‌اند. مقایسه کامل baseline جدید و تصمیم هر PR در `docs/SYNC_REPORT.md` ثبت شده است.
 
-**Branch cleanup audit:** Main run [48205475168](https://github.com/kian-irani/trader-apk-project/actions/runs/48205475168) on `8342b57e` reported `Deleted 0; preserved 125`. After PR #80, run [48206784999](https://github.com/kian-irani/trader-apk-project/actions/runs/48206784999) failed on a 404 for an already-removed Dependabot branch; no branch deletion occurred. The follow-up branch adds a guarded skip.
+**Branch cleanup audit:** Main run [48255645436](https://github.com/kian-irani/trader-apk-project/actions/runs/48255645436) after PR #226 passed with `Deleted 0; preserved 126`. The earlier 404 run `48206784999` deleted no branches; the merged workflow now skips a branch that disappears between inventory and comparison.
 
 ## GitHub Issues
 
@@ -235,8 +235,8 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 6. اجرای Branch inventory نهایی؛ Workflow #184 فقط شاخه‌های کاملاً contained در main را حذف می‌کند و شاخه‌های دارای diff منحصربه‌فرد را حفظ می‌کند.
 
 ## نقطه ادامه
-1. Main جاری `02ddb492b5944fd80471fd7322352ee1fd568543`؛ CI `48206784958`، CodeQL `48206785099`، Docs Sync `147972578168`، Web `48206784954` و Pages `48206784899` PASS هستند؛ cleanup 404 fix در PR #226 pending است.
-2. PR #226 را پس از سبزشدن exact-head checks ادغام کن؛ سپس main cleanup را بررسی و در صورت موفقیت Issue #225 را ببند.
-3. Issue #224 را با شش Dependabot PR باقی‌مانده ادامه بده.
-3. شش Dependabot PR را روی main `02ddb492` refresh کن؛ فقط PRهای سازگار و exact-head green را ادغام کن.
-4. تکمیل Phase 0.3–0.7 و owner-only steps؛ تا تکمیل Phase 0 کار Feature جدید شروع نشود.
+1. Main جاری `200951bb8bb3654f3354606dba727f030f5c5a84`؛ CodeQL `48255645439`، Docs `48255645497` و cleanup `48255645436` PASS هستند؛ Android CI `48255645523` هنوز در حال اجراست.
+2. CI main `48255645523` را تا PASS نهایی دنبال کن؛ سپس PRهای #228–#232 را پس از exact-head validation و review سازگاری ادغام کن.
+3. پس از پایان dependency refresh، orphan/reference audit و P0.3–P0.5 را تکمیل کن.
+4. پنج dependency PR #228–#232 را فقط با exact-head CI سبز و بدون ناسازگاری Toolchain ادغام کن.
+5. تکمیل Phase 0.3b–0.5 و owner-only steps؛ تا تکمیل Phase 0 کار Feature جدید شروع نشود.
