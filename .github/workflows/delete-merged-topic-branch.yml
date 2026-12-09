@@ -25,25 +25,60 @@ jobs:
         with:
           script: |
             const { owner, repo } = context.repo;
+            const repositoryName = `${owner}/${repo}`;
 
             if (context.eventName === 'workflow_dispatch' && context.ref !== 'refs/heads/main') {
               core.setFailed('Manual cleanup must run from the canonical main branch.');
               return;
             }
 
-            const [branches, openPulls] = await Promise.all([
+            const [branches, openPulls, closedPulls] = await Promise.all([
               github.paginate(github.rest.repos.listBranches, {
                 owner, repo, per_page: 100,
               }),
               github.paginate(github.rest.pulls.list, {
                 owner, repo, state: 'open', per_page: 100,
               }),
+              github.paginate(github.rest.pulls.list, {
+                owner, repo, state: 'closed', per_page: 100,
+              }),
             ]);
+
             const openHeads = new Set(
               openPulls
-                .filter(p => p.head.repo && p.head.repo.full_name === `${owner}/${repo}`)
+                .filter(p => p.head.repo && p.head.repo.full_name === repositoryName)
                 .map(p => p.head.ref)
             );
+
+            // Squash-merged heads are not necessarily ancestors of main. Match
+            // only an exact same-repository PR head ref + SHA that GitHub marks merged.
+            const mergedHeads = new Map();
+            for (const pull of closedPulls) {
+              if (!pull.merged_at || !pull.head.repo ||
+                  pull.head.repo.full_name !== repositoryName ||
+                  !pull.head.ref || !pull.head.sha) {
+                continue;
+              }
+              mergedHeads.set(`${pull.head.ref}:${pull.head.sha}`, pull.number);
+            }
+
+            // Deletion is allowed only after the exact ref tip has been committed
+            // to the canonical branch inventory. Fetch once; fail closed on error.
+            let inventoryText = null;
+            try {
+              const inventory = await github.rest.repos.getContent({
+                owner,
+                repo,
+                path: 'docs/SYNC_REPORT.md',
+                ref: 'main',
+              });
+              if (!Array.isArray(inventory.data) && inventory.data.type === 'file' &&
+                  typeof inventory.data.content === 'string') {
+                inventoryText = Buffer.from(inventory.data.content, 'base64').toString('utf8');
+              }
+            } catch (error) {
+              core.warning(`Branch cleanup disabled: could not read docs/SYNC_REPORT.md (${error.message}).`);
+            }
 
             let deleted = 0;
             let preserved = 0;
@@ -51,6 +86,24 @@ jobs:
               if (branch.name === 'main' || branch.protected || openHeads.has(branch.name)) {
                 preserved++;
                 core.info(`Preserved protected/main/open-PR branch: ${branch.name}`);
+                continue;
+              }
+
+              if (!inventoryText || !inventoryText.includes(branch.commit.sha)) {
+                preserved++;
+                core.warning(`Preserved ${branch.name}: exact tip SHA ${branch.commit.sha} is not recorded in docs/SYNC_REPORT.md`);
+                continue;
+              }
+
+              const mergedPrNumber = mergedHeads.get(`${branch.name}:${branch.commit.sha}`);
+              if (mergedPrNumber) {
+                await github.rest.git.deleteRef({
+                  owner,
+                  repo,
+                  ref: `heads/${branch.name}`,
+                });
+                deleted++;
+                core.info(`Deleted exact merged PR #${mergedPrNumber} head ${branch.name} at recorded SHA ${branch.commit.sha}`);
                 continue;
               }
 
@@ -69,35 +122,14 @@ jobs:
                 throw error;
               }
 
-              const hasUniqueDiff =
-                !Array.isArray(comparison.data.files) || comparison.data.files.length > 0;
-              if (comparison.data.ahead_by !== 0 && hasUniqueDiff) {
+              const files = comparison.data.files;
+              const fullyContained = comparison.data.ahead_by === 0 &&
+                Array.isArray(files) && files.length === 0;
+              if (!fullyContained) {
                 preserved++;
                 core.info(
-                  `Preserved diverged branch ${branch.name}; ahead_by=${comparison.data.ahead_by}; changed_files=${comparison.data.files?.length ?? 'unknown'}`
+                  `Preserved unmerged or uncertain branch ${branch.name}; ahead_by=${comparison.data.ahead_by}; changed_files=${Array.isArray(files) ? files.length : 'unknown'}`
                 );
-                continue;
-              }
-
-              // Governance guard: never delete a branch unless its exact tip SHA
-              // is already preserved in the committed Phase 0 inventory on main.
-              let inventory;
-              try {
-                inventory = await github.rest.repos.getContent({
-                  owner,
-                  repo,
-                  path: 'docs/SYNC_REPORT.md',
-                  ref: 'main',
-                });
-              } catch (error) {
-                preserved++;
-                core.warning(`Preserved ${branch.name}: docs/SYNC_REPORT.md is unavailable`);
-                continue;
-              }
-              const inventoryText = Buffer.from(inventory.data.content, 'base64').toString('utf8');
-              if (!inventoryText.includes(branch.commit.sha)) {
-                preserved++;
-                core.warning(`Preserved ${branch.name}: tip SHA ${branch.commit.sha} is not recorded in docs/SYNC_REPORT.md`);
                 continue;
               }
 
