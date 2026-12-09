@@ -123,6 +123,7 @@ class PlannerScreensTest {
             }
         }
 
+        composeRule.onNodeWithTag("planner_screen_header").assertIsDisplayed()
         composeRule.onNodeWithTag("planner_add_task").performScrollTo().performClick()
         composeRule.onNodeWithTag("planner_title").performTextInput("مطالعه زبان")
         composeRule.onNodeWithTag("planner_save_task").performClick()
