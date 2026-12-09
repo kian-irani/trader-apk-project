@@ -130,14 +130,14 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `test/native-10-mt5-review-validation-main-sync` | `f4f9f83eda6bf9da5a0878aee0ff33bf059ead60` | 2026-12-08T15:00:20Z; diverged, ahead 1/behind 22; 1 files (+51/-0); preserve pending PR/unique-content review |
 | `test/native-accessibility-components` | `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4` | 2026-12-09T00:21:40Z; diverged, ahead 1/behind 3; 1 files (+65/-0); preserve pending PR/unique-content review |
 | `test/native-trade-validation-ui-20261208` | `c3942ba7261976e8f31661747bfb8d8ca4debff2` | 2026-12-08T11:39:48Z; diverged, ahead 4/behind 41; 2 files (+119/-8); preserve pending PR/unique-content review |
-| `ui/design-system-refresh` | `3533302add58fde8b26303e8a89fbc004e2aee4c` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `ui/five-tab-navigation` | `e785625c6f9ed8da02428b2681aa8c7d0283f7bb` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `ux/ux-00-font-assets` | `8dfced09fc7969b2c1734df9d43004e431000c73` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `ux/ux-00-golden-baselines` | `ee0b4e60d64514e7e0e17fac6126118c4405ab85` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `ux/ux-00-screenshot-baselines` | `77af0f0c91d041b5962df2ea5d99274f0c3d0ef8` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `ux/ux-00-screenshot-baselines-main` | `e2ce1f99a0cd45688b0b356c7bee6816e2985843` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `ux/ux-01-compact-spacing-contract-20261208` | `531113895be7f384cf2e1f68ae254a73998d059e` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `ux/ux-01-semantic-design-system` | `4c10eb9c4f3aeb068d5d1dc6303fe5d997eeb819` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `ui/design-system-refresh` | `3533302add58fde8b26303e8a89fbc004e2aee4c` | 2026-12-05T20:16:28Z; diverged, ahead 20/behind 284; 6 files (+157/-26); preserve pending PR/unique-content review |
+| `ui/five-tab-navigation` | `e785625c6f9ed8da02428b2681aa8c7d0283f7bb` | 2026-12-05T20:18:11Z; diverged, ahead 9/behind 283; 4 files (+51/-7); preserve pending PR/unique-content review |
+| `ux/ux-00-font-assets` | `8dfced09fc7969b2c1734df9d43004e431000c73` | 2026-12-07T15:26:25Z; diverged, ahead 3/behind 102; 3 files (+59/-44); preserve pending PR/unique-content review |
+| `ux/ux-00-golden-baselines` | `ee0b4e60d64514e7e0e17fac6126118c4405ab85` | 2026-12-08T09:19:22Z; diverged, ahead 12/behind 52; 9 files (+454/-42); preserve pending PR/unique-content review |
+| `ux/ux-00-screenshot-baselines` | `77af0f0c91d041b5962df2ea5d99274f0c3d0ef8` | 2026-12-07T15:51:56Z; diverged, ahead 9/behind 101; 18 files (+400/-40); preserve pending PR/unique-content review |
+| `ux/ux-00-screenshot-baselines-main` | `e2ce1f99a0cd45688b0b356c7bee6816e2985843` | 2026-12-07T17:00:26Z; diverged, ahead 15/behind 94; 11 files (+65/-17); preserve pending PR/unique-content review |
+| `ux/ux-01-compact-spacing-contract-20261208` | `531113895be7f384cf2e1f68ae254a73998d059e` | 2026-12-08T14:29:31Z; diverged, ahead 1/behind 24; 1 files (+2/-1); preserve pending PR/unique-content review |
+| `ux/ux-01-semantic-design-system` | `4c10eb9c4f3aeb068d5d1dc6303fe5d997eeb819` | 2026-12-07T16:51:12Z; diverged, ahead 12/behind 95; 10 files (+53/-16); preserve pending PR/unique-content review |
 | `ux/ux-01-semantic-design-system-current` | `b3d58ec3e66cc2175fc81156db6dec335782001b` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `ux/ux-01-semantic-spacing-normalization-20261208` | `378ca8b53a0da6057067a18b10a0946da5d5b53c` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `ux/ux-01-spacing-token-contract-20261208` | `2170f3ae49b60e35e6e75d6ea2e27e4b26f4924a` | Preserve; compare ahead/behind, diff and commit date before any action |
