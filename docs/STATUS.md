@@ -275,7 +275,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 7. هیچ نسخه Release Candidate یا Production تا عبور از Gateهای A–I و ثبت provenance، source SHA و SHA-256 قابل اعلام نیست.
 
 ## Repository continuation — 2026-12-09
-- PR #273 (Onboarding/Settings shared headers), #275 (Backup shared components) and #276 (RTL/font-scale feature inventory correction) are open; do not describe them as merged until exact-head checks pass and GitHub confirms merge.
+- PR #273 (Onboarding/Settings shared headers), #275 (Backup shared components) and #276 (RTL/font-scale feature inventory correction) are merged; their merge SHAs are recorded above. This historical handoff is superseded by the current status section.
 - `docs/FEATURES.md` reflects merged RTL/font-scale regressions #257/#258; full destination coverage, TalkBack and physical-device acceptance remain open.
 - Physical acceptance remains owner/device dependent: Samsung permission lifecycle, MT5 notification capture/redaction, Health Connect, SAF backup/restore, alarms/Doze/reboot, accessibility and performance.
 
@@ -283,7 +283,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 - PR #275 (Backup shared components) squash-merged: `49c210552b36251084bbca4eaa952b74662a10b7`.
 
 - PR #280 squash-merged: `a92c5b72eab2e1ce7ba26779d53b84d7d23de65f`; Today dashboard header now has a stable Compose regression assertion.
-- PR #283 adds a stale (>30-day) USD finance row to the report test and asserts it is excluded; production aggregation logic is unchanged.
+- PR #283/#284 were superseded and closed without merging; their unique changes are not part of main. PR #285 is the active report-period regression.
 
 - PR #282 merged at `e52015b1f5ebb4f705443d5a19736750873ab074`; STATUS/PLAN/ROADMAP were refreshed.
 - PR #285 (`test/reports/trading period filters`) adds coverage for the 7-day filter excluding older closed trades and the All filter restoring full history. Exact-head CI is pending; production behavior is unchanged.
