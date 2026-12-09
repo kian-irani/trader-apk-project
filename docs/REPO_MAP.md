@@ -368,10 +368,28 @@ Source: recursive Git tree API (`truncated=false`), 417 tracked tree entries.
 - `web/workout-ui.js` — Legacy web/PWA (non-runtime); 18641 bytes
 - `web/workouts.js` — Legacy web/PWA (non-runtime); 6778 bytes
 
+## Duplicate-basename and legacy mirror audit
+
+The recursive tree contains 321 tracked blobs and 96 directories. No tracked file exceeds 1 MiB. Git does not track empty directories, so an empty-folder inventory cannot be derived from the committed tree.
+
+| Basename group | Classification | Decision |
+|---|---|---|
+| `backup.js`, `dashboard.js`, `habits.js`, `mt.js`, `planner.js`, `sleep.js`, `workout-store.js`, `workout-ui.js`, `workouts.js` | `app/src/main/assets/`, `tests/` and `web/` contain distinct historical/runtime-independent copies | Frozen Legacy/Regression assets; do not consolidate or delete until NATIVE-14 verifies every reference |
+| `icon.svg`, `manifest.webmanifest`, `sw.js` | `app/src/main/assets/` and `web/` copies are byte-identical by Git blob SHA | Keep until legacy regression retirement; Android excludes app assets through `assets.srcDirs = []` |
+| `index.html` | Native asset mirror, docs-site landing page and web/PWA index are different | Separate roles; docs-site is static documentation only; app/web copies are frozen Legacy |
+| `NotificationListenerAccess.kt` | Different package paths under platform and onboarding | Distinct responsibilities, not duplicate source |
+| `CONTRIBUTING.md` | Root English quick contribution guide and Persian Native developer workflow | Complementary; root now links to docs guide |
+| `build.gradle` | Root Gradle configuration and app module Gradle configuration | Different scopes, not duplicates |
+| `AndroidManifest.xml` | Debug and main variants | Variant-specific, not duplicates |
+| `strings.xml`, `styles.xml` | Persian/English and light/night resource qualifiers | Locale/theme variants, not duplicates |
+| `social-preview.svg` | `assets/social-preview.svg` and `docs/brand/social-preview.svg` differ | `assets/social-preview.svg` is the canonical export source referenced by settings/workflow; retain the docs/brand copy as historical until reviewed |
+
+The current Git tree also contains `app/src/main/assets/` legacy HTML/JS/PWA files. They are **not Native source** and are excluded from the APK by the explicit empty Gradle assets source set. Keep them frozen for regression only until NATIVE-14 completes.
+
 ## Structural findings
 - Root files currently include standard build/legal/readme/config files; no legacy duplicate root Plan/Reading/README-APK/MASTER instructions files appeared in the root listing.
 - `docs/BUILDING.md` and `docs/BUILD_AND_TEST.md` both exist and require a content/link overlap audit.
 - `docs/CONTRIBUTING.md` and root `CONTRIBUTING.md` both exist; root CONTRIBUTING is the GitHub standard entry point and docs version requires overlap/pointer review.
 - `web/` remains in Git but is explicitly non-runtime legacy; no new feature development there.
 - `docs/SYNC_REPORT.md` and `docs/REPO_MAP.md` are created by this Phase 0 inventory change.
-- This map is a path inventory, not yet a full duplicate/orphan/binary-size/reference graph audit; that remains a Phase 0 task.
+- Duplicate basename and binary-size checks are recorded above; no file exceeds 1 MiB. Full orphan/reference-graph review remains open; the canonical local-link workflow passed on PR #223 exact head.
