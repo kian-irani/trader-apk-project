@@ -615,7 +615,7 @@ These main runs all target the exact post-merge SHA `97a654cecc08009ca2d74b2af69
 
 ### Safe preservation
 - Safe cleanup run `48262090587` completed successfully with **0 deleted / 132 preserved**.
-- The live branch API returned 132 refs. The squash-merged source branch `fix/today-loading-empty-state-20261209` remains visible; preserve it until its final tip and diff are recorded and the automated cleanup policy proves it safe. Do not force-delete it based on its merged PR alone.
+- The live branch API returned 132 refs at that earlier run time. The squash-merged source branch `fix/today-loading-empty-state-20261209` remains visible; preserve it until its final tip and diff are recorded and the automated cleanup policy proves it safe. Do not force-delete it based on its merged PR alone.
 - PR #236's documentation branch remains preserved while the PR is open. Other diverged Native/UX branches and the unique Dependabot policy branch remain untouched.
 - Current open issues: #4, #31, #32, #44, #45, #46, #47, #48, #49, #50 and #52. All are Native feature, UX or physical QA acceptance items; CI does not close them.
 
@@ -625,7 +625,7 @@ These main runs all target the exact post-merge SHA `97a654cecc08009ca2d74b2af69
 ## Live reconciliation refresh — after PR #235 (2026-12-09)
 
 **Snapshot main:** 97a654cecc08009ca2d74b2af69d7f99824b27a5  
-**Live counts:** 132 branch refs (including main) · 1 open PR (#236) · 11 open non-PR Issues · 4 releases · 14 workflow files. The existing map records 431 tree entries / 333 blobs; PR #235 modified two existing files and did not add/remove tracked paths.
+**Live counts:** 133 branch refs (including main) · 1 open PR (#236) · 11 open non-PR Issues · 4 releases · 14 workflow files. The existing map records 431 tree entries / 333 blobs; PR #235 modified two existing files and did not add/remove tracked paths.
 
 ### Current PR and exact-main workflow state
 | Item | Verified state | Executed result / decision |
@@ -657,7 +657,7 @@ The 12 refs below were returned by the current GitHub branches API but were not 
 ### Branch hygiene findings and next actions
 - The completed cleanup job proves the workflow did not delete any ref; it does not establish that all merged branches were deleted. delete-merged-topic-branch.yml currently skips a squash-merged branch when its PR head is not an ancestor of main. Add a safe merged-PR exact-head path in a dedicated PR: list closed merged PRs, require same-repository head ref and exact branch.commit.sha == pull.head.sha, require that SHA already appears in this report, still preserve main/protected/open-PR refs, and then delete only that exact ref.
 - Closed-unmerged refs (#227 and #230) remain preserved until their exact content is reviewed, an archive tag can be created and verified, and delete-ref is available. The current GitHub connector has no delete-ref/tag-creation action; local git ls-remote also cannot reach GitHub because DNS is unavailable. Do not infer deletion or rewrite history.
-- Current branch comparison snapshot is intentionally partial: earlier table rows retain the metrics from the earlier main snapshot; 12 newly reconciled refs have current-main metrics above. Refresh all 132 refs after the cleanup workflow is corrected and before declaring Phase 0.1 complete.
+- Current branch comparison snapshot is intentionally partial: earlier table rows retain the metrics from the earlier main snapshot; 13 newly reconciled refs plus two changed non-main tips are recorded above. Refresh all 133 refs after the cleanup workflow is corrected and before declaring Phase 0.1 complete.
 
 
 
