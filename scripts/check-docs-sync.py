@@ -28,7 +28,7 @@ changelog = read("CHANGELOG.md")
 
 # Bilingual READMEs must retain the same heading-level structure.
 heading_levels = lambda text: [len(m.group(1)) for line in text.splitlines()
-                               if (m := re.match(r"^(#{1,6})\\s+", line))]
+                               if (m := re.match(r"^(#{1,6})\s+", line))]
 if heading_levels(readme) != heading_levels(readme_fa):
     errors.append("README.md and README.fa.md heading structures differ")
 
@@ -39,15 +39,15 @@ def milestone_ids(text: str) -> set[str]:
         if not line.startswith("|"):
             continue
         first = line.split("|")[1] if len(line.split("|")) > 1 else ""
-        for match in re.finditer(r"UX-(\\d{2})\\s*[.…]{1,3}\\s*UX-(\\d{2})", first):
+        for match in re.finditer(r"UX-(\d{2})\s*[.…]{1,3}\s*UX-(\d{2})", first):
             start, end = int(match.group(1)), int(match.group(2))
             found.update(f"UX-{n:02d}" for n in range(start, end + 1))
-        found.update(re.findall(r"NATIVE-\\d+(?:\\.\\d+)?", first))
-        found.update(re.findall(r"UX-\\d{2}", first))
+        found.update(re.findall(r"NATIVE-\d+(?:\.\d+)?", first))
+        found.update(re.findall(r"UX-\d{2}", first))
     return found
 
 en_ids, fa_ids, status_ids = milestone_ids(readme), milestone_ids(readme_fa), set(
-    re.findall(r"\\b(?:NATIVE-\\d+(?:\\.\\d+)?|UX-\\d{2})\\b", status)
+    re.findall(r"\b(?:NATIVE-\d+(?:\.\d+)?|UX-\d{2})\b", status)
 )
 if en_ids != fa_ids:
     errors.append(f"README milestone tables differ: en-only={sorted(en_ids-fa_ids)}, fa-only={sorted(fa_ids-en_ids)}")
@@ -56,16 +56,16 @@ if missing:
     errors.append(f"README milestone IDs missing from docs/STATUS.md: {sorted(missing)}")
 
 # VERSION is the canonical default version; build.gradle may override it only via APP_VERSION_NAME.
-version_match = re.search(r"versionName\\(System\\.getenv\\('APP_VERSION_NAME'\\)\\s*\\?:\\s*'([^']+)'", app_gradle)
+version_match = re.search(r"versionName\(System\.getenv\('APP_VERSION_NAME'\)\s*\?:\s*'([^']+)'", app_gradle)
 if not version_match:
     errors.append("could not locate the default app versionName in app/build.gradle")
 elif version_match.group(1) != version:
     errors.append(f"VERSION ({version}) differs from app/build.gradle default versionName ({version_match.group(1)})")
-if not re.search(r"^##\\s+Unreleased\\b", changelog, re.MULTILINE):
+if not re.search(r"^##\s+Unreleased\b", changelog, re.MULTILINE):
     errors.append("CHANGELOG.md must start its change history with an Unreleased section")
 
 # Donation address is a protected value: all public copies must match exactly.
-wallet_pattern = re.compile(r"\\bT[A-Za-z0-9]{33}\\b")
+wallet_pattern = re.compile(r"\bT[A-Za-z0-9]{33}\b")
 wallet_files = ["README.md", "README.fa.md", "docs/community/DONATE.md"]
 wallets = {}
 for path in wallet_files:
@@ -91,9 +91,9 @@ if token and subprocess.run(["gh", "--version"], capture_output=True).returncode
     docs = ["README.md", "README.fa.md", "CHANGELOG.md", "docs/STATUS.md",
             "docs/PLAN.md", "docs/MASTER_ROADMAP.md", "docs/ROADMAP.md",
             "docs/REPO-SETTINGS.md"]
-    corpus = "\\n".join(read(path) for path in docs)
-    pr_numbers = sorted(set(re.findall(r"\\bPR\\s*#(\\d+)\\b", corpus)))
-    shas = sorted(set(re.findall(r"\\b[0-9a-f]{40}\\b", corpus, re.IGNORECASE)))
+    corpus = "\n".join(read(path) for path in docs)
+    pr_numbers = sorted(set(re.findall(r"\bPR\s*#(\d+)\b", corpus)))
+    shas = sorted(set(re.findall(r"\b[0-9a-f]{40}\b", corpus, re.IGNORECASE)))
     for number in pr_numbers:
         result = subprocess.run(["gh", "api", f"repos/{repo}/pulls/{number}"],
                                 cwd=ROOT, env=gh_env, stdout=subprocess.DEVNULL,
@@ -110,8 +110,8 @@ else:
     warnings.append("GitHub PR/SHA existence checks skipped outside authenticated GitHub Actions")
 
 if warnings:
-    print("\\n".join(f"WARNING: {item}" for item in warnings))
+    print("\n".join(f"WARNING: {item}" for item in warnings))
 if errors:
-    print("\\n".join(f"ERROR: {item}" for item in errors))
+    print("\n".join(f"ERROR: {item}" for item in errors))
     sys.exit(1)
 print("Documentation sync passed: bilingual structure, milestone IDs, version, changelog, wallet integrity and local links are consistent.")
