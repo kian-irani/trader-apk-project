@@ -50,14 +50,14 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `docs/reconcile-after-health-connect-idempotency` | `563c5e86a337b22575fe760edb43ed87ffe3a504` | 2026-12-08T16:28:52Z; diverged, ahead 3/behind 18; 3 files (+18/-13); preserve pending PR/unique-content review |
 | `docs/reconcile-after-health-connect-merge` | `de7b37bd54c05787958d3f35da7a854934243c27` | 2026-12-08T16:27:54Z; diverged, ahead 4/behind 19; 3 files (+18/-13); preserve pending PR/unique-content review |
 | `docs/reconcile-after-health-provenance-merge` | `fff238702d274e3ccaad725a381d62288715baff` | 2026-12-08T17:10:09Z; diverged, ahead 10/behind 16; 3 files (+24/-27); preserve pending PR/unique-content review |
-| `docs/reconcile-after-pr209` | `779b9c00a50f527694780611033942d9db5481fe` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/reconcile-after-pr214` | `72d775d61f700983bedd1c766432eb29f56eaf62` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/reconcile-after-pr216` | `fe247926a01afc16a3793b4683046e9816dc2e87` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/reconcile-main-after-pr193` | `2687b0c236e627b0be6a04dc2575819efac07521` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/reconcile-main-after-pr204` | `4a647c4f9b3bd72d170395772c4e3ffdfb470078` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/reconcile-main-after-pr206` | `4ac6cc791917f55db7ddab3c858a85d9a02c4b52` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/reconcile-main-after-pr207` | `1bff3f1322c80e9fe4e7ed3a8bac51f10e1b7537` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/reconcile-main-after-pr209` | `040016a0e2dc8a04cfcd002ad0f9536f8d0a0e4d` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `docs/reconcile-after-pr209` | `779b9c00a50f527694780611033942d9db5481fe` | 2026-12-08T20:05:33Z; diverged, ahead 5/behind 9; 4 files (+27/-15); preserve pending PR/unique-content review |
+| `docs/reconcile-after-pr214` | `72d775d61f700983bedd1c766432eb29f56eaf62` | 2026-12-08T21:31:41Z; diverged, ahead 8/behind 6; 4 files (+59/-28); preserve pending PR/unique-content review |
+| `docs/reconcile-after-pr216` | `fe247926a01afc16a3793b4683046e9816dc2e87` | 2026-12-08T21:56:13Z; diverged, ahead 6/behind 4; 4 files (+41/-26); preserve pending PR/unique-content review |
+| `docs/reconcile-main-after-pr193` | `2687b0c236e627b0be6a04dc2575819efac07521` | 2026-12-08T15:12:15Z; diverged, ahead 8/behind 21; 3 files (+36/-23); preserve pending PR/unique-content review |
+| `docs/reconcile-main-after-pr204` | `4a647c4f9b3bd72d170395772c4e3ffdfb470078` | 2026-12-08T17:26:19Z; diverged, ahead 5/behind 14; 3 files (+33/-33); preserve pending PR/unique-content review |
+| `docs/reconcile-main-after-pr206` | `4ac6cc791917f55db7ddab3c858a85d9a02c4b52` | 2026-12-08T17:54:44Z; diverged, ahead 8/behind 12; 3 files (+40/-29); preserve pending PR/unique-content review |
+| `docs/reconcile-main-after-pr207` | `1bff3f1322c80e9fe4e7ed3a8bac51f10e1b7537` | 2026-12-08T18:45:06Z; diverged, ahead 9/behind 11; 3 files (+26/-24); preserve pending PR/unique-content review |
+| `docs/reconcile-main-after-pr209` | `040016a0e2dc8a04cfcd002ad0f9536f8d0a0e4d` | 2026-12-08T19:05:55Z; diverged, ahead 3/behind 9; 3 files (+20/-18); preserve pending PR/unique-content review |
 | `docs/reconcile-native-status-dec09` | `08387e1859a7549e5a7425eb9ef99ee7c4e5e3cb` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `docs/reconcile-pr191-pr193-ci` | `7283831c78d1c417e8d6b2dbd859e1510d384b78` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `docs/reconcile-pr195-main-a392d6a` | `86d0d1dd0776cd41e9a89faf04ff47c53b990fc8` | Preserve; compare ahead/behind, diff and commit date before any action |
