@@ -1,6 +1,6 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-> آخرین بازبینی: 2026-12-09؛ main جاری `d569e45e8084277903785a03f3f88a9f4a0c1dcf` پس از ادغام PR #237 است؛ PR #237 تست‌های محافظه‌کارانه MT5 را با exact-head CI/CodeQL/Docs/Dependency/Artwork همگی PASS وارد main کرد؛ post-merge CI/CodeQL/cleanup این SHA هنوز در حال اجرا هستند.
+> آخرین بازبینی: 2026-12-09؛ main جاری `d569e45e8084277903785a03f3f88a9f4a0c1dcf` پس از ادغام PR #237 است؛ PR #237 تست‌های محافظه‌کارانه MT5 را با exact-head CI/CodeQL/Docs/Dependency/Artwork همگی PASS وارد main کرد؛ cleanup run `48267979150` موفق شد اما ۰ حذف / ۸۲ حفظ داشت؛ ۱۱ شاخهٔ دقیقاً ادغام‌شده اکنون در `SYNC_REPORT.md` با SHA کامل و اثبات reachability ثبت شده‌اند تا اجرای cleanup بعد از ادغام این مستندات بتواند آن‌ها را با گارد مجدد بررسی کند. Post-merge CI/CodeQL روی SHA جاری هنوز در حال اجرا هستند.
 
 > PRهای وابستگی سازگار #228، #229، #231، #232 و #233 ادغام شده‌اند؛ #230 و #227 بستهٔ بدون ادغام و جایگزین‌شده‌اند. Issueهای #224 و #225 بسته شده‌اند.
 > مخزن: `kian-irani/trader-apk-project` · شاخهٔ اصلی: `main` · مرجع برنامه: [PLAN.md](PLAN.md) · دامنه: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -22,7 +22,7 @@
 - ۱۱ Issue باز فعلی مربوط به پذیرش Native/UX/Device QA هستند؛ تنها PR باز #236 همگام‌سازی مستندات است؛ PRهای #237 و #239 ادغام و PR #238 به‌عنوان نسخه تکراری و ضعیف‌تر بسته شد.
 
 ## Prioritized micro-task backlog
-- [ ] P0.1 — API فهرست ۱۳۵ branch ref را برگرداند و cleanup run `48262090587` با ۰ حذف / ۱۳۲ حفظ موفق شد؛ ۱۳ ref جاافتاده، دو tip غیر-main تغییرکرده و دو شاخهٔ PR تازه ثبت شده‌اند؛ metrics همهٔ ۱۳۵ شاخه نسبت به main جاری هنوز باید به‌طور کامل refresh شود؛ ممیزی branch-level کامل نیست.
+- [ ] P0.1 — inventory زنده اکنون ۸۲ branch ref است. Cleanup run `48267979150` روی main `d569e45e` با ۰ حذف / ۸۲ حفظ موفق شد؛ ۱۱ شاخهٔ exact-head مربوط به PRهای ادغام‌شده با SHA کامل و merge-reachability در `SYNC_REPORT.md` ثبت شدند و منتظر اجرای guarded cleanup پس از merge مستندات‌اند. سایر شاخه‌های diverged/unique باید per-branch review شوند؛ ممیزی branch-level هنوز کامل نیست.
 - [x] P0.2 — Dependency refreshهای سازگار بررسی و ادغام شدند؛ Issue #224 بسته است. #228، #229، #231، #232 و #233 merged؛ #230 و #227 closed-unmerged/superseded؛ #79/#85/#87/#88 closed-incompatible و branch tipها حفظ شده‌اند.
 - [x] P0.3a — وضعیت Issueهای فعال بازبینی شد؛ ۱۱ Issue باز باقی مانده‌اند و dependency/cleanup issueها (#224/#225) بسته شده‌اند. هر Issue Native باز باید milestone و label مناسب داشته باشد؛ انتساب milestone همچنان owner-only است.
 - [ ] P0.3b — ایجاد NATIVE-10..15، UX و DOCS/PHASE 0 milestone و انتساب Issueها؛ این قابلیت از اتصال فعلی قابل انجام نیست و نیازمند مالک است.
