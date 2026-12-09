@@ -81,13 +81,23 @@ class WellnessScreensTest {
     }
 
     @Test
-    fun studyOnlyModuleHidesFitnessTabsAndKeepsFocusAvailable() {
-        render(enabledModules = setOf("planner", "study"))
+    fun studyModuleKeepsFocusAvailableWithoutPlanner() {
+        render(enabledModules = setOf("study"))
 
         composeRule.onNodeWithTag("wellness_tab_focus").assertIsDisplayed()
         assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_workout").fetchSemanticsNodes().size)
         assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_hydration").fetchSemanticsNodes().size)
         assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_nutrition").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun fitnessTabsStayAvailableWithoutPlannerAndDoNotExposeStudy() {
+        render(enabledModules = setOf("fitness"))
+
+        composeRule.onNodeWithTag("wellness_tab_workout").assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_hydration").assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_nutrition").assertIsDisplayed()
+        assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_focus").fetchSemanticsNodes().size)
     }
 
     @Test
