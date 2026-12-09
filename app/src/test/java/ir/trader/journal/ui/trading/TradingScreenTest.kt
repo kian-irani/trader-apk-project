@@ -327,7 +327,7 @@ class TradingScreenTest {
         compose.onNodeWithText("ورود 2,600 • حجم 0.1", substring = true).assertIsDisplayed()
         compose.onNodeWithText("ورود 2,610 • حجم 0.1", substring = true).assertIsDisplayed()
         compose.onNodeWithText("حساب ژورنال: Monta Primary").assertIsDisplayed()
-        compose.onNodeWithText("حساب ژورنال: Monta Secondary").assertIsDisplayed()
+        compose.onNodeWithText("حساب ژورنال: Monta Secondary").performScrollTo().assertIsDisplayed()
         compose.runOnIdle { assertNull(importedTradeId) }
     }
 }
