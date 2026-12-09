@@ -227,8 +227,8 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithTag("settings_module_category_trading")
             .performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithTag("settings_module_planner").assertIsDisplayed()
-        composeRule.onNodeWithTag("settings_module_trading").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_module_planner").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_module_trading").performScrollTo().assertIsDisplayed()
     }
 
     @Test
