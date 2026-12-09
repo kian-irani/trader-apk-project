@@ -174,6 +174,22 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun settingsShowBundledFontAttributionAndLicense() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true),
+                    onSave = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithText(
+            "فونت فارسی: Vazirmatn • فونت لاتین: Inter • مجوز هر دو: SIL Open Font License 1.1",
+        ).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
     fun enablingJournalAutomaticallyEnablesItsTradingPrerequisite() {
         var saved: AppSettings? = null
         composeRule.setContent {
