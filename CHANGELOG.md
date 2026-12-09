@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Direct Legacy ZIP source verification
+
+- Extracted and reviewed the uploaded archive directly: MT5 listener filtering/queue/dedupe, JavaScript event grammar/state machine, all existing parser assertions, WebView bridge, Tehran alarm scheduling and legacy manifest permissions.
+- Recorded the exact gap between Legacy and Native: order operations/types, related tickets, Position Modified old/new SL/TP, explicit zero/removal semantics and deterministic out-of-order replay are not yet implemented in the Native parser/matcher.
+- Confirmed that the ZIP contains three application UI screenshots but no raw MT5 notification screenshots; the Legacy test fixture itself states its strings came from real phone notifications with the account number replaced.
+- No runtime code, permission, schema or dependency changed in this documentation update. WebView/JavaScript, INTERNET, USE_EXACT_ALARM and external price/news fetch remain excluded from Native.
+
 ## Unreleased — Direct legacy ZIP audit and approved Native completion scope
 
 - Extracted and reviewed all relevant ZIP sources: MT5 notification listener/parser/tests, WebView bridge, weekly Tehran alarm scheduler, Manifest, HTML planner and build workflow; archive SHA-256 and file hashes are recorded in `docs/LEGACY-WEBVIEW-ANALYSIS.md`.
