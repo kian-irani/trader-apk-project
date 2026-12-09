@@ -33,6 +33,19 @@ Do not add Flutter, React Native, MT4/MT5 integration or desktop-client topics a
 
 Keep **Issues** enabled under **Settings → General → Features**. The question form links to Discussions and Telegram. The dependency review workflow also expects GitHub dependency graph access for the public repository.
 
+## Workflow history audit
+
+The integration can list workflow definitions and the latest 100 repository-wide runs, but it does not expose a reliable per-workflow `workflow_id` run-history filter in this session. Therefore a complete last-10-runs ledger for each of the 14 workflows is not asserted from partial results.
+
+Owner-only verification:
+
+1. Open the repository **Actions** tab.
+2. Select each workflow from the left-hand workflow list (14 workflows in the 2026-12-09 inventory).
+3. Review its latest 10 runs; record run ID, head SHA, event, conclusion and any retry/cancellation.
+4. For every failure or cancellation, inspect job logs and determine whether it is a code defect, stale head, permissions issue or infrastructure failure.
+5. Update `docs/SYNC_REPORT.md` with the verified run ledger and `docs/STATUS.md` with only the latest verified state.
+6. Verify all workflow permissions are least-privilege, action references are pinned to reviewed major versions, concurrency groups do not cancel required checks unexpectedly, and Gradle caching is bounded.
+
 ## Discussions
 1. Open **Settings → General → Features**.
 2. Enable **Discussions**.
@@ -62,7 +75,7 @@ Owner-only verification:
 
 ## Milestones and issue triage
 
-The live issue inventory contains 11 pre-existing open issues plus the Phase 0 tracking issue. The connector can read and label issues but cannot create milestones in this session.
+The live issue inventory contains 11 pre-existing open issues plus Phase 0 issue #222 and dependency-triage issue #224 (13 open issues total at the latest check). The connector can read and label issues but cannot create milestones in this session.
 
 Owner-only steps:
 
