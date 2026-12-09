@@ -1,12 +1,19 @@
- > آخرین بازبینی: 2026-12-09؛ PRهای #264، #267، #268، #269، #270 و #272 ادغام شده‌اند. آخرین merge ثبت‌شده: `f9fe6a95be546990ba5e3a8cadb5228f2aead31f`.
-> PR #252 (همگام‌سازی STATUS/PLAN/Roadmap و inventory شاخه‌ها) با تمام exact-head checks موفق ادغام شد؛ merge SHA: `af48b4f9b01836dfed975332181516c2d27653b2`؛ PR head: `52394294e02cb25e102010b2700fc7affcadcb2b`.
-> Post-merge Android CI `48305625324` و CodeQL `48305625258` روی main SHA `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` هر دو PASS شدند.
-> Safe cleanup run `48308431941` موفق شد: ۲ شاخه دقیقاً ادغام‌شده (#250 و #251) حذف و ۷۳ شاخه حفظ شدند؛ هیچ شاخه دارای تغییر منحصربه‌فرد حذف نشد.
-> Safe cleanup run `48323053841` روی main SHA `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c` موفق شد اما به‌دلیل قدیمی‌بودن inventory، ۰ شاخه حذف و ۷۹ شاخه حفظ شدند؛ snapshot تازهٔ ۷۹ tip SHA در `SYNC_REPORT.md` ثبت شده تا دور بعد فقط شاخه‌های اثبات‌شدهٔ ادغام‌شده دوباره ارزیابی شوند.
-> پذیرش فیزیکی Android، Health Connect، MT5 notification listener، RTL/TalkBack و Doze همچنان باز است و با CI جایگزین نشده است.
-> جزئیات فازها در [MASTER_ROADMAP.md](MASTER_ROADMAP.md) و تسک‌ها در [PLAN.md](PLAN.md).
+> آخرین بازبینی: 2026-12-09؛ main روی `df5d85db17b6394a7869fd2fcb23868a993ff380` است. PR #287 پس از موفقیت هر ۹ بررسی exact-head ادغام شد؛ PR #285 نیز با تست فیلتر بازه گزارش معاملاتی ادغام شده است.
+> وضعیت مخزن: هیچ PR بازی در آخرین بررسی وجود نداشت. CI روی main SHA پیش از ادغام #287 سبز بود؛ بررسی پس از ادغام #287 باید جداگانه روی SHA جدید ارزیابی شود.
+> آخرین تغییرات ثبت‌شده: #273 (Onboarding/Settings)، #275 (Backup)، #276 (مستندات)، #277 (Trading/Reports)، #278 (Life)، #279 (Planner)، #280 (Today)، #285 (گزارش بازه‌ای)، #287 (handoff docs).
+> انتشار عمومی/RC کامل مجاز نیست: Device QA واقعی، مجوزها و چرخه‌عمر Android، Health Connect، MT5 روی دستگاه، SAF restore، RTL/TalkBack و Doze هنوز Gateهای باز هستند.
+> این خلاصه وضعیت جاری است؛ snapshotهای قدیمی‌تر پایین‌تر در فایل صرفاً سابقه‌اند و نباید به‌عنوان وضعیت فعلی تفسیر شوند.
 
-## Current real state
+## Current real state — 2026-12-09
+- PR #285 merged at `905f8d82515d60044a2c76f58075f6b25686a152`; its Compose regression verifies the 7-day filter and All-history behavior without changing production calculations.
+- PR #287 merged at `df5d85db17b6394a7869fd2fcb23868a993ff380`; all nine exact-head checks passed before merge.
+- Latest open-PR inventory was empty. Recheck GitHub before any future branch cleanup or release action.
+- UI consolidation PRs #273 and #275–#280 are merged; their source-level changes do not replace full-screen visual/accessibility/device acceptance.
+- MT5 notification capture, Health Connect sleep reading, and encrypted full-app backup/restore have implementation and automated tests, but provider/device-level permission, lifecycle, interruption, privacy and recovery acceptance remains open.
+- Release blockers remain: Android permission grant/revoke/resume, alarms/Doze/reboot/timezone, real MT5 notification payload and privacy review, Health Connect provider behavior, SAF backup/restore and corruption recovery, RTL/TalkBack/font-scale/touch-target/performance, and install/upgrade smoke on the Galaxy A53.
+
+## Historical snapshot (superseded by the current state above)
+
 - PR #264 کارت‌های خلاصه گزارش‌های معاملاتی را اضافه کرد؛ CI و CodeQL روی exact head `7e47620de485804ac0ba4780f423f6d0851ecc43` PASS؛ merge SHA `5afeb776c95e33775fd20b84109626fc3295f7c4`.
 - PR #267 اجزای Design System را در صفحات Personal اعمال کرد؛ merge SHA `cf9a91b3c49ed45d83d6fae6043c26e7ae900a51`.
 - PR #268 هدرها و پیام‌های وضعیت Life و Wellness را با اجزای مشترک همسان کرد؛ merge SHA `72eacb6b8e4f325d8ac76a5bfae29189be0d5e1b`.
