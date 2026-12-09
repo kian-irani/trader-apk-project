@@ -2,6 +2,8 @@
 
 ## Unreleased — MT5 close eligibility and shared accessibility regressions
 
+- Merged PR #237 (`d569e45e8084277903785a03f3f88a9f4a0c1dcf`): reject grouped/multiline and ambiguous numeric MT5 notification payloads; retain all eligible same-symbol close candidates and require explicit user selection. Added parser and Compose regression coverage; exact-head Android CI, CodeQL, docs, dependency review and artwork checks passed. No broker commands or automatic position matching were introduced.
+
 - Merged PR #239 (`41531f82b5e9e0d850c722bfb1c42b564686cdc4`): branch cleanup recognizes squash-merged refs only with exact recorded tip SHA, same-repository merged PR to main, reachable merge commit, no open PR/protected/main reference and an immediate pre-delete recheck. Node regression tests cover fail-closed cases. Post-merge cleanup run `48265932429` deleted 53 and preserved 82; the 82 surviving refs still require review. Repository hygiene only; no runtime feature change.
 
 - Merged compatible dependency refreshes: PR #228 (`actions/dependency-review-action@v5`), #229 (`actions/setup-go@v7`), #231 (Robolectric `4.18.1`), #232 (`actions/github-script@v9`) and #233 (`actions/setup-java@v6` across eight workflows). Coordinated Gradle/AGP/Kotlin/SDK upgrades remain deferred pending a compatibility matrix.
