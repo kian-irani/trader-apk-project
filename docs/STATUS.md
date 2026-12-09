@@ -9,15 +9,16 @@
 
 ## Current real state
 - Main: `d45da8339194c632151c4142b7bac553399f95f6` (PR #221 merged; merge commit recorded in docs/SYNC_REPORT.md).
-- Open pull requests: 8; open issues excluding PRs: 12; branch refs: 127; tags: 4; releases: 4; workflows: 14.
+- Open pull requests: 8; open issues excluding PRs: 13; branch refs: 127; tags: 4; releases: 4; workflows: 14.
 - Native stack remains Kotlin/Jetpack Compose/Room/DataStore; WebView/HTML/JS is frozen Legacy and excluded from Android runtime.
 - Main post-merge checks on `d45da8339194c632151c4142b7bac553399f95f6` passed: CI `48198920946`, CodeQL `48198920956`, documentation links `48198920902`, safe cleanup `48198920973`.
 - PR #223 is open from `chore/phase0-repository-sync`; exact-head validation is pending.
+- Issue #224 tracks the remaining seven Dependabot PRs (#78, #80–#84, #86); each open PR now links to #224 and has the `dependencies` label.
 - The current native product milestones NATIVE-10..12 are implemented with physical QA/correctness acceptance open; NATIVE-13..15 and UX acceptance remain incomplete as detailed below.
 
 ## Prioritized micro-task backlog
 - [x] P0.1 — Complete baseline inventory for all 127 branches: tip SHA, last-commit date, ahead/behind, aggregate diff stats and preserve/keep decision recorded in `docs/SYNC_REPORT.md`. The temporary Phase 0 branch is retained; its final SHA will be recorded after merge.
-- [ ] P0.2 — Audit open PRs #78–#88 (Dependabot) against current main, exact-head CI and toolchain compatibility; no automatic merge.
+- [ ] P0.2 — Audit open PRs #78, #80–#84 and #86 via Issue #224: refresh against current main, rerun exact-head CI and review toolchain compatibility; no automatic merge.
 - [ ] P0.3 — Verify all open issues, linked PRs, labels and milestones; close only proven duplicates/obsolete records.
 - [ ] P0.4 — Verify all workflow definitions, last ten runs, Pages deployments, CodeQL/Dependabot alerts and branch rulesets.
 - [ ] P0.5 — Complete file duplicate/orphan/link/binary audit; reconcile BUILDING vs BUILD_AND_TEST and root/docs CONTRIBUTING.
@@ -60,7 +61,7 @@
 - Native physical-device QA remains open; CI is not device QA.
 
 ## Session log
-- 2026-12-09 — Merged PR #221; created Issue #222 and PR #223; inventoried 127 branches, PRs, issues, tags, releases, 14 workflows and 417 tree entries; populated all branch compare/date rows; compared all 11 open Dependabot PRs; closed incompatible PRs #79/#85/#87/#88 with their branch SHAs preserved; added SHA-gated cleanup, CODEOWNERS, PR checklist and docs-sync CI guard; main post-merge CI/CodeQL/docs/safe-cleanup passed; next: validate PR #223 exact head.
+- 2026-12-09 — Merged PR #221; created Issues #222/#224 and PR #223; linked all seven remaining Dependabot PRs to #224; inventoried 127 branches, PRs, issues, tags, releases, 14 workflows and 417 tree entries; populated all branch compare/date rows; compared all 11 open Dependabot PRs; closed incompatible PRs #79/#85/#87/#88 with their branch SHAs preserved; added SHA-gated cleanup, CODEOWNERS, PR checklist and docs-sync CI guard; main post-merge CI/CodeQL/docs/safe-cleanup passed; next: validate PR #223 exact head.
 
 ## خلاصه اجرایی
 
