@@ -150,6 +150,12 @@
   - Validation: تست mismatch که معامله و رویداد pending را بدون تغییر نگه می‌دارد؛ تست تطبیق مثبت same-account؛ تست migration از نسخه ۱ تا ۷؛ round-trip بکاپ و decode بکاپ legacy. تمام Checkهای exact-head PR #214 روی SHA `442fb555e5aae42cbd7786d7892b1b388001ea57` موفق و PR با merge SHA `cbfd63f9b88771c0c2268176602324200d351fff` ادغام شد.
   - محدودیت: این کار auto-matching تیکت/پوزیشن یا partial-close accounting را پیاده‌سازی نمی‌کند. معامله دستی/قدیمی account-bound نیست و تأیید کاربر همچنان ضروری است؛ Device QA واقعی باز است.
 
+- [x] **NATIVE-10.8 — هم‌راستاسازی UI واردسازی MT5 با نوع رویداد**
+  - Scope: UI نباید برای اعلان ORDER عملیاتی را پیشنهاد کند که Repository عمداً رد می‌کند.
+  - نتیجه: PR #216 دکمه‌های «ثبت معامله باز» و «ثبت خروج» را فقط برای `DEAL` نمایش می‌دهد؛ `ORDER` همچنان قابل اصلاح، بررسی و حذف است و هیچ مسیر ثبت ژورنال از UI دریافت نمی‌کند.
+  - Validation: تست Compose حالت مثبت DEAL (هر دو دکمه موجود) و حالت منفی ORDER (هر دو دکمه غایب، edit/review/delete موجود)؛ exact-head checks روی SHA `93d6cf6db98b7da5f0b7e6a06261146a8a5fe38a` همگی موفق؛ PR با merge SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` ادغام شد. Post-merge Android CI و هر دو CodeQL نیز روی main موفق‌اند.
+  - محدودیت: تست Compose جایگزین Device QA برای اعلان واقعی، دسترس‌پذیری، فونت بزرگ و گردش کامل کاربر نیست.
+
 - [ ] **NATIVE-10.9 — هم‌راستاسازی کامل انتخاب Close در UI با eligibility Repository**
   - Scope: فهرست انتخاب معامله برای رویداد Close باید دقیقاً با guardهای import سازگار باشد؛ هیچ گزینه‌ای که Repository رد می‌کند نباید به کاربر پیشنهاد شود.
   - پیاده‌سازی در PR #219: فقط DEAL، account ticket عددی معتبر، قیمت/حجم finite و مثبت، معامله باز بدون exit price و closedAt، تطبیق نماد و حساب، تطبیق full-volume با tolerance مشترک، و timestamp رویداد پس از زمان بازشدن معامله. رکورد دستی/قدیمی بدون account binding فقط با انتخاب صریح کاربر باقی می‌ماند؛ حساب منبع و reference ticket در Dialog نمایش داده می‌شود.
@@ -157,13 +163,6 @@
   - وضعیت: PR #219 باز؛ head فعلی `93c8ac2ceb529046d408788cc97513b4e6972692`. تست Compose اولیه در PR run `48194735745` شکست داشت؛ بررسی نشان داد assertion از merged tree استفاده می‌کرد، در حالی‌که tag داخل Dialog در unmerged tree است. assertion اصلاح شد؛ CI جدید `48195397179` و CodeQL جدید `48195397305` در حال اجرا هستند. فقط پس از PASS تمام Checkهای exact-head و post-merge CI روی main می‌توان این تسک را [x] کرد.
   - فایل‌ها: `Mt5NotificationImportRepository.kt`, `TradingScreens.kt`, تست‌های Repository و Compose.
   - محدودیت: partial close و auto-match بر اساس position ticket هنوز پیاده‌سازی نشده‌اند؛ partial close باید Pending بماند.
-  
-- [x] **NATIVE-10.8 — هم‌راستاسازی UI واردسازی MT5 با نوع رویداد**
-  - Scope: UI نباید برای اعلان ORDER عملیاتی را پیشنهاد کند که Repository عمداً رد می‌کند.
-  - نتیجه: PR #216 دکمه‌های «ثبت معامله باز» و «ثبت خروج» را فقط برای `DEAL` نمایش می‌دهد؛ `ORDER` همچنان قابل اصلاح، بررسی و حذف است و هیچ مسیر ثبت ژورنال از UI دریافت نمی‌کند.
-  - Validation: تست Compose حالت مثبت DEAL (هر دو دکمه موجود) و حالت منفی ORDER (هر دو دکمه غایب، edit/review/delete موجود)؛ exact-head checks روی SHA `93d6cf6db98b7da5f0b7e6a06261146a8a5fe38a` همگی موفق؛ PR با merge SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` ادغام شد. Post-merge Android CI و هر دو CodeQL نیز روی main موفق‌اند.
-  - محدودیت: تست Compose جایگزین Device QA برای اعلان واقعی، دسترس‌پذیری، فونت بزرگ و گردش کامل کاربر نیست.
-
 - [ ] **NATIVE-10.5 — MT5 listener lifecycle روی گوشی واقعی**
   - تست: اعطای Android Notification Access، فعال‌سازی رضایت داخل برنامه، دریافت اعلان MT5، لغو هر Gate به‌صورت مستقل، Force-stop/Restart و تأیید عدم Capture پس از خاموش‌شدن هر Gate.
   - پذیرش: فقط بسته‌های MetaTrader مجاز؛ هیچ متن خام/اطلاعات حساس در Log یا Artifact؛ dedupe و retention محدود؛ رویداد مبهم فقط در صف بررسی؛ هیچ معامله بدون تأیید کاربر ساخته نشود.
