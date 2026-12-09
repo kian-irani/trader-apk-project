@@ -14,7 +14,7 @@
 - Latest published Native preview: `v0.7.0-preview.2` — unsigned Debug APK, Wellness-only, source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`, workflow `47782662244`, APK SHA-256 `52e33ab771509de463b76cadb2e3ed4695cd0aa33d9c0410a29cdd23ea042185`. This is a limited test preview, not production-signed, not Play Store, and does not imply physical-device QA.
 - `v0.7.0-preview.1` and `v0.26.0-preview.1/.2` are historical Hybrid/WebView/PWA previews; release notes need owner-side legacy labels and one version-heading correction.
 - Main post-merge checks on `d45da8339194c632151c4142b7bac553399f95f6` passed: CI `48198920946`, CodeQL `48198920956`, documentation links `48198920902`, safe cleanup `48198920973`.
-- PR #223 is open from `chore/phase0-repository-sync`; exact-head CI, CodeQL, Docs Sync, link check, dependency review, Web validation and artwork checks all PASS on `f3f0f50bf1bc097e550d018bfd5cb0ef73ae309c`.
+- PR #223 is open from `chore/phase0-repository-sync`; previous head `f3f0f50bf1bc097e550d018bfd5cb0ef73ae309c` passed all required workflows. The latest documentation-evidence commits changed the head; fresh exact-head validation is pending.
 - Issue #224 tracks the remaining seven Dependabot PRs (#78, #80–#84, #86); each open PR now links to #224 and has the `dependencies` label.
 - The current native product milestones NATIVE-10..12 are implemented with physical QA/correctness acceptance open; NATIVE-13..15 and UX acceptance remain incomplete as detailed below.
 
@@ -178,7 +178,7 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 ### PRهای باز
 
-- [#223](https://github.com/kian-irani/trader-apk-project/pull/223) — Phase 0 inventory, docs-sync guard and branch cleanup SHA gate; all six exact-head workflows PASS on `f3f0f50bf1bc097e550d018bfd5cb0ef73ae309c`.
+- [#223](https://github.com/kian-irani/trader-apk-project/pull/223) — Phase 0 inventory, docs-sync guard and branch cleanup SHA gate; previous head `f3f0f50b` passed all six workflows; current head requires rerun after status/report evidence updates.
 - ۷ PR باز Dependabot (#78، #80–#84 و #86) همگی به Issue #224 متصل‌اند؛ باید روی main فعلی refresh و exact-head CI شوند.
 - PRهای #79، #85، #87 و #88 بسته شدند: #79 به‌دلیل نیاز Navigation 2.10.2/Lifecycle 2.11 به AGP 9.1 و SDK 37؛ #85/#87/#88 به‌دلیل ارتقای Toolchain ناسازگار به‌صورت مستقل. SHA شاخه‌ها در SYNC_REPORT حفظ شده است.
 - PR #202 برای غیرفعال‌کردن Dependabot بسته شد؛ شاخه `chore/disable-dependabot-automation` با SHA `0a62809a0d67155c60f7ba17eebd6de961c38c07` یک Commit جلوتر/۱۷ عقب‌تر و دارای diff حذف `.github/dependabot.yml` است؛ تا تصمیم مالک حفظ می‌شود.
@@ -227,6 +227,6 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 ## نقطه ادامه
 1. Main جاری `d45da8339194c632151c4142b7bac553399f95f6` و post-merge CI/CodeQL/docs/safe-cleanup همگی PASS هستند.
-2. PR #223 تمام exact-head checks را PASS کرده است؛ اکنون آن را squash-merge کن، سپس post-merge main CI/CodeQL و branch cleanup را بررسی کن.
+2. PR #223 را روی آخرین SHA دوباره اعتبارسنجی کن؛ پس از سبزشدن همه checks آن را squash-merge کن، سپس post-merge main CI/CodeQL و branch cleanup را بررسی کن.
 3. پس از ادغام، ثبت SHA نهایی شاخه و نتیجه cleanup؛ سپس Issue #224 و هفت Dependabot PR با refresh روی main جاری.
 4. تکمیل Phase 0.3–0.7 و owner-only steps؛ تا تکمیل Phase 0 کار Feature جدید شروع نشود.
