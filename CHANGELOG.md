@@ -5,6 +5,7 @@
 - Merged PR #221 (`d45da8339194c632151c4142b7bac553399f95f6`): reconciled README, roadmap, execution plan and status after PRs #219/#220; Phase 0 inventory and current Native acceptance gates remain active.
 - Added Phase 0 repository inventory (`docs/SYNC_REPORT.md`), full tracked-file map, SHA-gated branch cleanup, bilingual milestone/status synchronization, wallet-integrity guard and docs-sync CI validation; repaired static-site assets and legacy web icon references.
 - Merged PR #223 as `8342b57e420c55077088baf0f1cccffacd81d55b`: completed the 125-branch baseline inventory, refreshed the 333-file repository map, added explicit permissions/concurrency to all 14 workflows, and verified main CI/CodeQL/docs/Web/Pages/cleanup.
+- Merged PR #80 as `02ddb492b5944fd80471fd7322352ee1fd568543`: upgraded `actions/setup-python` to v7 across the four affected workflows; exact-head CI, CodeQL, documentation, Web, dependency and artwork checks passed.
 
 - Merged PR #219 (`32938b8938373530016a21cea237380b87365cca`): align the Native MT5 Close candidate list with repository eligibility guards for DEAL events, valid account/price/volume, exact account and symbol, full-volume matching, open-trade state and event chronology.
 - Extracted close-candidate eligibility into a deterministic domain policy used by the UI; added policy matrix tests and a Room regression preventing a second close when an exit price exists without a close timestamp.
