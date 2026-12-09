@@ -9,8 +9,8 @@
 
 ## Unreleased — Direct legacy ZIP audit and approved Native completion scope
 
-- Extracted and reviewed all relevant ZIP sources: MT5 notification listener/parser/tests, WebView bridge, weekly Tehran alarm scheduler, Manifest, HTML planner and build workflow; archive SHA-256 and file hashes are recorded in `docs/LEGACY-WEBVIEW-ANALYSIS.md`.
-- Executed the existing Node parser suite; all existing assertions passed. Recorded uncovered risks: profit-based DEAL classification, heuristic close matching without authoritative order-ticket matching, null/zero SL/TP ambiguity, per-batch-only ordering, raw notification persistence and incomplete event history.
+- Extracted and reviewed all relevant ZIP sources: MT5 notification listener/parser/tests, WebView bridge, weekly Tehran alarm scheduler, Manifest, HTML planner and build workflow; archive inventory was reviewed without adding SHA/file bookkeeping to living docs.
+- Executed the extracted Legacy Node parser suite; all 19 printed assertions passed. Recorded uncovered risks: profit-based DEAL classification, heuristic close matching without authoritative order-ticket matching, null/zero SL/TP ambiguity, per-batch-only ordering, raw notification persistence and incomplete event history.
 - Added granular MT5 parser/matcher/privacy and Planner DST/reminder lifecycle microtasks. Legacy WebView, raw notification storage, INTERNET-dependent quote retrieval and PWA behavior remain excluded from Native.
 
 ## Unreleased — Post-PR #252 repository sync
