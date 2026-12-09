@@ -286,7 +286,6 @@ class PlannerScreensTest {
 
     @Test
     fun todayDashboardShowsActualDailyProgress() {
-        composeRule.onNodeWithTag("today_screen_header").assertIsDisplayed()
         val task = sampleTask()
         composeRule.setContent {
             TraderJournalTheme {
@@ -300,6 +299,7 @@ class PlannerScreensTest {
                 )
             }
         }
+        composeRule.onNodeWithTag("today_screen_header").assertIsDisplayed()
         composeRule.onNodeWithText("1 از 1 فعالیت انجام شده").fetchSemanticsNode()
         composeRule.onNodeWithTag("today_progress").fetchSemanticsNode()
         composeRule.onNodeWithText("مطالعه").fetchSemanticsNode()
