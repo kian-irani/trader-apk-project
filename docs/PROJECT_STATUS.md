@@ -1,7 +1,11 @@
-# Project status — legacy compatibility pointer
+# Project Status — مسیر سازگاری
 
-This historical path is retained only so older links do not break.
+> این فایل برای سازگاری لینک‌های قدیمی نگهداری می‌شود و سند وضعیت مستقلی نیست.
 
-**The only authoritative current status is [docs/STATUS.md](STATUS.md).**
+**وضعیت جاری و موانع پذیرش:** [STATUS.md](STATUS.md)
 
-Do not add status snapshots or duplicate milestone tables here. Update [the execution plan](PLAN.md) for task progress and [the master roadmap](MASTER_ROADMAP.md) for milestone scope. Historical snapshots remain in dated audit records and must not override current source, tests or exact-head GitHub Actions.
+**رودمپ رسمی:** [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
+
+**ریزتسک‌های اجرایی:** [PLAN.md](PLAN.md)
+
+برای جلوگیری از اختلاف وضعیت، هرگونه تغییر وضعیت فقط در `STATUS.md` انجام می‌شود.
