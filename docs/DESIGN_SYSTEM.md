@@ -38,7 +38,7 @@
 
 - فارسی از Vazirmatn و محتوای صریحاً لاتین/عددی از Inter استفاده می‌کند؛ هر دو فونت به‌صورت محلی bundle شده و تحت SIL OFL 1.1 هستند. attribution داخل برنامه هنوز یک پذیرش باز UX-01 است.
 - وزن/اندازه متن از Material 3 typography roles پیروی کند؛ اندازه‌های محلی و Hardcoded تا حد ممکن حذف شوند.
-- 1.0x، 1.3x و 1.8x font scale بررسی شود.
+- 1.0x، 1.3x و 1.8x font scale بررسی شود. تست خودکار 1.3x برای Today و Trading در PR #257 اضافه شده است؛ این پوشش به معنی تأیید سایر مقصدها یا QA روی دستگاه واقعی نیست.
 - اعداد و واحدهای مالی LTR؛ متن پیرامونی فارسی RTL؛ از bidi isolation/semantic formatting متناسب استفاده شود.
 - تاریخ و زمان با timezone انتخاب‌شده کاربر نمایش داده شوند؛ زمان بروکر مستقل از timezone دستگاه بماند.
 
@@ -77,7 +77,7 @@
 |---|---|
 | Direction | Persian RTL، English LTR و متن مختلط |
 | Financial values | قیمت/نماد/P&L/درصد/کد ارز با LTR پایدار |
-| Font scale | 1.0x، 1.3x، 1.8x |
+| Font scale | 1.0x، 1.3x، 1.8x؛ تست خودکار 1.3x برای Today و Trading در PR #257، سایر مقصدها و بررسی 1.0x/1.8x همچنان در ماتریس پذیرش باقی‌اند |
 | TalkBack | ترتیب focus، label، role، state و action |
 | Touch target | هدف حداقل 48dp؛ استثناها مستند شوند |
 | Contrast | متن و وضعیت‌ها در Light/Dark/AMOLED؛ تست خودکار WCAG AA برای جفت‌های اصلی |
