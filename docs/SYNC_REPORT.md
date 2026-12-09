@@ -34,14 +34,14 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `dependabot/gradle/gradle-wrapper-9.9.3` | `9d934bd181cd0b420ab59a40b79a7f58f1d1b5e8` | 2026-12-07T13:54:37Z; diverged, ahead 1/behind 104; 4 files (+58/-43); preserve pending PR/unique-content review |
 | `dependabot/gradle/org.jetbrains.kotlin.android-2.5.0` | `a757a774555d76004afca26c4b71ce760fe262dc` | 2026-12-07T13:56:57Z; diverged, ahead 1/behind 104; 1 files (+1/-1); preserve pending PR/unique-content review |
 | `dependabot/gradle/org.robolectric-robolectric-4.18.1` | `194e47a9d57222ac4c17d265249a9908d10e6c3a` | 2026-12-07T16:19:22Z; diverged, ahead 1/behind 99; 1 files (+1/-1); preserve pending PR/unique-content review |
-| `docs/live-status-after-186-20261208` | `6e093a94492362cd0f72c446c848283faa629c3d` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/live-status-reconciliation-2026-12-07` | `e17383ee8861e60e7ac63949c488a3542dfc8f13` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/live-status-reconciliation-20261208` | `1f1d3ac88c905e3a0a64c32cca5dd66ed767abbb` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/native14-runtime-and-qa-status` | `64e0913c91758129e78e76943465d46e2385aba2` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/native-11-backup-navigation-status` | `2cbda3ed037666060947bb31a8d40d852b6f7f25` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/native-11-recovery-status-main` | `bc883885cac416094cb6f078cd314edcfb4aab7d` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/native-android-product-reset` | `8c215c4605d7bfe0b9d2bb0c1af485e51918e5c1` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/native-plan-roadmap-reconciliation-2026-12-08` | `860796e006d293c7f57e42a76e057d15d4b53c49` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `docs/live-status-after-186-20261208` | `6e093a94492362cd0f72c446c848283faa629c3d` | 2026-12-08T14:23:22Z; diverged, ahead 5/behind 27; 4 files (+13/-10); preserve pending PR/unique-content review |
+| `docs/live-status-reconciliation-2026-12-07` | `e17383ee8861e60e7ac63949c488a3542dfc8f13` | 2026-12-07T18:34:45Z; diverged, ahead 3/behind 90; 3 files (+89/-6); preserve pending PR/unique-content review |
+| `docs/live-status-reconciliation-20261208` | `1f1d3ac88c905e3a0a64c32cca5dd66ed767abbb` | 2026-12-08T13:33:04Z; diverged, ahead 7/behind 37; 4 files (+142/-144); preserve pending PR/unique-content review |
+| `docs/native14-runtime-and-qa-status` | `64e0913c91758129e78e76943465d46e2385aba2` | 2026-12-08T07:06:34Z; diverged, ahead 15/behind 60; 9 files (+78/-66); preserve pending PR/unique-content review |
+| `docs/native-11-backup-navigation-status` | `2cbda3ed037666060947bb31a8d40d852b6f7f25` | 2026-12-08T06:40:55Z; diverged, ahead 16/behind 64; 5 files (+55/-20); preserve pending PR/unique-content review |
+| `docs/native-11-recovery-status-main` | `bc883885cac416094cb6f078cd314edcfb4aab7d` | 2026-12-08T06:53:55Z; diverged, ahead 17/behind 63; 7 files (+39/-38); preserve pending PR/unique-content review |
+| `docs/native-android-product-reset` | `8c215c4605d7bfe0b9d2bb0c1af485e51918e5c1` | 2026-12-06T14:40:03Z; diverged, ahead 25/behind 126; 14 files (+593/-253); preserve pending PR/unique-content review |
+| `docs/native-plan-roadmap-reconciliation-2026-12-08` | `860796e006d293c7f57e42a76e057d15d4b53c49` | 2026-12-08T11:36:16Z; diverged, ahead 61/behind 42; 32 files (+1303/-3313); preserve pending PR/unique-content review |
 | `docs/pages-deployment-evidence` | `fdd2a1d2d9d8af50ac579ddaa6bc2e62830c7a5d` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `docs/phase-07-release-evidence` | `ceea066b1b4e828f7909a7d921719e4ff43a09b3` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `docs/phase-26-finalize-handoff` | `2f2beb942bb5a4d7509a6a26fc5238d3a9ce32fb` | Preserve; compare ahead/behind, diff and commit date before any action |
