@@ -10,7 +10,7 @@
 - PR #171 تست رگرسیون RTL و Font Scale بزرگ برای Today/Planner را اضافه کرده است.
 - مهاجرت تمام Feature screenها به توکن‌های مشترک و بازبینی بصری سراسری هنوز کامل نیست.
 - PR #178 تست Trading RTL/Font Scale را اصلاح و با CI موفق ادغام کرده است؛ این تست خودکار، جایگزین QA گوشی واقعی نیست.
-- فایل‌های Vazirmatn Regular/Medium/SemiBold/Bold و Inter Variable در `app/src/main/res/font/` bundle شده‌اند؛ `TraderTypography` و `TraderLatinFontFamily` آن‌ها را مصرف/ارائه می‌کنند. متن کامل SIL OFL 1.1 برای هر دو خانواده در `docs/licenses/` و فهرست منابع در `docs/FONTS.md` موجود است. **Attribution قابل مشاهده داخل برنامه هنوز پیاده‌سازی نشده** و باید به UX-01/Settings-About اضافه شود؛ بنابراین Typography از نظر asset/license آماده است اما پذیرش attribution کامل نیست.
+- فایل‌های Vazirmatn Regular/Medium/SemiBold/Bold و Inter Variable در `app/src/main/res/font/` bundle شده‌اند؛ `TraderTypography` و `TraderLatinFontFamily` آن‌ها را مصرف/ارائه می‌کنند. متن کامل SIL OFL 1.1 برای هر دو خانواده در `docs/licenses/` و فهرست منابع در `docs/FONTS.md` موجود است. انتساب فونت‌ها و مجوز SIL OFL 1.1 در صفحه Settings به کاربر نمایش داده می‌شود؛ رگرسیون Compose این نمایش در PR #234 به‌صورت خودکار آزموده شد. مهاجرت همهٔ Feature screenها به semantic tokens و بازبینی بصری سراسری همچنان باز است.
 
 ## اصول طراحی
 
@@ -36,7 +36,7 @@
 
 ## Typography و Locale
 
-- فارسی از Vazirmatn و محتوای صریحاً لاتین/عددی از Inter استفاده می‌کند؛ هر دو فونت به‌صورت محلی bundle شده و تحت SIL OFL 1.1 هستند. attribution داخل برنامه هنوز یک پذیرش باز UX-01 است.
+- فارسی از Vazirmatn و محتوای صریحاً لاتین/عددی از Inter استفاده می‌کند؛ هر دو فونت به‌صورت محلی bundle شده و تحت SIL OFL 1.1 هستند. انتساب قابل مشاهده و مجوز هر دو خانواده در Settings نمایش داده می‌شود و تست Compose مربوط به آن در PR #234 ادغام شده است؛ پذیرش UX-01 برای یکپارچگی tokens و بازبینی سراسری هنوز باز است.
 - وزن/اندازه متن از Material 3 typography roles پیروی کند؛ اندازه‌های محلی و Hardcoded تا حد ممکن حذف شوند.
 - 1.0x، 1.3x و 1.8x font scale بررسی شود.
 - اعداد و واحدهای مالی LTR؛ متن پیرامونی فارسی RTL؛ از bidi isolation/semantic formatting متناسب استفاده شود.
