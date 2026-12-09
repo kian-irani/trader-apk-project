@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-10؛ محدوده مصوب P0 تا P4 و تحلیل مستقیم ZIP در بخش‌های ۴ و ۴A ثبت شده‌اند. وضعیت هر قابلیت تا زمان پیاده‌سازی و CI دقیقاً Planned/Partial باقی می‌ماند.
+> آخرین بازبینی: 2026-12-10؛ ممیزی مستقیم ZIP کامل شد؛ ریزتسک‌های استخراج/بررسی سورس Legacy بسته و گپ‌های اثبات‌شده MT5 و Reminder به backlog افزوده شدند. قابلیت‌های Runtime جدید همچنان Planned هستند.
 > مرجع وضعیت و موانع انتشار: [STATUS.md](STATUS.md)؛ معیارهای خروج فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md).
 
 ## 0. وضعیت اجرایی جاری
@@ -226,7 +226,7 @@
 - [ ] **QA-17.2 — issue closure**: نقص دستگاهی با مدل گوشی، Android version، steps، expected/actual و log redacted ثبت شود؛ تا رفع، RC blocked.
 
 ### ترتیب PR و قواعد merge
-1. SCOPE-02/03 و سند Legacy audit؛ هیچ Runtime تغییر نکند.
+1. SCOPE-02.1–02.5 و SCOPE-02.7 ممیزی شده‌اند؛ ابتدا fixtureهای مستقل SCOPE-02.6 و regression gaps بخش 7 تکمیل شوند؛ هیچ Runtime Legacy منتقل نشود.
 2. MT5 parser/model tests؛ سپس matcher/review/history؛ migration فقط در صورت ضرورت.
 3. Planner data/template catalog؛ سپس generator/preview؛ سپس safe regeneration/reminders.
 4. Welcome/onboarding flow؛ سپس typed Settings/Permission Center.
