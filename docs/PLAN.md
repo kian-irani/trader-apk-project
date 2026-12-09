@@ -92,7 +92,8 @@
   - پذیرش: همه صفحه‌های اصلی و حالت‌های Empty/Loading/Error/Disabled بررسی شوند؛ Screenshotها از Compose واقعی باشند؛ Baseline فقط پس از بازبینی تغییر مورد انتظار ثبت شود؛ Roborazzi روی head نهایی سبز باشد.
 
 - [ ] **UX-01 — تکمیل Design System**
-  - پذیرش: Light/Dark/AMOLED، typography فارسی/لاتین، Vazirmatn/Inter، spacing/shape/motion، contrast و component gallery در همه صفحه‌های اصلی یکپارچه باشند؛ صفحه‌ای با رنگ/فونت hard-coded خارج از قرارداد باقی نماند.
+  - وضعیت سورس: Vazirmatn چهار وزن و Inter Variable bundle شده‌اند؛ مجوزهای SIL OFL 1.1 و مستند `docs/FONTS.md` موجودند. attribution قابل مشاهده داخل برنامه هنوز وجود ندارد.
+  - پذیرش: Light/Dark/AMOLED، typography فارسی/لاتین، Vazirmatn/Inter، attribution داخل برنامه، spacing/shape/motion، contrast و component gallery در همه صفحه‌های اصلی یکپارچه باشند؛ صفحه‌ای با رنگ/فونت hard-coded خارج از قرارداد باقی نماند.
 
 - [ ] **UX-02 — Registry و Settings**
   - پذیرش: module registry مرجع واحد Navigation، onboarding و Settings باشد؛ dependencyها درست فعال شوند؛ مخفی‌کردن ماژول داده را حذف نکند؛ جست‌وجوی فارسی/انگلیسی و empty state کار کنند؛ تنظیمات Typed و پایدار باشند.
