@@ -120,9 +120,9 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `native-10/review-edit-inbox-events-v2` | `f33e03ba54352f38e3fdebd2a13f41ae4db2bdec` | 2026-12-07T20:01:18Z; diverged, ahead 5/behind 86; 4 files (+174/-5); preserve pending PR/unique-content review |
 | `planner/one-day-reschedule` | `10e856bdb9ec48c2dce8ec38b47c2dd571d1e355` | 2026-12-05T20:39:40Z; diverged, ahead 30/behind 247; 8 files (+158/-26); preserve pending PR/unique-content review |
 | `planner/status-weekly-view` | `77a7d220e0be27c04394efd2f5d6a0c16f4fba29` | 2026-12-05T20:32:28Z; diverged, ahead 12/behind 248; 7 files (+56/-10); preserve pending PR/unique-content review |
-| `planner/structured-tasks` | `5f0fc03426e80ecc30d1a001d674b07b754182ac` | 2026-12-05T20:28:01Z; diverged, ahead 11/behind 253; 8 files (+200/-18); preserve pending PR/unique-content review |
-| `planner/task-categories` | `744b8e3bd7ce45efa68789f20bab1b902cc1abbb` | 2026-12-05T20:30:11Z; diverged, ahead 7/behind 249; 6 files (+28/-13); preserve pending PR/unique-content review |
-| `release/phase-7-v0.7.0-preview.1` | `17cca69c636b45499ab3fef734983c3ae01c829a` | 2026-12-06T01:29:20Z; diverged, ahead 1/behind 129; 1 files (+6/-0); preserve pending PR/unique-content review |
+| `planner/structured-tasks` | `5f0fc03426e80ecc30d1a001d674b07b754182ac` | 2026-12-05T20:28:01Z; diverged, ahead 11/behind 255; 8 files (+200/-18); preserve pending review |
+| `planner/task-categories` | `744b8e3bd7ce45efa68789f20bab1b902cc1abbb` | 2026-12-05T20:30:11Z; diverged, ahead 7/behind 251; 6 files (+28/-13); preserve pending review |
+| `release/phase-7-v0.7.0-preview.1` | `17cca69c636b45499ab3fef734983c3ae01c829a` | 2026-12-06T01:29:20Z; diverged, ahead 1/behind 131; 1 files (+6/-0); preserve pending review |
 | `release/phase-26-v0.26.0-preview.1` | `baf182ae0cab72599a6eb9f51c8cd50a9446edc8` | 2026-12-05T21:57:06Z; diverged, ahead 1/behind 187; 1 files (+7/-0); preserve pending PR/unique-content review |
 | `sleep/sleep-tracking` | `1b867436e9dabaa2438a6460613379298a8e9c16` | 2026-12-05T20:47:25Z; diverged, ahead 24/behind 240; 7 files (+217/-20); preserve pending PR/unique-content review |
 | `test/mt5-reconnect-replay-long-interval` | `f755ef784928d9bd8f73b922142192c65d369d40` | 2026-12-08T17:17:27Z; diverged, ahead 2/behind 15; 4 files (+29/-26); preserve pending PR/unique-content review |
