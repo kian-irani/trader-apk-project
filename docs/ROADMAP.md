@@ -30,7 +30,7 @@
 - **NATIVE-11:** Full Room + DataStore backup/restore، رمزگذاری و recovery journal پیاده‌سازی و تست خودکار شده‌اند؛ SAF و recovery فیزیکی روی دستگاه باید تأیید شوند.
 - **NATIVE-12:** گزارش‌های Trading/Life/Wellness/Finance ادغام شده‌اند؛ صحت نهایی edge caseها، UX و Device QA باز است.
 - **NATIVE-13:** ممیزی امنیت، TalkBack، RTL/LTR، font scale، عملکرد و QA دستگاه تکمیل نشده است.
-- **NATIVE-13.1:** PR #220 تست‌های خودکار TalkBack semantics برای metric/status و fontScale=2.0 را به‌عنوان workstream مستقل اضافه کرده؛ PR #220 با merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد و تمام Checkهای exact-head موفق‌اند؛ post-merge CI/CodeQL و Device QA همچنان لازم است.
+- **NATIVE-13.1:** PR #220 تست‌های خودکار TalkBack semantics برای metric/status و fontScale=2.0 را به‌عنوان workstream مستقل اضافه کرده؛ PR #220 با merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد و تمام Checkهای exact-head موفق‌اند؛ post-merge CI و CodeQL PASS شده‌اند؛ Device QA همچنان لازم است.
 - **NATIVE-14:** WebView Activity و JavaScript Bridge از Android runtime حذف شده‌اند؛ Gradle asset mirror قدیمی را از APK کنار می‌گذارد و CI این مرز را کنترل می‌کند. Legacy source هنوز در مخزن است و فقط برای ممیزی/تست تاریخی باقی می‌ماند.
 - **NATIVE-15:** Workflow انتشار Debug Preview در PR #181 سخت‌سازی و ادغام شده است؛ RC و انتشار Preview جدید تا تکمیل Gateها مسدود است.
 - **UX-00 تا UX-07:** به‌صورت برش‌های مستقل پیش می‌روند؛ هیچ‌کدام صرفاً با ادغام یک PR Done محسوب نمی‌شوند.
