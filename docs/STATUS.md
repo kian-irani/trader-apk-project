@@ -1,6 +1,6 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-> آخرین بازبینی: 2026-12-09؛ PRهای #223 و #80 ادغام شدند؛ آخرین main `02ddb492b5944fd80471fd7322352ee1fd568543` است؛ ۶ PR وابستگی و orphan audit باقی مانده‌اند.
+ > آخرین بازبینی: 2026-12-09؛ PRهای #241 و #242 ادغام شدند؛ آخرین main `57822fcafa7e8f222178ace32770bdfbcd0c8efd` است. PR #236 مستندات به‌علت قدیمی‌شدن base هنوز باز و غیرقابل ادغام است؛ ۱۱ Issue پذیرش Native/UX/device همچنان بازند.
 > مخزن: `kian-irani/trader-apk-project` · شاخه اصلی: `main`  
 > آخرین SHA کد Native با تمام Checkهای exact-head موفق: `a0ff38ac88bc0585f98163ca80377654e91765a9` (PR #219؛ merge SHA `32938b8938373530016a21cea237380b87365cca`). PR #220 نیز با head `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4` و merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` exact-head و post-merge CI/CodeQL را PASS کرده است.
 > **تأیید پس از ادغام:** PR #219 با squash merge SHA `32938b8938373530016a21cea237380b87365cca` ادغام شد؛ head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9`. تست Dialog ناپایدار با domain policy خالص و تست ماتریسی جایگزین شد. تمام Checkهای exact-head موفق شدند (CI `48197086138`، CodeQL `48197086061`، Docs `48197086117`، Dependency Review `48197086126`، Artwork `48197086120`). Android tests: ۲۳۳ اجرا، صفر شکست، یک skipped؛ هر دو تست جدید policy پاس شدند. Post-merge Android CI `48197569461`، CodeQL هر دو زبان `48197569460` و Safe cleanup `48197569529` همگی PASS شدند؛ PR #219 روی main کامل تأیید شد.
@@ -8,8 +8,8 @@
 
 
 ## Current real state
-- Main: `02ddb492b5944fd80471fd7322352ee1fd568543` (PR #223 and PR #80 merged; Issue #222 closed automatically).
-- Open pull requests: 7 (six dependency PRs plus PR #226); open issues excluding PRs: 13 (12 existing plus Issue #225); branch refs: 125; tags: 4; releases: 4; workflows: 14; tracked tree: 431 entries / 333 blobs.
+- Main: `57822fcafa7e8f222178ace32770bdfbcd0c8efd` (PR #241 docs CI batching and PR #242 MT5 zero-profit/out-of-order regressions merged).
+- Open pull requests: 1 (stale-base docs PR #236; mergeable=false); open issues excluding PRs: 11 (Native UX/device acceptance); branch inventory: 85 refs preserved by safe cleanup run `48280811167` (0 deleted); tags: 4; releases: 4; workflows: 14.
 - Native stack remains Kotlin/Jetpack Compose/Room/DataStore; WebView/HTML/JS is frozen Legacy and excluded from Android runtime.
 - Latest published Native preview: `v0.7.0-preview.2` — unsigned Debug APK, Wellness-only, source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`, workflow `47782662244`, APK SHA-256 `52e33ab771509de463b76cadb2e3ed4695cd0aa33d9c0410a29cdd23ea042185`. This is a limited test preview, not production-signed, not Play Store, and does not imply physical-device QA.
 - `v0.7.0-preview.1` and `v0.26.0-preview.1/.2` are historical Hybrid/WebView/PWA previews; release notes need owner-side legacy labels and one version-heading correction.
