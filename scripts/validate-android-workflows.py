@@ -96,11 +96,15 @@ def main() -> None:
     )
     cleanup = (ROOT / ".github/workflows/delete-merged-topic-branch.yml").read_text(encoding="utf-8")
     required_cleanup_guards = (
-        "push:\n    branches: [main]",
+        "push:\\n    branches: [main]",
         "github.event_name == 'push' || github.event_name == 'workflow_dispatch'",
         "branch.name === 'main' || branch.protected || openHeads.has(branch.name)",
-        "comparison.data.ahead_by !== 0 && hasUniqueDiff",
-        "comparison.data.files.length > 0",
+        "pull.merged_at",
+        "pull.head.repo.full_name !== repositoryName",
+        "mergedHeads.set(`${pull.head.ref}:${pull.head.sha}`, pull.number)",
+        "inventoryText.includes(branch.commit.sha)",
+        "comparison.data.ahead_by === 0",
+        "Array.isArray(files) && files.length === 0",
         "if (error.status === 404)",
         "branch disappeared after inventory; no deletion attempted.",
         "ref: `heads/${branch.name}`",
