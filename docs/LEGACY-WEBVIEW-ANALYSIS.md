@@ -24,6 +24,18 @@
 
 ## 2. موتور واقعی تشخیص اعلان MT5 در نسخه اولیه
 
+### شواهد دو Screenshot مستقل اعلان گوشی
+
+دو تصویر ارسالی، یک مجموعه هشت‌تایی از اعلان‌های MetaTrader 5 با منبع LiteFinance-MT5-Demo را نشان می‌دهند. پوشش بصری قابل‌مشاهده:
+
+1. Added Market برای Buy و Sell؛
+2. Deal برای هر دو جهت، همراه عبارت based-on-order؛
+3. دو Position Modified مستقل: یکی فقط TP و دیگری فقط SL را تغییر می‌دهد و هر دو مقدار before/after دارند؛
+4. Added Sell Limit و سپس Canceled همان سفارش معلق.
+
+این شواهد، نیاز به parse جداگانه operation، order type، side، related order ticket و old/new SL/TP را تأیید می‌کنند. ترتیب نمایش اعلان‌ها در Notification Shade معکوس زمان است؛ موتور Native باید timestamp را حفظ کند و به ترتیب ظاهری لیست اعتماد نکند. تصویرها شامل شناسه حساب و داده معاملاتی هستند؛ هیچ تصویر، login، ticket، قیمت یا مقدار حساب از آن‌ها به repository منتقل نمی‌شود. fixtureهای Kotlin باید داده synthetic مستقل داشته باشند.
+
+
 ### 2.1 مسیر دریافت اعلان — `MtListener.java`
 
 1. کلاس `MtListener` از `NotificationListenerService` ارث می‌برد.
