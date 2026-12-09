@@ -117,7 +117,13 @@ class PlannerAccessibilityRegressionTest {
                 TraderJournalTheme {
                     TodayScreen(
                         tasks = listOf(scheduledTask),
-                        statuses = emptyList(),
+                        statuses = listOf(
+                            DailyTaskStatus(
+                                taskId = scheduledTask.id,
+                                dateEpochDay = date.toEpochDay(),
+                                state = DailyTaskState.DONE,
+                            ),
+                        ),
                         date = date,
                         localeTag = "fa-IR",
                         currentMinuteOfDay = 500,
@@ -129,7 +135,7 @@ class PlannerAccessibilityRegressionTest {
 
         composeRule.onNodeWithText("امروز").assertIsDisplayed()
         composeRule.onNodeWithText("پیشرفت امروز").assertIsDisplayed()
-        composeRule.onNodeWithText("مطالعه روزانه").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("10:00، مطالعه روزانه، انجام‌شده").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("today_open_planner").performScrollTo().assertIsDisplayed()
     }
 
