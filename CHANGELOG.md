@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — K-U roadmap registration
+
+- Registered granular K–O quality/offline feature work and Q–U post-release governance phases in PLAN, MASTER_ROADMAP and FEATURES; Q–U remain blocked until Native RC, Preview, owner device QA and written approval.
+- Added detailed microtasks for WORKFLOW-02, REPO-01, BRANCH-01 and DOC-03 ahead of feature execution.
+- Updated the Legacy analysis with the two owner-supplied MT5 notification screenshots; account identifiers are intentionally excluded. Corrected the directly executed Legacy test count to 20 passing assertions.
+
+
 ## Unreleased — Direct Legacy ZIP source verification
 
 - Extracted and reviewed the uploaded archive directly: MT5 listener filtering/queue/dedupe, JavaScript event grammar/state machine, all existing parser assertions, WebView bridge, Tehran alarm scheduling and legacy manifest permissions.
