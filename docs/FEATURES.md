@@ -74,6 +74,25 @@
 | Native Preview publisher | In review | PR #179؛ انتشار Preview کامل هنوز Gate دارد |
 | Production-signed release | Not released | نیازمند workflow مجزا و Secretهای امن |
 
+
+## Governance and future phases
+
+| فاز | وضعیت | قابلیت‌ها / محدودیت |
+|---|---|---|
+| WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Planned — first in execution order | Fast/Heavy CI split، repository tidy، one-time branch archive و docs drift guards؛ هنوز اجرا نشده |
+| K — Quality closure | Planned | schema/docs-sync، گزارش‌های دقیق، backup resilience، Jalali/Persian digits؛ K2 فقط Heavy release suite؛ K5 مالک‌محور |
+| L — Professional journal | Planned | Playbook، psychology، statistics v2، saved filters/export و Persian local search؛ هر Room change با migration و backup compatibility |
+| M — Risk / Prop-firm | Planned | هشدارهای محلی، پروفایل دستی، sizing فقط با metadata معتبر و multi-account local |
+| N — Life-trading insights | Planned | correlation شفاف، readiness score و weekly review؛ Health Connect اضافی Needs-Owner |
+| O — Daily UX/security | Planned | biometric/PIN lock، widgets/Tile، session clocks، adaptive UI، scheduled local backup و contextual reminders؛ encryption-at-rest فقط ADR/Owner |
+| Q — Connected foundation | Post-release; owner approval required | دو flavor و opt-in network؛ offline flavor بدون INTERNET و network library |
+| R — OpenRouter AI | Post-release; owner approval required | BYO key، payload preview/redaction، draft-only journal/planning و safety evals |
+| S — Sync/data services | Post-release; owner approval required | E2E sync، cloud backup، calendar sync و read-only market/news |
+| T — Other platforms | Post-release; owner approval required | Multiplatform ADR، Windows/macOS و iOS؛ owner-only dependencies |
+| U — Deferred ideas | Deferred; individual ADR required | sharing، billing، broker connectors، OCR، Wear OS و permissionهای پرریسک |
+
+این جدول برنامه را نشان می‌دهد، نه پیاده‌سازی موجود. فازهای Q–U در Native offline build فعلی اجرا نمی‌شوند و فقط پس از Governance gate و approval کتبی مالک قابل شروع‌اند.
+
 ## خارج از Scope
 
 - WebView، Hybrid Android و JavaScript Bridge.
