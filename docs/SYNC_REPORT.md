@@ -28,7 +28,7 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `dependabot/github_actions/actions/setup-go-7` | `753f642526d37956a4938e98d89b2256802a66bb` | 2026-12-08T11:38:40Z; diverged, ahead 1/behind 40; 2 files (+2/-2); preserve pending PR/unique-content review |
 | `dependabot/github_actions/actions/setup-java-6` | `b225716f7ffe3167bfd567fa77e0b75cb70333b0` | 2026-12-08T11:38:33Z; diverged, ahead 1/behind 40; 8 files (+8/-8); preserve pending PR/unique-content review |
 | `dependabot/github_actions/actions/setup-node-7` | `9d5a1ef30ccdec68baad79d63868d9eb0a573a53` | 2026-12-08T11:38:36Z; diverged, ahead 1/behind 40; 5 files (+5/-5); preserve pending PR/unique-content review |
-| `dependabot/github_actions/actions/setup-python-7` | `12aecf2efa248284e02eea455970eae569a2904f` | 2026-12-07T13:54:14Z; diverged, ahead 1/behind 104; 4 files (+4/-4); preserve pending PR/unique-content review |
+| `dependabot/github_actions/actions/setup-python-7` | baseline tip `12aecf2efa248284e02eea455970eae569a2904f`; final PR head `542d8200300a8d635094e32f7ac8c195eb275c50` | PR #80 merged at `02ddb492b5944fd80471fd7322352ee1fd568543`; Dependabot auto-deleted the branch after merge; final head SHA recorded |
 | `dependabot/gradle/androidx.navigation-navigation-compose-2.10.2` | `0d66f457f15af29f9828cdc683444c14289d2cd2` | 2026-12-07T13:54:13Z; diverged, ahead 1/behind 104; 1 files (+1/-1); preserve pending PR/unique-content review |
 | `dependabot/gradle/com.android.application-9.5.3` | `f4fb5bcde9390331b212fd19f3a2ebf7294ab05b` | 2026-12-07T13:54:51Z; diverged, ahead 1/behind 104; 1 files (+1/-1); preserve pending PR/unique-content review |
 | `dependabot/gradle/gradle-wrapper-9.9.3` | `9d934bd181cd0b420ab59a40b79a7f58f1d1b5e8` | 2026-12-07T13:54:37Z; diverged, ahead 1/behind 104; 4 files (+58/-43); preserve pending PR/unique-content review |
@@ -157,7 +157,7 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | [#83](https://github.com/kian-irani/trader-apk-project/pull/83) | chore(deps): bump actions/setup-go from 6 to 7 | `dependabot/github_actions/actions/setup-go-7` | `753f642526d37956a4938e98d89b2256802a66bb` | `main` | Open; inspect exact-head checks and diff before merge |
 | [#82](https://github.com/kian-irani/trader-apk-project/pull/82) | chore(deps): bump actions/dependency-review-action from 4 to 5 | `dependabot/github_actions/actions/dependency-review-action-5` | `deaa00bd46bf1b58e1aff714772e8af5a4db2d62` | `main` | Open; inspect exact-head checks and diff before merge |
 | [#81](https://github.com/kian-irani/trader-apk-project/pull/81) | chore(deps): bump actions/setup-java from 5 to 6 | `dependabot/github_actions/actions/setup-java-6` | `b225716f7ffe3167bfd567fa77e0b75cb70333b0` | `main` | Open; inspect exact-head checks and diff before merge |
-| [#80](https://github.com/kian-irani/trader-apk-project/pull/80) | chore(deps): bump actions/setup-python from 5 to 7 | `dependabot/github_actions/actions/setup-python-7` | `12aecf2efa248284e02eea455970eae569a2904f` | `main` | Open; inspect exact-head checks and diff before merge |
+| [#80](https://github.com/kian-irani/trader-apk-project/pull/80) | chore(deps): bump actions/setup-python from 5 to 7 | `dependabot/github_actions/actions/setup-python-7` | `542d8200300a8d635094e32f7ac8c195eb275c50` | `main` | Merged at `02ddb492b5944fd80471fd7322352ee1fd568543`; exact-head CI/CodeQL/docs/Web/dependency/artwork checks PASS; branch auto-deleted |
 | [#79](https://github.com/kian-irani/trader-apk-project/pull/79) | chore(deps): bump androidx.navigation:navigation-compose from 2.9.8 to 2.10.2 | `dependabot/gradle/androidx.navigation-navigation-compose-2.10.2` | `0d66f457f15af29f9828cdc683444c14289d2cd2` | `main` | Open; inspect exact-head checks and diff before merge |
 | [#78](https://github.com/kian-irani/trader-apk-project/pull/78) | chore(deps): bump actions/github-script from 7 to 9 | `dependabot/github_actions/actions/github-script-9` | `cbac6a1d9eba06d78fc19fd612dfddbbafbac3ef` | `main` | Open; inspect exact-head checks and diff before merge |
 
@@ -466,7 +466,7 @@ PR #65 patch review: its cleanup trigger/unique-diff checks and validator guards
 |---:|---|---|---|
 | [#222](https://github.com/kian-irani/trader-apk-project/issues/222) | documentation, github_actions | none | Closed automatically by merged PR #223 on 2026-12-09 |
 | [#224](https://github.com/kian-irani/trader-apk-project/issues/224) | dependencies | none | Keep open; tracks seven remaining Dependabot PR refreshes |
-Issue #4 received the existing `enhancement` label after the baseline snapshot. Current open state: 7 PRs and 12 issues; all 12 open issues have at least one label, and all open PRs link to Issue #224. No milestone is assigned because milestone creation is owner-only in this integration.
+Issue #4 received the existing `enhancement` label after the baseline snapshot. Current open state: 6 PRs and 12 issues; all 12 open issues have at least one label, and all open PRs link to Issue #224. No milestone is assigned because milestone creation is owner-only in this integration.
 
 
 ## Additional legacy Dependabot policy branch
@@ -487,7 +487,7 @@ Issue #4 received the existing `enhancement` label after the baseline snapshot. 
 | PR #223 | Merged squash as `8342b57e420c55077088baf0f1cccffacd81d55b`; exact source branch head `395613ca72262a626d9d5619fe30a369885559de`; Issue #222 closed | Record final branch SHA; branch deletion is owner-only because no delete-ref action is available |
 | Issue #222 | Closed automatically by PR #223 | Complete |
 | Issue #224 | Open, label `dependencies`; seven open Dependabot PRs linked | Keep open until all seven updates are refreshed and validated |
-| Current open state | 7 PRs, 12 issues, 125 branches | All open issues labelled; no milestones assigned (owner-only) |
+| Current open state | 6 PRs, 12 issues, 125 branches | All open issues labelled; no milestones assigned (owner-only) |
 | Main tree | 431 entries, 333 blobs, 98 directories; largest file 879,708 bytes; no file over 1 MiB | `docs/REPO_MAP.md` refreshed |
 | Branch cleanup | Run `48205475168`: `Deleted 0; preserved 125` | Safe; no branch was deleted |
 | Pages | Run `48205475148` succeeded and created deployment for main SHA `8342b57e`; environment URL reported | Owner should confirm public browser access and set repository homepage |
@@ -502,3 +502,11 @@ Issue #4 received the existing `enhancement` label after the baseline snapshot. 
 | `maintenance/branch-hygiene-automation` and `chore/phase0-repository-sync` are the only branches identified as safe-to-delete in this snapshot; do not delete the policy or incompatible toolchain branches. |
 
 PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `48204920915`, CodeQL `48204920940`, link check `48204920930`, dependency review `48204920941`, Web validation `48204920964`, artwork `48204920878` all PASS. CI subjobs docs-sync `147966396106` and legacy/workflow lint `147966395809` PASS. Main post-merge CI `48205475176`, CodeQL `48205475199`, docs links `48205475114`, Web validation `48205475281`, Pages `48205475148` and cleanup `48205475168` all PASS.
+
+
+## PR #80 post-merge
+- PR #80 merged at `02ddb492b5944fd80471fd7322352ee1fd568543`; source head `542d8200300a8d635094e32f7ac8c195eb275c50`.
+- Exact-head runs: Web PWA `48205767212`, Documentation links `48205767220`, CodeQL `48205767187`, CI `48205767292`, Dependency Review `48205767384`, artwork `48205767265` — all PASS.
+- Dependabot automatically removed the merged branch. Its final tip SHA is preserved above.
+- Remaining open dependency PRs: #78, #81, #82, #83, #84 and #86 (six total), all linked to Issue #224.
+- Main cleanup run `48206784999` failed with HTTP 404 because the already-merged Dependabot branch disappeared between inventory and comparison; log confirms no branch deletion occurred. PR #225 adds a guarded 404 skip and a validator assertion.
