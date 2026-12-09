@@ -1,8 +1,8 @@
 # Repository file map
 
 Inventory snapshot: 2026-12-09
-Current main SHA: `97a654cecc08009ca2d74b2af69d7f99824b27a5`
-Inventory snapshot: main after PR #235 merge; PR #234 and PR #235 modified existing source/test files without adding or deleting paths. Tree counts below remain 431 entries / 333 blobs / 98 directories; a complete 132-branch reference audit remains in SYNC_REPORT.
+Current main SHA: `41531f82b5e9e0d850c722bfb1c42b564686cdc4`
+Inventory snapshot: main after PR #239 merge; PR #239 added the branch cleanup policy module and Node regression suite. Safe cleanup run `48265932429` left 82 branch refs; the full per-ref ancestry/diff audit remains in SYNC_REPORT.
 Recursive Git tree: 431 entries, 333 tracked blobs and 98 directories.
 
 ## Inventory summary
