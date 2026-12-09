@@ -278,3 +278,6 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 - PR #273 (Onboarding/Settings shared headers), #275 (Backup shared components) and #276 (RTL/font-scale feature inventory correction) are open; do not describe them as merged until exact-head checks pass and GitHub confirms merge.
 - `docs/FEATURES.md` reflects merged RTL/font-scale regressions #257/#258; full destination coverage, TalkBack and physical-device acceptance remain open.
 - Physical acceptance remains owner/device dependent: Samsung permission lifecycle, MT5 notification capture/redaction, Health Connect, SAF backup/restore, alarms/Doze/reboot, accessibility and performance.
+
+- PR #273 (Onboarding/Settings shared headers) squash-merged: `61e0ea3e7e2502324110e6c948b943c786be3da7`.
+- PR #275 (Backup shared components) squash-merged: `49c210552b36251084bbca4eaa952b74662a10b7`.
