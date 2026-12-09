@@ -1,8 +1,8 @@
 # Master Roadmap — Life & Trading Assistant
-> آخرین ممیزی فازها: 2026-12-09؛ main برابر `0059ce155225de7efba2990a7e398fd876798cc4` است. PR #246 Today entry regression و PR #248 standalone module registry fix ادغام شده‌اند؛ exact-head checks مربوط به #248 همگی PASS.
+> آخرین ممیزی فازها: 2026-12-09؛ main برابر `9e37465022c5d9fb6cec40833c9892247cf714d3` است. PR #246 Today entry regression، PR #248 standalone module registry fix و PR #249 phase/status/branch-inventory reconciliation ادغام شده‌اند؛ post-merge CI، هر دو CodeQL، Docs و Safe cleanup PASS.
 > وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
 
-## Latest phase acceptance audit — 2026-12-09 (post PR #248)
+## Latest phase acceptance audit — 2026-12-09 (post PR #249)
 
 | فاز | وضعیت | موارد باقی‌مانده برای خروج |
 |---|---|---|
