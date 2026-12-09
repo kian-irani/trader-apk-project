@@ -82,14 +82,14 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `feat/native-14-retire-webview-runtime` | `3b25a4e303f69ad6e9d93596c9e8614de9fe58f5` | 2026-12-08T06:54:08Z; diverged, ahead 12/behind 63; 11 files (+80/-409); preserve pending PR/unique-content review |
 | `feat/native-health-connect-sleep-reader` | `b3ac0e8b6321dda9d5979ec6cc53bfb426ae11e2` | 2026-12-08T16:16:47Z; diverged, ahead 9/behind 21; 3 files (+284/-15); preserve pending PR/unique-content review |
 | `feat/native-ux-finalization` | `dedd408e2b0729a8bf6ee27217f6294cafa9334e` | 2026-12-06T13:36:12Z; diverged, ahead 341/behind 126; 66 files (+7277/-378); preserve pending PR/unique-content review |
-| `feat/phase07-backup-restore` | `4f6c6566549b330ee705eed47351bda09db33745` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/phase07-workout-backup-restore` | `67511852c05004a6bcff5c7b61e1c104f7273384` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/phase07-workout-storage` | `67d91524e9f1db15eadec1b231953f1cf4340c86` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/phase07-workout-storage-integration` | `ac9f68df1e552e46078fc72e78559b2b25a0ce04` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/phase07-workouts-ui-integration` | `a0b6cce5554c3297b5db913e4b0665f8e6bd1092` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/product-identity-web-github-ops` | `2dbd12166e2af4529657452e5893100b2edac9ea` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/ux-01-semantic-amoled-consolidated` | `0b6ced646dd633534bfb485a005d71dc8d28a5e0` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/ux-01-semantic-theme-foundation` | `35d8d81476ecda424fbc0d69c8375ec959e4a13a` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `feat/phase07-backup-restore` | `4f6c6566549b330ee705eed47351bda09db33745` | 2026-12-06T00:21:51Z; diverged, ahead 24/behind 132; 15 files (+344/-146); preserve pending PR/unique-content review |
+| `feat/phase07-workout-backup-restore` | `67511852c05004a6bcff5c7b61e1c104f7273384` | 2026-12-06T01:25:52Z; diverged, ahead 36/behind 130; 14 files (+486/-62); preserve pending PR/unique-content review |
+| `feat/phase07-workout-storage` | `67d91524e9f1db15eadec1b231953f1cf4340c86` | 2026-12-05T22:52:59Z; diverged, ahead 6/behind 135; 5 files (+133/-13); preserve pending PR/unique-content review |
+| `feat/phase07-workout-storage-integration` | `ac9f68df1e552e46078fc72e78559b2b25a0ce04` | 2026-12-06T00:27:48Z; diverged, ahead 29/behind 132; 17 files (+402/-161); preserve pending PR/unique-content review |
+| `feat/phase07-workouts-ui-integration` | `a0b6cce5554c3297b5db913e4b0665f8e6bd1092` | 2026-12-05T22:20:12Z; diverged, ahead 4/behind 184; 3 files (+20/-4); preserve pending PR/unique-content review |
+| `feat/product-identity-web-github-ops` | `2dbd12166e2af4529657452e5893100b2edac9ea` | 2026-12-05T23:09:28Z; diverged, ahead 18/behind 135; 31 files (+2616/-103); preserve pending PR/unique-content review |
+| `feat/ux-01-semantic-amoled-consolidated` | `0b6ced646dd633534bfb485a005d71dc8d28a5e0` | 2026-12-07T17:18:57Z; diverged, ahead 18/behind 93; 15 files (+218/-48); preserve pending PR/unique-content review |
+| `feat/ux-01-semantic-theme-foundation` | `35d8d81476ecda424fbc0d69c8375ec959e4a13a` | 2026-12-07T16:44:01Z; diverged, ahead 5/behind 96; 4 files (+166/-36); preserve pending PR/unique-content review |
 | `feat/ux-04-dashboard-bento` | `47d0d23cdbdcb6d9590ad6e0e9936751bcd2590f` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `feat/ux-05-trade-entry-polish` | `9d681b2b9796c32f9e2f03acf1c1f19c66de503e` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `feat/ux-06-daily-timeline` | `138c42ba5d192c0884f46b2aa0000942b0fcc794` | Preserve; compare ahead/behind, diff and commit date before any action |
