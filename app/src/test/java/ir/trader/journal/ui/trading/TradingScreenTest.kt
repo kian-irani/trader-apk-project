@@ -294,6 +294,7 @@ class TradingScreenTest {
             volume = 0.1,
             openedAtEpochMillis = 1_700_000_000_000L,
             mt5AccountTicket = "123456",
+            accountAlias = "Monta Primary",
         )
         val secondPosition = TradeRecord(
             id = "position-2",
@@ -303,6 +304,7 @@ class TradingScreenTest {
             volume = 0.1,
             openedAtEpochMillis = 1_710_000_000_000L,
             mt5AccountTicket = "123456",
+            accountAlias = "Monta Secondary",
         )
 
         compose.setContent {
@@ -324,6 +326,8 @@ class TradingScreenTest {
         compose.onNodeWithText("معامله‌ای را که این اعلان می‌بندد انتخاب کنید:").assertIsDisplayed()
         compose.onNodeWithText("ورود 2,600 • حجم 0.1", substring = true).assertIsDisplayed()
         compose.onNodeWithText("ورود 2,610 • حجم 0.1", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("حساب ژورنال: Monta Primary").assertIsDisplayed()
+        compose.onNodeWithText("حساب ژورنال: Monta Secondary").assertIsDisplayed()
         compose.runOnIdle { assertNull(importedTradeId) }
     }
 }
