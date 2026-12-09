@@ -43,6 +43,10 @@ class TradingReportsScreenTest {
         }
 
         compose.onNodeWithText("گزارش عملکرد معاملات").fetchSemanticsNode()
+        compose.onNodeWithTag("report_overview_closed").assertTextContains("2")
+        compose.onNodeWithTag("report_overview_scored").assertTextContains("2")
+        compose.onNodeWithTag("report_overview_wins").assertTextContains("1")
+        compose.onNodeWithTag("report_overview_win_rate").assertTextContains("50.0%")
         compose.onNodeWithText("خالص سود/زیان").fetchSemanticsNode()
         compose.onNodeWithText("60 USD").fetchSemanticsNode()
         compose.onNodeWithText("ضریب سود").fetchSemanticsNode()
