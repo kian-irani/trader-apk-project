@@ -70,6 +70,43 @@ class PlannerScreensTest {
     }
 
     @Test
+    fun todayLifeModulesAreClearActionCardsAndKeepTheirNavigationCallbacks() {
+        var openedLife = false
+        var openedWellness = false
+        var openedPersonal = false
+        composeRule.setContent {
+            TraderJournalTheme {
+                TodayScreen(
+                    tasks = emptyList(),
+                    statuses = emptyList(),
+                    date = date,
+                    localeTag = "fa-IR",
+                    currentMinuteOfDay = 500,
+                    onOpenPlanner = {},
+                    onOpenLife = { openedLife = true },
+                    onOpenWellness = { openedWellness = true },
+                    onOpenPersonal = { openedPersonal = true },
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("بخش‌های زندگی").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("خواب، عادت‌ها و برنامه‌های شخصی").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("تمرین، آب، تغذیه و تمرکز روزانه").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("مدیریت اتفاق‌ها و جریان مالی زندگی").performScrollTo().assertIsDisplayed()
+
+        composeRule.onNodeWithTag("today_open_life").performScrollTo().performClick()
+        composeRule.onNodeWithTag("today_open_wellness").performScrollTo().performClick()
+        composeRule.onNodeWithTag("today_open_personal").performScrollTo().performClick()
+
+        composeRule.runOnIdle {
+            assertEquals(true, openedLife)
+            assertEquals(true, openedWellness)
+            assertEquals(true, openedPersonal)
+        }
+    }
+
+    @Test
     fun plannerCreatesTaskThroughTheEditor() {
         var saved: PlannerTask? = null
         composeRule.setContent {
