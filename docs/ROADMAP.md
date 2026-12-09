@@ -19,11 +19,13 @@
 
 این جدول هدف نسخه‌ها را نشان می‌دهد؛ ادغام کد یا CI سبز به‌تنهایی به معنی تکمیل نسخه یا انتشار APK نیست.
 
-## وضعیت واقعی در ۸ دسامبر ۲۰۲۶ — main `95de29d91dc6494cd9979aad1b22714cb5e71d36`
+## وضعیت واقعی در ۹ دسامبر ۲۰۲۶ — آخرین main تأییدشده `4b8487aa3e08906819da7e6ffd117f5f82cb1da4`
 
 - **NATIVE-01 تا NATIVE-09:** در main ادغام شده‌اند.
 - **NATIVE-09.5:** تست‌های Compose اعتبارسنجی معامله (خطای SL/TP جهت BUY/SELL، معامله باز با SL/TP خالی، و P/L بدون Exit) در PR #183 ادغام شده‌اند؛ Android CI روی main جدید موفق بوده است.
 - **NATIVE-10:** دریافت اعلان MT5 با دو Gate رضایت، صف بازبینی، تاریخچه، dedupe و واردسازی تأییدشده پیاده‌سازی شده است؛ چرخه واقعی مجوز و payloadهای واقعی به Device QA نیاز دارند.
+- **NATIVE-10.7/10.8:** تطبیق حساب MT5 در Repository و محدودکردن عملیات import در UI به DEAL در PRهای #214 و #216 ادغام شده‌اند.
+- **NATIVE-10.9:** PR #219 فهرست Close candidateها را با guardهای کامل Repository هم‌راستا می‌کند و حالت exitPrice بدون closedAt را نیز در Repository محافظت می‌کند؛ PR هنوز باز است، head `24b3dc930ef86da3c812c4054d861dac2edf5300`، CI `48194735745` و CodeQL `48194735764` در آخرین بررسی in progress بودند. این تسک هنوز Done نیست.
 - **NATIVE-10.6:** هستهٔ queue reliability در PR #186 پیاده‌سازی و در main ادغام شد: سقف ۵۰۰ Pending، dedupe پیش از ظرفیت، عدم حذف خودکار Pending، prune فقط history بازبینی‌شده و هشدار پایدار queue-full/storage failure. reconnect/replay، تکرار بلندمدت و Device QA هنوز باز است.
 - **NATIVE-11:** Full Room + DataStore backup/restore، رمزگذاری و recovery journal پیاده‌سازی و تست خودکار شده‌اند؛ SAF و recovery فیزیکی روی دستگاه باید تأیید شوند.
 - **NATIVE-12:** گزارش‌های Trading/Life/Wellness/Finance ادغام شده‌اند؛ صحت نهایی edge caseها، UX و Device QA باز است.
