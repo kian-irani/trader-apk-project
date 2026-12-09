@@ -314,7 +314,7 @@ Current `VERSION=1.0-dev` and default Gradle `versionName=1.0-dev`; the four tag
 | build.yml | `.github/workflows/build.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
 | ci.yml | `.github/workflows/ci.yml` | file present; enabled state not exposed | PR #223 run 48204920915 PASS; PR #80 run 48205767292 PASS; main `02ddb492`: run 48206784958 PASS (Android tests/lint/Debug assembly/Room/Roborazzi) |
 | codeql.yml | `.github/workflows/codeql.yml` | file present; enabled state not exposed | PR #223 run 48204920940 PASS; PR #80 run 48205767187 PASS; main `02ddb492`: run 48206785099 PASS |
-| delete-merged-topic-branch.yml | `.github/workflows/delete-merged-topic-branch.yml` | file present; enabled state not exposed | Main `8342b57e`: run 48205475168 PASS (0 deleted/125 preserved); main `02ddb492`: run 48206784999 FAILURE on 404 for branch removed during inventory; 0 deletions. 404 skip fix is pending in PR #225 |
+| delete-merged-topic-branch.yml | `.github/workflows/delete-merged-topic-branch.yml` | file present; enabled state not exposed | Main `8342b57e`: run 48205475168 PASS (0 deleted/125 preserved); main `02ddb492`: run 48206784999 FAILURE on 404 for branch removed during inventory; 0 deletions. 404 skip fix is pending in PR #226 |
 | dependency-review.yml | `.github/workflows/dependency-review.yml` | file present; enabled state not exposed | PR #223 run 48204920941 PASS; PR #80 run 48205767384 PASS |
 | link-check.yml | `.github/workflows/link-check.yml` | file present; enabled state not exposed | PR #223 run 48204920930 PASS; PR #80 run 48205767220 PASS; latest main link run 48205475114 PASS |
 | pages.yml | `.github/workflows/pages.yml` | file present; enabled state not exposed | Main `02ddb492`: run 48206784899 PASS; deployed environment URL `https://kian-irani.github.io/trader-apk-project/`; browser-level reachability not independently verified |
@@ -453,12 +453,12 @@ PR #65 patch review: its cleanup trigger/unique-diff checks and validator guards
 
 
 ## Post-snapshot reconciliation (2026-12-09)
-- Issue #224 was created for dependency PR triage. The seven remaining open Dependabot PRs (#78, #80, #81, #82, #83, #84, #86) are labelled `dependencies` and link to #224.
+- Issue #224 was created for dependency PR triage. At creation time, seven open Dependabot PRs (#78, #80, #81, #82, #83, #84, #86) were labelled `dependencies` and link to #224.
 - PR #223 was opened from `chore/phase0-repository-sync`, links to Issue #222, and carries the Phase 0 inventory, repo map, docs-sync guard and governance changes.
 - PR #79 was closed after exact-head Android CI proved Navigation Compose 2.10.2 and Lifecycle 2.11.0 require AGP 9.1.0+ and compileSdk 37+, while main remains AGP 8.13.0 / compileSdk 36. Preserved head: `0d66f457f15af29f9828cdc683444c14289d2cd2`.
 - PR #85 was closed because Gradle Wrapper 9.9.3 cannot be merged independently with AGP 8.13.0. Preserved head: `9d934bd181cd0b420ab59a40b79a7f58f1d1b5e8`.
 - PR #87 (AGP 9.5.3) and #88 (Kotlin 2.5.0) were closed as standalone toolchain updates with failing exact-head checks; they require one coordinated Gradle/AGP/Kotlin/SDK matrix. Preserved heads: `f4fb5bcde9390331b212fd19f3a2ebf7294ab05b`, `a757a774555d76004afca26c4b71ce760fe262dc`.
-- Latest open state after these decisions: 8 PRs (#223 plus #78, #80–#84 and #86) and 13 Issues (#222, #224 plus the 11 pre-existing issues). No branch was deleted.
+- Historical open state immediately after issue creation: 8 PRs (#223 plus #78, #80–#84 and #86) and 13 Issues (#222, #224 plus 11 pre-existing). PR #223 and PR #80 subsequently merged; current open state is 7 PRs / 13 issues. No branch was deleted.
 
 
 ## Post-snapshot issue inventory
@@ -487,7 +487,7 @@ Issue #4 received the existing `enhancement` label after the baseline snapshot. 
 |---|---|---|
 | PR #223 | Merged squash as `8342b57e420c55077088baf0f1cccffacd81d55b`; exact source branch head `395613ca72262a626d9d5619fe30a369885559de`; Issue #222 closed | Record final branch SHA; branch deletion is owner-only because no delete-ref action is available |
 | Issue #222 | Closed automatically by PR #223 | Complete |
-| Issue #224 | Open, label `dependencies`; seven open Dependabot PRs linked | Keep open until all seven updates are refreshed and validated |
+| Issue #224 | Open, label `dependencies`; six open Dependabot PRs linked | Keep open until all six updates are refreshed and validated |
 | Current open state | 7 PRs, 13 issues, 125 branches | All open issues labelled; no milestones assigned (owner-only) |
 | Main tree | 431 entries, 333 blobs, 98 directories; largest file 879,708 bytes; no file over 1 MiB | `docs/REPO_MAP.md` refreshed |
 | Branch cleanup | Run `48205475168`: `Deleted 0; preserved 125` | Safe; no branch was deleted |
@@ -510,7 +510,7 @@ PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `482
 - Exact-head runs: Web PWA `48205767212`, Documentation links `48205767220`, CodeQL `48205767187`, CI `48205767292`, Dependency Review `48205767384`, artwork `48205767265` — all PASS.
 - Dependabot automatically removed the merged branch. Its final tip SHA is preserved above.
 - Remaining open dependency PRs: #78, #81, #82, #83, #84 and #86 (six total), all linked to Issue #224.
-- Main cleanup run `48206784999` failed with HTTP 404 because the already-merged Dependabot branch disappeared between inventory and comparison; log confirms no branch deletion occurred. PR #225 adds a guarded 404 skip and a validator assertion.
+- Main cleanup run `48206784999` failed with HTTP 404 because the already-merged Dependabot branch disappeared between inventory and comparison; log confirms no branch deletion occurred. PR #226 adds a guarded 404 skip and a validator assertion.
 
 
 ## Post-PR #80 cleanup race
