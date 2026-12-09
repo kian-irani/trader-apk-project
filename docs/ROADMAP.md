@@ -65,4 +65,4 @@
 - [Build و تست](BUILD_AND_TEST.md)
 
 - PR #282 documentation handoff merged at `e52015b1f5ebb4f705443d5a19736750873ab074`.
-- PR #285 adds Compose coverage for the 7-day trading-report filter and All-history selection; no production calculation changed.
+- PR #285 merged at `905f8d82515d60044a2c76f58075f6b25686a152` after all nine exact-head checks passed; it adds Compose coverage for the 7-day and All-history filters without changing production calculations.
