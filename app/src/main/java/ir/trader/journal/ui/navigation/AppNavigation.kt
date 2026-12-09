@@ -32,6 +32,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.data.TraderAppContainer
 import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.domain.model.Habit
@@ -172,7 +173,7 @@ fun AppNavigation(container: TraderAppContainer) {
         topBar = {
             if (current != AppDestination.ONBOARDING) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = TraderSpacing.xl, vertical = TraderSpacing.md),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -441,7 +442,7 @@ private fun DestinationPlaceholder(
     onOpenSettings: () -> Unit,
 ) {
     Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 32.dp),
+        modifier = Modifier.fillMaxSize().padding(horizontal = TraderSpacing.xxl, vertical = TraderSpacing.xxxl),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
@@ -451,7 +452,7 @@ private fun DestinationPlaceholder(
             color = MaterialTheme.colorScheme.primary,
             textAlign = TextAlign.Center,
         )
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(TraderSpacing.lg))
         Text(
             text = when (destination) {
                 AppDestination.ONBOARDING -> "راه‌اندازی اولیه"
@@ -471,7 +472,7 @@ private fun DestinationPlaceholder(
             textAlign = TextAlign.Center,
         )
         if (destination != AppDestination.SETTINGS && destination != AppDestination.ONBOARDING) {
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(TraderSpacing.md))
             TextButton(onClick = onOpenSettings) { Text("رفتن به تنظیمات") }
         }
     }
