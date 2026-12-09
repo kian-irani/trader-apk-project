@@ -19,7 +19,7 @@
 - آخرین Native Preview منتشرشده همچنان `v0.7.0-preview.2` است: unsigned Debug، محدود به Wellness، source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`، workflow `47782662244` و APK SHA-256 `52e33ab771509de463b76cadb2e3ed4695cd0aa33d9c0410a29cdd23ea042185`. این نسخه Production، Play Store یا تأیید Device QA نیست.
 - `v0.7.0-preview.1` و `v0.26.0-preview.1/.2` پیش‌نمایش‌های تاریخی Hybrid/WebView/PWA هستند و به برچسب Legacy در GitHub Releases نیاز دارند.
 - محصول همچنان Native Kotlin/Jetpack Compose/Room/DataStore و offline-first است؛ WebView/HTML/JS فقط Legacy تاریخی و خارج از Android runtime است.
-- ۱۱ Issue باز فعلی مربوط به پذیرش Native/UX/Device QA هستند؛ سه PR باز وجود دارد: #236 همگام‌سازی مستندات، #237 تست رگرسیون MT5 و #238 اصلاح cleanup امن.
+- ۱۱ Issue باز فعلی مربوط به پذیرش Native/UX/Device QA هستند؛ سه PR باز وجود دارد: #236 همگام‌سازی مستندات، #237 تست رگرسیون MT5 و #239 اصلاح امن cleanup؛ PR #238 به‌عنوان نسخه تکراری و ضعیف‌تر بسته شد.
 
 ## Prioritized micro-task backlog
 - [ ] P0.1 — API فهرست ۱۳۵ branch ref را برگرداند و cleanup run `48262090587` با ۰ حذف / ۱۳۲ حفظ موفق شد؛ ۱۳ ref جاافتاده، دو tip غیر-main تغییرکرده و دو شاخهٔ PR تازه ثبت شده‌اند؛ metrics همهٔ ۱۳۵ شاخه نسبت به main جاری هنوز باید به‌طور کامل refresh شود؛ ممیزی branch-level کامل نیست.
@@ -44,7 +44,7 @@
 - Post-merge روی `97a654cecc08009ca2d74b2af69d7f99824b27a5`: CI `48262090413` و CodeQL `48262090507` هر دو PASS؛ Safe cleanup `48262090587` PASS با ۰ حذف / ۱۳۲ حفظ.
 - Dependency refresh کامل است: #228 dependency-review v5، #229 setup-go v7، #231 Robolectric 4.18.1، #233 setup-java v6 و #232 github-script v9 روی current-main baseline ادغام شدند. #230 و #227 closed-unmerged و superseded هستند؛ PR #230 نباید به‌عنوان merged گزارش شود.
 - Issue #224 و #225 با reason=completed بسته شده‌اند. بدنهٔ #224 تصحیح شد تا وضعیت واقعی PR #230 (closed-unmerged) و #233 (merged) را نشان دهد.
-- شمارش زندهٔ فعلی: ۱۳۵ branch ref؛ سه PR باز (#236/#237/#238) و ۱۱ Issue باز. cleanup run قبلی ۰ حذف / ۱۳۲ حفظ کرد؛ شاخه‌های #237 و #238 بعد از آن اضافه شدند.
+- شمارش زندهٔ فعلی: ۱۳۵ branch ref؛ سه PR باز (#236/#237/#239) و ۱۱ Issue باز؛ #238 closed-unmerged/superseded و branch آن برای ممیزی حفظ شده است. cleanup run قبلی ۰ حذف / ۱۳۲ حفظ کرد؛ شاخه‌های #237 و #238 بعد از آن اضافه شدند.
 - درخت repo شامل ۴۳۱ entry / ۳۳۳ blob و ۱۴ workflow است. آخرین تعداد مستندات داخل `docs/` در ممیزی ساختار ۴۹ است؛ بررسی معنایی همهٔ ارجاع‌ها هنوز کامل نیست.
 - P0.5 audit finding: `docs/WEB_PWA.md` متن تاریخی WebView/PWA را به‌عنوان راهنمای فعال عرضه می‌کرد؛ در این PR به‌صراحت آرشیوی می‌شود. `docs/PROFILE-README-SNIPPET.md` لینک Donate را به مسیر ناموجود root اشاره می‌داد؛ مسیر واقعی `docs/community/DONATE.md` است. اسناد `PROJECT_STATUS.md` (compatibility pointer) و `issues-drafts.md` (پیشنهادهای تأییدنشده) عمداً به‌عنوان منابع جاری معرفی نمی‌شوند.
 - `docs/README.md` به‌عنوان Documentation hub کامل‌تر می‌شود تا معماری/تصمیم‌ها/فونت‌ها، نقشه و snapshotها، snippet پروفایل، template و release notes تاریخی را تفکیک‌شده فهرست کند.
