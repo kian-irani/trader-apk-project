@@ -3,6 +3,7 @@
 > Reviewed: 2026-12-08  
 > Canonical platform: Native Android  
 > Current source of truth: [STATUS.md](STATUS.md)
+> Quick local build commands: [BUILDING.md](BUILDING.md)
 
 ## 1. Platform boundary
 
