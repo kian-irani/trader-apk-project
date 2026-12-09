@@ -1,6 +1,6 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-> آخرین بازبینی: 2026-12-09؛ آخرین main `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` (ادغام PR #220؛ post-merge Android CI و CodeQL هر دو زبان PASS).  
+> آخرین بازبینی: 2026-12-09؛ آخرین main `32938b8938373530016a21cea237380b87365cca` (ادغام PR #219 پس از PR #220؛ post-merge Android CI `48197569461`، CodeQL `48197569460` و Safe cleanup `48197569529` در حال اجرا هستند).  
 > مخزن: `kian-irani/trader-apk-project` · شاخه اصلی: `main`  
 > آخرین SHA کد Native با تمام Checkهای exact-head موفق: `93d6cf6db98b7da5f0b7e7a06261146a8a5fe38a` (PR #216). Post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و Safe cleanup روی main SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` موفق‌اند (Runs: `48168793615`، `48168793612`، `48168793769`).  
 > **در حال بررسی:** PR #219 با head `a0ff38ac88bc0585f98163ca80377654e91765a9`؛ تست Dialog در Robolectric سه بار به‌علت semantics/viewport ناپایدار شکست خورد؛ منطق فیلتر به تابع خالص domain منتقل و ماتریس eligibility مستقل تست شد، UI همان تابع را مصرف می‌کند و تست Dialog ناپایدار حذف شد. CI جدید `48197086138` و CodeQL جدید `48197086061` روی head فعلی در حال اجرا هستند؛ CodeQL قبلی `48196069427` روی head قبلی موفق شد. Dependency Review، Documentation Link Check، Artwork و JavaScript/Workflow lint موفق شده‌اند؛ Android Debug + Room schema و Java/Kotlin CodeQL هنوز نتیجه نهایی نداشتند. PR قابل merge گزارش شده اما تا PASS کامل exact-head ادغام نمی‌شود.
@@ -147,7 +147,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 ## نقطه ادامه
 
-1. آخرین main `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` با PR #220 به‌روزرسانی شد؛ exact-head checks آن PASS هستند و post-merge Android CI/CodeQL در Snapshot بالای سند در حال اجرا ثبت شده‌اند. PR #219 برای فیلتر کامل گزینه‌های Close در UI باز است؛ head و وضعیت Checkهای آن در Snapshot بالا ثبت شده و تا سبزشدن همه Checkهای exact-head ادغام نمی‌شود. PR #216 و post-merge main پیشین نیز با تمام Checkها PASS بودند.
+1. آخرین main `32938b8938373530016a21cea237380b87365cca` پس از ادغام PR #220 و #219 به‌روزرسانی شد. exact-head checks هر دو PR PASS هستند؛ post-merge Android CI/CodeQL و Safe cleanup روی این main در Snapshot بالا در حال اجرا ثبت شده‌اند. PR #216 و post-merge main پیشین نیز با تمام Checkها PASS بودند.
 2. انجام Device QA برای Health Connect provenance، pagination، offsets، DST، overlap و حفظ رکوردهای دستی؛ Issueهای #50 و #46.
 3. تکمیل MT5 lifecycle و UI QA روی گوشی: اعطا/لغو مستقل دو Gate، اعلان واقعی، reconnect/replay، force-stop و تأیید عدم Capture پس از revoke. PR #209 Close را به DEAL و حجم کامل محدود کرد؛ PR #212 ORDER را از مسیر open import رد می‌کند؛ PR #214 Close از حساب متفاوت را برای معامله MT5 متصل رد می‌کند؛ PR #216 دکمه‌های import را برای ORDER پنهان می‌کند. Partial close هنوز پشتیبانی نمی‌شود و باید Pending بماند؛ Issueهای #49 و #45.
 4. ادامه UX-00…UX-07، Settings/Permission Center، Backup/Restore و Reminders با تست‌های مستقل و بدون ادعای Device QA پیش از اجرای واقعی.
