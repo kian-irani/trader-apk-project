@@ -79,8 +79,8 @@ def table_milestone_states(document: str) -> dict[str, str]:
         if len(cells) < 3:
             continue
         first, state = cells[0], cells[2]
-        ids = set(re.findall(r"NATIVE-\\d+(?:\\.\\d+)?|UX-\\d{2}", first))
-        for match in re.finditer(r"UX-(\\d{2})\\s*[.…]{1,3}\\s*UX-(\\d{2})", first):
+        ids = set(re.findall(r"NATIVE-\d+(?:\.\d+)?|UX-\d{2}", first))
+        for match in re.finditer(r"UX-(\d{2})\s*[.…]{1,3}\s*UX-(\d{2})", first):
             start, end = int(match.group(1)), int(match.group(2))
             ids.update(f"UX-{n:02d}" for n in range(start, end + 1))
         for milestone in ids:
