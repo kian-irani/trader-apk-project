@@ -58,14 +58,14 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `docs/reconcile-main-after-pr206` | `4ac6cc791917f55db7ddab3c858a85d9a02c4b52` | 2026-12-08T17:54:44Z; diverged, ahead 8/behind 12; 3 files (+40/-29); preserve pending PR/unique-content review |
 | `docs/reconcile-main-after-pr207` | `1bff3f1322c80e9fe4e7ed3a8bac51f10e1b7537` | 2026-12-08T18:45:06Z; diverged, ahead 9/behind 11; 3 files (+26/-24); preserve pending PR/unique-content review |
 | `docs/reconcile-main-after-pr209` | `040016a0e2dc8a04cfcd002ad0f9536f8d0a0e4d` | 2026-12-08T19:05:55Z; diverged, ahead 3/behind 9; 3 files (+20/-18); preserve pending PR/unique-content review |
-| `docs/reconcile-native-status-dec09` | `08387e1859a7549e5a7425eb9ef99ee7c4e5e3cb` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/reconcile-pr191-pr193-ci` | `7283831c78d1c417e8d6b2dbd859e1510d384b78` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/reconcile-pr195-main-a392d6a` | `86d0d1dd0776cd41e9a89faf04ff47c53b990fc8` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/repository-presentation-refresh` | `f9448ecf38dbef0f04a2b9217ecd646784aebfb5` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/resilient-session-execution-2026-12-06` | `60eb3a98485a21fd787468861fdcdb41b16ad7ac` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/status-after-pr205` | `62b5249ed1d5b2f0a2c5b778236b67078ba92a03` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/2026-12-06-native-ux-status-sync` | `350d1ed2d9720fbcd894619e094bb1cb6503c6bf` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs/2026-12-08-integrate-ux-pr170-171` | `7a2530217a056c81c8cf7bdb7ffe015c585392f6` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `docs/reconcile-native-status-dec09` | `08387e1859a7549e5a7425eb9ef99ee7c4e5e3cb` | 2026-12-09T00:41:49Z; diverged, ahead 64/behind 3; 6 files (+41/-14); preserve pending PR/unique-content review |
+| `docs/reconcile-pr191-pr193-ci` | `7283831c78d1c417e8d6b2dbd859e1510d384b78` | 2026-12-08T15:03:18Z; diverged, ahead 7/behind 22; 3 files (+33/-22); preserve pending PR/unique-content review |
+| `docs/reconcile-pr195-main-a392d6a` | `86d0d1dd0776cd41e9a89faf04ff47c53b990fc8` | 2026-12-08T16:19:43Z; diverged, ahead 3/behind 20; 3 files (+15/-12); preserve pending PR/unique-content review |
+| `docs/repository-presentation-refresh` | `f9448ecf38dbef0f04a2b9217ecd646784aebfb5` | 2026-12-07T12:31:43Z; diverged, ahead 21/behind 105; 13 files (+571/-321); preserve pending PR/unique-content review |
+| `docs/resilient-session-execution-2026-12-06` | `60eb3a98485a21fd787468861fdcdb41b16ad7ac` | 2026-12-06T11:40:10Z; diverged, ahead 32/behind 127; 13 files (+596/-122); preserve pending PR/unique-content review |
+| `docs/status-after-pr205` | `62b5249ed1d5b2f0a2c5b778236b67078ba92a03` | 2026-12-08T17:40:14Z; diverged, ahead 1/behind 13; 1 files (+7/-7); preserve pending PR/unique-content review |
+| `docs/2026-12-06-native-ux-status-sync` | `350d1ed2d9720fbcd894619e094bb1cb6503c6bf` | 2026-12-06T08:12:12Z; diverged, ahead 11/behind 128; 9 files (+132/-1); preserve pending PR/unique-content review |
+| `docs/2026-12-08-integrate-ux-pr170-171` | `7a2530217a056c81c8cf7bdb7ffe015c585392f6` | 2026-12-08T09:22:23Z; diverged, ahead 7/behind 50; 6 files (+70/-31); preserve pending PR/unique-content review |
 | `docs-native14-qa-current` | `58419d07dbdc649c9622557f356451dba95bb8c4` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `docs-native14-qa-v2` | `2abd8459b9b23e076370d5ece538c9f9afbe4f99` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `feat/android-native-ux-redesign` | `c4b1f4c948af696a3953b037a52c44f358526cc4` | Preserve; compare ahead/behind, diff and commit date before any action |
