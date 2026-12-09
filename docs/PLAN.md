@@ -180,7 +180,7 @@
 - [ ] **NATIVE-13.1 — Regression semantics و Font Scale برای اجزای مشترک**
   - Scope: اجزای metric/status باید به TalkBack معنای مستقل از رنگ ارائه دهند و در system font scale بزرگ محتوای اصلی را از دست ندهند.
   - پیاده‌سازی: PR #220 تست Compose/Robolectric برای announcement ادغام‌شده `TraderMetricCard`، وضعیت متنی `TraderStatusChip` و نمایش label/value/supporting text در fontScale=2.0 اضافه کرده است.
-  - وضعیت: PR #220 باز؛ head `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4`؛ CI و CodeQL در حال اجرا. فقط پس از PASS exact-head و post-merge این regression بسته می‌شود؛ TalkBack واقعی و font scale روی دستگاه همچنان لازم است.
+  - وضعیت: PR #220 باز؛ head `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4`؛ تمام Checkهای exact-head موفق‌اند: Android CI `48195324206`، CodeQL `48195324122`، Documentation Link Check `48195324123`، Dependency Review `48195324112` و Artwork `48195324145`. منتظر ادغام نهایی و post-merge CI است؛ TalkBack واقعی و font scale روی دستگاه همچنان لازم است.
 
 - [ ] **NATIVE-14 — Native parity و حذف باقیمانده‌های Legacy**
   - پذیرش: هیچ WebView Activity/JS bridge یا asset وبی در APK/runtime نباشد؛ Manifest و Gradle dependency audit؛ smoke test نصب/اجرا/Upgrade/Backup/Reminder/MT5؛ legacy web source فقط در صورت نیاز تاریخی/تست باقی بماند و توسعه محصول روی آن متوقف باشد.
@@ -238,7 +238,7 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 - #215 — Reconcile docs after MT5 account matching؛ ادغام‌شده.
 - #216 — Hide journal import actions for ORDER notifications؛ تست‌های Compose مثبت/منفی؛ ادغام‌شده.
 - #219 — Filter MT5 close candidates by full import eligibility؛ باز؛ assertion semantics اصلاح شده و منتظر CI جدید exact-head است؛ ادغام‌نشده.
-- #220 — Compose accessibility semantics and large-font regression coverage؛ باز و در انتظار CI/CodeQL exact-head؛ ادغام‌نشده.
+- #220 — Compose accessibility semantics and large-font regression coverage؛ تمام Checkهای exact-head PASS؛ باز و منتظر ادغام و post-merge CI.
 
 ### باز
 - #78 تا #88 (۱۱ PR): به‌روزرسانی GitHub Actions، Navigation Compose، Robolectric، Gradle، AGP و Kotlin؛ همه باید با main فعلی بازبینی شوند.
