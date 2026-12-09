@@ -46,6 +46,32 @@ No `.github/FUNDING.yml` is added because the existing support method is a TRON/
 ## Social preview
 The source vector is [`assets/social-preview.svg`](../assets/social-preview.svg). Run the **Export artwork PNGs** workflow from Actions and download the `Life-Trading-Assistant-Artwork-PNG` artifact; it contains `social-preview.png` at exactly 1280×640. Then upload it through **Settings → General → Social preview → Edit → Upload image → Save**. The same artifact contains banner, app icon, store graphic and preview PNGs.
 
+## Security features and alert review
+
+The repository has an active `.github/workflows/codeql.yml` workflow for Java/Kotlin and JavaScript/TypeScript, and `.github/dependabot.yml` still schedules weekly Gradle and GitHub Actions updates. The connected integration could not read the repository's Code Scanning Alerts, Dependabot Alerts or Pages settings endpoints; their enabled/disabled state is not asserted here.
+
+Owner-only verification:
+
+1. Open **Settings → Code security and analysis**.
+2. Under **Dependency graph**, verify it is enabled.
+3. Under **Dependabot**, enable **Dependabot alerts** and **Dependabot security updates** if available. Review security advisories separately from routine version-bump PRs.
+4. Under **Code scanning**, verify the existing CodeQL workflow is enabled and current alerts are reviewed. Do not enable a second overlapping default setup without checking for duplicate analyses.
+5. Under **Secret scanning**, enable secret scanning and push protection if available for this public repository.
+6. Review open alerts, dismiss only with a documented reason, and rotate any credential that was ever committed. Never copy secrets into Issues, PR comments or this repository.
+7. Record the enabled state and any alert disposition in a dated security review entry in `docs/STATUS.md`.
+
+## Milestones and issue triage
+
+The live issue inventory contains 11 pre-existing open issues plus the Phase 0 tracking issue. The connector can read and label issues but cannot create milestones in this session.
+
+Owner-only steps:
+
+1. Open **Issues → Milestones → New milestone**.
+2. Create `NATIVE-10`, `NATIVE-11`, `NATIVE-12`, `NATIVE-13`, `NATIVE-14`, `NATIVE-15`, `UX` and `DOCS / PHASE 0`.
+3. Open each active issue and assign exactly one milestone based on its acceptance scope; do not close device-QA issues merely because CI passes.
+4. Add missing area/severity/type labels where useful (for example `area:mt5`, `area:backup`, `area:ux`, `area:security`, `severity:high`, `type:qa`).
+5. Link every open PR to its tracking issue and keep the issue open until its acceptance criteria are verified.
+
 ## Branch protection / ruleset for `main`
 
 The live repository inventory on 2026-12-09 found ruleset `Allow` (`28878097`) with `enforcement=disabled` and `rules=[]`. This is not active branch protection. The connected GitHub integration cannot enable or edit repository Administration settings.
