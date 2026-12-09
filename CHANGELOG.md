@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased — MT5 close eligibility and shared accessibility regressions
+## Unreleased — MT5 close-import regression coverage
+
+- Merged PR #244 as `b8b6656c07a8b77368e2861fe35473abfa1f787f` on 2026-12-09 after all nine exact-head checks passed. Added a Room/Robolectric regression proving that, when two XAUUSD positions are open on the same account, only the explicitly selected position closes and the other remains unchanged; the inbox event becomes REVIEWED only after successful close. No production code, schema, dependency or permission changes.
+- Merged PR #242 as `57822fcafa7e8f222178ace32770bdfbcd0c8efd` on 2026-12-09 after all exact-head checks passed. Added regressions proving zero-profit closes are recorded as breakeven/reviewed and out-of-order close events remain pending without closing a trade. No production code, schema, dependency or permission changes.
+
+## Unreleased — Shared accessibility regressions
 
 - Merged PR #242 as `57822fcafa7e8f222178ace32770bdfbcd0c8efd` on 2026-12-09 after all exact-head checks passed: Android unit tests, lint, Debug APK assembly, CodeQL (Java/Kotlin and JavaScript/TypeScript), Documentation Link Check, Dependency Review and Artwork export. Added Room/Robolectric regressions proving zero-profit closes are recorded as breakeven/reviewed and out-of-order close events remain pending without closing a trade. No production code, schema, dependency or permission changes.
 
