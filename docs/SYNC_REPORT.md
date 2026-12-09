@@ -659,3 +659,40 @@ The 12 refs below were returned by the current GitHub branches API but were not 
 - Closed-unmerged refs (#227 and #230) remain preserved until their exact content is reviewed, an archive tag can be created and verified, and delete-ref is available. The current GitHub connector has no delete-ref/tag-creation action; local git ls-remote also cannot reach GitHub because DNS is unavailable. Do not infer deletion or rewrite history.
 - Current branch comparison snapshot is intentionally partial: earlier table rows retain the metrics from the earlier main snapshot; 12 newly reconciled refs have current-main metrics above. Refresh all 132 refs after the cleanup workflow is corrected and before declaring Phase 0.1 complete.
 
+
+
+---
+
+## Branch reference delta — live fetch 2026-12-09
+
+**Live branch count: 133 refs**, including main. Open inventory remains one PR (#236) and 11 non-PR Issues. The previous post-#235 count of 132 was superseded by creation of branch test/mt5-parser-ambiguity-guards-20261209; that ref currently points exactly at main.
+
+### Changed or newly observed branch tips
+Comparisons below use main 97a654cecc08009ca2d74b2af69d7f99824b27a5. The exact current tip SHA is recorded before any cleanup action.
+
+| Branch | Current tip SHA | Date (UTC) | Ahead / behind | Diff | Action |
+|---|---|---|---:|---:|---|
+| main | 97a654cecc08009ca2d74b2af69d7f99824b27a5 | 2026-12-09 08:34:11 | 0 / 0 | 0 files | KEEP — canonical branch; never delete |
+| chore/phase0-repository-sync | 7f89259f78b58b1c87a8b524503d2f99d4bfd1ad | 2026-12-09 07:33:20 | 126 / 11 | 37 (+1428/-65) | KEEP — branch advanced after PR #223 merge and still has unique divergent content; inspect before any archive/delete |
+| dependabot/github_actions/actions/setup-node-7 | c84616201e89eae683c1df34ee3e1ff879ddbf93 | 2026-12-09 01:42:15 | 1 / 9 | 5 (+5/-5) | PR #84 merged; record exact head and delete only through corrected merged-PR cleanup workflow |
+| test/mt5-parser-ambiguity-guards-20261209 | 97a654cecc08009ca2d74b2af69d7f99824b27a5 | 2026-12-09 08:34:11 | 0 / 0 | 0 files | KEEP in inventory until exact SHA is consumed by safe cleanup; zero-diff branch is eligible for deletion once recorded |
+
+### Current absence and reclassification
+| Historical row / ref | Live result | Action |
+|---|---|---|
+| dependabot/github_actions/actions/dependency-review-action-5 (deaa00bd46bf1b58e1aff714772e8af5a4db2d62) | Not returned by current branches API | Record as absent; retain historical SHA; the current dependency update is PR #228 / chore branch listed above |
+| dependabot/github_actions/actions/github-script-9 (cbac6a1d9eba06d78fc19fd612dfddbbafbac3ef) | Not returned by current branches API | Record as absent; retain historical SHA; replacement PR #232 merged |
+| dependabot/github_actions/actions/setup-java-6 (b225716f7ffe3167bfd567fa77e0b75cb70333b0) | Not returned by current branches API | Record as absent; retain historical SHA; replacement PR #233 merged |
+| dependabot/gradle/androidx.navigation-navigation-compose-2.10.2 (0d66f457f15af29f9828cdc683444c14289d2cd2) | Not returned by current branches API | Record as absent; PR #79 closed incompatible |
+| dependabot/gradle/com.android.application-9.5.3 (f4fb5bcde9390331b212fd19f3a2ebf7294ab05b) | Not returned by current branches API | Record as absent; PR #87 closed incompatible |
+| dependabot/gradle/gradle-wrapper-9.9.3 (9d934bd181cd0b420ab59a40b79a7f58f1d1b5e8) | Not returned by current branches API | Record as absent; PR #85 closed incompatible |
+| dependabot/gradle/org.jetbrains.kotlin.android-2.5.0 (a757a774555d76004afca26c4b71ce760fe262dc) | Not returned by current branches API | Record as absent; PR #88 closed incompatible |
+| dependabot/gradle/org.robolectric-robolectric-4.18.1 (194e47a9d57222ac4c17d265249a9908d10e6c3a) | Not returned by current branches API | Record as absent; older PR #86 closed and current refresh PR #231 merged |
+| v0.26.0-preview.1, v0.26.0-preview.2, v0.7.0-preview.1, v0.7.0-preview.2 | Release tags, not branch refs | KEEP as release tags; they must not be counted in branch inventory |
+
+### Branch-count reconciliation
+- The live branch API returned 133 refs over two pages (100 + 33). There are 120 live branch names already present in the prior inventory; 13 current refs were missing and are now recorded in the two current-snapshot sections. Three previously recorded tips changed: main, chore/phase0-repository-sync, and dependabot setup-node-7.
+- Ten stale table entries were classified above: six no-longer-present Dependabot refs and four release tags misread by the broad historical table parser. The historical rows remain as an audit trail and are not evidence that those refs still exist.
+- The old tip of chore/phase0-repository-sync was not deleted because its live ref advanced to 7f89259f and has 126 commits ahead / 37 changed files relative to main. Preserve for content review.
+- The test/mt5-parser branch is identical to main and has no open PR association in the live open-PR inventory. It is safe to remove only after this exact SHA is consumed by the corrected cleanup workflow.
+
