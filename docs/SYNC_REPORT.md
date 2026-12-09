@@ -538,3 +538,12 @@ PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `482
 | Issue #224 | Updated scope: #81–#84, #86 and #227; PR #80 merged, #78 superseded | Keep open until dependency updates are reconciled |
 | PR #227 current checks | CI `48254477568` pending; CodeQL `48254477526` pending; Docs `48254477461`, Dependency Review `48254477519`, Artwork `48254477511` passed | No merge before all required checks pass |
 | Open inventory | 7 PRs (#226, #227, #81–#84, #86); 13 issues; 125 branches | Counts fetched live on 2026-12-09 |
+
+
+## Exact branch/merge evidence after PR #242 — 2026-12-09
+
+- Main after squash merge: `57822fcafa7e8f222178ace32770bdfbcd0c8efd`.
+- PR #242: `test/mt5-zero-profit-out-of-order-main-sync-20261209`; exact head `9470907249f827f77f0fd8b43e952948792eec6f`; merge SHA `57822fcafa7e8f222178ace32770bdfbcd0c8efd`.
+- Exact-head checks: Android CI `48280230799` PASS (unit tests, Android lint, Debug APK and Room schema artifacts); CodeQL `48280230340` PASS (Java/Kotlin and JavaScript/TypeScript); Documentation Link Check `48280230548` PASS; Dependency Review `48280230443` PASS; Artwork export `48280230426` PASS.
+- Post-merge safe cleanup run `48280811167` PASS with 0 deleted / 85 preserved. The PR #242 source branch was preserved because this exact tip was not yet present in the committed inventory at execution time; it is recorded here for a future guarded cleanup run. No divergent or unreviewed branch is authorized for deletion.
+- Post-merge CI run `48280811226` and CodeQL run `48280810963` were still running at the time this record was authored; do not mark them PASS until completed.

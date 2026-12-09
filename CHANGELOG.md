@@ -2,6 +2,8 @@
 
 ## Unreleased — MT5 close eligibility and shared accessibility regressions
 
+- Merged PR #242 as `57822fcafa7e8f222178ace32770bdfbcd0c8efd` on 2026-12-09 after all exact-head checks passed: Android unit tests, lint, Debug APK assembly, CodeQL (Java/Kotlin and JavaScript/TypeScript), Documentation Link Check, Dependency Review and Artwork export. Added Room/Robolectric regressions proving zero-profit closes are recorded as breakeven/reviewed and out-of-order close events remain pending without closing a trade. No production code, schema, dependency or permission changes.
+
 - Merged PR #221 (`d45da8339194c632151c4142b7bac553399f95f6`): reconciled README, roadmap, execution plan and status after PRs #219/#220; Phase 0 inventory and current Native acceptance gates remain active.
 - Added Phase 0 repository inventory (`docs/SYNC_REPORT.md`), full tracked-file map, SHA-gated branch cleanup, bilingual milestone/status synchronization, wallet-integrity guard and docs-sync CI validation; repaired static-site assets and legacy web icon references.
 - Merged PR #223 as `8342b57e420c55077088baf0f1cccffacd81d55b`: completed the 125-branch baseline inventory, refreshed the 333-file repository map, added explicit permissions/concurrency to all 14 workflows, and verified main CI/CodeQL/docs/Web/Pages/cleanup.
