@@ -1,10 +1,9 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-> آخرین بازبینی: 2026-12-09؛ PRهای #211، #212، #214، #215 و #216 ادغام شدند.  
-> مخزن: `kian-irani/trader-apk-project`  
-> شاخه اصلی: `main`  
-> آخرین main: `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` (ادغام PR #216؛ UI واردسازی MT5 برای ORDER غیرفعال است)  
-> آخرین SHA کد Native با تمام Checkهای exact-head موفق: `93d6cf6db98b7da5f0b7e6a06261146a8a5fe38a` (PR #216؛ Android Debug + Room schema، Java/Kotlin و JavaScript CodeQL و سایر Checkها PASS). Post-merge روی main SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` نیز Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و Safe cleanup همگی PASS شدند (Runs: `48168793615`، `48168793612`، `48168793769`).
+> آخرین بازبینی: 2026-12-09؛ آخرین main تأییدشده `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` (PR #216).  
+> مخزن: `kian-irani/trader-apk-project` · شاخه اصلی: `main`  
+> آخرین SHA کد Native با تمام Checkهای exact-head موفق: `93d6cf6db98b7da5f0b7e7a06261146a8a5fe38a` (PR #216). Post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و Safe cleanup روی main SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` موفق‌اند (Runs: `48168793615`، `48168793612`، `48168793769`).  
+> **در حال بررسی:** PR #219 با head `24b3dc930ef86da3c812c4054d861dac2edf5300`؛ CI `48194735745` و CodeQL `48194735764` در آخرین بررسی هنوز in progress بودند. Dependency Review، Documentation Link Check، Artwork و JavaScript/Workflow lint موفق شده‌اند؛ Android Debug + Room schema و Java/Kotlin CodeQL هنوز نتیجه نهایی نداشتند. PR قابل merge گزارش شده اما تا PASS کامل exact-head ادغام نمی‌شود.
 
 ## خلاصه اجرایی
 
@@ -147,7 +146,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 
 ## نقطه ادامه
 
-1. PR #216 روی main SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` ادغام شده است. تمام ۸ Check exact-head روی SHA `93d6cf6db98b7da5f0b7e6a06261146a8a5fe38a` موفق بودند؛ post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe cleanup نیز روی همین merge SHA PASS شدند.
+1. PR #216 روی main SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` ادغام شده است. PR #219 برای فیلتر کامل گزینه‌های Close در UI باز است؛ head و وضعیت Checkها در Snapshot بالای سند ثبت شده و تا سبزشدن همه Checkها ادغام نمی‌شود. تمام ۸ Check exact-head روی SHA `93d6cf6db98b7da5f0b7e6a06261146a8a5fe38a` موفق بودند؛ post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe cleanup نیز روی همین merge SHA PASS شدند.
 2. انجام Device QA برای Health Connect provenance، pagination، offsets، DST، overlap و حفظ رکوردهای دستی؛ Issueهای #50 و #46.
 3. تکمیل MT5 lifecycle و UI QA روی گوشی: اعطا/لغو مستقل دو Gate، اعلان واقعی، reconnect/replay، force-stop و تأیید عدم Capture پس از revoke. PR #209 Close را به DEAL و حجم کامل محدود کرد؛ PR #212 ORDER را از مسیر open import رد می‌کند؛ PR #214 Close از حساب متفاوت را برای معامله MT5 متصل رد می‌کند؛ PR #216 دکمه‌های import را برای ORDER پنهان می‌کند. Partial close هنوز پشتیبانی نمی‌شود و باید Pending بماند؛ Issueهای #49 و #45.
 4. ادامه UX-00…UX-07، Settings/Permission Center، Backup/Restore و Reminders با تست‌های مستقل و بدون ادعای Device QA پیش از اجرای واقعی.
