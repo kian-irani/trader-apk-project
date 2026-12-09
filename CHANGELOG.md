@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased — K-U roadmap registration
+
+- Registered granular K–O quality/offline feature work and Q–U post-release governance phases in PLAN, MASTER_ROADMAP and FEATURES; Q–U remain blocked until Native RC, Preview, owner device QA and written approval.
+- Recorded the owner-approved P0–P4 scope: safe MT5 parser/matcher, automatic template planner, full Welcome/Onboarding/Settings and UX/QA.
+- Added detailed microtasks for WORKFLOW-02, REPO-01, BRANCH-01 and DOC-03 ahead of feature execution.
+- Updated the Legacy analysis with the two owner-supplied MT5 notification screenshots; account identifiers are intentionally excluded. Corrected the directly executed Legacy test count to 20 passing assertions.
+
+
+## Unreleased — Direct Legacy ZIP source verification
+
+- Extracted and reviewed the uploaded archive directly: MT5 listener filtering/queue/dedupe, JavaScript event grammar/state machine, all existing parser assertions, WebView bridge, Tehran alarm scheduling and legacy manifest permissions.
+- Recorded the exact gap between Legacy and Native: order operations/types, related tickets, Position Modified old/new SL/TP, explicit zero/removal semantics and deterministic out-of-order replay are not yet implemented in the Native parser/matcher.
+- Confirmed that the ZIP contains three application UI screenshots but no raw MT5 notification screenshots; the Legacy test fixture itself states its strings came from real phone notifications with the account number replaced.
+- No runtime code, permission, schema or dependency changed in this documentation update. WebView/JavaScript, INTERNET, USE_EXACT_ALARM and external price/news fetch remain excluded from Native.
+
+## Unreleased — Direct legacy ZIP audit and approved Native completion scope
+
+- Extracted and reviewed all relevant ZIP sources: MT5 notification listener/parser/tests, WebView bridge, weekly Tehran alarm scheduler, Manifest, HTML planner and build workflow; archive inventory was reviewed without adding SHA/file bookkeeping to living docs.
+- Executed the extracted Legacy Node parser suite; all 19 printed assertions passed. Recorded uncovered risks: profit-based DEAL classification, heuristic close matching without authoritative order-ticket matching, null/zero SL/TP ambiguity, per-batch-only ordering, raw notification persistence and incomplete event history.
+- Added granular MT5 parser/matcher/privacy and Planner DST/reminder lifecycle microtasks. Legacy WebView, raw notification storage, INTERNET-dependent quote retrieval and PWA behavior remain excluded from Native.
+
 ## Unreleased — Post-PR #252 repository sync
 
 - Merged PR #252 as `af48b4f9b01836dfed975332181516c2d27653b2` on 2026-12-09. Synced STATUS, PLAN, MASTER_ROADMAP, ROADMAP, CHANGELOG and exact branch inventory.

@@ -10,7 +10,7 @@
 
 - Kotlin و Jetpack Compose / Material 3
 - AndroidX Activity و Navigation
-- Room برای داده ساختاریافته؛ Schema فعلی مستندشده v5
+- Room برای داده ساختاریافته؛ Schema فعلی v7 (طبق generated snapshot در app/schemas)
 - DataStore Preferences برای تنظیمات سبک
 - Coroutines و Flow
 - JDK 17، Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin 2.3.0 و Android SDK 36 طبق Toolchain فعلی؛ پیش از تغییر، فایل‌های Gradle و ADR بررسی شوند.

@@ -10,6 +10,8 @@
 | [برنامه اجرایی](PLAN.md) | تسک‌های فعال، معیار پذیرش و اقدام بعدی |
 | [مستررودمپ](MASTER_ROADMAP.md) | دامنه محصول، معماری هدف، فازها و معیار خروج |
 | [فهرست قابلیت‌ها](FEATURES.md) | موجود، ناقص، برنامه‌ریزی‌شده و خارج از Scope |
+| [تحلیل WebView قدیمی](LEGACY-WEBVIEW-ANALYSIS.md) | ماتریس رفتار Legacy به Native و موارد خارج از Scope |
+| [ADR قابلیت‌های متصل پس از انتشار](ADR-CONNECTED-FEATURES-AFTER-RELEASE.md) | پیشنهاد دو flavor؛ Proposed و بدون مجوز اجرا تا Gate و تأیید مالک |
 | [معماری](ARCHITECTURE.md) | لایه‌ها، ذخیره‌سازی و مرزهای Platform |
 | [محدوده محصول](PRODUCT_SCOPE.md) | مأموریت و اصول محصول |
 | [سیستم طراحی](DESIGN_SYSTEM.md) | توکن‌ها، تایپوگرافی و قواعد UI |
@@ -51,3 +53,4 @@
 - Roadmap دامنه و ترتیب فازها را تعریف می‌کند و جایگزین وضعیت اجرایی نیست.
 - گزارش‌های تاریخی صرفاً سابقه‌اند و بر main/Actions جاری اولویت ندارند.
 - WebView/PWA هیچ مسیر توسعه محصول ندارند؛ اسناد آن‌ها فقط در صورت نیاز تاریخی باقی می‌مانند.
+- تحلیل مستقیم ZIP قدیمی، grammar اعلان MT5، رفتار صف و gapهای Native فقط در [LEGACY-WEBVIEW-ANALYSIS.md](LEGACY-WEBVIEW-ANALYSIS.md) ثبت می‌شوند؛ WebView/JS به Runtime بازنمی‌گردند.

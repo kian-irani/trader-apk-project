@@ -85,7 +85,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | Milestone | Scope | State |
 |---|---|---|
 | UX-00…UX-07 | Native design system, modules/settings, onboarding, dashboard, trading, planner and accessibility | Partial; acceptance criteria remain open |
-| NATIVE-10 | MT5 notification listener and review/import pipeline | Implemented; physical-device permission lifecycle and real-format QA remain |
+| NATIVE-10 | MT5 notification listener and review/import pipeline | Partial; supported parser formats work, while full order-type/operation parsing, SL/TP change tracking and ticket-based auto-matching remain planned |
 | NATIVE-10.9 | Close candidate eligibility | PR #219 merged; exact-head and post-merge main CI/CodeQL PASS |
 | NATIVE-11 | Encrypted Room/DataStore backup and restore | Implemented with automated recovery tests; physical-device QA remains |
 | NATIVE-12 | Life, trading, wellness and finance reports | Integrated; final calculation and UX review remain |
@@ -190,7 +190,7 @@ web/                 Legacy web/PWA reference; not the Native runtime
 
 ## MetaTrader notification logging
 
-The Native listener is implemented as an opt-in feature. Capture requires both Android Notification Access and explicit in-app consent. The service filters MetaTrader sources, parses supported notification formats and stores structured fields plus a deduplication digest in Room; raw notification text is transient. Events remain pending until user review, and trade import requires explicit confirmation. Physical-device permission/revocation/restart and real-format QA remain open. See [METATRADER-LOGGING.md](docs/METATRADER-LOGGING.md).
+The Native listener is an opt-in feature. Capture requires both Android Notification Access and explicit in-app consent. The service filters MetaTrader sources, parses a limited set of supported formats and stores structured fields plus a deduplication digest in Room; raw notification text is transient. Full order operation/type parsing, position SL/TP change tracking and ticket-based automatic matching are not implemented yet. Events remain pending until user review, and trade import requires explicit confirmation. Physical-device permission/revocation/restart and real-format QA remain open. See [METATRADER-LOGGING.md](docs/METATRADER-LOGGING.md).
 
 ## Documentation
 
