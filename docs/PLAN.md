@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main `0059ce155225de7efba2990a7e398fd876798cc4` پس از merge PR #248 است. PR #246 ورودی‌های Today را پوشش داد؛ PR #248 dependency Registry را اصلاح کرد تا Sleep/Habits/Fitness/Study/Personal بدون Planner قابل فعال‌سازی باشند؛ Journal→Trading و Reports→Planner+Trading حفظ شدند. Exact-head Android CI، هر دو CodeQL، Dependency Review، Documentation Link و Artwork برای #248 موفق شدند. Post-merge CI `48300532780` و CodeQL `48300532697` هنگام snapshot در حال اجرا؛ cleanup `48300532638` موفق با ۰ حذف / ۷۴ حفظ. آخرین cleanup inventory کامل قبلی: run `48299182537`، ۱۶ حذف / ۷۳ حفظ.
+> آخرین بازبینی: 2026-12-09؛ main `9e37465022c5d9fb6cec40833c9892247cf714d3` پس از merge PR #249 است. PR #248 dependency Registry را اصلاح کرد تا Sleep/Habits/Fitness/Study/Personal بدون Planner فعال شوند؛ Journal→Trading و Reports→Planner+Trading حفظ شدند. PR #249 اسناد و inventory را sync کرد. Post-merge CI `48301797829`، CodeQL `48301797881`، Docs `48301798080` و cleanup `48301797768` همگی PASS؛ cleanup دقیقاً ۲ شاخهٔ ادغام‌شده را حذف و ۷۳ را حفظ کرد.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)

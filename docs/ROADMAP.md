@@ -19,13 +19,13 @@
 
 این جدول هدف نسخه‌ها را نشان می‌دهد؛ ادغام کد یا CI سبز به‌تنهایی به معنی تکمیل نسخه یا انتشار APK نیست.
 
-## وضعیت واقعی در ۹ دسامبر ۲۰۲۶ — main `0059ce155225de7efba2990a7e398fd876798cc4`
+## وضعیت واقعی در ۹ دسامبر ۲۰۲۶ — main `9e37465022c5d9fb6cec40833c9892247cf714d3`
 
-- PR #246 ادغام شد؛ regression test تضمین می‌کند ورودی‌های فعال Life، Wellness و Personal در Today وقتی Planner خاموش است، نمایش داده شوند و callback درست اجرا شود.
-- PR #248 Registry را اصلاح کرد تا Sleep/Habits/Fitness/Study/Personal مستقل از Planner باشند؛ dependencyهای واقعی Journal→Trading و Reports→Planner+Trading حفظ شدند.
-- Exact-head Android CI، CodeQL Java/Kotlin و JavaScript/TypeScript، Dependency Review، Documentation Link Check و Artwork برای PR #248 PASS شدند.
-- Post-merge CI `48300532780` و CodeQL `48300532697` هنگام snapshot در حال اجرا بودند؛ safe cleanup `48300532638` موفق شد اما با ۰ حذف / ۷۴ حفظ، چون snapshot شاخه‌ها هنوز از قبل از merge بود.
-- Safe cleanup قبلی پس از #247: ۱۶ شاخه حذف و ۷۳ حفظ؛ snapshot جدید refها و tip SHAهای دقیق را برای پاک‌سازی شاخه‌های ادغام‌شده #247/#248 ثبت می‌کند.
+- PR #246 ورودی‌های فعال Life، Wellness و Personal در Today را هنگام خاموش‌بودن Planner تست می‌کند.
+- PR #248 Registry را اصلاح کرد تا Sleep/Habits/Fitness/Study/Personal مستقل از Planner باشند؛ dependencyهای Journal→Trading و Reports→Planner+Trading حفظ شدند.
+- PR #249 وضعیت فازها و inventory دقیق SHA شاخه‌ها را همگام کرد و با تمام بررسی‌های exact-head سبز ادغام شد.
+- Post-merge Android CI `48301797829`، CodeQL `48301797881`، Documentation Link Check `48301798080` و Safe topic branch cleanup `48301797768` روی main همگی PASS هستند.
+- Safe cleanup پس از PR #249 دقیقاً دو شاخهٔ ادغام‌شدهٔ #247 و #248 را حذف کرد و ۷۳ شاخه را حفظ کرد؛ unique/diverged/policy work محفوظ ماند.
 - PHASE A پایه Native تکمیل؛ PHASE B/C یکپارچه و dependency registry اصلاح‌شده با پذیرش فیزیکی باز؛ PHASE D/G هسته ژورنال/گزارش با صحت محاسبات و UX باز؛ PHASE E/F پیاده‌سازی و تست خودکار با Device QA باز؛ PHASE H جزئی؛ PHASE I Runtime مرزبندی شده ولی audit نهایی باز؛ PHASE J تا عبور از Gateها مسدود است.
 - MT5 automated close regressions: PR #237 ambiguity/safe selection، PR #242 breakeven/out-of-order و PR #244 explicit hedged selection.
 - Health Connect و Backup/Restore پیاده‌سازی و تست خودکار دارند؛ اعتبارسنجی provider واقعی، permissions، interruptions و restore باید روی دستگاه انجام شود.
