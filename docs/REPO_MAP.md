@@ -1,0 +1,377 @@
+# Repository file map
+
+Snapshot: 2026-12-09
+Main SHA: `d45da8339194c632151c4142b7bac553399f95f6`
+Source: recursive Git tree API (`truncated=false`), 417 tracked tree entries.
+
+## Inventory summary
+- `.github/`: 26 tracked files
+- `.gitignore/`: 1 tracked files
+- `AGENTS.md/`: 1 tracked files
+- `CHANGELOG.md/`: 1 tracked files
+- `CODE_OF_CONDUCT.md/`: 1 tracked files
+- `CONTRIBUTING.md/`: 1 tracked files
+- `LICENSE/`: 1 tracked files
+- `PRIVACY.md/`: 1 tracked files
+- `README.fa.md/`: 1 tracked files
+- `README.md/`: 1 tracked files
+- `SECURITY.md/`: 1 tracked files
+- `VERSION/`: 1 tracked files
+- `app/`: 153 tracked files
+- `assets/`: 18 tracked files
+- `build.gradle/`: 1 tracked files
+- `docs-site/`: 8 tracked files
+- `docs/`: 58 tracked files
+- `gradle.properties/`: 1 tracked files
+- `gradle/`: 2 tracked files
+- `gradlew/`: 1 tracked files
+- `gradlew.bat/`: 1 tracked files
+- `scripts/`: 12 tracked files
+- `settings.gradle/`: 1 tracked files
+- `store/`: 4 tracked files
+- `tests/`: 10 tracked files
+- `web/`: 14 tracked files
+- Total tracked tree entries (files + directories): 417
+- Tracked blobs: 321
+- Directories: 96
+
+## Classification rules
+- Native Android implementation and tests: `app/` (Kotlin/Java, Compose resources, test fixtures).
+- Room generated snapshots: `app/schemas/`; generated output only, never hand-edit.
+- GitHub governance/workflows: `.github/`.
+- Documentation: `docs/`, with ADR, governance, community, releases, brand, licenses and screenshots subtrees.
+- Static site: `docs-site/`; informational only, not Android runtime.
+- Legacy web/PWA: `web/`; frozen, excluded from Android runtime, retained only for regression/history until NATIVE-14 audit closes.
+- Build infrastructure: root Gradle files and `gradle/`.
+- Root artwork: `assets/`; store metadata: `store/`; automation/regression scripts: `scripts/` and `tests/`.
+
+## Tracked file inventory
+- `.github/CODEOWNERS` — GitHub configuration and workflows; 14 bytes
+- `.github/ISSUE_TEMPLATE/bug_report.yml` — GitHub configuration and workflows; 1823 bytes
+- `.github/ISSUE_TEMPLATE/config.yml` — GitHub configuration and workflows; 300 bytes
+- `.github/ISSUE_TEMPLATE/feature_request.yml` — GitHub configuration and workflows; 1452 bytes
+- `.github/ISSUE_TEMPLATE/question.yml` — GitHub configuration and workflows; 644 bytes
+- `.github/ISSUE_TEMPLATE/ux_feedback.yml` — GitHub configuration and workflows; 901 bytes
+- `.github/PULL_REQUEST_TEMPLATE.md` — GitHub configuration and workflows; 1350 bytes
+- `.github/dependabot.yml` — GitHub configuration and workflows; 260 bytes
+- `.github/labeler.yml` — GitHub configuration and workflows; 358 bytes
+- `.github/labels.yml` — GitHub configuration and workflows; 725 bytes
+- `.github/skills/README.md` — GitHub configuration and workflows; 1280 bytes
+- `.github/skills/github-project-phase-delivery/SKILL.md` — GitHub configuration and workflows; 10049 bytes
+- `.github/workflows/artwork-export.yml` — GitHub configuration and workflows; 716 bytes
+- `.github/workflows/build.yml` — GitHub configuration and workflows; 3024 bytes
+- `.github/workflows/ci.yml` — GitHub configuration and workflows; 3644 bytes
+- `.github/workflows/codeql.yml` — GitHub configuration and workflows; 1763 bytes
+- `.github/workflows/delete-merged-topic-branch.yml` — GitHub configuration and workflows; 2676 bytes
+- `.github/workflows/dependency-review.yml` — GitHub configuration and workflows; 1156 bytes
+- `.github/workflows/link-check.yml` — GitHub configuration and workflows; 622 bytes
+- `.github/workflows/pages.yml` — GitHub configuration and workflows; 2157 bytes
+- `.github/workflows/phase-preview-release.yml` — GitHub configuration and workflows; 4240 bytes
+- `.github/workflows/release.yml` — GitHub configuration and workflows; 6390 bytes
+- `.github/workflows/room-schema-record.yml` — GitHub configuration and workflows; 2030 bytes
+- `.github/workflows/screenshot-baseline-commit.yml` — GitHub configuration and workflows; 2282 bytes
+- `.github/workflows/screenshot-record.yml` — GitHub configuration and workflows; 1626 bytes
+- `.github/workflows/web-validation.yml` — GitHub configuration and workflows; 1028 bytes
+- `.gitignore` — Root/build/legal/community; 330 bytes
+- `AGENTS.md` — Root/build/legal/community; 11077 bytes
+- `CHANGELOG.md` — Root/build/legal/community; 18552 bytes
+- `CODE_OF_CONDUCT.md` — Root/build/legal/community; 1362 bytes
+- `CONTRIBUTING.md` — Root/build/legal/community; 2245 bytes
+- `LICENSE` — Root/build/legal/community; 1067 bytes
+- `PRIVACY.md` — Root/build/legal/community; 3016 bytes
+- `README.fa.md` — Root/build/legal/community; 25106 bytes
+- `README.md` — Root/build/legal/community; 19545 bytes
+- `SECURITY.md` — Root/build/legal/community; 1622 bytes
+- `VERSION` — Root/build/legal/community; 8 bytes
+- `app/build.gradle` — Root/build/legal/community; 3824 bytes
+- `app/schemas/README.md` — Room schema snapshots; 862 bytes
+- `app/schemas/ir.trader.journal.data.local.TraderDatabase/1.json` — Room schema snapshots; 15428 bytes
+- `app/schemas/ir.trader.journal.data.local.TraderDatabase/2.json` — Room schema snapshots; 28325 bytes
+- `app/schemas/ir.trader.journal.data.local.TraderDatabase/3.json` — Room schema snapshots; 33974 bytes
+- `app/schemas/ir.trader.journal.data.local.TraderDatabase/4.json` — Room schema snapshots; 38358 bytes
+- `app/schemas/ir.trader.journal.data.local.TraderDatabase/5.json` — Room schema snapshots; 38696 bytes
+- `app/schemas/ir.trader.journal.data.local.TraderDatabase/6.json` — Room schema snapshots; 39483 bytes
+- `app/schemas/ir.trader.journal.data.local.TraderDatabase/7.json` — Room schema snapshots; 39655 bytes
+- `app/src/debug/AndroidManifest.xml` — Native Android source/tests/resources; 368 bytes
+- `app/src/main/AndroidManifest.xml` — Native Android source/tests/resources; 3394 bytes
+- `app/src/main/assets/backup.js` — Native Android source/tests/resources; 8597 bytes
+- `app/src/main/assets/dashboard.js` — Native Android source/tests/resources; 1483 bytes
+- `app/src/main/assets/habits.js` — Native Android source/tests/resources; 6422 bytes
+- `app/src/main/assets/icon-192.png` — Native Android source/tests/resources; 2964 bytes
+- `app/src/main/assets/icon.svg` — Native Android source/tests/resources; 379 bytes
+- `app/src/main/assets/index.html` — Native Android source/tests/resources; 147234 bytes
+- `app/src/main/assets/manifest.webmanifest` — Native Android source/tests/resources; 503 bytes
+- `app/src/main/assets/mt.js` — Native Android source/tests/resources; 6836 bytes
+- `app/src/main/assets/planner.js` — Native Android source/tests/resources; 4242 bytes
+- `app/src/main/assets/sleep.js` — Native Android source/tests/resources; 5039 bytes
+- `app/src/main/assets/sw.js` — Native Android source/tests/resources; 843 bytes
+- `app/src/main/assets/workout-store.js` — Native Android source/tests/resources; 6819 bytes
+- `app/src/main/assets/workout-ui.js` — Native Android source/tests/resources; 18641 bytes
+- `app/src/main/assets/workouts.js` — Native Android source/tests/resources; 6778 bytes
+- `app/src/main/java/ir/trader/journal/HealthPermissionRationaleActivity.kt` — Native Android source/tests/resources; 2317 bytes
+- `app/src/main/java/ir/trader/journal/Mt5NotificationListenerService.kt` — Native Android source/tests/resources; 6378 bytes
+- `app/src/main/java/ir/trader/journal/NativeMainActivity.kt` — Native Android source/tests/resources; 3606 bytes
+- `app/src/main/java/ir/trader/journal/data/TraderAppContainer.kt` — Native Android source/tests/resources; 2038 bytes
+- `app/src/main/java/ir/trader/journal/data/backup/BackupEncryption.kt` — Native Android source/tests/resources; 3663 bytes
+- `app/src/main/java/ir/trader/journal/data/backup/FullAppBackupCodec.kt` — Native Android source/tests/resources; 22002 bytes
+- `app/src/main/java/ir/trader/journal/data/backup/FullAppBackupRepository.kt` — Native Android source/tests/resources; 6478 bytes
+- `app/src/main/java/ir/trader/journal/data/backup/FullAppRestoreJournal.kt` — Native Android source/tests/resources; 1821 bytes
+- `app/src/main/java/ir/trader/journal/data/backup/FullAppRoomBackupRepository.kt` — Native Android source/tests/resources; 8975 bytes
+- `app/src/main/java/ir/trader/journal/data/backup/WellnessBackupRepository.kt` — Native Android source/tests/resources; 12545 bytes
+- `app/src/main/java/ir/trader/journal/data/health/HealthConnectSleepReader.kt` — Native Android source/tests/resources; 5438 bytes
+- `app/src/main/java/ir/trader/journal/data/local/RoomStorage.kt` — Native Android source/tests/resources; 27369 bytes
+- `app/src/main/java/ir/trader/journal/data/repository/DataStoreReminderRepository.kt` — Native Android source/tests/resources; 7697 bytes
+- `app/src/main/java/ir/trader/journal/data/repository/Mt5NotificationImportRepository.kt` — Native Android source/tests/resources; 6148 bytes
+- `app/src/main/java/ir/trader/journal/data/repository/Mt5NotificationInboxRepository.kt` — Native Android source/tests/resources; 5569 bytes
+- `app/src/main/java/ir/trader/journal/data/repository/PersonalRepositories.kt` — Native Android source/tests/resources; 2750 bytes
+- `app/src/main/java/ir/trader/journal/data/repository/RoomRepositories.kt` — Native Android source/tests/resources; 5832 bytes
+- `app/src/main/java/ir/trader/journal/data/repository/WellnessRepositories.kt` — Native Android source/tests/resources; 4904 bytes
+- `app/src/main/java/ir/trader/journal/data/settings/AppSettingsRepository.kt` — Native Android source/tests/resources; 2994 bytes
+- `app/src/main/java/ir/trader/journal/data/settings/Mt5CaptureStatusRepository.kt` — Native Android source/tests/resources; 1531 bytes
+- `app/src/main/java/ir/trader/journal/domain/model/AppModuleRegistry.kt` — Native Android source/tests/resources; 3825 bytes
+- `app/src/main/java/ir/trader/journal/domain/model/BackupModels.kt` — Native Android source/tests/resources; 571 bytes
+- `app/src/main/java/ir/trader/journal/domain/model/Models.kt` — Native Android source/tests/resources; 7384 bytes
+- `app/src/main/java/ir/trader/journal/domain/model/PersonalModels.kt` — Native Android source/tests/resources; 1605 bytes
+- `app/src/main/java/ir/trader/journal/domain/model/Reminder.kt` — Native Android source/tests/resources; 1252 bytes
+- `app/src/main/java/ir/trader/journal/domain/model/WellnessModels.kt` — Native Android source/tests/resources; 3901 bytes
+- `app/src/main/java/ir/trader/journal/domain/repository/Repositories.kt` — Native Android source/tests/resources; 3360 bytes
+- `app/src/main/java/ir/trader/journal/domain/scheduling/PlannerSchedule.kt` — Native Android source/tests/resources; 3114 bytes
+- `app/src/main/java/ir/trader/journal/domain/scheduling/ReminderSchedule.kt` — Native Android source/tests/resources; 1364 bytes
+- `app/src/main/java/ir/trader/journal/domain/trading/Mt5CloseCandidatePolicy.kt` — Native Android source/tests/resources; 1270 bytes
+- `app/src/main/java/ir/trader/journal/domain/trading/Mt5NotificationCaptureOutcome.kt` — Native Android source/tests/resources; 390 bytes
+- `app/src/main/java/ir/trader/journal/domain/trading/Mt5NotificationCapturePolicy.kt` — Native Android source/tests/resources; 529 bytes
+- `app/src/main/java/ir/trader/journal/domain/trading/Mt5NotificationParser.kt` — Native Android source/tests/resources; 5223 bytes
+- `app/src/main/java/ir/trader/journal/domain/trading/Mt5NotificationSourceFilter.kt` — Native Android source/tests/resources; 454 bytes
+- `app/src/main/java/ir/trader/journal/domain/trading/Mt5PendingNotification.kt` — Native Android source/tests/resources; 608 bytes
+- `app/src/main/java/ir/trader/journal/domain/trading/TradeAnalytics.kt` — Native Android source/tests/resources; 6142 bytes
+- `app/src/main/java/ir/trader/journal/domain/trading/TradeNotesCodec.kt` — Native Android source/tests/resources; 1386 bytes
+- `app/src/main/java/ir/trader/journal/domain/trading/TradeRiskCalculator.kt` — Native Android source/tests/resources; 1645 bytes
+- `app/src/main/java/ir/trader/journal/platform/Mt5NotificationCaptureCoordinator.kt` — Native Android source/tests/resources; 4007 bytes
+- `app/src/main/java/ir/trader/journal/platform/NotificationListenerAccess.kt` — Native Android source/tests/resources; 813 bytes
+- `app/src/main/java/ir/trader/journal/reminders/NativeReminderReceivers.kt` — Native Android source/tests/resources; 11341 bytes
+- `app/src/main/java/ir/trader/journal/ui/components/DesignSystemGalleryScreen.kt` — Native Android source/tests/resources; 4345 bytes
+- `app/src/main/java/ir/trader/journal/ui/components/TraderComponents.kt` — Native Android source/tests/resources; 5423 bytes
+- `app/src/main/java/ir/trader/journal/ui/dashboard/DailyProgressRing.kt` — Native Android source/tests/resources; 1691 bytes
+- `app/src/main/java/ir/trader/journal/ui/dashboard/DailyTimeline.kt` — Native Android source/tests/resources; 7053 bytes
+- `app/src/main/java/ir/trader/journal/ui/life/LifeScreens.kt` — Native Android source/tests/resources; 27689 bytes
+- `app/src/main/java/ir/trader/journal/ui/navigation/AppDestination.kt` — Native Android source/tests/resources; 1453 bytes
+- `app/src/main/java/ir/trader/journal/ui/navigation/AppNavigation.kt` — Native Android source/tests/resources; 28557 bytes
+- `app/src/main/java/ir/trader/journal/ui/onboarding/NotificationListenerAccess.kt` — Native Android source/tests/resources; 607 bytes
+- `app/src/main/java/ir/trader/journal/ui/onboarding/OnboardingSettingsScreens.kt` — Native Android source/tests/resources; 31526 bytes
+- `app/src/main/java/ir/trader/journal/ui/personal/PersonalScreens.kt` — Native Android source/tests/resources; 18984 bytes
+- `app/src/main/java/ir/trader/journal/ui/planner/PlannerScreens.kt` — Native Android source/tests/resources; 28970 bytes
+- `app/src/main/java/ir/trader/journal/ui/reports/LifeAndFinanceReportsScreen.kt` — Native Android source/tests/resources; 13009 bytes
+- `app/src/main/java/ir/trader/journal/ui/reports/TradingReportsScreen.kt` — Native Android source/tests/resources; 12250 bytes
+- `app/src/main/java/ir/trader/journal/ui/settings/FullAppBackupScreen.kt` — Native Android source/tests/resources; 17026 bytes
+- `app/src/main/java/ir/trader/journal/ui/theme/Color.kt` — Native Android source/tests/resources; 4149 bytes
+- `app/src/main/java/ir/trader/journal/ui/theme/DesignTokens.kt` — Native Android source/tests/resources; 1212 bytes
+- `app/src/main/java/ir/trader/journal/ui/theme/Theme.kt` — Native Android source/tests/resources; 3556 bytes
+- `app/src/main/java/ir/trader/journal/ui/theme/Type.kt` — Native Android source/tests/resources; 2024 bytes
+- `app/src/main/java/ir/trader/journal/ui/trading/TradingNumberFormatter.kt` — Native Android source/tests/resources; 1016 bytes
+- `app/src/main/java/ir/trader/journal/ui/trading/TradingScreens.kt` — Native Android source/tests/resources; 36804 bytes
+- `app/src/main/java/ir/trader/journal/ui/util/DateFormatter.kt` — Native Android source/tests/resources; 743 bytes
+- `app/src/main/java/ir/trader/journal/ui/wellness/WellnessScreens.kt` — Native Android source/tests/resources; 36550 bytes
+- `app/src/main/res/drawable/icon.png` — Native Android source/tests/resources; 5839 bytes
+- `app/src/main/res/font/inter_variable.ttf` — Native Android source/tests/resources; 879708 bytes
+- `app/src/main/res/font/vazirmatn_bold.ttf` — Native Android source/tests/resources; 123036 bytes
+- `app/src/main/res/font/vazirmatn_medium.ttf` — Native Android source/tests/resources; 122656 bytes
+- `app/src/main/res/font/vazirmatn_regular.ttf` — Native Android source/tests/resources; 122752 bytes
+- `app/src/main/res/font/vazirmatn_semibold.ttf` — Native Android source/tests/resources; 122920 bytes
+- `app/src/main/res/values-fa/strings.xml` — Native Android source/tests/resources; 1915 bytes
+- `app/src/main/res/values-night/styles.xml` — Native Android source/tests/resources; 279 bytes
+- `app/src/main/res/values/strings.xml` — Native Android source/tests/resources; 1427 bytes
+- `app/src/main/res/values/styles.xml` — Native Android source/tests/resources; 787 bytes
+- `app/src/main/res/xml/backup_rules.xml` — Native Android source/tests/resources; 293 bytes
+- `app/src/main/res/xml/data_extraction_rules.xml` — Native Android source/tests/resources; 757 bytes
+- `app/src/screenshots/ir.trader.journal.ui.NativeScreenshotsTest.onboardingPersianLight.png` — Native Android source/tests/resources; 40221 bytes
+- `app/src/screenshots/ir.trader.journal.ui.NativeScreenshotsTest.settingsPersianDark.png` — Native Android source/tests/resources; 34269 bytes
+- `app/src/test/java/ir/trader/journal/ManifestThemeTest.kt` — Native Android source/tests/resources; 628 bytes
+- `app/src/test/java/ir/trader/journal/data/DataLayerTest.kt` — Native Android source/tests/resources; 19993 bytes
+- `app/src/test/java/ir/trader/journal/data/Mt5NotificationInboxRepositoryTest.kt` — Native Android source/tests/resources; 13105 bytes
+- `app/src/test/java/ir/trader/journal/data/RoomMigrationTest.kt` — Native Android source/tests/resources; 7991 bytes
+- `app/src/test/java/ir/trader/journal/data/backup/BackupEncryptionTest.kt` — Native Android source/tests/resources; 2301 bytes
+- `app/src/test/java/ir/trader/journal/data/backup/FullAppBackupCodecTest.kt` — Native Android source/tests/resources; 5954 bytes
+- `app/src/test/java/ir/trader/journal/data/backup/FullAppBackupRepositoryTest.kt` — Native Android source/tests/resources; 14997 bytes
+- `app/src/test/java/ir/trader/journal/data/backup/FullAppRoomBackupRepositoryTest.kt` — Native Android source/tests/resources; 8235 bytes
+- `app/src/test/java/ir/trader/journal/data/backup/WellnessBackupCodecTest.kt` — Native Android source/tests/resources; 2550 bytes
+- `app/src/test/java/ir/trader/journal/data/backup/WellnessBackupRepositoryTest.kt` — Native Android source/tests/resources; 2947 bytes
+- `app/src/test/java/ir/trader/journal/data/health/HealthConnectSleepReaderTest.kt` — Native Android source/tests/resources; 4605 bytes
+- `app/src/test/java/ir/trader/journal/data/repository/Mt5NotificationImportRepositoryTest.kt` — Native Android source/tests/resources; 12102 bytes
+- `app/src/test/java/ir/trader/journal/data/settings/AppSettingsRepositoryTest.kt` — Native Android source/tests/resources; 4082 bytes
+- `app/src/test/java/ir/trader/journal/data/settings/Mt5CaptureStatusRepositoryTest.kt` — Native Android source/tests/resources; 2885 bytes
+- `app/src/test/java/ir/trader/journal/domain/model/AppModuleRegistryTest.kt` — Native Android source/tests/resources; 1896 bytes
+- `app/src/test/java/ir/trader/journal/domain/model/DomainModelValidationTest.kt` — Native Android source/tests/resources; 6569 bytes
+- `app/src/test/java/ir/trader/journal/domain/model/WellnessModelsTest.kt` — Native Android source/tests/resources; 1824 bytes
+- `app/src/test/java/ir/trader/journal/domain/scheduling/PlannerScheduleTest.kt` — Native Android source/tests/resources; 3996 bytes
+- `app/src/test/java/ir/trader/journal/domain/scheduling/ReminderScheduleTest.kt` — Native Android source/tests/resources; 2118 bytes
+- `app/src/test/java/ir/trader/journal/domain/trading/Mt5CloseCandidatePolicyTest.kt` — Native Android source/tests/resources; 3303 bytes
+- `app/src/test/java/ir/trader/journal/domain/trading/Mt5NotificationCapturePolicyTest.kt` — Native Android source/tests/resources; 1513 bytes
+- `app/src/test/java/ir/trader/journal/domain/trading/Mt5NotificationParserTest.kt` — Native Android source/tests/resources; 3903 bytes
+- `app/src/test/java/ir/trader/journal/domain/trading/Mt5NotificationSourceFilterTest.kt` — Native Android source/tests/resources; 805 bytes
+- `app/src/test/java/ir/trader/journal/domain/trading/TradeAnalyticsTest.kt` — Native Android source/tests/resources; 7416 bytes
+- `app/src/test/java/ir/trader/journal/domain/trading/TradeRiskCalculatorTest.kt` — Native Android source/tests/resources; 2809 bytes
+- `app/src/test/java/ir/trader/journal/platform/Mt5NotificationCaptureCoordinatorTest.kt` — Native Android source/tests/resources; 10552 bytes
+- `app/src/test/java/ir/trader/journal/ui/NativeScreenshotsTest.kt` — Native Android source/tests/resources; 2687 bytes
+- `app/src/test/java/ir/trader/journal/ui/components/DesignSystemGalleryTest.kt` — Native Android source/tests/resources; 2381 bytes
+- `app/src/test/java/ir/trader/journal/ui/components/TraderComponentsAccessibilityTest.kt` — Native Android source/tests/resources; 2551 bytes
+- `app/src/test/java/ir/trader/journal/ui/dashboard/DailyProgressRingTest.kt` — Native Android source/tests/resources; 2050 bytes
+- `app/src/test/java/ir/trader/journal/ui/dashboard/DailyTimelineTest.kt` — Native Android source/tests/resources; 4193 bytes
+- `app/src/test/java/ir/trader/journal/ui/life/LifeScreensTest.kt` — Native Android source/tests/resources; 6205 bytes
+- `app/src/test/java/ir/trader/journal/ui/navigation/AppDestinationTest.kt` — Native Android source/tests/resources; 2203 bytes
+- `app/src/test/java/ir/trader/journal/ui/onboarding/NotificationListenerAccessTest.kt` — Native Android source/tests/resources; 2815 bytes
+- `app/src/test/java/ir/trader/journal/ui/onboarding/OnboardingSettingsScreenTest.kt` — Native Android source/tests/resources; 10394 bytes
+- `app/src/test/java/ir/trader/journal/ui/onboarding/SettingsSearchTest.kt` — Native Android source/tests/resources; 3826 bytes
+- `app/src/test/java/ir/trader/journal/ui/personal/PersonalScreensTest.kt` — Native Android source/tests/resources; 3355 bytes
+- `app/src/test/java/ir/trader/journal/ui/planner/PlannerAccessibilityRegressionTest.kt` — Native Android source/tests/resources; 4397 bytes
+- `app/src/test/java/ir/trader/journal/ui/planner/PlannerScreensTest.kt` — Native Android source/tests/resources; 7997 bytes
+- `app/src/test/java/ir/trader/journal/ui/reports/LifeAndFinanceReportsScreenTest.kt` — Native Android source/tests/resources; 6220 bytes
+- `app/src/test/java/ir/trader/journal/ui/reports/TradingReportsScreenTest.kt` — Native Android source/tests/resources; 5704 bytes
+- `app/src/test/java/ir/trader/journal/ui/settings/FullAppBackupScreenTest.kt` — Native Android source/tests/resources; 1256 bytes
+- `app/src/test/java/ir/trader/journal/ui/theme/TraderColorContrastTest.kt` — Native Android source/tests/resources; 2419 bytes
+- `app/src/test/java/ir/trader/journal/ui/theme/TraderLayoutDirectionTest.kt` — Native Android source/tests/resources; 846 bytes
+- `app/src/test/java/ir/trader/journal/ui/theme/TraderSpacingTest.kt` — Native Android source/tests/resources; 746 bytes
+- `app/src/test/java/ir/trader/journal/ui/trading/TradingAccessibilityRegressionTest.kt` — Native Android source/tests/resources; 2815 bytes
+- `app/src/test/java/ir/trader/journal/ui/trading/TradingNumberFormatterTest.kt` — Native Android source/tests/resources; 809 bytes
+- `app/src/test/java/ir/trader/journal/ui/trading/TradingScreenTest.kt` — Native Android source/tests/resources; 11546 bytes
+- `app/src/test/java/ir/trader/journal/ui/trading/TradingTradeValidationTest.kt` — Native Android source/tests/resources; 3979 bytes
+- `app/src/test/java/ir/trader/journal/ui/util/DateFormatterTest.kt` — Native Android source/tests/resources; 462 bytes
+- `app/src/test/java/ir/trader/journal/ui/wellness/WellnessScreensTest.kt` — Native Android source/tests/resources; 16039 bytes
+- `assets/adaptive-icon-background.svg` — Brand and README artwork; 162 bytes
+- `assets/adaptive-icon-foreground.svg` — Brand and README artwork; 357 bytes
+- `assets/apple-touch-icon.svg` — Brand and README artwork; 422 bytes
+- `assets/banner-light.svg` — Brand and README artwork; 1700 bytes
+- `assets/banner.svg` — Brand and README artwork; 2819 bytes
+- `assets/diagram-architecture.svg` — Brand and README artwork; 1601 bytes
+- `assets/diagram-how-it-works.svg` — Brand and README artwork; 1339 bytes
+- `assets/diagram-routine-planner.svg` — Brand and README artwork; 1211 bytes
+- `assets/divider.svg` — Brand and README artwork; 350 bytes
+- `assets/feature-journal.svg` — Brand and README artwork; 1124 bytes
+- `assets/feature-planner.svg` — Brand and README artwork; 1118 bytes
+- `assets/feature-privacy.svg` — Brand and README artwork; 863 bytes
+- `assets/feature-wellness.svg` — Brand and README artwork; 1113 bytes
+- `assets/logo-mark.svg` — Brand and README artwork; 621 bytes
+- `assets/logo.svg` — Brand and README artwork; 710 bytes
+- `assets/showcase-collage.svg` — Brand and README artwork; 2815 bytes
+- `assets/social-preview.svg` — Brand and README artwork; 2418 bytes
+- `assets/store-feature.svg` — Brand and README artwork; 1045 bytes
+- `build.gradle` — Root/build/legal/community; 394 bytes
+- `docs-site/.nojekyll` — Static documentation site
+- `docs-site/favicon.svg` — Static documentation site; 306 bytes
+- `docs-site/index.html` — Static documentation site; 22976 bytes
+- `docs-site/privacy.html` — Static documentation site; 1437 bytes
+- `docs-site/robots.txt` — Static documentation site; 92 bytes
+- `docs-site/site.webmanifest` — Static documentation site; 243 bytes
+- `docs-site/sitemap.xml` — Static documentation site; 339 bytes
+- `docs-site/terms.html` — Static documentation site; 1467 bytes
+- `docs/AGENT_OPERATIONS.md` — Documentation and audit; 11106 bytes
+- `docs/ARCHITECTURE.md` — Documentation and audit; 6640 bytes
+- `docs/AUDIT_UX.md` — Documentation and audit; 9242 bytes
+- `docs/BRANCH_AUDIT_2026-12-06.md` — Documentation and audit; 10575 bytes
+- `docs/BRAND.md` — Documentation and audit; 3446 bytes
+- `docs/BUILDING.md` — Documentation and audit; 1918 bytes
+- `docs/BUILD_AND_TEST.md` — Documentation and audit; 6504 bytes
+- `docs/CI_FAILURE_ANALYSIS.md` — Documentation and audit; 4418 bytes
+- `docs/CONTRIBUTING.md` — Documentation and audit; 6439 bytes
+- `docs/DECISIONS.md` — Documentation and audit; 1897 bytes
+- `docs/DESIGN_SYSTEM.md` — Documentation and audit; 7102 bytes
+- `docs/DISCUSSIONS.md` — Documentation and audit; 1086 bytes
+- `docs/FAQ.md` — Documentation and audit; 1916 bytes
+- `docs/FEATURES.md` — Documentation and audit; 7215 bytes
+- `docs/FONTS.md` — Documentation and audit; 1198 bytes
+- `docs/GETTING_STARTED.md` — Documentation and audit; 1179 bytes
+- `docs/INSTALL.md` — Documentation and audit; 1460 bytes
+- `docs/MASTER_ROADMAP.md` — Documentation and audit; 17379 bytes
+- `docs/METATRADER-LOGGING.md` — Documentation and audit; 9333 bytes
+- `docs/PLAN.md` — Documentation and audit; 40290 bytes
+- `docs/PRODUCT_SCOPE.md` — Documentation and audit; 6953 bytes
+- `docs/PROFILE-README-SNIPPET.md` — Documentation and audit; 959 bytes
+- `docs/PROJECT_AUDIT_2026-12-08.md` — Documentation and audit; 14210 bytes
+- `docs/PROJECT_STATUS.md` — Documentation and audit; 503 bytes
+- `docs/QUALITY_AUDIT_2026-12-06.md` — Documentation and audit; 10965 bytes
+- `docs/README.md` — Documentation and audit; 3187 bytes
+- `docs/REPO-SETTINGS.md` — Documentation and audit; 3878 bytes
+- `docs/REPOSITORY_PROFILE.md` — Documentation and audit; 3717 bytes
+- `docs/ROADMAP.md` — Documentation and audit; 7702 bytes
+- `docs/ROUTINE-PLANNER.md` — Documentation and audit; 1524 bytes
+- `docs/SCREENSHOTS.md` — Documentation and audit; 3429 bytes
+- `docs/STATUS.md` — Documentation and audit; 22707 bytes
+- `docs/STORE-LISTING.md` — Documentation and audit; 2443 bytes
+- `docs/STRUCTURE.md` — Documentation and audit; 3108 bytes
+- `docs/TRANSLATIONS.md` — Documentation and audit; 844 bytes
+- `docs/TROUBLESHOOTING.md` — Documentation and audit; 1785 bytes
+- `docs/USER-GUIDE.md` — Documentation and audit; 2648 bytes
+- `docs/WEB_PWA.md` — Documentation and audit; 2655 bytes
+- `docs/adr/ADR-0001-native-android-architecture.md` — Documentation and audit; 19094 bytes
+- `docs/brand/hero.svg` — Documentation and audit; 2812 bytes
+- `docs/brand/social-preview.svg` — Documentation and audit; 3084 bytes
+- `docs/community/DONATE.md` — Documentation and audit; 4087 bytes
+- `docs/governance/MASTER_PROJECT_INSTRUCTIONS.md` — Documentation and audit; 22525 bytes
+- `docs/issues-drafts.md` — Documentation and audit; 1145 bytes
+- `docs/journal.png` — Documentation and audit; 156900 bytes
+- `docs/licenses/OFL-Inter.txt` — Documentation and audit; 4380 bytes
+- `docs/licenses/OFL-Vazirmatn.txt` — Documentation and audit; 4391 bytes
+- `docs/mt5.png` — Documentation and audit; 178408 bytes
+- `docs/releases/LEGACY_APK.md` — Documentation and audit; 4001 bytes
+- `docs/releases/native-preview-template.md` — Documentation and audit; 1794 bytes
+- `docs/releases/phase-26.md` — Documentation and audit; 3226 bytes
+- `docs/releases/phase-7-legacy-preview.md` — Documentation and audit; 2715 bytes
+- `docs/releases/phase-7.md` — Documentation and audit; 1997 bytes
+- `docs/screenshots/dashboard-preview.svg` — Documentation and audit; 2755 bytes
+- `docs/screenshots/desktop-preview.svg` — Documentation and audit; 1966 bytes
+- `docs/screenshots/settings-preview.svg` — Documentation and audit; 2619 bytes
+- `docs/screenshots/trading-preview.svg` — Documentation and audit; 2567 bytes
+- `docs/today.png` — Documentation and audit; 156318 bytes
+- `gradle.properties` — Root/build/legal/community; 100 bytes
+- `gradle/wrapper/gradle-wrapper.jar` — Gradle wrapper/configuration; 44309 bytes
+- `gradle/wrapper/gradle-wrapper.properties` — Gradle wrapper/configuration; 340 bytes
+- `gradlew` — Gradle wrapper; 8733 bytes
+- `gradlew.bat` — Gradle wrapper; 2937 bytes
+- `scripts/check-legacy-js-syntax.sh` — Repository scripts; 307 bytes
+- `scripts/check-repo-links.py` — Repository scripts; 2367 bytes
+- `scripts/generate-screenshots.py` — Repository scripts; 1042 bytes
+- `scripts/render-artwork.py` — Repository scripts; 7281 bytes
+- `scripts/sync_web_to_android.py` — Repository scripts; 860 bytes
+- `scripts/test-legacy-js.sh` — Repository scripts; 438 bytes
+- `scripts/validate-android-workflows.py` — Repository scripts; 5041 bytes
+- `scripts/validate-native-architecture.py` — Repository scripts; 1734 bytes
+- `scripts/validate-native-quality.py` — Repository scripts; 5641 bytes
+- `scripts/validate-native-runtime.py` — Repository scripts; 2232 bytes
+- `scripts/validate-native-safety.py` — Repository scripts; 9309 bytes
+- `scripts/validate-room-schemas.py` — Repository scripts; 4867 bytes
+- `settings.gradle` — Root/build/legal/community; 630 bytes
+- `store/README.md` — Store listing; 396 bytes
+- `store/feature-graphic.svg` — Store listing; 967 bytes
+- `store/listing-en.md` — Store listing; 636 bytes
+- `store/listing-fa.md` — Store listing; 1163 bytes
+- `tests/backup.js` — Repository regression tests; 6145 bytes
+- `tests/dashboard.js` — Repository regression tests; 1685 bytes
+- `tests/habits.js` — Repository regression tests; 4288 bytes
+- `tests/mt.js` — Repository regression tests; 3546 bytes
+- `tests/planner.js` — Repository regression tests; 4596 bytes
+- `tests/sleep.js` — Repository regression tests; 2720 bytes
+- `tests/static-assets.js` — Repository regression tests; 8249 bytes
+- `tests/workout-store.js` — Repository regression tests; 6589 bytes
+- `tests/workout-ui.js` — Repository regression tests; 1514 bytes
+- `tests/workouts.js` — Repository regression tests; 3795 bytes
+- `web/README.md` — Legacy web/PWA (non-runtime); 637 bytes
+- `web/backup.js` — Legacy web/PWA (non-runtime); 8597 bytes
+- `web/dashboard.js` — Legacy web/PWA (non-runtime); 1483 bytes
+- `web/habits.js` — Legacy web/PWA (non-runtime); 6422 bytes
+- `web/icon.svg` — Legacy web/PWA (non-runtime); 379 bytes
+- `web/index.html` — Legacy web/PWA (non-runtime); 147234 bytes
+- `web/manifest.webmanifest` — Legacy web/PWA (non-runtime); 503 bytes
+- `web/mt.js` — Legacy web/PWA (non-runtime); 6836 bytes
+- `web/planner.js` — Legacy web/PWA (non-runtime); 4242 bytes
+- `web/sleep.js` — Legacy web/PWA (non-runtime); 5039 bytes
+- `web/sw.js` — Legacy web/PWA (non-runtime); 843 bytes
+- `web/workout-store.js` — Legacy web/PWA (non-runtime); 6819 bytes
+- `web/workout-ui.js` — Legacy web/PWA (non-runtime); 18641 bytes
+- `web/workouts.js` — Legacy web/PWA (non-runtime); 6778 bytes
+
+## Structural findings
+- Root files currently include standard build/legal/readme/config files; no legacy duplicate root Plan/Reading/README-APK/MASTER instructions files appeared in the root listing.
+- `docs/BUILDING.md` and `docs/BUILD_AND_TEST.md` both exist and require a content/link overlap audit.
+- `docs/CONTRIBUTING.md` and root `CONTRIBUTING.md` both exist; root CONTRIBUTING is the GitHub standard entry point and docs version requires overlap/pointer review.
+- `web/` remains in Git but is explicitly non-runtime legacy; no new feature development there.
+- `docs/SYNC_REPORT.md` and `docs/REPO_MAP.md` are created by this Phase 0 inventory change.
+- This map is a path inventory, not yet a full duplicate/orphan/binary-size/reference graph audit; that remains a Phase 0 task.
