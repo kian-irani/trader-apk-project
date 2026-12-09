@@ -164,19 +164,28 @@ fun TodayScreen(
             )
         }
         if (showLifeEntry) {
-            TextButton(onClick = onOpenLife, modifier = Modifier.fillMaxWidth().testTag("today_open_life")) {
-                Text(lifeEntryLabel)
-            }
+            TodayModuleEntryCard(
+                title = lifeEntryLabel,
+                description = "ثبت خواب، عادت‌ها و روند روزانه",
+                onClick = onOpenLife,
+                testTag = "today_open_life",
+            )
         }
         if (showWellnessEntry) {
-            TextButton(onClick = onOpenWellness, modifier = Modifier.fillMaxWidth().testTag("today_open_wellness")) {
-                Text(wellnessEntryLabel)
-            }
+            TodayModuleEntryCard(
+                title = wellnessEntryLabel,
+                description = "پیگیری ورزش، آب و مراقبت‌های روزانه",
+                onClick = onOpenWellness,
+                testTag = "today_open_wellness",
+            )
         }
         if (showPersonalEntry) {
-            TextButton(onClick = onOpenPersonal, modifier = Modifier.fillMaxWidth().testTag("today_open_personal")) {
-                Text("رویدادها، درآمد و هزینه")
-            }
+            TodayModuleEntryCard(
+                title = "رویدادها، درآمد و هزینه",
+                description = "مدیریت رویدادها و ثبت جریان مالی شخصی",
+                onClick = onOpenPersonal,
+                testTag = "today_open_personal",
+            )
         }
     }
 }
@@ -616,3 +625,40 @@ private fun stateLabel(state: DailyTaskState): String = when (state) {
 
 private fun formatMinute(minute: Int): String =
     "%02d:%02d".format(Locale.ROOT, minute / 60, minute % 60)
+
+
+@Composable
+private fun TodayModuleEntryCard(
+    title: String,
+    description: String,
+    onClick: () -> Unit,
+    testTag: String,
+) {
+    Card(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth().testTag(testTag),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+            horizontalArrangement = Arrangement.spacedBy(TraderSpacing.md),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
+            ) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Text(
+                "باز کردن",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+}
