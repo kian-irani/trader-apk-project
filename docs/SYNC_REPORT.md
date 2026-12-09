@@ -538,3 +538,42 @@ PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `482
 | Issue #224 | Updated scope: #81–#84, #86 and #227; PR #80 merged, #78 superseded | Keep open until dependency updates are reconciled |
 | PR #227 current checks | CI `48254477568` pending; CodeQL `48254477526` pending; Docs `48254477461`, Dependency Review `48254477519`, Artwork `48254477511` passed | No merge before all required checks pass |
 | Open inventory | 7 PRs (#226, #227, #81–#84, #86); 13 issues; 125 branches | Counts fetched live on 2026-12-09 |
+
+
+## Current reconciliation snapshot — 2026-12-09 after PR #226
+| Item | Current verified state | Decision |
+|---|---|---|
+| Main | `200951bb8bb3654f3354606dba727f030f5c5a84` | Current canonical main |
+| Open PR inventory | #228, #229, #230, #231, #232 — 5 total | All track Issue #224; validate exact heads |
+| Open issue inventory | #224, #52, #50, #49, #48, #47, #46, #45, #44, #32, #31, #4 — 12 total | All have labels; milestones remain owner-only |
+| Branch inventory | 127 branch refs across two API pages | Full per-branch inventory remains in the baseline table; newest refresh branches listed below |
+| PR #80 | Merged as `02ddb492b5944fd80471fd7322352ee1fd568543`; source head `542d8200300a8d635094e32f7ac8c195eb275c50` | Complete; all six exact-head checks passed |
+| PR #84 | Merged as `ef45908a0aafff318ce946ed1de1302ac31b9376`; source head `c84616201e89eae683c1df34ee3e1ff879ddbf93` | Complete; all six exact-head checks passed |
+| PR #226 | Merged as `200951bb8bb3654f3354606dba727f030f5c5a84`; source head `a8741127ecff157f1c536daac2db34882b1e1f96` | Complete; cleanup 404 race fix merged |
+| Issue #225 | Closed completed after PR #226 and main cleanup run `48255645436` | Complete |
+| Main post-PR #226 CI | Run `48255645523`; Docs Sync and Legacy/workflow lint jobs passed; Android Debug + Room schema still running at snapshot | Do not claim full main CI green until run conclusion is success |
+| Main post-PR #226 CodeQL | Run `48255645439`; Java/Kotlin and JavaScript/TypeScript jobs passed | Pass |
+| Main post-PR #226 Docs | Run `48255645497`; local-links passed | Pass |
+| Main post-PR #226 cleanup | Run `48255645436`; `Deleted 0; preserved 126` | Pass; HTTP 404 race fixed |
+| PR #78 | Closed stale; original head `cbac6a1d9eba06d78fc19fd612dfddbbafbac3ef` | Superseded by PR #232; old SHA retained |
+| PR #81 | Closed stale; original head `b225716f7ffe3167bfd567fa77e0b75cb70333b0` | Superseded by PR #230; old SHA retained |
+| PR #82 | Closed stale; original head `deaa00bd46bf1b58e1aff714772e8af5a4db2d62` | Superseded by PR #228; old SHA retained |
+| PR #83 | Closed stale; original head `753f642526d37956a4938e98d89b2256802a66bb` | Superseded by PR #229; old SHA retained |
+| PR #86 | Closed stale; original head `194e47a9d57222ac4c17d265249a9908d10e6c3a` | Superseded by PR #231; old SHA retained |
+| PR #227 | Closed intermediate refresh; head `a29ab5f98aa17bb6b3f1e54234a792c3dbdfeada` | Superseded by PR #232 after PR #226 merged; SHA retained |
+| PR #228 | Open; head `185055807dacf652503e5529da95f25a07b41076` | Refreshes dependency-review-action v5; exact-head CI running |
+| PR #229 | Open; head `dae5dfc63510e1f5a9112afa88938798fb2296c6` | Refreshes setup-go v7; exact-head CI running |
+| PR #230 | Open; head `9239c9ff28111ed0a1737d474166134e92a88d1a` | Refreshes setup-java v6 across eight workflows; exact-head CI/CodeQL running |
+| PR #231 | Open; head `02dc3f18f6cbfd4a1abb655694ce35140c6fcbde` | Refreshes Robolectric 4.18.1; Android test CI/CodeQL running |
+| PR #232 | Open; head `d5e37348e8cc0ccc3c6bac3ba6df91911632d94a` | Refreshes github-script v9 on top of merged 404-safe cleanup; exact-head CI/CodeQL running |
+
+### New dependency refresh branches
+| Branch | Head SHA | PR | Decision |
+|---|---|---|---|
+| `chore/deps-review-action-v5-refresh` | `185055807dacf652503e5529da95f25a07b41076` | #228 | Keep until exact-head checks pass |
+| `chore/deps-setup-go-v7-refresh` | `dae5dfc63510e1f5a9112afa88938798fb2296c6` | #229 | Keep until exact-head checks pass |
+| `chore/deps-setup-java-v6-refresh` | `9239c9ff28111ed0a1737d474166134e92a88d1a` | #230 | Keep until exact-head checks pass |
+| `chore/deps-robolectric-4.18.1-refresh` | `02dc3f18f6cbfd4a1abb655694ce35140c6fcbde` | #231 | Keep until exact-head checks pass |
+| `chore/deps-github-script-v9-current-main` | `d5e37348e8cc0ccc3c6bac3ba6df91911632d94a` | #232 | Keep until exact-head checks pass |
+
+PR #80 and #84 were merged only after all six exact-head checks passed. PR #226 was merged only after CI, CodeQL, documentation links, dependency review, Web validation and artwork checks passed. PR #227 was closed and recreated as #232 after #226 changed the same workflow file; its earlier head SHA remains preserved.
