@@ -1,6 +1,6 @@
 # Build, Test & CI Guide
 
-> Reviewed: 2026-12-08  
+ > Reviewed: 2026-12-10  
 > Canonical platform: Native Android  
 > Current source of truth: [STATUS.md](STATUS.md)
 > Quick local build commands: [BUILDING.md](BUILDING.md)
@@ -17,7 +17,7 @@ The currently documented baseline is:
 - Android Gradle Plugin 8.13.0
 - Kotlin/Compose plugin 2.3.0
 - Android SDK 36
-- Room schema v5
+- Room schema v7 (generated snapshot)
 
 Always confirm actual versions from the committed Gradle files and ADR before changing this table. Do not copy versions from old Dependabot PRs. Major Gradle, AGP or Kotlin changes must be validated as a coordinated compatibility matrix.
 
@@ -142,6 +142,6 @@ Record device model, Android version, app version/source SHA, permission state a
 - Production signing is a separate controlled workflow using GitHub Actions Secrets.
 - A green build does not prove full product completion, physical-device QA, production signing or Play Store readiness.
 
-## 10. Current known validation checkpoint
+## 10. Current validation checkpoint
 
-See [STATUS.md](STATUS.md) for exact live Run IDs and open PR states. On 2026-12-08 the main Android CI and CodeQL were green on `bd3ddbc60f9c30bc817dc2599e132d18b87c7abe`. PR #178 has a known failing Trading accessibility assertion and must not be merged until fixed. PR #179's Android CI, Dependency Review, Documentation Link Check and Artwork passed at last observation; CodeQL was still running.
+[STATUS.md](STATUS.md) is the canonical current-state handoff. Always query GitHub for the current main commit, open PRs and exact-head checks before making a merge decision. Do not copy SHA, Run ID or stale PR inventories into this living guide. A check is PASS only when its conclusion is successful on the exact current PR head.
