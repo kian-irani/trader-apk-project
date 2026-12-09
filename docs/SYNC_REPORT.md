@@ -90,14 +90,14 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `feat/product-identity-web-github-ops` | `2dbd12166e2af4529657452e5893100b2edac9ea` | 2026-12-05T23:09:28Z; diverged, ahead 18/behind 135; 31 files (+2616/-103); preserve pending PR/unique-content review |
 | `feat/ux-01-semantic-amoled-consolidated` | `0b6ced646dd633534bfb485a005d71dc8d28a5e0` | 2026-12-07T17:18:57Z; diverged, ahead 18/behind 93; 15 files (+218/-48); preserve pending PR/unique-content review |
 | `feat/ux-01-semantic-theme-foundation` | `35d8d81476ecda424fbc0d69c8375ec959e4a13a` | 2026-12-07T16:44:01Z; diverged, ahead 5/behind 96; 4 files (+166/-36); preserve pending PR/unique-content review |
-| `feat/ux-04-dashboard-bento` | `47d0d23cdbdcb6d9590ad6e0e9936751bcd2590f` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/ux-05-trade-entry-polish` | `9d681b2b9796c32f9e2f03acf1c1f19c66de503e` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/ux-06-daily-timeline` | `138c42ba5d192c0884f46b2aa0000942b0fcc794` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/ux-07-accessibility-semantics` | `0342b7114a2356bd6584adf1c89eb9d95b6a7707` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `fix/github-pages-deploy-bootstrap` | `a41e97926a52e76582e23463f834ca9967c8d827` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `fix/health-connect-import-idempotency` | `fd850a51967e155554093bef98ba233fad4870d3` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `fix/mt5-close-candidate-eligibility` | `a0ff38ac88bc0585f98163ca80377654e91765a9` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `fix/mt5-close-candidate-filter` | `8e75970ac3d72666def1b48925b573d6c2869553` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `feat/ux-04-dashboard-bento` | `47d0d23cdbdcb6d9590ad6e0e9936751bcd2590f` | 2026-12-07T18:09:36Z; diverged, ahead 9/behind 92; 6 files (+84/-155); preserve pending PR/unique-content review |
+| `feat/ux-05-trade-entry-polish` | `9d681b2b9796c32f9e2f03acf1c1f19c66de503e` | 2026-12-07T18:09:28Z; diverged, ahead 9/behind 92; 7 files (+82/-159); preserve pending PR/unique-content review |
+| `feat/ux-06-daily-timeline` | `138c42ba5d192c0884f46b2aa0000942b0fcc794` | 2026-12-07T17:45:52Z; diverged, ahead 13/behind 93; 6 files (+300/-18); preserve pending PR/unique-content review |
+| `feat/ux-07-accessibility-semantics` | `0342b7114a2356bd6584adf1c89eb9d95b6a7707` | 2026-12-07T18:10:40Z; diverged, ahead 25/behind 92; 8 files (+337/-165); preserve pending PR/unique-content review |
+| `fix/github-pages-deploy-bootstrap` | `a41e97926a52e76582e23463f834ca9967c8d827` | 2026-12-06T00:02:35Z; diverged, ahead 2/behind 134; 2 files (+12/-2); preserve pending PR/unique-content review |
+| `fix/health-connect-import-idempotency` | `fd850a51967e155554093bef98ba233fad4870d3` | 2026-12-08T16:24:19Z; diverged, ahead 6/behind 19; 6 files (+52/-10); preserve pending PR/unique-content review |
+| `fix/mt5-close-candidate-eligibility` | `a0ff38ac88bc0585f98163ca80377654e91765a9` | 2026-12-09T00:33:24Z; diverged, ahead 17/behind 3; 5 files (+145/-10); preserve pending PR/unique-content review |
+| `fix/mt5-close-candidate-filter` | `8e75970ac3d72666def1b48925b573d6c2869553` | 2026-12-08T22:18:55Z; diverged, ahead 8/behind 3; 4 files (+118/-9); preserve pending PR/unique-content review |
 | `fix/mt5-close-confirmation-context` | `b8f1c4ad1e091ca6cc6b96f0b0ad1bf72ee39b73` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `fix/mt5-order-actions-ui` | `ce2f3fbfc9dea7361b414ff653437980eeb7e8d8` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `fix/mt5-order-actions-ui-main` | `93d6cf6db98b7da5f0b7e6a06261146a8a5fe38a` | Preserve; compare ahead/behind, diff and commit date before any action |
