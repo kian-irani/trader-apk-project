@@ -4,7 +4,7 @@
 
 ## وضعیت آخرین ادغام
 
-تا 2026-12-09، PRهای #264، #267، #268، #269، #270 و #272 در main ادغام شده‌اند. این مجموعه گزارش‌های معاملاتی را با کارت‌های خلاصه ارتقا داد، Design System مشترک را در Personal/Life/Wellness/Today/گزارش‌های زندگی و مالی گسترش داد و پاک‌سازی شاخه‌ها را در برابر خطاهای گذرای API مقاوم کرد. آخرین merge SHA ثبت‌شده در این بخش: `f9fe6a95be546990ba5e3a8cadb5228f2aead31f`. وضعیت PRها متغیر است؛ در آخرین بررسی، #273 (Onboarding/Settings)، #275 (Backup)، #276 (همگام‌سازی مستندات) و #277 (سربرگ گزارش معاملات) باز بودند. وضعیت زنده و SHA هر PR را از GitHub و `docs/STATUS.md` بررسی کنید؛ شماره‌های تاریخی #271/#273 را به‌عنوان وضعیت فعلی تلقی نکنید.
+تا 2026-12-09، PRهای #264، #267، #268، #269، #270 و #272 در main ادغام شده‌اند. این مجموعه گزارش‌های معاملاتی را با کارت‌های خلاصه ارتقا داد، Design System مشترک را در Personal/Life/Wellness/Today/گزارش‌های زندگی و مالی گسترش داد و پاک‌سازی شاخه‌ها را در برابر خطاهای گذرای API مقاوم کرد. آخرین mergeهای UI شامل #273، #275، #276، #277، #278، #279 و #280 هستند؛ آخرین SHA ثبت‌شده در این سند هنگام به‌روزرسانی `a92c5b72eab2e1ce7ba26779d53b84d7d23de65f` است. PRهای باز و وضعیت CI را همیشه از GitHub و `docs/STATUS.md` بررسی کنید.
 
 ## نقشه نسخه‌ها
 
@@ -34,6 +34,7 @@
 - MT5 automated close regressions: PR #237 ambiguity/safe selection، PR #242 breakeven/out-of-order و PR #244 explicit hedged selection.
 - Health Connect و Backup/Restore پیاده‌سازی و تست خودکار دارند؛ اعتبارسنجی provider واقعی، permissions، interruptions و restore باید روی دستگاه انجام شود.
 - Preview فعلی `v0.7.0-preview.2` فقط Wellness-only و unsigned Debug است؛ انتشار RC یا نسخه کامل ادعا نمی‌شود.
+- UI integrations merged on 2026-12-09: #273, #275, #276, #277, #278, #279, #280. PR #280 merge SHA: `a92c5b72eab2e1ce7ba26779d53b84d7d23de65f`. Post-merge CI and CodeQL were still running at the latest checkpoint; cancelled runs are not PASS.
 - وضعیت جزئی و Gateهای دقیق هر فاز در [STATUS.md](STATUS.md) و [MASTER_ROADMAP.md](MASTER_ROADMAP.md) است؛ CI به‌تنهایی به معنی تکمیل فاز نیست.
 ## اصول تحویل
 
