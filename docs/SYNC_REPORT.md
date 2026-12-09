@@ -18,14 +18,14 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 ## Branch inventory
 | Branch | Tip SHA | PR association / decision |
 |---|---|---|
-| `chore/disable-dependabot-automation` | `0a62809a0d67155c60f7ba17eebd6de961c38c07` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `chore/disable-dependabot-automation` | `0a62809a0d67155c60f7ba17eebd6de961c38c07` | unknown; diverged, ahead 1/behind 17; 1 files (+0/-12); preserve pending PR/unique-content review |
 | `chore/phase0-repository-sync` | `d45da8339194c632151c4142b7bac553399f95f6` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `chore/safe-main-branch-cleanup-20261208` | `6712f0b84178979473df4436dc3c1b2bee0b091a` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `ci/phase26-static-security-validation` | `23e54305f2aa4b4fdce3cc1f9c3465c79ba48cca` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `dashboard/today-summary` | `37f2c8814af9091e60d5cafe7b999149e4fb6994` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `dependabot/github_actions/actions/dependency-review-action-5` | `deaa00bd46bf1b58e1aff714772e8af5a4db2d62` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `dependabot/github_actions/actions/github-script-9` | `cbac6a1d9eba06d78fc19fd612dfddbbafbac3ef` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `dependabot/github_actions/actions/setup-go-7` | `753f642526d37956a4938e98d89b2256802a66bb` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `chore/safe-main-branch-cleanup-20261208` | `6712f0b84178979473df4436dc3c1b2bee0b091a` | unknown; diverged, ahead 3/behind 38; 2 files (+20/-30); preserve pending PR/unique-content review |
+| `ci/phase26-static-security-validation` | `23e54305f2aa4b4fdce3cc1f9c3465c79ba48cca` | unknown; diverged, ahead 25/behind 186; 9 files (+235/-7); preserve pending PR/unique-content review |
+| `dashboard/today-summary` | `37f2c8814af9091e60d5cafe7b999149e4fb6994` | unknown; diverged, ahead 9/behind 271; 6 files (+86/-16); preserve pending PR/unique-content review |
+| `dependabot/github_actions/actions/dependency-review-action-5` | `deaa00bd46bf1b58e1aff714772e8af5a4db2d62` | unknown; diverged, ahead 1/behind 104; 1 files (+1/-1); preserve pending PR/unique-content review |
+| `dependabot/github_actions/actions/github-script-9` | `cbac6a1d9eba06d78fc19fd612dfddbbafbac3ef` | unknown; diverged, ahead 1/behind 104; 1 files (+1/-1); preserve pending PR/unique-content review |
+| `dependabot/github_actions/actions/setup-go-7` | `753f642526d37956a4938e98d89b2256802a66bb` | unknown; diverged, ahead 1/behind 40; 2 files (+2/-2); preserve pending PR/unique-content review |
 | `dependabot/github_actions/actions/setup-java-6` | `b225716f7ffe3167bfd567fa77e0b75cb70333b0` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `dependabot/github_actions/actions/setup-node-7` | `9d5a1ef30ccdec68baad79d63868d9eb0a573a53` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `dependabot/github_actions/actions/setup-python-7` | `12aecf2efa248284e02eea455970eae569a2904f` | Preserve; compare ahead/behind, diff and commit date before any action |
