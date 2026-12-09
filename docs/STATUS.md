@@ -1,6 +1,6 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-> آخرین بازبینی: 2026-12-09؛ PHASE 0.1 در حال اجرا؛ آخرین main `d45da8339194c632151c4142b7bac553399f95f6` پس از ادغام PR #221 است.
+> آخرین بازبینی: 2026-12-09؛ PR #223 ادغام شد؛ آخرین main `8342b57e420c55077088baf0f1cccffacd81d55b` است؛ Phase 0 هنوز به refresh هفت PR و تکمیل audit نیاز دارد.
 > مخزن: `kian-irani/trader-apk-project` · شاخه اصلی: `main`  
 > آخرین SHA کد Native با تمام Checkهای exact-head موفق: `a0ff38ac88bc0585f98163ca80377654e91765a9` (PR #219؛ merge SHA `32938b8938373530016a21cea237380b87365cca`). PR #220 نیز با head `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4` و merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` exact-head و post-merge CI/CodeQL را PASS کرده است.
 > **تأیید پس از ادغام:** PR #219 با squash merge SHA `32938b8938373530016a21cea237380b87365cca` ادغام شد؛ head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9`. تست Dialog ناپایدار با domain policy خالص و تست ماتریسی جایگزین شد. تمام Checkهای exact-head موفق شدند (CI `48197086138`، CodeQL `48197086061`، Docs `48197086117`، Dependency Review `48197086126`، Artwork `48197086120`). Android tests: ۲۳۳ اجرا، صفر شکست، یک skipped؛ هر دو تست جدید policy پاس شدند. Post-merge Android CI `48197569461`، CodeQL هر دو زبان `48197569460` و Safe cleanup `48197569529` همگی PASS شدند؛ PR #219 روی main کامل تأیید شد.
@@ -8,24 +8,25 @@
 
 
 ## Current real state
-- Main: `d45da8339194c632151c4142b7bac553399f95f6` (PR #221 merged; merge commit recorded in docs/SYNC_REPORT.md).
-- Open pull requests: 8; open issues excluding PRs: 13; branch refs: 127; tags: 4; releases: 4; workflows: 14.
+- Main: `8342b57e420c55077088baf0f1cccffacd81d55b` (PR #223 merged; PR #222 closed automatically).
+- Open pull requests: 7; open issues excluding PRs: 12; branch refs: 125; tags: 4; releases: 4; workflows: 14; tracked tree: 431 entries / 333 blobs.
 - Native stack remains Kotlin/Jetpack Compose/Room/DataStore; WebView/HTML/JS is frozen Legacy and excluded from Android runtime.
 - Latest published Native preview: `v0.7.0-preview.2` — unsigned Debug APK, Wellness-only, source SHA `ab14049c2a4ee6d3876e4695b99a947a8aeb5fe9`, workflow `47782662244`, APK SHA-256 `52e33ab771509de463b76cadb2e3ed4695cd0aa33d9c0410a29cdd23ea042185`. This is a limited test preview, not production-signed, not Play Store, and does not imply physical-device QA.
 - `v0.7.0-preview.1` and `v0.26.0-preview.1/.2` are historical Hybrid/WebView/PWA previews; release notes need owner-side legacy labels and one version-heading correction.
-- Main post-merge checks on `d45da8339194c632151c4142b7bac553399f95f6` passed: CI `48198920946`, CodeQL `48198920956`, documentation links `48198920902`, safe cleanup `48198920973`.
-- PR #223 is open from `chore/phase0-repository-sync`; previous head `f3f0f50bf1bc097e550d018bfd5cb0ef73ae309c` passed all required workflows. The latest documentation-evidence commits changed the head; fresh exact-head validation is pending.
+- Main checks on `8342b57e420c55077088baf0f1cccffacd81d55b` passed: CI `48205475176`, CodeQL `48205475199`, documentation links `48205475114`, Web validation `48205475281`, safe cleanup `48205475168`, Pages deployment `48205475148`.
+- PR #223 merged at `8342b57e420c55077088baf0f1cccffacd81d55b`; final source branch tip `395613ca72262a626d9d5619fe30a369885559de` is recorded for owner-side cleanup.
 - Issue #224 tracks the remaining seven Dependabot PRs (#78, #80–#84, #86); each open PR now links to #224 and has the `dependencies` label.
 - The current native product milestones NATIVE-10..12 are implemented with physical QA/correctness acceptance open; NATIVE-13..15 and UX acceptance remain incomplete as detailed below.
 
 ## Prioritized micro-task backlog
-- [x] P0.1 — Complete baseline inventory for all 127 branches: tip SHA, last-commit date, ahead/behind, aggregate diff stats and preserve/keep decision recorded in `docs/SYNC_REPORT.md`. The temporary Phase 0 branch is retained; its final SHA will be recorded after merge.
+- [x] P0.1 — Complete baseline inventory for all 125 current branches: tip SHA, last-commit date, ahead/behind and aggregate diff stats recorded in `docs/SYNC_REPORT.md`; post-merge cleanup verified 125 preserved / 0 deleted.
 - [ ] P0.2 — Audit open PRs #78, #80–#84 and #86 via Issue #224: refresh against current main, rerun exact-head CI and review toolchain compatibility; no automatic merge.
-- [ ] P0.3 — Verify all open issues, linked PRs, labels and milestones; close only proven duplicates/obsolete records.
-- [ ] P0.4 — Verify all workflow definitions, last ten runs, Pages deployments, CodeQL/Dependabot alerts and branch rulesets.
+- [x] P0.3a — Triage all 12 open issues, ensure each has a label and link every open PR to its tracking issue; close only proven duplicates/obsolete records.
+- [ ] P0.3b — Create NATIVE-10..15, UX and DOCS/PHASE 0 milestones and attach all open issues; milestone creation/assignment is owner-only.
+- [ ] P0.4 — Verify the last ten runs per workflow, CodeQL/Dependabot/secret-scanning alerts and branch rulesets. Pages deployment succeeded on main; owner should confirm public reachability and set repository homepage.
 - [ ] P0.5 — Finish semantic orphan/reference-graph audit. Completed and recorded: 333-file/431-entry tree map, duplicate-basename review, no files over 1 MiB, README parity, BUILDING/BUILD_AND_TEST and CONTRIBUTING pointers, and tracked Markdown/HTML/XML relative-link validation.
-- [ ] P0.6 — Add docs-sync script and CI job, PR template checklist and donation-address guard.
-- [ ] P0.7 — Harden branch cleanup so exact branch tip SHA must already be present in docs/SYNC_REPORT.md before deletion.
+- [x] P0.6 — Add docs-sync script and CI job, PR template checklist, bilingual milestone-state guard, relative-link validation and donation-address guard; main docs-sync passed.
+- [x] P0.7 — Harden branch cleanup so exact branch tip SHA must already be present in docs/SYNC_REPORT.md before deletion; main cleanup passed and preserved all 125 branches.
 - [ ] NATIVE-10 — Physical notification access/consent/reconnect/real-format QA and partial-close safety review.
 - [ ] NATIVE-11 — Physical backup/restore/recovery QA.
 - [ ] NATIVE-12 — Validate report calculations, account/currency separation and edge cases.
@@ -34,12 +35,12 @@
 - [ ] NATIVE-15 — Release-candidate gates only after all quality/device acceptance.
 
 ## Findings
-- PR #221 merged at `d45da8339194c632151c4142b7bac553399f95f6`; README files now link mutable status to this document, and docs/PLAN/MASTER_ROADMAP/CHANGELOG were reconciled.
-- Baseline inventory and compare/date metrics are complete for all 127 branch refs; see `docs/SYNC_REPORT.md`. PR #223 adds the current file map and docs-sync/branch-cleanup guards but is not yet merged.
-- Main's previous cleanup run `48198920973` deleted zero branches. The new SHA-recording gate is pending PR #223 merge; no branch has been deleted in this session.
+- PR #223 merged at `8342b57e420c55077088baf0f1cccffacd81d55b`; README files link mutable status to this document, docs-sync guard, CODEOWNERS, PR checklist, SHA-gated cleanup and repository map are on main.
+- Baseline inventory and compare/date metrics are complete for all 125 branch refs; see `docs/SYNC_REPORT.md`. Current map has 431 tree entries / 333 blobs; semantic orphan/reference audit remains open.
+- Main cleanup run `48205475168` passed with `Deleted 0; preserved 125`; the SHA-recording gate is active. The connector cannot delete branch refs; two verified-superseded branches are listed under owner actions.
 - Root `CONTRIBUTING.md` and `docs/CONTRIBUTING.md`, and `docs/BUILDING.md` and `docs/BUILD_AND_TEST.md`, are complementary and now cross-link.
 - `.github/dependabot.yml` still schedules weekly Gradle and GitHub Actions updates. PR #202 is closed unmerged; branch `chore/disable-dependabot-automation` remains one commit ahead/17 behind and deletes only the config. Preserve it until the owner decides whether scheduled updates should be disabled.
-- Repository description/topics are empty; Pages deployment and GitHub security alert settings remain owner-verification items.
+- Repository description/topics are empty; Pages deployment run `48205475148` reported success at `https://kian-irani.github.io/trader-apk-project/`; browser-level reachability and GitHub security alert settings remain owner-verification items.
 
 ## Decisions & Assumptions
 - Keep `main` immutable except through reviewed PRs; no force-push or history rewrite.
@@ -53,7 +54,7 @@
 - Physical Samsung Galaxy A53 QA: MT5 notification permissions/consent/revoke, real notifications, backup SAF restore, Health Connect, alarms/Doze/reboot, RTL/font scale/TalkBack and performance.
 - GitHub Administration: verify/enable main ruleset and required checks; connector cannot safely alter branch protection settings.
 - Repository profile: set description, homepage and topics from `docs/REPOSITORY_PROFILE.md` in Settings → General; connector cannot update repository metadata.
-- GitHub Pages: verify Settings → Pages uses GitHub Actions and confirm the public deployment URL; current deployment could not be verified.
+- GitHub Pages: deployment run `48205475148` succeeded for main SHA `8342b57e420c55077088baf0f1cccffacd81d55b` and reported the URL above. Open it in a browser to confirm public reachability; the web lookup in this session could not fetch it.
 - GitHub Releases: mark `v0.7.0-preview.1` and `v0.26.0-preview.1/.2` as Legacy Hybrid/WebView/PWA, correct the `.2` release-note version typo, and preserve `v0.7.0-preview.2` as Wellness-only unsigned Native Debug preview; release editing is unavailable to this integration.
 - Social preview: upload the 1280×640 rendered image from `assets/social-preview.svg` through Settings → General → Social preview; the integration cannot upload it.
 - GitHub Security: verify Dependency Graph, Dependabot alerts/security updates, CodeQL alert state, secret scanning and push protection in Settings → Code security and analysis; alert endpoints are unavailable to this integration.
@@ -64,11 +65,11 @@
 ## Known issues
 - Baseline branch comparisons and dates are complete for all 127 branches; PR #223's SHA-recording cleanup guard is pending merge. The previous main cleanup run deleted zero branches.
 - Seven remaining Dependabot PRs are stale (40–104 commits behind) and tracked by Issue #224; they must be refreshed and tested on exact current-main heads before merge.
-- Pages deployment and GitHub security alert/secret-scanning settings remain owner-verification items.
+- Public Pages reachability and GitHub security alert/secret-scanning settings remain owner-verification items; deployment itself succeeded.
 - Native physical-device QA remains open; CI is not device QA.
 
 ## Session log
-- 2026-12-09 — Merged PR #221; created Issues #222/#224 and PR #223; linked all seven remaining Dependabot PRs to #224; inventoried 127 branches, PRs, issues, tags, releases and 14 workflows; populated all branch compare/date rows and refreshed REPO_MAP to 431 tree entries/333 blobs; compared all 11 open Dependabot PRs; closed incompatible PRs #79/#85/#87/#88 with their branch SHAs preserved; added SHA-gated cleanup, CODEOWNERS, PR checklist and docs-sync CI guard; PR #223 exact-head CI/CodeQL/docs/legacy/web/dependency/artwork checks all passed; main post-merge CI/CodeQL/docs/safe-cleanup passed; next: validate PR #223 exact head.
+- 2026-12-09 — Merged PR #221 and PR #223 (`8342b57e`); issue #222 closed; open state now 7 PRs / 12 issues / 125 branches. Main CI `48205475176`, CodeQL `48205475199`, Docs `48205475114`, Web `48205475281`, Pages `48205475148` and safe cleanup `48205475168` all passed. Cleanup deleted 0 / preserved 125. Next: refresh seven Dependabot PRs and finish orphan audit.
 
 ## خلاصه اجرایی
 
@@ -110,7 +111,7 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 ## CI — آخرین شواهد واقعی main
 
-**آخرین main تأییدشده:** SHA `d45da8339194c632151c4142b7bac553399f95f6` پس از ادغام PR #221. تمام workflowهای پس از ادغام PASS شدند:
+**آخرین main تأییدشده:** SHA `8342b57e420c55077088baf0f1cccffacd81d55b` پس از ادغام PR #223. CI `48205475176`، CodeQL `48205475199`، Docs `48205475114`، Web `48205475281`، Pages `48205475148` و cleanup `48205475168` همگی PASS شدند:
 
 | Workflow | Run | نتیجه |
 |---|---:|---|
@@ -226,7 +227,7 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 6. اجرای Branch inventory نهایی؛ Workflow #184 فقط شاخه‌های کاملاً contained در main را حذف می‌کند و شاخه‌های دارای diff منحصربه‌فرد را حفظ می‌کند.
 
 ## نقطه ادامه
-1. Main جاری `d45da8339194c632151c4142b7bac553399f95f6` و post-merge CI/CodeQL/docs/safe-cleanup همگی PASS هستند.
-2. PR #223 را روی آخرین SHA دوباره اعتبارسنجی کن؛ پس از سبزشدن همه checks آن را squash-merge کن، سپس post-merge main CI/CodeQL و branch cleanup را بررسی کن.
+1. Main جاری `8342b57e420c55077088baf0f1cccffacd81d55b` و post-merge CI/CodeQL/docs/Web/Pages/safe-cleanup همگی PASS هستند.
+2. Issue #224: هفت Dependabot PR را روی main `8342b57e` refresh کن، سازگاری Toolchain را بررسی کن و فقط با exact-head CI سبز ادغام کن.
 3. پس از ادغام، ثبت SHA نهایی شاخه و نتیجه cleanup؛ سپس Issue #224 و هفت Dependabot PR با refresh روی main جاری.
 4. تکمیل Phase 0.3–0.7 و owner-only steps؛ تا تکمیل Phase 0 کار Feature جدید شروع نشود.
