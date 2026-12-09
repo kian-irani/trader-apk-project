@@ -123,9 +123,9 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `planner/structured-tasks` | `5f0fc03426e80ecc30d1a001d674b07b754182ac` | 2026-12-05T20:28:01Z; diverged, ahead 11/behind 255; 8 files (+200/-18); preserve pending review |
 | `planner/task-categories` | `744b8e3bd7ce45efa68789f20bab1b902cc1abbb` | 2026-12-05T20:30:11Z; diverged, ahead 7/behind 251; 6 files (+28/-13); preserve pending review |
 | `release/phase-7-v0.7.0-preview.1` | `17cca69c636b45499ab3fef734983c3ae01c829a` | 2026-12-06T01:29:20Z; diverged, ahead 1/behind 131; 1 files (+6/-0); preserve pending review |
-| `release/phase-26-v0.26.0-preview.1` | `baf182ae0cab72599a6eb9f51c8cd50a9446edc8` | 2026-12-05T21:57:06Z; diverged, ahead 1/behind 187; 1 files (+7/-0); preserve pending PR/unique-content review |
-| `sleep/sleep-tracking` | `1b867436e9dabaa2438a6460613379298a8e9c16` | 2026-12-05T20:47:25Z; diverged, ahead 24/behind 240; 7 files (+217/-20); preserve pending PR/unique-content review |
-| `test/mt5-reconnect-replay-long-interval` | `f755ef784928d9bd8f73b922142192c65d369d40` | 2026-12-08T17:17:27Z; diverged, ahead 2/behind 15; 4 files (+29/-26); preserve pending PR/unique-content review |
+| `release/phase-26-v0.26.0-preview.1` | `baf182ae0cab72599a6eb9f51c8cd50a9446edc8` | 2026-12-05T21:57:06Z; diverged, ahead 1/behind 189; 1 files (+7/-0); preserve pending review |
+| `sleep/sleep-tracking` | `1b867436e9dabaa2438a6460613379298a8e9c16` | 2026-12-05T20:47:25Z; diverged, ahead 24/behind 242; 7 files (+217/-20); preserve pending review |
+| `test/mt5-reconnect-replay-long-interval` | `f755ef784928d9bd8f73b922142192c65d369d40` | 2026-12-08T17:17:27Z; diverged, ahead 2/behind 17; 4 files (+29/-26); preserve pending review |
 | `test/native-10-mt5-review-validation` | `d89a1cc19898bea0b4cbb2a994dfdc0aa799c898` | 2026-12-08T14:54:47Z; diverged, ahead 1/behind 23; 1 files (+51/-0); preserve pending PR/unique-content review |
 | `test/native-10-mt5-review-validation-main-sync` | `f4f9f83eda6bf9da5a0878aee0ff33bf059ead60` | 2026-12-08T15:00:20Z; diverged, ahead 1/behind 22; 1 files (+51/-0); preserve pending PR/unique-content review |
 | `test/native-accessibility-components` | `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4` | 2026-12-09T00:21:40Z; diverged, ahead 1/behind 3; 1 files (+65/-0); preserve pending PR/unique-content review |
