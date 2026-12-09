@@ -6,7 +6,7 @@
 
 - آرشیو ۳۵ ورودی داشت؛ سورس Listener، parser، تست‌ها، Activity/Bridge، Alarm، Manifest و HTML مستقیماً بررسی شده‌اند. SHA/file inventory در سند زنده نگهداری نمی‌شود.
 - Legacy parser سه خانواده ORDER/DEAL/POSITION MODIFIED را دارد؛ ورود/خروج را از وجود profit حدس می‌زند، close matching ticket قطعی ندارد، position modification را با symbol/side/volume/old SL/TP heuristic match می‌کند و null/zero را تفکیک نمی‌کند.
-- اجرای `node tests/mt.js` روی آرشیو استخراج‌شده 19 assertion را PASS کرد؛ این فقط baseline Legacy است، نه پذیرش Native یا CI اندروید.
+- اجرای node tests/mt.js روی آرشیو استخراج‌شده 20 assertion را PASS کرد؛ این فقط baseline Legacy است، نه پذیرش Native یا CI اندروید.
 - صف Legacy متن خام اعلان را در SharedPreferences نگه می‌دارد؛ این رفتار ممنوع است و Native باید raw text را transient نگه دارد.
 - Alarms نسخه قدیمی Tehran/Saturday based است و exact/inexact fallback، skip دیرکرد ۱۵ دقیقه و receiver reboot/update دارد؛ Native باید lifecycle را با تست مستقل بازتولید کند.
 - ریزتسک‌های MT5-01.11…MT5-05.8 و PLAN-05.4…PLAN-05.7، همراه با fixtureهای ناشناس و حفظ داده، در PLAN بخش 4A ثبت شده‌اند.
