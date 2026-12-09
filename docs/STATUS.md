@@ -1,10 +1,10 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-> آخرین بازبینی: 2026-12-09؛ آخرین main تأییدشده `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` (PR #216).  
+> آخرین بازبینی: 2026-12-09؛ آخرین main `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` (ادغام PR #220؛ post-merge Android CI و CodeQL در حال اجرا هستند).  
 > مخزن: `kian-irani/trader-apk-project` · شاخه اصلی: `main`  
 > آخرین SHA کد Native با تمام Checkهای exact-head موفق: `93d6cf6db98b7da5f0b7e7a06261146a8a5fe38a` (PR #216). Post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و Safe cleanup روی main SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` موفق‌اند (Runs: `48168793615`، `48168793612`، `48168793769`).  
 > **در حال بررسی:** PR #219 با head `93c8ac2ceb529046d408788cc97513b4e6972692`؛ CI قبلی `48194735745` در Android unit tests شکست داشت؛ علت عدم جست‌وجوی testTag در unmerged semantics tree بود و assertion اصلاح شد. برای head فعلی `93c8ac2ceb529046d408788cc97513b4e6972692`، CI جدید `48195397179` و CodeQL جدید `48195397305` در حال اجرا هستند؛ CodeQL قبلی `48194735764` روی head قبلی موفق شد. Dependency Review، Documentation Link Check، Artwork و JavaScript/Workflow lint موفق شده‌اند؛ Android Debug + Room schema و Java/Kotlin CodeQL هنوز نتیجه نهایی نداشتند. PR قابل merge گزارش شده اما تا PASS کامل exact-head ادغام نمی‌شود.
-> **Workstream موازی Accessibility:** PR #220 با head `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4` تست TalkBack semantics برای Metric/Status components و fontScale=2.0 را اضافه کرده؛ تمام Checkهای exact-head موفق‌اند (CI `48195324206`، CodeQL `48195324122`، Docs `48195324123`، Dependency Review `48195324112`، Artwork `48195324145`) و PR در انتظار ادغام و post-merge verification است.
+> **Workstream موازی Accessibility:** PR #220 با squash merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد؛ تمام Checkهای exact-head موفق‌اند (CI `48195324206`، CodeQL `48195324122`، Docs `48195324123`، Dependency Review `48195324112`، Artwork `48195324145`). Post-merge verification در حال اجراست؛ Device QA همچنان لازم است.
 
 ## خلاصه اجرایی
 
