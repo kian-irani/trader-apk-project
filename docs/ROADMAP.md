@@ -63,3 +63,6 @@
 - [فهرست قابلیت‌ها](FEATURES.md)
 - [راهنمای معماری](ARCHITECTURE.md)
 - [Build و تست](BUILD_AND_TEST.md)
+
+- PR #282 documentation handoff merged at `e52015b1f5ebb4f705443d5a19736750873ab074`.
+- PR #285 adds Compose coverage for the 7-day trading-report filter and All-history selection; no production calculation changed.
