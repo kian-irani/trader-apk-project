@@ -100,7 +100,16 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 ## CI — آخرین شواهد واقعی main
 
-**Post-merge verification پس از PR #216:** روی main SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` تمام workflowهای زیر PASS شدند؛ شامل Android Debug + Room schema، هر دو CodeQL، Legacy JS/workflow lint و Safe topic branch cleanup.
+**آخرین main تأییدشده:** SHA `d45da8339194c632151c4142b7bac553399f95f6` پس از ادغام PR #221. تمام workflowهای پس از ادغام PASS شدند:
+
+| Workflow | Run | نتیجه |
+|---|---:|---|
+| CI — Android Debug + Room schema و Legacy regression | [48198920946](https://github.com/kian-irani/trader-apk-project/actions/runs/48198920946) | PASS |
+| CodeQL Security Analysis | [48198920956](https://github.com/kian-irani/trader-apk-project/actions/runs/48198920956) | PASS |
+| Documentation link check | [48198920902](https://github.com/kian-irani/trader-apk-project/actions/runs/48198920902) | PASS |
+| Safe topic branch cleanup | [48198920973](https://github.com/kian-irani/trader-apk-project/actions/runs/48198920973) | PASS؛ ۰ شاخه حذف شد |
+
+**شواهد تاریخی پس از PR #216:** روی main SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` تمام workflowهای زیر PASS شدند؛ شامل Android Debug + Room schema، هر دو CodeQL، Legacy JS/workflow lint و Safe topic branch cleanup.
 
 | Workflow | Run | نتیجه |
 |---|---:|---|
@@ -153,6 +162,9 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 | [#214](https://github.com/kian-irani/trader-apk-project/pull/214) | Bind imported journal trades to source MT5 account | Merged؛ Room schema v7، migration 6→7، رد Close بین حساب‌ها و حفظ شناسه در backup؛ تمام exact-head checks موفق |
 | [#215](https://github.com/kian-irani/trader-apk-project/pull/215) | Reconcile docs after MT5 account matching | Merged؛ STATUS/PLAN/ROADMAP و راهنمای MT5 با main پس از #214 همگام شدند |
 | [#216](https://github.com/kian-irani/trader-apk-project/pull/216) | Hide journal import actions for ORDER notifications | Merged؛ Compose UI فقط برای DEAL گزینه‌های واردسازی باز/خروج را نشان می‌دهد؛ تمام ۸ exact-head checks موفق |
+| [#219](https://github.com/kian-irani/trader-apk-project/pull/219) | MT5 Close candidate eligibility | Merged؛ domain policy و regression matrix برای DEAL/account/symbol/full volume/chronology |
+| [#220](https://github.com/kian-irani/trader-apk-project/pull/220) | Shared accessibility regression | Merged؛ TalkBack semantics و 2.0 font-scale tests |
+| [#221](https://github.com/kian-irani/trader-apk-project/pull/221) | Native roadmap and docs reconciliation | Merged؛ baseline Phase 0 status and plan sync |
 
 ### PRهای باز
 
