@@ -51,8 +51,8 @@
 - [x] **UX-10 — Trading reports summary cards (PR #264)**: کارت‌های خلاصه به گزارش معاملاتی افزوده شدند؛ تست Compose با semantic tags و scroll-to-node اصلاح شد؛ Android CI و CodeQL روی exact head PASS.
 - [x] **UX-11 — Shared design system adoption (PR #267–#270)**: Personal، Life، Wellness، Today و گزارش‌های زندگی/مالی به SectionHeader، MetricCard، EmptyState و StatusChip مشترک منتقل شدند؛ تست‌های regression مربوطه افزوده شدند.
 - [x] **CI-03 — Safe branch cleanup API resilience (PR #272)**: مدیریت خطاهای گذرای API و رگرسیون policy؛ تمام checkهای exact head PASS.
-- [ ] **UX-12 — Trading/Reports section headers (PR #271)**: منتظر Android Debug + Room schema روی exact head.
-- [ ] **UX-13 — Onboarding/Settings shared headers (PR #273)**: منتظر Android Debug + Room schema و تحلیل Kotlin؛ CodeQL نتیجه neutral نیازمند تأیید.
+- [x] **UX-12 — Trading/Reports section headers (PR #277)**: هدرهای مشترک در بخش Trading/Reports ادغام و تست شدند.
+- [x] **UX-13 — Onboarding/Settings shared headers (PR #273)**: هدرهای مشترک Onboarding/Settings ادغام و بررسی‌های exact-head موفق شدند.
 
 - [x] **DOC-02 — Post-PR #252 repository state and exact branch inventory**: STATUS/PLAN/Roadmap/Changelog/SYNC_REPORT synced; safe cleanup deleted only exact merged branches #250/#251 and preserved 73 refs.
 
