@@ -465,21 +465,20 @@
 
 ## 5. ترتیب اجرای بعدی
 
-1. تکمیل SCOPE-02.6: fixtureهای ساختگی برای Order Added/Modified/Canceled/Expired، چهار Order Type، Deal entry/exit/zero-profit، Position Modified، SL/TP removal و malformed.
-2. اجرای MT5-01/02: typed event model و parser Kotlin با تست برای هر grammar؛ هیچ دسترسی مستقیم Parser به Room/Journal.
-3. اجرای MT5-03/04: account/server/ticket matching، ambiguity-to-review، replay و حفظ Initial/Current SL/TP.
-4. اجرای MT5-05: Inbox UI، privacy/retention و lifecycle؛ سپس تست‌های Repository/Compose.
-5. اجرای PLAN-01 تا PLAN-05: ورودی‌ها، template catalog، generator، Preview، safe regeneration، timezone/DST و reminder reconciliation.
-6. اجرای ONB/SET: Welcome، guided setup، برنامه اولیه، Settings واحد و Permission Center.
-7. اجرای UX/QA: state matrix، RTL/LTR، TalkBack، font scale و Debug APK آزمایشی.
-8. بعد از هر PR: بررسی exact-head checks؛ merge فقط وقتی تمام Required Checks سبز باشند؛ سپس CI روی main بررسی شود.
+1. **Step A (اولویت قطعی Manual):** WORKFLOW-02 → REPO-01 → BRANCH-01 → DOC-03؛ ریزتسک‌ها و معیار پذیرش در بخش 4B هستند.
+2. **Step B:** K1 → K3 → K4 → K6 → L1 → L2 → L3 → L4 → L6 → K5. K2 فقط در Release preparation و با دستور مالک اجرا می‌شود.
+3. **Step C:** M1–M4 → N1–N3 → O1–O4 → O6–O7. L5، N4 و O5 تا ADR و approval کتبی مالک Needs-Owner می‌مانند.
+4. **دامنه مصوب P0–P4 همچنان فعال است:** پس از تثبیت فرایند، SCOPE-02.6 و MT5-01/02/03/04/05، سپس PLAN-01…05، ONB/SET و UX/QA طبق وابستگی‌های بخش 4A ادامه می‌یابند؛ هیچ‌کدام به‌خاطر ثبت K–U حذف نمی‌شوند.
+5. **Step D / Release preparation:** فقط با درخواست مالک؛ K2، Heavy suite و Preview/RC. Device QA و Production signing مالک‌محورند.
+6. **Q–U:** فقط ثبت‌شده در roadmap؛ اجرای آن‌ها تا عبور از Governance gate و approval کتبی مالک ممنوع است.
+7. بعد از هر PR: بررسی Required Checks روی exact head؛ merge فقط با سبزشدن تمام checkهای لازم؛ سپس بررسی CI روی main.
 
 ## 6. Needs-User و موارد مالک‌محور
 
 - تست واقعی روی Galaxy A53: اعطا/لغو Notification Access، MT5 payload واقعی، Health Connect، SAF backup/restore، Doze/reboot/timezone، RTL/TalkBack/font scale و install/upgrade.
 - تأیید مجوز جدید به‌جز USE_BIOMETRIC؛ هیچ مجوزی صرفاً برای تکمیل feature اضافه نمی‌شود.
 - Production signing، Play Store، Release/RC approval، repository rulesets/security settings، milestone و Release editing.
-- عکس خام اعلان MT5 فقط در صورتی لازم است که مالک بخواهد fixtureهای متنی را با تصویر اصلی تطبیق بصری دهد؛ در ZIP فعلی چنین تصویری وجود ندارد.
+- دو Screenshot مستقل اعلان MT5 از مالک دریافت و با fixtureهای متنی مقایسه شدند؛ login کامل و raw payload نباید در repo، test fixture یا log ذخیره شوند.
 
 ## 7. Definition of Done
 
