@@ -1,9 +1,9 @@
 # Master Roadmap — Life & Trading Assistant
-> بازبینی دامنه و ترتیب اجرا: 2026-12-09؛ main `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc` پس از PR #234 است. CI `48260111185`، CodeQL `48260111148`، Documentation Link Check `48260111630` و Safe cleanup `48260111092` همگی PASS؛ cleanup صفر حذف / ۱۳۱ حفظ.
+> بازبینی دامنه و ترتیب اجرا: 2026-12-09؛ main `97a654cecc08009ca2d74b2af69d7f99824b27a5` پس از PR #235 است. CI `48262090413` و CodeQL `48262090507` هنگام snapshot در حال اجرا؛ Safe cleanup `48262090587` PASS با ۰ حذف / ۱۳۲ حفظ.
 > PRهای وابستگی سازگار #228، #229، #231، #232 و #233 ادغام شده‌اند؛ #230 و #227 closed-unmerged/superseded. Issue #224 (dependencies) و #225 (cleanup race) completed/closed هستند.
 > مرجع وضعیت اجرا: [STATUS.md](STATUS.md) · برد تسک‌ها: [PLAN.md](PLAN.md)
 
-آخرین main: `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc`؛ snapshot زنده شامل ۰ PR باز، ۱۱ Issue باز، ۱۳۲ branch ref و ۱۴ workflow است. PR #234 تست Compose نمایش انتساب فونت‌های Vazirmatn/Inter در Settings را اضافه و UX-01 documentation را اصلاح کرد. آخرین Native Preview همچنان `v0.7.0-preview.2`، unsigned Debug و محدود به Wellness است؛ نسخه Production/Play Store وجود ندارد و Device QA روی دستگاه واقعی همچنان Gate باز است. Dependency refreshهای سازگار و اصلاح cleanup race تکمیل شده‌اند؛ Phase 0 هنوز orphan/reference audit و owner-only controls را دارد. جزئیات دقیق SHA و Checkها فقط در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) نگهداری می‌شوند.
+آخرین main: `97a654cecc08009ca2d74b2af69d7f99824b27a5`؛ snapshot زنده شامل ۱ PR باز مستنداتی (#236)، ۱۱ Issue باز، ۱۳۲ branch ref و ۱۴ workflow است. PR #235 حالت Loading و Empty واقعی در Today را از هم جدا و برای هر دو Compose regression test اضافه کرد. آخرین Native Preview همچنان `v0.7.0-preview.2`، unsigned Debug و محدود به Wellness است؛ نسخه Production/Play Store وجود ندارد و Device QA روی دستگاه واقعی همچنان Gate باز است. Dependency refreshهای سازگار و اصلاح cleanup race تکمیل شده‌اند؛ Phase 0 هنوز orphan/reference audit و owner-only controls را دارد. Post-merge CI/CodeQL برای SHA جاری در زمان snapshot در حال اجرا بودند؛ جزئیات دقیق SHA و Checkها فقط در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) نگهداری می‌شوند.
 
 ## 1. تعریف محصول و تصمیم پلتفرم
 
