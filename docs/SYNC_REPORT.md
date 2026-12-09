@@ -114,14 +114,14 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `main` | `d45da8339194c632151c4142b7bac553399f95f6` | 2026-12-09T00:45:48Z; identical, ahead 0/behind 0; 0 files (+0/-0); preserve pending PR/unique-content review |
 | `maintenance/branch-hygiene-automation` | `e0e4cbfa131b218d9de8ee07ea253e64d81c3cc6` | 2026-12-06T17:24:02Z; diverged, ahead 11/behind 116; 4 files (+39/-46); preserve pending PR/unique-content review |
 | `native/native-08-tasks-events-finance` | `eaf906cc4452ec27ea841c01ad805d181d978775` | 2026-12-07T08:23:31Z; diverged, ahead 20/behind 108; 13 files (+623/-7); preserve pending PR/unique-content review |
-| `native-10/review-edit-inbox-events` | `ddaa92bbcd47dfdf79a7e26a8d037e996a04283e` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `native-10/review-edit-inbox-events-main` | `68d4b2d59836c94fe30a4bf83ed7036fb66a2470` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `native-10/review-edit-inbox-events-main-v3` | `e4eaa6f75cc49040ae1123fca8cd509d45670b35` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `native-10/review-edit-inbox-events-v2` | `f33e03ba54352f38e3fdebd2a13f41ae4db2bdec` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `planner/one-day-reschedule` | `10e856bdb9ec48c2dce8ec38b47c2dd571d1e355` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `planner/status-weekly-view` | `77a7d220e0be27c04394efd2f5d6a0c16f4fba29` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `planner/structured-tasks` | `5f0fc03426e80ecc30d1a001d674b07b754182ac` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `planner/task-categories` | `744b8e3bd7ce45efa68789f20bab1b902cc1abbb` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `native-10/review-edit-inbox-events` | `ddaa92bbcd47dfdf79a7e26a8d037e996a04283e` | 2026-12-07T19:59:19Z; diverged, ahead 5/behind 87; 4 files (+181/-4); preserve pending PR/unique-content review |
+| `native-10/review-edit-inbox-events-main` | `68d4b2d59836c94fe30a4bf83ed7036fb66a2470` | 2026-12-07T20:05:18Z; diverged, ahead 9/behind 86; 5 files (+209/-9); preserve pending PR/unique-content review |
+| `native-10/review-edit-inbox-events-main-v3` | `e4eaa6f75cc49040ae1123fca8cd509d45670b35` | 2026-12-07T20:08:44Z; diverged, ahead 11/behind 85; 6 files (+216/-13); preserve pending PR/unique-content review |
+| `native-10/review-edit-inbox-events-v2` | `f33e03ba54352f38e3fdebd2a13f41ae4db2bdec` | 2026-12-07T20:01:18Z; diverged, ahead 5/behind 86; 4 files (+174/-5); preserve pending PR/unique-content review |
+| `planner/one-day-reschedule` | `10e856bdb9ec48c2dce8ec38b47c2dd571d1e355` | 2026-12-05T20:39:40Z; diverged, ahead 30/behind 247; 8 files (+158/-26); preserve pending PR/unique-content review |
+| `planner/status-weekly-view` | `77a7d220e0be27c04394efd2f5d6a0c16f4fba29` | 2026-12-05T20:32:28Z; diverged, ahead 12/behind 248; 7 files (+56/-10); preserve pending PR/unique-content review |
+| `planner/structured-tasks` | `5f0fc03426e80ecc30d1a001d674b07b754182ac` | 2026-12-05T20:28:01Z; diverged, ahead 11/behind 253; 8 files (+200/-18); preserve pending PR/unique-content review |
+| `planner/task-categories` | `744b8e3bd7ce45efa68789f20bab1b902cc1abbb` | 2026-12-05T20:30:11Z; diverged, ahead 7/behind 249; 6 files (+28/-13); preserve pending PR/unique-content review |
 | `release/phase-7-v0.7.0-preview.1` | `17cca69c636b45499ab3fef734983c3ae01c829a` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `release/phase-26-v0.26.0-preview.1` | `baf182ae0cab72599a6eb9f51c8cd50a9446edc8` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `sleep/sleep-tracking` | `1b867436e9dabaa2438a6460613379298a8e9c16` | Preserve; compare ahead/behind, diff and commit date before any action |
