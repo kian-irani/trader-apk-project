@@ -33,6 +33,18 @@ Do not add Flutter, React Native, MT4/MT5 integration or desktop-client topics a
 
 Keep **Issues** enabled under **Settings → General → Features**. The question form links to Discussions and Telegram. The dependency review workflow also expects GitHub dependency graph access for the public repository.
 
+## Historical release-note cleanup
+
+The release inventory contains four prereleases. The connector can read release metadata/assets but cannot edit release notes in this session.
+
+Owner-only steps:
+
+1. Open **Releases** and edit `v0.7.0-preview.1`, `v0.26.0-preview.1` and `v0.26.0-preview.2`.
+2. Mark each clearly as **Legacy Hybrid/WebView/PWA preview — not the Native app**; preserve the existing assets and checksums.
+3. In `v0.26.0-preview.2`, correct the body heading that currently says `0.26.0-preview.1` to `0.26.0-preview.2`.
+4. Keep `v0.7.0-preview.2` labelled **Native Wellness-only unsigned Debug preview**. Do not describe it as production-signed, full-product, Play Store or device-QA verified.
+5. Keep all four tags immutable; do not retag or rewrite history. `VERSION=1.0-dev` is the current development version, while these tags remain historical previews.
+
 ## Workflow history audit
 
 The integration can list workflow definitions and the latest 100 repository-wide runs, but it does not expose a reliable per-workflow `workflow_id` run-history filter in this session. Therefore a complete last-10-runs ledger for each of the 14 workflows is not asserted from partial results.
