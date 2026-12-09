@@ -778,3 +778,26 @@ A paginated comparison began against main `97a654cecc08009ca2d74b2af69d7f99824b2
 |---|---|---|---|
 | #236 documentation reconciliation | `1b92714b1e9bbd7f068351a3fe3ff550f0567f58` | CI/CodeQL running; Docs, Dependency Review and Artwork passed on this head | Keep open until final documentation snapshot and all exact-head checks pass |
 | #237 MT5 parser ambiguity/close-selection regression | `90c39f3519fbaa368c9e0b38b4fa7754c51a5294` | CI/CodeQL running after test-annotation correction; Docs, Dependency Review and Artwork passed on this head | Keep open until Android test and all exact-head checks pass |
+
+
+## Current-main branch cleanup evidence — 2026-12-09
+
+Main snapshot: `d569e45e8084277903785a03f3f88a9f4a0c1dcf`.
+Cleanup run `48267979150` completed successfully with **0 deleted / 82 preserved**. The script preserved refs whose exact tips were not yet recorded, as well as every diverged/unique branch. The following 11 refs have since been independently matched to a same-repository PR merged into main, their exact current branch tip equals the PR head SHA, and each PR merge commit was verified reachable from current main (`compare merge_sha...main` returned `ahead` or `identical`, `behind_by=0`). These refs are eligible for the guarded cleanup workflow after this inventory commit reaches main; the workflow re-fetches each ref and rechecks protection/open-PR state before deletion.
+
+| Branch | Exact current tip SHA | Merged PR | Merge commit SHA | Reachability |
+|---|---|---:|---|---|
+| `chore/deps-github-script-v9-current-main` | `8294d5c6d31fc13f23a707629ad22fe9f64fce8f` | #232 | `e78a93963db4f48bbd67ab9bf96a2a66b825c3a0` | verified |
+| `chore/deps-review-action-v5-refresh` | `185055807dacf652503e5529da95f25a07b41076` | #228 | `8b3102f31e29082279001648e110fa98b797751d` | verified |
+| `chore/deps-robolectric-4.18.1-refresh` | `02dc3f18f6cbfd4a1abb655694ce35140c6fcbde` | #231 | `dc6086336059cbceaed594c048cc5a19ac804cb7` | verified |
+| `chore/deps-setup-go-v7-refresh` | `dae5dfc63510e1f5a9112afa88938798fb2296c6` | #229 | `30fdd9d7cee35c19de2b2cfef08d133e2a195eed` | verified |
+| `chore/deps-setup-java-v6-current-main` | `4b3ce475ff27eaa1fe2d1b3a6682a64e40c144f3` | #233 | `07d7846775a28ac54f2530c4e3ea794b664e27b9` | verified |
+| `dependabot/github_actions/actions/setup-node-7` | `c84616201e89eae683c1df34ee3e1ff879ddbf93` | #84 | `ef45908a0aafff318ce946ed1de1302ac31b9376` | verified |
+| `docs/post-phase0-merge-sync` | `a8741127ecff157f1c536daac2db34882b1e1f96` | #226 | `200951bb8bb3654f3354606dba727f030f5c5a84` | verified |
+| `fix/squash-merged-branch-cleanup-guard-20261209` | `05ba7ad3279cf3903e1c06025744fbcfa46f38a7` | #239 | `41531f82b5e9e0d850c722bfb1c42b564686cdc4` | verified |
+| `fix/today-loading-empty-state-20261209` | `ae1cc7bd6c20d9c8c05e43840344505dad78ea6e` | #235 | `97a654cecc08009ca2d74b2af69d7f99824b27a5` | verified |
+| `test/mt5-parser-ambiguity-guards-20261209` | `2247a0665c5db163b7040ff5a2c71bec9ba9c13f` | #237 | `d569e45e8084277903785a03f3f88a9f4a0c1dcf` | verified |
+| `test/settings-font-attribution-regression-20261209` | `3a2d51013b3080459d63b9f28ca67df9f96a284b` | #234 | `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc` | verified |
+
+The following refs were deliberately excluded from this safe-delete set because their PRs were closed without merge or their tips do not match a merged PR head: `chore/deps-github-script-v9-final`, `chore/deps-setup-java-v6-refresh`, `fix/cleanup-merged-pr-sha-guard-20261209`. Other divergent branches remain preserved pending per-branch diff review; do not delete based only on age, name, or a high behind count.
+
