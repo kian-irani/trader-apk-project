@@ -22,11 +22,11 @@ enum class ModuleCategory { LIFE, WELLNESS, PRODUCTIVITY, TRADING, INSIGHTS }
 object AppModuleRegistry {
     val modules: List<AppModule> = listOf(
         AppModule("planner", ModuleCategory.LIFE, defaultEnabled = true),
-        AppModule("sleep", ModuleCategory.WELLNESS, dependencies = setOf("planner"), defaultEnabled = true),
-        AppModule("habits", ModuleCategory.WELLNESS, dependencies = setOf("planner")),
-        AppModule("fitness", ModuleCategory.WELLNESS, dependencies = setOf("planner")),
-        AppModule("study", ModuleCategory.PRODUCTIVITY, dependencies = setOf("planner")),
-        AppModule("personal", ModuleCategory.LIFE, dependencies = setOf("planner")),
+        AppModule("sleep", ModuleCategory.WELLNESS, defaultEnabled = true),
+        AppModule("habits", ModuleCategory.WELLNESS),
+        AppModule("fitness", ModuleCategory.WELLNESS),
+        AppModule("study", ModuleCategory.PRODUCTIVITY),
+        AppModule("personal", ModuleCategory.LIFE),
         AppModule("trading", ModuleCategory.TRADING, defaultEnabled = true),
         AppModule("journal", ModuleCategory.TRADING, dependencies = setOf("trading")),
         AppModule("reports", ModuleCategory.INSIGHTS, dependencies = setOf("planner", "trading")),
