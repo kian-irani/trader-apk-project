@@ -2,7 +2,6 @@ package ir.trader.journal.ui.planner
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -296,7 +295,7 @@ class PlannerScreensTest {
 
         composeRule.onNodeWithText("ماژول برنامه‌ریزی غیرفعال است؛ برای فعال‌سازی دوباره به تنظیمات بروید.")
             .assertIsDisplayed()
-        composeRule.onNodeWithTag("today_open_planner").assertDoesNotExist()
+        assertEquals(0, composeRule.onAllNodesWithTag("today_open_planner").fetchSemanticsNodes().size)
         composeRule.onNodeWithText("خواب و عادت‌ها").performScrollTo().assertIsDisplayed().performClick()
         composeRule.onNodeWithText("ورزش، آب و تغذیه").performScrollTo().assertIsDisplayed().performClick()
         composeRule.onNodeWithText("رویدادها، درآمد و هزینه").performScrollTo().assertIsDisplayed().performClick()
