@@ -41,6 +41,7 @@ import ir.trader.journal.R
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.ui.components.TraderSectionHeader
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -285,7 +286,10 @@ fun SettingsScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
     ) {
-        Text("تنظیمات برنامه", style = MaterialTheme.typography.headlineMedium)
+        TraderSectionHeader(
+            title = "تنظیمات برنامه",
+            subtitle = "شخصی‌سازی تجربه، دسترسی‌ها و بخش‌های فعال برنامه",
+        )
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
