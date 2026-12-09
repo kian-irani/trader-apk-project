@@ -71,3 +71,21 @@ flowchart TD
 - عدم ثبت خودکار completion و عدم ایجاد duplicate reminder.
 - فارسی/انگلیسی، RTL/LTR، font scale و TalkBack semantics.
 
+
+
+## جزئیات استخراج‌شده از index.html داخل ZIP
+
+نسخه قدیمی Routine Builder برنامه را از زمان بیداری/خواب، روزهای تمرین، دو پنجره بازار، تعهدهای شخصی و فعالیت‌های قابل ویرایش می‌ساخت. منطقه پایه `Asia/Tehran` و شروع هفته شنبه بود؛ برای لندن و نیویورک timezoneهای `Europe/London` و `America/New_York` و محاسبه DST-aware وجود داشت. خروجی شامل Preview روز، چک‌لیست وضعیت فعالیت و فایل ICS هفتگی با VALARM بود.
+
+قابلیت‌های زیر باید در Native به‌صورت ریزتسک تحویل شوند (جزئیات و IDها در [PLAN.md بخش 4A](PLAN.md) است):
+- مدل مستقل برای Trading Day، No-Trade Day، Practice/Backtest، تعطیل، Rest و Personal Day.
+- activity provenance و generation batch ID؛ تشخیص template-generated، recurring، manual، personal و manually edited.
+- constraint priority برای خواب، تعهد ثابت، خانواده و recovery؛ conflict باید قبل از apply نمایش داده شود.
+- preview diff شامل Added/Changed/Unchanged/Protected/Conflict و Apply اتمیک.
+- regeneration فقط برای آیتم‌های آینده تولیدشده و دست‌نخورده؛ Completed، Historical، Manual و Personal بدون اجازه تغییر نکنند.
+- timezone بازار از timezone سرور بروکر جدا بماند؛ تغییر DST لندن/نیویورک و نیمه‌شب تست شود.
+- Reminder با item ID پایدار reschedule شود؛ notification هرگز completion را ثبت نکند.
+- مسیر قیمت بیرونی XAUUSD و هر fetch خبر/بازار از Legacy به Native منتقل نشود.
+
+### ورودی‌های اولیه پیشنهادی
+مقادیر ساعت بیداری/خواب، روز تمرین، پنجره‌ها و timezone باید از Settings/Onboarding خوانده شوند. نمونه ساعت‌ها صرفاً seed قابل ویرایش‌اند و نباید به‌عنوان تنظیم قطعی همه کاربران hardcode شوند. اگر داده‌ای وارد نشده، قالب باید آن بخش را خالی/قابل تنظیم نگه دارد.
