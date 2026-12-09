@@ -1,5 +1,5 @@
-> آخرین بازبینی: 2026-12-10؛ main بررسی‌شده `cc294881ceadeced97cde830d91bda64c059f00d` است. چهار workflow اخیر main (CI، CodeQL، Documentation link check و Safe topic branch cleanup) موفق‌اند.
-> PR #293 باز و ادغام‌نشده است؛ head آن `349c47743dfdbe5da4670c9bfd1dac0aeb3cd92c` است. نتایج قبلی به این head تعمیم داده نمی‌شوند و exact-head checks نهایی باید دوباره تأیید شوند.
+> آخرین بازبینی: 2026-12-10؛ وضعیت main و PRها از GitHub بازبینی شد. ممیزی مستقیم ZIP کامل است و ریزگپ‌ها در PLAN ثبت شده‌اند.
+> تغییرات مستنداتی دامنه مصوب هنوز در main ادغام نشده‌اند؛ بررسی‌های exact-head نسخه نهایی PR باید پیش از Merge موفق باشند.
 > اولویت اجرایی: تکمیل موتور MT5، سپس قالب‌های خودکار برنامه‌ریز، سپس Welcome/Onboarding و Settings، و در پایان یکپارچگی UI/UX و تست.
 > قابلیت‌های جدید در این محدوده هنوز Planned هستند؛ وجود آن‌ها در Roadmap به معنی پیاده‌سازی یا آماده‌بودن برای انتشار نیست.
 > انتشار RC/عمومی همچنان به پذیرش واقعی روی Galaxy A53، چرخه‌عمر مجوزها، MT5، Health Connect، Backup/Restore، RTL/TalkBack و Doze وابسته است.
