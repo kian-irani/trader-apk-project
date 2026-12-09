@@ -49,6 +49,8 @@
 ## Owner-only actions
 - Physical Samsung Galaxy A53 QA: MT5 notification permissions/consent/revoke, real notifications, backup SAF restore, Health Connect, alarms/Doze/reboot, RTL/font scale/TalkBack and performance.
 - GitHub Administration: verify/enable main ruleset and required checks; connector cannot safely alter branch protection settings.
+- GitHub Security: verify Dependency Graph, Dependabot alerts/security updates, CodeQL alert state, secret scanning and push protection in Settings → Code security and analysis; alert endpoints are unavailable to this integration.
+- GitHub Issues: create NATIVE-10..15, UX and DOCS/PHASE 0 milestones and attach all active issues; milestone creation is unavailable to this integration.
 - Social preview upload and any production signing secrets remain owner-controlled; no signing secret is to be committed.
 
 ## Known issues
