@@ -39,6 +39,7 @@ import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
+import ir.trader.journal.domain.trading.filterMt5CloseCandidates
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.TradeChecklist
@@ -256,19 +257,7 @@ fun TradingScreen(
         )
     }
     importCloseTarget?.let { notification ->
-        val candidates = trades.filter { trade ->
-            val openVolume = trade.volume
-            notification.eventKind == Mt5EventKind.DEAL &&
-                notification.accountTicket.matches(Regex("[0-9]{1,32}")) &&
-                notification.price.isFinite() && notification.price > 0.0 &&
-                notification.volume.isFinite() && notification.volume > 0.0 &&
-                trade.exitPrice == null && trade.closedAtEpochMillis == null &&
-                trade.symbol.equals(notification.symbol, ignoreCase = true) &&
-                (trade.mt5AccountTicket == null || trade.mt5AccountTicket == notification.accountTicket) &&
-                openVolume != null && openVolume.isFinite() && openVolume > 0.0 &&
-                kotlin.math.abs(openVolume - notification.volume) <= 0.00000001 &&
-                notification.postedAtEpochMillis >= trade.openedAtEpochMillis
-        }
+        val candidates = filterMt5CloseCandidates(notification, trades)
         var selectedTradeId by remember(notification) { mutableStateOf<String?>(null) }
         AlertDialog(
             onDismissRequest = { importCloseTarget = null },
@@ -289,7 +278,6 @@ fun TradingScreen(
                         Text("معامله‌ای را که این اعلان می‌بندد انتخاب کنید:")
                         candidates.forEach { trade ->
                             Row(
-                                modifier = Modifier.testTag("mt5_close_candidate_${trade.id}"),
                                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                             ) {
                                 RadioButton(
