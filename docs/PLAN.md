@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` پس از merge PR #251 است. PR #251 استقلال صفحات Life و Wellness از Planner را با Compose/Robolectric regression پوشش داد. PR #251 was squash-merged as `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` on 2026-12-09. Exact-head Android CI, CodeQL, Dependency Review, Documentation Link Check and Artwork checks all passed. Post-merge Android CI `48305625324` and CodeQL `48305625258` both passed; safe cleanup `48305625353` passed and preserved 74 refs (0 deleted) because the newly merged PR branch tip was not yet present in the exact-SHA inventory.
+> آخرین بازبینی: 2026-12-09؛ main `af48b4f9b01836dfed975332181516c2d27653b2` پس از merge PR #252 است. PR #252 شش سند و inventory شاخه‌ها را همگام کرد. Exact-head Android CI، CodeQL، Dependency Review، Documentation Link Check و Artwork PASS؛ post-merge CI/CodeQL در حال اجرا در زمان snapshot.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -36,6 +36,10 @@
 | NATIVE-13 + UX-00…07 | Partial | semantic design/accessibility tests بخشی از پوشش خودکارند؛ migration تمام screenها، localization، TalkBack و performance/device QA باز |
 | NATIVE-14 | Runtime boundary complete; final audit open | WebView Activity/JS bridge از Runtime حذف شده؛ dependency/artifact و device smoke باز |
 | NATIVE-15 | Blocked | RC کامل تا عبور از تمام کیفیت‌سنجی‌ها و Device QA مجاز نیست |
+
+## 4. تسک‌های اولویت‌دار
+
+- [x] **DOC-02 — Post-PR #252 repository state and exact branch inventory**: STATUS/PLAN/Roadmap/Changelog/SYNC_REPORT synced; safe cleanup deleted only exact merged branches #250/#251 and preserved 73 refs.
 
 ## 4. تسک‌های اولویت‌دار
 

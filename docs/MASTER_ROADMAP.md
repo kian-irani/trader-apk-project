@@ -1,8 +1,8 @@
 # Master Roadmap — Life & Trading Assistant
-> آخرین ممیزی فازها: 2026-12-09؛ main برابر `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` است. PR #246 Today entry regression، PR #248 standalone module registry fix، PR #249 documentation reconciliation و PR #251 screen-level Life/Wellness independence regressions ادغام شده‌اند. PR #251 was squash-merged as `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` on 2026-12-09. Exact-head Android CI, CodeQL, Dependency Review, Documentation Link Check and Artwork checks all passed. Post-merge Android CI `48305625324` and CodeQL `48305625258` both passed; safe cleanup `48305625353` passed and preserved 74 refs (0 deleted) because the newly merged PR branch tip was not yet present in the exact-SHA inventory.
+> آخرین ممیزی فازها: 2026-12-09؛ main برابر `af48b4f9b01836dfed975332181516c2d27653b2` است. PR #252 پس از تمام exact-head checks ادغام شد. Safe cleanup `48308431941` فقط شاخه‌های دقیق PR #250/#251 را حذف کرد و ۷۳ شاخه را حفظ کرد. هیچ‌یک از شاخه‌های واگرا/منحصربه‌فرد حذف نشدند.
 > وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
 
-## Latest phase acceptance audit — 2026-12-09 (post PR #251)
+## Latest phase acceptance audit — 2026-12-09 (post PR #252)
 
 | فاز | وضعیت | موارد باقی‌مانده برای خروج |
 |---|---|---|
