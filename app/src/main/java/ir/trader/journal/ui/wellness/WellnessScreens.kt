@@ -25,6 +25,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.components.TraderSectionHeader
+import ir.trader.journal.ui.components.TraderStatusChip
+import ir.trader.journal.ui.components.TraderStatusTone
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.ExerciseSet
@@ -105,7 +108,7 @@ fun WellnessScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
-        Text("ورزش، تغذیه و تمرکز", style = MaterialTheme.typography.headlineMedium)
+        TraderSectionHeader(title = "ورزش، تغذیه و تمرکز", subtitle = "تمرین، آب‌رسانی، تغذیه و مطالعه")
         if (visibleTabs.isNotEmpty()) {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 visibleTabs.forEach { option ->
@@ -118,7 +121,7 @@ fun WellnessScreen(
                 }
             }
         }
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        error?.let { TraderStatusChip(label = it, tone = TraderStatusTone.NEGATIVE) }
         if (visibleTabs.isEmpty()) {
             Text("هیچ بخش فعالی در این صفحه وجود ندارد؛ ماژول‌ها را از تنظیمات دوباره فعال کنید.")
         } else if (isLoading) {
