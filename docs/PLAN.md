@@ -278,7 +278,7 @@
   - نتیجه ممیزی: Safe cleanup run `48128452407` موفق؛ `Deleted 0; preserved 111`. همه شاخه‌های باقی‌مانده diff/Commit منحصربه‌فرد یا PR باز دارند؛ شاخه‌های diverged عمداً حفظ شده‌اند. شاخه `chore/disable-dependabot-automation` نیز حذف نشد چون یک تغییر منحصربه‌فرد برای حذف `.github/dependabot.yml` دارد.
   - وضعیت: بررسی و اجرای پاک‌سازی امن انجام شد؛ بازبینی انسانی و تصمیم درباره شاخه‌های قدیمی diverged همچنان لازم است.
 
-## 5. GitHub Issue tracker alignment
+## 7. GitHub Issue tracker alignment
 
 Issueهای Native مرتبط و وضعیت جاری آن‌ها (شامل موارد باز و تکمیل‌شده) با مسیر Native هم‌راستا شده‌اند:
 
@@ -299,7 +299,7 @@ Issueهای Native مرتبط و وضعیت جاری آن‌ها (شامل مو�
 
 Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغام PR #183 بسته شد. Issueهای #53 و #29 (PWA)، #2 (Legacy WebView baseline) و #30 (مهاجرت مخزن قدیمی) با دلیل not planned بسته شدند؛ هیچ Repository خارجی حذف یا Archive نشده است.
 
-## 6. PRهای باز و تصمیم جاری
+## 8. PRهای باز و تصمیم جاری
 
 ### ادغام‌شده
 - #258 — Explicit RTL direction regression at 1.3x for Today and Trading؛ merge SHA `cf62a74de8f76a95efa1aa1b00ffeedcdb6fa23e`؛ exact-head checks PASS.
@@ -326,7 +326,7 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 
 PR صرفاً با بازبودن یا سبز بودن Check قدیمی قابل Merge نیست؛ mergeability و تمام required checks باید روی آخرین head بررسی شوند.
 
-## 7. ترتیب توسعه موازی و Integration
+## 9. ترتیب توسعه موازی و Integration
 
 | Workstream | مالکیت | وابستگی/تداخل |
 |---|---|---|
@@ -342,7 +342,7 @@ PR صرفاً با بازبودن یا سبز بودن Check قدیمی قابل
 
 Integrator فقط تغییرات تأییدشده را روی آخرین main ادغام می‌کند. قبل از Merge، فهرست Added/Modified/Deleted باید با Scope PR تطبیق یابد. پس از هر سه تسک یا پایان فاز، اسناد وابسته دوباره همگام شوند.
 
-## 8. Definition of Done
+## 10. Definition of Done
 
 یک تسک فقط وقتی Done است که:
 1. معیارهای پذیرش کامل باشند.
@@ -354,11 +354,11 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 
 یک فاز فقط بعد از Merge، بررسی post-merge روی main و تکمیل تمام Gateهای فاز Done می‌شود.
 
-## 9. ممیزی مستندات
+## 11. ممیزی مستندات
 
 یافته‌ها و شواهد اصلاح اسناد در [PROJECT_AUDIT_2026-12-08.md](PROJECT_AUDIT_2026-12-08.md) ثبت شده‌اند.
 
-## 10. Handoff — بازبینی 2026-12-09
+## 12. Handoff — بازبینی 2026-12-09
 
 - نقطه شروع: `docs/STATUS.md` و آخرین PRها/Actions روی exact SHA؛ از handoffهای تاریخی پایین‌تر به‌عنوان وضعیت زنده استفاده نکنید.
 - PRهای #273، #275، #276، #277، #278، #279، #280، #282 و #285 ادغام شدند. PR #285 پس از موفقیت همه ۹ بررسی exact-head، تست فیلتر ۷روزه و همه سوابق گزارش معاملات را اضافه کرد؛ #283/#284 جایگزین و بدون ادغام بسته شدند.
