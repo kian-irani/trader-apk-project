@@ -489,6 +489,8 @@
 - تست واقعی روی Galaxy A53: اعطا/لغو Notification Access، MT5 payload واقعی، Health Connect، SAF backup/restore، Doze/reboot/timezone، RTL/TalkBack/font scale و install/upgrade.
 - تأیید مجوز جدید به‌جز USE_BIOMETRIC؛ هیچ مجوزی صرفاً برای تکمیل feature اضافه نمی‌شود.
 - Production signing، Play Store، Release/RC approval، repository rulesets/security settings، milestone و Release editing.
+- هنگام فعال‌سازی main ruleset فقط Fast Gate اجباری باشد؛ Heavy checks هرگز روی PR required نشوند. بررسی monthly grouped Dependabot updates توصیه است، نه تغییر خودکار config.
+- اجرای one-time branch archive/delete script و تأیید/refresh کردن Dependabot PRهای قدیمی (از جمله Issue #224) با مالک است؛ Agent می‌تواند فقط branch/PR آماده را بررسی کند.
 - دو Screenshot مستقل اعلان MT5 از مالک دریافت و با fixtureهای متنی مقایسه شدند؛ login کامل و raw payload نباید در repo، test fixture یا log ذخیره شوند.
 
 ## 7. Definition of Done
