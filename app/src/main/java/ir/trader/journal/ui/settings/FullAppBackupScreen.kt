@@ -31,6 +31,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.FullAppBackupRestorePreview
 import ir.trader.journal.domain.model.FullAppBackupRestoreResult
 import kotlinx.coroutines.Dispatchers
@@ -120,8 +121,8 @@ fun FullAppBackupScreen(
     }
 
     Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
+        verticalArrangement = Arrangement.spacedBy(TraderSpacing.sectionGap),
     ) {
         Text("پشتیبان‌گیری و بازیابی", style = MaterialTheme.typography.headlineSmall)
         Text(
@@ -132,8 +133,8 @@ fun FullAppBackupScreen(
 
         Card {
             Column(
-                Modifier.fillMaxWidth().padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                verticalArrangement = Arrangement.spacedBy(TraderSpacing.formGap),
             ) {
                 Text("ساخت نسخه پشتیبان", style = MaterialTheme.typography.titleMedium)
                 OutlinedTextField(
@@ -191,8 +192,8 @@ fun FullAppBackupScreen(
 
         Card {
             Column(
-                Modifier.fillMaxWidth().padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                verticalArrangement = Arrangement.spacedBy(TraderSpacing.formGap),
             ) {
                 Text("بازیابی از فایل", style = MaterialTheme.typography.titleMedium)
                 Button(
@@ -263,7 +264,7 @@ fun FullAppBackupScreen(
         }
 
         if (busy) {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.formGap)) {
                 CircularProgressIndicator()
                 Text("در حال پردازش…")
             }

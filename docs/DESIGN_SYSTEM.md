@@ -47,7 +47,9 @@
 - از توکن‌های `TraderSpacing` برای فاصله‌های پرتکرار استفاده شود:
   - 4dp → xs
   - 8dp → sm
+  - 10dp → formGap (فرم‌ها)
   - 12dp → md
+  - 14dp → sectionGap (فاصله بخش‌ها)
   - 16dp → lg
   - 20dp → xl
   - 24dp → xxl
