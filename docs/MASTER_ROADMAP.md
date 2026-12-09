@@ -1,9 +1,9 @@
 # Master Roadmap — Life & Trading Assistant
-> بازبینی دامنه و ترتیب اجرا: 2026-12-09؛ main `41531f82b5e9e0d850c722bfb1c42b564686cdc4` پس از PR #239 است. Safe cleanup `48265932429` با ۵۳ حذف / ۸۲ حفظ موفق شد؛ CI `48265932347` و CodeQL `48265932368` هر دو PASS شدند.
+> بازبینی دامنه و ترتیب اجرا: 2026-12-09؛ main `d569e45e8084277903785a03f3f88a9f4a0c1dcf` پس از PR #237 است. Safe cleanup `48265932429` با ۵۳ حذف / ۸۲ حفظ موفق شد؛ CI `48265932347` و CodeQL `48265932368` هر دو PASS شدند.
 > PRهای وابستگی سازگار #228، #229، #231، #232 و #233 ادغام شده‌اند؛ #230 و #227 closed-unmerged/superseded. Issue #224 (dependencies) و #225 (cleanup race) completed/closed هستند.
 > مرجع وضعیت اجرا: [STATUS.md](STATUS.md) · برد تسک‌ها: [PLAN.md](PLAN.md)
 
-آخرین main: `41531f82b5e9e0d850c722bfb1c42b564686cdc4`؛ snapshot زنده شامل ۲ PR باز (#236 مستندات، #237 تست MT5)، #239 ادغام‌شده، #238 بستهٔ تکراری، ۱۱ Issue باز، ۸۲ branch ref و ۱۴ workflow است. PR #235 حالت Loading و Empty واقعی در Today را از هم جدا و برای هر دو Compose regression test اضافه کرد. آخرین Native Preview همچنان `v0.7.0-preview.2`، unsigned Debug و محدود به Wellness است؛ نسخه Production/Play Store وجود ندارد و Device QA روی دستگاه واقعی همچنان Gate باز است. Dependency refreshهای سازگار و اصلاح cleanup race تکمیل شده‌اند؛ Phase 0 هنوز orphan/reference audit و owner-only controls را دارد. Post-merge CI/CodeQL برای SHA جاری هر دو PASS شدند؛ جزئیات دقیق SHA و Checkها فقط در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) نگهداری می‌شوند.
+آخرین main: `d569e45e8084277903785a03f3f88a9f4a0c1dcf`؛ snapshot زنده پیش از ادغام PR مستندات شامل ۱ PR باز (#236)، #237 و #239 ادغام‌شده، #238 بستهٔ تکراری، ۱۱ Issue باز، ۸۲ branch ref و ۱۴ workflow است. PR #235 حالت Loading و Empty واقعی در Today را از هم جدا و برای هر دو Compose regression test اضافه کرد. آخرین Native Preview همچنان `v0.7.0-preview.2`، unsigned Debug و محدود به Wellness است؛ نسخه Production/Play Store وجود ندارد و Device QA روی دستگاه واقعی همچنان Gate باز است. Dependency refreshهای سازگار و اصلاح cleanup race تکمیل شده‌اند؛ Phase 0 هنوز orphan/reference audit و owner-only controls را دارد. Post-merge CI/CodeQL برای SHA جاری هر دو PASS شدند؛ جزئیات دقیق SHA و Checkها فقط در [STATUS.md](STATUS.md) و [PLAN.md](PLAN.md) نگهداری می‌شوند.
 
 ## 1. تعریف محصول و تصمیم پلتفرم
 
