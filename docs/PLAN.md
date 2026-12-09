@@ -156,11 +156,11 @@
   - Validation: تست Compose حالت مثبت DEAL (هر دو دکمه موجود) و حالت منفی ORDER (هر دو دکمه غایب، edit/review/delete موجود)؛ exact-head checks روی SHA `93d6cf6db98b7da5f0b7e6a06261146a8a5fe38a` همگی موفق؛ PR با merge SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` ادغام شد. Post-merge Android CI و هر دو CodeQL نیز روی main موفق‌اند.
   - محدودیت: تست Compose جایگزین Device QA برای اعلان واقعی، دسترس‌پذیری، فونت بزرگ و گردش کامل کاربر نیست.
 
-- [ ] **NATIVE-10.9 — هم‌راستاسازی کامل انتخاب Close در UI با eligibility Repository**
+- [x] **NATIVE-10.9 — هم‌راستاسازی کامل انتخاب Close در UI با eligibility Repository**
   - Scope: فهرست انتخاب معامله برای رویداد Close باید دقیقاً با guardهای import سازگار باشد؛ هیچ گزینه‌ای که Repository رد می‌کند نباید به کاربر پیشنهاد شود.
   - پیاده‌سازی در PR #219: فقط DEAL، account ticket عددی معتبر، قیمت/حجم finite و مثبت، معامله باز بدون exit price و closedAt، تطبیق نماد و حساب، تطبیق full-volume با tolerance مشترک، و timestamp رویداد پس از زمان بازشدن معامله. رکورد دستی/قدیمی بدون account binding فقط با انتخاب صریح کاربر باقی می‌ماند؛ حساب منبع و reference ticket در Dialog نمایش داده می‌شود.
   - Regression: رویداد Close نباید معامله‌ای را که exitPrice دارد—even اگر closedAt ناقص باشد—دوباره ببندد؛ تست Repository برای guard و تست domain policy برای eligibility matrix اضافه شده‌اند. Compose UI مستقیماً از همین policy استفاده می‌کند.
-  - وضعیت: PR #219 با squash merge SHA `32938b8938373530016a21cea237380b87365cca` ادغام شد؛ head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9`. تمام Checkهای exact-head PASS شدند و ۲۳۳ تست Android با صفر شکست/یک skipped اجرا شدند؛ دو تست جدید policy نیز PASS شدند. Post-merge Android CI `48197569461` و CodeQL `48197569460` هنوز در حال اجرا هستند؛ پس از PASS آن‌ها این تسک [x] می‌شود.
+  - وضعیت: PR #219 با squash merge SHA `32938b8938373530016a21cea237380b87365cca` ادغام شد؛ head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9`. تمام Checkهای exact-head PASS شدند و ۲۳۳ تست Android با صفر شکست/یک skipped اجرا شدند؛ دو تست جدید policy نیز PASS شدند. Post-merge Android CI `48197569461` و CodeQL هر دو زبان `48197569460` PASS شدند؛ تسک روی main تأیید شد.
   - فایل‌ها: `Mt5NotificationImportRepository.kt`, `TradingScreens.kt`, `Mt5CloseCandidatePolicy.kt` و تست‌های Repository/domain policy.
   - محدودیت: partial close و auto-match بر اساس position ticket هنوز پیاده‌سازی نشده‌اند؛ partial close باید Pending بماند.
 - [ ] **NATIVE-10.5 — MT5 listener lifecycle روی گوشی واقعی**
