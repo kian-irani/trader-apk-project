@@ -177,10 +177,10 @@
 - [ ] **NATIVE-13 — Security, Accessibility, Performance**
   - پذیرش: permission/consent، exported components، storage، backup، logs، parser، dependency و attack surface ممیزی؛ TalkBack/RTL/Font Scale و performance profile ثبت شوند.
 
-- [ ] **NATIVE-13.1 — Regression semantics و Font Scale برای اجزای مشترک**
+- [x] **NATIVE-13.1 — Regression semantics و Font Scale برای اجزای مشترک**
   - Scope: اجزای metric/status باید به TalkBack معنای مستقل از رنگ ارائه دهند و در system font scale بزرگ محتوای اصلی را از دست ندهند.
   - پیاده‌سازی: PR #220 تست Compose/Robolectric برای announcement ادغام‌شده `TraderMetricCard`، وضعیت متنی `TraderStatusChip` و نمایش label/value/supporting text در fontScale=2.0 اضافه کرده است.
-  - وضعیت: PR #220 با squash merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد؛ تمام Checkهای exact-head موفق‌اند: Android CI `48195324206`، CodeQL `48195324122`، Documentation Link Check `48195324123`، Dependency Review `48195324112` و Artwork `48195324145`. Post-merge Android CI `48196233158` و CodeQL `48196233352` در حال اجرا هستند؛ پس از PASS، regression خودکار بسته می‌شود. TalkBack واقعی و font scale روی دستگاه همچنان لازم است.
+  - وضعیت: PR #220 با squash merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد؛ تمام Checkهای exact-head موفق‌اند: Android CI `48195324206`، CodeQL `48195324122`، Documentation Link Check `48195324123`، Dependency Review `48195324112` و Artwork `48195324145`. Post-merge Android CI `48196233158` و CodeQL هر دو زبان `48196233352` موفق شدند؛ regression خودکار در main تأیید شد. TalkBack واقعی و font scale روی دستگاه همچنان لازم است.
 
 - [ ] **NATIVE-14 — Native parity و حذف باقیمانده‌های Legacy**
   - پذیرش: هیچ WebView Activity/JS bridge یا asset وبی در APK/runtime نباشد؛ Manifest و Gradle dependency audit؛ smoke test نصب/اجرا/Upgrade/Backup/Reminder/MT5؛ legacy web source فقط در صورت نیاز تاریخی/تست باقی بماند و توسعه محصول روی آن متوقف باشد.
