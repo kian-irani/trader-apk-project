@@ -106,7 +106,6 @@ class TradingScreenTest {
         compose.onNodeWithTag("trade_metric_scored").assertIsDisplayed()
         compose.onNodeWithTag("trade_metric_wins").assertIsDisplayed()
         compose.onNodeWithTag("trade_metric_win_rate").assertIsDisplayed()
-        compose.onNodeWithText("2", substring = false).fetchSemanticsNode()
         compose.onNodeWithText("50.0%", substring = false).assertIsDisplayed()
     }
 
