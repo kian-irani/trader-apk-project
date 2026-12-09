@@ -71,6 +71,7 @@
 - Production signing secrets در اختیار مالک باقی می‌مانند؛ هیچ secretی وارد repo یا Issue نشود.
 
 ## Known issues
+- Branch cleanup currently preserves squash-merged PR heads because the main-ancestor check reports them as diverged; run `48262090587` succeeded but logged `Deleted 0; preserved 132`. Add exact merged-PR head matching, gated by the recorded tip SHA in SYNC_REPORT, as a separate workflow PR before any deletions.
 - Device QA برای MT5 listener lifecycle، Health Connect/DST، Backup/Restore recovery، alarms/Doze، RTL/TalkBack/font scale و performance همچنان باز است.
 - UX acceptance شامل Design System/token migration، Settings/Registry، Onboarding/Permission Center، Dashboard، Trading/Reports و Planner flows کامل نشده است.
 - P0.5 semantic orphan/reference-graph audit ناقص است؛ درخت و link validation انجام شده، اما همهٔ فایل‌های مرجع/آرشیوی/قالب از نظر inbound references بررسی نهایی نشده‌اند.
@@ -80,6 +81,7 @@
 - Dependabot schedule هفتگی فعال می‌ماند تا مالک دربارهٔ branch سیاستی `chore/disable-dependabot-automation` تصمیم بگیرد؛ فایل `.github/dependabot.yml` تغییر داده نشده است.
 
 ## Session log
+- 2026-12-09 — PR #235 با merge SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5` ادغام شد؛ پنج exact-head Check (CI `48261318890`، CodeQL `48261318521`، Docs `48261318686`، Dependency Review `48261318557`، Artwork `48261318977`) همگی PASS. پس از ادغام، cleanup `48262090587` PASS شد ولی ۰ حذف / ۱۳۲ حفظ ثبت کرد؛ CI `48262090413` و CodeQL `48262090507` در آخرین مشاهده هنوز در حال اجرا بودند. Next: تکمیل snapshot PR #236 برای main جدید و اصلاح cleanup شاخه‌های PR ادغام‌شده.
 - 2026-12-09 — PR #233، به‌روزرسانی `actions/setup-java@v6` در هشت workflow، با merge SHA `07d7846775a28ac54f2530c4e3ea794b664e27b9` وارد main شد؛ exact-head checks موفق بودند.
 - 2026-12-09 — PR #232، ارتقای cleanup workflow به `actions/github-script@v9`، با merge SHA `e78a93963db4f48bbd67ab9bf96a2a66b825c3a0` وارد main شد. Exact-head CI `48258633110`، CodeQL `48258633189`، Docs `48258633065`، Dependency Review `48258633194` و Artwork `48258633134` همگی PASS؛ post-merge CI `48259314748`، CodeQL `48259314811` و cleanup `48259314817` نیز PASS شدند.
 - 2026-12-09 — Issue #224 با reason=completed بسته شد؛ متن آن اصلاح شد تا #230 را closed-unmerged و #233 را merged ثبت کند. Issue #225 نیز پس از PASS پاک‌سازی امن بسته شد.
