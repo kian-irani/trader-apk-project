@@ -5,7 +5,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.ui.theme.TraderJournalTheme
@@ -48,6 +48,7 @@ class TradingReportsScreenTest {
         compose.onNodeWithTag("report_overview_scored").assertTextContains("2")
         compose.onNodeWithTag("report_overview_wins").assertTextContains("1")
         compose.onNodeWithTag("report_overview_win_rate").assertTextContains("50.0%")
+        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(2)
         compose.onNodeWithText("خالص سود/زیان").fetchSemanticsNode()
         compose.onNodeWithText("60 USD").fetchSemanticsNode()
         compose.onNodeWithText("ضریب سود").fetchSemanticsNode()
@@ -78,8 +79,9 @@ class TradingReportsScreenTest {
             }
         }
 
-        compose.onNodeWithTag("report_net_eur").performScrollTo().assertTextContains("40 EUR")
-        compose.onNodeWithTag("report_net_usd").performScrollTo().assertTextContains("100 USD")
+        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(2)
+        compose.onNodeWithTag("report_net_eur").assertTextContains("40 EUR")
+        compose.onNodeWithTag("report_net_usd").assertTextContains("100 USD")
     }
 
     @Test
@@ -105,11 +107,13 @@ class TradingReportsScreenTest {
             }
         }
 
-        compose.onNodeWithTag("report_net_known-usd").performScrollTo().assertTextContains("100 USD")
-        compose.onNodeWithTag("report_net_unknown-currency").performScrollTo().assertTextContains("—")
-        compose.onNodeWithText("نتیجهٔ ثبت‌شده بدون کد ارز: 1").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("سود ناخالص: — ارز نامشخص", substring = true).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("حداکثر افت سرمایه مطلق").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(2)
+        compose.onNodeWithTag("report_net_known-usd").assertTextContains("100 USD")
+        compose.onNodeWithTag("trading_reports_list").performScrollToIndex(3)
+        compose.onNodeWithTag("report_net_unknown-currency").assertTextContains("—")
+        compose.onNodeWithText("نتیجهٔ ثبت‌شده بدون کد ارز: 1").assertIsDisplayed()
+        compose.onNodeWithText("سود ناخالص: — ارز نامشخص", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("حداکثر افت سرمایه مطلق").assertIsDisplayed()
     }
 
     @Test
