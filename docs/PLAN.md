@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ آخرین main `32938b8938373530016a21cea237380b87365cca` است؛ PRهای #220 و #219 ادغام شده‌اند. Post-merge Android CI `48197569461` و CodeQL `48197569460` در حال اجرا هستند؛ Safe cleanup `48197569529` موفق شد. PR #219 روی head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9` تمام Checkهای exact-head را PASS کرد (CI `48197086138`، CodeQL `48197086061`، Docs `48197086117`، Dependency Review `48197086126`، Artwork `48197086120`؛ Android tests: ۲۳۳ اجرا، صفر شکست و یک skipped). تست Dialog ناپایدار با domain policy خالص و تست ماتریسی جایگزین شد؛ UI همان policy را مصرف می‌کند.
+> آخرین بازبینی: 2026-12-09؛ آخرین main `32938b8938373530016a21cea237380b87365cca` است؛ PRهای #220 و #219 ادغام شده‌اند. Post-merge Android CI `48197569461`، CodeQL `48197569460` و Safe cleanup `48197569529` همگی PASS شدند. PR #219 روی head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9` تمام Checkهای exact-head را PASS کرد (CI `48197086138`، CodeQL `48197086061`، Docs `48197086117`، Dependency Review `48197086126`، Artwork `48197086120`؛ Android tests: ۲۳۳ اجرا، صفر شکست و یک skipped). تست Dialog ناپایدار با domain policy خالص و تست ماتریسی جایگزین شد؛ UI همان policy را مصرف می‌کند.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
