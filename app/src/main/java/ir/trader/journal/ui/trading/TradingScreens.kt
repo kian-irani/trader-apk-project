@@ -281,7 +281,6 @@ fun TradingScreen(
                     Text("رویداد ${notification.symbol} با قیمت ${formatTradePrice(notification.price)}")
                     Text(
                         "حساب MT5: ${notification.accountTicket} • تیکت مرجع: ${notification.referenceTicket}",
-                        modifier = Modifier.testTag("mt5_close_source_reference"),
                     )
                     Text("معاملات متصل به حساب دیگر نمایش داده نمی‌شوند؛ معاملات دستی/قدیمی بدون پیوند حساب فقط با انتخاب صریح شما قابل بررسی‌اند.")
                     if (candidates.isEmpty()) {
