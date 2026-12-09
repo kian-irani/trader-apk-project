@@ -54,7 +54,7 @@
 
 ### P0 — تثبیت مبنا و حفظ قابلیت‌های نسخه اولیه
 - [x] **SCOPE-01 — ثبت محدوده مصوب در اسناد مرجع**: PLAN، MASTER_ROADMAP، FEATURES، CHANGELOG و راهنماهای مرتبط باید یک تعریف واحد از MT5، برنامه‌ریز، Onboarding و Settings داشته باشند.
-- [ ] **SCOPE-02 — ماتریس تطبیق Legacy با Native**: رفتارهای MtListener.java، mt.js، tests/mt.js، Alarms.java، MainActivity.java و بخش‌های کاربردی index.html را به قابلیت‌های Native نگاشت کن؛ موارد موجود، ناقص، حذف‌شده و خارج از Scope را جدا کن. کد WebView/JavaScript به APK برنمی‌گردد.
+- [x] **SCOPE-02 — ماتریس تطبیق Legacy با Native**: رفتارهای MtListener.java، mt.js، tests/mt.js، Alarms.java، MainActivity.java، Manifest و index.html به قابلیت Native، gap، تست و Out-of-scope نگاشت شدند؛ کد WebView/JavaScript به APK برنمی‌گردد.
 - [ ] **SCOPE-03 — استخراج fixtureهای امن**: نمونه‌های اعلان و سناریوهای نسخه اولیه را با شناسه‌های ساختگی/ماسک‌شده به تست‌های Kotlin منتقل کن؛ متن خام یا شماره حساب واقعی در سورس، Log یا Artifact قرار نگیرد.
 
 ### P1 — موتور MT5: تشخیص، تطبیق و به‌روزرسانی امن
