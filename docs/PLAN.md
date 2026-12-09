@@ -204,7 +204,7 @@
 
 ## 5. GitHub Issue tracker alignment
 
-Issueهای باز Native و UX در مسیر اصلی محصول باقی مانده‌اند؛ inventory زندهٔ 2026-12-09 شامل ۱۱ Issue باز و سه PR باز (#236 مستندات، #237 تست MT5، #238 cleanup) در main SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5` است.
+Issueهای باز Native و UX در مسیر اصلی محصول باقی مانده‌اند؛ inventory زندهٔ 2026-12-09 شامل ۱۱ Issue باز و سه PR باز (#236 مستندات، #237 تست MT5، #239 cleanup)؛ #238 closed-unmerged و superseded است در main SHA `97a654cecc08009ca2d74b2af69d7f99824b27a5` است.
 
 | Issue | دامنه جاری |
 |---|---|
@@ -240,7 +240,7 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 - #223، #221، #220، #219 و workstreamهای Native قبلی نیز طبق تاریخچهٔ main ادغام شده‌اند.
 
 ### باز
-- PR #236 — docs reconciliation/reference audit؛ PR #237 — MT5 grouped-alert/ambiguous-close regression tests؛ PR #238 — exact merged-PR SHA branch cleanup. هر سه باید exact-head CI/CodeQL و سایر required checks را PASS کنند.
+- PR #236 — docs reconciliation/reference audit؛ PR #237 — MT5 grouped-alert/ambiguous-close regression tests؛ PR #239 — exact merged-PR SHA branch cleanup با reachability proof و Node policy regression. هر سه باید exact-head CI/CodeQL و سایر required checks را PASS کنند. PR #238 نسخهٔ اولیهٔ ضعیف‌تر بود و بدون ادغام بسته شد.
 - #230 و #227 closed-unmerged هستند؛ به‌روزرسانی‌های جایگزین #233 و #232 ادغام شده‌اند.
 - #79، #85، #87 و #88 closed-incompatible هستند؛ branch tipهای آن‌ها به‌عنوان سابقه حفظ شده‌اند.
 - باز بودن Issueهای Native به معنی PR قابل ادغام نیست؛ UX و Device QA در Issueهای #4، #31، #32، #44–#50 و #52 ادامه دارند.
