@@ -108,7 +108,7 @@ Owner-only verification:
 
 ## Milestones and issue triage
 
-Live inventory as of 2026-12-09 on main `97a654cecc08009ca2d74b2af69d7f99824b27a5`: **11 open issues, 3 open pull requests (#236 docs, #237 MT5, #239 cleanup) and 135 branch refs**. PR #238 was closed unmerged as a weaker duplicate; its ref remains preserved for audit.. Dependency triage Issue #224 and cleanup-reliability Issue #225 are closed as completed. Compatible dependency PRs #228, #229, #231, #232 and #233 are merged; #230 and #227 are closed unmerged/superseded. PR #235 (Today loading/empty states) is merged. The connector can read and label issues but cannot create milestones in this session.
+Live inventory as of 2026-12-09 on main `41531f82b5e9e0d850c722bfb1c42b564686cdc4`: **11 open issues, 2 open pull requests (#236 docs, #237 MT5) and 82 branch refs**. PR #239 is merged; cleanup run `48265932429` deleted 53 / preserved 82. PR #238 was closed unmerged as a weaker duplicate; its source ref remains preserved for audit. Dependency triage Issue #224 and cleanup-reliability Issue #225 are closed as completed. Compatible dependency PRs #228, #229, #231, #232 and #233 are merged; #230 and #227 are closed unmerged/superseded. PR #235 (Today loading/empty states) is merged. The connector can read and label issues but cannot create milestones in this session.
 
 Owner-only steps:
 
