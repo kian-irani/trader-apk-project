@@ -16,7 +16,7 @@
 - Main checks on `02ddb492b5944fd80471fd7322352ee1fd568543`: CI `48206784958` PASS, CodeQL `48206785099` PASS, Web validation `48206784954` PASS, Pages deployment `48206784899` PASS, docs-sync subjob `147972578168` PASS. Latest link check remains `48205475114` on the preceding main; cleanup run `48206784999` failed safely on a missing-branch 404 (zero deletions).
 - PR #223 merged at `8342b57e420c55077088b0f1cccffacd81d55b`; final source branch tip `395613ca72262a626d9d5619fe30a369885559de` is recorded for owner-side cleanup.
 - PR #80 merged at `02ddb492b5944fd80471fd7322352ee1fd568543`; exact head `542d8200300a8d635094e32f7ac8c195eb275c50` passed all six checks and its branch was auto-deleted.
-- Issue #224 tracks the remaining six Dependabot PRs (#78, #81–#84, #86); each open PR links to #224 and has the `dependencies` label.
+- Issue #224 tracks the remaining six Dependabot PRs (#78, #81–#84, #86); each open PR links to #224 and has the `dependencies` label. Issue #225 tracks PR #226's cleanup race fix.
 - The current native product milestones NATIVE-10..12 are implemented with physical QA/correctness acceptance open; NATIVE-13..15 and UX acceptance remain incomplete as detailed below.
 
 ## Prioritized micro-task backlog
@@ -74,6 +74,7 @@
 - Native physical-device QA remains open; CI is not device QA.
 
 ## Session log
+- 2026-12-09 — PR #80 merged as `02ddb492b5944fd80471fd7322352ee1fd568543` after six exact-head checks passed; its Dependabot branch auto-deleted. Main CI `48206784958`, CodeQL `48206785099`, Docs `147972578168`, Web `48206784954` and Pages `48206784899` passed. Cleanup `48206784999` failed safely on an HTTP 404 race (zero deletions); PR #226 adds skip + validator regression guard. Next: verify PR #226 exact-head CI/CodeQL and rerun main cleanup after merge.
 - 2026-12-09 — Merged PR #221, PR #223 (`8342b57e`) and PR #80 (`02ddb492`); issue #222 closed; open state now 7 PRs / 13 issues / 125 branches. Main CI `48206784958`, CodeQL `48206785099`, Docs Sync `147972578168`, Web `48206784954` and Pages `48206784899` passed. Cleanup run `48206784999` failed safely on an already-removed Dependabot branch (zero deletions); 404 guard is in PR #226. Next: merge cleanup fix, refresh six Dependabot PRs and finish orphan audit.
 
 ## خلاصه اجرایی
