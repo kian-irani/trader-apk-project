@@ -26,11 +26,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.components.TraderSectionHeader
+import ir.trader.journal.ui.components.TraderStatusChip
+import ir.trader.journal.ui.components.TraderStatusTone
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.FullAppBackupRestorePreview
 import ir.trader.journal.domain.model.FullAppBackupRestoreResult
@@ -124,11 +128,10 @@ fun FullAppBackupScreen(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.sectionGap),
     ) {
-        Text("پشتیبان‌گیری و بازیابی", style = MaterialTheme.typography.headlineSmall)
-        Text(
-            "از اطلاعات زندگی و معاملات در یک فایل محلی و رمزگذاری‌شده نسخه پشتیبان بگیرید. فایل فقط در محلی ذخیره می‌شود که خودتان با انتخاب‌گر Android مشخص می‌کنید.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        TraderSectionHeader(
+            title = "پشتیبان‌گیری و بازیابی",
+            subtitle = "از اطلاعات زندگی و معاملات در یک فایل محلی و رمزگذاری‌شده نسخه پشتیبان بگیرید. محل ذخیره را خودتان با انتخاب‌گر Android مشخص می‌کنید.",
+            modifier = Modifier.testTag("backup_screen_header"),
         )
 
         Card {
@@ -269,8 +272,8 @@ fun FullAppBackupScreen(
                 Text("در حال پردازش…")
             }
         }
-        status?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
-        failure?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        status?.let { TraderStatusChip(label = it, tone = TraderStatusTone.POSITIVE) }
+        failure?.let { TraderStatusChip(label = it, tone = TraderStatusTone.NEGATIVE) }
         Text(
             "اگر گذرواژه را فراموش کنید، فایل قابل بازیابی نیست. فایل پشتیبان و گذرواژه را جداگانه و در محل امن نگهداری کنید.",
             style = MaterialTheme.typography.bodySmall,
