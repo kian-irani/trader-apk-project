@@ -1,9 +1,9 @@
 # Repository file map
 
 Inventory snapshot: 2026-12-09
-Current main SHA: `41531f82b5e9e0d850c722bfb1c42b564686cdc4`
-Inventory snapshot: main after PR #239 merge; PR #239 added the branch cleanup policy module and Node regression suite. Safe cleanup run `48265932429` left 82 branch refs; the full per-ref ancestry/diff audit remains in SYNC_REPORT.
-Recursive Git tree: 431 entries, 333 tracked blobs and 98 directories.
+Current main SHA: `d569e45e8084277903785a03f3f88a9f4a0c1dcf`
+Inventory snapshot: main after PR #237 merge. PR #239 added the branch cleanup policy module and Node regression suite; PR #237 added MT5 grouped/malformed notification and explicit-close regression coverage. Safe cleanup run `48267979150` left 82 branch refs; 11 merged-PR tip SHAs and sampled diverged-branch triage are recorded in SYNC_REPORT.
+Recursive Git tree: 433 entries, 335 tracked blobs and 98 directories.
 
 ## Inventory summary
 - `.github/`: 26 tracked files
@@ -25,14 +25,14 @@ Recursive Git tree: 431 entries, 333 tracked blobs and 98 directories.
 - `PRIVACY.md/`: 1 tracked files
 - `README.fa.md/`: 1 tracked files
 - `README.md/`: 1 tracked files
-- `scripts/`: 13 tracked files
+- `scripts/`: 15 tracked files
 - `SECURITY.md/`: 1 tracked files
 - `settings.gradle/`: 1 tracked files
 - `store/`: 4 tracked files
 - `tests/`: 10 tracked files
 - `VERSION/`: 1 tracked files
 - `web/`: 14 tracked files
-- Total tracked blobs: 333
+- Total tracked blobs: 335
 - Directories: 98
 - Largest tracked file: app/src/main/res/font/inter_variable.ttf (879708 bytes)
 - Files larger than 1 MiB: 0
