@@ -6,7 +6,7 @@
 > مخزن: `kian-irani/trader-apk-project` · شاخهٔ اصلی: `main` · مرجع برنامه: [PLAN.md](PLAN.md) · دامنه: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
 
 ## Current real state
-- PR #236 latest head `d76b5ce9f32d917e2c92e34174df2330a7d9c1fa`: CI `48263180872` and CodeQL `48263180922` are still running; Documentation Link Check `48263180949`, Dependency Review `48263180862` and Artwork `48263180844` passed. Do not merge until CI and CodeQL on this exact head pass.
+- PR #236 remains open for documentation/reference reconciliation. Its checks are rerun on every latest documentation commit; do not merge until CI, CodeQL, Documentation Link Check, Dependency Review and Artwork all pass on the final head.
 - Main: `97a654cecc08009ca2d74b2af69d7f99824b27a5`؛ PR #235 حالت Loading و روز بدون فعالیت را در Native Today اصلاح کرد و دو regression test Compose افزود.
 - وضعیت زندهٔ مخزن در snapshot: **۱ PR باز (#236، فقط مستندات)، ۱۱ Issue باز، ۱۳۲ branch ref، ۴ tag، ۴ release و ۱۴ workflow**؛ درخت Git در آخرین نقشهٔ ثبت‌شده ۴۳۱ entry / ۳۳۳ blob داشت.
 - Post-merge checks روی SHA جاری: CI `48262090413` و CodeQL `48262090507` روی SHA جاری هر دو PASS شدند؛ Safe cleanup `48262090587` نیز PASS شد (۰ حذف / ۱۳۲ حفظ).
