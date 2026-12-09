@@ -246,7 +246,11 @@ fun PlannerScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
-        Text("برنامه‌ریز", style = MaterialTheme.typography.headlineMedium)
+        TraderSectionHeader(
+            title = "برنامه‌ریز",
+            subtitle = "برنامه‌ریزی فعالیت‌ها و پیگیری پیشرفت روزانه",
+            modifier = Modifier.testTag("planner_screen_header"),
+        )
         Text(label, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         WeekDateSelector(
             selectedDate = selectedDate,
