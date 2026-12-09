@@ -60,6 +60,48 @@ missing = (en_ids | fa_ids) - status_ids
 if missing:
     errors.append(f"README milestone IDs missing from docs/STATUS.md: {sorted(missing)}")
 
+def classify_milestone_state(value: str) -> str:
+    text = value.casefold()
+    if any(word in text for word in ("blocked", "مسدود")):
+        return "blocked"
+    if any(word in text for word in ("implemented", "integrated", "merged", "done", "پیاده‌سازی شده", "ادغام شد", "انجام شده")):
+        return "implemented"
+    if any(word in text for word in ("partial", "in progress", "incomplete", "remain", "open", "removed", "verified", "ناقص", "باز", "در حال")):
+        return "partial"
+    return "unknown"
+
+def table_milestone_states(document: str) -> dict[str, str]:
+    states: dict[str, str] = {}
+    for line in document.splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 3:
+            continue
+        first, state = cells[0], cells[2]
+        ids = set(re.findall(r"NATIVE-\\d+(?:\\.\\d+)?|UX-\\d{2}", first))
+        for match in re.finditer(r"UX-(\\d{2})\\s*[.…]{1,3}\\s*UX-(\\d{2})", first):
+            start, end = int(match.group(1)), int(match.group(2))
+            ids.update(f"UX-{n:02d}" for n in range(start, end + 1))
+        for milestone in ids:
+            states[milestone] = classify_milestone_state(state)
+    return states
+
+en_states = table_milestone_states(readme)
+fa_states = table_milestone_states(readme_fa)
+status_states = table_milestone_states(status)
+# STATUS records the UX range in its narrative summary rather than individual table rows.
+if re.search(r"UX-00.{0,12}UX-07.{0,100}(?:Partial|ناقص)", status, re.IGNORECASE):
+    status_states.update({f"UX-{n:02d}": "partial" for n in range(8)})
+for milestone in sorted(en_ids):
+    expected = status_states.get(milestone, "unknown")
+    if en_states.get(milestone, "unknown") != fa_states.get(milestone, "unknown"):
+        errors.append(f"README milestone state differs between languages for {milestone}")
+    if expected == "unknown":
+        errors.append(f"docs/STATUS.md has no normalized state for {milestone}")
+    elif en_states.get(milestone, "unknown") != expected:
+        errors.append(f"README milestone state for {milestone} differs from STATUS: README={en_states.get(milestone)}, STATUS={expected}")
+
 # VERSION is the canonical default version; build.gradle may override it only via APP_VERSION_NAME.
 version_match = re.search(r"versionName\(System\.getenv\('APP_VERSION_NAME'\)\s*\?:\s*'([^']+)'", app_gradle)
 if not version_match:
