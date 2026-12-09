@@ -9,7 +9,7 @@
 
 ## Current real state
 - Main: `d45da8339194c632151c4142b7bac553399f95f6` (PR #221 merged; merge commit recorded in docs/SYNC_REPORT.md).
-- Open pull requests: 11; open issues excluding PRs: 11; branch refs: 127; tags: 4; releases: 4; workflows: 14.
+- Open pull requests: 11; open issues excluding PRs: 12; branch refs: 127; tags: 4; releases: 4; workflows: 14.
 - Native stack remains Kotlin/Jetpack Compose/Room/DataStore; WebView/HTML/JS is frozen Legacy and excluded from Android runtime.
 - Main post-merge CI, CodeQL, documentation link check and safe cleanup were in progress at the inventory snapshot; do not mark PASS until completed on this SHA.
 - The current native product milestones NATIVE-10..12 are implemented with physical QA/correctness acceptance open; NATIVE-13..15 and UX acceptance remain incomplete as detailed below.
@@ -30,7 +30,7 @@
 - [ ] NATIVE-15 — Release-candidate gates only after all quality/device acceptance.
 
 ## Findings
-- PR #221 was merged at `d45da8339194c632151c4142b7bac553399f95f6`; STATUS/PLAN/README references to `32938b8` are one commit stale unless updated in this commit.
+- PR #221 was merged at `d45da8339194c632151c4142b7bac553399f95f6`; STATUS/PLAN/README references to `32938b8` are one commit stale unless updated in this commit. Issue #222 now tracks the remaining Phase 0 work.
 - Initial branch inventory contains 127 refs; comparison metrics are not yet complete.
 - `.github/workflows/delete-merged-topic-branch.yml` can delete branches without checking whether their tip SHA is recorded in SYNC_REPORT; this violates the current governance rule and is being hardened.
 - Root `CONTRIBUTING.md` and `docs/CONTRIBUTING.md` coexist; `docs/BUILDING.md` and `docs/BUILD_AND_TEST.md` coexist.
@@ -57,7 +57,7 @@
 - Native physical-device QA remains open; CI is not device QA.
 
 ## Session log
-- 2026-12-09 — Merged PR #221; inventoried repository metadata, 126 branches, PRs, issues, tags, releases, workflows and 417 tree entries; created initial SYNC_REPORT/REPO_MAP; next: complete branch comparisons and harden cleanup guard.
+- 2026-12-09 — Merged PR #221; created Issue #222; inventoried repository metadata, 127 branches, PRs, issues, tags, releases, workflows and 417 tree entries; created initial SYNC_REPORT/REPO_MAP; compared all 11 open Dependabot PRs; next: complete branch comparisons/dates and merge the SHA-gated cleanup guard.
 
 ## خلاصه اجرایی
 
