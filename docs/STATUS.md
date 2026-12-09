@@ -21,7 +21,7 @@
 - [ ] P0.2 — Audit open PRs #78, #80–#84 and #86 via Issue #224: refresh against current main, rerun exact-head CI and review toolchain compatibility; no automatic merge.
 - [ ] P0.3 — Verify all open issues, linked PRs, labels and milestones; close only proven duplicates/obsolete records.
 - [ ] P0.4 — Verify all workflow definitions, last ten runs, Pages deployments, CodeQL/Dependabot alerts and branch rulesets.
-- [ ] P0.5 — Complete file duplicate/orphan/link/binary audit; reconcile BUILDING vs BUILD_AND_TEST and root/docs CONTRIBUTING.
+- [ ] P0.5 — Finish semantic orphan/reference-graph audit. Completed and recorded: 333-file/431-entry tree map, duplicate-basename review, no files over 1 MiB, README parity, BUILDING/BUILD_AND_TEST and CONTRIBUTING pointers, and tracked Markdown/HTML/XML relative-link validation.
 - [ ] P0.6 — Add docs-sync script and CI job, PR template checklist and donation-address guard.
 - [ ] P0.7 — Harden branch cleanup so exact branch tip SHA must already be present in docs/SYNC_REPORT.md before deletion.
 - [ ] NATIVE-10 — Physical notification access/consent/reconnect/real-format QA and partial-close safety review.
@@ -52,6 +52,7 @@
 - GitHub Administration: verify/enable main ruleset and required checks; connector cannot safely alter branch protection settings.
 - GitHub Security: verify Dependency Graph, Dependabot alerts/security updates, CodeQL alert state, secret scanning and push protection in Settings → Code security and analysis; alert endpoints are unavailable to this integration.
 - GitHub Issues: create NATIVE-10..15, UX and DOCS/PHASE 0 milestones and attach all active issues; milestone creation is unavailable to this integration.
+- GitHub Actions: inspect the last 10 runs for each of the 14 workflows in the Actions UI; the integration only exposes the latest 100 repository-wide runs, not a reliable per-workflow history.
 - Social preview upload and any production signing secrets remain owner-controlled; no signing secret is to be committed.
 
 ## Known issues
