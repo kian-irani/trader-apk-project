@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -49,6 +50,24 @@ import ir.trader.journal.domain.trading.TradeAnalytics
 import java.util.Currency
 import java.util.Locale
 
+
+@Composable
+private fun TradeSummaryMetricCard(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+) {
+    Card(modifier = modifier.heightIn(min = 76.dp)) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(TraderSpacing.md),
+            verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
+        ) {
+            Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(value, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+        }
+    }
+}
+
 @Composable
 fun TradingScreen(
     trades: List<TradeRecord>,
@@ -82,9 +101,36 @@ fun TradingScreen(
         Text("ثبت دستی و محلی؛ هیچ سفارش یا پوزیشنی از این صفحه ارسال یا تغییر داده نمی‌شود.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Card {
-            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
                 Text("خلاصه معاملات بسته‌شده", style = MaterialTheme.typography.titleMedium)
-                Text("بسته‌شده: ${closed.size}  |  دارای ارز معتبر: ${closed.count { it.profitLoss != null && it.profitCurrencyCode != null }}  |  P/L بدون ارز: ${closed.count { it.profitLoss != null && it.profitCurrencyCode == null }}")
+                val scoredCount = closedGroups.sumOf { it.summary.scoredTradeCount }
+                val winCount = closedGroups.sumOf { it.summary.wins }
+                val overallWinRate = if (scoredCount == 0) null else winCount * 100.0 / scoredCount
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                    TradeSummaryMetricCard(
+                        label = "معاملات بسته",
+                        value = closed.size.toString(),
+                        modifier = Modifier.weight(1f).testTag("trade_metric_closed"),
+                    )
+                    TradeSummaryMetricCard(
+                        label = "نتیجه معتبر",
+                        value = scoredCount.toString(),
+                        modifier = Modifier.weight(1f).testTag("trade_metric_scored"),
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                    TradeSummaryMetricCard(
+                        label = "تعداد برد",
+                        value = winCount.toString(),
+                        modifier = Modifier.weight(1f).testTag("trade_metric_wins"),
+                    )
+                    TradeSummaryMetricCard(
+                        label = "نرخ برد",
+                        value = overallWinRate?.let { formatTradePercent(it) + "%" } ?: "—",
+                        modifier = Modifier.weight(1f).testTag("trade_metric_win_rate"),
+                    )
+                }
+                Text("دارای ارز معتبر: ${closed.count { it.profitLoss != null && it.profitCurrencyCode != null }}  |  P/L بدون ارز: ${closed.count { it.profitLoss != null && it.profitCurrencyCode == null }}", style = MaterialTheme.typography.bodySmall)
                 if (closedGroups.isEmpty()) {
                     Text("هنوز نتیجهٔ مالی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
