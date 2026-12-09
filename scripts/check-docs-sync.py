@@ -44,7 +44,10 @@ def milestone_ids(text: str) -> set[str]:
     for line in text.splitlines():
         if not line.startswith("|"):
             continue
-        first = line.split("|")[1] if len(line.split("|")) > 1 else ""
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 3:
+            continue
+        first = cells[0]
         for match in re.finditer(r"UX-(\d{2})\s*[.…]{1,3}\s*UX-(\d{2})", first):
             start, end = int(match.group(1)), int(match.group(2))
             found.update(f"UX-{n:02d}" for n in range(start, end + 1))
@@ -76,7 +79,7 @@ def classify_milestone_state(value: str) -> str:
         return "partial"
     return "unknown"
 
-def table_milestone_states(document: str) -> dict[str, str]:
+def table_milestone_states(document: str, state_column: int = 2) -> dict[str, str]:
     states: dict[str, str] = {}
     for line in document.splitlines():
         if not line.startswith("|"):
@@ -84,7 +87,7 @@ def table_milestone_states(document: str) -> dict[str, str]:
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
         if len(cells) < 3:
             continue
-        first, state = cells[0], cells[2]
+        first, state = cells[0], cells[state_column]
         ids = set(re.findall(r"NATIVE-\d+(?:\.\d+)?|UX-\d{2}", first))
         for match in re.finditer(r"UX-(\d{2})\s*[.…]{1,3}\s*UX-(\d{2})", first):
             start, end = int(match.group(1)), int(match.group(2))
@@ -95,7 +98,7 @@ def table_milestone_states(document: str) -> dict[str, str]:
 
 en_states = table_milestone_states(readme)
 fa_states = table_milestone_states(readme_fa)
-status_states = table_milestone_states(status)
+status_states = table_milestone_states(status, state_column=1)
 # STATUS records the UX range in its narrative summary rather than individual table rows.
 if re.search(r"UX-00.{0,12}UX-07.{0,100}(?:Partial|ناقص)", status, re.IGNORECASE):
     status_states.update({f"UX-{n:02d}": "partial" for n in range(8)})
