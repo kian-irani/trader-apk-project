@@ -8,7 +8,7 @@
 ## Current real state
 - PR #236 remains open for documentation/reference reconciliation. Its checks are rerun on every latest documentation commit; do not merge until CI, CodeQL, Documentation Link Check, Dependency Review and Artwork all pass on the final head.
 - Main: `97a654cecc08009ca2d74b2af69d7f99824b27a5`؛ PR #235 حالت Loading و روز بدون فعالیت را در Native Today اصلاح کرد و دو regression test Compose افزود.
-- وضعیت زندهٔ مخزن در snapshot: **۱ PR باز (#236، فقط مستندات)، ۱۱ Issue باز، ۱۳۲ branch ref، ۴ tag، ۴ release و ۱۴ workflow**؛ درخت Git در آخرین نقشهٔ ثبت‌شده ۴۳۱ entry / ۳۳۳ blob داشت.
+- وضعیت زندهٔ مخزن در snapshot: **۱ PR باز (#236، فقط مستندات)، ۱۱ Issue باز، ۱۳۳ branch ref، ۴ tag، ۴ release و ۱۴ workflow**؛ درخت Git در آخرین نقشهٔ ثبت‌شده ۴۳۱ entry / ۳۳۳ blob داشت.
 - Post-merge checks روی SHA جاری: CI `48262090413` و CodeQL `48262090507` روی SHA جاری هر دو PASS شدند؛ Safe cleanup `48262090587` نیز PASS شد (۰ حذف / ۱۳۲ حفظ).
 - PR #234: head `3a2d51013b3080459d63b9f28ca67df9f96a284b`، merge SHA `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc`. Exact-head checks: CI `48259490022`، CodeQL `48259490053`، Docs `48259490086`، Dependency Review `48259490004` و Artwork `48259490008` همگی PASS.
 - PR #232: `actions/github-script@v9`؛ merge SHA `e78a93963db4f48bbd67ab9bf96a2a66b825c3a0`. Diff نهایی یک خط در یک workflow بود؛ exact-head CI/CodeQL/docs/dependency/artwork و post-merge CI/CodeQL/cleanup همگی PASS شدند.
@@ -22,7 +22,7 @@
 - ۱۱ Issue باز فعلی مربوط به پذیرش Native/UX/Device QA هستند؛ تنها PR باز #236 برای همگام‌سازی مستندات و ممیزی ارجاع‌هاست.
 
 ## Prioritized micro-task backlog
-- [ ] P0.1 — API فهرست ۱۳۲ branch ref را برگرداند و cleanup run `48262090587` با ۰ حذف / ۱۳۲ حفظ موفق شد؛ snapshot تفصیلی tip SHA/date/ahead-behind/diff برای همهٔ refهای فعلی هنوز باید refresh شود؛ ممیزی branch-level کامل نیست.
+- [ ] P0.1 — API فهرست ۱۳۳ branch ref را برگرداند و cleanup run `48262090587` با ۰ حذف / ۱۳۲ حفظ موفق شد؛ ۱۳ مورد جاافتاده و دو tip تغییرکرده ثبت شده‌اند؛ metrics همهٔ ۱۳۳ شاخه نسبت به main جاری هنوز باید به‌طور کامل refresh شود؛ ممیزی branch-level کامل نیست.
 - [x] P0.2 — Dependency refreshهای سازگار بررسی و ادغام شدند؛ Issue #224 بسته است. #228، #229، #231، #232 و #233 merged؛ #230 و #227 closed-unmerged/superseded؛ #79/#85/#87/#88 closed-incompatible و branch tipها حفظ شده‌اند.
 - [x] P0.3a — وضعیت Issueهای فعال بازبینی شد؛ ۱۱ Issue باز باقی مانده‌اند و dependency/cleanup issueها (#224/#225) بسته شده‌اند. هر Issue Native باز باید milestone و label مناسب داشته باشد؛ انتساب milestone همچنان owner-only است.
 - [ ] P0.3b — ایجاد NATIVE-10..15، UX و DOCS/PHASE 0 milestone و انتساب Issueها؛ این قابلیت از اتصال فعلی قابل انجام نیست و نیازمند مالک است.
@@ -44,7 +44,7 @@
 - Post-merge روی `97a654cecc08009ca2d74b2af69d7f99824b27a5`: CI `48262090413` و CodeQL `48262090507` هر دو PASS؛ Safe cleanup `48262090587` PASS با ۰ حذف / ۱۳۲ حفظ.
 - Dependency refresh کامل است: #228 dependency-review v5، #229 setup-go v7، #231 Robolectric 4.18.1، #233 setup-java v6 و #232 github-script v9 روی current-main baseline ادغام شدند. #230 و #227 closed-unmerged و superseded هستند؛ PR #230 نباید به‌عنوان merged گزارش شود.
 - Issue #224 و #225 با reason=completed بسته شده‌اند. بدنهٔ #224 تصحیح شد تا وضعیت واقعی PR #230 (closed-unmerged) و #233 (merged) را نشان دهد.
-- شمارش زنده: ۱۳۲ branch ref؛ Safe cleanup پس از PR #235 تعداد ۰ حذف / ۱۳۲ حفظ را گزارش کرد. ۱ PR باز (#236) و ۱۱ Issue باز در snapshot جاری.
+- شمارش زندهٔ فعلی: ۱۳۳ branch ref؛ run cleanup قبلی در زمان اجرا ۰ حذف / ۱۳۲ حفظ ثبت کرد؛ شاخهٔ جدید test/mt5-parser-ambiguity-guards-20261209 پس از آن ایجاد شد. ۱ PR باز (#236) و ۱۱ Issue باز در snapshot جاری.
 - درخت repo شامل ۴۳۱ entry / ۳۳۳ blob و ۱۴ workflow است. آخرین تعداد مستندات داخل `docs/` در ممیزی ساختار ۴۹ است؛ بررسی معنایی همهٔ ارجاع‌ها هنوز کامل نیست.
 - P0.5 audit finding: `docs/WEB_PWA.md` متن تاریخی WebView/PWA را به‌عنوان راهنمای فعال عرضه می‌کرد؛ در این PR به‌صراحت آرشیوی می‌شود. `docs/PROFILE-README-SNIPPET.md` لینک Donate را به مسیر ناموجود root اشاره می‌داد؛ مسیر واقعی `docs/community/DONATE.md` است. اسناد `PROJECT_STATUS.md` (compatibility pointer) و `issues-drafts.md` (پیشنهادهای تأییدنشده) عمداً به‌عنوان منابع جاری معرفی نمی‌شوند.
 - `docs/README.md` به‌عنوان Documentation hub کامل‌تر می‌شود تا معماری/تصمیم‌ها/فونت‌ها، نقشه و snapshotها، snippet پروفایل، template و release notes تاریخی را تفکیک‌شده فهرست کند.
