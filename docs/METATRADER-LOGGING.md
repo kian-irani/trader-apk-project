@@ -91,3 +91,27 @@ Parser فقط قالب شناخته‌شده و محدود اعلان MetaTrader
 - بررسی Logها برای عدم افشای متن خام.
 
 این قابلیت فقط پس از عبور از تست‌های فیزیکی و پذیرش امنیتی برای انتشار کامل تلقی می‌شود.
+
+
+## تطبیق مستقیم با بسته Legacy بررسی‌شده در 2026-12-10
+
+فایل `my-project.zip` مستقیماً استخراج شد. `MtListener.java` اعلان‌های packageهایی را که نامشان شامل metaquotes/metatrader است می‌گرفت، Group Summary را رد می‌کرد، متن را از BIG_TEXT سپس TEXT می‌خواند و پیام‌هایی را می‌پذیرفت که با `'account':` شروع می‌شدند. صف SharedPreferences تا 500 پیام را با متن خام نگه می‌داشت؛ duplicate متن یکسان در فاصله کمتر از 60 ثانیه حذف می‌شد. WebView کل صف را هر 5 ثانیه می‌خواند و صف را acknowledge نمی‌کرد.
+
+`mt.js` grammarهای زیر را parse می‌کرد:
+- Order: added/modified/canceled/cancelled/expired؛ Buy/Sell؛ Market یا Limit/Stop/Stop Limit؛ volume/symbol/price/SL/TP.
+- Deal: deal ticket، side، volume، symbol، price، profit/currency و based-on-order ticket اختیاری.
+- Position Modified: before/after برای SL و TP در قالب old → new.
+
+تست Legacy شامل 8 رشته اعلان بود و batch، one-by-one، reversed delivery، redelivery، pending order، exit-before-entry، late SL، widened SL، partial close و profit هزارگان‌دار را بررسی می‌کرد. پوشش صریح تمام Order Typeها و Operationها هنوز ناقص بود.
+
+### اختلاف دقیق با Native فعلی
+- Parser فعلی فقط `ORDER` و `DEAL` عمومی را مدل می‌کند؛ operationهای Added/Modified/Canceled/Expired و چهار نوع سفارش را نمی‌شناسد.
+- `at market`، trigger price و execution price تفکیک نشده‌اند.
+- `based on order #` و Position Modified old/new parse نمی‌شوند.
+- مدل فعلی یک `referenceTicket` دارد؛ order/deal/position identity مستقل نیست.
+- صفر صریح برای حذف SL/TP با null/unspecified جدا نشده است؛ parser فعلی SL/TP غیرمثبت را رد می‌کند.
+- Repository باید entry/exit semantics را enforce کند؛ وجود DEAL به‌تنهایی برای تشخیص نوع import کافی نیست.
+
+**شواهد تصویری:** ZIP سه تصویر رابط Today/MT5/Journal دارد، نه تصویر اعلان MT5. fixtureهای متنی `tests/mt.js` در توضیح فایل به‌عنوان اعلان‌های واقعی گوشی مالک (با شماره حساب جایگزین‌شده) معرفی شده‌اند. تا وقتی عکس‌های اعلان جداگانه ارائه نشوند، تطبیق بصری OCR/line-wrap قابل ادعا نیست.
+
+مرجع ریزتسک‌ها: [PLAN.md بخش 4A](PLAN.md)؛ مرجع کامل grammar و ایرادهای state machine: [LEGACY-WEBVIEW-ANALYSIS.md](LEGACY-WEBVIEW-ANALYSIS.md).
