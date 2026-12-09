@@ -208,6 +208,30 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun settingsGroupModuleControlsIntoClearCategoryCards() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(
+                        hasCompletedOnboarding = true,
+                        enabledModules = setOf("planner", "sleep", "trading", "journal", "reports"),
+                    ),
+                    onSave = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_module_category_life")
+            .performScrollTo()
+            .assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_module_category_trading")
+            .performScrollTo()
+            .assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_module_planner").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_module_trading").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
     fun enablingJournalAutomaticallyEnablesItsTradingPrerequisite() {
         var saved: AppSettings? = null
         composeRule.setContent {
