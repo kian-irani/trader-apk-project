@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main جاری `d569e45e8084277903785a03f3f88a9f4a0c1dcf` پس از ادغام PR #237 است. PR #237 تست‌های Parser/close-selection MT5 را با تمام exact-head checks موفق ادغام کرد؛ post-merge CI/CodeQL روی main جدید در آخرین snapshot در حال اجرا بودند؛ cleanup `48267979150` موفق شد اما ۰ حذف / ۸۲ حفظ داشت. ۱۱ شاخهٔ ادغام‌شده با exact tip SHA و merge reachability در `SYNC_REPORT.md` ثبت شدند تا پس از ادغام مستندات guarded cleanup آن‌ها را دوباره اعتبارسنجی کند. یک PR باز (#236 مستندات) و ۱۱ Issue باز؛ PR #238 closed-unmerged/superseded است.
+> آخرین بازبینی: 2026-12-09؛ main جاری `d569e45e8084277903785a03f3f88a9f4a0c1dcf` پس از ادغام PR #237 است. PR #237 تست‌های Parser/close-selection MT5 را با تمام exact-head checks موفق ادغام کرد؛ post-merge CI `48267978956` و CodeQL `48267979105` روی main جدید PASS شدند؛ cleanup `48267979150` نیز PASS شد اما ۰ حذف / ۸۲ حفظ داشت. ۱۱ شاخهٔ ادغام‌شده با exact tip SHA و merge reachability در `SYNC_REPORT.md` ثبت شدند تا پس از ادغام مستندات guarded cleanup آن‌ها را دوباره اعتبارسنجی کند. یک PR باز (#236 مستندات) و ۱۱ Issue باز؛ PR #238 closed-unmerged/superseded است.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
