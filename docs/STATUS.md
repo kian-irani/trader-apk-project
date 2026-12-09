@@ -123,7 +123,7 @@
 پروژه یک اپلیکیشن جامع **Native Android** با Kotlin و Jetpack Compose است. WebView و JavaScript Bridge جزو Runtime نیستند و هیچ قابلیت جدیدی روی WebView/HTML/JS/PWA ساخته نمی‌شود. Life Planner هسته محصول است؛ Trading و MT5 ماژول‌های مکمل هستند.
 
 - NATIVE-01 تا NATIVE-09 در main ادغام شده‌اند.
-- NATIVE-10 تا NATIVE-12 پیاده‌سازی شده‌اند؛ QA واقعی دستگاه و پذیرش‌های نهایی باز هستند.
+- NATIVE-10 هسته Capture/Review را دارد اما parser و تطبیق خودکار کامل نیست؛ NATIVE-11/12 هسته Backup و Reports را دارند و QA/پذیرش نهایی باز است.
 - NATIVE-13 و UX-00…UX-07 هنوز در وضعیت Partial هستند.
 - NATIVE-14: Native entry point، نبود WebView/JS bridge در سورس اجرایی و خارج‌کردن assetهای Legacy از APK با Gradle و CI guard تأیید شده؛ smoke/device QA و ممیزی باقیمانده‌های Legacy هنوز باز است.
 - NATIVE-15: مسیر Publisher سخت‌سازی شده؛ آخرین Preview منتشرشده `v0.7.0-preview.2` فقط Wellness و unsigned Debug است. Preview جدید، RC کامل و Production Release تا عبور از Gateها مجاز نیست.
@@ -142,7 +142,7 @@
 | NATIVE-08 | Integrated; UX/device QA open | Tasks، Events و Finance |
 | NATIVE-09 | Integrated; UX acceptance open | Manual trade journal، CRUD، checklist و R metrics |
 | NATIVE-09.5 | Done | تست Compose برای BUY/SELL invalid geometry، عدم ذخیره، optional stops و P/L بدون Exit؛ PR #183 |
-| NATIVE-10 | Implemented; physical lifecycle QA open | NotificationListener، dual consent، MT5 inbox، review/edit/discard و confirmed import |
+| NATIVE-10 | Partial; parser/matching parity and physical lifecycle QA open | NotificationListener، dual consent، MT5 inbox، review/edit/discard و confirmed import؛ order type/operation، SL/TP change tracking و ticket-based matching هنوز Planned هستند |
 | NATIVE-10.6 | Queue reliability + automated replay regression integrated; physical lifecycle QA open | PR #186: سقف ۵۰۰ Pending، dedupe پیش از ظرفیت، عدم حذف خودکار Pending و هشدار queue-full/storage failure؛ PR #204 بازپخش پس از ۲۴ ساعت را در تست coordinator پوشش می‌دهد؛ اتصال مجدد واقعی Listener و Device QA باز است |
 | NATIVE-10.7 | Implemented; physical account-matching QA open | PR #212: فقط DEAL برای واردسازی معامله باز؛ PR #214: ذخیره شناسه حساب MT5 روی معامله واردشده، رد Close از حساب متفاوت، مهاجرت Room 6→7 و حفظ فیلد در backup؛ partial close همچنان Pending می‌ماند |
 | NATIVE-10.8 | Implemented; physical UI/lifecycle QA open | PR #216: دکمه‌های «ثبت معامله باز» و «ثبت خروج» فقط برای DEAL نمایش داده می‌شوند؛ ORDER فقط قابل اصلاح/بررسی/حذف است؛ تست Compose مثبت DEAL و منفی ORDER؛ تمام exact-head و post-merge checks موفق |
