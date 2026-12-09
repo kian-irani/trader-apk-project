@@ -72,6 +72,44 @@ class TradingScreenTest {
         compose.onNodeWithText("ریسک قیمتی: 10  |  نسبت سود به ریسک: 2.00").fetchSemanticsNode()
     }
     
+    @Test
+    fun tradingDashboardShowsCalculatedPerformanceMetricCards() {
+        val winningTrade = TradeRecord(
+            id = "winner",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2000.0,
+            exitPrice = 2010.0,
+            profitLoss = 10.0,
+            openedAtEpochMillis = 1L,
+            closedAtEpochMillis = 2L,
+            profitCurrencyCode = "USD",
+        )
+        val losingTrade = TradeRecord(
+            id = "loser",
+            symbol = "EURUSD",
+            direction = TradeDirection.SELL,
+            entryPrice = 1.1,
+            exitPrice = 1.11,
+            profitLoss = -5.0,
+            openedAtEpochMillis = 3L,
+            closedAtEpochMillis = 4L,
+            profitCurrencyCode = "EUR",
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(listOf(winningTrade, losingTrade), "XAUUSD", false, {}, {})
+            }
+        }
+
+        compose.onNodeWithTag("trade_metric_closed").assertIsDisplayed()
+        compose.onNodeWithTag("trade_metric_scored").assertIsDisplayed()
+        compose.onNodeWithTag("trade_metric_wins").assertIsDisplayed()
+        compose.onNodeWithTag("trade_metric_win_rate").assertIsDisplayed()
+        compose.onNodeWithText("2", substring = false).fetchSemanticsNode()
+        compose.onNodeWithText("50.0%", substring = false).assertIsDisplayed()
+    }
+
     @Test fun tradeCardsKeepFinancialValuesInStableLtrFormat() {
         val trade = TradeRecord(
             symbol = "XAUUSD", direction = TradeDirection.BUY, entryPrice = 2650.5,
