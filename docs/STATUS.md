@@ -4,6 +4,16 @@
 > قابلیت‌های جدید در این محدوده هنوز Planned هستند؛ وجود آن‌ها در Roadmap به معنی پیاده‌سازی یا آماده‌بودن برای انتشار نیست.
 > انتشار RC/عمومی همچنان به پذیرش واقعی روی Galaxy A53، چرخه‌عمر مجوزها، MT5، Health Connect، Backup/Restore، RTL/TalkBack و Doze وابسته است.
 
+
+## Owner-approved detailed execution backlog — 2026-12-10
+
+- PR #293 is the active documentation PR, based on main cc294881ceadeced97cde830d91bda64c059f00d; branch changes are not merged/main.
+- The plan contains granular IDs MT5-01.1…MT5-05.5, PLAN-01.1…PLAN-05.3, ONB-01.1…ONB-03.2, SET-01.1…SET-03.2 and UX/QA acceptance tasks. See PLAN section 4A.
+- docs/LEGACY-WEBVIEW-ANALYSIS.md records the independently readable index.html feature audit: Today, checklist, journal, rules, positions, reports, advanced analytics, routine builder, ICS, localStorage, browser notifications, backup/restore and the external XAUUSD quote path (excluded from Native).
+- The 524,957-byte my-project.zip is present in Library, but direct raw-byte materialization was denied in this session. Previously reported Java/JS inventory is prior-review evidence only; SCOPE-02.1 and SCOPE-02.3 remain open until direct extraction and source verification.
+- The detailed plan prohibits restoring WebView/JS/PWA, storing raw MT5 notification text, guessing account/contract/timezone data, silently resolving ambiguous matches, overwriting initial SL/TP, or deleting manual/completed planner items during regeneration.
+- Main SHA at audit start: cc294881ceadeced97cde830d91bda64c059f00d. PR #293 head before this refinement: 9577ff3d15b7e39c5abb5e78668244b70ddad1f3. All checks must be re-run on the final updated head; previous SHA checks are not inherited.
+
 ## Current state — 2026-12-10
 
 - آخرین تغییرات Native شامل هسته Planner، Settings/Onboarding، MT5 NotificationListener و inbox، Health Connect، Backup/Restore و صفحات اصلی است؛ پذیرش فیزیکی و پوشش کامل UX هنوز باز است.
