@@ -402,7 +402,7 @@
 
 > وضعیت همه این موارد Planned — Post-release, owner decision required است. Governance gate: فازهای Q–U فقط پس از تکمیل Gateهای A–J، عبور Native Release Candidate، انتشار Preview، انجام Device QA توسط مالک و تأیید کتبی او آغاز می‌شوند. در این گفتگو هیچ task از Q–U پیاده‌سازی نمی‌شود.
 
-- [ ] **POST-RELEASE-ADR.1** — ADR «Connected features after release» را با دو flavor، جداسازی permission/network، data minimization، consent، secret storage و rollback ثبت کن؛ وضعیت Proposed تا پذیرش کتبی مالک باقی بماند.
+- [ ] **POST-RELEASE-ADR.1** — سند docs/ADR-CONNECTED-FEATURES-AFTER-RELEASE.md را با وضعیت Proposed، دو flavor، جداسازی permission/network، data minimization، consent، secret storage و rollback نگه دار؛ فقط پس از پذیرش کتبی مالک در PR مستقل Accepted شود.
 - [ ] **Q1.1** — offline/connected product flavors را طراحی کن؛ flavor offline همان محصول امروز و فاقد INTERNET permission باقی بماند.
 - [ ] **Q1.2** — CI manifest و dependency graph هر flavor را بررسی کند؛ offline نباید INTERNET یا network library داشته باشد.
 - [ ] **Q1.3** — build/install/test هر flavor و عدم نشت کد connected به offline را تست کن.
