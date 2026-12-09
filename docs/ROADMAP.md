@@ -1,90 +1,260 @@
-# نقشه راه محصول
+# Master Roadmap — Life & Trading Assistant
+> آخرین بازبینی: 2026-12-10؛ ممیزی مستقیم ZIP انجام شد و گپ‌های اثبات‌شده به فاز P و PLAN افزوده شدند. موتور MT5، Planner خودکار، Welcome/Settings و UI/UX تا پیاده‌سازی و تست همچنان Planned هستند.
+> وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
 
-این سند نسخه‌ها و ترتیب تحویل محصول Native Android را خلاصه می‌کند. دامنه و معیارهای خروج در [MASTER_ROADMAP.md](MASTER_ROADMAP.md)، وظایف اجرایی در [PLAN.md](PLAN.md) و وضعیت قابل اثبات در [STATUS.md](STATUS.md) نگهداری می‌شوند.
+## Direct ZIP audit — confirmed findings (2026-12-10)
 
-## وضعیت آخرین ادغام — 2026-12-09
+- آرشیو ۳۵ ورودی و SHA-256 ثبت‌شده دارد؛ سورس Listener، parser، تست‌ها، Activity/Bridge، Alarm، Manifest و HTML مستقیماً بررسی شده‌اند.
+- Legacy parser سه خانواده ORDER/DEAL/POSITION MODIFIED را دارد؛ ورود/خروج را از وجود profit حدس می‌زند، close matching ticket قطعی ندارد، position modification را با symbol/side/volume/old SL/TP heuristic match می‌کند و null/zero را تفکیک نمی‌کند.
+- تست Node فعلی تمام assertionهای موجود را PASS می‌کند؛ این فقط baseline Legacy است، نه پذیرش Native.
+- صف Legacy متن خام اعلان را در SharedPreferences نگه می‌دارد؛ این رفتار ممنوع است و Native باید raw text را transient نگه دارد.
+- Alarms نسخه قدیمی Tehran/Saturday based است و exact/inexact fallback، skip دیرکرد ۱۵ دقیقه و receiver reboot/update دارد؛ Native باید lifecycle را با تست مستقل بازتولید کند.
+- گپ‌های اضافه MT5-01.11…MT5-05.6 و PLAN-01.5/02.5/03.6/05.4/05.5 در PLAN ثبت شده‌اند.
 
-- آخرین main SHA: `2715d91f0e31c2e4d009d5e61cae7f62fa3c246d` (پس از ادغام PR #289).
-- PR #285 ادغام شد: تست Compose فیلتر ۷ روز و «همه تاریخچه»؛ بدون تغییر محاسبات production.
-- PR #287 و #288 ادغام شدند: handoff و اسناد وضعیت با ۹ بررسی exact-head موفق.
-- PR #289 ادغام شد: پاک‌سازی payload و گذرواژه‌های موقت Backup UI؛ Android CI، lint، Room schema، CodeQL و سایر بررسی‌های exact-head موفق.
-- CI پس از merge روی main باید قبل از انتشار Preview نیز سبز تأیید شود.
-- UI consolidation: #273 و #275 تا #280 ادغام شده‌اند؛ #277 هدر Trading/Reports، #278 Life، #279 Planner و #280 Today را پوشش می‌دهند.
-- آخرین بررسی Pull Requestهای باز، فهرست خالی برگرداند. این مورد باید پیش از هر merge/cleanup بعدی دوباره بررسی شود.
-- CI سبز یا ادغام کد به‌تنهایی به معنی انتشار نیست. پذیرش واقعی دستگاه، مجوزها، MT5، Health Connect، Backup/Restore، accessibility و Doze همچنان مانع RC کامل‌اند.
+## Latest phase acceptance audit — 2026-12-09 (post PR #259)
 
-## برنامه تکمیلی مصوب — 2026-12-10
-
-این محدوده قبل از Release Candidate اولویت دارد و به‌صورت مرحله‌ای اجرا می‌شود:
-
-| مرحله | شناسه‌های اجرایی | خروجی و وابستگی |
+| فاز | وضعیت | موارد باقی‌مانده برای خروج |
 |---|---|---|
-| P0 Legacy audit | SCOPE-02.1–02.7 | استخراج ZIP، تحلیل کامل فایل‌ها، ماتریس LEG، fixture ناشناس و baseline regression |
-| P1 MT5 | MT5-01.1–MT5-05.5 | Parser، event model، ticket/account/server matching، SL/TP lifecycle، review و تست |
-| P2 Planner | PLAN-01.1–PLAN-05.3 | تنظیمات، قالب‌ها، generator، conflict preview، safe regeneration و reminders |
-| P3 Setup | ONB-01.1–ONB-03.2، SET-01.1–SET-03.2 | Welcome، onboarding قابل Resume/Skip، preview و Settings typed |
-| P4 UX/QA | UX-15.1–UX-16.1، QA-15.1–QA-17.2 | تکمیل همه stateها، accessibility، exact-head CI و Galaxy A53 |
+| A — Foundation | Implementation complete | کنترل پیوسته Toolchain/CI و schema؛ بدون تغییر Major بدون ماتریس سازگاری |
+| B — Onboarding/Settings/Permissions | Integrated; module dependency mismatch fixed in PR #248 | permission denied/revoked، resume/skip، timezone و permission lifecycle روی دستگاه؛ PR #259 تست خودکار gate رضایت MT5 را افزوده اما grant/revoke واقعی همچنان Device QA است؛ Issues #44/#47 |
+| C — Life Core | Integrated; standalone module registry fixed in PR #248; Today entry test #246 | Today end-to-end، reminders، timezone/DST، restart و Health Connect واقعی؛ Issues #4/#46/#50 |
+| D — Trading Journal/Risk | Core integrated; acceptance open | گزارش‌ها، حساب/ارز، edge cases مالی، filters، detail screens و UX نهایی؛ Issues #31/#52 |
+| E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، notification variants و عدم افشای raw payload؛ PR #259 consent gating/persistence را در Compose regression پوشش می‌دهد؛ grant/revoke واقعی و lifecycle هنوز Device QA هستند؛ Issues #45/#48/#49. Automated tests #237/#242/#244 cover ambiguity, breakeven, ordering and hedged selection |
+| F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device؛ Issue #32 |
+| G — Reports | Basic reports integrated | calculation correctness, date-window edges, currency/account separation and empty/error UX |
+| H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization, RTL/LTR, TalkBack, focus/touch targets, 1.0x/1.3x/1.8x font scale and profiling; automated 1.3x coverage includes Today and Trading only, with explicit RTL assertions in PR #258; other destinations, TalkBack and physical QA remain open; Issues #31/#52/#32 |
+| I — Native/Legacy retirement | Android Runtime boundary complete | dependency/APK audit and fresh install/upgrade/restart/device smoke; Issue #32 |
+| J — Release Candidate | Blocked by A–I acceptance | device evidence, all exact-head/main gates, artifact provenance and explicit release approval; current v0.7.0-preview.2 remains Wellness-only unsigned Debug |
 
-ریزتسک، مالکیت، ترتیب PR و Definition of Done در [PLAN.md بخش 4A](PLAN.md) است. تحلیل قابلیت‌های نسخه قدیمی و ماتریس انتقال در [LEGACY-WEBVIEW-ANALYSIS.md](LEGACY-WEBVIEW-ANALYSIS.md) قرار دارد. ZIP مستقیم هنوز نیازمند استخراج است و تا آن زمان ممیزی Java/JS آن باز می‌ماند.
+Automated CI and source audits are not substitutes for physical-device acceptance. No phase is marked fully accepted when its remaining device gates have no evidence.
 
-## نقشه نسخه‌ها
+## 1. تعریف محصول و تصمیم پلتفرم
 
+Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با اولویت فارسی است. هدف آن یکپارچه‌کردن مدیریت زندگی روزمره، عادت‌ها، برنامه‌ریزی، سلامت/ورزش، امور شخصی و ژورنال معاملاتی در یک تجربه بومی، سریع و قابل اعتماد است.
 
-| نسخه | تمرکز | خروجی مورد انتظار |
+**WebView، JavaScript Bridge، HTML و PWA مسیر محصول نیستند.** هیچ قابلیت Android از طریق WebView ساخته نمی‌شود. Web/PWA قدیمی خارج از Runtime و Scope توسعه اپلیکیشن است؛ نگهداری موقت فایل‌های Legacy فقط برای تاریخچه، تست‌های باقیمانده یا حذف ایمن مجاز است. طرح دسکتاپ یا وب به معنی وجود کلاینت نیست.
+
+چرخه اصلی محصول:
+
+**برنامه‌ریزی ← یادآوری ← اقدام ← ثبت ← ارزیابی ← اصلاح**
+
+اولویت محصول:
+1. زندگی روزمره و مدیریت زمان
+2. عادت‌ها، سلامت روزمره و تمرکز
+3. وظایف، رویدادها و امور مالی شخصی
+4. برنامه معاملاتی، ژورنال و گزارش
+5. اتوماسیون و تحلیل پیشرفته
+
+## 2. اصول غیرقابل نقض
+
+- Kotlin-first و Android-native؛ UI با Jetpack Compose و Navigation بومی.
+- Local-first/Offline-first؛ عدم افزودن Backend، حساب آنلاین، Cloud Sync، Analytics یا Network-dependent market data به MVP.
+- فارسی/RTL درجه‌یک؛ مقادیر مالی و شناسه‌های فنی با جهت LTR صحیح.
+- Room برای داده ساختاریافته و DataStore برای تنظیمات؛ هر تغییر Schema با migration، snapshot تولیدشده و تست حفظ داده.
+- Permissionها فقط با توضیح، اقدام صریح و امکان لغو.
+- MT5 فقط‌خواندنی؛ هیچ ارسال، بازکردن، بستن یا تغییر سفارش/پوزیشن.
+- داده مبهم یا ناقص باید نامطمئن/نیازمند بازبینی باشد، نه اینکه به مقدار ساختگی تبدیل شود.
+- یادآوری به‌معنی انجام فعالیت نیست.
+- کیفیت UX، دسترس‌پذیری، کارایی و بازیابی داده بخشی از Definition of Done است.
+
+## 3. معماری و پشته فنی
+
+### پشته مصوب و مشاهده‌شده
+- Kotlin + Jetpack Compose + Material 3
+- AndroidX Navigation و Activity
+- Room و DataStore
+- Coroutines/Flow و معماری Presentation/Domain/Data
+- JDK 17، Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin 2.3.0 و Android SDK 36 طبق وضعیت Toolchain فعلی ثبت‌شده در CI/ADR.
+- Room schema فعلی v7؛ migration 5→6 در PR #201 و migration 6→7 در PR #214 ادغام شده‌اند؛ backup schema نسخه ۳ با فیلد nullable جدید و سازگاری backward باقی مانده است.
+
+نسخه Toolchain تنها پس از بررسی سازگاری Kotlin/Compose/AGP/Gradle/JDK و CI تغییر می‌کند. PRهای Major Dependabot به‌صورت گروهی Merge نمی‌شوند.
+
+### لایه‌های منطقی
+1. Presentation: Compose screens، ViewModels/StateFlow، Navigation و UI state.
+2. Domain: مدل‌ها، قوانین برنامه‌ریزی، محاسبه R، parser mapping و use cases مستقل از UI.
+3. Data: Repository، Room DAO/database، DataStore، backup codec و Android platform adapters.
+4. Platform integration: AlarmManager/Notifications، Health Connect، NotificationListenerService و Storage Access Framework.
+
+### مرزهای داده و امنیت
+- داده شخصی و معاملاتی در دستگاه باقی می‌ماند.
+- Backup خارجی با رمز عبور کاربر، نسخه‌بندی و Restore preview/confirmation.
+- بازیابی پس از توقف فرایند باید قبل از در دسترس قرارگرفتن UI تکمیل شود.
+- MT5: مجوز Notification Access اندروید + رضایت مستقل داخل برنامه؛ هر کدام لغو شد Capture متوقف شود.
+- از نگهداری متن خام اعلان و داده حساس غیرضروری خودداری شود؛ رویدادهای مبهم وارد صف بررسی شوند.
+- Position sizing پولی تا زمان وجود موجودی و Contract metadata معتبر غیرفعال است.
+
+## 4. نقشه ماژول‌های محصول
+
+| ماژول | دامنه |
+|---|---|
+| Home / Today | خلاصه روز، اقدام بعدی، پیشرفت، هشدارهای مهم و دسترسی سریع |
+| Planner / Calendar | برنامه روز/هفته، وظایف، رویدادها، تکرار و زمان‌بندی |
+| Routines / Habits | فعالیت‌های تکرارشونده، وضعیت Done/Skip/Snooze و تاریخچه |
+| Sleep / Wellness | Health Connect read-only import، pagination و structured provenance ادغام‌شده؛ Device QA، DST/overlap و revoke/resume باز؛ ورزش، آب و تغذیه اختیاری |
+| Study / Focus | جلسه تمرکز، مطالعه و تاریخچه |
+| Personal / Finance | وظایف، قرارها، رویدادها، هزینه و گزارش |
+| Trading | پلن معاملاتی، چک‌لیست، ژورنال دستی، مدیریت ریسک و معیارهای R |
+| MT5 Inbox | دریافت اعلان مجاز، parse محافظه‌کارانه، dedupe، review/edit/discard و import تأییدشده |
+| Reports | گزارش زندگی، سلامت، مالی و ترید با جداسازی ارز/حساب |
+| Settings / Permissions | تنظیمات پایدار، ماژول‌ها، مجوزها، Backup/Restore و حریم خصوصی |
+
+## 5. فازبندی و معیار خروج
+
+### PHASE A — Product & Architecture Foundation
+**شناسه:** NATIVE-01/02/04  
+**وضعیت:** ادغام‌شده  
+خروجی: تصمیم معماری Native، Design System foundation، Domain/Room/DataStore/Repository و Toolchain پایدار.  
+خروج: معماری قابل تست، Schema تولیدشده، Migration/Repository tests و CI.
+
+### PHASE B — Onboarding, Settings & Permissions
+**شناسه:** NATIVE-03 و UX-02/03  
+**وضعیت:** هسته ادغام‌شده؛ تکمیل UX باز  
+خروجی: onboarding قابل ردکردن، تنظیمات پایدار، Permission Center و ماژول registry.  
+خروج: وضعیت مجوز واقعی، rationale، opt-in صریح، لغو/بازگشت و dependency-aware module navigation.
+
+### PHASE C — Life Core
+**شناسه:** NATIVE-05/06/07/08 و UX-04/06  
+**وضعیت:** Health Connect pagination و structured provenance ادغام شده‌اند (PR #196 و #201)؛ Device QA، timezone/DST و UX acceptance باز  
+خروجی: Today، Planner، Calendar، Checklist، Routine، ثبت خواب Health Connect و رکوردهای محلی، Habits، Wellness، Focus، Tasks، Events و Finance؛ Health Connect import فقط پس از تکمیل NATIVE-06.5.  
+خروج: چرخه کامل برنامه‌ریزی/یادآوری/اقدام/ثبت، persistence، timezone، backup و UX بدون placeholder.
+
+### PHASE D — Trading Journal & Risk
+**شناسه:** NATIVE-09 و UX-05  
+**وضعیت:** پیاده‌سازی پایه ادغام‌شده؛ تکمیل تجربه و پذیرش باز  
+خروجی: ژورنال دستی، CRUD، checklist، R metrics، حساب و ارز صریح و گزارش‌های جداگانه.  
+خروج: validation مالی، جلوگیری از جمع‌زدن ارز نامشخص، فیلتر/جزئیات/نمودار/Empty state و دسترس‌پذیری.
+
+### PHASE E — MT5 Read-only Integration
+**شناسه:** NATIVE-10  
+**وضعیت:** pipeline Native پیاده‌سازی‌شده؛ Device QA باز  
+خروجی: NotificationListenerService، دو Gate رضایت، allowlist بسته‌ها، parser ساختاریافته، dedupe، Room inbox، review/edit/discard و import صریح. واردسازی معامله باز فقط از DEAL انجام می‌شود؛ شناسه حساب MT5 روی رکورد واردشده ذخیره می‌شود و Close ژورنال فقط برای DEAL با حجم کامل و حساب منطبق پذیرفته می‌شود. در UI نیز دکمه‌های «ثبت معامله باز» و «ثبت خروج» فقط برای DEAL نمایش داده می‌شوند؛ ORDER فقط قابل اصلاح/بررسی/حذف است.  
+خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. PR #186 بخش bounded pending queue و هشدار queue-full/storage failure را پیاده‌سازی کرده؛ PR #204 بازپخش خودکار پس از ۲۴ ساعت و dedupe را با تست پوشش داده است؛ PR #209 نوع DEAL و حجم کامل را برای Close enforce می‌کند؛ PR #212 ORDER را از مسیر open import رد می‌کند؛ PR #214 تطبیق account ticket را با Room migration 6→7 و backup round-trip اضافه می‌کند؛ PR #216 گزینه‌های journal import را برای ORDER از UI حذف می‌کند و تست‌های Compose مثبت/منفی دارد. اتصال مجدد واقعی Listener و Device QA هنوز شرط خروج‌اند. Partial close هنوز پشتیبانی نمی‌شود و در Pending باقی می‌ماند؛ رکوردهای دستی/قدیمیِ بدون account binding فقط با تأیید صریح کاربر قابل انتخاب‌اند.
+
+Workstream NATIVE-10.10: PR #259 با merge SHA `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c` test tag سوییچ consent و regression برای disabled/enabled Notification Access و persistence هنگام Save را اضافه کرد. این فقط رفتار UI/Settings را می‌سنجد؛ مجوز Android خودکار اعطا نمی‌شود و QA فیزیکی grant/revoke/restart همچنان شرط خروج است.
+
+### PHASE F — Backup, Restore & Data Portability
+**شناسه:** NATIVE-11  
+**وضعیت:** پیاده‌سازی و تست خودکار ادغام‌شده؛ Device QA باز  
+خروجی: Backup کامل Room/DataStore، رمزگذاری، SAF، Preview/Confirmation و Atomic recovery.  
+خروج: آزمون روی گوشی واقعی، قطع فرایند، رمز اشتباه، فایل خراب، بازیابی Reminder و عدم از دست‌رفتن داده.
+
+### PHASE G — Reports & Behavioral Review
+**شناسه:** NATIVE-12  
+**وضعیت:** گزارش‌های پایه ادغام‌شده؛ پذیرش نهایی باز  
+خروجی: گزارش Trading، Life، Wellness و Finance.  
+خروج: محاسبات قابل توضیح، جداسازی حساب/ارز، بازه‌های زمانی صحیح، Empty state و تست داده مصنوعی/Edge case.
+
+### PHASE H — Security, Accessibility & Performance
+**شناسه:** NATIVE-13 و UX-07  
+**وضعیت:** Guardrailهای پایه ادغام‌شده؛ جهت RTL/LTR ریشه در PR #191 اصلاح شد؛ ممیزی جامع و Device QA باز  
+خروج: بررسی مجوز/سرویس/exported components، storage/backup، parser، log redaction، RTL/LTR، Font Scale، TalkBack، reduced motion و profiling دستگاه.
+
+Workstream موازی NATIVE-13.1: PR #220 با merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد. تست‌های semantics برای TalkBack در `TraderMetricCard` و `TraderStatusChip` و نمایش محتوا در fontScale=2.0 اضافه شده‌اند؛ تمام Checkهای exact-head و post-merge CI/CodeQL PASS هستند. این تست‌ها پوشش خودکار را افزایش می‌دهند اما جایگزین TalkBack و بررسی فونت روی دستگاه واقعی نیستند.
+
+Workstream UX-09: PR #258 با merge SHA `cf62a74de8f76a95efa1aa1b00ffeedcdb6fa23e` در font scale 1.3x جهت RTL را در Today و Trading صریحاً set و assert می‌کند. این دو صفحه تنها پوشش جدید هستند و به معنی پذیرش تمام مقصدها نیست.
+
+### PHASE I — Native Parity & Legacy Retirement
+**شناسه:** NATIVE-14  
+**وضعیت:** WebView/JS Bridge و asset mirror از Android Runtime حذف شده‌اند (PR #156)؛ ممیزی نهایی باز  
+خروج: هیچ WebView، JS Bridge یا web asset در APK؛ dependency/Manifest audit؛ smoke test نصب، اجرا، restart، backup، reminders و MT5.  
+**توضیح:** این فاز بازگشت به WebView یا توسعه PWA نیست. تنها بستن ریسک‌های باقی‌مانده و پاک‌سازی Legacy است.
+
+### PHASE J — Release Candidate & Preview
+**شناسه:** NATIVE-15  
+**وضعیت:** publisher در PR #181 ادغام شده؛ NATIVE-15 تا عبور Gateهای کیفیت و Device QA مسدود است  
+خروج: تمام فازهای لازم بسته، exact-head CI و main CI سبز، Device QA ثبت‌شده، artifact provenance و SHA-256، release notes و برچسب unsigned Preview. Workflow publisher روی main ادغام شده، اما هنوز Preview جدید منتشر نشده است.  
+انتشار تولیدی امضاشده فرایندی جداگانه و نیازمند Secretهای امن است.
+
+## 6. جریان‌های UX سراسری
+
+| شناسه | خروجی مورد انتظار | وضعیت |
 |---|---|---|
-| v0.1 | Life Planner Foundation | داشبورد، برنامه روزانه/هفتگی، خواب/بیداری و یادآورها |
-| v0.2 | Habit & Health | عادت‌ها، ورزش، آب، تغذیه، مطالعه و تمرکز |
-| v0.3 | Personal Management | وظایف، رویدادها، تقویم و امور مالی شخصی |
-| v0.4 | Trading Planner | سشن‌ها، چک‌لیست، ژورنال دستی و پایه مدیریت ریسک |
-| v0.5 | MT5 Journal | دریافت اختیاری اعلان، صف بازبینی و واردسازی صریح معامله با تأیید کاربر |
-| v0.6 | Analytics | گزارش زندگی، رفتار و عملکرد معاملاتی |
-| v0.7 | Smart Assistant | پیشنهاد برنامه و خودکارسازی کنترل‌شده |
-| v0.8 | Stability & Security | Backup/Restore، امنیت، دسترس‌پذیری و QA |
-| v0.9 | Release Candidate | تست نهایی، مستندات و آماده‌سازی انتشار Native |
-| v1.0 | Public Release | محصول پایدار، مستند و قابل انتشار |
+| UX-00 | Visual audit و golden baseline همه صفحه‌های اصلی | Partial |
+| UX-01 | Design System، theme roles، typography، components و gallery | Partial |
+| UX-02 | Registry-driven modules و Settings کامل | Partial |
+| UX-03 | Onboarding، permission rationale و revocation | Partial |
+| UX-04 | Dashboard و navigation یکپارچه و قابل تنظیم | Partial |
+| UX-05 | Trading journal و analytics کامل و accessible | Partial |
+| UX-06 | Planner و lifestyle flows end-to-end | Partial |
+| UX-07 | RTL/LTR، TalkBack، font scale، reduced motion و performance | Partial؛ PR #191 جهت ریشه را بر اساس locale اصلاح کرد؛ localization کامل و Device QA باز |
 
-این جدول هدف نسخه‌ها را نشان می‌دهد؛ ادغام کد یا CI سبز به‌تنهایی به معنی تکمیل نسخه یا انتشار APK نیست.
+هیچ UX milestone فقط با Merge شدن یک PR Done نمی‌شود؛ تمام معیارهای خروج و شواهد باید بررسی شوند.
 
-## Historical snapshot — وضعیت قدیمی پیش از PRهای #273 تا #287 (superseded)
+## 7. محدوده خارج از محصول
 
-- PR #246 ورودی‌های فعال Life، Wellness و Personal در Today را هنگام خاموش‌بودن Planner تست می‌کند.
-- PR #248 Registry را اصلاح کرد تا Sleep/Habits/Fitness/Study/Personal مستقل از Planner باشند؛ dependencyهای Journal→Trading و Reports→Planner+Trading حفظ شدند.
-- PR #249 وضعیت فازها و inventory دقیق SHA شاخه‌ها را همگام کرد و با تمام بررسی‌های exact-head سبز ادغام شد.
-- Post-merge Android CI `48301797829`، CodeQL `48301797881`، Documentation Link Check `48301798080` و Safe topic branch cleanup `48301797768` روی main همگی PASS هستند.
-- Safe cleanup پس از PR #249 دقیقاً دو شاخهٔ ادغام‌شدهٔ #247 و #248 را حذف کرد و ۷۳ شاخه را حفظ کرد؛ unique/diverged/policy work محفوظ ماند.
-- PHASE A پایه Native تکمیل؛ PHASE B/C یکپارچه و dependency registry اصلاح‌شده با پذیرش فیزیکی باز؛ PHASE D/G هسته ژورنال/گزارش با صحت محاسبات و UX باز؛ PHASE E/F پیاده‌سازی و تست خودکار با Device QA باز؛ PHASE H جزئی؛ PHASE I Runtime مرزبندی شده ولی audit نهایی باز؛ PHASE J تا عبور از Gateها مسدود است.
-- MT5 automated close regressions: PR #237 ambiguity/safe selection، PR #242 breakeven/out-of-order و PR #244 explicit hedged selection.
-- Health Connect و Backup/Restore پیاده‌سازی و تست خودکار دارند؛ اعتبارسنجی provider واقعی، permissions، interruptions و restore باید روی دستگاه انجام شود.
-- Preview فعلی `v0.7.0-preview.2` فقط Wellness-only و unsigned Debug است؛ انتشار RC یا نسخه کامل ادعا نمی‌شود.
-- UI integrations merged on 2026-12-09: #273, #275, #276, #277, #278, #279, #280. PR #280 merge SHA: `a92c5b72eab2e1ce7ba26779d53b84d7d23de65f`. Post-merge CI and CodeQL were still running at the latest checkpoint; cancelled runs are not PASS.
-- وضعیت جزئی و Gateهای دقیق هر فاز در [STATUS.md](STATUS.md) و [MASTER_ROADMAP.md](MASTER_ROADMAP.md) است؛ CI به‌تنهایی به معنی تکمیل فاز نیست.
-## اصول تحویل
+- WebView/Hybrid Android، JavaScript Bridge و PWA به‌عنوان مسیر قابلیت: **لغو شده/خارج از Scope**.
+- Android feature development روی HTML/JS: ممنوع.
+- Desktop client: پیاده‌سازی نشده و در Roadmap فعلی نیست.
+- Backend، cloud sync، online account، analytics tracking و market-data networking: خارج از MVP.
+- Auto-trading، broker credentials و order execution: خارج از محدوده و ممنوع.
+- توصیه پزشکی/سرمایه‌گذاری و محاسبات پولی بر پایه metadata حدسی: خارج از محدوده.
 
-1. مقصد محصول Native Android با Kotlin و Jetpack Compose است؛ قابلیت جدید روی WebView/PWA ساخته نمی‌شود.
-2. داده‌ها Local-first و Offline-first می‌مانند؛ حساب آنلاین، Cloud Sync، رهگیری و ارسال داده به سرویس ثالث در MVP وجود ندارد.
-3. دسترسی Notification Access اندروید و رضایت داخل برنامه دو شرط مستقل برای دریافت اعلان MT5 هستند؛ ثبت معامله نیازمند اقدام صریح کاربر است.
-4. هیچ سفارش یا پوزیشن MT5 باز، بسته یا ویرایش نمی‌شود.
-5. هر تغییر Schema به Migration، snapshot تولیدشده و تست حفظ داده نیاز دارد.
-6. Build یا تست فقط وقتی PASS است که روی همان SHA اجرا و نتیجه آن تأیید شده باشد؛ اجرای در صف یا متعلق به SHA قدیمی موفق محسوب نمی‌شود.
-7. انتشار Preview فقط از main تأییدشده و با برچسب Debug/Test انجام می‌شود؛ امضای تولیدی مسیر جداگانه دارد.
+Static landing page یا اسناد عمومی GitHub، در صورت باقی‌ماندن، صرفاً سطح معرفی/مستندات مستقل هستند و بخشی از اپلیکیشن نیستند.
 
-## دروازه‌های کیفیت
+## PHASE P — تکمیل محصول مصوب پیش از Release Candidate
 
-- **طراحی:** Compose، RTL، دسترس‌پذیری، حالت‌های خالی/خطا و مقیاس فونت.
-- **داده:** اعتبارسنجی ورودی، سازگاری Schema، Backup/Restore و بازیابی خطا.
-- **MT5:** رضایت قابل لغو، فیلتر منبع، idempotency، صف بازبینی و تست چرخه عمر Listener.
-- **Android:** Alarm، Notification، Restart، محدودیت باتری و مجوزها روی دستگاه.
-- **انتشار:** تست کامل روی SHA نهایی، SHA-256، Artifact و یادداشت تغییرات.
-- **مستندات:** پس از هر فاز، PLAN، STATUS، FEATURES، MASTER_ROADMAP و اسناد متأثر همگام شوند.
+**وضعیت:** Approved scope / Planned implementation  
+**هدف:** بازگرداندن قابلیت‌های کاربردی ازدست‌رفته در انتقال محصول اولیه به Native، بدون بازگرداندن WebView و بدون نقض Offline-first.
 
-## منابع اجرایی
+### P0 — مرجع‌سازی و تطبیق Legacy
+- P0.1 ثبت محدوده و معیارهای پذیرش در PLAN، FEATURES، CHANGELOG و راهنماهای فنی.
+- P0.2 تهیه ماتریس رفتار بین بسته اولیه و Native: اعلان MT5، رویدادهای سفارش/معامله، اصلاح SL/TP، pendingها، dedupe، ترتیب رویدادها، قالب‌های روزانه، Pre-market، Trading Windows، تمرین و یادآورها.
+- P0.3 انتقال fixtureهای ماسک‌شده به تست‌های Kotlin؛ هیچ HTML/JavaScript یا WebView وارد Runtime اندروید نمی‌شود.
 
-- [وضعیت فعلی](STATUS.md)
-- [برنامه اجرایی و چک‌لیست تسک‌ها](PLAN.md)
-- [مستر رودمپ و معیارهای پذیرش](MASTER_ROADMAP.md)
-- [فهرست قابلیت‌ها](FEATURES.md)
-- [راهنمای معماری](ARCHITECTURE.md)
-- [Build و تست](BUILD_AND_TEST.md)
+### P1 — MT5 event intelligence (read-only)
+- P1.1 تشخیص operationهای added/modified/canceled/expired و نوع MARKET/LIMIT/STOP/STOP_LIMIT برای Buy/Sell.
+- P1.2 تشخیص DEAL و Position Modified؛ استخراج مقدار قبل/بعد SL و TP، با تمایز null از صفر صریح (حذف حد).
+- P1.3 مدل‌سازی ticketهای order/deal/position و هویت server/account؛ داده ناقص یا مبهم هرگز با حدس تکمیل نمی‌شود.
+- P1.4 تطبیق idempotent و ترتیب‌پذیر با اولویت ticket و account/server؛ تطبیق چندکاندیدایی به صف Review می‌رود.
+- P1.5 نگهداری Initial SL/TP، Current SL/TP و تاریخچه تغییرات جداگانه؛ پیشنهاد تغییر به کاربر نمایش داده می‌شود و اعمال به ژورنال نیازمند تأیید اوست.
+- P1.6 انتقال امن قابلیت‌های نسخه اولیه شامل duplicate suppression، event ordering، pending/wait queues و بررسی partial close؛ هر قابلیت تا عبور از تست‌های مالی و حفظ داده فعال نمی‌شود.
+- P1.7 تست fixtureهای مصنوعی، account mismatch، duplicate/out-of-order، حذف حد، تغییر چندباره حد، ابهام و privacy؛ سپس Device QA توسط مالک.
 
-- PR #282 documentation handoff merged at `e52015b1f5ebb4f705443d5a19736750873ab074`.
-- PR #285 merged at `905f8d82515d60044a2c76f58075f6b25686a152` after all nine exact-head checks passed; it adds Compose coverage for the 7-day and All-history filters without changing production calculations.
+### P2 — Template-driven automatic planner
+- P2.1 تنظیمات پایه شامل wake/sleep، timezone، روزهای فعال، نمادها، بازارها و نوع روز.
+- P2.2 قالب‌های داخلی قابل ویرایش: trading day، non-trading day، pre-market preparation، practice/backtest، post-market review، rest day و personal day.
+- P2.3 تولید برنامه روزانه/هفتگی با بلوک‌های آماده برای ورزش، تمرین، اخبار، پنجره‌های معاملاتی، ژورنال، مطالعه، خانواده، آب/تغذیه اختیاری و استراحت.
+- P2.4 نمایش Preview، تشخیص تداخل و تأیید قبل از ذخیره؛ تغییر تنظیمات فقط آینده را بازتنظیم می‌کند و سوابق/فعالیت‌های شخصی را حفظ می‌کند.
+- P2.5 تست timezone/DST، مرز روز، تکرار، تعارض، حفظ تاریخچه و عدم ثبت خودکار completion.
+
+### P3 — Welcome, guided setup and complete Settings
+- P3.1 معرفی برنامه، مأموریت، ماژول‌ها، Local-first و تفاوت MT5 read-only در Welcome.
+- P3.2 راه‌اندازی مرحله‌ای برای پروفایل، برنامه روزانه، تمرین، بازار، نماد، پنجره زمانی و انتخاب قالب.
+- P3.3 نمایش Preview برنامه اولیه؛ امکان Skip/Back و ادامه بدون فعال‌کردن مجوزهای اختیاری.
+- P3.4 Settings مرجع واحد و Typed برای عمومی، زبان/زمان، ظاهر، برنامه، ترید، ریسک، اعلان‌ها، MT5، سلامت، ماژول‌ها، Backup و Privacy.
+- P3.5 Permission Center با rationale، درخواست on-use، وضعیت واقعی و revoke path؛ هیچ مجوز جدیدی بدون owner approval.
+
+### P4 — UI/UX and quality closure
+- P4.1 یکپارچه‌سازی Welcome، Onboarding، Today، Planner، Trading، MT5 Inbox و Settings با Design System و حذف header/tab تکراری.
+- P4.2 تکمیل Empty/Loading/Error/Disabled/Permission-denied و first-use guidance.
+- P4.3 تست unit/domain/repository/Compose برای مسیرهای مثبت/منفی، fa/en، RTL/LTR، font scale و TalkBack semantics.
+- P4.4 تولید Debug APK unsigned از CI پس از سبزشدن exact-head checks؛ نصب، upgrade، مجوزها و پذیرش فیزیکی Galaxy A53 توسط مالک انجام می‌شود.
+
+### قواعد مشترک و معیار خروج
+- هر PR یک concern کوچک و مستقل است؛ ترتیب اجرا از PLAN پیروی می‌کند.
+- MT5 فقط‌خواندنی و opt-in با دو Gate باقی می‌ماند؛ هیچ سفارش یا پوزیشنی باز، بسته یا ویرایش نمی‌شود.
+- رویدادهای MT5 مبهم فقط Pending/Review می‌مانند؛ هیچ تغییر ژورنالی بدون تأیید کاربر اعمال نمی‌شود.
+- برنامه‌ریز از قالب‌های محلی و تنظیمات کاربر استفاده می‌کند؛ بدون شبکه، market feed یا trade signal.
+- هر Room change نیازمند generated schema، migration، data-preservation test، backup version bump و backward-compatible restore test است.
+- هیچ مجوز، SDK ابری، اینترنت، Analytics یا credential broker اضافه نمی‌شود.
+- هر مرحله پس از تست‌های مرتبط و Required Checks روی exact head و بررسی CI روی main بسته می‌شود؛ Device QA و انتشار تولیدی Owner-only است.
+
+## 8. Release strategy
+
+1. توسعه در topic branch و PR به main.
+2. تست‌های هدفمند و سپس required CI روی exact head.
+3. Merge پس از بررسی انسانی/CI و عدم وجود blocker.
+4. تأیید workflowهای main روی merge SHA.
+5. انتشار Preview فقط از main تأییدشده با Tag نسخه‌دار و immutable.
+6. ثبت source SHA، workflow run، artifact URL، SHA-256 و محدودیت‌های Debug/unsigned.
+7. Production signing فقط در workflow جداگانه و با Secretهای امن.
+
+## 9. معیار موفقیت محصول
+
+- برنامه‌ریزی و پیگیری روزانه بدون نیاز به چند ابزار پراکنده.
+- یادآوری قابل اعتماد و وضعیت صادقانه انجام فعالیت.
+- حفظ داده در Restart/Update و امکان Backup/Restore قابل اعتماد.
+- ژورنال معاملاتی قابل ممیزی با اعداد و ارزهای دقیق.
+- MT5 opt-in، محدود، قابل لغو و بدون اجرای سفارش.
+- تجربه فارسی/RTL با دسترس‌پذیری و عملکرد مناسب روی گوشی واقعی.
+- انتشار قابل نصب با provenance و وضعیت امنیتی روشن.
