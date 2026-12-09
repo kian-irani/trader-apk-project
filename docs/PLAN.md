@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main `af48b4f9b01836dfed975332181516c2d27653b2` پس از merge PR #252 است. PR #252 شش سند و inventory شاخه‌ها را همگام کرد. Exact-head Android CI، CodeQL، Dependency Review، Documentation Link Check و Artwork PASS؛ post-merge CI/CodeQL در حال اجرا در زمان snapshot.
+> آخرین بازبینی: 2026-12-09؛ PRهای #255 تا #257 ادغام شده‌اند؛ آخرین merge SHA برابر `a180805f0c787c87494eff6e4d01ba4e550835b1` است. PR #257 تمام ۹ exact-head check را PASS کرد؛ post-merge main checks برای همین SHA باید جداگانه تأیید شوند.
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -33,7 +33,7 @@
 | NATIVE-10 | Implemented; physical QA open | MT5 listener، consent دوگانه، bounded Room inbox و review/import؛ close ambiguity/breakeven/order/stale/hedged regressions در #237/#242/#244 |
 | NATIVE-11 | Implemented; physical QA open | encrypted Room/DataStore backup، SAF و crash recovery؛ پذیرش واقعی دستگاه باز |
 | NATIVE-12 | Integrated; correctness/UX open | گزارش‌های Trading/Life/Wellness/Finance ادغام شده‌اند؛ صحت و edge caseها باز |
-| NATIVE-13 + UX-00…07 | Partial | semantic design/accessibility tests بخشی از پوشش خودکارند؛ migration تمام screenها، localization، TalkBack و performance/device QA باز |
+| NATIVE-13 + UX-00…07 | Partial | PR #256 توکن‌های spacing را در دو صفحه مهاجرت داد؛ PR #257 آزمون 1.3x Today/Trading را افزود؛ migration تمام screenها، localization، TalkBack و performance/device QA باز |
 | NATIVE-14 | Runtime boundary complete; final audit open | WebView Activity/JS bridge از Runtime حذف شده؛ dependency/artifact و device smoke باز |
 | NATIVE-15 | Blocked | RC کامل تا عبور از تمام کیفیت‌سنجی‌ها و Device QA مجاز نیست |
 
@@ -91,6 +91,8 @@
 
 
 ### P0 — تجربه و قابلیت‌های Native
+
+- [x] **UX-08 — Font scale 1.3x regression for Today and Trading (PR #257)**: تست‌های Compose/Robolectric در font scale برابر 1.3x با RTL فارسی، خلاصه/محتوای اصلی و دسترسی به اقدام اصلی افزوده شدند. Android Debug + Room schema، lint، CodeQL هر دو زبان، Documentation sync، Dependency Review، render و local-links روی exact head `691f3d181b009bce5c1781ff65591a0fe6bbc0e1` موفق؛ PR با merge SHA `a180805f0c787c87494eff6e4d01ba4e550835b1` ادغام شد. این پوشش فقط دو مقصد Today و Trading را تأیید می‌کند و جایگزین Device QA یا آزمون تمام صفحات نیست.
 
 - [ ] **UX-00 — پذیرش نهایی بصری و Golden Baselines**
   - پذیرش: همه صفحه‌های اصلی و حالت‌های Empty/Loading/Error/Disabled بررسی شوند؛ Screenshotها از Compose واقعی باشند؛ Baseline فقط پس از بازبینی تغییر مورد انتظار ثبت شود؛ Roborazzi روی head نهایی سبز باشد.
