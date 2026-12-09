@@ -51,10 +51,10 @@
 | Trading reports | Integrated; final QA open | گزارش‌های بسته‌شده، برد/باخت و P/L تفکیک‌شده بر اساس حساب/ارز |
 | Native MT5 NotificationListener | Implemented; physical lifecycle QA open | Android Notification Access + رضایت داخل برنامه؛ هر دو Gate لازم‌اند |
 | MT5 package filter | Implemented; real-device format QA open | فیلتر منبع MetaTrader و دفاع در مرز callback |
-| MT5 parser | Partial; event grammar expansion planned | parser محافظه‌کارانه برای قالب مشخص؛ تشخیص کامل operation/type سفارش، position modification و تغییرات قبل/بعد SL/TP هنوز Planned است |
+| MT5 parser | Partial; event grammar expansion planned | ZIP قدیمی سه grammar ORDER/DEAL/POSITION MODIFIED را با regex دارد؛ parser Native باید operation/type، old/new SL/TP، null/zero و ticket identity را با fixture Kotlin پوشش دهد |
 | MT5 inbox | Integrated; device QA open | Room، dedupe، صف pending، review/edit/discard و تاریخچه محدود |
 | MT5 trade import | Integrated; user confirmation required | ثبت معامله باز یا خروج روی معامله انتخاب‌شده؛ رویداد مبهم خودکار وارد ژورنال نمی‌شود |
-| MT5 automatic matching and SL/TP lifecycle | Planned | تطبیق مبتنی بر ticket/account/server، تشخیص تغییرات SL/TP، حفظ Initial/Current values و اعمال پس از Review کاربر |
+| MT5 automatic matching and SL/TP lifecycle | Planned | Legacy از heuristic symbol/side/volume/old SL/TP استفاده می‌کرد و close ticket قطعی نداشت؛ Native باید ticket/account/server را دقیق تطبیق دهد، Initial/Current را جدا نگه دارد و تغییر را پس از Review کاربر اعمال کند |
 | Clear reviewed history | Integrated | حذف فقط رویدادهای بررسی‌شده با تأیید کاربر؛ pending حفظ می‌شود |
 | Automatic order execution | Out of scope | برنامه هرگز سفارش یا پوزیشن را باز/بسته/ویرایش نمی‌کند |
 
@@ -107,3 +107,11 @@
 | QA-15.1–QA-17.2 | تست‌های دامنه/DB/Compose/accessibility/CI و Galaxy A53 | Planned / Needs-User | Debug APK unsigned فقط برای تست |
 
 جزئیات کامل در PLAN.md بخش 4A و تحلیل رفتار نسخه قبلی در LEGACY-WEBVIEW-ANALYSIS.md است.
+
+
+## Direct legacy ZIP audit (2026-12-10)
+
+- ZIP با ۳۵ ورودی مستقیماً استخراج و Listener، Parser، Legacy tests، MainActivity/Bridge، Alarms، Manifest و HTML بررسی شدند؛ گزارش کامل در [تحلیل Legacy](LEGACY-WEBVIEW-ANALYSIS.md) است.
+- `node tests/mt.js` تمام assertionهای موجود را PASS کرد؛ این نتیجه فقط baseline نسخه قدیمی است.
+- صف خام اعلان و WebView Bridge از نظر معماری Legacy هستند و نباید به Native منتقل شوند. مسیر قیمت خارجی XAUUSD، INTERNET، Web Notification، PWA و JavaScript bridge خارج از Scope آفلاین Native هستند.
+- گپ‌های parser/matcher و planner/reminder در بخش 4A برنامه اجرایی به‌صورت micro-taskهای مستقل ثبت شده‌اند.
