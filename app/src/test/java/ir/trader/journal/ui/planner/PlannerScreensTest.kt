@@ -286,6 +286,7 @@ class PlannerScreensTest {
 
     @Test
     fun todayDashboardShowsActualDailyProgress() {
+        composeRule.onNodeWithTag("today_screen_header").assertIsDisplayed()
         val task = sampleTask()
         composeRule.setContent {
             TraderJournalTheme {
