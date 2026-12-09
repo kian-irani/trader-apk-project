@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ آخرین main تأییدشده `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` است. PR #219 برای هم‌راستاسازی کامل فیلتر انتخاب Close در UI با guardهای Repository باز است؛ head `24b3dc930ef86da3c812c4054d861dac2edf5300`، CI run `48194735745` و CodeQL run `48194735764` هنوز در حال اجرا هستند؛ بنابراین این تغییر ادغام‌شده یا PASS محسوب نمی‌شود.  
+> آخرین بازبینی: 2026-12-09؛ آخرین main تأییدشده `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` است. PR #219 برای هم‌راستاسازی کامل فیلتر انتخاب Close در UI با guardهای Repository باز است؛ head `93c8ac2ceb529046d408788cc97513b4e6972692`، CI run `48194735745` (Android test شکست داشت؛ علت مشخص‌شده semantics tree برای tag داخل AlertDialog بود و assertion به unmerged tree اصلاح شد؛ commit جدید head `93c8ac2ceb529046d408788cc97513b4e6972692` هنوز منتظر اجرای مجدد است) و CodeQL run `48194735764` هنوز در حال اجرا هستند؛ بنابراین این تغییر ادغام‌شده یا PASS محسوب نمی‌شود.  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -178,6 +178,11 @@
 - [ ] **NATIVE-13 — Security, Accessibility, Performance**
   - پذیرش: permission/consent، exported components، storage، backup، logs، parser، dependency و attack surface ممیزی؛ TalkBack/RTL/Font Scale و performance profile ثبت شوند.
 
+- [ ] **NATIVE-13.1 — Regression semantics و Font Scale برای اجزای مشترک**
+  - Scope: اجزای metric/status باید به TalkBack معنای مستقل از رنگ ارائه دهند و در system font scale بزرگ محتوای اصلی را از دست ندهند.
+  - پیاده‌سازی: PR #220 تست Compose/Robolectric برای announcement ادغام‌شده `TraderMetricCard`، وضعیت متنی `TraderStatusChip` و نمایش label/value/supporting text در fontScale=2.0 اضافه کرده است.
+  - وضعیت: PR #220 باز؛ head `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4`؛ CI و CodeQL در حال اجرا. فقط پس از PASS exact-head و post-merge این regression بسته می‌شود؛ TalkBack واقعی و font scale روی دستگاه همچنان لازم است.
+
 - [ ] **NATIVE-14 — Native parity و حذف باقیمانده‌های Legacy**
   - پذیرش: هیچ WebView Activity/JS bridge یا asset وبی در APK/runtime نباشد؛ Manifest و Gradle dependency audit؛ smoke test نصب/اجرا/Upgrade/Backup/Reminder/MT5؛ legacy web source فقط در صورت نیاز تاریخی/تست باقی بماند و توسعه محصول روی آن متوقف باشد.
 
@@ -233,7 +238,8 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 - #214 — Bind imported journal trades to source MT5 account؛ Room schema v7 و migration 6→7؛ ادغام‌شده.
 - #215 — Reconcile docs after MT5 account matching؛ ادغام‌شده.
 - #216 — Hide journal import actions for ORDER notifications؛ تست‌های Compose مثبت/منفی؛ ادغام‌شده.
-- #219 — Filter MT5 close candidates by full import eligibility؛ باز و در انتظار CI/CodeQL exact-head؛ ادغام‌نشده.
+- #219 — Filter MT5 close candidates by full import eligibility؛ باز؛ assertion semantics اصلاح شده و منتظر CI جدید exact-head است؛ ادغام‌نشده.
+- #220 — Compose accessibility semantics and large-font regression coverage؛ باز و در انتظار CI/CodeQL exact-head؛ ادغام‌نشده.
 
 ### باز
 - #78 تا #88 (۱۱ PR): به‌روزرسانی GitHub Actions، Navigation Compose، Robolectric، Gradle، AGP و Kotlin؛ همه باید با main فعلی بازبینی شوند.
