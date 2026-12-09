@@ -15,6 +15,7 @@
 - [ ] Web/PWA checks pass (if applicable) / تست وب موفق است
 - [ ] Screenshots or recording attached for visual changes / تصویر تغییرات ظاهری پیوست شده
 - [ ] Plan and documentation updated / پلن و مستندات به‌روز شده‌اند
+- [ ] docs-sync updated / بررسی و همگام‌سازی docs-sync انجام شده است
 
 ## Data, privacy & trading safety / داده، حریم خصوصی و ایمنی ترید
 - [ ] Existing user data is preserved; migrations and backup/restore tests included if needed
