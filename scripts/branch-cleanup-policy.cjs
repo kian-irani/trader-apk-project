@@ -8,8 +8,8 @@ const SHA1 = /^[0-9a-f]{40}$/i;
  */
 function hasRecordedExactSha(inventoryText, sha) {
   if (typeof inventoryText !== 'string' || !SHA1.test(sha || '')) return false;
-  const escaped = sha.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(^|[^0-9a-f])${escaped}($|[^0-9a-f])`, 'i').test(inventoryText);
+  // A validated hexadecimal SHA contains no regular-expression metacharacters.
+  return new RegExp(`(^|[^0-9a-f])${sha}($|[^0-9a-f])`, 'i').test(inventoryText);
 }
 
 /**
