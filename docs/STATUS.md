@@ -7,14 +7,18 @@
 
 ## Owner-approved detailed execution backlog — 2026-12-10
 
-- PR #293 is the active documentation PR, based on main cc294881ceadeced97cde830d91bda64c059f00d; branch changes are not merged/main.
+- تغییرات برنامه تکمیلی در شاخه PR مستندات قرار دارند و تا ادغام، بخشی از main محسوب نمی‌شوند.
 - The plan contains granular IDs MT5-01.1…MT5-05.5, PLAN-01.1…PLAN-05.3, ONB-01.1…ONB-03.2, SET-01.1…SET-03.2 and UX/QA acceptance tasks. See PLAN section 4A.
 - docs/LEGACY-WEBVIEW-ANALYSIS.md records the independently readable index.html feature audit: Today, checklist, journal, rules, positions, reports, advanced analytics, routine builder, ICS, localStorage, browser notifications, backup/restore and the external XAUUSD quote path (excluded from Native).
 - `my-project.zip` مستقیماً استخراج شد: ۳۵ ورودی، 618,739 بایت، SHA-256 `dceeca8aaccd46834964e57c7a9d18869a959ec5708e2c92dd808b8b308ae166`. MtListener.java، mt.js، tests/mt.js، MainActivity.java، Alarms.java، Manifest و index.html بررسی شدند؛ SCOPE-02.1، .3، .4 و .7 تکمیل‌اند.
 - گپ‌های جدید در PLAN ثبت شده‌اند: DEAL خروج بدون profit، null در برابر صفر، ticket در close، replay نامرتب تک‌به‌تک، collision، ترتیب locale، history تغییر SL/TP و privacy. ریزتسک‌های Planner نیز defaultهای Legacy، قالب‌ها، DST و چرخه عمر Alarm را پوشش می‌دهند.
-- Main SHA at audit start: cc294881ceadeced97cde830d91bda64c059f00d. PR #293 head before this refinement: 9577ff3d15b7e39c5abb5e78668244b70ddad1f3. All checks must be re-run on the final updated head; previous SHA checks are not inherited.
+- نتیجه بررسی دقیق CI فقط به SHA همان PR معتبر است؛ پس از هر تغییر مستندات باید Checkها روی آخرین head دوباره اجرا شوند.
 
 ## Current state — 2026-12-10
+
+- ممیزی مستقیم ZIP تکمیل شد؛ SCOPE-02.1، SCOPE-02.2، SCOPE-02.3، SCOPE-02.4 و SCOPE-02.5 در PLAN علامت Done شده‌اند. ساخت fixtureهای Kotlin و regression parity هنوز باز است.
+- Native parser در حال حاضر grammar عمومی ORDER/DEAL را می‌پذیرد؛ Operationهای Legacy، Market/Limit/Stop/Stop Limit، based-on-order ticket و Position Modified old→new را پشتیبانی نمی‌کند.
+- Legacy matching با چهار رقم آخر حساب و انتخاب candidate اول ابهام‌پذیر است؛ این رفتار نباید به Native منتقل شود. Native باید تطبیق قطعی و Review برای ambiguity داشته باشد.
 
 - آخرین تغییرات Native شامل هسته Planner، Settings/Onboarding، MT5 NotificationListener و inbox، Health Connect، Backup/Restore و صفحات اصلی است؛ پذیرش فیزیکی و پوشش کامل UX هنوز باز است.
 - MT5 فعلی دریافت اعلان با رضایت دوگانه، parsing محدود، dedupe و صف Review را دارد؛ تشخیص کامل نوع سفارش، operationها، Position Modified، تغییرات SL/TP و تطبیق خودکار ticket محور هنوز انجام نشده است.
