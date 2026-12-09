@@ -3,6 +3,7 @@
 ## Unreleased — K-U roadmap registration
 
 - Registered granular K–O quality/offline feature work and Q–U post-release governance phases in PLAN, MASTER_ROADMAP and FEATURES; Q–U remain blocked until Native RC, Preview, owner device QA and written approval.
+- Recorded the owner-approved P0–P4 scope: safe MT5 parser/matcher, automatic template planner, full Welcome/Onboarding/Settings and UX/QA.
 - Added detailed microtasks for WORKFLOW-02, REPO-01, BRANCH-01 and DOC-03 ahead of feature execution.
 - Updated the Legacy analysis with the two owner-supplied MT5 notification screenshots; account identifiers are intentionally excluded. Corrected the directly executed Legacy test count to 20 passing assertions.
 
