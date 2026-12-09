@@ -1,37 +1,49 @@
-# وضعیت پروژه — مرجع واحد جاری
-
-> آخرین بازبینی: 2026-12-09؛ PRهای #241 تا #244 ادغام شدند؛ آخرین main `b8b6656c07a8b77368e2861fe35473abfa1f787f` است. Issue #49 با پوشش خودکار close edge cases به‌روزرسانی شد؛ آزمون‌های واقعی MT5 و سایر پذیرش‌های Native روی دستگاه همچنان بازند.
-> مخزن: `kian-irani/trader-apk-project` · شاخه اصلی: `main`  
-> آخرین SHA کد Native با تمام Checkهای exact-head موفق: `a0ff38ac88bc0585f98163ca80377654e91765a9` (PR #219؛ merge SHA `32938b8938373530016a21cea237380b87365cca`). PR #220 نیز با head `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4` و merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` exact-head و post-merge CI/CodeQL را PASS کرده است.
-> **تأیید پس از ادغام:** PR #219 با squash merge SHA `32938b8938373530016a21cea237380b87365cca` ادغام شد؛ head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9`. تست Dialog ناپایدار با domain policy خالص و تست ماتریسی جایگزین شد. تمام Checkهای exact-head موفق شدند (CI `48197086138`، CodeQL `48197086061`، Docs `48197086117`، Dependency Review `48197086126`، Artwork `48197086120`). Android tests: ۲۳۳ اجرا، صفر شکست، یک skipped؛ هر دو تست جدید policy پاس شدند. Post-merge Android CI `48197569461`، CodeQL هر دو زبان `48197569460` و Safe cleanup `48197569529` همگی PASS شدند؛ PR #219 روی main کامل تأیید شد.
-> **Workstream موازی Accessibility:** PR #220 با squash merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد؛ تمام Checkهای exact-head موفق‌اند (CI `48195324206`، CodeQL `48195324122`، Docs `48195324123`، Dependency Review `48195324112`، Artwork `48195324145`). Post-merge Android CI و CodeQL هر دو PASS هستند؛ Device QA همچنان لازم است.
-
+> آخرین بازبینی: 2026-12-09؛ PR #246 با head d58c81325b9aea6d7e3cf578e67a5044fba1e86c به‌صورت squash در 8c2c37b6dde65da0119295b6c4f2fef4e254db84 ادغام شد.
+> مخزن: kian-irani/trader-apk-project · شاخه اصلی: main
+> Exact-head checks مربوط به PR #246 (Android Debug + Room schema، CodeQL، Documentation Link Check، Dependency Review و Artwork) همگی PASS شدند.
+> پس از merge روی main: CI 48297258354 و CodeQL 48297258313 موفق شدند؛ safe cleanup 48297258384 با موفقیت اجرا شد و به دلیل نبود SHA دقیق refهای جدید در SYNC_REPORT هیچ شاخه‌ای حذف نکرد (۰ حذف / ۸۸ حفظ).
+> این سند مرجع وضعیت اجراست؛ محدوده و معیار خروج فازها در MASTER_ROADMAP.md و تسک‌ها در PLAN.md هستند.
 
 ## Current real state
-- Main: `b8b6656c07a8b77368e2861fe35473abfa1f787f` (PR #244 hedged MT5 explicit-close regression merged; PR #243 docs sync and PR #242 close-event regressions are already on main).
-- Open pull requests: none known immediately after PR #244 merge; open issues: 11 Native UX/device acceptance items.
-- PR #244 exact-head checks: all nine passed, including Android Debug + Room schema, CodeQL Java/Kotlin and JavaScript/TypeScript, documentation sync/link validation, dependency review, legacy/workflow lint and artwork render.
-- Post-merge main CI `48285424071`, CodeQL `48285424121` and safe cleanup `48285424077` all completed successfully on `b8b6656c07a8b77368e2861fe35473abfa1f787f`.
-- Safe cleanup previously completed on the pre-#244 main with 0 deleted / 85 preserved (`48280811167`); no unsafe branch deletion is authorized.
-- Native stack remains Kotlin/Jetpack Compose/Room/DataStore; WebView/HTML/JS is frozen Legacy and excluded from Android runtime.
-- MT5 automated close-import coverage now includes partial-close rejection, breakeven close, stale out-of-order rejection and hedged-account explicit selection. Physical listener lifecycle, consent grant/revoke, force-stop/restart, supported notification variants and raw-payload leakage checks remain open.
-- Physical-device QA for Health Connect, backup/restore, permission lifecycle, RTL/font-scale/TalkBack, alarms/Doze and performance remains owner-side; automated CI is not device QA.
+- Main: 8c2c37b6dde65da0119295b6c4f2fef4e254db84؛ PR #246 ادغام شده و PR بازی باقی نمانده است.
+- PR #246: regression test در PlannerScreensTest.kt تضمین می‌کند با غیرفعال‌بودن Planner، ورودی‌های فعال Life، Wellness و Personal همچنان ظاهر و قابل کلیک بمانند و callback متناظر را اجرا کنند.
+- Post-merge CI 48297258354 و CodeQL 48297258313 روی SHA فعلی هر دو PASS؛ safe topic cleanup 48297258384 موفق با ۰ حذف / ۸۸ حفظ.
+- ۱۱ Issue باز Native UX/Device acceptance باقی مانده‌اند: #4، #31، #32، #44، #45، #46، #47، #48، #49، #50، #52.
+- MT5 automated close regressions: ambiguity/safe selection (#237)، breakeven و out-of-order (#242)، hedged explicit position selection (#244) پوشش داده شده‌اند؛ grant/revoke/reconnect/restart و payload QA واقعی باز است.
+- Health Connect، Backup/Restore، permission lifecycle، RTL/font-scale/TalkBack، reminders/Doze و performance به پذیرش روی دستگاه واقعی نیاز دارند؛ CI جایگزین Device QA نیست.
+- Native runtime همچنان Kotlin/Compose/Room/DataStore است؛ WebView/HTML/JS از Android runtime حذف شده و خارج از scope اپ است.
+
+## Phase-by-phase acceptance audit — 2026-12-09
+پیاده‌سازی ادغام‌شده معادل پذیرش نهایی فاز نیست. وضعیت زیر از سورس، تست‌ها، PRهای ادغام‌شده و Issueهای باز استخراج شده است.
+
+| فاز | وضعیت پیاده‌سازی | مانده واقعی برای خروج |
+|---|---|---|
+| A — Product & Architecture | پایه Native تکمیل؛ Kotlin/Compose، Room، DataStore، Repository و Toolchain در main | فقط کنترل پیوسته کیفیت و سازگاری؛ تغییر Toolchain نیازمند compatibility matrix است |
+| B — Onboarding, Settings & Permissions | یکپارچه؛ پذیرش باز | وابستگی ماژول‌ها، denied/revoked، بازگشت از تنظیمات Android، resume/skip، timezone و TalkBack روی دستگاه؛ #44/#47 |
+| C — Life Core | یکپارچه؛ PR #246 مسیر Life/Wellness/Personal در نبود Planner را تست می‌کند | چرخه end-to-end برنامه/یادآور/ثبت، حالت خطا، timezone/DST، restart و QA فیزیکی؛ #4/#46/#50 |
+| D — Trading Journal & Risk | هسته پیاده‌سازی‌شده؛ پذیرش UX/محاسبات باز | محاسبات گزارش، حساب/ارز، edge case عددی، فیلتر/جزئیات/فرمت و UX نهایی؛ #31/#52 |
+| E — MT5 Read-only | pipeline و محافظت‌های واردسازی ادغام‌شده؛ #237/#242/#244 | grant/revoke مستقل، force-stop/restart، reconnect، قالب واقعی اعلان و اثبات عدم ذخیره/Log متن خام؛ #45/#48/#49 |
+| F — Backup & Restore | پیاده‌سازی و تست خودکار ادغام‌شده؛ encryption، SAF و crash recovery در کد | قطع فرایند، رمز/فایل خراب، داده بزرگ، Reminder و restore واقعی روی گوشی؛ #32 |
+| G — Reports & Behavioral Review | گزارش‌های پایه ادغام‌شده | صحت محاسبات، مرز بازه/زمان، ارز و حساب، داده خالی/نامعتبر و UX نهایی |
+| H — Security, Accessibility & Performance | جزئی؛ CodeQL و تست‌های semantic/contrast/font-scale بخشی از پوشش خودکارند | ممیزی جامع امنیت/حریم خصوصی، RTL/LTR کامل، TalkBack، focus، touch target، scale 1.0/1.3/1.8 و performance روی دستگاه؛ #31/#52 |
+| I — Native Parity & Legacy Retirement | مرز Runtime بومی تکمیل؛ WebView Activity/JS bridge از APK حذف شده‌اند | ممیزی dependency/artifact، نصب/ارتقا، restart، reminders، backup و smoke روی گوشی؛ #32 |
+| J — Release Candidate & Preview | مسدود | عبور از تمام Gateهای A–I، پذیرش دستگاه، artifact provenance و تأیید انتشار؛ Preview موجود فقط Wellness-only و unsigned Debug است |
 
 ## Prioritized micro-task backlog
-- [x] P0.1 — Complete baseline inventory for all 125 current branches: tip SHA, last-commit date, ahead/behind and aggregate diff stats recorded in `docs/SYNC_REPORT.md`; post-merge cleanup verified 125 preserved / 0 deleted.
-- [ ] P0.2 — Audit open PRs #78, #81–#84 and #86 via Issue #224: refresh against current main, rerun exact-head CI and review toolchain compatibility; no automatic merge.
+- [x] P0.1 — Baseline قدیمی ۱۲۵ ref به‌عنوان تاریخچه نگهداری شده است؛ snapshot تازهٔ ۸۸ ref روی main با SHA دقیق در docs/SYNC_REPORT.md ثبت و آماده اجرای guard شده است.
+- [x] P0.2 — بررسی فهرست زنده پس از merge #246: هیچ PR بازی باقی نمانده است؛ شاخه‌های قدیمی dependency صرفاً به‌خاطر نام یا سن حذف نمی‌شوند و محتوای مستقلشان حفظ می‌شود.
 - [x] P0.3a — Triage all 13 open issues, ensure each has a label and link every open PR to its tracking issue; close only proven duplicates/obsolete records.
 - [ ] P0.3b — Create NATIVE-10..15, UX and DOCS/PHASE 0 milestones and attach all open issues; milestone creation/assignment is owner-only.
 - [ ] P0.4 — Verify the last ten runs per workflow, CodeQL/Dependabot/secret-scanning alerts and branch rulesets. Pages deployment succeeded on main; owner should confirm public reachability and set repository homepage.
 - [ ] P0.5 — Finish semantic orphan/reference-graph audit. Completed and recorded: 333-file/431-entry tree map, duplicate-basename review, no files over 1 MiB, README parity, BUILDING/BUILD_AND_TEST and CONTRIBUTING pointers, and tracked Markdown/HTML/XML relative-link validation.
 - [x] P0.6 — Add docs-sync script and CI job, PR template checklist, bilingual milestone-state guard, relative-link validation and donation-address guard; main docs-sync passed.
 - [x] P0.7a — Require exact branch tip SHA to be present in docs/SYNC_REPORT.md before deletion; guard is on main.
-- [ ] P0.7b — Handle 404 when a branch disappears after inventory (e.g. Dependabot auto-deletes after merge); main run `48206784999` failed safely with zero deletions; guarded skip and validator assertion are in PR #226, awaiting exact-head checks and the next main cleanup run.
-- [ ] NATIVE-10 — Physical notification access/consent/reconnect/real-format QA and partial-close safety review.
-- [ ] NATIVE-11 — Physical backup/restore/recovery QA.
-- [ ] NATIVE-12 — Validate report calculations, account/currency separation and edge cases.
+- [x] P0.7b — guard مربوط به 404 و regression validator روی main ادغام شده‌اند؛ اجرای 48297258384 بدون حذف ناایمن موفق شد. ثبت SHAهای تازه برای دور بعدی cleanup انجام می‌شود.
+- [ ] NATIVE-10 — تست‌های خودکار close edge cases در #237/#242/#244 ادغام شده‌اند؛ QA فیزیکی access/consent/reconnect/قالب واقعی و payload-redaction باقی است.
+- [ ] NATIVE-11 — پیاده‌سازی و تست خودکار ادغام شده؛ QA واقعی SAF، رمز، خرابی فایل و recovery باقی است.
+- [ ] NATIVE-12 — گزارش‌ها ادغام شده‌اند؛ صحت محاسبات، جداسازی حساب/ارز و edge caseها باید بازبینی شود.
 - [ ] NATIVE-13 — Security, TalkBack, RTL, font scale, contrast, performance and device QA.
-- [ ] NATIVE-14 — Complete legacy dependency and install/upgrade/device smoke audit.
+- [ ] NATIVE-14 — حذف WebView از Runtime تأیید شده؛ dependency/artifact audit و install/upgrade/device smoke باقی است.
 - [ ] NATIVE-15 — Release-candidate gates only after all quality/device acceptance.
 
 ## Findings
