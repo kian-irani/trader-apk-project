@@ -8,7 +8,7 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 
 ## Executive findings
 - PR #221 was merged as squash commit `d45da8339194c632151c4142b7bac553399f95f6`; the previous STATUS/PLAN SHA reference (32938b8) is now stale by one commit.
-- 127 branches returned across two pages (100 + 27); no branch is deleted by this inventory.
+- 125 branches returned across two pages (100 + 25); no branch is deleted by this inventory.
 - 11 open pull requests; 11 open issues (excluding pull requests).
 - 14 GitHub Actions workflows; 4 tags; 4 releases.
 - Main's post-merge CI, CodeQL, documentation link check and safe cleanup were still running at snapshot time; see run table below.
@@ -310,20 +310,20 @@ Current `VERSION=1.0-dev` and default Gradle `versionName=1.0-dev`; the four tag
 ## Workflows and latest visible runs
 | Workflow | Path | Enabled/state | Latest visible run(s) |
 |---|---|---|---|
-| artwork-export.yml | `.github/workflows/artwork-export.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206697 PASS |
+| artwork-export.yml | `.github/workflows/artwork-export.yml` | file present; enabled state not exposed | PR #223 exact head `395613ca`: run 48204920878 PASS |
 | build.yml | `.github/workflows/build.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
-| ci.yml | `.github/workflows/ci.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206737 PASS; Android unit tests, lint, Debug assembly, Room preflight and Roborazzi verify all passed |
-| codeql.yml | `.github/workflows/codeql.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206705 PASS |
-| delete-merged-topic-branch.yml | `.github/workflows/delete-merged-topic-branch.yml` | file present; enabled state not exposed | Main `d45da833`: run 48198920973 PASS; 0 branches deleted. SHA-gated cleanup will run after merge |
-| dependency-review.yml | `.github/workflows/dependency-review.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206702 PASS |
-| link-check.yml | `.github/workflows/link-check.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206715 PASS across tracked Markdown/HTML/XML files |
-| pages.yml | `.github/workflows/pages.yml` | file present; enabled state not exposed | Per-workflow history and Pages deployment state not exposed; owner UI verification required |
+| ci.yml | `.github/workflows/ci.yml` | file present; enabled state not exposed | PR #223 exact head `395613ca`: run 48204920915 PASS; main merge `8342b57e`: run 48205475176 PASS; Android tests/lint/Debug assembly/Room/Roborazzi passed |
+| codeql.yml | `.github/workflows/codeql.yml` | file present; enabled state not exposed | PR #223 exact head `395613ca`: run 48204920940 PASS; main merge `8342b57e`: run 48205475199 PASS |
+| delete-merged-topic-branch.yml | `.github/workflows/delete-merged-topic-branch.yml` | file present; enabled state not exposed | Main merge `8342b57e`: run 48205475168 PASS; Deleted 0 / preserved 125 |
+| dependency-review.yml | `.github/workflows/dependency-review.yml` | file present; enabled state not exposed | PR #223 exact head `395613ca`: run 48204920941 PASS |
+| link-check.yml | `.github/workflows/link-check.yml` | file present; enabled state not exposed | PR #223 exact head `395613ca`: run 48204920930 PASS; main merge `8342b57e`: run 48205475114 PASS |
+| pages.yml | `.github/workflows/pages.yml` | file present; enabled state not exposed | Main merge `8342b57e`: run 48205475148 PASS; deployed environment URL `https://kian-irani.github.io/trader-apk-project/`; browser-level reachability not independently verified |
 | phase-preview-release.yml | `.github/workflows/phase-preview-release.yml` | file present; enabled state not exposed | Native Wellness preview `v0.7.0-preview.2`: run 47782662244 PASS |
 | release.yml | `.github/workflows/release.yml` | file present; enabled state not exposed | Manual production-release workflow; per-workflow history not exposed |
 | room-schema-record.yml | `.github/workflows/room-schema-record.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
 | screenshot-baseline-commit.yml | `.github/workflows/screenshot-baseline-commit.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
 | screenshot-record.yml | `.github/workflows/screenshot-record.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
-| web-validation.yml | `.github/workflows/web-validation.yml` | file present; enabled state not exposed | PR #223 exact head `f3f0f50b`: run 48204206682 PASS; Legacy web/Android asset mirror synchronized |
+| web-validation.yml | `.github/workflows/web-validation.yml` | file present; enabled state not exposed | PR #223 exact head `395613ca`: run 48204920964 PASS; main merge `8342b57e`: run 48205475281 PASS |
 
 ## Root and top-level file map
 - `.github` (dir)
@@ -464,9 +464,9 @@ PR #65 patch review: its cleanup trigger/unique-diff checks and validator guards
 ## Post-snapshot issue inventory
 | Issue | Labels | Milestone | Decision |
 |---:|---|---|---|
-| [#222](https://github.com/kian-irani/trader-apk-project/issues/222) | documentation, github_actions | none | Keep; Phase 0 tracking issue, closed by PR #223 |
+| [#222](https://github.com/kian-irani/trader-apk-project/issues/222) | documentation, github_actions | none | Closed automatically by merged PR #223 on 2026-12-09 |
 | [#224](https://github.com/kian-irani/trader-apk-project/issues/224) | dependencies | none | Keep open; tracks seven remaining Dependabot PR refreshes |
-Issue #4 received the existing `enhancement` label after the baseline snapshot. All 13 current open issues have at least one existing label; no milestone is assigned because milestone creation is owner-only in this integration.
+Issue #4 received the existing `enhancement` label after the baseline snapshot. Current open state: 7 PRs and 12 issues; all 12 open issues have at least one label, and all open PRs link to Issue #224. No milestone is assigned because milestone creation is owner-only in this integration.
 
 
 ## Additional legacy Dependabot policy branch
@@ -479,3 +479,26 @@ Issue #4 received the existing `enhancement` label after the baseline snapshot. 
 - Head: `f3f0f50bf1bc097e550d018bfd5cb0ef73ae309c` — all six required workflow runs passed: CI `48204206737`, CodeQL `48204206705`, Documentation link check `48204206715`, Dependency Review `48204206702`, Web PWA Validation `48204206682`, Export artwork `48204206697`.
 - CI job `147964012227` passed Room schema preflight, Native privacy/runtime/quality guards and `./gradlew --no-daemon -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug`; Gradle reported BUILD SUCCESSFUL in 3m 15s. Roborazzi finalization completed successfully.
 - CI subjobs Documentation sync guard `147964011809` and Legacy JS regression/workflow lint `147964012140` passed. This is exact-head validation; it does not claim physical-device QA.
+
+
+## Post-merge reconciliation — 2026-12-09
+| Item | Verified state | Decision |
+|---|---|---|
+| PR #223 | Merged squash as `8342b57e420c55077088baf0f1cccffacd81d55b`; exact source branch head `395613ca72262a626d9d5619fe30a369885559de`; Issue #222 closed | Record final branch SHA; branch deletion is owner-only because no delete-ref action is available |
+| Issue #222 | Closed automatically by PR #223 | Complete |
+| Issue #224 | Open, label `dependencies`; seven open Dependabot PRs linked | Keep open until all seven updates are refreshed and validated |
+| Current open state | 7 PRs, 12 issues, 125 branches | All open issues labelled; no milestones assigned (owner-only) |
+| Main tree | 431 entries, 333 blobs, 98 directories; largest file 879,708 bytes; no file over 1 MiB | `docs/REPO_MAP.md` refreshed |
+| Branch cleanup | Run `48205475168`: `Deleted 0; preserved 125` | Safe; no branch was deleted |
+| Pages | Run `48205475148` succeeded and created deployment for main SHA `8342b57e`; environment URL reported | Owner should confirm public browser access and set repository homepage |
+| Workflow configuration | All 14 workflow files have explicit permissions and concurrency groups | Keep; per-workflow last-10 history and security alert state require owner UI verification |
+
+### Final branch tips and owner-side deletion
+| Branch | Final tip SHA | Decision |
+|---|---|---|
+| `chore/phase0-repository-sync` | `395613ca72262a626d9d5619fe30a369885559de` | Fully merged through PR #223; safe to delete after this SHA is recorded (connector has no delete-ref action) |
+| `maintenance/branch-hygiene-automation` | `e0e4cbfa131b218d9de8ee07ea253e64d81c3cc6` | Unique cleanup behavior is superseded by PR #184/current main; safe to delete after SHA record, but requires owner UI |
+| `chore/disable-dependabot-automation` | `0a62809a0d67155c60f7ba17eebd6de961c38c07` | Preserve: unique policy change deleting Dependabot config; PR #202 closed unmerged pending owner decision |
+| `maintenance/branch-hygiene-automation` and `chore/phase0-repository-sync` are the only branches identified as safe-to-delete in this snapshot; do not delete the policy or incompatible toolchain branches. |
+
+PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `48204920915`, CodeQL `48204920940`, link check `48204920930`, dependency review `48204920941`, Web validation `48204920964`, artwork `48204920878` all PASS. CI subjobs docs-sync `147966396106` and legacy/workflow lint `147966395809` PASS. Main post-merge CI `48205475176`, CodeQL `48205475199`, docs links `48205475114`, Web validation `48205475281`, Pages `48205475148` and cleanup `48205475168` all PASS.
