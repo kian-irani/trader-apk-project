@@ -50,19 +50,21 @@
 ## Owner-only actions
 - Physical Samsung Galaxy A53 QA: MT5 notification permissions/consent/revoke, real notifications, backup SAF restore, Health Connect, alarms/Doze/reboot, RTL/font scale/TalkBack and performance.
 - GitHub Administration: verify/enable main ruleset and required checks; connector cannot safely alter branch protection settings.
+- Repository profile: set description, homepage and topics from `docs/REPOSITORY_PROFILE.md` in Settings → General; connector cannot update repository metadata.
+- GitHub Pages: verify Settings → Pages uses GitHub Actions and confirm the public deployment URL; current deployment could not be verified.
 - GitHub Security: verify Dependency Graph, Dependabot alerts/security updates, CodeQL alert state, secret scanning and push protection in Settings → Code security and analysis; alert endpoints are unavailable to this integration.
 - GitHub Issues: create NATIVE-10..15, UX and DOCS/PHASE 0 milestones and attach all active issues; milestone creation is unavailable to this integration.
 - GitHub Actions: inspect the last 10 runs for each of the 14 workflows in the Actions UI; the integration only exposes the latest 100 repository-wide runs, not a reliable per-workflow history.
 - Social preview upload and any production signing secrets remain owner-controlled; no signing secret is to be committed.
 
 ## Known issues
-- Branch comparison and last-commit dates are incomplete; branch cleanup workflow may have acted before SHA-recording guard is merged.
-- Dependabot PR compatibility and current alert state are unverified.
-- Pages deployment status and GitHub security alert state are unverified.
+- Baseline branch comparisons and dates are complete for all 127 branches; PR #223's SHA-recording cleanup guard is pending merge. The previous main cleanup run deleted zero branches.
+- Seven remaining Dependabot PRs are stale (40–104 commits behind) and tracked by Issue #224; they must be refreshed and tested on exact current-main heads before merge.
+- Pages deployment and GitHub security alert/secret-scanning settings remain owner-verification items.
 - Native physical-device QA remains open; CI is not device QA.
 
 ## Session log
-- 2026-12-09 — Merged PR #221; created Issues #222/#224 and PR #223; linked all seven remaining Dependabot PRs to #224; inventoried 127 branches, PRs, issues, tags, releases, 14 workflows and 417 tree entries; populated all branch compare/date rows; compared all 11 open Dependabot PRs; closed incompatible PRs #79/#85/#87/#88 with their branch SHAs preserved; added SHA-gated cleanup, CODEOWNERS, PR checklist and docs-sync CI guard; main post-merge CI/CodeQL/docs/safe-cleanup passed; next: validate PR #223 exact head.
+- 2026-12-09 — Merged PR #221; created Issues #222/#224 and PR #223; linked all seven remaining Dependabot PRs to #224; inventoried 127 branches, PRs, issues, tags, releases and 14 workflows; populated all branch compare/date rows and refreshed REPO_MAP to 431 tree entries/333 blobs; compared all 11 open Dependabot PRs; closed incompatible PRs #79/#85/#87/#88 with their branch SHAs preserved; added SHA-gated cleanup, CODEOWNERS, PR checklist and docs-sync CI guard; main post-merge CI/CodeQL/docs/safe-cleanup passed; next: validate PR #223 exact head.
 
 ## خلاصه اجرایی
 
