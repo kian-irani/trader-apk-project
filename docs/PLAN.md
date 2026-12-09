@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main `b8b6656c07a8b77368e2861fe35473abfa1f787f` پس از ادغام PR #244 است. PR #242 و #244 تست‌های breakeven، رویداد خارج از ترتیب و انتخاب صریح پوزیشن Hedging را پوشش می‌دهند؛ تمام بررسی‌های exact-head هر دو PR موفق شدند. CI و CodeQL پس از ادغام #244 روی main در حال اجرا هستند.
+> آخرین بازبینی: 2026-12-09؛ main `b8b6656c07a8b77368e2861fe35473abfa1f787f` پس از ادغام PR #244 است. PR #242 و #244 تست‌های breakeven، رویداد خارج از ترتیب و انتخاب صریح پوزیشن Hedging را پوشش می‌دهند؛ تمام بررسی‌های exact-head هر دو PR موفق شدند. CI، CodeQL و safe cleanup پس از ادغام #244 روی main همگی موفق شدند (runها `48285424071`، `48285424121` و `48285424077`).
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
