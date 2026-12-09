@@ -314,7 +314,7 @@ Current `VERSION=1.0-dev` and default Gradle `versionName=1.0-dev`; the four tag
 | build.yml | `.github/workflows/build.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
 | ci.yml | `.github/workflows/ci.yml` | file present; enabled state not exposed | PR #223 run 48204920915 PASS; PR #80 run 48205767292 PASS; main `02ddb492`: run 48206784958 PASS (Android tests/lint/Debug assembly/Room/Roborazzi) |
 | codeql.yml | `.github/workflows/codeql.yml` | file present; enabled state not exposed | PR #223 run 48204920940 PASS; PR #80 run 48205767187 PASS; main `02ddb492`: run 48206785099 PASS |
-| delete-merged-topic-branch.yml | `.github/workflows/delete-merged-topic-branch.yml` | file present; enabled state not exposed | Main `8342b57e`: run 48205475168 PASS (0 deleted/125 preserved); main `02ddb492`: run 48206784999 FAILURE on 404 for branch removed during inventory; 0 deletions. 404 skip fix is pending in PR #226 |
+| delete-merged-topic-branch.yml | `.github/workflows/delete-merged-topic-branch.yml` | file present; enabled state not exposed | Main `200951bb8`: cleanup run `48255645436` PASS (`Deleted 0; preserved 126`); HTTP 404 race fix merged in PR #226 |
 | dependency-review.yml | `.github/workflows/dependency-review.yml` | file present; enabled state not exposed | PR #223 run 48204920941 PASS; PR #80 run 48205767384 PASS |
 | link-check.yml | `.github/workflows/link-check.yml` | file present; enabled state not exposed | PR #223 run 48204920930 PASS; PR #80 run 48205767220 PASS; latest main link run 48205475114 PASS |
 | pages.yml | `.github/workflows/pages.yml` | file present; enabled state not exposed | Main `02ddb492`: run 48206784899 PASS; deployed environment URL `https://kian-irani.github.io/trader-apk-project/`; browser-level reachability not independently verified |
@@ -425,12 +425,12 @@ All 11 open PRs were compared against current main. Each is one commit ahead and
 |---:|---|---:|---:|---:|---:|---|
 | #88 | `a757a774555d76004afca26c4b71ce760fe262dc` | 1 | 104 | 1 | 2 | Keep open; Kotlin 2.5 toolchain compatibility review required |
 | #87 | `f4fb5bcde9390331b212fd19f3a2ebf7294ab05b` | 1 | 104 | 1 | 2 | Keep open; AGP 9.5 compatibility review required |
-| #86 | `194e47a9d57222ac4c17d265249a9908d10e6c3a` | 1 | 99 | 1 | 2 | Keep open; evaluate Robolectric update on current main |
+| #86 | `194e47a9d57222ac4c17d265249a9908d10e6c3a` | 1 | 99 | 1 | 2 | Closed stale; superseded by PR #231; original SHA preserved |
 | #85 | `9d934bd181cd0b420ab59a40b79a7f58f1d1b5e8` | 1 | 104 | 4 | 101 | Keep open; Gradle 9.9 wrapper/toolchain change is high impact |
-| #84 | `9d5a1ef30ccdec68baad79d63868d9eb0a573a53` | 1 | 40 | 5 | 10 | Keep open; refresh workflow update and validate action compatibility |
-| #83 | `753f642526d37956a4938e98d89b2256802a66bb` | 1 | 40 | 2 | 4 | Keep open; refresh workflow update and validate action compatibility |
-| #82 | `deaa00bd46bf1b58e1aff714772e8af5a4db2d62` | 1 | 104 | 1 | 2 | Keep open; refresh workflow update and validate action compatibility |
-| #81 | `b225716f7ffe3167bfd567fa77e0b75cb70333b0` | 1 | 40 | 8 | 16 | Keep open; inspect all setup-java references before update |
+| #84 | `c84616201e89eae683c1df34ee3e1ff879ddbf93` | 1 | 0 | 5 | 10 | Merged as `ef45908a0aafff318ce946ed1de1302ac31b9376`; exact-head checks passed |
+| #83 | `753f642526d37956a4938e98d89b2256802a66bb` | 1 | 40 | 2 | 4 | Closed stale; superseded by PR #229; original SHA preserved |
+| #82 | `deaa00bd46bf1b58e1aff714772e8af5a4db2d62` | 1 | 104 | 1 | 2 | Closed stale; superseded by PR #228; original SHA preserved |
+| #81 | `b225716f7ffe3167bfd567fa77e0b75cb70333b0` | 1 | 40 | 8 | 16 | Closed stale; superseded by PR #230; original SHA preserved |
 | #80 | `12aecf2efa248284e02eea455970eae569a2904f` | 1 | 104 | 4 | 8 | Keep open; refresh workflow update and validate action compatibility |
 | #79 | `0d66f457f15af29f9828cdc683444c14289d2cd2` | 1 | 104 | 1 | 2 | Keep open; Navigation Compose 2.10.2 compatibility review required |
 | #78 | `cbac6a1d9eba06d78fc19fd612dfddbbafbac3ef` | 1 | 104 | 1 | 2 | Closed as superseded by PR #227; original SHA preserved; branch auto-cleaned after closure |
@@ -466,7 +466,7 @@ PR #65 patch review: its cleanup trigger/unique-diff checks and validator guards
 |---:|---|---|---|
 | [#222](https://github.com/kian-irani/trader-apk-project/issues/222) | documentation, github_actions | none | Closed automatically by merged PR #223 on 2026-12-09 |
 | [#224](https://github.com/kian-irani/trader-apk-project/issues/224) | dependencies | none | Keep open; tracks six remaining Dependabot PR refreshes |
-| [#225](https://github.com/kian-irani/trader-apk-project/issues/225) | documentation, github_actions | none | Keep open until PR #226 merges and the next main cleanup run passes; then close |
+| [#225](https://github.com/kian-irani/trader-apk-project/issues/225) | documentation, github_actions | none | Closed completed after PR #226 merge and main cleanup run `48255645436` passed |
 Issue #4 received the existing `enhancement` label after the baseline snapshot. Current open state: 7 PRs and 13 issues; all 13 open issues have at least one label. Six dependency PRs link to #224; PR #226 tracks Issue #225. No milestone is assigned because milestone creation is owner-only in this integration.
 
 
@@ -488,7 +488,7 @@ Issue #4 received the existing `enhancement` label after the baseline snapshot. 
 | PR #223 | Merged squash as `8342b57e420c55077088baf0f1cccffacd81d55b`; exact source branch head `395613ca72262a626d9d5619fe30a369885559de`; Issue #222 closed | Record final branch SHA; branch deletion is owner-only because no delete-ref action is available |
 | Issue #222 | Closed automatically by PR #223 | Complete |
 | Issue #224 | Open, label `dependencies`; six open Dependabot PRs linked | Keep open until all six updates are refreshed and validated |
-| Current open state | 7 PRs (#226, #227, #81–#84, #86), 13 issues, 125 branches | All open issues labelled; no milestones assigned (owner-only) |
+| Current open state | 5 PRs (#228–#232), 12 issues, 127 branches | All open issues labelled; no milestones assigned (owner-only) |
 | Main tree | 431 entries, 333 blobs, 98 directories; largest file 879,708 bytes; no file over 1 MiB | `docs/REPO_MAP.md` refreshed |
 | Branch cleanup | Run `48205475168`: `Deleted 0; preserved 125` | Safe; no branch was deleted |
 | Pages | Run `48205475148` succeeded and created deployment for main SHA `8342b57e`; environment URL reported | Owner should confirm public browser access and set repository homepage |
@@ -533,7 +533,7 @@ PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `482
 ## PR #227 — refreshed GitHub Script action update
 | Item | Verified state | Decision |
 |---|---|---|
-| PR #227 | Open; branch `chore/deps-github-script-v9-refresh`; head `a29ab5f98aa17bb6b3f1e54234a792c3dbdfeada`; one-line update on current main | Keep pending exact-head CI and CodeQL |
+| PR #227 | Closed intermediate refresh; head `a29ab5f98aa17bb6b3f1e54234a792c3dbdfeada` | Superseded by PR #232 after PR #226 merged; SHA retained |
 | PR #78 | Closed; old head `cbac6a1d9eba06d78fc19fd612dfddbbafbac3ef` | Superseded by PR #227; old branch auto-cleaned after closure |
 | Issue #224 | Updated scope: #81–#84, #86 and #227; PR #80 merged, #78 superseded | Keep open until dependency updates are reconciled |
 | PR #227 current checks | CI `48254477568` pending; CodeQL `48254477526` pending; Docs `48254477461`, Dependency Review `48254477519`, Artwork `48254477511` passed | No merge before all required checks pass |
