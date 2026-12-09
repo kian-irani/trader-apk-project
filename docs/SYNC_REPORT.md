@@ -138,9 +138,9 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `ux/ux-00-screenshot-baselines-main` | `e2ce1f99a0cd45688b0b356c7bee6816e2985843` | 2026-12-07T17:00:26Z; diverged, ahead 15/behind 96; 11 files (+65/-17); preserve pending review |
 | `ux/ux-01-compact-spacing-contract-20261208` | `531113895be7f384cf2e1f68ae254a73998d059e` | 2026-12-08T14:29:31Z; diverged, ahead 1/behind 26; 1 files (+2/-1); preserve pending review |
 | `ux/ux-01-semantic-design-system` | `4c10eb9c4f3aeb068d5d1dc6303fe5d997eeb819` | 2026-12-07T16:51:12Z; diverged, ahead 12/behind 97; 10 files (+53/-16); preserve pending review |
-| `ux/ux-01-semantic-design-system-current` | `b3d58ec3e66cc2175fc81156db6dec335782001b` | 2026-12-07T16:54:03Z; diverged, ahead 14/behind 94; 10 files (+62/-17); preserve pending PR/unique-content review |
-| `ux/ux-01-semantic-spacing-normalization-20261208` | `378ca8b53a0da6057067a18b10a0946da5d5b53c` | 2026-12-08T14:25:06Z; diverged, ahead 9/behind 27; 8 files (+32/-31); preserve pending PR/unique-content review |
-| `ux/ux-01-spacing-token-contract-20261208` | `2170f3ae49b60e35e6e75d6ea2e27e4b26f4924a` | 2026-12-08T14:20:15Z; diverged, ahead 1/behind 27; 1 files (+25/-0); preserve pending PR/unique-content review |
+| `ux/ux-01-semantic-design-system-current` | `b3d58ec3e66cc2175fc81156db6dec335782001b` | 2026-12-07T16:54:03Z; diverged, ahead 14/behind 96; 10 files (+62/-17); preserve pending review |
+| `ux/ux-01-semantic-spacing-normalization-20261208` | `378ca8b53a0da6057067a18b10a0946da5d5b53c` | 2026-12-08T14:25:06Z; diverged, ahead 9/behind 29; 8 files (+32/-31); preserve pending review |
+| `ux/ux-01-spacing-token-contract-20261208` | `2170f3ae49b60e35e6e75d6ea2e27e4b26f4924a` | 2026-12-08T14:20:15Z; diverged, ahead 1/behind 29; 1 files (+25/-0); preserve pending review |
 | `work/native15-preview-release-hardening-20261208` | `491e16db893d9c06008bdfe96a7a818ebd4d27a2` | 2026-12-08T11:11:44Z; diverged, ahead 6/behind 42; 8 files (+263/-64); preserve pending PR/unique-content review |
 | `work/native-health-connect-provenance` | `afa9fd4d323cbf435c43fd2d6b96061a50077ab8` | 2026-12-08T16:45:07Z; diverged, ahead 15/behind 18; 9 files (+1301/-13); preserve pending PR/unique-content review |
 | `work/native-health-connect-schema-v6` | `31d2138a7e387f9961692b102373a7184baf2159` | 2026-12-08T16:36:47Z; diverged, ahead 13/behind 18; 9 files (+1290/-8); preserve pending PR/unique-content review |
