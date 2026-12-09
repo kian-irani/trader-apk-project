@@ -96,6 +96,123 @@
 - هر PR یک concern، ترجیحاً کمتر از ۳۰۰ خط تغییر؛ مستندات رفتار/Scope در همان PR به‌روزرسانی شوند.
 - معیار پایان هر زیرمرحله: تست‌های مرتبط و همه Required Checks روی exact head سبز؛ سپس squash merge و بررسی CI روی main.
 
+
+## 4A. ریزتسک‌های اجرایی و وابستگی‌ها (مرجع اجباری اجرا)
+
+> این بخش عمداً از عنوان‌های کلی به کارهای کوچک قابل تحویل شکسته شده است. هر ریزتسک باید در PR، commit، test و status قابل ردیابی باشد. «بررسی شد» بدون فایل/شاهد و «کار می‌کند» بدون تست، Done نیست.
+
+### P0 — Legacy audit و آماده‌سازی fixture
+- [ ] **SCOPE-02.1 — استخراج و inventory آرشیو**: my-project.zip را در محیط قابل دسترسی استخراج کن؛ نام، مسیر، اندازه و SHA-256 همه فایل‌ها را ثبت کن؛ فایل‌های تکراری و نسخه‌های متفاوت را مشخص کن. اگر دسترسی باینری ممکن نشد، Blocked بماند و حدس جایگزین نشود.
+- [ ] **SCOPE-02.2 — ممیزی HTML مستقل**: هشت مقصد Today/Checklist/Journal/Rules/Positions/Reports/Analytics/Routine Builder را با ورودی، خروجی، storage key و رفتار خطا در LEGACY-WEBVIEW-ANALYSIS.md ثبت کن.
+- [ ] **SCOPE-02.3 — ممیزی MT5 Legacy**: MtListener.java، mt.js و tests/mt.js را خط‌به‌خط بخوان؛ grammar هر پیام، event kind، queue، dedupe، ordering، ticket extraction و assertion تست را ثبت کن.
+- [ ] **SCOPE-02.4 — ممیزی Alarm/Activity**: Alarms.java و MainActivity.java را برای trigger، permission، reboot، exact alarm، notification channel و bridge lifecycle بررسی کن؛ فقط semantics لازم را به Native map کن.
+- [ ] **SCOPE-02.5 — ساخت ماتریس LEG-01..LEG-16**: هر قابلیت را به کلاس Native واقعی، تست موجود، gap و تصمیم Out-of-scope وصل کن؛ از برچسب «موجود» بدون مسیر سورس و تست خودداری کن.
+- [ ] **SCOPE-02.6 — fixtureهای ناشناس**: account/server/ticket/نام کاربر و timestampها را ساختگی کن؛ حداقل یک fixture برای هر grammar و یک fixture malformed بساز؛ متن خام اعلان در fixture production/log ذخیره نشود.
+- [ ] **SCOPE-02.7 — baseline regression**: تست‌های Legacy را به Given/When/Then تبدیل کن؛ خروجی مورد انتظار را پیش از تغییر parser Native تثبیت کن.
+
+### P1 — MT5 parser، مدل و تطبیق
+- [ ] **MT5-01.1 — grammar inventory**: همه قالب‌های پیام را دسته‌بندی کن: ORDER added/modified/canceled/expired، MARKET، LIMIT، STOP، STOP_LIMIT، DEAL، POSITION modified، SL/TP update و malformed.
+- [ ] **MT5-01.2 — normalization**: فاصله، case، اعداد، جداکننده اعشار، نماد suffix/prefix و متن چندخطی را normalize کن؛ متن اصلی فقط در حافظه parser بماند.
+- [ ] **MT5-01.3 — order operation parser**: Added/Modified/Canceled/Expired را استخراج کن؛ رویداد ناشناخته به UNKNOWN/Pending برود.
+- [ ] **MT5-01.4 — order type parser**: Market/Limit/Stop/Stop Limit و Buy/Sell را جداگانه استخراج کن؛ type و side مستقل باشند.
+- [ ] **MT5-01.5 — price semantics**: entry price، trigger price، execution price و deal price را جدا کن؛ برای Market بدون قیمت معتبر مقدار جعلی نساز.
+- [ ] **MT5-01.6 — ticket extraction**: order/deal/position ticket را مستقل نگاشت کن؛ ticket به String بماند تا overflow یا leading-zero از بین نرود.
+- [ ] **MT5-01.7 — account/server identity**: account alias، login حساس و server را جدا نگه دار؛ شناسه حساس در UI/log mask شود؛ matching فقط با identity معتبر انجام شود.
+- [ ] **MT5-01.8 — position-modified parser**: قالب old -> new را برای SL و TP جدا parse کن؛ تغییر هم‌زمان هر دو حد و تغییر یک حد با حفظ دیگری تست شود.
+- [ ] **MT5-01.9 — null/zero semantics**: سه حالت Unspecified، Set(value) و Remove(0 صریح) را مدل کن؛ فیلد غایب در پیام به‌اشتباه صفر تلقی نشود.
+- [ ] **MT5-01.10 — volume/deal semantics**: حجم deal، حجم اولیه و حجم باقی‌مانده را جدا کن؛ partial close به close کامل تبدیل نشود.
+- [ ] **MT5-02.1 — typed event model**: event typeهای مستقل OrderAdded/Modified/Canceled/Expired، DealExecuted و PositionModified تعریف کن؛ parser مستقیماً Room/Journal را تغییر ندهد.
+- [ ] **MT5-02.2 — parse diagnostics**: reason code برای UnsupportedFormat/MissingTicket/ConflictingFields/InvalidNumber بساز؛ فقط فیلد ساختاریافته و digest ذخیره شود.
+- [ ] **MT5-02.3 — parser unit matrix**: هر event type در حالت کامل، ناقص، چندخطی، case متفاوت، عدد نامعتبر و متن اضافی تست شود.
+- [ ] **MT5-03.1 — مدل lifecycle**: order/deal/position را entity مفهومی مستقل نگه دار؛ یک ticket مشترک برای هر سه نوع استفاده نکن.
+- [ ] **MT5-03.2 — identity guard**: account/server mismatch، symbol mismatch و side mismatch را رد کن؛ نبود identity یا ticket را auto-match نکن.
+- [ ] **MT5-03.3 — exact ticket matching**: ticket + account/server معتبر را اولویت قطعی قرار بده؛ چند حساب/سرور candidate فقط Review.
+- [ ] **MT5-03.4 — fallback matching policy**: symbol/side/volume/time فقط برای candidate list باشند، نه auto-apply؛ confidence score مجوز تغییر خودکار ژورنال نیست.
+- [ ] **MT5-03.5 — idempotency**: fingerprint ساختاریافته و unique constraint/transaction را بررسی کن؛ duplicate یک event نباید دو معامله یا دو history بسازد.
+- [ ] **MT5-03.6 — out-of-order replay**: event قبل از open deal، cancel پس از modified و position update قبل از deal را Pending نگه دار و پس از رسیدن مرجع دوباره resolve کن.
+- [ ] **MT5-04.1 — Initial/Current fields**: SL/TP اولیه و فعلی را مستقل مدل کن؛ R و risk-at-entry فقط از مقادیر اولیه محاسبه شوند.
+- [ ] **MT5-04.2 — change history**: هر تغییر شامل before/after، event time، ticket، source event و review state باشد؛ history append-only باشد.
+- [ ] **MT5-04.3 — review proposal**: تغییر پیشنهادی را قبل/بعد و معامله هدف نشان بده؛ تأیید/رد/ویرایش صریح کاربر الزامی است.
+- [ ] **MT5-04.4 — journal transaction**: تأیید، اعمال تغییر و علامت‌گذاری event در transaction اتمیک باشد؛ Crash یا دوبار کلیک باعث دوبار اعمال نشود.
+- [ ] **MT5-04.5 — partial close**: حجم بسته‌شده و باقی‌مانده و چند deal خروجی را ثبت کن؛ مجموع حجم خروج از حجم اولیه بیشتر نشود.
+- [ ] **MT5-04.6 — initial-risk regression**: تغییر چندباره SL، حذف SL، جابه‌جایی به BE و partial close نباید R اولیه/ریسک اولیه را بازنویسی کند.
+- [ ] **MT5-05.1 — Room impact audit**: پیش از migration، مدل فعلی و backup codec را بررسی کن؛ اگر مدل کافی است schema تغییر نده.
+- [ ] **MT5-05.2 — Room migration (conditional)**: فقط در صورت نیاز schema را افزایش بده؛ migration، schema snapshot، old DB fixture، data-preservation و backup round-trip اضافه کن.
+- [ ] **MT5-05.3 — inbox UI**: نوع رویداد، status، ticket ماسک‌شده، account alias، candidate و علت ambiguity را نشان بده؛ raw text ذخیره/نمایش نشود.
+- [ ] **MT5-05.4 — lifecycle/device tests**: opt-in دوگانه، grant/revoke، process death، reboot، reconnect، queue full و notification grouping را تست کن.
+- [ ] **MT5-05.5 — privacy audit**: Logcat، crash report، Room، backup، UI و test artifacts را برای raw notification text/login بررسی کن.
+
+### P2 — Planner templates و generator
+- [ ] **PLAN-01.1 — input model**: wake/sleep، timezone، active/rest days، workout days، template type و duration را با validation تعریف کن.
+- [ ] **PLAN-01.2 — trading settings model**: symbol، broker server timezone، market timezone، session windows، news blocks و chart timepoints را از کاربر بگیر؛ timezone بازار و GMT بروکر را یکی فرض نکن.
+- [ ] **PLAN-01.3 — fixed commitments**: personal events، appointments و work/family blocks را non-movable constraint مدل کن.
+- [ ] **PLAN-01.4 — activity provenance**: هر planner item دارای source=template/recurring/manual/personal و generation batch ID باشد.
+- [ ] **PLAN-02.1 — template catalog**: قالب Trading Day، No-Trade Day، Pre-market، Practice/Backtest، Post-market، Rest Day و Personal Day را versioned تعریف کن.
+- [ ] **PLAN-02.2 — activity catalog**: بیداری، آب/صبحانه، ورزش/ریکاوری، مطالعه، تمرین چارت، اخبار، Pre-market، پنجره لندن/آمریکا، ژورنال، خانواده، تفریح و خواب را با duration/flexibility تعریف کن.
+- [ ] **PLAN-02.3 — editable templates**: زمان و مدت block قابل تغییر باشد؛ ویرایش کاربر نسخه پیش‌فرض داخلی را mutate نکند.
+- [ ] **PLAN-02.4 — weekday variants**: تعطیلی بازار، آخر هفته، روز بدون ترید، روز تمرین و روز استراحت خروجی متفاوت داشته باشند.
+- [ ] **PLAN-03.1 — deterministic generator**: ورودی و template version یکسان خروجی یکسان بدهد؛ وابسته به اینترنت/AI/market feed نباشد.
+- [ ] **PLAN-03.2 — scheduling constraints**: خواب، تعهد ثابت، زمان خانواده و recovery بر بلوک‌های انعطاف‌پذیر اولویت داشته باشند.
+- [ ] **PLAN-03.3 — conflict detection**: overlap، خارج از wake/sleep، duration نامعتبر و insufficient rest تشخیص داده شود؛ conflict بی‌صدا resolve نشود.
+- [ ] **PLAN-03.4 — preview/edit**: شروع/پایان، دلیل جابه‌جایی و conflict نشان داده شود؛ کاربر پیش از apply بتواند اصلاح کند.
+- [ ] **PLAN-03.5 — atomic apply**: ذخیره batch transaction باشد؛ Cancel/Back هیچ تغییری در Planner موجود ندهد.
+- [ ] **PLAN-04.1 — safe regeneration**: فقط آیتم‌های template-generated آینده و untouched قابل جایگزینی باشند.
+- [ ] **PLAN-04.2 — preserve manual/history**: Completed، skipped، historical، manually edited و personal events بدون تأیید حذف/ویرایش نشوند.
+- [ ] **PLAN-04.3 — diff preview**: Added/Changed/Unchanged/Protected/Conflict پیش از ذخیره فهرست شوند.
+- [ ] **PLAN-04.4 — duplicate prevention**: generation batch ID و stable key مانع تولید تکراری برای همان تاریخ/template شوند.
+- [ ] **PLAN-05.1 — timezone/DST**: DST لندن/نیویورک، تهران ثابت، نیمه‌شب، ساعت مبهم/ناموجود و تغییر timezone دستگاه تست شود.
+- [ ] **PLAN-05.2 — reminders**: یادآور با item ID پایدار ساخته شود؛ reschedule/cancel duplicate ایجاد نکند.
+- [ ] **PLAN-05.3 — data tests**: حفظ Planner و recurring items در upgrade، backup/restore و regeneration ثابت شود.
+
+### P3 — Welcome / Onboarding / Settings
+- [ ] **ONB-01.1 — Welcome screen**: معرفی Life & Trading Assistant، هدف Life Planner، ماژول‌های مکمل و Offline-first.
+- [ ] **ONB-01.2 — module tour**: Today، Planner، Journal، Reports، MT5 opt-in و Health Connect read-only را کوتاه و قابل Skip معرفی کن.
+- [ ] **ONB-02.1 — profile step**: نام نمایشی اختیاری، locale، timezone و first-day-of-week.
+- [ ] **ONB-02.2 — daily routine step**: wake/sleep، روزهای فعال، workout/rest و زمان خانواده.
+- [ ] **ONB-02.3 — trading step**: نمادها، broker label، server timezone، session windows و risk preferences؛ contract size/balance حدس زده نشود.
+- [ ] **ONB-02.4 — template selection**: قالب معاملاتی/غیرمعاملاتی/تمرین/استراحت؛ گزینه فعلاً بدون قالب.
+- [ ] **ONB-02.5 — navigation state**: Back/Next/Skip/Resume و process recreation؛ خروج از onboarding پاسخ‌های قبلی را پاک نکند.
+- [ ] **ONB-03.1 — generated preview**: برنامه و تعارض‌ها نمایش داده شود؛ پیش از Confirm هیچ داده‌ای نوشته نشود.
+- [ ] **ONB-03.2 — optional permissions**: Notification/MT5/Health Connect بعد از rationale و on-use؛ ردکردن مانع Life Planner نشود.
+- [ ] **SET-01.1 — settings taxonomy**: General، Language/Time، Appearance، Daily Plan، Trading، Risk، Reminders، MT5، Health، Modules، Backup، Privacy.
+- [ ] **SET-01.2 — typed settings**: مدل strongly typed و DataStore keys با default امن؛ مقدار ناشناخته/مالی auto-populate نشود.
+- [ ] **SET-01.3 — single source of truth**: Onboarding و Settings یک Repository/validation واحد استفاده کنند.
+- [ ] **SET-01.4 — reset semantics**: reset preferences، reset template و clear user data جدا باشند؛ پاک‌سازی داده تأیید مستقل بخواهد.
+- [ ] **SET-02.1 — module dependencies**: dependency graph و disabled navigation تست شود؛ غیرفعال‌سازی ماژول داده را حذف نکند.
+- [ ] **SET-03.1 — permission center**: status واقعی، rationale، open Android Settings، refresh onResume و revoke handling.
+- [ ] **SET-03.2 — permission denial**: denied/permanently denied/revoked و fallback بدون permission تست شود.
+
+### P4 — UI/UX، تست و تحویل
+- [ ] **UX-15.1 — screen inventory**: routeها و subrouteها، duplicate header/tab و مسیر dead-end ثبت شود.
+- [ ] **UX-15.2 — design system coverage**: typography، spacing، colors، cards، forms، dialogs، chips و empty states در همه صفحات.
+- [ ] **UX-15.3 — navigation audit**: bottom/nested navigation، system Back و deep link داخلی بدون loop.
+- [ ] **UX-16.1 — state matrix**: Loading/Empty/Error/Disabled/Permission denied/No data/Success برای هر screen.
+- [ ] **QA-15.1 — domain tests**: parser، matcher، planner generator، conflict resolver و risk math.
+- [ ] **QA-15.2 — repository/database tests**: transaction، duplicate، migration، backup/restore و preservation.
+- [ ] **QA-15.3 — Compose tests**: onboarding back/skip، preview confirm/cancel، settings save/reset، MT5 review/apply/reject و planner regeneration.
+- [ ] **QA-15.4 — localization/accessibility**: fa/en، RTL/LTR، mixed numbers، font scale 1.0/1.3/1.8/2.0، TalkBack، focus order و touch target.
+- [ ] **QA-15.5 — build gates**: Android Debug + Room schema، lint، unit/Compose tests، CodeQL، Dependency Review، docs sync/link/artwork روی exact head.
+- [ ] **QA-16.1 — APK provenance**: source SHA، workflow run، artifact ID، SHA-256 و unsigned/debug status ثبت شود.
+- [ ] **QA-17.1 — owner device test**: نصب تازه و upgrade روی Galaxy A53؛ MT5 real notification، permission revoke/regrant، Health Connect، backup restore، reminders reboot/Doze، RTL/TalkBack و performance.
+- [ ] **QA-17.2 — issue closure**: نقص دستگاهی با مدل گوشی، Android version، steps، expected/actual و log redacted ثبت شود؛ تا رفع، RC blocked.
+
+### ترتیب PR و قواعد merge
+1. SCOPE-02/03 و سند Legacy audit؛ هیچ Runtime تغییر نکند.
+2. MT5 parser/model tests؛ سپس matcher/review/history؛ migration فقط در صورت ضرورت.
+3. Planner data/template catalog؛ سپس generator/preview؛ سپس safe regeneration/reminders.
+4. Welcome/onboarding flow؛ سپس typed Settings/Permission Center.
+5. UI polish و accessibility regression؛ سپس APK handoff و device acceptance.
+6. هر PR فقط یک concern و مالکیت فایل مشخص؛ PRهای هم‌زمان حق تغییر فایل مشترک یا Room schema/DI/Navigation مشترک را ندارند.
+7. هر merge باید PLAN، FEATURES، STATUS و Changelog را با وضعیت واقعی همان merge همگام کند.
+
+### Definition of Done برای هر ریزتسک
+- تغییر سورس، commit/PR و test قابل اشاره دارد.
+- تست مثبت، منفی و regression مرتبط دارد.
+- داده قبلی/شخصی/تکمیل‌شده بدون رضایت کاربر حذف نمی‌شود.
+- وضعیت Integrated/Partial/Planned دقیق است.
+- exact-head CI سبز و post-merge main CI بررسی شده است.
+- اگر Device QA لازم است، task همچنان Needs-User باقی می‌ماند.
+
 ## 5. سوابق و تسک‌های اولویت‌دار قبلی
 
 - [x] **UX-10 — Trading reports summary cards (PR #264)**: کارت‌های خلاصه به گزارش معاملاتی افزوده شدند؛ تست Compose با semantic tags و scroll-to-node اصلاح شد؛ Android CI و CodeQL روی exact head PASS.
