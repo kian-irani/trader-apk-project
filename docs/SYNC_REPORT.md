@@ -466,7 +466,7 @@ PR #65 patch review: its cleanup trigger/unique-diff checks and validator guards
 |---:|---|---|---|
 | [#222](https://github.com/kian-irani/trader-apk-project/issues/222) | documentation, github_actions | none | Closed automatically by merged PR #223 on 2026-12-09 |
 | [#224](https://github.com/kian-irani/trader-apk-project/issues/224) | dependencies | none | Keep open; tracks seven remaining Dependabot PR refreshes |
-Issue #4 received the existing `enhancement` label after the baseline snapshot. Current open state: 6 PRs and 12 issues; all 12 open issues have at least one label, and all open PRs link to Issue #224. No milestone is assigned because milestone creation is owner-only in this integration.
+Issue #4 received the existing `enhancement` label after the baseline snapshot. Current open state: 7 PRs and 13 issues; all 13 open issues have at least one label. Six dependency PRs link to #224; PR #226 tracks Issue #225. No milestone is assigned because milestone creation is owner-only in this integration.
 
 
 ## Additional legacy Dependabot policy branch
@@ -487,7 +487,7 @@ Issue #4 received the existing `enhancement` label after the baseline snapshot. 
 | PR #223 | Merged squash as `8342b57e420c55077088baf0f1cccffacd81d55b`; exact source branch head `395613ca72262a626d9d5619fe30a369885559de`; Issue #222 closed | Record final branch SHA; branch deletion is owner-only because no delete-ref action is available |
 | Issue #222 | Closed automatically by PR #223 | Complete |
 | Issue #224 | Open, label `dependencies`; seven open Dependabot PRs linked | Keep open until all seven updates are refreshed and validated |
-| Current open state | 6 PRs, 12 issues, 125 branches | All open issues labelled; no milestones assigned (owner-only) |
+| Current open state | 7 PRs, 13 issues, 125 branches | All open issues labelled; no milestones assigned (owner-only) |
 | Main tree | 431 entries, 333 blobs, 98 directories; largest file 879,708 bytes; no file over 1 MiB | `docs/REPO_MAP.md` refreshed |
 | Branch cleanup | Run `48205475168`: `Deleted 0; preserved 125` | Safe; no branch was deleted |
 | Pages | Run `48205475148` succeeded and created deployment for main SHA `8342b57e`; environment URL reported | Owner should confirm public browser access and set repository homepage |
@@ -514,5 +514,10 @@ PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `482
 
 ## Post-PR #80 cleanup race
 - Main push run `48206784999` failed because the Dependabot `setup-python` branch was automatically removed after PR #80 merged, between branch inventory and compare. The log shows no branch was deleted by the workflow.
-- PR #225 adds a `404` catch that logs and skips an already-removed branch, plus a validator regression guard. Do not treat the failed run as a branch deletion or data loss.
+- PR #226 adds a `404` catch that logs and skips an already-removed branch, plus a validator regression guard. Do not treat the failed run as a branch deletion or data loss.
 - PR #80 final head SHA `542d8200300a8d635094e32f7ac8c195eb275c50` is recorded; its branch was auto-deleted after merge. Remaining open dependency PRs are #78, #81, #82, #83, #84 and #86.
+
+
+## Follow-up PR #226
+- PR #226 links to Issue #225 and adds a guarded skip for HTTP 404 when a branch disappears after inventory, plus a validator regression assertion.
+- Issue #225 remains open until the next main-push cleanup workflow succeeds. The failed run `48206784999` deleted zero branches.
