@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main: `2715d91f0e31c2e4d009d5e61cae7f62fa3c246d`. PR #288 و #289 با موفقیت ادغام شدند؛ PR #289 پس از ۹ بررسی exact-head موفق شامل Android CI و CodeQL ادغام شد.
+> آخرین بازبینی: 2026-12-10؛ وضعیت مخزن پس از همگام‌سازی اسناد بررسی شد. محدوده مصوب جدید در بخش ۴ ثبت شده و تا زمان پیاده‌سازی، قابلیت‌های آن Planned محسوب می‌شوند.
 > مرجع وضعیت و موانع انتشار: [STATUS.md](STATUS.md)؛ معیارهای خروج فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md).
 
 ## 0. وضعیت اجرایی جاری
@@ -38,17 +38,65 @@
 | حوزه | وضعیت | توضیح |
 |---|---|---|
 | NATIVE-01/02/04 | Implemented | تصمیم Native، Kotlin/Compose، Domain، Room/DataStore/Repository و Toolchain پایه در main |
-| NATIVE-03 + UX-02/03 | Integrated; module dependency mismatch fixed in #248; acceptance open | onboarding، Settings، module registry و Permission Center؛ Settings/DataStore/Onboarding/Navigation tests pass؛ denied/revoked، resume و Device QA باز |
-| NATIVE-05/06/07/08 | Integrated; module independence fixed in #248; acceptance open | Today/Planner/Calendar/Checklist، Life/Wellness/Personal، Health Connect؛ Today test #246 و Registry tests #248 pass؛ end-to-end/timezone/DST/lifecycle/device QA باز |
+| NATIVE-03 + UX-02/03 | Base integrated; full onboarding/settings completion planned | هسته Onboarding، Settings، module registry و Permission Center موجود است؛ معرفی چندمرحله‌ای، پروفایل اولیه، تنظیمات کامل و تولید برنامه از اطلاعات شروع هنوز باید تکمیل و آزمون شوند |
+| NATIVE-05/06/07/08 | Core integrated; automatic template planner planned | Today/Planner/Calendar/Checklist، Life/Wellness/Personal و Health Connect موجودند؛ کاتالوگ قالب‌های آماده و موتور تولید/بازتنظیم خودکار برنامه هنوز پیاده‌سازی نشده است |
 | NATIVE-09 + UX-05 | Core integrated; acceptance open | ژورنال دستی، validation و گزارش‌های پایه موجود؛ محاسبات/ارز/حساب/UX نهایی باز |
-| NATIVE-10 | Implemented; physical QA open | MT5 listener، consent دوگانه، bounded Room inbox و review/import؛ close ambiguity/breakeven/order/stale/hedged regressions در #237/#242/#244 |
+| NATIVE-10 | Capture/review integrated; parser and matching parity incomplete | Listener، رضایت دوگانه، inbox و واردسازی تأییدشده موجودند؛ استخراج کامل operation/order type، تغییرات SL/TP و تطبیق ticket محور خودکار هنوز پیاده‌سازی نشده‌اند |
 | NATIVE-11 | Implemented; physical QA open | encrypted Room/DataStore backup، SAF و crash recovery؛ پذیرش واقعی دستگاه باز |
 | NATIVE-12 | Integrated; correctness/UX open | گزارش‌های Trading/Life/Wellness/Finance ادغام شده‌اند؛ صحت و edge caseها باز |
 | NATIVE-13 + UX-00…07 | Partial | PR #256 توکن‌های spacing را در دو صفحه مهاجرت داد؛ PR #257 آزمون 1.3x Today/Trading و PR #258 assert صریح RTL را افزودند؛ PR #259 رضایت دو مرحله‌ای MT5 را regression-test کرد؛ migration تمام screenها، localization، TalkBack و performance/device QA باز |
 | NATIVE-14 | Runtime boundary complete; final audit open | WebView Activity/JS bridge از Runtime حذف شده؛ dependency/artifact و device smoke باز |
 | NATIVE-15 | Blocked | RC کامل تا عبور از تمام کیفیت‌سنجی‌ها و Device QA مجاز نیست |
 
-## 4. تسک‌های اولویت‌دار
+## 4. برنامه مصوب تکمیل محصول — 2026-12-10
+
+این محدوده با تأیید مالک محصول فعال شده است. ترتیب زیر مبنای اجراست؛ هر ردیف به PR کوچک و مستقل شکسته می‌شود و هیچ قابلیت Planned نباید در FEATURES به‌عنوان تحویل‌شده معرفی شود.
+
+### P0 — تثبیت مبنا و حفظ قابلیت‌های نسخه اولیه
+- [x] **SCOPE-01 — ثبت محدوده مصوب در اسناد مرجع**: PLAN، MASTER_ROADMAP، FEATURES، CHANGELOG و راهنماهای مرتبط باید یک تعریف واحد از MT5، برنامه‌ریز، Onboarding و Settings داشته باشند.
+- [ ] **SCOPE-02 — ماتریس تطبیق Legacy با Native**: رفتارهای MtListener.java، mt.js، tests/mt.js، Alarms.java، MainActivity.java و بخش‌های کاربردی index.html را به قابلیت‌های Native نگاشت کن؛ موارد موجود، ناقص، حذف‌شده و خارج از Scope را جدا کن. کد WebView/JavaScript به APK برنمی‌گردد.
+- [ ] **SCOPE-03 — استخراج fixtureهای امن**: نمونه‌های اعلان و سناریوهای نسخه اولیه را با شناسه‌های ساختگی/ماسک‌شده به تست‌های Kotlin منتقل کن؛ متن خام یا شماره حساب واقعی در سورس، Log یا Artifact قرار نگیرد.
+
+### P1 — موتور MT5: تشخیص، تطبیق و به‌روزرسانی امن
+- [ ] **MT5-01 — Parser رویدادهای Order**: added/modified/canceled/expired و جهت Buy/Sell را استخراج کن؛ نوع سفارش را به MARKET، LIMIT، STOP و STOP_LIMIT تفکیک کن؛ قیمت Market را با قیمت Pending اشتباه نگیر.
+- [ ] **MT5-02 — Parser تغییر پوزیشن و SL/TP**: قالب old -> new را برای SL و TP بخوان؛ مقدار ناموجود را از صفر صریح تفکیک کن؛ صفر به معنی حذف حد است، نه «داده موجود نیست».
+- [ ] **MT5-03 — مدل رویداد ساختاریافته**: operation، order type، order/deal/position ticket، account/server identity، symbol، side، volume، price و تغییرات قبل/بعد را با nullableهای روشن مدل کن؛ داده ناموجود را حدس نزن.
+- [ ] **MT5-04 — تطبیق قطعی و idempotent**: اولویت تطبیق بر اساس server/account و ticketهای معتبر باشد؛ symbol/side/volume/time فقط guard تکمیلی باشند. duplicate و out-of-order بی‌اثر یا Pending شوند؛ چند کاندیدای ممکن هرگز خودکار انتخاب نشوند.
+- [ ] **MT5-05 — به‌روزرسانی ژورنال با بازبینی کاربر**: SL/TP فعلی را از مقادیر اولیه جدا نگه دار؛ تاریخچه تغییرات و زمان رویداد حفظ شود؛ تغییر تشخیص‌داده‌شده ابتدا Preview/Review شود و فقط با تأیید کاربر به رکورد ژورنال اعمال شود.
+- [ ] **MT5-06 — برابری رفتار با موتور اولیه**: dedupe، ترتیب‌بندی دسته‌ای/تک‌به‌تک، pending order، خروج قبل از ورود، تغییر چندباره SL/TP، خروج جزئی و محاسبه R بر پایه حد اولیه را با تست‌های مصنوعی ارزیابی و به‌صورت امن منتقل کن. هر موردی که مدل فعلی پشتیبانی نمی‌کند تا تکمیل تست‌ها Pending بماند.
+- [ ] **MT5-07 — تست رگرسیون و حریم خصوصی**: سناریوهای LiteFinance موجود در بسته مرجع را با داده ساختگی بازسازی کن؛ تست parser، repository، ambiguity، duplicate، out-of-order، حذف SL/TP، account mismatch و عدم ذخیره متن خام را اضافه کن.
+- [ ] **MT5-08 — پذیرش روی دستگاه**: grant/revoke هر دو Gate، restart/reconnect، اعلان واقعی MT5، اعلان گروهی و privacy/log review روی Galaxy A53؛ این مورد Needs-User است.
+
+### P2 — برنامه‌ریز خودکار و قالب‌های آماده
+- [ ] **PLAN-01 — مدل تنظیمات برنامه‌ریز**: زمان بیداری/خواب، منطقه زمانی، روزهای فعال، نوع روز (معاملاتی/غیرمعاملاتی/تمرین/استراحت)، نمادها، پنجره‌های بازار، Pre-market و Post-market را به تنظیمات پایدار و قابل ویرایش وصل کن.
+- [ ] **PLAN-02 — کاتالوگ قالب‌های داخلی**: قالب روز معاملاتی، روز بدون معامله، تمرین/Backtest، تعطیل و استراحت را با بلوک‌های آماده ورزش، آماده‌سازی بازار، پنجره‌های معاملاتی، مرور اخبار، ژورنال، مطالعه، خانواده و استراحت بساز.
+- [ ] **PLAN-03 — تولید برنامه با Preview**: از تنظیمات و قالب انتخاب‌شده، برنامه روزانه/هفتگی پیشنهادی تولید کن؛ تداخل‌ها، زمان‌های نامعتبر و محدودیت‌های زمانی را نمایش بده؛ قبل از ذخیره، امکان ویرایش و تأیید بده.
+- [ ] **PLAN-04 — بازتنظیم ایمن**: تغییر ساعت خواب، پنجره بازار یا روز تمرین فقط فعالیت‌های آینده و تولیدشده را بازتنظیم کند؛ سوابق انجام‌شده، رویدادهای شخصی و تغییرات دستی بدون اجازه حذف یا جابه‌جا نشوند.
+- [ ] **PLAN-05 — زمان و تست**: timezone/DST، مرز روز، نیمه‌شب، تعطیلات، تعارض، تکرار، و حفظ داده در تولید مجدد را تست کن؛ یادآور هرگز به‌معنی انجام فعالیت ثبت نشود.
+
+### P3 — Onboarding کامل و Settings مرجع
+- [ ] **ONB-01 — Welcome و معرفی محصول**: صفحه خوشامد حرفه‌ای، معرفی Life Planner/Trading Journal/MT5 اختیاری، توضیح Local-first و مسیر شروع؛ فارسی و انگلیسی، RTL/LTR و قابل عبور.
+- [ ] **ONB-02 — راه‌اندازی هدایت‌شده**: پروفایل پایه، ساعت خواب/بیداری، روزهای فعال، تمرین، بازارها، نمادها، timezone و انتخاب قالب را مرحله‌ای دریافت کن؛ امکان ردکردن بخش اختیاری و ادامه بدون مجوز وجود داشته باشد.
+- [ ] **ONB-03 — Preview برنامه اولیه**: خروجی PLAN-03 را پیش از پایان راه‌اندازی نمایش بده؛ کاربر بتواند ویرایش، تأیید یا بعداً از Settings اصلاح کند.
+- [ ] **SET-01 — گروه‌بندی Settings**: عمومی/زبان/زمان، ظاهر، برنامه روزانه، ترید، ریسک، اعلان‌ها، MT5، سلامت، ماژول‌ها، پشتیبان‌گیری و حریم خصوصی؛ فقط گزینه‌های واقعاً پیاده‌شده فعال باشند.
+- [ ] **SET-02 — منبع حقیقت تنظیمات**: تنظیمات Typed و پایدار باشند؛ Onboarding و Settings از یک Repository/مدل استفاده کنند؛ reset و تغییر ماژول داده کاربر را پاک نکند.
+- [ ] **SET-03 — Permission Center**: وضعیت واقعی دسترسی‌ها، دلیل، اقدام on-use و مسیر لغو را نشان بده؛ مجوز جدید بدون تأیید مالک اضافه نشود.
+
+### P4 — تکمیل UI/UX و پذیرش
+- [ ] **UX-15 — بازبینی تمام جریان‌ها**: Welcome، Onboarding، Today، Planner، Trading، MT5 Inbox، Reports و Settings را با Design System مشترک یکپارچه کن؛ header/tab تکراری و ورودی‌های بی‌دلیل دستی حذف شوند.
+- [ ] **UX-16 — حالت‌های کامل صفحه**: Empty/Loading/Error/Disabled/Permission denied/No data و راهنمای شروع برای هر ماژول؛ هیچ کنترل نمایشی یا بی‌عملکرد باقی نماند.
+- [ ] **QA-15 — تست خودکار**: unit/domain/repository/Compose regression برای جریان‌های جدید، فارسی/انگلیسی، RTL/LTR، Font Scale، TalkBack semantics و حفظ داده.
+- [ ] **QA-16 — نسخه آزمایشی**: پس از سبزشدن Checkهای exact-head و CI روی main، Debug APK unsigned از CI برای نصب مالک آماده شود؛ ساخت APK ادعای Device QA یا Release نیست.
+- [ ] **QA-17 — پذیرش فیزیکی**: نصب/ارتقا و سناریوهای واقعی روی Galaxy A53 توسط مالک؛ نتیجه و ایرادها قبل از RC ثبت شوند.
+
+### قواعد تغییر داده و معماری برای این محدوده
+- تا حد امکان از مدل‌ها و Repositoryهای فعلی استفاده کن؛ برای هر Room change، snapshot تولیدشده، migration، data-preservation test، backup codec version bump و backward-compatible restore test اجباری است.
+- ترجیحات و قالب‌های قابل تنظیم کاربر در ذخیره‌سازی محلی بمانند؛ هیچ Backend، INTERNET، Analytics، حساب آنلاین یا Cloud SDK اضافه نشود.
+- MT5 فقط‌خواندنی است: هیچ سفارش یا پوزیشنی باز/بسته/ویرایش نمی‌شود؛ import ژورنال فقط پس از Review و تأیید کاربر انجام می‌شود.
+- هر PR یک concern، ترجیحاً کمتر از ۳۰۰ خط تغییر؛ مستندات رفتار/Scope در همان PR به‌روزرسانی شوند.
+- معیار پایان هر زیرمرحله: تست‌های مرتبط و همه Required Checks روی exact head سبز؛ سپس squash merge و بررسی CI روی main.
+
+## 5. سوابق و تسک‌های اولویت‌دار قبلی
 
 - [x] **UX-10 — Trading reports summary cards (PR #264)**: کارت‌های خلاصه به گزارش معاملاتی افزوده شدند؛ تست Compose با semantic tags و scroll-to-node اصلاح شد؛ Android CI و CodeQL روی exact head PASS.
 - [x] **UX-11 — Shared design system adoption (PR #267–#270)**: Personal، Life، Wellness، Today و گزارش‌های زندگی/مالی به SectionHeader، MetricCard، EmptyState و StatusChip مشترک منتقل شدند؛ تست‌های regression مربوطه افزوده شدند.
@@ -58,7 +106,7 @@
 
 - [x] **DOC-02 — Post-PR #252 repository state and exact branch inventory**: STATUS/PLAN/Roadmap/Changelog/SYNC_REPORT synced; safe cleanup deleted only exact merged branches #250/#251 and preserved 73 refs.
 
-## 4. تسک‌های اولویت‌دار
+## 6. بک‌لاگ فنی و پذیرش‌های باز
 
 - [x] **QA-02 — Screen-level module independence regression (PR #251)**: Sleep/Habits در Life، Study و Fitness در Wellness بدون Planner بررسی شدند؛ empty state نیز پوشش داده شد. Exact-head checks PASS؛ post-merge Android CI `48305625324` و CodeQL `48305625258` نیز PASS شدند.
 
