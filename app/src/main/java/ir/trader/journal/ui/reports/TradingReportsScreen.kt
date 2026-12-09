@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.TradeAnalytics
 import ir.trader.journal.ui.trading.formatTradePercent
@@ -57,11 +58,10 @@ fun TradingReportsScreen(
     ) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                Text("گزارش عملکرد معاملات", style = MaterialTheme.typography.headlineSmall)
-                Text(
-                    "هر حساب و ارز در گروه مستقل گزارش می‌شود؛ حساب یا ارز نامشخص جدا می‌ماند و هیچ تبدیل یا جمع بین‌ارزی انجام نمی‌شود.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                TraderSectionHeader(
+                    title = "گزارش عملکرد معاملات",
+                    subtitle = "هر حساب و ارز در گروه مستقل گزارش می‌شود؛ حساب یا ارز نامشخص جدا می‌ماند و هیچ تبدیل یا جمع بین‌ارزی انجام نمی‌شود.",
+                    modifier = Modifier.testTag("trading_reports_header"),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     ReportPeriod.entries.forEach { option ->

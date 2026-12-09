@@ -44,6 +44,7 @@ class TradingReportsScreenTest {
             }
         }
 
+        compose.onNodeWithTag("trading_reports_header").assertIsDisplayed()
         compose.onNodeWithText("گزارش عملکرد معاملات").fetchSemanticsNode()
         compose.onNodeWithTag("report_overview_closed").assertTextContains("2")
         compose.onNodeWithTag("report_overview_scored").assertTextContains("2")
