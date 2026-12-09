@@ -46,9 +46,14 @@ def milestone_ids(text: str) -> set[str]:
         found.update(re.findall(r"UX-\d{2}", first))
     return found
 
-en_ids, fa_ids, status_ids = milestone_ids(readme), milestone_ids(readme_fa), set(
-    re.findall(r"\b(?:NATIVE-\d+(?:\.\d+)?|UX-\d{2})\b", status)
-)
+def all_milestone_ids(text: str) -> set[str]:
+    found = set(re.findall(r"\b(?:NATIVE-\d+(?:\.\d+)?|UX-\d{2})\b", text))
+    for match in re.finditer(r"UX-(\d{2})\s*[.…]{1,3}\s*UX-(\d{2})", text):
+        start, end = int(match.group(1)), int(match.group(2))
+        found.update(f"UX-{n:02d}" for n in range(start, end + 1))
+    return found
+
+en_ids, fa_ids, status_ids = milestone_ids(readme), milestone_ids(readme_fa), all_milestone_ids(status)
 if en_ids != fa_ids:
     errors.append(f"README milestone tables differ: en-only={sorted(en_ids-fa_ids)}, fa-only={sorted(fa_ids-en_ids)}")
 missing = (en_ids | fa_ids) - status_ids
