@@ -85,3 +85,25 @@
 ## مرجع وضعیت
 
 برای آخرین شواهد CI، PR، محدودیت‌ها و Device QA به [STATUS.md](STATUS.md) مراجعه کنید. تسک‌های باز در [PLAN.md](PLAN.md) و ترتیب فازها در [MASTER_ROADMAP.md](MASTER_ROADMAP.md) قرار دارند.
+
+## Approved product-completion scope — detailed backlog
+
+| شناسه | قابلیت | وضعیت واقعی | وابستگی/معیار |
+|---|---|---|---|
+| SCOPE-02.1–02.7 | استخراج ZIP، تحلیل Legacy، ماتریس و fixture ناشناس | Partial / ZIP direct extraction blocked in this session | docs/LEGACY-WEBVIEW-ANALYSIS.md؛ fixtureها فقط synthetic |
+| MT5-01.1–01.10 | Grammar، operation/type، ticket، identity، position old/new، null/zero و volume | Planned | Parser unit matrix؛ بدون raw text persistence |
+| MT5-02.1–02.3 | Typed event model و parse diagnostics | Planned | Parser مستقل از Room و Journal |
+| MT5-03.1–03.6 | Lifecycle, identity guards, exact ticket matching, idempotency, replay | Planned | ambiguity هرگز auto-apply نمی‌شود |
+| MT5-04.1–04.6 | Initial/Current SL/TP، history، review، atomic apply، partial close | Planned | R و risk-at-entry از Initial values |
+| MT5-05.1–05.5 | Schema/backup impact، inbox UI، device/privacy QA | Planned / Needs-User for physical QA | Migration فقط در صورت نیاز |
+| PLAN-01.1–01.4 | ورودی‌ها، timezone/session، fixed commitments و provenance | Planned | Local-first؛ هیچ مقدار مالی حدس زده نشود |
+| PLAN-02.1–02.4 | کاتالوگ قالب‌ها و بلوک‌های قابل ویرایش | Planned | Trading/No-trade/Practice/Rest/Personal |
+| PLAN-03.1–03.5 | Generator، constraints، conflict، preview و atomic apply | Planned | خروجی deterministic و تأیید کاربر |
+| PLAN-04.1–04.4 | Safe regeneration، حفظ تاریخچه و diff preview | Planned | فقط generated future untouched |
+| PLAN-05.1–05.3 | DST، reminder identity و data preservation | Planned | Unit + repository + device tests |
+| ONB-01.1–ONB-03.2 | Welcome، tour، setup، resume/skip، preview و optional permissions | Planned | مجوزها مانع Life Planner نیستند |
+| SET-01.1–SET-03.2 | taxonomy، typed settings، single source، reset و Permission Center | Planned | DataStore source of truth؛ عدم پاک‌سازی ضمنی |
+| UX-15.1–UX-16.1 | route inventory، design coverage، navigation و state matrix | Planned | تمام صفحه‌ها و stateها |
+| QA-15.1–QA-17.2 | تست‌های دامنه/DB/Compose/accessibility/CI و Galaxy A53 | Planned / Needs-User | Debug APK unsigned فقط برای تست |
+
+جزئیات کامل در PLAN.md بخش 4A و تحلیل رفتار نسخه قبلی در LEGACY-WEBVIEW-ANALYSIS.md است.
