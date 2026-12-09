@@ -1,110 +1,207 @@
 # تحلیل مرجع WebView قدیمی — مبنای تطبیق Native
 
-> تاریخ بررسی: 2026-12-10  
-> وضعیت: تحلیل مستقیم فایل مستقل index.html (72,939 bytes) و خلاصه بررسی قبلی بسته اولیه. استخراج مستقیم فایل باینری my-project.zip از Library در این نشست در دسترس قرار نگرفت؛ بنابراین محتوای Java/JS داخل ZIP تا بازبینی مستقیم آرشیو «تأیید نهایی» نیست.  
-> تصمیم معماری قطعی: این سند فقط مرجع رفتار و طراحی تست است. هیچ WebView، JavaScript Bridge، HTML، PWA یا کد Legacy به Android Runtime برنمی‌گردد.
+> تاریخ بازبینی مستقیم آرشیو: 2026-12-10  
+> منبع: `my-project.zip`، اندازه 524,957 بایت، 35 ورودی آرشیو. فایل‌های Java، JavaScript، تست‌ها، Manifest و سه تصویر داخل آرشیو مستقیماً استخراج و بررسی شدند.  
+> محدودیت شواهد تصویری: تصاویر `today.png`، `mt5.png` و `journal.png` اسکرین‌شات رابط برنامه‌اند؛ هیچ تصویر مستقلی از اعلان MT5 در ZIP وجود ندارد. بااین‌حال، توضیح ابتدای `tests/mt.js` می‌گوید رشته‌های اعلان تست از اعلان‌های واقعی گوشی مالک گرفته شده و شماره حساب جایگزین شده است. بنابراین رشته‌های متنی fixture شاهد مستقیم موجودند؛ تطبیق تصویری با عکس اعلان‌ها هنوز قابل تأیید نیست.  
+> تصمیم معماری: این سند مرجع استخراج رفتار و تست است. WebView، JavaScript Bridge، HTML و PWA به Runtime Native برنمی‌گردند.
 
-## 1. منابع و سطح اطمینان
+## 1. فایل‌های مستقیماً بررسی‌شده
 
-| منبع | وضعیت بررسی | کاربرد |
+| فایل | اندازه تقریبی در ZIP | نتیجه بررسی |
+|---|---:|---|
+| `app/src/main/java/ir/trader/journal/MtListener.java` | 2,958 B | فیلتر Package، استخراج متن اعلان، صف SharedPreferences و Deduplication |
+| `app/src/main/assets/mt.js` | 6,836 B | Regex parser، state machine سفارش/پوزیشن، matching و محاسبه R |
+| `tests/mt.js` | 3,546 B | fixtureهای متنی MT5 و regressionهای batch/order/partial close |
+| `app/src/main/assets/index.html` | 79,547 B | هشت مقصد اصلی، تنظیمات، ژورنال، برنامه‌ریز و bridge calls |
+| `MainActivity.java` | 6,774 B | WebView، JavaScript bridge، file picker، notification access |
+| `Alarms.java` | 3,427 B | یادآور هفتگی در Asia/Tehran و reschedule |
+| `AndroidManifest.xml` | — | permissionها و receiverهای نسخه قدیمی |
+| `docs/today.png`, `docs/mt5.png`, `docs/journal.png` | — | تصاویر رابط قدیمی، نه تصویر خام اعلان |
+
+## 2. شناسایی اعلان در MtListener.java
+
+ترتیب واقعی دریافت:
+
+1. در `onNotificationPosted` یا هنگام `onListenerConnected`، اعلان به `handle` داده می‌شود؛ هنگام اتصال، اعلان‌های فعال نیز دوباره پیمایش می‌شوند.
+2. نام package به lowercase تبدیل می‌شود؛ هر نامی که شامل `metaquotes` یا `metatrader` باشد پذیرفته می‌شود. این یک substring check است، نه allowlist دقیق package.
+3. اعلان‌های Group Summary رد می‌شوند.
+4. متن ابتدا از `Notification.EXTRA_BIG_TEXT` و در صورت نبود از `Notification.EXTRA_TEXT` خوانده می‌شود؛ مسیرهای دیگر مانند `EXTRA_TEXT_LINES` در این کد پوشش داده نشده‌اند.
+5. متن باید با الگوی `^\s*'\d+'\s*:.*` شروع شود. این Regex فقط شکل سرآیند حساب را کنترل می‌کند؛ تشخیص رویداد واقعی را به `mt.js` می‌سپارد.
+6. عنوان اعلان به‌عنوان server/title و زمان اعلان یا post time ذخیره می‌شود.
+7. صف `q` در SharedPreferences نگهداری و به 500 مورد محدود می‌شود.
+8. اعلان تکراری وقتی متن دقیقاً برابر باشد و اختلاف زمان کمتر از 60 ثانیه باشد رد می‌شود.
+9. اگر متن شامل `deal #` و `profit:` باشد، یادآور «معامله بسته شد» نمایش داده می‌شود.
+
+**محدودیت‌های مهم Listener قدیمی**
+- متن خام اعلان، شامل شماره کامل حساب، در SharedPreferences ذخیره می‌شود؛ این رفتار نباید منتقل شود.
+- صف مصرف/acknowledge نمی‌شود؛ `Native.pending()` کل صف را برمی‌گرداند و UI هر 5 ثانیه آن را دوباره پردازش می‌کند. dedupe سمت JS جلوی ثبت مجدد را می‌گیرد، اما هزینه پردازش تکراری باقی است.
+- package filter دقیق نیست و channel/source identity یا notification key در رکورد ذخیره نمی‌شود.
+- خطاها با `catch (Exception ignored)` پنهان می‌شوند؛ تشخیص علت شکست دشوار است.
+- این Listener رضایت دومرحله‌ای Native فعلی را ندارد؛ فقط Notification Access سیستم را بررسی می‌کرد.
+- Deduplication بر اساس متن و پنجره زمانی می‌تواند دو رویداد مشروع با متن یکسان را نیز یکی فرض کند.
+
+## 3. Grammar واقعی mt.js
+
+همه پیام‌ها ابتدا باید سرآیند `'ACCOUNT' :` داشته باشند؛ سپس whitespace نرمال می‌شود.
+
+### 3.1 Order
+الگوی پشتیبانی‌شده:
+- Operation: `added`, `canceled`, `cancelled`, `modified`, `expired`
+- Ticket سفارش: `order #...`
+- Side: `buy` یا `sell`
+- Type: خالی برای Market یا یکی از `limit`, `stop`, `stop limit`
+- Volume و Symbol
+- Price: `market` یا عدد
+- SL/TP اختیاری
+
+نمونه شکل پیام:
+```text
+'ACCOUNT': added order #123 sell 0.02 BTCUSD at market sl: 43877.70 tp: 41452.12
+'ACCOUNT': added order #124 sell limit 0.02 BTCUSD at 43042.03 sl: 43984.83 tp: 41477.83
+'ACCOUNT': canceled order #124 sell limit 0.02 BTCUSD at 43042.03
+```
+
+### 3.2 Deal
+الگو:
+- `deal #TICKET buy|sell VOLUME SYMBOL at PRICE done`
+- Profit و Currency اختیاری‌اند.
+- `based on order #...` اختیاری است.
+
+در state machine قدیمی، نبودن profit به‌عنوان entry و وجود profit (حتی صفر) به‌عنوان exit تفسیر می‌شود. این heuristic باید در Native با event semantics و تأیید کاربر محافظه‌کارانه بازطراحی شود.
+
+### 3.3 Position Modified
+الگو:
+```text
+'ACCOUNT': position sell 0.02 BTCUSD modified: sl: 43877.70, tp: 40822.16 -> sl: 43560.57, tp: 40822.16
+```
+موتور old/new SL/TP را استخراج می‌کند؛ ترتیب و وجود هر دو فیلد باید در تست‌ها پوشش داده شود.
+
+## 4. State machine و رفتارهای آزموده‌شده در tests/mt.js
+
+- eventها در batch بر اساس دقیقه، rank رویداد و timestamp مرتب می‌شوند؛ Added Order پیش از Deal، سپس Position Modified و خروج پردازش می‌شود.
+- dedupe با `seen` انجام می‌شود؛ فهرست تا 3,000 signature نگهداری می‌شود.
+- سفارش‌ها با account suffix چهاررقمی و ticket در `ord/pend` نگهداری می‌شوند.
+- ورود Deal، سفارش pending مرتبط را حذف و پوزیشن باز می‌سازد.
+- Position Modified با account suffix، server title، symbol، side، volume و old SL/TP جست‌وجو می‌شود.
+- خروج Deal با جهت مخالف و symbol جست‌وجو می‌شود؛ profit sign فقط hint است و انتخاب نهایی با حجم/اولین candidate انجام می‌شود.
+- خروج جزئی از حجم پوزیشن کم می‌کند و اگر کامل بسته نشود پوزیشن باز می‌ماند.
+- R از Entry و SL اولیه محاسبه می‌شود، نه SL فعلی.
+- خروج بدون ورود در `wait` نگهداری می‌شود.
+- ورود بدون SL اولیه برای محاسبه R کامل تلقی نمی‌شود و به تکمیل دستی نیاز دارد.
+
+### Assertionهای موجود
+- 8 رشته اعلان در fixture اصلی: Added Market، Deal entry، دو Position Modified، Deal exit، Added Market، Added Sell Limit و Canceled Limit.
+- همه 8 پیام باید شناخته شوند.
+- یک batch، ورود تک‌به‌تک و batch معکوس باید یک خروجی بسته‌شده یکسان بسازند.
+- تحویل دوباره همان پیام‌ها نباید معامله جدید بسازد.
+- شماره کامل حساب نباید در state باقی بماند.
+- pending order و exit-before-entry باید در wait/pending دیده شوند.
+- late SL، دورترشدن SL، partial close و profit با جداکننده هزارگان تست شده‌اند.
+- متن غیرمرتبط باید null و قالب ناشناخته باید unknown شود.
+
+**پوشش ناقص fixtureها:** تست فعلی به‌صورت صریح همه Operationها، هر چهار Pending Type، هر دو Side برای هر نوع، Expired، Modified Order، حذف SL/TP با صفر، چند پوزیشن هم‌مشخصات، server/account collision و اصلاحات دیررس پس از پردازش batch را پوشش نمی‌دهد. وجود Regex برای یک قالب به‌تنهایی اثبات تست آن نیست.
+
+## 5. ایرادهای منطقی Legacy که نباید به Native منتقل شوند
+
+1. هویت حساب با چهار رقم آخر کوتاه می‌شود؛ دو حساب هم‌سرور با suffix یکسان ممکن است برخورد کنند.
+2. در Position Modified، اگر چند candidate مقدار old SL/TP یکسان داشته باشند، `exact[0]` اولین مورد را انتخاب می‌کند؛ ابهام الزاماً متوقف نمی‌شود.
+3. خروج با ticket پوزیشن به‌طور قطعی وصل نمی‌شود؛ symbol/side/volume و profit sign برای انتخاب استفاده می‌شوند.
+4. خروج پیش از ورود در `wait` می‌ماند؛ در کد، replay خودکار قطعی پس از رسیدن ورود دیده نمی‌شود.
+5. تغییر Position قبل از ورود می‌تواند «پوزیشن پیدا نشد» شود و رویداد برای replay ساختاریافته نگهداری نمی‌شود.
+6. تغییر Order و تغییر Position دو event جدا هستند، اما state قدیمی بخشی از اطلاعات را در `ord` و بخشی را در `open` نگه می‌دارد؛ اصلاح Order همیشه معادل تغییر پوزیشن نیست.
+7. نبود SL/TP و صفر صریح در مدل قدیمی به‌خوبی از هم تفکیک نشده‌اند؛ `num(undefined)` مقدار صفر می‌دهد.
+8. خروجی چند پوزیشن مشابه ممکن است به اولین candidate وصل شود؛ flag هشدار بعد از انتخاب، جلوی انتخاب اشتباه را نمی‌گیرد.
+9. رویدادهای دیررس پس از پردازش batch به‌صورت کامل و قطعی replay نمی‌شوند.
+10. `log` متن پیام را با شماره حساب کوتاه‌شده نگه می‌دارد؛ Listener اولیه همچنان متن خام و login کامل را در صف ذخیره کرده است.
+11. رویدادهای تکراری با یک متن در فاصله کمتر از یک دقیقه ممکن است به‌اشتباه duplicate فرض شوند.
+
+## 6. Native فعلی در مقایسه با Legacy
+
+مسیرهای بررسی‌شده در main:
+- `Mt5NotificationListenerService.kt`
+- `Mt5NotificationParser.kt`
+- `Mt5NotificationCaptureCoordinator.kt`
+- `Mt5PendingNotification.kt`
+- `Mt5NotificationImportRepository.kt`
+- `Mt5NotificationParserTest.kt`
+- `Mt5NotificationCaptureCoordinatorTest.kt`
+
+### آنچه Native فعلی دارد
+- فیلتر منبع اعلان و دو Gate مستقل Android Notification Access و رضایت داخل برنامه.
+- بررسی consent پیش از خواندن payload و بررسی مجدد پیش از persist.
+- parser محدود برای قالب عمومی `order #...` و `deal #...`.
+- validation عدد، timestamp، symbol، currency و جهت SL/TP.
+- deduplication مبتنی بر digest و notification identity.
+- ذخیره فیلدهای ساختاریافته، نه متن خام اعلان.
+- Inbox و import با اقدام صریح کاربر؛ close import به انتخاب صریح معامله نیاز دارد.
+- close import فعلی فقط full-volume را می‌پذیرد؛ partial close باید Pending بماند.
+
+### Gapهای قطعی نسبت به Grammar Legacy
+- `added/canceled/cancelled/modified/expired order` در enum/Parser Native وجود ندارد.
+- نوع Market/Limit/Stop/Stop Limit در مدل Native وجود ندارد.
+- `at market` و trigger price از execution price جدا نشده‌اند.
+- `based on order #...` به‌عنوان related order ticket مستقل استخراج نمی‌شود.
+- Position Modified با before/after SL/TP پشتیبانی نمی‌شود.
+- صفر صریح برای حذف SL/TP قابل نمایش نیست؛ Native فعلی مقادیر SL/TP غیرمثبت را رد می‌کند.
+- order/deal/position ticket در مدل واحد `referenceTicket` ادغام شده‌اند.
+- تطبیق خودکار ticket محور و replay رویدادهای وابسته پیاده‌سازی نشده است.
+- متدهای repository باید entry/exit semantics را به‌صورت صریح enforce کنند؛ صرف DEAL بودن برای تشخیص ورود کافی نیست.
+
+## 7. نقشه انتقال به Kotlin — شناسه‌های اجرایی
+
+| Legacy behavior | Native destination | ریزتسک مرجع |
 |---|---|---|
-| index.html مستقل، 72,939 bytes | متن کامل قابل خواندن؛ منطق و UI مرور شد | مرجع مستقیم قابلیت‌های روزانه، ژورنال، ریسک، پوزیشن، گزارش، تحلیل، روتین‌ساز و هشدار |
-| my-project.zip، 524,957 bytes | در Library ثبت است؛ materialize باینری مجاز نشد | نیازمند استخراج/بازبینی مستقیم برای تأیید فایل‌های Java/JS و تست‌ها |
-| گزارش بررسی قبلی ZIP در نشست قبل | نام فایل‌ها و خلاصه رفتار ثبت شده | سرنخ ممیزی مجدد، نه جایگزین سورس و fixture واقعی |
+| دریافت امن package/payload | Listener + CaptureCoordinator | MT5-05.6 تا MT5-05.8 |
+| Grammar Order operation/type | Mt5NotificationParser + typed event | MT5-01.11 تا MT5-02.3 |
+| Deal و related order ticket | typed event + lifecycle matcher | MT5-01.15، MT5-03.7 تا MT5-03.10 |
+| Position Modified old/new | change event/history | MT5-01.16، MT5-04.1 تا MT5-04.8 |
+| dedupe و out-of-order | Inbox repository + replay | MT5-03.5، MT5-03.6، MT5-05.7 |
+| خروج کامل/جزئی | Trade domain + reviewed import | MT5-01.10، MT5-04.5، MT5-04.9 |
+| Planner templates | Planner domain/Room/DataStore | PLAN-01 تا PLAN-05 |
+| Full Welcome/Settings | Onboarding/Settings Compose | ONB-01 تا SET-03 |
 
-گزارش قبلی این اجزا را نام برده است: MtListener.java، mt.js، tests/mt.js، MainActivity.java و Alarms.java. تا وقتی آرشیو مستقیم بازبینی نشده، جزئیات خط‌به‌خط یا سازگاری کامل به این فایل‌ها نسبت داده نمی‌شود.
+## 8. index.html و منطق برنامه‌ریز
 
-## 2. آنچه در index.html مستقیماً مشاهده شد
+هشت مقصد ناوبری در فایل: Today، Checklist، Journal، Rules، Positions، Reports، Advanced Analytics و Routine Builder.
 
-### 2.1 بخش‌ها و جریان‌های اصلی رابط
-فایل دارای هشت مقصد ناوبری است:
-1. امروز: ساعت، وضعیت پنجره بازار، تایم‌لاین ۲۴ ساعته، برنامه روز، چک‌لیست روزانه و درصد انجام هفتگی.
-2. چک‌لیست: آماده‌سازی بازار، پیش از ورود، مدیریت معامله، پایان روز و مرور هفتگی.
-3. ژورنال: ثبت/ویرایش/حذف معامله، نماد، جهت، حجم، ورود، SL/TP، ریسک، R برنامه‌ریزی‌شده و واقعی، احساس، ستاپ، خطا، شواهد و تصاویر قبل/بعد.
-4. قوانین: پنجره‌ها، سقف ریسک و تعداد معاملات، تایم‌پوینت‌ها و اخبار.
-5. پوزیشن: ثبت پوزیشن باز، پایش SL/TP و بستن/ثبت نتیجه در ژورنال.
-6. گزارش: اهداف، فیلتر بازه، منحنی R، خلاصه روزانه و گزارش متنی.
-7. تحلیل پیشرفته: تقویم عملکرد و برش‌های آماری بر اساس زمان/روز/پنجره/رفتار.
-8. روتین‌ساز: تنظیم بیداری/خواب، پنجره لندن و آمریکا، روزهای تمرین، کارهای شخصی، Preview برنامه روز و خروجی تقویم ICS.
+- Today: ساعت تهران، وضعیت پنجره معاملاتی، تایم‌لاین 24 ساعته، برنامه روز، چک‌لیست و پیشرفت هفتگی.
+- Checklist: پنج مرحله Pre-market، قبل از ورود، مدیریت معامله، پایان روز و مرور هفتگی.
+- Journal: CRUD معامله، سه شاهد/تأیید، احساس، ستاپ، خطا، یادداشت، تصاویر قبل/بعد، CSV و backup.
+- Rules: پنجره لندن/آمریکا، خبر، تایم‌پوینت، سقف ریسک و تعداد معاملات.
+- Positions: ثبت دستی پوزیشن، پایش SL/TP و هشدار رسیدن قیمت مرجع؛ مسیر قیمت مرجع XAUUSD از xaus.com به Native منتقل نمی‌شود.
+- Reports/Analytics: Win Rate، مجموع R، Expectancy، Profit Factor، Drawdown و breakdown زمانی/رفتاری.
+- Routine Builder: wake/sleep، روزهای تمرین، دو پنجره بازار، فعالیت‌های شخصی، Preview برنامه و خروجی ICS.
+- storage مرورگر از helper `sto` و localStorage استفاده می‌کند؛ کلیدهای مجاز Backup شامل `cfg`, `journal`, `mt`, `open`, `tp`, `nw`, `lp`, `rtc`، کلیدهای روزانه و تصاویر `im...` هستند.
 
-### 2.2 منطق برنامه‌ریز و زمان
-- منطقه زمانی برنامه در کد Asia/Tehran است و روز هفته با شروع شنبه مدل می‌شود.
-- پنجره‌های لندن و آمریکا می‌توانند با Europe/London و America/New_York به‌صورت DST-aware محاسبه شوند؛ حالت زمان ثابت نیز وجود دارد.
-- روزهای تعطیل بازار در برنامه متفاوت‌اند.
-- برنامه روز با ورودی بیداری، خواب، دو پنجره بازار، روزهای تمرین قدرتی و فعالیت‌های شخصی با قالب عنوان|روز|شروع|پایان تولید می‌شود.
-- فعالیت‌های شخصی به برنامه تولیدشده اضافه می‌شوند؛ تداخل با پنجره بازار، پیش از بیداری و آماده‌سازی خواب هشدار داده می‌شود.
-- چک‌لیست فعالیت‌های روزانه و وضعیت انجام آن‌ها ذخیره می‌شود؛ خروجی هفتگی ICS با تکرار روزها و VALARM تولید می‌شود.
-- این الگوریتم در نسخه وب به مرورگر و داده‌های محلی متکی است؛ Native باید زمان‌بندی را با java.time و timezoneهای IANA بازپیاده‌سازی کند، نه ترجمه خط‌به‌خط JS.
+### منطق زمان‌بندی
+- منطقه پایه `Asia/Tehran` و شروع هفته شنبه است.
+- لندن و نیویورک در حالت timezone-aware با `Europe/London` و `America/New_York` محاسبه می‌شوند؛ زمان ثابت نیز وجود دارد.
+- قالب روز از بیداری/خواب، روزهای تمرین، پنجره‌ها و فعالیت‌های شخصی ساخته می‌شود.
+- فعالیت شخصی به برنامه افزوده و تداخل با بازار/خواب/بیداری هشدار داده می‌شود.
+- ICS هفتگی با تکرار و VALARM تولید می‌شود.
+- Native باید با `java.time` و timezone database اندروید بازپیاده‌سازی کند؛ نه با انتقال JavaScript یا API وب.
 
-### 2.3 پنجره‌های معاملاتی و قوانین
-- پنجره‌های لندن و آمریکا، وضعیت روز تعطیل، تایم‌پوینت‌ها و هشدار پیش از خبر در UI نمایش داده می‌شوند.
-- در خارج از پنجره معتبر، پیام «ورود جدید ممنوع» نشان داده می‌شود.
-- چک‌لیست ورود شامل زمان معتبر، سطح از قبل مشخص، هم‌جهتی ساختار، تریگر، حد ضرر، محاسبه حجم، خبر، نسبت پاداش به ریسک و وضعیت ذهنی است.
-- توقف روزانه بر اساس سقف زیان درصدی و تعداد ضررها اعمال می‌شود؛ محدودیت تعداد معامله در جلسه نیز نمایش داده می‌شود.
-- تنظیمات ریسک شامل ریسک هر معامله، سقف زیان روزانه، حداکثر ضرر، تعداد معامله در جلسه، سرمایه حساب و اندازه قرارداد نمادها است. مقادیر قراردادی باید در Native فقط از کاربر دریافت شوند و حدس زده نشوند.
-- نقشه زمانی پورصمدی و تایم‌پوینت‌ها در کد به‌عنوان مرجع آموزشی/تأییدنشده معرفی شده‌اند، نه سیگنال قطعی.
+## 9. Alarms.java، MainActivity.java و Manifest قدیمی
 
-### 2.4 ژورنال، پوزیشن و گزارش
-- ژورنال شامل نمادهای XAUUSD/US30/EURUSD، Buy/Sell، حجم، قیمت‌ها، ریسک درصدی، Plan R، Result R، شواهد سه‌گانه، احساس، ستاپ، خطای معاملاتی و یادداشت است.
-- تصاویر قبل/بعد resize و به JPEG تبدیل می‌شوند و در LocalStorage نگهداری می‌شوند.
-- پوزیشن باز، SL اولیه را در فیلد جداگانه نگه می‌دارد؛ متن UI می‌گوید R باید نسبت به SL اولیه محاسبه شود و دورترکردن SL خطا محسوب می‌شود.
-- آمار شامل Win rate، مجموع R، Expectancy، Profit Factor و Drawdown است؛ گزارش بازه‌ای و تفکیک پنجره/احساس/خطا/ستاپ نیز وجود دارد.
-- Import/Export CSV و Backup/Restore JSON وجود دارد. Restore نسخه وب با تأیید کاربر، داده مرورگر را جایگزین می‌کند؛ Native باید Preview، تأیید صریح و امکان rollback داشته باشد.
-- در کد یک مسیر دریافت قیمت مرجع بیرونی برای XAUUSD دیده می‌شود. این مسیر با Native offline-first ناسازگار است و نباید منتقل شود.
+- `Alarms.java`: یادآور هفتگی در `Asia/Tehran`؛ روز 0 شنبه؛ فقط نزدیک‌ترین زمان بعدی را با یک PendingIntent زمان‌بندی می‌کند؛ اگر بیش از 15 دقیقه دیر برسد، هشدار را رد می‌کند؛ بعد از هر اجرا مورد بعدی را زمان‌بندی می‌کند.
+- `MainActivity.java`: WebView با JavaScript و DOM Storage فعال، bridge با نام `Native`، خواندن صف MT5، بررسی Notification Access، بازکردن تنظیمات سیستم، نمایش notification، ذخیره فایل و ثبت آلارم.
+- Manifest قدیمی دارای INTERNET، POST_NOTIFICATIONS، VIBRATE، RECEIVE_BOOT_COMPLETED، USE_EXACT_ALARM و SCHEDULE_EXACT_ALARM است؛ `Alarms` برای BOOT_COMPLETED و MY_PACKAGE_REPLACED ثبت شده است.
 
-### 2.5 یادآورها و محدودیت اجرای وب
-- هشدارها برای شروع/پایان پنجره لندن/آمریکا، تایم‌پوینت، خبر و فعال‌شدن سقف ضرر تعریف شده‌اند.
-- Notification، vibration و beep به APIهای مرورگر وابسته‌اند؛ کد یادآور محدودیت visibility/open بودن برنامه را بیان می‌کند.
-- Service Worker فقط در HTTP/HTTPS ثبت می‌شود؛ این رفتار PWA و خارج از Runtime Native است.
-- تقویم ICS خروجی فایل است و ورود آن به Calendar بیرونی به بررسی کاربر واگذار شده است.
+**هیچ‌یک از permissionهای ممنوع/نامتناسب Legacy الگوی انتقال نیستند.** Native همچنان بدون INTERNET و بدون USE_EXACT_ALARM می‌ماند؛ مجوز جدید بدون rationale، on-use، revoke path و تأیید مالک اضافه نمی‌شود.
 
-## 3. ماتریس انتقال رفتار به Native
-| شناسه | رفتار Legacy | مقصد Native | کار لازم | وضعیت/قاعده |
-|---|---|---|---|---|
-| LEG-01 | Today و خلاصه روز | Today Dashboard | تطبیق ترتیب فعالیت‌ها، وضعیت پنجره، اقدام بعدی و پیشرفت روز | هسته Native موجود؛ UX/QA باز |
-| LEG-02 | چک‌لیست پنج‌مرحله‌ای ترید | Trading Checklist | نگاشت checklistها، reset فقط بخش‌های روز/ورود، حفظ تاریخچه | parity audit لازم |
-| LEG-03 | ژورنال و تصاویر | Trading Journal | فیلدهای ژورنال، evidence، emotion، setup، mistake، تصویر | هسته Native موجود؛ parity/backup باز |
-| LEG-04 | محاسبه R بر مبنای SL اولیه | Risk/Position domain | حفظ Initial SL/TP در کنار Current؛ R و Drawdown با مقدار اولیه | تطبیق با مدل Native/MT5 لازم |
-| LEG-05 | سقف ضرر/تعداد معامله | Risk rules | ماتریس حدها، مرز مساوی، توقف ورود جدید، ادامه ثبت ژورنال | edge tests لازم |
-| LEG-06 | سه نماد و تنظیمات قرارداد | Trading settings | تنظیم per-symbol، اعتبارسنجی داده کاربر و حذف پیش‌فرض‌های خطرناک | مقدار نامعلوم خالی بماند |
-| LEG-07 | تحلیل پنجره/روز/احساس/خطا/ستاپ | Reports/Analytics | صحت فیلتر و timezone، نمونه خالی، صفر/منفی و حساب/ارز | صحت/UX نهایی باز |
-| LEG-08 | تولید برنامه از wake/sleep و بازار | Planner templates | مدل template، generator، Preview و apply | Planned |
-| LEG-09 | تمرین قدرتی و روزهای استراحت | Fitness + Planner | تولید بلوک تمرین و جلوگیری از برنامه بدون ریکاوری | Fitness موجود؛ اتصال template Planned |
-| LEG-10 | فعالیت‌های شخصی با روز/ساعت | Planner/Calendar | حفظ event دستی و اولویت تعهد ثابت در conflict resolution | generator Planned |
-| LEG-11 | هشدار پنجره/خبر/TP/سقف ریسک | Reminder engine | زمان‌بندی Native، reboot/timezone/Doze و dedupe | core موجود؛ device QA و اتصال template باز |
-| LEG-12 | خروجی ICS | Calendar export | بررسی نیاز MVP؛ در غیر این صورت backlog بعدی | تصمیم باید ثبت شود |
-| LEG-13 | Backup/Restore و CSV | Backup/Restore | round-trip، schema version، corruption، conflict و rollback | Native backup موجود؛ پذیرش واقعی باز |
-| LEG-14 | اعلان‌های MT5 | MT5 Inbox | انتقال semantics رویدادها به Kotlin و fixtureها | parser Native محدود؛ توسعه P1 |
-| LEG-15 | قیمت مرجع بیرونی XAUUSD | هیچ مقصدی در Runtime | عدم انتقال fetch/network؛ حفظ offline-first | Out of scope |
-| LEG-16 | Web Notifications/Service Worker/PWA | Native Notification/Alarm | فقط رفتار کارکردی بازطراحی شود؛ API وب منتقل نشود | Out of scope |
+## 10. موارد خارج از انتقال
 
-## 4. تحلیل قبلی اجزای ZIP — نیازمند تأیید مستقیم آرشیو
-بررسی قبلی گزارش کرده است:
-- MtListener.java: دریافت اعلان اندروید و نگه‌داری اعلان‌ها در صف محلی.
-- mt.js: تجزیه اعلان‌ها و تشخیص Added order، Market، Buy/Sell Limit، Buy/Sell Stop، Stop Limit، Deal، Canceled، Expired، Modified order و Modified position.
-- tests/mt.js: تست تغییر SL/TP، ترتیب رویدادها، partial close و pending order.
-- Alarms.java: بخش یادآورها.
-- MainActivity.java: نقطه اتصال اپ قدیمی.
+- WebView، JavaScript Bridge، HTML/PWA، Service Worker و Browser Notification API.
+- دریافت قیمت بیرونی XAUUSD، خبر یا داده بازار از شبکه.
+- انتقال خام LocalStorage یا متن خام اعلان به Room.
+- انتقال مستقیم فرض‌های risk/contract/balance؛ داده مالی ناموجود باید خالی بماند.
+- اجرای خودکار تغییر ژورنال از event مبهم یا بدون تأیید کاربر.
 
-این موارد checklist بررسی مستقیم هستند. جزئیات parser، regex، queue policy، dedupe key و test assertions باید از روی سورس استخراج شوند؛ از روی نام فایل حدس زده نمی‌شوند.
-
-## 5. گپ‌های مهم Native
-1. MT5 operation/type: Added/Modified/Canceled/Expired و Market/Limit/Stop/Stop Limit در مدل Native کامل نیستند.
-2. Position Modified: رویداد تغییر پوزیشن با مقدار old/new برای SL/TP باید parse شود.
-3. Null در برابر صفر: نبود فیلد با حذف SL/TP (صفر صریح) یکی نیست.
-4. Ticket/account/server: اتصال event به order/deal/position باید قطعی باشد؛ Symbol/side/volume/time فقط guard هستند.
-5. Initial در برابر Current: جابه‌جایی SL نباید R اولیه، risk-at-entry یا تاریخچه را بازنویسی کند.
-6. Partial close و event ordering: حجم باقی‌مانده، dealهای چندگانه، اعلان نامرتب و تکراری بدون دوباره‌ثبت‌شدن مدیریت شوند.
-7. Planner safe regeneration: فقط آیتم‌های تولیدشده آینده قابل بازتنظیم‌اند؛ Completed، دستی و شخصی بدون اجازه تغییر نمی‌کنند.
-8. DST/timezone: محاسبه لندن/نیویورک و تبدیل به زمان محلی در تغییر ساعت تابستانی درست باشد.
-9. Reminder lifecycle: هشدارها با reboot، Doze، permission و timezone دوباره برنامه‌ریزی شوند.
-10. Backup preservation: داده قدیمی، تصاویر، شناسه حساب و تاریخچه رویدادها در migration/restore حفظ شوند.
-
-## 6. معیار پایان ممیزی Legacy
-- [ ] آرشیو ZIP مستقیماً استخراج و inventory فایل‌ها/نسخه/حجم ثبت شود.
-- [ ] تمام فایل‌های Java/JS و تست‌ها با مسیر و محدوده خط ثبت شوند.
-- [ ] هر رفتار به شناسه LEG و مقصد Native و وضعیت تعیین‌شده وصل شود.
-- [ ] fixtureها فقط با شناسه حساب، ticket، قیمت و زمان ساختگی ساخته شوند.
-- [ ] رفتار مالی، ترتیب رویداد و ریسک با تست regression اثبات شود.
-- [ ] FEATURES و PLAN با ماتریس sync شوند.
-- [ ] WebView/JS/PWA در APK و Runtime صفر باقی بماند.
+## 11. معیار پایان ممیزی
+- [x] استخراج و بازبینی مستقیم ZIP و فایل‌های Java/JS/تست/Manifest.
+- [x] ثبت Grammar واقعی و assertionهای موجود تست Legacy.
+- [x] مقایسه parser و import فعلی Native با grammar قدیمی.
+- [x] شناسایی تصاویر موجود و ثبت نبود screenshot مستقل اعلان در ZIP.
+- [ ] ساخت fixtureهای ساختگی Kotlin برای تمام grammarهای تأییدشده.
+- [ ] اجرای regression parity در PRهای کدنویسی MT5.
+- [ ] همگام‌سازی FEATURES و راهنمای MT5 با وضعیت واقعی پس از هر PR.
