@@ -35,7 +35,7 @@ if heading_levels(readme) != heading_levels(readme_fa):
 for name, document in (("README.md", readme), ("README.fa.md", readme_fa)):
     if "[docs/STATUS.md](docs/STATUS.md)" not in document:
         errors.append(f"{name} must link mutable project status to docs/STATUS.md")
-if re.search(r"Project state\\s*[—-]\\s*\\d|وضعیت پروژه\\s*[—-]\\s*[۰-۹0-9]", readme + "\\n" + readme_fa):
+if re.search(r"Project state\s*[—-]\s*\d|وضعیت پروژه\s*[—-]\s*[۰-۹0-9]", readme + "\n" + readme_fa):
     errors.append("README files must not contain a hardcoded mutable project-state date")
 
 # Milestone identifiers in the two README tables must agree and exist in STATUS.
