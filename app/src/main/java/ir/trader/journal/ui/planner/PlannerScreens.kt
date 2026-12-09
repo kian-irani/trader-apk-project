@@ -87,48 +87,55 @@ fun TodayScreen(
     ) {
         Text("امروز", style = MaterialTheme.typography.headlineMedium)
         Text(dateLabel, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (isLoading) Text("در حال بارگذاری اطلاعات روز…", color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (plannerEnabled) {
-            Card {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(TraderSpacing.lg),
-                    horizontalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    DailyProgressRing(progressPercent = summary.progressPercent)
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+            if (isLoading) {
+                Text(
+                    "در حال بارگذاری اطلاعات روز…",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.testTag("today_loading"),
+                )
+            } else {
+                Card {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                        horizontalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("پیشرفت امروز", style = MaterialTheme.typography.titleMedium)
-                        Text("${summary.completed} از ${summary.total} فعالیت انجام شده")
-                        Text("شروع‌شده: ${summary.started}  •  ردشده: ${summary.skipped}", style = MaterialTheme.typography.bodySmall)
+                        DailyProgressRing(progressPercent = summary.progressPercent)
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                        ) {
+                            Text("پیشرفت امروز", style = MaterialTheme.typography.titleMedium)
+                            Text("${summary.completed} از ${summary.total} فعالیت انجام شده")
+                            Text("شروع‌شده: ${summary.started}  •  ردشده: ${summary.skipped}", style = MaterialTheme.typography.bodySmall)
+                        }
                     }
                 }
-            }
-            Card {
-                Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    Text("اقدام بعدی", style = MaterialTheme.typography.titleMedium)
-                    if (nextTask == null) {
-                        Text("برای ادامه روز فعالیت باقی نمانده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    } else {
-                        Text(nextTask.title, style = MaterialTheme.typography.titleLarge)
-                        Text(
-                            nextTask.startMinuteOfDay?.let(::formatMinute) ?: "بدون ساعت مشخص",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                Card {
+                    Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                        Text("اقدام بعدی", style = MaterialTheme.typography.titleMedium)
+                        if (nextTask == null) {
+                            Text("برای ادامه روز فعالیت باقی نمانده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        } else {
+                            Text(nextTask.title, style = MaterialTheme.typography.titleLarge)
+                            Text(
+                                nextTask.startMinuteOfDay?.let(::formatMinute) ?: "بدون ساعت مشخص",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
-            }
-            Text("برنامه زمانی امروز", style = MaterialTheme.typography.titleMedium)
-            DailyTimeline(
-                tasks = dayTasks,
-                statuses = statuses,
-                date = date,
-                currentMinuteOfDay = currentMinuteOfDay,
-            )
-            Button(onClick = onOpenPlanner, modifier = Modifier.fillMaxWidth().testTag("today_open_planner")) {
-                Text("رفتن به برنامه‌ریز")
+                Text("برنامه زمانی امروز", style = MaterialTheme.typography.titleMedium)
+                DailyTimeline(
+                    tasks = dayTasks,
+                    statuses = statuses,
+                    date = date,
+                    currentMinuteOfDay = currentMinuteOfDay,
+                )
+                Button(onClick = onOpenPlanner, modifier = Modifier.fillMaxWidth().testTag("today_open_planner")) {
+                    Text("رفتن به برنامه‌ریز")
+                }
             }
         } else {
             Text(
