@@ -2,6 +2,8 @@
 
 ## Unreleased — MT5 close eligibility and shared accessibility regressions
 
+- Merged PR #239 (`41531f82b5e9e0d850c722bfb1c42b564686cdc4`): branch cleanup recognizes squash-merged refs only with exact recorded tip SHA, same-repository merged PR to main, reachable merge commit, no open PR/protected/main reference and an immediate pre-delete recheck. Node regression tests cover fail-closed cases. Post-merge cleanup run `48265932429` deleted 53 and preserved 82; the 82 surviving refs still require review. Repository hygiene only; no runtime feature change.
+
 - Merged compatible dependency refreshes: PR #228 (`actions/dependency-review-action@v5`), #229 (`actions/setup-go@v7`), #231 (Robolectric `4.18.1`), #232 (`actions/github-script@v9`) and #233 (`actions/setup-java@v6` across eight workflows). Coordinated Gradle/AGP/Kotlin/SDK upgrades remain deferred pending a compatibility matrix.
 - Merged PR #234: added a Compose regression verifying that Settings visibly attributes the bundled Vazirmatn and Inter font families and their SIL Open Font License 1.1 terms.
 - Merged PR #235 (`97a654cecc08009ca2d74b2af69d7f99824b27a5`): Today now shows a loading state without rendering a misleading 0-of-0 summary; after loading, a truly empty day displays an explicit empty state and a working action to open Planner. Added Compose regression tests for both states. No Room schema change.
