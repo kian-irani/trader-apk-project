@@ -837,8 +837,8 @@ PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `482
 ## Current exact-tip inventory after PR #251 — 2026-12-09
 
 - Main SHA: `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd`.
-- Branches returned by GitHub REST API: 75; open PRs: 0; open issues (excluding PRs): 11.
-- This snapshot records every current branch tip, including the merged PR #251 topic branch, so the existing SHA-gated cleanup workflow can evaluate it. Recording a tip is not authorization for deletion; unique/diverged branches remain protected by the workflow's merge/empty-diff and unchanged-tip checks.
+- Branches returned by GitHub REST API at inventory time: 75; open PRs at final review: 1 (#252); open issues (excluding PRs): 11. The inventory below lists 74 other refs; this documentation branch is deliberately excluded to avoid a self-referential tip SHA.
+- This snapshot records the exact tip SHA for every branch except the current documentation branch itself. Its tip changes with each documentation commit, so it is intentionally excluded. Recording a tip is not authorization for deletion; unique/diverged branches remain protected by the workflow's merge/empty-diff and unchanged-tip checks.
 - PR #251 topic branch: `test/life-wellness-screens-without-planner-20261209` at `9a169219de474f6aefd71b01bd3d21daf0616b0c`; merged via squash commit `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd`.
 
 | Branch | Tip SHA | PR association / decision |
@@ -858,7 +858,6 @@ PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `482
 | `docs/native-plan-roadmap-reconciliation-2026-12-08` | `860796e006d293c7f57e42a76e057d15d4b53c49` | Current tip captured 2026-12-09; deletion remains subject to safe-cleanup policy |
 | `docs/phase-26-finalize-handoff` | `2f2beb942bb5a4d7509a6a26fc5238d3a9ce32fb` | Current tip captured 2026-12-09; deletion remains subject to safe-cleanup policy |
 | `docs/post-pr249-ci-cleanup-reconciliation-20261209` | `10704349ce334d00abe34719d1620519b66d8881` | Current tip captured 2026-12-09; deletion remains subject to safe-cleanup policy |
-| `docs/post-pr251-main-sync-20261209` | `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` | Current tip captured 2026-12-09; deletion remains subject to safe-cleanup policy |
 | `docs/reconcile-after-health-connect-merge` | `de7b37bd54c05787958d3f35da7a854934243c27` | Current tip captured 2026-12-09; deletion remains subject to safe-cleanup policy |
 | `docs/reconcile-main-after-pr209` | `040016a0e2dc8a04cfcd002ad0f9536f8d0a0e4d` | Current tip captured 2026-12-09; deletion remains subject to safe-cleanup policy |
 | `docs/reconcile-main-and-orphan-audit-20261209` | `2be5e39de2698fb7c3f496f9219c378f6f6d461a` | Current tip captured 2026-12-09; deletion remains subject to safe-cleanup policy |
