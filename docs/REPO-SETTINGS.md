@@ -23,11 +23,14 @@ The connected GitHub actions can update source files and pull requests but do no
 Do not add Flutter, React Native, MT4/MT5 integration or desktop-client topics as implemented features.
 
 ## GitHub Pages
-1. Open repository **Settings → Pages**.
-2. Under Build and deployment, choose **GitHub Actions**.
-3. If desired, enable **Deploy project landing page** for the static informational page only. This is separate from the Native Android application.
-4. After a successful deployment, verify `https://kian-irani.github.io/trader-apk-project/`.
-5. Set the Homepage field to that verified URL.
+
+Verified deployment evidence: workflow run [48205475148](https://github.com/kian-irani/trader-apk-project/actions/runs/48205475148) succeeded for main SHA `8342b57e420c55077088baf0f1cccffacd81d55b`, created a Pages deployment and reported environment URL `https://kian-irani.github.io/trader-apk-project/`. The web lookup in this session could not fetch the URL, so browser-level public reachability is not asserted.
+
+Owner verification:
+1. Open repository **Settings → Pages** and confirm Build and deployment uses **GitHub Actions**; do not reconfigure it if already correct.
+2. Open `https://kian-irani.github.io/trader-apk-project/` in a normal browser and verify the bilingual landing page, local SVG assets and status link load.
+3. Open **Settings → General → Repository homepage** and set the homepage to that URL after browser verification.
+4. Keep the site informational only; it is not the Native Android app or a PWA client.
 
 ## Issues and dependency review
 
@@ -44,6 +47,22 @@ Owner-only steps:
 3. In `v0.26.0-preview.2`, correct the body heading that currently says `0.26.0-preview.1` to `0.26.0-preview.2`.
 4. Keep `v0.7.0-preview.2` labelled **Native Wellness-only unsigned Debug preview**. Do not describe it as production-signed, full-product, Play Store or device-QA verified.
 5. Keep all four tags immutable; do not retag or rewrite history. `VERSION=1.0-dev` is the current development version, while these tags remain historical previews.
+
+## Owner-only branch deletion
+
+The integration has no branch-delete/ref-delete action. Do not use force-push or rewrite history as a workaround.
+
+After confirming the current tip SHA and that no open PR references the branch:
+
+1. Open the repository **Code** tab → **Branches**.
+2. Search for the exact branch name.
+3. Compare the displayed tip SHA with the SHA recorded in `docs/SYNC_REPORT.md`.
+4. Use the branch row's **Delete** control and confirm only the exact branch.
+5. Keep `main`, `chore/disable-dependabot-automation`, and the four incompatible dependency branches (#79/#85/#87/#88) intact.
+
+Safe-to-delete candidates recorded after PR #223:
+- `maintenance/branch-hygiene-automation` — `e0e4cbfa131b218d9de8ee07ea253e64d81c3cc6`; unique changes are superseded by PR #184/current main.
+- `chore/phase0-repository-sync` — `395613ca72262a626d9d5619fe30a369885559de`; fully merged through PR #223.
 
 ## Workflow history audit
 
@@ -87,7 +106,7 @@ Owner-only verification:
 
 ## Milestones and issue triage
 
-The live issue inventory contains 11 pre-existing open issues plus Phase 0 issue #222 and dependency-triage issue #224 (13 open issues total at the latest check). The connector can read and label issues but cannot create milestones in this session.
+The current issue inventory contains 12 open issues: 11 pre-existing plus dependency-triage issue #224; Phase 0 issue #222 closed automatically by merged PR #223. Seven open Dependabot PRs (#78, #80–#84 and #86) all link to #224. The connector can read and label issues but cannot create milestones in this session.
 
 Owner-only steps:
 
@@ -113,7 +132,10 @@ Owner-only activation steps:
    - `Analyze java-kotlin`
    - `Analyze javascript-typescript`
    - `Documentation link check`
+   - `Documentation sync guard`
    - `Dependency Review`
+   - `Web PWA Validation`
+   - `Export artwork PNGs`
 6. Enable **Block force pushes** and **Restrict deletions** (or the equivalent ruleset toggles). Do not apply a rule that blocks the owner from emergency recovery without a documented bypass policy.
 7. Save the ruleset. Re-open it and verify it is **Active**, targets only `main`, and lists the intended checks.
 8. Open a small test PR and verify that merging is blocked while required checks are pending/failing and allowed only after the exact head passes. Never test by pushing directly to `main`.
