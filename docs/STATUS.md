@@ -1,10 +1,63 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-> آخرین بازبینی: 2026-12-09؛ آخرین main `32938b8938373530016a21cea237380b87365cca` (ادغام PR #219 پس از PR #220؛ post-merge Android CI `48197569461`، CodeQL `48197569460` و Safe cleanup `48197569529` موفق شد).  
+> آخرین بازبینی: 2026-12-09؛ PHASE 0.1 در حال اجرا؛ آخرین main `d45da8339194c632151c4142b7bac553399f95f6` پس از ادغام PR #221 است.
 > مخزن: `kian-irani/trader-apk-project` · شاخه اصلی: `main`  
 > آخرین SHA کد Native با تمام Checkهای exact-head موفق: `a0ff38ac88bc0585f98163ca80377654e91765a9` (PR #219؛ merge SHA `32938b8938373530016a21cea237380b87365cca`). PR #220 نیز با head `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4` و merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` exact-head و post-merge CI/CodeQL را PASS کرده است.
 > **تأیید پس از ادغام:** PR #219 با squash merge SHA `32938b8938373530016a21cea237380b87365cca` ادغام شد؛ head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9`. تست Dialog ناپایدار با domain policy خالص و تست ماتریسی جایگزین شد. تمام Checkهای exact-head موفق شدند (CI `48197086138`، CodeQL `48197086061`، Docs `48197086117`، Dependency Review `48197086126`، Artwork `48197086120`). Android tests: ۲۳۳ اجرا، صفر شکست، یک skipped؛ هر دو تست جدید policy پاس شدند. Post-merge Android CI `48197569461`، CodeQL هر دو زبان `48197569460` و Safe cleanup `48197569529` همگی PASS شدند؛ PR #219 روی main کامل تأیید شد.
 > **Workstream موازی Accessibility:** PR #220 با squash merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد؛ تمام Checkهای exact-head موفق‌اند (CI `48195324206`، CodeQL `48195324122`، Docs `48195324123`، Dependency Review `48195324112`، Artwork `48195324145`). Post-merge Android CI و CodeQL هر دو PASS هستند؛ Device QA همچنان لازم است.
+
+
+## Current real state
+- Main: `d45da8339194c632151c4142b7bac553399f95f6` (PR #221 merged; merge commit recorded in docs/SYNC_REPORT.md).
+- Open pull requests: 11; open issues excluding PRs: 11; branch refs: 127; tags: 4; releases: 4; workflows: 14.
+- Native stack remains Kotlin/Jetpack Compose/Room/DataStore; WebView/HTML/JS is frozen Legacy and excluded from Android runtime.
+- Main post-merge CI, CodeQL, documentation link check and safe cleanup were in progress at the inventory snapshot; do not mark PASS until completed on this SHA.
+- The current native product milestones NATIVE-10..12 are implemented with physical QA/correctness acceptance open; NATIVE-13..15 and UX acceptance remain incomplete as detailed below.
+
+## Prioritized micro-task backlog
+- [ ] P0.1 — Finish full branch inventory: per-branch last commit date, ahead/behind, diff stat, PR association and decision; record every tip SHA before any deletion.
+- [ ] P0.2 — Audit open PRs #78–#88 (Dependabot) against current main, exact-head CI and toolchain compatibility; no automatic merge.
+- [ ] P0.3 — Verify all open issues, linked PRs, labels and milestones; close only proven duplicates/obsolete records.
+- [ ] P0.4 — Verify all workflow definitions, last ten runs, Pages deployments, CodeQL/Dependabot alerts and branch rulesets.
+- [ ] P0.5 — Complete file duplicate/orphan/link/binary audit; reconcile BUILDING vs BUILD_AND_TEST and root/docs CONTRIBUTING.
+- [ ] P0.6 — Add docs-sync script and CI job, PR template checklist and donation-address guard.
+- [ ] P0.7 — Harden branch cleanup so exact branch tip SHA must already be present in docs/SYNC_REPORT.md before deletion.
+- [ ] NATIVE-10 — Physical notification access/consent/reconnect/real-format QA and partial-close safety review.
+- [ ] NATIVE-11 — Physical backup/restore/recovery QA.
+- [ ] NATIVE-12 — Validate report calculations, account/currency separation and edge cases.
+- [ ] NATIVE-13 — Security, TalkBack, RTL, font scale, contrast, performance and device QA.
+- [ ] NATIVE-14 — Complete legacy dependency and install/upgrade/device smoke audit.
+- [ ] NATIVE-15 — Release-candidate gates only after all quality/device acceptance.
+
+## Findings
+- PR #221 was merged at `d45da8339194c632151c4142b7bac553399f95f6`; STATUS/PLAN/README references to `32938b8` are one commit stale unless updated in this commit.
+- Initial branch inventory contains 127 refs; comparison metrics are not yet complete.
+- `.github/workflows/delete-merged-topic-branch.yml` can delete branches without checking whether their tip SHA is recorded in SYNC_REPORT; this violates the current governance rule and is being hardened.
+- Root `CONTRIBUTING.md` and `docs/CONTRIBUTING.md` coexist; `docs/BUILDING.md` and `docs/BUILD_AND_TEST.md` coexist.
+- `.github/dependabot.yml` still schedules weekly Gradle and GitHub Actions updates; PR #202 to disable it was not merged.
+- Repository description is empty and topics are empty; Pages is configured as a capability but live deployment status is not yet verified.
+
+## Decisions & Assumptions
+- Keep `main` immutable except through reviewed PRs; no force-push or history rewrite.
+- Preserve every branch until SHA/date/diff/PR association are recorded and its content is proven merged or superseded.
+- No branch will be deleted based only on age, name, or a stale cleanup report.
+- Keep Dependabot configuration unchanged until all open bot PRs and the unmerged disable branch are reconciled; do not re-enable or disable automation by guess.
+- `docs/STATUS.md` is the mutable status source; SYNC_REPORT and REPO_MAP are dated audit snapshots with explicit snapshot SHAs.
+- The app remains offline-first and Native-only; no broker credentials, order execution, network sync or health-data transmission.
+
+## Owner-only actions
+- Physical Samsung Galaxy A53 QA: MT5 notification permissions/consent/revoke, real notifications, backup SAF restore, Health Connect, alarms/Doze/reboot, RTL/font scale/TalkBack and performance.
+- GitHub Administration: verify/enable main ruleset and required checks; connector cannot safely alter branch protection settings.
+- Social preview upload and any production signing secrets remain owner-controlled; no signing secret is to be committed.
+
+## Known issues
+- Branch comparison and last-commit dates are incomplete; branch cleanup workflow may have acted before SHA-recording guard is merged.
+- Dependabot PR compatibility and current alert state are unverified.
+- Pages deployment status and GitHub security alert state are unverified.
+- Native physical-device QA remains open; CI is not device QA.
+
+## Session log
+- 2026-12-09 — Merged PR #221; inventoried repository metadata, 126 branches, PRs, issues, tags, releases, workflows and 417 tree entries; created initial SYNC_REPORT/REPO_MAP; next: complete branch comparisons and harden cleanup guard.
 
 ## خلاصه اجرایی
 
@@ -146,11 +199,6 @@ Issue #51 مربوط به اعتبارسنجی معامله پس از تکمیل
 6. اجرای Branch inventory نهایی؛ Workflow #184 فقط شاخه‌های کاملاً contained در main را حذف می‌کند و شاخه‌های دارای diff منحصربه‌فرد را حفظ می‌کند.
 
 ## نقطه ادامه
-
-1. آخرین main `32938b8938373530016a21cea237380b87365cca` پس از ادغام PR #220 و #219 به‌روزرسانی شد. exact-head checks هر دو PR PASS هستند؛ post-merge Android CI/CodeQL و Safe cleanup روی این main در Snapshot بالا در حال اجرا ثبت شده‌اند. PR #216 و post-merge main پیشین نیز با تمام Checkها PASS بودند.
-2. انجام Device QA برای Health Connect provenance، pagination، offsets، DST، overlap و حفظ رکوردهای دستی؛ Issueهای #50 و #46.
-3. تکمیل MT5 lifecycle و UI QA روی گوشی: اعطا/لغو مستقل دو Gate، اعلان واقعی، reconnect/replay، force-stop و تأیید عدم Capture پس از revoke. PR #209 Close را به DEAL و حجم کامل محدود کرد؛ PR #212 ORDER را از مسیر open import رد می‌کند؛ PR #214 Close از حساب متفاوت را برای معامله MT5 متصل رد می‌کند؛ PR #216 دکمه‌های import را برای ORDER پنهان می‌کند. Partial close هنوز پشتیبانی نمی‌شود و باید Pending بماند؛ Issueهای #49 و #45.
-4. ادامه UX-00…UX-07، Settings/Permission Center، Backup/Restore و Reminders با تست‌های مستقل و بدون ادعای Device QA پیش از اجرای واقعی.
-5. بررسی ۱۱ PR Dependabot با compatibility matrix؛ به‌ویژه Kotlin 2.5، AGP 9.5 و Gradle 9.9 به‌صورت هماهنگ و بدون ادغام خودکار.
-6. اجرای branch inventory؛ Workflow پاک‌سازی فعلی فقط شاخه‌های کاملاً contained در main را حذف می‌کند و شاخه‌های دارای diff منحصربه‌فرد یا PR باز را حفظ می‌کند. فعال‌سازی Branch protection/required checks توسط مالک باقی است.
-
+1. Main جاری: `d45da8339194c632151c4142b7bac553399f95f6`; PR #221 ادغام شده است. Post-merge workflowهای اصلی در زمان snapshot در حال اجرا بودند و باید نتیجه نهایی بررسی شود.
+2. ادامه Phase 0.1 از `docs/SYNC_REPORT.md`: تکمیل branch compare/date و بررسی همه open PR/issue/workflow.
+3. سپس Phase 0.2–0.6؛ هیچ Feature work جدیدی تا تکمیل Phase 0 آغاز نشود.
