@@ -50,6 +50,22 @@ class OnboardingSettingsScreenTest {
         }
     }
 
+
+    @Test
+    fun onboardingCanKeepSleepEnabledWhenDailyPlannerIsDisabled() {
+        var completed: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme { OnboardingScreen(initial = AppSettings()) { completed = it } }
+        }
+
+        composeRule.onNodeWithTag("onboarding_module_planner").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+        composeRule.runOnIdle {
+            assertNotNull(completed)
+            assertEquals(setOf("sleep", "trading"), completed!!.enabledModules)
+        }
+    }
+
     @Test
     fun invalidTimezoneDoesNotCompleteOnboarding() {
         var completed: AppSettings? = null
@@ -212,7 +228,7 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
-    fun disablingPlannerHidesDependentModulesAndPreservesSavedDataNotice() {
+    fun disablingPlannerKeepsStandaloneModulesAndOnlyHidesDependentReports() {
         var saved: AppSettings? = null
         val allModules = setOf(
             "planner", "sleep", "habits", "fitness", "study",
@@ -232,7 +248,35 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithText("داده‌های ثبت‌شده حذف نمی‌شوند", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
         composeRule.runOnIdle {
-            assertEquals(setOf("trading", "journal"), saved?.enabledModules)
+            assertEquals(setOf("sleep", "habits", "fitness", "study", "personal", "trading", "journal"), saved?.enabledModules)
+        }
+    }
+
+    @Test
+    fun disablingTradingHidesJournalAndReportsButKeepsIndependentLifeModules() {
+        var saved: AppSettings? = null
+        val allModules = setOf(
+            "planner", "sleep", "habits", "fitness", "study",
+            "personal", "trading", "journal", "reports",
+        )
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true, enabledModules = allModules),
+                    onSave = { saved = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_module_trading").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_module_dependency_notice").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("داده‌های ثبت‌شده حذف نمی‌شوند", substring = true).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
+        composeRule.runOnIdle {
+            assertEquals(
+                setOf("planner", "sleep", "habits", "fitness", "study", "personal"),
+                saved?.enabledModules,
+            )
         }
     }
 

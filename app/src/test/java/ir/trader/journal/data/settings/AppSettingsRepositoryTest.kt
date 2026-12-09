@@ -35,6 +35,16 @@ class AppSettingsRepositoryTest {
         }
     }
 
+
+    @Test
+    fun settingsCanPersistIndependentLifeWellnessAndPersonalModulesWithoutPlanner() = runBlocking {
+        withRepository { repository ->
+            val independent = setOf("sleep", "habits", "fitness", "study", "personal")
+            repository.update { it.copy(enabledModules = independent) }
+            assertEquals(independent, repository.settings.first().enabledModules)
+        }
+    }
+
     @Test
     fun unknownModuleUpdateIsRejectedWithoutPartiallyChangingSettings() = runBlocking {
         withRepository { repository ->

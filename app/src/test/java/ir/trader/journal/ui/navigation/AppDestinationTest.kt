@@ -22,7 +22,7 @@ class AppDestinationTest {
     }
 
     @Test
-    fun disablingPlannerHidesDependentDestinationsButKeepsTradingAndSettings() {
+    fun disablingPlannerKeepsIndependentLifeWellnessAndPersonalDestinationsAvailable() {
         val allEnabled = AppModuleRegistry.resolveEnabled(AppModuleRegistry.ids)
         val withoutPlanner = AppModuleRegistry.disable(allEnabled, "planner")
 
@@ -30,9 +30,9 @@ class AppDestinationTest {
         assertTrue(AppDestination.SETTINGS.isAvailable(withoutPlanner))
         assertFalse(AppDestination.PLANNER.isAvailable(withoutPlanner))
         assertFalse(AppDestination.CHECKLIST.isAvailable(withoutPlanner))
-        assertFalse(AppDestination.LIFE.isAvailable(withoutPlanner))
-        assertFalse(AppDestination.FITNESS.isAvailable(withoutPlanner))
-        assertFalse(AppDestination.PERSONAL.isAvailable(withoutPlanner))
+        assertTrue(AppDestination.LIFE.isAvailable(withoutPlanner))
+        assertTrue(AppDestination.FITNESS.isAvailable(withoutPlanner))
+        assertTrue(AppDestination.PERSONAL.isAvailable(withoutPlanner))
         assertFalse(AppDestination.REPORTS.isAvailable(withoutPlanner))
         assertTrue(AppDestination.TRADING.isAvailable(withoutPlanner))
     }
