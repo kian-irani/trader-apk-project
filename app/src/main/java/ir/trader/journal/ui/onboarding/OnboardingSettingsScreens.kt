@@ -41,6 +41,7 @@ import ir.trader.journal.R
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.ui.components.TraderSectionHeader
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -69,11 +70,9 @@ fun OnboardingScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xxl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
     ) {
-        Text("به ژورنال تریدر خوش آمدید", style = MaterialTheme.typography.headlineMedium)
-        Text(
-            "برای شروع، تنظیمات پایه را انتخاب کنید. همه این موارد بعداً از صفحه تنظیمات قابل تغییر هستند.",
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        TraderSectionHeader(
+            title = "به ژورنال تریدر خوش آمدید",
+            subtitle = "برای شروع، تنظیمات پایه را انتخاب کنید. همه این موارد بعداً از صفحه تنظیمات قابل تغییر هستند.",
         )
         OutlinedTextField(
             value = timezone,
@@ -285,7 +284,10 @@ fun SettingsScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
     ) {
-        Text("تنظیمات برنامه", style = MaterialTheme.typography.headlineMedium)
+        TraderSectionHeader(
+            title = "تنظیمات برنامه",
+            subtitle = "شخصی‌سازی تجربه، دسترسی‌ها و بخش‌های فعال برنامه",
+        )
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
