@@ -88,6 +88,48 @@ fun TradingReportsScreen(
                 }
             }
         } else {
+            item {
+                val closedCount = scopedTrades.count { it.closedAtEpochMillis != null || it.exitPrice != null }
+                val scoredCount = analyticsGroups.sumOf { it.summary.scoredTradeCount }
+                val winCount = analyticsGroups.sumOf { it.summary.wins }
+                val winRate = if (scoredCount == 0) null else winCount * 100.0 / scoredCount
+                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                    Text("نمای کلی بازه", style = MaterialTheme.typography.titleMedium)
+                    Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                        MetricCard(
+                            "معاملات بسته",
+                            closedCount.toString(),
+                            Modifier.weight(1f),
+                            valueTag = "report_overview_closed",
+                        )
+                        MetricCard(
+                            "نتیجه معتبر",
+                            scoredCount.toString(),
+                            Modifier.weight(1f),
+                            valueTag = "report_overview_scored",
+                        )
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                        MetricCard(
+                            "تعداد برد",
+                            winCount.toString(),
+                            Modifier.weight(1f),
+                            valueTag = "report_overview_wins",
+                        )
+                        MetricCard(
+                            "نرخ برد",
+                            winRate?.let { "${formatTradePercent(it)}%" } ?: "—",
+                            Modifier.weight(1f),
+                            valueTag = "report_overview_win_rate",
+                        )
+                    }
+                    Text(
+                        "نمای کلی فقط تعدادها و نرخ برد را تجمیع می‌کند؛ سود/زیان مالی همچنان برای هر حساب و ارز جداست.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
             items(analyticsGroups, key = { it.trades.first().id }) { group ->
                 val summary = group.summary
                 val currencyLabel = group.profitCurrencyCode ?: "ارز نامشخص"
