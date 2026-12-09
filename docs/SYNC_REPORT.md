@@ -66,14 +66,14 @@ Inventory source: GitHub REST API, read-only inventory. Branch tip SHAs below ar
 | `docs/status-after-pr205` | `62b5249ed1d5b2f0a2c5b778236b67078ba92a03` | 2026-12-08T17:40:14Z; diverged, ahead 1/behind 13; 1 files (+7/-7); preserve pending PR/unique-content review |
 | `docs/2026-12-06-native-ux-status-sync` | `350d1ed2d9720fbcd894619e094bb1cb6503c6bf` | 2026-12-06T08:12:12Z; diverged, ahead 11/behind 128; 9 files (+132/-1); preserve pending PR/unique-content review |
 | `docs/2026-12-08-integrate-ux-pr170-171` | `7a2530217a056c81c8cf7bdb7ffe015c585392f6` | 2026-12-08T09:22:23Z; diverged, ahead 7/behind 50; 6 files (+70/-31); preserve pending PR/unique-content review |
-| `docs-native14-qa-current` | `58419d07dbdc649c9622557f356451dba95bb8c4` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `docs-native14-qa-v2` | `2abd8459b9b23e076370d5ece538c9f9afbe4f99` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/android-native-ux-redesign` | `c4b1f4c948af696a3953b037a52c44f358526cc4` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/github-agent-skill-and-phase-releases` | `39ee5933a5c66dd5c09d55d66295f878bf4b877c` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/native-05-dashboard-planner-checklist` | `8d8bc978232e3dfd89feeefc4c05b4db5204fd8b` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/native-10-clear-reviewed-history` | `86ffda3dd8b6d883c465788d8cf369df1991a27d` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/native-10-mt5-inbox` | `5edeca8e4df5f39696648fe4c474c417e6232273` | Preserve; compare ahead/behind, diff and commit date before any action |
-| `feat/native-10-mt5-inbox-foundation` | `f7bbd45cff91b52ecfd222120eb0c57057ca04b0` | Preserve; compare ahead/behind, diff and commit date before any action |
+| `docs-native14-qa-current` | `58419d07dbdc649c9622557f356451dba95bb8c4` | 2026-12-08T07:11:07Z; diverged, ahead 13/behind 59; 9 files (+74/-62); preserve pending PR/unique-content review |
+| `docs-native14-qa-v2` | `2abd8459b9b23e076370d5ece538c9f9afbe4f99` | 2026-12-08T07:15:05Z; diverged, ahead 6/behind 58; 6 files (+48/-39); preserve pending PR/unique-content review |
+| `feat/android-native-ux-redesign` | `c4b1f4c948af696a3953b037a52c44f358526cc4` | 2026-12-06T01:49:57Z; diverged, ahead 191/behind 128; 29 files (+3338/-97); preserve pending PR/unique-content review |
+| `feat/github-agent-skill-and-phase-releases` | `39ee5933a5c66dd5c09d55d66295f878bf4b877c` | 2026-12-05T21:55:03Z; diverged, ahead 19/behind 188; 11 files (+338/-28); preserve pending PR/unique-content review |
+| `feat/native-05-dashboard-planner-checklist` | `8d8bc978232e3dfd89feeefc4c05b4db5204fd8b` | 2026-12-06T18:30:48Z; diverged, ahead 13/behind 115; 7 files (+293/-21); preserve pending PR/unique-content review |
+| `feat/native-10-clear-reviewed-history` | `86ffda3dd8b6d883c465788d8cf369df1991a27d` | 2026-12-08T07:19:15Z; diverged, ahead 11/behind 61; 6 files (+114/-1); preserve pending PR/unique-content review |
+| `feat/native-10-mt5-inbox` | `5edeca8e4df5f39696648fe4c474c417e6232273` | 2026-12-07T14:38:02Z; diverged, ahead 20/behind 103; 17 files (+810/-6); preserve pending PR/unique-content review |
+| `feat/native-10-mt5-inbox-foundation` | `f7bbd45cff91b52ecfd222120eb0c57057ca04b0` | 2026-12-07T17:38:44Z; diverged, ahead 24/behind 93; 15 files (+2813/-16); preserve pending PR/unique-content review |
 | `feat/native-11-backup-crypto` | `2799e10580e1a407f709b302d75119ed6778633a` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `feat/native-11-crash-recovery` | `770f143de91026d041d7a5e9da2553c3d8f753b1` | Preserve; compare ahead/behind, diff and commit date before any action |
 | `feat/native-11-crash-recovery-journal` | `e107b8f819e51f70af074c2e315395dbde55ad4f` | Preserve; compare ahead/behind, diff and commit date before any action |
