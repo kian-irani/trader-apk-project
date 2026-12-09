@@ -302,7 +302,8 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 ## 10. Handoff — بازبینی 2026-12-09
 
 - نقطه شروع: `docs/STATUS.md` و آخرین PRها/Actions روی exact SHA؛ از handoffهای تاریخی پایین‌تر به‌عنوان وضعیت زنده استفاده نکنید.
-- PRهای باز در آخرین بررسی: #273 (Onboarding/Settings shared headers)، #275 (Backup shared components)، #276 (همگام‌سازی inventory RTL/font-scale و وضعیت مخزن)، #277 (سربرگ مشترک Trading Reports). پیش از هر merge فهرست را تازه‌سازی کنید؛ تا تأیید merge و post-merge checks هیچ‌کدام Done نیستند.
-- توسعه بعدی پس از ادغام این PRها: ادامه visual audit و یکپارچگی Design System در صفحات باقیمانده، سپس بررسی محاسبات/فیلترهای Trading Journal و Reports با تست‌های مرزی؛ هر تغییر کد باید topic branch، تست هدفمند و PR مستقل داشته باشد.
+- PRهای #276 تا #279 ادغام شدند؛ checks لازم روی exact head سبز بودند. #273 (Onboarding/Settings)، #275 (Backup) و #280 (Today header regression) در آخرین بررسی باز هستند؛ وضعیت CI/mergeability را تازه بررسی کنید.
+- کار UI انجام‌شده: سربرگ مشترک Trading Reports، Life و Planner و پوشش تستی آن‌ها؛ Today نیز در PR #280 پوشش header test tag گرفته است. Onboarding/Settings و Backup هنوز در #273/#275 پیگیری می‌شوند.
+- توسعه بعدی: پس از تکمیل PRهای UI، تمرکز را از تغییرات ظاهری تکراری به تست‌های مرزی محاسبات/فیلترهای Trading Journal و Reports و سپس Security/Accessibility/Native parity منتقل کنید؛ هر تغییر باید topic branch، تست هدفمند و PR مستقل داشته باشد.
 - Gateهای مالک‌محور: فعال‌سازی/تأیید Branch protection و required checks؛ تست فیزیکی Galaxy A53 برای MT5 permission/consent/reconnect و redaction، Backup/Restore، Health Connect، reminders/Doze/reboot، RTL/TalkBack و performance.
 - Release Candidate تنها پس از عبور از Gateهای A–I، بررسی post-merge روی main و ثبت provenance، source SHA و SHA-256 مجاز است.
