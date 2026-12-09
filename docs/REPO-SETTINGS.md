@@ -46,8 +46,31 @@ No `.github/FUNDING.yml` is added because the existing support method is a TRON/
 ## Social preview
 The source vector is [`assets/social-preview.svg`](../assets/social-preview.svg). Run the **Export artwork PNGs** workflow from Actions and download the `Life-Trading-Assistant-Artwork-PNG` artifact; it contains `social-preview.png` at exactly 1280×640. Then upload it through **Settings → General → Social preview → Edit → Upload image → Save**. The same artifact contains banner, app icon, store graphic and preview PNGs.
 
-## Branch protection
-Create a ruleset for `main` requiring pull requests and the CI check. The connected integration cannot change Admin settings.
+## Branch protection / ruleset for `main`
+
+The live repository inventory on 2026-12-09 found ruleset `Allow` (`28878097`) with `enforcement=disabled` and `rules=[]`. This is not active branch protection. The connected GitHub integration cannot enable or edit repository Administration settings.
+
+Owner-only activation steps:
+
+1. Open `https://github.com/kian-irani/trader-apk-project/settings/rules`.
+2. Select **New branch ruleset** and name it `Protect main`.
+3. Set **Enforcement status** to **Active** and target the branch name pattern `main`.
+4. Enable **Require a pull request before merging**. For this single-owner repository, do not require an additional approving reviewer unless a second trusted reviewer is configured; require conversation resolution if available.
+5. Enable **Require status checks to pass** and add the exact check contexts after they appear on a current PR:
+   - `Android Debug + Room schema`
+   - `Legacy JS regression + workflow lint`
+   - `Analyze java-kotlin`
+   - `Analyze javascript-typescript`
+   - `Documentation link check`
+   - `Dependency Review`
+6. Enable **Block force pushes** and **Restrict deletions** (or the equivalent ruleset toggles). Do not apply a rule that blocks the owner from emergency recovery without a documented bypass policy.
+7. Save the ruleset. Re-open it and verify it is **Active**, targets only `main`, and lists the intended checks.
+8. Open a small test PR and verify that merging is blocked while required checks are pending/failing and allowed only after the exact head passes. Never test by pushing directly to `main`.
+
+The current workflow check names above come from `.github/workflows/ci.yml`, `codeql.yml` and `link-check.yml`. Check names must be selected from GitHub's live UI, not typed from memory if GitHub presents a different context string.
+
+Linear history is optional; do not enable merge queue until it has been tested with the existing PR workflow.
+
 
 ## CLI
 If GitHub CLI has repository-admin scope:
