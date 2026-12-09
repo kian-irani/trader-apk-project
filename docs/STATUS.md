@@ -9,9 +9,10 @@
 
 ## Current real state
 - Main: `d45da8339194c632151c4142b7bac553399f95f6` (PR #221 merged; merge commit recorded in docs/SYNC_REPORT.md).
-- Open pull requests: 11; open issues excluding PRs: 12; branch refs: 127; tags: 4; releases: 4; workflows: 14.
+- Open pull requests: 12; open issues excluding PRs: 12; branch refs: 127; tags: 4; releases: 4; workflows: 14.
 - Native stack remains Kotlin/Jetpack Compose/Room/DataStore; WebView/HTML/JS is frozen Legacy and excluded from Android runtime.
-- Main post-merge CI, CodeQL, documentation link check and safe cleanup were in progress at the inventory snapshot; do not mark PASS until completed on this SHA.
+- Main post-merge checks on `d45da8339194c632151c4142b7bac553399f95f6` passed: CI `48198920946`, CodeQL `48198920956`, documentation links `48198920902`, safe cleanup `48198920973`.
+- PR #223 is open from `chore/phase0-repository-sync`; exact-head validation is pending.
 - The current native product milestones NATIVE-10..12 are implemented with physical QA/correctness acceptance open; NATIVE-13..15 and UX acceptance remain incomplete as detailed below.
 
 ## Prioritized micro-task backlog
@@ -57,7 +58,7 @@
 - Native physical-device QA remains open; CI is not device QA.
 
 ## Session log
-- 2026-12-09 — Merged PR #221; created Issue #222; inventoried repository metadata, 127 branches, PRs, issues, tags, releases, workflows and 417 tree entries; created SYNC_REPORT/REPO_MAP; populated all branch compare/date rows; compared all 11 open Dependabot PRs; added SHA-gated cleanup, CODEOWNERS and PR docs-sync checklist; next: validate exact-head PR and implement docs-sync checker.
+- 2026-12-09 — Merged PR #221; created Issue #222 and PR #223; inventoried 127 branches, PRs, issues, tags, releases, 14 workflows and 417 tree entries; populated all branch compare/date rows; compared all 11 open Dependabot PRs; added SHA-gated cleanup, CODEOWNERS, PR checklist and docs-sync CI guard; main post-merge CI/CodeQL/docs/safe-cleanup passed; next: validate PR #223 exact head.
 
 ## خلاصه اجرایی
 
@@ -153,7 +154,8 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 ### PRهای باز
 
-- PRهای #208، #209، #211، #212، #214، #215 و #216 در این زنجیره ادغام شده‌اند؛ PR باز محصولی دیگری در این زنجیره باقی نمانده است. ۱۱ PR باز Dependabot از #78 تا #88 همچنان نیازمند بررسی جداگانه‌اند.
+- [#223](https://github.com/kian-irani/trader-apk-project/pull/223) — Phase 0 inventory, docs-sync guard and branch cleanup SHA gate; exact-head checks pending.
+- PRهای #208، #209، #211، #212، #214، #215 و #216 در این زنجیره ادغام شده‌اند؛ ۱۱ PR باز Dependabot از #78 تا #88 همچنان نیازمند بررسی جداگانه‌اند.
 - PRهای #201، #203، #204، #205، #206، #207، #208، #209، #211، #212، #214، #215 و #216 ادغام شده‌اند؛ #197 و #198 superseded/بسته‌اند و #199 نیز ادغام شده است.
 - PR #192 بسته شد چون پس از merge شدن PR #191 شاخه‌اش stale شد؛ همان تغییر تستی بدون تغییر در PR #193 منتقل و ادغام شد.
 - ۱۱ مورد Dependabot از #78 تا #88 هستند: #78 GitHub Script، #79 Navigation Compose، #80 Setup Python، #81 Setup Java، #82 Dependency Review، #83 Setup Go، #84 Setup Node، #85 Gradle Wrapper، #86 Robolectric، #87 AGP و #88 Kotlin.
