@@ -2,6 +2,7 @@
 > PR #252 (همگام‌سازی STATUS/PLAN/Roadmap و inventory شاخه‌ها) با تمام exact-head checks موفق ادغام شد؛ merge SHA: `af48b4f9b01836dfed975332181516c2d27653b2`؛ PR head: `52394294e02cb25e102010b2700fc7affcadcb2b`.
 > Post-merge Android CI `48305625324` و CodeQL `48305625258` روی main SHA `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` هر دو PASS شدند.
 > Safe cleanup run `48308431941` موفق شد: ۲ شاخه دقیقاً ادغام‌شده (#250 و #251) حذف و ۷۳ شاخه حفظ شدند؛ هیچ شاخه دارای تغییر منحصربه‌فرد حذف نشد.
+> Safe cleanup run `48323053841` روی main SHA `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c` موفق شد اما به‌دلیل قدیمی‌بودن inventory، ۰ شاخه حذف و ۷۹ شاخه حفظ شدند؛ snapshot تازهٔ ۷۹ tip SHA در `SYNC_REPORT.md` ثبت شده تا دور بعد فقط شاخه‌های اثبات‌شدهٔ ادغام‌شده دوباره ارزیابی شوند.
 > پذیرش فیزیکی Android، Health Connect، MT5 notification listener، RTL/TalkBack و Doze همچنان باز است و با CI جایگزین نشده است.
 > جزئیات فازها در [MASTER_ROADMAP.md](MASTER_ROADMAP.md) و تسک‌ها در [PLAN.md](PLAN.md).
 
