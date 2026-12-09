@@ -74,13 +74,13 @@
   - نتیجه: افزودن testTag به LazyColumn و اسکرول کانتینر بیرونی پیش از assert؛ PR #178 روی head `fd64f695e2745884a61f1c1d16fa9fc2accf44be` با Android CI `48048649230`، CodeQL `48048649240`، Dependency Review `48048649237`، Docs `48048649218` و Artwork `48048649259` موفق و سپس با merge SHA `98d51cc31821ec4045e29357ad16b5076ecac0a8` ادغام شد. Post-merge main CI `48049541320` و CodeQL `48049541305` نیز PASS شدند.
 
 - [x] **CI-02 — تکمیل dependency refreshهای سازگار و بستن ریسک نسخه‌های قدیمی**
-  - PRهای سازگار روی baselineهای جدید بررسی و ادغام شدند: #228 \`actions/dependency-review-action@v5\`، #229 \`actions/setup-go@v7\`، #231 Robolectric \`4.18.1\`، #233 \`actions/setup-java@v6\` (۸ workflow) و #232 \`actions/github-script@v9\`.
+  - PRهای سازگار روی baselineهای جدید بررسی و ادغام شدند: #228 `actions/dependency-review-action@v5`، #229 `actions/setup-go@v7`، #231 Robolectric `4.18.1`، #233 `actions/setup-java@v6` (۸ workflow) و #232 `actions/github-script@v9`.
   - PR #230 (setup-java refresh قدیمی) و #227 (github-script refresh قدیمی) بستهٔ بدون ادغام‌اند و با #233/#232 جایگزین شدند؛ آن‌ها را merged تلقی نکن.
-  - #79، #85، #87 و #88 به‌عنوان تغییرات مستقل ناسازگار Gradle/AGP/Kotlin/Navigation/SDK بسته شدند؛ tipهای تاریخی در \`docs/SYNC_REPORT.md\` حفظ شوند. هر Toolchain upgrade بعدی باید با compatibility matrix یکپارچه و CI مستقل طراحی شود.
-  - PR #232 exact head \`8294d5c6d31fc13f23a707629ad22fe9f64fce8f\`: CI \`48258633110\`، CodeQL \`48258633189\`، Docs \`48258633065\`، Dependency Review \`48258633194\` و Artwork \`48258633134\` PASS؛ merge SHA \`e78a93963db4f48bbd67ab9bf96a2a66b825c3a0\`.
-  - Post-merge main e78: CI \`48259314748\`، CodeQL \`48259314811\` و cleanup \`48259314817\` PASS؛ cleanup ۰ حذف / ۱۲۹ حفظ.
-  - Issue #224 در 2026-12-09 با reason=completed بسته شد؛ بدنه‌اش برای تمایز #230 closed-unmerged از #233 merged تصحیح شد. فایل \`.github/dependabot.yml\` دست‌نخورده باقی مانده و schedule هفتگی آن تا تصمیم مالک فعال است.
-  - Latest baseline بعدی: PR #234 با head \`3a2d51013b3080459d63b9f28ca67df9f96a284b\` و merge SHA \`765a14ef2ab53b0ee68e6479c8fc6224c055d4bc\` تست Compose attribution فونت Settings را اضافه کرد؛ هر پنج exact-head checks موفق شدند. Post-merge CI \`48260111185\`، CodeQL \`48260111148\`، Docs \`48260111630\` و cleanup \`48260111092\` همگی PASS.
+  - #79، #85، #87 و #88 به‌عنوان تغییرات مستقل ناسازگار Gradle/AGP/Kotlin/Navigation/SDK بسته شدند؛ tipهای تاریخی در `docs/SYNC_REPORT.md` حفظ شوند. هر Toolchain upgrade بعدی باید با compatibility matrix یکپارچه و CI مستقل طراحی شود.
+  - PR #232 exact head `8294d5c6d31fc13f23a707629ad22fe9f64fce8f`: CI `48258633110`، CodeQL `48258633189`، Docs `48258633065`، Dependency Review `48258633194` و Artwork `48258633134` PASS؛ merge SHA `e78a93963db4f48bbd67ab9bf96a2a66b825c3a0`.
+  - Post-merge main e78: CI `48259314748`، CodeQL `48259314811` و cleanup `48259314817` PASS؛ cleanup ۰ حذف / ۱۲۹ حفظ.
+  - Issue #224 در 2026-12-09 با reason=completed بسته شد؛ بدنه‌اش برای تمایز #230 closed-unmerged از #233 merged تصحیح شد. فایل `.github/dependabot.yml` دست‌نخورده باقی مانده و schedule هفتگی آن تا تصمیم مالک فعال است.
+  - Latest baseline بعدی: PR #234 با head `3a2d51013b3080459d63b9f28ca67df9f96a284b` و merge SHA `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc` تست Compose attribution فونت Settings را اضافه کرد؛ هر پنج exact-head checks موفق شدند. Post-merge CI `48260111185`، CodeQL `48260111148`، Docs `48260111630` و cleanup `48260111092` همگی PASS.
   - وضعیت snapshot: صفر PR باز و ۱۱ Issue باز؛ dependency refresh دیگری در صف PR نیست.
 
 
@@ -203,7 +203,7 @@
 
 ## 5. GitHub Issue tracker alignment
 
-Issueهای باز Native و UX در مسیر اصلی محصول باقی مانده‌اند؛ inventory زندهٔ 2026-12-09 شامل ۱۱ Issue باز و صفر PR باز در main SHA \`765a14ef2ab53b0ee68e6479c8fc6224c055d4bc\` است.
+Issueهای باز Native و UX در مسیر اصلی محصول باقی مانده‌اند؛ inventory زندهٔ 2026-12-09 شامل ۱۱ Issue باز و صفر PR باز در main SHA `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc` است.
 
 | Issue | دامنه جاری |
 |---|---|
@@ -228,17 +228,17 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 ## 6. PRهای باز و تصمیم جاری
 
 ### ادغام‌شده در این reconciliation
-- #228 — \`actions/dependency-review-action@v5\`؛ merged.
-- #229 — \`actions/setup-go@v7\`؛ merged.
-- #231 — Robolectric \`4.18.1\`؛ merged.
-- #233 — \`actions/setup-java@v6\` در ۸ workflow؛ merge SHA \`07d7846775a28ac54f2530c4e3ea794b664e27b9\`.
-- #232 — \`actions/github-script@v9\`؛ merge SHA \`e78a93963db4f48bbd67ab9bf96a2a66b825c3a0\`.
-- #234 — Settings bundled-font attribution Compose regression؛ merge SHA \`765a14ef2ab53b0ee68e6479c8fc6224c055d4bc\`.
+- #228 — `actions/dependency-review-action@v5`؛ merged.
+- #229 — `actions/setup-go@v7`؛ merged.
+- #231 — Robolectric `4.18.1`؛ merged.
+- #233 — `actions/setup-java@v6` در ۸ workflow؛ merge SHA `07d7846775a28ac54f2530c4e3ea794b664e27b9`.
+- #232 — `actions/github-script@v9`؛ merge SHA `e78a93963db4f48bbd67ab9bf96a2a66b825c3a0`.
+- #234 — Settings bundled-font attribution Compose regression؛ merge SHA `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc`.
 - #226 — 404-safe cleanup race fix؛ merged؛ post-merge cleanup سبز است و Issue #225 بسته شد.
 - #223، #221، #220، #219 و workstreamهای Native قبلی نیز طبق تاریخچهٔ main ادغام شده‌اند.
 
 ### باز
-- در snapshot روی main \`765a14ef2ab53b0ee68e6479c8fc6224c055d4bc\`: **هیچ PR بازی وجود ندارد**.
+- در snapshot روی main `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc`: **هیچ PR بازی وجود ندارد**.
 - #230 و #227 closed-unmerged هستند؛ به‌روزرسانی‌های جایگزین #233 و #232 ادغام شده‌اند.
 - #79، #85، #87 و #88 closed-incompatible هستند؛ branch tipهای آن‌ها به‌عنوان سابقه حفظ شده‌اند.
 - باز بودن Issueهای Native به معنی PR قابل ادغام نیست؛ UX و Device QA در Issueهای #4، #31، #32، #44–#50 و #52 ادامه دارند.
@@ -281,13 +281,7 @@ Integrator فقط تغییرات تأییدشده را روی آخرین main ا
 
 ## 10. Handoff
 
-- نقطه شروع: [STATUS.md](STATUS.md)، main SHA \`765a14ef2ab53b0ee68e6479c8fc6224c055d4bc\` و Actions همان SHA.
+- نقطه شروع: [STATUS.md](STATUS.md)، main SHA `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc` و Actions همان SHA.
 - Dependency refresh (#228/#229/#231/#232/#233)، cleanup race (#226) و Settings font attribution regression (#234) روی main هستند؛ Issueهای #224 و #225 بسته شده‌اند.
 - گام بعد: P0.5 semantic orphan/reference graph و current branch inventory را کامل کن؛ سپس UX acceptance و Device QA واقعی برای MT5، Backup/Restore، Health Connect، reminders و Accessibility.
 - نیاز به مالک: فعال‌سازی Branch protection، ایجاد/انتساب milestones، بررسی امنیت و انجام تست‌های فیزیکی Android/MT5/Backup/Health Connect.
-
-
-
-- نقطه شروع: [STATUS.md](STATUS.md) و آخرین main/PR/Actions.
-- DOC-01 تا DOC-04 تکمیل شده‌اند؛ QA-01 در PR #178 و CI-01 در PR #181 تکمیل شده‌اند. NATIVE-09.5 در PR #183، Branch cleanup در PR #184، اصلاح صف Pending در PR #186، Health Connect provenance در PR #201، محافظت از نوع/حجم Close در PR #209، DEAL-only open import در PR #212، تطبیق حساب MT5 در PR #214 و پنهان‌سازی گزینه‌های import برای ORDER در PR #216 روی main ادغام شده‌اند. گام بعد: تکمیل معنای matcher برای چند پوزیشن/معاملات دستی و تصمیم طراحی partial close، سپس Device QA برای MT5، Backup/Restore، Health Connect و Workstreamهای UX.
-- نیاز به مالک: فعال‌سازی Branch protection و انجام تست‌های فیزیکی Android/MT5/Backup.

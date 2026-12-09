@@ -544,18 +544,18 @@ PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `482
 
 ## Current-main reconciliation snapshot — 2026-12-09 (after PR #234)
 
-**Snapshot main:** \`765a14ef2ab53b0ee68e6479c8fc6224c055d4bc\`  
-**Main tree:** \`ad5e8ff9816f4f286d7a8a48c7a02a2927b6c288\`  
+**Snapshot main:** `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc`  
+**Main tree:** `ad5e8ff9816f4f286d7a8a48c7a02a2927b6c288`  
 **Live inventory:** 0 open PRs · 11 open non-PR Issues · 132 branch refs · 4 tags · 4 Releases · 14 workflows · 431 tree entries / 333 blobs.
 
 ### Dependency refresh and cleanup completion
 | PR / Issue | Current verified state | Evidence / decision |
 |---|---|---|
-| #228 | Merged — \`actions/dependency-review-action@v5\` | Merge SHA \`8b3102f31e29082279001648e110fa98b797751d\` |
-| #229 | Merged — \`actions/setup-go@v7\` | Merge SHA \`30fdd9d7cee35c19de2b2cfef08d133e2a195eed\` |
-| #231 | Merged — Robolectric \`4.18.1\` | Merge SHA \`dc6086336059cbceaed594c048cc5a19ac804cb7\` |
-| #233 | Merged — \`actions/setup-java@v6\` in 8 workflows | Merge SHA \`07d7846775a28ac54f2530c4e3ea794b664e27b9\`; exact-head checks passed |
-| #232 | Merged — \`actions/github-script@v9\` | Exact PR head \`8294d5c6d31fc13f23a707629ad22fe9f64fce8f\`; merge SHA \`e78a93963db4f48bbd67ab9bf96a2a66b825c3a0\`; one workflow, one line changed |
+| #228 | Merged — `actions/dependency-review-action@v5` | Merge SHA `8b3102f31e29082279001648e110fa98b797751d` |
+| #229 | Merged — `actions/setup-go@v7` | Merge SHA `30fdd9d7cee35c19de2b2cfef08d133e2a195eed` |
+| #231 | Merged — Robolectric `4.18.1` | Merge SHA `dc6086336059cbceaed594c048cc5a19ac804cb7` |
+| #233 | Merged — `actions/setup-java@v6` in 8 workflows | Merge SHA `07d7846775a28ac54f2530c4e3ea794b664e27b9`; exact-head checks passed |
+| #232 | Merged — `actions/github-script@v9` | Exact PR head `8294d5c6d31fc13f23a707629ad22fe9f64fce8f`; merge SHA `e78a93963db4f48bbd67ab9bf96a2a66b825c3a0`; one workflow, one line changed |
 | #230 | Closed unmerged | Intermediate setup-java refresh superseded by #233; do not report as merged |
 | #227 | Closed unmerged | Earlier github-script refresh superseded by #232 |
 | #79/#85/#87/#88 | Closed incompatible | Coordinated Toolchain changes remain deferred; original branch tips preserved |
@@ -563,21 +563,21 @@ PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `482
 | #226/#225 | Cleanup fix merged / issue closed | 404-safe skip and validator guard; cleanup validated on later main pushes |
 
 ### Exact-head and post-merge evidence
-- PR #232 exact head \`8294d5c6d31fc13f23a707629ad22fe9f64fce8f\`: CI \`48258633110\`, CodeQL \`48258633189\`, Documentation Link Check \`48258633065\`, Dependency Review \`48258633194\`, Artwork export \`48258633134\` all PASS.
-- Post-merge main e78 SHA: CI \`48259314748\`, CodeQL \`48259314811\`, Safe topic branch cleanup \`48259314817\` all PASS; cleanup **0 deleted / 129 preserved**.
-- PR #234 added a Compose UI regression proving Settings displays Vazirmatn/Inter font attribution and SIL Open Font License 1.1; it also corrected the UX-01 status text in \`docs/PLAN.md\`. Exact head \`3a2d51013b3080459d63b9f28ca67df9f96a284b\`; CI \`48259490022\`, CodeQL \`48259490053\`, Docs \`48259490086\`, Dependency Review \`48259490004\`, Artwork \`48259490008\` all PASS. PR merged as current main SHA \`765a14ef2ab53b0ee68e6479c8fc6224c055d4bc\`.
-- Post-merge main 765a: CI \`48260111185\` PASS; CodeQL \`48260111148\` PASS; Documentation Link Check \`48260111630\` PASS; Safe cleanup \`48260111092\` PASS. Cleanup log: **Deleted 0; preserved 131**. The branch API currently returns 132 refs, including main.
+- PR #232 exact head `8294d5c6d31fc13f23a707629ad22fe9f64fce8f`: CI `48258633110`, CodeQL `48258633189`, Documentation Link Check `48258633065`, Dependency Review `48258633194`, Artwork export `48258633134` all PASS.
+- Post-merge main e78 SHA: CI `48259314748`, CodeQL `48259314811`, Safe topic branch cleanup `48259314817` all PASS; cleanup **0 deleted / 129 preserved**.
+- PR #234 added a Compose UI regression proving Settings displays Vazirmatn/Inter font attribution and SIL Open Font License 1.1; it also corrected the UX-01 status text in `docs/PLAN.md`. Exact head `3a2d51013b3080459d63b9f28ca67df9f96a284b`; CI `48259490022`, CodeQL `48259490053`, Docs `48259490086`, Dependency Review `48259490004`, Artwork `48259490008` all PASS. PR merged as current main SHA `765a14ef2ab53b0ee68e6479c8fc6224c055d4bc`.
+- Post-merge main 765a: CI `48260111185` PASS; CodeQL `48260111148` PASS; Documentation Link Check `48260111630` PASS; Safe cleanup `48260111092` PASS. Cleanup log: **Deleted 0; preserved 131**. The branch API currently returns 132 refs, including main.
 - Issue inventory after dependency/cleanup completion: 11 open Native/UX/device-acceptance issues; no open PRs. Issue #224 and #225 are closed with reason completed.
 
 ### Documentation reference audit — partial, not declared complete
 The docs tree contains 49 documents; the Documentation hub directly indexes 32 core documents. This snapshot records these classifications:
-- Promote into the hub: \`FONTS.md\`, \`DECISIONS.md\`, \`DISCUSSIONS.md\`, \`AUDIT_UX.md\`, \`adr/ADR-0001-native-android-architecture.md\`, \`REPO_MAP.md\`, \`ROADMAP.md\`, \`PROFILE-README-SNIPPET.md\`, \`WEB_PWA.md\` (explicitly archived), and the native preview/release templates and historical release notes.
-- Intentionally do not present as current operational guides: \`PROJECT_STATUS.md\` is a legacy compatibility pointer; \`issues-drafts.md\` contains unapproved proposals, not opened issues.
-- \`WEB_PWA.md\` previously described WebView mirroring as if current; it is now marked as historical only. Native Android runtime remains Kotlin/Compose without WebView/JS bridge.
-- \`PROFILE-README-SNIPPET.md\` contained a stale Donate URL at repository root; the link now points to \`docs/community/DONATE.md\`.
+- Promote into the hub: `FONTS.md`, `DECISIONS.md`, `DISCUSSIONS.md`, `AUDIT_UX.md`, `adr/ADR-0001-native-android-architecture.md`, `REPO_MAP.md`, `ROADMAP.md`, `PROFILE-README-SNIPPET.md`, `WEB_PWA.md` (explicitly archived), and the native preview/release templates and historical release notes.
+- Intentionally do not present as current operational guides: `PROJECT_STATUS.md` is a legacy compatibility pointer; `issues-drafts.md` contains unapproved proposals, not opened issues.
+- `WEB_PWA.md` previously described WebView mirroring as if current; it is now marked as historical only. Native Android runtime remains Kotlin/Compose without WebView/JS bridge.
+- `PROFILE-README-SNIPPET.md` contained a stale Donate URL at repository root; the link now points to `docs/community/DONATE.md`.
 - P0.5 remains open: the complete semantic inbound-reference graph and every historical file's lifecycle still require a final pass. No document, source file, workflow or branch was deleted during this audit.
 
 ### Safe preservation
-- Latest main cleanup run \`48260111092\`: success; **0 deleted / 131 preserved**. No topic branch was removed.
-- Current branch refs: 132 including \`main\`. Do not infer branch deletion from age or naming; the unique Dependabot policy branch and divergent Native/UX work branches remain preserved.
-- Weekly Dependabot schedule remains unchanged pending the repository owner's decision on the unique \`chore/disable-dependabot-automation\` policy branch.
+- Latest main cleanup run `48260111092`: success; **0 deleted / 131 preserved**. No topic branch was removed.
+- Current branch refs: 132 including `main`. Do not infer branch deletion from age or naming; the unique Dependabot policy branch and divergent Native/UX work branches remain preserved.
+- Weekly Dependabot schedule remains unchanged pending the repository owner's decision on the unique `chore/disable-dependabot-automation` policy branch.

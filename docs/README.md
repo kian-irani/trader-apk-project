@@ -17,6 +17,7 @@
 | [فونت‌ها و مجوزها](FONTS.md) | منشأ، attribution و مجوز Vazirmatn/Inter |
 | [تصمیم‌ها](DECISIONS.md) | تصمیم‌های طراحی و اجرایی ثبت‌شده |
 | [بحث‌ها](DISCUSSIONS.md) | گفت‌وگوها و موضوعات تصمیم‌گیری |
+| [راهنمای ساخت Native](BUILDING.md) | Build محلی Android و پیش‌نیازها |
 | [ساخت و تست](BUILD_AND_TEST.md) | Toolchain، فرمان‌ها و Gateهای CI |
 | [تغییرات](../CHANGELOG.md) | تاریخچه قابلیت‌ها و انتشار |
 
@@ -64,8 +65,8 @@
 
 - [Web/PWA archive](WEB_PWA.md) صرفاً برای ثبت تاریخچه است؛ WebView/PWA مسیر توسعه Android نیست.
 - [گزارش همگام‌سازی و snapshotهای Git](SYNC_REPORT.md) سوابق تاریخ‌دار است، نه مرجع وضعیت زنده.
-- \`PROJECT_STATUS.md\` فقط compatibility pointer قدیمی به STATUS است و عمداً فهرست جداگانه ندارد.
-- \`issues-drafts.md\` پیشنهادهای تأییدنشده‌اند و عمداً مانند Issue باز یا کار مصوب نمایش داده نمی‌شوند.
+- `PROJECT_STATUS.md` فقط compatibility pointer قدیمی به STATUS است و عمداً فهرست جداگانه ندارد.
+- `issues-drafts.md` پیشنهادهای تأییدنشده‌اند و عمداً مانند Issue باز یا کار مصوب نمایش داده نمی‌شوند.
 
 ## قاعده استفاده
 
