@@ -618,3 +618,44 @@ These main runs all target the exact post-merge SHA `97a654cecc08009ca2d74b2af69
 - The live branch API returned 132 refs. The squash-merged source branch `fix/today-loading-empty-state-20261209` remains visible; preserve it until its final tip and diff are recorded and the automated cleanup policy proves it safe. Do not force-delete it based on its merged PR alone.
 - PR #236's documentation branch remains preserved while the PR is open. Other diverged Native/UX branches and the unique Dependabot policy branch remain untouched.
 - Current open issues: #4, #31, #32, #44, #45, #46, #47, #48, #49, #50 and #52. All are Native feature, UX or physical QA acceptance items; CI does not close them.
+
+
+---
+
+## Live reconciliation refresh — after PR #235 (2026-12-09)
+
+**Snapshot main:** 97a654cecc08009ca2d74b2af69d7f99824b27a5  
+**Live counts:** 132 branch refs (including main) · 1 open PR (#236) · 11 open non-PR Issues · 4 releases · 14 workflow files. The existing map records 431 tree entries / 333 blobs; PR #235 modified two existing files and did not add/remove tracked paths.
+
+### Current PR and exact-main workflow state
+| Item | Verified state | Executed result / decision |
+|---|---|---|
+| PR #235 | Merged 2026-12-09T08:34:12Z; head ae1cc7bd6c20d9c8c05e43840344505dad78ea6e; merge SHA 97a654cecc08009ca2d74b2af69d7f99824b27a5 | Exact-head CI 48261318890, CodeQL 48261318521, Documentation 48261318686, Dependency Review 48261318557, Artwork 48261318977: all PASS. Keep source tip recorded until safe cleanup can recognize merged PR heads. |
+| PR #236 | Open, docs reconciliation; head 61e5f229715d9cd72b703722cc6a6499e44e77a8 | Exact-head Documentation 48261831889, Dependency Review 48261831928, Artwork 48261831901, CodeQL 48261832225, CI 48261831886: all PASS on that head before the latest base advance. Refresh/revalidate after any additional commit or base change; keep open until exact latest-head checks are green. |
+| Main 97a654ce | Post-merge CI 48262090413 and CodeQL 48262090507 were still in progress at last read | Do not call current main fully green until both runs finish successfully. |
+| Safe topic branch cleanup | Run 48262090587 completed successfully | Job log: “Cleanup complete. Deleted 0; preserved 132.” This is not branch-cleanup completion: merged squash heads were preserved because the workflow only tests main ancestry and sees their original head commits as diverged. |
+| Open Issues | #4, #31, #32, #44, #45, #46, #47, #48, #49, #50, #52 | All 11 remain open; none has a GitHub milestone assigned. Labels are present. Milestone creation/assignment is owner-only with current connector actions. |
+
+### Branch refs absent from the baseline inventory table
+The 12 refs below were returned by the current GitHub branches API but were not represented in the earlier branch table. Comparisons are against main 97a654cecc08009ca2d74b2af69d7f99824b27a5; file totals are GitHub compare stats. A merged PR is not, by itself, proof that the remote head ref was deleted. All exact tip SHAs are recorded here before any branch deletion is attempted.
+
+| Branch | Tip SHA | Last commit (UTC) | Ahead / behind | File delta | PR / disposition and action |
+|---|---|---|---:|---:|---|
+| chore/deps-github-script-v9-current-main | 8294d5c6d31fc13f23a707629ad22fe9f64fce8f | 2026-12-09 08:11:58 | 10 / 3 | 1 (+1/-1) | PR #232 merged; exact tip recorded; cleanup guard currently preserves squash-merged head pending workflow fix |
+| chore/deps-github-script-v9-final | c20c61c0dfb340108b8ab5db982b86214c415be9 | 2026-12-09 08:09:10 | 2 / 3 | 2 (+2/-1) | No current open PR association; preserve pending content/PR-lineage review |
+| chore/deps-github-script-v9-refresh | a29ab5f98aa17bb6b3f1e54234a792c3dbdfeada | 2026-12-09 07:43:38 | 1 / 9 | 1 (+1/-1) | PR #227 closed unmerged and superseded by #232; preserve until archive-tag/delete workflow is available |
+| chore/deps-review-action-v5-refresh | 185055807dacf652503e5529da95f25a07b41076 | 2026-12-09 07:49:19 | 1 / 8 | 1 (+1/-1) | PR #228 merged; exact tip recorded; cleanup guard currently preserves squash-merged head pending workflow fix |
+| chore/deps-robolectric-4.18.1-refresh | 02dc3f18f6cbfd4a1abb655694ce35140c6fcbde | 2026-12-09 07:51:15 | 1 / 8 | 1 (+1/-1) | PR #231 merged; exact tip recorded; cleanup guard currently preserves squash-merged head pending workflow fix |
+| chore/deps-setup-go-v7-refresh | dae5dfc63510e1f5a9112afa88938798fb2296c6 | 2026-12-09 07:49:58 | 2 / 8 | 2 (+2/-2) | PR #229 merged; exact tip recorded; cleanup guard currently preserves squash-merged head pending workflow fix |
+| chore/deps-setup-java-v6-current-main | 4b3ce475ff27eaa1fe2d1b3a6682a64e40c144f3 | 2026-12-09 08:02:40 | 8 / 4 | 8 (+8/-8) | PR #233 merged; exact tip recorded; cleanup guard currently preserves squash-merged head pending workflow fix |
+| chore/deps-setup-java-v6-refresh | 9239c9ff28111ed0a1737d474166134e92a88d1a | 2026-12-09 07:50:47 | 8 / 8 | 8 (+8/-8) | PR #230 closed unmerged and superseded by #233; preserve pending content/PR-lineage review |
+| docs/post-phase0-merge-sync | a8741127ecff157f1c536daac2db34882b1e1f96 | 2026-12-09 07:46:09 | 41 / 10 | 16 (+515/-409) | PR #226 merged; exact tip recorded; cleanup guard currently preserves squash-merged head pending workflow fix |
+| docs/reconcile-main-and-orphan-audit-20261209 | 61e5f229715d9cd72b703722cc6a6499e44e77a8 | 2026-12-09 08:32:30 | 3 / 1 | 8 (+207/-181) | PR #236 open; KEEP |
+| fix/today-loading-empty-state-20261209 | ae1cc7bd6c20d9c8c05e43840344505dad78ea6e | 2026-12-09 08:29:26 | 4 / 1 | 2 (+116/-33) | PR #235 merged; exact tip recorded; cleanup guard currently preserves squash-merged head pending workflow fix |
+| test/settings-font-attribution-regression-20261209 | 3a2d51013b3080459d63b9f28ca67df9f96a284b | 2026-12-09 08:17:31 | 2 / 2 | 2 (+17/-1) | PR #234 merged; exact tip recorded; cleanup guard currently preserves squash-merged head pending workflow fix |
+
+### Branch hygiene findings and next actions
+- The completed cleanup job proves the workflow did not delete any ref; it does not establish that all merged branches were deleted. delete-merged-topic-branch.yml currently skips a squash-merged branch when its PR head is not an ancestor of main. Add a safe merged-PR exact-head path in a dedicated PR: list closed merged PRs, require same-repository head ref and exact branch.commit.sha == pull.head.sha, require that SHA already appears in this report, still preserve main/protected/open-PR refs, and then delete only that exact ref.
+- Closed-unmerged refs (#227 and #230) remain preserved until their exact content is reviewed, an archive tag can be created and verified, and delete-ref is available. The current GitHub connector has no delete-ref/tag-creation action; local git ls-remote also cannot reach GitHub because DNS is unavailable. Do not infer deletion or rewrite history.
+- Current branch comparison snapshot is intentionally partial: earlier table rows retain the metrics from the earlier main snapshot; 12 newly reconciled refs have current-main metrics above. Refresh all 132 refs after the cleanup workflow is corrected and before declaring Phase 0.1 complete.
+
