@@ -10,6 +10,7 @@
 - PR #171 تست رگرسیون RTL و Font Scale بزرگ برای Today/Planner را اضافه کرده است.
 - مهاجرت تمام Feature screenها به توکن‌های مشترک و بازبینی بصری سراسری هنوز کامل نیست.
 - PR #178 تست Trading RTL/Font Scale را اصلاح و با CI موفق ادغام کرده است؛ این تست خودکار، جایگزین QA گوشی واقعی نیست.
+- PR #257 تست‌های Compose/Robolectric برای font scale برابر 1.3x در Today و Trading را افزود؛ PR #258 جهت RTL را در همین دو تست صریحاً تنظیم و assert کرد. سایر مقصدها و مقیاس‌ها همچنان در ماتریس پذیرش‌اند.
 - فایل‌های Vazirmatn Regular/Medium/SemiBold/Bold و Inter Variable در `app/src/main/res/font/` bundle شده‌اند؛ `TraderTypography` و `TraderLatinFontFamily` آن‌ها را مصرف/ارائه می‌کنند. Attribution در Settings به‌صورت قابل مشاهده نمایش داده می‌شود و تست `settingsShowBundledFontAttributionAndLicense` آن را بررسی می‌کند. متن کامل SIL OFL 1.1 برای هر دو خانواده در `docs/licenses/` و فهرست منابع در `docs/FONTS.md` موجود است. بنابراین انتساب فونت در رابط و مستندات انجام شده؛ QA بصری/دسترسی‌پذیری Settings همچنان بخشی از پذیرش سراسری UX است.
 
 ## اصول طراحی
