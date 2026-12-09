@@ -54,7 +54,7 @@ class TradingScreenTest {
             }
         }
 
-        compose.onNodeWithTag("mt5_capture_warning").assertIsDisplayed()
+        compose.onNodeWithTag("mt5_capture_warning").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("mt5_capture_warning_dismiss")
             .performScrollTo()
             .assertIsDisplayed()
