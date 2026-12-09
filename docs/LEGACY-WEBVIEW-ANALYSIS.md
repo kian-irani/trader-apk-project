@@ -1,20 +1,20 @@
 # تحلیل مرجع WebView و بسته اولیه — مبنای تطبیق Native
 
 > بازبینی مستقیم: 2026-12-10  
-> منبع: `my-project.zip`، 35 ورودی، 618,739 بایت؛ SHA-256 آرشیو: `dceeca8aaccd46834964e57c7a9d18869a959ec5708e2c92dd808b8b308ae166`. آرشیو در این نشست مستقیماً استخراج شد؛ فایل‌های Java، JavaScript، تست، Manifest و workflow بررسی شدند.  
+> منبع: `my-project.zip`، 35 ورودی و 524,957 بایت. آرشیو در این نشست مستقیماً استخراج شد؛ فایل‌های Java، JavaScript، تست، Manifest و workflow بررسی شدند. برای رعایت سیاست مخزن، SHA و inventory هش فایل‌ها در مستند زنده نگهداری نمی‌شود.  
 > تصمیم معماری: این بسته فقط مرجع رفتار و تست Legacy است. WebView، JavaScript Bridge، HTML، PWA یا شبکه Legacy به Android Native Runtime برنمی‌گردد.
 
 ## 1. فهرست منابع بررسی‌شده
 
-| مسیر داخل ZIP | اندازه | SHA-256 | بررسی |
+| مسیر داخل ZIP | اندازه | بررسی |
 |---|---:|---|---|
-| `app/src/main/java/ir/trader/journal/MtListener.java` | 2,958 B | `a4047f33696bd2857d5b916a717ff36aad731cca0ed593721e4dee5bb51967d3` | کامل |
-| `app/src/main/assets/mt.js` | 6,836 B | `f1d567c9c74a06dfd162d1da6534a5934ddf65eda25d5662bfd795e2ca6c1d24` | کامل |
-| `tests/mt.js` | 3,546 B | `f0bf5a73df5273229e0ff5b94732f78250a0b76684dbd94d9e812213a6621fc1` | کامل؛ اجرا شد |
-| `app/src/main/java/ir/trader/journal/MainActivity.java` | 6,774 B | `861c51a29cea756404aeba1c473ab31204eb4e25ab370f4f319616ac9ae911ba` | کامل |
-| `app/src/main/java/ir/trader/journal/Alarms.java` | 3,427 B | `e257e2f15077a57fcaf4cdfa6ba450cd1d182cf9806d22a6aaf701b5a9bb92a3` | کامل |
-| `app/src/main/assets/index.html` | 79,547 B | `89cdeedf7d9402ec52970c12fcfadd2b99e0c079a04c62612d86c228b310c041` | کامل |
-| `app/src/main/AndroidManifest.xml` | 1,974 B | `091173e4949014a8f33f8675821084bfd362b31cb07ff1a8c758dd2433e43ab1` | کامل |
+| `app/src/main/java/ir/trader/journal/MtListener.java` | 2,958 B | کامل |
+| `app/src/main/assets/mt.js` | 6,836 B | کامل |
+| `tests/mt.js` | 3,546 B | کامل؛ اجرا شد |
+| `app/src/main/java/ir/trader/journal/MainActivity.java` | 6,774 B | کامل |
+| `app/src/main/java/ir/trader/journal/Alarms.java` | 3,427 B | کامل |
+| `app/src/main/assets/index.html` | 79,547 B | کامل |
+| `app/src/main/AndroidManifest.xml` | 1,974 B | کامل |
 | `README.md`, `README-APK.md`, Gradle و workflow | — | — | ساختار و ادعاهای build بررسی شد |
 
 فایل‌های دیگر آرشیو شامل `Notes.java`، آیکون‌ها، تصاویر مستندات، تنظیمات Gradle و کپی workflow هستند. این فهرست، موجودی خود آرشیو است و به معنی قابل انتقال بودن آن‌ها به محصول Native نیست.
@@ -77,7 +77,7 @@ Parser ابتدا پیشوند حساب را از متن جدا می‌کند، 
 
 ### 2.5 تست‌های Legacy — `tests/mt.js`
 
-فرمان `node tests/mt.js` در این بازبینی اجرا شد و همه assertionهای موجود PASS شدند. پوشش مشاهده‌شده:
+فرمان `node tests/mt.js` در این بازبینی اجرا شد؛ 19 assertion چاپ‌شده PASS شدند. پوشش مشاهده‌شده:
 
 - هشت اعلان نمونه: Added Market، Deal entry، دو Position Modified، Deal close، Added Buy Market، Added Sell Limit و Canceled.
 - پردازش batch، تک‌به‌تک و batch معکوس؛ یک معامله بسته، مقدارهای Entry/Exit/SL اولیه/R/Profit.
@@ -182,7 +182,7 @@ Parser ابتدا پیشوند حساب را از متن جدا می‌کند، 
 - [ ] **PLAN-05.5** — تست reminder دیررس: رفتار skip window و نمایش missed activity بدون ادعای completion.
 
 ## 8. معیار تکمیل ممیزی
-- [x] استخراج ZIP و فهرست فایل‌های مرتبط انجام شد؛ SHA-256 آرشیو ثبت شد.
+- [x] استخراج ZIP و شناسایی فایل‌های مرتبط انجام شد؛ SHA/file inventory در سند زنده ثبت نمی‌شود.
 - [x] MtListener.java، mt.js و tests/mt.js خط‌به‌خط بررسی شدند.
 - [x] MainActivity.java، Alarms.java و AndroidManifest.xml بررسی شدند.
 - [x] index.html و ساختار workflow/build بررسی شدند.
