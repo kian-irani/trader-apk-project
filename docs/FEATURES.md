@@ -66,7 +66,7 @@
 | Crash recovery | Integrated; physical QA open | AtomicFile pre-restore journal و startup rollback |
 | Life / Wellness / Finance reports | Integrated; final QA open | مبتنی بر داده ثبت‌شده؛ مقادیر ناموجود تخمین زده نمی‌شوند |
 | Security guardrails | Partial | consent/privacy guards پایه؛ ممیزی جامع باقی است |
-| RTL / large-font tests | Partial | پوشش خودکار Today/Planner؛ Trading test PR #178 شکست دارد و باید اصلاح شود |
+| RTL / large-font tests | Partial | پوشش خودکار برای Today، Planner و Trading در چند مقیاس فونت؛ PRهای #257 و #258 آزمون‌های 1.3x با assert صریح RTL برای Today و Trading افزودند؛ پوشش همه مقصدها و Device QA/TalkBack همچنان باز است |
 | TalkBack / device performance | Planned / QA open | تست واقعی روی گوشی لازم است |
 | Native Preview publisher | In review | PR #179؛ انتشار Preview کامل هنوز Gate دارد |
 | Production-signed release | Not released | نیازمند workflow مجزا و Secretهای امن |
