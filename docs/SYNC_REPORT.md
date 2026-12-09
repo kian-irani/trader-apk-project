@@ -310,20 +310,20 @@ Current `VERSION=1.0-dev` and default Gradle `versionName=1.0-dev`; the four tag
 ## Workflows and latest visible runs
 | Workflow | Path | Enabled/state | Latest visible run(s) |
 |---|---|---|---|
-| artwork-export.yml | `.github/workflows/artwork-export.yml` | file present; enabled state not exposed | PR #223 exact head `395613ca`: run 48204920878 PASS |
+| artwork-export.yml | `.github/workflows/artwork-export.yml` | file present; enabled state not exposed | PR #223 exact head `395613ca`: run 48204920878 PASS; PR #80 exact head: run 48205767265 PASS |
 | build.yml | `.github/workflows/build.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
-| ci.yml | `.github/workflows/ci.yml` | file present; enabled state not exposed | PR #223 exact head `395613ca`: run 48204920915 PASS; main merge `8342b57e`: run 48205475176 PASS; Android tests/lint/Debug assembly/Room/Roborazzi passed |
-| codeql.yml | `.github/workflows/codeql.yml` | file present; enabled state not exposed | PR #223 exact head `395613ca`: run 48204920940 PASS; main merge `8342b57e`: run 48205475199 PASS |
-| delete-merged-topic-branch.yml | `.github/workflows/delete-merged-topic-branch.yml` | file present; enabled state not exposed | Main merge `8342b57e`: run 48205475168 PASS; Deleted 0 / preserved 125 |
-| dependency-review.yml | `.github/workflows/dependency-review.yml` | file present; enabled state not exposed | PR #223 exact head `395613ca`: run 48204920941 PASS |
-| link-check.yml | `.github/workflows/link-check.yml` | file present; enabled state not exposed | PR #223 exact head `395613ca`: run 48204920930 PASS; main merge `8342b57e`: run 48205475114 PASS |
-| pages.yml | `.github/workflows/pages.yml` | file present; enabled state not exposed | Main merge `8342b57e`: run 48205475148 PASS; deployed environment URL `https://kian-irani.github.io/trader-apk-project/`; browser-level reachability not independently verified |
+| ci.yml | `.github/workflows/ci.yml` | file present; enabled state not exposed | PR #223 run 48204920915 PASS; PR #80 run 48205767292 PASS; main `02ddb492`: run 48206784958 PASS (Android tests/lint/Debug assembly/Room/Roborazzi) |
+| codeql.yml | `.github/workflows/codeql.yml` | file present; enabled state not exposed | PR #223 run 48204920940 PASS; PR #80 run 48205767187 PASS; main `02ddb492`: run 48206785099 PASS |
+| delete-merged-topic-branch.yml | `.github/workflows/delete-merged-topic-branch.yml` | file present; enabled state not exposed | Main `8342b57e`: run 48205475168 PASS (0 deleted/125 preserved); main `02ddb492`: run 48206784999 FAILURE on 404 for branch removed during inventory; 0 deletions. 404 skip fix is pending in PR #225 |
+| dependency-review.yml | `.github/workflows/dependency-review.yml` | file present; enabled state not exposed | PR #223 run 48204920941 PASS; PR #80 run 48205767384 PASS |
+| link-check.yml | `.github/workflows/link-check.yml` | file present; enabled state not exposed | PR #223 run 48204920930 PASS; PR #80 run 48205767220 PASS; latest main link run 48205475114 PASS |
+| pages.yml | `.github/workflows/pages.yml` | file present; enabled state not exposed | Main `02ddb492`: run 48206784899 PASS; deployed environment URL `https://kian-irani.github.io/trader-apk-project/`; browser-level reachability not independently verified |
 | phase-preview-release.yml | `.github/workflows/phase-preview-release.yml` | file present; enabled state not exposed | Native Wellness preview `v0.7.0-preview.2`: run 47782662244 PASS |
 | release.yml | `.github/workflows/release.yml` | file present; enabled state not exposed | Manual production-release workflow; per-workflow history not exposed |
 | room-schema-record.yml | `.github/workflows/room-schema-record.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
 | screenshot-baseline-commit.yml | `.github/workflows/screenshot-baseline-commit.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
 | screenshot-record.yml | `.github/workflows/screenshot-record.yml` | file present; enabled state not exposed | Per-workflow history not exposed; owner UI verification required |
-| web-validation.yml | `.github/workflows/web-validation.yml` | file present; enabled state not exposed | PR #223 exact head `395613ca`: run 48204920964 PASS; main merge `8342b57e`: run 48205475281 PASS |
+| web-validation.yml | `.github/workflows/web-validation.yml` | file present; enabled state not exposed | PR #223 run 48204920964 PASS; PR #80 run 48205767212 PASS; main `02ddb492`: run 48206784954 PASS |
 
 ## Root and top-level file map
 - `.github` (dir)
@@ -510,3 +510,9 @@ PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `482
 - Dependabot automatically removed the merged branch. Its final tip SHA is preserved above.
 - Remaining open dependency PRs: #78, #81, #82, #83, #84 and #86 (six total), all linked to Issue #224.
 - Main cleanup run `48206784999` failed with HTTP 404 because the already-merged Dependabot branch disappeared between inventory and comparison; log confirms no branch deletion occurred. PR #225 adds a guarded 404 skip and a validator assertion.
+
+
+## Post-PR #80 cleanup race
+- Main push run `48206784999` failed because the Dependabot `setup-python` branch was automatically removed after PR #80 merged, between branch inventory and compare. The log shows no branch was deleted by the workflow.
+- PR #225 adds a `404` catch that logs and skips an already-removed branch, plus a validator regression guard. Do not treat the failed run as a branch deletion or data loss.
+- PR #80 final head SHA `542d8200300a8d635094e32f7ac8c195eb275c50` is recorded; its branch was auto-deleted after merge. Remaining open dependency PRs are #78, #81, #82, #83, #84 and #86.
