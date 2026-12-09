@@ -1,6 +1,6 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-> آخرین بازبینی: 2026-12-09؛ PR #223 ادغام شد؛ آخرین main `8342b57e420c55077088baf0f1cccffacd81d55b` است؛ Phase 0 هنوز به refresh هفت PR و تکمیل audit نیاز دارد.
+> آخرین بازبینی: 2026-12-09؛ PRهای #223 و #80 ادغام شدند؛ آخرین main `02ddb492b5944fd80471fd7322352ee1fd568543` است؛ ۶ PR وابستگی و orphan audit باقی مانده‌اند.
 > مخزن: `kian-irani/trader-apk-project` · شاخه اصلی: `main`  
 > آخرین SHA کد Native با تمام Checkهای exact-head موفق: `a0ff38ac88bc0585f98163ca80377654e91765a9` (PR #219؛ merge SHA `32938b8938373530016a21cea237380b87365cca`). PR #220 نیز با head `2eb4c2b7c6edb6a45b3720183a4b01af897dbac4` و merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` exact-head و post-merge CI/CodeQL را PASS کرده است.
 > **تأیید پس از ادغام:** PR #219 با squash merge SHA `32938b8938373530016a21cea237380b87365cca` ادغام شد؛ head نهایی `a0ff38ac88bc0585f98163ca80377654e91765a9`. تست Dialog ناپایدار با domain policy خالص و تست ماتریسی جایگزین شد. تمام Checkهای exact-head موفق شدند (CI `48197086138`، CodeQL `48197086061`، Docs `48197086117`، Dependency Review `48197086126`، Artwork `48197086120`). Android tests: ۲۳۳ اجرا، صفر شکست، یک skipped؛ هر دو تست جدید policy پاس شدند. Post-merge Android CI `48197569461`، CodeQL هر دو زبان `48197569460` و Safe cleanup `48197569529` همگی PASS شدند؛ PR #219 روی main کامل تأیید شد.
@@ -74,7 +74,7 @@
 - Native physical-device QA remains open; CI is not device QA.
 
 ## Session log
-- 2026-12-09 — Merged PR #221 and PR #223 (`8342b57e`); issue #222 closed; open state now 7 PRs / 12 issues / 125 branches. Main CI `48205475176`, CodeQL `48205475199`, Docs `48205475114`, Web `48205475281`, Pages `48205475148` and safe cleanup `48205475168` all passed. Cleanup deleted 0 / preserved 125. Next: refresh seven Dependabot PRs and finish orphan audit.
+- 2026-12-09 — Merged PR #221, PR #223 (`8342b57e`) and PR #80 (`02ddb492`); issue #222 closed; open state now 6 PRs / 12 issues / 125 branches. Main CI `48206784958`, CodeQL `48206785099`, Docs Sync `147972578168`, Web `48206784954` and Pages `48206784899` passed. Cleanup run `48206784999` failed safely on an already-removed Dependabot branch (zero deletions); 404 guard is in PR #225. Next: merge cleanup fix, refresh six Dependabot PRs and finish orphan audit.
 
 ## خلاصه اجرایی
 
@@ -116,7 +116,7 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 ## CI — آخرین شواهد واقعی main
 
-**آخرین main تأییدشده:** SHA `8342b57e420c55077088baf0f1cccffacd81d55b` پس از ادغام PR #223. CI `48205475176`، CodeQL `48205475199`، Docs `48205475114`، Web `48205475281`، Pages `48205475148` و cleanup `48205475168` همگی PASS شدند:
+**آخرین main تأییدشده:** SHA `02ddb492b5944fd80471fd7322352ee1fd568543` پس از ادغام PR #80. CI `48206784958`، CodeQL `48206785099`، Docs Sync `147972578168`، Web `48206784954` و Pages `48206784899` PASS شدند؛ آخرین Link Check `48205475114` روی main قبلی PASS است؛ cleanup `48206784999` با 404 شکست خورد ولی هیچ شاخه‌ای حذف نکرد:
 
 | Workflow | Run | نتیجه |
 |---|---:|---|
