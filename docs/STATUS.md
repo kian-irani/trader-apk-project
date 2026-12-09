@@ -56,6 +56,7 @@
 - Repository profile: set description, homepage and topics from `docs/REPOSITORY_PROFILE.md` in Settings → General; connector cannot update repository metadata.
 - GitHub Pages: deployment run `48205475148` succeeded for main SHA `8342b57e420c55077088baf0f1cccffacd81d55b` and reported the URL above. Open it in a browser to confirm public reachability; the web lookup in this session could not fetch it.
 - GitHub Releases: mark `v0.7.0-preview.1` and `v0.26.0-preview.1/.2` as Legacy Hybrid/WebView/PWA, correct the `.2` release-note version typo, and preserve `v0.7.0-preview.2` as Wellness-only unsigned Native Debug preview; release editing is unavailable to this integration.
+- Branch deletion: the connector has no delete-ref action. In **Code → Branches**, verify SHA and absence of an open PR, then delete `maintenance/branch-hygiene-automation` (`e0e4cbfa131b218d9de8ee07ea253e64d81c3cc6`) because PR #184/current main supersedes its unique changes, and `chore/phase0-repository-sync` (`395613ca72262a626d9d5619fe30a369885559de`) because PR #223 is merged. Do not delete `chore/disable-dependabot-automation` or the preserved incompatible dependency branches.
 - Social preview: upload the 1280×640 rendered image from `assets/social-preview.svg` through Settings → General → Social preview; the integration cannot upload it.
 - GitHub Security: verify Dependency Graph, Dependabot alerts/security updates, CodeQL alert state, secret scanning and push protection in Settings → Code security and analysis; alert endpoints are unavailable to this integration.
 - GitHub Issues: create NATIVE-10..15, UX and DOCS/PHASE 0 milestones and attach all active issues; milestone creation is unavailable to this integration.
@@ -63,7 +64,7 @@
 - Production signing secrets remain owner-controlled; no signing secret is to be committed.
 
 ## Known issues
-- Baseline branch comparisons and dates are complete for all 127 branches; PR #223's SHA-recording cleanup guard is pending merge. The previous main cleanup run deleted zero branches.
+- Baseline branch comparisons and dates are complete for all 125 branches; PR #223's SHA-recording cleanup guard is active. Main cleanup run `48205475168` preserved all 125 branches and deleted zero.
 - Seven remaining Dependabot PRs are stale (40–104 commits behind) and tracked by Issue #224; they must be refreshed and tested on exact current-main heads before merge.
 - Public Pages reachability and GitHub security alert/secret-scanning settings remain owner-verification items; deployment itself succeeded.
 - Native physical-device QA remains open; CI is not device QA.
@@ -188,7 +189,7 @@ UX-00 تا UX-07 همگی Partial هستند؛ PR #191 فقط جهت ریشه La
 
 **تاریخچه Dependabot:** Snapshot قدیمی روی main SHA `dce79e37c9f2681e793580722099586b428ac935` هر ۱۱ PR اولیه را یک Commit جلوتر و ۲۸ تا ۹۲ Commit عقب‌تر نشان می‌داد؛ نتایج آن فقط تاریخی‌اند. مقایسه کامل baseline جدید و تصمیم هر PR در `docs/SYNC_REPORT.md` ثبت شده است.
 
-**Branch cleanup audit:** Workflow تاریخی [48128452407](https://github.com/kian-irani/trader-apk-project/actions/runs/48128452407) روی SHA قدیمی `dce79e37c9f2681e793580722099586b428ac935`، `Deleted 0; preserved 111` گزارش کرد. آخرین main cleanup run [48198920973](https://github.com/kian-irani/trader-apk-project/actions/runs/48198920973) روی `d45da8339194c632151c4142b7bac553399f95f6` نیز صفر شاخه حذف کرد. شاخه‌های دارای diff منحصربه‌فرد حفظ شدند.
+**Branch cleanup audit:** Main run [48205475168](https://github.com/kian-irani/trader-apk-project/actions/runs/48205475168) on `8342b57e420c55077088baf0f1cccffacd81d55b` reported `Deleted 0; preserved 125`. All diverged branches remain preserved pending semantic diff review.
 
 ## GitHub Issues
 
