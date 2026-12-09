@@ -203,7 +203,7 @@ fun LifeScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
-        TraderSectionHeader(title = "سلامت و عادت‌ها", subtitle = "خواب، عادت‌های روزانه و یادآورها")
+        TraderSectionHeader(title = "سلامت و عادت‌ها", subtitle = "خواب، عادت‌های روزانه و یادآورها", modifier = Modifier.testTag("life_screen_header"))
         if (visibleTabs.isNotEmpty()) {
             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 visibleTabs.forEach { option ->

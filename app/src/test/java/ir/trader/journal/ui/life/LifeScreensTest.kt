@@ -48,6 +48,7 @@ class LifeScreensTest {
             }
         }
 
+        composeRule.onNodeWithTag("life_screen_header").assertIsDisplayed()
         composeRule.onNodeWithText("ثبت خودکار خواب").fetchSemanticsNode()
         composeRule.onNodeWithText(
             "اطلاعات خواب از برنامه‌های سلامت متصل به Health Connect خوانده می‌شود؛ ثبت دستی خواب در این بخش انجام نمی‌شود.",
