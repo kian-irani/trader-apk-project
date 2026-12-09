@@ -20,10 +20,12 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.onDispose
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -62,18 +64,31 @@ fun FullAppBackupScreen(
     var restorePassphrase by remember { mutableStateOf("") }
     var encryptedBackup by remember { mutableStateOf<String?>(null) }
     var preview by remember { mutableStateOf<FullAppBackupRestorePreview?>(null) }
-    var pendingExport by remember { mutableStateOf<String?>(null) }
+    var pendingExport by remember { mutableStateOf<ByteArray?>(null) }
     var busy by remember { mutableStateOf(false) }
     var showRestoreConfirmation by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
     var failure by remember { mutableStateOf<String?>(null) }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            pendingExport?.fill(0)
+            pendingExport = null
+            exportPassphrase = ""
+            confirmExportPassphrase = ""
+            restorePassphrase = ""
+            encryptedBackup = null
+            preview = null
+        }
+    }
 
     val createDocument = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/octet-stream"),
     ) { uri: Uri? ->
         val payload = pendingExport
         if (uri == null || payload == null) {
-            pendingExport = null
+            payload?.fill(0)
+            if (pendingExport === payload) pendingExport = null
         } else {
             scope.launch {
                 busy = true
@@ -81,14 +96,15 @@ fun FullAppBackupScreen(
                     withContext(Dispatchers.IO) {
                         val output = context.contentResolver.openOutputStream(uri, "wt")
                             ?: throw IOException("امکان نوشتن فایل پشتیبان وجود ندارد.")
-                        output.use { it.write(payload.toByteArray(StandardCharsets.UTF_8)) }
+                        output.use { it.write(payload) }
                     }
                     status = "فایل پشتیبان رمزگذاری‌شده ذخیره شد."
                     failure = null
                 } catch (error: Exception) {
                     failure = error.message ?: "ذخیره فایل پشتیبان ناموفق بود."
                 } finally {
-                    pendingExport = null
+                    payload.fill(0)
+                    if (pendingExport === payload) pendingExport = null
                     busy = false
                 }
             }
@@ -175,11 +191,14 @@ fun FullAppBackupScreen(
                                     } finally {
                                         secret.fill('\u0000')
                                     }
-                                    pendingExport = payload
+                                    pendingExport?.fill(0)
+                                    pendingExport = payload.toByteArray(StandardCharsets.UTF_8)
                                     exportPassphrase = ""
                                     confirmExportPassphrase = ""
                                     createDocument.launch("life-trading-assistant-backup.lta")
                                 } catch (error: Exception) {
+                                    pendingExport?.fill(0)
+                                    pendingExport = null
                                     failure = error.message ?: "ساخت نسخه پشتیبان ناموفق بود."
                                 } finally {
                                     busy = false
