@@ -1,12 +1,13 @@
-> آخرین بازبینی: 2026-12-09؛ PRهای #246 تا #257 در main ادغام شده‌اند. آخرین merge ثبت‌شده: `a180805f0c787c87494eff6e4d01ba4e550835b1`.
+> آخرین بازبینی: 2026-12-09؛ PRهای #246 تا #259 در main ادغام شده‌اند. آخرین merge ثبت‌شده: `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c`.
 > PR #252 (همگام‌سازی STATUS/PLAN/Roadmap و inventory شاخه‌ها) با تمام exact-head checks موفق ادغام شد؛ merge SHA: `af48b4f9b01836dfed975332181516c2d27653b2`؛ PR head: `52394294e02cb25e102010b2700fc7affcadcb2b`.
 > Post-merge Android CI `48305625324` و CodeQL `48305625258` روی main SHA `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` هر دو PASS شدند.
 > Safe cleanup run `48308431941` موفق شد: ۲ شاخه دقیقاً ادغام‌شده (#250 و #251) حذف و ۷۳ شاخه حفظ شدند؛ هیچ شاخه دارای تغییر منحصربه‌فرد حذف نشد.
+> Safe cleanup run `48323053841` روی main SHA `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c` موفق شد اما به‌دلیل قدیمی‌بودن inventory، ۰ شاخه حذف و ۷۹ شاخه حفظ شدند؛ snapshot تازهٔ ۷۹ tip SHA در `SYNC_REPORT.md` ثبت شده تا دور بعد فقط شاخه‌های اثبات‌شدهٔ ادغام‌شده دوباره ارزیابی شوند.
 > پذیرش فیزیکی Android، Health Connect، MT5 notification listener، RTL/TalkBack و Doze همچنان باز است و با CI جایگزین نشده است.
 > جزئیات فازها در [MASTER_ROADMAP.md](MASTER_ROADMAP.md) و تسک‌ها در [PLAN.md](PLAN.md).
 
 ## Current real state
-- Main: آخرین merge ثبت‌شده `a180805f0c787c87494eff6e4d01ba4e550835b1`; PRهای #246 تا #257 از جمله #255 (نمایش حساب ژورنال در MT5 close import)، #256 (توکن‌های معنایی فاصله‌گذاری) و #257 (آزمون font scale 1.3x برای Today و Trading) ادغام شده‌اند.
+- Main: آخرین merge ثبت‌شده `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c`; PRهای #246 تا #259 از جمله #258 (RTL صریح در آزمون‌های font scale 1.3x برای Today و Trading) و #259 (رگرسیون دو مرحله رضایت MT5) و #255 (نمایش حساب ژورنال در MT5 close import)، #256 (توکن‌های معنایی فاصله‌گذاری) و #257 (آزمون font scale 1.3x برای Today و Trading) ادغام شده‌اند.
 - #251: آزمون Compose برای Sleep/Habits بدون Planner، Study-only و Fitness-only Wellness، و empty state برای Wellness بدون ماژول فعال؛ تمام exact-head checks PASS.
 - #246: Compose regression برای Today تضمین می‌کند ورودی‌های Life، Wellness و Personal در زمان غیرفعال‌بودن Planner همچنان نمایش داده و callback متناظر را اجرا کنند.
 - #248: Registry اصلاح شد؛ Sleep، Habits، Fitness، Study و Personal مستقل از Planner هستند؛ Journal→Trading و Reports→Planner+Trading حفظ شده‌اند.
@@ -14,7 +15,9 @@
 - #251: screen-level regressions استقلال Life و Wellness از Planner اضافه شد؛ هیچ کد production، schema، dependency، permission یا MT5 behavior تغییر نکرد.
 - #255: در انتخاب Close Import، alias حساب ژورنال کنار هویت masked حساب MT5 برای هر candidate نمایش داده می‌شود؛ تست Compose برای دو حساب هم‌نماد افزوده شد.
 - #256: فاصله‌گذاری `AppNavigation` و `FullAppBackupScreen` به `TraderSpacing` منتقل شد؛ توکن‌های `formGap` و `sectionGap` و تست مقیاس توکن‌ها افزوده شدند.
-- #257: تست‌های Compose/Robolectric برای دسترسی‌پذیری Today و Trading در font scale برابر 1.3x اضافه شدند؛ ۹ بررسی exact-head موفق و PR با merge SHA `a180805f0c787c87494eff6e4d01ba4e550835b1` ادغام شد.
+- #257: تست‌های Compose/Robolectric برای دسترسی‌پذیری Today و Trading در font scale برابر 1.3x اضافه شدند؛ PR با merge SHA `a180805f0c787c87494eff6e4d01ba4e550835b1` ادغام شد.
+- #258: جهت RTL در دو regression مربوط به font scale 1.3x برای Today و Trading صریحاً در CompositionLocal تنظیم و assert شد؛ merge SHA `cf62a74de8f76a95efa1aa1b00ffeedcdb6fa23e`.
+- #259: تست Settings تأیید می‌کند لینک تنظیمات Notification Access تا فعال‌شدن رضایت داخل برنامه غیرفعال است و مقدار رضایت هنگام Save ذخیره می‌شود؛ بدون اعطای خودکار مجوز یا تغییر capture؛ merge SHA `df1db0c9bb595ac0e68ef9ec4db25e67d273ea3c`.
 - Exact-head #248: Android CI، CodeQL هر دو زبان، Dependency Review، Documentation Link Check و Artwork PASS؛ post-merge CI `48300532780` و CodeQL `48300532697` PASS.
 - Exact-head #249: Android CI، CodeQL هر دو زبان، Dependency Review، Documentation Link Check و Artwork PASS؛ post-merge CI `48301797829`، CodeQL `48301797881`، Documentation Link Check `48301798080` و cleanup `48301797768` PASS.
 - Safe cleanup: `48308431941` حذف ۲ / حفظ ۷۳؛ فقط شاخه‌های دقیق PR #250 و #251 حذف شدند؛ شاخه‌های واگرا/منحصربه‌فرد حفظ شدند.
@@ -23,19 +26,19 @@
 - Health Connect، Backup/Restore، permission lifecycle، RTL/font-scale/TalkBack، reminders/Doze و performance به پذیرش روی دستگاه واقعی نیاز دارند؛ CI جایگزین Device QA نیست.
 - Runtime همچنان Kotlin/Compose/Room/DataStore است؛ WebView/HTML/JS از Android runtime حذف شده و خارج از Scope اپ است.
 
-## Phase-by-phase acceptance audit — 2026-12-09 (post PR #257)
+## Phase-by-phase acceptance audit — 2026-12-09 (post PR #259)
 پیاده‌سازی ادغام‌شده معادل پذیرش نهایی فاز نیست. وضعیت زیر از سورس، تست‌ها، PRهای ادغام‌شده و Issueهای باز استخراج شده است.
 
 | فاز | وضعیت پیاده‌سازی | مانده واقعی برای خروج |
 |---|---|---|
 | A — Product & Architecture | پایه Native تکمیل؛ Kotlin/Compose، Room، DataStore، Repository و Toolchain در main | فقط کنترل پیوسته کیفیت و سازگاری؛ تغییر Toolchain نیازمند compatibility matrix است |
-| B — Onboarding, Settings & Permissions | یکپارچه؛ ناسازگاری dependency ماژول‌ها در #248 رفع و تست شده | denied/revoked، بازگشت از تنظیمات Android، resume/skip، timezone، Permission Center و TalkBack روی دستگاه؛ #44/#47 |
+| B — Onboarding, Settings & Permissions | یکپارچه؛ ناسازگاری dependency ماژول‌ها در #248 رفع و تست شده | denied/revoked، بازگشت از تنظیمات Android، resume/skip، timezone، Permission Center و TalkBack روی دستگاه؛ regression خودکار dual-consent برای MT5 در #259 افزوده شد؛ #44/#47 |
 | C — Life Core | ورودی‌های مستقل Life/Wellness/Personal در #246 و registry مستقل از Planner در #248 پوشش داده شدند | چرخه end-to-end برنامه/یادآور/ثبت، حالت خطا، timezone/DST، restart و Health Connect واقعی؛ #4/#46/#50 |
 | D — Trading Journal & Risk | هسته پیاده‌سازی‌شده؛ پذیرش UX/محاسبات باز | محاسبات گزارش، حساب/ارز، edge case عددی، فیلتر/جزئیات/فرمت و UX نهایی؛ #31/#52 |
-| E — MT5 Read-only | pipeline و محافظت‌های واردسازی ادغام‌شده؛ #237/#242/#244 | grant/revoke مستقل، force-stop/restart، reconnect، قالب واقعی اعلان و اثبات عدم ذخیره/Log متن خام؛ #45/#48/#49 |
+| E — MT5 Read-only | pipeline و محافظت‌های واردسازی ادغام‌شده؛ #237/#242/#244 | grant/revoke مستقل، force-stop/restart، reconnect، قالب واقعی اعلان و اثبات عدم ذخیره/Log متن خام؛ تست consent gate در #259 اضافه شد اما QA فیزیکی lifecycle همچنان باز است؛ #45/#48/#49 |
 | F — Backup & Restore | پیاده‌سازی و تست خودکار ادغام‌شده؛ encryption، SAF و crash recovery در کد | قطع فرایند، رمز/فایل خراب، داده بزرگ، Reminder و restore واقعی روی گوشی؛ #32 |
 | G — Reports & Behavioral Review | گزارش‌های پایه ادغام‌شده | صحت محاسبات، مرز بازه/زمان، ارز و حساب، داده خالی/نامعتبر و UX نهایی |
-| H — Security, Accessibility & Performance | جزئی؛ CodeQL و تست‌های semantic/contrast/font-scale بخشی از پوشش خودکارند | ممیزی جامع امنیت/حریم خصوصی، RTL/LTR کامل، TalkBack، focus، touch target، scale 1.0/1.3/1.8 (Today و Trading دارای regression خودکار 1.3x و پوشش‌های قبلی 1.8/2.0x هستند؛ سایر مقصدها هنوز نیازمند پوشش‌اند) و performance روی دستگاه؛ #31/#52 |
+| H — Security, Accessibility & Performance | جزئی؛ CodeQL و تست‌های semantic/contrast/font-scale بخشی از پوشش خودکارند | ممیزی جامع امنیت/حریم خصوصی، RTL/LTR کامل، TalkBack، focus، touch target، scale 1.0/1.3/1.8 (Today و Trading دارای regression خودکار 1.3x با assert صریح RTL در #257/#258 و پوشش‌های قبلی 1.8/2.0x هستند؛ سایر مقصدها هنوز نیازمند پوشش‌اند) و performance روی دستگاه؛ #31/#52 |
 | I — Native Parity & Legacy Retirement | مرز Runtime بومی تکمیل؛ WebView Activity/JS bridge از APK حذف شده‌اند | ممیزی dependency/artifact، نصب/ارتقا، restart، reminders، backup و smoke روی گوشی؛ #32 |
 | J — Release Candidate & Preview | مسدود | عبور از تمام Gateهای A–I، پذیرش دستگاه، artifact provenance و تأیید انتشار؛ Preview موجود فقط Wellness-only و unsigned Debug است |
 
