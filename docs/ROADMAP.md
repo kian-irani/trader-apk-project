@@ -4,9 +4,11 @@
 
 ## وضعیت آخرین ادغام — 2026-12-09
 
-- آخرین main SHA: `df5d85db17b6394a7869fd2fcb23868a993ff380` (پس از ادغام PR #287).
+- آخرین main SHA: `2715d91f0e31c2e4d009d5e61cae7f62fa3c246d` (پس از ادغام PR #289).
 - PR #285 ادغام شد: تست Compose فیلتر ۷ روز و «همه تاریخچه»؛ بدون تغییر محاسبات production.
-- PR #287 ادغام شد: همگام‌سازی STATUS/PLAN/ROADMAP با handoff پس از گزارش‌ها؛ تمام ۹ exact-head check پیش از merge موفق بودند.
+- PR #287 و #288 ادغام شدند: handoff و اسناد وضعیت با ۹ بررسی exact-head موفق.
+- PR #289 ادغام شد: پاک‌سازی payload و گذرواژه‌های موقت Backup UI؛ Android CI، lint، Room schema، CodeQL و سایر بررسی‌های exact-head موفق.
+- CI پس از merge روی main باید قبل از انتشار Preview نیز سبز تأیید شود.
 - UI consolidation: #273 و #275 تا #280 ادغام شده‌اند؛ #277 هدر Trading/Reports، #278 Life، #279 Planner و #280 Today را پوشش می‌دهند.
 - آخرین بررسی Pull Requestهای باز، فهرست خالی برگرداند. این مورد باید پیش از هر merge/cleanup بعدی دوباره بررسی شود.
 - CI سبز یا ادغام کد به‌تنهایی به معنی انتشار نیست. پذیرش واقعی دستگاه، مجوزها، MT5، Health Connect، Backup/Restore، accessibility و Doze همچنان مانع RC کامل‌اند.

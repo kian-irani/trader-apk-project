@@ -1,11 +1,13 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ main: `df5d85db17b6394a7869fd2fcb23868a993ff380`. PR #287 با ۹ بررسی exact-head موفق ادغام شد؛ PR #285 تست فیلتر ۷ روز/همه تاریخچه را اضافه کرد. آخرین inventory هیچ PR بازی نشان نداد.
+> آخرین بازبینی: 2026-12-09؛ main: `2715d91f0e31c2e4d009d5e61cae7f62fa3c246d`. PR #288 و #289 با موفقیت ادغام شدند؛ PR #289 پس از ۹ بررسی exact-head موفق شامل Android CI و CodeQL ادغام شد.
 > مرجع وضعیت و موانع انتشار: [STATUS.md](STATUS.md)؛ معیارهای خروج فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md).
 
 ## 0. وضعیت اجرایی جاری
 
-- [ ] **DOC-05 — همگام‌سازی handoff پس از PR #285 و #287**: STATUS/PLAN/ROADMAP با main SHA و ادغام‌های واقعی به‌روز می‌شوند.
+- [x] **DOC-05 — همگام‌سازی handoff پس از PR #285 و #287**: PR #288 ادغام شد؛ STATUS/PLAN/ROADMAP با main SHA و ادغام‌های واقعی همگام شدند.
+- [x] **SEC-BACKUP-01 — پاک‌سازی داده‌های حساس UI پشتیبان‌گیری**: PR #289؛ payload موقت export به ByteArray قابل صفرکردن تبدیل شد، buffer نوشتن پس از اتمام پاک می‌شود و state گذرواژه/restore هنگام خروج از صفحه reset می‌شود؛ بدون تغییر قالب فایل یا منطق رمزنگاری.
+- [ ] **DEVICE-TEST-APK-01 — پذیرش APK آزمایشی روی Galaxy A53**: نصب/ارتقا، پایداری، مجوزها، MT5، Health Connect، Backup/Restore، اعلان و RTL/TalkBack؛ شواهد و بازخورد مالک محصول لازم است.
 - [x] **QA-REPORT-01 — regression فیلتر گزارش**: تست Compose برای بازه ۷ روز و بازگشت به همه تاریخچه؛ بدون تغییر محاسبات تولید.
 - [x] **UX-12 — هدرهای Trading/Reports**: PR #277 ادغام شد.
 - [x] **UX-13 — هدرهای Onboarding/Settings**: PR #273 ادغام شد.
