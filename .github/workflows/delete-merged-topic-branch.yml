@@ -20,94 +20,203 @@ jobs:
       github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - name: Delete merged branch or audit stale refs
+      - name: Checkout cleanup policy and governance inventory
+        uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Delete only verified merged or fully contained branches
         uses: actions/github-script@v9
         with:
           script: |
+            const {
+              findSafeSquashMergePr,
+              hasRecordedExactSha,
+              isFullyContainedInMain,
+              isMergeCommitReachableFromMain,
+            } = require('./scripts/branch-cleanup-policy.cjs');
             const { owner, repo } = context.repo;
+            const ownerRepo = `${owner}/${repo}`;
 
             if (context.eventName === 'workflow_dispatch' && context.ref !== 'refs/heads/main') {
               core.setFailed('Manual cleanup must run from the canonical main branch.');
               return;
             }
 
-            const [branches, openPulls] = await Promise.all([
+            const [branches, openPulls, closedPulls] = await Promise.all([
               github.paginate(github.rest.repos.listBranches, {
                 owner, repo, per_page: 100,
               }),
               github.paginate(github.rest.pulls.list, {
                 owner, repo, state: 'open', per_page: 100,
               }),
+              github.paginate(github.rest.pulls.list, {
+                owner, repo, state: 'closed', per_page: 100,
+              }),
             ]);
             const openHeads = new Set(
               openPulls
-                .filter(p => p.head.repo && p.head.repo.full_name === `${owner}/${repo}`)
+                .filter(p => p.head.repo && p.head.repo.full_name === ownerRepo)
                 .map(p => p.head.ref)
             );
+            const mergedPullRequests = closedPulls.filter(p =>
+              p.merged_at
+              && p.base?.ref === 'main'
+              && p.base?.repo?.full_name === ownerRepo
+              && p.head?.repo?.full_name === ownerRepo
+              && p.head?.ref
+              && p.head?.sha
+              && p.merge_commit_sha
+            );
+
+            let inventoryText = null;
+            try {
+              const inventory = await github.rest.repos.getContent({
+                owner, repo, path: 'docs/SYNC_REPORT.md', ref: 'main',
+              });
+              if (inventory.data.type === 'file' && inventory.data.content) {
+                inventoryText = Buffer.from(inventory.data.content, 'base64').toString('utf8');
+              }
+            } catch (error) {
+              core.warning(`Branch inventory unavailable; all candidate refs will be preserved: ${error.message}`);
+            }
+
+            const mergeReachability = new Map();
+            async function mergeCommitIsOnMain(mergeSha) {
+              if (!mergeReachability.has(mergeSha)) {
+                mergeReachability.set(mergeSha, (async () => {
+                  try {
+                    // With the merge commit as base and main as head, an 'ahead'
+                    // or 'identical' result proves the merge commit is reachable.
+                    const result = await github.rest.repos.compareCommitsWithBasehead({
+                      owner, repo, basehead: `${mergeSha}...main`,
+                    });
+                    return isMergeCommitReachableFromMain(result.data);
+                  } catch (error) {
+                    if (error.status === 404) {
+                      core.info(`Preserved: merge commit ${mergeSha} is not reachable/available from main.`);
+                      return false;
+                    }
+                    throw error;
+                  }
+                })());
+              }
+              return mergeReachability.get(mergeSha);
+            }
+
+            async function branchHasOpenPullRequest(branchName) {
+              const latestOpen = await github.paginate(github.rest.pulls.list, {
+                owner, repo, state: 'open', per_page: 100,
+              });
+              return latestOpen.some(p =>
+                p.head?.repo?.full_name === ownerRepo && p.head.ref === branchName
+              );
+            }
 
             let deleted = 0;
             let preserved = 0;
             for (const branch of branches) {
-              if (branch.name === 'main' || branch.protected || openHeads.has(branch.name)) {
+              const branchName = branch.name;
+              const branchSha = branch.commit?.sha;
+
+              if (branchName === 'main' || branch.protected || openHeads.has(branchName)) {
                 preserved++;
-                core.info(`Preserved protected/main/open-PR branch: ${branch.name}`);
+                core.info(`Preserved protected/main/open-PR branch: ${branchName}`);
                 continue;
               }
 
+              if (!branchSha || !inventoryText || !hasRecordedExactSha(inventoryText, branchSha)) {
+                preserved++;
+                core.warning(`Preserved ${branchName}: exact current tip SHA is not recorded in docs/SYNC_REPORT.md.`);
+                continue;
+              }
+
+              // Squash merges are not ancestry-equivalent to their original PR head.
+              // Require a merged, same-repository PR to main with an exact, recorded
+              // head SHA, and prove its merge commit is actually reachable from main.
+              const mergedPull = findSafeSquashMergePr({
+                ownerRepo,
+                branch,
+                openHeads,
+                mergedPullRequests,
+                inventoryText,
+              });
+              if (mergedPull) {
+                if (!await mergeCommitIsOnMain(mergedPull.merge_commit_sha)) {
+                  preserved++;
+                  core.warning(`Preserved ${branchName}: PR #${mergedPull.number} merge commit is not reachable from main.`);
+                  continue;
+                }
+
+                let latestBranch;
+                try {
+                  latestBranch = await github.rest.repos.getBranch({
+                    owner, repo, branch: branchName,
+                  });
+                } catch (error) {
+                  if (error.status === 404) {
+                    core.info(`Skipped ${branchName}: ref disappeared before deletion; no deletion attempted.`);
+                    continue;
+                  }
+                  throw error;
+                }
+                if (latestBranch.data.commit.sha !== branchSha || latestBranch.data.protected
+                    || await branchHasOpenPullRequest(branchName)) {
+                  preserved++;
+                  core.warning(`Preserved ${branchName}: tip/protection/open-PR state changed during verification.`);
+                  continue;
+                }
+
+                await github.rest.git.deleteRef({ owner, repo, ref: `heads/${branchName}` });
+                deleted++;
+                core.info(`Deleted squash-merged branch ${branchName}; PR #${mergedPull.number}; exact head ${branchSha}; merge ${mergedPull.merge_commit_sha} is on main.`);
+                continue;
+              }
+
+              // Keep the existing non-squash path, but require a complete,
+              // exact empty diff; incomplete GitHub compare data fails closed.
               let comparison;
               try {
                 comparison = await github.rest.repos.compareCommitsWithBasehead({
-                  owner,
-                  repo,
-                  basehead: `main...${branch.name}`,
+                  owner, repo, basehead: `main...${branchName}`,
                 });
               } catch (error) {
                 if (error.status === 404) {
-                  core.info(`Skipping ${branch.name}: branch disappeared after inventory; no deletion attempted.`);
+                  core.info(`Skipping ${branchName}: branch disappeared after inventory; no deletion attempted.`);
                   continue;
                 }
                 throw error;
               }
 
-              const hasUniqueDiff =
-                !Array.isArray(comparison.data.files) || comparison.data.files.length > 0;
-              if (comparison.data.ahead_by !== 0 && hasUniqueDiff) {
+              if (!isFullyContainedInMain(comparison.data)) {
                 preserved++;
                 core.info(
-                  `Preserved diverged branch ${branch.name}; ahead_by=${comparison.data.ahead_by}; changed_files=${comparison.data.files?.length ?? 'unknown'}`
+                  `Preserved diverged/unique branch ${branchName}; ahead_by=${comparison.data.ahead_by}; changed_files=${comparison.data.files?.length ?? 'unknown'}`
                 );
                 continue;
               }
 
-              // Governance guard: never delete a branch unless its exact tip SHA
-              // is already preserved in the committed Phase 0 inventory on main.
-              let inventory;
+              let latestBranch;
               try {
-                inventory = await github.rest.repos.getContent({
-                  owner,
-                  repo,
-                  path: 'docs/SYNC_REPORT.md',
-                  ref: 'main',
+                latestBranch = await github.rest.repos.getBranch({
+                  owner, repo, branch: branchName,
                 });
               } catch (error) {
-                preserved++;
-                core.warning(`Preserved ${branch.name}: docs/SYNC_REPORT.md is unavailable`);
-                continue;
+                if (error.status === 404) {
+                  core.info(`Skipped ${branchName}: ref disappeared before deletion; no deletion attempted.`);
+                  continue;
+                }
+                throw error;
               }
-              const inventoryText = Buffer.from(inventory.data.content, 'base64').toString('utf8');
-              if (!inventoryText.includes(branch.commit.sha)) {
+              if (latestBranch.data.commit.sha !== branchSha || latestBranch.data.protected
+                  || await branchHasOpenPullRequest(branchName)) {
                 preserved++;
-                core.warning(`Preserved ${branch.name}: tip SHA ${branch.commit.sha} is not recorded in docs/SYNC_REPORT.md`);
+                core.warning(`Preserved ${branchName}: tip/protection/open-PR state changed during verification.`);
                 continue;
               }
 
-              await github.rest.git.deleteRef({
-                owner,
-                repo,
-                ref: `heads/${branch.name}`,
-              });
+              await github.rest.git.deleteRef({ owner, repo, ref: `heads/${branchName}` });
               deleted++;
-              core.info(`Deleted branch fully contained in main with recorded tip SHA ${branch.commit.sha}: ${branch.name}`);
+              core.info(`Deleted branch fully contained in main with recorded tip SHA ${branchSha}: ${branchName}`);
             }
 
             core.notice(`Cleanup complete. Deleted ${deleted}; preserved ${preserved}.`);

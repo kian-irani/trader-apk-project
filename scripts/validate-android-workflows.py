@@ -98,12 +98,17 @@ def main() -> None:
     required_cleanup_guards = (
         "push:\n    branches: [main]",
         "github.event_name == 'push' || github.event_name == 'workflow_dispatch'",
-        "branch.name === 'main' || branch.protected || openHeads.has(branch.name)",
-        "comparison.data.ahead_by !== 0 && hasUniqueDiff",
-        "comparison.data.files.length > 0",
+        "uses: actions/checkout@v5",
+        "if (branchName === 'main' || branch.protected || openHeads.has(branchName))",
+        "findSafeSquashMergePr",
+        "hasRecordedExactSha",
+        "isMergeCommitReachableFromMain",
+        "basehead: `${mergeSha}...main`",
+        "isFullyContainedInMain(comparison.data)",
+        "latestBranch.data.commit.sha !== branchSha",
+        "await branchHasOpenPullRequest(branchName)",
         "if (error.status === 404)",
-        "branch disappeared after inventory; no deletion attempted.",
-        "ref: `heads/${branch.name}`",
+        "ref: `heads/${branchName}`",
     )
     for guard in required_cleanup_guards:
         if guard not in cleanup:
