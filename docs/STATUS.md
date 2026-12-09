@@ -1,10 +1,10 @@
 # وضعیت پروژه — مرجع واحد جاری
 
-> آخرین بازبینی: 2026-12-09؛ آخرین main `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` (ادغام PR #220؛ post-merge Android CI و CodeQL در حال اجرا هستند).  
+> آخرین بازبینی: 2026-12-09؛ آخرین main `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` (ادغام PR #220؛ post-merge Android CI و CodeQL هر دو زبان PASS).  
 > مخزن: `kian-irani/trader-apk-project` · شاخه اصلی: `main`  
 > آخرین SHA کد Native با تمام Checkهای exact-head موفق: `93d6cf6db98b7da5f0b7e7a06261146a8a5fe38a` (PR #216). Post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و Safe cleanup روی main SHA `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` موفق‌اند (Runs: `48168793615`، `48168793612`، `48168793769`).  
 > **در حال بررسی:** PR #219 با head `5a60db4ace36d26ce05dab9ea67ae4ee999fdacb`؛ CI قبلی `48195397179` در تست Compose شکست داشت چون `assertIsDisplayed` برای متن metadata خارج viewport مناسب نبود. تست به بررسی وجود متن حساب و reference ticket در unmerged semantics tree تغییر کرد و testTag موقت از UI حذف شد. CI جدید `48196069423` و CodeQL جدید `48196069427` روی head فعلی در حال اجرا هستند؛ CodeQL قبلی `48195397305` روی head قبلی موفق شد. Dependency Review، Documentation Link Check، Artwork و JavaScript/Workflow lint موفق شده‌اند؛ Android Debug + Room schema و Java/Kotlin CodeQL هنوز نتیجه نهایی نداشتند. PR قابل merge گزارش شده اما تا PASS کامل exact-head ادغام نمی‌شود.
-> **Workstream موازی Accessibility:** PR #220 با squash merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد؛ تمام Checkهای exact-head موفق‌اند (CI `48195324206`، CodeQL `48195324122`، Docs `48195324123`، Dependency Review `48195324112`، Artwork `48195324145`). Post-merge verification در حال اجراست؛ Device QA همچنان لازم است.
+> **Workstream موازی Accessibility:** PR #220 با squash merge SHA `8a32dd9a06e04ba82c5d6ee034f0e5f2d8a89b02` ادغام شد؛ تمام Checkهای exact-head موفق‌اند (CI `48195324206`، CodeQL `48195324122`، Docs `48195324123`، Dependency Review `48195324112`، Artwork `48195324145`). Post-merge Android CI و CodeQL هر دو PASS هستند؛ Device QA همچنان لازم است.
 
 ## خلاصه اجرایی
 
