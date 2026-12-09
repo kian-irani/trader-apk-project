@@ -20,12 +20,12 @@
 - ۱۱ Issue باز فعلی مربوط به پذیرش Native/UX/Device QA هستند؛ هیچ PR بازی در snapshot مبنا وجود ندارد.
 
 ## Prioritized micro-task backlog
-- [x] P0.1 — شمارش زنده branch refs و اجرای cleanup امن انجام شد؛ snapshot تاریخ‌دار تفصیلی branch SHA/date/diff در `docs/SYNC_REPORT.md` هنوز باید از ۱۲۵ به ۱۳۲ ref به‌روز شود، بنابراین ممیزی کامل branch-level همچنان باز است.
+- [ ] P0.1 — شمارش زنده ۱۳۲ branch ref و cleanup امن انجام شد (۰ حذف / ۱۳۱ حفظ)؛ snapshot تاریخ‌دار تفصیلی tip SHA/date/ahead-behind/diff برای همهٔ refهای فعلی هنوز باید refresh شود؛ تا آن زمان ممیزی branch-level کامل نیست.
 - [x] P0.2 — Dependency refreshهای سازگار بررسی و ادغام شدند؛ Issue #224 بسته است. #228، #229، #231، #232 و #233 merged؛ #230 و #227 closed-unmerged/superseded؛ #79/#85/#87/#88 closed-incompatible و branch tipها حفظ شده‌اند.
 - [x] P0.3a — وضعیت Issueهای فعال بازبینی شد؛ ۱۱ Issue باز باقی مانده‌اند و dependency/cleanup issueها (#224/#225) بسته شده‌اند. هر Issue Native باز باید milestone و label مناسب داشته باشد؛ انتساب milestone همچنان owner-only است.
 - [ ] P0.3b — ایجاد NATIVE-10..15، UX و DOCS/PHASE 0 milestone و انتساب Issueها؛ این قابلیت از اتصال فعلی قابل انجام نیست و نیازمند مالک است.
 - [ ] P0.4 — بررسی ۱۰ اجرای آخر هر workflow، CodeQL/Dependabot/secret-scanning alerts، Branch Ruleset و دسترسی عمومی Pages؛ تنظیمات امنیتی و Admin نیازمند بررسی مالک است.
-- [ ] P0.5 — ممیزی semantic orphan/reference graph کامل نشده است. تعداد مستندات tracked در آخرین فهرست ۴۹ است؛ hub فعلی ۳۲ سند مرجع را مستقیم فهرست می‌کند. مسیرهای legacy، draft، snapshot و template باید از اسناد عملیاتی تفکیک و همهٔ ارجاع‌های داخلی cross-check شوند.
+- [ ] P0.5 — ممیزی semantic orphan/reference graph کامل نشده است. تعداد مستندات tracked برابر ۴۹ است؛ در نسخهٔ قبلی hub، ۳۲ سند مستقیم فهرست شده بود و این reconciliation تعداد لینک‌های مستقیم به ۴۶ سند را رساند؛ دو مورد PROJECT_STATUS و issues-drafts عمداً فقط در توضیح آرشیو/پیش‌نویس ذکر شده‌اند. مسیرهای legacy، draft، snapshot و template باید از اسناد عملیاتی تفکیک و همهٔ ارجاع‌های داخلی cross-check شوند.
 - [x] P0.6 — docs-sync script/CI، PR checklist، bilingual milestone guard، relative-link validation و donation-address guard در main فعال‌اند؛ Documentation sync در CI جاری PASS است.
 - [x] P0.7a — guard حذف branch فقط وقتی SHA دقیق tip در `docs/SYNC_REPORT.md` ثبت شده باشد.
 - [x] P0.7b — race/404 branch cleanup در PR #226 اصلاح شد؛ run `48260111092` روی main جاری PASS شد و صفر branch حذف کرد؛ ۱۳۱ شاخه غیر-main حفظ شدند.

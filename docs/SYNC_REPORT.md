@@ -570,8 +570,8 @@ PR #223 exact-head checks on `395613ca72262a626d9d5619fe30a369885559de`: CI `482
 - Issue inventory after dependency/cleanup completion: 11 open Native/UX/device-acceptance issues; no open PRs. Issue #224 and #225 are closed with reason completed.
 
 ### Documentation reference audit — partial, not declared complete
-The docs tree contains 49 documents; the Documentation hub directly indexes 32 core documents. This snapshot records these classifications:
-- Promote into the hub: `FONTS.md`, `DECISIONS.md`, `DISCUSSIONS.md`, `AUDIT_UX.md`, `adr/ADR-0001-native-android-architecture.md`, `REPO_MAP.md`, `ROADMAP.md`, `PROFILE-README-SNIPPET.md`, `WEB_PWA.md` (explicitly archived), and the native preview/release templates and historical release notes.
+The docs tree contains 49 documents. Before this update, the Documentation hub directly indexed 32 core documents; the refreshed hub now has direct links to 46 documentation files. `README.md` is the index itself; `PROJECT_STATUS.md` and `issues-drafts.md` are intentionally not promoted as current sources. This snapshot records these classifications:
+- Included in the refreshed hub: `FONTS.md`, `DECISIONS.md`, `DISCUSSIONS.md`, `AUDIT_UX.md`, `adr/ADR-0001-native-android-architecture.md`, `REPO_MAP.md`, `ROADMAP.md`, `PROFILE-README-SNIPPET.md`, `WEB_PWA.md` (explicitly archived), and the native preview/release templates and historical release notes.
 - Intentionally do not present as current operational guides: `PROJECT_STATUS.md` is a legacy compatibility pointer; `issues-drafts.md` contains unapproved proposals, not opened issues.
 - `WEB_PWA.md` previously described WebView mirroring as if current; it is now marked as historical only. Native Android runtime remains Kotlin/Compose without WebView/JS bridge.
 - `PROFILE-README-SNIPPET.md` contained a stale Donate URL at repository root; the link now points to `docs/community/DONATE.md`.
