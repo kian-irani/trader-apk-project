@@ -1,6 +1,6 @@
 > آخرین بازبینی: 2026-12-09؛ PRهای #246 تا #251 در main ادغام شده‌اند. آخرین main SHA: `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd`.
 > PR #251 (آزمون استقلال Life/Wellness از Planner) با تمام exact-head checks موفق ادغام شد؛ PR #251 was squash-merged as `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` on 2026-12-09. Exact-head Android CI, CodeQL, Dependency Review, Documentation Link Check and Artwork checks all passed. Post-merge CI `48305625324` and CodeQL `48305625258` were still running at this snapshot; safe cleanup `48305625353` passed and preserved 74 refs (0 deleted) because the newly merged PR branch tip was not yet present in the exact-SHA inventory.
-> Post-merge CI و CodeQL در حال اجرا هستند؛ نتیجه نهایی در Runهای `48305625324` و `48305625258` ثبت خواهد شد.
+> Post-merge Android CI `48305625324` و CodeQL `48305625258` روی main SHA `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` هر دو PASS شدند.
 > Cleanup `48305625353` موفق شد؛ ۰ شاخه حذف و ۷۴ ref حفظ شد. شاخه ادغام‌شده PR #251 تا ثبت tip دقیق در snapshot بعدی حفظ می‌شود.
 > پذیرش فیزیکی Android، Health Connect، MT5 notification listener، RTL/TalkBack و Doze همچنان باز است و با CI جایگزین نشده است.
 > جزئیات فازها در [MASTER_ROADMAP.md](MASTER_ROADMAP.md) و تسک‌ها در [PLAN.md](PLAN.md).
