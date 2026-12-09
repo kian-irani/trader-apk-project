@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Today dashboard module entry-point regression
+
+- Merged PR #246 as 8c2c37b6dde65da0119295b6c4f2fef4e254db84 on 2026-12-09 after all exact-head checks passed. Added a Compose regression proving that enabled Life, Wellness and Personal entry points remain visible and invoke their callbacks when Planner is disabled. Test-only change; no runtime behavior, schema, dependency or permission changes.
+
 ## Unreleased — MT5 close-import regression coverage
 
 - Merged PR #244 as `b8b6656c07a8b77368e2861fe35473abfa1f787f` on 2026-12-09 after all nine exact-head checks passed. Added a Room/Robolectric regression proving that, when two XAUUSD positions are open on the same account, only the explicitly selected position closes and the other remains unchanged; the inbox event becomes REVIEWED only after successful close. No production code, schema, dependency or permission changes.
