@@ -240,89 +240,6 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - هر مرحله پس از تست‌های مرتبط و Required Checks روی exact head و بررسی CI روی main بسته می‌شود؛ Device QA و انتشار تولیدی Owner-only است.
 
 
-## 6. فازهای کیفیت و قابلیت‌های آفلاین — K تا O
-
-این فازها در Scope فعلی و پس از Step A اجرا می‌شوند. هر تغییر با اصل Offline-first، privacy و data-preservation سازگار است.
-
-### K — Quality closure
-- **K1 Docs-sync guard:** schema version و milestone state در README/FEATURES/STATUS یکسان؛ docs-sync محلی و سریع با regression برای drift.
-- **K2 Accessibility release suite:** تمام مقصدهای Planner، Calendar، Personal، Wellness، Reports، MT5 Inbox، Backup، Settings و Onboarding در RTL/LTR، font scale 1.0/1.3/1.8 و TalkBack semantics؛ Heavy suite فقط.
-- **K3 Reports correctness:** فرمول‌های R، win rate، P/L by account/currency، expectancy و مرزهای زمانی با edge/property tests؛ فرمول و sample policy مستند.
-- **K4 Backup resilience:** corrupt/wrong-password/truncated/large/interrupted/older-version restore؛ عدم تغییر داده موجود در شکست.
-- **K5 Device acceptance:** چک‌لیست و اجرای مالک روی Galaxy A53 برای MT5، Health Connect، SAF، alarms/Doze/reboot، RTL/TalkBack و performance؛ Needs-User.
-- **K6 Persian calendar:** Jalali date logic و Persian digits با storage canonical و تست leap-year/timezone؛ dependency جدید فقط با ADR.
-
-### L — Professional trade journal
-هر تغییر Room مشمول schema snapshot تولیدشده، migration، data-preservation test، backup codec version bump و backward restore test است.
-- **L1 Playbook:** setupهای قابل تعریف، rule checklist، tag روی معامله، win rate و average R per setup؛ enforcement نرم است و ذخیره معامله را مسدود نمی‌کند.
-- **L2 Psychology:** emotion قبل/بعد اختیاری، mistake tags و plan-adherence flag.
-- **L3 Statistics v2:** expectancy، profit factor، max drawdown in R، streaks، symbol/session/weekday و heatmap ساعت×روز محلی؛ minimum-sample warning.
-- **L4 Saved filters/export:** فیلترهای ذخیره‌شده و CSV/Markdown export از طریق SAF.
-- **L5 Screenshot attachments — Needs-Owner:** ADR درباره backup inclusion/size پیش از پیاده‌سازی؛ پس از پذیرش، Photo Picker و app-private storage.
-- **L6 Local search:** جست‌وجوی notes/tags/symbols با normalization فارسی؛ بدون شبکه.
-
-### M — Risk rules و Prop-firm tracker
-- **M1 Rules:** سقف زیان روزانه/هفتگی، تعداد معامله و cooldown؛ هشدار محلی، نه اجرای سفارش.
-- **M2 Profiles:** پروفایل Prop Firm کاملاً دستی و threshold alerts بر اساس داده کاربر.
-- **M3 Position sizing:** فقط پس از account + instrument metadata معتبر؛ در غیر این صورت disabled؛ تست با داده مصنوعی.
-- **M4 Multi-account:** نماها و گزارش‌های محلی با جداسازی حساب/ارز.
-
-### N — Life-trading insights
-- **N1 Correlations:** sleep/habit/focus/hydration در برابر outcome ثبت‌شده، حداقل نمونه، متن «correlation is not causation»، بدون توصیه پزشکی.
-- **N2 Readiness score:** یک فرمول مستند با وزن‌های قابل‌ویرایش و داده‌های محلی.
-- **N3 Weekly review:** مرور هفتگی مبتنی بر template محلی.
-- **N4 Extra Health Connect reads — Needs-Owner:** exercise/steps/heart rate فقط read-only؛ هر permission جدا، rationale و Play declaration review.
-
-### O — Daily-use UX and security
-- **O1 App lock:** BiometricPrompt با USE_BIOMETRIC و fallback PIN؛ no biometric data stored.
-- **O2 Widgets/quick capture/Tile:** خلاصه محلی، quick capture امن و Quick Settings Tile بدون افشای اطلاعات حساس.
-- **O3 Session clocks:** London/NY/Tokyo/Tehran با IANA timezone و DST دستگاه، کاملاً offline.
-- **O4 Adaptive UI:** tablet/foldable، dynamic color و reduced motion.
-- **O5 At-rest DB encryption — ADR only / Needs-Owner:** threat model، performance، migration و recovery بررسی؛ SQLCipher/dependency بدون پذیرش کتبی اجرا نشود.
-- **O6 Scheduled local backup:** WorkManager به SAF انتخاب‌شده کاربر، بدون foreground service/INTERNET؛ یادآور «N روز بدون backup».
-- **O7 Contextual reminders:** opt-in، rule-based، rate-limited، deduplicated و سازگار با quiet hours.
-
-### ترتیب اجرای این فازها
-پس از Step A (WORKFLOW-02 → REPO-01 → BRANCH-01 → DOC-03)، Step B به ترتیب K1، K3، K4، K6، L1، L2، L3، L4، L6، سپس K5 اجرا می‌شود. K2 فقط در release preparation و با دستور مالک. Step C به ترتیب M1–M4، N1–N3، O1–O4، O6–O7 است. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند. ریزتسک‌ها در PLAN.md ثبت شده‌اند.
-
-## 7. نقشه پس از انتشار — Q تا U (Planned؛ اجرا ممنوع تا Gate مالک)
-
-**Governance gate:** Q–U فقط پس از عبور Release Candidate Native از تمام Gateهای A–J، انتشار Preview، تکمیل Device QA توسط مالک و تأیید کتبی مالک آغاز می‌شوند. ADR پیشنهادی [Connected features after release](ADR-CONNECTED-FEATURES-AFTER-RELEASE.md) دو flavor offline/connected، data minimization، consent، secret storage و rollback را تعریف می‌کند و تا پذیرش مالک Proposed می‌ماند. ترتیب وابستگی Q → R → S → T است؛ AI پیش از Cloud sync و platform expansion قرار می‌گیرد. Heavy suite برای هر Release در این فازها اجباری است.
-
-### Q — Connected foundation (بعد از Gate)
-- **Q1 Flavors:** offline/connected؛ CI ثابت کند offline فاقد INTERNET و network library است.
-- **Q2 Network controls:** per-feature opt-in، activity log قابل‌مشاهده، global kill switch؛ بدون analytics.
-- **Q3 Secret vault:** BYO keys در Android Keystore، masked/revocable و خارج از backup/log/crash.
-- **Q4 Privacy:** PRIVACY و data-safety متن flavor connected با data flow واقعی به‌روز شوند.
-
-### R — AI assistant via OpenRouter (وابسته به Q)
-- **R1 BYO key/model:** کلید OpenRouter متعلق به کاربر؛ بدون key مشترک/proxy؛ انتخاب مدل و اطلاعات provider/cost.
-- **R2 Consent/redaction:** preview دقیق payload و تأیید per-request/per-feature؛ redact identifiers/balance/names/private notes؛ health/finance/trading toggles پیش‌فرض خاموش.
-- **R3 Journal assistant:** ساخت draft معامله، پیشنهاد فیلد/tag ناقص و خلاصه هفته؛ تأیید کاربر، بدون جعل قیمت/نتیجه.
-- **R4 Planning assistant:** پیشنهاد کار/غذا/ورزش بر پایه داده واردشده؛ preview/diff قابل قبول/ویرایش/رد؛ بدون توصیه پزشکی.
-- **R5 Plan adaptation:** پیشنهاد تغییر routine/trading plan در صورت تغییر برنامه کاری؛ proposal-only.
-- **R6 Safety:** عدم دسترسی broker/order، بدون signal/financial advice؛ AI label، graceful failure، rate/cost limits و offline کامل در حالت disabled.
-- **R7 Evals:** فقط synthetic data؛ اثبات redaction پیش از ساخت request.
-- **R8 News digest:** وابسته به S4؛ خبر انتخابی با source links، اطلاعاتی و بدون trade recommendation.
-
-### S — Sync and data services (connected, opt-in)
-- **S1 E2E sync:** sync بین دستگاه‌های خود کاربر؛ ADR برای cloud storage در برابر self-hosted، conflict resolution و تست.
-- **S2 Cloud backup:** backup رمزگذاری‌شده به Drive/Dropbox انتخابی کاربر.
-- **S3 Calendar sync:** device/cloud opt-in با ADR و permission/conflict rules.
-- **S4 Read-only market/news:** market data، economic calendar و news sources با نمایش Tehran time؛ هرگز ورودی order.
-- **S5 Background refresh:** فقط WorkManager با retry/backoff و opt-in network.
-
-### T — Other platforms (وابسته به S؛ ابتدا ADR)
-- **T1 Architecture ADR:** Kotlin/Compose Multiplatform shared domain/data در برابر native clients؛ sync/backup contract.
-- **T2 Shared extraction:** استخراج shared module بدون تغییر رفتار Android و با parity tests.
-- **T3 Windows/macOS:** کلاینت‌ها؛ MT5 فقط report/history file import، بدون notification capture.
-- **T4 iOS:** نیازمند Mac، Apple Developer و App Store review (Owner-only)؛ HealthKit و MT5 report files.
-- **T5 Parity:** ماتریس قابلیت، privacy/permission docs و release process هر پلتفرم.
-
-### U — Deferred ideas (هر مورد نیازمند تصمیم مالک و ADR مستقل)
-Community/analysis sharing، billing/subscriptions، multi-broker connectors، on-device OCR (ML Kit/TFLite review)، Wear OS، FOREGROUND_SERVICE، WAKE_LOCK و Health Connect write access. USE_EXACT_ALARM مجاز نیست؛ SCHEDULE_EXACT_ALARM با fallback آشکار حفظ می‌شود.
-
-
 ## 8. Release strategy
 
 1. توسعه در topic branch و PR به main.
@@ -375,3 +292,85 @@ Community/analysis sharing، billing/subscriptions، multi-broker connectors، o
 - Room تغییرکرده فقط با schema snapshot تولیدشده، migration، data-preservation، backup version bump و restore compatibility پذیرفته شود.
 - APK Debug unsigned از CI برای نصب مالک آماده شود؛ Device QA روی Galaxy A53، signing، Play Store و انتشار عمومی Owner-only هستند.
 - تا بسته‌شدن Gateهای A–I و پذیرش واقعی، RC/Production آماده اعلام نمی‌شود.
+
+## 10. فازهای کیفیت و قابلیت‌های آفلاین — K تا O
+
+این فازها در Scope فعلی و پس از Step A اجرا می‌شوند. هر تغییر با اصل Offline-first، privacy و data-preservation سازگار است.
+
+### K — Quality closure
+- **K1 Docs-sync guard:** schema version و milestone state در README/FEATURES/STATUS یکسان؛ docs-sync محلی و سریع با regression برای drift.
+- **K2 Accessibility release suite:** تمام مقصدهای Planner، Calendar، Personal، Wellness، Reports، MT5 Inbox، Backup، Settings و Onboarding در RTL/LTR، font scale 1.0/1.3/1.8 و TalkBack semantics؛ Heavy suite فقط.
+- **K3 Reports correctness:** فرمول‌های R، win rate، P/L by account/currency، expectancy و مرزهای زمانی با edge/property tests؛ فرمول و sample policy مستند.
+- **K4 Backup resilience:** corrupt/wrong-password/truncated/large/interrupted/older-version restore؛ عدم تغییر داده موجود در شکست.
+- **K5 Device acceptance:** چک‌لیست و اجرای مالک روی Galaxy A53 برای MT5، Health Connect، SAF، alarms/Doze/reboot، RTL/TalkBack و performance؛ Needs-User.
+- **K6 Persian calendar:** Jalali date logic و Persian digits با storage canonical و تست leap-year/timezone؛ dependency جدید فقط با ADR.
+
+### L — Professional trade journal
+هر تغییر Room مشمول schema snapshot تولیدشده، migration، data-preservation test، backup codec version bump و backward restore test است.
+- **L1 Playbook:** setupهای قابل تعریف، rule checklist، tag روی معامله، win rate و average R per setup؛ enforcement نرم است و ذخیره معامله را مسدود نمی‌کند.
+- **L2 Psychology:** emotion قبل/بعد اختیاری، mistake tags و plan-adherence flag.
+- **L3 Statistics v2:** expectancy، profit factor، max drawdown in R، streaks، symbol/session/weekday و heatmap ساعت×روز محلی؛ minimum-sample warning.
+- **L4 Saved filters/export:** فیلترهای ذخیره‌شده و CSV/Markdown export از طریق SAF.
+- **L5 Screenshot attachments — Needs-Owner:** ADR درباره backup inclusion/size پیش از پیاده‌سازی؛ پس از پذیرش، Photo Picker و app-private storage.
+- **L6 Local search:** جست‌وجوی notes/tags/symbols با normalization فارسی؛ بدون شبکه.
+
+### M — Risk rules و Prop-firm tracker
+- **M1 Rules:** سقف زیان روزانه/هفتگی، تعداد معامله و cooldown؛ هشدار محلی، نه اجرای سفارش.
+- **M2 Profiles:** پروفایل Prop Firm کاملاً دستی و threshold alerts بر اساس داده کاربر.
+- **M3 Position sizing:** فقط پس از account + instrument metadata معتبر؛ در غیر این صورت disabled؛ تست با داده مصنوعی.
+- **M4 Multi-account:** نماها و گزارش‌های محلی با جداسازی حساب/ارز.
+
+### N — Life-trading insights
+- **N1 Correlations:** sleep/habit/focus/hydration در برابر outcome ثبت‌شده، حداقل نمونه، متن «correlation is not causation»، بدون توصیه پزشکی.
+- **N2 Readiness score:** یک فرمول مستند با وزن‌های قابل‌ویرایش و داده‌های محلی.
+- **N3 Weekly review:** مرور هفتگی مبتنی بر template محلی.
+- **N4 Extra Health Connect reads — Needs-Owner:** exercise/steps/heart rate فقط read-only؛ هر permission جدا، rationale و Play declaration review.
+
+### O — Daily-use UX and security
+- **O1 App lock:** BiometricPrompt با USE_BIOMETRIC و fallback PIN؛ no biometric data stored.
+- **O2 Widgets/quick capture/Tile:** خلاصه محلی، quick capture امن و Quick Settings Tile بدون افشای اطلاعات حساس.
+- **O3 Session clocks:** London/NY/Tokyo/Tehran با IANA timezone و DST دستگاه، کاملاً offline.
+- **O4 Adaptive UI:** tablet/foldable، dynamic color و reduced motion.
+- **O5 At-rest DB encryption — ADR only / Needs-Owner:** threat model، performance، migration و recovery بررسی؛ SQLCipher/dependency بدون پذیرش کتبی اجرا نشود.
+- **O6 Scheduled local backup:** WorkManager به SAF انتخاب‌شده کاربر، بدون foreground service/INTERNET؛ یادآور «N روز بدون backup».
+- **O7 Contextual reminders:** opt-in، rule-based، rate-limited، deduplicated و سازگار با quiet hours.
+
+### ترتیب اجرای این فازها
+پس از Step A (WORKFLOW-02 → REPO-01 → BRANCH-01 → DOC-03)، Step B به ترتیب K1، K3، K4، K6، L1، L2، L3، L4، L6، سپس K5 اجرا می‌شود. K2 فقط در release preparation و با دستور مالک. Step C به ترتیب M1–M4، N1–N3، O1–O4، O6–O7 است. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند. ریزتسک‌ها در PLAN.md ثبت شده‌اند.
+
+## 11. نقشه پس از انتشار — Q تا U (Planned؛ اجرا ممنوع تا Gate مالک)
+
+**Governance gate:** Q–U فقط پس از عبور Release Candidate Native از تمام Gateهای A–J، انتشار Preview، تکمیل Device QA توسط مالک و تأیید کتبی مالک آغاز می‌شوند. ADR پیشنهادی [Connected features after release](ADR-CONNECTED-FEATURES-AFTER-RELEASE.md) دو flavor offline/connected، data minimization، consent، secret storage و rollback را تعریف می‌کند و تا پذیرش مالک Proposed می‌ماند. ترتیب وابستگی Q → R → S → T است؛ AI پیش از Cloud sync و platform expansion قرار می‌گیرد. Heavy suite برای هر Release در این فازها اجباری است.
+
+### Q — Connected foundation (بعد از Gate)
+- **Q1 Flavors:** offline/connected؛ CI ثابت کند offline فاقد INTERNET و network library است.
+- **Q2 Network controls:** per-feature opt-in، activity log قابل‌مشاهده، global kill switch؛ بدون analytics.
+- **Q3 Secret vault:** BYO keys در Android Keystore، masked/revocable و خارج از backup/log/crash.
+- **Q4 Privacy:** PRIVACY و data-safety متن flavor connected با data flow واقعی به‌روز شوند.
+
+### R — AI assistant via OpenRouter (وابسته به Q)
+- **R1 BYO key/model:** کلید OpenRouter متعلق به کاربر؛ بدون key مشترک/proxy؛ انتخاب مدل و اطلاعات provider/cost.
+- **R2 Consent/redaction:** preview دقیق payload و تأیید per-request/per-feature؛ redact identifiers/balance/names/private notes؛ health/finance/trading toggles پیش‌فرض خاموش.
+- **R3 Journal assistant:** ساخت draft معامله، پیشنهاد فیلد/tag ناقص و خلاصه هفته؛ تأیید کاربر، بدون جعل قیمت/نتیجه.
+- **R4 Planning assistant:** پیشنهاد کار/غذا/ورزش بر پایه داده واردشده؛ preview/diff قابل قبول/ویرایش/رد؛ بدون توصیه پزشکی.
+- **R5 Plan adaptation:** پیشنهاد تغییر routine/trading plan در صورت تغییر برنامه کاری؛ proposal-only.
+- **R6 Safety:** عدم دسترسی broker/order، بدون signal/financial advice؛ AI label، graceful failure، rate/cost limits و offline کامل در حالت disabled.
+- **R7 Evals:** فقط synthetic data؛ اثبات redaction پیش از ساخت request.
+- **R8 News digest:** وابسته به S4؛ خبر انتخابی با source links، اطلاعاتی و بدون trade recommendation.
+
+### S — Sync and data services (connected, opt-in)
+- **S1 E2E sync:** sync بین دستگاه‌های خود کاربر؛ ADR برای cloud storage در برابر self-hosted، conflict resolution و تست.
+- **S2 Cloud backup:** backup رمزگذاری‌شده به Drive/Dropbox انتخابی کاربر.
+- **S3 Calendar sync:** device/cloud opt-in با ADR و permission/conflict rules.
+- **S4 Read-only market/news:** market data، economic calendar و news sources با نمایش Tehran time؛ هرگز ورودی order.
+- **S5 Background refresh:** فقط WorkManager با retry/backoff و opt-in network.
+
+### T — Other platforms (وابسته به S؛ ابتدا ADR)
+- **T1 Architecture ADR:** Kotlin/Compose Multiplatform shared domain/data در برابر native clients؛ sync/backup contract.
+- **T2 Shared extraction:** استخراج shared module بدون تغییر رفتار Android و با parity tests.
+- **T3 Windows/macOS:** کلاینت‌ها؛ MT5 فقط report/history file import، بدون notification capture.
+- **T4 iOS:** نیازمند Mac، Apple Developer و App Store review (Owner-only)؛ HealthKit و MT5 report files.
+- **T5 Parity:** ماتریس قابلیت، privacy/permission docs و release process هر پلتفرم.
+
+### U — Deferred ideas (هر مورد نیازمند تصمیم مالک و ADR مستقل)
+Community/analysis sharing، billing/subscriptions، multi-broker connectors، on-device OCR (ML Kit/TFLite review)، Wear OS، FOREGROUND_SERVICE، WAKE_LOCK و Health Connect write access. USE_EXACT_ALARM مجاز نیست؛ SCHEDULE_EXACT_ALARM با fallback آشکار حفظ می‌شود.
