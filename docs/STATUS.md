@@ -54,6 +54,8 @@
 - GitHub Administration: verify/enable main ruleset and required checks; connector cannot safely alter branch protection settings.
 - Repository profile: set description, homepage and topics from `docs/REPOSITORY_PROFILE.md` in Settings → General; connector cannot update repository metadata.
 - GitHub Pages: verify Settings → Pages uses GitHub Actions and confirm the public deployment URL; current deployment could not be verified.
+- GitHub Releases: mark `v0.7.0-preview.1` and `v0.26.0-preview.1/.2` as Legacy Hybrid/WebView/PWA, correct the `.2` release-note version typo, and preserve `v0.7.0-preview.2` as Wellness-only unsigned Native Debug preview; release editing is unavailable to this integration.
+- Social preview: upload the 1280×640 rendered image from `assets/social-preview.svg` through Settings → General → Social preview; the integration cannot upload it.
 - GitHub Security: verify Dependency Graph, Dependabot alerts/security updates, CodeQL alert state, secret scanning and push protection in Settings → Code security and analysis; alert endpoints are unavailable to this integration.
 - GitHub Issues: create NATIVE-10..15, UX and DOCS/PHASE 0 milestones and attach all active issues; milestone creation is unavailable to this integration.
 - GitHub Actions: inspect the last 10 runs for each of the 14 workflows in the Actions UI; the integration only exposes the latest 100 repository-wide runs, not a reliable per-workflow history.
