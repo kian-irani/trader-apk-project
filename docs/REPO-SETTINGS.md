@@ -114,7 +114,7 @@ Owner-only steps:
 
 1. Open **Issues → Milestones → New milestone**.
 2. Create `NATIVE-10`, `NATIVE-11`, `NATIVE-12`, `NATIVE-13`, `NATIVE-14`, `NATIVE-15`, `UX` and `DOCS / PHASE 0`.
-3. Assign issues using this proposed mapping (review before saving): #49/#48/#45 → `NATIVE-10`; #50/#46 → `NATIVE-11` only if their acceptance is backup/import/export, otherwise retain under Wellness/UX; #32 → `NATIVE-13`; #52/#47/#44/#31/#4 → `UX`; #224 → `DOCS / PHASE 0`. Keep `NATIVE-12`, `NATIVE-14` and `NATIVE-15` available for new acceptance issues rather than misclassifying existing ones.
+3. Assign issues using this proposed mapping (review before saving): #49/#48/#45 → `NATIVE-10`; #50/#46/#32 → `NATIVE-13` (Health Connect/runtime device QA); #52/#47/#44/#31/#4 → `UX`; #224 → `DOCS / PHASE 0`. Keep `NATIVE-11`, `NATIVE-12`, `NATIVE-14` and `NATIVE-15` available for their own acceptance issues rather than misclassifying existing ones.
 4. Open each active issue and assign exactly one milestone based on its acceptance scope; do not close device-QA issues merely because CI passes.
 5. Add missing area/severity/type labels where useful (for example `area:mt5`, `area:backup`, `area:ux`, `area:security`, `severity:high`, `type:qa`).
 6. Link every open PR to its tracking issue and keep the issue open until its acceptance criteria are verified.
