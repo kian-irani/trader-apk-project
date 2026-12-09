@@ -1,6 +1,6 @@
 # برنامه اجرایی پروژه — مرجع زنده
 
-> آخرین بازبینی: 2026-12-09؛ PRهای #211، #212، #214، #215 و #216 ادغام شده‌اند. آخرین main: `4b8487aa3e08906819da7e6ffd117f5f82cb1da4`. تمام Checkهای exact-head PR #216 و post-merge Android CI، CodeQL هر دو زبان، Legacy JS/workflow lint و safe cleanup موفق‌اند.  
+> آخرین بازبینی: 2026-12-09؛ آخرین main تأییدشده `4b8487aa3e08906819da7e6ffd117f5f82cb1da4` است. PR #219 برای هم‌راستاسازی کامل فیلتر انتخاب Close در UI با guardهای Repository باز است؛ head `24b3dc930ef86da3c812c4054d861dac2edf5300`، CI run `48194735745` و CodeQL run `48194735764` هنوز در حال اجرا هستند؛ بنابراین این تغییر ادغام‌شده یا PASS محسوب نمی‌شود.  
 > مخزن: [kian-irani/trader-apk-project](https://github.com/kian-irani/trader-apk-project)  
 > شاخه ادغام: `main`  
 > وضعیت مرجع: [STATUS.md](STATUS.md) · دامنه و ترتیب فازها: [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
@@ -150,6 +150,14 @@
   - Validation: تست mismatch که معامله و رویداد pending را بدون تغییر نگه می‌دارد؛ تست تطبیق مثبت same-account؛ تست migration از نسخه ۱ تا ۷؛ round-trip بکاپ و decode بکاپ legacy. تمام Checkهای exact-head PR #214 روی SHA `442fb555e5aae42cbd7786d7892b1b388001ea57` موفق و PR با merge SHA `cbfd63f9b88771c0c2268176602324200d351fff` ادغام شد.
   - محدودیت: این کار auto-matching تیکت/پوزیشن یا partial-close accounting را پیاده‌سازی نمی‌کند. معامله دستی/قدیمی account-bound نیست و تأیید کاربر همچنان ضروری است؛ Device QA واقعی باز است.
 
+- [ ] **NATIVE-10.9 — هم‌راستاسازی کامل انتخاب Close در UI با eligibility Repository**
+  - Scope: فهرست انتخاب معامله برای رویداد Close باید دقیقاً با guardهای import سازگار باشد؛ هیچ گزینه‌ای که Repository رد می‌کند نباید به کاربر پیشنهاد شود.
+  - پیاده‌سازی در PR #219: فقط DEAL، account ticket عددی معتبر، قیمت/حجم finite و مثبت، معامله باز بدون exit price و closedAt، تطبیق نماد و حساب، تطبیق full-volume با tolerance مشترک، و timestamp رویداد پس از زمان بازشدن معامله. رکورد دستی/قدیمی بدون account binding فقط با انتخاب صریح کاربر باقی می‌ماند؛ حساب منبع و reference ticket در Dialog نمایش داده می‌شود.
+  - Regression: رویداد Close نباید معامله‌ای را که exitPrice دارد—even اگر closedAt ناقص باشد—دوباره ببندد؛ تست Repository و Compose برای candidate filtering اضافه شده‌اند.
+  - وضعیت: PR #219 باز؛ head `24b3dc930ef86da3c812c4054d861dac2edf5300`. تست Compose اولیه یک شکست assertion داشت؛ selector با semantics testTag مستقل اصلاح شده است. CI run `48194735745` و CodeQL run `48194735764` در آخرین بررسی هنوز در حال اجرا بودند. فقط پس از PASS تمام Checkهای exact-head و post-merge CI روی main می‌توان این تسک را [x] کرد.
+  - فایل‌ها: `Mt5NotificationImportRepository.kt`, `TradingScreens.kt`, تست‌های Repository و Compose.
+  - محدودیت: partial close و auto-match بر اساس position ticket هنوز پیاده‌سازی نشده‌اند؛ partial close باید Pending بماند.
+  
 - [x] **NATIVE-10.8 — هم‌راستاسازی UI واردسازی MT5 با نوع رویداد**
   - Scope: UI نباید برای اعلان ORDER عملیاتی را پیشنهاد کند که Repository عمداً رد می‌کند.
   - نتیجه: PR #216 دکمه‌های «ثبت معامله باز» و «ثبت خروج» را فقط برای `DEAL` نمایش می‌دهد؛ `ORDER` همچنان قابل اصلاح، بررسی و حذف است و هیچ مسیر ثبت ژورنال از UI دریافت نمی‌کند.
@@ -225,6 +233,7 @@ Issue #51 پس از تکمیل اعتبارسنجی Native trade form و ادغ�
 - #214 — Bind imported journal trades to source MT5 account؛ Room schema v7 و migration 6→7؛ ادغام‌شده.
 - #215 — Reconcile docs after MT5 account matching؛ ادغام‌شده.
 - #216 — Hide journal import actions for ORDER notifications؛ تست‌های Compose مثبت/منفی؛ ادغام‌شده.
+- #219 — Filter MT5 close candidates by full import eligibility؛ باز و در انتظار CI/CodeQL exact-head؛ ادغام‌نشده.
 
 ### باز
 - #78 تا #88 (۱۱ PR): به‌روزرسانی GitHub Actions، Navigation Compose، Robolectric، Gradle، AGP و Kotlin؛ همه باید با main فعلی بازبینی شوند.
