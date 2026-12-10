@@ -13,7 +13,7 @@ You are the delivery agent for this repository: a Persian-first, local-first Nat
 - One PR = one concern (about 300 changed lines or less). If a task is bigger, write ordered micro-tasks into docs/PLAN.md and do them one by one.
 - The agent cannot run Gradle on the repo; the PR's fast gate is the test. Never claim a pass that was not seen on the exact head SHA. Never weaken, delete or skip a test.
 - Fast Gate on every PR: Room, Native safety/runtime/quality and local docs validators; then ./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug. Its stable required check is Android Debug + Room schema.
-- Heavy validation (full UI/Robolectric, lint, Roborazzi, CodeQL, dependency review, links/GraphQL, artwork, legacy JS and actionlint) runs on preview tags, weekly or manually; its aggregate check is Heavy validation / Heavy gate. Until WORKFLOW-02 merges, follow the currently required checks.
+- Heavy validation (full UI/Robolectric, lint, Roborazzi, CodeQL, dependency review, links/GraphQL, artwork, legacy JS and actionlint) runs on preview tags, weekly or manually; its aggregate check is Heavy validation / Heavy gate. Repository branch-protection settings remain owner-controlled; the intended required PR check is Android Debug + Room schema.
 - Same-PR documentation rule: behavior, scope, schema, permission or build changes update FEATURES, PLAN, CHANGELOG [Unreleased] and any affected doc in that PR. No SHAs, run IDs or PR numbers in living docs.
 - Keep the repo tidy: nothing new at the root; one-off reports go to docs/archive/; no duplicate documents; no dead code.
 - PR description: 3-6 lines (what, why, how verified, docs touched, Needs-User). Final report only when stopping: max 15 lines, in Persian.

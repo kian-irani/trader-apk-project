@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/**'
+      - 'app/build.gradle'
+      - 'scripts/validate-android-workflows.py'
+      - 'scripts/check-docs-sync.py'
   push:
     branches: [main]
     paths:
