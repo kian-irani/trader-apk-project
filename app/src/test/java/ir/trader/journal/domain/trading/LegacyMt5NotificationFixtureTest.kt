@@ -229,6 +229,30 @@ class LegacyMt5NotificationFixtureTest {
     }
 
     @Test
+    fun screenshotFixtureSupportBoundaryIsExplicit() {
+        val screenshotFixtures = fixtures.filter { it.screenshotExample != null }
+
+        assertEquals(
+            setOf(
+                "deal-entry",
+                "deal-exit-negative-profit",
+                "added-sell-limit",
+                "canceled-sell-limit",
+            ),
+            screenshotFixtures.filter { it.expected != null }.map { it.grammar }.toSet(),
+        )
+        assertEquals(
+            setOf(
+                "added-market-buy",
+                "added-market-sell",
+                "position-modified-sl",
+                "position-modified-tp",
+            ),
+            screenshotFixtures.filter { it.expected == null }.map { it.grammar }.toSet(),
+        )
+    }
+
+    @Test
     fun legacyGrammarFixturesExposeCurrentNativeParserBoundary() {
         assertEquals(
             setOf(

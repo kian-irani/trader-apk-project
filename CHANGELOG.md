@@ -1,4 +1,14 @@
-# Changelog\n\n## Unreleased — SCOPE-03.3 MT5 sequence/replay regression\n\n- Exercise the real consent-gated capture coordinator, inbox repository and Room path with synthetic Order/Deal events delivered sequentially, concurrently, in reverse order and replayed after reconnect; verify stable chronological presentation, Room deduplication, user-review pending state, and no automatic trade creation. Unsupported Position Modified, grouped and malformed messages remain rejected.\n\n Unreleased — canonical documentation audit
+# Changelog
+
+## Unreleased — SCOPE-03.4 / SCOPE-03.5 screenshot fixture boundary
+
+- Assert all eight screenshot references map one-to-one to synthetic fixtures, with four currently supported messages requiring complete structured fields and four unsupported Market/Position Modified messages remaining rejected. No raw image payload, account login or real ticket/price is copied into tests.
+
+## Unreleased — SCOPE-03.3 MT5 sequence/replay regression
+
+- Exercise the real consent-gated capture coordinator, inbox repository and Room path with synthetic Order/Deal events delivered sequentially, concurrently, in reverse order and replayed after reconnect; verify stable chronological presentation, Room deduplication, user-review pending state, and no automatic trade creation. Unsupported Position Modified, grouped and malformed messages remain rejected.
+
+## Unreleased — canonical documentation audit
 
 - Verified that PROJECT_STATUS and ROADMAP are short compatibility pointers, while BUILDING is a README-linked quickstart complementary to the full BUILD_AND_TEST guide; retained these non-duplicate entry points and kept the canonical sources singular.
 
