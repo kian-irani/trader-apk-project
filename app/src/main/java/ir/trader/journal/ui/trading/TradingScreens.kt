@@ -289,7 +289,7 @@ fun TradingScreen(
             text = {
                 Text(
                     "${notification.symbol} • ${if (notification.side == Mt5TradeSide.BUY) "خرید" else "فروش"}\n" +
-                        "قیمت ورود: ${formatTradePrice(notification.price)}\n" +
+                        "قیمت ورود: ${${notification.price?.let(::formatTradePrice) ?: "بدون قیمت"}\n" +
                         "حجم: ${formatTradePrice(notification.volume)}\n" +
                         "این رویداد با تأیید شما به‌عنوان معامله جدید ثبت می‌شود.",
                 )
@@ -314,7 +314,7 @@ fun TradingScreen(
                     modifier = Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
                 ) {
-                    Text("رویداد ${notification.symbol} با قیمت ${formatTradePrice(notification.price)}")
+                    Text("رویداد ${notification.symbol} با قیمت ${notification.price?.let(::formatTradePrice) ?: "ثبت‌نشده"}")
                     Text(
                         "حساب MT5: ${notification.accountTicket} • تیکت مرجع: ${notification.referenceTicket}",
                     )

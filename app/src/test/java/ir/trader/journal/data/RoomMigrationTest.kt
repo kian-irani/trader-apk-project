@@ -2,6 +2,12 @@ package ir.trader.journal.data
 
 import android.database.sqlite.SQLiteDatabase
 import androidx.room.Room
+import androidx.room.Database
+import androidx.room.Entity
+import androidx.room.Index
+import androidx.room.PrimaryKey
+import androidx.room.Dao
+import androidx.room.Insert
 import ir.trader.journal.data.local.TraderDatabase
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -48,7 +54,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val room = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7)
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8)
             .allowMainThreadQueries()
             .build()
         try {
@@ -72,7 +78,7 @@ class RoomMigrationTest {
                 assertTrue(cursor.isNull(1))
                 assertTrue(cursor.isNull(2))
             }
-            assertEquals(7, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(8, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
             val tables = migrated.query("SELECT name FROM sqlite_master WHERE type='table'").use { cursor ->
                 buildSet {
                     while (cursor.moveToNext()) add(cursor.getString(0))
@@ -89,7 +95,102 @@ class RoomMigrationTest {
         }
     }
 
-    private companion object {
-        const val TEST_DATABASE = "trader-migration-v1-v5"
+
+    @Test
+    fun migrationV7ToV8PreservesExistingInboxPriceAndAllowsNullMarketPrice() {
+        val context = RuntimeEnvironment.getApplication()
+        context.deleteDatabase(TEST_DATABASE_V7)
+        val legacy = Room.databaseBuilder(context, Mt5V7MigrationTestDatabase::class.java, TEST_DATABASE_V7)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            legacy.inboxDao().insert(
+                Mt5V7InboxEntity(
+                    id = "legacy-order",
+                    deduplicationKey = "legacy-digest",
+                    accountTicket = "111111",
+                    eventKind = "ORDER",
+                    referenceTicket = "900001",
+                    side = "BUY",
+                    volume = 0.02,
+                    symbol = "BTCUSD",
+                    price = 43042.03,
+                    stopLoss = 43877.70,
+                    takeProfit = 41452.12,
+                    profit = null,
+                    profitCurrency = null,
+                    postedAtEpochMillis = 100L,
+                    capturedAtEpochMillis = 110L,
+                    reviewState = "PENDING",
+                ),
+            )
+
+            val database = legacy.openHelper.writableDatabase
+            TraderDatabase.MIGRATION_7_8.migrate(database)
+            database.query("SELECT price FROM mt5_notification_inbox WHERE id='legacy-order'").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals(43042.03, cursor.getDouble(0), 0.000001)
+            }
+            var priceIsNullable = false
+            database.query("PRAGMA table_info(mt5_notification_inbox)").use { cursor ->
+                while (cursor.moveToNext()) {
+                    if (cursor.getString(1) == "price") priceIsNullable = cursor.getInt(3) == 0
+                }
+            }
+            assertTrue(priceIsNullable)
+            database.execSQL(
+                "INSERT INTO mt5_notification_inbox (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) VALUES ('market-order', 'market-digest', '111111', 'ORDER', '900002', 'SELL', 0.02, 'BTCUSD', NULL, NULL, NULL, NULL, NULL, 120, 130, 'PENDING')",
+            )
+            database.query("SELECT price FROM mt5_notification_inbox WHERE id='market-order'").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertTrue(cursor.isNull(0))
+            }
+        } finally {
+            legacy.close()
+            context.deleteDatabase(TEST_DATABASE_V7)
+        }
     }
+
+    private companion object {
+        const val TEST_DATABASE = "trader-migration-v1-v8"
+        const val TEST_DATABASE_V7 = "trader-migration-v7-v8"
+    }
+}
+
+@Entity(
+    tableName = "mt5_notification_inbox",
+    indices = [
+        Index(value = ["deduplicationKey"], unique = true),
+        Index(value = ["postedAtEpochMillis"]),
+        Index(value = ["reviewState"]),
+    ],
+)
+data class Mt5V7InboxEntity(
+    @PrimaryKey val id: String,
+    val deduplicationKey: String,
+    val accountTicket: String,
+    val eventKind: String,
+    val referenceTicket: String,
+    val side: String,
+    val volume: Double,
+    val symbol: String,
+    val price: Double,
+    val stopLoss: Double?,
+    val takeProfit: Double?,
+    val profit: Double?,
+    val profitCurrency: String?,
+    val postedAtEpochMillis: Long,
+    val capturedAtEpochMillis: Long,
+    val reviewState: String,
+)
+
+@Dao
+interface Mt5V7InboxDao {
+    @Insert
+    fun insert(event: Mt5V7InboxEntity)
+}
+
+@Database(entities = [Mt5V7InboxEntity::class], version = 7, exportSchema = false)
+abstract class Mt5V7MigrationTestDatabase : androidx.room.RoomDatabase() {
+    abstract fun inboxDao(): Mt5V7InboxDao
 }

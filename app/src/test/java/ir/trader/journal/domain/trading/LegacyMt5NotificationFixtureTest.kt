@@ -19,7 +19,7 @@ class LegacyMt5NotificationFixtureTest {
         val side: Mt5TradeSide,
         val volume: Double,
         val symbol: String,
-        val price: Double,
+        val price: Double?,
         val stopLoss: Double? = null,
         val takeProfit: Double? = null,
         val profit: Double? = null,
@@ -52,9 +52,15 @@ class LegacyMt5NotificationFixtureTest {
         // Eight screenshot examples: these are synthetic rewrites, not copied notification text.
         fixture("visual market buy", "added-market-buy",
             "added order #900001 buy 0.02 BTCUSD at market sl: 43877.70 tp: 41452.12",
+            Expected(Mt5EventKind.ORDER, "900001", Mt5TradeSide.BUY, 0.02, "BTCUSD", null,
+                stopLoss = 43877.70, takeProfit = 41452.12,
+                orderOperation = Mt5OrderOperation.ADDED, orderType = Mt5OrderType.MARKET),
             screenshotExample = 1),
         fixture("visual market sell", "added-market-sell",
             "added order #900002 sell 0.02 BTCUSD at market sl: 43900.00 tp: 41000.00",
+            Expected(Mt5EventKind.ORDER, "900002", Mt5TradeSide.SELL, 0.02, "BTCUSD", null,
+                stopLoss = 43900.00, takeProfit = 41000.00,
+                orderOperation = Mt5OrderOperation.ADDED, orderType = Mt5OrderType.MARKET),
             screenshotExample = 2),
         fixture("visual deal entry", "deal-entry",
             "deal #910001 sell 0.02 BTCUSD at 42808.53 done, based on order #900001",
@@ -221,7 +227,8 @@ class LegacyMt5NotificationFixtureTest {
                 assertEquals(fixture.name, expected.side, parsed.side)
                 assertEquals(fixture.name, expected.volume, parsed.volume, 0.000001)
                 assertEquals(fixture.name, expected.symbol, parsed.symbol)
-                assertEquals(fixture.name, expected.price, parsed.price, 0.000001)
+                if (expected.price == null) assertNull(fixture.name, parsed.price)
+                else assertEquals(fixture.name, expected.price, parsed.price!!, 0.000001)
                 assertEquals(fixture.name, expected.stopLoss, parsed.stopLoss)
                 assertEquals(fixture.name, expected.takeProfit, parsed.takeProfit)
                 assertEquals(fixture.name, expected.profit, parsed.profit)

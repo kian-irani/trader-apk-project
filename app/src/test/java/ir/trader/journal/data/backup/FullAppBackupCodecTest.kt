@@ -24,7 +24,8 @@ class FullAppBackupCodecTest {
         val decoded = FullAppBackupCodec.decode(encoded)
 
         assertEquals(payload, decoded)
-        assertTrue(encoded.contains("\"schemaVersion\":3"))
+        assertNull(decoded.room.mt5InboxEvents.last().price)
+        assertTrue(encoded.contains("\"schemaVersion\":4"))
         assertTrue(encoded.contains("\"mt5InboxEvents\""))
         assertTrue(encoded.contains("\"reminderLogs\""))
     }
@@ -97,10 +98,16 @@ class FullAppBackupCodecTest {
             focusSessions = listOf(FocusSessionEntity("focus-1", "Study", null, 120L, 180L, 0, null)),
             calendarEvents = listOf(CalendarEventEntity("event-1", "Meeting", null, 100L, 200L, "Home", 10, 1L, 2L)),
             financeTransactions = listOf(FinanceTransactionEntity("finance-1", "EXPENSE", 1_000L, "IRR", "food", 100L, null, 1L, 2L)),
-            mt5InboxEvents = listOf(Mt5NotificationInboxEntity(
-                "inbox-1", "digest-1", "123456", "DEAL", "987", "BUY", 0.1, "XAUUSD", 2_000.0,
-                1_990.0, 2_020.0, 1.5, "USD", 100L, 101L, "PENDING",
-            )),
+            mt5InboxEvents = listOf(
+                Mt5NotificationInboxEntity(
+                    "inbox-1", "digest-1", "123456", "DEAL", "987", "BUY", 0.1, "XAUUSD", 2_000.0,
+                    1_990.0, 2_020.0, 1.5, "USD", 100L, 101L, "PENDING",
+                ),
+                Mt5NotificationInboxEntity(
+                    "inbox-market", "digest-market", "123456", "ORDER", "988", "BUY", 0.02, "BTCUSD", null,
+                    43_877.70, 41_452.12, null, null, 102L, 103L, "PENDING",
+                ),
+            ),
         )
         val reminders = ReminderBackupSnapshot(
             reminders = listOf(Reminder(

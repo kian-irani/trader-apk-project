@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -36,6 +37,28 @@ class Mt5NotificationInboxRepositoryTest {
             assertEquals("XAUUSD", saved.symbol)
             assertEquals("987", saved.referenceTicket)
             assertEquals(4.20, saved.profit!!, 0.000001)
+            assertEquals(2_650.50, saved.price!!, 0.000001)
+            assertFalse(saved.reviewed)
+        } finally {
+            database.close()
+        }
+    }
+
+
+    @Test
+    fun capturesMarketOrderWithNullPriceWithoutSubstitutingZero() = runBlocking {
+        val database = newDatabase()
+        try {
+            val repository = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
+            val event = Mt5NotificationParser.parse(
+                "'123456': added order #992 buy 0.02 BTCUSD at market sl: 43877.70 tp: 41452.12",
+                1_800_000_000_000L,
+            )!!
+
+            assertEquals(Mt5NotificationCaptureOutcome.CAPTURED, repository.capture("market-null-price", event, 1_800_000_000_010L))
+            val saved = repository.observePending().first().single()
+            assertEquals(Mt5EventKind.ORDER, saved.eventKind)
+            assertNull(saved.price)
             assertFalse(saved.reviewed)
         } finally {
             database.close()

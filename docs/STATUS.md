@@ -7,7 +7,7 @@
 - محصول: Native Android فارسی‌محور و Offline-first با Kotlin، Jetpack Compose، Room و DataStore.
 - WebView/HTML/JavaScript Bridge/PWA از Runtime و مسیر توسعه خارج‌اند.
 - Life Planner، Planner دستی، Journal، Reports، Health Connect read-only و Backup/Restore در Native وجود دارند؛ UX و پذیرش نهایی باز است.
-- Room schema فعلی v7؛ هر تغییر Room نیازمند generated snapshot، migration، حفظ داده و backup/restore سازگار است.
+- Room schema فعلی v8؛ هر تغییر Room نیازمند generated snapshot، migration، حفظ داده و backup/restore سازگار است.
 - INTERNET، Analytics، cloud SDK، broker credentials و هرگونه اجرای سفارش MT5 ممنوع‌اند.
 
 ## وضعیت CI و تحویل
@@ -20,7 +20,7 @@
 | مرحله | وضعیت | خروجی باقی‌مانده |
 |---|---|---|
 | P0 — Legacy audit | ممیزی و fixtureهای synthetic ادغام شد | parser parity و event lifecycle در P1 |
-| P1 — MT5 engine | In progress | normalization و order operation parser ادغام شدند؛ pending order type و side parser اضافه شد؛ Market بدون قیمت و price semantics، related tickets، event model، matching، replay و SL/TP history باز است |
+| P1 — MT5 engine | In progress | normalization و order operation parser ادغام شدند؛ pending order type و side parser اضافه شد؛ Market با `price=null` در Room v8 ذخیره می‌شود؛ semantic price fields، related tickets، event model، matching، replay و SL/TP history باز است |
 | P2 — Automatic planner | Planned | template catalog، generator، preview و regeneration امن |
 | P3 — Welcome/Settings | Partial | wizard کامل، resume و Settings جامع |
 | P4 — UX/QA | Partial | state matrix، RTL/LTR، TalkBack، font scale و APK آزمایشی |
@@ -40,7 +40,7 @@
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. P1: **MT5-01.2 و MT5-01.3 تکمیل شدند**؛ گام بعدی MT5-01.4b/01.5 — مدل nullable قیمت و نگهداری Market بدون قیمت ساختگی؛ سپس تکمیل تفکیک order type است.
+1. P1: **MT5-01.2 و MT5-01.3 تکمیل شدند**؛ گام بعدی MT5-01.5b — تفکیک entry/trigger/execution/deal price؛ Market اکنون بدون قیمت ساختگی در صف Pending ذخیره می‌شود.
 2. Step B/C: K1، K3، K4، K6، L1–L4، L6، K5؛ سپس M1–M4، N1–N3 و O1–O4/O6/O7.
 3. P0–P4 همچنان فعال‌اند و طبق PLAN بعد از تثبیت فرایند ادامه می‌یابند؛ Q–U فقط پس از RC/Preview/Device QA و approval کتبی مالک.
 4. K2 فقط در Release preparation؛ L5/N4/O5 تا ADR و approval مالک Needs-Owner.

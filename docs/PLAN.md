@@ -8,6 +8,9 @@
 - [x] **SCOPE-02.6 — synthetic MT5 fixtures**: هشت نمونه تصویری و ماتریس grammarهای Legacy، malformed و حذف صریح SL/TP با شناسه/قیمت/زمان ساختگی؛ مرز parser فعلی با assertion فیلدهای ساختاریافته ثبت شد. رویدادهای پشتیبانی‌نشده همچنان رد می‌شوند.
 
 - [ ] **P1 — MT5 engine**: parser operation/type، related ticket، Position Modified، matching قطعی، replay و SL/TP history.
+  - [x] **MT5-01.4b — Market marker**: `at market` به `MARKET` نگاشت می‌شود؛ `price=null` در inbox ذخیره می‌شود؛ هیچ صفر/قیمت ساختگی تولید نمی‌شود.
+  - [x] **MT5-01.5a — nullable Market price**: Room v8 با Migration 7→8 قیمت‌های قبلی را حفظ می‌کند؛ Backup v4 قیمت Nullable را round-trip می‌کند؛ تست migration و restore اضافه شد.
+  - [ ] **MT5-01.5b — semantic price fields**: entry/trigger/execution/deal price را در parser، inbox و import مستقل کن؛ فیلد مبهم `price` منبع تصمیم مالی باقی نماند.
 - [ ] **P2 — automatic planner**: قالب‌های versioned، generator قطعی، Preview، conflict resolution و regeneration امن.
 - [ ] **P3 — Welcome/Settings**: wizard قابل Resume، preview برنامه اولیه و Settings با منبع حقیقت واحد.
 - [ ] **P4 — UI/UX and QA**: یکپارچگی screenها، RTL/LTR، font scale، TalkBack، state matrix و Debug APK.

@@ -19,7 +19,7 @@ class Mt5NotificationParserTest {
         assertEquals(Mt5TradeSide.BUY, event.side)
         assertEquals(0.10, event.volume, 0.000001)
         assertEquals("XAUUSD", event.symbol)
-        assertEquals(2650.50, event.price, 0.000001)
+        assertEquals(2650.50, event.price!!, 0.000001)
         assertEquals(2640.00, event.stopLoss!!, 0.000001)
         assertEquals(2670.00, event.takeProfit!!, 0.000001)
         assertNull(event.profit)
@@ -124,18 +124,25 @@ class Mt5NotificationParserTest {
     }
 
     @Test
-    fun doesNotGuessMarketTypeOrPriceWhenMarketQuoteIsMissing() {
-        assertNull(
-            Mt5NotificationParser.parse(
-                "'123456': added order #900310 buy 0.10 XAUUSD at market",
-                1_800_000_000_000L,
-            ),
-        )
+    fun parsesMarketOrderWithoutInventingAnExecutionPrice() {
+        val market = Mt5NotificationParser.parse(
+            "'123456': added order #900310 buy 0.10 XAUUSD at market sl: 2640.00 tp: 2670.00",
+            1_800_000_000_000L,
+        )!!
+
+        assertEquals(Mt5EventKind.ORDER, market.eventKind)
+        assertEquals(Mt5OrderType.MARKET, market.orderType)
+        assertEquals(Mt5OrderOperation.ADDED, market.orderOperation)
+        assertNull(market.price)
+        assertEquals(2640.00, market.stopLoss!!, 0.000001)
+        assertEquals(2670.00, market.takeProfit!!, 0.000001)
+
         val untyped = Mt5NotificationParser.parse(
             "'123456': added order #900311 buy 0.10 XAUUSD at 2650.50",
             1_800_000_000_000L,
         )!!
         assertEquals(Mt5OrderType.UNKNOWN, untyped.orderType)
+        assertEquals(2650.50, untyped.price!!, 0.000001)
     }
 
     @Test fun rejectsNonTradeAndUnrecognizedNotificationShapes() {
