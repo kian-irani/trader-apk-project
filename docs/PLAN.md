@@ -265,7 +265,7 @@
   - [x] **REPO-01.2a — independent historical reports**: AUDIT_UX، BRANCH_AUDIT، PROJECT_AUDIT، QUALITY_AUDIT، CI_FAILURE_ANALYSIS و issues-drafts منتقل و لینک‌های زنده اصلاح شدند.
   - [ ] **REPO-01.2b — inventory reports**: SYNC_REPORT و REPO_MAP را فقط پس از BRANCH-01.1 و حذف consumerهای workflow/docs-sync/CODEOWNERS منتقل کن.
 - [ ] **REPO-01.3 — canonical docs**: محتوای معتبر PROJECT_STATUS را در STATUS، ROADMAP را در MASTER_ROADMAP و BUILDING را در BUILD_AND_TEST ادغام کن؛ duplicate زنده باقی نماند.
-- [ ] **REPO-01.4 — screenshots**: journal.png، mt5.png و today.png را به docs/screenshots/ یا assets/ منتقل کن؛ تمام لینک‌ها و guardها را اصلاح کن.
+- [x] **REPO-01.4 — screenshots**: سه تصویر مستندات به `docs/screenshots/` منتقل شدند؛ تنها ارجاع زنده در Legacy audit اصلاح شد؛ جست‌وجوی مخزن، مصرف‌کننده runtime/build دیگری نشان نداد.
 - [ ] **REPO-01.5 — governance consolidation**: متن معتبر MASTER_PROJECT_INSTRUCTIONS و AGENT_OPERATIONS را در Manual واحد ادغام، نسخه‌های قبلی را archive و لینک‌های README/docs/Skill را اصلاح کن.
 - [ ] **REPO-01.6 — delivery Skill pointer**: Skill تحویل فاز را به pointer کوتاه به Manual تبدیل کن؛ دستور موازی یا متناقض در Skill باقی نماند.
 - [ ] **REPO-01.7 — Legacy dependency proof**: قبل از انتقال web/، tests/، legacy scripts و WEB_PWA.md، تمام APK packaging، CI، script و docs references را بررسی کن؛ خروجی NATIVE-14 باید اثبات کند هیچ وابستگی runtime/build باقی نیست.
