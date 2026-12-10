@@ -19,7 +19,7 @@
 ## وضعیت دامنه مصوب P0 تا P4
 | مرحله | وضعیت | خروجی باقی‌مانده |
 |---|---|---|
-| P0 — Legacy audit | ممیزی و fixtureهای synthetic ادغام شد | parser parity و event lifecycle در P1 |
+| P0 — Legacy audit | SCOPE-03.2 malformed fixtures تکمیل؛ CI منتظر PR است | ترتیب/replay و تکمیل تطبیق هشت تصویر در SCOPE-03.3 تا 03.5؛ parser parity در P1 |
 | P1 — MT5 engine | In progress | normalization و order operation parser ادغام شدند؛ pending order type و side parser اضافه شد؛ Market بدون قیمت و price semantics، related tickets، event model، matching، replay و SL/TP history باز است |
 | P2 — Automatic planner | Planned | template catalog، generator، preview و regeneration امن |
 | P3 — Welcome/Settings | Partial | wizard کامل، resume و Settings جامع |
