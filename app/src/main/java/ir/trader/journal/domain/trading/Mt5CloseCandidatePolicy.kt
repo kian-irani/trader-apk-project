@@ -12,11 +12,13 @@ import kotlin.math.abs
 fun filterMt5CloseCandidates(
     notification: Mt5PendingNotification,
     trades: List<TradeRecord>,
-): List<TradeRecord> = trades.filter { trade ->
+): List<TradeRecord> {
+    val eventPrice = notification.price ?: return emptyList()
+    return trades.filter { trade ->
     val openVolume = trade.volume
     notification.eventKind == Mt5EventKind.DEAL &&
         notification.accountTicket.matches(Regex("[0-9]{1,32}")) &&
-        notification.price.isFinite() && notification.price > 0.0 &&
+        eventPrice.isFinite() && eventPrice > 0.0 &&
         notification.volume.isFinite() && notification.volume > 0.0 &&
         trade.exitPrice == null && trade.closedAtEpochMillis == null &&
         trade.symbol.equals(notification.symbol, ignoreCase = true) &&
@@ -24,4 +26,5 @@ fun filterMt5CloseCandidates(
         openVolume != null && openVolume.isFinite() && openVolume > 0.0 &&
         abs(openVolume - notification.volume) <= 0.00000001 &&
         notification.postedAtEpochMillis >= trade.openedAtEpochMillis
+    }
 }

@@ -23,7 +23,7 @@ data class Mt5NotificationEvent(
     val side: Mt5TradeSide,
     val volume: Double,
     val symbol: String,
-    val price: Double,
+    val price: Double?,
     val stopLoss: Double?,
     val takeProfit: Double?,
     val profit: Double?,
@@ -33,7 +33,7 @@ data class Mt5NotificationEvent(
 
 object Mt5NotificationParser {
     private val header = Regex(
-        """^\s*'(?<account>\d+)'\s*:\s*(?:(?<operation>[A-Za-z]+)\s+)?(?<kind>order|deal)\s*#(?<ticket>\d+)\s+(?<side>buy|sell)\s+(?:(?<orderType>stop limit|limit|stop)\s+)?(?<volume>\d+(?:\.\d+)?)\s+(?<symbol>[A-Za-z0-9._-]{1,16})\s+at\s+(?<price>\d+(?:\.\d+)?)(?=$|\s+(?!\d))(?<tail>.*)$""",
+        """^\s*'(?<account>\d+)'\s*:\s*(?:(?<operation>[A-Za-z]+)\s+)?(?<kind>order|deal)\s*#(?<ticket>\d+)\s+(?<side>buy|sell)\s+(?:(?<orderType>stop limit|limit|stop)\s+)?(?<volume>\d+(?:\.\d+)?)\s+(?<symbol>[A-Za-z0-9._-]{1,16})\s+at\s+(?<price>market|\d+(?:\.\d+)?)(?=$|\s+(?!\d))(?<tail>.*)$""",
         RegexOption.IGNORE_CASE,
     )
     private val sl = Regex("""(?:^|\s)sl:\s*(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
@@ -45,9 +45,28 @@ object Mt5NotificationParser {
         val normalized = Mt5NotificationNormalizer.normalize(text) ?: return null
         val match = header.matchEntire(normalized) ?: return null
         val values = match.groups
+        val eventKind = when (values["kind"]?.value?.lowercase(Locale.ROOT)) {
+            "order" -> Mt5EventKind.ORDER
+            "deal" -> Mt5EventKind.DEAL
+            else -> return null
+        }
+        val operationToken = values["operation"]?.value?.lowercase(Locale.ROOT)
+        val orderTypeToken = values["orderType"]?.value?.lowercase(Locale.ROOT)
+        if (eventKind == Mt5EventKind.DEAL && (operationToken != null || orderTypeToken != null)) return null
+
+        val rawPrice = values["price"]?.value ?: return null
+        val marketWithoutPrice = eventKind == Mt5EventKind.ORDER && rawPrice.equals("market", ignoreCase = true)
+        val price = rawPrice.toDoubleOrNull()
+        if (eventKind == Mt5EventKind.DEAL &&
+            (price == null || !price.isFinite() || price <= 0.0)
+        ) return null
+        if (eventKind == Mt5EventKind.ORDER && !marketWithoutPrice &&
+            (price == null || !price.isFinite() || price <= 0.0)
+        ) return null
+        if (marketWithoutPrice && orderTypeToken != null) return null
+
         val volume = values["volume"]?.value?.toDoubleOrNull() ?: return null
-        val price = values["price"]?.value?.toDoubleOrNull() ?: return null
-        if (!volume.isFinite() || volume <= 0.0 || !price.isFinite() || price <= 0.0) return null
+        if (!volume.isFinite() || volume <= 0.0) return null
 
         val tail = values["tail"]?.value.orEmpty()
         val stopLossField = optionalNumber(tail, "sl", sl)
@@ -69,25 +88,19 @@ object Mt5NotificationParser {
             else -> return null
         }
         if ((stopLoss != null && !stopLoss.isFinite()) || (takeProfit != null && !takeProfit.isFinite())) return null
-        when (side) {
-            Mt5TradeSide.BUY -> {
-                if (stopLoss != null && stopLoss >= price) return null
-                if (takeProfit != null && takeProfit <= price) return null
-            }
-            Mt5TradeSide.SELL -> {
-                if (stopLoss != null && stopLoss <= price) return null
-                if (takeProfit != null && takeProfit >= price) return null
+        if (price != null) {
+            when (side) {
+                Mt5TradeSide.BUY -> {
+                    if (stopLoss != null && stopLoss >= price) return null
+                    if (takeProfit != null && takeProfit <= price) return null
+                }
+                Mt5TradeSide.SELL -> {
+                    if (stopLoss != null && stopLoss <= price) return null
+                    if (takeProfit != null && takeProfit >= price) return null
+                }
             }
         }
 
-        val eventKind = when (values["kind"]?.value?.lowercase(Locale.ROOT)) {
-            "order" -> Mt5EventKind.ORDER
-            "deal" -> Mt5EventKind.DEAL
-            else -> return null
-        }
-        val operationToken = values["operation"]?.value?.lowercase(Locale.ROOT)
-        val orderTypeToken = values["orderType"]?.value?.lowercase(Locale.ROOT)
-        if (eventKind == Mt5EventKind.DEAL && (operationToken != null || orderTypeToken != null)) return null
         val orderOperation = if (eventKind == Mt5EventKind.ORDER) {
             when (operationToken) {
                 "added" -> Mt5OrderOperation.ADDED
@@ -100,10 +113,11 @@ object Mt5NotificationParser {
             null
         }
         val orderType = if (eventKind == Mt5EventKind.ORDER) {
-            when (orderTypeToken) {
-                "limit" -> Mt5OrderType.LIMIT
-                "stop" -> Mt5OrderType.STOP
-                "stop limit" -> Mt5OrderType.STOP_LIMIT
+            when {
+                marketWithoutPrice -> Mt5OrderType.MARKET
+                orderTypeToken == "limit" -> Mt5OrderType.LIMIT
+                orderTypeToken == "stop" -> Mt5OrderType.STOP
+                orderTypeToken == "stop limit" -> Mt5OrderType.STOP_LIMIT
                 else -> Mt5OrderType.UNKNOWN
             }
         } else {

@@ -300,7 +300,7 @@ data class Mt5NotificationInboxEntity(
     val side: String,
     val volume: Double,
     val symbol: String,
-    val price: Double,
+    val price: Double?,
     val stopLoss: Double?,
     val takeProfit: Double?,
     val profit: Double?,
@@ -394,7 +394,7 @@ interface Mt5NotificationInboxDao {
         side: String,
         volume: Double,
         symbol: String,
-        price: Double,
+        price: Double?,
         stopLoss: Double?,
         takeProfit: Double?,
         profit: Double?,
@@ -434,7 +434,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun financeTransactionDao(): FinanceTransactionDao
     abstract fun mt5NotificationInboxDao(): Mt5NotificationInboxDao
     companion object {
-        const val SCHEMA_VERSION = 7
+        const val SCHEMA_VERSION = 8
         const val DATABASE_NAME = "trader-journal.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -491,6 +491,17 @@ abstract class TraderDatabase : RoomDatabase() {
                 database.execSQL("ALTER TABLE trade_records ADD COLUMN mt5AccountTicket TEXT")
             }
         }
+        val MIGRATION_7_8 = object : Migration(7, 8) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("CREATE TABLE mt5_notification_inbox_new (id TEXT NOT NULL, deduplicationKey TEXT NOT NULL, accountTicket TEXT NOT NULL, eventKind TEXT NOT NULL, referenceTicket TEXT NOT NULL, side TEXT NOT NULL, volume REAL NOT NULL, symbol TEXT NOT NULL, price REAL, stopLoss REAL, takeProfit REAL, profit REAL, profitCurrency TEXT, postedAtEpochMillis INTEGER NOT NULL, capturedAtEpochMillis INTEGER NOT NULL, reviewState TEXT NOT NULL, PRIMARY KEY(id))")
+                database.execSQL("INSERT INTO mt5_notification_inbox_new (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) SELECT id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState FROM mt5_notification_inbox")
+                database.execSQL("DROP TABLE mt5_notification_inbox")
+                database.execSQL("ALTER TABLE mt5_notification_inbox_new RENAME TO mt5_notification_inbox")
+                database.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_mt5_notification_inbox_deduplicationKey ON mt5_notification_inbox(deduplicationKey)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_mt5_notification_inbox_postedAtEpochMillis ON mt5_notification_inbox(postedAtEpochMillis)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_mt5_notification_inbox_reviewState ON mt5_notification_inbox(reviewState)")
+            }
+        }
     }
 }
 
@@ -498,6 +509,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7).build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8).build().also { instance = it }
     }
 }

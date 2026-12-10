@@ -190,7 +190,7 @@ fun TradingScreen(
                                 "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • ${event.eventKind.name}",
                                 style = MaterialTheme.typography.titleSmall,
                             )
-                            Text("حجم: ${formatTradePrice(event.volume)}  |  قیمت: ${formatTradePrice(event.price)}")
+                            Text("حجم: ${formatTradePrice(event.volume)}  |  قیمت: ${event.price?.let(::formatTradePrice) ?: "—"}")
                             Text("SL: ${event.stopLoss?.let(::formatTradePrice) ?: "—"}  |  TP: ${event.takeProfit?.let(::formatTradePrice) ?: "—"}")
                             event.profit?.let { Text("سود/زیان اعلان: ${formatTradePrice(it)} ${event.profitCurrency.orEmpty()}") }
                             Text("Ticket: ${event.referenceTicket}", style = MaterialTheme.typography.bodySmall)
@@ -405,7 +405,7 @@ private fun Mt5InboxEditDialog(
     var symbol by remember(initial) { mutableStateOf(initial.symbol) }
     var side by remember(initial) { mutableStateOf(initial.side) }
     var volume by remember(initial) { mutableStateOf(initial.volume.toString()) }
-    var price by remember(initial) { mutableStateOf(initial.price.toString()) }
+    var price by remember(initial) { mutableStateOf(initial.price?.toString().orEmpty()) }
     var stopLoss by remember(initial) { mutableStateOf(initial.stopLoss?.toString().orEmpty()) }
     var takeProfit by remember(initial) { mutableStateOf(initial.takeProfit?.toString().orEmpty()) }
     var profit by remember(initial) { mutableStateOf(initial.profit?.toString().orEmpty()) }
@@ -433,13 +433,14 @@ private fun Mt5InboxEditDialog(
             TextButton(onClick = {
                 try {
                     val parsedVolume = volume.toDoubleOrNull()
-                    val parsedPrice = price.toDoubleOrNull()
+                    val parsedPrice = price.takeIf(String::isNotBlank)?.toDoubleOrNull()
                     val parsedSl = stopLoss.takeIf(String::isNotBlank)?.toDoubleOrNull()
                     val parsedTp = takeProfit.takeIf(String::isNotBlank)?.toDoubleOrNull()
                     val parsedProfit = profit.takeIf(String::isNotBlank)?.toDoubleOrNull()
                     require(symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) { "نماد معتبر نیست." }
                     require(parsedVolume != null && parsedVolume.isFinite() && parsedVolume > 0.0) { "حجم معتبر نیست." }
-                    require(parsedPrice != null && parsedPrice.isFinite() && parsedPrice > 0.0) { "قیمت معتبر نیست." }
+                    require(price.isBlank() || (parsedPrice != null && parsedPrice.isFinite() && parsedPrice > 0.0)) { "قیمت معتبر نیست." }
+                    require(initial.eventKind != Mt5EventKind.DEAL || parsedPrice != null) { "برای Deal قیمت معتبر لازم است." }
                     require(stopLoss.isBlank() || (parsedSl != null && parsedSl.isFinite() && parsedSl > 0.0)) { "حد ضرر معتبر نیست." }
                     require(takeProfit.isBlank() || (parsedTp != null && parsedTp.isFinite() && parsedTp > 0.0)) { "حد سود معتبر نیست." }
                     require(profit.isBlank() || (parsedProfit != null && parsedProfit.isFinite())) { "سود/زیان معتبر نیست." }
@@ -451,7 +452,7 @@ private fun Mt5InboxEditDialog(
                             side = side,
                             volume = parsedVolume!!,
                             symbol = symbol,
-                            price = parsedPrice!!,
+                            price = parsedPrice,
                             stopLoss = parsedSl,
                             takeProfit = parsedTp,
                             profit = parsedProfit,
