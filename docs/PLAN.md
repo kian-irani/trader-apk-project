@@ -10,8 +10,8 @@
 - [ ] **P2 — automatic planner**: قالب‌های versioned، generator قطعی، Preview، conflict resolution و regeneration امن.
 - [ ] **P3 — Welcome/Settings**: wizard قابل Resume، preview برنامه اولیه و Settings با منبع حقیقت واحد.
 - [ ] **P4 — UI/UX and QA**: یکپارچگی screenها، RTL/LTR، font scale، TalkBack، state matrix و Debug APK.
-- [ ] **WORKFLOW-02**: اولین کار اجرایی؛ Fast Gate و Heavy suite طبق Manual تفکیک شوند.
-- [ ] **CI gate**: تنها Required Check عادی PR برابر `Android Debug + Room schema` است؛ `Heavy validation / Heavy gate` فقط روی preview tag، schedule هفتگی یا workflow_dispatch اجرا می‌شود. انتشار Preview و Release فقط با هر دو Check موفق روی همان source SHA مجاز است؛ نتیجه SHA قدیمی قابل استفاده نیست.
+- [x] **WORKFLOW-02**: Fast Gate و Heavy suite تفکیک شدند؛ Required PR check پایدار `Android Debug + Room schema` و aggregate Heavy check برابر `Heavy validation / Heavy gate` است.
+- [x] **CI gate**: تنها check موردنظر برای Required PR برابر `Android Debug + Room schema` است؛ `Heavy validation / Heavy gate` فقط روی preview tag، schedule هفتگی یا workflow_dispatch اجرا می‌شود. انتشار Preview و Release فقط با هر دو Check موفق روی همان source SHA مجاز است؛ تغییر Ruleset مالک‌محور است.
 
 ## 1. تصمیم قطعی محصول
 
@@ -242,19 +242,21 @@
 > این فازها طبق ترتیب Manual اجرا می‌شوند. هر زیرتسک باید PR مستقل و معیار پذیرش قابل‌آزمون داشته باشد. K2 فقط در مسیر Heavy/Release اجرا می‌شود. K5 و تست فیزیکی Needs-User هستند. هیچ‌یک از این موارد مجوز افزودن Permission جدید نیست.
 
 ### Step A — تثبیت فرایند و ساختار (قبل از قابلیت‌ها)
-- [ ] **WORKFLOW-02.1 — ثبت baseline workflowها**: تمام workflowهای فعال، triggerها، check nameها، permissions، path dependencies و مصرف‌کنندگان workflow را از سورس استخراج کن؛ هیچ check موجودی را صرفاً بر اساس نام حذف نکن.
-- [ ] **WORKFLOW-02.2 — تعریف Fast Gate**: یک workflow PR با نام پایدار ایجاد/تنظیم کن که Python validatorهای Room، Native safety/runtime/quality و docs-sync محلی را اجرا کند.
-- [ ] **WORKFLOW-02.3 — Gradle fast mode**: testDebugUnitTest و assembleDebug را بدون lintDebug، Roborazzi verify و suite سنگین Compose/Robolectric اجرا کن؛ migration/schema، backup/restore، MT5 consent/parser و domain/formula tests داخل Fast Gate باقی بمانند.
-- [ ] **WORKFLOW-02.4 — Heavy suite routing**: lint، Roborazzi، UI/RTL/font-scale/TalkBack، CodeQL، Dependency Review، لینک‌ها، GraphQL PR/SHA، Artwork و Legacy JS را فقط به release tags، schedule هفتگی و workflow_dispatch وصل کن.
-- [ ] **WORKFLOW-02.5 — exact tagged-SHA release gate**: انتشار Preview/Release باید Heavy suite موفق را روی همان SHA تگ‌شده الزام کند؛ tag قابل جابه‌جایی یا نتیجه SHA دیگر پذیرفته نیست.
-- [ ] **WORKFLOW-02.6 — path filters و concurrency**: PR concurrency با cancel-in-progress، حداقل permissions و path filter مجزا برای Legacy، actionlint و Artwork اضافه کن؛ مسیرهای مشترک و reusable workflowها را در نظر بگیر.
-- [ ] **WORKFLOW-02.7 — validator policy tests**: validate-android-workflows.py را طوری تغییر بده که Fast/Heavy split، release dependency، exact-SHA و عدم اجرای Heavy روی PR عادی را assert کند؛ تست‌های validator برای workflow اشتباه اضافه کن.
-- [ ] **WORKFLOW-02.8 — workflowهای منسوخ**: مصرف‌کنندگان room-schema-record، screenshot-baseline-commit و screenshot-record را جست‌وجو کن؛ فقط پس از اثبات بی‌مصرفی آن‌ها را manual-only یا حذف کن؛ workflowهای انتشار دستی حفظ شوند.
-- [ ] **WORKFLOW-02.9 — مستندات و تحویل check names**: BUILD_AND_TEST، PLAN، STATUS و CHANGELOG را در همان PR به‌روز کن؛ نام دقیق check اجباری جدید را در PR و گزارش مالک اعلام کن.
-- [ ] **WORKFLOW-02.10 — phase preview trigger audit**: workflow مربوط به release/phase-* را بررسی کن؛ heavy suite نباید با push هر شاخه اجرا شود. آن را به workflow_dispatch یا tag immutable منتقل کن و مسیر انتشار دستی Preview را حفظ کن.
-- [ ] **WORKFLOW-02.11 — signed manual release gate**: build.yml را طوری اصلاح کن که پیش از دسترسی به signing secrets، اجرای Heavy suite موفق روی همان source SHA را الزام کند؛ workflow دستی حفظ شود و هیچ راه bypass برای Release باقی نماند.
-- [ ] **WORKFLOW-02.12 — exact tagged-SHA heavy suite**: release.yml باید Heavy suite را روی خود tag SHA اجرا یا با نتیجه موفق همان SHA require کند؛ صرفاً بررسی checkهای قبلی main کافی نیست. CodeQL، Dependency Review، لینک/GraphQL، Artwork، Legacy و Android UI/lint/screenshot verification باید پوشش داده شوند.
-- [ ] **WORKFLOW-02.13 — scheduled/manual heavy workflow**: schedule هفتگی و workflow_dispatch برای اجرای کامل Heavy suite با artifact و retention روشن اضافه کن؛ workflow نباید روی PR عادی اجرا شود.
+- [x] **WORKFLOW-02.1 — ثبت baseline workflowها**: تمام workflowهای فعال، triggerها، check nameها، permissions، path dependencies و مصرف‌کنندگان workflow را از سورس استخراج کن؛ هیچ check موجودی را صرفاً بر اساس نام حذف نکن.
+- [x] **WORKFLOW-02.2 — تعریف Fast Gate**: یک workflow PR با نام پایدار ایجاد/تنظیم کن که Python validatorهای Room، Native safety/runtime/quality و docs-sync محلی را اجرا کند.
+- [x] **WORKFLOW-02.3 — Gradle fast mode**: testDebugUnitTest و assembleDebug را بدون lintDebug، Roborazzi verify و suite سنگین Compose/Robolectric اجرا کن؛ migration/schema، backup/restore، MT5 consent/parser و domain/formula tests داخل Fast Gate باقی بمانند.
+- [x] **WORKFLOW-02.4 — Heavy suite routing**: lint، Roborazzi، UI/RTL/font-scale/TalkBack، CodeQL، Dependency Review، لینک‌ها، GraphQL PR/SHA، Artwork و Legacy JS را فقط به release tags، schedule هفتگی و workflow_dispatch وصل کن.
+- [x] **WORKFLOW-02.5 — exact tagged-SHA release gate**: انتشار Preview/Release باید Heavy suite موفق را روی همان SHA تگ‌شده الزام کند؛ tag قابل جابه‌جایی یا نتیجه SHA دیگر پذیرفته نیست.
+- [x] **WORKFLOW-02.6 — path filters و concurrency**: PR concurrency با cancel-in-progress، حداقل permissions و path filter مجزا برای Legacy، actionlint و Artwork اضافه کن؛ مسیرهای مشترک و reusable workflowها را در نظر بگیر.
+- [x] **WORKFLOW-02.7 — validator policy tests**: validate-android-workflows.py را طوری تغییر بده که Fast/Heavy split، release dependency، exact-SHA و عدم اجرای Heavy روی PR عادی را assert کند؛ تست‌های validator برای workflow اشتباه اضافه کن.
+- [x] **WORKFLOW-02.8 — workflowهای منسوخ**: مصرف‌کنندگان room-schema-record، screenshot-baseline-commit و screenshot-record را جست‌وجو کن؛ فقط پس از اثبات بی‌مصرفی آن‌ها را manual-only یا حذف کن؛ workflowهای انتشار دستی حفظ شوند.
+- [x] **WORKFLOW-02.9 — مستندات و تحویل check names**: BUILD_AND_TEST، PLAN، STATUS و CHANGELOG را در همان PR به‌روز کن؛ نام دقیق check اجباری جدید را در PR و گزارش مالک اعلام کن.
+- [x] **WORKFLOW-02.10 — phase preview trigger audit**: workflow مربوط به release/phase-* را بررسی کن؛ heavy suite نباید با push هر شاخه اجرا شود. آن را به workflow_dispatch یا tag immutable منتقل کن و مسیر انتشار دستی Preview را حفظ کن.
+- [x] **WORKFLOW-02.11 — signed manual release gate**: build.yml را طوری اصلاح کن که پیش از دسترسی به signing secrets، اجرای Heavy suite موفق روی همان source SHA را الزام کند؛ workflow دستی حفظ شود و هیچ راه bypass برای Release باقی نماند.
+- [x] **WORKFLOW-02.12 — exact tagged-SHA heavy suite**: release.yml باید Heavy suite را روی خود tag SHA اجرا یا با نتیجه موفق همان SHA require کند؛ صرفاً بررسی checkهای قبلی main کافی نیست. CodeQL، Dependency Review، لینک/GraphQL، Artwork، Legacy و Android UI/lint/screenshot verification باید پوشش داده شوند.
+- [x] **WORKFLOW-02.13 — scheduled/manual heavy workflow**: schedule هفتگی و workflow_dispatch برای اجرای کامل Heavy suite با artifact و retention روشن اضافه کن؛ workflow نباید روی PR عادی اجرا شود.
+
+> پیاده‌سازی WORKFLOW-02 با validator policy و Actionlint روی PR و Fast Gate روی PR و main تأیید شد. اجرای end-to-end خود Heavy suite هنوز روی tag یا workflow_dispatch انجام نشده؛ تا آن اجرا، نتیجه Heavy/Release یا Device QA ادعا نمی‌شود.
 
 - [ ] **REPO-01.1 — reference scan پیش از جابه‌جایی**: تمام مسیرهای نامزد archive را در Markdown، YAML، Python، shell، workflow و Skill جست‌وجو کن؛ هیچ فایل زنده یا مرجع build بدون جایگزین جابه‌جا نشود.
 - [ ] **REPO-01.2 — archive reports**: docs/archive/ بساز و گزارش‌های نقطه‌ای مانند AUDIT_UX، BRANCH_AUDIT، PROJECT_AUDIT، QUALITY_AUDIT، SYNC_REPORT، REPO_MAP، CI_FAILURE_ANALYSIS و issues-drafts را با حفظ Git history منتقل کن.

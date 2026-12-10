@@ -117,7 +117,7 @@
 | ذخیره‌سازی | Room · DataStore · Repository |
 | پلتفرم | APIهای Native اندروید؛ اعلان محلی و Health Connect اختیاری |
 | ساخت | JDK 17 · Gradle Wrapper 8.14.8 · Android SDK 36 |
-| کنترل کیفیت | تست‌های Android و Compose، Android lint، بررسی Schema دیتابیس، تست رگرسیون و CodeQL |
+| کنترل کیفیت | Fast Gate در PR: تست‌های Room/داده/منطق و ساخت Debug؛ Heavy validation: رابط Compose، lint، Roborazzi، CodeQL و رگرسیون Legacy |
 
 اصل پروژه آفلاین و محلی‌بودن داده‌هاست. افزودن دسترسی شبکه، همگام‌سازی ابری، جمع‌آوری آمار یا ارسال داده به سرویس ثالث نیازمند تصمیم محصول و بررسی حریم خصوصی است.
 
@@ -170,7 +170,7 @@ flowchart TD
 ```bash
 git clone https://github.com/kian-irani/trader-apk-project.git
 cd trader-apk-project
-./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
+./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug
 ```
 
 فایل Debug در مسیر `app/build/outputs/apk/debug/app-debug.apk` ساخته می‌شود. این نسخه برای تست است و امضای تولیدی ندارد. راهنمای کامل در [BUILDING.md](docs/BUILDING.md).
