@@ -37,8 +37,9 @@ object Mt5NotificationParser {
     private val profit = Regex("""(?:^|\s)profit:\s*(-?\d+(?:\.\d+)?)(?:\s+([A-Za-z]{3})(?![A-Za-z]))?""", RegexOption.IGNORE_CASE)
 
     fun parse(text: String, postedAtEpochMillis: Long): Mt5NotificationEvent? {
-        if (text.isBlank() || postedAtEpochMillis <= 0L || '\n' in text || '\r' in text) return null
-        val match = header.matchEntire(text) ?: return null
+        if (postedAtEpochMillis <= 0L) return null
+        val normalized = Mt5NotificationNormalizer.normalize(text) ?: return null
+        val match = header.matchEntire(normalized) ?: return null
         val values = match.groups
         val volume = values["volume"]?.value?.toDoubleOrNull() ?: return null
         val price = values["price"]?.value?.toDoubleOrNull() ?: return null

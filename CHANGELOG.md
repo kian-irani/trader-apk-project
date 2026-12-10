@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — MT5-01.2 notification normalization
+
+- Normalize Unicode digits, Arabic decimal mark, case, whitespace and continuation lines before parsing; preserve broker symbol prefixes/suffixes and reject ambiguous comma/grouped-event input. The original notification remains transient and is not added to the event model or persistence.
+
 ## Unreleased — REPO-01.2 archive pass
 
 - Moved six dated audit/issue-draft reports into docs/archive, preserved their content/history, repaired live README/operations/settings links and added an archive index. SYNC_REPORT and REPO_MAP remain in place until BRANCH-01.1 removes their live workflow/docs-sync/CODEOWNERS consumers.

@@ -52,7 +52,7 @@
 | Trading reports | Integrated; final QA open | گزارش‌های بسته‌شده، برد/باخت و P/L تفکیک‌شده بر اساس حساب/ارز |
 | Native MT5 NotificationListener | Implemented; physical lifecycle QA open | Android Notification Access + رضایت داخل برنامه؛ هر دو Gate لازم‌اند |
 | MT5 package filter | Implemented; real-device format QA open | فیلتر منبع MetaTrader و دفاع در مرز callback |
-| MT5 parser | Partial; event grammar expansion planned | ZIP قدیمی سه grammar ORDER/DEAL/POSITION MODIFIED را با regex دارد؛ parser Native باید operation/type، old/new SL/TP، null/zero و ticket identity را با fixture Kotlin پوشش دهد |
+| MT5 parser | Partial; input normalization integrated, event grammar expansion planned | ورودی Unicode/whitespace/case و decimal mark فارسی/عربی در حافظه normalize می‌شود؛ broker symbol prefix/suffix حفظ می‌شود؛ operation/type، old/new SL/TP، null/zero و ticket identity هنوز در حال توسعه‌اند |
 | MT5 inbox | Integrated; device QA open | Room، dedupe، صف pending، review/edit/discard و تاریخچه محدود |
 | MT5 trade import | Integrated; user confirmation required | ثبت معامله باز یا خروج روی معامله انتخاب‌شده؛ رویداد مبهم خودکار وارد ژورنال نمی‌شود |
 | MT5 automatic matching and SL/TP lifecycle | Planned | Legacy از heuristic symbol/side/volume/old SL/TP استفاده می‌کرد و close ticket قطعی نداشت؛ Native باید ticket/account/server را دقیق تطبیق دهد، Initial/Current را جدا نگه دارد و تغییر را پس از Review کاربر اعمال کند |

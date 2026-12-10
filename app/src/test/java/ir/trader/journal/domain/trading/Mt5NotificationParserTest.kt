@@ -58,6 +58,7 @@ class Mt5NotificationParserTest {
         assertNull(Mt5NotificationParser.parse("'123456': order #987 buy 0.1 XAUUSD at 0", 1_800_000_000_000L))
         assertNull(Mt5NotificationParser.parse("'123456': order #987 buy 0.1 XAUUSD at 2650", 0))
     }
+
     @Test fun rejectsDirectionallyInvalidOrMalformedOptionalRiskFields() {
         assertNull(Mt5NotificationParser.parse(
             "'123456': order #987 buy 0.10 XAUUSD at 2650.50 sl: 2660.00",
@@ -90,7 +91,6 @@ class Mt5NotificationParserTest {
         assertNull(event.profitCurrency)
     }
 
-
     @Test
     fun rejectsGroupedNotificationsInsteadOfParsingOnlyTheFirstTrade() {
         val grouped = listOf(
@@ -99,30 +99,60 @@ class Mt5NotificationParserTest {
         ).joinToString(separator = "\n")
 
         assertNull(Mt5NotificationParser.parse(grouped, 1_800_000_000_000L))
-    }
-
-    @Test
-    fun rejectsWhitespaceThousandsSeparatorWithoutGuessing() {
         assertNull(
             Mt5NotificationParser.parse(
-                "'123456': deal #987 buy 0.10 XAUUSD at 2 650.50",
+                "'123456': deal #987 buy 0.10 XAUUSD at 2650.50\ndeal #988 sell 0.10 EURUSD at 1.07500",
                 1_800_000_000_000L,
             ),
         )
     }
 
     @Test
-    fun rejectsPricePrefixesFollowedByUnexpectedLetters() {
+    fun normalizesPersianArabicDigitsDecimalMarkCaseAndWhitespace() {
+        val event = Mt5NotificationParser.parse(
+            "  '۱۲۳۴۵۶' :   DeAl  # ۹۸۷  BuY  ٠٫١٠  xauusd.a  at  ٢٦٥٠٫٥٠  done\r\n  profit:  ۳٫۲۵  usd  ",
+            1_800_000_000_000L,
+        )!!
+
+        assertEquals("123456", event.accountTicket)
+        assertEquals("987", event.referenceTicket)
+        assertEquals(Mt5EventKind.DEAL, event.eventKind)
+        assertEquals(Mt5TradeSide.BUY, event.side)
+        assertEquals(0.10, event.volume, 0.000001)
+        assertEquals("XAUUSD.A", event.symbol)
+        assertEquals(2650.50, event.price, 0.000001)
+        assertEquals(3.25, event.profit!!, 0.000001)
+        assertEquals("USD", event.profitCurrency)
+    }
+
+    @Test
+    fun preservesBrokerSymbolPrefixAndSuffixInsteadOfGuessingBaseSymbol() {
+        val event = Mt5NotificationParser.parse(
+            "'123456': order #987 sell 0.10 mXAUUSD.a at 2650.50",
+            1_800_000_000_000L,
+        )!!
+
+        assertEquals("MXAUUSD.A", event.symbol)
+    }
+
+    @Test
+    fun normalizesContinuationLinesButRejectsGroupedEvents() {
+        val event = Mt5NotificationParser.parse(
+            "'123456': deal #987 sell 0.10 EURUSD at 1.07500\r\n done\r\n profit: -12.34 USD",
+            1_800_000_000_000L,
+        )!!
+
+        assertEquals(-12.34, event.profit!!, 0.000001)
         assertNull(
             Mt5NotificationParser.parse(
-                "'123456': deal #987 buy 0.10 XAUUSD at 2650.50USD",
+                "'123456': deal #987 sell 0.10 EURUSD at 1.07500\n'done'\n'123456': deal #988 buy 0.10 XAUUSD at 2650.50",
                 1_800_000_000_000L,
             ),
         )
     }
 
     @Test
-    fun rejectsLocaleSpecificDecimalAndThousandsSeparatorsWithoutGuessing() {
+    fun rejectsAmbiguousCommaAndThousandsSeparatorsWithoutGuessing() {
         assertNull(
             Mt5NotificationParser.parse(
                 "'123456': deal #987 buy 0,10 XAUUSD at 2650.50",
@@ -132,6 +162,30 @@ class Mt5NotificationParserTest {
         assertNull(
             Mt5NotificationParser.parse(
                 "'123456': deal #987 buy 0.10 XAUUSD at 2,650.50",
+                1_800_000_000_000L,
+            ),
+        )
+        assertNull(
+            Mt5NotificationParser.parse(
+                "'123456': deal #987 buy 0.10 XAUUSD at 2٬650.50",
+                1_800_000_000_000L,
+            ),
+        )
+    }
+
+    @Test fun rejectsWhitespaceThousandsSeparatorWithoutGuessing() {
+        assertNull(
+            Mt5NotificationParser.parse(
+                "'123456': deal #987 buy 0.10 XAUUSD at 2 650.50",
+                1_800_000_000_000L,
+            ),
+        )
+    }
+
+    @Test fun rejectsPricePrefixesFollowedByUnexpectedLetters() {
+        assertNull(
+            Mt5NotificationParser.parse(
+                "'123456': deal #987 buy 0.10 XAUUSD at 2650.50USD",
                 1_800_000_000_000L,
             ),
         )
