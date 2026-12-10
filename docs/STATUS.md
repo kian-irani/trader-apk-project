@@ -40,7 +40,7 @@
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. P1: **MT5-01.2 تکمیل شد**؛ گام بعدی MT5-01.4 — تفکیک مستقل Market/Limit/Stop/Stop Limit از سمت Buy/Sell است.
+1. P1: **MT5-01.2 و MT5-01.3 تکمیل شدند**؛ گام بعدی MT5-01.4 — تفکیک مستقل Market/Limit/Stop/Stop Limit از سمت Buy/Sell است.
 2. Step B/C: K1، K3، K4، K6، L1–L4، L6، K5؛ سپس M1–M4، N1–N3 و O1–O4/O6/O7.
 3. P0–P4 همچنان فعال‌اند و طبق PLAN بعد از تثبیت فرایند ادامه می‌یابند؛ Q–U فقط پس از RC/Preview/Device QA و approval کتبی مالک.
 4. K2 فقط در Release preparation؛ L5/N4/O5 تا ADR و approval مالک Needs-Owner.
