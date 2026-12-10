@@ -9,18 +9,18 @@
 | مسیر داخل ZIP | اندازه | بررسی |
 |---|---:|---|---|
 | `app/src/main/java/ir/trader/journal/MtListener.java` | 2,958 B | کامل |
-| `docs/archive/legacy-docs/archive/legacy-web/web/android-assets/mt.js` | 6,836 B | کامل |
+| `docs/archive/legacy-web/android-assets/mt.js` | 6,836 B | کامل |
 | `docs/archive/legacy-web/tests/mt.js` | 3,546 B | کامل؛ اجرا شد |
 | `app/src/main/java/ir/trader/journal/MainActivity.java` | 6,774 B | کامل |
 | `app/src/main/java/ir/trader/journal/Alarms.java` | 3,427 B | کامل |
-| `app/src/main/assets/index.html` | 79,547 B | کامل |
+| `docs/archive/legacy-web/android-assets/index.html` | 79,547 B | کامل |
 | `app/src/main/AndroidManifest.xml` | 1,974 B | کامل |
 | `README.md`, `README-APK.md`, Gradle و workflow | — | — | ساختار و ادعاهای build بررسی شد |
 
 فایل‌های دیگر آرشیو شامل `Notes.java`، آیکون‌ها، تصاویر مستندات، تنظیمات Gradle و کپی workflow هستند. این فهرست، موجودی خود آرشیو است و به معنی قابل انتقال بودن آن‌ها به محصول Native نیست.
 
 ### تصاویر موجود در ZIP و ارتباط با درخواست عکس اعلان
-آرشیو سه تصویر مستندات دارد: `docs/screenshots/today.png` (156,318 B)، `docs/screenshots/journal.png` (156,900 B) و `docs/screenshots/mt5.png` (178,408 B). هر سه Screenshot داخل ZIP از رابط خود نرم‌افزار هستند؛ `mt5.png` صفحه Positions/MT5 است و تصویر خام Notification اندروید نیست. علاوه بر ZIP، مالک در همین گفتگو دو Screenshot مستقل از Notification Shade گوشی ارسال کرد. در آن‌ها عنوان `LiteFinance-MT5-Demo` و پیام‌های واقعی Added Market، Deal entry/close، دو Position Modified و Added/Canceled Sell Limit دیده می‌شوند؛ متن/Regex و ترتیب رویدادهای قابل مشاهده با fixtureهای `tests/mt.js` تطبیق دارند. تصویرها شامل login کامل هستند؛ این شناسه در این سند، fixture، Log یا سورس تکرار نشده است. تست Legacy نیز تصریح می‌کند account در fixture جایگزین شده است.
+آرشیو سه تصویر مستندات دارد: `docs/screenshots/today.png` (156,318 B)، `docs/screenshots/journal.png` (156,900 B) و `docs/screenshots/mt5.png` (178,408 B). هر سه Screenshot داخل ZIP از رابط خود نرم‌افزار هستند؛ `mt5.png` صفحه Positions/MT5 است و تصویر خام Notification اندروید نیست. علاوه بر ZIP، مالک در همین گفتگو دو Screenshot مستقل از Notification Shade گوشی ارسال کرد. در آن‌ها عنوان `LiteFinance-MT5-Demo` و پیام‌های واقعی Added Market، Deal entry/close، دو Position Modified و Added/Canceled Sell Limit دیده می‌شوند؛ متن/Regex و ترتیب رویدادهای قابل مشاهده با fixtureهای `docs/archive/legacy-web/tests/mt.js` تطبیق دارند. تصویرها شامل login کامل هستند؛ این شناسه در این سند، fixture، Log یا سورس تکرار نشده است. تست Legacy نیز تصریح می‌کند account در fixture جایگزین شده است.
 
 ## 2. موتور واقعی تشخیص اعلان MT5 در نسخه اولیه
 
@@ -87,9 +87,9 @@ Parser ابتدا پیشوند حساب را از متن جدا می‌کند، 
 9. cache سفارش محدود به 200 مورد است و `seen` تا 3000 مورد نگه‌داری می‌شود؛ سیاست eviction باید در Native آگاهانه و با حفظ رویدادهای unresolved طراحی شود.
 10. خروج با نبود SL اولیه از open کم می‌شود و سپس در wait می‌ماند؛ این رفتار برای bookkeeping دقیق partial close و reconciliation چند deal نیازمند بازطراحی است.
 
-### 2.5 تست‌های Legacy — `tests/mt.js`
+### 2.5 تست‌های Legacy — `docs/archive/legacy-web/tests/mt.js`
 
-فرمان `node tests/mt.js` در این بازبینی اجرا شد؛ 20 assertion چاپ‌شده PASS شدند. پوشش مشاهده‌شده:
+فرمان `node docs/archive/legacy-web/tests/mt.js` در این بازبینی اجرا شد؛ 20 assertion چاپ‌شده PASS شدند. پوشش مشاهده‌شده:
 
 - هشت اعلان نمونه: Added Market، Deal entry، دو Position Modified، Deal close، Added Buy Market، Added Sell Limit و Canceled.
 - پردازش batch، تک‌به‌تک و batch معکوس؛ یک معامله بسته، مقدارهای Entry/Exit/SL اولیه/R/Profit.
@@ -195,7 +195,7 @@ Parser ابتدا پیشوند حساب را از متن جدا می‌کند، 
 
 ## 8. معیار تکمیل ممیزی
 - [x] استخراج ZIP و شناسایی فایل‌های مرتبط انجام شد؛ SHA/file inventory در سند زنده ثبت نمی‌شود.
-- [x] MtListener.java، mt.js و tests/mt.js خط‌به‌خط بررسی شدند.
+- [x] MtListener.java، mt.js و docs/archive/legacy-web/tests/mt.js خط‌به‌خط بررسی شدند.
 - [x] MainActivity.java، Alarms.java و AndroidManifest.xml بررسی شدند.
 - [x] index.html و ساختار workflow/build بررسی شدند.
 - [x] تست Legacy با Node اجرا شد؛ هر 20 assertion موجود PASS شدند.
