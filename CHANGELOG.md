@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — documentation screenshot organization
+
+- Moved the three legacy UI reference images into `docs/screenshots/` and updated the live Legacy analysis paths; no APK/runtime asset or UI behavior changed.
+
+
 ## Unreleased — MT5-01.4a pending order type parsing
 
 - Parse Limit, Stop and Stop Limit independently from Buy/Sell for numeric pending-order quotes. Market notifications with `at market` and no numeric quote remain unparsed until nullable price semantics are implemented; no zero/fake price is written.
