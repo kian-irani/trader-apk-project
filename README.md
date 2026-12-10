@@ -114,7 +114,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | Persistence | Room · DataStore · Repository layer |
 | Platform | Native Android APIs; local notifications and opt-in Health Connect |
 | Build | JDK 17 · Gradle Wrapper 8.14.8 · Android SDK 36 |
-| Quality gates | Android unit/Compose tests, Android lint, Room schema preflight, legacy regression checks and CodeQL |
+| Quality gates | Fast PR gate: Room/data/domain tests and Debug build; Heavy validation: Compose UI, lint, Roborazzi, CodeQL and legacy regression |
 
 The app is offline-first. Do not add network access, cloud sync, analytics collection or third-party transmission without an explicit product decision and privacy review.
 
@@ -167,7 +167,7 @@ Requirements: JDK 17, Android SDK Platform 36 and the committed Gradle Wrapper.
 ```bash
 git clone https://github.com/kian-irani/trader-apk-project.git
 cd trader-apk-project
-./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
+./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug
 ```
 
 The Debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`. It is debug-signed and intended for testing, not production distribution. See [BUILDING.md](docs/BUILDING.md).

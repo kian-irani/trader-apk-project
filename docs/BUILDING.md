@@ -16,16 +16,14 @@ See `app/build.gradle`, `build.gradle`, `settings.gradle` and `gradle/wrapper/gr
 ## Build and test
 
 ```bash
-./gradlew --no-daemon testDebugUnitTest
-./gradlew --no-daemon lintDebug
-./gradlew --no-daemon assembleDebug
-./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace
+./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug
+./gradlew --no-daemon -PfastCi=false -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug --stacktrace
 ```
 
 Windows PowerShell:
 
 ```powershell
-.\gradlew.bat --no-daemon testDebugUnitTest lintDebug assembleDebug --stacktrace
+.\gradlew.bat --no-daemon -PfastCi=true testDebugUnitTest assembleDebug
 ```
 
 Debug APK: `app/build/outputs/apk/debug/app-debug.apk`. This is a test build, not a production release.
@@ -43,7 +41,7 @@ bash scripts/check-legacy-js-syntax.sh
 bash scripts/test-legacy-js.sh
 ```
 
-Legacy JavaScript checks protect frozen reference assets/workflow consistency; they are not an app runtime or a roadmap for web feature development. No WebView or JavaScript bridge is packaged in the Android APK.
+Fast mode excludes only Compose UI test classes; NotificationListenerAccessTest, Room migration, backup/restore, MT5 parser/consent and domain/formula tests remain. Use fastCi=false for the complete UI/Robolectric suite. Legacy JavaScript checks protect frozen reference assets/workflow consistency; they are not an app runtime or a roadmap for web feature development. No WebView or JavaScript bridge is packaged in the Android APK.
 
 ## Release and signing
 
