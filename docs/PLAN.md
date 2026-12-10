@@ -5,7 +5,8 @@
 
 ## 0. وضعیت اجرایی جاری
 
-- [ ] **SCOPE-02.6 — fixtureهای Kotlin**: ساخت fixture ناشناس برای تمام grammarها، حالت‌های malformed و eventهای نامرتب.
+- [x] **SCOPE-02.6 — synthetic MT5 fixtures**: هشت نمونه تصویری و ماتریس grammarهای Legacy، malformed و حذف صریح SL/TP با شناسه/قیمت/زمان ساختگی؛ مرز parser فعلی با assertion فیلدهای ساختاریافته ثبت شد. رویدادهای پشتیبانی‌نشده همچنان رد می‌شوند.
+
 - [ ] **P1 — MT5 engine**: parser operation/type، related ticket، Position Modified، matching قطعی، replay و SL/TP history.
 - [ ] **P2 — automatic planner**: قالب‌های versioned، generator قطعی، Preview، conflict resolution و regeneration امن.
 - [ ] **P3 — Welcome/Settings**: wizard قابل Resume، preview برنامه اولیه و Settings با منبع حقیقت واحد.
@@ -102,7 +103,6 @@
 > این بخش عمداً از عنوان‌های کلی به کارهای کوچک قابل تحویل شکسته شده است. هر ریزتسک باید در PR، commit، test و status قابل ردیابی باشد. «بررسی شد» بدون فایل/شاهد و «کار می‌کند» بدون تست، Done نیست.
 
 ### P0 — Legacy audit و آماده‌سازی fixture
-- [ ] **SCOPE-02.6 — fixtureهای ناشناس Kotlin**: از هشت رشته موجود tests/mt.js فقط نمونه‌های ساختگی بساز؛ account/server/ticket و timestamp را جایگزین کن؛ fixture جدا برای هر Operation، چهار Order Type، Deal entry/exit/zero-profit، Position Modified، explicit SL/TP removal و malformed بساز؛ هیچ login واقعی یا raw payload در production/log ذخیره نشود.
 
 ### P1 — MT5 parser، مدل و تطبیق
 - [ ] **MT5-01.2 — normalization**: فاصله، case، اعداد، جداکننده اعشار، نماد suffix/prefix و متن چندخطی را normalize کن؛ متن اصلی فقط در حافظه parser بماند.
@@ -219,7 +219,7 @@
 - [ ] **QA-17.2 — issue closure**: نقص دستگاهی با مدل گوشی، Android version، steps، expected/actual و log redacted ثبت شود؛ تا رفع، RC blocked.
 
 ### ترتیب PR و قواعد merge
-1. SCOPE-02.1–02.5 و SCOPE-02.7 ممیزی شده‌اند؛ ابتدا fixtureهای مستقل SCOPE-02.6 و regression gaps بخش 7 تکمیل شوند؛ هیچ Runtime Legacy منتقل نشود.
+1. SCOPE-02.1–02.7 ممیزی شده‌اند؛ **SCOPE-02.6 تکمیل شد**: هشت نمونه تصویری با متن کاملاً ساختگی و ماتریس Operation/Order Type/Deal/Position Modified/SL-TP removal/malformed به fixture Kotlin اضافه شد. رفتارهای پشتیبانی‌نشده همچنان null/Pending می‌مانند؛ هیچ Runtime Legacy منتقل نشد.
 2. MT5 parser/model tests؛ سپس matcher/review/history؛ migration فقط در صورت ضرورت.
 3. Planner data/template catalog؛ سپس generator/preview؛ سپس safe regeneration/reminders.
 4. Welcome/onboarding flow؛ سپس typed Settings/Permission Center.
