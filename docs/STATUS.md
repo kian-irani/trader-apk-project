@@ -29,7 +29,7 @@
 - ZIP با ۳۵ ورودی استخراج شد؛ MtListener.java، mt.js، tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest بررسی شدند.
 - Listener قدیمی متن خام را در SharedPreferences نگه می‌داشت؛ این روش به Native منتقل نمی‌شود. Parser سه خانواده Order/Deal/Position Modified را تشخیص می‌داد.
 - اجرای مستقیم node tests/mt.js تعداد ۲۰ assertion را PASS کرد؛ این فقط baseline Legacy است، نه تست Kotlin یا Android CI.
-- Baseline fixtureهای Kotlin برای grammarهای Added/Modified/Canceled/Expired، Deal مبتنی بر Order، Position Modified و pending order اضافه شده‌اند؛ fixtureها فقط شناسه و قیمت ساختگی دارند. malformed، replay/out-of-order و نگاشت کامل اعلان‌های تصویری هنوز بازند.
+- Fixtureهای Kotlin با ۸ نمونه تصویری synthetic و ماتریس Added/Modified/Canceled/Cancelled/Expired، چهار Order Type، Deal entry/exit/zero-profit، Position Modified، حذف صریح SL/TP و malformed گسترش یافتند. تست‌ها فیلدهای ساختاریافته parser فعلی را برای موارد پشتیبانی‌شده assert می‌کنند و موارد unsupported را ردشده نگه می‌دارند؛ replay/out-of-order در مرحله MT5-02.5 باقی است.
 - دو Screenshot مستقل گوشی، هشت اعلان MetaTrader 5/LiteFinance-MT5-Demo را نشان می‌دهند: Market Buy/Sell، Deal، دو Position Modified (تغییر مستقل SL و TP)، و Added/Canceled Sell Limit. login، ticket و مقادیر مالی تصویرها در repo ذخیره نمی‌شوند.
 
 ## وضعیت Native
@@ -40,13 +40,14 @@
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. Step A: WORKFLOW-02 تکمیل شد؛ **REPO-01.1 — reference scan** اقدام بعدی است، سپس REPO-01 → BRANCH-01 → DOC-03.
+1. P0: **SCOPE-02.6 تکمیل شد**؛ گام بعدی P1 / MT5-01.2 — normalization و ماتریس parser، سپس event model و matching قطعی است. پس از P0–P4 به Step A ادامه می‌دهیم.
 2. Step B/C: K1، K3، K4، K6، L1–L4، L6، K5؛ سپس M1–M4، N1–N3 و O1–O4/O6/O7.
 3. P0–P4 همچنان فعال‌اند و طبق PLAN بعد از تثبیت فرایند ادامه می‌یابند؛ Q–U فقط پس از RC/Preview/Device QA و approval کتبی مالک.
 4. K2 فقط در Release preparation؛ L5/N4/O5 تا ADR و approval مالک Needs-Owner.
 
 ## آخرین تغییر تحویل
-- WORKFLOW-02 ادغام شد: Fast Gate سبک و پایدار، Heavy validation زمان‌بندی‌شده/دستی/preview-tag، validator سیاست، path filters، exact-SHA release gates و مستندات به‌روز شدند. Fast Gate روی main موفق شد؛ Heavy runtime و Device QA هنوز تأیید نشده‌اند.
+- WORKFLOW-02 ادغام شد: Fast Gate سبک و پایدار، Heavy validation زمان‌بندی‌شده/دستی/preview-tag، validator سیاست، path filters و exact-SHA release gates. Fast Gate روی main موفق شد؛ Heavy runtime و Device QA هنوز تأیید نشده‌اند.
+- SCOPE-02.6: ماتریس fixtureهای Legacy در Kotlin با هشت مثال synthetic، grammar variants و malformed cases تکمیل شد؛ رفتار unsupported عمداً import نمی‌شود.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | شاهد / خروجی باقی‌مانده |

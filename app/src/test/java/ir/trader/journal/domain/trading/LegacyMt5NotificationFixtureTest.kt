@@ -1,119 +1,201 @@
 package ir.trader.journal.domain.trading
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
 
 /**
- * Synthetic, identity-free fixtures derived from the legacy parser grammar and the
- * owner-supplied notification examples. Account/ticket values and prices are fabricated.
+ * Identity-free fixtures derived from the legacy grammar and the eight visible phone examples.
+ * All account/ticket identifiers, prices, symbols and timestamps are synthetic.
  *
- * These fixtures intentionally record the current Native parser boundary. When MT5-01/02
- * adds support for a legacy grammar, update only that fixture's expected support and add
- * assertions for the newly structured fields in the focused parser test.
+ * This suite records the current Native parser boundary; unsupported legacy events must remain
+ * unimported until a dedicated parser/model task adds complete structured-field assertions.
  */
 class LegacyMt5NotificationFixtureTest {
+    private data class Expected(
+        val kind: Mt5EventKind,
+        val ticket: String,
+        val side: Mt5TradeSide,
+        val volume: Double,
+        val symbol: String,
+        val price: Double,
+        val stopLoss: Double? = null,
+        val takeProfit: Double? = null,
+        val profit: Double? = null,
+        val currency: String? = null,
+    )
+
     private data class Fixture(
         val name: String,
         val grammar: String,
         val notification: String,
-        val supportedByCurrentNativeParser: Boolean,
+        val expected: Expected? = null,
+        val screenshotExample: Int? = null,
     )
 
+    private val postedAt = 1_800_000_000_000L
+    private val serverTitle = "Synthetic-Demo-Server"
+    private val account = "111111"
+
+    private fun fixture(
+        name: String,
+        grammar: String,
+        body: String,
+        expected: Expected? = null,
+        screenshotExample: Int? = null,
+    ) = Fixture(name, grammar, "'$account': $body", expected, screenshotExample)
+
     private val fixtures = listOf(
-        Fixture(
-            "added market order",
-            "added-order-market",
-            "'111111': added order #900001 buy 0.02 BTCUSD at market sl: 43877.70 tp: 41452.12",
-            false,
-        ),
-        Fixture(
-            "deal linked to originating order",
-            "deal-based-on-order",
-            "'111111': deal #910001 sell 0.02 BTCUSD at 42808.53 done, based on order #900001 sell 0.02 BTCUSD at market",
-            true,
-        ),
-        Fixture(
-            "position stop modification",
-            "position-modified",
-            "'111111': position sell 0.02 BTCUSD modified: sl: 43877.70, tp: 40822.16 -> sl: 43560.57, tp: 40822.16",
-            false,
-        ),
-        Fixture(
-            "position target modification",
-            "position-modified",
-            "'111111': position sell 0.02 BTCUSD modified: sl: 43560.57, tp: 40822.16 -> sl: 43560.57, tp: 42673.48",
-            false,
-        ),
-        Fixture(
-            "deal linked to buy order",
-            "deal-based-on-order",
-            "'111111': deal #910002 buy 0.02 BTCUSD at 42869.29 done, profit: -1.22 USD, based on order #900002 buy 0.02 BTCUSD at market",
-            true,
-        ),
-        Fixture(
-            "added pending limit order",
-            "added-order-limit",
-            "'111111': added order #900003 sell limit 0.02 BTCUSD at 43042.03 sl: 43984.83 tp: 41477.83",
-            false,
-        ),
-        Fixture(
-            "canceled pending limit order",
-            "cancelled-order-limit",
-            "'111111': canceled order #900003 sell limit 0.02 BTCUSD at 43042.03 sl: 43984.83 tp: 42120.65",
-            false,
-        ),
-        Fixture(
-            "modified pending order",
-            "modified-order",
-            "'111111': modified order #900004 buy stop 0.01 EURUSD at 1.09000 sl: 1.08000 tp: 1.11000",
-            false,
-        ),
-        Fixture(
-            "expired pending order",
-            "expired-order",
-            "'111111': expired order #900005 sell stop limit 0.01 EURUSD at 1.07000",
-            false,
-        ),
+        // Eight screenshot examples: these are synthetic rewrites, not copied notification text.
+        fixture("visual market buy", "added-market-buy",
+            "added order #900001 buy 0.02 BTCUSD at market sl: 43877.70 tp: 41452.12",
+            screenshotExample = 1),
+        fixture("visual market sell", "added-market-sell",
+            "added order #900002 sell 0.02 BTCUSD at market sl: 43900.00 tp: 41000.00",
+            screenshotExample = 2),
+        fixture("visual deal entry", "deal-entry",
+            "deal #910001 sell 0.02 BTCUSD at 42808.53 done, based on order #900001",
+            Expected(Mt5EventKind.DEAL, "910001", Mt5TradeSide.SELL, 0.02, "BTCUSD", 42808.53),
+            screenshotExample = 3),
+        fixture("visual deal exit", "deal-exit-negative-profit",
+            "deal #910002 buy 0.02 BTCUSD at 42869.29 done, profit: -1.22 USD, based on order #900001",
+            Expected(Mt5EventKind.DEAL, "910002", Mt5TradeSide.BUY, 0.02, "BTCUSD", 42869.29,
+                profit = -1.22, currency = "USD"),
+            screenshotExample = 4),
+        fixture("visual position SL modification", "position-modified-sl",
+            "position sell 0.02 BTCUSD modified: sl: 43877.70, tp: 40822.16 -> sl: 43560.57, tp: 40822.16",
+            screenshotExample = 5),
+        fixture("visual position TP modification", "position-modified-tp",
+            "position sell 0.02 BTCUSD modified: sl: 43560.57, tp: 40822.16 -> sl: 43560.57, tp: 42673.48",
+            screenshotExample = 6),
+        fixture("visual pending sell limit added", "added-sell-limit",
+            "added order #900003 sell limit 0.02 BTCUSD at 43042.03 sl: 43984.83 tp: 41477.83",
+            screenshotExample = 7),
+        fixture("visual pending sell limit canceled", "canceled-sell-limit",
+            "canceled order #900003 sell limit 0.02 BTCUSD at 43042.03 sl: 43984.83 tp: 42120.65",
+            screenshotExample = 8),
+
+        // Legacy order operation and order-type matrix. These remain unsupported by the current parser.
+        fixture("added market operation", "operation-added",
+            "added order #900010 buy 0.10 XAUUSD at market"),
+        fixture("modified market operation", "operation-modified",
+            "modified order #900011 sell 0.10 XAUUSD at market"),
+        fixture("canceled market operation", "operation-canceled",
+            "canceled order #900012 buy 0.10 XAUUSD at market"),
+        fixture("British canceled spelling", "operation-cancelled",
+            "cancelled order #900013 buy 0.10 XAUUSD at market"),
+        fixture("expired pending operation", "operation-expired",
+            "expired order #900014 sell stop 0.10 XAUUSD at 2650.00"),
+        fixture("added limit order", "order-type-limit",
+            "added order #900015 buy limit 0.10 XAUUSD at 2640.00"),
+        fixture("added stop order", "order-type-stop",
+            "added order #900016 sell stop 0.10 XAUUSD at 2660.00"),
+        fixture("added stop-limit order", "order-type-stop-limit",
+            "added order #900017 buy stop limit 0.10 XAUUSD at 2670.00"),
+
+        // Deal semantics: absent, positive, negative and explicit zero profit are distinct fixtures.
+        fixture("deal entry without profit", "deal-entry-no-profit",
+            "deal #910010 buy 0.10 XAUUSD at 2650.50 done, based on order #900010",
+            Expected(Mt5EventKind.DEAL, "910010", Mt5TradeSide.BUY, 0.10, "XAUUSD", 2650.50)),
+        fixture("deal exit positive profit", "deal-exit-positive-profit",
+            "deal #910011 sell 0.10 XAUUSD at 2660.50 done, profit: 10.00 USD, based on order #900010",
+            Expected(Mt5EventKind.DEAL, "910011", Mt5TradeSide.SELL, 0.10, "XAUUSD", 2660.50,
+                profit = 10.00, currency = "USD")),
+        fixture("deal exit zero profit", "deal-exit-zero-profit",
+            "deal #910012 sell 0.10 XAUUSD at 2650.50 done, profit: 0.00 USD, based on order #900010",
+            Expected(Mt5EventKind.DEAL, "910012", Mt5TradeSide.SELL, 0.10, "XAUUSD", 2650.50,
+                profit = 0.00, currency = "USD")),
+
+        // Position modification and explicit removal remain unsupported; zero is never absence.
+        fixture("position changes both limits", "position-modified-both",
+            "position buy 0.10 XAUUSD modified: sl: 2640.00, tp: 2670.00 -> sl: 2645.00, tp: 2680.00"),
+        fixture("position removes stop loss", "position-remove-sl-zero",
+            "position buy 0.10 XAUUSD modified: sl: 2640.00, tp: 2670.00 -> sl: 0.00, tp: 2670.00"),
+        fixture("position removes take profit", "position-remove-tp-zero",
+            "position buy 0.10 XAUUSD modified: sl: 2640.00, tp: 2670.00 -> sl: 2640.00, tp: 0.00"),
+        fixture("position preserves omitted stop loss", "position-omitted-sl",
+            "position buy 0.10 XAUUSD modified: tp: 2670.00 -> tp: 2680.00"),
+
+        // Malformed, ambiguous or locale-specific messages must not be partially imported.
+        Fixture("missing account header", "malformed-header",
+            "deal #910020 buy 0.10 XAUUSD at 2650.50 done"),
+        fixture("missing ticket", "malformed-missing-ticket",
+            "deal # buy 0.10 XAUUSD at 2650.50 done"),
+        fixture("zero volume", "malformed-zero-volume",
+            "deal #910021 buy 0 XAUUSD at 2650.50 done"),
+        fixture("zero execution price", "malformed-zero-price",
+            "deal #910022 buy 0.10 XAUUSD at 0 done"),
+        fixture("malformed profit", "malformed-profit",
+            "deal #910023 buy 0.10 XAUUSD at 2650.50 done, profit: unknown USD"),
+        fixture("duplicate profit field", "malformed-duplicate-profit",
+            "deal #910024 buy 0.10 XAUUSD at 2650.50 done, profit: 1.00 USD profit: 2.00 USD"),
+        fixture("zero stop loss is not a valid set value", "malformed-zero-sl",
+            "order #900024 buy 0.10 XAUUSD at 2650.50 sl: 0.00"),
+        fixture("locale decimal separator", "malformed-locale-decimal",
+            "deal #910025 buy 0,10 XAUUSD at 2650.50 done"),
+        fixture("locale thousands separator", "malformed-thousands-separator",
+            "deal #910026 buy 0.10 XAUUSD at 2,650.50 done"),
+        fixture("grouped notifications", "malformed-grouped",
+            "deal #910027 buy 0.10 XAUUSD at 2650.50 done\n'111111': deal #910028 sell 0.10 EURUSD at 1.07500 done"),
+        fixture("multiline notification", "malformed-multiline",
+            "deal #910029 buy 0.10 XAUUSD at 2650.50\ndone"),
+        fixture("non-trading notification", "non-trading",
+            "account balance updated"),
     )
 
     @Test
-    fun legacyGrammarFixturesExposeCurrentNativeParserCoverage() {
+    fun screenshotExamplesMapToEightSyntheticFixtures() {
+        assertEquals(
+            (1..8).toSet(),
+            fixtures.mapNotNull { it.screenshotExample }.toSet(),
+        )
+        assertEquals(8, fixtures.count { it.screenshotExample != null })
+    }
+
+    @Test
+    fun legacyGrammarFixturesExposeCurrentNativeParserBoundary() {
         assertEquals(
             setOf(
-                "added-order-market",
-                "deal-based-on-order",
-                "position-modified",
-                "added-order-limit",
-                "cancelled-order-limit",
-                "modified-order",
-                "expired-order",
+                "added-market-buy", "added-market-sell", "deal-entry",
+                "deal-exit-negative-profit", "position-modified-sl", "position-modified-tp",
+                "added-sell-limit", "canceled-sell-limit",
             ),
-            fixtures.map { it.grammar }.toSet(),
+            fixtures.mapNotNull { it.screenshotExample?.let { _ -> it.grammar } }.toSet(),
         )
 
         fixtures.forEach { fixture ->
-            val parsed = Mt5NotificationParser.parse(
-                fixture.notification,
-                1_800_000_000_000L,
-            )
-            assertEquals(
-                "Unexpected Native parser coverage for ${fixture.name}",
-                fixture.supportedByCurrentNativeParser,
-                parsed != null,
-            )
-            if (!fixture.supportedByCurrentNativeParser) {
-                assertNull("Unsupported legacy event must not be partially imported: ${fixture.name}", parsed)
+            val parsed = Mt5NotificationParser.parse(fixture.notification, postedAt)
+            if (fixture.expected == null) {
+                assertNull("Unsupported or malformed fixture must remain pending: ${fixture.name}", parsed)
+            } else {
+                assertNotNull("Expected current Native parser support: ${fixture.name}", parsed)
+                val expected = fixture.expected
+                assertEquals(fixture.name, expected.kind, parsed!!.eventKind)
+                assertEquals(fixture.name, expected.ticket, parsed.referenceTicket)
+                assertEquals(fixture.name, expected.side, parsed.side)
+                assertEquals(fixture.name, expected.volume, parsed.volume, 0.000001)
+                assertEquals(fixture.name, expected.symbol, parsed.symbol)
+                assertEquals(fixture.name, expected.price, parsed.price, 0.000001)
+                assertEquals(fixture.name, expected.stopLoss, parsed.stopLoss)
+                assertEquals(fixture.name, expected.takeProfit, parsed.takeProfit)
+                assertEquals(fixture.name, expected.profit, parsed.profit)
+                assertEquals(fixture.name, expected.currency, parsed.profitCurrency)
+                assertEquals(postedAt, parsed.postedAtEpochMillis)
             }
         }
     }
 
     @Test
-    fun fixturesContainOnlySyntheticAccountAndTicketIdentifiers() {
+    fun fixturesUseOnlySyntheticIdentityAndNeverCarryRawServerOrAccountData() {
         fixtures.forEach { fixture ->
             assertEquals(false, fixture.notification.contains("00000000"))
             assertEquals(false, fixture.notification.contains("123456"))
             assertEquals(false, fixture.notification.contains("LiteFinance"))
+            assertEquals(false, fixture.notification.contains("LiteFinance-MT5-Demo"))
         }
+        assertEquals("Synthetic-Demo-Server", serverTitle)
+        assertEquals("111111", account)
+        assertEquals(1_800_000_000_000L, postedAt)
     }
 }
