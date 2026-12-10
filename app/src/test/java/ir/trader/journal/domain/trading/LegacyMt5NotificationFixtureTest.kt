@@ -138,8 +138,9 @@ class LegacyMt5NotificationFixtureTest {
             "deal #910026 buy 0.10 XAUUSD at 2,650.50 done"),
         fixture("grouped notifications", "malformed-grouped",
             "deal #910027 buy 0.10 XAUUSD at 2650.50 done\n'111111': deal #910028 sell 0.10 EURUSD at 1.07500 done"),
-        fixture("multiline notification", "malformed-multiline",
-            "deal #910029 buy 0.10 XAUUSD at 2650.50\ndone"),
+        fixture("multiline continuation deal", "deal-entry-multiline",
+            "deal #910029 buy 0.10 XAUUSD at 2650.50\ndone",
+            Expected(Mt5EventKind.DEAL, "910029", Mt5TradeSide.BUY, 0.10, "XAUUSD", 2650.50)),
         fixture("non-trading notification", "non-trading",
             "account balance updated"),
     )
