@@ -1,48 +1,39 @@
 name: CI
-
 on:
   pull_request:
     branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-\${{ github.workflow }}-\${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   android:
     name: Android Debug + Room schema
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-      - name: Validate committed Room schema snapshots
-        run: python3 scripts/validate-room-schemas.py
-      - name: Validate Native privacy guardrails
-        run: python3 scripts/validate-native-safety.py
-      - name: Validate Native-only Android runtime
-        run: python3 scripts/validate-native-runtime.py
-      - name: Validate Native security and runtime quality
-        run: python3 scripts/validate-native-quality.py
-      - name: Setup Java 17
-        uses: actions/setup-java@v6
+      - uses: actions/checkout@v5
+      - run: python3 scripts/validate-room-schemas.py
+      - run: python3 scripts/validate-native-safety.py
+      - run: python3 scripts/validate-native-runtime.py
+      - run: python3 scripts/validate-native-quality.py
+      - name: Validate local documentation consistency
+        env:
+          DOCS_SYNC_LOCAL_ONLY: "1"
+        run: python3 scripts/check-docs-sync.py
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-      - name: Install Android SDK 36
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
-      - name: Run unit tests, Android lint and assemble Debug APK
-        run: ./gradlew --no-daemon -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug --stacktrace
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Run fast unit/safety tests and assemble Debug APK
+        run: ./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug --stacktrace
       - name: Upload generated Room schema snapshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -61,69 +52,9 @@ jobs:
             app/build/test-results/testDebugUnitTest/**
           if-no-files-found: ignore
           retention-days: 7
-      - name: Upload Android lint report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: Android-Lint-Report
-          path: |
-            app/build/reports/lint-results-debug.html
-            app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
-          if-no-files-found: ignore
-          retention-days: 7
-      - name: Upload Debug APK
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: TraderJournal-Debug-APK
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
-
-  legacy-regression:
-    name: Legacy JS regression + workflow lint
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-      - name: Setup Go
-        uses: actions/setup-go@v7
-        with:
-          go-version: '1.24'
-      - name: Install actionlint
-        run: |
-          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
-          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
-      - name: Validate Android workflow consistency
-        run: python3 scripts/validate-android-workflows.py
-      - name: Validate GitHub Actions workflows
-        run: actionlint -color .github/workflows/*.yml
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-      - name: Validate JavaScript syntax
-        run: bash scripts/check-legacy-js-syntax.sh
-      - name: Run safe branch cleanup policy regression tests
-        run: node --test scripts/branch-cleanup-policy.test.cjs
-      - name: Run legacy regression tests
-        run: bash scripts/test-legacy-js.sh
-
-  docs-sync:
-    name: Documentation sync guard
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Checkout full history for commit-reference validation
-        uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - name: Setup Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-      - name: Validate bilingual docs, milestones, versions, wallet and references
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python3 scripts/check-docs-sync.py

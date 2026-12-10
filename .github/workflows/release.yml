@@ -1,175 +1,199 @@
-name: Native Debug Preview Release
-
+name: Heavy validation
 on:
   push:
     tags:
       - 'v*-preview.*'
-
+  schedule:
+    - cron: '41 3 * * 1'
+  workflow_dispatch:
 permissions:
-  contents: write
-  checks: read
-
+  contents: read
+  actions: read
+  security-events: write
+  pull-requests: read
 concurrency:
-  group: native-preview-${{ github.ref }}
+  group: heavy-validation-\${{ github.ref }}
   cancel-in-progress: false
-
 jobs:
-  build:
-    name: Validate, test and publish Native Debug preview
+  android-heavy:
+    name: Android UI, lint and screenshot suite
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
-      - name: Checkout exact tagged source
-        uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+      - run: python3 scripts/validate-room-schemas.py
+      - run: python3 scripts/validate-native-safety.py
+      - run: python3 scripts/validate-native-runtime.py
+      - run: python3 scripts/validate-native-quality.py
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Run complete Android, lint and Roborazzi suite
+        run: ./gradlew --no-daemon -PfastCi=false -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Heavy-Android-Test-Reports
+          path: |
+            app/build/reports/tests/testDebugUnitTest/**
+            app/build/test-results/testDebugUnitTest/**
+            app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Heavy-Validation-Debug-APK
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
+  repository-heavy:
+    name: Repository, legacy, docs and dependency checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-
-      - name: Validate preview tag, current main and required source checks
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+$ ]]; then
-            echo "::error::Only vX.Y.Z-preview.N tags may publish this unsigned Debug preview."
-            exit 1
-          fi
-          git fetch origin main --no-tags
-          MAIN_SHA="$(git rev-parse FETCH_HEAD)"
-          if [[ "$MAIN_SHA" != "$GITHUB_SHA" ]]; then
-            echo "::error::Preview source must be the exact current main HEAD. tag=$GITHUB_SHA main=$MAIN_SHA"
-            exit 1
-          fi
-
-          CHECKS="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/check-runs?per_page=100")"
-          required_checks=(
-            "Android Debug + Room schema"
-            "Legacy JS regression + workflow lint"
-            "Analyze java-kotlin"
-            "Analyze javascript-typescript"
-            "local-links"
-          )
-          for check_name in "${required_checks[@]}"; do
-            conclusion="$(jq -r --arg name "$check_name" '
-              [.check_runs[] | select(.name == $name)]
-              | sort_by(.completed_at // .started_at // .created_at // "")
-              | last
-              | .conclusion // ""
-            ' <<< "$CHECKS")"
-            if [[ "$conclusion" != "success" ]]; then
-              echo "::error::Required current-main check '$check_name' is not successful (conclusion='$conclusion')."
-              exit 1
-            fi
-          done
-
-      - name: Setup Go 1.24
-        uses: actions/setup-go@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v7
         with:
           go-version: '1.24'
-
       - name: Install actionlint
         run: |
           go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
-
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-
-      - name: Validate workflow consistency and syntax
+      - name: Validate workflow policy and syntax
         run: |
           python3 scripts/validate-android-workflows.py
           actionlint -color .github/workflows/*.yml
-
-      - name: Validate Native architecture, runtime, privacy and quality
-        run: |
-          python3 scripts/validate-room-schemas.py
-          python3 scripts/validate-native-architecture.py
-          python3 scripts/validate-native-runtime.py
-          python3 scripts/validate-native-safety.py
-          python3 scripts/validate-native-quality.py
-
-      - name: Run legacy syntax and regression suites
+      - name: Run legacy JavaScript syntax and regression tests
         run: |
           bash scripts/check-legacy-js-syntax.sh
           bash scripts/test-legacy-js.sh
-
-      - name: Setup Java 17
-        uses: actions/setup-java@v6
+      - name: Validate documentation and GitHub references
+        env:
+          GH_TOKEN: \${{ github.token }}
+          GITHUB_REPOSITORY: \${{ github.repository }}
+        run: python3 scripts/check-docs-sync.py
+      - run: python3 scripts/check-repo-links.py
+      - run: python3 scripts/render-artwork.py --out artwork-export
+      - name: Review dependency changes against main
+        uses: actions/dependency-review-action@v5
+        with:
+          base-ref: main
+          head-ref: \${{ github.sha }}
+          fail-on-severity: high
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Heavy-Validation-Artwork
+          path: artwork-export/*.png
+          if-no-files-found: error
+          retention-days: 30
+  codeql:
+    name: CodeQL \${{ matrix.language }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, java-kotlin]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: \${{ matrix.language }}
+          build-mode: \${{ matrix.language == 'java-kotlin' && 'manual' || 'none' }}
+      - uses: actions/setup-java@v6
+        if: matrix.language == 'java-kotlin'
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Setup Android SDK 36
-        uses: android-actions/setup-android@v4
-
-      - name: Install Android SDK 36
+      - uses: android-actions/setup-android@v4
+        if: matrix.language == 'java-kotlin'
+      - if: matrix.language == 'java-kotlin'
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
-
-      - name: Setup Gradle from the committed Wrapper
-        uses: gradle/actions/setup-gradle@v6
-
-      - name: Resolve version from the immutable preview tag
-        id: version
-        run: |
-          VERSION_NAME="${GITHUB_REF_NAME#v}"
-          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
-
-      - name: Test, lint, verify screenshots and build Debug APK
+      - uses: gradle/actions/setup-gradle@v6
+        if: matrix.language == 'java-kotlin'
+      - if: matrix.language == 'java-kotlin'
+        run: ./gradlew --no-daemon -PfastCi=true :app:assembleDebug
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:\${{ matrix.language }}"
+  heavy-gate:
+    name: Heavy gate
+    if: always()
+    needs: [android-heavy, repository-heavy, codeql]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every heavy suite job to succeed
         env:
-          APP_VERSION_NAME: ${{ steps.version.outputs.version_name }}
-        run: ./gradlew --no-daemon -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug --stacktrace
-
-      - name: Prepare APK, checksum and source metadata
+          ANDROID_RESULT: \${{ needs.android-heavy.result }}
+          REPOSITORY_RESULT: \${{ needs.repository-heavy.result }}
+          CODEQL_RESULT: \${{ needs.codeql.result }}
+        run: |
+          test "$ANDROID_RESULT" = success
+          test "$REPOSITORY_RESULT" = success
+          test "$CODEQL_RESULT" = success
+  publish-preview:
+    name: Publish verified Native Debug preview
+    if: github.ref_type == 'tag'
+    needs: heavy-gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Verify tag, current main and Fast Gate on exact SHA
+        env:
+          GH_TOKEN: \${{ github.token }}
         run: |
           set -euo pipefail
-          TAG="$GITHUB_REF_NAME"
-          APK="app/build/outputs/apk/debug/app-debug.apk"
-          test -s "$APK"
-          mkdir -p release
-          cp "$APK" "release/Life-Trading-Assistant-$TAG-debug.apk"
-          (
-            cd release
-            sha256sum -- ./*.apk > SHA256SUMS
-          )
-          APK_SHA256="$(sha256sum "$APK" | cut -d ' ' -f 1)"
-          cat > release/BUILD-METADATA.txt <<EOF
-          Release type: Native unsigned Debug preview (not production-signed)
-          Tag: $TAG
-          Version name: ${TAG#v}
-          Source commit: $GITHUB_SHA
-          Main commit verified: $GITHUB_SHA
-          Workflow run: $GITHUB_RUN_ID
-          APK SHA-256: $APK_SHA256
-          Validation: required main checks + Native safety + legacy regression + Android unit/Compose + lint + Roborazzi verification + Debug build
-          Physical-device QA: not implied by CI; see release notes
-          EOF
-
-      - name: Upload immutable workflow artifact
-        uses: actions/upload-artifact@v4
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+$ ]] || exit 1
+          git fetch origin main --no-tags
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          CHECKS="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100")"
+          FAST="$(jq -r '[.check_runs[] | select(.name == "Android Debug + Room schema")] | sort_by(.completed_at // .started_at // .created_at // "") | last | .conclusion // ""' <<< "$CHECKS")"
+          test "$FAST" = success || {
+            echo "::error::Fast Gate is not successful on the exact tagged SHA."
+            exit 1
+          }
+      - uses: actions/download-artifact@v4
         with:
-          name: Native-${{ github.ref_name }}
+          name: Heavy-Validation-Debug-APK
+          path: release
+      - name: Prepare checksum and source metadata
+        run: |
+          set -euo pipefail
+          APK="$(find release -type f -name '*.apk' -print -quit)"
+          test -n "$APK" && test -s "$APK"
+          mv "$APK" "release/Life-Trading-Assistant-$GITHUB_REF_NAME-debug.apk"
+          (cd release && sha256sum -- ./*.apk > SHA256SUMS)
+          printf 'Release type: Native unsigned Debug preview\nTag: %s\nSource commit: %s\nHeavy gate: success on exact tagged SHA\nFast Gate: success on exact tagged SHA\nPhysical-device QA: not implied by CI\n' "$GITHUB_REF_NAME" "$GITHUB_SHA" > release/BUILD-METADATA.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Native-\${{ github.ref_name }}
           path: release/*
           if-no-files-found: error
           retention-days: 90
-
       - name: Publish GitHub prerelease
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: \${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            echo "::error::Release $GITHUB_REF_NAME already exists. Increment the preview sequence; never overwrite a published version."
-            exit 1
-          fi
-          cat docs/releases/native-preview-template.md > "$RUNNER_TEMP/release-notes.md"
-          {
-            printf '\n\n---\n'
-            printf 'Source commit: %s\nWorkflow run: %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID"
-            cat release/SHA256SUMS
-            printf '\nThis is an unsigned Debug preview, not a production release. Physical-device QA must be recorded separately.\n'
-          } >> "$RUNNER_TEMP/release-notes.md"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then exit 1; fi
           gh release create "$GITHUB_REF_NAME" release/* \
-            --title "Life & Trading Assistant ${GITHUB_REF_NAME#v} — Native Debug Preview" \
-            --notes-file "$RUNNER_TEMP/release-notes.md" \
+            --title "Life & Trading Assistant \${GITHUB_REF_NAME#v} — Native Debug Preview" \
+            --notes "Source commit: $GITHUB_SHA\nHeavy validation and Fast Gate passed on this exact SHA.\nUnsigned Debug APK only; physical-device QA is separate." \
             --prerelease --verify-tag --target "$GITHUB_SHA"

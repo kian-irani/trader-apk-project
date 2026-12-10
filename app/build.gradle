@@ -51,6 +51,22 @@ android {
                 // Point it at the same resilient Maven Central mirror used by dependency resolution.
                 systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2'
                 systemProperty 'robolectric.dependency.repo.id', 'google-maven-central'
+                if (fastCi) {
+                    // Keep Room, backup/restore, MT5 consent/parser and domain tests in Fast Gate.
+                    // Defer only Compose UI test classes; keep notification-access consent coverage.
+                    def heavyUiTests = fileTree("$projectDir/src/test/java/ir/trader/journal/ui") {
+                        include "**/*Test.kt"
+                        exclude "**/NotificationListenerAccessTest.kt"
+                    }.files
+                    def heavyUiClassNames = heavyUiTests.collect { source ->
+                        def packageLine = source.readLines().find { it.startsWith("package ") }
+                        def packageName = packageLine ? packageLine.substring("package ".length()).trim() : ""
+                        packageName ? "\${packageName}.\${source.name.replace('.kt', '')}" : source.name.replace('.kt', '')
+                    }
+                    filter {
+                        heavyUiClassNames.each { excludeTestsMatching it }
+                    }
+                }
             }
         }
     }

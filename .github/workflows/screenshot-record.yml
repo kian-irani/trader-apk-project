@@ -1,8 +1,7 @@
 name: Record Native screenshots
 
 on:
-  push:
-    branches: [ux/ux-00-screenshot-baselines-main]
+  workflow_dispatch:
   workflow_dispatch:
 
 permissions:

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — WORKFLOW-02 lean CI
+
+- Split ordinary PR validation into the stable Android Debug + Room schema Fast Gate; full UI/Robolectric, lint, Roborazzi, CodeQL, dependency review, docs/GraphQL, links, artwork, legacy and actionlint suites run on preview tags, weekly schedule or manual dispatch.
+- Added default-fast Gradle test mode that keeps Room migration, backup/restore, MT5 notification-access consent and domain/parser tests in the PR gate; the complete Compose UI suite remains in Heavy validation.
+- Preview and signed/manual release workflows require Heavy gate success on the exact source SHA before publishing or accessing signing secrets.
+
 ## Unreleased — One-time branch cleanup preparation
 
 - Added a dry-run-first, fail-closed cleanup script and a one-time snapshot of 109 candidate topic branches. It skips main, protected branches and open-PR heads; checks main/tip stability; deletes fully-contained branches and archives diverged tips as annotated `archive/<branch>` tags before deletion. Actual ref deletion remains an owner-run action because the GitHub connector has no ref-delete operation.

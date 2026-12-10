@@ -1,8 +1,7 @@
 name: Record Room schema snapshots
 
 on:
-  push:
-    branches: [fix/room-schema-snapshot-gate, feat/native-10-mt5-inbox-foundation, 'work/native-*']
+  workflow_dispatch:
   workflow_dispatch:
 
 permissions:

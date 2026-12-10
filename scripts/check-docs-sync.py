@@ -148,7 +148,7 @@ token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
 gh_env = os.environ.copy()
 if token:
     gh_env["GH_TOKEN"] = token
-if token and subprocess.run(["gh", "--version"], capture_output=True).returncode == 0:
+if not os.environ.get("DOCS_SYNC_LOCAL_ONLY") and token and subprocess.run(["gh", "--version"], capture_output=True).returncode == 0:
     tracked_docs = subprocess.check_output(
         ["git", "ls-files", "*.md"], cwd=ROOT, text=True
     ).splitlines()

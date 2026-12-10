@@ -19,6 +19,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Verify Heavy gate on the exact source SHA
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          set -euo pipefail
+          CHECKS="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100")"
+          CONCLUSION="$(jq -r '[.check_runs[] | select(.name == "Heavy validation / Heavy gate")] | sort_by(.completed_at // .started_at // .created_at // "") | last | .conclusion // ""' <<< "$CHECKS")"
+          test "$CONCLUSION" = success || {
+            echo "::error::Run Heavy validation on this exact source SHA before starting a release."
+            exit 1
+          }
       - name: Setup Node.js 22
         uses: actions/setup-node@v7
         with:
