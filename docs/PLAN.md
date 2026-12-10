@@ -59,6 +59,11 @@
     - [x] نبودن volume/symbol/price، side ناشناخته، ticket ناقص، حجم/قیمت صفر و profit ناقص/تکراری باید رد شوند.
     - [x] جداکننده اعشاری/هزارگان محلی، اعلان گروهی و متن غیرمعاملاتی باید رد شوند؛ هیچ رویداد ناقص به‌صورت جزئی parse نمی‌شود.
   - [ ] **SCOPE-03.3 — ترتیب رویدادها**: یک توالی واحد را به‌صورت batch، تک‌به‌تک، معکوس و replay تکراری fixture کن؛ خروجی مورد انتظار و مواردی که باید Pending بمانند مشخص شوند.
+    - [x] **SCOPE-03.3a — sequential delivery**: Order + Deal entry + Deal exit با timestampهای مصنوعی از مسیر واقعی Coordinator → Repository → Room ثبت شوند؛ هر سه تا زمان Review در حالت PENDING بمانند و هیچ TradeRecord خودکار ساخته نشود.
+    - [x] **SCOPE-03.3b — concurrent batch**: همان fixtureها به‌صورت هم‌زمان وارد شوند؛ نتیجه و ترتیب نمایشی بر اساس postedAt دقیقاً با تحویل تک‌به‌تک یکسان باشد.
+    - [x] **SCOPE-03.3c — reverse arrival**: تحویل معکوس نباید ترتیب زمانی Inbox را تغییر دهد یا باعث اتصال حدسی Deal به Order شود.
+    - [x] **SCOPE-03.3d — reconnect replay**: همان package/key/postedAt/text با capture time جدید دوباره پخش شود؛ digest باید همان dedupe identity را بسازد و Room فقط یک ردیف نگه دارد.
+    - [x] **SCOPE-03.3e — unsupported lifecycle**: Position Modified، اعلان گروهی و ticket ناقص رد شوند و Trade/Inbox write نداشته باشند؛ رویدادهای پشتیبانی‌شده همچنان تا تأیید کاربر PENDING بمانند.
   - [ ] **SCOPE-03.4 — تطبیق نمونه‌های تصویری**: هر هشت اعلان قابل‌مشاهده در تصاویر مالک را به grammar ساختگی متناظر نگاشت کن؛ هیچ مقدار شناسایی‌کننده یا مالی واقعی کپی نشود.
   - [ ] **SCOPE-03.5 — حفظ baseline**: آزمون‌ها باید مرز پشتیبانی فعلی Native را صریح نشان دهند؛ افزودن grammar جدید فقط همراه assertion فیلدهای ساختاریافته مجاز است.
 
