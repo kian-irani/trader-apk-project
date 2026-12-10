@@ -289,7 +289,7 @@ fun TradingScreen(
             text = {
                 Text(
                     "${notification.symbol} • ${if (notification.side == Mt5TradeSide.BUY) "خرید" else "فروش"}\n" +
-                        "قیمت ورود: ${${notification.price?.let(::formatTradePrice) ?: "بدون قیمت"}\n" +
+                        "قیمت ورود: ${notification.price?.let(::formatTradePrice) ?: "بدون قیمت"}\n" +
                         "حجم: ${formatTradePrice(notification.volume)}\n" +
                         "این رویداد با تأیید شما به‌عنوان معامله جدید ثبت می‌شود.",
                 )

@@ -3,6 +3,7 @@ package ir.trader.journal.data
 import androidx.room.Room
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.repository.Mt5NotificationInboxRepository
+import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5NotificationCaptureOutcome
 import ir.trader.journal.domain.trading.Mt5NotificationParser
 import kotlinx.coroutines.flow.first

@@ -218,7 +218,7 @@ class Mt5NotificationParserTest {
         assertEquals(Mt5TradeSide.BUY, event.side)
         assertEquals(0.10, event.volume, 0.000001)
         assertEquals("XAUUSD.A", event.symbol)
-        assertEquals(2650.50, event.price, 0.000001)
+        assertEquals(2650.50, event.price!!, 0.000001)
         assertEquals(3.25, event.profit!!, 0.000001)
         assertEquals("USD", event.profitCurrency)
     }
