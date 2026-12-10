@@ -1,12 +1,11 @@
 name: Phase Preview Release
 
 on:
-  push:
-    branches:
-      - 'release/phase-*'
+  workflow_dispatch:
 
 permissions:
   contents: write
+  checks: read
 
 concurrency:
   group: phase-preview-${{ github.ref }}
@@ -21,6 +20,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Verify Heavy gate on this exact source SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          CHECKS="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100")"
+          CONCLUSION="$(jq -r '[.check_runs[] | select(.name == "Heavy validation / Heavy gate")] | sort_by(.completed_at // .started_at // .created_at // "") | last | .conclusion // ""' <<< "$CHECKS")"
+          test "$CONCLUSION" = success || {
+            echo "::error::Run Heavy validation on this exact source SHA before publishing a phase preview."
+            exit 1
+          }
       - name: Validate committed Room schema snapshots
         run: python3 scripts/validate-room-schemas.py
       - name: Validate Native privacy guardrails
@@ -70,7 +80,7 @@ jobs:
       - name: Build and test versioned preview APK
         env:
           APP_VERSION_NAME: ${{ steps.version.outputs.version_name }}
-        run: ./gradlew --no-daemon -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug --stacktrace
+        run: ./gradlew --no-daemon -PfastCi=false -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug --stacktrace
 
       - name: Calculate APK checksum
         id: checksum

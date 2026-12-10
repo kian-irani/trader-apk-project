@@ -1,121 +1,107 @@
 #!/usr/bin/env python3
-"""Prevent Android workflow toolchain and regression-command drift."""
+"""Enforce the repository's fast-PR / heavy-release Android CI policy."""
 from __future__ import annotations
-
 import re
-import subprocess
 import sys
 from pathlib import Path
-
 ROOT = Path(__file__).resolve().parents[1]
-WORKFLOWS = (
-    ".github/workflows/ci.yml",
-    ".github/workflows/codeql.yml",
-    ".github/workflows/build.yml",
-    ".github/workflows/phase-preview-release.yml",
-    ".github/workflows/release.yml",
-    ".github/workflows/screenshot-record.yml",
-    ".github/workflows/screenshot-baseline-commit.yml",
-)
-ANDROID_SDK = "platforms;android-36"
-GRADLE_SETUP = "uses: gradle/actions/setup-gradle@"
-WRAPPER_COMMAND = "./gradlew"
 VERIFY_FLAG = "-Proborazzi.test.verify=true"
-ROOM_PREFLIGHT = "python3 scripts/validate-room-schemas.py"
-LEGACY_WORKFLOWS = (
-    ".github/workflows/ci.yml",
-    ".github/workflows/build.yml",
-    ".github/workflows/phase-preview-release.yml",
-    ".github/workflows/release.yml",
-)
-LEGACY_SCRIPTS = (
-    "bash scripts/check-legacy-js-syntax.sh",
-    "bash scripts/test-legacy-js.sh",
-)
-
 
 def fail(message: str) -> None:
     print(f"ERROR: {message}", file=sys.stderr)
     raise SystemExit(1)
 
+def read(relative: str) -> str:
+    path = ROOT / relative
+    if not path.is_file():
+        fail(f"required workflow or script is missing: {relative}")
+    return path.read_text(encoding="utf-8")
+
+def require(text: str, values: tuple[str, ...], label: str) -> None:
+    for value in values:
+        if value not in text:
+            fail(f"{label} is missing required policy: {value}")
 
 def main() -> None:
     wrapper = ROOT / "gradle/wrapper/gradle-wrapper.properties"
     if not wrapper.is_file() or "gradle-8.14.8-" not in wrapper.read_text(encoding="utf-8"):
-        fail("committed Gradle Wrapper must remain pinned to 8.14.8 until an approved toolchain update")
-
-    for relative in WORKFLOWS:
-        path = ROOT / relative
-        if not path.is_file():
-            fail(f"missing Android workflow: {relative}")
-        content = path.read_text(encoding="utf-8")
-        if GRADLE_SETUP not in content or WRAPPER_COMMAND not in content:
-            fail(f"{relative} must set up Gradle from the committed Wrapper and invoke ./gradlew")
-        if ANDROID_SDK not in content:
-            fail(f"{relative} must install Android SDK 36")
-        if ROOM_PREFLIGHT not in content:
-            fail(f"{relative} must validate Room schemas before Gradle/KSP")
-        if "gradle-version:" in content or re.search(r"(?m)^\s*run:\s*gradle(?:\s|$)", content):
-            fail(f"{relative} must not install or invoke a separate system Gradle version")
-
-    settings = (ROOT / "settings.gradle").read_text(encoding="utf-8")
+        fail("committed Gradle Wrapper must remain pinned to 8.14.8")
+    settings = read("settings.gradle")
     mirror = "https://maven-central.storage-download.googleapis.com/maven2"
     if mirror not in settings or settings.index(mirror) > settings.index("mavenCentral()"):
         fail("Gradle dependency resolution must prefer the resilient Maven Central mirror")
-
-    app_build = (ROOT / "app/build.gradle").read_text(encoding="utf-8")
-    if "robolectric.dependency.repo.url" not in app_build or mirror not in app_build:
-        fail("Robolectric runtime downloads must use the same Maven Central mirror as Gradle")
-
-    for relative in LEGACY_WORKFLOWS:
-        content = (ROOT / relative).read_text(encoding="utf-8")
-        for script in LEGACY_SCRIPTS:
-            if script not in content:
-                fail(f"{relative} must use shared legacy regression command: {script}")
-        if VERIFY_FLAG not in content:
-            fail(f"{relative} must verify committed Roborazzi screenshot baselines")
-
-    release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
-    if "v*-preview.*" not in release or r"^v[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+$" not in release:
-        fail("Native Debug release must accept only versioned vX.Y.Z-preview.N tags")
-    if "--prerelease" not in release or '--target "$GITHUB_SHA"' not in release:
-        fail("Native Debug release must publish a prerelease tied to the exact tagged source SHA")
-    for required_check in (
-        "Android Debug + Room schema",
-        "Legacy JS regression + workflow lint",
-        "Analyze java-kotlin",
-        "Analyze javascript-typescript",
-        "local-links",
-    ):
-        if required_check not in release:
-            fail(f"Native Debug release must require the current-main check: {required_check}")
-
-    subprocess.run(
-        [sys.executable, str(ROOT / "scripts/validate-native-architecture.py")],
-        check=True,
-    )
-    cleanup = (ROOT / ".github/workflows/delete-merged-topic-branch.yml").read_text(encoding="utf-8")
-    required_cleanup_guards = (
-        "push:\n    branches: [main]",
+    app = read("app/build.gradle")
+    require(app, ('providers.gradleProperty("fastCi")', ".getOrElse(true)",
+                  "NotificationListenerAccessTest.kt", "excludeTestsMatching"),
+            "Gradle fast-test split")
+    fast = read(".github/workflows/ci.yml")
+    require(fast, ("pull_request:", "cancel-in-progress: true",
+        "name: Android Debug + Room schema", "python3 scripts/validate-room-schemas.py",
+        "python3 scripts/validate-native-safety.py", "python3 scripts/validate-native-runtime.py",
+        "python3 scripts/validate-native-quality.py", 'DOCS_SYNC_LOCAL_ONLY: "1"',
+        "python3 scripts/check-docs-sync.py", "-PfastCi=true testDebugUnitTest assembleDebug"),
+        "Fast Gate")
+    if "lintDebug" in fast or VERIFY_FLAG in fast:
+        fail("Fast Gate must not run lintDebug or Roborazzi verification")
+    if any(item in fast for item in ("test-legacy-js.sh", "actionlint", "dependency-review-action")):
+        fail("Fast Gate must not run legacy, workflow-lint or dependency-review suites")
+    if "permissions:\n  contents: read" not in fast:
+        fail("Fast Gate must use minimal contents:read permissions")
+    heavy = read(".github/workflows/release.yml")
+    require(heavy, ("v*-preview.*", "schedule:", "workflow_dispatch:",
+        "-PfastCi=false", VERIFY_FLAG, "testDebugUnitTest lintDebug assembleDebug",
+        "scripts/check-legacy-js-syntax.sh", "scripts/test-legacy-js.sh",
+        "actionlint -color .github/workflows/*.yml", "python3 scripts/check-docs-sync.py",
+        "python3 scripts/check-repo-links.py", "python -m pip install --disable-pip-version-check cairosvg pillow", "scripts/render-artwork.py --out artwork-export",
+        "actions/dependency-review-action@v5", "github/codeql-action/init@v4",
+        "name: Heavy gate", "needs: heavy-gate", "github.ref_type == 'tag'",
+        "Android Debug + Room schema", "git rev-parse FETCH_HEAD", "gh release create"),
+        "Heavy suite and exact-SHA release")
+    if re.search(r"(?m)^\s+pull_request:", heavy):
+        fail("Heavy suite must never trigger directly on ordinary pull requests")
+    signed = read(".github/workflows/build.yml")
+    if "Verify Heavy gate on the exact source SHA" not in signed:
+        fail("signed manual release must verify Heavy gate before reading signing secrets")
+    if signed.index("Verify Heavy gate on the exact source SHA") > signed.index("KEYSTORE_B64"):
+        fail("signed manual release must verify Heavy gate before accessing signing secrets")
+    phase = read(".github/workflows/phase-preview-release.yml")
+    require(phase, ("workflow_dispatch:", "Verify Heavy gate on this exact source SHA"), "Phase preview")
+    if re.search(r"(?m)^\s+push:", phase):
+        fail("phase preview must not publish from arbitrary release/phase-* branch pushes")
+    for path in (".github/workflows/room-schema-record.yml",
+                 ".github/workflows/screenshot-record.yml",
+                 ".github/workflows/screenshot-baseline-commit.yml"):
+        content = read(path)
+        require(content, ("workflow_dispatch:",), f"manual-only workflow {path}")
+        if re.search(r"(?m)^\s+(push|pull_request):", content):
+            fail(f"{path} must be manual-only")
+    for path in (".github/workflows/codeql.yml",
+                 ".github/workflows/dependency-review.yml",
+                 ".github/workflows/link-check.yml"):
+        if re.search(r"(?m)^\s+pull_request:", read(path)):
+            fail(f"{path} must not add a heavy check to ordinary PRs")
+    require(read(".github/workflows/artwork-export.yml"),
+            ("pull_request:", "paths:", "'assets/**'", "scripts/render-artwork.py"),
+            "Artwork path filter")
+    require(read(".github/workflows/web-validation.yml"),
+            ("pull_request:", "paths:", "'web/**'", "'tests/**'", "scripts/test-legacy-js.sh"),
+            "Legacy path filter")
+    require(read(".github/workflows/workflow-lint.yml"),
+            ("pull_request:", "paths:", "'.github/workflows/**'", "actionlint"),
+            "Workflow lint path filter")
+    cleanup = read(".github/workflows/delete-merged-topic-branch.yml")
+    guards = ("push:\n    branches: [main]",
         "github.event_name == 'push' || github.event_name == 'workflow_dispatch'",
         "uses: actions/checkout@v5",
         "if (branchName === 'main' || branch.protected || openHeads.has(branchName))",
-        "findSafeSquashMergePr",
-        "hasRecordedExactSha",
-        "isMergeCommitReachableFromMain",
-        "basehead: `${mergeSha}...main`",
-        "isFullyContainedInMain(comparison.data)",
-        "latestBranch.data.commit.sha !== branchSha",
-        "await branchHasOpenPullRequest(branchName)",
-        "if (error.status === 404)",
-        "ref: `heads/${branchName}`",
-    )
-    for guard in required_cleanup_guards:
+        "findSafeSquashMergePr", "hasRecordedExactSha", "isMergeCommitReachableFromMain",
+        "compareCommitsWithBasehead", "isFullyContainedInMain(comparison.data)",
+        "latestBranch.data.commit.sha !== branchSha", "await branchHasOpenPullRequest(branchName)",
+        "if (error.status === 404)")
+    for guard in guards:
         if guard not in cleanup:
             fail(f"safe branch cleanup workflow is missing required guard: {guard}")
-
-    print("OK: Android workflows share the pinned Wrapper, SDK 36, Room preflight, legacy tests, screenshot verification, Native architecture gates and preview-only release tags and safe main-push branch cleanup")
-
+    print("OK: Fast Gate is lean; Heavy validation covers release/schedule/manual; exact-SHA gates and path-filtered checks are enforced.")
 
 if __name__ == "__main__":
     main()

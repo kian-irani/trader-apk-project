@@ -132,12 +132,13 @@ if not wallets[wallet_files[0]] or any(wallets[p] != wallets[wallet_files[0]] fo
     errors.append("donation wallet address mismatch or missing address across README.md, README.fa.md and docs/community/DONATE.md")
 
 # Reuse the canonical relative-link checker so this gate fails on broken local links.
-link_check = subprocess.run(
-    [sys.executable, str(ROOT / "scripts/check-repo-links.py")],
-    cwd=ROOT, text=True, capture_output=True,
-)
-if link_check.returncode:
-    errors.append("relative link validation failed: " + (link_check.stdout + link_check.stderr).strip())
+if not os.environ.get("DOCS_SYNC_LOCAL_ONLY") and not os.environ.get("DOCS_SYNC_SKIP_LINKS"):
+    link_check = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/check-repo-links.py")],
+        cwd=ROOT, text=True, capture_output=True,
+    )
+    if link_check.returncode:
+        errors.append("relative link validation failed: " + (link_check.stdout + link_check.stderr).strip())
 
 # In CI, verify every explicit PR reference and full commit SHA in current governance docs.
 # Batch lookups through GitHub GraphQL instead of issuing one REST request per reference.
@@ -148,7 +149,7 @@ token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
 gh_env = os.environ.copy()
 if token:
     gh_env["GH_TOKEN"] = token
-if token and subprocess.run(["gh", "--version"], capture_output=True).returncode == 0:
+if not os.environ.get("DOCS_SYNC_LOCAL_ONLY") and token and subprocess.run(["gh", "--version"], capture_output=True).returncode == 0:
     tracked_docs = subprocess.check_output(
         ["git", "ls-files", "*.md"], cwd=ROOT, text=True
     ).splitlines()
@@ -209,8 +210,8 @@ if token and subprocess.run(["gh", "--version"], capture_output=True).returncode
         for alias, _, label in batch:
             if repository.get(alias) is None:
                 errors.append(f"referenced {label} does not exist or is inaccessible")
-else:
-    warnings.append("GitHub PR/SHA existence checks skipped outside authenticated GitHub Actions")
+elif not os.environ.get("DOCS_SYNC_LOCAL_ONLY"):
+    warnings.append("GitHub PR/SHA existence checks skipped outside authenticated Heavy validation")
 
 
 if warnings:

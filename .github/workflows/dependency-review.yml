@@ -1,8 +1,7 @@
 name: Dependency Review
 
 on:
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: dependency-review-${{ github.event.pull_request.number || github.ref }}
@@ -36,4 +35,6 @@ jobs:
       - uses: actions/dependency-review-action@v5
         if: steps.graph.outputs.enabled == 'true'
         with:
+          base-ref: main
+          head-ref: ${{ github.sha }}
           fail-on-severity: high

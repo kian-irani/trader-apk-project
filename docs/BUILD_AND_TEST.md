@@ -33,21 +33,17 @@ Always confirm actual versions from the committed Gradle files and ADR before ch
 Run from repository root:
 
 ```bash
-# Unit, domain, repository and Compose/Robolectric tests
-./gradlew --no-daemon testDebugUnitTest
+# Fast unit, Room migration, backup/restore, MT5 safety and domain tests + Debug APK
+./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug
 
-# Android lint
-./gradlew --no-daemon lintDebug
-
-# Unsigned debug APK
-./gradlew --no-daemon assembleDebug
-
-# Standard local quality gate
-./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
+# Full UI/Robolectric suite, lint and Roborazzi verification (Heavy suite only)
+./gradlew --no-daemon -PfastCi=false -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug
 
 # Room schema generation/verification (use repository CI task names)
 ./gradlew --no-daemon tasks --all
 ```
+
+fastCi defaults to true. Fast mode excludes Compose UI test classes under app/src/test/java/ir/trader/journal/ui; NotificationListenerAccessTest remains included because it protects MT5 notification-access consent. Room migration, backup/restore, parser/import-consent and domain/formula tests remain in Fast Gate. Heavy validation sets fastCi=false and runs the full suite.
 
 Use the exact Room preflight/verification task configured in the current workflow; do not hand-edit generated schema JSON. A Room entity change requires:
 1. schema version increment where required;
@@ -59,16 +55,13 @@ Use the exact Room preflight/verification task configured in the current workflo
 
 ## 5. GitHub Actions gates
 
-Before merge, inspect every required check on the **exact latest PR head SHA**:
-- Android Debug + Room schema
-- Legacy JS regression + workflow lint (only where repository workflow still runs it; this does not authorize new web feature work)
-- CodeQL Java/Kotlin and JavaScript/TypeScript
-- Dependency Review (note repository dependency-graph limitations when present)
-- Documentation link check
-- Artwork export where configured
-- Roborazzi render/verify when UI baselines change
+**Every PR:** the stable required check is Android Debug + Room schema. It runs Room, Native safety/runtime/quality and local docs validators, then unit/safety tests and Debug assembly in fast mode. It does not run lint, Roborazzi, CodeQL, dependency review, full UI tests, link checks, GraphQL PR/SHA checks, artwork export or legacy JS suites.
 
-A queued, skipped, cancelled, in-progress or stale-SHA run is not PASS. After merge, verify main CI/CodeQL on the merge SHA. Do not merge based on green checks from an earlier commit.
+**Path-filtered PR checks:** actionlint runs only when .github/workflows/**, app/build.gradle or CI policy scripts change; artwork export runs only when assets change; legacy/web regression runs only when legacy/web source or scripts change.
+
+**Heavy validation:** Heavy validation / Heavy gate runs on versioned preview tags, weekly schedule and manual dispatch. It requires the complete Android UI/Robolectric suite, lint, Roborazzi, CodeQL, dependency review, docs links and GraphQL references, artwork, legacy JS and actionlint. Preview publishing requires Heavy gate and Fast Gate success on the exact tagged SHA, and the tag must equal current main. Production signing and phase previews also require Heavy gate on the exact source SHA before accessing secrets or publishing.
+
+A queued, skipped, cancelled, in-progress or stale-SHA run is not PASS. After merge, verify main CI on the merge SHA. CI is not physical-device QA.
 
 ## 6. Root-cause-first CI investigation
 

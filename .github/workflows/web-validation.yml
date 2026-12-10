@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'web/**'
+      - 'tests/**'
+      - 'scripts/check-legacy-js-syntax.sh'
+      - 'scripts/test-legacy-js.sh'
       - 'app/src/main/assets/**'
       - 'scripts/sync_web_to_android.py'
       - '.github/workflows/web-validation.yml'
@@ -12,7 +15,13 @@ on:
     branches: [main]
     paths:
       - 'web/**'
+      - 'tests/**'
+      - 'scripts/check-legacy-js-syntax.sh'
+      - 'scripts/test-legacy-js.sh'
+      - 'tests/**'
       - 'app/src/main/assets/**'
+      - 'scripts/check-legacy-js-syntax.sh'
+      - 'scripts/test-legacy-js.sh'
       - 'scripts/sync_web_to_android.py'
       - '.github/workflows/web-validation.yml'
   workflow_dispatch:
@@ -38,6 +47,8 @@ jobs:
       - name: Check canonical web assets match Android mirror
         run: python scripts/sync_web_to_android.py --check
       - name: Check JavaScript syntax
-        run: for f in web/*.js web/sw.js; do node --check "$f"; done
+        run: bash scripts/check-legacy-js-syntax.sh
+      - name: Run legacy regression tests
+        run: bash scripts/test-legacy-js.sh
       - name: Check Python syntax
         run: python -m py_compile scripts/sync_web_to_android.py

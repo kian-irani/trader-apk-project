@@ -1,19 +1,6 @@
 name: Documentation link check
 
 on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
-    paths:
-      - 'README.md'
-      - 'README.fa.md'
-      - 'docs/**'
-      - 'docs-site/**'
-      - 'assets/**'
-      - 'scripts/check-repo-links.py'
-  schedule:
-    - cron: '23 7 * * 1'
   workflow_dispatch:
 
 concurrency:
