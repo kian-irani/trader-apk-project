@@ -84,7 +84,7 @@ class LegacyMt5NotificationFixtureTest {
                 orderOperation = Mt5OrderOperation.CANCELED, orderType = Mt5OrderType.LIMIT),
             screenshotExample = 8),
 
-        // Market-price and pending-type variants remain for the later price/type tasks.
+        // Market-price variants remain pending until nullable price semantics; typed pending-order fixtures assert side/type independently.
         fixture("added market operation", "operation-added",
             "added order #900010 buy 0.10 XAUUSD at market"),
         fixture("modified market operation", "operation-modified",
