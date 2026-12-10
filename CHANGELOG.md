@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — canonical operating manual coverage
+
+- Consolidated the remaining timezone/DST and UI acceptance requirements into the single operating manual; public contribution links now point to that canonical process guide.
+
+
 ## Unreleased — canonical documentation audit
 
 - Verified that PROJECT_STATUS and ROADMAP are short compatibility pointers, while BUILDING is a README-linked quickstart complementary to the full BUILD_AND_TEST guide; retained these non-duplicate entry points and kept the canonical sources singular.

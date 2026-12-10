@@ -34,6 +34,8 @@ Current state (verify first): every PR runs lint, Roborazzi screenshot verificat
 - No broker credentials. Never place, modify or close orders. MT5 stays read-only, opt-in, dual-consent (Android Notification Access + in-app consent), with user-reviewed import.
 - Never invent balances, contract sizes, lot sizes or monetary position sizing; sizing stays disabled until the user supplies valid account and instrument metadata.
 - No new WebView/HTML/PWA work (legacy web source stays outside the APK).
+- Never conflate device time, Tehran time and broker/server time; keep timezone offsets and DST explicit in scheduling and trading displays.
+- UI acceptance must cover navigation, information hierarchy, Persian typography, touch targets, contrast, screen sizes and loading/empty/error/success/disabled/permission-denied states; preserve RTL, LTR financial values, TalkBack and font-scale behavior.
 - All UI strings in fa/en resources; RTL, LTR financial values, TalkBack and font scale are respected in every UI change. Fonts are bundled locally (Vazirmatn for Persian, Inter for Latin, SIL OFL) with licenses and in-app attribution.
 - Honest records: a reminder never means an activity happened; uncertain imported events must be reviewed by the user.
 - Every Room change: generated schema snapshot (never hand-edited), migration, data-preservation test, backup codec version bump and backward-compatible restore test.
@@ -82,7 +84,7 @@ Post-release phases Q-U (section 10) are NEVER executed here.
 9. PHASES (current scope)
 K — Quality closure
  K1 Docs-sync guard: README, FEATURES and STATUS agree on schema version and milestone state.
- K2 RTL + font-scale (1.0/1.3/1.8) + TalkBack-semantics regressions for every remaining destination: Planner, Calendar, Personal, Wellness, Reports, MT5 inbox, Backup, Settings, Onboarding (heavy suite only).
+ K2 RTL + font-scale (1.0/1.3/1.8) + TalkBack-semantics regressions for every remaining destination: Planner, Calendar, Personal, Wellness, Reports, MT5 inbox, Backup, Settings, Onboarding; cover navigation, information hierarchy, Persian typography, touch targets, contrast, screen sizes and loading/empty/error/success/disabled/permission-denied states (heavy suite only).
  K3 Reports correctness: edge/property tests for R, win rate, P/L grouping by account/currency, empty/invalid data, day/week boundaries, timezone/DST; document each formula.
  K4 Backup tests: corrupt file, wrong password, truncated file, large dataset, interrupted restore, older-version restore.
  K5 Owner-run device-QA checklists with expected results (MT5 grant/revoke/restart/reconnect, Health Connect, SAF backup/restore, alarms/Doze/reboot, RTL/TalkBack, performance). Needs-User.

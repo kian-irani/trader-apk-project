@@ -246,7 +246,7 @@ Released under the [MIT License](LICENSE). Built with Kotlin, Jetpack Compose, A
 
 ## Contributing
 
-Bug reports, reproducible test cases and focused contributions are welcome. Before opening a large change, review [AGENTS.md](AGENTS.md), the [contribution guide](docs/CONTRIBUTING.md) and the [delivery workflow](.github/skills/github-project-phase-delivery/SKILL.md). Never commit credentials, signing keys, tokens or personal trading data.
+Bug reports, reproducible test cases and focused contributions are welcome. Before opening a large change, review [AGENTS.md](AGENTS.md), the [contribution guide](docs/CONTRIBUTING.md) and the [operating manual](docs/governance/OPERATING_MANUAL.md). Never commit credentials, signing keys, tokens or personal trading data.
 
 ## Community & contact
 
