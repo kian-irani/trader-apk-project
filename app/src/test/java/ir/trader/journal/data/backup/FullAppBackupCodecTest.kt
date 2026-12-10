@@ -61,7 +61,7 @@ class FullAppBackupCodecTest {
     fun decodesLegacyV1TradeRecordsWithUnknownAccountAndCurrencyAsNull() {
         val current = FullAppBackupCodec.encode(samplePayload())
         val legacy = current
-            .replace("\"schemaVersion\":3", "\"schemaVersion\":1")
+            .replace("\"schemaVersion\":4", "\"schemaVersion\":1")
             .replace(",\"accountAlias\":\"Monta Primary\"", "")
             .replace(",\"profitCurrencyCode\":\"USD\"", "")
             .replace(",\"mt5AccountTicket\":\"123456\"", "")
@@ -75,7 +75,7 @@ class FullAppBackupCodecTest {
     @Test
     fun rejectsUnsupportedSchemaAndMalformedPayload() {
         val payload = FullAppBackupCodec.encode(samplePayload())
-        val futureVersion = payload.replace("\"schemaVersion\":3", "\"schemaVersion\":99")
+        val futureVersion = payload.replace("\"schemaVersion\":4", "\"schemaVersion\":99")
 
         assertTrue(runCatching { FullAppBackupCodec.decode(futureVersion) }.isFailure)
         assertTrue(runCatching { FullAppBackupCodec.decode("{broken") }.isFailure)
