@@ -260,8 +260,12 @@
   - [x] **REPO-01.5b — archive Agent Operations**: نسخه کامل در `docs/archive/AGENT_OPERATIONS.md` نگهداری و مسیر زنده حذف شد.
   - [x] **REPO-01.5c — archive Master Project Instructions**: نسخه کامل در `docs/archive/governance/MASTER_PROJECT_INSTRUCTIONS.md` نگهداری و مسیر زنده حذف شد.
 - [x] **REPO-01.6 — delivery Skill pointer**: Skill فقط به Manual یگانه ارجاع می‌دهد؛ README و index نیز همان مرجع را معرفی می‌کنند.
-- [ ] **REPO-01.7 — Legacy dependency proof**: قبل از انتقال web/، tests/، legacy scripts و WEB_PWA.md، تمام APK packaging، CI، script و docs references را بررسی کن؛ خروجی NATIVE-14 باید اثبات کند هیچ وابستگی runtime/build باقی نیست.
-- [ ] **REPO-01.8 — dedicated legacy retirement PR**: فقط پس از REPO-01.7، Legacy source/tests/scripts/workflows را یک‌جا به archive منتقل یا حذف کن؛ هیچ قابلیت Native یا تست محافظتی را حذف نکن.
+- [ ] **REPO-01.7 — Legacy dependency proof (NATIVE-14)**: مرز APK و مصرف‌کننده‌های CI را جداگانه اثبات کن؛ فقط پس از پاک‌شدن ارجاعات فعال، archive move مجاز است.
+  - [x] **REPO-01.7a — APK boundary**: `app/build.gradle` با `assets.srcDirs = []` mirror قدیمی را از APK خارج می‌کند؛ `validate-native-runtime.py`، `NativeMainActivity` و Manifest نبود WebView/JS Bridge را guard می‌کنند. این فقط مرز بسته‌بندی/Runtime را ثابت می‌کند، نه حذف فایل‌های Legacy از مخزن.
+  - [ ] **REPO-01.7b — CI dependency map**: Heavy validation هنوز `scripts/check-legacy-js-syntax.sh` و `scripts/test-legacy-js.sh` را اجرا می‌کند؛ `web-validation.yml` نیز `sync_web_to_android.py` و آزمون‌های `web/`, `tests/`, `app/src/main/assets/` را اجرا می‌کند. `tests/static-assets.js` مستقیماً به هر سه درخت وابسته است.
+  - [ ] **REPO-01.7c — archive-safe harness**: مسیرهای تست را به `docs/archive/legacy-web/` منتقل/بازپایه‌گذاری کن؛ Heavy suite را به harness آرشیوی وصل کن؛ Workflow فعال sync-to-APK را حذف و validator را با سیاست جدید هماهنگ کن. تست‌های Legacy حفظ شوند و هیچ‌کدام خاموش یا تضعیف نشوند.
+  - [ ] **REPO-01.7d — final reference proof**: جست‌وجوی مسیرهای قدیمی در build/manifest/source/workflows/scripts/docs؛ صفر ارجاع فعال به مسیرهای حذف‌شده و Fast Gate/Heavy policy validator سبز.
+- [ ] **REPO-01.8 — dedicated legacy retirement PR**: پس از 01.7d، `web/`, `tests/`, `app/src/main/assets/`, legacy scripts/workflow و `docs/WEB_PWA.md` را در یک PR مستقل به `docs/archive/legacy-web/` منتقل کن؛ Docs/README/validator را اصلاح کن؛ تمام fixtureها و regressionها حفظ شوند.
 - [ ] **BRANCH-01.1 — حذف bookkeeping تکراری**: الزام SYNC_REPORT/SHA inventory را از cleanup workflow و docs-sync بردار؛ docs-sync فقط guardهای ارزان و جاری را اجرا کند.
 - [ ] **BRANCH-01.2 — merge cleanup trigger**: حذف خودکار topic branch پس از merge را بررسی و فقط با محافظت main، PR باز، tip ثابت و اثبات merge/diff خالی فعال کن.
 - [x] **BRANCH-01.3 — one-time archive script**: یک script واحد بساز که branchهای کاملاً merged را دسته‌بندی کند و برای branchهای diverged پیش از حذف، annotated tag archive/<branch> بسازد؛ هیچ unique work از بین نرود.
