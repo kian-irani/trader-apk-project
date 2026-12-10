@@ -2,8 +2,6 @@ name: CodeQL Security Analysis
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 3 * * 1'
 
 concurrency:
   group: codeql-${{ github.workflow }}-${{ github.ref }}

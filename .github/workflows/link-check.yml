@@ -2,9 +2,6 @@ name: Documentation link check
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '23 7 * * 1'
-  workflow_dispatch:
 
 concurrency:
   group: link-check-${{ github.ref }}

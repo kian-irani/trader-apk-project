@@ -12,7 +12,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: workflow-lint-\${{ github.ref }}
+  group: workflow-lint-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   actionlint:

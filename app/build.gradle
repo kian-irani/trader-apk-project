@@ -6,6 +6,7 @@ plugins {
     id 'androidx.room'
     id 'io.github.takahirom.roborazzi'
 }
+def fastCi = providers.gradleProperty("fastCi").map { it.toBoolean() }.getOrElse(true)
 android {
     namespace 'ir.trader.journal'
     compileSdk 36
@@ -61,7 +62,7 @@ android {
                     def heavyUiClassNames = heavyUiTests.collect { source ->
                         def packageLine = source.readLines().find { it.startsWith("package ") }
                         def packageName = packageLine ? packageLine.substring("package ".length()).trim() : ""
-                        packageName ? "\${packageName}.\${source.name.replace('.kt', '')}" : source.name.replace('.kt', '')
+                        packageName ? "${packageName}.${source.name.replace('.kt', '')}" : source.name.replace('.kt', '')
                     }
                     filter {
                         heavyUiClassNames.each { excludeTestsMatching it }

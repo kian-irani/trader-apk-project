@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: write
+  checks: read
 
 concurrency:
   group: phase-preview-${{ github.ref }}
@@ -21,7 +22,7 @@ jobs:
 
       - name: Verify Heavy gate on this exact source SHA
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           CHECKS="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100")"
