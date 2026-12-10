@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — canonical documentation audit
+
+- Verified that PROJECT_STATUS and ROADMAP are short compatibility pointers, while BUILDING is a README-linked quickstart complementary to the full BUILD_AND_TEST guide; retained these non-duplicate entry points and kept the canonical sources singular.
+
+
 ## Unreleased — documentation screenshot organization
 
 - Moved the three legacy UI reference images into `docs/screenshots/` and updated the live Legacy analysis paths; no APK/runtime asset or UI behavior changed.
