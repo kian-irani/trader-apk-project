@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — canonical operating manual coverage
+
+- Consolidated the unique timezone/DST and UI acceptance requirements into the single operating manual; public contribution links now point to that canonical process guide.
+
 ## Unreleased — SCOPE-03.4 / SCOPE-03.5 screenshot fixture boundary
 
 - Assert all eight screenshot references map one-to-one to synthetic fixtures, with four currently supported messages requiring complete structured fields and four unsupported Market/Position Modified messages remaining rejected. No raw image payload, account login or real ticket/price is copied into tests.

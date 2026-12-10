@@ -9,7 +9,7 @@ This is the discoverability index for repository-local agent guidance. It is not
 
 ## Instructions
 - Repository-wide rules: [AGENTS.md](../../AGENTS.md)
-- Operational reference: [docs/AGENT_OPERATIONS.md](../../docs/AGENT_OPERATIONS.md)
+- Canonical operational reference: [docs/governance/OPERATING_MANUAL.md](../../docs/governance/OPERATING_MANUAL.md)
 - Live task board and recovery handoff: [docs/PLAN.md](../../docs/PLAN.md)
 
 ## Discovery and maintenance
