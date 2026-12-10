@@ -19,7 +19,7 @@
 ## وضعیت دامنه مصوب P0 تا P4
 | مرحله | وضعیت | خروجی باقی‌مانده |
 |---|---|---|
-| P0 — Legacy audit | SCOPE-03.2 malformed fixtures تکمیل؛ CI منتظر PR است | ترتیب/replay و تکمیل تطبیق هشت تصویر در SCOPE-03.3 تا 03.5؛ parser parity در P1 |
+| P0 — Legacy audit | SCOPE-03.2 و 03.3 fixtures/testهای ترتیب ادغام شده‌اند | تطبیق نهایی هشت تصویر و baseline در SCOPE-03.4/.5؛ سپس P1 |
 | P1 — MT5 engine | In progress | normalization و order operation parser ادغام شدند؛ pending order type و side parser اضافه شد؛ Market بدون قیمت و price semantics، related tickets، event model، matching، replay و SL/TP history باز است |
 | P2 — Automatic planner | Planned | template catalog، generator، preview و regeneration امن |
 | P3 — Welcome/Settings | Partial | wizard کامل، resume و Settings جامع |
@@ -29,7 +29,7 @@
 - ZIP با ۳۵ ورودی استخراج شد؛ MtListener.java، mt.js، tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest بررسی شدند.
 - Listener قدیمی متن خام را در SharedPreferences نگه می‌داشت؛ این روش به Native منتقل نمی‌شود. Parser سه خانواده Order/Deal/Position Modified را تشخیص می‌داد.
 - اجرای مستقیم node tests/mt.js تعداد ۲۰ assertion را PASS کرد؛ این فقط baseline Legacy است، نه تست Kotlin یا Android CI.
-- Fixtureهای Kotlin با ۸ نمونه تصویری synthetic و ماتریس Added/Modified/Canceled/Cancelled/Expired، چهار Order Type، Deal entry/exit/zero-profit، Position Modified، حذف صریح SL/TP و malformed گسترش یافتند. تست‌ها فیلدهای ساختاریافته parser فعلی را برای موارد پشتیبانی‌شده assert می‌کنند و موارد unsupported را ردشده نگه می‌دارند؛ replay/out-of-order در مرحله MT5-02.5 باقی است.
+- Fixtureهای Kotlin با ۸ نمونه تصویری synthetic و ماتریس Added/Modified/Canceled/Cancelled/Expired، چهار Order Type، Deal entry/exit/zero-profit، Position Modified، حذف صریح SL/TP و malformed گسترش یافتند. SCOPE-03.3 مسیر واقعی Coordinator→Repository→Room را در تحویل ترتیبی، batch هم‌زمان، معکوس و reconnect replay تست می‌کند؛ replay فقط یک ردیف می‌سازد، ترتیب بر اساس postedAt حفظ می‌شود، TradeRecord خودکار ساخته نمی‌شود و رویدادهای پشتیبانی‌شده تا Review در حالت PENDING می‌مانند. Position Modified، grouped و malformed همچنان رد می‌شوند.
 - دو Screenshot مستقل گوشی، هشت اعلان MetaTrader 5/LiteFinance-MT5-Demo را نشان می‌دهند: Market Buy/Sell، Deal، دو Position Modified (تغییر مستقل SL و TP)، و Added/Canceled Sell Limit. login، ticket و مقادیر مالی تصویرها در repo ذخیره نمی‌شوند.
 
 ## وضعیت Native
@@ -40,7 +40,7 @@
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. P1: **MT5-01.2 و MT5-01.3 تکمیل شدند**؛ گام بعدی MT5-01.4b/01.5 — مدل nullable قیمت و نگهداری Market بدون قیمت ساختگی؛ سپس تکمیل تفکیک order type است.
+1. P0: **SCOPE-03.2 و SCOPE-03.3 تکمیل شدند**؛ گام بعدی SCOPE-03.4/.5 — تطبیق هر هشت Screenshot با grammar مصنوعی و تثبیت baseline؛ سپس ادامه P1 MT5.
 2. Step B/C: K1، K3، K4، K6، L1–L4، L6، K5؛ سپس M1–M4، N1–N3 و O1–O4/O6/O7.
 3. P0–P4 همچنان فعال‌اند و طبق PLAN بعد از تثبیت فرایند ادامه می‌یابند؛ Q–U فقط پس از RC/Preview/Device QA و approval کتبی مالک.
 4. K2 فقط در Release preparation؛ L5/N4/O5 تا ADR و approval مالک Needs-Owner.

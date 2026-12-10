@@ -1,6 +1,4 @@
-# Changelog
-
-## Unreleased — canonical documentation audit
+# Changelog\n\n## Unreleased — SCOPE-03.3 MT5 sequence/replay regression\n\n- Exercise the real consent-gated capture coordinator, inbox repository and Room path with synthetic Order/Deal events delivered sequentially, concurrently, in reverse order and replayed after reconnect; verify stable chronological presentation, Room deduplication, user-review pending state, and no automatic trade creation. Unsupported Position Modified, grouped and malformed messages remain rejected.\n\n Unreleased — canonical documentation audit
 
 - Verified that PROJECT_STATUS and ROADMAP are short compatibility pointers, while BUILDING is a README-linked quickstart complementary to the full BUILD_AND_TEST guide; retained these non-duplicate entry points and kept the canonical sources singular.
 
