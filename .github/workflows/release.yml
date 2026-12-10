@@ -87,6 +87,8 @@ jobs:
           DOCS_SYNC_SKIP_LINKS: "1"
         run: python3 scripts/check-docs-sync.py
       - run: python3 scripts/check-repo-links.py
+      - name: Install artwork rendering dependencies
+        run: python -m pip install --disable-pip-version-check cairosvg pillow
       - run: python3 scripts/render-artwork.py --out artwork-export
       - name: Review dependency changes against main
         uses: actions/dependency-review-action@v5

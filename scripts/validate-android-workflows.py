@@ -52,7 +52,7 @@ def main() -> None:
         "-PfastCi=false", VERIFY_FLAG, "testDebugUnitTest lintDebug assembleDebug",
         "scripts/check-legacy-js-syntax.sh", "scripts/test-legacy-js.sh",
         "actionlint -color .github/workflows/*.yml", "python3 scripts/check-docs-sync.py",
-        "python3 scripts/check-repo-links.py", "scripts/render-artwork.py --out artwork-export",
+        "python3 scripts/check-repo-links.py", "python -m pip install --disable-pip-version-check cairosvg pillow", "scripts/render-artwork.py --out artwork-export",
         "actions/dependency-review-action@v5", "github/codeql-action/init@v4",
         "name: Heavy gate", "needs: heavy-gate", "github.ref_type == 'tag'",
         "Android Debug + Room schema", "git rev-parse FETCH_HEAD", "gh release create"),
