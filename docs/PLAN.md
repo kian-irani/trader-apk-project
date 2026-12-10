@@ -259,7 +259,9 @@
 > پیاده‌سازی WORKFLOW-02 با validator policy و Actionlint روی PR و Fast Gate روی PR و main تأیید شد. اجرای end-to-end خود Heavy suite هنوز روی tag یا workflow_dispatch انجام نشده؛ تا آن اجرا، نتیجه Heavy/Release یا Device QA ادعا نمی‌شود.
 
 - [x] **REPO-01.1 — reference scan پیش از جابه‌جایی**: ۵۳ سند Markdown و ارجاع‌های README، CODEOWNERS، workflow، Python، Skill و Governance بررسی شدند؛ وابستگی‌های زنده و نامزدهای Archive در docs/archive/REPO_REFERENCE_SCAN.md ثبت شدند. هیچ فایل زنده یا مرجع build بدون جایگزین جابه‌جا نشد.
-- [ ] **REPO-01.2 — archive reports**: docs/archive/ بساز و گزارش‌های نقطه‌ای مانند AUDIT_UX، BRANCH_AUDIT، PROJECT_AUDIT، QUALITY_AUDIT، SYNC_REPORT، REPO_MAP، CI_FAILURE_ANALYSIS و issues-drafts را با حفظ Git history منتقل کن.
+- [ ] **REPO-01.2 — archive reports**: docs/archive/ بساز و گزارش‌های نقطه‌ای را با حفظ Git history منتقل کن.
+  - [x] **REPO-01.2a — independent historical reports**: AUDIT_UX، BRANCH_AUDIT، PROJECT_AUDIT، QUALITY_AUDIT، CI_FAILURE_ANALYSIS و issues-drafts منتقل و لینک‌های زنده اصلاح شدند.
+  - [ ] **REPO-01.2b — inventory reports**: SYNC_REPORT و REPO_MAP را فقط پس از BRANCH-01.1 و حذف consumerهای workflow/docs-sync/CODEOWNERS منتقل کن.
 - [ ] **REPO-01.3 — canonical docs**: محتوای معتبر PROJECT_STATUS را در STATUS، ROADMAP را در MASTER_ROADMAP و BUILDING را در BUILD_AND_TEST ادغام کن؛ duplicate زنده باقی نماند.
 - [ ] **REPO-01.4 — screenshots**: journal.png، mt5.png و today.png را به docs/screenshots/ یا assets/ منتقل کن؛ تمام لینک‌ها و guardها را اصلاح کن.
 - [ ] **REPO-01.5 — governance consolidation**: متن معتبر MASTER_PROJECT_INSTRUCTIONS و AGENT_OPERATIONS را در Manual واحد ادغام، نسخه‌های قبلی را archive و لینک‌های README/docs/Skill را اصلاح کن.
