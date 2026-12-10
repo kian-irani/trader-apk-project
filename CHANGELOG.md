@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — canonical documentation audit
+
+- Verified that PROJECT_STATUS and ROADMAP are short compatibility pointers, while BUILDING is a README-linked quickstart complementary to the full BUILD_AND_TEST guide; retained these non-duplicate entry points and kept the canonical sources singular.
+
+
 ## Unreleased — MT5-01.4a pending order type parsing
 
 - Parse Limit, Stop and Stop Limit independently from Buy/Sell for numeric pending-order quotes. Market notifications with `at market` and no numeric quote remain unparsed until nullable price semantics are implemented; no zero/fake price is written.
