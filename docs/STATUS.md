@@ -1,7 +1,7 @@
 # وضعیت جاری پروژه — 2026-12-10
 
 > این سند فقط وضعیت جاری و موانع را نگه می‌دارد؛ SHA، Run ID و تاریخچه کامل در GitHub هستند.
-> آخرین main بررسی‌شده: Android CI، CodeQL، Documentation Link Check و Safe topic branch cleanup موفق بوده‌اند؛ این نتیجه به PRها تعمیم داده نمی‌شود.
+> آخرین main بررسی‌شده: Fast Gate، Workflow lint، Legacy JS path check و Safe topic branch cleanup موفق بوده‌اند. Heavy suite طبق سیاست جدید روی preview tag، schedule هفتگی یا dispatch اجرا می‌شود و هنوز اجرای end-to-end آن در این handoff ثبت نشده است.
 
 ## خلاصه محصول
 - محصول: Native Android فارسی‌محور و Offline-first با Kotlin، Jetpack Compose، Room و DataStore.
@@ -9,6 +9,12 @@
 - Life Planner، Planner دستی، Journal، Reports، Health Connect read-only و Backup/Restore در Native وجود دارند؛ UX و پذیرش نهایی باز است.
 - Room schema فعلی v7؛ هر تغییر Room نیازمند generated snapshot، migration، حفظ داده و backup/restore سازگار است.
 - INTERNET، Analytics، cloud SDK، broker credentials و هرگونه اجرای سفارش MT5 ممنوع‌اند.
+
+## وضعیت CI و تحویل
+- Fast Gate روی هر PR و push به main اجرا می‌شود: Room schema، Native safety/runtime/quality، docs-sync محلی، تست‌های fast و Debug APK.
+- نام check پایدار PR: Android Debug + Room schema. Compose UI suite، lint، Roborazzi، CodeQL، Dependency Review، GraphQL/link، Artwork، Legacy JS و Actionlint در Heavy validation یا workflowهای path-filtered قرار دارند.
+- Heavy aggregate check: Heavy validation / Heavy gate؛ triggerها preview tag، schedule هفتگی و workflow_dispatch هستند. Preview و signed/phase release پیش از انتشار یا دسترسی به signing secrets، Heavy gate همان SHA را لازم دارند.
+- Actionlint و policy validator روی تغییر Workflow/Gradle/CI policy اجرا شدند؛ Fast Gate روی PR و main موفق شد. Heavy suite هنوز end-to-end روی tag/dispatch اجرا نشده است.
 
 ## وضعیت دامنه مصوب P0 تا P4
 | مرحله | وضعیت | خروجی باقی‌مانده |
@@ -34,13 +40,13 @@
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. Step A: WORKFLOW-02 → REPO-01 → BRANCH-01 → DOC-03.
+1. Step A: WORKFLOW-02 تکمیل شد؛ **REPO-01.1 — reference scan** اقدام بعدی است، سپس REPO-01 → BRANCH-01 → DOC-03.
 2. Step B/C: K1، K3، K4، K6، L1–L4، L6، K5؛ سپس M1–M4، N1–N3 و O1–O4/O6/O7.
 3. P0–P4 همچنان فعال‌اند و طبق PLAN بعد از تثبیت فرایند ادامه می‌یابند؛ Q–U فقط پس از RC/Preview/Device QA و approval کتبی مالک.
 4. K2 فقط در Release preparation؛ L5/N4/O5 تا ADR و approval مالک Needs-Owner.
 
-## آخرین پنج تغییر ادغام‌شده
-- ترمیم لینک‌های Documentation Hub؛ همگام‌سازی STATUS/ROADMAP پس از اصلاح امنیت Backup؛ ثبت یادداشت‌های Native Preview و چک‌لیست Galaxy A53؛ پاک‌سازی داده حساس موقت Export؛ تکمیل handoff و regression فیلتر گزارش‌ها.
+## آخرین تغییر تحویل
+- WORKFLOW-02 ادغام شد: Fast Gate سبک و پایدار، Heavy validation زمان‌بندی‌شده/دستی/preview-tag، validator سیاست، path filters، exact-SHA release gates و مستندات به‌روز شدند. Fast Gate روی main موفق شد؛ Heavy runtime و Device QA هنوز تأیید نشده‌اند.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | شاهد / خروجی باقی‌مانده |
@@ -58,6 +64,7 @@
 
 ## Needs-User / مالک‌محور
 - Galaxy A53: MT5 grant/revoke/restart، Health Connect، SAF، alarms/Doze/reboot، RTL/TalkBack/font scale و install/upgrade.
-- Main ruleset: فقط Fast Gate required؛ Heavy checks هرگز برای PR required نشوند. grouped Dependabot updates ماهانه بررسی شود؛ تغییر config با مالک است.
+- Main ruleset: مالک باید فقط `Android Debug + Room schema` را Required Check کند؛ Heavy checks هرگز برای PR required نشوند. تنظیم Ruleset از طریق connector قابل‌تغییر نیست. grouped Dependabot updates ماهانه بررسی شود.
 - BRANCH-01: اسکریپت fail-closed و فهرست snapshot‌شدهٔ ۱۰۹ شاخه در PR آماده شده‌اند؛ حذف واقعی refها هنوز اجرا نشده و باید مالک پس از مشاهدهٔ dry-run، فرمان `python3 scripts/branch-cleanup-once.py --apply` را با GitHub CLI احراز‌شده اجرا کند. شاخه‌های واگرا پیش از حذف در Tag آرشیو می‌شوند.
+- اجرای فوری Heavy validation از طریق workflow_dispatch در صورت نیاز با مالک است؛ اجرای هفتگی نیز پیکربندی شده است.
 - Production signing، Play Store و Release/RC approval مالک‌محورند؛ Debug APK unsigned، Device QA یا آمادگی انتشار را ثابت نمی‌کند.
