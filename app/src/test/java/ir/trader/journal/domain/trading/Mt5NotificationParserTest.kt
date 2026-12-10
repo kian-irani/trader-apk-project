@@ -31,6 +31,7 @@ class Mt5NotificationParserTest {
         )!!
 
         assertEquals(Mt5EventKind.DEAL, event.eventKind)
+        assertNull(event.orderOperation)
         assertEquals(Mt5TradeSide.SELL, event.side)
         assertEquals("EURUSD", event.symbol)
         assertEquals(-12.34, event.profit!!, 0.000001)

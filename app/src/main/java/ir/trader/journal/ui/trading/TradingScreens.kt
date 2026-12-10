@@ -447,6 +447,7 @@ private fun Mt5InboxEditDialog(
                         Mt5NotificationEvent(
                             accountTicket = initial.accountTicket,
                             eventKind = initial.eventKind,
+                            orderOperation = initial.orderOperation,
                             referenceTicket = initial.referenceTicket,
                             side = side,
                             volume = parsedVolume!!,
