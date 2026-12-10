@@ -258,7 +258,7 @@
 
 > پیاده‌سازی WORKFLOW-02 با validator policy و Actionlint روی PR و Fast Gate روی PR و main تأیید شد. اجرای end-to-end خود Heavy suite هنوز روی tag یا workflow_dispatch انجام نشده؛ تا آن اجرا، نتیجه Heavy/Release یا Device QA ادعا نمی‌شود.
 
-- [ ] **REPO-01.1 — reference scan پیش از جابه‌جایی**: تمام مسیرهای نامزد archive را در Markdown، YAML، Python، shell، workflow و Skill جست‌وجو کن؛ هیچ فایل زنده یا مرجع build بدون جایگزین جابه‌جا نشود.
+- [x] **REPO-01.1 — reference scan پیش از جابه‌جایی**: ۵۳ سند Markdown و ارجاع‌های README، CODEOWNERS، workflow، Python، Skill و Governance بررسی شدند؛ وابستگی‌های زنده و نامزدهای Archive در docs/archive/REPO_REFERENCE_SCAN.md ثبت شدند. هیچ فایل زنده یا مرجع build بدون جایگزین جابه‌جا نشد.
 - [ ] **REPO-01.2 — archive reports**: docs/archive/ بساز و گزارش‌های نقطه‌ای مانند AUDIT_UX، BRANCH_AUDIT، PROJECT_AUDIT، QUALITY_AUDIT، SYNC_REPORT، REPO_MAP، CI_FAILURE_ANALYSIS و issues-drafts را با حفظ Git history منتقل کن.
 - [ ] **REPO-01.3 — canonical docs**: محتوای معتبر PROJECT_STATUS را در STATUS، ROADMAP را در MASTER_ROADMAP و BUILDING را در BUILD_AND_TEST ادغام کن؛ duplicate زنده باقی نماند.
 - [ ] **REPO-01.4 — screenshots**: journal.png، mt5.png و today.png را به docs/screenshots/ یا assets/ منتقل کن؛ تمام لینک‌ها و guardها را اصلاح کن.
