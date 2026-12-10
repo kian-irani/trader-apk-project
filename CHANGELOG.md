@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — MT5-01.3 order operation parsing
+
+- Parse Added, Modified, Canceled/Cancelled and Expired order operations into a dedicated enum. Missing or unknown operations remain UNKNOWN/Pending; operation-prefixed DEAL messages are rejected. No Room schema or import behavior changed.
+
 ## Unreleased — MT5-01.2 notification normalization
 
 - Normalize Unicode digits, Arabic decimal mark, case, whitespace and continuation lines before parsing; preserve broker symbol prefixes/suffixes and reject ambiguous comma/grouped-event input. The original notification remains transient and is not added to the event model or persistence.

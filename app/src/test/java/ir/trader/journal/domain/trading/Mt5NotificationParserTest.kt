@@ -13,6 +13,7 @@ class Mt5NotificationParserTest {
 
         assertEquals("123456", event.accountTicket)
         assertEquals(Mt5EventKind.ORDER, event.eventKind)
+        assertEquals(Mt5OrderOperation.UNKNOWN, event.orderOperation)
         assertEquals("987", event.referenceTicket)
         assertEquals(Mt5TradeSide.BUY, event.side)
         assertEquals(0.10, event.volume, 0.000001)
@@ -45,6 +46,50 @@ class Mt5NotificationParserTest {
         )!!
         assertEquals(3.0, event.profit!!, 0.000001)
         assertNull(event.profitCurrency)
+    }
+
+    @Test
+    fun parsesKnownOrderOperationsAndNormalizesBothCanceledSpellings() {
+        val cases = listOf(
+            "added" to Mt5OrderOperation.ADDED,
+            "modified" to Mt5OrderOperation.MODIFIED,
+            "canceled" to Mt5OrderOperation.CANCELED,
+            "cancelled" to Mt5OrderOperation.CANCELED,
+            "expired" to Mt5OrderOperation.EXPIRED,
+        )
+
+        cases.forEachIndexed { index, (operation, expected) ->
+            val event = Mt5NotificationParser.parse(
+                "'123456': " + operation + " order #" + (900100 + index) +
+                    " buy 0.10 XAUUSD at 2650.50",
+                1_800_000_000_000L,
+            )!!
+
+            assertEquals(operation, Mt5EventKind.ORDER, event.eventKind)
+            assertEquals(operation, expected, event.orderOperation)
+        }
+    }
+
+    @Test
+    fun mapsMissingOrUnknownOrderOperationToUnknownAndNeverToDeal() {
+        val missing = Mt5NotificationParser.parse(
+            "'123456': order #900200 buy 0.10 XAUUSD at 2650.50",
+            1_800_000_000_000L,
+        )!!
+        val unknown = Mt5NotificationParser.parse(
+            "'123456': replaced order #900201 buy 0.10 XAUUSD at 2650.50",
+            1_800_000_000_000L,
+        )!!
+
+        assertEquals(Mt5OrderOperation.UNKNOWN, missing.orderOperation)
+        assertEquals(Mt5OrderOperation.UNKNOWN, unknown.orderOperation)
+        assertEquals(Mt5EventKind.ORDER, unknown.eventKind)
+        assertNull(
+            Mt5NotificationParser.parse(
+                "'123456': added deal #900202 buy 0.10 XAUUSD at 2650.50",
+                1_800_000_000_000L,
+            ),
+        )
     }
 
     @Test fun rejectsNonTradeAndUnrecognizedNotificationShapes() {
