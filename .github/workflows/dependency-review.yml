@@ -35,4 +35,6 @@ jobs:
       - uses: actions/dependency-review-action@v5
         if: steps.graph.outputs.enabled == 'true'
         with:
+          base-ref: main
+          head-ref: ${{ github.sha }}
           fail-on-severity: high

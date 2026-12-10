@@ -15,7 +15,10 @@ on:
     branches: [main]
     paths:
       - 'web/**'
+      - 'tests/**'
       - 'app/src/main/assets/**'
+      - 'scripts/check-legacy-js-syntax.sh'
+      - 'scripts/test-legacy-js.sh'
       - 'scripts/sync_web_to_android.py'
       - '.github/workflows/web-validation.yml'
   workflow_dispatch:

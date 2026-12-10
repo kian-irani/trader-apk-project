@@ -209,8 +209,8 @@ if not os.environ.get("DOCS_SYNC_LOCAL_ONLY") and token and subprocess.run(["gh"
         for alias, _, label in batch:
             if repository.get(alias) is None:
                 errors.append(f"referenced {label} does not exist or is inaccessible")
-else:
-    warnings.append("GitHub PR/SHA existence checks skipped outside authenticated GitHub Actions")
+elif not os.environ.get("DOCS_SYNC_LOCAL_ONLY"):
+    warnings.append("GitHub PR/SHA existence checks skipped outside authenticated Heavy validation")
 
 
 if warnings:

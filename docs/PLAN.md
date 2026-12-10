@@ -11,7 +11,7 @@
 - [ ] **P3 — Welcome/Settings**: wizard قابل Resume، preview برنامه اولیه و Settings با منبع حقیقت واحد.
 - [ ] **P4 — UI/UX and QA**: یکپارچگی screenها، RTL/LTR، font scale، TalkBack، state matrix و Debug APK.
 - [ ] **WORKFLOW-02**: اولین کار اجرایی؛ Fast Gate و Heavy suite طبق Manual تفکیک شوند.
-- [ ] **CI gate**: همه Required Checks باید روی آخرین exact PR head اجرا و موفق شوند؛ نتیجه SHA قدیمی قابل استفاده نیست.
+- [ ] **CI gate**: تنها Required Check عادی PR برابر `Android Debug + Room schema` است؛ `Heavy validation / Heavy gate` فقط روی preview tag، schedule هفتگی یا workflow_dispatch اجرا می‌شود. انتشار Preview و Release فقط با هر دو Check موفق روی همان source SHA مجاز است؛ نتیجه SHA قدیمی قابل استفاده نیست.
 
 ## 1. تصمیم قطعی محصول
 
