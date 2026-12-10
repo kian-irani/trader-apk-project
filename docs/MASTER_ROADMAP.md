@@ -6,7 +6,7 @@
 
 - آرشیو ۳۵ ورودی داشت؛ سورس Listener، parser، تست‌ها، Activity/Bridge، Alarm، Manifest و HTML مستقیماً بررسی شده‌اند. SHA/file inventory در سند زنده نگهداری نمی‌شود.
 - Legacy parser سه خانواده ORDER/DEAL/POSITION MODIFIED را دارد؛ ورود/خروج را از وجود profit حدس می‌زند، close matching ticket قطعی ندارد، position modification را با symbol/side/volume/old SL/TP heuristic match می‌کند و null/zero را تفکیک نمی‌کند.
-- اجرای node tests/mt.js روی آرشیو استخراج‌شده 20 assertion را PASS کرد؛ این فقط baseline Legacy است، نه پذیرش Native یا CI اندروید.
+- اجرای node docs/archive/legacy-web/tests/mt.js روی آرشیو استخراج‌شده 20 assertion را PASS کرد؛ این فقط baseline Legacy است، نه پذیرش Native یا CI اندروید.
 - صف Legacy متن خام اعلان را در SharedPreferences نگه می‌دارد؛ این رفتار ممنوع است و Native باید raw text را transient نگه دارد.
 - Alarms نسخه قدیمی Tehran/Saturday based است و exact/inexact fallback، skip دیرکرد ۱۵ دقیقه و receiver reboot/update دارد؛ Native باید lifecycle را با تست مستقل بازتولید کند.
 - ریزتسک‌های MT5-01.11…MT5-05.8 و PLAN-05.4…PLAN-05.7، همراه با fixtureهای ناشناس و حفظ داده، در PLAN بخش 4A ثبت شده‌اند.
@@ -23,7 +23,7 @@
 | F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device؛ Issue #32 |
 | G — Reports | Basic reports integrated | calculation correctness, date-window edges, currency/account separation and empty/error UX |
 | H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization, RTL/LTR, TalkBack, focus/touch targets, 1.0x/1.3x/1.8x font scale and profiling; automated 1.3x coverage includes Today and Trading only, with explicit RTL assertions in PR #258; other destinations, TalkBack and physical QA remain open; Issues #31/#52/#32 |
-| I — Native/Legacy retirement | Android Runtime boundary complete | dependency/APK audit and fresh install/upgrade/restart/device smoke; Issue #32 |
+| I — Native/Legacy retirement | Legacy archive and regression harness integrated; device QA open | verify clean install/upgrade/restart, backup, reminders and MT5 on a physical device; Issue #32 |
 | J — Release Candidate | Blocked by A–I acceptance | device evidence, all exact-head/main gates, artifact provenance and explicit release approval; current v0.7.0-preview.2 remains Wellness-only unsigned Debug |
 
 Automated CI and source audits are not substitutes for physical-device acceptance. No phase is marked fully accepted when its remaining device gates have no evidence.
@@ -155,8 +155,8 @@ Workstream UX-09: PR #258 در font scale 1.3x جهت RTL را در Today و Tra
 
 ### PHASE I — Native Parity & Legacy Retirement
 **شناسه:** NATIVE-14  
-**وضعیت:** WebView/JS Bridge و asset mirror از Android Runtime حذف شده‌اند (PR #156)؛ ممیزی نهایی باز  
-خروج: هیچ WebView، JS Bridge یا web asset در APK؛ dependency/Manifest audit؛ smoke test نصب، اجرا، restart، backup، reminders و MT5.  
+**وضعیت:** WebView/JS Bridge و asset mirror از Android Runtime حذف و Legacy source/tests در docs/archive/legacy-web حفظ شده‌اند؛ تست آرشیو در CI فعال است؛ Device smoke مالک‌محور باقی است  
+خروج: هیچ WebView، JS Bridge یا legacy asset در APK؛ dependency/Manifest guard؛ smoke test نصب، اجرا، restart، backup، reminders و MT5.  
 **توضیح:** این فاز بازگشت به WebView یا توسعه PWA نیست. تنها بستن ریسک‌های باقی‌مانده و پاک‌سازی Legacy است.
 
 ### PHASE J — Release Candidate & Preview

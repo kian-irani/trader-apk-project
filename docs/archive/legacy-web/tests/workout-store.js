@@ -1,5 +1,5 @@
-const Store=require('../app/src/main/assets/workout-store.js');
-const W=require('../app/src/main/assets/workouts.js');
+const Store=require('../android-assets/workout-store.js');
+const W=require('../android-assets/workouts.js');
 let failed=0;function test(name,fn){try{if(!fn())throw new Error('assertion failed');console.log('PASS '+name)}catch(e){failed++;console.error('FAIL '+name+' ['+e.message+']')}}
 class MemoryStorage{constructor(seed,failKey){this.data=new Map(Object.entries(seed||{}));this.failKey=failKey||null;this.failOnce=!!failKey}getItem(k){return this.data.has(k)?this.data.get(k):null}setItem(k,v){if(this.failKey===k&&this.failOnce){this.failOnce=false;throw new Error('quota exceeded')}this.data.set(k,String(v))}removeItem(k){this.data.delete(k)}}
 const exercise={id:'push',name:'شنا',muscleGroup:'chest',type:'strength',equipment:'bodyweight'};

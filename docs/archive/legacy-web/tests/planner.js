@@ -1,4 +1,4 @@
-const P=require('../app/src/main/assets/planner.js');
+const P=require('../android-assets/planner.js');
 let failed=0;
 function test(name,fn){try{if(!fn())throw new Error('assertion failed');console.log('PASS '+name)}catch(e){failed++;console.error('FAIL '+name+' ['+e.message+']')}}
 const valid={id:'a1',title:'مطالعه',days:[0,2,4],start:480,duration:45,priority:'high',reminder:10,notes:'کتاب',enabled:true};

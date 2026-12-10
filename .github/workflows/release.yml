@@ -78,8 +78,8 @@ jobs:
           actionlint -color .github/workflows/*.yml
       - name: Run legacy JavaScript syntax and regression tests
         run: |
-          bash scripts/check-legacy-js-syntax.sh
-          bash scripts/test-legacy-js.sh
+          bash docs/archive/legacy-web/scripts/check-legacy-js-syntax.sh
+          bash docs/archive/legacy-web/scripts/test-legacy-js.sh
       - name: Validate documentation and GitHub references
         env:
           GH_TOKEN: ${{ github.token }}

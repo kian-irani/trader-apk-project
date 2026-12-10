@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — NATIVE-14 legacy archive retirement
+
+- Relocated the frozen Web/PWA source, old Android asset mirror, three Legacy helper scripts, retired Web/PWA workflow and all 10 Node regression suites to docs/archive/legacy-web/. Rewired manual/release and Heavy workflows to the archived harness, added a path-filtered archive regression workflow, and kept the archived assets excluded from the Native APK.
+
 ## Unreleased — NATIVE-14 dependency boundary audit
 
 - Confirmed the Native APK excludes the legacy Web/PWA asset mirror and guards against WebView/JavaScript bridge reintroduction; recorded the remaining explicit Legacy-test dependencies in CI before the archive migration.

@@ -1,4 +1,4 @@
-const H=require('../app/src/main/assets/habits.js');
+const H=require('../android-assets/habits.js');
 let failed=0;function test(name,fn){try{if(!fn())throw new Error('assertion failed');console.log('PASS '+name)}catch(e){failed++;console.error('FAIL '+name+' ['+e.message+']')}}
 const valid={id:'h1',title:'مطالعه',category:'study',type:'measurable',target:20,unit:'صفحه',days:[0,1,2,3,4,5],reminderTime:'19:00'};
 test('normalizes measurable habit',()=>H.normalizeHabit(valid).target===20&&H.normalizeHabit(valid).unit==='صفحه');

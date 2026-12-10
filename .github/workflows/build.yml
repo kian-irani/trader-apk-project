@@ -37,10 +37,10 @@ jobs:
           node-version: '22'
 
       - name: Validate JavaScript syntax
-        run: bash scripts/check-legacy-js-syntax.sh
+        run: bash docs/archive/legacy-web/scripts/check-legacy-js-syntax.sh
 
       - name: Run all legacy regression suites
-        run: bash scripts/test-legacy-js.sh
+        run: bash docs/archive/legacy-web/scripts/test-legacy-js.sh
 
       - name: Validate committed Room schema snapshots
         run: python3 scripts/validate-room-schemas.py

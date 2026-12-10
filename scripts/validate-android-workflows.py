@@ -50,7 +50,7 @@ def main() -> None:
     heavy = read(".github/workflows/release.yml")
     require(heavy, ("v*-preview.*", "schedule:", "workflow_dispatch:",
         "-PfastCi=false", VERIFY_FLAG, "testDebugUnitTest lintDebug assembleDebug",
-        "scripts/check-legacy-js-syntax.sh", "scripts/test-legacy-js.sh",
+        "docs/archive/legacy-web/scripts/check-legacy-js-syntax.sh", "docs/archive/legacy-web/scripts/test-legacy-js.sh",
         "actionlint -color .github/workflows/*.yml", "python3 scripts/check-docs-sync.py",
         "python3 scripts/check-repo-links.py", "python -m pip install --disable-pip-version-check cairosvg pillow", "scripts/render-artwork.py --out artwork-export",
         "actions/dependency-review-action@v5", "github/codeql-action/init@v4",
@@ -83,9 +83,22 @@ def main() -> None:
     require(read(".github/workflows/artwork-export.yml"),
             ("pull_request:", "paths:", "'assets/**'", "scripts/render-artwork.py"),
             "Artwork path filter")
-    require(read(".github/workflows/web-validation.yml"),
-            ("pull_request:", "paths:", "'web/**'", "'tests/**'", "scripts/test-legacy-js.sh"),
-            "Legacy path filter")
+    if (ROOT / ".github/workflows/web-validation.yml").exists():
+        fail("the retired Web/PWA sync workflow must not remain active")
+    legacy = read(".github/workflows/legacy-archive-validation.yml")
+    require(legacy, ("pull_request:", "paths:", "'docs/archive/legacy-web/**'",
+        "bash docs/archive/legacy-web/scripts/check-legacy-js-syntax.sh",
+        "bash docs/archive/legacy-web/scripts/test-legacy-js.sh"),
+        "Legacy archive regression path filter")
+    for path in (
+        "docs/archive/legacy-web/scripts/check-legacy-js-syntax.sh",
+        "docs/archive/legacy-web/scripts/test-legacy-js.sh",
+        "docs/archive/legacy-web/tests/mt.js",
+        "docs/archive/legacy-web/tests/static-assets.js",
+        "docs/archive/legacy-web/web/index.html",
+        "docs/archive/legacy-web/android-assets/index.html",
+    ):
+        read(path)
     require(read(".github/workflows/workflow-lint.yml"),
             ("pull_request:", "paths:", "'.github/workflows/**'", "actionlint"),
             "Workflow lint path filter")

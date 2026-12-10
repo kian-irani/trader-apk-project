@@ -1,4 +1,4 @@
-const MT=require('../app/src/main/assets/mt.js');const res=[],ok=(n,v,d)=>res.push((v?'PASS ':'FAIL ')+n+(d!==undefined?'  ['+d+']':''));
+const MT=require('../android-assets/mt.js');const res=[],ok=(n,v,d)=>res.push((v?'PASS ':'FAIL ')+n+(d!==undefined?'  ['+d+']':''));
 const A="'00000000' : ",S='LiteFinance-MT5-Demo',T=Date.parse('2026-12-05T20:25:00+03:30');
 // real notifications from the user's phone (account number replaced), oldest first, in arrival order
 const L=['added order #396926377 sell 0.02 BTCUSD at market sl: 43877.70 tp: 41452.12',

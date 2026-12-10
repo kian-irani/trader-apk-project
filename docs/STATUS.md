@@ -5,7 +5,7 @@
 
 ## خلاصه محصول
 - محصول: Native Android فارسی‌محور و Offline-first با Kotlin، Jetpack Compose، Room و DataStore.
-- WebView/HTML/JavaScript Bridge/PWA از Runtime خارج‌اند؛ بسته‌بندی asset قدیمی با Gradle source set غیرفعال است. فایل‌ها و تست‌های Legacy هنوز در مخزن‌اند.
+- WebView/HTML/JavaScript Bridge/PWA از Runtime خارج‌اند؛ asset mirror قدیمی اکنون زیر docs/archive/legacy-web است و در APK بسته‌بندی نمی‌شود.
 - Life Planner، Planner دستی، Journal، Reports، Health Connect read-only و Backup/Restore در Native وجود دارند؛ UX و پذیرش نهایی باز است.
 - Room schema فعلی v7؛ هر تغییر Room نیازمند generated snapshot، migration، حفظ داده و backup/restore سازگار است.
 - INTERNET، Analytics، cloud SDK، broker credentials و هرگونه اجرای سفارش MT5 ممنوع‌اند.
@@ -26,9 +26,9 @@
 | P4 — UX/QA | Partial | state matrix، RTL/LTR، TalkBack، font scale و APK آزمایشی |
 
 ## شواهد Legacy
-- ZIP با ۳۵ ورودی استخراج شد؛ MtListener.java، mt.js، tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest بررسی شدند.
+- ZIP با ۳۵ ورودی استخراج شد؛ MtListener.java، mt.js، docs/archive/legacy-web/tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest بررسی شدند.
 - Listener قدیمی متن خام را در SharedPreferences نگه می‌داشت؛ این روش به Native منتقل نمی‌شود. Parser سه خانواده Order/Deal/Position Modified را تشخیص می‌داد.
-- اجرای مستقیم node tests/mt.js تعداد ۲۰ assertion را PASS کرد؛ این فقط baseline Legacy است، نه تست Kotlin یا Android CI.
+- اجرای مستقیم node docs/archive/legacy-web/tests/mt.js تعداد ۲۰ assertion را PASS کرد؛ این فقط baseline Legacy است، نه تست Kotlin یا Android CI.
 - Fixtureهای Kotlin هشت اعلان تصویری را به grammarهای مصنوعی نگاشت می‌کنند. Market Buy/Sell و دو Position Modified در مرز پشتیبانی فعلی Parser با نتیجه null مشخص‌اند؛ Deal entry/exit و Added/Canceled Sell Limit با assert فیلدهای ساختاریافته پوشش دارند. تست مسیر واقعی Coordinator→Repository→Room، تحویل ترتیبی، batch هم‌زمان، معکوس و reconnect replay را پوشش می‌دهد؛ replay فقط یک ردیف می‌سازد، ترتیب بر اساس postedAt حفظ می‌شود، TradeRecord خودکار ساخته نمی‌شود و رویدادهای پشتیبانی‌شده تا Review در حالت PENDING می‌مانند. Position Modified، grouped و malformed همچنان رد می‌شوند.
 - دو Screenshot مستقل گوشی، هشت اعلان MetaTrader 5/LiteFinance-MT5-Demo را نشان می‌دهند: Market Buy/Sell، Deal، دو Position Modified (تغییر مستقل SL و TP)، و Added/Canceled Sell Limit. login، ticket و مقادیر مالی تصویرها در repo ذخیره نمی‌شوند.
 
@@ -40,10 +40,10 @@
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. P1: **P0 Legacy fixture mapping و parser boundary تکمیل شد**؛ گام بعدی MT5-01.4b/01.5 — پشتیبانی Market با price=null و تعریف semantic price fields؛ سپس ticket و lifecycle.
-2. Step B/C: K1، K3، K4، K6، L1–L4، L6، K5؛ سپس M1–M4، N1–N3 و O1–O4/O6/O7.
-3. دامنه مصوب به‌ترتیب P1→P2→P3→P4 ادامه می‌یابد؛ Step A/B/C پس از تکمیل P0–P4 اجرا می‌شوند. Q–U فقط پس از RC/Preview/Device QA و approval کتبی مالک.
-4. K2 فقط در Release preparation؛ L5/N4/O5 تا ADR و approval مالک Needs-Owner.
+1. Step A: پس از Merge بازنشست‌سازی Legacy، **BRANCH-01.1** را اجرا کن؛ حذف bookkeeping تکراری SYNC_REPORT/SHA از cleanup workflow و docs-sync، بدون حذف حفاظت‌های fail-closed.
+2. Step A: سپس BRANCH-01.2 و BRANCH-01.4؛ رفتار cleanup خودکار و تست‌های main/protected/open-PR/tip-drift/404/network race را تثبیت کن. BRANCH-01.5 اجرای مالک‌محور و Needs-User است.
+3. Step A: DOC-03.1–03.7؛ schema/milestone parity، ساختار Plan، STATUS، docs-sync محلی، ثبت K–O و ADR پیشنهادی Q–U.
+4. بعد از Step A، Step B و Step C طبق ترتیب Manual؛ Step D فقط با درخواست مالک. K2 فقط در Release preparation؛ L5/N4/O5 و هر مجوز جدیدِ نیازمند تأیید مالک Needs-User.
 
 ## آخرین تغییر تحویل
 - راهنمای عملیاتی یگانه تثبیت شد؛ نسخه‌های قبلی Agent Operations و Master Project Instructions بدون تغییر محتوا آرشیو شدند و Delivery Skill به pointer تبدیل شد.
@@ -60,7 +60,7 @@
 | NATIVE-12 | Implemented | Reports برای Life/Trading/Wellness/Finance موجودند؛ صحت نهایی فرمول‌ها و UX باز است. |
 | NATIVE-13 | Partial | بخشی از security/accessibility موجود؛ audit کامل و Device QA باز است. |
 | NATIVE-13.1 | Implemented | regression دسترس‌پذیری component مشترک ادغام شده؛ Device QA باز است. |
-| NATIVE-14 | Partial | مرز APK/Runtime با source set خالی و validator محافظت می‌شود؛ تست Legacy هنوز به مسیرهای زنده وابسته است و archive migration و device smoke بازند. |
+| NATIVE-14 | Partial | WebView/JS و mirror از Runtime/APK حذف؛ سورس و ۱۰ suite Legacy در docs/archive/legacy-web حفظ شده‌اند و CI آن‌ها را اجرا می‌کند؛ Device QA باز است. |
 | NATIVE-15 | Blocked | RC/Preview تا عبور کیفیت و Device QA آماده اعلام نمی‌شود. |
 | UX-00…UX-07 | Partial | Design System، modules، onboarding، dashboard، trading، planner و accessibility پایه دارند؛ acceptance باز است. |
 
