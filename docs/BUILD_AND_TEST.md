@@ -1,13 +1,13 @@
 # Build, Test & CI Guide
 
-> Reviewed: 2026-12-10  
+> Reviewed: 2026-12-11  
 > Canonical platform: Native Android  
 > Current source of truth: [STATUS.md](STATUS.md)
 > Quick local build commands: [BUILDING.md](BUILDING.md)
 
 ## 1. Platform boundary
 
-The Android product is Kotlin + Jetpack Compose. WebView, JavaScript bridge, HTML and PWA are not part of the Android runtime or feature roadmap. Do not add new Android product features to legacy web code. Legacy web files may remain temporarily for historical tests or safe retirement only.
+The Android product is Kotlin + Jetpack Compose. WebView, JavaScript bridge, HTML and PWA are not part of the Android runtime or feature roadmap. Do not add new Android product features to legacy web code. The former Web/PWA source, Android asset mirror and Node.js regression suites are preserved under docs/archive/legacy-web/; they are not part of Android packaging or runtime.
 
 ## 2. Current toolchain baseline
 
@@ -57,9 +57,9 @@ Use the exact Room preflight/verification task configured in the current workflo
 
 **Every PR:** the stable required check is Android Debug + Room schema. It runs Room, Native safety/runtime/quality and local docs validators, then unit/safety tests and Debug assembly in fast mode. It does not run lint, Roborazzi, CodeQL, dependency review, full UI tests, link checks, GraphQL PR/SHA checks, artwork export or legacy JS suites.
 
-**Path-filtered PR checks:** actionlint runs only when .github/workflows/**, app/build.gradle or CI policy scripts change; artwork export runs only when assets change; legacy/web regression runs only when legacy/web source or scripts change.
+**Path-filtered PR checks:** actionlint runs only when .github/workflows/**, app/build.gradle or CI policy scripts change; artwork export runs only when assets change; the path-filtered Legacy archive regression workflow runs only when docs/archive/legacy-web/** changes; it executes the preserved syntax check and all ten archived Node.js suites.
 
-**Heavy validation:** Heavy validation / Heavy gate runs on versioned preview tags, weekly schedule and manual dispatch. It requires the complete Android UI/Robolectric suite, lint, Roborazzi, CodeQL, dependency review, docs links and GraphQL references, artwork, legacy JS and actionlint. Preview publishing requires Heavy gate and Fast Gate success on the exact tagged SHA, and the tag must equal current main. Production signing and phase previews also require Heavy gate on the exact source SHA before accessing secrets or publishing.
+**Heavy validation:** Heavy validation / Heavy gate runs on versioned preview tags, weekly schedule and manual dispatch. It requires the complete Android UI/Robolectric suite, lint, Roborazzi, CodeQL, dependency review, docs links and GraphQL references, artwork, archived legacy JS regression and actionlint. Preview publishing requires Heavy gate and Fast Gate success on the exact tagged SHA, and the tag must equal current main. Production signing and phase previews also require Heavy gate on the exact source SHA before accessing secrets or publishing.
 
 A queued, skipped, cancelled, in-progress or stale-SHA run is not PASS. After merge, verify main CI on the merge SHA. CI is not physical-device QA.
 

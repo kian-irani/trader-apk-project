@@ -5,7 +5,7 @@
 
 ## خلاصه محصول
 - محصول: Native Android فارسی‌محور و Offline-first با Kotlin، Jetpack Compose، Room و DataStore.
-- WebView/HTML/JavaScript Bridge/PWA از Runtime خارج‌اند؛ بسته‌بندی asset قدیمی با Gradle source set غیرفعال است. فایل‌ها و تست‌های Legacy هنوز در مخزن‌اند.
+- WebView/HTML/JavaScript Bridge/PWA از Runtime خارج‌اند؛ asset mirror قدیمی اکنون زیر docs/archive/legacy-web است و در APK بسته‌بندی نمی‌شود.
 - Life Planner، Planner دستی، Journal، Reports، Health Connect read-only و Backup/Restore در Native وجود دارند؛ UX و پذیرش نهایی باز است.
 - Room schema فعلی v7؛ هر تغییر Room نیازمند generated snapshot، migration، حفظ داده و backup/restore سازگار است.
 - INTERNET، Analytics، cloud SDK، broker credentials و هرگونه اجرای سفارش MT5 ممنوع‌اند.
@@ -26,9 +26,9 @@
 | P4 — UX/QA | Partial | state matrix، RTL/LTR، TalkBack، font scale و APK آزمایشی |
 
 ## شواهد Legacy
-- ZIP با ۳۵ ورودی استخراج شد؛ MtListener.java، mt.js، tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest بررسی شدند.
+- ZIP با ۳۵ ورودی استخراج شد؛ MtListener.java، mt.js، docs/archive/legacy-web/tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest بررسی شدند.
 - Listener قدیمی متن خام را در SharedPreferences نگه می‌داشت؛ این روش به Native منتقل نمی‌شود. Parser سه خانواده Order/Deal/Position Modified را تشخیص می‌داد.
-- اجرای مستقیم node tests/mt.js تعداد ۲۰ assertion را PASS کرد؛ این فقط baseline Legacy است، نه تست Kotlin یا Android CI.
+- اجرای مستقیم node docs/archive/legacy-web/tests/mt.js تعداد ۲۰ assertion را PASS کرد؛ این فقط baseline Legacy است، نه تست Kotlin یا Android CI.
 - Fixtureهای Kotlin هشت اعلان تصویری را به grammarهای مصنوعی نگاشت می‌کنند. Market Buy/Sell و دو Position Modified در مرز پشتیبانی فعلی Parser با نتیجه null مشخص‌اند؛ Deal entry/exit و Added/Canceled Sell Limit با assert فیلدهای ساختاریافته پوشش دارند. تست مسیر واقعی Coordinator→Repository→Room، تحویل ترتیبی، batch هم‌زمان، معکوس و reconnect replay را پوشش می‌دهد؛ replay فقط یک ردیف می‌سازد، ترتیب بر اساس postedAt حفظ می‌شود، TradeRecord خودکار ساخته نمی‌شود و رویدادهای پشتیبانی‌شده تا Review در حالت PENDING می‌مانند. Position Modified، grouped و malformed همچنان رد می‌شوند.
 - دو Screenshot مستقل گوشی، هشت اعلان MetaTrader 5/LiteFinance-MT5-Demo را نشان می‌دهند: Market Buy/Sell، Deal، دو Position Modified (تغییر مستقل SL و TP)، و Added/Canceled Sell Limit. login، ticket و مقادیر مالی تصویرها در repo ذخیره نمی‌شوند.
 
@@ -60,7 +60,7 @@
 | NATIVE-12 | Implemented | Reports برای Life/Trading/Wellness/Finance موجودند؛ صحت نهایی فرمول‌ها و UX باز است. |
 | NATIVE-13 | Partial | بخشی از security/accessibility موجود؛ audit کامل و Device QA باز است. |
 | NATIVE-13.1 | Implemented | regression دسترس‌پذیری component مشترک ادغام شده؛ Device QA باز است. |
-| NATIVE-14 | Partial | مرز APK/Runtime با source set خالی و validator محافظت می‌شود؛ تست Legacy هنوز به مسیرهای زنده وابسته است و archive migration و device smoke بازند. |
+| NATIVE-14 | Partial | WebView/JS و mirror از Runtime/APK حذف؛ سورس و ۱۰ suite Legacy در docs/archive/legacy-web حفظ شده‌اند و CI آن‌ها را اجرا می‌کند؛ Device QA باز است. |
 | NATIVE-15 | Blocked | RC/Preview تا عبور کیفیت و Device QA آماده اعلام نمی‌شود. |
 | UX-00…UX-07 | Partial | Design System، modules، onboarding، dashboard، trading، planner و accessibility پایه دارند؛ acceptance باز است. |
 

@@ -128,21 +128,15 @@ Owner-only activation steps:
 2. Select **New branch ruleset** and name it `Protect main`.
 3. Set **Enforcement status** to **Active** and target the branch name pattern `main`.
 4. Enable **Require a pull request before merging**. For this single-owner repository, do not require an additional approving reviewer unless a second trusted reviewer is configured; require conversation resolution if available.
-5. Enable **Require status checks to pass** and add the exact check contexts after they appear on a current PR:
+5. Enable **Require status checks to pass** and add only the stable Fast Gate context:
    - `Android Debug + Room schema`
-   - `Legacy JS regression + workflow lint`
-   - `Analyze java-kotlin`
-   - `Analyze javascript-typescript`
-   - `Documentation link check`
-   - `Documentation sync guard`
-   - `Dependency Review`
-   - `Web PWA Validation`
-   - `Export artwork PNGs`
+
+   Heavy validation, CodeQL, dependency review, link checks, artwork export, workflow lint and the archived Legacy regression check are path-filtered, scheduled, manual or release gates; they must not be made required for ordinary PRs.
 6. Enable **Block force pushes** and **Restrict deletions** (or the equivalent ruleset toggles). Do not apply a rule that blocks the owner from emergency recovery without a documented bypass policy.
 7. Save the ruleset. Re-open it and verify it is **Active**, targets only `main`, and lists the intended checks.
 8. Open a small test PR and verify that merging is blocked while required checks are pending/failing and allowed only after the exact head passes. Never test by pushing directly to `main`.
 
-The current workflow check names above come from `.github/workflows/ci.yml`, `codeql.yml` and `link-check.yml`. Check names must be selected from GitHub's live UI, not typed from memory if GitHub presents a different context string.
+The stable PR check name is defined in `.github/workflows/ci.yml`. Verify its exact live context in GitHub before saving the ruleset.
 
 Linear history is optional; do not enable merge queue until it has been tested with the existing PR workflow.
 

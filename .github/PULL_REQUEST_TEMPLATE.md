@@ -12,7 +12,7 @@
 ## Validation / اعتبارسنجی
 - [ ] Relevant tests run / تست‌های مرتبط اجرا شده‌اند
 - [ ] Android Debug build checked (if applicable) / ساخت اندروید بررسی شده
-- [ ] Web/PWA checks pass (if applicable) / تست وب موفق است
+- [ ] Legacy archive regression passes when docs/archive/legacy-web/** changes / در صورت تغییر آرشیو Legacy، رگرسیون‌های آن موفق‌اند
 - [ ] Screenshots or recording attached for visual changes / تصویر تغییرات ظاهری پیوست شده
 - [ ] Plan and documentation updated / پلن و مستندات به‌روز شده‌اند
 - [ ] docs-sync updated / بررسی و همگام‌سازی docs-sync انجام شده است

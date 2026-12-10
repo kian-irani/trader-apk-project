@@ -9,6 +9,10 @@
 | [AGENT_OPERATIONS.md](AGENT_OPERATIONS.md) | نسخه تاریخی روش عملیاتی Agent؛ مرجع جاری `docs/governance/OPERATING_MANUAL.md` است. |
 | [MASTER_PROJECT_INSTRUCTIONS.md](governance/MASTER_PROJECT_INSTRUCTIONS.md) | منشور تاریخی دستورالعمل پروژه؛ مرجع جاری `docs/governance/OPERATING_MANUAL.md` و `AGENTS.md` هستند. |
 
+## Legacy archive
+
+- [legacy-web/README.md](legacy-web/README.md) — Web/PWA reference, old Android asset mirror, retired workflow and all 10 Node regression suites preserved outside the Native runtime; checked by a path-filtered workflow and Heavy validation.
+
 ## گزارش‌های منتقل‌شده
 
 | سند | دامنه |

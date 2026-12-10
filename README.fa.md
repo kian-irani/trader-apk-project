@@ -188,7 +188,7 @@ assets/              هویت بصری و نمودارهای اختصاصی
 store/               متن معرفی فروشگاه و گرافیک
 scripts/             اسکریپت‌های تست و خروجی تصویر
 .github/workflows/   CI، امنیت، Pages و انتشار
-web/                 مرجع Legacy وب/PWA؛ نه محیط اجرای Native
+docs/archive/legacy-web/ آرشیو وب/PWA و تست‌های قدیمی؛ خارج از APK
 ```
 
 ## ثبت اعلان‌های MetaTrader

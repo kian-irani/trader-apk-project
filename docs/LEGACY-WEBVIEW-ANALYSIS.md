@@ -9,8 +9,8 @@
 | مسیر داخل ZIP | اندازه | بررسی |
 |---|---:|---|---|
 | `app/src/main/java/ir/trader/journal/MtListener.java` | 2,958 B | کامل |
-| `app/src/main/assets/mt.js` | 6,836 B | کامل |
-| `tests/mt.js` | 3,546 B | کامل؛ اجرا شد |
+| `docs/archive/legacy-docs/archive/legacy-web/web/android-assets/mt.js` | 6,836 B | کامل |
+| `docs/archive/legacy-web/tests/mt.js` | 3,546 B | کامل؛ اجرا شد |
 | `app/src/main/java/ir/trader/journal/MainActivity.java` | 6,774 B | کامل |
 | `app/src/main/java/ir/trader/journal/Alarms.java` | 3,427 B | کامل |
 | `app/src/main/assets/index.html` | 79,547 B | کامل |

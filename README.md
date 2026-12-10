@@ -185,7 +185,7 @@ assets/              Original brand artwork and diagrams
 store/               Store listing drafts and feature artwork
 scripts/             Validation and artwork export scripts
 .github/workflows/   CI, security, Pages and release automation
-web/                 Legacy web/PWA reference; not the Native runtime
+docs/archive/legacy-web/ Frozen Web/PWA + regression sources; excluded from APK
 ```
 
 ## MetaTrader notification logging

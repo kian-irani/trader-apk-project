@@ -132,6 +132,6 @@
 ## Direct legacy ZIP audit (2026-12-10)
 
 - ZIP با ۳۵ ورودی مستقیماً استخراج و Listener، Parser، Legacy tests، MainActivity/Bridge، Alarms، Manifest و HTML بررسی شدند؛ گزارش کامل در [تحلیل Legacy](LEGACY-WEBVIEW-ANALYSIS.md) است.
-- `node tests/mt.js` تمام assertionهای موجود را PASS کرد؛ این نتیجه فقط baseline نسخه قدیمی است.
+- `node docs/archive/legacy-web/tests/mt.js` تمام assertionهای موجود را PASS کرد؛ این نتیجه فقط baseline نسخه قدیمی است.
 - صف خام اعلان و WebView Bridge از نظر معماری Legacy هستند و نباید به Native منتقل شوند. مسیر قیمت خارجی XAUUSD، INTERNET، Web Notification، PWA و JavaScript bridge خارج از Scope آفلاین Native هستند.
 - گپ‌های parser/matcher و planner/reminder در بخش 4A برنامه اجرایی به‌صورت micro-taskهای مستقل ثبت شده‌اند.
