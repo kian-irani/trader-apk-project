@@ -20,7 +20,7 @@
 | مرحله | وضعیت | خروجی باقی‌مانده |
 |---|---|---|
 | P0 — Legacy audit | ممیزی و fixtureهای synthetic ادغام شد | parser parity و event lifecycle در P1 |
-| P1 — MT5 engine | In progress | normalization و order operation parser ادغام شدند؛ order type، related tickets، event model، matching، replay و SL/TP history باز است |
+| P1 — MT5 engine | In progress | normalization و order operation parser ادغام شدند؛ pending order type و side parser اضافه شد؛ Market بدون قیمت و price semantics، related tickets، event model، matching، replay و SL/TP history باز است |
 | P2 — Automatic planner | Planned | template catalog، generator، preview و regeneration امن |
 | P3 — Welcome/Settings | Partial | wizard کامل، resume و Settings جامع |
 | P4 — UX/QA | Partial | state matrix، RTL/LTR، TalkBack، font scale و APK آزمایشی |
@@ -34,20 +34,20 @@
 
 ## وضعیت Native
 - MT5: NotificationListener، دو Gate رضایت، فیلتر منبع، parser محدود ORDER/DEAL، Room Inbox و import با تأیید کاربر موجودند.
-- MT5 gap: normalization ورودی انجام شده؛ order type، based-on-order ticket، Position Modified، explicit zero/removal، matching قطعی و partial close هنوز بازند.
+- MT5 gap: normalization ورودی انجام شده؛ Market no-price semantics، based-on-order ticket، Position Modified، explicit zero/removal، matching قطعی و partial close هنوز بازند.
 - Planner: task، recurring item و checklist موجودند؛ template catalog و auto-generation/regeneration بازند.
 - Onboarding/Settings: هسته و Permission Center وجود دارند؛ Welcome معرفی‌محور و wizard قابل Resume کامل نیستند.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. P1: **MT5-01.2 و MT5-01.3 تکمیل شدند**؛ گام بعدی MT5-01.4 — تفکیک مستقل Market/Limit/Stop/Stop Limit از سمت Buy/Sell است.
+1. P1: **MT5-01.2 و MT5-01.3 تکمیل شدند**؛ گام بعدی MT5-01.4b/01.5 — مدل nullable قیمت و نگهداری Market بدون قیمت ساختگی؛ سپس تکمیل تفکیک order type است.
 2. Step B/C: K1، K3، K4، K6، L1–L4، L6، K5؛ سپس M1–M4، N1–N3 و O1–O4/O6/O7.
 3. P0–P4 همچنان فعال‌اند و طبق PLAN بعد از تثبیت فرایند ادامه می‌یابند؛ Q–U فقط پس از RC/Preview/Device QA و approval کتبی مالک.
 4. K2 فقط در Release preparation؛ L5/N4/O5 تا ADR و approval مالک Needs-Owner.
 
 ## آخرین تغییر تحویل
 - WORKFLOW-02 ادغام شد: Fast Gate سبک و پایدار، Heavy validation زمان‌بندی‌شده/دستی/preview-tag، validator سیاست، path filters و exact-SHA release gates. Fast Gate روی main موفق شد؛ Heavy runtime و Device QA هنوز تأیید نشده‌اند.
-- SCOPE-02.6: ماتریس fixtureهای Legacy در Kotlin با هشت مثال synthetic، grammar variants و malformed cases تکمیل شد؛ رفتار unsupported عمداً import نمی‌شود. MT5-01.2: normalization امن Unicode/whitespace/case/decimal و multiline continuation افزوده شد؛ symbol suffix/prefix حفظ و grouped/ambiguous inputs رد می‌شوند. MT5-01.3: operation سفارش با alias لغو بریتانیایی و UNKNOWN/Pending پیاده شد؛ هیچ Orderی قابل import مستقیم نیست.
+- SCOPE-02.6: ماتریس fixtureهای Legacy در Kotlin با هشت مثال synthetic، grammar variants و malformed cases تکمیل شد؛ رفتار unsupported عمداً import نمی‌شود. MT5-01.2: normalization امن Unicode/whitespace/case/decimal و multiline continuation افزوده شد؛ symbol suffix/prefix حفظ و grouped/ambiguous inputs رد می‌شوند. MT5-01.3: operation سفارش با alias لغو بریتانیایی و UNKNOWN/Pending پیاده شد؛ هیچ Orderی قابل import مستقیم نیست. MT5-01.4a: Limit/Stop/Stop Limit و Buy/Sell مستقل parse می‌شوند؛ Market بدون quote تا nullable price semantics Pending/unsupported می‌ماند.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | شاهد / خروجی باقی‌مانده |

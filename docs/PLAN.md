@@ -108,6 +108,8 @@
 - [x] **MT5-01.2 — normalization**: whitespace و line-breakهای continuation، حروف، ارقام فارسی/عربی و جداکننده اعشار U+066B canonical شدند؛ symbol prefix/suffix حفظ می‌شود و separator مبهم/grouped event رد می‌شود. raw notification فقط ورودی موقت parser است و به Event/Room افزوده نمی‌شود.
 - [x] **MT5-01.3 — order operation parser**: Added/Modified/Canceled/Cancelled/Expired به enum مستقل نگاشت شدند؛ operation غایب یا ناشناخته UNKNOWN می‌شود و event سفارش فقط Pending باقی می‌ماند. Deal با operation prefix رد می‌شود.
 - [ ] **MT5-01.4 — order type parser**: Market/Limit/Stop/Stop Limit و Buy/Sell را جداگانه استخراج کن؛ type و side مستقل باشند.
+  - [x] **MT5-01.4a — pending type grammar**: Limit/Stop/Stop Limit و side مستقل parse می‌شوند؛ چهار نوع token و هر دو سمت در fixture پوشش دارند.
+  - [ ] **MT5-01.4b — Market marker**: `at market` بدون قیمت عددی فعلاً وارد parser/Room نمی‌شود؛ پس از nullable price semantics در MT5-01.5 به‌صورت MARKET با price=null به Pending اضافه شود؛ هرگز 0 یا قیمت ساختگی نساز.
 - [ ] **MT5-01.5 — price semantics**: entry price، trigger price، execution price و deal price را جدا کن؛ برای Market بدون قیمت معتبر مقدار جعلی نساز.
 - [ ] **MT5-01.6 — ticket extraction**: order/deal/position ticket را مستقل نگاشت کن؛ ticket به String بماند تا overflow یا leading-zero از بین نرود.
 - [ ] **MT5-01.7 — account/server identity**: account alias، login حساس و server را جدا نگه دار؛ شناسه حساس در UI/log mask شود؛ matching فقط با identity معتبر انجام شود.

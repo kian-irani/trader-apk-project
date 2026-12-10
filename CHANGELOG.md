@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — MT5-01.4a pending order type parsing
+
+- Parse Limit, Stop and Stop Limit independently from Buy/Sell for numeric pending-order quotes. Market notifications with `at market` and no numeric quote remain unparsed until nullable price semantics are implemented; no zero/fake price is written.
+
 ## Unreleased — MT5-01.3 order operation parsing
 
 - Parse Added, Modified, Canceled/Cancelled and Expired order operations into a dedicated enum. Missing or unknown operations remain UNKNOWN/Pending; operation-prefixed DEAL messages are rejected. No Room schema or import behavior changed.
