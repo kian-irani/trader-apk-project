@@ -84,6 +84,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          DOCS_SYNC_SKIP_LINKS: "1"
         run: python3 scripts/check-docs-sync.py
       - run: python3 scripts/check-repo-links.py
       - run: python3 scripts/render-artwork.py --out artwork-export

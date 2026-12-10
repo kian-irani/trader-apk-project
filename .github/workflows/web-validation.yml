@@ -16,6 +16,9 @@ on:
     paths:
       - 'web/**'
       - 'tests/**'
+      - 'scripts/check-legacy-js-syntax.sh'
+      - 'scripts/test-legacy-js.sh'
+      - 'tests/**'
       - 'app/src/main/assets/**'
       - 'scripts/check-legacy-js-syntax.sh'
       - 'scripts/test-legacy-js.sh'

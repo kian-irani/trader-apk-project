@@ -132,7 +132,7 @@ if not wallets[wallet_files[0]] or any(wallets[p] != wallets[wallet_files[0]] fo
     errors.append("donation wallet address mismatch or missing address across README.md, README.fa.md and docs/community/DONATE.md")
 
 # Reuse the canonical relative-link checker so this gate fails on broken local links.
-if not os.environ.get("DOCS_SYNC_LOCAL_ONLY"):
+if not os.environ.get("DOCS_SYNC_LOCAL_ONLY") and not os.environ.get("DOCS_SYNC_SKIP_LINKS"):
     link_check = subprocess.run(
         [sys.executable, str(ROOT / "scripts/check-repo-links.py")],
         cwd=ROOT, text=True, capture_output=True,
