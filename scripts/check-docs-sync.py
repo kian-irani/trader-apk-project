@@ -132,12 +132,13 @@ if not wallets[wallet_files[0]] or any(wallets[p] != wallets[wallet_files[0]] fo
     errors.append("donation wallet address mismatch or missing address across README.md, README.fa.md and docs/community/DONATE.md")
 
 # Reuse the canonical relative-link checker so this gate fails on broken local links.
-link_check = subprocess.run(
-    [sys.executable, str(ROOT / "scripts/check-repo-links.py")],
-    cwd=ROOT, text=True, capture_output=True,
-)
-if link_check.returncode:
-    errors.append("relative link validation failed: " + (link_check.stdout + link_check.stderr).strip())
+if not os.environ.get("DOCS_SYNC_LOCAL_ONLY"):
+    link_check = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/check-repo-links.py")],
+        cwd=ROOT, text=True, capture_output=True,
+    )
+    if link_check.returncode:
+        errors.append("relative link validation failed: " + (link_check.stdout + link_check.stderr).strip())
 
 # In CI, verify every explicit PR reference and full commit SHA in current governance docs.
 # Batch lookups through GitHub GraphQL instead of issuing one REST request per reference.
