@@ -5,8 +5,6 @@
 
 ## 0. وضعیت اجرایی جاری
 
-- [x] **SCOPE-02.6 — synthetic MT5 fixtures**: هشت نمونه تصویری و ماتریس grammarهای Legacy، malformed و حذف صریح SL/TP با شناسه/قیمت/زمان ساختگی؛ مرز parser فعلی با assertion فیلدهای ساختاریافته ثبت شد. رویدادهای پشتیبانی‌نشده همچنان رد می‌شوند.
-
 - [ ] **P1 — MT5 engine**: parser operation/type، related ticket، Position Modified، matching قطعی، replay و SL/TP history.
 - [ ] **P2 — automatic planner**: قالب‌های versioned، generator قطعی، Preview، conflict resolution و regeneration امن.
 - [ ] **P3 — Welcome/Settings**: wizard قابل Resume، preview برنامه اولیه و Settings با منبع حقیقت واحد.
@@ -51,22 +49,6 @@
 
 این محدوده با تأیید مالک محصول فعال شده است. ترتیب زیر مبنای اجراست؛ هر ردیف به PR کوچک و مستقل شکسته می‌شود و هیچ قابلیت Planned نباید در FEATURES به‌عنوان تحویل‌شده معرفی شود.
 
-### P0 — تثبیت مبنا و حفظ قابلیت‌های نسخه اولیه
-- [ ] **SCOPE-03 — تکمیل fixtureهای امن Legacy در Kotlin**: شناسه‌ها و قیمت‌ها ساختگی باشند؛ متن خام اعلان و شناسه واقعی حساب/تیکت وارد سورس، Log یا Artifact نشود.
-  - [x] **SCOPE-03.2 — malformed fixtures**: فیلدهای ناقص/تکراری، صفر صریح، SL/TP حذف‌شده، separator محلی، اعلان گروهی و متن غیرمعاملاتی با نتیجه مورد انتظار ثبت شدند.
-    - [x] نبودن SL، نبودن TP و نبودن هر دو در Order معتبر، به‌صورت null و بدون ساختن مقدار جایگزین assert می‌شود.
-    - [x] SL/TP تکراری، صفر صریح SL/TP و مقدار malformed برای هرکدام باید رد شوند.
-    - [x] نبودن volume/symbol/price، side ناشناخته، ticket ناقص، حجم/قیمت صفر و profit ناقص/تکراری باید رد شوند.
-    - [x] جداکننده اعشاری/هزارگان محلی، اعلان گروهی و متن غیرمعاملاتی باید رد شوند؛ هیچ رویداد ناقص به‌صورت جزئی parse نمی‌شود.
-  - [ ] **SCOPE-03.3 — ترتیب رویدادها**: یک توالی واحد را به‌صورت batch، تک‌به‌تک، معکوس و replay تکراری fixture کن؛ خروجی مورد انتظار و مواردی که باید Pending بمانند مشخص شوند.
-    - [x] **SCOPE-03.3a — sequential delivery**: Order + Deal entry + Deal exit با timestampهای مصنوعی از مسیر واقعی Coordinator → Repository → Room ثبت شوند؛ هر سه تا زمان Review در حالت PENDING بمانند و هیچ TradeRecord خودکار ساخته نشود.
-    - [x] **SCOPE-03.3b — concurrent batch**: همان fixtureها به‌صورت هم‌زمان وارد شوند؛ نتیجه و ترتیب نمایشی بر اساس postedAt دقیقاً با تحویل تک‌به‌تک یکسان باشد.
-    - [x] **SCOPE-03.3c — reverse arrival**: تحویل معکوس نباید ترتیب زمانی Inbox را تغییر دهد یا باعث اتصال حدسی Deal به Order شود.
-    - [x] **SCOPE-03.3d — reconnect replay**: همان package/key/postedAt/text با capture time جدید دوباره پخش شود؛ digest باید همان dedupe identity را بسازد و Room فقط یک ردیف نگه دارد.
-    - [x] **SCOPE-03.3e — unsupported lifecycle**: Position Modified، اعلان گروهی و ticket ناقص رد شوند و Trade/Inbox write نداشته باشند؛ رویدادهای پشتیبانی‌شده همچنان تا تأیید کاربر PENDING بمانند.
-  - [ ] **SCOPE-03.4 — تطبیق نمونه‌های تصویری**: هر هشت اعلان قابل‌مشاهده در تصاویر مالک را به grammar ساختگی متناظر نگاشت کن؛ هیچ مقدار شناسایی‌کننده یا مالی واقعی کپی نشود.
-  - [ ] **SCOPE-03.5 — حفظ baseline**: آزمون‌ها باید مرز پشتیبانی فعلی Native را صریح نشان دهند؛ افزودن grammar جدید فقط همراه assertion فیلدهای ساختاریافته مجاز است.
-
 ### P1 — موتور MT5: تشخیص، تطبیق و به‌روزرسانی امن
 - [ ] **MT5-01 — Parser رویدادهای Order**: added/modified/canceled/expired و جهت Buy/Sell را استخراج کن؛ نوع سفارش را به MARKET، LIMIT، STOP و STOP_LIMIT تفکیک کن؛ قیمت Market را با قیمت Pending اشتباه نگیر.
 - [ ] **MT5-02 — Parser تغییر پوزیشن و SL/TP**: قالب old -> new را برای SL و TP بخوان؛ مقدار ناموجود را از صفر صریح تفکیک کن؛ صفر به معنی حذف حد است، نه «داده موجود نیست».
@@ -110,8 +92,6 @@
 ## 4A. ریزتسک‌های اجرایی و وابستگی‌ها (مرجع اجباری اجرا)
 
 > این بخش عمداً از عنوان‌های کلی به کارهای کوچک قابل تحویل شکسته شده است. هر ریزتسک باید در PR، commit، test و status قابل ردیابی باشد. «بررسی شد» بدون فایل/شاهد و «کار می‌کند» بدون تست، Done نیست.
-
-### P0 — Legacy audit و آماده‌سازی fixture
 
 ### P1 — MT5 parser، مدل و تطبیق
 - [x] **MT5-01.2 — normalization**: whitespace و line-breakهای continuation، حروف، ارقام فارسی/عربی و جداکننده اعشار U+066B canonical شدند؛ symbol prefix/suffix حفظ می‌شود و separator مبهم/grouped event رد می‌شود. raw notification فقط ورودی موقت parser است و به Event/Room افزوده نمی‌شود.
@@ -230,7 +210,7 @@
 - [ ] **QA-17.2 — issue closure**: نقص دستگاهی با مدل گوشی، Android version، steps، expected/actual و log redacted ثبت شود؛ تا رفع، RC blocked.
 
 ### ترتیب PR و قواعد merge
-1. SCOPE-02.1–02.7 ممیزی شده‌اند؛ **SCOPE-02.6 تکمیل شد**: هشت نمونه تصویری با متن کاملاً ساختگی و ماتریس Operation/Order Type/Deal/Position Modified/SL-TP removal/malformed به fixture Kotlin اضافه شد. رفتارهای پشتیبانی‌نشده همچنان null/Pending می‌مانند؛ هیچ Runtime Legacy منتقل نشد.
+1. P0 Legacy fixture mapping تکمیل شده است؛ هشت نمونه تصویری به grammarهای کاملاً ساختگی نگاشت شده‌اند و تست، نمونه‌های پشتیبانی‌شده را با assertion فیلدهای ساختاریافته و نمونه‌های خارج از parser فعلی را با نتیجه null تثبیت می‌کند. هیچ Runtime Legacy منتقل نمی‌شود.
 2. MT5 parser/model tests؛ سپس matcher/review/history؛ migration فقط در صورت ضرورت.
 3. Planner data/template catalog؛ سپس generator/preview؛ سپس safe regeneration/reminders.
 4. Welcome/onboarding flow؛ سپس typed Settings/Permission Center.
@@ -486,10 +466,10 @@
 
 ## 5. ترتیب اجرای بعدی
 
-1. **Step A (اولویت قطعی Manual):** WORKFLOW-02 → REPO-01 → BRANCH-01 → DOC-03؛ ریزتسک‌ها و معیار پذیرش در بخش 4B هستند.
-2. **Step B:** K1 → K3 → K4 → K6 → L1 → L2 → L3 → L4 → L6 → K5. K2 فقط در Release preparation و با دستور مالک اجرا می‌شود.
-3. **Step C:** M1–M4 → N1–N3 → O1–O4 → O6–O7. L5، N4 و O5 تا ADR و approval کتبی مالک Needs-Owner می‌مانند.
-4. **دامنه مصوب P0–P4 همچنان فعال است:** پس از تثبیت فرایند، SCOPE-02.6 و MT5-01/02/03/04/05، سپس PLAN-01…05، ONB/SET و UX/QA طبق وابستگی‌های بخش 4A ادامه می‌یابند؛ هیچ‌کدام به‌خاطر ثبت K–U حذف نمی‌شوند.
+1. **دامنه مصوب P0–P4 اولویت جاری است:** P0 Legacy fixture mapping تکمیل شد؛ ادامه به‌ترتیب P1 MT5 parser/matching/SL-TP lifecycle → P2 Planner templates/generator → P3 Welcome/Onboarding/Settings → P4 UI/UX/QA.
+2. **Step A بعد از تکمیل P0–P4:** WORKFLOW-02 تکمیل شده؛ سپس REPO-01 → BRANCH-01 → DOC-03 طبق Manual.
+3. **Step B:** K1 → K3 → K4 → K6 → L1 → L2 → L3 → L4 → L6 → K5. K2 فقط در Release preparation و با دستور مالک اجرا می‌شود.
+4. **Step C:** M1–M4 → N1–N3 → O1–O4 → O6–O7. L5، N4 و O5 تا ADR و approval کتبی مالک Needs-Owner می‌مانند.
 5. **Step D / Release preparation:** فقط با درخواست مالک؛ K2، Heavy suite و Preview/RC. Device QA و Production signing مالک‌محورند.
 6. **Q–U:** فقط ثبت‌شده در roadmap؛ اجرای آن‌ها تا عبور از Governance gate و approval کتبی مالک ممنوع است.
 7. بعد از هر PR: بررسی Required Checks روی exact head؛ merge فقط با سبزشدن تمام checkهای لازم؛ سپس بررسی CI روی main.
