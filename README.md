@@ -91,7 +91,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | NATIVE-12 | Life, trading, wellness and finance reports | Integrated; final calculation and UX review remain |
 | NATIVE-13 | Security, accessibility and performance | Partial; full audit and device QA remain |
 | NATIVE-13.1 | Shared component accessibility regression | PR #220 merged with exact-head and post-merge CI/CodeQL PASS; device QA remains |
-| NATIVE-14 | Native parity and legacy retirement audit | WebView/JS bridge/assets removed from Android runtime; dependency audit and device smoke remain |
+| NATIVE-14 | Native parity and legacy retirement | Legacy source, asset mirror and all 10 regression suites are archived outside APK; physical-device smoke remains |
 | NATIVE-15 | Native Release Candidate and Preview | Blocked until all quality and device gates pass |
 
 **Important trading boundary:** monetary position sizing remains disabled until the user supplies valid account and instrument contract metadata. The MT5 integration is intended to read supported notifications only. The app must never request broker passwords or place, modify or close orders.

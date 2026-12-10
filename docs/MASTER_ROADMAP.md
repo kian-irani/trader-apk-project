@@ -23,7 +23,7 @@
 | F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device؛ Issue #32 |
 | G — Reports | Basic reports integrated | calculation correctness, date-window edges, currency/account separation and empty/error UX |
 | H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization, RTL/LTR, TalkBack, focus/touch targets, 1.0x/1.3x/1.8x font scale and profiling; automated 1.3x coverage includes Today and Trading only, with explicit RTL assertions in PR #258; other destinations, TalkBack and physical QA remain open; Issues #31/#52/#32 |
-| I — Native/Legacy retirement | Android Runtime boundary complete | dependency/APK audit and fresh install/upgrade/restart/device smoke; Issue #32 |
+| I — Native/Legacy retirement | Legacy archive and regression harness integrated; device QA open | verify clean install/upgrade/restart, backup, reminders and MT5 on a physical device; Issue #32 |
 | J — Release Candidate | Blocked by A–I acceptance | device evidence, all exact-head/main gates, artifact provenance and explicit release approval; current v0.7.0-preview.2 remains Wellness-only unsigned Debug |
 
 Automated CI and source audits are not substitutes for physical-device acceptance. No phase is marked fully accepted when its remaining device gates have no evidence.
