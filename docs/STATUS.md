@@ -1,11 +1,11 @@
-# وضعیت جاری پروژه — 2026-12-10
+# وضعیت جاری پروژه — 2026-12-11
 
 > این سند فقط وضعیت جاری و موانع را نگه می‌دارد؛ SHA، Run ID و تاریخچه کامل در GitHub هستند.
 > آخرین main بررسی‌شده: Fast Gate، Workflow lint، Legacy JS path check و Safe topic branch cleanup موفق بوده‌اند. Heavy suite طبق سیاست جدید روی preview tag، schedule هفتگی یا dispatch اجرا می‌شود و هنوز اجرای end-to-end آن در این handoff ثبت نشده است.
 
 ## خلاصه محصول
 - محصول: Native Android فارسی‌محور و Offline-first با Kotlin، Jetpack Compose، Room و DataStore.
-- WebView/HTML/JavaScript Bridge/PWA از Runtime و مسیر توسعه خارج‌اند.
+- WebView/HTML/JavaScript Bridge/PWA از Runtime خارج‌اند؛ بسته‌بندی asset قدیمی با Gradle source set غیرفعال است. فایل‌ها و تست‌های Legacy هنوز در مخزن‌اند.
 - Life Planner، Planner دستی، Journal، Reports، Health Connect read-only و Backup/Restore در Native وجود دارند؛ UX و پذیرش نهایی باز است.
 - Room schema فعلی v7؛ هر تغییر Room نیازمند generated snapshot، migration، حفظ داده و backup/restore سازگار است.
 - INTERNET، Analytics، cloud SDK، broker credentials و هرگونه اجرای سفارش MT5 ممنوع‌اند.
@@ -46,7 +46,7 @@
 4. K2 فقط در Release preparation؛ L5/N4/O5 تا ADR و approval مالک Needs-Owner.
 
 ## آخرین تغییر تحویل
-- راهنمای عملیاتی یگانه تثبیت شده؛ انتقال نسخه‌های قدیمی به آرشیو و تبدیل Skill به pointer در PR جاری است و تا عبور Fast Gate نهایی نشده است.
+- راهنمای عملیاتی یگانه تثبیت شد؛ نسخه‌های قبلی Agent Operations و Master Project Instructions بدون تغییر محتوا آرشیو شدند و Delivery Skill به pointer تبدیل شد.
 - WORKFLOW-02 ادغام شد: Fast Gate سبک و پایدار، Heavy validation زمان‌بندی‌شده/دستی/preview-tag، validator سیاست، path filters و exact-SHA release gates. Fast Gate روی main موفق شد؛ Heavy runtime و Device QA هنوز تأیید نشده‌اند.
 - SCOPE-02.6: ماتریس fixtureهای Legacy در Kotlin با هشت مثال synthetic، grammar variants و malformed cases تکمیل شد؛ رفتار unsupported عمداً import نمی‌شود. MT5-01.2: normalization امن Unicode/whitespace/case/decimal و multiline continuation افزوده شد؛ symbol suffix/prefix حفظ و grouped/ambiguous inputs رد می‌شوند. MT5-01.3: operation سفارش با alias لغو بریتانیایی و UNKNOWN/Pending پیاده شد؛ هیچ Orderی قابل import مستقیم نیست. MT5-01.4a: Limit/Stop/Stop Limit و Buy/Sell مستقل parse می‌شوند؛ Market بدون quote تا nullable price semantics Pending/unsupported می‌ماند.
 
@@ -60,7 +60,7 @@
 | NATIVE-12 | Implemented | Reports برای Life/Trading/Wellness/Finance موجودند؛ صحت نهایی فرمول‌ها و UX باز است. |
 | NATIVE-13 | Partial | بخشی از security/accessibility موجود؛ audit کامل و Device QA باز است. |
 | NATIVE-13.1 | Implemented | regression دسترس‌پذیری component مشترک ادغام شده؛ Device QA باز است. |
-| NATIVE-14 | Partial | WebView/JS از Runtime حذف شده؛ dependency audit و device smoke باز است. |
+| NATIVE-14 | Partial | مرز APK/Runtime با source set خالی و validator محافظت می‌شود؛ تست Legacy هنوز به مسیرهای زنده وابسته است و archive migration و device smoke بازند. |
 | NATIVE-15 | Blocked | RC/Preview تا عبور کیفیت و Device QA آماده اعلام نمی‌شود. |
 | UX-00…UX-07 | Partial | Design System، modules، onboarding، dashboard، trading، planner و accessibility پایه دارند؛ acceptance باز است. |
 
