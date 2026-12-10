@@ -2,6 +2,13 @@
 
 این پوشه فقط برای گزارش‌ها، ممیزی‌ها، Snapshotها و handoffهای تاریخی است. هیچ سند این پوشه مرجع وضعیت جاری، اولویت تسک یا تنظیمات فعلی مخزن نیست.
 
+## اسناد حاکمیتی superseded
+
+| سند | دامنه |
+|---|---|
+| [AGENT_OPERATIONS.md](AGENT_OPERATIONS.md) | نسخه تاریخی روش عملیاتی Agent؛ مرجع جاری `docs/governance/OPERATING_MANUAL.md` است. |
+| [MASTER_PROJECT_INSTRUCTIONS.md](governance/MASTER_PROJECT_INSTRUCTIONS.md) | منشور تاریخی دستورالعمل پروژه؛ مرجع جاری `docs/governance/OPERATING_MANUAL.md` و `AGENTS.md` هستند. |
+
 ## گزارش‌های منتقل‌شده
 
 | سند | دامنه |
