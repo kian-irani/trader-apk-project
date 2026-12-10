@@ -96,12 +96,12 @@ class Mt5NotificationParserTest {
         val grouped = listOf(
             "'123456': deal #987 buy 0.10 XAUUSD at 2650.50",
             "'123456': deal #988 sell 0.10 EURUSD at 1.07500",
-        ).joinToString(separator = "\\n")
+        ).joinToString(separator = "\n")
 
         assertNull(Mt5NotificationParser.parse(grouped, 1_800_000_000_000L))
         assertNull(
             Mt5NotificationParser.parse(
-                "'123456': deal #987 buy 0.10 XAUUSD at 2650.50\\ndeal #988 sell 0.10 EURUSD at 1.07500",
+                "'123456': deal #987 buy 0.10 XAUUSD at 2650.50\ndeal #988 sell 0.10 EURUSD at 1.07500",
                 1_800_000_000_000L,
             ),
         )
@@ -110,7 +110,7 @@ class Mt5NotificationParserTest {
     @Test
     fun normalizesPersianArabicDigitsDecimalMarkCaseAndWhitespace() {
         val event = Mt5NotificationParser.parse(
-            "  '۱۲۳۴۵۶' :   DeAl  # ۹۸۷  BuY  ۰٫۱۰  xauusd.a  at  ۲۶۵۰٫۵۰  done\\r\\n  profit:  ۳٫۲۵  usd  ",
+            "  '۱۲۳۴۵۶' :   DeAl  # ۹۸۷  BuY  ۰٫۱۰  xauusd.a  at  ۲۶۵۰٫۵۰  done\r\n  profit:  ۳٫۲۵  usd  ",
             1_800_000_000_000L,
         )!!
 
@@ -138,14 +138,14 @@ class Mt5NotificationParserTest {
     @Test
     fun normalizesContinuationLinesButRejectsGroupedEvents() {
         val event = Mt5NotificationParser.parse(
-            "'123456': deal #987 sell 0.10 EURUSD at 1.07500\\r\\n done\\r\\n profit: -12.34 USD",
+            "'123456': deal #987 sell 0.10 EURUSD at 1.07500\r\n done\r\n profit: -12.34 USD",
             1_800_000_000_000L,
         )!!
 
         assertEquals(-12.34, event.profit!!, 0.000001)
         assertNull(
             Mt5NotificationParser.parse(
-                "'123456': deal #987 sell 0.10 EURUSD at 1.07500\\n'done'\\n'123456': deal #988 buy 0.10 XAUUSD at 2650.50",
+                "'123456': deal #987 sell 0.10 EURUSD at 1.07500\n'done'\n'123456': deal #988 buy 0.10 XAUUSD at 2650.50",
                 1_800_000_000_000L,
             ),
         )
@@ -167,7 +167,7 @@ class Mt5NotificationParserTest {
         )
         assertNull(
             Mt5NotificationParser.parse(
-                "'123456': deal #987 buy 0.10 XAUUSD at 2\\u066C650.50",
+                "'123456': deal #987 buy 0.10 XAUUSD at 2٬650.50",
                 1_800_000_000_000L,
             ),
         )
