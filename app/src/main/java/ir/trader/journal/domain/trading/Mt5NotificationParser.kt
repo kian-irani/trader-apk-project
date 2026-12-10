@@ -6,6 +6,7 @@ import java.util.Currency
 enum class Mt5EventKind { ORDER, DEAL }
 enum class Mt5TradeSide { BUY, SELL }
 enum class Mt5OrderOperation { ADDED, MODIFIED, CANCELED, EXPIRED, UNKNOWN }
+enum class Mt5OrderType { MARKET, LIMIT, STOP, STOP_LIMIT, UNKNOWN }
 
 /**
  * Conservative projection of a recognized MT5 trade notification.
@@ -17,6 +18,7 @@ data class Mt5NotificationEvent(
     val accountTicket: String,
     val eventKind: Mt5EventKind,
     val orderOperation: Mt5OrderOperation? = null,
+    val orderType: Mt5OrderType? = null,
     val referenceTicket: String,
     val side: Mt5TradeSide,
     val volume: Double,
@@ -31,7 +33,7 @@ data class Mt5NotificationEvent(
 
 object Mt5NotificationParser {
     private val header = Regex(
-        """^\s*'(?<account>\d+)'\s*:\s*(?:(?<operation>[A-Za-z]+)\s+)?(?<kind>order|deal)\s*#(?<ticket>\d+)\s+(?<side>buy|sell)\s+(?<volume>\d+(?:\.\d+)?)\s+(?<symbol>[A-Za-z0-9._-]{1,16})\s+at\s+(?<price>\d+(?:\.\d+)?)(?=$|\s+(?!\d))(?<tail>.*)$""",
+        """^\s*'(?<account>\d+)'\s*:\s*(?:(?<operation>[A-Za-z]+)\s+)?(?<kind>order|deal)\s*#(?<ticket>\d+)\s+(?<side>buy|sell)\s+(?:(?<orderType>stop limit|limit|stop)\s+)?(?<volume>\d+(?:\.\d+)?)\s+(?<symbol>[A-Za-z0-9._-]{1,16})\s+at\s+(?<price>\d+(?:\.\d+)?)(?=$|\s+(?!\d))(?<tail>.*)$""",
         RegexOption.IGNORE_CASE,
     )
     private val sl = Regex("""(?:^|\s)sl:\s*(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
@@ -84,7 +86,8 @@ object Mt5NotificationParser {
             else -> return null
         }
         val operationToken = values["operation"]?.value?.lowercase(Locale.ROOT)
-        if (eventKind == Mt5EventKind.DEAL && operationToken != null) return null
+        val orderTypeToken = values["orderType"]?.value?.lowercase(Locale.ROOT)
+        if (eventKind == Mt5EventKind.DEAL && (operationToken != null || orderTypeToken != null)) return null
         val orderOperation = if (eventKind == Mt5EventKind.ORDER) {
             when (operationToken) {
                 "added" -> Mt5OrderOperation.ADDED
@@ -96,11 +99,22 @@ object Mt5NotificationParser {
         } else {
             null
         }
+        val orderType = if (eventKind == Mt5EventKind.ORDER) {
+            when (orderTypeToken) {
+                "limit" -> Mt5OrderType.LIMIT
+                "stop" -> Mt5OrderType.STOP
+                "stop limit" -> Mt5OrderType.STOP_LIMIT
+                else -> Mt5OrderType.UNKNOWN
+            }
+        } else {
+            null
+        }
 
         return Mt5NotificationEvent(
             accountTicket = values["account"]?.value ?: return null,
             eventKind = eventKind,
             orderOperation = orderOperation,
+            orderType = orderType,
             referenceTicket = values["ticket"]?.value ?: return null,
             side = side,
             volume = volume,

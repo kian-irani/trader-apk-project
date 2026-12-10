@@ -25,6 +25,7 @@ class LegacyMt5NotificationFixtureTest {
         val profit: Double? = null,
         val currency: String? = null,
         val orderOperation: Mt5OrderOperation? = null,
+        val orderType: Mt5OrderType? = null,
     )
 
     private data class Fixture(
@@ -72,9 +73,15 @@ class LegacyMt5NotificationFixtureTest {
             screenshotExample = 6),
         fixture("visual pending sell limit added", "added-sell-limit",
             "added order #900003 sell limit 0.02 BTCUSD at 43042.03 sl: 43984.83 tp: 41477.83",
+            Expected(Mt5EventKind.ORDER, "900003", Mt5TradeSide.SELL, 0.02, "BTCUSD", 43042.03,
+                stopLoss = 43984.83, takeProfit = 41477.83,
+                orderOperation = Mt5OrderOperation.ADDED, orderType = Mt5OrderType.LIMIT),
             screenshotExample = 7),
         fixture("visual pending sell limit canceled", "canceled-sell-limit",
             "canceled order #900003 sell limit 0.02 BTCUSD at 43042.03 sl: 43984.83 tp: 42120.65",
+            Expected(Mt5EventKind.ORDER, "900003", Mt5TradeSide.SELL, 0.02, "BTCUSD", 43042.03,
+                stopLoss = 43984.83, takeProfit = 42120.65,
+                orderOperation = Mt5OrderOperation.CANCELED, orderType = Mt5OrderType.LIMIT),
             screenshotExample = 8),
 
         // Market-price and pending-type variants remain for the later price/type tasks.
@@ -87,39 +94,47 @@ class LegacyMt5NotificationFixtureTest {
         fixture("British canceled spelling", "operation-cancelled",
             "cancelled order #900013 buy 0.10 XAUUSD at market"),
         fixture("expired pending operation", "operation-expired",
-            "expired order #900014 sell stop 0.10 XAUUSD at 2650.00"),
+            "expired order #900014 sell stop 0.10 XAUUSD at 2650.00",
+            Expected(Mt5EventKind.ORDER, "900014", Mt5TradeSide.SELL, 0.10, "XAUUSD", 2650.00,
+                orderOperation = Mt5OrderOperation.EXPIRED, orderType = Mt5OrderType.STOP)),
         fixture("added limit order", "order-type-limit",
-            "added order #900015 buy limit 0.10 XAUUSD at 2640.00"),
+            "added order #900015 buy limit 0.10 XAUUSD at 2640.00",
+            Expected(Mt5EventKind.ORDER, "900015", Mt5TradeSide.BUY, 0.10, "XAUUSD", 2640.00,
+                orderOperation = Mt5OrderOperation.ADDED, orderType = Mt5OrderType.LIMIT)),
         fixture("added stop order", "order-type-stop",
-            "added order #900016 sell stop 0.10 XAUUSD at 2660.00"),
+            "added order #900016 sell stop 0.10 XAUUSD at 2660.00",
+            Expected(Mt5EventKind.ORDER, "900016", Mt5TradeSide.SELL, 0.10, "XAUUSD", 2660.00,
+                orderOperation = Mt5OrderOperation.ADDED, orderType = Mt5OrderType.STOP)),
         fixture("added stop-limit order", "order-type-stop-limit",
-            "added order #900017 buy stop limit 0.10 XAUUSD at 2670.00"),
+            "added order #900017 buy stop limit 0.10 XAUUSD at 2670.00",
+            Expected(Mt5EventKind.ORDER, "900017", Mt5TradeSide.BUY, 0.10, "XAUUSD", 2670.00,
+                orderOperation = Mt5OrderOperation.ADDED, orderType = Mt5OrderType.STOP_LIMIT)),
 
         // Operation-only order fixtures use a numeric quote to isolate operation parsing.
         fixture("added operation", "operation-added-priced",
             "added order #900030 buy 0.10 XAUUSD at 2650.00",
             Expected(Mt5EventKind.ORDER, "900030", Mt5TradeSide.BUY, 0.10, "XAUUSD", 2650.00,
-                orderOperation = Mt5OrderOperation.ADDED)),
+                orderOperation = Mt5OrderOperation.ADDED, orderType = Mt5OrderType.UNKNOWN)),
         fixture("modified operation", "operation-modified-priced",
             "modified order #900031 sell 0.10 XAUUSD at 2650.00",
             Expected(Mt5EventKind.ORDER, "900031", Mt5TradeSide.SELL, 0.10, "XAUUSD", 2650.00,
-                orderOperation = Mt5OrderOperation.MODIFIED)),
+                orderOperation = Mt5OrderOperation.MODIFIED, orderType = Mt5OrderType.UNKNOWN)),
         fixture("canceled operation", "operation-canceled-priced",
             "canceled order #900032 buy 0.10 XAUUSD at 2650.00",
             Expected(Mt5EventKind.ORDER, "900032", Mt5TradeSide.BUY, 0.10, "XAUUSD", 2650.00,
-                orderOperation = Mt5OrderOperation.CANCELED)),
+                orderOperation = Mt5OrderOperation.CANCELED, orderType = Mt5OrderType.UNKNOWN)),
         fixture("cancelled operation", "operation-cancelled-priced",
             "cancelled order #900033 buy 0.10 XAUUSD at 2650.00",
             Expected(Mt5EventKind.ORDER, "900033", Mt5TradeSide.BUY, 0.10, "XAUUSD", 2650.00,
-                orderOperation = Mt5OrderOperation.CANCELED)),
+                orderOperation = Mt5OrderOperation.CANCELED, orderType = Mt5OrderType.UNKNOWN)),
         fixture("expired operation", "operation-expired-priced",
             "expired order #900034 sell 0.10 XAUUSD at 2650.00",
             Expected(Mt5EventKind.ORDER, "900034", Mt5TradeSide.SELL, 0.10, "XAUUSD", 2650.00,
-                orderOperation = Mt5OrderOperation.EXPIRED)),
+                orderOperation = Mt5OrderOperation.EXPIRED, orderType = Mt5OrderType.UNKNOWN)),
         fixture("unknown operation", "operation-unknown",
             "replaced order #900035 buy 0.10 XAUUSD at 2650.00",
             Expected(Mt5EventKind.ORDER, "900035", Mt5TradeSide.BUY, 0.10, "XAUUSD", 2650.00,
-                orderOperation = Mt5OrderOperation.UNKNOWN)),
+                orderOperation = Mt5OrderOperation.UNKNOWN, orderType = Mt5OrderType.UNKNOWN)),
 
         // Deal semantics: absent, positive, negative and explicit zero profit are distinct fixtures.
         fixture("deal entry without profit", "deal-entry-no-profit",
@@ -201,6 +216,7 @@ class LegacyMt5NotificationFixtureTest {
                 val expected = fixture.expected
                 assertEquals(fixture.name, expected.kind, parsed!!.eventKind)
                 assertEquals(fixture.name, expected.orderOperation, parsed.orderOperation)
+                assertEquals(fixture.name, expected.orderType, parsed.orderType)
                 assertEquals(fixture.name, expected.ticket, parsed.referenceTicket)
                 assertEquals(fixture.name, expected.side, parsed.side)
                 assertEquals(fixture.name, expected.volume, parsed.volume, 0.000001)

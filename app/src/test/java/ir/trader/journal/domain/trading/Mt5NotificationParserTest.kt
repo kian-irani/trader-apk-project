@@ -14,6 +14,7 @@ class Mt5NotificationParserTest {
         assertEquals("123456", event.accountTicket)
         assertEquals(Mt5EventKind.ORDER, event.eventKind)
         assertEquals(Mt5OrderOperation.UNKNOWN, event.orderOperation)
+        assertEquals(Mt5OrderType.UNKNOWN, event.orderType)
         assertEquals("987", event.referenceTicket)
         assertEquals(Mt5TradeSide.BUY, event.side)
         assertEquals(0.10, event.volume, 0.000001)
@@ -32,6 +33,7 @@ class Mt5NotificationParserTest {
 
         assertEquals(Mt5EventKind.DEAL, event.eventKind)
         assertNull(event.orderOperation)
+        assertNull(event.orderType)
         assertEquals(Mt5TradeSide.SELL, event.side)
         assertEquals("EURUSD", event.symbol)
         assertEquals(-12.34, event.profit!!, 0.000001)
@@ -91,6 +93,49 @@ class Mt5NotificationParserTest {
                 1_800_000_000_000L,
             ),
         )
+    }
+
+    @Test
+    fun parsesPendingOrderTypesIndependentlyFromBuyAndSellSide() {
+        val cases = listOf(
+            Triple("buy", "limit", Mt5OrderType.LIMIT),
+            Triple("sell", "limit", Mt5OrderType.LIMIT),
+            Triple("buy", "stop", Mt5OrderType.STOP),
+            Triple("sell", "stop", Mt5OrderType.STOP),
+            Triple("buy", "stop limit", Mt5OrderType.STOP_LIMIT),
+            Triple("sell", "stop limit", Mt5OrderType.STOP_LIMIT),
+        )
+
+        cases.forEachIndexed { index, (side, type, expectedType) ->
+            val event = Mt5NotificationParser.parse(
+                "'123456': added order #" + (900300 + index) + " " + side + " " + type +
+                    " 0.10 XAUUSD at 2650.50",
+                1_800_000_000_000L,
+            )!!
+
+            assertEquals(Mt5EventKind.ORDER, event.eventKind)
+            assertEquals(expectedType, event.orderType)
+            assertEquals(
+                if (side == "buy") Mt5TradeSide.BUY else Mt5TradeSide.SELL,
+                event.side,
+            )
+            assertEquals(Mt5OrderOperation.ADDED, event.orderOperation)
+        }
+    }
+
+    @Test
+    fun doesNotGuessMarketTypeOrPriceWhenMarketQuoteIsMissing() {
+        assertNull(
+            Mt5NotificationParser.parse(
+                "'123456': added order #900310 buy 0.10 XAUUSD at market",
+                1_800_000_000_000L,
+            ),
+        )
+        val untyped = Mt5NotificationParser.parse(
+            "'123456': added order #900311 buy 0.10 XAUUSD at 2650.50",
+            1_800_000_000_000L,
+        )!!
+        assertEquals(Mt5OrderType.UNKNOWN, untyped.orderType)
     }
 
     @Test fun rejectsNonTradeAndUnrecognizedNotificationShapes() {
