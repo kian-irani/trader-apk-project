@@ -250,7 +250,7 @@
 - [x] **WORKFLOW-02.6 — path filters و concurrency**: PR concurrency با cancel-in-progress، حداقل permissions و path filter مجزا برای Legacy، actionlint و Artwork اضافه کن؛ مسیرهای مشترک و reusable workflowها را در نظر بگیر.
 - [x] **WORKFLOW-02.7 — validator policy tests**: validate-android-workflows.py را طوری تغییر بده که Fast/Heavy split، release dependency، exact-SHA و عدم اجرای Heavy روی PR عادی را assert کند؛ تست‌های validator برای workflow اشتباه اضافه کن.
 - [x] **WORKFLOW-02.8 — workflowهای منسوخ**: مصرف‌کنندگان room-schema-record، screenshot-baseline-commit و screenshot-record را جست‌وجو کن؛ فقط پس از اثبات بی‌مصرفی آن‌ها را manual-only یا حذف کن؛ workflowهای انتشار دستی حفظ شوند.
-- [x] **WORKFLOW-02.9 — مستندات و تحویل check names**: BUILD_AND_TEST، PLAN، STATUS و CHANGELOG را در همان PR به‌روز کن؛ نام دقیق check اجباری جدید را در PR و گزارش مالک اعلام کن.
+- [x] **WORKFLOW-02.9 — مستندات و تحویل check names**: BUILD_AND_TEST، README/README.fa، BUILDING، PLAN، AGENTS و CHANGELOG در PRهای تغییر CI به‌روز شدند؛ STATUS در handoff docs بلافاصله پس از merge ثبت شد. نام دقیق check اجباری در PR و STATUS درج شد.
 - [x] **WORKFLOW-02.10 — phase preview trigger audit**: workflow مربوط به release/phase-* را بررسی کن؛ heavy suite نباید با push هر شاخه اجرا شود. آن را به workflow_dispatch یا tag immutable منتقل کن و مسیر انتشار دستی Preview را حفظ کن.
 - [x] **WORKFLOW-02.11 — signed manual release gate**: build.yml را طوری اصلاح کن که پیش از دسترسی به signing secrets، اجرای Heavy suite موفق روی همان source SHA را الزام کند؛ workflow دستی حفظ شود و هیچ راه bypass برای Release باقی نماند.
 - [x] **WORKFLOW-02.12 — exact tagged-SHA heavy suite**: release.yml باید Heavy suite را روی خود tag SHA اجرا یا با نتیجه موفق همان SHA require کند؛ صرفاً بررسی checkهای قبلی main کافی نیست. CodeQL، Dependency Review، لینک/GraphQL، Artwork، Legacy و Android UI/lint/screenshot verification باید پوشش داده شوند.
@@ -259,7 +259,9 @@
 > پیاده‌سازی WORKFLOW-02 با validator policy و Actionlint روی PR و Fast Gate روی PR و main تأیید شد. اجرای end-to-end خود Heavy suite هنوز روی tag یا workflow_dispatch انجام نشده؛ تا آن اجرا، نتیجه Heavy/Release یا Device QA ادعا نمی‌شود.
 
 - [x] **REPO-01.1 — reference scan پیش از جابه‌جایی**: ۵۳ سند Markdown و ارجاع‌های README، CODEOWNERS، workflow، Python، Skill و Governance بررسی شدند؛ وابستگی‌های زنده و نامزدهای Archive در docs/archive/REPO_REFERENCE_SCAN.md ثبت شدند. هیچ فایل زنده یا مرجع build بدون جایگزین جابه‌جا نشد.
-- [ ] **REPO-01.2 — archive reports**: docs/archive/ بساز و گزارش‌های نقطه‌ای مانند AUDIT_UX، BRANCH_AUDIT، PROJECT_AUDIT، QUALITY_AUDIT، SYNC_REPORT، REPO_MAP، CI_FAILURE_ANALYSIS و issues-drafts را با حفظ Git history منتقل کن.
+- [ ] **REPO-01.2 — archive reports**: docs/archive/ بساز و گزارش‌های نقطه‌ای را با حفظ Git history منتقل کن.
+  - [x] **REPO-01.2a — independent historical reports**: AUDIT_UX، BRANCH_AUDIT، PROJECT_AUDIT، QUALITY_AUDIT، CI_FAILURE_ANALYSIS و issues-drafts منتقل و لینک‌های زنده اصلاح شدند.
+  - [ ] **REPO-01.2b — inventory reports**: SYNC_REPORT و REPO_MAP را فقط پس از BRANCH-01.1 و حذف consumerهای workflow/docs-sync/CODEOWNERS منتقل کن.
 - [ ] **REPO-01.3 — canonical docs**: محتوای معتبر PROJECT_STATUS را در STATUS، ROADMAP را در MASTER_ROADMAP و BUILDING را در BUILD_AND_TEST ادغام کن؛ duplicate زنده باقی نماند.
 - [ ] **REPO-01.4 — screenshots**: journal.png، mt5.png و today.png را به docs/screenshots/ یا assets/ منتقل کن؛ تمام لینک‌ها و guardها را اصلاح کن.
 - [ ] **REPO-01.5 — governance consolidation**: متن معتبر MASTER_PROJECT_INSTRUCTIONS و AGENT_OPERATIONS را در Manual واحد ادغام، نسخه‌های قبلی را archive و لینک‌های README/docs/Skill را اصلاح کن.

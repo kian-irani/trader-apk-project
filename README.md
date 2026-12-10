@@ -213,7 +213,7 @@ The Native listener is an opt-in feature. Capture requires both Android Notifica
 | [MetaTrader logging](docs/METATRADER-LOGGING.md) | Implemented Native opt-in listener, structured inbox and physical QA |
 | [Repository settings](docs/REPO-SETTINGS.md) | GitHub metadata and owner-only actions |
 | [Repository profile](docs/REPOSITORY_PROFILE.md) | Prepared GitHub description, topics and social-preview handoff |
-| [Project audit](docs/PROJECT_AUDIT_2026-12-08.md) | Documentation and repository findings from 8 December 2026 |
+| [Project audit](docs/archive/PROJECT_AUDIT_2026-12-08.md) | Documentation and repository findings from 8 December 2026 |
 
 ## Privacy & security
 

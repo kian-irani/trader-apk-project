@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — REPO-01.2 archive pass
+
+- Moved six dated audit/issue-draft reports into docs/archive, preserved their content/history, repaired live README/operations/settings links and added an archive index. SYNC_REPORT and REPO_MAP remain in place until BRANCH-01.1 removes their live workflow/docs-sync/CODEOWNERS consumers.
+
 ## Unreleased — WORKFLOW-02 lean CI
 
 - Split ordinary PR validation into the stable Android Debug + Room schema Fast Gate; full UI/Robolectric, lint, Roborazzi, CodeQL, dependency review, docs/GraphQL, links, artwork, legacy and actionlint suites run on preview tags, weekly schedule or manual dispatch.
