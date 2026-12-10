@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — NATIVE-14 dependency boundary audit
+
+- Confirmed the Native APK excludes the legacy Web/PWA asset mirror and guards against WebView/JavaScript bridge reintroduction; recorded the remaining explicit Legacy-test dependencies in CI before the archive migration.
+
 ## Unreleased — single-source governance
 
 - Archived the superseded Agent Operations and Master Project Instructions documents without losing their original contents; converted the delivery Skill to a pointer and directed the documentation hub to the canonical Operating Manual.
