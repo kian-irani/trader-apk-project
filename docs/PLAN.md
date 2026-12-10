@@ -267,7 +267,11 @@
 - [ ] **REPO-01.3 — canonical docs**: محتوای معتبر PROJECT_STATUS را در STATUS، ROADMAP را در MASTER_ROADMAP و BUILDING را در BUILD_AND_TEST ادغام کن؛ duplicate زنده باقی نماند.
 - [ ] **REPO-01.4 — screenshots**: journal.png، mt5.png و today.png را به docs/screenshots/ یا assets/ منتقل کن؛ تمام لینک‌ها و guardها را اصلاح کن.
 - [ ] **REPO-01.5 — governance consolidation**: متن معتبر MASTER_PROJECT_INSTRUCTIONS و AGENT_OPERATIONS را در Manual واحد ادغام، نسخه‌های قبلی را archive و لینک‌های README/docs/Skill را اصلاح کن.
-- [ ] **REPO-01.6 — delivery Skill pointer**: Skill تحویل فاز را به pointer کوتاه به Manual تبدیل کن؛ دستور موازی یا متناقض در Skill باقی نماند.
+  - [x] **REPO-01.5a — preserve unique rules**: قاعده جداسازی زمان دستگاه/تهران/سرور و ماتریس کیفیت UI از دستورالعمل‌های قدیمی به Manual منتقل شد.
+  - [ ] **REPO-01.5b — archive Agent Operations**: `docs/AGENT_OPERATIONS.md` پس از جایگزینی ارجاعات زنده به `docs/archive/AGENT_OPERATIONS.md` منتقل شود.
+  - [ ] **REPO-01.5c — archive Master Project Instructions**: متن معتبر آن در Manual حفظ و فایل به `docs/archive/governance/` منتقل شود.
+  - [ ] **REPO-01.6 — delivery Skill pointer**: Skill تحویل فاز به pointer کوتاه به Manual تبدیل و `.github/skills/README.md`، READMEها و CONTRIBUTING به‌روز شوند.
+
 - [ ] **REPO-01.7 — Legacy dependency proof**: قبل از انتقال web/، tests/، legacy scripts و WEB_PWA.md، تمام APK packaging، CI، script و docs references را بررسی کن؛ خروجی NATIVE-14 باید اثبات کند هیچ وابستگی runtime/build باقی نیست.
 - [ ] **REPO-01.8 — dedicated legacy retirement PR**: فقط پس از REPO-01.7، Legacy source/tests/scripts/workflows را یک‌جا به archive منتقل یا حذف کن؛ هیچ قابلیت Native یا تست محافظتی را حذف نکن.
 - [ ] **BRANCH-01.1 — حذف bookkeeping تکراری**: الزام SYNC_REPORT/SHA inventory را از cleanup workflow و docs-sync بردار؛ docs-sync فقط guardهای ارزان و جاری را اجرا کند.
