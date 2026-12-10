@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — single-source governance
+
+- Archived the superseded Agent Operations and Master Project Instructions documents without losing their original contents; converted the delivery Skill to a pointer and directed the documentation hub to the canonical Operating Manual.
+
 ## Unreleased — canonical operating manual coverage
 
 - Consolidated the unique timezone/DST and UI acceptance requirements into the single operating manual; public contribution links now point to that canonical process guide.
