@@ -110,7 +110,7 @@ class Mt5NotificationParserTest {
     @Test
     fun normalizesPersianArabicDigitsDecimalMarkCaseAndWhitespace() {
         val event = Mt5NotificationParser.parse(
-            "  '۱۲۳۴۵۶' :   DeAl  # ۹۸۷  BuY  ۰٫۱۰  xauusd.a  at  ۲۶۵۰٫۵۰  done\r\n  profit:  ۳٫۲۵  usd  ",
+            "  '۱۲۳۴۵۶' :   DeAl  # ۹۸۷  BuY  ٠٫١٠  xauusd.a  at  ٢٦٥٠٫٥٠  done\r\n  profit:  ۳٫۲۵  usd  ",
             1_800_000_000_000L,
         )!!
 
