@@ -16,7 +16,7 @@ enum class Mt5OrderOperation { ADDED, MODIFIED, CANCELED, EXPIRED, UNKNOWN }
 data class Mt5NotificationEvent(
     val accountTicket: String,
     val eventKind: Mt5EventKind,
-    val orderOperation: Mt5OrderOperation?,
+    val orderOperation: Mt5OrderOperation? = null,
     val referenceTicket: String,
     val side: Mt5TradeSide,
     val volume: Double,
