@@ -10,9 +10,9 @@ import java.util.Locale
  * numeric punctuation. The original notification is never returned or attached to the event.
  */
 internal object Mt5NotificationNormalizer {
-    private val accountHeader = Regex("""'\d+'\s*:""")
+    private val accountHeader = Regex("""'[\p{Nd}]+'\s*:""")
     private val groupedNotificationLine = Regex(
-        """(?i)^(?:'\d+'\s*:\s*)?(?:order|deal)\s*#\s*\d+.*$""",
+        """(?i)^(?:'[\p{Nd}]+'\s*:\s*)?(?:order|deal)\s*#\s*[\p{Nd}]+.*$""",
     )
     private val whitespace = Regex("""[\p{Z}\s]+""")
 
@@ -46,6 +46,7 @@ internal object Mt5NotificationNormalizer {
         }
 
         return whitespace.replace(canonical, " ")
+            .replace(Regex("""#\s+"""), "#")
             .trim()
             .uppercase(Locale.ROOT)
             .takeIf(String::isNotEmpty)
