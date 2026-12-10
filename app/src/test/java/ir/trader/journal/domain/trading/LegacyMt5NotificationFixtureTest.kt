@@ -24,6 +24,7 @@ class LegacyMt5NotificationFixtureTest {
         val takeProfit: Double? = null,
         val profit: Double? = null,
         val currency: String? = null,
+        val orderOperation: Mt5OrderOperation? = null,
     )
 
     private data class Fixture(
@@ -76,7 +77,7 @@ class LegacyMt5NotificationFixtureTest {
             "canceled order #900003 sell limit 0.02 BTCUSD at 43042.03 sl: 43984.83 tp: 42120.65",
             screenshotExample = 8),
 
-        // Legacy order operation and order-type matrix. These remain unsupported by the current parser.
+        // Market-price and pending-type variants remain for the later price/type tasks.
         fixture("added market operation", "operation-added",
             "added order #900010 buy 0.10 XAUUSD at market"),
         fixture("modified market operation", "operation-modified",
@@ -93,6 +94,32 @@ class LegacyMt5NotificationFixtureTest {
             "added order #900016 sell stop 0.10 XAUUSD at 2660.00"),
         fixture("added stop-limit order", "order-type-stop-limit",
             "added order #900017 buy stop limit 0.10 XAUUSD at 2670.00"),
+
+        // Operation-only order fixtures use a numeric quote to isolate operation parsing.
+        fixture("added operation", "operation-added-priced",
+            "added order #900030 buy 0.10 XAUUSD at 2650.00",
+            Expected(Mt5EventKind.ORDER, "900030", Mt5TradeSide.BUY, 0.10, "XAUUSD", 2650.00,
+                orderOperation = Mt5OrderOperation.ADDED)),
+        fixture("modified operation", "operation-modified-priced",
+            "modified order #900031 sell 0.10 XAUUSD at 2650.00",
+            Expected(Mt5EventKind.ORDER, "900031", Mt5TradeSide.SELL, 0.10, "XAUUSD", 2650.00,
+                orderOperation = Mt5OrderOperation.MODIFIED)),
+        fixture("canceled operation", "operation-canceled-priced",
+            "canceled order #900032 buy 0.10 XAUUSD at 2650.00",
+            Expected(Mt5EventKind.ORDER, "900032", Mt5TradeSide.BUY, 0.10, "XAUUSD", 2650.00,
+                orderOperation = Mt5OrderOperation.CANCELED)),
+        fixture("cancelled operation", "operation-cancelled-priced",
+            "cancelled order #900033 buy 0.10 XAUUSD at 2650.00",
+            Expected(Mt5EventKind.ORDER, "900033", Mt5TradeSide.BUY, 0.10, "XAUUSD", 2650.00,
+                orderOperation = Mt5OrderOperation.CANCELED)),
+        fixture("expired operation", "operation-expired-priced",
+            "expired order #900034 sell 0.10 XAUUSD at 2650.00",
+            Expected(Mt5EventKind.ORDER, "900034", Mt5TradeSide.SELL, 0.10, "XAUUSD", 2650.00,
+                orderOperation = Mt5OrderOperation.EXPIRED)),
+        fixture("unknown operation", "operation-unknown",
+            "replaced order #900035 buy 0.10 XAUUSD at 2650.00",
+            Expected(Mt5EventKind.ORDER, "900035", Mt5TradeSide.BUY, 0.10, "XAUUSD", 2650.00,
+                orderOperation = Mt5OrderOperation.UNKNOWN)),
 
         // Deal semantics: absent, positive, negative and explicit zero profit are distinct fixtures.
         fixture("deal entry without profit", "deal-entry-no-profit",
@@ -173,6 +200,7 @@ class LegacyMt5NotificationFixtureTest {
                 assertNotNull("Expected current Native parser support: ${fixture.name}", parsed)
                 val expected = fixture.expected
                 assertEquals(fixture.name, expected.kind, parsed!!.eventKind)
+                assertEquals(fixture.name, expected.orderOperation, parsed.orderOperation)
                 assertEquals(fixture.name, expected.ticket, parsed.referenceTicket)
                 assertEquals(fixture.name, expected.side, parsed.side)
                 assertEquals(fixture.name, expected.volume, parsed.volume, 0.000001)
