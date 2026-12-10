@@ -1,4 +1,4 @@
-const D=require('../app/src/main/assets/dashboard.js');
+const D=require('../android-assets/dashboard.js');
 let failed=0;
 function test(name,fn){try{if(!fn())throw new Error('assertion failed');console.log('PASS '+name)}catch(e){failed++;console.error('FAIL '+name+' ['+e.message+']')}}
 const rows=[[450,'wake','',0,480],[500,'study','',0,550],[1380,'sleep','',0,1500]];

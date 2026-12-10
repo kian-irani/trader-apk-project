@@ -1,4 +1,4 @@
-const UI=require('../app/src/main/assets/workout-ui.js');
+const UI=require('../android-assets/workout-ui.js');
 let failed=0;function test(name,fn){try{if(!fn())throw new Error('assertion failed');console.log('PASS '+name)}catch(e){failed++;console.error('FAIL '+name+' ['+e.message+']')}}
 test('converts Persian and Arabic-Indic digits to ASCII',()=>UI.asciiDigits('۱۲۳ ٤٥٦')==='123 456');
 test('parses multiple reps and repeats a single weight',()=>{const x=UI.parseStrengthSets('12,10,8','20');return !!x&&x.length===3&&x[1].reps===10&&x[2].weight===20});

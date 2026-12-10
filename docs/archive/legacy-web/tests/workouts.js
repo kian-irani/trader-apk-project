@@ -1,4 +1,4 @@
-const W=require('../app/src/main/assets/workouts.js');
+const W=require('../android-assets/workouts.js');
 let failed=0;function test(name,fn){try{if(!fn())throw new Error('assertion failed');console.log('PASS '+name)}catch(e){failed++;console.error('FAIL '+name+' ['+e.message+']')}}
 const exercise={id:'e1',name:'Push-up',muscleGroup:'chest',type:'strength',equipment:'bodyweight'};
 const plan={id:'p1',title:'تمرین A',days:[0,2,4],items:[{exerciseId:'e1',sets:3,reps:12,restSeconds:60,targetWeight:0}]};

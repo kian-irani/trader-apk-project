@@ -1,9 +1,12 @@
 'use strict';
 
 const fs = require('node:fs');
+const path = require('node:path');
 const assert = require('node:assert/strict');
 
-const htmlPath = 'app/src/main/assets/index.html';
+const LEGACY_ROOT = path.resolve(__dirname, '..');
+const readLegacy = (relative) => fs.readFileSync(path.join(LEGACY_ROOT, relative), 'utf8');
+const htmlPath = path.join(LEGACY_ROOT, 'android-assets', 'index.html');
 const html = fs.readFileSync(htmlPath, 'utf8');
 
 assert.match(html, /^\s*<!doctype html>/i, 'index.html must declare an HTML doctype');
@@ -112,14 +115,14 @@ console.log('Static HTML/CSS checks passed.');
 
 // Workout persistence must be loaded before the UI and kept identical in the
 // canonical Web source, Android mirror and offline PWA cache.
-const webHtml = fs.readFileSync('web/index.html', 'utf8');
-const webStore = fs.readFileSync('web/workout-store.js', 'utf8');
-const androidStore = fs.readFileSync('app/src/main/assets/workout-store.js', 'utf8');
-const webUi = fs.readFileSync('web/workout-ui.js', 'utf8');
-const androidUi = fs.readFileSync('app/src/main/assets/workout-ui.js', 'utf8');
-const webSw = fs.readFileSync('web/sw.js', 'utf8');
-const androidSw = fs.readFileSync('app/src/main/assets/sw.js', 'utf8');
-const syncScript = fs.readFileSync('scripts/sync_web_to_android.py', 'utf8');
+const webHtml = readLegacy('web/index.html');
+const webStore = readLegacy('web/workout-store.js');
+const androidStore = readLegacy('android-assets/workout-store.js');
+const webUi = readLegacy('web/workout-ui.js');
+const androidUi = readLegacy('android-assets/workout-ui.js');
+const webSw = readLegacy('web/sw.js');
+const androidSw = readLegacy('android-assets/sw.js');
+const syncScript = readLegacy('scripts/sync_web_to_android.py');
 assert.ok(webHtml.indexOf('src="workout-store.js"') < webHtml.indexOf('src="workout-ui.js"'), 'workout store must load before workout UI');
 assert.match(webHtml, /store:window\.WorkoutStore,storage:window\.localStorage/, 'workout UI must receive the validated repository and localStorage');
 assert.match(webUi, /Store=deps\.store\|\|root\.WorkoutStore/, 'workout UI must resolve the injected WorkoutStore');
@@ -136,8 +139,8 @@ assert.match(syncScript, /"workout-store\.js"/, 'canonical-to-Android sync list 
 
 // Backup/Restore must be shared between Web and Android and never depend on
 // window.confirm, which is not implemented by the Android WebChromeClient.
-const webBackup = fs.readFileSync('web/backup.js', 'utf8');
-const androidBackup = fs.readFileSync('app/src/main/assets/backup.js', 'utf8');
+const webBackup = readLegacy('web/backup.js');
+const androidBackup = readLegacy('android-assets/backup.js');
 assert.ok(webHtml.indexOf('src="workout-store.js"') < webHtml.indexOf('src="backup.js"'), 'workout store must load before backup module');
 assert.ok(webHtml.indexOf('src="backup.js"') < webHtml.indexOf('src="workout-ui.js"'), 'backup module must load before app initialization');
 assert.match(webHtml, /Backup\.restore\(localStorage,pendingBackup,backupModels\)/, 'restore UI must use the backup engine');

@@ -1,4 +1,4 @@
-const S=require('../app/src/main/assets/sleep.js');
+const S=require('../android-assets/sleep.js');
 let failed=0;
 function test(name,fn){try{if(!fn())throw new Error('assertion failed');console.log('PASS '+name)}catch(e){failed++;console.error('FAIL '+name+' ['+e.message+']')}}
 test('calculates pre-bed reminder time from configured lead',()=>S.preBedReminderStart(1440,30)===1410&&S.preBedReminderStart(600,0)===600);
