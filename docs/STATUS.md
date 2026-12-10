@@ -20,7 +20,7 @@
 | مرحله | وضعیت | خروجی باقی‌مانده |
 |---|---|---|
 | P0 — Legacy audit | ممیزی و fixtureهای synthetic ادغام شد | parser parity و event lifecycle در P1 |
-| P1 — MT5 engine | In progress | normalization و order operation parser ادغام شدند؛ pending order type و side parser اضافه شد؛ Market با `price=null` در Room v8 ذخیره می‌شود؛ semantic price fields، related tickets، event model، matching، replay و SL/TP history باز است |
+| P1 — MT5 engine | In progress | normalization و order operation parser ادغام شدند؛ pending order type و side parser اضافه شد؛ Market با `price=null` در Room v8 و Backup v4 پشتیبانی می‌شود؛ semantic price fields، related tickets، event model، matching، replay و SL/TP history باز است |
 | P2 — Automatic planner | Planned | template catalog، generator، preview و regeneration امن |
 | P3 — Welcome/Settings | Partial | wizard کامل، resume و Settings جامع |
 | P4 — UX/QA | Partial | state matrix، RTL/LTR، TalkBack، font scale و APK آزمایشی |
@@ -34,7 +34,7 @@
 
 ## وضعیت Native
 - MT5: NotificationListener، دو Gate رضایت، فیلتر منبع، parser محدود ORDER/DEAL، Room Inbox و import با تأیید کاربر موجودند.
-- MT5 gap: normalization ورودی انجام شده؛ Market no-price semantics، based-on-order ticket، Position Modified، explicit zero/removal، matching قطعی و partial close هنوز بازند.
+- MT5 gap: normalization و Market no-price در Room v8/Backup v4 پیاده شده‌اند؛ semantic price fields، based-on-order ticket، Position Modified، explicit zero/removal، matching قطعی و partial close هنوز بازند.
 - Planner: task، recurring item و checklist موجودند؛ template catalog و auto-generation/regeneration بازند.
 - Onboarding/Settings: هسته و Permission Center وجود دارند؛ Welcome معرفی‌محور و wizard قابل Resume کامل نیستند.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
@@ -47,7 +47,7 @@
 
 ## آخرین تغییر تحویل
 - WORKFLOW-02 ادغام شد: Fast Gate سبک و پایدار، Heavy validation زمان‌بندی‌شده/دستی/preview-tag، validator سیاست، path filters و exact-SHA release gates. Fast Gate روی main موفق شد؛ Heavy runtime و Device QA هنوز تأیید نشده‌اند.
-- SCOPE-02.6: ماتریس fixtureهای Legacy در Kotlin با هشت مثال synthetic، grammar variants و malformed cases تکمیل شد؛ رفتار unsupported عمداً import نمی‌شود. MT5-01.2: normalization امن Unicode/whitespace/case/decimal و multiline continuation افزوده شد؛ symbol suffix/prefix حفظ و grouped/ambiguous inputs رد می‌شوند. MT5-01.3: operation سفارش با alias لغو بریتانیایی و UNKNOWN/Pending پیاده شد؛ هیچ Orderی قابل import مستقیم نیست. MT5-01.4a: Limit/Stop/Stop Limit و Buy/Sell مستقل parse می‌شوند؛ Market بدون quote تا nullable price semantics Pending/unsupported می‌ماند.
+- SCOPE-02.6: ماتریس fixtureهای Legacy در Kotlin با هشت مثال synthetic، grammar variants و malformed cases تکمیل شد؛ رفتار unsupported عمداً import نمی‌شود. MT5-01.2: normalization امن Unicode/whitespace/case/decimal و multiline continuation افزوده شد؛ symbol suffix/prefix حفظ و grouped/ambiguous inputs رد می‌شوند. MT5-01.3: operation سفارش با alias لغو بریتانیایی و UNKNOWN/Pending پیاده شد؛ هیچ Orderی قابل import مستقیم نیست. MT5-01.4a: Limit/Stop/Stop Limit و Buy/Sell مستقل parse می‌شوند؛ MT5-01.4b/01.5a: Market با `price=null` در Room v8 ذخیره می‌شود؛ Migration 7→8 و Backup v4 اضافه شدند.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | شاهد / خروجی باقی‌مانده |
