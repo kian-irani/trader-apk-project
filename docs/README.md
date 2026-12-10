@@ -34,7 +34,8 @@
 - [راهنمای برند](BRAND.md)
 - [منشأ تصاویر و Screenshotها](SCREENSHOTS.md)
 - [ساختار ریپو](STRUCTURE.md)
-- [راهنمای عملیاتی Agent](governance/OPERATING_MANUAL.md)
+- [راهنمای عملیاتی Agent — مرجع یگانه](governance/OPERATING_MANUAL.md)
+- [اسناد عملیاتی قدیمی (آرشیو تاریخی)](archive/README.md) — مرجع اجرایی نیستند.
 - [دستورالعمل Agent](../AGENTS.md)
 - [راهنمای مشارکت](CONTRIBUTING.md)
 - [تنظیمات ریپو](REPO-SETTINGS.md)
