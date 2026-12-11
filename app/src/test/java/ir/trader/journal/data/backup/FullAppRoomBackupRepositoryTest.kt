@@ -52,7 +52,7 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals(1, snapshot.focusSessions.size)
             assertEquals(1, snapshot.calendarEvents.size)
             assertEquals(1, snapshot.financeTransactions.size)
-            assertEquals(1, snapshot.mt5InboxEvents.size)
+            assertEquals(2, snapshot.mt5InboxEvents.size)
 
             database.plannerTaskDao().upsertTask(
                 PlannerTaskEntity("extra-task", "Extra", null, "general", null, null, null, 1, 0, true, 3L, 3L),
@@ -77,7 +77,8 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals(1, database.focusSessionDao().observeSessions(Long.MIN_VALUE, Long.MAX_VALUE).first().size)
             assertEquals(1, database.calendarEventDao().observeAll().first().size)
             assertEquals(1, database.financeTransactionDao().observeAll().first().size)
-            assertEquals(1, database.mt5NotificationInboxDao().observeRecent(500).first().size)
+            assertEquals(2, database.mt5NotificationInboxDao().observeRecent(500).first().size)
+            assertEquals(1, database.mt5NotificationInboxDao().observeRecent(500).first().count { it.price == null })
         } finally {
             database.close()
         }
@@ -139,6 +140,26 @@ class FullAppRoomBackupRepositoryTest {
                 profitCurrency = "USD",
                 postedAtEpochMillis = 100_000L,
                 capturedAtEpochMillis = 101_000L,
+                reviewState = "PENDING",
+            ),
+        )
+        database.mt5NotificationInboxDao().insertIfNew(
+            Mt5NotificationInboxEntity(
+                id = "inbox-market",
+                deduplicationKey = "digest-market",
+                accountTicket = "123456",
+                eventKind = "ORDER",
+                referenceTicket = "988",
+                side = "BUY",
+                volume = 0.02,
+                symbol = "BTCUSD",
+                price = null,
+                stopLoss = 43_877.70,
+                takeProfit = 41_452.12,
+                profit = null,
+                profitCurrency = null,
+                postedAtEpochMillis = 102_000L,
+                capturedAtEpochMillis = 103_000L,
                 reviewState = "PENDING",
             ),
         )
