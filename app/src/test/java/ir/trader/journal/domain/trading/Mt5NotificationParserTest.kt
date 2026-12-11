@@ -218,6 +218,48 @@ class Mt5NotificationParserTest {
         assertEquals(3.00, second.profit!!, 0.000001)
     }
 
+    
+    @Test
+    fun parsesLegacyProfitGroupingZeroAndFourLetterCurrencySafely() {
+        val spaced = Mt5NotificationParser.parse(
+            "'123456': deal #900420 sell 0.10 US30 at 40000.00 done, profit: 1 234.50 USD",
+            1_800_000_000_000L,
+        )!!
+        val comma = Mt5NotificationParser.parse(
+            "'123456': deal #900421 sell 0.10 US30 at 40000.00 done, profit: -1,234.50 USD",
+            1_800_000_000_000L,
+        )!!
+        val zero = Mt5NotificationParser.parse(
+            "'123456': deal #900422 sell 0.10 US30 at 40000.00 done, profit: 0.00 USD",
+            1_800_000_000_000L,
+        )!!
+        val fourLetter = Mt5NotificationParser.parse(
+            "'123456': deal #900423 sell 0.10 US30 at 40000.00 done, profit: 3.00 USDT",
+            1_800_000_000_000L,
+        )!!
+
+        assertEquals(1234.50, spaced.profit!!, 0.000001)
+        assertEquals("USD", spaced.profitCurrency)
+        assertEquals(-1234.50, comma.profit!!, 0.000001)
+        assertEquals("USD", comma.profitCurrency)
+        assertEquals(0.0, zero.profit!!, 0.000001)
+        assertEquals("USD", zero.profitCurrency)
+        assertEquals(3.0, fourLetter.profit!!, 0.000001)
+        assertNull(fourLetter.profitCurrency)
+    }
+
+    @Test
+    fun rejectsMalformedProfitGroupingInsteadOfGuessingTheAmount() {
+        listOf("12 34.50", "1,23.45", "1234 567.89").forEachIndexed { index, amount ->
+            assertNull(
+                Mt5NotificationParser.parse(
+                    "'123456': deal #900430 sell 0.10 US30 at 40000.00 done, profit: $amount USD",
+                    1_800_000_000_000L + index,
+                ),
+            )
+        }
+    }
+
     @Test fun rejectsSymbolsOutsideNativeTradeModelAndDoesNotGuessProfitCurrency() {
         assertNull(Mt5NotificationParser.parse(
             "'123456': deal #987 buy 0.10 THIS_SYMBOL_IS_TOO_LONG at 2650.50",
