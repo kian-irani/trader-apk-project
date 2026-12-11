@@ -4,6 +4,11 @@
 
 # Changelog
 
+## Unreleased — Room schema validation order
+
+- Moved Room snapshot validation after the KSP schema-generation task and made CI fail if generated snapshots are modified or untracked, so schema history must be committed rather than only produced transiently.
+
+
 ## Unreleased — MT5 semantic inbox persistence
 
 - Persisted nullable `entryPrice`, `triggerPrice`, `executionPrice` and `dealPrice` independently in the MT5 inbox and its domain projection/edit path; the legacy raw `price` remains separate.

@@ -17,7 +17,6 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
-      - run: python3 scripts/validate-room-schemas.py
       - run: python3 scripts/validate-native-safety.py
       - run: python3 scripts/validate-native-runtime.py
       - run: python3 scripts/validate-native-quality.py
@@ -33,7 +32,15 @@ jobs:
       - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - uses: gradle/actions/setup-gradle@v6
       - name: Run fast unit/safety tests and assemble Debug APK
-        run: ./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug --stacktrace
+        run: ./gradlew --no-daemon -PfastCi=true :app:clean :app:kspDebugKotlin testDebugUnitTest assembleDebug --stacktrace
+      - name: Validate generated Room schema snapshots
+        run: |
+          python3 scripts/validate-room-schemas.py
+          if [ -n "$(git status --porcelain -- app/schemas)" ]; then
+            echo "ERROR: Room schema snapshots changed or are untracked; commit generated JSON."
+            git status --short -- app/schemas
+            exit 1
+          fi
       - name: Upload generated Room schema snapshots
         if: always()
         uses: actions/upload-artifact@v4
