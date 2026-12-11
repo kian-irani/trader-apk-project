@@ -99,9 +99,12 @@ def main() -> None:
         "docs/archive/legacy-web/android-assets/index.html",
     ):
         read(path)
-    require(read(".github/workflows/workflow-lint.yml"),
-            ("pull_request:", "paths:", "'.github/workflows/**'", "actionlint"),
-            "Workflow lint path filter")
+    workflow_lint = read(".github/workflows/workflow-lint.yml")
+    require(workflow_lint,
+            ("pull_request:", "paths:", "'.github/workflows/**'",
+             "'scripts/branch-cleanup-policy.cjs'", "'scripts/branch-cleanup-policy.test.cjs'",
+             "actions/setup-node@v7", "node --test scripts/branch-cleanup-policy.test.cjs", "actionlint"),
+            "Workflow lint path filter and branch cleanup tests")
     cleanup = read(".github/workflows/delete-merged-topic-branch.yml")
     guards = ("push:\n    branches: [main]",
         "github.event_name == 'push' || github.event_name == 'workflow_dispatch'",
