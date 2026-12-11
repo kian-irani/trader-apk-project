@@ -2,6 +2,22 @@
 
 const SHA1 = /^[0-9a-f]{40}$/i;
 
+/** Retry only rate-limit and server failures, and only within the bounded attempt budget. */
+function shouldRetryGitHubRequest(error, attempt, maxAttempts = 3) {
+  return Boolean(
+    error
+    && (error.status === 429 || error.status >= 500)
+    && Number.isInteger(attempt)
+    && Number.isInteger(maxAttempts)
+    && attempt < maxAttempts
+  );
+}
+
+/** A missing ref is a benign race: skip it without attempting deletion. */
+function isMissingGitHubRef(error) {
+  return Boolean(error && error.status === 404);
+}
+
 /**
  * Find a merged PR that proves the exact current same-repository branch tip
  * was squash-merged into this repository's canonical main branch.
@@ -56,6 +72,8 @@ function isFullyContainedInMain(comparison) {
 }
 
 module.exports = {
+  isMissingGitHubRef,
+  shouldRetryGitHubRequest,
   findSafeSquashMergePr,
   isFullyContainedInMain,
   isMergeCommitReachableFromMain,
