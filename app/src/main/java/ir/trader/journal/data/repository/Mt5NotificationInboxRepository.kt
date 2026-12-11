@@ -101,12 +101,15 @@ class Mt5NotificationInboxRepository(
         if (!accountTicket.matches(Regex("[0-9]{1,32}"))) return false
         if (!referenceTicket.matches(Regex("[0-9]{1,32}"))) return false
         if (!symbol.matches(Regex("[A-Za-z0-9._-]{1,16}"))) return false
-        if (!volume.isFinite() || volume <= 0.0 || !price.isFinite() || price <= 0.0) return false
+        if (!volume.isFinite() || volume <= 0.0) return false
+        if (price == null && eventKind != ir.trader.journal.domain.trading.Mt5EventKind.ORDER) return false
+        if (price != null && (!price.isFinite() || price <= 0.0)) return false
         if (postedAtEpochMillis <= 0L) return false
         if (stopLoss != null && (!stopLoss.isFinite() || stopLoss <= 0.0)) return false
         if (takeProfit != null && (!takeProfit.isFinite() || takeProfit <= 0.0)) return false
         if (profit != null && !profit.isFinite()) return false
         if (profitCurrency != null && !profitCurrency.matches(Regex("[A-Za-z]{3}"))) return false
+        if (price == null) return eventKind == ir.trader.journal.domain.trading.Mt5EventKind.ORDER
         return when (side) {
             ir.trader.journal.domain.trading.Mt5TradeSide.BUY ->
                 (stopLoss == null || stopLoss < price) && (takeProfit == null || takeProfit > price)
