@@ -3,16 +3,6 @@
 const SHA1 = /^[0-9a-f]{40}$/i;
 
 /**
- * Require the full SHA as a standalone token in the committed branch inventory.
- * A substring match is not sufficient evidence for deleting a Git ref.
- */
-function hasRecordedExactSha(inventoryText, sha) {
-  if (typeof inventoryText !== 'string' || !SHA1.test(sha || '')) return false;
-  // A validated hexadecimal SHA contains no regular-expression metacharacters.
-  return new RegExp(`(^|[^0-9a-z])${sha}($|[^0-9a-z])`, 'i').test(inventoryText);
-}
-
-/**
  * Find a merged PR that proves the exact current same-repository branch tip
  * was squash-merged into this repository's canonical main branch.
  *
@@ -23,12 +13,10 @@ function findSafeSquashMergePr({
   branch,
   openHeads,
   mergedPullRequests,
-  inventoryText,
 }) {
   if (!ownerRepo || !branch || !branch.name || !branch.commit?.sha) return null;
   if (branch.name === 'main' || branch.protected === true) return null;
   if (openHeads instanceof Set && openHeads.has(branch.name)) return null;
-  if (!hasRecordedExactSha(inventoryText, branch.commit.sha)) return null;
 
   return (mergedPullRequests || []).find((pull) => (
     Boolean(pull?.merged_at)
@@ -69,7 +57,6 @@ function isFullyContainedInMain(comparison) {
 
 module.exports = {
   findSafeSquashMergePr,
-  hasRecordedExactSha,
   isFullyContainedInMain,
   isMergeCommitReachableFromMain,
 };
