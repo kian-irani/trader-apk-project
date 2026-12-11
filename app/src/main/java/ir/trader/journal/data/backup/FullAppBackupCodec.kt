@@ -33,7 +33,7 @@ data class FullAppBackupPayload(
  */
 object FullAppBackupCodec {
     private const val FORMAT = "life-trading-assistant-full-backup"
-    const val SCHEMA_VERSION = 3
+    const val SCHEMA_VERSION = 4
     private const val MAX_JSON_CHARS = 10_000_000
 
     fun encode(payload: FullAppBackupPayload): String {
@@ -279,7 +279,7 @@ object FullAppBackupCodec {
     private fun Mt5NotificationInboxEntity.toJson() = JSONObject()
         .put("id", id).put("deduplicationKey", deduplicationKey).put("accountTicket", accountTicket)
         .put("eventKind", eventKind).put("referenceTicket", referenceTicket).put("side", side)
-        .put("volume", volume).put("symbol", symbol).put("price", price).putNullable("stopLoss", stopLoss)
+        .put("volume", volume).put("symbol", symbol).putNullable("price", price).putNullable("stopLoss", stopLoss)
         .putNullable("takeProfit", takeProfit).putNullable("profit", profit).putNullable("profitCurrency", profitCurrency)
         .put("postedAtEpochMillis", postedAtEpochMillis).put("capturedAtEpochMillis", capturedAtEpochMillis)
         .put("reviewState", reviewState)
@@ -287,7 +287,7 @@ object FullAppBackupCodec {
     private fun JSONObject.toMt5InboxEvent() = Mt5NotificationInboxEntity(
         id = getString("id"), deduplicationKey = getString("deduplicationKey"), accountTicket = getString("accountTicket"),
         eventKind = getString("eventKind"), referenceTicket = getString("referenceTicket"), side = getString("side"),
-        volume = getDouble("volume"), symbol = getString("symbol"), price = getDouble("price"),
+        volume = getDouble("volume"), symbol = getString("symbol"), price = doubleOrNull("price"),
         stopLoss = doubleOrNull("stopLoss"), takeProfit = doubleOrNull("takeProfit"), profit = doubleOrNull("profit"),
         profitCurrency = stringOrNull("profitCurrency"), postedAtEpochMillis = getLong("postedAtEpochMillis"),
         capturedAtEpochMillis = getLong("capturedAtEpochMillis"), reviewState = getString("reviewState"),
