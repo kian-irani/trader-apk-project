@@ -22,6 +22,10 @@ class Mt5NotificationParserTest {
         assertEquals(2650.50, event.price!!, 0.000001)
         assertEquals(2640.00, event.stopLoss!!, 0.000001)
         assertEquals(2670.00, event.takeProfit!!, 0.000001)
+        assertNull(event.entryPrice)
+        assertNull(event.triggerPrice)
+        assertNull(event.executionPrice)
+        assertNull(event.dealPrice)
         assertNull(event.profit)
     }
 
@@ -36,6 +40,10 @@ class Mt5NotificationParserTest {
         assertNull(event.orderType)
         assertEquals(Mt5TradeSide.SELL, event.side)
         assertEquals("EURUSD", event.symbol)
+        assertEquals(1.07500, event.dealPrice!!, 0.000001)
+        assertNull(event.entryPrice)
+        assertNull(event.triggerPrice)
+        assertNull(event.executionPrice)
         assertEquals(-12.34, event.profit!!, 0.000001)
         assertEquals("USD", event.profitCurrency)
         assertNull(event.stopLoss)
@@ -120,6 +128,23 @@ class Mt5NotificationParserTest {
                 event.side,
             )
             assertEquals(Mt5OrderOperation.ADDED, event.orderOperation)
+            when (expectedType) {
+                Mt5OrderType.LIMIT -> {
+                    assertEquals(2650.50, event.entryPrice!!, 0.000001)
+                    assertNull(event.triggerPrice)
+                }
+                Mt5OrderType.STOP -> {
+                    assertNull(event.entryPrice)
+                    assertEquals(2650.50, event.triggerPrice!!, 0.000001)
+                }
+                Mt5OrderType.STOP_LIMIT -> {
+                    assertNull(event.entryPrice)
+                    assertNull(event.triggerPrice)
+                }
+                else -> error("Unexpected fixture type")
+            }
+            assertNull(event.executionPrice)
+            assertNull(event.dealPrice)
         }
     }
 
@@ -134,6 +159,10 @@ class Mt5NotificationParserTest {
         assertEquals(Mt5OrderType.MARKET, market.orderType)
         assertEquals(Mt5OrderOperation.ADDED, market.orderOperation)
         assertNull(market.price)
+        assertNull(market.entryPrice)
+        assertNull(market.triggerPrice)
+        assertNull(market.executionPrice)
+        assertNull(market.dealPrice)
         assertEquals(2640.00, market.stopLoss!!, 0.000001)
         assertEquals(2670.00, market.takeProfit!!, 0.000001)
 
@@ -143,6 +172,10 @@ class Mt5NotificationParserTest {
         )!!
         assertEquals(Mt5OrderType.UNKNOWN, untyped.orderType)
         assertEquals(2650.50, untyped.price!!, 0.000001)
+        assertNull(untyped.entryPrice)
+        assertNull(untyped.triggerPrice)
+        assertNull(untyped.executionPrice)
+        assertNull(untyped.dealPrice)
     }
 
     @Test fun rejectsNonTradeAndUnrecognizedNotificationShapes() {
@@ -197,6 +230,8 @@ class Mt5NotificationParserTest {
             1_800_000_000_000L,
         )!!
         assertEquals(Mt5EventKind.DEAL, entry.eventKind)
+        assertEquals(2650.50, entry.dealPrice!!, 0.000001)
+        assertEquals(2660.50, exit.dealPrice!!, 0.000001)
         assertEquals(10.00, exit.profit!!, 0.000001)
         assertEquals("USD", exit.profitCurrency)
         assertNull(

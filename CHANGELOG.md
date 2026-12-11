@@ -1,3 +1,7 @@
+## Unreleased — MT5 semantic parser price fields
+
+- Added distinct domain fields for entry, trigger, execution and deal prices. LIMIT maps only to entry price, STOP only to trigger price, and DEAL to deal price; STOP_LIMIT and unknown order types remain unassigned rather than guessed. Execution price stays null until a source marker is supported. Room inbox persistence and import migration remain open; existing consumers still use the legacy raw field until that follow-up lands.
+
 # Changelog
 
 ## Unreleased — branch archive and project-end cleanup
