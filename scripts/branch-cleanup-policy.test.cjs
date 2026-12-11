@@ -130,4 +130,5 @@ test('legacy branch archive workflow tags without deleting; topic cleanup remain
   assert.match(script, /--archive-only/);
   assert.match(script, /user\.name=GitHub Actions/);
   assert.match(script, /user\.email=github-actions\[bot\]@users\.noreply\.github\.com/);
+  assert.match(script, /KEEP merged legacy branch; archive tag missing or tip mismatch/);
 });
