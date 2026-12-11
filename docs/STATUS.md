@@ -20,7 +20,7 @@
 | مرحله | وضعیت | خروجی باقی‌مانده |
 |---|---|---|
 | P0 — Legacy audit | Complete | هشت تصویر با grammar مصنوعی map شده‌اند؛ parser boundary و structured-field assertions تثبیت شده‌اند |
-| P1 — MT5 engine | In progress | normalization و order operation/type ادغام شدند؛ Market با `price=null` در Room v9 و Backup v5 پشتیبانی می‌شود؛ semantic import guard، related tickets، event model، matching، replay و SL/TP history باز است |
+| P1 — MT5 engine | In progress | normalization و order operation/type ادغام شدند؛ Market با `price=null` در Room v8 و Backup v4 حفظ می‌شود؛ semantic fields در Room v9 و Backup v5 پایدار می‌شوند؛ semantic import guard، related tickets، event model، matching، replay و SL/TP history باز است |
 | P2 — Automatic planner | Planned | template catalog، generator، preview و regeneration امن |
 | P3 — Welcome/Settings | Partial | wizard کامل، resume و Settings جامع |
 | P4 — UX/QA | Partial | state matrix، RTL/LTR، TalkBack، font scale و APK آزمایشی |

@@ -32,7 +32,7 @@ jobs:
       - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - uses: gradle/actions/setup-gradle@v6
       - name: Run fast unit/safety tests and assemble Debug APK
-        run: ./gradlew --no-daemon -PfastCi=true :app:clean :app:kspDebugKotlin testDebugUnitTest assembleDebug --stacktrace
+        run: ./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug --stacktrace
       - name: Validate generated Room schema snapshots
         run: |
           python3 scripts/validate-room-schemas.py
