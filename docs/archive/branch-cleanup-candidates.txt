@@ -1,8 +1,8 @@
-# Snapshot candidate branches observed on 2026-12-10.
+# Snapshot candidate branches observed on 2026-12-11.
 # Script rechecks existence, protection, open PR heads and current main ancestry.
-# These legacy candidates are excluded from automatic topic-branch deletion until project end.
+# These preserved candidates are excluded from automatic topic-branch deletion until project end.
 # Diverged branch tips are preserved as annotated archive/<branch> tags before deletion.
-# main and open-PR heads are never deleted. Newly created branches are not included.
+# main and open-PR heads are never deleted. Newly created branches are added to a later snapshot before cleanup.
 chore/deps-github-script-v9-final
 chore/deps-github-script-v9-refresh
 chore/deps-setup-java-v6-refresh
@@ -112,3 +112,11 @@ ux/ux-01-semantic-design-system
 ux/ux-01-semantic-design-system-current
 work/native15-preview-release-hardening-20261208
 work/native-health-connect-schema-v6
+chore/branch-archive-only-mode
+docs/repo-01-canonical-docs
+docs/repo-01-manual-consolidation
+docs/repo-01-manual-consolidation-v2
+feat/mt5-market-null-price
+fix/mt5-profit-numeric-compat-v1
+work/native-mt5-market-null-price
+chore/archive-remaining-branches-20261211
