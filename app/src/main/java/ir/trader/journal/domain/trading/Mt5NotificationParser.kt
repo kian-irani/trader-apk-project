@@ -50,6 +50,7 @@ object Mt5NotificationParser {
         if (!volume.isFinite() || volume <= 0.0 || !price.isFinite() || price <= 0.0) return null
 
         val tail = values["tail"]?.value.orEmpty()
+        if (!validTail.matches(tail)) return null
         val stopLossField = optionalNumber(tail, "sl", sl)
         val takeProfitField = optionalNumber(tail, "tp", tp)
         val profitField = optionalNumber(tail, "profit", profit)
