@@ -39,6 +39,10 @@ class Mt5NotificationInboxRepositoryTest {
             assertEquals("987", saved.referenceTicket)
             assertEquals(4.20, saved.profit!!, 0.000001)
             assertEquals(2_650.50, saved.price!!, 0.000001)
+            assertEquals(2_650.50, saved.dealPrice!!, 0.000001)
+            assertNull(saved.entryPrice)
+            assertNull(saved.triggerPrice)
+            assertNull(saved.executionPrice)
             assertFalse(saved.reviewed)
         } finally {
             database.close()
@@ -60,6 +64,10 @@ class Mt5NotificationInboxRepositoryTest {
             val saved = repository.observePending().first().single()
             assertEquals(Mt5EventKind.ORDER, saved.eventKind)
             assertNull(saved.price)
+            assertNull(saved.entryPrice)
+            assertNull(saved.triggerPrice)
+            assertNull(saved.executionPrice)
+            assertNull(saved.dealPrice)
             assertFalse(saved.reviewed)
         } finally {
             database.close()

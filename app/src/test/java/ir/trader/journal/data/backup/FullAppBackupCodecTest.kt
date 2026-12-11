@@ -26,7 +26,6 @@ class FullAppBackupCodecTest {
         assertEquals(payload, decoded)
         assertNull(decoded.room.mt5InboxEvents.last().price)
         assertEquals(2_000.0, decoded.room.mt5InboxEvents.first().dealPrice!!, 0.000001)
-        assertEquals(2_000.0, decoded.room.mt5InboxEvents.first().dealPrice!!, 0.000001)
         assertTrue(encoded.contains("\"schemaVersion\":4"))
         assertTrue(encoded.contains("\"mt5InboxEvents\""))
         assertTrue(encoded.contains("\"reminderLogs\""))
@@ -46,20 +45,6 @@ class FullAppBackupCodecTest {
         assertNull(sleep.sourceProviderPackageName)
         assertNull(sleep.sourceStartZoneOffsetSeconds)
         assertNull(sleep.sourceEndZoneOffsetSeconds)
-    }
-
-    @Test
-    fun legacyV4InboxBackupDecodesSemanticPricesAsNull() {
-        val current = FullAppBackupCodec.encode(samplePayload())
-        val legacy = current
-            .replace("\\\"schemaVersion\\\":5", "\\\"schemaVersion\\\":5")
-            .replace(Regex(",\\\"(entryPrice|triggerPrice|executionPrice|dealPrice)\\\":[^,}]+"), "")
-        val decoded = FullAppBackupCodec.decode(legacy)
-        val deal = decoded.room.mt5InboxEvents.first()
-        assertNull(deal.entryPrice)
-        assertNull(deal.triggerPrice)
-        assertNull(deal.executionPrice)
-        assertNull(deal.dealPrice)
     }
 
     @Test

@@ -9,6 +9,9 @@
   - [x] **MT5-01.4b — Market marker**: `at market` به `MARKET` نگاشت می‌شود؛ `price=null` در inbox ذخیره می‌شود؛ هیچ صفر/قیمت ساختگی تولید نمی‌شود.
   - [x] **MT5-01.5a — nullable Market price**: Room v8 با Migration 7→8 قیمت‌های قبلی را حفظ می‌کند؛ Backup v4 قیمت Nullable را round-trip می‌کند؛ تست migration و restore اضافه شد.
   - [ ] **MT5-01.5b — semantic price fields**: entry/trigger/execution/deal price را در parser، inbox و import مستقل کن؛ فیلد مبهم `price` منبع تصمیم مالی باقی نماند.
+    - [x] **MT5-01.5b.1 — parser/domain mapping**: فقط LIMIT→entryPrice، STOP→triggerPrice و DEAL→dealPrice؛ STOP_LIMIT و UNKNOWN بدون انتساب حدسی؛ executionPrice تا marker صریح null.
+    - [ ] **MT5-01.5b.2 — inbox persistence**: چهار ستون Nullable در Room و projection؛ capture/edit/observe بدون overwrite؛ Migration 8→9؛ snapshot تولیدی؛ حفظ مقدارهای legacy و null؛ Backup v5 با decode نسخه‌های 1–4 و round-trip/restore.
+    - [ ] **MT5-01.5b.3 — import guard**: ورود Open فقط با entryPrice معتبر و رویداد/نوع مجاز؛ خروج فقط با dealPrice معتبر؛ legacy price صرفاً نمایشی/سازگاری؛ null/unknown/STOP_LIMIT بدون import؛ regression برای duplicate، chronology و user review.
 - [ ] **P2 — automatic planner**: قالب‌های versioned، generator قطعی، Preview، conflict resolution و regeneration امن.
 - [ ] **P3 — Welcome/Settings**: wizard قابل Resume، preview برنامه اولیه و Settings با منبع حقیقت واحد.
 - [ ] **P4 — UI/UX and QA**: یکپارچگی screenها، RTL/LTR، font scale، TalkBack، state matrix و Debug APK.
@@ -104,6 +107,9 @@
   - [x] **MT5-01.4b — Market marker**: `at market` به `MARKET` نگاشت می‌شود و با `price=null` در صف Pending باقی می‌ماند؛ هیچ قیمت ساختگی تولید نمی‌شود.
 - [x] **MT5-01.5a — nullable Market price**: Room v8 با Migration 7→8 قیمت‌های قبلی را حفظ می‌کند؛ Backup v4 قیمت Nullable را round-trip می‌کند.
 - [ ] **MT5-01.5b — semantic price fields**: entry/trigger/execution/deal price را در parser، inbox و import مستقل کن؛ فیلد مبهم `price` منبع تصمیم مالی باقی نماند.
+  - [x] **MT5-01.5b.1 — parser/domain mapping**: LIMIT→entryPrice، STOP→triggerPrice و DEAL→dealPrice؛ STOP_LIMIT و UNKNOWN بدون انتساب حدسی؛ executionPrice تا marker صریح null.
+  - [ ] **MT5-01.5b.2 — inbox persistence**: Room/projection/edit/Backup semantic fields با Migration، schema snapshot، preservation و restore.
+  - [ ] **MT5-01.5b.3 — import guard**: استفاده از semantic field مناسب؛ منع استفاده مالی از legacy price مبهم.
 - [ ] **MT5-01.6 — ticket extraction**: order/deal/position ticket را مستقل نگاشت کن؛ ticket به String بماند تا overflow یا leading-zero از بین نرود.
 - [ ] **MT5-01.7 — account/server identity**: account alias، login حساس و server را جدا نگه دار؛ شناسه حساس در UI/log mask شود؛ matching فقط با identity معتبر انجام شود.
 - [ ] **MT5-01.8 — position-modified parser**: قالب old -> new را برای SL و TP جدا parse کن؛ تغییر هم‌زمان هر دو حد و تغییر یک حد با حفظ دیگری تست شود.
