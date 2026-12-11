@@ -79,7 +79,7 @@
 
 | فاز | وضعیت | قابلیت‌ها / محدودیت |
 |---|---|---|
-| WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Planned — first in execution order | Fast/Heavy CI split، repository tidy، one-time branch archive و docs drift guards؛ هنوز اجرا نشده |
+| WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Partial | WORKFLOW-02 و archive گزارش‌های REPO-01 ادغام شده‌اند؛ cleanup policy/tests پیاده‌سازی شده و حذف قدیمی refها Needs-User است؛ DOC-03 docs-sync drift closure هنوز باز است |
 | K — Quality closure | Planned | schema/docs-sync، گزارش‌های دقیق، backup resilience، Jalali/Persian digits؛ K2 فقط Heavy release suite؛ K5 مالک‌محور |
 | L — Professional journal | Planned | Playbook، psychology، statistics v2، saved filters/export و Persian local search؛ هر Room change با migration و backup compatibility |
 | M — Risk / Prop-firm | Planned | هشدارهای محلی، پروفایل دستی، sizing فقط با metadata معتبر و multi-account local |
