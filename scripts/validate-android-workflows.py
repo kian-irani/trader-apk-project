@@ -106,19 +106,23 @@ def main() -> None:
              "actions/setup-node@v7", "node --test scripts/branch-cleanup-policy.test.cjs", "actionlint"),
             "Workflow lint path filter and branch cleanup tests")
     cleanup = read(".github/workflows/delete-merged-topic-branch.yml")
-    guards = ("push:\n    branches: [main]",
-        "github.event_name == 'push' || github.event_name == 'workflow_dispatch'",
+    require(cleanup, ("push:\\n    branches: [main]",
+        "workflow_dispatch", "contents: write", "pull-requests: read",
         "uses: actions/checkout@v5",
-        "if (branchName === 'main' || branch.protected || openHeads.has(branchName))",
-        "findSafeSquashMergePr", "isMergeCommitReachableFromMain",
-        "compareCommitsWithBasehead", "isFullyContainedInMain(comparison.data)",
-        "latestBranch.data.commit.sha !== branchSha", "await branchHasOpenPullRequest(branchName)",
-        "isMissingGitHubRef(error)", "shouldRetryGitHubRequest(error, attempt, 3)")
-    for guard in guards:
-        if guard not in cleanup:
-            fail(f"safe branch cleanup workflow is missing required guard: {guard}")
+        "python3 scripts/branch-cleanup-once.py --archive-only --apply"),
+        "Non-destructive branch archive workflow")
+    if any(item in cleanup for item in ("deleteRef", "--method DELETE", "gh api --method DELETE")):
+        fail("main-push branch workflow must archive refs only; deletion is project-end owner work")
+    archive_script = read("scripts/branch-cleanup-once.py")
+    require(archive_script, ("--archive-only", "archive/{name}", "git", "ls-remote",
+        "user.name=GitHub Actions", "user.email=github-actions[bot]"),
+        "Annotated archive-only branch script")
+    archive_block = archive_script.split("if args.archive_only:", 1)[1].split(
+        "if run([\\"git\\", \\"merge-base\\",", 1)[0]
+    if "DELETE" in archive_block or "gh api" in archive_block or "continue" not in archive_block:
+        fail("archive-only mode must retain refs and continue before the final deletion path")
     if any(item in cleanup for item in ("docs/SYNC_REPORT.md", "hasRecordedExactSha", "inventoryText")):
-        fail("safe branch cleanup must not depend on a committed branch/SHA inventory")
+        fail("branch archive workflow must not depend on a committed branch/SHA inventory")
     print("OK: Fast Gate is lean; Heavy validation covers release/schedule/manual; exact-SHA gates and path-filtered checks are enforced.")
 
 if __name__ == "__main__":
