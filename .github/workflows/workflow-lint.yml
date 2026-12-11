@@ -6,6 +6,8 @@ on:
       - '.github/workflows/**'
       - 'app/build.gradle'
       - 'scripts/validate-android-workflows.py'
+      - 'scripts/branch-cleanup-policy.cjs'
+      - 'scripts/branch-cleanup-policy.test.cjs'
       - 'scripts/check-docs-sync.py'
   push:
     branches: [main]
@@ -23,6 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
       - uses: actions/setup-go@v7
         with:
           go-version: '1.24'
@@ -32,4 +37,6 @@ jobs:
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: Validate Fast/Heavy and release-gate policy
         run: python3 scripts/validate-android-workflows.py
+      - name: Test safe branch cleanup policy
+        run: node --test scripts/branch-cleanup-policy.test.cjs
       - run: actionlint -color .github/workflows/*.yml
