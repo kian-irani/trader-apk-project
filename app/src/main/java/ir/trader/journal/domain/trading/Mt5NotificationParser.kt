@@ -29,6 +29,14 @@ data class Mt5NotificationEvent(
     val profit: Double?,
     val profitCurrency: String?,
     val postedAtEpochMillis: Long,
+    /** Order-entry price only when the source explicitly identifies a LIMIT order. */
+    val entryPrice: Double? = null,
+    /** Stop trigger price only when the source explicitly identifies a STOP order. */
+    val triggerPrice: Double? = null,
+    /** Reserved for an explicit execution-price field; the supported grammar has none. */
+    val executionPrice: Double? = null,
+    /** Price reported by a DEAL notification. */
+    val dealPrice: Double? = null,
 )
 
 object Mt5NotificationParser {
@@ -127,6 +135,12 @@ object Mt5NotificationParser {
         } else {
             null
         }
+        // The legacy "at" token is deliberately not assigned a universal meaning:
+        // LIMIT supplies an entry price, STOP supplies a trigger price, and STOP_LIMIT
+        // remains ambiguous because this grammar carries only one of its two prices.
+        val entryPrice = price.takeIf { eventKind == Mt5EventKind.ORDER && orderType == Mt5OrderType.LIMIT }
+        val triggerPrice = price.takeIf { eventKind == Mt5EventKind.ORDER && orderType == Mt5OrderType.STOP }
+        val dealPrice = price.takeIf { eventKind == Mt5EventKind.DEAL }
 
         return Mt5NotificationEvent(
             accountTicket = values["account"]?.value ?: return null,
@@ -143,6 +157,10 @@ object Mt5NotificationParser {
             profit = profitValue,
             profitCurrency = currency,
             postedAtEpochMillis = postedAtEpochMillis,
+            entryPrice = entryPrice,
+            triggerPrice = triggerPrice,
+            executionPrice = null,
+            dealPrice = dealPrice,
         )
     }
 
