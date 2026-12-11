@@ -107,13 +107,15 @@ def main() -> None:
         "github.event_name == 'push' || github.event_name == 'workflow_dispatch'",
         "uses: actions/checkout@v5",
         "if (branchName === 'main' || branch.protected || openHeads.has(branchName))",
-        "findSafeSquashMergePr", "hasRecordedExactSha", "isMergeCommitReachableFromMain",
+        "findSafeSquashMergePr", "isMergeCommitReachableFromMain",
         "compareCommitsWithBasehead", "isFullyContainedInMain(comparison.data)",
         "latestBranch.data.commit.sha !== branchSha", "await branchHasOpenPullRequest(branchName)",
         "if (error.status === 404)")
     for guard in guards:
         if guard not in cleanup:
             fail(f"safe branch cleanup workflow is missing required guard: {guard}")
+    if any(item in cleanup for item in ("docs/SYNC_REPORT.md", "hasRecordedExactSha", "inventoryText")):
+        fail("safe branch cleanup must not depend on a committed branch/SHA inventory")
     print("OK: Fast Gate is lean; Heavy validation covers release/schedule/manual; exact-SHA gates and path-filtered checks are enforced.")
 
 if __name__ == "__main__":
