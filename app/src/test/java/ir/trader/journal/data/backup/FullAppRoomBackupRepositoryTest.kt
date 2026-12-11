@@ -78,7 +78,9 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals(1, database.calendarEventDao().observeAll().first().size)
             assertEquals(1, database.financeTransactionDao().observeAll().first().size)
             assertEquals(2, database.mt5NotificationInboxDao().observeRecent(500).first().size)
-            assertEquals(1, database.mt5NotificationInboxDao().observeRecent(500).first().count { it.price == null })
+            val restoredInbox = database.mt5NotificationInboxDao().observeRecent(500).first()
+            assertEquals(1, restoredInbox.count { it.price == null })
+            assertEquals(2_000.0, restoredInbox.first { it.id == "inbox-1" }.dealPrice!!, 0.000001)
         } finally {
             database.close()
         }
@@ -141,6 +143,7 @@ class FullAppRoomBackupRepositoryTest {
                 postedAtEpochMillis = 100_000L,
                 capturedAtEpochMillis = 101_000L,
                 reviewState = "PENDING",
+                dealPrice = 2_000.0,
             ),
         )
         database.mt5NotificationInboxDao().insertIfNew(

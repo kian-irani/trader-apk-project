@@ -26,7 +26,7 @@ class FullAppBackupCodecTest {
         assertEquals(payload, decoded)
         assertNull(decoded.room.mt5InboxEvents.last().price)
         assertEquals(2_000.0, decoded.room.mt5InboxEvents.first().dealPrice!!, 0.000001)
-        assertTrue(encoded.contains("\"schemaVersion\":4"))
+        assertTrue(encoded.contains("\"schemaVersion\":5"))
         assertTrue(encoded.contains("\"mt5InboxEvents\""))
         assertTrue(encoded.contains("\"reminderLogs\""))
     }
@@ -51,7 +51,7 @@ class FullAppBackupCodecTest {
     fun legacyV4InboxBackupDecodesSemanticPricesAsNull() {
         val current = FullAppBackupCodec.encode(samplePayload())
         val legacy = current
-            .replace("\\\"schemaVersion\\\":5", "\\\"schemaVersion\\\":4")
+            .replace("\"schemaVersion\":5", "\"schemaVersion\":4")
             .replace(Regex(",\\\"(entryPrice|triggerPrice|executionPrice|dealPrice)\\\":[^,}]+"), "")
         val decoded = FullAppBackupCodec.decode(legacy)
         val deal = decoded.room.mt5InboxEvents.first()
@@ -76,7 +76,7 @@ class FullAppBackupCodecTest {
     fun decodesLegacyV1TradeRecordsWithUnknownAccountAndCurrencyAsNull() {
         val current = FullAppBackupCodec.encode(samplePayload())
         val legacy = current
-            .replace("\"schemaVersion\":4", "\"schemaVersion\":1")
+            .replace("\"schemaVersion\":5", "\"schemaVersion\":1")
             .replace(",\"accountAlias\":\"Monta Primary\"", "")
             .replace(",\"profitCurrencyCode\":\"USD\"", "")
             .replace(",\"mt5AccountTicket\":\"123456\"", "")
@@ -90,7 +90,7 @@ class FullAppBackupCodecTest {
     @Test
     fun rejectsUnsupportedSchemaAndMalformedPayload() {
         val payload = FullAppBackupCodec.encode(samplePayload())
-        val futureVersion = payload.replace("\"schemaVersion\":4", "\"schemaVersion\":99")
+        val futureVersion = payload.replace("\"schemaVersion\":5", "\"schemaVersion\":99")
 
         assertTrue(runCatching { FullAppBackupCodec.decode(futureVersion) }.isFailure)
         assertTrue(runCatching { FullAppBackupCodec.decode("{broken") }.isFailure)
