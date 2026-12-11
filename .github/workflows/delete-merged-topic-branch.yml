@@ -30,6 +30,8 @@ jobs:
           script: |
             const {
               findSafeSquashMergePr,
+              isMissingGitHubRef,
+              shouldRetryGitHubRequest,
               isFullyContainedInMain,
               isMergeCommitReachableFromMain,
             } = require('./scripts/branch-cleanup-policy.cjs');
@@ -74,8 +76,7 @@ jobs:
                 try {
                   return await operation();
                 } catch (error) {
-                  const transient = error.status === 429 || error.status >= 500;
-                  if (!transient || attempt === 3) {
+                  if (!shouldRetryGitHubRequest(error, attempt, 3)) {
                     core.warning(`${label} failed after ${attempt} attempt(s): ${error.message}`);
                     throw error;
                   }
@@ -98,7 +99,7 @@ jobs:
                     );
                     return isMergeCommitReachableFromMain(result.data);
                   } catch (error) {
-                    if (error.status === 404) {
+                    if (isMissingGitHubRef(error)) {
                       core.info(`Preserved: merge commit ${mergeSha} is not reachable/available from main.`);
                       return false;
                     }
@@ -160,7 +161,7 @@ jobs:
                     owner, repo, branch: branchName,
                   });
                 } catch (error) {
-                  if (error.status === 404) {
+                  if (isMissingGitHubRef(error)) {
                     core.info(`Skipped ${branchName}: ref disappeared before deletion; no deletion attempted.`);
                     continue;
                   }
@@ -190,7 +191,7 @@ jobs:
                   }),
                 );
               } catch (error) {
-                if (error.status === 404) {
+                if (isMissingGitHubRef(error)) {
                   core.info(`Skipping ${branchName}: branch disappeared during comparison; no deletion attempted.`);
                   continue;
                 }
@@ -213,7 +214,7 @@ jobs:
                   owner, repo, branch: branchName,
                 });
               } catch (error) {
-                if (error.status === 404) {
+                if (isMissingGitHubRef(error)) {
                   core.info(`Skipped ${branchName}: ref disappeared before deletion; no deletion attempted.`);
                   continue;
                 }
