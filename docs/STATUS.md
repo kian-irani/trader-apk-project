@@ -33,6 +33,7 @@
 - دو Screenshot مستقل گوشی، هشت اعلان MetaTrader 5/LiteFinance-MT5-Demo را نشان می‌دهند: Market Buy/Sell، Deal، دو Position Modified (تغییر مستقل SL و TP)، و Added/Canceled Sell Limit. login، ticket و مقادیر مالی تصویرها در repo ذخیره نمی‌شوند.
 
 ## وضعیت Native
+- MT5 semantic price parser: LIMIT→entryPrice, STOP→triggerPrice, DEAL→dealPrice; STOP_LIMIT/unknown remain null; executionPrice is not inferred. Inbox Room/Backup mapping and import guards are next.
 - MT5: NotificationListener، دو Gate رضایت، فیلتر منبع، parser محدود ORDER/DEAL، Room Inbox و import با تأیید کاربر موجودند.
 - MT5 gap: normalization و Market no-price در Room v8/Backup v4 پیاده شده‌اند؛ semantic price fields، based-on-order ticket، Position Modified، explicit zero/removal، matching قطعی و partial close هنوز بازند.
 - Planner: task، recurring item و checklist موجودند؛ template catalog و auto-generation/regeneration بازند.
