@@ -40,10 +40,10 @@
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. Step A: پس از Merge بازنشست‌سازی Legacy، **BRANCH-01.1** را اجرا کن؛ حذف bookkeeping تکراری SYNC_REPORT/SHA از cleanup workflow و docs-sync، بدون حذف حفاظت‌های fail-closed.
-2. Step A: سپس BRANCH-01.2 و BRANCH-01.4؛ رفتار cleanup خودکار و تست‌های main/protected/open-PR/tip-drift/404/network race را تثبیت کن. BRANCH-01.5 اجرای مالک‌محور و Needs-User است.
-3. Step A: DOC-03.1–03.7؛ schema/milestone parity، ساختار Plan، STATUS، docs-sync محلی، ثبت K–O و ADR پیشنهادی Q–U.
-4. بعد از Step A، Step B و Step C طبق ترتیب Manual؛ Step D فقط با درخواست مالک. K2 فقط در Release preparation؛ L5/N4/O5 و هر مجوز جدیدِ نیازمند تأیید مالک Needs-User.
+1. Step A / REPO-01.2b: پس از حذف وابستگی cleanup، `SYNC_REPORT.md` و `REPO_MAP.md` را همراه با اصلاح CODEOWNERS، REPO-SETTINGS و docs-sync به `docs/archive/` منتقل کن؛ محتوای تاریخی حفظ شود.
+2. Step A / DOC-03.1–03.7: schema/milestone parity، ساختار Plan، پاک‌سازی STATUS، local-only docs guard، ثبت K–O و ADR پیشنهادی Q–U را کامل کن.
+3. BRANCH-01.5 اجرای script آرشیو/حذف ۱۰۹ ref فقط با dry-run و تأیید مالک انجام می‌شود و Needs-User است؛ هیچ refی از طرف Agent حذف نمی‌شود.
+4. پس از Step A، Step B و Step C طبق ترتیب Manual؛ Step D فقط با درخواست مالک. K2 فقط در Release preparation؛ L5/N4/O5 و هر مجوز جدیدِ نیازمند تأیید مالک Needs-User.
 
 ## آخرین تغییر تحویل
 - راهنمای عملیاتی یگانه تثبیت شد؛ نسخه‌های قبلی Agent Operations و Master Project Instructions بدون تغییر محتوا آرشیو شدند و Delivery Skill به pointer تبدیل شد.
@@ -63,6 +63,8 @@
 | NATIVE-14 | Partial | WebView/JS و mirror از Runtime/APK حذف؛ سورس و ۱۰ suite Legacy در docs/archive/legacy-web حفظ شده‌اند و CI آن‌ها را اجرا می‌کند؛ Device QA باز است. |
 | NATIVE-15 | Blocked | RC/Preview تا عبور کیفیت و Device QA آماده اعلام نمی‌شود. |
 | UX-00…UX-07 | Partial | Design System، modules، onboarding، dashboard، trading، planner و accessibility پایه دارند؛ acceptance باز است. |
+
+- BRANCH-01.1/01.2/01.4: cleanup خودکار دیگر به SYNC_REPORT وابسته نیست؛ exact PR head، reachability، حفاظت شاخه‌ها و تست‌های 404/429/5xx در CI تثبیت شدند.
 
 ## Needs-User / مالک‌محور
 - Galaxy A53: MT5 grant/revoke/restart، Health Connect، SAF، alarms/Doze/reboot، RTL/TalkBack/font scale و install/upgrade.
