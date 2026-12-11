@@ -40,12 +40,13 @@
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. Step A / REPO-01.2b: پس از حذف وابستگی cleanup، `SYNC_REPORT.md` و `REPO_MAP.md` را همراه با اصلاح CODEOWNERS، REPO-SETTINGS و docs-sync به `docs/archive/` منتقل کن؛ محتوای تاریخی حفظ شود.
-2. Step A / DOC-03.1–03.7: schema/milestone parity، ساختار Plan، پاک‌سازی STATUS، local-only docs guard، ثبت K–O و ADR پیشنهادی Q–U را کامل کن.
-3. BRANCH-01.5 اجرای script آرشیو/حذف ۱۰۹ ref فقط با dry-run و تأیید مالک انجام می‌شود و Needs-User است؛ هیچ refی از طرف Agent حذف نمی‌شود.
-4. پس از Step A، Step B و Step C طبق ترتیب Manual؛ Step D فقط با درخواست مالک. K2 فقط در Release preparation؛ L5/N4/O5 و هر مجوز جدیدِ نیازمند تأیید مالک Needs-User.
+1. Step A: گزارش‌های موجودی قدیمی به archive منتقل شدند؛ پس از Merge این PR، REPO-01 را با اثبات نهایی NATIVE-14/Legacy ببند.
+2. PR باز تست پاک‌سازی شاخه باید BRANCH-01.2 و BRANCH-01.4 را با exact-head Fast Gate تثبیت کند؛ اجرای حذف refهای قدیمی همچنان مالک‌محور است.
+3. سپس DOC-03.1–03.7: schema/milestone parity، ساختار Plan، STATUS، docs-sync محلی، ثبت K–O و ADR پیشنهادی Q–U.
+4. بعد از Step A، Step B و Step C طبق Manual؛ Step D فقط با درخواست مالک. K2 فقط در Release preparation؛ L5/N4/O5 و هر مجوز جدیدِ نیازمند تأیید مالک Needs-User.
 
 ## آخرین تغییر تحویل
+- BRANCH-01.1/01.2/01.4: cleanup خودکار دیگر به SYNC_REPORT وابسته نیست؛ exact PR head، reachability و حفاظت شاخه‌ها حفظ شدند و تست‌های 404/429/5xx به Workflow lint افزوده شدند.
 - راهنمای عملیاتی یگانه تثبیت شد؛ نسخه‌های قبلی Agent Operations و Master Project Instructions بدون تغییر محتوا آرشیو شدند و Delivery Skill به pointer تبدیل شد.
 - WORKFLOW-02 ادغام شد: Fast Gate سبک و پایدار، Heavy validation زمان‌بندی‌شده/دستی/preview-tag، validator سیاست، path filters و exact-SHA release gates. Fast Gate روی main موفق شد؛ Heavy runtime و Device QA هنوز تأیید نشده‌اند.
 - SCOPE-02.6: ماتریس fixtureهای Legacy در Kotlin با هشت مثال synthetic، grammar variants و malformed cases تکمیل شد؛ رفتار unsupported عمداً import نمی‌شود. MT5-01.2: normalization امن Unicode/whitespace/case/decimal و multiline continuation افزوده شد؛ symbol suffix/prefix حفظ و grouped/ambiguous inputs رد می‌شوند. MT5-01.3: operation سفارش با alias لغو بریتانیایی و UNKNOWN/Pending پیاده شد؛ هیچ Orderی قابل import مستقیم نیست. MT5-01.4a: Limit/Stop/Stop Limit و Buy/Sell مستقل parse می‌شوند؛ Market بدون quote تا nullable price semantics Pending/unsupported می‌ماند.
@@ -63,8 +64,6 @@
 | NATIVE-14 | Partial | WebView/JS و mirror از Runtime/APK حذف؛ سورس و ۱۰ suite Legacy در docs/archive/legacy-web حفظ شده‌اند و CI آن‌ها را اجرا می‌کند؛ Device QA باز است. |
 | NATIVE-15 | Blocked | RC/Preview تا عبور کیفیت و Device QA آماده اعلام نمی‌شود. |
 | UX-00…UX-07 | Partial | Design System، modules، onboarding، dashboard، trading، planner و accessibility پایه دارند؛ acceptance باز است. |
-
-- BRANCH-01.1/01.2/01.4: cleanup خودکار دیگر به SYNC_REPORT وابسته نیست؛ exact PR head، reachability و حفاظت شاخه‌ها حفظ شدند و تست‌های 404/429/5xx به Workflow lint افزوده شدند.
 
 ## Needs-User / مالک‌محور
 - Galaxy A53: MT5 grant/revoke/restart، Health Connect، SAF، alarms/Doze/reboot، RTL/TalkBack/font scale و install/upgrade.
