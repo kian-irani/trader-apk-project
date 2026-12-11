@@ -131,8 +131,10 @@ def main() -> None:
         fail("legacy archive workflow must not delete branch refs")
     archive_script = read("scripts/branch-cleanup-once.py")
     require(archive_script, ("--archive-only", "archive/{name}", "git", "ls-remote",
-        "user.name=GitHub Actions", "user.email=github-actions[bot]"),
-        "Annotated archive-only branch script")
+        "user.name=GitHub Actions", "user.email=github-actions[bot]",
+        "KEEP merged legacy branch; archive tag missing or tip mismatch",
+        "remote_lines[-1] != sha"),
+        "Annotated archive-only and verified final cleanup script")
     archive_block = archive_script.split("if args.archive_only:", 1)[1].split(
         'if run(["git", "merge-base",', 1
     )[0]
