@@ -12,7 +12,7 @@
 ## Unreleased — MT5 semantic inbox persistence
 
 - Persisted nullable `entryPrice`, `triggerPrice`, `executionPrice` and `dealPrice` independently in the MT5 inbox and its domain projection/edit path; the legacy raw `price` remains separate.
-- Added Room migration 8→9 and full-app backup schema v5; older backup payloads decode with null semantic fields. Generated Room schema snapshot and exact-head CI validation are pending.
+- Added Room migration 8→9 and full-app backup schema v5; older backup payloads decode with null semantic fields. Generated Room v9 schema snapshot is committed from the KSP artifact; exact-head CI validation is pending.
 
 
 ## Unreleased — branch archive and project-end cleanup
