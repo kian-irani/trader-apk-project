@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Archive historical repository inventories
+
+- Moved the obsolete SYNC_REPORT and generated REPO_MAP snapshots under docs/archive; removed stale live SHA-ledger instructions and ownership/docs-sync exclusions. The historical snapshots remain available but are not current branch or CI evidence.
+
+
 ## Unreleased — MT5-01.18 profit numeric and currency compatibility
 
 - Match the Legacy profit grammar for correctly grouped space/comma thousands separators and positive, negative or zero amounts; reject malformed grouping and retain only valid ISO-4217 currency codes.

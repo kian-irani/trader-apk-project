@@ -156,7 +156,6 @@ if not os.environ.get("DOCS_SYNC_LOCAL_ONLY") and token and subprocess.run(["gh"
     docs = [
         path for path in tracked_docs
         if not path.startswith("docs/archive/")
-        and path not in {"docs/SYNC_REPORT.md", "docs/REPO_MAP.md"}
     ]
     corpus = "\n".join(CODE_FENCE.sub("", read(path)) for path in docs)
     pr_numbers = sorted(set(re.findall(r"\bPR\s*#(\d+)\b", corpus)), key=int)
