@@ -19,8 +19,9 @@ class Mt5NotificationImportRepository(
         val event = inbox.getPendingById(notificationId) ?: return@withTransaction null
         if (event.eventKind != "DEAL") return@withTransaction null
         if (!event.accountTicket.matches(Regex("[0-9]{1,32}"))) return@withTransaction null
+        val entryPrice = event.price ?: return@withTransaction null
         if (event.symbol.isBlank() || event.volume <= 0.0 || !event.volume.isFinite() ||
-            event.price <= 0.0 || !event.price.isFinite() || event.postedAtEpochMillis <= 0L
+            entryPrice <= 0.0 || !entryPrice.isFinite() || event.postedAtEpochMillis <= 0L
         ) return@withTransaction null
         if (event.side !in setOf("BUY", "SELL")) return@withTransaction null
 
@@ -31,7 +32,7 @@ class Mt5NotificationImportRepository(
                 id = tradeId,
                 symbol = event.symbol,
                 direction = event.side,
-                entryPrice = event.price,
+                entryPrice = entryPrice,
                 stopLoss = event.stopLoss,
                 takeProfit = event.takeProfit,
                 exitPrice = null,
@@ -73,7 +74,8 @@ class Mt5NotificationImportRepository(
                 return@withTransaction false
             }
             if (!trade.symbol.equals(event.symbol, ignoreCase = true)) return@withTransaction false
-            if (event.price <= 0.0 || !event.price.isFinite()) return@withTransaction false
+            val exitPrice = event.price ?: return@withTransaction false
+            if (exitPrice <= 0.0 || !exitPrice.isFinite()) return@withTransaction false
             if (!event.volume.isFinite() || event.volume <= 0.0) return@withTransaction false
             val openVolume = trade.volume ?: return@withTransaction false
             if (!openVolume.isFinite() || openVolume <= 0.0) return@withTransaction false
@@ -100,7 +102,7 @@ class Mt5NotificationImportRepository(
             ).joinToString("\n")
             tradeDao.upsert(
                 trade.copy(
-                    exitPrice = event.price,
+                    exitPrice = exitPrice,
                     closedAtEpochMillis = event.postedAtEpochMillis,
                     profitLoss = if (currencyCompatible) event.profit ?: trade.profitLoss else trade.profitLoss,
                     profitCurrencyCode = trade.profitCurrencyCode ?: event.profitCurrency,

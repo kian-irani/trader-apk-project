@@ -6,6 +6,9 @@
 ## 0. وضعیت اجرایی جاری
 
 - [ ] **P1 — MT5 engine**: parser operation/type، related ticket، Position Modified، matching قطعی، replay و SL/TP history.
+  - [x] **MT5-01.4b — Market marker**: `at market` به `MARKET` نگاشت می‌شود؛ `price=null` در inbox ذخیره می‌شود؛ هیچ صفر/قیمت ساختگی تولید نمی‌شود.
+  - [x] **MT5-01.5a — nullable Market price**: Room v8 با Migration 7→8 قیمت‌های قبلی را حفظ می‌کند؛ Backup v4 قیمت Nullable را round-trip می‌کند؛ تست migration و restore اضافه شد.
+  - [ ] **MT5-01.5b — semantic price fields**: entry/trigger/execution/deal price را در parser، inbox و import مستقل کن؛ فیلد مبهم `price` منبع تصمیم مالی باقی نماند.
 - [ ] **P2 — automatic planner**: قالب‌های versioned، generator قطعی، Preview، conflict resolution و regeneration امن.
 - [ ] **P3 — Welcome/Settings**: wizard قابل Resume، preview برنامه اولیه و Settings با منبع حقیقت واحد.
 - [ ] **P4 — UI/UX and QA**: یکپارچگی screenها، RTL/LTR، font scale، TalkBack، state matrix و Debug APK.
@@ -98,8 +101,9 @@
 - [x] **MT5-01.3 — order operation parser**: Added/Modified/Canceled/Cancelled/Expired به enum مستقل نگاشت شدند؛ operation غایب یا ناشناخته UNKNOWN می‌شود و event سفارش فقط Pending باقی می‌ماند. Deal با operation prefix رد می‌شود.
 - [ ] **MT5-01.4 — order type parser**: Market/Limit/Stop/Stop Limit و Buy/Sell را جداگانه استخراج کن؛ type و side مستقل باشند.
   - [x] **MT5-01.4a — pending type grammar**: Limit/Stop/Stop Limit و side مستقل parse می‌شوند؛ چهار نوع token و هر دو سمت در fixture پوشش دارند.
-  - [ ] **MT5-01.4b — Market marker**: `at market` بدون قیمت عددی فعلاً وارد parser/Room نمی‌شود؛ پس از nullable price semantics در MT5-01.5 به‌صورت MARKET با price=null به Pending اضافه شود؛ هرگز 0 یا قیمت ساختگی نساز.
-- [ ] **MT5-01.5 — price semantics**: entry price، trigger price، execution price و deal price را جدا کن؛ برای Market بدون قیمت معتبر مقدار جعلی نساز.
+  - [x] **MT5-01.4b — Market marker**: `at market` به `MARKET` نگاشت می‌شود و با `price=null` در صف Pending باقی می‌ماند؛ هیچ قیمت ساختگی تولید نمی‌شود.
+- [x] **MT5-01.5a — nullable Market price**: Room v8 با Migration 7→8 قیمت‌های قبلی را حفظ می‌کند؛ Backup v4 قیمت Nullable را round-trip می‌کند.
+- [ ] **MT5-01.5b — semantic price fields**: entry/trigger/execution/deal price را در parser، inbox و import مستقل کن؛ فیلد مبهم `price` منبع تصمیم مالی باقی نماند.
 - [ ] **MT5-01.6 — ticket extraction**: order/deal/position ticket را مستقل نگاشت کن؛ ticket به String بماند تا overflow یا leading-zero از بین نرود.
 - [ ] **MT5-01.7 — account/server identity**: account alias، login حساس و server را جدا نگه دار؛ شناسه حساس در UI/log mask شود؛ matching فقط با identity معتبر انجام شود.
 - [ ] **MT5-01.8 — position-modified parser**: قالب old -> new را برای SL و TP جدا parse کن؛ تغییر هم‌زمان هر دو حد و تغییر یک حد با حفظ دیگری تست شود.

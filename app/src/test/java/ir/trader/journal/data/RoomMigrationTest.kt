@@ -48,7 +48,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val room = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7)
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8)
             .allowMainThreadQueries()
             .build()
         try {
@@ -72,7 +72,7 @@ class RoomMigrationTest {
                 assertTrue(cursor.isNull(1))
                 assertTrue(cursor.isNull(2))
             }
-            assertEquals(7, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(8, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
             val tables = migrated.query("SELECT name FROM sqlite_master WHERE type='table'").use { cursor ->
                 buildSet {
                     while (cursor.moveToNext()) add(cursor.getString(0))
@@ -89,7 +89,57 @@ class RoomMigrationTest {
         }
     }
 
+
+    @Test
+    fun migrationV7ToV8PreservesExistingInboxPriceAndAllowsNullMarketPrice() {
+        val context = RuntimeEnvironment.getApplication()
+        context.deleteDatabase(TEST_DATABASE_V7)
+        val legacy = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V7)
+            .allowMainThreadQueries()
+            .build()
+        val legacyDatabase = legacy.openHelper.writableDatabase
+        legacyDatabase.execSQL("DROP TABLE IF EXISTS mt5_notification_inbox")
+        legacyDatabase.execSQL("CREATE TABLE mt5_notification_inbox (id TEXT NOT NULL, deduplicationKey TEXT NOT NULL, accountTicket TEXT NOT NULL, eventKind TEXT NOT NULL, referenceTicket TEXT NOT NULL, side TEXT NOT NULL, volume REAL NOT NULL, symbol TEXT NOT NULL, price REAL NOT NULL, stopLoss REAL, takeProfit REAL, profit REAL, profitCurrency TEXT, postedAtEpochMillis INTEGER NOT NULL, capturedAtEpochMillis INTEGER NOT NULL, reviewState TEXT NOT NULL, PRIMARY KEY(id))")
+        legacyDatabase.execSQL("CREATE UNIQUE INDEX index_mt5_notification_inbox_deduplicationKey ON mt5_notification_inbox(deduplicationKey)")
+        legacyDatabase.execSQL("CREATE INDEX index_mt5_notification_inbox_postedAtEpochMillis ON mt5_notification_inbox(postedAtEpochMillis)")
+        legacyDatabase.execSQL("CREATE INDEX index_mt5_notification_inbox_reviewState ON mt5_notification_inbox(reviewState)")
+        legacyDatabase.execSQL("INSERT INTO mt5_notification_inbox (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) VALUES ('legacy-order', 'legacy-digest', '111111', 'ORDER', '900001', 'BUY', 0.02, 'BTCUSD', 43042.03, 43877.70, 41452.12, NULL, NULL, 100, 110, 'PENDING')")
+        legacyDatabase.execSQL("PRAGMA user_version = 7")
+        legacy.close()
+
+        val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V7)
+            .addMigrations(TraderDatabase.MIGRATION_7_8)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            val database = migrated.openHelper.writableDatabase
+            database.query("SELECT price FROM mt5_notification_inbox WHERE id='legacy-order'").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals(43042.03, cursor.getDouble(0), 0.000001)
+            }
+            var priceIsNullable = false
+            database.query("PRAGMA table_info(mt5_notification_inbox)").use { cursor ->
+                while (cursor.moveToNext()) {
+                    if (cursor.getString(1) == "price") priceIsNullable = cursor.getInt(3) == 0
+                }
+            }
+            assertTrue(priceIsNullable)
+            database.execSQL(
+                "INSERT INTO mt5_notification_inbox (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) VALUES ('market-order', 'market-digest', '111111', 'ORDER', '900002', 'SELL', 0.02, 'BTCUSD', NULL, NULL, NULL, NULL, NULL, 120, 130, 'PENDING')",
+            )
+            database.query("SELECT price FROM mt5_notification_inbox WHERE id='market-order'").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertTrue(cursor.isNull(0))
+            }
+        } finally {
+            migrated.close()
+            context.deleteDatabase(TEST_DATABASE_V7)
+        }
+    }
+
     private companion object {
-        const val TEST_DATABASE = "trader-migration-v1-v5"
+        const val TEST_DATABASE = "trader-migration-v1-v8"
+        const val TEST_DATABASE_V7 = "trader-migration-v7-v8"
     }
 }
+

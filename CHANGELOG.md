@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — MT5 Market order without an execution quote
+
+- Parse `at market` as a MARKET order with a null price; persist it in the reviewed Pending inbox without inventing a quote. Room schema v8 migration preserves prior rows, and full-app backup v4 round-trips nullable inbox prices.
+
+
 ## Unreleased — Archive historical repository inventories
 
 - Moved the obsolete SYNC_REPORT and generated REPO_MAP snapshots under docs/archive; removed stale live SHA-ledger instructions and ownership/docs-sync exclusions. The historical snapshots remain available but are not current branch or CI evidence.

@@ -16,7 +16,7 @@
 |---|---|---|
 | Android app runtime | Integrated | Kotlin/Compose؛ `NativeMainActivity` تنها launcher |
 | WebView / JavaScript Bridge | Removed from Android runtime | PR #156؛ هیچ توسعه جدیدی مجاز نیست |
-| Room / DataStore | Integrated | Room schema فعلی v7؛ Migration و snapshotهای تولیدشده |
+| Room / DataStore | Integrated | Room schema فعلی v8؛ Migration و snapshotهای تولیدشده |
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
 | Onboarding / Settings | Partial; completion planned | هسته راه‌اندازی، تنظیمات پایدار و Permission Center موجود است؛ Welcome چندمرحله‌ای، setup هدایت‌شده، Preview برنامه اولیه، resume و گروه‌بندی جامع Settings هنوز Planned است |
 | Module registry | Partial | Registry و جست‌وجوی Settings ادغام شده‌اند؛ تمام dependency/navigation/typed preference acceptance هنوز نیازمند بازبینی است |
@@ -52,7 +52,7 @@
 | Trading reports | Integrated; final QA open | گزارش‌های بسته‌شده، برد/باخت و P/L تفکیک‌شده بر اساس حساب/ارز |
 | Native MT5 NotificationListener | Implemented; physical lifecycle QA open | Android Notification Access + رضایت داخل برنامه؛ هر دو Gate لازم‌اند |
 | MT5 package filter | Implemented; real-device format QA open | فیلتر منبع MetaTrader و دفاع در مرز callback |
-| MT5 parser | Partial; input normalization integrated, event grammar expansion planned | ورودی Unicode/whitespace/case و decimal mark فارسی/عربی در حافظه normalize می‌شود؛ broker symbol prefix/suffix حفظ می‌شود؛ order operation با aliasهای Added/Modified/Canceled/Cancelled/Expired و UNKNOWN/Pending پشتیبانی می‌شود؛ Limit/Stop/Stop Limit و Buy/Sell مستقل parse می‌شوند؛ tail فقط DONE/SL/TP/PROFIT و metadata شناخته‌شده `based on order #ticket` را می‌پذیرد؛ profit با هزارگان معتبر فاصله/کاما و مقادیر مثبت/منفی/صفر parse می‌شود؛ currency فقط در صورت ISO-4217 معتبر نگه داشته می‌شود؛ grouping نامعتبر، suffix ناشناخته یا marker تکمیل تکراری رد می‌شود؛ Market بدون quote تا nullable price semantics پشتیبانی نمی‌شود؛ old/new SL/TP، null/zero و ticket identity هنوز در حال توسعه‌اند |
+| MT5 parser | Partial; input normalization integrated, event grammar expansion planned | ورودی Unicode/whitespace/case و decimal mark فارسی/عربی در حافظه normalize می‌شود؛ broker symbol prefix/suffix حفظ می‌شود؛ order operation با aliasهای Added/Modified/Canceled/Cancelled/Expired و UNKNOWN/Pending پشتیبانی می‌شود؛ Limit/Stop/Stop Limit و Buy/Sell مستقل parse می‌شوند؛ tail فقط DONE/SL/TP/PROFIT و metadata شناخته‌شده `based on order #ticket` را می‌پذیرد؛ profit با هزارگان معتبر فاصله/کاما و مقادیر مثبت/منفی/صفر parse می‌شود؛ currency فقط در صورت ISO-4217 معتبر نگه داشته می‌شود؛ grouping نامعتبر، suffix ناشناخته یا marker تکمیل تکراری رد می‌شود؛ Market بدون quote به‌صورت `price=null` در صف Pending ذخیره می‌شود؛ Migration 7→8 و Backup v4 این مقدار را حفظ می‌کنند؛ old/new SL/TP، null/zero و ticket identity هنوز در حال توسعه‌اند |
 | MT5 inbox | Integrated; device QA open | Room، dedupe، صف pending، review/edit/discard و تاریخچه محدود |
 | MT5 trade import | Integrated; user confirmation required | ثبت معامله باز یا خروج روی معامله انتخاب‌شده؛ رویداد مبهم خودکار وارد ژورنال نمی‌شود |
 | MT5 automatic matching and SL/TP lifecycle | Planned | Legacy از heuristic symbol/side/volume/old SL/TP استفاده می‌کرد و close ticket قطعی نداشت؛ Native باید ticket/account/server را دقیق تطبیق دهد، Initial/Current را جدا نگه دارد و تغییر را پس از Review کاربر اعمال کند |
@@ -79,7 +79,7 @@
 
 | فاز | وضعیت | قابلیت‌ها / محدودیت |
 |---|---|---|
-| WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Planned — first in execution order | Fast/Heavy CI split، repository tidy، one-time branch archive و docs drift guards؛ هنوز اجرا نشده |
+| WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Partial | WORKFLOW-02 و archive گزارش‌های REPO-01 ادغام شده‌اند؛ cleanup policy/tests پیاده‌سازی شده و حذف قدیمی refها Needs-User است؛ DOC-03 docs-sync drift closure هنوز باز است |
 | K — Quality closure | Planned | schema/docs-sync، گزارش‌های دقیق، backup resilience، Jalali/Persian digits؛ K2 فقط Heavy release suite؛ K5 مالک‌محور |
 | L — Professional journal | Planned | Playbook، psychology، statistics v2، saved filters/export و Persian local search؛ هر Room change با migration و backup compatibility |
 | M — Risk / Prop-firm | Planned | هشدارهای محلی، پروفایل دستی، sizing فقط با metadata معتبر و multi-account local |

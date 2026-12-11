@@ -19,7 +19,7 @@ class LegacyMt5NotificationFixtureTest {
         val side: Mt5TradeSide,
         val volume: Double,
         val symbol: String,
-        val price: Double,
+        val price: Double?,
         val stopLoss: Double? = null,
         val takeProfit: Double? = null,
         val profit: Double? = null,
@@ -52,9 +52,15 @@ class LegacyMt5NotificationFixtureTest {
         // Eight screenshot examples: these are synthetic rewrites, not copied notification text.
         fixture("visual market buy", "added-market-buy",
             "added order #900001 buy 0.02 BTCUSD at market sl: 43877.70 tp: 41452.12",
+            Expected(Mt5EventKind.ORDER, "900001", Mt5TradeSide.BUY, 0.02, "BTCUSD", null,
+                stopLoss = 43877.70, takeProfit = 41452.12,
+                orderOperation = Mt5OrderOperation.ADDED, orderType = Mt5OrderType.MARKET),
             screenshotExample = 1),
         fixture("visual market sell", "added-market-sell",
             "added order #900002 sell 0.02 BTCUSD at market sl: 43900.00 tp: 41000.00",
+            Expected(Mt5EventKind.ORDER, "900002", Mt5TradeSide.SELL, 0.02, "BTCUSD", null,
+                stopLoss = 43900.00, takeProfit = 41000.00,
+                orderOperation = Mt5OrderOperation.ADDED, orderType = Mt5OrderType.MARKET),
             screenshotExample = 2),
         fixture("visual deal entry", "deal-entry",
             "deal #910001 sell 0.02 BTCUSD at 42808.53 done, based on order #900001",
@@ -84,15 +90,23 @@ class LegacyMt5NotificationFixtureTest {
                 orderOperation = Mt5OrderOperation.CANCELED, orderType = Mt5OrderType.LIMIT),
             screenshotExample = 8),
 
-        // Market-price variants remain pending until nullable price semantics; typed pending-order fixtures assert side/type independently.
+        // Market-price variants assert MARKET classification and a null quote without inventing execution data.
         fixture("added market operation", "operation-added",
-            "added order #900010 buy 0.10 XAUUSD at market"),
+            "added order #900010 buy 0.10 XAUUSD at market",
+            Expected(Mt5EventKind.ORDER, "900010", Mt5TradeSide.BUY, 0.10, "XAUUSD", null,
+                orderOperation = Mt5OrderOperation.ADDED, orderType = Mt5OrderType.MARKET)),
         fixture("modified market operation", "operation-modified",
-            "modified order #900011 sell 0.10 XAUUSD at market"),
+            "modified order #900011 sell 0.10 XAUUSD at market",
+            Expected(Mt5EventKind.ORDER, "900011", Mt5TradeSide.SELL, 0.10, "XAUUSD", null,
+                orderOperation = Mt5OrderOperation.MODIFIED, orderType = Mt5OrderType.MARKET)),
         fixture("canceled market operation", "operation-canceled",
-            "canceled order #900012 buy 0.10 XAUUSD at market"),
+            "canceled order #900012 buy 0.10 XAUUSD at market",
+            Expected(Mt5EventKind.ORDER, "900012", Mt5TradeSide.BUY, 0.10, "XAUUSD", null,
+                orderOperation = Mt5OrderOperation.CANCELED, orderType = Mt5OrderType.MARKET)),
         fixture("British canceled spelling", "operation-cancelled",
-            "cancelled order #900013 buy 0.10 XAUUSD at market"),
+            "cancelled order #900013 buy 0.10 XAUUSD at market",
+            Expected(Mt5EventKind.ORDER, "900013", Mt5TradeSide.BUY, 0.10, "XAUUSD", null,
+                orderOperation = Mt5OrderOperation.CANCELED, orderType = Mt5OrderType.MARKET)),
         fixture("expired pending operation", "operation-expired",
             "expired order #900014 sell stop 0.10 XAUUSD at 2650.00",
             Expected(Mt5EventKind.ORDER, "900014", Mt5TradeSide.SELL, 0.10, "XAUUSD", 2650.00,
@@ -234,6 +248,8 @@ class LegacyMt5NotificationFixtureTest {
 
         assertEquals(
             setOf(
+                "added-market-buy",
+                "added-market-sell",
                 "deal-entry",
                 "deal-exit-negative-profit",
                 "added-sell-limit",
@@ -243,8 +259,6 @@ class LegacyMt5NotificationFixtureTest {
         )
         assertEquals(
             setOf(
-                "added-market-buy",
-                "added-market-sell",
                 "position-modified-sl",
                 "position-modified-tp",
             ),
@@ -277,7 +291,8 @@ class LegacyMt5NotificationFixtureTest {
                 assertEquals(fixture.name, expected.side, parsed.side)
                 assertEquals(fixture.name, expected.volume, parsed.volume, 0.000001)
                 assertEquals(fixture.name, expected.symbol, parsed.symbol)
-                assertEquals(fixture.name, expected.price, parsed.price, 0.000001)
+                if (expected.price == null) assertNull(fixture.name, parsed.price)
+                else assertEquals(fixture.name, expected.price, parsed.price!!, 0.000001)
                 assertEquals(fixture.name, expected.stopLoss, parsed.stopLoss)
                 assertEquals(fixture.name, expected.takeProfit, parsed.takeProfit)
                 assertEquals(fixture.name, expected.profit, parsed.profit)
