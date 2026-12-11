@@ -2,7 +2,7 @@
 
 ## Unreleased — strict MT5 notification tail grammar
 
-- Reject unrecognized trailing text and duplicate completion markers while preserving supported DONE/SL/TP/PROFIT fields in either order; no partial-prefix acceptance.
+- Reject unrecognized trailing text and duplicate completion markers while preserving supported DONE/SL/TP/PROFIT fields in either order and the known `based on order #ticket` relationship suffix; no partial-prefix acceptance.
 
 ## Unreleased — NATIVE-14 legacy archive retirement
 
