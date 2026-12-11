@@ -40,7 +40,7 @@ object Mt5NotificationParser {
     private val tp = Regex("""(?:^|\s)tp:\s*(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
     private val profit = Regex("""(?:^|\s)profit:\s*(-?\d+(?:\.\d+)?)(?:\s+([A-Za-z]{3})(?![A-Za-z]))?""", RegexOption.IGNORE_CASE)
     private val validTail = Regex(
-        """^(?!.*\bDONE\b.*\bDONE\b)(?:\s*(?:DONE|SL:\s*-?\d+(?:\.\d+)?|TP:\s*-?\d+(?:\.\d+)?|PROFIT:\s*-?\d+(?:\.\d+)?(?:\s+(?!DONE\b)[A-Z]{3})?))*\s*$""",
+        """^(?!.*\bDONE\b.*\bDONE\b)(?:\s*(?:DONE|SL:\s*-?\d+(?:\.\d+)?|TP:\s*-?\d+(?:\.\d+)?|PROFIT:\s*-?\d+(?:\.\d+)?(?:\s+(?!DONE\b)[A-Z]{3})?|BASED ON ORDER #\d+)(?:\s*,?\s*(?:DONE|SL:\s*-?\d+(?:\.\d+)?|TP:\s*-?\d+(?:\.\d+)?|PROFIT:\s*-?\d+(?:\.\d+)?(?:\s+(?!DONE\b)[A-Z]{3})?|BASED ON ORDER #\d+))*)?\s*$""",
     )
 
     fun parse(text: String, postedAtEpochMillis: Long): Mt5NotificationEvent? {
