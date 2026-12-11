@@ -9,7 +9,7 @@ data class Mt5PendingNotification(
     val side: Mt5TradeSide,
     val volume: Double,
     val symbol: String,
-    val price: Double,
+    val price: Double?,
     val stopLoss: Double?,
     val takeProfit: Double?,
     val profit: Double?,
