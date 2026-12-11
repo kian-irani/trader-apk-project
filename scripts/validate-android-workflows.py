@@ -106,7 +106,7 @@ def main() -> None:
              "actions/setup-node@v7", "node --test scripts/branch-cleanup-policy.test.cjs", "actionlint"),
             "Workflow lint path filter and branch cleanup tests")
     cleanup = read(".github/workflows/delete-merged-topic-branch.yml")
-    require(cleanup, ("push:\\n    branches: [main]",
+    require(cleanup, ("push:\n    branches: [main]",
         "workflow_dispatch", "contents: write", "pull-requests: read",
         "uses: actions/checkout@v5",
         "python3 scripts/branch-cleanup-once.py --archive-only --apply"),
