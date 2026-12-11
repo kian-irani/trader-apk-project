@@ -118,11 +118,14 @@ test('legacy ancestry path fails closed unless comparison is fully contained', (
   assert.equal(isFullyContainedInMain(null), false);
 });
 
-test('main branch workflow archives tags and never deletes branch refs', () => {
-  const workflow = fs.readFileSync('.github/workflows/delete-merged-topic-branch.yml', 'utf8');
+test('legacy branch archive workflow tags without deleting; topic cleanup remains guarded', () => {
+  const archiveWorkflow = fs.readFileSync('.github/workflows/archive-legacy-branches.yml', 'utf8');
+  const cleanupWorkflow = fs.readFileSync('.github/workflows/delete-merged-topic-branch.yml', 'utf8');
   const script = fs.readFileSync('scripts/branch-cleanup-once.py', 'utf8');
-  assert.match(workflow, /python3 scripts\/branch-cleanup-once\.py --archive-only --apply/);
-  assert.doesNotMatch(workflow, /deleteRef|--method DELETE/);
+  assert.match(archiveWorkflow, /python3 scripts\/branch-cleanup-once\.py --archive-only --apply/);
+  assert.doesNotMatch(archiveWorkflow, /deleteRef|--method DELETE/);
+  assert.match(cleanupWorkflow, /findSafeSquashMergePr/);
+  assert.match(cleanupWorkflow, /github\.rest\.git\.deleteRef/);
   assert.match(script, /--archive-only/);
   assert.match(script, /user\.name=GitHub Actions/);
   assert.match(script, /user\.email=github-actions\[bot\]@users\.noreply\.github\.com/);
