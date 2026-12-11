@@ -181,7 +181,7 @@ class Mt5NotificationInboxRepositoryTest {
 
             val saved = repository.observeRecent().first().single()
             assertEquals("EURUSD", saved.symbol)
-            assertEquals(1.0800, saved.price, 0.000001)
+            assertEquals(1.0800, saved.price!!, 0.000001)
             assertEquals(3.5, saved.profit!!, 0.000001)
             assertEquals("EUR", saved.profitCurrency)
             assertTrue(saved.reviewed)
@@ -303,7 +303,7 @@ class Mt5NotificationInboxRepositoryTest {
             val unchanged = repository.observePending().first().single()
             assertEquals("993", unchanged.referenceTicket)
             assertEquals("XAUUSD", unchanged.symbol)
-            assertEquals(2650.50, unchanged.price, 0.000001)
+            assertEquals(2650.50, unchanged.price!!, 0.000001)
             assertEquals(2640.00, unchanged.stopLoss!!, 0.000001)
             assertEquals(2670.00, unchanged.takeProfit!!, 0.000001)
             assertFalse(unchanged.reviewed)
