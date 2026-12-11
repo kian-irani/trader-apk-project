@@ -112,7 +112,7 @@
 - [ ] **MT5-01.15 — Deal semantics**: Deal entry با profit غایب، close با profit مثبت/منفی، close با profit صفر و پیام دارای based-on-order ticket را جدا تست کن؛ وجود profit صفر را با نبود profit یکی نگیر.
 - [ ] **MT5-01.16 — Position Modified fixtures**: old/new SL و TP را در حالت تغییر هر دو، فقط SL، فقط TP، حفظ یک حد و صفر صریح تست کن.
 - [x] **MT5-01.17 — parser strictness**: پیام ناقص، suffix اضافه، چندخطی، duplicate field، عدد نامعتبر، symbol suffix و فاصله‌های متفاوت تست شدند؛ tail فقط tokenهای DONE/SL/TP/PROFIT و metadata شناخته‌شده `based on order #ticket` را می‌پذیرد؛ suffix ناشناخته، متن اضافه یا marker تکمیل تکراری رد می‌شود.
-- [x] **MT5-01.18 — numeric/currency compatibility**: profit مثبت/منفی/صفر و هزارگان با فاصله/کاما مطابق Legacy fixture parse می‌شود؛ grouping نامعتبر رد می‌شود؛ کد ارز فقط در صورت ISO-4217 معتبر ذخیره می‌شود و کد ناشناخته/چهارحرفی به‌صورت currency=null باقی می‌ماند.
+- [ ] **MT5-01.18 — numeric/currency compatibility**: کد و تست‌ها برای profit مثبت/منفی/صفر و هزارگان با فاصله/کاما مطابق Legacy fixture آماده شده‌اند؛ grouping نامعتبر رد می‌شود؛ فقط کد ارز ISO-4217 ذخیره می‌شود. پس از Fast Gate سبز Done شود.
 - [ ] **MT5-02.1 — typed event model**: event typeهای مستقل OrderAdded/Modified/Canceled/Expired، DealExecuted و PositionModified تعریف کن؛ parser مستقیماً Room/Journal را تغییر ندهد.
 - [ ] **MT5-02.2 — parse diagnostics**: reason code برای UnsupportedFormat/MissingTicket/ConflictingFields/InvalidNumber بساز؛ فقط فیلد ساختاریافته و digest ذخیره شود.
 - [ ] **MT5-02.3 — parser unit matrix**: هر event type در حالت کامل، ناقص، چندخطی، case متفاوت، عدد نامعتبر و متن اضافی تست شود.
