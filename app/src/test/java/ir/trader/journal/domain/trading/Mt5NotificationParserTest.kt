@@ -178,6 +178,28 @@ class Mt5NotificationParserTest {
         assertNull(Mt5NotificationParser.parse("$base tp: unknown", 1_800_000_000_000L))
     }
 
+
+    @Test
+    fun acceptsKnownOrderReferenceMetadataButRejectsUnknownTrailingMetadata() {
+        val entry = Mt5NotificationParser.parse(
+            "'123456': deal #900413 buy 0.10 XAUUSD at 2650.50 done, based on order #900410",
+            1_800_000_000_000L,
+        )!!
+        val exit = Mt5NotificationParser.parse(
+            "'123456': deal #900414 sell 0.10 XAUUSD at 2660.50 done, profit: 10.00 USD, based on order #900410",
+            1_800_000_000_000L,
+        )!!
+        assertEquals(Mt5EventKind.DEAL, entry.eventKind)
+        assertEquals(10.00, exit.profit!!, 0.000001)
+        assertEquals("USD", exit.profitCurrency)
+        assertNull(
+            Mt5NotificationParser.parse(
+                "'123456': deal #900415 sell 0.10 XAUUSD at 2660.50 done, from terminal #900410",
+                1_800_000_000_000L,
+            ),
+        )
+    }
+
     @Test
     fun acceptsOnlyRecognizedOptionalTailFieldsInDifferentOrders() {
         val first = Mt5NotificationParser.parse(
