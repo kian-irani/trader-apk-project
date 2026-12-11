@@ -110,7 +110,7 @@ def main() -> None:
         "findSafeSquashMergePr", "isMergeCommitReachableFromMain",
         "compareCommitsWithBasehead", "isFullyContainedInMain(comparison.data)",
         "latestBranch.data.commit.sha !== branchSha", "await branchHasOpenPullRequest(branchName)",
-        "if (error.status === 404)")
+        "isMissingGitHubRef(error)", "shouldRetryGitHubRequest(error, attempt, 3)")
     for guard in guards:
         if guard not in cleanup:
             fail(f"safe branch cleanup workflow is missing required guard: {guard}")
