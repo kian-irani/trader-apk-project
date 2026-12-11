@@ -27,5 +27,5 @@
 ## ممیزی مخزن
 
 - [REPO_REFERENCE_SCAN.md](REPO_REFERENCE_SCAN.md) — نقشه ارجاعات و تصمیم‌های ایمن برای archive.
-- SYNC_REPORT.md و REPO_MAP.md هنوز در docs/ باقی مانده‌اند؛ ابتدا BRANCH-01.1 باید وابستگی‌های آن‌ها را حذف کند.
+- [SYNC_REPORT.md](SYNC_REPORT.md) و [REPO_MAP.md](REPO_MAP.md) — snapshotهای تاریخی موجودی مخزن؛ برای وضعیت یا تصمیم حذف فعلی استفاده نشوند.
 - گزارش‌های قدیمی را با main، Actions یا STATUS جاری اشتباه نگیرید.
