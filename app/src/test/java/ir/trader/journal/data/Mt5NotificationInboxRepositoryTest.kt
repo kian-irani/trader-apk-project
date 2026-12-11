@@ -178,6 +178,7 @@ class Mt5NotificationInboxRepositoryTest {
             val corrected = original.copy(
                 symbol = "eurusd",
                 price = 1.0800,
+                dealPrice = 1.0800,
                 stopLoss = 1.0700,
                 takeProfit = 1.0900,
                 profit = 3.5,
@@ -190,6 +191,7 @@ class Mt5NotificationInboxRepositoryTest {
             val saved = repository.observeRecent().first().single()
             assertEquals("EURUSD", saved.symbol)
             assertEquals(1.0800, saved.price!!, 0.000001)
+            assertEquals(1.0800, saved.dealPrice!!, 0.000001)
             assertEquals(3.5, saved.profit!!, 0.000001)
             assertEquals("EUR", saved.profitCurrency)
             assertTrue(saved.reviewed)

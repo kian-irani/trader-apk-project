@@ -35,7 +35,7 @@
 ## وضعیت Native
 - MT5 semantic price: parser و Inbox persistence به فیلدهای Nullable entry/trigger/execution/deal متصل شده‌اند؛ Migration 8→9 و Backup v5 افزوده شده‌اند؛ snapshot تولیدی و CI دقیق PR جاری pending است؛ import guard مرحله بعد است.
 - MT5: NotificationListener، دو Gate رضایت، فیلتر منبع، parser محدود ORDER/DEAL، Room Inbox و import با تأیید کاربر موجودند.
-- MT5 gap: normalization و Market no-price در Room v8/Backup v4 پیاده شده‌اند؛ semantic price fields، based-on-order ticket، Position Modified، explicit zero/removal، matching قطعی و partial close هنوز بازند.
+- MT5 gap: Market no-price در Room v8/Backup v4 حفظ شده و semantic price fields اکنون در Room v9/Backup v5 پایدارند؛ import guard، based-on-order ticket، Position Modified، explicit zero/removal، matching قطعی و partial close هنوز بازند.
 - Planner: task، recurring item و checklist موجودند؛ template catalog و auto-generation/regeneration بازند.
 - Onboarding/Settings: هسته و Permission Center وجود دارند؛ Welcome معرفی‌محور و wizard قابل Resume کامل نیستند.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
