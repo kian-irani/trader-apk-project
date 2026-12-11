@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — MT5-01.18 profit numeric and currency compatibility
+
+- Match the Legacy profit grammar for correctly grouped space/comma thousands separators and positive, negative or zero amounts; reject malformed grouping and retain only valid ISO-4217 currency codes.
+
 ## Unreleased — strict MT5 notification tail grammar
 
 - Reject unrecognized trailing text and duplicate completion markers while preserving supported DONE/SL/TP/PROFIT fields in either order and the known `based on order #ticket` relationship suffix; no partial-prefix acceptance.
