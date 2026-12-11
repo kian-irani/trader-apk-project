@@ -37,6 +37,12 @@ jobs:
             } = require('./scripts/branch-cleanup-policy.cjs');
             const { owner, repo } = context.repo;
             const ownerRepo = `${owner}/${repo}`;
+            const legacyCandidates = new Set(
+              require('fs').readFileSync('docs/archive/branch-cleanup-candidates.txt', 'utf8')
+                .split(/\r?\n/)
+                .map(name => name.trim())
+                .filter(name => name && !name.startsWith('#'))
+            );
 
             if (context.eventName === 'workflow_dispatch' && context.ref !== 'refs/heads/main') {
               core.setFailed('Manual cleanup must run from the canonical main branch.');
@@ -127,9 +133,10 @@ jobs:
               const branchName = branch.name;
               const branchSha = branch.commit?.sha;
 
-              if (branchName === 'main' || branch.protected || openHeads.has(branchName)) {
+              if (branchName === 'main' || branch.protected || openHeads.has(branchName)
+                  || legacyCandidates.has(branchName)) {
                 preserved++;
-                core.info(`Preserved protected/main/open-PR branch: ${branchName}`);
+                core.info(`Preserved protected/main/open-PR/legacy branch: ${branchName}`);
                 continue;
               }
 

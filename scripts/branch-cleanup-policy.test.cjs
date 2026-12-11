@@ -2,6 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 
 const {
   findSafeSquashMergePr,
@@ -115,4 +116,19 @@ test('legacy ancestry path fails closed unless comparison is fully contained', (
   assert.equal(isFullyContainedInMain({ ahead_by: 0, files: [{ filename: 'README.md' }] }), false);
   assert.equal(isFullyContainedInMain({ ahead_by: 0, files: null }), false);
   assert.equal(isFullyContainedInMain(null), false);
+});
+
+test('legacy branch archive workflow tags without deleting; topic cleanup remains guarded', () => {
+  const archiveWorkflow = fs.readFileSync('.github/workflows/archive-legacy-branches.yml', 'utf8');
+  const cleanupWorkflow = fs.readFileSync('.github/workflows/delete-merged-topic-branch.yml', 'utf8');
+  const script = fs.readFileSync('scripts/branch-cleanup-once.py', 'utf8');
+  assert.match(archiveWorkflow, /python3 scripts\/branch-cleanup-once\.py --archive-only --apply/);
+  assert.doesNotMatch(archiveWorkflow, /deleteRef|--method DELETE/);
+  assert.match(cleanupWorkflow, /findSafeSquashMergePr/);
+  assert.match(cleanupWorkflow, /legacyCandidates\.has\(branchName\)/);
+  assert.match(cleanupWorkflow, /github\.rest\.git\.deleteRef/);
+  assert.match(script, /--archive-only/);
+  assert.match(script, /user\.name=GitHub Actions/);
+  assert.match(script, /user\.email=github-actions\[bot\]@users\.noreply\.github\.com/);
+  assert.match(script, /KEEP merged legacy branch; archive tag missing or tip mismatch/);
 });

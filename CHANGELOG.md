@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — branch archive and project-end cleanup
+
+- A separate main-push workflow now creates annotated `archive/<branch>` tags for eligible legacy snapshot tips without deleting those refs; legacy branch deletion is deferred until project completion, while verified merged topic branches retain their normal cleanup workflow.
+
 ## Unreleased — MT5 Market order without an execution quote
 
 - Parse `at market` as a MARKET order with a null price; persist it in the reviewed Pending inbox without inventing a quote. Room schema v8 migration preserves prior rows, and full-app backup v4 round-trips nullable inbox prices.

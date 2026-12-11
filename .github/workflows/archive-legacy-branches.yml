@@ -1,0 +1,30 @@
+name: Archive legacy branch tips
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: archive-legacy-branch-tips
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  archive:
+    name: Tag legacy branch tips without deleting refs
+    if: >-
+      github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main and archived candidate manifest
+        uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Create annotated archive tags and retain legacy branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/branch-cleanup-once.py --archive-only --apply

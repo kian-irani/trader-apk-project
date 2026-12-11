@@ -109,16 +109,37 @@ def main() -> None:
     guards = ("push:\n    branches: [main]",
         "github.event_name == 'push' || github.event_name == 'workflow_dispatch'",
         "uses: actions/checkout@v5",
-        "if (branchName === 'main' || branch.protected || openHeads.has(branchName))",
+        "if (branchName === 'main' || branch.protected || openHeads.has(branchName)",
+        "legacyCandidates.has(branchName)",
+        "docs/archive/branch-cleanup-candidates.txt",
         "findSafeSquashMergePr", "isMergeCommitReachableFromMain",
         "compareCommitsWithBasehead", "isFullyContainedInMain(comparison.data)",
         "latestBranch.data.commit.sha !== branchSha", "await branchHasOpenPullRequest(branchName)",
         "isMissingGitHubRef(error)", "shouldRetryGitHubRequest(error, attempt, 3)")
     for guard in guards:
         if guard not in cleanup:
-            fail(f"safe branch cleanup workflow is missing required guard: {guard}")
+            fail(f"safe topic branch cleanup is missing required guard: {guard}")
     if any(item in cleanup for item in ("docs/SYNC_REPORT.md", "hasRecordedExactSha", "inventoryText")):
-        fail("safe branch cleanup must not depend on a committed branch/SHA inventory")
+        fail("safe topic branch cleanup must not depend on a committed branch/SHA inventory")
+    archive_workflow = read(".github/workflows/archive-legacy-branches.yml")
+    require(archive_workflow, ("push:\n    branches: [main]",
+        "workflow_dispatch", "contents: write", "pull-requests: read",
+        "uses: actions/checkout@v5",
+        "python3 scripts/branch-cleanup-once.py --archive-only --apply"),
+        "Non-destructive legacy branch archive workflow")
+    if any(item in archive_workflow for item in ("deleteRef", "--method DELETE", "gh api --method DELETE")):
+        fail("legacy archive workflow must not delete branch refs")
+    archive_script = read("scripts/branch-cleanup-once.py")
+    require(archive_script, ("--archive-only", "archive/{name}", "git", "ls-remote",
+        "user.name=GitHub Actions", "user.email=github-actions[bot]",
+        "KEEP merged legacy branch; archive tag missing or tip mismatch",
+        "remote_lines[-1] != sha"),
+        "Annotated archive-only and verified final cleanup script")
+    archive_block = archive_script.split("if args.archive_only:", 1)[1].split(
+        'if run(["git", "merge-base",', 1
+    )[0]
+    if "DELETE" in archive_block or "gh api" in archive_block or "continue" not in archive_block:
+        fail("archive-only mode must retain legacy refs and continue before final deletion")
     print("OK: Fast Gate is lean; Heavy validation covers release/schedule/manual; exact-SHA gates and path-filtered checks are enforced.")
 
 if __name__ == "__main__":

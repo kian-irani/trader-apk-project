@@ -69,6 +69,6 @@
 ## Needs-User / مالک‌محور
 - Galaxy A53: MT5 grant/revoke/restart، Health Connect، SAF، alarms/Doze/reboot، RTL/TalkBack/font scale و install/upgrade.
 - Main ruleset: مالک باید فقط `Android Debug + Room schema` را Required Check کند؛ Heavy checks هرگز برای PR required نشوند. تنظیم Ruleset از طریق connector قابل‌تغییر نیست. grouped Dependabot updates ماهانه بررسی شود.
-- BRANCH-01: اسکریپت fail-closed و فهرست snapshot‌شدهٔ ۱۰۹ شاخه در PR آماده شده‌اند؛ حذف واقعی refها هنوز اجرا نشده و باید مالک پس از مشاهدهٔ dry-run، فرمان `python3 scripts/branch-cleanup-once.py --apply` را با GitHub CLI احراز‌شده اجرا کند. شاخه‌های واگرا پیش از حذف در Tag آرشیو می‌شوند.
+- BRANCH-01: workflow مستقل `archive-legacy-branches.yml` روی push به `main` برای شاخه‌های واجد شرایط در snapshot قدیمی annotated tag در `archive/<branch>` می‌سازد و legacy refs را نگه می‌دارد؛ `main`، protected و open-PR heads حفظ می‌شوند. حذف خودکار شاخه‌های topic ادغام‌شده خارج از manifest قدیمی دست‌نخورده است؛ manifest با guard صریح از حذف خودکار مستثنا شده است. حذف legacy branches فقط پایان پروژه و با اجرای dry-run سپس `python3 scripts/branch-cleanup-once.py --apply` توسط مالک انجام می‌شود؛ connector امکان حذف Git refs ندارد و این مرحله Needs-User است.
 - اجرای فوری Heavy validation از طریق workflow_dispatch در صورت نیاز با مالک است؛ اجرای هفتگی نیز پیکربندی شده است.
 - Production signing، Play Store و Release/RC approval مالک‌محورند؛ Debug APK unsigned، Device QA یا آمادگی انتشار را ثابت نمی‌کند.

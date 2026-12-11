@@ -19,7 +19,8 @@ def gh_json(endpoint):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--apply", action="store_true", help="archive diverged tips and delete approved refs")
+    ap.add_argument("--apply", action="store_true", help="write archive tags and, in normal mode, delete approved refs")
+    ap.add_argument("--archive-only", action="store_true", help="archive every eligible candidate tip and retain all branches")
     args = ap.parse_args()
     run(["gh", "auth", "status"])
     run(["git", "remote", "get-url", "origin"])
@@ -38,7 +39,8 @@ def main():
     open_raw = run(["gh", "api", "--paginate", f"repos/{REPO}/pulls?state=open&per_page=100",
                     "--jq", f'.[] | select(.head.repo.full_name == "{REPO}") | .head.ref']).stdout
     open_heads = set(open_raw.splitlines())
-    print(f"main={main_sha}; candidates={len(candidates)}; open_pr_heads={len(open_heads)}; mode={'APPLY' if args.apply else 'DRY-RUN'}")
+    mode = ("ARCHIVE-ONLY " if args.archive_only else "") + ("APPLY" if args.apply else "DRY-RUN")
+    print(f"main={main_sha}; candidates={len(candidates)}; open_pr_heads={len(open_heads)}; mode={mode}")
     for name in candidates:
         if name == "main" or name in open_heads:
             print(f"KEEP protected/open-PR: {name}"); continue
@@ -56,9 +58,40 @@ def main():
         fetched_tip = run(["git", "rev-parse", f"refs/remotes/origin/{name}"]).stdout.strip()
         if fetched_tip != sha:
             print(f"KEEP changed-tip race: {name}; rerun with a fresh snapshot"); continue
+        if args.archive_only:
+            tag = f"archive/{name}"
+            remote = run(["git", "ls-remote", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}"]).stdout
+            remote_lines = [line.split()[0] for line in remote.splitlines() if line.strip()]
+            if remote_lines and (len(remote_lines) != 2 or remote_lines[-1] != sha or remote_lines[0] == remote_lines[-1]):
+                print(f"KEEP tag collision/non-annotated archive tag: {name}"); continue
+            if remote_lines:
+                print(f"ALREADY ARCHIVED: {name} -> {tag} ({sha})")
+            else:
+                print(f"{'ARCHIVE' if args.apply else 'WOULD ARCHIVE'} and KEEP branch: {name} -> {tag} ({sha})")
+            if args.apply and not remote_lines:
+                local_tag = run(["git", "rev-parse", "--verify", f"refs/tags/{tag}^{{}}"], check=False)
+                if local_tag.returncode == 0:
+                    if local_tag.stdout.strip() != sha:
+                        print(f"KEEP local tag collision: {name}"); continue
+                    tag_object = run(["git", "cat-file", "-t", f"refs/tags/{tag}"]).stdout.strip()
+                    if tag_object != "tag":
+                        print(f"KEEP local tag is not annotated: {name}"); continue
+                else:
+                    run(["git", "-c", "user.name=GitHub Actions", "-c", "user.email=github-actions[bot]@users.noreply.github.com", "tag", "-a", tag, sha, "-m", f"Archived branch {name} before project-end cleanup"])
+                run(["git", "push", "origin", f"refs/tags/{tag}"])
+                verify = run(["git", "ls-remote", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}"]).stdout
+                verified_lines = [line.split()[0] for line in verify.splitlines() if line.strip()]
+                if len(verified_lines) != 2 or verified_lines[-1] != sha or verified_lines[0] == verified_lines[-1]:
+                    raise RuntimeError(f"annotated archive tag verification failed; branch retained: {name}")
+            continue
         if run(["git", "merge-base", "--is-ancestor", f"refs/remotes/origin/{name}",
                 "refs/remotes/origin/main"], check=False).returncode == 0:
-            print(f"{'DELETE' if args.apply else 'WOULD DELETE'} merged: {name} ({sha})")
+            tag = f"archive/{name}"
+            remote = run(["git", "ls-remote", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}"]).stdout
+            remote_lines = [line.split()[0] for line in remote.splitlines() if line.strip()]
+            if len(remote_lines) != 2 or remote_lines[-1] != sha or remote_lines[0] == remote_lines[-1]:
+                print(f"KEEP merged legacy branch; archive tag missing or tip mismatch: {name}"); continue
+            print(f"{'DELETE' if args.apply else 'WOULD DELETE'} merged and archived: {name} ({sha})")
             if args.apply:
                 run(["gh", "api", "--method", "DELETE",
                      f"repos/{REPO}/git/refs/heads/{quote(name, safe='')}"])
@@ -81,7 +114,7 @@ def main():
                     if tag_object != "tag":
                         print(f"KEEP local tag is not annotated: {name}"); continue
                 else:
-                    run(["git", "tag", "-a", tag, sha, "-m", f"Archived branch {name} before one-time cleanup"])
+                    run(["git", "-c", "user.name=GitHub Actions", "-c", "user.email=github-actions[bot]@users.noreply.github.com", "tag", "-a", tag, sha, "-m", f"Archived branch {name} before one-time cleanup"])
                 run(["git", "push", "origin", f"refs/tags/{tag}"])
                 verify = run(["git", "ls-remote", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}"]).stdout
                 verified_lines = [line.split()[0] for line in verify.splitlines() if line.strip()]
