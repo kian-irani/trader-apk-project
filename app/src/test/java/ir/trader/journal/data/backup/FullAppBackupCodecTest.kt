@@ -25,6 +25,7 @@ class FullAppBackupCodecTest {
 
         assertEquals(payload, decoded)
         assertNull(decoded.room.mt5InboxEvents.last().price)
+        assertEquals(2_000.0, decoded.room.mt5InboxEvents.first().dealPrice!!, 0.000001)
         assertTrue(encoded.contains("\"schemaVersion\":4"))
         assertTrue(encoded.contains("\"mt5InboxEvents\""))
         assertTrue(encoded.contains("\"reminderLogs\""))
@@ -102,6 +103,7 @@ class FullAppBackupCodecTest {
                 Mt5NotificationInboxEntity(
                     "inbox-1", "digest-1", "123456", "DEAL", "987", "BUY", 0.1, "XAUUSD", 2_000.0,
                     1_990.0, 2_020.0, 1.5, "USD", 100L, 101L, "PENDING",
+                    entryPrice = null, triggerPrice = null, executionPrice = null, dealPrice = 2_000.0,
                 ),
                 Mt5NotificationInboxEntity(
                     "inbox-market", "digest-market", "123456", "ORDER", "988", "BUY", 0.02, "BTCUSD", null,
