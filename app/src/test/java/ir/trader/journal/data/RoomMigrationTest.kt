@@ -97,16 +97,22 @@ class RoomMigrationTest {
         val legacy = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V7)
             .allowMainThreadQueries()
             .build()
-        try {
-            val database = legacy.openHelper.writableDatabase
-            database.execSQL("DROP TABLE IF EXISTS mt5_notification_inbox")
-            database.execSQL("CREATE TABLE mt5_notification_inbox (id TEXT NOT NULL, deduplicationKey TEXT NOT NULL, accountTicket TEXT NOT NULL, eventKind TEXT NOT NULL, referenceTicket TEXT NOT NULL, side TEXT NOT NULL, volume REAL NOT NULL, symbol TEXT NOT NULL, price REAL NOT NULL, stopLoss REAL, takeProfit REAL, profit REAL, profitCurrency TEXT, postedAtEpochMillis INTEGER NOT NULL, capturedAtEpochMillis INTEGER NOT NULL, reviewState TEXT NOT NULL, PRIMARY KEY(id))")
-            database.execSQL("CREATE UNIQUE INDEX index_mt5_notification_inbox_deduplicationKey ON mt5_notification_inbox(deduplicationKey)")
-            database.execSQL("CREATE INDEX index_mt5_notification_inbox_postedAtEpochMillis ON mt5_notification_inbox(postedAtEpochMillis)")
-            database.execSQL("CREATE INDEX index_mt5_notification_inbox_reviewState ON mt5_notification_inbox(reviewState)")
-            database.execSQL("INSERT INTO mt5_notification_inbox (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) VALUES ('legacy-order', 'legacy-digest', '111111', 'ORDER', '900001', 'BUY', 0.02, 'BTCUSD', 43042.03, 43877.70, 41452.12, NULL, NULL, 100, 110, 'PENDING')")
+        val legacyDatabase = legacy.openHelper.writableDatabase
+        legacyDatabase.execSQL("DROP TABLE IF EXISTS mt5_notification_inbox")
+        legacyDatabase.execSQL("CREATE TABLE mt5_notification_inbox (id TEXT NOT NULL, deduplicationKey TEXT NOT NULL, accountTicket TEXT NOT NULL, eventKind TEXT NOT NULL, referenceTicket TEXT NOT NULL, side TEXT NOT NULL, volume REAL NOT NULL, symbol TEXT NOT NULL, price REAL NOT NULL, stopLoss REAL, takeProfit REAL, profit REAL, profitCurrency TEXT, postedAtEpochMillis INTEGER NOT NULL, capturedAtEpochMillis INTEGER NOT NULL, reviewState TEXT NOT NULL, PRIMARY KEY(id))")
+        legacyDatabase.execSQL("CREATE UNIQUE INDEX index_mt5_notification_inbox_deduplicationKey ON mt5_notification_inbox(deduplicationKey)")
+        legacyDatabase.execSQL("CREATE INDEX index_mt5_notification_inbox_postedAtEpochMillis ON mt5_notification_inbox(postedAtEpochMillis)")
+        legacyDatabase.execSQL("CREATE INDEX index_mt5_notification_inbox_reviewState ON mt5_notification_inbox(reviewState)")
+        legacyDatabase.execSQL("INSERT INTO mt5_notification_inbox (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) VALUES ('legacy-order', 'legacy-digest', '111111', 'ORDER', '900001', 'BUY', 0.02, 'BTCUSD', 43042.03, 43877.70, 41452.12, NULL, NULL, 100, 110, 'PENDING')")
+        legacyDatabase.execSQL("PRAGMA user_version = 7")
+        legacy.close()
 
-            TraderDatabase.MIGRATION_7_8.migrate(database)
+        val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V7)
+            .addMigrations(TraderDatabase.MIGRATION_7_8)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            val database = migrated.openHelper.writableDatabase
             database.query("SELECT price FROM mt5_notification_inbox WHERE id='legacy-order'").use { cursor ->
                 assertTrue(cursor.moveToFirst())
                 assertEquals(43042.03, cursor.getDouble(0), 0.000001)
@@ -126,7 +132,7 @@ class RoomMigrationTest {
                 assertTrue(cursor.isNull(0))
             }
         } finally {
-            legacy.close()
+            migrated.close()
             context.deleteDatabase(TEST_DATABASE_V7)
         }
     }
