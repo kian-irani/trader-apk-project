@@ -2,12 +2,6 @@ package ir.trader.journal.data
 
 import android.database.sqlite.SQLiteDatabase
 import androidx.room.Room
-import androidx.room.Database
-import androidx.room.Entity
-import androidx.room.Index
-import androidx.room.PrimaryKey
-import androidx.room.Dao
-import androidx.room.Insert
 import ir.trader.journal.data.local.TraderDatabase
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -100,32 +94,18 @@ class RoomMigrationTest {
     fun migrationV7ToV8PreservesExistingInboxPriceAndAllowsNullMarketPrice() {
         val context = RuntimeEnvironment.getApplication()
         context.deleteDatabase(TEST_DATABASE_V7)
-        val legacy = Room.databaseBuilder(context, Mt5V7MigrationTestDatabase::class.java, TEST_DATABASE_V7)
+        val legacy = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V7)
             .allowMainThreadQueries()
             .build()
         try {
-            legacy.inboxDao().insert(
-                Mt5V7InboxEntity(
-                    id = "legacy-order",
-                    deduplicationKey = "legacy-digest",
-                    accountTicket = "111111",
-                    eventKind = "ORDER",
-                    referenceTicket = "900001",
-                    side = "BUY",
-                    volume = 0.02,
-                    symbol = "BTCUSD",
-                    price = 43042.03,
-                    stopLoss = 43877.70,
-                    takeProfit = 41452.12,
-                    profit = null,
-                    profitCurrency = null,
-                    postedAtEpochMillis = 100L,
-                    capturedAtEpochMillis = 110L,
-                    reviewState = "PENDING",
-                ),
-            )
-
             val database = legacy.openHelper.writableDatabase
+            database.execSQL("DROP TABLE IF EXISTS mt5_notification_inbox")
+            database.execSQL("CREATE TABLE mt5_notification_inbox (id TEXT NOT NULL, deduplicationKey TEXT NOT NULL, accountTicket TEXT NOT NULL, eventKind TEXT NOT NULL, referenceTicket TEXT NOT NULL, side TEXT NOT NULL, volume REAL NOT NULL, symbol TEXT NOT NULL, price REAL NOT NULL, stopLoss REAL, takeProfit REAL, profit REAL, profitCurrency TEXT, postedAtEpochMillis INTEGER NOT NULL, capturedAtEpochMillis INTEGER NOT NULL, reviewState TEXT NOT NULL, PRIMARY KEY(id))")
+            database.execSQL("CREATE UNIQUE INDEX index_mt5_notification_inbox_deduplicationKey ON mt5_notification_inbox(deduplicationKey)")
+            database.execSQL("CREATE INDEX index_mt5_notification_inbox_postedAtEpochMillis ON mt5_notification_inbox(postedAtEpochMillis)")
+            database.execSQL("CREATE INDEX index_mt5_notification_inbox_reviewState ON mt5_notification_inbox(reviewState)")
+            database.execSQL("INSERT INTO mt5_notification_inbox (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) VALUES ('legacy-order', 'legacy-digest', '111111', 'ORDER', '900001', 'BUY', 0.02, 'BTCUSD', 43042.03, 43877.70, 41452.12, NULL, NULL, 100, 110, 'PENDING')")
+
             TraderDatabase.MIGRATION_7_8.migrate(database)
             database.query("SELECT price FROM mt5_notification_inbox WHERE id='legacy-order'").use { cursor ->
                 assertTrue(cursor.moveToFirst())
@@ -157,40 +137,3 @@ class RoomMigrationTest {
     }
 }
 
-@Entity(
-    tableName = "mt5_notification_inbox",
-    indices = [
-        Index(value = ["deduplicationKey"], unique = true),
-        Index(value = ["postedAtEpochMillis"]),
-        Index(value = ["reviewState"]),
-    ],
-)
-data class Mt5V7InboxEntity(
-    @PrimaryKey val id: String,
-    val deduplicationKey: String,
-    val accountTicket: String,
-    val eventKind: String,
-    val referenceTicket: String,
-    val side: String,
-    val volume: Double,
-    val symbol: String,
-    val price: Double,
-    val stopLoss: Double?,
-    val takeProfit: Double?,
-    val profit: Double?,
-    val profitCurrency: String?,
-    val postedAtEpochMillis: Long,
-    val capturedAtEpochMillis: Long,
-    val reviewState: String,
-)
-
-@Dao
-interface Mt5V7InboxDao {
-    @Insert
-    fun insert(event: Mt5V7InboxEntity)
-}
-
-@Database(entities = [Mt5V7InboxEntity::class], version = 7, exportSchema = false)
-abstract class Mt5V7MigrationTestDatabase : androidx.room.RoomDatabase() {
-    abstract fun inboxDao(): Mt5V7InboxDao
-}
