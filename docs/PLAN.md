@@ -111,7 +111,7 @@
 - [ ] **MT5-01.14 — Modified Order semantics**: old/new price و SL/TP سفارش را جدا parse کن؛ تغییر سفارش معلق را به‌اشتباه Position Modified تلقی نکن.
 - [ ] **MT5-01.15 — Deal semantics**: Deal entry با profit غایب، close با profit مثبت/منفی، close با profit صفر و پیام دارای based-on-order ticket را جدا تست کن؛ وجود profit صفر را با نبود profit یکی نگیر.
 - [ ] **MT5-01.16 — Position Modified fixtures**: old/new SL و TP را در حالت تغییر هر دو، فقط SL، فقط TP، حفظ یک حد و صفر صریح تست کن.
-- [x] **MT5-01.17 — parser strictness**: پیام ناقص، suffix اضافه، چندخطی، duplicate field، عدد نامعتبر، symbol suffix و فاصله‌های متفاوت تست شدند؛ tail فقط tokenهای DONE/SL/TP/PROFIT را می‌پذیرد و متن اضافه یا marker تکراری رد می‌شود.
+- [x] **MT5-01.17 — parser strictness**: پیام ناقص، suffix اضافه، چندخطی، duplicate field، عدد نامعتبر، symbol suffix و فاصله‌های متفاوت تست شدند؛ tail فقط tokenهای DONE/SL/TP/PROFIT و metadata شناخته‌شده `based on order #ticket` را می‌پذیرد؛ suffix ناشناخته، متن اضافه یا marker تکمیل تکراری رد می‌شود.
 - [ ] **MT5-01.18 — numeric/currency compatibility**: profit منفی/صفر، currency معتبر/نامعتبر و جداکننده هزارگان مطابق fixture را تست کن؛ قالب ناشناخته به Pending برود، نه parse حدسی.
 - [ ] **MT5-02.1 — typed event model**: event typeهای مستقل OrderAdded/Modified/Canceled/Expired، DealExecuted و PositionModified تعریف کن؛ parser مستقیماً Room/Journal را تغییر ندهد.
 - [ ] **MT5-02.2 — parse diagnostics**: reason code برای UnsupportedFormat/MissingTicket/ConflictingFields/InvalidNumber بساز؛ فقط فیلد ساختاریافته و digest ذخیره شود.
