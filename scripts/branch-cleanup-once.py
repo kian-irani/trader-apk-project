@@ -86,7 +86,12 @@ def main():
             continue
         if run(["git", "merge-base", "--is-ancestor", f"refs/remotes/origin/{name}",
                 "refs/remotes/origin/main"], check=False).returncode == 0:
-            print(f"{'DELETE' if args.apply else 'WOULD DELETE'} merged: {name} ({sha})")
+            tag = f"archive/{name}"
+            remote = run(["git", "ls-remote", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}"]).stdout
+            remote_lines = [line.split()[0] for line in remote.splitlines() if line.strip()]
+            if len(remote_lines) != 2 or remote_lines[-1] != sha or remote_lines[0] == remote_lines[-1]:
+                print(f"KEEP merged legacy branch; archive tag missing or tip mismatch: {name}"); continue
+            print(f"{'DELETE' if args.apply else 'WOULD DELETE'} merged and archived: {name} ({sha})")
             if args.apply:
                 run(["gh", "api", "--method", "DELETE",
                      f"repos/{REPO}/git/refs/heads/{quote(name, safe='')}"])
