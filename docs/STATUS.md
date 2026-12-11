@@ -64,7 +64,7 @@
 | NATIVE-15 | Blocked | RC/Preview تا عبور کیفیت و Device QA آماده اعلام نمی‌شود. |
 | UX-00…UX-07 | Partial | Design System، modules، onboarding، dashboard، trading، planner و accessibility پایه دارند؛ acceptance باز است. |
 
-- BRANCH-01.1/01.2/01.4: cleanup خودکار دیگر به SYNC_REPORT وابسته نیست؛ exact PR head، reachability، حفاظت شاخه‌ها و تست‌های 404/429/5xx در CI تثبیت شدند.
+- BRANCH-01.1/01.2/01.4: cleanup خودکار دیگر به SYNC_REPORT وابسته نیست؛ exact PR head، reachability و حفاظت شاخه‌ها حفظ شدند و تست‌های 404/429/5xx به Workflow lint افزوده شدند.
 
 ## Needs-User / مالک‌محور
 - Galaxy A53: MT5 grant/revoke/restart، Health Connect، SAF، alarms/Doze/reboot، RTL/TalkBack/font scale و install/upgrade.
