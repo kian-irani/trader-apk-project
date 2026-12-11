@@ -2,7 +2,7 @@
 
 ## Unreleased — branch archive and project-end cleanup
 
-- A main-push workflow creates annotated `archive/<branch>` tags for preserved branch snapshots without deleting those refs. Seven remaining refs outside the original snapshot were added to the archive list; deletion of preserved branches is deferred until project completion.
+- A main-push workflow creates annotated `archive/<branch>` tags for preserved branch snapshots without deleting those refs. Seven remaining refs outside the original snapshot and this follow-up branch are included in the archive list; deletion of preserved branches is deferred until project completion.
 
 ## Unreleased — MT5 Market order without an execution quote
 
