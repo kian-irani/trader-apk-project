@@ -9,6 +9,12 @@
   - [x] **MT5-01.4b — Market marker**: `at market` به `MARKET` نگاشت می‌شود؛ `price=null` در inbox ذخیره می‌شود؛ هیچ صفر/قیمت ساختگی تولید نمی‌شود.
   - [x] **MT5-01.5a — nullable Market price**: Room v8 با Migration 7→8 قیمت‌های قبلی را حفظ می‌کند؛ Backup v4 قیمت Nullable را round-trip می‌کند؛ تست migration و restore اضافه شد.
   - [ ] **MT5-01.5b — semantic price fields**: entry/trigger/execution/deal price را در parser، inbox و import مستقل کن؛ فیلد مبهم `price` منبع تصمیم مالی باقی نماند.
+  - [x] **MT5-01.5b.1 — parser/domain mapping**: LIMIT→entryPrice، STOP→triggerPrice و DEAL→dealPrice؛ STOP_LIMIT و UNKNOWN بدون انتساب حدسی؛ executionPrice تا marker صریح null.
+  - [ ] **MT5-01.5b.2 — inbox persistence**: Room/projection/edit/Backup semantic fields با Migration، schema snapshot، preservation و restore.
+  - [ ] **MT5-01.5b.3 — import guard**: استفاده از semantic field مناسب؛ منع استفاده مالی از legacy price مبهم.
+    - [x] **MT5-01.5b.1 — parser/domain mapping**: فقط LIMIT به `entryPrice`، فقط STOP به `triggerPrice` و DEAL به `dealPrice` نگاشت می‌شود؛ STOP_LIMIT و order type ناشناخته بدون معنای حدسی می‌مانند؛ `executionPrice` تا وجود marker صریح null است.
+    - [ ] **MT5-01.5b.2 — inbox persistence**: فیلدهای semantic را در Room، projection، edit/review و Backup مستقل ذخیره کن؛ Migration، snapshot، data-preservation و Backup version/restore اجباری است.
+    - [ ] **MT5-01.5b.3 — import guard**: open/close import فقط از فیلد semantic متناسب با نوع رویداد استفاده کند؛ داده legacy مبهم و event بدون deal price هرگز به entry/exit مالی تبدیل نشود.
 - [ ] **P2 — automatic planner**: قالب‌های versioned، generator قطعی، Preview، conflict resolution و regeneration امن.
 - [ ] **P3 — Welcome/Settings**: wizard قابل Resume، preview برنامه اولیه و Settings با منبع حقیقت واحد.
 - [ ] **P4 — UI/UX and QA**: یکپارچگی screenها، RTL/LTR، font scale، TalkBack، state matrix و Debug APK.
