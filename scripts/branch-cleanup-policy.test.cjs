@@ -125,6 +125,7 @@ test('legacy branch archive workflow tags without deleting; topic cleanup remain
   assert.match(archiveWorkflow, /python3 scripts\/branch-cleanup-once\.py --archive-only --apply/);
   assert.doesNotMatch(archiveWorkflow, /deleteRef|--method DELETE/);
   assert.match(cleanupWorkflow, /findSafeSquashMergePr/);
+  assert.match(cleanupWorkflow, /legacyCandidates\.has\(branchName\)/);
   assert.match(cleanupWorkflow, /github\.rest\.git\.deleteRef/);
   assert.match(script, /--archive-only/);
   assert.match(script, /user\.name=GitHub Actions/);
