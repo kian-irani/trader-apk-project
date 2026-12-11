@@ -111,6 +111,8 @@
   - [ ] **MT5-01.5b.2 — inbox persistence [BLOCKED]**: PR #328 فیلدهای معنایی، Migration 8→9، Backup v5 و snapshot تولیدی را آماده کرد؛ CI پس از سه چرخهٔ اصلاح هنوز در دو تست Migration و تست سازگاری Backup شکست دارد. تا رفع علت و سبزشدن exact-head، ادغام ممنوع است.
   - [ ] **MT5-01.5b.3 — import guard [BLOCKED by .2]**: پس از ادغام persistence، ورود فقط با entryPrice و خروج فقط با dealPrice معتبر؛ legacy price صرفاً نمایشی؛ null/unknown/STOP_LIMIT بدون import؛ تست duplicate، chronology و user review.
 - [ ] **MT5-01.6 — ticket extraction**: order/deal/position ticket را مستقل نگاشت کن؛ ticket به String بماند تا overflow یا leading-zero از بین نرود.
+  - [x] **MT5-01.6a — order/deal ticket identity**: ticket سربرگ بر اساس نوع رویداد به `orderTicket` یا `dealTicket` نگاشت می‌شود؛ `based on order #ticket` فقط به‌عنوان `relatedOrderTicket` صریح استخراج می‌شود؛ مقدار String، صفرهای ابتدایی و ارقام بلند حفظ می‌شوند؛ metadata تکراری رد می‌شود.
+  - [ ] **MT5-01.6b — position ticket**: فقط پس از تعریف grammar رویداد Position Modified در MT5-01.8، `positionTicket` مستقل استخراج شود؛ تا آن زمان هیچ order/deal ticket به‌عنوان position ticket تفسیر نشود.
 - [ ] **MT5-01.7 — account/server identity**: account alias، login حساس و server را جدا نگه دار؛ شناسه حساس در UI/log mask شود؛ matching فقط با identity معتبر انجام شود.
 - [ ] **MT5-01.8 — position-modified parser**: قالب old -> new را برای SL و TP جدا parse کن؛ تغییر هم‌زمان هر دو حد و تغییر یک حد با حفظ دیگری تست شود.
 - [ ] **MT5-01.9 — null/zero semantics**: سه حالت Unspecified، Set(value) و Remove(0 صریح) را مدل کن؛ فیلد غایب در پیام به‌اشتباه صفر تلقی نشود.
