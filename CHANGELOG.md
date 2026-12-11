@@ -2,7 +2,7 @@
 
 ## Unreleased — branch archive and project-end cleanup
 
-- The main-push branch workflow now creates annotated `archive/<branch>` tags for eligible snapshot tips without deleting branch refs; legacy branch deletion is deferred until project completion and remains owner-run.
+- A separate main-push workflow now creates annotated `archive/<branch>` tags for eligible legacy snapshot tips without deleting those refs; legacy branch deletion is deferred until project completion, while verified merged topic branches retain their normal cleanup workflow.
 
 ## Unreleased — MT5 Market order without an execution quote
 
