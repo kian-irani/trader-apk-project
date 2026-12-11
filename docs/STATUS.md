@@ -40,10 +40,10 @@
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. Step A: پس از Merge بازنشست‌سازی Legacy، **BRANCH-01.1** را اجرا کن؛ حذف bookkeeping تکراری SYNC_REPORT/SHA از cleanup workflow و docs-sync، بدون حذف حفاظت‌های fail-closed.
-2. Step A: سپس BRANCH-01.2 و BRANCH-01.4؛ رفتار cleanup خودکار و تست‌های main/protected/open-PR/tip-drift/404/network race را تثبیت کن. BRANCH-01.5 اجرای مالک‌محور و Needs-User است.
-3. Step A: DOC-03.1–03.7؛ schema/milestone parity، ساختار Plan، STATUS، docs-sync محلی، ثبت K–O و ADR پیشنهادی Q–U.
-4. بعد از Step A، Step B و Step C طبق ترتیب Manual؛ Step D فقط با درخواست مالک. K2 فقط در Release preparation؛ L5/N4/O5 و هر مجوز جدیدِ نیازمند تأیید مالک Needs-User.
+1. Step A: گزارش‌های موجودی قدیمی به archive منتقل شدند؛ پس از Merge این PR، REPO-01 را با اثبات نهایی NATIVE-14/Legacy ببند.
+2. PR باز تست پاک‌سازی شاخه باید BRANCH-01.2 و BRANCH-01.4 را با exact-head Fast Gate تثبیت کند؛ اجرای حذف refهای قدیمی همچنان مالک‌محور است.
+3. سپس DOC-03.1–03.7: schema/milestone parity، ساختار Plan، STATUS، docs-sync محلی، ثبت K–O و ADR پیشنهادی Q–U.
+4. بعد از Step A، Step B و Step C طبق Manual؛ Step D فقط با درخواست مالک. K2 فقط در Release preparation؛ L5/N4/O5 و هر مجوز جدیدِ نیازمند تأیید مالک Needs-User.
 
 ## آخرین تغییر تحویل
 - راهنمای عملیاتی یگانه تثبیت شد؛ نسخه‌های قبلی Agent Operations و Master Project Instructions بدون تغییر محتوا آرشیو شدند و Delivery Skill به pointer تبدیل شد.
