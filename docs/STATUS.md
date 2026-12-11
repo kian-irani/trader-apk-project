@@ -33,9 +33,9 @@
 - دو Screenshot مستقل گوشی، هشت اعلان MetaTrader 5/LiteFinance-MT5-Demo را نشان می‌دهند: Market Buy/Sell، Deal، دو Position Modified (تغییر مستقل SL و TP)، و Added/Canceled Sell Limit. login، ticket و مقادیر مالی تصویرها در repo ذخیره نمی‌شوند.
 
 ## وضعیت Native
-- MT5 semantic price parser: LIMIT→entryPrice, STOP→triggerPrice, DEAL→dealPrice; STOP_LIMIT/unknown remain null; executionPrice is not inferred. Inbox Room/Backup mapping and import guards are next.
+- MT5 semantic price parser/domain mapping is merged. PR #328 persistence work remains unmerged and Blocked: Room migration fixtures fail and legacy Backup v4 compatibility test removes fields outside the inbox payload. No Room v9/Backup v5 persistence is present on main; import guard depends on this work.
 - MT5: NotificationListener، دو Gate رضایت، فیلتر منبع، parser محدود ORDER/DEAL، Room Inbox و import با تأیید کاربر موجودند.
-- MT5 gap: normalization و Market no-price در Room v8/Backup v4 پیاده شده‌اند؛ semantic price fields، based-on-order ticket، Position Modified، explicit zero/removal، matching قطعی و partial close هنوز بازند.
+- MT5 gap: normalization و Market no-price در Room v8/Backup v4 پیاده شده‌اند؛ semantic parser/domain mapping merged است اما inbox persistence (PR #328) پس از سه چرخه CI در وضعیت Blocked قرار دارد؛ import guard، based-on-order ticket، Position Modified، explicit zero/removal، matching قطعی و partial close بازند.
 - Planner: task، recurring item و checklist موجودند؛ template catalog و auto-generation/regeneration بازند.
 - Onboarding/Settings: هسته و Permission Center وجود دارند؛ Welcome معرفی‌محور و wizard قابل Resume کامل نیستند.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
