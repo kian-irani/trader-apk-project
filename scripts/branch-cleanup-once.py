@@ -77,7 +77,7 @@ def main():
                     if tag_object != "tag":
                         print(f"KEEP local tag is not annotated: {name}"); continue
                 else:
-                    run(["git", "tag", "-a", tag, sha, "-m", f"Archived branch {name} before project-end cleanup"])
+                    run(["git", "-c", "user.name=GitHub Actions", "-c", "user.email=github-actions[bot]@users.noreply.github.com", "tag", "-a", tag, sha, "-m", f"Archived branch {name} before project-end cleanup"])
                 run(["git", "push", "origin", f"refs/tags/{tag}"])
                 verify = run(["git", "ls-remote", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}"]).stdout
                 verified_lines = [line.split()[0] for line in verify.splitlines() if line.strip()]
@@ -109,7 +109,7 @@ def main():
                     if tag_object != "tag":
                         print(f"KEEP local tag is not annotated: {name}"); continue
                 else:
-                    run(["git", "tag", "-a", tag, sha, "-m", f"Archived branch {name} before one-time cleanup"])
+                    run(["git", "-c", "user.name=GitHub Actions", "-c", "user.email=github-actions[bot]@users.noreply.github.com", "tag", "-a", tag, sha, "-m", f"Archived branch {name} before one-time cleanup"])
                 run(["git", "push", "origin", f"refs/tags/{tag}"])
                 verify = run(["git", "ls-remote", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}"]).stdout
                 verified_lines = [line.split()[0] for line in verify.splitlines() if line.strip()]
