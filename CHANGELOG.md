@@ -64,6 +64,11 @@
 - Added default-fast Gradle test mode that keeps Room migration, backup/restore, MT5 notification-access consent and domain/parser tests in the PR gate; the complete Compose UI suite remains in Heavy validation.
 - Preview and signed/manual release workflows require Heavy gate success on the exact source SHA before publishing or accessing signing secrets.
 
+## Unreleased — Safe branch cleanup regression coverage
+
+- Verified automatic post-merge cleanup against the live repository while preserving protected, open-PR and diverged branches.
+- Extracted bounded retry and missing-ref classification into tested policy helpers; added regressions for HTTP 404, 429/5xx, retry exhaustion and non-retryable failures.
+
 ## Unreleased — Inventory-free safe branch cleanup
 
 - Removed the cleanup workflow's dependency on `docs/SYNC_REPORT.md` and recorded branch-tip SHA rows. Squash-merge deletion now requires the live branch tip to equal the merged same-repository PR head and the merge commit to be reachable from `main`; protection, open-PR, latest-tip, complete-empty-diff, 404 and transient-failure safeguards remain fail-closed.
