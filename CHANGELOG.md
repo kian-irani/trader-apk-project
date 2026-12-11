@@ -4,6 +4,11 @@
 
 # Changelog
 
+## Unreleased — MT5 event ticket identity
+
+- Preserve order and deal tickets as distinct String fields, extract only the explicit `based on order #ticket` relationship, retain leading zeroes and long identifiers, and reject duplicate relationship metadata. Position tickets remain unsupported until Position Modified has an explicit grammar.
+
+
 ## Unreleased — branch archive and project-end cleanup
 
 - A main-push workflow creates annotated `archive/<branch>` tags for preserved branch snapshots without deleting those refs. Seven remaining refs outside the original snapshot and this follow-up branch are included in the archive list; deletion of preserved branches is deferred until project completion.
