@@ -17,8 +17,4 @@ data class Mt5PendingNotification(
     val postedAtEpochMillis: Long,
     val capturedAtEpochMillis: Long,
     val reviewed: Boolean,
-    val entryPrice: Double? = null,
-    val triggerPrice: Double? = null,
-    val executionPrice: Double? = null,
-    val dealPrice: Double? = null,
 )

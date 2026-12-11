@@ -48,7 +48,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val room = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8)
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9)
             .allowMainThreadQueries()
             .build()
         try {
@@ -72,7 +72,7 @@ class RoomMigrationTest {
                 assertTrue(cursor.isNull(1))
                 assertTrue(cursor.isNull(2))
             }
-            assertEquals(8, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(9, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
             val tables = migrated.query("SELECT name FROM sqlite_master WHERE type='table'").use { cursor ->
                 buildSet {
                     while (cursor.moveToNext()) add(cursor.getString(0))
@@ -137,9 +137,57 @@ class RoomMigrationTest {
         }
     }
 
+    @Test
+    fun migrationV8ToV9PreservesLegacyPriceAndAddsNullableSemanticColumns() {
+        val context = RuntimeEnvironment.getApplication()
+        context.deleteDatabase(TEST_DATABASE_V8)
+        val legacyFile = context.getDatabasePath(TEST_DATABASE_V8)
+        legacyFile.parentFile?.mkdirs()
+        val legacy = SQLiteDatabase.openOrCreateDatabase(legacyFile, null)
+        legacy.execSQL("CREATE TABLE mt5_notification_inbox (id TEXT NOT NULL, deduplicationKey TEXT NOT NULL, accountTicket TEXT NOT NULL, eventKind TEXT NOT NULL, referenceTicket TEXT NOT NULL, side TEXT NOT NULL, volume REAL NOT NULL, symbol TEXT NOT NULL, price REAL, stopLoss REAL, takeProfit REAL, profit REAL, profitCurrency TEXT, postedAtEpochMillis INTEGER NOT NULL, capturedAtEpochMillis INTEGER NOT NULL, reviewState TEXT NOT NULL, PRIMARY KEY(id))")
+        legacy.execSQL("CREATE UNIQUE INDEX index_mt5_notification_inbox_deduplicationKey ON mt5_notification_inbox(deduplicationKey)")
+        legacy.execSQL("CREATE INDEX index_mt5_notification_inbox_postedAtEpochMillis ON mt5_notification_inbox(postedAtEpochMillis)")
+        legacy.execSQL("CREATE INDEX index_mt5_notification_inbox_reviewState ON mt5_notification_inbox(reviewState)")
+        legacy.execSQL("INSERT INTO mt5_notification_inbox (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) VALUES ('legacy-v8', 'legacy-v8-key', '123456', 'DEAL', '987', 'BUY', 0.1, 'XAUUSD', 2650.5, 2640.0, 2670.0, 2.0, 'USD', 100, 110, 'PENDING')")
+        legacy.execSQL("PRAGMA user_version = 8")
+        legacy.close()
+
+        val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V8)
+            .addMigrations(TraderDatabase.MIGRATION_8_9)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            val database = migrated.openHelper.writableDatabase
+            database.query("SELECT price, entryPrice, triggerPrice, executionPrice, dealPrice FROM mt5_notification_inbox WHERE id='legacy-v8'").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals(2650.5, cursor.getDouble(0), 0.000001)
+                assertTrue(cursor.isNull(1))
+                assertTrue(cursor.isNull(2))
+                assertTrue(cursor.isNull(3))
+                assertTrue(cursor.isNull(4))
+            }
+            val nullableColumns = mutableSetOf<String>()
+            database.query("PRAGMA table_info(mt5_notification_inbox)").use { cursor ->
+                while (cursor.moveToNext()) {
+                    val name = cursor.getString(1)
+                    if (name in setOf("entryPrice", "triggerPrice", "executionPrice", "dealPrice")) {
+                        assertEquals(0, cursor.getInt(3))
+                        nullableColumns += name
+                    }
+                }
+            }
+            assertEquals(setOf("entryPrice", "triggerPrice", "executionPrice", "dealPrice"), nullableColumns)
+            assertEquals(9, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+        } finally {
+            migrated.close()
+            context.deleteDatabase(TEST_DATABASE_V8)
+        }
+    }
+
     private companion object {
         const val TEST_DATABASE = "trader-migration-v1-v8"
         const val TEST_DATABASE_V7 = "trader-migration-v7-v8"
+        const val TEST_DATABASE_V8 = "trader-migration-v8-v9"
     }
 }
 

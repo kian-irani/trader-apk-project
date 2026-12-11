@@ -48,6 +48,20 @@ class FullAppBackupCodecTest {
     }
 
     @Test
+    fun legacyV4InboxBackupDecodesSemanticPricesAsNull() {
+        val current = FullAppBackupCodec.encode(samplePayload())
+        val legacy = current
+            .replace("\\\"schemaVersion\\\":5", "\\\"schemaVersion\\\":4")
+            .replace(Regex(",\\\"(entryPrice|triggerPrice|executionPrice|dealPrice)\\\":[^,}]+"), "")
+        val decoded = FullAppBackupCodec.decode(legacy)
+        val deal = decoded.room.mt5InboxEvents.first()
+        assertNull(deal.entryPrice)
+        assertNull(deal.triggerPrice)
+        assertNull(deal.executionPrice)
+        assertNull(deal.dealPrice)
+    }
+
+    @Test
     fun encryptedBackupRoundTripsAndRejectsWrongPassphrase() {
         val payload = samplePayload()
         val encrypted = FullAppBackupCodec.encodeEncrypted(payload, "correct horse battery".toCharArray())

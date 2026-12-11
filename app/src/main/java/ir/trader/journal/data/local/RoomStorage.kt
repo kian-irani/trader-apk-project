@@ -308,10 +308,6 @@ data class Mt5NotificationInboxEntity(
     val postedAtEpochMillis: Long,
     val capturedAtEpochMillis: Long,
     val reviewState: String,
-    val entryPrice: Double? = null,
-    val triggerPrice: Double? = null,
-    val executionPrice: Double? = null,
-    val dealPrice: Double? = null,
 )
 
 @Dao
@@ -381,10 +377,6 @@ interface Mt5NotificationInboxDao {
             volume = :volume,
             symbol = :symbol,
             price = :price,
-            entryPrice = :entryPrice,
-            triggerPrice = :triggerPrice,
-            executionPrice = :executionPrice,
-            dealPrice = :dealPrice,
             stopLoss = :stopLoss,
             takeProfit = :takeProfit,
             profit = :profit,
@@ -403,10 +395,6 @@ interface Mt5NotificationInboxDao {
         volume: Double,
         symbol: String,
         price: Double?,
-        entryPrice: Double?,
-        triggerPrice: Double?,
-        executionPrice: Double?,
-        dealPrice: Double?,
         stopLoss: Double?,
         takeProfit: Double?,
         profit: Double?,
@@ -446,7 +434,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun financeTransactionDao(): FinanceTransactionDao
     abstract fun mt5NotificationInboxDao(): Mt5NotificationInboxDao
     companion object {
-        const val SCHEMA_VERSION = 9
+        const val SCHEMA_VERSION = 8
         const val DATABASE_NAME = "trader-journal.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -514,14 +502,6 @@ abstract class TraderDatabase : RoomDatabase() {
                 database.execSQL("CREATE INDEX IF NOT EXISTS index_mt5_notification_inbox_reviewState ON mt5_notification_inbox(reviewState)")
             }
         }
-        val MIGRATION_8_9 = object : Migration(8, 9) {
-            override fun migrate(database: SupportSQLiteDatabase) {
-                database.execSQL("ALTER TABLE mt5_notification_inbox ADD COLUMN entryPrice REAL")
-                database.execSQL("ALTER TABLE mt5_notification_inbox ADD COLUMN triggerPrice REAL")
-                database.execSQL("ALTER TABLE mt5_notification_inbox ADD COLUMN executionPrice REAL")
-                database.execSQL("ALTER TABLE mt5_notification_inbox ADD COLUMN dealPrice REAL")
-            }
-        }
     }
 }
 
@@ -529,6 +509,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9).build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8).build().also { instance = it }
     }
 }
