@@ -5,6 +5,8 @@ const assert = require('node:assert/strict');
 
 const {
   findSafeSquashMergePr,
+  isMissingGitHubRef,
+  shouldRetryGitHubRequest,
   isFullyContainedInMain,
   isMergeCommitReachableFromMain,
 } = require('./branch-cleanup-policy.cjs');
@@ -40,6 +42,21 @@ function fixture(overrides = {}) {
     ...overrides,
   };
 }
+
+test('retries only bounded rate-limit and server failures', () => {
+  assert.equal(shouldRetryGitHubRequest({ status: 429 }, 1), true);
+  assert.equal(shouldRetryGitHubRequest({ status: 500 }, 2), true);
+  assert.equal(shouldRetryGitHubRequest({ status: 503 }, 3), false);
+  assert.equal(shouldRetryGitHubRequest({ status: 404 }, 1), false);
+  assert.equal(shouldRetryGitHubRequest({ status: 403 }, 1), false);
+  assert.equal(shouldRetryGitHubRequest({ status: 500 }, 1, 1), false);
+});
+
+test('treats a disappeared ref as a skip condition, not a retry or delete signal', () => {
+  assert.equal(isMissingGitHubRef({ status: 404 }), true);
+  assert.equal(isMissingGitHubRef({ status: 500 }), false);
+  assert.equal(isMissingGitHubRef(null), false);
+});
 
 test('accepts an exact same-repository branch tip from a merged PR to main', () => {
   const input = fixture();
