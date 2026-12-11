@@ -23,6 +23,7 @@ data class Mt5NotificationEvent(
     val side: Mt5TradeSide,
     val volume: Double,
     val symbol: String,
+    /** Legacy raw `at` value retained for compatibility; never use it as a journal entry/exit price. */
     val price: Double?,
     val stopLoss: Double?,
     val takeProfit: Double?,
