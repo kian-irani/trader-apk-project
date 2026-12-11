@@ -106,7 +106,7 @@ def main() -> None:
              "actions/setup-node@v7", "node --test scripts/branch-cleanup-policy.test.cjs", "actionlint"),
             "Workflow lint path filter and branch cleanup tests")
     cleanup = read(".github/workflows/delete-merged-topic-branch.yml")
-    guards = ("push:\\n    branches: [main]",
+    guards = ("push:\n    branches: [main]",
         "github.event_name == 'push' || github.event_name == 'workflow_dispatch'",
         "uses: actions/checkout@v5",
         "if (branchName === 'main' || branch.protected || openHeads.has(branchName))",
@@ -120,7 +120,7 @@ def main() -> None:
     if any(item in cleanup for item in ("docs/SYNC_REPORT.md", "hasRecordedExactSha", "inventoryText")):
         fail("safe topic branch cleanup must not depend on a committed branch/SHA inventory")
     archive_workflow = read(".github/workflows/archive-legacy-branches.yml")
-    require(archive_workflow, ("push:\\n    branches: [main]",
+    require(archive_workflow, ("push:\n    branches: [main]",
         "workflow_dispatch", "contents: write", "pull-requests: read",
         "uses: actions/checkout@v5",
         "python3 scripts/branch-cleanup-once.py --archive-only --apply"),
