@@ -1,5 +1,6 @@
 # Snapshot candidate branches observed on 2026-12-10.
 # Script rechecks existence, protection, open PR heads and current main ancestry.
+# These legacy candidates are excluded from automatic topic-branch deletion until project end.
 # Diverged branch tips are preserved as annotated archive/<branch> tags before deletion.
 # main and open-PR heads are never deleted. Newly created branches are not included.
 chore/deps-github-script-v9-final
