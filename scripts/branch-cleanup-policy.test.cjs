@@ -5,7 +5,6 @@ const assert = require('node:assert/strict');
 
 const {
   findSafeSquashMergePr,
-  hasRecordedExactSha,
   isFullyContainedInMain,
   isMergeCommitReachableFromMain,
 } = require('./branch-cleanup-policy.cjs');
@@ -38,7 +37,6 @@ function fixture(overrides = {}) {
     branch,
     openHeads: new Set(),
     mergedPullRequests: [pull],
-    inventoryText: `Recorded branch tip: ${BRANCH_SHA}`,
     ...overrides,
   };
 }
@@ -48,12 +46,14 @@ test('accepts an exact same-repository branch tip from a merged PR to main', () 
   assert.equal(findSafeSquashMergePr(input).number, 235);
 });
 
-test('requires a full standalone 40-character SHA in the committed inventory', () => {
-  assert.equal(hasRecordedExactSha(`tip=${BRANCH_SHA}`, BRANCH_SHA), true);
-  assert.equal(hasRecordedExactSha(`tip=x${BRANCH_SHA}y`, BRANCH_SHA), false);
-  assert.equal(hasRecordedExactSha(BRANCH_SHA.slice(1), BRANCH_SHA), false);
-  assert.equal(hasRecordedExactSha(BRANCH_SHA, 'not-a-sha'), false);
-  assert.equal(findSafeSquashMergePr(fixture({ inventoryText: BRANCH_SHA.slice(1) })), null);
+test('matches the exact current branch tip to the merged PR head without an inventory', () => {
+  assert.equal(findSafeSquashMergePr(fixture()).number, 235);
+  assert.equal(findSafeSquashMergePr(fixture({
+    branch: { commit: { sha: 'c20c61c0dfb340108b8ab5db982b86214c415be9' } },
+  })), null);
+  assert.equal(findSafeSquashMergePr(fixture({
+    pull: { head: { ref: 'fix/today-loading-empty-state-20261209', sha: 'c20c61c0dfb340108b8ab5db982b86214c415be9', repo: { full_name: OWNER_REPO } } },
+  })), null);
 });
 
 test('preserves main, protected branches and branches used by open PRs', () => {
