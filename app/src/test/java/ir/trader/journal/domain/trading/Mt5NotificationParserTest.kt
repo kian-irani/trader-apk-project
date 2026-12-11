@@ -169,6 +169,55 @@ class Mt5NotificationParserTest {
         ))
     }
 
+    @Test
+    fun rejectsUnknownTrailingTextAndDuplicateCompletionMarkers() {
+        val base = "'123456': added order #900410 buy 0.10 XAUUSD at 2650.50"
+        assertNull(Mt5NotificationParser.parse("$base unexpected", 1_800_000_000_000L))
+        assertNull(Mt5NotificationParser.parse("$base sl: 2640.00 trailing", 1_800_000_000_000L))
+        assertNull(Mt5NotificationParser.parse("$base done done", 1_800_000_000_000L))
+        assertNull(Mt5NotificationParser.parse("$base tp: unknown", 1_800_000_000_000L))
+    }
+
+
+    @Test
+    fun acceptsKnownOrderReferenceMetadataButRejectsUnknownTrailingMetadata() {
+        val entry = Mt5NotificationParser.parse(
+            "'123456': deal #900413 buy 0.10 XAUUSD at 2650.50 done, based on order #900410",
+            1_800_000_000_000L,
+        )!!
+        val exit = Mt5NotificationParser.parse(
+            "'123456': deal #900414 sell 0.10 XAUUSD at 2660.50 done, profit: 10.00 USD, based on order #900410",
+            1_800_000_000_000L,
+        )!!
+        assertEquals(Mt5EventKind.DEAL, entry.eventKind)
+        assertEquals(10.00, exit.profit!!, 0.000001)
+        assertEquals("USD", exit.profitCurrency)
+        assertNull(
+            Mt5NotificationParser.parse(
+                "'123456': deal #900415 sell 0.10 XAUUSD at 2660.50 done, from terminal #900410",
+                1_800_000_000_000L,
+            ),
+        )
+    }
+
+    @Test
+    fun acceptsOnlyRecognizedOptionalTailFieldsInDifferentOrders() {
+        val first = Mt5NotificationParser.parse(
+            "'123456': deal #900411 buy 0.10 XAUUSD at 2650.50 done sl: 2640.00 tp: 2670.00 profit: 3.00 USD",
+            1_800_000_000_000L,
+        )!!
+        val second = Mt5NotificationParser.parse(
+            "'123456': deal #900412 buy 0.10 XAUUSD at 2650.50 profit: 3.00 USD tp: 2670.00 sl: 2640.00",
+            1_800_000_000_000L,
+        )!!
+        assertEquals(2640.00, first.stopLoss!!, 0.000001)
+        assertEquals(2670.00, first.takeProfit!!, 0.000001)
+        assertEquals(3.00, first.profit!!, 0.000001)
+        assertEquals(2640.00, second.stopLoss!!, 0.000001)
+        assertEquals(2670.00, second.takeProfit!!, 0.000001)
+        assertEquals(3.00, second.profit!!, 0.000001)
+    }
+
     @Test fun rejectsSymbolsOutsideNativeTradeModelAndDoesNotGuessProfitCurrency() {
         assertNull(Mt5NotificationParser.parse(
             "'123456': deal #987 buy 0.10 THIS_SYMBOL_IS_TOO_LONG at 2650.50",

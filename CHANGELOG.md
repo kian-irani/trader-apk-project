@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — strict MT5 notification tail grammar
+
+- Reject unrecognized trailing text and duplicate completion markers while preserving supported DONE/SL/TP/PROFIT fields in either order and the known `based on order #ticket` relationship suffix; no partial-prefix acceptance.
+
 ## Unreleased — NATIVE-14 legacy archive retirement
 
 - Relocated the frozen Web/PWA source, old Android asset mirror, three Legacy helper scripts, retired Web/PWA workflow and all 10 Node regression suites to docs/archive/legacy-web/. Rewired manual/release and Heavy workflows to the archived harness, added a path-filtered archive regression workflow, and kept the archived assets excluded from the Native APK.
