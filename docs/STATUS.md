@@ -29,7 +29,7 @@
 - ZIP با ۳۵ ورودی استخراج شد؛ MtListener.java، mt.js، docs/archive/legacy-web/tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest بررسی شدند.
 - Listener قدیمی متن خام را در SharedPreferences نگه می‌داشت؛ این روش به Native منتقل نمی‌شود. Parser سه خانواده Order/Deal/Position Modified را تشخیص می‌داد.
 - اجرای مستقیم node docs/archive/legacy-web/tests/mt.js تعداد ۲۰ assertion را PASS کرد؛ این فقط baseline Legacy است، نه تست Kotlin یا Android CI.
-- Fixtureهای Kotlin هشت اعلان تصویری را به grammarهای مصنوعی نگاشت می‌کنند. Market Buy/Sell و دو Position Modified در مرز پشتیبانی فعلی Parser با نتیجه null مشخص‌اند؛ Deal entry/exit و Added/Canceled Sell Limit با assert فیلدهای ساختاریافته پوشش دارند. تست مسیر واقعی Coordinator→Repository→Room، تحویل ترتیبی، batch هم‌زمان، معکوس و reconnect replay را پوشش می‌دهد؛ replay فقط یک ردیف می‌سازد، ترتیب بر اساس postedAt حفظ می‌شود، TradeRecord خودکار ساخته نمی‌شود و رویدادهای پشتیبانی‌شده تا Review در حالت PENDING می‌مانند. Position Modified، grouped و malformed همچنان رد می‌شوند.
+- Fixtureهای Kotlin هشت اعلان تصویری را به grammarهای مصنوعی نگاشت می‌کنند. Market Buy/Sell اکنون به‌صورت MARKET با قیمت null در صف Pending ذخیره می‌شوند؛ دو Position Modified هنوز در مرز پشتیبانی با نتیجه null باقی می‌مانند؛ Deal entry/exit و Added/Canceled Sell Limit با assert فیلدهای ساختاریافته پوشش دارند. تست مسیر واقعی Coordinator→Repository→Room، تحویل ترتیبی، batch هم‌زمان، معکوس و reconnect replay را پوشش می‌دهد؛ replay فقط یک ردیف می‌سازد، ترتیب بر اساس postedAt حفظ می‌شود، TradeRecord خودکار ساخته نمی‌شود و رویدادهای پشتیبانی‌شده تا Review در حالت PENDING می‌مانند. Position Modified، grouped و malformed همچنان رد می‌شوند.
 - دو Screenshot مستقل گوشی، هشت اعلان MetaTrader 5/LiteFinance-MT5-Demo را نشان می‌دهند: Market Buy/Sell، Deal، دو Position Modified (تغییر مستقل SL و TP)، و Added/Canceled Sell Limit. login، ticket و مقادیر مالی تصویرها در repo ذخیره نمی‌شوند.
 
 ## وضعیت Native
@@ -40,12 +40,13 @@
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. Step A: گزارش‌های موجودی قدیمی به archive منتقل شدند؛ پس از Merge این PR، REPO-01 را با اثبات نهایی NATIVE-14/Legacy ببند.
-2. PR باز تست پاک‌سازی شاخه باید BRANCH-01.2 و BRANCH-01.4 را با exact-head Fast Gate تثبیت کند؛ اجرای حذف refهای قدیمی همچنان مالک‌محور است.
-3. سپس DOC-03.1–03.7: schema/milestone parity، ساختار Plan، STATUS، docs-sync محلی، ثبت K–O و ADR پیشنهادی Q–U.
-4. بعد از Step A، Step B و Step C طبق Manual؛ Step D فقط با درخواست مالک. K2 فقط در Release preparation؛ L5/N4/O5 و هر مجوز جدیدِ نیازمند تأیید مالک Needs-User.
+1. P1: پس از Market nullable، MT5-01.5b را اجرا کن: تفکیک entry/trigger/execution/deal price بدون تکیه بر فیلد مالی مبهم `price`.
+2. ادامه P1: ticketهای order/deal/position، account/server identity، Position Modified و SL/TP null/zero/history؛ matching فقط با ticket معتبر و ambiguity در Review.
+3. سپس P2: قالب‌های برنامه و generator قطعی با Preview و regeneration ایمن؛ بعد P3 و P4 طبق PLAN.
+4. پس از P0–P4، Step A تکمیلی DOC-03، سپس Step B و C؛ K2 فقط Release preparation؛ L5/N4/O5 و مجوزهای جدید Needs-Owner.
 
 ## آخرین تغییر تحویل
+- MT5 Market: اعلان `at market` به MARKET با قیمت null نگاشت می‌شود؛ Room v8/Migration 7→8 و Backup v4 این حالت را بدون قیمت ساختگی حفظ می‌کنند. Dealهای بدون قیمت و import ژورنال همچنان fail-closed هستند.
 - BRANCH-01.1/01.2/01.4: cleanup خودکار دیگر به SYNC_REPORT وابسته نیست؛ exact PR head، reachability و حفاظت شاخه‌ها حفظ شدند و تست‌های 404/429/5xx به Workflow lint افزوده شدند.
 - راهنمای عملیاتی یگانه تثبیت شد؛ نسخه‌های قبلی Agent Operations و Master Project Instructions بدون تغییر محتوا آرشیو شدند و Delivery Skill به pointer تبدیل شد.
 - WORKFLOW-02 ادغام شد: Fast Gate سبک و پایدار، Heavy validation زمان‌بندی‌شده/دستی/preview-tag، validator سیاست، path filters و exact-SHA release gates. Fast Gate روی main موفق شد؛ Heavy runtime و Device QA هنوز تأیید نشده‌اند.
