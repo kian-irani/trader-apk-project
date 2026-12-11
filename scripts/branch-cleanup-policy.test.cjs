@@ -2,6 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 
 const {
   findSafeSquashMergePr,
@@ -115,4 +116,10 @@ test('legacy ancestry path fails closed unless comparison is fully contained', (
   assert.equal(isFullyContainedInMain({ ahead_by: 0, files: [{ filename: 'README.md' }] }), false);
   assert.equal(isFullyContainedInMain({ ahead_by: 0, files: null }), false);
   assert.equal(isFullyContainedInMain(null), false);
+});
+
+test('main branch cleanup workflow archives tags and never deletes branch refs', () => {
+  const workflow = fs.readFileSync('.github/workflows/delete-merged-topic-branch.yml', 'utf8');
+  assert.match(workflow, /python3 scripts\/branch-cleanup-once\.py --archive-only --apply/);
+  assert.doesNotMatch(workflow, /deleteRef|--method DELETE/);
 });
