@@ -48,27 +48,21 @@ Owner-only steps:
 4. Keep `v0.7.0-preview.2` labelled **Native Wellness-only unsigned Debug preview**. Do not describe it as production-signed, full-product, Play Store or device-QA verified.
 5. Keep all four tags immutable; do not retag or rewrite history. `VERSION=1.0-dev` is the current development version, while these tags remain historical previews.
 
-## Owner-only branch deletion
+## Owner-only one-time branch archive/delete
 
-The integration has no branch-delete/ref-delete action. Do not use force-push or rewrite history as a workaround.
+The connector cannot delete Git refs. The one-time script and candidate snapshot are committed in the repository; this is an owner-run action and must not be repeated as an inventory exercise.
 
-After confirming the current tip SHA and that no open PR references the branch:
-
-1. Open the repository **Code** tab → **Branches**.
-2. Search for the exact branch name.
-3. Compare the displayed tip SHA with the SHA recorded in `docs/SYNC_REPORT.md`.
-4. Use the branch row's **Delete** control and confirm only the exact branch.
-5. Keep `main`, `chore/disable-dependabot-automation`, and the four incompatible dependency branches (#79/#85/#87/#88) intact.
-
-Safe-to-delete candidates recorded after PR #223:
-- `maintenance/branch-hygiene-automation` — `e0e4cbfa131b218d9de8ee07ea253e64d81c3cc6`; unique changes are superseded by PR #184/current main.
-- `chore/phase0-repository-sync` — `395613ca72262a626d9d5619fe30a369885559de`; fully merged through PR #223.
+1. Run `python3 scripts/branch-cleanup-once.py` first (dry-run is the default).
+2. Review every proposed deletion and archive tag. Stop if any branch has unique work that is not safely represented by its branch tip, if main moved, or if a tip changed.
+3. Only after reviewing the dry-run, run `python3 scripts/branch-cleanup-once.py --apply` with authenticated GitHub CLI and the repository's Git remote configured.
+4. The script rechecks the current main SHA, branch tip, protection and open-PR heads. Fully contained branches may be deleted; diverged branches must first be preserved by a verified annotated `archive/<branch>` tag. A failed check keeps the branch.
+5. Never use force-push, rewrite history, or use an old SHA in a historical report as deletion evidence.
 
 ## Workflow history audit
 
 The integration can list workflow definitions and the latest 100 repository-wide runs, but it does not expose a reliable per-workflow `workflow_id` run-history filter in this session. Therefore a complete last-10-runs ledger for each of the 14 workflows is not asserted from partial results.
 
-Configuration audit: all 14 workflow files now declare explicit least-privilege permissions and concurrency groups. Main CI/CodeQL/docs/Web/Pages passed on `02ddb492b5944fd80471fd7322352ee1fd568543`. The safe cleanup workflow's run `48206784999` failed on a 404 because Dependabot removed the merged setup-python branch between inventory and comparison; no deletion occurred. The follow-up branch adds a 404 skip and a validator assertion before the next cleanup run.
+Configuration audit: current workflow definitions and recent main/PR Actions results are authoritative. This handoff does not maintain a per-workflow run ledger; historical run IDs and SHAs must not be copied into living docs.
 
 Owner-only verification:
 
@@ -76,7 +70,7 @@ Owner-only verification:
 2. Select each workflow from the left-hand workflow list (14 workflows in the 2026-12-09 inventory).
 3. Review its latest 10 runs; record run ID, head SHA, event, conclusion and any retry/cancellation.
 4. For every failure or cancellation, inspect job logs and determine whether it is a code defect, stale head, permissions issue or infrastructure failure.
-5. Update `docs/SYNC_REPORT.md` with the verified run ledger and `docs/STATUS.md` with only the latest verified state.
+5. Update only the concise current state in `docs/STATUS.md`; do not create or refresh a run-ID/SHA inventory.
 6. Verify all workflow permissions are least-privilege, action references are pinned to reviewed major versions, concurrency groups do not cancel required checks unexpectedly, and Gradle caching is bounded.
 
 ## Discussions
