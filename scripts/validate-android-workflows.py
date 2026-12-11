@@ -118,7 +118,8 @@ def main() -> None:
         "user.name=GitHub Actions", "user.email=github-actions[bot]"),
         "Annotated archive-only branch script")
     archive_block = archive_script.split("if args.archive_only:", 1)[1].split(
-        "if run([\\"git\\", \\"merge-base\\",", 1)[0]
+        'if run(["git", "merge-base",', 1
+    )[0]
     if "DELETE" in archive_block or "gh api" in archive_block or "continue" not in archive_block:
         fail("archive-only mode must retain refs and continue before the final deletion path")
     if any(item in cleanup for item in ("docs/SYNC_REPORT.md", "hasRecordedExactSha", "inventoryText")):
