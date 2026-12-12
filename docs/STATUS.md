@@ -27,6 +27,7 @@
 
 ## شواهد Legacy
 - ZIP با ۳۵ ورودی استخراج شد؛ MtListener.java، mt.js، docs/archive/legacy-web/tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest بررسی شدند.
+- Dependency proof برای NATIVE-14 تکمیل شد: root Web/PWA، Android asset mirror و workflow قدیمی دیگر در مسیرهای فعال وجود ندارند؛ build/release/phase/heavy و validatorها به docs/archive/legacy-web ارجاع می‌دهند و suiteهای تاریخی بدون حذف یا skip حفظ شده‌اند. فقط smoke روی دستگاه واقعی باقی است.
 - Listener قدیمی متن خام را در SharedPreferences نگه می‌داشت؛ این روش به Native منتقل نمی‌شود. Parser سه خانواده Order/Deal/Position Modified را تشخیص می‌داد.
 - اجرای مستقیم node docs/archive/legacy-web/tests/mt.js تعداد ۲۰ assertion را PASS کرد؛ این فقط baseline Legacy است، نه تست Kotlin یا Android CI.
 - Fixtureهای Kotlin هشت اعلان تصویری را به grammarهای مصنوعی نگاشت می‌کنند. Market Buy/Sell اکنون به‌صورت MARKET با قیمت null در صف Pending ذخیره می‌شوند؛ دو Position Modified با before/after SL/TP در domain parse می‌شوند؛ تا schema جدید در Inbox ذخیره نمی‌شوند؛ Deal entry/exit و Added/Canceled Sell Limit با assert فیلدهای ساختاریافته پوشش دارند. تست مسیر واقعی Coordinator→Repository→Room، تحویل ترتیبی، batch هم‌زمان، معکوس و reconnect replay را پوشش می‌دهد؛ replay فقط یک ردیف می‌سازد، ترتیب بر اساس postedAt حفظ می‌شود، TradeRecord خودکار ساخته نمی‌شود و رویدادهای پشتیبانی‌شده تا Review در حالت PENDING می‌مانند. Position Modified در domain پذیرفته می‌شود اما به‌دلیل نبود ستون‌های سازگار در Room v8 در capture رد می‌شود؛ grouped و malformed همچنان رد می‌شوند.
@@ -44,7 +45,7 @@
 ## اقدام بعدی
 1. P1-B semantic inbox persistence همچنان Blocked است؛ migration/restore failure باید به‌صورت دو علت مستقل root-cause شود و همان patch تکرار نشود.
 2. P4 در حال بستن navigation، missing-data/error/busy states و regressionهای RTL/font-scale است؛ full Heavy UI/TalkBack و Galaxy A53 هنوز بازند.
-3. پس از P4، REPO-01 dependency proof و سپس DOC-03/K1؛ K2 فقط Heavy release preparation و L5/N4/O5 Needs-Owner.
+3. dependency proof مربوط به REPO-01 تکمیل شده است؛ گروه اجرایی بعدی DOC-03/K1 است؛ K2 فقط Heavy release preparation و L5/N4/O5 Needs-Owner.
 
 ## آخرین تغییر تحویل
 - MT5 Position Modified: parser دامنه‌ای old/new SL و TP را parse و Unspecified/Set/Remove را تفکیک می‌کند؛ چون Inbox schema هنوز این مقادیر را نگه نمی‌دارد، capture آن fail-closed رد می‌شود.
@@ -65,7 +66,7 @@
 | NATIVE-12 | Implemented | Reports برای Life/Trading/Wellness/Finance موجودند؛ صحت نهایی فرمول‌ها و UX باز است. |
 | NATIVE-13 | Partial | بخشی از security/accessibility موجود؛ audit کامل و Device QA باز است. |
 | NATIVE-13.1 | Implemented | regression دسترس‌پذیری component مشترک ادغام شده؛ Device QA باز است. |
-| NATIVE-14 | Partial | WebView/JS و mirror از Runtime/APK حذف؛ سورس و ۱۰ suite Legacy در docs/archive/legacy-web حفظ شده‌اند و CI آن‌ها را اجرا می‌کند؛ Device QA باز است. |
+| NATIVE-14 | Partial | dependency proof بازنشستگی کامل شد: مسیرهای قدیمی root/web/tests و asset mirror در APK وجود ندارند؛ ۱۰ suite و source فقط در docs/archive/legacy-web مانده‌اند و workflowهای build/release/heavy از مسیر آرشیو اجرا می‌کنند؛ smoke فیزیکی همچنان Needs-User است. |
 | NATIVE-15 | Blocked | RC/Preview تا عبور کیفیت و Device QA آماده اعلام نمی‌شود. |
 | UX-00…UX-07 | Partial | Design System، modules، onboarding، dashboard، trading، planner و accessibility پایه دارند؛ acceptance باز است. |
 
