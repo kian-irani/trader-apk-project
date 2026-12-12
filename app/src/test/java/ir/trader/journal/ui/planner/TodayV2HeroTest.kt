@@ -6,11 +6,14 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.ui.components.TraderStateTags
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import ir.trader.journal.ui.trading.SessionClockTags
 import java.time.Instant
 import java.time.LocalDate
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -79,6 +82,31 @@ class TodayV2HeroTest {
         composeRule.onNodeWithTag("today_hero").assertIsDisplayed()
         composeRule.onNodeWithTag(SessionClockTags.CARD).assertIsDisplayed()
         composeRule.onNodeWithTag("today_empty_state").assertIsDisplayed()
+    }
+
+    @Test
+    fun errorStateShowsRetryAndDoesNotRenderReadyHero() {
+        var retryCount = 0
+        composeRule.setContent {
+            TraderJournalTheme {
+                TodayScreen(
+                    tasks = emptyList(),
+                    statuses = emptyList(),
+                    date = date,
+                    localeTag = "fa-IR",
+                    currentMinuteOfDay = 540,
+                    sessionNow = now,
+                    loadError = "خواندن برنامه روزانه ناموفق بود.",
+                    onRetry = { retryCount++ },
+                    onOpenPlanner = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("today_error").assertIsDisplayed()
+        composeRule.onNodeWithTag(TraderStateTags.RETRY).performClick()
+        composeRule.runOnIdle { assertEquals(1, retryCount) }
+        composeRule.onNodeWithTag("today_hero").assertDoesNotExist()
     }
 
     @Test
