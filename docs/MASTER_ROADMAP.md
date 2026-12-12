@@ -21,7 +21,7 @@
 | D — Trading Journal/Risk | Core integrated; acceptance open | گزارش‌ها، حساب/ارز، edge cases مالی، filters، detail screens و UX نهایی؛ Issues #31/#52 |
 | E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، notification variants و عدم افشای raw payload؛ PR #259 consent gating/persistence را در Compose regression پوشش می‌دهد؛ grant/revoke واقعی و lifecycle هنوز Device QA هستند؛ Issues #45/#48/#49. Automated tests #237/#242/#244 cover ambiguity, breakeven, ordering and hedged selection |
 | F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device؛ Issue #32 |
-| G — Reports | Basic reports integrated | calculation correctness, date-window edges, currency/account separation and empty/error UX |
+| G — Reports | K3 implementation in PR; exact-head Fast Gate pending | stop-based R drawdown, loss streak, symbol/weekday, low-sample warning, currency/account isolation and DST-safe local-calendar boundaries; Heavy QA remains open |
 | H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization, RTL/LTR, TalkBack, focus/touch targets, 1.0x/1.3x/1.8x font scale and profiling; Compose regressions now cover RTL/1.8x in Personal, Wellness, Reports, Backup and Welcome/Onboarding as well as Today/Trading; full Heavy matrix, TalkBack and physical QA remain open; Issues #31/#52/#32 |
 | I — Native/Legacy retirement | Legacy archive and regression harness integrated; device QA open | verify clean install/upgrade/restart, backup, reminders and MT5 on a physical device; Issue #32 |
 | J — Release Candidate | Blocked by A–I acceptance | device evidence, all exact-head/main gates, artifact provenance and explicit release approval; current v0.7.0-preview.2 remains Wellness-only unsigned Debug |
@@ -300,7 +300,7 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 ### K — Quality closure
 - **K1 Docs-sync guard:** schema version و milestone state در README/FEATURES/STATUS یکسان؛ docs-sync محلی و سریع با regression برای drift.
 - **K2 Accessibility release suite:** تمام مقصدهای Planner، Calendar، Personal، Wellness، Reports، MT5 Inbox، Backup، Settings و Onboarding در RTL/LTR، font scale 1.0/1.3/1.8 و TalkBack semantics؛ Heavy suite فقط.
-- **K3 Reports correctness:** فرمول‌های R، win rate، P/L by account/currency، expectancy و مرزهای زمانی با edge/property tests؛ فرمول و sample policy مستند.
+- **K3 Reports correctness:** win rate، expectancy، profit factor، absolute P/L drawdown، stop-based R drawdown، longest loss streak، count of valid R، account/currency isolation، low-sample warning ۱–۲۹، symbol/close-weekday breakdown و local-calendar/DST boundaries؛ درصد DD بدون starting balance ممنوع. Code/tests در PR هستند و exact-head Fast Gate pending است.
 - **K4 Backup resilience:** corrupt/wrong-password/truncated/large/interrupted/older-version restore؛ عدم تغییر داده موجود در شکست.
 - **K5 Device acceptance:** چک‌لیست و اجرای مالک روی Galaxy A53 برای MT5، Health Connect، SAF، alarms/Doze/reboot، RTL/TalkBack و performance؛ Needs-User.
 - **K6 Persian calendar:** Jalali date logic و Persian digits با storage canonical و تست leap-year/timezone؛ dependency جدید فقط با ADR.
@@ -336,7 +336,7 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - **O7 Contextual reminders:** opt-in، rule-based، rate-limited، deduplicated و سازگار با quiet hours.
 
 ### ترتیب اجرای این فازها
-Step A: WORKFLOW-02 و dependency proof گروه REPO-01 تکمیل شده‌اند؛ BRANCH-01 automation فعال است و حذف refs همچنان مالک‌محور است؛ DOC-03/K1 در حال اجراست. پس از آن Step B به ترتیب K3، K4، K6، L1، L2، L3، L4، L6، سپس K5 اجرا می‌شود. K2 فقط در release preparation و با دستور مالک. Step C به ترتیب M1–M4، N1–N3، O1–O4، O6–O7 است. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند. ریزتسک‌ها در PLAN.md ثبت شده‌اند.
+Step A: WORKFLOW-02، dependency proof گروه REPO-01، DOC-03/K1 و O3 تکمیل شده‌اند؛ BRANCH-01 automation فعال است و حذف refs همچنان مالک‌محور است. پس از آن Step B به ترتیب K3، K4، K6، L1، L2، L3، L4، L6، سپس K5 اجرا می‌شود. K2 فقط در release preparation و با دستور مالک. Step C به ترتیب M1–M4، N1–N3، O1–O4، O6–O7 است. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند. ریزتسک‌ها در PLAN.md ثبت شده‌اند.
 
 ## 11. نقشه پس از انتشار — Q تا U (Planned؛ اجرا ممنوع تا Gate مالک)
 
