@@ -21,6 +21,7 @@ jobs:
       - run: python3 scripts/validate-native-safety.py
       - run: python3 scripts/validate-native-runtime.py
       - run: python3 scripts/validate-native-quality.py
+      - run: python3 scripts/test-docs-sync-policy.py
       - name: Validate local documentation consistency
         env:
           DOCS_SYNC_LOCAL_ONLY: "1"
