@@ -1,3 +1,6 @@
+## Unreleased
+- Reset governance sources, execution order, docs-sync scope and checkpoint status format.
+
 ## Unreleased — shared Compose states and MT5 close preview
 
 - Add a reusable Loading/Empty/NoData/Error/Disabled/PermissionDenied/Success host across Planner, Checklist, Life, Wellness, combined Reports and the Trading list; show an LTR, read-only MT5 close diff only after the user selects a compatible journal trade. No new persistence, permission, network path or automatic journal write.
