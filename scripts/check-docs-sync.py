@@ -10,12 +10,9 @@ import sys
 from pathlib import Path
 
 from docs_sync_policy import (
-    all_milestone_ids,
-    classify_milestone_state,
     donation_wallet_errors,
     milestone_parity_errors,
     schema_version_errors,
-    table_milestone_states,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
