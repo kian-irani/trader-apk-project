@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v2_stepper_decrease">کاهش</string>
+    <string name="v2_stepper_increase">افزایش</string>
+    <string name="v2_review_title">مرور معامله</string>
+    <string name="v2_review_setup">ستاپ</string>
+    <string name="v2_review_setup_none">هنوز ستاپی تعریف نشده است</string>
+    <string name="v2_review_emotion_before">پیش از ورود چه حسی داشتی؟</string>
+    <string name="v2_review_emotion_after">بعد از خروج چه حسی داشتی؟</string>
+    <string name="v2_review_mistakes">اشتباه‌ها (اختیاری)</string>
+    <string name="v2_review_plan">آیا به برنامه پایبند بودی؟</string>
+    <string name="v2_review_save">ذخیره مرور</string>
+    <string name="v2_plan_yes">بله</string>
+    <string name="v2_plan_no">خیر</string>
+    <string name="v2_plan_unknown">مطمئن نیستم</string>
+    <string name="v2_scale_1">خیلی کم</string>
+    <string name="v2_scale_2">کم</string>
+    <string name="v2_scale_3">متوسط</string>
+    <string name="v2_scale_4">زیاد</string>
+    <string name="v2_scale_5">خیلی زیاد</string>
+</resources>

@@ -1,4 +1,5 @@
 ## Unreleased
+- Add the v2 offline presentation rules, WCAG AA semantic palette tests, bilingual review/stepper resources, and reusable accessible Compose hero, metric, sparkline, choice, stepper and motion components.
 - Retry only transient GitHub transport failures in the legacy branch archive pass; permanent failures remain fail-closed.
 - Split onboarding/settings into feature-focused Compose files; validate MT5 consent across package sources and catch missing delegated Compose imports before Gradle.
 - Remove unreferenced, incomplete Trading dialog duplicates that broke the Android Kotlin compile; keep the working dialogs in the existing Trading screen until their extraction is complete.
