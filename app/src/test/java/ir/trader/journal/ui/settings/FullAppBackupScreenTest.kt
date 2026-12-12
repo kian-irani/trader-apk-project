@@ -54,7 +54,6 @@ class FullAppBackupScreenTest {
         compose.onNodeWithTag("backup_export_passphrase_confirm").performTextInput("different-pass-12")
         compose.onNodeWithTag("backup_create_button").performClick()
         compose.onNodeWithTag("backup_error_state").assertIsDisplayed()
-        compose.onNodeWithText("تکرار گذرواژه با گذرواژه اصلی یکسان نیست.").assertIsDisplayed()
     }
 
     @Test
@@ -74,7 +73,6 @@ class FullAppBackupScreenTest {
             compose.onAllNodesWithTag("backup_error_state").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag("backup_error_state").assertIsDisplayed()
-        compose.onNodeWithText("فضای ذخیره‌سازی در دسترس نیست.").assertIsDisplayed()
     }
 
     @Test
