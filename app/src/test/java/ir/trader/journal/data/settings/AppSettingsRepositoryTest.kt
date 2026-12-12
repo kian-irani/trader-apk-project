@@ -67,6 +67,42 @@ class AppSettingsRepositoryTest {
     }
 
     @Test
+    fun onboardingProfileAndRoutinePreferencesPersistAndUpdateAtomically() = runBlocking {
+        withRepository { repository ->
+            repository.update {
+                it.copy(
+                    hasCompletedOnboarding = true,
+                    displayName = "Trader",
+                    wakeTimeLocal = "06:45",
+                    sleepTimeLocal = "23:15",
+                    trainingDaysMask = 85,
+                )
+            }
+            val saved = repository.settings.first()
+            assertTrue(saved.hasCompletedOnboarding)
+            assertEquals("Trader", saved.displayName)
+            assertEquals("06:45", saved.wakeTimeLocal)
+            assertEquals("23:15", saved.sleepTimeLocal)
+            assertEquals(85, saved.trainingDaysMask)
+        }
+    }
+
+    @Test
+    fun invalidRoutineSettingsAreRejectedWithoutWriting() = runBlocking {
+        withRepository { repository ->
+            val before = repository.settings.first()
+            var rejected = false
+            try {
+                repository.update { it.copy(wakeTimeLocal = "25:70") }
+            } catch (_: IllegalArgumentException) {
+                rejected = true
+            }
+            assertTrue(rejected)
+            assertEquals(before, repository.settings.first())
+        }
+    }
+
+    @Test
     fun autoJournalConsentDefaultsToOff() = runBlocking {
         withRepository { repository ->
             assertFalse(repository.settings.first().autoJournalEnabled)
