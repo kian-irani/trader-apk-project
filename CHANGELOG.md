@@ -1,3 +1,9 @@
+## Unreleased — N1/N2/N3 local life-trading insights
+
+- Add account/currency-isolated daily Pearson correlations from recorded sleep, habit attainment, completed focus and hydration metrics; require at least 14 matched local days and fail closed on incomplete or untimed P/L. Copy explicitly says correlation is not causation, forecast or medical advice.
+- Add a documented weighted discipline score (default 40/35/25) with user-editable weights, a minimum five observations per component, and transparent renormalization when a component lacks data.
+- Add Saturday-start local weekly trading/life summaries and editable reflection prompts. Weights and weekly review drafts stay in local Preferences DataStore and are excluded from encrypted backup; no Room schema, permission, network, external Health Connect read or cloud service is added.
+
 ## Unreleased — L4/L6 local journal filters, search and export
 
 - Add combined symbol/account/setup/approximate-session/local-date filters, saved DataStore filters, Persian-normalized on-device journal search, and CSV/Markdown export through Android SAF.
