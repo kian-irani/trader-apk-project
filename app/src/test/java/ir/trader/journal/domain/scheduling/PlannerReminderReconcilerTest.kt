@@ -93,6 +93,18 @@ class PlannerReminderReconcilerTest {
     }
 
     @Test
+    fun removedTaskDoesNotDeleteAUserEditedGeneratedReminder() {
+        val task = generatedTask("edited-stale", LocalDate.of(2026, 12, 13))
+        val generated = PlannerReminderReconciler.reconcile(emptyList(), listOf(task), emptyList(), zone, now).reminders.single()
+        val edited = generated.copy(note = "Keep my note")
+        val result = PlannerReminderReconciler.reconcile(listOf(edited), emptyList(), emptyList(), zone, now)
+
+        assertEquals(0, result.removedCount)
+        assertEquals(1, result.protectedCount)
+        assertEquals("Keep my note", result.reminders.single().note)
+    }
+
+    @Test
     fun completedTaskCancelsOnlyItsUntouchedGeneratedReminder() {
         val date = LocalDate.of(2026, 12, 13)
         val task = generatedTask("task-5", date, 9 * 60)
