@@ -2,6 +2,9 @@ package ir.trader.journal.data.settings
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import ir.trader.journal.domain.model.AppModuleRegistry
+import ir.trader.journal.domain.model.OnboardingProfile
+import ir.trader.journal.domain.model.TradingSessionWindow
+import ir.trader.journal.domain.model.defaultTradingSessionWindows
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.CoroutineScope
@@ -97,6 +100,81 @@ class AppSettingsRepositoryTest {
         } finally {
             scope.cancel()
             directory.deleteRecursively()
+        }
+    }
+
+
+    @Test
+    fun onboardingProfileDefaultsUseRoutineAndTradingWindowPreset() = runBlocking {
+        withRepository { repository ->
+            val profile = repository.onboardingProfile.first()
+            assertEquals(450, profile.wakeMinuteOfDay)
+            assertEquals(0, profile.sleepMinuteOfDay)
+            assertEquals(40, profile.trainingDurationMinutes)
+            assertEquals("home", profile.trainingLocation)
+            assertEquals(defaultTradingSessionWindows(), profile.tradingWindows)
+            assertEquals("builtin:trading-day", profile.selectedPlannerTemplateId)
+            assertEquals(0, profile.lastCompletedStep)
+        }
+    }
+
+    @Test
+    fun onboardingProfilePersistsTypedRoutineAndTradingWindows() = runBlocking {
+        val directory = Files.createTempDirectory("onboarding-profile").toFile()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            val dataStore = PreferenceDataStoreFactory.create(
+                scope = scope,
+                produceFile = { File(directory, "settings.preferences_pb") },
+            )
+            val repository = AppSettingsRepository(dataStore)
+            val customWindows = listOf(
+                TradingSessionWindow("london", "London", 630, 780, true),
+                TradingSessionWindow("ny", "New York", 900, 1020, false),
+            )
+            repository.updateOnboardingProfile {
+                it.copy(
+                    wakeMinuteOfDay = 465,
+                    sleepMinuteOfDay = 30,
+                    trainingDaysMask = 31,
+                    trainingDurationMinutes = 60,
+                    trainingLocation = "gym",
+                    tradingWindows = customWindows,
+                    selectedPlannerTemplateId = "builtin:practice",
+                    welcomeTourCompleted = true,
+                    lastCompletedStep = 4,
+                )
+            }
+
+            val recreated = AppSettingsRepository(dataStore).onboardingProfile.first()
+            assertEquals(465, recreated.wakeMinuteOfDay)
+            assertEquals(30, recreated.sleepMinuteOfDay)
+            assertEquals(31, recreated.trainingDaysMask)
+            assertEquals(60, recreated.trainingDurationMinutes)
+            assertEquals("gym", recreated.trainingLocation)
+            assertEquals(customWindows, recreated.tradingWindows)
+            assertEquals("builtin:practice", recreated.selectedPlannerTemplateId)
+            assertTrue(recreated.welcomeTourCompleted)
+            assertEquals(4, recreated.lastCompletedStep)
+        } finally {
+            scope.cancel()
+            directory.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun invalidOnboardingProfileIsRejectedWithoutPartialPreferenceWrites() = runBlocking {
+        withRepository { repository ->
+            val before = repository.onboardingProfile.first()
+            var rejected = false
+            try {
+                repository.updateOnboardingProfile { it.copy(wakeMinuteOfDay = 1_500) }
+            } catch (_: IllegalArgumentException) {
+                rejected = true
+            }
+
+            assertTrue(rejected)
+            assertEquals(before, repository.onboardingProfile.first())
         }
     }
 
