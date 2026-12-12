@@ -10,8 +10,8 @@ import ir.trader.journal.domain.model.PlannerRoutineConstraints
 import ir.trader.journal.domain.model.PlannerTimeWindow
 import ir.trader.journal.domain.model.PlannerGenerationConflictReason
 import ir.trader.journal.domain.model.Reminder
-import ir.trader.journal.domain.model.PlannerTaskFingerprint
 import java.time.LocalDate
+import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
