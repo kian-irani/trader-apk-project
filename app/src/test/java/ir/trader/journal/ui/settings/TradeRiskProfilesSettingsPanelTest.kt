@@ -33,7 +33,7 @@ class TradeRiskProfilesSettingsPanelTest {
         compose.onNodeWithTag("risk_profile_currency").performTextInput("USD")
         compose.onNodeWithTag("risk_profile_daily_loss").performTextInput("100")
         compose.onNodeWithTag("risk_profile_max_trades").performTextInput("3")
-        compose.onNodeWithTag("risk_profile_save").performScrollTo().performClick()
+        compose.onNodeWithTag("risk_profile_save").performClick()
         compose.waitForIdle()
 
         compose.runOnIdle {
@@ -60,7 +60,7 @@ class TradeRiskProfilesSettingsPanelTest {
 
         compose.onNodeWithTag("risk_profile_name").performTextInput("No currency")
         compose.onNodeWithTag("risk_profile_daily_loss").performTextInput("100")
-        compose.onNodeWithTag("risk_profile_save").performScrollTo().performClick()
+        compose.onNodeWithTag("risk_profile_save").performClick()
 
         compose.onNodeWithTag("risk_profile_validation_error").assertIsDisplayed()
     }
@@ -83,7 +83,7 @@ class TradeRiskProfilesSettingsPanelTest {
             }
         }
 
-        compose.onNodeWithTag("risk_profile_delete").performScrollTo().performClick()
+        compose.onNodeWithTag("risk_profile_delete").performClick()
         compose.waitForIdle()
 
         compose.runOnIdle { assertEquals("profile-delete", deleted) }
