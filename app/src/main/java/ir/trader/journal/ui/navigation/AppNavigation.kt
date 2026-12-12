@@ -276,6 +276,9 @@ fun AppNavigation(container: TraderAppContainer) {
                     onSave = { updated ->
                         scope.launch { container.settings.update { updated } }
                     },
+                    onResetPreferences = {
+                        scope.launch { container.settings.update { AppSettings(hasCompletedOnboarding = true) } }
+                    },
                     onOpenBackup = { navController.navigate(AppDestination.BACKUP.route) },
                 )
             }
