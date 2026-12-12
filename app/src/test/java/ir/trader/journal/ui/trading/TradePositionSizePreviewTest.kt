@@ -1,6 +1,6 @@
 package ir.trader.journal.ui.trading
 
-import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -12,6 +12,7 @@ import ir.trader.journal.domain.model.TradingAccountMetadata
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import java.time.Instant
 import org.junit.Rule
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TradePositionSizePreviewTest {
@@ -64,6 +65,6 @@ class TradePositionSizePreviewTest {
         }
 
         compose.onNodeWithTag("trade_position_size_value_synthetic-trade").assertIsDisplayed()
-        compose.onNodeWithTag("trade_position_size_unavailable_synthetic-trade").assertExists()
+        assertTrue(compose.onAllNodesWithTag("trade_position_size_unavailable_synthetic-trade").fetchSemanticsNodes().isEmpty())
     }
 }
