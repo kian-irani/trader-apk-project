@@ -1,7 +1,7 @@
 ## Unreleased — documentation drift prevention
 
-- Extract deterministic schema-version, milestone-state and donation-address parity rules into pure policy helpers; run their regression tests in the Fast Gate. Synchronize Room v9 and full-app backup codec v6 across both READMEs, FEATURES, STATUS and BUILD_AND_TEST; retain PR/SHA reference validation in Heavy validation only.
-- Complete the NATIVE-14 legacy dependency proof: old root Web/PWA and Android asset-mirror paths are absent; archived source and historical suites remain isolated under `docs/archive/legacy-web/` and are still referenced by the intended build/release/Heavy workflows.
+- Extract deterministic Room/backup version, bilingual milestone-state, offline-first boundary and donation-address parity rules into pure policy helpers; run regression tests in the Fast Gate. Synchronize Room v9 and full-app backup codec v6 across both READMEs, FEATURES, STATUS and BUILD_AND_TEST; keep PR/SHA existence validation in Heavy validation only.
+- Complete the NATIVE-14 legacy dependency proof: old root Web/PWA and Android asset-mirror paths are absent; archived source and historical suites remain isolated under `docs/archive/legacy-web/` and are still consumed by the intended build/release/Heavy workflows.
 
 ## Unreleased — routine-aware planner and reminder reconciliation
 
