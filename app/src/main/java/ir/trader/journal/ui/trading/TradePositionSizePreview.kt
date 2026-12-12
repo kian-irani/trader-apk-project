@@ -35,7 +35,7 @@ fun TradePositionSizePreview(
         PositionSizeCalculator.calculate(trade, account, instrument, nowEpochMillis)
     }
     Column(
-        modifier = Modifier.fillMaxWidth().testTag("trade_position_size_\${trade.id}"),
+        modifier = Modifier.fillMaxWidth().testTag("trade_position_size_${trade.id}"),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
     ) {
         Text(stringResource(R.string.position_size_preview_title), style = MaterialTheme.typography.labelLarge)
@@ -44,7 +44,7 @@ fun TradePositionSizePreview(
                 unavailableMessage(estimate.reason),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.testTag("trade_position_size_unavailable_\${trade.id}"),
+                modifier = Modifier.testTag("trade_position_size_unavailable_${trade.id}"),
             )
             is PositionSizeEstimate.Available -> {
                 Text(
@@ -55,7 +55,7 @@ fun TradePositionSizePreview(
                         estimate.currencyCode,
                     ),
                     style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
-                    modifier = Modifier.testTag("trade_position_size_value_\${trade.id}"),
+                    modifier = Modifier.testTag("trade_position_size_value_${trade.id}"),
                 )
                 Text(
                     stringResource(
@@ -73,7 +73,7 @@ fun TradePositionSizePreview(
                         stringResource(R.string.position_size_capped_maximum),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.tertiary,
-                        modifier = Modifier.testTag("trade_position_size_capped_\${trade.id}"),
+                        modifier = Modifier.testTag("trade_position_size_capped_${trade.id}"),
                     )
                 }
             }
