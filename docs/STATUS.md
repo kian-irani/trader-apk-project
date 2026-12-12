@@ -40,11 +40,12 @@
 - MT5 gap: normalization و Market no-price از migration/backup قبلی به Room v9/Backup v6 حفظ شده‌اند؛ semantic parser/domain mapping و استخراج related-order ticket ادغام شده‌اند اما Inbox persistence پس از سه چرخه CI Blocked است؛ import guard، source-backed account/server identity، matching قطعی و SL/TP history بازند؛ position event تا migration بعدی به Inbox وارد نمی‌شود.
 - Planner: task، recurring item و checklist، template catalog/versioning، generator قطعی، routine constraints، preview/apply، regeneration آینده‌محور و reminder reconcile پایدار با حفاظت snooze و user edits کامل‌اند؛ Backup codec v6 با restore سازگار v5.
 - Onboarding/Settings: Welcome مستقل، wizard قابل Resume، انتخاب قالب با preview واقعی generator، ذخیره template ID، تنظیمات گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in پیاده شده‌اند؛ Welcome guide اکنون از گروه General در Settings دوباره باز می‌شود؛ پاک‌سازی داده‌های Room خارج از این مسیر است.
+- P4 UI/UX: Welcome guide از Settings دوباره باز می‌شود؛ گزارش‌های Life/Wellness در نبود داده state صریح دارند؛ archived habit history و active focus با داده موجود اشتباه نمی‌شوند؛ Backup حالت‌های busy/error دارد؛ Compose regressions در RTL/fontScale 1.8 برای Personal/Wellness/Reports/Backup/Onboarding افزوده شده‌اند. Heavy UI/TalkBack و Device QA همچنان بازند.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
 1. P1-B semantic inbox persistence همچنان Blocked است؛ migration/restore failure باید به‌صورت دو علت مستقل root-cause شود و همان patch تکرار نشود.
-2. P4 در حال بستن navigation، missing-data/error/busy states و regressionهای RTL/font-scale است؛ full Heavy UI/TalkBack و Galaxy A53 هنوز بازند.
+2. P4 implementation برای Welcome navigation، report empty states، Backup busy/error و regressionهای RTL/font-scale ادغام شده است؛ full Heavy UI/TalkBack suite و Galaxy A53 هنوز پذیرش بازند.
 3. dependency proof مربوط به REPO-01 تکمیل شده است؛ گروه اجرایی بعدی DOC-03/K1 است؛ K2 فقط Heavy release preparation و L5/N4/O5 Needs-Owner.
 
 ## آخرین تغییر تحویل
