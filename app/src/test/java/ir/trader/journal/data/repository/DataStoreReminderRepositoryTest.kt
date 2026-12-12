@@ -126,7 +126,7 @@ class DataStoreReminderRepositoryTest {
         updatedAtEpochMillis = now,
         generatedFromTemplateId = "template",
         generatedFromTemplateVersion = 1,
-        generatedFingerprint = "fingerprint",
+        generatedFingerprint = "b".repeat(64),
     )
 
     private companion object {
