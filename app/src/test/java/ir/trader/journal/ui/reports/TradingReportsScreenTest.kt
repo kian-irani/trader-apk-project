@@ -400,6 +400,32 @@ class TradingReportsScreenTest {
     }
 
     @Test
+    fun oneValidClosedTradeUsesTheSparklineEmptyStateInsteadOfDrawingAOnePointChart() {
+        val now = java.time.Instant.parse("2026-01-10T12:00:00Z").toEpochMilli()
+        val single = TradeRecord(
+            id = "single-r-point", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 100.0, stopLoss = 90.0, exitPrice = 110.0,
+            openedAtEpochMillis = now - 2_000L, closedAtEpochMillis = now - 1_000L,
+            profitLoss = 10.0, accountAlias = "Single Point", profitCurrencyCode = "USD",
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(
+                    trades = listOf(single),
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                    nowEpochMillis = now,
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trading_reports_list")
+            .performScrollToNode(hasTestTag("report_cumulative_r_sparkline"))
+        compose.onNodeWithTag("report_cumulative_r_sparkline")
+            .assertContentDescriptionContains("برای رسم روند", substring = true)
+    }
+
+    @Test
     fun rendersSessionBreakdownAndLocalHourHeatCellsWithSmallSampleNotice() {
         val now = java.time.Instant.parse("2026-01-10T12:00:00Z").toEpochMilli()
         val close = java.time.Instant.parse("2026-01-05T09:00:00Z").toEpochMilli()

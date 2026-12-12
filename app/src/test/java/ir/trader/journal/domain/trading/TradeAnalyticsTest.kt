@@ -196,7 +196,7 @@ class TradeAnalyticsTest {
         )
 
         assertEquals(listOf(-1.0, 1.0), TradeAnalytics.cumulativeRealizedR(trades))
-        assertEquals(emptyList<Double>(), TradeAnalytics.cumulativeRealizedR(listOf(riskTrade("single", 10.0, exit = 110.0, closedAt = 10L))))
+        assertEquals(listOf(1.0), TradeAnalytics.cumulativeRealizedR(listOf(riskTrade("single", 10.0, exit = 110.0, closedAt = 10L))))
     }
 
     @Test fun breakevenAndWinsResetTheLongestLossStreak() {
