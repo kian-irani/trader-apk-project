@@ -443,6 +443,7 @@ fun SettingsScreen(
     onResetTemplates: (() -> Unit)? = null,
     onResetUserData: (() -> Unit)? = null,
     onResetProfile: (() -> Unit)? = null,
+    onResetPreferences: (() -> Unit)? = null,
 ) {
     var searchQuery by remember(settings) { mutableStateOf("") }
     var timezone by remember(settings) { mutableStateOf(settings.timezoneId) }
@@ -727,8 +728,12 @@ fun SettingsScreen(
                     Button(onClick = {
                         when (target) {
                             "preferences" -> {
-                                onSave(AppSettings(hasCompletedOnboarding = true))
-                                onResetProfile?.invoke()
+                                if (onResetPreferences != null) {
+                                    onResetPreferences()
+                                } else {
+                                    onSave(AppSettings(hasCompletedOnboarding = true))
+                                    onResetProfile?.invoke()
+                                }
                             }
                             "templates" -> onResetTemplates?.invoke()
                             "data" -> onResetUserData?.invoke()
