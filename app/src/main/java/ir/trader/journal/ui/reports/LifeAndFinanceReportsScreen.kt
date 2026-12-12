@@ -21,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
@@ -39,6 +40,8 @@ import ir.trader.journal.domain.model.NutritionEntry
 import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.WorkoutSession
+import ir.trader.journal.domain.model.DisciplineWeights
+import ir.trader.journal.domain.model.WeeklyReviewDraft
 import java.text.NumberFormat
 import java.time.ZoneId
 import java.util.Locale
@@ -48,6 +51,7 @@ private enum class ReportSection(val title: String) {
     LIFE("زندگی"),
     WELLNESS("سلامت و ورزش"),
     FINANCE("مالی"),
+    INSIGHTS(""),
 }
 
 @Composable
@@ -65,6 +69,10 @@ fun LifeAndFinanceReportsScreen(
     isLoading: Boolean,
     enabledModules: Set<String> = AppModuleRegistry.ids,
     localeTag: String = "fa-IR",
+    insightWeights: DisciplineWeights = DisciplineWeights(),
+    weeklyReviewDrafts: List<WeeklyReviewDraft> = emptyList(),
+    onSaveInsightWeights: suspend (DisciplineWeights) -> Unit = {},
+    onSaveWeeklyReview: suspend (WeeklyReviewDraft) -> Unit = {},
 ) {
     val visibleSections = ReportSection.entries.filter { option ->
         when (option) {
@@ -72,6 +80,8 @@ fun LifeAndFinanceReportsScreen(
             ReportSection.LIFE -> "sleep" in enabledModules || "habits" in enabledModules
             ReportSection.WELLNESS -> "fitness" in enabledModules || "study" in enabledModules
             ReportSection.FINANCE -> "personal" in enabledModules
+            ReportSection.INSIGHTS -> "trading" in enabledModules &&
+                ("sleep" in enabledModules || "habits" in enabledModules || "fitness" in enabledModules || "study" in enabledModules)
         }
     }
     var section by remember(enabledModules) {
@@ -80,15 +90,20 @@ fun LifeAndFinanceReportsScreen(
     val now = System.currentTimeMillis()
     val cutoff = now - 30L * 24L * 60L * 60L * 1000L
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
-    val recentSleep = sleepRecords.filter { it.wakeTimeEpochMillis >= cutoff }
+    val recentSleep = sleepRecords.filter { it.wakeTimeEpochMillis in cutoff..now }
+    val recentHabitStartEpochDay = java.time.Instant.ofEpochMilli(cutoff).atZone(zone).toLocalDate().toEpochDay()
+    val todayEpochDay = java.time.Instant.ofEpochMilli(now).atZone(zone).toLocalDate().toEpochDay()
     val recentHabits = habitLogs.filter { log ->
-        log.dateEpochDay >= java.time.Instant.ofEpochMilli(cutoff).atZone(zone).toLocalDate().toEpochDay()
+        log.dateEpochDay in recentHabitStartEpochDay..todayEpochDay
     }
-    val recentWorkouts = workoutSessions.filter { it.startedAtEpochMillis >= cutoff }
-    val recentHydration = hydrationEntries.filter { it.consumedAtEpochMillis >= cutoff }
-    val recentNutrition = nutritionEntries.filter { it.consumedAtEpochMillis >= cutoff }
-    val recentFocus = focusSessions.filter { it.startedAtEpochMillis >= cutoff }
-    val recentFinance = financeTransactions.filter { it.occurredAtEpochMillis >= cutoff }
+    val recentWorkouts = workoutSessions.filter { it.startedAtEpochMillis in cutoff..now }
+    val recentHydration = hydrationEntries.filter { it.consumedAtEpochMillis in cutoff..now }
+    val recentNutrition = nutritionEntries.filter { it.consumedAtEpochMillis in cutoff..now }
+    val recentFocus = focusSessions.filter { session ->
+        session.startedAtEpochMillis in cutoff..now &&
+            session.endedAtEpochMillis?.let { it in session.startedAtEpochMillis..now } == true
+    }
+    val recentFinance = financeTransactions.filter { it.occurredAtEpochMillis in cutoff..now }
     val activeHabits = habits.count { !it.isArchived }
     val completedHabitLogs = recentHabits.count { it.value > 0.0 }
     val averageSleepMinutes = recentSleep.takeIf { it.isNotEmpty() }?.map { it.durationMinutes }?.average()
@@ -116,7 +131,7 @@ fun LifeAndFinanceReportsScreen(
                     selected = section == item,
                     onClick = { section = item },
                     modifier = Modifier.testTag("reports_section_" + item.name.lowercase()),
-                    label = { Text(item.title) },
+                    label = { Text(if (item == ReportSection.INSIGHTS) stringResource(R.string.insights_section_title) else item.title) },
                 )
             }
         }
@@ -127,6 +142,22 @@ fun LifeAndFinanceReportsScreen(
                 TraderLoadingState("در حال بارگذاری داده‌ها…", testTag = "reports_loading")
             } else if (section == ReportSection.TRADING) {
                 TradingReportsScreen(trades, timezoneId, false, localeTag = localeTag)
+            } else if (section == ReportSection.INSIGHTS) {
+                LifeTradingInsightsScreen(
+                    trades = trades,
+                    sleepRecords = recentSleep,
+                    habits = habits,
+                    habitLogs = recentHabits,
+                    focusSessions = recentFocus,
+                    hydrationEntries = recentHydration,
+                    timezoneId = timezoneId,
+                    localeTag = localeTag,
+                    weights = insightWeights,
+                    weeklyReviews = weeklyReviewDrafts,
+                    nowEpochMillis = System.currentTimeMillis(),
+                    onSaveWeights = onSaveInsightWeights,
+                    onSaveWeeklyReview = onSaveWeeklyReview,
+                )
             } else if (
                 section == ReportSection.LIFE &&
                 recentSleep.isEmpty() &&
@@ -157,6 +188,7 @@ fun LifeAndFinanceReportsScreen(
                 ) {
                     when (section) {
                         ReportSection.TRADING -> Unit
+                        ReportSection.INSIGHTS -> Unit
                         ReportSection.LIFE -> LifeReportContent(
                             averageSleepMinutes = averageSleepMinutes,
                             activeHabits = activeHabits,
