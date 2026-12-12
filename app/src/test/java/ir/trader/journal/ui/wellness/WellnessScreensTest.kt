@@ -131,6 +131,17 @@ class WellnessScreensTest {
     }
 
     @Test
+    fun hydrationNutritionAndFocusExplainTheirEmptyStates() {
+        render(enabledModules = setOf("fitness", "study"))
+        composeRule.onNodeWithTag("wellness_tab_hydration").performClick()
+        composeRule.onNodeWithTag("hydration_empty").assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_nutrition").performClick()
+        composeRule.onNodeWithTag("nutrition_empty").assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_focus").performClick()
+        composeRule.onNodeWithTag("focus_empty").assertIsDisplayed()
+    }
+
+    @Test
     fun createsWorkoutPlan() {
         var saved: WorkoutPlan? = null
         render(onSaveWorkoutPlan = { saved = it })
