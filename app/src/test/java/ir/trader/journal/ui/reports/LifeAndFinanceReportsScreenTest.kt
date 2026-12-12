@@ -25,7 +25,7 @@ class LifeAndFinanceReportsScreenTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
-    fun reportLoadingAndDisabledStatesAreExplicit() {
+    fun reportLoadingStateIsExplicit() {
         compose.setContent {
             TraderJournalTheme {
                 LifeAndFinanceReportsScreen(
@@ -37,6 +37,10 @@ class LifeAndFinanceReportsScreenTest {
             }
         }
         compose.onNodeWithTag("reports_loading").assertIsDisplayed()
+    }
+
+    @Test
+    fun reportDisabledStateIsExplicit() {
         compose.setContent {
             TraderJournalTheme {
                 LifeAndFinanceReportsScreen(
