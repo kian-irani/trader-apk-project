@@ -62,7 +62,7 @@
       "note": null,
       "hour": 8,
       "minute": 30,
-      "daysMask": 0,
+      "daysMask": 127,
       "oneTimeAtEpochMillis": null,
       "isEnabled": true,
       "createdAtEpochMillis": 1,
