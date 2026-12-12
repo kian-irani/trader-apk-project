@@ -442,6 +442,7 @@ fun AppNavigation(container: TraderAppContainer) {
                             preview.tasksToUpsert,
                         )
                     },
+                    onSaveTemplate = { template -> container.plannerTemplateRepository.saveTemplate(template) },
                     isLoading = tasks == null || selectedStatuses == null,
                 )
             }
