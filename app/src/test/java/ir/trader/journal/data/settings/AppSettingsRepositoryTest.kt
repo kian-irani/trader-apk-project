@@ -211,6 +211,7 @@ class AppSettingsRepositoryTest {
                 timezoneId = "Asia/Tehran",
                 localeTag = "fa-IR",
                 primarySymbol = "XAUUSD",
+                brokerUtcOffsetHours = 2,
             )
             val profile = OnboardingProfile(
                 wakeMinuteOfDay = 465,
@@ -228,6 +229,7 @@ class AppSettingsRepositoryTest {
 
             assertEquals("Asia/Tehran", repository.settings.first().timezoneId)
             assertEquals("XAUUSD", repository.settings.first().primarySymbol)
+            assertEquals(2, repository.settings.first().brokerUtcOffsetHours)
             assertTrue(repository.settings.first().hasCompletedOnboarding)
             assertEquals(profile, repository.onboardingProfile.first())
         }
