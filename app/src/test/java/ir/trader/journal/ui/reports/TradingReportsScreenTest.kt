@@ -4,6 +4,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.performScrollToNode
@@ -303,6 +304,38 @@ class TradingReportsScreenTest {
         compose.onNodeWithText("داده‌ای برای این بازه وجود ندارد").fetchSemanticsNode()
     }
 
+
+    @Test
+    fun openTradesShowExplicitEmptyTimeBreakdownsAndAStableEmptyGrid() {
+        val now = java.time.Instant.parse("2026-01-10T12:00:00Z").toEpochMilli()
+        val openTrade = TradeRecord(
+            id = "still-open",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            openedAtEpochMillis = now - 60_000L,
+            accountAlias = "Open-only",
+            profitCurrencyCode = "USD",
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(
+                    trades = listOf(openTrade),
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                    nowEpochMillis = now,
+                )
+            }
+        }
+
+        compose.onNodeWithTag("report_session_empty").assertIsDisplayed()
+        compose.onNodeWithTag("report_heatmap_empty").assertIsDisplayed()
+        assertEquals(
+            168,
+            compose.onAllNodesWithTag("report_heatmap_cell").fetchSemanticsNodes().size,
+        )
+    }
+
     @Test
     fun rendersSessionBreakdownAndLocalHourHeatCellsWithSmallSampleNotice() {
         val now = java.time.Instant.parse("2026-01-10T12:00:00Z").toEpochMilli()
@@ -321,7 +354,18 @@ class TradingReportsScreenTest {
 
         compose.onNodeWithTag("trading_reports_list").performScrollToNode(hasTestTag("report_session_london"))
         compose.onNodeWithTag("report_session_london").assertIsDisplayed()
-        compose.onNodeWithTag("report_heat_monday_9").assertExists()
+        compose.onNodeWithTag("report_heatmap_grid").assertIsDisplayed()
+        compose.onNodeWithTag("report_heat_monday_9")
+            .assertContentDescriptionContains("دوشنبه ساعت 09:00؛ معاملات بسته: 1")
+        compose.onNodeWithTag("report_heat_saturday_0").assertExists()
+        compose.onNodeWithTag("report_heatmap_hour_23").assertExists()
+        assertEquals(
+            168,
+            compose.onAllNodesWithTag("report_heatmap_cell").fetchSemanticsNodes().size,
+        )
+        listOf("saturday", "sunday", "monday", "tuesday", "wednesday", "thursday", "friday")
+            .forEach { day -> compose.onNodeWithTag("report_heatmap_row_$day").assertExists() }
+        compose.onNodeWithTag("report_heatmap_sample_warning").assertIsDisplayed()
         compose.onNodeWithText("کمتر از ۳۰ معامله دارای نتیجه؛ فقط توصیفی است.").assertExists()
     }
 }
