@@ -123,6 +123,7 @@ fun TradingScreen(
     onRetry: (() -> Unit)? = null,
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
+    var reviewTarget by remember { mutableStateOf<TradeRecord?>(null) }
     var showEditor by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<TradeRecord?>(null) }
     var editingNotification by remember { mutableStateOf<Mt5PendingNotification?>(null) }
@@ -265,6 +266,7 @@ fun TradingScreen(
             setups = setups,
             loadError = loadError,
             onRetry = onRetry,
+            onReview = { reviewTarget = it },
             onEdit = { editing = it; showEditor = true },
             onDelete = { deleteTarget = it },
         )
@@ -389,4 +391,15 @@ fun TradingScreen(
             deleteTarget = null
         },
     )
+    reviewTarget?.let { trade ->
+        TradeReviewSheet(
+            trade = trade,
+            setups = setups,
+            onDismiss = { reviewTarget = null },
+            onSave = { reviewed ->
+                onSaveTrade(reviewed)
+                reviewTarget = null
+            },
+        )
+    }
 }

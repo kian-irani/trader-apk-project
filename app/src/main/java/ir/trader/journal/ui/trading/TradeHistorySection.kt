@@ -105,6 +105,7 @@ internal fun TradeHistorySection(
     trades: List<TradeRecord>,
     filteredTrades: List<TradeRecord>,
     setups: List<TradeSetup>,
+    onReview: (TradeRecord) -> Unit,
     loadError: String? = null,
     onRetry: (() -> Unit)? = null,
     onEdit: (TradeRecord) -> Unit,
@@ -192,6 +193,10 @@ internal fun TradeHistorySection(
                         Text("چک‌لیست: ${listOf(checklist.sessionTime, checklist.keyLevel, checklist.marketStructure, checklist.trigger, checklist.stopLoss, checklist.takeProfit).count { it }}/6")
                         if (plainNotes.isNotBlank()) Text(plainNotes, style = MaterialTheme.typography.bodySmall)
                         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                            TextButton(
+                                onClick = { onReview(trade) },
+                                modifier = Modifier.testTag("trade_review_${trade.id}"),
+                            ) { Text(stringResource(R.string.v2_review_title)) }
                             TextButton(onClick = { onEdit(trade) }) { Text("ویرایش") }
                             TextButton(onClick = { onDelete(trade) }) { Text("حذف") }
                         }

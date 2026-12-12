@@ -53,6 +53,27 @@ class TraderPresentationTest {
     }
 
     @Test
+    fun reviewDraftClearsOldSetupSnapshotWhenSetupChanges() {
+        val trade = TradeRecord(
+            id = "review-domain",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            openedAtEpochMillis = 10L,
+            setupId = "old",
+            setupRuleTitles = mapOf("old-rule" to "Old rule"),
+            setupChecklist = mapOf("old-rule" to true),
+        )
+
+        val reviewed = TradeReviewDraft(setupId = "new").applyTo(trade, 20L)
+
+        assertEquals("new", reviewed.setupId)
+        assertEquals(emptyMap<String, String>(), reviewed.setupRuleTitles)
+        assertEquals(emptyMap<String, Boolean>(), reviewed.setupChecklist)
+        assertEquals(20L, reviewed.updatedAtEpochMillis)
+    }
+
+    @Test
     fun semanticColorsMeetWcagAaOnEverySurfaceTheyAreUsedOn() {
         val lightSurfaces = listOf(0xFFFFFFFFL, 0xFFF5F7FAL, 0xFFE7EEF3L)
         val darkSurfaces = listOf(0xFF111E2BL, 0xFF09131FL, 0xFF1B2B3AL, 0xFF000000L)
