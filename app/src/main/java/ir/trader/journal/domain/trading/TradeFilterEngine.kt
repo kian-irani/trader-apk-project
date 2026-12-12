@@ -20,37 +20,26 @@ object TradeFilterEngine {
         val zone = ZoneId.of(timezoneId)
         val setupNames = setups.associate { it.id to it.name }
         return trades.filter { trade ->
-            matchesText(criteria.query, trade, setupNames[trade.setupId]) &&
-                matchesText(criteria.symbol, trade, null, symbolOnly = true) { trade.symbol } &&
-                matchesText(criteria.accountAlias, trade, null, accountOnly = true) { trade.accountAlias.orEmpty() } &&
+            matchesFields(
+                criteria.query,
+                trade.symbol,
+                TradeNotesCodec.decode(trade.notes).first,
+                trade.accountAlias,
+                setupNames[trade.setupId],
+                trade.setupRuleTitles.values.joinToString(" "),
+                trade.mistakeTags.joinToString(" "),
+                trade.direction.name,
+            ) &&
+                matchesFields(criteria.symbol, trade.symbol) &&
+                matchesFields(criteria.accountAlias, trade.accountAlias) &&
                 (criteria.setupId == null || trade.setupId == criteria.setupId) &&
                 (criteria.sessionId == null || matchesSession(trade, criteria.sessionId)) &&
                 matchesDateRange(trade, criteria, zone)
         }
     }
 
-    private fun matchesText(
-        query: String,
-        trade: TradeRecord,
-        setupName: String?,
-        symbolOnly: Boolean = false,
-        accountOnly: Boolean = false,
-        value: () -> String = { "" },
-    ): Boolean {
-        if (query.isBlank()) return true
-        if (symbolOnly || accountOnly) return PersianTextNormalizer.matches(query, value())
-        val plainNotes = TradeNotesCodec.decode(trade.notes).first
-        return PersianTextNormalizer.matches(
-            query,
-            trade.symbol,
-            plainNotes,
-            trade.accountAlias,
-            setupName,
-            trade.setupRuleTitles.values.joinToString(" "),
-            trade.mistakeTags.joinToString(" "),
-            trade.direction.name,
-        )
-    }
+    private fun matchesFields(query: String, vararg fields: String?): Boolean =
+        query.isBlank() || PersianTextNormalizer.matches(query, *fields)
 
     private fun matchesDateRange(
         trade: TradeRecord,
@@ -59,8 +48,7 @@ object TradeFilterEngine {
     ): Boolean {
         if (criteria.fromEpochDay == null && criteria.toEpochDay == null) return true
         val timestamp = trade.closedAtEpochMillis ?: trade.openedAtEpochMillis
-        val date = Instant.ofEpochMilli(timestamp).atZone(zone).toLocalDate()
-        val epochDay = date.toEpochDay()
+        val epochDay = Instant.ofEpochMilli(timestamp).atZone(zone).toLocalDate().toEpochDay()
         return (criteria.fromEpochDay == null || epochDay >= criteria.fromEpochDay) &&
             (criteria.toEpochDay == null || epochDay <= criteria.toEpochDay)
     }
