@@ -106,10 +106,9 @@ class DataStoreReminderRepository internal constructor(
         store.edit { preferences ->
             val current = decodeReminders(preferences[remindersKey].orEmpty())
             val target = current.firstOrNull { it.id == reminderId }
-            val retained = if (
-                target?.id?.startsWith("planner-task:") == true &&
+            val keepGeneratedCancellation = target?.id?.startsWith("planner-task:") == true &&
                 target.generatedContentFingerprint != null
-            ) {
+            val retained = if (keepGeneratedCancellation) {
                 current.map { reminder ->
                     if (reminder.id == reminderId) reminder.copy(
                         isEnabled = false,
@@ -123,7 +122,7 @@ class DataStoreReminderRepository internal constructor(
                 }
             } else current.filterNot { it.id == reminderId }
             preferences[remindersKey] = encodeReminders(retained)
-            if (target?.id?.startsWith("planner-task:") != true) {
+            if (!keepGeneratedCancellation) {
                 preferences[logsKey] = encodeLogs(
                     decodeLogs(preferences[logsKey].orEmpty()).filterNot { it.reminderId == reminderId },
                 )
