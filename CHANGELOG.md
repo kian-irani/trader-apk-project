@@ -1,5 +1,5 @@
 ## Unreleased
-- Align the root agent charter byte-for-byte with the owner-supplied AGENTS.md attachment.
+- Align the root agent charter with the owner-supplied AGENTS.md attachment and replace obsolete operations-document references with the canonical manual.
 - Reset governance sources, execution order, docs-sync scope and checkpoint status format.
 
 ## Unreleased — shared Compose states and MT5 close preview
