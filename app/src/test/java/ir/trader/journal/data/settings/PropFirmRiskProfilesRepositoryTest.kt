@@ -24,8 +24,8 @@ class PropFirmRiskProfilesRepositoryTest {
                 sourceLabel = "Rulebook | Section 4",
                 currencyCode = "USD",
                 accountAlias = "Monta | Primary",
-                dailyLossLimit = 100.25,
-                weeklyLossLimit = 250.5,
+                dailyDrawdownLimit = 100.25,
+                weeklyDrawdownLimit = 250.5,
                 overallDrawdownLimit = 500.75,
                 maxTradesPerDay = 3,
                 cooldownMinutes = 90,
@@ -53,7 +53,7 @@ class PropFirmRiskProfilesRepositoryTest {
                 name = "Keep",
                 sourceLabel = "Demo policy",
                 currencyCode = "EUR",
-                dailyLossLimit = 75.0,
+                dailyDrawdownLimit = 75.0,
             )
 
             repository.save(original)
