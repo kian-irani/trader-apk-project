@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="trade_filter_title">Filter trade journal</string>
-    <string name="trade_filter_date_basis">Date range uses trade close time (open time for open trades). Session windows are approximate local business hours and can overlap.</string>
+    <string name="trade_filter_date_basis">Date range uses trade close time (open time for open trades). Session filters include closed trades only; their approximate local business-hour windows can overlap.</string>
     <string name="trade_filter_search_label">Search notes, symbols, setup and tags</string>
     <string name="trade_filter_symbol_label">Symbol</string>
     <string name="trade_filter_account_label">Journal account label</string>
