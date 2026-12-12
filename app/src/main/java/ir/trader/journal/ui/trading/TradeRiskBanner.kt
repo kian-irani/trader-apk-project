@@ -41,8 +41,8 @@ fun TradeRiskBanner(
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
     val liveNowEpochMillis by produceState(initialValue = nowEpochMillis) {
         while (true) {
-            value = System.currentTimeMillis()
             delay(30_000L)
+            value = System.currentTimeMillis()
         }
     }
     val evaluations = remember(trades, profiles, zone, liveNowEpochMillis) {
