@@ -172,8 +172,8 @@ def main() -> None:
         trading_files = sorted(trading_directory.glob("*.kt"))
         if not settings_files or not trading_files:
             fail("Native MT5 user-flow source packages are empty")
-        settings_code = "\\n".join(path.read_text(encoding="utf-8") for path in settings_files)
-        trading_code = "\\n".join(path.read_text(encoding="utf-8") for path in trading_files)
+        settings_code = "\n".join(path.read_text(encoding="utf-8") for path in settings_files)
+        trading_code = "\n".join(path.read_text(encoding="utf-8") for path in trading_files)
         navigation_code = navigation_source.read_text(encoding="utf-8")
     except OSError as exc:
         fail(f"cannot read Native MT5 user-flow source: {exc}")
