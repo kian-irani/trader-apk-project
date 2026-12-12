@@ -63,4 +63,12 @@
 
     <string name="onboarding_template_reminder_impact">Reminders: %1$d new · %2$d updated · %3$d cancelled</string>
     <string name="onboarding_template_conflict">Conflict: %1$s overlaps with %2$s</string>
+
+    <string name="onboarding_template_selection_intro">Choose a base plan. You can change it later in Planner.</string>
+    <string name="onboarding_template_activity_count">%1$d activities in this template</string>
+    <string name="onboarding_template_preview_activity_count">%1$d activities in the next-week preview</string>
+    <string name="onboarding_template_conflict_count">%1$d conflicts need review</string>
+    <string name="onboarding_template_selected">Selected plan: %1$s</string>
+    <string name="onboarding_template_not_selected">Not selected</string>
+    <string name="onboarding_template_review_summary">Preview: %1$d activities · %2$d conflicts</string>
 </resources>
