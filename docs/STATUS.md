@@ -22,7 +22,7 @@
 | P0 — Legacy audit | Complete | هشت تصویر با grammar مصنوعی map شده‌اند؛ parser boundary و structured-field assertions تثبیت شده‌اند |
 | P1 — MT5 engine | In progress | parser domain برای Order/Deal/Position Modified، ticketهای typed و old/new SL/TP ادغام شده‌اند؛ Inbox هنوز semantic price و Position Modified را fail-closed رد می‌کند؛ persistence/matching گروه P1-B Blocked است |
 | P2 — Automatic planner | Complete | قالب‌های versioned، generator قطعی، routine constraints، preview اثر task/reminder، regeneration آینده‌محور، reconcile پایدار و حفاظت snooze/user edits؛ Backup v6 با restore سازگار v5 |
-| P3 — Welcome/Settings | Partial | wizard سه‌مرحله‌ای resumable، پروفایل/روتین typed در DataStore و editor تنظیمات ادغام شده؛ trading windows و پیوند generator در P2-B تکمیل می‌شود؛ permissionها opt-in باقی می‌مانند |
+| P3 — Welcome/Settings | Partial | wizard سه‌مرحله‌ای resumable، پروفایل/روتین/trading windows typed در DataStore و generator preview ادغام شده؛ Welcome tour، template selection و Settings گروه‌بندی‌شده بازند؛ permissionها opt-in باقی می‌مانند |
 | P4 — UX/QA | In progress | loading/error/empty stateهای مشترک و قابل‌دسترس در Planner/Life/Wellness/Personal/Trading/Reports؛ پوشش Backup/Settings/Onboarding، RTL/LTR و Heavy suite باز است |
 
 ## شواهد Legacy
