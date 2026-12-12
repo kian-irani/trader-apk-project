@@ -3,11 +3,13 @@ package ir.trader.journal.ui.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -18,6 +20,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.testTag
 import ir.trader.journal.ui.theme.TraderSpacing
 
 enum class TraderStatusTone { NEUTRAL, POSITIVE, ATTENTION, NEGATIVE }
@@ -112,6 +115,48 @@ fun TraderEmptyState(
             Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
             Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+    }
+}
+
+/** Shared, TalkBack-readable loading state for screens backed by local repositories. */
+@Composable
+fun TraderLoadingState(
+    message: String,
+    modifier: Modifier = Modifier,
+    testTag: String = "trader_loading_state",
+) {
+    Row(
+        modifier = modifier.fillMaxWidth().testTag(testTag).semantics(mergeDescendants = true) {
+            contentDescription = message
+        }.padding(vertical = TraderSpacing.md),
+        horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        CircularProgressIndicator(
+            modifier = Modifier.size(20.dp),
+            strokeWidth = 2.dp,
+        )
+        Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** Shared error presentation; it never hides the underlying data or claims a save succeeded. */
+@Composable
+fun TraderErrorState(
+    message: String,
+    modifier: Modifier = Modifier,
+    testTag: String = "trader_error_state",
+) {
+    Card(
+        modifier = modifier.fillMaxWidth().testTag(testTag),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+    ) {
+        Text(
+            message,
+            modifier = Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onErrorContainer,
+        )
     }
 }
 
