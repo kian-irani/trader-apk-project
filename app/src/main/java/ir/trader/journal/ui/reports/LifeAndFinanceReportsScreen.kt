@@ -21,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
@@ -50,7 +51,7 @@ private enum class ReportSection(val title: String) {
     LIFE("زندگی"),
     WELLNESS("سلامت و ورزش"),
     FINANCE("مالی"),
-    INSIGHTS("بینش‌ها"),
+    INSIGHTS(""),
 }
 
 @Composable
@@ -127,7 +128,7 @@ fun LifeAndFinanceReportsScreen(
                     selected = section == item,
                     onClick = { section = item },
                     modifier = Modifier.testTag("reports_section_" + item.name.lowercase()),
-                    label = { Text(item.title) },
+                    label = { Text(if (item == ReportSection.INSIGHTS) stringResource(R.string.insights_section_title) else item.title) },
                 )
             }
         }
