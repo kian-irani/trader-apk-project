@@ -65,7 +65,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 - Room و DataStore
 - Coroutines/Flow و معماری Presentation/Domain/Data
 - JDK 17، Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin 2.3.0 و Android SDK 36 طبق وضعیت Toolchain فعلی ثبت‌شده در CI/ADR.
-- Room schema فعلی v7؛ migration 5→6 در PR #201 و migration 6→7 در PR #214 ادغام شده‌اند؛ backup schema نسخه ۳ با فیلد nullable جدید و سازگاری backward باقی مانده است.
+- یادداشت تاریخی نسخه‌های اولیه: migrationهای 5→6 و 6→7 در PRهای قدیمی اضافه شدند؛ نسخه جاری Room v10 و full-app backup codec v7 است.
 
 نسخه Toolchain تنها پس از بررسی سازگاری Kotlin/Compose/AGP/Gradle/JDK و CI تغییر می‌کند. PRهای Major Dependabot به‌صورت گروهی Merge نمی‌شوند.
 
@@ -307,8 +307,8 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 
 ### L — Professional trade journal
 هر تغییر Room مشمول schema snapshot تولیدشده، migration، data-preservation test، backup codec version bump و backward restore test است.
-- **L1 Playbook:** setupهای قابل تعریف، rule checklist، tag روی معامله، win rate و average R per setup؛ enforcement نرم است و ذخیره معامله را مسدود نمی‌کند.
-- **L2 Psychology:** emotion قبل/بعد اختیاری، mistake tags و plan-adherence flag.
+- **L1 Playbook — integrated:** کاتالوگ ستاپ‌های قابل‌تعریف، قوانین حداکثر ۱۲تایی، selection per-trade، snapshot عناوین قوانین و checklist نرم؛ win rate و average realized R فقط از معاملات بسته با stop اولیه معتبر محاسبه می‌شوند.
+- **L2 Psychology — integrated:** emotion قبل/بعد ۱ تا ۵، mistake tags محدود به واژگان مشخص و plan-adherence اختیاری؛ تمام فیلدها محلی و nullable هستند و داده تاریخی بدون این فیلدها معتبر می‌ماند.
 - **L3 Statistics v2:** expectancy، profit factor، max drawdown in R، streaks، symbol/session/weekday و heatmap ساعت×روز محلی؛ minimum-sample warning.
 - **L4 Saved filters/export:** فیلترهای ذخیره‌شده و CSV/Markdown export از طریق SAF.
 - **L5 Screenshot attachments — Needs-Owner:** ADR درباره backup inclusion/size پیش از پیاده‌سازی؛ پس از پذیرش، Photo Picker و app-private storage.
@@ -336,7 +336,7 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - **O7 Contextual reminders:** opt-in، rule-based، rate-limited، deduplicated و سازگار با quiet hours.
 
 ### ترتیب اجرای این فازها
-Step A: WORKFLOW-02، dependency proof گروه REPO-01، DOC-03/K1 و O3 تکمیل شده‌اند؛ K3 نیز تکمیل شده؛ BRANCH-01 automation فعال است و حذف refs همچنان مالک‌محور است. پس از آن Step B به ترتیب K4، K6، L1، L2، L3، L4، L6، سپس K5 اجرا می‌شود. K2 فقط در release preparation و با دستور مالک. Step C به ترتیب M1–M4، N1–N3، O1–O4، O6–O7 است. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند. ریزتسک‌ها در PLAN.md ثبت شده‌اند.
+Step A: WORKFLOW-02، dependency proof گروه REPO-01، DOC-03/K1 و O3 تکمیل شده‌اند؛ K3 نیز تکمیل شده؛ BRANCH-01 automation فعال است و حذف refs همچنان مالک‌محور است. پس از آن Step B: K4 و K6 و L1-L2 ادغام شده‌اند؛ گروه بعدی L3 است و سپس L4/L6 و K5 اجرا می‌شوند. K2 فقط در release preparation و با دستور مالک. Step C به ترتیب M1–M4، N1–N3، O1–O4، O6–O7 است. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند. ریزتسک‌ها در PLAN.md ثبت شده‌اند.
 
 ## 11. نقشه پس از انتشار — Q تا U (Planned؛ اجرا ممنوع تا Gate مالک)
 

@@ -25,7 +25,10 @@ class FullAppBackupCodecTest {
 
         assertEquals(payload, decoded)
         assertNull(decoded.room.mt5InboxEvents.last().price)
-        assertTrue(encoded.contains("\"schemaVersion\":6"))
+        assertTrue(encoded.contains("\"schemaVersion\":7"))
+        assertTrue(encoded.contains("\"tradeSetups\""))
+        assertTrue(encoded.contains("\"emotionBefore\":2"))
+        assertTrue(encoded.contains("\"planAdherence\":true"))
         assertTrue(encoded.contains("\"mt5InboxEvents\""))
         assertTrue(encoded.contains("\"reminderLogs\""))
         assertTrue(encoded.contains("\"generatedContentFingerprint\""))
@@ -33,10 +36,44 @@ class FullAppBackupCodecTest {
     }
 
     @Test
+    fun legacyV6BackupWithoutPlaybookFieldsRestoresWithEmptyDefaults() {
+        val current = FullAppBackupCodec.encode(samplePayload())
+        val legacy = current
+            .replace("\"schemaVersion\":7", "\"schemaVersion\":6")
+            .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
+            .replace(",\"setupId\":\"setup-1\"", "")
+            .replace(",\"setupRuleTitlesJson\":\"{\\\"rule-1\\\":\\\"Retest\\\"}\"", "")
+            .replace(",\"setupChecklistJson\":\"{\\\"rule-1\\\":true}\"", "")
+            .replace(",\"emotionBefore\":2", "")
+            .replace(",\"emotionAfter\":4", "")
+            .replace(",\"mistakeTagsJson\":\"[\\\"FOMO\\\"]\"", "")
+            .replace(",\"planAdherence\":true", "")
+
+        val decoded = FullAppBackupCodec.decode(legacy)
+        assertTrue(decoded.room.tradeSetups.isEmpty())
+        val legacyTrade = decoded.room.tradeRecords.single()
+        assertNull(legacyTrade.setupId)
+        assertNull(legacyTrade.setupRuleTitlesJson)
+        assertNull(legacyTrade.setupChecklistJson)
+        assertNull(legacyTrade.emotionBefore)
+        assertNull(legacyTrade.emotionAfter)
+        assertNull(legacyTrade.mistakeTagsJson)
+        assertNull(legacyTrade.planAdherence)
+    }
+
+    @Test
     fun legacyV5ReminderWithoutGeneratedMetadataRestoresWithNullDefaults() {
         val current = FullAppBackupCodec.encode(samplePayload())
         val legacy = current
-             .replace("\"schemaVersion\":6", "\"schemaVersion\":5")
+            .replace("\"schemaVersion\":7", "\"schemaVersion\":5")
+            .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
+            .replace(",\"setupId\":\"setup-1\"", "")
+            .replace(",\"setupRuleTitlesJson\":\"{\\\"rule-1\\\":\\\"Retest\\\"}\"", "")
+            .replace(",\"setupChecklistJson\":\"{\\\"rule-1\\\":true}\"", "")
+            .replace(",\"emotionBefore\":2", "")
+            .replace(",\"emotionAfter\":4", "")
+            .replace(",\"mistakeTagsJson\":\"[\\\"FOMO\\\"]\"", "")
+            .replace(",\"planAdherence\":true", "")
             .replace(",\"generatedContentFingerprint\":\"fingerprint-1\"", "")
             .replace(",\"snoozedUntilEpochMillis\":1893456000000", "")
 
@@ -65,7 +102,15 @@ class FullAppBackupCodecTest {
     fun legacyV4WithoutPlannerTemplatesOrGeneratedTaskMetadataRestoresAsManualTasks() {
         val current = FullAppBackupCodec.encode(samplePayload())
         val legacy = current
-             .replace("\"schemaVersion\":6", "\"schemaVersion\":4")
+             .replace("\"schemaVersion\":7", "\"schemaVersion\":4")
+            .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
+            .replace(",\"setupId\":\"setup-1\"", "")
+            .replace(",\"setupRuleTitlesJson\":\"{\\\"rule-1\\\":\\\"Retest\\\"}\"", "")
+            .replace(",\"setupChecklistJson\":\"{\\\"rule-1\\\":true}\"", "")
+            .replace(",\"emotionBefore\":2", "")
+            .replace(",\"emotionAfter\":4", "")
+            .replace(",\"mistakeTagsJson\":\"[\\\"FOMO\\\"]\"", "")
+            .replace(",\"planAdherence\":true", "")
             .replace(",\"plannerTemplates\":[{\"id\":\"template-1\",\"name\":\"Trading\",\"description\":\"Daily\",\"version\":2,\"activitiesJson\":\"[]\",\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
             .replace(",\"generatedFromTemplateId\":\"template-1\"", "")
             .replace(",\"generatedFromTemplateVersion\":2", "")
@@ -93,7 +138,15 @@ class FullAppBackupCodecTest {
     fun decodesLegacyV1TradeRecordsWithUnknownAccountAndCurrencyAsNull() {
         val current = FullAppBackupCodec.encode(samplePayload())
         val legacy = current
-              .replace("\"schemaVersion\":6", "\"schemaVersion\":1")
+              .replace("\"schemaVersion\":7", "\"schemaVersion\":1")
+            .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
+            .replace(",\"setupId\":\"setup-1\"", "")
+            .replace(",\"setupRuleTitlesJson\":\"{\\\"rule-1\\\":\\\"Retest\\\"}\"", "")
+            .replace(",\"setupChecklistJson\":\"{\\\"rule-1\\\":true}\"", "")
+            .replace(",\"emotionBefore\":2", "")
+            .replace(",\"emotionAfter\":4", "")
+            .replace(",\"mistakeTagsJson\":\"[\\\"FOMO\\\"]\"", "")
+            .replace(",\"planAdherence\":true", "")
             .replace(",\"accountAlias\":\"Monta Primary\"", "")
             .replace(",\"profitCurrencyCode\":\"USD\"", "")
             .replace(",\"mt5AccountTicket\":\"123456\"", "")
@@ -107,7 +160,7 @@ class FullAppBackupCodecTest {
     @Test
     fun rejectsUnsupportedSchemaAndMalformedPayload() {
         val payload = FullAppBackupCodec.encode(samplePayload())
-        val futureVersion = payload.replace("\"schemaVersion\":6", "\"schemaVersion\":99")
+        val futureVersion = payload.replace("\"schemaVersion\":7", "\"schemaVersion\":99")
 
         assertTrue(runCatching { FullAppBackupCodec.decode(futureVersion) }.isFailure)
         assertTrue(runCatching { FullAppBackupCodec.decode("{broken") }.isFailure)
@@ -140,7 +193,19 @@ class FullAppBackupCodecTest {
             sleepRecords = listOf(SleepRecordEntity("sleep-1", 100L, 900L, 4, "rested", 1L, 2L, "source-1", "com.example.health", 12_600, 12_600)),
             habits = listOf(HabitEntity("habit-1", "Water", null, "ml", 500.0, 127, false, 1L)),
             habitLogs = listOf(HabitLogEntity("habit-1", 20_000L, 250.0, "glass", 2L)),
-            tradeRecords = listOf(TradeRecordEntity("trade-1", "XAUUSD", "BUY", 2_000.0, 1_990.0, 2_020.0, null, 0.1, 100L, null, null, "plan", 1L, 2L, "Monta Primary", "USD", "123456")),
+            tradeRecords = listOf(
+                TradeRecordEntity(
+                    "trade-1", "XAUUSD", "BUY", 2_000.0, 1_990.0, 2_020.0, null, 0.1, 100L, null, null,
+                    "plan", 1L, 2L, "Monta Primary", "USD", "123456",
+                    setupId = "setup-1",
+                    setupRuleTitlesJson = "{\"rule-1\":\"Retest\"}",
+                    setupChecklistJson = "{\"rule-1\":true}",
+                    emotionBefore = 2,
+                    emotionAfter = 4,
+                    mistakeTagsJson = "[\"FOMO\"]",
+                    planAdherence = true,
+                ),
+            ),
             workoutPlans = listOf(WorkoutPlanEntity("plan-1", "Strength", null, 127, true, 1L)),
             workoutSessions = listOf(WorkoutSessionEntity("session-1", "plan-1", "Workout", 100L, 200L, null, 1L)),
             exerciseSets = listOf(ExerciseSetEntity("set-1", "session-1", "Squat", 1, 8, 40.0, null, null, null)),
@@ -152,6 +217,7 @@ class FullAppBackupCodecTest {
             plannerTemplates = listOf(
                 PlannerTemplateEntity("template-1", "Trading", "Daily", 2, "[]", 1L, 2L),
             ),
+            tradeSetups = listOf(TradeSetupEntity("setup-1", "Breakout", null, "[]", false, 1L, 2L)),
             mt5InboxEvents = listOf(
                 Mt5NotificationInboxEntity(
                     "inbox-1", "digest-1", "123456", "DEAL", "987", "BUY", 0.1, "XAUUSD", 2_000.0,

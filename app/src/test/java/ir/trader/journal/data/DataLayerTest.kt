@@ -84,6 +84,50 @@ class DataLayerTest {
         assertEquals("USD", persistedTrade.profitCurrencyCode)
     }
 
+
+    @Test
+    fun tradeSetupsAndOptionalPlaybookFieldsPersistThroughTypedRepositories() = runBlocking {
+        val setupRepository = RoomTradeSetupRepository(database.tradeSetupDao())
+        val tradeRepository = RoomTradeRepository(database.tradeRecordDao())
+        val setup = TradeSetup(
+            id = "setup-breakout",
+            name = "Breakout",
+            description = "Retest before entry",
+            rules = listOf(
+                TradeSetupRule("rule-session", "Trade in session"),
+                TradeSetupRule("rule-retest", "Wait for retest"),
+            ),
+            createdAtEpochMillis = 1L,
+            updatedAtEpochMillis = 2L,
+        )
+        setupRepository.saveSetup(setup)
+        val trade = TradeRecord(
+            id = "trade-playbook",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            stopLoss = 1_990.0,
+            takeProfit = 2_020.0,
+            openedAtEpochMillis = 10L,
+            setupId = setup.id,
+            setupRuleTitles = setup.rules.associate { it.id to it.title },
+            setupChecklist = mapOf("rule-session" to true, "rule-retest" to false),
+            emotionBefore = 4,
+            emotionAfter = 2,
+            mistakeTags = listOf(TradeMistakeTag.FOMO.name),
+            planAdherence = false,
+        )
+        tradeRepository.saveTrade(trade)
+
+        assertEquals(setup, setupRepository.observeSetups().first().single())
+        assertEquals(trade, tradeRepository.observeTrades().first().single())
+
+        setupRepository.archiveSetup(setup.id)
+        assertTrue(setupRepository.observeSetups(includeArchived = false).first().isEmpty())
+        assertTrue(setupRepository.observeSetups(includeArchived = true).first().single().isArchived)
+        assertEquals(trade, tradeRepository.observeTrades().first().single())
+    }
+
     @Test fun healthConnectImportIsIdempotentAndDoesNotOverwriteEditedRecords() = runBlocking {
         val repository = RoomSleepRepository(database.sleepRecordDao())
         val original = SleepRecord(

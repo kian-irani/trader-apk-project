@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   export-and-commit:
-    if: github.ref_name == 'fix/room-schema-snapshot-gate' || github.ref_name == 'feat/native-10-mt5-inbox-foundation' || startsWith(github.ref_name, 'work/native-')
+    if: startsWith(github.ref_name, 'feat/l1-l2-playbook-psychology-') || github.ref_name == 'fix/room-schema-snapshot-gate' || github.ref_name == 'feat/native-10-mt5-inbox-foundation' || startsWith(github.ref_name, 'work/native-')
     name: Export, commit and validate Room schemas
     runs-on: ubuntu-latest
     timeout-minutes: 30

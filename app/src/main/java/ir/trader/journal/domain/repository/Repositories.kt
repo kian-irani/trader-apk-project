@@ -38,6 +38,12 @@ interface TradeRepository {
     suspend fun saveTrade(trade: TradeRecord)
     suspend fun deleteTrade(tradeId: String)
 }
+
+interface TradeSetupRepository {
+    fun observeSetups(includeArchived: Boolean = true): Flow<List<TradeSetup>>
+    suspend fun saveSetup(setup: TradeSetup)
+    suspend fun archiveSetup(setupId: String)
+}
 interface ReminderRepository {
     fun observeReminders(): Flow<List<Reminder>>
     fun observeLogs(): Flow<List<ReminderLog>>

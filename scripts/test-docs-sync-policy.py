@@ -16,14 +16,14 @@ from docs_sync_policy import (
 )
 
 
-ROOM_SOURCE = "abstract class TraderDatabase : RoomDatabase() { companion object { const val SCHEMA_VERSION = 9 } }"
-BACKUP_SOURCE = "object FullAppBackupCodec { const val SCHEMA_VERSION = 6 }"
+ROOM_SOURCE = "abstract class TraderDatabase : RoomDatabase() { companion object { const val SCHEMA_VERSION = 10 } }"
+BACKUP_SOURCE = "object FullAppBackupCodec { const val SCHEMA_VERSION = 7 }"
 CURRENT_DOCUMENTS = {
-    "README.md": "Room schema v9; full-app backup codec v6.",
-    "README.fa.md": "Room schema v9؛ full-app backup codec v6.",
-    "docs/FEATURES.md": "Room schema فعلی v9؛ Backup codec v6.",
-    "docs/STATUS.md": "Room schema فعلی v9؛ Backup codec v6.",
-    "docs/BUILD_AND_TEST.md": "Room schema v9; Full-app backup codec v6.",
+    "README.md": "Room schema v10; full-app backup codec v7.",
+    "README.fa.md": "Room schema v10؛ full-app backup codec v7.",
+    "docs/FEATURES.md": "Room schema فعلی v10؛ Backup codec v7.",
+    "docs/STATUS.md": "Room schema فعلی v10؛ Backup codec v7.",
+    "docs/BUILD_AND_TEST.md": "Room schema v10; Full-app backup codec v7.",
 }
 
 
@@ -33,13 +33,13 @@ class SchemaParityTests(unittest.TestCase):
 
     def test_stale_room_schema_is_reported_for_its_document(self) -> None:
         documents = dict(CURRENT_DOCUMENTS)
-        documents["README.fa.md"] = "Room schema v8؛ full-app backup codec v6."
+        documents["README.fa.md"] = "Room schema v8؛ full-app backup codec v7."
         errors = schema_version_errors(ROOM_SOURCE, BACKUP_SOURCE, documents)
         self.assertTrue(any("README.fa.md" in error and "Room schema" in error for error in errors))
 
     def test_stale_backup_codec_is_reported_for_its_document(self) -> None:
         documents = dict(CURRENT_DOCUMENTS)
-        documents["docs/BUILD_AND_TEST.md"] = "Room schema v9; Full-app backup codec v5."
+        documents["docs/BUILD_AND_TEST.md"] = "Room schema v10; Full-app backup codec v5."
         errors = schema_version_errors(ROOM_SOURCE, BACKUP_SOURCE, documents)
         self.assertTrue(any("BUILD_AND_TEST.md" in error and "backup codec" in error for error in errors))
 
@@ -50,7 +50,7 @@ class SchemaParityTests(unittest.TestCase):
         self.assertTrue(any("README.md" in error and "Room schema" in error for error in errors))
         self.assertTrue(any("README.md" in error and "backup codec" in error for error in errors))
 
-        documents["README.md"] = "Room schema v9 and Room schema v8; backup codec v6."
+        documents["README.md"] = "Room schema v10 and Room schema v8; backup codec v7."
         errors = schema_version_errors(ROOM_SOURCE, BACKUP_SOURCE, documents)
         self.assertTrue(any("README.md" in error and "Room schema" in error for error in errors))
 

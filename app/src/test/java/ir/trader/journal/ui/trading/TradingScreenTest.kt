@@ -11,6 +11,9 @@ import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.model.TradeMistakeTag
+import ir.trader.journal.domain.model.TradeSetup
+import ir.trader.journal.domain.model.TradeSetupRule
 import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5PendingNotification
@@ -314,6 +317,89 @@ class TradingScreenTest {
     }
 
 
+
+
+    @Test
+    fun tradeCanBeSavedWithIncompleteSetupChecklistAndOptionalPsychologyFields() {
+        var saved: TradeRecord? = null
+        val setup = TradeSetup(
+            id = "setup-breakout",
+            name = "Breakout",
+            rules = listOf(
+                TradeSetupRule("rule-session", "Trade in session"),
+                TradeSetupRule("rule-retest", "Wait for retest"),
+            ),
+            createdAtEpochMillis = 1L,
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = emptyList(),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = { saved = it },
+                    onDeleteTrade = {},
+                    setups = listOf(setup),
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trade_add").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("trade_entry_price").performScrollTo().performTextInput("2000")
+        compose.onNodeWithTag("trade_setup_select_setup-breakout").performScrollTo().performClick()
+        compose.onNodeWithTag("trade_setup_soft_warning").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("trade_emotion_before_4").performScrollTo().performClick()
+        compose.onNodeWithTag("trade_emotion_after_2").performScrollTo().performClick()
+        compose.onNodeWithTag("trade_plan_adherence_no").performScrollTo().performClick()
+        compose.onNodeWithTag("trade_mistake_FOMO").performScrollTo().performClick()
+        compose.onNodeWithTag("trade_save").performScrollTo().performClick()
+
+        compose.runOnIdle {
+            assertEquals("setup-breakout", saved?.setupId)
+            assertEquals(
+                mapOf("rule-session" to false, "rule-retest" to false),
+                saved?.setupChecklist,
+            )
+            assertEquals(
+                mapOf("rule-session" to "Trade in session", "rule-retest" to "Wait for retest"),
+                saved?.setupRuleTitles,
+            )
+            assertEquals(4, saved?.emotionBefore)
+            assertEquals(2, saved?.emotionAfter)
+            assertEquals(listOf(TradeMistakeTag.FOMO.name), saved?.mistakeTags)
+            assertEquals(false, saved?.planAdherence)
+        }
+    }
+
+    @Test
+    fun playbookSetupCanBeCreatedWithUserDefinedSoftRules() {
+        var saved: TradeSetup? = null
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = emptyList(),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    onSaveSetup = { saved = it },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trade_setup_add").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("trade_setup_name").performTextInput("London breakout")
+        compose.onNodeWithTag("trade_setup_rules").performTextInput("Trade in session\nWait for retest")
+        compose.onNodeWithTag("trade_setup_save").performClick()
+
+        compose.runOnIdle {
+            assertEquals("London breakout", saved?.name)
+            assertEquals(listOf("Trade in session", "Wait for retest"), saved?.rules?.map { it.title })
+            assertEquals(false, saved?.isArchived)
+        }
+    }
 
     @Test
     fun closeImportShowsAllMatchingSameSymbolPositionsAndWaitsForUserChoice() {
