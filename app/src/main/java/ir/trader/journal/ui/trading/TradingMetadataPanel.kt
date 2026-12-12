@@ -92,11 +92,11 @@ fun TradingMetadataPanel(
             } else {
                 accounts.forEach { account ->
                     Column(
-                        Modifier.fillMaxWidth().testTag("trading_metadata_account_\${account.id}"),
+                        Modifier.fillMaxWidth().testTag("trading_metadata_account_${account.id}"),
                         verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
                     ) {
                         Text(
-                            "\${account.accountAlias} • \${account.currencyCode ?: "—"}",
+                            "${account.accountAlias} • ${account.currencyCode ?: "—"}",
                             style = MaterialTheme.typography.titleSmall,
                         )
                         Text(
@@ -107,11 +107,11 @@ fun TradingMetadataPanel(
                         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                             TextButton(
                                 onClick = { editingAccount = account; showAccountEditor = true },
-                                modifier = Modifier.testTag("trading_metadata_edit_account_\${account.id}"),
+                                modifier = Modifier.testTag("trading_metadata_edit_account_${account.id}"),
                             ) { Text(stringResource(R.string.trading_metadata_edit)) }
                             TextButton(
                                 onClick = { deleteAccountTarget = account },
-                                modifier = Modifier.testTag("trading_metadata_delete_account_\${account.id}"),
+                                modifier = Modifier.testTag("trading_metadata_delete_account_${account.id}"),
                             ) { Text(stringResource(R.string.trading_metadata_delete)) }
                         }
                     }
@@ -131,7 +131,7 @@ fun TradingMetadataPanel(
             } else {
                 instruments.forEach { instrument ->
                     Column(
-                        Modifier.fillMaxWidth().testTag("trading_metadata_instrument_\${instrument.symbol}"),
+                        Modifier.fillMaxWidth().testTag("trading_metadata_instrument_${instrument.symbol}"),
                         verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
                     ) {
                         Text(instrument.symbol, style = MaterialTheme.typography.titleSmall)
@@ -143,11 +143,11 @@ fun TradingMetadataPanel(
                         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                             TextButton(
                                 onClick = { editingInstrument = instrument; showInstrumentEditor = true },
-                                modifier = Modifier.testTag("trading_metadata_edit_instrument_\${instrument.symbol}"),
+                                modifier = Modifier.testTag("trading_metadata_edit_instrument_${instrument.symbol}"),
                             ) { Text(stringResource(R.string.trading_metadata_edit)) }
                             TextButton(
                                 onClick = { deleteInstrumentTarget = instrument },
-                                modifier = Modifier.testTag("trading_metadata_delete_instrument_\${instrument.symbol}"),
+                                modifier = Modifier.testTag("trading_metadata_delete_instrument_${instrument.symbol}"),
                             ) { Text(stringResource(R.string.trading_metadata_delete)) }
                         }
                     }
