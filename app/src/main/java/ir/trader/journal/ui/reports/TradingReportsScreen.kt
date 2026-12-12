@@ -32,6 +32,7 @@ import ir.trader.journal.domain.trading.MINIMUM_SAMPLE_SIZE_FOR_REPORTS
 import ir.trader.journal.ui.trading.formatTradePercent
 import ir.trader.journal.ui.trading.formatTradePrice
 import ir.trader.journal.ui.trading.formatTradeRatio
+import java.time.DayOfWeek
 import java.time.Instant
 import java.time.ZoneId
 
@@ -143,6 +144,11 @@ fun TradingReportsScreen(
                 val symbolRows = scoredClosed.groupBy { it.symbol }
                     .mapValues { (_, rows) -> rows.sumOf { it.profitLoss ?: 0.0 } }
                     .toList().sortedByDescending { it.second }
+                val weekdayRows = scoredClosed.groupBy { trade ->
+                    Instant.ofEpochMilli(trade.closedAtEpochMillis ?: trade.openedAtEpochMillis)
+                        .atZone(zone).dayOfWeek
+                }.mapValues { (_, rows) -> rows.sumOf { it.profitLoss ?: 0.0 } }
+                    .toList().sortedBy { (day, _) -> (day.value + 1) % 7 }
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
                     Card {
                         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
@@ -231,6 +237,38 @@ fun TradingReportsScreen(
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                     ) {
                                         Text(symbol, style = MaterialTheme.typography.titleSmall)
+                                        Text(
+                                            "${formatTradePrice(pnl)} $currencyLabel",
+                                            style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
+                                            color = if (pnl >= 0.0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (weekdayRows.isNotEmpty()) {
+                        Card {
+                            Column(
+                                Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                                verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                            ) {
+                                Text(stringResource(R.string.report_weekday_breakdown), style = MaterialTheme.typography.titleMedium)
+                                weekdayRows.forEach { (day, pnl) ->
+                                    val label = when (day) {
+                                        DayOfWeek.SATURDAY -> R.string.report_weekday_saturday
+                                        DayOfWeek.SUNDAY -> R.string.report_weekday_sunday
+                                        DayOfWeek.MONDAY -> R.string.report_weekday_monday
+                                        DayOfWeek.TUESDAY -> R.string.report_weekday_tuesday
+                                        DayOfWeek.WEDNESDAY -> R.string.report_weekday_wednesday
+                                        DayOfWeek.THURSDAY -> R.string.report_weekday_thursday
+                                        DayOfWeek.FRIDAY -> R.string.report_weekday_friday
+                                    }
+                                    Row(
+                                        Modifier.fillMaxWidth().testTag("report_weekday_${day.name.lowercase()}"),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                    ) {
+                                        Text(stringResource(label), style = MaterialTheme.typography.titleSmall)
                                         Text(
                                             "${formatTradePrice(pnl)} $currencyLabel",
                                             style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
