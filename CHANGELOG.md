@@ -1,5 +1,5 @@
 ## Unreleased
-- Consolidate governance references and record fixture-confirmed Room migration 7→8 and 8→9 preservation; legacy backup decoding is next.
+- Add a frozen original v1 backup JSON fixture and Fast Gate coverage proving backward decoding preserves legacy trade, MT5 inbox, reminder and reminder-log records.
 
 ## Unreleased — shared Compose states and MT5 close preview
 
