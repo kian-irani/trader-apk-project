@@ -116,13 +116,20 @@ class WellnessScreensTest {
         render(enabledModules = emptySet())
 
         composeRule.onNodeWithText(
-            "هیچ بخش فعالی در این صفحه وجود ندارد؛ ماژول‌ها را از تنظیمات دوباره فعال کنید.",
+            "هیچ بخش فعالی در این صفحه وجود ندارد.",
         ).assertIsDisplayed()
         assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_workout").fetchSemanticsNodes().size)
         assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_hydration").fetchSemanticsNodes().size)
         assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_nutrition").fetchSemanticsNodes().size)
         assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_focus").fetchSemanticsNodes().size)
     }
+    @Test
+    fun emptyWorkoutStateExplainsTheNextAction() {
+        render(enabledModules = setOf("fitness"))
+        composeRule.onNodeWithTag("wellness_workout_empty").assertIsDisplayed()
+        composeRule.onNodeWithText("برای ثبت جلسه ورزشی، ابتدا یک برنامه تمرینی بسازید.").assertIsDisplayed()
+    }
+
     @Test
     fun createsWorkoutPlan() {
         var saved: WorkoutPlan? = null
