@@ -181,6 +181,7 @@ fun OnboardingScreen(
                         Text("منطقه زمانی: $timezone")
                         Text("روتین: بیداری $wakeTime · خواب $sleepTime")
                         Text("نماد ژورنال: $symbol")
+                        Text("پنجره‌های معاملاتی: ${runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)} مورد")
                         Text("روزهای تمرین: ${Integer.bitCount(trainingDays)} روز در هفته")
                         Text("بخش‌ها: " + listOfNotNull(
                             if (planner) "برنامه‌ریزی" else null,
