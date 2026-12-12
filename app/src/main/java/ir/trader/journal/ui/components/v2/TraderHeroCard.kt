@@ -61,12 +61,13 @@ fun TraderHeroCard(
     val ink = scheme.onPrimary
     val track = ink.copy(alpha = 0.25f)
 
-    Box(
+    Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
             .background(Brush.linearGradient(listOf(scheme.primary, scheme.secondary)))
             .padding(TraderSpacing.xl),
+        verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -82,7 +83,6 @@ fun TraderHeroCard(
                 supporting?.takeIf(String::isNotBlank)?.let {
                     Text(it, style = MaterialTheme.typography.bodyMedium, color = ink)
                 }
-                content()
             }
             Box(
                 modifier = Modifier.size(84.dp).semantics(mergeDescendants = true) {
@@ -119,5 +119,6 @@ fun TraderHeroCard(
                 Text("$percent%", style = MaterialTheme.typography.titleMedium, color = ink)
             }
         }
+        content()
     }
 }

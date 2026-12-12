@@ -18,4 +18,8 @@
     <string name="v2_scale_3">متوسط</string>
     <string name="v2_scale_4">زیاد</string>
     <string name="v2_scale_5">خیلی زیاد</string>
+    <string name="v2_today_active_session">سشن فعال: %1$s</string>
+    <string name="v2_today_next_step">قدم بعدی روز</string>
+    <string name="v2_today_no_more_tasks">برای امروز کار دیگری نمانده است</string>
+    <string name="v2_today_task_time">زمان برنامه‌ریزی‌شده: %1$s</string>
 </resources>
