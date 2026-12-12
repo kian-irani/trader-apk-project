@@ -44,11 +44,12 @@ fun TradeRiskProfilesSettingsPanel(
     var selectedProfileId by rememberSaveable { mutableStateOf<String?>(null) }
     var creatingNew by rememberSaveable { mutableStateOf(false) }
     var name by rememberSaveable { mutableStateOf("") }
+    var sourceLabel by rememberSaveable { mutableStateOf("") }
     var currency by rememberSaveable { mutableStateOf("") }
     var accountAlias by rememberSaveable { mutableStateOf("") }
     var dailyLoss by rememberSaveable { mutableStateOf("") }
     var weeklyLoss by rememberSaveable { mutableStateOf("") }
-    var overallLoss by rememberSaveable { mutableStateOf("") }
+    var overallDrawdown by rememberSaveable { mutableStateOf("") }
     var maxTrades by rememberSaveable { mutableStateOf("") }
     var cooldown by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
@@ -60,11 +61,12 @@ fun TradeRiskProfilesSettingsPanel(
         selectedProfileId = null
         creatingNew = true
         name = ""
+        sourceLabel = ""
         currency = ""
         accountAlias = ""
         dailyLoss = ""
         weeklyLoss = ""
-        overallLoss = ""
+        overallDrawdown = ""
         maxTrades = ""
         cooldown = ""
         error = null
@@ -75,11 +77,12 @@ fun TradeRiskProfilesSettingsPanel(
         selectedProfileId = profile.id
         creatingNew = false
         name = profile.name
+        sourceLabel = profile.sourceLabel
         currency = profile.currencyCode.orEmpty()
         accountAlias = profile.accountAlias.orEmpty()
         dailyLoss = profile.dailyLossLimit?.let(::displayNumber).orEmpty()
         weeklyLoss = profile.weeklyLossLimit?.let(::displayNumber).orEmpty()
-        overallLoss = profile.overallLossLimit?.let(::displayNumber).orEmpty()
+        overallDrawdown = profile.overallDrawdownLimit?.let(::displayNumber).orEmpty()
         maxTrades = profile.maxTradesPerDay?.toString().orEmpty()
         cooldown = profile.cooldownMinutes?.toString().orEmpty()
         error = null
@@ -169,10 +172,10 @@ fun TradeRiskProfilesSettingsPanel(
                 singleLine = true,
             )
             OutlinedTextField(
-                value = overallLoss,
-                onValueChange = { overallLoss = it.take(20); error = null },
-                modifier = Modifier.fillMaxWidth().testTag("risk_profile_overall_loss"),
-                label = { Text(stringResource(R.string.risk_profile_overall_loss_label)) },
+                value = overallDrawdown,
+                onValueChange = { overallDrawdown = it.take(20); error = null },
+                modifier = Modifier.fillMaxWidth().testTag("risk_profile_overall_drawdown"),
+                label = { Text(stringResource(R.string.risk_profile_overall_drawdown_label)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
             )
@@ -213,17 +216,18 @@ fun TradeRiskProfilesSettingsPanel(
 
             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Button(
-                    enabled = name.isNotBlank(),
+                    enabled = name.isNotBlank() && sourceLabel.isNotBlank(),
                     onClick = {
                         val profile = runCatching {
                             PropFirmRiskProfile(
                                 id = selectedProfileId ?: UUID.randomUUID().toString(),
                                 name = name.trim(),
+                                sourceLabel = sourceLabel.trim(),
                                 currencyCode = PropFirmRiskProfile.normalizeCurrency(currency),
                                 accountAlias = accountAlias.trim().takeIf(String::isNotEmpty),
                                 dailyLossLimit = parseOptionalAmount(dailyLoss),
                                 weeklyLossLimit = parseOptionalAmount(weeklyLoss),
-                                overallLossLimit = parseOptionalAmount(overallLoss),
+                                overallDrawdownLimit = parseOptionalAmount(overallDrawdown),
                                 maxTradesPerDay = parseOptionalInteger(maxTrades),
                                 cooldownMinutes = parseOptionalInteger(cooldown),
                                 updatedAtEpochMillis = System.currentTimeMillis(),
