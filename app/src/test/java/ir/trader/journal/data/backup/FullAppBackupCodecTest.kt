@@ -135,26 +135,39 @@ class FullAppBackupCodecTest {
     }
 
     @Test
-    fun decodesLegacyV1TradeRecordsWithUnknownAccountAndCurrencyAsNull() {
-        val current = FullAppBackupCodec.encode(samplePayload())
-        val legacy = current
-              .replace("\"schemaVersion\":7", "\"schemaVersion\":1")
-            .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
-            .replace(",\"setupId\":\"setup-1\"", "")
-            .replace(",\"setupRuleTitlesJson\":\"{\\\"rule-1\\\":\\\"Retest\\\"}\"", "")
-            .replace(",\"setupChecklistJson\":\"{\\\"rule-1\\\":true}\"", "")
-            .replace(",\"emotionBefore\":2", "")
-            .replace(",\"emotionAfter\":4", "")
-            .replace(",\"mistakeTagsJson\":\"[\\\"FOMO\\\"]\"", "")
-            .replace(",\"planAdherence\":true", "")
-            .replace(",\"accountAlias\":\"Monta Primary\"", "")
-            .replace(",\"profitCurrencyCode\":\"USD\"", "")
-            .replace(",\"mt5AccountTicket\":\"123456\"", "")
+    fun decodesHistoricalV1JsonFixtureAndPreservesNullAndZeroDistinctions() {
+        val legacy = checkNotNull(javaClass.getResourceAsStream("/backup/legacy-v1.json"))
+            .use { String(it.readBytes(), Charsets.UTF_8) }
 
         val decoded = FullAppBackupCodec.decode(legacy)
-        assertNull(decoded.room.tradeRecords.single().accountAlias)
-        assertNull(decoded.room.tradeRecords.single().profitCurrencyCode)
-        assertNull(decoded.room.tradeRecords.single().mt5AccountTicket)
+        val trade = decoded.room.tradeRecords.single()
+        assertEquals("legacy-trade-v1", trade.id)
+        assertEquals("XAUUSD", trade.symbol)
+        assertEquals(2_000.0, trade.entryPrice, 0.0)
+        assertEquals(0.0, trade.stopLoss!!, 0.0)
+        assertNull(trade.takeProfit)
+        assertNull(trade.exitPrice)
+        assertNull(trade.profitLoss)
+        assertEquals("legacy fixture", trade.notes)
+        assertNull(trade.accountAlias)
+        assertNull(trade.profitCurrencyCode)
+        assertNull(trade.mt5AccountTicket)
+        assertNull(trade.setupId)
+        assertNull(trade.emotionBefore)
+        assertNull(trade.planAdherence)
+
+        val inboxEvent = decoded.room.mt5InboxEvents.single()
+        assertEquals(2_000.0, inboxEvent.price!!, 0.0)
+        assertNull(inboxEvent.stopLoss)
+        assertEquals(0.0, inboxEvent.takeProfit!!, 0.0)
+        assertNull(inboxEvent.profit)
+
+        val reminder = decoded.reminders.reminders.single()
+        assertEquals("legacy-reminder-v1", reminder.id)
+        assertNull(reminder.generatedContentFingerprint)
+        assertNull(reminder.snoozedUntilEpochMillis)
+        assertEquals(1, decoded.reminders.logs.size)
+        assertEquals(ReminderOutcome.DONE, decoded.reminders.logs.single().outcome)
     }
 
     @Test
