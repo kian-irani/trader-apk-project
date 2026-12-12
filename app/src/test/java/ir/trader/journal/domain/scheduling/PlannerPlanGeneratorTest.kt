@@ -6,6 +6,9 @@ import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.domain.model.PlannerTaskFingerprint
 import ir.trader.journal.domain.model.PlannerTemplate
 import ir.trader.journal.domain.model.PlannerTemplateActivity
+import ir.trader.journal.domain.model.PlannerRoutineConstraints
+import ir.trader.journal.domain.model.PlannerTimeWindow
+import ir.trader.journal.domain.model.PlannerGenerationConflictReason
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -31,6 +34,120 @@ class PlannerPlanGeneratorTest {
             ),
         ),
     )
+
+    @Test
+    fun routinePreviewRejectsActivitiesOutsideAwakeWindow() {
+        val earlyTemplate = template.copy(
+            id = "custom:early",
+            activities = listOf(
+                PlannerTemplateActivity(
+                    id = "early-review",
+                    title = "Early review",
+                    category = "trading",
+                    startMinuteOfDay = 6 * 60,
+                    durationMinutes = 30,
+                ),
+            ),
+        )
+        val date = today.plusDays(1)
+        val preview = PlannerPlanGenerator.preview(
+            template = earlyTemplate,
+            existingTasks = emptyList(),
+            statuses = emptyList(),
+            startDate = date,
+            dayCount = 1,
+            today = today,
+            generatedAtEpochMillis = 100L,
+            routineConstraints = PlannerRoutineConstraints(
+                timezoneId = "Asia/Tehran",
+                wakeTimeLocal = "07:30",
+                sleepTimeLocal = "00:00",
+                trainingDaysMask = 127,
+            ),
+        )
+
+        assertTrue(preview.tasksToUpsert.isEmpty())
+        assertEquals(PlannerGenerationConflictReason.OUTSIDE_AWAKE_WINDOW, preview.conflicts.single().reason)
+    }
+
+    @Test
+    fun routinePreviewRejectsWorkoutOnUnselectedTrainingDay() {
+        val workoutTemplate = template.copy(
+            id = "custom:workout",
+            activities = listOf(
+                PlannerTemplateActivity(
+                    id = "workout",
+                    title = "Strength training",
+                    category = "workout",
+                    startMinuteOfDay = 9 * 60,
+                    durationMinutes = 45,
+                ),
+            ),
+        )
+        val date = today.plusDays(1)
+        val preview = PlannerPlanGenerator.preview(
+            template = workoutTemplate,
+            existingTasks = emptyList(),
+            statuses = emptyList(),
+            startDate = date,
+            dayCount = 1,
+            today = today,
+            generatedAtEpochMillis = 100L,
+            routineConstraints = PlannerRoutineConstraints(
+                timezoneId = "Asia/Tehran",
+                wakeTimeLocal = "07:30",
+                sleepTimeLocal = "00:00",
+                trainingDaysMask = 1,
+            ),
+        )
+
+        assertEquals(PlannerGenerationConflictReason.NON_TRAINING_DAY, preview.conflicts.single().reason)
+    }
+
+    @Test
+    fun tradingWindowCanContinueAcrossMidnightUsingPreviousWeekdayMask() {
+        val overnightTemplate = template.copy(
+            id = "custom:overnight",
+            activities = listOf(
+                PlannerTemplateActivity(
+                    id = "overnight-review",
+                    title = "Overnight review",
+                    category = "trading",
+                    startMinuteOfDay = 30,
+                    durationMinutes = 30,
+                ),
+            ),
+        )
+        val sunday = today.plusDays(1)
+        val saturdayBit = 1 shl (sunday.minusDays(1).dayOfWeek.value - 1)
+        val preview = PlannerPlanGenerator.preview(
+            template = overnightTemplate,
+            existingTasks = emptyList(),
+            statuses = emptyList(),
+            startDate = sunday,
+            dayCount = 1,
+            today = today,
+            generatedAtEpochMillis = 100L,
+            routineConstraints = PlannerRoutineConstraints(
+                timezoneId = "Asia/Tehran",
+                wakeTimeLocal = "00:00",
+                sleepTimeLocal = "00:00",
+                trainingDaysMask = 127,
+                tradingWindows = listOf(
+                    PlannerTimeWindow(
+                        id = "overnight",
+                        label = "Overnight",
+                        daysMask = saturdayBit,
+                        startMinuteOfDay = 22 * 60,
+                        durationMinutes = 4 * 60,
+                    ),
+                ),
+            ),
+        )
+
+        assertEquals(1, preview.tasksToUpsert.size)
+        assertTrue(preview.conflicts.isEmpty())
+    }
 
     @Test
     fun previewIsDeterministicAndNeverGeneratesForTodayOrPastDates() {
