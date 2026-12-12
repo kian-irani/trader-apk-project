@@ -12,6 +12,7 @@ import ir.trader.journal.data.local.HydrationEntryEntity
 import ir.trader.journal.data.local.Mt5NotificationInboxEntity
 import ir.trader.journal.data.local.NutritionEntryEntity
 import ir.trader.journal.data.local.PlannerTaskEntity
+import ir.trader.journal.data.local.PlannerTemplateEntity
 import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.TraderDatabase
@@ -31,7 +32,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class FullAppRoomBackupRepositoryTest {
     @Test
-    fun exportsAndAtomicallyRestoresAllFifteenRoomTables() = runBlocking {
+    fun exportsAndAtomicallyRestoresAllSixteenRoomTables() = runBlocking {
         val database = newDatabase()
         try {
             seedAllTables(database)
@@ -53,6 +54,7 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals(1, snapshot.calendarEvents.size)
             assertEquals(1, snapshot.financeTransactions.size)
             assertEquals(2, snapshot.mt5InboxEvents.size)
+            assertEquals(1, snapshot.plannerTemplates.size)
 
             database.plannerTaskDao().upsertTask(
                 PlannerTaskEntity("extra-task", "Extra", null, "general", null, null, null, 1, 0, true, 3L, 3L),
@@ -79,6 +81,13 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals(1, database.financeTransactionDao().observeAll().first().size)
             assertEquals(2, database.mt5NotificationInboxDao().observeRecent(500).first().size)
             assertEquals(1, database.mt5NotificationInboxDao().observeRecent(500).first().count { it.price == null })
+            val restoredGenerated = database.plannerTaskDao().observeAll().first().single()
+            assertEquals("template-1", restoredGenerated.generatedFromTemplateId)
+            assertEquals(3, restoredGenerated.generatedFromTemplateVersion)
+            assertEquals("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", restoredGenerated.generatedFingerprint)
+            val restoredTemplate = database.plannerTemplateDao().observeAll().first().single()
+            assertEquals("Trading", restoredTemplate.name)
+            assertEquals(3, restoredTemplate.version)
         } finally {
             database.close()
         }
@@ -106,7 +115,13 @@ class FullAppRoomBackupRepositoryTest {
 
     private suspend fun seedAllTables(database: TraderDatabase) {
         database.plannerTaskDao().upsertTask(
-            PlannerTaskEntity("task-1", "Planner", null, "general", 20_000L, 480, 30, 2, 127, true, 1L, 1L),
+            PlannerTaskEntity(
+                "task-1", "Planner", null, "general", 20_000L, 480, 30, 2, 127, true, 1L, 1L,
+                "template-1", 3, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            ),
+        )
+        database.plannerTemplateDao().upsert(
+            PlannerTemplateEntity("template-1", "Trading", "Daily plan", 3, "[]", 1L, 2L),
         )
         database.plannerTaskDao().upsertStatus(DailyTaskStatusEntity("task-1", 20_000L, "DONE", null, 2L))
         database.sleepRecordDao().upsert(SleepRecordEntity("sleep-1", 100_000L, 900_000L, 4, null, 1L, 2L))
