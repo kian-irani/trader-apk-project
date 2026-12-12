@@ -6,6 +6,9 @@ import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.domain.model.AppModuleRegistry
+import ir.trader.journal.domain.model.OnboardingProfile
+import ir.trader.journal.domain.model.TradingSessionWindow
+import ir.trader.journal.domain.model.defaultTradingSessionWindows
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -14,6 +17,24 @@ private val Context.traderSettingsDataStore by preferencesDataStore(name = "trad
 class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
     constructor(context: Context) : this(context.applicationContext.traderSettingsDataStore)
     val settings: Flow<AppSettings> = dataStore.data.map { it.toAppSettings() }
+    val onboardingProfile: Flow<OnboardingProfile> = dataStore.data.map { it.toOnboardingProfile() }
+
+    suspend fun updateOnboardingProfile(transform: (OnboardingProfile) -> OnboardingProfile) {
+        dataStore.edit { preferences ->
+            val updated = transform(preferences.toOnboardingProfile())
+            // Constructing the model validates every value before any DataStore key is changed.
+            preferences[wakeMinuteKey] = updated.wakeMinuteOfDay
+            preferences[sleepMinuteKey] = updated.sleepMinuteOfDay
+            preferences[trainingEnabledKey] = updated.trainingEnabled
+            preferences[trainingDaysKey] = updated.trainingDaysMask
+            preferences[trainingDurationKey] = updated.trainingDurationMinutes
+            preferences[trainingLocationKey] = updated.trainingLocation
+            preferences[tradingWindowsKey] = updated.tradingWindows.map(::encodeTradingWindow).toSet()
+            preferences[selectedTemplateKey] = updated.selectedPlannerTemplateId
+            preferences[welcomeTourKey] = updated.welcomeTourCompleted
+            preferences[onboardingStepKey] = updated.lastCompletedStep
+        }
+    }
 
     suspend fun update(transform: (AppSettings) -> AppSettings) {
         dataStore.edit { preferences ->
@@ -44,6 +65,52 @@ private val brokerOffsetKey = intPreferencesKey("broker_utc_offset_hours")
 private val modulesKey = stringSetPreferencesKey("enabled_modules")
 private val autoJournalKey = booleanPreferencesKey("auto_journal_enabled")
 private val notificationsKey = booleanPreferencesKey("notifications_enabled")
+private val wakeMinuteKey = intPreferencesKey("routine_wake_minute")
+private val sleepMinuteKey = intPreferencesKey("routine_sleep_minute")
+private val trainingEnabledKey = booleanPreferencesKey("training_enabled")
+private val trainingDaysKey = intPreferencesKey("training_days_mask")
+private val trainingDurationKey = intPreferencesKey("training_duration_minutes")
+private val trainingLocationKey = stringPreferencesKey("training_location")
+private val tradingWindowsKey = stringSetPreferencesKey("trading_windows")
+private val selectedTemplateKey = stringPreferencesKey("planner_template_id")
+private val welcomeTourKey = booleanPreferencesKey("welcome_tour_completed")
+private val onboardingStepKey = intPreferencesKey("onboarding_last_step")
+
+private fun encodeTradingWindow(window: TradingSessionWindow): String =
+    listOf(window.id, window.name, window.startMinuteOfDay, window.endMinuteOfDay, window.enabled).joinToString("|")
+
+private fun decodeTradingWindow(value: String): TradingSessionWindow? = runCatching {
+    val parts = value.split("|")
+    require(parts.size == 5)
+    TradingSessionWindow(
+        id = parts[0],
+        name = parts[1],
+        startMinuteOfDay = parts[2].toInt(),
+        endMinuteOfDay = parts[3].toInt(),
+        enabled = parts[4].toBooleanStrict(),
+    )
+}.getOrNull()
+
+private fun Preferences.toOnboardingProfile(): OnboardingProfile {
+    val storedWindows = this[tradingWindowsKey]
+    val windows = if (storedWindows == null) {
+        defaultTradingSessionWindows()
+    } else {
+        storedWindows.mapNotNull(::decodeTradingWindow)
+    }
+    return OnboardingProfile(
+        wakeMinuteOfDay = this[wakeMinuteKey] ?: 450,
+        sleepMinuteOfDay = this[sleepMinuteKey] ?: 0,
+        trainingEnabled = this[trainingEnabledKey] ?: true,
+        trainingDaysMask = this[trainingDaysKey] ?: 127,
+        trainingDurationMinutes = this[trainingDurationKey] ?: 40,
+        trainingLocation = this[trainingLocationKey] ?: "home",
+        tradingWindows = windows,
+        selectedPlannerTemplateId = this[selectedTemplateKey] ?: "builtin:trading-day",
+        welcomeTourCompleted = this[welcomeTourKey] ?: false,
+        lastCompletedStep = this[onboardingStepKey] ?: 0,
+    )
+}
 
 private fun Preferences.toAppSettings() = AppSettings(
     hasCompletedOnboarding = this[onboardingKey] ?: false,
