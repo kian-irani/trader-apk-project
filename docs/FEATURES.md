@@ -16,7 +16,7 @@
 |---|---|---|
 | Android app runtime | Integrated | Kotlin/Compose؛ `NativeMainActivity` تنها launcher |
 | WebView / JavaScript Bridge | Removed from Android runtime | PR #156؛ هیچ توسعه جدیدی مجاز نیست |
-| Room / DataStore | Integrated | Room schema فعلی v9؛ Migration 8→9 و snapshot KSP تولیدشده؛ Backup codec v5 |
+| Room / DataStore | Integrated | Room schema فعلی v9؛ Migration 8→9 و snapshot KSP تولیدشده؛ Backup codec v6 |
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
 | Onboarding / Settings | Partial; P3 in progress | Wizard سه‌مرحله‌ای resumable، preview، پروفایل/روتین typed و تنظیمات بیداری/خواب/روزهای تمرین در حال تحویل؛ Permission Center opt-in؛ CI و device QA بازند |
 | Module registry | Partial | Registry و جست‌وجوی Settings ادغام شده‌اند؛ تمام dependency/navigation/typed preference acceptance هنوز نیازمند بازبینی است |
@@ -120,7 +120,7 @@
 | PLAN-02.1–02.4 | کاتالوگ قالب‌ها و بلوک‌های قابل ویرایش | Partial | قالب‌های built-in و user-defined، versioning، ویرایش نام/فعالیت و حذف امن ادغام شدند؛ اتصال به routine در P2-B باز است |
 | PLAN-03.1–03.5 | Generator، constraints، conflict، preview و atomic apply | Partial | generator قطعی، conflict گزارش‌شده، preview قابل ویرایش و apply اتمیک ادغام شدند؛ sleep/fixed-commitment constraints در P2-B باز است |
 | PLAN-04.1–04.4 | Safe regeneration، حفظ تاریخچه و diff preview | Partial | فقط generated future untouched همان template regenerate می‌شود؛ user edits و وضعیت‌های محافظت‌شده می‌مانند؛ نمایش کامل diff و reminder reconcile باز است |
-| PLAN-05.1–05.3 | DST، reminder identity و data preservation | Planned | گروه P2-B؛ Unit + repository + Heavy/device tests برای timezone، DST، reminder identity و reboot |
+| PLAN-05.1–05.3 | DST، reminder identity و data preservation | In progress | typed trading windows، sleep/wake/training conflicts، stable reminder identity، snooze persistence، DST و repository tests |
 | ONB-01.1–ONB-03.2 | Welcome، tour، setup، resume/skip، preview و optional permissions | Planned | مجوزها مانع Life Planner نیستند |
 | SET-01.1–SET-03.2 | taxonomy، typed settings، single source، reset و Permission Center | Planned | DataStore source of truth؛ عدم پاک‌سازی ضمنی |
 | UX-15.1–UX-16.1 | route inventory، design coverage، navigation و state matrix | Planned | تمام صفحه‌ها و stateها |
