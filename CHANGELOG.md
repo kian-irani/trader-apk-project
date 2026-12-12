@@ -1,6 +1,6 @@
 ## Unreleased — native screen state consistency
 
-- Standardize accessible loading, error and empty-state presentation across Planner, Life, Wellness and Trading screens, with focused UI regressions.
+- Standardize accessible loading, error and empty-state presentation across Planner, Life, Wellness, Personal, Trading and Reports screens, with focused UI regressions.
 
 ## Unreleased — onboarding and typed routine settings
 
