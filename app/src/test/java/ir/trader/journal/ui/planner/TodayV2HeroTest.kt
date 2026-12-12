@@ -59,7 +59,7 @@ class TodayV2HeroTest {
         composeRule.onNodeWithTag(SessionClockTags.CARD).assertIsDisplayed()
         composeRule.onNodeWithTag(SessionClockTags.row("london")).assertIsDisplayed()
         composeRule.onNodeWithTag(SessionClockTags.TEHRAN).assertIsDisplayed()
-        composeRule.onNodeWithTag("timeline_task_today-next").assertExists()
+        composeRule.onNodeWithTag("timeline_task_today-next").assertIsDisplayed()
     }
 
     @Test
