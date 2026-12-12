@@ -626,25 +626,30 @@ private fun PlannerTemplateGenerationDialog(
                     onClick = {
                         val now = System.currentTimeMillis()
                         val dayMask = 1 shl (selectedDate.dayOfWeek.value - 1)
-                        val template = PlannerTemplate(
-                            id = UUID.randomUUID().toString(),
-                            name = saveTemplateName.trim(),
-                            description = "ساخته‌شده از فعالیت‌های روز انتخاب‌شده",
-                            version = 1,
-                            activities = dayTasks.map { task ->
-                                PlannerTemplateActivity(
-                                    id = UUID.randomUUID().toString(),
-                                    title = task.title,
-                                    description = task.description,
-                                    category = task.category,
-                                    startMinuteOfDay = task.startMinuteOfDay,
-                                    durationMinutes = task.durationMinutes,
-                                    priority = task.priority,
-                                    daysMask = dayMask,
-                                )
-                            },
-                            createdAtEpochMillis = now,
-                        )
+                        val template = try {
+                            PlannerTemplate(
+                                id = UUID.randomUUID().toString(),
+                                name = saveTemplateName.trim(),
+                                description = "ساخته‌شده از فعالیت‌های روز انتخاب‌شده",
+                                version = 1,
+                                activities = dayTasks.map { task ->
+                                    PlannerTemplateActivity(
+                                        id = UUID.randomUUID().toString(),
+                                        title = task.title,
+                                        description = task.description,
+                                        category = task.category,
+                                        startMinuteOfDay = task.startMinuteOfDay,
+                                        durationMinutes = task.durationMinutes,
+                                        priority = task.priority,
+                                        daysMask = dayMask,
+                                    )
+                                },
+                                createdAtEpochMillis = now,
+                            )
+                        } catch (cause: IllegalArgumentException) {
+                            error = cause.message ?: "فعالیت‌های روز برای ساخت قالب معتبر نیستند."
+                            return@Button
+                        }
                         busy = true
                         scope.launch {
                             runCatching { onSaveTemplate(template) }
