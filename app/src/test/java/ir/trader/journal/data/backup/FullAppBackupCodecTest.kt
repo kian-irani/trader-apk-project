@@ -25,9 +25,24 @@ class FullAppBackupCodecTest {
 
         assertEquals(payload, decoded)
         assertNull(decoded.room.mt5InboxEvents.last().price)
-        assertTrue(encoded.contains("\"schemaVersion\":5"))
+        assertTrue(encoded.contains("\"schemaVersion\":6"))
         assertTrue(encoded.contains("\"mt5InboxEvents\""))
         assertTrue(encoded.contains("\"reminderLogs\""))
+        assertTrue(encoded.contains("\"generatedContentFingerprint\""))
+        assertTrue(encoded.contains("\"snoozedUntilEpochMillis\""))
+    }
+
+    @Test
+    fun legacyV5ReminderWithoutGeneratedMetadataRestoresWithNullDefaults() {
+        val current = FullAppBackupCodec.encode(samplePayload())
+        val legacy = current
+             .replace("\"schemaVersion\":6", "\"schemaVersion\":5")
+            .replace(",\"generatedContentFingerprint\":\"fingerprint-1\"", "")
+            .replace(",\"snoozedUntilEpochMillis\":1893456000000", "")
+
+        val decoded = FullAppBackupCodec.decode(legacy)
+        assertNull(decoded.reminders.reminders.single().generatedContentFingerprint)
+        assertNull(decoded.reminders.reminders.single().snoozedUntilEpochMillis)
     }
 
     @Test
@@ -50,7 +65,7 @@ class FullAppBackupCodecTest {
     fun legacyV4WithoutPlannerTemplatesOrGeneratedTaskMetadataRestoresAsManualTasks() {
         val current = FullAppBackupCodec.encode(samplePayload())
         val legacy = current
-            .replace("\"schemaVersion\":5", "\"schemaVersion\":4")
+             .replace("\"schemaVersion\":6", "\"schemaVersion\":4")
             .replace(",\"plannerTemplates\":[{\"id\":\"template-1\",\"name\":\"Trading\",\"description\":\"Daily\",\"version\":2,\"activitiesJson\":\"[]\",\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
             .replace(",\"generatedFromTemplateId\":\"template-1\"", "")
             .replace(",\"generatedFromTemplateVersion\":2", "")
@@ -78,7 +93,7 @@ class FullAppBackupCodecTest {
     fun decodesLegacyV1TradeRecordsWithUnknownAccountAndCurrencyAsNull() {
         val current = FullAppBackupCodec.encode(samplePayload())
         val legacy = current
-             .replace("\"schemaVersion\":5", "\"schemaVersion\":1")
+              .replace("\"schemaVersion\":6", "\"schemaVersion\":1")
             .replace(",\"accountAlias\":\"Monta Primary\"", "")
             .replace(",\"profitCurrencyCode\":\"USD\"", "")
             .replace(",\"mt5AccountTicket\":\"123456\"", "")
@@ -92,7 +107,7 @@ class FullAppBackupCodecTest {
     @Test
     fun rejectsUnsupportedSchemaAndMalformedPayload() {
         val payload = FullAppBackupCodec.encode(samplePayload())
-        val futureVersion = payload .replace("\"schemaVersion\":5", "\"schemaVersion\":99")
+        val futureVersion = payload.replace("\"schemaVersion\":6", "\"schemaVersion\":99")
 
         assertTrue(runCatching { FullAppBackupCodec.decode(futureVersion) }.isFailure)
         assertTrue(runCatching { FullAppBackupCodec.decode("{broken") }.isFailure)
@@ -134,10 +149,13 @@ class FullAppBackupCodecTest {
         )
         val reminders = ReminderBackupSnapshot(
             reminders = listOf(Reminder(
-                id = "reminder-1", title = "Water", note = "drink", hour = 8, minute = 30,
-                daysMask = 127, createdAtEpochMillis = 1L, updatedAtEpochMillis = 2L,
+                id = "planner-task:task-1", title = "Water", note = "drink", hour = 8, minute = 30,
+                daysMask = 0, oneTimeAtEpochMillis = 1_900_000_000_000L,
+                generatedContentFingerprint = "fingerprint-1",
+                snoozedUntilEpochMillis = 1_893_456_000_000L,
+                createdAtEpochMillis = 1L, updatedAtEpochMillis = 2L,
             )),
-            logs = listOf(ReminderLog("reminder-1", 20_000L, ReminderOutcome.DONE, 2L)),
+            logs = listOf(ReminderLog("planner-task:task-1", 20_000L, ReminderOutcome.DONE, 2L)),
         )
         return FullAppBackupPayload(room, reminders)
     }
