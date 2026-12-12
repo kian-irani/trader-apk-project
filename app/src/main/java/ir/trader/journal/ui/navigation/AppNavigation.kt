@@ -461,6 +461,7 @@ fun AppNavigation(container: TraderAppContainer) {
                                 wakeTimeLocal = settings.wakeTimeLocal,
                                 sleepTimeLocal = settings.sleepTimeLocal,
                                 trainingDaysMask = settings.trainingDaysMask,
+                                tradingWindows = settings.tradingWindows,
                             ),
                         )
                     },
