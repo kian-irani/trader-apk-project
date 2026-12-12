@@ -70,6 +70,21 @@ class DataStoreReminderRepositoryTest {
     }
 
     @Test
+    fun deletingGeneratedReminderBecomesAProtectedUserCancellation() = runBlocking {
+        withRepository { repository ->
+            val task = generatedTask("task-cancelled", LocalDate.of(2026, 12, 13))
+            repository.reconcilePlannerReminders(listOf(task), emptyList(), zone, now)
+            repository.deleteReminder("planner-task:task-cancelled")
+
+            val saved = repository.observeReminders().first().single()
+            assertTrue(!saved.isEnabled)
+            val result = repository.reconcilePlannerReminders(listOf(task), emptyList(), zone, now)
+            assertEquals(1, result.protectedCount)
+            assertTrue(repository.observeReminders().first().single().isEnabled.not())
+        }
+    }
+
+    @Test
     fun removedTaskDeletesOnlyUntouchedGeneratedReminder() = runBlocking {
         withRepository { repository ->
             val task = generatedTask("task-removed", LocalDate.of(2026, 12, 13))
