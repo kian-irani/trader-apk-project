@@ -80,6 +80,45 @@ class TradeTimeAnalyticsTest {
         assertEquals(0, rows.single { it.sessionId == "tokyo" }.tradeCount)
     }
 
+
+    @Test fun heatmapUsesSelectedIanaZoneAcrossTheSpringDstGap() {
+        val zone = ZoneId.of("America/New_York")
+        val beforeJump = trade("ny-before-jump", Instant.parse("2026-03-08T06:30:00Z").toEpochMilli(), 4.0)
+        val afterJump = trade("ny-after-jump", Instant.parse("2026-03-08T07:30:00Z").toEpochMilli(), 6.0)
+
+        val cells = TradeTimeAnalytics.heatmap(listOf(beforeJump, afterJump), zone)
+
+        assertEquals(1, cells.single { it.dayOfWeek == DayOfWeek.SUNDAY && it.hour == 1 }.tradeCount)
+        assertTrue(cells.single { it.dayOfWeek == DayOfWeek.SUNDAY && it.hour == 2 }.isEmpty)
+        assertEquals(1, cells.single { it.dayOfWeek == DayOfWeek.SUNDAY && it.hour == 3 }.tradeCount)
+    }
+
+    @Test fun approximateLondonAndNewYorkSessionsCountAnOverlappingCloseIndependently() {
+        val overlap = trade("london-new-york-overlap", Instant.parse("2026-01-05T13:00:00Z").toEpochMilli(), 8.0)
+
+        val rows = TradeTimeAnalytics.sessions(listOf(overlap))
+
+        assertEquals(1, rows.single { it.sessionId == "london" }.tradeCount)
+        assertEquals(1, rows.single { it.sessionId == "new_york" }.tradeCount)
+        assertEquals(0, rows.single { it.sessionId == "tokyo" }.tradeCount)
+    }
+
+    @Test fun sessionSampleWarningUsesTheSameThirtyTradeThresholdAsHeatmapCells() {
+        val first = trade("london-first", Instant.parse("2026-01-05T09:00:00Z").toEpochMilli(), 1.0)
+        assertTrue(TradeTimeAnalytics.sessions(listOf(first)).single { it.sessionId == "london" }.shouldWarnSmallSample)
+
+        val thirty = (1..MINIMUM_SAMPLE_SIZE_FOR_REPORTS).map { index ->
+            trade(
+                "london-$index",
+                Instant.parse("2026-01-05T09:00:00Z").toEpochMilli() + index * 60_000L,
+                1.0,
+            )
+        }
+        val session = TradeTimeAnalytics.sessions(thirty).single { it.sessionId == "london" }
+        assertEquals(MINIMUM_SAMPLE_SIZE_FOR_REPORTS, session.scoredCount)
+        assertFalse(session.shouldWarnSmallSample)
+    }
+
     @Test fun sampleWarningBeginsAtOneAndEndsAtThresholdMinusOne() {
         val first = TradeTimeAnalytics.heatmap(listOf(trade("one", 1_767_430_800_000L, 1.0)), zone)
             .first { !it.isEmpty }
