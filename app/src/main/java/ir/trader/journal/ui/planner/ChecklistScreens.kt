@@ -226,7 +226,7 @@ internal fun JalaliDatePickerDialog(
 }
 
 @Composable
-private fun WeekDateSelector(
+internal fun WeekDateSelector(
     selectedDate: LocalDate,
     locale: Locale,
     localeTag: String,
@@ -262,7 +262,7 @@ private fun WeekDateSelector(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PlannerTaskCard(task: PlannerTask, state: DailyTaskState, onEdit: () -> Unit) {
+internal fun PlannerTaskCard(task: PlannerTask, state: DailyTaskState, onEdit: () -> Unit) {
     Card(onClick = onEdit, modifier = Modifier.fillMaxWidth().testTag("planner_task_${task.id}")) {
         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
             Text(task.title, style = MaterialTheme.typography.titleMedium)
