@@ -430,6 +430,11 @@ private fun PlannerTemplateGenerationDialog(
                             Text("ایجاد: ${result.createCount}  •  جایگزینی امن: ${result.replaceCount}")
                             Text("حذف فعالیت‌های تولیدی منسوخ: ${result.taskIdsToDelete.size}")
                             Text("محافظت‌شده: ${result.protectedTaskIds.size}  •  تعارض زمان: ${result.conflicts.size}")
+                            Text(
+                                "یادآورها: ${result.remindersToCreateCount} ایجاد · ${result.remindersToUpdateCount} به‌روزرسانی · ${result.remindersToCancelCount} لغو",
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.testTag("planner_generation_reminder_impact"),
+                            )
                             result.tasksToUpsert.take(12).forEach { task ->
                                 OutlinedTextField(
                                     value = titleEdits[task.id] ?: task.title,
