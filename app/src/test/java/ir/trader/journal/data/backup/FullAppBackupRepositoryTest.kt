@@ -228,6 +228,147 @@ class FullAppBackupRepositoryTest {
         }
     }
 
+
+    @Test
+    fun corruptTruncatedWrongPasswordAndFutureVersionBackupsCannotMutateLocalStores() = runBlocking {
+        withRepositories { database, reminders, repository ->
+            val currentTrade = sampleTrade().copy(id = "live-trade", symbol = "EURUSD")
+            val currentReminder = sampleReminder().copy(id = "live-reminder", title = "Current")
+            val currentLog = ReminderLog(currentReminder.id, 20_001L, ReminderOutcome.SKIPPED, 3L)
+            database.tradeRecordDao().upsert(currentTrade)
+            reminders.saveReminder(currentReminder)
+            reminders.saveLog(currentLog)
+
+            val beforeTrades = database.tradeRecordDao().observeAll().first()
+            val beforeReminders = reminders.observeReminders().first()
+            val beforeLogs = reminders.observeLogs().first()
+            val validEncrypted = repository.createEncryptedBackup(PASSPHRASE)
+            val truncated = validEncrypted.dropLast(12)
+            val tamperIndex = validEncrypted.length - 5
+            val replacement = if (validEncrypted[tamperIndex] == 'A') "B" else "A"
+            val tampered = validEncrypted.replaceRange(tamperIndex, tamperIndex + 1, replacement)
+            val malformedJson = BackupEncryption.encrypt("{broken", PASSPHRASE)
+
+            val currentPayload = FullAppBackupPayload(
+                room = repositoryRoomSnapshot(database),
+                reminders = reminders.exportBackupSnapshot(),
+            )
+            val futureJson = FullAppBackupCodec.encode(currentPayload)
+                .replace("\"schemaVersion\":6", "\"schemaVersion\":99")
+            val futureVersion = BackupEncryption.encrypt(futureJson, PASSPHRASE)
+
+            assertTrue(runCatching {
+                repository.restoreEncryptedBackup(validEncrypted, "incorrect passphrase".toCharArray())
+            }.isFailure)
+            assertTrue(runCatching { repository.restoreEncryptedBackup(truncated, PASSPHRASE) }.isFailure)
+            assertTrue(runCatching { repository.restoreEncryptedBackup(tampered, PASSPHRASE) }.isFailure)
+            assertTrue(runCatching { repository.restoreEncryptedBackup(malformedJson, PASSPHRASE) }.isFailure)
+            assertTrue(runCatching { repository.restoreEncryptedBackup(futureVersion, PASSPHRASE) }.isFailure)
+
+            assertEquals(beforeTrades, database.tradeRecordDao().observeAll().first())
+            assertEquals(beforeReminders, reminders.observeReminders().first())
+            assertEquals(beforeLogs, reminders.observeLogs().first())
+        }
+    }
+
+    @Test
+    fun legacyV4BackupIsRestoredThroughTheRepositoryWithoutLosingKnownRecords() = runBlocking {
+        withRepositories { database, reminders, repository ->
+            val legacyTrade = sampleTrade().copy(id = "legacy-trade", notes = "from old backup")
+            val legacyReminder = sampleReminder().copy(
+                id = "legacy-reminder",
+                generatedContentFingerprint = "legacy-fingerprint",
+                snoozedUntilEpochMillis = 42_000L,
+            )
+            database.tradeRecordDao().upsert(legacyTrade)
+            reminders.saveReminder(legacyReminder)
+
+            val sourcePayload = FullAppBackupPayload(
+                room = FullAppRoomBackupRepository(database).exportSnapshot(exportedAtEpochMillis = 2_000L),
+                reminders = reminders.exportBackupSnapshot(),
+            )
+            val legacyJson = FullAppBackupCodec.encode(sourcePayload)
+                .replace("\"schemaVersion\":6", "\"schemaVersion\":4")
+                .replace(",\"plannerTemplates\":[]", "")
+                .replace(",\"generatedContentFingerprint\":\"legacy-fingerprint\"", "")
+                .replace(",\"snoozedUntilEpochMillis\":42000", "")
+            val encryptedLegacyBackup = BackupEncryption.encrypt(legacyJson, PASSPHRASE)
+
+            val currentTrade = sampleTrade().copy(id = "current-only", symbol = "EURUSD")
+            val currentReminder = sampleReminder().copy(id = "current-only-reminder", title = "Current")
+            database.tradeRecordDao().clearAll()
+            database.tradeRecordDao().upsert(currentTrade)
+            reminders.restoreBackupSnapshot(ReminderBackupSnapshot(listOf(currentReminder), emptyList()))
+
+            val restored = repository.restoreEncryptedBackup(encryptedLegacyBackup, PASSPHRASE)
+
+            assertEquals(1, restored.restoredTableCounts["trade_records"])
+            assertEquals(listOf(legacyTrade), database.tradeRecordDao().observeAll().first())
+            assertEquals(
+                listOf(legacyReminder.copy(generatedContentFingerprint = null, snoozedUntilEpochMillis = null)),
+                reminders.observeReminders().first(),
+            )
+        }
+    }
+
+    @Test
+    fun interruptedRecoveryRetainsJournalWhenDataStoreRollbackFailsAndRetries() = runBlocking {
+        val database = Room.inMemoryDatabaseBuilder(
+            RuntimeEnvironment.getApplication(),
+            TraderDatabase::class.java,
+        ).allowMainThreadQueries().build()
+        val directory = Files.createTempDirectory("full-app-restore-retry").toFile()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            val delegate = PreferenceDataStoreFactory.create(
+                scope = scope,
+                produceFile = { File(directory, "reminders.preferences_pb") },
+            )
+            val failingStore = FailOnceDataStore(delegate)
+            val reminders = DataStoreReminderRepository(failingStore)
+            val roomBackup = FullAppRoomBackupRepository(database)
+            val journalFile = File(directory, "restore-journal.json")
+            val journal = FullAppRestoreJournal(journalFile)
+            val previousTrade = sampleTrade().copy(id = "before-retry", symbol = "XAUUSD")
+            val previousReminder = sampleReminder().copy(id = "before-retry-reminder", title = "Before")
+            val previousLog = ReminderLog(previousReminder.id, 20_000L, ReminderOutcome.DONE, 2L)
+            database.tradeRecordDao().upsert(previousTrade)
+            reminders.saveReminder(previousReminder)
+            reminders.saveLog(previousLog)
+            journal.write(
+                FullAppBackupPayload(
+                    room = roomBackup.exportSnapshot(),
+                    reminders = reminders.exportBackupSnapshot(),
+                ),
+            )
+
+            val partialTrade = sampleTrade().copy(id = "partial-retry", symbol = "EURUSD")
+            val partialReminder = sampleReminder().copy(id = "partial-retry-reminder", title = "Partial")
+            val partialLog = ReminderLog(partialReminder.id, 20_001L, ReminderOutcome.SKIPPED, 3L)
+            database.tradeRecordDao().clearAll()
+            database.tradeRecordDao().upsert(partialTrade)
+            reminders.restoreBackupSnapshot(ReminderBackupSnapshot(listOf(partialReminder), listOf(partialLog)))
+
+            val repository = FullAppBackupRepository(roomBackup, reminders, journal)
+            failingStore.failNextUpdate = true
+            assertTrue(runCatching { repository.recoverInterruptedRestore() }.isFailure)
+            assertTrue(journal.read() != null)
+            assertEquals(listOf(previousTrade), database.tradeRecordDao().observeAll().first())
+            assertEquals(listOf(partialReminder), reminders.observeReminders().first())
+            assertEquals(listOf(partialLog), reminders.observeLogs().first())
+
+            assertTrue(repository.recoverInterruptedRestore())
+            assertEquals(listOf(previousTrade), database.tradeRecordDao().observeAll().first())
+            assertEquals(listOf(previousReminder), reminders.observeReminders().first())
+            assertEquals(listOf(previousLog), reminders.observeLogs().first())
+            assertNull(journal.read())
+        } finally {
+            scope.cancel()
+            database.close()
+            directory.deleteRecursively()
+        }
+    }
+
     private suspend fun repositoryRoomSnapshot(database: TraderDatabase) =
         FullAppRoomBackupRepository(database).exportSnapshot(2_000L)
 

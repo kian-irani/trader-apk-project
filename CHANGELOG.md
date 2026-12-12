@@ -1,3 +1,12 @@
+## Unreleased — backup resilience hardening
+
+- Enforce the same 10,000,000-character limit in backup encoding and decoding so the app cannot emit an encrypted backup that its own bounded decoder rejects.
+- Add end-to-end failure-preservation tests for wrong-password, truncated, tampered, malformed and future-version backups; restore a legacy v4 fixture through Room + DataStore; verify Room transaction rollback after an injected SQL failure and retain/retry the recovery journal when cross-store recovery fails.
+- Preserve the existing 1,500-trade / 300-reminder encrypted large-dataset round trip and v1/v4/v5 decode fixtures.
+
+## Unreleased — advisory risk, app-lock and Persian search domain cores
+
+- Add pure local daily-loss, max-trades and cooldown evaluation; fail-closed app-lock backoff/PIN policy; and Arabic/Persian text, digit and joiner normalization. UI/store/biometric/search adoption remains open; no network, broker credentials or order operations are added.
 ## Unreleased — trading report correctness
 
 - Add realized-R maximum drawdown, longest consecutive loss streak, an explicit count of trades with valid stop-based R and per-account/currency symbol + close-weekday breakdown; display a non-predictive small-sample warning for 1–29 scored closed trades per account/currency.
