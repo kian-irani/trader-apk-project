@@ -76,7 +76,7 @@ class TradeRiskRulesTest {
         assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.MaxTradesPerDay(0)).status)
         assertEquals(
             RuleStatus.OK,
-            one(TradeRiskRule.MaxTradesPerDay(2, "a"), trade("alias", 1.0, alias = " A ")).status,
+            one(TradeRiskRule.MaxTradesPerDay(2, " a "), trade("alias", 1.0, alias = "A")).status,
         )
     }
 
