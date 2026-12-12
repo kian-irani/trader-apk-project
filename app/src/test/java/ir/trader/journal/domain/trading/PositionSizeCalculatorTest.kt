@@ -38,7 +38,7 @@ class PositionSizeCalculatorTest {
         val rounded = PositionSizeCalculator.calculate(
             trade = trade(entry = 2_000.0, stop = 1_997.0),
             account = account(riskPercent = 1.0, balance = 10_000.0),
-            instrument = instrument(tickValue = 2.0, lotStep = 0.1, maximumLot = 1.0),
+            instrument = instrument(tickValue = 2.0, lotStep = 0.1, minimumLot = 0.1, maximumLot = 1.0),
             nowEpochMillis = now,
         ) as PositionSizeEstimate.Available
         assertEquals(1.0, rounded.lots, 0.0)
@@ -48,7 +48,7 @@ class PositionSizeCalculatorTest {
         val roundedDown = PositionSizeCalculator.calculate(
             trade = trade(entry = 2_000.0, stop = 1_997.0),
             account = account(riskPercent = 1.0, balance = 10_000.0),
-            instrument = instrument(tickValue = 15.0, lotStep = 0.1, maximumLot = 10.0),
+            instrument = instrument(tickValue = 15.0, lotStep = 0.1, minimumLot = 0.1, maximumLot = 10.0),
             nowEpochMillis = now,
         ) as PositionSizeEstimate.Available
         assertEquals(1.1, roundedDown.lots, 0.0000001)
