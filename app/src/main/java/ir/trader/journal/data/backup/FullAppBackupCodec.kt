@@ -15,6 +15,8 @@ import ir.trader.journal.data.local.PlannerTemplateEntity
 import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.TradeSetupEntity
+import ir.trader.journal.data.local.TradingAccountMetadataEntity
+import ir.trader.journal.data.local.InstrumentMetadataEntity
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
 import ir.trader.journal.data.repository.ReminderBackupSnapshot
@@ -35,7 +37,7 @@ data class FullAppBackupPayload(
  */
 object FullAppBackupCodec {
     private const val FORMAT = "life-trading-assistant-full-backup"
-    const val SCHEMA_VERSION = 7
+    const val SCHEMA_VERSION = 8
     private const val MAX_JSON_CHARS = 10_000_000
 
     fun encode(payload: FullAppBackupPayload): String {
@@ -62,7 +64,9 @@ object FullAppBackupCodec {
                 .put("calendarEvents", JSONArray().apply { room.calendarEvents.forEach { put(it.toJson()) } })
                 .put("financeTransactions", JSONArray().apply { room.financeTransactions.forEach { put(it.toJson()) } })
                 .put("mt5InboxEvents", JSONArray().apply { room.mt5InboxEvents.forEach { put(it.toJson()) } })
-                .put("plannerTemplates", JSONArray().apply { room.plannerTemplates.forEach { put(it.toJson()) } }),
+                .put("plannerTemplates", JSONArray().apply { room.plannerTemplates.forEach { put(it.toJson()) } })
+                .put("tradingAccounts", JSONArray().apply { room.tradingAccounts.forEach { put(it.toJson()) } })
+                .put("instrumentMetadata", JSONArray().apply { room.instrumentMetadata.forEach { put(it.toJson()) } }),
             )
             .put("reminders", JSONArray().apply { reminders.reminders.forEach { put(it.toJson()) } })
             .put("reminderLogs", JSONArray().apply { reminders.logs.forEach { put(it.toJson()) } })
@@ -102,6 +106,8 @@ object FullAppBackupCodec {
             mt5InboxEvents = room.getJSONArray("mt5InboxEvents").decodeItems { toMt5InboxEvent() },
             plannerTemplates = (room.optJSONArray("plannerTemplates") ?: JSONArray()).decodeItems { toPlannerTemplate() },
             tradeSetups = (room.optJSONArray("tradeSetups") ?: JSONArray()).decodeItems { toTradeSetup() },
+            tradingAccounts = (room.optJSONArray("tradingAccounts") ?: JSONArray()).decodeItems { toTradingAccountMetadata() },
+            instrumentMetadata = (room.optJSONArray("instrumentMetadata") ?: JSONArray()).decodeItems { toInstrumentMetadata() },
         )
         val reminderSnapshot = ReminderBackupSnapshot(
             reminders = root.getJSONArray("reminders").decodeItems { toReminder() },
@@ -222,6 +228,48 @@ object FullAppBackupCodec {
         emotionAfter = intOrNull("emotionAfter"),
         mistakeTagsJson = stringOrNull("mistakeTagsJson"),
         planAdherence = if (isNull("planAdherence")) null else getBoolean("planAdherence"),
+    )
+
+    private fun TradingAccountMetadataEntity.toJson() = JSONObject()
+        .put("id", id).put("accountAlias", accountAlias).put("normalizedAccountAlias", normalizedAccountAlias)
+        .putNullable("currencyCode", currencyCode).putNullable("balance", balance).putNullable("equity", equity)
+        .putNullable("sizingCapitalBasis", sizingCapitalBasis).putNullable("riskPercent", riskPercent)
+        .put("sourceLabel", sourceLabel).put("confirmedAtEpochMillis", confirmedAtEpochMillis)
+        .put("updatedAtEpochMillis", updatedAtEpochMillis)
+
+    private fun JSONObject.toTradingAccountMetadata() = TradingAccountMetadataEntity(
+        id = getString("id"),
+        accountAlias = getString("accountAlias"),
+        normalizedAccountAlias = getString("normalizedAccountAlias"),
+        currencyCode = stringOrNull("currencyCode"),
+        balance = doubleOrNull("balance"),
+        equity = doubleOrNull("equity"),
+        sizingCapitalBasis = stringOrNull("sizingCapitalBasis"),
+        riskPercent = doubleOrNull("riskPercent"),
+        sourceLabel = getString("sourceLabel"),
+        confirmedAtEpochMillis = getLong("confirmedAtEpochMillis"),
+        updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
+    )
+
+    private fun InstrumentMetadataEntity.toJson() = JSONObject()
+        .put("symbol", symbol).putNullable("contractSize", contractSize).putNullable("tickSize", tickSize)
+        .putNullable("tickValuePerLot", tickValuePerLot).putNullable("tickValueCurrencyCode", tickValueCurrencyCode)
+        .putNullable("lotStep", lotStep).putNullable("minimumLot", minimumLot).putNullable("maximumLot", maximumLot)
+        .put("sourceLabel", sourceLabel).put("confirmedAtEpochMillis", confirmedAtEpochMillis)
+        .put("updatedAtEpochMillis", updatedAtEpochMillis)
+
+    private fun JSONObject.toInstrumentMetadata() = InstrumentMetadataEntity(
+        symbol = getString("symbol"),
+        contractSize = doubleOrNull("contractSize"),
+        tickSize = doubleOrNull("tickSize"),
+        tickValuePerLot = doubleOrNull("tickValuePerLot"),
+        tickValueCurrencyCode = stringOrNull("tickValueCurrencyCode"),
+        lotStep = doubleOrNull("lotStep"),
+        minimumLot = doubleOrNull("minimumLot"),
+        maximumLot = doubleOrNull("maximumLot"),
+        sourceLabel = getString("sourceLabel"),
+        confirmedAtEpochMillis = getLong("confirmedAtEpochMillis"),
+        updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
     )
 
     private fun TradeSetupEntity.toJson() = JSONObject()
