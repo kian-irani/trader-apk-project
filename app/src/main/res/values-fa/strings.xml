@@ -137,4 +137,19 @@
     <string name="report_weekday_wednesday">چهارشنبه</string>
     <string name="report_weekday_thursday">پنجشنبه</string>
     <string name="report_weekday_friday">جمعه</string>
+
+    <string name="jalali_date_picker_title">انتخاب تاریخ جلالی</string>
+    <string name="jalali_previous_month">ماه قبل</string>
+    <string name="jalali_next_month">ماه بعد</string>
+    <string name="jalali_pick_date">انتخاب تاریخ</string>
+    <string-array name="jalali_months">
+        <item>فروردین</item><item>اردیبهشت</item><item>خرداد</item><item>تیر</item>
+        <item>مرداد</item><item>شهریور</item><item>مهر</item><item>آبان</item>
+        <item>آذر</item><item>دی</item><item>بهمن</item><item>اسفند</item>
+    </string-array>
+    <string-array name="jalali_weekdays">
+        <item>شنبه</item><item>یکشنبه</item><item>دوشنبه</item><item>سه‌شنبه</item>
+        <item>چهارشنبه</item><item>پنجشنبه</item><item>جمعه</item>
+    </string-array>
+
 </resources>

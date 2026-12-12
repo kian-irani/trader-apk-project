@@ -43,15 +43,15 @@
 - Market sessions: ساعت محلی London/New York/Tokyo با IANA/DST و ساعت مستقل تهران در Trading نمایش داده می‌شود؛ ساعت کاری صرفاً تخمینی و برچسب‌خورده است؛ زمان سرور فقط از broker offset ذخیره‌شده در Settings خوانده می‌شود؛ بدون شبکه یا market data.
 - K3 Reports: integrated؛ Fast Gate روی exact PR head موفق شد؛ absolute P/L و stop-based R drawdown، longest loss streak، شمار R معتبر، هشدار ۱–۲۹، symbol/weekday breakdown و local-calendar/DST windows؛ money groups بر اساس account/currency جدا هستند.
 - Domain cores: `TradeRiskRuleEvaluator` برای daily loss/max trades/cooldown، `AppLockPolicy` برای fail-closed local lock و `PersianTextNormalizer` برای جست‌وجوی آفلاین در domain main هستند؛ DataStore/UI/biometric/search-screen wiring هنوز باز است و هیچ order action یا permission تازه‌ای اضافه نشده است.
-- K4 Backup: encoder سقف 10M character decode را enforce می‌کند؛ repository-level no-mutation، legacy restore، transactional rollback و journal retry tests در PR هستند؛ exact-head Fast Gate pending است.
+- K4 Backup: سقف encode/decode یکسان، رد ورودی‌های خراب بدون mutation، legacy v4 repository restore، rollback تراکنش Room و retry recovery journal در main ادغام شده‌اند؛ Fast Gate فعلی main موفق است.
 - Docs sync: validator خالصِ schema/milestone/offline-first و parity اسناد/آدرس donation در Fast Gate اجرا می‌شود؛ بررسی existence مربوط به PR/SHA در Heavy باقی می‌ماند.
-- P4 UI/UX: Welcome guide از Settings دوباره باز می‌شود؛ گزارش‌های Life/Wellness در نبود داده state صریح دارند؛ archived habit history و active focus با داده موجود اشتباه نمی‌شوند؛ Backup حالت‌های busy/error دارد؛ Compose regressions در RTL/fontScale 1.8 برای Personal/Wellness/Reports/Backup/Onboarding افزوده شده‌اند. Heavy UI/TalkBack و Device QA همچنان بازند.
+- P4 UI/UX: Welcome guide از Settings دوباره باز می‌شود؛ گزارش‌های Life/Wellness در نبود داده state صریح دارند؛ archived habit history و active focus با داده موجود اشتباه نمی‌شوند؛ Backup حالت‌های busy/error دارد؛ Compose regressions در RTL/fontScale 1.8 برای Personal/Wellness/Reports/Backup/Onboarding افزوده شده‌اند. تقویم Jalali، ورودی ارقام فارسی و تاریخ گزارش‌های ترید در Planner/Personal/Reports اضافه شده‌اند؛ ذخیره‌سازی canonical Gregorian باقی مانده است؛ Heavy UI/TalkBack و Device QA همچنان بازند.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. P1-B persistence همچنان Blocked است؛ failureهای مستقل migration 7→8، migration 8→9 و decode نسخه قدیمی backup باید جداگانه root-cause شوند؛ patch قبلی تکرار نشود.
-2. P4 پیاده‌سازی stateهای Native و regressionهای RTL/font-scale تکمیل شده؛ Heavy UI/TalkBack و Galaxy A53 فقط پذیرش بازند.
-3. K3، DOC-03/K1 و O3 تکمیل شده‌اند؛ K4 در PR و منتظر Fast Gate exact-head است؛ پس از سبزشدن K4، K6 شروع می‌شود؛ K2 فقط Heavy release preparation و L5/N4/O5 Needs-Owner.
+1. P1-B persistence همچنان Blocked است؛ علت‌های مستقل migration 7→8، migration 8→9 و decode نسخه قدیمی backup باید جداگانه تحلیل شوند؛ patch قبلی تکرار نشود.
+2. K4 و K6 در main ادغام شده‌اند؛ تبدیل Jalali/Gregorian، leap-year و month bounds، تقویم شنبه‌محور Planner و ورودی ارقام فارسی تست دارند.
+3. P4 Heavy UI/TalkBack و Galaxy A53 فقط پذیرش بازند؛ گروه بعدی L1-L2 است؛ K2 فقط Heavy release preparation و L5/N4/O5 Needs-Owner.
 
 ## آخرین تغییر تحویل
 - MT5 Position Modified: parser دامنه‌ای old/new SL و TP را parse و Unspecified/Set/Remove را تفکیک می‌کند؛ چون Inbox schema هنوز این مقادیر را نگه نمی‌دارد، capture آن fail-closed رد می‌شود.

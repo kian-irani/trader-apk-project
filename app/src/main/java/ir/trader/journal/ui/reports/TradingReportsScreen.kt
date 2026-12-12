@@ -33,6 +33,7 @@ import ir.trader.journal.domain.trading.MINIMUM_SAMPLE_SIZE_FOR_REPORTS
 import ir.trader.journal.ui.trading.formatTradePercent
 import ir.trader.journal.ui.trading.formatTradePrice
 import ir.trader.journal.ui.trading.formatTradeRatio
+import ir.trader.journal.ui.util.DateFormatter
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.ZoneId
@@ -50,14 +51,17 @@ fun TradingReportsScreen(
     timezoneId: String,
     isLoading: Boolean,
     nowEpochMillis: Long = System.currentTimeMillis(),
+    localeTag: String = "fa-IR",
 ) {
     var period by remember { mutableStateOf(ReportPeriod.MONTH) }
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
     val cutoff = TradeReportingWindow.startEpochMillis(nowEpochMillis, period.days, zone)
     val scopedTrades = trades.filter { (it.closedAtEpochMillis ?: it.openedAtEpochMillis) >= cutoff }
     val analyticsGroups = remember(scopedTrades) { TradeAnalytics.groupByAccountAndCurrency(scopedTrades) }
-    val firstDayDate = remember(cutoff, zone) {
-        cutoff.takeIf { it != 0L }?.let { Instant.ofEpochMilli(it).atZone(zone).toLocalDate().toString() }
+    val firstDayDate = remember(cutoff, zone, localeTag) {
+        cutoff.takeIf { it != 0L }?.let {
+            DateFormatter.formatDate(Instant.ofEpochMilli(it).atZone(zone).toLocalDate(), localeTag)
+        }
     }
     val firstDay = firstDayDate ?: stringResource(R.string.report_all_history)
 

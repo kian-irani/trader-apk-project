@@ -462,6 +462,7 @@ fun AppNavigation(container: TraderAppContainer) {
                         ("study" in settings.enabledModules && focusSessions == null) ||
                         ("personal" in settings.enabledModules && transactions == null),
                     enabledModules = settings.enabledModules,
+                    localeTag = settings.localeTag,
                 )
             }
             composable(AppDestination.PLANNER.route) {

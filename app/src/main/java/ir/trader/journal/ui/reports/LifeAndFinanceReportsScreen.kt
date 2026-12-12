@@ -64,6 +64,7 @@ fun LifeAndFinanceReportsScreen(
     timezoneId: String,
     isLoading: Boolean,
     enabledModules: Set<String> = AppModuleRegistry.ids,
+    localeTag: String = "fa-IR",
 ) {
     val visibleSections = ReportSection.entries.filter { option ->
         when (option) {
@@ -125,7 +126,7 @@ fun LifeAndFinanceReportsScreen(
             } else if (isLoading) {
                 TraderLoadingState("در حال بارگذاری داده‌ها…", testTag = "reports_loading")
             } else if (section == ReportSection.TRADING) {
-                TradingReportsScreen(trades, timezoneId, false)
+                TradingReportsScreen(trades, timezoneId, false, localeTag = localeTag)
             } else if (
                 section == ReportSection.LIFE &&
                 recentSleep.isEmpty() &&
