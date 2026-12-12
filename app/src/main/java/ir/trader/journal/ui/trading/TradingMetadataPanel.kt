@@ -319,7 +319,11 @@ private fun AccountMetadataEditorDialog(
                     minLines = 2,
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked = sourceConfirmed, onCheckedChange = { sourceConfirmed = it; error = null })
+                    Checkbox(
+                        checked = sourceConfirmed,
+                        onCheckedChange = { sourceConfirmed = it; error = null },
+                        modifier = Modifier.testTag("trading_account_source_confirmation"),
+                    )
                     Text(stringResource(R.string.trading_metadata_confirm_source))
                 }
                 Text(
@@ -440,7 +444,11 @@ private fun InstrumentMetadataEditorDialog(
                     minLines = 2,
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked = sourceConfirmed, onCheckedChange = { sourceConfirmed = it; error = null })
+                    Checkbox(
+                        checked = sourceConfirmed,
+                        onCheckedChange = { sourceConfirmed = it; error = null },
+                        modifier = Modifier.testTag("trading_instrument_source_confirmation"),
+                    )
                     Text(stringResource(R.string.trading_metadata_confirm_source))
                 }
                 Text(
