@@ -86,10 +86,13 @@ object PlannerPlanGenerator {
                     isEnabled = true,
                     createdAtEpochMillis = generatedAtEpochMillis,
                     updatedAtEpochMillis = generatedAtEpochMillis,
+                )
+                val fingerprint = PlannerTaskFingerprint.compute(draft)
+                val candidate = draft.copy(
                     generatedFromTemplateId = template.id,
                     generatedFromTemplateVersion = template.version,
+                    generatedFingerprint = fingerprint,
                 )
-                val candidate = draft.copy(generatedFingerprint = PlannerTaskFingerprint.compute(draft))
                 val sameId = existingById[id]
                 if (sameId != null) {
                     val replaceable = sameId.id in deletions
