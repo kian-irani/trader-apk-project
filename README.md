@@ -111,7 +111,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | Component | Current direction |
 |---|---|
 | Language & UI | Kotlin · Jetpack Compose · Material 3 |
-| Persistence | Room · DataStore · Repository layer |
+| Persistence | Room schema v9 · DataStore · Repository layer · full-app backup codec v6 |
 | Platform | Native Android APIs; local notifications and opt-in Health Connect |
 | Build | JDK 17 · Gradle Wrapper 8.14.8 · Android SDK 36 |
 | Quality gates | Fast PR gate: Room/data/domain tests and Debug build; Heavy validation: Compose UI, lint, Roborazzi, CodeQL and legacy regression |
