@@ -1,5 +1,6 @@
 package ir.trader.journal.ui.navigation
 
+import ir.trader.journal.domain.model.OnboardingProfile
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -74,6 +75,7 @@ fun AppNavigation(container: TraderAppContainer) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val current = AppDestination.fromRoute(backStackEntry?.destination?.route)
+    val onboardingProfile by container.settings.onboardingProfile.collectAsState(initial = OnboardingProfile())
     val settings by container.settings.settings.collectAsState(initial = AppSettings())
     val visiblePrimaryDestinations = AppDestination.primary.filter { it.isAvailable(settings.enabledModules) }
     val scope = rememberCoroutineScope()
@@ -228,7 +230,14 @@ fun AppNavigation(container: TraderAppContainer) {
                             container.settings.update { completed }
                         }
                     },
-                )
+                ,
+    initialProfile = onboardingProfile,
+    onSaveProgress = { profile -> scope.launch { container.settings.updateOnboardingProfile { profile } } },
+    onSaveSettingsDraft = { draft -> scope.launch { container.settings.update { draft } } },
+    onProfileSaved = { finalSettings, profile ->
+        scope.launch { container.settings.completeOnboarding(finalSettings, profile) }
+    },
+)
             }
             composable(AppDestination.SETTINGS.route) {
                 SettingsScreen(
@@ -237,7 +246,9 @@ fun AppNavigation(container: TraderAppContainer) {
                         scope.launch { container.settings.update { updated } }
                     },
                     onOpenBackup = { navController.navigate(AppDestination.BACKUP.route) },
-                )
+                ,
+    onResetPreferences = { scope.launch { container.settings.resetPreferences() } },
+)
             }
             composable(AppDestination.BACKUP.route) {
                 FullAppBackupScreen(
