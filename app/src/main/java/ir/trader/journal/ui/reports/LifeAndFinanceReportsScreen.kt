@@ -39,6 +39,8 @@ import ir.trader.journal.domain.model.NutritionEntry
 import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.WorkoutSession
+import ir.trader.journal.domain.model.DisciplineWeights
+import ir.trader.journal.domain.model.WeeklyReviewDraft
 import java.text.NumberFormat
 import java.time.ZoneId
 import java.util.Locale
@@ -48,6 +50,7 @@ private enum class ReportSection(val title: String) {
     LIFE("زندگی"),
     WELLNESS("سلامت و ورزش"),
     FINANCE("مالی"),
+    INSIGHTS("بینش‌ها"),
 }
 
 @Composable
@@ -65,6 +68,10 @@ fun LifeAndFinanceReportsScreen(
     isLoading: Boolean,
     enabledModules: Set<String> = AppModuleRegistry.ids,
     localeTag: String = "fa-IR",
+    insightWeights: DisciplineWeights = DisciplineWeights(),
+    weeklyReviewDrafts: List<WeeklyReviewDraft> = emptyList(),
+    onSaveInsightWeights: suspend (DisciplineWeights) -> Unit = {},
+    onSaveWeeklyReview: suspend (WeeklyReviewDraft) -> Unit = {},
 ) {
     val visibleSections = ReportSection.entries.filter { option ->
         when (option) {
@@ -72,6 +79,8 @@ fun LifeAndFinanceReportsScreen(
             ReportSection.LIFE -> "sleep" in enabledModules || "habits" in enabledModules
             ReportSection.WELLNESS -> "fitness" in enabledModules || "study" in enabledModules
             ReportSection.FINANCE -> "personal" in enabledModules
+            ReportSection.INSIGHTS -> "trading" in enabledModules &&
+                ("sleep" in enabledModules || "habits" in enabledModules || "fitness" in enabledModules || "study" in enabledModules)
         }
     }
     var section by remember(enabledModules) {
@@ -127,6 +136,22 @@ fun LifeAndFinanceReportsScreen(
                 TraderLoadingState("در حال بارگذاری داده‌ها…", testTag = "reports_loading")
             } else if (section == ReportSection.TRADING) {
                 TradingReportsScreen(trades, timezoneId, false, localeTag = localeTag)
+            } else if (section == ReportSection.INSIGHTS) {
+                LifeTradingInsightsScreen(
+                    trades = trades,
+                    sleepRecords = recentSleep,
+                    habits = habits,
+                    habitLogs = recentHabits,
+                    focusSessions = recentFocus,
+                    hydrationEntries = recentHydration,
+                    timezoneId = timezoneId,
+                    localeTag = localeTag,
+                    weights = insightWeights,
+                    weeklyReviews = weeklyReviewDrafts,
+                    nowEpochMillis = System.currentTimeMillis(),
+                    onSaveWeights = onSaveInsightWeights,
+                    onSaveWeeklyReview = onSaveWeeklyReview,
+                )
             } else if (
                 section == ReportSection.LIFE &&
                 recentSleep.isEmpty() &&
@@ -157,6 +182,7 @@ fun LifeAndFinanceReportsScreen(
                 ) {
                     when (section) {
                         ReportSection.TRADING -> Unit
+                        ReportSection.INSIGHTS -> Unit
                         ReportSection.LIFE -> LifeReportContent(
                             averageSleepMinutes = averageSleepMinutes,
                             activeHabits = activeHabits,
