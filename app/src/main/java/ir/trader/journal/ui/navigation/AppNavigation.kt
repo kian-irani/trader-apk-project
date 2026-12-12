@@ -57,6 +57,7 @@ import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.ui.onboarding.OnboardingScreen
 import ir.trader.journal.ui.onboarding.SettingsScreen
+import ir.trader.journal.ui.onboarding.WelcomeTourScreen
 import ir.trader.journal.ui.life.LifeScreen
 import ir.trader.journal.ui.planner.ChecklistScreen
 import ir.trader.journal.ui.planner.PlannerScreen
@@ -209,7 +210,7 @@ fun AppNavigation(container: TraderAppContainer) {
 
     Scaffold(
         topBar = {
-            if (current != AppDestination.ONBOARDING) {
+            if (current != AppDestination.ONBOARDING && current != AppDestination.WELCOME_TOUR) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = TraderSpacing.xl, vertical = TraderSpacing.md),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -220,7 +221,7 @@ fun AppNavigation(container: TraderAppContainer) {
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
                     )
-                    if (current == AppDestination.SETTINGS || current == AppDestination.BACKUP) {
+                    if (current == AppDestination.SETTINGS || current == AppDestination.BACKUP || current == AppDestination.WELCOME_TOUR) {
                         TextButton(onClick = { navController.popBackStack() }) { Text("بازگشت") }
                     } else {
                         TextButton(onClick = { navController.navigate(AppDestination.SETTINGS.route) }) {
@@ -280,6 +281,12 @@ fun AppNavigation(container: TraderAppContainer) {
                     },
                 )
             }
+            composable(AppDestination.WELCOME_TOUR.route) {
+                WelcomeTourScreen(
+                    onStart = { navController.popBackStack() },
+                    onSkip = { navController.popBackStack() },
+                )
+            }
             composable(AppDestination.SETTINGS.route) {
                 SettingsScreen(
                     settings = settings,
@@ -290,6 +297,7 @@ fun AppNavigation(container: TraderAppContainer) {
                         scope.launch { container.settings.update { AppSettings(hasCompletedOnboarding = true) } }
                     },
                     onOpenBackup = { navController.navigate(AppDestination.BACKUP.route) },
+                    onOpenWelcomeTour = { navController.navigate(AppDestination.WELCOME_TOUR.route) },
                 )
             }
             composable(AppDestination.BACKUP.route) {
