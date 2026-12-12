@@ -42,7 +42,7 @@
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. P1-B: semantic inbox persistence و Backup compatibility همچنان Blocked است؛ Room v9/Backup v5 Planner این blocker را تغییر نداده‌اند.
+1. P1-B: semantic inbox persistence و Backup compatibility همچنان Blocked است؛ P2-B مستقل است و پس از آن P4 screen-state closure ادامه می‌یابد.
 2. گروه اجرایی بعدی P3: onboarding profile و تنظیمات typed DataStore؛ پس از آن P2-B routine-aware constraints/reminder reconciliation طبق PLAN.
 3. پس از P0–P4، Step A تکمیلی DOC-03، سپس Step B و C؛ K2 فقط Release preparation؛ L5/N4/O5 و مجوزهای جدید Needs-Owner.
 
