@@ -14,6 +14,10 @@ data class Reminder(
     val daysMask: Int = 127,
     val oneTimeAtEpochMillis: Long? = null,
     val isEnabled: Boolean = true,
+    /** Non-null only for a generated planner reminder; guards user edits during reconciliation. */
+    val generatedContentFingerprint: String? = null,
+    /** Persisted snooze so a planner regeneration cannot silently replace a snoozed reminder. */
+    val snoozedUntilEpochMillis: Long? = null,
     val createdAtEpochMillis: Long = System.currentTimeMillis(),
     val updatedAtEpochMillis: Long = createdAtEpochMillis,
 ) {
@@ -23,6 +27,8 @@ data class Reminder(
         require(daysMask in 0..127)
         require((oneTimeAtEpochMillis == null && daysMask in 1..127) ||
             (oneTimeAtEpochMillis != null && oneTimeAtEpochMillis > 0 && daysMask == 0))
+        require(generatedContentFingerprint == null || generatedContentFingerprint.isNotBlank())
+        require(snoozedUntilEpochMillis == null || snoozedUntilEpochMillis > 0L)
         require(updatedAtEpochMillis >= createdAtEpochMillis)
     }
 }
