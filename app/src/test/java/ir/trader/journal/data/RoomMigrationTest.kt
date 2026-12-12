@@ -114,7 +114,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V7)
-            .addMigrations(TraderDatabase.MIGRATION_7_8)
+            .addMigrations(TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9)
             .allowMainThreadQueries()
             .build()
         try {
