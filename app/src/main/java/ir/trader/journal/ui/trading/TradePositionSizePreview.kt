@@ -51,8 +51,8 @@ fun TradePositionSizePreview(
                     stringResource(
                         R.string.position_size_preview_value,
                         formatSizeNumber(estimate.lots),
-                        estimate.currencyCode,
                         formatSizeNumber(estimate.estimatedStopLossAmount),
+                        estimate.currencyCode,
                     ),
                     style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
                     modifier = Modifier.testTag("trade_position_size_value_\${trade.id}"),
@@ -63,6 +63,7 @@ fun TradePositionSizePreview(
                         formatSizeNumber(estimate.capitalAmount),
                         formatSizeNumber(estimate.riskAmount),
                         formatSizeNumber(estimate.stopTicks),
+                        estimate.currencyCode,
                     ),
                     style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
