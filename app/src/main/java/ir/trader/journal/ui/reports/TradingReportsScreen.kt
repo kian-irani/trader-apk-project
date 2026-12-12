@@ -245,7 +245,7 @@ fun TradingReportsScreen(
                             Text(stringResource(R.string.report_risk_return_title), style = MaterialTheme.typography.titleMedium)
                             ReportValue(
                                 stringResource(R.string.report_absolute_drawdown),
-                                summary.scoredTradeCount.takeIf { it > 0 }?.let { "${formatTradePrice(summary.maximumDrawdown)} $currencyLabel" } ?: "—",
+                                summary.scoredTradeCount.takeIf { it > 0 }?.let { TraderPresentation.formatSigned(-summary.maximumDrawdown, suffix = " $currencyLabel") } ?: "—",
                             )
                             ReportValue(
                                 stringResource(R.string.report_maximum_drawdown_r),
@@ -364,9 +364,9 @@ fun TradingReportsScreen(
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                     ) {
                                         Text(stringResource(name), style = MaterialTheme.typography.titleSmall)
-                                        Text(
-                                            row.netProfitLoss?.let { "${formatTradePrice(it)} ${row.profitCurrencyCode}" } ?: "—",
-                                            style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
+                                        TraderPnlText(
+                                            text = row.netProfitLoss?.let { TraderPresentation.formatSigned(it, suffix = " ${row.profitCurrencyCode}") } ?: "—",
+                                            tone = TraderPresentation.pnlTone(row.netProfitLoss),
                                         )
                                     }
                                     Text(

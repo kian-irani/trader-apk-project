@@ -330,10 +330,51 @@ class TradingReportsScreenTest {
 
         compose.onNodeWithTag("report_session_empty").assertExists()
         compose.onNodeWithTag("report_heatmap_empty").assertExists()
+        compose.onNodeWithTag("report_cumulative_r_sparkline")
+            .assertContentDescriptionContains("برای رسم روند", substring = true)
         assertEquals(
             168,
             compose.onAllNodesWithTag("report_heatmap_cell").fetchSemanticsNodes().size,
         )
+    }
+
+    @Test
+    fun cumulativeRealizedRTrendUsesOnlyClosedTradesWithValidRisk() {
+        val now = java.time.Instant.parse("2026-01-10T12:00:00Z").toEpochMilli()
+        val earlyLoss = TradeRecord(
+            id = "r-early-loss", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 100.0, stopLoss = 90.0, exitPrice = 90.0,
+            openedAtEpochMillis = now - 3_000L, closedAtEpochMillis = now - 2_000L,
+            profitLoss = -10.0, accountAlias = "R Trend", profitCurrencyCode = "USD",
+        )
+        val lateWin = TradeRecord(
+            id = "r-late-win", symbol = "EURUSD", direction = TradeDirection.SELL,
+            entryPrice = 100.0, stopLoss = 110.0, exitPrice = 90.0,
+            openedAtEpochMillis = now - 1_500L, closedAtEpochMillis = now - 1_000L,
+            profitLoss = 10.0, accountAlias = "R Trend", profitCurrencyCode = "USD",
+        )
+        val missingRisk = TradeRecord(
+            id = "r-no-stop", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 100.0, exitPrice = 105.0,
+            openedAtEpochMillis = now - 900L, closedAtEpochMillis = now - 500L,
+            profitLoss = 5.0, accountAlias = "R Trend", profitCurrencyCode = "USD",
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(
+                    trades = listOf(lateWin, missingRisk, earlyLoss),
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                    nowEpochMillis = now,
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trading_reports_list")
+            .performScrollToNode(hasTestTag("report_cumulative_r_sparkline"))
+        compose.onNodeWithTag("report_cumulative_r_sparkline")
+            .assertContentDescriptionContains("حساب R Trend", substring = true)
+            .assertContentDescriptionContains("تعداد نقاط معتبر: 2", substring = true)
     }
 
     @Test
