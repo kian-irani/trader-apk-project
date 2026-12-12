@@ -4,13 +4,13 @@
 > محصول Native Android، Kotlin/Compose، Room و DataStore، فارسی‌محور و Offline-first است.
 
 
-## 2. UI-V2 — Design System v2 و بازطراحی جریان‌های اصلی
-- Design System v2 را با semantic tokens روشن/تیره، رنگ‌های سود/ضرر/خنثی/هشدار، تایپوگرافی و اجزای مشترک `ui/components` تثبیت کن؛ صفحه‌ها ظاهر اختصاصی نسازند.
-- Welcome، Today، Trading، Planner، Settings و Modules را بر اساس اجزای مشترک بازطراحی کن؛ عمل اصلی هر صفحه در دسترس و متن فارسی کوتاه و طبیعی باشد.
-- تمام مقصدها loading، empty، error و success قابل دسترس داشته باشند؛ motion کوتاه و معنادار باشد و reduced-motion رعایت شود.
-- `TradingScreens`، `PlannerScreens` و `OnboardingSettingsScreens` را هنگام تغییر به فایل‌های featureمحور زیر ۴۰۰ خط تقسیم کن.
-- همه رشته‌ها در fa/en، مقادیر مالی LTR، RTL، TalkBack و font scale تا ۱.۸ تست شوند.
-- **وابستگی:** ندارد؛ فایل‌های UI از P1-B persistence جدا هستند و می‌توانند موازی پیش بروند. **وضعیت:** Ready.
+## 2. UI-V2-SCREENS — اتصال Design System v2 به جریان‌های اصلی
+- Welcome، Today، Trading، Planner، Settings و Modules را با اجزای مشترک جدید بازطراحی کن؛ سلسله‌مراتب بصری، عمل اصلی و ناوبری هر صفحه روشن باشد.
+- Hero progress، stat tiles، P/L semantic colors، sparkline، tap-only Trade Review، chips و stepperها را در مقصدهای مناسب متصل کن؛ هیچ داده مالی یا فعالیتی ساخته نشود.
+- `TradingScreens.kt` را به section/dialogهای featureمحور زیر ۴۰۰ خط تقسیم کن؛ کد موجود را بازاستفاده کن و هیچ dialog تکراری یا بدون مصرف نساز.
+- تمام مقصدها loading، empty، no-data، error، disabled، permission-denied و success قابل دسترس داشته باشند؛ motion معنادار باشد و reduced-motion رعایت شود.
+- همه رشته‌ها در fa/en، مقادیر مالی LTR، RTL، TalkBack و font scale تا ۱.۸ تست شوند؛ تست‌های Compose در Heavy suite و pure-domain tests در Fast Gate باقی بمانند.
+- **وابستگی:** Design System v2 foundations (semantic/domain tokens، Compose components و locale resources). **وضعیت:** Ready.
 
 ## 3. TRADE-EDIT (D5, D6) — ویرایش معامله بسته‌شده و محاسبه R شناور
 - منطق domain و تست JVM برای ویرایش معامله بسته‌شده، validation و تاریخچه append-only ویرایش اضافه کن.
