@@ -160,7 +160,7 @@ fun FullAppBackupScreen(
                 OutlinedTextField(
                     value = exportPassphrase,
                     onValueChange = { exportPassphrase = it; failure = null },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("backup_export_passphrase"),
                     label = { Text("گذرواژه پشتیبان") },
                     supportingText = { Text("۱۲ تا ۱۲۸ نویسه؛ این گذرواژه در برنامه ذخیره نمی‌شود.") },
                     visualTransformation = PasswordVisualTransformation(),
@@ -170,7 +170,7 @@ fun FullAppBackupScreen(
                 OutlinedTextField(
                     value = confirmExportPassphrase,
                     onValueChange = { confirmExportPassphrase = it; failure = null },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("backup_export_passphrase_confirm"),
                     label = { Text("تکرار گذرواژه") },
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
