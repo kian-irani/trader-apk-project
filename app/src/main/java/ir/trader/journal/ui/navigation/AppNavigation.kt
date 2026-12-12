@@ -463,7 +463,7 @@ fun AppNavigation(container: TraderAppContainer) {
                                 trainingDaysMask = settings.trainingDaysMask,
                                 tradingWindows = settings.tradingWindows,
                             ),
-                            existingReminders = reminders.orEmpty(),
+                            existingReminders = reminders,
                         )
                     },
                     onApplyGeneration = { preview ->
