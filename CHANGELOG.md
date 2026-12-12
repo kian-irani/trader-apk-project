@@ -1,3 +1,7 @@
+## Unreleased — MT5 domain identity, ledger and review core
+
+- Added pure, deterministic account/ticket matching (server compared only when known on both sides), idempotent partial-close accounting, append-only Initial/Current SL/TP history and a user-approved journal diff/apply boundary. This adds no Room migration and does not change inbox capture or auto-import; persistence remains blocked.
+
 ## Unreleased — documentation drift prevention
 
 - Extract deterministic Room/backup version, bilingual milestone-state, offline-first boundary and donation-address parity rules into pure policy helpers; run regression tests in the Fast Gate. Synchronize Room v9 and full-app backup codec v6 across both READMEs, FEATURES, STATUS and BUILD_AND_TEST; keep PR/SHA existence validation in Heavy validation only.

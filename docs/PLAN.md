@@ -15,15 +15,14 @@
 
 ## گروه‌های اجرایی به ترتیب
 
-### 1. P1-B — تطبیق قطعی، replay و چرخه بازبینی ژورنال
-**دامنه:** matcher و lifecycle فقط با identity/ticket معتبر.
-- تطبیق دقیق بر پایه account + server + order/deal/position ticket؛ symbol/side/volume/time فقط candidate کمکی باشند.
-- duplicate، out-of-order، reconnect replay و event زودرس را idempotent و قابل resolve مجدد کن؛ چند candidate همیشه Ambiguous و فقط در Review نمایش داده شود.
-- Initial و Current SL/TP را جدا نگه دار؛ history به‌شکل append-only شامل before/after، زمان و source event باشد.
-- Preview تغییرات ژورنال، تأیید/رد/ویرایش کاربر و apply اتمیک؛ هیچ mutation خودکار انجام نشود.
-- partial close و چند deal خروجی را بدون عبور مجموع حجم از حجم اولیه مدیریت کن؛ R اولیه فقط از Initial values محاسبه شود.
-- تمام نیازهای Room/backup این گروه یک‌جا طراحی و در یک migration پیاده شوند؛ فیلدهای semantic price inbox و import guard نیز در همین طراحی لحاظ شوند.
-**وضعیت:** بخش persistence فعلاً Blocked است؛ migration fixtureها و سازگاری restore نسخه قبلی در Fast Gate شکست داشته‌اند. پس از دو چرخه ناموفق، علت باید با کوچک‌کردن دامنه مستقل شود؛ تکرار همان تغییر بدون علت تازه ممنوع است.
+### 1. P1-B — ماندگارسازی و اتصال چرخه MT5
+**دامنه:** domain core مستقل از Room برای matching، partial-close ledger، append-only SL/TP history و preview تأیید کاربر اضافه شده است؛ این گروه اکنون فقط اتصال پایدار آن به Inbox/Journal/Backup را شامل می‌شود.
+- در یک migration واحد، semantic priceها، identityهای account/server/order/deal/position و SL/TP history را به Room اضافه کن؛ تا زمانی که منبع server در هر دو طرف معلوم نیست، تطبیق server-specific نباید ادعا یا حدس زده شود.
+- import guard را با exact ticket identity متصل کن؛ symbol/side/volume/time فقط hint بمانند؛ چند نتیجه همیشه Ambiguous و فقط قابل انتخاب در Review باشد.
+- partial-close fillها را با deal-ticket idempotency و محدودیت مجموع حجم در storage پایدار کن؛ duplicate/replay/out-of-order و تعارض ticket در transaction پوشش داده شوند.
+- Preview باید قبل از هر write، event و pending را تطبیق دهد؛ خروج، زمان و P/L/currency per-field تأیید شوند؛ P/L و currency با هم اعمال شوند؛ SL/TP تا وجود ستون‌های Initial/Current فقط history-only بمانند.
+- Room schema snapshot تولیدی، migration test، data-preservation test، backup codec version bump و backward-compatible restore test را در همان گروه پیاده کن؛ v7→v8، v8→v9 و legacy backup fixtures را به‌عنوان سه علت مستقل بررسی کن.
+**وضعیت:** domain core در این شاخه پیاده و unit-tested است؛ persistence/backup همچنان Blocked می‌ماند. تلاش قبلی پس از دو چرخه اصلاح با خطاهای مستقل fixture مهاجرت‌های 7→8 و 8→9 و decode نسخه قدیمی Backup بسته شد؛ همان patch تکرار نشود و فقط پس از جداسازی علت‌ها شاخه تازه ساخته شود.
 
 ### 4. P4 — انسجام UI/UX و پوشش کیفیت Native
 **دامنه:** بستن ناوبری و stateهای واقعی در تمام مقصدهای اصلی، بدون ادعای جایگزینی QA دستگاه.
@@ -119,7 +118,7 @@
 ## Blocked / Needs-User
 
 - **Local data deletion:** پاک‌سازی کامل داده‌های Room در این گروه ارائه نمی‌شود؛ پیش از پیاده‌سازی به طراحی جداگانه برای تأیید صریح، پشتیبان‌گیری و بازیابی نیاز دارد.
-- **P1-B persistence:** Inbox semantic-price migration و Backup compatibility همچنان Blocked است؛ Position Modified فقط در لایه domain parse می‌شود و تا migration سازگار ذخیره نمی‌شود؛ همان علت migration/restore دوباره تکرار نشود.
+- **P1-B persistence:** Room/Backup wiring برای semantic price، exact identity، partial-close fills و Initial/Current SL/TP همچنان Blocked است؛ parser و domain core در main باقی می‌مانند و inbox این داده‌ها را تا migration سازگار fail-closed رد می‌کند.
 - **K2:** فقط با دستور مالک در Release preparation و Heavy suite.
 - **K5 و QA فیزیکی:** Galaxy A53 و دسترسی‌های واقعی، فقط توسط مالک.
 - **L5:** پیوست screenshot تا ADR اندازه/backup و تأیید مالک متوقف است.
@@ -129,4 +128,4 @@
 - **Q-U:** پس از Release Candidate و approval کتبی؛ در این برنامه اجرایی نیستند.
 
 ## اقدام بعدی
-P1-B persistence همچنان Blocked است و بدون علت ریشه‌ای مستقل بازگشایی نمی‌شود؛ P4 برای Heavy UI/TalkBack و Device QA باز است؛ گروه اجرایی جاری DOC-03/K1 است.
+P1-B persistence پس از شکست مستقل migration fixtures و legacy backup همچنان Blocked است؛ domain core فقط منطق خالص است و هیچ داده MT5 را بدون تأیید/Room migration ذخیره نمی‌کند؛ P4 Heavy UI/TalkBack و Device QA بازند.

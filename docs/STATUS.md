@@ -20,7 +20,7 @@
 | مرحله | وضعیت | خروجی باقی‌مانده |
 |---|---|---|
 | P0 — Legacy audit | Complete | هشت تصویر با grammar مصنوعی map شده‌اند؛ parser boundary و structured-field assertions تثبیت شده‌اند |
-| P1 — MT5 engine | In progress | parser domain برای Order/Deal/Position Modified، ticketهای typed و old/new SL/TP ادغام شده‌اند؛ Inbox هنوز semantic price و Position Modified را fail-closed رد می‌کند؛ persistence/matching گروه P1-B Blocked است |
+| P1 — MT5 engine | In progress; persistence Blocked | parser و domain core خالص برای account/ticket matcher، partial-close ledger، append-only SL/TP history و review preview اضافه شده‌اند؛ Room/Backup هنوز identity و semantic fields را نگه نمی‌دارند و Inbox همچنان fail-closed است |
 | P2 — Automatic planner | Complete | قالب‌های versioned، generator قطعی، routine constraints، preview اثر task/reminder، regeneration آینده‌محور، reconcile پایدار و حفاظت snooze/user edits؛ Backup v6 با restore سازگار v5 |
 | P3 — Welcome/Settings | Complete | Welcome tour، wizard resumable، انتخاب template با preview واقعی generator، ذخیره انتخاب، Settings گروه‌بندی‌شده و reset تأییدشده preferences؛ حذف داده‌های Room عمداً جدا نگه داشته شده است |
 | P4 — UX/QA | In progress | missing-data Empty state در گزارش زندگی/سلامت؛ Backup busy/error semantic states؛ RTL و font-scale 1.8 در Personal/Wellness/Reports/Backup/Onboarding؛ مسیر بازگشایی Welcome از Settings؛ full Heavy/TalkBack و Device QA بازند |
@@ -34,17 +34,17 @@
 - دو Screenshot مستقل گوشی، هشت اعلان MetaTrader 5/LiteFinance-MT5-Demo را نشان می‌دهند: Market Buy/Sell، Deal، دو Position Modified (تغییر مستقل SL و TP)، و Added/Canceled Sell Limit. login، ticket و مقادیر مالی تصویرها در repo ذخیره نمی‌شوند.
 
 ## وضعیت Native
-- MT5 semantic parser/domain mapping و Position Modified grammar ادغام شده‌اند؛ Inbox persistence برای semantic price و before/after SL/TP همچنان Blocked است و capture این eventها fail-closed می‌ماند. Room v9/Backup v6 در این مرحله فقط Planner template/provenance و reminder reconciliation metadata را پوشش می‌دهد و blocker ذخیره‌سازی MT5 را رفع نمی‌کند.
+- MT5 parser/domain mapping، account-scoped ticket matcher، idempotent partial-close ledger، append-only Initial/Current SL/TP history و per-field review preview در لایه خالص domain پیاده شده‌اند؛ matcher فقط با ticket دقیق Exact می‌دهد و server را فقط وقتی هر دو طرف آن را دارند مقایسه می‌کند؛ hints خودکار اعمال نمی‌شوند. Inbox persistence برای semantic price و before/after SL/TP همچنان Blocked است و capture این eventها fail-closed می‌ماند. Room v9/Backup v6 هنوز این داده‌ها را ذخیره نمی‌کنند.
 - MT5 ticket parsing now separates order and deal header tickets as String values and extracts only the explicit `based on order #ticket` relationship; long values and leading zeroes are preserved. Position Modified grammar is now explicit; a position ticket remains null unless the notification itself includes one.
 - MT5: NotificationListener، دو Gate رضایت، فیلتر منبع، parser ORDER/DEAL/POSITION_MODIFIED (domain only)، Room Inbox محدود به ORDER/DEAL و import با تأیید کاربر موجودند.
-- MT5 gap: normalization و Market no-price از migration/backup قبلی به Room v9/Backup v6 حفظ شده‌اند؛ semantic parser/domain mapping و استخراج related-order ticket ادغام شده‌اند اما Inbox persistence پس از سه چرخه CI Blocked است؛ import guard، source-backed account/server identity، matching قطعی و SL/TP history بازند؛ position event تا migration بعدی به Inbox وارد نمی‌شود.
+- MT5 gap: domain core برای matcher/ledger/history/preview اکنون موجود است؛ اتصال آن به identity پایدار account/server/ticket، import guard، Room/Backup و history storage باز و Blocked است؛ Position Modified و semantic price تا migration سازگار در Inbox ذخیره نمی‌شوند.
 - Planner: task، recurring item و checklist، template catalog/versioning، generator قطعی، routine constraints، preview/apply، regeneration آینده‌محور و reminder reconcile پایدار با حفاظت snooze و user edits کامل‌اند؛ Backup codec v6 با restore سازگار v5.
 - Onboarding/Settings: Welcome مستقل، wizard قابل Resume، انتخاب قالب با preview واقعی generator، ذخیره template ID، تنظیمات گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in پیاده شده‌اند؛ Welcome guide اکنون از گروه General در Settings دوباره باز می‌شود؛ پاک‌سازی داده‌های Room خارج از این مسیر است.
 - P4 UI/UX: Welcome guide از Settings دوباره باز می‌شود؛ گزارش‌های Life/Wellness در نبود داده state صریح دارند؛ archived habit history و active focus با داده موجود اشتباه نمی‌شوند؛ Backup حالت‌های busy/error دارد؛ Compose regressions در RTL/fontScale 1.8 برای Personal/Wellness/Reports/Backup/Onboarding افزوده شده‌اند. Heavy UI/TalkBack و Device QA همچنان بازند.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. P1-B semantic inbox persistence همچنان Blocked است؛ migration/restore failure باید به‌صورت دو علت مستقل root-cause شود و همان patch تکرار نشود.
+1. P1-B persistence همچنان Blocked است؛ سه failure مستقل در migration 7→8، migration 8→9 و decode نسخه قدیمی backup باید جداگانه root-cause شوند؛ شاخه قبلی بسته شده و patch آن تکرار نشود.
 2. P4 implementation برای Welcome navigation، report empty states، Backup busy/error و regressionهای RTL/font-scale ادغام شده است؛ full Heavy UI/TalkBack suite و Galaxy A53 هنوز پذیرش بازند.
 3. dependency proof مربوط به REPO-01 تکمیل شده است؛ گروه اجرایی بعدی DOC-03/K1 است؛ K2 فقط Heavy release preparation و L5/N4/O5 Needs-Owner.
 
@@ -61,7 +61,7 @@
 | شناسه | وضعیت نرمال‌شده | شاهد / خروجی باقی‌مانده |
 |---|---|---|
 | NATIVE-09/10 | Partial | ژورنال دستی و MT5 Inbox موجود؛ grammar کامل و lifecycle باز است. |
-| NATIVE-10 | Partial | operation/type و domain parser برای Position Modified ادغام شده؛ semantic inbox persistence و ticket matching باز و import fail-closed است. |
+| NATIVE-10 | Partial | parser، matcher/ledger/history/preview domain core ادغام شده‌اند؛ identity persistence، import guard و semantic inbox migration باز و fail-closed هستند. |
 | NATIVE-10.9 | Implemented | eligibility فیلتر candidate خروج و regression آن ادغام شده است. |
 | NATIVE-11 | Implemented | Room/DataStore Backup/Restore و recovery tests موجودند؛ پذیرش فیزیکی SAF باز است. |
 | NATIVE-12 | Implemented | Reports برای Life/Trading/Wellness/Finance موجودند؛ صحت نهایی فرمول‌ها و UX باز است. |
