@@ -18,4 +18,8 @@
     <string name="v2_scale_3">Neutral</string>
     <string name="v2_scale_4">High</string>
     <string name="v2_scale_5">Very high</string>
+    <string name="v2_today_active_session">Active session: %1$s</string>
+    <string name="v2_today_next_step">Next step today</string>
+    <string name="v2_today_no_more_tasks">No more tasks scheduled today</string>
+    <string name="v2_today_task_time">Scheduled for %1$s</string>
 </resources>
