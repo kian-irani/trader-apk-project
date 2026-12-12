@@ -176,8 +176,8 @@ class PlannerScreensTest {
 
         composeRule.onNodeWithTag("planner_open_templates").performScrollTo().performClick()
         composeRule.onNodeWithTag("planner_preview_template").performScrollTo().performClick()
+        composeRule.onNodeWithTag("planner_preview_title_generated-task").performTextClearance()
         composeRule.onNodeWithTag("planner_preview_title_generated-task")
-            .performTextClearance()
             .performTextInput("بررسی بازار نیویورک")
         composeRule.onNodeWithTag("planner_apply_template").performScrollTo().performClick()
 
