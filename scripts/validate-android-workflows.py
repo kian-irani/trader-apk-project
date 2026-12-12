@@ -103,7 +103,9 @@ def main() -> None:
     require(workflow_lint,
             ("pull_request:", "paths:", "'.github/workflows/**'",
              "'scripts/branch-cleanup-policy.cjs'", "'scripts/branch-cleanup-policy.test.cjs'",
-             "actions/setup-node@v7", "node --test scripts/branch-cleanup-policy.test.cjs", "actionlint"),
+             "'scripts/branch-cleanup-once.py'", "'scripts/test-branch-cleanup-once.py'",
+             "actions/setup-node@v7", "python3 scripts/test-branch-cleanup-once.py",
+             "node --test scripts/branch-cleanup-policy.test.cjs", "actionlint"),
             "Workflow lint path filter and branch cleanup tests")
     cleanup = read(".github/workflows/delete-merged-topic-branch.yml")
     guards = ("push:\n    branches: [main]",
@@ -125,6 +127,7 @@ def main() -> None:
     require(archive_workflow, ("push:\n    branches: [main]",
         "workflow_dispatch", "contents: write", "pull-requests: read",
         "uses: actions/checkout@v5",
+        "python3 scripts/test-branch-cleanup-once.py",
         "python3 scripts/branch-cleanup-once.py --archive-only --apply"),
         "Non-destructive legacy branch archive workflow")
     if any(item in archive_workflow for item in ("deleteRef", "--method DELETE", "gh api --method DELETE")):
@@ -133,7 +136,8 @@ def main() -> None:
     require(archive_script, ("--archive-only", "archive/{name}", "git", "ls-remote",
         "user.name=GitHub Actions", "user.email=github-actions[bot]",
         "KEEP merged legacy branch; archive tag missing or tip mismatch",
-        "remote_lines[-1] != sha"),
+        "remote_lines[-1] != sha", "TRANSIENT_GIT_NETWORK_ERRORS",
+        "http.version=HTTP/1.1", "is_transient_git_network_error"),
         "Annotated archive-only and verified final cleanup script")
     archive_block = archive_script.split("if args.archive_only:", 1)[1].split(
         'if run(["git", "merge-base",', 1
