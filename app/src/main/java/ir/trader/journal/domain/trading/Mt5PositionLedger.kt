@@ -31,7 +31,7 @@ data class Mt5PositionLedger(
 ) {
     init {
         require(initialVolume.isFinite() && initialVolume > 0.0)
-        require(fills.all(Mt5ExitFill::isValid))
+        require(fills.all { fill -> fill.isValid() })
         require(fills.map(Mt5ExitFill::dealTicket).distinct().size == fills.size)
         require(fills.sumOf(Mt5ExitFill::volume).let { it.isFinite() && it <= initialVolume + EPSILON })
     }

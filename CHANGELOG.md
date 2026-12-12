@@ -37,6 +37,10 @@
 
 # Changelog
 
+## Unreleased — MT5 domain identity, ledger and review core
+
+- Added pure, deterministic account/ticket matching (server compared only when known on both sides), idempotent partial-close accounting, append-only Initial/Current SL/TP history and a user-approved journal diff/apply boundary. This adds no Room migration and does not change inbox capture or auto-import; persistence remains blocked.
+
 ## Unreleased — MT5 event ticket identity
 
 - Preserve order and deal tickets as distinct String fields, extract only the explicit `based on order #ticket` relationship, retain leading zeroes and long identifiers, and reject duplicate relationship metadata. Position tickets remain unsupported until Position Modified has an explicit grammar.
