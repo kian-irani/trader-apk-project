@@ -18,6 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
@@ -26,6 +27,8 @@ import ir.trader.journal.ui.components.TraderLoadingState
 import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.TradeAnalytics
+import ir.trader.journal.domain.trading.TradeReportingWindow
+import ir.trader.journal.domain.trading.MINIMUM_SAMPLE_SIZE_FOR_REPORTS
 import ir.trader.journal.ui.trading.formatTradePercent
 import ir.trader.journal.ui.trading.formatTradePrice
 import ir.trader.journal.ui.trading.formatTradeRatio
@@ -43,11 +46,11 @@ fun TradingReportsScreen(
     trades: List<TradeRecord>,
     timezoneId: String,
     isLoading: Boolean,
+    nowEpochMillis: Long = System.currentTimeMillis(),
 ) {
     var period by remember { mutableStateOf(ReportPeriod.MONTH) }
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
-    val now = remember { System.currentTimeMillis() }
-    val cutoff = period.days?.let { now - it * 24L * 60L * 60L * 1000L } ?: 0L
+    val cutoff = TradeReportingWindow.startEpochMillis(nowEpochMillis, period.days, zone)
     val scopedTrades = trades.filter { (it.closedAtEpochMillis ?: it.openedAtEpochMillis) >= cutoff }
     val analyticsGroups = remember(scopedTrades) { TradeAnalytics.groupByAccountAndCurrency(scopedTrades) }
     val firstDay = remember(cutoff, zone) {
@@ -177,12 +180,21 @@ fun TradingReportsScreen(
                             Text("باز: ${summary.openTradeCount}  •  بسته: ${summary.closedTradeCount}  •  دارای نتیجه: ${summary.scoredTradeCount}")
                             Text("برد: ${summary.wins}  •  باخت: ${summary.losses}  •  سربه‌سر: ${summary.breakeven}")
                             Text("معاملات بسته بدون P/L: ${summary.unscoredClosedTradeCount}")
+                            Text(stringResource(R.string.report_risk_sample_count, summary.riskScoredTradeCount))
                             Text("نتیجهٔ ثبت‌شده بدون کد ارز: ${summary.unknownCurrencyTradeCount}")
                             Text("سهم برد از معاملات دارای نتیجه: ${summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—"}")
                             Text(
                             "سود ناخالص: ${summary.scoredTradeCount.takeIf { it > 0 }?.let { formatTradePrice(summary.grossProfit) } ?: "—"} $currencyLabel" +
                                 "  •  زیان ناخالص: ${summary.scoredTradeCount.takeIf { it > 0 }?.let { formatTradePrice(summary.grossLoss) } ?: "—"} $currencyLabel",
                         )
+                            if (summary.shouldWarnSmallSample) {
+                                Text(
+                                    stringResource(R.string.report_small_sample_warning, MINIMUM_SAMPLE_SIZE_FOR_REPORTS),
+                                    modifier = Modifier.testTag("report_small_sample_warning"),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
                     }
                     Card {
@@ -191,6 +203,16 @@ fun TradingReportsScreen(
                             ReportValue(
                                 "حداکثر افت سرمایه مطلق",
                                 summary.scoredTradeCount.takeIf { it > 0 }?.let { "${formatTradePrice(summary.maximumDrawdown)} $currencyLabel" } ?: "—",
+                            )
+                            ReportValue(
+                                stringResource(R.string.report_maximum_drawdown_r),
+                                summary.maximumDrawdownR?.let { "${formatTradeRatio(it)}R" } ?: "—",
+                                modifier = Modifier.testTag("report_maximum_drawdown_r"),
+                            )
+                            ReportValue(
+                                stringResource(R.string.report_maximum_loss_streak),
+                                summary.maximumConsecutiveLosses?.toString() ?: "—",
+                                modifier = Modifier.testTag("report_maximum_loss_streak"),
                             )
                             ReportValue("میانگین R تحقق‌یافته", summary.averageRealizedR?.let(::formatTradeRatio) ?: "—")
                             ReportValue("میانگین معامله برنده", summary.averageWin?.let { "${formatTradePrice(it)} $currencyLabel" } ?: "—")
@@ -245,8 +267,8 @@ private fun MetricCard(
 }
 
 @Composable
-private fun ReportValue(label: String, value: String) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+private fun ReportValue(label: String, value: String, modifier: Modifier = Modifier) {
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(value, style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr))
     }
