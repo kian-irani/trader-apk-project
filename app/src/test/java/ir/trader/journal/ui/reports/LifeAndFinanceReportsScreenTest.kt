@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
@@ -194,7 +195,7 @@ class LifeAndFinanceReportsScreenTest {
 
         compose.onNodeWithText("گزارش‌ها").assertIsDisplayed()
         compose.onNodeWithTag("reports_section_trading").assertIsDisplayed()
-        compose.onNodeWithTag("reports_section_finance").performClick()
+        compose.onNodeWithTag("reports_section_finance").performScrollTo().performClick()
         compose.onNodeWithTag("finance_report_empty").assertIsDisplayed()
         compose.runOnIdle { assertEquals(LayoutDirection.Rtl, renderedDirection) }
     }
