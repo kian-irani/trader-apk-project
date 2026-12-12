@@ -201,7 +201,7 @@ object PlannerPlanGenerator {
             return PlannerGenerationConflictReason.OUTSIDE_AWAKE_WINDOW to "بیرون از بازه بیداری"
         }
 
-        if (task.category.lowercase() in setOf("training", "workout")) {
+        if (task.category.lowercase() in setOf("training", "workout", "fitness", "exercise")) {
             val dayBit = 1 shl (date.dayOfWeek.value - 1)
             if (routine.trainingDaysMask and dayBit == 0) {
                 return PlannerGenerationConflictReason.NON_TRAINING_DAY to "روز انتخاب‌شده برای تمرین نیست"
