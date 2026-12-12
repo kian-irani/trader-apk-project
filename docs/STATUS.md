@@ -20,7 +20,7 @@
 | مرحله | وضعیت | خروجی باقی‌مانده |
 |---|---|---|
 | P0 — Legacy audit | Complete | هشت تصویر با grammar مصنوعی map شده‌اند؛ parser boundary و structured-field assertions تثبیت شده‌اند |
-| P1 — MT5 engine | In progress | normalization، order operation/type و تفکیک ticketهای order/deal و related-order در parser ادغام شدند؛ inbox persistence فیلدهای semantic price همچنان Blocked است؛ position ticket، account/server identity، matching، replay و SL/TP history بازند |
+| P1 — MT5 engine | In progress | normalization، order operation/type، ticketهای order/deal/related-order و parser domain برای Position Modified با old/new SL/TP و سه حالت Unspecified/Set/Remove ادغام شدند؛ Room v8 capture رویداد Position Modified را fail-closed رد می‌کند؛ inbox semantic-price persistence و matching همچنان Blocked است |
 | P2 — Automatic planner | Planned | template catalog، generator، preview و regeneration امن |
 | P3 — Welcome/Settings | Partial | wizard کامل، resume و Settings جامع |
 | P4 — UX/QA | Partial | state matrix، RTL/LTR، TalkBack، font scale و APK آزمایشی |
@@ -29,25 +29,25 @@
 - ZIP با ۳۵ ورودی استخراج شد؛ MtListener.java، mt.js، docs/archive/legacy-web/tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest بررسی شدند.
 - Listener قدیمی متن خام را در SharedPreferences نگه می‌داشت؛ این روش به Native منتقل نمی‌شود. Parser سه خانواده Order/Deal/Position Modified را تشخیص می‌داد.
 - اجرای مستقیم node docs/archive/legacy-web/tests/mt.js تعداد ۲۰ assertion را PASS کرد؛ این فقط baseline Legacy است، نه تست Kotlin یا Android CI.
-- Fixtureهای Kotlin هشت اعلان تصویری را به grammarهای مصنوعی نگاشت می‌کنند. Market Buy/Sell اکنون به‌صورت MARKET با قیمت null در صف Pending ذخیره می‌شوند؛ دو Position Modified هنوز در مرز پشتیبانی با نتیجه null باقی می‌مانند؛ Deal entry/exit و Added/Canceled Sell Limit با assert فیلدهای ساختاریافته پوشش دارند. تست مسیر واقعی Coordinator→Repository→Room، تحویل ترتیبی، batch هم‌زمان، معکوس و reconnect replay را پوشش می‌دهد؛ replay فقط یک ردیف می‌سازد، ترتیب بر اساس postedAt حفظ می‌شود، TradeRecord خودکار ساخته نمی‌شود و رویدادهای پشتیبانی‌شده تا Review در حالت PENDING می‌مانند. Position Modified، grouped و malformed همچنان رد می‌شوند.
+- Fixtureهای Kotlin هشت اعلان تصویری را به grammarهای مصنوعی نگاشت می‌کنند. Market Buy/Sell اکنون به‌صورت MARKET با قیمت null در صف Pending ذخیره می‌شوند؛ دو Position Modified با before/after SL/TP در domain parse می‌شوند؛ تا schema جدید در Inbox ذخیره نمی‌شوند؛ Deal entry/exit و Added/Canceled Sell Limit با assert فیلدهای ساختاریافته پوشش دارند. تست مسیر واقعی Coordinator→Repository→Room، تحویل ترتیبی، batch هم‌زمان، معکوس و reconnect replay را پوشش می‌دهد؛ replay فقط یک ردیف می‌سازد، ترتیب بر اساس postedAt حفظ می‌شود، TradeRecord خودکار ساخته نمی‌شود و رویدادهای پشتیبانی‌شده تا Review در حالت PENDING می‌مانند. Position Modified در domain پذیرفته می‌شود اما به‌دلیل نبود ستون‌های سازگار در Room v8 در capture رد می‌شود؛ grouped و malformed همچنان رد می‌شوند.
 - دو Screenshot مستقل گوشی، هشت اعلان MetaTrader 5/LiteFinance-MT5-Demo را نشان می‌دهند: Market Buy/Sell، Deal، دو Position Modified (تغییر مستقل SL و TP)، و Added/Canceled Sell Limit. login، ticket و مقادیر مالی تصویرها در repo ذخیره نمی‌شوند.
 
 ## وضعیت Native
 - MT5 semantic price parser/domain mapping is merged. Semantic inbox persistence remains unmerged and Blocked: Room migration fixtures fail and legacy Backup v4 compatibility test removes fields outside the inbox payload. No Room v9/Backup v5 persistence is present on main; import guard depends on this work.
-- MT5 ticket parsing now separates order and deal header tickets as String values and extracts only the explicit `based on order #ticket` relationship; long values and leading zeroes are preserved. Position ticket extraction waits for an explicit Position Modified grammar.
-- MT5: NotificationListener، دو Gate رضایت، فیلتر منبع، parser محدود ORDER/DEAL، Room Inbox و import با تأیید کاربر موجودند.
-- MT5 gap: normalization و Market no-price در Room v8/Backup v4 پیاده شده‌اند؛ semantic parser/domain mapping و استخراج related-order ticket در parser ادغام شده‌اند اما inbox persistence پس از سه چرخه CI Blocked است؛ import guard، position ticket، Position Modified، explicit zero/removal، matching قطعی و partial close بازند.
+- MT5 ticket parsing now separates order and deal header tickets as String values and extracts only the explicit `based on order #ticket` relationship; long values and leading zeroes are preserved. Position Modified grammar is now explicit; a position ticket remains null unless the notification itself includes one.
+- MT5: NotificationListener، دو Gate رضایت، فیلتر منبع، parser ORDER/DEAL/POSITION_MODIFIED (domain only)، Room Inbox محدود به ORDER/DEAL و import با تأیید کاربر موجودند.
+- MT5 gap: normalization و Market no-price در Room v8/Backup v4 پیاده شده‌اند؛ semantic parser/domain mapping و استخراج related-order ticket در parser ادغام شده‌اند اما inbox persistence پس از سه چرخه CI Blocked است؛ import guard، source-backed account/server identity، matching قطعی و SL/TP history بازند؛ position event تا migration بعدی به Inbox وارد نمی‌شود.
 - Planner: task، recurring item و checklist موجودند؛ template catalog و auto-generation/regeneration بازند.
 - Onboarding/Settings: هسته و Permission Center وجود دارند؛ Welcome معرفی‌محور و wizard قابل Resume کامل نیستند.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. P1: inbox persistence MT5-01.5b.2 پس از رفع سه شکست CI و سبزشدن exact-head ادامه می‌یابد؛ تا آن زمان import guard وابسته Blocked می‌ماند.
-2. ادامه P1: MT5-01.7 account/server identity؛ سپس Position Modified، position ticket، SL/TP null/zero/history و matching فقط با ticket معتبر و ambiguity در Review.
-3. سپس P2: قالب‌های برنامه و generator قطعی با Preview و regeneration ایمن؛ بعد P3 و P4 طبق PLAN.
+1. P1-B: semantic inbox persistence و Backup compatibility همچنان Blocked است و برای همان علت migration/restore تکرار اصلاح انجام نمی‌شود.
+2. گروه بعدی مجاز P2: قالب‌های برنامه و generator قطعی با Preview و regeneration ایمن؛ سپس P3 و P4 طبق PLAN.
 4. پس از P0–P4، Step A تکمیلی DOC-03، سپس Step B و C؛ K2 فقط Release preparation؛ L5/N4/O5 و مجوزهای جدید Needs-Owner.
 
 ## آخرین تغییر تحویل
+- MT5 Position Modified: parser دامنه‌ای old/new SL و TP را parse و Unspecified/Set/Remove را تفکیک می‌کند؛ چون Room v8 این مقادیر را نگه نمی‌دارد، Inbox capture آن را fail-closed رد می‌کند.
 - MT5 Market: اعلان `at market` به MARKET با قیمت null نگاشت می‌شود؛ Room v8/Migration 7→8 و Backup v4 این حالت را بدون قیمت ساختگی حفظ می‌کنند. Dealهای بدون قیمت و import ژورنال همچنان fail-closed هستند.
 - BRANCH-01.1/01.2/01.4: cleanup خودکار دیگر به SYNC_REPORT وابسته نیست؛ exact PR head، reachability و حفاظت شاخه‌ها حفظ شدند و تست‌های 404/429/5xx به Workflow lint افزوده شدند.
 - راهنمای عملیاتی یگانه تثبیت شد؛ نسخه‌های قبلی Agent Operations و Master Project Instructions بدون تغییر محتوا آرشیو شدند و Delivery Skill به pointer تبدیل شد.
