@@ -1,6 +1,13 @@
 package ir.trader.journal.ui.trading
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import kotlinx.coroutines.CompletableDeferred
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithText
@@ -120,6 +127,204 @@ class TradingScreenTest {
             .assertIsDisplayed()
             .performClick()
         compose.runOnIdle { assertTrue(dismissed) }
+    }
+
+    @Test
+    fun reviewActionOpensSheetAndExplicitSaveSnapshotsTheSelectedSetup() {
+        val trade = TradeRecord(
+            id = "review-trade",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            openedAtEpochMillis = 10L,
+        )
+        val setup = TradeSetup(
+            id = "breakout",
+            name = "Breakout",
+            rules = listOf(
+                TradeSetupRule("retest", "Retest"),
+                TradeSetupRule("session", "Session"),
+            ),
+            createdAtEpochMillis = 1L,
+        )
+        var saved: TradeRecord? = null
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = listOf(trade),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    setups = listOf(setup),
+                    onSaveTrade = { saved = it },
+                    onDeleteTrade = {},
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trade_review_review-trade").performScrollTo().performClick()
+        compose.onNodeWithTag("trade_review_sheet").assertIsDisplayed()
+        compose.onNodeWithTag("trade_review_sheet_content").assertIsDisplayed()
+        compose.onNodeWithText("Breakout").performClick()
+        compose.onNodeWithText("ورود از ترس جاماندن").performClick()
+        compose.onNodeWithText("خیر").performClick()
+        compose.onNodeWithText("ذخیره مرور").performClick()
+
+        compose.runOnIdle {
+            assertEquals("breakout", saved?.setupId)
+            assertEquals(mapOf("retest" to "Retest", "session" to "Session"), saved?.setupRuleTitles)
+            assertEquals(mapOf("retest" to false, "session" to false), saved?.setupChecklist)
+            assertEquals(listOf(TradeMistakeTag.FOMO.name), saved?.mistakeTags)
+            assertEquals(false, saved?.planAdherence)
+        }
+        assertEquals(0, compose.onAllNodesWithTag("trade_review_sheet").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun reviewSaveFailureStaysInSheetAndCanBeRetried() {
+        val trade = TradeRecord(
+            id = "review-retry",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            openedAtEpochMillis = 10L,
+        )
+        var attempts = 0
+        var saved: TradeRecord? = null
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = listOf(trade),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    onSaveReview = { reviewed ->
+                        attempts++
+                        if (attempts == 1) error("Simulated local write failure")
+                        saved = reviewed
+                    },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trade_review_review-retry").performScrollTo().performClick()
+        compose.onNodeWithText("ذخیره مرور").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("trade_review_save_error").assertIsDisplayed()
+        compose.onNodeWithTag("trade_review_sheet").assertIsDisplayed()
+
+        compose.onNodeWithText("ذخیره مرور").performClick()
+        compose.waitForIdle()
+        compose.runOnIdle {
+            assertEquals(2, attempts)
+            assertEquals(trade.id, saved?.id)
+        }
+        assertEquals(0, compose.onAllNodesWithTag("trade_review_sheet").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun reviewSaveShowsProgressAndDisablesDuplicateSubmission() {
+        val trade = TradeRecord(
+            id = "review-saving",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            openedAtEpochMillis = 10L,
+        )
+        val saveGate = CompletableDeferred<Unit>()
+        var saved: TradeRecord? = null
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = listOf(trade),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    onSaveReview = { reviewed ->
+                        saveGate.await()
+                        saved = reviewed
+                    },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trade_review_review-saving").performScrollTo().performClick()
+        compose.onNodeWithText("ذخیره مرور").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("در حال ذخیره…").assertIsDisplayed().assertIsNotEnabled()
+
+        saveGate.complete(Unit)
+        compose.waitForIdle()
+        compose.runOnIdle { assertEquals(trade.id, saved?.id) }
+        assertEquals(0, compose.onAllNodesWithTag("trade_review_sheet").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun reviewSheetRemainsReachableInRtlAtLargeFontScale() {
+        val trade = TradeRecord(
+            id = "review-accessibility",
+            symbol = "EURUSD",
+            direction = TradeDirection.SELL,
+            entryPrice = 1.1,
+            openedAtEpochMillis = 10L,
+        )
+        var saved: TradeRecord? = null
+        compose.setContent {
+            TraderJournalTheme {
+                CompositionLocalProvider(
+                    LocalDensity provides Density(density = 1f, fontScale = 1.8f),
+                    LocalLayoutDirection provides LayoutDirection.Rtl,
+                ) {
+                    TradingScreen(
+                        trades = listOf(trade),
+                        primarySymbol = "EURUSD",
+                        isLoading = false,
+                        onSaveTrade = { saved = it },
+                        onDeleteTrade = {},
+                    )
+                }
+            }
+        }
+
+        compose.onNodeWithTag("trade_review_review-accessibility").performScrollTo().performClick()
+        compose.onNodeWithTag("trade_review_sheet").assertIsDisplayed()
+        compose.onNodeWithText("ستاپ").assertIsDisplayed()
+        compose.onNodeWithText("ذخیره مرور").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(trade.id, saved?.id) }
+    }
+
+    @Test
+    fun reviewWithoutSetupsCanBeSavedWithoutTypingOrChangingTradeIdentity() {
+        val trade = TradeRecord(
+            id = "review-no-setup",
+            symbol = "EURUSD",
+            direction = TradeDirection.SELL,
+            entryPrice = 1.1,
+            openedAtEpochMillis = 10L,
+        )
+        var saved: TradeRecord? = null
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = listOf(trade),
+                    primarySymbol = "EURUSD",
+                    isLoading = false,
+                    onSaveTrade = { saved = it },
+                    onDeleteTrade = {},
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trade_review_review-no-setup").performScrollTo().performClick()
+        compose.onNodeWithText("هنوز ستاپی تعریف نشده است").assertIsDisplayed()
+        compose.onNodeWithText("ذخیره مرور").performClick()
+
+        compose.runOnIdle {
+            assertEquals(trade.id, saved?.id)
+            assertNull(saved?.setupId)
+            assertEquals(emptyList<String>(), saved?.mistakeTags)
+        }
     }
 
     @Test fun tradeSummaryShowsCalculatedRiskAndRMultiple() {

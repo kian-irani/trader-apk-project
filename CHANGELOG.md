@@ -1,4 +1,5 @@
 ## Unreleased
+- Add a native tap-only trade review bottom sheet to trade detail cards, with explicit save and a fresh setup rule/checklist snapshot only when the user changes setup.
 - Add the bilingual cumulative realized-R trend labels and explicit empty-state guidance in Reports.
 - Replace Trading's legacy summary with semantic v2 stat tiles, signed P/L/R values, and an honest cumulative realized-R sparkline based only on closed trades with recorded initial risk.
 - Split Trading sections, report group components, and dialogs into feature-scoped Compose files while retaining MT5 review/import and local filter/export flows.

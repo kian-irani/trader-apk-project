@@ -36,4 +36,6 @@
     <string name="v2_report_r_trend_title">روند تجمعی R معاملات دارای ریسک معتبر</string>
     <string name="v2_report_r_trend_empty">برای رسم روند، دست‌کم دو معامله بسته با حد ضرر اولیه معتبر لازم است.</string>
     <string name="v2_report_r_trend_description">روند تجمعی R برای حساب %1$s و ارز %2$s؛ تعداد نقاط معتبر: %3$d</string>
+    <string name="v2_review_saving">در حال ذخیره…</string>
+    <string name="v2_review_save_failed">ذخیره مرور انجام نشد. دوباره تلاش کنید.</string>
 </resources>

@@ -2,12 +2,12 @@
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Room schema v10 · full-app backup codec v7.
-CI: Fast Gate + Room schema روی main فعلی سبز است؛ اجرای دقیق UI-V2.3 Trading/Reports روی شاخه مستقل در حال بررسی است.
+CI: Fast Gate + Room schema روی exact head گروه Trading/Reports سبز و squash-merge شد؛ UI-V2.4 اکنون روی شاخه مستقل در حال بررسی است.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
-| UX-00…UX-07 | Partial | foundation v2 و Today ادغام شده‌اند؛ Trading/Reports در حال تکمیل و مرور معامله، Settings و Welcome/Modules بازند. |
+| UX-00…UX-07 | Partial | foundation v2، Today و Trading/Reports ادغام شده‌اند؛ UI-V2.4 مرور معامله در جریان و UI-V2.5/2.6 بازند. |
 | NATIVE-10 | Partial | parser/domain آماده‌تر از persistence است؛ MT5 semantic fields و exact identity نیازمند تکمیل‌اند. |
 | NATIVE-10.9 | Implemented | صلاحیت انتخاب معامله برای ثبت خروج در domain guard شده است. |
 | NATIVE-11 | Implemented | backup/restore خودکار پیاده شده؛ پذیرش فیزیکی SAF باز است. |
@@ -28,6 +28,6 @@ CI: Fast Gate + Room schema روی main فعلی سبز است؛ اجرای دق
 - اجرای branch archive/delete، حذف refs، milestone administration و Dependabot approvals.
 
 ## اقدام بعدی
-1. تکمیل UI-V2.3 Trading/Reports: بررسی CI روی exact head، حفظ تست‌های Compose و squash-merge فقط پس از سبز شدن Fast Gate.
-2. سپس UI-V2.4 مرور معامله بدون تایپ، با استفاده از mapping مشترک و snapshot setup تازه.
+1. تکمیل UI-V2.4 مرور معامله: آزمون ذخیره صریح، empty/no-setup، snapshot تازه setup و حفظ مقادیر قبلی هنگام تغییر نکردن setup.
+2. سپس UI-V2.5 Settings/قواعد ریسک و UI-V2.6 Welcome/Modules هر کدام با PR مستقل.
 3. Fast Gate روی exact head شرط merge است؛ Heavy و Device QA جداگانه گزارش شوند.

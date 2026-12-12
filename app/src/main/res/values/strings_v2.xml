@@ -36,4 +36,6 @@
     <string name="v2_report_r_trend_title">Cumulative R trend from trades with valid risk</string>
     <string name="v2_report_r_trend_empty">At least two closed trades with a valid initial stop are required to draw a trend.</string>
     <string name="v2_report_r_trend_description">Cumulative R trend for account %1$s and currency %2$s; valid points: %3$d</string>
+    <string name="v2_review_saving">Saving review…</string>
+    <string name="v2_review_save_failed">The review could not be saved. Try again.</string>
 </resources>
