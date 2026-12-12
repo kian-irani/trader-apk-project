@@ -28,6 +28,21 @@ class FullAppBackupCodecTest {
         assertTrue(encoded.contains("\"schemaVersion\":5"))
         assertTrue(encoded.contains("\"mt5InboxEvents\""))
         assertTrue(encoded.contains("\"reminderLogs\""))
+        assertTrue(encoded.contains("\"generatedContentFingerprint\""))
+        assertTrue(encoded.contains("\"snoozedUntilEpochMillis\""))
+    }
+
+    @Test
+    fun legacyV5ReminderWithoutGeneratedMetadataRestoresWithNullDefaults() {
+        val current = FullAppBackupCodec.encode(samplePayload())
+        val legacy = current
+            .replace("\"schemaVersion\":6", "\"schemaVersion\":5")
+            .replace(",\"generatedContentFingerprint\":\"fingerprint-1\"", "")
+            .replace(",\"snoozedUntilEpochMillis\":1893456000000", "")
+
+        val decoded = FullAppBackupCodec.decode(legacy)
+        assertNull(decoded.reminders.reminders.single().generatedContentFingerprint)
+        assertNull(decoded.reminders.reminders.single().snoozedUntilEpochMillis)
     }
 
     @Test
@@ -134,10 +149,13 @@ class FullAppBackupCodecTest {
         )
         val reminders = ReminderBackupSnapshot(
             reminders = listOf(Reminder(
-                id = "reminder-1", title = "Water", note = "drink", hour = 8, minute = 30,
-                daysMask = 127, createdAtEpochMillis = 1L, updatedAtEpochMillis = 2L,
+                id = "planner-task:task-1", title = "Water", note = "drink", hour = 8, minute = 30,
+                daysMask = 0, oneTimeAtEpochMillis = 1_900_000_000_000L,
+                generatedContentFingerprint = "fingerprint-1",
+                snoozedUntilEpochMillis = 1_893_456_000_000L,
+                createdAtEpochMillis = 1L, updatedAtEpochMillis = 2L,
             )),
-            logs = listOf(ReminderLog("reminder-1", 20_000L, ReminderOutcome.DONE, 2L)),
+            logs = listOf(ReminderLog("planner-task:task-1", 20_000L, ReminderOutcome.DONE, 2L)),
         )
         return FullAppBackupPayload(room, reminders)
     }
