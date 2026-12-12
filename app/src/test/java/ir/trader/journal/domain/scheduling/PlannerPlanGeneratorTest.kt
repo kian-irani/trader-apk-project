@@ -105,6 +105,32 @@ class PlannerPlanGeneratorTest {
     }
 
     @Test
+    fun routinePreviewExplainsTradingActivityOutsideConfiguredWindow() {
+        val date = today.plusDays(1)
+        val preview = PlannerPlanGenerator.preview(
+            template = template,
+            existingTasks = emptyList(),
+            statuses = emptyList(),
+            startDate = date,
+            dayCount = 1,
+            today = today,
+            generatedAtEpochMillis = 100L,
+            routineConstraints = PlannerRoutineConstraints(
+                timezoneId = "Asia/Tehran",
+                wakeTimeLocal = "07:30",
+                sleepTimeLocal = "00:00",
+                trainingDaysMask = 127,
+                tradingWindows = listOf(
+                    PlannerTimeWindow("london", "London", 127, 10 * 60, 3 * 60),
+                ),
+            ),
+        )
+
+        assertTrue(preview.tasksToUpsert.isEmpty())
+        assertEquals(PlannerGenerationConflictReason.OUTSIDE_TRADING_WINDOW, preview.conflicts.single().reason)
+    }
+
+    @Test
     fun tradingWindowCanContinueAcrossMidnightUsingPreviousWeekdayMask() {
         val overnightTemplate = template.copy(
             id = "custom:overnight",
