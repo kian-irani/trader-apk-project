@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v2_stepper_decrease">Decrease</string>
+    <string name="v2_stepper_increase">Increase</string>
+    <string name="v2_review_title">Review this trade</string>
+    <string name="v2_review_setup">Setup</string>
+    <string name="v2_review_setup_none">No setups defined yet</string>
+    <string name="v2_review_emotion_before">How did you feel before entering?</string>
+    <string name="v2_review_emotion_after">How did you feel after closing?</string>
+    <string name="v2_review_mistakes">Mistakes (optional)</string>
+    <string name="v2_review_plan">Did you follow your plan?</string>
+    <string name="v2_review_save">Save review</string>
+    <string name="v2_plan_yes">Yes</string>
+    <string name="v2_plan_no">No</string>
+    <string name="v2_plan_unknown">Not sure</string>
+    <string name="v2_scale_1">Very low</string>
+    <string name="v2_scale_2">Low</string>
+    <string name="v2_scale_3">Neutral</string>
+    <string name="v2_scale_4">High</string>
+    <string name="v2_scale_5">Very high</string>
+</resources>
