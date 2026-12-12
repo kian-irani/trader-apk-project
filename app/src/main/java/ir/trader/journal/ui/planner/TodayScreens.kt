@@ -21,6 +21,8 @@ import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
 import ir.trader.journal.domain.sessions.MarketSessionClock
 import ir.trader.journal.ui.components.TraderEmptyState
+import ir.trader.journal.ui.components.TraderScreenState
+import ir.trader.journal.ui.components.TraderStateHost
 import ir.trader.journal.ui.components.v2.TraderHeroCard
 import ir.trader.journal.ui.components.v2.TraderSkeletonBlock
 import ir.trader.journal.ui.components.TraderSectionHeader
@@ -45,6 +47,8 @@ fun TodayScreen(
     currentMinuteOfDay: Int,
     sessionNow: Instant = Instant.now(),
     isLoading: Boolean = false,
+    loadError: String? = null,
+    onRetry: (() -> Unit)? = null,
     onOpenPlanner: () -> Unit,
     onOpenLife: () -> Unit = {},
     onOpenWellness: () -> Unit = {},
@@ -109,6 +113,15 @@ fun TodayScreen(
                         height = 72.dp,
                     )
                 }
+            } else if (loadError != null) {
+                TraderStateHost(
+                    state = TraderScreenState.Error(
+                        message = loadError,
+                        onRetry = onRetry,
+                        testTag = "today_error",
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {}
             } else {
                 TraderHeroCard(
                     title = heroTitle,
