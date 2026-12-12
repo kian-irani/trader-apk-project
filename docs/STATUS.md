@@ -41,13 +41,14 @@
 - Planner: task، recurring item و checklist، template catalog/versioning، generator قطعی، routine constraints، preview/apply، regeneration آینده‌محور و reminder reconcile پایدار با حفاظت snooze و user edits کامل‌اند؛ Backup codec v6 با restore سازگار v5.
 - Onboarding/Settings: Welcome مستقل، wizard قابل Resume، انتخاب قالب با preview واقعی generator، ذخیره template ID، تنظیمات گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in پیاده شده‌اند؛ Welcome guide اکنون از گروه General در Settings دوباره باز می‌شود؛ پاک‌سازی داده‌های Room خارج از این مسیر است.
 - Market sessions: ساعت محلی London/New York/Tokyo با IANA/DST و ساعت مستقل تهران در Trading نمایش داده می‌شود؛ ساعت کاری صرفاً تخمینی و برچسب‌خورده است؛ زمان سرور فقط از broker offset ذخیره‌شده در Settings خوانده می‌شود؛ بدون شبکه یا market data.
+- Docs sync: validator خالصِ schema/milestone/offline-first و parity اسناد/آدرس donation در Fast Gate اجرا می‌شود؛ بررسی existence مربوط به PR/SHA در Heavy باقی می‌ماند.
 - P4 UI/UX: Welcome guide از Settings دوباره باز می‌شود؛ گزارش‌های Life/Wellness در نبود داده state صریح دارند؛ archived habit history و active focus با داده موجود اشتباه نمی‌شوند؛ Backup حالت‌های busy/error دارد؛ Compose regressions در RTL/fontScale 1.8 برای Personal/Wellness/Reports/Backup/Onboarding افزوده شده‌اند. Heavy UI/TalkBack و Device QA همچنان بازند.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. P1-B persistence همچنان Blocked است؛ سه failure مستقل در migration 7→8، migration 8→9 و decode نسخه قدیمی backup باید جداگانه root-cause شوند؛ شاخه قبلی بسته شده و patch آن تکرار نشود.
-2. P4 implementation برای Welcome navigation، report empty states، Backup busy/error و regressionهای RTL/font-scale ادغام شده است؛ full Heavy UI/TalkBack suite و Galaxy A53 هنوز پذیرش بازند.
-3. dependency proof مربوط به REPO-01 تکمیل شده است؛ گروه اجرایی بعدی DOC-03/K1 است؛ K2 فقط Heavy release preparation و L5/N4/O5 Needs-Owner.
+1. P1-B persistence همچنان Blocked است؛ failureهای مستقل migration 7→8، migration 8→9 و decode نسخه قدیمی backup باید جداگانه root-cause شوند؛ patch قبلی تکرار نشود.
+2. P4 پیاده‌سازی stateهای Native و regressionهای RTL/font-scale تکمیل شده؛ Heavy UI/TalkBack و Galaxy A53 فقط پذیرش بازند.
+3. DOC-03/K1 و O3 تکمیل شده‌اند؛ گروه اجرایی بعدی K3 صحت گزارش‌ها و فرمول‌هاست؛ K2 فقط Heavy release preparation و L5/N4/O5 Needs-Owner.
 
 ## آخرین تغییر تحویل
 - MT5 Position Modified: parser دامنه‌ای old/new SL و TP را parse و Unspecified/Set/Remove را تفکیک می‌کند؛ چون Inbox schema هنوز این مقادیر را نگه نمی‌دارد، capture آن fail-closed رد می‌شود.
