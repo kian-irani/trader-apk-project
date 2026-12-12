@@ -1,0 +1,114 @@
+{
+  "format": "life-trading-assistant-full-backup",
+  "schemaVersion": 1,
+  "exportedAtEpochMillis": 2000,
+  "room": {
+    "plannerTasks": [],
+    "dailyTaskStatuses": [],
+    "sleepRecords": [],
+    "habits": [],
+    "habitLogs": [],
+    "tradeRecords": [
+      {
+        "id": "legacy-trade-v1",
+        "symbol": "XAUUSD",
+        "direction": "BUY",
+        "entryPrice": 2000.0,
+        "stopLoss": 0.0,
+        "takeProfit": null,
+        "exitPrice": null,
+        "volume": 0.1,
+        "openedAtEpochMillis": 100000,
+        "closedAtEpochMillis": null,
+        "profitLoss": null,
+        "notes": "legacy fixture",
+        "createdAtEpochMillis": 1,
+        "updatedAtEpochMillis": 2
+      },
+      {
+        "id": "legacy-trade-v1-second",
+        "symbol": "EURUSD",
+        "direction": "SELL",
+        "entryPrice": 1.1,
+        "stopLoss": null,
+        "takeProfit": 0.0,
+        "exitPrice": 1.08,
+        "volume": 0.2,
+        "openedAtEpochMillis": 200000,
+        "closedAtEpochMillis": 210000,
+        "profitLoss": -0.02,
+        "notes": null,
+        "createdAtEpochMillis": 3,
+        "updatedAtEpochMillis": 4
+      }
+    ],
+    "workoutPlans": [],
+    "workoutSessions": [],
+    "exerciseSets": [],
+    "hydrationEntries": [],
+    "nutritionEntries": [],
+    "focusSessions": [],
+    "calendarEvents": [],
+    "financeTransactions": [],
+    "mt5InboxEvents": [
+      {
+        "id": "legacy-inbox-v1",
+        "deduplicationKey": "legacy-digest-v1",
+        "accountTicket": "100200",
+        "eventKind": "DEAL",
+        "referenceTicket": "900001",
+        "side": "BUY",
+        "volume": 0.1,
+        "symbol": "XAUUSD",
+        "price": 2000.0,
+        "stopLoss": null,
+        "takeProfit": 0.0,
+        "profit": null,
+        "profitCurrency": null,
+        "postedAtEpochMillis": 1000,
+        "capturedAtEpochMillis": 1100,
+        "reviewState": "PENDING"
+      },
+      {
+        "id": "legacy-inbox-v1-second",
+        "deduplicationKey": "legacy-digest-v1-second",
+        "accountTicket": "100200",
+        "eventKind": "DEAL",
+        "referenceTicket": "900002",
+        "side": "SELL",
+        "volume": 0.2,
+        "symbol": "EURUSD",
+        "price": 1.1,
+        "stopLoss": 0.0,
+        "takeProfit": null,
+        "profit": -0.02,
+        "profitCurrency": "USD",
+        "postedAtEpochMillis": 2000,
+        "capturedAtEpochMillis": 2100,
+        "reviewState": "PENDING"
+      }
+    ]
+  },
+  "reminders": [
+    {
+      "id": "legacy-reminder-v1",
+      "title": "Water",
+      "note": null,
+      "hour": 8,
+      "minute": 30,
+      "daysMask": 127,
+      "oneTimeAtEpochMillis": null,
+      "isEnabled": true,
+      "createdAtEpochMillis": 1,
+      "updatedAtEpochMillis": 2
+    }
+  ],
+  "reminderLogs": [
+    {
+      "reminderId": "legacy-reminder-v1",
+      "dateEpochDay": 20000,
+      "outcome": "DONE",
+      "updatedAtEpochMillis": 2
+    }
+  ]
+}

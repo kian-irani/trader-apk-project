@@ -312,6 +312,48 @@ class FullAppBackupRepositoryTest {
     }
 
     @Test
+    fun historicalV1FixtureRestoresThroughRepositoryWithoutInventingLegacyMetadata() = runBlocking {
+        withRepositories { database, reminders, repository ->
+            database.tradeRecordDao().upsert(sampleTrade().copy(id = "current-only"))
+            reminders.saveReminder(sampleReminder().copy(id = "current-only-reminder"))
+
+            val legacyJson = checkNotNull(javaClass.getResourceAsStream("/backup/legacy-v1.json"))
+                .use { String(it.readBytes(), Charsets.UTF_8) }
+            val encryptedLegacy = BackupEncryption.encrypt(legacyJson, PASSPHRASE)
+
+            val restored = repository.restoreEncryptedBackup(encryptedLegacy, PASSPHRASE)
+            assertEquals(2, restored.restoredTableCounts["trade_records"])
+            assertEquals(2, restored.restoredTableCounts["mt5_notification_inbox"])
+            assertEquals(1, restored.restoredReminderCount)
+            assertEquals(1, restored.restoredReminderLogCount)
+
+            val restoredTrades = database.tradeRecordDao().observeAll().first()
+            assertEquals(2, restoredTrades.size)
+            val restoredTrade = restoredTrades.single { it.id == "legacy-trade-v1" }
+            assertEquals("legacy-trade-v1", restoredTrade.id)
+            assertEquals(0.0, restoredTrade.stopLoss!!, 0.0)
+            assertNull(restoredTrade.takeProfit)
+            assertNull(restoredTrade.accountAlias)
+            assertNull(restoredTrade.profitCurrencyCode)
+            assertNull(restoredTrade.mt5AccountTicket)
+
+            val restoredInboxEvents = database.mt5NotificationInboxDao().observeRecent(500).first()
+            assertEquals(2, restoredInboxEvents.size)
+            val restoredInbox = restoredInboxEvents.single { it.id == "legacy-inbox-v1" }
+            assertEquals("legacy-inbox-v1", restoredInbox.id)
+            assertEquals(2_000.0, restoredInbox.price!!, 0.0)
+            assertNull(restoredInbox.stopLoss)
+            assertEquals(0.0, restoredInbox.takeProfit!!, 0.0)
+
+            val restoredReminder = reminders.observeReminders().first().single()
+            assertEquals("legacy-reminder-v1", restoredReminder.id)
+            assertNull(restoredReminder.generatedContentFingerprint)
+            assertNull(restoredReminder.snoozedUntilEpochMillis)
+            assertEquals(ReminderOutcome.DONE, reminders.observeLogs().first().single().outcome)
+        }
+    }
+
+    @Test
     fun interruptedRecoveryRetainsJournalWhenDataStoreRollbackFailsAndRetries() = runBlocking {
         val database = Room.inMemoryDatabaseBuilder(
             RuntimeEnvironment.getApplication(),
