@@ -23,4 +23,15 @@
     <string name="planner_conflict_outside_awake">«%1$s» بیرون از بازه بیداری است.</string>
     <string name="planner_conflict_non_training">«%1$s» در روز تمرین انتخاب‌نشده قرار دارد.</string>
     <string name="planner_conflict_outside_trading">«%1$s» خارج از پنجره معاملاتی تنظیم‌شده است.</string>
+
+    <string name="welcome_tour_title">به دستیار زندگی و ترید خوش آمدید</string>
+    <string name="welcome_tour_subtitle">فضایی خصوصی و آفلاین برای برنامه روزانه و ژورنال معاملاتی.</string>
+    <string name="welcome_tour_planner">برنامه‌ریز روزانه</string>
+    <string name="welcome_tour_planner_detail">روتین بسازید، فعالیت‌های پیش‌رو را ببینید و یادآورها را مدیریت کنید. یادآور به معنی انجام‌شدن فعالیت نیست.</string>
+    <string name="welcome_tour_journal">ژورنال معاملاتی دستی</string>
+    <string name="welcome_tour_journal_detail">معاملات و تصمیم‌ها را به‌صورت محلی ثبت و مرور کنید. هیچ سفارشی ثبت یا ویرایش نمی‌شود.</string>
+    <string name="welcome_tour_privacy">داده‌ها روی همین دستگاه می‌مانند</string>
+    <string name="welcome_tour_privacy_detail">دسترسی اعلان و مجوزهای اختیاری جداگانه توضیح داده می‌شوند و می‌توانید آن‌ها را رد کنید.</string>
+    <string name="welcome_tour_start">راه‌اندازی فضای کاری</string>
+    <string name="welcome_tour_skip">رد کردن معرفی</string>
 </resources>
