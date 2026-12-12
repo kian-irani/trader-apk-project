@@ -27,6 +27,7 @@
 
 ## شواهد Legacy
 - ZIP با ۳۵ ورودی استخراج شد؛ MtListener.java، mt.js، docs/archive/legacy-web/tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest بررسی شدند.
+- Dependency proof برای NATIVE-14 تکمیل شد: root Web/PWA، Android asset mirror و workflow قدیمی دیگر در مسیرهای فعال وجود ندارند؛ build/release/phase/heavy و validatorها به docs/archive/legacy-web ارجاع می‌دهند و suiteهای تاریخی بدون حذف یا skip حفظ شده‌اند. فقط smoke روی دستگاه واقعی باقی است.
 - Listener قدیمی متن خام را در SharedPreferences نگه می‌داشت؛ این روش به Native منتقل نمی‌شود. Parser سه خانواده Order/Deal/Position Modified را تشخیص می‌داد.
 - اجرای مستقیم node docs/archive/legacy-web/tests/mt.js تعداد ۲۰ assertion را PASS کرد؛ این فقط baseline Legacy است، نه تست Kotlin یا Android CI.
 - Fixtureهای Kotlin هشت اعلان تصویری را به grammarهای مصنوعی نگاشت می‌کنند. Market Buy/Sell اکنون به‌صورت MARKET با قیمت null در صف Pending ذخیره می‌شوند؛ دو Position Modified با before/after SL/TP در domain parse می‌شوند؛ تا schema جدید در Inbox ذخیره نمی‌شوند؛ Deal entry/exit و Added/Canceled Sell Limit با assert فیلدهای ساختاریافته پوشش دارند. تست مسیر واقعی Coordinator→Repository→Room، تحویل ترتیبی، batch هم‌زمان، معکوس و reconnect replay را پوشش می‌دهد؛ replay فقط یک ردیف می‌سازد، ترتیب بر اساس postedAt حفظ می‌شود، TradeRecord خودکار ساخته نمی‌شود و رویدادهای پشتیبانی‌شده تا Review در حالت PENDING می‌مانند. Position Modified در domain پذیرفته می‌شود اما به‌دلیل نبود ستون‌های سازگار در Room v8 در capture رد می‌شود؛ grouped و malformed همچنان رد می‌شوند.
@@ -39,12 +40,13 @@
 - MT5 gap: normalization و Market no-price از migration/backup قبلی به Room v9/Backup v6 حفظ شده‌اند؛ semantic parser/domain mapping و استخراج related-order ticket ادغام شده‌اند اما Inbox persistence پس از سه چرخه CI Blocked است؛ import guard، source-backed account/server identity، matching قطعی و SL/TP history بازند؛ position event تا migration بعدی به Inbox وارد نمی‌شود.
 - Planner: task، recurring item و checklist، template catalog/versioning، generator قطعی، routine constraints، preview/apply، regeneration آینده‌محور و reminder reconcile پایدار با حفاظت snooze و user edits کامل‌اند؛ Backup codec v6 با restore سازگار v5.
 - Onboarding/Settings: Welcome مستقل، wizard قابل Resume، انتخاب قالب با preview واقعی generator، ذخیره template ID، تنظیمات گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in پیاده شده‌اند؛ Welcome guide اکنون از گروه General در Settings دوباره باز می‌شود؛ پاک‌سازی داده‌های Room خارج از این مسیر است.
+- P4 UI/UX: Welcome guide از Settings دوباره باز می‌شود؛ گزارش‌های Life/Wellness در نبود داده state صریح دارند؛ archived habit history و active focus با داده موجود اشتباه نمی‌شوند؛ Backup حالت‌های busy/error دارد؛ Compose regressions در RTL/fontScale 1.8 برای Personal/Wellness/Reports/Backup/Onboarding افزوده شده‌اند. Heavy UI/TalkBack و Device QA همچنان بازند.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
 1. P1-B semantic inbox persistence همچنان Blocked است؛ migration/restore failure باید به‌صورت دو علت مستقل root-cause شود و همان patch تکرار نشود.
-2. P4 در حال بستن navigation، missing-data/error/busy states و regressionهای RTL/font-scale است؛ full Heavy UI/TalkBack و Galaxy A53 هنوز بازند.
-3. پس از P4، REPO-01 dependency proof و سپس DOC-03/K1؛ K2 فقط Heavy release preparation و L5/N4/O5 Needs-Owner.
+2. P4 implementation برای Welcome navigation، report empty states، Backup busy/error و regressionهای RTL/font-scale ادغام شده است؛ full Heavy UI/TalkBack suite و Galaxy A53 هنوز پذیرش بازند.
+3. dependency proof مربوط به REPO-01 تکمیل شده است؛ گروه اجرایی بعدی DOC-03/K1 است؛ K2 فقط Heavy release preparation و L5/N4/O5 Needs-Owner.
 
 ## آخرین تغییر تحویل
 - MT5 Position Modified: parser دامنه‌ای old/new SL و TP را parse و Unspecified/Set/Remove را تفکیک می‌کند؛ چون Inbox schema هنوز این مقادیر را نگه نمی‌دارد، capture آن fail-closed رد می‌شود.
@@ -65,7 +67,7 @@
 | NATIVE-12 | Implemented | Reports برای Life/Trading/Wellness/Finance موجودند؛ صحت نهایی فرمول‌ها و UX باز است. |
 | NATIVE-13 | Partial | بخشی از security/accessibility موجود؛ audit کامل و Device QA باز است. |
 | NATIVE-13.1 | Implemented | regression دسترس‌پذیری component مشترک ادغام شده؛ Device QA باز است. |
-| NATIVE-14 | Partial | WebView/JS و mirror از Runtime/APK حذف؛ سورس و ۱۰ suite Legacy در docs/archive/legacy-web حفظ شده‌اند و CI آن‌ها را اجرا می‌کند؛ Device QA باز است. |
+| NATIVE-14 | Partial | dependency proof بازنشستگی کامل شد: مسیرهای قدیمی root/web/tests و asset mirror در APK وجود ندارند؛ ۱۰ suite و source فقط در docs/archive/legacy-web مانده‌اند و workflowهای build/release/heavy از مسیر آرشیو اجرا می‌کنند؛ smoke فیزیکی همچنان Needs-User است. |
 | NATIVE-15 | Blocked | RC/Preview تا عبور کیفیت و Device QA آماده اعلام نمی‌شود. |
 | UX-00…UX-07 | Partial | Design System، modules، onboarding، dashboard، trading، planner و accessibility پایه دارند؛ acceptance باز است. |
 

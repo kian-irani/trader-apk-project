@@ -1,5 +1,5 @@
 # Master Roadmap — Life & Trading Assistant
-> آخرین بازبینی: 2026-12-10؛ ممیزی مستقیم ZIP انجام شد و گپ‌های اثبات‌شده به فاز P و PLAN افزوده شدند. موتور MT5، Planner خودکار، Welcome/Settings و UI/UX تا پیاده‌سازی و تست همچنان Planned هستند.
+> آخرین بازبینی: 2026-12-12؛ ممیزی مستقیم ZIP و dependency proof بازنشستگی Legacy تکمیل شده‌اند. Planner خودکار و Welcome/Settings در Native پیاده شده‌اند؛ MT5 persistence همچنان Blocked و پذیرش UI/QA هنوز باز است.
 > وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
 
 ## Direct ZIP audit — confirmed findings (2026-12-10)
@@ -22,7 +22,7 @@
 | E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، notification variants و عدم افشای raw payload؛ PR #259 consent gating/persistence را در Compose regression پوشش می‌دهد؛ grant/revoke واقعی و lifecycle هنوز Device QA هستند؛ Issues #45/#48/#49. Automated tests #237/#242/#244 cover ambiguity, breakeven, ordering and hedged selection |
 | F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device؛ Issue #32 |
 | G — Reports | Basic reports integrated | calculation correctness, date-window edges, currency/account separation and empty/error UX |
-| H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization, RTL/LTR, TalkBack, focus/touch targets, 1.0x/1.3x/1.8x font scale and profiling; automated 1.3x coverage includes Today and Trading only, with explicit RTL assertions in PR #258; other destinations, TalkBack and physical QA remain open; Issues #31/#52/#32 |
+| H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization, RTL/LTR, TalkBack, focus/touch targets, 1.0x/1.3x/1.8x font scale and profiling; Compose regressions now cover RTL/1.8x in Personal, Wellness, Reports, Backup and Welcome/Onboarding as well as Today/Trading; full Heavy matrix, TalkBack and physical QA remain open; Issues #31/#52/#32 |
 | I — Native/Legacy retirement | Legacy archive and regression harness integrated; device QA open | verify clean install/upgrade/restart, backup, reminders and MT5 on a physical device; Issue #32 |
 | J — Release Candidate | Blocked by A–I acceptance | device evidence, all exact-head/main gates, artifact provenance and explicit release approval; current v0.7.0-preview.2 remains Wellness-only unsigned Debug |
 
@@ -155,7 +155,7 @@ Workstream UX-09: PR #258 در font scale 1.3x جهت RTL را در Today و Tra
 
 ### PHASE I — Native Parity & Legacy Retirement
 **شناسه:** NATIVE-14  
-**وضعیت:** WebView/JS Bridge و asset mirror از Android Runtime حذف و Legacy source/tests در docs/archive/legacy-web حفظ شده‌اند؛ تست آرشیو در CI فعال است؛ Device smoke مالک‌محور باقی است  
+**وضعیت:** dependency proof بازنشستگی تکمیل شده است؛ root Web/PWA، asset mirror و workflow قدیمی در مسیرهای فعال وجود ندارند؛ سورس و ۱۰ suite زیر docs/archive/legacy-web باقی‌اند و workflowهای build/release/phase/heavy فقط از مسیر آرشیو استفاده می‌کنند؛ Device smoke مالک‌محور باقی است  
 خروج: هیچ WebView، JS Bridge یا legacy asset در APK؛ dependency/Manifest guard؛ smoke test نصب، اجرا، restart، backup، reminders و MT5.  
 **توضیح:** این فاز بازگشت به WebView یا توسعه PWA نیست. تنها بستن ریسک‌های باقی‌مانده و پاک‌سازی Legacy است.
 
@@ -336,7 +336,7 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - **O7 Contextual reminders:** opt-in، rule-based، rate-limited، deduplicated و سازگار با quiet hours.
 
 ### ترتیب اجرای این فازها
-پس از Step A (WORKFLOW-02 → REPO-01 → BRANCH-01 → DOC-03)، Step B به ترتیب K1، K3، K4، K6، L1، L2، L3، L4، L6، سپس K5 اجرا می‌شود. K2 فقط در release preparation و با دستور مالک. Step C به ترتیب M1–M4، N1–N3، O1–O4، O6–O7 است. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند. ریزتسک‌ها در PLAN.md ثبت شده‌اند.
+Step A: WORKFLOW-02 و dependency proof گروه REPO-01 تکمیل شده‌اند؛ BRANCH-01 automation فعال است و حذف refs همچنان مالک‌محور است؛ DOC-03/K1 در حال اجراست. پس از آن Step B به ترتیب K3، K4، K6، L1، L2، L3، L4، L6، سپس K5 اجرا می‌شود. K2 فقط در release preparation و با دستور مالک. Step C به ترتیب M1–M4، N1–N3، O1–O4، O6–O7 است. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند. ریزتسک‌ها در PLAN.md ثبت شده‌اند.
 
 ## 11. نقشه پس از انتشار — Q تا U (Planned؛ اجرا ممنوع تا Gate مالک)
 

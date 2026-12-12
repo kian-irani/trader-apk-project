@@ -15,7 +15,7 @@
 | قابلیت | وضعیت | توضیح |
 |---|---|---|
 | Android app runtime | Integrated | Kotlin/Compose؛ `NativeMainActivity` تنها launcher |
-| WebView / JavaScript Bridge | Removed from Android runtime | PR #156؛ هیچ توسعه جدیدی مجاز نیست |
+| WebView / JavaScript Bridge | Removed from Android runtime | Legacy source و ۱۰ suite فقط زیر docs/archive/legacy-web؛ build/release/Heavy آن‌ها را از مسیر آرشیو اجرا می‌کنند؛ هیچ WebView یا asset mirror در APK نیست |
 | Room / DataStore | Integrated | Room schema فعلی v9؛ Migration 8→9 و snapshot KSP تولیدشده؛ Backup codec v6 |
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
 | Onboarding / Settings | Complete | Welcome tour مستقل، wizard resumable، انتخاب template و preview واقعی generator، ذخیره template ID، Settings گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in ادغام شده‌اند؛ حذف داده‌های Room خارج از دامنه است |
@@ -122,7 +122,7 @@
 | PLAN-04.1–04.4 | Safe regeneration، حفظ تاریخچه و diff preview | Partial | فقط generated future untouched همان template regenerate می‌شود؛ user edits و وضعیت‌های محافظت‌شده می‌مانند؛ نمایش کامل diff و reminder reconcile باز است |
 | PLAN-05.1–05.3 | DST، reminder identity و data preservation | Complete | stable one-time reminder IDs، reconcile اتمیک، حفاظت ویرایش/disable/snooze، DST gap/overlap و Backup v5→v6 compatibility tests |
 | ONB-01.1–ONB-03.2 | Welcome، tour، setup، resume/skip، preview و optional permissions | Complete | tour مستقل، wizard قابل Resume، انتخاب template، preview/apply و permissionهای اختیاری با امکان ردکردن |
-| SET-01.1–SET-03.2 | taxonomy، typed settings، single source، reset و Permission Center | Planned | DataStore source of truth؛ عدم پاک‌سازی ضمنی |
+| SET-01.1–SET-03.2 | taxonomy، typed settings، single source، reset و Permission Center | Complete | DataStore source of truth؛ گروه‌های تنظیمات و reset تأییدشده preferences؛ پاک‌سازی سوابق Room در دامنه نیست |
 | UX-15.1–UX-16.1 | route inventory، design coverage، navigation و state matrix | Planned | تمام صفحه‌ها و stateها |
 | QA-15.1–QA-17.2 | تست‌های دامنه/DB/Compose/accessibility/CI و Galaxy A53 | Planned / Needs-User | Debug APK unsigned فقط برای تست |
 

@@ -7,7 +7,7 @@
 
 ## 1. Platform boundary
 
-The Android product is Kotlin + Jetpack Compose. WebView, JavaScript bridge, HTML and PWA are not part of the Android runtime or feature roadmap. Do not add new Android product features to legacy web code. The former Web/PWA source, Android asset mirror and Node.js regression suites are preserved under docs/archive/legacy-web/; they are not part of Android packaging or runtime.
+The Android product is Kotlin + Jetpack Compose and remains local-first/offline-first. Network access, cloud sync and analytics are prohibited in the offline build. WebView, JavaScript bridge, HTML and PWA are not part of the Android runtime or feature roadmap. Do not add new Android product features to legacy web code. The former Web/PWA source, Android asset mirror and Node.js regression suites are preserved under docs/archive/legacy-web/; they are not part of Android packaging or runtime.
 
 ## 2. Current toolchain baseline
 
@@ -17,7 +17,8 @@ The currently documented baseline is:
 - Android Gradle Plugin 8.13.0
 - Kotlin/Compose plugin 2.3.0
 - Android SDK 36
-- Room schema v8 (generated snapshot)
+- Room schema v9 (generated snapshot)
+- Full-app backup codec v6
 
 Always confirm actual versions from the committed Gradle files and ADR before changing this table. Do not copy versions from old Dependabot PRs. Major Gradle, AGP or Kotlin changes must be validated as a coordinated compatibility matrix.
 

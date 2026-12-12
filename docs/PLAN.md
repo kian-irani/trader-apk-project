@@ -34,92 +34,85 @@
 - Debug APK unsigned فقط با provenance دقیق CI؛ نه CI و نه APK جایگزین پذیرش فیزیکی Galaxy A53 نیست.
 **پذیرش:** Fast Gate سبز روی exact head؛ Heavy UI suite طبق سیاست روی SHA معتبر؛ Galaxy A53 فقط با اقدام مالک.
 
-### 5. REPO-01 — بازنشستگی Legacy از مخزن
-**دامنه:** تکمیل dependency proof برای NATIVE-14 و جابه‌جایی یکپارچه.
-- workflowهای build/release/phase/heavy و تمام scriptها را برای مصرف‌کننده‌های Legacy archive paths نقشه‌برداری کن.
-- ده suite تاریخی، Web/PWA، Android asset mirror، helperها و workflow قدیمی را فقط پس از صفرشدن ارجاعات فعال به docs/archive/legacy-web منتقل کن.
-- require/importها را به مسیر آرشیو تثبیت کن؛ runner مستقل از working directory و path-filtered regression را نگه دار.
-- validatorها و docs را هم‌زمان اصلاح کن؛ هیچ suite خاموش یا تضعیف نشود.
-**پذیرش:** صفر ارجاع فعال به مسیر قدیمی در APK/build/CI، Fast Gate و workflow policy tests سبز.
-
-### 6. DOC-03 / K1 — سازگاری و اعتبارسنجی مستندات
+### 5. DOC-03 / K1 — سازگاری و اعتبارسنجی مستندات
 **دامنه:** docs-sync منبع واحد وضعیت و schema باشد.
 - README، FEATURES، STATUS و PLAN در schema version، milestone state و محصول Offline-first سازگار بمانند.
-- validator محلی در Fast Gate اختلاف schema/milestone و parity donation address را تشخیص دهد؛ بررسی PR/SHA فقط در Heavy باقی بماند.
-- لینک‌ها و مسیرهای تغییرکرده را در صورت تغییر ساختار اصلاح کن؛ living docs فقط وضعیت جاری را نشان دهند.
-**پذیرش:** validator برای drift واقعی fail و برای وضعیت صحیح pass شود؛ تغییر script و fixture در یک گروه.
+- validator محلی در Fast Gate نسخه Room و full-app backup codec را از سورس استخراج و با README دو زبانه، FEATURES، STATUS و BUILD_AND_TEST تطبیق دهد؛ milestone IDs/stateها و parity آدرس donation را هم بررسی کند.
+- منطق parsing و policy در helperهای خالص و مستقل از IO باشد؛ regression برای version mismatch، source constant ambiguity، milestone range/state drift و wallet mismatch در همان Fast Gate اجرا شود.
+- لینک‌های نسبی در docs gate باقی بمانند؛ PR/SHA existence فقط در Heavy validation بررسی شود؛ living docs فقط وضعیت جاری را نشان دهند.
+**پذیرش:** baseline واقعی سبز؛ هر drift واقعی به فایل دقیق اشاره کند و fail شود؛ تغییر script، unit tests، validator و docs در یک گروه.
 
-### 7. K3 — صحت گزارش‌ها و فرمول‌ها
+### 6. K3 — صحت گزارش‌ها و فرمول‌ها
 - R، win rate، expectancy، profit factor، P/L گروه‌بندی‌شده، drawdown بر حسب R، streak و مرزهای روز/هفته را با synthetic/property tests بررسی کن.
 - timezone/DST، داده خالی/نامعتبر، currencyهای متفاوت و حداقل sample size را پوشش بده.
 - فرمول هر شاخص و معنای ورودی/خروجی را مستند کن؛ هیچ داده یا balance ناموجود تخمین زده نشود.
 
-### 8. K4 — تاب‌آوری Backup و Restore
+### 7. K4 — تاب‌آوری Backup و Restore
 - corrupt/truncated/wrong-password/large dataset/interrupted restore/old-version cases را پوشش بده.
 - atomicity و crash recovery را تضمین کن؛ فایل ناقص جایگزین آخرین backup سالم نشود.
 - backward compatibility و عدم حذف فیلدهای ناشناخته در restore را با fixtureهای نسخه‌دار تست کن.
 
-### 9. K6 — تقویم جلالی و ارقام فارسی
+### 8. K6 — تقویم جلالی و ارقام فارسی
 - تبدیل تاریخ/نمایش جلالی، ارقام فارسی و ورودی مختلط را با مرز روز، leap year و timezone تست کن.
 - اگر dependency جدید لازم شد، قبل از افزودن آن ADR و approval لازم است.
 
-### 10. L1-L2 — Playbook و روان‌شناسی ژورنال
+### 9. L1-L2 — Playbook و روان‌شناسی ژورنال
 - setupهای کاربرساخته، rule checklist نرم، setup tags و خلاصه عملکرد هر setup را اضافه کن؛ ناقص‌بودن checklist هرگز ذخیره معامله را مسدود نکند.
 - emotion قبل/بعد، mistake tags و plan-adherence را اختیاری و محلی ثبت کن.
 - تمام فیلدهای Room این گروه با هم طراحی و در یک migration واحد پیاده شوند؛ snapshot، preservation، backup bump و restore سازگار اجباری.
 - تست کن رکورد قدیمی بدون tag/emotion معتبر بماند و آمار کم‌نمونه هشدار دهد.
 
-### 11. L3 — آمار حرفه‌ای ژورنال
+### 10. L3 — آمار حرفه‌ای ژورنال
 - expectancy، profit factor، max drawdown بر حسب R، streak و breakdown نماد/session/weekday را از داده ثبت‌شده محاسبه کن.
 - heatmap ساعت×روز با timezone محلی و minimum-sample warning؛ نتیجه خالی/نامعتبر صریح باشد.
 - property/edge tests و توضیح فرمول‌ها را اضافه کن.
 
-### 12. L4 + L6 — فیلتر، خروجی و جست‌وجوی محلی
+### 11. L4 + L6 — فیلتر، خروجی و جست‌وجوی محلی
 - saved filters برای نماد/تاریخ/setup/session/account و ترکیب فیلترها.
 - export CSV/Markdown فقط از طریق SAF و با preview/redaction مناسب.
 - جست‌وجوی notes/tags/symbol با Persian normalization برای ی/ي، ک/ك، ارقام و ZWNJ؛ بدون network.
 - هر تغییر Room در این گروه یک migration تجمیعی و تست سازگاری واحد داشته باشد.
 
-### 13. M1-M2 — قوانین ریسک و پیگیری Prop Firm
+### 12. M1-M2 — قوانین ریسک و پیگیری Prop Firm
 - حد ضرر روزانه/هفتگی، حداکثر معامله و cooldown به‌صورت ruleهای user-defined و هشدار محلی.
 - پروفایل Prop Firm فقط دستی؛ thresholdهای daily/overall drawdown و هشدار با منبع ورودی نمایش داده شوند.
 - هیچ سفارش یا پوزیشن اجرا/تغییر نمی‌شود و هیچ عدد فرضی ساخته نمی‌شود.
 
-### 14. M3-M4 — metadata و چندحسابی محلی
+### 13. M3-M4 — metadata و چندحسابی محلی
 - account/instrument metadata فقط user-entered و nullable؛ منبع و زمان تأیید مشخص باشد.
 - position sizing تا تکمیل balance/equity، tick/contract size، tick value، lot step/min/max و currency معتبر disabled بماند.
 - محاسبه فقط با metadata کامل، synthetic fixtures و rounding/currency-unavailable tests فعال شود.
 - چندحسابی و currency isolation را در repository/reporting و backup تست کن؛ credentials ممنوع.
 
-### 15. N1-N3 — بینش و مرور هفتگی آفلاین
+### 14. N1-N3 — بینش و مرور هفتگی آفلاین
 - correlation توصیفی sleep/habit/focus/hydration با trade outcomes، minimum sample و missing-data policy.
 - readiness/discipline score با formula versioned و وزن‌های قابل تنظیم و bounded.
 - weekly review محلی و قابل ویرایش؛ timezone و داده ناقص صریح؛ هیچ medical advice یا causal claim تولید نشود.
 
-### 16. O1 — قفل محلی اپ
+### 15. O1 — قفل محلی اپ
 - USE_BIOMETRIC با fallback PIN محلی، timeout و fail-closed رفتار کند؛ هیچ biometric data یا secret ذخیره نشود.
 - biometric unavailable/enrollment changed، background/resume و recovery tests؛ permission rationale/revoke guidance.
 
-### 17. O2 — Widget، quick capture و Tile
+### 16. O2 — Widget، quick capture و Tile
 - Today/Next task snapshot با empty/stale state؛ quick capture فقط task یا trade note.
 - Quick Settings Tile فقط navigation یا quick capture بی‌خطر؛ هیچ order action یا متن حساس روی lock screen.
 - process death، update و privacy tests؛ permission جدید اضافه نشود.
 
-### 18. O3 — ساعت سشن‌ها
+### 17. O3 — ساعت سشن‌ها
 - London/New York/Tokyo/Tehran بر اساس IANA ZoneId و DST داده دستگاه؛ Tehran timezone مستقل و اختلاف broker server user-configurable.
 - DST transition، نیمه‌شب و تغییر timezone با unit tests؛ بدون market data یا network.
 
-### 19. O4 — Tablet/Foldable و تنظیمات حرکتی
+### 18. O4 — Tablet/Foldable و تنظیمات حرکتی
 - window size classes، fold/unfold، multi-window و adaptive navigation.
 - dynamic color opt-in با contrast semantic؛ reduced-motion preference رعایت شود.
 - RTL/LTR و font scale در Heavy UI suite پوشش داده شود.
 
-### 20. O6 — پشتیبان‌گیری زمان‌بندی‌شده
+### 19. O6 — پشتیبان‌گیری زمان‌بندی‌شده
 - WorkManager محلی و بدون foreground service؛ SAF URI با grant قابل revoke و recovery.
 - atomic temp/replace، آخرین backup status و هشدار عدم پشتیبان برای N روز.
 - retry/process death/reboot/storage full/SAF revoke/restore tests؛ بدون INTERNET.
 
-### 21. O7 — یادآور زمینه‌ای
+### 20. O7 — یادآور زمینه‌ای
 - ruleهای opt-in از داده محلی و rate-limited؛ quiet hours، dedupe، timezone و notification channel.
 - snooze/disable/revoke tests؛ reminder هیچ‌وقت completion را ثبت نکند.
 
@@ -136,4 +129,4 @@
 - **Q-U:** پس از Release Candidate و approval کتبی؛ در این برنامه اجرایی نیستند.
 
 ## اقدام بعدی
-P1-B persistence همچنان Blocked است و بدون علت ریشه‌ای مستقل بازگشایی نمی‌شود؛ گروه اجرایی جاری P4 است، پس از آن REPO-01 و سپس DOC-03/K1 در اولویت‌اند.
+P1-B persistence همچنان Blocked است و بدون علت ریشه‌ای مستقل بازگشایی نمی‌شود؛ P4 برای Heavy UI/TalkBack و Device QA باز است؛ گروه اجرایی جاری DOC-03/K1 است.
