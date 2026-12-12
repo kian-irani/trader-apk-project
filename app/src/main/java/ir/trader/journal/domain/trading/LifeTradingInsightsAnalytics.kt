@@ -100,7 +100,7 @@ object LifeTradingInsightsAnalytics {
                     !group.profitCurrencyCode.isNullOrBlank()
             }
         return groups.mapNotNull { group ->
-            val closedRows = group.trades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
+            val closedRows = group.trades.filter { it.closedAtEpochMillis != null || it.exitPrice != null || it.profitLoss != null }
             if (closedRows.isEmpty()) return@mapNotNull null
 
             val rowsByDate = closedRows.groupBy { trade ->
@@ -110,8 +110,10 @@ object LifeTradingInsightsAnalytics {
             var excludedUnscoredDays = 0
             val hasUntimedClosedTrade = rowsByDate.containsKey(null)
             rowsByDate.forEach { (date, rows) ->
-                if (date == null || date.isBefore(startDate) || date.isAfter(endDate)) {
+                if (date == null) {
                     excludedUnscoredDays++
+                } else if (date.isBefore(startDate) || date.isAfter(endDate)) {
+                    Unit
                 } else if (rows.any { it.profitLoss?.isFinite() != true }) {
                     excludedUnscoredDays++
                 } else {
