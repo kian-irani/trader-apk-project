@@ -25,6 +25,23 @@ class PersonalScreensTest {
     @get:Rule val composeRule = createComposeRule()
 
     @Test
+    fun personalScreenShowsLoadingInsteadOfPrematureEmptyRecords() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                PersonalScreen(
+                    events = emptyList(), transactions = emptyList(),
+                    timezoneId = "Asia/Tehran", localeTag = "fa-IR",
+                    onSaveEvent = {}, onDeleteEvent = {},
+                    onSaveTransaction = {}, onDeleteTransaction = {},
+                    isLoading = true,
+                )
+            }
+        }
+        composeRule.onNodeWithTag("personal_loading").assertIsDisplayed()
+        composeRule.onNodeWithText("در حال بارگذاری اطلاعات…").assertIsDisplayed()
+    }
+
+    @Test
     fun createsCalendarEventWithValidLocalTimes() {
         var saved: CalendarEvent? = null
         composeRule.setContent {
