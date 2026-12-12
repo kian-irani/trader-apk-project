@@ -24,7 +24,7 @@ class TraderV2ComponentsTest {
     @Test
     fun statTileAnnouncesLabelAndValueOnce() {
         composeRule.setContent {
-            TraderJournalTheme {
+            TraderJournalTheme(localeTag = "en-US") {
                 TraderStatTile(label = "Win rate", value = "+1.50R", tone = PnlTone.PROFIT)
             }
         }
@@ -34,7 +34,7 @@ class TraderV2ComponentsTest {
     @Test
     fun heroCardExposesClampedProgress() {
         composeRule.setContent {
-            TraderJournalTheme {
+            TraderJournalTheme(localeTag = "en-US") {
                 TraderHeroCard(title = "Today", headline = "Next: London open", progressPercent = 150)
             }
         }
@@ -45,7 +45,7 @@ class TraderV2ComponentsTest {
     fun reviewContentReturnsTheTappedSelectionsOnSave() {
         var saved: TradeReviewDraft? = null
         composeRule.setContent {
-            TraderJournalTheme {
+            TraderJournalTheme(localeTag = "en-US") {
                 TradeReviewContent(
                     initial = TradeReviewDraft(),
                     setups = listOf(TraderChoice("s1", "Breakout")),
