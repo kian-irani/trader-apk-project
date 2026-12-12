@@ -8,7 +8,7 @@
 - Design System v2 را با semantic tokens روشن/تیره، رنگ‌های سود/ضرر/خنثی/هشدار، تایپوگرافی و اجزای مشترک `ui/components` تثبیت کن؛ صفحه‌ها ظاهر اختصاصی نسازند.
 - Welcome، Today، Trading، Planner، Settings و Modules را بر اساس اجزای مشترک بازطراحی کن؛ عمل اصلی هر صفحه در دسترس و متن فارسی کوتاه و طبیعی باشد.
 - تمام مقصدها loading، empty، error و success قابل دسترس داشته باشند؛ motion کوتاه و معنادار باشد و reduced-motion رعایت شود.
-- `TradingScreens`، `PlannerScreens` و `OnboardingSettingsScreens` را هنگام تغییر به فایل‌های featureمحور زیر ۴۰۰ خط تقسیم کن.
+- `TradingScreens`، `PlannerScreens` و `OnboardingSettingsScreens` را به فایل‌های featureمحور زیر ۴۰۰ خط تقسیم کن؛ Fast Gate باید importهای delegated Compose state را هم کنترل کند.
 - همه رشته‌ها در fa/en، مقادیر مالی LTR، RTL، TalkBack و font scale تا ۱.۸ تست شوند.
 - **وابستگی:** ندارد؛ فایل‌های UI از P1-B persistence جدا هستند و می‌توانند موازی پیش بروند. **وضعیت:** Ready.
 
