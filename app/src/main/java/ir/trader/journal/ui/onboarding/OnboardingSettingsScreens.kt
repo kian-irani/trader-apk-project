@@ -283,6 +283,7 @@ fun OnboardingScreen(
                             Checkbox(
                                 checked = profile.selectedPlannerTemplateId == id,
                                 onCheckedChange = { profile = profile.copy(selectedPlannerTemplateId = id) },
+                                modifier = Modifier.testTag("onboarding_template_checkbox_" + id),
                             )
                         }
                     }
