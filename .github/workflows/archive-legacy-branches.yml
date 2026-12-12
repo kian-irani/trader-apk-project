@@ -24,6 +24,8 @@ jobs:
         uses: actions/checkout@v5
         with:
           ref: main
+      - name: Test bounded Git transport retries
+        run: python3 scripts/test-branch-cleanup-once.py
       - name: Create annotated archive tags and retain legacy branches
         env:
           GH_TOKEN: ${{ github.token }}

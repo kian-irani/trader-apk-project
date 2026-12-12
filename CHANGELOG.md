@@ -1,4 +1,5 @@
 ## Unreleased
+- Retry only transient GitHub transport failures in the legacy branch archive pass; permanent failures remain fail-closed.
 - Split onboarding/settings into feature-focused Compose files; validate MT5 consent across package sources and catch missing delegated Compose imports before Gradle.
 - Remove unreferenced, incomplete Trading dialog duplicates that broke the Android Kotlin compile; keep the working dialogs in the existing Trading screen until their extraction is complete.
 - Add a frozen original v1 backup JSON fixture and Fast Gate coverage proving backward decoding preserves legacy trade, MT5 inbox, reminder and reminder-log records.
