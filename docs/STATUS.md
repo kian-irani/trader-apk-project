@@ -24,6 +24,7 @@
 | P2 — Automatic planner | Complete | قالب‌های versioned، generator قطعی، routine constraints، preview اثر task/reminder، regeneration آینده‌محور، reconcile پایدار و حفاظت snooze/user edits؛ Backup v6 با restore سازگار v5 |
 | P3 — Welcome/Settings | Complete | Welcome tour، wizard resumable، انتخاب template با preview واقعی generator، ذخیره انتخاب، Settings گروه‌بندی‌شده و reset تأییدشده preferences؛ حذف داده‌های Room عمداً جدا نگه داشته شده است |
 | P4 — UX/QA | In progress | missing-data Empty state در گزارش زندگی/سلامت؛ Backup busy/error semantic states؛ RTL و font-scale 1.8 در Personal/Wellness/Reports/Backup/Onboarding؛ مسیر بازگشایی Welcome از Settings؛ full Heavy/TalkBack و Device QA بازند |
+| K3 — report correctness | In progress | اضافه شدن drawdown برحسب R، loss streak و حدنمونه؛ بازه هفت‌روزه مبتنی بر روز تقویمی/ZoneId؛ Fast Gate دقیق head و بررسی کامل edge/property tests در جریان است |
 
 ## شواهد Legacy
 - ZIP با ۳۵ ورودی استخراج شد؛ MtListener.java، mt.js، docs/archive/legacy-web/tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest بررسی شدند.
@@ -49,6 +50,7 @@
 3. dependency proof مربوط به REPO-01 تکمیل شده است؛ گروه اجرایی بعدی DOC-03/K1 است؛ K2 فقط Heavy release preparation و L5/N4/O5 Needs-Owner.
 
 ## آخرین تغییر تحویل
+- K3 Reports: drawdown برحسب R فقط از ریسک معتبر، بیشترین باخت متوالی، شمار R معتبر و هشدار نمونه کمتر از ۳۰؛ بازه ۷ روزه بر اساس نیمه‌شب محلی و DST؛ فرمول درصد drawdown یا balance تخمین زده نمی‌شود.
 - MT5 Position Modified: parser دامنه‌ای old/new SL و TP را parse و Unspecified/Set/Remove را تفکیک می‌کند؛ چون Inbox schema هنوز این مقادیر را نگه نمی‌دارد، capture آن fail-closed رد می‌شود.
 - Planner P2: قالب‌های versioned، generator قطعی، routine constraints، preview اثر reminder، apply اتمیک، regeneration محافظه‌کارانه و custom template CRUD؛ Room v9 / Backup v6 با restore سازگار v5.
 - MT5 Market: اعلان `at market` به MARKET با قیمت null نگاشت می‌شود؛ Room v8/Migration 7→8 و Backup v4 این حالت را بدون قیمت ساختگی حفظ می‌کنند. Dealهای بدون قیمت و import ژورنال همچنان fail-closed هستند.
