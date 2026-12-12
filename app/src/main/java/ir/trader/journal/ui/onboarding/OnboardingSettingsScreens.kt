@@ -256,6 +256,37 @@ fun OnboardingScreen(
                             }
                         }
                     }
+                } else {
+                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+                        Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                            Text("پیش‌نمایش تنظیمات", style = MaterialTheme.typography.titleMedium)
+                            Text("منطقه زمانی: $timezone")
+                            Text("روتین: بیداری $wakeTime · خواب $sleepTime")
+                            Text("نماد ژورنال: $symbol")
+                            Text(stringResource(R.string.planner_trading_windows_count, runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)))
+                            Text("روزهای تمرین: \${Integer.bitCount(trainingDays)} روز در هفته")
+                            Text("بخش‌ها: " + listOfNotNull(
+                                if (planner) "برنامه‌ریزی" else null,
+                                if (sleep) "خواب و عادت‌ها" else null,
+                                if (trading) "ترید و ژورنال" else null,
+                            ).ifEmpty { listOf("بدون انتخاب؛ بعداً قابل فعال‌سازی است") }.joinToString("، "))
+                            Text(
+                                "هیچ معامله‌ای اجرا نمی‌شود و هیچ دسترسی‌ای به‌صورت خودکار درخواست نخواهد شد.",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    TextButton(
+                        onClick = { showPermissions = !showPermissions },
+                        modifier = Modifier.fillMaxWidth().testTag("onboarding_permissions_toggle"),
+                    ) { Text(if (showPermissions) "بستن مدیریت دسترسی‌ها" else "مرکز دسترسی‌های اختیاری") }
+                    if (showPermissions) {
+                        PermissionCenter()
+                        TextButton(
+                            onClick = { showPermissions = false },
+                            modifier = Modifier.fillMaxWidth().testTag("onboarding_permissions_back"),
+                        ) { Text("بازگشت به پیش‌نمایش") }
+                    }
                 }
             }
             else -> {
