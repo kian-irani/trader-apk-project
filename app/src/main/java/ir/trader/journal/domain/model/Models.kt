@@ -141,6 +141,38 @@ data class HabitLog(
 
 enum class TradeDirection { BUY, SELL }
 
+enum class TradeMistakeTag {
+    FOMO, REVENGE, EARLY_ENTRY, LATE_ENTRY, EARLY_EXIT,
+    MOVED_STOP, OVERRISK, IGNORED_SETUP, OVERTRADING, NO_PLAN,
+}
+
+data class TradeSetupRule(
+    val id: String = UUID.randomUUID().toString(),
+    val title: String,
+) {
+    init {
+        require(id.isNotBlank() && id.length <= 64)
+        require(title == title.trim() && title.isNotBlank() && title.length <= 100)
+    }
+}
+
+data class TradeSetup(
+    val id: String = UUID.randomUUID().toString(),
+    val name: String,
+    val description: String? = null,
+    val rules: List<TradeSetupRule> = emptyList(),
+    val isArchived: Boolean = false,
+    val createdAtEpochMillis: Long = System.currentTimeMillis(),
+    val updatedAtEpochMillis: Long = createdAtEpochMillis,
+) {
+    init {
+        require(id.isNotBlank() && name == name.trim() && name.isNotBlank() && name.length <= 64)
+        require(description == null || description.length <= 500)
+        require(rules.size <= 12 && rules.map { it.id }.distinct().size == rules.size)
+        require(updatedAtEpochMillis >= createdAtEpochMillis)
+    }
+}
+
 data class TradeRecord(
     val id: String = UUID.randomUUID().toString(),
     val symbol: String,
@@ -162,6 +194,13 @@ data class TradeRecord(
     val profitCurrencyCode: String? = null,
     /** Exact source MT5 account number for imported records; null for manually entered or legacy trades. */
     val mt5AccountTicket: String? = null,
+    val setupId: String? = null,
+    val setupRuleTitles: Map<String, String> = emptyMap(),
+    val setupChecklist: Map<String, Boolean> = emptyMap(),
+    val emotionBefore: Int? = null,
+    val emotionAfter: Int? = null,
+    val mistakeTags: List<String> = emptyList(),
+    val planAdherence: Boolean? = null,
 ) {
     init {
         require(id.isNotBlank() && symbol.matches(Regex("[A-Z0-9._-]{1,16}")))
@@ -174,6 +213,17 @@ data class TradeRecord(
         require(accountAlias == null || (accountAlias == accountAlias.trim() && accountAlias.isNotBlank() && accountAlias.length <= 64))
         require(profitCurrencyCode == null || runCatching { Currency.getInstance(profitCurrencyCode) }.isSuccess)
         require(mt5AccountTicket == null || mt5AccountTicket.matches(Regex("[0-9]{1,32}")))
+        require(setupId == null || (setupId.isNotBlank() && setupId.length <= 64))
+        require(setupRuleTitles.size <= 12 && setupRuleTitles.all { (id, title) ->
+            id.isNotBlank() && id.length <= 64 && title.isNotBlank() && title.length <= 100
+        })
+        require(setupChecklist.size <= 12 && setupChecklist.keys.all { it.isNotBlank() && it.length <= 64 })
+        require(emotionBefore == null || emotionBefore in 1..5)
+        require(emotionAfter == null || emotionAfter in 1..5)
+        require(mistakeTags.size <= TradeMistakeTag.entries.size)
+        require(mistakeTags.size == mistakeTags.distinct().size && mistakeTags.all { tag ->
+            TradeMistakeTag.entries.any { it.name == tag }
+        })
         require(openedAtEpochMillis > 0)
         require(closedAtEpochMillis == null || closedAtEpochMillis >= openedAtEpochMillis)
         when (direction) {

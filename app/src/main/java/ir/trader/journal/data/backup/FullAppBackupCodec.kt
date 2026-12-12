@@ -14,6 +14,7 @@ import ir.trader.journal.data.local.PlannerTaskEntity
 import ir.trader.journal.data.local.PlannerTemplateEntity
 import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
+import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
 import ir.trader.journal.data.repository.ReminderBackupSnapshot
@@ -34,7 +35,7 @@ data class FullAppBackupPayload(
  */
 object FullAppBackupCodec {
     private const val FORMAT = "life-trading-assistant-full-backup"
-    const val SCHEMA_VERSION = 6
+    const val SCHEMA_VERSION = 7
     private const val MAX_JSON_CHARS = 10_000_000
 
     fun encode(payload: FullAppBackupPayload): String {
@@ -51,6 +52,7 @@ object FullAppBackupCodec {
                 .put("habits", JSONArray().apply { room.habits.forEach { put(it.toJson()) } })
                 .put("habitLogs", JSONArray().apply { room.habitLogs.forEach { put(it.toJson()) } })
                 .put("tradeRecords", JSONArray().apply { room.tradeRecords.forEach { put(it.toJson()) } })
+                .put("tradeSetups", JSONArray().apply { room.tradeSetups.forEach { put(it.toJson()) } })
                 .put("workoutPlans", JSONArray().apply { room.workoutPlans.forEach { put(it.toJson()) } })
                 .put("workoutSessions", JSONArray().apply { room.workoutSessions.forEach { put(it.toJson()) } })
                 .put("exerciseSets", JSONArray().apply { room.exerciseSets.forEach { put(it.toJson()) } })
@@ -99,6 +101,7 @@ object FullAppBackupCodec {
             financeTransactions = room.getJSONArray("financeTransactions").decodeItems { toFinanceTransaction() },
             mt5InboxEvents = room.getJSONArray("mt5InboxEvents").decodeItems { toMt5InboxEvent() },
             plannerTemplates = (room.optJSONArray("plannerTemplates") ?: JSONArray()).decodeItems { toPlannerTemplate() },
+            tradeSetups = (room.optJSONArray("tradeSetups") ?: JSONArray()).decodeItems { toTradeSetup() },
         )
         val reminderSnapshot = ReminderBackupSnapshot(
             reminders = root.getJSONArray("reminders").decodeItems { toReminder() },
@@ -199,6 +202,10 @@ object FullAppBackupCodec {
         .putNullable("notes", notes).put("createdAtEpochMillis", createdAtEpochMillis).put("updatedAtEpochMillis", updatedAtEpochMillis)
         .putNullable("accountAlias", accountAlias).putNullable("profitCurrencyCode", profitCurrencyCode)
         .putNullable("mt5AccountTicket", mt5AccountTicket)
+        .putNullable("setupId", setupId).putNullable("setupRuleTitlesJson", setupRuleTitlesJson)
+        .putNullable("setupChecklistJson", setupChecklistJson)
+        .putNullable("emotionBefore", emotionBefore).putNullable("emotionAfter", emotionAfter)
+        .putNullable("mistakeTagsJson", mistakeTagsJson).putNullable("planAdherence", planAdherence)
 
     private fun JSONObject.toTradeRecord() = TradeRecordEntity(
         id = getString("id"), symbol = getString("symbol"), direction = getString("direction"),
@@ -208,6 +215,28 @@ object FullAppBackupCodec {
         notes = stringOrNull("notes"), createdAtEpochMillis = getLong("createdAtEpochMillis"), updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
         accountAlias = stringOrNull("accountAlias"), profitCurrencyCode = stringOrNull("profitCurrencyCode"),
         mt5AccountTicket = stringOrNull("mt5AccountTicket"),
+        setupId = stringOrNull("setupId"),
+        setupRuleTitlesJson = stringOrNull("setupRuleTitlesJson"),
+        setupChecklistJson = stringOrNull("setupChecklistJson"),
+        emotionBefore = intOrNull("emotionBefore"),
+        emotionAfter = intOrNull("emotionAfter"),
+        mistakeTagsJson = stringOrNull("mistakeTagsJson"),
+        planAdherence = if (isNull("planAdherence")) null else getBoolean("planAdherence"),
+    )
+
+    private fun TradeSetupEntity.toJson() = JSONObject()
+        .put("id", id).put("name", name).putNullable("description", description)
+        .put("rulesJson", rulesJson).put("isArchived", isArchived)
+        .put("createdAtEpochMillis", createdAtEpochMillis).put("updatedAtEpochMillis", updatedAtEpochMillis)
+
+    private fun JSONObject.toTradeSetup() = TradeSetupEntity(
+        id = getString("id"),
+        name = getString("name"),
+        description = stringOrNull("description"),
+        rulesJson = getString("rulesJson"),
+        isArchived = getBoolean("isArchived"),
+        createdAtEpochMillis = getLong("createdAtEpochMillis"),
+        updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
     )
 
     private fun WorkoutPlanEntity.toJson() = JSONObject()

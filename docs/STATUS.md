@@ -7,7 +7,7 @@
 - محصول: Native Android فارسی‌محور و Offline-first با Kotlin، Jetpack Compose، Room و DataStore.
 - WebView/HTML/JavaScript Bridge/PWA از Runtime خارج‌اند؛ asset mirror قدیمی اکنون زیر docs/archive/legacy-web است و در APK بسته‌بندی نمی‌شود.
 - Life Planner، Planner دستی، Journal، Reports، Health Connect read-only و Backup/Restore در Native وجود دارند؛ UX و پذیرش نهایی باز است.
-- Room schema فعلی v9؛ Migration 8→9 و snapshot KSP تولیدشده؛ Backup codec v6؛ هر تغییر Room نیازمند generated snapshot، migration، حفظ داده و backup/restore سازگار است.
+- Room schema فعلی v10؛ Migrationهای 8→9 و 9→10 و snapshot KSP تولیدشده؛ Backup codec v7؛ هر تغییر Room نیازمند generated snapshot، migration، حفظ داده و backup/restore سازگار است.
 - INTERNET، Analytics، cloud SDK، broker credentials و هرگونه اجرای سفارش MT5 ممنوع‌اند.
 
 ## وضعیت CI و تحویل
@@ -38,20 +38,21 @@
 - MT5 ticket parsing now separates order and deal header tickets as String values and extracts only the explicit `based on order #ticket` relationship; long values and leading zeroes are preserved. Position Modified grammar is now explicit; a position ticket remains null unless the notification itself includes one.
 - MT5: NotificationListener، دو Gate رضایت، فیلتر منبع، parser ORDER/DEAL/POSITION_MODIFIED (domain only)، Room Inbox محدود به ORDER/DEAL و import با تأیید کاربر موجودند.
 - MT5 gap: domain core برای matcher/ledger/history/preview اکنون موجود است؛ اتصال آن به identity پایدار account/server/ticket، import guard، Room/Backup و history storage باز و Blocked است؛ Position Modified و semantic price تا migration سازگار در Inbox ذخیره نمی‌شوند.
-- Planner: task، recurring item و checklist، template catalog/versioning، generator قطعی، routine constraints، preview/apply، regeneration آینده‌محور و reminder reconcile پایدار با حفاظت snooze و user edits کامل‌اند؛ Backup codec v6 با restore سازگار v5.
+- Planner: task، recurring item و checklist، template catalog/versioning، generator قطعی، routine constraints، preview/apply، regeneration آینده‌محور و reminder reconcile پایدار با حفاظت snooze و user edits کامل‌اند؛ Backup codec v7 با پشتیبانی از بازیابی نسخه‌های قدیمی.
 - Onboarding/Settings: Welcome مستقل، wizard قابل Resume، انتخاب قالب با preview واقعی generator، ذخیره template ID، تنظیمات گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in پیاده شده‌اند؛ Welcome guide اکنون از گروه General در Settings دوباره باز می‌شود؛ پاک‌سازی داده‌های Room خارج از این مسیر است.
 - Market sessions: ساعت محلی London/New York/Tokyo با IANA/DST و ساعت مستقل تهران در Trading نمایش داده می‌شود؛ ساعت کاری صرفاً تخمینی و برچسب‌خورده است؛ زمان سرور فقط از broker offset ذخیره‌شده در Settings خوانده می‌شود؛ بدون شبکه یا market data.
 - K3 Reports: integrated؛ Fast Gate روی exact PR head موفق شد؛ absolute P/L و stop-based R drawdown، longest loss streak، شمار R معتبر، هشدار ۱–۲۹، symbol/weekday breakdown و local-calendar/DST windows؛ money groups بر اساس account/currency جدا هستند.
 - Domain cores: `TradeRiskRuleEvaluator` برای daily loss/max trades/cooldown، `AppLockPolicy` برای fail-closed local lock و `PersianTextNormalizer` برای جست‌وجوی آفلاین در domain main هستند؛ DataStore/UI/biometric/search-screen wiring هنوز باز است و هیچ order action یا permission تازه‌ای اضافه نشده است.
 - K4 Backup: سقف encode/decode یکسان، رد ورودی‌های خراب بدون mutation، legacy v4 repository restore، rollback تراکنش Room و retry recovery journal در main ادغام شده‌اند؛ Fast Gate فعلی main موفق است.
+- L1-L2 Playbook/Psychology: کاتالوگ ستاپ‌های کاربرساخته و قابل‌بایگانی، snapshot قوانین هر معامله، چک‌لیست نرم، emotion قبل/بعد، mistake tags و plan-adherence در Room v10 / Backup v7 ذخیره می‌شوند؛ آمار فقط از R معتبر و داده ثبت‌شده محاسبه می‌شود؛ L3 همچنان باز است.
 - Docs sync: validator خالصِ schema/milestone/offline-first و parity اسناد/آدرس donation در Fast Gate اجرا می‌شود؛ بررسی existence مربوط به PR/SHA در Heavy باقی می‌ماند.
 - P4 UI/UX: Welcome guide از Settings دوباره باز می‌شود؛ گزارش‌های Life/Wellness در نبود داده state صریح دارند؛ archived habit history و active focus با داده موجود اشتباه نمی‌شوند؛ Backup حالت‌های busy/error دارد؛ Compose regressions در RTL/fontScale 1.8 برای Personal/Wellness/Reports/Backup/Onboarding افزوده شده‌اند. تقویم Jalali، ورودی ارقام فارسی و تاریخ گزارش‌های ترید در Planner/Personal/Reports اضافه شده‌اند؛ ذخیره‌سازی canonical Gregorian باقی مانده است؛ Heavy UI/TalkBack و Device QA همچنان بازند.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
 1. P1-B persistence همچنان Blocked است؛ علت‌های مستقل migration 7→8، migration 8→9 و decode نسخه قدیمی backup باید جداگانه تحلیل شوند؛ patch قبلی تکرار نشود.
-2. K4 و K6 در main ادغام شده‌اند؛ تبدیل Jalali/Gregorian، leap-year و month bounds، تقویم شنبه‌محور Planner و ورودی ارقام فارسی تست دارند.
-3. P4 Heavy UI/TalkBack و Galaxy A53 فقط پذیرش بازند؛ گروه بعدی L1-L2 است؛ K2 فقط Heavy release preparation و L5/N4/O5 Needs-Owner.
+2. L1-L2 در Room v10 و Backup v7 پیاده شده‌اند؛ setup checklist نرم است و emotion/mistake/plan-adherence اختیاری‌اند؛ گروه بعدی L3 statistics v2 است.
+3. K2 فقط release preparation است؛ Heavy UI/TalkBack و Galaxy A53 باز و Needs-User هستند؛ L5/N4/O5 همچنان نیازمند ADR/مالک‌اند.
 
 ## آخرین تغییر تحویل
 - MT5 Position Modified: parser دامنه‌ای old/new SL و TP را parse و Unspecified/Set/Remove را تفکیک می‌کند؛ چون Inbox schema هنوز این مقادیر را نگه نمی‌دارد، capture آن fail-closed رد می‌شود.

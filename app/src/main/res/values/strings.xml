@@ -152,4 +152,55 @@
         <item>Wed</item><item>Thu</item><item>Fri</item>
     </string-array>
 
+
+    <string name="trade_setups_title">Trade playbook</string>
+    <string name="trade_setups_description">Define your own setups and review their recorded results. Checklist completion never blocks saving a trade.</string>
+    <string name="trade_setup_add">Add setup</string>
+    <string name="trade_setups_empty">No active setup yet.</string>
+    <string name="trade_setup_rule_count">%1$d rules</string>
+    <string name="trade_setup_performance_title">Setup performance</string>
+    <string name="trade_setup_performance">%1$d closed · %2$d scored · win rate %3$s · average R %4$s</string>
+    <string name="trade_setup_performance_disclaimer">Win rate and average R include only closed trades with a valid recorded initial stop and exit. Missing values are not estimated.</string>
+    <string name="trade_setup_select_title">Setup for this trade</string>
+    <string name="trade_setup_none">No setup</string>
+    <string name="trade_setup_rules_title">Setup rules</string>
+    <string name="trade_setup_checklist_progress">Checklist: %1$d of %2$d</string>
+    <string name="trade_setup_checklist_incomplete">Some setup rules are unchecked. You can still save the trade.</string>
+    <string name="trade_setup_trade_label">Setup: %1$s</string>
+    <string name="trade_setup_archive_title">Archive setup?</string>
+    <string name="trade_setup_archive_message">“%1$s” will be hidden from new trades. Existing trade history and its setup snapshot remain.</string>
+    <string name="trade_setup_edit">Edit</string>
+    <string name="trade_setup_archive">Archive</string>
+    <string name="trade_setup_create_title">Create setup</string>
+    <string name="trade_setup_edit_title">Edit setup</string>
+    <string name="trade_setup_name">Setup name</string>
+    <string name="trade_setup_description_field">Description (optional)</string>
+    <string name="trade_setup_rules_field">Rules (one per line)</string>
+    <string name="trade_setup_rules_help">Up to 12 rules. Unchecked rules show a warning but never stop saving.</string>
+    <string name="trade_setup_invalid">Setup details are invalid.</string>
+    <string name="trade_setup_name_required">Enter a setup name.</string>
+    <string name="trade_setup_rule_limit">A setup can have at most 12 rules.</string>
+    <string name="trade_setup_rule_duplicate">Duplicate setup rules are not allowed.</string>
+    <string name="trade_setup_save">Save setup</string>
+    <string name="trade_emotion_before">Emotion before trade</string>
+    <string name="trade_emotion_after">Emotion after trade</string>
+    <string name="trade_emotion_before_value">Before: %1$d / 5</string>
+    <string name="trade_emotion_after_value">After: %1$d / 5</string>
+    <string name="trade_plan_adherence_title">Did you follow your plan?</string>
+    <string name="trade_plan_followed">Followed plan</string>
+    <string name="trade_plan_not_followed">Did not follow</string>
+    <string name="trade_optional_not_set">Not set</string>
+    <string name="trade_mistake_tags_title">Mistake tags (optional)</string>
+    <string name="trade_mistake_tags_count">Mistake tags: %1$d</string>
+    <string name="trade_mistake_fomo">FOMO</string>
+    <string name="trade_mistake_revenge">Revenge trading</string>
+    <string name="trade_mistake_early_entry">Early entry</string>
+    <string name="trade_mistake_late_entry">Late entry</string>
+    <string name="trade_mistake_early_exit">Early exit</string>
+    <string name="trade_mistake_moved_stop">Moved stop</string>
+    <string name="trade_mistake_overrisk">Excess risk</string>
+    <string name="trade_mistake_ignored_setup">Ignored setup</string>
+    <string name="trade_mistake_overtrading">Overtrading</string>
+    <string name="trade_mistake_no_plan">No plan</string>
+
 </resources>

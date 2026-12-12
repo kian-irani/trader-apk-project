@@ -15,13 +15,14 @@ import ir.trader.journal.data.local.PlannerTaskEntity
 import ir.trader.journal.data.local.PlannerTemplateEntity
 import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
+import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
 import kotlinx.coroutines.flow.first
 
 /**
- * Complete in-memory logical snapshot of all 15 Room tables.
+ * Complete in-memory logical snapshot of all 17 Room tables.
  * Portable encoding/encryption is layered on top by FullAppBackupCodec.
  */
 data class FullAppRoomSnapshot(
@@ -42,6 +43,7 @@ data class FullAppRoomSnapshot(
     val financeTransactions: List<FinanceTransactionEntity>,
     val mt5InboxEvents: List<Mt5NotificationInboxEntity>,
     val plannerTemplates: List<PlannerTemplateEntity> = emptyList(),
+    val tradeSetups: List<TradeSetupEntity> = emptyList(),
 )
 
 class FullAppRoomBackupRepository(
@@ -70,6 +72,7 @@ class FullAppRoomBackupRepository(
                 financeTransactions = database.financeTransactionDao().observeAll().first(),
                 mt5InboxEvents = database.mt5NotificationInboxDao().observeRecent(500).first(),
                 plannerTemplates = database.plannerTemplateDao().observeAll().first(),
+                tradeSetups = database.tradeSetupDao().observeAll().first(),
             ).also(::validateSnapshot)
         }
 
@@ -85,10 +88,12 @@ class FullAppRoomBackupRepository(
             val workout = database.workoutDao()
             val inbox = database.mt5NotificationInboxDao()
             val templates = database.plannerTemplateDao()
+            val tradeSetups = database.tradeSetupDao()
 
             // Delete children before parents to preserve foreign-key constraints.
             inbox.clearAll()
             templates.clearAll()
+            tradeSetups.clearAll()
             database.financeTransactionDao().clearAll()
             database.calendarEventDao().clearAll()
             database.focusSessionDao().clearAll()
@@ -123,6 +128,7 @@ class FullAppRoomBackupRepository(
                 check(inbox.insertIfNew(event) != -1L) { "Duplicate MT5 inbox event in backup" }
             }
             snapshot.plannerTemplates.forEach { templates.upsert(it) }
+            snapshot.tradeSetups.forEach { tradeSetups.upsert(it) }
         }
     }
 
@@ -138,6 +144,7 @@ class FullAppRoomBackupRepository(
         unique("sleep records", snapshot.sleepRecords.map { it.id })
         unique("habits", snapshot.habits.map { it.id })
         unique("trade records", snapshot.tradeRecords.map { it.id })
+        unique("trade setups", snapshot.tradeSetups.map { it.id })
         unique("workout plans", snapshot.workoutPlans.map { it.id })
         unique("workout sessions", snapshot.workoutSessions.map { it.id })
         unique("exercise sets", snapshot.exerciseSets.map { it.id })

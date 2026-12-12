@@ -17,7 +17,6 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
-      - run: python3 scripts/validate-room-schemas.py
       - run: python3 scripts/validate-native-safety.py
       - run: python3 scripts/validate-native-runtime.py
       - run: python3 scripts/validate-native-quality.py
@@ -35,6 +34,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Run fast unit/safety tests and assemble Debug APK
         run: ./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug --stacktrace
+      - name: Validate generated Room schema snapshots
+        run: python3 scripts/validate-room-schemas.py
       - name: Upload generated Room schema snapshots
         if: always()
         uses: actions/upload-artifact@v4

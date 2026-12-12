@@ -152,4 +152,55 @@
         <item>چهارشنبه</item><item>پنجشنبه</item><item>جمعه</item>
     </string-array>
 
+
+    <string name="trade_setups_title">پلِی‌بوک معاملات</string>
+    <string name="trade_setups_description">ستاپ‌های خودت را تعریف کن و نتیجه‌های ثبت‌شده را بررسی کن. کامل‌بودن چک‌لیست مانع ذخیره معامله نمی‌شود.</string>
+    <string name="trade_setup_add">افزودن ستاپ</string>
+    <string name="trade_setups_empty">هنوز ستاپ فعالی تعریف نشده است.</string>
+    <string name="trade_setup_rule_count">%1$d قانون</string>
+    <string name="trade_setup_performance_title">عملکرد ستاپ‌ها</string>
+    <string name="trade_setup_performance">%1$d بسته‌شده · %2$d دارای R معتبر · نرخ برد %3$s · میانگین R برابر %4$s</string>
+    <string name="trade_setup_performance_disclaimer">نرخ برد و میانگین R فقط از معاملات بسته‌شده با حد ضرر اولیه و خروج معتبر ثبت‌شده محاسبه می‌شوند؛ مقدار ناموجود تخمین زده نمی‌شود.</string>
+    <string name="trade_setup_select_title">ستاپ این معامله</string>
+    <string name="trade_setup_none">بدون ستاپ</string>
+    <string name="trade_setup_rules_title">قوانین ستاپ</string>
+    <string name="trade_setup_checklist_progress">چک‌لیست: %1$d از %2$d</string>
+    <string name="trade_setup_checklist_incomplete">بعضی قوانین ستاپ تیک نخورده‌اند؛ همچنان می‌توانی معامله را ذخیره کنی.</string>
+    <string name="trade_setup_trade_label">ستاپ: %1$s</string>
+    <string name="trade_setup_archive_title">بایگانی ستاپ؟</string>
+    <string name="trade_setup_archive_message">«%1$s» از انتخاب معاملات جدید پنهان می‌شود؛ تاریخچه معاملات قبلی و snapshot قوانین آن‌ها حفظ می‌شود.</string>
+    <string name="trade_setup_edit">ویرایش</string>
+    <string name="trade_setup_archive">بایگانی</string>
+    <string name="trade_setup_create_title">ساخت ستاپ</string>
+    <string name="trade_setup_edit_title">ویرایش ستاپ</string>
+    <string name="trade_setup_name">نام ستاپ</string>
+    <string name="trade_setup_description_field">توضیحات (اختیاری)</string>
+    <string name="trade_setup_rules_field">قوانین (هر مورد در یک خط)</string>
+    <string name="trade_setup_rules_help">حداکثر ۱۲ قانون. قانون تیک‌نخورده هشدار می‌دهد، اما ذخیره معامله را متوقف نمی‌کند.</string>
+    <string name="trade_setup_invalid">اطلاعات ستاپ معتبر نیست.</string>
+    <string name="trade_setup_name_required">نام ستاپ را وارد کنید.</string>
+    <string name="trade_setup_rule_limit">هر ستاپ حداکثر می‌تواند ۱۲ قانون داشته باشد.</string>
+    <string name="trade_setup_rule_duplicate">قوانین تکراری مجاز نیستند.</string>
+    <string name="trade_setup_save">ذخیره ستاپ</string>
+    <string name="trade_emotion_before">احساس قبل از معامله</string>
+    <string name="trade_emotion_after">احساس بعد از معامله</string>
+    <string name="trade_emotion_before_value">قبل: %1$d از ۵</string>
+    <string name="trade_emotion_after_value">بعد: %1$d از ۵</string>
+    <string name="trade_plan_adherence_title">طبق پلن عمل کردی؟</string>
+    <string name="trade_plan_followed">طبق پلن</string>
+    <string name="trade_plan_not_followed">خارج از پلن</string>
+    <string name="trade_optional_not_set">ثبت نشده</string>
+    <string name="trade_mistake_tags_title">برچسب اشتباه‌ها (اختیاری)</string>
+    <string name="trade_mistake_tags_count">تعداد برچسب اشتباه: %1$d</string>
+    <string name="trade_mistake_fomo">ورود از ترس جاماندن</string>
+    <string name="trade_mistake_revenge">معامله انتقامی</string>
+    <string name="trade_mistake_early_entry">ورود زودهنگام</string>
+    <string name="trade_mistake_late_entry">ورود دیرهنگام</string>
+    <string name="trade_mistake_early_exit">خروج زودهنگام</string>
+    <string name="trade_mistake_moved_stop">جابجایی حد ضرر</string>
+    <string name="trade_mistake_overrisk">ریسک بیش‌ازحد</string>
+    <string name="trade_mistake_ignored_setup">نادیده‌گرفتن ستاپ</string>
+    <string name="trade_mistake_overtrading">معامله بیش‌ازحد</string>
+    <string name="trade_mistake_no_plan">بدون پلن</string>
+
 </resources>

@@ -44,11 +44,16 @@ import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
 import ir.trader.journal.domain.trading.filterMt5CloseCandidates
 import ir.trader.journal.domain.model.TradeDirection
+import ir.trader.journal.domain.model.TradeMistakeTag
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.model.TradeSetup
+import ir.trader.journal.domain.model.TradeSetupRule
+import ir.trader.journal.domain.calendar.PersianDigits
 import ir.trader.journal.domain.trading.TradeChecklist
 import ir.trader.journal.domain.trading.TradeNotesCodec
 import ir.trader.journal.domain.trading.TradeRiskCalculator
 import ir.trader.journal.domain.trading.TradeAnalytics
+import ir.trader.journal.domain.trading.TradeSetupAnalytics
 import androidx.compose.runtime.produceState
 import kotlinx.coroutines.delay
 import java.time.Instant
@@ -92,6 +97,9 @@ fun TradingScreen(
     onDismissMt5CaptureWarning: () -> Unit = {},
     showSessionClock: Boolean = false,
     brokerUtcOffsetHours: Int? = null,
+    setups: List<TradeSetup> = emptyList(),
+    onSaveSetup: (TradeSetup) -> Unit = {},
+    onArchiveSetup: (String) -> Unit = {},
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
     var showEditor by remember { mutableStateOf(false) }
@@ -100,6 +108,11 @@ fun TradingScreen(
     var importOpenTarget by remember { mutableStateOf<Mt5PendingNotification?>(null) }
     var importCloseTarget by remember { mutableStateOf<Mt5PendingNotification?>(null) }
     var showClearHistoryConfirmation by remember { mutableStateOf(false) }
+    var setupEditorVisible by remember { mutableStateOf(false) }
+    var editingSetup by remember { mutableStateOf<TradeSetup?>(null) }
+    var archiveSetupTarget by remember { mutableStateOf<TradeSetup?>(null) }
+    val activeSetups = setups.filterNot { it.isArchived }
+    val setupSummaries = TradeSetupAnalytics.summarize(trades, setups)
     val closed = trades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
     val closedGroups = TradeAnalytics.groupByAccountAndCurrency(closed)
 
@@ -173,6 +186,73 @@ fun TradingScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+        }
+
+        Card {
+            Column(
+                Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+            ) {
+                Text(stringResource(R.string.trade_setups_title), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.trade_setups_description), style = MaterialTheme.typography.bodySmall)
+                Button(
+                    onClick = { editingSetup = null; setupEditorVisible = true },
+                    modifier = Modifier.fillMaxWidth().testTag("trade_setup_add"),
+                ) { Text(stringResource(R.string.trade_setup_add)) }
+                if (activeSetups.isEmpty()) {
+                    Text(stringResource(R.string.trade_setups_empty), style = MaterialTheme.typography.bodySmall)
+                } else {
+                    activeSetups.forEach { setup ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text(setup.name, style = MaterialTheme.typography.titleSmall)
+                                Text(
+                                    stringResource(R.string.trade_setup_rule_count, setup.rules.size),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            TextButton(
+                                onClick = { editingSetup = setup; setupEditorVisible = true },
+                                modifier = Modifier.testTag("trade_setup_edit_${setup.id}"),
+                            ) { Text(stringResource(R.string.trade_setup_edit)) }
+                            TextButton(
+                                onClick = { archiveSetupTarget = setup },
+                                modifier = Modifier.testTag("trade_setup_archive_${setup.id}"),
+                            ) { Text(stringResource(R.string.trade_setup_archive)) }
+                        }
+                    }
+                }
+                val measuredSummaries = setupSummaries.filter { it.closedTradeCount > 0 }
+                if (measuredSummaries.isNotEmpty()) {
+                    Text(stringResource(R.string.trade_setup_performance_title), style = MaterialTheme.typography.titleSmall)
+                    measuredSummaries.forEach { summary ->
+                        Column(Modifier.fillMaxWidth().testTag("trade_setup_summary_${summary.setupId}")) {
+                            Text(summary.setupName, style = MaterialTheme.typography.labelLarge)
+                            Text(
+                                stringResource(
+                                    R.string.trade_setup_performance,
+                                    summary.closedTradeCount,
+                                    summary.scoredTradeCount,
+                                    summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—",
+                                    summary.averageRealizedR?.let(::formatTradeRatio) ?: "—",
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    Text(
+                        stringResource(R.string.trade_setup_performance_disclaimer),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
         Card {
@@ -277,6 +357,33 @@ fun TradingScreen(
                         Text("${trade.symbol} • ${if (trade.direction == TradeDirection.BUY) "خرید" else "فروش"}",
                             style = MaterialTheme.typography.titleMedium)
                         trade.accountAlias?.let { Text("حساب: $it", style = MaterialTheme.typography.bodySmall) }
+                        setups.firstOrNull { it.id == trade.setupId }?.let { setup ->
+                            Text(stringResource(R.string.trade_setup_trade_label, setup.name), style = MaterialTheme.typography.bodySmall)
+                            val ruleCount = trade.setupRuleTitles.size
+                            val completedRules = trade.setupChecklist.values.count { it }
+                            Text(
+                                stringResource(R.string.trade_setup_checklist_progress, completedRules, ruleCount),
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                            if (setup.rules.isNotEmpty() && completedRules < setup.rules.size) {
+                                Text(
+                                    stringResource(R.string.trade_setup_checklist_incomplete),
+                                    color = MaterialTheme.colorScheme.error,
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                        }
+                        trade.emotionBefore?.let { Text(stringResource(R.string.trade_emotion_before_value, it), style = MaterialTheme.typography.bodySmall) }
+                        trade.emotionAfter?.let { Text(stringResource(R.string.trade_emotion_after_value, it), style = MaterialTheme.typography.bodySmall) }
+                        trade.planAdherence?.let { adhered ->
+                            Text(stringResource(if (adhered) R.string.trade_plan_followed else R.string.trade_plan_not_followed), style = MaterialTheme.typography.bodySmall)
+                        }
+                        if (trade.mistakeTags.isNotEmpty()) {
+                            Text(
+                                stringResource(R.string.trade_mistake_tags_count, trade.mistakeTags.size),
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
                         Text("ورود: ${formatTradePrice(trade.entryPrice)}  |  حد ضرر: ${trade.stopLoss?.let(::formatTradePrice) ?: "—"}  |  هدف: ${trade.takeProfit?.let(::formatTradePrice) ?: "—"}")
                         Text("ریسک قیمتی: ${metrics.stopDistance?.let { formatTradePrice(it) } ?: "نامشخص"}  |  نسبت سود به ریسک: ${metrics.rewardToRisk?.let { formatTradeRatio(it) } ?: "—"}")
                         if (trade.exitPrice != null) Text("خروج: ${formatTradePrice(trade.exitPrice)}  |  نتیجه: ${trade.profitLoss?.let(::formatTradePrice) ?: "ثبت نشده"} ${trade.profitCurrencyCode ?: "ارز نامشخص"}  |  R: ${metrics.realizedR?.let(::formatTradeRatio) ?: "—"}")
@@ -411,8 +518,37 @@ fun TradingScreen(
         TradeEditorDialog(
             initial = editing,
             defaultSymbol = primarySymbol,
+            setups = setups,
             onDismiss = { showEditor = false },
             onSave = { onSaveTrade(it); showEditor = false },
+        )
+    }
+    if (setupEditorVisible) {
+        TradeSetupEditorDialog(
+            initial = editingSetup,
+            onDismiss = { setupEditorVisible = false },
+            onSave = { setup ->
+                onSaveSetup(setup)
+                setupEditorVisible = false
+                editingSetup = null
+            },
+        )
+    }
+    archiveSetupTarget?.let { setup ->
+        AlertDialog(
+            onDismissRequest = { archiveSetupTarget = null },
+            title = { Text(stringResource(R.string.trade_setup_archive_title)) },
+            text = { Text(stringResource(R.string.trade_setup_archive_message, setup.name)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onArchiveSetup(setup.id)
+                        archiveSetupTarget = null
+                    },
+                    modifier = Modifier.testTag("trade_setup_confirm_archive"),
+                ) { Text(stringResource(R.string.trade_setup_archive)) }
+            },
+            dismissButton = { TextButton(onClick = { archiveSetupTarget = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
     deleteTarget?.let { trade ->
@@ -504,6 +640,7 @@ private fun Mt5InboxEditDialog(
 private fun TradeEditorDialog(
     initial: TradeRecord?,
     defaultSymbol: String,
+    setups: List<TradeSetup>,
     onDismiss: () -> Unit,
     onSave: (TradeRecord) -> Unit,
 ) {
@@ -520,6 +657,14 @@ private fun TradeEditorDialog(
     val decoded = remember(initial) { TradeNotesCodec.decode(initial?.notes) }
     var notes by remember(initial) { mutableStateOf(decoded.first) }
     var checklist by remember(initial) { mutableStateOf(decoded.second) }
+    var selectedSetupId by remember(initial) { mutableStateOf(initial?.setupId?.takeIf { id -> setups.any { it.id == id } }) }
+    var setupChecklist by remember(initial) { mutableStateOf(initial?.setupChecklist.orEmpty()) }
+    var emotionBefore by remember(initial) { mutableStateOf(initial?.emotionBefore) }
+    var emotionAfter by remember(initial) { mutableStateOf(initial?.emotionAfter) }
+    var selectedMistakeTags by remember(initial) { mutableStateOf(initial?.mistakeTags?.toSet().orEmpty()) }
+    var planAdherence by remember(initial) { mutableStateOf(initial?.planAdherence) }
+    val selectedSetup = setups.firstOrNull { it.id == selectedSetupId }
+    val selectableSetups = setups.filter { !it.isArchived || it.id == initial?.setupId }
     var error by remember { mutableStateOf<String?>(null) }
     val buyStopLossError = stringResource(R.string.trade_validation_buy_stop_loss)
     val buyTakeProfitError = stringResource(R.string.trade_validation_buy_take_profit)
@@ -561,6 +706,103 @@ private fun TradeEditorDialog(
                     textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr),
                     modifier = Modifier.fillMaxWidth().testTag("trade_profit_currency"),
                 )
+
+                Text(stringResource(R.string.trade_setup_select_title), style = MaterialTheme.typography.titleSmall)
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                    FilterChip(
+                        selected = selectedSetupId == null,
+                        onClick = { selectedSetupId = null; setupChecklist = emptyMap() },
+                        label = { Text(stringResource(R.string.trade_setup_none)) },
+                        modifier = Modifier.testTag("trade_setup_select_none"),
+                    )
+                    selectableSetups.forEach { setup ->
+                        FilterChip(
+                            selected = selectedSetupId == setup.id,
+                            onClick = {
+                                selectedSetupId = setup.id
+                                setupChecklist = setup.rules.associate { rule ->
+                                    rule.id to (setupChecklist[rule.id] ?: false)
+                                }
+                            },
+                            label = { Text(setup.name) },
+                            modifier = Modifier.testTag("trade_setup_select_${setup.id}"),
+                        )
+                    }
+                }
+                if (selectedSetup != null) {
+                    Text(stringResource(R.string.trade_setup_rules_title), style = MaterialTheme.typography.labelLarge)
+                    selectedSetup.rules.forEach { rule ->
+                        ChecklistRow(
+                            rule.title,
+                            setupChecklist[rule.id] == true,
+                            Modifier.testTag("trade_setup_rule_${rule.id}"),
+                        ) { checked ->
+                            setupChecklist = setupChecklist + (rule.id to checked)
+                        }
+                    }
+                    if (selectedSetup.rules.isNotEmpty() && selectedSetup.rules.any { setupChecklist[it.id] != true }) {
+                        Text(
+                            stringResource(R.string.trade_setup_checklist_incomplete),
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.testTag("trade_setup_soft_warning"),
+                        )
+                    }
+                }
+                EmotionRatingRow(
+                    title = stringResource(R.string.trade_emotion_before),
+                    selected = emotionBefore,
+                    testTag = "trade_emotion_before",
+                    onSelected = { emotionBefore = it },
+                )
+                EmotionRatingRow(
+                    title = stringResource(R.string.trade_emotion_after),
+                    selected = emotionAfter,
+                    testTag = "trade_emotion_after",
+                    onSelected = { emotionAfter = it },
+                )
+                Text(stringResource(R.string.trade_plan_adherence_title), style = MaterialTheme.typography.labelLarge)
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                    FilterChip(
+                        selected = planAdherence == null,
+                        onClick = { planAdherence = null },
+                        label = { Text(stringResource(R.string.trade_optional_not_set)) },
+                        modifier = Modifier.testTag("trade_plan_adherence_unknown"),
+                    )
+                    FilterChip(
+                        selected = planAdherence == true,
+                        onClick = { planAdherence = true },
+                        label = { Text(stringResource(R.string.trade_plan_followed)) },
+                        modifier = Modifier.testTag("trade_plan_adherence_yes"),
+                    )
+                    FilterChip(
+                        selected = planAdherence == false,
+                        onClick = { planAdherence = false },
+                        label = { Text(stringResource(R.string.trade_plan_not_followed)) },
+                        modifier = Modifier.testTag("trade_plan_adherence_no"),
+                    )
+                }
+                Text(stringResource(R.string.trade_mistake_tags_title), style = MaterialTheme.typography.labelLarge)
+                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                    TradeMistakeTag.values().chunked(2).forEach { rowTags ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                            rowTags.forEach { tag ->
+                                FilterChip(
+                                    selected = tag.name in selectedMistakeTags,
+                                    onClick = {
+                                        selectedMistakeTags = if (tag.name in selectedMistakeTags) {
+                                            selectedMistakeTags - tag.name
+                                        } else {
+                                            selectedMistakeTags + tag.name
+                                        }
+                                    },
+                                    label = { Text(stringResource(mistakeTagResource(tag.name))) },
+                                    modifier = Modifier.testTag("trade_mistake_${tag.name}"),
+                                )
+                            }
+                        }
+                    }
+                }
                 Text("چک‌لیست پیش از ورود", style = MaterialTheme.typography.titleSmall)
                 ChecklistRow("زمان مجاز سشن", checklist.sessionTime) { checklist = checklist.copy(sessionTime = it) }
                 ChecklistRow("سطح کلیدی", checklist.keyLevel) { checklist = checklist.copy(keyLevel = it) }
@@ -604,6 +846,13 @@ private fun TradeEditorDialog(
                         profitLoss = result, notes = encodedNotes,
                         accountAlias = normalizedAlias, profitCurrencyCode = normalizedCurrency,
                         mt5AccountTicket = initial?.mt5AccountTicket,
+                        setupId = selectedSetupId,
+                        setupRuleTitles = selectedSetup?.rules?.associate { it.id to it.title }.orEmpty(),
+                        setupChecklist = setupChecklist,
+                        emotionBefore = emotionBefore,
+                        emotionAfter = emotionAfter,
+                        mistakeTags = selectedMistakeTags.toList().sorted(),
+                        planAdherence = planAdherence,
                         createdAtEpochMillis = initial?.createdAtEpochMillis ?: System.currentTimeMillis(),
                         updatedAtEpochMillis = System.currentTimeMillis(),
                     ))
@@ -623,8 +872,132 @@ private fun TradeEditorDialog(
 }
 
 @Composable
-private fun ChecklistRow(label: String, checked: Boolean, onChecked: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+private fun TradeSetupEditorDialog(
+    initial: TradeSetup?,
+    onDismiss: () -> Unit,
+    onSave: (TradeSetup) -> Unit,
+) {
+    var name by remember(initial) { mutableStateOf(initial?.name.orEmpty()) }
+    var description by remember(initial) { mutableStateOf(initial?.description.orEmpty()) }
+    var rulesText by remember(initial) { mutableStateOf(initial?.rules?.joinToString("\n") { it.title }.orEmpty()) }
+    var error by remember(initial) { mutableStateOf<String?>(null) }
+    val invalidSetupMessage = stringResource(R.string.trade_setup_invalid)
+    val setupNameRequiredMessage = stringResource(R.string.trade_setup_name_required)
+    val setupRuleLimitMessage = stringResource(R.string.trade_setup_rule_limit)
+    val setupRuleDuplicateMessage = stringResource(R.string.trade_setup_rule_duplicate)
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(if (initial == null) R.string.trade_setup_create_title else R.string.trade_setup_edit_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                OutlinedTextField(
+                    name,
+                    { name = it.take(64); error = null },
+                    label = { Text(stringResource(R.string.trade_setup_name)) },
+                    singleLine = true,
+                    modifier = Modifier.testTag("trade_setup_name"),
+                )
+                OutlinedTextField(
+                    description,
+                    { description = it.take(500); error = null },
+                    label = { Text(stringResource(R.string.trade_setup_description_field)) },
+                    minLines = 2,
+                )
+                OutlinedTextField(
+                    rulesText,
+                    { rulesText = it; error = null },
+                    label = { Text(stringResource(R.string.trade_setup_rules_field)) },
+                    supportingText = { Text(stringResource(R.string.trade_setup_rules_help)) },
+                    minLines = 4,
+                    modifier = Modifier.testTag("trade_setup_rules"),
+                )
+                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    try {
+                        val normalizedName = name.trim()
+                        val rules = rulesText.lines().map(String::trim).filter(String::isNotEmpty)
+                        require(normalizedName.isNotBlank()) { setupNameRequiredMessage }
+                        require(rules.size <= 12) { setupRuleLimitMessage }
+                        require(rules.distinct().size == rules.size) { setupRuleDuplicateMessage }
+                        val oldRules = initial?.rules.orEmpty()
+                        val now = System.currentTimeMillis()
+                        onSave(
+                            TradeSetup(
+                                id = initial?.id ?: java.util.UUID.randomUUID().toString(),
+                                name = normalizedName,
+                                description = description.trim().ifBlank { null },
+                                rules = rules.mapIndexed { index, title ->
+                                    oldRules.getOrNull(index)?.copy(title = title) ?: TradeSetupRule(title = title)
+                                },
+                                isArchived = false,
+                                createdAtEpochMillis = initial?.createdAtEpochMillis ?: now,
+                                updatedAtEpochMillis = maxOf(now, initial?.createdAtEpochMillis ?: now),
+                            ),
+                        )
+                    } catch (failure: IllegalArgumentException) {
+                        error = failure.message ?: invalidSetupMessage
+                    }
+                },
+                modifier = Modifier.testTag("trade_setup_save"),
+            ) { Text(stringResource(R.string.trade_setup_save)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+@Composable
+private fun EmotionRatingRow(
+    title: String,
+    selected: Int?,
+    testTag: String,
+    onSelected: (Int?) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+        Text(title, style = MaterialTheme.typography.labelLarge)
+        Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+            FilterChip(
+                selected = selected == null,
+                onClick = { onSelected(null) },
+                label = { Text(stringResource(R.string.trade_optional_not_set)) },
+                modifier = Modifier.testTag("${testTag}_none"),
+            )
+            (1..5).forEach { rating ->
+                FilterChip(
+                    selected = selected == rating,
+                    onClick = { onSelected(rating) },
+                    label = { Text(PersianDigits.toPersian(rating.toString())) },
+                    modifier = Modifier.testTag("${testTag}_$rating"),
+                )
+            }
+        }
+    }
+}
+
+private fun mistakeTagResource(tag: String): Int = when (tag) {
+    TradeMistakeTag.FOMO.name -> R.string.trade_mistake_fomo
+    TradeMistakeTag.REVENGE.name -> R.string.trade_mistake_revenge
+    TradeMistakeTag.EARLY_ENTRY.name -> R.string.trade_mistake_early_entry
+    TradeMistakeTag.LATE_ENTRY.name -> R.string.trade_mistake_late_entry
+    TradeMistakeTag.EARLY_EXIT.name -> R.string.trade_mistake_early_exit
+    TradeMistakeTag.MOVED_STOP.name -> R.string.trade_mistake_moved_stop
+    TradeMistakeTag.OVERRISK.name -> R.string.trade_mistake_overrisk
+    TradeMistakeTag.IGNORED_SETUP.name -> R.string.trade_mistake_ignored_setup
+    TradeMistakeTag.OVERTRADING.name -> R.string.trade_mistake_overtrading
+    else -> R.string.trade_mistake_no_plan
+}
+
+@Composable
+private fun ChecklistRow(
+    label: String,
+    checked: Boolean,
+    modifier: Modifier = Modifier,
+    onChecked: (Boolean) -> Unit,
+) {
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
         Checkbox(checked = checked, onCheckedChange = onChecked)
         Text(label, modifier = Modifier.padding(top = TraderSpacing.md), style = MaterialTheme.typography.bodyMedium)
     }

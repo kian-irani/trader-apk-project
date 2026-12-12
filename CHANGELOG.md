@@ -1,3 +1,9 @@
+## Unreleased — trade playbook and psychology journal
+
+- Add user-defined, locally stored trade setups with up to 12 editable rules, soft per-trade checklist, setup archiving and per-setup win-rate / average realized-R summaries from closed trades with a valid recorded initial stop only.
+- Add optional emotion-before/after ratings, bounded mistake tags and plan-adherence metadata. Legacy and imported MT5 trades retain nullable defaults; incomplete checklist entries never block manual trade saving.
+- Add Room migration 9→10 and KSP schema snapshot; upgrade encrypted full-app backup codec to v7 while retaining v6/v5 decode compatibility and preserving setup metadata through backup/restore.
+
 ## Unreleased — Jalali calendar and Persian date input
 
 - Add pure Jalali/Gregorian conversion with Nowruz, leap-year, month-length and supported-range tests; canonical stored dates remain Gregorian.

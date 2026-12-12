@@ -53,6 +53,7 @@ import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.domain.model.CalendarEvent
 import ir.trader.journal.domain.model.FinanceTransaction
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.model.TradeSetup
 import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.ui.onboarding.OnboardingScreen
@@ -183,6 +184,8 @@ fun AppNavigation(container: TraderAppContainer) {
     val transactions by financeFlow.collectAsState(initial = null as List<FinanceTransaction>?)
     val tradesFlow = remember(container) { container.tradeRepository.observeTrades() }
     val trades by tradesFlow.collectAsState(initial = null as List<TradeRecord>?)
+    val tradeSetupsFlow = remember(container) { container.tradeSetupRepository.observeSetups(includeArchived = true) }
+    val tradeSetups by tradeSetupsFlow.collectAsState(initial = emptyList<TradeSetup>())
     val mt5PendingFlow = remember(container) { container.mt5NotificationInboxRepository.observePending() }
     val mt5Pending by mt5PendingFlow.collectAsState(initial = emptyList())
     val mt5RecentFlow = remember(container) { container.mt5NotificationInboxRepository.observeRecent(100) }
@@ -408,6 +411,9 @@ fun AppNavigation(container: TraderAppContainer) {
             composable(AppDestination.TRADING.route) {
                 TradingScreen(
                     trades = trades.orEmpty(),
+                    setups = tradeSetups,
+                    onSaveSetup = { setup -> scope.launch { container.tradeSetupRepository.saveSetup(setup) } },
+                    onArchiveSetup = { setupId -> scope.launch { container.tradeSetupRepository.archiveSetup(setupId) } },
                     pendingNotifications = mt5Pending,
                     recentReviewedNotifications = mt5Recent.filter { it.reviewed },
                     mt5CaptureWarning = mt5CaptureWarning,

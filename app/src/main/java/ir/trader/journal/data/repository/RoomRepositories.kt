@@ -175,11 +175,164 @@ class RoomHabitRepository(private val dao: HabitDao) : HabitRepository {
 }
 
 class RoomTradeRepository(private val dao: TradeRecordDao) : TradeRepository {
-    override fun observeTrades(): Flow<List<TradeRecord>> = dao.observeAll().map { rows -> rows.map {
-        TradeRecord(it.id, it.symbol, TradeDirection.valueOf(it.direction), it.entryPrice, it.stopLoss, it.takeProfit, it.exitPrice, it.volume, it.openedAtEpochMillis, it.closedAtEpochMillis, it.profitLoss, it.notes, it.createdAtEpochMillis, it.updatedAtEpochMillis, it.accountAlias, it.profitCurrencyCode, it.mt5AccountTicket)
-    } }
-    override suspend fun saveTrade(trade: TradeRecord) {
-        dao.upsert(TradeRecordEntity(trade.id, trade.symbol, trade.direction.name, trade.entryPrice, trade.stopLoss, trade.takeProfit, trade.exitPrice, trade.volume, trade.openedAtEpochMillis, trade.closedAtEpochMillis, trade.profitLoss, trade.notes, trade.createdAtEpochMillis, trade.updatedAtEpochMillis, trade.accountAlias, trade.profitCurrencyCode, trade.mt5AccountTicket))
+    override fun observeTrades(): Flow<List<TradeRecord>> = dao.observeAll().map { rows ->
+        rows.map { row ->
+            TradeRecord(
+                id = row.id,
+                symbol = row.symbol,
+                direction = TradeDirection.valueOf(row.direction),
+                entryPrice = row.entryPrice,
+                stopLoss = row.stopLoss,
+                takeProfit = row.takeProfit,
+                exitPrice = row.exitPrice,
+                volume = row.volume,
+                openedAtEpochMillis = row.openedAtEpochMillis,
+                closedAtEpochMillis = row.closedAtEpochMillis,
+                profitLoss = row.profitLoss,
+                notes = row.notes,
+                createdAtEpochMillis = row.createdAtEpochMillis,
+                updatedAtEpochMillis = row.updatedAtEpochMillis,
+                accountAlias = row.accountAlias,
+                profitCurrencyCode = row.profitCurrencyCode,
+                mt5AccountTicket = row.mt5AccountTicket,
+                setupId = row.setupId,
+                setupRuleTitles = row.setupRuleTitlesJson.toSetupRuleTitles(),
+                setupChecklist = row.setupChecklistJson.toSetupChecklist(),
+                emotionBefore = row.emotionBefore,
+                emotionAfter = row.emotionAfter,
+                mistakeTags = row.mistakeTagsJson.toMistakeTags(),
+                planAdherence = row.planAdherence,
+            )
+        }
     }
-    override suspend fun deleteTrade(tradeId: String) { require(tradeId.isNotBlank()); dao.delete(tradeId) }
+
+    override suspend fun saveTrade(trade: TradeRecord) {
+        dao.upsert(
+            TradeRecordEntity(
+                id = trade.id,
+                symbol = trade.symbol,
+                direction = trade.direction.name,
+                entryPrice = trade.entryPrice,
+                stopLoss = trade.stopLoss,
+                takeProfit = trade.takeProfit,
+                exitPrice = trade.exitPrice,
+                volume = trade.volume,
+                openedAtEpochMillis = trade.openedAtEpochMillis,
+                closedAtEpochMillis = trade.closedAtEpochMillis,
+                profitLoss = trade.profitLoss,
+                notes = trade.notes,
+                createdAtEpochMillis = trade.createdAtEpochMillis,
+                updatedAtEpochMillis = trade.updatedAtEpochMillis,
+                accountAlias = trade.accountAlias,
+                profitCurrencyCode = trade.profitCurrencyCode,
+                mt5AccountTicket = trade.mt5AccountTicket,
+                setupId = trade.setupId,
+                setupRuleTitlesJson = trade.setupRuleTitles.takeIf { it.isNotEmpty() }?.toSetupRuleTitlesJson(),
+                setupChecklistJson = trade.setupChecklist.takeIf { it.isNotEmpty() }?.toSetupChecklistJson(),
+                emotionBefore = trade.emotionBefore,
+                emotionAfter = trade.emotionAfter,
+                mistakeTagsJson = trade.mistakeTags.takeIf { it.isNotEmpty() }?.toMistakeTagsJson(),
+                planAdherence = trade.planAdherence,
+            ),
+        )
+    }
+
+    override suspend fun deleteTrade(tradeId: String) {
+        require(tradeId.isNotBlank())
+        dao.delete(tradeId)
+    }
+}
+
+class RoomTradeSetupRepository(
+    private val dao: TradeSetupDao,
+) : TradeSetupRepository {
+    override fun observeSetups(includeArchived: Boolean): Flow<List<TradeSetup>> =
+        dao.observeAll().map { rows ->
+            rows.filter { includeArchived || !it.isArchived }.map { row ->
+                TradeSetup(
+                    id = row.id,
+                    name = row.name,
+                    description = row.description,
+                    rules = row.rulesJson.toTradeSetupRules(),
+                    isArchived = row.isArchived,
+                    createdAtEpochMillis = row.createdAtEpochMillis,
+                    updatedAtEpochMillis = row.updatedAtEpochMillis,
+                )
+            }
+        }
+
+    override suspend fun saveSetup(setup: TradeSetup) {
+        dao.upsert(
+            TradeSetupEntity(
+                id = setup.id,
+                name = setup.name,
+                description = setup.description,
+                rulesJson = setup.rules.toTradeSetupRulesJson(),
+                isArchived = setup.isArchived,
+                createdAtEpochMillis = setup.createdAtEpochMillis,
+                updatedAtEpochMillis = setup.updatedAtEpochMillis,
+            ),
+        )
+    }
+
+    override suspend fun archiveSetup(setupId: String) {
+        require(setupId.isNotBlank())
+        dao.archive(setupId, System.currentTimeMillis())
+    }
+}
+
+private fun List<TradeSetupRule>.toTradeSetupRulesJson(): String = JSONArray().apply {
+    forEach { rule ->
+        put(JSONObject().put("id", rule.id).put("title", rule.title))
+    }
+}.toString()
+
+private fun String.toTradeSetupRules(): List<TradeSetupRule> {
+    val json = JSONArray(this)
+    return buildList {
+        for (index in 0 until json.length()) {
+            val item = json.getJSONObject(index)
+            add(TradeSetupRule(id = item.getString("id"), title = item.getString("title")))
+        }
+    }
+}
+
+private fun Map<String, String>.toSetupRuleTitlesJson(): String = JSONObject().apply {
+    toSortedMap().forEach { (id, title) -> put(id, title) }
+}.toString()
+
+private fun String?.toSetupRuleTitles(): Map<String, String> {
+    if (this.isNullOrBlank()) return emptyMap()
+    val json = JSONObject(this)
+    return buildMap {
+        val keys = json.keys()
+        while (keys.hasNext()) {
+            val key = keys.next()
+            put(key, json.getString(key))
+        }
+    }
+}
+
+private fun Map<String, Boolean>.toSetupChecklistJson(): String = JSONObject().apply {
+    toSortedMap().forEach { (id, checked) -> put(id, checked) }
+}.toString()
+
+private fun String?.toSetupChecklist(): Map<String, Boolean> {
+    if (this.isNullOrBlank()) return emptyMap()
+    val json = JSONObject(this)
+    return buildMap {
+        val keys = json.keys()
+        while (keys.hasNext()) {
+            val key = keys.next()
+            put(key, json.getBoolean(key))
+        }
+    }
+}
+
+private fun List<String>.toMistakeTagsJson(): String = JSONArray(this).toString()
+
+private fun String?.toMistakeTags(): List<String> {
+    if (this.isNullOrBlank()) return emptyList()
+    val json = JSONArray(this)
+    return buildList { for (index in 0 until json.length()) add(json.getString(index)) }
 }
