@@ -354,7 +354,7 @@ Current `VERSION=1.0-dev` and default Gradle `versionName=1.0-dev`; the four tag
 - `web` (dir)
 
 ## Documentation directory inventory
-- `docs/AGENT_OPERATIONS.md` (file)
+- `docs/governance/OPERATING_MANUAL.md` (file)
 - `docs/ARCHITECTURE.md` (file)
 - `docs/AUDIT_UX.md` (file)
 - `docs/BRANCH_AUDIT_2026-12-06.md` (file)

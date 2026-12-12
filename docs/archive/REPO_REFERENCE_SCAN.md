@@ -31,7 +31,7 @@
 |---|---|---|
 | docs/REPO_MAP.md | scripts/check-docs-sync.py excludes it from PR/SHA corpus; SYNC_REPORT inventories it | BRANCH-01.1: remove inventory coupling; then archive |
 | docs/SYNC_REPORT.md | .github/workflows/delete-merged-topic-branch.yml reads it; scripts/check-docs-sync.py excludes it; .github/CODEOWNERS protects it; docs/REPO-SETTINGS.md instructs manual SHA lookup | BRANCH-01.1 must replace the cleanup workflow's SHA ledger and update CODEOWNERS/REPO-SETTINGS before archive |
-| docs/BRANCH_AUDIT_2026-12-06.md | docs/AGENT_OPERATIONS.md and docs/REPO-SETTINGS.md refer to it for branch deletion decisions | Update both live guides to the current safe-cleanup policy; archive the dated snapshot, never treat its branch rows as current |
+| docs/BRANCH_AUDIT_2026-12-06.md | docs/governance/OPERATING_MANUAL.md and docs/REPO-SETTINGS.md refer to it for branch deletion decisions | Update both live guides to the current safe-cleanup policy; archive the dated snapshot, never treat its branch rows as current |
 | docs/CI_FAILURE_ANALYSIS.md | No active runtime consumer found; appears in repository inventory only | Archive as historical root-cause report |
 | docs/AUDIT_UX.md | No active runtime consumer found; appears in repository inventory only | Archive as dated source audit; preserve its no-device-QA caveat |
 | docs/QUALITY_AUDIT_2026-12-06.md | No active runtime consumer found; appears in repository inventory only | Archive as dated audit; current source/tests take precedence |
@@ -43,7 +43,7 @@ Do not archive these candidates in this PR. Their link/consumer repairs belong t
 
 | Path | Live references | Decision |
 |---|---|---|
-| docs/AGENT_OPERATIONS.md | .github/skills/README.md, docs/governance/MASTER_PROJECT_INSTRUCTIONS.md and repository docs | Convert to a short pointer to docs/governance/OPERATING_MANUAL.md; update all references in the same PR |
+| docs/governance/OPERATING_MANUAL.md | .github/skills/README.md, docs/governance/MASTER_PROJECT_INSTRUCTIONS.md and repository docs | Convert to a short pointer to docs/governance/OPERATING_MANUAL.md; update all references in the same PR |
 | docs/governance/MASTER_PROJECT_INSTRUCTIONS.md | docs/governance/OPERATING_MANUAL.md explicitly supersedes its process rules | Convert to a short pointer or archive after confirming product/security rules are preserved in the canonical Manual |
 | .github/skills/github-project-phase-delivery/SKILL.md | README.md, docs/CONTRIBUTING.md and Skill discovery surfaces; the Manual names it as superseded | Convert to a short pointer to the Manual; preserve any unique tool-use instructions only if still valid and non-duplicative |
 | .github/skills/README.md | Links to AGENT_OPERATIONS as operational reference | Update to the Manual and keep the Skills index |
