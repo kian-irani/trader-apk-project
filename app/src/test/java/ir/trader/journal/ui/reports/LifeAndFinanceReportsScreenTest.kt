@@ -10,6 +10,8 @@ import androidx.compose.ui.test.performClick
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
+import ir.trader.journal.domain.model.Habit
+import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertEquals
@@ -64,12 +66,12 @@ class LifeAndFinanceReportsScreenTest {
                 LifeAndFinanceReportsScreen(
                     trades = emptyList(),
                     sleepRecords = emptyList(),
-                    habits = emptyList(),
+                    habits = listOf(Habit(id = "active-habit", title = "مطالعه")),
                     habitLogs = emptyList(),
                     workoutSessions = emptyList(),
                     hydrationEntries = emptyList(),
                     nutritionEntries = emptyList(),
-                    focusSessions = emptyList(),
+                    focusSessions = listOf(FocusSession(subject = "مطالعه", startedAtEpochMillis = System.currentTimeMillis())),
                     financeTransactions = emptyList(),
                     timezoneId = "Asia/Tehran",
                     isLoading = false,
@@ -86,6 +88,69 @@ class LifeAndFinanceReportsScreenTest {
         compose.onNodeWithTag("reports_section_wellness").performClick()
         compose.onNodeWithText("جلسه‌های تمرکز").fetchSemanticsNode()
         assertEquals(0, compose.onAllNodesWithText("جلسه‌های تمرین تکمیل‌شده").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun lifeAndWellnessSectionsShowActionableEmptyStatesWhenNoRecordsExist() {
+        compose.setContent {
+            TraderJournalTheme {
+                LifeAndFinanceReportsScreen(
+                    trades = emptyList(),
+                    sleepRecords = emptyList(),
+                    habits = emptyList(),
+                    habitLogs = emptyList(),
+                    workoutSessions = emptyList(),
+                    hydrationEntries = emptyList(),
+                    nutritionEntries = emptyList(),
+                    focusSessions = emptyList(),
+                    financeTransactions = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                )
+            }
+        }
+
+        compose.onNodeWithTag("reports_section_life").performClick()
+        compose.onNodeWithTag("life_report_empty").assertIsDisplayed()
+        compose.onNodeWithText("هنوز داده‌ای برای گزارش زندگی ثبت نشده است.").assertIsDisplayed()
+
+        compose.onNodeWithTag("reports_section_wellness").performClick()
+        compose.onNodeWithTag("wellness_report_empty").assertIsDisplayed()
+        compose.onNodeWithText("هنوز داده‌ای برای گزارش سلامت و ورزش ثبت نشده است.").assertIsDisplayed()
+    }
+
+    @Test
+    fun lifeAndWellnessReportsDoNotShowEmptyStateWhenRecordedDataExists() {
+        val now = System.currentTimeMillis()
+        compose.setContent {
+            TraderJournalTheme {
+                LifeAndFinanceReportsScreen(
+                    trades = emptyList(),
+                    sleepRecords = listOf(SleepRecord(
+                        id = "recorded-sleep",
+                        bedtimeEpochMillis = now - 8L * 60L * 60L * 1000L,
+                        wakeTimeEpochMillis = now,
+                    )),
+                    habits = listOf(Habit(id = "recorded-habit", title = "مطالعه")),
+                    habitLogs = emptyList(),
+                    workoutSessions = emptyList(),
+                    hydrationEntries = emptyList(),
+                    nutritionEntries = emptyList(),
+                    focusSessions = listOf(FocusSession(subject = "مطالعه", startedAtEpochMillis = now)),
+                    financeTransactions = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                )
+            }
+        }
+
+        compose.onNodeWithTag("reports_section_life").performClick()
+        compose.onNodeWithText("میانگین خواب").assertIsDisplayed()
+        compose.onNodeWithTag("life_report_empty").assertDoesNotExist()
+
+        compose.onNodeWithTag("reports_section_wellness").performClick()
+        compose.onNodeWithText("جلسه‌های تمرکز").assertIsDisplayed()
+        compose.onNodeWithTag("wellness_report_empty").assertDoesNotExist()
     }
 
     @Test
