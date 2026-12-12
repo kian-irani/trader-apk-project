@@ -133,6 +133,35 @@ class TradeAnalyticsTest {
         assertEquals(1, unknownGroup.summary.riskScoredTradeCount)
     }
 
+    @Test fun anonymousAccountRiskMetricsAreNotCombined() {
+        val first = TradeRecord(
+            id = "anonymous-risk-1",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 100.0,
+            stopLoss = 90.0,
+            exitPrice = 110.0,
+            openedAtEpochMillis = 1L,
+            closedAtEpochMillis = 2L,
+        )
+        val second = TradeRecord(
+            id = "anonymous-risk-2",
+            symbol = "EURUSD",
+            direction = TradeDirection.SELL,
+            entryPrice = 100.0,
+            stopLoss = 110.0,
+            exitPrice = 90.0,
+            openedAtEpochMillis = 3L,
+            closedAtEpochMillis = 4L,
+        )
+
+        val groups = TradeAnalytics.groupByAccountAndCurrency(listOf(first, second))
+        assertEquals(2, groups.size)
+        assertEquals(listOf(1, 1), groups.map { it.summary.riskScoredTradeCount })
+        assertEquals(listOf(1.0, 1.0), groups.map { it.summary.averageRealizedR })
+        assertTrue(runCatching { TradeAnalytics.summarize(listOf(first, second)) }.isFailure)
+    }
+
     @Test fun computesMaximumDrawdownInRAndLossStreakInCloseTimeOrder() {
         val trades = listOf(
             riskTrade("late-win", 50.0, exit = 110.0, closedAt = 60L),
