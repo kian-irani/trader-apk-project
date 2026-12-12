@@ -7,6 +7,11 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import ir.trader.journal.domain.model.Reminder
+import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.domain.model.DailyTaskStatus
+import ir.trader.journal.domain.scheduling.PlannerReminderReconciler
+import ir.trader.journal.domain.scheduling.PlannerReminderReconcileResult
+import java.time.ZoneId
 import ir.trader.journal.domain.model.ReminderLog
 import ir.trader.journal.domain.model.ReminderOutcome
 import ir.trader.journal.domain.repository.ReminderRepository
@@ -68,6 +73,23 @@ class DataStoreReminderRepository internal constructor(
             preferences[remindersKey] = encodeReminders(snapshot.reminders)
             preferences[logsKey] = encodeLogs(snapshot.logs)
         }
+    }
+
+    /** Reconciles generated planner reminders in one atomic DataStore edit. */
+    suspend fun reconcilePlannerReminders(
+        tasks: List<PlannerTask>,
+        statuses: List<DailyTaskStatus>,
+        zoneId: ZoneId,
+        nowEpochMillis: Long = System.currentTimeMillis(),
+    ): PlannerReminderReconcileResult {
+        var result: PlannerReminderReconcileResult? = null
+        store.edit { preferences ->
+            val current = decodeReminders(preferences[remindersKey].orEmpty())
+            val reconciled = PlannerReminderReconciler.reconcile(current, tasks, statuses, zoneId, nowEpochMillis)
+            preferences[remindersKey] = encodeReminders(reconciled.reminders)
+            result = reconciled
+        }
+        return checkNotNull(result)
     }
 
     override suspend fun saveReminder(reminder: Reminder) {
