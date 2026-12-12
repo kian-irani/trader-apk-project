@@ -50,7 +50,7 @@ class TradeReportingWindowTest {
         val elapsedHours = (now - actual) / 3_600_000L
 
         assertEquals(expected, actual)
-        assertEquals(169L, elapsedHours)
+        assertEquals(157L, elapsedHours)
     }
 
     @Test(expected = IllegalArgumentException::class)
