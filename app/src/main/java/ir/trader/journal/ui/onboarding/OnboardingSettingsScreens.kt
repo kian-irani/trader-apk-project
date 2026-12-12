@@ -224,10 +224,37 @@ fun OnboardingScreen(
                 SettingSwitch("خواب و عادت‌ها", sleep, switchTag = "onboarding_module_sleep") { sleep = it }
                 SettingSwitch("ترید و ژورنال", trading, switchTag = "onboarding_module_trading") { trading = it }
             }
+            2 -> {
+                Text("قالب پایه برنامه را انتخاب کنید؛ می‌توانید بعداً آن را در بخش برنامه‌ریزی تغییر دهید.", style = MaterialTheme.typography.bodyMedium)
+                templates.forEach { template ->
+                    androidx.compose.material3.FilterChip(
+                        selected = selectedTemplateId == template.id,
+                        onClick = { selectedTemplateId = template.id; error = null },
+                        label = { Text(template.name) },
+                        modifier = Modifier.fillMaxWidth().testTag("onboarding_template_\${template.id}"),
+                    )
+                }
+                selectedTemplate?.let { template ->
+                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+                        Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                            Text(template.name, style = MaterialTheme.typography.titleMedium)
+                            Text(template.description)
+                            Text("\${template.activities.size} فعالیت در قالب")
+                            template.activities.take(5).forEach { activity -> Text("• \${activity.title}") }
+                            templatePreview?.let { preview ->
+                                Text("\${preview.tasksToUpsert.size} فعالیت برای پیش‌نمایش هفته آینده")
+                                Text("\${preview.conflicts.size} تعارض نیازمند بازبینی")
+                            }
+                        }
+                    }
+                }
+            }
             else -> {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                     Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                         Text("پیش‌نمایش تنظیمات", style = MaterialTheme.typography.titleMedium)
+                        Text("قالب برنامه: \${selectedTemplate?.name ?: "انتخاب نشده"}")
+                        templatePreview?.let { Text("پیش‌نمایش: \${it.tasksToUpsert.size} فعالیت · \${it.conflicts.size} تعارض") }
                         Text("منطقه زمانی: $timezone")
                         Text("روتین: بیداری $wakeTime · خواب $sleepTime")
                         Text("نماد ژورنال: $symbol")
@@ -269,7 +296,7 @@ fun OnboardingScreen(
                     modifier = Modifier.weight(1f).testTag("onboarding_back"),
                 ) { Text("مرحله قبل") }
             }
-            if (step < 2) {
+            if (step < 3) {
                 Button(
                     onClick = {
                         when {
@@ -283,6 +310,8 @@ fun OnboardingScreen(
                                 error = "نماد بازار را وارد کنید."
                             step == 1 && runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure ->
                                 error = tradingWindowsError
+                            step == 2 && selectedTemplate == null ->
+                                error = "یک قالب برنامه انتخاب کنید."
                             else -> { step += 1; error = null }
                         }
                     },
