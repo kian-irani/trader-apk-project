@@ -53,9 +53,12 @@ import ir.trader.journal.domain.calendar.PersianDigits
 import ir.trader.journal.ui.util.DateFormatter
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.ui.dashboard.DailyProgressRing
+import ir.trader.journal.ui.trading.TradeRiskBanner
 import ir.trader.journal.ui.dashboard.DailyTimeline
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.model.PropFirmRiskProfile
 import ir.trader.journal.domain.model.PlannerTemplate
 import ir.trader.journal.domain.model.PlannerTemplateActivity
 import ir.trader.journal.domain.model.PlannerGenerationPreview
@@ -91,6 +94,11 @@ fun TodayScreen(
     showWellnessEntry: Boolean = true,
     wellnessEntryLabel: String = "ورزش، آب، تغذیه و تمرکز",
     showPersonalEntry: Boolean = true,
+    trades: List<TradeRecord> = emptyList(),
+    riskProfiles: List<PropFirmRiskProfile> = emptyList(),
+    riskTimezoneId: String = "Asia/Tehran",
+    riskDataLoading: Boolean = false,
+    riskNowEpochMillis: Long = System.currentTimeMillis(),
 ) {
     val dayTasks = scheduledTasksForDate(tasks, date)
     val summary = summarizePlannerDay(tasks, statuses, date)
@@ -107,6 +115,13 @@ fun TodayScreen(
             modifier = Modifier.testTag("today_screen_header"),
         )
         Text(dateLabel, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        TradeRiskBanner(
+            trades = trades,
+            profiles = riskProfiles,
+            timezoneId = riskTimezoneId,
+            nowEpochMillis = riskNowEpochMillis,
+            isLoading = riskDataLoading,
+        )
         if (plannerEnabled) {
             if (isLoading) {
                 TraderLoadingState("در حال بارگذاری اطلاعات روز…", testTag = "today_loading")
