@@ -275,7 +275,7 @@ fun TradeRiskProfilesSettingsPanel(
                     modifier = Modifier.weight(1f).testTag("risk_profile_save"),
                 ) { Text(stringResource(R.string.risk_profile_save)) }
                 TextButton(
-                    onClick = clearEditor,
+                    onClick = { clearEditor() },
                     enabled = profiles.size < PropFirmRiskProfile.MAX_PROFILES,
                     modifier = Modifier.testTag("risk_profile_new"),
                 ) { Text(stringResource(R.string.risk_profile_new)) }
