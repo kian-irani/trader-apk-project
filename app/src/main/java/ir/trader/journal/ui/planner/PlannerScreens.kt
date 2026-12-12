@@ -1,10 +1,16 @@
 package ir.trader.journal.ui.planner
 
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -30,6 +36,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
 import androidx.compose.ui.platform.testTag
@@ -40,6 +48,9 @@ import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.components.TraderLoadingState
 import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.domain.calendar.JalaliDate
+import ir.trader.journal.domain.calendar.PersianDigits
+import ir.trader.journal.ui.util.DateFormatter
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.ui.dashboard.DailyProgressRing
 import ir.trader.journal.ui.dashboard.DailyTimeline
@@ -55,9 +66,9 @@ import java.time.Instant
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.time.LocalTime
 import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
 import java.util.UUID
@@ -84,10 +95,7 @@ fun TodayScreen(
     val dayTasks = scheduledTasksForDate(tasks, date)
     val summary = summarizePlannerDay(tasks, statuses, date)
     val nextTask = nextPlannerTask(tasks, statuses, date, currentMinuteOfDay)
-    val locale = remember(localeTag) { Locale.forLanguageTag(localeTag) }
-    val dateLabel = remember(date, locale) {
-        date.format(DateTimeFormatter.ofPattern("EEEE، d MMMM yyyy", locale))
-    }
+    val dateLabel = remember(date, localeTag) { DateFormatter.longDate(date, localeTag) }
 
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
@@ -252,7 +260,7 @@ fun PlannerScreen(
     val locale = remember(localeTag) { Locale.forLanguageTag(localeTag) }
     val dayTasks = scheduledTasksForDate(tasks, selectedDate)
     val summary = summarizePlannerDay(tasks, statuses, selectedDate)
-    val label = selectedDate.format(DateTimeFormatter.ofPattern("EEEE، d MMMM yyyy", locale))
+    val label = DateFormatter.longDate(selectedDate, localeTag)
 
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
@@ -267,6 +275,7 @@ fun PlannerScreen(
         WeekDateSelector(
             selectedDate = selectedDate,
             locale = locale,
+            localeTag = localeTag,
             onDateChange = onDateChange,
             onPickDate = { showDatePicker = true },
         )
@@ -305,6 +314,7 @@ fun PlannerScreen(
         PlannerTemplateGenerationDialog(
             templates = templates,
             selectedDate = selectedDate,
+            localeTag = localeTag,
             dayTasks = dayTasks,
             onDismiss = { showTemplateGeneration = false },
             onPreview = onPreviewGeneration,
@@ -325,19 +335,27 @@ fun PlannerScreen(
     }
 
     if (showDatePicker) {
-        val pickerState = rememberDatePickerState(initialSelectedDateMillis = selectedDate.toEpochDay() * 86_400_000L)
-        DatePickerDialog(
-            onDismissRequest = { showDatePicker = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    pickerState.selectedDateMillis?.let { millis ->
-                        onDateChange(Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate())
-                    }
-                    showDatePicker = false
-                }) { Text("انتخاب") }
-            },
-            dismissButton = { TextButton(onClick = { showDatePicker = false }) { Text("انصراف") } },
-        ) { DatePicker(state = pickerState) }
+        if (DateFormatter.isPersianLocale(localeTag)) {
+            JalaliDatePickerDialog(
+                selectedDate = selectedDate,
+                onDismiss = { showDatePicker = false },
+                onDateSelected = onDateChange,
+            )
+        } else {
+            val pickerState = rememberDatePickerState(initialSelectedDateMillis = selectedDate.toEpochDay() * 86_400_000L)
+            DatePickerDialog(
+                onDismissRequest = { showDatePicker = false },
+                confirmButton = {
+                    TextButton(onClick = {
+                        pickerState.selectedDateMillis?.let { millis ->
+                            onDateChange(Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate())
+                        }
+                        showDatePicker = false
+                    }) { Text(stringResource(R.string.jalali_pick_date)) }
+                },
+                dismissButton = { TextButton(onClick = { showDatePicker = false }) { Text(stringResource(R.string.cancel)) } },
+            ) { DatePicker(state = pickerState) }
+        }
     }
 }
 
@@ -346,6 +364,7 @@ fun PlannerScreen(
 private fun PlannerTemplateGenerationDialog(
     templates: List<PlannerTemplate>,
     selectedDate: LocalDate,
+    localeTag: String,
     dayTasks: List<PlannerTask>,
     onDismiss: () -> Unit,
     onPreview: suspend (String, LocalDate, Int) -> PlannerGenerationPreview,
@@ -417,7 +436,7 @@ private fun PlannerTemplateGenerationDialog(
                     }
                 }
                 Text(
-                    "از ${selectedDate.format(DateTimeFormatter.ISO_LOCAL_DATE)}؛ امروز و روزهای گذشته تغییر نمی‌کنند.",
+                    "از ${DateFormatter.formatDate(selectedDate, localeTag)}؛ امروز و روزهای گذشته تغییر نمی‌کنند.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -452,7 +471,7 @@ private fun PlannerTemplateGenerationDialog(
                                     onValueChange = { updatedTitle ->
                                         titleEdits = titleEdits + (task.id to updatedTitle)
                                     },
-                                    label = { Text(task.scheduledDateEpochDay?.let { LocalDate.ofEpochDay(it).toString() } ?: "فعالیت") },
+                                    label = { Text(task.scheduledDateEpochDay?.let { DateFormatter.formatDate(LocalDate.ofEpochDay(it), localeTag) } ?: "فعالیت") },
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth().testTag("planner_preview_title_${task.id}"),
                                 )
@@ -701,7 +720,7 @@ fun ChecklistScreen(
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
         Text("چک‌لیست روزانه", style = MaterialTheme.typography.headlineMedium)
-        WeekDateSelector(selectedDate, locale, onDateChange, onPickDate = null)
+        WeekDateSelector(selectedDate, locale, localeTag, onDateChange, onPickDate = null)
         Text("${summary.completed} از ${summary.total} انجام شده", style = MaterialTheme.typography.titleMedium)
         LinearProgressIndicator(progress = { summary.progressPercent / 100f }, modifier = Modifier.fillMaxWidth())
         actionError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
@@ -739,23 +758,136 @@ fun ChecklistScreen(
     }
 }
 
+
+@Composable
+private fun JalaliDatePickerDialog(
+    selectedDate: LocalDate,
+    onDismiss: () -> Unit,
+    onDateSelected: (LocalDate) -> Unit,
+) {
+    val initial = remember(selectedDate) { JalaliDate.fromGregorian(selectedDate) }
+    var visibleMonth by remember(selectedDate) { mutableStateOf(initial.copy(day = 1)) }
+    var selectedDay by remember(selectedDate) { mutableStateOf(initial.day) }
+    val monthNames = stringArrayResource(R.array.jalali_months)
+    val weekdays = stringArrayResource(R.array.jalali_weekdays)
+    val dayCount = JalaliDate.daysInMonth(visibleMonth.year, visibleMonth.month)
+    val firstWeekday = JalaliDate(visibleMonth.year, visibleMonth.month, 1).toGregorian().dayOfWeek.value
+    val leadingCells = (firstWeekday + 1) % 7
+    val cells = buildList<Int?> {
+        repeat(leadingCells) { add(null) }
+        for (day in 1..dayCount) add(day)
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        modifier = Modifier.testTag("planner_jalali_picker"),
+        title = { Text(stringResource(R.string.jalali_date_picker_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    TextButton(
+                        onClick = {
+                            val previous = visibleMonth.plusMonths(-1)
+                            visibleMonth = previous
+                            selectedDay = selectedDay.coerceAtMost(JalaliDate.daysInMonth(previous.year, previous.month))
+                        },
+                        modifier = Modifier.testTag("planner_jalali_previous_month"),
+                    ) { Text(stringResource(R.string.jalali_previous_month)) }
+                    Text("${monthNames[visibleMonth.month - 1]} ${PersianDigits.toPersian(visibleMonth.year.toString())}", style = MaterialTheme.typography.titleMedium)
+                    TextButton(
+                        onClick = {
+                            val next = visibleMonth.plusMonths(1)
+                            visibleMonth = next
+                            selectedDay = selectedDay.coerceAtMost(JalaliDate.daysInMonth(next.year, next.month))
+                        },
+                        modifier = Modifier.testTag("planner_jalali_next_month"),
+                    ) { Text(stringResource(R.string.jalali_next_month)) }
+                }
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    weekdays.forEach { weekday ->
+                        Text(
+                            text = weekday,
+                            modifier = Modifier.weight(1f),
+                            textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.labelSmall,
+                        )
+                    }
+                }
+                cells.chunked(7).forEach { week ->
+                    Row(modifier = Modifier.fillMaxWidth()) {
+                        week.forEach { day ->
+                            if (day == null) {
+                                Spacer(modifier = Modifier.weight(1f).heightIn(min = 42.dp))
+                            } else {
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .heightIn(min = 42.dp)
+                                        .padding(2.dp)
+                                        .clip(CircleShape)
+                                        .background(
+                                            if (selectedDay == day) MaterialTheme.colorScheme.primaryContainer
+                                            else MaterialTheme.colorScheme.surface,
+                                        )
+                                        .clickable { selectedDay = day }
+                                        .testTag("planner_jalali_day_${visibleMonth.year}_${visibleMonth.month}_$day"),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Text(
+                                        PersianDigits.toPersian(day.toString()),
+                                        color = if (selectedDay == day) MaterialTheme.colorScheme.onPrimaryContainer
+                                        else MaterialTheme.colorScheme.onSurface,
+                                    )
+                                }
+                            }
+                        }
+                        repeat(7 - week.size) {
+                            Spacer(modifier = Modifier.weight(1f).heightIn(min = 42.dp))
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    onDateSelected(JalaliDate(visibleMonth.year, visibleMonth.month, selectedDay).toGregorian())
+                    onDismiss()
+                },
+                modifier = Modifier.testTag("planner_jalali_picker_confirm"),
+            ) { Text(stringResource(R.string.jalali_pick_date)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
 @Composable
 private fun WeekDateSelector(
     selectedDate: LocalDate,
     locale: Locale,
+    localeTag: String,
     onDateChange: (LocalDate) -> Unit,
     onPickDate: (() -> Unit)?,
 ) {
-    val monday = selectedDate.minusDays((selectedDate.dayOfWeek.value - 1).toLong())
+    val weekStartOffset = if (DateFormatter.isPersianLocale(localeTag)) {
+        (selectedDate.dayOfWeek.value + 1) % 7
+    } else {
+        selectedDate.dayOfWeek.value - 1
+    }
+    val weekStart = selectedDate.minusDays(weekStartOffset.toLong())
     Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             (0L..6L).forEach { offset ->
-                val date = monday.plusDays(offset)
+                val date = weekStart.plusDays(offset)
                 val weekday = date.dayOfWeek.getDisplayName(TextStyle.SHORT, locale)
                 FilterChip(
                     selected = date == selectedDate,
                     onClick = { onDateChange(date) },
-                    label = { Text("${weekday.take(2)} ${date.dayOfMonth}") },
+                    label = { Text("${weekday.take(2)} ${DateFormatter.formatDayNumber(date.dayOfMonth, localeTag)}") },
                     modifier = Modifier.testTag("planner_day_${date.dayOfWeek.value}"),
                 )
             }

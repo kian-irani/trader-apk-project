@@ -137,4 +137,19 @@
     <string name="report_weekday_wednesday">Wednesday</string>
     <string name="report_weekday_thursday">Thursday</string>
     <string name="report_weekday_friday">Friday</string>
+
+    <string name="jalali_date_picker_title">Select a Jalali date</string>
+    <string name="jalali_previous_month">Previous month</string>
+    <string name="jalali_next_month">Next month</string>
+    <string name="jalali_pick_date">Select date</string>
+    <string-array name="jalali_months">
+        <item>Farvardin</item><item>Ordibehesht</item><item>Khordad</item><item>Tir</item>
+        <item>Mordad</item><item>Shahrivar</item><item>Mehr</item><item>Aban</item>
+        <item>Azar</item><item>Dey</item><item>Bahman</item><item>Esfand</item>
+    </string-array>
+    <string-array name="jalali_weekdays">
+        <item>Sat</item><item>Sun</item><item>Mon</item><item>Tue</item>
+        <item>Wed</item><item>Thu</item><item>Fri</item>
+    </string-array>
+
 </resources>

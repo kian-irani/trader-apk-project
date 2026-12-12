@@ -301,9 +301,9 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - **K1 Docs-sync guard:** schema version و milestone state در README/FEATURES/STATUS یکسان؛ docs-sync محلی و سریع با regression برای drift.
 - **K2 Accessibility release suite:** تمام مقصدهای Planner، Calendar، Personal، Wellness، Reports، MT5 Inbox، Backup، Settings و Onboarding در RTL/LTR، font scale 1.0/1.3/1.8 و TalkBack semantics؛ Heavy suite فقط.
 - **K3 Reports correctness:** تکمیل شد؛ win rate، expectancy، profit factor، absolute P/L drawdown، stop-based R drawdown، longest loss streak، count of valid R، account/currency isolation، low-sample warning ۱–۲۹، symbol/close-weekday breakdown و local-calendar/DST boundaries؛ درصد DD بدون starting balance ممنوع.
-- **K4 Backup resilience:** encode/decode bounded size، corrupt/wrong-password/tampered/truncated/future-version no-mutation، legacy v4 end-to-end repository restore، large dataset، injected Room transaction failure rollback و interrupted recovery journal retry؛ implementation در PR و Fast Gate pending.
+- **K4 Backup resilience:** encode/decode bounded size، corrupt/wrong-password/tampered/truncated/future-version no-mutation، legacy v4 end-to-end repository restore، large dataset، injected Room transaction failure rollback و interrupted recovery journal retry؛ implementation در main ادغام شده و Fast Gate روی main موفق است؛ پذیرش فیزیکی SAF باز است.
 - **K5 Device acceptance:** چک‌لیست و اجرای مالک روی Galaxy A53 برای MT5، Health Connect، SAF، alarms/Doze/reboot، RTL/TalkBack و performance؛ Needs-User.
-- **K6 Persian calendar:** Jalali date logic و Persian digits با storage canonical و تست leap-year/timezone؛ dependency جدید فقط با ADR.
+- **K6 Persian calendar:** Jalali/Gregorian conversion، Persian-digit parsing/formatting و Planner Jalali picker با Saturday-first week؛ stored dates همچنان Gregorian و dependency جدید اضافه نشده است.
 
 ### L — Professional trade journal
 هر تغییر Room مشمول schema snapshot تولیدشده، migration، data-preservation test، backup codec version bump و backward restore test است.

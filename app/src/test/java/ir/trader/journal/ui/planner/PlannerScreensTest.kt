@@ -46,6 +46,29 @@ class PlannerScreensTest {
     )
 
     @Test
+    fun jalaliDatePickerUsesPersianMonthDaysAndReturnsGregorianLocalDate() {
+        var selected: LocalDate? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                PlannerScreen(
+                    tasks = emptyList(),
+                    statuses = emptyList(),
+                    selectedDate = LocalDate.of(2026, 12, 7),
+                    localeTag = "fa-IR",
+                    onDateChange = { selected = it },
+                    onSaveTask = {},
+                    onDeleteTask = {},
+                )
+            }
+        }
+        composeRule.onNodeWithTag("planner_pick_date").performClick()
+        composeRule.onNodeWithTag("planner_jalali_picker").assertIsDisplayed()
+        composeRule.onNodeWithTag("planner_jalali_day_1405_9_21").performClick()
+        composeRule.onNodeWithTag("planner_jalali_picker_confirm").performClick()
+        composeRule.runOnIdle { assertEquals(LocalDate.of(2026, 12, 12), selected) }
+    }
+
+    @Test
     fun disabledModulesRemoveTheirTodayEntryPointsAndPlannerSummary() {
         composeRule.setContent {
             TraderJournalTheme {

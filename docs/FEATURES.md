@@ -65,7 +65,7 @@
 
 | قابلیت | وضعیت | توضیح |
 |---|---|---|
-| Full app backup | Integrated; K4 resilience tests in PR; physical QA open | Room + DataStore، encrypted/versioned؛ encoder/decoder bound یکسان، legacy v4 repository restore، fail-closed corrupt/future-version rejection، Room transaction rollback و retry journal recovery |
+| Full app backup | Integrated; K4 resilience tests merged; physical QA open | Room + DataStore، encrypted/versioned؛ encoder/decoder bound یکسان، legacy v4 repository restore، fail-closed corrupt/future-version rejection، Room transaction rollback و retry journal recovery |
 | SAF import/export | Integrated; physical QA open | انتخاب فایل از Storage Access Framework |
 | Restore preview/confirmation | Integrated; physical QA open | اعتبارسنجی و تأیید صریح پیش از جایگزینی |
 | Crash recovery | Integrated; physical QA open | AtomicFile pre-restore journal و startup rollback |
@@ -84,7 +84,7 @@
 | فاز | وضعیت | قابلیت‌ها / محدودیت |
 |---|---|---|
 | WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Partial | WORKFLOW-02 و archive گزارش‌های REPO-01 ادغام شده‌اند؛ cleanup policy/tests پیاده‌سازی شده و حذف قدیمی refها Needs-User است؛ DOC-03 docs-sync drift closure هنوز باز است |
-| K — Quality closure | Planned | schema/docs-sync، گزارش‌های دقیق، backup resilience، Jalali/Persian digits؛ K2 فقط Heavy release suite؛ K5 مالک‌محور |
+| K — Quality closure | Partial | schema/docs-sync، گزارش‌های دقیق و backup resilience پیاده شده‌اند؛ K6 تقویم Jalali و ارقام فارسی در Native ادغام شده؛ K2 فقط Heavy release suite و K5 مالک‌محور است |
 | L — Professional journal | Planned | Playbook، psychology، statistics v2، saved filters/export و Persian local search؛ هر Room change با migration و backup compatibility |
 | M — Risk / Prop-firm | Planned | هشدارهای محلی، پروفایل دستی، sizing فقط با metadata معتبر و multi-account local |
 | N — Life-trading insights | Planned | correlation شفاف، readiness score و weekly review؛ Health Connect اضافی Needs-Owner |

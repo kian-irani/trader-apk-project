@@ -31,14 +31,15 @@ import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.components.TraderMetricCard
 import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.ui.components.TraderLoadingState
+import ir.trader.journal.domain.calendar.PersianDigits
 import ir.trader.journal.domain.model.CalendarEvent
 import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
+import ir.trader.journal.ui.util.DateFormatter
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import java.util.Currency
 import java.util.Locale
 import kotlinx.coroutines.CancellationException
@@ -66,9 +67,7 @@ fun PersonalScreen(
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
-    val locale = remember(localeTag) { Locale.forLanguageTag(localeTag) }
     val today = remember(zone) { LocalDate.now(zone) }
-    val dateFormatter = remember(locale) { DateTimeFormatter.ofPattern("yyyy/MM/dd", locale) }
 
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
@@ -90,7 +89,7 @@ fun PersonalScreen(
                         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             Text(event.title, style = MaterialTheme.typography.titleMedium)
                             Text(
-                                "${java.time.Instant.ofEpochMilli(event.startsAtEpochMillis).atZone(zone).format(DateTimeFormatter.ofPattern("yyyy/MM/dd  HH:mm", locale))} – ${java.time.Instant.ofEpochMilli(event.endsAtEpochMillis).atZone(zone).format(DateTimeFormatter.ofPattern("HH:mm", locale))}",
+                                "${DateFormatter.dateTime(event.startsAtEpochMillis, timezoneId, localeTag)} – ${DateFormatter.time(event.endsAtEpochMillis, timezoneId, localeTag)}",
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             event.location?.takeIf { it.isNotBlank() }?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -138,7 +137,7 @@ fun PersonalScreen(
                         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             Text(if (transaction.kind == FinanceKind.INCOME) "درآمد · ${transaction.category}" else "هزینه · ${transaction.category}", style = MaterialTheme.typography.titleMedium)
                             Text("${formatMinor(transaction.amountMinor, transaction.currencyCode)} ${transaction.currencyCode}")
-                            Text(java.time.Instant.ofEpochMilli(transaction.occurredAtEpochMillis).atZone(zone).format(dateFormatter), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(DateFormatter.formatDate(java.time.Instant.ofEpochMilli(transaction.occurredAtEpochMillis).atZone(zone).toLocalDate(), localeTag), color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                                 TextButton(onClick = { editingTransaction = transaction; error = null }) { Text("ویرایش") }
                                 TextButton(onClick = { deleteTransaction = transaction }) { Text("حذف") }
@@ -154,7 +153,7 @@ fun PersonalScreen(
     }
 
     editingEvent?.let { event ->
-        EventEditorDialog(event, zone, onDismiss = { editingEvent = null }, onSave = { updated ->
+        EventEditorDialog(event, zone, localeTag, onDismiss = { editingEvent = null }, onSave = { updated ->
             scope.launch {
                 try { onSaveEvent(updated); editingEvent = null }
                 catch (cancel: CancellationException) { throw cancel }
@@ -163,7 +162,7 @@ fun PersonalScreen(
         })
     }
     editingTransaction?.let { transaction ->
-        FinanceEditorDialog(transaction, zone, onDismiss = { editingTransaction = null }, onSave = { updated ->
+        FinanceEditorDialog(transaction, zone, localeTag, onDismiss = { editingTransaction = null }, onSave = { updated ->
             scope.launch {
                 try { onSaveTransaction(updated); editingTransaction = null }
                 catch (cancel: CancellationException) { throw cancel }
@@ -207,14 +206,15 @@ fun PersonalScreen(
 private fun EventEditorDialog(
     event: CalendarEvent,
     zone: ZoneId,
+    localeTag: String,
     onDismiss: () -> Unit,
     onSave: (CalendarEvent) -> Unit,
 ) {
     var title by remember(event.id) { mutableStateOf(event.title) }
     var description by remember(event.id) { mutableStateOf(event.description.orEmpty()) }
-    var date by remember(event.id) { mutableStateOf(java.time.Instant.ofEpochMilli(event.startsAtEpochMillis).atZone(zone).toLocalDate().toString()) }
-    var start by remember(event.id) { mutableStateOf(java.time.Instant.ofEpochMilli(event.startsAtEpochMillis).atZone(zone).toLocalTime().toString().take(5)) }
-    var end by remember(event.id) { mutableStateOf(java.time.Instant.ofEpochMilli(event.endsAtEpochMillis).atZone(zone).toLocalTime().toString().take(5)) }
+    var date by remember(event.id) { mutableStateOf(DateFormatter.formatDate(java.time.Instant.ofEpochMilli(event.startsAtEpochMillis).atZone(zone).toLocalDate(), localeTag)) }
+    var start by remember(event.id) { mutableStateOf(DateFormatter.formatTime(java.time.Instant.ofEpochMilli(event.startsAtEpochMillis).atZone(zone).toLocalTime(), localeTag)) }
+    var end by remember(event.id) { mutableStateOf(DateFormatter.formatTime(java.time.Instant.ofEpochMilli(event.endsAtEpochMillis).atZone(zone).toLocalTime(), localeTag)) }
     var location by remember(event.id) { mutableStateOf(event.location.orEmpty()) }
     var reminder by remember(event.id) { mutableStateOf(event.reminderMinutesBefore?.toString().orEmpty()) }
     var error by remember(event.id) { mutableStateOf<String?>(null) }
@@ -225,7 +225,7 @@ private fun EventEditorDialog(
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 OutlinedTextField(title, { title = it }, label = { Text("عنوان") }, singleLine = true, modifier = Modifier.testTag("personal_event_title"))
                 OutlinedTextField(description, { description = it }, label = { Text("توضیحات") })
-                OutlinedTextField(date, { date = it }, label = { Text("تاریخ (YYYY-MM-DD)") }, singleLine = true)
+                OutlinedTextField(date, { date = it }, label = { Text("تاریخ (YYYY/MM/DD)") }, singleLine = true, modifier = Modifier.testTag("personal_event_date"))
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     OutlinedTextField(start, { start = it }, label = { Text("شروع HH:mm") }, modifier = Modifier.weight(1f), singleLine = true)
                     OutlinedTextField(end, { end = it }, label = { Text("پایان HH:mm") }, modifier = Modifier.weight(1f), singleLine = true)
@@ -238,11 +238,11 @@ private fun EventEditorDialog(
         confirmButton = { TextButton(onClick = {
             try {
                 require(title.isNotBlank()) { "عنوان را وارد کنید." }
-                val day = LocalDate.parse(date)
-                val startAt = day.atTime(LocalTime.parse(start)).atZone(zone).toInstant().toEpochMilli()
-                val endAt = day.atTime(LocalTime.parse(end)).atZone(zone).toInstant().toEpochMilli()
+                val day = DateFormatter.parseDate(date)
+                val startAt = day.atTime(LocalTime.parse(PersianDigits.toAscii(start))).atZone(zone).toInstant().toEpochMilli()
+                val endAt = day.atTime(LocalTime.parse(PersianDigits.toAscii(end))).atZone(zone).toInstant().toEpochMilli()
                 require(endAt >= startAt) { "زمان پایان باید بعد از شروع باشد." }
-                val lead = reminder.takeIf { it.isNotBlank() }?.toInt()
+                val lead = reminder.takeIf { it.isNotBlank() }?.let { PersianDigits.toAscii(it).toInt() }
                 require(lead == null || lead in 0..10080) { "زمان یادآوری نامعتبر است." }
                 onSave(event.copy(title = title.trim(), description = description.ifBlank { null }, startsAtEpochMillis = startAt,
                     endsAtEpochMillis = endAt, location = location.ifBlank { null }, reminderMinutesBefore = lead,
@@ -257,6 +257,7 @@ private fun EventEditorDialog(
 private fun FinanceEditorDialog(
     transaction: FinanceTransaction,
     zone: ZoneId,
+    localeTag: String,
     onDismiss: () -> Unit,
     onSave: (FinanceTransaction) -> Unit,
 ) {
@@ -264,7 +265,7 @@ private fun FinanceEditorDialog(
     var amount by remember(transaction.id) { mutableStateOf(formatMinor(transaction.amountMinor, transaction.currencyCode)) }
     var currency by remember(transaction.id) { mutableStateOf(transaction.currencyCode) }
     var category by remember(transaction.id) { mutableStateOf(transaction.category) }
-    var date by remember(transaction.id) { mutableStateOf(java.time.Instant.ofEpochMilli(transaction.occurredAtEpochMillis).atZone(zone).toLocalDate().toString()) }
+    var date by remember(transaction.id) { mutableStateOf(DateFormatter.formatDate(java.time.Instant.ofEpochMilli(transaction.occurredAtEpochMillis).atZone(zone).toLocalDate(), localeTag)) }
     var note by remember(transaction.id) { mutableStateOf(transaction.note.orEmpty()) }
     var error by remember(transaction.id) { mutableStateOf<String?>(null) }
     AlertDialog(
@@ -279,7 +280,7 @@ private fun FinanceEditorDialog(
                 OutlinedTextField(amount, { amount = it }, label = { Text("مبلغ (با واحد اصلی)") }, singleLine = true, modifier = Modifier.testTag("personal_finance_amount"), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
                 OutlinedTextField(currency, { currency = it.uppercase(Locale.ROOT) }, label = { Text("واحد پول (کد)") }, singleLine = true)
                 OutlinedTextField(category, { category = it }, label = { Text("دسته‌بندی") }, singleLine = true)
-                OutlinedTextField(date, { date = it }, label = { Text("تاریخ (YYYY-MM-DD)") }, singleLine = true)
+                OutlinedTextField(date, { date = it }, label = { Text("تاریخ (YYYY/MM/DD)") }, singleLine = true, modifier = Modifier.testTag("personal_finance_date"))
                 OutlinedTextField(note, { note = it }, label = { Text("یادداشت") })
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             }
@@ -288,9 +289,10 @@ private fun FinanceEditorDialog(
             try {
                 val code = currency.trim().uppercase(Locale.ROOT)
                 val digits = Currency.getInstance(code).defaultFractionDigits.coerceAtLeast(0)
-                val minor = BigDecimal(amount.trim().replace(',', '.')).movePointRight(digits).longValueExact()
+                val normalizedAmount = PersianDigits.toAscii(amount.trim()).replace(',', '.').replace('٫', '.')
+                val minor = BigDecimal(normalizedAmount).movePointRight(digits).longValueExact()
                 require(minor > 0L && category.isNotBlank()) { "مبلغ و دسته‌بندی باید معتبر باشند." }
-                val occurred = LocalDate.parse(date).atStartOfDay(zone).toInstant().toEpochMilli()
+                val occurred = DateFormatter.parseDate(date).atStartOfDay(zone).toInstant().toEpochMilli()
                 onSave(transaction.copy(kind = kind, amountMinor = minor, currencyCode = code, category = category.trim(),
                     occurredAtEpochMillis = occurred, note = note.ifBlank { null },
                     updatedAtEpochMillis = maxOf(transaction.updatedAtEpochMillis, System.currentTimeMillis())))

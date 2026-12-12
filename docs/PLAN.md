@@ -33,74 +33,60 @@
 - Debug APK unsigned فقط با provenance دقیق CI؛ نه CI و نه APK جایگزین پذیرش فیزیکی Galaxy A53 نیست.
 **پذیرش:** Fast Gate سبز روی exact head؛ Heavy UI suite طبق سیاست روی SHA معتبر؛ Galaxy A53 فقط با اقدام مالک.
 
-### 3. K4 — تاب‌آوری Backup و Restore
-**دامنه:** تمام failureها باید پیش از هر mutation یا با rollback کامل مهار شوند؛ هیچ فایل/داده ناقص نباید جایگزین آخرین وضعیت سالم شود.
-- **Input rejection:** wrong password، tampered ciphertext، truncated/base64-invalid file، malformed JSON، corrupt records و future schema version را در مسیر repository تست کن؛ Room، DataStore و recovery journal نباید ناخواسته تغییر کنند.
-- **Encoder/decoder bound:** encode و decode باید یک limit واحد داشته باشند؛ ساخت backup بزرگ‌تر از سقف قابل decode باید پیش از تحویل فایل fail شود، نه اینکه backup غیرقابل‌بازیابی تولید کند.
-- **Backward compatibility:** fixtureهای نسخه‌دار v1/v4/v5 و defaultهای nullable/empty را حفظ کن؛ حداقل یک legacy v4 encrypted backup باید end-to-end از repository در Room + DataStore restore شود.
-- **Room atomicity:** خطای تزریق‌شده پس از پاک‌سازی جدول‌ها و هنگام insert باید کل transaction را rollback کند؛ یکپارچگی چند جدول پس از خطا assert شود.
-- **Cross-store crash recovery:** journal پیش از mutation پایدار نوشته شود؛ اگر بازگردانی DataStore یا Room شکست خورد journal باقی بماند؛ retry باید هر دو store را برگرداند و فقط پس از موفقیت هر دو journal را پاک کند.
-- **Large dataset:** حداقل 1,500 trade record و 300 reminder به‌صورت encrypted export/preview/restore round-trip شود.
-**پذیرش:** Fast Gate سبز روی exact head؛ شکست هر ورودی نامعتبر بدون mutation؛ restore نسخه قدیمی با داده شناخته‌شده کامل؛ transaction و retry crash recovery اثبات‌شده.
-
-### 4. K6 — تقویم جلالی و ارقام فارسی
-- تبدیل تاریخ/نمایش جلالی، ارقام فارسی و ورودی مختلط را با مرز روز، leap year و timezone تست کن.
-- اگر dependency جدید لازم شد، قبل از افزودن آن ADR و approval لازم است.
-
-### 5. L1-L2 — Playbook و روان‌شناسی ژورنال
+### 3. L1-L2 — Playbook و روان‌شناسی ژورنال
 - setupهای کاربرساخته، rule checklist نرم، setup tags و خلاصه عملکرد هر setup را اضافه کن؛ ناقص‌بودن checklist هرگز ذخیره معامله را مسدود نکند.
 - emotion قبل/بعد، mistake tags و plan-adherence را اختیاری و محلی ثبت کن.
 - تمام فیلدهای Room این گروه با هم طراحی و در یک migration واحد پیاده شوند؛ snapshot، preservation، backup bump و restore سازگار اجباری.
 - تست کن رکورد قدیمی بدون tag/emotion معتبر بماند و آمار کم‌نمونه هشدار دهد.
 
-### 6. L3 — آمار حرفه‌ای ژورنال
+### 4. L3 — آمار حرفه‌ای ژورنال
 - expectancy، profit factor، max drawdown بر حسب R، streak و breakdown نماد/session/weekday را از داده ثبت‌شده محاسبه کن.
 - heatmap ساعت×روز با timezone محلی و minimum-sample warning؛ نتیجه خالی/نامعتبر صریح باشد.
 - property/edge tests و توضیح فرمول‌ها را اضافه کن.
 
-### 7. L4 + L6 — فیلتر، خروجی و جست‌وجوی محلی
+### 5. L4 + L6 — فیلتر، خروجی و جست‌وجوی محلی
 - saved filters برای نماد/تاریخ/setup/session/account و ترکیب فیلترها.
 - export CSV/Markdown فقط از طریق SAF و با preview/redaction مناسب.
 - هسته `PersianTextNormalizer` برای ی/ي، ک/ك، ارقام، اعراب و ZWNJ در domain موجود است؛ آن را به جست‌وجوی notes/tags/symbol و saved filters متصل کن؛ بدون network.
 - هر تغییر Room در این گروه یک migration تجمیعی و تست سازگاری واحد داشته باشد.
 
-### 8. M1-M2 — قوانین ریسک و پیگیری Prop Firm
+### 6. M1-M2 — قوانین ریسک و پیگیری Prop Firm
 - `TradeRiskRuleEvaluator` برای daily loss، max trades/day و cooldown در domain موجود است؛ wiring به DataStore، rule editor، bannerهای Trading/Today و تست rehydrate لازم است؛ weekly loss و Prop Firm profile هنوز open هستند.
 - پروفایل Prop Firm فقط دستی؛ thresholdهای daily/overall drawdown و هشدار با منبع ورودی نمایش داده شوند.
 - هیچ سفارش یا پوزیشن اجرا/تغییر نمی‌شود و هیچ عدد فرضی ساخته نمی‌شود.
 
-### 9. M3-M4 — metadata و چندحسابی محلی
+### 7. M3-M4 — metadata و چندحسابی محلی
 - account/instrument metadata فقط user-entered و nullable؛ منبع و زمان تأیید مشخص باشد.
 - position sizing تا تکمیل balance/equity، tick/contract size، tick value، lot step/min/max و currency معتبر disabled بماند.
 - محاسبه فقط با metadata کامل، synthetic fixtures و rounding/currency-unavailable tests فعال شود.
 - چندحسابی و currency isolation را در repository/reporting و backup تست کن؛ credentials ممنوع.
 
-### 10. N1-N3 — بینش و مرور هفتگی آفلاین
+### 8. N1-N3 — بینش و مرور هفتگی آفلاین
 - correlation توصیفی sleep/habit/focus/hydration با trade outcomes، minimum sample و missing-data policy.
 - readiness/discipline score با formula versioned و وزن‌های قابل تنظیم و bounded.
 - weekly review محلی و قابل ویرایش؛ timezone و داده ناقص صریح؛ هیچ medical advice یا causal claim تولید نشود.
 
-### 11. O1 — قفل محلی اپ
+### 9. O1 — قفل محلی اپ
 - `AppLockPolicy` هسته lockout/backoff، timeout، clock rollback و PIN validation را دارد؛ BiometricPrompt، hash امن PIN با API پلتفرم، نگهداری state، Permission Center و مسیر recovery هنوز open هستند؛ هیچ biometric data یا plaintext PIN ذخیره نشود.
 - biometric unavailable/enrollment changed، background/resume و recovery tests؛ permission rationale/revoke guidance.
 
-### 12. O2 — Widget، quick capture و Tile
+### 10. O2 — Widget، quick capture و Tile
 - Today/Next task snapshot با empty/stale state؛ quick capture فقط task یا trade note.
 - Quick Settings Tile فقط navigation یا quick capture بی‌خطر؛ هیچ order action یا متن حساس روی lock screen.
 - process death، update و privacy tests؛ permission جدید اضافه نشود.
 
 
-### 13. O4 — Tablet/Foldable و تنظیمات حرکتی
+### 11. O4 — Tablet/Foldable و تنظیمات حرکتی
 - window size classes، fold/unfold، multi-window و adaptive navigation.
 - dynamic color opt-in با contrast semantic؛ reduced-motion preference رعایت شود.
 - RTL/LTR و font scale در Heavy UI suite پوشش داده شود.
 
-### 14. O6 — پشتیبان‌گیری زمان‌بندی‌شده
+### 12. O6 — پشتیبان‌گیری زمان‌بندی‌شده
 - WorkManager محلی و بدون foreground service؛ SAF URI با grant قابل revoke و recovery.
 - atomic temp/replace، آخرین backup status و هشدار عدم پشتیبان برای N روز.
 - retry/process death/reboot/storage full/SAF revoke/restore tests؛ بدون INTERNET.
 
-### 15. O7 — یادآور زمینه‌ای
+### 13. O7 — یادآور زمینه‌ای
 - ruleهای opt-in از داده محلی و rate-limited؛ quiet hours، dedupe، timezone و notification channel.
 - snooze/disable/revoke tests؛ reminder هیچ‌وقت completion را ثبت نکند.
 
@@ -117,4 +103,4 @@
 - **Q-U:** پس از Release Candidate و approval کتبی؛ در این برنامه اجرایی نیستند.
 
 ## اقدام بعدی
-P1-B persistence همچنان Blocked است و بدون root-cause مستقل migration/restore بازگشایی نمی‌شود؛ K3 و O3 و DOC-03/K1 تکمیل شده‌اند؛ K4 در PR و منتظر Fast Gate است؛ پس از سبزشدن K4، K6 آغاز می‌شود؛ P4 Heavy UI/TalkBack و Device QA بازند.
+P1-B persistence همچنان Blocked است و تا جداسازی root-causeهای migration/restore بازگشایی نمی‌شود؛ P4 از نظر پیاده‌سازی و Regressionها پیشرفت کرده اما Heavy UI/TalkBack و Device QA بازند؛ پس از پذیرش‌های لازم، L1-L2 گروه بعدی است.

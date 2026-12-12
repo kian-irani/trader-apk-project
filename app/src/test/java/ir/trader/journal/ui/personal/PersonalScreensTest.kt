@@ -95,11 +95,14 @@ class PersonalScreensTest {
         composeRule.onNodeWithTag("personal_add_event").performClick()
         composeRule.onNodeWithTag("personal_event_title").performTextClearance()
         composeRule.onNodeWithTag("personal_event_title").performTextInput("جلسه مهم")
+        composeRule.onNodeWithTag("personal_event_date").performTextClearance()
+        composeRule.onNodeWithTag("personal_event_date").performTextInput("۱۴۰۵/۰۹/۲۱")
         composeRule.onNodeWithTag("personal_event_save").performClick()
         composeRule.runOnIdle {
             assertNotNull(saved)
             assertEquals("جلسه مهم", saved!!.title)
             val zone = ZoneId.of("Asia/Tehran")
+            assertEquals("2026-12-12", Instant.ofEpochMilli(saved!!.startsAtEpochMillis).atZone(zone).toLocalDate().toString())
             assertEquals(9, Instant.ofEpochMilli(saved!!.startsAtEpochMillis).atZone(zone).hour)
             assertEquals(10, Instant.ofEpochMilli(saved!!.endsAtEpochMillis).atZone(zone).hour)
             assertEquals(true, saved!!.endsAtEpochMillis > saved!!.startsAtEpochMillis)
@@ -122,7 +125,7 @@ class PersonalScreensTest {
         composeRule.onNodeWithText("درآمد و هزینه").performClick()
         composeRule.onNodeWithTag("personal_add_transaction").performClick()
         composeRule.onNodeWithTag("personal_finance_amount").performTextClearance()
-        composeRule.onNodeWithTag("personal_finance_amount").performTextInput("125.00")
+        composeRule.onNodeWithTag("personal_finance_amount").performTextInput("۱۲۵.۰۰")
         composeRule.onNodeWithTag("personal_finance_save").performClick()
         composeRule.runOnIdle {
             assertNotNull(saved)

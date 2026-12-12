@@ -1,3 +1,9 @@
+## Unreleased — Jalali calendar and Persian date input
+
+- Add pure Jalali/Gregorian conversion with Nowruz, leap-year, month-length and supported-range tests; canonical stored dates remain Gregorian.
+- Add a Saturday-first Jalali Planner date picker and Persian date/time formatting; accept Persian and Arabic-Indic digits in date, time, reminder and manual-finance input while keeping financial display values ASCII/LTR.
+- Keep Gregorian date selection for non-Persian locales. No runtime dependency, permission, network access, Room migration or backup-format change.
+
 ## Unreleased — backup resilience hardening
 
 - Enforce the same 10,000,000-character limit in backup encoding and decoding so the app cannot emit an encrypted backup that its own bounded decoder rejects.
