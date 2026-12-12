@@ -2,7 +2,7 @@ package ir.trader.journal.ui.reports
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertDoesNotExist
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -148,11 +148,11 @@ class LifeAndFinanceReportsScreenTest {
 
         compose.onNodeWithTag("reports_section_life").performClick()
         compose.onNodeWithText("میانگین خواب").assertIsDisplayed()
-        compose.onNodeWithTag("life_report_empty").assertDoesNotExist()
+        assertEquals(0, compose.onAllNodesWithTag("life_report_empty").fetchSemanticsNodes().size)
 
         compose.onNodeWithTag("reports_section_wellness").performClick()
         compose.onNodeWithText("جلسه‌های تمرکز").assertIsDisplayed()
-        compose.onNodeWithTag("wellness_report_empty").assertDoesNotExist()
+        assertEquals(0, compose.onAllNodesWithTag("wellness_report_empty").fetchSemanticsNodes().size)
     }
 
     @Test
