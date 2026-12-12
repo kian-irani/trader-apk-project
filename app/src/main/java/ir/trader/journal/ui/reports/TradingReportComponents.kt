@@ -61,15 +61,8 @@ import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.CardDefaults
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import ir.trader.journal.domain.presentation.PnlTone
-import ir.trader.journal.domain.presentation.TraderPresentation
-import ir.trader.journal.ui.components.v2.TraderStatTile
 import ir.trader.journal.ui.components.v2.traderSemanticColors
-import java.time.DayOfWeek
 
 @Composable
 internal fun weekdayLabel(day: DayOfWeek): String = stringResource(when (day) {
