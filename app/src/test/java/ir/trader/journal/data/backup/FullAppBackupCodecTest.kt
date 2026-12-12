@@ -36,6 +36,27 @@ class FullAppBackupCodecTest {
     }
 
     @Test
+    fun decodesFrozenOriginalVersionOneBackupFixtureWithoutLosingLegacyRecords() {
+        val fixture = requireNotNull(javaClass.getResource("/backup/legacy-full-app-v1.json"))
+            .readText()
+
+        val decoded = FullAppBackupCodec.decode(fixture)
+
+        assertEquals(1, decoded.room.tradeRecords.size)
+        val trade = decoded.room.tradeRecords.single()
+        assertEquals("legacy-v1-trade", trade.id)
+        assertEquals("XAUUSD", trade.symbol)
+        assertNull(trade.accountAlias)
+        assertNull(trade.profitCurrencyCode)
+        assertNull(trade.mt5AccountTicket)
+        assertEquals("legacy-v1-inbox", decoded.room.mt5InboxEvents.single().id)
+        assertEquals(1, decoded.reminders.reminders.size)
+        assertEquals(1, decoded.reminders.logs.size)
+        assertNull(decoded.reminders.reminders.single().generatedContentFingerprint)
+        assertNull(decoded.reminders.reminders.single().snoozedUntilEpochMillis)
+    }
+
+    @Test
     fun legacyV6BackupWithoutPlaybookFieldsRestoresWithEmptyDefaults() {
         val current = FullAppBackupCodec.encode(samplePayload())
         val legacy = current
