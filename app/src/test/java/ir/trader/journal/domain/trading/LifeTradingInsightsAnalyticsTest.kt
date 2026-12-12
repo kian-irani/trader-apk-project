@@ -69,7 +69,7 @@ class LifeTradingInsightsAnalyticsTest {
     @Test
     fun correlationRequiresFourteenMatchedDaysAndDoesNotInventMissingFeatureValues() {
         val sleeps = (0..12).map { day ->
-            val wake = start.plusDays(day.toLong() + 1).atStartOfDay(zone).toInstant().toEpochMilli()
+            val wake = start.plusDays(day.toLong()).atTime(23, 0).atZone(zone).toInstant().toEpochMilli()
             SleepRecord(
                 id = "sleep-$day",
                 bedtimeEpochMillis = wake - 7L * 60L * 60L * 1000L,
