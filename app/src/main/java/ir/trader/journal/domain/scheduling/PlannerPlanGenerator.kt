@@ -106,6 +106,11 @@ object PlannerPlanGenerator {
                 }
                 if (overlap != null) {
                     conflicts += PlannerGenerationConflict(candidate, overlap)
+                    if (sameId != null) {
+                        // Do not remove an existing generated task when its replacement conflicts.
+                        deletions.remove(sameId.id)
+                        protectedIds += sameId.id
+                    }
                     return@forEach
                 }
                 upserts[id] = candidate
