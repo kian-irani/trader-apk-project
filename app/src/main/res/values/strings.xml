@@ -13,4 +13,14 @@
     <string name="mt5_capture_warning_queue_full">The MT5 review queue has reached 500 pending events. New alerts will not be saved until you review or remove an item.</string>
     <string name="mt5_capture_warning_storage_error">An MT5 notification could not be saved. Some alerts may not have reached the review queue; check the app storage state.</string>
     <string name="mt5_capture_warning_dismiss">Dismiss warning</string>
+
+    <string name="planner_trading_windows_label">Trading windows (optional)</string>
+    <string name="planner_trading_windows_help">Example: 10:00-13:00, 16:30-18:00. Overnight windows such as 22:00-02:00 are supported.</string>
+    <string name="planner_trading_windows_invalid">Enter trading windows using HH:mm-HH:mm.</string>
+    <string name="planner_trading_windows_count">%1$d trading windows</string>
+    <string name="planner_reminder_impact">%1$d reminders to create · %2$d to update · %3$d to cancel</string>
+    <string name="planner_reminder_impact_loading">Reminder impact will appear after reminders finish loading.</string>
+    <string name="planner_conflict_outside_awake">%1$s is outside the configured awake window.</string>
+    <string name="planner_conflict_non_training">%1$s falls on a day not selected for training.</string>
+    <string name="planner_conflict_outside_trading">%1$s is outside configured trading windows.</string>
 </resources>
