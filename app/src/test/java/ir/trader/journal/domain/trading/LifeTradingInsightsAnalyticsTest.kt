@@ -26,7 +26,7 @@ class LifeTradingInsightsAnalyticsTest {
     fun correlationsRemainSeparatedByAccountAndCurrencyAndUseOnlyMatchedLocalDays() {
         val sleeps = (0..15).map { day ->
             val date = start.plusDays(day.toLong())
-            val wake = date.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
+            val wake = date.atTime(23, 0).atZone(zone).toInstant().toEpochMilli()
             SleepRecord(
                 id = "sleep-$day",
                 bedtimeEpochMillis = wake - (360L + day * 10L) * 60_000L,
