@@ -23,4 +23,15 @@
     <string name="planner_conflict_outside_awake">%1$s is outside the configured awake window.</string>
     <string name="planner_conflict_non_training">%1$s falls on a day not selected for training.</string>
     <string name="planner_conflict_outside_trading">%1$s is outside configured trading windows.</string>
+
+    <string name="welcome_tour_title">Welcome to Life &amp; Trading Assistant</string>
+    <string name="welcome_tour_subtitle">A private, offline workspace for your daily routine and trading journal.</string>
+    <string name="welcome_tour_planner">Daily planner</string>
+    <string name="welcome_tour_planner_detail">Build a routine, review upcoming activities and manage reminders. A reminder never records an activity as completed.</string>
+    <string name="welcome_tour_journal">Manual trading journal</string>
+    <string name="welcome_tour_journal_detail">Record trades and review decisions locally. No orders are placed or changed.</string>
+    <string name="welcome_tour_privacy">Your data stays on this device</string>
+    <string name="welcome_tour_privacy_detail">Optional notification access and other permissions are explained separately and can be declined.</string>
+    <string name="welcome_tour_start">Set up my workspace</string>
+    <string name="welcome_tour_skip">Skip introduction</string>
 </resources>
