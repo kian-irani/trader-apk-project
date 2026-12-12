@@ -144,7 +144,7 @@ fun OnboardingScreen(
                 )
                 Text("روزهای تمرین", style = MaterialTheme.typography.titleSmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                    listOf("ش" to 1, "ی" to 2, "د" to 4, "س" to 8, "چ" to 16, "پ" to 32, "ج" to 64).forEach { (label, bit) ->
+                    listOf("ش" to 32, "ی" to 64, "د" to 1, "س" to 2, "چ" to 4, "پ" to 8, "ج" to 16).forEach { (label, bit) ->
                         androidx.compose.material3.FilterChip(
                             selected = trainingDays and bit != 0,
                             onClick = { trainingDays = trainingDays xor bit },
@@ -498,7 +498,7 @@ fun SettingsScreen(
                     )
                     Text("روزهای تمرین", style = MaterialTheme.typography.titleSmall)
                     Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                        listOf("ش" to 1, "ی" to 2, "د" to 4, "س" to 8, "چ" to 16, "پ" to 32, "ج" to 64).forEach { (label, bit) ->
+                        listOf("ش" to 32, "ی" to 64, "د" to 1, "س" to 2, "چ" to 4, "پ" to 8, "ج" to 16).forEach { (label, bit) ->
                             androidx.compose.material3.FilterChip(
                                 selected = trainingDays and bit != 0,
                                 onClick = { trainingDays = trainingDays xor bit },
