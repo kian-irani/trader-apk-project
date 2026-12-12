@@ -37,6 +37,7 @@ import ir.trader.journal.ui.components.TraderStatusChip
 import ir.trader.journal.ui.components.TraderStatusTone
 import ir.trader.journal.ui.components.TraderLoadingState
 import ir.trader.journal.ui.components.TraderErrorState
+import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.FullAppBackupRestorePreview
 import ir.trader.journal.domain.model.FullAppBackupRestoreResult
@@ -220,6 +221,13 @@ fun FullAppBackupScreen(
                 verticalArrangement = Arrangement.spacedBy(TraderSpacing.formGap),
             ) {
                 Text("بازیابی از فایل", style = MaterialTheme.typography.titleMedium)
+                if (encryptedBackup == null) {
+                    TraderEmptyState(
+                        "فایلی انتخاب نشده است.",
+                        "برای بررسی و بازیابی، فایل پشتیبان رمزگذاری‌شده را از حافظه یا فضای ذخیره‌سازی انتخاب کنید.",
+                        Modifier.testTag("backup_restore_empty"),
+                    )
+                }
                 Button(
                     onClick = { openDocument.launch(arrayOf("application/octet-stream", "text/plain", "*/*")) },
                     enabled = !busy,
