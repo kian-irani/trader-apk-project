@@ -151,6 +151,7 @@ fun TradingScreen(
     var exportFormat by remember { mutableStateOf(TradeExportFormat.CSV) }
     var exportStatus by remember { mutableStateOf<String?>(null) }
     var exportFailure by remember { mutableStateOf<String?>(null) }
+    var filterFailure by remember { mutableStateOf<String?>(null) }
     var pendingExport by remember { mutableStateOf<ByteArray?>(null) }
     var exportBusy by remember { mutableStateOf(false) }
     var datePickerTarget by remember { mutableStateOf<TradeDateTarget?>(null) }
@@ -444,6 +445,7 @@ fun TradingScreen(
                     onValueChange = {
                         filterCriteria = filterCriteria.copy(query = it.take(120))
                         selectedSavedFilterId = null
+                        filterFailure = null
                     },
                     modifier = Modifier.fillMaxWidth().testTag("trade_filter_search"),
                     label = { Text(stringResource(R.string.trade_filter_search_label)) },
@@ -604,12 +606,14 @@ fun TradingScreen(
                                     onClick = {
                                         coroutineScope.launch {
                                             runCatching { onDeleteFilter(saved.id) }
-                                                .onSuccess {
-                                                    if (selectedSavedFilterId == saved.id) {
-                                                        selectedSavedFilterId = null
-                                                        filterCriteria = TradeFilterCriteria()
-                                                    }
-                                                }
+                                        .onSuccess {
+                                            filterFailure = null
+                                            if (selectedSavedFilterId == saved.id) {
+                                                selectedSavedFilterId = null
+                                                filterCriteria = TradeFilterCriteria()
+                                            }
+                                        }
+                                        .onFailure { filterFailure = context.getString(R.string.trade_filter_save_failed) }
                                         }
                                     },
                                     modifier = Modifier.testTag("trade_saved_filter_remove_" + saved.id),
@@ -618,6 +622,7 @@ fun TradingScreen(
                         }
                     }
                 }
+                filterFailure?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("trade_filter_error")) }
                 exportStatus?.let { Text(it, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("trade_filter_export_success")) }
                 exportFailure?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("trade_filter_export_error")) }
             }
@@ -707,9 +712,11 @@ fun TradingScreen(
                             coroutineScope.launch {
                                 runCatching { onSaveFilter(saved) }
                                     .onSuccess {
+                                        filterFailure = null
                                         selectedSavedFilterId = saved.id
                                         showSaveFilterDialog = false
                                     }
+                                    .onFailure { filterFailure = context.getString(R.string.trade_filter_save_failed) }
                             }
                         }
                     },
