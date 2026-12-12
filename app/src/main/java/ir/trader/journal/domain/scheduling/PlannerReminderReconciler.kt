@@ -42,6 +42,7 @@ object PlannerReminderReconciler {
             if (!task.isEnabled || dateEpochDay < today.toEpochDay()) return@mapNotNull null
             val state = stateByTaskDate[task.id to dateEpochDay]?.state
             if (state in setOf(
+                    DailyTaskState.STARTED,
                     DailyTaskState.DONE,
                     DailyTaskState.SKIPPED,
                     DailyTaskState.CANCELLED,
