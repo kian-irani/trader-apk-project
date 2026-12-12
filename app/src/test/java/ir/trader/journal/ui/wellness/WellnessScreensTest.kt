@@ -4,6 +4,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -51,6 +52,7 @@ class WellnessScreensTest {
         onDeleteExerciseSet: (String) -> Unit = {},
         onDeleteFocusSession: (String) -> Unit = {},
         enabledModules: Set<String> = AppModuleRegistry.ids,
+        isLoading: Boolean = false,
     ) {
         composeRule.setContent {
             TraderJournalTheme {
@@ -63,6 +65,7 @@ class WellnessScreensTest {
                     focusSessions = focusSessions,
                     timezoneId = "Asia/Tehran",
                     enabledModules = enabledModules,
+                    isLoading = isLoading,
                     onSaveWorkoutPlan = { onSaveWorkoutPlan(it) },
                     onDeleteWorkoutPlan = { onDeleteWorkoutPlan(it) },
                     onSaveWorkoutSession = { onSaveWorkoutSession(it) },
@@ -78,6 +81,14 @@ class WellnessScreensTest {
                 )
             }
         }
+    }
+
+    @Test
+    fun wellnessLoadingStateIsDistinctFromAnEmptyModule() {
+        render(enabledModules = setOf("fitness"), isLoading = true)
+        composeRule.onNodeWithTag("wellness_loading").assertIsDisplayed()
+        composeRule.onNodeWithText("در حال بارگذاری اطلاعات…").assertIsDisplayed()
+        composeRule.onNodeWithText("هنوز برنامه تمرینی ثبت نشده است.").assertDoesNotExist()
     }
 
     @Test
