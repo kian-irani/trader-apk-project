@@ -252,6 +252,7 @@ private fun AccountMetadataEditorDialog(
                     label = { Text(stringResource(R.string.trading_metadata_account_alias)) },
                     supportingText = { Text(stringResource(R.string.trading_metadata_account_alias_help)) },
                     singleLine = true,
+                    enabled = initial == null,
                 )
                 OutlinedTextField(
                     value = currency,
