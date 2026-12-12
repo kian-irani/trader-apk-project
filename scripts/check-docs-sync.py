@@ -13,7 +13,7 @@ from docs_sync_policy import (
     all_milestone_ids,
     classify_milestone_state,
     donation_wallet_errors,
-    milestone_ids,
+    milestone_parity_errors,
     schema_version_errors,
     table_milestone_states,
 )
@@ -52,27 +52,7 @@ for name, document in (("README.md", readme), ("README.fa.md", readme_fa)):
 if re.search(r"Project state\s*[—-]\s*\d|وضعیت پروژه\s*[—-]\s*[۰-۹0-9]", readme + "\n" + readme_fa):
     errors.append("README files must not contain a hardcoded mutable project-state date")
 
-en_ids, fa_ids, status_ids = milestone_ids(readme), milestone_ids(readme_fa), all_milestone_ids(status)
-if en_ids != fa_ids:
-    errors.append(f"README milestone tables differ: en-only={sorted(en_ids-fa_ids)}, fa-only={sorted(fa_ids-en_ids)}")
-missing = (en_ids | fa_ids) - status_ids
-if missing:
-    errors.append(f"README milestone IDs missing from docs/STATUS.md: {sorted(missing)}")
-
-en_states = table_milestone_states(readme)
-fa_states = table_milestone_states(readme_fa)
-status_states = table_milestone_states(status, state_column=1)
-# STATUS records the UX range in its narrative summary rather than individual table rows.
-if re.search(r"UX-00.{0,12}UX-07.{0,100}(?:Partial|ناقص)", status, re.IGNORECASE):
-    status_states.update({f"UX-{n:02d}": "partial" for n in range(8)})
-for milestone in sorted(en_ids):
-    expected = status_states.get(milestone, "unknown")
-    if en_states.get(milestone, "unknown") != fa_states.get(milestone, "unknown"):
-        errors.append(f"README milestone state differs between languages for {milestone}")
-    if expected == "unknown":
-        errors.append(f"docs/STATUS.md has no normalized state for {milestone}")
-    elif en_states.get(milestone, "unknown") != expected:
-        errors.append(f"README milestone state for {milestone} differs from STATUS: README={en_states.get(milestone)}, STATUS={expected}")
+errors.extend(milestone_parity_errors(readme, readme_fa, status))
 
 # VERSION is the canonical default version; build.gradle may override it only via APP_VERSION_NAME.
 version_match = re.search(r"versionName\(System\.getenv\('APP_VERSION_NAME'\)\s*\?:\s*'([^']+)'", app_gradle)
