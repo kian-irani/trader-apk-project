@@ -1,4 +1,4 @@
-# وضعیت جاری پروژه — 2026-12-11
+# وضعیت جاری پروژه — 2026-12-12
 
 > این سند فقط وضعیت جاری و موانع را نگه می‌دارد؛ SHA، Run ID و تاریخچه کامل در GitHub هستند.
 > آخرین main بررسی‌شده: Fast Gate، Workflow lint، Legacy JS path check و Safe topic branch cleanup موفق بوده‌اند. Heavy suite طبق سیاست جدید روی preview tag، schedule هفتگی یا dispatch اجرا می‌شود و هنوز اجرای end-to-end آن در این handoff ثبت نشده است.
@@ -20,7 +20,7 @@
 | مرحله | وضعیت | خروجی باقی‌مانده |
 |---|---|---|
 | P0 — Legacy audit | Complete | هشت تصویر با grammar مصنوعی map شده‌اند؛ parser boundary و structured-field assertions تثبیت شده‌اند |
-| P1 — MT5 engine | In progress | normalization و order operation/type ادغام شدند؛ Market با `price=null` در Room v8 و Backup v4 پشتیبانی می‌شود؛ semantic price fields، related tickets، event model، matching، replay و SL/TP history باز است |
+| P1 — MT5 engine | In progress | normalization، order operation/type و تفکیک ticketهای order/deal و related-order در parser ادغام شدند؛ inbox persistence فیلدهای semantic price همچنان Blocked است؛ position ticket، account/server identity، matching، replay و SL/TP history بازند |
 | P2 — Automatic planner | Planned | template catalog، generator، preview و regeneration امن |
 | P3 — Welcome/Settings | Partial | wizard کامل، resume و Settings جامع |
 | P4 — UX/QA | Partial | state matrix، RTL/LTR، TalkBack، font scale و APK آزمایشی |
@@ -33,16 +33,17 @@
 - دو Screenshot مستقل گوشی، هشت اعلان MetaTrader 5/LiteFinance-MT5-Demo را نشان می‌دهند: Market Buy/Sell، Deal، دو Position Modified (تغییر مستقل SL و TP)، و Added/Canceled Sell Limit. login، ticket و مقادیر مالی تصویرها در repo ذخیره نمی‌شوند.
 
 ## وضعیت Native
-- MT5 semantic price parser/domain mapping is merged. PR #328 persistence work remains unmerged and Blocked: Room migration fixtures fail and legacy Backup v4 compatibility test removes fields outside the inbox payload. No Room v9/Backup v5 persistence is present on main; import guard depends on this work.
+- MT5 semantic price parser/domain mapping is merged. Semantic inbox persistence remains unmerged and Blocked: Room migration fixtures fail and legacy Backup v4 compatibility test removes fields outside the inbox payload. No Room v9/Backup v5 persistence is present on main; import guard depends on this work.
+- MT5 ticket parsing now separates order and deal header tickets as String values and extracts only the explicit `based on order #ticket` relationship; long values and leading zeroes are preserved. Position ticket extraction waits for an explicit Position Modified grammar.
 - MT5: NotificationListener، دو Gate رضایت، فیلتر منبع، parser محدود ORDER/DEAL، Room Inbox و import با تأیید کاربر موجودند.
-- MT5 gap: normalization و Market no-price در Room v8/Backup v4 پیاده شده‌اند؛ semantic parser/domain mapping merged است اما inbox persistence (PR #328) پس از سه چرخه CI در وضعیت Blocked قرار دارد؛ import guard، based-on-order ticket، Position Modified، explicit zero/removal، matching قطعی و partial close بازند.
+- MT5 gap: normalization و Market no-price در Room v8/Backup v4 پیاده شده‌اند؛ semantic parser/domain mapping و استخراج related-order ticket در parser ادغام شده‌اند اما inbox persistence پس از سه چرخه CI Blocked است؛ import guard، position ticket، Position Modified، explicit zero/removal، matching قطعی و partial close بازند.
 - Planner: task، recurring item و checklist موجودند؛ template catalog و auto-generation/regeneration بازند.
 - Onboarding/Settings: هسته و Permission Center وجود دارند؛ Welcome معرفی‌محور و wizard قابل Resume کامل نیستند.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. P1: پس از Market nullable، MT5-01.5b را اجرا کن: تفکیک entry/trigger/execution/deal price بدون تکیه بر فیلد مالی مبهم `price`.
-2. ادامه P1: ticketهای order/deal/position، account/server identity، Position Modified و SL/TP null/zero/history؛ matching فقط با ticket معتبر و ambiguity در Review.
+1. P1: inbox persistence MT5-01.5b.2 پس از رفع سه شکست CI و سبزشدن exact-head ادامه می‌یابد؛ تا آن زمان import guard وابسته Blocked می‌ماند.
+2. ادامه P1: MT5-01.7 account/server identity؛ سپس Position Modified، position ticket، SL/TP null/zero/history و matching فقط با ticket معتبر و ambiguity در Review.
 3. سپس P2: قالب‌های برنامه و generator قطعی با Preview و regeneration ایمن؛ بعد P3 و P4 طبق PLAN.
 4. پس از P0–P4، Step A تکمیلی DOC-03، سپس Step B و C؛ K2 فقط Release preparation؛ L5/N4/O5 و مجوزهای جدید Needs-Owner.
 

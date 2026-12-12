@@ -38,6 +38,12 @@ data class Mt5NotificationEvent(
     val executionPrice: Double? = null,
     /** Price reported by a DEAL notification. */
     val dealPrice: Double? = null,
+    /** Ticket of the order represented by this event; remains a String to preserve all digits. */
+    val orderTicket: String? = null,
+    /** Ticket of the deal represented by this event; remains a String to preserve all digits. */
+    val dealTicket: String? = null,
+    /** Explicit `based on order #...` relationship; never inferred from symbol or time. */
+    val relatedOrderTicket: String? = null,
 )
 
 object Mt5NotificationParser {
@@ -48,6 +54,7 @@ object Mt5NotificationParser {
     private val sl = Regex("""(?:^|\s)sl:\s*(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
     private val tp = Regex("""(?:^|\s)tp:\s*(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
     private val profit = Regex("""(?:^|\s)profit:\s*(-?(?:\d{1,3}(?:[ ,]\d{3})+|\d+)(?:\.\d+)?)(?:\s+([A-Za-z]{3,4})(?![A-Za-z]))?""", RegexOption.IGNORE_CASE)
+    private val relatedOrderTicket = Regex("""(?:^|\s)BASED ON ORDER #(\d+)(?=$|[,\s])""", RegexOption.IGNORE_CASE)
     private val validTail = Regex(
         """^(?!.*\bDONE\b.*\bDONE\b)(?:\s*(?:DONE|SL:\s*-?\d+(?:\.\d+)?|TP:\s*-?\d+(?:\.\d+)?|PROFIT:\s*-?(?:\d{1,3}(?:[ ,]\d{3})+|\d+)(?:\.\d+)?(?:\s+(?!DONE\b)[A-Z]{3,4})?|BASED ON ORDER #\d+)(?:\s*,?\s*(?:DONE|SL:\s*-?\d+(?:\.\d+)?|TP:\s*-?\d+(?:\.\d+)?|PROFIT:\s*-?(?:\d{1,3}(?:[ ,]\d{3})+|\d+)(?:\.\d+)?(?:\s+(?!DONE\b)[A-Z]{3,4})?|BASED ON ORDER #\d+))*)?\s*$""",
     )
@@ -82,6 +89,8 @@ object Mt5NotificationParser {
 
         val tail = values["tail"]?.value.orEmpty()
         if (!validTail.matches(tail)) return null
+        val relatedOrderMatches = relatedOrderTicket.findAll(tail).toList()
+        if (relatedOrderMatches.size > 1) return null
         val stopLossField = optionalNumber(tail, "sl", sl)
         val takeProfitField = optionalNumber(tail, "tp", tp)
         val profitField = optionalNumber(tail, "profit", profit)
@@ -162,6 +171,9 @@ object Mt5NotificationParser {
             triggerPrice = triggerPrice,
             executionPrice = null,
             dealPrice = dealPrice,
+            orderTicket = values["ticket"]?.value.takeIf { eventKind == Mt5EventKind.ORDER },
+            dealTicket = values["ticket"]?.value.takeIf { eventKind == Mt5EventKind.DEAL },
+            relatedOrderTicket = relatedOrderMatches.singleOrNull()?.groupValues?.get(1),
         )
     }
 

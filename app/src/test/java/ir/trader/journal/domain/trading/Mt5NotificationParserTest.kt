@@ -414,4 +414,38 @@ class Mt5NotificationParserTest {
             ),
         )
     }
+
+    @Test
+    fun preservesOrderAndDealTicketsAsStringsAndExtractsExplicitRelatedOrderTicket() {
+        val orderTicket = "00000000000000000098765432101234567890"
+        val relatedOrderTicket = "00000000000000000012345678901234567890"
+        val order = Mt5NotificationParser.parse(
+            "'123456': added order #$orderTicket buy limit 0.10 XAUUSD at 2650.50",
+            1_800_000_000_000L,
+        )!!
+        val deal = Mt5NotificationParser.parse(
+            "'123456': deal #00000000000000000098765432101234567891 buy 0.10 XAUUSD at 2650.50 done, based on order #$relatedOrderTicket",
+            1_800_000_000_001L,
+        )!!
+
+        assertEquals(orderTicket, order.referenceTicket)
+        assertEquals(orderTicket, order.orderTicket)
+        assertNull(order.dealTicket)
+        assertNull(order.relatedOrderTicket)
+
+        assertEquals("00000000000000000098765432101234567891", deal.referenceTicket)
+        assertEquals("00000000000000000098765432101234567891", deal.dealTicket)
+        assertNull(deal.orderTicket)
+        assertEquals(relatedOrderTicket, deal.relatedOrderTicket)
+    }
+
+    @Test
+    fun rejectsDuplicateRelatedOrderTicketInsteadOfChoosingOne() {
+        assertNull(
+            Mt5NotificationParser.parse(
+                "'123456': deal #987 buy 0.10 XAUUSD at 2650.50 done, based on order #111, based on order #222",
+                1_800_000_000_000L,
+            ),
+        )
+    }
 }
