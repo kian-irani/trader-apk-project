@@ -300,7 +300,7 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 ### K — Quality closure
 - **K1 Docs-sync guard:** schema version و milestone state در README/FEATURES/STATUS یکسان؛ docs-sync محلی و سریع با regression برای drift.
 - **K2 Accessibility release suite:** تمام مقصدهای Planner، Calendar، Personal، Wellness، Reports، MT5 Inbox، Backup، Settings و Onboarding در RTL/LTR، font scale 1.0/1.3/1.8 و TalkBack semantics؛ Heavy suite فقط.
-- **K3 Reports correctness:** win rate، expectancy، profit factor، absolute currency DD، stop-based R DD، longest loss streak، account/currency isolation و DST-safe local-calendar windows؛ formula/property tests و warning کم‌نمونه < ۳۰؛ درصد DD بدون starting balance ممنوع. K3 tests و implementation در جریان تحویل هستند.
+- **K3 Reports correctness:** win rate، expectancy، profit factor، absolute currency DD، stop-based R DD، longest loss streak، account/currency isolation و DST-safe local-calendar windows؛ formula/property tests، warning کم‌نمونه ۱–۲۹، symbol/weekday breakdown و DST-safe local-calendar windows؛ درصد DD بدون starting balance ممنوع. K3 implementation در انتظار exact-head Fast Gate است.
 - **K4 Backup resilience:** corrupt/wrong-password/truncated/large/interrupted/older-version restore؛ عدم تغییر داده موجود در شکست.
 - **K5 Device acceptance:** چک‌لیست و اجرای مالک روی Galaxy A53 برای MT5، Health Connect، SAF، alarms/Doze/reboot، RTL/TalkBack و performance؛ Needs-User.
 - **K6 Persian calendar:** Jalali date logic و Persian digits با storage canonical و تست leap-year/timezone؛ dependency جدید فقط با ADR.
