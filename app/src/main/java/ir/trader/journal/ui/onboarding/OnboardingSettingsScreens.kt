@@ -877,10 +877,13 @@ fun SettingsScreen(
                 title = { Text(stringResource(R.string.settings_reset_preferences_title)) },
                 text = { Text(stringResource(R.string.settings_reset_preferences_confirm)) },
                 confirmButton = {
-                    TextButton(onClick = {
-                        showResetPreferencesDialog = false
-                        onResetPreferences()
-                    }) { Text(stringResource(R.string.settings_reset_preferences_action)) }
+                    TextButton(
+                        onClick = {
+                            showResetPreferencesDialog = false
+                            onResetPreferences()
+                        },
+                        modifier = Modifier.testTag("settings_reset_confirm"),
+                    ) { Text(stringResource(R.string.settings_reset_preferences_action)) }
                 },
                 dismissButton = {
                     TextButton(onClick = { showResetPreferencesDialog = false }) {
