@@ -191,6 +191,7 @@ class PlannerPlanGeneratorTest {
             updatedAtEpochMillis = 10L,
             generatedFromTemplateId = template.id,
             generatedFromTemplateVersion = template.version,
+            generatedFingerprint = "a".repeat(64),
         )
         val staleTask = staleDraft.copy(generatedFingerprint = PlannerTaskFingerprint.compute(staleDraft))
         val generatedReminder = PlannerReminderReconciler.reconcile(
