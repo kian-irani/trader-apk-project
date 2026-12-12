@@ -28,6 +28,10 @@ import ir.trader.journal.ui.components.TraderStateHost
 import ir.trader.journal.ui.components.TraderScreenState
 import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.ui.components.v2.TraderChoice
+import ir.trader.journal.ui.components.v2.TraderChoiceChips
+import ir.trader.journal.ui.components.v2.TraderHeroCard
+import ir.trader.journal.ui.components.v2.TraderStatTile
 import ir.trader.journal.ui.util.DateFormatter
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
@@ -84,11 +88,43 @@ fun PlannerScreen(
             onDateChange = onDateChange,
             onPickDate = { showDatePicker = true },
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-            TextButton(onClick = { onDateChange(selectedDate.minusWeeks(1)) }) { Text("هفته قبل") }
-            TextButton(onClick = { onDateChange(selectedDate.plusWeeks(1)) }) { Text("هفته بعد") }
+        TraderChoiceChips(
+            choices = listOf(
+                TraderChoice("previous_week", "هفته قبل"),
+                TraderChoice("next_week", "هفته بعد"),
+            ),
+            selectedIds = emptySet(),
+            onToggle = { choice ->
+                when (choice) {
+                    "previous_week" -> onDateChange(selectedDate.minusWeeks(1))
+                    "next_week" -> onDateChange(selectedDate.plusWeeks(1))
+                }
+            },
+            modifier = Modifier.fillMaxWidth().testTag("planner_week_navigation"),
+        )
+        if (!isLoading && dayTasks.isNotEmpty()) {
+            TraderHeroCard(
+                title = "پیشرفت روز انتخاب‌شده",
+                headline = "${summary.completed} از ${summary.total} فعالیت انجام شده",
+                progressPercent = summary.progressPercent,
+                supporting = "فعالیت‌های ثبت‌شده برای همین روز",
+                modifier = Modifier.testTag("planner_day_progress"),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                TraderStatTile(
+                    label = "انجام‌شده",
+                    value = summary.completed.toString(),
+                    modifier = Modifier.weight(1f),
+                )
+                TraderStatTile(
+                    label = "کل فعالیت‌ها",
+                    value = summary.total.toString(),
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        } else if (!isLoading) {
+            Text("فعالیت‌ها: ${summary.total}  •  انجام‌شده: ${summary.completed}", style = MaterialTheme.typography.bodyMedium)
         }
-        Text("فعالیت‌ها: ${summary.total}  •  انجام‌شده: ${summary.completed}", style = MaterialTheme.typography.bodyMedium)
         TraderStateHost(
             state = when {
                 isLoading -> TraderScreenState.Loading("در حال بارگذاری برنامه…", "planner_loading")
