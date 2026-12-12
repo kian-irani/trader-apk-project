@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -161,9 +160,9 @@ class TradingMetadataPanelTest {
             }
         }
 
-        compose.onNodeWithTag("trading_metadata_account_account-1").assertExists()
-        compose.onNodeWithTag("trading_metadata_instrument_XAUUSD").assertExists()
-        compose.onNodeWithTag("trading_metadata_edit_account_account-1").assertExists()
-        compose.onNodeWithTag("trading_metadata_delete_instrument_XAUUSD").assertExists()
+        compose.onNodeWithTag("trading_metadata_account_account-1").assertIsDisplayed()
+        compose.onNodeWithTag("trading_metadata_instrument_XAUUSD").assertIsDisplayed()
+        compose.onNodeWithTag("trading_metadata_edit_account_account-1").assertIsDisplayed()
+        compose.onNodeWithTag("trading_metadata_delete_instrument_XAUUSD").assertIsDisplayed()
     }
 }
