@@ -7,7 +7,7 @@
 - محصول: Native Android فارسی‌محور و Offline-first با Kotlin، Jetpack Compose، Room و DataStore.
 - WebView/HTML/JavaScript Bridge/PWA از Runtime خارج‌اند؛ asset mirror قدیمی اکنون زیر docs/archive/legacy-web است و در APK بسته‌بندی نمی‌شود.
 - Life Planner، Planner دستی، Journal، Reports، Health Connect read-only و Backup/Restore در Native وجود دارند؛ UX و پذیرش نهایی باز است.
-- Room schema فعلی v10؛ Migrationهای 8→9 و 9→10 و snapshot KSP تولیدشده؛ Backup codec v7؛ هر تغییر Room نیازمند generated snapshot، migration، حفظ داده و backup/restore سازگار است.
+- Room schema v11؛ Migration 10→11 برای metadata حساب/نماد و snapshot KSP تولیدشده در CI؛ Backup codec v8 با decode سازگار نسخه v7؛ هر تغییر Room نیازمند generated snapshot، migration، حفظ داده و backup/restore سازگار است.
 - INTERNET، Analytics، cloud SDK، broker credentials و هرگونه اجرای سفارش MT5 ممنوع‌اند.
 
 ## وضعیت CI و تحویل
@@ -23,7 +23,7 @@
 | P1 — MT5 engine | In progress; persistence Blocked | parser و domain core خالص برای account/ticket matcher، partial-close ledger، append-only SL/TP history و review preview اضافه شده‌اند؛ Room/Backup هنوز identity و semantic fields را نگه نمی‌دارند و Inbox همچنان fail-closed است |
 | P2 — Automatic planner | Complete | قالب‌های versioned، generator قطعی، routine constraints، preview اثر task/reminder، regeneration آینده‌محور، reconcile پایدار و حفاظت snooze/user edits؛ Backup v6 با restore سازگار v5 |
 | P3 — Welcome/Settings | Complete | Welcome tour، wizard resumable، انتخاب template با preview واقعی generator، ذخیره انتخاب، Settings گروه‌بندی‌شده و reset تأییدشده preferences؛ حذف داده‌های Room عمداً جدا نگه داشته شده است |
-| P4 — UX/QA | In progress | missing-data Empty state در گزارش زندگی/سلامت؛ Backup busy/error semantic states؛ RTL و font-scale 1.8 در Personal/Wellness/Reports/Backup/Onboarding؛ مسیر بازگشایی Welcome از Settings؛ full Heavy/TalkBack و Device QA بازند |
+| P4 — UX/QA | In progress | `TraderStateHost` در Planner/Checklist/Life/Wellness/Reports/Trading list و پیش‌نمایش read-only خروج MT5 پس از انتخاب صریح معامله؛ Today/Personal/TradingReports item-scope/Backup/Onboarding/Settings/MT5 Inbox، Heavy/TalkBack و Device QA بازند |
 
 ## شواهد Legacy
 - ZIP با ۳۵ ورودی استخراج شد؛ MtListener.java، mt.js، docs/archive/legacy-web/tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest بررسی شدند.
@@ -41,6 +41,7 @@
 - Planner: task، recurring item و checklist، template catalog/versioning، generator قطعی، routine constraints، preview/apply، regeneration آینده‌محور و reminder reconcile پایدار با حفاظت snooze و user edits کامل‌اند؛ Backup codec v7 با پشتیبانی از بازیابی نسخه‌های قدیمی.
 - Onboarding/Settings: Welcome مستقل، wizard قابل Resume، انتخاب قالب با preview واقعی generator، ذخیره template ID، تنظیمات گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in پیاده شده‌اند؛ Welcome guide اکنون از گروه General در Settings دوباره باز می‌شود؛ پاک‌سازی داده‌های Room خارج از این مسیر است.
 - Market sessions: ساعت محلی London/New York/Tokyo با IANA/DST و ساعت مستقل تهران در Trading نمایش داده می‌شود؛ ساعت کاری صرفاً تخمینی و برچسب‌خورده است؛ زمان سرور فقط از broker offset ذخیره‌شده در Settings خوانده می‌شود؛ بدون شبکه یا market data.
+- M3/M4 metadata: حساب‌ها و مشخصات نماد فقط با ورودی، منبع و زمان تأیید کاربر ذخیره می‌شوند؛ sizing با داده ناقص، ارز ناسازگار، tick distance نامعتبر یا metadata تأییدنشده disabled می‌ماند؛ محاسبه پولی تبدیل ارز انجام نمی‌دهد و هیچ سفارش MT5 ارسال/ویرایش/بسته نمی‌شود؛ Fast Gate و generated Room schema روی PR در حال بررسی است.
 - K3 Reports: محاسبات پایه expectancy/PF، absolute P/L و stop-based R drawdown، longest loss streak، شمار R معتبر، هشدار نمونه و جداسازی account/currency در Fast Gate پوشش دارند.
 - L3 Statistics v2: heatmap واقعی ۷×۲۴ شنبه‌محور بر اساس زمان بسته‌شدن و IANA timezone؛ شمار معاملات و شدت رنگ (نه سود/زیان)، محتوای TalkBack برای هر خانه، حالت خالی open-only، هشدار نمونه کم برای سلول/سشن و آزمون DST/هم‌پوشانی سشن‌ها؛ بدون تغییر Room/Backup.
 - L4/L6 Journal filters, search and export: فیلتر ترکیبی نماد/حساب/ستاپ/سشن/بازه تاریخ، saved filters در DataStore محلی، جست‌وجوی فارسی نرمال‌شده در یادداشت/نماد/ستاپ/برچسب‌ها و CSV/Markdown از SAF با preview؛ شناسه‌ها، account label، ticket بروکر، یادداشت و metadata روان‌شناسی در خروجی پیش‌فرض حذف‌اند؛ بدون Room migration یا network.
