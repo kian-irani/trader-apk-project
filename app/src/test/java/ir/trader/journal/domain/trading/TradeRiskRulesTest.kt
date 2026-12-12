@@ -43,7 +43,7 @@ class TradeRiskRulesTest {
         assertEquals(RuleStatus.WARNING, one(rule, trade("a", -85.0)).status)
         assertEquals(RuleStatus.BREACHED, one(rule, trade("a", -60.0), trade("b", -40.0)).status)
         assertEquals(RuleStatus.OK, one(rule, trade("a", 500.0)).status)
-        assertEquals(RuleStatus.OK, one(rule, trade("a", -100.0), trade("b", 150.0)).status)
+        assertEquals(RuleStatus.BREACHED, one(rule, trade("a", -100.0), trade("b", 150.0)).status)
     }
 
     @Test
@@ -127,7 +127,7 @@ class TradeRiskRulesTest {
 
     @Test
     fun overallLossUsesOnlyRecordedClosedTradesAndIsCurrencyScoped() {
-        val rule = TradeRiskRule.OverallLossLimit(100.0, "USD")
+        val rule = TradeRiskRule.OverallDrawdownLimit(100.0, "USD")
         val oldLoss = trade(
             "old-loss",
             -120.0,
@@ -142,8 +142,8 @@ class TradeRiskRulesTest {
         )
         val evaluation = one(rule, oldLoss, oldGain)
 
-        assertEquals(RuleStatus.WARNING, evaluation.status)
-        assertEquals(90.0, evaluation.observed!!, 0.0)
+        assertEquals(RuleStatus.BREACHED, evaluation.status)
+        assertEquals(120.0, evaluation.observed!!, 0.0)
         assertEquals(
             RuleStatus.UNKNOWN,
             one(rule, oldLoss, trade("unknown-currency", 1.0, cur = null)).status,
@@ -165,16 +165,53 @@ class TradeRiskRulesTest {
             RuleStatus.UNKNOWN,
             one(TradeRiskRule.CooldownAfterLoss(60), incomplete).status,
         )
-        // Cumulative loss does not require close time; a recorded exit and P/L are sufficient.
+        // Peak-to-trough drawdown requires the recorded close time to order the P/L curve.
         assertEquals(
-            RuleStatus.OK,
-            one(TradeRiskRule.OverallLossLimit(100.0, "USD"), incomplete).status,
+            RuleStatus.UNKNOWN,
+            one(TradeRiskRule.OverallDrawdownLimit(100.0, "USD"), incomplete).status,
         )
     }
 
     @Test
-    fun overallLossIgnoresOpenTradesAndNeverRepresentsBrokerEquity() {
-        val rule = TradeRiskRule.OverallLossLimit(50.0, "USD")
+    fun drawdownUsesPeakToTroughSequenceRatherThanOnlyNetProfitLoss() {
+        val firstGain = Instant.parse("2026-01-14T11:00:00Z").toEpochMilli()
+        val laterLoss = Instant.parse("2026-01-14T12:00:00Z").toEpochMilli()
+        val rule = TradeRiskRule.DailyLossLimit(80.0, "USD")
+
+        val evaluation = one(
+            rule,
+            trade("gain", 150.0, closedAt = firstGain, openedAt = firstGain - 60_000L),
+            trade("loss", -85.0, closedAt = laterLoss, openedAt = laterLoss - 60_000L),
+        )
+
+        assertEquals(RuleStatus.BREACHED, evaluation.status)
+        assertEquals(85.0, evaluation.observed!!, 0.0)
+    }
+
+    @Test
+    fun mixedAccountsAreNotCombinedWhenNoJournalAccountIsSelected() {
+        val rule = TradeRiskRule.DailyLossLimit(100.0, "USD")
+        assertEquals(
+            RuleStatus.UNKNOWN,
+            one(
+                rule,
+                trade("account-a", -60.0, alias = "A"),
+                trade("account-b", -60.0, alias = "B"),
+            ).status,
+        )
+        assertEquals(
+            RuleStatus.UNKNOWN,
+            one(
+                TradeRiskRule.MaxTradesPerDay(1),
+                trade("account-a", 1.0, alias = "A"),
+                trade("account-b", 1.0, alias = "B"),
+            ).status,
+        )
+    }
+
+    @Test
+    fun overallDrawdownIgnoresOpenTradesAndNeverRepresentsBrokerEquity() {
+        val rule = TradeRiskRule.OverallDrawdownLimit(50.0, "USD")
         val open = trade("open", -5_000.0, closedAt = null)
         val closed = trade("closed", -40.0)
 
