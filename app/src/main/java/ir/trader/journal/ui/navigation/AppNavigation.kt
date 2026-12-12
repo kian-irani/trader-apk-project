@@ -553,6 +553,7 @@ private fun DestinationPlaceholder(
         Text(
             text = when (destination) {
                 AppDestination.ONBOARDING -> "راه‌اندازی اولیه"
+                AppDestination.WELCOME_TOUR -> "راهنمای شروع"
                 AppDestination.TODAY -> "پایه بومی آماده است؛ داشبورد در NATIVE-05 ساخته می‌شود."
                 AppDestination.PLANNER -> "برنامه‌ریز بومی در NATIVE-05 پیاده‌سازی می‌شود."
                 AppDestination.CHECKLIST -> "چک‌لیست و ذخیره‌سازی در NATIVE-05 پیاده‌سازی می‌شوند."
