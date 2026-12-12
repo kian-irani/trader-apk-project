@@ -1,9 +1,9 @@
 package ir.trader.journal.ui.trading
 
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import ir.trader.journal.domain.trading.Mt5FieldChange
@@ -11,6 +11,7 @@ import ir.trader.journal.domain.trading.Mt5JournalChangePreview
 import ir.trader.journal.domain.trading.Mt5JournalField
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,8 +33,8 @@ class Mt5ChangePreviewCardTest {
             TraderJournalTheme { Mt5ChangePreviewCard(preview) }
         }
         composeRule.onNodeWithTag(Mt5PreviewTags.CARD).assertIsDisplayed()
-        composeRule.onNodeWithTag(Mt5PreviewTags.APPROVE).assertDoesNotExist()
-        composeRule.onNodeWithTag(Mt5PreviewTags.REJECT).assertDoesNotExist()
+        assertTrue(composeRule.onAllNodesWithTag(Mt5PreviewTags.APPROVE).fetchSemanticsNodes().isEmpty())
+        assertTrue(composeRule.onAllNodesWithTag(Mt5PreviewTags.REJECT).fetchSemanticsNodes().isEmpty())
     }
 
     @Test
