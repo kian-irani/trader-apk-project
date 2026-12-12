@@ -112,6 +112,9 @@ data class PlannerGenerationPreview(
     val replacedTaskIds: List<String>,
     val protectedTaskIds: List<String>,
     val conflicts: List<PlannerGenerationConflict>,
+    val remindersToCreateCount: Int = 0,
+    val remindersToUpdateCount: Int = 0,
+    val remindersToCancelCount: Int = 0,
 ) {
     val canApply: Boolean get() = tasksToUpsert.isNotEmpty() || taskIdsToDelete.isNotEmpty()
     val createCount: Int get() = tasksToUpsert.size - replacedTaskIds.size
