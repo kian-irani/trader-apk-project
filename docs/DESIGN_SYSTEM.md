@@ -1,6 +1,6 @@
 # استاندارد طراحی UI/UX — Native Android
 
-> بازبینی: 2026-12-09  
+> بازبینی: 2026-12-12  
 > محدوده: فقط رابط Native با Kotlin و Jetpack Compose. WebView، CSS و PWA خارج از نقشه راه اپلیکیشن‌اند.
 
 ## وضعیت فعلی
