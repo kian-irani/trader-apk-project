@@ -6,9 +6,16 @@ import kotlinx.coroutines.flow.Flow
 interface PlannerRepository {
     fun observeTasks(): Flow<List<PlannerTask>>
     fun observeStatuses(dateEpochDay: Long): Flow<List<DailyTaskStatus>>
+    suspend fun getStatusesBetween(startEpochDay: Long, endEpochDay: Long): List<DailyTaskStatus>
+    suspend fun applyGeneratedChanges(deleteIds: List<String>, upsert: List<PlannerTask>)
     suspend fun saveTask(task: PlannerTask)
     suspend fun saveStatus(status: DailyTaskStatus)
     suspend fun deleteTask(taskId: String)
+}
+interface PlannerTemplateRepository {
+    fun observeTemplates(): Flow<List<PlannerTemplate>>
+    suspend fun saveTemplate(template: PlannerTemplate)
+    suspend fun deleteTemplate(templateId: String)
 }
 interface SleepRepository {
     fun observeRecords(): Flow<List<SleepRecord>>
