@@ -161,13 +161,19 @@ def main() -> None:
                 fail(f"{source_name} must not persist/log raw notification content: {forbidden}")
 
     access_source = ROOT / "app/src/main/java/ir/trader/journal/ui/onboarding/NotificationListenerAccess.kt"
-    settings_source = ROOT / "app/src/main/java/ir/trader/journal/ui/onboarding/OnboardingSettingsScreens.kt"
-    trading_source = ROOT / "app/src/main/java/ir/trader/journal/ui/trading/TradingScreens.kt"
+    settings_directory = ROOT / "app/src/main/java/ir/trader/journal/ui/onboarding"
+    trading_directory = ROOT / "app/src/main/java/ir/trader/journal/ui/trading"
     navigation_source = ROOT / "app/src/main/java/ir/trader/journal/ui/navigation/AppNavigation.kt"
     try:
         access_code = access_source.read_text(encoding="utf-8")
-        settings_code = settings_source.read_text(encoding="utf-8")
-        trading_code = trading_source.read_text(encoding="utf-8")
+        # Consent UI is allowed to move between focused screen files. Validate the package
+        # contract, not one historical oversized filename, so future extractions stay safe.
+        settings_files = sorted(settings_directory.glob("*.kt"))
+        trading_files = sorted(trading_directory.glob("*.kt"))
+        if not settings_files or not trading_files:
+            fail("Native MT5 user-flow source packages are empty")
+        settings_code = "\n".join(path.read_text(encoding="utf-8") for path in settings_files)
+        trading_code = "\n".join(path.read_text(encoding="utf-8") for path in trading_files)
         navigation_code = navigation_source.read_text(encoding="utf-8")
     except OSError as exc:
         fail(f"cannot read Native MT5 user-flow source: {exc}")

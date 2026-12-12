@@ -2,6 +2,7 @@
 """Risk-based security and runtime-quality checks for the Native Android app."""
 from __future__ import annotations
 
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -91,6 +92,26 @@ def main() -> None:
         for token, description in forbidden_runtime_patterns.items():
             if token in text:
                 fail(f"{description} found in production source: {source.relative_to(ROOT)}")
+
+        if source.suffix == ".kt":
+            delegated_state = re.findall(
+                r"(?m)^\s*(val|var)\s+\w+(?:\s*:\s*[^=\n]+)?\s+by\s+"
+                r"(?:remember|rememberSaveable|mutableStateOf|derivedStateOf|produceState)\b",
+                text,
+            )
+            if delegated_state and "import androidx.compose.runtime.*" not in text:
+                required_imports = {"getValue"}
+                if "var" in delegated_state:
+                    required_imports.add("setValue")
+                missing_imports = sorted(
+                    name for name in required_imports
+                    if f"import androidx.compose.runtime.{name}" not in text
+                )
+                if missing_imports:
+                    fail(
+                        f"Compose delegated state in {source.relative_to(ROOT)} is missing "
+                        f"runtime imports: {', '.join(missing_imports)}"
+                    )
 
     service = (JAVA_ROOT / "Mt5NotificationListenerService.kt").read_text(encoding="utf-8")
     coordinator_path = JAVA_ROOT / "platform/Mt5NotificationCaptureCoordinator.kt"

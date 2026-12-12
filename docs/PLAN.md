@@ -10,6 +10,7 @@
 - تمام مقصدها loading، empty، error و success قابل دسترس داشته باشند؛ motion کوتاه و معنادار باشد و reduced-motion رعایت شود.
 - `TradingScreens`، `PlannerScreens` و `OnboardingSettingsScreens` را هنگام تغییر به فایل‌های featureمحور زیر ۴۰۰ خط تقسیم کن.
 - همه رشته‌ها در fa/en، مقادیر مالی LTR، RTL، TalkBack و font scale تا ۱.۸ تست شوند.
+- Fast Gate وجود importهای delegated Compose state (`getValue` و برای `var`، `setValue`) را در همان فایل Kotlin کنترل کند.
 - **وابستگی:** ندارد؛ فایل‌های UI از P1-B persistence جدا هستند و می‌توانند موازی پیش بروند. **وضعیت:** Ready.
 
 ## 3. TRADE-EDIT (D5, D6) — ویرایش معامله بسته‌شده و محاسبه R شناور
