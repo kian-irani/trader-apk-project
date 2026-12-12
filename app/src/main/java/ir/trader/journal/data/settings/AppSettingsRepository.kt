@@ -21,6 +21,10 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
             // Validate and expand module dependencies before mutating any preference.
             val resolvedModules = AppModuleRegistry.resolveEnabled(updated.enabledModules)
             preferences[onboardingKey] = updated.hasCompletedOnboarding
+            preferences[displayNameKey] = updated.displayName
+            preferences[wakeTimeKey] = updated.wakeTimeLocal
+            preferences[sleepTimeKey] = updated.sleepTimeLocal
+            preferences[trainingDaysKey] = updated.trainingDaysMask
             preferences[timezoneKey] = updated.timezoneId
             preferences[localeKey] = updated.localeTag
             preferences[unitsKey] = updated.unitsSystem
@@ -35,6 +39,10 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
 }
 
 private val onboardingKey = booleanPreferencesKey("onboarding_complete")
+private val displayNameKey = stringPreferencesKey("profile_display_name")
+private val wakeTimeKey = stringPreferencesKey("routine_wake_time")
+private val sleepTimeKey = stringPreferencesKey("routine_sleep_time")
+private val trainingDaysKey = intPreferencesKey("routine_training_days_mask")
 private val timezoneKey = stringPreferencesKey("timezone_id")
 private val localeKey = stringPreferencesKey("locale_tag")
 private val unitsKey = stringPreferencesKey("units_system")
@@ -47,6 +55,10 @@ private val notificationsKey = booleanPreferencesKey("notifications_enabled")
 
 private fun Preferences.toAppSettings() = AppSettings(
     hasCompletedOnboarding = this[onboardingKey] ?: false,
+    displayName = this[displayNameKey] ?: "",
+    wakeTimeLocal = this[wakeTimeKey] ?: "07:30",
+    sleepTimeLocal = this[sleepTimeKey] ?: "00:00",
+    trainingDaysMask = this[trainingDaysKey] ?: 31,
     timezoneId = this[timezoneKey] ?: "Asia/Tehran",
     localeTag = this[localeKey] ?: "fa-IR",
     unitsSystem = this[unitsKey] ?: "metric",

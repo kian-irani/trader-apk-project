@@ -28,7 +28,7 @@
 ### 2. P3 — Welcome، onboarding و Settings یکپارچه
 **دامنه:** مسیر راه‌اندازی قابل‌برگشت و تنظیمات با منبع حقیقت واحد.
 - Welcome و tour برای Life Planner، Journal و قابلیت‌های اختیاری؛ فارسی/انگلیسی، RTL/LTR و قابل Skip.
-- Wizard برای profile، routine، timezone، training، trading windows و انتخاب template؛ Back/Next/Skip/Resume و process recreation.
+- Wizard سه‌مرحله‌ای و resumable برای پروفایل اختیاری، timezone/locale، روتین بیداری/خواب و روزهای تمرین، نماد/ماژول‌ها، پیش‌نمایش و دسترسی اختیاری؛ Back/Next/Skip و حفظ state در process recreation؛ typed DataStore و validation.
 - permissionها فقط پس از rationale و هنگام استفاده؛ ردکردن MT5/Health/Notification مانع هسته Life Planner نشود.
 - generated-plan preview پیش از Confirm؛ ذخیره تنظیمات و برنامه به‌صورت atomic؛ ورود مجدد Welcome تنظیمات موجود را overwrite نکند.
 - Settings گروه‌بندی‌شده با Typed DataStore و Repository واحد؛ reset preferences/template/user data مستقل و پاک‌سازی داده نیازمند تأیید باشد.

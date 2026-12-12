@@ -1,3 +1,7 @@
+## Unreleased — onboarding and typed routine settings
+
+- Add a resumable three-step setup wizard, profile and wake/sleep/training preferences in DataStore, editable Settings controls, and validation/regression coverage.
+
 ## Unreleased — planner template generation
 
 - Add versioned built-in/user templates, deterministic future-only generation, editable conflict preview, atomic apply, protected regeneration, Room v9 migration and Backup codec v5 compatibility tests.
