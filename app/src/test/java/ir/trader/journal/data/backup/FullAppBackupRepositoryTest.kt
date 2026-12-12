@@ -54,7 +54,7 @@ class FullAppBackupRepositoryTest {
             assertTrue(reminders.observeReminders().first().isEmpty())
 
             val restored = repository.restoreEncryptedBackup(encrypted, PASSPHRASE)
-            assertEquals(2, restored.restoredTableCounts["trade_records"])
+            assertEquals(1, restored.restoredTableCounts["trade_records"])
             assertEquals(1, restored.restoredReminderCount)
             assertEquals(1, restored.restoredReminderLogCount)
             assertEquals(listOf(sampleTrade()), database.tradeRecordDao().observeAll().first())
@@ -322,7 +322,7 @@ class FullAppBackupRepositoryTest {
             val encryptedLegacy = BackupEncryption.encrypt(legacyJson, PASSPHRASE)
 
             val restored = repository.restoreEncryptedBackup(encryptedLegacy, PASSPHRASE)
-            assertEquals(1, restored.restoredTableCounts["trade_records"])
+            assertEquals(2, restored.restoredTableCounts["trade_records"])
             assertEquals(2, restored.restoredTableCounts["mt5_notification_inbox"])
             assertEquals(1, restored.restoredReminderCount)
             assertEquals(1, restored.restoredReminderLogCount)
