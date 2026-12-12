@@ -21,7 +21,7 @@
 |---|---|---|
 | P0 — Legacy audit | Complete | هشت تصویر با grammar مصنوعی map شده‌اند؛ parser boundary و structured-field assertions تثبیت شده‌اند |
 | P1 — MT5 engine | In progress | parser domain برای Order/Deal/Position Modified، ticketهای typed و old/new SL/TP ادغام شده‌اند؛ Inbox هنوز semantic price و Position Modified را fail-closed رد می‌کند؛ persistence/matching گروه P1-B Blocked است |
-| P2 — Automatic planner | In progress | P2-A ادغام شده؛ P2-B شامل wake/sleep/training/trading-window constraints، توضیح conflict، stable reminder reconcile، snooze و Backup v6 compatibility در حال تحویل است |
+| P2 — Automatic planner | Complete | قالب‌های versioned، generator قطعی، routine constraints، preview اثر task/reminder، regeneration آینده‌محور، reconcile پایدار و حفاظت snooze/user edits؛ Backup v6 با restore سازگار v5 |
 | P3 — Welcome/Settings | Partial | wizard سه‌مرحله‌ای resumable، پروفایل/روتین typed در DataStore و editor تنظیمات ادغام شده؛ trading windows و پیوند generator در P2-B تکمیل می‌شود؛ permissionها opt-in باقی می‌مانند |
 | P4 — UX/QA | In progress | loading/error/empty stateهای مشترک و قابل‌دسترس در Planner/Life/Wellness/Personal/Trading/Reports؛ پوشش Backup/Settings/Onboarding، RTL/LTR و Heavy suite باز است |
 
@@ -42,7 +42,7 @@
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. P1-B: semantic inbox persistence و Backup compatibility همچنان Blocked است؛ P2-B مستقل است و پس از آن P4 screen-state closure ادامه می‌یابد.
+1. P1-B: semantic inbox persistence و Backup compatibility همچنان Blocked است؛ گروه اجرایی بعدی تکمیل P3 (Welcome tour و template selection)، سپس P4 است.
 2. گروه اجرایی بعدی P3: onboarding profile و تنظیمات typed DataStore؛ پس از آن P2-B routine-aware constraints/reminder reconciliation طبق PLAN.
 3. پس از P0–P4، Step A تکمیلی DOC-03، سپس Step B و C؛ K2 فقط Release preparation؛ L5/N4/O5 و مجوزهای جدید Needs-Owner.
 
