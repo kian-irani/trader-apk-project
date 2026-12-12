@@ -108,6 +108,79 @@ class RoomMigrationFixtureTest {
         }
     }
 
+    @Test
+    fun migrationFromExportedV8SchemaPreservesPlannerAndMt5RowsAndAddsTemplateCatalog() {
+        val context = RuntimeEnvironment.getApplication()
+        context.deleteDatabase(TEST_DATABASE_V8_SCHEMA_FIXTURE)
+        val databaseFile = context.getDatabasePath(TEST_DATABASE_V8_SCHEMA_FIXTURE)
+        databaseFile.parentFile?.mkdirs()
+
+        val legacy = SQLiteDatabase.openOrCreateDatabase(databaseFile, null)
+        createDatabaseFromSchemaFixture(legacy, 8)
+        legacy.execSQL(
+            "INSERT INTO planner_tasks (id, title, description, category, scheduledDateEpochDay, startMinuteOfDay, durationMinutes, priority, repeatDaysMask, isEnabled, createdAtEpochMillis, updatedAtEpochMillis) VALUES ('legacy-v8-task', 'جلسه برنامه‌ریزی', NULL, 'routine', 21000, 540, 45, 3, 127, 1, 100, 200)",
+        )
+        legacy.execSQL(
+            "INSERT INTO mt5_notification_inbox (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) VALUES ('legacy-v8-event', 'legacy-v8-digest', '8765432', 'DEAL', '900008', 'SELL', 0.15, 'EURUSD', NULL, 1.095, 1.08, 12.5, 'USD', 1700000100000, 1700000100500, 'PENDING')",
+        )
+        legacy.close()
+
+        val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V8_SCHEMA_FIXTURE)
+            .addMigrations(TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            val database = migrated.openHelper.writableDatabase
+            database.query(
+                "SELECT title, description, category, scheduledDateEpochDay, startMinuteOfDay, durationMinutes, priority, repeatDaysMask, isEnabled, createdAtEpochMillis, updatedAtEpochMillis, generatedFromTemplateId, generatedFromTemplateVersion, generatedFingerprint FROM planner_tasks WHERE id='legacy-v8-task'",
+            ).use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals("جلسه برنامه‌ریزی", cursor.getString(0))
+                assertTrue(cursor.isNull(1))
+                assertEquals("routine", cursor.getString(2))
+                assertEquals(21000L, cursor.getLong(3))
+                assertEquals(540, cursor.getInt(4))
+                assertEquals(45, cursor.getInt(5))
+                assertEquals(3, cursor.getInt(6))
+                assertEquals(127, cursor.getInt(7))
+                assertEquals(1, cursor.getInt(8))
+                assertEquals(100L, cursor.getLong(9))
+                assertEquals(200L, cursor.getLong(10))
+                assertTrue(cursor.isNull(11))
+                assertTrue(cursor.isNull(12))
+                assertTrue(cursor.isNull(13))
+            }
+            database.query(
+                "SELECT deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState FROM mt5_notification_inbox WHERE id='legacy-v8-event'",
+            ).use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals("legacy-v8-digest", cursor.getString(0))
+                assertEquals("8765432", cursor.getString(1))
+                assertEquals("DEAL", cursor.getString(2))
+                assertEquals("900008", cursor.getString(3))
+                assertEquals("SELL", cursor.getString(4))
+                assertEquals(0.15, cursor.getDouble(5), 0.000001)
+                assertEquals("EURUSD", cursor.getString(6))
+                assertTrue(cursor.isNull(7))
+                assertEquals(1.095, cursor.getDouble(8), 0.000001)
+                assertEquals(1.08, cursor.getDouble(9), 0.000001)
+                assertEquals(12.5, cursor.getDouble(10), 0.000001)
+                assertEquals("USD", cursor.getString(11))
+                assertEquals(1_700_000_100_000L, cursor.getLong(12))
+                assertEquals(1_700_000_100_500L, cursor.getLong(13))
+                assertEquals("PENDING", cursor.getString(14))
+            }
+            database.query("SELECT COUNT(*) FROM planner_templates").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals(0, cursor.getInt(0))
+            }
+            assertEquals(10, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+        } finally {
+            migrated.close()
+            context.deleteDatabase(TEST_DATABASE_V8_SCHEMA_FIXTURE)
+        }
+    }
+
     private fun createDatabaseFromSchemaFixture(database: SQLiteDatabase, version: Int) {
         val schemaRelativePath = "ir.trader.journal.data.local.TraderDatabase/$version.json"
         val fixture = sequenceOf(
@@ -146,5 +219,6 @@ class RoomMigrationFixtureTest {
 
     private companion object {
         const val TEST_DATABASE_V7_SCHEMA_FIXTURE = "trader-migration-v7-schema-fixture"
+        const val TEST_DATABASE_V8_SCHEMA_FIXTURE = "trader-migration-v8-schema-fixture"
     }
 }
