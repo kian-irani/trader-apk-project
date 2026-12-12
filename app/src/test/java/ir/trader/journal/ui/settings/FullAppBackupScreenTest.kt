@@ -12,8 +12,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import ir.trader.journal.domain.model.FullAppBackupRestorePreview
 import ir.trader.journal.domain.model.FullAppBackupRestoreResult
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -73,6 +75,28 @@ class FullAppBackupScreenTest {
             compose.onAllNodesWithTag("backup_error_state").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag("backup_error_state").assertIsDisplayed()
+    }
+
+    @Test
+    fun backupCreationShowsBusyStateAndDisablesDuplicateSubmission() {
+        val gate = CompletableDeferred<String>()
+        compose.setContent {
+            FullAppBackupScreen(
+                onCreateBackup = { gate.await() },
+                onPreviewBackup = { _, _ -> error("Preview must not be requested") },
+                onRestoreBackup = { _, _ -> error("Restore must not be requested") },
+            )
+        }
+
+        compose.onNodeWithTag("backup_export_passphrase").performTextInput("correct-horse-12")
+        compose.onNodeWithTag("backup_export_passphrase_confirm").performTextInput("correct-horse-12")
+        compose.onNodeWithTag("backup_create_button").performClick()
+        compose.waitUntil(timeoutMillis = 5_000) {
+            compose.onAllNodesWithTag("backup_busy_state").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("backup_busy_state").assertIsDisplayed()
+        compose.onNodeWithTag("backup_create_button").assertIsNotEnabled()
+        gate.complete("unused")
     }
 
     @Test
