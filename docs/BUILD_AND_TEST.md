@@ -7,7 +7,7 @@
 
 ## 1. Platform boundary
 
-The Android product is Kotlin + Jetpack Compose. WebView, JavaScript bridge, HTML and PWA are not part of the Android runtime or feature roadmap. Do not add new Android product features to legacy web code. The former Web/PWA source, Android asset mirror and Node.js regression suites are preserved under docs/archive/legacy-web/; they are not part of Android packaging or runtime.
+The Android product is Kotlin + Jetpack Compose and remains local-first/offline-first. Network access, cloud sync and analytics are prohibited in the offline build. WebView, JavaScript bridge, HTML and PWA are not part of the Android runtime or feature roadmap. Do not add new Android product features to legacy web code. The former Web/PWA source, Android asset mirror and Node.js regression suites are preserved under docs/archive/legacy-web/; they are not part of Android packaging or runtime.
 
 ## 2. Current toolchain baseline
 
