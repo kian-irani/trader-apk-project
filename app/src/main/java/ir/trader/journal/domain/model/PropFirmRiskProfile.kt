@@ -12,11 +12,13 @@ import java.util.UUID
 data class PropFirmRiskProfile(
     val id: String = UUID.randomUUID().toString(),
     val name: String,
+    /** User-entered document, prop-firm rulebook or personal-plan source for the thresholds. */
+    val sourceLabel: String,
     val currencyCode: String? = null,
     val accountAlias: String? = null,
     val dailyLossLimit: Double? = null,
     val weeklyLossLimit: Double? = null,
-    val overallLossLimit: Double? = null,
+    val overallDrawdownLimit: Double? = null,
     val maxTradesPerDay: Int? = null,
     val cooldownMinutes: Int? = null,
     val updatedAtEpochMillis: Long = System.currentTimeMillis(),
@@ -24,10 +26,11 @@ data class PropFirmRiskProfile(
     init {
         require(id.isNotBlank() && id.length <= 64)
         require(name == name.trim() && name.isNotBlank() && name.length <= 40)
+        require(sourceLabel == sourceLabel.trim() && sourceLabel.isNotBlank() && sourceLabel.length <= 80)
         require(accountAlias == null || (accountAlias == accountAlias.trim() && accountAlias.isNotBlank() && accountAlias.length <= 64))
         require(updatedAtEpochMillis > 0)
 
-        val moneyLimits = listOf(dailyLossLimit, weeklyLossLimit, overallLossLimit)
+        val moneyLimits = listOf(dailyLossLimit, weeklyLossLimit, overallDrawdownLimit)
         require(moneyLimits.all { it == null || (it.isFinite() && it > 0.0 && it <= MAX_LOSS_LIMIT) })
         require(moneyLimits.none { it != null } || isSupportedCurrency(currencyCode))
         require(currencyCode == null || isSupportedCurrency(currencyCode))
@@ -44,8 +47,8 @@ data class PropFirmRiskProfile(
         if (weeklyLossLimit != null && currency != null) {
             add(TradeRiskRule.WeeklyLossLimit(weeklyLossLimit, currency, accountAlias))
         }
-        if (overallLossLimit != null && currency != null) {
-            add(TradeRiskRule.OverallLossLimit(overallLossLimit, currency, accountAlias))
+        if (overallDrawdownLimit != null && currency != null) {
+            add(TradeRiskRule.OverallDrawdownLimit(overallDrawdownLimit, currency, accountAlias))
         }
         maxTradesPerDay?.let { add(TradeRiskRule.MaxTradesPerDay(it, accountAlias)) }
         cooldownMinutes?.let { add(TradeRiskRule.CooldownAfterLoss(it, accountAlias)) }
