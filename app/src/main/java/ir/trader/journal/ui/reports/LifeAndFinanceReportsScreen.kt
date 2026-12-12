@@ -129,7 +129,8 @@ fun LifeAndFinanceReportsScreen(
             } else if (
                 section == ReportSection.LIFE &&
                 recentSleep.isEmpty() &&
-                activeHabits == 0
+                activeHabits == 0 &&
+                recentHabits.isEmpty()
             ) {
                 TraderEmptyState(
                     "هنوز داده‌ای برای گزارش زندگی ثبت نشده است.",
