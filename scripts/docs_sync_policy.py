@@ -148,6 +148,17 @@ def milestone_parity_errors(
     return errors
 
 
+OFFLINE_FIRST_PATTERN = re.compile(r"offline[- /]?first|offline/local-first|آفلاین", re.IGNORECASE)
+
+
+def offline_first_errors(documents: Mapping[str, str]) -> list[str]:
+    errors: list[str] = []
+    for path, document in documents.items():
+        if not OFFLINE_FIRST_PATTERN.search(document):
+            errors.append(f"{path}: offline-first product boundary is not documented")
+    return errors
+
+
 def donation_wallets(document: str) -> list[str]:
     return sorted(set(WALLET_PATTERN.findall(document)))
 
