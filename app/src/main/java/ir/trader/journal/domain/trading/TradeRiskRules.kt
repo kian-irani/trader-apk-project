@@ -92,7 +92,7 @@ object TradeRiskRuleEvaluator {
         fun hasAmbiguousAccountScope(alias: String?): Boolean =
             alias == null && all.map { normalizedAlias(it.accountAlias) }.distinct().size > 1
         fun unknown(limit: Double) = RuleEvaluation(rule, RuleStatus.UNKNOWN, null, limit)
-        fun evaluateRealizedLoss(
+        fun evaluateRealizedDrawdown(
             limit: Double,
             currencyCode: String,
             accountAlias: String?,
@@ -125,7 +125,7 @@ object TradeRiskRuleEvaluator {
         }
 
         return when (rule) {
-            is TradeRiskRule.DailyDrawdownLimit -> evaluateRealizedLoss(
+            is TradeRiskRule.DailyDrawdownLimit -> evaluateRealizedDrawdown(
                 limit = rule.limit,
                 currencyCode = rule.currencyCode,
                 accountAlias = rule.accountAlias,
@@ -134,7 +134,7 @@ object TradeRiskRuleEvaluator {
 
             is TradeRiskRule.WeeklyDrawdownLimit -> {
                 val weekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.SATURDAY))
-                evaluateRealizedLoss(
+                evaluateRealizedDrawdown(
                     limit = rule.limit,
                     currencyCode = rule.currencyCode,
                     accountAlias = rule.accountAlias,
@@ -147,7 +147,7 @@ object TradeRiskRuleEvaluator {
                 }
             }
 
-            is TradeRiskRule.OverallDrawdownLimit -> evaluateRealizedLoss(
+            is TradeRiskRule.OverallDrawdownLimit -> evaluateRealizedDrawdown(
                 limit = rule.limit,
                 currencyCode = rule.currencyCode,
                 accountAlias = rule.accountAlias,
