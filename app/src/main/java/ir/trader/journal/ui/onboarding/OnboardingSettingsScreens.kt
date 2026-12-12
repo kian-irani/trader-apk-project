@@ -51,6 +51,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import ir.trader.journal.domain.model.AppSettings
+import ir.trader.journal.domain.model.PropFirmRiskProfile
+import ir.trader.journal.ui.settings.TradeRiskProfilesSettingsPanel
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.ModuleCategory
 import ir.trader.journal.domain.model.PlannerTemplate
@@ -533,6 +535,9 @@ fun SettingsScreen(
     onOpenWelcomeTour: () -> Unit = {},
     onResetPreferences: () -> Unit = {},
     onSave: (AppSettings) -> Unit,
+    riskProfiles: List<PropFirmRiskProfile> = emptyList(),
+    onSaveRiskProfile: suspend (PropFirmRiskProfile) -> Unit = {},
+    onDeleteRiskProfile: suspend (String) -> Unit = {},
 ) {
     var searchQuery by remember(settings) { mutableStateOf("") }
     var selectedGroup by remember(settings, initialGroup) { mutableStateOf(initialGroup) }
@@ -684,16 +689,21 @@ fun SettingsScreen(
                 }
             }
         }
-        if (selectedGroup == "risk" || selectedGroup == "health") {
-            val riskGroup = selectedGroup == "risk"
+        if (selectedGroup == "risk") {
+            TradeRiskProfilesSettingsPanel(
+                profiles = riskProfiles,
+                onSave = onSaveRiskProfile,
+                onDelete = onDeleteRiskProfile,
+            )
+        } else if (selectedGroup == "health") {
             Card(modifier = Modifier.fillMaxWidth().testTag("settings_group_placeholder")) {
                 Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                     Text(
-                        stringResource(if (riskGroup) R.string.settings_risk_placeholder_title else R.string.settings_health_placeholder_title),
+                        stringResource(R.string.settings_health_placeholder_title),
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Text(
-                        stringResource(if (riskGroup) R.string.settings_risk_placeholder_detail else R.string.settings_health_placeholder_detail),
+                        stringResource(R.string.settings_health_placeholder_detail),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
