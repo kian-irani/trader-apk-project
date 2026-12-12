@@ -128,8 +128,20 @@ private fun Preferences.toOnboardingProfile(): OnboardingProfile {
     val windows = if (storedWindows == null) {
         defaultTradingSessionWindows()
     } else {
+        val accepted = mutableListOf<TradingSessionWindow>()
         storedWindows.mapNotNull(::decodeTradingWindow)
-            .groupBy { it.id }.values.map { it.first() }.sortedBy { it.startMinuteOfDay }
+            .distinctBy { it.id }
+            .sortedBy { it.startMinuteOfDay }
+            .take(12)
+            .forEach { candidate ->
+                val overlapsEnabled = candidate.enabled && accepted.any { existing ->
+                    existing.enabled &&
+                        candidate.startMinuteOfDay < existing.endMinuteOfDay &&
+                        existing.startMinuteOfDay < candidate.endMinuteOfDay
+                }
+                if (!overlapsEnabled) accepted += candidate
+            }
+        accepted
     }
     val wakeMinute = this[wakeMinuteKey] ?: 450
     val sleepMinute = this[sleepMinuteKey] ?: 0
