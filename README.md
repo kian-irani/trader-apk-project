@@ -86,11 +86,11 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 |---|---|---|
 | UX-00…UX-07 | Native design system, modules/settings, onboarding, dashboard, trading, planner and accessibility | Partial; acceptance criteria remain open |
 | NATIVE-10 | MT5 notification listener and review/import pipeline | Partial; supported parser formats work, while full order-type/operation parsing, SL/TP change tracking and ticket-based auto-matching remain planned |
-| NATIVE-10.9 | Close candidate eligibility | PR #219 merged; exact-head and post-merge main CI/CodeQL PASS |
+| NATIVE-10.9 | Close candidate eligibility | Implemented; candidate selection is guarded by domain policy and regression tests |
 | NATIVE-11 | Encrypted Room/DataStore backup and restore | Implemented with automated recovery tests; physical-device QA remains |
 | NATIVE-12 | Life, trading, wellness and finance reports | Integrated; final calculation and UX review remain |
 | NATIVE-13 | Security, accessibility and performance | Partial; full audit and device QA remain |
-| NATIVE-13.1 | Shared component accessibility regression | PR #220 merged with exact-head and post-merge CI/CodeQL PASS; device QA remains |
+| NATIVE-13.1 | Shared component accessibility regression | Implemented; semantics and large-font regressions are covered; device QA remains |
 | NATIVE-14 | Native parity and legacy retirement | Legacy source, asset mirror and all 10 regression suites are archived outside APK; physical-device smoke remains |
 | NATIVE-15 | Native Release Candidate and Preview | Blocked until all quality and device gates pass |
 
