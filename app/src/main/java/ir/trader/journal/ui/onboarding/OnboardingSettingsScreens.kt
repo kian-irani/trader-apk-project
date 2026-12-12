@@ -73,6 +73,7 @@ fun OnboardingScreen(
     var locale by remember(initial) { mutableStateOf(initial.localeTag) }
     var units by remember(initial) { mutableStateOf(initial.unitsSystem) }
     var symbol by remember(initial) { mutableStateOf(initial.primarySymbol) }
+    var brokerOffsetText by remember(initial) { mutableStateOf(initial.brokerUtcOffsetHours.toString()) }
     var planner by remember(initial) { mutableStateOf("planner" in initial.enabledModules) }
     var sleep by remember(initial) { mutableStateOf("sleep" in initial.enabledModules) }
     var trading by remember(initial) { mutableStateOf("trading" in initial.enabledModules) }
@@ -97,12 +98,16 @@ fun OnboardingScreen(
     fun currentSettings(completed: Boolean = false): AppSettings {
         require(runCatching { ZoneId.of(timezone) }.isSuccess) { "منطقه زمانی معتبر نیست." }
         require(symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) { "نماد بازار را وارد کنید." }
+        val brokerOffset = brokerOffsetText.trim().toIntOrNull()
+            ?: throw IllegalArgumentException("اختلاف ساعت سرور باید عدد صحیح باشد.")
+        require(brokerOffset in -12..14) { "اختلاف ساعت سرور باید بین ‎-12 و ‎+14 باشد." }
         return initial.copy(
             hasCompletedOnboarding = completed,
             timezoneId = timezone,
             localeTag = locale,
             unitsSystem = units,
             primarySymbol = symbol,
+            brokerUtcOffsetHours = brokerOffset,
             enabledModules = initial.enabledModules.toMutableSet().apply {
                 if (planner) add("planner") else remove("planner")
                 if (sleep) add("sleep") else remove("sleep")
@@ -174,6 +179,14 @@ fun OnboardingScreen(
                     modifier = Modifier.fillMaxWidth().testTag("onboarding_symbol"),
                     label = { Text("نماد اصلی بازار") },
                     supportingText = { Text("مثلاً XAUUSD") },
+                    singleLine = true,
+                )
+                OutlinedTextField(
+                    value = brokerOffsetText,
+                    onValueChange = { brokerOffsetText = it.filterIndexed { index, c -> c.isDigit() || (index == 0 && (c == '+' || c == '-')) }.take(4) },
+                    modifier = Modifier.fillMaxWidth().testTag("onboarding_broker_utc_offset"),
+                    label = { Text("اختلاف ساعت سرور/چارت با UTC") },
+                    supportingText = { Text("مثلاً +2 برای GMT+2؛ پنجره‌های معاملاتی با این ساعت ثبت می‌شوند.") },
                     singleLine = true,
                 )
                 ChoiceRow("زبان", locale, listOf("fa-IR" to "فارسی", "en-US" to "English")) { locale = it }
