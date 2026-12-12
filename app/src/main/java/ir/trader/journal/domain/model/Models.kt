@@ -42,6 +42,9 @@ data class PlannerTask(
     val isEnabled: Boolean = true,
     val createdAtEpochMillis: Long = System.currentTimeMillis(),
     val updatedAtEpochMillis: Long = createdAtEpochMillis,
+    val generatedFromTemplateId: String? = null,
+    val generatedFromTemplateVersion: Int? = null,
+    val generatedFingerprint: String? = null,
 ) {
     init {
         require(id.isNotBlank() && title.isNotBlank() && category.isNotBlank())
@@ -49,6 +52,11 @@ data class PlannerTask(
         require(durationMinutes == null || durationMinutes in 1..1440)
         require(priority in 0..5 && repeatDaysMask in 0..127)
         require(updatedAtEpochMillis >= createdAtEpochMillis)
+        require((generatedFromTemplateId == null) == (generatedFromTemplateVersion == null))
+        require((generatedFromTemplateId == null) == (generatedFingerprint == null))
+        require(generatedFromTemplateId == null || generatedFromTemplateId.isNotBlank())
+        require(generatedFromTemplateVersion == null || generatedFromTemplateVersion > 0)
+        require(generatedFingerprint == null || generatedFingerprint.matches(Regex("[0-9a-f]{64}")))
     }
 }
 
