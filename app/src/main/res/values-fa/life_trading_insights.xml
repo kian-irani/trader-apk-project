@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="insights_section_title">بینش زندگی و معاملات</string>
     <string name="insights_correlation_title">همبستگی روزانه زندگی و معاملات</string>
     <string name="insights_period_30_days">داده‌های ثبت‌شده از %1$s تا %2$s</string>
     <string name="insights_correlation_disclaimer">همبستگی پیرسون، مقادیر روزانه ثبت‌شده را با خالص سود و زیان روزانه همان حساب ژورنال و همان ارز مقایسه می‌کند. حداقل ۱۴ روز دارای داده متناظر لازم است. همبستگی به معنی علت‌ومعلول نیست، نتیجه آینده را پیش‌بینی نمی‌کند و توصیه پزشکی نیست.</string>
