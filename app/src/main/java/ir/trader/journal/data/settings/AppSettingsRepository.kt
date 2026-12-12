@@ -97,18 +97,26 @@ private fun Preferences.toOnboardingProfile(): OnboardingProfile {
         defaultTradingSessionWindows()
     } else {
         storedWindows.mapNotNull(::decodeTradingWindow)
+            .groupBy { it.id }.values.map { it.first() }.sortedBy { it.startMinuteOfDay }
     }
+    val wakeMinute = this[wakeMinuteKey] ?: 450
+    val sleepMinute = this[sleepMinuteKey] ?: 0
+    val trainingDays = this[trainingDaysKey] ?: 127
+    val trainingDuration = this[trainingDurationKey] ?: 40
+    val trainingLocation = this[trainingLocationKey] ?: "home"
+    val templateId = this[selectedTemplateKey] ?: "builtin:trading-day"
+    val lastStep = this[onboardingStepKey] ?: 0
     return OnboardingProfile(
-        wakeMinuteOfDay = this[wakeMinuteKey] ?: 450,
-        sleepMinuteOfDay = this[sleepMinuteKey] ?: 0,
+        wakeMinuteOfDay = wakeMinute.takeIf { it in 0..1439 } ?: 450,
+        sleepMinuteOfDay = sleepMinute.takeIf { it in 0..1439 } ?: 0,
         trainingEnabled = this[trainingEnabledKey] ?: true,
-        trainingDaysMask = this[trainingDaysKey] ?: 127,
-        trainingDurationMinutes = this[trainingDurationKey] ?: 40,
-        trainingLocation = this[trainingLocationKey] ?: "home",
+        trainingDaysMask = trainingDays.takeIf { it in 0..127 } ?: 127,
+        trainingDurationMinutes = trainingDuration.takeIf { it in 10..240 } ?: 40,
+        trainingLocation = trainingLocation.takeIf { it in setOf("home", "gym", "outdoor") } ?: "home",
         tradingWindows = windows,
-        selectedPlannerTemplateId = this[selectedTemplateKey] ?: "builtin:trading-day",
+        selectedPlannerTemplateId = templateId.takeIf { it.isNotBlank() } ?: "builtin:trading-day",
         welcomeTourCompleted = this[welcomeTourKey] ?: false,
-        lastCompletedStep = this[onboardingStepKey] ?: 0,
+        lastCompletedStep = lastStep.takeIf { it in 0..4 } ?: 0,
     )
 }
 
