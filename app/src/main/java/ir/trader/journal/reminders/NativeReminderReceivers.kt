@@ -43,6 +43,9 @@ object ReminderAlarmScheduler {
     suspend fun scheduleNext(context: Context, afterEpochMillis: Long = System.currentTimeMillis()) {
         val app = TraderAppContainer(context.applicationContext)
         val reminders = app.reminderRepository.observeReminders().first()
+        reminders.filter { reminder ->
+            !reminder.isEnabled || reminder.snoozedUntilEpochMillis?.let { it > afterEpochMillis } != true
+        }.forEach { reminder -> cancel(context, reminder.id) }
         val logs = app.reminderRepository.observeLogs().first()
         val zone = ZoneId.of(app.settings.settings.first().timezoneId)
         val next = reminders.mapNotNull { reminder ->
