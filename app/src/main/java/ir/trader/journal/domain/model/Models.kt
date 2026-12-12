@@ -16,6 +16,7 @@ data class AppSettings(
     val wakeTimeLocal: String = "07:30",
     val sleepTimeLocal: String = "00:00",
     val trainingDaysMask: Int = 31,
+    val tradingWindows: List<PlannerTimeWindow> = emptyList(),
     val enabledModules: Set<String> = AppModuleRegistry.defaults,
     val autoJournalEnabled: Boolean = false,
     val notificationsEnabled: Boolean = true,
@@ -31,6 +32,7 @@ data class AppSettings(
         require(wakeTimeLocal.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")))
         require(sleepTimeLocal.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")))
         require(trainingDaysMask in 0..127)
+        require(tradingWindows.size <= 8 && tradingWindows.map { it.id }.distinct().size == tradingWindows.size)
         require(enabledModules.none(String::isBlank))
     }
 }
