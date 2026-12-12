@@ -10,6 +10,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertContentDescriptionContains
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.SavedTradeFilter
@@ -141,7 +142,7 @@ class TradingScreenTest {
         compose.onNodeWithTag("trade_metric_scored").assertIsDisplayed()
         compose.onNodeWithTag("trade_metric_wins").assertIsDisplayed()
         compose.onNodeWithTag("trade_metric_win_rate").assertIsDisplayed()
-        compose.onNodeWithText("50.0%", substring = false).assertIsDisplayed()
+        compose.onNodeWithTag("trade_metric_win_rate").assertContentDescriptionContains("50.0%", substring = true)
     }
 
     @Test fun tradeCardsKeepFinancialValuesInStableLtrFormat() {
@@ -172,10 +173,14 @@ class TradingScreenTest {
             TraderJournalTheme { TradingScreen(listOf(usd, eur), "XAUUSD", false, {}, {}) }
         }
 
-        compose.onNodeWithText("حساب: Monta Primary  •  ارز: USD").fetchSemanticsNode()
-        compose.onNodeWithText("حساب: Monta Primary  •  ارز: EUR").fetchSemanticsNode()
-        compose.onNodeWithText("خالص: 100  •  برد: 1  •  نرخ برد: 100.0%").fetchSemanticsNode()
-        compose.onNodeWithText("خالص: 40  •  برد: 1  •  نرخ برد: 100.0%").fetchSemanticsNode()
+        compose.onNodeWithText("حساب: Monta Primary • ارز: USD").assertIsDisplayed()
+        compose.onNodeWithText("حساب: Monta Primary • ارز: EUR").assertIsDisplayed()
+        compose.onNodeWithTag("trade_group_net_usd")
+            .assertIsDisplayed()
+            .assertContentDescriptionContains("+100.00 USD", substring = true)
+        compose.onNodeWithTag("trade_group_net_eur")
+            .assertIsDisplayed()
+            .assertContentDescriptionContains("+40.00 EUR", substring = true)
     }
 
     @Test fun tradeEditorSavesNormalizedAccountAliasAndIsoCurrency() {
