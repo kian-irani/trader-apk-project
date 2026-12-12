@@ -20,7 +20,7 @@
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
 | Onboarding / Settings | Partial; P3 in progress | Wizard سه‌مرحله‌ای resumable، preview، پروفایل/روتین typed و تنظیمات بیداری/خواب/روزهای تمرین در حال تحویل؛ Permission Center opt-in؛ CI و device QA بازند |
 | Module registry | Partial | Registry و جست‌وجوی Settings ادغام شده‌اند؛ تمام dependency/navigation/typed preference acceptance هنوز نیازمند بازبینی است |
-| Design system | Partial; P4 in progress | semantic theme، typography، spacing/shape/motion، component gallery و loading/error/empty stateهای مشترک؛ screen coverage، RTL/LTR و visual QA باز است |
+| Design system | Partial; P4 in progress | semantic theme، typography، spacing/shape/motion، component gallery و loading/error/empty stateهای مشترک در Planner/Life/Wellness/Personal/Trading/Reports؛ پوشش Backup/Settings/Onboarding، RTL/LTR و visual QA باز است |
 
 ## زندگی روزمره و بهره‌وری
 
