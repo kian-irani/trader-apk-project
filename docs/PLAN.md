@@ -15,47 +15,34 @@
 
 ## گروه‌های اجرایی به ترتیب
 
-### 1. M1-M2 — قوانین ریسک و پیگیری Prop Firm
-- `TradeRiskRuleEvaluator` برای daily loss، max trades/day و cooldown در domain موجود است؛ wiring به DataStore، rule editor، bannerهای Trading/Today و تست rehydrate لازم است؛ weekly loss و Prop Firm profile هنوز open هستند.
-- پروفایل Prop Firm فقط دستی؛ thresholdهای daily/overall drawdown و هشدار با منبع ورودی نمایش داده شوند.
-- هیچ سفارش یا پوزیشن اجرا/تغییر نمی‌شود و هیچ عدد فرضی ساخته نمی‌شود.
-
-### 2. M3-M4 — metadata و چندحسابی محلی
-- account/instrument metadata فقط user-entered و nullable؛ منبع و زمان تأیید مشخص باشد.
-- position sizing تا تکمیل balance/equity، tick/contract size، tick value، lot step/min/max و currency معتبر disabled بماند.
-- محاسبه فقط با metadata کامل، synthetic fixtures و rounding/currency-unavailable tests فعال شود.
-- چندحسابی و currency isolation را در repository/reporting و backup تست کن؛ credentials ممنوع.
-
-### 3. N1-N3 — بینش و مرور هفتگی آفلاین
-- correlation توصیفی sleep/habit/focus/hydration با trade outcomes، minimum sample و missing-data policy.
-- readiness/discipline score با formula versioned و وزن‌های قابل تنظیم و bounded.
-- weekly review محلی و قابل ویرایش؛ timezone و داده ناقص صریح؛ هیچ medical advice یا causal claim تولید نشود.
-
-### 4. O1 — قفل محلی اپ
+### 1. O1 — قفل محلی اپ
 - `AppLockPolicy` هسته lockout/backoff، timeout، clock rollback و PIN validation را دارد؛ BiometricPrompt، hash امن PIN با API پلتفرم، نگهداری state، Permission Center و مسیر recovery هنوز open هستند؛ هیچ biometric data یا plaintext PIN ذخیره نشود.
 - biometric unavailable/enrollment changed، background/resume و recovery tests؛ permission rationale/revoke guidance.
 
-### 5. O2 — Widget، quick capture و Tile
+### 2. O2 — Widget، quick capture و Tile
 - Today/Next task snapshot با empty/stale state؛ quick capture فقط task یا trade note.
 - Quick Settings Tile فقط navigation یا quick capture بی‌خطر؛ هیچ order action یا متن حساس روی lock screen.
 - process death، update و privacy tests؛ permission جدید اضافه نشود.
 
 
-### 6. O4 — Tablet/Foldable و تنظیمات حرکتی
+### 3. O4 — Tablet/Foldable و تنظیمات حرکتی
 - window size classes، fold/unfold، multi-window و adaptive navigation.
 - dynamic color opt-in با contrast semantic؛ reduced-motion preference رعایت شود.
 - RTL/LTR و font scale در Heavy UI suite پوشش داده شود.
 
-### 7. O6 — پشتیبان‌گیری زمان‌بندی‌شده
+### 4. O6 — پشتیبان‌گیری زمان‌بندی‌شده
 - WorkManager محلی و بدون foreground service؛ SAF URI با grant قابل revoke و recovery.
 - atomic temp/replace، آخرین backup status و هشدار عدم پشتیبان برای N روز.
 - retry/process death/reboot/storage full/SAF revoke/restore tests؛ بدون INTERNET.
 
-### 8. O7 — یادآور زمینه‌ای
+### 5. O7 — یادآور زمینه‌ای
 - ruleهای opt-in از داده محلی و rate-limited؛ quiet hours، dedupe، timezone و notification channel.
 - snooze/disable/revoke tests؛ reminder هیچ‌وقت completion را ثبت نکند.
 
 ## Blocked / Needs-User
+
+- **M1-M2 risk/Prop Firm:** PR دو چرخه اصلاح Fast Gate را مصرف کرد و پس از آن بسته شد؛ آخرین مانع یک assertion در `overallDrawdownIgnoresOpenTradesAndNeverRepresentsBrokerEquity` بود (drawdown برابر ۸۰٪ حد است و باید `WARNING` باشد، اما تست `OK` انتظار دارد). تست حذف یا تضعیف نمی‌شود؛ گروه تا بازبینی مستقل assertion/فرمول Blocked می‌ماند.
+- **M3-M4 account/instrument metadata:** پیاده‌سازی جداگانه شامل schema 11 و migration/backup است، اما snapshot تولیدشده `TraderDatabase/11.json` در دسترس نیست. بدون اجرای KSP/Gradle یا دریافت snapshot واقعی، schema دستی‌سازی یا PR نمی‌شود؛ sizing نیز تا عبور migration و Fast Gate فعال/تحویل‌شده محسوب نمی‌شود.
 
 - **Local data deletion:** پاک‌سازی کامل داده‌های Room در این گروه ارائه نمی‌شود؛ پیش از پیاده‌سازی به طراحی جداگانه برای تأیید صریح، پشتیبان‌گیری و بازیابی نیاز دارد.
 - **P1-B persistence:** Room/Backup wiring برای semantic price، exact identity، partial-close fills و Initial/Current SL/TP همچنان Blocked است؛ migrationهای 7→8 و 8→9 و decode نسخه قدیمی Backup سه root-cause مستقل دارند؛ patch قبلی تکرار نشود و فقط پس از جداسازی fixture-level علت‌ها بازگشایی شود.
@@ -69,4 +56,4 @@
 - **Q-U:** پس از Release Candidate و approval کتبی؛ در این برنامه اجرایی نیستند.
 
 ## اقدام بعدی
-L3 و L4/L6 تکمیل شدند؛ P1-B persistence همچنان تا جداسازی مستقل خطاهای migration/backup Blocked است و P4 Heavy/TalkBack و Galaxy A53 در گروه پذیرش مالک‌محور می‌مانند؛ گروه اجرایی بعدی M1-M2 است.
+اجرای گروه باز بعدی O1 — قفل محلی اپ. M1-M2 و M3-M4 در بخش Blocked باقی می‌مانند؛ P1-B persistence و P4 Heavy/TalkBack و Galaxy A53 نیز مالک‌محور هستند.
