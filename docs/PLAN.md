@@ -35,15 +35,6 @@
 - Permission Center وضعیت واقعی، rationale، مسیر بازکردن تنظیمات Android و revoke handling را نمایش دهد؛ هیچ permission تازه‌ای بدون owner approval.
 **پذیرش:** تست state/process recreation، عدم overwrite و عدم پاک‌سازی ضمنی؛ همه رشته‌ها در fa/en resources.
 
-### 3. P2-B — زمان‌بندی آگاه از روتین و همگام‌سازی یادآورها
-**وابستگی:** پروفایل typed و تنظیمات راه‌اندازی گروه P3.
-- ورودی‌های generator را به wake/sleep، روزهای تمرین، حداکثر ۸ پنجره معاملاتی قابل‌تنظیم، منطقه زمانی IANA و تعهدهای ثابت متصل کن؛ خارج از بازه بیداری، روز تمرین نامعتبر و پنجره بازار conflict توضیح‌دار بساز.
-- پنجره‌های شبانه و عبور از نیمه‌شب، هفته شنبه‌محور، تغییر timezone و DST را با LocalDate/ZoneId صریح مدیریت کن؛ تاریخ broker/server فقط با تنظیم صریح کاربر.
-- برای هر task/reminder تولیدشده شناسه پایدار بساز؛ reconcile اتمیک باید create/update/cancel بدون duplicate انجام دهد و reminder دستی، ویرایش‌شده، خاموش‌شده یا snoozed را حفظ کند؛ fingerprint و snooze در Backup سازگار ذخیره شوند.
-- WorkManager/Alarm receiverهای موجود را منبع زمان‌بندی نگه دار؛ snooze پایدار و local-time scheduling با DST؛ تولید برنامه نباید مجوز تازه یا سرویس ابری اضافه کند.
-- پیش‌نمایش باید علت هر conflict و اثر reminder را نشان دهد؛ Cancel بدون side effect و Apply اتمیک بماند.
-**پذیرش:** تست‌های DST، نیمه‌شب، تغییر timezone، شنبه‌محور، reboot/reconcile، duplicate و حفظ reminder دستی؛ هیچ داده شبکه‌ای یا قیمت/سفارش بازار استفاده نشود.
-
 ### 4. P4 — انسجام UI/UX و پوشش کیفیت Native
 **دامنه:** یکپارچگی مقصدها و stateهای قابل استفاده.
 - navigation/screen inventory را با کد فعلی تطبیق بده؛ duplicate headers/tabs، dead ends و کنترل بی‌عملکرد حذف شوند.
@@ -154,4 +145,4 @@
 - **Q-U:** پس از Release Candidate و approval کتبی؛ در این برنامه اجرایی نیستند.
 
 ## اقدام بعدی
-P1-B در وضعیت Blocked باقی می‌ماند؛ P3 ادغام شده و گروه اجرایی جاری P2-B routine-aware planner/reminder reconciliation است.
+P1-B در وضعیت Blocked باقی می‌ماند؛ P3 به‌دلیل Welcome tour و template selection هنوز باز است و گروه اجرایی بعدی تکمیل P3 خواهد بود؛ سپس P4.
