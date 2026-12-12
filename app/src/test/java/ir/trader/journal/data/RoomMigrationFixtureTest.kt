@@ -116,7 +116,7 @@ class RoomMigrationFixtureTest {
         ).firstOrNull { it.isFile } ?: error("Missing exported Room schema fixture: $schemaRelativePath")
         val schema = JSONObject(fixture.readText()).getJSONObject("database")
         val entities = schema.getJSONArray("entities")
-        val tableToken = 96.toChar() + 36.toChar() + "{TABLE_NAME}" + 96.toChar()
+        val tableToken = 96.toChar().toString() + 36.toChar() + "{TABLE_NAME}" + 96.toChar()
 
         for (index in 0 until entities.length()) {
             val entity = entities.getJSONObject(index)
