@@ -42,6 +42,7 @@ import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.domain.model.defaultPlannerTemplates
 import ir.trader.journal.domain.scheduling.PlannerPlanGenerator
+import ir.trader.journal.domain.model.PlannerRoutineConstraints
 import ir.trader.journal.domain.model.Reminder
 import ir.trader.journal.domain.model.WorkoutPlan
 import ir.trader.journal.domain.model.WorkoutSession
@@ -115,6 +116,28 @@ fun AppNavigation(container: TraderAppContainer) {
         if (reminders != null) {
             runCatching { ReminderAlarmScheduler.scheduleNext(appContext) }
         }
+    }
+
+    LaunchedEffect(
+        tasks,
+        selectedStatuses,
+        selectedDate,
+        today,
+        settings.timezoneId,
+        settings.wakeTimeLocal,
+        settings.sleepTimeLocal,
+        settings.trainingDaysMask,
+        settings.tradingWindows,
+    ) {
+        val currentTasks = tasks ?: return@LaunchedEffect
+        val startEpochDay = today.toEpochDay()
+        val endEpochDay = today.plusDays(31).toEpochDay()
+        val futureStatuses = container.plannerRepository.getStatusesBetween(startEpochDay, endEpochDay)
+        container.reminderRepository.reconcilePlannerReminders(
+            tasks = currentTasks,
+            statuses = futureStatuses,
+            zoneId = zoneId,
+        )
     }
     val wellnessStart = remember(today, zoneId) { today.minusDays(30).atStartOfDay(zoneId).toInstant().toEpochMilli() }
     val wellnessEnd = remember(today, zoneId) { today.plusDays(1).atStartOfDay(zoneId).toInstant().toEpochMilli() }
@@ -434,6 +457,14 @@ fun AppNavigation(container: TraderAppContainer) {
                             dayCount = dayCount,
                             today = today,
                             generatedAtEpochMillis = System.currentTimeMillis(),
+                            routineConstraints = PlannerRoutineConstraints(
+                                timezoneId = settings.timezoneId,
+                                wakeTimeLocal = settings.wakeTimeLocal,
+                                sleepTimeLocal = settings.sleepTimeLocal,
+                                trainingDaysMask = settings.trainingDaysMask,
+                                tradingWindows = settings.tradingWindows,
+                            ),
+                            existingReminders = reminders,
                         )
                     },
                     onApplyGeneration = { preview ->

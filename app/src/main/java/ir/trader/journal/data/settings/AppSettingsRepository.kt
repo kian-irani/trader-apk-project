@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.domain.model.AppModuleRegistry
+import ir.trader.journal.domain.model.PlannerTimeWindow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -25,6 +26,10 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
             preferences[wakeTimeKey] = updated.wakeTimeLocal
             preferences[sleepTimeKey] = updated.sleepTimeLocal
             preferences[trainingDaysKey] = updated.trainingDaysMask
+            preferences[tradingWindowsKey] = updated.tradingWindows.map { window ->
+                listOf(window.id, window.daysMask.toString(), window.startMinuteOfDay.toString(), window.durationMinutes.toString())
+                    .joinToString("|")
+            }.toSet()
             preferences[timezoneKey] = updated.timezoneId
             preferences[localeKey] = updated.localeTag
             preferences[unitsKey] = updated.unitsSystem
@@ -43,6 +48,7 @@ private val displayNameKey = stringPreferencesKey("profile_display_name")
 private val wakeTimeKey = stringPreferencesKey("routine_wake_time")
 private val sleepTimeKey = stringPreferencesKey("routine_sleep_time")
 private val trainingDaysKey = intPreferencesKey("routine_training_days_mask")
+private val tradingWindowsKey = stringSetPreferencesKey("routine_trading_windows")
 private val timezoneKey = stringPreferencesKey("timezone_id")
 private val localeKey = stringPreferencesKey("locale_tag")
 private val unitsKey = stringPreferencesKey("units_system")
@@ -59,6 +65,17 @@ private fun Preferences.toAppSettings() = AppSettings(
     wakeTimeLocal = this[wakeTimeKey] ?: "07:30",
     sleepTimeLocal = this[sleepTimeKey] ?: "00:00",
     trainingDaysMask = this[trainingDaysKey] ?: 31,
+    tradingWindows = this[tradingWindowsKey].orEmpty().sorted().mapIndexed { index, encoded ->
+        val parts = encoded.split('|')
+        require(parts.size == 4) { "Stored trading window is malformed" }
+        PlannerTimeWindow(
+            id = parts[0],
+            label = "پنجره معاملاتی ${index + 1}",
+            daysMask = parts[1].toInt(),
+            startMinuteOfDay = parts[2].toInt(),
+            durationMinutes = parts[3].toInt(),
+        )
+    },
     timezoneId = this[timezoneKey] ?: "Asia/Tehran",
     localeTag = this[localeKey] ?: "fa-IR",
     unitsSystem = this[unitsKey] ?: "metric",

@@ -4,7 +4,10 @@ import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerGenerationConflict
 import ir.trader.journal.domain.model.PlannerGenerationPreview
+import ir.trader.journal.domain.model.PlannerGenerationConflictReason
+import ir.trader.journal.domain.model.PlannerRoutineConstraints
 import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.domain.model.Reminder
 import ir.trader.journal.domain.model.PlannerTaskFingerprint
 import ir.trader.journal.domain.model.PlannerTemplate
 import java.time.LocalDate
@@ -31,6 +34,8 @@ object PlannerPlanGenerator {
         dayCount: Int,
         today: LocalDate,
         generatedAtEpochMillis: Long,
+        routineConstraints: PlannerRoutineConstraints? = null,
+        existingReminders: List<Reminder>? = null,
     ): PlannerGenerationPreview {
         require(dayCount in 1..31)
         require(generatedAtEpochMillis > 0L)
@@ -101,6 +106,27 @@ object PlannerPlanGenerator {
                         return@forEach
                     }
                 }
+                val routineConflict = routineConstraints?.let { routineConflict(candidate, date, it) }
+                if (routineConflict != null) {
+                    val (reason, label) = routineConflict
+                    val constraintTask = PlannerTask(
+                        id = "constraint:${reason.name.lowercase()}:${date.toEpochDay()}",
+                        title = label,
+                        category = "routine_constraint",
+                        scheduledDateEpochDay = date.toEpochDay(),
+                        startMinuteOfDay = candidate.startMinuteOfDay,
+                        durationMinutes = candidate.durationMinutes,
+                        priority = 5,
+                        createdAtEpochMillis = generatedAtEpochMillis,
+                        updatedAtEpochMillis = generatedAtEpochMillis,
+                    )
+                    conflicts += PlannerGenerationConflict(candidate, constraintTask, reason)
+                    if (sameId != null) {
+                        deletions.remove(sameId.id)
+                        protectedIds += sameId.id
+                    }
+                    return@forEach
+                }
                 val overlap = existingInRange.firstOrNull { existing ->
                     existing.id != id &&
                         existing.id !in deletions &&
@@ -129,6 +155,16 @@ object PlannerPlanGenerator {
             if (task.id !in protectedIds) deletions += task.id
         }
 
+        val reminderChanges = if (existingReminders == null) null else routineConstraints?.let { routine ->
+            val finalTasks = existingTasks.filterNot { it.id in deletions } + upserts.values
+            PlannerReminderReconciler.reconcile(
+                existing = existingReminders,
+                tasks = finalTasks,
+                statuses = statuses,
+                zoneId = java.time.ZoneId.of(routine.timezoneId),
+                nowEpochMillis = generatedAtEpochMillis,
+            )
+        }
         return PlannerGenerationPreview(
             templateId = template.id,
             templateName = template.name,
@@ -139,7 +175,59 @@ object PlannerPlanGenerator {
             replacedTaskIds = replacements.toList(),
             protectedTaskIds = protectedIds.toList(),
             conflicts = conflicts,
+            remindersToCreateCount = reminderChanges?.createdCount ?: 0,
+            remindersToUpdateCount = reminderChanges?.updatedCount ?: 0,
+            remindersToCancelCount = reminderChanges?.removedCount ?: 0,
+            reminderImpactAvailable = reminderChanges != null,
         )
+    }
+
+    private fun routineConflict(
+        task: PlannerTask,
+        date: LocalDate,
+        routine: PlannerRoutineConstraints,
+    ): Pair<PlannerGenerationConflictReason, String>? {
+        val start = task.startMinuteOfDay ?: return null
+        val duration = task.durationMinutes ?: return null
+        val end = start + duration
+        val wake = java.time.LocalTime.parse(routine.wakeTimeLocal).toSecondOfDay() / 60
+        val sleep = java.time.LocalTime.parse(routine.sleepTimeLocal).toSecondOfDay() / 60
+        val insideAwakeWindow = if (wake < sleep) {
+            start >= wake && end <= sleep
+        } else {
+            start >= wake || end <= sleep
+        }
+        if (!insideAwakeWindow) {
+            return PlannerGenerationConflictReason.OUTSIDE_AWAKE_WINDOW to "بیرون از بازه بیداری"
+        }
+
+        if (task.category.lowercase() in setOf("training", "workout", "fitness", "exercise")) {
+            val dayBit = 1 shl (date.dayOfWeek.value - 1)
+            if (routine.trainingDaysMask and dayBit == 0) {
+                return PlannerGenerationConflictReason.NON_TRAINING_DAY to "روز انتخاب‌شده برای تمرین نیست"
+            }
+        }
+
+        if (task.category.equals("trading", ignoreCase = true) && routine.tradingWindows.isNotEmpty()) {
+            val fitsWindow = routine.tradingWindows.any { window ->
+                val windowEnd = window.startMinuteOfDay + window.durationMinutes
+                val todayBit = 1 shl (date.dayOfWeek.value - 1)
+                val todaySegmentEnd = minOf(windowEnd, 1440)
+                val fitsToday = window.daysMask and todayBit != 0 &&
+                    start >= window.startMinuteOfDay && end <= todaySegmentEnd
+                val previousDate = date.minusDays(1)
+                val previousBit = 1 shl (previousDate.dayOfWeek.value - 1)
+                val afterMidnightEnd = windowEnd - 1440
+                val fitsAfterMidnight = windowEnd > 1440 &&
+                    window.daysMask and previousBit != 0 &&
+                    start >= 0 && end <= afterMidnightEnd
+                fitsToday || fitsAfterMidnight
+            }
+            if (!fitsWindow) {
+                return PlannerGenerationConflictReason.OUTSIDE_TRADING_WINDOW to "خارج از پنجره معاملاتی تنظیم‌شده"
+            }
+        }
+        return null
     }
 
     private fun overlaps(first: PlannerTask, second: PlannerTask): Boolean {

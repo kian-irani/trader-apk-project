@@ -189,6 +189,54 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun PersianTrainingWeekdayChipsUseMondayFirstStorageMask() {
+        var saved: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme { OnboardingScreen(initial = AppSettings()) { saved = it } }
+        }
+
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_training_day_32").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+
+        composeRule.runOnIdle { assertEquals(63, saved?.trainingDaysMask) }
+    }
+
+    @Test
+    fun settingsCanConfigureAnOvernightTradingWindow() {
+        var saved: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true)) { saved = it }
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_trading_windows").performScrollTo().performTextInput("22:00-02:00")
+        composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
+        composeRule.runOnIdle {
+            assertEquals(1, saved?.tradingWindows?.size)
+            assertEquals(22 * 60, saved?.tradingWindows?.single()?.startMinuteOfDay)
+            assertEquals(4 * 60, saved?.tradingWindows?.single()?.durationMinutes)
+        }
+    }
+
+    @Test
+    fun settingsRejectMalformedTradingWindowWithoutSaving() {
+        var saved: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true)) { saved = it }
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_trading_windows").performScrollTo().performTextInput("25:00-26:00")
+        composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_error").assertExists()
+        composeRule.runOnIdle { assertEquals(null, saved) }
+    }
+
+    @Test
     fun settingsCanSelectAndPersistAmoledTheme() {
         var saved: AppSettings? = null
         composeRule.setContent {

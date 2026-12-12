@@ -41,6 +41,24 @@ class ReminderScheduleTest {
     }
 
     @Test
+    fun persistedSnoozeOverridesTheNextRecurringOccurrenceUntilItExpires() {
+        val snoozeAt = epoch(monday, 9, 25)
+        val reminder = Reminder(
+            title = "آب",
+            hour = 9,
+            minute = 15,
+            daysMask = 127,
+            snoozedUntilEpochMillis = snoozeAt,
+        )
+
+        assertEquals(snoozeAt, nextReminderOccurrence(reminder, epoch(monday, 9, 16), zone))
+        assertEquals(
+            epoch(monday.plusDays(1), 9, 15),
+            nextReminderOccurrence(reminder, snoozeAt, zone),
+        )
+    }
+
+    @Test
     fun rejectsInvalidOneTimeAndRecurringCombinations() {
         org.junit.Assert.assertThrows(IllegalArgumentException::class.java) {
             Reminder(title = "bad", hour = 8, minute = 0, daysMask = 0)

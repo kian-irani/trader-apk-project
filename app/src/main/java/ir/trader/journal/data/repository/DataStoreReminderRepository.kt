@@ -7,6 +7,11 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import ir.trader.journal.domain.model.Reminder
+import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.domain.model.DailyTaskStatus
+import ir.trader.journal.domain.scheduling.PlannerReminderReconciler
+import ir.trader.journal.domain.scheduling.PlannerReminderReconcileResult
+import java.time.ZoneId
 import ir.trader.journal.domain.model.ReminderLog
 import ir.trader.journal.domain.model.ReminderOutcome
 import ir.trader.journal.domain.repository.ReminderRepository
@@ -70,6 +75,23 @@ class DataStoreReminderRepository internal constructor(
         }
     }
 
+    /** Reconciles generated planner reminders in one atomic DataStore edit. */
+    suspend fun reconcilePlannerReminders(
+        tasks: List<PlannerTask>,
+        statuses: List<DailyTaskStatus>,
+        zoneId: ZoneId,
+        nowEpochMillis: Long = System.currentTimeMillis(),
+    ): PlannerReminderReconcileResult {
+        var result: PlannerReminderReconcileResult? = null
+        store.edit { preferences ->
+            val current = decodeReminders(preferences[remindersKey].orEmpty())
+            val reconciled = PlannerReminderReconciler.reconcile(current, tasks, statuses, zoneId, nowEpochMillis)
+            preferences[remindersKey] = encodeReminders(reconciled.reminders)
+            result = reconciled
+        }
+        return checkNotNull(result)
+    }
+
     override suspend fun saveReminder(reminder: Reminder) {
         store.edit { preferences ->
             val current = decodeReminders(preferences[remindersKey].orEmpty()).toMutableList()
@@ -82,12 +104,30 @@ class DataStoreReminderRepository internal constructor(
     override suspend fun deleteReminder(reminderId: String) {
         require(reminderId.isNotBlank())
         store.edit { preferences ->
-            preferences[remindersKey] = encodeReminders(
-                decodeReminders(preferences[remindersKey].orEmpty()).filterNot { it.id == reminderId },
-            )
-            preferences[logsKey] = encodeLogs(
-                decodeLogs(preferences[logsKey].orEmpty()).filterNot { it.reminderId == reminderId },
-            )
+            val current = decodeReminders(preferences[remindersKey].orEmpty())
+            val target = current.firstOrNull { it.id == reminderId }
+            val keepGeneratedCancellation = target != null &&
+                target.id.startsWith("planner-task:") &&
+                target.generatedContentFingerprint != null
+            val retained = if (keepGeneratedCancellation) {
+                current.map { reminder ->
+                    if (reminder.id == reminderId) reminder.copy(
+                        isEnabled = false,
+                        snoozedUntilEpochMillis = null,
+                        updatedAtEpochMillis = maxOf(
+                            System.currentTimeMillis(),
+                            reminder.updatedAtEpochMillis,
+                            reminder.createdAtEpochMillis,
+                        ),
+                    ) else reminder
+                }
+            } else current.filterNot { it.id == reminderId }
+            preferences[remindersKey] = encodeReminders(retained)
+            if (!keepGeneratedCancellation) {
+                preferences[logsKey] = encodeLogs(
+                    decodeLogs(preferences[logsKey].orEmpty()).filterNot { it.reminderId == reminderId },
+                )
+            }
         }
     }
 
@@ -116,6 +156,8 @@ class DataStoreReminderRepository internal constructor(
                         daysMask = item.getInt("daysMask"),
                         oneTimeAtEpochMillis = once,
                         isEnabled = item.optBoolean("isEnabled", true),
+                        generatedContentFingerprint = item.optString("generatedContentFingerprint").takeIf { it.isNotBlank() && it != "null" },
+                        snoozedUntilEpochMillis = item.optLong("snoozedUntilEpochMillis", 0L).takeIf { it > 0L },
                         createdAtEpochMillis = item.getLong("createdAtEpochMillis"),
                         updatedAtEpochMillis = item.getLong("updatedAtEpochMillis"),
                     ),
@@ -136,6 +178,8 @@ class DataStoreReminderRepository internal constructor(
                     .put("daysMask", reminder.daysMask)
                     .put("oneTimeAtEpochMillis", reminder.oneTimeAtEpochMillis ?: JSONObject.NULL)
                     .put("isEnabled", reminder.isEnabled)
+                    .put("generatedContentFingerprint", reminder.generatedContentFingerprint ?: JSONObject.NULL)
+                    .put("snoozedUntilEpochMillis", reminder.snoozedUntilEpochMillis ?: JSONObject.NULL)
                     .put("createdAtEpochMillis", reminder.createdAtEpochMillis)
                     .put("updatedAtEpochMillis", reminder.updatedAtEpochMillis),
             )

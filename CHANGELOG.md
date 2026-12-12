@@ -1,3 +1,7 @@
+## Unreleased — routine-aware planner and reminder reconciliation
+
+- Apply typed wake/sleep/training/trading-window constraints to plan previews; reconcile stable one-time reminders without overwriting manual, edited, disabled or snoozed reminders; persist snooze and upgrade backup codec with v5 restore compatibility.
+
 ## Unreleased — native screen state consistency
 
 - Standardize accessible loading, error and empty-state presentation across Planner, Life, Wellness, Personal, Trading and Reports screens, with focused UI regressions.

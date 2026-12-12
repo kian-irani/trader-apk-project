@@ -50,6 +50,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.ModuleCategory
+import ir.trader.journal.domain.scheduling.formatTradingWindowsInput
+import ir.trader.journal.domain.scheduling.parseTradingWindowsInput
 import java.time.ZoneId
 
 @Composable
@@ -63,6 +65,7 @@ fun OnboardingScreen(
     var locale by rememberSaveable(initial.localeTag) { mutableStateOf(initial.localeTag) }
     var units by rememberSaveable(initial.unitsSystem) { mutableStateOf(initial.unitsSystem) }
     var symbol by rememberSaveable(initial.primarySymbol) { mutableStateOf(initial.primarySymbol) }
+    var tradingWindowsText by rememberSaveable { mutableStateOf(formatTradingWindowsInput(initial.tradingWindows)) }
     var wakeTime by rememberSaveable(initial.wakeTimeLocal) { mutableStateOf(initial.wakeTimeLocal) }
     var sleepTime by rememberSaveable(initial.sleepTimeLocal) { mutableStateOf(initial.sleepTimeLocal) }
     var trainingDays by rememberSaveable(initial.trainingDaysMask) { mutableStateOf(initial.trainingDaysMask) }
@@ -70,6 +73,9 @@ fun OnboardingScreen(
     var sleep by rememberSaveable(initial.enabledModules) { mutableStateOf("sleep" in initial.enabledModules) }
     var trading by rememberSaveable(initial.enabledModules) { mutableStateOf("trading" in initial.enabledModules) }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
+    val tradingWindowsLabel = stringResource(R.string.planner_trading_windows_label)
+    val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
+    val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
     var showPermissions by rememberSaveable { mutableStateOf(false) }
 
     val stepTitles = listOf("شناسه و تنظیمات پایه", "روتین و بخش‌ها", "بازبینی و دسترسی‌های اختیاری")
@@ -141,7 +147,7 @@ fun OnboardingScreen(
                 )
                 Text("روزهای تمرین", style = MaterialTheme.typography.titleSmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                    listOf("ش" to 1, "ی" to 2, "د" to 4, "س" to 8, "چ" to 16, "پ" to 32, "ج" to 64).forEach { (label, bit) ->
+                    listOf("ش" to 32, "ی" to 64, "د" to 1, "س" to 2, "چ" to 4, "پ" to 8, "ج" to 16).forEach { (label, bit) ->
                         androidx.compose.material3.FilterChip(
                             selected = trainingDays and bit != 0,
                             onClick = { trainingDays = trainingDays xor bit },
@@ -158,6 +164,14 @@ fun OnboardingScreen(
                     supportingText = { Text("مثلاً XAUUSD؛ فقط برای نمایش و ژورنال دستی") },
                     singleLine = true,
                 )
+                OutlinedTextField(
+                    value = tradingWindowsText,
+                    onValueChange = { tradingWindowsText = it.take(120); error = null },
+                    modifier = Modifier.fillMaxWidth().testTag("onboarding_trading_windows"),
+                    label = { Text(tradingWindowsLabel) },
+                    supportingText = { Text(tradingWindowsHelp) },
+                    singleLine = false,
+                )
                 Text("بخش‌های فعال", style = MaterialTheme.typography.titleMedium)
                 SettingSwitch("برنامه‌ریزی روزانه", planner, switchTag = "onboarding_module_planner") { planner = it }
                 SettingSwitch("خواب و عادت‌ها", sleep, switchTag = "onboarding_module_sleep") { sleep = it }
@@ -170,6 +184,7 @@ fun OnboardingScreen(
                         Text("منطقه زمانی: $timezone")
                         Text("روتین: بیداری $wakeTime · خواب $sleepTime")
                         Text("نماد ژورنال: $symbol")
+                        Text(stringResource(R.string.planner_trading_windows_count, runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)))
                         Text("روزهای تمرین: ${Integer.bitCount(trainingDays)} روز در هفته")
                         Text("بخش‌ها: " + listOfNotNull(
                             if (planner) "برنامه‌ریزی" else null,
@@ -196,7 +211,7 @@ fun OnboardingScreen(
             }
         }
 
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        error?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("onboarding_error")) }
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
@@ -219,6 +234,8 @@ fun OnboardingScreen(
                                 error = "ساعت خواب باید با قالب HH:mm وارد شود."
                             step == 1 && !symbol.matches(Regex("[A-Z0-9._-]{1,16}")) ->
                                 error = "نماد بازار را وارد کنید."
+                            step == 1 && runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure ->
+                                error = tradingWindowsError
                             else -> { step += 1; error = null }
                         }
                     },
@@ -235,6 +252,8 @@ fun OnboardingScreen(
                             error = "ساعت خواب و بیداری باید با قالب HH:mm وارد شوند."
                         } else if (!symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) {
                             error = "نماد بازار را وارد کنید."
+                        } else if (runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure) {
+                            error = tradingWindowsError
                         } else {
                             onComplete(initial.copy(
                                 hasCompletedOnboarding = true,
@@ -243,6 +262,7 @@ fun OnboardingScreen(
                                 localeTag = locale,
                                 unitsSystem = units,
                                 primarySymbol = symbol,
+                                tradingWindows = parseTradingWindowsInput(tradingWindowsText),
                                 wakeTimeLocal = wakeTime,
                                 sleepTimeLocal = sleepTime,
                                 trainingDaysMask = trainingDays,
@@ -329,6 +349,7 @@ fun SettingsScreen(
     onSave: (AppSettings) -> Unit,
 ) {
     var searchQuery by remember(settings) { mutableStateOf("") }
+    var tradingWindowsText by remember(settings) { mutableStateOf(formatTradingWindowsInput(settings.tradingWindows)) }
     var displayName by remember(settings) { mutableStateOf(settings.displayName) }
     var wakeTime by remember(settings) { mutableStateOf(settings.wakeTimeLocal) }
     var sleepTime by remember(settings) { mutableStateOf(settings.sleepTimeLocal) }
@@ -346,6 +367,9 @@ fun SettingsScreen(
     var notifications by remember(settings) { mutableStateOf(settings.notificationsEnabled) }
     var journalConsent by remember(settings) { mutableStateOf(settings.autoJournalEnabled) }
     var error by remember { mutableStateOf<String?>(null) }
+    val tradingWindowsLabel = stringResource(R.string.planner_trading_windows_label)
+    val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
+    val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
     fun setModuleEnabled(moduleId: String, checked: Boolean) {
         val before = enabledModules
         val updated = if (checked) {
@@ -387,6 +411,7 @@ fun SettingsScreen(
     val showBackup = settingsSearchMatches(searchQuery, "backup", "restore", "پشتیبان‌گیری", "بازیابی اطلاعات")
     val showProfile = settingsSearchMatches(searchQuery, "profile", "name", "پروفایل", "نام نمایشی")
     val showRoutine = settingsSearchMatches(searchQuery, "routine", "wake", "sleep", "training", "روتین", "خواب", "بیداری", "تمرین")
+    val showTradingWindows = settingsSearchMatches(searchQuery, "trading window", "market session", "پنجره معاملاتی", "سشن بازار")
     val showTimezone = settingsSearchMatches(searchQuery, "timezone", "time zone", "منطقه زمانی", "زمان")
     val showLocale = settingsSearchMatches(searchQuery, "language", "locale", "زبان")
     val showUnits = settingsSearchMatches(searchQuery, "units", "measurement", "واحد اندازه‌گیری")
@@ -407,7 +432,7 @@ fun SettingsScreen(
     val showNotifications = settingsSearchMatches(searchQuery, "notifications", "اعلان‌های برنامه", "اعلان‌ها", "نوتیفیکیشن")
     val showMt5Consent = settingsSearchMatches(searchQuery, "mt5", "auto journal", "ژورنال خودکار", "رضایت اعلان", "ترید")
     val showPermissionCenter = settingsSearchMatches(searchQuery, "permissions", "permission", "access", "مجوز", "دسترسی", "آلارم", "اعلان")
-    val hasSearchResults = showBackup || showProfile || showRoutine || showTimezone || showLocale || showUnits || showTheme ||
+    val hasSearchResults = showBackup || showProfile || showRoutine || showTradingWindows || showTimezone || showLocale || showUnits || showTheme ||
         showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter
 
     Column(
@@ -449,6 +474,16 @@ fun SettingsScreen(
                 singleLine = true,
             )
         }
+        if (showTradingWindows) {
+            OutlinedTextField(
+                value = tradingWindowsText,
+                onValueChange = { tradingWindowsText = it.take(120); error = null },
+                modifier = Modifier.fillMaxWidth().testTag("settings_trading_windows"),
+                label = { Text(tradingWindowsLabel) },
+                supportingText = { Text(tradingWindowsHelp) },
+                minLines = 2,
+            )
+        }
         if (showRoutine) {
             Card(modifier = Modifier.fillMaxWidth().testTag("settings_routine_card")) {
                 Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
@@ -469,7 +504,7 @@ fun SettingsScreen(
                     )
                     Text("روزهای تمرین", style = MaterialTheme.typography.titleSmall)
                     Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                        listOf("ش" to 1, "ی" to 2, "د" to 4, "س" to 8, "چ" to 16, "پ" to 32, "ج" to 64).forEach { (label, bit) ->
+                        listOf("ش" to 32, "ی" to 64, "د" to 1, "س" to 2, "چ" to 4, "پ" to 8, "ج" to 16).forEach { (label, bit) ->
                             androidx.compose.material3.FilterChip(
                                 selected = trainingDays and bit != 0,
                                 onClick = { trainingDays = trainingDays xor bit },
@@ -609,7 +644,7 @@ fun SettingsScreen(
             }
         }
         if (showPermissionCenter) PermissionCenter()
-        if (error != null) Text(error!!, color = MaterialTheme.colorScheme.error)
+        if (error != null) Text(error!!, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("settings_error"))
         if (searchQuery.isBlank()) {
             Text(
                 "فونت فارسی: Vazirmatn • فونت لاتین: Inter • مجوز هر دو: SIL Open Font License 1.1",
@@ -624,6 +659,7 @@ fun SettingsScreen(
                     runCatching { ZoneId.of(timezone) }.isFailure -> error = "منطقه زمانی معتبر نیست."
                     !wakeTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")) -> error = "ساعت بیداری باید با قالب HH:mm وارد شود."
                     !sleepTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")) -> error = "ساعت خواب باید با قالب HH:mm وارد شود."
+                    runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure -> error = tradingWindowsError
                     !symbol.matches(Regex("[A-Z0-9._-]{1,16}")) -> error = "نماد بازار معتبر نیست."
                     offset == null || offset !in -12..14 -> error = "اختلاف ساعت بروکر باید بین ۱۲- تا ۱۴ باشد."
                     else -> onSave(
@@ -632,6 +668,7 @@ fun SettingsScreen(
                             wakeTimeLocal = wakeTime,
                             sleepTimeLocal = sleepTime,
                             trainingDaysMask = trainingDays,
+                            tradingWindows = parseTradingWindowsInput(tradingWindowsText),
                             timezoneId = timezone,
                             localeTag = locale,
                             unitsSystem = units,

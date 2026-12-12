@@ -30,6 +30,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
@@ -430,6 +432,20 @@ private fun PlannerTemplateGenerationDialog(
                             Text("ایجاد: ${result.createCount}  •  جایگزینی امن: ${result.replaceCount}")
                             Text("حذف فعالیت‌های تولیدی منسوخ: ${result.taskIdsToDelete.size}")
                             Text("محافظت‌شده: ${result.protectedTaskIds.size}  •  تعارض زمان: ${result.conflicts.size}")
+                            Text(
+                                if (result.reminderImpactAvailable) {
+                                    stringResource(
+                                        R.string.planner_reminder_impact,
+                                        result.remindersToCreateCount,
+                                        result.remindersToUpdateCount,
+                                        result.remindersToCancelCount,
+                                    )
+                                } else {
+                                    stringResource(R.string.planner_reminder_impact_loading)
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.testTag("planner_generation_reminder_impact"),
+                            )
                             result.tasksToUpsert.take(12).forEach { task ->
                                 OutlinedTextField(
                                     value = titleEdits[task.id] ?: task.title,
