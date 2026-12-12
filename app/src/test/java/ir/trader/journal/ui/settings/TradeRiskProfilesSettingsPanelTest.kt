@@ -29,6 +29,7 @@ class TradeRiskProfilesSettingsPanelTest {
         }
 
         compose.onNodeWithTag("risk_profile_name").performTextInput("Manual challenge")
+        compose.onNodeWithTag("risk_profile_source").performTextInput("Challenge rulebook")
         compose.onNodeWithTag("risk_profile_currency").performTextInput("USD")
         compose.onNodeWithTag("risk_profile_daily_loss").performTextInput("100")
         compose.onNodeWithTag("risk_profile_max_trades").performTextInput("3")
@@ -40,7 +41,7 @@ class TradeRiskProfilesSettingsPanelTest {
             assertEquals(100.0, saved!!.dailyLossLimit!!, 0.0)
             assertEquals(3, saved!!.maxTradesPerDay)
             assertEquals(null, saved!!.weeklyLossLimit)
-            assertEquals(null, saved!!.overallLossLimit)
+            assertEquals(null, saved!!.overallDrawdownLimit)
             assertEquals("USD", saved!!.currencyCode)
         }
     }
@@ -58,6 +59,7 @@ class TradeRiskProfilesSettingsPanelTest {
         }
 
         compose.onNodeWithTag("risk_profile_name").performTextInput("No currency")
+        compose.onNodeWithTag("risk_profile_source").performTextInput("Personal plan")
         compose.onNodeWithTag("risk_profile_daily_loss").performTextInput("100")
         compose.onNodeWithTag("risk_profile_save").performClick()
 
@@ -70,6 +72,7 @@ class TradeRiskProfilesSettingsPanelTest {
         val profile = PropFirmRiskProfile(
             id = "profile-delete",
             name = "Delete me",
+            sourceLabel = "Personal plan",
             maxTradesPerDay = 2,
         )
         compose.setContent {
