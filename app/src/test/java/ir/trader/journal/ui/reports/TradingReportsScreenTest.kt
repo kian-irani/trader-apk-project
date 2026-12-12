@@ -219,6 +219,43 @@ class TradingReportsScreenTest {
 
 
     @Test
+    fun weekdayBreakdownUsesCloseDateInTheSelectedLocalTimezone() {
+        val zone = ZoneId.of("Asia/Tehran")
+        val saturday = LocalDate.of(2026, 12, 12).atTime(10, 0).atZone(zone).toInstant().toEpochMilli()
+        val monday = LocalDate.of(2026, 12, 14).atTime(10, 0).atZone(zone).toInstant().toEpochMilli()
+        val trades = listOf(
+            TradeRecord(
+                id = "saturday", symbol = "XAUUSD", direction = TradeDirection.BUY,
+                entryPrice = 2_000.0, exitPrice = 2_010.0,
+                openedAtEpochMillis = saturday - 60_000L, closedAtEpochMillis = saturday,
+                profitLoss = 75.0, accountAlias = "Weekday Test", profitCurrencyCode = "USD",
+            ),
+            TradeRecord(
+                id = "monday", symbol = "XAUUSD", direction = TradeDirection.BUY,
+                entryPrice = 2_000.0, exitPrice = 2_010.0,
+                openedAtEpochMillis = monday - 60_000L, closedAtEpochMillis = monday,
+                profitLoss = 25.0, accountAlias = "Weekday Test", profitCurrencyCode = "USD",
+            ),
+        )
+        val now = LocalDate.of(2026, 12, 14).atTime(12, 0).atZone(zone).toInstant().toEpochMilli()
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(
+                    trades = trades,
+                    timezoneId = zone.id,
+                    isLoading = false,
+                    nowEpochMillis = now,
+                )
+            }
+        }
+
+        compose.onNodeWithText("همه").performClick()
+        compose.onNodeWithText("عملکرد بر اساس روز هفته").assertIsDisplayed()
+        compose.onNodeWithTag("report_weekday_saturday").assertTextContains("75 USD")
+        compose.onNodeWithTag("report_weekday_monday").assertTextContains("25 USD")
+    }
+
+    @Test
     fun periodFiltersScopeTradesByTheirCloseTimeAndAllShowsFullHistory() {
         val now = System.currentTimeMillis()
         val trades = listOf(
