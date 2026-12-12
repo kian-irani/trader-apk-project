@@ -24,6 +24,32 @@ class LifeAndFinanceReportsScreenTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
+    fun reportLoadingAndDisabledStatesAreExplicit() {
+        compose.setContent {
+            TraderJournalTheme {
+                LifeAndFinanceReportsScreen(
+                    trades = emptyList(), sleepRecords = emptyList(), habits = emptyList(),
+                    habitLogs = emptyList(), workoutSessions = emptyList(), hydrationEntries = emptyList(),
+                    nutritionEntries = emptyList(), focusSessions = emptyList(), financeTransactions = emptyList(),
+                    timezoneId = "Asia/Tehran", isLoading = true,
+                )
+            }
+        }
+        compose.onNodeWithTag("reports_loading").assertIsDisplayed()
+        compose.setContent {
+            TraderJournalTheme {
+                LifeAndFinanceReportsScreen(
+                    trades = emptyList(), sleepRecords = emptyList(), habits = emptyList(),
+                    habitLogs = emptyList(), workoutSessions = emptyList(), hydrationEntries = emptyList(),
+                    nutritionEntries = emptyList(), focusSessions = emptyList(), financeTransactions = emptyList(),
+                    timezoneId = "Asia/Tehran", isLoading = false, enabledModules = emptySet(),
+                )
+            }
+        }
+        compose.onNodeWithTag("reports_disabled_empty").assertIsDisplayed()
+    }
+
+    @Test
     fun disabledSleepFitnessAndFinanceModulesHideTheirReportSectionsAndMetrics() {
         val enabledModules = AppModuleRegistry.resolveEnabled(
             setOf("planner", "trading", "reports", "habits", "study"),
