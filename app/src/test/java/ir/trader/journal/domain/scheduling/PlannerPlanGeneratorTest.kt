@@ -93,9 +93,12 @@ class PlannerPlanGeneratorTest {
         val date1 = today.plusDays(1)
         val date2 = today.plusDays(2)
         val date3 = today.plusDays(3)
-        val replaceable = generatedTask("replaceable", date1, "Market review")
-        val edited = generatedTask("edited", date2, "Renamed by user")
-        val completed = generatedTask("completed", date3, "Market review")
+        val replaceableId = stableTaskId(date1, "review")
+        val editedId = stableTaskId(date2, "review")
+        val completedId = stableTaskId(date3, "review")
+        val replaceable = generatedTask(replaceableId, date1, "Market review")
+        val edited = generatedTask(editedId, date2, "Market review").copy(title = "Renamed by user")
+        val completed = generatedTask(completedId, date3, "Market review")
         val oldSlot = generatedTask("old-slot", date3, "Old activity").copy(
             generatedFingerprint = generatedTask("old-slot", date3, "Old activity").let { PlannerTaskFingerprint.compute(it) },
         )
@@ -109,9 +112,9 @@ class PlannerPlanGeneratorTest {
             generatedAtEpochMillis = 200L,
         )
 
-        assertTrue("replaceable" in preview.replacedTaskIds)
-        assertTrue("edited" in preview.protectedTaskIds)
-        assertTrue("completed" in preview.protectedTaskIds)
+        assertTrue(replaceableId in preview.replacedTaskIds)
+        assertTrue(editedId in preview.protectedTaskIds)
+        assertTrue(completedId in preview.protectedTaskIds)
         assertTrue("old-slot" in preview.taskIdsToDelete)
         assertEquals(1, preview.replaceCount)
     }
@@ -137,6 +140,11 @@ class PlannerPlanGeneratorTest {
             template.copy(activities = listOf(first, second))
         }.isFailure)
     }
+
+    private fun stableTaskId(date: LocalDate, activityId: String): String =
+        java.util.UUID.nameUUIDFromBytes(
+            "${template.id}|${date.toEpochDay()}|${activityId}".toByteArray(Charsets.UTF_8),
+        ).toString()
 
     private fun generatedTask(id: String, date: LocalDate, title: String): PlannerTask {
         val draft = PlannerTask(
