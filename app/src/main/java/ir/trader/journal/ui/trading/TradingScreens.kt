@@ -35,6 +35,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.components.TraderSectionHeader
+import ir.trader.journal.ui.components.TraderLoadingState
+import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
@@ -236,8 +238,12 @@ fun TradingScreen(
         Button(onClick = { editing = null; showEditor = true }, modifier = Modifier.fillMaxWidth().testTag("trade_add")) {
             Text("ثبت معامله")
         }
-        if (isLoading) Text("در حال بارگذاری…")
-        else if (trades.isEmpty()) Text("هنوز معامله‌ای ثبت نشده است.")
+        if (isLoading) TraderLoadingState("در حال بارگذاری معاملات…", testTag = "trading_loading")
+        else if (trades.isEmpty()) TraderEmptyState(
+            title = "هنوز معامله‌ای ثبت نشده است.",
+            message = "پس از بررسی و ثبت دستی یک معامله، تاریخچه و گزارش آن در همین صفحه نمایش داده می‌شود.",
+            modifier = Modifier.testTag("trading_empty_state"),
+        )
         else LazyColumn(modifier = Modifier.heightIn(max = 480.dp).testTag("trade_list"), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             items(trades, key = { it.id }) { trade ->
                 val metrics = TradeRiskCalculator.calculate(trade)
