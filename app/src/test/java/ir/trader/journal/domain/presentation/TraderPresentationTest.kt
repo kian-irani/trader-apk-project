@@ -78,7 +78,7 @@ class TraderPresentationTest {
 
     private fun assertAa(foreground: Long, background: Long) {
         val ratio = ContrastMath.ratio(foreground, background)
-        assertTrue("contrast $ratio for ${'$'}{foreground.toString(16)} on ${'$'}{background.toString(16)}", ratio >= 4.5)
+        assertTrue("contrast $ratio for " + foreground.toString(16) + " on " + background.toString(16), ratio >= 4.5)
     }
 
     private fun trade() = TradeRecord(
