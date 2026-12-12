@@ -443,6 +443,7 @@ fun AppNavigation(container: TraderAppContainer) {
                         )
                     },
                     onSaveTemplate = { template -> container.plannerTemplateRepository.saveTemplate(template) },
+                    onDeleteTemplate = { templateId -> container.plannerTemplateRepository.deleteTemplate(templateId) },
                     isLoading = tasks == null || selectedStatuses == null,
                 )
             }
