@@ -49,7 +49,7 @@
 | Trade checklist | Integrated; QA open | چک‌لیست پایدار |
 | Risk / R metrics | Integrated; correctness QA open | محاسبات R و اعتبارسنجی جهت SL/TP؛ position sizing پولی غیرفعال |
 | Account / P&L currency | Integrated | alias محلی و nullable ISO-4217؛ داده قدیمی نامشخص باقی می‌ماند؛ گروه‌بندی گزارش جداگانه |
-| Trading reports | Integrated; final QA open | گزارش‌های بسته‌شده، برد/باخت و P/L تفکیک‌شده بر اساس حساب/ارز |
+| Trading reports | K3 implementation in PR; Fast Gate pending | برد/باخت، expectancy/PF، drawdown مطلق P/L و R، loss streak، تعداد R معتبر، هشدار ۱–۲۹، breakdown نماد/روز هفته و بازه تقویمی محلی/DST؛ جداسازی حساب/ارز حفظ می‌شود |
 | Market session clocks | Integrated; local-only | ساعت‌های محلی London/New York/Tokyo با IANA/DST، ساعت تهران و broker offset ذخیره‌شده؛ ساعت کاری تقریبی و غیررسمی؛ بدون network یا market data |
 | Native MT5 NotificationListener | Implemented; physical lifecycle QA open | Android Notification Access + رضایت داخل برنامه؛ هر دو Gate لازم‌اند |
 | MT5 package filter | Implemented; real-device format QA open | فیلتر منبع MetaTrader و دفاع در مرز callback |

@@ -34,9 +34,15 @@
 **پذیرش:** Fast Gate سبز روی exact head؛ Heavy UI suite طبق سیاست روی SHA معتبر؛ Galaxy A53 فقط با اقدام مالک.
 
 ### 5. K3 — صحت گزارش‌ها و فرمول‌ها
-- R، win rate، expectancy، profit factor، P/L گروه‌بندی‌شده، drawdown بر حسب R، streak و مرزهای روز/هفته را با synthetic/property tests بررسی کن.
-- timezone/DST، داده خالی/نامعتبر، currencyهای متفاوت و حداقل sample size را پوشش بده.
-- فرمول هر شاخص و معنای ورودی/خروجی را مستند کن؛ هیچ داده یا balance ناموجود تخمین زده نشود.
+**دامنه:** فقط معاملات بسته و داده صریح ثبت‌شده؛ تمام معیارهای پولی در گروه account + currency مستقل. هیچ balance، تبدیل ارز، leverage، contract size یا position sizing استنباط نمی‌شود.
+- **P/L:** برد/باخت/سربه‌سر با علامت P/L؛ win rate و expectancy فقط روی P/L معتبر؛ profit factor = gross profit ÷ absolute gross loss و در نبود gross loss برابر null.
+- **Drawdown:** منحنی cumulative P/L با close-time و high-water mark از صفر؛ فقط افت مطلق، نه درصدی چون balance مبنا موجود نیست.
+- **R:** realized R فقط با entry، direction، stop و exit معتبر؛ drawdown R از همان Rهای معتبر به ترتیب زمان؛ streak از نتایج P/L معتبر، win/breakeven reset؛ شمار R معتبر جدا از P/L-scored.
+- **Calendar:** بازه هفته/ماه بر اساس روز تقویمی local و IANA ZoneId؛ هفت‌روزه شامل امروز و شش روز قبل؛ DST و boundary نیمه‌شب تست شود.
+- **Sample:** هشدار توصیفی برای ۱–۲۹ نتیجه معتبر در هر حساب/ارز؛ صفر = no data؛ ۳۰+ بدون هشدار.
+- symbol و close-weekday breakdown فقط از داده ذخیره‌شده؛ session از ساعت بروکر/بازار حدس زده نشود؛ تمام رشته‌ها fa/en.
+- Tests: formula boundaries، unknown currency/account isolation، missing SL، ordering، DST، exact local-midnight boundary و UI locale.
+**پذیرش:** exact-head Fast Gate سبز؛ no inferred balance/percentage DD/cross-currency totals؛ null/— برای اطلاعات ناکافی.
 
 ### 6. K4 — تاب‌آوری Backup و Restore
 - corrupt/truncated/wrong-password/large dataset/interrupted restore/old-version cases را پوشش بده.
@@ -117,4 +123,4 @@
 - **Q-U:** پس از Release Candidate و approval کتبی؛ در این برنامه اجرایی نیستند.
 
 ## اقدام بعدی
-P1-B persistence همچنان Blocked است و بدون جداسازی علت‌های migration/restore بازگشایی نمی‌شود؛ O3 ساعت سشن‌ها تکمیل شد؛ DOC-03/K1 در Fast Gate ادغام شده است؛ P4 Heavy UI/TalkBack و Device QA بازند؛ گروه بعدی K3 گزارش‌ها و فرمول‌هاست.
+P1-B persistence همچنان Blocked است و بدون جداسازی علت‌های migration/restore بازگشایی نمی‌شود؛ O3 و DOC-03/K1 تکمیل شده‌اند؛ K3 در حال اعتبارسنجی exact-head است و پس از CI سبز، K4 آغاز می‌شود؛ P4 Heavy UI/TalkBack و Device QA بازند.

@@ -2,6 +2,7 @@ package ir.trader.journal.ui.reports
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
@@ -12,14 +13,18 @@ import androidx.compose.ui.test.hasText
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.ui.theme.TraderJournalTheme
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.ZonedDateTime
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
+@Config(sdk = [35], qualifiers = "fa")
 class TradingReportsScreenTest {
     @get:Rule val compose = createComposeRule()
 
@@ -37,6 +42,81 @@ class TradingReportsScreenTest {
             }
         }
         compose.onNodeWithTag("trading_reports_empty").assertIsDisplayed()
+    }
+
+    @Test
+    fun reportsRiskDrawdownAndSmallSampleWarningFromRecordedTrades() {
+        val now = System.currentTimeMillis()
+        val trades = listOf(
+            TradeRecord(
+                id = "risk-win", symbol = "XAUUSD", direction = TradeDirection.BUY,
+                entryPrice = 100.0, stopLoss = 90.0, exitPrice = 120.0,
+                openedAtEpochMillis = now - 3_000L, closedAtEpochMillis = now - 2_000L,
+                profitLoss = 100.0, accountAlias = "Risk Test", profitCurrencyCode = "USD",
+            ),
+            TradeRecord(
+                id = "risk-loss", symbol = "XAUUSD", direction = TradeDirection.BUY,
+                entryPrice = 100.0, stopLoss = 90.0, exitPrice = 90.0,
+                openedAtEpochMillis = now - 1_500L, closedAtEpochMillis = now - 1_000L,
+                profitLoss = -50.0, accountAlias = "Risk Test", profitCurrencyCode = "USD",
+            ),
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(
+                    trades = trades,
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                    nowEpochMillis = now,
+                )
+            }
+        }
+
+        compose.onNodeWithTag("report_maximum_drawdown_r").assertTextContains("1.00R")
+        compose.onNodeWithTag("report_maximum_loss_streak").assertTextContains("1")
+        compose.onNodeWithTag("report_small_sample_warning").assertIsDisplayed()
+        compose.onNodeWithText("معاملات دارای R معتبر: 2").assertIsDisplayed()
+    }
+
+    @Test
+    fun sevenDayPeriodUsesLocalCalendarMidnightAcrossSpringDstBoundary() {
+        val zone = ZoneId.of("America/New_York")
+        val now = ZonedDateTime.of(2026, 3, 8, 12, 0, 0, 0, zone).toInstant().toEpochMilli()
+        val boundary = LocalDate.of(2026, 3, 2)
+        val justBefore = boundary.minusDays(1).atTime(23, 59).atZone(zone).toInstant().toEpochMilli()
+        val atBoundary = boundary.atStartOfDay(zone).toInstant().toEpochMilli()
+        val trades = listOf(
+            TradeRecord(
+                id = "before-window", symbol = "XAUUSD", direction = TradeDirection.BUY,
+                entryPrice = 2_000.0, exitPrice = 2_010.0,
+                openedAtEpochMillis = justBefore - 60_000L, closedAtEpochMillis = justBefore,
+                profitLoss = 500.0, accountAlias = "Window Test", profitCurrencyCode = "USD",
+            ),
+            TradeRecord(
+                id = "inside-window", symbol = "EURUSD", direction = TradeDirection.SELL,
+                entryPrice = 1.1, exitPrice = 1.09,
+                openedAtEpochMillis = atBoundary - 60_000L, closedAtEpochMillis = atBoundary,
+                profitLoss = 100.0, accountAlias = "Window Test", profitCurrencyCode = "USD",
+            ),
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(
+                    trades = trades,
+                    timezoneId = zone.id,
+                    isLoading = false,
+                    nowEpochMillis = now,
+                )
+            }
+        }
+
+        compose.onNodeWithText("۷ روز").performClick()
+        compose.onNodeWithText("شروع بازه: 2026-03-02").assertIsDisplayed()
+        compose.onNodeWithTag("report_net_inside-window").assertTextContains("100 USD")
+        assertEquals(
+            0,
+            compose.onAllNodesWithTag("report_net_before-window").fetchSemanticsNodes().size,
+        )
     }
 
     @Test
@@ -137,6 +217,43 @@ class TradingReportsScreenTest {
         compose.onNodeWithText("حداکثر افت سرمایه مطلق").fetchSemanticsNode()
     }
 
+
+    @Test
+    fun weekdayBreakdownUsesCloseDateInTheSelectedLocalTimezone() {
+        val zone = ZoneId.of("Asia/Tehran")
+        val saturday = LocalDate.of(2026, 12, 12).atTime(10, 0).atZone(zone).toInstant().toEpochMilli()
+        val monday = LocalDate.of(2026, 12, 14).atTime(10, 0).atZone(zone).toInstant().toEpochMilli()
+        val trades = listOf(
+            TradeRecord(
+                id = "saturday", symbol = "XAUUSD", direction = TradeDirection.BUY,
+                entryPrice = 2_000.0, exitPrice = 2_010.0,
+                openedAtEpochMillis = saturday - 60_000L, closedAtEpochMillis = saturday,
+                profitLoss = 75.0, accountAlias = "Weekday Test", profitCurrencyCode = "USD",
+            ),
+            TradeRecord(
+                id = "monday", symbol = "XAUUSD", direction = TradeDirection.BUY,
+                entryPrice = 2_000.0, exitPrice = 2_010.0,
+                openedAtEpochMillis = monday - 60_000L, closedAtEpochMillis = monday,
+                profitLoss = 25.0, accountAlias = "Weekday Test", profitCurrencyCode = "USD",
+            ),
+        )
+        val now = LocalDate.of(2026, 12, 14).atTime(12, 0).atZone(zone).toInstant().toEpochMilli()
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(
+                    trades = trades,
+                    timezoneId = zone.id,
+                    isLoading = false,
+                    nowEpochMillis = now,
+                )
+            }
+        }
+
+        compose.onNodeWithText("همه").performClick()
+        compose.onNodeWithText("عملکرد بر اساس روز هفته").assertIsDisplayed()
+        compose.onNodeWithTag("report_weekday_saturday").assertTextContains("75 USD")
+        compose.onNodeWithTag("report_weekday_monday").assertTextContains("25 USD")
+    }
 
     @Test
     fun periodFiltersScopeTradesByTheirCloseTimeAndAllShowsFullHistory() {

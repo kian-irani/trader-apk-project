@@ -1,3 +1,8 @@
+## Unreleased — trading report correctness
+
+- Add realized-R maximum drawdown, longest consecutive loss streak, an explicit count of trades with valid stop-based R and per-account/currency symbol + close-weekday breakdown; display a non-predictive small-sample warning for 1–29 scored closed trades per account/currency.
+- Replace fixed 24-hour cutoffs with inclusive local-calendar windows using the configured IANA zone, including daylight-saving transitions and exact local-midnight boundaries. No starting balance, percentage drawdown, cross-currency aggregation or missing risk metadata is inferred.
+
 ## Unreleased — MT5 domain identity, ledger and review core
 
 - Added pure, deterministic account/ticket matching (server compared only when known on both sides), idempotent partial-close accounting, append-only Initial/Current SL/TP history and a user-approved journal diff/apply boundary. This adds no Room migration and does not change inbox capture or auto-import; persistence remains blocked.
