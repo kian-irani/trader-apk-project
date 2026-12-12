@@ -98,6 +98,13 @@ fun AppNavigation(container: TraderAppContainer) {
         container.plannerRepository.observeStatuses(today.toEpochDay())
     }
     val todayStatuses by todayStatusesFlow.collectAsState(initial = null as List<DailyTaskStatus>?)
+    var onboardingStatuses by remember(container, today) { mutableStateOf<List<DailyTaskStatus>?>(null) }
+    LaunchedEffect(container, today) {
+        onboardingStatuses = container.plannerRepository.getStatusesBetween(
+            today.toEpochDay(),
+            today.plusDays(6).toEpochDay(),
+        )
+    }
     val sleepFlow = remember(container) { container.sleepRepository.observeRecords() }
     val sleepRecords by sleepFlow.collectAsState(initial = null as List<SleepRecord>?)
     val habitsFlow = remember(container) { container.habitRepository.observeHabits(includeArchived = true) }
@@ -254,9 +261,9 @@ fun AppNavigation(container: TraderAppContainer) {
                     initial = settings,
                     templates = plannerTemplates,
                     existingTasks = tasks.orEmpty(),
-                    existingStatuses = todayStatuses.orEmpty(),
+                    existingStatuses = onboardingStatuses.orEmpty(),
                     existingReminders = reminders.orEmpty(),
-                    existingDataLoaded = tasks != null && todayStatuses != null && reminders != null,
+                    existingDataLoaded = tasks != null && onboardingStatuses != null && reminders != null,
                     today = today,
                     showWelcomeTour = true,
                     showTemplateSelection = true,
