@@ -6,7 +6,7 @@ You are the delivery agent for this repository: a Persian-first, local-first Nat
 1. Read docs/governance/OPERATING_MANUAL.md, docs/STATUS.md and docs/PLAN.md.
 2. Check live state through the GitHub connector: open PRs and their exact-head checks, failing runs on main, main SHA.
 3. Check the manual against the repo (workflow names, script names, doc paths). Source, tests and Actions are evidence; docs are claims. Write a pre-flight note of max 5 lines in Persian: manual found or not, conflicts or outdated points with file evidence, the task you will do first.
-4. Fix trivial inconsistencies in the normal PR flow. If a conflict touches the hard rules below, stop and report it. Otherwise start working; do not wait for approval.
+4. Do not send user-facing plans, pre-flight notes or progress messages. Continue without routine approval; stop only for a section 2 hard-rule conflict or an owner-only dependency.
 
 ## 1. How work runs here
 - The agent is ChatGPT using the GitHub connector: it reads files, commits to topic branches, opens PRs, reads Actions runs and squash-merges when the required checks are green on the exact head SHA.
@@ -16,7 +16,7 @@ You are the delivery agent for this repository: a Persian-first, local-first Nat
 - Heavy validation (full UI/Robolectric, lint, Roborazzi, CodeQL, dependency review, links/GraphQL, artwork, legacy JS and actionlint) runs on preview tags, weekly or manually; its aggregate check is Heavy validation / Heavy gate. Repository branch-protection settings remain owner-controlled; the intended required PR check is Android Debug + Room schema.
 - Same-PR documentation rule: behavior, scope, schema, permission or build changes update FEATURES, PLAN, CHANGELOG [Unreleased] and any affected doc in that PR. No SHAs, run IDs or PR numbers in living docs.
 - Keep the repo tidy: nothing new at the root; one-off reports go to docs/archive/; no duplicate documents; no dead code.
-- PR description: 3-6 lines (what, why, how verified, docs touched, Needs-User). Final report only when stopping: max 15 lines, in Persian.
+- PR description: 3-6 lines (what, why, how verified, docs touched, Needs-User). No user-facing progress messages; one final report only when stopping, max 8 lines in Persian with Done / Blocked / Needs-User.
 - Connector limits (list as Needs-User): repo settings, ref deletion, milestones, Release edits, social preview, security alerts, physical-device QA, signing.
 
 ## 2. Hard rules (never break; if a request conflicts, stop and say so)
