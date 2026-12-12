@@ -259,7 +259,8 @@ fun OnboardingScreen(
                             }
                         }
                     }
-                } else {
+                }
+            } else {
                     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                         Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                             Text("پیش‌نمایش تنظیمات", style = MaterialTheme.typography.titleMedium)
