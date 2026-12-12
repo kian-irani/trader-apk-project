@@ -15,6 +15,7 @@ class TraderAppContainer(context: Context) {
     private val database = DatabaseFactory.get(context)
     val settings = AppSettingsRepository(context)
     val plannerRepository = RoomPlannerRepository(database.plannerTaskDao())
+    val plannerTemplateRepository = RoomPlannerTemplateRepository(database.plannerTemplateDao())
     val sleepRepository = RoomSleepRepository(database.sleepRecordDao())
     val habitRepository = RoomHabitRepository(database.habitDao())
     val tradeRepository = RoomTradeRepository(database.tradeRecordDao())
