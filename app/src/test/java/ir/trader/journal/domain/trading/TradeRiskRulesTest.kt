@@ -37,6 +37,48 @@ class TradeRiskRulesTest {
         TradeRiskRuleEvaluator.evaluate(listOf(rule), trades.toList(), now, zone).single()
 
     @Test
+    fun dailyNetLossOffsetsRecordedGainsInsideTheSameLocalDay() {
+        val lossAt = Instant.parse("2026-01-14T11:00:00Z").toEpochMilli()
+        val gainAt = Instant.parse("2026-01-14T12:00:00Z").toEpochMilli()
+        val evaluation = one(
+            TradeRiskRule.DailyLossLimit(100.0, "USD"),
+            trade("loss", -150.0, closedAt = lossAt, openedAt = lossAt - 60_000L),
+            trade("gain", 70.0, closedAt = gainAt, openedAt = gainAt - 60_000L),
+        )
+
+        assertEquals(RuleStatus.WARNING, evaluation.status)
+        assertEquals(80.0, evaluation.observed!!, 0.0)
+    }
+
+    @Test
+    fun weeklyNetLossUsesSaturdayFirstWeekAndOffsetsWeeklyGains() {
+        val saturday = Instant.parse("2026-01-10T09:00:00Z").toEpochMilli()
+        val sunday = Instant.parse("2026-01-11T09:00:00Z").toEpochMilli()
+        val fridayBefore = Instant.parse("2026-01-09T09:00:00Z").toEpochMilli()
+        val evaluation = one(
+            TradeRiskRule.WeeklyLossLimit(100.0, "USD"),
+            trade("saturday-loss", -150.0, openedAt = saturday - 60_000L, closedAt = saturday),
+            trade("sunday-gain", 30.0, openedAt = sunday - 60_000L, closedAt = sunday),
+            trade("friday-before", -500.0, openedAt = fridayBefore - 60_000L, closedAt = fridayBefore),
+        )
+
+        assertEquals(RuleStatus.BREACHED, evaluation.status)
+        assertEquals(120.0, evaluation.observed!!, 0.0)
+    }
+
+    @Test
+    fun netLossRulesFailClosedOnMissingOrMixedCurrencyData() {
+        assertEquals(
+            RuleStatus.UNKNOWN,
+            one(TradeRiskRule.DailyLossLimit(100.0, "USD"), trade("missing", null)).status,
+        )
+        assertEquals(
+            RuleStatus.UNKNOWN,
+            one(TradeRiskRule.WeeklyLossLimit(100.0, "USD"), trade("mixed", -10.0, cur = "EUR")).status,
+        )
+    }
+
+    @Test
     fun dailyDrawdownBandsOkWarningAndBreached() {
         val rule = TradeRiskRule.DailyDrawdownLimit(100.0, "USD")
         assertEquals(RuleStatus.OK, one(rule, trade("a", -50.0)).status)
