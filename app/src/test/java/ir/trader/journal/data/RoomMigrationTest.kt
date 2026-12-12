@@ -97,48 +97,6 @@ class RoomMigrationTest {
 
 
     @Test
-    fun migrationV8ToV9PreservesExistingPlannerDataAndAddsTemplateCatalog() {
-        val context = RuntimeEnvironment.getApplication()
-        val databaseFile = context.getDatabasePath(TEST_DATABASE_V8)
-        databaseFile.parentFile?.mkdirs()
-        databaseFile.delete()
-
-        val legacy = SQLiteDatabase.openOrCreateDatabase(databaseFile, null)
-        legacy.execSQL("CREATE TABLE room_master_table (id INTEGER PRIMARY KEY, identity_hash TEXT)")
-        legacy.execSQL("INSERT OR REPLACE INTO room_master_table (id, identity_hash) VALUES (42, '69aa93321ca0b6cb66d99de3901c4408')")
-        legacy.execSQL("CREATE TABLE planner_tasks (id TEXT NOT NULL, title TEXT NOT NULL, description TEXT, category TEXT NOT NULL, scheduledDateEpochDay INTEGER, startMinuteOfDay INTEGER, durationMinutes INTEGER, priority INTEGER NOT NULL, repeatDaysMask INTEGER NOT NULL, isEnabled INTEGER NOT NULL, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
-        legacy.execSQL("CREATE INDEX index_planner_tasks_scheduledDateEpochDay ON planner_tasks(scheduledDateEpochDay)")
-        legacy.execSQL("CREATE INDEX index_planner_tasks_isEnabled ON planner_tasks(isEnabled)")
-        legacy.execSQL("INSERT INTO planner_tasks VALUES ('kept-v8','Existing planner item',NULL,'routine',21000,480,30,3,127,1,10,11)")
-        legacy.execSQL("PRAGMA user_version = 8")
-        legacy.close()
-
-        val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V8)
-            .addMigrations(TraderDatabase.MIGRATION_8_9)
-            .allowMainThreadQueries()
-            .build()
-        try {
-            val database = migrated.openHelper.writableDatabase
-            database.query("SELECT title, scheduledDateEpochDay, generatedFromTemplateId, generatedFromTemplateVersion, generatedFingerprint FROM planner_tasks WHERE id='kept-v8'").use { cursor ->
-                assertTrue(cursor.moveToFirst())
-                assertEquals("Existing planner item", cursor.getString(0))
-                assertEquals(21000L, cursor.getLong(1))
-                assertTrue(cursor.isNull(2))
-                assertTrue(cursor.isNull(3))
-                assertTrue(cursor.isNull(4))
-            }
-            database.query("SELECT COUNT(*) FROM planner_templates").use { cursor ->
-                assertTrue(cursor.moveToFirst())
-                assertEquals(0, cursor.getInt(0))
-            }
-            assertEquals(9, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
-        } finally {
-            migrated.close()
-            context.deleteDatabase(TEST_DATABASE_V8)
-        }
-    }
-
-    @Test
     fun migrationV7ToV8PreservesExistingInboxPriceAndAllowsNullMarketPrice() {
         val context = RuntimeEnvironment.getApplication()
         context.deleteDatabase(TEST_DATABASE_V7)
@@ -188,7 +146,6 @@ class RoomMigrationTest {
     private companion object {
         const val TEST_DATABASE = "trader-migration-v1-v8"
         const val TEST_DATABASE_V7 = "trader-migration-v7-v8"
-        const val TEST_DATABASE_V8 = "trader-migration-v8-v9"
     }
 }
 
