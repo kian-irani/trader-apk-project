@@ -26,6 +26,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.components.TraderSectionHeader
+import ir.trader.journal.ui.components.TraderLoadingState
+import ir.trader.journal.ui.components.TraderErrorState
 import ir.trader.journal.ui.components.TraderStatusChip
 import ir.trader.journal.ui.components.TraderStatusTone
 import ir.trader.journal.ui.theme.TraderSpacing
@@ -121,11 +123,11 @@ fun WellnessScreen(
                 }
             }
         }
-        error?.let { TraderStatusChip(label = it, tone = TraderStatusTone.NEGATIVE) }
+        error?.let { TraderErrorState(it, testTag = "wellness_error") }
         if (visibleTabs.isEmpty()) {
             Text("هیچ بخش فعالی در این صفحه وجود ندارد؛ ماژول‌ها را از تنظیمات دوباره فعال کنید.")
         } else if (isLoading) {
-            Text("در حال بارگذاری اطلاعات…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TraderLoadingState("در حال بارگذاری اطلاعات…", testTag = "wellness_loading")
         } else {
             when (tab) {
                 WellnessTab.WORKOUT -> WorkoutSection(
