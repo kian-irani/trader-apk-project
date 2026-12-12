@@ -39,17 +39,21 @@ class TradeRiskProfilesSettingsPanelTest {
         compose.onNodeWithTag("risk_profile_name").performScrollTo().performTextInput("Manual challenge")
         compose.onNodeWithTag("risk_profile_source").performScrollTo().performTextInput("Challenge rulebook")
         compose.onNodeWithTag("risk_profile_currency").performScrollTo().performTextInput("USD")
-        compose.onNodeWithTag("risk_profile_daily_drawdown").performScrollTo().performTextInput("۱۰۰٫۵")
+        compose.onNodeWithTag("risk_profile_daily_loss").performScrollTo().performTextInput("۱۰۰٫۵")
+        compose.onNodeWithTag("risk_profile_weekly_loss").performScrollTo().performTextInput("200")
+        compose.onNodeWithTag("risk_profile_daily_drawdown").performScrollTo().performTextInput("350")
+        compose.onNodeWithTag("risk_profile_total_drawdown").performScrollTo().performTextInput("500")
         compose.onNodeWithTag("risk_profile_max_trades").performScrollTo().performTextInput("3")
         compose.onNodeWithTag("risk_profile_save").performScrollTo().performClick()
         compose.waitForIdle()
 
         compose.runOnIdle {
             assertNotNull(saved)
-            assertEquals(100.5, saved!!.dailyDrawdownLimit!!, 0.0)
+            assertEquals(100.5, saved!!.dailyLossLimit!!, 0.0)
+            assertEquals(200.0, saved!!.weeklyLossLimit!!, 0.0)
+            assertEquals(350.0, saved!!.dailyDrawdownLimit!!, 0.0)
+            assertEquals(500.0, saved!!.totalDrawdownLimit!!, 0.0)
             assertEquals(3, saved!!.maxTradesPerDay)
-            assertEquals(null, saved!!.weeklyDrawdownLimit)
-            assertEquals(null, saved!!.overallDrawdownLimit)
             assertEquals("USD", saved!!.currencyCode)
         }
     }
@@ -70,7 +74,7 @@ class TradeRiskProfilesSettingsPanelTest {
 
         compose.onNodeWithTag("risk_profile_name").performScrollTo().performTextInput("No currency")
         compose.onNodeWithTag("risk_profile_source").performScrollTo().performTextInput("Personal plan")
-        compose.onNodeWithTag("risk_profile_daily_drawdown").performScrollTo().performTextInput("100")
+        compose.onNodeWithTag("risk_profile_daily_loss").performScrollTo().performTextInput("100")
         compose.onNodeWithTag("risk_profile_save").performScrollTo().performClick()
 
         compose.onNodeWithTag("risk_profile_validation_error").performScrollTo().assertIsDisplayed()
