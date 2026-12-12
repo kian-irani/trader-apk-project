@@ -256,6 +256,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     existingTasks = tasks.orEmpty(),
                     existingStatuses = todayStatuses.orEmpty(),
                     existingReminders = reminders.orEmpty(),
+                    existingDataLoaded = tasks != null && todayStatuses != null && reminders != null,
                     today = today,
                     showWelcomeTour = true,
                     showTemplateSelection = true,
