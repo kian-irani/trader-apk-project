@@ -339,6 +339,7 @@ fun OnboardingScreen(
                                 unitsSystem = units,
                                 primarySymbol = symbol,
                                 tradingWindows = parseTradingWindowsInput(tradingWindowsText),
+                                selectedPlannerTemplateId = selectedTemplateId,
                                 wakeTimeLocal = wakeTime,
                                 sleepTimeLocal = sleepTime,
                                 trainingDaysMask = trainingDays,
@@ -347,7 +348,7 @@ fun OnboardingScreen(
                                     if (sleep) add("sleep")
                                     if (trading) add("trading")
                                 },
-                            ))
+                            ), templatePreview)
                         }
                     },
                     modifier = Modifier.weight(1f).testTag("onboarding_save"),
@@ -355,7 +356,7 @@ fun OnboardingScreen(
             }
         }
         TextButton(
-            onClick = { onComplete(initial.copy(hasCompletedOnboarding = true)) },
+            onClick = { onComplete(initial.copy(hasCompletedOnboarding = true), null) },
             modifier = Modifier.fillMaxWidth().testTag("onboarding_skip"),
         ) { Text("رد کردن و استفاده از پیش‌فرض‌ها") }
     }
