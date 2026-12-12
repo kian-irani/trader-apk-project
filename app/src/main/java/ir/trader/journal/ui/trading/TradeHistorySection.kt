@@ -105,12 +105,15 @@ internal fun TradeHistorySection(
     trades: List<TradeRecord>,
     filteredTrades: List<TradeRecord>,
     setups: List<TradeSetup>,
+    loadError: String? = null,
+    onRetry: (() -> Unit)? = null,
     onEdit: (TradeRecord) -> Unit,
     onDelete: (TradeRecord) -> Unit,
 ) {
     TraderStateHost(
         state = when {
             isLoading -> TraderScreenState.Loading("در حال بارگذاری معاملات…", "trading_loading")
+            loadError != null -> TraderScreenState.Error(loadError, onRetry, "trading_error")
             trades.isEmpty() -> TraderScreenState.Empty(
                 "هنوز معامله‌ای ثبت نشده است.",
                 "پس از بررسی و ثبت دستی یک معامله، تاریخچه و گزارش آن در همین صفحه نمایش داده می‌شود.",

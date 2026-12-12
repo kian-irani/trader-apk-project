@@ -10,6 +10,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
+import ir.trader.journal.ui.components.TraderStateTags
 import androidx.compose.ui.test.assertContentDescriptionContains
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
@@ -52,6 +53,29 @@ class TradingScreenTest {
         }
         compose.onNodeWithTag("trade_risk_banner").assertIsDisplayed()
         compose.onNodeWithTag("risk_advisory_0").assertIsDisplayed()
+    }
+
+    @Test
+    fun tradingErrorStateOffersRetryAndDoesNotShowAnEmptyHistoryMessage() {
+        var retryCount = 0
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = emptyList(),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    loadError = "خواندن معاملات ناموفق بود.",
+                    onRetry = { retryCount++ },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trading_error").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag(TraderStateTags.RETRY).performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(1, retryCount) }
+        assertTrue(compose.onAllNodesWithText("هنوز معامله‌ای ثبت نشده است.").fetchSemanticsNodes().isEmpty())
     }
 
     @Test

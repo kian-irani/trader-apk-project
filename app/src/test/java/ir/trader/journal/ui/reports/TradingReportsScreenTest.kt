@@ -14,6 +14,7 @@ import androidx.compose.ui.test.hasText
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.ui.theme.TraderJournalTheme
+import ir.trader.journal.ui.components.TraderStateTags
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -43,6 +44,27 @@ class TradingReportsScreenTest {
             }
         }
         compose.onNodeWithTag("trading_reports_empty").assertIsDisplayed()
+    }
+
+    @Test
+    fun reportErrorStateOffersRetryAndDoesNotShowNoDataState() {
+        var retryCount = 0
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(
+                    trades = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                    loadError = "خواندن گزارش ناموفق بود.",
+                    onRetry = { retryCount++ },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trading_reports_error").assertIsDisplayed()
+        compose.onNodeWithTag(TraderStateTags.RETRY).performClick()
+        compose.runOnIdle { assertEquals(1, retryCount) }
+        assertEquals(0, compose.onAllNodesWithTag("trading_reports_empty").fetchSemanticsNodes().size)
     }
 
     @Test

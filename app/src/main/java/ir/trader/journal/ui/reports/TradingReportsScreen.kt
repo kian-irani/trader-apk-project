@@ -42,6 +42,8 @@ import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.ui.components.TraderLoadingState
 import ir.trader.journal.ui.components.TraderEmptyState
+import ir.trader.journal.ui.components.TraderScreenState
+import ir.trader.journal.ui.components.TraderStateHost
 import ir.trader.journal.ui.components.v2.TraderPnlText
 import ir.trader.journal.ui.components.v2.TraderSparkline
 import ir.trader.journal.ui.components.v2.TraderStatTile
@@ -74,6 +76,8 @@ fun TradingReportsScreen(
     isLoading: Boolean,
     nowEpochMillis: Long = System.currentTimeMillis(),
     localeTag: String = "fa-IR",
+    loadError: String? = null,
+    onRetry: (() -> Unit)? = null,
 ) {
     var period by remember { mutableStateOf(ReportPeriod.MONTH) }
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
@@ -113,6 +117,17 @@ fun TradingReportsScreen(
         }
         if (isLoading) {
             item { TraderLoadingState(stringResource(R.string.report_loading_trades), testTag = "trading_reports_loading") }
+        } else if (loadError != null) {
+            item {
+                TraderStateHost(
+                    state = TraderScreenState.Error(
+                        message = loadError,
+                        onRetry = onRetry,
+                        testTag = "trading_reports_error",
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {}
+            }
         } else if (scopedTrades.isEmpty()) {
             item {
                 TraderEmptyState(

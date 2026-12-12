@@ -119,6 +119,8 @@ fun TradingScreen(
     onSaveFilter: suspend (SavedTradeFilter) -> Unit = {},
     onDeleteFilter: suspend (String) -> Unit = {},
     riskEvaluations: List<ir.trader.journal.domain.trading.RuleEvaluation> = emptyList(),
+    loadError: String? = null,
+    onRetry: (() -> Unit)? = null,
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
     var showEditor by remember { mutableStateOf(false) }
@@ -261,6 +263,8 @@ fun TradingScreen(
             trades = trades,
             filteredTrades = filteredTrades,
             setups = setups,
+            loadError = loadError,
+            onRetry = onRetry,
             onEdit = { editing = it; showEditor = true },
             onDelete = { deleteTarget = it },
         )
