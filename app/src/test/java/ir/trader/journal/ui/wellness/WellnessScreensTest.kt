@@ -1,6 +1,11 @@
 package ir.trader.journal.ui.wellness
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertIsDisplayed
@@ -89,6 +94,49 @@ class WellnessScreensTest {
         composeRule.onNodeWithTag("wellness_loading").assertIsDisplayed()
         composeRule.onNodeWithText("در حال بارگذاری اطلاعات…").assertIsDisplayed()
         assertEquals(0, composeRule.onAllNodesWithText("هنوز برنامه تمرینی ثبت نشده است.").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun wellnessHydrationActionsRemainReachableInRtlAtLargeFontScale() {
+        var renderedDirection: LayoutDirection? = null
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale = 1.8f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                TraderJournalTheme {
+                    renderedDirection = LocalLayoutDirection.current
+                    WellnessScreen(
+                        workoutPlans = emptyList(),
+                        workoutSessions = emptyList(),
+                        exerciseSets = emptyList(),
+                        hydrationEntries = emptyList(),
+                        nutritionEntries = emptyList(),
+                        focusSessions = emptyList(),
+                        timezoneId = "Asia/Tehran",
+                        onSaveWorkoutPlan = {},
+                        onDeleteWorkoutPlan = {},
+                        onSaveWorkoutSession = {},
+                        onDeleteWorkoutSession = {},
+                        onSaveExerciseSet = {},
+                        onDeleteExerciseSet = {},
+                        onSaveHydration = {},
+                        onDeleteHydration = {},
+                        onSaveNutrition = {},
+                        onDeleteNutrition = {},
+                        onSaveFocusSession = {},
+                        onDeleteFocusSession = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("ورزش، تغذیه و تمرکز").assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_hydration").performClick()
+        composeRule.onNodeWithTag("hydration_empty").assertIsDisplayed()
+        composeRule.onNodeWithTag("hydration_save").assertIsDisplayed()
+        composeRule.runOnIdle { assertEquals(LayoutDirection.Rtl, renderedDirection) }
     }
 
     @Test

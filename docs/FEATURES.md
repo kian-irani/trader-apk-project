@@ -20,7 +20,7 @@
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
 | Onboarding / Settings | Complete | Welcome tour مستقل، wizard resumable، انتخاب template و preview واقعی generator، ذخیره template ID، Settings گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in ادغام شده‌اند؛ حذف داده‌های Room خارج از دامنه است |
 | Module registry | Partial | Registry و جست‌وجوی Settings ادغام شده‌اند؛ تمام dependency/navigation/typed preference acceptance هنوز نیازمند بازبینی است |
-| Design system | Partial; P4 in progress | semantic theme، typography، spacing/shape/motion، component gallery و loading/error/empty stateهای مشترک در Planner/Life/Wellness/Personal/Trading/Reports؛ پوشش Backup/Settings/Onboarding، RTL/LTR و visual QA باز است |
+| Design system | Partial; P4 in progress | semantic theme و stateهای مشترک؛ Empty state دقیق برای Life/Wellness reports؛ Backup busy/error و test tags؛ Welcome guide از Settings قابل بازگشایی؛ RTL/font-scale 1.8 regressions برای Personal/Wellness/Reports/Backup/Onboarding؛ full Heavy/TalkBack و Device QA باز است |
 
 ## زندگی روزمره و بهره‌وری
 
@@ -69,7 +69,7 @@
 | Crash recovery | Integrated; physical QA open | AtomicFile pre-restore journal و startup rollback |
 | Life / Wellness / Finance reports | Integrated; final QA open | مبتنی بر داده ثبت‌شده؛ مقادیر ناموجود تخمین زده نمی‌شوند |
 | Security guardrails | Partial | consent/privacy guards پایه؛ ممیزی جامع باقی است |
-| RTL / large-font tests | Partial | پوشش خودکار برای Today، Planner و Trading در چند مقیاس فونت؛ PRهای #257 و #258 آزمون‌های 1.3x با assert صریح RTL برای Today و Trading افزودند؛ پوشش همه مقصدها و Device QA/TalkBack همچنان باز است |
+| RTL / large-font tests | Partial | علاوه بر Today/Planner/Trading، Compose regressions با RTL و fontScale 1.8 برای Personal، Wellness، Reports، Backup و Welcome/Onboarding افزوده شده‌اند؛ پوشش همه screenها در Heavy suite، TalkBack واقعی و Device QA همچنان باز است |
 | TalkBack / device performance | Planned / QA open | تست واقعی روی گوشی لازم است |
 | Native Preview publisher | In review | PR #179؛ انتشار Preview کامل هنوز Gate دارد |
 | Production-signed release | Not released | نیازمند workflow مجزا و Secretهای امن |

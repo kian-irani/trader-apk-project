@@ -160,7 +160,7 @@ fun FullAppBackupScreen(
                 OutlinedTextField(
                     value = exportPassphrase,
                     onValueChange = { exportPassphrase = it; failure = null },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("backup_export_passphrase"),
                     label = { Text("گذرواژه پشتیبان") },
                     supportingText = { Text("۱۲ تا ۱۲۸ نویسه؛ این گذرواژه در برنامه ذخیره نمی‌شود.") },
                     visualTransformation = PasswordVisualTransformation(),
@@ -170,7 +170,7 @@ fun FullAppBackupScreen(
                 OutlinedTextField(
                     value = confirmExportPassphrase,
                     onValueChange = { confirmExportPassphrase = it; failure = null },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("backup_export_passphrase_confirm"),
                     label = { Text("تکرار گذرواژه") },
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -208,7 +208,7 @@ fun FullAppBackupScreen(
                         }
                     },
                     enabled = !busy,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("backup_create_button"),
                 ) { Text("ساخت و ذخیره فایل") }
             }
         }
@@ -222,14 +222,14 @@ fun FullAppBackupScreen(
                 Button(
                     onClick = { openDocument.launch(arrayOf("application/octet-stream", "text/plain", "*/*")) },
                     enabled = !busy,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("backup_select_file"),
                 ) { Text("انتخاب فایل پشتیبان") }
                 encryptedBackup?.let { selectedBackup ->
                     Text("فایل رمزگذاری‌شده انتخاب شده است.", color = MaterialTheme.colorScheme.primary)
                     OutlinedTextField(
                         value = restorePassphrase,
                         onValueChange = { restorePassphrase = it; preview = null; failure = null },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag("backup_restore_passphrase"),
                         label = { Text("گذرواژه فایل") },
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -259,7 +259,7 @@ fun FullAppBackupScreen(
                             }
                         },
                         enabled = !busy && restorePassphrase.length in 12..128,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag("backup_preview_button"),
                     ) { Text("بررسی و پیش‌نمایش") }
                 }
                 preview?.let { data ->
@@ -287,13 +287,16 @@ fun FullAppBackupScreen(
         }
 
         if (busy) {
-            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.formGap)) {
+            Row(
+                modifier = Modifier.fillMaxWidth().testTag("backup_busy_state"),
+                horizontalArrangement = Arrangement.spacedBy(TraderSpacing.formGap),
+            ) {
                 CircularProgressIndicator()
                 Text("در حال پردازش…")
             }
         }
-        status?.let { TraderStatusChip(label = it, tone = TraderStatusTone.POSITIVE) }
-        failure?.let { TraderStatusChip(label = it, tone = TraderStatusTone.NEGATIVE) }
+        status?.let { TraderStatusChip(label = it, tone = TraderStatusTone.POSITIVE, modifier = Modifier.testTag("backup_success_state")) }
+        failure?.let { TraderStatusChip(label = it, tone = TraderStatusTone.NEGATIVE, modifier = Modifier.testTag("backup_error_state")) }
         Text(
             "اگر گذرواژه را فراموش کنید، فایل قابل بازیابی نیست. فایل پشتیبان و گذرواژه را جداگانه و در محل امن نگهداری کنید.",
             style = MaterialTheme.typography.bodySmall,

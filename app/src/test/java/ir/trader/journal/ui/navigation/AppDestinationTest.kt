@@ -46,6 +46,13 @@ class AppDestinationTest {
     }
 
     @Test
+    fun welcomeTourRouteResolvesAndIsAlwaysAvailable() {
+        assertEquals(AppDestination.WELCOME_TOUR, AppDestination.fromRoute("welcome-tour"))
+        assertTrue(AppDestination.WELCOME_TOUR.isAvailable(emptySet()))
+        assertFalse(AppDestination.WELCOME_TOUR in AppDestination.primary)
+    }
+
+    @Test
     fun unknownRouteFallsBackToToday() {
         assertEquals(AppDestination.TODAY, AppDestination.fromRoute("unknown"))
     }

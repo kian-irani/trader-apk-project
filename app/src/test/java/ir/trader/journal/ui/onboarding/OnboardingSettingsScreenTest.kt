@@ -73,6 +73,24 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun settingsCanReopenTheWelcomeGuideWithoutResettingOnboarding() {
+        var openedWelcomeGuide = false
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true),
+                    onOpenWelcomeTour = { openedWelcomeGuide = true },
+                    onSave = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_group_general").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_open_welcome_tour").performScrollTo().performClick()
+        composeRule.runOnIdle { assertTrue(openedWelcomeGuide) }
+    }
+
+    @Test
     fun settingsCanOpenDirectlyToAppearanceGroup() {
         composeRule.setContent {
             TraderJournalTheme {
@@ -126,6 +144,36 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithTag("settings_reset_preferences").performScrollTo().performClick()
         composeRule.onNodeWithTag("settings_reset_confirm").performClick()
         composeRule.runOnIdle { assertTrue(reset) }
+    }
+
+    @Test
+    fun welcomeTourRemainsReadableInRtlAtLargeFontScaleAndCanBeSkipped() {
+        var completed: AppSettings? = null
+        var renderedDirection: LayoutDirection? = null
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale = 1.8f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                TraderJournalTheme {
+                    renderedDirection = LocalLayoutDirection.current
+                    OnboardingScreen(
+                        initial = AppSettings(),
+                        showWelcomeTour = true,
+                        onComplete = { completed = it },
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithTag("welcome_tour_start").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("welcome_tour_skip").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_step_title").assertIsDisplayed()
+        composeRule.runOnIdle {
+            assertEquals(LayoutDirection.Rtl, renderedDirection)
+            assertEquals(null, completed)
+        }
     }
 
     @Test

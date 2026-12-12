@@ -492,7 +492,7 @@ private fun moduleSearchKeywords(id: String): Array<String> = when (id) {
 }
 
 @Composable
-private fun WelcomeTourScreen(
+fun WelcomeTourScreen(
     onStart: () -> Unit,
     onSkip: () -> Unit,
 ) {
@@ -530,6 +530,7 @@ fun SettingsScreen(
     settings: AppSettings,
     initialGroup: String = "all",
     onOpenBackup: () -> Unit = {},
+    onOpenWelcomeTour: () -> Unit = {},
     onResetPreferences: () -> Unit = {},
     onSave: (AppSettings) -> Unit,
 ) {
@@ -615,6 +616,7 @@ fun SettingsScreen(
     val showProfile = groupMatches("profile") && settingsSearchMatches(searchQuery, "profile", "name", "پروفایل", "نام نمایشی")
     val showRoutine = groupMatches("daily") && settingsSearchMatches(searchQuery, "routine", "wake", "sleep", "training", "روتین", "خواب", "بیداری", "تمرین")
     val showTradingWindows = groupMatches("trading") && settingsSearchMatches(searchQuery, "trading window", "market session", "پنجره معاملاتی", "سشن بازار")
+    val showWelcomeTour = groupMatches("general") && settingsSearchMatches(searchQuery, "welcome", "tour", "guide", "راهنما", "راهنمای شروع")
     val showTimezone = groupMatches("general") && settingsSearchMatches(searchQuery, "timezone", "time zone", "منطقه زمانی", "زمان")
     val showLocale = groupMatches("general") && settingsSearchMatches(searchQuery, "language", "locale", "زبان")
     val showUnits = groupMatches("general") && settingsSearchMatches(searchQuery, "units", "measurement", "واحد اندازه‌گیری")
@@ -636,7 +638,7 @@ fun SettingsScreen(
     val showMt5Consent = groupMatches("mt5") && settingsSearchMatches(searchQuery, "mt5", "auto journal", "ژورنال خودکار", "رضایت اعلان", "ترید")
     val showPermissionCenter = groupMatches("privacy", "reminders", "mt5") && settingsSearchMatches(searchQuery, "permissions", "permission", "access", "مجوز", "دسترسی", "آلارم", "اعلان")
     val hasSearchResults = showBackup || showProfile || showRoutine || showTradingWindows || showTimezone || showLocale || showUnits || showTheme ||
-        showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter ||
+        showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter || showWelcomeTour ||
         selectedGroup in setOf("risk", "health")
 
     Column(
@@ -751,6 +753,14 @@ fun SettingsScreen(
         if (showBackup) {
             OutlinedButton(onClick = onOpenBackup, modifier = Modifier.fillMaxWidth().testTag("settings_open_backup")) {
                 Text("پشتیبان‌گیری و بازیابی اطلاعات")
+            }
+        }
+        if (showWelcomeTour) {
+            OutlinedButton(
+                onClick = onOpenWelcomeTour,
+                modifier = Modifier.fillMaxWidth().testTag("settings_open_welcome_tour"),
+            ) {
+                Text(stringResource(R.string.settings_welcome_tour))
             }
         }
         if (showTimezone) {
