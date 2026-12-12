@@ -273,63 +273,6 @@ object Mt5NotificationParser {
         return PositionLevels(stopLoss, takeProfit)
     }
 
-    private data class PositionLevels(val stopLoss: Mt5LevelChange, val takeProfit: Mt5LevelChange)
-
-    private fun parsePositionModified(normalized: String, postedAtEpochMillis: Long): Mt5NotificationEvent? {
-        val match = positionModifiedHeader.matchEntire(normalized) ?: return null
-        val groups = match.groups
-        val previous = parsePositionLevels(groups["before"]?.value.orEmpty()) ?: return null
-        val updated = parsePositionLevels(groups["after"]?.value.orEmpty()) ?: return null
-        if (listOf(previous.stopLoss, previous.takeProfit, updated.stopLoss, updated.takeProfit)
-                .all { it === Mt5LevelChange.Unspecified }) return null
-        val volume = groups["volume"]?.value?.toDoubleOrNull() ?: return null
-        if (!volume.isFinite() || volume <= 0.0) return null
-        val side = when (groups["side"]?.value?.uppercase(Locale.ROOT)) {
-            "BUY" -> Mt5TradeSide.BUY
-            "SELL" -> Mt5TradeSide.SELL
-            else -> return null
-        }
-        val ticket = groups["ticket"]?.value
-        return Mt5NotificationEvent(
-            accountTicket = groups["account"]?.value ?: return null,
-            eventKind = Mt5EventKind.POSITION_MODIFIED,
-            referenceTicket = ticket.orEmpty(),
-            side = side,
-            volume = volume,
-            symbol = groups["symbol"]?.value?.uppercase(Locale.ROOT) ?: return null,
-            price = null,
-            stopLoss = null,
-            takeProfit = null,
-            profit = null,
-            profitCurrency = null,
-            postedAtEpochMillis = postedAtEpochMillis,
-            positionTicket = ticket,
-            previousStopLoss = previous.stopLoss,
-            updatedStopLoss = updated.stopLoss,
-            previousTakeProfit = previous.takeProfit,
-            updatedTakeProfit = updated.takeProfit,
-        )
-    }
-
-    private fun parsePositionLevels(segment: String): PositionLevels? {
-        var cursor = 0
-        var sl: Mt5LevelChange = Mt5LevelChange.Unspecified
-        var tp: Mt5LevelChange = Mt5LevelChange.Unspecified
-        for (match in positionLevelField.findAll(segment)) {
-            if (segment.substring(cursor, match.range.first).any { !it.isWhitespace() && it != ',' }) return null
-            val value = match.groupValues[2].toDoubleOrNull() ?: return null
-            if (!value.isFinite() || value < 0.0) return null
-            val change = if (value == 0.0) Mt5LevelChange.Removed else Mt5LevelChange.Set(value)
-            when (match.groupValues[1].uppercase(Locale.ROOT)) {
-                "SL" -> { if (sl !== Mt5LevelChange.Unspecified) return null; sl = change }
-                "TP" -> { if (tp !== Mt5LevelChange.Unspecified) return null; tp = change }
-            }
-            cursor = match.range.last + 1
-        }
-        if (segment.substring(cursor).any { !it.isWhitespace() && it != ',' }) return null
-        return PositionLevels(sl, tp)
-    }
-
     private data class OptionalField(val valid: Boolean, val value: Double?)
 
     /**
