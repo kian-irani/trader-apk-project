@@ -114,7 +114,7 @@
 | بخش | فناوری و وضعیت |
 |---|---|
 | زبان و رابط | Kotlin · Jetpack Compose · Material 3 |
-| ذخیره‌سازی | Room · DataStore · Repository |
+| ذخیره‌سازی | Room schema v9 · DataStore · Repository · full-app backup codec v6 |
 | پلتفرم | APIهای Native اندروید؛ اعلان محلی و Health Connect اختیاری |
 | ساخت | JDK 17 · Gradle Wrapper 8.14.8 · Android SDK 36 |
 | کنترل کیفیت | Fast Gate در PR: تست‌های Room/داده/منطق و ساخت Debug؛ Heavy validation: رابط Compose، lint، Roborazzi، CodeQL و رگرسیون Legacy |
