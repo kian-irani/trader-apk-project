@@ -304,7 +304,7 @@ Recursive Git tree: 431 entries, 333 tracked blobs and 98 directories.
 - `docs-site/sitemap.xml` — Static GitHub Pages site/deploy assets
 - `docs-site/terms.html` — Static GitHub Pages site/deploy assets
 - `docs/adr/ADR-0001-native-android-architecture.md` — Documentation, audit and design
-- `docs/AGENT_OPERATIONS.md` — Documentation, audit and design
+- `docs/governance/OPERATING_MANUAL.md` — Documentation, audit and design
 - `docs/ARCHITECTURE.md` — Documentation, audit and design
 - `docs/AUDIT_UX.md` — Documentation, audit and design
 - `docs/BRANCH_AUDIT_2026-12-06.md` — Documentation, audit and design
@@ -336,7 +336,6 @@ Recursive Git tree: 431 entries, 333 tracked blobs and 98 directories.
 - `docs/PRODUCT_SCOPE.md` — Documentation, audit and design
 - `docs/PROFILE-README-SNIPPET.md` — Documentation, audit and design
 - `docs/PROJECT_AUDIT_2026-12-08.md` — Documentation, audit and design
-- `docs/PROJECT_STATUS.md` — Documentation, audit and design
 - `docs/QUALITY_AUDIT_2026-12-06.md` — Documentation, audit and design
 - `docs/README.md` — Documentation, audit and design
 - `docs/releases/LEGACY_APK.md` — Documentation, audit and design
@@ -347,7 +346,6 @@ Recursive Git tree: 431 entries, 333 tracked blobs and 98 directories.
 - `docs/REPO_MAP.md` — Documentation, audit and design (this generated inventory)
 - `docs/REPO-SETTINGS.md` — Documentation, audit and design
 - `docs/REPOSITORY_PROFILE.md` — Documentation, audit and design
-- `docs/ROADMAP.md` — Documentation, audit and design
 - `docs/ROUTINE-PLANNER.md` — Documentation, audit and design
 - `docs/SCREENSHOTS.md` — Documentation, audit and design
 - `docs/screenshots/dashboard-preview.svg` — Documentation, audit and design
