@@ -37,18 +37,18 @@
 - MT5 ticket parsing now separates order and deal header tickets as String values and extracts only the explicit `based on order #ticket` relationship; long values and leading zeroes are preserved. Position Modified grammar is now explicit; a position ticket remains null unless the notification itself includes one.
 - MT5: NotificationListener، دو Gate رضایت، فیلتر منبع، parser ORDER/DEAL/POSITION_MODIFIED (domain only)، Room Inbox محدود به ORDER/DEAL و import با تأیید کاربر موجودند.
 - MT5 gap: normalization و Market no-price از migration/backup قبلی به Room v9/Backup v5 حفظ شده‌اند؛ semantic parser/domain mapping و استخراج related-order ticket ادغام شده‌اند اما Inbox persistence پس از سه چرخه CI Blocked است؛ import guard، source-backed account/server identity، matching قطعی و SL/TP history بازند؛ position event تا migration بعدی به Inbox وارد نمی‌شود.
-- Planner: task، recurring item و checklist موجودند؛ template catalog، generator، preview/apply و regeneration امن ادغام شده‌اند؛ sleep/fixed commitment constraints و stable reminder reconciliation در P2-B بازند.
+- Planner: task، recurring item و checklist، template catalog/versioning، generator قطعی، routine constraints، preview/apply، regeneration آینده‌محور و reminder reconcile پایدار با حفاظت snooze و user edits کامل‌اند؛ Backup codec v6 با restore سازگار v5.
 - Onboarding/Settings: هسته و Permission Center وجود دارند؛ Welcome معرفی‌محور و wizard قابل Resume کامل نیستند.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
 1. P1-B: semantic inbox persistence و Backup compatibility همچنان Blocked است؛ گروه اجرایی بعدی تکمیل P3 (Welcome tour و template selection)، سپس P4 است.
-2. گروه اجرایی بعدی P3: onboarding profile و تنظیمات typed DataStore؛ پس از آن P2-B routine-aware constraints/reminder reconciliation طبق PLAN.
+2. گروه اجرایی بعدی P3: Welcome tour مستقل، انتخاب template در wizard و تکمیل Settings گروه‌بندی‌شده؛ سپس P4 screen-state closure طبق PLAN.
 3. پس از P0–P4، Step A تکمیلی DOC-03، سپس Step B و C؛ K2 فقط Release preparation؛ L5/N4/O5 و مجوزهای جدید Needs-Owner.
 
 ## آخرین تغییر تحویل
 - MT5 Position Modified: parser دامنه‌ای old/new SL و TP را parse و Unspecified/Set/Remove را تفکیک می‌کند؛ چون Inbox schema هنوز این مقادیر را نگه نمی‌دارد، capture آن fail-closed رد می‌شود.
-- Planner P2-A: قالب‌های versioned، generator قطعی، preview قابل ویرایش، apply اتمیک، regeneration محافظه‌کارانه و custom template CRUD؛ Room v9 / Backup v5 با migration، snapshot و restore tests.
+- Planner P2: قالب‌های versioned، generator قطعی، routine constraints، preview اثر reminder، apply اتمیک، regeneration محافظه‌کارانه و custom template CRUD؛ Room v9 / Backup v6 با restore سازگار v5.
 - MT5 Market: اعلان `at market` به MARKET با قیمت null نگاشت می‌شود؛ Room v8/Migration 7→8 و Backup v4 این حالت را بدون قیمت ساختگی حفظ می‌کنند. Dealهای بدون قیمت و import ژورنال همچنان fail-closed هستند.
 - BRANCH-01.1/01.2/01.4: cleanup خودکار دیگر به SYNC_REPORT وابسته نیست؛ exact PR head، reachability و حفاظت شاخه‌ها حفظ شدند و تست‌های 404/429/5xx به Workflow lint افزوده شدند.
 - راهنمای عملیاتی یگانه تثبیت شد؛ نسخه‌های قبلی Agent Operations و Master Project Instructions بدون تغییر محتوا آرشیو شدند و Delivery Skill به pointer تبدیل شد.
