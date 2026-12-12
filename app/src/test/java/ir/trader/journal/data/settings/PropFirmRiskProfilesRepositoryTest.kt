@@ -17,16 +17,24 @@ import org.junit.Test
 class PropFirmRiskProfilesRepositoryTest {
     @Test
     fun manualProfileRoundTripsThroughANewRepositoryWrapperAndEscapesUserText() = runBlocking {
-        withRepository { repository ->
+        val directory = Files.createTempDirectory("prop-firm-risk-profile-round-trip").toFile()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            val store = PreferenceDataStoreFactory.create(
+                scope = scope,
+                produceFile = { File(directory, "risk-profile-round-trip.preferences_pb") },
+            )
+            val repository = PropFirmRiskProfilesRepository(store)
             val profile = PropFirmRiskProfile(
                 id = "profile-1",
                 name = "چالش | لندن %1",
                 sourceLabel = "Rulebook | Section 4",
                 currencyCode = "USD",
                 accountAlias = "Monta | Primary",
-                dailyDrawdownLimit = 100.25,
-                weeklyDrawdownLimit = 250.5,
-                overallDrawdownLimit = 500.75,
+                dailyLossLimit = 100.25,
+                weeklyLossLimit = 250.5,
+                dailyDrawdownLimit = 350.0,
+                totalDrawdownLimit = 500.75,
                 maxTradesPerDay = 3,
                 cooldownMinutes = 90,
                 updatedAtEpochMillis = 100L,
@@ -36,6 +44,9 @@ class PropFirmRiskProfilesRepositoryTest {
             val reopenedRepository = PropFirmRiskProfilesRepository(store)
 
             assertEquals(listOf(profile), reopenedRepository.profiles.first())
+        } finally {
+            scope.cancel()
+            directory.deleteRecursively()
         }
     }
 
@@ -54,7 +65,7 @@ class PropFirmRiskProfilesRepositoryTest {
                 name = "Keep",
                 sourceLabel = "Demo policy",
                 currencyCode = "EUR",
-                dailyDrawdownLimit = 75.0,
+                dailyLossLimit = 75.0,
             )
 
             repository.save(original)
