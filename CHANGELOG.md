@@ -1,3 +1,11 @@
+## Unreleased — planner template generation
+
+- Add versioned built-in/user templates, deterministic future-only generation, editable conflict preview, atomic apply, protected regeneration, Room v9 migration and Backup codec v5 compatibility tests.
+
+## Unreleased — MT5 Position Modified parser
+
+- Parse before/after SL and TP as domain-only changes with distinct Unspecified, Set(value) and explicit zero-as-Remove states; Room v8 capture rejects Position Modified until the grouped persistence migration can retain those values.
+
 ## Unreleased — grouped delivery mode
 
 - Delivery is organized into 500–1500-line feature-group PRs; open groups only in PLAN, disjoint parallel branches, one migration per database group, and at most two CI fix cycles.
