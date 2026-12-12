@@ -102,6 +102,66 @@ class TradeRiskRulesTest {
         assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.CooldownAfterLoss(0), trade("loss", -1.0)).status)
     }
 
+
+    @Test
+    fun weeklyLossUsesSaturdayFirstLocalWeekAndExcludesPriorWeek() {
+        val saturday = Instant.parse("2026-01-10T09:00:00Z").toEpochMilli()
+        val fridayBefore = Instant.parse("2026-01-09T09:00:00Z").toEpochMilli()
+        val rule = TradeRiskRule.WeeklyLossLimit(100.0, "USD")
+        val evaluation = one(
+            rule,
+            trade("saturday", -50.0, openedAt = saturday - 60_000L, closedAt = saturday),
+            trade("friday-before", -500.0, openedAt = fridayBefore - 60_000L, closedAt = fridayBefore),
+        )
+
+        assertEquals(RuleStatus.OK, evaluation.status)
+        assertEquals(50.0, evaluation.observed!!, 0.0)
+    }
+
+    @Test
+    fun weeklyLossFailsClosedOnMissingOrMixedCurrencyDataInTheCurrentWeek() {
+        val rule = TradeRiskRule.WeeklyLossLimit(100.0, "USD")
+        assertEquals(RuleStatus.UNKNOWN, one(rule, trade("missing", null)).status)
+        assertEquals(RuleStatus.UNKNOWN, one(rule, trade("mixed", -10.0, cur = "EUR")).status)
+    }
+
+    @Test
+    fun overallLossUsesOnlyRecordedClosedTradesAndIsCurrencyScoped() {
+        val rule = TradeRiskRule.OverallLossLimit(100.0, "USD")
+        val oldLoss = trade(
+            "old-loss",
+            -120.0,
+            openedAt = Instant.parse("2025-01-01T10:00:00Z").toEpochMilli(),
+            closedAt = Instant.parse("2025-01-01T11:00:00Z").toEpochMilli(),
+        )
+        val oldGain = trade(
+            "old-gain",
+            30.0,
+            openedAt = Instant.parse("2025-02-01T10:00:00Z").toEpochMilli(),
+            closedAt = Instant.parse("2025-02-01T11:00:00Z").toEpochMilli(),
+        )
+        val evaluation = one(rule, oldLoss, oldGain)
+
+        assertEquals(RuleStatus.WARNING, evaluation.status)
+        assertEquals(90.0, evaluation.observed!!, 0.0)
+        assertEquals(
+            RuleStatus.UNKNOWN,
+            one(rule, oldLoss, trade("unknown-currency", 1.0, cur = null)).status,
+        )
+    }
+
+    @Test
+    fun overallLossIgnoresOpenTradesAndNeverRepresentsBrokerEquity() {
+        val rule = TradeRiskRule.OverallLossLimit(50.0, "USD")
+        val open = trade("open", -5_000.0, closedAt = null)
+        val closed = trade("closed", -40.0)
+
+        val evaluation = one(rule, open, closed)
+
+        assertEquals(RuleStatus.OK, evaluation.status)
+        assertEquals(40.0, evaluation.observed!!, 0.0)
+    }
+
     @Test
     fun accountAliasScopesTheRule() {
         val rule = TradeRiskRule.MaxTradesPerDay(1, accountAlias = "A")
