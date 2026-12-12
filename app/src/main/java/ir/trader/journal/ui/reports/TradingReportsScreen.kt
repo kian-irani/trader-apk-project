@@ -389,7 +389,7 @@ fun TradingReportsScreen(
                             TradeHeatmapGrid(timeBuckets)
                             if (timeBuckets.any { it.shouldWarnSmallSample }) {
                                 Text(
-                                    stringResource(R.string.report_heatmap_sample_warning, MINIMUM_SAMPLE_SIZE_FOR_REPORTS),
+                                    stringResource(R.string.report_heatmap_sample_warning, MINIMUM_SAMPLE_SIZE_FOR_REPORTS - 1),
                                     modifier = Modifier.testTag("report_heatmap_sample_warning"),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.tertiary,
