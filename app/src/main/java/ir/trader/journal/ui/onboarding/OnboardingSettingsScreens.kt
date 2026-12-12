@@ -95,7 +95,37 @@ fun OnboardingScreen(
     val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
     var showPermissions by rememberSaveable { mutableStateOf(false) }
 
-    val stepTitles = listOf("شناسه و تنظیمات پایه", "روتین و بخش‌ها", "بازبینی و دسترسی‌های اختیاری")
+    if (!welcomeSeen) {
+        WelcomeTourScreen(
+            onStart = { welcomeSeen = true },
+            onSkip = { welcomeSeen = true },
+        )
+        return
+    }
+    val draftWindows = runCatching { parseTradingWindowsInput(tradingWindowsText) }.getOrDefault(emptyList())
+    val selectedTemplate = templates.firstOrNull { it.id == selectedTemplateId }
+    val templatePreview = selectedTemplate?.let { template ->
+        runCatching {
+            PlannerPlanGenerator.preview(
+                template = template,
+                existingTasks = existingTasks,
+                statuses = existingStatuses,
+                startDate = today,
+                dayCount = 7,
+                today = today,
+                generatedAtEpochMillis = System.currentTimeMillis(),
+                routineConstraints = PlannerRoutineConstraints(
+                    timezoneId = timezone,
+                    wakeTimeLocal = wakeTime,
+                    sleepTimeLocal = sleepTime,
+                    trainingDaysMask = trainingDays,
+                    tradingWindows = draftWindows,
+                ),
+                existingReminders = existingReminders,
+            )
+        }.getOrNull()
+    }
+    val stepTitles = listOf("شناسه و تنظیمات پایه", "روتین و بخش‌ها", "انتخاب قالب برنامه", "بازبینی و دسترسی‌های اختیاری")
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xxl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
@@ -108,7 +138,7 @@ fun OnboardingScreen(
             modifier = Modifier.testTag("onboarding_step_title"),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-            repeat(3) { index ->
+            repeat(4) { index ->
                 Card(
                     modifier = Modifier.weight(1f).height(6.dp).testTag("onboarding_step_${index + 1}"),
                     colors = CardDefaults.cardColors(
