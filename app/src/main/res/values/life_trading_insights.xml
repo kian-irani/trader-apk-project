@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="insights_section_title">Life &amp; trading insights</string>
     <string name="insights_correlation_title">Daily life and trading correlations</string>
     <string name="insights_period_30_days">Recorded data from %1$s to %2$s</string>
     <string name="insights_correlation_disclaimer">Pearson correlation compares daily recorded values with that journal account and currency daily net P/L. At least 14 matched days are required. Correlation is not causation, does not predict future results and is not medical advice.</string>
