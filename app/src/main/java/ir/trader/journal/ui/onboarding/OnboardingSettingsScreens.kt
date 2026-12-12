@@ -246,7 +246,7 @@ fun OnboardingScreen(
                         selected = selectedTemplateId == template.id,
                         onClick = { selectedTemplateId = template.id; error = null },
                         label = { Text(template.name) },
-                        modifier = Modifier.fillMaxWidth().testTag("onboarding_template_\${template.id}"),
+                        modifier = Modifier.fillMaxWidth().testTag("onboarding_template_${template.id}"),
                     )
                 }
                 selectedTemplate?.let { template ->
@@ -254,11 +254,11 @@ fun OnboardingScreen(
                         Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             Text(template.name, style = MaterialTheme.typography.titleMedium)
                             Text(template.description)
-                            Text("\${template.activities.size} فعالیت در قالب")
-                            template.activities.take(5).forEach { activity -> Text("• \${activity.title}") }
+                            Text("${template.activities.size} فعالیت در قالب")
+                            template.activities.take(5).forEach { activity -> Text("• ${activity.title}") }
                             templatePreview?.let { preview ->
-                                Text("\${preview.tasksToUpsert.size} فعالیت برای پیش‌نمایش هفته آینده")
-                                Text("\${preview.conflicts.size} تعارض نیازمند بازبینی")
+                                Text("${preview.tasksToUpsert.size} فعالیت برای پیش‌نمایش هفته آینده")
+                                Text("${preview.conflicts.size} تعارض نیازمند بازبینی")
                             }
                         }
                     }
@@ -271,7 +271,7 @@ fun OnboardingScreen(
                             Text("روتین: بیداری $wakeTime · خواب $sleepTime")
                             Text("نماد ژورنال: $symbol")
                             Text(stringResource(R.string.planner_trading_windows_count, runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)))
-                            Text("روزهای تمرین: \${Integer.bitCount(trainingDays)} روز در هفته")
+                            Text("روزهای تمرین: ${Integer.bitCount(trainingDays)} روز در هفته")
                             Text("بخش‌ها: " + listOfNotNull(
                                 if (planner) "برنامه‌ریزی" else null,
                                 if (sleep) "خواب و عادت‌ها" else null,
@@ -300,8 +300,8 @@ fun OnboardingScreen(
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                     Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                         Text("پیش‌نمایش تنظیمات", style = MaterialTheme.typography.titleMedium)
-                        Text("قالب برنامه: \${selectedTemplate?.name ?: "انتخاب نشده"}")
-                        templatePreview?.let { Text("پیش‌نمایش: \${it.tasksToUpsert.size} فعالیت · \${it.conflicts.size} تعارض") }
+                        Text("قالب برنامه: ${selectedTemplate?.name ?: "انتخاب نشده"}")
+                        templatePreview?.let { Text("پیش‌نمایش: ${it.tasksToUpsert.size} فعالیت · ${it.conflicts.size} تعارض") }
                         Text("منطقه زمانی: $timezone")
                         Text("روتین: بیداری $wakeTime · خواب $sleepTime")
                         Text("نماد ژورنال: $symbol")
@@ -640,7 +640,7 @@ fun SettingsScreen(
                     selected = selectedGroup == id,
                     onClick = { selectedGroup = id },
                     label = { Text(label) },
-                    modifier = Modifier.testTag("settings_group_\${id}"),
+                    modifier = Modifier.testTag("settings_group_${id}"),
                 )
             }
         }
