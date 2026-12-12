@@ -143,17 +143,24 @@ class OnboardingSettingsScreenTest {
     @Test
     fun wizardPersistsRoutineWindowsAndSelectedPlannerTemplateOnlyAtCompletion() {
         var savedProfile: ir.trader.journal.domain.model.OnboardingProfile? = null
+        var savedSettings: AppSettings? = null
         composeRule.setContent {
             TraderJournalTheme {
                 OnboardingScreen(
                     initial = AppSettings(),
                     onComplete = {},
-                    onProfileSaved = { _, profile -> savedProfile = profile },
+                    onProfileSaved = { settings, profile ->
+                        savedSettings = settings
+                        savedProfile = profile
+                    },
                 )
             }
         }
 
         advanceToProfile()
+        composeRule.onNodeWithTag("onboarding_broker_utc_offset")
+            .performTextClearance()
+            .performTextInput("+2")
         advanceToRoutine()
         composeRule.onNodeWithTag("onboarding_wake_time")
             .performTextClearance()
@@ -173,6 +180,8 @@ class OnboardingSettingsScreenTest {
 
         composeRule.runOnIdle {
             assertNotNull(savedProfile)
+            assertNotNull(savedSettings)
+            assertEquals(2, savedSettings!!.brokerUtcOffsetHours)
             assertEquals(465, savedProfile!!.wakeMinuteOfDay)
             assertEquals(30, savedProfile!!.sleepMinuteOfDay)
             assertEquals(630, savedProfile!!.tradingWindows.first { it.id == "london" }.startMinuteOfDay)
