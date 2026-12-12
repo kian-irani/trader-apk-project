@@ -32,7 +32,7 @@
 | Checklist / daily status | Integrated; QA open | وضعیت روزانه و ثبت اقدام |
 | Routines / reminders | Integrated; device QA open | زمان‌بندی محلی، وضعیت‌ها و receiverهای reboot/timezone؛ اتصال قالب‌های روزانه به تولید خودکار برنامه Planned است |
 | Built-in planner templates | Integrated; UX/device QA open | روز معاملاتی، بدون معامله، تمرین/Backtest، Pre-market/Post-market، استراحت و شخصی؛ قالب داخلی immutable و قالب کاربر versioned، قابل ویرایش/حذف و ذخیره از فعالیت روز است |
-| Automatic planner regeneration | Partial; routine-aware constraints open | فقط taskهای آینده و دست‌نخورده همان قالب جایگزین/حذف می‌شوند؛ Completed، Skipped، Manual، Personal و موارد ویرایش‌شده محافظت می‌شوند؛ constraintهای روتین، شناسه پایدار یادآور، حفاظت تغییر کاربر و چرخه snooze در P2-B در حال تحویل‌اند |
+| Automatic planner regeneration | Complete | فقط taskهای آینده و دست‌نخورده همان قالب جایگزین/حذف می‌شوند؛ Completed، Skipped، Manual، Personal و موارد ویرایش‌شده محافظت می‌شوند؛ شناسه یادآور پایدار و reconcile idempotent با حفظ reminder دستی/ویرایش‌شده/خاموش/snoozed |
 | Sleep | Integrated; device QA open | واردسازی اختیاری و read-only از Health Connect؛ ثبت دستی خواب مسیر اصلی نیست |
 | Habits | Integrated; UX/device QA open | تعریف عادت، ثبت روزانه و تاریخچه |
 | Fitness | Integrated; QA open | برنامه تمرین، جلسه و ست |
@@ -118,9 +118,9 @@
 | MT5-05.1–05.5 | Schema/backup impact، inbox UI، device/privacy QA | Planned / Needs-User for physical QA | Migration فقط در صورت نیاز |
 | PLAN-01.1–01.4 | ورودی‌ها، timezone/session، fixed commitments و provenance | Planned | Local-first؛ هیچ مقدار مالی حدس زده نشود |
 | PLAN-02.1–02.4 | کاتالوگ قالب‌ها و بلوک‌های قابل ویرایش | Partial | قالب‌های built-in و user-defined، versioning، ویرایش نام/فعالیت و حذف امن ادغام شدند؛ اتصال به routine در P2-B باز است |
-| PLAN-03.1–03.5 | Generator، constraints، conflict، preview و atomic apply | Partial | generator قطعی، conflict گزارش‌شده، preview قابل ویرایش و apply اتمیک ادغام شدند؛ sleep/wake/training/trading-window constraints و نمایش اثر یادآورها در P2-B در حال تحویل است |
+| PLAN-03.1–03.5 | Generator، constraints، conflict، preview و atomic apply | Complete | generator قطعی، routine constraints، conflict توضیح‌دار، preview اثر reminder و apply اتمیک؛ Cancel بدون side effect |
 | PLAN-04.1–04.4 | Safe regeneration، حفظ تاریخچه و diff preview | Partial | فقط generated future untouched همان template regenerate می‌شود؛ user edits و وضعیت‌های محافظت‌شده می‌مانند؛ نمایش کامل diff و reminder reconcile باز است |
-| PLAN-05.1–05.3 | DST، reminder identity و data preservation | In progress | typed trading windows، sleep/wake/training conflicts، stable reminder identity، snooze persistence، DST و repository tests |
+| PLAN-05.1–05.3 | DST، reminder identity و data preservation | Complete | stable one-time reminder IDs، reconcile اتمیک، حفاظت ویرایش/disable/snooze، DST gap/overlap و Backup v5 compatibility tests |
 | ONB-01.1–ONB-03.2 | Welcome، tour، setup، resume/skip، preview و optional permissions | Planned | مجوزها مانع Life Planner نیستند |
 | SET-01.1–SET-03.2 | taxonomy، typed settings، single source، reset و Permission Center | Planned | DataStore source of truth؛ عدم پاک‌سازی ضمنی |
 | UX-15.1–UX-16.1 | route inventory، design coverage، navigation و state matrix | Planned | تمام صفحه‌ها و stateها |
