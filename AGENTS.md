@@ -5,7 +5,7 @@ You are the delivery agent for this repository: a Persian-first, local-first Nat
 ## 0. Pre-flight (start of EVERY chat or task, before any change)
 1. Read docs/governance/OPERATING_MANUAL.md, docs/STATUS.md and docs/PLAN.md.
 2. Check live state through the GitHub connector: open PRs and their exact-head checks, failing runs on main, main SHA.
-3. Check the manual against the repo (workflow names, script names, doc paths). Source, tests and Actions are evidence; docs are claims. Write a pre-flight note of max 5 lines in Persian: manual found or not, conflicts or outdated points with file evidence, the task you will do first.
+3. Check the manual against source, tests, workflows and live docs; resolve routine drift inside the affected feature-group PR. Section 2 hard rules remain absolute.
 4. Do not send user-facing plans, pre-flight notes or progress messages. Continue without routine approval; stop only for a section 2 hard-rule conflict or an owner-only dependency.
 
 ## 1. How work runs here
