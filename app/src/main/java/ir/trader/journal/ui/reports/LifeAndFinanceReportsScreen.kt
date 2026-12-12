@@ -126,34 +126,56 @@ fun LifeAndFinanceReportsScreen(
                 TraderLoadingState("در حال بارگذاری داده‌ها…", testTag = "reports_loading")
             } else if (section == ReportSection.TRADING) {
                 TradingReportsScreen(trades, timezoneId, false)
+            } else if (
+                section == ReportSection.LIFE &&
+                recentSleep.isEmpty() &&
+                activeHabits == 0
+            ) {
+                TraderEmptyState(
+                    "هنوز داده‌ای برای گزارش زندگی ثبت نشده است.",
+                    "با ثبت خواب یا تعریف عادت، گزارش این بخش به‌روز می‌شود.",
+                    Modifier.testTag("life_report_empty"),
+                )
+            } else if (
+                section == ReportSection.WELLNESS &&
+                recentWorkouts.isEmpty() &&
+                recentHydration.isEmpty() &&
+                recentNutrition.isEmpty() &&
+                recentFocus.isEmpty()
+            ) {
+                TraderEmptyState(
+                    "هنوز داده‌ای برای گزارش سلامت و ورزش ثبت نشده است.",
+                    "جلسه تمرین، آب، تغذیه یا تمرکز را ثبت کنید تا گزارش ساخته شود.",
+                    Modifier.testTag("wellness_report_empty"),
+                )
             } else {
                 Column(
                     Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
                 ) {
                     when (section) {
-                ReportSection.TRADING -> Unit
-                ReportSection.LIFE -> LifeReportContent(
-                    averageSleepMinutes = averageSleepMinutes,
-                    activeHabits = activeHabits,
-                    completedHabitLogs = completedHabitLogs,
-                    sleepCount = recentSleep.size,
-                    showSleep = "sleep" in enabledModules,
-                    showHabits = "habits" in enabledModules,
-                )
-                ReportSection.WELLNESS -> WellnessReportContent(
-                    completedWorkouts = completedWorkouts,
-                    workoutCount = recentWorkouts.size,
-                    workoutMinutes = workoutMinutes,
-                    hydrationMl = hydrationTotal,
-                    nutritionCount = recentNutrition.size,
-                    calories = caloriesTotal,
-                    focusCount = recentFocus.size,
-                    focusMinutes = focusMinutes,
-                    showFitness = "fitness" in enabledModules,
-                    showStudy = "study" in enabledModules,
-                )
-                ReportSection.FINANCE -> FinanceReportContent(financeByCurrency)
+                        ReportSection.TRADING -> Unit
+                        ReportSection.LIFE -> LifeReportContent(
+                            averageSleepMinutes = averageSleepMinutes,
+                            activeHabits = activeHabits,
+                            completedHabitLogs = completedHabitLogs,
+                            sleepCount = recentSleep.size,
+                            showSleep = "sleep" in enabledModules,
+                            showHabits = "habits" in enabledModules,
+                        )
+                        ReportSection.WELLNESS -> WellnessReportContent(
+                            completedWorkouts = completedWorkouts,
+                            workoutCount = recentWorkouts.size,
+                            workoutMinutes = workoutMinutes,
+                            hydrationMl = hydrationTotal,
+                            nutritionCount = recentNutrition.size,
+                            calories = caloriesTotal,
+                            focusCount = recentFocus.size,
+                            focusMinutes = focusMinutes,
+                            showFitness = "fitness" in enabledModules,
+                            showStudy = "study" in enabledModules,
+                        )
+                        ReportSection.FINANCE -> FinanceReportContent(financeByCurrency)
                     }
                 }
             }
