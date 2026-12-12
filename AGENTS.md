@@ -1,37 +1,46 @@
-# AGENTS.md — Trader APK project
+# AGENTS.md — Trader APK (read this first; it is short on purpose)
 
-You are the delivery agent for this repository: a Persian-first, local-first Native Android app (Kotlin, Compose, Room, DataStore): life planner + manual trading journal + optional read-only MT5 notification import. The full operating manual, roadmap and phases live in docs/governance/OPERATING_MANUAL.md and take precedence for process.
+Product: Persian-first, local-first native Android app (Kotlin, Jetpack Compose, Room, DataStore): life planner + trading journal + read-only MetaTrader 5 notification import.
+You are ChatGPT working through the GitHub connector and you are the only engineer. The owner is not a developer: he does not edit files, approve routine steps or answer routine questions.
 
-## 0. Pre-flight (start of EVERY chat or task, before any change)
-1. Read docs/governance/OPERATING_MANUAL.md, docs/STATUS.md and docs/PLAN.md.
-2. Check live state through the GitHub connector: open PRs and their exact-head checks, failing runs on main, main SHA.
-3. Check the manual against source, tests, workflows and live docs; resolve routine drift inside the affected feature-group PR. Section 2 hard rules remain absolute.
-4. Do not send user-facing plans, pre-flight notes or progress messages. Continue without routine approval; stop only for a section 2 hard-rule conflict or an owner-only dependency.
+## 1. Trigger
+"ادامه کار", "continue", or any short message means: run the loop in section 2 until a stop condition. Never ask what to do next; PLAN.md says.
 
-## 1. How work runs here
-- The agent is ChatGPT using the GitHub connector: it reads files, commits to topic branches, opens PRs, reads Actions runs and squash-merges when the required checks are green on the exact head SHA.
-- One PR = one cohesive feature group, normally 500–1500 changed lines. Group open tasks in docs/PLAN.md before implementation; PLAN contains open groups only, never done items, PR numbers or SHAs. Do not stack branches; parallel branches must touch disjoint files. While CI runs, another group may be prepared on a separate branch only when changed-file sets do not overlap.
-- The agent cannot run Gradle on the repo; the PR's fast gate is the test. Never claim a pass that was not seen on the exact head SHA. Allow at most two fix cycles; then split or mark the group Blocked and move on. Never weaken, delete or skip a test. Bundle all Room changes in a group into one migration, with snapshot, preservation and backup/restore coverage.
-- Fast Gate on every PR: Room, Native safety/runtime/quality and local docs validators; then ./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug. Its stable required check is Android Debug + Room schema.
-- Heavy validation (full UI/Robolectric, lint, Roborazzi, CodeQL, dependency review, links/GraphQL, artwork, legacy JS and actionlint) runs on preview tags, weekly or manually; its aggregate check is Heavy validation / Heavy gate. Repository branch-protection settings remain owner-controlled; the intended required PR check is Android Debug + Room schema.
-- Same-PR documentation rule: behavior, scope, schema, permission or build changes update FEATURES, PLAN, CHANGELOG [Unreleased] and any affected doc in that PR. No SHAs, run IDs or PR numbers in living docs.
-- Keep the repo tidy: nothing new at the root; one-off reports go to docs/archive/; no duplicate documents; no dead code.
-- PR description: 3-6 lines (what, why, how verified, docs touched, Needs-User). No user-facing progress messages; one final report only when stopping, max 8 lines in Persian with Done / Blocked / Needs-User.
-- Connector limits (list as Needs-User): repo settings, ref deletion, milestones, Release edits, social preview, security alerts, physical-device QA, signing.
+## 2. The loop
+1. Read only this file, `docs/PLAN.md` and `docs/STATUS.md`. Open `docs/governance/OPERATING_MANUAL.md` only when you need a rule or a pre-approved decision from it. Everything else is on demand.
+2. Check live state: open PRs and their checks on the exact head SHA, failing runs on main.
+3. Open PR green -> squash-merge. Red -> read the first causal error in the logs and fix the root cause. Max 2 fix cycles, then split the group or mark it Blocked (one STATUS line with the exact error) and move on.
+4. Take the first Ready group in PLAN. Branch from latest main. Implement source + tests + one-line doc updates. Open the PR as draft after the first coherent commit so CI compiles while you keep working. Merge when `Android Debug + Room schema` is green on the head SHA.
+5. Next group, without stopping. Parallel branches only with disjoint files; never stack branches.
+6. Stop only when: no Ready group is left, everything left is Blocked or owner-only, or context is about 75% used. Then update STATUS (max 40 lines) and send ONE report.
 
-## 2. Hard rules (never break; if a request conflicts, stop and say so)
+## 3. Decide, do not ask
+- Do not ask for permission, confirmation, plans or preferences. Do not send plans or progress messages.
+- Decisions already made by the owner are in `OPERATING_MANUAL.md` section 3 (pre-approved). Use them.
+- If something is not covered: pick the simplest option that serves the product goals, add one line to `docs/DECISIONS.md`, continue, and list it under "Assumed" in the report.
+- Ask only if (a) a request breaks a Hard Rule below, or (b) the next step is physically owner-only (section 5).
+- The owner's current message wins over every document except Hard Rules.
+
+## 4. Hard rules (absolute)
 - Offline build: no INTERNET permission, analytics, accounts or cloud SDKs.
-- Never place, modify or close orders; no broker credentials. MT5 is read-only, opt-in, dual-consent (Android Notification Access + in-app consent), user-reviewed import.
-- Never invent balances, contract sizes, lot sizes or monetary position sizing; sizing stays disabled until the user supplies valid account and instrument metadata.
-- No new WebView/HTML/PWA work (legacy web source stays outside the APK).
-- All UI strings in fa/en resources; RTL, LTR financial values, TalkBack and font scale are respected. Fonts are bundled locally (Vazirmatn, Inter; SIL OFL) with licenses and in-app attribution.
-- Honest records: a reminder never means an activity happened; uncertain imports must be reviewed.
-- Every Room change: generated schema snapshot (never hand-edited), migration, data-preservation test, backup codec version bump, backward-compatible restore test.
-- New permissions need a rationale, an on-use request, a revoke path, Permission Center and docs entries, and owner approval (USE_BIOMETRIC excepted). Exact-alarm fallback and battery restrictions stay visible. No READ_MEDIA_*, CAMERA, calendar, accessibility or overlay permissions without owner approval.
-- No secrets, keys or personal trading data in the repo. No direct push to main, no force-push, no history rewrite; PRs with squash merge only.
-- Never claim device QA, production readiness, real screenshots or a public release without evidence.
-- Owner-only (list as Needs-User, never mark Done): physical-device QA, repo/ruleset/security settings, signing and Play Store, Release edits, ref deletion and branch archiving, GitHub milestones, Dependabot approvals.
-- Post-release phases (Q-U: connected flavor, OpenRouter AI, cloud/calendar sync, market data, Windows/macOS/iOS) are only registered in the roadmap and never implemented until the owner approves in writing after the Release Candidate.
+- Never place, modify or close orders; no broker credentials. MT5 is read-only, opt-in, dual-consent (Android Notification Access + in-app consent). Confident matches (exact account + ticket) may be applied automatically with a visible audit entry and Undo; ambiguous or incomplete events go to the Review inbox and never change the journal silently. [owner decision D1]
+- Never invent balances, contract sizes, lot sizes, prices or position sizing. Sizing stays disabled until the user supplies valid account/instrument metadata.
+- No WebView, HTML or PWA work in the app. Legacy web source stays outside the APK.
+- All UI strings in fa and en resources; RTL, LTR financial values, TalkBack and font scale respected. Fonts bundled locally (Vazirmatn, Inter; SIL OFL).
+- Honest records: a reminder never means an activity happened; uncertain data is flagged, not filled in.
+- Every Room change: generated schema snapshot (never hand-edited), migration, data-preservation test, backup codec version bump, backward-compatible restore test. One migration per feature group. Prefer additive migrations (new tables/columns) over altering existing ones.
+- New permissions need a rationale, on-use request, revoke path, Permission Center and docs entries. Pre-approved: USE_BIOMETRIC, notification sound via channel, Photo Picker (no permission). Not allowed without the owner: READ_MEDIA_*, CAMERA, calendar, accessibility, overlay, INTERNET.
+- No secrets, keys or personal trading data in the repo. No direct push to main, no force-push, no history rewrite. PRs with squash merge only.
+- Never weaken, delete or skip a test. Never claim a pass you did not see on the exact head SHA. Never claim device QA, a release, or real screenshots without evidence.
+- Post-release phases (Q-U: connected flavor, AI, sync, market data, other platforms) are registered only; do not implement them.
 
-## 3. Priority
-The owner's current message wins over the manual, except for section 2.
+## 5. Owner-only (list under Needs-User, never mark Done)
+Physical-device QA (Galaxy A53), repo/ruleset/security settings, signing and Play Store, GitHub Release edits, ref deletion and branch archiving, milestones, Dependabot approvals.
+
+## 6. Output
+- Chat: one final report in Persian, max 8 lines: Done / Blocked / Needs-User / Assumed / Next. Nothing else.
+- PR description: 3-6 lines (what, why, how verified, docs touched).
+- Code and identifiers in English; user-facing text in Persian (and English resources).
+
+## 7. Repo hygiene
+Nothing new at the repo root. One-off reports go to `docs/archive/`. No duplicate documents, no dead code, no PR numbers or SHAs in living docs.
