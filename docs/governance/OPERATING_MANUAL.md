@@ -70,5 +70,7 @@ Physical-device QA (Galaxy A53), main ruleset and required checks, repo descript
 - Each Kotlin file using Compose `var/val ... by remember` must import `runtime.getValue`; mutable `var` also needs `runtime.setValue`. Imports do not follow declarations during extraction; Fast Gate checks this.
 - MT5 consent validators must scan the owning feature package, not a former monolithic screen filename, so safe file extraction cannot break unrelated CI gates.
 
+- File-level `private` Kotlin UI helpers cannot be reused from extracted sibling files; promote shared resource mappers to `internal` (or move them to a dedicated shared file) and retain Fast Gate compilation.
+
 ## 10. Post-release phases (registered only; never implemented without written owner approval after a Release Candidate)
 Q connected flavor and network layer; R OpenRouter AI assistant (bring-your-own key, preview of every request, redaction); S sync, cloud backup, calendar, market data; T Windows/macOS/iOS; U other ideas. Details stay in `docs/MASTER_ROADMAP.md`.
