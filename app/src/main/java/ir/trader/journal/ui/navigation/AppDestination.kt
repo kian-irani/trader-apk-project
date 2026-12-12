@@ -6,6 +6,7 @@ enum class AppDestination(
     val glyph: String,
 ) {
     ONBOARDING("onboarding", "راه‌اندازی", "◈"),
+    WELCOME_TOUR("welcome-tour", "راهنما", "ⓘ"),
     TODAY("today", "امروز", "⌂"),
     PLANNER("planner", "برنامه", "▦"),
     CHECKLIST("checklist", "چک‌لیست", "✓"),
@@ -18,7 +19,7 @@ enum class AppDestination(
     BACKUP("backup", "پشتیبان‌گیری", "⬡");
 
     fun isAvailable(enabledModules: Set<String>): Boolean = when (this) {
-        ONBOARDING, TODAY, SETTINGS, BACKUP -> true
+        ONBOARDING, WELCOME_TOUR, TODAY, SETTINGS, BACKUP -> true
         PLANNER, CHECKLIST -> "planner" in enabledModules
         LIFE -> "planner" in enabledModules || "sleep" in enabledModules || "habits" in enabledModules
         FITNESS -> "fitness" in enabledModules || "study" in enabledModules
