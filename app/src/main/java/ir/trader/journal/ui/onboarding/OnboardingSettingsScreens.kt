@@ -59,7 +59,7 @@ import ir.trader.journal.domain.model.PlannerGenerationPreview
 import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.Reminder
-import ir.trader.journal.domain.model.PlannerRoutineConstraints
+import ir.trader.journal.domain.scheduling.PlannerRoutineConstraints
 import ir.trader.journal.domain.scheduling.PlannerPlanGenerator
 import java.time.LocalDate
 import kotlinx.coroutines.launch
