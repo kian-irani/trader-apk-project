@@ -46,6 +46,8 @@ class TradingScreenTest {
             TraderJournalTheme { TradingScreen(emptyList(), "XAUUSD", false, {}, {}) }
         }
         compose.onNodeWithText("هنوز معامله‌ای ثبت نشده است.").fetchSemanticsNode()
+        compose.onNodeWithTag("trading_results_empty").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("mt5_inbox_empty").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("trade_add").fetchSemanticsNode()
     }
 
