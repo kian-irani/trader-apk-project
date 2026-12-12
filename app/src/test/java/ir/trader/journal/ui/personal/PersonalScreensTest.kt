@@ -80,6 +80,37 @@ class PersonalScreensTest {
     }
 
     @Test
+    fun financeSummaryKeepsBalanceOnItsOwnReadableRowAtLargeFontScale() {
+        val transactions = listOf(
+            FinanceTransaction(kind = ir.trader.journal.domain.model.FinanceKind.INCOME, amountMinor = 12_500,
+                currencyCode = "USD", category = "کار", occurredAtEpochMillis = 1_767_430_800_000L),
+            FinanceTransaction(kind = ir.trader.journal.domain.model.FinanceKind.EXPENSE, amountMinor = 3_250,
+                currencyCode = "USD", category = "هزینه", occurredAtEpochMillis = 1_767_430_800_000L),
+        )
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale = 1.8f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                TraderJournalTheme {
+                    PersonalScreen(
+                        events = emptyList(), transactions = transactions,
+                        timezoneId = "Asia/Tehran", localeTag = "fa-IR",
+                        onSaveEvent = {}, onDeleteEvent = {}, onSaveTransaction = {}, onDeleteTransaction = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("درآمد و هزینه").performClick()
+        composeRule.onNodeWithTag("personal_income_USD").assertIsDisplayed()
+        composeRule.onNodeWithTag("personal_expense_USD").assertIsDisplayed()
+        composeRule.onNodeWithTag("personal_balance_USD").assertIsDisplayed()
+        composeRule.onNodeWithText("مانده").assertIsDisplayed()
+    }
+
+    @Test
     fun createsCalendarEventWithValidLocalTimes() {
         var saved: CalendarEvent? = null
         composeRule.setContent {

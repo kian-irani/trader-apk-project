@@ -112,21 +112,23 @@ fun PersonalScreen(
                     val expense = rows.filter { it.kind == FinanceKind.EXPENSE }.sumOf { it.amountMinor }
                     Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                         Text(currency, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                            TraderMetricCard(
-                                label = "درآمد",
-                                value = formatMinor(income, currency),
-                                modifier = Modifier.weight(1f).testTag("personal_income_$currency"),
-                            )
-                            TraderMetricCard(
-                                label = "هزینه",
-                                value = formatMinor(expense, currency),
-                                modifier = Modifier.weight(1f).testTag("personal_expense_$currency"),
-                            )
+                        Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                                TraderMetricCard(
+                                    label = "درآمد",
+                                    value = formatMinor(income, currency),
+                                    modifier = Modifier.weight(1f).testTag("personal_income_$currency"),
+                                )
+                                TraderMetricCard(
+                                    label = "هزینه",
+                                    value = formatMinor(expense, currency),
+                                    modifier = Modifier.weight(1f).testTag("personal_expense_$currency"),
+                                )
+                            }
                             TraderMetricCard(
                                 label = "مانده",
                                 value = formatMinor(income - expense, currency),
-                                modifier = Modifier.weight(1f).testTag("personal_balance_$currency"),
+                                modifier = Modifier.fillMaxWidth().testTag("personal_balance_$currency"),
                             )
                         }
                     }
