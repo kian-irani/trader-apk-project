@@ -2,12 +2,12 @@
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Room schema v10 · full-app backup codec v7.
-CI: GOV-RESET، migration 8→9، UI split، backup v1 fixture و post-merge main Fast Gate همگی روی SHA دقیق سبز شدند.
+CI: GOV-RESET، migration 8→9، backup v1، UI extraction و UI-V2.1 foundation روی SHA دقیق سبز شدند؛ Fast Gate فعلی main در حال اجراست.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
-| UX-00…UX-07 | Partial | Design System v2 و بازطراحی کامل جریان‌های اصلی باز است. |
+| UX-00…UX-07 | Partial | foundation نسخه ۲ در repo ادغام شده؛ اتصال UI-V2.2 تا UI-V2.6 باز است. |
 | NATIVE-10 | Partial | parser/domain آماده‌تر از persistence است؛ MT5 semantic fields و exact identity نیازمند تکمیل‌اند. |
 | NATIVE-10.9 | Implemented | صلاحیت انتخاب معامله برای ثبت خروج در domain guard شده است. |
 | NATIVE-11 | Implemented | backup/restore خودکار پیاده شده؛ پذیرش فیزیکی SAF باز است. |
@@ -28,6 +28,6 @@ CI: GOV-RESET، migration 8→9، UI split، backup v1 fixture و post-merge mai
 - اجرای branch archive/delete، حذف refs، milestone administration و Dependabot approvals.
 
 ## اقدام بعدی
-1. شروع UI-V2: Design System v2 را از ui-v2-kit.md با تست‌های pure-domain آغاز و سپس صفحات را به آن متصل کن.
-2. در شاخه مستقل و فایل‌های disjoint، UI-V2 پس از اولین commit منسجم آماده PR شود.
-3. CI بر اساس اولین خطای علّی اصلاح شود؛ هیچ PASS، QA یا Release بدون شاهد exact-head ثبت نشود.
+1. اجرای UI-V2.2 Today: یافتن مقصد DailyProgressRing و اتصال Hero/skeleton/motion بدون تغییر منطق Planner.
+2. سپس هر زیرگروه UI-V2.3 تا UI-V2.6 در PR جدا و با فایل‌های disjoint/مرزبندی امن اجرا شود.
+3. Fast Gate روی exact head شرط merge است؛ Heavy/device QA جداگانه گزارش شود.
