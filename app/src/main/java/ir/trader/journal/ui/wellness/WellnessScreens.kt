@@ -409,6 +409,11 @@ private fun HydrationSection(
     }
     Text("ثبت آب و نوشیدنی", style = MaterialTheme.typography.titleLarge)
     Text("مجموع ثبت‌شده امروز: ${todayEntries.sumOf { it.amountMl }} میلی‌لیتر")
+    if (todayEntries.isEmpty()) TraderEmptyState(
+        "هنوز آب یا نوشیدنی ثبت نشده است.",
+        "مقدار نوشیدنی را فقط پس از مصرف ثبت کنید؛ هدف یا مصرف واقعی حدس زده نمی‌شود.",
+        Modifier.testTag("hydration_empty"),
+    )
     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
         listOf(250, 500, 750).forEach { value ->
@@ -503,6 +508,11 @@ private fun NutritionSection(
 
     Text("ثبت اختیاری تغذیه", style = MaterialTheme.typography.titleLarge)
     Text("مقادیر انرژی و درشت‌مغذی‌ها اختیاری هستند؛ هیچ مقداری به‌صورت خودکار تخمین زده نمی‌شود.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (entries.isEmpty()) TraderEmptyState(
+        "هنوز وعده‌ای ثبت نشده است.",
+        "ثبت تغذیه اختیاری است؛ کالری و درشت‌مغذی‌ها فقط با مقادیر واردشده نمایش داده می‌شوند.",
+        Modifier.testTag("nutrition_empty"),
+    )
     Button(onClick = { openEditor(null) }, modifier = Modifier.fillMaxWidth().testTag("nutrition_add")) {
         Text("ثبت وعده")
     }
@@ -602,6 +612,11 @@ private fun FocusSection(
 
     Text("مطالعه و تمرکز", style = MaterialTheme.typography.titleLarge)
     if (active == null) {
+        if (sessions.isEmpty()) TraderEmptyState(
+            "هنوز جلسه تمرکزی ثبت نشده است.",
+            "برای شروع ثبت زمان تمرکز، یک جلسه جدید آغاز کنید.",
+            Modifier.testTag("focus_empty"),
+        )
         Button(onClick = { showEditor = true }, modifier = Modifier.fillMaxWidth().testTag("focus_start")) {
             Text("شروع جلسه تمرکز")
         }
