@@ -17,6 +17,7 @@ fun nextReminderOccurrence(
     completedDates: Set<Long> = emptySet(),
 ): Long? {
     if (!reminder.isEnabled) return null
+    reminder.snoozedUntilEpochMillis?.takeIf { it > afterEpochMillis }?.let { return it }
     val oneTime = reminder.oneTimeAtEpochMillis
     if (oneTime != null) {
         val date = Instant.ofEpochMilli(oneTime).atZone(zoneId).toLocalDate().toEpochDay()
