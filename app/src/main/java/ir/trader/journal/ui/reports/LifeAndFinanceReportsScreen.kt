@@ -99,7 +99,10 @@ fun LifeAndFinanceReportsScreen(
     val recentWorkouts = workoutSessions.filter { it.startedAtEpochMillis in cutoff..now }
     val recentHydration = hydrationEntries.filter { it.consumedAtEpochMillis in cutoff..now }
     val recentNutrition = nutritionEntries.filter { it.consumedAtEpochMillis in cutoff..now }
-    val recentFocus = focusSessions.filter { it.startedAtEpochMillis in cutoff..now }
+    val recentFocus = focusSessions.filter { session ->
+        session.startedAtEpochMillis in cutoff..now &&
+            session.endedAtEpochMillis?.let { it in session.startedAtEpochMillis..now } == true
+    }
     val recentFinance = financeTransactions.filter { it.occurredAtEpochMillis in cutoff..now }
     val activeHabits = habits.count { !it.isArchived }
     val completedHabitLogs = recentHabits.count { it.value > 0.0 }
