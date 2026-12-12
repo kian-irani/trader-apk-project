@@ -104,12 +104,30 @@ class DataStoreReminderRepository internal constructor(
     override suspend fun deleteReminder(reminderId: String) {
         require(reminderId.isNotBlank())
         store.edit { preferences ->
-            preferences[remindersKey] = encodeReminders(
-                decodeReminders(preferences[remindersKey].orEmpty()).filterNot { it.id == reminderId },
-            )
-            preferences[logsKey] = encodeLogs(
-                decodeLogs(preferences[logsKey].orEmpty()).filterNot { it.reminderId == reminderId },
-            )
+            val current = decodeReminders(preferences[remindersKey].orEmpty())
+            val target = current.firstOrNull { it.id == reminderId }
+            val retained = if (
+                target?.id?.startsWith("planner-task:") == true &&
+                target.generatedContentFingerprint != null
+            ) {
+                current.map { reminder ->
+                    if (reminder.id == reminderId) reminder.copy(
+                        isEnabled = false,
+                        snoozedUntilEpochMillis = null,
+                        updatedAtEpochMillis = maxOf(
+                            System.currentTimeMillis(),
+                            reminder.updatedAtEpochMillis,
+                            reminder.createdAtEpochMillis,
+                        ),
+                    ) else reminder
+                }
+            } else current.filterNot { it.id == reminderId }
+            preferences[remindersKey] = encodeReminders(retained)
+            if (target?.id?.startsWith("planner-task:") != true) {
+                preferences[logsKey] = encodeLogs(
+                    decodeLogs(preferences[logsKey].orEmpty()).filterNot { it.reminderId == reminderId },
+                )
+            }
         }
     }
 
