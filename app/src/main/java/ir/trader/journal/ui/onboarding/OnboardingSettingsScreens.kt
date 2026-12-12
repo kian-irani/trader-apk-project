@@ -528,12 +528,13 @@ private fun WelcomeTourScreen(
 @Composable
 fun SettingsScreen(
     settings: AppSettings,
+    initialGroup: String = "all",
     onOpenBackup: () -> Unit = {},
     onResetPreferences: () -> Unit = {},
     onSave: (AppSettings) -> Unit,
 ) {
     var searchQuery by remember(settings) { mutableStateOf("") }
-    var selectedGroup by remember(settings) { mutableStateOf("all") }
+    var selectedGroup by remember(settings, initialGroup) { mutableStateOf(initialGroup) }
     var tradingWindowsText by remember(settings) { mutableStateOf(formatTradingWindowsInput(settings.tradingWindows)) }
     var displayName by remember(settings) { mutableStateOf(settings.displayName) }
     var wakeTime by remember(settings) { mutableStateOf(settings.wakeTimeLocal) }
@@ -599,6 +600,7 @@ fun SettingsScreen(
         "all" to stringResource(R.string.settings_group_all),
         "profile" to stringResource(R.string.settings_group_profile),
         "general" to stringResource(R.string.settings_group_general),
+        "appearance" to stringResource(R.string.settings_group_appearance),
         "daily" to stringResource(R.string.settings_group_daily),
         "trading" to stringResource(R.string.settings_group_trading),
         "risk" to stringResource(R.string.settings_group_risk),
@@ -616,7 +618,7 @@ fun SettingsScreen(
     val showTimezone = groupMatches("general") && settingsSearchMatches(searchQuery, "timezone", "time zone", "منطقه زمانی", "زمان")
     val showLocale = groupMatches("general") && settingsSearchMatches(searchQuery, "language", "locale", "زبان")
     val showUnits = groupMatches("general") && settingsSearchMatches(searchQuery, "units", "measurement", "واحد اندازه‌گیری")
-    val showTheme = groupMatches("general") && settingsSearchMatches(searchQuery, "theme", "appearance", "پوسته", "تم")
+    val showTheme = groupMatches("appearance") && settingsSearchMatches(searchQuery, "theme", "appearance", "پوسته", "تم")
     val showSymbol = groupMatches("trading") && settingsSearchMatches(searchQuery, "symbol", "market", "نماد بازار")
     val showBrokerOffset = groupMatches("trading") && settingsSearchMatches(searchQuery, "broker", "utc", "اختلاف ساعت", "بروکر")
     val showAllModules = groupMatches("modules") && settingsSearchMatches(searchQuery, "modules", "module", "ماژول‌ها", "بخش‌های فعال")
