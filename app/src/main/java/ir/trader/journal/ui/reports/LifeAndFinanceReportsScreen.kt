@@ -89,17 +89,17 @@ fun LifeAndFinanceReportsScreen(
     val now = System.currentTimeMillis()
     val cutoff = now - 30L * 24L * 60L * 60L * 1000L
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
-    val recentSleep = sleepRecords.filter { it.wakeTimeEpochMillis >= cutoff }
+    val recentSleep = sleepRecords.filter { it.wakeTimeEpochMillis in cutoff..now }
     val recentHabitStartEpochDay = java.time.Instant.ofEpochMilli(cutoff).atZone(zone).toLocalDate().toEpochDay()
     val todayEpochDay = java.time.Instant.ofEpochMilli(now).atZone(zone).toLocalDate().toEpochDay()
     val recentHabits = habitLogs.filter { log ->
         log.dateEpochDay in recentHabitStartEpochDay..todayEpochDay
     }
-    val recentWorkouts = workoutSessions.filter { it.startedAtEpochMillis >= cutoff }
-    val recentHydration = hydrationEntries.filter { it.consumedAtEpochMillis >= cutoff }
-    val recentNutrition = nutritionEntries.filter { it.consumedAtEpochMillis >= cutoff }
-    val recentFocus = focusSessions.filter { it.startedAtEpochMillis >= cutoff }
-    val recentFinance = financeTransactions.filter { it.occurredAtEpochMillis >= cutoff }
+    val recentWorkouts = workoutSessions.filter { it.startedAtEpochMillis in cutoff..now }
+    val recentHydration = hydrationEntries.filter { it.consumedAtEpochMillis in cutoff..now }
+    val recentNutrition = nutritionEntries.filter { it.consumedAtEpochMillis in cutoff..now }
+    val recentFocus = focusSessions.filter { it.startedAtEpochMillis in cutoff..now }
+    val recentFinance = financeTransactions.filter { it.occurredAtEpochMillis in cutoff..now }
     val activeHabits = habits.count { !it.isArchived }
     val completedHabitLogs = recentHabits.count { it.value > 0.0 }
     val averageSleepMinutes = recentSleep.takeIf { it.isNotEmpty() }?.map { it.durationMinutes }?.average()
