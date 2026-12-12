@@ -26,7 +26,8 @@ import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.components.TraderMetricCard
 import ir.trader.journal.ui.components.TraderSectionHeader
-import ir.trader.journal.ui.components.TraderLoadingState
+import ir.trader.journal.ui.components.TraderStateHost
+import ir.trader.journal.ui.components.TraderScreenState
 import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.FinanceKind
@@ -121,63 +122,63 @@ fun LifeAndFinanceReportsScreen(
             }
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
-            if (visibleSections.isEmpty()) {
-                TraderEmptyState("گزارشی برای نمایش فعال نیست.", "برای مشاهده گزارش‌ها، یکی از ماژول‌های زندگی، سلامت یا معاملات را در تنظیمات فعال کنید.", Modifier.testTag("reports_disabled_empty"))
-            } else if (isLoading) {
-                TraderLoadingState("در حال بارگذاری داده‌ها…", testTag = "reports_loading")
-            } else if (section == ReportSection.TRADING) {
-                TradingReportsScreen(trades, timezoneId, false, localeTag = localeTag)
-            } else if (
-                section == ReportSection.LIFE &&
-                recentSleep.isEmpty() &&
-                activeHabits == 0 &&
-                recentHabits.isEmpty()
-            ) {
-                TraderEmptyState(
-                    "هنوز داده‌ای برای گزارش زندگی ثبت نشده است.",
-                    "با ثبت خواب یا تعریف عادت، گزارش این بخش به‌روز می‌شود.",
-                    Modifier.testTag("life_report_empty"),
-                )
-            } else if (
-                section == ReportSection.WELLNESS &&
-                recentWorkouts.isEmpty() &&
-                recentHydration.isEmpty() &&
-                recentNutrition.isEmpty() &&
-                recentFocus.isEmpty()
-            ) {
-                TraderEmptyState(
-                    "هنوز داده‌ای برای گزارش سلامت و ورزش ثبت نشده است.",
-                    "جلسه تمرین، آب، تغذیه یا تمرکز را ثبت کنید تا گزارش ساخته شود.",
-                    Modifier.testTag("wellness_report_empty"),
-                )
-            } else {
-                Column(
-                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
-                ) {
-                    when (section) {
-                        ReportSection.TRADING -> Unit
-                        ReportSection.LIFE -> LifeReportContent(
-                            averageSleepMinutes = averageSleepMinutes,
-                            activeHabits = activeHabits,
-                            completedHabitLogs = completedHabitLogs,
-                            sleepCount = recentSleep.size,
-                            showSleep = "sleep" in enabledModules,
-                            showHabits = "habits" in enabledModules,
+            TraderStateHost(
+                state = when {
+                    visibleSections.isEmpty() -> TraderScreenState.Disabled(
+                        "گزارشی برای نمایش فعال نیست.",
+                        "برای مشاهده گزارش‌ها، یکی از ماژول‌های زندگی، سلامت یا معاملات را در تنظیمات فعال کنید.",
+                        "reports_disabled_empty",
+                    )
+                    isLoading -> TraderScreenState.Loading("در حال بارگذاری داده‌ها…", "reports_loading")
+                    section == ReportSection.LIFE &&
+                        recentSleep.isEmpty() && activeHabits == 0 && recentHabits.isEmpty() ->
+                        TraderScreenState.NoData(
+                            "هنوز داده‌ای برای گزارش زندگی ثبت نشده است.",
+                            "با ثبت خواب یا تعریف عادت، گزارش این بخش به‌روز می‌شود.",
+                            "life_report_empty",
                         )
-                        ReportSection.WELLNESS -> WellnessReportContent(
-                            completedWorkouts = completedWorkouts,
-                            workoutCount = recentWorkouts.size,
-                            workoutMinutes = workoutMinutes,
-                            hydrationMl = hydrationTotal,
-                            nutritionCount = recentNutrition.size,
-                            calories = caloriesTotal,
-                            focusCount = recentFocus.size,
-                            focusMinutes = focusMinutes,
-                            showFitness = "fitness" in enabledModules,
-                            showStudy = "study" in enabledModules,
+                    section == ReportSection.WELLNESS &&
+                        recentWorkouts.isEmpty() && recentHydration.isEmpty() &&
+                        recentNutrition.isEmpty() && recentFocus.isEmpty() ->
+                        TraderScreenState.NoData(
+                            "هنوز داده‌ای برای گزارش سلامت و ورزش ثبت نشده است.",
+                            "جلسه تمرین، آب، تغذیه یا تمرکز را ثبت کنید تا گزارش ساخته شود.",
+                            "wellness_report_empty",
                         )
-                        ReportSection.FINANCE -> FinanceReportContent(financeByCurrency)
+                    else -> TraderScreenState.Success
+                },
+            ) {
+                if (section == ReportSection.TRADING) {
+                    TradingReportsScreen(trades, timezoneId, false, localeTag = localeTag)
+                } else {
+                    Column(
+                        Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
+                    ) {
+                        when (section) {
+                            ReportSection.TRADING -> Unit
+                            ReportSection.LIFE -> LifeReportContent(
+                                averageSleepMinutes = averageSleepMinutes,
+                                activeHabits = activeHabits,
+                                completedHabitLogs = completedHabitLogs,
+                                sleepCount = recentSleep.size,
+                                showSleep = "sleep" in enabledModules,
+                                showHabits = "habits" in enabledModules,
+                            )
+                            ReportSection.WELLNESS -> WellnessReportContent(
+                                completedWorkouts = completedWorkouts,
+                                workoutCount = recentWorkouts.size,
+                                workoutMinutes = workoutMinutes,
+                                hydrationMl = hydrationTotal,
+                                nutritionCount = recentNutrition.size,
+                                calories = caloriesTotal,
+                                focusCount = recentFocus.size,
+                                focusMinutes = focusMinutes,
+                                showFitness = "fitness" in enabledModules,
+                                showStudy = "study" in enabledModules,
+                            )
+                            ReportSection.FINANCE -> FinanceReportContent(financeByCurrency)
+                        }
                     }
                 }
             }
