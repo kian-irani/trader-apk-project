@@ -25,10 +25,10 @@ sealed interface TradeRiskRule {
     ) : TradeRiskRule
 
     /**
-     * Maximum cumulative realized loss across all recorded closed trades.
-     * This is not a broker equity or floating drawdown calculation.
+     * Peak-to-trough drawdown in the recorded closed-trade P/L curve.
+     * It is not broker account-equity drawdown and excludes floating/open P/L.
      */
-    data class OverallLossLimit(
+    data class OverallDrawdownLimit(
         val limit: Double,
         val currencyCode: String,
         val accountAlias: String? = null,
@@ -115,10 +115,9 @@ object TradeRiskRuleEvaluator {
                     normalizeCurrency(trade.profitCurrencyCode) != currency
             }
             if (incompleteOrMixedCurrency) return unknown(limit)
-            val netProfitLoss = closed.sumOf { it.profitLoss!! }
-            if (!netProfitLoss.isFinite()) return unknown(limit)
-            val realizedLoss = (-netProfitLoss).coerceAtLeast(0.0)
-            return RuleEvaluation(rule, band(realizedLoss, limit), realizedLoss, limit)
+            val drawdown = maximumRecordedDrawdown(closed)
+                ?: return unknown(limit)
+            return RuleEvaluation(rule, band(drawdown, limit), drawdown, limit)
         }
 
         return when (rule) {
@@ -144,10 +143,11 @@ object TradeRiskRuleEvaluator {
                 }
             }
 
-            is TradeRiskRule.OverallLossLimit -> evaluateRealizedLoss(
+            is TradeRiskRule.OverallDrawdownLimit -> evaluateRealizedLoss(
                 limit = rule.limit,
                 currencyCode = rule.currencyCode,
                 accountAlias = rule.accountAlias,
+                requiresCloseTimestamp = true,
             ) { true }
 
             is TradeRiskRule.MaxTradesPerDay -> {
@@ -206,6 +206,29 @@ object TradeRiskRuleEvaluator {
                 }
             }
         }
+    }
+
+    /**
+     * Peak-to-trough drawdown in the recorded closed-trade P/L curve, starting at zero.
+     * Deposits, withdrawals, open P/L and unrecorded history are intentionally unavailable.
+     */
+    private fun maximumRecordedDrawdown(closedTrades: List<TradeRecord>): Double? {
+        var recordedEquity = 0.0
+        var recordedPeak = 0.0
+        var maximumDrawdown = 0.0
+        val chronological = closedTrades.sortedWith(
+            compareBy<TradeRecord> { it.closedAtEpochMillis }.thenBy { it.id },
+        )
+        for (trade in chronological) {
+            val profitLoss = trade.profitLoss?.takeIf { it.isFinite() } ?: return null
+            recordedEquity += profitLoss
+            if (!recordedEquity.isFinite()) return null
+            if (recordedEquity > recordedPeak) recordedPeak = recordedEquity
+            val drawdown = recordedPeak - recordedEquity
+            if (!drawdown.isFinite()) return null
+            if (drawdown > maximumDrawdown) maximumDrawdown = drawdown
+        }
+        return maximumDrawdown
     }
 
     private fun normalizeCurrency(code: String?): String? {
