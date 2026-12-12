@@ -1,14 +1,16 @@
 package ir.trader.journal.ui.components
 
 import androidx.compose.material3.Text
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -36,7 +38,7 @@ class TraderScreenStateTest {
             }
         }
         composeRule.onNodeWithTag(TraderStateTags.EMPTY).assertIsDisplayed()
-        composeRule.onNodeWithText("loaded-content").assertDoesNotExist()
+        assertTrue(composeRule.onAllNodesWithText("loaded-content").fetchSemanticsNodes().isEmpty())
     }
 
     @Test
@@ -45,7 +47,7 @@ class TraderScreenStateTest {
             TraderJournalTheme { TraderStateHost(TraderScreenState.Loading("در حال بارگذاری")) { Text("loaded-content") } }
         }
         composeRule.onNodeWithTag(TraderStateTags.LOADING).assertIsDisplayed()
-        composeRule.onNodeWithText("loaded-content").assertDoesNotExist()
+        assertTrue(composeRule.onAllNodesWithText("loaded-content").fetchSemanticsNodes().isEmpty())
     }
 
     @Test
@@ -82,7 +84,7 @@ class TraderScreenStateTest {
             }
         }
         composeRule.onNodeWithTag(TraderStateTags.DISABLED).assertIsDisplayed()
-        composeRule.onNodeWithTag(TraderStateTags.EMPTY).assertDoesNotExist()
-        composeRule.onNodeWithText("loaded-content").assertDoesNotExist()
+        assertTrue(composeRule.onAllNodesWithTag(TraderStateTags.EMPTY).fetchSemanticsNodes().isEmpty())
+        assertTrue(composeRule.onAllNodesWithText("loaded-content").fetchSemanticsNodes().isEmpty())
     }
 }
