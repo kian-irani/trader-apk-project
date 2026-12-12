@@ -1,4 +1,5 @@
 ## Unreleased
+- Remove unreferenced, incomplete Trading dialog duplicates that broke the Android Kotlin compile; keep the working dialogs in the existing Trading screen until their extraction is complete.
 - Add a frozen original v1 backup JSON fixture and Fast Gate coverage proving backward decoding preserves legacy trade, MT5 inbox, reminder and reminder-log records.
 
 ## Unreleased — shared Compose states and MT5 close preview
