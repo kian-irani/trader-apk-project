@@ -178,6 +178,30 @@ class AppSettingsRepositoryTest {
         }
     }
 
+
+    @Test
+    fun overlappingEnabledSessionWindowsAreRejectedWithoutChangingSavedProfile() = runBlocking {
+        withRepository { repository ->
+            val before = repository.onboardingProfile.first()
+            var rejected = false
+            try {
+                repository.updateOnboardingProfile {
+                    it.copy(
+                        tradingWindows = listOf(
+                            TradingSessionWindow("session-a", "A", 600, 780),
+                            TradingSessionWindow("session-b", "B", 750, 900),
+                        ),
+                    )
+                }
+            } catch (_: IllegalArgumentException) {
+                rejected = true
+            }
+
+            assertTrue(rejected)
+            assertEquals(before, repository.onboardingProfile.first())
+        }
+    }
+
     private suspend fun withRepository(block: suspend (AppSettingsRepository) -> Unit) {
         val directory = Files.createTempDirectory("app-settings-default").toFile()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
