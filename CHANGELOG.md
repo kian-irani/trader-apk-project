@@ -4,7 +4,7 @@
 
 ## Unreleased — native screen state consistency
 
-- Standardize accessible loading, error and empty-state presentation across Planner, Life, Wellness, Personal, Trading and Reports screens, with focused UI regressions.
+- Standardize accessible loading, error and empty-state presentation across Planner, Life, Wellness, Personal, Trading and Reports; distinguish missing Life/Wellness report data from archived history and active focus; expose Backup busy/error states and stable action tags; add RTL/fontScale 1.8 Compose regressions for Personal, Wellness, Reports, Backup and Welcome/Onboarding; reopen the Welcome guide from Settings without resetting setup.
 
 ## Unreleased — onboarding and typed routine settings
 
