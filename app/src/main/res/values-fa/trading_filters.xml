@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="trade_filter_title">فیلتر ژورنال معاملات</string>
-    <string name="trade_filter_date_basis">بازه تاریخ بر اساس زمان بسته‌شدن معامله است؛ برای معامله باز از زمان ورود استفاده می‌شود. بازه سشن‌ها ساعت کاری محلی و تقریبی هستند و ممکن است هم‌پوشانی داشته باشند.</string>
+    <string name="trade_filter_date_basis">بازه تاریخ بر اساس زمان بسته‌شدن معامله است؛ برای معامله باز از زمان ورود استفاده می‌شود. فیلتر سشن فقط معاملات بسته‌شده را شامل می‌شود؛ بازه‌های کاری محلی تقریبی هستند و ممکن است هم‌پوشانی داشته باشند.</string>
     <string name="trade_filter_search_label">جست‌وجو در یادداشت، نماد، ستاپ و برچسب‌ها</string>
     <string name="trade_filter_symbol_label">نماد</string>
     <string name="trade_filter_account_label">نام حساب در ژورنال</string>
