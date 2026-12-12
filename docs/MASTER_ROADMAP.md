@@ -1,5 +1,5 @@
 # Master Roadmap — Life & Trading Assistant
-> آخرین بازبینی: 2026-12-12؛ ممیزی مستقیم ZIP و dependency proof بازنشستگی Legacy تکمیل شده‌اند. Planner خودکار و Welcome/Settings در Native پیاده شده‌اند؛ MT5 persistence همچنان Blocked و پذیرش UI/QA هنوز باز است.
+> آخرین بازبینی: 2026-12-12؛ ممیزی مستقیم ZIP و dependency proof بازنشستگی Legacy تکمیل شده‌اند. Planner خودکار و Welcome/Settings در Native پیاده شده‌اند؛ fixtureهای migration 7→8 و 8→9 تأیید شده‌اند؛ decode پشتیبان قدیمی هنوز باز است و پذیرش UI/QA هنوز باز است.
 > وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
 
 ## Direct ZIP audit — confirmed findings (2026-12-10)
@@ -372,10 +372,6 @@ Step A: WORKFLOW-02، dependency proof گروه REPO-01، DOC-03/K1، O3 و K3 �
 
 ### U — Deferred ideas (هر مورد نیازمند تصمیم مالک و ADR مستقل)
 Community/analysis sharing، billing/subscriptions، multi-broker connectors، on-device OCR (ML Kit/TFLite review)، Wear OS، FOREGROUND_SERVICE، WAKE_LOCK و Health Connect write access. USE_EXACT_ALARM مجاز نیست؛ SCHEDULE_EXACT_ALARM با fallback آشکار حفظ می‌شود.
-
-## 12. Owner-only acceptance and release gates
-
-These actions require the owner's direct access and must never be reported as completed by CI: physical acceptance on Galaxy A53 (MT5 consent/revoke/restart, Health Connect, SAF, alarms/Doze/reboot, RTL/TalkBack/font scale and install/upgrade); repository rulesets, required-check and security configuration, repository description/topics/social preview, milestones, branch-ref deletion and archive execution, and Dependabot approvals; GitHub Release edits, production signing, Play Store submission and explicit Release Candidate approval. Device and release evidence remains separate from automated CI.
 
 ## 12. Owner-only acceptance and release gates
 

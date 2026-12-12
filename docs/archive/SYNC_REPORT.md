@@ -354,7 +354,7 @@ Current `VERSION=1.0-dev` and default Gradle `versionName=1.0-dev`; the four tag
 - `web` (dir)
 
 ## Documentation directory inventory
-- `docs/AGENT_OPERATIONS.md` (file)
+- `docs/governance/OPERATING_MANUAL.md` (file)
 - `docs/ARCHITECTURE.md` (file)
 - `docs/AUDIT_UX.md` (file)
 - `docs/BRANCH_AUDIT_2026-12-06.md` (file)
@@ -377,12 +377,10 @@ Current `VERSION=1.0-dev` and default Gradle `versionName=1.0-dev`; the four tag
 - `docs/PRODUCT_SCOPE.md` (file)
 - `docs/PROFILE-README-SNIPPET.md` (file)
 - `docs/PROJECT_AUDIT_2026-12-08.md` (file)
-- `docs/PROJECT_STATUS.md` (file)
 - `docs/QUALITY_AUDIT_2026-12-06.md` (file)
 - `docs/README.md` (file)
 - `docs/REPO-SETTINGS.md` (file)
 - `docs/REPOSITORY_PROFILE.md` (file)
-- `docs/ROADMAP.md` (file)
 - `docs/ROUTINE-PLANNER.md` (file)
 - `docs/SCREENSHOTS.md` (file)
 - `docs/STATUS.md` (file)
