@@ -38,6 +38,7 @@
     <string name="settings_group_all">همه</string>
     <string name="settings_group_profile">پروفایل</string>
     <string name="settings_group_general">عمومی</string>
+    <string name="settings_welcome_tour">نمایش راهنمای شروع</string>
     <string name="settings_group_appearance">ظاهر</string>
     <string name="settings_group_daily">برنامه روزانه</string>
     <string name="settings_group_trading">برنامه معاملاتی</string>
