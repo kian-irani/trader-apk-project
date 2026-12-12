@@ -2,9 +2,6 @@ name: Record Room schema snapshots
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - 'feat/l1-l2-playbook-psychology-*'
 
 permissions:
   contents: write
