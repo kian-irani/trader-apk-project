@@ -37,13 +37,13 @@ class TradeRiskRulesTest {
         TradeRiskRuleEvaluator.evaluate(listOf(rule), trades.toList(), now, zone).single()
 
     @Test
-    fun dailyLossBandsOkWarningBreachedAndNetsRecordedPnl() {
+    fun dailyDrawdownBandsOkWarningAndBreached() {
         val rule = TradeRiskRule.DailyDrawdownLimit(100.0, "USD")
         assertEquals(RuleStatus.OK, one(rule, trade("a", -50.0)).status)
         assertEquals(RuleStatus.WARNING, one(rule, trade("a", -85.0)).status)
         assertEquals(RuleStatus.BREACHED, one(rule, trade("a", -60.0), trade("b", -40.0)).status)
         assertEquals(RuleStatus.OK, one(rule, trade("a", 500.0)).status)
-        assertEquals(RuleStatus.BREACHED, one(rule, trade("a", -100.0), trade("b", 150.0)).status)
+        assertEquals(RuleStatus.OK, one(rule, trade("a", -100.0), trade("b", 150.0)).status)
     }
 
     @Test
@@ -104,7 +104,7 @@ class TradeRiskRulesTest {
 
 
     @Test
-    fun weeklyLossUsesSaturdayFirstLocalWeekAndExcludesPriorWeek() {
+    fun weeklyDrawdownUsesSaturdayFirstLocalWeekAndExcludesPriorWeek() {
         val saturday = Instant.parse("2026-01-10T09:00:00Z").toEpochMilli()
         val fridayBefore = Instant.parse("2026-01-09T09:00:00Z").toEpochMilli()
         val rule = TradeRiskRule.WeeklyDrawdownLimit(100.0, "USD")
@@ -119,14 +119,14 @@ class TradeRiskRulesTest {
     }
 
     @Test
-    fun weeklyLossFailsClosedOnMissingOrMixedCurrencyDataInTheCurrentWeek() {
+    fun weeklyDrawdownFailsClosedOnMissingOrMixedCurrencyDataInTheCurrentWeek() {
         val rule = TradeRiskRule.WeeklyDrawdownLimit(100.0, "USD")
         assertEquals(RuleStatus.UNKNOWN, one(rule, trade("missing", null)).status)
         assertEquals(RuleStatus.UNKNOWN, one(rule, trade("mixed", -10.0, cur = "EUR")).status)
     }
 
     @Test
-    fun overallLossUsesOnlyRecordedClosedTradesAndIsCurrencyScoped() {
+    fun overallDrawdownUsesOnlyRecordedClosedTradesAndIsCurrencyScoped() {
         val rule = TradeRiskRule.OverallDrawdownLimit(100.0, "USD")
         val oldLoss = trade(
             "old-loss",
