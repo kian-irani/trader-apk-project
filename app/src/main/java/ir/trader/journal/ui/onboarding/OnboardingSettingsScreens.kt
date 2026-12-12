@@ -74,6 +74,7 @@ fun OnboardingScreen(
     existingTasks: List<PlannerTask> = emptyList(),
     existingStatuses: List<DailyTaskStatus> = emptyList(),
     existingReminders: List<Reminder> = emptyList(),
+    existingDataLoaded: Boolean = true,
     today: LocalDate = LocalDate.now(ZoneId.of(initial.timezoneId)),
     showWelcomeTour: Boolean = false,
     showTemplateSelection: Boolean = false,
@@ -114,7 +115,7 @@ fun OnboardingScreen(
     }
     val draftWindows = runCatching { parseTradingWindowsInput(tradingWindowsText) }.getOrDefault(emptyList())
     val selectedTemplate = templates.firstOrNull { it.id == selectedTemplateId }
-    val templatePreview = selectedTemplate?.let { template ->
+    val templatePreview = if (!existingDataLoaded) null else selectedTemplate?.let { template ->
         runCatching {
             PlannerPlanGenerator.preview(
                 template = template,
