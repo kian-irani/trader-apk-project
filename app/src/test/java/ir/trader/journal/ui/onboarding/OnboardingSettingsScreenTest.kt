@@ -149,7 +149,6 @@ class OnboardingSettingsScreenTest {
             }
         }
 
-        composeRule.onNodeWithText("زندگی و معامله‌گری").fetchSemanticsNode()
         composeRule.onNodeWithTag("welcome_tour_start").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("welcome_tour_skip").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_step_title").assertIsDisplayed()
