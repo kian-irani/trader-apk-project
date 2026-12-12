@@ -96,7 +96,7 @@ def main() -> None:
         if source.suffix == ".kt":
             delegated_state = re.findall(
                 r"(?m)^\s*(val|var)\s+\w+(?:\s*:\s*[^=\n]+)?\s+by\s+"
-                r"(?:remember|rememberSaveable|mutableStateOf|derivedStateOf|produceState)\\b",
+                r"(?:remember|rememberSaveable|mutableStateOf|derivedStateOf|produceState)\b",
                 text,
             )
             if delegated_state and "import androidx.compose.runtime.*" not in text:
