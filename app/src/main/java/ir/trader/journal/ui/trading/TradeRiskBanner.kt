@@ -9,6 +9,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
@@ -88,6 +89,12 @@ fun TradeRiskBanner(
                                 )
                             }
                         }
+                        Text(
+                            stringResource(R.string.risk_profile_source_display, profile.sourceLabel),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.testTag("trade_risk_source_${profile.id}"),
+                        )
                         val profileEvaluations = evaluations[profile].orEmpty()
                         if (profileEvaluations.isEmpty()) {
                             Text(
