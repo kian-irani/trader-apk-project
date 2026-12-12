@@ -34,20 +34,13 @@
 - Debug APK unsigned فقط با provenance دقیق CI؛ نه CI و نه APK جایگزین پذیرش فیزیکی Galaxy A53 نیست.
 **پذیرش:** Fast Gate سبز روی exact head؛ Heavy UI suite طبق سیاست روی SHA معتبر؛ Galaxy A53 فقط با اقدام مالک.
 
-### 5. REPO-01 — بازنشستگی Legacy از مخزن
-**دامنه:** تکمیل dependency proof برای NATIVE-14 و جابه‌جایی یکپارچه.
-- workflowهای build/release/phase/heavy و تمام scriptها را برای مصرف‌کننده‌های Legacy archive paths نقشه‌برداری کن.
-- ده suite تاریخی، Web/PWA، Android asset mirror، helperها و workflow قدیمی را فقط پس از صفرشدن ارجاعات فعال به docs/archive/legacy-web منتقل کن.
-- require/importها را به مسیر آرشیو تثبیت کن؛ runner مستقل از working directory و path-filtered regression را نگه دار.
-- validatorها و docs را هم‌زمان اصلاح کن؛ هیچ suite خاموش یا تضعیف نشود.
-**پذیرش:** صفر ارجاع فعال به مسیر قدیمی در APK/build/CI، Fast Gate و workflow policy tests سبز.
-
-### 6. DOC-03 / K1 — سازگاری و اعتبارسنجی مستندات
+### 5. DOC-03 / K1 — سازگاری و اعتبارسنجی مستندات
 **دامنه:** docs-sync منبع واحد وضعیت و schema باشد.
 - README، FEATURES، STATUS و PLAN در schema version، milestone state و محصول Offline-first سازگار بمانند.
-- validator محلی در Fast Gate اختلاف schema/milestone و parity donation address را تشخیص دهد؛ بررسی PR/SHA فقط در Heavy باقی بماند.
-- لینک‌ها و مسیرهای تغییرکرده را در صورت تغییر ساختار اصلاح کن؛ living docs فقط وضعیت جاری را نشان دهند.
-**پذیرش:** validator برای drift واقعی fail و برای وضعیت صحیح pass شود؛ تغییر script و fixture در یک گروه.
+- validator محلی در Fast Gate نسخه Room و full-app backup codec را از سورس استخراج و با README دو زبانه، FEATURES، STATUS و BUILD_AND_TEST تطبیق دهد؛ milestone IDs/stateها و parity آدرس donation را هم بررسی کند.
+- منطق parsing و policy در helperهای خالص و مستقل از IO باشد؛ regression برای version mismatch، source constant ambiguity، milestone range/state drift و wallet mismatch در همان Fast Gate اجرا شود.
+- لینک‌های نسبی در docs gate باقی بمانند؛ PR/SHA existence فقط در Heavy validation بررسی شود؛ living docs فقط وضعیت جاری را نشان دهند.
+**پذیرش:** baseline واقعی سبز؛ هر drift واقعی به فایل دقیق اشاره کند و fail شود؛ تغییر script، unit tests، validator و docs در یک گروه.
 
 ### 7. K3 — صحت گزارش‌ها و فرمول‌ها
 - R، win rate، expectancy، profit factor، P/L گروه‌بندی‌شده، drawdown بر حسب R، streak و مرزهای روز/هفته را با synthetic/property tests بررسی کن.
@@ -136,4 +129,4 @@
 - **Q-U:** پس از Release Candidate و approval کتبی؛ در این برنامه اجرایی نیستند.
 
 ## اقدام بعدی
-P1-B persistence همچنان Blocked است و بدون علت ریشه‌ای مستقل بازگشایی نمی‌شود؛ گروه اجرایی جاری P4 است، پس از آن REPO-01 و سپس DOC-03/K1 در اولویت‌اند.
+P1-B persistence همچنان Blocked است و بدون علت ریشه‌ای مستقل بازگشایی نمی‌شود؛ P4 برای Heavy UI/TalkBack و Device QA باز است؛ گروه اجرایی جاری DOC-03/K1 است.
