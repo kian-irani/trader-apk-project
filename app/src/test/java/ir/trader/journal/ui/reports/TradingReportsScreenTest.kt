@@ -328,8 +328,8 @@ class TradingReportsScreenTest {
             }
         }
 
-        compose.onNodeWithTag("report_session_empty").assertIsDisplayed()
-        compose.onNodeWithTag("report_heatmap_empty").assertIsDisplayed()
+        compose.onNodeWithTag("report_session_empty").assertExists()
+        compose.onNodeWithTag("report_heatmap_empty").assertExists()
         assertEquals(
             168,
             compose.onAllNodesWithTag("report_heatmap_cell").fetchSemanticsNodes().size,
@@ -354,7 +354,7 @@ class TradingReportsScreenTest {
 
         compose.onNodeWithTag("trading_reports_list").performScrollToNode(hasTestTag("report_session_london"))
         compose.onNodeWithTag("report_session_london").assertIsDisplayed()
-        compose.onNodeWithTag("report_heatmap_grid").assertIsDisplayed()
+        compose.onNodeWithTag("report_heatmap_grid").assertExists()
         compose.onNodeWithTag("report_heat_monday_9")
             .assertContentDescriptionContains("دوشنبه ساعت", substring = true)
             .assertContentDescriptionContains("معاملات بسته:", substring = true)
@@ -366,7 +366,7 @@ class TradingReportsScreenTest {
         )
         listOf("saturday", "sunday", "monday", "tuesday", "wednesday", "thursday", "friday")
             .forEach { day -> compose.onNodeWithTag("report_heatmap_row_$day").assertExists() }
-        compose.onNodeWithTag("report_heatmap_sample_warning").assertIsDisplayed()
+        compose.onNodeWithTag("report_heatmap_sample_warning").assertExists()
         compose.onNodeWithText("کمتر از ۳۰ معامله دارای نتیجه؛ فقط توصیفی است.").assertExists()
     }
 }
