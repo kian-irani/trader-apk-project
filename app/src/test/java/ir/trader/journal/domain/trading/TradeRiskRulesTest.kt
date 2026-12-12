@@ -151,6 +151,28 @@ class TradeRiskRulesTest {
     }
 
     @Test
+    fun lossRulesFailClosedWhenAClosedTradeHasNoCloseTimestamp() {
+        val incomplete = trade("incomplete", -25.0, closedAt = null).copy(exitPrice = 2_590.0)
+        assertEquals(
+            RuleStatus.UNKNOWN,
+            one(TradeRiskRule.DailyLossLimit(100.0, "USD"), incomplete).status,
+        )
+        assertEquals(
+            RuleStatus.UNKNOWN,
+            one(TradeRiskRule.WeeklyLossLimit(100.0, "USD"), incomplete).status,
+        )
+        assertEquals(
+            RuleStatus.UNKNOWN,
+            one(TradeRiskRule.CooldownAfterLoss(60), incomplete).status,
+        )
+        // Cumulative loss does not require close time; a recorded exit and P/L are sufficient.
+        assertEquals(
+            RuleStatus.OK,
+            one(TradeRiskRule.OverallLossLimit(100.0, "USD"), incomplete).status,
+        )
+    }
+
+    @Test
     fun overallLossIgnoresOpenTradesAndNeverRepresentsBrokerEquity() {
         val rule = TradeRiskRule.OverallLossLimit(50.0, "USD")
         val open = trade("open", -5_000.0, closedAt = null)
