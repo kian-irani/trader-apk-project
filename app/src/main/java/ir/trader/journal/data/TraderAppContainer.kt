@@ -10,10 +10,12 @@ import ir.trader.journal.data.backup.FullAppRestoreJournal
 import ir.trader.journal.data.backup.FullAppRoomBackupRepository
 import ir.trader.journal.data.repository.*
 import ir.trader.journal.data.settings.AppSettingsRepository
+import ir.trader.journal.data.settings.SavedTradeFiltersRepository
 
 class TraderAppContainer(context: Context) {
     private val database = DatabaseFactory.get(context)
     val settings = AppSettingsRepository(context)
+    val savedTradeFiltersRepository = SavedTradeFiltersRepository(context)
     val plannerRepository = RoomPlannerRepository(database.plannerTaskDao())
     val plannerTemplateRepository = RoomPlannerTemplateRepository(database.plannerTemplateDao())
     val sleepRepository = RoomSleepRepository(database.sleepRecordDao())
