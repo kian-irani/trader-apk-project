@@ -7,6 +7,7 @@ data class TradeSetupSummary(
     val setupId: String,
     val setupName: String,
     val closedTradeCount: Int,
+    val incompleteChecklistTradeCount: Int,
     val scoredTradeCount: Int,
     val wins: Int,
     val winRatePercent: Double?,
@@ -26,12 +27,17 @@ object TradeSetupAnalytics {
         return setups.map { setup ->
             val linkedTrades = bySetup[setup.id].orEmpty()
             val closed = linkedTrades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
+            val incompleteChecklistCount = linkedTrades.count { trade ->
+                trade.setupRuleTitles.isNotEmpty() &&
+                    trade.setupChecklist.values.count { checked -> checked } < trade.setupRuleTitles.size
+            }
             val realizedR = closed.mapNotNull { TradeRiskCalculator.calculate(it).realizedR }
             val wins = realizedR.count { it > 0.0 }
             TradeSetupSummary(
                 setupId = setup.id,
                 setupName = setup.name,
                 closedTradeCount = closed.size,
+                incompleteChecklistTradeCount = incompleteChecklistCount,
                 scoredTradeCount = realizedR.size,
                 wins = wins,
                 winRatePercent = if (realizedR.isEmpty()) null else wins * 100.0 / realizedR.size,

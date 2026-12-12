@@ -159,7 +159,7 @@
     <string name="trade_setups_empty">هنوز ستاپ فعالی تعریف نشده است.</string>
     <string name="trade_setup_rule_count">%1$d قانون</string>
     <string name="trade_setup_performance_title">عملکرد ستاپ‌ها</string>
-    <string name="trade_setup_performance">%1$d بسته‌شده · %2$d دارای R معتبر · نرخ برد %3$s · میانگین R برابر %4$s</string>
+    <string name="trade_setup_performance">%1$d بسته‌شده · %2$d دارای R معتبر · نرخ برد %3$s · میانگین R برابر %4$s · %5$d چک‌لیست ناقص</string>
     <string name="trade_setup_performance_disclaimer">نرخ برد و میانگین R فقط از معاملات بسته‌شده با حد ضرر اولیه و خروج معتبر ثبت‌شده محاسبه می‌شوند؛ مقدار ناموجود تخمین زده نمی‌شود.</string>
     <string name="trade_setup_select_title">ستاپ این معامله</string>
     <string name="trade_setup_none">بدون ستاپ</string>

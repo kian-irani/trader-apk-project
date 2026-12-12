@@ -339,6 +339,8 @@ interface TradeSetupDao {
     @Upsert suspend fun upsert(setup: TradeSetupEntity)
     @Query("UPDATE trade_setups SET isArchived = 1, updatedAtEpochMillis = :updatedAtEpochMillis WHERE id = :setupId")
     suspend fun archive(setupId: String, updatedAtEpochMillis: Long): Int
+    @Query("DELETE FROM trade_setups")
+    suspend fun clearAll()
 }
 
 @Dao

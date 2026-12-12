@@ -228,7 +228,9 @@ fun TradingScreen(
                         }
                     }
                 }
-                val measuredSummaries = setupSummaries.filter { it.closedTradeCount > 0 }
+                val measuredSummaries = setupSummaries.filter {
+                    it.closedTradeCount > 0 || it.incompleteChecklistTradeCount > 0
+                }
                 if (measuredSummaries.isNotEmpty()) {
                     Text(stringResource(R.string.trade_setup_performance_title), style = MaterialTheme.typography.titleSmall)
                     measuredSummaries.forEach { summary ->
@@ -241,6 +243,7 @@ fun TradingScreen(
                                     summary.scoredTradeCount,
                                     summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—",
                                     summary.averageRealizedR?.let(::formatTradeRatio) ?: "—",
+                                    summary.incompleteChecklistTradeCount,
                                 ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -365,7 +368,7 @@ fun TradingScreen(
                                 stringResource(R.string.trade_setup_checklist_progress, completedRules, ruleCount),
                                 style = MaterialTheme.typography.bodySmall,
                             )
-                            if (setup.rules.isNotEmpty() && completedRules < setup.rules.size) {
+                            if (ruleCount > 0 && completedRules < ruleCount) {
                                 Text(
                                     stringResource(R.string.trade_setup_checklist_incomplete),
                                     color = MaterialTheme.colorScheme.error,
@@ -784,7 +787,7 @@ private fun TradeEditorDialog(
                 }
                 Text(stringResource(R.string.trade_mistake_tags_title), style = MaterialTheme.typography.labelLarge)
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                    TradeMistakeTag.values().chunked(2).forEach { rowTags ->
+                    TradeMistakeTag.entries.chunked(2).forEach { rowTags ->
                         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             rowTags.forEach { tag ->
                                 FilterChip(

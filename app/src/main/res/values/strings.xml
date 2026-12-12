@@ -159,7 +159,7 @@
     <string name="trade_setups_empty">No active setup yet.</string>
     <string name="trade_setup_rule_count">%1$d rules</string>
     <string name="trade_setup_performance_title">Setup performance</string>
-    <string name="trade_setup_performance">%1$d closed · %2$d scored · win rate %3$s · average R %4$s</string>
+    <string name="trade_setup_performance">%1$d closed · %2$d scored · win rate %3$s · average R %4$s · %5$d incomplete checklists</string>
     <string name="trade_setup_performance_disclaimer">Win rate and average R include only closed trades with a valid recorded initial stop and exit. Missing values are not estimated.</string>
     <string name="trade_setup_select_title">Setup for this trade</string>
     <string name="trade_setup_none">No setup</string>

@@ -77,9 +77,37 @@ class TradeSetupAnalyticsTest {
 
         assertEquals(4, summary.closedTradeCount)
         assertEquals(2, summary.scoredTradeCount)
+        assertEquals(0, summary.incompleteChecklistTradeCount)
         assertEquals(1, summary.wins)
         assertEquals(50.0, summary.winRatePercent!!, 0.000001)
         assertEquals(0.5, summary.averageRealizedR!!, 0.000001)
+    }
+
+    @Test
+    fun countsIncompleteSoftChecklistsWithoutBlockingOrInventingTradeResults() {
+        val setup = TradeSetup(
+            id = "setup-soft",
+            name = "Soft checklist",
+            rules = listOf(TradeSetupRule("r1", "Session"), TradeSetupRule("r2", "Retest")),
+            createdAtEpochMillis = 1L,
+        )
+        val trade = TradeRecord(
+            id = "incomplete-checklist",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            openedAtEpochMillis = 10L,
+            setupId = setup.id,
+            setupRuleTitles = mapOf("r1" to "Session", "r2" to "Retest"),
+            setupChecklist = mapOf("r1" to true, "r2" to false),
+        )
+
+        val summary = TradeSetupAnalytics.summarize(listOf(trade), listOf(setup)).single()
+
+        assertEquals(1, summary.incompleteChecklistTradeCount)
+        assertEquals(0, summary.closedTradeCount)
+        assertNull(summary.winRatePercent)
+        assertNull(summary.averageRealizedR)
     }
 
     @Test
