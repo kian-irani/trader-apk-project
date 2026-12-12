@@ -29,6 +29,31 @@ class LifeScreensTest {
     val composeRule = createComposeRule()
 
     @Test
+    fun localRepositoryLoadingHasAConsistentAccessibleState() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                LifeScreen(
+                    sleepRecords = emptyList(),
+                    habits = emptyList(),
+                    todayLogs = emptyList(),
+                    reminders = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    onSaveSleep = {},
+                    onDeleteSleep = {},
+                    onSaveHabit = {},
+                    onSaveHabitLog = {},
+                    onSaveReminder = {},
+                    onDeleteReminder = {},
+                    isLoading = true,
+                    enabledModules = setOf("sleep"),
+                )
+            }
+        }
+        composeRule.onNodeWithTag("life_loading").assertIsDisplayed()
+        composeRule.onNodeWithText("در حال بارگذاری اطلاعات…").assertIsDisplayed()
+    }
+
+    @Test
     fun sleepTrackingUsesHealthConnectInsteadOfManualEntry() {
         composeRule.setContent {
             TraderJournalTheme {
