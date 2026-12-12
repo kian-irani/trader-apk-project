@@ -187,6 +187,10 @@ fun AppNavigation(container: TraderAppContainer) {
     val trades by tradesFlow.collectAsState(initial = null as List<TradeRecord>?)
     val savedTradeFiltersFlow = remember(container) { container.savedTradeFiltersRepository.filters }
     val savedTradeFilters by savedTradeFiltersFlow.collectAsState(initial = emptyList<SavedTradeFilter>())
+    val accountMetadataFlow = remember(container) { container.tradingMetadataRepository.observeAccounts() }
+    val accountMetadata by accountMetadataFlow.collectAsState(initial = emptyList())
+    val instrumentMetadataFlow = remember(container) { container.tradingMetadataRepository.observeInstruments() }
+    val instrumentMetadata by instrumentMetadataFlow.collectAsState(initial = emptyList())
     val tradeSetupsFlow = remember(container) { container.tradeSetupRepository.observeSetups(includeArchived = true) }
     val tradeSetups by tradeSetupsFlow.collectAsState(initial = emptyList<TradeSetup>())
     val mt5PendingFlow = remember(container) { container.mt5NotificationInboxRepository.observePending() }
@@ -418,6 +422,12 @@ fun AppNavigation(container: TraderAppContainer) {
                     localeTag = settings.localeTag,
                     timezoneId = settings.timezoneId,
                     savedFilters = savedTradeFilters,
+                    accounts = accountMetadata,
+                    instruments = instrumentMetadata,
+                    onSaveAccountMetadata = { account -> container.tradingMetadataRepository.saveAccount(account) },
+                    onDeleteAccountMetadata = { alias -> container.tradingMetadataRepository.deleteAccount(alias) },
+                    onSaveInstrumentMetadata = { instrument -> container.tradingMetadataRepository.saveInstrument(instrument) },
+                    onDeleteInstrumentMetadata = { symbol -> container.tradingMetadataRepository.deleteInstrument(symbol) },
                     onSaveFilter = { filter -> container.savedTradeFiltersRepository.save(filter) },
                     onDeleteFilter = { filterId -> container.savedTradeFiltersRepository.delete(filterId) },
                     onSaveSetup = { setup -> scope.launch { container.tradeSetupRepository.saveSetup(setup) } },
