@@ -76,7 +76,7 @@ fun TodayScreen(
                     verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
                 ) {
                     Text("در حال بارگذاری اطلاعات روز…", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    TraderSkeletonBlock(height = 28.dp)
+                    TraderSkeletonBlock(modifier = Modifier.testTag("today_loading_hero"), height = 28.dp)
                     TraderSkeletonBlock(height = 72.dp)
                     TraderSkeletonBlock(height = 52.dp)
                 }
