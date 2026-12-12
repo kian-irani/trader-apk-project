@@ -9,6 +9,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNull
 import org.junit.Test
+import org.json.JSONObject
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -25,7 +26,9 @@ class FullAppBackupCodecTest {
 
         assertEquals(payload, decoded)
         assertNull(decoded.room.mt5InboxEvents.last().price)
-        assertTrue(encoded.contains("\"schemaVersion\":7"))
+        assertTrue(encoded.contains("\"schemaVersion\":8"))
+        assertTrue(encoded.contains("\"tradingAccounts\""))
+        assertTrue(encoded.contains("\"instrumentMetadata\""))
         assertTrue(encoded.contains("\"tradeSetups\""))
         assertTrue(encoded.contains("\"emotionBefore\":2"))
         assertTrue(encoded.contains("\"planAdherence\":true"))
@@ -33,6 +36,21 @@ class FullAppBackupCodecTest {
         assertTrue(encoded.contains("\"reminderLogs\""))
         assertTrue(encoded.contains("\"generatedContentFingerprint\""))
         assertTrue(encoded.contains("\"snoozedUntilEpochMillis\""))
+    }
+
+    @Test
+    fun legacyV7BackupWithoutM3MetadataRestoresWithEmptyMetadataLists() {
+        val root = JSONObject(FullAppBackupCodec.encode(samplePayload()))
+        root.put("schemaVersion", 7)
+        val room = root.getJSONObject("room")
+        room.remove("tradingAccounts")
+        room.remove("instrumentMetadata")
+
+        val decoded = FullAppBackupCodec.decode(root.toString())
+
+        assertTrue(decoded.room.tradingAccounts.isEmpty())
+        assertTrue(decoded.room.instrumentMetadata.isEmpty())
+        assertEquals(1, decoded.room.tradeRecords.size)
     }
 
     @Test
@@ -218,6 +236,36 @@ class FullAppBackupCodecTest {
                 PlannerTemplateEntity("template-1", "Trading", "Daily", 2, "[]", 1L, 2L),
             ),
             tradeSetups = listOf(TradeSetupEntity("setup-1", "Breakout", null, "[]", false, 1L, 2L)),
+            tradingAccounts = listOf(
+                TradingAccountMetadataEntity(
+                    id = "account-meta-1",
+                    accountAlias = "Monta Primary",
+                    normalizedAccountAlias = "monta primary",
+                    currencyCode = "USD",
+                    balance = 10_000.0,
+                    equity = 9_500.0,
+                    sizingCapitalBasis = "BALANCE",
+                    riskPercent = 1.0,
+                    sourceLabel = "Synthetic account fixture",
+                    confirmedAtEpochMillis = 1_500L,
+                    updatedAtEpochMillis = 1_600L,
+                ),
+            ),
+            instrumentMetadata = listOf(
+                InstrumentMetadataEntity(
+                    symbol = "XAUUSD",
+                    contractSize = 100.0,
+                    tickSize = 0.5,
+                    tickValuePerLot = 0.5,
+                    tickValueCurrencyCode = "USD",
+                    lotStep = 0.01,
+                    minimumLot = 0.01,
+                    maximumLot = 100.0,
+                    sourceLabel = "Synthetic instrument fixture",
+                    confirmedAtEpochMillis = 1_500L,
+                    updatedAtEpochMillis = 1_600L,
+                ),
+            ),
             mt5InboxEvents = listOf(
                 Mt5NotificationInboxEntity(
                     "inbox-1", "digest-1", "123456", "DEAL", "987", "BUY", 0.1, "XAUUSD", 2_000.0,
