@@ -34,4 +34,17 @@
     <string name="welcome_tour_privacy_detail">دسترسی اعلان و مجوزهای اختیاری جداگانه توضیح داده می‌شوند و می‌توانید آن‌ها را رد کنید.</string>
     <string name="welcome_tour_start">راه‌اندازی فضای کاری</string>
     <string name="welcome_tour_skip">رد کردن معرفی</string>
+
+    <string name="settings_group_all">همه</string>
+    <string name="settings_group_profile">پروفایل</string>
+    <string name="settings_group_general">عمومی</string>
+    <string name="settings_group_daily">برنامه روزانه</string>
+    <string name="settings_group_trading">برنامه معاملاتی</string>
+    <string name="settings_group_risk">ریسک</string>
+    <string name="settings_group_reminders">یادآورها</string>
+    <string name="settings_group_mt5">متاتریدر ۵</string>
+    <string name="settings_group_health">سلامت</string>
+    <string name="settings_group_modules">ماژول‌ها</string>
+    <string name="settings_group_backup">پشتیبان‌گیری</string>
+    <string name="settings_group_privacy">حریم خصوصی</string>
 </resources>
