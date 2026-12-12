@@ -224,62 +224,7 @@ fun TradingScreen(
                 serverUtcOffsetMinutes = brokerUtcOffsetHours?.times(60),
             )
         }
-        Card {
-            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
-                Text("خلاصه معاملات بسته‌شده", style = MaterialTheme.typography.titleMedium)
-                val scoredCount = closedGroups.sumOf { it.summary.scoredTradeCount }
-                val winCount = closedGroups.sumOf { it.summary.wins }
-                val overallWinRate = if (scoredCount == 0) null else winCount * 100.0 / scoredCount
-                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    TradeSummaryMetricCard(
-                        label = "معاملات بسته",
-                        value = closed.size.toString(),
-                        modifier = Modifier.weight(1f).testTag("trade_metric_closed"),
-                    )
-                    TradeSummaryMetricCard(
-                        label = "نتیجه معتبر",
-                        value = scoredCount.toString(),
-                        modifier = Modifier.weight(1f).testTag("trade_metric_scored"),
-                    )
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    TradeSummaryMetricCard(
-                        label = "تعداد برد",
-                        value = winCount.toString(),
-                        modifier = Modifier.weight(1f).testTag("trade_metric_wins"),
-                    )
-                    TradeSummaryMetricCard(
-                        label = "نرخ برد",
-                        value = overallWinRate?.let { formatTradePercent(it) + "%" } ?: "—",
-                        modifier = Modifier.weight(1f).testTag("trade_metric_win_rate"),
-                    )
-                }
-                Text("دارای ارز معتبر: ${closed.count { it.profitLoss != null && it.profitCurrencyCode != null }}  |  P/L بدون ارز: ${closed.count { it.profitLoss != null && it.profitCurrencyCode == null }}", style = MaterialTheme.typography.bodySmall)
-                if (closedGroups.isEmpty()) {
-                    TraderEmptyState(
-                        "هنوز نتیجهٔ مالی ثبت نشده است.",
-                        "پس از ثبت خروج و مقدار سود یا زیان همراه با ارز معتبر، خلاصه عملکرد اینجا نمایش داده می‌شود.",
-                        Modifier.testTag("trading_results_empty"),
-                    )
-                } else {
-                    closedGroups.forEach { group ->
-                        Text(
-                            "حساب: ${group.accountAlias ?: "مشخص‌نشده"}  •  ارز: ${group.profitCurrencyCode ?: "نامشخص"}",
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                        Text(
-                            "خالص: ${if (group.summary.scoredTradeCount == 0) "—" else formatTradePrice(group.summary.netProfit)}  •  برد: ${group.summary.wins}  •  نرخ برد: ${group.summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—"}",
-                        )
-                    }
-                }
-                Text(
-                    "سود/زیان فقط در همان حساب و ارز جمع می‌شود؛ مقادیر با ارز نامشخص در گروه جدا می‌مانند.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-
+        TradeSummarySection(closed = closed, groups = closedGroups)
         Card {
             Column(
                 Modifier.fillMaxWidth().padding(TraderSpacing.lg),

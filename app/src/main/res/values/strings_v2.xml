@@ -22,7 +22,15 @@
     <string name="v2_today_next_step">Next step today</string>
     <string name="v2_today_no_more_tasks">No more tasks scheduled today</string>
     <string name="v2_today_task_time">Scheduled for %1$s</string>
-    <string name="v2_report_r_trend_title">Cumulative R trend from trades with valid risk</string>
-    <string name="v2_report_r_trend_empty">At least two closed trades with a valid initial stop are required to draw a trend.</string>
-    <string name="v2_report_r_trend_description">Cumulative R trend for account %1$s and currency %2$s; valid points: %3$d</string>
+    <string name="v2_trade_summary_title">Closed trade summary</string>
+    <string name="v2_trade_metric_closed">Closed trades</string>
+    <string name="v2_trade_metric_scored">Scored results</string>
+    <string name="v2_trade_metric_wins">Wins</string>
+    <string name="v2_trade_metric_win_rate">Win rate</string>
+    <string name="v2_trade_currency_coverage">With known currency: %1$d • P/L without currency: %2$d</string>
+    <string name="v2_trade_empty_results_title">No financial results recorded yet.</string>
+    <string name="v2_trade_empty_results_body">After an exit and an explicit profit or loss with a known currency are recorded, the summary appears here.</string>
+    <string name="v2_trade_account_currency">Account: %1$s • Currency: %2$s</string>
+    <string name="v2_trade_net_result">Net profit/loss</string>
+    <string name="v2_trade_currency_isolation_note">Profit/loss is aggregated only within the same account and currency; unknown values stay separate.</string>
 </resources>
