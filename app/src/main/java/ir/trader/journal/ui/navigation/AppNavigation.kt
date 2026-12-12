@@ -122,6 +122,7 @@ fun AppNavigation(container: TraderAppContainer) {
         tasks,
         selectedStatuses,
         selectedDate,
+        today,
         settings.timezoneId,
         settings.wakeTimeLocal,
         settings.sleepTimeLocal,
