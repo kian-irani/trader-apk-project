@@ -16,8 +16,8 @@ data class PropFirmRiskProfile(
     val sourceLabel: String,
     val currencyCode: String? = null,
     val accountAlias: String? = null,
-    val dailyLossLimit: Double? = null,
-    val weeklyLossLimit: Double? = null,
+    val dailyDrawdownLimit: Double? = null,
+    val weeklyDrawdownLimit: Double? = null,
     val overallDrawdownLimit: Double? = null,
     val maxTradesPerDay: Int? = null,
     val cooldownMinutes: Int? = null,
@@ -30,7 +30,7 @@ data class PropFirmRiskProfile(
         require(accountAlias == null || (accountAlias == accountAlias.trim() && accountAlias.isNotBlank() && accountAlias.length <= 64))
         require(updatedAtEpochMillis > 0)
 
-        val moneyLimits = listOf(dailyLossLimit, weeklyLossLimit, overallDrawdownLimit)
+        val moneyLimits = listOf(dailyDrawdownLimit, weeklyDrawdownLimit, overallDrawdownLimit)
         require(moneyLimits.all { it == null || (it.isFinite() && it > 0.0 && it <= MAX_LOSS_LIMIT) })
         require(moneyLimits.none { it != null } || isSupportedCurrency(currencyCode))
         require(currencyCode == null || isSupportedCurrency(currencyCode))
@@ -41,11 +41,11 @@ data class PropFirmRiskProfile(
 
     fun toRules(): List<TradeRiskRule> = buildList {
         val currency = currencyCode
-        if (dailyLossLimit != null && currency != null) {
-            add(TradeRiskRule.DailyLossLimit(dailyLossLimit, currency, accountAlias))
+        if (dailyDrawdownLimit != null && currency != null) {
+            add(TradeRiskRule.DailyDrawdownLimit(dailyDrawdownLimit, currency, accountAlias))
         }
-        if (weeklyLossLimit != null && currency != null) {
-            add(TradeRiskRule.WeeklyLossLimit(weeklyLossLimit, currency, accountAlias))
+        if (weeklyDrawdownLimit != null && currency != null) {
+            add(TradeRiskRule.WeeklyDrawdownLimit(weeklyDrawdownLimit, currency, accountAlias))
         }
         if (overallDrawdownLimit != null && currency != null) {
             add(TradeRiskRule.OverallDrawdownLimit(overallDrawdownLimit, currency, accountAlias))
