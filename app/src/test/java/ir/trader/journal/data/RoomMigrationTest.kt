@@ -49,7 +49,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val room = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10)
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11)
             .allowMainThreadQueries()
             .build()
         try {
@@ -73,7 +73,7 @@ class RoomMigrationTest {
                 assertTrue(cursor.isNull(1))
                 assertTrue(cursor.isNull(2))
             }
-            assertEquals(10, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(11, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
             migrated.query("SELECT generatedFromTemplateId, generatedFromTemplateVersion, generatedFingerprint FROM planner_tasks WHERE id='task-v1'").use { cursor ->
                 assertTrue(cursor.moveToFirst())
                 assertTrue(cursor.isNull(0))
@@ -89,6 +89,7 @@ class RoomMigrationTest {
                 "workout_plans", "workout_sessions", "exercise_sets",
                 "hydration_entries", "nutrition_entries", "focus_sessions",
                 "calendar_events", "finance_transactions", "mt5_notification_inbox", "planner_templates", "trade_setups",
+                "trading_account_metadata", "instrument_metadata",
             )))
         } finally {
             room.close()
@@ -98,7 +99,7 @@ class RoomMigrationTest {
 
 
     @Test
-    fun migrationV8ToV10PreservesPlannerTasksAndCreatesTemplateCatalog() {
+    fun migrationV8ToV11PreservesPlannerTasksAndCreatesTemplateCatalogAndTradingMetadata() {
         val context = RuntimeEnvironment.getApplication()
         val databaseFile = context.getDatabasePath(TEST_DATABASE_V8)
         databaseFile.parentFile?.mkdirs()
@@ -120,7 +121,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V8)
-            .addMigrations(TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10)
+            .addMigrations(TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11)
             .allowMainThreadQueries()
             .build()
         try {
@@ -138,7 +139,7 @@ class RoomMigrationTest {
                 assertTrue(cursor.moveToFirst())
                 assertEquals(0, cursor.getInt(0))
             }
-            assertEquals(10, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(11, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V8)
@@ -146,7 +147,7 @@ class RoomMigrationTest {
     }
 
     @Test
-    fun migrationV7ToV8PreservesExistingInboxPriceAndAllowsNullMarketPrice() {
+    fun migrationV7ToV11PreservesExistingInboxPriceAndAllowsNullMarketPrice() {
         val context = RuntimeEnvironment.getApplication()
         context.deleteDatabase(TEST_DATABASE_V7)
         val legacy = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V7)
@@ -174,7 +175,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V7)
-            .addMigrations(TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10)
+            .addMigrations(TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11)
             .allowMainThreadQueries()
             .build()
         try {
@@ -190,7 +191,7 @@ class RoomMigrationTest {
                 }
             }
             assertTrue(priceIsNullable)
-            assertEquals(10, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(11, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
             database.execSQL(
                 "INSERT INTO mt5_notification_inbox (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) VALUES ('market-order', 'market-digest', '111111', 'ORDER', '900002', 'SELL', 0.02, 'BTCUSD', NULL, NULL, NULL, NULL, NULL, 120, 130, 'PENDING')",
             )
@@ -206,7 +207,7 @@ class RoomMigrationTest {
 
 
     @Test
-    fun migrationV9ToV10PreservesTradeRowsAndAddsNullablePlaybookFields() {
+    fun migrationV9ToV11PreservesTradeRowsAndAddsNullablePlaybookFields() {
         val context = RuntimeEnvironment.getApplication()
         context.deleteDatabase(TEST_DATABASE_V9)
         val legacy = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V9)
@@ -221,7 +222,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V9)
-            .addMigrations(TraderDatabase.MIGRATION_9_10)
+            .addMigrations(TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11)
             .allowMainThreadQueries()
             .build()
         try {
@@ -247,14 +248,70 @@ class RoomMigrationTest {
                 assertTrue(cursor.moveToFirst())
                 assertEquals(0, cursor.getInt(0))
             }
-            assertEquals(10, current.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(11, current.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V9)
         }
     }
 
+    @Test
+    fun migrationV10ToV11CreatesMetadataTablesAndPreservesLegacyTrades() {
+        val context = RuntimeEnvironment.getApplication()
+        context.deleteDatabase(TEST_DATABASE_V10)
+        val legacy = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V10)
+            .allowMainThreadQueries()
+            .build()
+        val database = legacy.openHelper.writableDatabase
+        database.execSQL(
+            "INSERT INTO trade_records (id, symbol, direction, entryPrice, stopLoss, takeProfit, exitPrice, volume, openedAtEpochMillis, closedAtEpochMillis, profitLoss, notes, createdAtEpochMillis, updatedAtEpochMillis, accountAlias, profitCurrencyCode, mt5AccountTicket, setupId, setupRuleTitlesJson, setupChecklistJson, emotionBefore, emotionAfter, mistakeTagsJson, planAdherence) VALUES ('kept-v10', 'XAUUSD', 'BUY', 2000.0, 1990.0, 2020.0, NULL, 0.1, 100000, NULL, NULL, 'legacy', 1, 2, 'Manual Account', 'USD', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL)",
+        )
+        database.execSQL("DROP TABLE instrument_metadata")
+        database.execSQL("DROP INDEX index_trading_account_metadata_normalizedAccountAlias")
+        database.execSQL("DROP TABLE trading_account_metadata")
+        database.execSQL("PRAGMA user_version = 10")
+        legacy.close()
+
+        val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V10)
+            .addMigrations(TraderDatabase.MIGRATION_10_11)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            val current = migrated.openHelper.writableDatabase
+            current.query(
+                "SELECT symbol, entryPrice, notes, accountAlias, profitCurrencyCode FROM trade_records WHERE id='kept-v10'",
+            ).use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals("XAUUSD", cursor.getString(0))
+                assertEquals(2_000.0, cursor.getDouble(1), 0.000001)
+                assertEquals("legacy", cursor.getString(2))
+                assertEquals("Manual Account", cursor.getString(3))
+                assertEquals("USD", cursor.getString(4))
+            }
+            assertEquals(0, current.query("SELECT COUNT(*) FROM trading_account_metadata").use { cursor ->
+                cursor.moveToFirst()
+                cursor.getInt(0)
+            })
+            assertEquals(0, current.query("SELECT COUNT(*) FROM instrument_metadata").use { cursor ->
+                cursor.moveToFirst()
+                cursor.getInt(0)
+            })
+            assertEquals(11, current.query("PRAGMA user_version").use { cursor ->
+                cursor.moveToFirst()
+                cursor.getInt(0)
+            })
+        } finally {
+            migrated.close()
+            context.deleteDatabase(TEST_DATABASE_V10)
+        }
+    }
+
     private fun rewindTradeJournalToV9(database: SupportSQLiteDatabase) {
+        // Remove all later schema additions before declaring a legacy v7/v8/v9 fixture.
+        // Otherwise MIGRATION_10_11 would try to create tables that still exist in the fixture DB.
+        database.execSQL("DROP INDEX IF EXISTS index_trading_account_metadata_normalizedAccountAlias")
+        database.execSQL("DROP TABLE IF EXISTS trading_account_metadata")
+        database.execSQL("DROP TABLE IF EXISTS instrument_metadata")
         database.execSQL("DROP INDEX IF EXISTS index_trade_records_setupId")
         database.execSQL(
             "CREATE TABLE trade_records_v9 (id TEXT NOT NULL, symbol TEXT NOT NULL, direction TEXT NOT NULL, entryPrice REAL NOT NULL, stopLoss REAL, takeProfit REAL, exitPrice REAL, volume REAL, openedAtEpochMillis INTEGER NOT NULL, closedAtEpochMillis INTEGER, profitLoss REAL, notes TEXT, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, accountAlias TEXT, profitCurrencyCode TEXT, mt5AccountTicket TEXT, PRIMARY KEY(id))",
@@ -275,6 +332,7 @@ class RoomMigrationTest {
         const val TEST_DATABASE_V7 = "trader-migration-v7-v8"
         const val TEST_DATABASE_V8 = "trader-migration-v8-v9"
         const val TEST_DATABASE_V9 = "trader-migration-v9-v10"
+        const val TEST_DATABASE_V10 = "trader-migration-v10-v11"
     }
 }
 
