@@ -13,7 +13,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
 import ir.trader.journal.domain.model.PropFirmRiskProfile
@@ -65,7 +64,7 @@ fun TradeRiskBanner(
             } else {
                 profiles.forEach { profile ->
                     Column(
-                        modifier = Modifier.fillMaxWidth().testTag("trade_risk_profile_\${profile.id}"),
+                        modifier = Modifier.fillMaxWidth().testTag("trade_risk_profile_${profile.id}"),
                         verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
                     ) {
                         Row(
@@ -132,7 +131,7 @@ private fun RiskRuleStatusRow(
         RuleStatus.UNKNOWN -> MaterialTheme.colorScheme.onSurfaceVariant
     }
     Row(
-        modifier = Modifier.fillMaxWidth().testTag("trade_risk_rule_\${profileId}_$index"),
+        modifier = Modifier.fillMaxWidth().testTag("trade_risk_rule_${profileId}_$index"),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Column(modifier = Modifier.weight(1f)) {
