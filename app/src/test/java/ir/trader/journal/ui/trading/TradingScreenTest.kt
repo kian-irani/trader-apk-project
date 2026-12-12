@@ -11,6 +11,8 @@ import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.model.SavedTradeFilter
+import ir.trader.journal.domain.model.TradeFilterCriteria
 import ir.trader.journal.domain.model.TradeMistakeTag
 import ir.trader.journal.domain.model.TradeSetup
 import ir.trader.journal.domain.model.TradeSetupRule
@@ -465,4 +467,108 @@ class TradingScreenTest {
         compose.onNodeWithText("حساب ژورنال: Monta Secondary").performScrollTo().assertIsDisplayed()
         compose.runOnIdle { assertNull(importedTradeId) }
     }
+
+    @Test
+    fun normalizedPersianSearchFiltersTradeCardsWithoutLeavingTheDevice() {
+        val match = TradeRecord(
+            id = "search-match",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            openedAtEpochMillis = 1_767_000_000_000L,
+            closedAtEpochMillis = 1_767_000_100_000L,
+            notes = "کتاب قیمت ۲۶۵۰",
+        )
+        val other = TradeRecord(
+            id = "search-other",
+            symbol = "EURUSD",
+            direction = TradeDirection.SELL,
+            entryPrice = 1.1,
+            openedAtEpochMillis = 1_767_000_000_000L,
+            closedAtEpochMillis = 1_767_000_100_000L,
+            notes = "یادداشت نامرتبط",
+        )
+
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(listOf(match, other), "XAUUSD", false, {}, {})
+            }
+        }
+
+        compose.onNodeWithTag("trade_filter_search")
+            .performScrollTo()
+            .performTextInput("كتاب ٢٦٥٠")
+        compose.waitForIdle()
+
+        compose.onNodeWithTag("trade_card_search-match").assertExists()
+        assertTrue(compose.onAllNodesWithTag("trade_card_search-other").fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun savedFilterCanBeAppliedToTheJournalList() {
+        val matching = TradeRecord(
+            id = "saved-filter-match",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            openedAtEpochMillis = 1_767_000_000_000L,
+        )
+        val other = matching.copy(id = "saved-filter-other", symbol = "EURUSD")
+        val saved = SavedTradeFilter(
+            id = "saved-xau",
+            name = "Gold only",
+            criteria = TradeFilterCriteria(symbol = "XAU"),
+            updatedAtEpochMillis = 10L,
+        )
+
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = listOf(matching, other),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    savedFilters = listOf(saved),
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trade_saved_filter_saved-xau")
+            .performScrollTo()
+            .performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithTag("trade_card_saved-filter-match").assertExists()
+        assertTrue(compose.onAllNodesWithTag("trade_card_saved-filter-other").fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun exportRequiresPreviewAndExplainsRedactedFieldsBeforeOpeningSaf() {
+        val trade = TradeRecord(
+            id = "export-private-id",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            openedAtEpochMillis = 1_767_000_000_000L,
+            accountAlias = "PRIVATE_ACCOUNT_LABEL",
+            mt5AccountTicket = "9988776655",
+            notes = "PRIVATE_NOTE_CONTENT",
+        )
+
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(listOf(trade), "XAUUSD", false, {}, {})
+            }
+        }
+
+        compose.onNodeWithTag("trade_filter_export").performScrollTo().performClick()
+        compose.onNodeWithText("Review export before saving").assertIsDisplayed()
+        compose.onNodeWithText("Excluded by default").assertIsDisplayed()
+        compose.onNodeWithText("PRIVATE_ACCOUNT_LABEL").assertDoesNotExist()
+        compose.onNodeWithText("PRIVATE_NOTE_CONTENT").assertDoesNotExist()
+        compose.onNodeWithText("9988776655").assertDoesNotExist()
+        compose.onNodeWithTag("trade_filter_export_confirm").assertHasClickAction()
+    }
+
 }
