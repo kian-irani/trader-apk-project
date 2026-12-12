@@ -1,0 +1,91 @@
+package ir.trader.journal.ui.settings
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import ir.trader.journal.domain.model.PropFirmRiskProfile
+import ir.trader.journal.ui.theme.TraderJournalTheme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Rule
+import org.junit.Test
+
+class TradeRiskProfilesSettingsPanelTest {
+    @get:Rule val compose = createComposeRule()
+
+    @Test
+    fun savesOnlyExplicitlyEnteredRiskThresholds() {
+        var saved: PropFirmRiskProfile? = null
+        compose.setContent {
+            TraderJournalTheme {
+                TradeRiskProfilesSettingsPanel(
+                    profiles = emptyList(),
+                    onSave = { saved = it },
+                    onDelete = {},
+                )
+            }
+        }
+
+        compose.onNodeWithTag("risk_profile_name").performTextInput("Manual challenge")
+        compose.onNodeWithTag("risk_profile_currency").performTextInput("USD")
+        compose.onNodeWithTag("risk_profile_daily_loss").performTextInput("100")
+        compose.onNodeWithTag("risk_profile_max_trades").performTextInput("3")
+        compose.onNodeWithTag("risk_profile_save").performScrollTo().performClick()
+        compose.waitForIdle()
+
+        compose.runOnIdle {
+            assertNotNull(saved)
+            assertEquals(100.0, saved!!.dailyLossLimit!!, 0.0)
+            assertEquals(3, saved!!.maxTradesPerDay)
+            assertEquals(null, saved!!.weeklyLossLimit)
+            assertEquals(null, saved!!.overallLossLimit)
+            assertEquals("USD", saved!!.currencyCode)
+        }
+    }
+
+    @Test
+    fun rejectsMoneyThresholdWithoutAnExplicitCurrency() {
+        compose.setContent {
+            TraderJournalTheme {
+                TradeRiskProfilesSettingsPanel(
+                    profiles = emptyList(),
+                    onSave = {},
+                    onDelete = {},
+                )
+            }
+        }
+
+        compose.onNodeWithTag("risk_profile_name").performTextInput("No currency")
+        compose.onNodeWithTag("risk_profile_daily_loss").performTextInput("100")
+        compose.onNodeWithTag("risk_profile_save").performScrollTo().performClick()
+
+        compose.onNodeWithTag("risk_profile_validation_error").assertIsDisplayed()
+    }
+
+    @Test
+    fun deleteInvokesCallbackOnlyForTheSelectedProfile() {
+        var deleted: String? = null
+        val profile = PropFirmRiskProfile(
+            id = "profile-delete",
+            name = "Delete me",
+            maxTradesPerDay = 2,
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradeRiskProfilesSettingsPanel(
+                    profiles = listOf(profile),
+                    onSave = {},
+                    onDelete = { deleted = it },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("risk_profile_delete").performScrollTo().performClick()
+        compose.waitForIdle()
+
+        compose.runOnIdle { assertEquals("profile-delete", deleted) }
+    }
+}
