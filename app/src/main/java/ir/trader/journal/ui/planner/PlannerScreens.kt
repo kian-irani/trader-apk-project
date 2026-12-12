@@ -760,7 +760,7 @@ fun ChecklistScreen(
 
 
 @Composable
-private fun JalaliDatePickerDialog(
+internal fun JalaliDatePickerDialog(
     selectedDate: LocalDate,
     onDismiss: () -> Unit,
     onDateSelected: (LocalDate) -> Unit,
