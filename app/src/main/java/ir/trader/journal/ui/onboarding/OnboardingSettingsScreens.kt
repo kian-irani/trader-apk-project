@@ -259,6 +259,19 @@ fun OnboardingScreen(
                             templatePreview?.let { preview ->
                                 Text("${preview.tasksToUpsert.size} فعالیت برای پیش‌نمایش هفته آینده")
                                 Text("${preview.conflicts.size} تعارض نیازمند بازبینی")
+                                Text(stringResource(
+                                    R.string.onboarding_template_reminder_impact,
+                                    preview.remindersToCreateCount,
+                                    preview.remindersToUpdateCount,
+                                    preview.remindersToCancelCount,
+                                ))
+                                preview.conflicts.take(3).forEach { conflict ->
+                                    Text(stringResource(
+                                        R.string.onboarding_template_conflict,
+                                        conflict.proposed.title,
+                                        conflict.existing.title,
+                                    ))
+                                }
                             }
                         }
                     }
