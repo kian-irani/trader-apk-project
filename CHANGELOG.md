@@ -1,3 +1,8 @@
+## Unreleased — trading report correctness
+
+- Add realized-R maximum drawdown, longest consecutive loss streak and an explicit count of trades with valid stop-based R; display a non-predictive small-sample warning for 1–29 scored closed trades per account/currency.
+- Replace fixed 24-hour cutoffs with inclusive local-calendar windows using the configured IANA zone, including daylight-saving transitions and exact local-midnight boundaries. No starting balance, percentage drawdown, cross-currency aggregation or missing risk metadata is inferred.
+
 ## Unreleased — documentation drift prevention
 
 - Extract deterministic Room/backup version, bilingual milestone-state, offline-first boundary and donation-address parity rules into pure policy helpers; run regression tests in the Fast Gate. Synchronize Room v9 and full-app backup codec v6 across both READMEs, FEATURES, STATUS and BUILD_AND_TEST; keep PR/SHA existence validation in Heavy validation only.
