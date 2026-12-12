@@ -98,7 +98,7 @@ class RoomMigrationTest {
 
 
     @Test
-    fun migrationV8ToV9PreservesPlannerTasksAndCreatesTemplateCatalog() {
+    fun migrationV8ToV10PreservesPlannerTasksAndCreatesTemplateCatalog() {
         val context = RuntimeEnvironment.getApplication()
         val databaseFile = context.getDatabasePath(TEST_DATABASE_V8)
         databaseFile.parentFile?.mkdirs()
