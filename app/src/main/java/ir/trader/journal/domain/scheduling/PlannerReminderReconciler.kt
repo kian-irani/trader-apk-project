@@ -49,15 +49,15 @@ object PlannerReminderReconciler {
                 )
             ) return@mapNotNull null
             val date = java.time.LocalDate.ofEpochDay(dateEpochDay)
-            val at = date.atTime(LocalTime.of(start / 60, start % 60))
-                .atZone(zoneId).toInstant().toEpochMilli()
+            val scheduledDateTime = date.atTime(LocalTime.of(start / 60, start % 60)).atZone(zoneId)
+            val at = scheduledDateTime.toInstant().toEpochMilli()
             if (at <= nowEpochMillis) return@mapNotNull null
             val draft = Reminder(
                 id = "$GENERATED_PREFIX${task.id}",
                 title = task.title,
                 note = task.description,
-                hour = start / 60,
-                minute = start % 60,
+                hour = scheduledDateTime.hour,
+                minute = scheduledDateTime.minute,
                 daysMask = 0,
                 oneTimeAtEpochMillis = at,
                 isEnabled = true,
