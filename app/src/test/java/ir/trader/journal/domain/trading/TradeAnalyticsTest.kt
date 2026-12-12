@@ -32,6 +32,10 @@ class TradeAnalyticsTest {
         assertEquals(100.0, summary.averageWin!!, 0.000001)
         assertEquals(-50.0, summary.averageLoss!!, 0.000001)
         assertEquals(50.0, summary.maximumDrawdown, 0.000001)
+        assertEquals(null, summary.maximumDrawdownR)
+        assertEquals(0, summary.riskScoredTradeCount)
+        assertEquals(1, summary.maximumConsecutiveLosses)
+        assertTrue(summary.shouldWarnSmallSample)
         assertEquals(100.0, summary.bestTradeProfitLoss!!, 0.000001)
         assertEquals(-50.0, summary.worstTradeProfitLoss!!, 0.000001)
     }
@@ -55,6 +59,9 @@ class TradeAnalyticsTest {
         assertNull(summary.profitFactor)
         assertNull(summary.expectancyPerTrade)
         assertEquals(0.0, summary.maximumDrawdown, 0.0)
+        assertNull(summary.maximumDrawdownR)
+        assertNull(summary.maximumConsecutiveLosses)
+        assertEquals(false, summary.shouldWarnSmallSample)
     }
 
     @Test fun monetaryMetricsStaySeparatedByAccountAliasAndCurrency() {
@@ -122,7 +129,112 @@ class TradeAnalyticsTest {
         val unknownGroup = TradeAnalytics.groupByAccountAndCurrency(listOf(unknownCurrency)).single()
         assertNull(unknownGroup.summary.winRatePercent)
         assertEquals(2.0, unknownGroup.summary.averageRealizedR!!, 0.000001)
+        assertEquals(2.0, unknownGroup.summary.maximumDrawdownR!!, 0.000001)
+        assertEquals(1, unknownGroup.summary.riskScoredTradeCount)
     }
+
+    @Test fun computesMaximumDrawdownInRAndLossStreakInCloseTimeOrder() {
+        val trades = listOf(
+            riskTrade("late-win", 50.0, exit = 110.0, closedAt = 60L),
+            riskTrade("breakeven", 0.0, exit = 100.0, closedAt = 40L),
+            riskTrade("second-loss", -100.0, exit = 80.0, closedAt = 30L),
+            riskTrade("first-loss", -50.0, exit = 90.0, closedAt = 20L),
+            riskTrade("early-win", 200.0, exit = 120.0, closedAt = 10L),
+        )
+
+        val summary = TradeAnalytics.summarize(trades)
+
+        assertEquals(5, summary.riskScoredTradeCount)
+        assertEquals(3.0, summary.maximumDrawdownR!!, 0.000001)
+        assertEquals(2, summary.maximumConsecutiveLosses)
+        assertEquals(0.0, summary.averageRealizedR!!, 0.000001)
+    }
+
+    @Test fun breakevenAndWinsResetTheLongestLossStreak() {
+        val trades = listOf(
+            trade("loss-1", -10.0, closedAt = 10L),
+            trade("flat", 0.0, closedAt = 20L),
+            trade("loss-2", -20.0, closedAt = 30L),
+            trade("loss-3", -30.0, closedAt = 40L),
+            trade("win", 40.0, closedAt = 50L),
+            trade("loss-4", -10.0, closedAt = 60L),
+        )
+
+        assertEquals(2, TradeAnalytics.summarize(trades).maximumConsecutiveLosses)
+    }
+
+    @Test fun deterministicFixturesPreservePnlAndCountInvariants() {
+        for (fixtureSize in 1..40) {
+            val trades = (0 until fixtureSize).map { index ->
+                val pnl = when (index % 5) {
+                    0 -> 120.0
+                    1 -> -45.0
+                    2 -> 0.0
+                    3 -> 25.0
+                    else -> -80.0
+                }
+                trade(
+                    id = "property-$fixtureSize-$index",
+                    pnl = pnl,
+                    closedAt = (index + 1L) * 100L,
+                )
+            }.reversed()
+            val summary = TradeAnalytics.summarize(trades)
+
+            assertEquals(
+                summary.scoredTradeCount,
+                summary.wins + summary.losses + summary.breakeven,
+            )
+            assertEquals(
+                summary.grossProfit - summary.grossLoss,
+                summary.netProfit,
+                0.000001,
+            )
+            assertEquals(
+                summary.netProfit / summary.scoredTradeCount,
+                summary.expectancyPerTrade!!,
+                0.000001,
+            )
+            assertTrue(summary.maximumDrawdown >= 0.0)
+            if (summary.grossLoss == 0.0) {
+                assertNull(summary.profitFactor)
+            } else {
+                assertEquals(summary.grossProfit / summary.grossLoss, summary.profitFactor!!, 0.000001)
+            }
+        }
+    }
+
+    @Test fun onlyWinningTradesHaveUndefinedProfitFactorAndZeroLossStreak() {
+        val summary = TradeAnalytics.summarize(
+            listOf(
+                trade("winner-1", 10.0, closedAt = 10L),
+                trade("winner-2", 20.0, closedAt = 20L),
+            ),
+        )
+
+        assertNull(summary.profitFactor)
+        assertEquals(0, summary.maximumConsecutiveLosses)
+        assertEquals(10.0, summary.expectancyPerTrade!!, 0.000001)
+    }
+
+    private fun riskTrade(
+        id: String,
+        pnl: Double,
+        exit: Double,
+        closedAt: Long,
+    ) = TradeRecord(
+        id = id,
+        symbol = "XAUUSD",
+        direction = TradeDirection.BUY,
+        entryPrice = 100.0,
+        stopLoss = 90.0,
+        exitPrice = exit,
+        openedAtEpochMillis = closedAt - 1,
+        closedAtEpochMillis = closedAt,
+        profitLoss = pnl,
+        accountAlias = "Test Account",
+        profitCurrencyCode = "USD",
+    )
 
     private fun trade(
         id: String,
