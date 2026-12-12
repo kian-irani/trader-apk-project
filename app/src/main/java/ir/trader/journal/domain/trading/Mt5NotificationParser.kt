@@ -14,6 +14,7 @@ sealed interface Mt5LevelChange {
     data class Set(val price: Double) : Mt5LevelChange
 }
 
+
 /**
  * Conservative projection of a recognized MT5 trade notification.
  *
@@ -67,7 +68,7 @@ object Mt5NotificationParser {
         RegexOption.IGNORE_CASE,
     )
     private val positionLevelField = Regex("""(?:^|[,\s]+)(SL|TP):\s*(\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
-    private val sl = Regex("""(?:^|\s)sl:\s*(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
+        private val sl = Regex("""(?:^|\s)sl:\s*(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
     private val tp = Regex("""(?:^|\s)tp:\s*(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
     private val profit = Regex("""(?:^|\s)profit:\s*(-?(?:\d{1,3}(?:[ ,]\d{3})+|\d+)(?:\.\d+)?)(?:\s+([A-Za-z]{3,4})(?![A-Za-z]))?""", RegexOption.IGNORE_CASE)
     private val relatedOrderTicket = Regex("""(?:^|\s)BASED ON ORDER #(\d+)(?=$|[,\s])""", RegexOption.IGNORE_CASE)
