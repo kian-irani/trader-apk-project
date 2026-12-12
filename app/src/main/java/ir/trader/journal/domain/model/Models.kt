@@ -16,10 +16,10 @@ data class AppSettings(
     val wakeTimeLocal: String = "07:30",
     val sleepTimeLocal: String = "00:00",
     val trainingDaysMask: Int = 31,
-    val tradingWindows: List<PlannerTimeWindow> = emptyList(),
     val enabledModules: Set<String> = AppModuleRegistry.defaults,
     val autoJournalEnabled: Boolean = false,
     val notificationsEnabled: Boolean = true,
+    val tradingWindows: List<PlannerTimeWindow> = emptyList(),
 ) {
     init {
         require(displayName.length <= 60)
