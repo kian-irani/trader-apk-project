@@ -75,6 +75,23 @@ object TradeAnalytics {
                 { it.trades.firstOrNull()?.id.orEmpty() },
             ))
 
+    /**
+     * Cumulative R series from recorded closed trades only. The close timestamp and stable id define
+     * ordering; trades without a valid initial stop-risk result contribute no point.
+     */
+    fun cumulativeRealizedR(trades: List<TradeRecord>): List<Double> {
+        var cumulative = 0.0
+        return trades.asSequence()
+            .filter { it.closedAtEpochMillis != null || it.exitPrice != null }
+            .sortedWith(compareBy<TradeRecord>({ it.closedAtEpochMillis ?: it.openedAtEpochMillis }, { it.id }))
+            .mapNotNull { TradeRiskCalculator.calculate(it).realizedR }
+            .map { realizedR ->
+                cumulative += realizedR
+                cumulative
+            }
+            .toList()
+    }
+
     fun summarize(trades: List<TradeRecord>): TradeAnalyticsSummary {
         require(trades.map(::accountCurrencyKey).distinct().size <= 1) {
             "Trade analytics must be scoped to one account alias and P/L currency"

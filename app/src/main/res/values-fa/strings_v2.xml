@@ -22,4 +22,7 @@
     <string name="v2_today_next_step">قدم بعدی روز</string>
     <string name="v2_today_no_more_tasks">برای امروز کار دیگری نمانده است</string>
     <string name="v2_today_task_time">زمان برنامه‌ریزی‌شده: %1$s</string>
+    <string name="v2_report_r_trend_title">روند تجمعی R معاملات دارای ریسک معتبر</string>
+    <string name="v2_report_r_trend_empty">برای رسم روند، دست‌کم دو معامله بسته با حد ضرر اولیه معتبر لازم است.</string>
+    <string name="v2_report_r_trend_description">روند تجمعی R برای حساب %1$s و ارز %2$s؛ تعداد نقاط معتبر: %3$d</string>
 </resources>

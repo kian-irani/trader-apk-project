@@ -42,7 +42,12 @@ import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.ui.components.TraderLoadingState
 import ir.trader.journal.ui.components.TraderEmptyState
+import ir.trader.journal.ui.components.v2.TraderPnlText
+import ir.trader.journal.ui.components.v2.TraderSparkline
+import ir.trader.journal.ui.components.v2.TraderStatTile
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.presentation.PnlTone
+import ir.trader.journal.domain.presentation.TraderPresentation
 import ir.trader.journal.domain.trading.TradeAnalytics
 import ir.trader.journal.domain.trading.TradeReportingWindow
 import ir.trader.journal.domain.trading.MINIMUM_SAMPLE_SIZE_FOR_REPORTS
@@ -175,6 +180,7 @@ fun TradingReportsScreen(
                     .toList().sortedBy { (day, _) -> (day.value + 1) % 7 }
                 val timeBuckets = remember(group.trades, zone) { TradeTimeAnalytics.heatmap(group.trades, zone) }
                 val sessionRows = remember(group.trades) { TradeTimeAnalytics.sessions(group.trades) }
+            val cumulativeRealizedR = remember(group.trades) { TradeAnalytics.cumulativeRealizedR(group.trades) }
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
                     Card {
                         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
@@ -188,9 +194,10 @@ fun TradingReportsScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                         MetricCard(
                             stringResource(R.string.report_net_pl),
-                            if (summary.scoredTradeCount == 0) "—" else "${formatTradePrice(summary.netProfit)} $currencyLabel",
+                            if (summary.scoredTradeCount == 0) "—" else TraderPresentation.formatSigned(summary.netProfit, suffix = " $currencyLabel"),
                             Modifier.weight(1f),
                             valueTag = "report_net_${group.trades.first().id}",
+                            tone = TraderPresentation.pnlTone(summary.netProfit.takeIf { summary.scoredTradeCount > 0 }),
                         )
                         MetricCard(
                             stringResource(R.string.report_win_rate),
@@ -202,8 +209,9 @@ fun TradingReportsScreen(
                         MetricCard(stringResource(R.string.report_profit_factor), summary.profitFactor?.let(::formatTradeRatio) ?: "—", Modifier.weight(1f))
                         MetricCard(
                             stringResource(R.string.report_expectancy),
-                            summary.expectancyPerTrade?.let { "${formatTradePrice(it)} $currencyLabel" } ?: "—",
+                            summary.expectancyPerTrade?.let { TraderPresentation.formatSigned(it, suffix = " $currencyLabel") } ?: "—",
                             Modifier.weight(1f),
+                            tone = TraderPresentation.pnlTone(summary.expectancyPerTrade),
                         )
                     }
                     Card {
@@ -215,15 +223,11 @@ fun TradingReportsScreen(
                             Text(stringResource(R.string.report_risk_sample_count, summary.riskScoredTradeCount))
                             Text(stringResource(R.string.report_unknown_currency_count, summary.unknownCurrencyTradeCount))
                             Text(stringResource(R.string.report_win_share, summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—"))
-                            val grossProfitLabel = summary.scoredTradeCount.takeIf { it > 0 }
-                                ?.let { formatTradePrice(summary.grossProfit) } ?: "—"
-                            val grossLossLabel = summary.scoredTradeCount.takeIf { it > 0 }
-                                ?.let { formatTradePrice(summary.grossLoss) } ?: "—"
                             Text(
                                 stringResource(
                                     R.string.report_gross_profit_loss,
-                                    "$grossProfitLabel $currencyLabel",
-                                    "$grossLossLabel $currencyLabel",
+                                    "${summary.grossProfit.takeIf { summary.scoredTradeCount > 0 }?.let { TraderPresentation.formatSigned(it) } ?: "—"} $currencyLabel",
+                                    "${summary.grossLoss.takeIf { summary.scoredTradeCount > 0 }?.let { TraderPresentation.formatSigned(-it) } ?: "—"} $currencyLabel",
                                 ),
                             )
                             if (summary.shouldWarnSmallSample) {
@@ -245,7 +249,7 @@ fun TradingReportsScreen(
                             )
                             ReportValue(
                                 stringResource(R.string.report_maximum_drawdown_r),
-                                summary.maximumDrawdownR?.let { "${formatTradeRatio(it)}R" } ?: "—",
+                                summary.maximumDrawdownR?.let { TraderPresentation.formatSigned(-it, suffix = "R") } ?: "—",
                                 modifier = Modifier.testTag("report_maximum_drawdown_r"),
                             )
                             ReportValue(
@@ -253,11 +257,31 @@ fun TradingReportsScreen(
                                 summary.maximumConsecutiveLosses?.toString() ?: "—",
                                 modifier = Modifier.testTag("report_maximum_loss_streak"),
                             )
-                            ReportValue(stringResource(R.string.report_average_realized_r), summary.averageRealizedR?.let(::formatTradeRatio) ?: "—")
-                            ReportValue(stringResource(R.string.report_average_win), summary.averageWin?.let { "${formatTradePrice(it)} $currencyLabel" } ?: "—")
-                            ReportValue(stringResource(R.string.report_average_loss), summary.averageLoss?.let { "${formatTradePrice(it)} $currencyLabel" } ?: "—")
-                            ReportValue(stringResource(R.string.report_best_trade), summary.bestTradeProfitLoss?.let { "${formatTradePrice(it)} $currencyLabel" } ?: "—")
-                            ReportValue(stringResource(R.string.report_worst_trade), summary.worstTradeProfitLoss?.let { "${formatTradePrice(it)} $currencyLabel" } ?: "—")
+                            ReportValue(stringResource(R.string.report_average_realized_r), summary.averageRealizedR?.let { TraderPresentation.formatSigned(it, suffix = "R") } ?: "—")
+                            ReportValue(stringResource(R.string.report_average_win), summary.averageWin?.let { TraderPresentation.formatSigned(it, suffix = " $currencyLabel") } ?: "—")
+                            ReportValue(stringResource(R.string.report_average_loss), summary.averageLoss?.let { TraderPresentation.formatSigned(it, suffix = " $currencyLabel") } ?: "—")
+                            ReportValue(stringResource(R.string.report_best_trade), summary.bestTradeProfitLoss?.let { TraderPresentation.formatSigned(it, suffix = " $currencyLabel") } ?: "—")
+                            ReportValue(stringResource(R.string.report_worst_trade), summary.worstTradeProfitLoss?.let { TraderPresentation.formatSigned(it, suffix = " $currencyLabel") } ?: "—")
+                        }
+                    }
+                    Card {
+                        Column(
+                            Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                            verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                        ) {
+                            Text(stringResource(R.string.v2_report_r_trend_title), style = MaterialTheme.typography.titleMedium)
+                            TraderSparkline(
+                                values = cumulativeRealizedR,
+                                description = stringResource(
+                                    R.string.v2_report_r_trend_description,
+                                    group.accountAlias ?: stringResource(R.string.report_account_unknown),
+                                    currencyLabel,
+                                    cumulativeRealizedR.size,
+                                ),
+                                emptyMessage = stringResource(R.string.v2_report_r_trend_empty),
+                                modifier = Modifier.testTag("report_cumulative_r_sparkline"),
+                                tone = TraderPresentation.pnlTone(cumulativeRealizedR.lastOrNull()),
+                            )
                         }
                     }
                     if (symbolRows.isNotEmpty()) {
@@ -270,10 +294,9 @@ fun TradingReportsScreen(
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                     ) {
                                         Text(symbol, style = MaterialTheme.typography.titleSmall)
-                                        Text(
-                                            "${formatTradePrice(pnl)} $currencyLabel",
-                                            style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
-                                            color = if (pnl >= 0.0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                                        TraderPnlText(
+                                            text = TraderPresentation.formatSigned(pnl, suffix = " $currencyLabel"),
+                                            tone = TraderPresentation.pnlTone(pnl),
                                         )
                                     }
                                 }
@@ -302,10 +325,9 @@ fun TradingReportsScreen(
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                     ) {
                                         Text(stringResource(label), style = MaterialTheme.typography.titleSmall)
-                                        Text(
-                                            "${formatTradePrice(pnl)} $currencyLabel",
-                                            style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
-                                            color = if (pnl >= 0.0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                                        TraderPnlText(
+                                            text = TraderPresentation.formatSigned(pnl, suffix = " $currencyLabel"),
+                                            tone = TraderPresentation.pnlTone(pnl),
                                         )
                                     }
                                 }
@@ -521,17 +543,14 @@ private fun MetricCard(
     value: String,
     modifier: Modifier = Modifier,
     valueTag: String? = null,
+    tone: PnlTone = PnlTone.FLAT,
 ) {
-    Card(modifier) {
-        Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(
-                value,
-                modifier = valueTag?.let { Modifier.testTag(it) } ?: Modifier,
-                style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Ltr),
-            )
-        }
-    }
+    TraderStatTile(
+        label = label,
+        value = value,
+        modifier = modifier.then(valueTag?.let { Modifier.testTag(it) } ?: Modifier),
+        tone = tone,
+    )
 }
 
 @Composable

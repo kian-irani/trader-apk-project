@@ -179,6 +179,26 @@ class TradeAnalyticsTest {
         assertEquals(0.0, summary.averageRealizedR!!, 0.000001)
     }
 
+    @Test
+    fun cumulativeRealizedRUsesRecordedClosedTradesInCloseTimeOrderAndSkipsUnknownRisk() {
+        val trades = listOf(
+            riskTrade("late-win", 20.0, exit = 120.0, closedAt = 30L),
+            TradeRecord(
+                id = "missing-stop",
+                symbol = "EURUSD",
+                direction = TradeDirection.BUY,
+                entryPrice = 100.0,
+                exitPrice = 105.0,
+                openedAtEpochMillis = 15L,
+                closedAtEpochMillis = 20L,
+            ),
+            riskTrade("early-loss", -10.0, exit = 90.0, closedAt = 10L),
+        )
+
+        assertEquals(listOf(-1.0, 1.0), TradeAnalytics.cumulativeRealizedR(trades))
+        assertEquals(emptyList<Double>(), TradeAnalytics.cumulativeRealizedR(listOf(riskTrade("single", 10.0, exit = 110.0, closedAt = 10L))))
+    }
+
     @Test fun breakevenAndWinsResetTheLongestLossStreak() {
         val trades = listOf(
             trade("loss-1", -10.0, closedAt = 10L),
