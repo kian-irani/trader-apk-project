@@ -38,7 +38,7 @@ class TradeRiskRulesTest {
 
     @Test
     fun dailyLossBandsOkWarningBreachedAndNetsRecordedPnl() {
-        val rule = TradeRiskRule.DailyLossLimit(100.0, "USD")
+        val rule = TradeRiskRule.DailyDrawdownLimit(100.0, "USD")
         assertEquals(RuleStatus.OK, one(rule, trade("a", -50.0)).status)
         assertEquals(RuleStatus.WARNING, one(rule, trade("a", -85.0)).status)
         assertEquals(RuleStatus.BREACHED, one(rule, trade("a", -60.0), trade("b", -40.0)).status)
@@ -48,19 +48,19 @@ class TradeRiskRulesTest {
 
     @Test
     fun missingPlMissingCurrencyMismatchedCurrencyAndInvalidRulesAreUnknown() {
-        assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.DailyLossLimit(100.0, "USD"), trade("a", null)).status)
-        assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.DailyLossLimit(100.0, "USD"), trade("a", -10.0, cur = null)).status)
-        assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.DailyLossLimit(100.0, "USD"), trade("a", -10.0, cur = "EUR")).status)
-        assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.DailyLossLimit(100.0, "USD"), trade("a", -10.0, cur = "XXX")).status)
-        assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.DailyLossLimit(0.0, "USD")).status)
-        assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.DailyLossLimit(100.0, "XXX")).status)
-        assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.DailyLossLimit(Double.NaN, "USD")).status)
+        assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.DailyDrawdownLimit(100.0, "USD"), trade("a", null)).status)
+        assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.DailyDrawdownLimit(100.0, "USD"), trade("a", -10.0, cur = null)).status)
+        assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.DailyDrawdownLimit(100.0, "USD"), trade("a", -10.0, cur = "EUR")).status)
+        assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.DailyDrawdownLimit(100.0, "USD"), trade("a", -10.0, cur = "XXX")).status)
+        assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.DailyDrawdownLimit(0.0, "USD")).status)
+        assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.DailyDrawdownLimit(100.0, "XXX")).status)
+        assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.DailyDrawdownLimit(Double.NaN, "USD")).status)
     }
 
     @Test
     fun yesterdayTradesDoNotCountToday() {
         val yesterday = day - 24 * 3_600_000L
-        val rule = TradeRiskRule.DailyLossLimit(100.0, "USD")
+        val rule = TradeRiskRule.DailyDrawdownLimit(100.0, "USD")
         assertEquals(
             RuleStatus.OK,
             one(rule, trade("old", -500.0, closedAt = yesterday, openedAt = yesterday - 1_000L)).status,
@@ -107,7 +107,7 @@ class TradeRiskRulesTest {
     fun weeklyLossUsesSaturdayFirstLocalWeekAndExcludesPriorWeek() {
         val saturday = Instant.parse("2026-01-10T09:00:00Z").toEpochMilli()
         val fridayBefore = Instant.parse("2026-01-09T09:00:00Z").toEpochMilli()
-        val rule = TradeRiskRule.WeeklyLossLimit(100.0, "USD")
+        val rule = TradeRiskRule.WeeklyDrawdownLimit(100.0, "USD")
         val evaluation = one(
             rule,
             trade("saturday", -50.0, openedAt = saturday - 60_000L, closedAt = saturday),
@@ -120,7 +120,7 @@ class TradeRiskRulesTest {
 
     @Test
     fun weeklyLossFailsClosedOnMissingOrMixedCurrencyDataInTheCurrentWeek() {
-        val rule = TradeRiskRule.WeeklyLossLimit(100.0, "USD")
+        val rule = TradeRiskRule.WeeklyDrawdownLimit(100.0, "USD")
         assertEquals(RuleStatus.UNKNOWN, one(rule, trade("missing", null)).status)
         assertEquals(RuleStatus.UNKNOWN, one(rule, trade("mixed", -10.0, cur = "EUR")).status)
     }
@@ -155,11 +155,11 @@ class TradeRiskRulesTest {
         val incomplete = trade("incomplete", -25.0, closedAt = null).copy(exitPrice = 2_590.0)
         assertEquals(
             RuleStatus.UNKNOWN,
-            one(TradeRiskRule.DailyLossLimit(100.0, "USD"), incomplete).status,
+            one(TradeRiskRule.DailyDrawdownLimit(100.0, "USD"), incomplete).status,
         )
         assertEquals(
             RuleStatus.UNKNOWN,
-            one(TradeRiskRule.WeeklyLossLimit(100.0, "USD"), incomplete).status,
+            one(TradeRiskRule.WeeklyDrawdownLimit(100.0, "USD"), incomplete).status,
         )
         assertEquals(
             RuleStatus.UNKNOWN,
@@ -176,7 +176,7 @@ class TradeRiskRulesTest {
     fun drawdownUsesPeakToTroughSequenceRatherThanOnlyNetProfitLoss() {
         val firstGain = Instant.parse("2026-01-14T11:00:00Z").toEpochMilli()
         val laterLoss = Instant.parse("2026-01-14T12:00:00Z").toEpochMilli()
-        val rule = TradeRiskRule.DailyLossLimit(80.0, "USD")
+        val rule = TradeRiskRule.DailyDrawdownLimit(80.0, "USD")
 
         val evaluation = one(
             rule,
@@ -190,7 +190,7 @@ class TradeRiskRulesTest {
 
     @Test
     fun mixedAccountsAreNotCombinedWhenNoJournalAccountIsSelected() {
-        val rule = TradeRiskRule.DailyLossLimit(100.0, "USD")
+        val rule = TradeRiskRule.DailyDrawdownLimit(100.0, "USD")
         assertEquals(
             RuleStatus.UNKNOWN,
             one(
