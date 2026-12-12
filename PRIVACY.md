@@ -23,7 +23,7 @@ Sleep import is optional and read-only. The app requests Health Connect sleep-re
 
 ## Sharing, backup and deletion
 
-The current architecture has no server endpoint, account service, cloud sync or analytics upload for app records. Users initiate full-app backup/export through Android Storage Access Framework; exported backup files are versioned and encrypted with the passphrase chosen by the user. Restore validates and previews the file before explicit replacement confirmation.
+The current architecture has no server endpoint, account service, cloud sync or analytics upload for app records. Users initiate full-app backup/export through Android Storage Access Framework; exported backup files are versioned and encrypted with the passphrase chosen by the user. Restore validates and previews the file before explicit replacement confirmation. Manual prop-firm risk profiles (thresholds, source labels and optional journal account labels) are stored separately in local DataStore and are currently not included in the exported encrypted backup; the app discloses this limitation in Settings.
 
 A temporary pre-restore recovery snapshot is kept in app-private no-backup storage using Android AtomicFile so an interrupted cross-store restore can be rolled back before the UI is exposed. This local journal is not an exported backup and is not cloud-synced. Android automatic backup and device-transfer of local app data remain disabled. Uninstalling may remove local app data and the local recovery journal; export a backup before uninstalling or changing devices.
 
