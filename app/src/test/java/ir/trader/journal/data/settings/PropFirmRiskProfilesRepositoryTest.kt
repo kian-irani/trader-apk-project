@@ -16,7 +16,7 @@ import org.junit.Test
 
 class PropFirmRiskProfilesRepositoryTest {
     @Test
-    fun manualProfileSurvivesRepositoryRecreationAndEscapesUserText() = runBlocking {
+    fun manualProfileRoundTripsThroughANewRepositoryWrapperAndEscapesUserText() = runBlocking {
         withRepository { repository ->
             val profile = PropFirmRiskProfile(
                 id = "profile-1",
@@ -33,8 +33,9 @@ class PropFirmRiskProfilesRepositoryTest {
             )
 
             repository.save(profile)
+            val reopenedRepository = PropFirmRiskProfilesRepository(store)
 
-            assertEquals(listOf(profile), repository.profiles.first())
+            assertEquals(listOf(profile), reopenedRepository.profiles.first())
         }
     }
 
