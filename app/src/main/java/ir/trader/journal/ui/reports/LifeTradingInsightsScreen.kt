@@ -33,7 +33,6 @@ import ir.trader.journal.domain.model.HydrationEntry
 import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.WeeklyReviewDraft
-import ir.trader.journal.domain.trading.AccountCorrelationReport
 import ir.trader.journal.domain.trading.CorrelationAvailability
 import ir.trader.journal.domain.trading.DisciplineComponentResult
 import ir.trader.journal.domain.trading.LifeTradingFeature
