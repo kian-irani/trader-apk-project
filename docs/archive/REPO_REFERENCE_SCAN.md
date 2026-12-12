@@ -43,7 +43,7 @@ Do not archive these candidates in this PR. Their link/consumer repairs belong t
 
 | Path | Live references | Decision |
 |---|---|---|
-| docs/governance/OPERATING_MANUAL.md | .github/skills/README.md, docs/governance/MASTER_PROJECT_INSTRUCTIONS.md and repository docs | Convert to a short pointer to docs/governance/OPERATING_MANUAL.md; update all references in the same PR |
+| docs/governance/OPERATING_MANUAL.md | Canonical process source referenced by skills and governance notes | Keep as the sole current operating manual; do not replace it with an alias |
 | docs/governance/MASTER_PROJECT_INSTRUCTIONS.md | docs/governance/OPERATING_MANUAL.md explicitly supersedes its process rules | Convert to a short pointer or archive after confirming product/security rules are preserved in the canonical Manual |
 | .github/skills/github-project-phase-delivery/SKILL.md | README.md, docs/CONTRIBUTING.md and Skill discovery surfaces; the Manual names it as superseded | Convert to a short pointer to the Manual; preserve any unique tool-use instructions only if still valid and non-duplicative |
 | .github/skills/README.md | Links to AGENT_OPERATIONS as operational reference | Update to the Manual and keep the Skills index |
