@@ -7,6 +7,7 @@ import ir.trader.journal.domain.model.PlannerGenerationPreview
 import ir.trader.journal.domain.model.PlannerGenerationConflictReason
 import ir.trader.journal.domain.model.PlannerRoutineConstraints
 import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.domain.model.Reminder
 import ir.trader.journal.domain.model.PlannerTaskFingerprint
 import ir.trader.journal.domain.model.PlannerTemplate
 import java.time.LocalDate
@@ -34,6 +35,7 @@ object PlannerPlanGenerator {
         today: LocalDate,
         generatedAtEpochMillis: Long,
         routineConstraints: PlannerRoutineConstraints? = null,
+        existingReminders: List<Reminder> = emptyList(),
     ): PlannerGenerationPreview {
         require(dayCount in 1..31)
         require(generatedAtEpochMillis > 0L)
@@ -153,6 +155,16 @@ object PlannerPlanGenerator {
             if (task.id !in protectedIds) deletions += task.id
         }
 
+        val reminderChanges = routineConstraints?.let { routine ->
+            val finalTasks = existingTasks.filterNot { it.id in deletions } + upserts.values
+            PlannerReminderReconciler.reconcile(
+                existing = existingReminders,
+                tasks = finalTasks,
+                statuses = statuses,
+                zoneId = java.time.ZoneId.of(routine.timezoneId),
+                nowEpochMillis = generatedAtEpochMillis,
+            )
+        }
         return PlannerGenerationPreview(
             templateId = template.id,
             templateName = template.name,
@@ -163,6 +175,9 @@ object PlannerPlanGenerator {
             replacedTaskIds = replacements.toList(),
             protectedTaskIds = protectedIds.toList(),
             conflicts = conflicts,
+            remindersToCreateCount = reminderChanges?.createdCount ?: 0,
+            remindersToUpdateCount = reminderChanges?.updatedCount ?: 0,
+            remindersToCancelCount = reminderChanges?.removedCount ?: 0,
         )
     }
 
