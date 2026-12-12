@@ -1,6 +1,5 @@
 package ir.trader.journal.domain.model
 
-import java.time.LocalDate
 import java.util.UUID
 
 /** Monday is bit 0 and Sunday is bit 6, matching PlannerTask.repeatDaysMask. */
@@ -18,6 +17,10 @@ data class PlannerTemplateActivity(
         require(id.isNotBlank() && title.isNotBlank() && category.isNotBlank())
         require(startMinuteOfDay == null || startMinuteOfDay in 0..1439)
         require(durationMinutes == null || durationMinutes in 1..1440)
+        require(
+            startMinuteOfDay == null || durationMinutes == null ||
+                startMinuteOfDay + durationMinutes <= 1440,
+        ) { "Planner template activities cannot cross midnight" }
         require(priority in 0..5 && daysMask in 1..127)
     }
 }
