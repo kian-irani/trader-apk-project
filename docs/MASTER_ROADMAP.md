@@ -9,21 +9,21 @@
 - اجرای node docs/archive/legacy-web/tests/mt.js روی آرشیو استخراج‌شده 20 assertion را PASS کرد؛ این فقط baseline Legacy است، نه پذیرش Native یا CI اندروید.
 - صف Legacy متن خام اعلان را در SharedPreferences نگه می‌دارد؛ این رفتار ممنوع است و Native باید raw text را transient نگه دارد.
 - Alarms نسخه قدیمی Tehran/Saturday based است و exact/inexact fallback، skip دیرکرد ۱۵ دقیقه و receiver reboot/update دارد؛ Native باید lifecycle را با تست مستقل بازتولید کند.
-- ریزتسک‌های MT5-01.11…MT5-05.8 و PLAN-05.4…PLAN-05.7، همراه با fixtureهای ناشناس و حفظ داده، در PLAN بخش 4A ثبت شده‌اند.
+- تمام جزئیات اجرایی باز، از جمله سه علت مستقل persistence و موارد UI/UX، فقط در docs/PLAN.md ثبت می‌شوند؛ این Roadmap معیارهای مرحله‌ای و زمینه محصول را نگه می‌دارد.
 
 ## Phase acceptance audit — 2026-12-10
 
 | فاز | وضعیت | موارد باقی‌مانده برای خروج |
 |---|---|---|
 | A — Foundation | Implementation complete | کنترل پیوسته Toolchain/CI و schema؛ بدون تغییر Major بدون ماتریس سازگاری |
-| B — Onboarding/Settings/Permissions | Integrated; module dependency mismatch fixed in PR #248 | permission denied/revoked، resume/skip، timezone و permission lifecycle روی دستگاه؛ PR #259 تست خودکار gate رضایت MT5 را افزوده اما grant/revoke واقعی همچنان Device QA است؛ Issues #44/#47 |
-| C — Life Core | Integrated; standalone module registry fixed in PR #248; Today entry test #246 | Today end-to-end، reminders، timezone/DST، restart و Health Connect واقعی؛ Issues #4/#46/#50 |
-| D — Trading Journal/Risk | Core integrated; acceptance open | گزارش‌ها، حساب/ارز، edge cases مالی، filters، detail screens و UX نهایی؛ Issues #31/#52 |
-| E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، notification variants و عدم افشای raw payload؛ PR #259 consent gating/persistence را در Compose regression پوشش می‌دهد؛ grant/revoke واقعی و lifecycle هنوز Device QA هستند؛ Issues #45/#48/#49. Automated tests #237/#242/#244 cover ambiguity, breakeven, ordering and hedged selection |
-| F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device؛ Issue #32 |
+| B — Onboarding/Settings/Permissions | Integrated | permission denied/revoked، resume/skip، timezone و permission lifecycle روی دستگاه؛ grant/revoke واقعی همچنان Device QA است |
+| C — Life Core | Integrated | Today end-to-end، reminders، timezone/DST، restart و Health Connect واقعی؛ Device QA و UX acceptance باز است |
+| D — Trading Journal/Risk | Core integrated; acceptance open | گزارش‌ها، حساب/ارز، edge cases مالی، filters، detail screens و UX نهایی بازند |
+| E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، notification variants و عدم افشای raw payload؛ ambiguity، breakeven، ordering و hedged selection تست‌های خودکار دارند |
+| F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device هنوز باید بررسی شوند |
 | G — Reports | K3 implemented; exact-head Fast Gate passed; Heavy QA open | stop-based R drawdown, loss streak, symbol/weekday, low-sample warning, currency/account isolation and DST-safe local-calendar boundaries |
-| H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization, RTL/LTR, TalkBack, focus/touch targets, 1.0x/1.3x/1.8x font scale and profiling; Compose regressions now cover RTL/1.8x in Personal, Wellness, Reports, Backup and Welcome/Onboarding as well as Today/Trading; full Heavy matrix, TalkBack and physical QA remain open; Issues #31/#52/#32 |
-| I — Native/Legacy retirement | Legacy archive and regression harness integrated; device QA open | verify clean install/upgrade/restart, backup, reminders and MT5 on a physical device; Issue #32 |
+| H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization، RTL/LTR، TalkBack، focus/touch targets، font scale و profiling؛ Heavy matrix و physical QA بازند |
+| I — Native/Legacy retirement | Legacy archive and regression harness integrated; device QA open | clean install/upgrade/restart، backup، reminders و MT5 باید روی دستگاه واقعی بررسی شوند |
 | J — Release Candidate | Blocked by A–I acceptance | device evidence, all exact-head/main gates, artifact provenance and explicit release approval; current v0.7.0-preview.2 remains Wellness-only unsigned Debug |
 
 Automated CI and source audits are not substitutes for physical-device acceptance. No phase is marked fully accepted when its remaining device gates have no evidence.
@@ -101,68 +101,68 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 ## 5. فازبندی و معیار خروج
 
 ### PHASE A — Product & Architecture Foundation
-**شناسه:** NATIVE-01/02/04  
-**وضعیت:** ادغام‌شده  
-خروجی: تصمیم معماری Native، Design System foundation، Domain/Room/DataStore/Repository و Toolchain پایدار.  
+**شناسه:** NATIVE-01/02/04 
+**وضعیت:** ادغام‌شده 
+خروجی: تصمیم معماری Native، Design System foundation، Domain/Room/DataStore/Repository و Toolchain پایدار. 
 خروج: معماری قابل تست، Schema تولیدشده، Migration/Repository tests و CI.
 
 ### PHASE B — Onboarding, Settings & Permissions
-**شناسه:** NATIVE-03 و UX-02/03  
-**وضعیت:** هسته ادغام‌شده؛ تکمیل UX باز  
-خروجی: onboarding قابل ردکردن، تنظیمات پایدار، Permission Center و ماژول registry.  
+**شناسه:** NATIVE-03 و UX-02/03 
+**وضعیت:** هسته ادغام‌شده؛ تکمیل UX باز 
+خروجی: onboarding قابل ردکردن، تنظیمات پایدار، Permission Center و ماژول registry. 
 خروج: وضعیت مجوز واقعی، rationale، opt-in صریح، لغو/بازگشت و dependency-aware module navigation.
 
 ### PHASE C — Life Core
-**شناسه:** NATIVE-05/06/07/08 و UX-04/06  
-**وضعیت:** Health Connect pagination و structured provenance ادغام شده‌اند (PR #196 و #201)؛ Device QA، timezone/DST و UX acceptance باز  
-خروجی: Today، Planner، Calendar، Checklist، Routine، ثبت خواب Health Connect و رکوردهای محلی، Habits، Wellness، Focus، Tasks، Events و Finance؛ Health Connect import فقط پس از تکمیل NATIVE-06.5.  
+**شناسه:** NATIVE-05/06/07/08 و UX-04/06 
+**وضعیت:** Health Connect pagination و structured provenance ادغام شده‌اند؛ Device QA، timezone/DST و UX acceptance باز 
+خروجی: Today، Planner، Calendar، Checklist، Routine، ثبت خواب Health Connect و رکوردهای محلی، Habits، Wellness، Focus، Tasks، Events و Finance؛ Health Connect import فقط پس از تکمیل NATIVE-06.5. 
 خروج: چرخه کامل برنامه‌ریزی/یادآوری/اقدام/ثبت، persistence، timezone، backup و UX بدون placeholder.
 
 ### PHASE D — Trading Journal & Risk
-**شناسه:** NATIVE-09 و UX-05  
-**وضعیت:** پیاده‌سازی پایه ادغام‌شده؛ تکمیل تجربه و پذیرش باز  
-خروجی: ژورنال دستی، CRUD، checklist، R metrics، حساب و ارز صریح و گزارش‌های جداگانه.  
+**شناسه:** NATIVE-09 و UX-05 
+**وضعیت:** پیاده‌سازی پایه ادغام‌شده؛ تکمیل تجربه و پذیرش باز 
+خروجی: ژورنال دستی، CRUD، checklist، R metrics، حساب و ارز صریح و گزارش‌های جداگانه. 
 خروج: validation مالی، جلوگیری از جمع‌زدن ارز نامشخص، فیلتر/جزئیات/نمودار/Empty state و دسترس‌پذیری.
 
 ### PHASE E — MT5 Read-only Integration
-**شناسه:** NATIVE-10  
-**وضعیت:** pipeline Native پیاده‌سازی‌شده؛ Device QA باز  
-خروجی: NotificationListenerService، دو Gate رضایت، allowlist بسته‌ها، parser ساختاریافته، dedupe، Room inbox، review/edit/discard و import صریح. واردسازی معامله باز فقط از DEAL انجام می‌شود؛ شناسه حساب MT5 روی رکورد واردشده ذخیره می‌شود و Close ژورنال فقط برای DEAL با حجم کامل و حساب منطبق پذیرفته می‌شود. در UI نیز دکمه‌های «ثبت معامله باز» و «ثبت خروج» فقط برای DEAL نمایش داده می‌شوند؛ ORDER فقط قابل اصلاح/بررسی/حذف است.  
-خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. PR #186 بخش bounded pending queue و هشدار queue-full/storage failure را پیاده‌سازی کرده؛ PR #204 بازپخش خودکار پس از ۲۴ ساعت و dedupe را با تست پوشش داده است؛ PR #209 نوع DEAL و حجم کامل را برای Close enforce می‌کند؛ PR #212 ORDER را از مسیر open import رد می‌کند؛ PR #214 تطبیق account ticket را با Room migration 6→7 و backup round-trip اضافه می‌کند؛ PR #216 گزینه‌های journal import را برای ORDER از UI حذف می‌کند و تست‌های Compose مثبت/منفی دارد. اتصال مجدد واقعی Listener و Device QA هنوز شرط خروج‌اند. Partial close هنوز پشتیبانی نمی‌شود و در Pending باقی می‌ماند؛ رکوردهای دستی/قدیمیِ بدون account binding فقط با تأیید صریح کاربر قابل انتخاب‌اند.
+**شناسه:** NATIVE-10 
+**وضعیت:** pipeline Native پیاده‌سازی‌شده؛ Device QA باز 
+خروجی: NotificationListenerService، دو Gate رضایت، allowlist بسته‌ها، parser ساختاریافته، dedupe، Room inbox، review/edit/discard و import صریح. واردسازی معامله باز فقط از DEAL انجام می‌شود؛ شناسه حساب MT5 روی رکورد واردشده ذخیره می‌شود و Close ژورنال فقط برای DEAL با حجم کامل و حساب منطبق پذیرفته می‌شود. در UI نیز دکمه‌های «ثبت معامله باز» و «ثبت خروج» فقط برای DEAL نمایش داده می‌شوند؛ ORDER فقط قابل اصلاح/بررسی/حذف است. 
+خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. Pending queue، replay/dedupe، ورود DEAL، account/ticket matching و کنترل ORDER در source و regressionها پیاده شده‌اند؛ partial close و Position Modified تا تکمیل persistence سازگار fail-closed می‌مانند.
 
-Workstream NATIVE-10.10: PR #259 test tag سوییچ consent و regression برای disabled/enabled Notification Access و persistence هنگام Save را اضافه کرد. این فقط رفتار UI/Settings را می‌سنجد؛ مجوز Android خودکار اعطا نمی‌شود و QA فیزیکی grant/revoke/restart همچنان شرط خروج است.
+Workstream NATIVE-10.10: تست‌های consent gate برای disabled/enabled Notification Access و persistence هنگام Save وجود دارند؛ مجوز Android خودکار اعطا نمی‌شود و grant/revoke/restart واقعی همچنان Device QA است.
 
 ### PHASE F — Backup, Restore & Data Portability
-**شناسه:** NATIVE-11  
-**وضعیت:** پیاده‌سازی و تست خودکار ادغام‌شده؛ Device QA باز  
-خروجی: Backup کامل Room/DataStore، رمزگذاری، SAF، Preview/Confirmation و Atomic recovery.  
+**شناسه:** NATIVE-11 
+**وضعیت:** پیاده‌سازی و تست خودکار ادغام‌شده؛ Device QA باز 
+خروجی: Backup کامل Room/DataStore، رمزگذاری، SAF، Preview/Confirmation و Atomic recovery. 
 خروج: آزمون روی گوشی واقعی، قطع فرایند، رمز اشتباه، فایل خراب، بازیابی Reminder و عدم از دست‌رفتن داده.
 
 ### PHASE G — Reports & Behavioral Review
-**شناسه:** NATIVE-12  
-**وضعیت:** گزارش‌های پایه ادغام‌شده؛ پذیرش نهایی باز  
-خروجی: گزارش Trading، Life، Wellness و Finance.  
+**شناسه:** NATIVE-12 
+**وضعیت:** گزارش‌های پایه ادغام‌شده؛ پذیرش نهایی باز 
+خروجی: گزارش Trading، Life، Wellness و Finance. 
 خروج: محاسبات قابل توضیح، جداسازی حساب/ارز، بازه‌های زمانی صحیح، Empty state و تست داده مصنوعی/Edge case.
 
 ### PHASE H — Security, Accessibility & Performance
-**شناسه:** NATIVE-13 و UX-07  
-**وضعیت:** Guardrailهای پایه ادغام‌شده؛ جهت RTL/LTR ریشه در PR #191 اصلاح شد؛ ممیزی جامع و Device QA باز  
+**شناسه:** NATIVE-13 و UX-07 
+**وضعیت:** Guardrailهای پایه ادغام‌شده؛ جهت RTL/LTR ریشه بر اساس locale اصلاح شد؛ ممیزی جامع و Device QA باز 
 خروج: بررسی مجوز/سرویس/exported components، storage/backup، parser، log redaction، RTL/LTR، Font Scale، TalkBack، reduced motion و profiling دستگاه.
 
-Workstream موازی NATIVE-13.1: PR #220 ادغام شد. تست‌های semantics برای TalkBack در `TraderMetricCard` و `TraderStatusChip` و نمایش محتوا در fontScale=2.0 اضافه شده‌اند؛ تمام Checkهای exact-head و post-merge CI/CodeQL PASS هستند. این تست‌ها پوشش خودکار را افزایش می‌دهند اما جایگزین TalkBack و بررسی فونت روی دستگاه واقعی نیستند.
+Workstream موازی NATIVE-13.1: تست‌های semantics برای TalkBack در اجزای مشترک و نمایش محتوا در font scale بزرگ اضافه شده‌اند؛ این تست‌ها پوشش خودکار را افزایش می‌دهند اما جایگزین TalkBack و بررسی فونت روی دستگاه واقعی نیستند.
 
-Workstream UX-09: PR #258 در font scale 1.3x جهت RTL را در Today و Trading صریحاً set و assert می‌کند. این دو صفحه تنها پوشش جدید هستند و به معنی پذیرش تمام مقصدها نیست.
+Workstream UX-09: در Today و Trading رگرسیون‌های RTL و font scale افزوده شده‌اند؛ این پوشش محدود به معنی پذیرش تمام مقصدها نیست.
 
 ### PHASE I — Native Parity & Legacy Retirement
-**شناسه:** NATIVE-14  
-**وضعیت:** dependency proof بازنشستگی تکمیل شده است؛ root Web/PWA، asset mirror و workflow قدیمی در مسیرهای فعال وجود ندارند؛ سورس و ۱۰ suite زیر docs/archive/legacy-web باقی‌اند و workflowهای build/release/phase/heavy فقط از مسیر آرشیو استفاده می‌کنند؛ Device smoke مالک‌محور باقی است  
-خروج: هیچ WebView، JS Bridge یا legacy asset در APK؛ dependency/Manifest guard؛ smoke test نصب، اجرا، restart، backup، reminders و MT5.  
+**شناسه:** NATIVE-14 
+**وضعیت:** dependency proof بازنشستگی تکمیل شده است؛ root Web/PWA، asset mirror و workflow قدیمی در مسیرهای فعال وجود ندارند؛ سورس و ۱۰ suite زیر docs/archive/legacy-web باقی‌اند و workflowهای build/release/phase/heavy فقط از مسیر آرشیو استفاده می‌کنند؛ Device smoke مالک‌محور باقی است 
+خروج: هیچ WebView، JS Bridge یا legacy asset در APK؛ dependency/Manifest guard؛ smoke test نصب، اجرا، restart، backup، reminders و MT5. 
 **توضیح:** این فاز بازگشت به WebView یا توسعه PWA نیست. تنها بستن ریسک‌های باقی‌مانده و پاک‌سازی Legacy است.
 
 ### PHASE J — Release Candidate & Preview
-**شناسه:** NATIVE-15  
-**وضعیت:** publisher در PR #181 ادغام شده؛ NATIVE-15 تا عبور Gateهای کیفیت و Device QA مسدود است  
-خروج: تمام فازهای لازم بسته، exact-head CI و main CI سبز، Device QA ثبت‌شده، artifact provenance و SHA-256، release notes و برچسب unsigned Preview. Workflow publisher روی main ادغام شده، اما هنوز Preview جدید منتشر نشده است.  
+**شناسه:** NATIVE-15 
+**وضعیت:** publisher ادغام شده؛ NATIVE-15 تا عبور Gateهای کیفیت و Device QA مسدود است 
+خروج: تمام فازهای لازم بسته، exact-head CI و main CI سبز، Device QA ثبت‌شده، artifact provenance و SHA-256، release notes و برچسب unsigned Preview. Workflow publisher روی main ادغام شده، اما هنوز Preview جدید منتشر نشده است. 
 انتشار تولیدی امضاشده فرایندی جداگانه و نیازمند Secretهای امن است.
 
 ## 6. جریان‌های UX سراسری
@@ -176,7 +176,7 @@ Workstream UX-09: PR #258 در font scale 1.3x جهت RTL را در Today و Tra
 | UX-04 | Dashboard و navigation یکپارچه و قابل تنظیم | Partial |
 | UX-05 | Trading journal و analytics کامل و accessible | Partial |
 | UX-06 | Planner و lifestyle flows end-to-end | Partial |
-| UX-07 | RTL/LTR، TalkBack، font scale، reduced motion و performance | Partial؛ PR #191 جهت ریشه را بر اساس locale اصلاح کرد؛ localization کامل و Device QA باز |
+| UX-07 | RTL/LTR، TalkBack، font scale، reduced motion و performance | Partial؛ ادغام‌ها و آزمون‌های ثبت‌شده جهت ریشه را بر اساس locale اصلاح کرد؛ localization کامل و Device QA باز |
 
 هیچ UX milestone فقط با Merge شدن یک PR Done نمی‌شود؛ تمام معیارهای خروج و شواهد باید بررسی شوند.
 
@@ -193,7 +193,7 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 
 ## PHASE P — تکمیل محصول مصوب پیش از Release Candidate
 
-**وضعیت:** Approved scope / Planned implementation  
+**وضعیت:** Approved scope / Planned implementation 
 **هدف:** بازگرداندن قابلیت‌های کاربردی ازدست‌رفته در انتقال محصول اولیه به Native، بدون بازگرداندن WebView و بدون نقض Offline-first.
 
 ### P0 — مرجع‌سازی و تطبیق Legacy
@@ -239,7 +239,6 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - هیچ مجوز، SDK ابری، اینترنت، Analytics یا credential broker اضافه نمی‌شود.
 - هر مرحله پس از تست‌های مرتبط و Required Checks روی exact head و بررسی CI روی main بسته می‌شود؛ Device QA و انتشار تولیدی Owner-only است.
 
-
 ## 8. Release strategy
 
 1. توسعه در topic branch و PR به main.
@@ -259,7 +258,6 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - MT5 opt-in، محدود، قابل لغو و بدون اجرای سفارش.
 - تجربه فارسی/RTL با دسترس‌پذیری و عملکرد مناسب روی گوشی واقعی.
 - انتشار قابل نصب با provenance و وضعیت امنیتی روشن.
-
 
 ## Approved Native completion sequence — P0 to P4
 
@@ -374,3 +372,7 @@ Step A: WORKFLOW-02، dependency proof گروه REPO-01، DOC-03/K1، O3 و K3 �
 
 ### U — Deferred ideas (هر مورد نیازمند تصمیم مالک و ADR مستقل)
 Community/analysis sharing، billing/subscriptions، multi-broker connectors، on-device OCR (ML Kit/TFLite review)، Wear OS، FOREGROUND_SERVICE، WAKE_LOCK و Health Connect write access. USE_EXACT_ALARM مجاز نیست؛ SCHEDULE_EXACT_ALARM با fallback آشکار حفظ می‌شود.
+
+## 12. Owner-only acceptance and release gates
+
+These actions require the owner's direct access and must never be reported as completed by CI: physical acceptance on Galaxy A53 (MT5 consent/revoke/restart, Health Connect, SAF, alarms/Doze/reboot, RTL/TalkBack/font scale and install/upgrade); repository rulesets, required-check and security configuration, repository description/topics/social preview, milestones, branch-ref deletion and archive execution, and Dependabot approvals; GitHub Release edits, production signing, Play Store submission and explicit Release Candidate approval. Device and release evidence remains separate from automated CI.
