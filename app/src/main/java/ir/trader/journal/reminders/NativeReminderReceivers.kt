@@ -183,7 +183,7 @@ class NativeReminderReceiver : BroadcastReceiver() {
                 ) {
                     reminder.copy(
                         snoozedUntilEpochMillis = null,
-                        updatedAtEpochMillis = System.currentTimeMillis(),
+                        updatedAtEpochMillis = maxOf(System.currentTimeMillis(), reminder.updatedAtEpochMillis, reminder.createdAtEpochMillis),
                     ).also { app.reminderRepository.saveReminder(it) }
                 } else reminder
                 if (!alreadyHandled) ReminderAlarmScheduler.showNotification(context, activeReminder)
