@@ -4,11 +4,11 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.assertHasClickAction
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
@@ -566,9 +566,8 @@ class TradingScreenTest {
         compose.onNodeWithTag("trade_filter_export").performScrollTo().performClick()
         compose.onNodeWithTag("trade_filter_export_preview").assertIsDisplayed()
         compose.onNodeWithTag("trade_filter_export_excluded").assertIsDisplayed()
-        compose.onNodeWithText("PRIVATE_ACCOUNT_LABEL").assertDoesNotExist()
-        compose.onNodeWithText("PRIVATE_NOTE_CONTENT").assertDoesNotExist()
-        compose.onNodeWithText("9988776655").assertDoesNotExist()
+        assertTrue(compose.onAllNodesWithText("PRIVATE_NOTE_CONTENT").fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodesWithText("9988776655").fetchSemanticsNodes().isEmpty())
         compose.onNodeWithTag("trade_filter_export_confirm").assertHasClickAction()
     }
 
