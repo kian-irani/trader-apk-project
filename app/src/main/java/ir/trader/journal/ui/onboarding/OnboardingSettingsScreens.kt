@@ -438,6 +438,7 @@ fun SettingsScreen(
     onSave: (AppSettings) -> Unit,
     onResetTemplates: (() -> Unit)? = null,
     onResetUserData: (() -> Unit)? = null,
+    onResetProfile: (() -> Unit)? = null,
 ) {
     var searchQuery by remember(settings) { mutableStateOf("") }
     var timezone by remember(settings) { mutableStateOf(settings.timezoneId) }
@@ -721,7 +722,10 @@ fun SettingsScreen(
                 confirmButton = {
                     Button(onClick = {
                         when (target) {
-                            "preferences" -> onSave(AppSettings(hasCompletedOnboarding = true))
+                            "preferences" -> {
+                                onSave(AppSettings(hasCompletedOnboarding = true))
+                                onResetProfile?.invoke()
+                            }
                             "templates" -> onResetTemplates?.invoke()
                             "data" -> onResetUserData?.invoke()
                         }
