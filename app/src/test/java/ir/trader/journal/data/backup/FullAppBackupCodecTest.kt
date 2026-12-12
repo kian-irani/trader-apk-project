@@ -154,22 +154,28 @@ class FullAppBackupCodecTest {
 
     @Test
     fun decodesLegacyV1TradeRecordsWithUnknownAccountAndCurrencyAsNull() {
-        val current = FullAppBackupCodec.encode(samplePayload())
-        val legacy = current
-              .replace("\"schemaVersion\":8", "\"schemaVersion\":1")
-            .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
-            .replace(",\"setupId\":\"setup-1\"", "")
-            .replace(",\"setupRuleTitlesJson\":\"{\\\"rule-1\\\":\\\"Retest\\\"}\"", "")
-            .replace(",\"setupChecklistJson\":\"{\\\"rule-1\\\":true}\"", "")
-            .replace(",\"emotionBefore\":2", "")
-            .replace(",\"emotionAfter\":4", "")
-            .replace(",\"mistakeTagsJson\":\"[\\\"FOMO\\\"]\"", "")
-            .replace(",\"planAdherence\":true", "")
-            .replace(",\"accountAlias\":\"Monta Primary\"", "")
-            .replace(",\"profitCurrencyCode\":\"USD\"", "")
-            .replace(",\"mt5AccountTicket\":\"123456\"", "")
+        val legacyRoot = JSONObject(FullAppBackupCodec.encode(samplePayload()))
+            .put("schemaVersion", 1)
+        val legacyRoom = legacyRoot.getJSONObject("room")
+        legacyRoom.remove("tradeSetups")
+        legacyRoom.remove("plannerTemplates")
+        legacyRoom.remove("tradingAccounts")
+        legacyRoom.remove("instrumentMetadata")
+        val legacyTrade = legacyRoom.getJSONArray("tradeRecords").getJSONObject(0)
+        listOf(
+            "setupId",
+            "setupRuleTitlesJson",
+            "setupChecklistJson",
+            "emotionBefore",
+            "emotionAfter",
+            "mistakeTagsJson",
+            "planAdherence",
+            "accountAlias",
+            "profitCurrencyCode",
+            "mt5AccountTicket",
+        ).forEach(legacyTrade::remove)
 
-        val decoded = FullAppBackupCodec.decode(legacy)
+        val decoded = FullAppBackupCodec.decode(legacyRoot.toString())
         assertNull(decoded.room.tradeRecords.single().accountAlias)
         assertNull(decoded.room.tradeRecords.single().profitCurrencyCode)
         assertNull(decoded.room.tradeRecords.single().mt5AccountTicket)
