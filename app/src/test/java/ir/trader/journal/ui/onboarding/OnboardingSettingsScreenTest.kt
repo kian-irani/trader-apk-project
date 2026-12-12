@@ -73,6 +73,23 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun settingsCanOpenDirectlyToAppearanceGroup() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true),
+                    initialGroup = "appearance",
+                    onSave = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_group_appearance").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_theme").assertIsDisplayed()
+        assertTrue(composeRule.onAllNodesWithTag("settings_trading_windows").fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
     fun settingsGroupChipsFilterRiskAndHealthSections() {
         composeRule.setContent {
             TraderJournalTheme {
