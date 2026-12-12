@@ -57,7 +57,7 @@ def run(args, *, check=True, capture=True):
             or not is_transient_git_network_error(error_text)
         ):
             raise RuntimeError(
-                f"command failed ({p.returncode}): {' '.join(args)}\\n{error_text}"
+                f"command failed ({p.returncode}): {' '.join(args)}\n{error_text}"
             )
         print(
             f"Transient Git transport failure on attempt {attempt}/{max_attempts}; retrying.",
