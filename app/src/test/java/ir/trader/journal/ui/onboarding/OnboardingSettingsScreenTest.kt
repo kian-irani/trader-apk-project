@@ -129,6 +129,37 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun welcomeTourRemainsReadableInRtlAtLargeFontScaleAndCanBeSkipped() {
+        var completed: AppSettings? = null
+        var renderedDirection: LayoutDirection? = null
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale = 1.8f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                TraderJournalTheme {
+                    renderedDirection = LocalLayoutDirection.current
+                    OnboardingScreen(
+                        initial = AppSettings(),
+                        showWelcomeTour = true,
+                        onComplete = { completed = it },
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("زندگی و معامله‌گری").fetchSemanticsNode()
+        composeRule.onNodeWithTag("welcome_tour_start").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("welcome_tour_skip").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_step_title").assertIsDisplayed()
+        composeRule.runOnIdle {
+            assertEquals(LayoutDirection.Rtl, renderedDirection)
+            assertEquals(null, completed)
+        }
+    }
+
+    @Test
     fun firstRunShowsWelcomeAndSavesInitialPreferences() {
         var completed: AppSettings? = null
         composeRule.setContent {
