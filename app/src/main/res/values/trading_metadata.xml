@@ -49,7 +49,7 @@
     <string name="trading_metadata_maximum_lot">Maximum lot</string>
     <string name="position_size_preview_title">Journal-only position-size estimate</string>
     <string name="position_size_preview_value">Estimated size: %1$s lots • estimated stop loss: %2$s %3$s</string>
-    <string name="position_size_preview_budget">Capital: %1$s • risk budget: %2$s • stop ticks: %3$s</string>
+    <string name="position_size_preview_budget">Capital: %1$s %4$s • risk budget: %2$s %4$s • stop ticks: %3$s</string>
     <string name="position_size_capped_maximum">The result is capped at the manually entered maximum lot.</string>
     <string name="position_size_advisory_disclaimer">Estimate only; not a broker balance, guarantee or order. No FX conversion is applied. Review every source and value before making a decision.</string>
     <string name="position_size_account_label_missing">A journal account label is required.</string>
