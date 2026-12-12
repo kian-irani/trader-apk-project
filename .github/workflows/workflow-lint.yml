@@ -39,6 +39,8 @@ jobs:
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: Validate Fast/Heavy and release-gate policy
         run: python3 scripts/validate-android-workflows.py
+      - name: Test bounded Git transport retries
+        run: python3 scripts/test-branch-cleanup-once.py
       - name: Test safe branch cleanup policy
         run: node --test scripts/branch-cleanup-policy.test.cjs
       - run: actionlint -color .github/workflows/*.yml
