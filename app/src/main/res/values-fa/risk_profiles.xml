@@ -6,8 +6,8 @@
     <string name="risk_profile_source_label">منبع محدودیت‌ها (قوانین پراپ‌فرم / برنامه شخصی)</string>
     <string name="risk_profile_currency_label">ارز زیان (کد استاندارد)</string>
     <string name="risk_profile_account_label">نام حساب در ژورنال (اختیاری)</string>
-    <string name="risk_profile_daily_loss_label">حد زیان تحقق‌یافته روزانه</string>
-    <string name="risk_profile_weekly_loss_label">حد زیان تحقق‌یافته هفتگی (شروع شنبه)</string>
+    <string name="risk_profile_daily_drawdown_label">حد افت قله تا دره سود و زیان روزانه</string>
+    <string name="risk_profile_weekly_drawdown_label">حد افت قله تا دره سود و زیان هفتگی (شروع شنبه)</string>
     <string name="risk_profile_overall_drawdown_label">حد افت قله تا دره سود و زیان ثبت‌شده کلی</string>
     <string name="risk_profile_max_trades_label">حداکثر معاملات بازشده در روز محلی</string>
     <string name="risk_profile_cooldown_label">وقفه پس از بسته‌شدن معامله زیان‌ده (دقیقه)</string>
