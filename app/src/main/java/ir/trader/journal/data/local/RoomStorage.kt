@@ -102,6 +102,39 @@ data class TradeSetupEntity(
     val updatedAtEpochMillis: Long,
 )
 
+@Entity(
+    tableName = "trading_account_metadata",
+    indices = [Index(value = ["normalizedAccountAlias"], unique = true)],
+)
+data class TradingAccountMetadataEntity(
+    @PrimaryKey val id: String,
+    val accountAlias: String,
+    val normalizedAccountAlias: String,
+    val currencyCode: String?,
+    val balance: Double?,
+    val equity: Double?,
+    val sizingCapitalBasis: String?,
+    val riskPercent: Double?,
+    val sourceLabel: String,
+    val confirmedAtEpochMillis: Long,
+    val updatedAtEpochMillis: Long,
+)
+
+@Entity(tableName = "instrument_metadata")
+data class InstrumentMetadataEntity(
+    @PrimaryKey val symbol: String,
+    val contractSize: Double?,
+    val tickSize: Double?,
+    val tickValuePerLot: Double?,
+    val tickValueCurrencyCode: String?,
+    val lotStep: Double?,
+    val minimumLot: Double?,
+    val maximumLot: Double?,
+    val sourceLabel: String,
+    val confirmedAtEpochMillis: Long,
+    val updatedAtEpochMillis: Long,
+)
+
 @Entity(tableName = "workout_plans", indices = [Index(value = ["isActive"])])
 data class WorkoutPlanEntity(
     @PrimaryKey val id: String, val title: String, val description: String?,
@@ -344,6 +377,32 @@ interface TradeSetupDao {
 }
 
 @Dao
+interface TradingAccountMetadataDao {
+    @Query("SELECT * FROM trading_account_metadata ORDER BY accountAlias COLLATE NOCASE ASC")
+    fun observeAll(): Flow<List<TradingAccountMetadataEntity>>
+    @Query("SELECT * FROM trading_account_metadata WHERE normalizedAccountAlias = :normalizedAlias LIMIT 1")
+    suspend fun getByNormalizedAlias(normalizedAlias: String): TradingAccountMetadataEntity?
+    @Upsert suspend fun upsert(metadata: TradingAccountMetadataEntity)
+    @Query("DELETE FROM trading_account_metadata WHERE normalizedAccountAlias = :normalizedAlias")
+    suspend fun deleteByNormalizedAlias(normalizedAlias: String)
+    @Query("DELETE FROM trading_account_metadata")
+    suspend fun clearAll()
+}
+
+@Dao
+interface InstrumentMetadataDao {
+    @Query("SELECT * FROM instrument_metadata ORDER BY symbol COLLATE NOCASE ASC")
+    fun observeAll(): Flow<List<InstrumentMetadataEntity>>
+    @Query("SELECT * FROM instrument_metadata WHERE symbol = :symbol LIMIT 1")
+    suspend fun getBySymbol(symbol: String): InstrumentMetadataEntity?
+    @Upsert suspend fun upsert(metadata: InstrumentMetadataEntity)
+    @Query("DELETE FROM instrument_metadata WHERE symbol = :symbol")
+    suspend fun delete(symbol: String)
+    @Query("DELETE FROM instrument_metadata")
+    suspend fun clearAll()
+}
+
+@Dao
 interface TradeRecordDao {
     @Query("SELECT * FROM trade_records ORDER BY openedAtEpochMillis DESC")
     fun observeAll(): Flow<List<TradeRecordEntity>>
@@ -487,9 +546,10 @@ interface Mt5NotificationInboxDao {
 @Database(
     entities = [
         PlannerTaskEntity::class, PlannerTemplateEntity::class, DailyTaskStatusEntity::class, SleepRecordEntity::class, HabitEntity::class,
-        HabitLogEntity::class, TradeRecordEntity::class, TradeSetupEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
-        ExerciseSetEntity::class, HydrationEntryEntity::class, NutritionEntryEntity::class, FocusSessionEntity::class,
-        CalendarEventEntity::class, FinanceTransactionEntity::class, Mt5NotificationInboxEntity::class,
+        HabitLogEntity::class, TradeRecordEntity::class, TradeSetupEntity::class, TradingAccountMetadataEntity::class,
+        InstrumentMetadataEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class, ExerciseSetEntity::class,
+        HydrationEntryEntity::class, NutritionEntryEntity::class, FocusSessionEntity::class, CalendarEventEntity::class,
+        FinanceTransactionEntity::class, Mt5NotificationInboxEntity::class,
     ],
     version = TraderDatabase.SCHEMA_VERSION,
     exportSchema = true,
@@ -501,6 +561,8 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun habitDao(): HabitDao
     abstract fun tradeRecordDao(): TradeRecordDao
     abstract fun tradeSetupDao(): TradeSetupDao
+    abstract fun tradingAccountMetadataDao(): TradingAccountMetadataDao
+    abstract fun instrumentMetadataDao(): InstrumentMetadataDao
     abstract fun workoutDao(): WorkoutDao
     abstract fun hydrationDao(): HydrationDao
     abstract fun nutritionDao(): NutritionDao
@@ -509,7 +571,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun financeTransactionDao(): FinanceTransactionDao
     abstract fun mt5NotificationInboxDao(): Mt5NotificationInboxDao
     companion object {
-        const val SCHEMA_VERSION = 10
+        const val SCHEMA_VERSION = 11
         const val DATABASE_NAME = "trader-journal.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -595,6 +657,20 @@ abstract class TraderDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_10_11 = object : Migration(10, 11) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    "CREATE TABLE trading_account_metadata (id TEXT NOT NULL, accountAlias TEXT NOT NULL, normalizedAccountAlias TEXT NOT NULL, currencyCode TEXT, balance REAL, equity REAL, sizingCapitalBasis TEXT, riskPercent REAL, sourceLabel TEXT NOT NULL, confirmedAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))",
+                )
+                database.execSQL(
+                    "CREATE UNIQUE INDEX index_trading_account_metadata_normalizedAccountAlias ON trading_account_metadata(normalizedAccountAlias)",
+                )
+                database.execSQL(
+                    "CREATE TABLE instrument_metadata (symbol TEXT NOT NULL, contractSize REAL, tickSize REAL, tickValuePerLot REAL, tickValueCurrencyCode TEXT, lotStep REAL, minimumLot REAL, maximumLot REAL, sourceLabel TEXT NOT NULL, confirmedAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(symbol))",
+                )
+            }
+        }
+
         val MIGRATION_8_9 = object : Migration(8, 9) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL("ALTER TABLE planner_tasks ADD COLUMN generatedFromTemplateId TEXT")
@@ -611,6 +687,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10).build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11).build().also { instance = it }
     }
 }
