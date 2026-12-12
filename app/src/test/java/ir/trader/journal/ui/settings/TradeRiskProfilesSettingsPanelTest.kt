@@ -31,14 +31,14 @@ class TradeRiskProfilesSettingsPanelTest {
         compose.onNodeWithTag("risk_profile_name").performTextInput("Manual challenge")
         compose.onNodeWithTag("risk_profile_source").performTextInput("Challenge rulebook")
         compose.onNodeWithTag("risk_profile_currency").performTextInput("USD")
-        compose.onNodeWithTag("risk_profile_daily_loss").performTextInput("100")
+        compose.onNodeWithTag("risk_profile_daily_drawdown").performTextInput("۱۰۰٫۵")
         compose.onNodeWithTag("risk_profile_max_trades").performTextInput("3")
         compose.onNodeWithTag("risk_profile_save").performClick()
         compose.waitForIdle()
 
         compose.runOnIdle {
             assertNotNull(saved)
-            assertEquals(100.0, saved!!.dailyDrawdownLimit!!, 0.0)
+            assertEquals(100.5, saved!!.dailyDrawdownLimit!!, 0.0)
             assertEquals(3, saved!!.maxTradesPerDay)
             assertEquals(null, saved!!.weeklyDrawdownLimit)
             assertEquals(null, saved!!.overallDrawdownLimit)
@@ -60,7 +60,7 @@ class TradeRiskProfilesSettingsPanelTest {
 
         compose.onNodeWithTag("risk_profile_name").performTextInput("No currency")
         compose.onNodeWithTag("risk_profile_source").performTextInput("Personal plan")
-        compose.onNodeWithTag("risk_profile_daily_loss").performTextInput("100")
+        compose.onNodeWithTag("risk_profile_daily_drawdown").performTextInput("100")
         compose.onNodeWithTag("risk_profile_save").performClick()
 
         compose.onNodeWithTag("risk_profile_validation_error").assertIsDisplayed()
