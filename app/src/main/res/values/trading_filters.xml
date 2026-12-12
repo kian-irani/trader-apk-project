@@ -34,7 +34,7 @@
     <string name="trade_filter_export_included_fields">Symbol, direction, open/close time in the selected time zone, recorded entry/stop/target/exit prices, recorded volume, recorded P/L and currency, and setup name.</string>
     <string name="trade_filter_export_excluded">Excluded by default</string>
     <string name="trade_filter_export_excluded_fields">Trade IDs, account labels, broker account/order/deal tickets, free-text notes, checklist and psychology data, and all MT5 notification content.</string>
-    <string name="trade_filter_export_local_only">The file is written only to a destination you select with Android's document picker. Nothing is uploaded.</string>
+    <string name="trade_filter_export_local_only">The file is written only to a destination you select with the Android document picker. Nothing is uploaded.</string>
     <string name="trade_filter_export_save_file">Choose file location</string>
     <string name="trade_filter_save_failed">Could not save this filter. Try again.</string>
     <string name="trade_filter_export_saved">Filtered trade export saved.</string>
