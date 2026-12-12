@@ -173,6 +173,49 @@ class TradingScreenTest {
     }
 
     @Test
+    fun reviewSaveFailureStaysInSheetAndCanBeRetried() {
+        val trade = TradeRecord(
+            id = "review-retry",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            openedAtEpochMillis = 10L,
+        )
+        var attempts = 0
+        var saved: TradeRecord? = null
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = listOf(trade),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    onSaveReview = { reviewed ->
+                        attempts++
+                        if (attempts == 1) error("Simulated local write failure")
+                        saved = reviewed
+                    },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trade_review_review-retry").performScrollTo().performClick()
+        compose.onNodeWithText("ذخیره مرور").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("trade_review_save_error").assertIsDisplayed()
+        compose.onNodeWithTag("trade_review_sheet").assertIsDisplayed()
+
+        compose.onNodeWithText("ذخیره مرور").performClick()
+        compose.waitForIdle()
+        compose.runOnIdle {
+            assertEquals(2, attempts)
+            assertEquals(trade.id, saved?.id)
+        }
+        assertEquals(0, compose.onAllNodesWithTag("trade_review_sheet").fetchSemanticsNodes().size)
+    }
+
+    @Test
     fun reviewWithoutSetupsCanBeSavedWithoutTypingOrChangingTradeIdentity() {
         val trade = TradeRecord(
             id = "review-no-setup",

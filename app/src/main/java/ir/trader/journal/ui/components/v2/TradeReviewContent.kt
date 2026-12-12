@@ -13,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.testTag
 import ir.trader.journal.R
 import ir.trader.journal.domain.presentation.TradeReviewDraft
 import ir.trader.journal.ui.theme.TraderSpacing
@@ -29,6 +30,8 @@ fun TradeReviewContent(
     mistakeOptions: List<TraderChoice>,
     onSave: (TradeReviewDraft) -> Unit,
     modifier: Modifier = Modifier,
+    isSaving: Boolean = false,
+    saveError: String? = null,
 ) {
     var draft by remember(initial) { mutableStateOf(initial) }
     val scale = listOf(
@@ -111,11 +114,20 @@ fun TradeReviewContent(
             )
         }
 
+        saveError?.let { error ->
+            Text(
+                error,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.testTag("trade_review_save_error"),
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
         Button(
             onClick = { onSave(draft.sanitized()) },
+            enabled = !isSaving,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text(stringResource(R.string.v2_review_save))
+            Text(stringResource(if (isSaving) R.string.v2_review_saving else R.string.v2_review_save))
         }
     }
 }

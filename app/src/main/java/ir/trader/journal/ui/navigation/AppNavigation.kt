@@ -450,6 +450,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     primarySymbol = settings.primarySymbol,
                     isLoading = trades == null,
                     onSaveTrade = { trade -> scope.launch { container.tradeRepository.saveTrade(trade) } },
+                    onSaveReview = { trade -> container.tradeRepository.saveTrade(trade) },
                     onDeleteTrade = { id -> scope.launch { container.tradeRepository.deleteTrade(id) } },
                     onReviewNotification = { id -> scope.launch {
                         if (container.mt5NotificationInboxRepository.markReviewed(id)) {

@@ -71,6 +71,7 @@ fun TradingScreen(
     riskEvaluations: List<ir.trader.journal.domain.trading.RuleEvaluation> = emptyList(),
     loadError: String? = null,
     onRetry: (() -> Unit)? = null,
+    onSaveReview: suspend (TradeRecord) -> Unit = { onSaveTrade(it) },
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
     var reviewTarget by remember { mutableStateOf<TradeRecord?>(null) }
@@ -346,10 +347,7 @@ fun TradingScreen(
             trade = trade,
             setups = setups,
             onDismiss = { reviewTarget = null },
-            onSave = { reviewed ->
-                onSaveTrade(reviewed)
-                reviewTarget = null
-            },
+            onSave = onSaveReview,
         )
     }
 }

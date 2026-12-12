@@ -9,6 +9,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -21,6 +26,8 @@ import ir.trader.journal.domain.presentation.TradeReviewDraft
 import ir.trader.journal.ui.components.v2.TradeReviewContent
 import ir.trader.journal.ui.components.v2.TraderChoice
 import ir.trader.journal.ui.theme.TraderSpacing
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -28,8 +35,12 @@ internal fun TradeReviewSheet(
     trade: TradeRecord,
     setups: List<TradeSetup>,
     onDismiss: () -> Unit,
-    onSave: (TradeRecord) -> Unit,
+    onSave: suspend (TradeRecord) -> Unit,
 ) {
+    val coroutineScope = rememberCoroutineScope()
+    var isSaving by remember(trade.id) { mutableStateOf(false) }
+    var saveError by remember(trade.id) { mutableStateOf<String?>(null) }
+    val saveFailedMessage = stringResource(R.string.v2_review_save_failed)
     val selectableSetups = setups.filter { !it.isArchived || it.id == trade.setupId }
     val setupChoices = selectableSetups.map { TraderChoice(it.id, it.name) }
     val mistakeChoices = TradeMistakeTag.entries.map { tag ->
@@ -62,8 +73,25 @@ internal fun TradeReviewSheet(
                     } else {
                         reviewed
                     }
-                    onSave(withSetupSnapshot)
+                    if (!isSaving) {
+                        coroutineScope.launch {
+                            isSaving = true
+                            saveError = null
+                            try {
+                                onSave(withSetupSnapshot)
+                                onDismiss()
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (_: Exception) {
+                                saveError = saveFailedMessage
+                            } finally {
+                                isSaving = false
+                            }
+                        }
+                    }
                 },
+                isSaving = isSaving,
+                saveError = saveError,
                 modifier = Modifier.testTag("trade_review_sheet_content").padding(bottom = TraderSpacing.xl),
             )
         }
