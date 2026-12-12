@@ -56,9 +56,50 @@ data class PlannerTemplate(
     }
 }
 
+/** A local-time window; duration may cross midnight and daysMask uses Monday=bit 0. */
+data class PlannerTimeWindow(
+    val id: String,
+    val label: String,
+    val daysMask: Int,
+    val startMinuteOfDay: Int,
+    val durationMinutes: Int,
+) {
+    init {
+        require(id.isNotBlank() && label.isNotBlank())
+        require(daysMask in 1..127)
+        require(startMinuteOfDay in 0..1439 && durationMinutes in 1..1440)
+    }
+}
+
+/** Typed local routine constraints used only for preview; they never mutate existing activities. */
+data class PlannerRoutineConstraints(
+    val timezoneId: String,
+    val wakeTimeLocal: String,
+    val sleepTimeLocal: String,
+    val trainingDaysMask: Int,
+    val tradingWindows: List<PlannerTimeWindow> = emptyList(),
+) {
+    init {
+        require(runCatching { java.time.ZoneId.of(timezoneId) }.isSuccess)
+        require(wakeTimeLocal.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")))
+        require(sleepTimeLocal.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")))
+        require(trainingDaysMask in 0..127)
+        require(tradingWindows.map { it.id }.distinct().size == tradingWindows.size)
+        require(tradingWindows.size <= 8)
+    }
+}
+
+enum class PlannerGenerationConflictReason {
+    EXISTING_ACTIVITY,
+    OUTSIDE_AWAKE_WINDOW,
+    NON_TRAINING_DAY,
+    OUTSIDE_TRADING_WINDOW,
+}
+
 data class PlannerGenerationConflict(
     val proposed: PlannerTask,
     val existing: PlannerTask,
+    val reason: PlannerGenerationConflictReason = PlannerGenerationConflictReason.EXISTING_ACTIVITY,
 )
 
 data class PlannerGenerationPreview(
@@ -71,6 +112,9 @@ data class PlannerGenerationPreview(
     val replacedTaskIds: List<String>,
     val protectedTaskIds: List<String>,
     val conflicts: List<PlannerGenerationConflict>,
+    val remindersToCreateCount: Int = 0,
+    val remindersToUpdateCount: Int = 0,
+    val remindersToCancelCount: Int = 0,
 ) {
     val canApply: Boolean get() = tasksToUpsert.isNotEmpty() || taskIdsToDelete.isNotEmpty()
     val createCount: Int get() = tasksToUpsert.size - replacedTaskIds.size
