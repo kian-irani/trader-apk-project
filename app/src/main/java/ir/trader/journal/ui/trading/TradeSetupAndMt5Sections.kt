@@ -1,0 +1,280 @@
+package ir.trader.journal.ui.trading
+
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import ir.trader.journal.domain.model.SavedTradeFilter
+import ir.trader.journal.domain.model.TradeFilterCriteria
+import ir.trader.journal.domain.trading.TradeExportFormat
+import ir.trader.journal.domain.trading.TradeExportFormatter
+import ir.trader.journal.domain.trading.TradeFilterEngine
+import ir.trader.journal.domain.sessions.MarketSessionClock
+import ir.trader.journal.ui.planner.JalaliDatePickerDialog
+import ir.trader.journal.ui.util.DateFormatter
+import java.nio.charset.StandardCharsets
+import java.time.LocalDate
+import java.time.ZoneOffset
+import java.time.ZoneId
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.IOException
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.ui.components.TraderStateHost
+import ir.trader.journal.ui.components.TraderScreenState
+import ir.trader.journal.ui.components.TraderSectionHeader
+import ir.trader.journal.ui.components.TraderEmptyState
+import ir.trader.journal.domain.trading.Mt5CaptureWarning
+import ir.trader.journal.domain.trading.Mt5EventKind
+import ir.trader.journal.domain.trading.Mt5JournalChangePreview
+import ir.trader.journal.domain.trading.Mt5JournalChangePreviewBuilder
+import ir.trader.journal.domain.trading.Mt5NotificationEvent
+import ir.trader.journal.domain.trading.Mt5PendingNotification
+import ir.trader.journal.domain.trading.Mt5TradeSide
+import ir.trader.journal.domain.trading.filterMt5CloseCandidates
+import ir.trader.journal.domain.model.TradeDirection
+import ir.trader.journal.domain.model.TradeMistakeTag
+import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.model.TradeSetup
+import ir.trader.journal.domain.model.TradeSetupRule
+import ir.trader.journal.domain.calendar.PersianDigits
+import ir.trader.journal.domain.trading.TradeChecklist
+import ir.trader.journal.domain.trading.TradeNotesCodec
+import ir.trader.journal.domain.trading.TradeRiskCalculator
+import ir.trader.journal.domain.trading.TradeAnalytics
+import ir.trader.journal.domain.trading.TradeSetupAnalytics
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.delay
+import java.time.Instant
+import java.util.Currency
+import java.util.Locale
+import ir.trader.journal.domain.presentation.PnlTone
+import ir.trader.journal.domain.presentation.TraderPresentation
+import ir.trader.journal.domain.trading.TradeSetupSummary
+import ir.trader.journal.ui.components.v2.TraderPnlText
+import ir.trader.journal.ui.components.v2.TraderStatTile
+import ir.trader.journal.ui.trading.formatTradePrice
+import ir.trader.journal.ui.trading.formatTradeRatio
+import ir.trader.journal.ui.trading.formatTradePercent
+
+
+@Composable
+internal fun TradeSetupsSection(
+    activeSetups: List<TradeSetup>,
+    setupSummaries: List<TradeSetupSummary>,
+    onAdd: () -> Unit,
+    onEdit: (TradeSetup) -> Unit,
+    onArchive: (TradeSetup) -> Unit,
+) {
+    Card {
+        Column(
+            Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+            verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+        ) {
+            Text(stringResource(R.string.trade_setups_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.trade_setups_description), style = MaterialTheme.typography.bodySmall)
+            Button(onClick = onAdd, modifier = Modifier.fillMaxWidth().testTag("trade_setup_add")) {
+                Text(stringResource(R.string.trade_setup_add))
+            }
+            if (activeSetups.isEmpty()) {
+                Text(stringResource(R.string.trade_setups_empty), style = MaterialTheme.typography.bodySmall)
+            } else {
+                activeSetups.forEach { setup ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(setup.name, style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                stringResource(R.string.trade_setup_rule_count, setup.rules.size),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        TextButton(onClick = { onEdit(setup) }, modifier = Modifier.testTag("trade_setup_edit_${setup.id}")) {
+                            Text(stringResource(R.string.trade_setup_edit))
+                        }
+                        TextButton(onClick = { onArchive(setup) }, modifier = Modifier.testTag("trade_setup_archive_${setup.id}")) {
+                            Text(stringResource(R.string.trade_setup_archive))
+                        }
+                    }
+                }
+            }
+            val measuredSummaries = setupSummaries.filter {
+                it.closedTradeCount > 0 || it.incompleteChecklistTradeCount > 0
+            }
+            if (measuredSummaries.isNotEmpty()) {
+                Text(stringResource(R.string.trade_setup_performance_title), style = MaterialTheme.typography.titleSmall)
+                measuredSummaries.forEach { summary ->
+                    Column(Modifier.fillMaxWidth().testTag("trade_setup_summary_${summary.setupId}")) {
+                        Text(summary.setupName, style = MaterialTheme.typography.labelLarge)
+                        Text(
+                            stringResource(
+                                R.string.trade_setup_performance,
+                                summary.closedTradeCount,
+                                summary.scoredTradeCount,
+                                summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—",
+                                summary.averageRealizedR?.let { TraderPresentation.formatSigned(it, suffix = "R") } ?: "—",
+                                summary.incompleteChecklistTradeCount,
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                Text(
+                    stringResource(R.string.trade_setup_performance_disclaimer),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun Mt5InboxSection(
+    pendingNotifications: List<Mt5PendingNotification>,
+    recentReviewedNotifications: List<Mt5PendingNotification>,
+    captureWarning: Mt5CaptureWarning?,
+    onDismissWarning: () -> Unit,
+    onEdit: (Mt5PendingNotification) -> Unit,
+    onImportOpen: (Mt5PendingNotification) -> Unit,
+    onImportClose: (Mt5PendingNotification) -> Unit,
+    onReview: (String) -> Unit,
+    onDiscard: (String) -> Unit,
+    onClearReviewedHistory: () -> Unit,
+) {
+    Card {
+        Column(
+            Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+            verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+        ) {
+            Text("اعلان‌های معاملاتی MT5", style = MaterialTheme.typography.titleMedium)
+            Text(
+                "رویدادهای دریافت‌شده تا زمان تأیید شما در این صف می‌مانند؛ هیچ موردی خودکار به معامله نهایی تبدیل نمی‌شود.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            captureWarning?.let { warning ->
+                Text(
+                    text = stringResource(
+                        id = when (warning) {
+                            Mt5CaptureWarning.QUEUE_FULL -> R.string.mt5_capture_warning_queue_full
+                            Mt5CaptureWarning.STORAGE_ERROR -> R.string.mt5_capture_warning_storage_error
+                        },
+                    ),
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.testTag("mt5_capture_warning"),
+                )
+                TextButton(onClick = onDismissWarning, modifier = Modifier.testTag("mt5_capture_warning_dismiss")) {
+                    Text(stringResource(R.string.mt5_capture_warning_dismiss))
+                }
+            }
+            Text("در انتظار بررسی: ${pendingNotifications.size}")
+            if (pendingNotifications.isEmpty()) {
+                TraderEmptyState(
+                    "اعلان معاملاتی جدیدی در صف نیست.",
+                    "اعلان‌های پشتیبانی‌شده فقط پس از رضایت و دسترسی Android دریافت می‌شوند و تا تأیید شما معامله‌ای ساخته نمی‌شود.",
+                    Modifier.testTag("mt5_inbox_empty"),
+                )
+            }
+            pendingNotifications.forEach { event ->
+                Card {
+                    Column(
+                        Modifier.fillMaxWidth().padding(TraderSpacing.md),
+                        verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
+                    ) {
+                        Text(
+                            "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • ${event.eventKind.name}",
+                            style = MaterialTheme.typography.titleSmall,
+                        )
+                        Text("حجم: ${formatTradePrice(event.volume)}  |  قیمت: ${event.price?.let(::formatTradePrice) ?: "—"}")
+                        Text("SL: ${event.stopLoss?.let(::formatTradePrice) ?: "—"}  |  TP: ${event.takeProfit?.let(::formatTradePrice) ?: "—"}")
+                        event.profit?.let { Text("سود/زیان اعلان: ${formatTradePrice(it)} ${event.profitCurrency.orEmpty()}") }
+                        Text("Ticket: ${event.referenceTicket}", style = MaterialTheme.typography.bodySmall)
+                        Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                            TextButton(onClick = { onEdit(event) }) { Text("اصلاح اطلاعات") }
+                            if (event.eventKind == Mt5EventKind.DEAL) {
+                                TextButton(onClick = { onImportOpen(event) }) { Text("ثبت معامله باز") }
+                                TextButton(onClick = { onImportClose(event) }) { Text("ثبت خروج") }
+                            }
+                            TextButton(onClick = { onReview(event.id) }) { Text("بررسی شد") }
+                            TextButton(onClick = { onDiscard(event.id) }) { Text("حذف") }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (recentReviewedNotifications.isNotEmpty()) {
+        Card {
+            Column(
+                Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                ) {
+                    Text("تاریخچه اعلان‌های بررسی‌شده", style = MaterialTheme.typography.titleMedium)
+                    TextButton(
+                        onClick = onClearReviewedHistory,
+                        modifier = Modifier.testTag("mt5_clear_reviewed_history"),
+                    ) { Text("پاک‌سازی تاریخچه") }
+                }
+                recentReviewedNotifications.forEach { event ->
+                    Text(
+                        "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • Ticket ${event.referenceTicket} • ${event.eventKind.name}",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+        }
+    }
+}
