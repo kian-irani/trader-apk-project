@@ -107,7 +107,7 @@ class OnboardingSettingsScreenTest {
         composeRule.runOnIdle { assertFalse(reset) }
 
         composeRule.onNodeWithTag("settings_reset_preferences").performScrollTo().performClick()
-        composeRule.onNodeWithText("بازنشانی تنظیمات").performClick()
+        composeRule.onNodeWithTag("settings_reset_confirm").performClick()
         composeRule.runOnIdle { assertTrue(reset) }
     }
 
