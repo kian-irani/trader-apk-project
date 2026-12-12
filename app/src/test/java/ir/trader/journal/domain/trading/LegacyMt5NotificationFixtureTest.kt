@@ -9,8 +9,8 @@ import org.junit.Test
  * Identity-free fixtures derived from the legacy grammar and the eight visible phone examples.
  * All account/ticket identifiers, prices, symbols and timestamps are synthetic.
  *
- * This suite records the current Native parser boundary; unsupported legacy events must remain
- * unimported until a dedicated parser/model task adds complete structured-field assertions.
+ * This suite records the current Native parser boundary. Position Modified is parsed as a typed
+ * domain event, but Room v8 capture rejects it until its before/after values can be persisted.
  */
 class LegacyMt5NotificationFixtureTest {
     private data class Expected(
@@ -26,6 +26,10 @@ class LegacyMt5NotificationFixtureTest {
         val currency: String? = null,
         val orderOperation: Mt5OrderOperation? = null,
         val orderType: Mt5OrderType? = null,
+        val previousStopLoss: Mt5LevelChange = Mt5LevelChange.Unspecified,
+        val updatedStopLoss: Mt5LevelChange = Mt5LevelChange.Unspecified,
+        val previousTakeProfit: Mt5LevelChange = Mt5LevelChange.Unspecified,
+        val updatedTakeProfit: Mt5LevelChange = Mt5LevelChange.Unspecified,
     )
 
     private data class Fixture(
@@ -73,9 +77,19 @@ class LegacyMt5NotificationFixtureTest {
             screenshotExample = 4),
         fixture("visual position SL modification", "position-modified-sl",
             "position sell 0.02 BTCUSD modified: sl: 43877.70, tp: 40822.16 -> sl: 43560.57, tp: 40822.16",
+            Expected(Mt5EventKind.POSITION_MODIFIED, "", Mt5TradeSide.SELL, 0.02, "BTCUSD", null,
+                previousStopLoss = Mt5LevelChange.Set(43877.70),
+                updatedStopLoss = Mt5LevelChange.Set(43560.57),
+                previousTakeProfit = Mt5LevelChange.Set(40822.16),
+                updatedTakeProfit = Mt5LevelChange.Set(40822.16)),
             screenshotExample = 5),
         fixture("visual position TP modification", "position-modified-tp",
             "position sell 0.02 BTCUSD modified: sl: 43560.57, tp: 40822.16 -> sl: 43560.57, tp: 42673.48",
+            Expected(Mt5EventKind.POSITION_MODIFIED, "", Mt5TradeSide.SELL, 0.02, "BTCUSD", null,
+                previousStopLoss = Mt5LevelChange.Set(43560.57),
+                updatedStopLoss = Mt5LevelChange.Set(43560.57),
+                previousTakeProfit = Mt5LevelChange.Set(40822.16),
+                updatedTakeProfit = Mt5LevelChange.Set(42673.48)),
             screenshotExample = 6),
         fixture("visual pending sell limit added", "added-sell-limit",
             "added order #900003 sell limit 0.02 BTCUSD at 43042.03 sl: 43984.83 tp: 41477.83",
@@ -163,15 +177,33 @@ class LegacyMt5NotificationFixtureTest {
             Expected(Mt5EventKind.DEAL, "910012", Mt5TradeSide.SELL, 0.10, "XAUUSD", 2650.50,
                 profit = 0.00, currency = "USD")),
 
-        // Position modification and explicit removal remain unsupported; zero is never absence.
+        // Position modifications retain before/after values; explicit zero means Remove.
         fixture("position changes both limits", "position-modified-both",
-            "position buy 0.10 XAUUSD modified: sl: 2640.00, tp: 2670.00 -> sl: 2645.00, tp: 2680.00"),
+            "position buy 0.10 XAUUSD modified: sl: 2640.00, tp: 2670.00 -> sl: 2645.00, tp: 2680.00",
+            Expected(Mt5EventKind.POSITION_MODIFIED, "", Mt5TradeSide.BUY, 0.10, "XAUUSD", null,
+                previousStopLoss = Mt5LevelChange.Set(2640.00),
+                updatedStopLoss = Mt5LevelChange.Set(2645.00),
+                previousTakeProfit = Mt5LevelChange.Set(2670.00),
+                updatedTakeProfit = Mt5LevelChange.Set(2680.00))),
         fixture("position removes stop loss", "position-remove-sl-zero",
-            "position buy 0.10 XAUUSD modified: sl: 2640.00, tp: 2670.00 -> sl: 0.00, tp: 2670.00"),
+            "position buy 0.10 XAUUSD modified: sl: 2640.00, tp: 2670.00 -> sl: 0.00, tp: 2670.00",
+            Expected(Mt5EventKind.POSITION_MODIFIED, "", Mt5TradeSide.BUY, 0.10, "XAUUSD", null,
+                previousStopLoss = Mt5LevelChange.Set(2640.00),
+                updatedStopLoss = Mt5LevelChange.Removed,
+                previousTakeProfit = Mt5LevelChange.Set(2670.00),
+                updatedTakeProfit = Mt5LevelChange.Set(2670.00))),
         fixture("position removes take profit", "position-remove-tp-zero",
-            "position buy 0.10 XAUUSD modified: sl: 2640.00, tp: 2670.00 -> sl: 2640.00, tp: 0.00"),
+            "position buy 0.10 XAUUSD modified: sl: 2640.00, tp: 2670.00 -> sl: 2640.00, tp: 0.00",
+            Expected(Mt5EventKind.POSITION_MODIFIED, "", Mt5TradeSide.BUY, 0.10, "XAUUSD", null,
+                previousStopLoss = Mt5LevelChange.Set(2640.00),
+                updatedStopLoss = Mt5LevelChange.Set(2640.00),
+                previousTakeProfit = Mt5LevelChange.Set(2670.00),
+                updatedTakeProfit = Mt5LevelChange.Removed)),
         fixture("position preserves omitted stop loss", "position-omitted-sl",
-            "position buy 0.10 XAUUSD modified: tp: 2670.00 -> tp: 2680.00"),
+            "position buy 0.10 XAUUSD modified: tp: 2670.00 -> tp: 2680.00",
+            Expected(Mt5EventKind.POSITION_MODIFIED, "", Mt5TradeSide.BUY, 0.10, "XAUUSD", null,
+                previousTakeProfit = Mt5LevelChange.Set(2670.00),
+                updatedTakeProfit = Mt5LevelChange.Set(2680.00))),
 
         // Malformed, ambiguous or locale-specific messages must not be partially imported.
         Fixture("missing account header", "malformed-header",
@@ -252,18 +284,14 @@ class LegacyMt5NotificationFixtureTest {
                 "added-market-sell",
                 "deal-entry",
                 "deal-exit-negative-profit",
+                "position-modified-sl",
+                "position-modified-tp",
                 "added-sell-limit",
                 "canceled-sell-limit",
             ),
             screenshotFixtures.filter { it.expected != null }.map { it.grammar }.toSet(),
         )
-        assertEquals(
-            setOf(
-                "position-modified-sl",
-                "position-modified-tp",
-            ),
-            screenshotFixtures.filter { it.expected == null }.map { it.grammar }.toSet(),
-        )
+        assertEquals(0, screenshotFixtures.count { it.expected == null })
     }
 
     @Test
@@ -297,6 +325,10 @@ class LegacyMt5NotificationFixtureTest {
                 assertEquals(fixture.name, expected.takeProfit, parsed.takeProfit)
                 assertEquals(fixture.name, expected.profit, parsed.profit)
                 assertEquals(fixture.name, expected.currency, parsed.profitCurrency)
+                assertEquals(fixture.name, expected.previousStopLoss, parsed.previousStopLoss)
+                assertEquals(fixture.name, expected.updatedStopLoss, parsed.updatedStopLoss)
+                assertEquals(fixture.name, expected.previousTakeProfit, parsed.previousTakeProfit)
+                assertEquals(fixture.name, expected.updatedTakeProfit, parsed.updatedTakeProfit)
                 assertEquals(postedAt, parsed.postedAtEpochMillis)
             }
         }

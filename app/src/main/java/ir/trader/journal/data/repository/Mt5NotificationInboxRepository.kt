@@ -2,6 +2,7 @@ package ir.trader.journal.data.repository
 
 import ir.trader.journal.data.local.Mt5NotificationInboxDao
 import ir.trader.journal.data.local.Mt5NotificationInboxEntity
+import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5NotificationCaptureOutcome
 import ir.trader.journal.domain.trading.Mt5PendingNotification
@@ -17,6 +18,10 @@ class Mt5NotificationInboxRepository(
         event: Mt5NotificationEvent,
         capturedAtEpochMillis: Long,
     ): Mt5NotificationCaptureOutcome {
+        // Room v8 cannot preserve Position Modified before/after states; reject lossy rows.
+        if (event.eventKind !in setOf(Mt5EventKind.ORDER, Mt5EventKind.DEAL)) {
+            return Mt5NotificationCaptureOutcome.REJECTED
+        }
         if (deduplicationKey.isBlank() || capturedAtEpochMillis <= 0L) {
             return Mt5NotificationCaptureOutcome.REJECTED
         }
@@ -98,6 +103,7 @@ class Mt5NotificationInboxRepository(
     suspend fun clearReviewedHistory() = dao.clearReviewed()
 
     private fun Mt5NotificationEvent.isValidForReview(): Boolean {
+        if (eventKind !in setOf(Mt5EventKind.ORDER, Mt5EventKind.DEAL)) return false
         if (!accountTicket.matches(Regex("[0-9]{1,32}"))) return false
         if (!referenceTicket.matches(Regex("[0-9]{1,32}"))) return false
         if (!symbol.matches(Regex("[A-Za-z0-9._-]{1,16}"))) return false
