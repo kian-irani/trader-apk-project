@@ -43,6 +43,8 @@ class OnboardingSettingsScreenTest {
         }
 
         composeRule.onNodeWithText("به ژورنال تریدر خوش آمدید").fetchSemanticsNode()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
         composeRule.runOnIdle {
             assertNotNull(completed)
@@ -60,7 +62,9 @@ class OnboardingSettingsScreenTest {
             TraderJournalTheme { OnboardingScreen(initial = AppSettings()) { completed = it } }
         }
 
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_module_planner").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
         composeRule.runOnIdle {
             assertNotNull(completed)
@@ -79,7 +83,7 @@ class OnboardingSettingsScreenTest {
 
         composeRule.onNodeWithTag("onboarding_timezone").performTextClearance()
         composeRule.onNodeWithTag("onboarding_timezone").performTextInput("Not/AZone")
-        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithText("منطقه زمانی معتبر نیست.").fetchSemanticsNode()
         composeRule.runOnIdle { assertFalse(completed?.hasCompletedOnboarding == true) }
     }
@@ -109,6 +113,8 @@ class OnboardingSettingsScreenTest {
             TraderJournalTheme { OnboardingScreen(initial = AppSettings()) {} }
         }
 
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_permissions_toggle").performScrollTo().performClick()
         composeRule.onNodeWithText("مرکز دسترسی‌ها").fetchSemanticsNode()
         composeRule.onNodeWithText("آلارم دقیق یادآورها").fetchSemanticsNode()
@@ -116,6 +122,47 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithText("آلارم دقیق یادآورها").fetchSemanticsNode()
         composeRule.onNodeWithTag("onboarding_permissions_back").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_save").fetchSemanticsNode()
+    }
+
+
+    @Test
+    fun onboardingWizardPersistsRoutineAndSupportsBackNavigation() {
+        var completed: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme { OnboardingScreen(initial = AppSettings()) { completed = it } }
+        }
+
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_wake_time").performTextClearance()
+        composeRule.onNodeWithTag("onboarding_wake_time").performTextInput("06:45")
+        composeRule.onNodeWithTag("onboarding_sleep_time").performTextClearance()
+        composeRule.onNodeWithTag("onboarding_sleep_time").performTextInput("23:15")
+        composeRule.onNodeWithTag("onboarding_training_day_1").performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_back").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+
+        composeRule.runOnIdle {
+            assertEquals("06:45", completed?.wakeTimeLocal)
+            assertEquals("23:15", completed?.sleepTimeLocal)
+            assertTrue((completed?.trainingDaysMask ?: 0) and 1 != 0)
+        }
+    }
+
+    @Test
+    fun onboardingRejectsMalformedRoutineTimeWithoutCompleting() {
+        var completed: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme { OnboardingScreen(initial = AppSettings()) { completed = it } }
+        }
+
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_wake_time").performTextClearance()
+        composeRule.onNodeWithTag("onboarding_wake_time").performTextInput("25:70")
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithText("ساعت بیداری باید با قالب HH:mm وارد شود.").fetchSemanticsNode()
+        composeRule.runOnIdle { assertFalse(completed?.hasCompletedOnboarding == true) }
     }
 
     @Test
