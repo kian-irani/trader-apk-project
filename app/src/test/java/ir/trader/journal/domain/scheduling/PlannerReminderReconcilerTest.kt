@@ -117,6 +117,25 @@ class PlannerReminderReconcilerTest {
         assertEquals(1_806_197_400_000L, reminder.oneTimeAtEpochMillis)
     }
 
+    @Test
+    fun ambiguousLocalTimeUsesTheZoneRulesEarlierOffsetDeterministically() {
+        val berlin = ZoneId.of("Europe/Berlin")
+        val date = LocalDate.of(2027, 10, 31)
+        val task = generatedTask("dst-overlap", date, 2 * 60 + 30)
+        val result = PlannerReminderReconciler.reconcile(
+            emptyList(),
+            listOf(task),
+            emptyList(),
+            berlin,
+            date.minusDays(1).atStartOfDay(berlin).toInstant().toEpochMilli(),
+        )
+
+        val reminder = result.reminders.single()
+        assertEquals(2, reminder.hour)
+        assertEquals(30, reminder.minute)
+        assertEquals(1_824_942_600_000L, reminder.oneTimeAtEpochMillis)
+    }
+
     private fun generatedTask(id: String, date: LocalDate, start: Int) = PlannerTask(
         id = id,
         title = "Generated $id",
