@@ -299,7 +299,6 @@ fun PlannerScreen(
             },
         ) {
             dayTasks.forEach { task ->
-            dayTasks.forEach { task ->
                 val status = statuses.firstOrNull { it.taskId == task.id && it.dateEpochDay == selectedDate.toEpochDay() }
                 PlannerTaskCard(
                     task = task,
