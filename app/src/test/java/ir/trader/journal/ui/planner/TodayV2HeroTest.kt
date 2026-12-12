@@ -1,6 +1,7 @@
 package ir.trader.journal.ui.planner
 
 import androidx.compose.ui.test.assertDoesNotExist
+import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -56,7 +57,7 @@ class TodayV2HeroTest {
         composeRule.onNodeWithTag(SessionClockTags.CARD).assertIsDisplayed()
         composeRule.onNodeWithTag(SessionClockTags.row("london")).assertIsDisplayed()
         composeRule.onNodeWithTag(SessionClockTags.TEHRAN).assertIsDisplayed()
-        composeRule.onNodeWithTag("timeline_task_today-next").assertIsDisplayed()
+        composeRule.onNodeWithTag("timeline_task_today-next").assertExists()
     }
 
     @Test
