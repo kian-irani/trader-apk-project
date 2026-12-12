@@ -342,28 +342,6 @@ class PlannerScreensTest {
     }
 
     @Test
-    fun plannerWeekNavigationUsesV2ChoiceChipsAndKeepsWeekCallbacks() {
-        var selected: LocalDate? = null
-        composeRule.setContent {
-            TraderJournalTheme {
-                PlannerScreen(
-                    tasks = emptyList(),
-                    statuses = emptyList(),
-                    selectedDate = date,
-                    localeTag = "fa-IR",
-                    onDateChange = { selected = it },
-                    onSaveTask = {},
-                    onDeleteTask = {},
-                )
-            }
-        }
-
-        composeRule.onNodeWithTag("planner_week_navigation").assertIsDisplayed()
-        composeRule.onNodeWithText("هفته بعد").performScrollTo().performClick()
-        composeRule.runOnIdle { assertEquals(date.plusWeeks(1), selected) }
-    }
-
-    @Test
     fun plannerWeekSelectorChangesSelectedDate() {
         var selected: LocalDate? = null
         composeRule.setContent {

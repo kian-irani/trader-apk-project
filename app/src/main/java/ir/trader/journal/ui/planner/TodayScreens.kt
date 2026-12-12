@@ -19,13 +19,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.components.TraderEmptyState
-import ir.trader.journal.ui.components.TraderLoadingState
 import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.util.DateFormatter
-import ir.trader.journal.ui.components.v2.TraderHeroCard
-import ir.trader.journal.ui.components.v2.TraderStatTile
-import ir.trader.journal.ui.components.v2.traderEnter
+import ir.trader.journal.ui.dashboard.DailyProgressRing
 import ir.trader.journal.ui.dashboard.DailyTimeline
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
@@ -72,7 +69,17 @@ fun TodayScreen(
         ir.trader.journal.ui.trading.TradeRiskBanner(riskEvaluations)
         if (plannerEnabled) {
             if (isLoading) {
-                TraderLoadingState("در حال بارگذاری اطلاعات روز…", testTag = "today_loading")
+                Column(
+                    modifier = Modifier.fillMaxWidth().testTag("today_loading").semantics(mergeDescendants = true) {
+                        contentDescription = "در حال بارگذاری اطلاعات روز"
+                    },
+                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                ) {
+                    Text("در حال بارگذاری اطلاعات روز…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    TraderSkeletonBlock(height = 28.dp)
+                    TraderSkeletonBlock(height = 72.dp)
+                    TraderSkeletonBlock(height = 52.dp)
+                }
             } else if (dayTasks.isEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     TraderEmptyState(
@@ -88,24 +95,22 @@ fun TodayScreen(
                     }
                 }
             } else {
-                TraderHeroCard(
-                    title = "پیشرفت امروز",
-                    headline = "${summary.completed} از ${summary.total} فعالیت انجام شده",
-                    progressPercent = summary.progressPercent,
-                    supporting = "شروع‌شده: ${summary.started}  •  ردشده: ${summary.skipped}",
-                    modifier = Modifier.testTag("today_progress"),
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    TraderStatTile(
-                        label = "انجام‌شده",
-                        value = summary.completed.toString(),
-                        modifier = Modifier.weight(1f),
-                    )
-                    TraderStatTile(
-                        label = "کل فعالیت‌ها",
-                        value = summary.total.toString(),
-                        modifier = Modifier.weight(1f),
-                    )
+                Card {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                        horizontalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        DailyProgressRing(progressPercent = summary.progressPercent)
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                        ) {
+                            Text("پیشرفت امروز", style = MaterialTheme.typography.titleMedium)
+                            Text("${summary.completed} از ${summary.total} فعالیت انجام شده")
+                            Text("شروع‌شده: ${summary.started}  •  ردشده: ${summary.skipped}", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
                 }
                 Card {
                     Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
@@ -145,7 +150,6 @@ fun TodayScreen(
                     title = lifeEntryLabel,
                     description = "خواب، عادت‌ها و برنامه‌های شخصی",
                     testTag = "today_open_life",
-                    entranceIndex = 0,
                     onClick = onOpenLife,
                 )
             }
@@ -154,7 +158,6 @@ fun TodayScreen(
                     title = wellnessEntryLabel,
                     description = "تمرین، آب، تغذیه و تمرکز روزانه",
                     testTag = "today_open_wellness",
-                    entranceIndex = 1,
                     onClick = onOpenWellness,
                 )
             }
@@ -163,7 +166,6 @@ fun TodayScreen(
                     title = "رویدادها، درآمد و هزینه",
                     description = "مدیریت اتفاق‌ها و جریان مالی زندگی",
                     testTag = "today_open_personal",
-                    entranceIndex = 2,
                     onClick = onOpenPersonal,
                 )
             }
@@ -177,12 +179,11 @@ private fun TodayEntryCard(
     title: String,
     description: String,
     testTag: String,
-    entranceIndex: Int = 0,
     onClick: () -> Unit,
 ) {
     Card(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp).traderEnter(entranceIndex).testTag(testTag),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp).testTag(testTag),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = TraderSpacing.lg, vertical = TraderSpacing.md),

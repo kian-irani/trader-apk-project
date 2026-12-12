@@ -60,6 +60,16 @@
 - Motion کوتاه، هدفمند و قابل کاهش؛ از حرکت تزئینی دائمی پرهیز شود.
 
 ## Components و Screen states
+### Components v2 — foundation
+
+پیاده‌سازی پایه در `app/src/main/java/ir/trader/journal/ui/components/v2/` قرار دارد و منطق مستقل از UI در `domain/presentation/TraderPresentation.kt` است.
+
+- `TraderHeroCard`، `TraderStatTile` و `TraderPnlText` برای هدر روز و سنجه‌های مالی؛ `TraderSparkline` فقط داده‌های ثبت‌شده را رسم می‌کند و با کمتر از دو نقطه پیام خالی نشان می‌دهد.
+- `TraderStepper`، `TraderChoiceChips` و `TradeReviewContent` ورودی‌های انتخابی و بدون تایپ را فراهم می‌کنند.
+- `TraderSkeletonBlock` و `Modifier.traderEnter(index)` برای loading و ورود کوتاه لیست‌ها؛ `rememberReducedMotion()` حرکت را با تنظیم سیستم کاهش می‌دهد.
+- `traderSemanticColors()` نقش‌های سود/ضرر/هشدار/خنثی را از palette روشن و تیره می‌گیرد. کنتراست WCAG AA و قواعد pure-domain در تست JVM پوشش داده شده‌اند.
+- این ادغام، **foundation** است؛ اتصال صفحه‌های Today، Trading/Reports، مرور معامله، Settings و Welcome/Modules در گروه‌های مستقل UI-V2.2 تا UI-V2.6 در `PLAN.md` انجام می‌شود. وجود component به معنی تکمیل screen integration یا Device QA نیست.
+
 
 کامپوننت‌های مشترک باید قرارداد روشن برای padding، semantics، enabled/disabled، loading و error داشته باشند. صفحه‌های اصلی باید حالت‌های زیر را پوشش دهند:
 - Normal و selected
