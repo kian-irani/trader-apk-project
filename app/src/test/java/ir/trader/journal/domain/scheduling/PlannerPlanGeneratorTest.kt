@@ -105,7 +105,7 @@ class PlannerPlanGeneratorTest {
         val preview = PlannerPlanGenerator.preview(
             template = template,
             existingTasks = listOf(replaceable, edited, completed, oldSlot),
-            statuses = listOf(DailyTaskStatus("completed", date3.toEpochDay(), DailyTaskState.DONE)),
+            statuses = listOf(DailyTaskStatus(completedId, date3.toEpochDay(), DailyTaskState.DONE)),
             startDate = date1,
             dayCount = 3,
             today = today,
