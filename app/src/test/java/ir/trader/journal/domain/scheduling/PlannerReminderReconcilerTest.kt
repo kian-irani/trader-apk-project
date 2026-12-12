@@ -45,14 +45,19 @@ class PlannerReminderReconcilerTest {
 
     @Test
     fun userEditedDisabledAndSnoozedRemindersAreProtected() {
-        val task = generatedTask("task-3", LocalDate.of(2026, 12, 13), 9 * 60)
-        val generated = PlannerReminderReconciler.reconcile(emptyList(), listOf(task), emptyList(), zone, now).reminders.single()
-        val edited = generated.copy(title = "My custom reminder")
-        val disabled = generated.copy(isEnabled = false)
-        val snoozed = generated.copy(snoozedUntilEpochMillis = now + 600_000L)
+        val date = LocalDate.of(2026, 12, 13)
+        val tasks = listOf(
+            generatedTask("task-3a", date, 9 * 60),
+            generatedTask("task-3b", date, 10 * 60),
+            generatedTask("task-3c", date, 11 * 60),
+        )
+        val generated = PlannerReminderReconciler.reconcile(emptyList(), tasks, emptyList(), zone, now).reminders
+        val edited = generated[0].copy(title = "My custom reminder")
+        val disabled = generated[1].copy(isEnabled = false)
+        val snoozed = generated[2].copy(snoozedUntilEpochMillis = now + 600_000L)
         val result = PlannerReminderReconciler.reconcile(
             listOf(edited, disabled, snoozed),
-            listOf(task),
+            tasks,
             emptyList(),
             zone,
             now,
@@ -109,7 +114,7 @@ class PlannerReminderReconcilerTest {
         val reminder = result.reminders.single()
         assertEquals(3, reminder.hour)
         assertEquals(30, reminder.minute)
-        assertEquals(1_900_000_000_000L, reminder.oneTimeAtEpochMillis)
+        assertEquals(1_806_197_400_000L, reminder.oneTimeAtEpochMillis)
     }
 
     private fun generatedTask(id: String, date: LocalDate, start: Int) = PlannerTask(
