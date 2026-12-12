@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="risk_profiles_title">Manual risk profiles</string>
+    <string name="risk_profiles_description">Enter only the limits supplied by your prop firm or chosen by you. No balance, leverage, position size or broker data is inferred.</string>
+    <string name="risk_profile_name_label">Profile name</string>
+    <string name="risk_profile_currency_label">Loss currency (ISO code)</string>
+    <string name="risk_profile_account_label">Journal account label (optional)</string>
+    <string name="risk_profile_daily_loss_label">Daily realized-loss limit</string>
+    <string name="risk_profile_weekly_loss_label">Weekly realized-loss limit (Saturday start)</string>
+    <string name="risk_profile_overall_loss_label">Cumulative realized-loss limit</string>
+    <string name="risk_profile_max_trades_label">Maximum opened trades per local day</string>
+    <string name="risk_profile_cooldown_label">Cooldown after a losing close (minutes)</string>
+    <string name="risk_profile_save">Save profile</string>
+    <string name="risk_profile_new">New profile</string>
+    <string name="risk_profile_delete">Delete selected</string>
+    <string name="risk_profile_saved">Risk profile saved on this device.</string>
+    <string name="risk_profile_deleted">Risk profile deleted.</string>
+    <string name="risk_profile_save_error">The profile could not be saved. Check the values and try again.</string>
+    <string name="risk_profile_delete_error">The profile could not be deleted.</string>
+    <string name="risk_profile_none">No manual risk profile has been saved yet.</string>
+    <string name="risk_profile_select">Saved profiles</string>
+    <string name="risk_profile_field_help">Loss amounts require a supported three-letter currency code. Leave a limit blank to disable that rule. The account label is an optional journal label, not a broker identifier.</string>
+    <string name="risk_profile_disclaimer">All checks are advisory and use only closed trades recorded in this journal, except the opened-trades/day and cooldown counters. They never block saving, place orders or read broker equity or floating P/L. Missing or mixed-currency loss data is shown as unknown.</string>
+    <string name="risk_banner_title">Risk rules monitor</string>
+    <string name="risk_banner_unconfigured">No manual risk profile configured. Add your own thresholds in Settings → Risk.</string>
+    <string name="risk_banner_loading">Loading recorded trades for local risk checks…</string>
+    <string name="risk_banner_no_rules">This profile has no active rules.</string>
+    <string name="risk_rule_daily">Daily realized loss</string>
+    <string name="risk_rule_weekly">Weekly realized loss</string>
+    <string name="risk_rule_overall">Cumulative realized loss</string>
+    <string name="risk_rule_max_trades">Trades opened today</string>
+    <string name="risk_rule_cooldown">Cooldown remaining</string>
+    <string name="risk_status_ok">Within configured limit</string>
+    <string name="risk_status_warning">Approaching configured limit</string>
+    <string name="risk_status_breached">Configured limit reached</string>
+    <string name="risk_status_unknown">Unknown — incomplete or mixed data</string>
+    <string name="risk_status_cooldown">Cooldown is active</string>
+    <string name="risk_rule_measurement">%1$s / %2$s</string>
+    <string name="risk_value_amount">%1$s %2$s</string>
+    <string name="risk_value_count">%1$s / %2$s trades</string>
+    <string name="risk_value_minutes">%1$s min remaining / %2$s min</string>
+</resources>
