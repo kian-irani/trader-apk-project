@@ -59,4 +59,5 @@
     <string name="settings_reset_preferences_action">بازنشانی تنظیمات</string>
     <string name="settings_reset_preferences_confirm">مطمئن هستید؟ فقط تنظیمات تغییر می‌کنند و سوابق محلی دست‌نخورده می‌مانند.</string>
     <string name="cancel">انصراف</string>
+    <string name="onboarding_template_preview_loading">برای پیش‌نمایش ایمن، داده‌های فعلی برنامه در حال بارگذاری است…</string>
 </resources>
