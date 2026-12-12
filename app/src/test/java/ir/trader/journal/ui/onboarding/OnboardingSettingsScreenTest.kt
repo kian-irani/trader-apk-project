@@ -84,7 +84,7 @@ class OnboardingSettingsScreenTest {
             }
         }
 
-        composeRule.onNodeWithTag("settings_group_appearance").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_group_appearance").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("پوسته").assertIsDisplayed()
         assertTrue(composeRule.onAllNodesWithTag("settings_trading_windows").fetchSemanticsNodes().isEmpty())
     }
