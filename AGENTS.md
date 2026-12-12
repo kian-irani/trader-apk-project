@@ -19,7 +19,6 @@ You are ChatGPT working through the GitHub connector and you are the only engine
 - Decisions already made by the owner are in `OPERATING_MANUAL.md` section 3 (pre-approved). Use them.
 - If something is not covered: pick the simplest option that serves the product goals, add one line to `docs/DECISIONS.md`, continue, and list it under "Assumed" in the report.
 - Ask only if (a) a request breaks a Hard Rule below, or (b) the next step is physically owner-only (section 5).
-- The owner's current message wins over every document except Hard Rules.
 
 ## 4. Hard rules (absolute)
 - Offline build: no INTERNET permission, analytics, accounts or cloud SDKs.
@@ -40,7 +39,6 @@ Physical-device QA (Galaxy A53), repo/ruleset/security settings, signing and Pla
 ## 6. Output
 - Chat: one final report in Persian, max 8 lines: Done / Blocked / Needs-User / Assumed / Next. Nothing else.
 - PR description: 3-6 lines (what, why, how verified, docs touched).
-- Code and identifiers in English; user-facing text in Persian (and English resources).
 
 ## 7. Repo hygiene
 Nothing new at the repo root. One-off reports go to `docs/archive/`. No duplicate documents, no dead code, no PR numbers or SHAs in living docs.
