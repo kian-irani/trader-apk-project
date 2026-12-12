@@ -18,6 +18,7 @@ import ir.trader.journal.domain.model.TradingAccountMetadata
 import ir.trader.journal.domain.trading.PositionSizeCalculator
 import ir.trader.journal.domain.trading.PositionSizeEstimate
 import ir.trader.journal.domain.trading.PositionSizeUnavailableReason
+import ir.trader.journal.ui.theme.TraderSpacing
 import java.math.BigDecimal
 
 @Composable
