@@ -121,8 +121,8 @@ class TradeRiskRulesTest {
     fun weeklyLossUsesLocalMondayBoundaryAndExplicitCurrency() {
         val monday = Instant.parse("2026-01-12T10:00:00Z").toEpochMilli()
         val previousSunday = Instant.parse("2026-01-11T10:00:00Z").toEpochMilli()
-        val current = trade("current", -85.0, closedAt = monday)
-        val old = trade("old", -300.0, closedAt = previousSunday)
+        val current = trade("current", -85.0, closedAt = monday, openedAt = monday - 3_600_000L)
+        val old = trade("old", -300.0, closedAt = previousSunday, openedAt = previousSunday - 3_600_000L)
         val result = TradeRiskRuleEvaluator.evaluate(
             listOf(TradeRiskRule.WeeklyLossLimit(100.0, "USD")), listOf(current, old), now, zone,
         ).single()
