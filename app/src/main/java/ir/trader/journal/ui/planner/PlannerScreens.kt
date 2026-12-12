@@ -431,7 +431,11 @@ private fun PlannerTemplateGenerationDialog(
                             Text("حذف فعالیت‌های تولیدی منسوخ: ${result.taskIdsToDelete.size}")
                             Text("محافظت‌شده: ${result.protectedTaskIds.size}  •  تعارض زمان: ${result.conflicts.size}")
                             Text(
-                                "یادآورها: ${result.remindersToCreateCount} ایجاد · ${result.remindersToUpdateCount} به‌روزرسانی · ${result.remindersToCancelCount} لغو",
+                                if (result.reminderImpactAvailable) {
+                                    "یادآورها: ${result.remindersToCreateCount} ایجاد · ${result.remindersToUpdateCount} به‌روزرسانی · ${result.remindersToCancelCount} لغو"
+                                } else {
+                                    "اثر یادآورها پس از بارگذاری تنظیمات نمایش داده می‌شود."
+                                },
                                 style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.testTag("planner_generation_reminder_impact"),
                             )
