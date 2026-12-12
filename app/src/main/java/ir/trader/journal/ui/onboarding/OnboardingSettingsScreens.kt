@@ -420,6 +420,40 @@ private fun moduleSearchKeywords(id: String): Array<String> = when (id) {
 }
 
 @Composable
+private fun WelcomeTourScreen(
+    onStart: () -> Unit,
+    onSkip: () -> Unit,
+) {
+    Column(
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xxl),
+        verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
+    ) {
+        TraderSectionHeader(
+            title = stringResource(R.string.welcome_tour_title),
+            subtitle = stringResource(R.string.welcome_tour_subtitle),
+        )
+        listOf(
+            R.string.welcome_tour_planner to R.string.welcome_tour_planner_detail,
+            R.string.welcome_tour_journal to R.string.welcome_tour_journal_detail,
+            R.string.welcome_tour_privacy to R.string.welcome_tour_privacy_detail,
+        ).forEach { (title, detail) ->
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+                Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                    Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(detail), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+        Button(onClick = onStart, modifier = Modifier.fillMaxWidth().testTag("welcome_tour_start")) {
+            Text(stringResource(R.string.welcome_tour_start))
+        }
+        TextButton(onClick = onSkip, modifier = Modifier.fillMaxWidth().testTag("welcome_tour_skip")) {
+            Text(stringResource(R.string.welcome_tour_skip))
+        }
+    }
+}
+
+@Composable
 fun SettingsScreen(
     settings: AppSettings,
     onOpenBackup: () -> Unit = {},
