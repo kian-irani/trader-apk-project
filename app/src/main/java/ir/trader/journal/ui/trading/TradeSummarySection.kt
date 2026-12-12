@@ -21,7 +21,6 @@ import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.components.v2.TraderStatTile
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.trading.formatTradePercent
-import ir.trader.journal.ui.trading.formatTradePercent
 
 @Composable
 internal fun TradeSummarySection(

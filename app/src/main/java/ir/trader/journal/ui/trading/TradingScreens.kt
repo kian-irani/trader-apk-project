@@ -190,23 +190,7 @@ fun TradingScreen(
     }
 
     Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
-        TraderSectionHeader(
-            title = "برنامه‌ریزی و ژورنال معاملات",
-            subtitle = "ثبت دستی و محلی؛ هیچ سفارش یا پوزیشنی از این صفحه ارسال یا تغییر داده نمی‌شود.",
-        )
-        TradeRiskBanner(riskEvaluations)
-        if (showSessionClock) {
-            val sessionNow by produceState(initialValue = Instant.now()) {
-                while (true) {
-                    delay(30_000L)
-                    value = Instant.now()
-                }
-            }
-            SessionClockCard(
-                now = sessionNow,
-                serverUtcOffsetMinutes = brokerUtcOffsetHours?.times(60),
-            )
-        }
+        TradingScreenHeader(riskEvaluations = riskEvaluations, showSessionClock = showSessionClock, brokerUtcOffsetHours = brokerUtcOffsetHours)
         TradeSummarySection(closed = closed, groups = closedGroups)
 
         TradeSetupsSection(
