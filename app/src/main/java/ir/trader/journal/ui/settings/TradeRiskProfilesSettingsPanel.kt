@@ -139,6 +139,13 @@ fun TradeRiskProfilesSettingsPanel(
                 label = { Text(stringResource(R.string.risk_profile_name_label)) },
                 singleLine = true,
             )
+            OutlinedTextField(
+                value = sourceLabel,
+                onValueChange = { sourceLabel = it.take(80); error = null; notice = null },
+                modifier = Modifier.fillMaxWidth().testTag("risk_profile_source"),
+                label = { Text(stringResource(R.string.risk_profile_source_label)) },
+                singleLine = true,
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 OutlinedTextField(
                     value = currency,
