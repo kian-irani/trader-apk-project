@@ -69,6 +69,7 @@ class FullAppBackupScreenTest {
         }
 
         compose.onNodeWithText("ساخت و ذخیره فایل").performClick()
+        compose.onNodeWithTag("backup_restore_empty").assertIsDisplayed()
         compose.onNodeWithTag("backup_error").assertIsDisplayed()
         compose.onNodeWithText("گذرواژه باید بین ۱۲ تا ۱۲۸ نویسه باشد.").fetchSemanticsNode()
     }
