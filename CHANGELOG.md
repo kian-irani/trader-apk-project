@@ -1,4 +1,5 @@
 ## Unreleased
+- Reuse the canonical mistake-tag resource mapping from the separate Trade Review dialog by exposing it at module scope; no duplicated labels or persisted-data changes.
 - Connect Today to the v2 hero and session clock, add reduced-motion timeline entry and skeleton loading, and cover success/empty/loading/error-retry states in Heavy UI tests.
 - Document the v2 component foundation and split the remaining Today, Trading/Reports, trade review, Settings and Welcome/Modules screen work into separately verifiable UI slices.
 - Add the v2 offline presentation rules, WCAG AA semantic palette tests, bilingual review/stepper resources, and reusable accessible Compose hero, metric, sparkline, choice, stepper and motion components.
