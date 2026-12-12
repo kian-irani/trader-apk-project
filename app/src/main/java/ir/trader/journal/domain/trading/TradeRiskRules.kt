@@ -1,31 +1,38 @@
 package ir.trader.journal.domain.trading
 
 import ir.trader.journal.domain.model.TradeRecord
-import java.time.Instant
 import java.time.DayOfWeek
-import java.time.temporal.TemporalAdjusters
+import java.time.Instant
 import java.time.ZoneId
+import java.time.temporal.TemporalAdjusters
 import java.util.Currency
 import java.util.Locale
 
-/** User-defined limits only. No balance, position size or threshold is inferred. */
+/** User-defined thresholds only. No balance, position size or account equity is inferred. */
 sealed interface TradeRiskRule {
-    /** Maximum realized P/L drawdown for one local day, in one explicit currency. [limit] must be > 0. */
+    /** Net realized loss for one local day, in one explicit currency. [limit] must be > 0. */
+    data class DailyLossLimit(
+        val limit: Double,
+        val currencyCode: String,
+        val accountAlias: String? = null,
+    ) : TradeRiskRule
+
+    /** Net realized loss from Saturday through the current local day in one currency. */
+    data class WeeklyLossLimit(
+        val limit: Double,
+        val currencyCode: String,
+        val accountAlias: String? = null,
+    ) : TradeRiskRule
+
+    /** Peak-to-trough drawdown in the selected local day's recorded closed-trade P/L curve. */
     data class DailyDrawdownLimit(
         val limit: Double,
         val currencyCode: String,
         val accountAlias: String? = null,
     ) : TradeRiskRule
 
-    /** Maximum realized P/L drawdown from Saturday through the current local week in one currency. */
-    data class WeeklyDrawdownLimit(
-        val limit: Double,
-        val currencyCode: String,
-        val accountAlias: String? = null,
-    ) : TradeRiskRule
-
     /**
-     * Peak-to-trough drawdown in the recorded closed-trade P/L curve.
+     * Peak-to-trough drawdown across the recorded closed-trade P/L curve from a zero baseline.
      * It is not broker account-equity drawdown and excludes floating/open P/L.
      */
     data class OverallDrawdownLimit(
@@ -58,7 +65,7 @@ data class RuleEvaluation(
 
 /**
  * Local, advisory evaluation. It never blocks saving and never places or changes orders.
- * Loss-based rules fail closed when required P/L or currency data is missing or inconsistent.
+ * Money rules fail closed when required P/L, close-time or currency data is missing or inconsistent.
  */
 object TradeRiskRuleEvaluator {
     const val WARNING_FRACTION = 0.8
@@ -94,12 +101,13 @@ object TradeRiskRuleEvaluator {
             else -> all.any { normalizedAlias(it.accountAlias) == null }
         }
         fun unknown(limit: Double) = RuleEvaluation(rule, RuleStatus.UNKNOWN, null, limit)
-        fun evaluateRealizedDrawdown(
+
+        fun evaluateMoney(
             limit: Double,
             currencyCode: String,
             accountAlias: String?,
             isInPeriod: (TradeRecord) -> Boolean,
-            requiresCloseTimestamp: Boolean = false,
+            metric: MoneyMetric,
         ): RuleEvaluation {
             val currency = normalizeCurrency(currencyCode)
             if (!limit.isFinite() || limit <= 0.0 || currency == null ||
@@ -107,58 +115,82 @@ object TradeRiskRuleEvaluator {
             ) {
                 return unknown(limit)
             }
+
             val closedCandidates = scoped(accountAlias).filter {
                 it.closedAtEpochMillis != null || it.exitPrice != null
             }
-            if (requiresCloseTimestamp && closedCandidates.any { it.closedAtEpochMillis == null }) {
-                return unknown(limit)
-            }
+            // A row that appears closed but lacks its close time cannot safely be assigned to a day/week.
+            if (closedCandidates.any { it.closedAtEpochMillis == null }) return unknown(limit)
+
             val closed = closedCandidates.filter { trade ->
-                trade.closedAtEpochMillis == null || isInPeriod(trade)
+                trade.closedAtEpochMillis?.let { isInPeriod(trade) } == true
             }
             val incompleteOrMixedCurrency = closed.any { trade ->
                 trade.profitLoss?.isFinite() != true ||
                     normalizeCurrency(trade.profitCurrencyCode) != currency
             }
             if (incompleteOrMixedCurrency) return unknown(limit)
-            val drawdown = maximumRecordedDrawdown(closed)
-                ?: return unknown(limit)
-            return RuleEvaluation(rule, band(drawdown, limit), drawdown, limit)
+
+            val amount = when (metric) {
+                MoneyMetric.NET_LOSS -> {
+                    var netProfitLoss = 0.0
+                    for (trade in closed) {
+                        netProfitLoss += trade.profitLoss!!
+                        if (!netProfitLoss.isFinite()) return unknown(limit)
+                    }
+                    (-netProfitLoss).coerceAtLeast(0.0)
+                }
+                MoneyMetric.DRAWDOWN -> maximumRecordedDrawdown(closed) ?: return unknown(limit)
+            }
+            return RuleEvaluation(rule, band(amount, limit), amount, limit)
         }
 
         return when (rule) {
-            is TradeRiskRule.DailyDrawdownLimit -> evaluateRealizedDrawdown(
+            is TradeRiskRule.DailyLossLimit -> evaluateMoney(
                 limit = rule.limit,
                 currencyCode = rule.currencyCode,
                 accountAlias = rule.accountAlias,
-                requiresCloseTimestamp = true,
-            ) { trade -> trade.closedAtEpochMillis?.let { day(it) == today } == true }
+                isInPeriod = { trade -> trade.closedAtEpochMillis?.let { day(it) == today } == true },
+                metric = MoneyMetric.NET_LOSS,
+            )
 
-            is TradeRiskRule.WeeklyDrawdownLimit -> {
+            is TradeRiskRule.WeeklyLossLimit -> {
                 val weekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.SATURDAY))
-                evaluateRealizedDrawdown(
+                evaluateMoney(
                     limit = rule.limit,
                     currencyCode = rule.currencyCode,
                     accountAlias = rule.accountAlias,
-                    requiresCloseTimestamp = true,
-                ) { trade ->
-                    trade.closedAtEpochMillis?.let { closedAt ->
-                        val closeDate = day(closedAt)
-                        !closeDate.isBefore(weekStart) && !closeDate.isAfter(today)
-                    } == true
-                }
+                    isInPeriod = { trade ->
+                        trade.closedAtEpochMillis?.let { closedAt ->
+                            val closeDate = day(closedAt)
+                            !closeDate.isBefore(weekStart) && !closeDate.isAfter(today)
+                        } == true
+                    },
+                    metric = MoneyMetric.NET_LOSS,
+                )
             }
 
-            is TradeRiskRule.OverallDrawdownLimit -> evaluateRealizedDrawdown(
+            is TradeRiskRule.DailyDrawdownLimit -> evaluateMoney(
                 limit = rule.limit,
                 currencyCode = rule.currencyCode,
                 accountAlias = rule.accountAlias,
-                requiresCloseTimestamp = true,
-            ) { true }
+                isInPeriod = { trade -> trade.closedAtEpochMillis?.let { day(it) == today } == true },
+                metric = MoneyMetric.DRAWDOWN,
+            )
+
+            is TradeRiskRule.OverallDrawdownLimit -> evaluateMoney(
+                limit = rule.limit,
+                currencyCode = rule.currencyCode,
+                accountAlias = rule.accountAlias,
+                isInPeriod = { true },
+                metric = MoneyMetric.DRAWDOWN,
+            )
 
             is TradeRiskRule.MaxTradesPerDay -> {
                 val limit = rule.limit.toDouble()
-                if (rule.limit <= 0 || !validAlias(rule.accountAlias) || hasAmbiguousAccountScope(rule.accountAlias)) {
+                if (rule.limit <= 0 || !validAlias(rule.accountAlias) ||
+                    hasAmbiguousAccountScope(rule.accountAlias)
+                ) {
                     unknown(limit)
                 } else {
                     val count = scoped(rule.accountAlias).count { day(it.openedAtEpochMillis) == today }
@@ -168,7 +200,9 @@ object TradeRiskRuleEvaluator {
 
             is TradeRiskRule.CooldownAfterLoss -> {
                 val limit = rule.minutes.toDouble()
-                if (rule.minutes <= 0 || !validAlias(rule.accountAlias) || hasAmbiguousAccountScope(rule.accountAlias)) {
+                if (rule.minutes <= 0 || !validAlias(rule.accountAlias) ||
+                    hasAmbiguousAccountScope(rule.accountAlias)
+                ) {
                     unknown(limit)
                 } else {
                     val closedCandidates = scoped(rule.accountAlias).filter {
@@ -214,9 +248,12 @@ object TradeRiskRuleEvaluator {
         }
     }
 
+    private enum class MoneyMetric { NET_LOSS, DRAWDOWN }
+
     /**
      * Peak-to-trough drawdown in the recorded closed-trade P/L curve, starting at zero.
-     * Deposits, withdrawals, open P/L and unrecorded history are intentionally unavailable.
+     * Closes at the same recorded millisecond are one atomic batch; deposits, withdrawals,
+     * open P/L and unrecorded history are intentionally unavailable.
      */
     private fun maximumRecordedDrawdown(closedTrades: List<TradeRecord>): Double? {
         var recordedEquity = 0.0
@@ -225,7 +262,6 @@ object TradeRiskRuleEvaluator {
         if (closedTrades.any { it.closedAtEpochMillis == null }) return null
         val closesByTimestamp = closedTrades.groupBy { it.closedAtEpochMillis!! }.toSortedMap()
         for (sameTimestampTrades in closesByTimestamp.values) {
-            // Closes with the same recorded millisecond are treated as one atomic batch.
             var batchProfitLoss = 0.0
             for (trade in sameTimestampTrades) {
                 val profitLoss = trade.profitLoss?.takeIf { it.isFinite() } ?: return null
