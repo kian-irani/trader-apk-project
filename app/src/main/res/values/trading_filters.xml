@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="trade_filter_title">Filter trade journal</string>
-    <string name="trade_filter_date_basis">Date range uses each trade's close time (open time for open trades). Session windows are approximate local business hours and can overlap.</string>
+    <string name="trade_filter_date_basis">Date range uses trade close time (open time for open trades). Session windows are approximate local business hours and can overlap.</string>
     <string name="trade_filter_search_label">Search notes, symbols, setup and tags</string>
     <string name="trade_filter_symbol_label">Symbol</string>
     <string name="trade_filter_account_label">Journal account label</string>
@@ -35,6 +35,7 @@
     <string name="trade_filter_export_excluded_fields">Trade IDs, account labels, broker account/order/deal tickets, free-text notes, checklist and psychology data, and all MT5 notification content.</string>
     <string name="trade_filter_export_local_only">The file is written only to a destination you select with Android's document picker. Nothing is uploaded.</string>
     <string name="trade_filter_export_save_file">Choose file location</string>
+    <string name="trade_filter_save_failed">Could not save this filter. Try again.</string>
     <string name="trade_filter_export_saved">Filtered trade export saved.</string>
     <string name="trade_filter_export_failed">Could not save the export to the selected location.</string>
     <string name="trade_filter_date_apply">Apply date</string>
