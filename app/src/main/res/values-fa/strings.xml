@@ -13,4 +13,14 @@
     <string name="mt5_capture_warning_queue_full">صف بررسی MT5 به سقف ۵۰۰ رویداد رسیده است. اعلان‌های جدید تا بررسی یا حذف حداقل یک رویداد ذخیره نمی‌شوند.</string>
     <string name="mt5_capture_warning_storage_error">ذخیره‌سازی اعلان MT5 ناموفق بود. ممکن است بعضی اعلان‌ها وارد صف نشده باشند؛ وضعیت فضای ذخیره‌سازی را بررسی کنید.</string>
     <string name="mt5_capture_warning_dismiss">بستن هشدار</string>
+
+    <string name="planner_trading_windows_label">پنجره‌های معاملاتی (اختیاری)</string>
+    <string name="planner_trading_windows_help">مثال: 10:00-13:00, 16:30-18:00؛ بازه شبانه مانند 22:00-02:00 هم پشتیبانی می‌شود.</string>
+    <string name="planner_trading_windows_invalid">پنجره معاملاتی را با قالب HH:mm-HH:mm وارد کنید.</string>
+    <string name="planner_trading_windows_count">%1$d پنجره معاملاتی</string>
+    <string name="planner_reminder_impact">%1$d یادآور برای ایجاد · %2$d برای به‌روزرسانی · %3$d برای لغو</string>
+    <string name="planner_reminder_impact_loading">اثر یادآورها پس از بارگذاری نمایش داده می‌شود.</string>
+    <string name="planner_conflict_outside_awake">«%1$s» بیرون از بازه بیداری است.</string>
+    <string name="planner_conflict_non_training">«%1$s» در روز تمرین انتخاب‌نشده قرار دارد.</string>
+    <string name="planner_conflict_outside_trading">«%1$s» خارج از پنجره معاملاتی تنظیم‌شده است.</string>
 </resources>
