@@ -3,8 +3,8 @@ package ir.trader.journal.ui.settings
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import ir.trader.journal.domain.model.FullAppBackupRestorePreview
 import ir.trader.journal.domain.model.FullAppBackupRestoreResult
 import org.junit.Rule
@@ -43,10 +43,10 @@ class FullAppBackupScreenTest {
             )
         }
 
-        compose.onNodeWithText("گذرواژه پشتیبان").performClick()
-        compose.onNodeWithText("گذرواژه پشتیبان").fetchSemanticsNode()
-        // The fields are password-transformed; use their labels to enter independent values.
-        compose.onNodeWithText("گذرواژه باید بین ۱۲ تا ۱۲۸ نویسه باشد.").assertDoesNotExist()
+        compose.onNodeWithTag("backup_export_passphrase").performTextInput("correct-horse-12")
+        compose.onNodeWithTag("backup_export_passphrase_confirm").performTextInput("different-pass-12")
+        compose.onNodeWithText("ساخت و ذخیره فایل").performClick()
+        compose.onNodeWithText("تکرار گذرواژه با گذرواژه اصلی یکسان نیست.").assertIsDisplayed()
     }
 
     @Test
