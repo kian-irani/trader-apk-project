@@ -18,7 +18,7 @@
 | WebView / JavaScript Bridge | Removed from Android runtime | PR #156؛ هیچ توسعه جدیدی مجاز نیست |
 | Room / DataStore | Integrated | Room schema فعلی v9؛ Migration 8→9 و snapshot KSP تولیدشده؛ Backup codec v6 |
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
-| Onboarding / Settings | Partial; P3 open | Wizard سه‌مرحله‌ای resumable، typed routine/trading windows، preview و Permission Center opt-in ادغام شده‌اند؛ Welcome tour، template selection و Settings گروه‌بندی‌شده بازند |
+| Onboarding / Settings | Complete | Welcome tour مستقل، wizard resumable، انتخاب template و preview واقعی generator، ذخیره template ID، Settings گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in ادغام شده‌اند؛ حذف داده‌های Room خارج از دامنه است |
 | Module registry | Partial | Registry و جست‌وجوی Settings ادغام شده‌اند؛ تمام dependency/navigation/typed preference acceptance هنوز نیازمند بازبینی است |
 | Design system | Partial; P4 in progress | semantic theme، typography، spacing/shape/motion، component gallery و loading/error/empty stateهای مشترک در Planner/Life/Wellness/Personal/Trading/Reports؛ پوشش Backup/Settings/Onboarding، RTL/LTR و visual QA باز است |
 
@@ -121,7 +121,7 @@
 | PLAN-03.1–03.5 | Generator، constraints، conflict، preview و atomic apply | Complete | generator قطعی، routine constraints، conflict توضیح‌دار، preview اثر reminder و apply اتمیک؛ Cancel بدون side effect |
 | PLAN-04.1–04.4 | Safe regeneration، حفظ تاریخچه و diff preview | Partial | فقط generated future untouched همان template regenerate می‌شود؛ user edits و وضعیت‌های محافظت‌شده می‌مانند؛ نمایش کامل diff و reminder reconcile باز است |
 | PLAN-05.1–05.3 | DST، reminder identity و data preservation | Complete | stable one-time reminder IDs، reconcile اتمیک، حفاظت ویرایش/disable/snooze، DST gap/overlap و Backup v5→v6 compatibility tests |
-| ONB-01.1–ONB-03.2 | Welcome، tour، setup، resume/skip، preview و optional permissions | Partial | Wizard/typed routine/optional permissions ادغام شده؛ tour مستقل و template selection باقی است |
+| ONB-01.1–ONB-03.2 | Welcome، tour، setup، resume/skip، preview و optional permissions | Complete | tour مستقل، wizard قابل Resume، انتخاب template، preview/apply و permissionهای اختیاری با امکان ردکردن |
 | SET-01.1–SET-03.2 | taxonomy، typed settings، single source، reset و Permission Center | Planned | DataStore source of truth؛ عدم پاک‌سازی ضمنی |
 | UX-15.1–UX-16.1 | route inventory، design coverage، navigation و state matrix | Planned | تمام صفحه‌ها و stateها |
 | QA-15.1–QA-17.2 | تست‌های دامنه/DB/Compose/accessibility/CI و Galaxy A53 | Planned / Needs-User | Debug APK unsigned فقط برای تست |
