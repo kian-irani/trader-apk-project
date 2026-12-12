@@ -123,6 +123,13 @@ test('legacy branch archive workflow tags without deleting; topic cleanup remain
   const cleanupWorkflow = fs.readFileSync('.github/workflows/delete-merged-topic-branch.yml', 'utf8');
   const script = fs.readFileSync('scripts/branch-cleanup-once.py', 'utf8');
   assert.match(archiveWorkflow, /python3 scripts\/branch-cleanup-once\.py --archive-only --apply/);
+  assert.match(archiveWorkflow, /python3 scripts\/test-branch-cleanup-once\.py/);
+  assert.match(script, /http\.version=HTTP\/1\.1/);
+  assert.match(script, /TRANSIENT_GIT_NETWORK_ERRORS/);
+  assert.match(script, /is_transient_git_network_error/);
+  const retryTests = fs.readFileSync('scripts/test-branch-cleanup-once.py', 'utf8');
+  assert.match(retryTests, /test_transient_http2_failure_retries_with_http11_and_succeeds/);
+  assert.match(retryTests, /test_transient_network_failures_stop_after_three_attempts/);
   assert.doesNotMatch(archiveWorkflow, /deleteRef|--method DELETE/);
   assert.match(cleanupWorkflow, /findSafeSquashMergePr/);
   assert.match(cleanupWorkflow, /legacyCandidates\.has\(branchName\)/);
