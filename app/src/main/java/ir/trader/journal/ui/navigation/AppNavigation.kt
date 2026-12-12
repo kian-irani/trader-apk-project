@@ -100,10 +100,12 @@ fun AppNavigation(container: TraderAppContainer) {
     val todayStatuses by todayStatusesFlow.collectAsState(initial = null as List<DailyTaskStatus>?)
     var onboardingStatuses by remember(container, today) { mutableStateOf<List<DailyTaskStatus>?>(null) }
     LaunchedEffect(container, today) {
-        onboardingStatuses = container.plannerRepository.getStatusesBetween(
-            today.toEpochDay(),
-            today.plusDays(6).toEpochDay(),
-        )
+        onboardingStatuses = runCatching {
+            container.plannerRepository.getStatusesBetween(
+                today.toEpochDay(),
+                today.plusDays(6).toEpochDay(),
+            )
+        }.getOrNull()
     }
     val sleepFlow = remember(container) { container.sleepRepository.observeRecords() }
     val sleepRecords by sleepFlow.collectAsState(initial = null as List<SleepRecord>?)
