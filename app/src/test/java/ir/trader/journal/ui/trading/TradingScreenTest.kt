@@ -564,8 +564,8 @@ class TradingScreenTest {
         }
 
         compose.onNodeWithTag("trade_filter_export").performScrollTo().performClick()
-        compose.onNodeWithText("Review export before saving").assertIsDisplayed()
-        compose.onNodeWithText("Excluded by default").assertIsDisplayed()
+        compose.onNodeWithTag("trade_filter_export_preview").assertIsDisplayed()
+        compose.onNodeWithTag("trade_filter_export_excluded").assertIsDisplayed()
         compose.onNodeWithText("PRIVATE_ACCOUNT_LABEL").assertDoesNotExist()
         compose.onNodeWithText("PRIVATE_NOTE_CONTENT").assertDoesNotExist()
         compose.onNodeWithText("9988776655").assertDoesNotExist()
