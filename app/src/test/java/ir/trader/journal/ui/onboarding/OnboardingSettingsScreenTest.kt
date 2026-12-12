@@ -42,8 +42,9 @@ class OnboardingSettingsScreenTest {
             }
         }
 
-        composeRule.onNodeWithText("به ژورنال تریدر خوش آمدید").fetchSemanticsNode()
-        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+        composeRule.onNodeWithText("به ژورنال تریدر خوش آمدید").assertIsDisplayed()
+        advanceToProfile()
+        advanceToSave()
         composeRule.runOnIdle {
             assertNotNull(completed)
             assertTrue(completed!!.hasCompletedOnboarding)
@@ -60,8 +61,9 @@ class OnboardingSettingsScreenTest {
             TraderJournalTheme { OnboardingScreen(initial = AppSettings()) { completed = it } }
         }
 
+        advanceToProfile()
         composeRule.onNodeWithTag("onboarding_module_planner").performScrollTo().performClick()
-        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+        advanceToSave()
         composeRule.runOnIdle {
             assertNotNull(completed)
             assertEquals(setOf("sleep", "trading"), completed!!.enabledModules)
@@ -77,9 +79,10 @@ class OnboardingSettingsScreenTest {
             }
         }
 
+        advanceToProfile()
         composeRule.onNodeWithTag("onboarding_timezone").performTextClearance()
         composeRule.onNodeWithTag("onboarding_timezone").performTextInput("Not/AZone")
-        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithText("منطقه زمانی معتبر نیست.").fetchSemanticsNode()
         composeRule.runOnIdle { assertFalse(completed?.hasCompletedOnboarding == true) }
     }
@@ -109,13 +112,27 @@ class OnboardingSettingsScreenTest {
             TraderJournalTheme { OnboardingScreen(initial = AppSettings()) {} }
         }
 
+        advanceToProfile()
         composeRule.onNodeWithTag("onboarding_permissions_toggle").performScrollTo().performClick()
         composeRule.onNodeWithText("مرکز دسترسی‌ها").fetchSemanticsNode()
         composeRule.onNodeWithText("آلارم دقیق یادآورها").fetchSemanticsNode()
         composeRule.onNodeWithText("دسترسی اعلان‌های MT5").fetchSemanticsNode()
         composeRule.onNodeWithText("آلارم دقیق یادآورها").fetchSemanticsNode()
         composeRule.onNodeWithTag("onboarding_permissions_back").performScrollTo().performClick()
-        composeRule.onNodeWithTag("onboarding_save").fetchSemanticsNode()
+        composeRule.onNodeWithTag("onboarding_next").assertIsDisplayed()
+    }
+
+
+    private fun advanceToProfile() {
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_timezone").assertIsDisplayed()
+    }
+
+    private fun advanceToSave() {
+        repeat(3) {
+            composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        }
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
     }
 
     @Test
