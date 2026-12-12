@@ -998,7 +998,7 @@ LazyColumn(modifier = Modifier.heightIn(max = 480.dp).testTag("trade_list"), ver
     }
 }
 
-private enum class TradeDateTarget { FROM, TO }
+internal enum class TradeDateTarget { FROM, TO }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
