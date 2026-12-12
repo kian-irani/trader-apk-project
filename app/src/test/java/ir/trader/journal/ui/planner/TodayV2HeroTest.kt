@@ -1,10 +1,9 @@
 package ir.trader.journal.ui.planner
 
-import androidx.compose.ui.test.assertDoesNotExist
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import ir.trader.journal.domain.model.PlannerTask
@@ -106,7 +105,7 @@ class TodayV2HeroTest {
         composeRule.onNodeWithTag("today_error").assertIsDisplayed()
         composeRule.onNodeWithTag(TraderStateTags.RETRY).performClick()
         composeRule.runOnIdle { assertEquals(1, retryCount) }
-        composeRule.onNodeWithTag("today_hero").assertDoesNotExist()
+        assertEquals(0, composeRule.onAllNodesWithTag("today_hero").fetchSemanticsNodes().size)
     }
 
     @Test
@@ -130,6 +129,6 @@ class TodayV2HeroTest {
         composeRule.onNodeWithTag("today_loading_skeleton_header").assertIsDisplayed()
         composeRule.onNodeWithTag("today_loading_skeleton_hero").assertIsDisplayed()
         composeRule.onNodeWithTag("today_loading_skeleton_list").assertIsDisplayed()
-        composeRule.onNodeWithTag("today_hero").assertDoesNotExist()
+        assertEquals(0, composeRule.onAllNodesWithTag("today_hero").fetchSemanticsNodes().size)
     }
 }
