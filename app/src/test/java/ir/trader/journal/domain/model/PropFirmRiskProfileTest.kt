@@ -12,10 +12,11 @@ class PropFirmRiskProfileTest {
         val profile = PropFirmRiskProfile(
             id = "manual-profile",
             name = "My challenge",
+            sourceLabel = "Challenge rulebook",
             currencyCode = "USD",
             accountAlias = "Demo",
             dailyLossLimit = 100.0,
-            overallLossLimit = 500.0,
+            overallDrawdownLimit = 500.0,
             maxTradesPerDay = 3,
         )
 
@@ -23,7 +24,7 @@ class PropFirmRiskProfileTest {
 
         assertEquals(3, rules.size)
         assertTrue(rules[0] is TradeRiskRule.DailyLossLimit)
-        assertTrue(rules[1] is TradeRiskRule.OverallLossLimit)
+        assertTrue(rules[1] is TradeRiskRule.OverallDrawdownLimit)
         assertTrue(rules[2] is TradeRiskRule.MaxTradesPerDay)
         assertTrue(rules.all { it !is TradeRiskRule.WeeklyLossLimit && it !is TradeRiskRule.CooldownAfterLoss })
     }
@@ -32,6 +33,7 @@ class PropFirmRiskProfileTest {
     fun weeklyAndCooldownRulesAreIncludedOnlyWhenTheOwnerEnteredThem() {
         val profile = PropFirmRiskProfile(
             name = "Weekly profile",
+            sourceLabel = "Personal trading plan",
             currencyCode = "EUR",
             weeklyLossLimit = 250.0,
             cooldownMinutes = 90,
@@ -50,22 +52,36 @@ class PropFirmRiskProfileTest {
     fun rejectsMissingCurrencyForMoneyRulesAndInvalidLimits() {
         assertFalse(
             runCatching {
-                PropFirmRiskProfile(name = "No currency", dailyLossLimit = 100.0)
+                PropFirmRiskProfile(name = "No currency", sourceLabel = "Personal plan", dailyLossLimit = 100.0)
             }.isSuccess,
         )
         assertFalse(
             runCatching {
-                PropFirmRiskProfile(name = "Zero", currencyCode = "USD", dailyLossLimit = 0.0)
+                PropFirmRiskProfile(name = "Zero", sourceLabel = "Rulebook", currencyCode = "USD", dailyLossLimit = 0.0)
             }.isSuccess,
         )
         assertFalse(
             runCatching {
-                PropFirmRiskProfile(name = "Fake currency", currencyCode = "XXX", overallLossLimit = 100.0)
+                PropFirmRiskProfile(name = "Fake currency", sourceLabel = "Rulebook", currencyCode = "XXX", overallLossLimit = 100.0)
             }.isSuccess,
         )
         assertFalse(
             runCatching {
-                PropFirmRiskProfile(name = "No limits")
+                PropFirmRiskProfile(name = "No limits", sourceLabel = "Personal plan")
+            }.isSuccess,
+        )
+    }
+
+    @Test
+    fun thresholdSourceIsRequiredAndBounded() {
+        assertFalse(
+            runCatching {
+                PropFirmRiskProfile(name = "No source", sourceLabel = " ", maxTradesPerDay = 2)
+            }.isSuccess,
+        )
+        assertFalse(
+            runCatching {
+                PropFirmRiskProfile(name = "Long source", sourceLabel = "x".repeat(81), maxTradesPerDay = 2)
             }.isSuccess,
         )
     }
