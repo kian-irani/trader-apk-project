@@ -496,15 +496,14 @@ private fun TradeHeatmapGrid(cells: List<ir.trader.journal.domain.trading.TradeT
                                 .clip(RoundedCornerShape(4.dp))
                                 .background(fill)
                                 .then(warningBorder)
-                                .testTag("report_heatmap_cell")
-                                .semantics { contentDescription = description },
+                                .testTag("report_heatmap_cell"),
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
                                 cell.tradeCount.takeIf { it > 0 }?.toString() ?: "·",
                                 modifier = Modifier.testTag(
                                     "report_heat_${day.name.lowercase(Locale.ROOT)}_${cell.hour}",
-                                ),
+                                ).semantics { contentDescription = description },
                                 style = MaterialTheme.typography.labelSmall.copy(textDirection = TextDirection.Ltr),
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
