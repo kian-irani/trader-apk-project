@@ -1,3 +1,7 @@
+## Unreleased — grouped delivery mode
+
+- Delivery is organized into 500–1500-line feature-group PRs; open groups only in PLAN, disjoint parallel branches, one migration per database group, and at most two CI fix cycles.
+
 ## Unreleased — MT5 semantic parser price fields
 
 - Added distinct domain fields for entry, trigger, execution and deal prices. LIMIT maps only to entry price, STOP only to trigger price, and DEAL to deal price; STOP_LIMIT and unknown order types remain unassigned rather than guessed. Execution price stays null until a source marker is supported. Room inbox persistence and import migration remain open; existing consumers still use the legacy raw field until that follow-up lands.
