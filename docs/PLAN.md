@@ -25,6 +25,7 @@
 ## 4. UI-V2.4 — مرور معامله بدون تایپ
 
 - بعد از ثبت یا import معامله و در جزئیات معامله، دکمه «مرور معامله» یک `ModalBottomSheet` با `TradeReviewContent` باز کند؛ ذخیره فقط با action صریح کاربر باشد.
+- نگاشت resource مشترک خطاها باید در فایل جداگانه قابل‌دسترسی باشد (`internal` در package)؛ helper سطح فایل با `private` نباید از dialog جداشده فراخوانی شود.
 - فهرست ستاپ‌ها از `TradeSetupRepository.observeSetups(includeArchived = false)` و گزینه‌های اشتباه از `TradeMistakeTag.entries` ساخته شوند؛ label هر مورد از resource موجود `mistakeTagResource` بیاید.
 - ذخیره با `TradeReviewDraft.applyTo(trade, now)` و `TradeRepository.saveTrade` انجام شود؛ هیچ ورودی متنی اجباری نباشد و حالت no-setup نیز قابل استفاده بماند.
 - در صورت تغییر setup، snapshot قوانین/چک‌لیست ستاپ تازه با همان الگوی `TradeEditorDialog` ساخته شود؛ snapshot قبلی بی‌صدا به setup جدید نسبت داده نشود.
