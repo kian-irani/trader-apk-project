@@ -3,13 +3,15 @@ on:
   push:
     branches: [feat/planner-templates-generator]
 permissions:
-  contents: read
+  contents: write
 jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: feat/planner-templates-generator
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -17,8 +19,31 @@ jobs:
       - uses: android-actions/setup-android@v4
       - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - uses: gradle/actions/setup-gradle@v6
-      - name: Generate Room schema snapshot only
+      - name: Generate Room schema snapshot
         run: ./gradlew --no-daemon :app:kspDebugKotlin --stacktrace
+      - name: Commit generated v9 schema to feature branch
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = 'app/schemas/ir.trader.journal.data.local.TraderDatabase/9.json';
+            const content = fs.readFileSync(path, 'utf8');
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const branch = 'feat/planner-templates-generator';
+            let sha;
+            try {
+              const existing = await github.rest.repos.getContent({ owner, repo, path, ref: branch });
+              sha = existing.data.sha;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+            await github.rest.repos.createOrUpdateFileContents({
+              owner, repo, path, branch,
+              message: 'chore(room): commit generated schema v9 snapshot',
+              content: Buffer.from(content, 'utf8').toString('base64'),
+              ...(sha ? { sha } : {}),
+            });
       - uses: actions/upload-artifact@v4
         with:
           name: Temporary-Room-Schema-v9
