@@ -90,8 +90,10 @@ fun LifeAndFinanceReportsScreen(
     val cutoff = now - 30L * 24L * 60L * 60L * 1000L
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
     val recentSleep = sleepRecords.filter { it.wakeTimeEpochMillis >= cutoff }
+    val recentHabitStartEpochDay = java.time.Instant.ofEpochMilli(cutoff).atZone(zone).toLocalDate().toEpochDay()
+    val todayEpochDay = java.time.Instant.ofEpochMilli(now).atZone(zone).toLocalDate().toEpochDay()
     val recentHabits = habitLogs.filter { log ->
-        log.dateEpochDay >= java.time.Instant.ofEpochMilli(cutoff).atZone(zone).toLocalDate().toEpochDay()
+        log.dateEpochDay in recentHabitStartEpochDay..todayEpochDay
     }
     val recentWorkouts = workoutSessions.filter { it.startedAtEpochMillis >= cutoff }
     val recentHydration = hydrationEntries.filter { it.consumedAtEpochMillis >= cutoff }
