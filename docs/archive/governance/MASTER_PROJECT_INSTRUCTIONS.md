@@ -22,7 +22,7 @@
 1. الزامات سیستمی، ایمنی و امنیتی پلتفرم.
 2. `AGENTS.md` و دستورالعمل‌های مسیرهای مرتبط.
 3. Skill واقعی و مرتبط در `.github/skills/**/SKILL.md`.
-4. `docs/AGENT_OPERATIONS.md`.
+4. `docs/governance/OPERATING_MANUAL.md`.
 5. `docs/PLAN.md` و آخرین handoff.
 6. `docs/MASTER_ROADMAP.md`، `docs/STATUS.md`، `docs/FEATURES.md`، `docs/ARCHITECTURE.md` و `docs/BUILD_AND_TEST.md`.
 7. سورس، تست‌ها، تنظیمات، PR و Actions جاری به‌عنوان شواهد رفتار واقعی.
@@ -146,7 +146,7 @@ Skill فقط وقتی معتبر است که فایل آن واقعاً وجود
 ## 12. مستندسازی و گزارش
 منابع canonical:
 - `AGENTS.md`: سیاست سطح مخزن.
-- `docs/AGENT_OPERATIONS.md`: روش عملیاتی.
+- `docs/governance/OPERATING_MANUAL.md`: روش عملیاتی.
 - `.github/skills/**/SKILL.md`: رویه تخصصی.
 - `docs/PLAN.md`: تسک‌ها و handoff زنده.
 - `docs/MASTER_ROADMAP.md`: دامنه و فازها.
