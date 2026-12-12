@@ -76,6 +76,8 @@ import ir.trader.journal.domain.trading.filterMt5CloseCandidates
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeMistakeTag
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.model.TradingAccountMetadata
+import ir.trader.journal.domain.model.InstrumentMetadata
 import ir.trader.journal.domain.model.TradeSetup
 import ir.trader.journal.domain.model.TradeSetupRule
 import ir.trader.journal.domain.calendar.PersianDigits
@@ -135,6 +137,12 @@ fun TradingScreen(
     savedFilters: List<SavedTradeFilter> = emptyList(),
     onSaveFilter: suspend (SavedTradeFilter) -> Unit = {},
     onDeleteFilter: suspend (String) -> Unit = {},
+    accounts: List<TradingAccountMetadata> = emptyList(),
+    instruments: List<InstrumentMetadata> = emptyList(),
+    onSaveAccountMetadata: suspend (TradingAccountMetadata) -> Unit = {},
+    onDeleteAccountMetadata: suspend (String) -> Unit = {},
+    onSaveInstrumentMetadata: suspend (InstrumentMetadata) -> Unit = {},
+    onDeleteInstrumentMetadata: suspend (String) -> Unit = {},
     riskEvaluations: List<ir.trader.journal.domain.trading.RuleEvaluation> = emptyList(),
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
@@ -224,6 +232,14 @@ fun TradingScreen(
                 serverUtcOffsetMinutes = brokerUtcOffsetHours?.times(60),
             )
         }
+        TradingMetadataPanel(
+            accounts = accounts,
+            instruments = instruments,
+            onSaveAccount = onSaveAccountMetadata,
+            onDeleteAccount = onDeleteAccountMetadata,
+            onSaveInstrument = onSaveInstrumentMetadata,
+            onDeleteInstrument = onDeleteInstrumentMetadata,
+        )
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
                 Text("خلاصه معاملات بسته‌شده", style = MaterialTheme.typography.titleMedium)
@@ -691,6 +707,12 @@ LazyColumn(modifier = Modifier.heightIn(max = 480.dp).testTag("trade_list"), ver
                         Text("ورود: ${formatTradePrice(trade.entryPrice)}  |  حد ضرر: ${trade.stopLoss?.let(::formatTradePrice) ?: "—"}  |  هدف: ${trade.takeProfit?.let(::formatTradePrice) ?: "—"}")
                         Text("ریسک قیمتی: ${metrics.stopDistance?.let { formatTradePrice(it) } ?: "نامشخص"}  |  نسبت سود به ریسک: ${metrics.rewardToRisk?.let { formatTradeRatio(it) } ?: "—"}")
                         if (trade.exitPrice != null) Text("خروج: ${formatTradePrice(trade.exitPrice)}  |  نتیجه: ${trade.profitLoss?.let(::formatTradePrice) ?: "ثبت نشده"} ${trade.profitCurrencyCode ?: "ارز نامشخص"}  |  R: ${metrics.realizedR?.let(::formatTradeRatio) ?: "—"}")
+                        TradePositionSizePreview(
+                            trade = trade,
+                            accounts = accounts,
+                            instruments = instruments,
+                            nowEpochMillis = System.currentTimeMillis(),
+                        )
                         val (plainNotes, checklist) = TradeNotesCodec.decode(trade.notes)
                         Text("چک‌لیست: ${listOf(checklist.sessionTime, checklist.keyLevel, checklist.marketStructure, checklist.trigger, checklist.stopLoss, checklist.takeProfit).count { it }}/6")
                         if (plainNotes.isNotBlank()) Text(plainNotes, style = MaterialTheme.typography.bodySmall)
