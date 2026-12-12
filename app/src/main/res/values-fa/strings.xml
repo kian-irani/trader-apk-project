@@ -73,4 +73,8 @@
     <string name="onboarding_template_selected">قالب انتخاب‌شده: %1$s</string>
     <string name="onboarding_template_not_selected">انتخاب نشده</string>
     <string name="onboarding_template_review_summary">پیش‌نمایش: %1$d فعالیت · %2$d تعارض</string>
+    <string name="report_risk_sample_count">معاملات دارای R معتبر: %1$d</string>
+    <string name="report_maximum_drawdown_r">حداکثر افت برحسب R</string>
+    <string name="report_maximum_loss_streak">بیشترین باخت متوالی</string>
+    <string name="report_small_sample_warning">نمونه این حساب/ارز کمتر از %1$d معامله دارای نتیجه است؛ شاخص‌ها توصیفی‌اند و پیش‌بینی یا تضمین عملکرد نیستند.</string>
 </resources>
