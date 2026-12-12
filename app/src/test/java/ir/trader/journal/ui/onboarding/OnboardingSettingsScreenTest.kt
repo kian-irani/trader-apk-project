@@ -257,6 +257,24 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun settingsCanOpenTheRoutineEditor() {
+        var editCount = 0
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true),
+                    onSave = {},
+                    onEditRoutine = { editCount++ },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_search").performTextInput("روتین")
+        composeRule.onNodeWithTag("settings_edit_routine").performScrollTo().performClick()
+        composeRule.runOnIdle { assertEquals(1, editCount) }
+    }
+
+    @Test
     fun settingsCanSelectAndPersistAmoledTheme() {
         var saved: AppSettings? = null
         composeRule.setContent {
