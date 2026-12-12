@@ -329,6 +329,10 @@ fun SettingsScreen(
     onSave: (AppSettings) -> Unit,
 ) {
     var searchQuery by remember(settings) { mutableStateOf("") }
+    var displayName by remember(settings) { mutableStateOf(settings.displayName) }
+    var wakeTime by remember(settings) { mutableStateOf(settings.wakeTimeLocal) }
+    var sleepTime by remember(settings) { mutableStateOf(settings.sleepTimeLocal) }
+    var trainingDays by remember(settings) { mutableStateOf(settings.trainingDaysMask) }
     var timezone by remember(settings) { mutableStateOf(settings.timezoneId) }
     var locale by remember(settings) { mutableStateOf(settings.localeTag) }
     var units by remember(settings) { mutableStateOf(settings.unitsSystem) }
@@ -381,6 +385,8 @@ fun SettingsScreen(
     }
 
     val showBackup = settingsSearchMatches(searchQuery, "backup", "restore", "پشتیبان‌گیری", "بازیابی اطلاعات")
+    val showProfile = settingsSearchMatches(searchQuery, "profile", "name", "پروفایل", "نام نمایشی")
+    val showRoutine = settingsSearchMatches(searchQuery, "routine", "wake", "sleep", "training", "روتین", "خواب", "بیداری", "تمرین")
     val showTimezone = settingsSearchMatches(searchQuery, "timezone", "time zone", "منطقه زمانی", "زمان")
     val showLocale = settingsSearchMatches(searchQuery, "language", "locale", "زبان")
     val showUnits = settingsSearchMatches(searchQuery, "units", "measurement", "واحد اندازه‌گیری")
@@ -401,7 +407,7 @@ fun SettingsScreen(
     val showNotifications = settingsSearchMatches(searchQuery, "notifications", "اعلان‌های برنامه", "اعلان‌ها", "نوتیفیکیشن")
     val showMt5Consent = settingsSearchMatches(searchQuery, "mt5", "auto journal", "ژورنال خودکار", "رضایت اعلان", "ترید")
     val showPermissionCenter = settingsSearchMatches(searchQuery, "permissions", "permission", "access", "مجوز", "دسترسی", "آلارم", "اعلان")
-    val hasSearchResults = showBackup || showTimezone || showLocale || showUnits || showTheme ||
+    val hasSearchResults = showBackup || showProfile || showRoutine || showTimezone || showLocale || showUnits || showTheme ||
         showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter
 
     Column(
@@ -431,6 +437,47 @@ fun SettingsScreen(
                         "واژه دیگری را امتحان کنید؛ جست‌وجو در این صفحه فقط گزینه‌ها را فیلتر می‌کند و تنظیمات را تغییر نمی‌دهد.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                }
+            }
+        }
+        if (showProfile) {
+            OutlinedTextField(
+                value = displayName,
+                onValueChange = { displayName = it.take(60) },
+                modifier = Modifier.fillMaxWidth().testTag("settings_display_name"),
+                label = { Text("نام نمایشی (اختیاری)") },
+                singleLine = true,
+            )
+        }
+        if (showRoutine) {
+            Card(modifier = Modifier.fillMaxWidth().testTag("settings_routine_card")) {
+                Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                    Text("روتین روزانه", style = MaterialTheme.typography.titleMedium)
+                    OutlinedTextField(
+                        value = wakeTime,
+                        onValueChange = { wakeTime = it.take(5); error = null },
+                        modifier = Modifier.fillMaxWidth().testTag("settings_wake_time"),
+                        label = { Text("ساعت بیداری (HH:mm)") },
+                        singleLine = true,
+                    )
+                    OutlinedTextField(
+                        value = sleepTime,
+                        onValueChange = { sleepTime = it.take(5); error = null },
+                        modifier = Modifier.fillMaxWidth().testTag("settings_sleep_time"),
+                        label = { Text("ساعت خواب (HH:mm)") },
+                        singleLine = true,
+                    )
+                    Text("روزهای تمرین", style = MaterialTheme.typography.titleSmall)
+                    Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                        listOf("ش" to 1, "ی" to 2, "د" to 4, "س" to 8, "چ" to 16, "پ" to 32, "ج" to 64).forEach { (label, bit) ->
+                            androidx.compose.material3.FilterChip(
+                                selected = trainingDays and bit != 0,
+                                onClick = { trainingDays = trainingDays xor bit },
+                                label = { Text(label) },
+                                modifier = Modifier.testTag("settings_training_day_$bit"),
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -579,6 +626,10 @@ fun SettingsScreen(
                     offset == null || offset !in -12..14 -> error = "اختلاف ساعت بروکر باید بین ۱۲- تا ۱۴ باشد."
                     else -> onSave(
                         settings.copy(
+                            displayName = displayName.trim(),
+                            wakeTimeLocal = wakeTime,
+                            sleepTimeLocal = sleepTime,
+                            trainingDaysMask = trainingDays,
                             timezoneId = timezone,
                             localeTag = locale,
                             unitsSystem = units,
