@@ -40,7 +40,7 @@ object FullAppBackupCodec {
     fun encode(payload: FullAppBackupPayload): String {
         val room = payload.room
         val reminders = payload.reminders
-        return JSONObject()
+        val encoded = JSONObject()
             .put("format", FORMAT)
             .put("schemaVersion", SCHEMA_VERSION)
             .put("exportedAtEpochMillis", room.exportedAtEpochMillis)
@@ -65,6 +65,8 @@ object FullAppBackupCodec {
             .put("reminders", JSONArray().apply { reminders.reminders.forEach { put(it.toJson()) } })
             .put("reminderLogs", JSONArray().apply { reminders.logs.forEach { put(it.toJson()) } })
             .toString()
+        require(encoded.length <= MAX_JSON_CHARS) { "Backup JSON exceeds the supported size limit" }
+        return encoded
     }
 
     fun decode(json: String): FullAppBackupPayload {

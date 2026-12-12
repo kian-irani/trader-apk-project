@@ -48,8 +48,9 @@
 | Manual trade journal | Integrated; UX QA open | CRUD محلی و فیلدهای معامله |
 | Trade checklist | Integrated; QA open | چک‌لیست پایدار |
 | Risk / R metrics | Integrated; correctness QA open | محاسبات R و اعتبارسنجی جهت SL/TP؛ position sizing پولی غیرفعال |
+| Advisory trade rules | Domain core integrated; settings/banner wiring open | daily loss، max trades/day و cooldown فقط با thresholdهای user-defined؛ UNKNOWN در نبود P/L/currency؛ هشدار محلی و غیرمسدودکننده؛ weekly rule هنوز open |
 | Account / P&L currency | Integrated | alias محلی و nullable ISO-4217؛ داده قدیمی نامشخص باقی می‌ماند؛ گروه‌بندی گزارش جداگانه |
-| Trading reports | K3 implementation in PR; Fast Gate pending | برد/باخت، expectancy/PF، drawdown مطلق P/L و R، loss streak، تعداد R معتبر، هشدار ۱–۲۹، breakdown نماد/روز هفته و بازه تقویمی محلی/DST؛ جداسازی حساب/ارز حفظ می‌شود |
+| Trading reports | Integrated; K3 Fast Gate passed | برد/باخت، expectancy/PF، drawdown مطلق P/L و R، loss streak، تعداد R معتبر، هشدار ۱–۲۹، breakdown نماد/روز هفته و بازه تقویمی محلی/DST؛ جداسازی حساب/ارز حفظ می‌شود |
 | Market session clocks | Integrated; local-only | ساعت‌های محلی London/New York/Tokyo با IANA/DST، ساعت تهران و broker offset ذخیره‌شده؛ ساعت کاری تقریبی و غیررسمی؛ بدون network یا market data |
 | Native MT5 NotificationListener | Implemented; physical lifecycle QA open | Android Notification Access + رضایت داخل برنامه؛ هر دو Gate لازم‌اند |
 | MT5 package filter | Implemented; real-device format QA open | فیلتر منبع MetaTrader و دفاع در مرز callback |
@@ -64,11 +65,13 @@
 
 | قابلیت | وضعیت | توضیح |
 |---|---|---|
-| Full app backup | Integrated; physical QA open | Room + DataStore، نسخه‌دار و رمزگذاری‌شده |
+| Full app backup | Integrated; K4 resilience tests in PR; physical QA open | Room + DataStore، encrypted/versioned؛ encoder/decoder bound یکسان، legacy v4 repository restore، fail-closed corrupt/future-version rejection، Room transaction rollback و retry journal recovery |
 | SAF import/export | Integrated; physical QA open | انتخاب فایل از Storage Access Framework |
 | Restore preview/confirmation | Integrated; physical QA open | اعتبارسنجی و تأیید صریح پیش از جایگزینی |
 | Crash recovery | Integrated; physical QA open | AtomicFile pre-restore journal و startup rollback |
 | Life / Wellness / Finance reports | Integrated; final QA open | مبتنی بر داده ثبت‌شده؛ مقادیر ناموجود تخمین زده نمی‌شوند |
+| Local app-lock policy | Domain core integrated; secure storage/UI wiring open | lockout/backoff، background timeout، clock rollback و PIN validation؛ هیچ PIN خام یا biometric data ذخیره نمی‌شود |
+| Persian search normalization | Domain core integrated; screen adoption open | یکسان‌سازی ی/ي، ک/ك، ارقام عربی/فارسی، اعراب و ZWNJ؛ کاملاً offline |
 | Security guardrails | Partial | consent/privacy guards پایه؛ ممیزی جامع باقی است |
 | RTL / large-font tests | Partial | علاوه بر Today/Planner/Trading، Compose regressions با RTL و fontScale 1.8 برای Personal، Wellness، Reports، Backup و Welcome/Onboarding افزوده شده‌اند؛ پوشش همه screenها در Heavy suite، TalkBack واقعی و Device QA همچنان باز است |
 | TalkBack / device performance | Planned / QA open | تست واقعی روی گوشی لازم است |

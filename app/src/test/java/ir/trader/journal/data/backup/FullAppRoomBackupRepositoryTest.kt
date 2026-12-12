@@ -113,6 +113,38 @@ class FullAppRoomBackupRepositoryTest {
         }
     }
 
+
+    @Test
+    fun databaseTransactionRollsBackAllTablesWhenAnInsertFailsAfterClearing() = runBlocking {
+        val database = newDatabase()
+        try {
+            seedAllTables(database)
+            val repository = FullAppRoomBackupRepository(database)
+            val valid = repository.exportSnapshot(exportedAtEpochMillis = 2_000L)
+            database.openHelper.writableDatabase.execSQL(
+                """
+                CREATE TRIGGER fail_trade_restore
+                BEFORE INSERT ON trade_records
+                WHEN NEW.id = 'restore-fail'
+                BEGIN
+                    SELECT RAISE(ABORT, 'injected restore failure');
+                END
+                """.trimIndent(),
+            )
+            val failedSnapshot = valid.copy(
+                tradeRecords = listOf(valid.tradeRecords.single().copy(id = "restore-fail")),
+            )
+
+            assertTrue(runCatching { repository.restoreSnapshot(failedSnapshot) }.isFailure)
+            assertEquals(listOf("task-1"), database.plannerTaskDao().observeAll().first().map { it.id })
+            assertEquals(listOf("habit-1"), database.habitDao().observeHabits(true).first().map { it.id })
+            assertEquals(listOf("trade-1"), database.tradeRecordDao().observeAll().first().map { it.id })
+            assertEquals(2, database.mt5NotificationInboxDao().observeRecent(500).first().size)
+        } finally {
+            database.close()
+        }
+    }
+
     private suspend fun seedAllTables(database: TraderDatabase) {
         database.plannerTaskDao().upsertTask(
             PlannerTaskEntity(

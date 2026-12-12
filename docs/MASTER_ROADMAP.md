@@ -21,7 +21,7 @@
 | D — Trading Journal/Risk | Core integrated; acceptance open | گزارش‌ها، حساب/ارز، edge cases مالی، filters، detail screens و UX نهایی؛ Issues #31/#52 |
 | E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، notification variants و عدم افشای raw payload؛ PR #259 consent gating/persistence را در Compose regression پوشش می‌دهد؛ grant/revoke واقعی و lifecycle هنوز Device QA هستند؛ Issues #45/#48/#49. Automated tests #237/#242/#244 cover ambiguity, breakeven, ordering and hedged selection |
 | F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device؛ Issue #32 |
-| G — Reports | K3 implementation in PR; exact-head Fast Gate pending | stop-based R drawdown, loss streak, symbol/weekday, low-sample warning, currency/account isolation and DST-safe local-calendar boundaries; Heavy QA remains open |
+| G — Reports | K3 implemented; exact-head Fast Gate passed; Heavy QA open | stop-based R drawdown, loss streak, symbol/weekday, low-sample warning, currency/account isolation and DST-safe local-calendar boundaries |
 | H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization, RTL/LTR, TalkBack, focus/touch targets, 1.0x/1.3x/1.8x font scale and profiling; Compose regressions now cover RTL/1.8x in Personal, Wellness, Reports, Backup and Welcome/Onboarding as well as Today/Trading; full Heavy matrix, TalkBack and physical QA remain open; Issues #31/#52/#32 |
 | I — Native/Legacy retirement | Legacy archive and regression harness integrated; device QA open | verify clean install/upgrade/restart, backup, reminders and MT5 on a physical device; Issue #32 |
 | J — Release Candidate | Blocked by A–I acceptance | device evidence, all exact-head/main gates, artifact provenance and explicit release approval; current v0.7.0-preview.2 remains Wellness-only unsigned Debug |
@@ -300,8 +300,8 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 ### K — Quality closure
 - **K1 Docs-sync guard:** schema version و milestone state در README/FEATURES/STATUS یکسان؛ docs-sync محلی و سریع با regression برای drift.
 - **K2 Accessibility release suite:** تمام مقصدهای Planner، Calendar، Personal، Wellness، Reports، MT5 Inbox، Backup، Settings و Onboarding در RTL/LTR، font scale 1.0/1.3/1.8 و TalkBack semantics؛ Heavy suite فقط.
-- **K3 Reports correctness:** win rate، expectancy، profit factor، absolute P/L drawdown، stop-based R drawdown، longest loss streak، count of valid R، account/currency isolation، low-sample warning ۱–۲۹، symbol/close-weekday breakdown و local-calendar/DST boundaries؛ درصد DD بدون starting balance ممنوع. Code/tests در PR هستند و exact-head Fast Gate pending است.
-- **K4 Backup resilience:** corrupt/wrong-password/truncated/large/interrupted/older-version restore؛ عدم تغییر داده موجود در شکست.
+- **K3 Reports correctness:** تکمیل شد؛ win rate، expectancy، profit factor، absolute P/L drawdown، stop-based R drawdown، longest loss streak، count of valid R، account/currency isolation، low-sample warning ۱–۲۹، symbol/close-weekday breakdown و local-calendar/DST boundaries؛ درصد DD بدون starting balance ممنوع.
+- **K4 Backup resilience:** encode/decode bounded size، corrupt/wrong-password/tampered/truncated/future-version no-mutation، legacy v4 end-to-end repository restore، large dataset، injected Room transaction failure rollback و interrupted recovery journal retry؛ implementation در PR و Fast Gate pending.
 - **K5 Device acceptance:** چک‌لیست و اجرای مالک روی Galaxy A53 برای MT5، Health Connect، SAF، alarms/Doze/reboot، RTL/TalkBack و performance؛ Needs-User.
 - **K6 Persian calendar:** Jalali date logic و Persian digits با storage canonical و تست leap-year/timezone؛ dependency جدید فقط با ADR.
 
@@ -312,10 +312,10 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - **L3 Statistics v2:** expectancy، profit factor، max drawdown in R، streaks، symbol/session/weekday و heatmap ساعت×روز محلی؛ minimum-sample warning.
 - **L4 Saved filters/export:** فیلترهای ذخیره‌شده و CSV/Markdown export از طریق SAF.
 - **L5 Screenshot attachments — Needs-Owner:** ADR درباره backup inclusion/size پیش از پیاده‌سازی؛ پس از پذیرش، Photo Picker و app-private storage.
-- **L6 Local search:** جست‌وجوی notes/tags/symbols با normalization فارسی؛ بدون شبکه.
+- **L6 Local search:** `PersianTextNormalizer` domain core integrated؛ wiring به notes/tags/symbol search و saved filters باقی است؛ بدون شبکه.
 
 ### M — Risk rules و Prop-firm tracker
-- **M1 Rules:** سقف زیان روزانه/هفتگی، تعداد معامله و cooldown؛ هشدار محلی، نه اجرای سفارش.
+- **M1 Rules:** evaluator domain برای daily loss، max trades/day و cooldown integrated؛ DataStore rule store/editor و هشدار Trading/Today open؛ weekly limit هنوز open؛ thresholds فقط user-defined و هشدار غیرمسدودکننده.
 - **M2 Profiles:** پروفایل Prop Firm کاملاً دستی و threshold alerts بر اساس داده کاربر.
 - **M3 Position sizing:** فقط پس از account + instrument metadata معتبر؛ در غیر این صورت disabled؛ تست با داده مصنوعی.
 - **M4 Multi-account:** نماها و گزارش‌های محلی با جداسازی حساب/ارز.
@@ -327,7 +327,7 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - **N4 Extra Health Connect reads — Needs-Owner:** exercise/steps/heart rate فقط read-only؛ هر permission جدا، rationale و Play declaration review.
 
 ### O — Daily-use UX and security
-- **O1 App lock:** BiometricPrompt با USE_BIOMETRIC و fallback PIN؛ no biometric data stored.
+- **O1 App lock:** `AppLockPolicy` domain core integrated؛ BiometricPrompt/USE_BIOMETRIC، secure PIN hash storage، Permission Center، background/resume/recovery UI wiring open؛ biometric data و plaintext PIN هرگز ذخیره نمی‌شود.
 - **O2 Widgets/quick capture/Tile:** خلاصه محلی، quick capture امن و Quick Settings Tile بدون افشای اطلاعات حساس.
 - **O3 Session clocks:** London/NY/Tokyo/Tehran با IANA timezone و DST دستگاه، کاملاً offline.
 - **O4 Adaptive UI:** tablet/foldable، dynamic color و reduced motion.
@@ -336,7 +336,7 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - **O7 Contextual reminders:** opt-in، rule-based، rate-limited، deduplicated و سازگار با quiet hours.
 
 ### ترتیب اجرای این فازها
-Step A: WORKFLOW-02، dependency proof گروه REPO-01، DOC-03/K1 و O3 تکمیل شده‌اند؛ BRANCH-01 automation فعال است و حذف refs همچنان مالک‌محور است. پس از آن Step B به ترتیب K3، K4، K6، L1، L2، L3، L4، L6، سپس K5 اجرا می‌شود. K2 فقط در release preparation و با دستور مالک. Step C به ترتیب M1–M4، N1–N3، O1–O4، O6–O7 است. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند. ریزتسک‌ها در PLAN.md ثبت شده‌اند.
+Step A: WORKFLOW-02، dependency proof گروه REPO-01، DOC-03/K1 و O3 تکمیل شده‌اند؛ K3 نیز تکمیل شده؛ BRANCH-01 automation فعال است و حذف refs همچنان مالک‌محور است. پس از آن Step B به ترتیب K4، K6، L1، L2، L3، L4، L6، سپس K5 اجرا می‌شود. K2 فقط در release preparation و با دستور مالک. Step C به ترتیب M1–M4، N1–N3، O1–O4، O6–O7 است. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند. ریزتسک‌ها در PLAN.md ثبت شده‌اند.
 
 ## 11. نقشه پس از انتشار — Q تا U (Planned؛ اجرا ممنوع تا Gate مالک)
 

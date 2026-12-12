@@ -113,6 +113,22 @@ class FullAppBackupCodecTest {
         assertTrue(runCatching { FullAppBackupCodec.decode("{broken") }.isFailure)
     }
 
+
+    @Test
+    fun encodeRejectsSnapshotsLargerThanTheDecoderCanSafelyRead() {
+        val base = samplePayload()
+        val template = base.room.tradeRecords.single()
+        val oversizedTrades = (0..1_010).map { index ->
+            template.copy(
+                id = "oversized-trade-$index",
+                notes = "x".repeat(10_000),
+            )
+        }
+        val oversized = base.copy(room = base.room.copy(tradeRecords = oversizedTrades))
+
+        assertTrue(runCatching { FullAppBackupCodec.encode(oversized) }.isFailure)
+    }
+
     private fun samplePayload(): FullAppBackupPayload {
         val room = FullAppRoomSnapshot(
             exportedAtEpochMillis = 2_000L,
