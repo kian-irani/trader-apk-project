@@ -94,7 +94,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | NATIVE-14 | Native parity and legacy retirement | Legacy source, asset mirror and all 10 regression suites are archived outside APK; physical-device smoke remains |
 | NATIVE-15 | Native Release Candidate and Preview | Blocked until all quality and device gates pass |
 
-**Important trading boundary:** monetary position sizing remains disabled until the user supplies valid account and instrument contract metadata. The MT5 integration is intended to read supported notifications only. The app must never request broker passwords or place, modify or close orders.
+**Important trading boundary:** a journal-only monetary size preview is available only after the user manually confirms the account capital basis, currency, risk percentage and complete per-symbol contract/tick/lot specification. Missing or unconfirmed values keep sizing disabled; currencies must match and no FX conversion or inferred defaults are used. The preview does not place, modify or close an MT5 order. MT5 notifications remain read-only and opt-in; the app must never request broker passwords.
 
 ## Product principles
 
@@ -111,7 +111,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | Component | Current direction |
 |---|---|
 | Language & UI | Kotlin · Jetpack Compose · Material 3 |
-| Persistence | Room schema v10 · DataStore · Repository layer · full-app backup codec v7 |
+| Persistence | Room schema v11 · DataStore · Repository layer · full-app backup codec v8 (v7-compatible restore) |
 | Platform | Native Android APIs; local notifications and opt-in Health Connect |
 | Build | JDK 17 · Gradle Wrapper 8.14.8 · Android SDK 36 |
 | Quality gates | Fast PR gate: Room/data/domain tests and Debug build; Heavy validation: Compose UI, lint, Roborazzi, CodeQL and legacy regression |
