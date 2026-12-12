@@ -534,10 +534,10 @@ fun SettingsScreen(
     onOpenBackup: () -> Unit = {},
     onOpenWelcomeTour: () -> Unit = {},
     onResetPreferences: () -> Unit = {},
-    onSave: (AppSettings) -> Unit,
     riskProfiles: List<PropFirmRiskProfile> = emptyList(),
     onSaveRiskProfile: suspend (PropFirmRiskProfile) -> Unit = {},
     onDeleteRiskProfile: suspend (String) -> Unit = {},
+    onSave: (AppSettings) -> Unit,
 ) {
     var searchQuery by remember(settings) { mutableStateOf("") }
     var selectedGroup by remember(settings, initialGroup) { mutableStateOf(initialGroup) }
