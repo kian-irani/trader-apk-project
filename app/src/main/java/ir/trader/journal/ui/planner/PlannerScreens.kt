@@ -44,7 +44,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.components.TraderStateHost
 import ir.trader.journal.ui.components.TraderEmptyState
+import ir.trader.journal.ui.components.TraderScreenState
 import ir.trader.journal.ui.components.TraderLoadingState
 import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.ui.theme.TraderSpacing
@@ -286,11 +288,17 @@ fun PlannerScreen(
             TextButton(onClick = { onDateChange(selectedDate.plusWeeks(1)) }) { Text("هفته بعد") }
         }
         Text("فعالیت‌ها: ${summary.total}  •  انجام‌شده: ${summary.completed}", style = MaterialTheme.typography.bodyMedium)
-        if (isLoading) {
-            TraderLoadingState("در حال بارگذاری برنامه…", testTag = "planner_loading")
-        } else if (dayTasks.isEmpty()) {
-            TraderEmptyState("برای این روز فعالیتی وجود ندارد.", "اولین فعالیت را اضافه کنید تا برنامه این روز شکل بگیرد.", Modifier.testTag("planner_empty_state"))
-        } else {
+        TraderStateHost(
+            state = when {
+                isLoading -> TraderScreenState.Loading("در حال بارگذاری برنامه…", "planner_loading")
+                dayTasks.isEmpty() -> TraderScreenState.Empty(
+                    "برای این روز فعالیتی وجود ندارد.",
+                    "اولین فعالیت را اضافه کنید تا برنامه این روز شکل بگیرد.",
+                    "planner_empty_state",
+                )
+                else -> TraderScreenState.Success
+            },
+        ) {
             dayTasks.forEach { task ->
                 val status = statuses.firstOrNull { it.taskId == task.id && it.dateEpochDay == selectedDate.toEpochDay() }
                 PlannerTaskCard(
@@ -726,11 +734,17 @@ fun ChecklistScreen(
         Text("${summary.completed} از ${summary.total} انجام شده", style = MaterialTheme.typography.titleMedium)
         LinearProgressIndicator(progress = { summary.progressPercent / 100f }, modifier = Modifier.fillMaxWidth())
         actionError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        if (isLoading) {
-            TraderLoadingState("در حال بارگذاری چک‌لیست…", testTag = "checklist_loading")
-        } else if (dayTasks.isEmpty()) {
-            TraderEmptyState("چک‌لیست این روز خالی است.", "فعالیت‌های روز را از برنامه‌ریز اضافه کنید؛ هیچ موردی به‌صورت خودکار تکمیل نمی‌شود.", Modifier.testTag("checklist_empty_state"))
-        } else {
+        TraderStateHost(
+            state = when {
+                isLoading -> TraderScreenState.Loading("در حال بارگذاری چک‌لیست…", "checklist_loading")
+                dayTasks.isEmpty() -> TraderScreenState.Empty(
+                    "چک‌لیست این روز خالی است.",
+                    "فعالیت‌های روز را از برنامه‌ریز اضافه کنید؛ هیچ موردی به‌صورت خودکار تکمیل نمی‌شود.",
+                    "checklist_empty_state",
+                )
+                else -> TraderScreenState.Success
+            },
+        ) {
             dayTasks.forEach { task ->
                 val status = statuses.firstOrNull { it.taskId == task.id && it.dateEpochDay == selectedDate.toEpochDay() }
                 ChecklistTaskCard(

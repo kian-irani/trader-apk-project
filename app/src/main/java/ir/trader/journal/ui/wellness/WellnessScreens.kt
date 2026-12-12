@@ -25,9 +25,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.ui.components.TraderStateHost
 import ir.trader.journal.ui.components.TraderSectionHeader
+import ir.trader.journal.ui.components.TraderScreenState
 import ir.trader.journal.ui.components.TraderEmptyState
-import ir.trader.journal.ui.components.TraderLoadingState
 import ir.trader.journal.ui.components.TraderErrorState
 import ir.trader.journal.ui.components.TraderStatusChip
 import ir.trader.journal.ui.components.TraderStatusTone
@@ -125,11 +126,17 @@ fun WellnessScreen(
             }
         }
         error?.let { TraderErrorState(it, testTag = "wellness_error") }
-        if (visibleTabs.isEmpty()) {
-            TraderEmptyState("هیچ بخش فعالی در این صفحه وجود ندارد.", "برای نمایش تمرین، آب، تغذیه یا تمرکز، ماژول مربوط را از تنظیمات فعال کنید.", Modifier.testTag("wellness_disabled_state"))
-        } else if (isLoading) {
-            TraderLoadingState("در حال بارگذاری اطلاعات…", testTag = "wellness_loading")
-        } else {
+        TraderStateHost(
+            state = when {
+                visibleTabs.isEmpty() -> TraderScreenState.Disabled(
+                    "هیچ بخش فعالی در این صفحه وجود ندارد.",
+                    "برای نمایش تمرین، آب، تغذیه یا تمرکز، ماژول مربوط را از تنظیمات فعال کنید.",
+                    "wellness_disabled_state",
+                )
+                isLoading -> TraderScreenState.Loading("در حال بارگذاری اطلاعات…", "wellness_loading")
+                else -> TraderScreenState.Success
+            },
+        ) {
             when (tab) {
                 WellnessTab.WORKOUT -> WorkoutSection(
                     plans = workoutPlans,

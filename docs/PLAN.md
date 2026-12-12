@@ -54,7 +54,7 @@
 
 - **Local data deletion:** پاک‌سازی کامل داده‌های Room در این گروه ارائه نمی‌شود؛ پیش از پیاده‌سازی به طراحی جداگانه برای تأیید صریح، پشتیبان‌گیری و بازیابی نیاز دارد.
 - **P1-B persistence:** Room/Backup wiring برای semantic price، exact identity، partial-close fills و Initial/Current SL/TP همچنان Blocked است؛ migrationهای 7→8 و 8→9 و decode نسخه قدیمی Backup سه root-cause مستقل دارند؛ patch قبلی تکرار نشود و فقط پس از جداسازی fixture-level علت‌ها بازگشایی شود.
-- **P4 / K2 UI acceptance:** تغییرهای پایه route/state و RTL/font-scale در main هستند؛ full destination matrix، Roborazzi و TalkBack در Heavy validation فقط برای release preparation اجرا می‌شوند؛ Galaxy A53 و TalkBack واقعی Needs-User/مالک‌محور است؛ تا پیش از آن QA دستگاه Done نمی‌شود.
+- **P4 / K2 UI acceptance:** `TraderStateHost` در Planner/Checklist/Life/Wellness/Reports/Trading list استفاده می‌شود؛ adoption باقیمانده برای Today، Personal، TradingReports item-scope، Backup، Onboarding/Settings و MT5 Inbox باز است؛ full destination matrix، Roborazzi و TalkBack در Heavy validation فقط برای release preparation اجرا می‌شوند؛ Galaxy A53 و TalkBack واقعی Needs-User/مالک‌محور است.
 - **K2:** فقط با دستور مالک در Release preparation و Heavy suite.
 - **K5 و QA فیزیکی:** Galaxy A53 و دسترسی‌های واقعی، فقط توسط مالک.
 - **L5:** پیوست screenshot تا ADR اندازه/backup و تأیید مالک متوقف است.

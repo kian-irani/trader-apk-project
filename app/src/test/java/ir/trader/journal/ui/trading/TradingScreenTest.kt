@@ -27,6 +27,7 @@ import ir.trader.journal.domain.trading.TradeRiskRule
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
@@ -585,6 +586,66 @@ class TradingScreenTest {
         assertTrue(compose.onAllNodesWithText("PRIVATE_NOTE_CONTENT").fetchSemanticsNodes().isEmpty())
         assertTrue(compose.onAllNodesWithText("9988776655").fetchSemanticsNodes().isEmpty())
         compose.onNodeWithTag("trade_filter_export_confirm").assertHasClickAction()
+    }
+
+    @Test
+    fun closeImportShowsReadOnlyPreviewForTheExplicitlySelectedCandidate() {
+        val postedAt = 1_800_000_000_000L
+        val notification = Mt5PendingNotification(
+            id = "close-preview",
+            accountTicket = "123456",
+            eventKind = Mt5EventKind.DEAL,
+            referenceTicket = "987",
+            side = Mt5TradeSide.BUY,
+            volume = 0.1,
+            symbol = "XAUUSD",
+            price = 2650.5,
+            stopLoss = null,
+            takeProfit = null,
+            profit = 4.2,
+            profitCurrency = "USD",
+            postedAtEpochMillis = postedAt,
+            capturedAtEpochMillis = postedAt + 10L,
+            reviewed = false,
+        )
+        val openSell = TradeRecord(
+            id = "linked-open-sell",
+            symbol = "XAUUSD",
+            direction = TradeDirection.SELL,
+            entryPrice = 2660.0,
+            volume = 0.1,
+            openedAtEpochMillis = postedAt - 60_000L,
+            mt5AccountTicket = "123456",
+        )
+        var approved = false
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = listOf(openSell),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    pendingNotifications = listOf(notification),
+                    onImportAsCloseTrade = { _, tradeId ->
+                        assertEquals(openSell.id, tradeId)
+                        approved = true
+                    },
+                )
+            }
+        }
+
+        compose.onNodeWithText("ثبت خروج").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertTrue(compose.onAllNodesWithTag(Mt5PreviewTags.CARD).fetchSemanticsNodes().isEmpty())
+        compose.onNodeWithTag("mt5_close_candidate_" + openSell.id).performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag(Mt5PreviewTags.CARD).performScrollTo().assertIsDisplayed()
+        assertTrue(compose.onAllNodesWithTag(Mt5PreviewTags.APPROVE).fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodesWithTag(Mt5PreviewTags.REJECT).fetchSemanticsNodes().isEmpty())
+        compose.runOnIdle { assertEquals(false, approved) }
+        compose.onNodeWithText("تأیید خروج").performClick()
+        compose.runOnIdle { assertEquals(true, approved) }
     }
 
 }

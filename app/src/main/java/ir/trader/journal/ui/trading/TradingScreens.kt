@@ -61,11 +61,14 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.ui.components.TraderStateHost
+import ir.trader.journal.ui.components.TraderScreenState
 import ir.trader.journal.ui.components.TraderSectionHeader
-import ir.trader.journal.ui.components.TraderLoadingState
 import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import ir.trader.journal.domain.trading.Mt5EventKind
+import ir.trader.journal.domain.trading.Mt5JournalChangePreview
+import ir.trader.journal.domain.trading.Mt5JournalChangePreviewBuilder
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
@@ -634,18 +637,23 @@ fun TradingScreen(
                 exportFailure?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("trade_filter_export_error")) }
             }
         }
-        if (isLoading) TraderLoadingState("در حال بارگذاری معاملات…", testTag = "trading_loading")
-        else if (trades.isEmpty()) TraderEmptyState(
-            title = "هنوز معامله‌ای ثبت نشده است.",
-            message = "پس از بررسی و ثبت دستی یک معامله، تاریخچه و گزارش آن در همین صفحه نمایش داده می‌شود.",
-            modifier = Modifier.testTag("trading_empty_state"),
-        )
-        else if (filteredTrades.isEmpty()) TraderEmptyState(
-            title = stringResource(R.string.trade_filter_no_results),
-            message = stringResource(R.string.trade_filter_no_results_message),
-            modifier = Modifier.testTag("trade_filter_no_results"),
-        )
-        else LazyColumn(modifier = Modifier.heightIn(max = 480.dp).testTag("trade_list"), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+        TraderStateHost(
+            state = when {
+                isLoading -> TraderScreenState.Loading("در حال بارگذاری معاملات…", "trading_loading")
+                trades.isEmpty() -> TraderScreenState.Empty(
+                    "هنوز معامله‌ای ثبت نشده است.",
+                    "پس از بررسی و ثبت دستی یک معامله، تاریخچه و گزارش آن در همین صفحه نمایش داده می‌شود.",
+                    "trading_empty_state",
+                )
+                filteredTrades.isEmpty() -> TraderScreenState.NoData(
+                    stringResource(R.string.trade_filter_no_results),
+                    stringResource(R.string.trade_filter_no_results_message),
+                    "trade_filter_no_results",
+                )
+                else -> TraderScreenState.Success
+            },
+        ) {
+LazyColumn(modifier = Modifier.heightIn(max = 480.dp).testTag("trade_list"), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             items(filteredTrades, key = { it.id }) { trade ->
                 val metrics = TradeRiskCalculator.calculate(trade)
                 Card(modifier = Modifier.testTag("trade_card_" + trade.id)) {
@@ -693,6 +701,7 @@ fun TradingScreen(
                     }
                 }
             }
+        }
         }
     }
     if (showSaveFilterDialog) {
@@ -890,6 +899,7 @@ fun TradingScreen(
                                 RadioButton(
                                     selected = selectedTradeId == trade.id,
                                     onClick = { selectedTradeId = trade.id },
+                                    modifier = Modifier.testTag("mt5_close_candidate_" + trade.id),
                                 )
                                 val accountLabel = trade.mt5AccountTicket?.let {
                                     "حساب MT5 ••••${it.takeLast(4)}"
@@ -911,6 +921,10 @@ fun TradingScreen(
                                 }
                             }
                         }
+                    }
+                    candidates.firstOrNull { it.id == selectedTradeId }?.let { selected ->
+                        (Mt5JournalChangePreviewBuilder.build(selected, notification) as? Mt5JournalChangePreview.Ready)
+                            ?.let { preview -> Mt5ChangePreviewCard(preview) }
                     }
                 }
             },

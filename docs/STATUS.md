@@ -49,7 +49,7 @@
 - K4 Backup: سقف encode/decode یکسان، رد ورودی‌های خراب بدون mutation، legacy v4 repository restore، rollback تراکنش Room و retry recovery journal در main ادغام شده‌اند؛ Fast Gate فعلی main موفق است.
 - L1-L2 Playbook/Psychology: کاتالوگ ستاپ‌های کاربرساخته و قابل‌بایگانی، snapshot قوانین هر معامله، چک‌لیست نرم، emotion قبل/بعد، mistake tags و plan-adherence در Room v10 / Backup v7 ذخیره می‌شوند؛ همه فیلدهای جدید اختیاری‌اند و checklist ذخیره معامله را مسدود نمی‌کند.
 - Docs sync: validator خالصِ schema/milestone/offline-first و parity اسناد/آدرس donation در Fast Gate اجرا می‌شود؛ بررسی existence مربوط به PR/SHA در Heavy باقی می‌ماند.
-- P4 UI/UX: Welcome guide از Settings دوباره باز می‌شود؛ گزارش‌های Life/Wellness در نبود داده state صریح دارند؛ archived habit history و active focus با داده موجود اشتباه نمی‌شوند؛ Backup حالت‌های busy/error دارد؛ Compose regressions در RTL/fontScale 1.8 برای Personal/Wellness/Reports/Backup/Onboarding افزوده شده‌اند. تقویم Jalali، ورودی ارقام فارسی و تاریخ گزارش‌های ترید در Planner/Personal/Reports اضافه شده‌اند؛ ذخیره‌سازی canonical Gregorian باقی مانده است؛ Heavy UI/TalkBack و Device QA همچنان بازند.
+- P4 UI/UX: `TraderStateHost` حالت‌های Loading/Empty/NoData/Error/Disabled/PermissionDenied/Success را با semantics و testTag پایدار رندر می‌کند؛ Planner/Checklist/Life/Wellness/Reports/Trading list به آن متصل‌اند؛ پیش‌نمایش تغییرات خروج MT5 فقط پس از انتخاب صریح معامله به‌صورت read-only نمایش داده می‌شود و عملیات ثبت خروج همچنان به تأیید مستقل کاربر نیاز دارد؛ Today/Personal/TradingReports item-scope/Backup/Onboarding/Settings/MT5 Inbox، Heavy UI/TalkBack و Device QA بازند.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
