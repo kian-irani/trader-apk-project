@@ -1,0 +1,80 @@
+{
+  "format": "life-trading-assistant-full-backup",
+  "schemaVersion": 1,
+  "exportedAtEpochMillis": 1700000000000,
+  "room": {
+    "plannerTasks": [],
+    "dailyTaskStatuses": [],
+    "sleepRecords": [],
+    "habits": [],
+    "habitLogs": [],
+    "tradeRecords": [
+      {
+        "id": "legacy-v1-trade",
+        "symbol": "XAUUSD",
+        "direction": "BUY",
+        "entryPrice": 1987.5,
+        "stopLoss": 1980.0,
+        "takeProfit": 2000.0,
+        "exitPrice": null,
+        "volume": 0.1,
+        "openedAtEpochMillis": 1699990000000,
+        "closedAtEpochMillis": null,
+        "profitLoss": null,
+        "notes": "Original v1 export",
+        "createdAtEpochMillis": 1699990000000,
+        "updatedAtEpochMillis": 1699990000001
+      }
+    ],
+    "workoutPlans": [],
+    "workoutSessions": [],
+    "exerciseSets": [],
+    "hydrationEntries": [],
+    "nutritionEntries": [],
+    "focusSessions": [],
+    "calendarEvents": [],
+    "financeTransactions": [],
+    "mt5InboxEvents": [
+      {
+        "id": "legacy-v1-inbox",
+        "deduplicationKey": "legacy-v1-key",
+        "accountTicket": "123456",
+        "eventKind": "DEAL",
+        "referenceTicket": "9001",
+        "side": "BUY",
+        "volume": 0.1,
+        "symbol": "XAUUSD",
+        "price": 1987.5,
+        "stopLoss": 1980.0,
+        "takeProfit": 2000.0,
+        "profit": 12.0,
+        "profitCurrency": "USD",
+        "postedAtEpochMillis": 1699990000100,
+        "capturedAtEpochMillis": 1699990000200,
+        "reviewState": "PENDING"
+      }
+    ]
+  },
+  "reminders": [
+    {
+      "id": "legacy-v1-reminder",
+      "title": "Water",
+      "note": null,
+      "hour": 8,
+      "minute": 30,
+      "daysMask": 127,
+      "oneTimeAtEpochMillis": null,
+      "isEnabled": true,
+      "createdAtEpochMillis": 1,
+      "updatedAtEpochMillis": 2
+    }
+  ],
+  "reminderLogs": [
+    {
+      "reminderId": "legacy-v1-reminder",
+      "dateEpochDay": 20000,
+      "outcome": "DONE",
+      "updatedAtEpochMillis": 3
+    }
+  ]
+}

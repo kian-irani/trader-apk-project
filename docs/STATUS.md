@@ -2,7 +2,7 @@
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Room schema v10 · full-app backup codec v7.
-CI: PRهای migration 8→9 و UI split روی exact head در Fast Gate سبز شدند؛ نتیجه‌ی post-merge main باید جداگانه بررسی شود.
+CI: GOV-RESET، migration 8→9، UI split، backup v1 fixture و post-merge main Fast Gate همگی روی SHA دقیق سبز شدند.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
@@ -16,7 +16,7 @@ CI: PRهای migration 8→9 و UI split روی exact head در Fast Gate سبز
 | NATIVE-13.1 | Implemented | regressionهای semantics اجزای مشترک وجود دارند؛ TalkBack واقعی باز است. |
 | NATIVE-14 | Partial | Legacy خارج APK و آرشیو شده؛ smoke روی دستگاه باز است. |
 | NATIVE-15 | Blocked | RC تا عبور همه Gateهای کیفیت و Device QA آماده نیست. |
-| P1-B | Partial | Migrationهای 7→8 و 8→9 با fixture تأیید شدند؛ decode پشتیبان قدیمی در PLAN باز است. |
+| P1-B | Implemented | Migrationهای 7→8 و 8→9 و decode fixture واقعی v1 در Fast Gate تأیید شدند. |
 
 ## Blocked
 - گروه‌های محصولی در PLAN با وضعیت Ready/وابستگی مشخص شده‌اند؛ P1-B دیگر Blocked نیست.
@@ -28,6 +28,6 @@ CI: PRهای migration 8→9 و UI split روی exact head در Fast Gate سبز
 - اجرای branch archive/delete، حذف refs، milestone administration و Dependabot approvals.
 
 ## اقدام بعدی
-1. شروع P1-B-BACKUP: fixture پشتیبان قدیمی را اضافه کن و شکست decode را پیش از اصلاح decoder بازتولید کن.
+1. شروع UI-V2: Design System v2 را از ui-v2-kit.md با تست‌های pure-domain آغاز و سپس صفحات را به آن متصل کن.
 2. در شاخه مستقل و فایل‌های disjoint، UI-V2 پس از اولین commit منسجم آماده PR شود.
 3. CI بر اساس اولین خطای علّی اصلاح شود؛ هیچ PASS، QA یا Release بدون شاهد exact-head ثبت نشود.
