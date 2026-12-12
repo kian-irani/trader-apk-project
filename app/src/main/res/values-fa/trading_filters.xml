@@ -35,6 +35,7 @@
     <string name="trade_filter_export_excluded_fields">شناسه معامله، نام حساب، شناسه و تیکت حساب/سفارش/دیل بروکر، یادداشت آزاد، چک‌لیست و اطلاعات روان‌شناسی، و تمام محتوای اعلان‌های MT5.</string>
     <string name="trade_filter_export_local_only">فایل فقط در مقصدی ذخیره می‌شود که با انتخاب‌گر اسناد Android تعیین می‌کنید؛ هیچ اطلاعاتی بارگذاری نمی‌شود.</string>
     <string name="trade_filter_export_save_file">انتخاب محل ذخیره فایل</string>
+    <string name="trade_filter_save_failed">ذخیره فیلتر انجام نشد. دوباره تلاش کنید.</string>
     <string name="trade_filter_export_saved">خروجی معاملات فیلترشده ذخیره شد.</string>
     <string name="trade_filter_export_failed">ذخیره خروجی در محل انتخاب‌شده انجام نشد.</string>
     <string name="trade_filter_date_apply">اعمال تاریخ</string>
