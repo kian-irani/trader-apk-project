@@ -43,9 +43,15 @@
 **پذیرش:** baseline واقعی سبز؛ هر drift واقعی به فایل دقیق اشاره کند و fail شود؛ تغییر script، unit tests، validator و docs در یک گروه.
 
 ### 6. K3 — صحت گزارش‌ها و فرمول‌ها
-- R، win rate، expectancy، profit factor، P/L گروه‌بندی‌شده، drawdown بر حسب R، streak و مرزهای روز/هفته را با synthetic/property tests بررسی کن.
-- timezone/DST، داده خالی/نامعتبر، currencyهای متفاوت و حداقل sample size را پوشش بده.
-- فرمول هر شاخص و معنای ورودی/خروجی را مستند کن؛ هیچ داده یا balance ناموجود تخمین زده نشود.
+**دامنه:** صحت آمار فقط بر داده‌های بسته‌شده و ثبت‌شده، در هر گروه account + explicit P/L currency؛ هیچ تبدیل ارز، balance، leverage یا position sizing تخمین زده نشود.
+- **P/L metrics:** برد = P/L مثبت؛ باخت = P/L منفی؛ سربه‌سر = صفر؛ win-rate مخرجش همه معاملات بسته دارای P/L معتبر است؛ expectancy = مجموع P/L تقسیم بر همان تعداد؛ profit factor = gross profit ÷ absolute gross loss و در نبود gross loss مقدار null/—.
+- **Monetary drawdown:** منحنی تجمعی P/L به ترتیب close-time، high-water mark از صفر، بیشترین افت مطلق از peak؛ درصد drawdown ممنوع چون initial balance معتبر در مدل وجود ندارد.
+- **R metrics:** realized R فقط وقتی entry، جهت، stop و exit معتبرند؛ R = حرکت خالص جهت‌دار ÷ فاصله entry تا stop ثبت‌شده. maximum drawdown R از منحنی تجمعی همین Rهای معتبر و با حفظ close order؛ streak فقط از P/Lهای بسته معتبر محاسبه شود؛ win یا breakeven streak را reset می‌کند. تعداد Rهای معتبر جدا از تعداد P/Lهای معتبر نمایش داده شود.
+- **Time windows:** هفته/ماه گزارش بر اساس روزهای تقویمی محلی و ZoneId کاربر؛ بازه ۷ روز شامل امروز و شش روز قبل از نیمه‌شب محلی است؛ DST، تغییر نیمه‌شب، داده دقیقاً روی boundary و تمام‌سوابق تست شوند.
+- **Sample policy:** در هر گروه حساب/ارز، ۱ تا ۲۹ معامله بسته دارای P/L معتبر هشدار کم‌نمونه؛ صفر معامله = no data؛ ۳۰ به بالا بدون هشدار. هشدار توصیفی است، نه پیش‌بینی یا تضمین.
+- تست‌های synthetic/property برای invariantهای count، gross/net، expectancy، profit factor، ordering، unknown currency، missing SL، DST gap/overlap و boundary. هیچ مقایسه‌ای بین currencyهای متفاوت یا unknown انجام نشود.
+- Breakdownهای symbol و weekday از داده ثبت‌شده؛ session فقط با ورودی صریح و مستند، نه inference از ساعت بروکر یا بازار. Heatmap و آمار پیشرفته‌تر در L3 جدا می‌ماند.
+**پذیرش:** Fast Gate سبز؛ فرمول‌ها و sample policy مستند؛ مقادیر غایب null/—؛ currencyها جدا؛ هیچ balance یا درصد DD ساختگی.
 
 ### 7. K4 — تاب‌آوری Backup و Restore
 - corrupt/truncated/wrong-password/large dataset/interrupted restore/old-version cases را پوشش بده.
