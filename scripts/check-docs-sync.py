@@ -12,6 +12,7 @@ from pathlib import Path
 from docs_sync_policy import (
     donation_wallet_errors,
     milestone_parity_errors,
+    offline_first_errors,
     schema_version_errors,
 )
 
@@ -50,6 +51,12 @@ if re.search(r"Project state\s*[—-]\s*\d|وضعیت پروژه\s*[—-]\s*[۰-
     errors.append("README files must not contain a hardcoded mutable project-state date")
 
 errors.extend(milestone_parity_errors(readme, readme_fa, status))
+errors.extend(offline_first_errors({
+    "README.md": readme,
+    "README.fa.md": readme_fa,
+    "docs/FEATURES.md": features,
+    "docs/STATUS.md": status,
+}))
 
 # VERSION is the canonical default version; build.gradle may override it only via APP_VERSION_NAME.
 version_match = re.search(r"versionName\(System\.getenv\('APP_VERSION_NAME'\)\s*\?:\s*'([^']+)'", app_gradle)
