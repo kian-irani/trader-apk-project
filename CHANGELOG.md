@@ -1,3 +1,9 @@
+## Unreleased — M3/M4 confirmed local account metadata and position sizing
+
+- Add local multi-account profiles and per-symbol contract/tick/lot specifications, all manually entered with source labels and confirmation timestamps. Missing fields remain nullable and use no inferred defaults.
+- Add a fail-closed journal-only sizing preview using same-currency, confirmed metadata and downward lot-step rounding; no FX conversion or MT5 order action.
+- Add Room migration 10→11 and backup codec v8 with v7-compatible decoding; preserve account and instrument metadata during full restore.
+
 ## Unreleased — shared Compose states and MT5 close preview
 
 - Add a reusable Loading/Empty/NoData/Error/Disabled/PermissionDenied/Success host across Planner, Checklist, Life, Wellness, combined Reports and the Trading list; show an LTR, read-only MT5 close diff only after the user selects a compatible journal trade. No new persistence, permission, network path or automatic journal write.
