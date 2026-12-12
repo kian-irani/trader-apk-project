@@ -35,6 +35,7 @@ import ir.trader.journal.ui.trading.formatTradeRatio
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.ZoneId
+import java.util.Locale
 
 private enum class ReportPeriod(val label: String, val days: Long?) {
     WEEK("۷ روز", 7L),
@@ -265,7 +266,7 @@ fun TradingReportsScreen(
                                         DayOfWeek.FRIDAY -> R.string.report_weekday_friday
                                     }
                                     Row(
-                                        Modifier.fillMaxWidth().testTag("report_weekday_${day.name.lowercase()}"),
+                                        Modifier.fillMaxWidth().testTag("report_weekday_${day.name.lowercase(Locale.ROOT)}"),
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                     ) {
                                         Text(stringResource(label), style = MaterialTheme.typography.titleSmall)
