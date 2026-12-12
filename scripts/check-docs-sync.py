@@ -59,33 +59,6 @@ missing = (en_ids | fa_ids) - status_ids
 if missing:
     errors.append(f"README milestone IDs missing from docs/STATUS.md: {sorted(missing)}")
 
-def classify_milestone_state(value: str) -> str:
-    text = value.casefold()
-    if any(word in text for word in ("blocked", "مسدود")):
-        return "blocked"
-    if any(word in text for word in ("implemented", "integrated", "merged", "done", "پیاده‌سازی شده", "ادغام شد", "انجام شده")):
-        return "implemented"
-    if any(word in text for word in ("partial", "in progress", "incomplete", "remain", "open", "removed", "verified", "ناقص", "باز", "در حال")):
-        return "partial"
-    return "unknown"
-
-def table_milestone_states(document: str, state_column: int = 2) -> dict[str, str]:
-    states: dict[str, str] = {}
-    for line in document.splitlines():
-        if not line.startswith("|"):
-            continue
-        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if len(cells) < 3:
-            continue
-        first, state = cells[0], cells[state_column]
-        ids = set(re.findall(r"NATIVE-\d+(?:\.\d+)?|UX-\d{2}", first))
-        for match in re.finditer(r"UX-(\d{2})\s*[.…]{1,3}\s*UX-(\d{2})", first):
-            start, end = int(match.group(1)), int(match.group(2))
-            ids.update(f"UX-{n:02d}" for n in range(start, end + 1))
-        for milestone in ids:
-            states[milestone] = classify_milestone_state(state)
-    return states
-
 en_states = table_milestone_states(readme)
 fa_states = table_milestone_states(readme_fa)
 status_states = table_milestone_states(status, state_column=1)
