@@ -18,18 +18,25 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
+import ir.trader.journal.domain.sessions.MarketSessionClock
 import ir.trader.journal.ui.components.TraderEmptyState
-import ir.trader.journal.ui.components.TraderLoadingState
+import ir.trader.journal.ui.components.TraderScreenState
+import ir.trader.journal.ui.components.TraderStateHost
+import ir.trader.journal.ui.components.v2.TraderHeroCard
+import ir.trader.journal.ui.components.v2.TraderSkeletonBlock
 import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.util.DateFormatter
-import ir.trader.journal.ui.dashboard.DailyProgressRing
 import ir.trader.journal.ui.dashboard.DailyTimeline
+import ir.trader.journal.ui.trading.SessionClockCard
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.domain.scheduling.nextPlannerTask
 import ir.trader.journal.domain.scheduling.scheduledTasksForDate
 import ir.trader.journal.domain.scheduling.summarizePlannerDay
+import java.time.Instant
 import java.time.LocalDate
 
 @Composable
@@ -39,7 +46,10 @@ fun TodayScreen(
     date: LocalDate,
     localeTag: String,
     currentMinuteOfDay: Int,
+    sessionNow: Instant = Instant.now(),
     isLoading: Boolean = false,
+    loadError: String? = null,
+    onRetry: (() -> Unit)? = null,
     onOpenPlanner: () -> Unit,
     onOpenLife: () -> Unit = {},
     onOpenWellness: () -> Unit = {},
@@ -56,6 +66,22 @@ fun TodayScreen(
     val summary = summarizePlannerDay(tasks, statuses, date)
     val nextTask = nextPlannerTask(tasks, statuses, date, currentMinuteOfDay)
     val dateLabel = remember(date, localeTag) { DateFormatter.longDate(date, localeTag) }
+    val activeSession = MarketSessionClock.statuses(sessionNow).firstOrNull { it.isOpen }
+    val activeSessionName = when (activeSession?.session?.id) {
+        "london" -> stringResource(R.string.session_london)
+        "new_york" -> stringResource(R.string.session_new_york)
+        "tokyo" -> stringResource(R.string.session_tokyo)
+        else -> null
+    }
+    val heroTitle = if (activeSessionName != null) {
+        stringResource(R.string.v2_today_active_session, activeSessionName)
+    } else {
+        stringResource(R.string.v2_today_next_step)
+    }
+    val heroHeadline = nextTask?.title ?: stringResource(R.string.v2_today_no_more_tasks)
+    val heroSupporting = nextTask?.startMinuteOfDay?.let {
+        stringResource(R.string.v2_today_task_time, formatMinute(it))
+    }
 
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
@@ -70,62 +96,71 @@ fun TodayScreen(
         ir.trader.journal.ui.trading.TradeRiskBanner(riskEvaluations)
         if (plannerEnabled) {
             if (isLoading) {
-                TraderLoadingState("در حال بارگذاری اطلاعات روز…", testTag = "today_loading")
-            } else if (dayTasks.isEmpty()) {
-                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    TraderEmptyState(
-                        title = "هنوز فعالیتی برای امروز برنامه‌ریزی نشده است.",
-                        message = "برای ساختن برنامه روزانه، یک فعالیت اضافه کنید.",
-                        modifier = Modifier.testTag("today_empty_state"),
+                Column(
+                    modifier = Modifier.fillMaxWidth().testTag("today_loading"),
+                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                ) {
+                    Text(stringResource(R.string.state_loading), style = MaterialTheme.typography.bodySmall)
+                    TraderSkeletonBlock(
+                        modifier = Modifier.testTag("today_loading_skeleton_header"),
+                        height = 28.dp,
                     )
-                    Button(
-                        onClick = onOpenPlanner,
-                        modifier = Modifier.fillMaxWidth().testTag("today_open_planner"),
-                    ) {
-                        Text("افزودن فعالیت")
-                    }
+                    TraderSkeletonBlock(
+                        modifier = Modifier.testTag("today_loading_skeleton_hero"),
+                        height = 112.dp,
+                    )
+                    TraderSkeletonBlock(
+                        modifier = Modifier.testTag("today_loading_skeleton_list"),
+                        height = 72.dp,
+                    )
                 }
+            } else if (loadError != null) {
+                TraderStateHost(
+                    state = TraderScreenState.Error(
+                        message = loadError,
+                        onRetry = onRetry,
+                        testTag = "today_error",
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {}
             } else {
-                Card {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(TraderSpacing.lg),
-                        horizontalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        DailyProgressRing(progressPercent = summary.progressPercent)
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                TraderHeroCard(
+                    title = heroTitle,
+                    headline = heroHeadline,
+                    progressPercent = summary.progressPercent,
+                    modifier = Modifier.testTag("today_hero"),
+                    supporting = heroSupporting,
+                ) {
+                    SessionClockCard(
+                        now = sessionNow,
+                        modifier = Modifier.testTag("today_session_hours"),
+                    )
+                }
+                if (dayTasks.isEmpty()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                        TraderEmptyState(
+                            title = "هنوز فعالیتی برای امروز برنامه‌ریزی نشده است.",
+                            message = "برای ساختن برنامه روزانه، یک فعالیت اضافه کنید.",
+                            modifier = Modifier.testTag("today_empty_state"),
+                        )
+                        Button(
+                            onClick = onOpenPlanner,
+                            modifier = Modifier.fillMaxWidth().testTag("today_open_planner"),
                         ) {
-                            Text("پیشرفت امروز", style = MaterialTheme.typography.titleMedium)
-                            Text("${summary.completed} از ${summary.total} فعالیت انجام شده")
-                            Text("شروع‌شده: ${summary.started}  •  ردشده: ${summary.skipped}", style = MaterialTheme.typography.bodySmall)
+                            Text("افزودن فعالیت")
                         }
                     }
-                }
-                Card {
-                    Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                        Text("اقدام بعدی", style = MaterialTheme.typography.titleMedium)
-                        if (nextTask == null) {
-                            Text("برای ادامه روز فعالیت باقی نمانده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        } else {
-                            Text(nextTask.title, style = MaterialTheme.typography.titleLarge)
-                            Text(
-                                nextTask.startMinuteOfDay?.let(::formatMinute) ?: "بدون ساعت مشخص",
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
+                } else {
+                    Text("برنامه زمانی امروز", style = MaterialTheme.typography.titleMedium)
+                    DailyTimeline(
+                        tasks = dayTasks,
+                        statuses = statuses,
+                        date = date,
+                        currentMinuteOfDay = currentMinuteOfDay,
+                    )
+                    Button(onClick = onOpenPlanner, modifier = Modifier.fillMaxWidth().testTag("today_open_planner")) {
+                        Text("رفتن به برنامه‌ریز")
                     }
-                }
-                Text("برنامه زمانی امروز", style = MaterialTheme.typography.titleMedium)
-                DailyTimeline(
-                    tasks = dayTasks,
-                    statuses = statuses,
-                    date = date,
-                    currentMinuteOfDay = currentMinuteOfDay,
-                )
-                Button(onClick = onOpenPlanner, modifier = Modifier.fillMaxWidth().testTag("today_open_planner")) {
-                    Text("رفتن به برنامه‌ریز")
                 }
             }
         } else {
