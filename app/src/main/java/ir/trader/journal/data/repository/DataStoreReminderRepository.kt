@@ -106,7 +106,8 @@ class DataStoreReminderRepository internal constructor(
         store.edit { preferences ->
             val current = decodeReminders(preferences[remindersKey].orEmpty())
             val target = current.firstOrNull { it.id == reminderId }
-            val keepGeneratedCancellation = target?.id?.startsWith("planner-task:") == true &&
+            val keepGeneratedCancellation = target != null &&
+                target.id.startsWith("planner-task:") &&
                 target.generatedContentFingerprint != null
             val retained = if (keepGeneratedCancellation) {
                 current.map { reminder ->
