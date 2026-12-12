@@ -25,7 +25,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
-import ir.trader.journal.ui.components.v2.traderEnter
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
@@ -52,7 +51,7 @@ fun DailyTimeline(
     } else {
         Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             var markerShown = false
-            scheduled.forEachIndexed { index, task ->
+            scheduled.forEach { task ->
                 val minute = task.startMinuteOfDay ?: 0
                 if (!markerShown && minute >= now) {
                     NowMarker(now)
@@ -60,15 +59,15 @@ fun DailyTimeline(
                 }
                 val state = statuses.firstOrNull { it.taskId == task.id && it.dateEpochDay == dayEpoch }?.state
                     ?: DailyTaskState.PLANNED
-                TimelineTaskRow(task, state, entranceIndex = index)
+                TimelineTaskRow(task, state)
             }
             if (!markerShown) NowMarker(now)
             if (unscheduled.isNotEmpty()) {
                 Text("بدون زمان مشخص", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                unscheduled.forEachIndexed { index, task ->
+                unscheduled.forEach { task ->
                     val state = statuses.firstOrNull { it.taskId == task.id && it.dateEpochDay == dayEpoch }?.state
                         ?: DailyTaskState.PLANNED
-                    TimelineTaskRow(task, state, showUnscheduledTime = true, entranceIndex = scheduled.size + index)
+                    TimelineTaskRow(task, state, showUnscheduledTime = true)
                 }
             }
         }
@@ -97,7 +96,6 @@ private fun TimelineTaskRow(
     task: PlannerTask,
     state: DailyTaskState,
     showUnscheduledTime: Boolean = false,
-    entranceIndex: Int = 0,
 ) {
     val markerColor = when (state) {
         DailyTaskState.DONE -> MaterialTheme.colorScheme.primary
@@ -109,7 +107,6 @@ private fun TimelineTaskRow(
     }
     Row(
         modifier = Modifier.fillMaxWidth()
-            .traderEnter(entranceIndex)
             .testTag("timeline_task_${task.id}")
             .semantics(mergeDescendants = true) {
                 val time = if (showUnscheduledTime) "بدون زمان" else formatTimelineMinute(task.startMinuteOfDay ?: 0)
