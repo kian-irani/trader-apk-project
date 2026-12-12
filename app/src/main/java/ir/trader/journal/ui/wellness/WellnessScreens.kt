@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.components.TraderStateHost
+import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.ui.components.TraderScreenState
 import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.components.TraderErrorState
