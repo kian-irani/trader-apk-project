@@ -109,6 +109,45 @@ def table_milestone_states(document: str, state_column: int = 2) -> dict[str, st
     return states
 
 
+def milestone_parity_errors(
+    english_readme: str,
+    persian_readme: str,
+    status_document: str,
+) -> list[str]:
+    english_ids = milestone_ids(english_readme)
+    persian_ids = milestone_ids(persian_readme)
+    status_ids = all_milestone_ids(status_document)
+    errors: list[str] = []
+    if english_ids != persian_ids:
+        errors.append(
+            "README milestone tables differ: "
+            f"en-only={sorted(english_ids - persian_ids)}, "
+            f"fa-only={sorted(persian_ids - english_ids)}"
+        )
+    missing = (english_ids | persian_ids) - status_ids
+    if missing:
+        errors.append(f"README milestone IDs missing from docs/STATUS.md: {sorted(missing)}")
+
+    english_states = table_milestone_states(english_readme)
+    persian_states = table_milestone_states(persian_readme)
+    status_states = table_milestone_states(status_document, state_column=1)
+    # STATUS records the UX range in its narrative summary rather than individual table rows.
+    if re.search(r"UX-00.{0,12}UX-07.{0,100}(?:Partial|ناقص)", status_document, re.IGNORECASE):
+        status_states.update({f"UX-{number:02d}": "partial" for number in range(8)})
+    for milestone in sorted(english_ids):
+        expected = status_states.get(milestone, "unknown")
+        if english_states.get(milestone, "unknown") != persian_states.get(milestone, "unknown"):
+            errors.append(f"README milestone state differs between languages for {milestone}")
+        if expected == "unknown":
+            errors.append(f"docs/STATUS.md has no normalized state for {milestone}")
+        elif english_states.get(milestone, "unknown") != expected:
+            errors.append(
+                f"README milestone state for {milestone} differs from STATUS: "
+                f"README={english_states.get(milestone, 'unknown')}, STATUS={expected}"
+            )
+    return errors
+
+
 def donation_wallets(document: str) -> list[str]:
     return sorted(set(WALLET_PATTERN.findall(document)))
 
