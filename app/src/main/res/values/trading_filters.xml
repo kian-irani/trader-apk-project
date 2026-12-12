@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trade_filter_title">Filter trade journal</string>
+    <string name="trade_filter_date_basis">Date range uses each trade's close time (open time for open trades). Session windows are approximate local business hours and can overlap.</string>
+    <string name="trade_filter_search_label">Search notes, symbols, setup and tags</string>
+    <string name="trade_filter_symbol_label">Symbol</string>
+    <string name="trade_filter_account_label">Journal account label</string>
+    <string name="trade_filter_setup_label">Setup</string>
+    <string name="trade_filter_any_setup">Any setup</string>
+    <string name="trade_filter_session_label">Approximate session</string>
+    <string name="trade_filter_any_session">Any session</string>
+    <string name="trade_filter_london">London</string>
+    <string name="trade_filter_new_york">New York</string>
+    <string name="trade_filter_tokyo">Tokyo</string>
+    <string name="trade_filter_from_date_value">From: %1$s</string>
+    <string name="trade_filter_to_date_value">To: %1$s</string>
+    <string name="trade_filter_any_date">Any date</string>
+    <string name="trade_filter_clear">Clear filters</string>
+    <string name="trade_filter_save">Save filter</string>
+    <string name="trade_filter_export">Export filtered</string>
+    <string name="trade_filter_results_count">%1$d matching out of %2$d trades</string>
+    <string name="trade_filter_saved_title">Saved filters</string>
+    <string name="trade_filter_remove">Remove</string>
+    <string name="trade_filter_no_results">No trades match these filters</string>
+    <string name="trade_filter_no_results_message">Change or clear one or more local filters to see journal entries.</string>
+    <string name="trade_filter_save_title">Save current filter</string>
+    <string name="trade_filter_name_label">Filter name</string>
+    <string name="trade_filter_export_preview_title">Review export before saving</string>
+    <string name="trade_filter_export_preview_count">%1$d filtered trades will be exported.</string>
+    <string name="trade_filter_export_csv">CSV</string>
+    <string name="trade_filter_export_markdown">Markdown</string>
+    <string name="trade_filter_export_included">Included fields</string>
+    <string name="trade_filter_export_included_fields">Symbol, direction, open/close time in the selected time zone, recorded entry/stop/target/exit prices, recorded volume, recorded P/L and currency, and setup name.</string>
+    <string name="trade_filter_export_excluded">Excluded by default</string>
+    <string name="trade_filter_export_excluded_fields">Trade IDs, account labels, broker account/order/deal tickets, free-text notes, checklist and psychology data, and all MT5 notification content.</string>
+    <string name="trade_filter_export_local_only">The file is written only to a destination you select with Android's document picker. Nothing is uploaded.</string>
+    <string name="trade_filter_export_save_file">Choose file location</string>
+    <string name="trade_filter_export_saved">Filtered trade export saved.</string>
+    <string name="trade_filter_export_failed">Could not save the export to the selected location.</string>
+    <string name="trade_filter_date_apply">Apply date</string>
+</resources>
