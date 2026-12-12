@@ -92,23 +92,6 @@ import java.util.Locale
 
 
 @Composable
-private fun TradeSummaryMetricCard(
-    label: String,
-    value: String,
-    modifier: Modifier = Modifier,
-) {
-    Card(modifier = modifier.heightIn(min = 76.dp)) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(TraderSpacing.md),
-            verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
-        ) {
-            Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(value, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
-        }
-    }
-}
-
-@Composable
 fun TradingScreen(
     trades: List<TradeRecord>,
     primarySymbol: String,
@@ -224,61 +207,7 @@ fun TradingScreen(
                 serverUtcOffsetMinutes = brokerUtcOffsetHours?.times(60),
             )
         }
-        Card {
-            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
-                Text("خلاصه معاملات بسته‌شده", style = MaterialTheme.typography.titleMedium)
-                val scoredCount = closedGroups.sumOf { it.summary.scoredTradeCount }
-                val winCount = closedGroups.sumOf { it.summary.wins }
-                val overallWinRate = if (scoredCount == 0) null else winCount * 100.0 / scoredCount
-                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    TradeSummaryMetricCard(
-                        label = "معاملات بسته",
-                        value = closed.size.toString(),
-                        modifier = Modifier.weight(1f).testTag("trade_metric_closed"),
-                    )
-                    TradeSummaryMetricCard(
-                        label = "نتیجه معتبر",
-                        value = scoredCount.toString(),
-                        modifier = Modifier.weight(1f).testTag("trade_metric_scored"),
-                    )
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    TradeSummaryMetricCard(
-                        label = "تعداد برد",
-                        value = winCount.toString(),
-                        modifier = Modifier.weight(1f).testTag("trade_metric_wins"),
-                    )
-                    TradeSummaryMetricCard(
-                        label = "نرخ برد",
-                        value = overallWinRate?.let { formatTradePercent(it) + "%" } ?: "—",
-                        modifier = Modifier.weight(1f).testTag("trade_metric_win_rate"),
-                    )
-                }
-                Text("دارای ارز معتبر: ${closed.count { it.profitLoss != null && it.profitCurrencyCode != null }}  |  P/L بدون ارز: ${closed.count { it.profitLoss != null && it.profitCurrencyCode == null }}", style = MaterialTheme.typography.bodySmall)
-                if (closedGroups.isEmpty()) {
-                    TraderEmptyState(
-                        "هنوز نتیجهٔ مالی ثبت نشده است.",
-                        "پس از ثبت خروج و مقدار سود یا زیان همراه با ارز معتبر، خلاصه عملکرد اینجا نمایش داده می‌شود.",
-                        Modifier.testTag("trading_results_empty"),
-                    )
-                } else {
-                    closedGroups.forEach { group ->
-                        Text(
-                            "حساب: ${group.accountAlias ?: "مشخص‌نشده"}  •  ارز: ${group.profitCurrencyCode ?: "نامشخص"}",
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                        Text(
-                            "خالص: ${if (group.summary.scoredTradeCount == 0) "—" else formatTradePrice(group.summary.netProfit)}  •  برد: ${group.summary.wins}  •  نرخ برد: ${group.summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—"}",
-                        )
-                    }
-                }
-                Text(
-                    "سود/زیان فقط در همان حساب و ارز جمع می‌شود؛ مقادیر با ارز نامشخص در گروه جدا می‌مانند.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
+        TradeSummarySection(closed = closed, groups = closedGroups)
 
         TradeSetupsSection(
             activeSetups = activeSetups,
@@ -351,297 +280,123 @@ fun TradingScreen(
             onEdit = { editing = it; showEditor = true },
             onDelete = { deleteTarget = it },
         )
-    if (showSaveFilterDialog) {
-        AlertDialog(
-            onDismissRequest = { showSaveFilterDialog = false },
-            title = { Text(stringResource(R.string.trade_filter_save_title)) },
-            text = {
-                OutlinedTextField(
-                    value = savedFilterName,
-                    onValueChange = { savedFilterName = it.take(40) },
-                    modifier = Modifier.fillMaxWidth().testTag("trade_filter_name"),
-                    label = { Text(stringResource(R.string.trade_filter_name_label)) },
-                    singleLine = true,
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    enabled = savedFilterName.isNotBlank(),
-                    onClick = {
-                        val saved = runCatching {
-                            SavedTradeFilter(name = savedFilterName.trim(), criteria = filterCriteria)
-                        }.getOrNull()
-                        if (saved != null) {
-                            coroutineScope.launch {
-                                runCatching { onSaveFilter(saved) }
-                                    .onSuccess {
-                                        filterFailure = null
-                                        selectedSavedFilterId = saved.id
-                                        showSaveFilterDialog = false
-                                    }
-                                    .onFailure { filterFailure = context.getString(R.string.trade_filter_save_failed) }
-                            }
+    TradeFilterDialogHost(
+        showSaveFilterDialog = showSaveFilterDialog,
+        savedFilterName = savedFilterName,
+        onSavedFilterNameChange = { savedFilterName = it.take(40) },
+        onDismissSaveFilter = { showSaveFilterDialog = false },
+        onConfirmSaveFilter = {
+            val saved = runCatching {
+                SavedTradeFilter(name = savedFilterName.trim(), criteria = filterCriteria)
+            }.getOrNull()
+            if (saved != null) {
+                coroutineScope.launch {
+                    runCatching { onSaveFilter(saved) }
+                        .onSuccess {
+                            filterFailure = null
+                            selectedSavedFilterId = saved.id
+                            showSaveFilterDialog = false
                         }
-                    },
-                    modifier = Modifier.testTag("trade_filter_confirm_save"),
-                ) { Text(stringResource(R.string.trade_filter_save)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showSaveFilterDialog = false }) {
-                    Text(stringResource(R.string.cancel))
+                        .onFailure { filterFailure = context.getString(R.string.trade_filter_save_failed) }
                 }
-            },
-        )
-    }
-
-    if (showExportPreview) {
-        AlertDialog(
-            onDismissRequest = { showExportPreview = false },
-            modifier = Modifier.testTag("trade_filter_export_preview"),
-            title = { Text(stringResource(R.string.trade_filter_export_preview_title)) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    Text(stringResource(R.string.trade_filter_export_preview_count, filteredTrades.size))
-                    Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                        FilterChip(
-                            selected = exportFormat == TradeExportFormat.CSV,
-                            onClick = { exportFormat = TradeExportFormat.CSV },
-                            label = { Text(stringResource(R.string.trade_filter_export_csv)) },
-                        )
-                        FilterChip(
-                            selected = exportFormat == TradeExportFormat.MARKDOWN,
-                            onClick = { exportFormat = TradeExportFormat.MARKDOWN },
-                            label = { Text(stringResource(R.string.trade_filter_export_markdown)) },
-                        )
-                    }
-                    Text(stringResource(R.string.trade_filter_export_included), style = MaterialTheme.typography.labelLarge)
-                    Text(stringResource(R.string.trade_filter_export_included_fields), style = MaterialTheme.typography.bodySmall)
-                    Text(
-                        stringResource(R.string.trade_filter_export_excluded),
-                        style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier.testTag("trade_filter_export_excluded"),
-                    )
-                    Text(stringResource(R.string.trade_filter_export_excluded_fields), style = MaterialTheme.typography.bodySmall)
-                    Text(stringResource(R.string.trade_filter_export_local_only), style = MaterialTheme.typography.bodySmall)
-                }
-            },
-            confirmButton = {
-                TextButton(
-                    enabled = !exportBusy && filteredTrades.isNotEmpty(),
-                    onClick = {
-                        val text = TradeExportFormatter.format(
-                            trades = filteredTrades,
-                            setups = setups,
-                            timezoneId = timezoneId,
-                            localeTag = localeTag,
-                            format = exportFormat,
-                        )
-                        pendingExport?.fill(0)
-                        pendingExport = text.toByteArray(StandardCharsets.UTF_8)
-                        showExportPreview = false
-                        createExportDocument.launch(
-                            "trades-" + LocalDate.now(ZoneId.of(timezoneId)) + "." + exportFormat.extension,
-                        )
-                    },
-                    modifier = Modifier.testTag("trade_filter_export_confirm"),
-                ) { Text(stringResource(R.string.trade_filter_export_save_file)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showExportPreview = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            },
-        )
-    }
-
-    datePickerTarget?.let { target ->
-        TradeFilterDatePickerDialog(
-            selectedDate = pickerInitialDate,
-            localeTag = localeTag,
-            onDismiss = { datePickerTarget = null },
-            onDateSelected = { selected ->
-                val selectedEpochDay = selected.toEpochDay()
-                filterCriteria = when (target) {
-                    TradeDateTarget.FROM -> filterCriteria.copy(
-                        fromEpochDay = selectedEpochDay,
-                        toEpochDay = filterCriteria.toEpochDay?.takeIf { it >= selectedEpochDay },
-                    )
-                    TradeDateTarget.TO -> filterCriteria.copy(
-                        toEpochDay = selectedEpochDay,
-                        fromEpochDay = filterCriteria.fromEpochDay?.takeIf { it <= selectedEpochDay },
-                    )
-                }
-                selectedSavedFilterId = null
-                datePickerTarget = null
-            },
-        )
-    }
-
-    if (showClearHistoryConfirmation) {
-        AlertDialog(
-            onDismissRequest = { showClearHistoryConfirmation = false },
-            title = { Text("پاک‌سازی تاریخچه اعلان‌ها") },
-            text = { Text("فقط رویدادهای بررسی‌شده حذف می‌شوند؛ اعلان‌های در انتظار بررسی باقی می‌مانند.") },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        onClearReviewedHistory()
-                        showClearHistoryConfirmation = false
-                    },
-                    modifier = Modifier.testTag("mt5_confirm_clear_reviewed_history"),
-                ) { Text("پاک‌سازی") }
-            },
-            dismissButton = {
-                TextButton(onClick = { showClearHistoryConfirmation = false }) {
-                    Text("انصراف")
-                }
-            },
-        )
-    }
-    importOpenTarget?.let { notification ->
-        AlertDialog(
-            onDismissRequest = { importOpenTarget = null },
-            title = { Text("ثبت به‌عنوان معامله باز") },
-            text = {
-                Text(
-                    "${notification.symbol} • ${if (notification.side == Mt5TradeSide.BUY) "خرید" else "فروش"}\n" +
-                        "قیمت ورود: ${notification.price?.let(::formatTradePrice) ?: "بدون قیمت"}\n" +
-                        "حجم: ${formatTradePrice(notification.volume)}\n" +
-                        "این رویداد با تأیید شما به‌عنوان معامله جدید ثبت می‌شود.",
+            }
+        },
+        showExportPreview = showExportPreview,
+        filteredTradesCount = filteredTrades.size,
+        exportBusy = exportBusy,
+        exportFormat = exportFormat,
+        onExportFormatChange = { exportFormat = it },
+        onDismissExport = { showExportPreview = false },
+        onConfirmExport = {
+            val text = TradeExportFormatter.format(
+                trades = filteredTrades,
+                setups = setups,
+                timezoneId = timezoneId,
+                localeTag = localeTag,
+                format = exportFormat,
+            )
+            pendingExport?.fill(0)
+            pendingExport = text.toByteArray(StandardCharsets.UTF_8)
+            showExportPreview = false
+            createExportDocument.launch(
+                "trades-" + LocalDate.now(ZoneId.of(timezoneId)) + "." + exportFormat.extension,
+            )
+        },
+        datePickerTarget = datePickerTarget,
+        pickerInitialDate = pickerInitialDate,
+        localeTag = localeTag,
+        onDismissDatePicker = { datePickerTarget = null },
+        onDateSelected = { target, selected ->
+            val selectedEpochDay = selected.toEpochDay()
+            filterCriteria = when (target) {
+                TradeDateTarget.FROM -> filterCriteria.copy(
+                    fromEpochDay = selectedEpochDay,
+                    toEpochDay = filterCriteria.toEpochDay?.takeIf { it >= selectedEpochDay },
                 )
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    onImportAsOpenTrade(notification.id)
-                    importOpenTarget = null
-                }) { Text("تأیید و ثبت") }
-            },
-            dismissButton = { TextButton(onClick = { importOpenTarget = null }) { Text("انصراف") } },
-        )
-    }
-    importCloseTarget?.let { notification ->
-        val candidates = filterMt5CloseCandidates(notification, trades)
-        var selectedTradeId by remember(notification) { mutableStateOf<String?>(null) }
-        AlertDialog(
-            onDismissRequest = { importCloseTarget = null },
-            title = { Text("ثبت خروج روی معامله موجود") },
-            text = {
-                Column(
-                    modifier = Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
-                ) {
-                    Text("رویداد ${notification.symbol} با قیمت ${notification.price?.let(::formatTradePrice) ?: "ثبت‌نشده"}")
-                    Text(
-                        "حساب MT5: ${notification.accountTicket} • تیکت مرجع: ${notification.referenceTicket}",
-                    )
-                    Text("معاملات متصل به حساب دیگر نمایش داده نمی‌شوند؛ معاملات دستی/قدیمی بدون پیوند حساب فقط با انتخاب صریح شما قابل بررسی‌اند.")
-                    if (candidates.isEmpty()) {
-                        Text("معامله باز سازگار با نماد، حساب، زمان و حجم کامل پیدا نشد. رویداد را در صف نگه دارید یا اطلاعات معامله را بررسی کنید.")
-                    } else {
-                        Text("معامله‌ای را که این اعلان می‌بندد انتخاب کنید:")
-                        candidates.forEach { trade ->
-                            Row(
-                                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-                            ) {
-                                RadioButton(
-                                    selected = selectedTradeId == trade.id,
-                                    onClick = { selectedTradeId = trade.id },
-                                    modifier = Modifier.testTag("mt5_close_candidate_" + trade.id),
-                                )
-                                val accountLabel = trade.mt5AccountTicket?.let {
-                                    "حساب MT5 ••••${it.takeLast(4)}"
-                                } ?: "معامله دستی/قدیمی؛ حساب MT5 پیوند نشده"
-                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    Text(
-                                        "${if (trade.direction == TradeDirection.BUY) "خرید" else "فروش"} • ورود ${formatTradePrice(trade.entryPrice)} • حجم ${trade.volume?.let(::formatTradePrice) ?: "—"}",
-                                    )
-                                    Text(
-                                        "حساب ژورنال: ${trade.accountAlias?.takeIf(String::isNotBlank) ?: "مشخص‌نشده"}",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                    Text(
-                                        accountLabel,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                            }
-                        }
-                    }
-                    candidates.firstOrNull { it.id == selectedTradeId }?.let { selected ->
-                        (Mt5JournalChangePreviewBuilder.build(selected, notification) as? Mt5JournalChangePreview.Ready)
-                            ?.let { preview -> Mt5ChangePreviewCard(preview) }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(
-                    enabled = selectedTradeId != null && candidates.isNotEmpty(),
-                    onClick = {
-                        selectedTradeId?.let { onImportAsCloseTrade(notification.id, it) }
-                        importCloseTarget = null
-                    },
-                ) { Text("تأیید خروج") }
-            },
-            dismissButton = { TextButton(onClick = { importCloseTarget = null }) { Text("انصراف") } },
-        )
-    }
-    editingNotification?.let { notification ->
-        Mt5InboxEditDialog(
-            initial = notification,
-            onDismiss = { editingNotification = null },
-            onSave = { event ->
-                onEditNotification(notification.id, event)
-                editingNotification = null
-            },
-        )
-    }
-    if (showEditor) {
-        TradeEditorDialog(
-            initial = editing,
-            defaultSymbol = primarySymbol,
-            setups = setups,
-            onDismiss = { showEditor = false },
-            onSave = { onSaveTrade(it); showEditor = false },
-        )
-    }
-    if (setupEditorVisible) {
-        TradeSetupEditorDialog(
-            initial = editingSetup,
-            onDismiss = { setupEditorVisible = false },
-            onSave = { setup ->
-                onSaveSetup(setup)
-                setupEditorVisible = false
-                editingSetup = null
-            },
-        )
-    }
-    archiveSetupTarget?.let { setup ->
-        AlertDialog(
-            onDismissRequest = { archiveSetupTarget = null },
-            title = { Text(stringResource(R.string.trade_setup_archive_title)) },
-            text = { Text(stringResource(R.string.trade_setup_archive_message, setup.name)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        onArchiveSetup(setup.id)
-                        archiveSetupTarget = null
-                    },
-                    modifier = Modifier.testTag("trade_setup_confirm_archive"),
-                ) { Text(stringResource(R.string.trade_setup_archive)) }
-            },
-            dismissButton = { TextButton(onClick = { archiveSetupTarget = null }) { Text(stringResource(R.string.cancel)) } },
-        )
-    }
-    deleteTarget?.let { trade ->
-        AlertDialog(
-            onDismissRequest = { deleteTarget = null },
-            title = { Text("حذف معامله؟") },
-            text = { Text("این رکورد از ژورنال محلی حذف می‌شود.") },
-            confirmButton = { TextButton(onClick = { onDeleteTrade(trade.id); deleteTarget = null }) { Text("حذف") } },
-            dismissButton = { TextButton(onClick = { deleteTarget = null }) { Text("انصراف") } },
-        )
-    }
-}
-
+                TradeDateTarget.TO -> filterCriteria.copy(
+                    toEpochDay = selectedEpochDay,
+                    fromEpochDay = filterCriteria.fromEpochDay?.takeIf { it <= selectedEpochDay },
+                )
+            }
+            selectedSavedFilterId = null
+            datePickerTarget = null
+        },
+    )
+    Mt5NotificationDialogHost(
+        showClearHistoryConfirmation = showClearHistoryConfirmation,
+        importOpenTarget = importOpenTarget,
+        importCloseTarget = importCloseTarget,
+        trades = trades,
+        onDismissClearHistory = { showClearHistoryConfirmation = false },
+        onConfirmClearHistory = {
+            onClearReviewedHistory()
+            showClearHistoryConfirmation = false
+        },
+        onDismissImportOpen = { importOpenTarget = null },
+        onConfirmImportOpen = {
+            onImportAsOpenTrade(it.id)
+            importOpenTarget = null
+        },
+        onDismissImportClose = { importCloseTarget = null },
+        onConfirmImportClose = { notification, tradeId ->
+            onImportAsCloseTrade(notification.id, tradeId)
+            importCloseTarget = null
+        },
+    )
+    TradeManagementDialogHost(
+        editingNotification = editingNotification,
+        tradeEditorVisible = showEditor,
+        editingTrade = editing,
+        defaultSymbol = primarySymbol,
+        setups = setups,
+        setupEditorVisible = setupEditorVisible,
+        editingSetup = editingSetup,
+        archiveSetupTarget = archiveSetupTarget,
+        deleteTarget = deleteTarget,
+        onDismissEditingNotification = { editingNotification = null },
+        onSaveEditingNotification = { notification, event ->
+            onEditNotification(notification.id, event)
+            editingNotification = null
+        },
+        onDismissTradeEditor = { showEditor = false },
+        onSaveTrade = {
+            onSaveTrade(it)
+            showEditor = false
+        },
+        onDismissSetupEditor = { setupEditorVisible = false },
+        onSaveSetup = {
+            onSaveSetup(it)
+            setupEditorVisible = false
+            editingSetup = null
+        },
+        onDismissArchive = { archiveSetupTarget = null },
+        onConfirmArchive = {
+            onArchiveSetup(it.id)
+            archiveSetupTarget = null
+        },
+        onDismissDelete = { deleteTarget = null },
+        onConfirmDelete = {
+            onDeleteTrade(it.id)
+            deleteTarget = null
+        },
+    )

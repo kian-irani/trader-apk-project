@@ -1,48 +1,15 @@
 package ir.trader.journal.ui.trading
 
-import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.rememberDatePickerState
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.platform.LocalContext
-import ir.trader.journal.domain.model.SavedTradeFilter
-import ir.trader.journal.domain.model.TradeFilterCriteria
-import ir.trader.journal.domain.trading.TradeExportFormat
-import ir.trader.journal.domain.trading.TradeExportFormatter
-import ir.trader.journal.domain.trading.TradeFilterEngine
-import ir.trader.journal.domain.sessions.MarketSessionClock
-import ir.trader.journal.ui.planner.JalaliDatePickerDialog
-import ir.trader.journal.ui.util.DateFormatter
-import java.nio.charset.StandardCharsets
-import java.time.LocalDate
-import java.time.ZoneOffset
-import java.time.ZoneId
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.io.IOException
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -59,34 +26,13 @@ import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
-import ir.trader.journal.ui.components.TraderStateHost
-import ir.trader.journal.ui.components.TraderScreenState
-import ir.trader.journal.ui.components.TraderSectionHeader
-import ir.trader.journal.ui.components.TraderEmptyState
-import ir.trader.journal.domain.trading.Mt5CaptureWarning
-import ir.trader.journal.domain.trading.Mt5EventKind
-import ir.trader.journal.domain.trading.Mt5JournalChangePreview
-import ir.trader.journal.domain.trading.Mt5JournalChangePreviewBuilder
-import ir.trader.journal.domain.trading.Mt5NotificationEvent
-import ir.trader.journal.domain.trading.Mt5PendingNotification
-import ir.trader.journal.domain.trading.Mt5TradeSide
-import ir.trader.journal.domain.trading.filterMt5CloseCandidates
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeMistakeTag
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.TradeSetup
-import ir.trader.journal.domain.model.TradeSetupRule
 import ir.trader.journal.domain.calendar.PersianDigits
-import ir.trader.journal.domain.trading.TradeChecklist
 import ir.trader.journal.domain.trading.TradeNotesCodec
-import ir.trader.journal.domain.trading.TradeRiskCalculator
-import ir.trader.journal.domain.trading.TradeAnalytics
-import ir.trader.journal.domain.trading.TradeSetupAnalytics
-import androidx.compose.runtime.produceState
-import kotlinx.coroutines.delay
-import java.time.Instant
 import java.util.Currency
 import java.util.Locale
 
@@ -327,84 +273,6 @@ internal fun TradeEditorDialog(
 }
 
 @Composable
-internal fun TradeSetupEditorDialog(
-    initial: TradeSetup?,
-    onDismiss: () -> Unit,
-    onSave: (TradeSetup) -> Unit,
-) {
-    var name by remember(initial) { mutableStateOf(initial?.name.orEmpty()) }
-    var description by remember(initial) { mutableStateOf(initial?.description.orEmpty()) }
-    var rulesText by remember(initial) { mutableStateOf(initial?.rules?.joinToString("\n") { it.title }.orEmpty()) }
-    var error by remember(initial) { mutableStateOf<String?>(null) }
-    val invalidSetupMessage = stringResource(R.string.trade_setup_invalid)
-    val setupNameRequiredMessage = stringResource(R.string.trade_setup_name_required)
-    val setupRuleLimitMessage = stringResource(R.string.trade_setup_rule_limit)
-    val setupRuleDuplicateMessage = stringResource(R.string.trade_setup_rule_duplicate)
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(if (initial == null) R.string.trade_setup_create_title else R.string.trade_setup_edit_title)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                OutlinedTextField(
-                    name,
-                    { name = it.take(64); error = null },
-                    label = { Text(stringResource(R.string.trade_setup_name)) },
-                    singleLine = true,
-                    modifier = Modifier.testTag("trade_setup_name"),
-                )
-                OutlinedTextField(
-                    description,
-                    { description = it.take(500); error = null },
-                    label = { Text(stringResource(R.string.trade_setup_description_field)) },
-                    minLines = 2,
-                )
-                OutlinedTextField(
-                    rulesText,
-                    { rulesText = it; error = null },
-                    label = { Text(stringResource(R.string.trade_setup_rules_field)) },
-                    supportingText = { Text(stringResource(R.string.trade_setup_rules_help)) },
-                    minLines = 4,
-                    modifier = Modifier.testTag("trade_setup_rules"),
-                )
-                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    try {
-                        val normalizedName = name.trim()
-                        val rules = rulesText.lines().map(String::trim).filter(String::isNotEmpty)
-                        require(normalizedName.isNotBlank()) { setupNameRequiredMessage }
-                        require(rules.size <= 12) { setupRuleLimitMessage }
-                        require(rules.distinct().size == rules.size) { setupRuleDuplicateMessage }
-                        val oldRules = initial?.rules.orEmpty()
-                        val now = System.currentTimeMillis()
-                        onSave(
-                            TradeSetup(
-                                id = initial?.id ?: java.util.UUID.randomUUID().toString(),
-                                name = normalizedName,
-                                description = description.trim().ifBlank { null },
-                                rules = rules.mapIndexed { index, title ->
-                                    oldRules.getOrNull(index)?.copy(title = title) ?: TradeSetupRule(title = title)
-                                },
-                                isArchived = false,
-                                createdAtEpochMillis = initial?.createdAtEpochMillis ?: now,
-                                updatedAtEpochMillis = maxOf(now, initial?.createdAtEpochMillis ?: now),
-                            ),
-                        )
-                    } catch (failure: IllegalArgumentException) {
-                        error = failure.message ?: invalidSetupMessage
-                    }
-                },
-                modifier = Modifier.testTag("trade_setup_save"),
-            ) { Text(stringResource(R.string.trade_setup_save)) }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
-    )
-}
-
-@Composable
 private fun EmotionRatingRow(
     title: String,
     selected: Int?,
@@ -430,19 +298,6 @@ private fun EmotionRatingRow(
             }
         }
     }
-}
-
-internal fun mistakeTagResource(tag: String): Int = when (tag) {
-    TradeMistakeTag.FOMO.name -> R.string.trade_mistake_fomo
-    TradeMistakeTag.REVENGE.name -> R.string.trade_mistake_revenge
-    TradeMistakeTag.EARLY_ENTRY.name -> R.string.trade_mistake_early_entry
-    TradeMistakeTag.LATE_ENTRY.name -> R.string.trade_mistake_late_entry
-    TradeMistakeTag.EARLY_EXIT.name -> R.string.trade_mistake_early_exit
-    TradeMistakeTag.MOVED_STOP.name -> R.string.trade_mistake_moved_stop
-    TradeMistakeTag.OVERRISK.name -> R.string.trade_mistake_overrisk
-    TradeMistakeTag.IGNORED_SETUP.name -> R.string.trade_mistake_ignored_setup
-    TradeMistakeTag.OVERTRADING.name -> R.string.trade_mistake_overtrading
-    else -> R.string.trade_mistake_no_plan
 }
 
 @Composable

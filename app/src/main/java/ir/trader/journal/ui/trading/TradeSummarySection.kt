@@ -20,6 +20,8 @@ import ir.trader.journal.domain.trading.TradeAnalyticsGroup
 import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.components.v2.TraderStatTile
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.ui.trading.formatTradePercent
+import ir.trader.journal.ui.trading.formatTradePercent
 
 @Composable
 internal fun TradeSummarySection(
@@ -61,7 +63,7 @@ internal fun TradeSummarySection(
                 )
                 TraderStatTile(
                     label = stringResource(R.string.v2_trade_metric_win_rate),
-                    value = overallWinRate?.let { "${it.toInt()}%" } ?: "—",
+                    value = overallWinRate?.let { formatTradePercent(it) + "%" } ?: "—",
                     tone = PnlTone.FLAT,
                     modifier = Modifier.weight(1f).testTag("trade_metric_win_rate"),
                 )
@@ -103,7 +105,7 @@ internal fun TradeSummarySection(
                             )
                             TraderStatTile(
                                 label = stringResource(R.string.v2_trade_metric_win_rate),
-                                value = group.summary.winRatePercent?.let { "${it.toInt()}%" } ?: "—",
+                                value = group.summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—",
                                 tone = PnlTone.FLAT,
                                 modifier = Modifier.weight(1f).testTag("trade_group_win_rate_${group.trades.first().id}"),
                             )
