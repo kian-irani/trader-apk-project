@@ -586,6 +586,11 @@ fun TradingScreen(
                 )
                 if (savedFilters.isNotEmpty()) {
                     Text(stringResource(R.string.trade_filter_saved_title), style = MaterialTheme.typography.labelLarge)
+                    Text(
+                        stringResource(R.string.trade_filter_saved_local_only),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                         savedFilters.forEach { saved ->
                             Row(
