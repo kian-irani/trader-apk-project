@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
+import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
@@ -47,7 +48,11 @@ fun DailyTimeline(
     val unscheduled = tasks.filter { it.startMinuteOfDay == null }
     val now = currentMinuteOfDay.coerceIn(0, 1439)
     if (scheduled.isEmpty() && unscheduled.isEmpty()) {
-        Text("برای این روز فعالیتی برنامه‌ریزی نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = modifier)
+        TraderEmptyState(
+            "برای این روز فعالیتی برنامه‌ریزی نشده است.",
+            "می‌توانید یک فعالیت زمان‌دار یا بدون زمان اضافه کنید؛ خالی‌بودن برنامه به معنی انجام‌شدن کاری نیست.",
+            modifier.testTag("timeline_empty_state"),
+        )
     } else {
         Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             var markerShown = false
