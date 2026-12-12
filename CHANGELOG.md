@@ -1,4 +1,6 @@
 ## Unreleased
+- Replace Trading's legacy summary with semantic v2 stat tiles, signed P/L/R values, and an honest cumulative realized-R sparkline based only on closed trades with recorded initial risk.
+- Split Trading sections, report group components, and dialogs into feature-scoped Compose files while retaining MT5 review/import and local filter/export flows.
 - Redesign Today with a session-aware hero, accessible session hours, reduced-motion timeline rows and an honest skeleton loading state; make the shared trade-mistake label helper visible to the review UI.
 - Document the v2 component foundation and split the remaining Today, Trading/Reports, trade review, Settings and Welcome/Modules screen work into separately verifiable UI slices.
 - Add the v2 offline presentation rules, WCAG AA semantic palette tests, bilingual review/stepper resources, and reusable accessible Compose hero, metric, sparkline, choice, stepper and motion components.

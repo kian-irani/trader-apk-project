@@ -2,12 +2,12 @@
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Room schema v10 · full-app backup codec v7.
-CI: GOV-RESET، migration 8→9، backup v1، UI extraction و UI-V2.1 foundation روی SHA دقیق سبز شدند؛ Fast Gate فعلی main در حال اجراست.
+CI: Fast Gate + Room schema روی main فعلی سبز است؛ اجرای دقیق UI-V2.3 Trading/Reports روی شاخه مستقل در حال بررسی است.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
-| UX-00…UX-07 | Partial | foundation نسخه ۲ در repo ادغام شده؛ اتصال UI-V2.2 تا UI-V2.6 باز است. |
+| UX-00…UX-07 | Partial | foundation v2 و UI-V2.2 Today ادغام شده‌اند؛ UI-V2.3 Trading/Reports در جریان است و UI-V2.4 تا UI-V2.6 بازند. |
 | NATIVE-10 | Partial | parser/domain آماده‌تر از persistence است؛ MT5 semantic fields و exact identity نیازمند تکمیل‌اند. |
 | NATIVE-10.9 | Implemented | صلاحیت انتخاب معامله برای ثبت خروج در domain guard شده است. |
 | NATIVE-11 | Implemented | backup/restore خودکار پیاده شده؛ پذیرش فیزیکی SAF باز است. |
@@ -19,7 +19,7 @@ CI: GOV-RESET، migration 8→9، backup v1، UI extraction و UI-V2.1 foundatio
 | P1-B | Implemented | Migrationهای 7→8 و 8→9 و decode fixture واقعی v1 در Fast Gate تأیید شدند. |
 
 ## Blocked
-- گروه‌های محصولی در PLAN با وضعیت Ready/وابستگی مشخص شده‌اند؛ P1-B دیگر Blocked نیست.
+- گروه‌های باز و وابستگی‌ها فقط در PLAN نگه‌داری می‌شوند؛ P1-B دیگر Blocked نیست.
 - NATIVE-15 / RC تا تکمیل Fast Gate، Heavy release gate و Device QA مسدود می‌ماند.
 
 ## Needs-User
@@ -28,6 +28,6 @@ CI: GOV-RESET، migration 8→9، backup v1، UI extraction و UI-V2.1 foundatio
 - اجرای branch archive/delete، حذف refs، milestone administration و Dependabot approvals.
 
 ## اقدام بعدی
-1. اجرای UI-V2.2 Today: یافتن مقصد DailyProgressRing و اتصال Hero/skeleton/motion بدون تغییر منطق Planner.
-2. سپس هر زیرگروه UI-V2.3 تا UI-V2.6 در PR جدا و با فایل‌های disjoint/مرزبندی امن اجرا شود.
-3. Fast Gate روی exact head شرط merge است؛ Heavy/device QA جداگانه گزارش شود.
+1. تکمیل UI-V2.3 Trading/Reports: بررسی CI روی exact head، حفظ تست‌های Compose و squash-merge فقط پس از سبز شدن Fast Gate.
+2. سپس UI-V2.4 مرور معامله بدون تایپ، با استفاده از mapping مشترک و snapshot setup تازه.
+3. Fast Gate روی exact head شرط merge است؛ Heavy و Device QA جداگانه گزارش شوند.
