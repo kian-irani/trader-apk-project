@@ -448,11 +448,17 @@ private fun PlannerTemplateGenerationDialog(
                                 Text("و ${result.tasksToUpsert.size - 12} فعالیت دیگر در پیش‌نمایش", style = MaterialTheme.typography.bodySmall)
                             }
                             result.conflicts.take(4).forEach { conflict ->
-                                Text(
-                                    "تداخل «${conflict.proposed.title}» با «${conflict.existing.title}»",
-                                    color = MaterialTheme.colorScheme.error,
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
+                                val message = when (conflict.reason) {
+                                    ir.trader.journal.domain.model.PlannerGenerationConflictReason.EXISTING_ACTIVITY ->
+                                        "تداخل «${conflict.proposed.title}» با «${conflict.existing.title}»"
+                                    ir.trader.journal.domain.model.PlannerGenerationConflictReason.OUTSIDE_AWAKE_WINDOW ->
+                                        "«${conflict.proposed.title}» بیرون از بازه بیداری است."
+                                    ir.trader.journal.domain.model.PlannerGenerationConflictReason.NON_TRAINING_DAY ->
+                                        "«${conflict.proposed.title}» در روز تمرین انتخاب‌نشده قرار دارد."
+                                    ir.trader.journal.domain.model.PlannerGenerationConflictReason.OUTSIDE_TRADING_WINDOW ->
+                                        "«${conflict.proposed.title}» خارج از پنجره معاملاتی تنظیم‌شده است."
+                                }
+                                Text(message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                             }
                             if (result.conflicts.size > 4) {
                                 Text("و ${result.conflicts.size - 4} تعارض دیگر", style = MaterialTheme.typography.bodySmall)
