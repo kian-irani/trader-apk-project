@@ -14,6 +14,9 @@ Current implementation state belongs in [STATUS.md](STATUS.md), task progress in
 - **Consequence:** Existing NATIVE work remains open/deferred; sequencing does not imply completion.
 
 ## DEC-2026-12-07-03 — Android 26 navigation-bar theme compatibility
-- **Context:** Exact-head CI for PR #91 reported `android:windowLightNavigationBar` requires API 27 while minSdk is 26.
+- **Context:** CI reported `android:windowLightNavigationBar` requires API 27 while minSdk is 26.
 - **Decision:** Put this attribute only in API-27-qualified resource overlays; do not suppress Lint or raise minSdk.
 - **Consequence:** API 26 retains the base theme and higher APIs receive the navigation-bar appearance override.
+
+## DEC-2026-12-12-01 — Governance reset
+- **Decision:** Uploaded AGENTS and Revision 3 Operating Manual are canonical; PLAN is the only ordered execution queue, STATUS is a compact checkpoint, and docs-sync enforces only section 4 rules.
