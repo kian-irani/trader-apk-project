@@ -1,4 +1,5 @@
 ## Unreleased
+- Add an exported Room v8 fixture proving the 8→9 migration preserves existing Planner and MT5 inbox data; the exported v7 fixture separately verifies the nullable MT5 price conversion.
 - Reset governance sources, execution order, docs-sync scope and checkpoint status format.
 
 ## Unreleased — shared Compose states and MT5 close preview
