@@ -53,4 +53,9 @@
     <string name="settings_health_placeholder_title">داده‌های سلامت</string>
     <string name="settings_health_placeholder_detail">Health Connect اختیاری و فقط‌خواندنی است. از این صفحه هیچ مجوز سلامتی درخواست نمی‌شود.</string>
     <string name="onboarding_template_apply_error">اعمال قالب انتخاب‌شده انجام نشد. قالب را بررسی و دوباره تلاش کنید.</string>
+
+    <string name="settings_reset_preferences_title">بازنشانی تنظیمات</string>
+    <string name="settings_reset_preferences_detail">تنظیمات برنامه و قالب انتخاب‌شده به پیش‌فرض برمی‌گردند. ژورنال، تاریخچه برنامه و فایل‌های پشتیبان حذف نمی‌شوند.</string>
+    <string name="settings_reset_preferences_action">بازنشانی تنظیمات</string>
+    <string name="settings_reset_preferences_confirm">مطمئن هستید؟ فقط تنظیمات تغییر می‌کنند و سوابق محلی دست‌نخورده می‌مانند.</string>
 </resources>
