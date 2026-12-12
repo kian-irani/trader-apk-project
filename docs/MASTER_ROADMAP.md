@@ -65,7 +65,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 - Room و DataStore
 - Coroutines/Flow و معماری Presentation/Domain/Data
 - JDK 17، Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin 2.3.0 و Android SDK 36 طبق وضعیت Toolchain فعلی ثبت‌شده در CI/ADR.
-- یادداشت تاریخی نسخه‌های اولیه: migrationهای 5→6 و 6→7 در PRهای قدیمی اضافه شدند؛ نسخه جاری Room v10 و full-app backup codec v7 است.
+- یادداشت تاریخی نسخه‌های اولیه: migrationهای 5→6 و 6→7 در PRهای قدیمی اضافه شدند؛ نسخه جاری Room v11 و full-app backup codec v8 است.
 
 نسخه Toolchain تنها پس از بررسی سازگاری Kotlin/Compose/AGP/Gradle/JDK و CI تغییر می‌کند. PRهای Major Dependabot به‌صورت گروهی Merge نمی‌شوند.
 
