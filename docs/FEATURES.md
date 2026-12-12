@@ -20,7 +20,7 @@
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
 | Onboarding / Settings | Complete | Welcome tour مستقل، wizard resumable، انتخاب template و preview واقعی generator، ذخیره template ID، Settings گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in ادغام شده‌اند؛ حذف داده‌های Room خارج از دامنه است |
 | Module registry | Partial | Registry و جست‌وجوی Settings ادغام شده‌اند؛ تمام dependency/navigation/typed preference acceptance هنوز نیازمند بازبینی است |
-| Design system | Partial; P4 in progress | semantic theme و stateهای مشترک؛ Empty state دقیق برای Life/Wellness reports؛ Backup busy/error و test tags؛ Welcome guide از Settings قابل بازگشایی؛ RTL/font-scale 1.8 regressions برای Personal/Wellness/Reports/Backup/Onboarding؛ full Heavy/TalkBack و Device QA باز است |
+| Design system | Partial; P4 in progress | `TraderStateHost` قرارداد مشترک state با semantics و testTag پایدار را در Planner/Checklist/Life/Wellness/Reports/Trading list فراهم می‌کند؛ Empty و NoData جدا هستند؛ Welcome guide از Settings قابل بازگشایی و Backup busy/error دارد؛ adoption سایر مقصدها، Heavy/TalkBack و Device QA باز است |
 
 ## زندگی روزمره و بهره‌وری
 
