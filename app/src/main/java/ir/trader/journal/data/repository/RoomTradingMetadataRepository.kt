@@ -17,10 +17,10 @@ class RoomTradingMetadataRepository(
     private val instrumentDao: InstrumentMetadataDao,
 ) : TradingMetadataRepository {
     override fun observeAccounts(): Flow<List<TradingAccountMetadata>> =
-        accountDao.observeAll().map { rows -> rows.map(TradingAccountMetadataEntity::toDomain) }
+        accountDao.observeAll().map { rows -> rows.map { it.toDomain() } }
 
     override fun observeInstruments(): Flow<List<InstrumentMetadata>> =
-        instrumentDao.observeAll().map { rows -> rows.map(InstrumentMetadataEntity::toDomain) }
+        instrumentDao.observeAll().map { rows -> rows.map { it.toDomain() } }
 
     override suspend fun saveAccount(account: TradingAccountMetadata) {
         accountDao.upsert(
