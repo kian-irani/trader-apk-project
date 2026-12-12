@@ -16,7 +16,7 @@
 |---|---|---|
 | Android app runtime | Integrated | Kotlin/Compose؛ `NativeMainActivity` تنها launcher |
 | WebView / JavaScript Bridge | Removed from Android runtime | Legacy source و ۱۰ suite فقط زیر docs/archive/legacy-web؛ build/release/Heavy آن‌ها را از مسیر آرشیو اجرا می‌کنند؛ هیچ WebView یا asset mirror در APK نیست |
-| Room / DataStore | Integrated | Room schema فعلی v10؛ Migration 9→10 و snapshot KSP تولیدشده؛ Backup codec v7 |
+| Room / DataStore | Integrated | Room schema v11؛ Migration 10→11 برای metadata حساب/نماد و snapshot KSP در CI؛ Backup codec v8 با decode نسخه 7 |
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
 | Onboarding / Settings | Complete | Welcome tour مستقل، wizard resumable، انتخاب template و preview واقعی generator، ذخیره template ID، Settings گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in ادغام شده‌اند؛ حذف داده‌های Room خارج از دامنه است |
 | Module registry | Partial | Registry و جست‌وجوی Settings ادغام شده‌اند؛ تمام dependency/navigation/typed preference acceptance هنوز نیازمند بازبینی است |
@@ -47,9 +47,10 @@
 |---|---|---|
 | Manual trade journal | Integrated; UX QA open | CRUD محلی و فیلدهای معامله |
 | Trade checklist | Integrated; QA open | چک‌لیست پایدار |
-| Risk / R metrics | Integrated; correctness QA open | محاسبات R و اعتبارسنجی جهت SL/TP؛ position sizing پولی غیرفعال |
+| Risk / R metrics | Integrated; correctness QA open | محاسبات R و اعتبارسنجی جهت SL/TP؛ sizing فقط به‌صورت پیش‌نمایش ژورنال و با داده دستیِ تأییدشده، ارز یکسان و rounding رو به پایین فعال است؛ داده ناقص/نامعتبر disabled می‌ماند |
 | Advisory trade rules | Domain core integrated; settings/banner wiring open | daily loss، max trades/day و cooldown فقط با thresholdهای user-defined؛ UNKNOWN در نبود P/L/currency؛ هشدار محلی و غیرمسدودکننده؛ weekly rule هنوز open |
 | Account / P&L currency | Integrated | alias محلی و nullable ISO-4217؛ داده قدیمی نامشخص باقی می‌ماند؛ گروه‌بندی گزارش جداگانه |
+| Account / instrument metadata | Partial; M3/M4 validation | پروفایل چندحسابی و مشخصات نماد فقط با منبع و زمان تأیید user-entered؛ nullable و قابل پشتیبان‌گیری؛ sizing تنها با metadata کامل، ارز یکسان و tick/stop معتبر فعال است؛ بدون FX conversion یا مقادیر پیش‌فرض |
 | Trading reports | Integrated; K3 + L3 statistics v2 | expectancy/PF، drawdown مطلق P/L و R، loss streak و R معتبر؛ breakdown نماد/سشن/روز؛ heatmap کامل ۷×۲۴ بر پایه زمان بسته‌شدن و timezone انتخابی، خانه‌های خالی صریح و هشدار نمونه کم برای هر سلول/سشن؛ ارزهای مخلوط تجمیع نمی‌شوند |
 | Market session clocks | Integrated; local-only | ساعت‌های محلی London/New York/Tokyo با IANA/DST، ساعت تهران و broker offset ذخیره‌شده؛ ساعت کاری تقریبی و غیررسمی؛ بدون network یا market data |
 | Native MT5 NotificationListener | Implemented; physical lifecycle QA open | Android Notification Access + رضایت داخل برنامه؛ هر دو Gate لازم‌اند |
