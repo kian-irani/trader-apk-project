@@ -66,7 +66,7 @@ class OnboardingSettingsScreenTest {
         advanceToSave()
         composeRule.runOnIdle {
             assertNotNull(completed)
-            assertEquals(setOf("sleep", "trading"), completed!!.enabledModules)
+            assertEquals(AppSettings().enabledModules - "planner", completed!!.enabledModules)
         }
     }
 
@@ -128,11 +128,74 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithTag("onboarding_timezone").assertIsDisplayed()
     }
 
+    private fun advanceToRoutine() {
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_wake_time").assertIsDisplayed()
+    }
+
     private fun advanceToSave() {
         repeat(3) {
             composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         }
         composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+    }
+
+    @Test
+    fun wizardPersistsRoutineWindowsAndSelectedPlannerTemplateOnlyAtCompletion() {
+        var savedProfile: ir.trader.journal.domain.model.OnboardingProfile? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(
+                    initial = AppSettings(),
+                    onComplete = {},
+                    onProfileSaved = { _, profile -> savedProfile = profile },
+                )
+            }
+        }
+
+        advanceToProfile()
+        advanceToRoutine()
+        composeRule.onNodeWithTag("onboarding_wake_time")
+            .performTextClearance()
+            .performTextInput("07:45")
+        composeRule.onNodeWithTag("onboarding_sleep_time")
+            .performTextClearance()
+            .performTextInput("00:30")
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_window_start_london")
+            .performTextClearance()
+            .performTextInput("10:30")
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_template_checkbox_builtin:practice")
+            .performScrollTo()
+            .performClick()
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+
+        composeRule.runOnIdle {
+            assertNotNull(savedProfile)
+            assertEquals(465, savedProfile!!.wakeMinuteOfDay)
+            assertEquals(30, savedProfile!!.sleepMinuteOfDay)
+            assertEquals(630, savedProfile!!.tradingWindows.first { it.id == "london" }.startMinuteOfDay)
+            assertEquals("builtin:practice", savedProfile!!.selectedPlannerTemplateId)
+            assertTrue(savedProfile!!.welcomeTourCompleted)
+        }
+    }
+
+    @Test
+    fun wizardResumesAtTheSavedStepAndCanNavigateBack() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(
+                    initial = AppSettings(),
+                    onComplete = {},
+                    initialProfile = ir.trader.journal.domain.model.OnboardingProfile(lastCompletedStep = 2),
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("onboarding_wake_time").assertIsDisplayed()
+        composeRule.onNodeWithTag("onboarding_back").performScrollTo().performClick()
+        composeRule.onNodeWithText("پروفایل").assertIsDisplayed()
     }
 
     @Test
