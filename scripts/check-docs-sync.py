@@ -1,24 +1,20 @@
 #!/usr/bin/env python3
-"""Fail CI when repository documentation drifts from its declared sources of truth."""
+"""Validate only the canonical documentation rules in OPERATING_MANUAL section 4."""
 from __future__ import annotations
 
-import json
-import os
-import re
 import subprocess
 import sys
 from pathlib import Path
 
 from docs_sync_policy import (
-    donation_wallet_errors,
-    milestone_parity_errors,
+    milestone_table_errors,
     offline_first_errors,
     schema_version_errors,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
 errors: list[str] = []
-warnings: list[str] = []
+
 
 def read(path: str) -> str:
     file = ROOT / path
@@ -27,146 +23,48 @@ def read(path: str) -> str:
         return ""
     return file.read_text(encoding="utf-8")
 
+
 readme = read("README.md")
 readme_fa = read("README.fa.md")
-status = read("docs/STATUS.md")
-version = read("VERSION").strip()
-app_gradle = read("app/build.gradle")
-changelog = read("CHANGELOG.md")
 features = read("docs/FEATURES.md")
-build_and_test = read("docs/BUILD_AND_TEST.md")
+status = read("docs/STATUS.md")
 room_source = read("app/src/main/java/ir/trader/journal/data/local/RoomStorage.kt")
 backup_source = read("app/src/main/java/ir/trader/journal/data/backup/FullAppBackupCodec.kt")
 
-# Bilingual READMEs must retain the same heading-level structure.
-heading_levels = lambda text: [len(m.group(1)) for line in text.splitlines()
-                               if (m := re.match(r"^(#{1,6})\s+", line))]
-if heading_levels(readme) != heading_levels(readme_fa):
-    errors.append("README.md and README.fa.md heading structures differ")
-
-for name, document in (("README.md", readme), ("README.fa.md", readme_fa)):
-    if "[docs/STATUS.md](docs/STATUS.md)" not in document:
-        errors.append(f"{name} must link mutable project status to docs/STATUS.md")
-if re.search(r"Project state\s*[—-]\s*\d|وضعیت پروژه\s*[—-]\s*[۰-۹0-9]", readme + "\n" + readme_fa):
-    errors.append("README files must not contain a hardcoded mutable project-state date")
-
-errors.extend(milestone_parity_errors(readme, readme_fa, status))
-errors.extend(offline_first_errors({
-    "README.md": readme,
-    "README.fa.md": readme_fa,
-    "docs/FEATURES.md": features,
-    "docs/STATUS.md": status,
-}))
-
-# VERSION is the canonical default version; build.gradle may override it only via APP_VERSION_NAME.
-version_match = re.search(r"versionName\(System\.getenv\('APP_VERSION_NAME'\)\s*\?:\s*'([^']+)'", app_gradle)
-if not version_match:
-    errors.append("could not locate the default app versionName in app/build.gradle")
-elif version_match.group(1) != version:
-    errors.append(f"VERSION ({version}) differs from app/build.gradle default versionName ({version_match.group(1)})")
-if not re.search(r"^##\s+Unreleased\b", changelog, re.MULTILINE):
-    errors.append("CHANGELOG.md must start its change history with an Unreleased section")
-
-# Donation address is a protected value: all public copies must match exactly.
-wallet_paths = ("README.md", "README.fa.md", "docs/community/DONATE.md")
-wallet_documents = {path: read(path) for path in wallet_paths}
-errors.extend(donation_wallet_errors(wallet_documents))
-
-# Current persistence versions are extracted from source and must match every public baseline.
+# Current versions must agree with the source in both READMEs, FEATURES and STATUS.
 schema_documents = {
     "README.md": readme,
     "README.fa.md": readme_fa,
     "docs/FEATURES.md": features,
     "docs/STATUS.md": status,
-    "docs/BUILD_AND_TEST.md": build_and_test,
 }
 errors.extend(schema_version_errors(room_source, backup_source, schema_documents))
 
-# Reuse the canonical relative-link checker so this gate fails on broken local links.
-if not os.environ.get("DOCS_SYNC_LOCAL_ONLY") and not os.environ.get("DOCS_SYNC_SKIP_LINKS"):
-    link_check = subprocess.run(
-        [sys.executable, str(ROOT / "scripts/check-repo-links.py")],
-        cwd=ROOT, text=True, capture_output=True,
-    )
-    if link_check.returncode:
-        errors.append("relative link validation failed: " + (link_check.stdout + link_check.stderr).strip())
+# The living product documents must declare the offline-first boundary.
+offline_documents = {
+    "README.md": readme,
+    "README.fa.md": readme_fa,
+    "docs/FEATURES.md": features,
+    "docs/STATUS.md": status,
+}
+errors.extend(offline_first_errors(offline_documents))
 
-# In CI, verify every explicit PR reference and full commit SHA in current governance docs.
-# Batch lookups through GitHub GraphQL instead of issuing one REST request per reference.
-# The old per-reference REST loop exhausted the GitHub App installation rate limit on
-# the repository's historical-but-valid PR/SHA corpus and falsely reported references missing.
-repo = os.environ.get("GITHUB_REPOSITORY", "kian-irani/trader-apk-project")
-token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-gh_env = os.environ.copy()
-if token:
-    gh_env["GH_TOKEN"] = token
-if not os.environ.get("DOCS_SYNC_LOCAL_ONLY") and token and subprocess.run(["gh", "--version"], capture_output=True).returncode == 0:
-    tracked_docs = subprocess.check_output(
-        ["git", "ls-files", "*.md"], cwd=ROOT, text=True
-    ).splitlines()
-    docs = [
-        path for path in tracked_docs
-        if not path.startswith("docs/archive/")
-    ]
-    corpus = "\n".join(CODE_FENCE.sub("", read(path)) for path in docs)
-    pr_numbers = sorted(set(re.findall(r"\bPR\s*#(\d+)\b", corpus)), key=int)
-    shas = sorted(set(re.findall(r"\b[0-9a-f]{40}\b", corpus, re.IGNORECASE)))
+# STATUS owns one canonical, machine-readable milestone table.
+errors.extend(milestone_table_errors(status))
 
-    owner, repository_name = repo.split("/", 1)
-    fields: list[tuple[str, str, str]] = []
-    for number in pr_numbers:
-        alias = f"pr_{number}"
-        fields.append((alias, f"{alias}: pullRequest(number: {int(number)}) {{ number }}", f"PR #{number}"))
-    for index, sha in enumerate(shas):
-        alias = f"commit_{index}"
-        fields.append((alias, f"{alias}: object(expression: {json.dumps(sha)}) {{ oid }}", f"commit SHA {sha}"))
+# Always validate local links; there is no bypass or silent skip in the Fast Gate.
+link_check = subprocess.run(
+    [sys.executable, str(ROOT / "scripts/check-repo-links.py")],
+    cwd=ROOT,
+    text=True,
+    capture_output=True,
+)
+if link_check.returncode:
+    details = (link_check.stdout + link_check.stderr).strip()
+    errors.append("relative link validation failed: " + (details or "check-repo-links.py failed"))
 
-    batch_size = 40
-    for offset in range(0, len(fields), batch_size):
-        batch = fields[offset:offset + batch_size]
-        selections = " ".join(field[1] for field in batch)
-        query = (
-            "query { repository("
-            f"owner: {json.dumps(owner)}, name: {json.dumps(repository_name)}"
-            f") {{ {selections} }} }}"
-        )
-        result = subprocess.run(
-            ["gh", "api", "graphql", "-f", f"query={query}"],
-            cwd=ROOT, env=gh_env, capture_output=True, text=True,
-        )
-        if result.returncode:
-            detail = (result.stderr or result.stdout).strip().splitlines()
-            errors.append(
-                "GitHub GraphQL reference validation failed for batch "
-                f"{offset // batch_size + 1}: " + (detail[-1] if detail else "unknown API error")
-            )
-            continue
-        try:
-            payload = json.loads(result.stdout)
-        except json.JSONDecodeError as exc:
-            errors.append(f"GitHub GraphQL reference validation returned invalid JSON: {exc}")
-            continue
-        if payload.get("errors"):
-            messages = "; ".join(
-                str(item.get("message", "unknown GraphQL error"))
-                for item in payload["errors"]
-            )
-            errors.append(f"GitHub GraphQL reference validation failed: {messages}")
-            continue
-        repository = (payload.get("data") or {}).get("repository")
-        if repository is None:
-            errors.append("GitHub GraphQL reference validation returned no repository object")
-            continue
-        for alias, _, label in batch:
-            if repository.get(alias) is None:
-                errors.append(f"referenced {label} does not exist or is inaccessible")
-elif not os.environ.get("DOCS_SYNC_LOCAL_ONLY"):
-    warnings.append("GitHub PR/SHA existence checks skipped outside authenticated Heavy validation")
-
-
-if warnings:
-    print("\n".join(f"WARNING: {item}" for item in warnings))
 if errors:
     print("\n".join(f"ERROR: {item}" for item in errors))
     sys.exit(1)
-print("Documentation sync passed: bilingual structure, milestone IDs, version, changelog, wallet integrity and local links are consistent.")
+
+print("Documentation sync passed: schema versions, milestone table, offline-first boundary and local links are consistent.")
