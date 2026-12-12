@@ -44,7 +44,7 @@
 ## اقدام بعدی
 1. P1-B: semantic inbox persistence و Backup compatibility همچنان Blocked است و برای همان علت migration/restore تکرار اصلاح انجام نمی‌شود.
 2. گروه بعدی مجاز P2: قالب‌های برنامه و generator قطعی با Preview و regeneration ایمن؛ سپس P3 و P4 طبق PLAN.
-4. پس از P0–P4، Step A تکمیلی DOC-03، سپس Step B و C؛ K2 فقط Release preparation؛ L5/N4/O5 و مجوزهای جدید Needs-Owner.
+3. پس از P0–P4، Step A تکمیلی DOC-03، سپس Step B و C؛ K2 فقط Release preparation؛ L5/N4/O5 و مجوزهای جدید Needs-Owner.
 
 ## آخرین تغییر تحویل
 - MT5 Position Modified: parser دامنه‌ای old/new SL و TP را parse و Unspecified/Set/Remove را تفکیک می‌کند؛ چون Room v8 این مقادیر را نگه نمی‌دارد، Inbox capture آن را fail-closed رد می‌کند.
@@ -58,7 +58,7 @@
 | شناسه | وضعیت نرمال‌شده | شاهد / خروجی باقی‌مانده |
 |---|---|---|
 | NATIVE-09/10 | Partial | ژورنال دستی و MT5 Inbox موجود؛ grammar کامل و lifecycle باز است. |
-| NATIVE-10 | Partial | operation/type، Position Modified و ticket matching باز است. |
+| NATIVE-10 | Partial | operation/type و domain parser برای Position Modified ادغام شده؛ ticket matching و persistence باز است. |
 | NATIVE-10.9 | Implemented | eligibility فیلتر candidate خروج و regression آن ادغام شده است. |
 | NATIVE-11 | Implemented | Room/DataStore Backup/Restore و recovery tests موجودند؛ پذیرش فیزیکی SAF باز است. |
 | NATIVE-12 | Implemented | Reports برای Life/Trading/Wellness/Finance موجودند؛ صحت نهایی فرمول‌ها و UX باز است. |
