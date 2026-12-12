@@ -146,10 +146,10 @@ class TradeRiskRulesTest {
 
 
     @Test
-    fun weeklyDrawdownUsesSaturdayFirstLocalWeekAndExcludesPriorWeek() {
+    fun weeklyNetLossUsesSaturdayFirstLocalWeekAndExcludesPriorWeek() {
         val saturday = Instant.parse("2026-01-10T09:00:00Z").toEpochMilli()
         val fridayBefore = Instant.parse("2026-01-09T09:00:00Z").toEpochMilli()
-        val rule = TradeRiskRule.WeeklyDrawdownLimit(100.0, "USD")
+        val rule = TradeRiskRule.WeeklyLossLimit(100.0, "USD")
         val evaluation = one(
             rule,
             trade("saturday", -50.0, openedAt = saturday - 60_000L, closedAt = saturday),
@@ -161,8 +161,8 @@ class TradeRiskRulesTest {
     }
 
     @Test
-    fun weeklyDrawdownFailsClosedOnMissingOrMixedCurrencyDataInTheCurrentWeek() {
-        val rule = TradeRiskRule.WeeklyDrawdownLimit(100.0, "USD")
+    fun weeklyNetLossFailsClosedOnMissingOrMixedCurrencyDataInTheCurrentWeek() {
+        val rule = TradeRiskRule.WeeklyLossLimit(100.0, "USD")
         assertEquals(RuleStatus.UNKNOWN, one(rule, trade("missing", null)).status)
         assertEquals(RuleStatus.UNKNOWN, one(rule, trade("mixed", -10.0, cur = "EUR")).status)
     }
@@ -201,7 +201,7 @@ class TradeRiskRulesTest {
         )
         assertEquals(
             RuleStatus.UNKNOWN,
-            one(TradeRiskRule.WeeklyDrawdownLimit(100.0, "USD"), incomplete).status,
+            one(TradeRiskRule.WeeklyLossLimit(100.0, "USD"), incomplete).status,
         )
         assertEquals(
             RuleStatus.UNKNOWN,
