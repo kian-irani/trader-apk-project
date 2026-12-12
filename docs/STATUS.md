@@ -43,7 +43,8 @@
 - Market sessions: ساعت محلی London/New York/Tokyo با IANA/DST و ساعت مستقل تهران در Trading نمایش داده می‌شود؛ ساعت کاری صرفاً تخمینی و برچسب‌خورده است؛ زمان سرور فقط از broker offset ذخیره‌شده در Settings خوانده می‌شود؛ بدون شبکه یا market data.
 - K3 Reports: محاسبات پایه expectancy/PF، absolute P/L و stop-based R drawdown، longest loss streak، شمار R معتبر، هشدار نمونه و جداسازی account/currency در Fast Gate پوشش دارند.
 - L3 Statistics v2: heatmap واقعی ۷×۲۴ شنبه‌محور بر اساس زمان بسته‌شدن و IANA timezone؛ شمار معاملات و شدت رنگ (نه سود/زیان)، محتوای TalkBack برای هر خانه، حالت خالی open-only، هشدار نمونه کم برای سلول/سشن و آزمون DST/هم‌پوشانی سشن‌ها؛ بدون تغییر Room/Backup.
-- Domain cores: `TradeRiskRuleEvaluator` برای daily loss/max trades/cooldown، `AppLockPolicy` برای fail-closed local lock و `PersianTextNormalizer` برای جست‌وجوی آفلاین در domain main هستند؛ DataStore/UI/biometric/search-screen wiring هنوز باز است و هیچ order action یا permission تازه‌ای اضافه نشده است.
+- L4/L6 Journal filters, search and export: فیلتر ترکیبی نماد/حساب/ستاپ/سشن/بازه تاریخ، saved filters در DataStore محلی، جست‌وجوی فارسی نرمال‌شده در یادداشت/نماد/ستاپ/برچسب‌ها و CSV/Markdown از SAF با preview؛ شناسه‌ها، account label، ticket بروکر، یادداشت و metadata روان‌شناسی در خروجی پیش‌فرض حذف‌اند؛ بدون Room migration یا network.
+- Domain cores: `TradeRiskRuleEvaluator` برای daily loss/max trades/cooldown، `AppLockPolicy` برای fail-closed local lock و `PersianTextNormalizer` برای جست‌وجوی آفلاین در domain main هستند؛ local trade-journal search به normalizer متصل شده و saved filters در DataStore هستند؛ wiring قوانین ریسک و biometric UI همچنان باز است و هیچ order action یا permission تازه‌ای اضافه نشده است.
 - K4 Backup: سقف encode/decode یکسان، رد ورودی‌های خراب بدون mutation، legacy v4 repository restore، rollback تراکنش Room و retry recovery journal در main ادغام شده‌اند؛ Fast Gate فعلی main موفق است.
 - L1-L2 Playbook/Psychology: کاتالوگ ستاپ‌های کاربرساخته و قابل‌بایگانی، snapshot قوانین هر معامله، چک‌لیست نرم، emotion قبل/بعد، mistake tags و plan-adherence در Room v10 / Backup v7 ذخیره می‌شوند؛ همه فیلدهای جدید اختیاری‌اند و checklist ذخیره معامله را مسدود نمی‌کند.
 - Docs sync: validator خالصِ schema/milestone/offline-first و parity اسناد/آدرس donation در Fast Gate اجرا می‌شود؛ بررسی existence مربوط به PR/SHA در Heavy باقی می‌ماند.
@@ -52,7 +53,7 @@
 
 ## اقدام بعدی
 1. P1-B persistence همچنان Blocked است؛ علت‌های مستقل migration 7→8، migration 8→9 و decode نسخه قدیمی backup باید جداگانه تحلیل شوند؛ patch قبلی تکرار نشود.
-2. L1/L2 و L3 در main موجودند؛ آمار فقط از داده ثبت‌شده و در محدوده حساب/ارز محاسبه می‌شود؛ گروه اجرایی بعدی L4 + L6 (فیلترهای ذخیره‌شده، خروجی و جست‌وجوی فارسی محلی) است.
+2. L1/L2، L3 و L4/L6 در main موجودند؛ export فقط فیلدهای بازبینی‌شده و بدون شناسه‌های شخصی/بروکری را از SAF می‌نویسد؛ گروه اجرایی بعدی M1-M2 است.
 3. K2 فقط release preparation است؛ Heavy UI/TalkBack و Galaxy A53 باز و Needs-User هستند؛ L5/N4/O5 همچنان نیازمند ADR/مالک‌اند.
 
 ## آخرین تغییر تحویل

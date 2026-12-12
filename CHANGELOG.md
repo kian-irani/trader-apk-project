@@ -1,3 +1,8 @@
+## Unreleased — L4/L6 local journal filters, search and export
+
+- Add combined symbol/account/setup/approximate-session/local-date filters, saved DataStore filters, Persian-normalized on-device journal search, and CSV/Markdown export through Android SAF.
+- Show a pre-export field review; the default export omits trade IDs, account labels, broker tickets, free-text notes, checklist/psychology data and MT5 notification content. No Room migration or network path.
+
 ## Unreleased — L3 professional trading statistics
 
 - Render the complete Saturday-first 7×24 close-time heatmap in the selected IANA time zone, including empty cells, a closed-trade-count legend, and per-cell TalkBack details; color encodes count, never profit/loss.

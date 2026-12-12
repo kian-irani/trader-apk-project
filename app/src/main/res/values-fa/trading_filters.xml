@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trade_filter_title">فیلتر ژورنال معاملات</string>
+    <string name="trade_filter_date_basis">بازه تاریخ بر اساس زمان بسته‌شدن معامله است؛ برای معامله باز از زمان ورود استفاده می‌شود. فیلتر سشن فقط معاملات بسته‌شده را شامل می‌شود؛ بازه‌های کاری محلی تقریبی هستند و ممکن است هم‌پوشانی داشته باشند.</string>
+    <string name="trade_filter_search_label">جست‌وجو در یادداشت، نماد، ستاپ و برچسب‌ها</string>
+    <string name="trade_filter_symbol_label">نماد</string>
+    <string name="trade_filter_account_label">نام حساب در ژورنال</string>
+    <string name="trade_filter_setup_label">ستاپ</string>
+    <string name="trade_filter_any_setup">همه ستاپ‌ها</string>
+    <string name="trade_filter_session_label">سشن تقریبی</string>
+    <string name="trade_filter_any_session">همه سشن‌ها</string>
+    <string name="trade_filter_london">لندن</string>
+    <string name="trade_filter_new_york">نیویورک</string>
+    <string name="trade_filter_tokyo">توکیو</string>
+    <string name="trade_filter_from_date_value">از: %1$s</string>
+    <string name="trade_filter_to_date_value">تا: %1$s</string>
+    <string name="trade_filter_any_date">هر تاریخی</string>
+    <string name="trade_filter_clear">پاک‌کردن فیلترها</string>
+    <string name="trade_filter_save">ذخیره فیلتر</string>
+    <string name="trade_filter_export">خروجی نتایج</string>
+    <string name="trade_filter_results_count">%1$d معامله از %2$d معامله مطابق است</string>
+    <string name="trade_filter_saved_title">فیلترهای ذخیره‌شده</string>
+    <string name="trade_filter_saved_local_only">تعریف فیلترهای ذخیره‌شده فقط روی همین دستگاه می‌ماند و در نسخه پشتیبان رمزگذاری‌شده برنامه قرار نمی‌گیرد.</string>
+    <string name="trade_filter_remove">حذف</string>
+    <string name="trade_filter_no_results">معامله‌ای با این فیلترها پیدا نشد</string>
+    <string name="trade_filter_no_results_message">برای مشاهده رکوردهای ژورنال، یک یا چند فیلتر محلی را تغییر دهید یا پاک کنید.</string>
+    <string name="trade_filter_save_title">ذخیره فیلتر فعلی</string>
+    <string name="trade_filter_name_label">نام فیلتر</string>
+    <string name="trade_filter_export_preview_title">بازبینی خروجی پیش از ذخیره</string>
+    <string name="trade_filter_export_preview_count">%1$d معامله فیلترشده در فایل قرار می‌گیرد.</string>
+    <string name="trade_filter_export_csv">CSV</string>
+    <string name="trade_filter_export_markdown">Markdown</string>
+    <string name="trade_filter_export_included">فیلدهای داخل فایل</string>
+    <string name="trade_filter_export_included_fields">نماد، جهت، زمان ورود و خروج در منطقه زمانی انتخاب‌شده، قیمت‌های ثبت‌شده ورود/حد ضرر/هدف/خروج، حجم ثبت‌شده، سود و زیان و ارز، و نام ستاپ.</string>
+    <string name="trade_filter_export_excluded">موارد حذف‌شده به‌صورت پیش‌فرض</string>
+    <string name="trade_filter_export_excluded_fields">شناسه معامله، نام حساب، شناسه و تیکت حساب/سفارش/دیل بروکر، یادداشت آزاد، چک‌لیست و اطلاعات روان‌شناسی، و تمام محتوای اعلان‌های MT5.</string>
+    <string name="trade_filter_export_local_only">فایل فقط در مقصدی ذخیره می‌شود که با انتخاب‌گر اسناد Android تعیین می‌کنید؛ هیچ اطلاعاتی بارگذاری نمی‌شود.</string>
+    <string name="trade_filter_export_save_file">انتخاب محل ذخیره فایل</string>
+    <string name="trade_filter_save_failed">ذخیره فیلتر انجام نشد. دوباره تلاش کنید.</string>
+    <string name="trade_filter_export_saved">خروجی معاملات فیلترشده ذخیره شد.</string>
+    <string name="trade_filter_export_failed">ذخیره خروجی در محل انتخاب‌شده انجام نشد.</string>
+    <string name="trade_filter_date_apply">اعمال تاریخ</string>
+</resources>
