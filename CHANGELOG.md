@@ -1,3 +1,7 @@
+## Unreleased — M1/M2 local risk and Prop Firm advisories
+
+- Persist user-entered daily/weekly loss, max-trades, cooldown and initial-balance drawdown thresholds locally; surface advisory states in Settings, Trading and Today. Missing or mixed-currency journal results evaluate as unknown; no Room migration or order action.
+
 ## Unreleased — L4/L6 local journal filters, search and export
 
 - Add combined symbol/account/setup/approximate-session/local-date filters, saved DataStore filters, Persian-normalized on-device journal search, and CSV/Markdown export through Android SAF.

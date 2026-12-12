@@ -652,4 +652,26 @@ class OnboardingSettingsScreenTest {
             assertTrue(saved!!.hasCompletedOnboarding)
         }
     }
+
+    @Test
+    fun riskSettingsShowManualProfileAndSaveLocallyEnteredRules() {
+        var savedRisk: ir.trader.journal.data.settings.TradeRiskSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true),
+                    riskSettings = ir.trader.journal.data.settings.TradeRiskSettings(),
+                    onSaveRiskSettings = { savedRisk = it },
+                    onSave = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_group_risk").performClick()
+        composeRule.onNodeWithTag("risk_settings_card").assertIsDisplayed()
+        composeRule.onNodeWithTag("risk_prop_profile").assertIsDisplayed()
+        composeRule.onNodeWithTag("risk_settings_save").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.runOnIdle { assertNotNull(savedRisk) }
+    }
 }

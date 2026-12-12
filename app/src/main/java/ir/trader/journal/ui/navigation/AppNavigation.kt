@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,6 +54,9 @@ import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.domain.model.CalendarEvent
 import ir.trader.journal.domain.model.FinanceTransaction
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.trading.TradeRiskRuleEvaluator
+import ir.trader.journal.ui.trading.TradeRiskBanner
+import ir.trader.journal.ui.trading.TradeRiskSettingsEditor
 import ir.trader.journal.domain.model.TradeSetup
 import ir.trader.journal.domain.model.SavedTradeFilter
 import ir.trader.journal.domain.trading.Mt5CaptureWarning
@@ -75,6 +79,7 @@ import java.time.LocalTime
 import java.time.ZoneId
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.delay
 
 @Composable
 fun AppNavigation(container: TraderAppContainer) {
@@ -187,6 +192,19 @@ fun AppNavigation(container: TraderAppContainer) {
     val trades by tradesFlow.collectAsState(initial = null as List<TradeRecord>?)
     val savedTradeFiltersFlow = remember(container) { container.savedTradeFiltersRepository.filters }
     val savedTradeFilters by savedTradeFiltersFlow.collectAsState(initial = emptyList<SavedTradeFilter>())
+    val riskSettingsFlow = remember(container) { container.tradeRiskRulesRepository.settings }
+    val riskSettings by riskSettingsFlow.collectAsState(initial = ir.trader.journal.data.settings.TradeRiskSettings())
+    val riskNow by produceState(initialValue = java.time.Instant.now()) {
+        while (true) {
+            delay(60_000L)
+            value = java.time.Instant.now()
+        }
+    }
+    val riskEvaluations = remember(riskSettings, trades, settings.timezoneId, riskNow) {
+        runCatching {
+            TradeRiskRuleEvaluator.evaluate(riskSettings.rules(), trades.orEmpty(), riskNow, zoneId)
+        }.getOrDefault(emptyList())
+    }
     val tradeSetupsFlow = remember(container) { container.tradeSetupRepository.observeSetups(includeArchived = true) }
     val tradeSetups by tradeSetupsFlow.collectAsState(initial = emptyList<TradeSetup>())
     val mt5PendingFlow = remember(container) { container.mt5NotificationInboxRepository.observePending() }
@@ -296,6 +314,8 @@ fun AppNavigation(container: TraderAppContainer) {
             composable(AppDestination.SETTINGS.route) {
                 SettingsScreen(
                     settings = settings,
+                    riskSettings = riskSettings,
+                    onSaveRiskSettings = { container.tradeRiskRulesRepository.save(it) },
                     onSave = { updated ->
                         scope.launch { container.settings.update { updated } }
                     },
@@ -325,6 +345,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     localeTag = settings.localeTag,
                     currentMinuteOfDay = currentMinuteOfDay,
                     isLoading = tasks == null || todayStatuses == null,
+                    riskEvaluations = riskEvaluations,
                     onOpenPlanner = { navController.navigate(AppDestination.PLANNER.route) },
                     onOpenLife = { navController.navigate(AppDestination.LIFE.route) },
                     onOpenWellness = { navController.navigate(AppDestination.FITNESS.route) },
@@ -414,6 +435,7 @@ fun AppNavigation(container: TraderAppContainer) {
             composable(AppDestination.TRADING.route) {
                 TradingScreen(
                     trades = trades.orEmpty(),
+                    riskEvaluations = riskEvaluations,
                     setups = tradeSetups,
                     localeTag = settings.localeTag,
                     timezoneId = settings.timezoneId,

@@ -315,8 +315,8 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - **L6 Local search:** `PersianTextNormalizer` domain core integrated؛ wiring به notes/tags/symbol search و saved filters باقی است؛ بدون شبکه.
 
 ### M — Risk rules و Prop-firm tracker
-- **M1 Rules:** evaluator domain برای daily loss، max trades/day و cooldown integrated؛ DataStore rule store/editor و هشدار Trading/Today open؛ weekly limit هنوز open؛ thresholds فقط user-defined و هشدار غیرمسدودکننده.
-- **M2 Profiles:** پروفایل Prop Firm کاملاً دستی و threshold alerts بر اساس داده کاربر.
+- **M1 Rules:** daily/weekly loss، max trades/day و cooldown با DataStore، editor و هشدارهای Trading/Today پیاده‌اند؛ فقط داده‌های ثبت‌شده/ارز معتبر ارزیابی می‌شوند و هشدارها ذخیره یا سفارش را مسدود نمی‌کنند.
+- **M2 Profiles:** پروفایل دستی با موجودی اولیه و currency واردشده محاسبه افت را فقط از P/L ثبت‌شده انجام می‌دهد؛ missing/mixed results ناشناخته می‌مانند، بدون account connection یا سفارش.
 - **M3 Position sizing:** فقط پس از account + instrument metadata معتبر؛ در غیر این صورت disabled؛ تست با داده مصنوعی.
 - **M4 Multi-account:** نماها و گزارش‌های محلی با جداسازی حساب/ارز.
 
@@ -336,7 +336,7 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - **O7 Contextual reminders:** opt-in، rule-based، rate-limited، deduplicated و سازگار با quiet hours.
 
 ### ترتیب اجرای این فازها
-Step A: WORKFLOW-02، dependency proof گروه REPO-01، DOC-03/K1 و O3 تکمیل شده‌اند؛ K3 نیز تکمیل شده؛ BRANCH-01 automation فعال است و حذف refs همچنان مالک‌محور است. پس از آن Step B: K4 و K6 و L1-L2 ادغام شده‌اند؛ گروه بعدی L3 است و سپس L4/L6 و K5 اجرا می‌شوند. K2 فقط در release preparation و با دستور مالک. Step C به ترتیب M1–M4، N1–N3، O1–O4، O6–O7 است. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند. ریزتسک‌ها در PLAN.md ثبت شده‌اند.
+Step A: WORKFLOW-02، dependency proof گروه REPO-01، DOC-03/K1، O3 و K3 تکمیل شده‌اند؛ BRANCH-01 automation فعال است و حذف refs همچنان مالک‌محور است. Step B: K4/K6، L1-L2، L3 و L4/L6 تکمیل شده‌اند؛ K5 و Heavy UI همچنان QA مالک‌محورند. Step C: M1/M2 تکمیل شده‌اند؛ M3/M4 سپس N1–N3، O1–O4 و O6–O7 بازند. K2 فقط در release preparation و با دستور مالک. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند؛ PLAN.md فقط گروه‌های اجرایی باز را دارد.
 
 ## 11. نقشه پس از انتشار — Q تا U (Planned؛ اجرا ممنوع تا Gate مالک)
 

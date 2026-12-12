@@ -103,7 +103,7 @@ L — Professional trade journal (Room migration + backup bump)
  L5 Screenshot attachments via Photo Picker, copied to app-private storage with a size cap; ADR first on backup inclusion/size.
  L6 Local journal search over notes/tags/symbols with Persian normalization (yeh/kaf variants, Persian/Arabic-Indic digits, ZWNJ). No network.
 M — Risk rules and prop-firm tracker (no orders)
- M1 User-defined rules (max daily/weekly loss, max trades/day, cool-down) with local warnings only. M2 Manually entered prop-firm profiles (daily/total drawdown thresholds) with threshold alerts. M3 Position sizing only after account + instrument metadata exist, with synthetic-data tests. M4 Multi-account views (local).
+ M1/M2 local user-defined daily/weekly loss, trade-count, cooldown and manually entered initial-balance drawdown rules are implemented as advisory-only DataStore-backed settings; incomplete currency/P&L reports UNKNOWN and never block journal writes; M3 sizing and M4 multi-account views remain open.
 N — Life-trading insights (offline, rule-based, transparent)
  N1 Correlation views (sleep/habit/focus/hydration vs trade outcomes) with minimum sample size, "correlation is not causation" copy, no medical advice. N2 One discipline/readiness score with a documented formula and user-editable weights. N3 Local template-based weekly review. N4 Optional extra Health Connect reads (exercise/steps/heart rate), read-only, one permission at a time with rationale; check Play declaration requirements (Needs-Owner).
 O — Daily-use UX and security (offline)
