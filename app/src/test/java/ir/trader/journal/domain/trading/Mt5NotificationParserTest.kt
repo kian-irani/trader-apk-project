@@ -532,4 +532,52 @@ class Mt5NotificationParserTest {
         assertNull(Mt5NotificationParser.parse(grouped, 1_800_000_000_000L))
     }
 
+
+    @Test
+    fun parsesPositionModifiedBeforeAndAfterStopLossAndTakeProfit() {
+        val event = Mt5NotificationParser.parse(
+            "'91616169': position sell 0.02 BTCUSD modified: sl: 43877.70, tp: 40822.16 -> sl: 43560.57, tp: 42673.48",
+            1_800_000_000_000L,
+        )!!
+
+        assertEquals(Mt5EventKind.POSITION_MODIFIED, event.eventKind)
+        assertEquals(Mt5TradeSide.SELL, event.side)
+        assertEquals(0.02, event.volume, 0.000001)
+        assertEquals("BTCUSD", event.symbol)
+        assertNull(event.positionTicket)
+        assertEquals(Mt5LevelChange.Set(43877.70), event.previousStopLoss)
+        assertEquals(Mt5LevelChange.Set(43560.57), event.updatedStopLoss)
+        assertEquals(Mt5LevelChange.Set(40822.16), event.previousTakeProfit)
+        assertEquals(Mt5LevelChange.Set(42673.48), event.updatedTakeProfit)
+    }
+
+    @Test
+    fun parsesExplicitPositionTicketAndZeroRemovalButKeepsMissingFieldsUnspecified() {
+        val event = Mt5NotificationParser.parse(
+            "'91616169': position #000000000000000000123 buy 0.02 BTCUSD modified: sl: 43560.57, tp: 42673.48 -> sl: 0",
+            1_800_000_000_000L,
+        )!!
+
+        assertEquals("000000000000000000123", event.positionTicket)
+        assertEquals(Mt5LevelChange.Set(43560.57), event.previousStopLoss)
+        assertEquals(Mt5LevelChange.Removed, event.updatedStopLoss)
+        assertEquals(Mt5LevelChange.Set(42673.48), event.previousTakeProfit)
+        assertEquals(Mt5LevelChange.Unspecified, event.updatedTakeProfit)
+    }
+
+    @Test
+    fun rejectsMalformedOrAmbiguousPositionModifiedLevels() {
+        val base = "'91616169': position sell 0.02 BTCUSD modified:"
+        listOf(
+            "$base sl: 1 -> sl: 2 -> tp: 3",
+            "$base sl: unknown -> sl: 2",
+            "$base sl: -1 -> sl: 2",
+            "$base sl: 1, sl: 2 -> sl: 3",
+            "$base sl: 1, trailing -> sl: 2",
+            "$base ->",
+        ).forEachIndexed { index, message ->
+            assertNull(Mt5NotificationParser.parse(message, 1_800_000_000_000L + index))
+        }
+    }
+
 }
