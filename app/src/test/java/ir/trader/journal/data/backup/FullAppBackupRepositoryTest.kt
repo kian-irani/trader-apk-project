@@ -54,7 +54,7 @@ class FullAppBackupRepositoryTest {
             assertTrue(reminders.observeReminders().first().isEmpty())
 
             val restored = repository.restoreEncryptedBackup(encrypted, PASSPHRASE)
-            assertEquals(1, restored.restoredTableCounts["trade_records"])
+            assertEquals(2, restored.restoredTableCounts["trade_records"])
             assertEquals(1, restored.restoredReminderCount)
             assertEquals(1, restored.restoredReminderLogCount)
             assertEquals(listOf(sampleTrade()), database.tradeRecordDao().observeAll().first())
@@ -323,11 +323,13 @@ class FullAppBackupRepositoryTest {
 
             val restored = repository.restoreEncryptedBackup(encryptedLegacy, PASSPHRASE)
             assertEquals(1, restored.restoredTableCounts["trade_records"])
-            assertEquals(1, restored.restoredTableCounts["mt5_notification_inbox"])
+            assertEquals(2, restored.restoredTableCounts["mt5_notification_inbox"])
             assertEquals(1, restored.restoredReminderCount)
             assertEquals(1, restored.restoredReminderLogCount)
 
-            val restoredTrade = database.tradeRecordDao().observeAll().first().single()
+            val restoredTrades = database.tradeRecordDao().observeAll().first()
+            assertEquals(2, restoredTrades.size)
+            val restoredTrade = restoredTrades.single { it.id == "legacy-trade-v1" }
             assertEquals("legacy-trade-v1", restoredTrade.id)
             assertEquals(0.0, restoredTrade.stopLoss!!, 0.0)
             assertNull(restoredTrade.takeProfit)
@@ -335,7 +337,9 @@ class FullAppBackupRepositoryTest {
             assertNull(restoredTrade.profitCurrencyCode)
             assertNull(restoredTrade.mt5AccountTicket)
 
-            val restoredInbox = database.mt5NotificationInboxDao().observeRecent(500).first().single()
+            val restoredInboxEvents = database.mt5NotificationInboxDao().observeRecent(500).first()
+            assertEquals(2, restoredInboxEvents.size)
+            val restoredInbox = restoredInboxEvents.single { it.id == "legacy-inbox-v1" }
             assertEquals("legacy-inbox-v1", restoredInbox.id)
             assertEquals(2_000.0, restoredInbox.price!!, 0.0)
             assertNull(restoredInbox.stopLoss)
