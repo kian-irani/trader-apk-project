@@ -34,7 +34,7 @@ data class FullAppBackupPayload(
  */
 object FullAppBackupCodec {
     private const val FORMAT = "life-trading-assistant-full-backup"
-    const val SCHEMA_VERSION = 5
+    const val SCHEMA_VERSION = 6
     private const val MAX_JSON_CHARS = 10_000_000
 
     fun encode(payload: FullAppBackupPayload): String {
@@ -316,12 +316,16 @@ object FullAppBackupCodec {
     private fun Reminder.toJson() = JSONObject()
         .put("id", id).put("title", title).putNullable("note", note).put("hour", hour).put("minute", minute)
         .put("daysMask", daysMask).putNullable("oneTimeAtEpochMillis", oneTimeAtEpochMillis).put("isEnabled", isEnabled)
+        .putNullable("generatedContentFingerprint", generatedContentFingerprint)
+        .putNullable("snoozedUntilEpochMillis", snoozedUntilEpochMillis)
         .put("createdAtEpochMillis", createdAtEpochMillis).put("updatedAtEpochMillis", updatedAtEpochMillis)
 
     private fun JSONObject.toReminder() = Reminder(
         id = getString("id"), title = getString("title"), note = stringOrNull("note"),
         hour = getInt("hour"), minute = getInt("minute"), daysMask = getInt("daysMask"),
         oneTimeAtEpochMillis = longOrNull("oneTimeAtEpochMillis"), isEnabled = getBoolean("isEnabled"),
+        generatedContentFingerprint = stringOrNull("generatedContentFingerprint"),
+        snoozedUntilEpochMillis = longOrNull("snoozedUntilEpochMillis"),
         createdAtEpochMillis = getLong("createdAtEpochMillis"), updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
     )
 
