@@ -232,7 +232,7 @@ fun AppNavigation(container: TraderAppContainer) {
             }
         },
         bottomBar = {
-            if (current != AppDestination.SETTINGS && current != AppDestination.BACKUP && current != AppDestination.ONBOARDING) {
+            if (current != AppDestination.SETTINGS && current != AppDestination.BACKUP && current != AppDestination.ONBOARDING && current != AppDestination.WELCOME_TOUR) {
                 NavigationBar {
                     visiblePrimaryDestinations.forEach { destination ->
                         NavigationBarItem(
