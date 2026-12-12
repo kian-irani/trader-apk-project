@@ -240,7 +240,7 @@ fun OnboardingScreen(
                 SettingSwitch("ترید و ژورنال", trading, switchTag = "onboarding_module_trading") { trading = it }
             }
             2 -> if (showTemplateSelection) {
-                Text("قالب پایه برنامه را انتخاب کنید؛ می‌توانید بعداً آن را در بخش برنامه‌ریزی تغییر دهید.", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.onboarding_template_selection_intro), style = MaterialTheme.typography.bodyMedium)
                 templates.forEach { template ->
                     androidx.compose.material3.FilterChip(
                         selected = selectedTemplateId == template.id,
@@ -254,13 +254,13 @@ fun OnboardingScreen(
                         Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             Text(template.name, style = MaterialTheme.typography.titleMedium)
                             Text(template.description)
-                            Text("${template.activities.size} فعالیت در قالب")
+                            Text(stringResource(R.string.onboarding_template_activity_count, template.activities.size))
                             template.activities.take(5).forEach { activity -> Text("• ${activity.title}") }
                             if (!existingDataLoaded) {
                                 Text(stringResource(R.string.onboarding_template_preview_loading))
                             } else templatePreview?.let { preview ->
-                                Text("${preview.tasksToUpsert.size} فعالیت برای پیش‌نمایش هفته آینده")
-                                Text("${preview.conflicts.size} تعارض نیازمند بازبینی")
+                                Text(stringResource(R.string.onboarding_template_preview_activity_count, preview.tasksToUpsert.size))
+                                Text(stringResource(R.string.onboarding_template_conflict_count, preview.conflicts.size))
                                 Text(stringResource(
                                     R.string.onboarding_template_reminder_impact,
                                     preview.remindersToCreateCount,
@@ -315,8 +315,8 @@ fun OnboardingScreen(
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                     Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                         Text("پیش‌نمایش تنظیمات", style = MaterialTheme.typography.titleMedium)
-                        Text("قالب برنامه: ${selectedTemplate?.name ?: "انتخاب نشده"}")
-                        templatePreview?.let { Text("پیش‌نمایش: ${it.tasksToUpsert.size} فعالیت · ${it.conflicts.size} تعارض") }
+                        Text(stringResource(R.string.onboarding_template_selected, selectedTemplate?.name ?: stringResource(R.string.onboarding_template_not_selected)))
+                        templatePreview?.let { Text(stringResource(R.string.onboarding_template_review_summary, it.tasksToUpsert.size, it.conflicts.size)) }
                         Text("منطقه زمانی: $timezone")
                         Text("روتین: بیداری $wakeTime · خواب $sleepTime")
                         Text("نماد ژورنال: $symbol")
