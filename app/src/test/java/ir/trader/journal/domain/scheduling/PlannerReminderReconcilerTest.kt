@@ -1,0 +1,128 @@
+package ir.trader.journal.domain.scheduling
+
+import ir.trader.journal.domain.model.DailyTaskState
+import ir.trader.journal.domain.model.DailyTaskStatus
+import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.domain.model.Reminder
+import java.time.LocalDate
+import java.time.ZoneId
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class PlannerReminderReconcilerTest {
+    private val zone = ZoneId.of("Asia/Tehran")
+    private val now = LocalDate.of(2026, 12, 12).atStartOfDay(zone).toInstant().toEpochMilli()
+
+    @Test
+    fun createsStableOneTimeReminderAndReconciliationIsIdempotent() {
+        val task = generatedTask("task-1", LocalDate.of(2026, 12, 13), 9 * 60)
+        val first = PlannerReminderReconciler.reconcile(emptyList(), listOf(task), emptyList(), zone, now)
+        val second = PlannerReminderReconciler.reconcile(first.reminders, listOf(task), emptyList(), zone, now)
+
+        assertEquals(1, first.createdCount)
+        assertEquals(0, second.createdCount)
+        assertEquals(0, second.updatedCount)
+        assertEquals(first.reminders.single().id, second.reminders.single().id)
+        assertEquals("planner-task:task-1", second.reminders.single().id)
+        assertNotNull(second.reminders.single().generatedContentFingerprint)
+    }
+
+    @Test
+    fun changedTaskUpdatesOnlyAnUntouchedGeneratedReminder() {
+        val date = LocalDate.of(2026, 12, 13)
+        val original = generatedTask("task-2", date, 9 * 60)
+        val current = PlannerReminderReconciler.reconcile(emptyList(), listOf(original), emptyList(), zone, now).reminders.single()
+        val changedTask = original.copy(title = "Updated task", startMinuteOfDay = 10 * 60, updatedAtEpochMillis = now + 1)
+        val result = PlannerReminderReconciler.reconcile(listOf(current), listOf(changedTask), emptyList(), zone, now)
+
+        assertEquals(1, result.updatedCount)
+        assertEquals("Updated task", result.reminders.single().title)
+        assertEquals(10, result.reminders.single().hour)
+    }
+
+    @Test
+    fun userEditedDisabledAndSnoozedRemindersAreProtected() {
+        val task = generatedTask("task-3", LocalDate.of(2026, 12, 13), 9 * 60)
+        val generated = PlannerReminderReconciler.reconcile(emptyList(), listOf(task), emptyList(), zone, now).reminders.single()
+        val edited = generated.copy(title = "My custom reminder")
+        val disabled = generated.copy(isEnabled = false)
+        val snoozed = generated.copy(snoozedUntilEpochMillis = now + 600_000L)
+        val result = PlannerReminderReconciler.reconcile(
+            listOf(edited, disabled, snoozed),
+            listOf(task),
+            emptyList(),
+            zone,
+            now,
+        )
+
+        assertEquals(3, result.protectedCount)
+        assertTrue(result.reminders.any { it.title == "My custom reminder" })
+        assertTrue(result.reminders.any { !it.isEnabled })
+        assertTrue(result.reminders.any { it.snoozedUntilEpochMillis != null })
+    }
+
+    @Test
+    fun staleGeneratedReminderIsRemovedButManualReminderIsNeverTouched() {
+        val task = generatedTask("task-4", LocalDate.of(2026, 12, 13), 9 * 60)
+        val generated = PlannerReminderReconciler.reconcile(emptyList(), listOf(task), emptyList(), zone, now).reminders.single()
+        val manual = Reminder(id = "manual", title = "Manual", hour = 8, minute = 0)
+        val result = PlannerReminderReconciler.reconcile(listOf(generated, manual), emptyList(), emptyList(), zone, now)
+
+        assertEquals(1, result.removedCount)
+        assertEquals(listOf(manual), result.reminders)
+    }
+
+    @Test
+    fun completedTaskCancelsOnlyItsUntouchedGeneratedReminder() {
+        val date = LocalDate.of(2026, 12, 13)
+        val task = generatedTask("task-5", date, 9 * 60)
+        val reminder = PlannerReminderReconciler.reconcile(emptyList(), listOf(task), emptyList(), zone, now).reminders.single()
+        val status = DailyTaskStatus(
+            taskId = task.id,
+            dateEpochDay = date.toEpochDay(),
+            state = DailyTaskState.DONE,
+            note = null,
+            updatedAtEpochMillis = now,
+        )
+        val result = PlannerReminderReconciler.reconcile(listOf(reminder), listOf(task), listOf(status), zone, now)
+
+        assertEquals(1, result.removedCount)
+        assertTrue(result.reminders.isEmpty())
+    }
+
+    @Test
+    fun localReminderTimeUsesIanaDstRules() {
+        val berlin = ZoneId.of("Europe/Berlin")
+        val date = LocalDate.of(2027, 3, 28)
+        val task = generatedTask("dst-task", date, 2 * 60 + 30)
+        val result = PlannerReminderReconciler.reconcile(
+            emptyList(),
+            listOf(task),
+            emptyList(),
+            berlin,
+            date.minusDays(1).atStartOfDay(berlin).toInstant().toEpochMilli(),
+        )
+
+        val reminder = result.reminders.single()
+        assertEquals(3, reminder.hour)
+        assertEquals(30, reminder.minute)
+        assertEquals(1_900_000_000_000L, reminder.oneTimeAtEpochMillis)
+    }
+
+    private fun generatedTask(id: String, date: LocalDate, start: Int) = PlannerTask(
+        id = id,
+        title = "Generated $id",
+        category = "planning",
+        scheduledDateEpochDay = date.toEpochDay(),
+        startMinuteOfDay = start,
+        durationMinutes = 30,
+        createdAtEpochMillis = now,
+        updatedAtEpochMillis = now,
+        generatedFromTemplateId = "template",
+        generatedFromTemplateVersion = 1,
+        generatedFingerprint = "task-fingerprint",
+    )
+}
