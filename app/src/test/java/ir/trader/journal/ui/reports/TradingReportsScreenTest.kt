@@ -14,6 +14,7 @@ import androidx.compose.ui.test.hasText
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.ui.theme.TraderJournalTheme
+import ir.trader.journal.ui.components.TraderStateTags
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -43,6 +44,27 @@ class TradingReportsScreenTest {
             }
         }
         compose.onNodeWithTag("trading_reports_empty").assertIsDisplayed()
+    }
+
+    @Test
+    fun reportErrorStateOffersRetryAndDoesNotShowNoDataState() {
+        var retryCount = 0
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(
+                    trades = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                    loadError = "خواندن گزارش ناموفق بود.",
+                    onRetry = { retryCount++ },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trading_reports_error").assertIsDisplayed()
+        compose.onNodeWithTag(TraderStateTags.RETRY).performClick()
+        compose.runOnIdle { assertEquals(1, retryCount) }
+        assertEquals(0, compose.onAllNodesWithTag("trading_reports_empty").fetchSemanticsNodes().size)
     }
 
     @Test
@@ -330,10 +352,77 @@ class TradingReportsScreenTest {
 
         compose.onNodeWithTag("report_session_empty").assertExists()
         compose.onNodeWithTag("report_heatmap_empty").assertExists()
+        compose.onNodeWithTag("report_cumulative_r_sparkline")
+            .assertContentDescriptionContains("برای رسم روند", substring = true)
         assertEquals(
             168,
             compose.onAllNodesWithTag("report_heatmap_cell").fetchSemanticsNodes().size,
         )
+    }
+
+    @Test
+    fun cumulativeRealizedRTrendUsesOnlyClosedTradesWithValidRisk() {
+        val now = java.time.Instant.parse("2026-01-10T12:00:00Z").toEpochMilli()
+        val earlyLoss = TradeRecord(
+            id = "r-early-loss", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 100.0, stopLoss = 90.0, exitPrice = 90.0,
+            openedAtEpochMillis = now - 3_000L, closedAtEpochMillis = now - 2_000L,
+            profitLoss = -10.0, accountAlias = "R Trend", profitCurrencyCode = "USD",
+        )
+        val lateWin = TradeRecord(
+            id = "r-late-win", symbol = "EURUSD", direction = TradeDirection.SELL,
+            entryPrice = 100.0, stopLoss = 110.0, exitPrice = 90.0,
+            openedAtEpochMillis = now - 1_500L, closedAtEpochMillis = now - 1_000L,
+            profitLoss = 10.0, accountAlias = "R Trend", profitCurrencyCode = "USD",
+        )
+        val missingRisk = TradeRecord(
+            id = "r-no-stop", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 100.0, exitPrice = 105.0,
+            openedAtEpochMillis = now - 900L, closedAtEpochMillis = now - 500L,
+            profitLoss = 5.0, accountAlias = "R Trend", profitCurrencyCode = "USD",
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(
+                    trades = listOf(lateWin, missingRisk, earlyLoss),
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                    nowEpochMillis = now,
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trading_reports_list")
+            .performScrollToNode(hasTestTag("report_cumulative_r_sparkline"))
+        compose.onNodeWithTag("report_cumulative_r_sparkline")
+            .assertContentDescriptionContains("حساب R Trend", substring = true)
+            .assertContentDescriptionContains("تعداد نقاط معتبر: 2", substring = true)
+    }
+
+    @Test
+    fun oneValidClosedTradeUsesTheSparklineEmptyStateInsteadOfDrawingAOnePointChart() {
+        val now = java.time.Instant.parse("2026-01-10T12:00:00Z").toEpochMilli()
+        val single = TradeRecord(
+            id = "single-r-point", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 100.0, stopLoss = 90.0, exitPrice = 110.0,
+            openedAtEpochMillis = now - 2_000L, closedAtEpochMillis = now - 1_000L,
+            profitLoss = 10.0, accountAlias = "Single Point", profitCurrencyCode = "USD",
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(
+                    trades = listOf(single),
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                    nowEpochMillis = now,
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trading_reports_list")
+            .performScrollToNode(hasTestTag("report_cumulative_r_sparkline"))
+        compose.onNodeWithTag("report_cumulative_r_sparkline")
+            .assertContentDescriptionContains("برای رسم روند", substring = true)
     }
 
     @Test
