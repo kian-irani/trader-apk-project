@@ -4,7 +4,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertDoesNotExist
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.performClick
@@ -82,7 +82,7 @@ class OnboardingSettingsScreenTest {
 
         composeRule.onNodeWithTag("settings_group_health").performScrollTo().performClick()
         composeRule.onNodeWithTag("settings_group_placeholder").assertIsDisplayed()
-        composeRule.onNodeWithTag("settings_trading_windows").assertDoesNotExist()
+        assertTrue(composeRule.onAllNodesWithTag("settings_trading_windows").fetchSemanticsNodes().isEmpty())
         composeRule.onNodeWithTag("settings_group_risk").performScrollTo().performClick()
         composeRule.onNodeWithTag("settings_group_placeholder").assertIsDisplayed()
     }
