@@ -64,12 +64,13 @@ data class PlannerGenerationPreview(
     val endDate: LocalDate,
     val tasksToUpsert: List<PlannerTask>,
     val taskIdsToDelete: List<String>,
+    val replacedTaskIds: List<String>,
     val protectedTaskIds: List<String>,
     val conflicts: List<PlannerGenerationConflict>,
 ) {
     val canApply: Boolean get() = tasksToUpsert.isNotEmpty() || taskIdsToDelete.isNotEmpty()
-    val createCount: Int get() = tasksToUpsert.count { it.id !in taskIdsToDelete }
-    val replaceCount: Int get() = tasksToUpsert.size - createCount
+    val createCount: Int get() = tasksToUpsert.size - replacedTaskIds.size
+    val replaceCount: Int get() = replacedTaskIds.size
 }
 
 object PlannerTaskFingerprint {
