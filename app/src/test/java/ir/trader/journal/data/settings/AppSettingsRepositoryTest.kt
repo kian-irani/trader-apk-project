@@ -202,6 +202,55 @@ class AppSettingsRepositoryTest {
         }
     }
 
+
+    @Test
+    fun completeOnboardingWritesSettingsAndProfileTogether() = runBlocking {
+        withRepository { repository ->
+            val settingsDraft = AppSettings(
+                hasCompletedOnboarding = true,
+                timezoneId = "Asia/Tehran",
+                localeTag = "fa-IR",
+                primarySymbol = "XAUUSD",
+            )
+            val profile = OnboardingProfile(
+                wakeMinuteOfDay = 465,
+                sleepMinuteOfDay = 30,
+                trainingDaysMask = 31,
+                trainingDurationMinutes = 60,
+                trainingLocation = "gym",
+                tradingWindows = listOf(TradingSessionWindow("london", "London", 630, 780)),
+                selectedPlannerTemplateId = "builtin:practice",
+                welcomeTourCompleted = true,
+                lastCompletedStep = 4,
+            )
+
+            repository.completeOnboarding(settingsDraft, profile)
+
+            assertEquals("Asia/Tehran", repository.settings.first().timezoneId)
+            assertEquals("XAUUSD", repository.settings.first().primarySymbol)
+            assertTrue(repository.settings.first().hasCompletedOnboarding)
+            assertEquals(profile, repository.onboardingProfile.first())
+        }
+    }
+
+    @Test
+    fun resetPreferencesRestoresSettingsAndProfileWithoutClearingUserDataRepositories() = runBlocking {
+        withRepository { repository ->
+            repository.update { it.copy(localeTag = "en-US", timezoneId = "Europe/Berlin", autoJournalEnabled = true) }
+            repository.updateOnboardingProfile { it.copy(wakeMinuteOfDay = 500, selectedPlannerTemplateId = "builtin:rest") }
+
+            repository.resetPreferences()
+
+            val settings = repository.settings.first()
+            val profile = repository.onboardingProfile.first()
+            assertTrue(settings.hasCompletedOnboarding)
+            assertEquals(AppModuleRegistry.defaults, settings.enabledModules)
+            assertFalse(settings.autoJournalEnabled)
+            assertEquals("Asia/Tehran", settings.timezoneId)
+            assertEquals(OnboardingProfile(), profile)
+        }
+    }
+
     private suspend fun withRepository(block: suspend (AppSettingsRepository) -> Unit) {
         val directory = Files.createTempDirectory("app-settings-default").toFile()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
