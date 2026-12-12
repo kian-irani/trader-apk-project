@@ -450,7 +450,7 @@ interface Mt5NotificationInboxDao {
 
 @Database(
     entities = [
-        PlannerTaskEntity::class, PlannerTemplateEntity::class, DailyTaskStatusEntity::class, SleepRecordEntity::class,
+        PlannerTaskEntity::class, PlannerTemplateEntity::class, DailyTaskStatusEntity::class, SleepRecordEntity::class, HabitEntity::class,
         HabitLogEntity::class, TradeRecordEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
         ExerciseSetEntity::class, HydrationEntryEntity::class, NutritionEntryEntity::class, FocusSessionEntity::class,
         CalendarEventEntity::class, FinanceTransactionEntity::class, Mt5NotificationInboxEntity::class,
