@@ -2,6 +2,7 @@ package ir.trader.journal.data.settings
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import ir.trader.journal.domain.model.AppModuleRegistry
+import ir.trader.journal.domain.model.PlannerTimeWindow
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.CoroutineScope
@@ -76,6 +77,15 @@ class AppSettingsRepositoryTest {
                     wakeTimeLocal = "06:45",
                     sleepTimeLocal = "23:15",
                     trainingDaysMask = 85,
+                    tradingWindows = listOf(
+                        PlannerTimeWindow(
+                            id = "user-window-1",
+                            label = "پنجره معاملاتی ۱",
+                            daysMask = 127,
+                            startMinuteOfDay = 600,
+                            durationMinutes = 180,
+                        ),
+                    ),
                 )
             }
             val saved = repository.settings.first()
@@ -84,6 +94,8 @@ class AppSettingsRepositoryTest {
             assertEquals("06:45", saved.wakeTimeLocal)
             assertEquals("23:15", saved.sleepTimeLocal)
             assertEquals(85, saved.trainingDaysMask)
+            assertEquals(1, saved.tradingWindows.size)
+            assertEquals(600, saved.tradingWindows.single().startMinuteOfDay)
         }
     }
 
