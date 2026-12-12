@@ -95,7 +95,7 @@ class RoomMigrationFixtureTest {
             assertTrue(priceIsNullable)
 
             database.execSQL(
-                "INSERT INTO mt5_notification_inbox (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) VALUES ('legacy-market-order', 'legacy-market-digest', '7654321', 'ORDER', '900002', 'SELL', 0.02, 'BTCUSD', NULL, NULL, NULL, NULL, NULL, 1_700_000_001_000, 1_700_000_001_500, 'PENDING')",
+                "INSERT INTO mt5_notification_inbox (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) VALUES ('legacy-market-order', 'legacy-market-digest', '7654321', 'ORDER', '900002', 'SELL', 0.02, 'BTCUSD', NULL, NULL, NULL, NULL, NULL, 1700000001000, 1700000001500, 'PENDING')",
             )
             database.query("SELECT price FROM mt5_notification_inbox WHERE id='legacy-market-order'").use { cursor ->
                 assertTrue(cursor.moveToFirst())
