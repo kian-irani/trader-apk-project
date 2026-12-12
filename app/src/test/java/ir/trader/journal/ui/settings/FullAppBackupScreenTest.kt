@@ -2,6 +2,7 @@ package ir.trader.journal.ui.settings
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import ir.trader.journal.domain.model.FullAppBackupRestorePreview
@@ -43,6 +44,7 @@ class FullAppBackupScreenTest {
         }
 
         compose.onNodeWithText("ساخت و ذخیره فایل").performClick()
+        compose.onNodeWithTag("backup_error").assertIsDisplayed()
         compose.onNodeWithText("گذرواژه باید بین ۱۲ تا ۱۲۸ نویسه باشد.").fetchSemanticsNode()
     }
 }
