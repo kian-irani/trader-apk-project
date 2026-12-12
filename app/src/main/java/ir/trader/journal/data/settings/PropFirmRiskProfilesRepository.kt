@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 private val Context.propFirmRiskProfilesDataStore by preferencesDataStore(name = "prop_firm_risk_profiles")
-private val propFirmRiskProfilesKey = stringPreferencesKey("profiles_v1")
+private val propFirmRiskProfilesKey = stringPreferencesKey("profiles_v2")
 
 /** Stores manually entered local risk thresholds. No balance or broker state is read or inferred. */
 class PropFirmRiskProfilesRepository(private val dataStore: DataStore<Preferences>) {
@@ -49,11 +49,12 @@ class PropFirmRiskProfilesRepository(private val dataStore: DataStore<Preference
     private fun encode(profile: PropFirmRiskProfile): String = listOf(
         profile.id,
         profile.name,
+        profile.sourceLabel,
         profile.currencyCode.orEmpty(),
         profile.accountAlias.orEmpty(),
         profile.dailyLossLimit?.toString().orEmpty(),
         profile.weeklyLossLimit?.toString().orEmpty(),
-        profile.overallLossLimit?.toString().orEmpty(),
+        profile.overallDrawdownLimit?.toString().orEmpty(),
         profile.maxTradesPerDay?.toString().orEmpty(),
         profile.cooldownMinutes?.toString().orEmpty(),
         profile.updatedAtEpochMillis.toString(),
@@ -64,18 +65,19 @@ class PropFirmRiskProfilesRepository(private val dataStore: DataStore<Preference
         return serialized.lineSequence().take(PropFirmRiskProfile.MAX_PROFILES).mapNotNull { line ->
             runCatching {
                 val parts = line.split('|').map(::unescape)
-                require(parts.size == 10)
+                require(parts.size == 11)
                 PropFirmRiskProfile(
                     id = parts[0],
                     name = parts[1],
-                    currencyCode = parts[2].takeIf(String::isNotBlank),
-                    accountAlias = parts[3].takeIf(String::isNotBlank),
-                    dailyLossLimit = parts[4].takeIf(String::isNotBlank)?.toDouble(),
-                    weeklyLossLimit = parts[5].takeIf(String::isNotBlank)?.toDouble(),
-                    overallLossLimit = parts[6].takeIf(String::isNotBlank)?.toDouble(),
-                    maxTradesPerDay = parts[7].takeIf(String::isNotBlank)?.toInt(),
-                    cooldownMinutes = parts[8].takeIf(String::isNotBlank)?.toInt(),
-                    updatedAtEpochMillis = parts[9].toLong(),
+                    sourceLabel = parts[2],
+                    currencyCode = parts[3].takeIf(String::isNotBlank),
+                    accountAlias = parts[4].takeIf(String::isNotBlank),
+                    dailyLossLimit = parts[5].takeIf(String::isNotBlank)?.toDouble(),
+                    weeklyLossLimit = parts[6].takeIf(String::isNotBlank)?.toDouble(),
+                    overallDrawdownLimit = parts[7].takeIf(String::isNotBlank)?.toDouble(),
+                    maxTradesPerDay = parts[8].takeIf(String::isNotBlank)?.toInt(),
+                    cooldownMinutes = parts[9].takeIf(String::isNotBlank)?.toInt(),
+                    updatedAtEpochMillis = parts[10].toLong(),
                 )
             }.getOrNull()
         }.toList().distinctBy { it.id }
