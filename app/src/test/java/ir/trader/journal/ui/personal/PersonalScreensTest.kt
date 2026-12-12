@@ -1,6 +1,11 @@
 package ir.trader.journal.ui.personal
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -40,6 +45,38 @@ class PersonalScreensTest {
         }
         composeRule.onNodeWithTag("personal_loading").assertIsDisplayed()
         composeRule.onNodeWithText("در حال بارگذاری اطلاعات…").assertIsDisplayed()
+    }
+
+    @Test
+    fun personalFinanceTabRemainsReadableInRtlAtLargeFontScale() {
+        var renderedDirection: LayoutDirection? = null
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale = 1.8f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                TraderJournalTheme {
+                    renderedDirection = LocalLayoutDirection.current
+                    PersonalScreen(
+                        events = emptyList(),
+                        transactions = emptyList(),
+                        timezoneId = "Asia/Tehran",
+                        localeTag = "fa-IR",
+                        onSaveEvent = {},
+                        onDeleteEvent = {},
+                        onSaveTransaction = {},
+                        onDeleteTransaction = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("امور شخصی").assertIsDisplayed()
+        composeRule.onNodeWithText("درآمد و هزینه").performClick()
+        composeRule.onNodeWithTag("personal_transactions_empty").assertIsDisplayed()
+        composeRule.onNodeWithTag("personal_add_transaction").assertIsDisplayed()
+        composeRule.runOnIdle { assertEquals(LayoutDirection.Rtl, renderedDirection) }
     }
 
     @Test
