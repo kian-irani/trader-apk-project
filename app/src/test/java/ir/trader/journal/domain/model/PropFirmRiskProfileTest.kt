@@ -15,7 +15,7 @@ class PropFirmRiskProfileTest {
             sourceLabel = "Challenge rulebook",
             currencyCode = "USD",
             accountAlias = "Demo",
-            dailyLossLimit = 100.0,
+            dailyDrawdownLimit = 100.0,
             overallDrawdownLimit = 500.0,
             maxTradesPerDay = 3,
         )
@@ -23,10 +23,10 @@ class PropFirmRiskProfileTest {
         val rules = profile.toRules()
 
         assertEquals(3, rules.size)
-        assertTrue(rules[0] is TradeRiskRule.DailyLossLimit)
+        assertTrue(rules[0] is TradeRiskRule.DailyDrawdownLimit)
         assertTrue(rules[1] is TradeRiskRule.OverallDrawdownLimit)
         assertTrue(rules[2] is TradeRiskRule.MaxTradesPerDay)
-        assertTrue(rules.all { it !is TradeRiskRule.WeeklyLossLimit && it !is TradeRiskRule.CooldownAfterLoss })
+        assertTrue(rules.all { it !is TradeRiskRule.WeeklyDrawdownLimit && it !is TradeRiskRule.CooldownAfterLoss })
     }
 
     @Test
@@ -35,13 +35,13 @@ class PropFirmRiskProfileTest {
             name = "Weekly profile",
             sourceLabel = "Personal trading plan",
             currencyCode = "EUR",
-            weeklyLossLimit = 250.0,
+            weeklyDrawdownLimit = 250.0,
             cooldownMinutes = 90,
         )
 
         assertEquals(
             listOf(
-                TradeRiskRule.WeeklyLossLimit(250.0, "EUR", null),
+                TradeRiskRule.WeeklyDrawdownLimit(250.0, "EUR", null),
                 TradeRiskRule.CooldownAfterLoss(90, null),
             ),
             profile.toRules(),
@@ -52,12 +52,12 @@ class PropFirmRiskProfileTest {
     fun rejectsMissingCurrencyForMoneyRulesAndInvalidLimits() {
         assertFalse(
             runCatching {
-                PropFirmRiskProfile(name = "No currency", sourceLabel = "Personal plan", dailyLossLimit = 100.0)
+                PropFirmRiskProfile(name = "No currency", sourceLabel = "Personal plan", dailyDrawdownLimit = 100.0)
             }.isSuccess,
         )
         assertFalse(
             runCatching {
-                PropFirmRiskProfile(name = "Zero", sourceLabel = "Rulebook", currencyCode = "USD", dailyLossLimit = 0.0)
+                PropFirmRiskProfile(name = "Zero", sourceLabel = "Rulebook", currencyCode = "USD", dailyDrawdownLimit = 0.0)
             }.isSuccess,
         )
         assertFalse(
