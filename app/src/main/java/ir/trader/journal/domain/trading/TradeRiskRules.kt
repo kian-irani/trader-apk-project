@@ -95,12 +95,21 @@ object TradeRiskRuleEvaluator {
             currencyCode: String,
             accountAlias: String?,
             isInPeriod: (TradeRecord) -> Boolean,
+            requiresCloseTimestamp: Boolean = false,
         ): RuleEvaluation {
             val currency = normalizeCurrency(currencyCode)
             if (!limit.isFinite() || limit <= 0.0 || currency == null || !validAlias(accountAlias)) {
                 return unknown(limit)
             }
-            val closed = scoped(accountAlias).filter { it.closedAtEpochMillis != null && isInPeriod(it) }
+            val closedCandidates = scoped(accountAlias).filter {
+                it.closedAtEpochMillis != null || it.exitPrice != null
+            }
+            if (requiresCloseTimestamp && closedCandidates.any { it.closedAtEpochMillis == null }) {
+                return unknown(limit)
+            }
+            val closed = closedCandidates.filter { trade ->
+                trade.closedAtEpochMillis == null || isInPeriod(trade)
+            }
             val incompleteOrMixedCurrency = closed.any { trade ->
                 trade.profitLoss?.isFinite() != true ||
                     normalizeCurrency(trade.profitCurrencyCode) != currency
@@ -117,6 +126,7 @@ object TradeRiskRuleEvaluator {
                 limit = rule.limit,
                 currencyCode = rule.currencyCode,
                 accountAlias = rule.accountAlias,
+                requiresCloseTimestamp = true,
             ) { trade -> trade.closedAtEpochMillis?.let { day(it) == today } == true }
 
             is TradeRiskRule.WeeklyLossLimit -> {
@@ -125,6 +135,7 @@ object TradeRiskRuleEvaluator {
                     limit = rule.limit,
                     currencyCode = rule.currencyCode,
                     accountAlias = rule.accountAlias,
+                    requiresCloseTimestamp = true,
                 ) { trade ->
                     trade.closedAtEpochMillis?.let { closedAt ->
                         val closeDate = day(closedAt)
@@ -154,10 +165,15 @@ object TradeRiskRuleEvaluator {
                 if (rule.minutes <= 0 || !validAlias(rule.accountAlias)) {
                     unknown(limit)
                 } else {
-                    val closed = scoped(rule.accountAlias).filter { it.closedAtEpochMillis != null }
-                    val unknownLossData = closed.any { trade ->
-                        trade.profitLoss?.isFinite() != true || normalizeCurrency(trade.profitCurrencyCode) == null
+                    val closedCandidates = scoped(rule.accountAlias).filter {
+                        it.closedAtEpochMillis != null || it.exitPrice != null
                     }
+                    val unknownLossData = closedCandidates.any { trade ->
+                        trade.closedAtEpochMillis == null ||
+                            trade.profitLoss?.isFinite() != true ||
+                            normalizeCurrency(trade.profitCurrencyCode) == null
+                    }
+                    val closed = closedCandidates.filter { it.closedAtEpochMillis != null }
                     if (unknownLossData) {
                         unknown(limit)
                     } else {
