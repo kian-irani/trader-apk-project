@@ -73,6 +73,9 @@ fun OnboardingScreen(
     var sleep by rememberSaveable(initial.enabledModules) { mutableStateOf("sleep" in initial.enabledModules) }
     var trading by rememberSaveable(initial.enabledModules) { mutableStateOf("trading" in initial.enabledModules) }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
+    val tradingWindowsLabel = stringResource(R.string.planner_trading_windows_label)
+    val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
+    val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
     var showPermissions by rememberSaveable { mutableStateOf(false) }
 
     val stepTitles = listOf("شناسه و تنظیمات پایه", "روتین و بخش‌ها", "بازبینی و دسترسی‌های اختیاری")
@@ -165,8 +168,8 @@ fun OnboardingScreen(
                     value = tradingWindowsText,
                     onValueChange = { tradingWindowsText = it.take(120); error = null },
                     modifier = Modifier.fillMaxWidth().testTag("onboarding_trading_windows"),
-                    label = { Text("پنجره‌های معاملاتی (اختیاری)") },
-                    supportingText = { Text("مثال: 10:00-13:00, 16:30-18:00؛ بازه شبانه مانند 22:00-02:00 هم پشتیبانی می‌شود.") },
+                    label = { Text(tradingWindowsLabel) },
+                    supportingText = { Text(tradingWindowsHelp) },
                     singleLine = false,
                 )
                 Text("بخش‌های فعال", style = MaterialTheme.typography.titleMedium)
@@ -181,7 +184,7 @@ fun OnboardingScreen(
                         Text("منطقه زمانی: $timezone")
                         Text("روتین: بیداری $wakeTime · خواب $sleepTime")
                         Text("نماد ژورنال: $symbol")
-                        Text("پنجره‌های معاملاتی: ${runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)} مورد")
+                        Text(stringResource(R.string.planner_trading_windows_count, runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)))
                         Text("روزهای تمرین: ${Integer.bitCount(trainingDays)} روز در هفته")
                         Text("بخش‌ها: " + listOfNotNull(
                             if (planner) "برنامه‌ریزی" else null,
@@ -232,7 +235,7 @@ fun OnboardingScreen(
                             step == 1 && !symbol.matches(Regex("[A-Z0-9._-]{1,16}")) ->
                                 error = "نماد بازار را وارد کنید."
                             step == 1 && runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure ->
-                                error = "پنجره معاملاتی را با قالب HH:mm-HH:mm وارد کنید."
+                                error = tradingWindowsError
                             else -> { step += 1; error = null }
                         }
                     },
@@ -250,7 +253,7 @@ fun OnboardingScreen(
                         } else if (!symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) {
                             error = "نماد بازار را وارد کنید."
                         } else if (runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure) {
-                            error = "پنجره معاملاتی را با قالب HH:mm-HH:mm وارد کنید."
+                            error = tradingWindowsError
                         } else {
                             onComplete(initial.copy(
                                 hasCompletedOnboarding = true,
@@ -364,6 +367,9 @@ fun SettingsScreen(
     var notifications by remember(settings) { mutableStateOf(settings.notificationsEnabled) }
     var journalConsent by remember(settings) { mutableStateOf(settings.autoJournalEnabled) }
     var error by remember { mutableStateOf<String?>(null) }
+    val tradingWindowsLabel = stringResource(R.string.planner_trading_windows_label)
+    val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
+    val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
     fun setModuleEnabled(moduleId: String, checked: Boolean) {
         val before = enabledModules
         val updated = if (checked) {
@@ -473,8 +479,8 @@ fun SettingsScreen(
                 value = tradingWindowsText,
                 onValueChange = { tradingWindowsText = it.take(120); error = null },
                 modifier = Modifier.fillMaxWidth().testTag("settings_trading_windows"),
-                label = { Text("پنجره‌های معاملاتی (اختیاری)") },
-                supportingText = { Text("مثال: 10:00-13:00, 16:30-18:00؛ بازه شبانه نیز پشتیبانی می‌شود.") },
+                label = { Text(tradingWindowsLabel) },
+                supportingText = { Text(tradingWindowsHelp) },
                 minLines = 2,
             )
         }
@@ -653,7 +659,7 @@ fun SettingsScreen(
                     runCatching { ZoneId.of(timezone) }.isFailure -> error = "منطقه زمانی معتبر نیست."
                     !wakeTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")) -> error = "ساعت بیداری باید با قالب HH:mm وارد شود."
                     !sleepTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")) -> error = "ساعت خواب باید با قالب HH:mm وارد شود."
-                    runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure -> error = "پنجره معاملاتی را با قالب HH:mm-HH:mm وارد کنید."
+                    runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure -> error = tradingWindowsError
                     !symbol.matches(Regex("[A-Z0-9._-]{1,16}")) -> error = "نماد بازار معتبر نیست."
                     offset == null || offset !in -12..14 -> error = "اختلاف ساعت بروکر باید بین ۱۲- تا ۱۴ باشد."
                     else -> onSave(
