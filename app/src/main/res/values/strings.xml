@@ -217,4 +217,19 @@
     <string name="report_heatmap_sample_warning">Cells with 1 to %1$d scored trades are descriptive only.</string>
     <string name="report_heatmap_pnl_unavailable">not comparable or unavailable</string>
     <string name="report_heat_cell_accessibility">%1$s at %2$02d:00; closed trades: %3$d; scored: %4$d; recorded P/L: %5$s</string>
+    <string name="state_loading">Loading…</string>
+    <string name="state_retry">Try again</string>
+    <string name="state_open_settings">Open settings</string>
+    <string name="state_permission_denied_title">%1$s access is off</string>
+    <string name="mt5_preview_title">Review proposed journal changes</string>
+    <string name="mt5_preview_subtitle">Nothing is saved until you approve. MT5 is read-only; no order is placed or changed.</string>
+    <string name="mt5_preview_history_only">Recorded in history only; the journal trade is not changed.</string>
+    <string name="mt5_preview_approve">Approve and apply</string>
+    <string name="mt5_preview_reject">Reject</string>
+    <string name="mt5_field_exit_price">Exit price</string>
+    <string name="mt5_field_closed_at">Closed at</string>
+    <string name="mt5_field_profit_loss">Profit/loss</string>
+    <string name="mt5_field_profit_currency">Profit currency</string>
+    <string name="mt5_field_stop_loss">Stop loss</string>
+    <string name="mt5_field_take_profit">Take profit</string>
 </resources>
