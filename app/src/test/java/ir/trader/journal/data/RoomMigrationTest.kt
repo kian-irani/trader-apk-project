@@ -48,7 +48,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val room = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8)
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9)
             .allowMainThreadQueries()
             .build()
         try {
@@ -72,7 +72,13 @@ class RoomMigrationTest {
                 assertTrue(cursor.isNull(1))
                 assertTrue(cursor.isNull(2))
             }
-            assertEquals(8, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(9, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            migrated.query("SELECT generatedFromTemplateId, generatedFromTemplateVersion, generatedFingerprint FROM planner_tasks WHERE id='task-v1'").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertTrue(cursor.isNull(0))
+                assertTrue(cursor.isNull(1))
+                assertTrue(cursor.isNull(2))
+            }
             val tables = migrated.query("SELECT name FROM sqlite_master WHERE type='table'").use { cursor ->
                 buildSet {
                     while (cursor.moveToNext()) add(cursor.getString(0))
@@ -81,7 +87,7 @@ class RoomMigrationTest {
             assertTrue(tables.containsAll(setOf(
                 "workout_plans", "workout_sessions", "exercise_sets",
                 "hydration_entries", "nutrition_entries", "focus_sessions",
-                "calendar_events", "finance_transactions", "mt5_notification_inbox",
+                "calendar_events", "finance_transactions", "mt5_notification_inbox", "planner_templates",
             )))
         } finally {
             room.close()
@@ -91,6 +97,53 @@ class RoomMigrationTest {
 
 
     @Test
+    fun migrationV8ToV9PreservesPlannerTasksAndCreatesTemplateCatalog() {
+        val context = RuntimeEnvironment.getApplication()
+        val databaseFile = context.getDatabasePath(TEST_DATABASE_V8)
+        databaseFile.parentFile?.mkdirs()
+        context.deleteDatabase(TEST_DATABASE_V8)
+
+        val legacy = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V8)
+            .allowMainThreadQueries()
+            .build()
+        legacy.openHelper.writableDatabase.execSQL("DROP TABLE IF EXISTS planner_templates")
+        legacy.openHelper.writableDatabase.execSQL("DROP INDEX IF EXISTS index_planner_templates_updatedAtEpochMillis")
+        legacy.openHelper.writableDatabase.execSQL("CREATE TABLE planner_tasks_v8 (id TEXT NOT NULL, title TEXT NOT NULL, description TEXT, category TEXT NOT NULL, scheduledDateEpochDay INTEGER, startMinuteOfDay INTEGER, durationMinutes INTEGER, priority INTEGER NOT NULL, repeatDaysMask INTEGER NOT NULL, isEnabled INTEGER NOT NULL, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
+        legacy.openHelper.writableDatabase.execSQL("INSERT INTO planner_tasks_v8 VALUES ('kept-v8','Existing planner item','note','routine',21000,480,30,3,127,1,10,11)")
+        legacy.openHelper.writableDatabase.execSQL("DROP TABLE planner_tasks")
+        legacy.openHelper.writableDatabase.execSQL("ALTER TABLE planner_tasks_v8 RENAME TO planner_tasks")
+        legacy.openHelper.writableDatabase.execSQL("CREATE INDEX index_planner_tasks_scheduledDateEpochDay ON planner_tasks(scheduledDateEpochDay)")
+        legacy.openHelper.writableDatabase.execSQL("CREATE INDEX index_planner_tasks_isEnabled ON planner_tasks(isEnabled)")
+        legacy.openHelper.writableDatabase.execSQL("PRAGMA user_version = 8")
+        legacy.close()
+
+        val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V8)
+            .addMigrations(TraderDatabase.MIGRATION_8_9)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            val database = migrated.openHelper.writableDatabase
+            database.query("SELECT title, description, scheduledDateEpochDay, generatedFromTemplateId, generatedFromTemplateVersion, generatedFingerprint FROM planner_tasks WHERE id='kept-v8'").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals("Existing planner item", cursor.getString(0))
+                assertEquals("note", cursor.getString(1))
+                assertEquals(21000L, cursor.getLong(2))
+                assertTrue(cursor.isNull(3))
+                assertTrue(cursor.isNull(4))
+                assertTrue(cursor.isNull(5))
+            }
+            database.query("SELECT COUNT(*) FROM planner_templates").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals(0, cursor.getInt(0))
+            }
+            assertEquals(9, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+        } finally {
+            migrated.close()
+            context.deleteDatabase(TEST_DATABASE_V8)
+        }
+    }
+
+    @Test
     fun migrationV7ToV8PreservesExistingInboxPriceAndAllowsNullMarketPrice() {
         val context = RuntimeEnvironment.getApplication()
         context.deleteDatabase(TEST_DATABASE_V7)
@@ -98,6 +151,16 @@ class RoomMigrationTest {
             .allowMainThreadQueries()
             .build()
         val legacyDatabase = legacy.openHelper.writableDatabase
+        // The helper database is created at the current schema version. Rewind only the P2-A
+        // schema additions so this fixture accurately represents the v7 planner/inbox shape.
+        legacyDatabase.execSQL("DROP TABLE IF EXISTS planner_templates")
+        legacyDatabase.execSQL("DROP INDEX IF EXISTS index_planner_templates_updatedAtEpochMillis")
+        legacyDatabase.execSQL("CREATE TABLE planner_tasks_v8 (id TEXT NOT NULL, title TEXT NOT NULL, description TEXT, category TEXT NOT NULL, scheduledDateEpochDay INTEGER, startMinuteOfDay INTEGER, durationMinutes INTEGER, priority INTEGER NOT NULL, repeatDaysMask INTEGER NOT NULL, isEnabled INTEGER NOT NULL, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
+        legacyDatabase.execSQL("INSERT INTO planner_tasks_v8 (id, title, description, category, scheduledDateEpochDay, startMinuteOfDay, durationMinutes, priority, repeatDaysMask, isEnabled, createdAtEpochMillis, updatedAtEpochMillis) SELECT id, title, description, category, scheduledDateEpochDay, startMinuteOfDay, durationMinutes, priority, repeatDaysMask, isEnabled, createdAtEpochMillis, updatedAtEpochMillis FROM planner_tasks")
+        legacyDatabase.execSQL("DROP TABLE planner_tasks")
+        legacyDatabase.execSQL("ALTER TABLE planner_tasks_v8 RENAME TO planner_tasks")
+        legacyDatabase.execSQL("CREATE INDEX index_planner_tasks_scheduledDateEpochDay ON planner_tasks(scheduledDateEpochDay)")
+        legacyDatabase.execSQL("CREATE INDEX index_planner_tasks_isEnabled ON planner_tasks(isEnabled)")
         legacyDatabase.execSQL("DROP TABLE IF EXISTS mt5_notification_inbox")
         legacyDatabase.execSQL("CREATE TABLE mt5_notification_inbox (id TEXT NOT NULL, deduplicationKey TEXT NOT NULL, accountTicket TEXT NOT NULL, eventKind TEXT NOT NULL, referenceTicket TEXT NOT NULL, side TEXT NOT NULL, volume REAL NOT NULL, symbol TEXT NOT NULL, price REAL NOT NULL, stopLoss REAL, takeProfit REAL, profit REAL, profitCurrency TEXT, postedAtEpochMillis INTEGER NOT NULL, capturedAtEpochMillis INTEGER NOT NULL, reviewState TEXT NOT NULL, PRIMARY KEY(id))")
         legacyDatabase.execSQL("CREATE UNIQUE INDEX index_mt5_notification_inbox_deduplicationKey ON mt5_notification_inbox(deduplicationKey)")
@@ -108,7 +171,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V7)
-            .addMigrations(TraderDatabase.MIGRATION_7_8)
+            .addMigrations(TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9)
             .allowMainThreadQueries()
             .build()
         try {
@@ -140,6 +203,7 @@ class RoomMigrationTest {
     private companion object {
         const val TEST_DATABASE = "trader-migration-v1-v8"
         const val TEST_DATABASE_V7 = "trader-migration-v7-v8"
+        const val TEST_DATABASE_V8 = "trader-migration-v8-v9"
     }
 }
 

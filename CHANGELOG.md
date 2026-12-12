@@ -1,3 +1,7 @@
+## Unreleased — planner template generation
+
+- Add versioned built-in/user templates, deterministic future-only generation, editable conflict preview, atomic apply, protected regeneration, Room v9 migration and Backup codec v5 compatibility tests.
+
 ## Unreleased — MT5 Position Modified parser
 
 - Parse before/after SL and TP as domain-only changes with distinct Unspecified, Set(value) and explicit zero-as-Remove states; Room v8 capture rejects Position Modified until the grouped persistence migration can retain those values.

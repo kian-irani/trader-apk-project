@@ -25,7 +25,7 @@ class FullAppBackupCodecTest {
 
         assertEquals(payload, decoded)
         assertNull(decoded.room.mt5InboxEvents.last().price)
-        assertTrue(encoded.contains("\"schemaVersion\":4"))
+        assertTrue(encoded.contains("\"schemaVersion\":5"))
         assertTrue(encoded.contains("\"mt5InboxEvents\""))
         assertTrue(encoded.contains("\"reminderLogs\""))
     }
@@ -47,6 +47,23 @@ class FullAppBackupCodecTest {
     }
 
     @Test
+    fun legacyV4WithoutPlannerTemplatesOrGeneratedTaskMetadataRestoresAsManualTasks() {
+        val current = FullAppBackupCodec.encode(samplePayload())
+        val legacy = current
+            .replace("\"schemaVersion\":5", "\"schemaVersion\":4")
+            .replace(",\"plannerTemplates\":[{\"id\":\"template-1\",\"name\":\"Trading\",\"description\":\"Daily\",\"version\":2,\"activitiesJson\":\"[]\",\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
+            .replace(",\"generatedFromTemplateId\":\"template-1\"", "")
+            .replace(",\"generatedFromTemplateVersion\":2", "")
+            .replace(",\"generatedFingerprint\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"", "")
+
+        val decoded = FullAppBackupCodec.decode(legacy)
+        assertTrue(decoded.room.plannerTemplates.isEmpty())
+        assertNull(decoded.room.plannerTasks.single().generatedFromTemplateId)
+        assertNull(decoded.room.plannerTasks.single().generatedFromTemplateVersion)
+        assertNull(decoded.room.plannerTasks.single().generatedFingerprint)
+    }
+
+    @Test
     fun encryptedBackupRoundTripsAndRejectsWrongPassphrase() {
         val payload = samplePayload()
         val encrypted = FullAppBackupCodec.encodeEncrypted(payload, "correct horse battery".toCharArray())
@@ -61,7 +78,7 @@ class FullAppBackupCodecTest {
     fun decodesLegacyV1TradeRecordsWithUnknownAccountAndCurrencyAsNull() {
         val current = FullAppBackupCodec.encode(samplePayload())
         val legacy = current
-            .replace("\"schemaVersion\":4", "\"schemaVersion\":1")
+             .replace("\"schemaVersion\":5", "\"schemaVersion\":1")
             .replace(",\"accountAlias\":\"Monta Primary\"", "")
             .replace(",\"profitCurrencyCode\":\"USD\"", "")
             .replace(",\"mt5AccountTicket\":\"123456\"", "")
@@ -75,7 +92,7 @@ class FullAppBackupCodecTest {
     @Test
     fun rejectsUnsupportedSchemaAndMalformedPayload() {
         val payload = FullAppBackupCodec.encode(samplePayload())
-        val futureVersion = payload.replace("\"schemaVersion\":4", "\"schemaVersion\":99")
+        val futureVersion = payload .replace("\"schemaVersion\":5", "\"schemaVersion\":99")
 
         assertTrue(runCatching { FullAppBackupCodec.decode(futureVersion) }.isFailure)
         assertTrue(runCatching { FullAppBackupCodec.decode("{broken") }.isFailure)
@@ -84,7 +101,10 @@ class FullAppBackupCodecTest {
     private fun samplePayload(): FullAppBackupPayload {
         val room = FullAppRoomSnapshot(
             exportedAtEpochMillis = 2_000L,
-            plannerTasks = listOf(PlannerTaskEntity("task-1", "Planner", "note", "general", 20_000L, 480, 30, 2, 127, true, 1L, 2L)),
+            plannerTasks = listOf(PlannerTaskEntity(
+                "task-1", "Planner", "note", "general", 20_000L, 480, 30, 2, 127, true, 1L, 2L,
+                "template-1", 2, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            )),
             dailyTaskStatuses = listOf(DailyTaskStatusEntity("task-1", 20_000L, "DONE", "done", 2L)),
             sleepRecords = listOf(SleepRecordEntity("sleep-1", 100L, 900L, 4, "rested", 1L, 2L, "source-1", "com.example.health", 12_600, 12_600)),
             habits = listOf(HabitEntity("habit-1", "Water", null, "ml", 500.0, 127, false, 1L)),
@@ -98,6 +118,9 @@ class FullAppBackupCodecTest {
             focusSessions = listOf(FocusSessionEntity("focus-1", "Study", null, 120L, 180L, 0, null)),
             calendarEvents = listOf(CalendarEventEntity("event-1", "Meeting", null, 100L, 200L, "Home", 10, 1L, 2L)),
             financeTransactions = listOf(FinanceTransactionEntity("finance-1", "EXPENSE", 1_000L, "IRR", "food", 100L, null, 1L, 2L)),
+            plannerTemplates = listOf(
+                PlannerTemplateEntity("template-1", "Trading", "Daily", 2, "[]", 1L, 2L),
+            ),
             mt5InboxEvents = listOf(
                 Mt5NotificationInboxEntity(
                     "inbox-1", "digest-1", "123456", "DEAL", "987", "BUY", 0.1, "XAUUSD", 2_000.0,

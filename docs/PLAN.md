@@ -25,17 +25,7 @@
 - تمام نیازهای Room/backup این گروه یک‌جا طراحی و در یک migration پیاده شوند؛ فیلدهای semantic price inbox و import guard نیز در همین طراحی لحاظ شوند.
 **وضعیت:** بخش persistence فعلاً Blocked است؛ migration fixtureها و سازگاری restore نسخه قبلی در Fast Gate شکست داشته‌اند. پس از دو چرخه ناموفق، علت باید با کوچک‌کردن دامنه مستقل شود؛ تکرار همان تغییر بدون علت تازه ممنوع است.
 
-### 2. P2 — موتور قالب و تولید خودکار برنامه
-**دامنه:** template catalog، generator، preview و regeneration آفلاین.
-- مدل Typed برای بیداری/خواب، روزهای فعال، تمرین/استراحت، روز معاملاتی/بدون معامله، timezone، پنجره بازار، تعهد ثابت و provenance هر Activity.
-- قالب‌های versioned برای Trading، No-trade، Practice/Backtest، Pre/Post-market، Rest و Personal؛ ویرایش نسخه کاربر، پیش‌فرض داخلی را mutate نکند.
-- generator قطعی با یک ورودی و نسخه قالب یکسان؛ constraints خواب/خانواده/تعهد ثابت، conflict detection و گزارش دلیل جابه‌جایی.
-- Preview قابل ویرایش و Apply اتمیک؛ Cancel هیچ تغییری ندهد.
-- regeneration فقط آیتم‌های generated آینده و دست‌نخورده را تغییر دهد؛ Completed، Skipped، Historical، Manual و Personal محافظت شوند.
-- reminder با ID پایدار reconcile شود؛ DST، نیمه‌شب، هفته شنبه‌محور، timezone و duplicate تست شوند.
-**پذیرش:** هیچ اینترنت/AI/market feed؛ حفظ تاریخچه و داده شخصی؛ testهای domain/repository و در صورت تغییر Room یک migration واحد.
-
-### 3. P3 — Welcome، onboarding و Settings یکپارچه
+### 2. P3 — Welcome، onboarding و Settings یکپارچه
 **دامنه:** مسیر راه‌اندازی قابل‌برگشت و تنظیمات با منبع حقیقت واحد.
 - Welcome و tour برای Life Planner، Journal و قابلیت‌های اختیاری؛ فارسی/انگلیسی، RTL/LTR و قابل Skip.
 - Wizard برای profile، routine، timezone، training، trading windows و انتخاب template؛ Back/Next/Skip/Resume و process recreation.
@@ -44,6 +34,15 @@
 - Settings گروه‌بندی‌شده با Typed DataStore و Repository واحد؛ reset preferences/template/user data مستقل و پاک‌سازی داده نیازمند تأیید باشد.
 - Permission Center وضعیت واقعی، rationale، مسیر بازکردن تنظیمات Android و revoke handling را نمایش دهد؛ هیچ permission تازه‌ای بدون owner approval.
 **پذیرش:** تست state/process recreation، عدم overwrite و عدم پاک‌سازی ضمنی؛ همه رشته‌ها در fa/en resources.
+
+### 3. P2-B — زمان‌بندی آگاه از روتین و همگام‌سازی یادآورها
+**وابستگی:** پروفایل typed و تنظیمات راه‌اندازی گروه P3.
+- ورودی‌های generator را به wake/sleep، روزهای تمرین، پنجره‌های بازار، منطقه زمانی IANA و تعهدهای ثابت متصل کن؛ خارج از بازه بیداری و هم‌پوشانی با خواب/تعهد ثابت conflict توضیح‌دار بساز.
+- پنجره‌های شبانه و عبور از نیمه‌شب، هفته شنبه‌محور، تغییر timezone و DST را با LocalDate/ZoneId صریح مدیریت کن؛ تاریخ broker/server فقط با تنظیم صریح کاربر.
+- برای هر task/reminder تولیدشده شناسه پایدار بساز؛ reconcile باید update/cancel بدون duplicate انجام دهد و reminder دستی، خاموش‌شده یا snoozed را بدون رضایت تغییر ندهد.
+- WorkManager/Alarm receiverهای موجود را منبع زمان‌بندی نگه دار؛ تولید برنامه نباید مجوز تازه یا سرویس ابری اضافه کند.
+- پیش‌نمایش باید علت هر conflict و اثر reminder را نشان دهد؛ Cancel بدون side effect و Apply اتمیک بماند.
+**پذیرش:** تست‌های DST، نیمه‌شب، تغییر timezone، شنبه‌محور، reboot/reconcile، duplicate و حفظ reminder دستی؛ هیچ داده شبکه‌ای یا قیمت/سفارش بازار استفاده نشود.
 
 ### 4. P4 — انسجام UI/UX و پوشش کیفیت Native
 **دامنه:** یکپارچگی مقصدها و stateهای قابل استفاده.
@@ -155,4 +154,4 @@
 - **Q-U:** پس از Release Candidate و approval کتبی؛ در این برنامه اجرایی نیستند.
 
 ## اقدام بعدی
-P1-B در وضعیت Blocked باقی می‌ماند؛ گروه بعدی مجاز P2 است.
+P1-B در وضعیت Blocked باقی می‌ماند؛ گروه اجرایی بعدی P3 است و سپس P2-B وابسته به پروفایل اجرا می‌شود.

@@ -16,7 +16,7 @@
 |---|---|---|
 | Android app runtime | Integrated | Kotlin/Compose؛ `NativeMainActivity` تنها launcher |
 | WebView / JavaScript Bridge | Removed from Android runtime | PR #156؛ هیچ توسعه جدیدی مجاز نیست |
-| Room / DataStore | Integrated | Room schema فعلی v8؛ Migration و snapshotهای تولیدشده |
+| Room / DataStore | Integrated | Room schema فعلی v9؛ Migration 8→9 و snapshot KSP تولیدشده؛ Backup codec v5 |
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
 | Onboarding / Settings | Partial; completion planned | هسته راه‌اندازی، تنظیمات پایدار و Permission Center موجود است؛ Welcome چندمرحله‌ای، setup هدایت‌شده، Preview برنامه اولیه، resume و گروه‌بندی جامع Settings هنوز Planned است |
 | Module registry | Partial | Registry و جست‌وجوی Settings ادغام شده‌اند؛ تمام dependency/navigation/typed preference acceptance هنوز نیازمند بازبینی است |
@@ -27,12 +27,12 @@
 | قابلیت | وضعیت | توضیح |
 |---|---|---|
 | Today dashboard | Integrated; UX/device QA open | خلاصه روز، پیشرفت و اقدام بعدی |
-| Planner / weekly schedule | Partial; automatic generation planned | ایجاد/ویرایش/حذف، تاریخ/هفته، زمان و تکرار موجود است؛ تولید خودکار برنامه از قالب‌های آماده و بازتنظیم ایمن هنوز Planned است |
+| Planner / weekly schedule | Partial; routine-aware scheduling open | قالب‌های versioned، generator قطعی، پیش‌نمایش قابل ویرایش، conflict report، apply اتمیک و بازتولید امن آیتم‌های آینده ادغام شده‌اند؛ محدودیت خواب/تعهد ثابت و reminder reconciliation در P2-B باز است |
 | Calendar / events | Integrated; QA open | ناوبری تقویم و رویدادهای شخصی |
 | Checklist / daily status | Integrated; QA open | وضعیت روزانه و ثبت اقدام |
 | Routines / reminders | Integrated; device QA open | زمان‌بندی محلی، وضعیت‌ها و receiverهای reboot/timezone؛ اتصال قالب‌های روزانه به تولید خودکار برنامه Planned است |
-| Built-in planner templates | Planned | قالب‌های versioned روز معاملاتی، بدون معامله، تمرین/Backtest، Pre-market/Post-market، تعطیل و استراحت؛ Preview، conflict report و شخصی‌سازی |
-| Automatic planner regeneration | Planned | فقط آیتم‌های آینده و دست‌نخورده تولیدشده از قالب تغییر می‌کنند؛ Completed، Manual و Personal بدون تأیید حذف/جابجا نمی‌شوند |
+| Built-in planner templates | Integrated; UX/device QA open | روز معاملاتی، بدون معامله، تمرین/Backtest، Pre-market/Post-market، استراحت و شخصی؛ قالب داخلی immutable و قالب کاربر versioned، قابل ویرایش/حذف و ذخیره از فعالیت روز است |
+| Automatic planner regeneration | Partial; routine-aware constraints open | فقط taskهای آینده و دست‌نخورده همان قالب جایگزین/حذف می‌شوند؛ Completed، Skipped، Manual، Personal و موارد ویرایش‌شده محافظت می‌شوند؛ constraintهای روتین و reminder ID پایدار در P2-B تکمیل می‌شوند |
 | Sleep | Integrated; device QA open | واردسازی اختیاری و read-only از Health Connect؛ ثبت دستی خواب مسیر اصلی نیست |
 | Habits | Integrated; UX/device QA open | تعریف عادت، ثبت روزانه و تاریخچه |
 | Fitness | Integrated; QA open | برنامه تمرین، جلسه و ست |
@@ -52,7 +52,7 @@
 | Trading reports | Integrated; final QA open | گزارش‌های بسته‌شده، برد/باخت و P/L تفکیک‌شده بر اساس حساب/ارز |
 | Native MT5 NotificationListener | Implemented; physical lifecycle QA open | Android Notification Access + رضایت داخل برنامه؛ هر دو Gate لازم‌اند |
 | MT5 package filter | Implemented; real-device format QA open | فیلتر منبع MetaTrader و دفاع در مرز callback |
-| MT5 parser | Partial; input normalization integrated, event grammar expansion planned | ورودی Unicode/whitespace/case و decimal mark فارسی/عربی در حافظه normalize می‌شود؛ broker symbol prefix/suffix حفظ می‌شود؛ order operation با aliasهای Added/Modified/Canceled/Cancelled/Expired و UNKNOWN/Pending پشتیبانی می‌شود؛ Limit/Stop/Stop Limit و Buy/Sell مستقل parse می‌شوند؛ tail فقط DONE/SL/TP/PROFIT و metadata شناخته‌شده `based on order #ticket` را می‌پذیرد؛ profit با هزارگان معتبر فاصله/کاما و مقادیر مثبت/منفی/صفر parse می‌شود؛ currency فقط در صورت ISO-4217 معتبر نگه داشته می‌شود؛ grouping نامعتبر، suffix ناشناخته یا marker تکمیل تکراری رد می‌شود؛ Market بدون quote به‌صورت `price=null` در صف Pending ذخیره می‌شود؛ Migration 7→8 و Backup v4 این مقدار را حفظ می‌کنند؛ Position Modified به‌صورت domain event parse می‌شود؛ old/new SL/TP مستقل‌اند و Unspecified، Set(value) و Remove(0 صریح) از هم تفکیک می‌شوند؛ position ticket فقط اگر صریحاً در payload باشد استخراج می‌شود؛ parser domain اکنون `entryPrice` را فقط برای LIMIT، `triggerPrice` را فقط برای STOP و `dealPrice` را برای DEAL جدا می‌کند؛ `executionPrice`، STOP_LIMIT و order type ناشناخته بدون marker/معنای کافی null می‌مانند؛ order/deal ticket در فیلدهای مستقل String نگه داشته می‌شود و `based on order #ticket` به‌عنوان `relatedOrderTicket` صریح استخراج می‌شود؛ ticketهای بلند و صفرهای ابتدایی حفظ و metadata تکراری رد می‌شود؛ Room v8 هنوز before/after را ذخیره نمی‌کند و Inbox repository این event را fail-closed رد می‌کند؛ اتصال فیلدهای قیمت به inbox و import هنوز باز است؛ مصرف‌کنندگان فعلی تا تکمیل migration همچنان از فیلد legacy استفاده می‌کنند و تغییر مسیر import در PR بعدی انجام می‌شود |
+| MT5 parser | Partial; normalization, ticket identity and Position Modified grammar integrated; matching/persistence open | ورودی Unicode/whitespace/case و decimal mark فارسی/عربی در حافظه normalize می‌شود؛ broker symbol prefix/suffix حفظ می‌شود؛ order operation با aliasهای Added/Modified/Canceled/Cancelled/Expired و UNKNOWN/Pending پشتیبانی می‌شود؛ Limit/Stop/Stop Limit و Buy/Sell مستقل parse می‌شوند؛ tail فقط DONE/SL/TP/PROFIT و metadata شناخته‌شده `based on order #ticket` را می‌پذیرد؛ profit با هزارگان معتبر فاصله/کاما و مقادیر مثبت/منفی/صفر parse می‌شود؛ currency فقط در صورت ISO-4217 معتبر نگه داشته می‌شود؛ grouping نامعتبر، suffix ناشناخته یا marker تکمیل تکراری رد می‌شود؛ Market بدون quote به‌صورت `price=null` در صف Pending ذخیره می‌شود؛ Migration 7→8 و Room schema v9/Backup v5 سازگاری این مقدار را حفظ می‌کنند؛ Position Modified به‌صورت domain event parse می‌شود؛ old/new SL/TP مستقل‌اند و Unspecified، Set(value) و Remove(0 صریح) از هم تفکیک می‌شوند؛ position ticket فقط اگر صریحاً در payload باشد استخراج می‌شود؛ parser domain اکنون `entryPrice` را فقط برای LIMIT، `triggerPrice` را فقط برای STOP و `dealPrice` را برای DEAL جدا می‌کند؛ `executionPrice`، STOP_LIMIT و order type ناشناخته بدون marker/معنای کافی null می‌مانند؛ order/deal ticket در فیلدهای مستقل String نگه داشته می‌شود و `based on order #ticket` به‌عنوان `relatedOrderTicket` صریح استخراج می‌شود؛ ticketهای بلند و صفرهای ابتدایی حفظ و metadata تکراری رد می‌شود؛ Room Inbox هنوز فیلدهای semantic-price و before/after را ندارد و repository این eventها را fail-closed رد می‌کند؛ اتصال فیلدهای قیمت به inbox و import هنوز باز است؛ مصرف‌کنندگان فعلی تا تکمیل migration همچنان از فیلد legacy استفاده می‌کنند و تغییر مسیر import در PR بعدی انجام می‌شود |
 | MT5 inbox | Integrated; device QA open | Room، dedupe، صف pending، review/edit/discard و تاریخچه محدود |
 | MT5 trade import | Integrated; user confirmation required | ثبت معامله باز یا خروج روی معامله انتخاب‌شده؛ رویداد مبهم خودکار وارد ژورنال نمی‌شود |
 | MT5 automatic matching and SL/TP lifecycle | Planned | Legacy از heuristic symbol/side/volume/old SL/TP استفاده می‌کرد و close ticket قطعی نداشت؛ Native باید ticket/account/server را دقیق تطبیق دهد، Initial/Current را جدا نگه دارد و تغییر را پس از Review کاربر اعمال کند |
@@ -117,10 +117,10 @@
 | MT5-04.1–04.6 | Initial/Current SL/TP، history، review، atomic apply، partial close | Planned | R و risk-at-entry از Initial values |
 | MT5-05.1–05.5 | Schema/backup impact، inbox UI، device/privacy QA | Planned / Needs-User for physical QA | Migration فقط در صورت نیاز |
 | PLAN-01.1–01.4 | ورودی‌ها، timezone/session، fixed commitments و provenance | Planned | Local-first؛ هیچ مقدار مالی حدس زده نشود |
-| PLAN-02.1–02.4 | کاتالوگ قالب‌ها و بلوک‌های قابل ویرایش | Planned | Trading/No-trade/Practice/Rest/Personal |
-| PLAN-03.1–03.5 | Generator، constraints، conflict، preview و atomic apply | Planned | خروجی deterministic و تأیید کاربر |
-| PLAN-04.1–04.4 | Safe regeneration، حفظ تاریخچه و diff preview | Planned | فقط generated future untouched |
-| PLAN-05.1–05.3 | DST، reminder identity و data preservation | Planned | Unit + repository + device tests |
+| PLAN-02.1–02.4 | کاتالوگ قالب‌ها و بلوک‌های قابل ویرایش | Partial | قالب‌های built-in و user-defined، versioning، ویرایش نام/فعالیت و حذف امن ادغام شدند؛ اتصال به routine در P2-B باز است |
+| PLAN-03.1–03.5 | Generator، constraints، conflict، preview و atomic apply | Partial | generator قطعی، conflict گزارش‌شده، preview قابل ویرایش و apply اتمیک ادغام شدند؛ sleep/fixed-commitment constraints در P2-B باز است |
+| PLAN-04.1–04.4 | Safe regeneration، حفظ تاریخچه و diff preview | Partial | فقط generated future untouched همان template regenerate می‌شود؛ user edits و وضعیت‌های محافظت‌شده می‌مانند؛ نمایش کامل diff و reminder reconcile باز است |
+| PLAN-05.1–05.3 | DST، reminder identity و data preservation | Planned | گروه P2-B؛ Unit + repository + Heavy/device tests برای timezone، DST، reminder identity و reboot |
 | ONB-01.1–ONB-03.2 | Welcome، tour، setup، resume/skip، preview و optional permissions | Planned | مجوزها مانع Life Planner نیستند |
 | SET-01.1–SET-03.2 | taxonomy، typed settings، single source، reset و Permission Center | Planned | DataStore source of truth؛ عدم پاک‌سازی ضمنی |
 | UX-15.1–UX-16.1 | route inventory، design coverage، navigation و state matrix | Planned | تمام صفحه‌ها و stateها |

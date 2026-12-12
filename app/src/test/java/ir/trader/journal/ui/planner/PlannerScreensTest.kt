@@ -12,6 +12,10 @@ import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import ir.trader.journal.domain.model.DailyTaskState
 import ir.trader.journal.domain.model.DailyTaskStatus
+import ir.trader.journal.domain.model.PlannerGenerationPreview
+import ir.trader.journal.domain.model.PlannerTemplate
+import ir.trader.journal.domain.model.PlannerTemplateActivity
+import ir.trader.journal.domain.model.PlannerTaskFingerprint
 import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import java.time.LocalDate
@@ -104,6 +108,134 @@ class PlannerScreensTest {
             assertEquals(true, openedWellness)
             assertEquals(true, openedPersonal)
         }
+    }
+
+
+    @Test
+    fun plannerTemplatePreviewCanEditGeneratedTitlesBeforeAtomicApply() {
+        var applied: PlannerGenerationPreview? = null
+        val template = PlannerTemplate(
+            id = "custom:week",
+            name = "قالب شخصی",
+            description = "قالب آزمایشی",
+            version = 2,
+            activities = listOf(
+                PlannerTemplateActivity(
+                    id = "review",
+                    title = "بررسی بازار",
+                    category = "trading",
+                    startMinuteOfDay = 600,
+                    durationMinutes = 30,
+                ),
+            ),
+            createdAtEpochMillis = 1L,
+        )
+        val draft = PlannerTask(
+            id = "generated-task",
+            title = "بررسی بازار",
+            category = "trading",
+            scheduledDateEpochDay = date.plusDays(1).toEpochDay(),
+            startMinuteOfDay = 600,
+            durationMinutes = 30,
+            priority = 3,
+            repeatDaysMask = 0,
+            isEnabled = true,
+            createdAtEpochMillis = 10L,
+            updatedAtEpochMillis = 10L,
+            generatedFromTemplateId = template.id,
+            generatedFromTemplateVersion = template.version,
+        )
+        val generated = draft.copy(generatedFingerprint = PlannerTaskFingerprint.compute(draft))
+        val preview = PlannerGenerationPreview(
+            templateId = template.id,
+            templateName = template.name,
+            startDate = date,
+            endDate = date.plusDays(6),
+            tasksToUpsert = listOf(generated),
+            taskIdsToDelete = emptyList(),
+            replacedTaskIds = emptyList(),
+            protectedTaskIds = emptyList(),
+            conflicts = emptyList(),
+        )
+        composeRule.setContent {
+            TraderJournalTheme {
+                PlannerScreen(
+                    tasks = emptyList(),
+                    statuses = emptyList(),
+                    selectedDate = date,
+                    localeTag = "fa-IR",
+                    onDateChange = {},
+                    onSaveTask = {},
+                    onDeleteTask = {},
+                    templates = listOf(template),
+                    onPreviewGeneration = { _, _, _ -> preview },
+                    onApplyGeneration = { applied = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("planner_open_templates").performScrollTo().performClick()
+        composeRule.onNodeWithTag("planner_preview_template").performScrollTo().performClick()
+        composeRule.onNodeWithTag("planner_preview_title_generated-task").performTextClearance()
+        composeRule.onNodeWithTag("planner_preview_title_generated-task")
+            .performTextInput("بررسی بازار نیویورک")
+        composeRule.onNodeWithTag("planner_apply_template").performScrollTo().performClick()
+
+        composeRule.runOnIdle {
+            assertNotNull(applied)
+            assertEquals("بررسی بازار نیویورک", applied!!.tasksToUpsert.single().title)
+            assertEquals(
+                false,
+                PlannerTaskFingerprint.isUntouchedGenerated(applied!!.tasksToUpsert.single()),
+            )
+        }
+    }
+
+    @Test
+    fun cancellingPlannerTemplatePreviewDoesNotApplyChanges() {
+        var applyCount = 0
+        val template = PlannerTemplate(
+            id = "builtin:test",
+            name = "قالب آزمایشی",
+            description = "قالب داخلی",
+            version = 1,
+            isBuiltIn = true,
+            activities = listOf(PlannerTemplateActivity(id = "review", title = "مرور بازار")),
+            createdAtEpochMillis = 1L,
+        )
+        val preview = PlannerGenerationPreview(
+            templateId = template.id,
+            templateName = template.name,
+            startDate = date,
+            endDate = date.plusDays(6),
+            tasksToUpsert = listOf(sampleTask("new-task").copy(generatedFromTemplateId = template.id, generatedFromTemplateVersion = 1, generatedFingerprint = "a".repeat(64))),
+            taskIdsToDelete = emptyList(),
+            replacedTaskIds = emptyList(),
+            protectedTaskIds = emptyList(),
+            conflicts = emptyList(),
+        )
+        composeRule.setContent {
+            TraderJournalTheme {
+                PlannerScreen(
+                    tasks = emptyList(),
+                    statuses = emptyList(),
+                    selectedDate = date,
+                    localeTag = "fa-IR",
+                    onDateChange = {},
+                    onSaveTask = {},
+                    onDeleteTask = {},
+                    templates = listOf(template),
+                    onPreviewGeneration = { _, _, _ -> preview },
+                    onApplyGeneration = { applyCount += 1 },
+                )
+            }
+        }
+        composeRule.onNodeWithTag("planner_open_templates").performScrollTo().performClick()
+        composeRule.onNodeWithTag("planner_preview_template").performScrollTo().performClick()
+        composeRule.onNodeWithText("بازگشت").performScrollTo().performClick()
+        composeRule.onNodeWithText("انصراف").performScrollTo().performClick()
+
+        composeRule.runOnIdle { assertEquals(0, applyCount) }
     }
 
     @Test

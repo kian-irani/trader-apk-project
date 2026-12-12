@@ -13,6 +13,20 @@ data class PlannerTaskEntity(
     val scheduledDateEpochDay: Long?, val startMinuteOfDay: Int?, val durationMinutes: Int?,
     val priority: Int, val repeatDaysMask: Int, val isEnabled: Boolean,
     val createdAtEpochMillis: Long, val updatedAtEpochMillis: Long,
+    val generatedFromTemplateId: String? = null,
+    val generatedFromTemplateVersion: Int? = null,
+    val generatedFingerprint: String? = null,
+)
+
+@Entity(tableName = "planner_templates", indices = [Index(value = ["updatedAtEpochMillis"])])
+data class PlannerTemplateEntity(
+    @PrimaryKey val id: String,
+    val name: String,
+    val description: String,
+    val version: Int,
+    val activitiesJson: String,
+    val createdAtEpochMillis: Long,
+    val updatedAtEpochMillis: Long,
 )
 
 @Entity(
@@ -155,12 +169,22 @@ interface PlannerTaskDao {
     fun observeAll(): Flow<List<PlannerTaskEntity>>
     @Query("SELECT * FROM daily_task_status WHERE dateEpochDay = :dateEpochDay")
     fun observeStatuses(dateEpochDay: Long): Flow<List<DailyTaskStatusEntity>>
+    @Query("SELECT * FROM daily_task_status WHERE dateEpochDay >= :startEpochDay AND dateEpochDay <= :endEpochDay")
+    suspend fun getStatusesBetween(startEpochDay: Long, endEpochDay: Long): List<DailyTaskStatusEntity>
     @Query("SELECT * FROM daily_task_status ORDER BY dateEpochDay ASC")
     fun observeAllStatuses(): Flow<List<DailyTaskStatusEntity>>
     @Query("SELECT * FROM planner_tasks WHERE id = :taskId LIMIT 1")
     suspend fun getById(taskId: String): PlannerTaskEntity?
     @Upsert suspend fun upsertTask(task: PlannerTaskEntity)
+    @Upsert suspend fun upsertTasks(tasks: List<PlannerTaskEntity>)
     @Upsert suspend fun upsertStatus(status: DailyTaskStatusEntity)
+    @Query("DELETE FROM planner_tasks WHERE id IN (:taskIds)")
+    suspend fun deleteTasks(taskIds: List<String>)
+    @Transaction
+    suspend fun applyGeneratedChanges(deleteIds: List<String>, upsert: List<PlannerTaskEntity>) {
+        if (deleteIds.isNotEmpty()) deleteTasks(deleteIds)
+        if (upsert.isNotEmpty()) upsertTasks(upsert)
+    }
     @Transaction
     suspend fun upsertStatusIfTaskExists(status: DailyTaskStatusEntity): Boolean {
         if (getById(status.taskId) == null) return false
@@ -173,6 +197,19 @@ interface PlannerTaskDao {
     suspend fun clearAllStatuses()
     @Query("DELETE FROM planner_tasks")
     suspend fun clearAllTasks()
+}
+
+@Dao
+interface PlannerTemplateDao {
+    @Query("SELECT * FROM planner_templates ORDER BY name COLLATE NOCASE")
+    fun observeAll(): Flow<List<PlannerTemplateEntity>>
+    @Query("SELECT * FROM planner_templates WHERE id = :templateId LIMIT 1")
+    suspend fun getById(templateId: String): PlannerTemplateEntity?
+    @Upsert suspend fun upsert(template: PlannerTemplateEntity)
+    @Query("DELETE FROM planner_templates WHERE id = :templateId")
+    suspend fun delete(templateId: String)
+    @Query("DELETE FROM planner_templates")
+    suspend fun clearAll()
 }
 
 @Dao
@@ -413,7 +450,7 @@ interface Mt5NotificationInboxDao {
 
 @Database(
     entities = [
-        PlannerTaskEntity::class, DailyTaskStatusEntity::class, SleepRecordEntity::class, HabitEntity::class,
+        PlannerTaskEntity::class, PlannerTemplateEntity::class, DailyTaskStatusEntity::class, SleepRecordEntity::class, HabitEntity::class,
         HabitLogEntity::class, TradeRecordEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
         ExerciseSetEntity::class, HydrationEntryEntity::class, NutritionEntryEntity::class, FocusSessionEntity::class,
         CalendarEventEntity::class, FinanceTransactionEntity::class, Mt5NotificationInboxEntity::class,
@@ -423,6 +460,7 @@ interface Mt5NotificationInboxDao {
 )
 abstract class TraderDatabase : RoomDatabase() {
     abstract fun plannerTaskDao(): PlannerTaskDao
+    abstract fun plannerTemplateDao(): PlannerTemplateDao
     abstract fun sleepRecordDao(): SleepRecordDao
     abstract fun habitDao(): HabitDao
     abstract fun tradeRecordDao(): TradeRecordDao
@@ -434,7 +472,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun financeTransactionDao(): FinanceTransactionDao
     abstract fun mt5NotificationInboxDao(): Mt5NotificationInboxDao
     companion object {
-        const val SCHEMA_VERSION = 8
+        const val SCHEMA_VERSION = 9
         const val DATABASE_NAME = "trader-journal.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -502,6 +540,15 @@ abstract class TraderDatabase : RoomDatabase() {
                 database.execSQL("CREATE INDEX IF NOT EXISTS index_mt5_notification_inbox_reviewState ON mt5_notification_inbox(reviewState)")
             }
         }
+        val MIGRATION_8_9 = object : Migration(8, 9) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("ALTER TABLE planner_tasks ADD COLUMN generatedFromTemplateId TEXT")
+                database.execSQL("ALTER TABLE planner_tasks ADD COLUMN generatedFromTemplateVersion INTEGER")
+                database.execSQL("ALTER TABLE planner_tasks ADD COLUMN generatedFingerprint TEXT")
+                database.execSQL("CREATE TABLE planner_templates (id TEXT NOT NULL, name TEXT NOT NULL, description TEXT NOT NULL, version INTEGER NOT NULL, activitiesJson TEXT NOT NULL, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
+                database.execSQL("CREATE INDEX index_planner_templates_updatedAtEpochMillis ON planner_templates(updatedAtEpochMillis)")
+            }
+        }
     }
 }
 
@@ -509,6 +556,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8).build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9).build().also { instance = it }
     }
 }
