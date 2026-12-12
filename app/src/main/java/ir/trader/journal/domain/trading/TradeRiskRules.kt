@@ -220,11 +220,15 @@ object TradeRiskRuleEvaluator {
         var recordedEquity = 0.0
         var recordedPeak = 0.0
         var maximumDrawdown = 0.0
-        val closesByTimestamp = closedTrades.groupBy { it.closedAtEpochMillis ?: return null }.toSortedMap()
+        if (closedTrades.any { it.closedAtEpochMillis == null }) return null
+        val closesByTimestamp = closedTrades.groupBy { it.closedAtEpochMillis!! }.toSortedMap()
         for (sameTimestampTrades in closesByTimestamp.values) {
             // Closes with the same recorded millisecond are treated as one atomic batch.
-            val batchProfitLoss = sameTimestampTrades.sumOf {
-                it.profitLoss?.takeIf(Double::isFinite) ?: return null
+            var batchProfitLoss = 0.0
+            for (trade in sameTimestampTrades) {
+                val profitLoss = trade.profitLoss?.takeIf { it.isFinite() } ?: return null
+                batchProfitLoss += profitLoss
+                if (!batchProfitLoss.isFinite()) return null
             }
             recordedEquity += batchProfitLoss
             if (!recordedEquity.isFinite()) return null
