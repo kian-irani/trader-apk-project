@@ -45,7 +45,7 @@ class TradeRiskBannerTest {
             name = "Manual challenge",
             sourceLabel = "Challenge rulebook",
             currencyCode = "USD",
-            dailyLossLimit = 100.0,
+            dailyDrawdownLimit = 100.0,
         )
 
         compose.setContent {
