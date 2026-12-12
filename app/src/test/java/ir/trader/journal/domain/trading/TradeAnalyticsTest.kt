@@ -219,10 +219,10 @@ class TradeAnalyticsTest {
 
     @Test fun lowSampleWarningUsesThirtyScoredTradesAsAnInformationalThreshold() {
         val twentyNine = (1..29).map { index ->
-            trade("sample-29-$index", 10.0, closedAt = index.toLong())
+            trade("sample-29-$index", 10.0, closedAt = (index + 1L))
         }
         val thirty = (1..30).map { index ->
-            trade("sample-30-$index", 10.0, closedAt = index.toLong())
+            trade("sample-30-$index", 10.0, closedAt = (index + 1L))
         }
 
         assertTrue(TradeAnalytics.summarize(twentyNine).shouldWarnSmallSample)
