@@ -99,7 +99,7 @@ class RoomMigrationTest {
 
 
     @Test
-    fun migrationV8ToV10PreservesPlannerTasksAndCreatesTemplateCatalog() {
+    fun migrationV8ToV11PreservesPlannerTasksAndCreatesTemplateCatalogAndTradingMetadata() {
         val context = RuntimeEnvironment.getApplication()
         val databaseFile = context.getDatabasePath(TEST_DATABASE_V8)
         databaseFile.parentFile?.mkdirs()
@@ -147,7 +147,7 @@ class RoomMigrationTest {
     }
 
     @Test
-    fun migrationV7ToV8PreservesExistingInboxPriceAndAllowsNullMarketPrice() {
+    fun migrationV7ToV11PreservesExistingInboxPriceAndAllowsNullMarketPrice() {
         val context = RuntimeEnvironment.getApplication()
         context.deleteDatabase(TEST_DATABASE_V7)
         val legacy = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V7)
@@ -207,7 +207,7 @@ class RoomMigrationTest {
 
 
     @Test
-    fun migrationV9ToV10PreservesTradeRowsAndAddsNullablePlaybookFields() {
+    fun migrationV9ToV11PreservesTradeRowsAndAddsNullablePlaybookFields() {
         val context = RuntimeEnvironment.getApplication()
         context.deleteDatabase(TEST_DATABASE_V9)
         val legacy = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V9)
