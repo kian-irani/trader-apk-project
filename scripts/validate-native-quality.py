@@ -95,7 +95,7 @@ def main() -> None:
 
         if source.suffix == ".kt":
             delegated_state = re.findall(
-                r"(?m)^\\s*(val|var)\\s+\\w+(?:\\s*:\\s*[^=\\n]+)?\\s+by\\s+"
+                r"(?m)^\s*(val|var)\s+\w+(?:\s*:\s*[^=\n]+)?\s+by\s+"
                 r"(?:remember|rememberSaveable|mutableStateOf|derivedStateOf|produceState)\\b",
                 text,
             )
