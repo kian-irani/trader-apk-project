@@ -252,8 +252,19 @@ fun AppNavigation(container: TraderAppContainer) {
             composable(AppDestination.ONBOARDING.route) {
                 OnboardingScreen(
                     initial = settings,
-                    onComplete = { completed ->
+                    templates = plannerTemplates,
+                    existingTasks = tasks.orEmpty(),
+                    existingStatuses = todayStatuses.orEmpty(),
+                    existingReminders = reminders.orEmpty(),
+                    today = today,
+                    onComplete = { completed, preview ->
                         scope.launch {
+                            preview?.let {
+                                container.plannerRepository.applyGeneratedChanges(
+                                    it.taskIdsToDelete,
+                                    it.tasksToUpsert,
+                                )
+                            }
                             container.settings.update { completed }
                         }
                     },
