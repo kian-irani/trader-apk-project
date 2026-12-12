@@ -50,6 +50,14 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.ModuleCategory
+import ir.trader.journal.domain.model.PlannerTemplate
+import ir.trader.journal.domain.model.PlannerGenerationPreview
+import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.domain.model.DailyTaskStatus
+import ir.trader.journal.domain.model.Reminder
+import ir.trader.journal.domain.model.PlannerRoutineConstraints
+import ir.trader.journal.domain.scheduling.PlannerPlanGenerator
+import java.time.LocalDate
 import ir.trader.journal.domain.scheduling.formatTradingWindowsInput
 import ir.trader.journal.domain.scheduling.parseTradingWindowsInput
 import java.time.ZoneId
@@ -57,9 +65,18 @@ import java.time.ZoneId
 @Composable
 fun OnboardingScreen(
     initial: AppSettings,
-    onComplete: (AppSettings) -> Unit,
+    templates: List<PlannerTemplate>,
+    existingTasks: List<PlannerTask>,
+    existingStatuses: List<DailyTaskStatus>,
+    existingReminders: List<Reminder>,
+    today: LocalDate,
+    onComplete: (AppSettings, PlannerGenerationPreview?) -> Unit,
 ) {
+    var welcomeSeen by rememberSaveable { mutableStateOf(false) }
     var step by rememberSaveable { mutableStateOf(0) }
+    var selectedTemplateId by rememberSaveable(initial.selectedPlannerTemplateId) {
+        mutableStateOf(initial.selectedPlannerTemplateId)
+    }
     var displayName by rememberSaveable(initial.displayName) { mutableStateOf(initial.displayName) }
     var timezone by rememberSaveable(initial.timezoneId) { mutableStateOf(initial.timezoneId) }
     var locale by rememberSaveable(initial.localeTag) { mutableStateOf(initial.localeTag) }
