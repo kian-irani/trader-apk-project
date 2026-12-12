@@ -24,7 +24,9 @@ internal fun SettingsMt5ConsentSection(journalConsent:Boolean,onConsentChange:(B
             Text("پس از فعال‌کردن رضایت و اعطای دسترسی Android، اعلان‌های معاملاتی MT5 به صف رویدادهای در انتظار بررسی افزوده می‌شوند. اعلان برنامه‌های دیگر پردازش نمی‌شوند و هیچ معامله‌ای بدون تأیید شما نهایی نمی‌شود.",color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.bodySmall)
             Text(if(notificationListenerEnabled)"وضعیت دسترسی Android: فعال" else "وضعیت دسترسی Android: غیرفعال",color=if(notificationListenerEnabled)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.bodyMedium)
             if(!journalConsent) Text("برای فعال‌کردن دسترسی، ابتدا رضایت را روشن و تنظیمات را ذخیره کنید.",color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.bodySmall)
-            OutlinedButton(onClick={NotificationListenerAccess.openSettings(context)},enabled=journalConsent,modifier=Modifier.fillMaxWidth().testTag("settings_mt5_notification_access")) {
+            OutlinedButton(onClick = { NotificationListenerAccess.openSettings(context) },
+                enabled = journalConsent,
+                modifier = Modifier.fillMaxWidth().testTag("settings_mt5_notification_access")) {
                 Text(if(notificationListenerEnabled)"مدیریت دسترسی اعلان‌ها در Android" else "اعطای دسترسی اعلان‌ها در Android")
             }
         }
