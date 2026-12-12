@@ -307,6 +307,11 @@ class RoomMigrationTest {
     }
 
     private fun rewindTradeJournalToV9(database: SupportSQLiteDatabase) {
+        // Remove all later schema additions before declaring a legacy v7/v8/v9 fixture.
+        // Otherwise MIGRATION_10_11 would try to create tables that still exist in the fixture DB.
+        database.execSQL("DROP INDEX IF EXISTS index_trading_account_metadata_normalizedAccountAlias")
+        database.execSQL("DROP TABLE IF EXISTS trading_account_metadata")
+        database.execSQL("DROP TABLE IF EXISTS instrument_metadata")
         database.execSQL("DROP INDEX IF EXISTS index_trade_records_setupId")
         database.execSQL(
             "CREATE TABLE trade_records_v9 (id TEXT NOT NULL, symbol TEXT NOT NULL, direction TEXT NOT NULL, entryPrice REAL NOT NULL, stopLoss REAL, takeProfit REAL, exitPrice REAL, volume REAL, openedAtEpochMillis INTEGER NOT NULL, closedAtEpochMillis INTEGER, profitLoss REAL, notes TEXT, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, accountAlias TEXT, profitCurrencyCode TEXT, mt5AccountTicket TEXT, PRIMARY KEY(id))",
