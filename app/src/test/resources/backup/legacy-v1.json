@@ -24,6 +24,22 @@
         "notes": "legacy fixture",
         "createdAtEpochMillis": 1,
         "updatedAtEpochMillis": 2
+      },
+      {
+        "id": "legacy-trade-v1-second",
+        "symbol": "EURUSD",
+        "direction": "SELL",
+        "entryPrice": 1.1,
+        "stopLoss": null,
+        "takeProfit": 0.0,
+        "exitPrice": 1.08,
+        "volume": 0.2,
+        "openedAtEpochMillis": 200000,
+        "closedAtEpochMillis": 210000,
+        "profitLoss": -0.02,
+        "notes": null,
+        "createdAtEpochMillis": 3,
+        "updatedAtEpochMillis": 4
       }
     ],
     "workoutPlans": [],
@@ -51,6 +67,24 @@
         "profitCurrency": null,
         "postedAtEpochMillis": 1000,
         "capturedAtEpochMillis": 1100,
+        "reviewState": "PENDING"
+      },
+      {
+        "id": "legacy-inbox-v1-second",
+        "deduplicationKey": "legacy-digest-v1-second",
+        "accountTicket": "100200",
+        "eventKind": "DEAL",
+        "referenceTicket": "900002",
+        "side": "SELL",
+        "volume": 0.2,
+        "symbol": "EURUSD",
+        "price": 1.1,
+        "stopLoss": 0.0,
+        "takeProfit": null,
+        "profit": -0.02,
+        "profitCurrency": "USD",
+        "postedAtEpochMillis": 2000,
+        "capturedAtEpochMillis": 2100,
         "reviewState": "PENDING"
       }
     ]
