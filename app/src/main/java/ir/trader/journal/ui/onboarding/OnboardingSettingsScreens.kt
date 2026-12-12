@@ -100,6 +100,7 @@ fun OnboardingScreen(
     val tradingWindowsLabel = stringResource(R.string.planner_trading_windows_label)
     val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
     val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
+    val templateApplyError = stringResource(R.string.onboarding_template_apply_error)
     var showPermissions by rememberSaveable { mutableStateOf(false) }
     val onboardingScope = rememberCoroutineScope()
 
@@ -144,7 +145,7 @@ fun OnboardingScreen(
     ) {
         Text("به دستیار زندگی و ترید خوش آمدید", style = MaterialTheme.typography.headlineMedium)
         Text(
-            "مرحله ${step + 1} از ۳ · ${stepTitles[step]}",
+            "مرحله ${step + 1} از ${stepTitles.size} · ${stepTitles[step]}",
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.testTag("onboarding_step_title"),
@@ -393,10 +394,13 @@ fun OnboardingScreen(
                                     if (trading) add("trading")
                                 },
                             )
-                            if (showTemplateSelection && templatePreview != null) {
+                            if (showTemplateSelection && templatePreview == null) {
+                                error = templateApplyError
+                            } else if (showTemplateSelection) {
                                 onboardingScope.launch {
-                                    onApplyTemplate(templatePreview)
-                                    onComplete(completedSettings)
+                                    runCatching { onApplyTemplate(checkNotNull(templatePreview)) }
+                                        .onSuccess { onComplete(completedSettings) }
+                                        .onFailure { error = templateApplyError }
                                 }
                             } else {
                                 onComplete(completedSettings)
