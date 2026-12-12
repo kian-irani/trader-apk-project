@@ -1,3 +1,7 @@
+## Unreleased — shared Compose states and MT5 close preview
+
+- Add a reusable Loading/Empty/NoData/Error/Disabled/PermissionDenied/Success host across Planner, Checklist, Life, Wellness, combined Reports and the Trading list; show an LTR, read-only MT5 close diff only after the user selects a compatible journal trade. No new persistence, permission, network path or automatic journal write.
+
 ## Unreleased — M1/M2 local risk and Prop Firm advisories
 
 - Persist user-entered daily/weekly loss, max-trades, cooldown and initial-balance drawdown thresholds locally; surface advisory states in Settings, Trading and Today. Missing or mixed-currency journal results evaluate as unknown; no Room migration or order action.
