@@ -9,6 +9,8 @@ import ir.trader.journal.domain.model.PlannerTemplateActivity
 import ir.trader.journal.domain.model.PlannerRoutineConstraints
 import ir.trader.journal.domain.model.PlannerTimeWindow
 import ir.trader.journal.domain.model.PlannerGenerationConflictReason
+import ir.trader.journal.domain.model.Reminder
+import ir.trader.journal.domain.model.PlannerTaskFingerprint
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -173,6 +175,64 @@ class PlannerPlanGeneratorTest {
 
         assertEquals(1, preview.tasksToUpsert.size)
         assertTrue(preview.conflicts.isEmpty())
+    }
+
+    @Test
+    fun previewReportsReminderCreateAndCancelEffectsWithoutMutatingManualReminders() {
+        val date = today.plusDays(1)
+        val staleDraft = PlannerTask(
+            id = "old-generated",
+            title = "Old slot",
+            category = "trading",
+            scheduledDateEpochDay = date.toEpochDay(),
+            startMinuteOfDay = 8 * 60,
+            durationMinutes = 30,
+            createdAtEpochMillis = 10L,
+            updatedAtEpochMillis = 10L,
+            generatedFromTemplateId = template.id,
+            generatedFromTemplateVersion = template.version,
+        )
+        val staleTask = staleDraft.copy(generatedFingerprint = PlannerTaskFingerprint.compute(staleDraft))
+        val generatedReminder = PlannerReminderReconciler.reconcile(
+            existing = emptyList(),
+            tasks = listOf(staleTask),
+            statuses = emptyList(),
+            zoneId = ZoneId.of("Asia/Tehran"),
+            nowEpochMillis = 100L,
+        ).reminders.single()
+        val manualReminder = Reminder(id = "manual", title = "Manual", hour = 8, minute = 0)
+        val replacementTemplate = template.copy(
+            activities = listOf(
+                PlannerTemplateActivity(
+                    id = "new-review",
+                    title = "New market review",
+                    category = "trading",
+                    startMinuteOfDay = 11 * 60,
+                    durationMinutes = 30,
+                ),
+            ),
+        )
+
+        val preview = PlannerPlanGenerator.preview(
+            template = replacementTemplate,
+            existingTasks = listOf(staleTask),
+            statuses = emptyList(),
+            startDate = date,
+            dayCount = 1,
+            today = today,
+            generatedAtEpochMillis = 100L,
+            routineConstraints = PlannerRoutineConstraints(
+                timezoneId = "Asia/Tehran",
+                wakeTimeLocal = "07:30",
+                sleepTimeLocal = "00:00",
+                trainingDaysMask = 127,
+            ),
+            existingReminders = listOf(manualReminder, generatedReminder),
+        )
+
+        assertEquals(1, preview.remindersToCreateCount)
+        assertEquals(1, preview.remindersToCancelCount)
+        assertEquals(0, preview.remindersToUpdateCount)
     }
 
     @Test
