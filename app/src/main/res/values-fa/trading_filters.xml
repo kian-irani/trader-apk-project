@@ -20,6 +20,7 @@
     <string name="trade_filter_export">خروجی نتایج</string>
     <string name="trade_filter_results_count">%1$d معامله از %2$d معامله مطابق است</string>
     <string name="trade_filter_saved_title">فیلترهای ذخیره‌شده</string>
+    <string name="trade_filter_saved_local_only">تعریف فیلترهای ذخیره‌شده فقط روی همین دستگاه می‌ماند و در نسخه پشتیبان رمزگذاری‌شده برنامه قرار نمی‌گیرد.</string>
     <string name="trade_filter_remove">حذف</string>
     <string name="trade_filter_no_results">معامله‌ای با این فیلترها پیدا نشد</string>
     <string name="trade_filter_no_results_message">برای مشاهده رکوردهای ژورنال، یک یا چند فیلتر محلی را تغییر دهید یا پاک کنید.</string>
