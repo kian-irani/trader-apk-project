@@ -48,7 +48,7 @@
 **دامنه:** یکپارچگی مقصدها و stateهای قابل استفاده.
 - navigation/screen inventory را با کد فعلی تطبیق بده؛ duplicate headers/tabs، dead ends و کنترل بی‌عملکرد حذف شوند.
 - Design System مشترک در Planner، Calendar، Personal، Wellness، Trading، Reports، MT5 Inbox، Backup، Settings و Onboarding.
-- برای هر screen حالت‌های Loading/Empty/Error/Disabled/Permission denied/No data/Success و مسیر شروع روشن.
+- برای تمام مقصدهای اصلی حالت‌های Loading/Empty/Error/Disabled/Permission denied/No data/Success با componentهای semantic مشترک، testTag پایدار و پیام غیرمبهم؛ Empty هرگز به معنی انجام‌شدن فعالیت نیست.
 - تست Compose/domain برای جریان‌های اصلی، فارسی/انگلیسی، RTL/LTR، اعداد مالی، font scale و TalkBack semantics در Heavy suite.
 - Debug APK unsigned با provenance از CI قابل‌دریافت شود؛ APK یا CI معادل device QA یا Release نیست.
 **پذیرش:** Fast Gate سبز؛ Heavy UI suite طبق سیاست اجرا؛ پذیرش فیزیکی Galaxy A53 فقط توسط مالک.

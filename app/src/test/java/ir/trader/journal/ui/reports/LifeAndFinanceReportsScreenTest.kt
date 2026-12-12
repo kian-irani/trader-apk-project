@@ -1,6 +1,7 @@
 package ir.trader.journal.ui.reports
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -22,6 +23,36 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class LifeAndFinanceReportsScreenTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test
+    fun reportLoadingStateIsExplicit() {
+        compose.setContent {
+            TraderJournalTheme {
+                LifeAndFinanceReportsScreen(
+                    trades = emptyList(), sleepRecords = emptyList(), habits = emptyList(),
+                    habitLogs = emptyList(), workoutSessions = emptyList(), hydrationEntries = emptyList(),
+                    nutritionEntries = emptyList(), focusSessions = emptyList(), financeTransactions = emptyList(),
+                    timezoneId = "Asia/Tehran", isLoading = true,
+                )
+            }
+        }
+        compose.onNodeWithTag("reports_loading").assertIsDisplayed()
+    }
+
+    @Test
+    fun reportDisabledStateIsExplicit() {
+        compose.setContent {
+            TraderJournalTheme {
+                LifeAndFinanceReportsScreen(
+                    trades = emptyList(), sleepRecords = emptyList(), habits = emptyList(),
+                    habitLogs = emptyList(), workoutSessions = emptyList(), hydrationEntries = emptyList(),
+                    nutritionEntries = emptyList(), focusSessions = emptyList(), financeTransactions = emptyList(),
+                    timezoneId = "Asia/Tehran", isLoading = false, enabledModules = emptySet(),
+                )
+            }
+        }
+        compose.onNodeWithTag("reports_disabled_empty").assertIsDisplayed()
+    }
 
     @Test
     fun disabledSleepFitnessAndFinanceModulesHideTheirReportSectionsAndMetrics() {

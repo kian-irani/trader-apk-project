@@ -30,6 +30,7 @@ import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.components.TraderMetricCard
 import ir.trader.journal.ui.components.TraderSectionHeader
+import ir.trader.journal.ui.components.TraderLoadingState
 import ir.trader.journal.domain.model.CalendarEvent
 import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
@@ -79,11 +80,11 @@ fun PersonalScreen(
             FilterChip(selected = tab == PersonalTab.FINANCE, onClick = { tab = PersonalTab.FINANCE }, label = { Text("درآمد و هزینه") })
         }
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        if (isLoading) Text("در حال بارگذاری اطلاعات…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (isLoading) TraderLoadingState("در حال بارگذاری اطلاعات…", testTag = "personal_loading")
         when (tab) {
             PersonalTab.EVENTS -> {
                 TraderSectionHeader(title = "تقویم و قرارها", subtitle = "برنامه‌ها و رویدادهای ثبت‌شده")
-                if (events.isEmpty()) TraderEmptyState(title = "هنوز رویدادی ثبت نشده", message = "قرارها و برنامه‌های شخصی را از این بخش اضافه کنید.", modifier = Modifier.testTag("personal_events_empty"))
+                if (!isLoading && events.isEmpty()) TraderEmptyState(title = "هنوز رویدادی ثبت نشده", message = "قرارها و برنامه‌های شخصی را از این بخش اضافه کنید.", modifier = Modifier.testTag("personal_events_empty"))
                 events.forEach { event ->
                     Card {
                         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
@@ -131,7 +132,7 @@ fun PersonalScreen(
                         }
                     }
                 }
-                if (transactions.isEmpty()) TraderEmptyState(title = "هنوز تراکنشی ثبت نشده", message = "درآمدها و هزینه‌ها را ثبت کنید؛ جمع‌بندی هر ارز جداگانه نمایش داده می‌شود.", modifier = Modifier.testTag("personal_transactions_empty"))
+                if (!isLoading && transactions.isEmpty()) TraderEmptyState(title = "هنوز تراکنشی ثبت نشده", message = "درآمدها و هزینه‌ها را ثبت کنید؛ جمع‌بندی هر ارز جداگانه نمایش داده می‌شود.", modifier = Modifier.testTag("personal_transactions_empty"))
                 transactions.forEach { transaction ->
                     Card {
                         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {

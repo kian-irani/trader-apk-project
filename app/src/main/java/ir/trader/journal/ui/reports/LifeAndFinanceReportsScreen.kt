@@ -26,6 +26,8 @@ import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.components.TraderMetricCard
 import ir.trader.journal.ui.components.TraderSectionHeader
+import ir.trader.journal.ui.components.TraderLoadingState
+import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
@@ -119,9 +121,9 @@ fun LifeAndFinanceReportsScreen(
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (visibleSections.isEmpty()) {
-                Text("برای نمایش گزارش، ابتدا یک ماژول گزارش‌پذیر را در تنظیمات فعال کنید.")
+                TraderEmptyState("گزارشی برای نمایش فعال نیست.", "برای مشاهده گزارش‌ها، یکی از ماژول‌های زندگی، سلامت یا معاملات را در تنظیمات فعال کنید.", Modifier.testTag("reports_disabled_empty"))
             } else if (isLoading) {
-                Text("در حال بارگذاری داده‌ها…")
+                TraderLoadingState("در حال بارگذاری داده‌ها…", testTag = "reports_loading")
             } else if (section == ReportSection.TRADING) {
                 TradingReportsScreen(trades, timezoneId, false)
             } else {
@@ -216,7 +218,7 @@ private fun WellnessReportContent(
 @Composable
 private fun FinanceReportContent(byCurrency: Map<String, List<FinanceTransaction>>) {
     if (byCurrency.isEmpty()) {
-        Text("تراکنش مالی در ۳۰ روز اخیر ثبت نشده است.")
+        TraderEmptyState("تراکنش مالی در ۳۰ روز اخیر ثبت نشده است.", "پس از ثبت درآمد یا هزینه، جمع‌بندی هر ارز به‌صورت جداگانه نمایش داده می‌شود.", Modifier.testTag("finance_report_empty"))
         return
     }
     Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {

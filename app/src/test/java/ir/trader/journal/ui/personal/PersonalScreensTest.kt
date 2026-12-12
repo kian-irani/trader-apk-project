@@ -1,6 +1,7 @@
 package ir.trader.journal.ui.personal
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -23,6 +24,23 @@ import java.time.ZoneId
 @Config(sdk = [35])
 class PersonalScreensTest {
     @get:Rule val composeRule = createComposeRule()
+
+    @Test
+    fun personalScreenShowsLoadingInsteadOfPrematureEmptyRecords() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                PersonalScreen(
+                    events = emptyList(), transactions = emptyList(),
+                    timezoneId = "Asia/Tehran", localeTag = "fa-IR",
+                    onSaveEvent = {}, onDeleteEvent = {},
+                    onSaveTransaction = {}, onDeleteTransaction = {},
+                    isLoading = true,
+                )
+            }
+        }
+        composeRule.onNodeWithTag("personal_loading").assertIsDisplayed()
+        composeRule.onNodeWithText("در حال بارگذاری اطلاعات…").assertIsDisplayed()
+    }
 
     @Test
     fun createsCalendarEventWithValidLocalTimes() {

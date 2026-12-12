@@ -30,11 +30,23 @@ import org.robolectric.annotation.Config
 class TradingScreenTest {
     @get:Rule val compose = createComposeRule()
 
+    @Test
+    fun tradingLoadingStateDoesNotShowAnEmptyHistoryMessage() {
+        compose.setContent {
+            TraderJournalTheme { TradingScreen(emptyList(), "XAUUSD", true, {}, {}) }
+        }
+        compose.onNodeWithTag("trading_loading").assertIsDisplayed()
+        compose.onNodeWithText("در حال بارگذاری معاملات…").assertIsDisplayed()
+        assertEquals(0, compose.onAllNodesWithText("هنوز معامله‌ای ثبت نشده است.").fetchSemanticsNodes().size)
+    }
+
     @Test fun emptyStateAndAddActionAreVisible() {
         compose.setContent {
             TraderJournalTheme { TradingScreen(emptyList(), "XAUUSD", false, {}, {}) }
         }
         compose.onNodeWithText("هنوز معامله‌ای ثبت نشده است.").fetchSemanticsNode()
+        compose.onNodeWithTag("trading_results_empty").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("mt5_inbox_empty").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("trade_add").fetchSemanticsNode()
     }
 

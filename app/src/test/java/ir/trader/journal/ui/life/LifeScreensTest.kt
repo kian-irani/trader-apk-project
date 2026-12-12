@@ -29,6 +29,31 @@ class LifeScreensTest {
     val composeRule = createComposeRule()
 
     @Test
+    fun localRepositoryLoadingHasAConsistentAccessibleState() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                LifeScreen(
+                    sleepRecords = emptyList(),
+                    habits = emptyList(),
+                    todayLogs = emptyList(),
+                    reminders = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    onSaveSleep = {},
+                    onDeleteSleep = {},
+                    onSaveHabit = {},
+                    onSaveHabitLog = {},
+                    onSaveReminder = {},
+                    onDeleteReminder = {},
+                    isLoading = true,
+                    enabledModules = setOf("sleep"),
+                )
+            }
+        }
+        composeRule.onNodeWithTag("life_loading").assertIsDisplayed()
+        composeRule.onNodeWithText("در حال بارگذاری اطلاعات…").assertIsDisplayed()
+    }
+
+    @Test
     fun sleepTrackingUsesHealthConnectInsteadOfManualEntry() {
         composeRule.setContent {
             TraderJournalTheme {
@@ -54,6 +79,33 @@ class LifeScreensTest {
             "اطلاعات خواب از برنامه‌های سلامت متصل به Health Connect خوانده می‌شود؛ ثبت دستی خواب در این بخش انجام نمی‌شود.",
         ).fetchSemanticsNode()
         assertEquals(0, composeRule.onAllNodesWithTag("sleep_date").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun emptyLifeSectionsExplainWhatCanBeAddedOrConnected() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                LifeScreen(
+                    sleepRecords = emptyList(),
+                    habits = emptyList(),
+                    todayLogs = emptyList(),
+                    reminders = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    onSaveSleep = {},
+                    onDeleteSleep = {},
+                    onSaveHabit = {},
+                    onSaveHabitLog = {},
+                    onSaveReminder = {},
+                    onDeleteReminder = {},
+                )
+            }
+        }
+        composeRule.onNodeWithTag("life_sleep_empty").assertIsDisplayed()
+        composeRule.onNodeWithText("هنوز داده‌ای از Health Connect وارد نشده است.").assertIsDisplayed()
+        composeRule.onNodeWithText("عادت‌ها").performClick()
+        composeRule.onNodeWithTag("life_habits_empty").assertIsDisplayed()
+        composeRule.onNodeWithText("یادآورها").performClick()
+        composeRule.onNodeWithTag("life_reminders_empty").assertIsDisplayed()
     }
 
     @Test

@@ -35,6 +35,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.components.TraderSectionHeader
+import ir.trader.journal.ui.components.TraderLoadingState
+import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
@@ -133,7 +135,11 @@ fun TradingScreen(
                 }
                 Text("دارای ارز معتبر: ${closed.count { it.profitLoss != null && it.profitCurrencyCode != null }}  |  P/L بدون ارز: ${closed.count { it.profitLoss != null && it.profitCurrencyCode == null }}", style = MaterialTheme.typography.bodySmall)
                 if (closedGroups.isEmpty()) {
-                    Text("هنوز نتیجهٔ مالی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    TraderEmptyState(
+                        "هنوز نتیجهٔ مالی ثبت نشده است.",
+                        "پس از ثبت خروج و مقدار سود یا زیان همراه با ارز معتبر، خلاصه عملکرد اینجا نمایش داده می‌شود.",
+                        Modifier.testTag("trading_results_empty"),
+                    )
                 } else {
                     closedGroups.forEach { group ->
                         Text(
@@ -181,7 +187,11 @@ fun TradingScreen(
                 }
                 Text("در انتظار بررسی: ${pendingNotifications.size}")
                 if (pendingNotifications.isEmpty()) {
-                    Text("اعلان معاملاتی جدیدی در صف نیست.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    TraderEmptyState(
+                        "اعلان معاملاتی جدیدی در صف نیست.",
+                        "اعلان‌های پشتیبانی‌شده فقط پس از رضایت و دسترسی Android دریافت می‌شوند و تا تأیید شما معامله‌ای ساخته نمی‌شود.",
+                        Modifier.testTag("mt5_inbox_empty"),
+                    )
                 }
                 pendingNotifications.forEach { event ->
                     Card {
@@ -236,8 +246,12 @@ fun TradingScreen(
         Button(onClick = { editing = null; showEditor = true }, modifier = Modifier.fillMaxWidth().testTag("trade_add")) {
             Text("ثبت معامله")
         }
-        if (isLoading) Text("در حال بارگذاری…")
-        else if (trades.isEmpty()) Text("هنوز معامله‌ای ثبت نشده است.")
+        if (isLoading) TraderLoadingState("در حال بارگذاری معاملات…", testTag = "trading_loading")
+        else if (trades.isEmpty()) TraderEmptyState(
+            title = "هنوز معامله‌ای ثبت نشده است.",
+            message = "پس از بررسی و ثبت دستی یک معامله، تاریخچه و گزارش آن در همین صفحه نمایش داده می‌شود.",
+            modifier = Modifier.testTag("trading_empty_state"),
+        )
         else LazyColumn(modifier = Modifier.heightIn(max = 480.dp).testTag("trade_list"), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             items(trades, key = { it.id }) { trade ->
                 val metrics = TradeRiskCalculator.calculate(trade)

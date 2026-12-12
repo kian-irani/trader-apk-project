@@ -36,6 +36,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.components.TraderSectionHeader
+import ir.trader.journal.ui.components.TraderEmptyState
+import ir.trader.journal.ui.components.TraderLoadingState
+import ir.trader.journal.ui.components.TraderErrorState
 import ir.trader.journal.ui.components.TraderStatusChip
 import ir.trader.journal.ui.components.TraderStatusTone
 import ir.trader.journal.ui.theme.TraderSpacing
@@ -216,11 +219,11 @@ fun LifeScreen(
                 }
             }
         }
-        error?.let { TraderStatusChip(label = it, tone = TraderStatusTone.NEGATIVE) }
+        error?.let { TraderErrorState(it, testTag = "life_error") }
         if (visibleTabs.isEmpty()) {
-            Text("هیچ بخش فعالی در این صفحه وجود ندارد؛ ماژول‌ها را از تنظیمات دوباره فعال کنید.")
+            TraderEmptyState("هیچ بخش فعالی در این صفحه وجود ندارد.", "برای نمایش خواب، عادت‌ها یا یادآورها، ماژول مربوط را از تنظیمات فعال کنید.", Modifier.testTag("life_disabled_state"))
         } else if (isLoading) {
-            Text("در حال بارگذاری اطلاعات…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TraderLoadingState("در حال بارگذاری اطلاعات…", testTag = "life_loading")
         } else if (tab == LifeTab.SLEEP) {
             SleepSection(
                 records = sleepRecords,
@@ -349,7 +352,7 @@ private fun SleepSection(
     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     Text("تاریخچه خواب", style = MaterialTheme.typography.titleLarge)
     if (records.isEmpty()) {
-        Text("هنوز داده‌ای از Health Connect وارد نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        TraderEmptyState("هنوز داده‌ای از Health Connect وارد نشده است.", "پس از اعطای دسترسی خواندن خواب، داده‌های ثبت‌شده در برنامه سلامت اینجا نمایش داده می‌شوند.", Modifier.testTag("life_sleep_empty"))
     } else {
         records.forEach { record ->
             val start = Instant.ofEpochMilli(record.bedtimeEpochMillis).atZone(zone)
@@ -382,7 +385,7 @@ private fun HabitSection(
     var validation by remember { mutableStateOf<String?>(null) }
 
     Text("عادت‌های من", style = MaterialTheme.typography.titleLarge)
-    if (habits.isEmpty()) Text("هنوز عادتی تعریف نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (habits.isEmpty()) TraderEmptyState("هنوز عادتی تعریف نشده است.", "برای پیگیری عادت‌ها، اولین مورد را اضافه کنید.", Modifier.testTag("life_habits_empty"))
     habits.forEach { habit ->
         val progress = logs.firstOrNull { it.habitId == habit.id }?.value ?: 0.0
         Card {
@@ -485,7 +488,7 @@ private fun ReminderSection(
             Text("فعال‌سازی اعلان‌ها")
         }
     }
-    if (reminders.isEmpty()) Text("یادآوری فعالی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (reminders.isEmpty()) TraderEmptyState("یادآوری فعالی ثبت نشده است.", "یادآورهای شخصی را از همین بخش اضافه کنید؛ نمایش یادآور به معنی انجام فعالیت نیست.", Modifier.testTag("life_reminders_empty"))
     reminders.forEach { reminder ->
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {

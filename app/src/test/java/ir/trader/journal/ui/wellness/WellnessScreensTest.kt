@@ -5,6 +5,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -51,6 +52,7 @@ class WellnessScreensTest {
         onDeleteExerciseSet: (String) -> Unit = {},
         onDeleteFocusSession: (String) -> Unit = {},
         enabledModules: Set<String> = AppModuleRegistry.ids,
+        isLoading: Boolean = false,
     ) {
         composeRule.setContent {
             TraderJournalTheme {
@@ -63,6 +65,7 @@ class WellnessScreensTest {
                     focusSessions = focusSessions,
                     timezoneId = "Asia/Tehran",
                     enabledModules = enabledModules,
+                    isLoading = isLoading,
                     onSaveWorkoutPlan = { onSaveWorkoutPlan(it) },
                     onDeleteWorkoutPlan = { onDeleteWorkoutPlan(it) },
                     onSaveWorkoutSession = { onSaveWorkoutSession(it) },
@@ -78,6 +81,14 @@ class WellnessScreensTest {
                 )
             }
         }
+    }
+
+    @Test
+    fun wellnessLoadingStateIsDistinctFromAnEmptyModule() {
+        render(enabledModules = setOf("fitness"), isLoading = true)
+        composeRule.onNodeWithTag("wellness_loading").assertIsDisplayed()
+        composeRule.onNodeWithText("در حال بارگذاری اطلاعات…").assertIsDisplayed()
+        assertEquals(0, composeRule.onAllNodesWithText("هنوز برنامه تمرینی ثبت نشده است.").fetchSemanticsNodes().size)
     }
 
     @Test
@@ -105,13 +116,31 @@ class WellnessScreensTest {
         render(enabledModules = emptySet())
 
         composeRule.onNodeWithText(
-            "هیچ بخش فعالی در این صفحه وجود ندارد؛ ماژول‌ها را از تنظیمات دوباره فعال کنید.",
+            "هیچ بخش فعالی در این صفحه وجود ندارد.",
         ).assertIsDisplayed()
         assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_workout").fetchSemanticsNodes().size)
         assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_hydration").fetchSemanticsNodes().size)
         assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_nutrition").fetchSemanticsNodes().size)
         assertEquals(0, composeRule.onAllNodesWithTag("wellness_tab_focus").fetchSemanticsNodes().size)
     }
+    @Test
+    fun emptyWorkoutStateExplainsTheNextAction() {
+        render(enabledModules = setOf("fitness"))
+        composeRule.onNodeWithTag("wellness_workout_empty").assertIsDisplayed()
+        composeRule.onNodeWithText("برای ثبت جلسه ورزشی، ابتدا یک برنامه تمرینی بسازید.").assertIsDisplayed()
+    }
+
+    @Test
+    fun hydrationNutritionAndFocusExplainTheirEmptyStates() {
+        render(enabledModules = setOf("fitness", "study"))
+        composeRule.onNodeWithTag("wellness_tab_hydration").performClick()
+        composeRule.onNodeWithTag("hydration_empty").assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_nutrition").performClick()
+        composeRule.onNodeWithTag("nutrition_empty").assertIsDisplayed()
+        composeRule.onNodeWithTag("wellness_tab_focus").performClick()
+        composeRule.onNodeWithTag("focus_empty").assertIsDisplayed()
+    }
+
     @Test
     fun createsWorkoutPlan() {
         var saved: WorkoutPlan? = null

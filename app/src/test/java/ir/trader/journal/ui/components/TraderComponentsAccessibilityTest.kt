@@ -7,6 +7,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.Density
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Rule
@@ -41,6 +42,42 @@ class TraderComponentsAccessibilityTest {
 
         composeRule.onNodeWithContentDescription("سود خالص، 125 USD").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("در انتظار بررسی").assertIsDisplayed()
+    }
+
+
+    @Test
+    fun loadingAndErrorStatesExposeTextualMeaningWithoutRelyingOnColor() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                Column {
+                    TraderLoadingState("در حال بارگذاری اطلاعات…", testTag = "screen_loading")
+                    TraderErrorState("ذخیره اطلاعات انجام نشد.", testTag = "screen_error")
+                }
+            }
+        }
+
+        composeRule.onNodeWithTag("screen_loading").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("در حال بارگذاری اطلاعات…").assertIsDisplayed()
+        composeRule.onNodeWithTag("screen_error").assertIsDisplayed()
+        composeRule.onNodeWithText("ذخیره اطلاعات انجام نشد.").assertIsDisplayed()
+    }
+
+    @Test
+    fun loadingAndErrorStatesRemainReadableAtLargeFontScale() {
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 1.8f)) {
+                TraderJournalTheme {
+                    Column {
+                        TraderLoadingState("در حال بارگذاری معاملات…")
+                        TraderErrorState("ارتباط با مخزن محلی برقرار نشد.")
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("در حال بارگذاری معاملات…").assertIsDisplayed()
+        composeRule.onNodeWithText("ارتباط با مخزن محلی برقرار نشد.").assertIsDisplayed()
     }
 
     @Test

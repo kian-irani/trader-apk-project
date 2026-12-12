@@ -24,6 +24,22 @@ class TradingReportsScreenTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
+    fun emptyAndLoadingReportStatesAreDistinct() {
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(trades = emptyList(), timezoneId = "Asia/Tehran", isLoading = true)
+            }
+        }
+        compose.onNodeWithTag("trading_reports_loading").assertIsDisplayed()
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(trades = emptyList(), timezoneId = "Asia/Tehran", isLoading = false)
+            }
+        }
+        compose.onNodeWithTag("trading_reports_empty").assertIsDisplayed()
+    }
+
+    @Test
     fun showsTradingMetricsFromRecordedTrades() {
         val now = System.currentTimeMillis()
         val trades = listOf(
