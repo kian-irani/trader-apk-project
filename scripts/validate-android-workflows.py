@@ -103,7 +103,9 @@ def main() -> None:
     require(workflow_lint,
             ("pull_request:", "paths:", "'.github/workflows/**'",
              "'scripts/branch-cleanup-policy.cjs'", "'scripts/branch-cleanup-policy.test.cjs'",
-             "actions/setup-node@v7", "node --test scripts/branch-cleanup-policy.test.cjs", "actionlint"),
+             "'scripts/branch-cleanup-once.py'", "'scripts/test-branch-cleanup-once.py'",
+             "actions/setup-node@v7", "python3 scripts/test-branch-cleanup-once.py",
+             "node --test scripts/branch-cleanup-policy.test.cjs", "actionlint"),
             "Workflow lint path filter and branch cleanup tests")
     cleanup = read(".github/workflows/delete-merged-topic-branch.yml")
     guards = ("push:\n    branches: [main]",
