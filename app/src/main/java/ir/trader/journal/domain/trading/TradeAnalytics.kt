@@ -57,7 +57,9 @@ object TradeAnalytics {
             // A recorded monetary value without either dimension cannot be safely combined:
             // two unknown accounts may be different accounts, and unknown P/L currencies may differ.
             val isolateUnknownMoney = trade.profitLoss != null && (key.first == null || key.second == null)
-            Triple(key.first, key.second, trade.id.takeIf { isolateUnknownMoney })
+            val isolateUnknownAccountRisk =
+                key.first == null && TradeRiskCalculator.calculate(trade).realizedR != null
+            Triple(key.first, key.second, trade.id.takeIf { isolateUnknownMoney || isolateUnknownAccountRisk })
         }
             .map { (_, rows) ->
                 TradeAnalyticsGroup(
@@ -81,8 +83,11 @@ object TradeAnalytics {
             trade.profitLoss != null &&
                 (trade.accountAlias.isNullOrBlank() || trade.profitCurrencyCode.isNullOrBlank())
         }
-        require(unsafeUnknownMoney <= 1) {
-            "Trades with unknown account or P/L currency must not be financially aggregated"
+        val unsafeUnknownAccountRisk = trades.count { trade ->
+            trade.accountAlias.isNullOrBlank() && TradeRiskCalculator.calculate(trade).realizedR != null
+        }
+        require(unsafeUnknownMoney <= 1 && unsafeUnknownAccountRisk <= 1) {
+            "Trades with unknown account or P/L currency must not be financially or risk-aggregated"
         }
         return summarizeSingleGroup(trades)
     }
