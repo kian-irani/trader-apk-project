@@ -304,7 +304,7 @@ Recursive Git tree: 431 entries, 333 tracked blobs and 98 directories.
 - `docs-site/sitemap.xml` — Static GitHub Pages site/deploy assets
 - `docs-site/terms.html` — Static GitHub Pages site/deploy assets
 - `docs/adr/ADR-0001-native-android-architecture.md` — Documentation, audit and design
-- `docs/AGENT_OPERATIONS.md` — Documentation, audit and design
+- `docs/governance/OPERATING_MANUAL.md` — Documentation, audit and design
 - `docs/ARCHITECTURE.md` — Documentation, audit and design
 - `docs/AUDIT_UX.md` — Documentation, audit and design
 - `docs/BRANCH_AUDIT_2026-12-06.md` — Documentation, audit and design
