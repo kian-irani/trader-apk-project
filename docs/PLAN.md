@@ -15,14 +15,14 @@
 - تغییر را additive نگه دار و فیلدهای semantic price، exact identity، partial-close fills و Initial/Current SL/TP را بدون overwrite یا حدس حفظ کن.
 - preservation tests برای همه ردیف‌های قدیمی، nullableها، مقدار صفر صریح و ترتیب تاریخچه اضافه کن.
 - snapshot تولیدی و backup codec bump را همراه با backward-compatible restore fixtures تحویل بده.
-- **وابستگی:** پس از ادغام P1-B-MIG78؛ فایل‌های Room/schema مشترک هم‌زمان در دو شاخه ویرایش نشوند. **وضعیت:** Ready پس از رفع وابستگی.
+- **وابستگی:** پس از ادغام P1-B-MIG78؛ فایل‌های Room/schema مشترک هم‌زمان در دو شاخه ویرایش نشوند. **وضعیت:** Ready.
 
 ## 3. P1-B-BACKUP — سازگاری decode پشتیبان‌های قدیمی
 - ابتدا fixture JSON رمزگشایی‌شده از نسخه پشتیبان قدیمی را در تست قرار بده و شکست decode را پیش از اصلاح decoder بازتولید کن.
 - decoder را به‌صورت version-aware و fail-closed اصلاح کن؛ ورودی خراب، ناقص یا آینده‌نسخه نباید هیچ mutation جزئی ایجاد کند.
 - restore سازگار برای مدل‌های قدیمی، null/zero، identity و ترتیب رویدادها را با تست JVM و repository پوشش بده.
 - در صورت نیاز به تغییر Room فقط راه additive را انتخاب کن؛ backup codec versioning و حفظ داده در هر دو جهت تست شود.
-- **وابستگی:** P1-B-MIG78 و P1-B-MIG89 برای فیلدهای پایدارشده؛ با شاخه‌های آن‌ها روی فایل‌های backup مشترک موازی نشود. **وضعیت:** Ready پس از وابستگی.
+- **وابستگی:** P1-B-MIG78 و P1-B-MIG89 برای فیلدهای پایدارشده؛ با شاخه‌های آن‌ها روی فایل‌های backup مشترک موازی نشود. **وضعیت:** Ready.
 
 ## 4. UI-V2 — Design System v2 و بازطراحی جریان‌های اصلی
 - Design System v2 را با semantic tokens روشن/تیره، رنگ‌های سود/ضرر/خنثی/هشدار، تایپوگرافی و اجزای مشترک `ui/components` تثبیت کن؛ صفحه‌ها ظاهر اختصاصی نسازند.
@@ -32,21 +32,21 @@
 - همه رشته‌ها در fa/en، مقادیر مالی LTR، RTL، TalkBack و font scale تا ۱.۸ تست شوند.
 - **وابستگی:** ندارد؛ فایل‌های UI از P1-B persistence جدا هستند و می‌توانند موازی پیش بروند. **وضعیت:** Ready.
 
-## 5. TRADE-EDIT — ویرایش معامله بسته‌شده و محاسبه R شناور
+## 5. TRADE-EDIT (D5, D6) — ویرایش معامله بسته‌شده و محاسبه R شناور
 - منطق domain و تست JVM برای ویرایش معامله بسته‌شده، validation و تاریخچه append-only ویرایش اضافه کن.
 - R تحقق‌یافته پس از ویرایش از SL اولیه محاسبه شود؛ تغییرات SL جاری نباید ریسک اولیه را بازنویسی کند.
 - برای پوزیشن باز، ورود دستی قیمت لحظه‌ای اختیاری باشد و فقط floating R آفلاین را محاسبه کند؛ قیمت یا داده بازار ساخته نشود.
 - persistence تاریخچه را با جدول additive و backup/restore سازگار پیاده کن و UI fa/en با stateهای کامل ارائه بده.
-- **وابستگی:** P1-B persistence و مدل پایدار معامله. **وضعیت:** Ready پس از وابستگی.
+- **وابستگی:** P1-B persistence و مدل پایدار معامله. **وضعیت:** Ready.
 
-## 6. TRADE-SHOT — پیوست تصویر به معامله با Photo Picker
+## 6. TRADE-SHOT (D2) — پیوست تصویر به معامله با Photo Picker
 - انتخاب تصویر فقط با Android Photo Picker انجام شود؛ CAMERA و READ_MEDIA_* اضافه نشوند.
 - تصویر در app-private storage کپی و به حداکثر ۱۶۰۰ پیکسل و JPEG تبدیل شود؛ سقف ۲۰ تصویر برای هر معامله enforce شود.
 - فایل‌ها به‌طور پیش‌فرض از backup خارج باشند و حذف/جایگزینی پیوست فایل یتیم باقی نگذارد.
 - تست‌های حد اندازه، سقف تعداد، خطای فایل/دسترسی و lifecycle ذخیره‌سازی اضافه کن؛ UI empty/error و دسترس‌پذیر باشد.
 - **وابستگی:** مدل جزئیات معامله؛ بدون نیاز به permission جدید. **وضعیت:** Ready.
 
-## 7. GOALS-ALERTS — هدف‌های هفتگی/ماهانه و صدای هشدار
+## 7. GOALS-ALERTS (D3, D4) — هدف‌های هفتگی/ماهانه و صدای هشدار
 - هدف‌های هفتگی و ماهانه R، سود/زیان به تفکیک ارز، تعداد معاملات و نظم را با داده Room ذخیره کن.
 - داده ناموجود را unknown نشان بده، نه صفر؛ محاسبات بین ارزهای متفاوت جمع نشوند.
 - هدف‌ها در Today و Reports با progress و empty/loading/error state نمایش داده شوند.
@@ -54,7 +54,7 @@
 - migration، backup/restore و تست‌های مرز هفته/ماه و چندارزی اضافه شوند.
 - **وابستگی:** زیرساخت notification و مدل گزارش فعلی. **وضعیت:** Ready.
 
-## 8. MODULES-SMART — مدیریت کامل ماژول‌ها و جریان‌های هوشمند
+## 8. MODULES-SMART (D7, D9, D10) — مدیریت کامل ماژول‌ها و جریان‌های هوشمند
 - تمام ماژول‌ها از Settings روشن/خاموش شوند؛ خاموش‌کردن، صفحه و وابستگی‌هایش را پنهان کند اما داده را حذف نکند.
 - dependency graph برای جلوگیری از حالت ناسازگار و رفتار پیش‌فرض ماژول‌های وابسته تست شود.
 - onboarding از templateها و چند انتخاب ساده، routine، برنامه و checklist اولیه بسازد؛ امکان Back/Skip/Resume حفظ شود.
@@ -62,27 +62,27 @@
 - fa/en، RTL، TalkBack، stateهای کامل و تست process recreation ارائه شوند.
 - **وابستگی:** registry و Design System v2. **وضعیت:** Ready.
 
-## 9. MT5-AUTO — ثبت خودکار ممیزی‌پذیر و Review inbox
+## 9. MT5-AUTO (D1) — ثبت خودکار ممیزی‌پذیر و Review inbox
 - فقط تطبیق دقیق account + ticket و رویداد غیرمبهم به‌صورت خودکار روی ژورنال اعمال شود؛ هیچ order action مجاز نیست.
 - برای هر اعمال خودکار audit entry قابل مشاهده و Undo اتمیک فراهم کن.
 - رویداد ناقص/مبهم/چندکاندیدایی به Review inbox برود و پیش از تأیید کاربر ژورنال را تغییر ندهد.
 - متن خام اعلان فقط transient باشد و در Room، log یا backup ذخیره نشود.
 - duplicate/replay، Undo، account mismatch، ambiguity و دو consent gate تست شوند.
-- **وابستگی:** هر سه گروه P1-B persistence. **وضعیت:** Ready پس از وابستگی.
+- **وابستگی:** هر سه گروه P1-B persistence. **وضعیت:** Ready.
 
-## 10. REPO-SHOWCASE — معرفی دوزبانه و دارایی‌های نمایشی پروژه
+## 10. REPO-SHOWCASE (D11) — معرفی دوزبانه و دارایی‌های نمایشی پروژه
 - README فارسی/انگلیسی را با وضعیت واقعی قابلیت‌ها، نصب، مرز Offline-first و لینک‌های canonical هم‌راستا کن.
 - بنر، دیاگرام معماری/جریان داده و تصاویر نمایشی را با اسکریپت‌ها و assets خود مخزن تولید کن؛ تصویر ساختگی به‌عنوان screenshot واقعی محصول معرفی نشود.
 - خروجی‌ها در مسیرهای مشخص، قابل بازتولید و با alt text و نسخه تاریک/روشن مناسب باشند.
 - لینک‌های داخلی و اسکریپت render/export در تست مستندات بررسی شوند؛ URLهای مرده یا duplicate asset باقی نمانند.
-- **وابستگی:** تثبیت UI-V2 برای تصاویر محصول. **وضعیت:** Ready پس از وابستگی.
+- **وابستگی:** تثبیت UI-V2 برای تصاویر محصول. **وضعیت:** Ready.
 
 ## 11. M3-M4 — metadata و چندحسابی محلی
 - account/instrument metadata فقط user-entered و nullable باشد؛ منبع و زمان تأیید مشخص بماند.
 - position sizing تا تکمیل balance/equity، tick/contract size، tick value، lot step/min/max و currency معتبر disabled بماند.
 - محاسبه فقط با metadata کامل، synthetic fixtures و rounding/currency-unavailable tests فعال شود.
 - چندحسابی و currency isolation در repository/reporting و backup تست شود؛ credentials ممنوع.
-- **وابستگی:** TRADE-EDIT و مدل پایدار معامله. **وضعیت:** Ready پس از وابستگی.
+- **وابستگی:** TRADE-EDIT و مدل پایدار معامله. **وضعیت:** Ready.
 
 ## 12. N1-N3 — بینش و مرور هفتگی آفلاین
 - correlation توصیفی sleep/habit/focus/hydration با trade outcomes، minimum sample و missing-data policy داشته باشد.
@@ -102,14 +102,14 @@
 - quick capture فقط task یا trade note بی‌خطر بسازد؛ هیچ order action نداشته باشد.
 - Quick Settings Tile فقط navigation یا capture امن ارائه کند؛ متن حساس روی lock screen نمایش داده نشود.
 - process death، update، privacy و disabled-module tests اضافه شوند.
-- **وابستگی:** Today و MODULES-SMART. **وضعیت:** Ready پس از وابستگی.
+- **وابستگی:** Today و MODULES-SMART. **وضعیت:** Ready.
 
 ## 15. O4 — Tablet/Foldable و تنظیمات حرکتی
 - window size classes، fold/unfold، multi-window و adaptive navigation پشتیبانی شوند.
 - dynamic color اختیاری باشد و semantic contrast در light/dark حفظ شود.
 - reduced-motion preference تمام transitionها و progress animationها را پوشش دهد.
 - RTL/LTR، TalkBack و font scale در اندازه‌های مختلف صفحه تست شوند.
-- **وابستگی:** Design System v2. **وضعیت:** Ready پس از وابستگی.
+- **وابستگی:** Design System v2. **وضعیت:** Ready.
 
 ## 16. O6 — پشتیبان‌گیری زمان‌بندی‌شده
 - WorkManager محلی و بدون foreground service/INTERNET برای backup زمان‌بندی‌شده استفاده شود.
