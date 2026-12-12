@@ -23,7 +23,7 @@
 | P1 — MT5 engine | In progress | parser domain برای Order/Deal/Position Modified، ticketهای typed و old/new SL/TP ادغام شده‌اند؛ Inbox هنوز semantic price و Position Modified را fail-closed رد می‌کند؛ persistence/matching گروه P1-B Blocked است |
 | P2 — Automatic planner | Complete | قالب‌های versioned، generator قطعی، routine constraints، preview اثر task/reminder، regeneration آینده‌محور، reconcile پایدار و حفاظت snooze/user edits؛ Backup v6 با restore سازگار v5 |
 | P3 — Welcome/Settings | Complete | Welcome tour، wizard resumable، انتخاب template با preview واقعی generator، ذخیره انتخاب، Settings گروه‌بندی‌شده و reset تأییدشده preferences؛ حذف داده‌های Room عمداً جدا نگه داشته شده است |
-| P4 — UX/QA | In progress | loading/error/empty stateهای مشترک و قابل‌دسترس در Planner/Life/Wellness/Personal/Trading/Reports؛ پوشش Backup/Settings/Onboarding، RTL/LTR و Heavy suite باز است |
+| P4 — UX/QA | In progress | missing-data Empty state در گزارش زندگی/سلامت؛ Backup busy/error semantic states؛ RTL و font-scale 1.8 در Personal/Wellness/Reports/Backup/Onboarding؛ مسیر بازگشایی Welcome از Settings؛ full Heavy/TalkBack و Device QA بازند |
 
 ## شواهد Legacy
 - ZIP با ۳۵ ورودی استخراج شد؛ MtListener.java، mt.js، docs/archive/legacy-web/tests/mt.js، index.html، MainActivity.java، Alarms.java و Manifest بررسی شدند.
@@ -38,13 +38,13 @@
 - MT5: NotificationListener، دو Gate رضایت، فیلتر منبع، parser ORDER/DEAL/POSITION_MODIFIED (domain only)، Room Inbox محدود به ORDER/DEAL و import با تأیید کاربر موجودند.
 - MT5 gap: normalization و Market no-price از migration/backup قبلی به Room v9/Backup v6 حفظ شده‌اند؛ semantic parser/domain mapping و استخراج related-order ticket ادغام شده‌اند اما Inbox persistence پس از سه چرخه CI Blocked است؛ import guard، source-backed account/server identity، matching قطعی و SL/TP history بازند؛ position event تا migration بعدی به Inbox وارد نمی‌شود.
 - Planner: task، recurring item و checklist، template catalog/versioning، generator قطعی، routine constraints، preview/apply، regeneration آینده‌محور و reminder reconcile پایدار با حفاظت snooze و user edits کامل‌اند؛ Backup codec v6 با restore سازگار v5.
-- Onboarding/Settings: هسته و Permission Center وجود دارند؛ Welcome معرفی‌محور و wizard قابل Resume کامل نیستند.
+- Onboarding/Settings: Welcome مستقل، wizard قابل Resume، انتخاب قالب با preview واقعی generator، ذخیره template ID، تنظیمات گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in پیاده شده‌اند؛ Welcome guide اکنون از گروه General در Settings دوباره باز می‌شود؛ پاک‌سازی داده‌های Room خارج از این مسیر است.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. P1-B: semantic inbox persistence و Backup compatibility همچنان Blocked است؛ گروه اجرایی بعدی P4 screen-state closure است.
-2. P3 تکمیل شده؛ گروه بعدی P4 screen-state closure و پوشش نهایی RTL/LTR و دسترس‌پذیری طبق PLAN است.
-3. پس از P0–P4، Step A تکمیلی DOC-03، سپس Step B و C؛ K2 فقط Release preparation؛ L5/N4/O5 و مجوزهای جدید Needs-Owner.
+1. P1-B semantic inbox persistence همچنان Blocked است؛ migration/restore failure باید به‌صورت دو علت مستقل root-cause شود و همان patch تکرار نشود.
+2. P4 در حال بستن navigation، missing-data/error/busy states و regressionهای RTL/font-scale است؛ full Heavy UI/TalkBack و Galaxy A53 هنوز بازند.
+3. پس از P4، REPO-01 dependency proof و سپس DOC-03/K1؛ K2 فقط Heavy release preparation و L5/N4/O5 Needs-Owner.
 
 ## آخرین تغییر تحویل
 - MT5 Position Modified: parser دامنه‌ای old/new SL و TP را parse و Unspecified/Set/Remove را تفکیک می‌کند؛ چون Inbox schema هنوز این مقادیر را نگه نمی‌دارد، capture آن fail-closed رد می‌شود.
