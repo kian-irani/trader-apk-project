@@ -198,6 +198,64 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithText("پروفایل").assertIsDisplayed()
     }
 
+
+    @Test
+    fun onboardingSavesProfileProgressAndSettingsDraftBeforeFinalConfirmation() {
+        var savedProfile: ir.trader.journal.domain.model.OnboardingProfile? = null
+        var savedDraft: AppSettings? = null
+        var completed = false
+        composeRule.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(
+                    initial = AppSettings(),
+                    onComplete = { completed = true },
+                    onSaveProgress = { savedProfile = it },
+                    onSaveSettingsDraft = { savedDraft = it },
+                )
+            }
+        }
+
+        advanceToProfile()
+        composeRule.onNodeWithTag("onboarding_timezone")
+            .performTextClearance()
+            .performTextInput("Europe/Berlin")
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+
+        composeRule.runOnIdle {
+            assertNotNull(savedDraft)
+            assertEquals("Europe/Berlin", savedDraft!!.timezoneId)
+            assertFalse(savedDraft!!.hasCompletedOnboarding)
+            assertNotNull(savedProfile)
+            assertEquals(2, savedProfile!!.lastCompletedStep)
+            assertFalse(completed)
+        }
+    }
+
+    @Test
+    fun settingsResetPreferencesRequiresExplicitConfirmationAndUsesAtomicCallback() {
+        var resetCount = 0
+        var saveCount = 0
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true),
+                    onSave = { saveCount++ },
+                    onResetPreferences = { resetCount++ },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_search")
+            .performTextInput("reset")
+        composeRule.onNodeWithTag("settings_reset_preferences").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_reset_confirm").performScrollTo().performClick()
+
+        composeRule.runOnIdle {
+            assertEquals(1, resetCount)
+            assertEquals(0, saveCount)
+        }
+    }
+
     @Test
     fun settingsCanSelectAndPersistAmoledTheme() {
         var saved: AppSettings? = null
