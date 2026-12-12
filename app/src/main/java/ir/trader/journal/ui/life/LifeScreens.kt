@@ -35,9 +35,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import ir.trader.journal.ui.components.TraderSectionHeader
+import ir.trader.journal.ui.components.TraderStateHost
+import ir.trader.journal.ui.components.TraderScreenState
 import ir.trader.journal.ui.components.TraderEmptyState
-import ir.trader.journal.ui.components.TraderLoadingState
 import ir.trader.journal.ui.components.TraderErrorState
 import ir.trader.journal.ui.components.TraderStatusChip
 import ir.trader.journal.ui.components.TraderStatusTone
@@ -220,11 +220,18 @@ fun LifeScreen(
             }
         }
         error?.let { TraderErrorState(it, testTag = "life_error") }
-        if (visibleTabs.isEmpty()) {
-            TraderEmptyState("هیچ بخش فعالی در این صفحه وجود ندارد.", "برای نمایش خواب، عادت‌ها یا یادآورها، ماژول مربوط را از تنظیمات فعال کنید.", Modifier.testTag("life_disabled_state"))
-        } else if (isLoading) {
-            TraderLoadingState("در حال بارگذاری اطلاعات…", testTag = "life_loading")
-        } else if (tab == LifeTab.SLEEP) {
+        TraderStateHost(
+            state = when {
+                visibleTabs.isEmpty() -> TraderScreenState.Disabled(
+                    "هیچ بخش فعالی در این صفحه وجود ندارد.",
+                    "برای نمایش خواب، عادت‌ها یا یادآورها، ماژول مربوط را از تنظیمات فعال کنید.",
+                    "life_disabled_state",
+                )
+                isLoading -> TraderScreenState.Loading("در حال بارگذاری اطلاعات…", "life_loading")
+                else -> TraderScreenState.Success
+            },
+        ) {
+            if (tab == LifeTab.SLEEP) {
             SleepSection(
                 records = sleepRecords,
                 zone = zone,
@@ -314,6 +321,7 @@ fun LifeScreen(
                     }
                 },
             )
+            }
         }
     }
 }
