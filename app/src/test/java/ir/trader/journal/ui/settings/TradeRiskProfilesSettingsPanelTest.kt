@@ -73,7 +73,7 @@ class TradeRiskProfilesSettingsPanelTest {
         compose.onNodeWithTag("risk_profile_daily_drawdown").performScrollTo().performTextInput("100")
         compose.onNodeWithTag("risk_profile_save").performScrollTo().performClick()
 
-        compose.onNodeWithTag("risk_profile_validation_error").assertIsDisplayed()
+        compose.onNodeWithTag("risk_profile_validation_error").performScrollTo().assertIsDisplayed()
     }
 
     @Test
