@@ -82,6 +82,33 @@ class LifeScreensTest {
     }
 
     @Test
+    fun emptyLifeSectionsExplainWhatCanBeAddedOrConnected() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                LifeScreen(
+                    sleepRecords = emptyList(),
+                    habits = emptyList(),
+                    todayLogs = emptyList(),
+                    reminders = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    onSaveSleep = {},
+                    onDeleteSleep = {},
+                    onSaveHabit = {},
+                    onSaveHabitLog = {},
+                    onSaveReminder = {},
+                    onDeleteReminder = {},
+                )
+            }
+        }
+        composeRule.onNodeWithTag("life_sleep_empty").assertIsDisplayed()
+        composeRule.onNodeWithText("هنوز داده‌ای از Health Connect وارد نشده است.").assertIsDisplayed()
+        composeRule.onNodeWithText("عادت‌ها").performClick()
+        composeRule.onNodeWithTag("life_habits_empty").assertIsDisplayed()
+        composeRule.onNodeWithText("یادآورها").performClick()
+        composeRule.onNodeWithTag("life_reminders_empty").assertIsDisplayed()
+    }
+
+    @Test
     fun habitCanBeCreatedAndDailyProgressIsLogged() {
         var savedHabit: Habit? = null
         var savedLog: HabitLog? = null
