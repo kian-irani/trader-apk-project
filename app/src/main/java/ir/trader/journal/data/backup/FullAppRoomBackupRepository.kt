@@ -16,13 +16,18 @@ import ir.trader.journal.data.local.PlannerTemplateEntity
 import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.TradeSetupEntity
+import ir.trader.journal.data.local.TradingAccountMetadataEntity
+import ir.trader.journal.data.local.InstrumentMetadataEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
+import ir.trader.journal.domain.model.InstrumentMetadata
+import ir.trader.journal.domain.model.SizingCapitalBasis
+import ir.trader.journal.domain.model.TradingAccountMetadata
 import kotlinx.coroutines.flow.first
 
 /**
- * Complete in-memory logical snapshot of all 17 Room tables.
+ * Complete in-memory logical snapshot of all 19 Room tables.
  * Portable encoding/encryption is layered on top by FullAppBackupCodec.
  */
 data class FullAppRoomSnapshot(
@@ -44,6 +49,8 @@ data class FullAppRoomSnapshot(
     val mt5InboxEvents: List<Mt5NotificationInboxEntity>,
     val plannerTemplates: List<PlannerTemplateEntity> = emptyList(),
     val tradeSetups: List<TradeSetupEntity> = emptyList(),
+    val tradingAccounts: List<TradingAccountMetadataEntity> = emptyList(),
+    val instrumentMetadata: List<InstrumentMetadataEntity> = emptyList(),
 )
 
 class FullAppRoomBackupRepository(
@@ -73,6 +80,8 @@ class FullAppRoomBackupRepository(
                 mt5InboxEvents = database.mt5NotificationInboxDao().observeRecent(500).first(),
                 plannerTemplates = database.plannerTemplateDao().observeAll().first(),
                 tradeSetups = database.tradeSetupDao().observeAll().first(),
+                tradingAccounts = database.tradingAccountMetadataDao().observeAll().first(),
+                instrumentMetadata = database.instrumentMetadataDao().observeAll().first(),
             ).also(::validateSnapshot)
         }
 
@@ -89,11 +98,15 @@ class FullAppRoomBackupRepository(
             val inbox = database.mt5NotificationInboxDao()
             val templates = database.plannerTemplateDao()
             val tradeSetups = database.tradeSetupDao()
+            val tradingAccounts = database.tradingAccountMetadataDao()
+            val instrumentMetadata = database.instrumentMetadataDao()
 
             // Delete children before parents to preserve foreign-key constraints.
             inbox.clearAll()
             templates.clearAll()
             tradeSetups.clearAll()
+            tradingAccounts.clearAll()
+            instrumentMetadata.clearAll()
             database.financeTransactionDao().clearAll()
             database.calendarEventDao().clearAll()
             database.focusSessionDao().clearAll()
@@ -129,6 +142,8 @@ class FullAppRoomBackupRepository(
             }
             snapshot.plannerTemplates.forEach { templates.upsert(it) }
             snapshot.tradeSetups.forEach { tradeSetups.upsert(it) }
+            snapshot.tradingAccounts.forEach { tradingAccounts.upsert(it) }
+            snapshot.instrumentMetadata.forEach { instrumentMetadata.upsert(it) }
         }
     }
 
@@ -145,6 +160,42 @@ class FullAppRoomBackupRepository(
         unique("habits", snapshot.habits.map { it.id })
         unique("trade records", snapshot.tradeRecords.map { it.id })
         unique("trade setups", snapshot.tradeSetups.map { it.id })
+        unique("trading accounts", snapshot.tradingAccounts.map { it.id })
+        unique("account alias keys", snapshot.tradingAccounts.map { it.normalizedAccountAlias })
+        unique("instrument metadata", snapshot.instrumentMetadata.map { it.symbol })
+
+        snapshot.tradingAccounts.forEach { row ->
+            val validated = TradingAccountMetadata(
+                id = row.id,
+                accountAlias = row.accountAlias,
+                currencyCode = row.currencyCode,
+                balance = row.balance,
+                equity = row.equity,
+                sizingCapitalBasis = row.sizingCapitalBasis?.let(SizingCapitalBasis::valueOf),
+                riskPercent = row.riskPercent,
+                sourceLabel = row.sourceLabel,
+                confirmedAtEpochMillis = row.confirmedAtEpochMillis,
+                updatedAtEpochMillis = row.updatedAtEpochMillis,
+            )
+            require(row.normalizedAccountAlias == validated.normalizedAccountAlias) {
+                "Trading account alias key does not match its label"
+            }
+        }
+        snapshot.instrumentMetadata.forEach { row ->
+            InstrumentMetadata(
+                symbol = row.symbol,
+                contractSize = row.contractSize,
+                tickSize = row.tickSize,
+                tickValuePerLot = row.tickValuePerLot,
+                tickValueCurrencyCode = row.tickValueCurrencyCode,
+                lotStep = row.lotStep,
+                minimumLot = row.minimumLot,
+                maximumLot = row.maximumLot,
+                sourceLabel = row.sourceLabel,
+                confirmedAtEpochMillis = row.confirmedAtEpochMillis,
+                updatedAtEpochMillis = row.updatedAtEpochMillis,
+            )
+        }
         unique("workout plans", snapshot.workoutPlans.map { it.id })
         unique("workout sessions", snapshot.workoutSessions.map { it.id })
         unique("exercise sets", snapshot.exerciseSets.map { it.id })
