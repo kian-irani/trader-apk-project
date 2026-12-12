@@ -98,7 +98,7 @@ K — Quality closure
 L — Professional trade journal (Room migration + backup bump)
  L1 Playbook: user-defined setups with a rule checklist, tag on trade, win rate and average R per setup. Checklist enforcement is SOFT and never blocking: a trade can always be saved; an incomplete checklist stores a flag, shows a warning and appears in stats.
  L2 Psychology: optional emotion rating before/after, mistake tags, plan-adherence flag.
- L3 Statistics v2 from recorded data only: expectancy, profit factor, max drawdown in R, streaks, symbol/session/weekday breakdown, P/L heatmap by hour x weekday (local timezone), minimum-sample warnings.
+ L3 Statistics v2 from recorded data only: expectancy, profit factor, max drawdown in R, streaks, symbol/session/weekday breakdown, local 7×24 close-time heatmap and per-cell minimum-sample warnings; mixed/unknown currency stays unaggregated.
  L4 Saved filters + CSV/Markdown export via SAF.
  L5 Screenshot attachments via Photo Picker, copied to app-private storage with a size cap; ADR first on backup inclusion/size.
  L6 Local journal search over notes/tags/symbols with Persian normalization (yeh/kaf variants, Persian/Arabic-Indic digits, ZWNJ). No network.

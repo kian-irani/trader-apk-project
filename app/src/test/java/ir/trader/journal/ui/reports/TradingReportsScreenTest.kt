@@ -302,4 +302,26 @@ class TradingReportsScreenTest {
         }
         compose.onNodeWithText("داده‌ای برای این بازه وجود ندارد").fetchSemanticsNode()
     }
+
+    @Test
+    fun rendersSessionBreakdownAndLocalHourHeatCellsWithSmallSampleNotice() {
+        val now = java.time.Instant.parse("2026-01-10T12:00:00Z").toEpochMilli()
+        val close = java.time.Instant.parse("2026-01-05T09:00:00Z").toEpochMilli()
+        val trade = TradeRecord(
+            id = "time-cell", symbol = "XAUUSD", direction = TradeDirection.BUY,
+            entryPrice = 2_000.0, exitPrice = 2_001.0,
+            openedAtEpochMillis = close - 60_000, closedAtEpochMillis = close,
+            profitLoss = 12.0, accountAlias = "Time Test", profitCurrencyCode = "USD",
+        )
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(listOf(trade), "Europe/London", false, nowEpochMillis = now)
+            }
+        }
+
+        compose.onNodeWithTag("trading_reports_list").performScrollToNode(hasTestTag("report_session_london"))
+        compose.onNodeWithTag("report_session_london").assertIsDisplayed()
+        compose.onNodeWithTag("report_heat_monday_9").assertExists()
+        compose.onNodeWithText("کمتر از ۳۰ معامله دارای نتیجه؛ فقط توصیفی است.").assertExists()
+    }
 }

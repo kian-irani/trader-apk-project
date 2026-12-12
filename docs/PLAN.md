@@ -41,8 +41,8 @@
 
 ### 4. L3 — آمار حرفه‌ای ژورنال
 - expectancy، profit factor، max drawdown بر حسب R، streak و breakdown نماد/session/weekday را از داده ثبت‌شده محاسبه کن.
-- heatmap ساعت×روز با timezone محلی و minimum-sample warning؛ نتیجه خالی/نامعتبر صریح باشد.
-- property/edge tests و توضیح فرمول‌ها را اضافه کن.
+- heatmap کامل ۷×۲۴ بر اساس زمان بسته‌شدن و timezone انتخابی؛ breakdown سشن از ساعت کاری محلی تقریبی با هم‌پوشانی صریح؛ داده ناموجود/ارز مخلوط هرگز جمع نشود.
+- حداقل نمونه برای هر سلول/سشن، حالت خالی صریح، تست‌های DST/لبه/ارز و توضیح محدودیت آماری؛ بدون تغییر schema.
 
 ### 5. L4 + L6 — فیلتر، خروجی و جست‌وجوی محلی
 - saved filters برای نماد/تاریخ/setup/session/account و ترکیب فیلترها.

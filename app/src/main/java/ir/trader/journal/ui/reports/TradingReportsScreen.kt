@@ -30,6 +30,7 @@ import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.TradeAnalytics
 import ir.trader.journal.domain.trading.TradeReportingWindow
 import ir.trader.journal.domain.trading.MINIMUM_SAMPLE_SIZE_FOR_REPORTS
+import ir.trader.journal.domain.trading.TradeTimeAnalytics
 import ir.trader.journal.ui.trading.formatTradePercent
 import ir.trader.journal.ui.trading.formatTradePrice
 import ir.trader.journal.ui.trading.formatTradeRatio
@@ -156,6 +157,9 @@ fun TradingReportsScreen(
                         .atZone(zone).dayOfWeek
                 }.mapValues { (_, rows) -> rows.sumOf { it.profitLoss ?: 0.0 } }
                     .toList().sortedBy { (day, _) -> (day.value + 1) % 7 }
+                val timeBuckets = remember(group.trades, zone) { TradeTimeAnalytics.heatmap(group.trades, zone) }
+                    .filterNot { it.isEmpty }
+                val sessionRows = remember(group.trades) { TradeTimeAnalytics.sessions(group.trades) }
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
                     Card {
                         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
@@ -293,11 +297,69 @@ fun TradingReportsScreen(
                             }
                         }
                     }
+                    if (sessionRows.any { it.tradeCount > 0 }) {
+                        Card {
+                            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                                Text(stringResource(R.string.report_session_breakdown), style = MaterialTheme.typography.titleMedium)
+                                Text(stringResource(R.string.report_session_disclaimer), style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                sessionRows.filter { it.tradeCount > 0 }.forEach { row ->
+                                    val name = when (row.sessionId) {
+                                        "london" -> R.string.session_london
+                                        "new_york" -> R.string.session_new_york
+                                        else -> R.string.session_tokyo
+                                    }
+                                    Row(Modifier.fillMaxWidth().testTag("report_session_${row.sessionId}"), horizontalArrangement = Arrangement.SpaceBetween) {
+                                        Text(stringResource(name), style = MaterialTheme.typography.titleSmall)
+                                        Text(row.netProfitLoss?.let { "${formatTradePrice(it)} ${row.profitCurrencyCode}" } ?: "—",
+                                            style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr))
+                                    }
+                                    Text(stringResource(R.string.report_time_sample_count, row.tradeCount, row.scoredCount),
+                                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    if (row.shouldWarnSmallSample) Text(stringResource(R.string.report_time_small_sample_warning, MINIMUM_SAMPLE_SIZE_FOR_REPORTS),
+                                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
+                                }
+                            }
+                        }
+                    }
+                    if (timeBuckets.isNotEmpty()) {
+                        Card {
+                            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                                Text(stringResource(R.string.report_hour_heatmap), style = MaterialTheme.typography.titleMedium)
+                                Text(stringResource(R.string.report_hour_heatmap_disclaimer, timezoneId), style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                timeBuckets.forEach { cell ->
+                                    val day = weekdayLabel(cell.dayOfWeek)
+                                    Row(Modifier.fillMaxWidth().testTag("report_heat_${cell.dayOfWeek.name.lowercase(Locale.ROOT)}_${cell.hour}"),
+                                        horizontalArrangement = Arrangement.SpaceBetween) {
+                                        Text(stringResource(R.string.report_heat_cell, day, cell.hour), style = MaterialTheme.typography.bodyMedium)
+                                        Text(cell.netProfitLoss?.let { "${formatTradePrice(it)} ${cell.profitCurrencyCode}" } ?: "—",
+                                            style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr))
+                                    }
+                                    Text(stringResource(R.string.report_time_sample_count, cell.tradeCount, cell.scoredCount),
+                                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    if (cell.shouldWarnSmallSample) Text(stringResource(R.string.report_time_small_sample_warning, MINIMUM_SAMPLE_SIZE_FOR_REPORTS),
+                                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
     }
 }
+
+@Composable
+private fun weekdayLabel(day: DayOfWeek): String = stringResource(when (day) {
+    DayOfWeek.SATURDAY -> R.string.report_weekday_saturday
+    DayOfWeek.SUNDAY -> R.string.report_weekday_sunday
+    DayOfWeek.MONDAY -> R.string.report_weekday_monday
+    DayOfWeek.TUESDAY -> R.string.report_weekday_tuesday
+    DayOfWeek.WEDNESDAY -> R.string.report_weekday_wednesday
+    DayOfWeek.THURSDAY -> R.string.report_weekday_thursday
+    DayOfWeek.FRIDAY -> R.string.report_weekday_friday
+})
 
 @Composable
 private fun MetricCard(

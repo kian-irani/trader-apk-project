@@ -137,6 +137,13 @@
     <string name="report_weekday_wednesday">چهارشنبه</string>
     <string name="report_weekday_thursday">پنجشنبه</string>
     <string name="report_weekday_friday">جمعه</string>
+    <string name="report_session_breakdown">عملکرد بر اساس سشن تقریبی</string>
+    <string name="report_session_disclaimer">بازه‌های کاریِ تقریبی روزهای هفته بر اساس ساعت محلی هر سشن؛ سشن‌ها ممکن است هم‌پوشانی داشته باشند.</string>
+    <string name="report_hour_heatmap">ساعت بسته‌شدن × روز هفته</string>
+    <string name="report_hour_heatmap_disclaimer">زمان محلی بسته‌شدن در %1$s. فقط نتایج ثبت‌شده نمایش داده می‌شوند؛ خانه خالی یعنی معامله‌ای ثبت نشده است.</string>
+    <string name="report_heat_cell">%1$s · %2$02d:۰۰</string>
+    <string name="report_time_sample_count">معامله: %1$d · دارای نتیجه: %2$d</string>
+    <string name="report_time_small_sample_warning">کمتر از %1$d معامله دارای نتیجه؛ فقط توصیفی است.</string>
 
     <string name="jalali_date_picker_title">انتخاب تاریخ جلالی</string>
     <string name="jalali_previous_month">ماه قبل</string>
