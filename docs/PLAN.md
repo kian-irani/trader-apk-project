@@ -26,13 +26,13 @@
 **وضعیت:** بخش persistence فعلاً Blocked است؛ migration fixtureها و سازگاری restore نسخه قبلی در Fast Gate شکست داشته‌اند. پس از دو چرخه ناموفق، علت باید با کوچک‌کردن دامنه مستقل شود؛ تکرار همان تغییر بدون علت تازه ممنوع است.
 
 ### 4. P4 — انسجام UI/UX و پوشش کیفیت Native
-**دامنه:** یکپارچگی مقصدها و stateهای قابل استفاده.
-- navigation/screen inventory را با کد فعلی تطبیق بده؛ duplicate headers/tabs، dead ends و کنترل بی‌عملکرد حذف شوند.
-- Design System مشترک در Planner، Calendar، Personal، Wellness، Trading، Reports، MT5 Inbox، Backup، Settings و Onboarding.
-- برای تمام مقصدهای اصلی حالت‌های Loading/Empty/Error/Disabled/Permission denied/No data/Success با componentهای semantic مشترک، testTag پایدار و پیام غیرمبهم؛ Empty هرگز به معنی انجام‌شدن فعالیت نیست.
-- تست Compose/domain برای جریان‌های اصلی، فارسی/انگلیسی، RTL/LTR، اعداد مالی، font scale و TalkBack semantics در Heavy suite.
-- Debug APK unsigned با provenance از CI قابل‌دریافت شود؛ APK یا CI معادل device QA یا Release نیست.
-**پذیرش:** Fast Gate سبز؛ Heavy UI suite طبق سیاست اجرا؛ پذیرش فیزیکی Galaxy A53 فقط توسط مالک.
+**دامنه:** بستن ناوبری و stateهای واقعی در تمام مقصدهای اصلی، بدون ادعای جایگزینی QA دستگاه.
+- route inventory را با `AppDestination` و `AppNavigation` تطبیق بده؛ route مستقل Welcome باید از Settings قابل بازگشایی باشد و Back/Skip فقط به صفحه قبلی برگردد؛ هیچ setup ذخیره‌شده‌ای overwrite نشود.
+- Loading فقط تا رسیدن داده واقعی نمایش داده شود؛ Empty برای نبود داده ثبت‌شده باشد؛ archived habit history و active focus session به‌اشتباه Empty تلقی نشوند؛ خطای Backup/Restore و busy state پیام semantic و کنترل تکرار عملیات داشته باشند.
+- برای Planner، Life، Calendar/Personal، Wellness، Trading/MT5 Inbox، Reports، Backup، Settings و Onboarding، actionهای اصلی testTag پایدار و حالت‌های Disabled/Permission-denied/Success/Failure با پیام روشن حفظ شوند؛ Empty هرگز به معنی انجام‌شدن فعالیت نیست.
+- تست‌های Compose موجود و جدید باید RTL/LTR، اعداد مالی LTR، فونت 1.0/1.3/1.8 و TalkBack semantics را با assert معنادار پوشش دهند؛ Heavy suite شامل full destination matrix و screenshot review است.
+- Debug APK unsigned فقط با provenance دقیق CI؛ نه CI و نه APK جایگزین پذیرش فیزیکی Galaxy A53 نیست.
+**پذیرش:** Fast Gate سبز روی exact head؛ Heavy UI suite طبق سیاست روی SHA معتبر؛ Galaxy A53 فقط با اقدام مالک.
 
 ### 5. REPO-01 — بازنشستگی Legacy از مخزن
 **دامنه:** تکمیل dependency proof برای NATIVE-14 و جابه‌جایی یکپارچه.
@@ -136,4 +136,4 @@
 - **Q-U:** پس از Release Candidate و approval کتبی؛ در این برنامه اجرایی نیستند.
 
 ## اقدام بعدی
-P1-B در وضعیت Blocked باقی می‌ماند؛ P3 به‌دلیل Welcome tour و template selection هنوز باز است و گروه اجرایی بعدی تکمیل P3 خواهد بود؛ سپس P4.
+P1-B persistence همچنان Blocked است و بدون علت ریشه‌ای مستقل بازگشایی نمی‌شود؛ گروه اجرایی جاری P4 است، پس از آن REPO-01 و سپس DOC-03/K1 در اولویت‌اند.
