@@ -66,5 +66,9 @@ No plans or progress messages. One final report in Persian, max 8 lines, only: D
 ## 9. Owner-only items
 Physical-device QA (Galaxy A53), main ruleset and required checks, repo description/topics/social preview, Release edits, production signing and Play Store, security settings, running the branch archive/delete script, Dependabot approvals.
 
+## Lessons
+- Each Kotlin file using Compose `var/val ... by remember` must import `runtime.getValue`; mutable `var` also needs `runtime.setValue`. Imports do not follow declarations during extraction; Fast Gate checks this.
+- Safety validators must scan the complete owning feature package, not a former monolithic screen filename, so safe screen extraction cannot break unrelated consent gates.
+
 ## 10. Post-release phases (registered only; never implemented without written owner approval after a Release Candidate)
 Q connected flavor and network layer; R OpenRouter AI assistant (bring-your-own key, preview of every request, redaction); S sync, cloud backup, calendar, market data; T Windows/macOS/iOS; U other ideas. Details stay in `docs/MASTER_ROADMAP.md`.
