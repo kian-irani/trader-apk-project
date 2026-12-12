@@ -11,6 +11,7 @@ import ir.trader.journal.data.local.HydrationEntryEntity
 import ir.trader.journal.data.local.Mt5NotificationInboxEntity
 import ir.trader.journal.data.local.NutritionEntryEntity
 import ir.trader.journal.data.local.PlannerTaskEntity
+import ir.trader.journal.data.local.PlannerTemplateEntity
 import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.WorkoutPlanEntity
@@ -33,7 +34,7 @@ data class FullAppBackupPayload(
  */
 object FullAppBackupCodec {
     private const val FORMAT = "life-trading-assistant-full-backup"
-    const val SCHEMA_VERSION = 4
+    const val SCHEMA_VERSION = 5
     private const val MAX_JSON_CHARS = 10_000_000
 
     fun encode(payload: FullAppBackupPayload): String {
@@ -58,7 +59,8 @@ object FullAppBackupCodec {
                 .put("focusSessions", JSONArray().apply { room.focusSessions.forEach { put(it.toJson()) } })
                 .put("calendarEvents", JSONArray().apply { room.calendarEvents.forEach { put(it.toJson()) } })
                 .put("financeTransactions", JSONArray().apply { room.financeTransactions.forEach { put(it.toJson()) } })
-                .put("mt5InboxEvents", JSONArray().apply { room.mt5InboxEvents.forEach { put(it.toJson()) } }),
+                .put("mt5InboxEvents", JSONArray().apply { room.mt5InboxEvents.forEach { put(it.toJson()) } })
+                .put("plannerTemplates", JSONArray().apply { room.plannerTemplates.forEach { put(it.toJson()) } }),
             )
             .put("reminders", JSONArray().apply { reminders.reminders.forEach { put(it.toJson()) } })
             .put("reminderLogs", JSONArray().apply { reminders.logs.forEach { put(it.toJson()) } })
@@ -94,6 +96,7 @@ object FullAppBackupCodec {
             calendarEvents = room.getJSONArray("calendarEvents").decodeItems { toCalendarEvent() },
             financeTransactions = room.getJSONArray("financeTransactions").decodeItems { toFinanceTransaction() },
             mt5InboxEvents = room.getJSONArray("mt5InboxEvents").decodeItems { toMt5InboxEvent() },
+            plannerTemplates = (room.optJSONArray("plannerTemplates") ?: JSONArray()).decodeItems { toPlannerTemplate() },
         )
         val reminderSnapshot = ReminderBackupSnapshot(
             reminders = root.getJSONArray("reminders").decodeItems { toReminder() },
@@ -114,12 +117,29 @@ object FullAppBackupCodec {
         .putNullable("startMinuteOfDay", startMinuteOfDay).putNullable("durationMinutes", durationMinutes)
         .put("priority", priority).put("repeatDaysMask", repeatDaysMask).put("isEnabled", isEnabled)
         .put("createdAtEpochMillis", createdAtEpochMillis).put("updatedAtEpochMillis", updatedAtEpochMillis)
+        .putNullable("generatedFromTemplateId", generatedFromTemplateId)
+        .putNullable("generatedFromTemplateVersion", generatedFromTemplateVersion)
+        .putNullable("generatedFingerprint", generatedFingerprint)
 
     private fun JSONObject.toPlannerTask() = PlannerTaskEntity(
         id = getString("id"), title = getString("title"), description = stringOrNull("description"),
         category = getString("category"), scheduledDateEpochDay = longOrNull("scheduledDateEpochDay"),
         startMinuteOfDay = intOrNull("startMinuteOfDay"), durationMinutes = intOrNull("durationMinutes"),
         priority = getInt("priority"), repeatDaysMask = getInt("repeatDaysMask"), isEnabled = getBoolean("isEnabled"),
+        createdAtEpochMillis = getLong("createdAtEpochMillis"), updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
+        generatedFromTemplateId = stringOrNull("generatedFromTemplateId"),
+        generatedFromTemplateVersion = intOrNull("generatedFromTemplateVersion"),
+        generatedFingerprint = stringOrNull("generatedFingerprint"),
+    )
+
+    private fun PlannerTemplateEntity.toJson() = JSONObject()
+        .put("id", id).put("name", name).put("description", description)
+        .put("version", version).put("activitiesJson", activitiesJson)
+        .put("createdAtEpochMillis", createdAtEpochMillis).put("updatedAtEpochMillis", updatedAtEpochMillis)
+
+    private fun JSONObject.toPlannerTemplate() = PlannerTemplateEntity(
+        id = getString("id"), name = getString("name"), description = getString("description"),
+        version = getInt("version"), activitiesJson = getString("activitiesJson"),
         createdAtEpochMillis = getLong("createdAtEpochMillis"), updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
     )
 
