@@ -1,7 +1,7 @@
 # وضعیت جاری پروژه
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
-Room schema: v10 · full-app backup codec: v7.
+Room schema v10 · full-app backup codec v7.
 CI: آخرین اجرای Fast Gate روی main پس از اجرای docs/native validators وارد مرحله Gradle test/assemble شده بود؛ نتیجه نهایی exact-head هنوز تأیید نشده است.
 
 ## Milestone states — canonical docs-sync table
