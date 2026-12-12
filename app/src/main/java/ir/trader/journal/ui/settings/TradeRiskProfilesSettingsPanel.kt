@@ -48,7 +48,8 @@ fun TradeRiskProfilesSettingsPanel(
     var accountAlias by rememberSaveable { mutableStateOf("") }
     var dailyLoss by rememberSaveable { mutableStateOf("") }
     var weeklyLoss by rememberSaveable { mutableStateOf("") }
-    var overallDrawdown by rememberSaveable { mutableStateOf("") }
+    var dailyDrawdown by rememberSaveable { mutableStateOf("") }
+    var totalDrawdown by rememberSaveable { mutableStateOf("") }
     var maxTrades by rememberSaveable { mutableStateOf("") }
     var cooldown by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
@@ -65,7 +66,8 @@ fun TradeRiskProfilesSettingsPanel(
         accountAlias = ""
         dailyLoss = ""
         weeklyLoss = ""
-        overallDrawdown = ""
+        dailyDrawdown = ""
+        totalDrawdown = ""
         maxTrades = ""
         cooldown = ""
         error = null
@@ -79,9 +81,10 @@ fun TradeRiskProfilesSettingsPanel(
         sourceLabel = profile.sourceLabel
         currency = profile.currencyCode.orEmpty()
         accountAlias = profile.accountAlias.orEmpty()
-        dailyLoss = profile.dailyDrawdownLimit?.let(::displayNumber).orEmpty()
-        weeklyLoss = profile.weeklyDrawdownLimit?.let(::displayNumber).orEmpty()
-        overallDrawdown = profile.overallDrawdownLimit?.let(::displayNumber).orEmpty()
+        dailyLoss = profile.dailyLossLimit?.let(::displayNumber).orEmpty()
+        weeklyLoss = profile.weeklyLossLimit?.let(::displayNumber).orEmpty()
+        dailyDrawdown = profile.dailyDrawdownLimit?.let(::displayNumber).orEmpty()
+        totalDrawdown = profile.totalDrawdownLimit?.let(::displayNumber).orEmpty()
         maxTrades = profile.maxTradesPerDay?.toString().orEmpty()
         cooldown = profile.cooldownMinutes?.toString().orEmpty()
         error = null
@@ -164,24 +167,32 @@ fun TradeRiskProfilesSettingsPanel(
             OutlinedTextField(
                 value = dailyLoss,
                 onValueChange = { dailyLoss = it.take(20); error = null },
-                modifier = Modifier.fillMaxWidth().testTag("risk_profile_daily_drawdown"),
-                label = { Text(stringResource(R.string.risk_profile_daily_drawdown_label)) },
+                modifier = Modifier.fillMaxWidth().testTag("risk_profile_daily_loss"),
+                label = { Text(stringResource(R.string.risk_profile_daily_loss_label)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
             )
             OutlinedTextField(
                 value = weeklyLoss,
                 onValueChange = { weeklyLoss = it.take(20); error = null },
-                modifier = Modifier.fillMaxWidth().testTag("risk_profile_weekly_drawdown"),
-                label = { Text(stringResource(R.string.risk_profile_weekly_drawdown_label)) },
+                modifier = Modifier.fillMaxWidth().testTag("risk_profile_weekly_loss"),
+                label = { Text(stringResource(R.string.risk_profile_weekly_loss_label)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
             )
             OutlinedTextField(
-                value = overallDrawdown,
-                onValueChange = { overallDrawdown = it.take(20); error = null },
-                modifier = Modifier.fillMaxWidth().testTag("risk_profile_overall_drawdown"),
-                label = { Text(stringResource(R.string.risk_profile_overall_drawdown_label)) },
+                value = dailyDrawdown,
+                onValueChange = { dailyDrawdown = it.take(20); error = null },
+                modifier = Modifier.fillMaxWidth().testTag("risk_profile_daily_drawdown"),
+                label = { Text(stringResource(R.string.risk_profile_daily_drawdown_label)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                singleLine = true,
+            )
+            OutlinedTextField(
+                value = totalDrawdown,
+                onValueChange = { totalDrawdown = it.take(20); error = null },
+                modifier = Modifier.fillMaxWidth().testTag("risk_profile_total_drawdown"),
+                label = { Text(stringResource(R.string.risk_profile_total_drawdown_label)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
             )
@@ -233,9 +244,10 @@ fun TradeRiskProfilesSettingsPanel(
                                 sourceLabel = sourceLabel.trim(),
                                 currencyCode = normalizedCurrency,
                                 accountAlias = accountAlias.trim().takeIf(String::isNotEmpty),
-                                dailyDrawdownLimit = parseOptionalAmount(dailyLoss),
-                                weeklyDrawdownLimit = parseOptionalAmount(weeklyLoss),
-                                overallDrawdownLimit = parseOptionalAmount(overallDrawdown),
+                                dailyLossLimit = parseOptionalAmount(dailyLoss),
+                                weeklyLossLimit = parseOptionalAmount(weeklyLoss),
+                                dailyDrawdownLimit = parseOptionalAmount(dailyDrawdown),
+                                totalDrawdownLimit = parseOptionalAmount(totalDrawdown),
                                 maxTradesPerDay = parseOptionalInteger(maxTrades),
                                 cooldownMinutes = parseOptionalInteger(cooldown),
                                 updatedAtEpochMillis = System.currentTimeMillis(),
@@ -316,7 +328,7 @@ private fun parseOptionalAmount(value: String): Double? {
         .replace(',', '.')
     val parsed = normalized.toDoubleOrNull()
         ?: throw IllegalArgumentException("Invalid amount")
-    require(parsed.isFinite() && parsed > 0.0 && parsed <= PropFirmRiskProfile.MAX_LOSS_LIMIT)
+    require(parsed.isFinite() && parsed > 0.0 && parsed <= PropFirmRiskProfile.MAX_MONETARY_THRESHOLD)
     return parsed
 }
 
