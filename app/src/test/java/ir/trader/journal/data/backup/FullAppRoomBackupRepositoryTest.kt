@@ -139,6 +139,33 @@ class FullAppRoomBackupRepositoryTest {
 
 
     @Test
+    fun invalidTradingMetadataIsRejectedBeforeAnyTableIsChanged() = runBlocking {
+        val database = newDatabase()
+        try {
+            seedAllTables(database)
+            val repository = FullAppRoomBackupRepository(database)
+            val valid = repository.exportSnapshot(exportedAtEpochMillis = 2_000L)
+            val invalidAccount = valid.copy(
+                tradingAccounts = valid.tradingAccounts.map { it.copy(balance = Double.NaN) },
+            )
+            val invalidInstrument = valid.copy(
+                instrumentMetadata = valid.instrumentMetadata.map {
+                    it.copy(minimumLot = 10.0, maximumLot = 1.0)
+                },
+            )
+
+            assertTrue(runCatching { repository.restoreSnapshot(invalidAccount) }.isFailure)
+            assertTrue(runCatching { repository.restoreSnapshot(invalidInstrument) }.isFailure)
+            assertEquals(listOf("trade-1"), database.tradeRecordDao().observeAll().first().map { it.id })
+            assertEquals(listOf("Monta Primary"), database.tradingAccountMetadataDao().observeAll().first().map { it.accountAlias })
+            assertEquals(listOf("XAUUSD"), database.instrumentMetadataDao().observeAll().first().map { it.symbol })
+        } finally {
+            database.close()
+        }
+    }
+
+
+    @Test
     fun databaseTransactionRollsBackAllTablesWhenAnInsertFailsAfterClearing() = runBlocking {
         val database = newDatabase()
         try {
