@@ -10,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextDirection
@@ -25,6 +26,7 @@ import ir.trader.journal.ui.theme.TraderSpacing
 import java.math.BigDecimal
 import java.time.Instant
 import java.time.ZoneId
+import kotlinx.coroutines.delay
 
 @Composable
 fun TradeRiskBanner(
@@ -36,8 +38,14 @@ fun TradeRiskBanner(
     modifier: Modifier = Modifier,
 ) {
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
-    val evaluations = remember(trades, profiles, zone, nowEpochMillis) {
-        val now = Instant.ofEpochMilli(nowEpochMillis)
+    val liveNowEpochMillis by produceState(initialValue = nowEpochMillis) {
+        while (true) {
+            value = System.currentTimeMillis()
+            delay(30_000L)
+        }
+    }
+    val evaluations = remember(trades, profiles, zone, liveNowEpochMillis) {
+        val now = Instant.ofEpochMilli(liveNowEpochMillis)
         profiles.associateWith { profile ->
             TradeRiskRuleEvaluator.evaluate(profile.toRules(), trades, now, zone)
         }
