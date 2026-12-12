@@ -16,11 +16,14 @@ data class PropFirmRiskProfile(
     val sourceLabel: String,
     val currencyCode: String? = null,
     val accountAlias: String? = null,
-    val dailyDrawdownLimit: Double? = null,
-    val weeklyDrawdownLimit: Double? = null,
-    val overallDrawdownLimit: Double? = null,
+    // M1: manual net-loss and trading-discipline limits.
+    val dailyLossLimit: Double? = null,
+    val weeklyLossLimit: Double? = null,
     val maxTradesPerDay: Int? = null,
     val cooldownMinutes: Int? = null,
+    // M2: prop-firm-style realized P/L drawdown thresholds.
+    val dailyDrawdownLimit: Double? = null,
+    val totalDrawdownLimit: Double? = null,
     val updatedAtEpochMillis: Long = System.currentTimeMillis(),
 ) {
     init {
@@ -30,8 +33,8 @@ data class PropFirmRiskProfile(
         require(accountAlias == null || (accountAlias == accountAlias.trim() && accountAlias.isNotBlank() && accountAlias.length <= 64))
         require(updatedAtEpochMillis > 0)
 
-        val moneyLimits = listOf(dailyDrawdownLimit, weeklyDrawdownLimit, overallDrawdownLimit)
-        require(moneyLimits.all { it == null || (it.isFinite() && it > 0.0 && it <= MAX_LOSS_LIMIT) })
+        val moneyLimits = listOf(dailyLossLimit, weeklyLossLimit, dailyDrawdownLimit, totalDrawdownLimit)
+        require(moneyLimits.all { it == null || (it.isFinite() && it > 0.0 && it <= MAX_MONETARY_THRESHOLD) })
         require(moneyLimits.none { it != null } || isSupportedCurrency(currencyCode))
         require(currencyCode == null || isSupportedCurrency(currencyCode))
         require(maxTradesPerDay == null || maxTradesPerDay in 1..MAX_TRADES_PER_DAY)
@@ -41,22 +44,29 @@ data class PropFirmRiskProfile(
 
     fun toRules(): List<TradeRiskRule> = buildList {
         val currency = currencyCode
+        if (dailyLossLimit != null && currency != null) {
+            add(TradeRiskRule.DailyLossLimit(dailyLossLimit, currency, accountAlias))
+        }
+        if (weeklyLossLimit != null && currency != null) {
+            add(TradeRiskRule.WeeklyLossLimit(weeklyLossLimit, currency, accountAlias))
+        }
+        if (maxTradesPerDay != null) {
+            add(TradeRiskRule.MaxTradesPerDay(maxTradesPerDay, accountAlias))
+        }
+        if (cooldownMinutes != null) {
+            add(TradeRiskRule.CooldownAfterLoss(cooldownMinutes, accountAlias))
+        }
         if (dailyDrawdownLimit != null && currency != null) {
             add(TradeRiskRule.DailyDrawdownLimit(dailyDrawdownLimit, currency, accountAlias))
         }
-        if (weeklyDrawdownLimit != null && currency != null) {
-            add(TradeRiskRule.WeeklyDrawdownLimit(weeklyDrawdownLimit, currency, accountAlias))
+        if (totalDrawdownLimit != null && currency != null) {
+            add(TradeRiskRule.OverallDrawdownLimit(totalDrawdownLimit, currency, accountAlias))
         }
-        if (overallDrawdownLimit != null && currency != null) {
-            add(TradeRiskRule.OverallDrawdownLimit(overallDrawdownLimit, currency, accountAlias))
-        }
-        maxTradesPerDay?.let { add(TradeRiskRule.MaxTradesPerDay(it, accountAlias)) }
-        cooldownMinutes?.let { add(TradeRiskRule.CooldownAfterLoss(it, accountAlias)) }
     }
 
     companion object {
         const val MAX_PROFILES = 10
-        const val MAX_LOSS_LIMIT = 1_000_000_000.0
+        const val MAX_MONETARY_THRESHOLD = 1_000_000_000.0
         const val MAX_TRADES_PER_DAY = 1_000
         const val MAX_COOLDOWN_MINUTES = 10_080
 
