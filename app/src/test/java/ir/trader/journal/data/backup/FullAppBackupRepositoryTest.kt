@@ -25,6 +25,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.json.JSONObject
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -253,8 +254,9 @@ class FullAppBackupRepositoryTest {
                 room = repositoryRoomSnapshot(database),
                 reminders = reminders.exportBackupSnapshot(),
             )
-            val futureJson = FullAppBackupCodec.encode(currentPayload)
-                .replace("\"schemaVersion\":7", "\"schemaVersion\":99")
+            val futureJson = JSONObject(FullAppBackupCodec.encode(currentPayload))
+                .put("schemaVersion", FullAppBackupCodec.SCHEMA_VERSION + 1)
+                .toString()
             val futureVersion = BackupEncryption.encrypt(futureJson, PASSPHRASE)
 
             assertTrue(runCatching {
