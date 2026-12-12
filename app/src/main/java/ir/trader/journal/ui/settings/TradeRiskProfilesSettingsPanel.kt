@@ -225,11 +225,13 @@ fun TradeRiskProfilesSettingsPanel(
                     enabled = name.isNotBlank() && sourceLabel.isNotBlank(),
                     onClick = {
                         val profile = runCatching {
+                            val normalizedCurrency = PropFirmRiskProfile.normalizeCurrency(currency)
+                            require(currency.isBlank() || normalizedCurrency != null)
                             PropFirmRiskProfile(
                                 id = selectedProfileId ?: UUID.randomUUID().toString(),
                                 name = name.trim(),
                                 sourceLabel = sourceLabel.trim(),
-                                currencyCode = PropFirmRiskProfile.normalizeCurrency(currency),
+                                currencyCode = normalizedCurrency,
                                 accountAlias = accountAlias.trim().takeIf(String::isNotEmpty),
                                 dailyDrawdownLimit = parseOptionalAmount(dailyLoss),
                                 weeklyDrawdownLimit = parseOptionalAmount(weeklyLoss),
@@ -262,7 +264,7 @@ fun TradeRiskProfilesSettingsPanel(
                 ) { Text(stringResource(R.string.risk_profile_save)) }
                 TextButton(
                     onClick = clearEditor,
-                    enabled = profiles.size < PropFirmRiskProfile.MAX_PROFILES || selectedProfileId != null,
+                    enabled = profiles.size < PropFirmRiskProfile.MAX_PROFILES,
                     modifier = Modifier.testTag("risk_profile_new"),
                 ) { Text(stringResource(R.string.risk_profile_new)) }
                 TextButton(
