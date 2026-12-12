@@ -117,6 +117,27 @@ fun AppNavigation(container: TraderAppContainer) {
             runCatching { ReminderAlarmScheduler.scheduleNext(appContext) }
         }
     }
+
+    LaunchedEffect(
+        tasks,
+        selectedStatuses,
+        selectedDate,
+        settings.timezoneId,
+        settings.wakeTimeLocal,
+        settings.sleepTimeLocal,
+        settings.trainingDaysMask,
+        settings.tradingWindows,
+    ) {
+        val currentTasks = tasks ?: return@LaunchedEffect
+        val startEpochDay = today.toEpochDay()
+        val endEpochDay = today.plusDays(31).toEpochDay()
+        val futureStatuses = container.plannerRepository.getStatusesBetween(startEpochDay, endEpochDay)
+        container.reminderRepository.reconcilePlannerReminders(
+            tasks = currentTasks,
+            statuses = futureStatuses,
+            zoneId = zoneId,
+        )
+    }
     val wellnessStart = remember(today, zoneId) { today.minusDays(30).atStartOfDay(zoneId).toInstant().toEpochMilli() }
     val wellnessEnd = remember(today, zoneId) { today.plusDays(1).atStartOfDay(zoneId).toInstant().toEpochMilli() }
     val workoutPlansFlow = remember(container) { container.workoutRepository.observePlans(includeInactive = true) }
