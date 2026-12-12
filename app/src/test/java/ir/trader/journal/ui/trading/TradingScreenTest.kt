@@ -21,6 +21,9 @@ import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.trading.Mt5TradeSide
+import ir.trader.journal.domain.trading.RuleEvaluation
+import ir.trader.journal.domain.trading.RuleStatus
+import ir.trader.journal.domain.trading.TradeRiskRule
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertEquals
@@ -35,6 +38,19 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class TradingScreenTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test
+    fun riskAdvisoryBannerShowsWarningWithoutBlockingJournalContent() {
+        compose.setContent {
+            TraderJournalTheme {
+                TradeRiskBanner(
+                    listOf(RuleEvaluation(TradeRiskRule.MaxTradesPerDay(2), RuleStatus.WARNING, 2.0, 2.0)),
+                )
+            }
+        }
+        compose.onNodeWithTag("trade_risk_banner").assertIsDisplayed()
+        compose.onNodeWithTag("risk_advisory_0").assertIsDisplayed()
+    }
 
     @Test
     fun tradingLoadingStateDoesNotShowAnEmptyHistoryMessage() {

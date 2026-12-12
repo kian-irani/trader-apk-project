@@ -91,6 +91,7 @@ fun TodayScreen(
     showWellnessEntry: Boolean = true,
     wellnessEntryLabel: String = "ورزش، آب، تغذیه و تمرکز",
     showPersonalEntry: Boolean = true,
+    riskEvaluations: List<ir.trader.journal.domain.trading.RuleEvaluation> = emptyList(),
 ) {
     val dayTasks = scheduledTasksForDate(tasks, date)
     val summary = summarizePlannerDay(tasks, statuses, date)
@@ -107,6 +108,7 @@ fun TodayScreen(
             modifier = Modifier.testTag("today_screen_header"),
         )
         Text(dateLabel, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        ir.trader.journal.ui.trading.TradeRiskBanner(riskEvaluations)
         if (plannerEnabled) {
             if (isLoading) {
                 TraderLoadingState("در حال بارگذاری اطلاعات روز…", testTag = "today_loading")

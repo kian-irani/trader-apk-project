@@ -46,6 +46,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.components.TraderSectionHeader
+import ir.trader.journal.data.settings.TradeRiskSettings
+import ir.trader.journal.ui.trading.TradeRiskSettingsEditor
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -532,6 +534,8 @@ fun SettingsScreen(
     onOpenBackup: () -> Unit = {},
     onOpenWelcomeTour: () -> Unit = {},
     onResetPreferences: () -> Unit = {},
+    riskSettings: TradeRiskSettings = TradeRiskSettings(),
+    onSaveRiskSettings: suspend (TradeRiskSettings) -> Unit = {},
     onSave: (AppSettings) -> Unit,
 ) {
     var searchQuery by remember(settings) { mutableStateOf("") }
@@ -686,7 +690,9 @@ fun SettingsScreen(
         }
         if (selectedGroup == "risk" || selectedGroup == "health") {
             val riskGroup = selectedGroup == "risk"
-            Card(modifier = Modifier.fillMaxWidth().testTag("settings_group_placeholder")) {
+            if (riskGroup) {
+                TradeRiskSettingsEditor(riskSettings, onSaveRiskSettings)
+            } else Card(modifier = Modifier.fillMaxWidth().testTag("settings_group_placeholder")) {
                 Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                     Text(
                         stringResource(if (riskGroup) R.string.settings_risk_placeholder_title else R.string.settings_health_placeholder_title),

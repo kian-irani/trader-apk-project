@@ -132,6 +132,7 @@ fun TradingScreen(
     savedFilters: List<SavedTradeFilter> = emptyList(),
     onSaveFilter: suspend (SavedTradeFilter) -> Unit = {},
     onDeleteFilter: suspend (String) -> Unit = {},
+    riskEvaluations: List<ir.trader.journal.domain.trading.RuleEvaluation> = emptyList(),
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
     var showEditor by remember { mutableStateOf(false) }
@@ -207,6 +208,7 @@ fun TradingScreen(
             title = "برنامه‌ریزی و ژورنال معاملات",
             subtitle = "ثبت دستی و محلی؛ هیچ سفارش یا پوزیشنی از این صفحه ارسال یا تغییر داده نمی‌شود.",
         )
+        TradeRiskBanner(riskEvaluations)
         if (showSessionClock) {
             val sessionNow by produceState(initialValue = Instant.now()) {
                 while (true) {

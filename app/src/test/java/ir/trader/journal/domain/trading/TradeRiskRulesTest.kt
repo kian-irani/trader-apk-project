@@ -107,4 +107,26 @@ class TradeRiskRulesTest {
         val rule = TradeRiskRule.MaxTradesPerDay(1, accountAlias = "A")
         assertEquals(RuleStatus.OK, one(rule, trade("x", 1.0, alias = "B"), trade("y", 1.0, alias = "B")).status)
     }
+
+    @Test
+    fun initialBalanceDrawdownUsesOnlyExplicitBalanceAndFailsClosedOnMissingCurrency() {
+        val rule = TradeRiskRule.InitialBalanceDrawdownLimit(1_000.0, 10.0, "USD")
+        assertEquals(RuleStatus.WARNING, one(rule, trade("loss", -85.0)).status)
+        assertEquals(RuleStatus.BREACHED, one(rule, trade("loss", -100.0)).status)
+        assertEquals(RuleStatus.UNKNOWN, one(rule, trade("unknown", -1.0, cur = null)).status)
+        assertEquals(RuleStatus.UNKNOWN, one(TradeRiskRule.InitialBalanceDrawdownLimit(0.0, 10.0, "USD")).status)
+    }
+
+    @Test
+    fun weeklyLossUsesLocalMondayBoundaryAndExplicitCurrency() {
+        val monday = Instant.parse("2026-01-12T10:00:00Z").toEpochMilli()
+        val previousSunday = Instant.parse("2026-01-11T10:00:00Z").toEpochMilli()
+        val current = trade("current", -85.0, closedAt = monday)
+        val old = trade("old", -300.0, closedAt = previousSunday)
+        val result = TradeRiskRuleEvaluator.evaluate(
+            listOf(TradeRiskRule.WeeklyLossLimit(100.0, "USD")), listOf(current, old), now, zone,
+        ).single()
+        assertEquals(85.0, result.observed!!, 0.001)
+        assertEquals(RuleStatus.WARNING, result.status)
+    }
 }

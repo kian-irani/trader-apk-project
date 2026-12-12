@@ -1,0 +1,24 @@
+<resources>
+    <string name="risk_settings_title">قوانین ریسک محلی</string>
+    <string name="risk_settings_disclaimer">هشدارها فقط از داده‌های ثبت‌شده در ژورنال استفاده می‌کنند؛ ذخیره معامله را مسدود نمی‌کنند و سفارشی ارسال یا تغییر نمی‌دهند. برای غیرفعال‌کردن هر قانون، فیلد آن را خالی بگذارید.</string>
+    <string name="risk_daily_loss">حد زیان روزانه</string>
+    <string name="risk_weekly_loss">حد زیان هفتگی</string>
+    <string name="risk_currency">کد ارز</string>
+    <string name="risk_account">نام حساب (اختیاری)</string>
+    <string name="risk_max_trades">حداکثر معاملات روزانه</string>
+    <string name="risk_cooldown">دقیقه انتظار پس از معامله زیان‌ده</string>
+    <string name="risk_prop_profile">پروفایل دستی پراپ‌فرم</string>
+    <string name="risk_initial_balance">موجودی اولیه واردشده توسط شما</string>
+    <string name="risk_drawdown_percent">حداکثر درصد افت سرمایه</string>
+    <string name="risk_save">ذخیره قوانین ریسک</string>
+    <string name="risk_advisory_title">هشدارهای قوانین ریسک</string>
+    <string name="risk_rule_daily_loss">زیان تحقق‌یافته امروز: %1$s از %2$s %3$s</string>
+    <string name="risk_rule_weekly_loss">زیان تحقق‌یافته این هفته: %1$s از %2$s %3$s</string>
+    <string name="risk_rule_max_trades">معاملات بازشده امروز: %1$s از %2$s</string>
+    <string name="risk_rule_cooldown">دقیقه باقی‌مانده از انتظار: %1$s</string>
+    <string name="risk_rule_drawdown">افت ثبت‌شده از موجودی اولیه: %1$s٪ از %2$s٪ (%3$s)</string>
+    <string name="risk_status_warning">نزدیک‌شدن به حد</string>
+    <string name="risk_status_breached">حد به دست آمده است</string>
+    <string name="risk_status_unknown">ارزیابی با داده‌های ثبت‌شده ممکن نیست</string>
+    <string name="risk_error_invalid">یک یا چند مقدار قانون ریسک نامعتبر است.</string>
+</resources>

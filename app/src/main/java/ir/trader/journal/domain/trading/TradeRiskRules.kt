@@ -15,6 +15,12 @@ sealed interface TradeRiskRule {
         val accountAlias: String? = null,
     ) : TradeRiskRule
 
+    data class WeeklyLossLimit(
+        val limit: Double,
+        val currencyCode: String,
+        val accountAlias: String? = null,
+    ) : TradeRiskRule
+
     data class MaxTradesPerDay(
         val limit: Int,
         val accountAlias: String? = null,
@@ -23,6 +29,14 @@ sealed interface TradeRiskRule {
     /** Minimum minutes to wait after a losing trade closes. */
     data class CooldownAfterLoss(
         val minutes: Int,
+        val accountAlias: String? = null,
+    ) : TradeRiskRule
+
+    /** Drawdown from a user-entered initial balance; it does not infer a live account equity. */
+    data class InitialBalanceDrawdownLimit(
+        val initialBalance: Double,
+        val maximumPercent: Double,
+        val currencyCode: String,
         val accountAlias: String? = null,
     ) : TradeRiskRule
 }
@@ -73,6 +87,43 @@ object TradeRiskRuleEvaluator {
         fun unknown(limit: Double) = RuleEvaluation(rule, RuleStatus.UNKNOWN, null, limit)
 
         return when (rule) {
+            is TradeRiskRule.WeeklyLossLimit -> {
+                val currency = normalizeCurrency(rule.currencyCode)
+                if (!rule.limit.isFinite() || rule.limit <= 0.0 || currency == null || !validAlias(rule.accountAlias)) {
+                    unknown(rule.limit)
+                } else {
+                    val monday = today.with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY))
+                    val closedThisWeek = scoped(rule.accountAlias).filter { trade ->
+                        trade.closedAtEpochMillis?.let { !day(it).isBefore(monday) && day(it) <= today } == true
+                    }
+                    if (closedThisWeek.any { it.profitLoss?.isFinite() != true || normalizeCurrency(it.profitCurrencyCode) != currency }) {
+                        unknown(rule.limit)
+                    } else {
+                        val net = closedThisWeek.sumOf { it.profitLoss!! }
+                        if (!net.isFinite()) unknown(rule.limit) else {
+                            val loss = (-net).coerceAtLeast(0.0)
+                            RuleEvaluation(rule, band(loss, rule.limit), loss, rule.limit)
+                        }
+                    }
+                }
+            }
+            is TradeRiskRule.InitialBalanceDrawdownLimit -> {
+                val currency = normalizeCurrency(rule.currencyCode)
+                val valid = rule.initialBalance.isFinite() && rule.initialBalance > 0.0 &&
+                    rule.maximumPercent.isFinite() && rule.maximumPercent in 0.01..100.0 &&
+                    currency != null && validAlias(rule.accountAlias)
+                if (!valid) unknown(rule.maximumPercent) else {
+                    val closed = scoped(rule.accountAlias).filter { it.closedAtEpochMillis != null }
+                    if (closed.any { it.profitLoss?.isFinite() != true || normalizeCurrency(it.profitCurrencyCode) != currency }) {
+                        unknown(rule.maximumPercent)
+                    } else {
+                        val net = closed.sumOf { it.profitLoss!! }
+                        val drawdownPercent = ((-net).coerceAtLeast(0.0) / rule.initialBalance) * 100.0
+                        if (!drawdownPercent.isFinite()) unknown(rule.maximumPercent)
+                        else RuleEvaluation(rule, band(drawdownPercent, rule.maximumPercent), drawdownPercent, rule.maximumPercent)
+                    }
+                }
+            }
             is TradeRiskRule.DailyLossLimit -> {
                 val limit = rule.limit
                 val currency = normalizeCurrency(rule.currencyCode)

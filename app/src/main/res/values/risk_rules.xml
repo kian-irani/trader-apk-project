@@ -1,0 +1,24 @@
+<resources>
+    <string name="risk_settings_title">Local risk rules</string>
+    <string name="risk_settings_disclaimer">Advisories use recorded journal data only. They never block saving or send or change orders. Leave a field blank to disable its rule.</string>
+    <string name="risk_daily_loss">Daily loss limit</string>
+    <string name="risk_weekly_loss">Weekly loss limit</string>
+    <string name="risk_currency">Currency code</string>
+    <string name="risk_account">Account alias (optional)</string>
+    <string name="risk_max_trades">Maximum trades per day</string>
+    <string name="risk_cooldown">Cooldown minutes after a loss</string>
+    <string name="risk_prop_profile">Manual Prop Firm profile</string>
+    <string name="risk_initial_balance">User-entered starting balance</string>
+    <string name="risk_drawdown_percent">Maximum drawdown percent</string>
+    <string name="risk_save">Save risk rules</string>
+    <string name="risk_advisory_title">Risk rule advisories</string>
+    <string name="risk_rule_daily_loss">Daily realized loss: %1$s / %2$s %3$s</string>
+    <string name="risk_rule_weekly_loss">Weekly realized loss: %1$s / %2$s %3$s</string>
+    <string name="risk_rule_max_trades">Trades opened today: %1$s / %2$s</string>
+    <string name="risk_rule_cooldown">Cooldown minutes remaining: %1$s</string>
+    <string name="risk_rule_drawdown">Recorded drawdown from initial balance: %1$s%% / %2$s%% (%3$s)</string>
+    <string name="risk_status_warning">Approaching limit</string>
+    <string name="risk_status_breached">Limit reached</string>
+    <string name="risk_status_unknown">Cannot evaluate from recorded data</string>
+    <string name="risk_error_invalid">One or more risk values are invalid.</string>
+</resources>
