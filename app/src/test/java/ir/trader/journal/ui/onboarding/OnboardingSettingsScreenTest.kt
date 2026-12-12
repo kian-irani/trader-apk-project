@@ -73,6 +73,24 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun settingsCanReopenTheWelcomeGuideWithoutResettingOnboarding() {
+        var openedWelcomeGuide = false
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true),
+                    onOpenWelcomeTour = { openedWelcomeGuide = true },
+                    onSave = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_group_general").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_open_welcome_tour").performScrollTo().performClick()
+        composeRule.runOnIdle { assertTrue(openedWelcomeGuide) }
+    }
+
+    @Test
     fun settingsCanOpenDirectlyToAppearanceGroup() {
         composeRule.setContent {
             TraderJournalTheme {
