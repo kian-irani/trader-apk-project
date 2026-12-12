@@ -62,6 +62,7 @@ fun OnboardingScreen(
     initialProfile: OnboardingProfile = OnboardingProfile(),
     onProfileSaved: ((AppSettings, OnboardingProfile) -> Unit)? = null,
     onSaveProgress: ((OnboardingProfile) -> Unit)? = null,
+    onSaveSettingsDraft: ((AppSettings) -> Unit)? = null,
 ) {
     var step by remember(initialProfile) { mutableStateOf(initialProfile.lastCompletedStep.coerceIn(0, 4)) }
     var profile by remember(initialProfile) { mutableStateOf(initialProfile) }
@@ -90,11 +91,11 @@ fun OnboardingScreen(
     )
     val stepTitles = listOf("آشنایی", "پروفایل", "روتین روزانه", "پنجره‌های معاملاتی", "قالب برنامه")
 
-    fun currentSettings(): AppSettings {
+    fun currentSettings(completed: Boolean = false): AppSettings {
         require(runCatching { ZoneId.of(timezone) }.isSuccess) { "منطقه زمانی معتبر نیست." }
         require(symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) { "نماد بازار را وارد کنید." }
         return initial.copy(
-            hasCompletedOnboarding = true,
+            hasCompletedOnboarding = completed,
             timezoneId = timezone,
             localeTag = locale,
             unitsSystem = units,
@@ -336,7 +337,10 @@ fun OnboardingScreen(
                             }
                             nextProfile = nextProfile.copy(tradingWindows = windows)
                         }
-                        if (step == 1) currentSettings()
+                        if (step == 1) {
+                            val draftSettings = currentSettings(completed = false)
+                            onSaveSettingsDraft?.invoke(draftSettings)
+                        }
                         if (step < 4) {
                             nextProfile = nextProfile.copy(
                                 lastCompletedStep = step + 1,
@@ -346,7 +350,7 @@ fun OnboardingScreen(
                             onSaveProgress?.invoke(nextProfile)
                             step += 1
                         } else {
-                            val settings = currentSettings()
+                            val settings = currentSettings(completed = true)
                             nextProfile = nextProfile.copy(lastCompletedStep = 4, welcomeTourCompleted = true)
                             onSaveProgress?.invoke(nextProfile)
                             finish(settings, nextProfile)
