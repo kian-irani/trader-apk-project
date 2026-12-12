@@ -1454,7 +1454,7 @@ private fun EmotionRatingRow(
     }
 }
 
-private fun mistakeTagResource(tag: String): Int = when (tag) {
+internal fun mistakeTagResource(tag: String): Int = when (tag) {
     TradeMistakeTag.FOMO.name -> R.string.trade_mistake_fomo
     TradeMistakeTag.REVENGE.name -> R.string.trade_mistake_revenge
     TradeMistakeTag.EARLY_ENTRY.name -> R.string.trade_mistake_early_entry
