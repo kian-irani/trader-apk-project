@@ -39,6 +39,7 @@ Physical-device QA (Galaxy A53), repo/ruleset/security settings, signing and Pla
 ## 6. Output
 - Chat: one final report in Persian, max 8 lines: Done / Blocked / Needs-User / Assumed / Next. Nothing else.
 - PR description: 3-6 lines (what, why, how verified, docs touched).
+- Code and identifiers in English; user-facing text in Persian (and English resources).
 
 ## 7. Repo hygiene
 Nothing new at the repo root. One-off reports go to `docs/archive/`. No duplicate documents, no dead code, no PR numbers or SHAs in living docs.
