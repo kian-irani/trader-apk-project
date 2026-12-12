@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.components.TraderSectionHeader
+import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.components.TraderLoadingState
 import ir.trader.journal.ui.components.TraderErrorState
 import ir.trader.journal.ui.components.TraderStatusChip
@@ -125,7 +126,7 @@ fun WellnessScreen(
         }
         error?.let { TraderErrorState(it, testTag = "wellness_error") }
         if (visibleTabs.isEmpty()) {
-            Text("هیچ بخش فعالی در این صفحه وجود ندارد؛ ماژول‌ها را از تنظیمات دوباره فعال کنید.")
+            TraderEmptyState("هیچ بخش فعالی در این صفحه وجود ندارد.", "برای نمایش تمرین، آب، تغذیه یا تمرکز، ماژول مربوط را از تنظیمات فعال کنید.", Modifier.testTag("wellness_disabled_state"))
         } else if (isLoading) {
             TraderLoadingState("در حال بارگذاری اطلاعات…", testTag = "wellness_loading")
         } else {
@@ -194,7 +195,7 @@ private fun WorkoutSection(
     val activeSession = sessions.firstOrNull { it.endedAtEpochMillis == null }
 
     Text("برنامه‌های تمرین", style = MaterialTheme.typography.titleLarge)
-    if (plans.isEmpty()) Text("هنوز برنامه تمرینی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (plans.isEmpty()) TraderEmptyState("هنوز برنامه تمرینی ثبت نشده است.", "برای ثبت جلسه ورزشی، ابتدا یک برنامه تمرینی بسازید.", Modifier.testTag("wellness_workout_empty"))
     plans.forEach { plan ->
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
