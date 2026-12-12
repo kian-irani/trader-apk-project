@@ -33,6 +33,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -60,6 +61,7 @@ import ir.trader.journal.domain.model.Reminder
 import ir.trader.journal.domain.model.PlannerRoutineConstraints
 import ir.trader.journal.domain.scheduling.PlannerPlanGenerator
 import java.time.LocalDate
+import kotlinx.coroutines.launch
 import ir.trader.journal.domain.scheduling.formatTradingWindowsInput
 import ir.trader.journal.domain.scheduling.parseTradingWindowsInput
 import java.time.ZoneId
@@ -74,7 +76,7 @@ fun OnboardingScreen(
     today: LocalDate = LocalDate.now(ZoneId.of(initial.timezoneId)),
     showWelcomeTour: Boolean = false,
     showTemplateSelection: Boolean = false,
-    onApplyTemplate: (PlannerGenerationPreview) -> Unit = {},
+    onApplyTemplate: suspend (PlannerGenerationPreview) -> Unit = {},
     onComplete: (AppSettings) -> Unit,
 ) {
     var welcomeSeen by rememberSaveable { mutableStateOf(!showWelcomeTour) }
@@ -99,6 +101,7 @@ fun OnboardingScreen(
     val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
     val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
     var showPermissions by rememberSaveable { mutableStateOf(false) }
+    val onboardingScope = rememberCoroutineScope()
 
     if (!welcomeSeen) {
         WelcomeTourScreen(
@@ -336,7 +339,7 @@ fun OnboardingScreen(
                     modifier = Modifier.weight(1f).testTag("onboarding_back"),
                 ) { Text("مرحله قبل") }
             }
-            if (step < if (showTemplateSelection) 3 else 2) {
+            if (step < (if (showTemplateSelection) 3 else 2)) {
                 Button(
                     onClick = {
                         when {
@@ -371,8 +374,7 @@ fun OnboardingScreen(
                         } else if (runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure) {
                             error = tradingWindowsError
                         } else {
-                            if (showTemplateSelection) templatePreview?.let(onApplyTemplate)
-                            onComplete(initial.copy(
+                            val completedSettings = initial.copy(
                                 hasCompletedOnboarding = true,
                                 displayName = displayName.trim(),
                                 timezoneId = timezone,
