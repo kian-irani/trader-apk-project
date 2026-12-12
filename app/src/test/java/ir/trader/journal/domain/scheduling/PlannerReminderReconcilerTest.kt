@@ -123,6 +123,24 @@ class PlannerReminderReconcilerTest {
     }
 
     @Test
+    fun startedTaskDoesNotKeepASecondReminderPending() {
+        val date = LocalDate.of(2026, 12, 13)
+        val task = generatedTask("started-task", date)
+        val reminder = PlannerReminderReconciler.reconcile(emptyList(), listOf(task), emptyList(), zone, now).reminders.single()
+        val status = DailyTaskStatus(
+            taskId = task.id,
+            dateEpochDay = date.toEpochDay(),
+            state = DailyTaskState.STARTED,
+            note = null,
+            updatedAtEpochMillis = now,
+        )
+        val result = PlannerReminderReconciler.reconcile(listOf(reminder), listOf(task), listOf(status), zone, now)
+
+        assertEquals(1, result.removedCount)
+        assertTrue(result.reminders.isEmpty())
+    }
+
+    @Test
     fun localReminderTimeUsesIanaDstRules() {
         val berlin = ZoneId.of("Europe/Berlin")
         val date = LocalDate.of(2027, 3, 28)
