@@ -1,5 +1,8 @@
 package ir.trader.journal.domain.model
 
+import java.time.DayOfWeek
+import java.time.LocalDate
+
 data class DisciplineWeights(
     val habitAdherence: Int = 40,
     val tradePlanAdherence: Int = 35,
@@ -22,6 +25,7 @@ data class WeeklyReviewDraft(
 ) {
     init {
         require(weekStartEpochDay in MIN_EPOCH_DAY..MAX_EPOCH_DAY)
+        require(LocalDate.ofEpochDay(weekStartEpochDay).dayOfWeek == DayOfWeek.SATURDAY)
         require(whatWorked.length <= MAX_NOTE_LENGTH)
         require(whatToImprove.length <= MAX_NOTE_LENGTH)
         require(nextWeekPlan.length <= MAX_NOTE_LENGTH)
