@@ -1,3 +1,9 @@
+## Unreleased — L3 professional trading statistics
+
+- Render the complete Saturday-first 7×24 close-time heatmap in the selected IANA time zone, including empty cells, a closed-trade-count legend, and per-cell TalkBack details; color encodes count, never profit/loss.
+- Keep approximate London/New York/Tokyo local business windows explicitly labeled, disclose overlap, and show empty states when the period contains only open trades.
+- Add DST-gap, overlapping-session and 30-trade sample-threshold regressions; preserve account/currency isolation and omit mixed-currency totals. No Room schema or backup change.
+
 ## Unreleased — trade playbook and psychology journal
 
 - Add user-defined, locally stored trade setups with up to 12 editable rules, soft per-trade checklist, setup archiving and per-setup win-rate / average realized-R summaries from closed trades with a valid recorded initial stop only.

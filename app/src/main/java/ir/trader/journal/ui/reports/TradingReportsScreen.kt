@@ -1,7 +1,15 @@
 package ir.trader.journal.ui.reports
 
 import ir.trader.journal.R
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,14 +21,22 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.components.TraderSectionHeader
@@ -158,7 +174,6 @@ fun TradingReportsScreen(
                 }.mapValues { (_, rows) -> rows.sumOf { it.profitLoss ?: 0.0 } }
                     .toList().sortedBy { (day, _) -> (day.value + 1) % 7 }
                 val timeBuckets = remember(group.trades, zone) { TradeTimeAnalytics.heatmap(group.trades, zone) }
-                    .filterNot { it.isEmpty }
                 val sessionRows = remember(group.trades) { TradeTimeAnalytics.sessions(group.trades) }
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
                     Card {
@@ -297,50 +312,88 @@ fun TradingReportsScreen(
                             }
                         }
                     }
-                    if (sessionRows.any { it.tradeCount > 0 }) {
-                        Card {
-                            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                                Text(stringResource(R.string.report_session_breakdown), style = MaterialTheme.typography.titleMedium)
-                                Text(stringResource(R.string.report_session_disclaimer), style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                sessionRows.filter { it.tradeCount > 0 }.forEach { row ->
+                    Card {
+                        Column(
+                            Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                            verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                        ) {
+                            Text(stringResource(R.string.report_session_breakdown), style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                stringResource(R.string.report_session_disclaimer),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            val populatedSessions = sessionRows.filter { it.tradeCount > 0 }
+                            if (populatedSessions.isEmpty()) {
+                                Text(
+                                    stringResource(R.string.report_session_empty),
+                                    modifier = Modifier.testTag("report_session_empty"),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            } else {
+                                populatedSessions.forEach { row ->
                                     val name = when (row.sessionId) {
                                         "london" -> R.string.session_london
                                         "new_york" -> R.string.session_new_york
                                         else -> R.string.session_tokyo
                                     }
-                                    Row(Modifier.fillMaxWidth().testTag("report_session_${row.sessionId}"), horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Row(
+                                        Modifier.fillMaxWidth().testTag("report_session_${row.sessionId}"),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                    ) {
                                         Text(stringResource(name), style = MaterialTheme.typography.titleSmall)
-                                        Text(row.netProfitLoss?.let { "${formatTradePrice(it)} ${row.profitCurrencyCode}" } ?: "—",
-                                            style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr))
+                                        Text(
+                                            row.netProfitLoss?.let { "${formatTradePrice(it)} ${row.profitCurrencyCode}" } ?: "—",
+                                            style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
+                                        )
                                     }
-                                    Text(stringResource(R.string.report_time_sample_count, row.tradeCount, row.scoredCount),
-                                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    if (row.shouldWarnSmallSample) Text(stringResource(R.string.report_time_small_sample_warning, MINIMUM_SAMPLE_SIZE_FOR_REPORTS),
-                                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
+                                    Text(
+                                        stringResource(R.string.report_time_sample_count, row.tradeCount, row.scoredCount),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                    if (row.shouldWarnSmallSample) {
+                                        Text(
+                                            stringResource(R.string.report_time_small_sample_warning, MINIMUM_SAMPLE_SIZE_FOR_REPORTS),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.tertiary,
+                                        )
+                                    }
                                 }
                             }
                         }
                     }
-                    if (timeBuckets.isNotEmpty()) {
-                        Card {
-                            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                                Text(stringResource(R.string.report_hour_heatmap), style = MaterialTheme.typography.titleMedium)
-                                Text(stringResource(R.string.report_hour_heatmap_disclaimer, timezoneId), style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                timeBuckets.forEach { cell ->
-                                    val day = weekdayLabel(cell.dayOfWeek)
-                                    Row(Modifier.fillMaxWidth().testTag("report_heat_${cell.dayOfWeek.name.lowercase(Locale.ROOT)}_${cell.hour}"),
-                                        horizontalArrangement = Arrangement.SpaceBetween) {
-                                        Text(stringResource(R.string.report_heat_cell, day, cell.hour), style = MaterialTheme.typography.bodyMedium)
-                                        Text(cell.netProfitLoss?.let { "${formatTradePrice(it)} ${cell.profitCurrencyCode}" } ?: "—",
-                                            style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr))
-                                    }
-                                    Text(stringResource(R.string.report_time_sample_count, cell.tradeCount, cell.scoredCount),
-                                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    if (cell.shouldWarnSmallSample) Text(stringResource(R.string.report_time_small_sample_warning, MINIMUM_SAMPLE_SIZE_FOR_REPORTS),
-                                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
-                                }
+                    Card {
+                        Column(
+                            Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                            verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                        ) {
+                            Text(stringResource(R.string.report_hour_heatmap), style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                stringResource(R.string.report_hour_heatmap_disclaimer, timezoneId),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(
+                                stringResource(R.string.report_heatmap_count_legend),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            if (timeBuckets.all { it.isEmpty }) {
+                                Text(
+                                    stringResource(R.string.report_heatmap_empty),
+                                    modifier = Modifier.testTag("report_heatmap_empty"),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            TradeHeatmapGrid(timeBuckets)
+                            if (timeBuckets.any { it.shouldWarnSmallSample }) {
+                                Text(
+                                    stringResource(R.string.report_heatmap_sample_warning, MINIMUM_SAMPLE_SIZE_FOR_REPORTS - 1),
+                                    modifier = Modifier.testTag("report_heatmap_sample_warning"),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.tertiary,
+                                )
                             }
                         }
                     }
@@ -360,6 +413,107 @@ private fun weekdayLabel(day: DayOfWeek): String = stringResource(when (day) {
     DayOfWeek.THURSDAY -> R.string.report_weekday_thursday
     DayOfWeek.FRIDAY -> R.string.report_weekday_friday
 })
+
+@Composable
+private fun TradeHeatmapGrid(cells: List<ir.trader.journal.domain.trading.TradeTimeBucket>) {
+    val days = listOf(
+        DayOfWeek.SATURDAY,
+        DayOfWeek.SUNDAY,
+        DayOfWeek.MONDAY,
+        DayOfWeek.TUESDAY,
+        DayOfWeek.WEDNESDAY,
+        DayOfWeek.THURSDAY,
+        DayOfWeek.FRIDAY,
+    )
+    val maxTradeCount = cells.maxOfOrNull { it.tradeCount }?.coerceAtLeast(1) ?: 1
+    val scrollState = rememberScrollState()
+
+    // Keep the 00→23 axis stable in Persian RTL layouts; the outer report remains RTL-aware.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Column(
+            modifier = Modifier.fillMaxWidth()
+                .horizontalScroll(scrollState)
+                .testTag("report_heatmap_grid"),
+            verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(R.string.report_heatmap_day_axis),
+                    modifier = Modifier.width(56.dp),
+                    style = MaterialTheme.typography.labelSmall,
+                )
+                (0..23).forEach { hour ->
+                    Text(
+                        hour.toString().padStart(2, '0'),
+                        modifier = Modifier.width(28.dp).testTag("report_heatmap_hour_${hour}"),
+                        style = MaterialTheme.typography.labelSmall.copy(textDirection = TextDirection.Ltr),
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
+            days.forEach { day ->
+                val dayCells = cells.filter { it.dayOfWeek == day }.sortedBy { it.hour }
+                Row(
+                    modifier = Modifier.testTag("report_heatmap_row_${day.name.lowercase(Locale.ROOT)}"),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        weekdayLabel(day),
+                        modifier = Modifier.width(56.dp),
+                        style = MaterialTheme.typography.labelSmall,
+                    )
+                    dayCells.forEach { cell ->
+                        val pnlLabel = cell.netProfitLoss?.let {
+                            "${formatTradePrice(it)} ${cell.profitCurrencyCode.orEmpty()}"
+                        } ?: stringResource(R.string.report_heatmap_pnl_unavailable)
+                        val baseDescription = stringResource(
+                            R.string.report_heat_cell_accessibility,
+                            weekdayLabel(day),
+                            cell.hour,
+                            cell.tradeCount,
+                            cell.scoredCount,
+                            pnlLabel,
+                        )
+                        val description = if (cell.shouldWarnSmallSample) {
+                            "$baseDescription. ${stringResource(R.string.report_time_small_sample_warning, MINIMUM_SAMPLE_SIZE_FOR_REPORTS)}"
+                        } else {
+                            baseDescription
+                        }
+                        val fill = if (cell.isEmpty) {
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+                        } else {
+                            val intensity = 0.14f + 0.42f * cell.tradeCount.toFloat() / maxTradeCount
+                            MaterialTheme.colorScheme.primary.copy(alpha = intensity)
+                        }
+                        val warningBorder = if (cell.shouldWarnSmallSample) {
+                            Modifier.border(1.dp, MaterialTheme.colorScheme.tertiary, RoundedCornerShape(4.dp))
+                        } else {
+                            Modifier
+                        }
+                        Box(
+                            modifier = Modifier.padding(end = 2.dp)
+                                .size(26.dp, 32.dp)
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(fill)
+                                .then(warningBorder)
+                                .testTag("report_heatmap_cell"),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                cell.tradeCount.takeIf { it > 0 }?.toString() ?: "·",
+                                modifier = Modifier.testTag(
+                                    "report_heat_${day.name.lowercase(Locale.ROOT)}_${cell.hour}",
+                                ).semantics { contentDescription = description },
+                                style = MaterialTheme.typography.labelSmall.copy(textDirection = TextDirection.Ltr),
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 
 @Composable
 private fun MetricCard(

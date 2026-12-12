@@ -41,17 +41,18 @@
 - Planner: task، recurring item و checklist، template catalog/versioning، generator قطعی، routine constraints، preview/apply، regeneration آینده‌محور و reminder reconcile پایدار با حفاظت snooze و user edits کامل‌اند؛ Backup codec v7 با پشتیبانی از بازیابی نسخه‌های قدیمی.
 - Onboarding/Settings: Welcome مستقل، wizard قابل Resume، انتخاب قالب با preview واقعی generator، ذخیره template ID، تنظیمات گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in پیاده شده‌اند؛ Welcome guide اکنون از گروه General در Settings دوباره باز می‌شود؛ پاک‌سازی داده‌های Room خارج از این مسیر است.
 - Market sessions: ساعت محلی London/New York/Tokyo با IANA/DST و ساعت مستقل تهران در Trading نمایش داده می‌شود؛ ساعت کاری صرفاً تخمینی و برچسب‌خورده است؛ زمان سرور فقط از broker offset ذخیره‌شده در Settings خوانده می‌شود؛ بدون شبکه یا market data.
-- K3 Reports: integrated؛ Fast Gate روی exact PR head موفق شد؛ absolute P/L و stop-based R drawdown، longest loss streak، شمار R معتبر، هشدار ۱–۲۹، symbol/weekday breakdown و local-calendar/DST windows؛ money groups بر اساس account/currency جدا هستند.
+- K3 Reports: محاسبات پایه expectancy/PF، absolute P/L و stop-based R drawdown، longest loss streak، شمار R معتبر، هشدار نمونه و جداسازی account/currency در Fast Gate پوشش دارند.
+- L3 Statistics v2: heatmap واقعی ۷×۲۴ شنبه‌محور بر اساس زمان بسته‌شدن و IANA timezone؛ شمار معاملات و شدت رنگ (نه سود/زیان)، محتوای TalkBack برای هر خانه، حالت خالی open-only، هشدار نمونه کم برای سلول/سشن و آزمون DST/هم‌پوشانی سشن‌ها؛ بدون تغییر Room/Backup.
 - Domain cores: `TradeRiskRuleEvaluator` برای daily loss/max trades/cooldown، `AppLockPolicy` برای fail-closed local lock و `PersianTextNormalizer` برای جست‌وجوی آفلاین در domain main هستند؛ DataStore/UI/biometric/search-screen wiring هنوز باز است و هیچ order action یا permission تازه‌ای اضافه نشده است.
 - K4 Backup: سقف encode/decode یکسان، رد ورودی‌های خراب بدون mutation، legacy v4 repository restore، rollback تراکنش Room و retry recovery journal در main ادغام شده‌اند؛ Fast Gate فعلی main موفق است.
-- L1-L2 Playbook/Psychology: کاتالوگ ستاپ‌های کاربرساخته و قابل‌بایگانی، snapshot قوانین هر معامله، چک‌لیست نرم، emotion قبل/بعد، mistake tags و plan-adherence در Room v10 / Backup v7 ذخیره می‌شوند؛ آمار فقط از R معتبر و داده ثبت‌شده محاسبه می‌شود؛ L3 همچنان باز است.
+- L1-L2 Playbook/Psychology: کاتالوگ ستاپ‌های کاربرساخته و قابل‌بایگانی، snapshot قوانین هر معامله، چک‌لیست نرم، emotion قبل/بعد، mistake tags و plan-adherence در Room v10 / Backup v7 ذخیره می‌شوند؛ همه فیلدهای جدید اختیاری‌اند و checklist ذخیره معامله را مسدود نمی‌کند.
 - Docs sync: validator خالصِ schema/milestone/offline-first و parity اسناد/آدرس donation در Fast Gate اجرا می‌شود؛ بررسی existence مربوط به PR/SHA در Heavy باقی می‌ماند.
 - P4 UI/UX: Welcome guide از Settings دوباره باز می‌شود؛ گزارش‌های Life/Wellness در نبود داده state صریح دارند؛ archived habit history و active focus با داده موجود اشتباه نمی‌شوند؛ Backup حالت‌های busy/error دارد؛ Compose regressions در RTL/fontScale 1.8 برای Personal/Wellness/Reports/Backup/Onboarding افزوده شده‌اند. تقویم Jalali، ورودی ارقام فارسی و تاریخ گزارش‌های ترید در Planner/Personal/Reports اضافه شده‌اند؛ ذخیره‌سازی canonical Gregorian باقی مانده است؛ Heavy UI/TalkBack و Device QA همچنان بازند.
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
 1. P1-B persistence همچنان Blocked است؛ علت‌های مستقل migration 7→8، migration 8→9 و decode نسخه قدیمی backup باید جداگانه تحلیل شوند؛ patch قبلی تکرار نشود.
-2. L1-L2 در Room v10 و Backup v7 پیاده شده‌اند؛ setup checklist نرم است و emotion/mistake/plan-adherence اختیاری‌اند؛ گروه بعدی L3 statistics v2 است.
+2. L1/L2 و L3 در main موجودند؛ آمار فقط از داده ثبت‌شده و در محدوده حساب/ارز محاسبه می‌شود؛ گروه اجرایی بعدی L4 + L6 (فیلترهای ذخیره‌شده، خروجی و جست‌وجوی فارسی محلی) است.
 3. K2 فقط release preparation است؛ Heavy UI/TalkBack و Galaxy A53 باز و Needs-User هستند؛ L5/N4/O5 همچنان نیازمند ADR/مالک‌اند.
 
 ## آخرین تغییر تحویل
