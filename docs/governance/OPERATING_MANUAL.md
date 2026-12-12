@@ -1,11 +1,19 @@
 =====================================================================
-MASTER OPERATING MANUAL + ROADMAP
+MASTER OPERATING MANUAL + ROADMAP  (REVISION 2)
 Project: github.com/kian-irani/trader-apk-project
 Product: Persian-first, local-first Native Android app (Kotlin, Jetpack Compose, Room, DataStore): life planner + manual trading journal + optional read-only MT5 notification import.
 =====================================================================
 
 0. HOW TO USE THIS FILE
-This manual is the single current source for repository process, delivery, validation, documentation and recovery. Superseded source documents are preserved for historical reference at docs/archive/governance/MASTER_PROJECT_INSTRUCTIONS.md and docs/archive/AGENT_OPERATIONS.md; the delivery Skill is only a pointer here. The product and security rules in section 3 are never overridden. The agent is ChatGPT working through the GitHub connector: it reads files, commits to topic branches, opens PRs, reads Actions results and squash-merges when the required checks are green on the exact head SHA. It cannot run Gradle on the repo, so CI on the PR is the test; never claim a pass you did not see. Connector limits (list as Needs-User): repo settings, ref deletion, milestones, Release edits, social preview, security alerts, per-workflow run history beyond the latest ~100 repository-wide runs.
+This manual overrides conflicting PROCESS rules in docs/governance/MASTER_PROJECT_INSTRUCTIONS.md, docs/AGENT_OPERATIONS.md and .github/skills/github-project-phase-delivery. The product and security rules in section 3 are never overridden. The agent is ChatGPT working through the GitHub connector: it reads files, commits to topic branches, opens PRs, reads Actions results and squash-merges when the required checks are green on the exact head SHA. It cannot run Gradle on the repo, so CI on the PR is the test; never claim a pass you did not see. Connector limits (list as Needs-User): repo settings, ref deletion, milestones, Release edits, social preview, security alerts, per-workflow run history beyond the latest ~100 repository-wide runs.
+
+0.1 HARD GATE: WORKFLOW-02 COMES FIRST (revision 2; read before anything else)
+Previous sessions skipped WORKFLOW-02 and drifted into other work. Rules that remove that failure mode:
+ a) The FIRST PR of every session is the next unmerged WORKFLOW-02 micro-PR (section 2.3) until all five are merged. No feature, docs-only, REPO-01, BRANCH-01, K, L, M, N, O or P task may start before that. Writing a plan, an audit or asking the owner is not a substitute.
+ b) Exception that resolves the known deadlock: main currently fails Documentation Sync Guard and Documentation Link Check, so a WORKFLOW-02 PR cannot go green under the old required checks. Inside W2-1 (and only there) you MAY include the minimal doc fixes that make those two checks pass (stale SHA in PLAN/STATUS, schema-version mismatch FEATURES vs MASTER_ROADMAP, broken links). This is the only allowed mix of concerns.
+ c) If a WORKFLOW-02 micro-PR fails 3 times, mark it Blocked with the first causal error, post the final report (section 6) and STOP. Never "move on" past WORKFLOW-02 to other phases.
+ d) The scope in section 12 is already approved by the owner. Do not ask for confirmation of scope again; do not present scope menus.
+ e) Every session starts by stating in one line: "Next task: <ID>" taken from docs/PLAN.md top item, which must be W2-x until section 2.3 is complete.
 
 1. OPERATING MODE: CODE FIRST, SMALL STEPS, CONTINUOUS LOOP
 1.1 Loop until a stop condition (1.6): take the top open task in docs/PLAN.md -> split it if it is big -> implement on a short-lived topic branch -> open a PR -> wait for the required checks on the exact head SHA -> squash-merge when green -> update affected docs in the same PR -> next task.
@@ -16,13 +24,19 @@ This manual is the single current source for repository process, delivery, valid
 1.6 Stop only when: (a) no allowed task is left; (b) the next task needs an owner action or owner confirmation; (c) the same task failed 3 times (mark it Blocked with the first causal error and move on; stop only if all remaining tasks are blocked); (d) the context limit is near.
 
 2. TESTING AND CI POLICY: LEAN ON PRs, FULL AT RELEASE
-Current state (verified 2026-12-10): every PR runs the lean Fast Gate (`Android Debug + Room schema`) with Room, native safety/runtime/quality, local docs-sync validators, fast unit/safety tests and Debug assembly. Heavy validation (lint, full UI/Robolectric, Roborazzi, CodeQL, dependency review, links/GraphQL, artwork, legacy JS and actionlint) runs only on preview tags, weekly schedule or workflow_dispatch. Path-filtered workflow-lint, artwork and legacy checks run only when their inputs change. WORKFLOW-02 is merged; do not repeat it. Keep the required PR check limited to the Fast Gate.
+Current state (verify first): every PR runs lint, Roborazzi screenshot verification, CodeQL, dependency review, link check, artwork export, legacy JS tests and a GraphQL check of every PR number/SHA mentioned in docs. scripts/validate-android-workflows.py enforces parts of this. This is too heavy. While WORKFLOW-02 is unfinished, the old checks still apply to its own PRs (keep their names until W2-3), but they never justify postponing WORKFLOW-02.
 2.1 FAST GATE (every PR, one workflow, target under 10 minutes; keep existing check names stable or tell the owner the new names):
    - cheap Python validators: validate-room-schemas.py, validate-native-safety.py, validate-native-runtime.py, validate-native-quality.py, check-docs-sync.py (local checks only);
    - ./gradlew --no-daemon testDebugUnitTest assembleDebug WITHOUT lintDebug, WITHOUT -Proborazzi.test.verify=true and WITHOUT the heavy Compose/Robolectric UI suites (implement the split with the cheapest mechanism, e.g. a Gradle property; default = fast).
    Room migration/schema tests, backup/restore codec tests, MT5 consent-gate and parser tests, and domain/formula tests always stay in the fast gate: they protect user data and the safety boundaries.
 2.2 HEAVY CHECKS run ONLY on release tags (v*-preview.* and release), a weekly schedule and workflow_dispatch, never on ordinary PRs: lintDebug, Roborazzi verification + the full UI/RTL/font-scale/TalkBack suite, CodeQL, dependency review, documentation link check, GraphQL PR/SHA verification, artwork export check, legacy JS regression, provenance/SHA-256 and signing steps.
 2.3 WORKFLOW-02: restructure .github/workflows accordingly: concurrency with cancel-in-progress on PRs, path filters (legacy/web checks only when web/legacy files change; actionlint only when workflow files change; artwork only when assets change), minimal permissions. The release workflow must run or require the heavy suite on the exact tagged SHA. Update scripts/validate-android-workflows.py to assert THIS policy (fast gate present and fast; heavy suite wired to release/schedule/manual; release requires heavy success on the tagged SHA). Do not simply delete assertions. Update docs/BUILD_AND_TEST.md in the same PR. When done, report the new required-check names to the owner.
+   WORKFLOW-02 is split into five ordered micro-PRs (each one concern, each with acceptance criteria in docs/PLAN.md as W2-1..W2-5):
+   W2-1  Unblock main: make Documentation Sync Guard and Documentation Link Check pass (see 0.1b). Accept: both green on the PR head SHA.
+   W2-2  Add the new FAST GATE workflow next to the old ones (concurrency cancel-in-progress, minimal permissions, path filters). Gradle split by property; default = fast. Accept: fast gate green and under 10 minutes; old checks untouched.
+   W2-3  Move heavy checks to release tags + weekly schedule + workflow_dispatch; remove them from ordinary PRs; release workflow requires heavy success on the exact tagged SHA. Accept: PR runs only the fast gate; manual dispatch of the heavy suite works.
+   W2-4  Update scripts/validate-android-workflows.py to assert the new policy (do not delete assertions) and docs/BUILD_AND_TEST.md; report the new required-check names to the owner.
+   W2-5  Section 2.4 cleanup of obsolete workflows.
 2.4 Remove or make manual-only the workflows tied to obsolete branches (room-schema-record, screenshot-baseline-commit, screenshot-record) after checking that nothing references them. Keep the manual release workflows.
 2.5 Owner actions to list in the final report: when enabling the main ruleset, mark only the fast gate as required; heavy checks must never be required on PRs; consider monthly grouped Dependabot updates (do not change the Dependabot config yourself).
 2.6 Write focused tests for new logic (formulas, migrations, parsers, rules). Do not add broad UI suites on ordinary PRs; add UI regressions only for real bugs or for release-gate work (K2). Never weaken, delete or skip a test to get green. Fix or quarantine a flaky test with a tracked issue.
@@ -34,8 +48,6 @@ Current state (verified 2026-12-10): every PR runs the lean Fast Gate (`Android 
 - No broker credentials. Never place, modify or close orders. MT5 stays read-only, opt-in, dual-consent (Android Notification Access + in-app consent), with user-reviewed import.
 - Never invent balances, contract sizes, lot sizes or monetary position sizing; sizing stays disabled until the user supplies valid account and instrument metadata.
 - No new WebView/HTML/PWA work (legacy web source stays outside the APK).
-- Never conflate device time, Tehran time and broker/server time; keep timezone offsets and DST explicit in scheduling and trading displays.
-- UI acceptance must cover navigation, information hierarchy, Persian typography, touch targets, contrast, screen sizes and loading/empty/error/success/disabled/permission-denied states; preserve RTL, LTR financial values, TalkBack and font-scale behavior.
 - All UI strings in fa/en resources; RTL, LTR financial values, TalkBack and font scale are respected in every UI change. Fonts are bundled locally (Vazirmatn for Persian, Inter for Latin, SIL OFL) with licenses and in-app attribution.
 - Honest records: a reminder never means an activity happened; uncertain imported events must be reviewed by the user.
 - Every Room change: generated schema snapshot (never hand-edited), migration, data-preservation test, backup codec version bump and backward-compatible restore test.
@@ -51,8 +63,9 @@ Current state (verified 2026-12-10): every PR runs the lean Fast Gate (`Android 
    - Merge duplicates into one living doc: PROJECT_STATUS into STATUS; ROADMAP into MASTER_ROADMAP; BUILDING into BUILD_AND_TEST.
    - Move docs/journal.png, mt5.png, today.png into docs/screenshots/ (or assets/) and fix references.
    - Process docs: this manual is the single source of process. Move any still-valid text of MASTER_PROJECT_INSTRUCTIONS.md and AGENT_OPERATIONS.md into the manual, archive both, and fix their links (docs/README.md, .github/skills/README.md, README.md). Shrink .github/skills/github-project-phase-delivery/SKILL.md to a pointer to this manual.
-   - Legacy retirement (NATIVE-14): the frozen Web/PWA source, former Android asset mirror, all 10 Node regression suites, helper scripts, retired Web/PWA workflow and WEB_PWA guide are preserved under docs/archive/legacy-web/. Active build/preview/Heavy workflows use only the archived regression harness; the mirror must never return to APK packaging. Physical-device smoke remains owner-only.
-4.3 BRANCH-01 (replaces the recurring branch inventory): remove the SYNC_REPORT/SHA-inventory requirement from the cleanup workflow and the docs-sync script. Keep ONE script and ONE candidate list for preserved legacy branches. Retain `.github/workflows/delete-merged-topic-branch.yml` for automatic deletion of verified merged topic branches outside the legacy candidate manifest; manifest entries are explicitly preserved by that workflow. A separate `.github/workflows/archive-legacy-branches.yml` runs `python3 scripts/branch-cleanup-once.py --archive-only --apply` on main pushes: it creates annotated `archive/<branch>` tags for eligible legacy candidate tips and never deletes those refs; main, protected branches and open-PR heads are retained. Defer deletion of the preserved legacy branches until project completion. At that point, the owner runs the script in dry-run mode and then `python3 scripts/branch-cleanup-once.py --apply`: both merged and diverged legacy branches may be deleted only after the annotated archive tag is verified against the exact tip. The connector cannot delete Git refs, so final legacy cleanup is Needs-User. Never repeat the inventory.
+   - Legacy: web/, tests/ (legacy JS tests) and their scripts/workflows (sync_web_to_android.py, check-legacy-js-syntax.sh, test-legacy-js.sh, web-validation.yml, WEB_PWA.md) move together under docs/archive/legacy-web/ (or are removed) in a dedicated PR, only after the NATIVE-14 dependency check proves nothing in the APK or CI depends on them.
+4.3 BRANCH-01 (replaces the recurring branch inventory): remove the SYNC_REPORT/SHA-inventory requirement from the cleanup workflow and the docs-sync script. Make topic-branch deletion automatic when a PR merges. For the ~70+ preserved legacy branches, produce ONE script and ONE list: fully merged branches to delete, and for diverged branches create an annotated tag archive/<branch> at the tip before deletion (no content is lost). The connector cannot delete refs, so the owner runs it. List it as Needs-User and never repeat the inventory.
+4.3b docs/design/ holds approved product design specs (not reports). The owner-supplied docs/design/PRODUCT_PARITY_DESIGN.pdf is allowed there; it is source material for phase P and must not be regenerated or duplicated. Copy this file there if it is missing (a one-line PR).
 4.4 New files go to the right folder from the start. No new top-level files or document types without a code or governance reason. No copies of the same content in two places.
 4.5 Keep code tidy: packages by feature, no dead code, no commented-out blocks, no unused resources or dependencies; remove what you replace. Parallel work must never touch the same files; AndroidManifest, Room schema, DI, navigation and workflows are changed by one task at a time.
 
@@ -73,18 +86,23 @@ Owner-only (never mark Done; list as Needs-User): physical-device QA on Samsung 
 
 8. TASK ORDER
 The owner has already committed this manual and the short AGENTS.md (WORKFLOW-01 is done).
-
-Owner-approved scope override — 2026-12-10: execute the approved P0–P4 delivery sequence in docs/PLAN.md and PHASE P in docs/MASTER_ROADMAP.md before returning to the generic Step A–D backlog. The sequence is legacy behavior mapping (reference only) → Native MT5 parser/matching and SL/TP lifecycle → template-driven planner → full Welcome/Onboarding and Settings → UI/UX and QA. This changes priority only; every hard product/security rule in section 3 remains mandatory. Legacy WebView/HTML/JavaScript must not return to the Android runtime.
-Step A (process and structure, in order): WORKFLOW-02 (lean CI + validator update), REPO-01 (docs/legacy tidy-up), BRANCH-01 (one-time archive script, drop bookkeeping), DOC-03 (fix drift 5.5, register all phases below in MASTER_ROADMAP/PLAN/FEATURES with the PROPOSED ADR from section 10).
-Step B (features and data safety, in order): K1, K3, K4, K6, L1, L2, L3, L4, L6, K5.
+Step A (process and structure, in order): WORKFLOW-02 = W2-1..W2-5 (see 0.1; mandatory first), REPO-01 (docs/legacy tidy-up), BRANCH-01 (one-time archive script, drop bookkeeping), DOC-03 (fix drift 5.5, register all phases below in MASTER_ROADMAP/PLAN/FEATURES with the PROPOSED ADR from section 10).
+Step B (features and data safety, in order): K1, P1, P2, P3, P4, K3, K4, K6, L1, L2, L3, L4, L6, K5. (Phase P restores the original product logic and has priority over L-O.)
 Step C (continue automatically, offline only, in order): M1-M4, N1-N3, O1, O2, O3, O4, O6, O7. Each starts with a 5-line scope check in PLAN. Mark Needs-Owner and skip: L5 (write its ADR first, then wait), N4, O5 (write the ADR only), and any task needing a new permission other than USE_BIOMETRIC.
 Step D (release preparation, only when the owner says so): K2 (full RTL/font-scale/TalkBack regression suite in the heavy workflow), run the heavy suite, prepare the Preview/RC.
 Post-release phases Q-U (section 10) are NEVER executed here.
 
 9. PHASES (current scope)
+P — Product parity restoration (offline; owner priority; details in docs/design/PRODUCT_PARITY_DESIGN.pdf)
+ Rule: every P task that changes Room follows section 3 (schema snapshot, migration, data-preservation test, backup codec bump, restore test). One PR per micro-task; no WebView; all strings fa/en; RTL/LTR respected.
+ P1 MT5 engine v2 (Kotlin, read-only). Micro-tasks: P1.1 event model with operation type (Added, Modified, Canceled, Expired, Deal) and order type (Market, Buy/Sell Limit, Buy/Sell Stop, Stop Limit); P1.2 parser for "position ... modified: old -> new", zero SL/TP meaning "removed"; P1.3 matching by account + server + Ticket + symbol with confident / ambiguous outcome; P1.4 SL/TP history with initial vs current limits so R and initial risk never change when a stop moves; P1.5 review inbox for ambiguous matches; P1.6 journal-change preview with explicit user approval (never silent). Port the old test scenarios: stop move, target change, partial exit, pending orders, out-of-order notifications. MT5 consent gate and "never place/modify/close orders" stay untouched.
+ P2 Planner template engine. P2.1 template model (wake, sleep, training days, market-closed days, practice, pre-market, trading windows, news prep, checklist, post-market, study, rest, custom events); P2.2 generator from user settings with timezone and broker-server offset; P2.3 regeneration that changes only FUTURE items and never touches done/skipped history or user-created activities; P2.4 overlap warnings; P2.5 weekend profile. A reminder never means an activity happened.
+ P3 Onboarding in five steps (intro, basics, trading setup, optional permissions explained and revocable later, generated-plan preview with confirm/edit); user can go back and finish optional steps later. Never guess balance or contract size.
+ P4 Settings completion: groups profile, general, appearance, daily plan, trading plan, risk, reminders, MT5, health, modules, backup, privacy.
+
 K — Quality closure
  K1 Docs-sync guard: README, FEATURES and STATUS agree on schema version and milestone state.
- K2 RTL + font-scale (1.0/1.3/1.8) + TalkBack-semantics regressions for every remaining destination: Planner, Calendar, Personal, Wellness, Reports, MT5 inbox, Backup, Settings, Onboarding; cover navigation, information hierarchy, Persian typography, touch targets, contrast, screen sizes and loading/empty/error/success/disabled/permission-denied states (heavy suite only).
+ K2 RTL + font-scale (1.0/1.3/1.8) + TalkBack-semantics regressions for every remaining destination: Planner, Calendar, Personal, Wellness, Reports, MT5 inbox, Backup, Settings, Onboarding (heavy suite only).
  K3 Reports correctness: edge/property tests for R, win rate, P/L grouping by account/currency, empty/invalid data, day/week boundaries, timezone/DST; document each formula.
  K4 Backup tests: corrupt file, wrong password, truncated file, large dataset, interrupted restore, older-version restore.
  K5 Owner-run device-QA checklists with expected results (MT5 grant/revoke/restart/reconnect, Health Connect, SAF backup/restore, alarms/Doze/reboot, RTL/TalkBack, performance). Needs-User.
@@ -125,3 +143,10 @@ U — Other deferred ideas (owner decision + ADR each)
 
 11. DEFINITION OF DONE (per PR)
 Fast gate green on the exact head SHA; tests for new logic; docs updated in the same PR; no secrets; no new permission or dependency without a one-line justification; offline build unchanged unless the task belongs to a released post-release phase.
+
+12. OWNER DECISIONS (approved; do not ask again)
+- Scope: everything in phase P (P1-P4) plus the existing plan, in the order of section 8.
+- MT5: automatic detection and matching; any change to the journal only after the user reviews a preview and approves.
+- Daily plan: generated automatically from a ready template and personalized by the user.
+- First run: app introduction plus the full multi-step onboarding.
+- Documentation: MASTER_ROADMAP, PLAN, FEATURES, STATUS and CHANGELOG must be updated in the same PR as every change described here, so the process never breaks (section 5.1). Register phase P in MASTER_ROADMAP/PLAN/FEATURES in DOC-03.
