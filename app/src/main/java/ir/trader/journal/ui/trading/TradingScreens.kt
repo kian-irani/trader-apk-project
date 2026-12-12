@@ -91,8 +91,7 @@ import java.util.Currency
 import java.util.Locale
 
 
-@Composable
-private fun TradeSummaryMetricCard(
+
     label: String,
     value: String,
     modifier: Modifier = Modifier,
@@ -163,7 +162,6 @@ fun TradingScreen(
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val activeSetups = setups.filterNot { it.isArchived }
-    val setupSummaries = TradeSetupAnalytics.summarize(trades, setups)
     val closed = trades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
     val closedGroups = TradeAnalytics.groupByAccountAndCurrency(closed)
     val filteredTrades = remember(trades, setups, filterCriteria, timezoneId) {
@@ -224,131 +222,16 @@ fun TradingScreen(
                 serverUtcOffsetMinutes = brokerUtcOffsetHours?.times(60),
             )
         }
-        Card {
-            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
-                Text("خلاصه معاملات بسته‌شده", style = MaterialTheme.typography.titleMedium)
-                val scoredCount = closedGroups.sumOf { it.summary.scoredTradeCount }
-                val winCount = closedGroups.sumOf { it.summary.wins }
-                val overallWinRate = if (scoredCount == 0) null else winCount * 100.0 / scoredCount
-                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    TradeSummaryMetricCard(
-                        label = "معاملات بسته",
-                        value = closed.size.toString(),
-                        modifier = Modifier.weight(1f).testTag("trade_metric_closed"),
-                    )
-                    TradeSummaryMetricCard(
-                        label = "نتیجه معتبر",
-                        value = scoredCount.toString(),
-                        modifier = Modifier.weight(1f).testTag("trade_metric_scored"),
-                    )
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    TradeSummaryMetricCard(
-                        label = "تعداد برد",
-                        value = winCount.toString(),
-                        modifier = Modifier.weight(1f).testTag("trade_metric_wins"),
-                    )
-                    TradeSummaryMetricCard(
-                        label = "نرخ برد",
-                        value = overallWinRate?.let { formatTradePercent(it) + "%" } ?: "—",
-                        modifier = Modifier.weight(1f).testTag("trade_metric_win_rate"),
-                    )
-                }
-                Text("دارای ارز معتبر: ${closed.count { it.profitLoss != null && it.profitCurrencyCode != null }}  |  P/L بدون ارز: ${closed.count { it.profitLoss != null && it.profitCurrencyCode == null }}", style = MaterialTheme.typography.bodySmall)
-                if (closedGroups.isEmpty()) {
-                    TraderEmptyState(
-                        "هنوز نتیجهٔ مالی ثبت نشده است.",
-                        "پس از ثبت خروج و مقدار سود یا زیان همراه با ارز معتبر، خلاصه عملکرد اینجا نمایش داده می‌شود.",
-                        Modifier.testTag("trading_results_empty"),
-                    )
-                } else {
-                    closedGroups.forEach { group ->
-                        Text(
-                            "حساب: ${group.accountAlias ?: "مشخص‌نشده"}  •  ارز: ${group.profitCurrencyCode ?: "نامشخص"}",
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                        Text(
-                            "خالص: ${if (group.summary.scoredTradeCount == 0) "—" else formatTradePrice(group.summary.netProfit)}  •  برد: ${group.summary.wins}  •  نرخ برد: ${group.summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—"}",
-                        )
-                    }
-                }
-                Text(
-                    "سود/زیان فقط در همان حساب و ارز جمع می‌شود؛ مقادیر با ارز نامشخص در گروه جدا می‌مانند.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
+        ClosedTradeSummarySection(closed)
 
-        Card {
-            Column(
-                Modifier.fillMaxWidth().padding(TraderSpacing.lg),
-                verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
-            ) {
-                Text(stringResource(R.string.trade_setups_title), style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(R.string.trade_setups_description), style = MaterialTheme.typography.bodySmall)
-                Button(
-                    onClick = { editingSetup = null; setupEditorVisible = true },
-                    modifier = Modifier.fillMaxWidth().testTag("trade_setup_add"),
-                ) { Text(stringResource(R.string.trade_setup_add)) }
-                if (activeSetups.isEmpty()) {
-                    Text(stringResource(R.string.trade_setups_empty), style = MaterialTheme.typography.bodySmall)
-                } else {
-                    activeSetups.forEach { setup ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-                        ) {
-                            Column(Modifier.weight(1f)) {
-                                Text(setup.name, style = MaterialTheme.typography.titleSmall)
-                                Text(
-                                    stringResource(R.string.trade_setup_rule_count, setup.rules.size),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            TextButton(
-                                onClick = { editingSetup = setup; setupEditorVisible = true },
-                                modifier = Modifier.testTag("trade_setup_edit_${setup.id}"),
-                            ) { Text(stringResource(R.string.trade_setup_edit)) }
-                            TextButton(
-                                onClick = { archiveSetupTarget = setup },
-                                modifier = Modifier.testTag("trade_setup_archive_${setup.id}"),
-                            ) { Text(stringResource(R.string.trade_setup_archive)) }
-                        }
-                    }
-                }
-                val measuredSummaries = setupSummaries.filter {
-                    it.closedTradeCount > 0 || it.incompleteChecklistTradeCount > 0
-                }
-                if (measuredSummaries.isNotEmpty()) {
-                    Text(stringResource(R.string.trade_setup_performance_title), style = MaterialTheme.typography.titleSmall)
-                    measuredSummaries.forEach { summary ->
-                        Column(Modifier.fillMaxWidth().testTag("trade_setup_summary_${summary.setupId}")) {
-                            Text(summary.setupName, style = MaterialTheme.typography.labelLarge)
-                            Text(
-                                stringResource(
-                                    R.string.trade_setup_performance,
-                                    summary.closedTradeCount,
-                                    summary.scoredTradeCount,
-                                    summary.winRatePercent?.let { formatTradePercent(it) + "%" } ?: "—",
-                                    summary.averageRealizedR?.let(::formatTradeRatio) ?: "—",
-                                    summary.incompleteChecklistTradeCount,
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-                    Text(
-                        stringResource(R.string.trade_setup_performance_disclaimer),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        }
+        TradeSetupsSection(
+            trades = trades,
+            setups = setups,
+            onAddSetup = { editingSetup = null; setupEditorVisible = true },
+            onEditSetup = { editingSetup = it; setupEditorVisible = true },
+            onArchiveSetup = { archiveSetupTarget = it },
+        )
+
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text("اعلان‌های معاملاتی MT5", style = MaterialTheme.typography.titleMedium)
