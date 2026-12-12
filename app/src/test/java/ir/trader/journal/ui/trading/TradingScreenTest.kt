@@ -10,7 +10,6 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertDoesNotExist
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.SavedTradeFilter
@@ -28,6 +27,7 @@ import ir.trader.journal.domain.trading.TradeRiskRule
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
@@ -637,12 +637,12 @@ class TradingScreenTest {
 
         compose.onNodeWithText("ثبت خروج").performScrollTo().performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag(Mt5PreviewTags.CARD).assertDoesNotExist()
+        assertTrue(compose.onAllNodesWithTag(Mt5PreviewTags.CARD).fetchSemanticsNodes().isEmpty())
         compose.onNodeWithTag("mt5_close_candidate_" + openSell.id).performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithTag(Mt5PreviewTags.CARD).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithTag(Mt5PreviewTags.APPROVE).assertDoesNotExist()
-        compose.onNodeWithTag(Mt5PreviewTags.REJECT).assertDoesNotExist()
+        assertTrue(compose.onAllNodesWithTag(Mt5PreviewTags.APPROVE).fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodesWithTag(Mt5PreviewTags.REJECT).fetchSemanticsNodes().isEmpty())
         compose.runOnIdle { assertEquals(false, approved) }
         compose.onNodeWithText("تأیید خروج").performClick()
         compose.runOnIdle { assertEquals(true, approved) }
