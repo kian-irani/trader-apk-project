@@ -38,9 +38,9 @@ class TradeRiskProfilesSettingsPanelTest {
 
         compose.runOnIdle {
             assertNotNull(saved)
-            assertEquals(100.0, saved!!.dailyLossLimit!!, 0.0)
+            assertEquals(100.0, saved!!.dailyDrawdownLimit!!, 0.0)
             assertEquals(3, saved!!.maxTradesPerDay)
-            assertEquals(null, saved!!.weeklyLossLimit)
+            assertEquals(null, saved!!.weeklyDrawdownLimit)
             assertEquals(null, saved!!.overallDrawdownLimit)
             assertEquals("USD", saved!!.currencyCode)
         }
