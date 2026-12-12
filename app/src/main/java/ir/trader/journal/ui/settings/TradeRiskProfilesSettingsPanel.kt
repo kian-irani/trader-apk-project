@@ -80,8 +80,8 @@ fun TradeRiskProfilesSettingsPanel(
         sourceLabel = profile.sourceLabel
         currency = profile.currencyCode.orEmpty()
         accountAlias = profile.accountAlias.orEmpty()
-        dailyLoss = profile.dailyLossLimit?.let(::displayNumber).orEmpty()
-        weeklyLoss = profile.weeklyLossLimit?.let(::displayNumber).orEmpty()
+        dailyLoss = profile.dailyDrawdownLimit?.let(::displayNumber).orEmpty()
+        weeklyLoss = profile.weeklyDrawdownLimit?.let(::displayNumber).orEmpty()
         overallDrawdown = profile.overallDrawdownLimit?.let(::displayNumber).orEmpty()
         maxTrades = profile.maxTradesPerDay?.toString().orEmpty()
         cooldown = profile.cooldownMinutes?.toString().orEmpty()
@@ -166,7 +166,7 @@ fun TradeRiskProfilesSettingsPanel(
                 value = dailyLoss,
                 onValueChange = { dailyLoss = it.take(20); error = null },
                 modifier = Modifier.fillMaxWidth().testTag("risk_profile_daily_loss"),
-                label = { Text(stringResource(R.string.risk_profile_daily_loss_label)) },
+                label = { Text(stringResource(R.string.risk_profile_daily_drawdown_label)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
             )
@@ -174,7 +174,7 @@ fun TradeRiskProfilesSettingsPanel(
                 value = weeklyLoss,
                 onValueChange = { weeklyLoss = it.take(20); error = null },
                 modifier = Modifier.fillMaxWidth().testTag("risk_profile_weekly_loss"),
-                label = { Text(stringResource(R.string.risk_profile_weekly_loss_label)) },
+                label = { Text(stringResource(R.string.risk_profile_weekly_drawdown_label)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
             )
@@ -232,8 +232,8 @@ fun TradeRiskProfilesSettingsPanel(
                                 sourceLabel = sourceLabel.trim(),
                                 currencyCode = PropFirmRiskProfile.normalizeCurrency(currency),
                                 accountAlias = accountAlias.trim().takeIf(String::isNotEmpty),
-                                dailyLossLimit = parseOptionalAmount(dailyLoss),
-                                weeklyLossLimit = parseOptionalAmount(weeklyLoss),
+                                dailyDrawdownLimit = parseOptionalAmount(dailyLoss),
+                                weeklyDrawdownLimit = parseOptionalAmount(weeklyLoss),
                                 overallDrawdownLimit = parseOptionalAmount(overallDrawdown),
                                 maxTradesPerDay = parseOptionalInteger(maxTrades),
                                 cooldownMinutes = parseOptionalInteger(cooldown),
