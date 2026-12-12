@@ -45,6 +45,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.components.TraderStateHost
+import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.components.TraderScreenState
 import ir.trader.journal.ui.components.TraderLoadingState
 import ir.trader.journal.ui.components.TraderSectionHeader
