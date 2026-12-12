@@ -256,7 +256,9 @@ fun OnboardingScreen(
                             Text(template.description)
                             Text("${template.activities.size} فعالیت در قالب")
                             template.activities.take(5).forEach { activity -> Text("• ${activity.title}") }
-                            templatePreview?.let { preview ->
+                            if (!existingDataLoaded) {
+                                Text(stringResource(R.string.onboarding_template_preview_loading))
+                            } else templatePreview?.let { preview ->
                                 Text("${preview.tasksToUpsert.size} فعالیت برای پیش‌نمایش هفته آینده")
                                 Text("${preview.conflicts.size} تعارض نیازمند بازبینی")
                                 Text(stringResource(
