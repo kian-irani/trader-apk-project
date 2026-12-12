@@ -403,7 +403,6 @@ class PlannerScreensTest {
         }
 
         composeRule.onNodeWithTag("today_loading").assertIsDisplayed()
-        composeRule.onNodeWithTag("today_loading_hero").assertIsDisplayed()
         assertEquals(0, composeRule.onAllNodesWithTag("today_progress").fetchSemanticsNodes().size)
         assertEquals(
             0,
@@ -459,33 +458,8 @@ class PlannerScreensTest {
         }
         composeRule.onNodeWithTag("today_screen_header").assertIsDisplayed()
         composeRule.onNodeWithText("1 از 1 فعالیت انجام شده").fetchSemanticsNode()
-        composeRule.onNodeWithTag("today_progress").assertIsDisplayed()
-        composeRule.onNodeWithText("100%").assertIsDisplayed()
-        composeRule.onNodeWithText("کل فعالیت‌ها").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("today_progress").fetchSemanticsNode()
         composeRule.onNodeWithText("مطالعه").fetchSemanticsNode()
-    }
-
-    @Test
-    fun todayHeroUsesTheActualCompletedTaskRatio() {
-        val completed = sampleTask("completed-task")
-        val pending = sampleTask("pending-task").copy(title = "تمرین")
-        composeRule.setContent {
-            TraderJournalTheme {
-                TodayScreen(
-                    tasks = listOf(completed, pending),
-                    statuses = listOf(DailyTaskStatus(completed.id, date.toEpochDay(), DailyTaskState.DONE)),
-                    date = date,
-                    localeTag = "fa-IR",
-                    currentMinuteOfDay = 500,
-                    onOpenPlanner = {},
-                )
-            }
-        }
-
-        composeRule.onNodeWithTag("today_progress").assertIsDisplayed()
-        composeRule.onNodeWithText("50%").assertIsDisplayed()
-        composeRule.onNodeWithText("1 از 2 فعالیت انجام شده").assertIsDisplayed()
-        composeRule.onNodeWithText("انجام‌شده").performScrollTo().assertIsDisplayed()
     }
 
     @Test

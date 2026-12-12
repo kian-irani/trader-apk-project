@@ -6,12 +6,12 @@
 
 ## 2. UI-V2.2 — Today و قدم بعدی روز
 
-- در `PlannerScreens.kt` همان مقصدی را پیدا کن که اکنون `DailyProgressRing` را نمایش می‌دهد و فقط هدر روز را با `TraderHeroCard` جایگزین کن؛ داده/فرمول پیشرفت موجود حفظ شود.
-- عنوان Hero وضعیت سشن یا قدم بعدی را نشان دهد؛ headline نام کار بعدی باشد؛ محتوای کارت ساعت‌های سشن را از منبع فعلی Planner نمایش دهد.
+- در `ui/planner/TodayScreens.kt` مقصد `DailyProgressRing` را با `TraderHeroCard` و `TraderStatTile` جایگزین کن؛ داده/فرمول پیشرفت موجود حفظ شود.
+- عنوان Hero قدم بعدی روز، headline نام فعالیت بعدی و محتوای آن ساعت برنامه‌ریزی‌شده همان فعالیت باشد؛ اگر قدم بعدی وجود ندارد، پیام صریح پایان فعالیت‌ها نمایش داده شود.
 - ردیف‌های Today با `Modifier.traderEnter(index)` وارد شوند؛ loading از `TraderSkeletonBlock` استفاده کند و empty/error/success با state واقعی داده تفکیک شود.
 - فایل بزرگ Planner هنگام تغییر به فایل‌های featureمحور زیر ۴۰۰ خط شکسته شود؛ state، callback، navigation و test tags در extraction حفظ شوند.
 - متن فارسی، ساعت/اعداد LTR، TalkBack، RTL و font scale 1.0 تا 1.8 حفظ شوند؛ تست‌های pure-domain در Fast Gate و Compose UI در Heavy باقی بمانند.
-- **وابستگی:** UI-V2.1 foundation و stateهای فعلی Planner؛ بدون Room schema یا permission. **وضعیت:** Ready.
+- **وابستگی:** UI-V2.1 foundation و stateهای فعلی Planner؛ بدون Room schema یا permission. **وضعیت:** In Progress (PR #386).
 
 ## 3. UI-V2.3 — Trading و Reports
 

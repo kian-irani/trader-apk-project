@@ -71,7 +71,7 @@ class PlannerAccessibilityRegressionTest {
         }
 
         composeRule.onNodeWithText("امروز").assertIsDisplayed()
-        composeRule.onNodeWithText("قدم بعدی روز").assertIsDisplayed()
+        composeRule.onNodeWithText("پیشرفت امروز").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("10:00، تمرین قدرتی، انجام‌شده").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("today_open_planner").performScrollTo().assertIsDisplayed()
         composeRule.runOnIdle {
@@ -137,7 +137,7 @@ class PlannerAccessibilityRegressionTest {
         }
 
         composeRule.onNodeWithText("امروز").assertIsDisplayed()
-        composeRule.onNodeWithText("قدم بعدی روز").assertIsDisplayed()
+        composeRule.onNodeWithText("پیشرفت امروز").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("10:00، مطالعه روزانه، انجام‌شده").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("today_open_planner").performScrollTo().assertIsDisplayed()
         composeRule.runOnIdle {

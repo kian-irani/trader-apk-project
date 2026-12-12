@@ -19,11 +19,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.components.TraderEmptyState
+import ir.trader.journal.ui.components.TraderLoadingState
 import ir.trader.journal.ui.components.TraderSectionHeader
-import ir.trader.journal.ui.components.v2.TraderHeroCard
-import ir.trader.journal.ui.components.v2.TraderStatTile
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.util.DateFormatter
+import ir.trader.journal.ui.dashboard.DailyProgressRing
 import ir.trader.journal.ui.dashboard.DailyTimeline
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
@@ -70,17 +70,7 @@ fun TodayScreen(
         ir.trader.journal.ui.trading.TradeRiskBanner(riskEvaluations)
         if (plannerEnabled) {
             if (isLoading) {
-                Column(
-                    modifier = Modifier.fillMaxWidth().testTag("today_loading").semantics(mergeDescendants = true) {
-                        contentDescription = "در حال بارگذاری اطلاعات روز"
-                    },
-                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
-                ) {
-                    Text("در حال بارگذاری اطلاعات روز…", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    TraderSkeletonBlock(modifier = Modifier.testTag("today_loading_hero"), height = 28.dp)
-                    TraderSkeletonBlock(height = 72.dp)
-                    TraderSkeletonBlock(height = 52.dp)
-                }
+                TraderLoadingState("در حال بارگذاری اطلاعات روز…", testTag = "today_loading")
             } else if (dayTasks.isEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     TraderEmptyState(
@@ -96,33 +86,36 @@ fun TodayScreen(
                     }
                 }
             } else {
-                TraderHeroCard(
-                    title = "قدم بعدی روز",
-                    headline = nextTask?.title ?: "برای ادامه روز فعالیت باقی نمانده است.",
-                    progressPercent = summary.progressPercent,
-                    supporting = "${summary.completed} از ${summary.total} فعالیت انجام شده • شروع‌شده: ${summary.started} • ردشده: ${summary.skipped}",
-                    modifier = Modifier.testTag("today_progress"),
-                    content = {
-                        nextTask?.let { task ->
+                Card {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                        horizontalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        DailyProgressRing(progressPercent = summary.progressPercent)
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                        ) {
+                            Text("پیشرفت امروز", style = MaterialTheme.typography.titleMedium)
+                            Text("${summary.completed} از ${summary.total} فعالیت انجام شده")
+                            Text("شروع‌شده: ${summary.started}  •  ردشده: ${summary.skipped}", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+                Card {
+                    Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                        Text("اقدام بعدی", style = MaterialTheme.typography.titleMedium)
+                        if (nextTask == null) {
+                            Text("برای ادامه روز فعالیت باقی نمانده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        } else {
+                            Text(nextTask.title, style = MaterialTheme.typography.titleLarge)
                             Text(
-                                task.startMinuteOfDay?.let(::formatMinute) ?: "بدون ساعت مشخص",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.onPrimary,
+                                nextTask.startMinuteOfDay?.let(::formatMinute) ?: "بدون ساعت مشخص",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                    },
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    TraderStatTile(
-                        label = "انجام‌شده",
-                        value = summary.completed.toString(),
-                        modifier = Modifier.weight(1f),
-                    )
-                    TraderStatTile(
-                        label = "کل فعالیت‌ها",
-                        value = summary.total.toString(),
-                        modifier = Modifier.weight(1f),
-                    )
+                    }
                 }
                 Text("برنامه زمانی امروز", style = MaterialTheme.typography.titleMedium)
                 DailyTimeline(

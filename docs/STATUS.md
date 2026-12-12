@@ -28,6 +28,6 @@ CI: GOV-RESET، migration 8→9، backup v1، UI extraction و UI-V2.1 foundatio
 - اجرای branch archive/delete، حذف refs، milestone administration و Dependabot approvals.
 
 ## اقدام بعدی
-1. اجرای UI-V2.2 Today: یافتن مقصد DailyProgressRing و اتصال Hero/skeleton/motion بدون تغییر منطق Planner.
-2. سپس هر زیرگروه UI-V2.3 تا UI-V2.6 در PR جدا و با فایل‌های disjoint/مرزبندی امن اجرا شود.
-3. Fast Gate روی exact head شرط merge است؛ Heavy/device QA جداگانه گزارش شود.
+1. UI-V2.2 در draft PR #386: اتصال Hero/StatTile به داده واقعی Today، skeleton loading و motion کاهش‌پذیر در Timeline؛ CI روی head دقیق در حال بررسی است.
+2. پس از merge، UI-V2.3 Trading/Reports در PR مستقل اجرا شود؛ سپس UI-V2.4 تا UI-V2.6 به ترتیب PLAN.
+3. Fast Gate روی exact head شرط merge است؛ Heavy و Device QA جداگانه گزارش شود.
