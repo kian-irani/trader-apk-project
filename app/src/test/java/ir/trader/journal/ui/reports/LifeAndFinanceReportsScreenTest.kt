@@ -1,6 +1,11 @@
 package ir.trader.journal.ui.reports
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -10,6 +15,9 @@ import androidx.compose.ui.test.performClick
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
+import ir.trader.journal.domain.model.Habit
+import ir.trader.journal.domain.model.HabitLog
+import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertEquals
@@ -86,6 +94,109 @@ class LifeAndFinanceReportsScreenTest {
         compose.onNodeWithTag("reports_section_wellness").performClick()
         compose.onNodeWithText("جلسه‌های تمرکز").fetchSemanticsNode()
         assertEquals(0, compose.onAllNodesWithText("جلسه‌های تمرین تکمیل‌شده").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun lifeAndWellnessSectionsShowActionableEmptyStatesWithoutRecordedData() {
+        compose.setContent {
+            TraderJournalTheme {
+                LifeAndFinanceReportsScreen(
+                    trades = emptyList(),
+                    sleepRecords = emptyList(),
+                    habits = emptyList(),
+                    habitLogs = emptyList(),
+                    workoutSessions = emptyList(),
+                    hydrationEntries = emptyList(),
+                    nutritionEntries = emptyList(),
+                    focusSessions = emptyList(),
+                    financeTransactions = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                )
+            }
+        }
+
+        compose.onNodeWithTag("reports_section_life").performClick()
+        compose.onNodeWithTag("life_report_empty").assertIsDisplayed()
+        compose.onNodeWithText("هنوز داده‌ای برای گزارش زندگی ثبت نشده است.").assertIsDisplayed()
+
+        compose.onNodeWithTag("reports_section_wellness").performClick()
+        compose.onNodeWithTag("wellness_report_empty").assertIsDisplayed()
+        compose.onNodeWithText("هنوز داده‌ای برای گزارش سلامت و ورزش ثبت نشده است.").assertIsDisplayed()
+    }
+
+    @Test
+    fun archivedHabitHistoryAndActiveFocusSessionCountAsRecordedData() {
+        val now = System.currentTimeMillis()
+        val today = java.time.Instant.ofEpochMilli(now)
+            .atZone(java.time.ZoneId.of("Asia/Tehran"))
+            .toLocalDate()
+        compose.setContent {
+            TraderJournalTheme {
+                LifeAndFinanceReportsScreen(
+                    trades = emptyList(),
+                    sleepRecords = emptyList(),
+                    habits = listOf(Habit(id = "archived-habit", title = "مطالعه", isArchived = true)),
+                    habitLogs = listOf(HabitLog(
+                        habitId = "archived-habit",
+                        dateEpochDay = today.toEpochDay(),
+                        value = 1.0,
+                    )),
+                    workoutSessions = emptyList(),
+                    hydrationEntries = emptyList(),
+                    nutritionEntries = emptyList(),
+                    focusSessions = listOf(
+                        FocusSession(subject = "مطالعه", startedAtEpochMillis = now),
+                    ),
+                    financeTransactions = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                )
+            }
+        }
+
+        compose.onNodeWithTag("reports_section_life").performClick()
+        compose.onNodeWithText("ثبت‌های مثبت عادت در ۳۰ روز").assertIsDisplayed()
+        assertEquals(0, compose.onAllNodesWithTag("life_report_empty").fetchSemanticsNodes().size)
+
+        compose.onNodeWithTag("reports_section_wellness").performClick()
+        compose.onNodeWithText("جلسه‌های تمرکز").assertIsDisplayed()
+        assertEquals(0, compose.onAllNodesWithTag("wellness_report_empty").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun reportsRemainReadableInRtlAtLargeFontScale() {
+        var renderedDirection: LayoutDirection? = null
+        compose.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale = 1.8f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                TraderJournalTheme {
+                    renderedDirection = LocalLayoutDirection.current
+                    LifeAndFinanceReportsScreen(
+                        trades = emptyList(),
+                        sleepRecords = emptyList(),
+                        habits = emptyList(),
+                        habitLogs = emptyList(),
+                        workoutSessions = emptyList(),
+                        hydrationEntries = emptyList(),
+                        nutritionEntries = emptyList(),
+                        focusSessions = emptyList(),
+                        financeTransactions = emptyList(),
+                        timezoneId = "Asia/Tehran",
+                        isLoading = false,
+                    )
+                }
+            }
+        }
+
+        compose.onNodeWithText("گزارش‌ها").assertIsDisplayed()
+        compose.onNodeWithTag("reports_section_trading").assertIsDisplayed()
+        compose.onNodeWithTag("reports_section_finance").performClick()
+        compose.onNodeWithTag("finance_report_empty").assertIsDisplayed()
+        compose.runOnIdle { assertEquals(LayoutDirection.Rtl, renderedDirection) }
     }
 
     @Test
