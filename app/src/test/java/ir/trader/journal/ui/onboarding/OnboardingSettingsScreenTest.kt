@@ -42,7 +42,7 @@ class OnboardingSettingsScreenTest {
             }
         }
 
-        composeRule.onNodeWithText("به ژورنال تریدر خوش آمدید").fetchSemanticsNode()
+        composeRule.onNodeWithText("به دستیار زندگی و ترید خوش آمدید").fetchSemanticsNode()
         composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
@@ -163,6 +163,29 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithText("ساعت بیداری باید با قالب HH:mm وارد شود.").fetchSemanticsNode()
         composeRule.runOnIdle { assertFalse(completed?.hasCompletedOnboarding == true) }
+    }
+
+
+    @Test
+    fun settingsExposeAndSaveTypedRoutinePreferences() {
+        var saved: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true)) { saved = it }
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_wake_time").performScrollTo().performTextClearance()
+        composeRule.onNodeWithTag("settings_wake_time").performTextInput("06:30")
+        composeRule.onNodeWithTag("settings_sleep_time").performScrollTo().performTextClearance()
+        composeRule.onNodeWithTag("settings_sleep_time").performTextInput("23:30")
+        composeRule.onNodeWithTag("settings_training_day_1").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
+        composeRule.runOnIdle {
+            assertEquals("06:30", saved?.wakeTimeLocal)
+            assertEquals("23:30", saved?.sleepTimeLocal)
+            assertTrue((saved?.trainingDaysMask ?: 0) and 1 == 0)
+        }
     }
 
     @Test
