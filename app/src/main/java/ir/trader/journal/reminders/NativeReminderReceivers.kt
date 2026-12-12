@@ -43,18 +43,26 @@ object ReminderAlarmScheduler {
     suspend fun scheduleNext(context: Context, afterEpochMillis: Long = System.currentTimeMillis()) {
         val app = TraderAppContainer(context.applicationContext)
         val reminders = app.reminderRepository.observeReminders().first()
+        val snoozed = reminders.filter { reminder ->
+            reminder.isEnabled && reminder.snoozedUntilEpochMillis?.let { it > afterEpochMillis } == true
+        }
+        snoozed.forEach { reminder ->
+            scheduleSnoozeAt(context, reminder.id, checkNotNull(reminder.snoozedUntilEpochMillis))
+        }
         reminders.filter { reminder ->
             !reminder.isEnabled || reminder.snoozedUntilEpochMillis?.let { it > afterEpochMillis } != true
         }.forEach { reminder -> cancel(context, reminder.id) }
         val logs = app.reminderRepository.observeLogs().first()
         val zone = ZoneId.of(app.settings.settings.first().timezoneId)
-        val next = reminders.mapNotNull { reminder ->
-            val completedDates = logs.asSequence()
-                .filter { it.reminderId == reminder.id }
-                .map { it.dateEpochDay }
-                .toSet()
-            nextReminderOccurrence(reminder, afterEpochMillis, zone, completedDates)?.let { reminder to it }
-        }.minByOrNull { it.second }
+        val next = reminders.asSequence()
+            .filterNot { it in snoozed }
+            .mapNotNull { reminder ->
+                val completedDates = logs.asSequence()
+                    .filter { it.reminderId == reminder.id }
+                    .map { it.dateEpochDay }
+                    .toSet()
+                nextReminderOccurrence(reminder, afterEpochMillis, zone, completedDates)?.let { reminder to it }
+            }.minByOrNull { it.second }
 
         val manager = context.getSystemService(AlarmManager::class.java) ?: return
         val intent = Intent(context, NativeReminderReceiver::class.java).setAction(ACTION_FIRE)
@@ -89,11 +97,14 @@ object ReminderAlarmScheduler {
     }
 
     fun scheduleSnooze(context: Context, reminderId: String, minutes: Int) {
-        val at = System.currentTimeMillis() + minutes * 60_000L
+        scheduleSnoozeAt(context, reminderId, System.currentTimeMillis() + minutes * 60_000L)
+    }
+
+    fun scheduleSnoozeAt(context: Context, reminderId: String, atEpochMillis: Long) {
         val intent = Intent(context, NativeReminderReceiver::class.java)
             .setAction(ACTION_SNOOZE_FIRE)
             .putExtra(EXTRA_REMINDER_ID, reminderId)
-            .putExtra(EXTRA_SCHEDULED_AT, at)
+            .putExtra(EXTRA_SCHEDULED_AT, atEpochMillis)
         val pending = PendingIntent.getBroadcast(
             context,
             reminderId.hashCode(),
@@ -102,9 +113,9 @@ object ReminderAlarmScheduler {
         )
         val manager = context.getSystemService(AlarmManager::class.java) ?: return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && manager.canScheduleExactAlarms()) {
-            manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
+            manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atEpochMillis, pending)
         } else {
-            manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
+            manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atEpochMillis, pending)
         }
     }
 
@@ -240,13 +251,15 @@ class ReminderActionReceiver : BroadcastReceiver() {
                             it.id == reminderId && it.isEnabled
                         }
                         if (reminder != null) {
+                            val now = System.currentTimeMillis()
+                            val snoozeUntil = now + 10 * 60_000L
                             app.reminderRepository.saveReminder(
                                 reminder.copy(
-                                    snoozedUntilEpochMillis = System.currentTimeMillis() + 10 * 60_000L,
-                                    updatedAtEpochMillis = System.currentTimeMillis(),
+                                    snoozedUntilEpochMillis = snoozeUntil,
+                                    updatedAtEpochMillis = maxOf(now, reminder.updatedAtEpochMillis, reminder.createdAtEpochMillis),
                                 ),
                             )
-                            ReminderAlarmScheduler.scheduleSnooze(context, reminderId, 10)
+                            ReminderAlarmScheduler.scheduleSnoozeAt(context, reminderId, snoozeUntil)
                         }
                         NotificationManagerCompat.from(context).cancel(reminderId.hashCode())
                     }
