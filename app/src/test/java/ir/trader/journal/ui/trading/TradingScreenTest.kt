@@ -289,7 +289,7 @@ class TradingScreenTest {
 
         compose.onNodeWithTag("trade_review_review-accessibility").performScrollTo().performClick()
         compose.onNodeWithTag("trade_review_sheet").assertIsDisplayed()
-        compose.onNodeWithText("مرور معامله").assertIsDisplayed()
+        compose.onNodeWithText("ستاپ").assertIsDisplayed()
         compose.onNodeWithText("ذخیره مرور").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(trade.id, saved?.id) }
     }
