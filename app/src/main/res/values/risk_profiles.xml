@@ -6,8 +6,8 @@
     <string name="risk_profile_source_label">Source of limits (rulebook / personal plan)</string>
     <string name="risk_profile_currency_label">Loss currency (ISO code)</string>
     <string name="risk_profile_account_label">Journal account label (optional)</string>
-    <string name="risk_profile_daily_loss_label">Daily realized-loss limit</string>
-    <string name="risk_profile_weekly_loss_label">Weekly realized-loss limit (Saturday start)</string>
+    <string name="risk_profile_daily_drawdown_label">Daily realized drawdown limit</string>
+    <string name="risk_profile_weekly_drawdown_label">Weekly realized drawdown limit (Saturday start)</string>
     <string name="risk_profile_overall_drawdown_label">Overall realized P/L drawdown limit</string>
     <string name="risk_profile_max_trades_label">Maximum opened trades per local day</string>
     <string name="risk_profile_cooldown_label">Cooldown after a losing close (minutes)</string>
