@@ -376,3 +376,7 @@ Community/analysis sharing، billing/subscriptions، multi-broker connectors، o
 ## 12. Owner-only acceptance and release gates
 
 These actions require the owner's direct access and must never be reported as completed by CI: physical acceptance on Galaxy A53 (MT5 consent/revoke/restart, Health Connect, SAF, alarms/Doze/reboot, RTL/TalkBack/font scale and install/upgrade); repository rulesets, required-check and security configuration, repository description/topics/social preview, milestones, branch-ref deletion and archive execution, and Dependabot approvals; GitHub Release edits, production signing, Play Store submission and explicit Release Candidate approval. Device and release evidence remains separate from automated CI.
+
+## 12. Owner-only acceptance and release gates
+
+These actions require the owner's direct access and must never be reported as completed by CI: physical acceptance on Galaxy A53 (MT5 consent/revoke/restart, Health Connect, SAF, alarms/Doze/reboot, RTL/TalkBack/font scale and install/upgrade); repository rulesets, required-check and security configuration, repository description/topics/social preview, milestones, branch-ref deletion and archive execution, and Dependabot approvals; GitHub Release edits, production signing, Play Store submission and explicit Release Candidate approval. Device and release evidence remains separate from automated CI.
