@@ -257,16 +257,16 @@ fun AppNavigation(container: TraderAppContainer) {
                     existingStatuses = todayStatuses.orEmpty(),
                     existingReminders = reminders.orEmpty(),
                     today = today,
-                    onComplete = { completed, preview ->
-                        scope.launch {
-                            preview?.let {
-                                container.plannerRepository.applyGeneratedChanges(
-                                    it.taskIdsToDelete,
-                                    it.tasksToUpsert,
-                                )
-                            }
-                            container.settings.update { completed }
-                        }
+                    showWelcomeTour = true,
+                    showTemplateSelection = true,
+                    onApplyTemplate = { preview ->
+                        container.plannerRepository.applyGeneratedChanges(
+                            preview.taskIdsToDelete,
+                            preview.tasksToUpsert,
+                        )
+                    },
+                    onComplete = { completed ->
+                        scope.launch { container.settings.update { completed } }
                     },
                 )
             }
