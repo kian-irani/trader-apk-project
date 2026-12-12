@@ -38,6 +38,7 @@
     <string name="settings_group_all">All</string>
     <string name="settings_group_profile">Profile</string>
     <string name="settings_group_general">General</string>
+    <string name="settings_welcome_tour">Show welcome guide</string>
     <string name="settings_group_appearance">Appearance</string>
     <string name="settings_group_daily">Daily plan</string>
     <string name="settings_group_trading">Trading plan</string>
