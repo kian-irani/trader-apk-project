@@ -1,5 +1,7 @@
 package ir.trader.journal.ui.reports
 
+import ir.trader.journal.R
+
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
