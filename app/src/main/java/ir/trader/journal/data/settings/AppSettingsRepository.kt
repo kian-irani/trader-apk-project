@@ -26,6 +26,7 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
             preferences[wakeTimeKey] = updated.wakeTimeLocal
             preferences[sleepTimeKey] = updated.sleepTimeLocal
             preferences[trainingDaysKey] = updated.trainingDaysMask
+            preferences[selectedPlannerTemplateKey] = updated.selectedPlannerTemplateId
             preferences[tradingWindowsKey] = updated.tradingWindows.map { window ->
                 listOf(window.id, window.daysMask.toString(), window.startMinuteOfDay.toString(), window.durationMinutes.toString())
                     .joinToString("|")
@@ -49,6 +50,7 @@ private val wakeTimeKey = stringPreferencesKey("routine_wake_time")
 private val sleepTimeKey = stringPreferencesKey("routine_sleep_time")
 private val trainingDaysKey = intPreferencesKey("routine_training_days_mask")
 private val tradingWindowsKey = stringSetPreferencesKey("routine_trading_windows")
+private val selectedPlannerTemplateKey = stringPreferencesKey("selected_planner_template_id")
 private val timezoneKey = stringPreferencesKey("timezone_id")
 private val localeKey = stringPreferencesKey("locale_tag")
 private val unitsKey = stringPreferencesKey("units_system")
@@ -65,6 +67,7 @@ private fun Preferences.toAppSettings() = AppSettings(
     wakeTimeLocal = this[wakeTimeKey] ?: "07:30",
     sleepTimeLocal = this[sleepTimeKey] ?: "00:00",
     trainingDaysMask = this[trainingDaysKey] ?: 31,
+    selectedPlannerTemplateId = this[selectedPlannerTemplateKey] ?: "builtin:trading-day",
     tradingWindows = this[tradingWindowsKey].orEmpty().sorted().mapIndexed { index, encoded ->
         val parts = encoded.split('|')
         require(parts.size == 4) { "Stored trading window is malformed" }
