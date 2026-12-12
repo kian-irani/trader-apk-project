@@ -1,7 +1,7 @@
 ## Unreleased — M1/M2 manual risk and prop-firm guardrails
 
 - Add local user-authored risk profiles with required threshold-source labels, optional journal account labels and explicit ISO currency for monetary drawdown limits; persist in a separate Preferences DataStore.
-- Evaluate daily, Saturday-start weekly and overall peak-to-trough drawdown from recorded closed-trade P/L, plus opened-trades/day and loss cooldown; ambiguous accounts, incomplete records and mixed currencies fail closed to UNKNOWN.
+- Evaluate M1 daily/weekly net realized loss, opened-trades/day and loss cooldown, plus M2 daily and total peak-to-trough drawdown from recorded closed-trade P/L; ambiguous accounts, incomplete records and mixed currencies fail closed to UNKNOWN.
 - Add bilingual Settings editor and Today/Trading advisory banners. The profile store is not part of the encrypted app backup, disclosed in the UI; no inferred balance, network path, permission, or order action.
 
 ## Unreleased — L4/L6 local journal filters, search and export
