@@ -53,4 +53,9 @@
     <string name="settings_health_placeholder_title">Health data</string>
     <string name="settings_health_placeholder_detail">Health Connect is optional and read-only. No health permission is requested from this screen.</string>
     <string name="onboarding_template_apply_error">The selected plan could not be applied. Review the template and try again.</string>
+
+    <string name="settings_reset_preferences_title">Reset preferences</string>
+    <string name="settings_reset_preferences_detail">Restore app preferences and the selected planner template to defaults. Journal, planner history and backup files are not deleted.</string>
+    <string name="settings_reset_preferences_action">Reset preferences</string>
+    <string name="settings_reset_preferences_confirm">Are you sure? This changes preferences only; locally stored records remain untouched.</string>
 </resources>
