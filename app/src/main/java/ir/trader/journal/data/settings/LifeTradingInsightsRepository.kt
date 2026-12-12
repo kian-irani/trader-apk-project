@@ -120,6 +120,6 @@ class LifeTradingInsightsRepository(private val dataStore: DataStore<Preferences
     companion object {
         val DEFAULT_WEIGHTS = DisciplineWeights()
         const val MAX_WEEKLY_REVIEWS = 52
-        private const val MAX_REVIEW_SERIALIZED_CHARS = 4_000
+        private const val MAX_REVIEW_SERIALIZED_CHARS = 12_500
     }
 }
