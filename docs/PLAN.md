@@ -154,4 +154,4 @@
 - **Q-U:** پس از Release Candidate و approval کتبی؛ در این برنامه اجرایی نیستند.
 
 ## اقدام بعدی
-P1-B در وضعیت Blocked باقی می‌ماند؛ گروه اجرایی بعدی P3 است و سپس P2-B وابسته به پروفایل اجرا می‌شود.
+P1-B در وضعیت Blocked باقی می‌ماند؛ پایه typed profile از P3 ادغام شده و گروه اجرایی جاری P2-B routine-aware planner/reminder reconciliation است.
