@@ -46,6 +46,7 @@ object PlannerPlanGenerator {
         }
         val protectedIds = linkedSetOf<String>()
         val deletions = linkedSetOf<String>()
+        val replacements = linkedSetOf<String>()
         val upserts = linkedMapOf<String, PlannerTask>()
         val conflicts = mutableListOf<PlannerGenerationConflict>()
 
@@ -108,7 +109,10 @@ object PlannerPlanGenerator {
                     return@forEach
                 }
                 upserts[id] = candidate
-                if (sameId != null) deletions.remove(id)
+                if (sameId != null) {
+                    deletions.remove(id)
+                    replacements += id
+                }
             }
         }
 
@@ -124,6 +128,7 @@ object PlannerPlanGenerator {
             endDate = endDate,
             tasksToUpsert = upserts.values.toList(),
             taskIdsToDelete = deletions.toList(),
+            replacedTaskIds = replacements.toList(),
             protectedTaskIds = protectedIds.toList(),
             conflicts = conflicts,
         )
