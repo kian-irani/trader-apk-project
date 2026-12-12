@@ -27,7 +27,7 @@
 | قابلیت | وضعیت | توضیح |
 |---|---|---|
 | Today dashboard | Integrated; UX/device QA open | خلاصه روز، پیشرفت و اقدام بعدی |
-| Planner / weekly schedule | Partial; routine-aware scheduling open | قالب‌های versioned، generator قطعی، پیش‌نمایش قابل ویرایش، conflict report، apply اتمیک و بازتولید امن آیتم‌های آینده ادغام شده‌اند؛ محدودیت خواب/بیداری/روز تمرین/پنجره بازار، اثر reminder در Preview و reconcile پایدار با حفاظت ویرایش/snooze در P2-B در حال تحویل است |
+| Planner / weekly schedule | Complete | قالب‌های versioned، generator قطعی، wake/sleep/training/trading-window constraints، conflict report، preview اثر reminder، apply اتمیک، regeneration امن آینده و reconcile پایدار با حفاظت ویرایش/disable/snooze ادغام شده‌اند |
 | Calendar / events | Integrated; QA open | ناوبری تقویم و رویدادهای شخصی |
 | Checklist / daily status | Integrated; QA open | وضعیت روزانه و ثبت اقدام |
 | Routines / reminders | Integrated; device QA open | زمان‌بندی محلی، وضعیت‌ها و receiverهای reboot/timezone؛ اتصال قالب‌های روزانه به تولید خودکار برنامه Planned است |
@@ -117,7 +117,7 @@
 | MT5-04.1–04.6 | Initial/Current SL/TP، history، review، atomic apply، partial close | Planned | R و risk-at-entry از Initial values |
 | MT5-05.1–05.5 | Schema/backup impact، inbox UI، device/privacy QA | Planned / Needs-User for physical QA | Migration فقط در صورت نیاز |
 | PLAN-01.1–01.4 | ورودی‌ها، timezone/session، fixed commitments و provenance | Planned | Local-first؛ هیچ مقدار مالی حدس زده نشود |
-| PLAN-02.1–02.4 | کاتالوگ قالب‌ها و بلوک‌های قابل ویرایش | Partial | قالب‌های built-in و user-defined، versioning، ویرایش نام/فعالیت و حذف امن ادغام شدند؛ اتصال به routine در P2-B باز است |
+| PLAN-02.1–02.4 | کاتالوگ قالب‌ها و بلوک‌های قابل ویرایش | Complete | قالب‌های built-in و user-defined، versioning، ویرایش نام/فعالیت، routine constraints و حذف امن ادغام شدند |
 | PLAN-03.1–03.5 | Generator، constraints، conflict، preview و atomic apply | Complete | generator قطعی، routine constraints، conflict توضیح‌دار، preview اثر reminder و apply اتمیک؛ Cancel بدون side effect |
 | PLAN-04.1–04.4 | Safe regeneration، حفظ تاریخچه و diff preview | Partial | فقط generated future untouched همان template regenerate می‌شود؛ user edits و وضعیت‌های محافظت‌شده می‌مانند؛ نمایش کامل diff و reminder reconcile باز است |
 | PLAN-05.1–05.3 | DST، reminder identity و data preservation | Complete | stable one-time reminder IDs، reconcile اتمیک، حفاظت ویرایش/disable/snooze، DST gap/overlap و Backup v5 compatibility tests |
