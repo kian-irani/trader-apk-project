@@ -60,11 +60,14 @@ fun OnboardingScreen(
     initial: AppSettings,
     onComplete: (AppSettings) -> Unit,
     initialProfile: OnboardingProfile = OnboardingProfile(),
+    startAtProfile: Boolean = false,
     onProfileSaved: ((AppSettings, OnboardingProfile) -> Unit)? = null,
     onSaveProgress: ((OnboardingProfile) -> Unit)? = null,
     onSaveSettingsDraft: ((AppSettings) -> Unit)? = null,
 ) {
-    var step by remember(initialProfile) { mutableStateOf(initialProfile.lastCompletedStep.coerceIn(0, 4)) }
+    var step by remember(initialProfile, startAtProfile) {
+        mutableStateOf(if (startAtProfile) 1 else initialProfile.lastCompletedStep.coerceIn(0, 4))
+    }
     var profile by remember(initialProfile) { mutableStateOf(initialProfile) }
     var timezone by remember(initial) { mutableStateOf(initial.timezoneId) }
     var locale by remember(initial) { mutableStateOf(initial.localeTag) }
@@ -444,6 +447,7 @@ fun SettingsScreen(
     onResetUserData: (() -> Unit)? = null,
     onResetProfile: (() -> Unit)? = null,
     onResetPreferences: (() -> Unit)? = null,
+    onEditRoutine: (() -> Unit)? = null,
 ) {
     var searchQuery by remember(settings) { mutableStateOf("") }
     var timezone by remember(settings) { mutableStateOf(settings.timezoneId) }
@@ -520,8 +524,10 @@ fun SettingsScreen(
     val showMt5Consent = settingsSearchMatches(searchQuery, "mt5", "auto journal", "ژورنال خودکار", "رضایت اعلان", "ترید")
     val showPermissionCenter = settingsSearchMatches(searchQuery, "permissions", "permission", "access", "مجوز", "دسترسی", "آلارم", "اعلان")
     val showResets = settingsSearchMatches(searchQuery, "reset", "reset preferences", "بازنشانی", "پاک‌سازی داده")
+    val showRoutineSettings = settingsSearchMatches(searchQuery, "routine", "schedule", "روتین", "برنامه روزانه", "بیداری", "خواب", "تمرین", "پنجره معاملاتی")
     val hasSearchResults = showBackup || showTimezone || showLocale || showUnits || showTheme ||
-        showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter || showResets
+        showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent ||
+        showPermissionCenter || showResets || showRoutineSettings
 
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
@@ -681,6 +687,24 @@ fun SettingsScreen(
             }
         }
         if (showPermissionCenter) PermissionCenter()
+        if (showRoutineSettings && onEditRoutine != null) {
+            Card(modifier = Modifier.fillMaxWidth().testTag("settings_routine_section")) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                ) {
+                    Text("پروفایل و روتین", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "زمان بیداری و خواب، روزهای تمرین و پنجره‌های معاملاتی را ویرایش کنید.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    OutlinedButton(
+                        onClick = onEditRoutine,
+                        modifier = Modifier.fillMaxWidth().testTag("settings_edit_routine"),
+                    ) { Text("ویرایش پروفایل و روتین") }
+                }
+            }
+        }
         if (showResets) {
             Card(modifier = Modifier.fillMaxWidth().testTag("settings_reset_section")) {
                 Column(
