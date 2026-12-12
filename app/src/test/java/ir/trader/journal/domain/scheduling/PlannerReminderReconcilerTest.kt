@@ -31,6 +31,18 @@ class PlannerReminderReconcilerTest {
     }
 
     @Test
+    fun manualPlannerTasksNeverCreateGeneratedReminders() {
+        val manual = generatedTask("manual-task", LocalDate.of(2026, 12, 13)).copy(
+            generatedFromTemplateId = null,
+            generatedFingerprint = null,
+        )
+        val result = PlannerReminderReconciler.reconcile(emptyList(), listOf(manual), emptyList(), zone, now)
+
+        assertTrue(result.reminders.isEmpty())
+        assertEquals(0, result.createdCount)
+    }
+
+    @Test
     fun changedTaskUpdatesOnlyAnUntouchedGeneratedReminder() {
         val date = LocalDate.of(2026, 12, 13)
         val original = generatedTask("task-2", date, 9 * 60)
