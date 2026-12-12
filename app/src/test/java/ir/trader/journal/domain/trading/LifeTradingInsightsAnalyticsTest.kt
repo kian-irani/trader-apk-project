@@ -133,6 +133,42 @@ class LifeTradingInsightsAnalyticsTest {
     }
 
     @Test
+    fun untimedRealizedPnlWithoutAnExitPriceAlsoInvalidatesCorrelationHistory() {
+        val timed = trade(
+            "timed",
+            start.atTime(12, 0).atZone(zone).toInstant().toEpochMilli(),
+            25.0,
+            "Account A",
+            "USD",
+        )
+        val untimedPnl = timed.copy(
+            id = "untimed-pnl",
+            closedAtEpochMillis = null,
+            exitPrice = null,
+            profitLoss = -10.0,
+        )
+        val featureDate = start.atTime(20, 0).atZone(zone).toInstant().toEpochMilli()
+        val sleep = SleepRecord("sleep", featureDate - 7L * 60L * 60L * 1000L, featureDate)
+
+        val result = LifeTradingInsightsAnalytics.correlations(
+            listOf(timed, untimedPnl),
+            listOf(sleep),
+            emptyList(),
+            emptyList(),
+            emptyList(),
+            emptyList(),
+            zone,
+            start,
+            end,
+            minimumDays = 2,
+        ).single().results.single { it.feature == LifeTradingFeature.SLEEP_MINUTES }
+
+        assertEquals(0, result.matchedDays)
+        assertEquals(1, result.excludedUnscoredDays)
+        assertEquals(CorrelationAvailability.NO_MATCHED_DAYS, result.availability)
+    }
+
+    @Test
     fun correlationsCoverHabitFocusAndHydrationUsingOnlyRecordedCompletedEntries() {
         val habits = listOf(Habit(id = "walk", title = "Walk", targetValue = 2.0))
         val logs = (0..15).map { day ->
