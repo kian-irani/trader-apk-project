@@ -539,7 +539,7 @@ fun SettingsScreen(
     val showBackup = groupMatches("backup") && settingsSearchMatches(searchQuery, "backup", "restore", "پشتیبان‌گیری", "بازیابی اطلاعات")
     val showProfile = groupMatches("profile") && settingsSearchMatches(searchQuery, "profile", "name", "پروفایل", "نام نمایشی")
     val showRoutine = groupMatches("daily") && settingsSearchMatches(searchQuery, "routine", "wake", "sleep", "training", "روتین", "خواب", "بیداری", "تمرین")
-    val showTradingWindows = groupMatches("trading", "risk") && settingsSearchMatches(searchQuery, "trading window", "market session", "پنجره معاملاتی", "سشن بازار")
+    val showTradingWindows = groupMatches("trading") && settingsSearchMatches(searchQuery, "trading window", "market session", "پنجره معاملاتی", "سشن بازار")
     val showTimezone = groupMatches("general") && settingsSearchMatches(searchQuery, "timezone", "time zone", "منطقه زمانی", "زمان")
     val showLocale = groupMatches("general") && settingsSearchMatches(searchQuery, "language", "locale", "زبان")
     val showUnits = groupMatches("general") && settingsSearchMatches(searchQuery, "units", "measurement", "واحد اندازه‌گیری")
@@ -561,7 +561,8 @@ fun SettingsScreen(
     val showMt5Consent = groupMatches("mt5") && settingsSearchMatches(searchQuery, "mt5", "auto journal", "ژورنال خودکار", "رضایت اعلان", "ترید")
     val showPermissionCenter = groupMatches("privacy", "reminders", "mt5") && settingsSearchMatches(searchQuery, "permissions", "permission", "access", "مجوز", "دسترسی", "آلارم", "اعلان")
     val hasSearchResults = showBackup || showProfile || showRoutine || showTradingWindows || showTimezone || showLocale || showUnits || showTheme ||
-        showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter
+        showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter ||
+        selectedGroup in setOf("risk", "health")
 
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
@@ -601,6 +602,21 @@ fun SettingsScreen(
                     Text("نتیجه‌ای پیدا نشد", style = MaterialTheme.typography.titleMedium)
                     Text(
                         "واژه دیگری را امتحان کنید؛ جست‌وجو در این صفحه فقط گزینه‌ها را فیلتر می‌کند و تنظیمات را تغییر نمی‌دهد.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+        if (selectedGroup == "risk" || selectedGroup == "health") {
+            val riskGroup = selectedGroup == "risk"
+            Card(modifier = Modifier.fillMaxWidth().testTag("settings_group_placeholder")) {
+                Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                    Text(
+                        stringResource(if (riskGroup) R.string.settings_risk_placeholder_title else R.string.settings_health_placeholder_title),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(
+                        stringResource(if (riskGroup) R.string.settings_risk_placeholder_detail else R.string.settings_health_placeholder_detail),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
