@@ -3,10 +3,16 @@ package ir.trader.journal.domain.trading
 import java.util.Locale
 import java.util.Currency
 
-enum class Mt5EventKind { ORDER, DEAL }
+enum class Mt5EventKind { ORDER, DEAL, POSITION_MODIFIED }
 enum class Mt5TradeSide { BUY, SELL }
 enum class Mt5OrderOperation { ADDED, MODIFIED, CANCELED, EXPIRED, UNKNOWN }
 enum class Mt5OrderType { MARKET, LIMIT, STOP, STOP_LIMIT, UNKNOWN }
+
+sealed interface Mt5LevelChange {
+    data object Unspecified : Mt5LevelChange
+    data object Removed : Mt5LevelChange
+    data class Set(val price: Double) : Mt5LevelChange
+}
 
 /**
  * Conservative projection of a recognized MT5 trade notification.
@@ -44,6 +50,11 @@ data class Mt5NotificationEvent(
     val dealTicket: String? = null,
     /** Explicit `based on order #...` relationship; never inferred from symbol or time. */
     val relatedOrderTicket: String? = null,
+    val positionTicket: String? = null,
+    val previousStopLoss: Mt5LevelChange = Mt5LevelChange.Unspecified,
+    val updatedStopLoss: Mt5LevelChange = Mt5LevelChange.Unspecified,
+    val previousTakeProfit: Mt5LevelChange = Mt5LevelChange.Unspecified,
+    val updatedTakeProfit: Mt5LevelChange = Mt5LevelChange.Unspecified,
 )
 
 object Mt5NotificationParser {
@@ -51,6 +62,11 @@ object Mt5NotificationParser {
         """^\s*'(?<account>\d+)'\s*:\s*(?:(?<operation>[A-Za-z]+)\s+)?(?<kind>order|deal)\s*#(?<ticket>\d+)\s+(?<side>buy|sell)\s+(?:(?<orderType>stop limit|limit|stop)\s+)?(?<volume>\d+(?:\.\d+)?)\s+(?<symbol>[A-Za-z0-9._-]{1,16})\s+at\s+(?<price>market|\d+(?:\.\d+)?)(?=$|\s+(?!\d))(?<tail>.*)$""",
         RegexOption.IGNORE_CASE,
     )
+    private val positionModifiedHeader = Regex(
+        """^\s*'(?<account>\d+)'\s*:\s*POSITION\s+(?:(?:#(?<ticket>\d+))\s+)?(?<side>BUY|SELL)\s+(?<volume>\d+(?:\.\d+)?)\s+(?<symbol>[A-Z0-9._-]{1,16})\s+MODIFIED:\s*(?<before>.*?)\s*->\s*(?<after>.*?)\s*$""",
+        RegexOption.IGNORE_CASE,
+    )
+    private val positionLevelField = Regex("""(?:^|[,\s]+)(SL|TP):\s*(\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
     private val sl = Regex("""(?:^|\s)sl:\s*(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
     private val tp = Regex("""(?:^|\s)tp:\s*(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE)
     private val profit = Regex("""(?:^|\s)profit:\s*(-?(?:\d{1,3}(?:[ ,]\d{3})+|\d+)(?:\.\d+)?)(?:\s+([A-Za-z]{3,4})(?![A-Za-z]))?""", RegexOption.IGNORE_CASE)
@@ -62,6 +78,7 @@ object Mt5NotificationParser {
     fun parse(text: String, postedAtEpochMillis: Long): Mt5NotificationEvent? {
         if (postedAtEpochMillis <= 0L) return null
         val normalized = Mt5NotificationNormalizer.normalize(text) ?: return null
+        parsePositionModified(normalized, postedAtEpochMillis)?.let { return it }
         val match = header.matchEntire(normalized) ?: return null
         val values = match.groups
         val eventKind = when (values["kind"]?.value?.lowercase(Locale.ROOT)) {
@@ -175,6 +192,84 @@ object Mt5NotificationParser {
             dealTicket = values["ticket"]?.value.takeIf { eventKind == Mt5EventKind.DEAL },
             relatedOrderTicket = relatedOrderMatches.singleOrNull()?.groupValues?.get(1),
         )
+    }
+
+    private data class PositionLevels(
+        val stopLoss: Mt5LevelChange,
+        val takeProfit: Mt5LevelChange,
+    )
+
+    private fun parsePositionModified(
+        normalized: String,
+        postedAtEpochMillis: Long,
+    ): Mt5NotificationEvent? {
+        val match = positionModifiedHeader.matchEntire(normalized) ?: return null
+        val groups = match.groups
+        val previous = parsePositionLevels(groups["before"]?.value.orEmpty()) ?: return null
+        val updated = parsePositionLevels(groups["after"]?.value.orEmpty()) ?: return null
+        if (
+            previous.stopLoss === Mt5LevelChange.Unspecified &&
+            previous.takeProfit === Mt5LevelChange.Unspecified &&
+            updated.stopLoss === Mt5LevelChange.Unspecified &&
+            updated.takeProfit === Mt5LevelChange.Unspecified
+        ) return null
+
+        val volume = groups["volume"]?.value?.toDoubleOrNull() ?: return null
+        if (!volume.isFinite() || volume <= 0.0) return null
+        val side = when (groups["side"]?.value?.uppercase(Locale.ROOT)) {
+            "BUY" -> Mt5TradeSide.BUY
+            "SELL" -> Mt5TradeSide.SELL
+            else -> return null
+        }
+        val ticket = groups["ticket"]?.value
+        return Mt5NotificationEvent(
+            accountTicket = groups["account"]?.value ?: return null,
+            eventKind = Mt5EventKind.POSITION_MODIFIED,
+            referenceTicket = ticket.orEmpty(),
+            side = side,
+            volume = volume,
+            symbol = groups["symbol"]?.value?.uppercase(Locale.ROOT) ?: return null,
+            price = null,
+            stopLoss = null,
+            takeProfit = null,
+            profit = null,
+            profitCurrency = null,
+            postedAtEpochMillis = postedAtEpochMillis,
+            positionTicket = ticket,
+            previousStopLoss = previous.stopLoss,
+            updatedStopLoss = updated.stopLoss,
+            previousTakeProfit = previous.takeProfit,
+            updatedTakeProfit = updated.takeProfit,
+        )
+    }
+
+    private fun parsePositionLevels(segment: String): PositionLevels? {
+        var cursor = 0
+        var stopLoss: Mt5LevelChange = Mt5LevelChange.Unspecified
+        var takeProfit: Mt5LevelChange = Mt5LevelChange.Unspecified
+        for (match in positionLevelField.findAll(segment)) {
+            val separator = segment.substring(cursor, match.range.first)
+            if (separator.any { !it.isWhitespace() && it != ',' }) return null
+            val name = match.groupValues[1].uppercase(Locale.ROOT)
+            val value = match.groupValues[2].toDoubleOrNull() ?: return null
+            if (!value.isFinite() || value < 0.0) return null
+            val change = if (value == 0.0) Mt5LevelChange.Removed else Mt5LevelChange.Set(value)
+            when (name) {
+                "SL" -> {
+                    if (stopLoss !== Mt5LevelChange.Unspecified) return null
+                    stopLoss = change
+                }
+                "TP" -> {
+                    if (takeProfit !== Mt5LevelChange.Unspecified) return null
+                    takeProfit = change
+                }
+                else -> return null
+            }
+            cursor = match.range.last + 1
+        }
+        val trailing = segment.substring(cursor)
+        if (trailing.any { !it.isWhitespace() && it != ',' }) return null
+        return PositionLevels(stopLoss, takeProfit)
     }
 
     private data class OptionalField(val valid: Boolean, val value: Double?)

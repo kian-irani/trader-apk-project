@@ -448,4 +448,88 @@ class Mt5NotificationParserTest {
             ),
         )
     }
+
+    @Test
+    fun parsesPositionModifiedWithSeparateBeforeAndAfterStopAndTargetValues() {
+        val event = Mt5NotificationParser.parse(
+            "'91616169': position sell 0.02 BTCUSD modified: sl: 43877.70, tp: 40822.16 -> sl: 43560.57, tp: 42673.48",
+            1_800_000_000_000L,
+        )!!
+
+        assertEquals(Mt5EventKind.POSITION_MODIFIED, event.eventKind)
+        assertEquals("91616169", event.accountTicket)
+        assertEquals(Mt5TradeSide.SELL, event.side)
+        assertEquals(0.02, event.volume, 0.000001)
+        assertEquals("BTCUSD", event.symbol)
+        assertEquals("", event.referenceTicket)
+        assertNull(event.positionTicket)
+        assertNull(event.price)
+        assertEquals(Mt5LevelChange.Set(43877.70), event.previousStopLoss)
+        assertEquals(Mt5LevelChange.Set(43560.57), event.updatedStopLoss)
+        assertEquals(Mt5LevelChange.Set(40822.16), event.previousTakeProfit)
+        assertEquals(Mt5LevelChange.Set(42673.48), event.updatedTakeProfit)
+    }
+
+    @Test
+    fun parsesSingleLevelChangesAndLeavesOmittedLevelsUnspecified() {
+        val event = Mt5NotificationParser.parse(
+            "'91616169': position sell 0.02 BTCUSD modified: sl: 43877.70 -> sl: 43560.57",
+            1_800_000_000_000L,
+        )!!
+
+        assertEquals(Mt5LevelChange.Set(43877.70), event.previousStopLoss)
+        assertEquals(Mt5LevelChange.Set(43560.57), event.updatedStopLoss)
+        assertEquals(Mt5LevelChange.Unspecified, event.previousTakeProfit)
+        assertEquals(Mt5LevelChange.Unspecified, event.updatedTakeProfit)
+    }
+
+    @Test
+    fun treatsExplicitZeroAsRemovalWithoutConfusingMissingFieldsWithRemoval() {
+        val event = Mt5NotificationParser.parse(
+            "'91616169': position buy 0.02 BTCUSD modified: sl: 43560.57, tp: 42673.48 -> sl: 0, tp: 42673.48",
+            1_800_000_000_000L,
+        )!!
+
+        assertEquals(Mt5LevelChange.Set(43560.57), event.previousStopLoss)
+        assertEquals(Mt5LevelChange.Removed, event.updatedStopLoss)
+        assertEquals(Mt5LevelChange.Set(42673.48), event.previousTakeProfit)
+        assertEquals(Mt5LevelChange.Set(42673.48), event.updatedTakeProfit)
+    }
+
+    @Test
+    fun acceptsExplicitPositionTicketOnlyWhenPresentInTheNotification() {
+        val event = Mt5NotificationParser.parse(
+            "'91616169': position #000000000000000000123 buy 0.02 BTCUSD modified: sl: 0 -> tp: 42673.48",
+            1_800_000_000_000L,
+        )!!
+
+        assertEquals("000000000000000000123", event.positionTicket)
+        assertEquals(event.positionTicket, event.referenceTicket)
+    }
+
+    @Test
+    fun rejectsMalformedAmbiguousOrTicketlessPositionUpdatesWithoutLevelChanges() {
+        val base = "'91616169': position sell 0.02 BTCUSD modified:"
+        listOf(
+            "$base sl: 1 -> sl: 2 -> tp: 3",
+            "$base sl: unknown -> sl: 2",
+            "$base sl: -1 -> sl: 2",
+            "$base sl: 1, sl: 2 -> sl: 3",
+            "$base sl: 1, trailing -> sl: 2",
+            "$base ->",
+        ).forEachIndexed { index, message ->
+            assertNull(Mt5NotificationParser.parse(message, 1_800_000_000_000L + index))
+        }
+    }
+
+    @Test
+    fun rejectsGroupedPositionNotificationsInsteadOfParsingOnlyTheFirst() {
+        val grouped = listOf(
+            "'91616169': position sell 0.02 BTCUSD modified: sl: 1, tp: 2 -> sl: 3, tp: 2",
+            "'91616169': position sell 0.02 BTCUSD modified: sl: 3, tp: 2 -> sl: 4, tp: 2",
+        ).joinToString("\n")
+
+        assertNull(Mt5NotificationParser.parse(grouped, 1_800_000_000_000L))
+    }
+
 }
