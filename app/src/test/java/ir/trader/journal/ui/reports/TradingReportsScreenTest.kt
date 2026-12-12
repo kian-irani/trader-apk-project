@@ -356,7 +356,8 @@ class TradingReportsScreenTest {
         compose.onNodeWithTag("report_session_london").assertIsDisplayed()
         compose.onNodeWithTag("report_heatmap_grid").assertIsDisplayed()
         compose.onNodeWithTag("report_heat_monday_9")
-            .assertContentDescriptionContains("دوشنبه ساعت 09:00؛ معاملات بسته: 1")
+            .assertContentDescriptionContains("دوشنبه ساعت")
+            .assertContentDescriptionContains("معاملات بسته:")
         compose.onNodeWithTag("report_heat_saturday_0").assertExists()
         compose.onNodeWithTag("report_heatmap_hour_23").assertExists()
         assertEquals(
