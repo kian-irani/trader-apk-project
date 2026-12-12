@@ -12,6 +12,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsNotEnabled
 import ir.trader.journal.domain.model.FullAppBackupRestorePreview
 import ir.trader.journal.domain.model.FullAppBackupRestoreResult
@@ -56,6 +57,7 @@ class FullAppBackupScreenTest {
         compose.onNodeWithTag("backup_export_passphrase_confirm").performTextInput("different-pass-12")
         compose.onNodeWithTag("backup_create_button").performClick()
         compose.onNodeWithTag("backup_error_state").assertIsDisplayed()
+        compose.onNodeWithTag("backup_error_state").assertContentDescriptionEquals("تکرار گذرواژه با گذرواژه اصلی یکسان نیست.")
     }
 
     @Test
@@ -96,7 +98,6 @@ class FullAppBackupScreenTest {
         }
         compose.onNodeWithTag("backup_busy_state").assertIsDisplayed()
         compose.onNodeWithTag("backup_create_button").assertIsNotEnabled()
-        gate.complete("unused")
     }
 
     @Test
