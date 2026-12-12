@@ -125,8 +125,8 @@ private fun RiskRuleStatusRow(
     index: Int,
 ) {
     val ruleLabel = when (evaluation.rule) {
-        is TradeRiskRule.DailyLossLimit -> R.string.risk_rule_daily
-        is TradeRiskRule.WeeklyLossLimit -> R.string.risk_rule_weekly
+        is TradeRiskRule.DailyDrawdownLimit -> R.string.risk_rule_daily
+        is TradeRiskRule.WeeklyDrawdownLimit -> R.string.risk_rule_weekly
         is TradeRiskRule.OverallDrawdownLimit -> R.string.risk_rule_overall
         is TradeRiskRule.MaxTradesPerDay -> R.string.risk_rule_max_trades
         is TradeRiskRule.CooldownAfterLoss -> R.string.risk_rule_cooldown
@@ -172,9 +172,9 @@ private fun formatRiskMeasurement(evaluation: RuleEvaluation): String {
     val observed = evaluation.observed?.let(::displayRiskNumber) ?: "—"
     val limit = displayRiskNumber(evaluation.limit)
     return when (val rule = evaluation.rule) {
-        is TradeRiskRule.DailyLossLimit ->
+        is TradeRiskRule.DailyDrawdownLimit ->
             stringResource(R.string.risk_rule_measurement, stringResource(R.string.risk_value_amount, observed, rule.currencyCode), stringResource(R.string.risk_value_amount, limit, rule.currencyCode))
-        is TradeRiskRule.WeeklyLossLimit ->
+        is TradeRiskRule.WeeklyDrawdownLimit ->
             stringResource(R.string.risk_rule_measurement, stringResource(R.string.risk_value_amount, observed, rule.currencyCode), stringResource(R.string.risk_value_amount, limit, rule.currencyCode))
         is TradeRiskRule.OverallDrawdownLimit ->
             stringResource(R.string.risk_rule_measurement, stringResource(R.string.risk_value_amount, observed, rule.currencyCode), stringResource(R.string.risk_value_amount, limit, rule.currencyCode))
