@@ -50,7 +50,7 @@
 | Risk / R metrics | Integrated; correctness QA open | محاسبات R و اعتبارسنجی جهت SL/TP؛ position sizing پولی غیرفعال |
 | Advisory trade rules | Domain core integrated; settings/banner wiring open | daily loss، max trades/day و cooldown فقط با thresholdهای user-defined؛ UNKNOWN در نبود P/L/currency؛ هشدار محلی و غیرمسدودکننده؛ weekly rule هنوز open |
 | Account / P&L currency | Integrated | alias محلی و nullable ISO-4217؛ داده قدیمی نامشخص باقی می‌ماند؛ گروه‌بندی گزارش جداگانه |
-| Trading reports | Integrated; K3 Fast Gate passed | برد/باخت، expectancy/PF، drawdown مطلق P/L و R، loss streak، تعداد R معتبر، هشدار ۱–۲۹، breakdown نماد/روز هفته و بازه تقویمی محلی/DST؛ جداسازی حساب/ارز حفظ می‌شود |
+| Trading reports | Integrated; K3 + L3 statistics v2 | expectancy/PF، drawdown مطلق P/L و R، loss streak و R معتبر؛ breakdown نماد/سشن/روز؛ heatmap کامل ۷×۲۴ بر پایه زمان بسته‌شدن و timezone انتخابی، خانه‌های خالی صریح و هشدار نمونه کم برای هر سلول/سشن؛ ارزهای مخلوط تجمیع نمی‌شوند |
 | Market session clocks | Integrated; local-only | ساعت‌های محلی London/New York/Tokyo با IANA/DST، ساعت تهران و broker offset ذخیره‌شده؛ ساعت کاری تقریبی و غیررسمی؛ بدون network یا market data |
 | Native MT5 NotificationListener | Implemented; physical lifecycle QA open | Android Notification Access + رضایت داخل برنامه؛ هر دو Gate لازم‌اند |
 | MT5 package filter | Implemented; real-device format QA open | فیلتر منبع MetaTrader و دفاع در مرز callback |
@@ -85,7 +85,7 @@
 |---|---|---|
 | WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Partial | WORKFLOW-02 و archive گزارش‌های REPO-01 ادغام شده‌اند؛ cleanup policy/tests پیاده‌سازی شده و حذف قدیمی refها Needs-User است؛ DOC-03 docs-sync drift closure هنوز باز است |
 | K — Quality closure | Partial | schema/docs-sync، گزارش‌های دقیق و backup resilience پیاده شده‌اند؛ K6 تقویم Jalali و ارقام فارسی در Native ادغام شده؛ K2 فقط Heavy release suite و K5 مالک‌محور است |
-| L — Professional journal | Partial | L1 Playbook و L2 Psychology در Room v10 / Backup v7 ادغام شده‌اند؛ L3 statistics v2 و L4/L6 filters, export and local search بازند؛ checklist فقط هشدار می‌دهد و ذخیره معامله را مسدود نمی‌کند |
+| L — Professional journal | Partial | L1/L2 در Room v10 / Backup v7 و L3 statistics v2 ادغام شده‌اند؛ L4/L6 filters, export and local search بازند؛ checklist فقط هشدار می‌دهد و ذخیره معامله را مسدود نمی‌کند |
 | M — Risk / Prop-firm | Planned | هشدارهای محلی، پروفایل دستی، sizing فقط با metadata معتبر و multi-account local |
 | N — Life-trading insights | Planned | correlation شفاف، readiness score و weekly review؛ Health Connect اضافی Needs-Owner |
 | O — Daily UX/security | Planned | biometric/PIN lock، widgets/Tile، session clocks، adaptive UI، scheduled local backup و contextual reminders؛ encryption-at-rest فقط ADR/Owner |
