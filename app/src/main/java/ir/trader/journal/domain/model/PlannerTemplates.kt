@@ -1,5 +1,6 @@
 package ir.trader.journal.domain.model
 
+import java.time.LocalDate
 import java.util.UUID
 
 /** Monday is bit 0 and Sunday is bit 6, matching PlannerTask.repeatDaysMask. */
