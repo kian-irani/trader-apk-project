@@ -99,9 +99,12 @@ private fun SessionRow(status: SessionStatus) {
     )
     val stateLabel = stringResource(if (status.isOpen) R.string.session_open else R.string.session_closed)
     val time = status.localNow.format(sessionTimeFormat)
-    val countdown = status.untilNextChange?.let(::formatDuration)
-    val next = countdown?.let {
-        stringResource(if (status.isOpen) R.string.session_closes_in else R.string.session_opens_in, it)
+    val countdown = status.untilNextChange
+    val next = if (countdown == null) {
+        null
+    } else {
+        val message = if (status.isOpen) R.string.session_closes_in else R.string.session_opens_in
+        stringResource(message, formatDuration(countdown))
     }
     Row(
         Modifier.fillMaxWidth()
@@ -114,8 +117,8 @@ private fun SessionRow(status: SessionStatus) {
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xxs)) {
             Text(name)
-            next?.let {
-                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (next != null) {
+                Text(next, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm), verticalAlignment = Alignment.CenterVertically) {
