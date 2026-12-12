@@ -58,4 +58,5 @@
     <string name="settings_reset_preferences_detail">تنظیمات برنامه و قالب انتخاب‌شده به پیش‌فرض برمی‌گردند. ژورنال، تاریخچه برنامه و فایل‌های پشتیبان حذف نمی‌شوند.</string>
     <string name="settings_reset_preferences_action">بازنشانی تنظیمات</string>
     <string name="settings_reset_preferences_confirm">مطمئن هستید؟ فقط تنظیمات تغییر می‌کنند و سوابق محلی دست‌نخورده می‌مانند.</string>
+    <string name="cancel">انصراف</string>
 </resources>
