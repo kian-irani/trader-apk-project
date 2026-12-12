@@ -177,7 +177,7 @@ class NativeReminderReceiver : BroadcastReceiver() {
                 val alreadyHandled = app.reminderRepository.observeLogs().first().any {
                     it.reminderId == reminderId && it.dateEpochDay == date
                 }
-                val activeReminder = if (
+                var activeReminder = if (
                     intent.action == ReminderAlarmScheduler.ACTION_SNOOZE_FIRE &&
                     reminder.snoozedUntilEpochMillis != null
                 ) {
@@ -194,6 +194,8 @@ class NativeReminderReceiver : BroadcastReceiver() {
                         today.plusDays(31).toEpochDay(),
                     )
                     app.reminderRepository.reconcilePlannerReminders(tasks, statuses, zone)
+                    activeReminder = app.reminderRepository.observeReminders().first()
+                        .firstOrNull { it.id == reminderId && it.isEnabled } ?: activeReminder
                 }
                 if (!alreadyHandled) ReminderAlarmScheduler.showNotification(context, activeReminder)
                 if (intent.action == ReminderAlarmScheduler.ACTION_FIRE ||
