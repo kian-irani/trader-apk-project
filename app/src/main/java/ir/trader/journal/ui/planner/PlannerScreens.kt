@@ -276,7 +276,7 @@ fun PlannerScreen(
         if (isLoading) {
             TraderLoadingState("در حال بارگذاری برنامه…", testTag = "planner_loading")
         } else if (dayTasks.isEmpty()) {
-            Text("برای این روز فعالیتی وجود ندارد. اولین فعالیت را اضافه کنید.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TraderEmptyState("برای این روز فعالیتی وجود ندارد.", "اولین فعالیت را اضافه کنید تا برنامه این روز شکل بگیرد.", Modifier.testTag("planner_empty_state"))
         } else {
             dayTasks.forEach { task ->
                 val status = statuses.firstOrNull { it.taskId == task.id && it.dateEpochDay == selectedDate.toEpochDay() }
@@ -692,7 +692,7 @@ fun ChecklistScreen(
         if (isLoading) {
             TraderLoadingState("در حال بارگذاری چک‌لیست…", testTag = "checklist_loading")
         } else if (dayTasks.isEmpty()) {
-            Text("چک‌لیست این روز خالی است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TraderEmptyState("چک‌لیست این روز خالی است.", "فعالیت‌های روز را از برنامه‌ریز اضافه کنید؛ هیچ موردی به‌صورت خودکار تکمیل نمی‌شود.", Modifier.testTag("checklist_empty_state"))
         } else {
             dayTasks.forEach { task ->
                 val status = statuses.firstOrNull { it.taskId == task.id && it.dateEpochDay == selectedDate.toEpochDay() }
