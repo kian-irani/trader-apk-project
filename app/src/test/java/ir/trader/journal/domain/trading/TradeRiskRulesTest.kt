@@ -207,6 +207,14 @@ class TradeRiskRulesTest {
                 trade("account-b", 1.0, alias = "B"),
             ).status,
         )
+        assertEquals(
+            RuleStatus.UNKNOWN,
+            one(
+                TradeRiskRule.DailyDrawdownLimit(100.0, "USD", "A"),
+                trade("account-a", -10.0, alias = "A"),
+                trade("unassigned", -20.0, alias = null),
+            ).status,
+        )
     }
 
     @Test
