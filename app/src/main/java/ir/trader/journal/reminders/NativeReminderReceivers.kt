@@ -186,6 +186,15 @@ class NativeReminderReceiver : BroadcastReceiver() {
                         updatedAtEpochMillis = maxOf(System.currentTimeMillis(), reminder.updatedAtEpochMillis, reminder.createdAtEpochMillis),
                     ).also { app.reminderRepository.saveReminder(it) }
                 } else reminder
+                if (intent.action == ReminderAlarmScheduler.ACTION_SNOOZE_FIRE) {
+                    val today = Instant.now().atZone(zone).toLocalDate()
+                    val tasks = app.plannerRepository.observeTasks().first()
+                    val statuses = app.plannerRepository.getStatusesBetween(
+                        today.toEpochDay(),
+                        today.plusDays(31).toEpochDay(),
+                    )
+                    app.reminderRepository.reconcilePlannerReminders(tasks, statuses, zone)
+                }
                 if (!alreadyHandled) ReminderAlarmScheduler.showNotification(context, activeReminder)
                 if (intent.action == ReminderAlarmScheduler.ACTION_FIRE ||
                     intent.action == ReminderAlarmScheduler.ACTION_SNOOZE_FIRE
