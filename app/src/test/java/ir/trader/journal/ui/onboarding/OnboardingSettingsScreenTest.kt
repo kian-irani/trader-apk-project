@@ -189,6 +189,21 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun PersianTrainingWeekdayChipsUseMondayFirstStorageMask() {
+        var saved: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme { OnboardingScreen(initial = AppSettings()) { saved = it } }
+        }
+
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_training_day_32").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+
+        composeRule.runOnIdle { assertEquals(63, saved?.trainingDaysMask) }
+    }
+
+    @Test
     fun settingsCanConfigureAnOvernightTradingWindow() {
         var saved: AppSettings? = null
         composeRule.setContent {
