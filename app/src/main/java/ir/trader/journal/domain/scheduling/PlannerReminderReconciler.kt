@@ -89,7 +89,8 @@ object PlannerReminderReconciler {
             } else {
                 val refreshed = proposed.copy(
                     createdAtEpochMillis = current.createdAtEpochMillis,
-                    updatedAtEpochMillis = if (sameContent(current, proposed)) current.updatedAtEpochMillis else nowEpochMillis,
+                    updatedAtEpochMillis = if (sameContent(current, proposed)) current.updatedAtEpochMillis
+                    else maxOf(nowEpochMillis, current.updatedAtEpochMillis, current.createdAtEpochMillis),
                 ).let { it.copy(generatedContentFingerprint = contentFingerprint(it)) }
                 output[id] = refreshed
                 if (!sameContent(current, refreshed)) updated++
