@@ -141,11 +141,12 @@ private fun RiskRuleStatusRow(
                 stringResource(statusLabel),
                 style = MaterialTheme.typography.labelSmall,
                 color = statusColor,
+                modifier = Modifier.testTag("trade_risk_status_${profileId}_$index"),
             )
         }
         Text(
             formatRiskMeasurement(evaluation),
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).testTag("trade_risk_measurement_${profileId}_$index"),
             style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
             color = statusColor,
         )
