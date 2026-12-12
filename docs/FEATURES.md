@@ -75,7 +75,7 @@
 | Security guardrails | Partial | consent/privacy guards پایه؛ ممیزی جامع باقی است |
 | RTL / large-font tests | Partial | علاوه بر Today/Planner/Trading، Compose regressions با RTL و fontScale 1.8 برای Personal، Wellness، Reports، Backup و Welcome/Onboarding افزوده شده‌اند؛ پوشش همه screenها در Heavy suite، TalkBack واقعی و Device QA همچنان باز است |
 | TalkBack / device performance | Planned / QA open | تست واقعی روی گوشی لازم است |
-| Native Preview publisher | In review | PR #179؛ انتشار Preview کامل هنوز Gate دارد |
+| Native Preview publisher | In review | انتشار Preview کامل هنوز Gate کیفیت و تأیید انتشار را لازم دارد |
 | Production-signed release | Not released | نیازمند workflow مجزا و Secretهای امن |
 
 
