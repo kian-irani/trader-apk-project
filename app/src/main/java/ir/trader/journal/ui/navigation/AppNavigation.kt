@@ -438,6 +438,8 @@ fun AppNavigation(container: TraderAppContainer) {
                     } },
                     onClearReviewedHistory = { scope.launch { container.mt5NotificationInboxRepository.clearReviewedHistory() } },
                     onDismissMt5CaptureWarning = { scope.launch { container.mt5CaptureStatusRepository.clearWarning() } },
+                    showSessionClock = true,
+                    brokerUtcOffsetHours = settings.brokerUtcOffsetHours,
                 )
             }
             composable(AppDestination.REPORTS.route) {

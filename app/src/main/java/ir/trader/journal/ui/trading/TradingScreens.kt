@@ -49,6 +49,9 @@ import ir.trader.journal.domain.trading.TradeChecklist
 import ir.trader.journal.domain.trading.TradeNotesCodec
 import ir.trader.journal.domain.trading.TradeRiskCalculator
 import ir.trader.journal.domain.trading.TradeAnalytics
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.delay
+import java.time.Instant
 import java.util.Currency
 import java.util.Locale
 
@@ -87,6 +90,8 @@ fun TradingScreen(
     onClearReviewedHistory: () -> Unit = {},
     mt5CaptureWarning: Mt5CaptureWarning? = null,
     onDismissMt5CaptureWarning: () -> Unit = {},
+    showSessionClock: Boolean = false,
+    brokerUtcOffsetHours: Int? = null,
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
     var showEditor by remember { mutableStateOf(false) }
@@ -103,6 +108,18 @@ fun TradingScreen(
             title = "برنامه‌ریزی و ژورنال معاملات",
             subtitle = "ثبت دستی و محلی؛ هیچ سفارش یا پوزیشنی از این صفحه ارسال یا تغییر داده نمی‌شود.",
         )
+        if (showSessionClock) {
+            val sessionNow by produceState(initialValue = Instant.now()) {
+                while (true) {
+                    delay(30_000L)
+                    value = Instant.now()
+                }
+            }
+            SessionClockCard(
+                now = sessionNow,
+                serverUtcOffsetMinutes = brokerUtcOffsetHours?.times(60),
+            )
+        }
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
                 Text("خلاصه معاملات بسته‌شده", style = MaterialTheme.typography.titleMedium)
