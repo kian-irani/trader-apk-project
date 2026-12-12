@@ -88,6 +88,30 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun preferenceResetRequiresConfirmationAndUsesDedicatedCallback() {
+        var reset = false
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true, displayName = "Trader"),
+                    onResetPreferences = { reset = true },
+                    onSave = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_group_privacy").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_reset_preferences").performScrollTo().performClick()
+        composeRule.onNodeWithText("مطمئن هستید؟ فقط تنظیمات تغییر می‌کنند و سوابق محلی دست‌نخورده می‌مانند.").assertIsDisplayed()
+        composeRule.onNodeWithText("انصراف").performClick()
+        composeRule.runOnIdle { assertFalse(reset) }
+
+        composeRule.onNodeWithTag("settings_reset_preferences").performScrollTo().performClick()
+        composeRule.onNodeWithText("بازنشانی تنظیمات").performClick()
+        composeRule.runOnIdle { assertTrue(reset) }
+    }
+
+    @Test
     fun firstRunShowsWelcomeAndSavesInitialPreferences() {
         var completed: AppSettings? = null
         composeRule.setContent {
