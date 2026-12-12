@@ -135,7 +135,11 @@ fun TradingScreen(
                 }
                 Text("دارای ارز معتبر: ${closed.count { it.profitLoss != null && it.profitCurrencyCode != null }}  |  P/L بدون ارز: ${closed.count { it.profitLoss != null && it.profitCurrencyCode == null }}", style = MaterialTheme.typography.bodySmall)
                 if (closedGroups.isEmpty()) {
-                    Text("هنوز نتیجهٔ مالی ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    TraderEmptyState(
+                        "هنوز نتیجهٔ مالی ثبت نشده است.",
+                        "پس از ثبت خروج و مقدار سود یا زیان همراه با ارز معتبر، خلاصه عملکرد اینجا نمایش داده می‌شود.",
+                        Modifier.testTag("trading_results_empty"),
+                    )
                 } else {
                     closedGroups.forEach { group ->
                         Text(
@@ -183,7 +187,11 @@ fun TradingScreen(
                 }
                 Text("در انتظار بررسی: ${pendingNotifications.size}")
                 if (pendingNotifications.isEmpty()) {
-                    Text("اعلان معاملاتی جدیدی در صف نیست.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    TraderEmptyState(
+                        "اعلان معاملاتی جدیدی در صف نیست.",
+                        "اعلان‌های پشتیبانی‌شده فقط پس از رضایت و دسترسی Android دریافت می‌شوند و تا تأیید شما معامله‌ای ساخته نمی‌شود.",
+                        Modifier.testTag("mt5_inbox_empty"),
+                    )
                 }
                 pendingNotifications.forEach { event ->
                     Card {
