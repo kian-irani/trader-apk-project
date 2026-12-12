@@ -23,4 +23,53 @@
     <string name="planner_conflict_outside_awake">%1$s is outside the configured awake window.</string>
     <string name="planner_conflict_non_training">%1$s falls on a day not selected for training.</string>
     <string name="planner_conflict_outside_trading">%1$s is outside configured trading windows.</string>
+
+    <string name="welcome_tour_title">Welcome to Life &amp; Trading Assistant</string>
+    <string name="welcome_tour_subtitle">A private, offline workspace for your daily routine and trading journal.</string>
+    <string name="welcome_tour_planner">Daily planner</string>
+    <string name="welcome_tour_planner_detail">Build a routine, review upcoming activities and manage reminders. A reminder never records an activity as completed.</string>
+    <string name="welcome_tour_journal">Manual trading journal</string>
+    <string name="welcome_tour_journal_detail">Record trades and review decisions locally. No orders are placed or changed.</string>
+    <string name="welcome_tour_privacy">Your data stays on this device</string>
+    <string name="welcome_tour_privacy_detail">Optional notification access and other permissions are explained separately and can be declined.</string>
+    <string name="welcome_tour_start">Set up my workspace</string>
+    <string name="welcome_tour_skip">Skip introduction</string>
+
+    <string name="settings_group_all">All</string>
+    <string name="settings_group_profile">Profile</string>
+    <string name="settings_group_general">General</string>
+    <string name="settings_group_appearance">Appearance</string>
+    <string name="settings_group_daily">Daily plan</string>
+    <string name="settings_group_trading">Trading plan</string>
+    <string name="settings_group_risk">Risk</string>
+    <string name="settings_group_reminders">Reminders</string>
+    <string name="settings_group_mt5">MT5</string>
+    <string name="settings_group_health">Health</string>
+    <string name="settings_group_modules">Modules</string>
+    <string name="settings_group_backup">Backup</string>
+    <string name="settings_group_privacy">Privacy</string>
+
+    <string name="settings_risk_placeholder_title">Risk controls</string>
+    <string name="settings_risk_placeholder_detail">Risk limits and prop-firm rules are not configured yet. Position sizing remains disabled until valid account and instrument metadata is supplied.</string>
+    <string name="settings_health_placeholder_title">Health data</string>
+    <string name="settings_health_placeholder_detail">Health Connect is optional and read-only. No health permission is requested from this screen.</string>
+    <string name="onboarding_template_apply_error">The selected plan could not be applied. Review the template and try again.</string>
+
+    <string name="settings_reset_preferences_title">Reset preferences</string>
+    <string name="settings_reset_preferences_detail">Restore app preferences and the selected planner template to defaults. Journal, planner history and backup files are not deleted.</string>
+    <string name="settings_reset_preferences_action">Reset preferences</string>
+    <string name="settings_reset_preferences_confirm">Are you sure? This changes preferences only; locally stored records remain untouched.</string>
+    <string name="cancel">Cancel</string>
+    <string name="onboarding_template_preview_loading">Loading current planner data for a safe preview…</string>
+
+    <string name="onboarding_template_reminder_impact">Reminders: %1$d new · %2$d updated · %3$d cancelled</string>
+    <string name="onboarding_template_conflict">Conflict: %1$s overlaps with %2$s</string>
+
+    <string name="onboarding_template_selection_intro">Choose a base plan. You can change it later in Planner.</string>
+    <string name="onboarding_template_activity_count">%1$d activities in this template</string>
+    <string name="onboarding_template_preview_activity_count">%1$d activities in the next-week preview</string>
+    <string name="onboarding_template_conflict_count">%1$d conflicts need review</string>
+    <string name="onboarding_template_selected">Selected plan: %1$s</string>
+    <string name="onboarding_template_not_selected">Not selected</string>
+    <string name="onboarding_template_review_summary">Preview: %1$d activities · %2$d conflicts</string>
 </resources>

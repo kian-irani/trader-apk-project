@@ -22,7 +22,7 @@
 | P0 — Legacy audit | Complete | هشت تصویر با grammar مصنوعی map شده‌اند؛ parser boundary و structured-field assertions تثبیت شده‌اند |
 | P1 — MT5 engine | In progress | parser domain برای Order/Deal/Position Modified، ticketهای typed و old/new SL/TP ادغام شده‌اند؛ Inbox هنوز semantic price و Position Modified را fail-closed رد می‌کند؛ persistence/matching گروه P1-B Blocked است |
 | P2 — Automatic planner | Complete | قالب‌های versioned، generator قطعی، routine constraints، preview اثر task/reminder، regeneration آینده‌محور، reconcile پایدار و حفاظت snooze/user edits؛ Backup v6 با restore سازگار v5 |
-| P3 — Welcome/Settings | Partial | wizard سه‌مرحله‌ای resumable، پروفایل/روتین/trading windows typed در DataStore و generator preview ادغام شده؛ Welcome tour، template selection و Settings گروه‌بندی‌شده بازند؛ permissionها opt-in باقی می‌مانند |
+| P3 — Welcome/Settings | Complete | Welcome tour، wizard resumable، انتخاب template با preview واقعی generator، ذخیره انتخاب، Settings گروه‌بندی‌شده و reset تأییدشده preferences؛ حذف داده‌های Room عمداً جدا نگه داشته شده است |
 | P4 — UX/QA | In progress | loading/error/empty stateهای مشترک و قابل‌دسترس در Planner/Life/Wellness/Personal/Trading/Reports؛ پوشش Backup/Settings/Onboarding، RTL/LTR و Heavy suite باز است |
 
 ## شواهد Legacy
@@ -42,8 +42,8 @@
 - Backup/Restore و گزارش‌ها پیاده‌سازی شده‌اند؛ تست‌های خرابی/سازگاری و پذیرش فیزیکی بازند.
 
 ## اقدام بعدی
-1. P1-B: semantic inbox persistence و Backup compatibility همچنان Blocked است؛ گروه اجرایی بعدی تکمیل P3 (Welcome tour و template selection)، سپس P4 است.
-2. گروه اجرایی بعدی P3: Welcome tour مستقل، انتخاب template در wizard و تکمیل Settings گروه‌بندی‌شده؛ سپس P4 screen-state closure طبق PLAN.
+1. P1-B: semantic inbox persistence و Backup compatibility همچنان Blocked است؛ گروه اجرایی بعدی P4 screen-state closure است.
+2. P3 تکمیل شده؛ گروه بعدی P4 screen-state closure و پوشش نهایی RTL/LTR و دسترس‌پذیری طبق PLAN است.
 3. پس از P0–P4، Step A تکمیلی DOC-03، سپس Step B و C؛ K2 فقط Release preparation؛ L5/N4/O5 و مجوزهای جدید Needs-Owner.
 
 ## آخرین تغییر تحویل

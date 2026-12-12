@@ -20,6 +20,7 @@ data class AppSettings(
     val autoJournalEnabled: Boolean = false,
     val notificationsEnabled: Boolean = true,
     val tradingWindows: List<PlannerTimeWindow> = emptyList(),
+    val selectedPlannerTemplateId: String = "builtin:trading-day",
 ) {
     init {
         require(displayName.length <= 60)
@@ -33,6 +34,7 @@ data class AppSettings(
         require(sleepTimeLocal.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")))
         require(trainingDaysMask in 0..127)
         require(tradingWindows.size <= 8 && tradingWindows.map { it.id }.distinct().size == tradingWindows.size)
+        require(selectedPlannerTemplateId.isNotBlank())
         require(enabledModules.none(String::isBlank))
     }
 }

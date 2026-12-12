@@ -25,14 +25,6 @@
 - تمام نیازهای Room/backup این گروه یک‌جا طراحی و در یک migration پیاده شوند؛ فیلدهای semantic price inbox و import guard نیز در همین طراحی لحاظ شوند.
 **وضعیت:** بخش persistence فعلاً Blocked است؛ migration fixtureها و سازگاری restore نسخه قبلی در Fast Gate شکست داشته‌اند. پس از دو چرخه ناموفق، علت باید با کوچک‌کردن دامنه مستقل شود؛ تکرار همان تغییر بدون علت تازه ممنوع است.
 
-### 2. P3 — Welcome، onboarding و Settings یکپارچه
-**دامنه:** مسیر راه‌اندازی قابل‌برگشت و تنظیمات با منبع حقیقت واحد.
-- صفحه Welcome مستقل از wizard با tour کوتاه Life Planner/Journal، قابلیت Skip و امکان بازگشت از Settings؛ ورود مجدد نباید setup تکمیل‌شده را overwrite کند.
-- مرحله انتخاب template در wizard: انتخاب/ویرایش قالب Trading، No-trade، Practice/Backtest، Rest یا Personal، نمایش preview واقعی generator و Confirm/Edit قبل از ساخت برنامه.
-- Settings را به گروه‌های Profile، General، Appearance، Daily Plan، Trading Plan، Risk، Reminders، MT5، Health، Modules، Backup و Privacy تقسیم کن؛ جست‌وجو، deep-link داخلی، reset مستقل و تأیید صریح پاک‌سازی داده.
-- permissionها فقط پس از rationale و هنگام استفاده؛ ردکردن MT5/Health/Notification مانع هسته Life Planner نشود؛ وضعیت revoke پس از بازگشت از Android دوباره خوانده شود.
-**پذیرش:** تست state/process recreation، عدم overwrite و عدم پاک‌سازی ضمنی؛ همه رشته‌ها در fa/en resources.
-
 ### 4. P4 — انسجام UI/UX و پوشش کیفیت Native
 **دامنه:** یکپارچگی مقصدها و stateهای قابل استفاده.
 - navigation/screen inventory را با کد فعلی تطبیق بده؛ duplicate headers/tabs، dead ends و کنترل بی‌عملکرد حذف شوند.
@@ -133,6 +125,7 @@
 
 ## Blocked / Needs-User
 
+- **Local data deletion:** پاک‌سازی کامل داده‌های Room در این گروه ارائه نمی‌شود؛ پیش از پیاده‌سازی به طراحی جداگانه برای تأیید صریح، پشتیبان‌گیری و بازیابی نیاز دارد.
 - **P1-B persistence:** Inbox semantic-price migration و Backup compatibility همچنان Blocked است؛ Position Modified فقط در لایه domain parse می‌شود و تا migration سازگار ذخیره نمی‌شود؛ همان علت migration/restore دوباره تکرار نشود.
 - **K2:** فقط با دستور مالک در Release preparation و Heavy suite.
 - **K5 و QA فیزیکی:** Galaxy A53 و دسترسی‌های واقعی، فقط توسط مالک.

@@ -15,10 +15,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -32,6 +34,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -50,6 +53,16 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.ModuleCategory
+import ir.trader.journal.domain.model.PlannerTemplate
+import ir.trader.journal.domain.model.defaultPlannerTemplates
+import ir.trader.journal.domain.model.PlannerGenerationPreview
+import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.domain.model.DailyTaskStatus
+import ir.trader.journal.domain.model.Reminder
+import ir.trader.journal.domain.model.PlannerRoutineConstraints
+import ir.trader.journal.domain.scheduling.PlannerPlanGenerator
+import java.time.LocalDate
+import kotlinx.coroutines.launch
 import ir.trader.journal.domain.scheduling.formatTradingWindowsInput
 import ir.trader.journal.domain.scheduling.parseTradingWindowsInput
 import java.time.ZoneId
@@ -57,9 +70,22 @@ import java.time.ZoneId
 @Composable
 fun OnboardingScreen(
     initial: AppSettings,
+    templates: List<PlannerTemplate> = defaultPlannerTemplates(),
+    existingTasks: List<PlannerTask> = emptyList(),
+    existingStatuses: List<DailyTaskStatus> = emptyList(),
+    existingReminders: List<Reminder> = emptyList(),
+    existingDataLoaded: Boolean = true,
+    today: LocalDate = LocalDate.now(ZoneId.of(initial.timezoneId)),
+    showWelcomeTour: Boolean = false,
+    showTemplateSelection: Boolean = false,
+    onApplyTemplate: suspend (PlannerGenerationPreview) -> Unit = {},
     onComplete: (AppSettings) -> Unit,
 ) {
+    var welcomeSeen by rememberSaveable { mutableStateOf(!showWelcomeTour) }
     var step by rememberSaveable { mutableStateOf(0) }
+    var selectedTemplateId by rememberSaveable(initial.selectedPlannerTemplateId) {
+        mutableStateOf(initial.selectedPlannerTemplateId)
+    }
     var displayName by rememberSaveable(initial.displayName) { mutableStateOf(initial.displayName) }
     var timezone by rememberSaveable(initial.timezoneId) { mutableStateOf(initial.timezoneId) }
     var locale by rememberSaveable(initial.localeTag) { mutableStateOf(initial.localeTag) }
@@ -76,22 +102,58 @@ fun OnboardingScreen(
     val tradingWindowsLabel = stringResource(R.string.planner_trading_windows_label)
     val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
     val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
+    val templateApplyError = stringResource(R.string.onboarding_template_apply_error)
     var showPermissions by rememberSaveable { mutableStateOf(false) }
+    val onboardingScope = rememberCoroutineScope()
 
-    val stepTitles = listOf("شناسه و تنظیمات پایه", "روتین و بخش‌ها", "بازبینی و دسترسی‌های اختیاری")
+    if (!welcomeSeen) {
+        WelcomeTourScreen(
+            onStart = { welcomeSeen = true },
+            onSkip = { welcomeSeen = true },
+        )
+        return
+    }
+    val draftWindows = runCatching { parseTradingWindowsInput(tradingWindowsText) }.getOrDefault(emptyList())
+    val selectedTemplate = templates.firstOrNull { it.id == selectedTemplateId }
+    val templatePreview = if (!existingDataLoaded) null else selectedTemplate?.let { template ->
+        runCatching {
+            PlannerPlanGenerator.preview(
+                template = template,
+                existingTasks = existingTasks,
+                statuses = existingStatuses,
+                startDate = today,
+                dayCount = 7,
+                today = today,
+                generatedAtEpochMillis = System.currentTimeMillis(),
+                routineConstraints = PlannerRoutineConstraints(
+                    timezoneId = timezone,
+                    wakeTimeLocal = wakeTime,
+                    sleepTimeLocal = sleepTime,
+                    trainingDaysMask = trainingDays,
+                    tradingWindows = draftWindows,
+                ),
+                existingReminders = existingReminders,
+            )
+        }.getOrNull()
+    }
+    val stepTitles = if (showTemplateSelection) {
+        listOf("شناسه و تنظیمات پایه", "روتین و بخش‌ها", "انتخاب قالب برنامه", "بازبینی و دسترسی‌های اختیاری")
+    } else {
+        listOf("شناسه و تنظیمات پایه", "روتین و بخش‌ها", "بازبینی و دسترسی‌های اختیاری")
+    }
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xxl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
     ) {
         Text("به دستیار زندگی و ترید خوش آمدید", style = MaterialTheme.typography.headlineMedium)
         Text(
-            "مرحله ${step + 1} از ۳ · ${stepTitles[step]}",
+            "مرحله ${step + 1} از ${stepTitles.size} · ${stepTitles[step]}",
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.testTag("onboarding_step_title"),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-            repeat(3) { index ->
+            repeat(stepTitles.size) { index ->
                 Card(
                     modifier = Modifier.weight(1f).height(6.dp).testTag("onboarding_step_${index + 1}"),
                     colors = CardDefaults.cardColors(
@@ -177,10 +239,83 @@ fun OnboardingScreen(
                 SettingSwitch("خواب و عادت‌ها", sleep, switchTag = "onboarding_module_sleep") { sleep = it }
                 SettingSwitch("ترید و ژورنال", trading, switchTag = "onboarding_module_trading") { trading = it }
             }
+            2 -> if (showTemplateSelection) {
+                Text(stringResource(R.string.onboarding_template_selection_intro), style = MaterialTheme.typography.bodyMedium)
+                templates.forEach { template ->
+                    androidx.compose.material3.FilterChip(
+                        selected = selectedTemplateId == template.id,
+                        onClick = { selectedTemplateId = template.id; error = null },
+                        label = { Text(template.name) },
+                        modifier = Modifier.fillMaxWidth().testTag("onboarding_template_${template.id}"),
+                    )
+                }
+                selectedTemplate?.let { template ->
+                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+                        Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                            Text(template.name, style = MaterialTheme.typography.titleMedium)
+                            Text(template.description)
+                            Text(stringResource(R.string.onboarding_template_activity_count, template.activities.size))
+                            template.activities.take(5).forEach { activity -> Text("• ${activity.title}") }
+                            if (!existingDataLoaded) {
+                                Text(stringResource(R.string.onboarding_template_preview_loading))
+                            } else templatePreview?.let { preview ->
+                                Text(stringResource(R.string.onboarding_template_preview_activity_count, preview.tasksToUpsert.size))
+                                Text(stringResource(R.string.onboarding_template_conflict_count, preview.conflicts.size))
+                                Text(stringResource(
+                                    R.string.onboarding_template_reminder_impact,
+                                    preview.remindersToCreateCount,
+                                    preview.remindersToUpdateCount,
+                                    preview.remindersToCancelCount,
+                                ))
+                                preview.conflicts.take(3).forEach { conflict ->
+                                    Text(stringResource(
+                                        R.string.onboarding_template_conflict,
+                                        conflict.proposed.title,
+                                        conflict.existing.title,
+                                    ))
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+                        Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                            Text("پیش‌نمایش تنظیمات", style = MaterialTheme.typography.titleMedium)
+                            Text("منطقه زمانی: $timezone")
+                            Text("روتین: بیداری $wakeTime · خواب $sleepTime")
+                            Text("نماد ژورنال: $symbol")
+                            Text(stringResource(R.string.planner_trading_windows_count, runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)))
+                            Text("روزهای تمرین: ${Integer.bitCount(trainingDays)} روز در هفته")
+                            Text("بخش‌ها: " + listOfNotNull(
+                                if (planner) "برنامه‌ریزی" else null,
+                                if (sleep) "خواب و عادت‌ها" else null,
+                                if (trading) "ترید و ژورنال" else null,
+                            ).ifEmpty { listOf("بدون انتخاب؛ بعداً قابل فعال‌سازی است") }.joinToString("، "))
+                            Text(
+                                "هیچ معامله‌ای اجرا نمی‌شود و هیچ دسترسی‌ای به‌صورت خودکار درخواست نخواهد شد.",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    TextButton(
+                        onClick = { showPermissions = !showPermissions },
+                        modifier = Modifier.fillMaxWidth().testTag("onboarding_permissions_toggle"),
+                    ) { Text(if (showPermissions) "بستن مدیریت دسترسی‌ها" else "مرکز دسترسی‌های اختیاری") }
+                    if (showPermissions) {
+                        PermissionCenter()
+                        TextButton(
+                            onClick = { showPermissions = false },
+                            modifier = Modifier.fillMaxWidth().testTag("onboarding_permissions_back"),
+                        ) { Text("بازگشت به پیش‌نمایش") }
+                    }
+                }
             else -> {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                     Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                         Text("پیش‌نمایش تنظیمات", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.onboarding_template_selected, selectedTemplate?.name ?: stringResource(R.string.onboarding_template_not_selected)))
+                        templatePreview?.let { Text(stringResource(R.string.onboarding_template_review_summary, it.tasksToUpsert.size, it.conflicts.size)) }
                         Text("منطقه زمانی: $timezone")
                         Text("روتین: بیداری $wakeTime · خواب $sleepTime")
                         Text("نماد ژورنال: $symbol")
@@ -222,7 +357,7 @@ fun OnboardingScreen(
                     modifier = Modifier.weight(1f).testTag("onboarding_back"),
                 ) { Text("مرحله قبل") }
             }
-            if (step < 2) {
+            if (step < (if (showTemplateSelection) 3 else 2)) {
                 Button(
                     onClick = {
                         when {
@@ -236,6 +371,8 @@ fun OnboardingScreen(
                                 error = "نماد بازار را وارد کنید."
                             step == 1 && runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure ->
                                 error = tradingWindowsError
+                            showTemplateSelection && step == 2 && selectedTemplate == null ->
+                                error = "یک قالب برنامه انتخاب کنید."
                             else -> { step += 1; error = null }
                         }
                     },
@@ -255,7 +392,7 @@ fun OnboardingScreen(
                         } else if (runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure) {
                             error = tradingWindowsError
                         } else {
-                            onComplete(initial.copy(
+                            val completedSettings = initial.copy(
                                 hasCompletedOnboarding = true,
                                 displayName = displayName.trim(),
                                 timezoneId = timezone,
@@ -263,6 +400,7 @@ fun OnboardingScreen(
                                 unitsSystem = units,
                                 primarySymbol = symbol,
                                 tradingWindows = parseTradingWindowsInput(tradingWindowsText),
+                                selectedPlannerTemplateId = selectedTemplateId,
                                 wakeTimeLocal = wakeTime,
                                 sleepTimeLocal = sleepTime,
                                 trainingDaysMask = trainingDays,
@@ -271,7 +409,18 @@ fun OnboardingScreen(
                                     if (sleep) add("sleep")
                                     if (trading) add("trading")
                                 },
-                            ))
+                            )
+                            if (showTemplateSelection && templatePreview == null) {
+                                error = templateApplyError
+                            } else if (showTemplateSelection) {
+                                onboardingScope.launch {
+                                    runCatching { onApplyTemplate(checkNotNull(templatePreview)) }
+                                        .onSuccess { onComplete(completedSettings) }
+                                        .onFailure { error = templateApplyError }
+                                }
+                            } else {
+                                onComplete(completedSettings)
+                            }
                         }
                     },
                     modifier = Modifier.weight(1f).testTag("onboarding_save"),
@@ -343,12 +492,49 @@ private fun moduleSearchKeywords(id: String): Array<String> = when (id) {
 }
 
 @Composable
+private fun WelcomeTourScreen(
+    onStart: () -> Unit,
+    onSkip: () -> Unit,
+) {
+    Column(
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xxl),
+        verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
+    ) {
+        TraderSectionHeader(
+            title = stringResource(R.string.welcome_tour_title),
+            subtitle = stringResource(R.string.welcome_tour_subtitle),
+        )
+        listOf(
+            R.string.welcome_tour_planner to R.string.welcome_tour_planner_detail,
+            R.string.welcome_tour_journal to R.string.welcome_tour_journal_detail,
+            R.string.welcome_tour_privacy to R.string.welcome_tour_privacy_detail,
+        ).forEach { (title, detail) ->
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+                Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                    Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(detail), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+        Button(onClick = onStart, modifier = Modifier.fillMaxWidth().testTag("welcome_tour_start")) {
+            Text(stringResource(R.string.welcome_tour_start))
+        }
+        TextButton(onClick = onSkip, modifier = Modifier.fillMaxWidth().testTag("welcome_tour_skip")) {
+            Text(stringResource(R.string.welcome_tour_skip))
+        }
+    }
+}
+
+@Composable
 fun SettingsScreen(
     settings: AppSettings,
+    initialGroup: String = "all",
     onOpenBackup: () -> Unit = {},
+    onResetPreferences: () -> Unit = {},
     onSave: (AppSettings) -> Unit,
 ) {
     var searchQuery by remember(settings) { mutableStateOf("") }
+    var selectedGroup by remember(settings, initialGroup) { mutableStateOf(initialGroup) }
     var tradingWindowsText by remember(settings) { mutableStateOf(formatTradingWindowsInput(settings.tradingWindows)) }
     var displayName by remember(settings) { mutableStateOf(settings.displayName) }
     var wakeTime by remember(settings) { mutableStateOf(settings.wakeTimeLocal) }
@@ -367,6 +553,7 @@ fun SettingsScreen(
     var notifications by remember(settings) { mutableStateOf(settings.notificationsEnabled) }
     var journalConsent by remember(settings) { mutableStateOf(settings.autoJournalEnabled) }
     var error by remember { mutableStateOf<String?>(null) }
+    var showResetPreferencesDialog by rememberSaveable { mutableStateOf(false) }
     val tradingWindowsLabel = stringResource(R.string.planner_trading_windows_label)
     val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
     val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
@@ -408,17 +595,33 @@ fun SettingsScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    val showBackup = settingsSearchMatches(searchQuery, "backup", "restore", "پشتیبان‌گیری", "بازیابی اطلاعات")
-    val showProfile = settingsSearchMatches(searchQuery, "profile", "name", "پروفایل", "نام نمایشی")
-    val showRoutine = settingsSearchMatches(searchQuery, "routine", "wake", "sleep", "training", "روتین", "خواب", "بیداری", "تمرین")
-    val showTradingWindows = settingsSearchMatches(searchQuery, "trading window", "market session", "پنجره معاملاتی", "سشن بازار")
-    val showTimezone = settingsSearchMatches(searchQuery, "timezone", "time zone", "منطقه زمانی", "زمان")
-    val showLocale = settingsSearchMatches(searchQuery, "language", "locale", "زبان")
-    val showUnits = settingsSearchMatches(searchQuery, "units", "measurement", "واحد اندازه‌گیری")
-    val showTheme = settingsSearchMatches(searchQuery, "theme", "appearance", "پوسته", "تم")
-    val showSymbol = settingsSearchMatches(searchQuery, "symbol", "market", "نماد بازار")
-    val showBrokerOffset = settingsSearchMatches(searchQuery, "broker", "utc", "اختلاف ساعت", "بروکر")
-    val showAllModules = settingsSearchMatches(searchQuery, "modules", "module", "ماژول‌ها", "بخش‌های فعال")
+    fun groupMatches(vararg groups: String) = selectedGroup == "all" || selectedGroup in groups
+    val settingsGroups = listOf(
+        "all" to stringResource(R.string.settings_group_all),
+        "profile" to stringResource(R.string.settings_group_profile),
+        "general" to stringResource(R.string.settings_group_general),
+        "appearance" to stringResource(R.string.settings_group_appearance),
+        "daily" to stringResource(R.string.settings_group_daily),
+        "trading" to stringResource(R.string.settings_group_trading),
+        "risk" to stringResource(R.string.settings_group_risk),
+        "reminders" to stringResource(R.string.settings_group_reminders),
+        "mt5" to stringResource(R.string.settings_group_mt5),
+        "health" to stringResource(R.string.settings_group_health),
+        "modules" to stringResource(R.string.settings_group_modules),
+        "backup" to stringResource(R.string.settings_group_backup),
+        "privacy" to stringResource(R.string.settings_group_privacy),
+    )
+    val showBackup = groupMatches("backup") && settingsSearchMatches(searchQuery, "backup", "restore", "پشتیبان‌گیری", "بازیابی اطلاعات")
+    val showProfile = groupMatches("profile") && settingsSearchMatches(searchQuery, "profile", "name", "پروفایل", "نام نمایشی")
+    val showRoutine = groupMatches("daily") && settingsSearchMatches(searchQuery, "routine", "wake", "sleep", "training", "روتین", "خواب", "بیداری", "تمرین")
+    val showTradingWindows = groupMatches("trading") && settingsSearchMatches(searchQuery, "trading window", "market session", "پنجره معاملاتی", "سشن بازار")
+    val showTimezone = groupMatches("general") && settingsSearchMatches(searchQuery, "timezone", "time zone", "منطقه زمانی", "زمان")
+    val showLocale = groupMatches("general") && settingsSearchMatches(searchQuery, "language", "locale", "زبان")
+    val showUnits = groupMatches("general") && settingsSearchMatches(searchQuery, "units", "measurement", "واحد اندازه‌گیری")
+    val showTheme = groupMatches("appearance") && settingsSearchMatches(searchQuery, "theme", "appearance", "پوسته", "تم")
+    val showSymbol = groupMatches("trading") && settingsSearchMatches(searchQuery, "symbol", "market", "نماد بازار")
+    val showBrokerOffset = groupMatches("trading") && settingsSearchMatches(searchQuery, "broker", "utc", "اختلاف ساعت", "بروکر")
+    val showAllModules = groupMatches("modules") && settingsSearchMatches(searchQuery, "modules", "module", "ماژول‌ها", "بخش‌های فعال")
     val visibleModules = AppModuleRegistry.modules.filter { module ->
         searchQuery.isBlank() || showAllModules ||
             settingsSearchMatches(
@@ -429,11 +632,12 @@ fun SettingsScreen(
             )
     }
     val showModules = visibleModules.isNotEmpty()
-    val showNotifications = settingsSearchMatches(searchQuery, "notifications", "اعلان‌های برنامه", "اعلان‌ها", "نوتیفیکیشن")
-    val showMt5Consent = settingsSearchMatches(searchQuery, "mt5", "auto journal", "ژورنال خودکار", "رضایت اعلان", "ترید")
-    val showPermissionCenter = settingsSearchMatches(searchQuery, "permissions", "permission", "access", "مجوز", "دسترسی", "آلارم", "اعلان")
+    val showNotifications = groupMatches("reminders") && settingsSearchMatches(searchQuery, "notifications", "اعلان‌های برنامه", "اعلان‌ها", "نوتیفیکیشن")
+    val showMt5Consent = groupMatches("mt5") && settingsSearchMatches(searchQuery, "mt5", "auto journal", "ژورنال خودکار", "رضایت اعلان", "ترید")
+    val showPermissionCenter = groupMatches("privacy", "reminders", "mt5") && settingsSearchMatches(searchQuery, "permissions", "permission", "access", "مجوز", "دسترسی", "آلارم", "اعلان")
     val hasSearchResults = showBackup || showProfile || showRoutine || showTradingWindows || showTimezone || showLocale || showUnits || showTheme ||
-        showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter
+        showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter ||
+        selectedGroup in setOf("risk", "health")
 
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
@@ -443,6 +647,19 @@ fun SettingsScreen(
             title = "تنظیمات برنامه",
             subtitle = "شخصی‌سازی تجربه، دسترسی‌ها و بخش‌های فعال برنامه",
         )
+        Row(
+            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
+        ) {
+            settingsGroups.forEach { (id, label) ->
+                androidx.compose.material3.FilterChip(
+                    selected = selectedGroup == id,
+                    onClick = { selectedGroup = id },
+                    label = { Text(label) },
+                    modifier = Modifier.testTag("settings_group_${id}"),
+                )
+            }
+        }
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
@@ -460,6 +677,21 @@ fun SettingsScreen(
                     Text("نتیجه‌ای پیدا نشد", style = MaterialTheme.typography.titleMedium)
                     Text(
                         "واژه دیگری را امتحان کنید؛ جست‌وجو در این صفحه فقط گزینه‌ها را فیلتر می‌کند و تنظیمات را تغییر نمی‌دهد.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+        if (selectedGroup == "risk" || selectedGroup == "health") {
+            val riskGroup = selectedGroup == "risk"
+            Card(modifier = Modifier.fillMaxWidth().testTag("settings_group_placeholder")) {
+                Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                    Text(
+                        stringResource(if (riskGroup) R.string.settings_risk_placeholder_title else R.string.settings_health_placeholder_title),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(
+                        stringResource(if (riskGroup) R.string.settings_risk_placeholder_detail else R.string.settings_health_placeholder_detail),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -644,6 +876,39 @@ fun SettingsScreen(
             }
         }
         if (showPermissionCenter) PermissionCenter()
+        if (selectedGroup == "privacy" || selectedGroup == "all") {
+            Card(modifier = Modifier.fillMaxWidth().testTag("settings_reset_preferences_card")) {
+                Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                    Text(stringResource(R.string.settings_reset_preferences_title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.settings_reset_preferences_detail), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    OutlinedButton(
+                        onClick = { showResetPreferencesDialog = true },
+                        modifier = Modifier.testTag("settings_reset_preferences"),
+                    ) { Text(stringResource(R.string.settings_reset_preferences_action)) }
+                }
+            }
+        }
+        if (showResetPreferencesDialog) {
+            AlertDialog(
+                onDismissRequest = { showResetPreferencesDialog = false },
+                title = { Text(stringResource(R.string.settings_reset_preferences_title)) },
+                text = { Text(stringResource(R.string.settings_reset_preferences_confirm)) },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            showResetPreferencesDialog = false
+                            onResetPreferences()
+                        },
+                        modifier = Modifier.testTag("settings_reset_confirm"),
+                    ) { Text(stringResource(R.string.settings_reset_preferences_action)) }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showResetPreferencesDialog = false }) {
+                        Text(stringResource(R.string.cancel))
+                    }
+                },
+            )
+        }
         if (error != null) Text(error!!, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("settings_error"))
         if (searchQuery.isBlank()) {
             Text(

@@ -4,6 +4,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.performClick
@@ -16,6 +17,8 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Density
 import ir.trader.journal.domain.model.AppSettings
+import ir.trader.journal.domain.model.defaultPlannerTemplates
+import java.time.LocalDate
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -32,6 +35,98 @@ import org.robolectric.annotation.Config
 class OnboardingSettingsScreenTest {
     @get:Rule
     val composeRule = createComposeRule()
+
+    @Test
+    fun welcomeTourAndTemplateSelectionPreviewApplyBeforeCompletingSetup() {
+        var completed: AppSettings? = null
+        var applied: ir.trader.journal.domain.model.PlannerGenerationPreview? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(
+                    initial = AppSettings(),
+                    templates = defaultPlannerTemplates(),
+                    existingTasks = emptyList(),
+                    existingStatuses = emptyList(),
+                    existingReminders = emptyList(),
+                    today = LocalDate.of(2026, 12, 12),
+                    showWelcomeTour = true,
+                    showTemplateSelection = true,
+                    onApplyTemplate = { applied = it },
+                    onComplete = { completed = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("welcome_tour_start").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_template_builtin:no-trade").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) { applied != null && completed != null }
+
+        composeRule.runOnIdle {
+            assertEquals("builtin:no-trade", completed?.selectedPlannerTemplateId)
+            assertTrue((applied?.tasksToUpsert?.size ?: 0) > 0)
+            assertTrue(completed?.hasCompletedOnboarding == true)
+        }
+    }
+
+    @Test
+    fun settingsCanOpenDirectlyToAppearanceGroup() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true),
+                    initialGroup = "appearance",
+                    onSave = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_group_appearance").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("پوسته").assertIsDisplayed()
+        assertTrue(composeRule.onAllNodesWithTag("settings_trading_windows").fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun settingsGroupChipsFilterRiskAndHealthSections() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true), onSave = {})
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_group_health").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_group_placeholder").assertIsDisplayed()
+        assertTrue(composeRule.onAllNodesWithTag("settings_trading_windows").fetchSemanticsNodes().isEmpty())
+        composeRule.onNodeWithTag("settings_group_risk").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_group_placeholder").assertIsDisplayed()
+    }
+
+    @Test
+    fun preferenceResetRequiresConfirmationAndUsesDedicatedCallback() {
+        var reset = false
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true, displayName = "Trader"),
+                    onResetPreferences = { reset = true },
+                    onSave = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_group_privacy").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_reset_preferences").performScrollTo().performClick()
+        composeRule.onNodeWithText("مطمئن هستید؟ فقط تنظیمات تغییر می‌کنند و سوابق محلی دست‌نخورده می‌مانند.").assertIsDisplayed()
+        composeRule.onNodeWithText("انصراف").performClick()
+        composeRule.runOnIdle { assertFalse(reset) }
+
+        composeRule.onNodeWithTag("settings_reset_preferences").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_reset_confirm").performClick()
+        composeRule.runOnIdle { assertTrue(reset) }
+    }
 
     @Test
     fun firstRunShowsWelcomeAndSavesInitialPreferences() {
