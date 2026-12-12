@@ -232,91 +232,19 @@ fun TradingScreen(
             onArchiveSetup = { archiveSetupTarget = it },
         )
 
-        Card {
-            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                Text("اعلان‌های معاملاتی MT5", style = MaterialTheme.typography.titleMedium)
-                Text(
-                    "رویدادهای دریافت‌شده تا زمان تأیید شما در این صف می‌مانند؛ هیچ موردی خودکار به معامله نهایی تبدیل نمی‌شود.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                mt5CaptureWarning?.let { warning ->
-                    Text(
-                        text = stringResource(
-                            id = when (warning) {
-                                Mt5CaptureWarning.QUEUE_FULL -> R.string.mt5_capture_warning_queue_full
-                                Mt5CaptureWarning.STORAGE_ERROR -> R.string.mt5_capture_warning_storage_error
-                            },
-                        ),
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.testTag("mt5_capture_warning"),
-                    )
-                    TextButton(
-                        onClick = onDismissMt5CaptureWarning,
-                        modifier = Modifier.testTag("mt5_capture_warning_dismiss"),
-                    ) {
-                        Text(stringResource(R.string.mt5_capture_warning_dismiss))
-                    }
-                }
-                Text("در انتظار بررسی: ${pendingNotifications.size}")
-                if (pendingNotifications.isEmpty()) {
-                    TraderEmptyState(
-                        "اعلان معاملاتی جدیدی در صف نیست.",
-                        "اعلان‌های پشتیبانی‌شده فقط پس از رضایت و دسترسی Android دریافت می‌شوند و تا تأیید شما معامله‌ای ساخته نمی‌شود.",
-                        Modifier.testTag("mt5_inbox_empty"),
-                    )
-                }
-                pendingNotifications.forEach { event ->
-                    Card {
-                        Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                            Text(
-                                "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • ${event.eventKind.name}",
-                                style = MaterialTheme.typography.titleSmall,
-                            )
-                            Text("حجم: ${formatTradePrice(event.volume)}  |  قیمت: ${event.price?.let(::formatTradePrice) ?: "—"}")
-                            Text("SL: ${event.stopLoss?.let(::formatTradePrice) ?: "—"}  |  TP: ${event.takeProfit?.let(::formatTradePrice) ?: "—"}")
-                            event.profit?.let { Text("سود/زیان اعلان: ${formatTradePrice(it)} ${event.profitCurrency.orEmpty()}") }
-                            Text("Ticket: ${event.referenceTicket}", style = MaterialTheme.typography.bodySmall)
-                            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                                TextButton(onClick = { editingNotification = event }) { Text("اصلاح اطلاعات") }
-                                if (event.eventKind == Mt5EventKind.DEAL) {
-                                    TextButton(onClick = { importOpenTarget = event }) { Text("ثبت معامله باز") }
-                                    TextButton(onClick = { importCloseTarget = event }) { Text("ثبت خروج") }
-                                }
-                                TextButton(onClick = { onReviewNotification(event.id) }) { Text("بررسی شد") }
-                                TextButton(onClick = { onDiscardNotification(event.id) }) { Text("حذف") }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        if (recentReviewedNotifications.isNotEmpty()) {
-            Card {
-                Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-                    ) {
-                        Text("تاریخچه اعلان‌های بررسی‌شده", style = MaterialTheme.typography.titleMedium)
-                        TextButton(
-                            onClick = { showClearHistoryConfirmation = true },
-                            modifier = Modifier.testTag("mt5_clear_reviewed_history"),
-                        ) {
-                            Text("پاک‌سازی تاریخچه")
-                        }
-                    }
-                    recentReviewedNotifications.forEach { event ->
-                        Text(
-                            "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • Ticket ${event.referenceTicket} • ${event.eventKind.name}",
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                    }
-                }
-            }
-        }
+        Mt5NotificationInboxSection(
+            pendingNotifications = pendingNotifications,
+            recentReviewedNotifications = recentReviewedNotifications,
+            mt5CaptureWarning = mt5CaptureWarning,
+            onDismissMt5CaptureWarning = onDismissMt5CaptureWarning,
+            onEditNotification = { editingNotification = it },
+            onImportAsOpenTrade = { importOpenTarget = it },
+            onImportAsCloseTrade = { importCloseTarget = it },
+            onReviewNotification = onReviewNotification,
+            onDiscardNotification = onDiscardNotification,
+            onClearReviewedHistory = { showClearHistoryConfirmation = true },
+        )
+
         Card(modifier = Modifier.fillMaxWidth().testTag("trade_filter_panel")) {
             Column(
                 Modifier.fillMaxWidth().padding(TraderSpacing.lg),
