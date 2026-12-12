@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -513,6 +514,7 @@ private fun WelcomeTourScreen(
 fun SettingsScreen(
     settings: AppSettings,
     onOpenBackup: () -> Unit = {},
+    onResetPreferences: () -> Unit = {},
     onSave: (AppSettings) -> Unit,
 ) {
     var searchQuery by remember(settings) { mutableStateOf("") }
@@ -535,6 +537,7 @@ fun SettingsScreen(
     var notifications by remember(settings) { mutableStateOf(settings.notificationsEnabled) }
     var journalConsent by remember(settings) { mutableStateOf(settings.autoJournalEnabled) }
     var error by remember { mutableStateOf<String?>(null) }
+    var showResetPreferencesDialog by rememberSaveable { mutableStateOf(false) }
     val tradingWindowsLabel = stringResource(R.string.planner_trading_windows_label)
     val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
     val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
@@ -856,6 +859,36 @@ fun SettingsScreen(
             }
         }
         if (showPermissionCenter) PermissionCenter()
+        if (selectedGroup == "privacy" || selectedGroup == "all") {
+            Card(modifier = Modifier.fillMaxWidth().testTag("settings_reset_preferences_card")) {
+                Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                    Text(stringResource(R.string.settings_reset_preferences_title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.settings_reset_preferences_detail), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    OutlinedButton(
+                        onClick = { showResetPreferencesDialog = true },
+                        modifier = Modifier.testTag("settings_reset_preferences"),
+                    ) { Text(stringResource(R.string.settings_reset_preferences_action)) }
+                }
+            }
+        }
+        if (showResetPreferencesDialog) {
+            AlertDialog(
+                onDismissRequest = { showResetPreferencesDialog = false },
+                title = { Text(stringResource(R.string.settings_reset_preferences_title)) },
+                text = { Text(stringResource(R.string.settings_reset_preferences_confirm)) },
+                confirmButton = {
+                    TextButton(onClick = {
+                        showResetPreferencesDialog = false
+                        onResetPreferences()
+                    }) { Text(stringResource(R.string.settings_reset_preferences_action)) }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showResetPreferencesDialog = false }) {
+                        Text(stringResource(R.string.cancel))
+                    }
+                },
+            )
+        }
         if (error != null) Text(error!!, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("settings_error"))
         if (searchQuery.isBlank()) {
             Text(
