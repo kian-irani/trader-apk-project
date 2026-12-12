@@ -73,4 +73,18 @@
     <string name="onboarding_template_selected">Selected plan: %1$s</string>
     <string name="onboarding_template_not_selected">Not selected</string>
     <string name="onboarding_template_review_summary">Preview: %1$d activities · %2$d conflicts</string>
+    <string name="session_clock_title">Market session clocks</string>
+    <string name="session_clock_disclaimer">Approximate local business hours from device time-zone data. Not official exchange hours; no market data is used.</string>
+    <string name="session_london">London</string>
+    <string name="session_new_york">New York</string>
+    <string name="session_tokyo">Tokyo</string>
+    <string name="session_tehran">Tehran</string>
+    <string name="session_custom">Custom session</string>
+    <string name="session_open">Open</string>
+    <string name="session_closed">Closed</string>
+    <string name="session_closes_in">Closes in %1$s</string>
+    <string name="session_opens_in">Opens in %1$s</string>
+    <string name="session_duration_days">%1$d d %2$d h</string>
+    <string name="session_duration_hm">%1$d h %2$02d m</string>
+    <string name="session_server_time">Broker server time (your setting): %1$s</string>
 </resources>

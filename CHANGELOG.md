@@ -37,6 +37,9 @@
 
 # Changelog
 
+## Unreleased — local market session clocks
+
+- Add London/New York/Tokyo local business-hour clocks with IANA daylight-saving rules, a separate Tehran clock, and broker server time from the persisted offset setting; label default hours as approximate; update every 30 seconds; no network or market data.
 ## Unreleased — MT5 domain identity, ledger and review core
 
 - Added pure, deterministic account/ticket matching (server compared only when known on both sides), idempotent partial-close accounting, append-only Initial/Current SL/TP history and a user-approved journal diff/apply boundary. This adds no Room migration and does not change inbox capture or auto-import; persistence remains blocked.

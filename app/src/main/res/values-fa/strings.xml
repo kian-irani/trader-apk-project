@@ -73,4 +73,18 @@
     <string name="onboarding_template_selected">قالب انتخاب‌شده: %1$s</string>
     <string name="onboarding_template_not_selected">انتخاب نشده</string>
     <string name="onboarding_template_review_summary">پیش‌نمایش: %1$d فعالیت · %2$d تعارض</string>
+    <string name="session_clock_title">ساعت سشن‌های بازار</string>
+    <string name="session_clock_disclaimer">ساعت کاری محلیِ تقریبی بر اساس منطقه زمانی دستگاه است؛ ساعت رسمی بورس نیست و هیچ داده بازاری استفاده نمی‌شود.</string>
+    <string name="session_london">لندن</string>
+    <string name="session_new_york">نیویورک</string>
+    <string name="session_tokyo">توکیو</string>
+    <string name="session_tehran">تهران</string>
+    <string name="session_custom">سشن سفارشی</string>
+    <string name="session_open">باز</string>
+    <string name="session_closed">بسته</string>
+    <string name="session_closes_in">بسته می‌شود تا %1$s دیگر</string>
+    <string name="session_opens_in">باز می‌شود تا %1$s دیگر</string>
+    <string name="session_duration_days">%1$d روز و %2$d ساعت</string>
+    <string name="session_duration_hm">%1$d ساعت و %2$02d دقیقه</string>
+    <string name="session_server_time">ساعت سرور بروکر (طبق تنظیم شما): %1$s</string>
 </resources>

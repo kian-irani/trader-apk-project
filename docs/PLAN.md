@@ -97,21 +97,18 @@
 - Quick Settings Tile فقط navigation یا quick capture بی‌خطر؛ هیچ order action یا متن حساس روی lock screen.
 - process death، update و privacy tests؛ permission جدید اضافه نشود.
 
-### 17. O3 — ساعت سشن‌ها
-- London/New York/Tokyo/Tehran بر اساس IANA ZoneId و DST داده دستگاه؛ Tehran timezone مستقل و اختلاف broker server user-configurable.
-- DST transition، نیمه‌شب و تغییر timezone با unit tests؛ بدون market data یا network.
 
-### 18. O4 — Tablet/Foldable و تنظیمات حرکتی
+### 17. O4 — Tablet/Foldable و تنظیمات حرکتی
 - window size classes، fold/unfold، multi-window و adaptive navigation.
 - dynamic color opt-in با contrast semantic؛ reduced-motion preference رعایت شود.
 - RTL/LTR و font scale در Heavy UI suite پوشش داده شود.
 
-### 19. O6 — پشتیبان‌گیری زمان‌بندی‌شده
+### 18. O6 — پشتیبان‌گیری زمان‌بندی‌شده
 - WorkManager محلی و بدون foreground service؛ SAF URI با grant قابل revoke و recovery.
 - atomic temp/replace، آخرین backup status و هشدار عدم پشتیبان برای N روز.
 - retry/process death/reboot/storage full/SAF revoke/restore tests؛ بدون INTERNET.
 
-### 20. O7 — یادآور زمینه‌ای
+### 19. O7 — یادآور زمینه‌ای
 - ruleهای opt-in از داده محلی و rate-limited؛ quiet hours، dedupe، timezone و notification channel.
 - snooze/disable/revoke tests؛ reminder هیچ‌وقت completion را ثبت نکند.
 
@@ -128,4 +125,4 @@
 - **Q-U:** پس از Release Candidate و approval کتبی؛ در این برنامه اجرایی نیستند.
 
 ## اقدام بعدی
-P1-B persistence پس از شکست مستقل migration fixtures و legacy backup همچنان Blocked است؛ domain core فقط منطق خالص است و هیچ داده MT5 را بدون تأیید/Room migration ذخیره نمی‌کند؛ P4 Heavy UI/TalkBack و Device QA بازند.
+P1-B persistence همچنان Blocked است و بدون جداسازی علت‌های migration/restore بازگشایی نمی‌شود؛ O3 ساعت سشن‌ها با DST، زمان تهران و offset ذخیره‌شده بروکر تکمیل شد؛ P4 Heavy UI/TalkBack و Device QA بازند؛ گروه بعدی K3 گزارش‌ها و فرمول‌هاست.
