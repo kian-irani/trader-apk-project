@@ -10,6 +10,7 @@ from docs_sync_policy import (
     donation_wallet_errors,
     milestone_ids,
     milestone_parity_errors,
+    offline_first_errors,
     schema_version_errors,
     table_milestone_states,
 )
@@ -60,6 +61,26 @@ class SchemaParityTests(unittest.TestCase):
             CURRENT_DOCUMENTS,
         )
         self.assertTrue(any("RoomStorage.kt" in error for error in errors))
+
+
+class OfflineFirstPolicyTests(unittest.TestCase):
+    def test_current_public_docs_declare_offline_first_scope(self) -> None:
+        documents = {
+            "README.md": "The current product is local-first and offline-first.",
+            "README.fa.md": "محصول فعلی Offline-first است.",
+            "docs/FEATURES.md": "| Offline/local-first | No backend in the MVP |",
+            "docs/STATUS.md": "Native Android remains Offline-first.",
+        }
+        self.assertEqual([], offline_first_errors(documents))
+
+    def test_missing_offline_first_boundary_is_reported(self) -> None:
+        documents = {
+            "README.md": "The app is offline-first.",
+            "docs/FEATURES.md": "Backend capabilities may be added.",
+        }
+        errors = offline_first_errors(documents)
+        self.assertEqual(1, len(errors))
+        self.assertIn("FEATURES.md", errors[0])
 
 
 class MilestoneParsingTests(unittest.TestCase):
