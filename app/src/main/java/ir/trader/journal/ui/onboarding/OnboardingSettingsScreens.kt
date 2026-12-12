@@ -391,7 +391,15 @@ fun OnboardingScreen(
                                     if (sleep) add("sleep")
                                     if (trading) add("trading")
                                 },
-                            ))
+                            )
+                            if (showTemplateSelection && templatePreview != null) {
+                                onboardingScope.launch {
+                                    onApplyTemplate(templatePreview)
+                                    onComplete(completedSettings)
+                                }
+                            } else {
+                                onComplete(completedSettings)
+                            }
                         }
                     },
                     modifier = Modifier.weight(1f).testTag("onboarding_save"),
