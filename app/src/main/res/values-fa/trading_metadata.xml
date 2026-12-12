@@ -49,7 +49,7 @@
     <string name="trading_metadata_maximum_lot">حداکثر لات</string>
     <string name="position_size_preview_title">برآورد حجم صرفاً در ژورنال</string>
     <string name="position_size_preview_value">حجم برآوردی: %1$s لات • زیان برآوردی در حد ضرر: %2$s %3$s</string>
-    <string name="position_size_preview_budget">سرمایه: %1$s • بودجه ریسک: %2$s • تعداد تیک تا حد ضرر: %3$s</string>
+    <string name="position_size_preview_budget">سرمایه: %1$s %4$s • بودجه ریسک: %2$s %4$s • تعداد تیک تا حد ضرر: %3$s</string>
     <string name="position_size_capped_maximum">نتیجه به حداکثر لات واردشده توسط کاربر محدود شده است.</string>
     <string name="position_size_advisory_disclaimer">فقط یک برآورد است؛ موجودی بروکر، تضمین یا سفارش نیست. تبدیل ارز انجام نمی‌شود. پیش از هر تصمیم، منبع و همه مقادیر را بررسی کنید.</string>
     <string name="position_size_account_label_missing">برای محاسبه، نام حساب ژورنال لازم است.</string>
