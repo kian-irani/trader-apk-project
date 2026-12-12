@@ -42,6 +42,7 @@ import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.domain.model.defaultPlannerTemplates
 import ir.trader.journal.domain.scheduling.PlannerPlanGenerator
+import ir.trader.journal.domain.model.PlannerRoutineConstraints
 import ir.trader.journal.domain.model.Reminder
 import ir.trader.journal.domain.model.WorkoutPlan
 import ir.trader.journal.domain.model.WorkoutSession
@@ -434,6 +435,12 @@ fun AppNavigation(container: TraderAppContainer) {
                             dayCount = dayCount,
                             today = today,
                             generatedAtEpochMillis = System.currentTimeMillis(),
+                            routineConstraints = PlannerRoutineConstraints(
+                                timezoneId = settings.timezoneId,
+                                wakeTimeLocal = settings.wakeTimeLocal,
+                                sleepTimeLocal = settings.sleepTimeLocal,
+                                trainingDaysMask = settings.trainingDaysMask,
+                            ),
                         )
                     },
                     onApplyGeneration = { preview ->
