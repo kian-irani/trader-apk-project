@@ -15,79 +15,57 @@
 
 ## گروه‌های اجرایی به ترتیب
 
-### 1. P1-B — ماندگارسازی و اتصال چرخه MT5
-**دامنه:** domain core مستقل از Room برای matching، partial-close ledger، append-only SL/TP history و preview تأیید کاربر اضافه شده است؛ این گروه اکنون فقط اتصال پایدار آن به Inbox/Journal/Backup را شامل می‌شود.
-- در یک migration واحد، semantic priceها، identityهای account/server/order/deal/position و SL/TP history را به Room اضافه کن؛ تا زمانی که منبع server در هر دو طرف معلوم نیست، تطبیق server-specific نباید ادعا یا حدس زده شود.
-- import guard را با exact ticket identity متصل کن؛ symbol/side/volume/time فقط hint بمانند؛ چند نتیجه همیشه Ambiguous و فقط قابل انتخاب در Review باشد.
-- partial-close fillها را با deal-ticket idempotency و محدودیت مجموع حجم در storage پایدار کن؛ duplicate/replay/out-of-order و تعارض ticket در transaction پوشش داده شوند.
-- Preview باید قبل از هر write، event و pending را تطبیق دهد؛ خروج، زمان و P/L/currency per-field تأیید شوند؛ P/L و currency با هم اعمال شوند؛ SL/TP تا وجود ستون‌های Initial/Current فقط history-only بمانند.
-- Room schema snapshot تولیدی، migration test، data-preservation test، backup codec version bump و backward-compatible restore test را در همان گروه پیاده کن؛ v7→v8، v8→v9 و legacy backup fixtures را به‌عنوان سه علت مستقل بررسی کن.
-**وضعیت:** domain core در این شاخه پیاده و unit-tested است؛ persistence/backup همچنان Blocked می‌ماند. تلاش قبلی پس از دو چرخه اصلاح با خطاهای مستقل fixture مهاجرت‌های 7→8 و 8→9 و decode نسخه قدیمی Backup بسته شد؛ همان patch تکرار نشود و فقط پس از جداسازی علت‌ها شاخه تازه ساخته شود.
-
-### 2. P4 — انسجام UI/UX و پوشش کیفیت Native
-**دامنه:** بستن ناوبری و stateهای واقعی در تمام مقصدهای اصلی، بدون ادعای جایگزینی QA دستگاه.
-- route inventory را با `AppDestination` و `AppNavigation` تطبیق بده؛ route مستقل Welcome باید از Settings قابل بازگشایی باشد و Back/Skip فقط به صفحه قبلی برگردد؛ هیچ setup ذخیره‌شده‌ای overwrite نشود.
-- Loading فقط تا رسیدن داده واقعی نمایش داده شود؛ Empty برای نبود داده ثبت‌شده باشد؛ archived habit history و active focus session به‌اشتباه Empty تلقی نشوند؛ خطای Backup/Restore و busy state پیام semantic و کنترل تکرار عملیات داشته باشند.
-- برای Planner، Life، Calendar/Personal، Wellness، Trading/MT5 Inbox، Reports، Backup، Settings و Onboarding، actionهای اصلی testTag پایدار و حالت‌های Disabled/Permission-denied/Success/Failure با پیام روشن حفظ شوند؛ Empty هرگز به معنی انجام‌شدن فعالیت نیست.
-- تست‌های Compose موجود و جدید باید RTL/LTR، اعداد مالی LTR، فونت 1.0/1.3/1.8 و TalkBack semantics را با assert معنادار پوشش دهند؛ Heavy suite شامل full destination matrix و screenshot review است.
-- Debug APK unsigned فقط با provenance دقیق CI؛ نه CI و نه APK جایگزین پذیرش فیزیکی Galaxy A53 نیست.
-**پذیرش:** Fast Gate سبز روی exact head؛ Heavy UI suite طبق سیاست روی SHA معتبر؛ Galaxy A53 فقط با اقدام مالک.
-
-### 3. L3 — آمار حرفه‌ای ژورنال
-- expectancy، profit factor، max drawdown بر حسب R، streak و breakdown نماد/session/weekday را از داده ثبت‌شده محاسبه کن.
-- heatmap کامل ۷×۲۴ بر اساس زمان بسته‌شدن و timezone انتخابی؛ breakdown سشن از ساعت کاری محلی تقریبی با هم‌پوشانی صریح؛ داده ناموجود/ارز مخلوط هرگز جمع نشود.
-- حداقل نمونه برای هر سلول/سشن، حالت خالی صریح، تست‌های DST/لبه/ارز و توضیح محدودیت آماری؛ بدون تغییر schema.
-
-### 4. L4 + L6 — فیلتر، خروجی و جست‌وجوی محلی
+### 1. L4 + L6 — فیلتر، خروجی و جست‌وجوی محلی
 - saved filters برای نماد/تاریخ/setup/session/account و ترکیب فیلترها.
 - export CSV/Markdown فقط از طریق SAF و با preview/redaction مناسب.
 - هسته `PersianTextNormalizer` برای ی/ي، ک/ك، ارقام، اعراب و ZWNJ در domain موجود است؛ آن را به جست‌وجوی notes/tags/symbol و saved filters متصل کن؛ بدون network.
 - هر تغییر Room در این گروه یک migration تجمیعی و تست سازگاری واحد داشته باشد.
 
-### 5. M1-M2 — قوانین ریسک و پیگیری Prop Firm
+### 2. M1-M2 — قوانین ریسک و پیگیری Prop Firm
 - `TradeRiskRuleEvaluator` برای daily loss، max trades/day و cooldown در domain موجود است؛ wiring به DataStore، rule editor، bannerهای Trading/Today و تست rehydrate لازم است؛ weekly loss و Prop Firm profile هنوز open هستند.
 - پروفایل Prop Firm فقط دستی؛ thresholdهای daily/overall drawdown و هشدار با منبع ورودی نمایش داده شوند.
 - هیچ سفارش یا پوزیشن اجرا/تغییر نمی‌شود و هیچ عدد فرضی ساخته نمی‌شود.
 
-### 6. M3-M4 — metadata و چندحسابی محلی
+### 3. M3-M4 — metadata و چندحسابی محلی
 - account/instrument metadata فقط user-entered و nullable؛ منبع و زمان تأیید مشخص باشد.
 - position sizing تا تکمیل balance/equity، tick/contract size، tick value، lot step/min/max و currency معتبر disabled بماند.
 - محاسبه فقط با metadata کامل، synthetic fixtures و rounding/currency-unavailable tests فعال شود.
 - چندحسابی و currency isolation را در repository/reporting و backup تست کن؛ credentials ممنوع.
 
-### 7. N1-N3 — بینش و مرور هفتگی آفلاین
+### 4. N1-N3 — بینش و مرور هفتگی آفلاین
 - correlation توصیفی sleep/habit/focus/hydration با trade outcomes، minimum sample و missing-data policy.
 - readiness/discipline score با formula versioned و وزن‌های قابل تنظیم و bounded.
 - weekly review محلی و قابل ویرایش؛ timezone و داده ناقص صریح؛ هیچ medical advice یا causal claim تولید نشود.
 
-### 8. O1 — قفل محلی اپ
+### 5. O1 — قفل محلی اپ
 - `AppLockPolicy` هسته lockout/backoff، timeout، clock rollback و PIN validation را دارد؛ BiometricPrompt، hash امن PIN با API پلتفرم، نگهداری state، Permission Center و مسیر recovery هنوز open هستند؛ هیچ biometric data یا plaintext PIN ذخیره نشود.
 - biometric unavailable/enrollment changed، background/resume و recovery tests؛ permission rationale/revoke guidance.
 
-### 9. O2 — Widget، quick capture و Tile
+### 6. O2 — Widget، quick capture و Tile
 - Today/Next task snapshot با empty/stale state؛ quick capture فقط task یا trade note.
 - Quick Settings Tile فقط navigation یا quick capture بی‌خطر؛ هیچ order action یا متن حساس روی lock screen.
 - process death، update و privacy tests؛ permission جدید اضافه نشود.
 
 
-### 10. O4 — Tablet/Foldable و تنظیمات حرکتی
+### 7. O4 — Tablet/Foldable و تنظیمات حرکتی
 - window size classes، fold/unfold، multi-window و adaptive navigation.
 - dynamic color opt-in با contrast semantic؛ reduced-motion preference رعایت شود.
 - RTL/LTR و font scale در Heavy UI suite پوشش داده شود.
 
-### 11. O6 — پشتیبان‌گیری زمان‌بندی‌شده
+### 8. O6 — پشتیبان‌گیری زمان‌بندی‌شده
 - WorkManager محلی و بدون foreground service؛ SAF URI با grant قابل revoke و recovery.
 - atomic temp/replace، آخرین backup status و هشدار عدم پشتیبان برای N روز.
 - retry/process death/reboot/storage full/SAF revoke/restore tests؛ بدون INTERNET.
 
-### 12. O7 — یادآور زمینه‌ای
+### 9. O7 — یادآور زمینه‌ای
 - ruleهای opt-in از داده محلی و rate-limited؛ quiet hours، dedupe، timezone و notification channel.
 - snooze/disable/revoke tests؛ reminder هیچ‌وقت completion را ثبت نکند.
 
 ## Blocked / Needs-User
 
 - **Local data deletion:** پاک‌سازی کامل داده‌های Room در این گروه ارائه نمی‌شود؛ پیش از پیاده‌سازی به طراحی جداگانه برای تأیید صریح، پشتیبان‌گیری و بازیابی نیاز دارد.
-- **P1-B persistence:** Room/Backup wiring برای semantic price، exact identity، partial-close fills و Initial/Current SL/TP همچنان Blocked است؛ parser و domain core در main باقی می‌مانند و inbox این داده‌ها را تا migration سازگار fail-closed رد می‌کند.
+- **P1-B persistence:** Room/Backup wiring برای semantic price، exact identity، partial-close fills و Initial/Current SL/TP همچنان Blocked است؛ migrationهای 7→8 و 8→9 و decode نسخه قدیمی Backup سه root-cause مستقل دارند؛ patch قبلی تکرار نشود و فقط پس از جداسازی fixture-level علت‌ها بازگشایی شود.
+- **P4 / K2 UI acceptance:** تغییرهای پایه route/state و RTL/font-scale در main هستند؛ full destination matrix، Roborazzi و TalkBack در Heavy validation فقط برای release preparation اجرا می‌شوند؛ Galaxy A53 و TalkBack واقعی Needs-User/مالک‌محور است؛ تا پیش از آن QA دستگاه Done نمی‌شود.
 - **K2:** فقط با دستور مالک در Release preparation و Heavy suite.
 - **K5 و QA فیزیکی:** Galaxy A53 و دسترسی‌های واقعی، فقط توسط مالک.
 - **L5:** پیوست screenshot تا ADR اندازه/backup و تأیید مالک متوقف است.
@@ -97,4 +75,4 @@
 - **Q-U:** پس از Release Candidate و approval کتبی؛ در این برنامه اجرایی نیستند.
 
 ## اقدام بعدی
-P1-B persistence همچنان Blocked است؛ failureهای migration 7→8، migration 8→9 و legacy backup decode مستقل باقی می‌مانند. P4 Heavy UI/TalkBack و Galaxy A53 نیازمند پذیرش مالک‌اند؛ گروه بعدی L3 statistics v2 است.
+L3 statistics v2 تکمیل شد؛ P1-B persistence همچنان تا جداسازی مستقل خطاهای migration/backup Blocked است و P4 Heavy/TalkBack و Galaxy A53 در گروه پذیرش مالک‌محور می‌مانند؛ گروه اجرایی بعدی L4 + L6 است.
