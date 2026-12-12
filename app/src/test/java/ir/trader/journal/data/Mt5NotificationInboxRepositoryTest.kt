@@ -316,4 +316,27 @@ class Mt5NotificationInboxRepositoryTest {
         RuntimeEnvironment.getApplication(),
         TraderDatabase::class.java,
     ).allowMainThreadQueries().build()
+
+    @Test
+    fun rejectsPositionModifiedUntilTheInboxSchemaCanPreserveItsBeforeAndAfterValues() = runBlocking {
+        val database = newDatabase()
+        try {
+            val repository = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
+            val event = Mt5NotificationParser.parse(
+                "'91616169': position sell 0.02 BTCUSD modified: sl: 1, tp: 2 -> sl: 3, tp: 4",
+                1_800_000_000_000L,
+            )!!
+
+            assertEquals(Mt5EventKind.POSITION_MODIFIED, event.eventKind)
+            assertEquals(
+                Mt5NotificationCaptureOutcome.REJECTED,
+                repository.capture("position-modified-notification", event, 1_800_000_000_010L),
+            )
+            assertTrue(repository.observePending().first().isEmpty())
+            assertTrue(repository.observeRecent().first().isEmpty())
+        } finally {
+            database.close()
+        }
+    }
+
 }
