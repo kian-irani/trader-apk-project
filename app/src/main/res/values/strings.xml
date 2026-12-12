@@ -52,4 +52,5 @@
     <string name="settings_risk_placeholder_detail">Risk limits and prop-firm rules are not configured yet. Position sizing remains disabled until valid account and instrument metadata is supplied.</string>
     <string name="settings_health_placeholder_title">Health data</string>
     <string name="settings_health_placeholder_detail">Health Connect is optional and read-only. No health permission is requested from this screen.</string>
+    <string name="onboarding_template_apply_error">The selected plan could not be applied. Review the template and try again.</string>
 </resources>
