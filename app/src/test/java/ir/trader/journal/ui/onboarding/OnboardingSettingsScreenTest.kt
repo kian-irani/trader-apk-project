@@ -207,6 +207,21 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun settingsRejectMalformedTradingWindowWithoutSaving() {
+        var saved: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true)) { saved = it }
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_trading_windows").performScrollTo().performTextInput("25:00-26:00")
+        composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
+        composeRule.onNodeWithText("پنجره معاملاتی را با قالب HH:mm-HH:mm وارد کنید.").assertExists()
+        composeRule.runOnIdle { assertEquals(null, saved) }
+    }
+
+    @Test
     fun settingsCanSelectAndPersistAmoledTheme() {
         var saved: AppSettings? = null
         composeRule.setContent {
