@@ -11,19 +11,18 @@ import ir.trader.journal.data.backup.FullAppRoomBackupRepository
 import ir.trader.journal.data.repository.*
 import ir.trader.journal.data.settings.AppSettingsRepository
 import ir.trader.journal.data.settings.SavedTradeFiltersRepository
-import ir.trader.journal.data.settings.TradeRiskRulesRepository
 
 class TraderAppContainer(context: Context) {
     private val database = DatabaseFactory.get(context)
     val settings = AppSettingsRepository(context)
     val savedTradeFiltersRepository = SavedTradeFiltersRepository(context)
-    val tradeRiskRulesRepository = TradeRiskRulesRepository(context)
     val plannerRepository = RoomPlannerRepository(database.plannerTaskDao())
     val plannerTemplateRepository = RoomPlannerTemplateRepository(database.plannerTemplateDao())
     val sleepRepository = RoomSleepRepository(database.sleepRecordDao())
     val habitRepository = RoomHabitRepository(database.habitDao())
     val tradeRepository = RoomTradeRepository(database.tradeRecordDao())
     val tradeSetupRepository = RoomTradeSetupRepository(database.tradeSetupDao())
+    val tradingMetadataRepository = RoomTradingMetadataRepository(database.tradingAccountMetadataDao(), database.instrumentMetadataDao())
     val reminderRepository = DataStoreReminderRepository(context)
     val workoutRepository = RoomWorkoutRepository(database.workoutDao())
     val hydrationRepository = RoomHydrationRepository(database.hydrationDao())
