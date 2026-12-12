@@ -189,6 +189,24 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun settingsCanConfigureAnOvernightTradingWindow() {
+        var saved: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true)) { saved = it }
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_trading_windows").performScrollTo().performTextInput("22:00-02:00")
+        composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
+        composeRule.runOnIdle {
+            assertEquals(1, saved?.tradingWindows?.size)
+            assertEquals(22 * 60, saved?.tradingWindows?.single()?.startMinuteOfDay)
+            assertEquals(4 * 60, saved?.tradingWindows?.single()?.durationMinutes)
+        }
+    }
+
+    @Test
     fun settingsCanSelectAndPersistAmoledTheme() {
         var saved: AppSettings? = null
         composeRule.setContent {
