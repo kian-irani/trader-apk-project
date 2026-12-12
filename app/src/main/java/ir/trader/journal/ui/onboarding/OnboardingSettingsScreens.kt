@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -460,6 +461,7 @@ fun SettingsScreen(
     onSave: (AppSettings) -> Unit,
 ) {
     var searchQuery by remember(settings) { mutableStateOf("") }
+    var selectedGroup by remember(settings) { mutableStateOf("all") }
     var tradingWindowsText by remember(settings) { mutableStateOf(formatTradingWindowsInput(settings.tradingWindows)) }
     var displayName by remember(settings) { mutableStateOf(settings.displayName) }
     var wakeTime by remember(settings) { mutableStateOf(settings.wakeTimeLocal) }
@@ -519,17 +521,32 @@ fun SettingsScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    val showBackup = settingsSearchMatches(searchQuery, "backup", "restore", "پشتیبان‌گیری", "بازیابی اطلاعات")
-    val showProfile = settingsSearchMatches(searchQuery, "profile", "name", "پروفایل", "نام نمایشی")
-    val showRoutine = settingsSearchMatches(searchQuery, "routine", "wake", "sleep", "training", "روتین", "خواب", "بیداری", "تمرین")
-    val showTradingWindows = settingsSearchMatches(searchQuery, "trading window", "market session", "پنجره معاملاتی", "سشن بازار")
-    val showTimezone = settingsSearchMatches(searchQuery, "timezone", "time zone", "منطقه زمانی", "زمان")
-    val showLocale = settingsSearchMatches(searchQuery, "language", "locale", "زبان")
-    val showUnits = settingsSearchMatches(searchQuery, "units", "measurement", "واحد اندازه‌گیری")
-    val showTheme = settingsSearchMatches(searchQuery, "theme", "appearance", "پوسته", "تم")
-    val showSymbol = settingsSearchMatches(searchQuery, "symbol", "market", "نماد بازار")
-    val showBrokerOffset = settingsSearchMatches(searchQuery, "broker", "utc", "اختلاف ساعت", "بروکر")
-    val showAllModules = settingsSearchMatches(searchQuery, "modules", "module", "ماژول‌ها", "بخش‌های فعال")
+    fun groupMatches(vararg groups: String) = selectedGroup == "all" || selectedGroup in groups
+    val settingsGroups = listOf(
+        "all" to stringResource(R.string.settings_group_all),
+        "profile" to stringResource(R.string.settings_group_profile),
+        "general" to stringResource(R.string.settings_group_general),
+        "daily" to stringResource(R.string.settings_group_daily),
+        "trading" to stringResource(R.string.settings_group_trading),
+        "risk" to stringResource(R.string.settings_group_risk),
+        "reminders" to stringResource(R.string.settings_group_reminders),
+        "mt5" to stringResource(R.string.settings_group_mt5),
+        "health" to stringResource(R.string.settings_group_health),
+        "modules" to stringResource(R.string.settings_group_modules),
+        "backup" to stringResource(R.string.settings_group_backup),
+        "privacy" to stringResource(R.string.settings_group_privacy),
+    )
+    val showBackup = groupMatches("backup") && settingsSearchMatches(searchQuery, "backup", "restore", "پشتیبان‌گیری", "بازیابی اطلاعات")
+    val showProfile = groupMatches("profile") && settingsSearchMatches(searchQuery, "profile", "name", "پروفایل", "نام نمایشی")
+    val showRoutine = groupMatches("daily") && settingsSearchMatches(searchQuery, "routine", "wake", "sleep", "training", "روتین", "خواب", "بیداری", "تمرین")
+    val showTradingWindows = groupMatches("trading", "risk") && settingsSearchMatches(searchQuery, "trading window", "market session", "پنجره معاملاتی", "سشن بازار")
+    val showTimezone = groupMatches("general") && settingsSearchMatches(searchQuery, "timezone", "time zone", "منطقه زمانی", "زمان")
+    val showLocale = groupMatches("general") && settingsSearchMatches(searchQuery, "language", "locale", "زبان")
+    val showUnits = groupMatches("general") && settingsSearchMatches(searchQuery, "units", "measurement", "واحد اندازه‌گیری")
+    val showTheme = groupMatches("general") && settingsSearchMatches(searchQuery, "theme", "appearance", "پوسته", "تم")
+    val showSymbol = groupMatches("trading") && settingsSearchMatches(searchQuery, "symbol", "market", "نماد بازار")
+    val showBrokerOffset = groupMatches("trading") && settingsSearchMatches(searchQuery, "broker", "utc", "اختلاف ساعت", "بروکر")
+    val showAllModules = groupMatches("modules") && settingsSearchMatches(searchQuery, "modules", "module", "ماژول‌ها", "بخش‌های فعال")
     val visibleModules = AppModuleRegistry.modules.filter { module ->
         searchQuery.isBlank() || showAllModules ||
             settingsSearchMatches(
@@ -540,9 +557,9 @@ fun SettingsScreen(
             )
     }
     val showModules = visibleModules.isNotEmpty()
-    val showNotifications = settingsSearchMatches(searchQuery, "notifications", "اعلان‌های برنامه", "اعلان‌ها", "نوتیفیکیشن")
-    val showMt5Consent = settingsSearchMatches(searchQuery, "mt5", "auto journal", "ژورنال خودکار", "رضایت اعلان", "ترید")
-    val showPermissionCenter = settingsSearchMatches(searchQuery, "permissions", "permission", "access", "مجوز", "دسترسی", "آلارم", "اعلان")
+    val showNotifications = groupMatches("reminders") && settingsSearchMatches(searchQuery, "notifications", "اعلان‌های برنامه", "اعلان‌ها", "نوتیفیکیشن")
+    val showMt5Consent = groupMatches("mt5") && settingsSearchMatches(searchQuery, "mt5", "auto journal", "ژورنال خودکار", "رضایت اعلان", "ترید")
+    val showPermissionCenter = groupMatches("privacy", "reminders", "mt5") && settingsSearchMatches(searchQuery, "permissions", "permission", "access", "مجوز", "دسترسی", "آلارم", "اعلان")
     val hasSearchResults = showBackup || showProfile || showRoutine || showTradingWindows || showTimezone || showLocale || showUnits || showTheme ||
         showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter
 
@@ -554,6 +571,19 @@ fun SettingsScreen(
             title = "تنظیمات برنامه",
             subtitle = "شخصی‌سازی تجربه، دسترسی‌ها و بخش‌های فعال برنامه",
         )
+        Row(
+            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
+        ) {
+            settingsGroups.forEach { (id, label) ->
+                androidx.compose.material3.FilterChip(
+                    selected = selectedGroup == id,
+                    onClick = { selectedGroup = id },
+                    label = { Text(label) },
+                    modifier = Modifier.testTag("settings_group_\${id}"),
+                )
+            }
+        }
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
