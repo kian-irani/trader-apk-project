@@ -12,6 +12,7 @@ import ir.trader.journal.data.local.HydrationEntryEntity
 import ir.trader.journal.data.local.Mt5NotificationInboxEntity
 import ir.trader.journal.data.local.NutritionEntryEntity
 import ir.trader.journal.data.local.PlannerTaskEntity
+import ir.trader.journal.data.local.PlannerTemplateEntity
 import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.TraderDatabase
@@ -40,6 +41,7 @@ data class FullAppRoomSnapshot(
     val calendarEvents: List<CalendarEventEntity>,
     val financeTransactions: List<FinanceTransactionEntity>,
     val mt5InboxEvents: List<Mt5NotificationInboxEntity>,
+    val plannerTemplates: List<PlannerTemplateEntity> = emptyList(),
 )
 
 class FullAppRoomBackupRepository(
@@ -67,6 +69,7 @@ class FullAppRoomBackupRepository(
                 calendarEvents = database.calendarEventDao().observeAll().first(),
                 financeTransactions = database.financeTransactionDao().observeAll().first(),
                 mt5InboxEvents = database.mt5NotificationInboxDao().observeRecent(500).first(),
+                plannerTemplates = database.plannerTemplateDao().observeAll().first(),
             ).also(::validateSnapshot)
         }
 
@@ -81,9 +84,11 @@ class FullAppRoomBackupRepository(
             val habits = database.habitDao()
             val workout = database.workoutDao()
             val inbox = database.mt5NotificationInboxDao()
+            val templates = database.plannerTemplateDao()
 
             // Delete children before parents to preserve foreign-key constraints.
             inbox.clearAll()
+            templates.clearAll()
             database.financeTransactionDao().clearAll()
             database.calendarEventDao().clearAll()
             database.focusSessionDao().clearAll()
@@ -117,6 +122,7 @@ class FullAppRoomBackupRepository(
             snapshot.mt5InboxEvents.forEach { event ->
                 check(inbox.insertIfNew(event) != -1L) { "Duplicate MT5 inbox event in backup" }
             }
+            snapshot.plannerTemplates.forEach { templates.upsert(it) }
         }
     }
 
@@ -128,6 +134,7 @@ class FullAppRoomBackupRepository(
             }
         }
         unique("planner tasks", snapshot.plannerTasks.map { it.id })
+        unique("planner templates", snapshot.plannerTemplates.map { it.id })
         unique("sleep records", snapshot.sleepRecords.map { it.id })
         unique("habits", snapshot.habits.map { it.id })
         unique("trade records", snapshot.tradeRecords.map { it.id })
