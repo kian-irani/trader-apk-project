@@ -521,7 +521,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     isLoading = tasks == null || selectedStatuses == null,
                 )
             }
-            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST - AppDestination.LIFE - AppDestination.FITNESS - AppDestination.PERSONAL - AppDestination.TRADING - AppDestination.REPORTS - AppDestination.BACKUP).forEach { destination ->
+            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.WELCOME_TOUR - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST - AppDestination.LIFE - AppDestination.FITNESS - AppDestination.PERSONAL - AppDestination.TRADING - AppDestination.REPORTS - AppDestination.BACKUP).forEach { destination ->
                 composable(destination.route) {
                     DestinationPlaceholder(
                         destination = destination,
