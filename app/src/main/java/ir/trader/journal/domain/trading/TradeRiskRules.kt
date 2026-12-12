@@ -89,8 +89,10 @@ object TradeRiskRuleEvaluator {
             val target = normalizedAlias(alias)
             return if (alias == null) all else all.filter { normalizedAlias(it.accountAlias) == target }
         }
-        fun hasAmbiguousAccountScope(alias: String?): Boolean =
-            alias == null && all.map { normalizedAlias(it.accountAlias) }.distinct().size > 1
+        fun hasAmbiguousAccountScope(alias: String?): Boolean = when {
+            alias == null -> all.map { normalizedAlias(it.accountAlias) }.distinct().size > 1
+            else -> all.any { normalizedAlias(it.accountAlias) == null }
+        }
         fun unknown(limit: Double) = RuleEvaluation(rule, RuleStatus.UNKNOWN, null, limit)
         fun evaluateRealizedDrawdown(
             limit: Double,
