@@ -161,12 +161,16 @@ def main() -> None:
                 fail(f"{source_name} must not persist/log raw notification content: {forbidden}")
 
     access_source = ROOT / "app/src/main/java/ir/trader/journal/ui/onboarding/NotificationListenerAccess.kt"
-    settings_source = ROOT / "app/src/main/java/ir/trader/journal/ui/onboarding/OnboardingSettingsScreens.kt"
+    settings_sources = (
+        ROOT / "app/src/main/java/ir/trader/journal/ui/onboarding/SettingsScreen.kt",
+        ROOT / "app/src/main/java/ir/trader/journal/ui/onboarding/SettingsMt5ConsentSection.kt",
+        ROOT / "app/src/main/java/ir/trader/journal/ui/onboarding/SettingsPermissionCenter.kt",
+    )
     trading_source = ROOT / "app/src/main/java/ir/trader/journal/ui/trading/TradingScreens.kt"
     navigation_source = ROOT / "app/src/main/java/ir/trader/journal/ui/navigation/AppNavigation.kt"
     try:
         access_code = access_source.read_text(encoding="utf-8")
-        settings_code = settings_source.read_text(encoding="utf-8")
+        settings_code = "\\n".join(path.read_text(encoding="utf-8") for path in settings_sources)
         trading_code = trading_source.read_text(encoding="utf-8")
         navigation_code = navigation_source.read_text(encoding="utf-8")
     except OSError as exc:
