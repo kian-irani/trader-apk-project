@@ -243,6 +243,7 @@ fun PlannerScreen(
     onPreviewGeneration: (suspend (String, LocalDate, Int) -> PlannerGenerationPreview)? = null,
     onApplyGeneration: (suspend (PlannerGenerationPreview) -> Unit)? = null,
     onSaveTemplate: (suspend (PlannerTemplate) -> Unit)? = null,
+    onDeleteTemplate: (suspend (String) -> Unit)? = null,
     isLoading: Boolean = false,
 ) {
     var editingTask by remember { mutableStateOf<PlannerTask?>(null) }
@@ -310,6 +311,7 @@ fun PlannerScreen(
             onPreview = onPreviewGeneration,
             onApply = onApplyGeneration,
             onSaveTemplate = onSaveTemplate,
+            onDeleteTemplate = onDeleteTemplate,
         )
     }
 
@@ -350,6 +352,7 @@ private fun PlannerTemplateGenerationDialog(
     onPreview: suspend (String, LocalDate, Int) -> PlannerGenerationPreview,
     onApply: suspend (PlannerGenerationPreview) -> Unit,
     onSaveTemplate: (suspend (PlannerTemplate) -> Unit)?,
+    onDeleteTemplate: (suspend (String) -> Unit)?,
 ) {
     val scope = rememberCoroutineScope()
     var selectedTemplateId by remember(templates) { mutableStateOf(templates.firstOrNull()?.id.orEmpty()) }
@@ -359,6 +362,11 @@ private fun PlannerTemplateGenerationDialog(
     var error by remember { mutableStateOf<String?>(null) }
     var saveTemplateName by remember { mutableStateOf("") }
     var showSaveTemplate by remember { mutableStateOf(false) }
+    var showEditTemplate by remember { mutableStateOf(false) }
+    var showDeleteTemplate by remember { mutableStateOf(false) }
+    var editTemplateName by remember { mutableStateOf("") }
+    var editTemplateActivities by remember { mutableStateOf(emptyList<PlannerTemplateActivity>()) }
+    var titleEdits by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     val selectedTemplate = templates.firstOrNull { it.id == selectedTemplateId }
 
     AlertDialog(
@@ -380,6 +388,24 @@ private fun PlannerTemplateGenerationDialog(
                         },
                         label = { Text("${template.name} · نسخه ${template.version}") },
                     )
+                }
+                if (selectedTemplate != null && !selectedTemplate.isBuiltIn && onSaveTemplate != null) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                        TextButton(
+                            onClick = {
+                                editTemplateName = selectedTemplate.name
+                                editTemplateActivities = selectedTemplate.activities
+                                showEditTemplate = true
+                            },
+                            modifier = Modifier.testTag("planner_edit_template"),
+                        ) { Text("ویرایش قالب") }
+                        if (onDeleteTemplate != null) {
+                            TextButton(
+                                onClick = { showDeleteTemplate = true },
+                                modifier = Modifier.testTag("planner_delete_template"),
+                            ) { Text("حذف قالب") }
+                        }
+                    }
                 }
                 Text("بازه تولید", style = MaterialTheme.typography.titleSmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
@@ -407,6 +433,20 @@ private fun PlannerTemplateGenerationDialog(
                             Text("ایجاد: ${result.createCount}  •  جایگزینی امن: ${result.replaceCount}")
                             Text("حذف فعالیت‌های تولیدی منسوخ: ${result.taskIdsToDelete.size}")
                             Text("محافظت‌شده: ${result.protectedTaskIds.size}  •  تعارض زمان: ${result.conflicts.size}")
+                            result.tasksToUpsert.take(12).forEach { task ->
+                                OutlinedTextField(
+                                    value = titleEdits[task.id] ?: task.title,
+                                    onValueChange = { updatedTitle ->
+                                        titleEdits = titleEdits + (task.id to updatedTitle)
+                                    },
+                                    label = { Text(task.scheduledDateEpochDay?.let { LocalDate.ofEpochDay(it).toString() } ?: "فعالیت") },
+                                    singleLine = true,
+                                    modifier = Modifier.fillMaxWidth().testTag("planner_preview_title_${task.id}"),
+                                )
+                            }
+                            if (result.tasksToUpsert.size > 12) {
+                                Text("و ${result.tasksToUpsert.size - 12} فعالیت دیگر در پیش‌نمایش", style = MaterialTheme.typography.bodySmall)
+                            }
                             result.conflicts.take(4).forEach { conflict ->
                                 Text(
                                     "تداخل «${conflict.proposed.title}» با «${conflict.existing.title}»",
@@ -445,16 +485,24 @@ private fun PlannerTemplateGenerationDialog(
                             }
                         },
                         modifier = Modifier.testTag("planner_preview_template"),
-                    ) { Text(if (busy) "در حال بررسی…" else "پیش‌نمایش") }
+                    ) {
+                        titleEdits = emptyMap()
+                        Text(if (busy) "در حال بررسی…" else "پیش‌نمایش")
+                    }
                 } else {
                     Button(
                         enabled = preview?.canApply == true && !busy,
                         onClick = {
                             val ready = preview ?: return@Button
+                            val editedTasks = ready.tasksToUpsert.map { task ->
+                                val editedTitle = titleEdits[task.id]?.trim().orEmpty()
+                                if (editedTitle.isBlank() || editedTitle == task.title) task
+                                else task.copy(title = editedTitle)
+                            }
                             busy = true
                             error = null
                             scope.launch {
-                                runCatching { onApply(ready) }
+                                runCatching { onApply(ready.copy(tasksToUpsert = editedTasks)) }
                                     .onSuccess { onDismiss() }
                                     .onFailure { error = it.message ?: "اعمال برنامه انجام نشد." }
                                 busy = false
@@ -473,6 +521,93 @@ private fun PlannerTemplateGenerationDialog(
             }
         },
     )
+
+    if (showEditTemplate && selectedTemplate != null && onSaveTemplate != null) {
+        AlertDialog(
+            onDismissRequest = { if (!busy) showEditTemplate = false },
+            title = { Text("ویرایش قالب شخصی") },
+            text = {
+                Column(
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 520.dp).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                ) {
+                    OutlinedTextField(
+                        value = editTemplateName,
+                        onValueChange = { editTemplateName = it },
+                        label = { Text("نام قالب") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().testTag("planner_edit_template_name"),
+                    )
+                    editTemplateActivities.forEachIndexed { index, activity ->
+                        OutlinedTextField(
+                            value = activity.title,
+                            onValueChange = { value ->
+                                editTemplateActivities = editTemplateActivities.toMutableList().also {
+                                    it[index] = activity.copy(title = value)
+                                }
+                            },
+                            label = { Text("فعالیت ${index + 1}") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth().testTag("planner_edit_template_activity_${activity.id}"),
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                Button(
+                    enabled = editTemplateName.isNotBlank() && editTemplateActivities.all { it.title.isNotBlank() } && !busy,
+                    onClick = {
+                        val updated = selectedTemplate.copy(
+                            name = editTemplateName.trim(),
+                            activities = editTemplateActivities,
+                            updatedAtEpochMillis = System.currentTimeMillis(),
+                        )
+                        busy = true
+                        scope.launch {
+                            runCatching { onSaveTemplate(updated) }
+                                .onSuccess { showEditTemplate = false; preview = null }
+                                .onFailure { error = it.message ?: "ویرایش قالب انجام نشد." }
+                            busy = false
+                        }
+                    },
+                    modifier = Modifier.testTag("planner_save_template_edit"),
+                ) { Text("ذخیره تغییرات") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showEditTemplate = false }, enabled = !busy) { Text("انصراف") }
+            },
+        )
+    }
+    if (showDeleteTemplate && selectedTemplate != null && onDeleteTemplate != null) {
+        AlertDialog(
+            onDismissRequest = { if (!busy) showDeleteTemplate = false },
+            title = { Text("حذف قالب شخصی؟") },
+            text = { Text("فقط قالب «${selectedTemplate.name}» حذف می‌شود؛ فعالیت‌های ایجادشده و ژورنال تغییر نمی‌کنند.") },
+            confirmButton = {
+                Button(
+                    enabled = !busy,
+                    onClick = {
+                        val id = selectedTemplate.id
+                        busy = true
+                        scope.launch {
+                            runCatching { onDeleteTemplate(id) }
+                                .onSuccess {
+                                    showDeleteTemplate = false
+                                    selectedTemplateId = templates.firstOrNull { it.id != id }?.id.orEmpty()
+                                    preview = null
+                                }
+                                .onFailure { error = it.message ?: "حذف قالب انجام نشد." }
+                            busy = false
+                        }
+                    },
+                    modifier = Modifier.testTag("planner_confirm_delete_template"),
+                ) { Text("حذف") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteTemplate = false }, enabled = !busy) { Text("انصراف") }
+            },
+        )
+    }
 
     if (showSaveTemplate && onSaveTemplate != null) {
         AlertDialog(
