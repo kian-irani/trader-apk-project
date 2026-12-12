@@ -42,6 +42,9 @@ import ir.trader.journal.ui.dashboard.DailyProgressRing
 import ir.trader.journal.ui.dashboard.DailyTimeline
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.domain.model.PlannerTemplate
+import ir.trader.journal.domain.model.PlannerTemplateActivity
+import ir.trader.journal.domain.model.PlannerGenerationPreview
 import ir.trader.journal.domain.scheduling.nextPlannerTask
 import ir.trader.journal.domain.scheduling.scheduledTasksForDate
 import ir.trader.journal.domain.scheduling.summarizePlannerDay
@@ -236,11 +239,16 @@ fun PlannerScreen(
     onDateChange: (LocalDate) -> Unit,
     onSaveTask: suspend (PlannerTask) -> Unit,
     onDeleteTask: suspend (String) -> Unit,
+    templates: List<PlannerTemplate> = emptyList(),
+    onPreviewGeneration: (suspend (String, LocalDate, Int) -> PlannerGenerationPreview)? = null,
+    onApplyGeneration: (suspend (PlannerGenerationPreview) -> Unit)? = null,
+    onSaveTemplate: (suspend (PlannerTemplate) -> Unit)? = null,
     isLoading: Boolean = false,
 ) {
     var editingTask by remember { mutableStateOf<PlannerTask?>(null) }
     var showEditor by remember { mutableStateOf(false) }
     var showDatePicker by remember { mutableStateOf(false) }
+    var showTemplateGeneration by remember { mutableStateOf(false) }
     val locale = remember(localeTag) { Locale.forLanguageTag(localeTag) }
     val dayTasks = scheduledTasksForDate(tasks, selectedDate)
     val summary = summarizePlannerDay(tasks, statuses, selectedDate)
@@ -285,6 +293,24 @@ fun PlannerScreen(
             onClick = { editingTask = null; showEditor = true },
             modifier = Modifier.fillMaxWidth().testTag("planner_add_task"),
         ) { Text("افزودن فعالیت") }
+        if (templates.isNotEmpty() && onPreviewGeneration != null && onApplyGeneration != null) {
+            TextButton(
+                onClick = { showTemplateGeneration = true },
+                modifier = Modifier.fillMaxWidth().testTag("planner_open_templates"),
+            ) { Text("ساخت برنامه از قالب") }
+        }
+    }
+
+    if (showTemplateGeneration && onPreviewGeneration != null && onApplyGeneration != null) {
+        PlannerTemplateGenerationDialog(
+            templates = templates,
+            selectedDate = selectedDate,
+            dayTasks = dayTasks,
+            onDismiss = { showTemplateGeneration = false },
+            onPreview = onPreviewGeneration,
+            onApply = onApplyGeneration,
+            onSaveTemplate = onSaveTemplate,
+        )
     }
 
     if (showEditor) {
@@ -313,6 +339,196 @@ fun PlannerScreen(
         ) { DatePicker(state = pickerState) }
     }
 }
+
+
+@Composable
+private fun PlannerTemplateGenerationDialog(
+    templates: List<PlannerTemplate>,
+    selectedDate: LocalDate,
+    dayTasks: List<PlannerTask>,
+    onDismiss: () -> Unit,
+    onPreview: suspend (String, LocalDate, Int) -> PlannerGenerationPreview,
+    onApply: suspend (PlannerGenerationPreview) -> Unit,
+    onSaveTemplate: (suspend (PlannerTemplate) -> Unit)?,
+) {
+    val scope = rememberCoroutineScope()
+    var selectedTemplateId by remember(templates) { mutableStateOf(templates.firstOrNull()?.id.orEmpty()) }
+    var dayCount by remember { mutableStateOf(7) }
+    var preview by remember { mutableStateOf<PlannerGenerationPreview?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var saveTemplateName by remember { mutableStateOf("") }
+    var showSaveTemplate by remember { mutableStateOf(false) }
+    val selectedTemplate = templates.firstOrNull { it.id == selectedTemplateId }
+
+    AlertDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        title = { Text("قالب و تولید برنامه") },
+        text = {
+            Column(
+                modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+            ) {
+                Text("قالب برنامه", style = MaterialTheme.typography.titleSmall)
+                templates.forEach { template ->
+                    FilterChip(
+                        selected = selectedTemplateId == template.id,
+                        onClick = {
+                            selectedTemplateId = template.id
+                            preview = null
+                            error = null
+                        },
+                        label = { Text("${template.name} · نسخه ${template.version}") },
+                    )
+                }
+                Text("بازه تولید", style = MaterialTheme.typography.titleSmall)
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                    listOf(7, 14, 28).forEach { days ->
+                        FilterChip(
+                            selected = dayCount == days,
+                            onClick = { dayCount = days; preview = null },
+                            label = { Text("$days روز") },
+                        )
+                    }
+                }
+                Text(
+                    "از ${selectedDate.format(DateTimeFormatter.ISO_LOCAL_DATE)}؛ امروز و روزهای گذشته تغییر نمی‌کنند.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                preview?.let { result ->
+                    Card(modifier = Modifier.fillMaxWidth()) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(TraderSpacing.md),
+                            verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
+                        ) {
+                            Text("پیش‌نمایش: ${result.templateName}", style = MaterialTheme.typography.titleSmall)
+                            Text("ایجاد: ${result.createCount}  •  جایگزینی امن: ${result.replaceCount}")
+                            Text("حذف فعالیت‌های تولیدی منسوخ: ${result.taskIdsToDelete.size}")
+                            Text("محافظت‌شده: ${result.protectedTaskIds.size}  •  تعارض زمان: ${result.conflicts.size}")
+                            result.conflicts.take(4).forEach { conflict ->
+                                Text(
+                                    "تداخل «${conflict.proposed.title}» با «${conflict.existing.title}»",
+                                    color = MaterialTheme.colorScheme.error,
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                            if (result.conflicts.size > 4) {
+                                Text("و ${result.conflicts.size - 4} تعارض دیگر", style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                }
+                if (onSaveTemplate != null && dayTasks.isNotEmpty()) {
+                    TextButton(
+                        onClick = { showSaveTemplate = true },
+                        modifier = Modifier.testTag("planner_save_day_as_template"),
+                    ) { Text("ذخیره فعالیت‌های این روز به‌عنوان قالب") }
+                }
+            }
+        },
+        confirmButton = {
+            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                if (preview == null) {
+                    Button(
+                        enabled = selectedTemplate != null && !busy,
+                        onClick = {
+                            val id = selectedTemplateId
+                            busy = true
+                            error = null
+                            scope.launch {
+                                runCatching { onPreview(id, selectedDate, dayCount) }
+                                    .onSuccess { preview = it }
+                                    .onFailure { error = it.message ?: "پیش‌نمایش برنامه انجام نشد." }
+                                busy = false
+                            }
+                        },
+                        modifier = Modifier.testTag("planner_preview_template"),
+                    ) { Text(if (busy) "در حال بررسی…" else "پیش‌نمایش") }
+                } else {
+                    Button(
+                        enabled = preview?.canApply == true && !busy,
+                        onClick = {
+                            val ready = preview ?: return@Button
+                            busy = true
+                            error = null
+                            scope.launch {
+                                runCatching { onApply(ready) }
+                                    .onSuccess { onDismiss() }
+                                    .onFailure { error = it.message ?: "اعمال برنامه انجام نشد." }
+                                busy = false
+                            }
+                        },
+                        modifier = Modifier.testTag("planner_apply_template"),
+                    ) { Text(if (busy) "در حال اعمال…" else "اعمال برنامه") }
+                }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = {
+                if (preview != null) preview = null else onDismiss()
+            }, enabled = !busy) {
+                Text(if (preview != null) "بازگشت" else "انصراف")
+            }
+        },
+    )
+
+    if (showSaveTemplate && onSaveTemplate != null) {
+        AlertDialog(
+            onDismissRequest = { if (!busy) showSaveTemplate = false },
+            title = { Text("ذخیره قالب جدید") },
+            text = {
+                OutlinedTextField(
+                    value = saveTemplateName,
+                    onValueChange = { saveTemplateName = it },
+                    label = { Text("نام قالب") },
+                    singleLine = true,
+                    modifier = Modifier.testTag("planner_template_name"),
+                )
+            },
+            confirmButton = {
+                Button(
+                    enabled = saveTemplateName.isNotBlank() && !busy,
+                    onClick = {
+                        val now = System.currentTimeMillis()
+                        val dayMask = 1 shl (selectedDate.dayOfWeek.value - 1)
+                        val template = PlannerTemplate(
+                            id = UUID.randomUUID().toString(),
+                            name = saveTemplateName.trim(),
+                            description = "ساخته‌شده از فعالیت‌های روز انتخاب‌شده",
+                            version = 1,
+                            activities = dayTasks.map { task ->
+                                PlannerTemplateActivity(
+                                    id = UUID.randomUUID().toString(),
+                                    title = task.title,
+                                    description = task.description,
+                                    category = task.category,
+                                    startMinuteOfDay = task.startMinuteOfDay,
+                                    durationMinutes = task.durationMinutes,
+                                    priority = task.priority,
+                                    daysMask = dayMask,
+                                )
+                            },
+                            createdAtEpochMillis = now,
+                        )
+                        busy = true
+                        scope.launch {
+                            runCatching { onSaveTemplate(template) }
+                                .onSuccess { showSaveTemplate = false; saveTemplateName = "" }
+                                .onFailure { error = it.message ?: "ذخیره قالب انجام نشد." }
+                            busy = false
+                        }
+                    },
+                ) { Text("ذخیره") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showSaveTemplate = false }, enabled = !busy) { Text("انصراف") }
+            },
+        )
+    }
+}
+
 
 @Composable
 fun ChecklistScreen(
