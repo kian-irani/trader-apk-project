@@ -59,7 +59,7 @@ import ir.trader.journal.domain.model.PlannerGenerationPreview
 import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.Reminder
-import ir.trader.journal.domain.scheduling.PlannerRoutineConstraints
+import ir.trader.journal.domain.model.PlannerRoutineConstraints
 import ir.trader.journal.domain.scheduling.PlannerPlanGenerator
 import java.time.LocalDate
 import kotlinx.coroutines.launch
@@ -310,7 +310,6 @@ fun OnboardingScreen(
                         ) { Text("بازگشت به پیش‌نمایش") }
                     }
                 }
-            }
             else -> {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                     Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
