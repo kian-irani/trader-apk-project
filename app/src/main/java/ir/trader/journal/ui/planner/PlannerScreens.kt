@@ -475,6 +475,7 @@ private fun PlannerTemplateGenerationDialog(
                         enabled = selectedTemplate != null && !busy,
                         onClick = {
                             val id = selectedTemplateId
+                            titleEdits = emptyMap()
                             busy = true
                             error = null
                             scope.launch {
@@ -485,13 +486,10 @@ private fun PlannerTemplateGenerationDialog(
                             }
                         },
                         modifier = Modifier.testTag("planner_preview_template"),
-                    ) {
-                        titleEdits = emptyMap()
-                        Text(if (busy) "در حال بررسی…" else "پیش‌نمایش")
-                    }
+                    ) { Text(if (busy) "در حال بررسی…" else "پیش‌نمایش") }
                 } else {
                     Button(
-                        enabled = preview?.canApply == true && !busy,
+                        enabled = preview?.canApply == true && !busy && titleEdits.values.all { it.isNotBlank() },
                         onClick = {
                             val ready = preview ?: return@Button
                             val editedTasks = ready.tasksToUpsert.map { task ->
