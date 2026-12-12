@@ -9,6 +9,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertDoesNotExist
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.Mt5CaptureWarning
@@ -29,6 +30,16 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class TradingScreenTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test
+    fun tradingLoadingStateDoesNotShowAnEmptyHistoryMessage() {
+        compose.setContent {
+            TraderJournalTheme { TradingScreen(emptyList(), "XAUUSD", true, {}, {}) }
+        }
+        compose.onNodeWithTag("trading_loading").assertIsDisplayed()
+        compose.onNodeWithText("در حال بارگذاری معاملات…").assertIsDisplayed()
+        compose.onNodeWithText("هنوز معامله‌ای ثبت نشده است.").assertDoesNotExist()
+    }
 
     @Test fun emptyStateAndAddActionAreVisible() {
         compose.setContent {
