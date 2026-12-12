@@ -60,4 +60,7 @@
     <string name="settings_reset_preferences_confirm">مطمئن هستید؟ فقط تنظیمات تغییر می‌کنند و سوابق محلی دست‌نخورده می‌مانند.</string>
     <string name="cancel">انصراف</string>
     <string name="onboarding_template_preview_loading">برای پیش‌نمایش ایمن، داده‌های فعلی برنامه در حال بارگذاری است…</string>
+
+    <string name="onboarding_template_reminder_impact">یادآورها: %1$d جدید · %2$d به‌روزشده · %3$d لغوشده</string>
+    <string name="onboarding_template_conflict">تعارض: %1$s با %2$s هم‌پوشانی دارد</string>
 </resources>
