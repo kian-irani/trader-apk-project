@@ -34,6 +34,14 @@ data class OnboardingProfile(
         require(trainingLocation in setOf("home", "gym", "outdoor"))
         require(tradingWindows.map { it.id }.distinct().size == tradingWindows.size)
         require(tradingWindows.size <= 12)
+        val enabledWindows = tradingWindows.filter { it.enabled }
+        enabledWindows.forEachIndexed { index, first ->
+            enabledWindows.drop(index + 1).forEach { second ->
+                require(first.startMinuteOfDay >= second.endMinuteOfDay || second.startMinuteOfDay >= first.endMinuteOfDay) {
+                    "Enabled trading session windows cannot overlap"
+                }
+            }
+        }
         require(selectedPlannerTemplateId.isNotBlank())
         require(lastCompletedStep in 0..4)
     }
