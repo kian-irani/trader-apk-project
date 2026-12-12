@@ -36,6 +36,38 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
         }
     }
 
+    suspend fun completeOnboarding(settings: AppSettings, profile: OnboardingProfile) {
+        val resolvedModules = AppModuleRegistry.resolveEnabled(settings.enabledModules)
+        dataStore.edit { preferences ->
+            preferences[onboardingKey] = true
+            preferences[timezoneKey] = settings.timezoneId
+            preferences[localeKey] = settings.localeTag
+            preferences[unitsKey] = settings.unitsSystem
+            preferences[themeKey] = settings.themeMode
+            preferences[symbolKey] = settings.primarySymbol
+            preferences[brokerOffsetKey] = settings.brokerUtcOffsetHours
+            preferences[modulesKey] = resolvedModules
+            preferences[autoJournalKey] = settings.autoJournalEnabled
+            preferences[notificationsKey] = settings.notificationsEnabled
+            preferences[wakeMinuteKey] = profile.wakeMinuteOfDay
+            preferences[sleepMinuteKey] = profile.sleepMinuteOfDay
+            preferences[trainingEnabledKey] = profile.trainingEnabled
+            preferences[trainingDaysKey] = profile.trainingDaysMask
+            preferences[trainingDurationKey] = profile.trainingDurationMinutes
+            preferences[trainingLocationKey] = profile.trainingLocation
+            preferences[tradingWindowsKey] = profile.tradingWindows.map(::encodeTradingWindow).toSet()
+            preferences[selectedTemplateKey] = profile.selectedPlannerTemplateId
+            preferences[welcomeTourKey] = profile.welcomeTourCompleted
+            preferences[onboardingStepKey] = profile.lastCompletedStep
+        }
+    }
+
+    suspend fun resetPreferences() {
+        val defaults = AppSettings(hasCompletedOnboarding = true)
+        val defaultProfile = OnboardingProfile()
+        completeOnboarding(defaults, defaultProfile)
+    }
+
     suspend fun update(transform: (AppSettings) -> AppSettings) {
         dataStore.edit { preferences ->
             val updated = transform(preferences.toAppSettings())
