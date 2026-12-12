@@ -21,6 +21,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import ir.trader.journal.domain.model.OnboardingProfile
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -433,6 +434,8 @@ fun SettingsScreen(
     settings: AppSettings,
     onOpenBackup: () -> Unit = {},
     onSave: (AppSettings) -> Unit,
+    onResetTemplates: (() -> Unit)? = null,
+    onResetUserData: (() -> Unit)? = null,
 ) {
     var searchQuery by remember(settings) { mutableStateOf("") }
     var timezone by remember(settings) { mutableStateOf(settings.timezoneId) }
@@ -448,6 +451,7 @@ fun SettingsScreen(
     var notifications by remember(settings) { mutableStateOf(settings.notificationsEnabled) }
     var journalConsent by remember(settings) { mutableStateOf(settings.autoJournalEnabled) }
     var error by remember { mutableStateOf<String?>(null) }
+    var resetTarget by remember { mutableStateOf<String?>(null) }
     fun setModuleEnabled(moduleId: String, checked: Boolean) {
         val before = enabledModules
         val updated = if (checked) {
@@ -507,8 +511,9 @@ fun SettingsScreen(
     val showNotifications = settingsSearchMatches(searchQuery, "notifications", "اعلان‌های برنامه", "اعلان‌ها", "نوتیفیکیشن")
     val showMt5Consent = settingsSearchMatches(searchQuery, "mt5", "auto journal", "ژورنال خودکار", "رضایت اعلان", "ترید")
     val showPermissionCenter = settingsSearchMatches(searchQuery, "permissions", "permission", "access", "مجوز", "دسترسی", "آلارم", "اعلان")
+    val showResets = settingsSearchMatches(searchQuery, "reset", "reset preferences", "بازنشانی", "پاک‌سازی داده")
     val hasSearchResults = showBackup || showTimezone || showLocale || showUnits || showTheme ||
-        showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter
+        showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter || showResets
 
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
@@ -668,6 +673,64 @@ fun SettingsScreen(
             }
         }
         if (showPermissionCenter) PermissionCenter()
+        if (showResets) {
+            Card(modifier = Modifier.fillMaxWidth().testTag("settings_reset_section")) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+                ) {
+                    Text("بازنشانی مستقل", style = MaterialTheme.typography.titleMedium)
+                    Text("هر عملیات جداگانه تأیید می‌شود و روی دو دسته دیگر اثر نمی‌گذارد.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    OutlinedButton(
+                        onClick = { resetTarget = "preferences" },
+                        modifier = Modifier.fillMaxWidth().testTag("settings_reset_preferences"),
+                    ) { Text("بازنشانی ترجیحات و تنظیمات") }
+                    if (onResetTemplates != null) {
+                        OutlinedButton(
+                            onClick = { resetTarget = "templates" },
+                            modifier = Modifier.fillMaxWidth().testTag("settings_reset_templates"),
+                        ) { Text("حذف قالب‌های کاربر") }
+                    }
+                    if (onResetUserData != null) {
+                        OutlinedButton(
+                            onClick = { resetTarget = "data" },
+                            modifier = Modifier.fillMaxWidth().testTag("settings_reset_user_data"),
+                        ) { Text("پاک‌کردن داده‌های ثبت‌شده") }
+                    }
+                }
+            }
+        }
+        if (resetTarget != null) {
+            val target = resetTarget
+            val title = when (target) {
+                "preferences" -> "بازنشانی ترجیحات؟"
+                "templates" -> "حذف قالب‌های کاربر؟"
+                else -> "پاک‌کردن داده‌های ثبت‌شده؟"
+            }
+            val description = when (target) {
+                "preferences" -> "فقط زبان، منطقه زمانی، پوسته، نماد و ترجیحات ماژول‌ها به پیش‌فرض برمی‌گردند. ژورنال، برنامه، قالب‌ها و پشتیبان‌ها دست‌نخورده می‌مانند."
+                "templates" -> "فقط قالب‌های ساخته‌شده توسط کاربر حذف می‌شوند. قالب‌های داخلی و برنامه‌ها/معاملات موجود باقی می‌مانند."
+                else -> "سوابق برنامه، ژورنال، عادت‌ها و داده‌های شخصی حذف می‌شوند؛ تنظیمات و قالب‌ها باقی می‌مانند. پیش از تأیید، پشتیبان بگیرید."
+            }
+            AlertDialog(
+                onDismissRequest = { resetTarget = null },
+                title = { Text(title) },
+                text = { Text(description) },
+                confirmButton = {
+                    Button(onClick = {
+                        when (target) {
+                            "preferences" -> onSave(AppSettings(hasCompletedOnboarding = true))
+                            "templates" -> onResetTemplates?.invoke()
+                            "data" -> onResetUserData?.invoke()
+                        }
+                        resetTarget = null
+                    }, modifier = Modifier.testTag("settings_reset_confirm")) { Text("تأیید بازنشانی") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { resetTarget = null }) { Text("انصراف") }
+                },
+            )
+        }
         if (error != null) Text(error!!, color = MaterialTheme.colorScheme.error)
         if (searchQuery.isBlank()) {
             Text(
@@ -755,6 +818,15 @@ private fun PermissionCenter() {
                 }) { Text("بازکردن تنظیمات اعلان برنامه") }
             }
             Spacer(Modifier.height(TraderSpacing.xs))
+            OutlinedButton(
+                onClick = {
+                    context.startActivity(
+                        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                            .setData(Uri.parse("package:${context.packageName}")),
+                    )
+                },
+                modifier = Modifier.fillMaxWidth().testTag("permission_app_details"),
+            ) { Text("مدیریت مجوزها و لغو دسترسی در تنظیمات Android") }
             Text("آلارم دقیق یادآورها", style = MaterialTheme.typography.titleMedium)
             Text(
                 if (exactAlarmGranted) "اجازه زمان‌بندی دقیق فعال است." else "برای یادآورهای دقیق، این دسترسی اختیاری است و فقط با انتخاب شما درخواست می‌شود.",
