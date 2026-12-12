@@ -32,7 +32,7 @@ class TradeRiskBannerTest {
     }
 
     @Test
-    fun rendersRecordedDailyLossNearTheManuallyEnteredLimit() {
+    fun rendersDailyDrawdownAgainstTheManuallyEnteredLimit() {
         val now = Instant.parse("2026-01-05T12:00:00Z").toEpochMilli()
         val trade = closedTrade(
             id = "daily-loss",
@@ -74,7 +74,7 @@ class TradeRiskBannerTest {
             name = "USD challenge",
             sourceLabel = "Personal risk plan",
             currencyCode = "USD",
-            overallDrawdownLimit = 500.0,
+            totalDrawdownLimit = 500.0,
         )
         val trades = listOf(
             closedTrade("usd", -80.0, "USD", now),
