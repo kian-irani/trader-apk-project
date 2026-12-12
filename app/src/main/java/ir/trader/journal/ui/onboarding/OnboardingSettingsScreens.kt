@@ -21,7 +21,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import ir.trader.journal.domain.model.OnboardingProfile
-import ir.trader.journal.domain.model.TradingSessionWindow
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -97,10 +96,10 @@ fun OnboardingScreen(
             localeTag = locale,
             unitsSystem = units,
             primarySymbol = symbol,
-            enabledModules = buildSet {
-                if (planner) add("planner")
-                if (sleep) add("sleep")
-                if (trading) add("trading")
+            enabledModules = initial.enabledModules.toMutableSet().apply {
+                if (planner) add("planner") else remove("planner")
+                if (sleep) add("sleep") else remove("sleep")
+                if (trading) add("trading") else remove("trading")
             },
         )
     }
