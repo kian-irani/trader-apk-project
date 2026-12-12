@@ -3,6 +3,7 @@ package ir.trader.journal.ui.onboarding
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.assertIsEnabled
@@ -651,6 +652,66 @@ class OnboardingSettingsScreenTest {
             assertNotNull(saved)
             assertTrue(saved!!.hasCompletedOnboarding)
         }
+    }
+
+    @Test
+    fun riskSteppersUseExistingValidationBoundsAndPersistOnlyExplicitSelections() {
+        var savedRisk: ir.trader.journal.data.settings.TradeRiskSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true),
+                    riskSettings = ir.trader.journal.data.settings.TradeRiskSettings(),
+                    onSaveRiskSettings = { savedRisk = it },
+                    onSave = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_group_risk").performClick()
+        composeRule.onNodeWithTag("risk_max_trades_stepper").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("افزایش، حداکثر معامله در روز، ۱ معامله").performClick()
+        composeRule.onNodeWithContentDescription("افزایش، حداکثر معامله در روز، ۱ معامله").performClick()
+        composeRule.onNodeWithContentDescription("افزایش، توقف پس از زیان (دقیقه)، ۵ دقیقه").performScrollTo().performClick()
+        composeRule.onNodeWithContentDescription("افزایش، حداکثر افت سرمایه (%)، ۰٫۵ درصد").performScrollTo().performClick()
+        composeRule.onNodeWithTag("risk_initial_balance").performScrollTo().performTextInput("10000")
+
+        composeRule.onNodeWithTag("risk_settings_save").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.runOnIdle {
+            assertEquals("2", savedRisk?.maxTradesPerDay)
+            assertEquals("1", savedRisk?.cooldownMinutes)
+            assertEquals("0.01", savedRisk?.maxDrawdownPercent)
+        }
+        composeRule.onNodeWithTag("risk_settings_success").assertIsDisplayed()
+    }
+
+    @Test
+    fun riskSaveFailureKeepsStepperValuesAndAllowsRetry() {
+        var attempts = 0
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true),
+                    riskSettings = ir.trader.journal.data.settings.TradeRiskSettings(maxTradesPerDay = "3"),
+                    onSaveRiskSettings = {
+                        attempts++
+                        if (attempts == 1) error("temporary DataStore failure")
+                    },
+                    onSave = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_group_risk").performClick()
+        composeRule.onNodeWithTag("risk_settings_save").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("risk_settings_error").assertIsDisplayed()
+        composeRule.onNodeWithText("3").assertIsDisplayed()
+        composeRule.onNodeWithTag("risk_settings_save").assertIsEnabled().performClick()
+        composeRule.waitForIdle()
+        composeRule.runOnIdle { assertEquals(2, attempts) }
+        composeRule.onNodeWithTag("risk_settings_success").assertIsDisplayed()
     }
 
     @Test
