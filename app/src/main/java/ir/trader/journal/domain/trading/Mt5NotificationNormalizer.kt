@@ -12,7 +12,7 @@ import java.util.Locale
 internal object Mt5NotificationNormalizer {
     private val accountHeader = Regex("""'[\p{Nd}]+'\s*:""")
     private val groupedNotificationLine = Regex(
-        """(?i)^(?:'[\p{Nd}]+'\s*:\s*)?(?:order|deal)\s*#\s*[\p{Nd}]+.*$""",
+        """(?i)^(?:'[\p{Nd}]+'\s*:\s*)?(?:order|deal)\s*#\s*[\p{Nd}]+.*$|(?:'[\p{Nd}]+'\s*:\s*)?position(?:\s+#\s*[\p{Nd}]+)?\s+(?:buy|sell)\s+.*$""",
     )
     private val whitespace = Regex("""[\p{Z}\s]+""")
 
