@@ -734,6 +734,7 @@ fun TradingScreen(
     if (showExportPreview) {
         AlertDialog(
             onDismissRequest = { showExportPreview = false },
+            modifier = Modifier.testTag("trade_filter_export_preview"),
             title = { Text(stringResource(R.string.trade_filter_export_preview_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
@@ -752,7 +753,11 @@ fun TradingScreen(
                     }
                     Text(stringResource(R.string.trade_filter_export_included), style = MaterialTheme.typography.labelLarge)
                     Text(stringResource(R.string.trade_filter_export_included_fields), style = MaterialTheme.typography.bodySmall)
-                    Text(stringResource(R.string.trade_filter_export_excluded), style = MaterialTheme.typography.labelLarge)
+                    Text(
+                        stringResource(R.string.trade_filter_export_excluded),
+                        style = MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.testTag("trade_filter_export_excluded"),
+                    )
                     Text(stringResource(R.string.trade_filter_export_excluded_fields), style = MaterialTheme.typography.bodySmall)
                     Text(stringResource(R.string.trade_filter_export_local_only), style = MaterialTheme.typography.bodySmall)
                 }
