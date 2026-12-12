@@ -34,6 +34,7 @@ class PlannerReminderReconcilerTest {
     fun manualPlannerTasksNeverCreateGeneratedReminders() {
         val manual = generatedTask("manual-task", LocalDate.of(2026, 12, 13)).copy(
             generatedFromTemplateId = null,
+            generatedFromTemplateVersion = null,
             generatedFingerprint = null,
         )
         val result = PlannerReminderReconciler.reconcile(emptyList(), listOf(manual), emptyList(), zone, now)
@@ -189,6 +190,6 @@ class PlannerReminderReconcilerTest {
         updatedAtEpochMillis = now,
         generatedFromTemplateId = "template",
         generatedFromTemplateVersion = 1,
-        generatedFingerprint = "task-fingerprint",
+        generatedFingerprint = "a".repeat(64),
     )
 }
