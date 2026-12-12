@@ -33,4 +33,7 @@
     <string name="v2_trade_account_currency">حساب: %1$s • ارز: %2$s</string>
     <string name="v2_trade_net_result">خالص سود/زیان</string>
     <string name="v2_trade_currency_isolation_note">سود/زیان فقط در همان حساب و ارز جمع می‌شود؛ مقدار نامشخص جدا می‌ماند.</string>
+    <string name="v2_report_r_trend_title">روند تجمعی R معاملات دارای ریسک معتبر</string>
+    <string name="v2_report_r_trend_empty">برای رسم روند، دست‌کم دو معامله بسته با حد ضرر اولیه معتبر لازم است.</string>
+    <string name="v2_report_r_trend_description">روند تجمعی R برای حساب %1$s و ارز %2$s؛ تعداد نقاط معتبر: %3$d</string>
 </resources>

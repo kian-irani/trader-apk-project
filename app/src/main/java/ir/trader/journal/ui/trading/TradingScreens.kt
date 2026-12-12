@@ -264,6 +264,7 @@ fun TradingScreen(
             onEdit = { editing = it; showEditor = true },
             onDelete = { deleteTarget = it },
         )
+    }
     TradeFilterDialogHost(
         showSaveFilterDialog = showSaveFilterDialog,
         savedFilterName = savedFilterName,
@@ -384,3 +385,4 @@ fun TradingScreen(
             deleteTarget = null
         },
     )
+}

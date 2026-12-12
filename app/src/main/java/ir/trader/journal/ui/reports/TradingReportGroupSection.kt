@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import ir.trader.journal.R
 import ir.trader.journal.domain.presentation.TraderPresentation
 import ir.trader.journal.domain.trading.MINIMUM_SAMPLE_SIZE_FOR_REPORTS
+import ir.trader.journal.domain.trading.TradeAnalytics
 import ir.trader.journal.domain.trading.TradeAnalyticsGroup
 import ir.trader.journal.domain.trading.TradeTimeAnalytics
 import ir.trader.journal.ui.components.v2.TraderPnlText

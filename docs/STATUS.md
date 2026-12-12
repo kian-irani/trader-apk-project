@@ -7,7 +7,7 @@ CI: Fast Gate + Room schema روی main فعلی سبز است؛ اجرای دق
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
-| UX-00…UX-07 | Partial | foundation v2 و UI-V2.2 Today ادغام شده‌اند؛ UI-V2.3 Trading/Reports در جریان است و UI-V2.4 تا UI-V2.6 بازند. |
+| UX-00…UX-07 | Partial | foundation v2 و Today ادغام شده‌اند؛ Trading/Reports در حال تکمیل و مرور معامله، Settings و Welcome/Modules بازند. |
 | NATIVE-10 | Partial | parser/domain آماده‌تر از persistence است؛ MT5 semantic fields و exact identity نیازمند تکمیل‌اند. |
 | NATIVE-10.9 | Implemented | صلاحیت انتخاب معامله برای ثبت خروج در domain guard شده است. |
 | NATIVE-11 | Implemented | backup/restore خودکار پیاده شده؛ پذیرش فیزیکی SAF باز است. |

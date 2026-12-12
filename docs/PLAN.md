@@ -4,7 +4,7 @@
 > محصول Native Android، Kotlin/Compose، Room و DataStore، فارسی‌محور و Offline-first است.
 
 
-## 1. UI-V2.3 — Trading و Reports
+## 2. UI-V2.3 — Trading و Reports
 
 - کارت‌های خلاصه موجود مانند `TradeSummaryMetricCard` با `TraderStatTile` جایگزین شوند؛ tone هر مقدار فقط از `TraderPresentation.pnlTone` و `traderSemanticColors()` تعیین شود.
 - P/L و R با `TraderPresentation.formatSigned` قالب‌بندی شوند؛ مقدار null/غیرمعتبر unknown بماند و صفر فرض نشود.
