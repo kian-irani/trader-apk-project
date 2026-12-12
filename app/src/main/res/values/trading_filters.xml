@@ -20,6 +20,7 @@
     <string name="trade_filter_export">Export filtered</string>
     <string name="trade_filter_results_count">%1$d matching out of %2$d trades</string>
     <string name="trade_filter_saved_title">Saved filters</string>
+    <string name="trade_filter_saved_local_only">Saved filter definitions stay on this device and are not included in the encrypted app backup.</string>
     <string name="trade_filter_remove">Remove</string>
     <string name="trade_filter_no_results">No trades match these filters</string>
     <string name="trade_filter_no_results_message">Change or clear one or more local filters to see journal entries.</string>
