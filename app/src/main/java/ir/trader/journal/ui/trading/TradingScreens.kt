@@ -166,7 +166,7 @@ fun TradingScreen(
     }
 
     val createExportDocument = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument(exportFormat.mimeType),
+        ActivityResultContracts.CreateDocument("text/*"),
     ) { uri: Uri? ->
         val payload = pendingExport
         pendingExport = null
