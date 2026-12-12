@@ -33,6 +33,8 @@ fun TraderStepper(
     modifier: Modifier = Modifier,
     canDecrement: Boolean = true,
     canIncrement: Boolean = true,
+    valueAccessibilityDescription: String? = null,
+    stepAccessibilityDescription: String? = null,
 ) {
     val decrease = stringResource(R.string.v2_stepper_decrease)
     val increase = stringResource(R.string.v2_stepper_increase)
@@ -44,7 +46,7 @@ fun TraderStepper(
         FilledTonalIconButton(
             onClick = onDecrement,
             enabled = canDecrement,
-            modifier = Modifier.size(48.dp).semantics { contentDescription = "$decrease، $label" },
+            modifier = Modifier.size(48.dp).semantics { contentDescription = listOfNotNull(decrease, label, stepAccessibilityDescription).filter { it.isNotBlank() }.joinToString("، ") },
         ) {
             Text("−", style = MaterialTheme.typography.titleLarge)
         }
@@ -60,6 +62,7 @@ fun TraderStepper(
             )
             Text(
                 valueText,
+                modifier = Modifier.semantics { contentDescription = valueAccessibilityDescription ?: "$label، $valueText" },
                 style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Ltr),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
@@ -68,7 +71,7 @@ fun TraderStepper(
         FilledTonalIconButton(
             onClick = onIncrement,
             enabled = canIncrement,
-            modifier = Modifier.size(48.dp).semantics { contentDescription = "$increase، $label" },
+            modifier = Modifier.size(48.dp).semantics { contentDescription = listOfNotNull(increase, label, stepAccessibilityDescription).filter { it.isNotBlank() }.joinToString("، ") },
         ) {
             Text("+", style = MaterialTheme.typography.titleLarge)
         }
