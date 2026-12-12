@@ -125,4 +125,16 @@
     <string name="report_best_trade">بهترین معامله</string>
     <string name="report_worst_trade">ضعیف‌ترین معامله</string>
     <string name="report_symbol_performance">عملکرد بر اساس نماد</string>
+    <string name="report_risk_sample_count">معاملات دارای R معتبر: %1$d</string>
+    <string name="report_maximum_drawdown_r">حداکثر افت برحسب R</string>
+    <string name="report_maximum_loss_streak">بیشترین باخت متوالی</string>
+    <string name="report_small_sample_warning">نمونه این حساب/ارز کمتر از %1$d معامله دارای نتیجه است؛ شاخص‌ها توصیفی‌اند و پیش‌بینی یا تضمین عملکرد نیستند.</string>
+    <string name="report_weekday_breakdown">عملکرد بر اساس روز هفته</string>
+    <string name="report_weekday_saturday">شنبه</string>
+    <string name="report_weekday_sunday">یکشنبه</string>
+    <string name="report_weekday_monday">دوشنبه</string>
+    <string name="report_weekday_tuesday">سه‌شنبه</string>
+    <string name="report_weekday_wednesday">چهارشنبه</string>
+    <string name="report_weekday_thursday">پنجشنبه</string>
+    <string name="report_weekday_friday">جمعه</string>
 </resources>
