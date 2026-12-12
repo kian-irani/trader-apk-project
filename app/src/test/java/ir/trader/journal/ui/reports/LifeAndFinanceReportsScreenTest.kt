@@ -12,6 +12,7 @@ import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.FinanceKind
 import ir.trader.journal.domain.model.FinanceTransaction
 import ir.trader.journal.domain.model.Habit
+import ir.trader.journal.domain.model.HabitLog
 import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.ui.theme.TraderJournalTheme
@@ -152,6 +153,36 @@ class LifeAndFinanceReportsScreenTest {
         compose.onNodeWithTag("reports_section_wellness").performClick()
         compose.onNodeWithText("جلسه‌های تمرکز").assertIsDisplayed()
         compose.onNodeWithTag("wellness_report_empty").assertDoesNotExist()
+    }
+
+    @Test
+    fun archivedHabitHistoryIsNotMistakenForMissingLifeData() {
+        val today = java.time.Instant.now().atZone(java.time.ZoneId.of("Asia/Tehran")).toLocalDate()
+        compose.setContent {
+            TraderJournalTheme {
+                LifeAndFinanceReportsScreen(
+                    trades = emptyList(),
+                    sleepRecords = emptyList(),
+                    habits = listOf(Habit(id = "archived-habit", title = "مطالعه", isArchived = true)),
+                    habitLogs = listOf(HabitLog(
+                        habitId = "archived-habit",
+                        dateEpochDay = today.toEpochDay(),
+                        value = 1.0,
+                    )),
+                    workoutSessions = emptyList(),
+                    hydrationEntries = emptyList(),
+                    nutritionEntries = emptyList(),
+                    focusSessions = emptyList(),
+                    financeTransactions = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                )
+            }
+        }
+
+        compose.onNodeWithTag("reports_section_life").performClick()
+        compose.onNodeWithText("ثبت‌های مثبت عادت در ۳۰ روز").assertIsDisplayed()
+        compose.onNodeWithTag("life_report_empty").assertDoesNotExist()
     }
 
     @Test
