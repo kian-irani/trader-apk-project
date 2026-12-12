@@ -77,4 +77,12 @@
     <string name="report_maximum_drawdown_r">Maximum drawdown (R)</string>
     <string name="report_maximum_loss_streak">Longest losing streak</string>
     <string name="report_small_sample_warning">This account/currency group has fewer than %1$d scored trades. Metrics are descriptive, not a performance forecast or guarantee.</string>
+    <string name="report_weekday_breakdown">Performance by weekday</string>
+    <string name="report_weekday_saturday">Saturday</string>
+    <string name="report_weekday_sunday">Sunday</string>
+    <string name="report_weekday_monday">Monday</string>
+    <string name="report_weekday_tuesday">Tuesday</string>
+    <string name="report_weekday_wednesday">Wednesday</string>
+    <string name="report_weekday_thursday">Thursday</string>
+    <string name="report_weekday_friday">Friday</string>
 </resources>
