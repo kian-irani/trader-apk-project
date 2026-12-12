@@ -22,6 +22,8 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.components.TraderSectionHeader
+import ir.trader.journal.ui.components.TraderLoadingState
+import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.TradeAnalytics
 import ir.trader.journal.ui.trading.formatTradePercent
@@ -77,15 +79,14 @@ fun TradingReportsScreen(
             }
         }
         if (isLoading) {
-            item { Text("در حال بارگذاری معاملات…") }
+            item { TraderLoadingState("در حال بارگذاری معاملات…", testTag = "trading_reports_loading") }
         } else if (scopedTrades.isEmpty()) {
             item {
-                Card {
-                    Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                        Text("داده‌ای برای این بازه وجود ندارد", style = MaterialTheme.typography.titleMedium)
-                        Text("ابتدا معاملات را در بخش ترید ثبت کنید.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
+                TraderEmptyState(
+                    "داده‌ای برای این بازه وجود ندارد",
+                    "ابتدا معاملات را در بخش ترید ثبت کنید.",
+                    Modifier.testTag("trading_reports_empty"),
+                )
             }
         } else {
             item {
