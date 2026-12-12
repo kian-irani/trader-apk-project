@@ -245,209 +245,42 @@ fun TradingScreen(
             onClearReviewedHistory = { showClearHistoryConfirmation = true },
         )
 
-        Card(modifier = Modifier.fillMaxWidth().testTag("trade_filter_panel")) {
-            Column(
-                Modifier.fillMaxWidth().padding(TraderSpacing.lg),
-                verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
-            ) {
-                Text(stringResource(R.string.trade_filter_title), style = MaterialTheme.typography.titleMedium)
-                Text(
-                    stringResource(R.string.trade_filter_date_basis),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                OutlinedTextField(
-                    value = filterCriteria.query,
-                    onValueChange = {
-                        filterCriteria = filterCriteria.copy(query = it.take(120))
-                        selectedSavedFilterId = null
-                        filterFailure = null
-                    },
-                    modifier = Modifier.fillMaxWidth().testTag("trade_filter_search"),
-                    label = { Text(stringResource(R.string.trade_filter_search_label)) },
-                    singleLine = true,
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    OutlinedTextField(
-                        value = filterCriteria.symbol,
-                        onValueChange = {
-                            filterCriteria = filterCriteria.copy(symbol = it.take(32).uppercase(Locale.ROOT))
-                            selectedSavedFilterId = null
-                        },
-                        modifier = Modifier.weight(1f).testTag("trade_filter_symbol"),
-                        label = { Text(stringResource(R.string.trade_filter_symbol_label)) },
-                        singleLine = true,
-                    )
-                    OutlinedTextField(
-                        value = filterCriteria.accountAlias,
-                        onValueChange = {
-                            filterCriteria = filterCriteria.copy(accountAlias = it.take(64))
-                            selectedSavedFilterId = null
-                        },
-                        modifier = Modifier.weight(1f).testTag("trade_filter_account"),
-                        label = { Text(stringResource(R.string.trade_filter_account_label)) },
-                        singleLine = true,
-                    )
-                }
-                Text(stringResource(R.string.trade_filter_setup_label), style = MaterialTheme.typography.labelLarge)
-                Row(
-                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
-                ) {
-                    FilterChip(
-                        selected = filterCriteria.setupId == null,
-                        onClick = {
-                            filterCriteria = filterCriteria.copy(setupId = null)
-                            selectedSavedFilterId = null
-                        },
-                        label = { Text(stringResource(R.string.trade_filter_any_setup)) },
-                    )
-                    activeSetups.forEach { setup ->
-                        FilterChip(
-                            selected = filterCriteria.setupId == setup.id,
-                            onClick = {
-                                filterCriteria = filterCriteria.copy(setupId = setup.id)
+        TradeFiltersSection(
+            trades = trades,
+            filteredTrades = filteredTrades,
+            activeSetups = activeSetups,
+            savedFilters = savedFilters,
+            filterCriteria = filterCriteria,
+            timezoneId = timezoneId,
+            localeTag = localeTag,
+            selectedSavedFilterId = selectedSavedFilterId,
+            filterFailure = filterFailure,
+            exportStatus = exportStatus,
+            exportFailure = exportFailure,
+            exportBusy = exportBusy,
+            onCriteriaChange = { filterCriteria = it; selectedSavedFilterId = null },
+            onSelectedSavedFilterChange = { selectedSavedFilterId = it },
+            onPickDate = { target, initialDate ->
+                pickerInitialDate = initialDate
+                datePickerTarget = target
+            },
+            onSaveFilterRequested = { savedFilterName = ""; showSaveFilterDialog = true },
+            onExportRequested = { exportFailure = null; showExportPreview = true },
+            onDeleteSavedFilter = { saved ->
+                coroutineScope.launch {
+                    runCatching { onDeleteFilter(saved.id) }
+                        .onSuccess {
+                            filterFailure = null
+                            if (selectedSavedFilterId == saved.id) {
                                 selectedSavedFilterId = null
-                            },
-                            label = { Text(setup.name) },
-                            modifier = Modifier.testTag("trade_filter_setup_" + setup.id),
-                        )
-                    }
-                }
-                Text(stringResource(R.string.trade_filter_session_label), style = MaterialTheme.typography.labelLarge)
-                Row(
-                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
-                ) {
-                    FilterChip(
-                        selected = filterCriteria.sessionId == null,
-                        onClick = {
-                            filterCriteria = filterCriteria.copy(sessionId = null)
-                            selectedSavedFilterId = null
-                        },
-                        label = { Text(stringResource(R.string.trade_filter_any_session)) },
-                    )
-                    MarketSessionClock.defaultSessions.forEach { session ->
-                        val label = when (session.id) {
-                            "london" -> R.string.trade_filter_london
-                            "new_york" -> R.string.trade_filter_new_york
-                            else -> R.string.trade_filter_tokyo
-                        }
-                        FilterChip(
-                            selected = filterCriteria.sessionId == session.id,
-                            onClick = {
-                                filterCriteria = filterCriteria.copy(sessionId = session.id)
-                                selectedSavedFilterId = null
-                            },
-                            label = { Text(stringResource(label)) },
-                            modifier = Modifier.testTag("trade_filter_session_" + session.id),
-                        )
-                    }
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                    TextButton(
-                        onClick = {
-                            pickerInitialDate = filterCriteria.fromEpochDay?.let(LocalDate::ofEpochDay) ?: LocalDate.now(ZoneId.of(timezoneId))
-                            datePickerTarget = TradeDateTarget.FROM
-                        },
-                        modifier = Modifier.weight(1f).testTag("trade_filter_from_date"),
-                    ) {
-                        Text(
-                            stringResource(
-                                R.string.trade_filter_from_date_value,
-                                filterCriteria.fromEpochDay?.let { DateFormatter.formatDate(LocalDate.ofEpochDay(it), localeTag) }
-                                    ?: stringResource(R.string.trade_filter_any_date),
-                            ),
-                        )
-                    }
-                    TextButton(
-                        onClick = {
-                            pickerInitialDate = filterCriteria.toEpochDay?.let(LocalDate::ofEpochDay) ?: LocalDate.now(ZoneId.of(timezoneId))
-                            datePickerTarget = TradeDateTarget.TO
-                        },
-                        modifier = Modifier.weight(1f).testTag("trade_filter_to_date"),
-                    ) {
-                        Text(
-                            stringResource(
-                                R.string.trade_filter_to_date_value,
-                                filterCriteria.toEpochDay?.let { DateFormatter.formatDate(LocalDate.ofEpochDay(it), localeTag) }
-                                    ?: stringResource(R.string.trade_filter_any_date),
-                            ),
-                        )
-                    }
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    TextButton(
-                        onClick = {
-                            filterCriteria = TradeFilterCriteria()
-                            selectedSavedFilterId = null
-                        },
-                        modifier = Modifier.testTag("trade_filter_clear"),
-                    ) { Text(stringResource(R.string.trade_filter_clear)) }
-                    TextButton(
-                        onClick = { savedFilterName = ""; showSaveFilterDialog = true },
-                        enabled = !filterCriteria.isEmpty && savedFilters.size < 20,
-                        modifier = Modifier.testTag("trade_filter_save"),
-                    ) { Text(stringResource(R.string.trade_filter_save)) }
-                    TextButton(
-                        onClick = { exportFailure = null; showExportPreview = true },
-                        enabled = filteredTrades.isNotEmpty() && !exportBusy,
-                        modifier = Modifier.testTag("trade_filter_export"),
-                    ) { Text(stringResource(R.string.trade_filter_export)) }
-                }
-                Text(
-                    stringResource(R.string.trade_filter_results_count, filteredTrades.size, trades.size),
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.testTag("trade_filter_results_count"),
-                )
-                if (savedFilters.isNotEmpty()) {
-                    Text(stringResource(R.string.trade_filter_saved_title), style = MaterialTheme.typography.labelLarge)
-                    Text(
-                        stringResource(R.string.trade_filter_saved_local_only),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                        savedFilters.forEach { saved ->
-                            Row(
-                                Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-                            ) {
-                                FilterChip(
-                                    selected = selectedSavedFilterId == saved.id,
-                                    onClick = {
-                                        filterCriteria = saved.criteria
-                                        selectedSavedFilterId = saved.id
-                                    },
-                                    label = { Text(saved.name) },
-                                    modifier = Modifier.weight(1f).testTag("trade_saved_filter_" + saved.id),
-                                )
-                                TextButton(
-                                    onClick = {
-                                        coroutineScope.launch {
-                                            runCatching { onDeleteFilter(saved.id) }
-                                        .onSuccess {
-                                            filterFailure = null
-                                            if (selectedSavedFilterId == saved.id) {
-                                                selectedSavedFilterId = null
-                                                filterCriteria = TradeFilterCriteria()
-                                            }
-                                        }
-                                        .onFailure { filterFailure = context.getString(R.string.trade_filter_save_failed) }
-                                        }
-                                    },
-                                    modifier = Modifier.testTag("trade_saved_filter_remove_" + saved.id),
-                                ) { Text(stringResource(R.string.trade_filter_remove)) }
+                                filterCriteria = TradeFilterCriteria()
                             }
                         }
-                    }
+                        .onFailure { filterFailure = context.getString(R.string.trade_filter_save_failed) }
                 }
-                filterFailure?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("trade_filter_error")) }
-                exportStatus?.let { Text(it, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("trade_filter_export_success")) }
-                exportFailure?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("trade_filter_export_error")) }
-            }
-        }
+            },
+            onClearFilterFailure = { filterFailure = null },
+        )
         TraderStateHost(
             state = when {
                 isLoading -> TraderScreenState.Loading("در حال بارگذاری معاملات…", "trading_loading")
