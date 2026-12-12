@@ -1,3 +1,7 @@
+## Unreleased — native screen state consistency
+
+- Standardize accessible loading, error and empty-state presentation across Planner, Life, Wellness and Trading screens, with focused UI regressions.
+
 ## Unreleased — onboarding and typed routine settings
 
 - Add a resumable three-step setup wizard, profile and wake/sleep/training preferences in DataStore, editable Settings controls, and validation/regression coverage.
