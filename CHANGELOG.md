@@ -1,6 +1,6 @@
 ## Unreleased — trading report correctness
 
-- Add realized-R maximum drawdown, longest consecutive loss streak and an explicit count of trades with valid stop-based R; display a non-predictive small-sample warning for 1–29 scored closed trades per account/currency.
+- Add realized-R maximum drawdown, longest consecutive loss streak, an explicit count of trades with valid stop-based R and per-account/currency symbol + close-weekday breakdown; display a non-predictive small-sample warning for 1–29 scored closed trades per account/currency.
 - Replace fixed 24-hour cutoffs with inclusive local-calendar windows using the configured IANA zone, including daylight-saving transitions and exact local-midnight boundaries. No starting balance, percentage drawdown, cross-currency aggregation or missing risk metadata is inferred.
 
 ## Unreleased — documentation drift prevention
