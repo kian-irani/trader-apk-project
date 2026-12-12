@@ -7,7 +7,7 @@
 - محصول: Native Android فارسی‌محور و Offline-first با Kotlin، Jetpack Compose، Room و DataStore.
 - WebView/HTML/JavaScript Bridge/PWA از Runtime خارج‌اند؛ asset mirror قدیمی اکنون زیر docs/archive/legacy-web است و در APK بسته‌بندی نمی‌شود.
 - Life Planner، Planner دستی، Journal، Reports، Health Connect read-only و Backup/Restore در Native وجود دارند؛ UX و پذیرش نهایی باز است.
-- Room schema فعلی v9؛ Migration 8→9 و snapshot KSP تولیدشده؛ Backup codec v5؛ هر تغییر Room نیازمند generated snapshot، migration، حفظ داده و backup/restore سازگار است.
+- Room schema فعلی v9؛ Migration 8→9 و snapshot KSP تولیدشده؛ Backup codec v6؛ هر تغییر Room نیازمند generated snapshot، migration، حفظ داده و backup/restore سازگار است.
 - INTERNET، Analytics، cloud SDK، broker credentials و هرگونه اجرای سفارش MT5 ممنوع‌اند.
 
 ## وضعیت CI و تحویل
@@ -21,8 +21,8 @@
 |---|---|---|
 | P0 — Legacy audit | Complete | هشت تصویر با grammar مصنوعی map شده‌اند؛ parser boundary و structured-field assertions تثبیت شده‌اند |
 | P1 — MT5 engine | In progress | parser domain برای Order/Deal/Position Modified، ticketهای typed و old/new SL/TP ادغام شده‌اند؛ Inbox هنوز semantic price و Position Modified را fail-closed رد می‌کند؛ persistence/matching گروه P1-B Blocked است |
-| P2 — Automatic planner | Partial | template catalog، Room v9، backup v5، generator قطعی، conflict preview قابل ویرایش، apply اتمیک و regeneration امن ادغام شده‌اند؛ constraintهای روتین و reminder reconcile در P2-B باز است |
-| P3 — Welcome/Settings | In progress | wizard سه‌مرحله‌ای resumable، پروفایل/روتین typed در DataStore و editor تنظیمات؛ permissionها همچنان opt-in؛ آزمون CI باز است |
+| P2 — Automatic planner | In progress | P2-A ادغام شده؛ P2-B شامل wake/sleep/training/trading-window constraints، توضیح conflict، stable reminder reconcile، snooze و Backup v6 compatibility در حال تحویل است |
+| P3 — Welcome/Settings | Partial | wizard سه‌مرحله‌ای resumable، پروفایل/روتین typed در DataStore و editor تنظیمات ادغام شده؛ trading windows و پیوند generator در P2-B تکمیل می‌شود؛ permissionها opt-in باقی می‌مانند |
 | P4 — UX/QA | In progress | loading/error/empty stateهای مشترک و قابل‌دسترس در Planner/Life/Wellness/Personal/Trading/Reports؛ پوشش Backup/Settings/Onboarding، RTL/LTR و Heavy suite باز است |
 
 ## شواهد Legacy
@@ -33,7 +33,7 @@
 - دو Screenshot مستقل گوشی، هشت اعلان MetaTrader 5/LiteFinance-MT5-Demo را نشان می‌دهند: Market Buy/Sell، Deal، دو Position Modified (تغییر مستقل SL و TP)، و Added/Canceled Sell Limit. login، ticket و مقادیر مالی تصویرها در repo ذخیره نمی‌شوند.
 
 ## وضعیت Native
-- MT5 semantic parser/domain mapping و Position Modified grammar ادغام شده‌اند؛ Inbox persistence برای semantic price و before/after SL/TP همچنان Blocked است و capture این eventها fail-closed می‌ماند. Room v9/Backup v5 در این مرحله فقط Planner template/provenance را پوشش می‌دهد و blocker ذخیره‌سازی MT5 را رفع نمی‌کند.
+- MT5 semantic parser/domain mapping و Position Modified grammar ادغام شده‌اند؛ Inbox persistence برای semantic price و before/after SL/TP همچنان Blocked است و capture این eventها fail-closed می‌ماند. Room v9/Backup v6 در این مرحله فقط Planner template/provenance و reminder reconciliation metadata را پوشش می‌دهد و blocker ذخیره‌سازی MT5 را رفع نمی‌کند.
 - MT5 ticket parsing now separates order and deal header tickets as String values and extracts only the explicit `based on order #ticket` relationship; long values and leading zeroes are preserved. Position Modified grammar is now explicit; a position ticket remains null unless the notification itself includes one.
 - MT5: NotificationListener، دو Gate رضایت، فیلتر منبع، parser ORDER/DEAL/POSITION_MODIFIED (domain only)، Room Inbox محدود به ORDER/DEAL و import با تأیید کاربر موجودند.
 - MT5 gap: normalization و Market no-price از migration/backup قبلی به Room v9/Backup v5 حفظ شده‌اند؛ semantic parser/domain mapping و استخراج related-order ticket ادغام شده‌اند اما Inbox persistence پس از سه چرخه CI Blocked است؛ import guard، source-backed account/server identity، matching قطعی و SL/TP history بازند؛ position event تا migration بعدی به Inbox وارد نمی‌شود.
