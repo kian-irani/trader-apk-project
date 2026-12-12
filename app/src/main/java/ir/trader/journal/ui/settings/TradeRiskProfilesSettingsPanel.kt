@@ -165,7 +165,7 @@ fun TradeRiskProfilesSettingsPanel(
             OutlinedTextField(
                 value = dailyLoss,
                 onValueChange = { dailyLoss = it.take(20); error = null },
-                modifier = Modifier.fillMaxWidth().testTag("risk_profile_daily_loss"),
+                modifier = Modifier.fillMaxWidth().testTag("risk_profile_daily_drawdown"),
                 label = { Text(stringResource(R.string.risk_profile_daily_drawdown_label)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
@@ -173,7 +173,7 @@ fun TradeRiskProfilesSettingsPanel(
             OutlinedTextField(
                 value = weeklyLoss,
                 onValueChange = { weeklyLoss = it.take(20); error = null },
-                modifier = Modifier.fillMaxWidth().testTag("risk_profile_weekly_loss"),
+                modifier = Modifier.fillMaxWidth().testTag("risk_profile_weekly_drawdown"),
                 label = { Text(stringResource(R.string.risk_profile_weekly_drawdown_label)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
