@@ -15,7 +15,7 @@
 | قابلیت | وضعیت | توضیح |
 |---|---|---|
 | Android app runtime | Integrated | Kotlin/Compose؛ `NativeMainActivity` تنها launcher |
-| WebView / JavaScript Bridge | Removed from Android runtime | PR #156؛ هیچ توسعه جدیدی مجاز نیست |
+| WebView / JavaScript Bridge | Removed from Android runtime | Legacy source و ۱۰ suite فقط زیر docs/archive/legacy-web؛ build/release/Heavy آن‌ها را از مسیر آرشیو اجرا می‌کنند؛ هیچ WebView یا asset mirror در APK نیست |
 | Room / DataStore | Integrated | Room schema فعلی v9؛ Migration 8→9 و snapshot KSP تولیدشده؛ Backup codec v6 |
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
 | Onboarding / Settings | Complete | Welcome tour مستقل، wizard resumable، انتخاب template و preview واقعی generator، ذخیره template ID، Settings گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in ادغام شده‌اند؛ حذف داده‌های Room خارج از دامنه است |
