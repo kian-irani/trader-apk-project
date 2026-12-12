@@ -9,6 +9,15 @@ import subprocess
 import sys
 from pathlib import Path
 
+from docs_sync_policy import (
+    all_milestone_ids,
+    classify_milestone_state,
+    donation_wallet_errors,
+    milestone_ids,
+    schema_version_errors,
+    table_milestone_states,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 errors: list[str] = []
 warnings: list[str] = []
@@ -26,6 +35,10 @@ status = read("docs/STATUS.md")
 version = read("VERSION").strip()
 app_gradle = read("app/build.gradle")
 changelog = read("CHANGELOG.md")
+features = read("docs/FEATURES.md")
+build_and_test = read("docs/BUILD_AND_TEST.md")
+room_source = read("app/src/main/java/ir/trader/journal/data/local/RoomStorage.kt")
+backup_source = read("app/src/main/java/ir/trader/journal/data/backup/FullAppBackupCodec.kt")
 
 # Bilingual READMEs must retain the same heading-level structure.
 heading_levels = lambda text: [len(m.group(1)) for line in text.splitlines()
@@ -39,63 +52,12 @@ for name, document in (("README.md", readme), ("README.fa.md", readme_fa)):
 if re.search(r"Project state\s*[—-]\s*\d|وضعیت پروژه\s*[—-]\s*[۰-۹0-9]", readme + "\n" + readme_fa):
     errors.append("README files must not contain a hardcoded mutable project-state date")
 
-# Milestone identifiers in the two README tables must agree and exist in STATUS.
-def milestone_ids(text: str) -> set[str]:
-    found: set[str] = set()
-    for line in text.splitlines():
-        if not line.startswith("|"):
-            continue
-        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if len(cells) < 3:
-            continue
-        first = cells[0]
-        for match in re.finditer(r"UX-(\d{2})\s*[.…]{1,3}\s*UX-(\d{2})", first):
-            start, end = int(match.group(1)), int(match.group(2))
-            found.update(f"UX-{n:02d}" for n in range(start, end + 1))
-        found.update(re.findall(r"NATIVE-\d+(?:\.\d+)?", first))
-        found.update(re.findall(r"UX-\d{2}", first))
-    return found
-
-def all_milestone_ids(text: str) -> set[str]:
-    found = set(re.findall(r"\b(?:NATIVE-\d+(?:\.\d+)?|UX-\d{2})\b", text))
-    for match in re.finditer(r"UX-(\d{2})\s*[.…]{1,3}\s*UX-(\d{2})", text):
-        start, end = int(match.group(1)), int(match.group(2))
-        found.update(f"UX-{n:02d}" for n in range(start, end + 1))
-    return found
-
 en_ids, fa_ids, status_ids = milestone_ids(readme), milestone_ids(readme_fa), all_milestone_ids(status)
 if en_ids != fa_ids:
     errors.append(f"README milestone tables differ: en-only={sorted(en_ids-fa_ids)}, fa-only={sorted(fa_ids-en_ids)}")
 missing = (en_ids | fa_ids) - status_ids
 if missing:
     errors.append(f"README milestone IDs missing from docs/STATUS.md: {sorted(missing)}")
-
-def classify_milestone_state(value: str) -> str:
-    text = value.casefold()
-    if any(word in text for word in ("blocked", "مسدود")):
-        return "blocked"
-    if any(word in text for word in ("implemented", "integrated", "merged", "done", "پیاده‌سازی شده", "ادغام شد", "انجام شده")):
-        return "implemented"
-    if any(word in text for word in ("partial", "in progress", "incomplete", "remain", "open", "removed", "verified", "ناقص", "باز", "در حال")):
-        return "partial"
-    return "unknown"
-
-def table_milestone_states(document: str, state_column: int = 2) -> dict[str, str]:
-    states: dict[str, str] = {}
-    for line in document.splitlines():
-        if not line.startswith("|"):
-            continue
-        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if len(cells) < 3:
-            continue
-        first, state = cells[0], cells[state_column]
-        ids = set(re.findall(r"NATIVE-\d+(?:\.\d+)?|UX-\d{2}", first))
-        for match in re.finditer(r"UX-(\d{2})\s*[.…]{1,3}\s*UX-(\d{2})", first):
-            start, end = int(match.group(1)), int(match.group(2))
-            ids.update(f"UX-{n:02d}" for n in range(start, end + 1))
-        for milestone in ids:
-            states[milestone] = classify_milestone_state(state)
-    return states
 
 en_states = table_milestone_states(readme)
 fa_states = table_milestone_states(readme_fa)
@@ -122,14 +84,19 @@ if not re.search(r"^##\s+Unreleased\b", changelog, re.MULTILINE):
     errors.append("CHANGELOG.md must start its change history with an Unreleased section")
 
 # Donation address is a protected value: all public copies must match exactly.
-CODE_FENCE = re.compile(r"(?ms)^\s*\x60{3}.*?^\s*\x60{3}")
-wallet_pattern = re.compile(r"\bT[A-Za-z0-9]{33}\b")
-wallet_files = ["README.md", "README.fa.md", "docs/community/DONATE.md"]
-wallets = {}
-for path in wallet_files:
-    wallets[path] = sorted(set(wallet_pattern.findall(read(path))))
-if not wallets[wallet_files[0]] or any(wallets[p] != wallets[wallet_files[0]] for p in wallet_files[1:]):
-    errors.append("donation wallet address mismatch or missing address across README.md, README.fa.md and docs/community/DONATE.md")
+wallet_paths = ("README.md", "README.fa.md", "docs/community/DONATE.md")
+wallet_documents = {path: read(path) for path in wallet_paths}
+errors.extend(donation_wallet_errors(wallet_documents))
+
+# Current persistence versions are extracted from source and must match every public baseline.
+schema_documents = {
+    "README.md": readme,
+    "README.fa.md": readme_fa,
+    "docs/FEATURES.md": features,
+    "docs/STATUS.md": status,
+    "docs/BUILD_AND_TEST.md": build_and_test,
+}
+errors.extend(schema_version_errors(room_source, backup_source, schema_documents))
 
 # Reuse the canonical relative-link checker so this gate fails on broken local links.
 if not os.environ.get("DOCS_SYNC_LOCAL_ONLY") and not os.environ.get("DOCS_SYNC_SKIP_LINKS"):
