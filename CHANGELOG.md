@@ -1,5 +1,6 @@
 ## Unreleased
 - Add a frozen original v1 backup JSON fixture and Fast Gate coverage proving backward decoding preserves legacy trade, MT5 inbox, reminder and reminder-log records.
+- Split the oversized onboarding/settings and trading screens; make MT5 safety validation follow feature packages and detect missing Compose delegated-state imports before Gradle.
 
 ## Unreleased — shared Compose states and MT5 close preview
 
