@@ -32,7 +32,7 @@ class RoomPlannerRepository(private val dao: PlannerTaskDao) : PlannerRepository
         require(deleteIds.none(String::isBlank) && deleteIds.size == deleteIds.distinct().size)
         require(upsert.map { it.id }.distinct().size == upsert.size)
         require(upsert.all { it.generatedFromTemplateId != null && it.generatedFingerprint != null })
-        dao.applyGeneratedChanges(deleteIds, upsert.map(::PlannerTask.toEntity))
+        dao.applyGeneratedChanges(deleteIds, upsert.map { it.toEntity() })
     }
     override suspend fun saveTask(task: PlannerTask) {
         dao.upsertTask(task.toEntity())
