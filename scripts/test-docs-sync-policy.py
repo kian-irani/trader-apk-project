@@ -62,7 +62,7 @@ class SchemaParityTests(unittest.TestCase):
         self.assertTrue(any("RoomStorage.kt" in error for error in errors))
 
 
-class MilestoneParityTests(unittest.TestCase):
+class MilestoneParsingTests(unittest.TestCase):
     def test_milestone_ranges_expand_to_each_identifier(self) -> None:
         row = "| UX-00…UX-07 | Native UX | Partial |"
         self.assertEqual({f"UX-{index:02d}" for index in range(8)}, milestone_ids(row))
@@ -80,28 +80,28 @@ class MilestoneParityTests(unittest.TestCase):
 
 class MilestoneParityTests(unittest.TestCase):
     def test_matching_bilingual_milestone_states_pass(self) -> None:
-        english = "| Milestone | Scope | State |\\n|---|---|---|\\n| NATIVE-14 | Legacy archive | Partial; device smoke remains |"
-        persian = "| شناسه | دامنه | وضعیت |\\n|---|---|---|\\n| NATIVE-14 | آرشیو Legacy | ناقص؛ تست دستگاه باز است |"
-        status = "| شناسه | وضعیت نرمال‌شده | باقی‌مانده |\\n|---|---|---|\\n| NATIVE-14 | Partial | device smoke remains |"
+        english = "| Milestone | Scope | State |\n|---|---|---|\n| NATIVE-14 | Legacy archive | Partial; device smoke remains |"
+        persian = "| شناسه | دامنه | وضعیت |\n|---|---|---|\n| NATIVE-14 | آرشیو Legacy | ناقص؛ تست دستگاه باز است |"
+        status = "| شناسه | وضعیت نرمال‌شده | باقی‌مانده |\n|---|---|---|\n| NATIVE-14 | Partial | device smoke remains |"
         self.assertEqual([], milestone_parity_errors(english, persian, status))
 
     def test_state_disagreement_between_readmes_fails(self) -> None:
-        english = "| Milestone | Scope | State |\\n|---|---|---|\\n| NATIVE-14 | Legacy archive | Partial |"
-        persian = "| شناسه | دامنه | وضعیت |\\n|---|---|---|\\n| NATIVE-14 | آرشیو Legacy | ادغام شده |"
-        status = "| ID | State | Remaining |\\n|---|---|---|\\n| NATIVE-14 | Partial | device QA |"
+        english = "| Milestone | Scope | State |\n|---|---|---|\n| NATIVE-14 | Legacy archive | Partial |"
+        persian = "| شناسه | دامنه | وضعیت |\n|---|---|---|\n| NATIVE-14 | آرشیو Legacy | ادغام شده |"
+        status = "| ID | State | Remaining |\n|---|---|---|\n| NATIVE-14 | Partial | device QA |"
         errors = milestone_parity_errors(english, persian, status)
         self.assertTrue(any("differs between languages" in error for error in errors))
 
     def test_status_must_contain_a_normalized_state_for_every_readme_milestone(self) -> None:
-        english = "| Milestone | Scope | State |\\n|---|---|---|\\n| UX-00…UX-07 | Native UX | Partial |"
-        persian = "| شناسه | دامنه | وضعیت |\\n|---|---|---|\\n| UX-00…UX-07 | رابط Native | ناقص |"
+        english = "| Milestone | Scope | State |\n|---|---|---|\n| UX-00…UX-07 | Native UX | Partial |"
+        persian = "| شناسه | دامنه | وضعیت |\n|---|---|---|\n| UX-00…UX-07 | رابط Native | ناقص |"
         status = "UX-00…UX-07 has some implementation, but no normalized state."
         errors = milestone_parity_errors(english, persian, status)
         self.assertTrue(any("no normalized state" in error for error in errors))
 
     def test_narrative_ux_range_in_status_expands_to_partial_states(self) -> None:
-        english = "| Milestone | Scope | State |\\n|---|---|---|\\n| UX-00…UX-07 | Native UX | Partial |"
-        persian = "| شناسه | دامنه | وضعیت |\\n|---|---|---|\\n| UX-00…UX-07 | رابط Native | ناقص |"
+        english = "| Milestone | Scope | State |\n|---|---|---|\n| UX-00…UX-07 | Native UX | Partial |"
+        persian = "| شناسه | دامنه | وضعیت |\n|---|---|---|\n| UX-00…UX-07 | رابط Native | ناقص |"
         status = "UX-00…UX-07 implementation is Partial; Heavy review remains."
         self.assertEqual([], milestone_parity_errors(english, persian, status))
 
