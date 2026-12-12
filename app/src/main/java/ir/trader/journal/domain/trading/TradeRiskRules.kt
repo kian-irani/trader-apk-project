@@ -2,6 +2,8 @@ package ir.trader.journal.domain.trading
 
 import ir.trader.journal.domain.model.TradeRecord
 import java.time.Instant
+import java.time.DayOfWeek
+import java.time.temporal.TemporalAdjusters
 import java.time.ZoneId
 import java.util.Currency
 import java.util.Locale
@@ -10,6 +12,23 @@ import java.util.Locale
 sealed interface TradeRiskRule {
     /** Maximum net realized loss for one local day, in one explicit currency. [limit] must be > 0. */
     data class DailyLossLimit(
+        val limit: Double,
+        val currencyCode: String,
+        val accountAlias: String? = null,
+    ) : TradeRiskRule
+
+    /** Maximum net realized loss from Saturday through the current local day in one currency. */
+    data class WeeklyLossLimit(
+        val limit: Double,
+        val currencyCode: String,
+        val accountAlias: String? = null,
+    ) : TradeRiskRule
+
+    /**
+     * Maximum cumulative realized loss across all recorded closed trades.
+     * This is not a broker equity or floating drawdown calculation.
+     */
+    data class OverallLossLimit(
         val limit: Double,
         val currencyCode: String,
         val accountAlias: String? = null,
@@ -71,34 +90,54 @@ object TradeRiskRuleEvaluator {
             return if (alias == null) all else all.filter { normalizedAlias(it.accountAlias) == target }
         }
         fun unknown(limit: Double) = RuleEvaluation(rule, RuleStatus.UNKNOWN, null, limit)
+        fun evaluateRealizedLoss(
+            limit: Double,
+            currencyCode: String,
+            accountAlias: String?,
+            isInPeriod: (TradeRecord) -> Boolean,
+        ): RuleEvaluation {
+            val currency = normalizeCurrency(currencyCode)
+            if (!limit.isFinite() || limit <= 0.0 || currency == null || !validAlias(accountAlias)) {
+                return unknown(limit)
+            }
+            val closed = scoped(accountAlias).filter { it.closedAtEpochMillis != null && isInPeriod(it) }
+            val incompleteOrMixedCurrency = closed.any { trade ->
+                trade.profitLoss?.isFinite() != true ||
+                    normalizeCurrency(trade.profitCurrencyCode) != currency
+            }
+            if (incompleteOrMixedCurrency) return unknown(limit)
+            val netProfitLoss = closed.sumOf { it.profitLoss!! }
+            if (!netProfitLoss.isFinite()) return unknown(limit)
+            val realizedLoss = (-netProfitLoss).coerceAtLeast(0.0)
+            return RuleEvaluation(rule, band(realizedLoss, limit), realizedLoss, limit)
+        }
 
         return when (rule) {
-            is TradeRiskRule.DailyLossLimit -> {
-                val limit = rule.limit
-                val currency = normalizeCurrency(rule.currencyCode)
-                if (!limit.isFinite() || limit <= 0.0 || currency == null || !validAlias(rule.accountAlias)) {
-                    unknown(limit)
-                } else {
-                    val closedToday = scoped(rule.accountAlias).filter { trade ->
-                        trade.closedAtEpochMillis?.let { day(it) == today } == true
-                    }
-                    val incompleteOrMixedCurrency = closedToday.any { trade ->
-                        trade.profitLoss?.isFinite() != true ||
-                            normalizeCurrency(trade.profitCurrencyCode) != currency
-                    }
-                    if (incompleteOrMixedCurrency) {
-                        unknown(limit)
-                    } else {
-                        val netProfitLoss = closedToday.sumOf { it.profitLoss!! }
-                        if (!netProfitLoss.isFinite()) {
-                            unknown(limit)
-                        } else {
-                            val realizedLoss = (-netProfitLoss).coerceAtLeast(0.0)
-                            RuleEvaluation(rule, band(realizedLoss, limit), realizedLoss, limit)
-                        }
-                    }
+            is TradeRiskRule.DailyLossLimit -> evaluateRealizedLoss(
+                limit = rule.limit,
+                currencyCode = rule.currencyCode,
+                accountAlias = rule.accountAlias,
+            ) { trade -> trade.closedAtEpochMillis?.let { day(it) == today } == true }
+
+            is TradeRiskRule.WeeklyLossLimit -> {
+                val weekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.SATURDAY))
+                evaluateRealizedLoss(
+                    limit = rule.limit,
+                    currencyCode = rule.currencyCode,
+                    accountAlias = rule.accountAlias,
+                ) { trade ->
+                    trade.closedAtEpochMillis?.let { closedAt ->
+                        val closeDate = day(closedAt)
+                        !closeDate.isBefore(weekStart) && !closeDate.isAfter(today)
+                    } == true
                 }
             }
+
+            is TradeRiskRule.OverallLossLimit -> evaluateRealizedLoss(
+                limit = rule.limit,
+                currencyCode = rule.currencyCode,
+                accountAlias = rule.accountAlias,
+            ) { true }
 
             is TradeRiskRule.MaxTradesPerDay -> {
                 val limit = rule.limit.toDouble()
