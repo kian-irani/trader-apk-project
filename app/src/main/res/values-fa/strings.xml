@@ -217,4 +217,19 @@
     <string name="report_heatmap_sample_warning">خانه‌هایی با ۱ تا %1$d معامله دارای نتیجه، فقط توصیفی هستند.</string>
     <string name="report_heatmap_pnl_unavailable">ناموجود یا غیرقابل‌تجمیع</string>
     <string name="report_heat_cell_accessibility">%1$s ساعت %2$02d؛ معاملات بسته: %3$d؛ دارای نتیجه: %4$d؛ سود/زیان ثبت‌شده: %5$s</string>
+    <string name="state_loading">در حال بارگذاری…</string>
+    <string name="state_retry">تلاش دوباره</string>
+    <string name="state_open_settings">باز کردن تنظیمات</string>
+    <string name="state_permission_denied_title">دسترسی «%1$s» خاموش است</string>
+    <string name="mt5_preview_title">بازبینی تغییرات پیشنهادی ژورنال</string>
+    <string name="mt5_preview_subtitle">تا تأیید شما چیزی ذخیره نمی‌شود. MT5 فقط‌خواندنی است و هیچ سفارشی ثبت یا تغییر نمی‌کند.</string>
+    <string name="mt5_preview_history_only">فقط در تاریخچه ثبت می‌شود؛ معامله ژورنال تغییر نمی‌کند.</string>
+    <string name="mt5_preview_approve">تأیید و اعمال</string>
+    <string name="mt5_preview_reject">رد کردن</string>
+    <string name="mt5_field_exit_price">قیمت خروج</string>
+    <string name="mt5_field_closed_at">زمان بسته‌شدن</string>
+    <string name="mt5_field_profit_loss">سود/زیان</string>
+    <string name="mt5_field_profit_currency">واحد سود/زیان</string>
+    <string name="mt5_field_stop_loss">حد ضرر</string>
+    <string name="mt5_field_take_profit">حد سود</string>
 </resources>
