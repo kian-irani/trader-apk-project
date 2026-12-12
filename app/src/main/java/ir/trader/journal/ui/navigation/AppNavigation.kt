@@ -55,6 +55,8 @@ import ir.trader.journal.domain.model.FinanceTransaction
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.TradeSetup
 import ir.trader.journal.domain.model.SavedTradeFilter
+import ir.trader.journal.domain.model.DisciplineWeights
+import ir.trader.journal.domain.model.WeeklyReviewDraft
 import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.ui.onboarding.OnboardingScreen
@@ -185,6 +187,10 @@ fun AppNavigation(container: TraderAppContainer) {
     val transactions by financeFlow.collectAsState(initial = null as List<FinanceTransaction>?)
     val tradesFlow = remember(container) { container.tradeRepository.observeTrades() }
     val trades by tradesFlow.collectAsState(initial = null as List<TradeRecord>?)
+    val insightWeightsFlow = remember(container) { container.lifeTradingInsightsRepository.weights }
+    val insightWeights by insightWeightsFlow.collectAsState(initial = DisciplineWeights())
+    val weeklyReviewDraftsFlow = remember(container) { container.lifeTradingInsightsRepository.weeklyReviews }
+    val weeklyReviewDrafts by weeklyReviewDraftsFlow.collectAsState(initial = emptyList<WeeklyReviewDraft>())
     val savedTradeFiltersFlow = remember(container) { container.savedTradeFiltersRepository.filters }
     val savedTradeFilters by savedTradeFiltersFlow.collectAsState(initial = emptyList<SavedTradeFilter>())
     val tradeSetupsFlow = remember(container) { container.tradeSetupRepository.observeSetups(includeArchived = true) }
@@ -477,6 +483,10 @@ fun AppNavigation(container: TraderAppContainer) {
                         ("personal" in settings.enabledModules && transactions == null),
                     enabledModules = settings.enabledModules,
                     localeTag = settings.localeTag,
+                    insightWeights = insightWeights,
+                    weeklyReviewDrafts = weeklyReviewDrafts,
+                    onSaveInsightWeights = { value -> container.lifeTradingInsightsRepository.saveWeights(value) },
+                    onSaveWeeklyReview = { value -> container.lifeTradingInsightsRepository.saveWeeklyReview(value) },
                 )
             }
             composable(AppDestination.PLANNER.route) {
