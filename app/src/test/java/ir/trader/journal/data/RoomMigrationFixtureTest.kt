@@ -118,32 +118,6 @@ class RoomMigrationFixtureTest {
         val entities = schema.getJSONArray("entities")
         val tableToken = 96.toChar() + 36.toChar() + "{TABLE_NAME}" + 96.toChar()
 
-        for (index in 0 until entities.length())
-        database.execSQL(
-            "CREATE TABLE trade_records_v9 (id TEXT NOT NULL, symbol TEXT NOT NULL, direction TEXT NOT NULL, entryPrice REAL NOT NULL, stopLoss REAL, takeProfit REAL, exitPrice REAL, volume REAL, openedAtEpochMillis INTEGER NOT NULL, closedAtEpochMillis INTEGER, profitLoss REAL, notes TEXT, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, accountAlias TEXT, profitCurrencyCode TEXT, mt5AccountTicket TEXT, PRIMARY KEY(id))",
-        )
-        database.execSQL(
-            "INSERT INTO trade_records_v9 (id, symbol, direction, entryPrice, stopLoss, takeProfit, exitPrice, volume, openedAtEpochMillis, closedAtEpochMillis, profitLoss, notes, createdAtEpochMillis, updatedAtEpochMillis, accountAlias, profitCurrencyCode, mt5AccountTicket) SELECT id, symbol, direction, entryPrice, stopLoss, takeProfit, exitPrice, volume, openedAtEpochMillis, closedAtEpochMillis, profitLoss, notes, createdAtEpochMillis, updatedAtEpochMillis, accountAlias, profitCurrencyCode, mt5AccountTicket FROM trade_records",
-        )
-        database.execSQL("DROP TABLE trade_records")
-        database.execSQL("ALTER TABLE trade_records_v9 RENAME TO trade_records")
-        database.execSQL("CREATE INDEX index_trade_records_openedAtEpochMillis ON trade_records(openedAtEpochMillis)")
-        database.execSQL("CREATE INDEX index_trade_records_symbol ON trade_records(symbol)")
-        database.execSQL("DROP INDEX IF EXISTS index_trade_setups_isArchived")
-        database.execSQL("DROP TABLE IF EXISTS trade_setups")
-    }
-
-    private companion object {
-        const val TEST_DATABASE = "trader-migration-v1-v8"
-        const val TEST_DATABASE_V7 = "trader-migration-v7-v8"
-        const val TEST_DATABASE_V7_SCHEMA_FIXTURE = "trader-migration-v7-schema-fixture"
-        const val TEST_DATABASE_V8 = "trader-migration-v8-v9"
-        const val TEST_DATABASE_V9 = "trader-migration-v9-v10"
-    }
-}
-
-}{TABLE_NAME}" + 96.toChar()
-
         for (index in 0 until entities.length()) {
             val entity = entities.getJSONObject(index)
             val tableName = entity.getString("tableName")
