@@ -232,7 +232,7 @@ class OnboardingSettingsScreenTest {
 
         composeRule.onNodeWithTag("settings_trading_windows").performScrollTo().performTextInput("25:00-26:00")
         composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
-        composeRule.onNodeWithText("پنجره معاملاتی را با قالب HH:mm-HH:mm وارد کنید.").assertExists()
+        composeRule.onNodeWithTag("settings_error").assertExists()
         composeRule.runOnIdle { assertEquals(null, saved) }
     }
 
