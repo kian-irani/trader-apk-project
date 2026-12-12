@@ -1,3 +1,7 @@
+## Unreleased — routine-aware planner and reminder reconciliation
+
+- Apply typed wake/sleep/training/trading-window constraints to plan previews; reconcile stable one-time reminders without overwriting manual, edited, disabled or snoozed reminders; persist snooze and upgrade backup codec with v5 restore compatibility.
+
 ## Unreleased — onboarding and typed routine settings
 
 - Add a resumable three-step setup wizard, profile and wake/sleep/training preferences in DataStore, editable Settings controls, and validation/regression coverage.
