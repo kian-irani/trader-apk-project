@@ -140,7 +140,8 @@ class FullAppBackupCodecTest {
             .use { String(it.readBytes(), Charsets.UTF_8) }
 
         val decoded = FullAppBackupCodec.decode(legacy)
-        val trade = decoded.room.tradeRecords.single()
+        assertEquals(listOf("legacy-trade-v1", "legacy-trade-v1-second"), decoded.room.tradeRecords.map { it.id })
+        val trade = decoded.room.tradeRecords.first()
         assertEquals("legacy-trade-v1", trade.id)
         assertEquals("XAUUSD", trade.symbol)
         assertEquals(2_000.0, trade.entryPrice, 0.0)
@@ -156,11 +157,18 @@ class FullAppBackupCodecTest {
         assertNull(trade.emotionBefore)
         assertNull(trade.planAdherence)
 
-        val inboxEvent = decoded.room.mt5InboxEvents.single()
+        assertEquals(listOf("legacy-inbox-v1", "legacy-inbox-v1-second"), decoded.room.mt5InboxEvents.map { it.id })
+        val inboxEvent = decoded.room.mt5InboxEvents.first()
         assertEquals(2_000.0, inboxEvent.price!!, 0.0)
         assertNull(inboxEvent.stopLoss)
         assertEquals(0.0, inboxEvent.takeProfit!!, 0.0)
         assertNull(inboxEvent.profit)
+        val secondTrade = decoded.room.tradeRecords[1]
+        assertNull(secondTrade.stopLoss)
+        assertEquals(0.0, secondTrade.takeProfit!!, 0.0)
+        val secondInboxEvent = decoded.room.mt5InboxEvents[1]
+        assertEquals(0.0, secondInboxEvent.stopLoss!!, 0.0)
+        assertNull(secondInboxEvent.takeProfit)
 
         val reminder = decoded.reminders.reminders.single()
         assertEquals("legacy-reminder-v1", reminder.id)
