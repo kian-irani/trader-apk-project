@@ -10,7 +10,6 @@ import ir.trader.journal.domain.model.TradeRecord
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
-import java.util.Locale
 import kotlin.math.sqrt
 
 const val MINIMUM_CORRELATION_DAYS = 14
@@ -109,6 +108,7 @@ object LifeTradingInsightsAnalytics {
             }
             val validDailyOutcomes = linkedMapOf<LocalDate, Double>()
             var excludedUnscoredDays = 0
+            val hasUntimedClosedTrade = rowsByDate.containsKey(null)
             rowsByDate.forEach { (date, rows) ->
                 if (date == null || date.isBefore(startDate) || date.isAfter(endDate)) {
                     excludedUnscoredDays++
@@ -119,6 +119,9 @@ object LifeTradingInsightsAnalytics {
                     if (net.isFinite()) validDailyOutcomes[date] = net else excludedUnscoredDays++
                 }
             }
+            // A closed trade with no close timestamp cannot be assigned to any day; do not
+            // correlate a potentially partial daily P/L history for this account/currency group.
+            if (hasUntimedClosedTrade) validDailyOutcomes.clear()
 
             val results = LifeTradingFeature.entries.map { feature ->
                 val pairs = validDailyOutcomes.mapNotNull { (date, pnl) ->
@@ -176,7 +179,8 @@ object LifeTradingInsightsAnalytics {
 
         val closedTrades = trades.filter { trade ->
             val closeTime = trade.closedAtEpochMillis ?: return@filter false
-            val date = Instant.ofEpochMilli(closeTime).atZone(zone).toLocalDate()
+            val date = runCatching { Instant.ofEpochMilli(closeTime).atZone(zone).toLocalDate() }.getOrNull()
+                ?: return@filter false
             !date.isBefore(startDate) && !date.isAfter(endDate)
         }
         val planAdherenceValues = closedTrades.mapNotNull { it.planAdherence?.let { value -> if (value) 100.0 else 0.0 } }
