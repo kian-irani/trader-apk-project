@@ -5,6 +5,7 @@ import ir.trader.journal.domain.model.DisciplineWeights
 import ir.trader.journal.domain.model.WeeklyReviewDraft
 import java.io.File
 import java.nio.file.Files
+import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -30,7 +31,7 @@ class LifeTradingInsightsRepositoryTest {
     fun weeklyReviewDraftEscapesDelimitersAndReplacesOnlyTheSameWeek() = runBlocking {
         withRepository { repository, store ->
             val review = WeeklyReviewDraft(
-                weekStartEpochDay = 20_000L,
+                weekStartEpochDay = LocalDate.of(2026, 1, 10).toEpochDay(),
                 whatWorked = "بردها | تمرکز %\nخواب",
                 whatToImprove = "ورود دیرهنگام",
                 nextWeekPlan = "حد ضرر را حفظ کن",
@@ -38,27 +39,27 @@ class LifeTradingInsightsRepositoryTest {
             )
             repository.saveWeeklyReview(review)
             repository.saveWeeklyReview(review.copy(whatWorked = "نسخه جدید", updatedAtEpochMillis = 200L))
-            val anotherWeek = review.copy(weekStartEpochDay = 20_007L, whatWorked = "هفته دوم")
+            val anotherWeek = review.copy(weekStartEpochDay = LocalDate.of(2026, 1, 17).toEpochDay(), whatWorked = "هفته دوم")
 
             repository.saveWeeklyReview(anotherWeek)
 
             val reopened = LifeTradingInsightsRepository(store).weeklyReviews.first()
             assertEquals(2, reopened.size)
-            assertEquals("نسخه جدید", reopened.single { it.weekStartEpochDay == 20_000L }.whatWorked)
+            assertEquals("نسخه جدید", reopened.single { it.weekStartEpochDay == LocalDate.of(2026, 1, 10).toEpochDay() }.whatWorked)
             assertEquals("هفته دوم", reopened.first().whatWorked)
-            assertEquals("ورود دیرهنگام", reopened.single { it.weekStartEpochDay == 20_000L }.whatToImprove)
+            assertEquals("ورود دیرهنگام", reopened.single { it.weekStartEpochDay == LocalDate.of(2026, 1, 10).toEpochDay() }.whatToImprove)
         }
     }
 
     @Test
     fun deletingReviewRemovesOnlySelectedWeek() = runBlocking {
         withRepository { repository ->
-            repository.saveWeeklyReview(WeeklyReviewDraft(20_000L, whatWorked = "one"))
-            repository.saveWeeklyReview(WeeklyReviewDraft(20_007L, whatWorked = "two"))
+            repository.saveWeeklyReview(WeeklyReviewDraft(LocalDate.of(2026, 1, 10).toEpochDay(), whatWorked = "one"))
+            repository.saveWeeklyReview(WeeklyReviewDraft(LocalDate.of(2026, 1, 17).toEpochDay(), whatWorked = "two"))
 
-            repository.deleteWeeklyReview(20_000L)
+            repository.deleteWeeklyReview(LocalDate.of(2026, 1, 10).toEpochDay())
 
-            assertEquals(listOf(20_007L), repository.weeklyReviews.first().map { it.weekStartEpochDay })
+            assertEquals(listOf(LocalDate.of(2026, 1, 17).toEpochDay()), repository.weeklyReviews.first().map { it.weekStartEpochDay })
         }
     }
 
@@ -67,7 +68,7 @@ class LifeTradingInsightsRepositoryTest {
         assertTrue(runCatching { DisciplineWeights(25, 25, 25) }.isFailure)
         assertTrue(
             runCatching {
-                WeeklyReviewDraft(20_000L, whatWorked = "x".repeat(1_201))
+                WeeklyReviewDraft(LocalDate.of(2026, 1, 10).toEpochDay(), whatWorked = "x".repeat(1_201))
             }.isFailure,
         )
     }
