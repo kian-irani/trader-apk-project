@@ -10,14 +10,14 @@ import java.util.Locale
 
 /** User-defined limits only. No balance, position size or threshold is inferred. */
 sealed interface TradeRiskRule {
-    /** Maximum net realized loss for one local day, in one explicit currency. [limit] must be > 0. */
+    /** Maximum realized P/L drawdown for one local day, in one explicit currency. [limit] must be > 0. */
     data class DailyLossLimit(
         val limit: Double,
         val currencyCode: String,
         val accountAlias: String? = null,
     ) : TradeRiskRule
 
-    /** Maximum net realized loss from Saturday through the current local day in one currency. */
+    /** Maximum realized P/L drawdown from Saturday through the current local week in one currency. */
     data class WeeklyLossLimit(
         val limit: Double,
         val currencyCode: String,
@@ -89,6 +89,8 @@ object TradeRiskRuleEvaluator {
             val target = normalizedAlias(alias)
             return if (alias == null) all else all.filter { normalizedAlias(it.accountAlias) == target }
         }
+        fun hasAmbiguousAccountScope(alias: String?): Boolean =
+            alias == null && all.map { normalizedAlias(it.accountAlias) }.distinct().size > 1
         fun unknown(limit: Double) = RuleEvaluation(rule, RuleStatus.UNKNOWN, null, limit)
         fun evaluateRealizedLoss(
             limit: Double,
@@ -98,7 +100,9 @@ object TradeRiskRuleEvaluator {
             requiresCloseTimestamp: Boolean = false,
         ): RuleEvaluation {
             val currency = normalizeCurrency(currencyCode)
-            if (!limit.isFinite() || limit <= 0.0 || currency == null || !validAlias(accountAlias)) {
+            if (!limit.isFinite() || limit <= 0.0 || currency == null ||
+                !validAlias(accountAlias) || hasAmbiguousAccountScope(accountAlias)
+            ) {
                 return unknown(limit)
             }
             val closedCandidates = scoped(accountAlias).filter {
@@ -152,7 +156,7 @@ object TradeRiskRuleEvaluator {
 
             is TradeRiskRule.MaxTradesPerDay -> {
                 val limit = rule.limit.toDouble()
-                if (rule.limit <= 0 || !validAlias(rule.accountAlias)) {
+                if (rule.limit <= 0 || !validAlias(rule.accountAlias) || hasAmbiguousAccountScope(rule.accountAlias)) {
                     unknown(limit)
                 } else {
                     val count = scoped(rule.accountAlias).count { day(it.openedAtEpochMillis) == today }
@@ -162,7 +166,7 @@ object TradeRiskRuleEvaluator {
 
             is TradeRiskRule.CooldownAfterLoss -> {
                 val limit = rule.minutes.toDouble()
-                if (rule.minutes <= 0 || !validAlias(rule.accountAlias)) {
+                if (rule.minutes <= 0 || !validAlias(rule.accountAlias) || hasAmbiguousAccountScope(rule.accountAlias)) {
                     unknown(limit)
                 } else {
                     val closedCandidates = scoped(rule.accountAlias).filter {
@@ -216,12 +220,13 @@ object TradeRiskRuleEvaluator {
         var recordedEquity = 0.0
         var recordedPeak = 0.0
         var maximumDrawdown = 0.0
-        val chronological = closedTrades.sortedWith(
-            compareBy<TradeRecord> { it.closedAtEpochMillis }.thenBy { it.id },
-        )
-        for (trade in chronological) {
-            val profitLoss = trade.profitLoss?.takeIf { it.isFinite() } ?: return null
-            recordedEquity += profitLoss
+        val closesByTimestamp = closedTrades.groupBy { it.closedAtEpochMillis ?: return null }.toSortedMap()
+        for (sameTimestampTrades in closesByTimestamp.values) {
+            // Closes with the same recorded millisecond are treated as one atomic batch.
+            val batchProfitLoss = sameTimestampTrades.sumOf {
+                it.profitLoss?.takeIf(Double::isFinite) ?: return null
+            }
+            recordedEquity += batchProfitLoss
             if (!recordedEquity.isFinite()) return null
             if (recordedEquity > recordedPeak) recordedPeak = recordedEquity
             val drawdown = recordedPeak - recordedEquity
