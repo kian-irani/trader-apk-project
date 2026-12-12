@@ -54,6 +54,7 @@ import ir.trader.journal.domain.model.CalendarEvent
 import ir.trader.journal.domain.model.FinanceTransaction
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.TradeSetup
+import ir.trader.journal.domain.model.SavedTradeFilter
 import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.ui.onboarding.OnboardingScreen
@@ -184,6 +185,8 @@ fun AppNavigation(container: TraderAppContainer) {
     val transactions by financeFlow.collectAsState(initial = null as List<FinanceTransaction>?)
     val tradesFlow = remember(container) { container.tradeRepository.observeTrades() }
     val trades by tradesFlow.collectAsState(initial = null as List<TradeRecord>?)
+    val savedTradeFiltersFlow = remember(container) { container.savedTradeFiltersRepository.filters }
+    val savedTradeFilters by savedTradeFiltersFlow.collectAsState(initial = emptyList<SavedTradeFilter>())
     val tradeSetupsFlow = remember(container) { container.tradeSetupRepository.observeSetups(includeArchived = true) }
     val tradeSetups by tradeSetupsFlow.collectAsState(initial = emptyList<TradeSetup>())
     val mt5PendingFlow = remember(container) { container.mt5NotificationInboxRepository.observePending() }
@@ -412,6 +415,11 @@ fun AppNavigation(container: TraderAppContainer) {
                 TradingScreen(
                     trades = trades.orEmpty(),
                     setups = tradeSetups,
+                    localeTag = settings.localeTag,
+                    timezoneId = settings.timezoneId,
+                    savedFilters = savedTradeFilters,
+                    onSaveFilter = { filter -> container.savedTradeFiltersRepository.save(filter) },
+                    onDeleteFilter = { filterId -> container.savedTradeFiltersRepository.delete(filterId) },
                     onSaveSetup = { setup -> scope.launch { container.tradeSetupRepository.saveSetup(setup) } },
                     onArchiveSetup = { setupId -> scope.launch { container.tradeSetupRepository.archiveSetup(setupId) } },
                     pendingNotifications = mt5Pending,
