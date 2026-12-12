@@ -77,6 +77,7 @@ class AppSettingsRepositoryTest {
                     wakeTimeLocal = "06:45",
                     sleepTimeLocal = "23:15",
                     trainingDaysMask = 85,
+                    selectedPlannerTemplateId = "builtin:practice",
                     tradingWindows = listOf(
                         PlannerTimeWindow(
                             id = "user-window-1",
@@ -94,6 +95,7 @@ class AppSettingsRepositoryTest {
             assertEquals("06:45", saved.wakeTimeLocal)
             assertEquals("23:15", saved.sleepTimeLocal)
             assertEquals(85, saved.trainingDaysMask)
+            assertEquals("builtin:practice", saved.selectedPlannerTemplateId)
             assertEquals(1, saved.tradingWindows.size)
             assertEquals(600, saved.tradingWindows.single().startMinuteOfDay)
         }
