@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="insights_section_title">Life &amp; trading insights</string>
+    <string name="insights_correlation_title">Daily life and trading correlations</string>
+    <string name="insights_period_30_days">Recorded data from %1$s to %2$s</string>
+    <string name="insights_correlation_disclaimer">Pearson correlation compares daily recorded values with that journal account and currency daily net P/L. At least 14 matched days are required. Correlation is not causation, does not predict future results and is not medical advice.</string>
+    <string name="insights_no_account_trade_data">No closed trades with both an explicit journal account label and P/L currency are available in this period.</string>
+    <string name="insights_account_currency">%1$s • %2$s</string>
+    <string name="insights_feature_sleep">Recorded sleep duration</string>
+    <string name="insights_feature_habits">Recorded habit target attainment</string>
+    <string name="insights_feature_focus">Completed focus minutes</string>
+    <string name="insights_feature_hydration">Recorded hydration (ml)</string>
+    <string name="insights_correlation_value">r = %1$s</string>
+    <string name="insights_correlation_small_sample">Not enough matched days</string>
+    <string name="insights_correlation_no_variation">No variation to calculate correlation</string>
+    <string name="insights_correlation_no_matches">No matched daily records</string>
+    <string name="insights_correlation_sample">%1$d matched days • minimum %2$d • excluded incomplete days: %3$d</string>
+    <string name="insights_discipline_title">Discipline score</string>
+    <string name="insights_discipline_formula">Formula: weighted average of habit target attainment, explicitly recorded trade-plan adherence and checked setup items. Each component needs at least five observations. Components without enough records are omitted; remaining weights are renormalized. This score is a journal summary, not a readiness or health assessment.</string>
+    <string name="insights_score_value">%1$s / 100</string>
+    <string name="insights_score_insufficient">Not enough recorded observations yet</string>
+    <string name="insights_component_habits">Habit target attainment</string>
+    <string name="insights_component_plan">Trade-plan adherence</string>
+    <string name="insights_component_checklist">Setup checklist completion</string>
+    <string name="insights_component_insufficient">Insufficient sample</string>
+    <string name="insights_component_sample">%1$d observations • minimum %2$d • weight %3$d%%</string>
+    <string name="insights_weights_title">Edit score weights</string>
+    <string name="insights_weight_habits">Habit weight (%)</string>
+    <string name="insights_weight_plan">Trade-plan weight (%)</string>
+    <string name="insights_weight_checklist">Checklist weight (%)</string>
+    <string name="insights_weights_sum_hint">All three weights must be whole numbers from 0 to 100 and add up to exactly 100.</string>
+    <string name="insights_save_weights">Save weights</string>
+    <string name="insights_weights_invalid">Check the three weights; their total must equal 100.</string>
+    <string name="insights_weights_saved">Score weights saved on this device.</string>
+    <string name="insights_weekly_review_title">Local weekly review</string>
+    <string name="insights_week_range">%1$s to %2$s • Saturday-start week</string>
+    <string name="insights_weekly_trading_title">Closed-trade summary by account and currency</string>
+    <string name="insights_weekly_no_closed_trades">No closed trades with a recorded close time in this week.</string>
+    <string name="insights_weekly_pnl_incomplete">Incomplete P/L</string>
+    <string name="insights_weekly_net_value">%1$s</string>
+    <string name="insights_weekly_trade_count">%1$d closed • %2$d with recorded P/L</string>
+    <string name="insights_unknown_account">Unknown journal account</string>
+    <string name="insights_unknown_currency">Unknown currency</string>
+    <string name="insights_not_recorded">not recorded</string>
+    <string name="insights_weekly_life_summary">Sleep records: %1$d • habit entries: %2$d (average attainment: %3$s%%) • completed focus: %4$d min • hydration: %5$d ml</string>
+    <string name="insights_weekly_prompt_what_worked">What worked this week?</string>
+    <string name="insights_weekly_prompt_improve">What should be improved?</string>
+    <string name="insights_weekly_prompt_next">What is the plan for next week?</string>
+    <string name="insights_weekly_save">Save weekly review</string>
+    <string name="insights_weekly_saved">Weekly review saved locally.</string>
+    <string name="insights_save_error">The information could not be saved. Check it and try again.</string>
+    <string name="insights_local_only_disclaimer">These insights use only data you recorded in the app. No external health data, broker connection, FX conversion, cloud service or medical assessment is used. A correlation is not a cause and is not a forecast.</string>
+    <string name="insights_backup_note">Score weights and weekly review notes are stored locally but are not included in the encrypted app backup.</string>
+</resources>
