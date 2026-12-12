@@ -35,7 +35,7 @@ object PlannerPlanGenerator {
         today: LocalDate,
         generatedAtEpochMillis: Long,
         routineConstraints: PlannerRoutineConstraints? = null,
-        existingReminders: List<Reminder> = emptyList(),
+        existingReminders: List<Reminder>? = null,
     ): PlannerGenerationPreview {
         require(dayCount in 1..31)
         require(generatedAtEpochMillis > 0L)
@@ -155,7 +155,7 @@ object PlannerPlanGenerator {
             if (task.id !in protectedIds) deletions += task.id
         }
 
-        val reminderChanges = routineConstraints?.let { routine ->
+        val reminderChanges = if (existingReminders == null) null else routineConstraints?.let { routine ->
             val finalTasks = existingTasks.filterNot { it.id in deletions } + upserts.values
             PlannerReminderReconciler.reconcile(
                 existing = existingReminders,
@@ -178,6 +178,7 @@ object PlannerPlanGenerator {
             remindersToCreateCount = reminderChanges?.createdCount ?: 0,
             remindersToUpdateCount = reminderChanges?.updatedCount ?: 0,
             remindersToCancelCount = reminderChanges?.removedCount ?: 0,
+            reminderImpactAvailable = reminderChanges != null,
         )
     }
 
