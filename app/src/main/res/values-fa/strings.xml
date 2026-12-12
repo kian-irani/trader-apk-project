@@ -63,4 +63,12 @@
 
     <string name="onboarding_template_reminder_impact">یادآورها: %1$d جدید · %2$d به‌روزشده · %3$d لغوشده</string>
     <string name="onboarding_template_conflict">تعارض: %1$s با %2$s هم‌پوشانی دارد</string>
+
+    <string name="onboarding_template_selection_intro">قالب پایه برنامه را انتخاب کنید؛ بعداً از بخش برنامه‌ریزی قابل تغییر است.</string>
+    <string name="onboarding_template_activity_count">%1$d فعالیت در این قالب</string>
+    <string name="onboarding_template_preview_activity_count">%1$d فعالیت در پیش‌نمایش هفته آینده</string>
+    <string name="onboarding_template_conflict_count">%1$d تعارض نیازمند بازبینی</string>
+    <string name="onboarding_template_selected">قالب انتخاب‌شده: %1$s</string>
+    <string name="onboarding_template_not_selected">انتخاب نشده</string>
+    <string name="onboarding_template_review_summary">پیش‌نمایش: %1$d فعالیت · %2$d تعارض</string>
 </resources>
