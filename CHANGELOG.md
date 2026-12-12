@@ -1,3 +1,9 @@
+## Unreleased — local account and instrument metadata
+
+- Add multiple local account profiles and per-symbol contract/tick/lot specifications, manually entered with source labels and confirmation timestamps. Missing fields remain nullable and no inferred defaults are used.
+- Add a fail-closed, journal-only size preview using confirmed same-currency metadata and downward lot-step rounding; no FX conversion, broker credentials or MT5 order action.
+- Add Room migration 10→11 and backup codec v8 with v7-compatible decoding and full restore validation.
+
 ## Unreleased
 - Reset governance sources, execution order, docs-sync scope and checkpoint status format.
 
