@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="risk_profiles_title">پروفایل‌های دستی مدیریت ریسک</string>
+    <string name="risk_profiles_description">فقط محدودیت‌هایی را وارد کنید که پراپ‌فرم اعلام کرده یا خودتان تعیین کرده‌اید. موجودی، اهرم، حجم معامله یا داده بروکر حدس زده نمی‌شود.</string>
+    <string name="risk_profile_name_label">نام پروفایل</string>
+    <string name="risk_profile_currency_label">ارز زیان (کد استاندارد)</string>
+    <string name="risk_profile_account_label">نام حساب در ژورنال (اختیاری)</string>
+    <string name="risk_profile_daily_loss_label">حد زیان تحقق‌یافته روزانه</string>
+    <string name="risk_profile_weekly_loss_label">حد زیان تحقق‌یافته هفتگی (شروع شنبه)</string>
+    <string name="risk_profile_overall_loss_label">حد زیان تحقق‌یافته تجمعی</string>
+    <string name="risk_profile_max_trades_label">حداکثر معاملات بازشده در روز محلی</string>
+    <string name="risk_profile_cooldown_label">وقفه پس از بسته‌شدن معامله زیان‌ده (دقیقه)</string>
+    <string name="risk_profile_save">ذخیره پروفایل</string>
+    <string name="risk_profile_new">پروفایل جدید</string>
+    <string name="risk_profile_delete">حذف پروفایل انتخاب‌شده</string>
+    <string name="risk_profile_saved">پروفایل ریسک روی همین دستگاه ذخیره شد.</string>
+    <string name="risk_profile_deleted">پروفایل ریسک حذف شد.</string>
+    <string name="risk_profile_save_error">ذخیره پروفایل انجام نشد. مقادیر را بررسی و دوباره تلاش کنید.</string>
+    <string name="risk_profile_delete_error">حذف پروفایل انجام نشد.</string>
+    <string name="risk_profile_none">هنوز پروفایل ریسک دستی ذخیره نشده است.</string>
+    <string name="risk_profile_select">پروفایل‌های ذخیره‌شده</string>
+    <string name="risk_profile_field_help">برای محدودیت‌های مالی، کد سه‌حرفی ارز معتبر لازم است. برای غیرفعال‌کردن هر قانون، فیلد آن را خالی بگذارید. نام حساب فقط برچسب ژورنال است و شناسه بروکر نیست.</string>
+    <string name="risk_profile_disclaimer">همه بررسی‌ها صرفاً هشداردهنده‌اند و فقط از معاملات بسته‌شده ثبت‌شده در ژورنال استفاده می‌کنند؛ به‌جز شمار معاملات بازشده روز و زمان وقفه. ذخیره معامله را مسدود نمی‌کنند، سفارشی اجرا نمی‌کنند و موجودی بروکر یا سود و زیان شناور را نمی‌خوانند. داده زیان ناقص یا ارزهای مخلوط به‌صورت نامشخص نمایش داده می‌شوند.</string>
+    <string name="risk_banner_title">پایش قوانین ریسک</string>
+    <string name="risk_banner_unconfigured">پروفایل ریسک دستی تنظیم نشده است. محدودیت‌های خود را از مسیر تنظیمات ← ریسک وارد کنید.</string>
+    <string name="risk_banner_loading">در حال بارگذاری معاملات ثبت‌شده برای بررسی محلی ریسک…</string>
+    <string name="risk_banner_no_rules">این پروفایل قانون فعالی ندارد.</string>
+    <string name="risk_rule_daily">زیان تحقق‌یافته روزانه</string>
+    <string name="risk_rule_weekly">زیان تحقق‌یافته هفتگی</string>
+    <string name="risk_rule_overall">زیان تحقق‌یافته تجمعی</string>
+    <string name="risk_rule_max_trades">معاملات بازشده امروز</string>
+    <string name="risk_rule_cooldown">زمان باقی‌مانده وقفه</string>
+    <string name="risk_status_ok">در محدوده محدودیت تنظیم‌شده</string>
+    <string name="risk_status_warning">نزدیک‌شدن به محدودیت تنظیم‌شده</string>
+    <string name="risk_status_breached">محدودیت تنظیم‌شده رسید</string>
+    <string name="risk_status_unknown">نامشخص — داده ناقص یا ارزهای مخلوط</string>
+    <string name="risk_status_cooldown">وقفه فعال است</string>
+    <string name="risk_rule_measurement">%1$s / %2$s</string>
+    <string name="risk_value_amount">%1$s %2$s</string>
+    <string name="risk_value_count">%1$s / %2$s معامله</string>
+    <string name="risk_value_minutes">%1$s دقیقه باقی‌مانده / %2$s دقیقه</string>
+</resources>
