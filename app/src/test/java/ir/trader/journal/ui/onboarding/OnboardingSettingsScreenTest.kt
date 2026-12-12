@@ -119,7 +119,8 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithTag("settings_group_placeholder").assertIsDisplayed()
         assertTrue(composeRule.onAllNodesWithTag("settings_trading_windows").fetchSemanticsNodes().isEmpty())
         composeRule.onNodeWithTag("settings_group_risk").performScrollTo().performClick()
-        composeRule.onNodeWithTag("settings_group_placeholder").assertIsDisplayed()
+        composeRule.onNodeWithTag("risk_profiles_settings_panel").assertIsDisplayed()
+        assertTrue(composeRule.onAllNodesWithTag("settings_group_placeholder").fetchSemanticsNodes().isEmpty())
     }
 
     @Test
