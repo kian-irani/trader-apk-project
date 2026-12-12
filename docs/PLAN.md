@@ -27,12 +27,10 @@
 
 ### 2. P3 — Welcome، onboarding و Settings یکپارچه
 **دامنه:** مسیر راه‌اندازی قابل‌برگشت و تنظیمات با منبع حقیقت واحد.
-- Welcome و tour برای Life Planner، Journal و قابلیت‌های اختیاری؛ فارسی/انگلیسی، RTL/LTR و قابل Skip.
-- Wizard سه‌مرحله‌ای و resumable برای پروفایل اختیاری، timezone/locale، روتین بیداری/خواب و روزهای تمرین، نماد/ماژول‌ها، پیش‌نمایش و دسترسی اختیاری؛ Back/Next/Skip و حفظ state در process recreation؛ typed DataStore و validation.
-- permissionها فقط پس از rationale و هنگام استفاده؛ ردکردن MT5/Health/Notification مانع هسته Life Planner نشود.
-- generated-plan preview پیش از Confirm؛ ذخیره تنظیمات و برنامه به‌صورت atomic؛ ورود مجدد Welcome تنظیمات موجود را overwrite نکند.
-- Settings گروه‌بندی‌شده با Typed DataStore و Repository واحد؛ reset preferences/template/user data مستقل و پاک‌سازی داده نیازمند تأیید باشد.
-- Permission Center وضعیت واقعی، rationale، مسیر بازکردن تنظیمات Android و revoke handling را نمایش دهد؛ هیچ permission تازه‌ای بدون owner approval.
+- صفحه Welcome مستقل از wizard با tour کوتاه Life Planner/Journal، قابلیت Skip و امکان بازگشت از Settings؛ ورود مجدد نباید setup تکمیل‌شده را overwrite کند.
+- مرحله انتخاب template در wizard: انتخاب/ویرایش قالب Trading، No-trade، Practice/Backtest، Rest یا Personal، نمایش preview واقعی generator و Confirm/Edit قبل از ساخت برنامه.
+- Settings را به گروه‌های Profile، General، Appearance، Daily Plan، Trading Plan، Risk، Reminders، MT5، Health، Modules، Backup و Privacy تقسیم کن؛ جست‌وجو، deep-link داخلی، reset مستقل و تأیید صریح پاک‌سازی داده.
+- permissionها فقط پس از rationale و هنگام استفاده؛ ردکردن MT5/Health/Notification مانع هسته Life Planner نشود؛ وضعیت revoke پس از بازگشت از Android دوباره خوانده شود.
 **پذیرش:** تست state/process recreation، عدم overwrite و عدم پاک‌سازی ضمنی؛ همه رشته‌ها در fa/en resources.
 
 ### 4. P4 — انسجام UI/UX و پوشش کیفیت Native
