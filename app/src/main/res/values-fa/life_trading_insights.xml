@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="insights_section_title">بینش زندگی و معاملات</string>
+    <string name="insights_correlation_title">همبستگی روزانه زندگی و معاملات</string>
+    <string name="insights_period_30_days">داده‌های ثبت‌شده از %1$s تا %2$s</string>
+    <string name="insights_correlation_disclaimer">همبستگی پیرسون، مقادیر روزانه ثبت‌شده را با خالص سود و زیان روزانه همان حساب ژورنال و همان ارز مقایسه می‌کند. حداقل ۱۴ روز دارای داده متناظر لازم است. همبستگی به معنی علت‌ومعلول نیست، نتیجه آینده را پیش‌بینی نمی‌کند و توصیه پزشکی نیست.</string>
+    <string name="insights_no_account_trade_data">در این بازه معامله بسته‌شده‌ای با نام حساب ژورنال و ارز سود و زیان صریح در دسترس نیست.</string>
+    <string name="insights_account_currency">%1$s • %2$s</string>
+    <string name="insights_feature_sleep">مدت خواب ثبت‌شده</string>
+    <string name="insights_feature_habits">میزان دستیابی به هدف عادت ثبت‌شده</string>
+    <string name="insights_feature_focus">دقایق تمرکز تکمیل‌شده</string>
+    <string name="insights_feature_hydration">آب و نوشیدنی ثبت‌شده (میلی‌لیتر)</string>
+    <string name="insights_correlation_value">r = %1$s</string>
+    <string name="insights_correlation_small_sample">روزهای متناظر کافی نیست</string>
+    <string name="insights_correlation_no_variation">تغییرات کافی برای محاسبه همبستگی وجود ندارد</string>
+    <string name="insights_correlation_no_matches">رکورد روزانه متناظری وجود ندارد</string>
+    <string name="insights_correlation_sample">%1$d روز متناظر • حداقل %2$d • روزهای ناقص حذف‌شده: %3$d</string>
+    <string name="insights_discipline_title">امتیاز انضباط</string>
+    <string name="insights_discipline_formula">فرمول: میانگین وزنی دستیابی به هدف عادت، پایبندی صریح ثبت‌شده به پلن معامله و تکمیل چک‌لیست ستاپ. هر مؤلفه حداقل پنج مشاهده لازم دارد. مؤلفه فاقد داده کافی حذف و وزن بقیه متناسب‌سازی می‌شود. این امتیاز خلاصه ژورنال است و ارزیابی آمادگی یا سلامت نیست.</string>
+    <string name="insights_score_value">%1$s از ۱۰۰</string>
+    <string name="insights_score_insufficient">هنوز مشاهده ثبت‌شده کافی وجود ندارد</string>
+    <string name="insights_component_habits">دستیابی به هدف عادت</string>
+    <string name="insights_component_plan">پایبندی به پلن معامله</string>
+    <string name="insights_component_checklist">تکمیل چک‌لیست ستاپ</string>
+    <string name="insights_component_insufficient">نمونه ناکافی</string>
+    <string name="insights_component_sample">%1$d مشاهده • حداقل %2$d • وزن %3$d%%</string>
+    <string name="insights_weights_title">ویرایش وزن‌های امتیاز</string>
+    <string name="insights_weight_habits">وزن عادت‌ها (٪)</string>
+    <string name="insights_weight_plan">وزن پایبندی به پلن (٪)</string>
+    <string name="insights_weight_checklist">وزن چک‌لیست (٪)</string>
+    <string name="insights_weights_sum_hint">هر سه وزن باید عدد صحیح بین صفر تا ۱۰۰ باشند و مجموع آن‌ها دقیقاً ۱۰۰ شود.</string>
+    <string name="insights_save_weights">ذخیره وزن‌ها</string>
+    <string name="insights_weights_invalid">سه وزن را بررسی کنید؛ مجموع آن‌ها باید ۱۰۰ باشد.</string>
+    <string name="insights_weights_saved">وزن‌های امتیاز روی همین دستگاه ذخیره شد.</string>
+    <string name="insights_weekly_review_title">مرور هفتگی محلی</string>
+    <string name="insights_week_range">%1$s تا %2$s • هفته با شروع شنبه</string>
+    <string name="insights_weekly_trading_title">خلاصه معاملات بسته‌شده به تفکیک حساب و ارز</string>
+    <string name="insights_weekly_no_closed_trades">در این هفته معامله بسته‌شده‌ای با زمان خروج ثبت‌شده وجود ندارد.</string>
+    <string name="insights_weekly_pnl_incomplete">سود و زیان ناقص</string>
+    <string name="insights_weekly_net_value">%1$s</string>
+    <string name="insights_weekly_trade_count">%1$d بسته‌شده • %2$d دارای سود و زیان ثبت‌شده</string>
+    <string name="insights_unknown_account">حساب ژورنال نامشخص</string>
+    <string name="insights_unknown_currency">ارز نامشخص</string>
+    <string name="insights_not_recorded">ثبت نشده</string>
+    <string name="insights_weekly_life_summary">رکورد خواب: %1$d • ورودی عادت: %2$d (میانگین دستیابی: %3$s٪) • تمرکز تکمیل‌شده: %4$d دقیقه • آب ثبت‌شده: %5$d میلی‌لیتر</string>
+    <string name="insights_weekly_prompt_what_worked">این هفته چه چیزی خوب پیش رفت؟</string>
+    <string name="insights_weekly_prompt_improve">چه چیزی باید بهتر شود؟</string>
+    <string name="insights_weekly_prompt_next">برنامه هفته آینده چیست؟</string>
+    <string name="insights_weekly_save">ذخیره مرور هفتگی</string>
+    <string name="insights_weekly_saved">مرور هفتگی به‌صورت محلی ذخیره شد.</string>
+    <string name="insights_save_error">ذخیره اطلاعات انجام نشد. مقادیر را بررسی و دوباره تلاش کنید.</string>
+    <string name="insights_local_only_disclaimer">این بینش‌ها فقط از داده‌هایی استفاده می‌کنند که در برنامه ثبت کرده‌اید. داده سلامت بیرونی، اتصال بروکر، تبدیل ارز، سرویس ابری یا ارزیابی پزشکی استفاده نمی‌شود. همبستگی علت و معلول یا پیش‌بینی نیست.</string>
+    <string name="insights_backup_note">وزن امتیاز و یادداشت مرور هفتگی فقط به‌صورت محلی ذخیره می‌شوند و در نسخه پشتیبان رمزگذاری‌شده برنامه قرار نمی‌گیرند.</string>
+</resources>
