@@ -143,6 +143,30 @@ fun defaultPlannerTemplates(): List<PlannerTemplate> {
             ),
         ),
         PlannerTemplate(
+            id = "builtin:pre-market",
+            name = "آمادگی پیش از بازار",
+            description = "آماده‌سازی، تقویم خبر و سناریوهای روز",
+            version = 1,
+            isBuiltIn = true,
+            createdAtEpochMillis = now,
+            activities = listOf(
+                activity("pre-check", "بررسی تقویم و شرایط بازار", "trading", 10 * 60, 25, weekdays, 4),
+                activity("pre-scenarios", "آماده‌سازی سناریوها", "planning", 10 * 60 + 30, 30, weekdays, 4),
+            ),
+        ),
+        PlannerTemplate(
+            id = "builtin:post-market",
+            name = "جمع‌بندی پس از بازار",
+            description = "ثبت معاملات، مرور اجرای برنامه و بستن روز",
+            version = 1,
+            isBuiltIn = true,
+            createdAtEpochMillis = now,
+            activities = listOf(
+                activity("post-journal", "ثبت معاملات و ژورنال", "trading", 19 * 60 + 30, 25, weekdays, 4),
+                activity("post-review", "مرور خطاها و نتیجه روز", "planning", 20 * 60, 25, weekdays, 3),
+            ),
+        ),
+        PlannerTemplate(
             id = "builtin:no-trade",
             name = "روز بدون معامله",
             description = "تمرکز روی یادگیری، بازبینی و فعالیت‌های شخصی",
