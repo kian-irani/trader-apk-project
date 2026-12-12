@@ -40,6 +40,8 @@ import ir.trader.journal.domain.model.HabitLog
 import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
+import ir.trader.journal.domain.model.defaultPlannerTemplates
+import ir.trader.journal.domain.scheduling.PlannerPlanGenerator
 import ir.trader.journal.domain.model.Reminder
 import ir.trader.journal.domain.model.WorkoutPlan
 import ir.trader.journal.domain.model.WorkoutSession
@@ -68,6 +70,7 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
 
 @Composable
 fun AppNavigation(container: TraderAppContainer) {
@@ -83,6 +86,9 @@ fun AppNavigation(container: TraderAppContainer) {
     var selectedDate by remember(settings.timezoneId) { mutableStateOf(today) }
     val tasksFlow = remember(container) { container.plannerRepository.observeTasks() }
     val tasks by tasksFlow.collectAsState(initial = null as List<PlannerTask>?)
+    val userPlannerTemplatesFlow = remember(container) { container.plannerTemplateRepository.observeTemplates() }
+    val userPlannerTemplates by userPlannerTemplatesFlow.collectAsState(initial = emptyList())
+    val plannerTemplates = remember(userPlannerTemplates) { defaultPlannerTemplates() + userPlannerTemplates }
     val selectedStatusesFlow = remember(container, selectedDate) {
         container.plannerRepository.observeStatuses(selectedDate.toEpochDay())
     }
@@ -410,6 +416,32 @@ fun AppNavigation(container: TraderAppContainer) {
                     onDateChange = { selectedDate = it },
                     onSaveTask = { task -> container.plannerRepository.saveTask(task) },
                     onDeleteTask = { id -> container.plannerRepository.deleteTask(id) },
+                    templates = plannerTemplates,
+                    onPreviewGeneration = { templateId, startDate, dayCount ->
+                        val template = plannerTemplates.firstOrNull { it.id == templateId }
+                            ?: error("قالب برنامه پیدا نشد")
+                        val existingTasks = container.plannerRepository.observeTasks().first()
+                        val endDate = startDate.plusDays((dayCount - 1).toLong())
+                        val rangeStatuses = container.plannerRepository.getStatusesBetween(
+                            startDate.toEpochDay(),
+                            endDate.toEpochDay(),
+                        )
+                        PlannerPlanGenerator.preview(
+                            template = template,
+                            existingTasks = existingTasks,
+                            statuses = rangeStatuses,
+                            startDate = startDate,
+                            dayCount = dayCount,
+                            today = today,
+                            generatedAtEpochMillis = System.currentTimeMillis(),
+                        )
+                    },
+                    onApplyGeneration = { preview ->
+                        container.plannerRepository.applyGeneratedChanges(
+                            preview.taskIdsToDelete,
+                            preview.tasksToUpsert,
+                        )
+                    },
                     isLoading = tasks == null || selectedStatuses == null,
                 )
             }
