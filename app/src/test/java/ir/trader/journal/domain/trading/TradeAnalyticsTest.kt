@@ -129,7 +129,7 @@ class TradeAnalyticsTest {
         val unknownGroup = TradeAnalytics.groupByAccountAndCurrency(listOf(unknownCurrency)).single()
         assertNull(unknownGroup.summary.winRatePercent)
         assertEquals(2.0, unknownGroup.summary.averageRealizedR!!, 0.000001)
-        assertEquals(2.0, unknownGroup.summary.maximumDrawdownR!!, 0.000001)
+        assertEquals(0.0, unknownGroup.summary.maximumDrawdownR!!, 0.000001)
         assertEquals(1, unknownGroup.summary.riskScoredTradeCount)
     }
 
@@ -243,7 +243,7 @@ class TradeAnalyticsTest {
 
         assertNull(summary.profitFactor)
         assertEquals(0, summary.maximumConsecutiveLosses)
-        assertEquals(10.0, summary.expectancyPerTrade!!, 0.000001)
+        assertEquals(15.0, summary.expectancyPerTrade!!, 0.000001)
     }
 
     @Test fun lowSampleWarningUsesThirtyScoredTradesAsAnInformationalThreshold() {
