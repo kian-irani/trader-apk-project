@@ -10,7 +10,6 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertDoesNotExist
 import ir.trader.journal.ui.components.TraderStateTags
 import androidx.compose.ui.test.assertContentDescriptionContains
 import ir.trader.journal.domain.model.TradeDirection
@@ -170,7 +169,7 @@ class TradingScreenTest {
             assertEquals(listOf(TradeMistakeTag.FOMO.name), saved?.mistakeTags)
             assertEquals(false, saved?.planAdherence)
         }
-        compose.onNodeWithTag("trade_review_sheet").assertDoesNotExist()
+        assertEquals(0, compose.onAllNodesWithTag("trade_review_sheet").fetchSemanticsNodes().size)
     }
 
     @Test
