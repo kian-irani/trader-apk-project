@@ -62,7 +62,7 @@ class PropFirmRiskProfileTest {
         )
         assertFalse(
             runCatching {
-                PropFirmRiskProfile(name = "Fake currency", sourceLabel = "Rulebook", currencyCode = "XXX", overallLossLimit = 100.0)
+                PropFirmRiskProfile(name = "Fake currency", sourceLabel = "Rulebook", currencyCode = "XXX", overallDrawdownLimit = 100.0)
             }.isSuccess,
         )
         assertFalse(
