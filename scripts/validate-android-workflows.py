@@ -38,8 +38,8 @@ def main() -> None:
     require(fast, ("pull_request:", "cancel-in-progress: true",
         "name: Android Debug + Room schema", "python3 scripts/validate-room-schemas.py",
         "python3 scripts/validate-native-safety.py", "python3 scripts/validate-native-runtime.py",
-        "python3 scripts/validate-native-quality.py", 'DOCS_SYNC_LOCAL_ONLY: "1"',
-        "python3 scripts/check-docs-sync.py", "-PfastCi=true testDebugUnitTest assembleDebug"),
+        "python3 scripts/validate-native-quality.py", "python3 scripts/test-docs-sync-policy.py",
+        'DOCS_SYNC_LOCAL_ONLY: "1"', "python3 scripts/check-docs-sync.py", "-PfastCi=true testDebugUnitTest assembleDebug"),
         "Fast Gate")
     if "lintDebug" in fast or VERIFY_FLAG in fast:
         fail("Fast Gate must not run lintDebug or Roborazzi verification")
