@@ -7,7 +7,7 @@ import java.util.UUID
 
 /**
  * Manually configured advisory limits for a trading account.
- * Values are explicit user-entered loss amounts; no balance, leverage or position size is inferred.
+ * All thresholds and their source are user-entered; no balance, leverage or position size is inferred.
  */
 data class PropFirmRiskProfile(
     val id: String = UUID.randomUUID().toString(),
