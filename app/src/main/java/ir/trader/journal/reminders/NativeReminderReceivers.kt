@@ -174,8 +174,19 @@ class NativeReminderReceiver : BroadcastReceiver() {
                 val alreadyHandled = app.reminderRepository.observeLogs().first().any {
                     it.reminderId == reminderId && it.dateEpochDay == date
                 }
-                if (!alreadyHandled) ReminderAlarmScheduler.showNotification(context, reminder)
-                if (intent.action == ReminderAlarmScheduler.ACTION_FIRE) {
+                val activeReminder = if (
+                    intent.action == ReminderAlarmScheduler.ACTION_SNOOZE_FIRE &&
+                    reminder.snoozedUntilEpochMillis != null
+                ) {
+                    reminder.copy(
+                        snoozedUntilEpochMillis = null,
+                        updatedAtEpochMillis = System.currentTimeMillis(),
+                    ).also { app.reminderRepository.saveReminder(it) }
+                } else reminder
+                if (!alreadyHandled) ReminderAlarmScheduler.showNotification(context, activeReminder)
+                if (intent.action == ReminderAlarmScheduler.ACTION_FIRE ||
+                    intent.action == ReminderAlarmScheduler.ACTION_SNOOZE_FIRE
+                ) {
                     ReminderAlarmScheduler.scheduleNext(context)
                 }
             } finally {
@@ -210,7 +221,19 @@ class ReminderActionReceiver : BroadcastReceiver() {
                         ReminderAlarmScheduler.scheduleNext(context)
                     }
                     ReminderAlarmScheduler.ACTION_SNOOZE -> {
-                        ReminderAlarmScheduler.scheduleSnooze(context, reminderId, 10)
+                        val app = TraderAppContainer(context.applicationContext)
+                        val reminder = app.reminderRepository.observeReminders().first().firstOrNull {
+                            it.id == reminderId && it.isEnabled
+                        }
+                        if (reminder != null) {
+                            app.reminderRepository.saveReminder(
+                                reminder.copy(
+                                    snoozedUntilEpochMillis = System.currentTimeMillis() + 10 * 60_000L,
+                                    updatedAtEpochMillis = System.currentTimeMillis(),
+                                ),
+                            )
+                            ReminderAlarmScheduler.scheduleSnooze(context, reminderId, 10)
+                        }
                         NotificationManagerCompat.from(context).cancel(reminderId.hashCode())
                     }
                 }
