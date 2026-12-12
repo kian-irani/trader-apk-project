@@ -86,8 +86,8 @@
 | WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Partial | WORKFLOW-02 و archive گزارش‌های REPO-01 ادغام شده‌اند؛ cleanup policy/tests پیاده‌سازی شده و حذف قدیمی refها Needs-User است؛ DOC-03 docs-sync drift closure هنوز باز است |
 | K — Quality closure | Partial | schema/docs-sync، گزارش‌های دقیق و backup resilience پیاده شده‌اند؛ K6 تقویم Jalali و ارقام فارسی در Native ادغام شده؛ K2 فقط Heavy release suite و K5 مالک‌محور است |
 | L — Professional journal | Partial | L1/L2 در Room v10 / Backup v7، L3 statistics v2 و L4/L6 saved filters، جست‌وجوی فارسی محلی، فیلتر ترکیبی و CSV/Markdown با SAF ادغام شده‌اند؛ حذف‌نشدن checklist نرم حفظ می‌شود؛ screenshot evidence هنوز open است |
-| M — Risk / Prop-firm | Planned | هشدارهای محلی، پروفایل دستی، sizing فقط با metadata معتبر و multi-account local |
-| N — Life-trading insights | Planned | correlation شفاف، readiness score و weekly review؛ Health Connect اضافی Needs-Owner |
+| M — Risk / Prop-firm | Blocked | M1/M2 تکمیل کامل نشده و پس از دو چرخه اصلاح CI به‌دلیل assertion unresolved متوقف شده؛ M3/M4 به‌دلیل نبود snapshot تولیدشده Room schema v11 و Fast Gate تحویل نشده؛ sizing همچنان غیرفعال/تحویل‌نشده است |
+| N — Life-trading insights | Implemented; exact-head CI pending | N1 correlation روزانه Pearson با account/currency isolation، حداقل ۱۴ روز و incomplete-data fail-closed؛ N2 امتیاز انضباط با فرمول مستند، وزن‌های editable و حداقل ۵ مشاهده؛ N3 مرور شنبه‌محور محلی؛ هیچ رابطه علّی/پیش‌بینی/ارزیابی پزشکی ادعا نمی‌شود؛ preferenceها در encrypted backup نیستند؛ N4 Health Connect اضافی Needs-Owner |
 | O — Daily UX/security | Planned | biometric/PIN lock، widgets/Tile، session clocks، adaptive UI، scheduled local backup و contextual reminders؛ encryption-at-rest فقط ADR/Owner |
 | Q — Connected foundation | Post-release; owner approval required | دو flavor و opt-in network؛ offline flavor بدون INTERNET و network library |
 | R — OpenRouter AI | Post-release; owner approval required | BYO key، payload preview/redaction، draft-only journal/planning و safety evals |
