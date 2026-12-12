@@ -82,6 +82,8 @@ fun OnboardingScreen(
     val templateChoices = listOf(
         "builtin:trading-day" to ("روز معاملاتی" to "آماده‌سازی، بررسی بازار و ثبت ژورنال"),
         "builtin:no-trade" to ("روز بدون معامله" to "بازبینی، تمرین و کارهای شخصی"),
+        "builtin:pre-market" to ("آمادگی پیش از بازار" to "تقویم خبر، شرایط بازار و سناریوها"),
+        "builtin:post-market" to ("جمع‌بندی پس از بازار" to "ثبت ژورنال و مرور اجرای برنامه"),
         "builtin:practice" to ("تمرین و بک‌تست" to "تمرین هدفمند بدون ورود به بازار"),
         "builtin:rest" to ("روز استراحت" to "بازیابی و زمان خانواده"),
         "builtin:personal" to ("روز شخصی" to "کارهای ثابت و برنامه شخصی"),
