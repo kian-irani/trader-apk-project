@@ -21,11 +21,12 @@ class PropFirmRiskProfilesRepositoryTest {
             val profile = PropFirmRiskProfile(
                 id = "profile-1",
                 name = "چالش | لندن %1",
+                sourceLabel = "Rulebook | Section 4",
                 currencyCode = "USD",
                 accountAlias = "Monta | Primary",
                 dailyLossLimit = 100.25,
                 weeklyLossLimit = 250.5,
-                overallLossLimit = 500.75,
+                overallDrawdownLimit = 500.75,
                 maxTradesPerDay = 3,
                 cooldownMinutes = 90,
                 updatedAtEpochMillis = 100L,
@@ -43,12 +44,14 @@ class PropFirmRiskProfilesRepositoryTest {
             val original = PropFirmRiskProfile(
                 id = "same",
                 name = "Original",
+                sourceLabel = "Personal plan",
                 maxTradesPerDay = 2,
             )
             val updated = original.copy(name = "Updated", updatedAtEpochMillis = 200L)
             val another = PropFirmRiskProfile(
                 id = "another",
                 name = "Keep",
+                sourceLabel = "Demo policy",
                 currencyCode = "EUR",
                 dailyLossLimit = 75.0,
             )
@@ -73,6 +76,7 @@ class PropFirmRiskProfilesRepositoryTest {
                     PropFirmRiskProfile(
                         id = "profile-$index",
                         name = "Profile $index",
+                        sourceLabel = "Manual threshold",
                         maxTradesPerDay = index,
                         updatedAtEpochMillis = index.toLong(),
                     ),
@@ -81,7 +85,8 @@ class PropFirmRiskProfilesRepositoryTest {
             val before = repository.profiles.first()
             val rejected = runCatching {
                 repository.save(
-                    PropFirmRiskProfile(id = "overflow", name = "Overflow", maxTradesPerDay = 1),
+                    PropFirmRiskProfile(id = "overflow", name = "Overflow",
+                        sourceLabel = "Manual threshold", maxTradesPerDay = 1),
                 )
             }.isFailure
 
