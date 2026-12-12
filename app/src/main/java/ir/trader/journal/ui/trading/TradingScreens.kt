@@ -529,7 +529,7 @@ fun TradingScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                     TextButton(
                         onClick = {
-                            pickerInitialDate = filterCriteria.fromEpochDay?.let(LocalDate::ofEpochDay) ?: LocalDate.now(ZoneOffset.UTC)
+                            pickerInitialDate = filterCriteria.fromEpochDay?.let(LocalDate::ofEpochDay) ?: LocalDate.now(ZoneId.of(timezoneId))
                             datePickerTarget = TradeDateTarget.FROM
                         },
                         modifier = Modifier.weight(1f).testTag("trade_filter_from_date"),
@@ -544,7 +544,7 @@ fun TradingScreen(
                     }
                     TextButton(
                         onClick = {
-                            pickerInitialDate = filterCriteria.toEpochDay?.let(LocalDate::ofEpochDay) ?: LocalDate.now(ZoneOffset.UTC)
+                            pickerInitialDate = filterCriteria.toEpochDay?.let(LocalDate::ofEpochDay) ?: LocalDate.now(ZoneId.of(timezoneId))
                             datePickerTarget = TradeDateTarget.TO
                         },
                         modifier = Modifier.weight(1f).testTag("trade_filter_to_date"),
@@ -785,9 +785,16 @@ fun TradingScreen(
             localeTag = localeTag,
             onDismiss = { datePickerTarget = null },
             onDateSelected = { selected ->
+                val selectedEpochDay = selected.toEpochDay()
                 filterCriteria = when (target) {
-                    TradeDateTarget.FROM -> filterCriteria.copy(fromEpochDay = selected.toEpochDay())
-                    TradeDateTarget.TO -> filterCriteria.copy(toEpochDay = selected.toEpochDay())
+                    TradeDateTarget.FROM -> filterCriteria.copy(
+                        fromEpochDay = selectedEpochDay,
+                        toEpochDay = filterCriteria.toEpochDay?.takeIf { it >= selectedEpochDay },
+                    )
+                    TradeDateTarget.TO -> filterCriteria.copy(
+                        toEpochDay = selectedEpochDay,
+                        fromEpochDay = filterCriteria.fromEpochDay?.takeIf { it <= selectedEpochDay },
+                    )
                 }
                 selectedSavedFilterId = null
                 datePickerTarget = null
