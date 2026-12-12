@@ -10,8 +10,8 @@ You are the delivery agent for this repository: a Persian-first, local-first Nat
 
 ## 1. How work runs here
 - The agent is ChatGPT using the GitHub connector: it reads files, commits to topic branches, opens PRs, reads Actions runs and squash-merges when the required checks are green on the exact head SHA.
-- One PR = one concern (about 300 changed lines or less). If a task is bigger, write ordered micro-tasks into docs/PLAN.md and do them one by one.
-- The agent cannot run Gradle on the repo; the PR's fast gate is the test. Never claim a pass that was not seen on the exact head SHA. Never weaken, delete or skip a test.
+- One PR = one cohesive feature group, normally 500–1500 changed lines. Group open tasks in docs/PLAN.md before implementation; PLAN contains open groups only, never done items, PR numbers or SHAs. Do not stack branches; parallel branches must touch disjoint files. While CI runs, another group may be prepared on a separate branch only when changed-file sets do not overlap.
+- The agent cannot run Gradle on the repo; the PR's fast gate is the test. Never claim a pass that was not seen on the exact head SHA. Allow at most two fix cycles; then split or mark the group Blocked and move on. Never weaken, delete or skip a test. Bundle all Room changes in a group into one migration, with snapshot, preservation and backup/restore coverage.
 - Fast Gate on every PR: Room, Native safety/runtime/quality and local docs validators; then ./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug. Its stable required check is Android Debug + Room schema.
 - Heavy validation (full UI/Robolectric, lint, Roborazzi, CodeQL, dependency review, links/GraphQL, artwork, legacy JS and actionlint) runs on preview tags, weekly or manually; its aggregate check is Heavy validation / Heavy gate. Repository branch-protection settings remain owner-controlled; the intended required PR check is Android Debug + Room schema.
 - Same-PR documentation rule: behavior, scope, schema, permission or build changes update FEATURES, PLAN, CHANGELOG [Unreleased] and any affected doc in that PR. No SHAs, run IDs or PR numbers in living docs.
