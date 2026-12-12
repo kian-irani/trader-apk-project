@@ -11,6 +11,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import ir.trader.journal.domain.model.SavedTradeFilter
+import ir.trader.journal.domain.model.PropFirmRiskProfile
 import ir.trader.journal.domain.model.TradeFilterCriteria
 import ir.trader.journal.domain.trading.TradeExportFormat
 import ir.trader.journal.domain.trading.TradeExportFormatter
@@ -130,6 +131,7 @@ fun TradingScreen(
     localeTag: String = "fa-IR",
     timezoneId: String = "Asia/Tehran",
     savedFilters: List<SavedTradeFilter> = emptyList(),
+    riskProfiles: List<PropFirmRiskProfile> = emptyList(),
     onSaveFilter: suspend (SavedTradeFilter) -> Unit = {},
     onDeleteFilter: suspend (String) -> Unit = {},
 ) {
@@ -206,6 +208,13 @@ fun TradingScreen(
         TraderSectionHeader(
             title = "برنامه‌ریزی و ژورنال معاملات",
             subtitle = "ثبت دستی و محلی؛ هیچ سفارش یا پوزیشنی از این صفحه ارسال یا تغییر داده نمی‌شود.",
+        )
+        TradeRiskBanner(
+            trades = trades,
+            profiles = riskProfiles,
+            timezoneId = timezoneId,
+            nowEpochMillis = System.currentTimeMillis(),
+            isLoading = isLoading,
         )
         if (showSessionClock) {
             val sessionNow by produceState(initialValue = Instant.now()) {
