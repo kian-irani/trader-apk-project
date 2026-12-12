@@ -52,6 +52,7 @@ import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.ModuleCategory
 import ir.trader.journal.domain.model.PlannerTemplate
+import ir.trader.journal.domain.model.defaultPlannerTemplates
 import ir.trader.journal.domain.model.PlannerGenerationPreview
 import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.domain.model.DailyTaskStatus
@@ -66,14 +67,17 @@ import java.time.ZoneId
 @Composable
 fun OnboardingScreen(
     initial: AppSettings,
-    templates: List<PlannerTemplate>,
-    existingTasks: List<PlannerTask>,
-    existingStatuses: List<DailyTaskStatus>,
-    existingReminders: List<Reminder>,
-    today: LocalDate,
-    onComplete: (AppSettings, PlannerGenerationPreview?) -> Unit,
+    templates: List<PlannerTemplate> = defaultPlannerTemplates(),
+    existingTasks: List<PlannerTask> = emptyList(),
+    existingStatuses: List<DailyTaskStatus> = emptyList(),
+    existingReminders: List<Reminder> = emptyList(),
+    today: LocalDate = LocalDate.now(ZoneId.of(initial.timezoneId)),
+    showWelcomeTour: Boolean = false,
+    showTemplateSelection: Boolean = false,
+    onApplyTemplate: (PlannerGenerationPreview) -> Unit = {},
+    onComplete: (AppSettings) -> Unit,
 ) {
-    var welcomeSeen by rememberSaveable { mutableStateOf(false) }
+    var welcomeSeen by rememberSaveable { mutableStateOf(!showWelcomeTour) }
     var step by rememberSaveable { mutableStateOf(0) }
     var selectedTemplateId by rememberSaveable(initial.selectedPlannerTemplateId) {
         mutableStateOf(initial.selectedPlannerTemplateId)
@@ -126,7 +130,11 @@ fun OnboardingScreen(
             )
         }.getOrNull()
     }
-    val stepTitles = listOf("شناسه و تنظیمات پایه", "روتین و بخش‌ها", "انتخاب قالب برنامه", "بازبینی و دسترسی‌های اختیاری")
+    val stepTitles = if (showTemplateSelection) {
+        listOf("شناسه و تنظیمات پایه", "روتین و بخش‌ها", "انتخاب قالب برنامه", "بازبینی و دسترسی‌های اختیاری")
+    } else {
+        listOf("شناسه و تنظیمات پایه", "روتین و بخش‌ها", "بازبینی و دسترسی‌های اختیاری")
+    }
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xxl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
@@ -139,7 +147,7 @@ fun OnboardingScreen(
             modifier = Modifier.testTag("onboarding_step_title"),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-            repeat(4) { index ->
+            repeat(stepTitles.size) { index ->
                 Card(
                     modifier = Modifier.weight(1f).height(6.dp).testTag("onboarding_step_${index + 1}"),
                     colors = CardDefaults.cardColors(
@@ -225,7 +233,7 @@ fun OnboardingScreen(
                 SettingSwitch("خواب و عادت‌ها", sleep, switchTag = "onboarding_module_sleep") { sleep = it }
                 SettingSwitch("ترید و ژورنال", trading, switchTag = "onboarding_module_trading") { trading = it }
             }
-            2 -> {
+            2 -> if (showTemplateSelection) {
                 Text("قالب پایه برنامه را انتخاب کنید؛ می‌توانید بعداً آن را در بخش برنامه‌ریزی تغییر دهید.", style = MaterialTheme.typography.bodyMedium)
                 templates.forEach { template ->
                     androidx.compose.material3.FilterChip(
@@ -297,7 +305,7 @@ fun OnboardingScreen(
                     modifier = Modifier.weight(1f).testTag("onboarding_back"),
                 ) { Text("مرحله قبل") }
             }
-            if (step < 3) {
+            if (step < if (showTemplateSelection) 3 else 2) {
                 Button(
                     onClick = {
                         when {
@@ -311,7 +319,7 @@ fun OnboardingScreen(
                                 error = "نماد بازار را وارد کنید."
                             step == 1 && runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure ->
                                 error = tradingWindowsError
-                            step == 2 && selectedTemplate == null ->
+                            showTemplateSelection && step == 2 && selectedTemplate == null ->
                                 error = "یک قالب برنامه انتخاب کنید."
                             else -> { step += 1; error = null }
                         }
@@ -332,6 +340,7 @@ fun OnboardingScreen(
                         } else if (runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure) {
                             error = tradingWindowsError
                         } else {
+                            if (showTemplateSelection) templatePreview?.let(onApplyTemplate)
                             onComplete(initial.copy(
                                 hasCompletedOnboarding = true,
                                 displayName = displayName.trim(),
@@ -349,7 +358,7 @@ fun OnboardingScreen(
                                     if (sleep) add("sleep")
                                     if (trading) add("trading")
                                 },
-                            ), templatePreview)
+                            ))
                         }
                     },
                     modifier = Modifier.weight(1f).testTag("onboarding_save"),
@@ -357,7 +366,7 @@ fun OnboardingScreen(
             }
         }
         TextButton(
-            onClick = { onComplete(initial.copy(hasCompletedOnboarding = true), null) },
+            onClick = { onComplete(initial.copy(hasCompletedOnboarding = true)) },
             modifier = Modifier.fillMaxWidth().testTag("onboarding_skip"),
         ) { Text("رد کردن و استفاده از پیش‌فرض‌ها") }
     }
