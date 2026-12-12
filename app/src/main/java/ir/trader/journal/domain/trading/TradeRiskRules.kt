@@ -11,14 +11,14 @@ import java.util.Locale
 /** User-defined limits only. No balance, position size or threshold is inferred. */
 sealed interface TradeRiskRule {
     /** Maximum realized P/L drawdown for one local day, in one explicit currency. [limit] must be > 0. */
-    data class DailyLossLimit(
+    data class DailyDrawdownLimit(
         val limit: Double,
         val currencyCode: String,
         val accountAlias: String? = null,
     ) : TradeRiskRule
 
     /** Maximum realized P/L drawdown from Saturday through the current local week in one currency. */
-    data class WeeklyLossLimit(
+    data class WeeklyDrawdownLimit(
         val limit: Double,
         val currencyCode: String,
         val accountAlias: String? = null,
@@ -125,14 +125,14 @@ object TradeRiskRuleEvaluator {
         }
 
         return when (rule) {
-            is TradeRiskRule.DailyLossLimit -> evaluateRealizedLoss(
+            is TradeRiskRule.DailyDrawdownLimit -> evaluateRealizedLoss(
                 limit = rule.limit,
                 currencyCode = rule.currencyCode,
                 accountAlias = rule.accountAlias,
                 requiresCloseTimestamp = true,
             ) { trade -> trade.closedAtEpochMillis?.let { day(it) == today } == true }
 
-            is TradeRiskRule.WeeklyLossLimit -> {
+            is TradeRiskRule.WeeklyDrawdownLimit -> {
                 val weekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.SATURDAY))
                 evaluateRealizedLoss(
                     limit = rule.limit,
