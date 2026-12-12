@@ -217,6 +217,31 @@ class TradeAnalyticsTest {
         assertEquals(10.0, summary.expectancyPerTrade!!, 0.000001)
     }
 
+    @Test fun lowSampleWarningUsesThirtyScoredTradesAsAnInformationalThreshold() {
+        val twentyNine = (1..29).map { index ->
+            trade("sample-29-$index", 10.0, closedAt = index.toLong())
+        }
+        val thirty = (1..30).map { index ->
+            trade("sample-30-$index", 10.0, closedAt = index.toLong())
+        }
+
+        assertTrue(TradeAnalytics.summarize(twentyNine).shouldWarnSmallSample)
+        assertEquals(false, TradeAnalytics.summarize(thirty).shouldWarnSmallSample)
+    }
+
+    @Test fun allLosingTradesHaveZeroProfitFactorAndCorrectDrawdown() {
+        val summary = TradeAnalytics.summarize(
+            listOf(
+                trade("loss-1", -10.0, closedAt = 10L),
+                trade("loss-2", -20.0, closedAt = 20L),
+            ),
+        )
+
+        assertEquals(0.0, summary.profitFactor!!, 0.0)
+        assertEquals(30.0, summary.maximumDrawdown, 0.0)
+        assertEquals(2, summary.maximumConsecutiveLosses)
+    }
+
     private fun riskTrade(
         id: String,
         pnl: Double,
