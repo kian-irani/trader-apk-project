@@ -120,7 +120,7 @@
 | PLAN-02.1–02.4 | کاتالوگ قالب‌ها و بلوک‌های قابل ویرایش | Complete | قالب‌های built-in و user-defined، versioning، ویرایش نام/فعالیت، routine constraints و حذف امن ادغام شدند |
 | PLAN-03.1–03.5 | Generator، constraints، conflict، preview و atomic apply | Complete | generator قطعی، routine constraints، conflict توضیح‌دار، preview اثر reminder و apply اتمیک؛ Cancel بدون side effect |
 | PLAN-04.1–04.4 | Safe regeneration، حفظ تاریخچه و diff preview | Partial | فقط generated future untouched همان template regenerate می‌شود؛ user edits و وضعیت‌های محافظت‌شده می‌مانند؛ نمایش کامل diff و reminder reconcile باز است |
-| PLAN-05.1–05.3 | DST، reminder identity و data preservation | Complete | stable one-time reminder IDs، reconcile اتمیک، حفاظت ویرایش/disable/snooze، DST gap/overlap و Backup v5 compatibility tests |
+| PLAN-05.1–05.3 | DST، reminder identity و data preservation | Complete | stable one-time reminder IDs، reconcile اتمیک، حفاظت ویرایش/disable/snooze، DST gap/overlap و Backup v5→v6 compatibility tests |
 | ONB-01.1–ONB-03.2 | Welcome، tour، setup، resume/skip، preview و optional permissions | Partial | Wizard/typed routine/optional permissions ادغام شده؛ tour مستقل و template selection باقی است |
 | SET-01.1–SET-03.2 | taxonomy، typed settings، single source، reset و Permission Center | Planned | DataStore source of truth؛ عدم پاک‌سازی ضمنی |
 | UX-15.1–UX-16.1 | route inventory، design coverage، navigation و state matrix | Planned | تمام صفحه‌ها و stateها |
