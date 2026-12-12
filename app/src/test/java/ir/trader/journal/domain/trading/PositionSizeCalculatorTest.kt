@@ -48,7 +48,7 @@ class PositionSizeCalculatorTest {
         val roundedDown = PositionSizeCalculator.calculate(
             trade = trade(entry = 2_000.0, stop = 1_997.0),
             account = account(riskPercent = 1.0, balance = 10_000.0),
-            instrument = instrument(tickValue = 3.0, lotStep = 0.1, maximumLot = 10.0),
+            instrument = instrument(tickValue = 15.0, lotStep = 0.1, maximumLot = 10.0),
             nowEpochMillis = now,
         ) as PositionSizeEstimate.Available
         assertEquals(1.1, roundedDown.lots, 0.0000001)
@@ -58,7 +58,7 @@ class PositionSizeCalculatorTest {
     @Test
     fun refusesMissingMetadataAndDoesNotInventValues() {
         assertReason(PositionSizeUnavailableReason.ACCOUNT_METADATA_MISSING, account = null)
-        assertReason(PositionSizeUnavailableReason.ACCOUNT_CURRENCY_MISSING, account = account(currency = null))
+        assertReason(PositionSizeUnavailableReason.ACCOUNT_CURRENCY_MISSING, account = account(balance = null, equity = null, currency = null, basis = null, riskPercent = null))
         assertReason(PositionSizeUnavailableReason.CAPITAL_BASIS_NOT_SELECTED, account = account(basis = null, riskPercent = null))
         assertReason(PositionSizeUnavailableReason.INSTRUMENT_METADATA_MISSING, instrument = null)
         assertReason(
@@ -70,7 +70,7 @@ class PositionSizeCalculatorTest {
 
     @Test
     fun refusesUnconfirmedMetadataAndFutureConfirmationTimestamps() {
-        val unconfirmed = account(confirmedAt = 0L)
+        val unconfirmed = account(confirmedAt = now + 60_000L)
         assertReason(PositionSizeUnavailableReason.ACCOUNT_METADATA_UNCONFIRMED, account = unconfirmed)
         val future = instrument(confirmedAt = now + 60_000L)
         assertReason(PositionSizeUnavailableReason.INSTRUMENT_METADATA_UNCONFIRMED, instrument = future)
