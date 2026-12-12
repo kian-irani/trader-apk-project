@@ -179,7 +179,7 @@ class PlannerReminderReconcilerTest {
         assertEquals(1_824_942_600_000L, reminder.oneTimeAtEpochMillis)
     }
 
-    private fun generatedTask(id: String, date: LocalDate, start: Int) = PlannerTask(
+    private fun generatedTask(id: String, date: LocalDate, start: Int = 9 * 60) = PlannerTask(
         id = id,
         title = "Generated $id",
         category = "planning",
