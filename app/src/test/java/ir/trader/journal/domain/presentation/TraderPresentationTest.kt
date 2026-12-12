@@ -60,6 +60,8 @@ class TraderPresentationTest {
             direction = TradeDirection.BUY,
             entryPrice = 2_000.0,
             openedAtEpochMillis = 10L,
+            createdAtEpochMillis = 10L,
+            updatedAtEpochMillis = 10L,
             setupId = "old",
             setupRuleTitles = mapOf("old-rule" to "Old rule"),
             setupChecklist = mapOf("old-rule" to true),
