@@ -4,8 +4,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -88,7 +88,7 @@ class WellnessScreensTest {
         render(enabledModules = setOf("fitness"), isLoading = true)
         composeRule.onNodeWithTag("wellness_loading").assertIsDisplayed()
         composeRule.onNodeWithText("در حال بارگذاری اطلاعات…").assertIsDisplayed()
-        composeRule.onNodeWithText("هنوز برنامه تمرینی ثبت نشده است.").assertDoesNotExist()
+        assertEquals(0, composeRule.onAllNodesWithText("هنوز برنامه تمرینی ثبت نشده است.").fetchSemanticsNodes().size)
     }
 
     @Test
