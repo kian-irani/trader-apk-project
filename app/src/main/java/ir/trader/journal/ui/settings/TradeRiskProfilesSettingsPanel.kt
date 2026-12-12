@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import ir.trader.journal.R
 import ir.trader.journal.domain.model.PropFirmRiskProfile
+import ir.trader.journal.domain.calendar.PersianDigits
 import ir.trader.journal.ui.theme.TraderSpacing
 import java.util.Locale
 import java.util.UUID
@@ -122,7 +123,7 @@ fun TradeRiskProfilesSettingsPanel(
                             selected = selectedProfileId == profile.id,
                             onClick = { loadProfile(profile) },
                             label = { Text(profile.name) },
-                            modifier = Modifier.testTag("risk_profile_select_\${profile.id}"),
+                            modifier = Modifier.testTag("risk_profile_select_${profile.id}"),
                         )
                     }
                 }
@@ -202,6 +203,12 @@ fun TradeRiskProfilesSettingsPanel(
                 stringResource(R.string.risk_profile_disclaimer),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                stringResource(R.string.risk_profile_backup_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.testTag("risk_profile_backup_note"),
             )
 
             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
@@ -291,7 +298,11 @@ fun TradeRiskProfilesSettingsPanel(
 
 private fun parseOptionalAmount(value: String): Double? {
     if (value.isBlank()) return null
-    val parsed = value.trim().replace(',', '.').toDoubleOrNull()
+    val normalized = PersianDigits.toAscii(value.trim())
+        .replace('٫', '.')
+        .replace("٬", "")
+        .replace(',', '.')
+    val parsed = normalized.toDoubleOrNull()
         ?: throw IllegalArgumentException("Invalid amount")
     require(parsed.isFinite() && parsed > 0.0 && parsed <= PropFirmRiskProfile.MAX_LOSS_LIMIT)
     return parsed
@@ -299,7 +310,8 @@ private fun parseOptionalAmount(value: String): Double? {
 
 private fun parseOptionalInteger(value: String): Int? {
     if (value.isBlank()) return null
-    val parsed = value.trim().toIntOrNull() ?: throw IllegalArgumentException("Invalid integer")
+    val normalized = PersianDigits.toAscii(value.trim()).replace("٬", "").replace(",", "")
+    val parsed = normalized.toIntOrNull() ?: throw IllegalArgumentException("Invalid integer")
     return parsed.takeIf { it > 0 }
         ?.also { require(it <= 10_080) }
         ?: throw IllegalArgumentException("Invalid integer")
