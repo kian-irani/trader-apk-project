@@ -18,6 +18,7 @@ import ir.trader.journal.domain.model.TradingAccountMetadata
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
