@@ -40,6 +40,13 @@ class AppLockPolicyTest {
     }
 
     @Test
+    fun anyFailedAuthenticationInvalidatesPreviousUnlock() {
+        val unlocked = policy.onSuccess(AppLockState(), 1_000L)
+        val failed = policy.onFailure(unlocked, 2_000L)
+        assertTrue(policy.requiresUnlock(failed, 2_001L, null))
+    }
+
+    @Test
     fun freeAttemptsAreHonoredBeforeCappedBackoffBegins() {
         var state = AppLockState()
         repeat(3) { state = policy.onFailure(state, 0L) }

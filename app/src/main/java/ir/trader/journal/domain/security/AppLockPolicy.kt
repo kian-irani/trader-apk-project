@@ -55,6 +55,7 @@ class AppLockPolicy(
         return state.copy(
             failedAttempts = failures,
             lockedUntilEpochMillis = if (duration == 0L) 0L else saturatedAdd(nowMillis, duration),
+            lastUnlockedAtEpochMillis = null,
         )
     }
 
