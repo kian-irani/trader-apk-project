@@ -36,6 +36,8 @@ import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.ui.components.TraderStatusChip
 import ir.trader.journal.ui.components.TraderStatusTone
+import ir.trader.journal.ui.components.TraderLoadingState
+import ir.trader.journal.ui.components.TraderErrorState
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.FullAppBackupRestorePreview
 import ir.trader.journal.domain.model.FullAppBackupRestoreResult
@@ -287,13 +289,10 @@ fun FullAppBackupScreen(
         }
 
         if (busy) {
-            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.formGap)) {
-                CircularProgressIndicator()
-                Text("در حال پردازش…")
-            }
+            TraderLoadingState("در حال پردازش…", testTag = "backup_loading")
         }
         status?.let { TraderStatusChip(label = it, tone = TraderStatusTone.POSITIVE) }
-        failure?.let { TraderStatusChip(label = it, tone = TraderStatusTone.NEGATIVE) }
+        failure?.let { TraderErrorState(it, testTag = "backup_error") }
         Text(
             "اگر گذرواژه را فراموش کنید، فایل قابل بازیابی نیست. فایل پشتیبان و گذرواژه را جداگانه و در محل امن نگهداری کنید.",
             style = MaterialTheme.typography.bodySmall,
