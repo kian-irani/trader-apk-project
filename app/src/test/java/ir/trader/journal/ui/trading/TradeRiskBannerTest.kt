@@ -43,6 +43,7 @@ class TradeRiskBannerTest {
         val profile = PropFirmRiskProfile(
             id = "profile-1",
             name = "Manual challenge",
+            sourceLabel = "Challenge rulebook",
             currencyCode = "USD",
             dailyLossLimit = 100.0,
         )
@@ -59,6 +60,7 @@ class TradeRiskBannerTest {
         }
 
         compose.onNodeWithTag("trade_risk_profile_profile-1").assertIsDisplayed()
+        compose.onNodeWithTag("trade_risk_source_profile-1").assertIsDisplayed()
         compose.onNodeWithTag("trade_risk_rule_profile-1_0").assertIsDisplayed()
         compose.onNodeWithTag("trade_risk_status_profile-1_0").assertIsDisplayed()
         compose.onNodeWithTag("trade_risk_measurement_profile-1_0").assertIsDisplayed()
@@ -70,8 +72,9 @@ class TradeRiskBannerTest {
         val usdProfile = PropFirmRiskProfile(
             id = "usd-profile",
             name = "USD challenge",
+            sourceLabel = "Personal risk plan",
             currencyCode = "USD",
-            overallLossLimit = 500.0,
+            overallDrawdownLimit = 500.0,
         )
         val trades = listOf(
             closedTrade("usd", -80.0, "USD", now),
