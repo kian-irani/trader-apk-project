@@ -20,6 +20,23 @@ import org.robolectric.annotation.Config
 class DailyTimelineTest {
     @get:Rule val composeRule = createComposeRule()
 
+    @Test
+    fun emptyTimelineExplainsThatNoActivityIsScheduled() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                DailyTimeline(
+                    tasks = emptyList(),
+                    statuses = emptyList(),
+                    date = LocalDate.of(2026, 12, 12),
+                    currentMinuteOfDay = 9 * 60,
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("timeline_empty_state").assertIsDisplayed()
+        composeRule.onNodeWithText("خالی‌بودن برنامه به معنی انجام‌شدن کاری نیست.").assertIsDisplayed()
+    }
+
     @Test fun timelineShowsCurrentMarkerAndOrdersScheduledTasks() {
         val date = LocalDate.of(2026, 12, 7)
         val later = PlannerTask(id="later", title="تمرین", scheduledDateEpochDay=date.toEpochDay(),
