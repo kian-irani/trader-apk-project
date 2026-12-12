@@ -34,4 +34,17 @@
     <string name="welcome_tour_privacy_detail">Optional notification access and other permissions are explained separately and can be declined.</string>
     <string name="welcome_tour_start">Set up my workspace</string>
     <string name="welcome_tour_skip">Skip introduction</string>
+
+    <string name="settings_group_all">All</string>
+    <string name="settings_group_profile">Profile</string>
+    <string name="settings_group_general">General</string>
+    <string name="settings_group_daily">Daily plan</string>
+    <string name="settings_group_trading">Trading plan</string>
+    <string name="settings_group_risk">Risk</string>
+    <string name="settings_group_reminders">Reminders</string>
+    <string name="settings_group_mt5">MT5</string>
+    <string name="settings_group_health">Health</string>
+    <string name="settings_group_modules">Modules</string>
+    <string name="settings_group_backup">Backup</string>
+    <string name="settings_group_privacy">Privacy</string>
 </resources>
