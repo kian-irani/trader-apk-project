@@ -6,8 +6,6 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 PERSIAN_ARABIC = re.compile(r"[\u0600-\u06FF]")
-UNICODE_ESCAPE = re.compile(r"\\u+([0-9a-fA-F]{4})")
-
 
 def _decode_kotlin_escapes(value: str) -> str:
     """Decode Kotlin's simple escapes and Unicode escapes for literal inspection."""
@@ -84,6 +82,8 @@ def kotlin_persian_string_lines(source: str) -> list[tuple[int, int]]:
             index += 1
             while index < size:
                 if source[index] == "\\":
+                    if index + 1 < size and source[index + 1] == "\n":
+                        line += 1
                     index += 2
                 elif source[index] == "'":
                     index += 1
@@ -110,6 +110,8 @@ def kotlin_persian_string_lines(source: str) -> list[tuple[int, int]]:
                 if source.startswith(delimiter, index):
                     break
             elif source[index] == "\\":
+                    if index + 1 < size and source[index + 1] == "\n":
+                        line += 1
                 index += 2
                 continue
             elif source[index] == '"':
