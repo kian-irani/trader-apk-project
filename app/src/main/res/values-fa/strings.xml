@@ -317,4 +317,13 @@
     <string name="v2_onboarding_error_times">ساعت خواب و بیداری باید با قالب HH:mm وارد شوند.</string>
     <string name="v2_onboarding_error_symbol">نماد بازار را وارد کنید.</string>
     <string name="v2_onboarding_error_template">یک قالب برنامه انتخاب کنید.</string>
+    <string name="trade_attachments_title">تصاویر معامله</string>
+    <string name="trade_attachments_empty">هنوز تصویری به این معامله پیوست نشده است.</string>
+    <string name="trade_attachments_add">افزودن تصویر</string>
+    <string name="trade_attachments_limit_reached">برای هر معامله حداکثر ۲۰ تصویر مجاز است.</string>
+    <string name="trade_attachments_load_failed">بارگذاری تصاویر معامله ناموفق بود.</string>
+    <string name="trade_attachments_action_failed">ذخیره یا حذف تصویر ناموفق بود؛ دوباره تلاش کنید.</string>
+    <string name="trade_attachments_image_description">تصویر پیوست‌شده به معامله</string>
+    <string name="trade_attachments_missing_image">تصویر در دسترس نیست</string>
+    <string name="trade_attachments_remove">حذف تصویر</string>
 </resources>

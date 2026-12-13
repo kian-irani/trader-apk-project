@@ -25,7 +25,7 @@ class FullAppBackupCodecTest {
 
         assertEquals(payload, decoded)
         assertNull(decoded.room.mt5InboxEvents.last().price)
-        assertTrue(encoded.contains("\"schemaVersion\":7"))
+        assertTrue(encoded.contains("\"schemaVersion\":8"))
         assertTrue(encoded.contains("\"tradeSetups\""))
         assertTrue(encoded.contains("\"emotionBefore\":2"))
         assertTrue(encoded.contains("\"planAdherence\":true"))
@@ -33,6 +33,16 @@ class FullAppBackupCodecTest {
         assertTrue(encoded.contains("\"reminderLogs\""))
         assertTrue(encoded.contains("\"generatedContentFingerprint\""))
         assertTrue(encoded.contains("\"snoozedUntilEpochMillis\""))
+    }
+
+    @Test
+    fun decodesVersionSevenBackupWithoutTradePhotoFields() {
+        val payload = samplePayload()
+        val legacyV7 = FullAppBackupCodec.encode(payload)
+            .replace("\"schemaVersion\":8", "\"schemaVersion\":7")
+
+        assertEquals(payload, FullAppBackupCodec.decode(legacyV7))
+        assertTrue(!legacyV7.contains("trade_attachments"))
     }
 
     @Test
@@ -60,7 +70,7 @@ class FullAppBackupCodecTest {
     fun legacyV6BackupWithoutPlaybookFieldsRestoresWithEmptyDefaults() {
         val current = FullAppBackupCodec.encode(samplePayload())
         val legacy = current
-            .replace("\"schemaVersion\":7", "\"schemaVersion\":6")
+            .replace("\"schemaVersion\":8", "\"schemaVersion\":6")
             .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
             .replace(",\"setupId\":\"setup-1\"", "")
             .replace(",\"setupRuleTitlesJson\":\"{\\\"rule-1\\\":\\\"Retest\\\"}\"", "")
@@ -86,7 +96,7 @@ class FullAppBackupCodecTest {
     fun legacyV5ReminderWithoutGeneratedMetadataRestoresWithNullDefaults() {
         val current = FullAppBackupCodec.encode(samplePayload())
         val legacy = current
-            .replace("\"schemaVersion\":7", "\"schemaVersion\":5")
+            .replace("\"schemaVersion\":8", "\"schemaVersion\":5")
             .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
             .replace(",\"setupId\":\"setup-1\"", "")
             .replace(",\"setupRuleTitlesJson\":\"{\\\"rule-1\\\":\\\"Retest\\\"}\"", "")
@@ -123,7 +133,7 @@ class FullAppBackupCodecTest {
     fun legacyV4WithoutPlannerTemplatesOrGeneratedTaskMetadataRestoresAsManualTasks() {
         val current = FullAppBackupCodec.encode(samplePayload())
         val legacy = current
-             .replace("\"schemaVersion\":7", "\"schemaVersion\":4")
+             .replace("\"schemaVersion\":8", "\"schemaVersion\":4")
             .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
             .replace(",\"setupId\":\"setup-1\"", "")
             .replace(",\"setupRuleTitlesJson\":\"{\\\"rule-1\\\":\\\"Retest\\\"}\"", "")
@@ -159,7 +169,7 @@ class FullAppBackupCodecTest {
     fun decodesLegacyV1TradeRecordsWithUnknownAccountAndCurrencyAsNull() {
         val current = FullAppBackupCodec.encode(samplePayload())
         val legacy = current
-              .replace("\"schemaVersion\":7", "\"schemaVersion\":1")
+              .replace("\"schemaVersion\":8", "\"schemaVersion\":1")
             .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
             .replace(",\"setupId\":\"setup-1\"", "")
             .replace(",\"setupRuleTitlesJson\":\"{\\\"rule-1\\\":\\\"Retest\\\"}\"", "")
@@ -181,7 +191,7 @@ class FullAppBackupCodecTest {
     @Test
     fun rejectsUnsupportedSchemaAndMalformedPayload() {
         val payload = FullAppBackupCodec.encode(samplePayload())
-        val futureVersion = payload.replace("\"schemaVersion\":7", "\"schemaVersion\":99")
+        val futureVersion = payload.replace("\"schemaVersion\":8", "\"schemaVersion\":99")
 
         assertTrue(runCatching { FullAppBackupCodec.decode(futureVersion) }.isFailure)
         assertTrue(runCatching { FullAppBackupCodec.decode("{broken") }.isFailure)

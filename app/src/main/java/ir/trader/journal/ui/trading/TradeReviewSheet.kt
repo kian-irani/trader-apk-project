@@ -15,6 +15,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import android.net.Uri
+import java.io.File
+import kotlinx.coroutines.flow.Flow
+import ir.trader.journal.domain.model.TradeAttachment
+import ir.trader.journal.domain.model.TradeAttachmentImportResult
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -36,6 +41,10 @@ internal fun TradeReviewSheet(
     setups: List<TradeSetup>,
     onDismiss: () -> Unit,
     onSave: suspend (TradeRecord) -> Unit,
+    observeAttachments: (String) -> Flow<List<TradeAttachment>>,
+    resolveAttachmentFile: (String) -> File?,
+    onAddAttachments: suspend (String, List<Uri>) -> TradeAttachmentImportResult,
+    onDeleteAttachment: suspend (String) -> Unit,
 ) {
     val coroutineScope = rememberCoroutineScope()
     var isSaving by remember(trade.id) { mutableStateOf(false) }
@@ -57,6 +66,13 @@ internal fun TradeReviewSheet(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = TraderSpacing.lg, vertical = TraderSpacing.sm),
         ) {
+            TradeAttachmentsSection(
+                tradeId = trade.id,
+                observeAttachments = observeAttachments,
+                resolveFile = resolveAttachmentFile,
+                onAddAttachments = onAddAttachments,
+                onDeleteAttachment = onDeleteAttachment,
+            )
             TradeReviewContent(
                 initial = TradeReviewDraft.from(trade),
                 setups = setupChoices,

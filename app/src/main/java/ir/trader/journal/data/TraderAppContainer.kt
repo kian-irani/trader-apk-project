@@ -22,7 +22,18 @@ class TraderAppContainer(context: Context) {
     val plannerTemplateRepository = RoomPlannerTemplateRepository(database.plannerTemplateDao())
     val sleepRepository = RoomSleepRepository(database.sleepRecordDao())
     val habitRepository = RoomHabitRepository(database.habitDao())
-    val tradeRepository = RoomTradeRepository(database.tradeRecordDao())
+    val tradeAttachmentStorage = TradeAttachmentStorage(context.filesDir)
+    val tradeAttachmentRepository = RoomTradeAttachmentRepository(
+        database.tradeAttachmentDao(),
+        database.tradeRecordDao(),
+        tradeAttachmentStorage,
+        context.contentResolver::openInputStream,
+    )
+    val tradeRepository = RoomTradeRepository(
+        database.tradeRecordDao(),
+        database.tradeAttachmentDao(),
+        tradeAttachmentStorage,
+    )
     val tradeSetupRepository = RoomTradeSetupRepository(database.tradeSetupDao())
     val reminderRepository = DataStoreReminderRepository(context)
     val workoutRepository = RoomWorkoutRepository(database.workoutDao())
@@ -31,7 +42,7 @@ class TraderAppContainer(context: Context) {
     val focusRepository = RoomFocusRepository(database.focusSessionDao())
     val wellnessBackupRepository = WellnessBackupRepository(database)
     val fullAppBackupRepository = FullAppBackupRepository(
-        FullAppRoomBackupRepository(database),
+        FullAppRoomBackupRepository(database, tradeAttachmentStorage),
         reminderRepository,
         FullAppRestoreJournal(context),
     )

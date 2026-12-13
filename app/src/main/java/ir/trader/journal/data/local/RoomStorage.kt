@@ -91,6 +91,18 @@ data class TradeRecordEntity(
 }
 
 
+@Entity(
+    tableName = "trade_attachments",
+    indices = [Index(value = ["tradeId"]), Index(value = ["tradeId", "createdAtEpochMillis"])],
+)
+data class TradeAttachmentEntity(
+    @PrimaryKey val id: String,
+    val tradeId: String,
+    val fileName: String,
+    val createdAtEpochMillis: Long,
+)
+
+
 @Entity(tableName = "trade_setups", indices = [Index(value = ["isArchived"])])
 data class TradeSetupEntity(
     @PrimaryKey val id: String,
@@ -356,6 +368,39 @@ interface TradeRecordDao {
     suspend fun clearAll()
 }
 
+@Dao
+interface TradeAttachmentDao {
+    @Query("SELECT * FROM trade_attachments WHERE tradeId = :tradeId ORDER BY createdAtEpochMillis ASC")
+    fun observeForTrade(tradeId: String): Flow<List<TradeAttachmentEntity>>
+
+    @Query("SELECT * FROM trade_attachments WHERE tradeId = :tradeId ORDER BY createdAtEpochMillis ASC")
+    suspend fun getForTrade(tradeId: String): List<TradeAttachmentEntity>
+
+    @Query("SELECT * FROM trade_attachments WHERE id = :id LIMIT 1")
+    suspend fun getById(id: String): TradeAttachmentEntity?
+
+    @Query("DELETE FROM trade_attachments WHERE tradeId = :tradeId")
+    suspend fun deleteForTrade(tradeId: String)
+
+    @Query("DELETE FROM trade_attachments WHERE tradeId NOT IN (SELECT id FROM trade_records)")
+    suspend fun deleteForMissingTrades()
+
+    @Query("SELECT COUNT(*) FROM trade_attachments WHERE tradeId = :tradeId")
+    suspend fun countForTrade(tradeId: String): Int
+
+    @Query("SELECT fileName FROM trade_attachments")
+    suspend fun getAllFileNames(): List<String>
+
+    @Insert
+    suspend fun insertAll(attachments: List<TradeAttachmentEntity>)
+
+    @Query("DELETE FROM trade_attachments WHERE id = :id")
+    suspend fun deleteById(id: String)
+
+    @Query("DELETE FROM trade_attachments")
+    suspend fun clearAll()
+}
+
 @Entity(
     tableName = "mt5_notification_inbox",
     indices = [
@@ -487,7 +532,7 @@ interface Mt5NotificationInboxDao {
 @Database(
     entities = [
         PlannerTaskEntity::class, PlannerTemplateEntity::class, DailyTaskStatusEntity::class, SleepRecordEntity::class, HabitEntity::class,
-        HabitLogEntity::class, TradeRecordEntity::class, TradeSetupEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
+        HabitLogEntity::class, TradeRecordEntity::class, TradeAttachmentEntity::class, TradeSetupEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
         ExerciseSetEntity::class, HydrationEntryEntity::class, NutritionEntryEntity::class, FocusSessionEntity::class,
         CalendarEventEntity::class, FinanceTransactionEntity::class, Mt5NotificationInboxEntity::class,
     ],
@@ -500,6 +545,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun sleepRecordDao(): SleepRecordDao
     abstract fun habitDao(): HabitDao
     abstract fun tradeRecordDao(): TradeRecordDao
+    abstract fun tradeAttachmentDao(): TradeAttachmentDao
     abstract fun tradeSetupDao(): TradeSetupDao
     abstract fun workoutDao(): WorkoutDao
     abstract fun hydrationDao(): HydrationDao
@@ -509,7 +555,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun financeTransactionDao(): FinanceTransactionDao
     abstract fun mt5NotificationInboxDao(): Mt5NotificationInboxDao
     companion object {
-        const val SCHEMA_VERSION = 10
+        const val SCHEMA_VERSION = 11
         const val DATABASE_NAME = "trader-journal.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -595,6 +641,16 @@ abstract class TraderDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_10_11 = object : Migration(10, 11) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    "CREATE TABLE IF NOT EXISTS trade_attachments (id TEXT NOT NULL, tradeId TEXT NOT NULL, fileName TEXT NOT NULL, createdAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))",
+                )
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_trade_attachments_tradeId ON trade_attachments(tradeId)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_trade_attachments_tradeId_createdAtEpochMillis ON trade_attachments(tradeId, createdAtEpochMillis)")
+            }
+        }
+
         val MIGRATION_8_9 = object : Migration(8, 9) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL("ALTER TABLE planner_tasks ADD COLUMN generatedFromTemplateId TEXT")
@@ -611,6 +667,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10).build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11).build().also { instance = it }
     }
 }

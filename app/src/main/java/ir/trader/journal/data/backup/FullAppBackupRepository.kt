@@ -64,6 +64,7 @@ class FullAppBackupRepository(
             roomRepository.restoreSnapshot(previous.room)
             reminderRepository.restoreBackupSnapshot(previous.reminders)
             withContext(Dispatchers.IO) { restoreJournal?.clear() }
+            runCatching { roomRepository.removeAttachmentsWithoutTrades() }
         }
         true
     }
@@ -86,6 +87,7 @@ class FullAppBackupRepository(
             roomRepository.restoreSnapshot(payload.room)
             reminderRepository.restoreBackupSnapshot(payload.reminders)
             withContext(Dispatchers.IO) { restoreJournal?.clear() }
+            runCatching { roomRepository.removeAttachmentsWithoutTrades() }
         } catch (failure: Throwable) {
             val rollbackSucceeded = withContext(NonCancellable) {
                 val roomRollback = runCatching { roomRepository.restoreSnapshot(previous.room) }
@@ -93,6 +95,7 @@ class FullAppBackupRepository(
                 val restored = roomRollback.isSuccess && reminderRollback.isSuccess
                 if (restored) {
                     withContext(Dispatchers.IO) { runCatching { restoreJournal?.clear() } }
+                    runCatching { roomRepository.removeAttachmentsWithoutTrades() }
                 }
                 restored
             }

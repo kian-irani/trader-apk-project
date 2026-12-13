@@ -3,6 +3,8 @@ package ir.trader.journal.data.repository
 import ir.trader.journal.data.local.*
 import ir.trader.journal.domain.model.*
 import ir.trader.journal.domain.repository.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.json.JSONArray
@@ -174,7 +176,11 @@ class RoomHabitRepository(private val dao: HabitDao) : HabitRepository {
     override suspend fun deleteHabit(habitId: String) { require(habitId.isNotBlank()); dao.deleteHabit(habitId) }
 }
 
-class RoomTradeRepository(private val dao: TradeRecordDao) : TradeRepository {
+class RoomTradeRepository(
+    private val dao: TradeRecordDao,
+    private val attachmentDao: TradeAttachmentDao? = null,
+    private val attachmentStorage: TradeAttachmentStorage? = null,
+) : TradeRepository {
     override fun observeTrades(): Flow<List<TradeRecord>> = dao.observeAll().map { rows ->
         rows.map { row ->
             TradeRecord(
@@ -239,7 +245,14 @@ class RoomTradeRepository(private val dao: TradeRecordDao) : TradeRepository {
 
     override suspend fun deleteTrade(tradeId: String) {
         require(tradeId.isNotBlank())
+        val attachmentNames = attachmentDao?.getForTrade(tradeId).orEmpty().map { it.fileName }
         dao.delete(tradeId)
+        attachmentDao?.deleteForTrade(tradeId)
+        withContext(Dispatchers.IO) {
+            attachmentNames.forEach { fileName ->
+                runCatching { attachmentStorage?.deleteFile(fileName) }
+            }
+        }
     }
 }
 

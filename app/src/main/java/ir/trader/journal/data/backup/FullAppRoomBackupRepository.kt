@@ -15,15 +15,18 @@ import ir.trader.journal.data.local.PlannerTaskEntity
 import ir.trader.journal.data.local.PlannerTemplateEntity
 import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
+import ir.trader.journal.data.repository.TradeAttachmentStorage
 import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 
 /**
- * Complete in-memory logical snapshot of all 17 Room tables.
- * Portable encoding/encryption is layered on top by FullAppBackupCodec.
+ * Complete in-memory logical snapshot of the 17 portable Room tables.
+ * Trade photo metadata and files are device-local and deliberately excluded from this snapshot.
  */
 data class FullAppRoomSnapshot(
     val exportedAtEpochMillis: Long,
@@ -48,6 +51,7 @@ data class FullAppRoomSnapshot(
 
 class FullAppRoomBackupRepository(
     private val database: TraderDatabase,
+    private val tradeAttachmentStorage: TradeAttachmentStorage? = null,
 ) {
     suspend fun exportSnapshot(exportedAtEpochMillis: Long = System.currentTimeMillis()): FullAppRoomSnapshot =
         database.withTransaction {
@@ -129,6 +133,15 @@ class FullAppRoomBackupRepository(
             }
             snapshot.plannerTemplates.forEach { templates.upsert(it) }
             snapshot.tradeSetups.forEach { tradeSetups.upsert(it) }
+        }
+    }
+
+    suspend fun removeAttachmentsWithoutTrades() {
+        val attachments = database.tradeAttachmentDao()
+        attachments.deleteForMissingTrades()
+        val retainedFileNames = attachments.getAllFileNames().toSet()
+        withContext(Dispatchers.IO) {
+            runCatching { tradeAttachmentStorage?.pruneOrphanFiles(retainedFileNames) }
         }
     }
 
