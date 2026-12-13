@@ -232,4 +232,6 @@
     <string name="mt5_field_profit_currency">Profit currency</string>
     <string name="mt5_field_stop_loss">Stop loss</string>
     <string name="mt5_field_take_profit">Take profit</string>
+    <string name="v2_welcome_local_first">Local-first and offline by design; your records stay in this device's private app storage.</string>
+    <string name="v2_welcome_setup_hint">Enable the planner, habits and journal that you need. Every choice can be changed later.</string>
 </resources>
