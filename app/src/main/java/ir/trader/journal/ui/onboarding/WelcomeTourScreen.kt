@@ -14,11 +14,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
-import androidx.compose.ui.platform.testTag
+import ir.trader.journal.ui.components.v2.TraderHeroCard
+import ir.trader.journal.ui.components.v2.traderEnter
 import ir.trader.journal.ui.theme.TraderSpacing
-import ir.trader.journal.ui.components.TraderSectionHeader
 
 @Composable
 fun WelcomeTourScreen(
@@ -26,29 +27,53 @@ fun WelcomeTourScreen(
     onSkip: () -> Unit,
 ) {
     Column(
-        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xxl),
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(TraderSpacing.xxl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
     ) {
-        TraderSectionHeader(
+        TraderHeroCard(
             title = stringResource(R.string.welcome_tour_title),
-            subtitle = stringResource(R.string.welcome_tour_subtitle),
-        )
+            headline = stringResource(R.string.welcome_tour_subtitle),
+            progressPercent = 0,
+            supporting = stringResource(R.string.v2_welcome_local_first),
+            modifier = Modifier.testTag("welcome_tour_hero"),
+        ) {
+            Text(
+                stringResource(R.string.v2_welcome_setup_hint),
+                color = MaterialTheme.colorScheme.onPrimary,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
         listOf(
             R.string.welcome_tour_planner to R.string.welcome_tour_planner_detail,
             R.string.welcome_tour_journal to R.string.welcome_tour_journal_detail,
             R.string.welcome_tour_privacy to R.string.welcome_tour_privacy_detail,
-        ).forEach { (title, detail) ->
-            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-                Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+        ).forEachIndexed { index, (title, detail) ->
+            Card(
+                modifier = Modifier.fillMaxWidth().testTag("welcome_tour_feature_$index").traderEnter(index),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+            ) {
+                Column(
+                    Modifier.padding(TraderSpacing.lg),
+                    verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
+                ) {
                     Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
                     Text(stringResource(detail), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
-        Button(onClick = onStart, modifier = Modifier.fillMaxWidth().testTag("welcome_tour_start")) {
+        Button(
+            onClick = onStart,
+            modifier = Modifier.fillMaxWidth().testTag("welcome_tour_start"),
+        ) {
             Text(stringResource(R.string.welcome_tour_start))
         }
-        TextButton(onClick = onSkip, modifier = Modifier.fillMaxWidth().testTag("welcome_tour_skip")) {
+        TextButton(
+            onClick = onSkip,
+            modifier = Modifier.fillMaxWidth().testTag("welcome_tour_skip"),
+        ) {
             Text(stringResource(R.string.welcome_tour_skip))
         }
     }

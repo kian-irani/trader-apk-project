@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import ir.trader.journal.ui.theme.TraderSpacing
 
 @Immutable
@@ -36,6 +37,7 @@ fun TraderChoiceChips(
                 selected = choice.id in selectedIds,
                 onClick = { onToggle(choice.id) },
                 label = { Text(choice.label) },
+                modifier = Modifier.testTag("trader_choice_${choice.id}"),
             )
         }
     }
