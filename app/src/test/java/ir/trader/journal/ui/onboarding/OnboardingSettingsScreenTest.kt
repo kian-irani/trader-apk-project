@@ -755,6 +755,9 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithTag("onboarding_module_choices").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("گزارش‌ها و تحلیل").assertExists()
         composeRule.onNodeWithTag("trader_choice_reports").performScrollTo().performClick()
+        composeRule.onNodeWithText(
+            "برای فعال‌کردن گزارش‌ها و تحلیل، پیش‌نیازهای آن نیز فعال شدند: برنامه‌ریزی روزانه، ترید",
+        ).assertIsDisplayed()
         composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
 
