@@ -50,7 +50,7 @@ class RoomMigrationTest {
 
         val room = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE)
             .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13,
-                TraderDatabase.MIGRATION_13_14, TraderDatabase.MIGRATION_13_14)
+                TraderDatabase.MIGRATION_13_14)
             .allowMainThreadQueries()
             .build()
         try {
@@ -123,7 +123,7 @@ class RoomMigrationTest {
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V8)
             .addMigrations(TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13,
-                TraderDatabase.MIGRATION_13_14, TraderDatabase.MIGRATION_13_14)
+                TraderDatabase.MIGRATION_13_14)
             .allowMainThreadQueries()
             .build()
         try {
@@ -178,7 +178,7 @@ class RoomMigrationTest {
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V7)
             .addMigrations(TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13,
-                TraderDatabase.MIGRATION_13_14, TraderDatabase.MIGRATION_13_14)
+                TraderDatabase.MIGRATION_13_14)
             .allowMainThreadQueries()
             .build()
         try {
@@ -226,7 +226,7 @@ class RoomMigrationTest {
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V9)
             .addMigrations(TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13,
-                TraderDatabase.MIGRATION_13_14, TraderDatabase.MIGRATION_13_14)
+                TraderDatabase.MIGRATION_13_14)
             .allowMainThreadQueries()
             .build()
         try {
