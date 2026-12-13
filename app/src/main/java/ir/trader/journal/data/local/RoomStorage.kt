@@ -82,6 +82,11 @@ data class TradeRecordEntity(
     val emotionAfter: Int? = null,
     val mistakeTagsJson: String? = null,
     val planAdherence: Boolean? = null,
+    val initialEntryPrice: Double? = null,
+    val initialDirection: String? = null,
+    val initialStopLoss: Double? = null,
+    val manualCurrentPrice: Double? = null,
+    val manualCurrentPriceUpdatedAtEpochMillis: Long? = null,
 ) {
     init {
         require(accountAlias == null || (accountAlias == accountAlias.trim() && accountAlias.isNotBlank() && accountAlias.length <= 64))
@@ -90,6 +95,23 @@ data class TradeRecordEntity(
     }
 }
 
+
+@Entity(
+    tableName = "trade_edit_history",
+    foreignKeys = [ForeignKey(entity = TradeRecordEntity::class, parentColumns = ["id"], childColumns = ["tradeId"], onDelete = ForeignKey.CASCADE)],
+    indices = [
+        Index(value = ["tradeId", "revision"], unique = true),
+        Index(value = ["tradeId", "editedAtEpochMillis"]),
+    ],
+)
+data class TradeEditHistoryEntity(
+    @PrimaryKey val id: String,
+    val tradeId: String,
+    val revision: Long,
+    val editedAtEpochMillis: Long,
+    val beforeJson: String,
+    val afterJson: String,
+)
 
 @Entity(tableName = "trade_setups", indices = [Index(value = ["isArchived"])])
 data class TradeSetupEntity(
@@ -350,6 +372,35 @@ interface TradeRecordDao {
     @Query("SELECT * FROM trade_records WHERE id = :tradeId LIMIT 1")
     suspend fun getById(tradeId: String): TradeRecordEntity?
     @Upsert suspend fun upsert(trade: TradeRecordEntity)
+    @Query("UPDATE trade_records SET symbol = :symbol WHERE id = :tradeId")
+    suspend fun touchTradeForTesting(tradeId: String, symbol: String): Int
+    @Query("SELECT * FROM trade_edit_history WHERE tradeId = :tradeId ORDER BY revision DESC")
+    suspend fun getEditHistory(tradeId: String): List<TradeEditHistoryEntity>
+    @Query("SELECT COALESCE(MAX(revision), 0) FROM trade_edit_history WHERE tradeId = :tradeId")
+    suspend fun latestEditRevision(tradeId: String): Long
+    @Query("SELECT * FROM trade_edit_history ORDER BY tradeId ASC, revision ASC")
+    fun observeAllEditHistory(): Flow<List<TradeEditHistoryEntity>>
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertEditHistory(history: TradeEditHistoryEntity)
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertEditHistories(history: List<TradeEditHistoryEntity>)
+    @Query("DELETE FROM trade_edit_history")
+    suspend fun clearAllEditHistory()
+    @Transaction
+    suspend fun commitClosedTradeEdit(
+        tradeId: String,
+        expectedUpdatedAtEpochMillis: Long,
+        updatedTrade: TradeRecordEntity,
+        history: TradeEditHistoryEntity,
+    ): Boolean {
+        val current = getById(tradeId) ?: return false
+        if (current.updatedAtEpochMillis != expectedUpdatedAtEpochMillis) return false
+        if (updatedTrade.id != tradeId || history.tradeId != tradeId) return false
+        if (history.revision != latestEditRevision(tradeId) + 1L) return false
+        insertEditHistory(history)
+        upsert(updatedTrade)
+        return true
+    }
     @Query("DELETE FROM trade_records WHERE id = :tradeId")
     suspend fun delete(tradeId: String)
     @Query("DELETE FROM trade_records")
@@ -487,7 +538,7 @@ interface Mt5NotificationInboxDao {
 @Database(
     entities = [
         PlannerTaskEntity::class, PlannerTemplateEntity::class, DailyTaskStatusEntity::class, SleepRecordEntity::class, HabitEntity::class,
-        HabitLogEntity::class, TradeRecordEntity::class, TradeSetupEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
+        HabitLogEntity::class, TradeRecordEntity::class, TradeEditHistoryEntity::class, TradeSetupEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
         ExerciseSetEntity::class, HydrationEntryEntity::class, NutritionEntryEntity::class, FocusSessionEntity::class,
         CalendarEventEntity::class, FinanceTransactionEntity::class, Mt5NotificationInboxEntity::class,
     ],
@@ -509,7 +560,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun financeTransactionDao(): FinanceTransactionDao
     abstract fun mt5NotificationInboxDao(): Mt5NotificationInboxDao
     companion object {
-        const val SCHEMA_VERSION = 10
+        const val SCHEMA_VERSION = 11
         const val DATABASE_NAME = "trader-journal.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -595,6 +646,28 @@ abstract class TraderDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_10_11 = object : Migration(10, 11) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("ALTER TABLE trade_records ADD COLUMN initialEntryPrice REAL")
+                database.execSQL("ALTER TABLE trade_records ADD COLUMN initialDirection TEXT")
+                database.execSQL("ALTER TABLE trade_records ADD COLUMN initialStopLoss REAL")
+                database.execSQL("ALTER TABLE trade_records ADD COLUMN manualCurrentPrice REAL")
+                database.execSQL("ALTER TABLE trade_records ADD COLUMN manualCurrentPriceUpdatedAtEpochMillis INTEGER")
+                database.execSQL(
+                    "UPDATE trade_records SET initialEntryPrice = entryPrice, initialDirection = direction, initialStopLoss = stopLoss",
+                )
+                database.execSQL(
+                    "CREATE TABLE trade_edit_history (id TEXT NOT NULL, tradeId TEXT NOT NULL, revision INTEGER NOT NULL, editedAtEpochMillis INTEGER NOT NULL, beforeJson TEXT NOT NULL, afterJson TEXT NOT NULL, PRIMARY KEY(id), FOREIGN KEY(tradeId) REFERENCES trade_records(id) ON UPDATE NO ACTION ON DELETE CASCADE)",
+                )
+                database.execSQL(
+                    "CREATE UNIQUE INDEX index_trade_edit_history_tradeId_revision ON trade_edit_history(tradeId, revision)",
+                )
+                database.execSQL(
+                    "CREATE INDEX index_trade_edit_history_tradeId_editedAtEpochMillis ON trade_edit_history(tradeId, editedAtEpochMillis)",
+                )
+            }
+        }
+
         val MIGRATION_8_9 = object : Migration(8, 9) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL("ALTER TABLE planner_tasks ADD COLUMN generatedFromTemplateId TEXT")
@@ -611,6 +684,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10).build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11).build().also { instance = it }
     }
 }
