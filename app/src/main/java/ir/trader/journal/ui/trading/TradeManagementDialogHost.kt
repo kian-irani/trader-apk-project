@@ -31,6 +31,7 @@ internal fun TradeManagementDialogHost(
     onSaveEditingNotification: (Mt5PendingNotification, Mt5NotificationEvent) -> Unit,
     onDismissTradeEditor: () -> Unit,
     onSaveTrade: (TradeRecord) -> Unit,
+    onSaveClosedTrade: suspend (TradeRecord, Long) -> Unit,
     onDismissSetupEditor: () -> Unit,
     onSaveSetup: (TradeSetup) -> Unit,
     onDismissArchive: () -> Unit,
@@ -52,6 +53,7 @@ internal fun TradeManagementDialogHost(
             setups = setups,
             onDismiss = onDismissTradeEditor,
             onSave = onSaveTrade,
+            onSaveClosedTrade = onSaveClosedTrade,
         )
     }
     if (setupEditorVisible) {
