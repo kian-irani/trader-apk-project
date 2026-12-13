@@ -255,6 +255,55 @@ class RoomMigrationTest {
     }
 
     private fun rewindTradeJournalToV9(database: SupportSQLiteDatabase) {
+        // These tables/columns were added after v9. Reconstruct the exact v12 inbox shape so
+        // the 9→10→11→12→13 chain under test exercises every migration rather than colliding
+        // with objects left behind by Room's current-schema test database factory.
+        database.execSQL("DROP TABLE IF EXISTS mt5_trade_identities")
+        database.execSQL("DROP TABLE IF EXISTS trade_attachments")
+        database.execSQL("DROP TABLE IF EXISTS trading_period_goals")
+        database.execSQL(
+            """
+            CREATE TABLE mt5_notification_inbox_v12 (
+                id TEXT NOT NULL,
+                deduplicationKey TEXT NOT NULL,
+                accountTicket TEXT NOT NULL,
+                eventKind TEXT NOT NULL,
+                referenceTicket TEXT NOT NULL,
+                side TEXT NOT NULL,
+                volume REAL NOT NULL,
+                symbol TEXT NOT NULL,
+                price REAL,
+                stopLoss REAL,
+                takeProfit REAL,
+                profit REAL,
+                profitCurrency TEXT,
+                postedAtEpochMillis INTEGER NOT NULL,
+                capturedAtEpochMillis INTEGER NOT NULL,
+                reviewState TEXT NOT NULL,
+                PRIMARY KEY(id)
+            )
+            """.trimIndent(),
+        )
+        database.execSQL(
+            """
+            INSERT INTO mt5_notification_inbox_v12 (
+                id, deduplicationKey, accountTicket, eventKind, referenceTicket, side,
+                volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency,
+                postedAtEpochMillis, capturedAtEpochMillis, reviewState
+            )
+            SELECT
+                id, deduplicationKey, accountTicket, eventKind, referenceTicket, side,
+                volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency,
+                postedAtEpochMillis, capturedAtEpochMillis, reviewState
+            FROM mt5_notification_inbox
+            """.trimIndent(),
+        )
+        database.execSQL("DROP TABLE mt5_notification_inbox")
+        database.execSQL("ALTER TABLE mt5_notification_inbox_v12 RENAME TO mt5_notification_inbox")
+        database.execSQL("CREATE UNIQUE INDEX index_mt5_notification_inbox_deduplicationKey ON mt5_notification_inbox(deduplicationKey)")
+        database.execSQL("CREATE INDEX index_mt5_notification_inbox_postedAtEpochMillis ON mt5_notification_inbox(postedAtEpochMillis)")
+        database.execSQL("CREATE INDEX index_mt5_notification_inbox_reviewState ON mt5_notification_inbox(reviewState)")
+
         database.execSQL("DROP INDEX IF EXISTS index_trade_records_setupId")
         database.execSQL(
             "CREATE TABLE trade_records_v9 (id TEXT NOT NULL, symbol TEXT NOT NULL, direction TEXT NOT NULL, entryPrice REAL NOT NULL, stopLoss REAL, takeProfit REAL, exitPrice REAL, volume REAL, openedAtEpochMillis INTEGER NOT NULL, closedAtEpochMillis INTEGER, profitLoss REAL, notes TEXT, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, accountAlias TEXT, profitCurrencyCode TEXT, mt5AccountTicket TEXT, PRIMARY KEY(id))",
@@ -268,6 +317,8 @@ class RoomMigrationTest {
         database.execSQL("CREATE INDEX index_trade_records_symbol ON trade_records(symbol)")
         database.execSQL("DROP INDEX IF EXISTS index_trade_setups_isArchived")
         database.execSQL("DROP TABLE IF EXISTS trade_setups")
+        database.execSQL("DROP INDEX IF EXISTS index_planner_templates_updatedAtEpochMillis")
+        database.execSQL("DROP TABLE IF EXISTS planner_templates")
     }
 
     private companion object {
