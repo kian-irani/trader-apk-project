@@ -43,7 +43,7 @@ class FullAppBackupCodecTest {
     fun decodesVersionTenBackupWithoutAccountAndInstrumentMetadata() {
         val payload = samplePayload()
         val legacyV10 = withoutTradingMetadataV11(FullAppBackupCodec.encode(payload))
-            .replace("\\"schemaVersion\\":11", "\\"schemaVersion\\":10")
+            .replace("\"schemaVersion\":11", "\"schemaVersion\":10")
 
         val decoded = FullAppBackupCodec.decode(legacyV10)
         assertTrue(decoded.room.tradingAccounts.isEmpty())
@@ -58,7 +58,7 @@ class FullAppBackupCodecTest {
         val legacyV7 = withoutMt5V10Fields(withoutTradingMetadataV11(FullAppBackupCodec.encode(payload)))
             .replace("\"schemaVersion\":11", "\"schemaVersion\":7")
 
-        assertEquals(withoutMt5V10Fields(payload), FullAppBackupCodec.decode(legacyV7))
+        assertEquals(withoutMt5V10Fields(withoutTradingMetadataV11(payload)), FullAppBackupCodec.decode(legacyV7))
         assertTrue(!legacyV7.contains("trade_attachments"))
     }
 
@@ -69,8 +69,8 @@ class FullAppBackupCodecTest {
             .replace("\"schemaVersion\":11", "\"schemaVersion\":8")
             .replace(Regex(",\"tradingPeriodGoals\":\\[.*?\\]"), "")
 
-        val expected = withoutMt5V10Fields(payload).copy(
-            room = withoutMt5V10Fields(payload).room.copy(tradingPeriodGoals = emptyList()),
+        val expected = withoutMt5V10Fields(withoutTradingMetadataV11(payload)).copy(
+            room = withoutMt5V10Fields(withoutTradingMetadataV11(payload)).room.copy(tradingPeriodGoals = emptyList()),
         )
         assertEquals(expected, FullAppBackupCodec.decode(legacyV8))
     }
