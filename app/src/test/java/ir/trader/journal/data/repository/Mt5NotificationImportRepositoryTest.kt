@@ -6,6 +6,7 @@ import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.domain.trading.Mt5EventKind
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
+import ir.trader.journal.domain.trading.Mt5LevelChange
 import ir.trader.journal.domain.trading.Mt5TradeSide
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -507,6 +508,44 @@ class Mt5NotificationImportRepositoryTest {
             )
             assertEquals(original, database.tradeRecordDao().getById(original.id))
             assertEquals("PENDING", database.mt5NotificationInboxDao().getById(order.id)!!.reviewState)
+
+            val modifiedEvent = pendingEvent(
+                id = "no-auto-position-modified",
+                side = "BUY",
+            ).let { row ->
+                val sourceEvent = requireNotNull(Mt5NotificationEventCodec.decode(row.eventDetailsJson))
+                    .copy(
+                        eventKind = Mt5EventKind.POSITION_MODIFIED,
+                        referenceTicket = "",
+                        positionTicket = "445566",
+                        previousStopLoss = Mt5LevelChange.Set(2_580.0),
+                        updatedStopLoss = Mt5LevelChange.Set(2_590.0),
+                        previousTakeProfit = Mt5LevelChange.Set(2_650.0),
+                        updatedTakeProfit = Mt5LevelChange.Removed,
+                    )
+                row.copy(
+                    id = "no-auto-position-modified",
+                    deduplicationKey = "digest-no-auto-position-modified",
+                    eventKind = Mt5EventKind.POSITION_MODIFIED.name,
+                    referenceTicket = "",
+                    eventDetailsJson = Mt5NotificationEventCodec.encode(sourceEvent),
+                )
+            }
+            database.mt5NotificationInboxDao().insertIfNew(modifiedEvent)
+            val storedModified = database.mt5NotificationInboxDao().getById(modifiedEvent.id)!!
+            val storedEvent = requireNotNull(Mt5NotificationEventCodec.decode(storedModified.eventDetailsJson))
+            assertEquals("445566", storedEvent.positionTicket)
+            assertEquals(Mt5LevelChange.Set(2_580.0), storedEvent.previousStopLoss)
+            assertEquals(Mt5LevelChange.Set(2_590.0), storedEvent.updatedStopLoss)
+            assertEquals(Mt5LevelChange.Removed, storedEvent.updatedTakeProfit)
+            assertFalse(storedModified.eventDetailsJson.orEmpty().contains("raw notification"))
+
+            assertEquals(
+                Mt5AutoApplyOutcome.UnsupportedEvent,
+                repository.autoApplyByDeduplicationKey(modifiedEvent.deduplicationKey),
+            )
+            assertEquals(original, database.tradeRecordDao().getById(original.id))
+            assertEquals("PENDING", database.mt5NotificationInboxDao().getById(modifiedEvent.id)!!.reviewState)
         } finally {
             database.close()
         }
