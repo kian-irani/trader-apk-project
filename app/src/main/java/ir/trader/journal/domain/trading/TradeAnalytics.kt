@@ -10,7 +10,7 @@ const val MINIMUM_SAMPLE_SIZE_FOR_REPORTS = 30
  *
  * Monetary metrics use only explicit TradeRecord.profitLoss values. No account balance,
  * contract size, tick value, leverage or broker metadata is inferred. Monetary analytics are
- * strictly scoped to one normalized account alias and explicit P/L currency.
+ * strictly scoped to a stable local account id (or normalized legacy alias) and explicit P/L currency.
  */
 data class TradeAnalyticsSummary(
     val openTradeCount: Int,
