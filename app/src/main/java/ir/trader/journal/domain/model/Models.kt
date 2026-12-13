@@ -199,6 +199,8 @@ data class TradeRecord(
     val accountAlias: String? = null,
     /** Explicit ISO-4217 currency for profitLoss; null means unknown and must not be aggregated with another currency. */
     val profitCurrencyCode: String? = null,
+    /** Stable local account profile identity; null for legacy or unassigned trades. */
+    val accountId: String? = null,
     /** Exact source MT5 account number for imported records; null for manually entered or legacy trades. */
     val mt5AccountTicket: String? = null,
     val setupId: String? = null,
@@ -218,6 +220,7 @@ data class TradeRecord(
         require(volume == null || (volume.isFinite() && volume > 0.0))
         require(profitLoss == null || profitLoss.isFinite())
         require(accountAlias == null || (accountAlias == accountAlias.trim() && accountAlias.isNotBlank() && accountAlias.length <= 64))
+        require(accountId == null || (accountId.isNotBlank() && accountId.length <= 64))
         require(profitCurrencyCode == null || runCatching { Currency.getInstance(profitCurrencyCode) }.isSuccess)
         require(mt5AccountTicket == null || mt5AccountTicket.matches(Regex("[0-9]{1,32}")))
         require(setupId == null || (setupId.isNotBlank() && setupId.length <= 64))
