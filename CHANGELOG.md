@@ -1,4 +1,5 @@
 ## Unreleased
+- Redesign the welcome guide with the shared v2 hero and dependency-aware onboarding module choices; keep setup local, reversible and reduced-motion aware.
 - Replace typed max-trades, cooldown and drawdown settings with accessible bounded steppers; preserve unset rules until explicit user selection and expose retryable save state.
 - Add a native tap-only trade review bottom sheet to trade detail cards, with explicit save and a fresh setup rule/checklist snapshot only when the user changes setup.
 - Add the bilingual cumulative realized-R trend labels and explicit empty-state guidance in Reports.
