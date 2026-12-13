@@ -30,6 +30,7 @@ import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.ui.components.v2.TraderChoice
 import ir.trader.journal.ui.components.v2.TraderChoiceChips
+import ir.trader.journal.ui.components.v2.traderEnter
 import ir.trader.journal.domain.model.PlannerTemplate
 import ir.trader.journal.domain.model.defaultPlannerTemplates
 import ir.trader.journal.domain.model.PlannerGenerationPreview
@@ -213,7 +214,7 @@ fun OnboardingScreen(
                     choices = AppModuleRegistry.modules.map { TraderChoice(it.id, moduleTitle(it.id)) },
                     selectedIds = enabledModules,
                     onToggle = { id -> setModuleEnabled(id, id !in enabledModules) },
-                    modifier = Modifier.fillMaxWidth().testTag("onboarding_module_choices"),
+                    modifier = Modifier.fillMaxWidth().testTag("onboarding_module_choices").traderEnter(),
                 )
                 moduleChangeNotice?.let {
                     Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("onboarding_module_dependency_notice"))
