@@ -513,16 +513,25 @@ private fun ReminderSection(
     var time by remember { mutableStateOf("08:00") }
     var daysMask by remember { mutableStateOf(127) }
     var validation by remember { mutableStateOf<String?>(null) }
-    val days = listOf("دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه", "یکشنبه")
+    val reminderValidationMessage = stringResource(R.string.life_reminder_validation_error)
+    val days = listOf(
+        stringResource(R.string.weekday_monday),
+        stringResource(R.string.weekday_tuesday),
+        stringResource(R.string.weekday_wednesday),
+        stringResource(R.string.weekday_thursday),
+        stringResource(R.string.weekday_friday),
+        stringResource(R.string.weekday_saturday),
+        stringResource(R.string.weekday_sunday),
+    )
 
-    Text("یادآورهای روزانه", style = MaterialTheme.typography.titleLarge)
-    Text("یادآورها با زمان محلی دستگاه زمان‌بندی می‌شوند. در صورت نداشتن مجوز اعلان، ابتدا اعلان‌ها را فعال کنید.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(stringResource(R.string.life_reminders_title), style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.life_reminders_permission_description), color = MaterialTheme.colorScheme.onSurfaceVariant)
     if (!notificationsGranted) {
         Button(onClick = onRequestNotificationPermission, modifier = Modifier.fillMaxWidth().testTag("reminder_notification_permission")) {
-            Text("فعال‌سازی اعلان‌ها")
+            Text(stringResource(R.string.life_enable_notifications))
         }
     }
-    if (reminders.isEmpty()) TraderEmptyState("یادآوری فعالی ثبت نشده است.", "یادآورهای شخصی را از همین بخش اضافه کنید؛ نمایش یادآور به معنی انجام فعالیت نیست.", Modifier.testTag("life_reminders_empty"))
+    if (reminders.isEmpty()) TraderEmptyState(stringResource(R.string.life_reminders_empty_title), stringResource(R.string.life_reminders_empty_description), Modifier.testTag("life_reminders_empty"))
     reminders.forEach { reminder ->
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
@@ -532,25 +541,25 @@ private fun ReminderSection(
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     TextButton(onClick = {
                         onSave(reminder.copy(isEnabled = !reminder.isEnabled, updatedAtEpochMillis = maxOf(System.currentTimeMillis(), reminder.createdAtEpochMillis)))
-                    }) { Text(if (reminder.isEnabled) "خاموش‌کردن" else "روشن‌کردن") }
-                    TextButton(onClick = { onDelete(reminder.id) }) { Text("حذف") }
+                    }) { Text(stringResource(if (reminder.isEnabled) R.string.life_reminder_disable else R.string.life_reminder_enable)) }
+                    TextButton(onClick = { onDelete(reminder.id) }) { Text(stringResource(R.string.common_delete)) }
                 }
             }
         }
     }
     Button(onClick = { showEditor = true }, modifier = Modifier.fillMaxWidth().testTag("reminder_add")) {
-        Text("افزودن یادآور")
+        Text(stringResource(R.string.life_reminder_add))
     }
     if (showEditor) {
         AlertDialog(
             onDismissRequest = { showEditor = false },
-            title = { Text("یادآور جدید") },
+            title = { Text(stringResource(R.string.life_reminder_new_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    OutlinedTextField(title, { title = it; validation = null }, label = { Text("عنوان") }, modifier = Modifier.fillMaxWidth().testTag("reminder_title"))
-                    OutlinedTextField(note, { note = it }, label = { Text("توضیحات (اختیاری)") }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(time, { time = it; validation = null }, label = { Text("ساعت (HH:mm)") }, modifier = Modifier.fillMaxWidth().testTag("reminder_time"))
-                    Text("روزهای تکرار")
+                    OutlinedTextField(title, { title = it; validation = null }, label = { Text(stringResource(R.string.life_reminder_title_label)) }, modifier = Modifier.fillMaxWidth().testTag("reminder_title"))
+                    OutlinedTextField(note, { note = it }, label = { Text(stringResource(R.string.life_reminder_note_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(time, { time = it; validation = null }, label = { Text(stringResource(R.string.life_reminder_time_label)) }, modifier = Modifier.fillMaxWidth().testTag("reminder_time"))
+                    Text(stringResource(R.string.life_reminder_repeat_days))
                     Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                         days.forEachIndexed { index, day ->
                             val bit = 1 shl index
@@ -568,7 +577,7 @@ private fun ReminderSection(
                 Button(onClick = {
                     val parsed = runCatching { LocalTime.parse(time) }.getOrNull()
                     if (title.isBlank() || parsed == null || daysMask == 0) {
-                        validation = "عنوان، ساعت معتبر و حداقل یک روز تکرار الزامی است."
+                        validation = reminderValidationMessage
                     } else {
                         val now = System.currentTimeMillis()
                         onSave(
@@ -589,9 +598,9 @@ private fun ReminderSection(
                         validation = null
                         showEditor = false
                     }
-                }, modifier = Modifier.testTag("reminder_save")) { Text("ذخیره") }
+                }, modifier = Modifier.testTag("reminder_save")) { Text(stringResource(R.string.common_save)) }
             },
-            dismissButton = { TextButton(onClick = { showEditor = false }) { Text("انصراف") } },
+            dismissButton = { TextButton(onClick = { showEditor = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
