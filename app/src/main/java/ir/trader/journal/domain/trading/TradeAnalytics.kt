@@ -43,6 +43,7 @@ data class TradeAnalyticsSummary(
 }
 
 data class TradeAnalyticsGroup(
+    val accountId: String?,
     val accountAlias: String?,
     val profitCurrencyCode: String?,
     val trades: List<TradeRecord>,
@@ -63,6 +64,7 @@ object TradeAnalytics {
         }
             .map { (_, rows) ->
                 TradeAnalyticsGroup(
+                    accountId = rows.firstOrNull()?.accountId,
                     accountAlias = rows.firstOrNull()?.accountAlias,
                     profitCurrencyCode = rows.firstOrNull()?.profitCurrencyCode,
                     trades = rows,
@@ -71,6 +73,7 @@ object TradeAnalytics {
             }
             .sortedWith(compareBy<TradeAnalyticsGroup>(
                 { it.accountAlias?.lowercase(Locale.ROOT).orEmpty() },
+                { it.accountId.orEmpty() },
                 { it.profitCurrencyCode.orEmpty() },
                 { it.trades.firstOrNull()?.id.orEmpty() },
             ))
@@ -98,10 +101,10 @@ object TradeAnalytics {
         }
         val unsafeUnknownMoney = trades.count { trade ->
             trade.profitLoss != null &&
-                (trade.accountAlias.isNullOrBlank() || trade.profitCurrencyCode.isNullOrBlank())
+                ((trade.accountId.isNullOrBlank() && trade.accountAlias.isNullOrBlank()) || trade.profitCurrencyCode.isNullOrBlank())
         }
         val unsafeUnknownAccountRisk = trades.count { trade ->
-            trade.accountAlias.isNullOrBlank() && TradeRiskCalculator.calculate(trade).realizedR != null
+            trade.accountId.isNullOrBlank() && trade.accountAlias.isNullOrBlank() && TradeRiskCalculator.calculate(trade).realizedR != null
         }
         require(unsafeUnknownMoney <= 1 && unsafeUnknownAccountRisk <= 1) {
             "Trades with unknown account or P/L currency must not be financially or risk-aggregated"
@@ -155,7 +158,9 @@ object TradeAnalytics {
     }
 
     private fun accountCurrencyKey(trade: TradeRecord): Pair<String?, String?> =
-        trade.accountAlias?.trim()?.replace(Regex("\\s+"), " ")?.lowercase(Locale.ROOT) to trade.profitCurrencyCode
+        (trade.accountId?.takeIf(String::isNotBlank)?.let { "id:$it" }
+            ?: trade.accountAlias?.trim()?.replace(Regex("\\s+"), " ")?.lowercase(Locale.ROOT))
+            to trade.profitCurrencyCode
 
     /**
      * Longest sequence of strictly negative, scored P/L outcomes in close-time order.
