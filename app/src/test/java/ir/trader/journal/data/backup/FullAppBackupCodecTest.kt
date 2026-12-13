@@ -228,6 +228,23 @@ class FullAppBackupCodecTest {
     }
 
     @Test
+    fun manualMarkFieldsRoundTripForAnOpenTrade() {
+        val payload = samplePayload()
+        val openTrade = payload.room.tradeRecords.single().copy(
+            exitPrice = null,
+            closedAtEpochMillis = null,
+            manualMarkPrice = 2_005.0,
+            manualMarkAtEpochMillis = 107L,
+        )
+        val openPayload = payload.copy(room = payload.room.copy(tradeRecords = listOf(openTrade)))
+        val decoded = FullAppBackupCodec.decode(FullAppBackupCodec.encode(openPayload))
+        val restored = decoded.room.tradeRecords.single()
+        assertEquals(1_990.0, restored.initialStopLoss!!, 0.0)
+        assertEquals(2_005.0, restored.manualMarkPrice!!, 0.0)
+        assertEquals(107L, restored.manualMarkAtEpochMillis)
+    }
+
+    @Test
     fun decodesVersionTenBackupWithoutInitialStopManualMarkOrTradeEditHistory() {
         val root = JSONObject(FullAppBackupCodec.encode(samplePayload()))
             .put("schemaVersion", 10)
@@ -275,6 +292,15 @@ class FullAppBackupCodecTest {
         val root = JSONObject(json)
         val room = root.getJSONObject("room")
         room.remove("mt5TradeIdentities")
+        room.remove("tradeEditHistory")
+        room.optJSONArray("tradeRecords")?.let { trades ->
+            for (index in 0 until trades.length()) {
+                val trade = trades.getJSONObject(index)
+                trade.remove("initialStopLoss")
+                trade.remove("manualMarkPrice")
+                trade.remove("manualMarkAtEpochMillis")
+            }
+        }
         val inboxEvents = room.optJSONArray("mt5InboxEvents") ?: return root.toString()
         val newFields = listOf(
             "eventDetailsJson",
@@ -297,6 +323,10 @@ class FullAppBackupCodecTest {
         payload.copy(
             room = payload.room.copy(
                 mt5TradeIdentities = emptyList(),
+                tradeEditHistory = emptyList(),
+                tradeRecords = payload.room.tradeRecords.map { trade ->
+                    trade.copy(initialStopLoss = null, manualMarkPrice = null, manualMarkAtEpochMillis = null)
+                },
                 mt5InboxEvents = payload.room.mt5InboxEvents.map { event ->
                     event.copy(
                         eventDetailsJson = null,
@@ -325,7 +355,7 @@ class FullAppBackupCodecTest {
             habitLogs = listOf(HabitLogEntity("habit-1", 20_000L, 250.0, "glass", 2L)),
             tradeRecords = listOf(
                 TradeRecordEntity(
-                    "trade-1", "XAUUSD", "BUY", 2_000.0, 1_990.0, 2_020.0, null, 0.1, 100L, null, null,
+                    "trade-1", "XAUUSD", "BUY", 2_000.0, 1_990.0, 2_020.0, 2_010.0, 0.1, 100L, 200L, 10.0,
                     "plan", 1L, 2L, "Monta Primary", "USD", "123456",
                     setupId = "setup-1",
                     setupRuleTitlesJson = "{\"rule-1\":\"Retest\"}",
@@ -335,8 +365,6 @@ class FullAppBackupCodecTest {
                     mistakeTagsJson = "[\"FOMO\"]",
                     planAdherence = true,
                     initialStopLoss = 1_990.0,
-                    manualMarkPrice = 2_005.0,
-                    manualMarkAtEpochMillis = 105L,
                 ),
             ),
             workoutPlans = listOf(WorkoutPlanEntity("plan-1", "Strength", null, 127, true, 1L)),
