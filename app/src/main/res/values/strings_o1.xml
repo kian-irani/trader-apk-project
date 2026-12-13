@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_lock_title">App lock</string>
+    <string name="app_lock_summary">Protect private screens with an app PIN. The PIN is never stored as text; a secure device lock is required for recovery.</string>
+    <string name="app_lock_status_enabled">App lock is enabled.</string>
+    <string name="app_lock_status_disabled">App lock is disabled.</string>
+    <string name="app_lock_device_lock_required">Set a secure screen lock on this device first. It provides the recovery path if you forget the app PIN.</string>
+    <string name="app_lock_open_device_security">Open device security settings</string>
+    <string name="app_lock_new_pin">New app PIN (4–8 digits)</string>
+    <string name="app_lock_confirm_new_pin">Confirm app PIN</string>
+    <string name="app_lock_pin_label">App PIN</string>
+    <string name="app_lock_current_pin">Current app PIN</string>
+    <string name="app_lock_enable_button">Enable app lock</string>
+    <string name="app_lock_use_biometrics">Allow fingerprint / strong biometrics</string>
+    <string name="app_lock_biometrics_unavailable">Strong biometrics are not enrolled or available. The app PIN remains available.</string>
+    <string name="app_lock_change_pin">Change app PIN</string>
+    <string name="app_lock_disable">Disable app lock</string>
+    <string name="app_lock_save_pin">Save PIN</string>
+    <string name="app_lock_cancel">Cancel</string>
+    <string name="app_lock_disable_confirm_title">Disable app lock?</string>
+    <string name="app_lock_disable_confirm_detail">Enter your current app PIN. Your local records will not be changed or deleted.</string>
+    <string name="app_lock_operation_success">App lock settings were updated.</string>
+    <string name="app_lock_pin_invalid">Use 4–8 digits. Avoid repeated or sequential digits.</string>
+    <string name="app_lock_pin_mismatch">The PIN entries do not match.</string>
+    <string name="app_lock_wrong_pin">The app PIN is incorrect.</string>
+    <string name="app_lock_locked_out">Too many attempts. Try again in about %1$d seconds.</string>
+    <string name="app_lock_recovery_required">Secure PIN verification is unavailable. Use the device screen-lock credential to set a new app PIN; app data remains untouched.</string>
+    <string name="app_lock_not_configured">App lock is not configured.</string>
+    <string name="app_lock_gate_title">App locked</string>
+    <string name="app_lock_gate_subtitle">Enter your app PIN to show your private planner and trading records.</string>
+    <string name="app_lock_unlock_button">Unlock</string>
+    <string name="app_lock_use_biometrics_button">Unlock with biometrics</string>
+    <string name="app_lock_recovery_button">Forgot PIN? Recover with device lock</string>
+    <string name="app_lock_recovery_unavailable">Recovery needs a secure device screen lock. Your PIN can still unlock the app.</string>
+    <string name="app_lock_recovery_title">Recover app lock</string>
+    <string name="app_lock_recovery_subtitle">Confirm your device screen-lock credential to reset the app PIN.</string>
+    <string name="app_lock_recovery_pin_title">Choose a new app PIN</string>
+    <string name="app_lock_recovery_pin_detail">Your device credential was confirmed. Create a new 4–8 digit app PIN.</string>
+    <string name="app_lock_biometric_prompt_title">Unlock Life &amp; Trading Assistant</string>
+    <string name="app_lock_biometric_prompt_subtitle">Use your enrolled strong biometric credential.</string>
+    <string name="app_lock_use_pin">Use app PIN</string>
+</resources>
