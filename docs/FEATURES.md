@@ -19,7 +19,7 @@
 | Room / DataStore | Integrated | Room schema فعلی v12؛ Migration 11→12 و snapshot KSP تولیدشده؛ Backup codec v9؛ تصاویر معامله در backup رمزگذاری‌شده وارد نمی‌شوند |
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
 | Onboarding / Settings | Complete | Welcome tour مستقل، wizard resumable، انتخاب template و preview واقعی generator، ذخیره template ID، Settings گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in ادغام شده‌اند؛ حذف داده‌های Room خارج از دامنه است |
-| Module registry | Partial | Registry و جست‌وجوی Settings ادغام شده‌اند؛ تمام dependency/navigation/typed preference acceptance هنوز نیازمند بازبینی است |
+| Module registry | Complete | Registry واحد برای ۹ ماژول، validation شناسه‌ها، ترمیم DataStore قدیمی، dependency-aware Settings/Onboarding، navigation gating، پیام دقیق وابستگی‌ها و تست‌های مسیر/بازیابی state؛ حذف داده انجام نمی‌شود |
 | Design system | Partial; P4 in progress | `TraderStateHost` قرارداد مشترک state با semantics و testTag پایدار را در Planner/Checklist/Life/Wellness/Reports/Trading list فراهم می‌کند؛ Empty و NoData جدا هستند؛ Welcome guide از Settings قابل بازگشایی و Backup busy/error دارد؛ adoption سایر مقصدها، Heavy/TalkBack و Device QA باز است |
 
 ## زندگی روزمره و بهره‌وری
