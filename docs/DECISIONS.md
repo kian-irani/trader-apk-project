@@ -26,4 +26,4 @@ Current implementation state belongs in [STATUS.md](STATUS.md), task progress in
 - **Decision:** Reject source images larger than 25 MiB before decoding, normalize stored JPEGs at quality 88, and persist only opaque private file names in Room.
 
 ## DEC-2026-12-13-02 — Offline account metadata and position sizing
-- **Decision:** Account and instrument profiles are user-entered and require explicit confirmation before sizing; use confirmed equity first and balance only as fallback, reject currency mismatch rather than convert, and floor lot size to the configured step without exceeding requested risk. Legacy trades without a stable accountId remain valid and unassigned.
+- **Decision:** Account and instrument profiles are user-entered and require explicit confirmation before sizing; use confirmed equity first and balance only as fallback, reject currency mismatch rather than convert, and floor lot size to the configured step without exceeding requested risk. `tickValue` means the monetary value of one tick for one standard lot in the declared tick-value currency. Legacy trades without a stable accountId remain valid and unassigned.
