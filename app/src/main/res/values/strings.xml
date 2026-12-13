@@ -342,4 +342,6 @@
     <string name="v2_trade_edit_history_exit">Exit: %1$s</string>
     <string name="v2_trade_edit_history_pnl">P/L: %1$s</string>
     <string name="v2_trade_edit_history_empty_value">Not recorded</string>
+    <string name="v2_trade_history_retry">Retry</string>
+    <string name="v2_trade_history_close">Close</string>
 </resources>
