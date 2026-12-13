@@ -1,3 +1,7 @@
+## Unreleased — Trade edit persistence
+
+- Add Room 13→14 append-only trade edit history, preserve initial/manual mark fields in backup codec v11, and keep v1–v10 restores backward-compatible.
+
 ## Unreleased — Repository showcase hardening
 
 - Paired bilingual README heading structures and reported blocked/planned milestones without promoting them to implemented features.
