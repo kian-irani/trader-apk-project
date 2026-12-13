@@ -17,6 +17,8 @@ import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.TradingPeriodGoalEntity
+import ir.trader.journal.data.local.TradingAccountEntity
+import ir.trader.journal.data.local.TradingInstrumentEntity
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
 import ir.trader.journal.data.repository.ReminderBackupSnapshot
@@ -37,7 +39,7 @@ data class FullAppBackupPayload(
  */
 object FullAppBackupCodec {
     private const val FORMAT = "life-trading-assistant-full-backup"
-    const val SCHEMA_VERSION = 10
+    const val SCHEMA_VERSION = 11
     private const val MAX_JSON_CHARS = 10_000_000
 
     fun encode(payload: FullAppBackupPayload): String {
@@ -66,6 +68,8 @@ object FullAppBackupCodec {
                 .put("financeTransactions", JSONArray().apply { room.financeTransactions.forEach { put(it.toJson()) } })
                 .put("mt5InboxEvents", JSONArray().apply { room.mt5InboxEvents.forEach { put(it.toJson()) } })
                 .put("mt5TradeIdentities", JSONArray().apply { room.mt5TradeIdentities.forEach { put(it.toJson()) } })
+                .put("tradingAccounts", JSONArray().apply { room.tradingAccounts.forEach { put(it.toJson()) } })
+                .put("tradingInstruments", JSONArray().apply { room.tradingInstruments.forEach { put(it.toJson()) } })
                 .put("plannerTemplates", JSONArray().apply { room.plannerTemplates.forEach { put(it.toJson()) } }),
             )
             .put("reminders", JSONArray().apply { reminders.reminders.forEach { put(it.toJson()) } })
@@ -108,6 +112,8 @@ object FullAppBackupCodec {
             plannerTemplates = (room.optJSONArray("plannerTemplates") ?: JSONArray()).decodeItems { toPlannerTemplate() },
             tradeSetups = (room.optJSONArray("tradeSetups") ?: JSONArray()).decodeItems { toTradeSetup() },
             tradingPeriodGoals = (room.optJSONArray("tradingPeriodGoals") ?: JSONArray()).decodeItems { toTradingPeriodGoal() },
+            tradingAccounts = (room.optJSONArray("tradingAccounts") ?: JSONArray()).decodeItems { toTradingAccount() },
+            tradingInstruments = (room.optJSONArray("tradingInstruments") ?: JSONArray()).decodeItems { toTradingInstrument() },
         )
         val reminderSnapshot = ReminderBackupSnapshot(
             reminders = root.getJSONArray("reminders").decodeItems { toReminder() },
@@ -212,6 +218,7 @@ object FullAppBackupCodec {
         .putNullable("setupChecklistJson", setupChecklistJson)
         .putNullable("emotionBefore", emotionBefore).putNullable("emotionAfter", emotionAfter)
         .putNullable("mistakeTagsJson", mistakeTagsJson).putNullable("planAdherence", planAdherence)
+        .putNullable("accountId", accountId)
 
     private fun JSONObject.toTradeRecord() = TradeRecordEntity(
         id = getString("id"), symbol = getString("symbol"), direction = getString("direction"),
@@ -228,6 +235,7 @@ object FullAppBackupCodec {
         emotionAfter = intOrNull("emotionAfter"),
         mistakeTagsJson = stringOrNull("mistakeTagsJson"),
         planAdherence = if (isNull("planAdherence")) null else getBoolean("planAdherence"),
+        accountId = stringOrNull("accountId"),
     )
 
     private fun TradingPeriodGoalEntity.toJson() = JSONObject()
@@ -402,6 +410,64 @@ object FullAppBackupCodec {
         ticketKind = getString("ticketKind"),
         ticketValue = getString("ticketValue"),
         createdAtEpochMillis = getLong("createdAtEpochMillis"),
+    )
+
+    private fun TradingAccountEntity.toJson() = JSONObject()
+        .put("id", id)
+        .put("alias", alias)
+        .putNullable("currencyCode", currencyCode)
+        .putNullable("balance", balance)
+        .putNullable("equity", equity)
+        .put("source", source)
+        .putNullable("confirmedAtEpochMillis", confirmedAtEpochMillis)
+        .put("isArchived", isArchived)
+        .put("createdAtEpochMillis", createdAtEpochMillis)
+        .put("updatedAtEpochMillis", updatedAtEpochMillis)
+
+    private fun JSONObject.toTradingAccount() = TradingAccountEntity(
+        id = getString("id"),
+        alias = getString("alias"),
+        currencyCode = stringOrNull("currencyCode"),
+        balance = doubleOrNull("balance"),
+        equity = doubleOrNull("equity"),
+        source = getString("source"),
+        confirmedAtEpochMillis = longOrNull("confirmedAtEpochMillis"),
+        isArchived = getBoolean("isArchived"),
+        createdAtEpochMillis = getLong("createdAtEpochMillis"),
+        updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
+    )
+
+    private fun TradingInstrumentEntity.toJson() = JSONObject()
+        .put("id", id)
+        .put("accountId", accountId)
+        .put("symbol", symbol)
+        .putNullable("contractSize", contractSize)
+        .putNullable("tickSize", tickSize)
+        .putNullable("tickValue", tickValue)
+        .putNullable("tickValueCurrencyCode", tickValueCurrencyCode)
+        .putNullable("lotStep", lotStep)
+        .putNullable("minimumLot", minimumLot)
+        .putNullable("maximumLot", maximumLot)
+        .put("source", source)
+        .putNullable("confirmedAtEpochMillis", confirmedAtEpochMillis)
+        .put("createdAtEpochMillis", createdAtEpochMillis)
+        .put("updatedAtEpochMillis", updatedAtEpochMillis)
+
+    private fun JSONObject.toTradingInstrument() = TradingInstrumentEntity(
+        id = getString("id"),
+        accountId = getString("accountId"),
+        symbol = getString("symbol"),
+        contractSize = doubleOrNull("contractSize"),
+        tickSize = doubleOrNull("tickSize"),
+        tickValue = doubleOrNull("tickValue"),
+        tickValueCurrencyCode = stringOrNull("tickValueCurrencyCode"),
+        lotStep = doubleOrNull("lotStep"),
+        minimumLot = doubleOrNull("minimumLot"),
+        maximumLot = doubleOrNull("maximumLot"),
+        source = getString("source"),
+        confirmedAtEpochMillis = longOrNull("confirmedAtEpochMillis"),
+        createdAtEpochMillis = getLong("createdAtEpochMillis"),
+        updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
     )
 
     private fun Reminder.toJson() = JSONObject()
