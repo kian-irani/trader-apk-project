@@ -36,6 +36,7 @@ import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.model.TradeEditHistory
 import ir.trader.journal.domain.model.TradeSetup
 import ir.trader.journal.domain.trading.TradeAnalytics
 import ir.trader.journal.domain.trading.TradeSetupAnalytics
@@ -47,6 +48,8 @@ fun TradingScreen(
     primarySymbol: String,
     isLoading: Boolean,
     onSaveTrade: (TradeRecord) -> Unit,
+    onSaveClosedTrade: suspend (TradeRecord, Long) -> Unit = { trade, _ -> onSaveTrade(trade) },
+    onLoadTradeEditHistory: suspend (String) -> List<TradeEditHistory> = { emptyList() },
     onDeleteTrade: (String) -> Unit,
     pendingNotifications: List<Mt5PendingNotification> = emptyList(),
     recentReviewedNotifications: List<Mt5PendingNotification> = emptyList(),
@@ -74,6 +77,10 @@ fun TradingScreen(
     onSaveReview: suspend (TradeRecord) -> Unit = { onSaveTrade(it) },
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
+    var editHistoryTarget by remember { mutableStateOf<TradeRecord?>(null) }
+    var editHistory by remember { mutableStateOf<List<TradeEditHistory>>(emptyList()) }
+    var editHistoryLoading by remember { mutableStateOf(false) }
+    var editHistoryError by remember { mutableStateOf<String?>(null) }
     var reviewTarget by remember { mutableStateOf<TradeRecord?>(null) }
     var showEditor by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<TradeRecord?>(null) }
@@ -99,6 +106,23 @@ fun TradingScreen(
     var pickerInitialDate by remember { mutableStateOf(LocalDate.now()) }
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
+    fun loadEditHistory(trade: TradeRecord) {
+        editHistoryTarget = trade
+        editHistory = emptyList()
+        editHistoryError = null
+        editHistoryLoading = true
+        coroutineScope.launch {
+            try {
+                editHistory = onLoadTradeEditHistory(trade.id)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                editHistoryError = context.getString(R.string.v2_trade_edit_history_error)
+            } finally {
+                editHistoryLoading = false
+            }
+        }
+    }
     val activeSetups = setups.filterNot { it.isArchived }
     val setupSummaries = TradeSetupAnalytics.summarize(trades, setups)
     val closed = trades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
@@ -220,6 +244,9 @@ fun TradingScreen(
             onReview = { reviewTarget = it },
             onEdit = { editing = it; showEditor = true },
             onDelete = { deleteTarget = it },
+            localeTag = localeTag,
+            timezoneId = timezoneId,
+            onViewEditHistory = ::loadEditHistory,
         )
     }
     TradeFilterDialogHost(
@@ -325,6 +352,9 @@ fun TradingScreen(
             onSaveTrade(it)
             showEditor = false
         },
+        onSaveClosedTrade = { trade, expectedUpdatedAt ->
+            onSaveClosedTrade(trade, expectedUpdatedAt)
+        },
         onDismissSetupEditor = { setupEditorVisible = false },
         onSaveSetup = {
             onSaveSetup(it)
@@ -342,6 +372,22 @@ fun TradingScreen(
             deleteTarget = null
         },
     )
+    editHistoryTarget?.let { trade ->
+        TradeEditHistoryDialog(
+            trade = trade,
+            history = editHistory,
+            isLoading = editHistoryLoading,
+            error = editHistoryError,
+            timezoneId = timezoneId,
+            localeTag = localeTag,
+            onRetry = { loadEditHistory(trade) },
+            onDismiss = {
+                editHistoryTarget = null
+                editHistory = emptyList()
+                editHistoryError = null
+            },
+        )
+    }
     reviewTarget?.let { trade ->
         TradeReviewSheet(
             trade = trade,
