@@ -1,22 +1,26 @@
 package ir.trader.journal.ui.navigation
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.ui.graphics.vector.ImageVector
+
 enum class AppDestination(
     val route: String,
     val label: String,
-    val glyph: String,
+    val icon: ImageVector,
 ) {
-    ONBOARDING("onboarding", "راه‌اندازی", "◈"),
-    WELCOME_TOUR("welcome-tour", "راهنما", "ⓘ"),
-    TODAY("today", "امروز", "⌂"),
-    PLANNER("planner", "برنامه", "▦"),
-    CHECKLIST("checklist", "چک‌لیست", "✓"),
-    LIFE("life", "سلامت", "♡"),
-    FITNESS("fitness", "ورزش و تمرکز", "◉"),
-    PERSONAL("personal", "امور شخصی", "▣"),
-    TRADING("trading", "ترید", "↗"),
-    REPORTS("reports", "گزارش", "▤"),
-    SETTINGS("settings", "تنظیمات", "⚙"),
-    BACKUP("backup", "پشتیبان‌گیری", "⬡");
+    ONBOARDING("onboarding", "راه‌اندازی", Icons.Rounded.Tune),
+    WELCOME_TOUR("welcome-tour", "راهنما", Icons.Rounded.Info),
+    TODAY("today", "امروز", Icons.Rounded.Home),
+    PLANNER("planner", "برنامه", Icons.Rounded.CalendarMonth),
+    CHECKLIST("checklist", "چک‌لیست", Icons.Rounded.Checklist),
+    LIFE("life", "سلامت", Icons.Rounded.Favorite),
+    FITNESS("fitness", "ورزش و تمرکز", Icons.Rounded.FitnessCenter),
+    PERSONAL("personal", "امور شخصی", Icons.Rounded.Person),
+    TRADING("trading", "ترید", Icons.Rounded.ShowChart),
+    REPORTS("reports", "گزارش", Icons.Rounded.Assessment),
+    SETTINGS("settings", "تنظیمات", Icons.Rounded.Settings),
+    BACKUP("backup", "پشتیبان‌گیری", Icons.Rounded.Backup);
 
     fun isAvailable(enabledModules: Set<String>): Boolean = when (this) {
         ONBOARDING, WELCOME_TOUR, TODAY, SETTINGS, BACKUP -> true
