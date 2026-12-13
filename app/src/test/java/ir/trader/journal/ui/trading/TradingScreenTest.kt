@@ -611,7 +611,7 @@ class TradingScreenTest {
                     onSaveTrade = {},
                     onDeleteTrade = {},
                     recentReviewedNotifications = listOf(autoApplied, undone),
-                    onUndoAutoApply = undoRequests::add,
+                    onUndoAutoApply = { undoRequests += it },
                 )
             }
         }
