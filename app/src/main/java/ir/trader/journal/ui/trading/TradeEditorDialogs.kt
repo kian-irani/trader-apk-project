@@ -56,7 +56,7 @@ internal fun TradeEditorDialog(
     var volume by remember(initial) { mutableStateOf(initial?.volume?.toString().orEmpty()) }
     var pnl by remember(initial) { mutableStateOf(initial?.profitLoss?.toString().orEmpty()) }
     var accountAlias by remember(initial) { mutableStateOf(initial?.accountAlias.orEmpty()) }
-    var selectedAccountId by remember(initial, accounts) { mutableStateOf(initial?.accountId?.takeIf { id -> accounts.any { it.id == id } }) }
+    var selectedAccountId by remember(initial) { mutableStateOf(initial?.accountId) }
     val selectedAccount = accounts.firstOrNull { it.id == selectedAccountId }
     var profitCurrencyCode by remember(initial) { mutableStateOf(initial?.profitCurrencyCode.orEmpty()) }
     val decoded = remember(initial) { TradeNotesCodec.decode(initial?.notes) }
@@ -275,7 +275,7 @@ internal fun TradeEditorDialog(
                         closedAtEpochMillis = if (ex == null) null else maxOf(initial?.closedAtEpochMillis ?: System.currentTimeMillis(), opened),
                         profitLoss = result, notes = encodedNotes,
                         accountAlias = normalizedAlias, profitCurrencyCode = normalizedCurrency,
-                        accountId = selectedAccount?.id,
+                        accountId = selectedAccountId,
                         mt5AccountTicket = initial?.mt5AccountTicket,
                         setupId = selectedSetupId,
                         setupRuleTitles = selectedSetup?.rules?.associate { it.id to it.title }.orEmpty(),
