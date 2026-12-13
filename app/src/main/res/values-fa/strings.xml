@@ -342,4 +342,6 @@
     <string name="v2_trade_edit_history_exit">خروج: %1$s</string>
     <string name="v2_trade_edit_history_pnl">سود/زیان: %1$s</string>
     <string name="v2_trade_edit_history_empty_value">ثبت نشده</string>
+    <string name="v2_trade_history_retry">تلاش دوباره</string>
+    <string name="v2_trade_history_close">بستن</string>
 </resources>
