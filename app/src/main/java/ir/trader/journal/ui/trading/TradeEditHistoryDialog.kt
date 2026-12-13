@@ -58,7 +58,7 @@ internal fun TradeEditHistoryDialog(
                             modifier = Modifier.testTag("trade_edit_history_error"),
                         )
                         TextButton(onClick = onRetry, modifier = Modifier.testTag("trade_edit_history_retry")) {
-                            Text(stringResource(R.string.retry))
+                            Text(stringResource(R.string.v2_trade_history_retry))
                         }
                     }
                     history.isEmpty() -> Text(
@@ -104,7 +104,7 @@ internal fun TradeEditHistoryDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.testTag("trade_edit_history_close")) {
-                Text(stringResource(R.string.close))
+                Text(stringResource(R.string.v2_trade_history_close))
             }
         },
     )
@@ -117,7 +117,7 @@ private fun SnapshotBlock(
     emptyValue: String,
 ) {
     val currency = trade.profitCurrencyCode ?: stringResource(R.string.report_currency_unknown)
-    Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xxs)) {
+    Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
         Text(title, style = MaterialTheme.typography.labelLarge)
         Text(stringResource(R.string.v2_trade_edit_history_entry, formatTradePrice(trade.entryPrice)))
         Text(stringResource(R.string.v2_trade_edit_history_stop, trade.stopLoss?.let(::formatTradePrice) ?: emptyValue))
