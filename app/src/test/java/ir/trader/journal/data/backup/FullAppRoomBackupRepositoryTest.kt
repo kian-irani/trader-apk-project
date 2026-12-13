@@ -16,6 +16,7 @@ import ir.trader.journal.data.local.PlannerTaskEntity
 import ir.trader.journal.data.local.PlannerTemplateEntity
 import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
+import ir.trader.journal.data.local.TradeEditHistoryEntity
 import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.TradingPeriodGoalEntity
 import ir.trader.journal.data.local.TraderDatabase
@@ -35,7 +36,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class FullAppRoomBackupRepositoryTest {
     @Test
-    fun exportsAndAtomicallyRestoresAllNineteenPortableRoomTables() = runBlocking {
+    fun exportsAndAtomicallyRestoresAllTwentyPortableRoomTables() = runBlocking {
         val database = newDatabase()
         try {
             seedAllTables(database)
@@ -61,6 +62,7 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals(1, snapshot.tradeSetups.size)
             assertEquals(1, snapshot.tradingPeriodGoals.size)
             assertEquals(1, snapshot.mt5TradeIdentities.size)
+            assertEquals(1, snapshot.tradeEditHistory.size)
 
             database.plannerTaskDao().upsertTask(
                 PlannerTaskEntity("extra-task", "Extra", null, "general", null, null, null, 1, 0, true, 3L, 3L),
@@ -80,6 +82,9 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals("setup-1", restoredTrade.setupId)
             assertEquals(mapOf("rule-1" to "Retest"), restoredTrade.setupRuleTitlesJson?.let { org.json.JSONObject(it).let { json -> mapOf("rule-1" to json.getString("rule-1")) } })
             assertEquals(true, restoredTrade.planAdherence)
+            assertEquals(1_990.0, restoredTrade.initialStopLoss!!, 0.0)
+            assertEquals(1, database.tradeEditHistoryDao().getForTrade("trade-1").size)
+            assertEquals(1, database.tradeEditHistoryDao().getForTrade("trade-1").single().revision)
             val restoredGoal = database.tradingPeriodGoalDao().observeAll().first().single()
             assertEquals("goal-weekly-r", restoredGoal.id)
             assertEquals("REALIZED_R", restoredGoal.metricType)
@@ -184,7 +189,7 @@ class FullAppRoomBackupRepositoryTest {
         database.tradeRecordDao().upsert(
             TradeRecordEntity(
                 "trade-1", "XAUUSD", "BUY", 2_000.0, 1_990.0, 2_020.0, null, 0.1,
-                100_000L, null, null, null, 1L, 2L, "Monta Primary", "USD", "123456",
+                100_000L, 200_000L, 10.0, null, 1L, 2L, "Monta Primary", "USD", "123456",
                 setupId = "setup-1",
                 setupRuleTitlesJson = "{\"rule-1\":\"Retest\"}",
                 setupChecklistJson = "{\"rule-1\":true}",
@@ -192,6 +197,17 @@ class FullAppRoomBackupRepositoryTest {
                 emotionAfter = 4,
                 mistakeTagsJson = "[\"FOMO\"]",
                 planAdherence = true,
+                initialStopLoss = 1_990.0,
+            ),
+        )
+        database.tradeEditHistoryDao().insert(
+            TradeEditHistoryEntity(
+                id = "history-1",
+                tradeId = "trade-1",
+                revision = 1,
+                editedAtEpochMillis = 150_000L,
+                reason = "corrected exit",
+                changesJson = "[{\\\"f\\\":\\\"EXIT_PRICE\\\",\\\"b\\\":\\\"2005\\\",\\\"a\\\":\\\"2010\\\",\\\"d\\\":false}]",
             ),
         )
         database.mt5TradeIdentityDao().insert(

@@ -64,6 +64,7 @@ class RoomMigrationFixtureTest {
                 TraderDatabase.MIGRATION_10_11,
                 TraderDatabase.MIGRATION_11_12,
                 TraderDatabase.MIGRATION_12_13,
+                TraderDatabase.MIGRATION_13_14,
             )
             .allowMainThreadQueries()
             .build()
@@ -106,7 +107,7 @@ class RoomMigrationFixtureTest {
                 assertTrue(cursor.moveToFirst())
                 assertTrue(cursor.isNull(0))
             }
-            assertEquals(13, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(14, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V7_SCHEMA_FIXTURE)
@@ -131,7 +132,8 @@ class RoomMigrationFixtureTest {
         legacy.close()
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V8_SCHEMA_FIXTURE)
-            .addMigrations(TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13)
+            .addMigrations(TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13,
+                TraderDatabase.MIGRATION_13_14)
             .allowMainThreadQueries()
             .build()
         try {
@@ -179,7 +181,7 @@ class RoomMigrationFixtureTest {
                 assertTrue(cursor.moveToFirst())
                 assertEquals(0, cursor.getInt(0))
             }
-            assertEquals(13, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(14, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V8_SCHEMA_FIXTURE)
@@ -214,6 +216,7 @@ class RoomMigrationFixtureTest {
                 TraderDatabase.MIGRATION_10_11,
                 TraderDatabase.MIGRATION_11_12,
                 TraderDatabase.MIGRATION_12_13,
+                TraderDatabase.MIGRATION_13_14,
             )
             .allowMainThreadQueries()
             .build()
@@ -237,7 +240,7 @@ class RoomMigrationFixtureTest {
                 assertTrue(names.contains("index_trade_attachments_tradeId"))
                 assertTrue(names.contains("index_trade_attachments_tradeId_createdAtEpochMillis"))
             }
-            assertEquals(13, migrated.query("PRAGMA user_version").use { cursor ->
+            assertEquals(14, migrated.query("PRAGMA user_version").use { cursor ->
                 cursor.moveToFirst()
                 cursor.getInt(0)
             })
@@ -268,7 +271,8 @@ class RoomMigrationFixtureTest {
             context,
             TraderDatabase::class.java,
             TEST_DATABASE_V12_SCHEMA_FIXTURE,
-        ).addMigrations(TraderDatabase.MIGRATION_12_13)
+        ).addMigrations(TraderDatabase.MIGRATION_12_13,
+                TraderDatabase.MIGRATION_13_14)
             .allowMainThreadQueries()
             .build()
         try {
@@ -322,7 +326,7 @@ class RoomMigrationFixtureTest {
             )
             assertEquals("trade-v12", migrated.mt5TradeIdentityDao().getForTrade("trade-v12").single().tradeId)
             assertEquals(
-                13,
+                14,
                 database.query("PRAGMA user_version").use { cursor ->
                     cursor.moveToFirst()
                     cursor.getInt(0)
