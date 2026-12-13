@@ -429,6 +429,40 @@ interface TradeAttachmentDao {
 }
 
 @Entity(
+    tableName = "mt5_trade_identities",
+    foreignKeys = [
+        ForeignKey(
+            entity = TradeRecordEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["tradeId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [
+        Index(value = ["tradeId"]),
+        Index(value = ["accountTicket", "ticketKind", "ticketValue"]),
+    ],
+)
+data class Mt5TradeIdentityEntity(
+    @PrimaryKey val id: String,
+    val tradeId: String,
+    val accountTicket: String,
+    val server: String?,
+    val ticketKind: String,
+    val ticketValue: String,
+    val createdAtEpochMillis: Long,
+) {
+    init {
+        require(id.isNotBlank() && tradeId.isNotBlank())
+        require(accountTicket.matches(Regex("[0-9]{1,32}")))
+        require(server == null || (server == server.trim() && server.isNotBlank() && server.length <= 128))
+        require(ticketKind in setOf("POSITION_TICKET", "ORDER_TICKET", "DEAL_TICKET"))
+        require(ticketValue.matches(Regex("[0-9]{1,32}")))
+        require(createdAtEpochMillis > 0L)
+    }
+}
+
+@Entity(
     tableName = "mt5_notification_inbox",
     indices = [
         Index(value = ["deduplicationKey"], unique = true),
@@ -453,6 +487,14 @@ data class Mt5NotificationInboxEntity(
     val postedAtEpochMillis: Long,
     val capturedAtEpochMillis: Long,
     val reviewState: String,
+    val eventDetailsJson: String? = null,
+    val autoAppliedTradeId: String? = null,
+    val autoAppliedAction: String? = null,
+    val autoAppliedBy: String? = null,
+    val autoAppliedAtEpochMillis: Long? = null,
+    val autoUndoneAtEpochMillis: Long? = null,
+    val autoBeforeJson: String? = null,
+    val autoAfterJson: String? = null,
 )
 
 @Dao
@@ -461,6 +503,12 @@ interface Mt5NotificationInboxDao {
     fun observePending(): Flow<List<Mt5NotificationInboxEntity>>
     @Query("SELECT * FROM mt5_notification_inbox WHERE id = :id AND reviewState = 'PENDING' LIMIT 1")
     suspend fun getPendingById(id: String): Mt5NotificationInboxEntity?
+
+    @Query("SELECT * FROM mt5_notification_inbox WHERE deduplicationKey = :key LIMIT 1")
+    suspend fun getByDeduplicationKey(key: String): Mt5NotificationInboxEntity?
+
+    @Query("SELECT * FROM mt5_notification_inbox WHERE id = :id LIMIT 1")
+    suspend fun getById(id: String): Mt5NotificationInboxEntity?
 
     @Query("SELECT * FROM mt5_notification_inbox ORDER BY postedAtEpochMillis DESC LIMIT :limit")
     fun observeRecent(limit: Int): Flow<List<Mt5NotificationInboxEntity>>
@@ -515,6 +563,39 @@ interface Mt5NotificationInboxDao {
     @Query(
         """
         UPDATE mt5_notification_inbox SET
+            reviewState = 'AUTO_APPLIED',
+            autoAppliedTradeId = :tradeId,
+            autoAppliedAction = :action,
+            autoAppliedBy = :matchedBy,
+            autoAppliedAtEpochMillis = :appliedAtEpochMillis,
+            autoBeforeJson = :beforeJson,
+            autoAfterJson = :afterJson
+        WHERE id = :id AND reviewState = 'PENDING'
+        """,
+    )
+    suspend fun markAutoApplied(
+        id: String,
+        tradeId: String,
+        action: String,
+        matchedBy: String,
+        appliedAtEpochMillis: Long,
+        beforeJson: String,
+        afterJson: String,
+    ): Int
+
+    @Query(
+        """
+        UPDATE mt5_notification_inbox SET
+            reviewState = 'AUTO_UNDONE',
+            autoUndoneAtEpochMillis = :undoneAtEpochMillis
+        WHERE id = :id AND reviewState = 'AUTO_APPLIED'
+        """,
+    )
+    suspend fun markAutoUndone(id: String, undoneAtEpochMillis: Long): Int
+
+    @Query(
+        """
+        UPDATE mt5_notification_inbox SET
             accountTicket = :accountTicket,
             eventKind = :eventKind,
             referenceTicket = :referenceTicket,
@@ -549,7 +630,7 @@ interface Mt5NotificationInboxDao {
 
     @Query("DELETE FROM mt5_notification_inbox WHERE id = :id AND reviewState = 'PENDING'")
     suspend fun deletePending(id: String): Int
-    @Query("DELETE FROM mt5_notification_inbox WHERE reviewState = 'REVIEWED'")
+    @Query("DELETE FROM mt5_notification_inbox WHERE reviewState IN ('REVIEWED', 'AUTO_UNDONE')")
     suspend fun clearReviewed()
     @Query("DELETE FROM mt5_notification_inbox")
     suspend fun clearAll()
@@ -561,7 +642,7 @@ interface Mt5NotificationInboxDao {
         PlannerTaskEntity::class, PlannerTemplateEntity::class, DailyTaskStatusEntity::class, SleepRecordEntity::class, HabitEntity::class,
         HabitLogEntity::class, TradeRecordEntity::class, TradeAttachmentEntity::class, TradeSetupEntity::class, TradingPeriodGoalEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
         ExerciseSetEntity::class, HydrationEntryEntity::class, NutritionEntryEntity::class, FocusSessionEntity::class,
-        CalendarEventEntity::class, FinanceTransactionEntity::class, Mt5NotificationInboxEntity::class,
+        CalendarEventEntity::class, FinanceTransactionEntity::class, Mt5TradeIdentityEntity::class, Mt5NotificationInboxEntity::class,
     ],
     version = TraderDatabase.SCHEMA_VERSION,
     exportSchema = true,
@@ -583,7 +664,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun financeTransactionDao(): FinanceTransactionDao
     abstract fun mt5NotificationInboxDao(): Mt5NotificationInboxDao
     companion object {
-        const val SCHEMA_VERSION = 12
+        const val SCHEMA_VERSION = 13
         const val DATABASE_NAME = "trader-journal.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -687,6 +768,22 @@ abstract class TraderDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_12_13 = object : Migration(12, 13) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("CREATE TABLE IF NOT EXISTS mt5_trade_identities (id TEXT NOT NULL, tradeId TEXT NOT NULL, accountTicket TEXT NOT NULL, server TEXT, ticketKind TEXT NOT NULL, ticketValue TEXT NOT NULL, createdAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id), FOREIGN KEY(tradeId) REFERENCES trade_records(id) ON UPDATE NO ACTION ON DELETE CASCADE)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_mt5_trade_identities_tradeId ON mt5_trade_identities(tradeId)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_mt5_trade_identities_accountTicket_ticketKind_ticketValue ON mt5_trade_identities(accountTicket, ticketKind, ticketValue)")
+                database.execSQL("ALTER TABLE mt5_notification_inbox ADD COLUMN eventDetailsJson TEXT")
+                database.execSQL("ALTER TABLE mt5_notification_inbox ADD COLUMN autoAppliedTradeId TEXT")
+                database.execSQL("ALTER TABLE mt5_notification_inbox ADD COLUMN autoAppliedAction TEXT")
+                database.execSQL("ALTER TABLE mt5_notification_inbox ADD COLUMN autoAppliedBy TEXT")
+                database.execSQL("ALTER TABLE mt5_notification_inbox ADD COLUMN autoAppliedAtEpochMillis INTEGER")
+                database.execSQL("ALTER TABLE mt5_notification_inbox ADD COLUMN autoUndoneAtEpochMillis INTEGER")
+                database.execSQL("ALTER TABLE mt5_notification_inbox ADD COLUMN autoBeforeJson TEXT")
+                database.execSQL("ALTER TABLE mt5_notification_inbox ADD COLUMN autoAfterJson TEXT")
+            }
+        }
+
         val MIGRATION_8_9 = object : Migration(8, 9) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL("ALTER TABLE planner_tasks ADD COLUMN generatedFromTemplateId TEXT")
@@ -703,6 +800,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12).build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13).build().also { instance = it }
     }
 }
