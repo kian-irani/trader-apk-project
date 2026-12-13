@@ -97,7 +97,7 @@ object TradeAnalytics {
 
     fun summarize(trades: List<TradeRecord>): TradeAnalyticsSummary {
         require(trades.map(::accountCurrencyKey).distinct().size <= 1) {
-            "Trade analytics must be scoped to one account alias and P/L currency"
+            "Trade analytics must be scoped to one stable account identity and P/L currency"
         }
         val unsafeUnknownMoney = trades.count { trade ->
             trade.profitLoss != null &&
