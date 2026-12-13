@@ -5,6 +5,7 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import ir.trader.journal.data.local.DatabaseFactory
 import ir.trader.journal.data.repository.Mt5NotificationInboxRepository
+import ir.trader.journal.data.repository.Mt5NotificationImportRepository
 import ir.trader.journal.data.settings.AppSettingsRepository
 import ir.trader.journal.data.settings.Mt5CaptureStatusRepository
 import ir.trader.journal.domain.trading.Mt5CaptureWarning
@@ -34,15 +35,16 @@ class Mt5NotificationListenerService : NotificationListenerService() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private lateinit var settings: AppSettingsRepository
     private lateinit var inbox: Mt5NotificationInboxRepository
+    private lateinit var importRepository: Mt5NotificationImportRepository
     private lateinit var captureStatus: Mt5CaptureStatusRepository
     private lateinit var captureCoordinator: Mt5NotificationCaptureCoordinator
 
     override fun onCreate() {
         super.onCreate()
         settings = AppSettingsRepository(applicationContext)
-        inbox = Mt5NotificationInboxRepository(
-            DatabaseFactory.get(applicationContext).mt5NotificationInboxDao(),
-        )
+        val database = DatabaseFactory.get(applicationContext)
+        inbox = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
+        importRepository = Mt5NotificationImportRepository(database)
         captureStatus = Mt5CaptureStatusRepository(applicationContext)
         captureCoordinator = Mt5NotificationCaptureCoordinator(
             isAndroidListenerEnabled = {
@@ -52,7 +54,16 @@ class Mt5NotificationListenerService : NotificationListenerService() {
                 settings.settings.first().autoJournalEnabled
             },
             persistParsedEvent = { deduplicationKey, event, capturedAtEpochMillis ->
-                inbox.capture(deduplicationKey, event, capturedAtEpochMillis)
+                val outcome = inbox.capture(deduplicationKey, event, capturedAtEpochMillis)
+                if (outcome == Mt5NotificationCaptureOutcome.CAPTURED &&
+                    NotificationListenerAccess.isEnabled(applicationContext) &&
+                    settings.settings.first().autoJournalEnabled
+                ) {
+                    // The coordinator already checked both gates before reading/parsing text.
+                    // Re-check them immediately before the transactional automatic journal write.
+                    importRepository.autoApplyByDeduplicationKey(deduplicationKey)
+                }
+                outcome
             },
         )
     }
