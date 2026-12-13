@@ -2,6 +2,11 @@ name: Record Room schema snapshots
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - 'feat/account-instrument-metadata-sizing-*'
+    paths:
+      - 'app/src/main/java/ir/trader/journal/data/local/RoomStorage.kt'
 
 permissions:
   contents: write
