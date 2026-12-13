@@ -3,24 +3,26 @@ package ir.trader.journal.ui.navigation
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.annotation.StringRes
+import ir.trader.journal.R
 
 enum class AppDestination(
     val route: String,
-    val label: String,
+    @StringRes val labelRes: Int,
     val icon: ImageVector,
 ) {
-    ONBOARDING("onboarding", "راه‌اندازی", Icons.Rounded.Tune),
-    WELCOME_TOUR("welcome-tour", "راهنما", Icons.Rounded.Info),
-    TODAY("today", "امروز", Icons.Rounded.Home),
-    PLANNER("planner", "برنامه", Icons.Rounded.CalendarMonth),
-    CHECKLIST("checklist", "چک‌لیست", Icons.Rounded.Checklist),
-    LIFE("life", "سلامت", Icons.Rounded.Favorite),
-    FITNESS("fitness", "ورزش و تمرکز", Icons.Rounded.FitnessCenter),
-    PERSONAL("personal", "امور شخصی", Icons.Rounded.Person),
-    TRADING("trading", "ترید", Icons.Rounded.ShowChart),
-    REPORTS("reports", "گزارش", Icons.Rounded.Assessment),
-    SETTINGS("settings", "تنظیمات", Icons.Rounded.Settings),
-    BACKUP("backup", "پشتیبان‌گیری", Icons.Rounded.Backup);
+    ONBOARDING("onboarding", R.string.nav_onboarding, Icons.Rounded.Tune),
+    WELCOME_TOUR("welcome-tour", R.string.nav_welcome_tour, Icons.Rounded.Info),
+    TODAY("today", R.string.nav_today, Icons.Rounded.Home),
+    PLANNER("planner", R.string.nav_planner, Icons.Rounded.CalendarMonth),
+    CHECKLIST("checklist", R.string.nav_checklist, Icons.Rounded.Checklist),
+    LIFE("life", R.string.nav_life, Icons.Rounded.Favorite),
+    FITNESS("fitness", R.string.nav_fitness, Icons.Rounded.FitnessCenter),
+    PERSONAL("personal", R.string.nav_personal, Icons.Rounded.Person),
+    TRADING("trading", R.string.nav_trading, Icons.Rounded.ShowChart),
+    REPORTS("reports", R.string.nav_reports, Icons.Rounded.Assessment),
+    SETTINGS("settings", R.string.nav_settings, Icons.Rounded.Settings),
+    BACKUP("backup", R.string.nav_backup, Icons.Rounded.Backup);
 
     fun isAvailable(enabledModules: Set<String>): Boolean = when (this) {
         ONBOARDING, WELCOME_TOUR, TODAY, SETTINGS, BACKUP -> true
