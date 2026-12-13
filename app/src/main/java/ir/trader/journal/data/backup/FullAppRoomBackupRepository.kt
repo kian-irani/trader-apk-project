@@ -181,12 +181,27 @@ class FullAppRoomBackupRepository(
                 row.beforeJson.isNotBlank() &&
                 row.afterJson.isNotBlank()
         }) { "Trade edit history references a missing or invalid trade" }
+        snapshot.tradeEditHistory.forEach { row ->
+            val before = TradeRecordAuditCodec.decode(row.beforeJson)
+            val after = TradeRecordAuditCodec.decode(row.afterJson)
+            require(before.id == row.tradeId && after.id == row.tradeId) {
+                "Trade edit history snapshot identity does not match its owner"
+            }
+            require(
+                (before.closedAtEpochMillis != null || before.exitPrice != null) &&
+                    (after.closedAtEpochMillis != null || after.exitPrice != null),
+            ) { "Trade edit history snapshots must describe a closed trade" }
+            require(after.updatedAtEpochMillis > before.updatedAtEpochMillis &&
+                after.updatedAtEpochMillis >= row.editedAtEpochMillis) {
+                "Trade edit history timestamps must be strictly increasing"
+            }
+        }
         require(snapshot.tradeEditHistory.map { it.tradeId to it.revision }.distinct().size == snapshot.tradeEditHistory.size) {
             "Duplicate trade edit history revisions"
         }
         snapshot.tradeEditHistory.groupBy { it.tradeId }.values.forEach { rows ->
             val ordered = rows.sortedBy { it.revision }
-            require(ordered.zipWithNext().all { (left, right) ->
+            require(ordered.first().revision == 1L && ordered.zipWithNext().all { (left, right) ->
                 right.revision == left.revision + 1L && right.editedAtEpochMillis >= left.editedAtEpochMillis
             }) { "Trade edit history revisions are not contiguous and chronological" }
         }
