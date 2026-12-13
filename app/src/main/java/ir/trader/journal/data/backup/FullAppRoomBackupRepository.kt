@@ -16,6 +16,7 @@ import ir.trader.journal.data.local.PlannerTaskEntity
 import ir.trader.journal.data.local.PlannerTemplateEntity
 import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
+import ir.trader.journal.data.local.TradeEditHistoryEntity
 import ir.trader.journal.data.repository.TradeAttachmentStorage
 import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.TradingPeriodGoalEntity
@@ -27,7 +28,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 /**
- * Complete in-memory logical snapshot of the 19 portable Room tables.
+ * Complete in-memory logical snapshot of the 20 portable Room tables.
  * Trade photo metadata and files are device-local and deliberately excluded from this snapshot.
  */
 data class FullAppRoomSnapshot(
@@ -51,6 +52,7 @@ data class FullAppRoomSnapshot(
     val tradeSetups: List<TradeSetupEntity> = emptyList(),
     val tradingPeriodGoals: List<TradingPeriodGoalEntity> = emptyList(),
     val mt5TradeIdentities: List<Mt5TradeIdentityEntity> = emptyList(),
+    val tradeEditHistory: List<TradeEditHistoryEntity> = emptyList(),
 )
 
 class FullAppRoomBackupRepository(
@@ -83,6 +85,7 @@ class FullAppRoomBackupRepository(
                 tradeSetups = database.tradeSetupDao().observeAll().first(),
                 tradingPeriodGoals = database.tradingPeriodGoalDao().observeAll().first(),
                 mt5TradeIdentities = database.mt5TradeIdentityDao().getAll(),
+                tradeEditHistory = database.tradeEditHistoryDao().getAll(),
             ).also(::validateSnapshot)
         }
 
@@ -98,6 +101,7 @@ class FullAppRoomBackupRepository(
             val workout = database.workoutDao()
             val inbox = database.mt5NotificationInboxDao()
             val mt5Identities = database.mt5TradeIdentityDao()
+            val tradeEditHistory = database.tradeEditHistoryDao()
             val templates = database.plannerTemplateDao()
             val tradeSetups = database.tradeSetupDao()
             val tradingGoals = database.tradingPeriodGoalDao()
@@ -108,6 +112,7 @@ class FullAppRoomBackupRepository(
             tradeSetups.clearAll()
             tradingGoals.clearAll()
             mt5Identities.clearAll()
+            tradeEditHistory.clearAll()
             database.financeTransactionDao().clearAll()
             database.calendarEventDao().clearAll()
             database.focusSessionDao().clearAll()
@@ -130,6 +135,7 @@ class FullAppRoomBackupRepository(
             snapshot.habits.forEach { habits.upsertHabit(it) }
             snapshot.habitLogs.forEach { habits.upsertLog(it) }
             snapshot.tradeRecords.forEach { database.tradeRecordDao().upsert(it) }
+            if (snapshot.tradeEditHistory.isNotEmpty()) tradeEditHistory.insertAll(snapshot.tradeEditHistory)
             mt5Identities.insertAll(snapshot.mt5TradeIdentities)
             snapshot.workoutPlans.forEach { workout.upsertPlan(it) }
             snapshot.workoutSessions.forEach { workout.upsertSession(it) }
@@ -169,6 +175,16 @@ class FullAppRoomBackupRepository(
         unique("sleep records", snapshot.sleepRecords.map { it.id })
         unique("habits", snapshot.habits.map { it.id })
         unique("trade records", snapshot.tradeRecords.map { it.id })
+        unique("trade edit history", snapshot.tradeEditHistory.map { it.id })
+        val tradesWithHistory = snapshot.tradeRecords.map { it.id }.toSet()
+        require(snapshot.tradeEditHistory.all { it.tradeId in tradesWithHistory }) {
+            "Trade edit history references a missing trade"
+        }
+        require(snapshot.tradeEditHistory.groupBy { it.tradeId }.values.all { rows ->
+            val ordered = rows.sortedBy { it.revision }
+            ordered.map { it.revision } == (1..ordered.size).toList() &&
+                ordered.zipWithNext().all { (before, after) -> after.editedAtEpochMillis >= before.editedAtEpochMillis }
+        }) { "Trade edit history must have contiguous revisions and non-decreasing timestamps" }
         unique("trade setups", snapshot.tradeSetups.map { it.id })
         unique("trading period goals", snapshot.tradingPeriodGoals.map { it.id })
         require(snapshot.tradingPeriodGoals.all { goal ->
