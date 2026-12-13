@@ -34,7 +34,6 @@ class FullAppBackupCodecTest {
         assertTrue(encoded.contains("\"mt5TradeIdentities\""))
         assertTrue(encoded.contains("\"tradeEditHistory\""))
         assertTrue(encoded.contains("\"initialStopLoss\":1990.0"))
-        assertTrue(encoded.contains("\"manualMarkPrice\":2005.0"))
         assertTrue(encoded.contains("\"eventDetailsJson\""))
         assertTrue(encoded.contains("\"autoAppliedTradeId\""))
         assertTrue(encoded.contains("\"reminderLogs\""))
@@ -133,7 +132,7 @@ class FullAppBackupCodecTest {
 
     @Test
     fun legacyV5ReminderWithoutGeneratedMetadataRestoresWithNullDefaults() {
-        val current = FullAppBackupCodec.encode(samplePayload())
+        val current = withoutMt5V10Fields(FullAppBackupCodec.encode(samplePayload()))
         val legacy = current
             .replace("\"schemaVersion\":11", "\"schemaVersion\":5")
             .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
@@ -170,7 +169,7 @@ class FullAppBackupCodecTest {
 
     @Test
     fun legacyV4WithoutPlannerTemplatesOrGeneratedTaskMetadataRestoresAsManualTasks() {
-        val current = FullAppBackupCodec.encode(samplePayload())
+        val current = withoutMt5V10Fields(FullAppBackupCodec.encode(samplePayload()))
         val legacy = current
              .replace("\"schemaVersion\":11", "\"schemaVersion\":4")
             .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
@@ -237,7 +236,9 @@ class FullAppBackupCodecTest {
             manualMarkAtEpochMillis = 107L,
         )
         val openPayload = payload.copy(room = payload.room.copy(tradeRecords = listOf(openTrade)))
-        val decoded = FullAppBackupCodec.decode(FullAppBackupCodec.encode(openPayload))
+        val encoded = FullAppBackupCodec.encode(openPayload)
+        assertTrue(encoded.contains("\"manualMarkPrice\":2005.0"))
+        val decoded = FullAppBackupCodec.decode(encoded)
         val restored = decoded.room.tradeRecords.single()
         assertEquals(1_990.0, restored.initialStopLoss!!, 0.0)
         assertEquals(2_005.0, restored.manualMarkPrice!!, 0.0)
