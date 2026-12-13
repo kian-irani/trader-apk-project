@@ -1,35 +1,40 @@
 # وضعیت جاری پروژه
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
-Room schema v14 (KSP snapshot pending) · full-app backup codec v11.
-CI: PRE-0 snapshot v13 و App Lock foundation هر دو روی exact head در Fast Gate سبز شده‌اند. TRADE-EDIT Slice A روی main است؛ B1 persistence/backup در حال آماده‌سازی است و هنوز snapshot v14 یا CI سبز exact-head ندارد.
+Main: dcf1c92c18d9fe7a433f64b51b61276667a14357 at checkpoint start; Room schema v14 · full-app backup codec v11.
+CI: PR #412 Trade Edit B1 passed Android Debug + Room schema on exact head a5ed84c; PR #415 vector navigation icons passed exact-head gate and merged as dcf1c92c.
+Docs: Showcase diagram PR #413 merged; old status-only PR #414 is stale and superseded.
 
-## Milestone states — canonical docs-sync table
-| شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
+## Milestone states
+| شناسه | وضعیت | خروجی باقی‌مانده |
 |---|---|---|
-| UX-00…UX-07 | Partial | foundation v2، Today، Trading/Reports، مرور معامله، Settings/ریسک و Welcome/Modules ادغام شده‌اند؛ Trade Edit domain کامل است و persistence/UI باقی است. |
-| NATIVE-10 | Partial | parser، structured inbox، exact account+ticket close، audit و Undo یکپارچه شده‌اند؛ Device QA و lifecycle واقعی باز است. |
-| NATIVE-10.9 | Implemented | صلاحیت انتخاب معامله برای ثبت خروج در domain guard شده است. |
-| NATIVE-11 | Implemented | backup/restore خودکار پیاده شده؛ پذیرش فیزیکی SAF باز است. |
-| NATIVE-12 | Partial | صحت محاسبات و UX گزارش‌ها نیازمند ادامه بازبینی است. |
-| NATIVE-13 | Partial | audit امنیت، دسترس‌پذیری کامل و Device QA بازند. |
-| NATIVE-13.1 | Implemented | regressionهای semantics اجزای مشترک وجود دارند؛ TalkBack واقعی باز است. |
-| NATIVE-14 | Partial | Legacy خارج APK و آرشیو شده؛ smoke روی دستگاه باز است. |
-| NATIVE-15 | Blocked | RC تا عبور همه Gateهای کیفیت و Device QA آماده نیست. |
-| P1-B | Implemented | migrationهای قبلی و decode fixture واقعی v1 در Fast Gate تأیید شده‌اند. |
-| GOALS-ALERTS | Implemented | هدف‌های هفتگی/ماهانه، تفکیک ارز، ثبت صدای هشدار، migration و backup codec سازگار؛ تست مرز دوره و داده ناموجود. |
-| TRADE-SHOT | Implemented | Photo Picker، JPEG خصوصی حداکثر ۱۶۰۰px، سقف ۲۰ مورد، خروج از backup، پاک‌سازی فایل یتیم و تست lifecycle/migration. |
+| TRADE-EDIT A/B1 | Implemented | Domain Slice A + Room v14 / backup v11; migration and history tests merged. |
+| TRADE-EDIT B2/C | Ready | Transactional repository, MT5 baseline preservation, Compose fa/en editor/history/manual mark. |
+| NATIVE-10 / MT5 | Partial | Parser/inbox/exact matching/audit/Undo integrated; real notification lifecycle QA remains. |
+| UX-00…UX-07 | Partial | Shared UI foundation exists; resource migration, adaptive layouts, motion, accessibility and Today/Trading visual redesign remain. |
+| O4 | Ready | No window size classes, adaptive rail or foldable layouts yet. |
+| NATIVE-13.1 | Partial | Shared semantics regressions exist; coverage and device TalkBack remain. |
+| NATIVE-15 / RC | Blocked | Requires completed MT5 + UI/UX, full CI, owner device QA and production signing. |
+| REPO-SHOWCASE | Implemented | Bilingual README/artwork flow and deterministic daily-planner diagram merged. |
 
-## Blocked
-- TRADE-EDIT: Slice A ادغام شده است؛ B1 شامل Room 13→14، history append-only و backup v11 هنوز KSP snapshot v14 و Fast Gate exact-head لازم دارد؛ B2 repository/MT5 و Slice C UI fa/en بازند.
-- NATIVE-15 / RC تا تکمیل Fast Gate، Heavy release gate و Device QA مسدود می‌ماند.
+## Verified changes on main
+- Navigation uses Material vector ImageVector icons instead of text glyphs; PR #415 exact-head Android Debug + Room schema succeeded.
+- Trade Edit B1: Room 13→14, schema v14, backup codec v11; PR #412 exact-head Android Debug + Room schema succeeded.
+- Navigation destination labels/header and entry labels are being moved to paired English/Persian resources in the current localization PR; incremental scanner/tests are wired into native quality validation.
+- docs/SCREENSHOTS.md confirms only two genuine Compose Roborazzi renders; these are not emulator or physical-device captures.
+
+## Open work / blockers
+- UI-I18N: only navigation files have been migrated in the current slice; all remaining UI Kotlin literals still need extraction. Full-tree scanner must eventually pass with no scope restriction.
+- O4, motion and accessibility: existing reduced-motion helper and shared semantics cover only part of UI; tablet/foldable and full TalkBack coverage are not implemented.
+- UI files remain large: WellnessScreens.kt ~700 lines, LifeScreens.kt ~570 lines, AppNavigation.kt ~630 lines before route extraction.
+- Screenshot PNG/preview provenance still needs a file-by-file audit; do not call mockups device captures.
+- MT5/Trade Edit B2/C and physical notification lifecycle remain open; old PR #404 targets a stale Room baseline and needs a fresh branch if resumed.
 
 ## Needs-User
-- Galaxy A53: MT5 grant/revoke/restart، Health Connect، SAF، alarms/Doze/reboot، RTL/TalkBack/font scale و install/upgrade.
-- Main ruleset/security settings، required-check configuration، Release edits، production signing و Play Store.
-- اجرای branch archive/delete، حذف refs، milestone administration و Dependabot approvals.
+- Galaxy A53: MT5 permission/lifecycle and real broker notification checks; TalkBack, font scale, RTL, Health Connect, SAF, alarms/Doze/reboot and install/upgrade.
+- Release-only settings, signing keystore/credentials and store publishing; never claim release readiness before these owner actions.
 
-## اقدام بعدی
-1. تولید snapshot v14 با KSP و عبور B1 از Android Debug + Room schema روی exact head.
-2. سپس B2 repository/MT5 و Slice C fa/en در PRهای جدا.
-3. بعد REPO-SHOWCASE، M3-M4، N1-N3 و گروه‌های O طبق PLAN؛ Heavy و Device QA جدا گزارش شوند.
+## Next
+1. Finish the navigation localization PR and verify its exact-head gate.
+2. Continue all remaining UI resource extraction with scanner scope expanded file-by-file.
+3. Implement O4, motion/accessibility, screen refactors and Today/Trading redesign; then Trade Edit B2/C and MT5 acceptance.
