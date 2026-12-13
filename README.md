@@ -93,8 +93,10 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | NATIVE-13.1 | Shared component accessibility regression | Implemented; semantics and large-font regressions are covered; device QA remains |
 | NATIVE-14 | Native parity and legacy retirement | Legacy source, asset mirror and all 10 regression suites are archived outside APK; physical-device smoke remains |
 | NATIVE-15 | Native Release Candidate and Preview | Blocked until all quality and device gates pass |
+| TRADE-EDIT | Closed-trade editing, append-only revisions and offline manual floating R | Blocked; the new domain, persistence, backup and UI slices are not integrated yet |
+| M3-M4 | User-entered account/instrument metadata and offline position sizing | Planned; depends on TRADE-EDIT and complete, confirmed metadata |
 
-**Important trading boundary:** monetary position sizing remains disabled until the user supplies valid account and instrument contract metadata. The MT5 integration is intended to read supported notifications only. The app must never request broker passwords or place, modify or close orders.
+**Important trading boundary:** position sizing remains unavailable until user-created account and instrument profiles are complete and explicitly confirmed. No broker balance, contract value, price, FX conversion or lot size is inferred. MT5 is read-only; the app must never request broker passwords or place, modify or close orders.
 
 ## Product principles
 
@@ -129,6 +131,8 @@ The app is offline-first. Do not add network access, cloud sync, analytics colle
 5. Review records and improve the next plan.
 
 <picture><img src="assets/diagram-how-it-works.svg" alt="Workflow from configure and plan through action, recording, review and improvement" width="100%"></picture>
+
+<picture><img src="assets/diagram-routine-planner.svg" alt="Routine planner flow from choosing a template to scheduling and reviewing daily activities" width="100%"></picture>
 
 ```mermaid
 flowchart LR
