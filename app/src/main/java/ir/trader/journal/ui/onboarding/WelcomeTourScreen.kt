@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
 import ir.trader.journal.ui.components.v2.TraderHeroCard
+import ir.trader.journal.ui.components.v2.traderEnter
 import ir.trader.journal.ui.theme.TraderSpacing
 
 @Composable
@@ -51,7 +52,7 @@ fun WelcomeTourScreen(
             R.string.welcome_tour_privacy to R.string.welcome_tour_privacy_detail,
         ).forEachIndexed { index, (title, detail) ->
             Card(
-                modifier = Modifier.fillMaxWidth().testTag("welcome_tour_feature_$index"),
+                modifier = Modifier.fillMaxWidth().testTag("welcome_tour_feature_$index").traderEnter(index),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(
