@@ -27,3 +27,6 @@ Current implementation state belongs in [STATUS.md](STATUS.md), task progress in
 
 ## DEC-2026-12-14-01 — Closed-trade edit boundaries
 - **Decision:** Closed-trade edits are append-only; symbol, direction and account identity remain immutable, P/L is never recalculated implicitly, legacy initial SL is frozen from the pre-edit SL on the first actual SL change, and floating R requires a timestamped user-entered mark.
+
+## DEC-2026-12-14-02 — Legacy initial stop baseline
+- **Decision:** Room migration 13→14 seeds initialStopLoss from the current stored stopLoss only when non-null. This is an approximate historical baseline because prior stop movement history is unavailable; never infer a missing stop.
