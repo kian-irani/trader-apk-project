@@ -4,30 +4,21 @@
 > محصول Native Android، Kotlin/Compose، Room و DataStore، فارسی‌محور و Offline-first است.
 
 
-## 1. UI-V2.6 — Welcome و Modules
-
-- Welcome با `TraderHeroCard` و اجزای مشترک بازطراحی شود؛ مسیر Back/Skip/Resume و وضعیت first-run فعلی حفظ شود.
-- فهرست Modules از `TraderChoiceChips`/اجزای مشترک و motion کوتاه استفاده کند؛ هر ماژول یک کنترل روشن/خاموش مستقل با state پایدار داشته باشد.
-- خاموش‌کردن ماژول صفحه و وابستگی‌هایش را پنهان کند، اما هیچ داده‌ای حذف یا پاک‌سازی نشود؛ navigation deep-link به ماژول غیرفعال graceful باشد.
-- onboarding از templateها و smart defaults استفاده کند تا routine/checklist بدون تایپ ساخته شود؛ هر مقدار قابل تغییر بماند و مقدار فنی ساختگی تولید نشود.
-- stateهای loading/empty/error/success، ترجمه fa/en، RTL، TalkBack، font scale 1.8 و reduced-motion تست شوند.
-- **وابستگی:** UI-V2.1 و registry/setting فعلی Modules؛ permission یا Room schema جدید نیاز نیست. **وضعیت:** In Progress.
-
-## 2. TRADE-EDIT (D5, D6) — ویرایش معامله بسته‌شده و محاسبه R شناور
+## 1. TRADE-EDIT (D5, D6) — ویرایش معامله بسته‌شده و محاسبه R شناور
 - منطق domain و تست JVM برای ویرایش معامله بسته‌شده، validation و تاریخچه append-only ویرایش اضافه کن.
 - R تحقق‌یافته پس از ویرایش از SL اولیه محاسبه شود؛ تغییرات SL جاری نباید ریسک اولیه را بازنویسی کند.
 - برای پوزیشن باز، ورود دستی قیمت لحظه‌ای اختیاری باشد و فقط floating R آفلاین را محاسبه کند؛ قیمت یا داده بازار ساخته نشود.
 - persistence تاریخچه را با جدول additive و backup/restore سازگار پیاده کن و UI fa/en با stateهای کامل ارائه بده.
-- **وابستگی:** P1-B persistence و مدل پایدار معامله. **وضعیت:** Ready.
+- **وابستگی:** P1-B persistence و مدل پایدار معامله. **وضعیت:** In Progress.
 
-## 3. TRADE-SHOT (D2) — پیوست تصویر به معامله با Photo Picker
+## 2. TRADE-SHOT (D2) — پیوست تصویر به معامله با Photo Picker
 - انتخاب تصویر فقط با Android Photo Picker انجام شود؛ CAMERA و READ_MEDIA_* اضافه نشوند.
 - تصویر در app-private storage کپی و به حداکثر ۱۶۰۰ پیکسل و JPEG تبدیل شود؛ سقف ۲۰ تصویر برای هر معامله enforce شود.
 - فایل‌ها به‌طور پیش‌فرض از backup خارج باشند و حذف/جایگزینی پیوست فایل یتیم باقی نگذارد.
 - تست‌های حد اندازه، سقف تعداد، خطای فایل/دسترسی و lifecycle ذخیره‌سازی اضافه کن؛ UI empty/error و دسترس‌پذیر باشد.
 - **وابستگی:** مدل جزئیات معامله؛ بدون نیاز به permission جدید. **وضعیت:** Ready.
 
-## 4. GOALS-ALERTS (D3, D4) — هدف‌های هفتگی/ماهانه و صدای هشدار
+## 3. GOALS-ALERTS (D3, D4) — هدف‌های هفتگی/ماهانه و صدای هشدار
 - هدف‌های هفتگی و ماهانه R، سود/زیان به تفکیک ارز، تعداد معاملات و نظم را با داده Room ذخیره کن.
 - داده ناموجود را unknown نشان بده، نه صفر؛ محاسبات بین ارزهای متفاوت جمع نشوند.
 - هدف‌ها در Today و Reports با progress و empty/loading/error state نمایش داده شوند.
@@ -35,7 +26,7 @@
 - migration، backup/restore و تست‌های مرز هفته/ماه و چندارزی اضافه شوند.
 - **وابستگی:** زیرساخت notification و مدل گزارش فعلی. **وضعیت:** Ready.
 
-## 5. MODULES-SMART (D7, D9, D10) — مدیریت کامل ماژول‌ها و جریان‌های هوشمند
+## 4. MODULES-SMART (D7, D9, D10) — مدیریت کامل ماژول‌ها و جریان‌های هوشمند
 - تمام ماژول‌ها از Settings روشن/خاموش شوند؛ خاموش‌کردن، صفحه و وابستگی‌هایش را پنهان کند اما داده را حذف نکند.
 - dependency graph برای جلوگیری از حالت ناسازگار و رفتار پیش‌فرض ماژول‌های وابسته تست شود.
 - onboarding از templateها و چند انتخاب ساده، routine، برنامه و checklist اولیه بسازد؛ امکان Back/Skip/Resume حفظ شود.
@@ -43,7 +34,7 @@
 - fa/en، RTL، TalkBack، stateهای کامل و تست process recreation ارائه شوند.
 - **وابستگی:** registry و Design System v2. **وضعیت:** Ready.
 
-## 6. MT5-AUTO (D1) — ثبت خودکار ممیزی‌پذیر و Review inbox
+## 5. MT5-AUTO (D1) — ثبت خودکار ممیزی‌پذیر و Review inbox
 - فقط تطبیق دقیق account + ticket و رویداد غیرمبهم به‌صورت خودکار روی ژورنال اعمال شود؛ هیچ order action مجاز نیست.
 - برای هر اعمال خودکار audit entry قابل مشاهده و Undo اتمیک فراهم کن.
 - رویداد ناقص/مبهم/چندکاندیدایی به Review inbox برود و پیش از تأیید کاربر ژورنال را تغییر ندهد.
@@ -51,55 +42,55 @@
 - duplicate/replay، Undo، account mismatch، ambiguity و دو consent gate تست شوند.
 - **وابستگی:** هر سه گروه P1-B persistence. **وضعیت:** Ready.
 
-## 7. REPO-SHOWCASE (D11) — معرفی دوزبانه و دارایی‌های نمایشی پروژه
+## 6. REPO-SHOWCASE (D11) — معرفی دوزبانه و دارایی‌های نمایشی پروژه
 - README فارسی/انگلیسی را با وضعیت واقعی قابلیت‌ها، نصب، مرز Offline-first و لینک‌های canonical هم‌راستا کن.
 - بنر، دیاگرام معماری/جریان داده و تصاویر نمایشی را با اسکریپت‌ها و assets خود مخزن تولید کن؛ تصویر ساختگی به‌عنوان screenshot واقعی محصول معرفی نشود.
 - خروجی‌ها در مسیرهای مشخص، قابل بازتولید و با alt text و نسخه تاریک/روشن مناسب باشند.
 - لینک‌های داخلی و اسکریپت render/export در تست مستندات بررسی شوند؛ URLهای مرده یا duplicate asset باقی نمانند.
 - **وابستگی:** تثبیت UI-V2 برای تصاویر محصول. **وضعیت:** Ready.
 
-## 8. M3-M4 — metadata و چندحسابی محلی
+## 7. M3-M4 — metadata و چندحسابی محلی
 - account/instrument metadata فقط user-entered و nullable باشد؛ منبع و زمان تأیید مشخص بماند.
 - position sizing تا تکمیل balance/equity، tick/contract size، tick value، lot step/min/max و currency معتبر disabled بماند.
 - محاسبه فقط با metadata کامل، synthetic fixtures و rounding/currency-unavailable tests فعال شود.
 - چندحسابی و currency isolation در repository/reporting و backup تست شود؛ credentials ممنوع.
 - **وابستگی:** TRADE-EDIT و مدل پایدار معامله. **وضعیت:** Ready.
 
-## 9. N1-N3 — بینش و مرور هفتگی آفلاین
+## 8. N1-N3 — بینش و مرور هفتگی آفلاین
 - correlation توصیفی sleep/habit/focus/hydration با trade outcomes، minimum sample و missing-data policy داشته باشد.
 - متن «correlation is not causation» و ممنوعیت ادعای پزشکی/علیت رعایت شود.
 - readiness/discipline score با formula versioned و وزن‌های قابل تنظیم و bounded باشد.
 - weekly review محلی و قابل ویرایش؛ timezone و داده ناقص صریح باشند.
 - **وابستگی:** داده‌های قابل اتکای Life و Trading. **وضعیت:** Ready.
 
-## 10. O1 — قفل محلی اپ
+## 9. O1 — قفل محلی اپ
 - AppLockPolicy، BiometricPrompt، USE_BIOMETRIC، hash امن PIN و نگهداری state بدون ذخیره داده biometric یا PIN خام پیاده شود.
 - lockout/backoff، timeout، clock rollback، background/resume، biometric unavailable/enrollment changed و recovery تست شوند.
 - Permission Center، rationale و مسیر بازیابی روشن باشد؛ قفل هرگز باعث حذف یا قفل دائمی داده نشود.
 - **وابستگی:** هسته domain موجود. **وضعیت:** Ready.
 
-## 11. O2 — Widget، quick capture و Tile
+## 10. O2 — Widget، quick capture و Tile
 - Today/Next task snapshot با empty/stale state نمایش داده شود و پس از تغییر داده به‌روز بماند.
 - quick capture فقط task یا trade note بی‌خطر بسازد؛ هیچ order action نداشته باشد.
 - Quick Settings Tile فقط navigation یا capture امن ارائه کند؛ متن حساس روی lock screen نمایش داده نشود.
 - process death، update، privacy و disabled-module tests اضافه شوند.
 - **وابستگی:** Today و MODULES-SMART. **وضعیت:** Ready.
 
-## 12. O4 — Tablet/Foldable و تنظیمات حرکتی
+## 11. O4 — Tablet/Foldable و تنظیمات حرکتی
 - window size classes، fold/unfold، multi-window و adaptive navigation پشتیبانی شوند.
 - dynamic color اختیاری باشد و semantic contrast در light/dark حفظ شود.
 - reduced-motion preference تمام transitionها و progress animationها را پوشش دهد.
 - RTL/LTR، TalkBack و font scale در اندازه‌های مختلف صفحه تست شوند.
 - **وابستگی:** Design System v2. **وضعیت:** Ready.
 
-## 13. O6 — پشتیبان‌گیری زمان‌بندی‌شده
+## 12. O6 — پشتیبان‌گیری زمان‌بندی‌شده
 - WorkManager محلی و بدون foreground service/INTERNET برای backup زمان‌بندی‌شده استفاده شود.
 - SAF URI انتخاب‌شده کاربر با grant قابل revoke، atomic temp/replace و recovery مدیریت شود.
 - آخرین backup status و هشدار «N روز بدون پشتیبان» صادقانه نمایش داده شود.
 - retry، process death، reboot، storage full، SAF revoke و restore tests اضافه شوند.
 - **وابستگی:** Backup/Restore فعلی. **وضعیت:** Ready.
 
-## 14. O7 — یادآور زمینه‌ای
+## 13. O7 — یادآور زمینه‌ای
 - ruleهای opt-in فقط از داده محلی و با rate limit ساخته شوند.
 - quiet hours، dedupe، timezone، notification channel و snooze قابل تنظیم باشند.
 - revoke/disable و تغییر timezone تست شوند؛ reminder هرگز completion یا انجام فعالیت را ثبت نکند.
