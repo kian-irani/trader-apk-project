@@ -27,6 +27,9 @@ import ir.trader.journal.R
 import androidx.compose.ui.platform.testTag
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.AppSettings
+import ir.trader.journal.domain.model.AppModuleRegistry
+import ir.trader.journal.ui.components.v2.TraderChoice
+import ir.trader.journal.ui.components.v2.TraderChoiceChips
 import ir.trader.journal.domain.model.PlannerTemplate
 import ir.trader.journal.domain.model.defaultPlannerTemplates
 import ir.trader.journal.domain.model.PlannerGenerationPreview
@@ -69,9 +72,23 @@ fun OnboardingScreen(
     var wakeTime by rememberSaveable(initial.wakeTimeLocal) { mutableStateOf(initial.wakeTimeLocal) }
     var sleepTime by rememberSaveable(initial.sleepTimeLocal) { mutableStateOf(initial.sleepTimeLocal) }
     var trainingDays by rememberSaveable(initial.trainingDaysMask) { mutableStateOf(initial.trainingDaysMask) }
-    var planner by rememberSaveable(initial.enabledModules) { mutableStateOf("planner" in initial.enabledModules) }
-    var sleep by rememberSaveable(initial.enabledModules) { mutableStateOf("sleep" in initial.enabledModules) }
-    var trading by rememberSaveable(initial.enabledModules) { mutableStateOf("trading" in initial.enabledModules) }
+    var enabledModules by rememberSaveable(initial.enabledModules) {
+        mutableStateOf(AppModuleRegistry.resolveEnabled(initial.enabledModules))
+    }
+    var moduleChangeNotice by rememberSaveable { mutableStateOf<String?>(null) }
+    fun setModuleEnabled(moduleId: String, checked: Boolean) {
+        val before = enabledModules
+        val updated = if (checked) AppModuleRegistry.enable(before, moduleId)
+        else AppModuleRegistry.disable(before, moduleId)
+        val added = updated - before
+        val removed = before - updated
+        enabledModules = updated
+        moduleChangeNotice = when {
+            added.isNotEmpty() -> "برای فعال‌کردن ${moduleTitle(moduleId)}، پیش‌نیازها هم فعال شدند: ${added.joinToString("، ") { moduleTitle(it) }}"
+            removed.isNotEmpty() -> "بخش‌های وابسته پنهان شدند؛ داده‌ها حذف نمی‌شوند: ${removed.joinToString("، ") { moduleTitle(it) }}"
+            else -> null
+        }
+    }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     val tradingWindowsLabel = stringResource(R.string.planner_trading_windows_label)
     val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
@@ -187,9 +204,20 @@ fun OnboardingScreen(
                     singleLine = false,
                 )
                 Text("بخش‌های فعال", style = MaterialTheme.typography.titleMedium)
-                SettingSwitch("برنامه‌ریزی روزانه", planner, switchTag = "onboarding_module_planner") { planner = it }
-                SettingSwitch("خواب و عادت‌ها", sleep, switchTag = "onboarding_module_sleep") { sleep = it }
-                SettingSwitch("ترید و ژورنال", trading, switchTag = "onboarding_module_trading") { trading = it }
+                Text(
+                    "بخش‌ها را با لمس انتخاب کنید؛ پیش‌نیازها خودکار فعال می‌شوند و با خاموش‌کردن، سوابق حذف نمی‌شوند.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                TraderChoiceChips(
+                    choices = AppModuleRegistry.modules.map { TraderChoice(it.id, moduleTitle(it.id)) },
+                    selectedIds = enabledModules,
+                    onToggle = { id -> setModuleEnabled(id, id !in enabledModules) },
+                    modifier = Modifier.fillMaxWidth().testTag("onboarding_module_choices"),
+                )
+                moduleChangeNotice?.let {
+                    Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("onboarding_module_dependency_notice"))
+                }
             }
             2 -> if (showTemplateSelection) {
                 Text(stringResource(R.string.onboarding_template_selection_intro), style = MaterialTheme.typography.bodyMedium)
@@ -239,11 +267,7 @@ fun OnboardingScreen(
                             Text("نماد ژورنال: $symbol")
                             Text(stringResource(R.string.planner_trading_windows_count, runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)))
                             Text("روزهای تمرین: ${Integer.bitCount(trainingDays)} روز در هفته")
-                            Text("بخش‌ها: " + listOfNotNull(
-                                if (planner) "برنامه‌ریزی" else null,
-                                if (sleep) "خواب و عادت‌ها" else null,
-                                if (trading) "ترید و ژورنال" else null,
-                            ).ifEmpty { listOf("بدون انتخاب؛ بعداً قابل فعال‌سازی است") }.joinToString("، "))
+                            Text("بخش‌ها: " + AppModuleRegistry.modules.filter { it.id in enabledModules }.joinToString("، ") { moduleTitle(it.id) }.ifBlank { "بدون انتخاب؛ بعداً قابل فعال‌سازی است" })
                             Text(
                                 "هیچ معامله‌ای اجرا نمی‌شود و هیچ دسترسی‌ای به‌صورت خودکار درخواست نخواهد شد.",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -273,11 +297,7 @@ fun OnboardingScreen(
                         Text("نماد ژورنال: $symbol")
                         Text(stringResource(R.string.planner_trading_windows_count, runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)))
                         Text("روزهای تمرین: ${Integer.bitCount(trainingDays)} روز در هفته")
-                        Text("بخش‌ها: " + listOfNotNull(
-                            if (planner) "برنامه‌ریزی" else null,
-                            if (sleep) "خواب و عادت‌ها" else null,
-                            if (trading) "ترید و ژورنال" else null,
-                        ).ifEmpty { listOf("بدون انتخاب؛ بعداً قابل فعال‌سازی است") }.joinToString("، "))
+                        Text("بخش‌ها: " + AppModuleRegistry.modules.filter { it.id in enabledModules }.joinToString("، ") { moduleTitle(it.id) }.ifBlank { "بدون انتخاب؛ بعداً قابل فعال‌سازی است" })
                         Text(
                             "هیچ معامله‌ای اجرا نمی‌شود و هیچ دسترسی‌ای به‌صورت خودکار درخواست نخواهد شد.",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -356,11 +376,7 @@ fun OnboardingScreen(
                                 wakeTimeLocal = wakeTime,
                                 sleepTimeLocal = sleepTime,
                                 trainingDaysMask = trainingDays,
-                                enabledModules = buildSet {
-                                    if (planner) add("planner")
-                                    if (sleep) add("sleep")
-                                    if (trading) add("trading")
-                                },
+                                enabledModules = AppModuleRegistry.resolveEnabled(enabledModules),
                             )
                             if (showTemplateSelection && templatePreview == null) {
                                 error = templateApplyError
