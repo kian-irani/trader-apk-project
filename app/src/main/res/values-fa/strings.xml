@@ -419,4 +419,5 @@
     <string name="trade_editor_account_profile">پروفایل حساب (اختیاری)</string>
     <string name="trade_editor_account_unassigned">بدون پروفایل / حساب قدیمی</string>
     <string name="trade_editor_account_hint">انتخاب پروفایل، هویت ثابت حساب را حتی پس از تغییر عنوان حفظ می‌کند.</string>
+    <string name="trade_editor_archived_account_suffix">بایگانی‌شده</string>
 </resources>
