@@ -19,7 +19,7 @@ CI: PR #412 Trade Edit B1 passed Android Debug + Room schema on exact head a5ed8
 ## Verified changes on main
 - Navigation uses Material vector ImageVector icons instead of text glyphs; PR #415 exact-head Android Debug + Room schema succeeded.
 - Trade Edit B1: Room 13→14, schema v14, backup codec v11; PR #412 exact-head Android Debug + Room schema succeeded.
-- Navigation destination labels/header and entry labels are being moved to paired English/Persian resources in the current localization PR; incremental scanner/tests are wired into native quality validation.
+- Navigation labels and shared copy use paired English/Persian resources; settings.localeTag now configures Android resources and RTL/LTR together; incremental scanner/tests are wired into native quality validation.
 - docs/SCREENSHOTS.md confirms only two genuine Compose Roborazzi renders; these are not emulator or physical-device captures.
 
 ## Open work / blockers
