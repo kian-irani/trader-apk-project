@@ -372,8 +372,6 @@ interface TradeRecordDao {
     @Query("SELECT * FROM trade_records WHERE id = :tradeId LIMIT 1")
     suspend fun getById(tradeId: String): TradeRecordEntity?
     @Upsert suspend fun upsert(trade: TradeRecordEntity)
-    @Query("UPDATE trade_records SET symbol = :symbol WHERE id = :tradeId")
-    suspend fun touchTradeForTesting(tradeId: String, symbol: String): Int
     @Query("SELECT * FROM trade_edit_history WHERE tradeId = :tradeId ORDER BY revision DESC")
     suspend fun getEditHistory(tradeId: String): List<TradeEditHistoryEntity>
     @Query("SELECT COALESCE(MAX(revision), 0) FROM trade_edit_history WHERE tradeId = :tradeId")
