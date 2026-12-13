@@ -31,6 +31,7 @@ import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeMistakeTag
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.TradeSetup
+import ir.trader.journal.domain.model.TradingAccountProfile
 import ir.trader.journal.domain.calendar.PersianDigits
 import ir.trader.journal.domain.trading.TradeNotesCodec
 import java.util.Currency
@@ -42,6 +43,7 @@ internal fun TradeEditorDialog(
     initial: TradeRecord?,
     defaultSymbol: String,
     setups: List<TradeSetup>,
+    accounts: List<TradingAccountProfile> = emptyList(),
     onDismiss: () -> Unit,
     onSave: (TradeRecord) -> Unit,
 ) {
@@ -54,6 +56,8 @@ internal fun TradeEditorDialog(
     var volume by remember(initial) { mutableStateOf(initial?.volume?.toString().orEmpty()) }
     var pnl by remember(initial) { mutableStateOf(initial?.profitLoss?.toString().orEmpty()) }
     var accountAlias by remember(initial) { mutableStateOf(initial?.accountAlias.orEmpty()) }
+    var selectedAccountId by remember(initial, accounts) { mutableStateOf(initial?.accountId?.takeIf { id -> accounts.any { it.id == id && !it.isArchived } }) }
+    val selectedAccount = accounts.firstOrNull { it.id == selectedAccountId && !it.isArchived }
     var profitCurrencyCode by remember(initial) { mutableStateOf(initial?.profitCurrencyCode.orEmpty()) }
     val decoded = remember(initial) { TradeNotesCodec.decode(initial?.notes) }
     var notes by remember(initial) { mutableStateOf(decoded.first) }
@@ -90,11 +94,34 @@ internal fun TradeEditorDialog(
                 OutlinedTextField(exit, { exit = it }, label = { Text("قیمت خروج؛ خالی = باز") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(volume, { volume = it }, label = { Text("حجم (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(pnl, { pnl = it }, label = { Text("سود/زیان پولی (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth().testTag("trade_profit_loss"))
+                Text(stringResource(R.string.trade_editor_account_profile), style = MaterialTheme.typography.titleSmall)
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                    FilterChip(
+                        selected = selectedAccountId == null,
+                        onClick = { selectedAccountId = null },
+                        label = { Text(stringResource(R.string.trade_editor_account_unassigned)) },
+                        modifier = Modifier.testTag("trade_account_profile_none"),
+                    )
+                    accounts.filterNot { it.isArchived }.forEach { account ->
+                        FilterChip(
+                            selected = selectedAccountId == account.id,
+                            onClick = {
+                                selectedAccountId = account.id
+                                accountAlias = account.alias
+                                if (profitCurrencyCode.isBlank()) profitCurrencyCode = account.currencyCode.orEmpty()
+                            },
+                            label = { Text(account.alias) },
+                            modifier = Modifier.testTag("trade_account_profile_" + account.id),
+                        )
+                    }
+                }
+                Text(stringResource(R.string.trade_editor_account_hint), style = MaterialTheme.typography.bodySmall)
                 OutlinedTextField(
                     accountAlias,
                     { accountAlias = it.take(64) },
                     label = { Text("نام حساب (اختیاری)") },
                     singleLine = true,
+                    readOnly = selectedAccount != null,
                     modifier = Modifier.fillMaxWidth().testTag("trade_account_alias"),
                 )
                 OutlinedTextField(
@@ -231,8 +258,10 @@ internal fun TradeEditorDialog(
                     require(exit.isBlank() || (ex != null && ex.isFinite() && ex > 0.0)) { "قیمت خروج معتبر نیست." }
                     require(volume.isBlank() || (vol != null && vol.isFinite() && vol > 0.0)) { "حجم معتبر نیست." }
                     require(pnl.isBlank() || (result != null && result.isFinite() && ex != null)) { "برای ثبت سود/زیان، قیمت خروج را هم وارد کنید." }
-                    val normalizedAlias = accountAlias.trim().replace(Regex("\\s+"), " ").takeIf(String::isNotBlank)
-                    val normalizedCurrency = profitCurrencyCode.trim().uppercase(Locale.ROOT).takeIf(String::isNotBlank)
+                    val normalizedAlias = selectedAccount?.alias
+                        ?: accountAlias.trim().replace(Regex("\\s+"), " ").takeIf(String::isNotBlank)
+                    val normalizedCurrency = profitCurrencyCode.trim().uppercase(Locale.ROOT)
+                        .takeIf(String::isNotBlank) ?: selectedAccount?.currencyCode
                     require(normalizedAlias == null || normalizedAlias.length <= 64) { "نام حساب بیش از حد طولانی است." }
                     require(normalizedCurrency == null || runCatching { Currency.getInstance(normalizedCurrency) }.isSuccess) {
                         "کد ارز معتبر ISO 4217 وارد کنید."
@@ -246,6 +275,7 @@ internal fun TradeEditorDialog(
                         closedAtEpochMillis = if (ex == null) null else maxOf(initial?.closedAtEpochMillis ?: System.currentTimeMillis(), opened),
                         profitLoss = result, notes = encodedNotes,
                         accountAlias = normalizedAlias, profitCurrencyCode = normalizedCurrency,
+                        accountId = selectedAccount?.id,
                         mt5AccountTicket = initial?.mt5AccountTicket,
                         setupId = selectedSetupId,
                         setupRuleTitles = selectedSetup?.rules?.associate { it.id to it.title }.orEmpty(),
