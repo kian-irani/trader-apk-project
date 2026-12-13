@@ -34,6 +34,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.components.TraderStateHost
 import ir.trader.journal.ui.components.TraderSectionHeader
@@ -64,10 +66,11 @@ import kotlinx.coroutines.launch
 
 private enum class LifeTab { SLEEP, HABITS, REMINDERS }
 
+@Composable
 private fun lifeTabTitle(tab: LifeTab): String = when (tab) {
-    LifeTab.SLEEP -> "خواب"
-    LifeTab.HABITS -> "عادت‌ها"
-    LifeTab.REMINDERS -> "یادآورها"
+    LifeTab.SLEEP -> stringResource(R.string.life_tab_sleep)
+    LifeTab.HABITS -> stringResource(R.string.life_tab_habits)
+    LifeTab.REMINDERS -> stringResource(R.string.life_tab_reminders)
 }
 
 @Composable
@@ -102,6 +105,22 @@ fun LifeScreen(
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
     val today = remember(zone) { LocalDate.now(zone) }
     val context = LocalContext.current
+    val healthConnectUnavailable = stringResource(R.string.life_health_connect_unavailable)
+    val sleepPermissionRevoked = stringResource(R.string.life_sleep_permission_revoked)
+    val noRecentSleepRecords = stringResource(R.string.life_no_recent_sleep_records)
+    val healthSyncFailed = stringResource(R.string.life_health_sync_failed)
+    val sleepPermissionDenied = stringResource(R.string.life_sleep_permission_denied)
+    val openHealthSettingsFailed = stringResource(R.string.life_open_health_settings_failed)
+    val deleteSleepFailed = stringResource(R.string.life_delete_sleep_failed)
+    val saveHabitFailed = stringResource(R.string.life_save_habit_failed)
+    val saveHabitLogFailed = stringResource(R.string.life_save_habit_log_failed)
+    val saveReminderFailed = stringResource(R.string.life_save_reminder_failed)
+    val deleteReminderFailed = stringResource(R.string.life_delete_reminder_failed)
+    val screenHeaderTitle = stringResource(R.string.life_header_title)
+    val screenHeaderSubtitle = stringResource(R.string.life_header_subtitle)
+    val disabledTitle = stringResource(R.string.life_disabled_title)
+    val disabledDescription = stringResource(R.string.life_disabled_description)
+    val loadingMessage = stringResource(R.string.life_loading)
     var notificationsGranted by remember {
         mutableStateOf(
             Build.VERSION.SDK_INT < 33 ||
@@ -146,14 +165,14 @@ fun LifeScreen(
     val syncSleep: () -> Unit = {
         val client = healthClient
         if (client == null) {
-            healthError = "Health Connect در دسترس نیست."
+            healthError = healthConnectUnavailable
         } else {
             scope.launch {
                 try {
                     val currentlyGranted = client.permissionController.getGrantedPermissions()
                     if (sleepPermission !in currentlyGranted) {
                         sleepPermissionGranted = false
-                        healthError = "دسترسی خواب لغو شده است؛ دوباره اجازه بدهید."
+                        healthError = sleepPermissionRevoked
                         return@launch
                     }
                     val pageSource = AndroidHealthConnectSleepPageSource(context)
@@ -179,14 +198,18 @@ fun LifeScreen(
                         if (onImportSleep(record)) newlyImportedCount++
                     }
                     healthError = if (imported.isEmpty()) {
-                        "در ۳۰ روز اخیر رکورد خوابی در Health Connect پیدا نشد."
+                        noRecentSleepRecords
                     } else {
-                        "$newlyImportedCount رکورد خواب جدید وارد شد؛ ${imported.size - newlyImportedCount} مورد قبلاً ثبت شده بود."
+                        context.getString(
+                            R.string.life_sleep_import_summary,
+                            newlyImportedCount,
+                            imported.size - newlyImportedCount,
+                        )
                     }
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (_: Exception) {
-                    healthError = "خواندن خواب از Health Connect ناموفق بود. دسترسی را بررسی و دوباره تلاش کنید."
+                    healthError = healthSyncFailed
                 }
             }
         }
@@ -199,7 +222,7 @@ fun LifeScreen(
             healthError = null
             syncSleep()
         } else {
-            healthError = "اجازه خواندن داده خواب داده نشد."
+            healthError = sleepPermissionDenied
         }
     }
 
@@ -207,7 +230,7 @@ fun LifeScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
-        TraderSectionHeader(title = "سلامت و عادت‌ها", subtitle = "خواب، عادت‌های روزانه و یادآورها", modifier = Modifier.testTag("life_screen_header"))
+        TraderSectionHeader(title = screenHeaderTitle, subtitle = screenHeaderSubtitle, modifier = Modifier.testTag("life_screen_header"))
         if (visibleTabs.isNotEmpty()) {
             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 visibleTabs.forEach { option ->
@@ -224,11 +247,11 @@ fun LifeScreen(
         TraderStateHost(
             state = when {
                 visibleTabs.isEmpty() -> TraderScreenState.Disabled(
-                    "هیچ بخش فعالی در این صفحه وجود ندارد.",
-                    "برای نمایش خواب، عادت‌ها یا یادآورها، ماژول مربوط را از تنظیمات فعال کنید.",
+                    disabledTitle,
+                    disabledDescription,
                     "life_disabled_state",
                 )
-                isLoading -> TraderScreenState.Loading("در حال بارگذاری اطلاعات…", "life_loading")
+                isLoading -> TraderScreenState.Loading(loadingMessage, "life_loading")
                 else -> TraderScreenState.Success
             },
         ) {
@@ -242,7 +265,7 @@ fun LifeScreen(
                 onRequestAccess = { permissionLauncher.launch(setOf(sleepPermission)) },
                 onOpenSettings = {
                     runCatching { context.startActivity(Intent("androidx.health.ACTION_HEALTH_CONNECT_SETTINGS")) }
-                        .onFailure { healthError = "باز کردن تنظیمات Health Connect ممکن نشد." }
+                        .onFailure { healthError = openHealthSettingsFailed }
                 },
                 onImport = syncSleep,
                 onDelete = { id ->
@@ -253,7 +276,7 @@ fun LifeScreen(
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
-                            error = "حذف رکورد محلی انجام نشد."
+                            error = deleteSleepFailed
                         }
                     }
                 },
@@ -271,7 +294,7 @@ fun LifeScreen(
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
-                            error = "ذخیره عادت انجام نشد."
+                            error = saveHabitFailed
                         }
                     }
                 },
@@ -283,7 +306,7 @@ fun LifeScreen(
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
-                            error = "ثبت پیشرفت عادت انجام نشد."
+                            error = saveHabitLogFailed
                         }
                     }
                 },
@@ -305,7 +328,7 @@ fun LifeScreen(
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
-                            error = "ذخیره یادآور انجام نشد."
+                            error = saveReminderFailed
                         }
                     }
                 },
@@ -317,7 +340,7 @@ fun LifeScreen(
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
-                            error = "حذف یادآور انجام نشد."
+                            error = deleteReminderFailed
                         }
                     }
                 },
@@ -339,39 +362,39 @@ private fun SleepSection(
     onImport: () -> Unit,
     onDelete: (String) -> Unit,
 ) {
-    Text("ثبت خودکار خواب", style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.life_sleep_auto_title), style = MaterialTheme.typography.titleLarge)
     Text(
-        "اطلاعات خواب از برنامه‌های سلامت متصل به Health Connect خوانده می‌شود؛ ثبت دستی خواب در این بخش انجام نمی‌شود.",
+        stringResource(R.string.life_sleep_source_description),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     when {
-        !sdkAvailable -> Text("Health Connect روی این دستگاه در دسترس نیست. ابتدا آن را نصب یا به‌روزرسانی کنید.")
+        !sdkAvailable -> Text(stringResource(R.string.life_health_connect_install_required))
         !permissionGranted -> Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             Button(onClick = onRequestAccess, modifier = Modifier.fillMaxWidth().testTag("sleep_connect_health")) {
-                Text("اتصال به Health Connect و اجازه خواندن خواب")
+                Text(stringResource(R.string.life_connect_health_read_sleep))
             }
             TextButton(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth()) {
-                Text("باز کردن تنظیمات Health Connect")
+                Text(stringResource(R.string.life_open_health_settings))
             }
         }
         else -> Button(onClick = onImport, modifier = Modifier.fillMaxWidth().testTag("sleep_sync_health")) {
-            Text("همگام‌سازی خواب‌های ۳۰ روز اخیر")
+            Text(stringResource(R.string.life_sync_recent_sleep))
         }
     }
     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-    Text("تاریخچه خواب", style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.life_sleep_history_title), style = MaterialTheme.typography.titleLarge)
     if (records.isEmpty()) {
-        TraderEmptyState("هنوز داده‌ای از Health Connect وارد نشده است.", "پس از اعطای دسترسی خواندن خواب، داده‌های ثبت‌شده در برنامه سلامت اینجا نمایش داده می‌شوند.", Modifier.testTag("life_sleep_empty"))
+        TraderEmptyState(stringResource(R.string.life_sleep_empty_title), stringResource(R.string.life_sleep_empty_description), Modifier.testTag("life_sleep_empty"))
     } else {
         records.forEach { record ->
             val start = Instant.ofEpochMilli(record.bedtimeEpochMillis).atZone(zone)
             val end = Instant.ofEpochMilli(record.wakeTimeEpochMillis).atZone(zone)
             Card {
                 Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                    Text("${start.toLocalDate()}  •  ${start.toLocalTime()} تا ${end.toLocalTime()}", style = MaterialTheme.typography.titleMedium)
-                    Text("مدت خواب: ${record.durationMinutes / 60} ساعت و ${record.durationMinutes % 60} دقیقه")
+                    Text(stringResource(R.string.life_sleep_time_range, start.toLocalDate().toString(), start.toLocalTime().toString(), end.toLocalTime().toString()), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.life_sleep_duration, record.durationMinutes / 60, record.durationMinutes % 60))
                     record.note?.takeIf(String::isNotBlank)?.let { Text(it) }
-                    TextButton(onClick = { onDelete(record.id) }) { Text("حذف رکورد محلی") }
+                    TextButton(onClick = { onDelete(record.id) }) { Text(stringResource(R.string.life_delete_local_sleep)) }
                 }
             }
         }
@@ -389,32 +412,34 @@ private fun HabitSection(
     var showEditor by remember { mutableStateOf(false) }
     var editingHabit by remember { mutableStateOf<Habit?>(null) }
     var title by remember { mutableStateOf("") }
-    var unit by remember { mutableStateOf("بار") }
+    val defaultHabitUnit = stringResource(R.string.life_default_habit_unit)
+    val habitValidationMessage = stringResource(R.string.life_habit_validation_error)
+    var unit by remember(defaultHabitUnit) { mutableStateOf(defaultHabitUnit) }
     var target by remember { mutableStateOf("1") }
     var validation by remember { mutableStateOf<String?>(null) }
 
-    Text("عادت‌های من", style = MaterialTheme.typography.titleLarge)
-    if (habits.isEmpty()) TraderEmptyState("هنوز عادتی تعریف نشده است.", "برای پیگیری عادت‌ها، اولین مورد را اضافه کنید.", Modifier.testTag("life_habits_empty"))
+    Text(stringResource(R.string.life_habits_title), style = MaterialTheme.typography.titleLarge)
+    if (habits.isEmpty()) TraderEmptyState(stringResource(R.string.life_habits_empty_title), stringResource(R.string.life_habits_empty_description), Modifier.testTag("life_habits_empty"))
     habits.forEach { habit ->
         val progress = logs.firstOrNull { it.habitId == habit.id }?.value ?: 0.0
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text(habit.title, style = MaterialTheme.typography.titleMedium)
-                Text("پیشرفت امروز: ${progress.toString().removeSuffix(".0")} از ${habit.targetValue.toString().removeSuffix(".0")} ${habit.unit}")
+                Text(stringResource(R.string.life_habit_progress, progress.toString().removeSuffix(".0"), habit.targetValue.toString().removeSuffix(".0"), habit.unit))
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     TextButton(onClick = {
                         onSaveLog(HabitLog(habit.id, date.toEpochDay(), (progress + 1.0).coerceAtMost(habit.targetValue)))
-                    }) { Text("ثبت +۱") }
+                    }) { Text(stringResource(R.string.life_habit_add_one)) }
                     TextButton(onClick = {
                         editingHabit = habit
                         title = habit.title
                         unit = habit.unit
                         target = habit.targetValue.toString()
                         showEditor = true
-                    }) { Text("ویرایش") }
+                    }) { Text(stringResource(R.string.common_edit)) }
                     TextButton(onClick = {
                         onSaveHabit(habit.copy(isArchived = !habit.isArchived))
-                    }) { Text(if (habit.isArchived) "فعال‌سازی" else "بایگانی") }
+                    }) { Text(stringResource(if (habit.isArchived) R.string.common_enable else R.string.life_habit_archive)) }
                 }
             }
         }
@@ -422,21 +447,21 @@ private fun HabitSection(
     Button(onClick = {
         editingHabit = null
         title = ""
-        unit = "بار"
+        unit = defaultHabitUnit
         target = "1"
         showEditor = true
     }, modifier = Modifier.fillMaxWidth().testTag("habit_add")) {
-        Text("افزودن عادت")
+        Text(stringResource(R.string.life_habit_add))
     }
     if (showEditor) {
         AlertDialog(
             onDismissRequest = { showEditor = false },
-            title = { Text(if (editingHabit == null) "عادت جدید" else "ویرایش عادت") },
+            title = { Text(stringResource(if (editingHabit == null) R.string.life_habit_new_title else R.string.life_habit_edit_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    OutlinedTextField(title, { title = it; validation = null }, label = { Text("عنوان عادت") }, modifier = Modifier.fillMaxWidth().testTag("habit_title"))
-                    OutlinedTextField(unit, { unit = it }, label = { Text("واحد (مثلاً لیوان، دقیقه، بار)") }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(target, { target = it.filter { c -> c.isDigit() || c == '.' }.take(8); validation = null }, label = { Text("هدف روزانه") }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(title, { title = it; validation = null }, label = { Text(stringResource(R.string.life_habit_title_label)) }, modifier = Modifier.fillMaxWidth().testTag("habit_title"))
+                    OutlinedTextField(unit, { unit = it }, label = { Text(stringResource(R.string.life_habit_unit_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(target, { target = it.filter { c -> c.isDigit() || c == '.' }.take(8); validation = null }, label = { Text(stringResource(R.string.life_habit_target_label)) }, modifier = Modifier.fillMaxWidth())
                     validation?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 }
             },
@@ -444,7 +469,7 @@ private fun HabitSection(
                 Button(onClick = {
                     val amount = target.toDoubleOrNull()
                     if (title.isBlank() || unit.isBlank() || amount == null || !amount.isFinite() || amount <= 0.0) {
-                        validation = "عنوان، واحد و هدف معتبر الزامی است."
+                        validation = habitValidationMessage
                     } else {
                         val now = System.currentTimeMillis()
                         val existing = editingHabit
@@ -462,14 +487,14 @@ private fun HabitSection(
                         )
                         editingHabit = null
                         title = ""
-                        unit = "بار"
+                        unit = defaultHabitUnit
                         target = "1"
                         validation = null
                         showEditor = false
                     }
-                }, modifier = Modifier.testTag("habit_save")) { Text("ذخیره") }
+                }, modifier = Modifier.testTag("habit_save")) { Text(stringResource(R.string.common_save)) }
             },
-            dismissButton = { TextButton(onClick = { showEditor = false }) { Text("انصراف") } },
+            dismissButton = { TextButton(onClick = { showEditor = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
@@ -488,16 +513,25 @@ private fun ReminderSection(
     var time by remember { mutableStateOf("08:00") }
     var daysMask by remember { mutableStateOf(127) }
     var validation by remember { mutableStateOf<String?>(null) }
-    val days = listOf("دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه", "یکشنبه")
+    val reminderValidationMessage = stringResource(R.string.life_reminder_validation_error)
+    val days = listOf(
+        stringResource(R.string.weekday_monday),
+        stringResource(R.string.weekday_tuesday),
+        stringResource(R.string.weekday_wednesday),
+        stringResource(R.string.weekday_thursday),
+        stringResource(R.string.weekday_friday),
+        stringResource(R.string.weekday_saturday),
+        stringResource(R.string.weekday_sunday),
+    )
 
-    Text("یادآورهای روزانه", style = MaterialTheme.typography.titleLarge)
-    Text("یادآورها با زمان محلی دستگاه زمان‌بندی می‌شوند. در صورت نداشتن مجوز اعلان، ابتدا اعلان‌ها را فعال کنید.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(stringResource(R.string.life_reminders_title), style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.life_reminders_permission_description), color = MaterialTheme.colorScheme.onSurfaceVariant)
     if (!notificationsGranted) {
         Button(onClick = onRequestNotificationPermission, modifier = Modifier.fillMaxWidth().testTag("reminder_notification_permission")) {
-            Text("فعال‌سازی اعلان‌ها")
+            Text(stringResource(R.string.life_enable_notifications))
         }
     }
-    if (reminders.isEmpty()) TraderEmptyState("یادآوری فعالی ثبت نشده است.", "یادآورهای شخصی را از همین بخش اضافه کنید؛ نمایش یادآور به معنی انجام فعالیت نیست.", Modifier.testTag("life_reminders_empty"))
+    if (reminders.isEmpty()) TraderEmptyState(stringResource(R.string.life_reminders_empty_title), stringResource(R.string.life_reminders_empty_description), Modifier.testTag("life_reminders_empty"))
     reminders.forEach { reminder ->
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
@@ -507,25 +541,25 @@ private fun ReminderSection(
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     TextButton(onClick = {
                         onSave(reminder.copy(isEnabled = !reminder.isEnabled, updatedAtEpochMillis = maxOf(System.currentTimeMillis(), reminder.createdAtEpochMillis)))
-                    }) { Text(if (reminder.isEnabled) "خاموش‌کردن" else "روشن‌کردن") }
-                    TextButton(onClick = { onDelete(reminder.id) }) { Text("حذف") }
+                    }) { Text(stringResource(if (reminder.isEnabled) R.string.life_reminder_disable else R.string.life_reminder_enable)) }
+                    TextButton(onClick = { onDelete(reminder.id) }) { Text(stringResource(R.string.common_delete)) }
                 }
             }
         }
     }
     Button(onClick = { showEditor = true }, modifier = Modifier.fillMaxWidth().testTag("reminder_add")) {
-        Text("افزودن یادآور")
+        Text(stringResource(R.string.life_reminder_add))
     }
     if (showEditor) {
         AlertDialog(
             onDismissRequest = { showEditor = false },
-            title = { Text("یادآور جدید") },
+            title = { Text(stringResource(R.string.life_reminder_new_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    OutlinedTextField(title, { title = it; validation = null }, label = { Text("عنوان") }, modifier = Modifier.fillMaxWidth().testTag("reminder_title"))
-                    OutlinedTextField(note, { note = it }, label = { Text("توضیحات (اختیاری)") }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(time, { time = it; validation = null }, label = { Text("ساعت (HH:mm)") }, modifier = Modifier.fillMaxWidth().testTag("reminder_time"))
-                    Text("روزهای تکرار")
+                    OutlinedTextField(title, { title = it; validation = null }, label = { Text(stringResource(R.string.life_reminder_title_label)) }, modifier = Modifier.fillMaxWidth().testTag("reminder_title"))
+                    OutlinedTextField(note, { note = it }, label = { Text(stringResource(R.string.life_reminder_note_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(time, { time = it; validation = null }, label = { Text(stringResource(R.string.life_reminder_time_label)) }, modifier = Modifier.fillMaxWidth().testTag("reminder_time"))
+                    Text(stringResource(R.string.life_reminder_repeat_days))
                     Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                         days.forEachIndexed { index, day ->
                             val bit = 1 shl index
@@ -543,7 +577,7 @@ private fun ReminderSection(
                 Button(onClick = {
                     val parsed = runCatching { LocalTime.parse(time) }.getOrNull()
                     if (title.isBlank() || parsed == null || daysMask == 0) {
-                        validation = "عنوان، ساعت معتبر و حداقل یک روز تکرار الزامی است."
+                        validation = reminderValidationMessage
                     } else {
                         val now = System.currentTimeMillis()
                         onSave(
@@ -564,9 +598,9 @@ private fun ReminderSection(
                         validation = null
                         showEditor = false
                     }
-                }, modifier = Modifier.testTag("reminder_save")) { Text("ذخیره") }
+                }, modifier = Modifier.testTag("reminder_save")) { Text(stringResource(R.string.common_save)) }
             },
-            dismissButton = { TextButton(onClick = { showEditor = false }) { Text("انصراف") } },
+            dismissButton = { TextButton(onClick = { showEditor = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
