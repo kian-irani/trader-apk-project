@@ -175,66 +175,67 @@ class RoomHabitRepository(private val dao: HabitDao) : HabitRepository {
 }
 
 class RoomTradeRepository(private val dao: TradeRecordDao) : TradeRepository {
-    override fun observeTrades(): Flow<List<TradeRecord>> = dao.observeAll().map { rows ->
-        rows.map { row ->
-            TradeRecord(
-                id = row.id,
-                symbol = row.symbol,
-                direction = TradeDirection.valueOf(row.direction),
-                entryPrice = row.entryPrice,
-                stopLoss = row.stopLoss,
-                takeProfit = row.takeProfit,
-                exitPrice = row.exitPrice,
-                volume = row.volume,
-                openedAtEpochMillis = row.openedAtEpochMillis,
-                closedAtEpochMillis = row.closedAtEpochMillis,
-                profitLoss = row.profitLoss,
-                notes = row.notes,
-                createdAtEpochMillis = row.createdAtEpochMillis,
-                updatedAtEpochMillis = row.updatedAtEpochMillis,
-                accountAlias = row.accountAlias,
-                profitCurrencyCode = row.profitCurrencyCode,
-                mt5AccountTicket = row.mt5AccountTicket,
-                setupId = row.setupId,
-                setupRuleTitles = row.setupRuleTitlesJson.toSetupRuleTitles(),
-                setupChecklist = row.setupChecklistJson.toSetupChecklist(),
-                emotionBefore = row.emotionBefore,
-                emotionAfter = row.emotionAfter,
-                mistakeTags = row.mistakeTagsJson.toMistakeTags(),
-                planAdherence = row.planAdherence,
-            )
-        }
-    }
+    override fun observeTrades(): Flow<List<TradeRecord>> =
+        dao.observeAll().map { rows -> rows.map(TradeRecordEntity::toDomain) }
 
     override suspend fun saveTrade(trade: TradeRecord) {
-        dao.upsert(
-            TradeRecordEntity(
-                id = trade.id,
-                symbol = trade.symbol,
-                direction = trade.direction.name,
-                entryPrice = trade.entryPrice,
-                stopLoss = trade.stopLoss,
-                takeProfit = trade.takeProfit,
-                exitPrice = trade.exitPrice,
-                volume = trade.volume,
-                openedAtEpochMillis = trade.openedAtEpochMillis,
-                closedAtEpochMillis = trade.closedAtEpochMillis,
-                profitLoss = trade.profitLoss,
-                notes = trade.notes,
-                createdAtEpochMillis = trade.createdAtEpochMillis,
-                updatedAtEpochMillis = trade.updatedAtEpochMillis,
-                accountAlias = trade.accountAlias,
-                profitCurrencyCode = trade.profitCurrencyCode,
-                mt5AccountTicket = trade.mt5AccountTicket,
-                setupId = trade.setupId,
-                setupRuleTitlesJson = trade.setupRuleTitles.takeIf { it.isNotEmpty() }?.toSetupRuleTitlesJson(),
-                setupChecklistJson = trade.setupChecklist.takeIf { it.isNotEmpty() }?.toSetupChecklistJson(),
-                emotionBefore = trade.emotionBefore,
-                emotionAfter = trade.emotionAfter,
-                mistakeTagsJson = trade.mistakeTags.takeIf { it.isNotEmpty() }?.toMistakeTagsJson(),
-                planAdherence = trade.planAdherence,
-            ),
+        dao.upsert(trade.toEntity())
+    }
+
+    override suspend fun editClosedTrade(
+        tradeId: String,
+        proposed: TradeRecord,
+        expectedUpdatedAtEpochMillis: Long,
+        editedAtEpochMillis: Long,
+    ): TradeRecord {
+        require(tradeId.isNotBlank() && proposed.id == tradeId)
+        val currentEntity = dao.getById(tradeId)
+            ?: throw IllegalArgumentException("Trade does not exist")
+        if (currentEntity.updatedAtEpochMillis != expectedUpdatedAtEpochMillis) {
+            throw IllegalStateException("Trade changed since this edit was opened; reload before saving")
+        }
+        val current = currentEntity.toDomain()
+        val revision = dao.latestEditRevision(tradeId) + 1L
+        require(revision > 0L) { "Trade edit revision is exhausted" }
+        val (updated, history) = ir.trader.journal.domain.trading.TradeEditPolicy.applyClosedTradeEdit(
+            current = current,
+            proposed = proposed,
+            revision = revision,
+            editedAtEpochMillis = editedAtEpochMillis,
         )
+        val historyEntity = TradeEditHistoryEntity(
+            id = history.id,
+            tradeId = history.tradeId,
+            revision = history.revision,
+            editedAtEpochMillis = history.editedAtEpochMillis,
+            beforeJson = TradeRecordAuditCodec.encode(history.before),
+            afterJson = TradeRecordAuditCodec.encode(history.after),
+        )
+        check(
+            dao.commitClosedTradeEdit(
+                tradeId = tradeId,
+                expectedUpdatedAtEpochMillis = expectedUpdatedAtEpochMillis,
+                updatedTrade = updated.toEntity(),
+                history = historyEntity,
+            ),
+        ) {
+            "Trade changed while the edit was being saved; reload before retrying"
+        }
+        return updated
+    }
+
+    override suspend fun getTradeEditHistory(tradeId: String): List<TradeEditHistory> {
+        require(tradeId.isNotBlank())
+        return dao.getEditHistory(tradeId).map { row ->
+            TradeEditHistory(
+                id = row.id,
+                tradeId = row.tradeId,
+                revision = row.revision,
+                editedAtEpochMillis = row.editedAtEpochMillis,
+                before = TradeRecordAuditCodec.decode(row.beforeJson),
+                after = TradeRecordAuditCodec.decode(row.afterJson),
+            )
+        }
     }
 
     override suspend fun deleteTrade(tradeId: String) {
@@ -242,6 +243,70 @@ class RoomTradeRepository(private val dao: TradeRecordDao) : TradeRepository {
         dao.delete(tradeId)
     }
 }
+
+private fun TradeRecordEntity.toDomain() = TradeRecord(
+    id = id,
+    symbol = symbol,
+    direction = TradeDirection.valueOf(direction),
+    entryPrice = entryPrice,
+    stopLoss = stopLoss,
+    takeProfit = takeProfit,
+    exitPrice = exitPrice,
+    volume = volume,
+    openedAtEpochMillis = openedAtEpochMillis,
+    closedAtEpochMillis = closedAtEpochMillis,
+    profitLoss = profitLoss,
+    notes = notes,
+    createdAtEpochMillis = createdAtEpochMillis,
+    updatedAtEpochMillis = updatedAtEpochMillis,
+    accountAlias = accountAlias,
+    profitCurrencyCode = profitCurrencyCode,
+    mt5AccountTicket = mt5AccountTicket,
+    setupId = setupId,
+    setupRuleTitles = setupRuleTitlesJson.toSetupRuleTitles(),
+    setupChecklist = setupChecklistJson.toSetupChecklist(),
+    emotionBefore = emotionBefore,
+    emotionAfter = emotionAfter,
+    mistakeTags = mistakeTagsJson.toMistakeTags(),
+    planAdherence = planAdherence,
+    initialEntryPrice = initialEntryPrice ?: entryPrice,
+    initialDirection = initialDirection?.let(TradeDirection::valueOf) ?: TradeDirection.valueOf(direction),
+    initialStopLoss = initialStopLoss,
+    manualCurrentPrice = manualCurrentPrice,
+    manualCurrentPriceUpdatedAtEpochMillis = manualCurrentPriceUpdatedAtEpochMillis,
+)
+
+private fun TradeRecord.toEntity() = TradeRecordEntity(
+    id = id,
+    symbol = symbol,
+    direction = direction.name,
+    entryPrice = entryPrice,
+    stopLoss = stopLoss,
+    takeProfit = takeProfit,
+    exitPrice = exitPrice,
+    volume = volume,
+    openedAtEpochMillis = openedAtEpochMillis,
+    closedAtEpochMillis = closedAtEpochMillis,
+    profitLoss = profitLoss,
+    notes = notes,
+    createdAtEpochMillis = createdAtEpochMillis,
+    updatedAtEpochMillis = updatedAtEpochMillis,
+    accountAlias = accountAlias,
+    profitCurrencyCode = profitCurrencyCode,
+    mt5AccountTicket = mt5AccountTicket,
+    setupId = setupId,
+    setupRuleTitlesJson = setupRuleTitles.takeIf { it.isNotEmpty() }?.toSetupRuleTitlesJson(),
+    setupChecklistJson = setupChecklist.takeIf { it.isNotEmpty() }?.toSetupChecklistJson(),
+    emotionBefore = emotionBefore,
+    emotionAfter = emotionAfter,
+    mistakeTagsJson = mistakeTags.takeIf { it.isNotEmpty() }?.toMistakeTagsJson(),
+    planAdherence = planAdherence,
+    initialEntryPrice = initialEntryPrice,
+    initialDirection = initialDirection.name,
+    initialStopLoss = initialStopLoss,
+    manualCurrentPrice = manualCurrentPrice,
+    manualCurrentPriceUpdatedAtEpochMillis = manualCurrentPriceUpdatedAtEpochMillis,
+)
 
 class RoomTradeSetupRepository(
     private val dao: TradeSetupDao,
