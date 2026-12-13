@@ -209,6 +209,11 @@ object FullAppBackupCodec {
         .putNullable("setupChecklistJson", setupChecklistJson)
         .putNullable("emotionBefore", emotionBefore).putNullable("emotionAfter", emotionAfter)
         .putNullable("mistakeTagsJson", mistakeTagsJson).putNullable("planAdherence", planAdherence)
+        .putNullable("initialEntryPrice", initialEntryPrice)
+        .putNullable("initialDirection", initialDirection)
+        .putNullable("initialStopLoss", initialStopLoss)
+        .putNullable("manualCurrentPrice", manualCurrentPrice)
+        .putNullable("manualCurrentPriceUpdatedAtEpochMillis", manualCurrentPriceUpdatedAtEpochMillis)
 
     private fun JSONObject.toTradeRecord() = TradeRecordEntity(
         id = getString("id"), symbol = getString("symbol"), direction = getString("direction"),
@@ -225,6 +230,11 @@ object FullAppBackupCodec {
         emotionAfter = intOrNull("emotionAfter"),
         mistakeTagsJson = stringOrNull("mistakeTagsJson"),
         planAdherence = if (isNull("planAdherence")) null else getBoolean("planAdherence"),
+        initialEntryPrice = doubleOrNull("initialEntryPrice") ?: getDouble("entryPrice"),
+        initialDirection = stringOrNull("initialDirection") ?: getString("direction"),
+        initialStopLoss = if (has("initialStopLoss")) doubleOrNull("initialStopLoss") else doubleOrNull("stopLoss"),
+        manualCurrentPrice = doubleOrNull("manualCurrentPrice"),
+        manualCurrentPriceUpdatedAtEpochMillis = longOrNull("manualCurrentPriceUpdatedAtEpochMillis"),
     )
 
     private fun TradeSetupEntity.toJson() = JSONObject()
