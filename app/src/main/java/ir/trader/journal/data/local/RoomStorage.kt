@@ -461,6 +461,8 @@ interface TradingMetadataDao {
     suspend fun setAccountArchived(accountId: String, archived: Boolean, updatedAtEpochMillis: Long): Int
     @Query("SELECT * FROM trading_instruments WHERE accountId = :accountId ORDER BY symbol COLLATE NOCASE ASC")
     fun observeInstruments(accountId: String): Flow<List<TradingInstrumentEntity>>
+    @Query("SELECT * FROM trading_instruments ORDER BY accountId COLLATE NOCASE ASC, symbol COLLATE NOCASE ASC")
+    fun observeAllInstruments(): Flow<List<TradingInstrumentEntity>>
     @Query("SELECT * FROM trading_instruments WHERE id = :instrumentId LIMIT 1")
     suspend fun getInstrument(instrumentId: String): TradingInstrumentEntity?
     @Upsert suspend fun upsertInstrument(instrument: TradingInstrumentEntity)
