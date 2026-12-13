@@ -23,7 +23,7 @@ import ir.trader.journal.data.local.WorkoutSessionEntity
 import kotlinx.coroutines.flow.first
 
 /**
- * Complete in-memory logical snapshot of all 17 Room tables.
+ * Complete in-memory logical snapshot of all 18 Room tables.
  * Portable encoding/encryption is layered on top by FullAppBackupCodec.
  */
 data class FullAppRoomSnapshot(
