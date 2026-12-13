@@ -1,6 +1,11 @@
 name: Record Room schema snapshots
 
 on:
+  push:
+    branches:
+      - fix/room-schema-snapshot-gate
+    paths:
+      - .github/workflows/room-schema-record.yml
   workflow_dispatch:
 
 permissions:
