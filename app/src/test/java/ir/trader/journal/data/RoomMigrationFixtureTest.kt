@@ -233,7 +233,7 @@ class RoomMigrationFixtureTest {
                 assertTrue(names.contains("index_trade_attachments_tradeId"))
                 assertTrue(names.contains("index_trade_attachments_tradeId_createdAtEpochMillis"))
             }
-            assertEquals(11, migrated.query("PRAGMA user_version").use { cursor ->
+            assertEquals(12, migrated.query("PRAGMA user_version").use { cursor ->
                 cursor.moveToFirst()
                 cursor.getInt(0)
             })
