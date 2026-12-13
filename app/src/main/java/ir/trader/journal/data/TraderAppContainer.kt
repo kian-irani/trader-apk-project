@@ -1,5 +1,6 @@
 package ir.trader.journal.data
 
+import ir.trader.journal.data.repository.RoomTradingGoalRepository
 import ir.trader.journal.data.settings.Mt5CaptureStatusRepository
 
 import android.content.Context
@@ -35,6 +36,7 @@ class TraderAppContainer(context: Context) {
         tradeAttachmentStorage,
     )
     val tradeSetupRepository = RoomTradeSetupRepository(database.tradeSetupDao())
+    val tradingGoalRepository = RoomTradingGoalRepository(database.tradingPeriodGoalDao())
     val reminderRepository = DataStoreReminderRepository(context)
     val workoutRepository = RoomWorkoutRepository(database.workoutDao())
     val hydrationRepository = RoomHydrationRepository(database.hydrationDao())

@@ -15,6 +15,7 @@ import ir.trader.journal.data.local.PlannerTemplateEntity
 import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.TradeSetupEntity
+import ir.trader.journal.data.local.TradingPeriodGoalEntity
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
 import ir.trader.journal.data.repository.ReminderBackupSnapshot
@@ -35,7 +36,7 @@ data class FullAppBackupPayload(
  */
 object FullAppBackupCodec {
     private const val FORMAT = "life-trading-assistant-full-backup"
-    const val SCHEMA_VERSION = 8
+    const val SCHEMA_VERSION = 9
     private const val MAX_JSON_CHARS = 10_000_000
 
     fun encode(payload: FullAppBackupPayload): String {
@@ -53,6 +54,7 @@ object FullAppBackupCodec {
                 .put("habitLogs", JSONArray().apply { room.habitLogs.forEach { put(it.toJson()) } })
                 .put("tradeRecords", JSONArray().apply { room.tradeRecords.forEach { put(it.toJson()) } })
                 .put("tradeSetups", JSONArray().apply { room.tradeSetups.forEach { put(it.toJson()) } })
+                .put("tradingPeriodGoals", JSONArray().apply { room.tradingPeriodGoals.forEach { put(it.toJson()) } })
                 .put("workoutPlans", JSONArray().apply { room.workoutPlans.forEach { put(it.toJson()) } })
                 .put("workoutSessions", JSONArray().apply { room.workoutSessions.forEach { put(it.toJson()) } })
                 .put("exerciseSets", JSONArray().apply { room.exerciseSets.forEach { put(it.toJson()) } })
@@ -102,6 +104,7 @@ object FullAppBackupCodec {
             mt5InboxEvents = room.getJSONArray("mt5InboxEvents").decodeItems { toMt5InboxEvent() },
             plannerTemplates = (room.optJSONArray("plannerTemplates") ?: JSONArray()).decodeItems { toPlannerTemplate() },
             tradeSetups = (room.optJSONArray("tradeSetups") ?: JSONArray()).decodeItems { toTradeSetup() },
+            tradingPeriodGoals = (room.optJSONArray("tradingPeriodGoals") ?: JSONArray()).decodeItems { toTradingPeriodGoal() },
         )
         val reminderSnapshot = ReminderBackupSnapshot(
             reminders = root.getJSONArray("reminders").decodeItems { toReminder() },
@@ -222,6 +225,25 @@ object FullAppBackupCodec {
         emotionAfter = intOrNull("emotionAfter"),
         mistakeTagsJson = stringOrNull("mistakeTagsJson"),
         planAdherence = if (isNull("planAdherence")) null else getBoolean("planAdherence"),
+    )
+
+    private fun TradingPeriodGoalEntity.toJson() = JSONObject()
+        .put("id", id)
+        .put("periodType", periodType)
+        .put("metricType", metricType)
+        .putNullable("currencyCode", currencyCode)
+        .put("targetValue", targetValue)
+        .put("createdAtEpochMillis", createdAtEpochMillis)
+        .put("updatedAtEpochMillis", updatedAtEpochMillis)
+
+    private fun JSONObject.toTradingPeriodGoal() = TradingPeriodGoalEntity(
+        id = getString("id"),
+        periodType = getString("periodType"),
+        metricType = getString("metricType"),
+        currencyCode = stringOrNull("currencyCode"),
+        targetValue = getDouble("targetValue"),
+        createdAtEpochMillis = getLong("createdAtEpochMillis"),
+        updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
     )
 
     private fun TradeSetupEntity.toJson() = JSONObject()

@@ -17,6 +17,7 @@ import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.repository.TradeAttachmentStorage
 import ir.trader.journal.data.local.TradeSetupEntity
+import ir.trader.journal.data.local.TradingPeriodGoalEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
@@ -25,7 +26,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 /**
- * Complete in-memory logical snapshot of the 17 portable Room tables.
+ * Complete in-memory logical snapshot of the 18 portable Room tables.
  * Trade photo metadata and files are device-local and deliberately excluded from this snapshot.
  */
 data class FullAppRoomSnapshot(
@@ -47,6 +48,7 @@ data class FullAppRoomSnapshot(
     val mt5InboxEvents: List<Mt5NotificationInboxEntity>,
     val plannerTemplates: List<PlannerTemplateEntity> = emptyList(),
     val tradeSetups: List<TradeSetupEntity> = emptyList(),
+    val tradingPeriodGoals: List<TradingPeriodGoalEntity> = emptyList(),
 )
 
 class FullAppRoomBackupRepository(
@@ -77,6 +79,7 @@ class FullAppRoomBackupRepository(
                 mt5InboxEvents = database.mt5NotificationInboxDao().observeRecent(500).first(),
                 plannerTemplates = database.plannerTemplateDao().observeAll().first(),
                 tradeSetups = database.tradeSetupDao().observeAll().first(),
+                tradingPeriodGoals = database.tradingPeriodGoalDao().observeAll().first(),
             ).also(::validateSnapshot)
         }
 
@@ -93,11 +96,13 @@ class FullAppRoomBackupRepository(
             val inbox = database.mt5NotificationInboxDao()
             val templates = database.plannerTemplateDao()
             val tradeSetups = database.tradeSetupDao()
+            val tradingGoals = database.tradingPeriodGoalDao()
 
             // Delete children before parents to preserve foreign-key constraints.
             inbox.clearAll()
             templates.clearAll()
             tradeSetups.clearAll()
+            tradingGoals.clearAll()
             database.financeTransactionDao().clearAll()
             database.calendarEventDao().clearAll()
             database.focusSessionDao().clearAll()
@@ -133,6 +138,7 @@ class FullAppRoomBackupRepository(
             }
             snapshot.plannerTemplates.forEach { templates.upsert(it) }
             snapshot.tradeSetups.forEach { tradeSetups.upsert(it) }
+            snapshot.tradingPeriodGoals.forEach { tradingGoals.upsert(it) }
         }
     }
 
@@ -158,6 +164,21 @@ class FullAppRoomBackupRepository(
         unique("habits", snapshot.habits.map { it.id })
         unique("trade records", snapshot.tradeRecords.map { it.id })
         unique("trade setups", snapshot.tradeSetups.map { it.id })
+        unique("trading period goals", snapshot.tradingPeriodGoals.map { it.id })
+        require(snapshot.tradingPeriodGoals.all { goal ->
+            goal.periodType in setOf("WEEKLY", "MONTHLY") &&
+                goal.metricType in setOf("REALIZED_R", "PROFIT_LOSS", "TRADE_COUNT", "DISCIPLINE") &&
+                goal.targetValue.isFinite() && goal.targetValue > 0.0 &&
+                goal.createdAtEpochMillis > 0L && goal.updatedAtEpochMillis >= goal.createdAtEpochMillis &&
+                when (goal.metricType) {
+                    "PROFIT_LOSS" -> goal.currencyCode != null &&
+                        goal.currencyCode == goal.currencyCode.uppercase(java.util.Locale.ROOT) &&
+                        runCatching { java.util.Currency.getInstance(goal.currencyCode) }.isSuccess
+                    else -> goal.currencyCode == null
+                } &&
+                (goal.metricType != "TRADE_COUNT" || goal.targetValue % 1.0 == 0.0) &&
+                (goal.metricType != "DISCIPLINE" || goal.targetValue in 1.0..100.0)
+        }) { "Invalid trading period goal in backup" }
         unique("workout plans", snapshot.workoutPlans.map { it.id })
         unique("workout sessions", snapshot.workoutSessions.map { it.id })
         unique("exercise sets", snapshot.exerciseSets.map { it.id })

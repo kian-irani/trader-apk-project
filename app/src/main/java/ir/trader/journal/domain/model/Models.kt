@@ -21,6 +21,7 @@ data class AppSettings(
     val notificationsEnabled: Boolean = true,
     val tradingWindows: List<PlannerTimeWindow> = emptyList(),
     val selectedPlannerTemplateId: String = "builtin:trading-day",
+    val tradingGoalAlertSoundUri: String? = null,
 ) {
     init {
         require(displayName.length <= 60)
@@ -35,6 +36,10 @@ data class AppSettings(
         require(trainingDaysMask in 0..127)
         require(tradingWindows.size <= 8 && tradingWindows.map { it.id }.distinct().size == tradingWindows.size)
         require(selectedPlannerTemplateId.isNotBlank())
+        require(tradingGoalAlertSoundUri == null ||
+            (tradingGoalAlertSoundUri.length <= 2048 && runCatching {
+                java.net.URI(tradingGoalAlertSoundUri).scheme != null
+            }.getOrDefault(false)))
         require(enabledModules.none(String::isBlank))
     }
 }

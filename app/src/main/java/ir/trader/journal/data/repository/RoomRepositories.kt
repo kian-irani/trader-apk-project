@@ -1,5 +1,7 @@
 package ir.trader.journal.data.repository
 
+import ir.trader.journal.data.local.TradingPeriodGoalEntity
+import ir.trader.journal.data.local.TradingPeriodGoalDao
 import ir.trader.journal.data.local.*
 import ir.trader.journal.domain.model.*
 import ir.trader.journal.domain.repository.*
@@ -348,4 +350,43 @@ private fun String?.toMistakeTags(): List<String> {
     if (this.isNullOrBlank()) return emptyList()
     val json = JSONArray(this)
     return buildList { for (index in 0 until json.length()) add(json.getString(index)) }
+}
+
+
+class RoomTradingGoalRepository(
+    private val dao: TradingPeriodGoalDao,
+) {
+    fun observeGoals(): Flow<List<ir.trader.journal.domain.trading.TradingPeriodGoal>> =
+        dao.observeAll().map { rows ->
+            rows.map { row ->
+                ir.trader.journal.domain.trading.TradingPeriodGoal(
+                    id = row.id,
+                    period = ir.trader.journal.domain.trading.TradingGoalPeriod.valueOf(row.periodType),
+                    metric = ir.trader.journal.domain.trading.TradingGoalMetric.valueOf(row.metricType),
+                    currencyCode = row.currencyCode,
+                    targetValue = row.targetValue,
+                    createdAtEpochMillis = row.createdAtEpochMillis,
+                    updatedAtEpochMillis = row.updatedAtEpochMillis,
+                )
+            }
+        }
+
+    suspend fun saveGoal(goal: ir.trader.journal.domain.trading.TradingPeriodGoal) {
+        dao.upsert(
+            TradingPeriodGoalEntity(
+                id = goal.id,
+                periodType = goal.period.name,
+                metricType = goal.metric.name,
+                currencyCode = goal.currencyCode,
+                targetValue = goal.targetValue,
+                createdAtEpochMillis = goal.createdAtEpochMillis,
+                updatedAtEpochMillis = goal.updatedAtEpochMillis,
+            ),
+        )
+    }
+
+    suspend fun deleteGoal(goalId: String) {
+        require(goalId.isNotBlank())
+        dao.delete(goalId)
+    }
 }
