@@ -1,8 +1,8 @@
 # وضعیت جاری پروژه
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
-Room schema v10 · full-app backup codec v7.
-CI: UI-V2.6 پس از سبزشدن Android Debug + Room schema روی exact head `15162e98910f` در PR #396 squash-merge شد؛ TRADE-EDIT اکنون در شاخه مستقل در جریان است.
+Room schema v11 · full-app backup codec v8.
+CI: PR #397 ابتدا در docs-sync به‌علت stale schema/codec badges شکست خورد؛ README/fa، FEATURES و STATUS به Room v11 و backup v8 همگام شدند. اجرای کامل Android Debug + Room schema روی exact head الزامی است.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
