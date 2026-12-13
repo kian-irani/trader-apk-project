@@ -1,4 +1,5 @@
 ## Unreleased
+- Add immutable initial-risk snapshots, timestamped manual open-trade marks and append-only closed-trade edit history; preserve history and risk baselines in Room migrations and encrypted full-app backups.
 - Localize onboarding and Settings module labels in Persian/English and preserve wizard step and module selections across saved-state recreation.
 - Redesign the welcome guide with the shared v2 hero and dependency-aware onboarding module choices; keep setup local, reversible and reduced-motion aware.
 - Replace typed max-trades, cooldown and drawdown settings with accessible bounded steppers; preserve unset rules until explicit user selection and expose retryable save state.
