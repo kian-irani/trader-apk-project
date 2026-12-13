@@ -82,6 +82,9 @@ data class TradeRecordEntity(
     val emotionAfter: Int? = null,
     val mistakeTagsJson: String? = null,
     val planAdherence: Boolean? = null,
+    val initialStopLoss: Double? = null,
+    val manualMarkPrice: Double? = null,
+    val manualMarkAtEpochMillis: Long? = null,
 ) {
     init {
         require(accountAlias == null || (accountAlias == accountAlias.trim() && accountAlias.isNotBlank() && accountAlias.length <= 64))
@@ -90,6 +93,30 @@ data class TradeRecordEntity(
     }
 }
 
+
+@Entity(
+    tableName = "trade_edit_history",
+    indices = [
+        Index(value = ["tradeId"]),
+        Index(value = ["tradeId", "revision"], unique = true),
+    ],
+    foreignKeys = [
+        ForeignKey(
+            entity = TradeRecordEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["tradeId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+)
+data class TradeEditHistoryEntity(
+    @PrimaryKey val id: String,
+    val tradeId: String,
+    val revision: Int,
+    val editedAtEpochMillis: Long,
+    val reason: String?,
+    val changesJson: String,
+)
 
 @Entity(
     tableName = "trade_attachments",
@@ -396,6 +423,27 @@ interface TradeRecordDao {
 }
 
 @Dao
+interface TradeEditHistoryDao {
+    @Query("SELECT * FROM trade_edit_history WHERE tradeId = :tradeId ORDER BY revision ASC")
+    fun observeForTrade(tradeId: String): Flow<List<TradeEditHistoryEntity>>
+
+    @Query("SELECT * FROM trade_edit_history WHERE tradeId = :tradeId ORDER BY revision ASC")
+    suspend fun getForTrade(tradeId: String): List<TradeEditHistoryEntity>
+
+    @Query("SELECT * FROM trade_edit_history ORDER BY tradeId ASC, revision ASC")
+    suspend fun getAll(): List<TradeEditHistoryEntity>
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insert(row: TradeEditHistoryEntity)
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertAll(rows: List<TradeEditHistoryEntity>)
+
+    @Query("DELETE FROM trade_edit_history")
+    suspend fun clearAll()
+}
+
+@Dao
 interface TradeAttachmentDao {
     @Query("SELECT * FROM trade_attachments WHERE tradeId = :tradeId ORDER BY createdAtEpochMillis ASC")
     fun observeForTrade(tradeId: String): Flow<List<TradeAttachmentEntity>>
@@ -666,7 +714,7 @@ interface Mt5NotificationInboxDao {
 @Database(
     entities = [
         PlannerTaskEntity::class, PlannerTemplateEntity::class, DailyTaskStatusEntity::class, SleepRecordEntity::class, HabitEntity::class,
-        HabitLogEntity::class, TradeRecordEntity::class, TradeAttachmentEntity::class, TradeSetupEntity::class, TradingPeriodGoalEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
+        HabitLogEntity::class, TradeRecordEntity::class, TradeEditHistoryEntity::class, TradeAttachmentEntity::class, TradeSetupEntity::class, TradingPeriodGoalEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
         ExerciseSetEntity::class, HydrationEntryEntity::class, NutritionEntryEntity::class, FocusSessionEntity::class,
         CalendarEventEntity::class, FinanceTransactionEntity::class, Mt5TradeIdentityEntity::class, Mt5NotificationInboxEntity::class,
     ],
@@ -679,6 +727,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun sleepRecordDao(): SleepRecordDao
     abstract fun habitDao(): HabitDao
     abstract fun tradeRecordDao(): TradeRecordDao
+    abstract fun tradeEditHistoryDao(): TradeEditHistoryDao
     abstract fun tradeAttachmentDao(): TradeAttachmentDao
     abstract fun tradeSetupDao(): TradeSetupDao
     abstract fun tradingPeriodGoalDao(): TradingPeriodGoalDao
@@ -691,7 +740,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun mt5TradeIdentityDao(): Mt5TradeIdentityDao
     abstract fun mt5NotificationInboxDao(): Mt5NotificationInboxDao
     companion object {
-        const val SCHEMA_VERSION = 13
+        const val SCHEMA_VERSION = 14
         const val DATABASE_NAME = "trader-journal.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -811,6 +860,20 @@ abstract class TraderDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_13_14 = object : Migration(13, 14) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("ALTER TABLE trade_records ADD COLUMN initialStopLoss REAL")
+                database.execSQL("ALTER TABLE trade_records ADD COLUMN manualMarkPrice REAL")
+                database.execSQL("ALTER TABLE trade_records ADD COLUMN manualMarkAtEpochMillis INTEGER")
+                database.execSQL("UPDATE trade_records SET initialStopLoss = stopLoss WHERE stopLoss IS NOT NULL")
+                database.execSQL(
+                    "CREATE TABLE IF NOT EXISTS trade_edit_history (id TEXT NOT NULL, tradeId TEXT NOT NULL, revision INTEGER NOT NULL, editedAtEpochMillis INTEGER NOT NULL, reason TEXT, changesJson TEXT NOT NULL, PRIMARY KEY(id), FOREIGN KEY(tradeId) REFERENCES trade_records(id) ON UPDATE NO ACTION ON DELETE CASCADE)",
+                )
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_trade_edit_history_tradeId ON trade_edit_history(tradeId)")
+                database.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_trade_edit_history_tradeId_revision ON trade_edit_history(tradeId, revision)")
+            }
+        }
+
         val MIGRATION_8_9 = object : Migration(8, 9) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL("ALTER TABLE planner_tasks ADD COLUMN generatedFromTemplateId TEXT")
@@ -827,6 +890,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13).build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13, TraderDatabase.MIGRATION_13_14).build().also { instance = it }
     }
 }
