@@ -315,8 +315,6 @@ class RoomMigrationTest {
         database.execSQL("CREATE INDEX index_trade_records_symbol ON trade_records(symbol)")
         database.execSQL("DROP INDEX IF EXISTS index_trade_setups_isArchived")
         database.execSQL("DROP TABLE IF EXISTS trade_setups")
-        database.execSQL("DROP INDEX IF EXISTS index_planner_templates_updatedAtEpochMillis")
-        database.execSQL("DROP TABLE IF EXISTS planner_templates")
     }
 
     private companion object {
