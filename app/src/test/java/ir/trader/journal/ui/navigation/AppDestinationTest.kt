@@ -16,7 +16,7 @@ class AppDestinationTest {
     @Test
     fun everyDestinationHasLabelAndRoute() {
         AppDestination.entries.forEach { destination ->
-            assertFalse(destination.label.isBlank())
+            assertTrue(destination.labelRes != 0)
             assertFalse(destination.route.isBlank())
         }
     }
