@@ -88,6 +88,7 @@ fun AppNavigation(container: TraderAppContainer) {
     val visiblePrimaryDestinations = AppDestination.primary.filter { it.isAvailable(settings.enabledModules) }
     val scope = rememberCoroutineScope()
     val appContext = LocalContext.current.applicationContext
+    val missingTemplateMessage = stringResource(R.string.nav_planner_template_missing)
     val zoneId = remember(settings.timezoneId) { ZoneId.of(settings.timezoneId) }
     val today = LocalDate.now(zoneId)
     var selectedDate by remember(settings.timezoneId) { mutableStateOf(today) }
@@ -523,7 +524,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     templates = plannerTemplates,
                     onPreviewGeneration = { templateId, startDate, dayCount ->
                         val template = plannerTemplates.firstOrNull { it.id == templateId }
-                            ?: error(appContext.getString(R.string.nav_planner_template_missing))
+                            ?: error(missingTemplateMessage)
                         val existingTasks = container.plannerRepository.observeTasks().first()
                         val endDate = startDate.plusDays((dayCount - 1).toLong())
                         val rangeStatuses = container.plannerRepository.getStatusesBetween(
