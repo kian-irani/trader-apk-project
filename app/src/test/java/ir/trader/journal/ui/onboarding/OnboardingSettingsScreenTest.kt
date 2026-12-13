@@ -596,6 +596,9 @@ class OnboardingSettingsScreenTest {
         }
 
         composeRule.onNodeWithTag("settings_module_trading").performScrollTo().performClick()
+        composeRule.onNodeWithText(
+            "با غیرفعال‌کردن ترید، بخش‌های وابسته پنهان شدند: ژورنال معاملات، گزارش‌ها و تحلیل. داده‌های ذخیره‌شده حذف نشدند.",
+        ).assertIsDisplayed()
         composeRule.onNodeWithTag("settings_module_dependency_notice").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("داده‌های ثبت‌شده حذف نمی‌شوند", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
