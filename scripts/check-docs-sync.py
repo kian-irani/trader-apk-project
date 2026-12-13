@@ -63,6 +63,17 @@ if link_check.returncode:
     details = (link_check.stdout + link_check.stderr).strip()
     errors.append("relative link validation failed: " + (details or "check-repo-links.py failed"))
 
+# Validate the bilingual repository showcase and reproducible visual inputs.
+showcase_check = subprocess.run(
+    [sys.executable, str(ROOT / "scripts/test-repo-showcase.py")],
+    cwd=ROOT,
+    text=True,
+    capture_output=True,
+)
+if showcase_check.returncode:
+    details = (showcase_check.stdout + showcase_check.stderr).strip()
+    errors.append("repository showcase validation failed: " + (details or "test-repo-showcase.py failed"))
+
 if errors:
     print("\n".join(f"ERROR: {item}" for item in errors))
     sys.exit(1)

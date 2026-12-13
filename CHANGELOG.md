@@ -1,3 +1,8 @@
+## Unreleased — Repository showcase refresh
+
+- Reconciled the bilingual README and source-derived artwork with the merged MT5 exact-match audit/Undo behavior; clarified that vector UI previews are mockups, not device captures.
+- Added a local showcase consistency test for README image alt text, SVG inputs and reproducible artwork export mappings.
+
 ## Unreleased — MT5 exact-match auto-close and audit
 
 - Persist parsed MT5 ticket identities per trade and preserve structured event details without storing raw notification text.

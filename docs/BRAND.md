@@ -12,7 +12,7 @@
 1. Life planning and trading records in one Native Android workspace.
 2. Kotlin + Jetpack Compose with Room/DataStore local persistence.
 3. Persian-first RTL interface, bundled Vazirmatn/Inter typography and timezone-aware planning.
-4. User-controlled integrations; MT5 requires dual consent and explicit trade-import confirmation.
+4. User-controlled integrations; MT5 requires dual consent, applies only unique exact account + source-ticket full-volume DEAL closes, and retains audit/Undo with ambiguous events sent to Review.
 5. Wellness and focus records complement daily structure without prescribing medical or financial targets.
 
 ## Native visual tokens

@@ -86,8 +86,8 @@ def shape_persian_labels(image_path: Path) -> None:
         fa_text(draw, (90, 855, 985, 955), (960, 895), "ترجیحات نمایش و بازار", 25, muted, surface)
         fa_text(draw, (90, 1030, 985, 1155), (960, 1075), "اعلان‌های برنامه", 34, white, surface)
         fa_text(draw, (90, 1110, 985, 1210), (960, 1150), "نیازمند مجوز Android", 25, muted, surface)
-        fa_text(draw, (90, 1350, 985, 1485), (960, 1395), "ثبت خودکار از اعلان MT5", 32, white, surface)
-        fa_text(draw, (90, 1440, 985, 1545), (960, 1480), "در نسخه فعلی عمداً غیرفعال است", 24, muted, surface)
+        fa_text(draw, (90, 1350, 985, 1485), (960, 1395), "ثبت اعلان MT5 با رضایت دوگانه", 30, white, surface)
+        fa_text(draw, (90, 1440, 985, 1545), (960, 1480), "تطبیق دقیق؛ رویداد مبهم در صف بازبینی", 22, muted, surface)
         fa_text(draw, (72, 1765, 1008, 1890), (540, 1810), "ذخیره تنظیمات", 34, white, (27, 42, 23))
 
     image.save(image_path, optimize=True)
