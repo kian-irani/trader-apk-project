@@ -49,7 +49,8 @@ class RoomMigrationTest {
         legacy.close()
 
         val room = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13)
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13,
+                TraderDatabase.MIGRATION_13_14, TraderDatabase.MIGRATION_13_14)
             .allowMainThreadQueries()
             .build()
         try {
@@ -73,7 +74,7 @@ class RoomMigrationTest {
                 assertTrue(cursor.isNull(1))
                 assertTrue(cursor.isNull(2))
             }
-            assertEquals(13, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(14, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
             migrated.query("SELECT generatedFromTemplateId, generatedFromTemplateVersion, generatedFingerprint FROM planner_tasks WHERE id='task-v1'").use { cursor ->
                 assertTrue(cursor.moveToFirst())
                 assertTrue(cursor.isNull(0))
@@ -121,7 +122,8 @@ class RoomMigrationTest {
         legacy.close()
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V8)
-            .addMigrations(TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13)
+            .addMigrations(TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13,
+                TraderDatabase.MIGRATION_13_14, TraderDatabase.MIGRATION_13_14)
             .allowMainThreadQueries()
             .build()
         try {
@@ -139,7 +141,7 @@ class RoomMigrationTest {
                 assertTrue(cursor.moveToFirst())
                 assertEquals(0, cursor.getInt(0))
             }
-            assertEquals(13, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(14, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V8)
@@ -175,7 +177,8 @@ class RoomMigrationTest {
         legacy.close()
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V7)
-            .addMigrations(TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13)
+            .addMigrations(TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13,
+                TraderDatabase.MIGRATION_13_14, TraderDatabase.MIGRATION_13_14)
             .allowMainThreadQueries()
             .build()
         try {
@@ -191,7 +194,7 @@ class RoomMigrationTest {
                 }
             }
             assertTrue(priceIsNullable)
-            assertEquals(13, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(14, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
             database.execSQL(
                 "INSERT INTO mt5_notification_inbox (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) VALUES ('market-order', 'market-digest', '111111', 'ORDER', '900002', 'SELL', 0.02, 'BTCUSD', NULL, NULL, NULL, NULL, NULL, 120, 130, 'PENDING')",
             )
@@ -222,7 +225,8 @@ class RoomMigrationTest {
         legacy.close()
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V9)
-            .addMigrations(TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13)
+            .addMigrations(TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13,
+                TraderDatabase.MIGRATION_13_14, TraderDatabase.MIGRATION_13_14)
             .allowMainThreadQueries()
             .build()
         try {
@@ -248,7 +252,7 @@ class RoomMigrationTest {
                 assertTrue(cursor.moveToFirst())
                 assertEquals(0, cursor.getInt(0))
             }
-            assertEquals(13, current.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(14, current.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V9)
@@ -257,7 +261,7 @@ class RoomMigrationTest {
 
     private fun rewindTradeJournalToV9(database: SupportSQLiteDatabase) {
         // These tables/columns were added after v9. Reconstruct the exact v12 inbox shape so
-        // the 9→10→11→12→13 chain under test exercises every migration rather than colliding
+        // the 9→10→11→12→13→14 chain under test exercises every migration rather than colliding
         // with objects left behind by Room's current-schema test database factory.
         database.execSQL("DROP TABLE IF EXISTS mt5_trade_identities")
         database.execSQL("DROP TABLE IF EXISTS trade_attachments")
