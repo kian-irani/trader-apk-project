@@ -145,9 +145,18 @@ fun OnboardingScreen(
         }.getOrNull()
     }
     val stepTitles = if (showTemplateSelection) {
-        listOf("شناسه و تنظیمات پایه", "روتین و بخش‌ها", "انتخاب قالب برنامه", "بازبینی و دسترسی‌های اختیاری")
+        listOf(
+            stringResource(R.string.v2_onboarding_step_identity),
+            stringResource(R.string.v2_onboarding_step_routine),
+            stringResource(R.string.v2_onboarding_step_template),
+            stringResource(R.string.v2_onboarding_step_review),
+        )
     } else {
-        listOf("شناسه و تنظیمات پایه", "روتین و بخش‌ها", "بازبینی و دسترسی‌های اختیاری")
+        listOf(
+            stringResource(R.string.v2_onboarding_step_identity),
+            stringResource(R.string.v2_onboarding_step_routine),
+            stringResource(R.string.v2_onboarding_step_review),
+        )
     }
     Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xxl),
@@ -161,41 +170,63 @@ fun OnboardingScreen(
                     value = displayName,
                     onValueChange = { displayName = it.take(60); error = null },
                     modifier = Modifier.fillMaxWidth().testTag("onboarding_display_name"),
-                    label = { Text("نام نمایشی (اختیاری)") },
+                    label = { Text(stringResource(R.string.v2_onboarding_display_name_label)) },
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = timezone,
                     onValueChange = { timezone = it.trim(); error = null },
                     modifier = Modifier.fillMaxWidth().testTag("onboarding_timezone"),
-                    label = { Text("منطقه زمانی") },
-                    supportingText = { Text("شناسه معتبر مانند Asia/Tehran یا Europe/Berlin") },
+                    label = { Text(stringResource(R.string.v2_onboarding_timezone_label)) },
+                    supportingText = { Text(stringResource(R.string.v2_onboarding_timezone_help)) },
                     singleLine = true,
                 )
-                ChoiceRow("زبان", locale, listOf("fa-IR" to "فارسی", "en-US" to "English")) { locale = it }
-                ChoiceRow("واحد اندازه‌گیری", units, listOf("metric" to "متریک", "imperial" to "امپریال")) { units = it }
+                ChoiceRow(
+                    stringResource(R.string.v2_onboarding_language_label),
+                    locale,
+                    listOf(
+                        "fa-IR" to stringResource(R.string.v2_onboarding_language_fa),
+                        "en-US" to stringResource(R.string.v2_onboarding_language_en),
+                    ),
+                ) { locale = it }
+                ChoiceRow(
+                    stringResource(R.string.v2_onboarding_units_label),
+                    units,
+                    listOf(
+                        "metric" to stringResource(R.string.v2_onboarding_units_metric),
+                        "imperial" to stringResource(R.string.v2_onboarding_units_imperial),
+                    ),
+                ) { units = it }
             }
             1 -> {
-                Text("روتین روزانه", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.v2_onboarding_routine_title), style = MaterialTheme.typography.titleMedium)
                 OutlinedTextField(
                     value = wakeTime,
                     onValueChange = { wakeTime = it.take(5); error = null },
                     modifier = Modifier.fillMaxWidth().testTag("onboarding_wake_time"),
-                    label = { Text("ساعت بیداری (HH:mm)") },
-                    supportingText = { Text("پیش‌فرض 07:30؛ قابل تغییر در تنظیمات") },
+                    label = { Text(stringResource(R.string.v2_onboarding_wake_time_label)) },
+                    supportingText = { Text(stringResource(R.string.v2_onboarding_wake_time_help)) },
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = sleepTime,
                     onValueChange = { sleepTime = it.take(5); error = null },
                     modifier = Modifier.fillMaxWidth().testTag("onboarding_sleep_time"),
-                    label = { Text("ساعت خواب (HH:mm)") },
-                    supportingText = { Text("پیش‌فرض 00:00؛ قابل تغییر در تنظیمات") },
+                    label = { Text(stringResource(R.string.v2_onboarding_sleep_time_label)) },
+                    supportingText = { Text(stringResource(R.string.v2_onboarding_sleep_time_help)) },
                     singleLine = true,
                 )
-                Text("روزهای تمرین", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.v2_onboarding_training_days_title), style = MaterialTheme.typography.titleSmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                    listOf("ش" to 32, "ی" to 64, "د" to 1, "س" to 2, "چ" to 4, "پ" to 8, "ج" to 16).forEach { (label, bit) ->
+                    listOf(
+                        stringResource(R.string.v2_onboarding_day_sat) to 32,
+                        stringResource(R.string.v2_onboarding_day_sun) to 64,
+                        stringResource(R.string.v2_onboarding_day_mon) to 1,
+                        stringResource(R.string.v2_onboarding_day_tue) to 2,
+                        stringResource(R.string.v2_onboarding_day_wed) to 4,
+                        stringResource(R.string.v2_onboarding_day_thu) to 8,
+                        stringResource(R.string.v2_onboarding_day_fri) to 16,
+                    ).forEach { (label, bit) ->
                         androidx.compose.material3.FilterChip(
                             selected = trainingDays and bit != 0,
                             onClick = { trainingDays = trainingDays xor bit },
@@ -208,8 +239,8 @@ fun OnboardingScreen(
                     value = symbol,
                     onValueChange = { symbol = it.uppercase().filter { c -> c in 'A'..'Z' || c in '0'..'9' || c in "._-" }.take(16); error = null },
                     modifier = Modifier.fillMaxWidth().testTag("onboarding_symbol"),
-                    label = { Text("نماد اصلی بازار") },
-                    supportingText = { Text("مثلاً XAUUSD؛ فقط برای نمایش و ژورنال دستی") },
+                    label = { Text(stringResource(R.string.v2_onboarding_symbol_label)) },
+                    supportingText = { Text(stringResource(R.string.v2_onboarding_symbol_help)) },
                     singleLine = true,
                 )
                 OutlinedTextField(
@@ -220,7 +251,7 @@ fun OnboardingScreen(
                     supportingText = { Text(tradingWindowsHelp) },
                     singleLine = false,
                 )
-                Text("بخش‌های فعال", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.v2_onboarding_modules_title), style = MaterialTheme.typography.titleMedium)
                 Text(
                     modulesHint,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -278,15 +309,15 @@ fun OnboardingScreen(
             } else {
                     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                         Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                            Text("پیش‌نمایش تنظیمات", style = MaterialTheme.typography.titleMedium)
-                            Text("منطقه زمانی: $timezone")
-                            Text("روتین: بیداری $wakeTime · خواب $sleepTime")
-                            Text("نماد ژورنال: $symbol")
+                            Text(stringResource(R.string.v2_onboarding_preview_title), style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.v2_onboarding_preview_timezone, timezone))
+                            Text(stringResource(R.string.v2_onboarding_preview_routine, wakeTime, sleepTime))
+                            Text(stringResource(R.string.v2_onboarding_preview_symbol, symbol))
                             Text(stringResource(R.string.planner_trading_windows_count, runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)))
-                            Text("روزهای تمرین: ${Integer.bitCount(trainingDays)} روز در هفته")
+                            Text(stringResource(R.string.v2_onboarding_preview_training_days, Integer.bitCount(trainingDays)))
                             Text(stringResource(R.string.v2_onboarding_modules_summary, AppModuleRegistry.modules.filter { it.id in enabledModules }.map { moduleTitles.getValue(it.id) }.joinToString(moduleListSeparator).ifBlank { noModulesSelected }))
                             Text(
-                                "هیچ معامله‌ای اجرا نمی‌شود و هیچ دسترسی‌ای به‌صورت خودکار درخواست نخواهد شد.",
+                                stringResource(R.string.v2_onboarding_trade_safety),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
@@ -294,29 +325,29 @@ fun OnboardingScreen(
                     TextButton(
                         onClick = { showPermissions = !showPermissions },
                         modifier = Modifier.fillMaxWidth().testTag("onboarding_permissions_toggle"),
-                    ) { Text(if (showPermissions) "بستن مدیریت دسترسی‌ها" else "مرکز دسترسی‌های اختیاری") }
+                    ) { Text(stringResource(if (showPermissions) R.string.v2_onboarding_permissions_close else R.string.v2_onboarding_permissions_open)) }
                     if (showPermissions) {
                         PermissionCenter()
                         TextButton(
                             onClick = { showPermissions = false },
                             modifier = Modifier.fillMaxWidth().testTag("onboarding_permissions_back"),
-                        ) { Text("بازگشت به پیش‌نمایش") }
+                        ) { Text(stringResource(R.string.v2_onboarding_permissions_back)) }
                     }
                 }
             else -> {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                     Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                        Text("پیش‌نمایش تنظیمات", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.v2_onboarding_preview_title), style = MaterialTheme.typography.titleMedium)
                         Text(stringResource(R.string.onboarding_template_selected, selectedTemplate?.name ?: stringResource(R.string.onboarding_template_not_selected)))
                         templatePreview?.let { Text(stringResource(R.string.onboarding_template_review_summary, it.tasksToUpsert.size, it.conflicts.size)) }
-                        Text("منطقه زمانی: $timezone")
-                        Text("روتین: بیداری $wakeTime · خواب $sleepTime")
-                        Text("نماد ژورنال: $symbol")
+                        Text(stringResource(R.string.v2_onboarding_preview_timezone, timezone))
+                        Text(stringResource(R.string.v2_onboarding_preview_routine, wakeTime, sleepTime))
+                        Text(stringResource(R.string.v2_onboarding_preview_symbol, symbol))
                         Text(stringResource(R.string.planner_trading_windows_count, runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)))
-                        Text("روزهای تمرین: ${Integer.bitCount(trainingDays)} روز در هفته")
+                        Text(stringResource(R.string.v2_onboarding_preview_training_days, Integer.bitCount(trainingDays)))
                         Text(stringResource(R.string.v2_onboarding_modules_summary, AppModuleRegistry.modules.filter { it.id in enabledModules }.joinToString(moduleListSeparator) { stringResource(moduleTitleResource(it.id)) }.ifBlank { noModulesSelected }))
                         Text(
-                            "هیچ معامله‌ای اجرا نمی‌شود و هیچ دسترسی‌ای به‌صورت خودکار درخواست نخواهد شد.",
+                            stringResource(R.string.v2_onboarding_trade_safety),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
@@ -324,13 +355,13 @@ fun OnboardingScreen(
                 TextButton(
                     onClick = { showPermissions = !showPermissions },
                     modifier = Modifier.fillMaxWidth().testTag("onboarding_permissions_toggle"),
-                ) { Text(if (showPermissions) "بستن مدیریت دسترسی‌ها" else "مرکز دسترسی‌های اختیاری") }
+                ) { Text(stringResource(if (showPermissions) R.string.v2_onboarding_permissions_close else R.string.v2_onboarding_permissions_open)) }
                 if (showPermissions) {
                     PermissionCenter()
                     TextButton(
                         onClick = { showPermissions = false },
                         modifier = Modifier.fillMaxWidth().testTag("onboarding_permissions_back"),
-                    ) { Text("بازگشت به پیش‌نمایش") }
+                    ) { Text(stringResource(R.string.v2_onboarding_permissions_back)) }
                 }
             }
         }
@@ -344,40 +375,40 @@ fun OnboardingScreen(
                 OutlinedButton(
                     onClick = { step -= 1; error = null },
                     modifier = Modifier.weight(1f).testTag("onboarding_back"),
-                ) { Text("مرحله قبل") }
+                ) { Text(stringResource(R.string.v2_onboarding_back)) }
             }
             if (step < (if (showTemplateSelection) 3 else 2)) {
                 Button(
                     onClick = {
                         when {
                             step == 0 && runCatching { ZoneId.of(timezone) }.isFailure ->
-                                error = "منطقه زمانی معتبر نیست."
+                                error = stringResource(R.string.v2_onboarding_error_timezone)
                             step == 1 && !wakeTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")) ->
-                                error = "ساعت بیداری باید با قالب HH:mm وارد شود."
+                                error = stringResource(R.string.v2_onboarding_error_wake_time)
                             step == 1 && !sleepTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")) ->
-                                error = "ساعت خواب باید با قالب HH:mm وارد شود."
+                                error = stringResource(R.string.v2_onboarding_error_sleep_time)
                             step == 1 && !symbol.matches(Regex("[A-Z0-9._-]{1,16}")) ->
-                                error = "نماد بازار را وارد کنید."
+                                error = stringResource(R.string.v2_onboarding_error_symbol)
                             step == 1 && runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure ->
                                 error = tradingWindowsError
                             showTemplateSelection && step == 2 && selectedTemplate == null ->
-                                error = "یک قالب برنامه انتخاب کنید."
+                                error = stringResource(R.string.v2_onboarding_error_template)
                             else -> { step += 1; error = null }
                         }
                     },
                     modifier = Modifier.weight(1f).testTag("onboarding_next"),
-                ) { Text("ادامه") }
+                ) { Text(stringResource(R.string.v2_onboarding_next)) }
             } else {
                 Button(
                     onClick = {
                         if (runCatching { ZoneId.of(timezone) }.isFailure) {
-                            error = "منطقه زمانی معتبر نیست."
+                            error = stringResource(R.string.v2_onboarding_error_timezone)
                         } else if (!wakeTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")) ||
                             !sleepTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d"))
                         ) {
-                            error = "ساعت خواب و بیداری باید با قالب HH:mm وارد شوند."
+                            error = stringResource(R.string.v2_onboarding_error_times)
                         } else if (!symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) {
-                            error = "نماد بازار را وارد کنید."
+                            error = stringResource(R.string.v2_onboarding_error_symbol)
                         } else if (runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure) {
                             error = tradingWindowsError
                         } else {
@@ -409,12 +440,12 @@ fun OnboardingScreen(
                         }
                     },
                     modifier = Modifier.weight(1f).testTag("onboarding_save"),
-                ) { Text("تأیید و شروع") }
+                ) { Text(stringResource(R.string.v2_onboarding_save)) }
             }
         }
         TextButton(
             onClick = { onComplete(initial.copy(hasCompletedOnboarding = true)) },
             modifier = Modifier.fillMaxWidth().testTag("onboarding_skip"),
-        ) { Text("رد کردن و استفاده از پیش‌فرض‌ها") }
+        ) { Text(stringResource(R.string.v2_onboarding_skip)) }
     }
 }
