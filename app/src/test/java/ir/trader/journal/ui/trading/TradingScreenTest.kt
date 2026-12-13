@@ -626,7 +626,7 @@ class TradingScreenTest {
             .performClick()
         compose.onNodeWithText("ثبت خودکار لغو شد").performScrollTo().assertIsDisplayed()
         assertTrue(
-            compose.onAllNodesWithTag("mt5_undo_auto-auto-close-undone")
+            compose.onAllNodesWithTag("mt5_undo_auto_auto-close-undone")
                 .fetchSemanticsNodes().isEmpty(),
         )
         compose.runOnIdle { assertEquals(listOf("auto-close-history"), undoRequests) }
