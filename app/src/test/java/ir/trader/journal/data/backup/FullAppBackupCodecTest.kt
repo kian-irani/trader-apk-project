@@ -62,6 +62,21 @@ class FullAppBackupCodecTest {
     }
 
     @Test
+    fun decodesVersionNineBackupWithoutMt5IdentityAndAutomaticAuditFields() {
+        val payload = samplePayload()
+        val legacyV9 = withoutMt5V10Fields(FullAppBackupCodec.encode(payload))
+            .replace("\"schemaVersion\":10", "\"schemaVersion\":9")
+
+        val decoded = FullAppBackupCodec.decode(legacyV9)
+
+        assertTrue(decoded.room.mt5TradeIdentities.isEmpty())
+        assertTrue(decoded.room.mt5InboxEvents.all { it.eventDetailsJson == null })
+        assertTrue(decoded.room.mt5InboxEvents.all { it.autoAppliedTradeId == null })
+        assertTrue(decoded.room.mt5InboxEvents.all { it.autoBeforeJson == null && it.autoAfterJson == null })
+        assertEquals(payload.room.tradingPeriodGoals, decoded.room.tradingPeriodGoals)
+    }
+
+    @Test
     fun decodesFrozenOriginalVersionOneBackupFixtureWithoutLosingLegacyRecords() {
         val fixture = requireNotNull(javaClass.getResource("/backup/legacy-full-app-v1.json"))
             .readText()
@@ -84,7 +99,7 @@ class FullAppBackupCodecTest {
 
     @Test
     fun legacyV6BackupWithoutPlaybookFieldsRestoresWithEmptyDefaults() {
-        val current = FullAppBackupCodec.encode(samplePayload())
+        val current = withoutMt5V10Fields(FullAppBackupCodec.encode(samplePayload()))
         val legacy = current
             .replace("\"schemaVersion\":10", "\"schemaVersion\":6")
             .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
