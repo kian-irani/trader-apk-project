@@ -36,6 +36,13 @@ interface HabitRepository {
 interface TradeRepository {
     fun observeTrades(): Flow<List<TradeRecord>>
     suspend fun saveTrade(trade: TradeRecord)
+    suspend fun editClosedTrade(
+        tradeId: String,
+        proposed: TradeRecord,
+        expectedUpdatedAtEpochMillis: Long,
+        editedAtEpochMillis: Long = System.currentTimeMillis(),
+    ): TradeRecord
+    suspend fun getTradeEditHistory(tradeId: String): List<TradeEditHistory>
     suspend fun deleteTrade(tradeId: String)
 }
 
