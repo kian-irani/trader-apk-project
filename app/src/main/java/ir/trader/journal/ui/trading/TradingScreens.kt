@@ -43,6 +43,8 @@ import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.TradeSetup
+import ir.trader.journal.domain.model.TradingAccountProfile
+import ir.trader.journal.domain.model.TradingInstrumentProfile
 import ir.trader.journal.domain.trading.TradeAnalytics
 import ir.trader.journal.domain.trading.TradeSetupAnalytics
 
@@ -68,6 +70,10 @@ fun TradingScreen(
     showSessionClock: Boolean = false,
     brokerUtcOffsetHours: Int? = null,
     setups: List<TradeSetup> = emptyList(),
+    accounts: List<TradingAccountProfile> = emptyList(),
+    instruments: List<TradingInstrumentProfile> = emptyList(),
+    onSaveAccount: (TradingAccountProfile) -> Unit = {},
+    onSaveInstrument: (TradingInstrumentProfile) -> Unit = {},
     onSaveSetup: (TradeSetup) -> Unit = {},
     onArchiveSetup: (String) -> Unit = {},
     localeTag: String = "fa-IR",
@@ -158,6 +164,12 @@ fun TradingScreen(
 
     Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
         TradingScreenHeader(riskEvaluations = riskEvaluations, showSessionClock = showSessionClock, brokerUtcOffsetHours = brokerUtcOffsetHours)
+        TradingMetadataSection(
+            accounts = accounts,
+            instruments = instruments,
+            onSaveAccount = onSaveAccount,
+            onSaveInstrument = onSaveInstrument,
+        )
         TradeSummarySection(closed = closed, groups = closedGroups)
 
         TradeSetupsSection(
@@ -325,6 +337,7 @@ fun TradingScreen(
         editingTrade = editing,
         defaultSymbol = primarySymbol,
         setups = setups,
+        accounts = accounts,
         setupEditorVisible = setupEditorVisible,
         editingSetup = editingSetup,
         archiveSetupTarget = archiveSetupTarget,
