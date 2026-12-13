@@ -7,6 +7,8 @@ on:
       - 'assets/**'
       - 'docs/screenshots/**'
       - 'scripts/render-artwork.py'
+      - 'scripts/verify-artwork-reproducible.py'
+      - 'scripts/test-repo-showcase.py'
   workflow_dispatch:
 
 concurrency:
@@ -26,11 +28,17 @@ jobs:
           python-version: '3.12'
       - name: Install SVG renderer
         run: python -m pip install --disable-pip-version-check cairosvg pillow
-      - name: Render PNG artwork
-        run: python3 scripts/render-artwork.py --out artwork-export
+      - name: Render PNG artwork twice
+        run: |
+          python3 scripts/render-artwork.py --out artwork-export-first
+          python3 scripts/render-artwork.py --out artwork-export-second
+      - name: Verify byte-for-byte reproducibility
+        run: python3 scripts/verify-artwork-reproducible.py artwork-export-first artwork-export-second
+      - name: Run repository showcase regression checks
+        run: python3 scripts/test-repo-showcase.py
       - uses: actions/upload-artifact@v4
         with:
           name: Life-Trading-Assistant-Artwork-PNG
-          path: artwork-export/*.png
+          path: artwork-export-first/*.png
           if-no-files-found: error
           retention-days: 30
