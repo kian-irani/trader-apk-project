@@ -14,6 +14,7 @@ import ir.trader.journal.data.local.PlannerTaskEntity
 import ir.trader.journal.data.local.PlannerTemplateEntity
 import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
+import ir.trader.journal.data.local.TradeEditHistoryEntity
 import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
@@ -35,7 +36,7 @@ data class FullAppBackupPayload(
  */
 object FullAppBackupCodec {
     private const val FORMAT = "life-trading-assistant-full-backup"
-    const val SCHEMA_VERSION = 7
+    const val SCHEMA_VERSION = 8
     private const val MAX_JSON_CHARS = 10_000_000
 
     fun encode(payload: FullAppBackupPayload): String {
@@ -53,6 +54,7 @@ object FullAppBackupCodec {
                 .put("habitLogs", JSONArray().apply { room.habitLogs.forEach { put(it.toJson()) } })
                 .put("tradeRecords", JSONArray().apply { room.tradeRecords.forEach { put(it.toJson()) } })
                 .put("tradeSetups", JSONArray().apply { room.tradeSetups.forEach { put(it.toJson()) } })
+                .put("tradeEditHistory", JSONArray().apply { room.tradeEditHistory.forEach { put(it.toJson()) } })
                 .put("workoutPlans", JSONArray().apply { room.workoutPlans.forEach { put(it.toJson()) } })
                 .put("workoutSessions", JSONArray().apply { room.workoutSessions.forEach { put(it.toJson()) } })
                 .put("exerciseSets", JSONArray().apply { room.exerciseSets.forEach { put(it.toJson()) } })
@@ -102,6 +104,7 @@ object FullAppBackupCodec {
             mt5InboxEvents = room.getJSONArray("mt5InboxEvents").decodeItems { toMt5InboxEvent() },
             plannerTemplates = (room.optJSONArray("plannerTemplates") ?: JSONArray()).decodeItems { toPlannerTemplate() },
             tradeSetups = (room.optJSONArray("tradeSetups") ?: JSONArray()).decodeItems { toTradeSetup() },
+            tradeEditHistory = (room.optJSONArray("tradeEditHistory") ?: JSONArray()).decodeItems { toTradeEditHistory() },
         )
         val reminderSnapshot = ReminderBackupSnapshot(
             reminders = root.getJSONArray("reminders").decodeItems { toReminder() },
@@ -237,6 +240,23 @@ object FullAppBackupCodec {
         isArchived = getBoolean("isArchived"),
         createdAtEpochMillis = getLong("createdAtEpochMillis"),
         updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
+    )
+
+    private fun TradeEditHistoryEntity.toJson() = JSONObject()
+        .put("id", id)
+        .put("tradeId", tradeId)
+        .put("revision", revision)
+        .put("editedAtEpochMillis", editedAtEpochMillis)
+        .put("beforeJson", beforeJson)
+        .put("afterJson", afterJson)
+
+    private fun JSONObject.toTradeEditHistory() = TradeEditHistoryEntity(
+        id = getString("id"),
+        tradeId = getString("tradeId"),
+        revision = getLong("revision"),
+        editedAtEpochMillis = getLong("editedAtEpochMillis"),
+        beforeJson = getString("beforeJson"),
+        afterJson = getString("afterJson"),
     )
 
     private fun WorkoutPlanEntity.toJson() = JSONObject()
