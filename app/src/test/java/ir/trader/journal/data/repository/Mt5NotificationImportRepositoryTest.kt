@@ -311,9 +311,14 @@ class Mt5NotificationImportRepositoryTest {
         val database = newDatabase()
         try {
             val inbox = database.mt5NotificationInboxDao()
+            val pending = pendingEvent(id = "out-of-order-close", side = "SELL")
+            val outOfOrderEvent = requireNotNull(
+                Mt5NotificationEventCodec.decode(pending.eventDetailsJson),
+            ).copy(postedAtEpochMillis = 1_600_000_000_000L)
             inbox.insertIfNew(
-                pendingEvent(id = "out-of-order-close", side = "SELL").copy(
+                pending.copy(
                     postedAtEpochMillis = 1_600_000_000_000L,
+                    eventDetailsJson = Mt5NotificationEventCodec.encode(outOfOrderEvent),
                 ),
             )
             val original = openTrade()
