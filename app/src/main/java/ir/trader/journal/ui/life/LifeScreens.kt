@@ -34,6 +34,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.components.TraderStateHost
 import ir.trader.journal.ui.components.TraderSectionHeader
@@ -64,10 +66,11 @@ import kotlinx.coroutines.launch
 
 private enum class LifeTab { SLEEP, HABITS, REMINDERS }
 
+@Composable
 private fun lifeTabTitle(tab: LifeTab): String = when (tab) {
-    LifeTab.SLEEP -> "خواب"
-    LifeTab.HABITS -> "عادت‌ها"
-    LifeTab.REMINDERS -> "یادآورها"
+    LifeTab.SLEEP -> stringResource(R.string.life_tab_sleep)
+    LifeTab.HABITS -> stringResource(R.string.life_tab_habits)
+    LifeTab.REMINDERS -> stringResource(R.string.life_tab_reminders)
 }
 
 @Composable
@@ -102,6 +105,22 @@ fun LifeScreen(
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
     val today = remember(zone) { LocalDate.now(zone) }
     val context = LocalContext.current
+    val healthConnectUnavailable = stringResource(R.string.life_health_connect_unavailable)
+    val sleepPermissionRevoked = stringResource(R.string.life_sleep_permission_revoked)
+    val noRecentSleepRecords = stringResource(R.string.life_no_recent_sleep_records)
+    val healthSyncFailed = stringResource(R.string.life_health_sync_failed)
+    val sleepPermissionDenied = stringResource(R.string.life_sleep_permission_denied)
+    val openHealthSettingsFailed = stringResource(R.string.life_open_health_settings_failed)
+    val deleteSleepFailed = stringResource(R.string.life_delete_sleep_failed)
+    val saveHabitFailed = stringResource(R.string.life_save_habit_failed)
+    val saveHabitLogFailed = stringResource(R.string.life_save_habit_log_failed)
+    val saveReminderFailed = stringResource(R.string.life_save_reminder_failed)
+    val deleteReminderFailed = stringResource(R.string.life_delete_reminder_failed)
+    val screenHeaderTitle = stringResource(R.string.life_header_title)
+    val screenHeaderSubtitle = stringResource(R.string.life_header_subtitle)
+    val disabledTitle = stringResource(R.string.life_disabled_title)
+    val disabledDescription = stringResource(R.string.life_disabled_description)
+    val loadingMessage = stringResource(R.string.life_loading)
     var notificationsGranted by remember {
         mutableStateOf(
             Build.VERSION.SDK_INT < 33 ||
