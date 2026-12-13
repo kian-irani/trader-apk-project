@@ -82,6 +82,12 @@ fun OnboardingScreen(
     val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
     val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
     val templateApplyError = stringResource(R.string.onboarding_template_apply_error)
+    val timezoneInvalidMessage = stringResource(R.string.v2_onboarding_error_timezone)
+    val wakeTimeInvalidMessage = stringResource(R.string.v2_onboarding_error_wake_time)
+    val sleepTimeInvalidMessage = stringResource(R.string.v2_onboarding_error_sleep_time)
+    val timesInvalidMessage = stringResource(R.string.v2_onboarding_error_times)
+    val symbolInvalidMessage = stringResource(R.string.v2_onboarding_error_symbol)
+    val templateSelectionError = stringResource(R.string.v2_onboarding_error_template)
     val modulesHint = stringResource(R.string.v2_onboarding_modules_hint)
     val modulesEnabledNotice = stringResource(R.string.v2_onboarding_modules_enabled_notice)
     val modulesDisabledNotice = stringResource(R.string.v2_onboarding_modules_disabled_notice)
@@ -345,7 +351,7 @@ fun OnboardingScreen(
                         Text(stringResource(R.string.v2_onboarding_preview_symbol, symbol))
                         Text(stringResource(R.string.planner_trading_windows_count, runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)))
                         Text(stringResource(R.string.v2_onboarding_preview_training_days, Integer.bitCount(trainingDays)))
-                        Text(stringResource(R.string.v2_onboarding_modules_summary, AppModuleRegistry.modules.filter { it.id in enabledModules }.joinToString(moduleListSeparator) { stringResource(moduleTitleResource(it.id)) }.ifBlank { noModulesSelected }))
+                        Text(stringResource(R.string.v2_onboarding_modules_summary, AppModuleRegistry.modules.filter { it.id in enabledModules }.map { moduleTitles.getValue(it.id) }.joinToString(moduleListSeparator).ifBlank { noModulesSelected }))
                         Text(
                             stringResource(R.string.v2_onboarding_trade_safety),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -382,17 +388,17 @@ fun OnboardingScreen(
                     onClick = {
                         when {
                             step == 0 && runCatching { ZoneId.of(timezone) }.isFailure ->
-                                error = stringResource(R.string.v2_onboarding_error_timezone)
+                                error = timezoneInvalidMessage
                             step == 1 && !wakeTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")) ->
-                                error = stringResource(R.string.v2_onboarding_error_wake_time)
+                                error = wakeTimeInvalidMessage
                             step == 1 && !sleepTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")) ->
-                                error = stringResource(R.string.v2_onboarding_error_sleep_time)
+                                error = sleepTimeInvalidMessage
                             step == 1 && !symbol.matches(Regex("[A-Z0-9._-]{1,16}")) ->
-                                error = stringResource(R.string.v2_onboarding_error_symbol)
+                                error = symbolInvalidMessage
                             step == 1 && runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure ->
                                 error = tradingWindowsError
                             showTemplateSelection && step == 2 && selectedTemplate == null ->
-                                error = stringResource(R.string.v2_onboarding_error_template)
+                                error = templateSelectionError
                             else -> { step += 1; error = null }
                         }
                     },
@@ -402,13 +408,13 @@ fun OnboardingScreen(
                 Button(
                     onClick = {
                         if (runCatching { ZoneId.of(timezone) }.isFailure) {
-                            error = stringResource(R.string.v2_onboarding_error_timezone)
+                            error = timezoneInvalidMessage
                         } else if (!wakeTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")) ||
                             !sleepTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d"))
                         ) {
-                            error = stringResource(R.string.v2_onboarding_error_times)
+                            error = timesInvalidMessage
                         } else if (!symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) {
-                            error = stringResource(R.string.v2_onboarding_error_symbol)
+                            error = symbolInvalidMessage
                         } else if (runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure) {
                             error = tradingWindowsError
                         } else {
