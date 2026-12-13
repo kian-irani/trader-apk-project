@@ -1,8 +1,8 @@
 # وضعیت جاری پروژه
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
-Main: dcf1c92c18d9fe7a433f64b51b61276667a14357 at checkpoint start; Room schema v14 · full-app backup codec v11.
-CI: PR #412 Trade Edit B1 passed Android Debug + Room schema on exact head a5ed84c; PR #415 vector navigation icons passed exact-head gate and merged as dcf1c92c.
+Main: d68dc76cabc8220714dcf89e6baaf6823134e3b4; Room schema v14 · full-app backup codec v11.
+CI: PRs #412, #415 and #417 passed Android Debug + Room schema on their exact head SHAs; #417 merged as d68dc76c.
 
 ## Milestone states
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
@@ -19,13 +19,13 @@ CI: PR #412 Trade Edit B1 passed Android Debug + Room schema on exact head a5ed8
 ## Verified changes on main
 - Navigation uses Material vector ImageVector icons instead of text glyphs; PR #415 exact-head Android Debug + Room schema succeeded.
 - Trade Edit B1: Room 13→14, schema v14, backup codec v11; PR #412 exact-head Android Debug + Room schema succeeded.
-- Navigation labels and shared copy use paired English/Persian resources; settings.localeTag now configures Android resources and RTL/LTR together; incremental scanner/tests are wired into native quality validation.
+- Navigation uses vector icons and paired English/Persian resources; settings.localeTag configures Android resources and RTL/LTR together; incremental scanner/tests are wired into native quality validation.
 - docs/SCREENSHOTS.md confirms only two genuine Compose Roborazzi renders; these are not emulator or physical-device captures.
 
 ## Open work / blockers
-- UI-I18N: only navigation files have been migrated in the current slice; all remaining UI Kotlin literals still need extraction. Full-tree scanner must eventually pass with no scope restriction.
+- UI-I18N: Navigation is merged; Wellness source now uses paired English/Persian resources with an English UI regression test and scanner scope expansion in the current PR. Life/Dashboard/other screens and full-tree zero-literal gate remain open.
 - O4, motion and accessibility: existing reduced-motion helper and shared semantics cover only part of UI; tablet/foldable and full TalkBack coverage are not implemented.
-- UI files remain large: WellnessScreens.kt ~700 lines, LifeScreens.kt ~570 lines, AppNavigation.kt ~630 lines before route extraction.
+- UI files remain large: WellnessScreens.kt ~730 lines after resource references, LifeScreens.kt ~570 lines; screen extraction/refactor remains open.
 - Screenshot PNG/preview provenance still needs a file-by-file audit; do not call mockups device captures.
 - MT5/Trade Edit B2/C and physical notification lifecycle remain open; old PR #404 targets a stale Room baseline and needs a fresh branch if resumed.
 
@@ -34,6 +34,6 @@ CI: PR #412 Trade Edit B1 passed Android Debug + Room schema on exact head a5ed8
 - Release-only settings, signing keystore/credentials and store publishing; never claim release readiness before these owner actions.
 
 ## Next
-1. Finish the navigation localization PR and verify its exact-head gate.
-2. Continue all remaining UI resource extraction with scanner scope expanded file-by-file.
+1. Finish Wellness localization exact-head CI and merge; migrate Life screens next.
+2. Expand scanner to Dashboard/Personal/Reports/Settings/Planner/Trading one tested feature at a time.
 3. Implement O4, motion/accessibility, screen refactors and Today/Trading redesign; then Trade Edit B2/C and MT5 acceptance.

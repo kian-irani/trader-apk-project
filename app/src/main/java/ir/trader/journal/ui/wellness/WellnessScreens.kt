@@ -24,6 +24,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.components.TraderStateHost
 import ir.trader.journal.ui.components.TraderSectionHeader
@@ -50,11 +52,12 @@ import kotlinx.coroutines.launch
 
 private enum class WellnessTab { WORKOUT, HYDRATION, NUTRITION, FOCUS }
 
+@Composable
 private fun wellnessTabTitle(tab: WellnessTab): String = when (tab) {
-    WellnessTab.WORKOUT -> "تمرین"
-    WellnessTab.HYDRATION -> "آب"
-    WellnessTab.NUTRITION -> "تغذیه"
-    WellnessTab.FOCUS -> "مطالعه و تمرکز"
+    WellnessTab.WORKOUT -> stringResource(R.string.wellness_tab_workout)
+    WellnessTab.HYDRATION -> stringResource(R.string.wellness_tab_hydration)
+    WellnessTab.NUTRITION -> stringResource(R.string.wellness_tab_nutrition)
+    WellnessTab.FOCUS -> stringResource(R.string.wellness_tab_focus)
 }
 
 @Composable
@@ -93,6 +96,7 @@ fun WellnessScreen(
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
+    val saveError = stringResource(R.string.wellness_save_error)
     val today = remember(zone) { LocalDate.now(zone) }
 
     fun perform(action: suspend () -> Unit) {
@@ -103,7 +107,7 @@ fun WellnessScreen(
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                error = "ذخیره اطلاعات انجام نشد. دوباره تلاش کنید."
+                error = saveError
             }
         }
     }
@@ -112,7 +116,7 @@ fun WellnessScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
-        TraderSectionHeader(title = "ورزش، تغذیه و تمرکز", subtitle = "تمرین، آب‌رسانی، تغذیه و مطالعه")
+        TraderSectionHeader(title = stringResource(R.string.wellness_header_title), subtitle = stringResource(R.string.wellness_header_subtitle))
         if (visibleTabs.isNotEmpty()) {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 visibleTabs.forEach { option ->
@@ -129,11 +133,11 @@ fun WellnessScreen(
         TraderStateHost(
             state = when {
                 visibleTabs.isEmpty() -> TraderScreenState.Disabled(
-                    "هیچ بخش فعالی در این صفحه وجود ندارد.",
-                    "برای نمایش تمرین، آب، تغذیه یا تمرکز، ماژول مربوط را از تنظیمات فعال کنید.",
+                    stringResource(R.string.wellness_disabled_title),
+                    stringResource(R.string.wellness_disabled_description),
                     "wellness_disabled_state",
                 )
-                isLoading -> TraderScreenState.Loading("در حال بارگذاری اطلاعات…", "wellness_loading")
+                isLoading -> TraderScreenState.Loading(stringResource(R.string.wellness_loading), "wellness_loading")
                 else -> TraderScreenState.Success
             },
         ) {
@@ -187,6 +191,11 @@ private fun WorkoutSection(
     onSaveSet: (ExerciseSet) -> Unit,
     onDeleteSet: (String) -> Unit,
 ) {
+    val freeWorkoutTitle = stringResource(R.string.workout_free_title)
+    val workoutPlanNameRequired = stringResource(R.string.workout_plan_name_required)
+    val workoutDaysRequired = stringResource(R.string.workout_days_required)
+    val invalidWorkoutSet = stringResource(R.string.workout_set_invalid)
+
     var pendingDelete by remember { mutableStateOf<Pair<String, String>?>(null) }
     var showPlanEditor by remember { mutableStateOf(false) }
     var editingPlan by remember { mutableStateOf<WorkoutPlan?>(null) }
@@ -201,8 +210,8 @@ private fun WorkoutSection(
     val activePlan = plans.firstOrNull { it.isActive }
     val activeSession = sessions.firstOrNull { it.endedAtEpochMillis == null }
 
-    Text("برنامه‌های تمرین", style = MaterialTheme.typography.titleLarge)
-    if (plans.isEmpty()) TraderEmptyState("هنوز برنامه تمرینی ثبت نشده است.", "برای ثبت جلسه ورزشی، ابتدا یک برنامه تمرینی بسازید.", Modifier.testTag("wellness_workout_empty"))
+    Text(stringResource(R.string.workout_plans_title), style = MaterialTheme.typography.titleLarge)
+    if (plans.isEmpty()) TraderEmptyState(stringResource(R.string.workout_empty_title), stringResource(R.string.workout_empty_description), Modifier.testTag("wellness_workout_empty"))
     plans.forEach { plan ->
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
@@ -215,20 +224,20 @@ private fun WorkoutSection(
                         planDescription = plan.description.orEmpty()
                         daysMask = plan.daysMask
                         showPlanEditor = true
-                    }) { Text("ویرایش") }
+                    }) { Text(stringResource(R.string.common_edit)) }
                     TextButton(onClick = { onSavePlan(plan.copy(isActive = !plan.isActive)) }) {
-                        Text(if (plan.isActive) "غیرفعال‌کردن" else "فعال‌کردن")
+                        Text(stringResource(if (plan.isActive) R.string.common_disable else R.string.common_enable))
                     }
-                    TextButton(onClick = { pendingDelete = "plan" to plan.id }, modifier = Modifier.testTag("workout_delete_plan")) { Text("حذف") }
+                    TextButton(onClick = { pendingDelete = "plan" to plan.id }, modifier = Modifier.testTag("workout_delete_plan")) { Text(stringResource(R.string.common_delete)) }
                 }
             }
         }
     }
     Button(onClick = { editingPlan = null; planTitle = ""; planDescription = ""; daysMask = 127; showPlanEditor = true }, modifier = Modifier.fillMaxWidth().testTag("workout_add_plan")) {
-        Text("افزودن برنامه تمرین")
+        Text(stringResource(R.string.workout_add_plan))
     }
 
-    Text("جلسه‌های تمرین", style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.workout_sessions_title), style = MaterialTheme.typography.titleLarge)
     if (activeSession == null) {
         Button(
             onClick = {
@@ -236,36 +245,43 @@ private fun WorkoutSection(
                 onSaveSession(
                     WorkoutSession(
                         planId = activePlan?.id,
-                        title = activePlan?.title ?: "تمرین آزاد",
+                        title = activePlan?.title ?: freeWorkoutTitle,
                         startedAtEpochMillis = now,
                         createdAtEpochMillis = now,
                     ),
                 )
             },
             modifier = Modifier.fillMaxWidth().testTag("workout_start_session"),
-        ) { Text("شروع جلسه تمرین") }
+        ) { Text(stringResource(R.string.workout_start_session)) }
     } else {
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                Text("جلسه فعال: ${activeSession.title}", style = MaterialTheme.typography.titleMedium)
-                Text("شروع: ${DateFormatter.dateTime(activeSession.startedAtEpochMillis, zone.id)}")
+                Text(stringResource(R.string.workout_active_session, activeSession.title), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.wellness_started_at, DateFormatter.dateTime(activeSession.startedAtEpochMillis, zone.id)))
                 Button(
                     onClick = { onSaveSession(activeSession.copy(endedAtEpochMillis = System.currentTimeMillis())) },
                     modifier = Modifier.fillMaxWidth().testTag("workout_finish_session"),
-                ) { Text("پایان جلسه") }
+                ) { Text(stringResource(R.string.common_finish)) }
                 Button(onClick = { showSetEditor = true }, modifier = Modifier.fillMaxWidth().testTag("workout_add_set")) {
-                    Text("ثبت حرکت / ست")
+                    Text(stringResource(R.string.workout_add_exercise_set))
                 }
                 sets.filter { it.sessionId == activeSession.id }.forEach { set ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("${set.exerciseName} • ست ${set.setNumber} • ${set.repetitions ?: "—"} تکرار • ${set.weightKg?.let { "$it kg" } ?: "وزن ثبت نشده"}")
+                        Text(stringResource(
+                            R.string.workout_set_summary,
+                            set.exerciseName,
+                            set.setNumber,
+                            set.repetitions?.toString() ?: stringResource(R.string.common_not_recorded),
+                            set.weightKg?.let { stringResource(R.string.workout_weight_kg, it.toString()) }
+                                ?: stringResource(R.string.workout_weight_not_recorded),
+                        ))
                         TextButton(onClick = { pendingDelete = "set" to set.id }, modifier = Modifier.testTag("workout_delete_set")) {
-                            Text("حذف")
+                            Text(stringResource(R.string.common_delete))
                         }
                     }
                 }
                 TextButton(onClick = { pendingDelete = "session" to activeSession.id }, modifier = Modifier.testTag("workout_delete_session")) {
-                    Text("حذف جلسه فعال")
+                    Text(stringResource(R.string.workout_delete_active_session))
                 }
             }
         }
@@ -276,17 +292,24 @@ private fun WorkoutSection(
                 Text(session.title, style = MaterialTheme.typography.titleMedium)
                 Text("${DateFormatter.dateTime(session.startedAtEpochMillis, zone.id)} • ${DateFormatter.durationMinutes(session.durationMinutes ?: 0)}")
                 val sessionSets = sets.filter { it.sessionId == session.id }
-                Text("حرکت/ست ثبت‌شده: ${sessionSets.size}")
+                Text(stringResource(R.string.workout_set_count, sessionSets.size))
                 sessionSets.forEach { set ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("${set.exerciseName} • ست ${set.setNumber} • ${set.repetitions ?: "—"} تکرار • ${set.weightKg?.let { "$it kg" } ?: "وزن ثبت نشده"}")
+                        Text(stringResource(
+                            R.string.workout_set_summary,
+                            set.exerciseName,
+                            set.setNumber,
+                            set.repetitions?.toString() ?: stringResource(R.string.common_not_recorded),
+                            set.weightKg?.let { stringResource(R.string.workout_weight_kg, it.toString()) }
+                                ?: stringResource(R.string.workout_weight_not_recorded),
+                        ))
                         TextButton(onClick = { pendingDelete = "set" to set.id }, modifier = Modifier.testTag("workout_delete_set")) {
-                            Text("حذف")
+                            Text(stringResource(R.string.common_delete))
                         }
                     }
                 }
                 TextButton(onClick = { pendingDelete = "session" to session.id }, modifier = Modifier.testTag("workout_delete_session")) {
-                    Text("حذف جلسه")
+                    Text(stringResource(R.string.workout_delete_session))
                 }
             }
         }
@@ -296,29 +319,29 @@ private fun WorkoutSection(
         val target = pendingDelete!!
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text(when (target.first) { "set" -> "حذف ست تمرین"; "plan" -> "حذف برنامه تمرین"; else -> "حذف جلسه تمرین" }) },
-            text = { Text(if (target.first == "plan") "برنامه حذف شود؟ سوابق جلسه‌های انجام‌شده حفظ می‌شوند." else "این مورد و اطلاعات وابسته آن حذف شود؟ این عملیات قابل بازگشت نیست.") },
+            title = { Text(stringResource(when (target.first) { "set" -> R.string.workout_delete_set_title; "plan" -> R.string.workout_delete_plan_title; else -> R.string.workout_delete_session_title })) },
+            text = { Text(stringResource(if (target.first == "plan") R.string.workout_delete_plan_confirmation else R.string.workout_delete_confirmation)) },
             confirmButton = {
                 Button(onClick = {
                     when (target.first) { "set" -> onDeleteSet(target.second); "plan" -> onDeletePlan(target.second); else -> onDeleteSession(target.second) }
                     pendingDelete = null
-                }, modifier = Modifier.testTag("workout_confirm_delete")) { Text("حذف") }
+                }, modifier = Modifier.testTag("workout_confirm_delete")) { Text(stringResource(R.string.common_delete)) }
             },
-            dismissButton = { TextButton(onClick = { pendingDelete = null }, modifier = Modifier.testTag("workout_cancel_delete")) { Text("انصراف") } },
+            dismissButton = { TextButton(onClick = { pendingDelete = null }, modifier = Modifier.testTag("workout_cancel_delete")) { Text(stringResource(R.string.cancel)) } },
         )
     }
 
     if (showPlanEditor) {
         AlertDialog(
             onDismissRequest = { showPlanEditor = false },
-            title = { Text(if (editingPlan == null) "برنامه تمرین جدید" else "ویرایش برنامه تمرین") },
+            title = { Text(stringResource(if (editingPlan == null) R.string.workout_plan_new_title else R.string.workout_plan_edit_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    OutlinedTextField(planTitle, { planTitle = it; editorError = null }, label = { Text("عنوان برنامه") }, modifier = Modifier.fillMaxWidth().testTag("workout_plan_title"))
-                    OutlinedTextField(planDescription, { planDescription = it }, label = { Text("توضیحات (اختیاری)") }, modifier = Modifier.fillMaxWidth())
-                    Text("روزهای تمرین")
+                    OutlinedTextField(planTitle, { planTitle = it; editorError = null }, label = { Text(stringResource(R.string.workout_plan_name_label)) }, modifier = Modifier.fillMaxWidth().testTag("workout_plan_title"))
+                    OutlinedTextField(planDescription, { planDescription = it }, label = { Text(stringResource(R.string.workout_plan_description_label)) }, modifier = Modifier.fillMaxWidth())
+                    Text(stringResource(R.string.workout_days_label))
                     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                        listOf(1 to "د", 2 to "س", 4 to "چ", 8 to "پ", 16 to "ج", 32 to "ش", 64 to "ی").forEach { (bit, label) ->
+                        listOf(1 to stringResource(R.string.weekday_monday_short), 2 to stringResource(R.string.weekday_tuesday_short), 4 to stringResource(R.string.weekday_wednesday_short), 8 to stringResource(R.string.weekday_thursday_short), 16 to stringResource(R.string.weekday_friday_short), 32 to stringResource(R.string.weekday_saturday_short), 64 to stringResource(R.string.weekday_sunday_short)).forEach { (bit, label) ->
                             FilterChip(
                                 selected = (daysMask and bit) != 0,
                                 onClick = { daysMask = daysMask xor bit; editorError = null },
@@ -331,8 +354,8 @@ private fun WorkoutSection(
             },
             confirmButton = {
                 Button(onClick = {
-                    if (planTitle.isBlank()) editorError = "عنوان برنامه الزامی است."
-                    else if (daysMask == 0) editorError = "حداقل یک روز تمرین انتخاب کنید."
+                    if (planTitle.isBlank()) editorError = workoutPlanNameRequired
+                    else if (daysMask == 0) editorError = workoutDaysRequired
                     else {
                         val now = System.currentTimeMillis()
                         val existing = editingPlan
@@ -351,21 +374,21 @@ private fun WorkoutSection(
                         planDescription = ""
                         showPlanEditor = false
                     }
-                }, modifier = Modifier.testTag("workout_save_plan")) { Text("ذخیره") }
+                }, modifier = Modifier.testTag("workout_save_plan")) { Text(stringResource(R.string.common_save)) }
             },
-            dismissButton = { TextButton(onClick = { showPlanEditor = false }) { Text("انصراف") } },
+            dismissButton = { TextButton(onClick = { showPlanEditor = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 
     if (showSetEditor && activeSession != null) {
         AlertDialog(
             onDismissRequest = { showSetEditor = false },
-            title = { Text("ثبت حرکت") },
+            title = { Text(stringResource(R.string.workout_add_exercise_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    OutlinedTextField(exerciseName, { exerciseName = it; editorError = null }, label = { Text("نام حرکت") }, modifier = Modifier.fillMaxWidth().testTag("workout_exercise_name"))
-                    OutlinedTextField(repetitions, { repetitions = it.filter(Char::isDigit).take(4); editorError = null }, label = { Text("تکرار") }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(weight, { weight = it.filter { ch -> ch.isDigit() || ch == '.' }.take(8); editorError = null }, label = { Text("وزن (کیلوگرم، اختیاری)") }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(exerciseName, { exerciseName = it; editorError = null }, label = { Text(stringResource(R.string.workout_exercise_name_label)) }, modifier = Modifier.fillMaxWidth().testTag("workout_exercise_name"))
+                    OutlinedTextField(repetitions, { repetitions = it.filter(Char::isDigit).take(4); editorError = null }, label = { Text(stringResource(R.string.workout_repetitions_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(weight, { weight = it.filter { ch -> ch.isDigit() || ch == '.' }.take(8); editorError = null }, label = { Text(stringResource(R.string.workout_weight_optional_label)) }, modifier = Modifier.fillMaxWidth())
                     editorError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 }
             },
@@ -374,7 +397,7 @@ private fun WorkoutSection(
                     val reps = repetitions.toIntOrNull()
                     val kg = weight.toDoubleOrNull()
                     if (exerciseName.isBlank() || reps == null || reps < 1 || (weight.isNotBlank() && (kg == null || !kg.isFinite() || kg < 0.0))) {
-                        editorError = "نام حرکت و تعداد تکرار معتبر الزامی است."
+                        editorError = invalidWorkoutSet
                     } else {
                         onSaveSet(
                             ExerciseSet(
@@ -391,9 +414,9 @@ private fun WorkoutSection(
                         editorError = null
                         showSetEditor = false
                     }
-                }, modifier = Modifier.testTag("workout_save_set")) { Text("ذخیره ست") }
+                }, modifier = Modifier.testTag("workout_save_set")) { Text(stringResource(R.string.workout_save_set)) }
             },
-            dismissButton = { TextButton(onClick = { showSetEditor = false }) { Text("انصراف") } },
+            dismissButton = { TextButton(onClick = { showSetEditor = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
@@ -406,6 +429,8 @@ private fun HydrationSection(
     onSave: (HydrationEntry) -> Unit,
     onDelete: (String) -> Unit,
 ) {
+    val invalidHydrationAmount = stringResource(R.string.hydration_amount_invalid)
+
     var amount by remember { mutableStateOf("250") }
     var error by remember { mutableStateOf<String?>(null) }
     var editingEntry by remember { mutableStateOf<HydrationEntry?>(null) }
@@ -414,42 +439,42 @@ private fun HydrationSection(
     val todayEntries = entries.filter {
         Instant.ofEpochMilli(it.consumedAtEpochMillis).atZone(zone).toLocalDate() == today
     }
-    Text("ثبت آب و نوشیدنی", style = MaterialTheme.typography.titleLarge)
-    Text("مجموع ثبت‌شده امروز: ${todayEntries.sumOf { it.amountMl }} میلی‌لیتر")
+    Text(stringResource(R.string.hydration_title), style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.hydration_today_total, todayEntries.sumOf { it.amountMl }))
     if (todayEntries.isEmpty()) TraderEmptyState(
-        "هنوز آب یا نوشیدنی ثبت نشده است.",
-        "مقدار نوشیدنی را فقط پس از مصرف ثبت کنید؛ هدف یا مصرف واقعی حدس زده نمی‌شود.",
+        stringResource(R.string.hydration_empty_title),
+        stringResource(R.string.hydration_empty_description),
         Modifier.testTag("hydration_empty"),
     )
     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
         listOf(250, 500, 750).forEach { value ->
-            FilterChip(selected = amount == value.toString(), onClick = { amount = value.toString() }, label = { Text("$value ml") })
+            FilterChip(selected = amount == value.toString(), onClick = { amount = value.toString() }, label = { Text(stringResource(R.string.hydration_preset_amount, value)) })
         }
     }
-    OutlinedTextField(amount, { amount = it.filter(Char::isDigit).take(5) }, label = { Text("مقدار به میلی‌لیتر") }, modifier = Modifier.fillMaxWidth().testTag("hydration_amount"))
+    OutlinedTextField(amount, { amount = it.filter(Char::isDigit).take(5) }, label = { Text(stringResource(R.string.hydration_amount_label)) }, modifier = Modifier.fillMaxWidth().testTag("hydration_amount"))
     Button(
         onClick = {
             val millilitres = amount.toIntOrNull()
             if (millilitres == null || millilitres !in 1..10_000) {
-                error = "مقدار باید بین ۱ تا ۱۰٬۰۰۰ میلی‌لیتر باشد."
+                error = invalidHydrationAmount
             } else {
                 onSave(HydrationEntry(consumedAtEpochMillis = System.currentTimeMillis(), amountMl = millilitres))
                 error = null
             }
         },
         modifier = Modifier.fillMaxWidth().testTag("hydration_save"),
-    ) { Text("ثبت مقدار") }
+    ) { Text(stringResource(R.string.hydration_save_amount)) }
     entries.forEach { entry ->
         Card {
             Row(Modifier.fillMaxWidth().padding(TraderSpacing.md), horizontalArrangement = Arrangement.SpaceBetween) {
                 Column {
-                    Text("${entry.amountMl} میلی‌لیتر", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.hydration_entry_amount, entry.amountMl), style = MaterialTheme.typography.titleMedium)
                     Text(DateFormatter.dateTime(entry.consumedAtEpochMillis, zone.id), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Row {
-                    TextButton(onClick = { editingEntry = entry; editingAmount = entry.amountMl.toString(); error = null }, modifier = Modifier.testTag("hydration_edit")) { Text("ویرایش") }
-                    TextButton(onClick = { pendingDelete = entry }, modifier = Modifier.testTag("hydration_delete")) { Text("حذف") }
+                    TextButton(onClick = { editingEntry = entry; editingAmount = entry.amountMl.toString(); error = null }, modifier = Modifier.testTag("hydration_edit")) { Text(stringResource(R.string.common_edit)) }
+                    TextButton(onClick = { pendingDelete = entry }, modifier = Modifier.testTag("hydration_delete")) { Text(stringResource(R.string.common_delete)) }
                 }
             }
         }
@@ -457,28 +482,28 @@ private fun HydrationSection(
     editingEntry?.let { entry ->
         AlertDialog(
             onDismissRequest = { editingEntry = null },
-            title = { Text("ویرایش مقدار آب") },
+            title = { Text(stringResource(R.string.hydration_edit_title)) },
             text = {
                 OutlinedTextField(editingAmount, { editingAmount = it.filter(Char::isDigit).take(5) },
-                    label = { Text("مقدار به میلی‌لیتر") }, modifier = Modifier.testTag("hydration_edit_amount"))
+                    label = { Text(stringResource(R.string.hydration_amount_label)) }, modifier = Modifier.testTag("hydration_edit_amount"))
             },
             confirmButton = {
                 Button(onClick = {
                     val millilitres = editingAmount.toIntOrNull()
-                    if (millilitres == null || millilitres !in 1..10_000) error = "مقدار باید بین ۱ تا ۱۰٬۰۰۰ میلی‌لیتر باشد."
+                    if (millilitres == null || millilitres !in 1..10_000) error = invalidHydrationAmount
                     else { onSave(entry.copy(amountMl = millilitres)); editingEntry = null; error = null }
-                }, modifier = Modifier.testTag("hydration_edit_save")) { Text("ذخیره") }
+                }, modifier = Modifier.testTag("hydration_edit_save")) { Text(stringResource(R.string.common_save)) }
             },
-            dismissButton = { TextButton(onClick = { editingEntry = null }) { Text("انصراف") } },
+            dismissButton = { TextButton(onClick = { editingEntry = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
     pendingDelete?.let { entry ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text("حذف ثبت آب") },
-            text = { Text("ثبت ${entry.amountMl} میلی‌لیتری حذف شود؟") },
-            confirmButton = { Button(onClick = { onDelete(entry.id); pendingDelete = null }, modifier = Modifier.testTag("hydration_confirm_delete")) { Text("حذف") } },
-            dismissButton = { TextButton(onClick = { pendingDelete = null }, modifier = Modifier.testTag("hydration_cancel_delete")) { Text("انصراف") } },
+            title = { Text(stringResource(R.string.hydration_delete_title)) },
+            text = { Text(stringResource(R.string.hydration_delete_confirmation, entry.amountMl)) },
+            confirmButton = { Button(onClick = { onDelete(entry.id); pendingDelete = null }, modifier = Modifier.testTag("hydration_confirm_delete")) { Text(stringResource(R.string.common_delete)) } },
+            dismissButton = { TextButton(onClick = { pendingDelete = null }, modifier = Modifier.testTag("hydration_cancel_delete")) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
@@ -490,10 +515,13 @@ private fun NutritionSection(
     onSave: (NutritionEntry) -> Unit,
     onDelete: (String) -> Unit,
 ) {
+    val invalidNutrition = stringResource(R.string.nutrition_invalid)
+
     var showEditor by remember { mutableStateOf(false) }
     var editingEntry by remember { mutableStateOf<NutritionEntry?>(null) }
     var pendingDelete by remember { mutableStateOf<NutritionEntry?>(null) }
-    var mealType by remember { mutableStateOf("وعده") }
+    val defaultMealType = stringResource(R.string.nutrition_default_meal_type)
+    var mealType by remember(defaultMealType) { mutableStateOf(defaultMealType) }
     var description by remember { mutableStateOf("") }
     var calories by remember { mutableStateOf("") }
     var protein by remember { mutableStateOf("") }
@@ -503,7 +531,7 @@ private fun NutritionSection(
 
     fun openEditor(entry: NutritionEntry?) {
         editingEntry = entry
-        mealType = entry?.mealType ?: "وعده"
+        mealType = entry?.mealType ?: defaultMealType
         description = entry?.description.orEmpty()
         calories = entry?.caloriesKcal?.toString().orEmpty()
         protein = entry?.proteinGrams?.toString().orEmpty()
@@ -513,25 +541,25 @@ private fun NutritionSection(
         showEditor = true
     }
 
-    Text("ثبت اختیاری تغذیه", style = MaterialTheme.typography.titleLarge)
-    Text("مقادیر انرژی و درشت‌مغذی‌ها اختیاری هستند؛ هیچ مقداری به‌صورت خودکار تخمین زده نمی‌شود.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(stringResource(R.string.nutrition_title), style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.nutrition_disclaimer), color = MaterialTheme.colorScheme.onSurfaceVariant)
     if (entries.isEmpty()) TraderEmptyState(
-        "هنوز وعده‌ای ثبت نشده است.",
-        "ثبت تغذیه اختیاری است؛ کالری و درشت‌مغذی‌ها فقط با مقادیر واردشده نمایش داده می‌شوند.",
+        stringResource(R.string.nutrition_empty_title),
+        stringResource(R.string.nutrition_empty_description),
         Modifier.testTag("nutrition_empty"),
     )
     Button(onClick = { openEditor(null) }, modifier = Modifier.fillMaxWidth().testTag("nutrition_add")) {
-        Text("ثبت وعده")
+        Text(stringResource(R.string.nutrition_add_meal))
     }
     entries.forEach { entry ->
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                 Text(entry.description, style = MaterialTheme.typography.titleMedium)
                 Text("${entry.mealType} • ${DateFormatter.dateTime(entry.consumedAtEpochMillis, zone.id)}")
-                entry.caloriesKcal?.let { Text("انرژی ثبت‌شده: $it kcal") }
+                entry.caloriesKcal?.let { Text(stringResource(R.string.nutrition_energy_recorded, it)) }
                 Row {
-                    TextButton(onClick = { openEditor(entry) }, modifier = Modifier.testTag("nutrition_edit")) { Text("ویرایش") }
-                    TextButton(onClick = { pendingDelete = entry }, modifier = Modifier.testTag("nutrition_delete")) { Text("حذف") }
+                    TextButton(onClick = { openEditor(entry) }, modifier = Modifier.testTag("nutrition_edit")) { Text(stringResource(R.string.common_edit)) }
+                    TextButton(onClick = { pendingDelete = entry }, modifier = Modifier.testTag("nutrition_delete")) { Text(stringResource(R.string.common_delete)) }
                 }
             }
         }
@@ -539,15 +567,15 @@ private fun NutritionSection(
     if (showEditor) {
         AlertDialog(
             onDismissRequest = { showEditor = false },
-            title = { Text(if (editingEntry == null) "ثبت وعده غذایی" else "ویرایش وعده غذایی") },
+            title = { Text(stringResource(if (editingEntry == null) R.string.nutrition_new_meal_title else R.string.nutrition_edit_meal_title)) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    OutlinedTextField(mealType, { mealType = it }, label = { Text("نوع وعده") }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(description, { description = it; error = null }, label = { Text("شرح غذا") }, modifier = Modifier.fillMaxWidth().testTag("nutrition_description"))
-                    OutlinedTextField(calories, { calories = it.filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text("کالری (اختیاری)") }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(protein, { protein = it.filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text("پروتئین گرم (اختیاری)") }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(carbs, { carbs = it.filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text("کربوهیدرات گرم (اختیاری)") }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(fat, { fat = it.filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text("چربی گرم (اختیاری)") }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(mealType, { mealType = it }, label = { Text(stringResource(R.string.nutrition_meal_type_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(description, { description = it; error = null }, label = { Text(stringResource(R.string.nutrition_food_description_label)) }, modifier = Modifier.fillMaxWidth().testTag("nutrition_description"))
+                    OutlinedTextField(calories, { calories = it.filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text(stringResource(R.string.nutrition_calories_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(protein, { protein = it.filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text(stringResource(R.string.nutrition_protein_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(carbs, { carbs = it.filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text(stringResource(R.string.nutrition_carbs_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(fat, { fat = it.filter { ch -> ch.isDigit() || ch == '.' }; error = null }, label = { Text(stringResource(R.string.nutrition_fat_label)) }, modifier = Modifier.fillMaxWidth())
                     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 }
             },
@@ -560,13 +588,13 @@ private fun NutritionSection(
                     val invalid = listOf(calories to c, protein to p, carbs to cb, fat to f)
                         .any { (raw, parsed) -> raw.isNotBlank() && (parsed == null || !parsed.isFinite() || parsed < 0.0) }
                     if (description.isBlank() || invalid) {
-                        error = "شرح غذا و مقادیر عددی معتبر لازم است."
+                        error = invalidNutrition
                     } else {
                         val existing = editingEntry
                         val updated = if (existing == null) {
                             NutritionEntry(
                                 consumedAtEpochMillis = System.currentTimeMillis(),
-                                mealType = mealType.trim().ifBlank { "وعده" },
+                                mealType = mealType.trim().ifBlank { defaultMealType },
                                 description = description.trim(),
                                 caloriesKcal = c,
                                 proteinGrams = p,
@@ -575,7 +603,7 @@ private fun NutritionSection(
                             )
                         } else {
                             existing.copy(
-                                mealType = mealType.trim().ifBlank { "وعده" },
+                                mealType = mealType.trim().ifBlank { defaultMealType },
                                 description = description.trim(),
                                 caloriesKcal = c,
                                 proteinGrams = p,
@@ -587,18 +615,18 @@ private fun NutritionSection(
                         error = null
                         showEditor = false
                     }
-                }, modifier = Modifier.testTag("nutrition_save")) { Text("ذخیره وعده") }
+                }, modifier = Modifier.testTag("nutrition_save")) { Text(stringResource(R.string.nutrition_save_meal)) }
             },
-            dismissButton = { TextButton(onClick = { showEditor = false }) { Text("انصراف") } },
+            dismissButton = { TextButton(onClick = { showEditor = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
     pendingDelete?.let { entry ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text("حذف وعده غذایی") },
-            text = { Text("«${entry.description}» حذف شود؟") },
-            confirmButton = { Button(onClick = { onDelete(entry.id); pendingDelete = null }, modifier = Modifier.testTag("nutrition_confirm_delete")) { Text("حذف") } },
-            dismissButton = { TextButton(onClick = { pendingDelete = null }, modifier = Modifier.testTag("nutrition_cancel_delete")) { Text("انصراف") } },
+            title = { Text(stringResource(R.string.nutrition_delete_title)) },
+            text = { Text(stringResource(R.string.nutrition_delete_confirmation, entry.description)) },
+            confirmButton = { Button(onClick = { onDelete(entry.id); pendingDelete = null }, modifier = Modifier.testTag("nutrition_confirm_delete")) { Text(stringResource(R.string.common_delete)) } },
+            dismissButton = { TextButton(onClick = { pendingDelete = null }, modifier = Modifier.testTag("nutrition_cancel_delete")) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
@@ -610,6 +638,8 @@ private fun FocusSection(
     onSave: (FocusSession) -> Unit,
     onDelete: (String) -> Unit,
 ) {
+    val focusSubjectRequired = stringResource(R.string.focus_subject_required)
+
     var pendingDeleteId by remember { mutableStateOf<String?>(null) }
     var showEditor by remember { mutableStateOf(false) }
     var subject by remember { mutableStateOf("") }
@@ -617,30 +647,30 @@ private fun FocusSection(
     var error by remember { mutableStateOf<String?>(null) }
     val active = sessions.firstOrNull { it.endedAtEpochMillis == null }
 
-    Text("مطالعه و تمرکز", style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.wellness_tab_focus), style = MaterialTheme.typography.titleLarge)
     if (active == null) {
         if (sessions.isEmpty()) TraderEmptyState(
-            "هنوز جلسه تمرکزی ثبت نشده است.",
-            "برای شروع ثبت زمان تمرکز، یک جلسه جدید آغاز کنید.",
+            stringResource(R.string.focus_empty_title),
+            stringResource(R.string.focus_empty_description),
             Modifier.testTag("focus_empty"),
         )
         Button(onClick = { showEditor = true }, modifier = Modifier.fillMaxWidth().testTag("focus_start")) {
-            Text("شروع جلسه تمرکز")
+            Text(stringResource(R.string.focus_start_session))
         }
     } else {
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text(active.subject, style = MaterialTheme.typography.titleMedium)
-                Text("شروع: ${DateFormatter.dateTime(active.startedAtEpochMillis, zone.id)}")
-                Text("وقفه‌ها: ${active.interruptionCount}")
+                Text(stringResource(R.string.wellness_started_at, DateFormatter.dateTime(active.startedAtEpochMillis, zone.id)))
+                Text(stringResource(R.string.focus_interruptions, active.interruptionCount))
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    TextButton(onClick = { onSave(active.copy(interruptionCount = active.interruptionCount + 1)) }) { Text("ثبت وقفه") }
+                    TextButton(onClick = { onSave(active.copy(interruptionCount = active.interruptionCount + 1)) }) { Text(stringResource(R.string.focus_record_interruption)) }
                     Button(onClick = { onSave(active.copy(endedAtEpochMillis = System.currentTimeMillis())) }, modifier = Modifier.testTag("focus_finish")) {
-                        Text("پایان جلسه")
+                        Text(stringResource(R.string.common_finish))
                     }
                 }
                 TextButton(onClick = { pendingDeleteId = active.id }, modifier = Modifier.testTag("focus_delete_session")) {
-                    Text("حذف جلسه فعال")
+                    Text(stringResource(R.string.focus_delete_active_session))
                 }
             }
         }
@@ -649,10 +679,10 @@ private fun FocusSection(
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                 Text(session.subject, style = MaterialTheme.typography.titleMedium)
-                Text("${DateFormatter.durationMinutes(session.durationMinutes ?: 0)} • ${session.interruptionCount} وقفه")
+                Text(stringResource(R.string.focus_session_summary, DateFormatter.durationMinutes(session.durationMinutes ?: 0), session.interruptionCount))
                 session.goal?.let { Text(it) }
                 TextButton(onClick = { pendingDeleteId = session.id }, modifier = Modifier.testTag("focus_delete_session")) {
-                    Text("حذف جلسه")
+                    Text(stringResource(R.string.focus_delete_session_action))
                 }
             }
         }
@@ -661,29 +691,29 @@ private fun FocusSection(
         val id = pendingDeleteId!!
         AlertDialog(
             onDismissRequest = { pendingDeleteId = null },
-            title = { Text("حذف جلسه تمرکز") },
-            text = { Text("این جلسه حذف شود؟ این عملیات قابل بازگشت نیست.") },
+            title = { Text(stringResource(R.string.focus_delete_title)) },
+            text = { Text(stringResource(R.string.focus_delete_confirmation)) },
             confirmButton = {
-                Button(onClick = { onDelete(id); pendingDeleteId = null }, modifier = Modifier.testTag("focus_confirm_delete")) { Text("حذف") }
+                Button(onClick = { onDelete(id); pendingDeleteId = null }, modifier = Modifier.testTag("focus_confirm_delete")) { Text(stringResource(R.string.common_delete)) }
             },
-            dismissButton = { TextButton(onClick = { pendingDeleteId = null }, modifier = Modifier.testTag("focus_cancel_delete")) { Text("انصراف") } },
+            dismissButton = { TextButton(onClick = { pendingDeleteId = null }, modifier = Modifier.testTag("focus_cancel_delete")) { Text(stringResource(R.string.cancel)) } },
         )
     }
     if (showEditor) {
         AlertDialog(
             onDismissRequest = { showEditor = false },
-            title = { Text("جلسه تمرکز جدید") },
+            title = { Text(stringResource(R.string.focus_new_session_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    OutlinedTextField(subject, { subject = it; error = null }, label = { Text("موضوع") }, modifier = Modifier.fillMaxWidth().testTag("focus_subject"))
+                    OutlinedTextField(subject, { subject = it; error = null }, label = { Text(stringResource(R.string.focus_subject_label)) }, modifier = Modifier.fillMaxWidth().testTag("focus_subject"))
                     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-                    OutlinedTextField(goal, { goal = it }, label = { Text("هدف (اختیاری)") }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(goal, { goal = it }, label = { Text(stringResource(R.string.focus_goal_label)) }, modifier = Modifier.fillMaxWidth())
                 }
             },
             confirmButton = {
                 Button(onClick = {
                     if (subject.isBlank()) {
-                        error = "موضوع جلسه الزامی است."
+                        error = focusSubjectRequired
                     } else {
                         onSave(FocusSession(subject = subject.trim(), goal = goal.trim().ifBlank { null }, startedAtEpochMillis = System.currentTimeMillis()))
                         subject = ""
@@ -691,9 +721,9 @@ private fun FocusSection(
                         error = null
                         showEditor = false
                     }
-                }, modifier = Modifier.testTag("focus_save")) { Text("شروع") }
+                }, modifier = Modifier.testTag("focus_save")) { Text(stringResource(R.string.common_start)) }
             },
-            dismissButton = { TextButton(onClick = { showEditor = false }) { Text("انصراف") } },
+            dismissButton = { TextButton(onClick = { showEditor = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }

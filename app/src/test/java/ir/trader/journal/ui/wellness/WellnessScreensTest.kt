@@ -58,9 +58,10 @@ class WellnessScreensTest {
         onDeleteFocusSession: (String) -> Unit = {},
         enabledModules: Set<String> = AppModuleRegistry.ids,
         isLoading: Boolean = false,
+        localeTag: String = "fa-IR",
     ) {
         composeRule.setContent {
-            TraderJournalTheme {
+            TraderJournalTheme(localeTag = localeTag) {
                 WellnessScreen(
                     workoutPlans = workoutPlans,
                     workoutSessions = workoutSessions,
@@ -86,6 +87,23 @@ class WellnessScreensTest {
                 )
             }
         }
+    }
+
+    @Test
+    fun englishLocaleUsesEnglishResourcesAcrossWellnessSections() {
+        render(localeTag = "en-US", enabledModules = setOf("fitness", "study"))
+
+        composeRule.onNodeWithText("Exercise, nutrition & focus").assertIsDisplayed()
+        composeRule.onNodeWithText("Workout").assertIsDisplayed()
+        composeRule.onNodeWithText("Workout plans").assertIsDisplayed()
+        composeRule.onNodeWithText("No workout plan has been recorded yet.").assertIsDisplayed()
+
+        composeRule.onNodeWithText("Hydration").performClick()
+        composeRule.onNodeWithText("No water or drinks logged yet.").assertIsDisplayed()
+        composeRule.onNodeWithText("Nutrition").performClick()
+        composeRule.onNodeWithText("No meals have been recorded yet.").assertIsDisplayed()
+        composeRule.onNodeWithText("Study & focus").performClick()
+        composeRule.onNodeWithText("No focus sessions have been recorded yet.").assertIsDisplayed()
     }
 
     @Test

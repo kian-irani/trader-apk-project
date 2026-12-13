@@ -2,8 +2,9 @@
 
 - Replace bottom-navigation text glyphs with Material vector ImageVector icons while preserving route selection and destination labels.
 - Move navigation labels, app header, shared back/settings text, Today entry labels and the missing-template message into paired English/Persian Android resources.
+- Move 104 Wellness strings covering workout, hydration, nutrition, focus, forms, empty/error/loading states and dialogs into paired English/Persian resources; add an English UI regression test and extend the incremental scanner scope.
 - Apply the persisted app locale to the Compose resource configuration as well as layout direction; add Robolectric checks for English/Persian resource resolution and font/window configuration preservation.
-- Add an incremental Kotlin UI string-literal scanner, English/Persian resource-key parity checks and policy regression tests to the Native quality gate; only migrated navigation files are currently in scanner scope.
+- Add an incremental Kotlin UI string-literal scanner, English/Persian resource-key parity checks and policy regression tests to the Native quality gate; scanner scope now covers migrated Navigation and Wellness files, with other UI features added after migration.
 
 ## Unreleased — Trade Edit Room and backup persistence
 
