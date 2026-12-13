@@ -3,6 +3,13 @@
 - Reconciled the bilingual README and source-derived artwork with the merged MT5 exact-match audit/Undo behavior; clarified that vector UI previews are mockups, not device captures.
 - Added a local showcase consistency test for README image alt text, SVG inputs and reproducible artwork export mappings.
 
+## Unreleased — Local account and instrument metadata
+
+- Add user-entered local account profiles with balance/equity, currency, archive state and explicit confirmation provenance.
+- Add account-scoped instrument contract size, tick size/value/currency and lot constraints; incomplete or unconfirmed profiles keep position sizing unavailable.
+- Add offline position sizing with currency mismatch fail-closed behavior, equity-preferred capital, balance fallback and lot-step rounding down.
+- Persist stable account identity on journal records and include metadata in Room v14 / backup codec v11, preserving old backups and legacy unassigned trades.
+
 ## Unreleased — MT5 exact-match auto-close and audit
 
 - Persist parsed MT5 ticket identities per trade and preserve structured event details without storing raw notification text.
