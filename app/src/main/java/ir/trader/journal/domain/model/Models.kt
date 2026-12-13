@@ -201,6 +201,13 @@ data class TradeRecord(
     val emotionAfter: Int? = null,
     val mistakeTags: List<String> = emptyList(),
     val planAdherence: Boolean? = null,
+    /** Immutable baseline captured when the trade is first recorded; edits never rewrite it. */
+    val initialEntryPrice: Double = entryPrice,
+    val initialDirection: TradeDirection = direction,
+    val initialStopLoss: Double? = stopLoss,
+    /** Optional user-entered mark for offline floating-R display; never sourced from a market feed. */
+    val manualCurrentPrice: Double? = null,
+    val manualCurrentPriceUpdatedAtEpochMillis: Long? = null,
 ) {
     init {
         require(id.isNotBlank() && symbol.matches(Regex("[A-Z0-9._-]{1,16}")))
@@ -210,6 +217,18 @@ data class TradeRecord(
         require(exitPrice == null || (exitPrice.isFinite() && exitPrice > 0.0))
         require(volume == null || (volume.isFinite() && volume > 0.0))
         require(profitLoss == null || profitLoss.isFinite())
+        require(initialEntryPrice.isFinite() && initialEntryPrice > 0.0)
+        require(initialStopLoss == null || (initialStopLoss.isFinite() && initialStopLoss > 0.0))
+        when (initialDirection) {
+            TradeDirection.BUY -> require(initialStopLoss == null || initialStopLoss < initialEntryPrice)
+            TradeDirection.SELL -> require(initialStopLoss == null || initialStopLoss > initialEntryPrice)
+        }
+        require(manualCurrentPrice == null || (manualCurrentPrice.isFinite() && manualCurrentPrice > 0.0))
+        require((manualCurrentPrice == null) == (manualCurrentPriceUpdatedAtEpochMillis == null))
+        require(manualCurrentPriceUpdatedAtEpochMillis == null || manualCurrentPriceUpdatedAtEpochMillis > 0L)
+        require(manualCurrentPrice == null || (closedAtEpochMillis == null && exitPrice == null)) {
+            "Manual current price is only valid for an open trade"
+        }
         require(accountAlias == null || (accountAlias == accountAlias.trim() && accountAlias.isNotBlank() && accountAlias.length <= 64))
         require(profitCurrencyCode == null || runCatching { Currency.getInstance(profitCurrencyCode) }.isSuccess)
         require(mt5AccountTicket == null || mt5AccountTicket.matches(Regex("[0-9]{1,32}")))
@@ -237,5 +256,23 @@ data class TradeRecord(
             }
         }
         require(updatedAtEpochMillis >= createdAtEpochMillis)
+    }
+}
+
+/** Immutable audit entry created only when a closed trade edit commits successfully. */
+data class TradeEditHistory(
+    val id: String = UUID.randomUUID().toString(),
+    val tradeId: String,
+    val revision: Long,
+    val editedAtEpochMillis: Long,
+    val before: TradeRecord,
+    val after: TradeRecord,
+) {
+    init {
+        require(id.isNotBlank() && tradeId.isNotBlank())
+        require(revision > 0L && editedAtEpochMillis > 0L)
+        require(before.id == tradeId && after.id == tradeId)
+        require(before.closedAtEpochMillis != null && after.closedAtEpochMillis != null)
+        require(after.updatedAtEpochMillis >= editedAtEpochMillis)
     }
 }
