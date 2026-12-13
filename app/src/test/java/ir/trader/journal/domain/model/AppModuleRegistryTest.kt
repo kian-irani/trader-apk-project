@@ -67,6 +67,22 @@ class AppModuleRegistryTest {
     }
 
     @Test
+    fun storedSelectionsDropUnknownIdsAndRestoreKnownPrerequisites() {
+        assertEquals(
+            setOf("sleep", "trading", "journal"),
+            AppModuleRegistry.normalizeStored(setOf("sleep", "journal", "removed-module")),
+        )
+        assertEquals(emptySet<String>(), AppModuleRegistry.normalizeStored(setOf("removed-module")))
+    }
+
+    @Test
+    fun appSettingsRejectUnregisteredModuleIds() {
+        assertThrows(IllegalArgumentException::class.java) {
+            AppSettings(enabledModules = setOf("future-module"))
+        }
+    }
+
+    @Test
     fun everyRegisteredDependencyIsKnown() {
         assertEquals(AppModuleRegistry.ids, AppModuleRegistry.modules.map { it.id }.toSet())
         AppModuleRegistry.modules.forEach { module ->
