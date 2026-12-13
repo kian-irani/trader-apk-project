@@ -1,3 +1,7 @@
+## Unreleased — Smart module management
+
+- Validate module IDs, recover stale DataStore selections, restore prerequisites, report exact dependency changes in Settings/Onboarding and cover all module routes plus saved-state restoration.
+
 ## Unreleased — Trade photo attachments
 
 - Add Photo Picker-only trade photos, bounded JPEG normalization, 20-photo cap, app-private storage, cleanup on deletion/restore, and backup exclusion.
