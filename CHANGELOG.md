@@ -1,3 +1,10 @@
+## Unreleased — Native navigation and localization guard
+
+- Replace bottom-navigation text glyphs with Material vector ImageVector icons while preserving route selection and destination labels.
+- Move navigation labels, app header, shared back/settings text, Today entry labels and the missing-template message into paired English/Persian Android resources.
+- Apply the persisted app locale to the Compose resource configuration as well as layout direction; add Robolectric checks for English/Persian resource resolution and font/window configuration preservation.
+- Add an incremental Kotlin UI string-literal scanner, English/Persian resource-key parity checks and policy regression tests to the Native quality gate; only migrated navigation files are currently in scanner scope.
+
 ## Unreleased — Trade Edit Room and backup persistence
 
 - Add Room 13→14 original-stop/manual-mark fields and append-only edit-history storage; version the full-app backup codec to v11 with v1–v10 restore compatibility.

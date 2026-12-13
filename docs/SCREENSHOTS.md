@@ -3,6 +3,13 @@
 ## Current assets
 The `docs/screenshots/*-preview.svg` files are hand-authored vector previews derived from actual Native Compose screen names and labels in source. They are **not screenshots captured from an emulator or physical device**. They contain no real personal, health or trading data.
 
+## Asset audit — 2026-12-14
+
+- The SVG files ending in -preview.svg are manually authored UI illustrations, not device captures.
+- The legacy PNG files today.png, journal.png and mt5.png do not have a verified Native Compose/emulator/physical-device provenance record in this document. Treat them as legacy reference assets, not as evidence of the current Native UI; do not describe or link them as current app screenshots until their source and screen generation are verified.
+- The only currently documented native render evidence is the two Roborazzi/Robolectric captures listed below. They are not device QA and are not committed pixel-diff baselines.
+- After the audit, either remove obsolete references, move legacy files under an explicitly named archive path, or regenerate the needed product visuals from current Native screens. Keep the original files until all README, landing-page and workflow references are checked.
+
 ## Capture real screenshots later
 1. Build the Native Debug APK using [BUILDING.md](BUILDING.md).
 2. Install it on an emulator or test device.

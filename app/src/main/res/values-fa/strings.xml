@@ -369,4 +369,24 @@
     <string name="trading_goal_delete">حذف</string>
     <string name="trading_goal_notification_title">هدف معاملاتی محقق شد</string>
     <string name="trading_goal_notification_reached">یکی از اهداف معاملاتی به مقدار موردنظر رسیده است.</string>
+    <string name="nav_onboarding">راه‌اندازی</string>
+    <string name="nav_welcome_tour">راهنما</string>
+    <string name="nav_today">امروز</string>
+    <string name="nav_planner">برنامه</string>
+    <string name="nav_checklist">چک‌لیست</string>
+    <string name="nav_life">سلامت</string>
+    <string name="nav_fitness">ورزش و تمرکز</string>
+    <string name="nav_personal">امور شخصی</string>
+    <string name="nav_trading">ترید</string>
+    <string name="nav_reports">گزارش</string>
+    <string name="nav_settings">تنظیمات</string>
+    <string name="nav_backup">پشتیبان‌گیری</string>
+    <string name="nav_app_header_title">دستیار زندگی و ترید</string>
+    <string name="nav_back">بازگشت</string>
+    <string name="nav_life_entry_sleep_habits">خواب و عادت‌ها</string>
+    <string name="nav_life_entry_reminders">یادآورها</string>
+    <string name="nav_fitness_entry_both">ورزش، آب، تغذیه و تمرکز</string>
+    <string name="nav_fitness_entry_fitness">ورزش، آب و تغذیه</string>
+    <string name="nav_fitness_entry_study">مطالعه و تمرکز</string>
+    <string name="nav_planner_template_missing">قالب برنامه پیدا نشد</string>
 </resources>

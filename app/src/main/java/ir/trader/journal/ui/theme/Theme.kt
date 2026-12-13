@@ -1,5 +1,7 @@
 package ir.trader.journal.ui.theme
 
+import android.content.res.Configuration
+import android.os.LocaleList
 import android.text.TextUtils
 import android.view.View
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -10,6 +12,9 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -22,6 +27,13 @@ internal fun layoutDirectionForLocale(localeTag: String): LayoutDirection {
     } else {
         LayoutDirection.Ltr
     }
+}
+
+internal fun configurationForLocale(
+    configuration: Configuration,
+    localeTag: String,
+): Configuration = Configuration(configuration).apply {
+    setLocales(LocaleList.forLanguageTags(localeTag.ifBlank { "en-US" }))
 }
 
 private fun TraderColorPalette.toDarkColorScheme() = darkColorScheme(
@@ -99,7 +111,20 @@ fun TraderJournalTheme(
         }
     }
 
-    CompositionLocalProvider(LocalLayoutDirection provides layoutDirectionForLocale(localeTag)) {
+    val context = LocalContext.current
+    val baseConfiguration = LocalConfiguration.current
+    val localizedConfiguration = remember(context, baseConfiguration, localeTag) {
+        configurationForLocale(baseConfiguration, localeTag)
+    }
+    val localizedContext = remember(context, localizedConfiguration) {
+        context.createConfigurationContext(localizedConfiguration)
+    }
+
+    CompositionLocalProvider(
+        LocalContext provides localizedContext,
+        LocalConfiguration provides localizedConfiguration,
+        LocalLayoutDirection provides layoutDirectionForLocale(localeTag),
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = TraderTypography,

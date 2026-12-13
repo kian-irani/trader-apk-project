@@ -1,12 +1,9 @@
 package ir.trader.journal.ui.navigation
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -27,7 +24,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -91,6 +89,7 @@ fun AppNavigation(container: TraderAppContainer) {
     val visiblePrimaryDestinations = AppDestination.primary.filter { it.isAvailable(settings.enabledModules) }
     val scope = rememberCoroutineScope()
     val appContext = LocalContext.current.applicationContext
+    val missingTemplateMessage = stringResource(R.string.nav_planner_template_missing)
     val zoneId = remember(settings.timezoneId) { ZoneId.of(settings.timezoneId) }
     val today = LocalDate.now(zoneId)
     var selectedDate by remember(settings.timezoneId) { mutableStateOf(today) }
@@ -242,15 +241,15 @@ fun AppNavigation(container: TraderAppContainer) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "دستیار زندگی و ترید",
+                        text = stringResource(R.string.nav_app_header_title),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
                     )
                     if (current == AppDestination.SETTINGS || current == AppDestination.BACKUP || current == AppDestination.WELCOME_TOUR) {
-                        TextButton(onClick = { navController.popBackStack() }) { Text("بازگشت") }
+                        TextButton(onClick = { navController.popBackStack() }) { Text(stringResource(R.string.nav_back)) }
                     } else {
                         TextButton(onClick = { navController.navigate(AppDestination.SETTINGS.route) }) {
-                            Text("تنظیمات")
+                            Text(stringResource(R.string.nav_settings))
                         }
                     }
                 }
@@ -272,7 +271,7 @@ fun AppNavigation(container: TraderAppContainer) {
                                 }
                             },
                             icon = { Icon(destination.icon, contentDescription = null) },
-                            label = { Text(destination.label, maxLines = 1) },
+                            label = { Text(stringResource(destination.labelRes), maxLines = 1) },
                         )
                     }
                 }
@@ -355,16 +354,16 @@ fun AppNavigation(container: TraderAppContainer) {
                     showLifeEntry = "planner" in settings.enabledModules ||
                         "sleep" in settings.enabledModules || "habits" in settings.enabledModules,
                     lifeEntryLabel = if ("sleep" in settings.enabledModules || "habits" in settings.enabledModules) {
-                        "خواب و عادت‌ها"
+                        stringResource(R.string.nav_life_entry_sleep_habits)
                     } else {
-                        "یادآورها"
+                        stringResource(R.string.nav_life_entry_reminders)
                     },
                     showWellnessEntry = "fitness" in settings.enabledModules || "study" in settings.enabledModules,
-                    wellnessEntryLabel = when {
-                        "fitness" in settings.enabledModules && "study" in settings.enabledModules -> "ورزش، آب، تغذیه و تمرکز"
-                        "fitness" in settings.enabledModules -> "ورزش، آب و تغذیه"
-                        else -> "مطالعه و تمرکز"
-                    },
+                    wellnessEntryLabel = stringResource(when {
+                        "fitness" in settings.enabledModules && "study" in settings.enabledModules -> R.string.nav_fitness_entry_both
+                        "fitness" in settings.enabledModules -> R.string.nav_fitness_entry_fitness
+                        else -> R.string.nav_fitness_entry_study
+                    }),
                     showPersonalEntry = "personal" in settings.enabledModules,
                 )
             }
@@ -526,7 +525,7 @@ fun AppNavigation(container: TraderAppContainer) {
                     templates = plannerTemplates,
                     onPreviewGeneration = { templateId, startDate, dayCount ->
                         val template = plannerTemplates.firstOrNull { it.id == templateId }
-                            ?: error("قالب برنامه پیدا نشد")
+                            ?: error(missingTemplateMessage)
                         val existingTasks = container.plannerRepository.observeTasks().first()
                         val endDate = startDate.plusDays((dayCount - 1).toLong())
                         val rangeStatuses = container.plannerRepository.getStatusesBetween(
@@ -573,57 +572,8 @@ fun AppNavigation(container: TraderAppContainer) {
                     isLoading = tasks == null || selectedStatuses == null,
                 )
             }
-            (AppDestination.entries - AppDestination.ONBOARDING - AppDestination.WELCOME_TOUR - AppDestination.SETTINGS - AppDestination.TODAY - AppDestination.PLANNER - AppDestination.CHECKLIST - AppDestination.LIFE - AppDestination.FITNESS - AppDestination.PERSONAL - AppDestination.TRADING - AppDestination.REPORTS - AppDestination.BACKUP).forEach { destination ->
-                composable(destination.route) {
-                    DestinationPlaceholder(
-                        destination = destination,
-                        onOpenSettings = { navController.navigate(AppDestination.SETTINGS.route) },
-                    )
-                }
-            }
+
         }
     }
 }
 
-@Composable
-private fun DestinationPlaceholder(
-    destination: AppDestination,
-    onOpenSettings: () -> Unit,
-) {
-    Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = TraderSpacing.xxl, vertical = TraderSpacing.xxxl),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Text(
-            text = destination.label,
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(modifier = Modifier.height(TraderSpacing.lg))
-        Text(
-            text = when (destination) {
-                AppDestination.ONBOARDING -> "راه‌اندازی اولیه"
-                AppDestination.WELCOME_TOUR -> "راهنمای شروع"
-                AppDestination.TODAY -> "پایه بومی آماده است؛ داشبورد در NATIVE-05 ساخته می‌شود."
-                AppDestination.PLANNER -> "برنامه‌ریز بومی در NATIVE-05 پیاده‌سازی می‌شود."
-                AppDestination.CHECKLIST -> "چک‌لیست و ذخیره‌سازی در NATIVE-05 پیاده‌سازی می‌شوند."
-                AppDestination.LIFE -> "ثبت خواب و پیگیری عادت‌ها"
-                AppDestination.FITNESS -> "ورزش، آب، تغذیه و تمرکز"
-                AppDestination.PERSONAL -> "رویدادها، قرارها و مدیریت درآمد و هزینه"
-                AppDestination.TRADING -> "برنامه‌ریز و ژورنال ترید در NATIVE-09 پیاده‌سازی می‌شوند."
-                AppDestination.REPORTS -> "گزارش‌ها و تحلیل‌ها در NATIVE-12 پیاده‌سازی می‌شوند."
-                AppDestination.SETTINGS -> "تنظیمات برنامه"
-                AppDestination.BACKUP -> "پشتیبان‌گیری و بازیابی اطلاعات"
-            },
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-        if (destination != AppDestination.SETTINGS && destination != AppDestination.ONBOARDING) {
-            Spacer(modifier = Modifier.height(TraderSpacing.md))
-            TextButton(onClick = onOpenSettings) { Text("رفتن به تنظیمات") }
-        }
-    }
-}

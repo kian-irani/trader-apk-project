@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -132,6 +133,23 @@ def main() -> None:
     journal_text = journal.read_text(encoding="utf-8")
     if "noBackupFilesDir" not in journal_text or "AtomicFile" not in journal_text:
         fail("restore recovery journal must be atomic and excluded from Android cloud backup")
+
+    localization_commands = [
+        [
+            sys.executable,
+            str(ROOT / "scripts/validate_ui_localization.py"),
+            "--paths",
+            "navigation/AppDestination.kt",
+            "navigation/AppNavigation.kt",
+        ],
+        [sys.executable, str(ROOT / "scripts/test_ui_localization.py")],
+    ]
+    for command in localization_commands:
+        result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=False)
+        if result.returncode != 0:
+            fail((result.stdout + result.stderr).strip() or "Native UI localization policy failed")
+        if result.stdout.strip():
+            print(result.stdout.strip())
 
     print("OK: Native security boundaries, exported components, API targets, non-blocking runtime and private recovery journal")
 
