@@ -277,11 +277,19 @@ class RoomTradeRepository(
             val stored = dao.getById(tradeId) ?: return@withTransaction null
             val trade = stored.toDomain()
             val outcome = if (price == null) {
-                ManualMarkResult.Applied(TradeManualMark.clear(trade))
+                if (trade.manualMarkPrice == null) {
+                    ManualMarkResult.Applied(trade)
+                } else {
+                    ManualMarkResult.Applied(
+                        TradeManualMark.clear(trade).copy(
+                            updatedAtEpochMillis = maxOf(nowMillis, trade.updatedAtEpochMillis),
+                        ),
+                    )
+                }
             } else {
                 TradeManualMark.set(trade, price, nowMillis)
             }
-            if (outcome is ManualMarkResult.Applied) dao.upsert(outcome.trade.toEntity())
+            if (outcome is ManualMarkResult.Applied && outcome.trade != trade) dao.upsert(outcome.trade.toEntity())
             outcome
         }
     }
