@@ -6,6 +6,7 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 import java.util.Currency
+import java.util.Locale
 
 @Entity(tableName = "planner_tasks", indices = [Index(value = ["scheduledDateEpochDay"]), Index(value = ["isEnabled"])])
 data class PlannerTaskEntity(
@@ -63,6 +64,69 @@ data class HabitLogEntity(
     val habitId: String, val dateEpochDay: Long, val value: Double, val note: String?, val updatedAtEpochMillis: Long,
 )
 
+@Entity(tableName = "trading_accounts", indices = [Index(value = ["alias"], unique = true)])
+data class TradingAccountEntity(
+    @PrimaryKey val id: String,
+    val alias: String,
+    val currencyCode: String?,
+    val balance: Double?,
+    val equity: Double?,
+    val source: String,
+    val confirmedAtEpochMillis: Long?,
+    val isArchived: Boolean,
+    val createdAtEpochMillis: Long,
+    val updatedAtEpochMillis: Long,
+) {
+    init {
+        require(id.isNotBlank() && id.length <= 64)
+        require(alias == alias.trim() && alias.isNotBlank() && alias.length <= 64)
+        require(currencyCode == null || runCatching { Currency.getInstance(currencyCode) }.isSuccess)
+        require(balance == null || (balance.isFinite() && balance > 0.0))
+        require(equity == null || (equity.isFinite() && equity > 0.0))
+        require(source == "USER_ENTERED")
+        require(confirmedAtEpochMillis == null || confirmedAtEpochMillis in createdAtEpochMillis..updatedAtEpochMillis)
+        require(createdAtEpochMillis > 0 && updatedAtEpochMillis >= createdAtEpochMillis)
+    }
+}
+
+@Entity(
+    tableName = "trading_instruments",
+    indices = [Index(value = ["accountId", "symbol"], unique = true)],
+    foreignKeys = [ForeignKey(entity = TradingAccountEntity::class, parentColumns = ["id"], childColumns = ["accountId"], onDelete = ForeignKey.CASCADE)],
+)
+data class TradingInstrumentEntity(
+    @PrimaryKey val id: String,
+    val accountId: String,
+    val symbol: String,
+    val contractSize: Double?,
+    val tickSize: Double?,
+    val tickValue: Double?,
+    val tickValueCurrencyCode: String?,
+    val lotStep: Double?,
+    val minimumLot: Double?,
+    val maximumLot: Double?,
+    val source: String,
+    val confirmedAtEpochMillis: Long?,
+    val createdAtEpochMillis: Long,
+    val updatedAtEpochMillis: Long,
+) {
+    init {
+        require(id.isNotBlank() && id.length <= 64 && accountId.isNotBlank() && accountId.length <= 64)
+        require(symbol == symbol.uppercase(Locale.ROOT) && symbol.matches(Regex("[A-Z0-9._-]{1,16}")))
+        require(contractSize == null || (contractSize.isFinite() && contractSize > 0.0))
+        require(tickSize == null || (tickSize.isFinite() && tickSize > 0.0))
+        require(tickValue == null || (tickValue.isFinite() && tickValue > 0.0))
+        require(tickValueCurrencyCode == null || runCatching { Currency.getInstance(tickValueCurrencyCode) }.isSuccess)
+        require(lotStep == null || (lotStep.isFinite() && lotStep > 0.0))
+        require(minimumLot == null || (minimumLot.isFinite() && minimumLot > 0.0))
+        require(maximumLot == null || (maximumLot.isFinite() && maximumLot > 0.0))
+        require(minimumLot == null || maximumLot == null || minimumLot <= maximumLot)
+        require(source == "USER_ENTERED")
+        require(confirmedAtEpochMillis == null || confirmedAtEpochMillis in createdAtEpochMillis..updatedAtEpochMillis)
+        require(createdAtEpochMillis > 0 && updatedAtEpochMillis >= createdAtEpochMillis)
+    }
+}
+
 @Entity(tableName = "trade_records", indices = [
     Index(value = ["openedAtEpochMillis"]),
     Index(value = ["symbol"]),
@@ -82,9 +146,11 @@ data class TradeRecordEntity(
     val emotionAfter: Int? = null,
     val mistakeTagsJson: String? = null,
     val planAdherence: Boolean? = null,
+    val accountId: String? = null,
 ) {
     init {
         require(accountAlias == null || (accountAlias == accountAlias.trim() && accountAlias.isNotBlank() && accountAlias.length <= 64))
+        require(accountId == null || (accountId.isNotBlank() && accountId.length <= 64))
         require(mt5AccountTicket == null || mt5AccountTicket.matches(Regex("[0-9]{1,32}")))
         require(profitCurrencyCode == null || runCatching { Currency.getInstance(profitCurrencyCode) }.isSuccess)
     }
@@ -383,6 +449,30 @@ interface TradeSetupDao {
 }
 
 @Dao
+interface TradingMetadataDao {
+    @Query("SELECT * FROM trading_accounts WHERE (:includeArchived = 1 OR isArchived = 0) ORDER BY alias COLLATE NOCASE ASC")
+    fun observeAccounts(includeArchived: Boolean): Flow<List<TradingAccountEntity>>
+    @Query("SELECT * FROM trading_accounts WHERE id = :accountId LIMIT 1")
+    suspend fun getAccount(accountId: String): TradingAccountEntity?
+    @Query("SELECT * FROM trading_accounts WHERE alias = :alias COLLATE NOCASE LIMIT 1")
+    suspend fun getAccountByAlias(alias: String): TradingAccountEntity?
+    @Upsert suspend fun upsertAccount(account: TradingAccountEntity)
+    @Query("UPDATE trading_accounts SET isArchived = :archived, updatedAtEpochMillis = :updatedAtEpochMillis WHERE id = :accountId")
+    suspend fun setAccountArchived(accountId: String, archived: Boolean, updatedAtEpochMillis: Long): Int
+    @Query("SELECT * FROM trading_instruments WHERE accountId = :accountId ORDER BY symbol COLLATE NOCASE ASC")
+    fun observeInstruments(accountId: String): Flow<List<TradingInstrumentEntity>>
+    @Query("SELECT * FROM trading_instruments WHERE id = :instrumentId LIMIT 1")
+    suspend fun getInstrument(instrumentId: String): TradingInstrumentEntity?
+    @Upsert suspend fun upsertInstrument(instrument: TradingInstrumentEntity)
+    @Query("DELETE FROM trading_instruments WHERE id = :instrumentId")
+    suspend fun deleteInstrument(instrumentId: String)
+    @Query("DELETE FROM trading_accounts")
+    suspend fun clearAccounts()
+    @Query("DELETE FROM trading_instruments")
+    suspend fun clearInstruments()
+}
+
+@Dao
 interface TradeRecordDao {
     @Query("SELECT * FROM trade_records ORDER BY openedAtEpochMillis DESC")
     fun observeAll(): Flow<List<TradeRecordEntity>>
@@ -669,6 +759,7 @@ interface Mt5NotificationInboxDao {
         HabitLogEntity::class, TradeRecordEntity::class, TradeAttachmentEntity::class, TradeSetupEntity::class, TradingPeriodGoalEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
         ExerciseSetEntity::class, HydrationEntryEntity::class, NutritionEntryEntity::class, FocusSessionEntity::class,
         CalendarEventEntity::class, FinanceTransactionEntity::class, Mt5TradeIdentityEntity::class, Mt5NotificationInboxEntity::class,
+        TradingAccountEntity::class, TradingInstrumentEntity::class,
     ],
     version = TraderDatabase.SCHEMA_VERSION,
     exportSchema = true,
@@ -690,8 +781,9 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun financeTransactionDao(): FinanceTransactionDao
     abstract fun mt5TradeIdentityDao(): Mt5TradeIdentityDao
     abstract fun mt5NotificationInboxDao(): Mt5NotificationInboxDao
+    abstract fun tradingMetadataDao(): TradingMetadataDao
     companion object {
-        const val SCHEMA_VERSION = 13
+        const val SCHEMA_VERSION = 14
         const val DATABASE_NAME = "trader-journal.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -795,6 +887,16 @@ abstract class TraderDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_13_14 = object : Migration(13, 14) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("CREATE TABLE trading_accounts (id TEXT NOT NULL, alias TEXT NOT NULL, currencyCode TEXT, balance REAL, equity REAL, source TEXT NOT NULL, confirmedAtEpochMillis INTEGER, isArchived INTEGER NOT NULL, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
+                database.execSQL("CREATE UNIQUE INDEX index_trading_accounts_alias ON trading_accounts(alias)")
+                database.execSQL("CREATE TABLE trading_instruments (id TEXT NOT NULL, accountId TEXT NOT NULL, symbol TEXT NOT NULL, contractSize REAL, tickSize REAL, tickValue REAL, tickValueCurrencyCode TEXT, lotStep REAL, minimumLot REAL, maximumLot REAL, source TEXT NOT NULL, confirmedAtEpochMillis INTEGER, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id), FOREIGN KEY(accountId) REFERENCES trading_accounts(id) ON UPDATE NO ACTION ON DELETE CASCADE)")
+                database.execSQL("CREATE UNIQUE INDEX index_trading_instruments_accountId_symbol ON trading_instruments(accountId, symbol)")
+                database.execSQL("ALTER TABLE trade_records ADD COLUMN accountId TEXT")
+            }
+        }
+
         val MIGRATION_12_13 = object : Migration(12, 13) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL("CREATE TABLE IF NOT EXISTS mt5_trade_identities (id TEXT NOT NULL, tradeId TEXT NOT NULL, accountTicket TEXT NOT NULL, server TEXT, ticketKind TEXT NOT NULL, ticketValue TEXT NOT NULL, createdAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id), FOREIGN KEY(tradeId) REFERENCES trade_records(id) ON UPDATE NO ACTION ON DELETE CASCADE)")
@@ -827,6 +929,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13).build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13, TraderDatabase.MIGRATION_13_14).build().also { instance = it }
     }
 }
