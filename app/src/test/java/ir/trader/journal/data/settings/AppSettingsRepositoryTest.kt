@@ -1,6 +1,8 @@
 package ir.trader.journal.data.settings
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.PlannerTimeWindow
 import java.io.File
@@ -21,6 +23,34 @@ class AppSettingsRepositoryTest {
     fun settingsDefaultsUseTheSingleModuleRegistrySource() = runBlocking {
         withRepository { repository ->
             assertEquals(AppModuleRegistry.defaults, repository.settings.first().enabledModules)
+        }
+    }
+
+    @Test
+    fun staleStoredModuleIdsAreNormalizedWithoutLosingKnownSelections() = runBlocking {
+        val directory = Files.createTempDirectory("app-settings-stale-modules").toFile()
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            val dataStore = PreferenceDataStoreFactory.create(
+                scope = scope,
+                produceFile = { File(directory, "settings.preferences_pb") },
+            )
+            val storedModulesKey = stringSetPreferencesKey("enabled_modules")
+            dataStore.edit {
+                it[storedModulesKey] = setOf("sleep", "journal", "removed-module")
+            }
+
+            val repository = AppSettingsRepository(dataStore)
+            val normalized = setOf("sleep", "trading", "journal")
+            assertEquals(normalized, repository.settings.first().enabledModules)
+
+            repository.update { it.copy(localeTag = "en-US") }
+
+            assertEquals(normalized, dataStore.data.first()[storedModulesKey])
+            assertEquals(normalized, repository.settings.first().enabledModules)
+        } finally {
+            scope.cancel()
+            directory.deleteRecursively()
         }
     }
 
