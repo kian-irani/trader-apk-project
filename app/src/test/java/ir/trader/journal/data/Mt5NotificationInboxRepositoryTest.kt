@@ -4,6 +4,7 @@ import androidx.room.Room
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.repository.Mt5NotificationInboxRepository
 import ir.trader.journal.domain.trading.Mt5EventKind
+import ir.trader.journal.domain.trading.Mt5LevelChange
 import ir.trader.journal.domain.trading.Mt5NotificationCaptureOutcome
 import ir.trader.journal.domain.trading.Mt5NotificationParser
 import kotlinx.coroutines.flow.first
@@ -318,7 +319,7 @@ class Mt5NotificationInboxRepositoryTest {
     ).allowMainThreadQueries().build()
 
     @Test
-    fun rejectsPositionModifiedUntilTheInboxSchemaCanPreserveItsBeforeAndAfterValues() = runBlocking {
+    fun capturesPositionModifiedAndPersistsEveryBeforeAndAfterLevelForReview() = runBlocking {
         val database = newDatabase()
         try {
             val repository = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
@@ -329,19 +330,29 @@ class Mt5NotificationInboxRepositoryTest {
 
             assertEquals(Mt5EventKind.POSITION_MODIFIED, event.eventKind)
             assertEquals(
-                Mt5NotificationCaptureOutcome.REJECTED,
+                Mt5NotificationCaptureOutcome.CAPTURED,
                 repository.capture("position-modified-notification", event, 1_800_000_000_010L),
             )
-            assertTrue(repository.observePending().first().isEmpty())
-            assertTrue(repository.observeRecent().first().isEmpty())
+
+            val pending = repository.observePending().first().single()
+            val details = requireNotNull(pending.eventDetails)
+            assertEquals(Mt5LevelChange.Set(1.0), details.previousStopLoss)
+            assertEquals(Mt5LevelChange.Set(2.0), details.previousTakeProfit)
+            assertEquals(Mt5LevelChange.Set(3.0), details.updatedStopLoss)
+            assertEquals(Mt5LevelChange.Set(4.0), details.updatedTakeProfit)
+            assertFalse(pending.reviewed)
+
+            val stored = database.mt5NotificationInboxDao().getById(pending.id)!!
+            assertTrue(stored.eventDetailsJson.orEmpty().contains("\"previousStopLoss\""))
+            assertFalse(stored.eventDetailsJson.orEmpty().contains("position sell 0.02 BTCUSD"))
+            assertTrue(repository.observeRecent().first().single().eventDetails != null)
         } finally {
             database.close()
         }
     }
 
-
     @Test
-    fun rejectsPositionModifiedUntilInboxCanPersistBeforeAndAfterValues() = runBlocking {
+    fun positionModifiedRemainsPendingAndNeverMutatesTheTradeJournal() = runBlocking {
         val database = newDatabase()
         try {
             val repository = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
@@ -351,11 +362,15 @@ class Mt5NotificationInboxRepositoryTest {
             )!!
 
             assertEquals(
-                Mt5NotificationCaptureOutcome.REJECTED,
+                Mt5NotificationCaptureOutcome.CAPTURED,
                 repository.capture("position-modified", event, 1_800_000_000_010L),
             )
-            assertTrue(repository.observePending().first().isEmpty())
-            assertTrue(repository.observeRecent().first().isEmpty())
+            val pending = repository.observePending().first()
+            assertEquals(1, pending.size)
+            assertEquals(Mt5EventKind.POSITION_MODIFIED, pending.single().eventKind)
+            assertFalse(pending.single().reviewed)
+            assertTrue(database.tradeRecordDao().observeAll().first().isEmpty())
+            assertEquals(1, repository.observeRecent().first().size)
         } finally {
             database.close()
         }
