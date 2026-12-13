@@ -89,7 +89,7 @@
 | L — Professional journal | Partial | L1/L2 در Room v11 / Backup v8، L3 statistics v2 و L4/L6 saved filters، جست‌وجوی فارسی محلی، فیلتر ترکیبی و CSV/Markdown با SAF ادغام شده‌اند؛ حذف‌نشدن checklist نرم حفظ می‌شود؛ screenshot evidence هنوز open است |
 | M — Risk / Prop-firm | Partial | M1/M2 قوانین محلیِ user-defined و پروفایل دستیِ مبتنی بر موجودی اولیه در main هستند؛ sizing تا metadata کامل و چندحسابی محلی باز است |
 | N — Life-trading insights | Planned | correlation شفاف، readiness score و weekly review؛ Health Connect اضافی Needs-Owner |
-| O — Daily UX/security | Planned | biometric/PIN lock، widgets/Tile، session clocks، adaptive UI، scheduled local backup و contextual reminders؛ encryption-at-rest فقط ADR/Owner |
+| O — Daily UX/security | Partial | O1 foundation: PIN hash با Keystore HMAC/PBKDF2 و state محلی DataStore در حال ادغام؛ BiometricPrompt، lifecycle gate و بازیابی Compose باقی؛ O2/O4/O6/O7 هنوز Planned |
 | Q — Connected foundation | Post-release; owner approval required | دو flavor و opt-in network؛ offline flavor بدون INTERNET و network library |
 | R — OpenRouter AI | Post-release; owner approval required | BYO key، payload preview/redaction، draft-only journal/planning و safety evals |
 | S — Sync/data services | Post-release; owner approval required | E2E sync، cloud backup، calendar sync و read-only market/news |
