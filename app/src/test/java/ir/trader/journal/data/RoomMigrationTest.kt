@@ -247,6 +247,20 @@ class RoomMigrationTest {
                 assertTrue(cursor.moveToFirst())
                 assertEquals(0, cursor.getInt(0))
             }
+            current.query(
+                "SELECT initialEntryPrice, initialDirection, initialStopLoss, manualCurrentPrice, manualCurrentPriceUpdatedAtEpochMillis FROM trade_records WHERE id='kept-v9'",
+            ).use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals(2_000.0, cursor.getDouble(0), 0.000001)
+                assertEquals("BUY", cursor.getString(1))
+                assertEquals(1_990.0, cursor.getDouble(2), 0.000001)
+                assertTrue(cursor.isNull(3))
+                assertTrue(cursor.isNull(4))
+            }
+            current.query("SELECT COUNT(*) FROM trade_edit_history").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals(0, cursor.getInt(0))
+            }
             assertEquals(11, current.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
