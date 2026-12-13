@@ -41,6 +41,10 @@ class KotlinPersianStringScannerTests(unittest.TestCase):
         source = 'val label = """first line\nsecond line\nسلام\n"""\n'
         self.assertEqual([(1, 4)], kotlin_persian_string_lines(source))
 
+    def test_tracks_physical_lines_after_escaped_newline(self) -> None:
+        source = 'val label = "first\\\n second"\nval greeting = "سلام"\n'
+        self.assertEqual([(3, 4)], kotlin_persian_string_lines(source))
+
     def test_accepts_english_ui_strings(self) -> None:
         source = 'Text("Today")\nText("Trading performance")\n'
         self.assertEqual([], kotlin_persian_string_lines(source))
