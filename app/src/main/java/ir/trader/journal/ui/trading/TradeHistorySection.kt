@@ -110,6 +110,9 @@ internal fun TradeHistorySection(
     onRetry: (() -> Unit)? = null,
     onEdit: (TradeRecord) -> Unit,
     onDelete: (TradeRecord) -> Unit,
+    localeTag: String = "fa-IR",
+    timezoneId: String = "Asia/Tehran",
+    onViewEditHistory: (TradeRecord) -> Unit = {},
 ) {
     TraderStateHost(
         state = when {
@@ -173,6 +176,29 @@ internal fun TradeHistorySection(
                         }
                         Text("ورود: ${formatTradePrice(trade.entryPrice)}  |  حد ضرر: ${trade.stopLoss?.let(::formatTradePrice) ?: "—"}  |  هدف: ${trade.takeProfit?.let(::formatTradePrice) ?: "—"}")
                         Text("ریسک قیمتی: ${metrics.stopDistance?.let { formatTradePrice(it) } ?: "نامشخص"}  |  نسبت سود به ریسک: ${metrics.rewardToRisk?.let(::formatTradeRatio) ?: "—"}")
+                        trade.manualCurrentPrice?.let { manualPrice ->
+                            Text(
+                                stringResource(R.string.v2_trade_manual_mark_display, formatTradePrice(manualPrice)),
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.testTag("trade_manual_mark_${trade.id}"),
+                            )
+                            trade.manualCurrentPriceUpdatedAtEpochMillis?.let { recordedAt ->
+                                Text(
+                                    stringResource(
+                                        R.string.v2_trade_manual_mark_time,
+                                        DateFormatter.dateTime(recordedAt, timezoneId, localeTag),
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                            metrics.floatingR?.let { floating ->
+                                Text(
+                                    stringResource(R.string.v2_trade_floating_r, TraderPresentation.formatSigned(floating, suffix = "R")),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    modifier = Modifier.testTag("trade_floating_r_${trade.id}"),
+                                )
+                            }
+                        }
                         if (trade.exitPrice != null) {
                             Text("خروج: ${formatTradePrice(trade.exitPrice)}")
                             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
@@ -198,6 +224,12 @@ internal fun TradeHistorySection(
                                 modifier = Modifier.testTag("trade_review_${trade.id}"),
                             ) { Text(stringResource(R.string.v2_review_title)) }
                             TextButton(onClick = { onEdit(trade) }) { Text("ویرایش") }
+                            if (trade.closedAtEpochMillis != null || trade.exitPrice != null) {
+                                TextButton(
+                                    onClick = { onViewEditHistory(trade) },
+                                    modifier = Modifier.testTag("trade_edit_history_${trade.id}"),
+                                ) { Text(stringResource(R.string.v2_trade_edit_history_button)) }
+                            }
                             TextButton(onClick = { onDelete(trade) }) { Text("حذف") }
                         }
                     }
