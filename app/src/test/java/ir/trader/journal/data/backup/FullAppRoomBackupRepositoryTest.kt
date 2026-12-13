@@ -18,6 +18,8 @@ import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.TradingPeriodGoalEntity
+import ir.trader.journal.data.local.TradingAccountEntity
+import ir.trader.journal.data.local.TradingInstrumentEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
@@ -35,7 +37,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class FullAppRoomBackupRepositoryTest {
     @Test
-    fun exportsAndAtomicallyRestoresAllNineteenPortableRoomTables() = runBlocking {
+    fun exportsAndAtomicallyRestoresAllTwentyOnePortableRoomTables() = runBlocking {
         val database = newDatabase()
         try {
             seedAllTables(database)
@@ -61,6 +63,8 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals(1, snapshot.tradeSetups.size)
             assertEquals(1, snapshot.tradingPeriodGoals.size)
             assertEquals(1, snapshot.mt5TradeIdentities.size)
+            assertEquals(1, snapshot.tradingAccounts.size)
+            assertEquals(1, snapshot.tradingInstruments.size)
 
             database.plannerTaskDao().upsertTask(
                 PlannerTaskEntity("extra-task", "Extra", null, "general", null, null, null, 1, 0, true, 3L, 3L),
@@ -77,6 +81,14 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals("Monta Primary", restoredTrade.accountAlias)
             assertEquals("USD", restoredTrade.profitCurrencyCode)
             assertEquals("123456", restoredTrade.mt5AccountTicket)
+            assertEquals("account-1", restoredTrade.accountId)
+            val restoredAccount = database.tradingMetadataDao().observeAccounts(includeArchived = true).first().single()
+            assertEquals("Primary account", restoredAccount.alias)
+            assertEquals(10_000.0, restoredAccount.equity!!, 0.0)
+            val restoredInstrument = database.tradingMetadataDao().observeAllInstruments().first().single()
+            assertEquals("account-1", restoredInstrument.accountId)
+            assertEquals("XAUUSD", restoredInstrument.symbol)
+            assertEquals(0.01, restoredInstrument.tickSize!!, 0.0)
             assertEquals("setup-1", restoredTrade.setupId)
             assertEquals(mapOf("rule-1" to "Retest"), restoredTrade.setupRuleTitlesJson?.let { org.json.JSONObject(it).let { json -> mapOf("rule-1" to json.getString("rule-1")) } })
             assertEquals(true, restoredTrade.planAdherence)
@@ -125,6 +137,10 @@ class FullAppRoomBackupRepositoryTest {
             )
 
             assertTrue(runCatching { repository.restoreSnapshot(invalid) }.isFailure)
+            val missingAccountInstrument = valid.copy(
+                tradingInstruments = valid.tradingInstruments.map { it.copy(accountId = "missing-account") },
+            )
+            assertTrue(runCatching { repository.restoreSnapshot(missingAccountInstrument) }.isFailure)
             assertEquals(listOf("task-1"), database.plannerTaskDao().observeAll().first().map { it.id })
             assertEquals(listOf("habit-1"), database.habitDao().observeHabits(true).first().map { it.id })
             assertEquals(1, database.habitDao().observeAllLogs().first().size)
@@ -181,6 +197,38 @@ class FullAppRoomBackupRepositoryTest {
         database.habitDao().upsertLog(HabitLogEntity("habit-1", 20_000L, 500.0, null, 2L))
         database.tradeSetupDao().upsert(TradeSetupEntity("setup-1", "Breakout", null, "[]", false, 1L, 2L))
         database.tradingPeriodGoalDao().upsert(TradingPeriodGoalEntity("goal-weekly-r", "WEEKLY", "REALIZED_R", null, 5.0, 1L, 2L))
+        database.tradingMetadataDao().upsertAccount(
+            TradingAccountEntity(
+                id = "account-1",
+                alias = "Primary account",
+                currencyCode = "USD",
+                balance = 9_000.0,
+                equity = 10_000.0,
+                source = "USER_ENTERED",
+                confirmedAtEpochMillis = 2L,
+                isArchived = false,
+                createdAtEpochMillis = 1L,
+                updatedAtEpochMillis = 2L,
+            ),
+        )
+        database.tradingMetadataDao().upsertInstrument(
+            TradingInstrumentEntity(
+                id = "instrument-xauusd",
+                accountId = "account-1",
+                symbol = "XAUUSD",
+                contractSize = 100_000.0,
+                tickSize = 0.01,
+                tickValue = 1.0,
+                tickValueCurrencyCode = "USD",
+                lotStep = 0.01,
+                minimumLot = 0.01,
+                maximumLot = 10.0,
+                source = "USER_ENTERED",
+                confirmedAtEpochMillis = 2L,
+                createdAtEpochMillis = 1L,
+                updatedAtEpochMillis = 2L,
+            ),
+        )
         database.tradeRecordDao().upsert(
             TradeRecordEntity(
                 "trade-1", "XAUUSD", "BUY", 2_000.0, 1_990.0, 2_020.0, null, 0.1,
@@ -192,6 +240,7 @@ class FullAppRoomBackupRepositoryTest {
                 emotionAfter = 4,
                 mistakeTagsJson = "[\"FOMO\"]",
                 planAdherence = true,
+                accountId = "account-1",
             ),
         )
         database.mt5TradeIdentityDao().insert(
