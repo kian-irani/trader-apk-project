@@ -2,12 +2,12 @@
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Room schema v10 · full-app backup codec v7.
-CI: UI-V2.5 پس از سبزشدن Android Debug + Room schema روی exact head squash-merge شد؛ UI-V2.6 Welcome/Modules روی شاخه مستقل در جریان است.
+CI: UI-V2.6 پس از سبزشدن Android Debug + Room schema روی exact head `15162e98910f` در PR #396 squash-merge شد؛ TRADE-EDIT اکنون در شاخه مستقل در جریان است.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
-| UX-00…UX-07 | Partial | foundation v2، Today، Trading/Reports، مرور معامله و Settings/ریسک ادغام شده‌اند؛ UI-V2.6 Welcome/Modules در جریان است. |
+| UX-00…UX-07 | Partial | foundation v2، Today، Trading/Reports، مرور معامله، Settings/ریسک و Welcome/Modules ادغام شده‌اند؛ TRADE-EDIT در جریان است. |
 | NATIVE-10 | Partial | parser/domain آماده‌تر از persistence است؛ MT5 semantic fields و exact identity نیازمند تکمیل‌اند. |
 | NATIVE-10.9 | Implemented | صلاحیت انتخاب معامله برای ثبت خروج در domain guard شده است. |
 | NATIVE-11 | Implemented | backup/restore خودکار پیاده شده؛ پذیرش فیزیکی SAF باز است. |
@@ -28,6 +28,6 @@ CI: UI-V2.5 پس از سبزشدن Android Debug + Room schema روی exact head
 - اجرای branch archive/delete، حذف refs، milestone administration و Dependabot approvals.
 
 ## اقدام بعدی
-1. تکمیل UI-V2.6: Welcome hero، انتخاب ماژول‌های وابسته، smart defaults و آزمون‌های بازیابی wizard.
-2. سپس TRADE-EDIT با PR مستقل.
+1. تکمیل TRADE-EDIT: ویرایش بسته معامله با history append-only و R مبتنی بر SL اولیه.
+2. floating R آفلاین برای پوزیشن باز، migration additive و backup/restore compatibility با UI fa/en.
 3. Fast Gate روی exact head شرط merge است؛ Heavy و Device QA جداگانه گزارش شوند.
