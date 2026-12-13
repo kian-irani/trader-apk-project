@@ -75,13 +75,13 @@ class TradingGoalCalculatorTest {
             trade("yes", 20_000L, adherence = true),
             trade("no", 20_000L, adherence = false),
             trade("missing", 20_000L, adherence = null),
-            trade("opened-before", 1L, closedAt = 20_000L, adherence = true),
+            trade("opened-before", -345_600_001L, closedAt = 20_000L, adherence = true),
         )
         val values = TradingGoalCalculator.calculate(
             goals, trades, LocalDate.parse("1970-01-01"), "UTC", "en-US",
         ).map { it.currentValue }
         assertEquals(3.0, values[0]!!, 0.0)
-        assertEquals(50.0, values[1]!!, 0.0)
+        assertEquals(200.0 / 3.0, values[1]!!, 0.0001)
     }
 
     @Test
