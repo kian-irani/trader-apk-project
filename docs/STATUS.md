@@ -21,7 +21,7 @@ CI: PRE-0 snapshot v13 was KSP-generated, committed and passed Android Debug + R
 | TRADE-SHOT | Implemented | Photo Picker، JPEG خصوصی حداکثر ۱۶۰۰px، سقف ۲۰ مورد، خروج از backup، پاک‌سازی فایل یتیم و تست lifecycle/migration. |
 
 ## Blocked
-- TRADE-EDIT: Slice A domain و تست‌ها روی شاخه مستقل آماده بررسی است؛ هنوز CI موفق exact-head ندارد. Slice B شامل migration 13→14، history اتمیک و backup codec v11 و Slice C شامل UI fa/en باقی مانده‌اند.
+- TRADE-EDIT: Slice A domain و تست‌ها روی شاخه مستقل آماده بررسی است؛ هنوز CI موفق exact-head ندارد. Slice B شامل migration 13→14، history اتمیک و افزایش نسخه backup codec باقی مانده‌اند؛ Slice C شامل UI fa/en نیز باز است.
 - گروه‌های باز و وابستگی‌ها فقط در PLAN نگه‌داری می‌شوند؛ P1-B دیگر Blocked نیست.
 - NATIVE-15 / RC تا تکمیل Fast Gate، Heavy release gate و Device QA مسدود می‌ماند.
 
