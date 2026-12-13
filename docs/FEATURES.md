@@ -120,7 +120,7 @@
 | MT5-02.1–02.3 | Typed event model و parse diagnostics | Planned | Parser مستقل از Room و Journal |
 | MT5-03.1–03.6 | Lifecycle، identity guard، exact ticket matching، idempotency و replay | Partial; Room identity and audit added, Fast Gate pending | تطبیق فقط با account و ticket دقیق؛ هر collision چندمعامله‌ای مبهم می‌ماند؛ replay idempotent |
 | MT5-04.1–04.6 | Initial/Current SL/TP، append-only history، review، atomic apply و partial close | Partial; parsed Position Modified details persist in inbox/backup, Fast Gate pending | old/new SL/TP ساختاریافته و قابل بازبینی است؛ این گروه هنوز SL/TP journal را خودکار تغییر نمی‌دهد و partial close را اعمال نمی‌کند |
-| MT5-05.1–05.5 | Schema/backup impact، inbox UI، device/privacy QA | Partial; Room v13, codec v10 and visible audit/Undo implemented; physical QA open | migration و backward restore در Fast Gate؛ Notification Access revoke/restart و رفتار واقعی دستگاه مالک‌محور است |
+| MT5-05.1–05.5 | Schema/backup impact، inbox UI، device/privacy QA | Partial; Room v14, codec v11 and visible audit/Undo implemented; physical QA open | migration و backward restore در Fast Gate؛ Notification Access revoke/restart و رفتار واقعی دستگاه مالک‌محور است |
 | PLAN-01.1–01.4 | ورودی‌ها، timezone/session، fixed commitments و provenance | Planned | Local-first؛ هیچ مقدار مالی حدس زده نشود |
 | PLAN-02.1–02.4 | کاتالوگ قالب‌ها و بلوک‌های قابل ویرایش | Complete | قالب‌های built-in و user-defined، versioning، ویرایش نام/فعالیت، routine constraints و حذف امن ادغام شدند |
 | PLAN-03.1–03.5 | Generator، constraints، conflict، preview و atomic apply | Complete | generator قطعی، routine constraints، conflict توضیح‌دار، preview اثر reminder و apply اتمیک؛ Cancel بدون side effect |
