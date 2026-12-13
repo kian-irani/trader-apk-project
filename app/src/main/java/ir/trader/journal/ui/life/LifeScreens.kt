@@ -165,14 +165,14 @@ fun LifeScreen(
     val syncSleep: () -> Unit = {
         val client = healthClient
         if (client == null) {
-            healthError = "Health Connect در دسترس نیست."
+            healthError = healthConnectUnavailable
         } else {
             scope.launch {
                 try {
                     val currentlyGranted = client.permissionController.getGrantedPermissions()
                     if (sleepPermission !in currentlyGranted) {
                         sleepPermissionGranted = false
-                        healthError = "دسترسی خواب لغو شده است؛ دوباره اجازه بدهید."
+                        healthError = sleepPermissionRevoked
                         return@launch
                     }
                     val pageSource = AndroidHealthConnectSleepPageSource(context)
@@ -198,14 +198,18 @@ fun LifeScreen(
                         if (onImportSleep(record)) newlyImportedCount++
                     }
                     healthError = if (imported.isEmpty()) {
-                        "در ۳۰ روز اخیر رکورد خوابی در Health Connect پیدا نشد."
+                        noRecentSleepRecords
                     } else {
-                        "$newlyImportedCount رکورد خواب جدید وارد شد؛ ${imported.size - newlyImportedCount} مورد قبلاً ثبت شده بود."
+                        context.getString(
+                            R.string.life_sleep_import_summary,
+                            newlyImportedCount,
+                            imported.size - newlyImportedCount,
+                        )
                     }
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (_: Exception) {
-                    healthError = "خواندن خواب از Health Connect ناموفق بود. دسترسی را بررسی و دوباره تلاش کنید."
+                    healthError = healthSyncFailed
                 }
             }
         }
@@ -218,7 +222,7 @@ fun LifeScreen(
             healthError = null
             syncSleep()
         } else {
-            healthError = "اجازه خواندن داده خواب داده نشد."
+            healthError = sleepPermissionDenied
         }
     }
 
@@ -226,7 +230,7 @@ fun LifeScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
-        TraderSectionHeader(title = "سلامت و عادت‌ها", subtitle = "خواب، عادت‌های روزانه و یادآورها", modifier = Modifier.testTag("life_screen_header"))
+        TraderSectionHeader(title = screenHeaderTitle, subtitle = screenHeaderSubtitle, modifier = Modifier.testTag("life_screen_header"))
         if (visibleTabs.isNotEmpty()) {
             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 visibleTabs.forEach { option ->
@@ -243,11 +247,11 @@ fun LifeScreen(
         TraderStateHost(
             state = when {
                 visibleTabs.isEmpty() -> TraderScreenState.Disabled(
-                    "هیچ بخش فعالی در این صفحه وجود ندارد.",
-                    "برای نمایش خواب، عادت‌ها یا یادآورها، ماژول مربوط را از تنظیمات فعال کنید.",
+                    disabledTitle,
+                    disabledDescription,
                     "life_disabled_state",
                 )
-                isLoading -> TraderScreenState.Loading("در حال بارگذاری اطلاعات…", "life_loading")
+                isLoading -> TraderScreenState.Loading(loadingMessage, "life_loading")
                 else -> TraderScreenState.Success
             },
         ) {
@@ -261,7 +265,7 @@ fun LifeScreen(
                 onRequestAccess = { permissionLauncher.launch(setOf(sleepPermission)) },
                 onOpenSettings = {
                     runCatching { context.startActivity(Intent("androidx.health.ACTION_HEALTH_CONNECT_SETTINGS")) }
-                        .onFailure { healthError = "باز کردن تنظیمات Health Connect ممکن نشد." }
+                        .onFailure { healthError = openHealthSettingsFailed }
                 },
                 onImport = syncSleep,
                 onDelete = { id ->
@@ -272,7 +276,7 @@ fun LifeScreen(
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
-                            error = "حذف رکورد محلی انجام نشد."
+                            error = deleteSleepFailed
                         }
                     }
                 },
@@ -290,7 +294,7 @@ fun LifeScreen(
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
-                            error = "ذخیره عادت انجام نشد."
+                            error = saveHabitFailed
                         }
                     }
                 },
@@ -302,7 +306,7 @@ fun LifeScreen(
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
-                            error = "ثبت پیشرفت عادت انجام نشد."
+                            error = saveHabitLogFailed
                         }
                     }
                 },
@@ -324,7 +328,7 @@ fun LifeScreen(
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
-                            error = "ذخیره یادآور انجام نشد."
+                            error = saveReminderFailed
                         }
                     }
                 },
@@ -336,7 +340,7 @@ fun LifeScreen(
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
-                            error = "حذف یادآور انجام نشد."
+                            error = deleteReminderFailed
                         }
                     }
                 },
