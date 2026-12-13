@@ -15,6 +15,7 @@ import ir.trader.journal.data.local.PlannerTaskEntity
 import ir.trader.journal.data.local.PlannerTemplateEntity
 import ir.trader.journal.data.local.SleepRecordEntity
 import ir.trader.journal.data.local.TradeRecordEntity
+import ir.trader.journal.data.local.TradeEditHistoryEntity
 import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.local.WorkoutPlanEntity
@@ -44,6 +45,7 @@ data class FullAppRoomSnapshot(
     val mt5InboxEvents: List<Mt5NotificationInboxEntity>,
     val plannerTemplates: List<PlannerTemplateEntity> = emptyList(),
     val tradeSetups: List<TradeSetupEntity> = emptyList(),
+    val tradeEditHistory: List<TradeEditHistoryEntity> = emptyList(),
 )
 
 class FullAppRoomBackupRepository(
@@ -73,6 +75,7 @@ class FullAppRoomBackupRepository(
                 mt5InboxEvents = database.mt5NotificationInboxDao().observeRecent(500).first(),
                 plannerTemplates = database.plannerTemplateDao().observeAll().first(),
                 tradeSetups = database.tradeSetupDao().observeAll().first(),
+                tradeEditHistory = database.tradeRecordDao().observeAllEditHistory().first(),
             ).also(::validateSnapshot)
         }
 
@@ -94,6 +97,7 @@ class FullAppRoomBackupRepository(
             inbox.clearAll()
             templates.clearAll()
             tradeSetups.clearAll()
+            database.tradeRecordDao().clearAllEditHistory()
             database.financeTransactionDao().clearAll()
             database.calendarEventDao().clearAll()
             database.focusSessionDao().clearAll()
@@ -116,6 +120,9 @@ class FullAppRoomBackupRepository(
             snapshot.habits.forEach { habits.upsertHabit(it) }
             snapshot.habitLogs.forEach { habits.upsertLog(it) }
             snapshot.tradeRecords.forEach { database.tradeRecordDao().upsert(it) }
+            if (snapshot.tradeEditHistory.isNotEmpty()) {
+                database.tradeRecordDao().insertEditHistories(snapshot.tradeEditHistory)
+            }
             snapshot.workoutPlans.forEach { workout.upsertPlan(it) }
             snapshot.workoutSessions.forEach { workout.upsertSession(it) }
             snapshot.exerciseSets.forEach { workout.upsertSet(it) }
@@ -145,6 +152,7 @@ class FullAppRoomBackupRepository(
         unique("habits", snapshot.habits.map { it.id })
         unique("trade records", snapshot.tradeRecords.map { it.id })
         unique("trade setups", snapshot.tradeSetups.map { it.id })
+        unique("trade edit history", snapshot.tradeEditHistory.map { it.id })
         unique("workout plans", snapshot.workoutPlans.map { it.id })
         unique("workout sessions", snapshot.workoutSessions.map { it.id })
         unique("exercise sets", snapshot.exerciseSets.map { it.id })
@@ -163,6 +171,24 @@ class FullAppRoomBackupRepository(
         }
         require(snapshot.mt5InboxEvents.map { it.deduplicationKey }.distinct().size == snapshot.mt5InboxEvents.size) {
             "Duplicate MT5 notification deduplication keys"
+        }
+
+        val tradeIds = snapshot.tradeRecords.map { it.id }.toSet()
+        require(snapshot.tradeEditHistory.all { row ->
+            row.tradeId in tradeIds &&
+                row.revision > 0L &&
+                row.editedAtEpochMillis > 0L &&
+                row.beforeJson.isNotBlank() &&
+                row.afterJson.isNotBlank()
+        }) { "Trade edit history references a missing or invalid trade" }
+        require(snapshot.tradeEditHistory.map { it.tradeId to it.revision }.distinct().size == snapshot.tradeEditHistory.size) {
+            "Duplicate trade edit history revisions"
+        }
+        snapshot.tradeEditHistory.groupBy { it.tradeId }.values.forEach { rows ->
+            val ordered = rows.sortedBy { it.revision }
+            require(ordered.zipWithNext().all { (left, right) ->
+                right.revision == left.revision + 1L && right.editedAtEpochMillis >= left.editedAtEpochMillis
+            }) { "Trade edit history revisions are not contiguous and chronological" }
         }
 
         val taskIds = snapshot.plannerTasks.map { it.id }.toSet()
