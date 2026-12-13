@@ -59,6 +59,7 @@ class RoomMigrationFixtureTest {
                 TraderDatabase.MIGRATION_7_8,
                 TraderDatabase.MIGRATION_8_9,
                 TraderDatabase.MIGRATION_9_10,
+                TraderDatabase.MIGRATION_10_11,
             )
             .allowMainThreadQueries()
             .build()
@@ -101,7 +102,7 @@ class RoomMigrationFixtureTest {
                 assertTrue(cursor.moveToFirst())
                 assertTrue(cursor.isNull(0))
             }
-            assertEquals(10, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(11, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V7_SCHEMA_FIXTURE)
@@ -126,7 +127,7 @@ class RoomMigrationFixtureTest {
         legacy.close()
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V8_SCHEMA_FIXTURE)
-            .addMigrations(TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10)
+            .addMigrations(TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11)
             .allowMainThreadQueries()
             .build()
         try {
@@ -174,7 +175,7 @@ class RoomMigrationFixtureTest {
                 assertTrue(cursor.moveToFirst())
                 assertEquals(0, cursor.getInt(0))
             }
-            assertEquals(10, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(11, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V8_SCHEMA_FIXTURE)
