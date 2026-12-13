@@ -135,7 +135,7 @@
 
 <picture><img src="assets/diagram-how-it-works.svg" alt="چرخه تنظیمات، برنامه‌ریزی، اقدام، ثبت، بازبینی و بهبود" width="100%"></picture>
 
-<picture><img src="assets/diagram-routine-planner.svg" alt="جریان برنامه‌ریز روتین از انتخاب الگو تا زمان‌بندی و مرور فعالیت‌های روزانه" width="100%"></picture>
+<picture><img src="assets/diagram-routine-planner.svg" alt="ورودی‌های برنامه‌ریز شامل پنجره‌های معاملاتی و زمان آزادِ تعریف‌شده توسط کاربر، خواب و رویدادها برای ساخت برنامه روزانه محلی" width="100%"></picture>
 
 ```mermaid
 flowchart TD
