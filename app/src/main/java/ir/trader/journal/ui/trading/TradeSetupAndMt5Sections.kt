@@ -196,7 +196,7 @@ internal fun Mt5InboxSection(
         ) {
             Text("اعلان‌های معاملاتی MT5", style = MaterialTheme.typography.titleMedium)
             Text(
-                "فقط خروج کاملِ دارای تطبیق یکتای حساب و Ticket به‌صورت خودکار ثبت می‌شود؛ رویدادهای مبهم یا ناقص برای بررسی شما باقی می‌مانند. ثبت خودکار قابل لغو است.",
+                stringResource(R.string.mt5_auto_apply_scope),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -279,8 +279,21 @@ internal fun Mt5InboxSection(
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         if (event.autoAppliedAtEpochMillis != null) {
+                            val matchKeyLabel = stringResource(
+                                when (event.autoAppliedBy) {
+                                    "POSITION_TICKET" -> R.string.mt5_match_position_ticket
+                                    "ORDER_TICKET" -> R.string.mt5_match_order_ticket
+                                    "DEAL_TICKET" -> R.string.mt5_match_deal_ticket
+                                    "RELATED_ORDER_TICKET" -> R.string.mt5_match_related_order_ticket
+                                    else -> R.string.mt5_match_unknown
+                                },
+                            )
                             Text(
-                                "ثبت خودکار • معامله ${event.autoAppliedTradeId.orEmpty()} • تطبیق: ${event.autoAppliedBy.orEmpty()}",
+                                stringResource(
+                                    R.string.mt5_auto_apply_audit,
+                                    event.autoAppliedTradeId.orEmpty(),
+                                    matchKeyLabel,
+                                ),
                                 color = MaterialTheme.colorScheme.primary,
                                 style = MaterialTheme.typography.bodySmall,
                             )
@@ -289,11 +302,11 @@ internal fun Mt5InboxSection(
                                     onClick = { onUndoAutoApply(event.id) },
                                     modifier = Modifier.testTag("mt5_undo_auto_${event.id}"),
                                 ) {
-                                    Text("لغو ثبت خودکار")
+                                    Text(stringResource(R.string.mt5_auto_apply_undo))
                                 }
                             } else {
                                 Text(
-                                    "ثبت خودکار لغو شد",
+                                    stringResource(R.string.mt5_auto_apply_undone),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     style = MaterialTheme.typography.bodySmall,
                                 )
