@@ -16,7 +16,7 @@
 |---|---|---|
 | Android app runtime | Integrated | Kotlin/Compose؛ `NativeMainActivity` تنها launcher |
 | WebView / JavaScript Bridge | Removed from Android runtime | Legacy source و ۱۰ suite فقط زیر docs/archive/legacy-web؛ build/release/Heavy آن‌ها را از مسیر آرشیو اجرا می‌کنند؛ هیچ WebView یا asset mirror در APK نیست |
-| Room / DataStore | Integrated | Room schema فعلی v13؛ Migration 12→13 و snapshot KSP تولیدشده؛ full-app backup codec v10 با decode سازگار نسخه‌های قبلی؛ تصاویر معامله در backup وارد نمی‌شوند |
+| Room / DataStore | Integrated | Room schema فعلی v14؛ Migration 13→14 و snapshot KSP تولیدشده؛ full-app backup codec v11 با decode سازگار نسخه‌های قبلی؛ metadata حساب/نماد در backup قابل حمل است؛ تصاویر معامله در backup وارد نمی‌شوند |
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
 | Onboarding / Settings | Complete | Welcome tour مستقل، wizard resumable، انتخاب template و preview واقعی generator، ذخیره template ID، Settings گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in ادغام شده‌اند؛ حذف داده‌های Room خارج از دامنه است |
 | Module registry | Complete | Registry واحد برای ۹ ماژول، validation شناسه‌ها، ترمیم DataStore قدیمی، dependency-aware Settings/Onboarding، navigation gating، پیام دقیق وابستگی‌ها و تست‌های مسیر/بازیابی state؛ حذف داده انجام نمی‌شود |
@@ -48,7 +48,7 @@
 | Manual trade journal | Integrated; UX QA open | CRUD محلی و فیلدهای معامله |
 | Trade photo attachments | Integrated; device QA open | Android Photo Picker؛ ذخیره JPEG در app-private storage با حداکثر ۱۶۰۰px و ۲۰ تصویر برای هر معامله؛ metadata و فایل‌ها از full-app backup خارج‌اند؛ حذف و پاک‌سازی orphan تست شده‌اند |
 | Trade checklist | Integrated; QA open | چک‌لیست پایدار |
-| Risk / R metrics | Integrated; correctness QA open | محاسبات R و اعتبارسنجی جهت SL/TP؛ position sizing پولی غیرفعال |
+| Risk / R metrics | Integrated; metadata-backed sizing domain + UI integration in progress | محاسبات R و اعتبارسنجی جهت SL/TP؛ position sizing فقط با account/instrument metadata کامل و تأییدشده، ارز یکسان و lot constraints مجاز است؛ بدون FX conversion یا حدس قرارداد |
 | Advisory trade rules | Domain core integrated; settings/banner wiring open | daily loss، max trades/day و cooldown فقط با thresholdهای user-defined؛ UNKNOWN در نبود P/L/currency؛ هشدار محلی و غیرمسدودکننده؛ weekly rule هنوز open |
 | Account / P&L currency | Integrated | alias محلی و nullable ISO-4217؛ داده قدیمی نامشخص باقی می‌ماند؛ گروه‌بندی گزارش جداگانه |
 | Trading reports | Integrated; K3 + L3 statistics v2 | expectancy/PF، drawdown مطلق P/L و R، loss streak و R معتبر؛ breakdown نماد/سشن/روز؛ heatmap کامل ۷×۲۴ بر پایه زمان بسته‌شدن و timezone انتخابی، خانه‌های خالی صریح و هشدار نمونه کم برای هر سلول/سشن؛ ارزهای مخلوط تجمیع نمی‌شوند |
