@@ -75,9 +75,17 @@ fun SettingsScreen(
     val tradingWindowsLabel = stringResource(R.string.planner_trading_windows_label)
     val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
     val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
-    val localizedModuleTitles = AppModuleRegistry.modules.associate {
-        it.id to stringResource(moduleTitleResource(it.id))
-    }
+    val localizedModuleTitles = mapOf(
+        "planner" to stringResource(R.string.v2_module_title_planner),
+        "sleep" to stringResource(R.string.v2_module_title_sleep),
+        "habits" to stringResource(R.string.v2_module_title_habits),
+        "fitness" to stringResource(R.string.v2_module_title_fitness),
+        "study" to stringResource(R.string.v2_module_title_study),
+        "personal" to stringResource(R.string.v2_module_title_personal),
+        "trading" to stringResource(R.string.v2_module_title_trading),
+        "journal" to stringResource(R.string.v2_module_title_journal),
+        "reports" to stringResource(R.string.v2_module_title_reports),
+    )
     val moduleListSeparator = stringResource(R.string.v2_module_list_separator)
     val moduleEnabledNoticeTemplate = stringResource(R.string.v2_settings_module_enabled_notice)
     val moduleDisabledNoticeTemplate = stringResource(R.string.v2_settings_module_disabled_notice)
