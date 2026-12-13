@@ -56,8 +56,8 @@ internal fun TradeEditorDialog(
     var volume by remember(initial) { mutableStateOf(initial?.volume?.toString().orEmpty()) }
     var pnl by remember(initial) { mutableStateOf(initial?.profitLoss?.toString().orEmpty()) }
     var accountAlias by remember(initial) { mutableStateOf(initial?.accountAlias.orEmpty()) }
-    var selectedAccountId by remember(initial, accounts) { mutableStateOf(initial?.accountId?.takeIf { id -> accounts.any { it.id == id && !it.isArchived } }) }
-    val selectedAccount = accounts.firstOrNull { it.id == selectedAccountId && !it.isArchived }
+    var selectedAccountId by remember(initial, accounts) { mutableStateOf(initial?.accountId?.takeIf { id -> accounts.any { it.id == id } }) }
+    val selectedAccount = accounts.firstOrNull { it.id == selectedAccountId }
     var profitCurrencyCode by remember(initial) { mutableStateOf(initial?.profitCurrencyCode.orEmpty()) }
     val decoded = remember(initial) { TradeNotesCodec.decode(initial?.notes) }
     var notes by remember(initial) { mutableStateOf(decoded.first) }
@@ -102,7 +102,7 @@ internal fun TradeEditorDialog(
                         label = { Text(stringResource(R.string.trade_editor_account_unassigned)) },
                         modifier = Modifier.testTag("trade_account_profile_none"),
                     )
-                    accounts.filterNot { it.isArchived }.forEach { account ->
+                    accounts.filter { !it.isArchived || it.id == selectedAccountId }.forEach { account ->
                         FilterChip(
                             selected = selectedAccountId == account.id,
                             onClick = {
@@ -110,7 +110,7 @@ internal fun TradeEditorDialog(
                                 accountAlias = account.alias
                                 if (profitCurrencyCode.isBlank()) profitCurrencyCode = account.currencyCode.orEmpty()
                             },
-                            label = { Text(account.alias) },
+                            label = { Text(if (account.isArchived) "${account.alias} (${stringResource(R.string.trade_editor_archived_account_suffix)})" else account.alias) },
                             modifier = Modifier.testTag("trade_account_profile_" + account.id),
                         )
                     }
