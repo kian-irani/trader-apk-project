@@ -30,3 +30,8 @@ Current implementation state belongs in [STATUS.md](STATUS.md), task progress in
 
 ## DEC-2026-12-14-02 — Legacy initial stop baseline
 - **Decision:** Room migration 13→14 seeds initialStopLoss from the current stored stopLoss only when non-null. This is an approximate historical baseline because prior stop movement history is unavailable; never infer a missing stop.
+
+## DEC-2026-12-14-03 — Incremental UI localization enforcement
+- **Context:** The Native UI contains widespread historical Persian literals; enforcing a full-tree zero-literal rule in one commit would block unrelated safe delivery, while a narrow scanner must not be mistaken for full localization completion.
+- **Decision:** Move every touched screen's visible copy to paired default-English and Persian Android resources. The Kotlin scanner understands regular/triple-quoted strings, Unicode escapes and comments; CI initially scans only migrated Navigation files and tests resource-key parity. Expand the scoped path list with each completed screen, then remove the scope restriction only after the full UI tree reaches zero Persian/Arabic literals.
+- **Consequence:** Navigation is localized first; all other UI copy remains an explicit open task in PLAN until migrated and verified.
