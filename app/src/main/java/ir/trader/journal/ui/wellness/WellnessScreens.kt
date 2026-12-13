@@ -490,7 +490,7 @@ private fun HydrationSection(
             confirmButton = {
                 Button(onClick = {
                     val millilitres = editingAmount.toIntOrNull()
-                    if (millilitres == null || millilitres !in 1..10_000) error = stringResource(R.string.hydration_amount_invalid)
+                    if (millilitres == null || millilitres !in 1..10_000) error = invalidHydrationAmount
                     else { onSave(entry.copy(amountMl = millilitres)); editingEntry = null; error = null }
                 }, modifier = Modifier.testTag("hydration_edit_save")) { Text(stringResource(R.string.common_save)) }
             },
