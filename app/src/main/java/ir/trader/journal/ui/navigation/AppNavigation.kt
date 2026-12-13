@@ -207,7 +207,7 @@ fun AppNavigation(container: TraderAppContainer) {
     }
     val tradeSetupsFlow = remember(container) { container.tradeSetupRepository.observeSetups(includeArchived = true) }
     val tradeSetups by tradeSetupsFlow.collectAsState(initial = emptyList<TradeSetup>())
-    val tradingAccountsFlow = remember(container) { container.tradingMetadataRepository.observeAccounts(includeArchived = false) }
+    val tradingAccountsFlow = remember(container) { container.tradingMetadataRepository.observeAccounts(includeArchived = true) }
     val tradingAccounts by tradingAccountsFlow.collectAsState(initial = emptyList())
     val tradingInstrumentsFlow = remember(container) { container.tradingMetadataRepository.observeAllInstruments() }
     val tradingInstruments by tradingInstrumentsFlow.collectAsState(initial = emptyList())
