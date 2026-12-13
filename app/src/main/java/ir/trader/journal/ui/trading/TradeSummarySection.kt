@@ -85,7 +85,7 @@ internal fun TradeSummarySection(
                         Text(
                             stringResource(
                                 R.string.v2_trade_account_currency,
-                                group.accountAlias ?: stringResource(R.string.report_account_unknown),
+                                group.accountAlias ?: group.accountId ?: stringResource(R.string.report_account_unknown),
                                 currency,
                             ),
                             style = MaterialTheme.typography.labelLarge,
