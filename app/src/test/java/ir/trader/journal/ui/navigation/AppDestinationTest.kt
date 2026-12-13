@@ -22,6 +22,16 @@ class AppDestinationTest {
     }
 
     @Test
+    fun everyPrimaryDestinationUsesADistinctVectorIcon() {
+        val icons = AppDestination.primary.map { it.icon }
+        assertEquals(icons.size, icons.toSet().size)
+        icons.forEach { icon ->
+            assertTrue(icon.defaultWidth > androidx.compose.ui.unit.dp(0))
+            assertTrue(icon.defaultHeight > androidx.compose.ui.unit.dp(0))
+        }
+    }
+
+    @Test
     fun disablingPlannerKeepsIndependentLifeWellnessAndPersonalDestinationsAvailable() {
         val allEnabled = AppModuleRegistry.resolveEnabled(AppModuleRegistry.ids)
         val withoutPlanner = AppModuleRegistry.disable(allEnabled, "planner")
