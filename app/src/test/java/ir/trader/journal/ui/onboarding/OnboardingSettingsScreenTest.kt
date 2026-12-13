@@ -752,6 +752,7 @@ class OnboardingSettingsScreenTest {
 
         composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_module_choices").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("گزارش‌ها و تحلیل").assertExists()
         composeRule.onNodeWithTag("trader_choice_reports").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
@@ -805,5 +806,45 @@ class OnboardingSettingsScreenTest {
             assertTrue(completed?.hasCompletedOnboarding == true)
             assertTrue("habits" in completed!!.enabledModules)
         }
+    }
+
+    @Test
+    fun settingsModuleNamesAndDescriptionsUseLocalizedResources() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(
+                        hasCompletedOnboarding = true,
+                        enabledModules = setOf("planner", "trading"),
+                    ),
+                    onSave = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_module_planner").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("برنامه‌ریزی روزانه").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("برنامه روزانه، زمان‌بندی و چک‌لیست فعالیت‌ها")
+            .performScrollTo()
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun onboardingModuleChoicesRemainReachableInRtlAtLargeFontScale() {
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale = 1.8f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                TraderJournalTheme {
+                    OnboardingScreen(initial = AppSettings(), onComplete = {})
+                }
+            }
+        }
+
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_module_choices").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("trader_choice_reports").assertExists()
     }
 }
