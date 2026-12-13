@@ -29,6 +29,39 @@ class LifeScreensTest {
     val composeRule = createComposeRule()
 
     @Test
+    fun englishLocaleUsesEnglishResourcesAcrossLifeSections() {
+        composeRule.setContent {
+            TraderJournalTheme(localeTag = "en-US") {
+                LifeScreen(
+                    sleepRecords = emptyList(),
+                    habits = emptyList(),
+                    todayLogs = emptyList(),
+                    reminders = emptyList(),
+                    timezoneId = "Asia/Tehran",
+                    onSaveSleep = {},
+                    onDeleteSleep = {},
+                    onSaveHabit = {},
+                    onSaveHabitLog = {},
+                    onSaveReminder = {},
+                    onDeleteReminder = {},
+                    enabledModules = setOf("sleep", "habits", "planner"),
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Health & habits").assertIsDisplayed()
+        composeRule.onNodeWithText("Sleep").performClick()
+        composeRule.onNodeWithText("Automatic sleep tracking").assertIsDisplayed()
+        composeRule.onNodeWithText("Sleep history").assertIsDisplayed()
+        composeRule.onNodeWithText("Habits").performClick()
+        composeRule.onNodeWithText("My habits").assertIsDisplayed()
+        composeRule.onNodeWithText("No habits have been created yet.").assertIsDisplayed()
+        composeRule.onNodeWithText("Reminders").performClick()
+        composeRule.onNodeWithText("Daily reminders").assertIsDisplayed()
+        composeRule.onNodeWithText("No active reminders have been recorded.").assertIsDisplayed()
+    }
+
+    @Test
     fun localRepositoryLoadingHasAConsistentAccessibleState() {
         composeRule.setContent {
             TraderJournalTheme {
