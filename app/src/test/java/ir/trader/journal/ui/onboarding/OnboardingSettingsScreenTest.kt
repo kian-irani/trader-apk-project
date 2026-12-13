@@ -545,6 +545,9 @@ class OnboardingSettingsScreenTest {
         }
 
         composeRule.onNodeWithTag("settings_module_journal").performScrollTo().performClick()
+        composeRule.onNodeWithText(
+            "برای فعال‌کردن ژورنال معاملات، پیش‌نیازهای آن نیز فعال شدند: ترید",
+        ).assertIsDisplayed()
         composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
         composeRule.runOnIdle {
             assertEquals(setOf("planner", "trading", "journal"), saved?.enabledModules)
