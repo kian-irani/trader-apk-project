@@ -176,6 +176,15 @@ class Mt5NotificationImportRepository(
             val row = tradeDao.getById(match.tradeId) ?: return@withTransaction Mt5AutoApplyOutcome.NotEligible
             val trade = runCatching { row.toDomain() }.getOrNull()
                 ?: return@withTransaction Mt5AutoApplyOutcome.NotEligible
+            if (event.profit != null && (
+                    event.profitCurrency == null ||
+                        (trade.profitCurrencyCode != null &&
+                            !trade.profitCurrencyCode.equals(event.profitCurrency, ignoreCase = true))
+                )
+            ) {
+                // Never silently mix P/L currencies or assume a missing source currency.
+                return@withTransaction Mt5AutoApplyOutcome.NotEligible
+            }
             val pending = eventRow.toPending(event)
             val preview = Mt5JournalChangePreviewBuilder.build(trade, event, pending)
                 as? Mt5JournalChangePreview.Ready
