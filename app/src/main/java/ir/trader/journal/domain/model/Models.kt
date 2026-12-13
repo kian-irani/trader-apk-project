@@ -40,7 +40,9 @@ data class AppSettings(
             (tradingGoalAlertSoundUri.length <= 2048 && runCatching {
                 java.net.URI(tradingGoalAlertSoundUri).scheme != null
             }.getOrDefault(false)))
-        require(enabledModules.none(String::isBlank))
+        require(enabledModules.all(AppModuleRegistry.ids::contains)) {
+            "enabledModules contain an unregistered module ID"
+        }
     }
 }
 
