@@ -487,7 +487,7 @@ private fun HabitSection(
                         )
                         editingHabit = null
                         title = ""
-                        unit = "بار"
+                        unit = defaultHabitUnit
                         target = "1"
                         validation = null
                         showEditor = false
