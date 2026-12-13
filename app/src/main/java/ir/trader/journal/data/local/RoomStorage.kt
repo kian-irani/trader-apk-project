@@ -498,6 +498,30 @@ data class Mt5NotificationInboxEntity(
 )
 
 @Dao
+interface Mt5TradeIdentityDao {
+    @Query("SELECT * FROM mt5_trade_identities WHERE accountTicket = :accountTicket")
+    suspend fun getForAccount(accountTicket: String): List<Mt5TradeIdentityEntity>
+
+    @Query("SELECT * FROM mt5_trade_identities WHERE tradeId = :tradeId")
+    suspend fun getForTrade(tradeId: String): List<Mt5TradeIdentityEntity>
+
+    @Query("SELECT * FROM mt5_trade_identities")
+    suspend fun getAll(): List<Mt5TradeIdentityEntity>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert(identity: Mt5TradeIdentityEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertAll(identities: List<Mt5TradeIdentityEntity>)
+
+    @Query("DELETE FROM mt5_trade_identities WHERE tradeId = :tradeId")
+    suspend fun deleteForTrade(tradeId: String)
+
+    @Query("DELETE FROM mt5_trade_identities")
+    suspend fun clearAll()
+}
+
+@Dao
 interface Mt5NotificationInboxDao {
     @Query("SELECT * FROM mt5_notification_inbox WHERE reviewState = 'PENDING' ORDER BY postedAtEpochMillis DESC")
     fun observePending(): Flow<List<Mt5NotificationInboxEntity>>
@@ -662,6 +686,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun focusSessionDao(): FocusSessionDao
     abstract fun calendarEventDao(): CalendarEventDao
     abstract fun financeTransactionDao(): FinanceTransactionDao
+    abstract fun mt5TradeIdentityDao(): Mt5TradeIdentityDao
     abstract fun mt5NotificationInboxDao(): Mt5NotificationInboxDao
     companion object {
         const val SCHEMA_VERSION = 13
