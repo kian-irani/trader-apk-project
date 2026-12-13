@@ -9,7 +9,7 @@
 - R تحقق‌یافته پس از ویرایش از SL اولیه محاسبه شود؛ تغییرات SL جاری نباید ریسک اولیه را بازنویسی کند.
 - برای پوزیشن باز، ورود دستی قیمت لحظه‌ای اختیاری باشد و فقط floating R آفلاین را محاسبه کند؛ قیمت یا داده بازار ساخته نشود.
 - persistence تاریخچه را با جدول additive و backup/restore سازگار پیاده کن و UI fa/en با stateهای کامل ارائه بده.
-- **وابستگی:** P1-B persistence و مدل پایدار معامله. **وضعیت:** Blocked — prior attempt was removed during main recovery after two CI fix cycles; no complete domain, persistence, backup, or UI implementation is on main. Reopen with a small vertical slice and a new exact-head CI result.
+- **وابستگی:** P1-B persistence و مدل پایدار معامله. **وضعیت:** In Progress — Slice A domain و تست‌های JVM به شاخه مستقل اضافه شده‌اند؛ Slice B (Room/backup) و Slice C (UI fa/en) هنوز انجام نشده‌اند و تکمیل گروه به CI دقیق هر slice وابسته است.
 
 ## 2. REPO-SHOWCASE (D11) — معرفی دوزبانه و دارایی‌های نمایشی پروژه
 - README فارسی/انگلیسی را با وضعیت واقعی قابلیت‌ها، نصب، مرز Offline-first و لینک‌های canonical هم‌راستا کن.
