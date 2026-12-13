@@ -21,3 +21,4 @@ Current implementation state belongs in [STATUS.md](STATUS.md), task progress in
 ## DEC-2026-12-12-01 — Governance reset
 - **Decision:** Uploaded AGENTS and Revision 3 Operating Manual are canonical; PLAN is the only ordered execution queue, STATUS is a compact checkpoint, and docs-sync enforces only section 4 rules.
 - UI-V2.5 risk steppers: optional limits remain unset until an explicit increment; use 1-trade, 5-minute and 0.5-percentage-point steps, bounded by the existing positive-Int and 0.01–100% validators.
+- TRADE-EDIT: persist the original entry/direction/SL baseline on each trade, record closed-trade before/after snapshots in an append-only Room table, and calculate open-trade floating R only from a timestamped user-entered mark.
