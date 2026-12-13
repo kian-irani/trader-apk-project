@@ -64,6 +64,7 @@ class RoomMigrationFixtureTest {
                 TraderDatabase.MIGRATION_10_11,
                 TraderDatabase.MIGRATION_11_12,
                 TraderDatabase.MIGRATION_12_13,
+                TraderDatabase.MIGRATION_13_14,
             )
             .allowMainThreadQueries()
             .build()
@@ -106,7 +107,7 @@ class RoomMigrationFixtureTest {
                 assertTrue(cursor.moveToFirst())
                 assertTrue(cursor.isNull(0))
             }
-            assertEquals(13, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(14, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V7_SCHEMA_FIXTURE)
@@ -131,7 +132,7 @@ class RoomMigrationFixtureTest {
         legacy.close()
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V8_SCHEMA_FIXTURE)
-            .addMigrations(TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13)
+            .addMigrations(TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13, TraderDatabase.MIGRATION_13_14)
             .allowMainThreadQueries()
             .build()
         try {
@@ -179,7 +180,7 @@ class RoomMigrationFixtureTest {
                 assertTrue(cursor.moveToFirst())
                 assertEquals(0, cursor.getInt(0))
             }
-            assertEquals(13, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(14, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V8_SCHEMA_FIXTURE)
@@ -214,6 +215,7 @@ class RoomMigrationFixtureTest {
                 TraderDatabase.MIGRATION_10_11,
                 TraderDatabase.MIGRATION_11_12,
                 TraderDatabase.MIGRATION_12_13,
+                TraderDatabase.MIGRATION_13_14,
             )
             .allowMainThreadQueries()
             .build()
@@ -268,7 +270,7 @@ class RoomMigrationFixtureTest {
             context,
             TraderDatabase::class.java,
             TEST_DATABASE_V12_SCHEMA_FIXTURE,
-        ).addMigrations(TraderDatabase.MIGRATION_12_13)
+        ).addMigrations(TraderDatabase.MIGRATION_12_13, TraderDatabase.MIGRATION_13_14)
             .allowMainThreadQueries()
             .build()
         try {
@@ -322,7 +324,7 @@ class RoomMigrationFixtureTest {
             )
             assertEquals("trade-v12", migrated.mt5TradeIdentityDao().getForTrade("trade-v12").single().tradeId)
             assertEquals(
-                13,
+                14,
                 database.query("PRAGMA user_version").use { cursor ->
                     cursor.moveToFirst()
                     cursor.getInt(0)
@@ -331,6 +333,48 @@ class RoomMigrationFixtureTest {
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V12_SCHEMA_FIXTURE)
+        }
+    }
+
+    @Test
+    fun migrationFromExportedV13SchemaPreservesTradesAndAddsEmptyAccountMetadata() {
+        val context = RuntimeEnvironment.getApplication()
+        context.deleteDatabase(TEST_DATABASE_V13_SCHEMA_FIXTURE)
+        val databaseFile = context.getDatabasePath(TEST_DATABASE_V13_SCHEMA_FIXTURE)
+        databaseFile.parentFile?.mkdirs()
+
+        val legacy = SQLiteDatabase.openOrCreateDatabase(databaseFile, null)
+        createDatabaseFromSchemaFixture(legacy, 13)
+        legacy.execSQL(
+            "INSERT INTO trade_records (id, symbol, direction, entryPrice, stopLoss, exitPrice, openedAtEpochMillis, closedAtEpochMillis, createdAtEpochMillis, updatedAtEpochMillis, accountAlias, profitCurrencyCode) VALUES ('trade-v13', 'XAUUSD', 'BUY', 2000.0, 1990.0, 2010.0, 1000, 2000, 100, 200, 'Legacy account', 'USD')",
+        )
+        legacy.close()
+
+        val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V13_SCHEMA_FIXTURE)
+            .addMigrations(TraderDatabase.MIGRATION_13_14)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            val database = migrated.openHelper.writableDatabase
+            database.query("SELECT symbol, accountAlias, profitCurrencyCode, accountId FROM trade_records WHERE id='trade-v13'").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals("XAUUSD", cursor.getString(0))
+                assertEquals("Legacy account", cursor.getString(1))
+                assertEquals("USD", cursor.getString(2))
+                assertTrue(cursor.isNull(3))
+            }
+            database.query("SELECT COUNT(*) FROM trading_accounts").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals(0, cursor.getInt(0))
+            }
+            database.query("SELECT COUNT(*) FROM trading_instruments").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals(0, cursor.getInt(0))
+            }
+            assertEquals(14, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+        } finally {
+            migrated.close()
+            context.deleteDatabase(TEST_DATABASE_V13_SCHEMA_FIXTURE)
         }
     }
 
@@ -375,5 +419,6 @@ class RoomMigrationFixtureTest {
         const val TEST_DATABASE_V8_SCHEMA_FIXTURE = "trader-migration-v8-schema-fixture"
         const val TEST_DATABASE_V10_SCHEMA_FIXTURE = "trader-migration-v10-schema-fixture"
         const val TEST_DATABASE_V12_SCHEMA_FIXTURE = "trader-migration-v12-v13-schema-fixture"
+        const val TEST_DATABASE_V13_SCHEMA_FIXTURE = "trader-migration-v13-v14-schema-fixture"
     }
 }
