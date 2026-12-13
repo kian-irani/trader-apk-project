@@ -85,8 +85,8 @@ fun OnboardingScreen(
         val removed = before - updated
         enabledModules = updated
         moduleChangeNotice = when {
-            added.isNotEmpty() -> "برای فعال‌کردن ${moduleTitle(moduleId)}، پیش‌نیازها هم فعال شدند: ${added.joinToString("، ") { moduleTitle(it) }}"
-            removed.isNotEmpty() -> "بخش‌های وابسته پنهان شدند؛ داده‌ها حذف نمی‌شوند: ${removed.joinToString("، ") { moduleTitle(it) }}"
+            added.isNotEmpty() -> modulesEnabledNotice
+            removed.isNotEmpty() -> modulesDisabledNotice
             else -> null
         }
     }
@@ -95,6 +95,10 @@ fun OnboardingScreen(
     val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
     val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
     val templateApplyError = stringResource(R.string.onboarding_template_apply_error)
+    val modulesHint = stringResource(R.string.v2_onboarding_modules_hint)
+    val modulesEnabledNotice = stringResource(R.string.v2_onboarding_modules_enabled_notice)
+    val modulesDisabledNotice = stringResource(R.string.v2_onboarding_modules_disabled_notice)
+    val noModulesSelected = stringResource(R.string.v2_onboarding_modules_none)
     var showPermissions by rememberSaveable { mutableStateOf(false) }
     val onboardingScope = rememberCoroutineScope()
 
@@ -206,7 +210,7 @@ fun OnboardingScreen(
                 )
                 Text("بخش‌های فعال", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "بخش‌ها را با لمس انتخاب کنید؛ پیش‌نیازها خودکار فعال می‌شوند و با خاموش‌کردن، سوابق حذف نمی‌شوند.",
+                    modulesHint,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodySmall,
                 )
@@ -268,7 +272,7 @@ fun OnboardingScreen(
                             Text("نماد ژورنال: $symbol")
                             Text(stringResource(R.string.planner_trading_windows_count, runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)))
                             Text("روزهای تمرین: ${Integer.bitCount(trainingDays)} روز در هفته")
-                            Text("بخش‌ها: " + AppModuleRegistry.modules.filter { it.id in enabledModules }.joinToString("، ") { moduleTitle(it.id) }.ifBlank { "بدون انتخاب؛ بعداً قابل فعال‌سازی است" })
+                            Text("بخش‌ها: " + AppModuleRegistry.modules.filter { it.id in enabledModules }.joinToString("، ") { moduleTitle(it.id) }.ifBlank { noModulesSelected })
                             Text(
                                 "هیچ معامله‌ای اجرا نمی‌شود و هیچ دسترسی‌ای به‌صورت خودکار درخواست نخواهد شد.",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -298,7 +302,7 @@ fun OnboardingScreen(
                         Text("نماد ژورنال: $symbol")
                         Text(stringResource(R.string.planner_trading_windows_count, runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)))
                         Text("روزهای تمرین: ${Integer.bitCount(trainingDays)} روز در هفته")
-                        Text("بخش‌ها: " + AppModuleRegistry.modules.filter { it.id in enabledModules }.joinToString("، ") { moduleTitle(it.id) }.ifBlank { "بدون انتخاب؛ بعداً قابل فعال‌سازی است" })
+                        Text("بخش‌ها: " + AppModuleRegistry.modules.filter { it.id in enabledModules }.joinToString("، ") { moduleTitle(it.id) }.ifBlank { noModulesSelected })
                         Text(
                             "هیچ معامله‌ای اجرا نمی‌شود و هیچ دسترسی‌ای به‌صورت خودکار درخواست نخواهد شد.",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
