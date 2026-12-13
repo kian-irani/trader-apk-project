@@ -141,6 +141,7 @@ def main() -> None:
             "--paths",
             "navigation/AppDestination.kt",
             "navigation/AppNavigation.kt",
+            "wellness/WellnessScreens.kt",
         ],
         [sys.executable, str(ROOT / "scripts/test_ui_localization.py")],
     ]
