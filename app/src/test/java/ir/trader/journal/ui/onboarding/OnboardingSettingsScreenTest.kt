@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.assertIsEnabled
@@ -775,6 +776,7 @@ class OnboardingSettingsScreenTest {
         }
 
         composeRule.onNodeWithTag("welcome_tour_hero").assertIsDisplayed()
+        composeRule.onNodeWithText("0%").assertDoesNotExist()
         composeRule.onNodeWithTag("welcome_tour_feature_0").assertIsDisplayed()
         composeRule.onNodeWithTag("welcome_tour_start").assertIsDisplayed()
         composeRule.onNodeWithTag("welcome_tour_skip").assertIsDisplayed()
