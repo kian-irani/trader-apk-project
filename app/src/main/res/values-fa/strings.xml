@@ -221,6 +221,10 @@
     <string name="state_retry">تلاش دوباره</string>
     <string name="state_open_settings">باز کردن تنظیمات</string>
     <string name="state_permission_denied_title">دسترسی «%1$s» خاموش است</string>
+    <string name="mt5_auto_apply_scope">فقط خروج کامل دارای تطبیق یکتای حساب و Ticket به‌صورت خودکار ثبت می‌شود. سفارش‌ها، تغییرات موقعیت و رویدادهای ناقص یا مبهم در صف بررسی می‌مانند؛ هیچ سفارشی ثبت یا تغییر نمی‌کند.</string>
+    <string name="mt5_auto_apply_audit">ثبت خودکار برای معامله %1$s • کلید تطبیق: %2$s</string>
+    <string name="mt5_auto_apply_undo">لغو ثبت خودکار</string>
+    <string name="mt5_auto_apply_undone">ثبت خودکار لغو شد</string>
     <string name="mt5_preview_title">بازبینی تغییرات پیشنهادی ژورنال</string>
     <string name="mt5_preview_subtitle">تا تأیید شما چیزی ذخیره نمی‌شود. MT5 فقط‌خواندنی است و هیچ سفارشی ثبت یا تغییر نمی‌کند.</string>
     <string name="mt5_preview_history_only">فقط در تاریخچه ثبت می‌شود؛ معامله ژورنال تغییر نمی‌کند.</string>
