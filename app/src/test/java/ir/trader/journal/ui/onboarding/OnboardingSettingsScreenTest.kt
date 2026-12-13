@@ -1,10 +1,12 @@
 package ir.trader.journal.ui.onboarding
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -775,5 +777,33 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithTag("welcome_tour_feature_0").assertIsDisplayed()
         composeRule.onNodeWithTag("welcome_tour_start").assertIsDisplayed()
         composeRule.onNodeWithTag("welcome_tour_skip").assertIsDisplayed()
+    }
+
+    @Test
+    fun onboardingRestoresWizardStepAndModuleChoicesAfterSavedStateRecreation() {
+        var completed: AppSettings? = null
+        val restorationTester = StateRestorationTester(composeRule)
+        restorationTester.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(
+                    initial = AppSettings(),
+                    onComplete = { completed = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("trader_choice_habits").performScrollTo().performClick()
+        restorationTester.emulateSavedInstanceStateRestore()
+
+        composeRule.onNodeWithTag("onboarding_module_choices").assertIsDisplayed()
+        composeRule.onNodeWithTag("trader_choice_habits").assertIsSelected()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+
+        composeRule.runOnIdle {
+            assertTrue(completed?.hasCompletedOnboarding == true)
+            assertTrue("habits" in completed!!.enabledModules)
+        }
     }
 }
