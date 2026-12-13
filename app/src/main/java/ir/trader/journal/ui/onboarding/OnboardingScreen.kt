@@ -77,6 +77,15 @@ fun OnboardingScreen(
         mutableStateOf(AppModuleRegistry.resolveEnabled(initial.enabledModules))
     }
     var moduleChangeNotice by rememberSaveable { mutableStateOf<String?>(null) }
+    var error by rememberSaveable { mutableStateOf<String?>(null) }
+    val tradingWindowsLabel = stringResource(R.string.planner_trading_windows_label)
+    val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
+    val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
+    val templateApplyError = stringResource(R.string.onboarding_template_apply_error)
+    val modulesHint = stringResource(R.string.v2_onboarding_modules_hint)
+    val modulesEnabledNotice = stringResource(R.string.v2_onboarding_modules_enabled_notice)
+    val modulesDisabledNotice = stringResource(R.string.v2_onboarding_modules_disabled_notice)
+    val noModulesSelected = stringResource(R.string.v2_onboarding_modules_none)
     fun setModuleEnabled(moduleId: String, checked: Boolean) {
         val before = enabledModules
         val updated = if (checked) AppModuleRegistry.enable(before, moduleId)
@@ -90,15 +99,6 @@ fun OnboardingScreen(
             else -> null
         }
     }
-    var error by rememberSaveable { mutableStateOf<String?>(null) }
-    val tradingWindowsLabel = stringResource(R.string.planner_trading_windows_label)
-    val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
-    val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
-    val templateApplyError = stringResource(R.string.onboarding_template_apply_error)
-    val modulesHint = stringResource(R.string.v2_onboarding_modules_hint)
-    val modulesEnabledNotice = stringResource(R.string.v2_onboarding_modules_enabled_notice)
-    val modulesDisabledNotice = stringResource(R.string.v2_onboarding_modules_disabled_notice)
-    val noModulesSelected = stringResource(R.string.v2_onboarding_modules_none)
     var showPermissions by rememberSaveable { mutableStateOf(false) }
     val onboardingScope = rememberCoroutineScope()
 
