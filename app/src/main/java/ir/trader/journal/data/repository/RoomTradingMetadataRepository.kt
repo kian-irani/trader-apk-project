@@ -8,6 +8,7 @@ import ir.trader.journal.domain.model.TradingInstrumentProfile
 import ir.trader.journal.domain.repository.TradingMetadataRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import java.util.Locale
 
 class RoomTradingMetadataRepository(
     private val dao: TradingMetadataDao,
