@@ -24,3 +24,6 @@ Current implementation state belongs in [STATUS.md](STATUS.md), task progress in
 
 ## DEC-2026-12-13-01 — Trade photo processing bounds
 - **Decision:** Reject source images larger than 25 MiB before decoding, normalize stored JPEGs at quality 88, and persist only opaque private file names in Room.
+
+## DEC-2026-12-14-01 — Closed-trade edit boundaries
+- **Decision:** Closed-trade edits are append-only; symbol, direction and account identity remain immutable, P/L is never recalculated implicitly, legacy initial SL is frozen from the pre-edit SL on the first actual SL change, and floating R requires a timestamped user-entered mark.
