@@ -847,4 +847,81 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithTag("onboarding_module_choices").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("trader_choice_reports").assertExists()
     }
+
+    @Test
+    fun templatePreviewShowsLoadingUntilPlannerDataIsAvailable() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(
+                    initial = AppSettings(),
+                    existingDataLoaded = false,
+                    showTemplateSelection = true,
+                    onComplete = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_template_builtin:no-trade").performScrollTo().performClick()
+        composeRule.onNodeWithText("برای پیش‌نمایش ایمن، داده‌های فعلی برنامه در حال بارگذاری است…")
+            .performScrollTo()
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun templateSelectionHasAnExplicitEmptyErrorWhenNoTemplateExists() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(
+                    initial = AppSettings(),
+                    templates = emptyList(),
+                    showTemplateSelection = true,
+                    onComplete = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithText("یک قالب برنامه انتخاب کنید.").assertIsDisplayed()
+    }
+
+    @Test
+    fun templateApplyFailureKeepsReviewStepAndCanBeRetried() {
+        var attempts = 0
+        var completed: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(
+                    initial = AppSettings(),
+                    templates = defaultPlannerTemplates(),
+                    showTemplateSelection = true,
+                    onApplyTemplate = {
+                        attempts++
+                        error("temporary planner storage failure")
+                    },
+                    onComplete = { completed = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_template_builtin:no-trade").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("اعمال قالب انتخاب‌شده انجام نشد. قالب را بررسی و دوباره تلاش کنید.")
+            .assertIsDisplayed()
+
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.runOnIdle {
+            assertEquals(2, attempts)
+            assertEquals(null, completed)
+        }
+        composeRule.onNodeWithTag("onboarding_error").assertIsDisplayed()
+    }
 }
