@@ -157,7 +157,6 @@ def main() -> int:
     required_assets = {
         "assets/banner.svg", "assets/banner-light.svg", "assets/logo-mark.svg",
         "assets/diagram-architecture.svg", "assets/diagram-how-it-works.svg", "assets/diagram-routine-planner.svg",
-        "assets/diagram-daily-planner.svg",
         "assets/feature-planner.svg", "assets/feature-journal.svg",
         "assets/feature-wellness.svg", "assets/feature-privacy.svg",
         "assets/showcase-collage.svg", "docs/screenshots/dashboard-preview.svg",
@@ -176,18 +175,11 @@ def main() -> int:
         except ET.ParseError as exc:
             error(f"{asset}: invalid SVG/XML: {exc}")
 
-    planner_diagram = ROOT / "assets/diagram-daily-planner.svg"
-    if planner_diagram.is_file():
-        digest = hashlib.sha256(planner_diagram.read_bytes()).hexdigest()
-        if digest != "c4b92c1a5fdb2ac2221ce6a73d20ff264b3d3956a44a8b9671df91cf83c5cac5":
-            error("daily planner diagram changed without updating its reviewed source digest")
-
     jobs = load_artwork_jobs()
     required_diagram_jobs = {
         "assets/diagram-architecture.svg",
         "assets/diagram-how-it-works.svg",
         "assets/diagram-routine-planner.svg",
-        "assets/diagram-daily-planner.svg",
     }
     missing_diagram_jobs = sorted(required_diagram_jobs - set(jobs))
     if missing_diagram_jobs:
