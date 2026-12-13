@@ -3,6 +3,19 @@ package ir.trader.journal.data.repository
 import ir.trader.journal.data.local.TradingPeriodGoalEntity
 import ir.trader.journal.data.local.TradingPeriodGoalDao
 import ir.trader.journal.data.local.*
+import androidx.room.withTransaction
+import kotlinx.coroutines.flow.flowOf
+import java.util.UUID
+import ir.trader.journal.domain.trading.FieldPatch
+import ir.trader.journal.domain.trading.ManualMarkResult
+import ir.trader.journal.domain.trading.TradeEdit
+import ir.trader.journal.domain.trading.TradeEditError
+import ir.trader.journal.domain.trading.TradeEditHistoryRules
+import ir.trader.journal.domain.trading.TradeEditRecord
+import ir.trader.journal.domain.trading.TradeEditResult
+import ir.trader.journal.domain.trading.TradeEditor
+import ir.trader.journal.domain.trading.TradeManualMark
+import ir.trader.journal.domain.trading.TradeRiskCalculator
 import ir.trader.journal.domain.model.*
 import ir.trader.journal.domain.repository.*
 import kotlinx.coroutines.Dispatchers
@@ -182,73 +195,102 @@ class RoomTradeRepository(
     private val dao: TradeRecordDao,
     private val attachmentDao: TradeAttachmentDao? = null,
     private val attachmentStorage: TradeAttachmentStorage? = null,
+    private val database: TraderDatabase? = null,
+    private val editHistoryDao: TradeEditHistoryDao? = null,
+    private val editHistoryIdFactory: () -> String = { UUID.randomUUID().toString() },
 ) : TradeRepository {
     override fun observeTrades(): Flow<List<TradeRecord>> = dao.observeAll().map { rows ->
-        rows.map { row ->
-            TradeRecord(
-                id = row.id,
-                symbol = row.symbol,
-                direction = TradeDirection.valueOf(row.direction),
-                entryPrice = row.entryPrice,
-                stopLoss = row.stopLoss,
-                takeProfit = row.takeProfit,
-                exitPrice = row.exitPrice,
-                volume = row.volume,
-                openedAtEpochMillis = row.openedAtEpochMillis,
-                closedAtEpochMillis = row.closedAtEpochMillis,
-                profitLoss = row.profitLoss,
-                notes = row.notes,
-                createdAtEpochMillis = row.createdAtEpochMillis,
-                updatedAtEpochMillis = row.updatedAtEpochMillis,
-                accountAlias = row.accountAlias,
-                profitCurrencyCode = row.profitCurrencyCode,
-                mt5AccountTicket = row.mt5AccountTicket,
-                setupId = row.setupId,
-                setupRuleTitles = row.setupRuleTitlesJson.toSetupRuleTitles(),
-                setupChecklist = row.setupChecklistJson.toSetupChecklist(),
-                emotionBefore = row.emotionBefore,
-                emotionAfter = row.emotionAfter,
-                mistakeTags = row.mistakeTagsJson.toMistakeTags(),
-                planAdherence = row.planAdherence,
+        rows.map(TradeRecordEntity::toDomain)
+    }
+
+    override fun observeEditHistory(tradeId: String): Flow<List<TradeEditRecord>> =
+        editHistoryDao?.observeForTrade(tradeId)?.map { rows ->
+            rows.mapNotNull(TradeEditHistoryCodec::decode)
+        } ?: flowOf(emptyList())
+
+    override suspend fun saveTrade(trade: TradeRecord) {
+        dao.upsert(trade.toEntity())
+    }
+
+    override suspend fun editTrade(
+        tradeId: String,
+        edit: TradeEdit,
+        nowMillis: Long,
+    ): TradeEditResult {
+        require(tradeId.isNotBlank())
+        val db = checkNotNull(database) { "Room database is required for transactional trade edits" }
+        val historyDao = checkNotNull(editHistoryDao) { "Trade edit history DAO is required" }
+        return db.withTransaction {
+            val stored = dao.getById(tradeId)
+                ?: return@withTransaction TradeEditResult.Rejected(
+                    listOf(TradeEditError.InvalidRecord("Trade not found")),
+                )
+            val rows = historyDao.getForTrade(tradeId)
+            val expectedRevisions = (1..rows.size).toList()
+            val revisions = rows.map { it.revision }
+            val timestampsAreOrdered = rows.zipWithNext().all { (before, after) ->
+                after.editedAtEpochMillis >= before.editedAtEpochMillis
+            }
+            if (rows.any { it.tradeId != tradeId } || revisions != expectedRevisions || !timestampsAreOrdered) {
+                return@withTransaction TradeEditResult.Rejected(
+                    listOf(TradeEditError.InvalidRecord("Stored trade edit history is not a contiguous append-only chain")),
+                )
+            }
+
+            val existingHistory = rows.mapNotNull(TradeEditHistoryCodec::decode)
+            val nextRevision = (rows.lastOrNull()?.revision ?: 0) + 1
+            val outcome = TradeEditor.apply(
+                trade = stored.toDomain(),
+                edit = edit,
+                nextRevision = nextRevision,
+                nowMillis = nowMillis,
+                idFactory = editHistoryIdFactory,
             )
+            if (outcome is TradeEditResult.Applied) {
+                val decodedHistoryIsComplete = existingHistory.size == rows.size
+                val canAppend = if (decodedHistoryIsComplete) {
+                    TradeEditHistoryRules.canAppend(existingHistory, outcome.record)
+                } else {
+                    outcome.record.revision == nextRevision &&
+                        (rows.lastOrNull()?.editedAtEpochMillis?.let { outcome.record.editedAtEpochMillis >= it } ?: true)
+                }
+                if (!canAppend) {
+                    return@withTransaction TradeEditResult.Rejected(
+                        listOf(TradeEditError.InvalidRecord("Trade edit history cannot be extended safely")),
+                    )
+                }
+                dao.upsert(outcome.trade.toEntity())
+                historyDao.insert(TradeEditHistoryCodec.encode(outcome.record))
+            }
+            outcome
         }
     }
 
-    override suspend fun saveTrade(trade: TradeRecord) {
-        dao.upsert(
-            TradeRecordEntity(
-                id = trade.id,
-                symbol = trade.symbol,
-                direction = trade.direction.name,
-                entryPrice = trade.entryPrice,
-                stopLoss = trade.stopLoss,
-                takeProfit = trade.takeProfit,
-                exitPrice = trade.exitPrice,
-                volume = trade.volume,
-                openedAtEpochMillis = trade.openedAtEpochMillis,
-                closedAtEpochMillis = trade.closedAtEpochMillis,
-                profitLoss = trade.profitLoss,
-                notes = trade.notes,
-                createdAtEpochMillis = trade.createdAtEpochMillis,
-                updatedAtEpochMillis = trade.updatedAtEpochMillis,
-                accountAlias = trade.accountAlias,
-                profitCurrencyCode = trade.profitCurrencyCode,
-                mt5AccountTicket = trade.mt5AccountTicket,
-                setupId = trade.setupId,
-                setupRuleTitlesJson = trade.setupRuleTitles.takeIf { it.isNotEmpty() }?.toSetupRuleTitlesJson(),
-                setupChecklistJson = trade.setupChecklist.takeIf { it.isNotEmpty() }?.toSetupChecklistJson(),
-                emotionBefore = trade.emotionBefore,
-                emotionAfter = trade.emotionAfter,
-                mistakeTagsJson = trade.mistakeTags.takeIf { it.isNotEmpty() }?.toMistakeTagsJson(),
-                planAdherence = trade.planAdherence,
-            ),
-        )
+    override suspend fun setManualMark(
+        tradeId: String,
+        price: Double?,
+        nowMillis: Long,
+    ): ManualMarkResult? {
+        require(tradeId.isNotBlank())
+        val db = checkNotNull(database) { "Room database is required for manual trade marks" }
+        return db.withTransaction {
+            val stored = dao.getById(tradeId) ?: return@withTransaction null
+            val trade = stored.toDomain()
+            val outcome = if (price == null) {
+                ManualMarkResult.Applied(TradeManualMark.clear(trade))
+            } else {
+                TradeManualMark.set(trade, price, nowMillis)
+            }
+            if (outcome is ManualMarkResult.Applied) dao.upsert(outcome.trade.toEntity())
+            outcome
+        }
     }
 
     override suspend fun deleteTrade(tradeId: String) {
         require(tradeId.isNotBlank())
         val attachmentNames = attachmentDao?.getForTrade(tradeId).orEmpty().map { it.fileName }
         dao.delete(tradeId)
+        // trade_edit_history rows are deleted by the Room FK cascade with the parent trade.
         attachmentDao?.deleteForTrade(tradeId)
         withContext(Dispatchers.IO) {
             attachmentNames.forEach { fileName ->
@@ -257,6 +299,66 @@ class RoomTradeRepository(
         }
     }
 }
+
+private fun TradeRecordEntity.toDomain() = TradeRecord(
+    id = id,
+    symbol = symbol,
+    direction = TradeDirection.valueOf(direction),
+    entryPrice = entryPrice,
+    stopLoss = stopLoss,
+    takeProfit = takeProfit,
+    exitPrice = exitPrice,
+    volume = volume,
+    openedAtEpochMillis = openedAtEpochMillis,
+    closedAtEpochMillis = closedAtEpochMillis,
+    profitLoss = profitLoss,
+    notes = notes,
+    createdAtEpochMillis = createdAtEpochMillis,
+    updatedAtEpochMillis = updatedAtEpochMillis,
+    accountAlias = accountAlias,
+    profitCurrencyCode = profitCurrencyCode,
+    mt5AccountTicket = mt5AccountTicket,
+    setupId = setupId,
+    setupRuleTitles = setupRuleTitlesJson.toSetupRuleTitles(),
+    setupChecklist = setupChecklistJson.toSetupChecklist(),
+    emotionBefore = emotionBefore,
+    emotionAfter = emotionAfter,
+    mistakeTags = mistakeTagsJson.toMistakeTags(),
+    planAdherence = planAdherence,
+    initialStopLoss = initialStopLoss,
+    manualMarkPrice = manualMarkPrice,
+    manualMarkAtEpochMillis = manualMarkAtEpochMillis,
+)
+
+private fun TradeRecord.toEntity() = TradeRecordEntity(
+    id = id,
+    symbol = symbol,
+    direction = direction.name,
+    entryPrice = entryPrice,
+    stopLoss = stopLoss,
+    takeProfit = takeProfit,
+    exitPrice = exitPrice,
+    volume = volume,
+    openedAtEpochMillis = openedAtEpochMillis,
+    closedAtEpochMillis = closedAtEpochMillis,
+    profitLoss = profitLoss,
+    notes = notes,
+    createdAtEpochMillis = createdAtEpochMillis,
+    updatedAtEpochMillis = updatedAtEpochMillis,
+    accountAlias = accountAlias,
+    profitCurrencyCode = profitCurrencyCode,
+    mt5AccountTicket = mt5AccountTicket,
+    setupId = setupId,
+    setupRuleTitlesJson = setupRuleTitles.takeIf { it.isNotEmpty() }?.toSetupRuleTitlesJson(),
+    setupChecklistJson = setupChecklist.takeIf { it.isNotEmpty() }?.toSetupChecklistJson(),
+    emotionBefore = emotionBefore,
+    emotionAfter = emotionAfter,
+    mistakeTagsJson = mistakeTags.takeIf { it.isNotEmpty() }?.toMistakeTagsJson(),
+    planAdherence = planAdherence,
+    initialStopLoss = initialStopLoss,
+    manualMarkPrice = manualMarkPrice,
+    manualMarkAtEpochMillis = manualMarkAtEpochMillis,
+)
 
 class RoomTradeSetupRepository(
     private val dao: TradeSetupDao,
