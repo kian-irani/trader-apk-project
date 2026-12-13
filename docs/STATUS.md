@@ -5,7 +5,7 @@ Main: dcf1c92c18d9fe7a433f64b51b61276667a14357 at checkpoint start; Room schema 
 CI: PR #412 Trade Edit B1 passed Android Debug + Room schema on exact head a5ed84c; PR #415 vector navigation icons passed exact-head gate and merged as dcf1c92c.
 
 ## Milestone states
-| شناسه | وضعیت | خروجی باقی‌مانده |
+| شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
 | TRADE-EDIT A/B1 | Implemented | Domain Slice A + Room v14 / backup v11; migration and history tests merged. |
 | TRADE-EDIT B2/C | Ready | Transactional repository, MT5 baseline preservation, Compose fa/en editor/history/manual mark. |
