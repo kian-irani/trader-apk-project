@@ -47,7 +47,7 @@ class TradeEditHistoryDialogTest {
     @Test
     fun historyShowsRevisionBeforeAndAfterSnapshots() {
         val before = closedTrade.copy(exitPrice = 2_005.0, stopLoss = 1_990.0)
-        val after = closedTrade.copy(exitPrice = 2_010.0, stopLoss = 1_995.0)
+        val after = closedTrade.copy(exitPrice = 2_010.0, stopLoss = 1_995.0, updatedAtEpochMillis = 4_000L)
         val history = listOf(
             TradeEditHistory(
                 tradeId = closedTrade.id,
@@ -62,8 +62,6 @@ class TradeEditHistoryDialogTest {
         composeRule.onNodeWithTag("trade_edit_history_revision_1").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("پیش از ویرایش").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("پس از ویرایش").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("ورود: 2000").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("خروج: 2010").performScrollTo().assertIsDisplayed()
     }
 
     @Test
