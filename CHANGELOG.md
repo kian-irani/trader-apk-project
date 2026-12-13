@@ -1,3 +1,9 @@
+## Unreleased — Repository showcase hardening
+
+- Paired bilingual README heading structures and reported blocked/planned milestones without promoting them to implemented features.
+- Added the routine-planner diagram to reproducible exports and a byte-for-byte double-render gate.
+- Extended documentation link checks to local heading anchors and confirmed dead external URLs.
+
 ## Unreleased — Repository showcase refresh
 
 - Corrected the TRADE-EDIT blocker record: the cited source error was stale; the feature was removed during recovery and needs a new vertical-slice implementation.
