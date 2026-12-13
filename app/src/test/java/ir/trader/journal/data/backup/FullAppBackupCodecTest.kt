@@ -207,7 +207,7 @@ class FullAppBackupCodecTest {
     @Test
     fun rejectsUnsupportedSchemaAndMalformedPayload() {
         val payload = FullAppBackupCodec.encode(samplePayload())
-        val futureVersion = payload.replace("\"schemaVersion\":10", "\"schemaVersion\":109")
+        val futureVersion = payload.replace("\"schemaVersion\":10", "\"schemaVersion\":99")
 
         assertTrue(runCatching { FullAppBackupCodec.decode(futureVersion) }.isFailure)
         assertTrue(runCatching { FullAppBackupCodec.decode("{broken") }.isFailure)
@@ -230,15 +230,15 @@ class FullAppBackupCodecTest {
     }
 
     private fun withoutMt5V10Fields(json: String): String = listOf(
-        Regex(",\\\"mt5TradeIdentities\\\":\\\\[.*?\\\\]"),
-        Regex(",\\\"eventDetailsJson\\\":null"),
-        Regex(",\\\"autoAppliedTradeId\\\":null"),
-        Regex(",\\\"autoAppliedAction\\\":null"),
-        Regex(",\\\"autoAppliedBy\\\":null"),
-        Regex(",\\\"autoAppliedAtEpochMillis\\\":null"),
-        Regex(",\\\"autoUndoneAtEpochMillis\\\":null"),
-        Regex(",\\\"autoBeforeJson\\\":null"),
-        Regex(",\\\"autoAfterJson\\\":null"),
+        Regex(""","mt5TradeIdentities":\\[.*?\\]"""),
+        Regex(""","eventDetailsJson":null"""),
+        Regex(""","autoAppliedTradeId":null"""),
+        Regex(""","autoAppliedAction":null"""),
+        Regex(""","autoAppliedBy":null"""),
+        Regex(""","autoAppliedAtEpochMillis":null"""),
+        Regex(""","autoUndoneAtEpochMillis":null"""),
+        Regex(""","autoBeforeJson":null"""),
+        Regex(""","autoAfterJson":null"""),
     ).fold(json) { current, pattern -> current.replace(pattern, "") }
 
     private fun withoutMt5V10Fields(payload: FullAppBackupPayload): FullAppBackupPayload =
