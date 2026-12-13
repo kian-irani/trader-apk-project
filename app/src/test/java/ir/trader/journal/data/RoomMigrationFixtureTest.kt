@@ -13,6 +13,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import kotlinx.coroutines.runBlocking
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -247,7 +248,7 @@ class RoomMigrationFixtureTest {
     }
 
     @Test
-    fun migrationFromExportedV12SchemaPreservesInboxAndAddsMt5IdentityAndAuditColumns() {
+    fun migrationFromExportedV12SchemaPreservesInboxAndAddsMt5IdentityAndAuditColumns() = runBlocking {
         val context = RuntimeEnvironment.getApplication()
         context.deleteDatabase(TEST_DATABASE_V12_SCHEMA_FIXTURE)
         val databaseFile = context.getDatabasePath(TEST_DATABASE_V12_SCHEMA_FIXTURE)
