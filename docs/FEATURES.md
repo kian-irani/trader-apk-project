@@ -1,6 +1,6 @@
 # فهرست قابلیت‌ها — وضعیت Native
 
-> بازبینی: 2026-12-10  
+> بازبینی: 2026-12-14  
 > این سند بین قابلیت ادغام‌شده، پذیرش باز و برنامه‌ریزی‌شده تمایز می‌گذارد. وجود کد به‌تنهایی اثبات کیفیت یا تکمیل محصول نیست.
 
 ## راهنمای وضعیت
@@ -21,6 +21,12 @@
 | Onboarding / Settings | Complete | Welcome tour مستقل، wizard resumable، انتخاب template و preview واقعی generator، ذخیره template ID، Settings گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in ادغام شده‌اند؛ حذف داده‌های Room خارج از دامنه است |
 | Module registry | Complete | Registry واحد برای ۹ ماژول، validation شناسه‌ها، ترمیم DataStore قدیمی، dependency-aware Settings/Onboarding، navigation gating، پیام دقیق وابستگی‌ها و تست‌های مسیر/بازیابی state؛ حذف داده انجام نمی‌شود |
 | Design system | Partial; P4 in progress | `TraderStateHost` قرارداد مشترک state با semantics و testTag پایدار را در Planner/Checklist/Life/Wellness/Reports/Trading list فراهم می‌کند؛ Empty و NoData جدا هستند؛ Welcome guide از Settings قابل بازگشایی و Backup busy/error دارد؛ adoption سایر مقصدها، Heavy/TalkBack و Device QA باز است |
+| Navigation iconography | Integrated | مقصدهای primary و secondary از Material vector ImageVector استفاده می‌کنند؛ متن glyph/کاراکتر در bottom navigation حذف شده است |
+| UI localization | Partial; UI-I18N in progress | Navigation label/header و متن‌های مشترک top bar در resources جفت‌شدهٔ English/Persian قرار گرفته‌اند؛ scanner افزایشی Kotlin به quality gate متصل است؛ صدها literal دیگر در صفحه‌های UI هنوز باید migrate شوند |
+| Adaptive layouts | Planned; O4 open | Window size class، NavigationRail، foldable posture و multi-window هنوز پیاده نشده‌اند |
+| Motion / reduced motion | Partial | TraderMotionV2 و helper کاهش حرکت برای بخشی از fade/skeleton موجود است؛ navigation/screen transitions و پوشش preference سراسری هنوز ناقص است |
+| Accessibility | Partial | semantics پایه در اجزای مشترک و برخی کارت‌ها وجود دارد؛ پوشش صفحه‌ای، font scale کامل و TalkBack روی دستگاه تأیید نشده است |
+| Screenshot evidence | Partial | فقط دو Roborazzi/Robolectric Compose render با provenance مستند است؛ این‌ها emulator یا physical-device screenshot نیستند؛ سایر PNG/previewها نیازمند audit منشأ هستند |
 
 ## زندگی روزمره و بهره‌وری
 
