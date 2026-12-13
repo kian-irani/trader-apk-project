@@ -735,4 +735,45 @@ class OnboardingSettingsScreenTest {
         composeRule.waitForIdle()
         composeRule.runOnIdle { assertNotNull(savedRisk) }
     }
+
+    @Test
+    fun onboardingModuleChipsEnableTransitiveDependenciesAndPersistSmartDefaults() {
+        var completed: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(
+                    initial = AppSettings(enabledModules = setOf("sleep")),
+                    onComplete = { completed = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_module_choices").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("گزارش‌ها و تحلیل").performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+
+        composeRule.runOnIdle {
+            assertEquals(
+                setOf("sleep", "planner", "trading", "reports"),
+                completed?.enabledModules,
+            )
+            assertTrue(completed?.hasCompletedOnboarding == true)
+        }
+    }
+
+    @Test
+    fun welcomeHeroUsesSharedV2ComponentAndKeepsStartAndSkipActions() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                WelcomeTourScreen(onStart = {}, onSkip = {})
+            }
+        }
+
+        composeRule.onNodeWithTag("welcome_tour_hero").assertIsDisplayed()
+        composeRule.onNodeWithTag("welcome_tour_feature_0").assertIsDisplayed()
+        composeRule.onNodeWithTag("welcome_tour_start").assertIsDisplayed()
+        composeRule.onNodeWithTag("welcome_tour_skip").assertIsDisplayed()
+    }
 }
