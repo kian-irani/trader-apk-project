@@ -5,16 +5,17 @@
 > ترتیب گروه‌ها اولویت اجراست؛ هر تغییر رفتاری در PR مستقل، تست‌دار و با گیت exact-head انجام می‌شود.
 
 ## 1. UI-I18N — انتقال کامل متن UI به Android resources
-**وضعیت: In Progress — زیرگروه Navigation در PR فعلی؛ باقی UI باز است.**
+**وضعیت: In Progress — Navigation ادغام شده؛ Wellness در شاخهٔ مهاجرت و سایر صفحه‌ها باز هستند.**
 
 - [x] جایگزینی labelهای مقصدها با @StringRes و stringResource؛ آیکون‌ها مستقل از متن باشند.
 - [x] انتقال عنوان بالای اپ، Back/Settings، labelهای ورودی Today و خطای قالب گم‌شده به منابع جفت‌شده values/strings.xml و values-fa/strings.xml.
+- [x] مهاجرت کامل متن‌های نمایشی Wellness (Workout، Hydration، Nutrition و Focus)، پیام‌های خطا/خالی/بارگذاری، فرم‌ها و دیالوگ‌های حذف/ویرایش به ۱۰۴ کلید جفت‌شده؛ تست مسیر انگلیسی و حفظ رفتار داده‌ها.
 - [x] حذف متن Placeholder قدیمی و بلااستفادهٔ مقصدها که با وضعیت Native فعلی تعارض داشت.
 - [x] اعمال settings.localeTag روی Android Configuration/LocalContext و هم‌زمانی زبان متن با RTL/LTR؛ تست resolve واقعی رشتهٔ Today در en و fa و حفظ fontScale/ابعاد پنجره.
 - [x] افزودن کنترل برابری کلیدهای English/Persian و اسکنر Kotlin برای string literal فارسی/عربی، از جمله raw string و Unicode escape؛ تست کامنت، char literal و escape.
-- [x] اتصال اسکنر و تست policy به validate-native-quality.py؛ scope اولیه فقط فایل‌های تکمیل‌شدهٔ Navigation است تا بدهی قدیمی پوشانده یا ناگهان build شکسته نشود.
+- [x] اتصال اسکنر و تست policy به validate-native-quality.py؛ scope اکنون Navigation و Wellness است؛ هر feature پس از مهاجرت و تست به scope اضافه می‌شود.
 - [ ] گسترش اسکنر به تمام app/src/main/java/ir/trader/journal/ui/**/*.kt و رسیدن به صفر literal فارسی/عربی؛ حذف --paths از gate نهایی.
-- [ ] مهاجرت صفحه‌ها به ترتیب: WellnessScreens، LifeScreens، Today/Dashboard، Personal/Finance، Reports، Backup/Restore، Onboarding/Settings، Planner/Checklist و سپس Trading/MT5 dialogs.
+- [ ] مهاجرت صفحه‌ها به ترتیب: LifeScreens، Today/Dashboard، Personal/Finance، Reports، Backup/Restore، Onboarding/Settings، Planner/Checklist و سپس Trading/MT5 dialogs.
 - [ ] برای هر صفحه: متن عادی، placeholder، validation/error، empty/loading/permission state، accessibility description و محتوای dialog را استخراج کن؛ interpolation و %1$s/%1$d در دو locale یکسان بماند.
 - [ ] تاریخ/عدد/ارز/جهت متن از locale و LTR/RTL پیروی کند؛ نام نماد، ticket و شناسهٔ فنی ترجمه نشود.
 - **پذیرش:** اسکن کامل UI بدون --paths موفق؛ resource key parity و formatter tests سبز؛ در locale انگلیسی هیچ متن فارسی از UI code ظاهر نشود.
