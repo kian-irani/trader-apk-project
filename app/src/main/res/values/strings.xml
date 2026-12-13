@@ -419,4 +419,5 @@
     <string name="trade_editor_account_profile">Account profile (optional)</string>
     <string name="trade_editor_account_unassigned">No profile / legacy account</string>
     <string name="trade_editor_account_hint">Selecting a profile preserves a stable local account identity across label changes.</string>
+    <string name="trade_editor_archived_account_suffix">archived</string>
 </resources>
