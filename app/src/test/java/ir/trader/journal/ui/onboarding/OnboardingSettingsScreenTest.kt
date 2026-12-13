@@ -207,7 +207,7 @@ class OnboardingSettingsScreenTest {
         }
 
         composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
-        composeRule.onNodeWithTag("onboarding_module_planner").performScrollTo().performClick()
+        composeRule.onNodeWithTag("trader_choice_planner").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
         composeRule.runOnIdle {
@@ -750,7 +750,7 @@ class OnboardingSettingsScreenTest {
 
         composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_module_choices").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("گزارش‌ها و تحلیل").performClick()
+        composeRule.onNodeWithTag("trader_choice_reports").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
 
