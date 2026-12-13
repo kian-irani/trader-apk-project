@@ -75,6 +75,21 @@ fun SettingsScreen(
     val tradingWindowsLabel = stringResource(R.string.planner_trading_windows_label)
     val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
     val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
+    val localizedModuleTitles = mapOf(
+        "planner" to stringResource(R.string.v2_module_title_planner),
+        "sleep" to stringResource(R.string.v2_module_title_sleep),
+        "habits" to stringResource(R.string.v2_module_title_habits),
+        "fitness" to stringResource(R.string.v2_module_title_fitness),
+        "study" to stringResource(R.string.v2_module_title_study),
+        "personal" to stringResource(R.string.v2_module_title_personal),
+        "trading" to stringResource(R.string.v2_module_title_trading),
+        "journal" to stringResource(R.string.v2_module_title_journal),
+        "reports" to stringResource(R.string.v2_module_title_reports),
+    )
+    val moduleListSeparator = stringResource(R.string.v2_module_list_separator)
+    val moduleEnabledNoticeTemplate = stringResource(R.string.v2_settings_module_enabled_notice)
+    val moduleDisabledNoticeTemplate = stringResource(R.string.v2_settings_module_disabled_notice)
+    val context = LocalContext.current
     fun setModuleEnabled(moduleId: String, checked: Boolean) {
         val before = enabledModules
         val updated = if (checked) {
@@ -86,19 +101,15 @@ fun SettingsScreen(
         val removed = before - updated
         enabledModules = updated
         moduleChangeNotice = when {
-            added.isNotEmpty() ->
-                "برای فعال‌کردن " + moduleTitle(moduleId) +
-                    "، پیش‌نیازهای زیر هم فعال شدند: " +
-                    added.joinToString("، ") { moduleTitle(it) }
-            removed.isNotEmpty() ->
-                "با غیرفعال‌کردن " + moduleTitle(moduleId) +
-                    "، مسیرهای وابسته از بخش‌های اصلی برنامه پنهان شدند: " +
-                    removed.joinToString("، ") { moduleTitle(it) } +
-                    ". گزینه‌ها برای فعال‌سازی دوباره باقی می‌مانند و داده‌ها حذف نمی‌شوند."
+            added.isNotEmpty() -> moduleEnabledNoticeTemplate
+                .replace("%1\$s", localizedModuleTitles[moduleId].orEmpty())
+                .replace("%2\$s", added.joinToString(moduleListSeparator) { localizedModuleTitles[it].orEmpty() })
+            removed.isNotEmpty() -> moduleDisabledNoticeTemplate
+                .replace("%1\$s", localizedModuleTitles[moduleId].orEmpty())
+                .replace("%2\$s", removed.joinToString(moduleListSeparator) { localizedModuleTitles[it].orEmpty() })
             else -> null
         }
     }
-    val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var notificationListenerEnabled by remember(context) {
         mutableStateOf(NotificationListenerAccess.isEnabled(context))
@@ -131,7 +142,7 @@ fun SettingsScreen(
             settingsSearchMatches(
                 searchQuery,
                 module.id,
-                moduleTitle(module.id),
+                localizedModuleTitles[module.id].orEmpty(),
                 *moduleSearchKeywords(module.id),
             )
     }

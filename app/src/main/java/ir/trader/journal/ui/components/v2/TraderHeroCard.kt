@@ -47,6 +47,7 @@ fun TraderHeroCard(
     progressPercent: Int,
     modifier: Modifier = Modifier,
     supporting: String? = null,
+    showProgress: Boolean = true,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
     val scheme = MaterialTheme.colorScheme
@@ -84,39 +85,41 @@ fun TraderHeroCard(
                     Text(it, style = MaterialTheme.typography.bodyMedium, color = ink)
                 }
             }
-            Box(
-                modifier = Modifier.size(84.dp).semantics(mergeDescendants = true) {
-                    contentDescription = progressDescription
-                    progressBarRangeInfo = ProgressBarRangeInfo(percent / 100f, 0f..1f)
-                },
-                contentAlignment = Alignment.Center,
-            ) {
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    val strokeWidth = 8.dp.toPx()
-                    val inset = strokeWidth / 2f
-                    val arcSize = Size(size.width - strokeWidth, size.height - strokeWidth)
-                    val topLeft = Offset(inset, inset)
-                    val stroke = Stroke(width = strokeWidth, cap = StrokeCap.Round)
-                    drawArc(
-                        color = track,
-                        startAngle = -90f,
-                        sweepAngle = 360f,
-                        useCenter = false,
-                        topLeft = topLeft,
-                        size = arcSize,
-                        style = stroke,
-                    )
-                    drawArc(
-                        color = ink,
-                        startAngle = -90f,
-                        sweepAngle = 360f * animated,
-                        useCenter = false,
-                        topLeft = topLeft,
-                        size = arcSize,
-                        style = stroke,
-                    )
+            if (showProgress) {
+                Box(
+                    modifier = Modifier.size(84.dp).semantics(mergeDescendants = true) {
+                        contentDescription = progressDescription
+                        progressBarRangeInfo = ProgressBarRangeInfo(percent / 100f, 0f..1f)
+                    },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Canvas(modifier = Modifier.fillMaxSize()) {
+                        val strokeWidth = 8.dp.toPx()
+                        val inset = strokeWidth / 2f
+                        val arcSize = Size(size.width - strokeWidth, size.height - strokeWidth)
+                        val topLeft = Offset(inset, inset)
+                        val stroke = Stroke(width = strokeWidth, cap = StrokeCap.Round)
+                        drawArc(
+                            color = track,
+                            startAngle = -90f,
+                            sweepAngle = 360f,
+                            useCenter = false,
+                            topLeft = topLeft,
+                            size = arcSize,
+                            style = stroke,
+                        )
+                        drawArc(
+                            color = ink,
+                            startAngle = -90f,
+                            sweepAngle = 360f * animated,
+                            useCenter = false,
+                            topLeft = topLeft,
+                            size = arcSize,
+                            style = stroke,
+                        )
+                    }
+                    Text("$percent%", style = MaterialTheme.typography.titleMedium, color = ink)
                 }
-                Text("$percent%", style = MaterialTheme.typography.titleMedium, color = ink)
             }
         }
         content()

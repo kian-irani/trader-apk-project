@@ -1,4 +1,5 @@
 ## Unreleased
+- Localize onboarding and Settings module labels in Persian/English and preserve wizard step and module selections across saved-state recreation.
 - Redesign the welcome guide with the shared v2 hero and dependency-aware onboarding module choices; keep setup local, reversible and reduced-motion aware.
 - Replace typed max-trades, cooldown and drawdown settings with accessible bounded steppers; preserve unset rules until explicit user selection and expose retryable save state.
 - Add a native tap-only trade review bottom sheet to trade detail cards, with explicit save and a fresh setup rule/checklist snapshot only when the user changes setup.

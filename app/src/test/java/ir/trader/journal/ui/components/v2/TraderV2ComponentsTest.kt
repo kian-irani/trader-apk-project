@@ -9,6 +9,8 @@ import ir.trader.journal.domain.presentation.PnlTone
 import ir.trader.journal.domain.presentation.TradeReviewDraft
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -59,5 +61,13 @@ class TraderV2ComponentsTest {
         composeRule.onNodeWithText("Save review").performClick()
         assertEquals("s1", saved?.setupId)
         assertEquals(setOf("FOMO"), saved?.mistakeTags)
+    }
+
+    @Test
+    fun reducedMotionSkipsEntranceAnimationAndStartsFullyVisible() {
+        assertEquals(1f, initialEnterProgress(reducedMotion = true), 0f)
+        assertEquals(0f, initialEnterProgress(reducedMotion = false), 0f)
+        assertFalse(shouldAnimateEnter(reducedMotion = true))
+        assertTrue(shouldAnimateEnter(reducedMotion = false))
     }
 }

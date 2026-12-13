@@ -22,6 +22,10 @@ import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderMotion
 import kotlinx.coroutines.delay
 
+internal fun initialEnterProgress(reducedMotion: Boolean): Float = if (reducedMotion) 1f else 0f
+
+internal fun shouldAnimateEnter(reducedMotion: Boolean): Boolean = !reducedMotion
+
 /**
  * Fade-and-rise entrance for list/section items; [index] staggers siblings by 40 ms (max 8 steps).
  * Respects reduced motion: with animations disabled the item is shown immediately.
@@ -29,9 +33,9 @@ import kotlinx.coroutines.delay
 @Composable
 fun Modifier.traderEnter(index: Int = 0): Modifier {
     val reduced = rememberReducedMotion()
-    val progress = remember { Animatable(if (reduced) 1f else 0f) }
+    val progress = remember { Animatable(initialEnterProgress(reduced)) }
     LaunchedEffect(Unit) {
-        if (!reduced) {
+        if (shouldAnimateEnter(reduced)) {
             delay(index.coerceIn(0, 8) * 40L)
             progress.animateTo(1f, TraderMotion.standardTween<Float>())
         }

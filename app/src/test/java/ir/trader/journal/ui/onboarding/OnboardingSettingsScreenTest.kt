@@ -1,11 +1,14 @@
 package ir.trader.journal.ui.onboarding
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.performClick
@@ -750,6 +753,7 @@ class OnboardingSettingsScreenTest {
 
         composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_module_choices").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("گزارش‌ها و تحلیل").assertExists()
         composeRule.onNodeWithTag("trader_choice_reports").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
@@ -772,8 +776,154 @@ class OnboardingSettingsScreenTest {
         }
 
         composeRule.onNodeWithTag("welcome_tour_hero").assertIsDisplayed()
+        assertTrue(composeRule.onAllNodesWithText("0%").fetchSemanticsNodes().isEmpty())
         composeRule.onNodeWithTag("welcome_tour_feature_0").assertIsDisplayed()
         composeRule.onNodeWithTag("welcome_tour_start").assertIsDisplayed()
         composeRule.onNodeWithTag("welcome_tour_skip").assertIsDisplayed()
+    }
+
+    @Test
+    fun onboardingRestoresWizardStepAndModuleChoicesAfterSavedStateRecreation() {
+        var completed: AppSettings? = null
+        val restorationTester = StateRestorationTester(composeRule)
+        restorationTester.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(
+                    initial = AppSettings(),
+                    onComplete = { completed = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("trader_choice_habits").performScrollTo().performClick()
+        restorationTester.emulateSavedInstanceStateRestore()
+
+        composeRule.onNodeWithTag("onboarding_module_choices").assertIsDisplayed()
+        composeRule.onNodeWithTag("trader_choice_habits").assertIsSelected()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+
+        composeRule.runOnIdle {
+            assertTrue(completed?.hasCompletedOnboarding == true)
+            assertTrue("habits" in completed!!.enabledModules)
+        }
+    }
+
+    @Test
+    fun settingsModuleNamesAndDescriptionsUseLocalizedResources() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(
+                        hasCompletedOnboarding = true,
+                        enabledModules = setOf("planner", "trading"),
+                    ),
+                    onSave = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_module_planner").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("برنامه‌ریزی روزانه").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("برنامه روزانه، زمان‌بندی و چک‌لیست فعالیت‌ها")
+            .performScrollTo()
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun onboardingModuleChoicesRemainReachableInRtlAtLargeFontScale() {
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale = 1.8f),
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                TraderJournalTheme {
+                    OnboardingScreen(initial = AppSettings(), onComplete = {})
+                }
+            }
+        }
+
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_module_choices").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("trader_choice_reports").assertExists()
+    }
+
+    @Test
+    fun templatePreviewShowsLoadingUntilPlannerDataIsAvailable() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(
+                    initial = AppSettings(),
+                    existingDataLoaded = false,
+                    showTemplateSelection = true,
+                    onComplete = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_template_builtin:no-trade").performScrollTo().performClick()
+        composeRule.onNodeWithText("برای پیش‌نمایش ایمن، داده‌های فعلی برنامه در حال بارگذاری است…")
+            .performScrollTo()
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun templateSelectionHasAnExplicitEmptyErrorWhenNoTemplateExists() {
+        composeRule.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(
+                    initial = AppSettings(),
+                    templates = emptyList(),
+                    showTemplateSelection = true,
+                    onComplete = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithText("یک قالب برنامه انتخاب کنید.").assertIsDisplayed()
+    }
+
+    @Test
+    fun templateApplyFailureKeepsReviewStepAndCanBeRetried() {
+        var attempts = 0
+        var completed: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                OnboardingScreen(
+                    initial = AppSettings(),
+                    templates = defaultPlannerTemplates(),
+                    showTemplateSelection = true,
+                    onApplyTemplate = {
+                        attempts++
+                        error("temporary planner storage failure")
+                    },
+                    onComplete = { completed = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_template_builtin:no-trade").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("اعمال قالب انتخاب‌شده انجام نشد. قالب را بررسی و دوباره تلاش کنید.")
+            .assertIsDisplayed()
+
+        composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.runOnIdle {
+            assertEquals(2, attempts)
+            assertEquals(null, completed)
+        }
+        composeRule.onNodeWithTag("onboarding_error").assertIsDisplayed()
     }
 }
