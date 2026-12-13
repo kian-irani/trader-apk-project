@@ -453,6 +453,52 @@ class Mt5NotificationImportRepositoryTest {
     }
 
     @Test
+    fun conflictingProfitCurrencyKeepsAutomaticCloseInReview() = runBlocking {
+        val database = newDatabase()
+        try {
+            val original = openTrade().copy(
+                mt5AccountTicket = "123456",
+                profitCurrencyCode = "USD",
+            )
+            database.tradeRecordDao().upsert(original)
+            database.mt5TradeIdentityDao().insert(
+                ir.trader.journal.data.local.Mt5TradeIdentityEntity(
+                    id = "currency-identity",
+                    tradeId = original.id,
+                    accountTicket = "123456",
+                    server = null,
+                    ticketKind = "ORDER_TICKET",
+                    ticketValue = "112233",
+                    createdAtEpochMillis = original.openedAtEpochMillis,
+                ),
+            )
+            val base = pendingEvent(
+                id = "currency-mismatch-close",
+                side = "SELL",
+                profit = 12.5,
+                relatedOrderTicket = "112233",
+            )
+            val event = requireNotNull(Mt5NotificationEventCodec.decode(base.eventDetailsJson))
+                .copy(profitCurrency = "EUR")
+            val close = base.copy(
+                profitCurrency = "EUR",
+                eventDetailsJson = Mt5NotificationEventCodec.encode(event),
+            )
+            database.mt5NotificationInboxDao().insertIfNew(close)
+
+            val repository = Mt5NotificationImportRepository(database)
+            assertEquals(
+                Mt5AutoApplyOutcome.NotEligible,
+                repository.autoApplyByDeduplicationKey(close.deduplicationKey),
+            )
+            assertEquals(original, database.tradeRecordDao().getById(original.id))
+            assertEquals("PENDING", database.mt5NotificationInboxDao().getById(close.id)!!.reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
     fun undoDoesNotOverwriteAUserEditMadeAfterAutomaticClose() = runBlocking {
         val database = newDatabase()
         try {
