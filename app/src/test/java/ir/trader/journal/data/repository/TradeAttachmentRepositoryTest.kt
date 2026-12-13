@@ -13,6 +13,7 @@ import ir.trader.journal.data.repository.ReminderBackupSnapshot
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.InputStream
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -105,6 +106,20 @@ class TradeAttachmentRepositoryTest {
     }
 
     @Test
+    fun sourceImageLargerThanTwentyFiveMiBIsRejectedAndTemporaryFilesAreRemoved() {
+        val context = RuntimeEnvironment.getApplication()
+        val storage = TradeAttachmentStorage(context.filesDir)
+        storage.clearAllFiles()
+
+        val failure = runCatching {
+            storage.importImage(oversizedInputStream(TradeAttachmentPolicy.MAX_SOURCE_BYTES.toLong() + 1L))
+        }
+
+        assertTrue(failure.isFailure)
+        assertTrue(File(context.filesDir, "trade-attachments").listFiles().orEmpty().isEmpty())
+    }
+
+    @Test
     fun revokedPickerUriFailsWithoutLeavingRowsOrTemporaryFiles() = runBlocking {
         val context = RuntimeEnvironment.getApplication()
         val storage = TradeAttachmentStorage(context.filesDir)
@@ -172,6 +187,24 @@ class TradeAttachmentRepositoryTest {
         RuntimeEnvironment.getApplication(),
         TraderDatabase::class.java,
     ).allowMainThreadQueries().build()
+
+    private fun oversizedInputStream(size: Long): InputStream = object : InputStream() {
+        private var remainingBytes = size
+
+        override fun read(): Int {
+            if (remainingBytes == 0L) return -1
+            remainingBytes--
+            return 0
+        }
+
+        override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+            if (remainingBytes == 0L) return -1
+            val count = minOf(length.toLong(), remainingBytes).toInt()
+            buffer.fill(0, offset, offset + count)
+            remainingBytes -= count
+            return count
+        }
+    }
 
     private fun sampleTrade() = TradeRecordEntity(
         id = "trade-photo-test",

@@ -173,6 +173,7 @@ class RoomTradeAttachmentRepository(
                         createdAtEpochMillis = now,
                     )
                 }
+                require(tradeDao.getById(tradeId) != null) { "Trade no longer exists" }
                 attachmentDao.insertAll(staged)
                 TradeAttachmentImportResult(importedCount = staged.size, skippedCount = skippedCount)
             } catch (failure: Throwable) {
