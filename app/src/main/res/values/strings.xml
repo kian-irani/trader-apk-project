@@ -369,4 +369,24 @@
     <string name="trading_goal_delete">Delete</string>
     <string name="trading_goal_notification_title">Trading goal reached</string>
     <string name="trading_goal_notification_reached">A trading goal target has been reached.</string>
+    <string name="nav_onboarding">Setup</string>
+    <string name="nav_welcome_tour">Guide</string>
+    <string name="nav_today">Today</string>
+    <string name="nav_planner">Planner</string>
+    <string name="nav_checklist">Checklist</string>
+    <string name="nav_life">Health</string>
+    <string name="nav_fitness">Fitness</string>
+    <string name="nav_personal">Personal</string>
+    <string name="nav_trading">Trading</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_backup">Back up</string>
+    <string name="nav_app_header_title">Life &amp; Trading Assistant</string>
+    <string name="nav_back">Back</string>
+    <string name="nav_life_entry_sleep_habits">Sleep &amp; habits</string>
+    <string name="nav_life_entry_reminders">Reminders</string>
+    <string name="nav_fitness_entry_both">Exercise, water, nutrition &amp; focus</string>
+    <string name="nav_fitness_entry_fitness">Exercise, water &amp; nutrition</string>
+    <string name="nav_fitness_entry_study">Study &amp; focus</string>
+    <string name="nav_planner_template_missing">Planner template was not found.</string>
 </resources>
