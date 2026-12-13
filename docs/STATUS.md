@@ -3,7 +3,6 @@
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main: dcf1c92c18d9fe7a433f64b51b61276667a14357 at checkpoint start; Room schema v14 · full-app backup codec v11.
 CI: PR #412 Trade Edit B1 passed Android Debug + Room schema on exact head a5ed84c; PR #415 vector navigation icons passed exact-head gate and merged as dcf1c92c.
-Docs: Showcase diagram PR #413 merged; old status-only PR #414 is stale and superseded.
 
 ## Milestone states
 | شناسه | وضعیت | خروجی باقی‌مانده |
