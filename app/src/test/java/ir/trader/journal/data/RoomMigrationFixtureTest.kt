@@ -59,6 +59,7 @@ class RoomMigrationFixtureTest {
                 TraderDatabase.MIGRATION_7_8,
                 TraderDatabase.MIGRATION_8_9,
                 TraderDatabase.MIGRATION_9_10,
+                TraderDatabase.MIGRATION_10_11,
             )
             .allowMainThreadQueries()
             .build()

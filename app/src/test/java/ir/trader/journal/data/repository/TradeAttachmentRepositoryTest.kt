@@ -14,6 +14,7 @@ import ir.trader.journal.data.repository.ReminderBackupSnapshot
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.IOException
 import java.io.InputStream
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -79,7 +80,7 @@ class TradeAttachmentRepositoryTest {
     }
 
     @Test
-    fun invalidImageDoesNotCreateRowsOrLeaveTemporaryFiles() = runBlocking {
+    fun failedSourceStreamDoesNotCreateRowsOrLeaveTemporaryFiles() = runBlocking {
         val context = RuntimeEnvironment.getApplication()
         val storage = TradeAttachmentStorage(context.filesDir)
         storage.clearAllFiles()
@@ -90,7 +91,7 @@ class TradeAttachmentRepositoryTest {
                 database.tradeAttachmentDao(),
                 database.tradeRecordDao(),
                 storage,
-            ) { ByteArrayInputStream("not-an-image".toByteArray()) }
+            ) { throw IOException("Photo source stream failed") }
 
             val failed = runCatching {
                 repository.addFromUris("trade-photo-test", listOf(Uri.parse("content://picker/broken")))
