@@ -60,7 +60,7 @@ fun WelcomeTourScreen(
                     verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
                 ) {
                     Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
-                    Text(detail, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(detail), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
