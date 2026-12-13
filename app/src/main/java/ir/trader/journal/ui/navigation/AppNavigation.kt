@@ -1,12 +1,8 @@
 package ir.trader.journal.ui.navigation
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -24,7 +20,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -579,45 +574,3 @@ fun AppNavigation(container: TraderAppContainer) {
     }
 }
 
-@Composable
-private fun DestinationPlaceholder(
-    destination: AppDestination,
-    onOpenSettings: () -> Unit,
-) {
-    Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = TraderSpacing.xxl, vertical = TraderSpacing.xxxl),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Text(
-            text = destination.label,
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(modifier = Modifier.height(TraderSpacing.lg))
-        Text(
-            text = when (destination) {
-                AppDestination.ONBOARDING -> "راه‌اندازی اولیه"
-                AppDestination.WELCOME_TOUR -> "راهنمای شروع"
-                AppDestination.TODAY -> "پایه بومی آماده است؛ داشبورد در NATIVE-05 ساخته می‌شود."
-                AppDestination.PLANNER -> "برنامه‌ریز بومی در NATIVE-05 پیاده‌سازی می‌شود."
-                AppDestination.CHECKLIST -> "چک‌لیست و ذخیره‌سازی در NATIVE-05 پیاده‌سازی می‌شوند."
-                AppDestination.LIFE -> "ثبت خواب و پیگیری عادت‌ها"
-                AppDestination.FITNESS -> "ورزش، آب، تغذیه و تمرکز"
-                AppDestination.PERSONAL -> "رویدادها، قرارها و مدیریت درآمد و هزینه"
-                AppDestination.TRADING -> "برنامه‌ریز و ژورنال ترید در NATIVE-09 پیاده‌سازی می‌شوند."
-                AppDestination.REPORTS -> "گزارش‌ها و تحلیل‌ها در NATIVE-12 پیاده‌سازی می‌شوند."
-                AppDestination.SETTINGS -> "تنظیمات برنامه"
-                AppDestination.BACKUP -> "پشتیبان‌گیری و بازیابی اطلاعات"
-            },
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-        if (destination != AppDestination.SETTINGS && destination != AppDestination.ONBOARDING) {
-            Spacer(modifier = Modifier.height(TraderSpacing.md))
-            TextButton(onClick = onOpenSettings) { Text("رفتن به تنظیمات") }
-        }
-    }
-}
