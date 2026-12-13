@@ -2,13 +2,13 @@
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Room schema v13 · full-app backup codec v10.
-CI: main recovery is buildable. GOALS-ALERTS and TRADE-SHOT are integrated; MODULES-SMART is next Ready. TRADE-EDIT remains Blocked after two CI fix cycles.
+CI: main recovery is buildable. MT5-AUTO is implemented on its draft branch; Fast Gate is re-running after correcting a Room migration test fixture that incorrectly removed the v9 planner_templates table. TRADE-EDIT remains Blocked after two CI fix cycles.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
 | UX-00…UX-07 | Partial | foundation v2، Today، Trading/Reports، مرور معامله، Settings/ریسک و Welcome/Modules ادغام شده‌اند؛ TRADE-EDIT بازمانده و Blocked است. |
-| NATIVE-10 | Partial | parser/domain آماده‌تر از persistence است؛ MT5 semantic fields و exact identity نیازمند تکمیل‌اند. |
+| NATIVE-10 | Partial | parser/domain و persistence رویداد ساختاریافته، ticket identity و audit/Undo در شاخه MT5-AUTO پیاده شده‌اند؛ عبور Fast Gate و Device QA باز است. |
 | NATIVE-10.9 | Implemented | صلاحیت انتخاب معامله برای ثبت خروج در domain guard شده است. |
 | NATIVE-11 | Implemented | backup/restore خودکار پیاده شده؛ پذیرش فیزیکی SAF باز است. |
 | NATIVE-12 | Partial | صحت محاسبات و UX گزارش‌ها نیازمند ادامه بازبینی است. |
@@ -22,6 +22,7 @@ CI: main recovery is buildable. GOALS-ALERTS and TRADE-SHOT are integrated; MODU
 
 ## Blocked
 - TRADE-EDIT: `FullAppRoomBackupRepository.kt:185-186` unresolved reference `TradeRecordAuditCodec` در Android Debug؛ دو چرخه رفع CI مصرف شد.
+- MT5-AUTO: Fast Gate پس از اصلاح fixture مهاجرت Room در حال اجراست؛ تا سبزشدن Android Debug + Room schema روی head نهایی merge نمی‌شود.
 - گروه‌های باز و وابستگی‌ها فقط در PLAN نگه‌داری می‌شوند؛ P1-B دیگر Blocked نیست.
 - NATIVE-15 / RC تا تکمیل Fast Gate، Heavy release gate و Device QA مسدود می‌ماند.
 
@@ -31,6 +32,6 @@ CI: main recovery is buildable. GOALS-ALERTS and TRADE-SHOT are integrated; MODU
 - اجرای branch archive/delete، حذف refs، milestone administration و Dependabot approvals.
 
 ## اقدام بعدی
-1. شروع MODULES-SMART طبق معیارهای ریز PLAN.
-2. سپس MT5-AUTO و گروه‌های بعدی طبق ترتیب PLAN.
+1. تکمیل Fast Gate و squash-merge گروه MT5-AUTO در صورت سبزشدن exact head.
+2. سپس REPO-SHOWCASE و گروه‌های Ready بعدی طبق ترتیب PLAN.
 3. Fast Gate روی exact head شرط merge است؛ Heavy و Device QA جداگانه گزارش شوند.
