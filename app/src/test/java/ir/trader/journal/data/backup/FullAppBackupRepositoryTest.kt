@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import ir.trader.journal.data.local.TradeRecordEntity
+import ir.trader.journal.data.local.TradeEditHistoryEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.repository.DataStoreReminderRepository
 import ir.trader.journal.data.repository.ReminderBackupSnapshot
@@ -60,6 +61,33 @@ class FullAppBackupRepositoryTest {
             assertEquals(listOf(sampleTrade()), database.tradeRecordDao().observeAll().first())
             assertEquals(listOf(reminder), reminders.observeReminders().first())
             assertEquals(1, reminders.observeLogs().first().size)
+        }
+    }
+
+    @Test
+    fun encryptedBackupPreservesTradeEditHistoryAndRestoresItsForeignKey() = runBlocking {
+        withRepositories { database, _, repository ->
+            database.tradeRecordDao().upsert(sampleTrade())
+            val edit = TradeEditHistoryEntity(
+                id = "trade-edit-1",
+                tradeId = "trade-1",
+                revision = 1L,
+                editedAtEpochMillis = 3L,
+                beforeJson = "{\"snapshot\":\"before\"}",
+                afterJson = "{\"snapshot\":\"after\"}",
+            )
+            database.tradeRecordDao().insertEditHistory(edit)
+
+            val encrypted = repository.createEncryptedBackup(PASSPHRASE)
+            val preview = repository.previewEncryptedBackup(encrypted, PASSPHRASE)
+            assertEquals(1, preview.roomTableCounts["trade_edit_history"])
+
+            database.tradeRecordDao().delete("trade-1")
+            assertTrue(database.tradeRecordDao().getEditHistory("trade-1").isEmpty())
+
+            val restored = repository.restoreEncryptedBackup(encrypted, PASSPHRASE)
+            assertEquals(1, restored.restoredTableCounts["trade_edit_history"])
+            assertEquals(listOf(edit), database.tradeRecordDao().getEditHistory("trade-1"))
         }
     }
 
