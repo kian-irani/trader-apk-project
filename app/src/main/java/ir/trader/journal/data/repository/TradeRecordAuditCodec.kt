@@ -34,7 +34,7 @@ internal object TradeRecordAuditCodec {
         })
         .putNullable("emotionBefore", trade.emotionBefore)
         .putNullable("emotionAfter", trade.emotionAfter)
-        .put("mistakeTags", JSONArray().apply { trade.mistakeTags.forEach(::put) })
+        .put("mistakeTags", JSONArray().apply { trade.mistakeTags.forEach { put(it) } })
         .putNullable("planAdherence", trade.planAdherence)
         .put("initialEntryPrice", trade.initialEntryPrice)
         .put("initialDirection", trade.initialDirection.name)
