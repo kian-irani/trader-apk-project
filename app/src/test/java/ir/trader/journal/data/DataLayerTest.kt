@@ -438,4 +438,99 @@ class DataLayerTest {
         tradeRepository.saveTrade(trade)
         assertEquals(trade, tradeRepository.observeTrades().first().single())
     }
+
+    @Test
+    fun tradeRepositoryPersistsManualOpenMarkAndInitialRiskSnapshot() = runBlocking {
+        val repository = RoomTradeRepository(database.tradeRecordDao())
+        val trade = TradeRecord(
+            id = "manual-mark-trade",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            stopLoss = 1_990.0,
+            openedAtEpochMillis = 1_000L,
+            createdAtEpochMillis = 1L,
+            updatedAtEpochMillis = 2L,
+            manualCurrentPrice = 2_005.0,
+            manualCurrentPriceUpdatedAtEpochMillis = 3L,
+        )
+
+        repository.saveTrade(trade)
+
+        assertEquals(trade, repository.observeTrades().first().single())
+        val metrics = ir.trader.journal.domain.trading.TradeRiskCalculator.calculate(
+            repository.observeTrades().first().single(),
+        )
+        assertEquals(0.5, metrics.floatingR!!, 0.000001)
+    }
+
+    @Test
+    fun closedTradeEditCommitsUpdatedRowAndAppendOnlyHistoryAtomically() = runBlocking {
+        val repository = RoomTradeRepository(database.tradeRecordDao())
+        val original = TradeRecord(
+            id = "closed-edit-trade",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            stopLoss = 1_990.0,
+            takeProfit = 2_020.0,
+            exitPrice = 2_010.0,
+            openedAtEpochMillis = 1_000L,
+            closedAtEpochMillis = 2_000L,
+            createdAtEpochMillis = 1L,
+            updatedAtEpochMillis = 2L,
+        )
+        repository.saveTrade(original)
+
+        val updated = repository.editClosedTrade(
+            tradeId = original.id,
+            proposed = original.copy(entryPrice = 2_001.0, stopLoss = 1_998.0, exitPrice = 2_012.0),
+            expectedUpdatedAtEpochMillis = original.updatedAtEpochMillis,
+            editedAtEpochMillis = 3L,
+        )
+
+        assertEquals(2_000.0, updated.initialEntryPrice, 0.000001)
+        assertEquals(1_990.0, updated.initialStopLoss!!, 0.000001)
+        assertEquals(1.2, ir.trader.journal.domain.trading.TradeRiskCalculator.calculate(updated).realizedR!!, 0.000001)
+        assertEquals(updated, repository.observeTrades().first().single())
+        val history = repository.getTradeEditHistory(original.id)
+        assertEquals(1, history.size)
+        assertEquals(1L, history.single().revision)
+        assertEquals(original, history.single().before)
+        assertEquals(updated, history.single().after)
+
+        assertTrue(runCatching {
+            repository.editClosedTrade(
+                tradeId = original.id,
+                proposed = updated.copy(exitPrice = 2_013.0),
+                expectedUpdatedAtEpochMillis = original.updatedAtEpochMillis,
+                editedAtEpochMillis = 4L,
+            )
+        }.isFailure)
+        assertEquals(1, repository.getTradeEditHistory(original.id).size)
+    }
+
+    @Test
+    fun deletingTradeCascadesItsEditHistory() = runBlocking {
+        val repository = RoomTradeRepository(database.tradeRecordDao())
+        val original = TradeRecord(
+            id = "closed-delete-history",
+            symbol = "EURUSD",
+            direction = TradeDirection.SELL,
+            entryPrice = 1.1,
+            stopLoss = 1.11,
+            exitPrice = 1.09,
+            openedAtEpochMillis = 1_000L,
+            closedAtEpochMillis = 2_000L,
+            createdAtEpochMillis = 1L,
+            updatedAtEpochMillis = 2L,
+        )
+        repository.saveTrade(original)
+        repository.editClosedTrade(original.id, original.copy(exitPrice = 1.08), 2L, 3L)
+        assertEquals(1, repository.getTradeEditHistory(original.id).size)
+
+        repository.deleteTrade(original.id)
+
+        assertTrue(repository.getTradeEditHistory(original.id).isEmpty())
+    }
 }
