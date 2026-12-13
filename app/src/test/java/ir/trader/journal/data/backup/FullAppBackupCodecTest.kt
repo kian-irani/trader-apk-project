@@ -46,6 +46,17 @@ class FullAppBackupCodecTest {
     }
 
     @Test
+    fun decodesVersionEightBackupWithoutTradingGoals() {
+        val payload = samplePayload()
+        val legacyV8 = FullAppBackupCodec.encode(payload)
+            .replace("\"schemaVersion\":9", "\"schemaVersion\":8")
+            .replace(Regex(",\"tradingPeriodGoals\":\\[.*?\\]"), "")
+
+        val expected = payload.copy(room = payload.room.copy(tradingPeriodGoals = emptyList()))
+        assertEquals(expected, FullAppBackupCodec.decode(legacyV8))
+    }
+
+    @Test
     fun decodesFrozenOriginalVersionOneBackupFixtureWithoutLosingLegacyRecords() {
         val fixture = requireNotNull(javaClass.getResource("/backup/legacy-full-app-v1.json"))
             .readText()
