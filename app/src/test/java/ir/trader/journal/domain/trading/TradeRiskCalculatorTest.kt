@@ -57,4 +57,54 @@ class TradeRiskCalculatorTest {
         assertEquals(checklist, decoded.second)
         assertEquals("legacy note", TradeNotesCodec.decode("legacy note").first)
     }
+
+    @Test
+    fun realizedRUsesInitialStopEvenWhenCurrentStopLossChangesAfterEdit() {
+        val trade = TradeRecord(
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_005.0,
+            stopLoss = 2_000.0,
+            takeProfit = 2_030.0,
+            exitPrice = 2_010.0,
+            openedAtEpochMillis = 1L,
+            closedAtEpochMillis = 2L,
+            initialEntryPrice = 2_000.0,
+            initialDirection = TradeDirection.BUY,
+            initialStopLoss = 1_990.0,
+        )
+        val metrics = TradeRiskCalculator.calculate(trade)
+        assertEquals(5.0, metrics.stopDistance!!, 0.000001)
+        assertEquals(10.0, metrics.initialRiskDistance!!, 0.000001)
+        assertEquals(1.0, metrics.realizedR!!, 0.000001)
+    }
+
+    @Test
+    fun floatingRRequiresAnExplicitManualMarkOnAnOpenTrade() {
+        val open = TradeRecord(
+            symbol = "XAUUSD",
+            direction = TradeDirection.SELL,
+            entryPrice = 2_000.0,
+            stopLoss = 2_010.0,
+            openedAtEpochMillis = 1L,
+            manualCurrentPrice = 1_995.0,
+            manualCurrentPriceUpdatedAtEpochMillis = 2L,
+        )
+        assertEquals(0.5, TradeRiskCalculator.calculate(open).floatingR!!, 0.000001)
+        assertNull(TradeRiskCalculator.calculate(open.copy(manualCurrentPrice = null, manualCurrentPriceUpdatedAtEpochMillis = null)).floatingR)
+    }
+
+    @Test
+    fun closedTradeDoesNotExposeFloatingRFromAnExistingManualMark() {
+        val closed = TradeRecord(
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            exitPrice = 2_010.0,
+            openedAtEpochMillis = 1L,
+            closedAtEpochMillis = 2L,
+            initialStopLoss = 1_990.0,
+        )
+        assertNull(TradeRiskCalculator.calculate(closed).floatingR)
+    }
 }
