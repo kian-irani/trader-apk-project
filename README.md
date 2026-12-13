@@ -57,7 +57,7 @@ The product is designed to help users manage the whole day—not just trading se
 | Wellness | Workout plans and sessions/sets, hydration records, optional nutrition logs and study/focus sessions |
 | Personal management | Personal tasks, events, calendar and finance records |
 | Backup & restore | Encrypted full-app Room/DataStore backup, SAF export/import, restore preview and crash-recovery rollback; physical-device QA remains open |
-| Trading — NATIVE-09/10 | Manual journal, checklist/R metrics, opt-in MT5 inbox, review/edit/discard and user-confirmed transactional import; permission/consent regression tests |
+| Trading — NATIVE-09/10 | Manual journal, checklist/R metrics, opt-in MT5 inbox; only a unique full-volume DEAL close with exact account + source-backed ticket may auto-apply, with visible audit and guarded Undo; ambiguous/unsupported events stay in Review |
 
 The table describes Native functionality integrated in the repository—not a claim that every planned product feature is complete. For the precise inventory, see [FEATURES.md](docs/FEATURES.md).
 
@@ -85,7 +85,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | Milestone | Scope | State |
 |---|---|---|
 | UX-00…UX-07 | Native design system, modules/settings, onboarding, dashboard, trading, planner and accessibility | Partial; acceptance criteria remain open |
-| NATIVE-10 | MT5 notification listener and review/import pipeline | Partial; supported parser formats work, while full order-type/operation parsing, SL/TP change tracking and ticket-based auto-matching remain planned |
+| NATIVE-10 | MT5 notification listener, exact-match close import and audit trail | Partial; structured event persistence, exact account + source-backed ticket matching for eligible full-volume DEAL closes, visible before/after audit and conflict-safe Undo are integrated; broader event lifecycle and physical-device QA remain open |
 | NATIVE-10.9 | Close candidate eligibility | Implemented; candidate selection is guarded by domain policy and regression tests |
 | NATIVE-11 | Encrypted Room/DataStore backup and restore | Implemented with automated recovery tests; physical-device QA remains |
 | NATIVE-12 | Life, trading, wellness and finance reports | Integrated; final calculation and UX review remain |
@@ -190,7 +190,7 @@ docs/archive/legacy-web/ Frozen Web/PWA + regression sources; excluded from APK
 
 ## MetaTrader notification logging
 
-The Native listener is an opt-in feature. Capture requires both Android Notification Access and explicit in-app consent. The service filters MetaTrader sources, parses a limited set of supported formats and stores structured fields plus a deduplication digest in Room; raw notification text is transient. Full order operation/type parsing, position SL/TP change tracking and ticket-based automatic matching are not implemented yet. Events remain pending until user review, and trade import requires explicit confirmation. Physical-device permission/revocation/restart and real-format QA remain open. See [METATRADER-LOGGING.md](docs/METATRADER-LOGGING.md).
+The Native listener is opt-in and requires both Android Notification Access and explicit in-app consent. Parsed semantic fields, source-backed ticket identity and a deduplication digest are stored locally; raw notification text is transient and is never persisted. A close is auto-applied only when it is a unique, full-volume DEAL matching the exact account and a source-backed ticket. The app records before/after audit data and offers guarded Undo; an Undo is refused if the trade changed later. Ambiguous, incomplete, unsupported, ORDER and POSITION_MODIFIED events remain in the Review inbox, and manual trade imports still require explicit confirmation. This feature never places or modifies broker orders. Physical-device permission grant/revoke/restart and real-format QA remain open. See [METATRADER-LOGGING.md](docs/METATRADER-LOGGING.md).
 
 ## Documentation
 
