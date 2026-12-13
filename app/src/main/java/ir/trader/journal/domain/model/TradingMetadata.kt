@@ -15,6 +15,7 @@ data class TradingAccountProfile(
     val equity: Double? = null,
     val source: String = USER_ENTERED_SOURCE,
     val confirmedAtEpochMillis: Long? = null,
+    val isArchived: Boolean = false,
     val createdAtEpochMillis: Long = System.currentTimeMillis(),
     val updatedAtEpochMillis: Long = createdAtEpochMillis,
 ) {
