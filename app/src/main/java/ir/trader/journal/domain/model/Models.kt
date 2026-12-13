@@ -274,5 +274,6 @@ data class TradeEditHistory(
         require(before.id == tradeId && after.id == tradeId)
         require((before.closedAtEpochMillis != null || before.exitPrice != null) && (after.closedAtEpochMillis != null || after.exitPrice != null))
         require(after.updatedAtEpochMillis >= editedAtEpochMillis)
+        require(after.updatedAtEpochMillis > before.updatedAtEpochMillis)
     }
 }
