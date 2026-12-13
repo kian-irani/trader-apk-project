@@ -46,6 +46,7 @@
 | قابلیت | وضعیت | توضیح |
 |---|---|---|
 | Manual trade journal | Integrated; UX QA open | CRUD محلی و فیلدهای معامله |
+| Trade photo attachments | Integrated; device QA open | Android Photo Picker؛ ذخیره JPEG در app-private storage با حداکثر ۱۶۰۰px و ۲۰ تصویر برای هر معامله؛ metadata و فایل‌ها از full-app backup خارج‌اند؛ حذف و پاک‌سازی orphan تست شده‌اند |
 | Trade checklist | Integrated; QA open | چک‌لیست پایدار |
 | Risk / R metrics | Integrated; correctness QA open | محاسبات R و اعتبارسنجی جهت SL/TP؛ position sizing پولی غیرفعال |
 | Advisory trade rules | Domain core integrated; settings/banner wiring open | daily loss، max trades/day و cooldown فقط با thresholdهای user-defined؛ UNKNOWN در نبود P/L/currency؛ هشدار محلی و غیرمسدودکننده؛ weekly rule هنوز open |
