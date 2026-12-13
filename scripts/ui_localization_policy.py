@@ -110,8 +110,8 @@ def kotlin_persian_string_lines(source: str) -> list[tuple[int, int]]:
                 if source.startswith(delimiter, index):
                     break
             elif source[index] == "\\":
-                    if index + 1 < size and source[index + 1] == "\n":
-                        line += 1
+                if index + 1 < size and source[index + 1] == "\n":
+                    line += 1
                 index += 2
                 continue
             elif source[index] == '"':
