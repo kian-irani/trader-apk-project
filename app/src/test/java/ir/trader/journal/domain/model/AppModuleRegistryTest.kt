@@ -67,6 +67,29 @@ class AppModuleRegistryTest {
     }
 
     @Test
+    fun selectionChangesReportOnlyAutomaticallyEnabledPrerequisitesAndDisabledDependents() {
+        val enablingReports = AppModuleRegistry.changeSelection(setOf("sleep"), "reports", enabled = true)
+        assertEquals(
+            setOf("sleep", "planner", "trading", "reports"),
+            enablingReports.enabledModules,
+        )
+        assertEquals(setOf("planner", "trading"), enablingReports.enabledPrerequisiteIds)
+        assertEquals(emptySet<String>(), enablingReports.disabledDependentIds)
+
+        val disablingTrading = AppModuleRegistry.changeSelection(
+            AppModuleRegistry.ids,
+            "trading",
+            enabled = false,
+        )
+        assertEquals(setOf("journal", "reports"), disablingTrading.disabledDependentIds)
+        assertEquals(
+            setOf("planner", "sleep", "habits", "fitness", "study", "personal"),
+            disablingTrading.enabledModules,
+        )
+        assertEquals(emptySet<String>(), disablingTrading.enabledPrerequisiteIds)
+    }
+
+    @Test
     fun storedSelectionsDropUnknownIdsAndRestoreKnownPrerequisites() {
         assertEquals(
             setOf("sleep", "trading", "journal"),
