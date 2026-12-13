@@ -889,6 +889,7 @@ abstract class TraderDatabase : RoomDatabase() {
             }
         }
 
+        // User-entered metadata stays nullable; legacy trades remain unassigned and no contract values are inferred.
         val MIGRATION_13_14 = object : Migration(13, 14) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL("CREATE TABLE trading_accounts (id TEXT NOT NULL, alias TEXT NOT NULL, currencyCode TEXT, balance REAL, equity REAL, source TEXT NOT NULL, confirmedAtEpochMillis INTEGER, isArchived INTEGER NOT NULL, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
