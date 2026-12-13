@@ -117,8 +117,8 @@ def main() -> int:
 
     # Product claims must match the merged Native implementation and remain bilingual.
     required_en = [
-        "Room schema v13",
-        "backup codec v10",
+        "Room schema v14",
+        "backup codec v11",
         "unique full-volume DEAL",
         "source-backed ticket",
         "visible audit",
@@ -128,12 +128,12 @@ def main() -> int:
         "Review inbox",
         "TRADE-EDIT",
         "M3-M4",
-        "Blocked; the new domain",
+        "Slice A integrated; Room/backup Slice B is in progress",
     ]
     for phrase in required_en:
         if phrase.lower() not in en.lower():
             error(f"README.md is missing current implementation detail: {phrase}")
-    required_fa = ["Room schema v13", "backup codec v10", "DEAL خروج کامل", "ticket منبع‌دار", "audit", "Undo", "صف Review", "TRADE-EDIT", "M3-M4", "مسدود؛ sliceهای domain"]
+    required_fa = ["Room schema v14", "backup codec v11", "DEAL خروج کامل", "ticket منبع‌دار", "audit", "Undo", "صف Review", "TRADE-EDIT", "M3-M4", "Slice A ادغام شده؛ Slice B ذخیره‌سازی/backup در حال اجرا"]
     for phrase in required_fa:
         if phrase.lower() not in fa.lower():
             error(f"README.fa.md is missing current implementation detail: {phrase}")
