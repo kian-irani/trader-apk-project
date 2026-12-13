@@ -48,6 +48,14 @@ object AppModuleRegistry {
         require(id in byId) { "Unknown module: $id" }
     }
 
+    /**
+     * Repairs persisted selections from older or partially upgraded app versions.
+     * Unknown IDs are ignored, while dependencies of every recognized module are restored.
+     */
+    fun normalizeStored(requested: Set<String>): Set<String> =
+        resolveEnabled(requested.filterTo(linkedSetOf(), ids::contains)
+
+)
     fun resolveEnabled(requested: Set<String>): Set<String> {
         require(requested.all(ids::contains)) { "Enabled modules contain unknown IDs" }
         val resolved = linkedSetOf<String>()
