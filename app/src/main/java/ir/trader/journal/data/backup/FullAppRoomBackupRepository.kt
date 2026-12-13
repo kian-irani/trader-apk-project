@@ -19,6 +19,8 @@ import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.repository.TradeAttachmentStorage
 import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.TradingPeriodGoalEntity
+import ir.trader.journal.data.local.TradingAccountEntity
+import ir.trader.journal.data.local.TradingInstrumentEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
@@ -27,7 +29,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 /**
- * Complete in-memory logical snapshot of the 19 portable Room tables.
+ * Complete in-memory logical snapshot of the 21 portable Room tables.
  * Trade photo metadata and files are device-local and deliberately excluded from this snapshot.
  */
 data class FullAppRoomSnapshot(
@@ -51,6 +53,8 @@ data class FullAppRoomSnapshot(
     val tradeSetups: List<TradeSetupEntity> = emptyList(),
     val tradingPeriodGoals: List<TradingPeriodGoalEntity> = emptyList(),
     val mt5TradeIdentities: List<Mt5TradeIdentityEntity> = emptyList(),
+    val tradingAccounts: List<TradingAccountEntity> = emptyList(),
+    val tradingInstruments: List<TradingInstrumentEntity> = emptyList(),
 )
 
 class FullAppRoomBackupRepository(
@@ -83,6 +87,8 @@ class FullAppRoomBackupRepository(
                 tradeSetups = database.tradeSetupDao().observeAll().first(),
                 tradingPeriodGoals = database.tradingPeriodGoalDao().observeAll().first(),
                 mt5TradeIdentities = database.mt5TradeIdentityDao().getAll(),
+                tradingAccounts = database.tradingMetadataDao().observeAccounts(includeArchived = true).first(),
+                tradingInstruments = database.tradingMetadataDao().observeAllInstruments().first(),
             ).also(::validateSnapshot)
         }
 
@@ -101,12 +107,15 @@ class FullAppRoomBackupRepository(
             val templates = database.plannerTemplateDao()
             val tradeSetups = database.tradeSetupDao()
             val tradingGoals = database.tradingPeriodGoalDao()
+            val tradingMetadata = database.tradingMetadataDao()
 
             // Delete children before parents to preserve foreign-key constraints.
             inbox.clearAll()
             templates.clearAll()
             tradeSetups.clearAll()
             tradingGoals.clearAll()
+            tradingMetadata.clearInstruments()
+            tradingMetadata.clearAccounts()
             mt5Identities.clearAll()
             database.financeTransactionDao().clearAll()
             database.calendarEventDao().clearAll()
@@ -129,7 +138,9 @@ class FullAppRoomBackupRepository(
             snapshot.sleepRecords.forEach { database.sleepRecordDao().upsert(it) }
             snapshot.habits.forEach { habits.upsertHabit(it) }
             snapshot.habitLogs.forEach { habits.upsertLog(it) }
+            snapshot.tradingAccounts.forEach { tradingMetadata.upsertAccount(it) }
             snapshot.tradeRecords.forEach { database.tradeRecordDao().upsert(it) }
+            snapshot.tradingInstruments.forEach { tradingMetadata.upsertInstrument(it) }
             mt5Identities.insertAll(snapshot.mt5TradeIdentities)
             snapshot.workoutPlans.forEach { workout.upsertPlan(it) }
             snapshot.workoutSessions.forEach { workout.upsertSession(it) }
@@ -195,6 +206,14 @@ class FullAppRoomBackupRepository(
         unique("finance transactions", snapshot.financeTransactions.map { it.id })
         unique("MT5 inbox events", snapshot.mt5InboxEvents.map { it.id })
         unique("MT5 trade identities", snapshot.mt5TradeIdentities.map { it.id })
+        unique("trading accounts", snapshot.tradingAccounts.map { it.id })
+        unique("trading instruments", snapshot.tradingInstruments.map { it.id })
+        require(snapshot.tradingAccounts.map { it.alias.lowercase(java.util.Locale.ROOT) }.distinct().size == snapshot.tradingAccounts.size) {
+            "Duplicate trading account labels"
+        }
+        require(snapshot.tradingInstruments.map { it.accountId to it.symbol }.distinct().size == snapshot.tradingInstruments.size) {
+            "Duplicate account-scoped instrument metadata"
+        }
 
         require(snapshot.dailyTaskStatuses.map { it.taskId to it.dateEpochDay }.distinct().size == snapshot.dailyTaskStatuses.size) {
             "Duplicate daily task status keys"
@@ -215,6 +234,13 @@ class FullAppRoomBackupRepository(
                 identity.ticketValue.matches(Regex("[0-9]{1,32}")) &&
                 identity.createdAtEpochMillis > 0L
         }) { "Invalid MT5 trade identity in backup" }
+        val tradingAccountIds = snapshot.tradingAccounts.map { it.id }.toSet()
+        require(snapshot.tradingInstruments.all { it.accountId in tradingAccountIds }) {
+            "Trading instrument metadata references a missing account"
+        }
+        require(snapshot.tradeRecords.all { it.accountId == null || it.accountId in tradingAccountIds }) {
+            "Trade record references a missing account profile"
+        }
         val tradeIds = snapshot.tradeRecords.map { it.id }.toSet()
         require(snapshot.mt5TradeIdentities.all { it.tradeId in tradeIds }) {
             "MT5 trade identity references a missing trade"
