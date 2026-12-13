@@ -8,10 +8,10 @@ CI: PR #412 Trade Edit B1 passed Android Debug + Room schema on exact head a5ed8
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
 | TRADE-EDIT A/B1 | Implemented | Domain Slice A + Room v14 / backup v11; migration and history tests merged. |
-| TRADE-EDIT B2/C | Ready | Transactional repository, MT5 baseline preservation, Compose fa/en editor/history/manual mark. |
+| TRADE-EDIT B2/C | Partial | Transactional repository, MT5 baseline preservation, Compose fa/en editor/history/manual mark. |
 | NATIVE-10 / MT5 | Partial | Parser/inbox/exact matching/audit/Undo integrated; real notification lifecycle QA remains. |
 | UX-00…UX-07 | Partial | Shared UI foundation exists; resource migration, adaptive layouts, motion, accessibility and Today/Trading visual redesign remain. |
-| O4 | Ready | No window size classes, adaptive rail or foldable layouts yet. |
+| O4 | Partial | No window size classes, adaptive rail or foldable layouts yet. |
 | NATIVE-13.1 | Partial | Shared semantics regressions exist; coverage and device TalkBack remain. |
 | NATIVE-15 / RC | Blocked | Requires completed MT5 + UI/UX, full CI, owner device QA and production signing. |
 | REPO-SHOWCASE | Implemented | Bilingual README/artwork flow and deterministic daily-planner diagram merged. |
