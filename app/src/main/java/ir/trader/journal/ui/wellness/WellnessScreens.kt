@@ -191,6 +191,11 @@ private fun WorkoutSection(
     onSaveSet: (ExerciseSet) -> Unit,
     onDeleteSet: (String) -> Unit,
 ) {
+    val freeWorkoutTitle = stringResource(R.string.workout_free_title)
+    val workoutPlanNameRequired = stringResource(R.string.workout_plan_name_required)
+    val workoutDaysRequired = stringResource(R.string.workout_days_required)
+    val invalidWorkoutSet = stringResource(R.string.workout_set_invalid)
+
     var pendingDelete by remember { mutableStateOf<Pair<String, String>?>(null) }
     var showPlanEditor by remember { mutableStateOf(false) }
     var editingPlan by remember { mutableStateOf<WorkoutPlan?>(null) }
@@ -240,7 +245,7 @@ private fun WorkoutSection(
                 onSaveSession(
                     WorkoutSession(
                         planId = activePlan?.id,
-                        title = activePlan?.title ?: stringResource(R.string.workout_free_title),
+                        title = activePlan?.title ?: freeWorkoutTitle,
                         startedAtEpochMillis = now,
                         createdAtEpochMillis = now,
                     ),
@@ -349,8 +354,8 @@ private fun WorkoutSection(
             },
             confirmButton = {
                 Button(onClick = {
-                    if (planTitle.isBlank()) editorError = stringResource(R.string.workout_plan_name_required)
-                    else if (daysMask == 0) editorError = stringResource(R.string.workout_days_required)
+                    if (planTitle.isBlank()) editorError = workoutPlanNameRequired
+                    else if (daysMask == 0) editorError = workoutDaysRequired
                     else {
                         val now = System.currentTimeMillis()
                         val existing = editingPlan
@@ -392,7 +397,7 @@ private fun WorkoutSection(
                     val reps = repetitions.toIntOrNull()
                     val kg = weight.toDoubleOrNull()
                     if (exerciseName.isBlank() || reps == null || reps < 1 || (weight.isNotBlank() && (kg == null || !kg.isFinite() || kg < 0.0))) {
-                        editorError = stringResource(R.string.workout_set_invalid)
+                        editorError = invalidWorkoutSet
                     } else {
                         onSaveSet(
                             ExerciseSet(
@@ -424,6 +429,8 @@ private fun HydrationSection(
     onSave: (HydrationEntry) -> Unit,
     onDelete: (String) -> Unit,
 ) {
+    val invalidHydrationAmount = stringResource(R.string.hydration_amount_invalid)
+
     var amount by remember { mutableStateOf("250") }
     var error by remember { mutableStateOf<String?>(null) }
     var editingEntry by remember { mutableStateOf<HydrationEntry?>(null) }
@@ -450,7 +457,7 @@ private fun HydrationSection(
         onClick = {
             val millilitres = amount.toIntOrNull()
             if (millilitres == null || millilitres !in 1..10_000) {
-                error = stringResource(R.string.hydration_amount_invalid)
+                error = invalidHydrationAmount
             } else {
                 onSave(HydrationEntry(consumedAtEpochMillis = System.currentTimeMillis(), amountMl = millilitres))
                 error = null
@@ -508,6 +515,8 @@ private fun NutritionSection(
     onSave: (NutritionEntry) -> Unit,
     onDelete: (String) -> Unit,
 ) {
+    val invalidNutrition = stringResource(R.string.nutrition_invalid)
+
     var showEditor by remember { mutableStateOf(false) }
     var editingEntry by remember { mutableStateOf<NutritionEntry?>(null) }
     var pendingDelete by remember { mutableStateOf<NutritionEntry?>(null) }
@@ -579,7 +588,7 @@ private fun NutritionSection(
                     val invalid = listOf(calories to c, protein to p, carbs to cb, fat to f)
                         .any { (raw, parsed) -> raw.isNotBlank() && (parsed == null || !parsed.isFinite() || parsed < 0.0) }
                     if (description.isBlank() || invalid) {
-                        error = stringResource(R.string.nutrition_invalid)
+                        error = invalidNutrition
                     } else {
                         val existing = editingEntry
                         val updated = if (existing == null) {
@@ -629,6 +638,8 @@ private fun FocusSection(
     onSave: (FocusSession) -> Unit,
     onDelete: (String) -> Unit,
 ) {
+    val focusSubjectRequired = stringResource(R.string.focus_subject_required)
+
     var pendingDeleteId by remember { mutableStateOf<String?>(null) }
     var showEditor by remember { mutableStateOf(false) }
     var subject by remember { mutableStateOf("") }
@@ -702,7 +713,7 @@ private fun FocusSection(
             confirmButton = {
                 Button(onClick = {
                     if (subject.isBlank()) {
-                        error = stringResource(R.string.focus_subject_required)
+                        error = focusSubjectRequired
                     } else {
                         onSave(FocusSession(subject = subject.trim(), goal = goal.trim().ifBlank { null }, startedAtEpochMillis = System.currentTimeMillis()))
                         subject = ""
