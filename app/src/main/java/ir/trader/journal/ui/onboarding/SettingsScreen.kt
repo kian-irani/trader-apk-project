@@ -102,11 +102,11 @@ fun SettingsScreen(
         enabledModules = updated
         moduleChangeNotice = when {
             added.isNotEmpty() -> moduleEnabledNoticeTemplate
-                .replace("%1$s", localizedModuleTitles[moduleId].orEmpty())
-                .replace("%2$s", added.joinToString(moduleListSeparator) { localizedModuleTitles[it].orEmpty() })
+                .replace("%1\$s", localizedModuleTitles[moduleId].orEmpty())
+                .replace("%2\$s", added.joinToString(moduleListSeparator) { localizedModuleTitles[it].orEmpty() })
             removed.isNotEmpty() -> moduleDisabledNoticeTemplate
-                .replace("%1$s", localizedModuleTitles[moduleId].orEmpty())
-                .replace("%2$s", removed.joinToString(moduleListSeparator) { localizedModuleTitles[it].orEmpty() })
+                .replace("%1\$s", localizedModuleTitles[moduleId].orEmpty())
+                .replace("%2\$s", removed.joinToString(moduleListSeparator) { localizedModuleTitles[it].orEmpty() })
             else -> null
         }
     }
