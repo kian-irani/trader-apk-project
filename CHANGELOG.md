@@ -1,3 +1,7 @@
+## Unreleased — Local app-lock foundation
+
+- Add a Keystore-peppered PIN digest, isolated local lock bookkeeping, biometric capability detection and fail-closed lockout/recovery repository tests; full Compose/biometric lifecycle wiring remains open.
+
 ## Unreleased — Repository showcase hardening
 
 - Paired bilingual README heading structures and reported blocked/planned milestones without promoting them to implemented features.

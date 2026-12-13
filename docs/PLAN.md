@@ -36,7 +36,7 @@
 - AppLockPolicy، BiometricPrompt، USE_BIOMETRIC، hash امن PIN و نگهداری state بدون ذخیره داده biometric یا PIN خام پیاده شود.
 - lockout/backoff، timeout، clock rollback، background/resume، biometric unavailable/enrollment changed و recovery تست شوند.
 - Permission Center، rationale و مسیر بازیابی روشن باشد؛ قفل هرگز باعث حذف یا قفل دائمی داده نشود.
-- **وابستگی:** هسته domain موجود. **وضعیت:** Ready.
+- **وابستگی:** هسته domain موجود. **وضعیت:** In Progress — PIN hash با HMAC مبتنی بر Android Keystore/PBKDF2، state محلی DataStore و تست‌های repository/lockout اضافه شده‌اند؛ اتصال BiometricPrompt، قفل lifecycle روی محتوای خصوصی، بازیابی واقعی device-credential و تست‌های Heavy UI باقی است.
 
 ## 6. O2 — Widget، quick capture و Tile
 - Today/Next task snapshot با empty/stale state نمایش داده شود و پس از تغییر داده به‌روز بماند.
