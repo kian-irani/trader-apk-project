@@ -60,4 +60,12 @@ class TraderV2ComponentsTest {
         assertEquals("s1", saved?.setupId)
         assertEquals(setOf("FOMO"), saved?.mistakeTags)
     }
+
+    @Test
+    fun reducedMotionSkipsEntranceAnimationAndStartsFullyVisible() {
+        assertEquals(1f, initialEnterProgress(reducedMotion = true), 0f)
+        assertEquals(0f, initialEnterProgress(reducedMotion = false), 0f)
+        assertFalse(shouldAnimateEnter(reducedMotion = true))
+        assertTrue(shouldAnimateEnter(reducedMotion = false))
+    }
 }
