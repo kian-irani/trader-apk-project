@@ -34,7 +34,7 @@ class KotlinPersianStringScannerTests(unittest.TestCase):
         self.assertEqual([(1, 5)], kotlin_persian_string_lines(source))
 
     def test_does_not_treat_escaped_backslash_as_unicode_escape(self) -> None:
-        source = r'val label = "\u0645\u0631\u062D\u0628\u0627"'
+        source = r'val label = "\\u0645"'
         self.assertEqual([], kotlin_persian_string_lines(source))
 
     def test_reports_the_opening_line_of_multiline_raw_string(self) -> None:
