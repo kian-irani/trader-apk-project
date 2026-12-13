@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Density
 import ir.trader.journal.domain.model.AppSettings
+import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.defaultPlannerTemplates
 import java.time.LocalDate
 import ir.trader.journal.ui.theme.TraderJournalTheme
@@ -525,8 +526,11 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithTag("settings_module_category_trading")
             .performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithTag("settings_module_planner").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("settings_module_trading").performScrollTo().assertIsDisplayed()
+        AppModuleRegistry.modules.forEach { module ->
+            composeRule.onNodeWithTag("settings_module_${module.id}")
+                .performScrollTo()
+                .assertIsDisplayed()
+        }
     }
 
     @Test
@@ -545,6 +549,9 @@ class OnboardingSettingsScreenTest {
         }
 
         composeRule.onNodeWithTag("settings_module_journal").performScrollTo().performClick()
+        composeRule.onNodeWithText(
+            "برای فعال‌کردن ژورنال معاملات، پیش‌نیازهای آن نیز فعال شدند: ترید",
+        ).assertIsDisplayed()
         composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
         composeRule.runOnIdle {
             assertEquals(setOf("planner", "trading", "journal"), saved?.enabledModules)
@@ -593,6 +600,9 @@ class OnboardingSettingsScreenTest {
         }
 
         composeRule.onNodeWithTag("settings_module_trading").performScrollTo().performClick()
+        composeRule.onNodeWithText(
+            "با غیرفعال‌کردن ترید، بخش‌های وابسته پنهان شدند: ژورنال معاملات، گزارش‌ها و تحلیل. داده‌های ذخیره‌شده حذف نشدند.",
+        ).assertIsDisplayed()
         composeRule.onNodeWithTag("settings_module_dependency_notice").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("داده‌های ثبت‌شده حذف نمی‌شوند", substring = true).performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
@@ -755,6 +765,9 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithTag("onboarding_module_choices").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("گزارش‌ها و تحلیل").assertExists()
         composeRule.onNodeWithTag("trader_choice_reports").performScrollTo().performClick()
+        composeRule.onNodeWithText(
+            "برای فعال‌کردن گزارش‌ها و تحلیل، پیش‌نیازهای آن نیز فعال شدند: برنامه‌ریزی روزانه، ترید",
+        ).assertIsDisplayed()
         composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_save").performScrollTo().performClick()
 
@@ -847,7 +860,9 @@ class OnboardingSettingsScreenTest {
 
         composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_module_choices").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("trader_choice_reports").assertExists()
+        AppModuleRegistry.modules.forEach { module ->
+            composeRule.onNodeWithTag("trader_choice_${module.id}").assertExists()
+        }
     }
 
     @Test

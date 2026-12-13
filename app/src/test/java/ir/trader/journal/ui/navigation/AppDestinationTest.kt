@@ -46,6 +46,40 @@ class AppDestinationTest {
     }
 
     @Test
+    fun everyModuleEnablesOnlyItsSupportedDestinationsAndRequiredPrerequisites() {
+        val alwaysAvailable = setOf(
+            AppDestination.ONBOARDING,
+            AppDestination.WELCOME_TOUR,
+            AppDestination.TODAY,
+            AppDestination.SETTINGS,
+            AppDestination.BACKUP,
+        )
+        val destinationsByModule = mapOf(
+            "planner" to setOf(AppDestination.PLANNER, AppDestination.CHECKLIST, AppDestination.LIFE),
+            "sleep" to setOf(AppDestination.LIFE),
+            "habits" to setOf(AppDestination.LIFE),
+            "fitness" to setOf(AppDestination.FITNESS),
+            "study" to setOf(AppDestination.FITNESS),
+            "personal" to setOf(AppDestination.PERSONAL),
+            "trading" to setOf(AppDestination.TRADING),
+            "journal" to setOf(AppDestination.TRADING),
+            "reports" to setOf(
+                AppDestination.PLANNER,
+                AppDestination.CHECKLIST,
+                AppDestination.LIFE,
+                AppDestination.TRADING,
+                AppDestination.REPORTS,
+            ),
+        )
+
+        destinationsByModule.forEach { (moduleId, expectedDestinations) ->
+            val enabled = AppModuleRegistry.resolveEnabled(setOf(moduleId))
+            val actual = AppDestination.entries.filterTo(linkedSetOf()) { it.isAvailable(enabled) }
+            assertEquals("$moduleId destination availability", alwaysAvailable + expectedDestinations, actual)
+        }
+    }
+
+    @Test
     fun welcomeTourRouteResolvesAndIsAlwaysAvailable() {
         assertEquals(AppDestination.WELCOME_TOUR, AppDestination.fromRoute("welcome-tour"))
         assertTrue(AppDestination.WELCOME_TOUR.isAvailable(emptySet()))

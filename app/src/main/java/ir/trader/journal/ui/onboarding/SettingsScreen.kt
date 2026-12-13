@@ -91,22 +91,25 @@ fun SettingsScreen(
     val moduleDisabledNoticeTemplate = stringResource(R.string.v2_settings_module_disabled_notice)
     val context = LocalContext.current
     fun setModuleEnabled(moduleId: String, checked: Boolean) {
-        val before = enabledModules
-        val updated = if (checked) {
-            AppModuleRegistry.enable(before, moduleId)
-        } else {
-            AppModuleRegistry.disable(before, moduleId)
-        }
-        val added = updated - before
-        val removed = before - updated
-        enabledModules = updated
+        val change = AppModuleRegistry.changeSelection(enabledModules, moduleId, checked)
+        enabledModules = change.enabledModules
         moduleChangeNotice = when {
-            added.isNotEmpty() -> moduleEnabledNoticeTemplate
+            change.enabledPrerequisiteIds.isNotEmpty() -> moduleEnabledNoticeTemplate
                 .replace("%1\$s", localizedModuleTitles[moduleId].orEmpty())
-                .replace("%2\$s", added.joinToString(moduleListSeparator) { localizedModuleTitles[it].orEmpty() })
-            removed.isNotEmpty() -> moduleDisabledNoticeTemplate
+                .replace(
+                    "%2\$s",
+                    change.enabledPrerequisiteIds.joinToString(moduleListSeparator) {
+                        localizedModuleTitles[it].orEmpty()
+                    },
+                )
+            change.disabledDependentIds.isNotEmpty() -> moduleDisabledNoticeTemplate
                 .replace("%1\$s", localizedModuleTitles[moduleId].orEmpty())
-                .replace("%2\$s", removed.joinToString(moduleListSeparator) { localizedModuleTitles[it].orEmpty() })
+                .replace(
+                    "%2\$s",
+                    change.disabledDependentIds.joinToString(moduleListSeparator) {
+                        localizedModuleTitles[it].orEmpty()
+                    },
+                )
             else -> null
         }
     }

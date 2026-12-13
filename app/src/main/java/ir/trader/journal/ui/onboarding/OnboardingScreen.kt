@@ -89,8 +89,8 @@ fun OnboardingScreen(
     val symbolInvalidMessage = stringResource(R.string.v2_onboarding_error_symbol)
     val templateSelectionError = stringResource(R.string.v2_onboarding_error_template)
     val modulesHint = stringResource(R.string.v2_onboarding_modules_hint)
-    val modulesEnabledNotice = stringResource(R.string.v2_onboarding_modules_enabled_notice)
-    val modulesDisabledNotice = stringResource(R.string.v2_onboarding_modules_disabled_notice)
+    val moduleEnabledNoticeTemplate = stringResource(R.string.v2_settings_module_enabled_notice)
+    val moduleDisabledNoticeTemplate = stringResource(R.string.v2_settings_module_disabled_notice)
     val noModulesSelected = stringResource(R.string.v2_onboarding_modules_none)
     val moduleListSeparator = stringResource(R.string.v2_module_list_separator)
     val moduleTitles = mapOf(
@@ -105,15 +105,25 @@ fun OnboardingScreen(
         "reports" to stringResource(R.string.v2_module_title_reports),
     )
     fun setModuleEnabled(moduleId: String, checked: Boolean) {
-        val before = enabledModules
-        val updated = if (checked) AppModuleRegistry.enable(before, moduleId)
-        else AppModuleRegistry.disable(before, moduleId)
-        val added = updated - before
-        val removed = before - updated
-        enabledModules = updated
+        val change = AppModuleRegistry.changeSelection(enabledModules, moduleId, checked)
+        enabledModules = change.enabledModules
         moduleChangeNotice = when {
-            added.isNotEmpty() -> modulesEnabledNotice
-            removed.isNotEmpty() -> modulesDisabledNotice
+            change.enabledPrerequisiteIds.isNotEmpty() -> moduleEnabledNoticeTemplate
+                .replace("%1\$s", moduleTitles[moduleId].orEmpty())
+                .replace(
+                    "%2\$s",
+                    change.enabledPrerequisiteIds.joinToString(moduleListSeparator) {
+                        moduleTitles[it].orEmpty()
+                    },
+                )
+            change.disabledDependentIds.isNotEmpty() -> moduleDisabledNoticeTemplate
+                .replace("%1\$s", moduleTitles[moduleId].orEmpty())
+                .replace(
+                    "%2\$s",
+                    change.disabledDependentIds.joinToString(moduleListSeparator) {
+                        moduleTitles[it].orEmpty()
+                    },
+                )
             else -> null
         }
     }

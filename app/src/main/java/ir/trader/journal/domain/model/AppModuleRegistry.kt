@@ -13,6 +13,12 @@ data class AppModule(
 
 enum class ModuleCategory { LIFE, WELLNESS, PRODUCTIVITY, TRADING, INSIGHTS }
 
+data class AppModuleSelectionChange(
+    val enabledModules: Set<String>,
+    val enabledPrerequisiteIds: Set<String>,
+    val disabledDependentIds: Set<String>,
+)
+
 /**
  * Single source of truth for module IDs and dependency semantics.
  *
@@ -48,6 +54,12 @@ object AppModuleRegistry {
         require(id in byId) { "Unknown module: $id" }
     }
 
+    /**
+     * Repairs persisted selections from older or partially upgraded app versions.
+     * Unknown IDs are ignored, while dependencies of every recognized module are restored.
+     */
+    fun normalizeStored(requested: Set<String>): Set<String> =
+        resolveEnabled(requested.filterTo(linkedSetOf(), ids::contains))
     fun resolveEnabled(requested: Set<String>): Set<String> {
         require(requested.all(ids::contains)) { "Enabled modules contain unknown IDs" }
         val resolved = linkedSetOf<String>()
@@ -79,6 +91,21 @@ object AppModuleRegistry {
             }
         } while (changed)
         return enabled - removed
+    }
+
+    fun changeSelection(
+        current: Set<String>,
+        moduleId: String,
+        enabled: Boolean,
+    ): AppModuleSelectionChange {
+        requireKnown(moduleId)
+        val before = resolveEnabled(current)
+        val updated = if (enabled) enable(before, moduleId) else disable(before, moduleId)
+        return AppModuleSelectionChange(
+            enabledModules = updated,
+            enabledPrerequisiteIds = (updated - before - moduleId).sorted().toCollection(linkedSetOf()),
+            disabledDependentIds = (before - updated - moduleId).sorted().toCollection(linkedSetOf()),
+        )
     }
 
     private fun assertAcyclic(id: String, visiting: MutableSet<String>, visited: MutableSet<String>) {
