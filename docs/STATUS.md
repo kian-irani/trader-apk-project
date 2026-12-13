@@ -1,8 +1,8 @@
 # وضعیت جاری پروژه
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
-Main: d68dc76cabc8220714dcf89e6baaf6823134e3b4; Room schema v14 · full-app backup codec v11.
-CI: PRs #412, #415 and #417 passed Android Debug + Room schema on their exact head SHAs; #417 merged as d68dc76c.
+Main: 39e688891cee457b34a6d375902ec4d4653569a0; Room schema v14 · full-app backup codec v11.
+CI: PRs #412, #415, #417 and #418 passed Android Debug + Room schema on exact heads; #418 merged as 39e68889; #420 ready for exact-head CI validation.
 
 ## Milestone states
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
@@ -19,13 +19,13 @@ CI: PRs #412, #415 and #417 passed Android Debug + Room schema on their exact he
 ## Verified changes on main
 - Navigation uses Material vector ImageVector icons instead of text glyphs; PR #415 exact-head Android Debug + Room schema succeeded.
 - Trade Edit B1: Room 13→14, schema v14, backup codec v11; PR #412 exact-head Android Debug + Room schema succeeded.
-- Navigation uses vector icons and paired English/Persian resources; settings.localeTag configures Android resources and RTL/LTR together; incremental scanner/tests are wired into native quality validation.
+- Navigation and Wellness use vector icons/resources as applicable and paired English/Persian strings; settings.localeTag configures Android resources and RTL/LTR together; incremental scanner/tests are wired into native quality validation.
 - docs/SCREENSHOTS.md confirms only two genuine Compose Roborazzi renders; these are not emulator or physical-device captures.
 
 ## Open work / blockers
-- UI-I18N: Navigation is merged; Wellness source now uses paired English/Persian resources with an English UI regression test and scanner scope expansion in the current PR. Life/Dashboard/other screens and full-tree zero-literal gate remain open.
+- UI-I18N: Navigation and Wellness are merged; Life source now uses paired English/Persian resources with an English UI regression and scanner scope expansion in the current PR. Dashboard/other screens and full-tree zero-literal gate remain open.
 - O4, motion and accessibility: existing reduced-motion helper and shared semantics cover only part of UI; tablet/foldable and full TalkBack coverage are not implemented.
-- UI files remain large: WellnessScreens.kt ~730 lines after resource references, LifeScreens.kt ~570 lines; screen extraction/refactor remains open.
+- UI files remain large: WellnessScreens.kt ~730 lines after resource references, LifeScreens.kt ~610 lines after extraction of 67 strings; screen extraction/refactor remains open.
 - Screenshot PNG/preview provenance still needs a file-by-file audit; do not call mockups device captures.
 - MT5/Trade Edit B2/C and physical notification lifecycle remain open; old PR #404 targets a stale Room baseline and needs a fresh branch if resumed.
 
@@ -34,6 +34,6 @@ CI: PRs #412, #415 and #417 passed Android Debug + Room schema on their exact he
 - Release-only settings, signing keystore/credentials and store publishing; never claim release readiness before these owner actions.
 
 ## Next
-1. Finish Wellness localization exact-head CI and merge; migrate Life screens next.
-2. Expand scanner to Dashboard/Personal/Reports/Settings/Planner/Trading one tested feature at a time.
+1. Finish Life localization exact-head CI and merge; migrate Today/Dashboard next.
+2. Expand scanner to Personal/Reports/Settings/Planner/Trading one tested feature at a time.
 3. Implement O4, motion/accessibility, screen refactors and Today/Trading redesign; then Trade Edit B2/C and MT5 acceptance.
