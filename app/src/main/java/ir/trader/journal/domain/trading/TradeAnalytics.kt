@@ -157,10 +157,11 @@ object TradeAnalytics {
         )
     }
 
-    private fun accountCurrencyKey(trade: TradeRecord): Pair<String?, String?> =
-        (trade.accountId?.takeIf(String::isNotBlank)?.let { "id:$it" }
-            ?: trade.accountAlias?.trim()?.replace(Regex("\\s+"), " ")?.lowercase(Locale.ROOT))
-            to trade.profitCurrencyCode
+    private fun accountCurrencyKey(trade: TradeRecord): Pair<String?, String?> {
+        val accountKey = trade.accountId?.takeIf(String::isNotBlank)?.let { "id:$it" }
+            ?: trade.accountAlias?.trim()?.replace(Regex("\\\\s+"), " ")?.lowercase(Locale.ROOT)
+        return accountKey to trade.profitCurrencyCode
+    }
 
     /**
      * Longest sequence of strictly negative, scored P/L outcomes in close-time order.
