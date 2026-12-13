@@ -254,7 +254,7 @@ class FullAppBackupRepositoryTest {
                 reminders = reminders.exportBackupSnapshot(),
             )
             val futureJson = FullAppBackupCodec.encode(currentPayload)
-                .replace("\"schemaVersion\":7", "\"schemaVersion\":99")
+                .replace("\"schemaVersion\":8", "\"schemaVersion\":99")
             val futureVersion = BackupEncryption.encrypt(futureJson, PASSPHRASE)
 
             assertTrue(runCatching {
@@ -287,11 +287,13 @@ class FullAppBackupRepositoryTest {
                 room = FullAppRoomBackupRepository(database).exportSnapshot(exportedAtEpochMillis = 2_000L),
                 reminders = reminders.exportBackupSnapshot(),
             )
-            val legacyJson = FullAppBackupCodec.encode(sourcePayload)
-                .replace("\"schemaVersion\":7", "\"schemaVersion\":4")
-                .replace(",\"plannerTemplates\":[]", "")
-                .replace(",\"generatedContentFingerprint\":\"legacy-fingerprint\"", "")
-                .replace(",\"snoozedUntilEpochMillis\":42000", "")
+            val legacyJson = stripTradeEditData(
+                FullAppBackupCodec.encode(sourcePayload)
+                    .replace("\"schemaVersion\":8", "\"schemaVersion\":4")
+                    .replace(",\"plannerTemplates\":[]", "")
+                    .replace(",\"generatedContentFingerprint\":\"legacy-fingerprint\"", "")
+                    .replace(",\"snoozedUntilEpochMillis\":42000", ""),
+            )
             val encryptedLegacyBackup = BackupEncryption.encrypt(legacyJson, PASSPHRASE)
 
             val currentTrade = sampleTrade().copy(id = "current-only", symbol = "EURUSD")
@@ -367,6 +369,22 @@ class FullAppBackupRepositoryTest {
             database.close()
             directory.deleteRecursively()
         }
+    }
+
+    private fun stripTradeEditData(json: String): String {
+        val root = org.json.JSONObject(json)
+        val room = root.getJSONObject("room")
+        room.remove("tradeEditHistory")
+        val trades = room.getJSONArray("tradeRecords")
+        for (index in 0 until trades.length()) {
+            val trade = trades.getJSONObject(index)
+            trade.remove("initialEntryPrice")
+            trade.remove("initialDirection")
+            trade.remove("initialStopLoss")
+            trade.remove("manualCurrentPrice")
+            trade.remove("manualCurrentPriceUpdatedAtEpochMillis")
+        }
+        return root.toString()
     }
 
     private suspend fun repositoryRoomSnapshot(database: TraderDatabase) =
