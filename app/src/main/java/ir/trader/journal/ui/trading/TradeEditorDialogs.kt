@@ -76,6 +76,7 @@ internal fun TradeEditorDialog(
     val scope = rememberCoroutineScope()
     val savingMessage = stringResource(R.string.v2_trade_saving)
     val saveFailureMessage = stringResource(R.string.v2_trade_save_failed)
+    val manualMarkInvalidMessage = stringResource(R.string.v2_trade_manual_mark_invalid)
     val buyStopLossError = stringResource(R.string.trade_validation_buy_stop_loss)
     val buyTakeProfitError = stringResource(R.string.trade_validation_buy_take_profit)
     val sellStopLossError = stringResource(R.string.trade_validation_sell_stop_loss)
@@ -255,7 +256,7 @@ internal fun TradeEditorDialog(
                     require(exit.isBlank() || (ex != null && ex.isFinite() && ex > 0.0)) { "قیمت خروج معتبر نیست." }
                     require(volume.isBlank() || (vol != null && vol.isFinite() && vol > 0.0)) { "حجم معتبر نیست." }
                     require(pnl.isBlank() || (result != null && result.isFinite() && ex != null)) { "برای ثبت سود/زیان، قیمت خروج را هم وارد کنید." }
-                    require(manualMark.isBlank() || (mark != null && mark.isFinite() && mark > 0.0)) { stringResource(R.string.v2_trade_manual_mark_invalid) }
+                    require(manualMark.isBlank() || (mark != null && mark.isFinite() && mark > 0.0)) { manualMarkInvalidMessage }
                     val normalizedAlias = accountAlias.trim().replace(Regex("\\s+"), " ").takeIf(String::isNotBlank)
                     val normalizedCurrency = profitCurrencyCode.trim().uppercase(Locale.ROOT).takeIf(String::isNotBlank)
                     require(normalizedAlias == null || normalizedAlias.length <= 64) { "نام حساب بیش از حد طولانی است." }
@@ -321,7 +322,7 @@ internal fun TradeEditorDialog(
                     }
                 }
             }, enabled = !isSaving, modifier = Modifier.testTag("trade_save")) {
-                Text(stringResource(if (isSaving) R.string.v2_trade_saving else R.string.save))
+                Text(stringResource(if (isSaving) R.string.v2_trade_saving else R.string.v2_trade_save))
             }
         },
         dismissButton = { TextButton(onClick = onDismiss, enabled = !isSaving) { Text(stringResource(R.string.cancel)) } },
