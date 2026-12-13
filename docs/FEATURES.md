@@ -48,7 +48,7 @@
 | Manual trade journal | Integrated; UX QA open | CRUD محلی و فیلدهای معامله |
 | Trade photo attachments | Integrated; device QA open | Android Photo Picker؛ ذخیره JPEG در app-private storage با حداکثر ۱۶۰۰px و ۲۰ تصویر برای هر معامله؛ metadata و فایل‌ها از full-app backup خارج‌اند؛ حذف و پاک‌سازی orphan تست شده‌اند |
 | Trade checklist | Integrated; QA open | چک‌لیست پایدار |
-| Risk / R metrics | Integrated; metadata-backed sizing domain + UI integration in progress | محاسبات R و اعتبارسنجی جهت SL/TP؛ position sizing فقط با account/instrument metadata کامل و تأییدشده، ارز یکسان و lot constraints مجاز است؛ بدون FX conversion یا حدس قرارداد |
+| Risk / R metrics | Integrated; metadata-backed sizing domain + UI integration in progress | محاسبات R و اعتبارسنجی جهت SL/TP؛ position sizing فقط با account/instrument metadata کامل و تأییدشده، equity و سپس balance، ارز یکسان و lot constraints مجاز است؛ tickValue یعنی ارزش یک تیک برای یک لات استاندارد؛ حجم به پایینِ lot step گرد می‌شود تا ریسک درخواستی افزایش نیابد؛ بدون FX conversion یا حدس قرارداد |
 | Advisory trade rules | Domain core integrated; settings/banner wiring open | daily loss، max trades/day و cooldown فقط با thresholdهای user-defined؛ UNKNOWN در نبود P/L/currency؛ هشدار محلی و غیرمسدودکننده؛ weekly rule هنوز open |
 | Account / P&L currency | Integrated | alias محلی و nullable ISO-4217؛ داده قدیمی نامشخص باقی می‌ماند؛ گروه‌بندی گزارش جداگانه |
 | Trading reports | Integrated; K3 + L3 statistics v2 | expectancy/PF، drawdown مطلق P/L و R، loss streak و R معتبر؛ breakdown نماد/سشن/روز؛ heatmap کامل ۷×۲۴ بر پایه زمان بسته‌شدن و timezone انتخابی، خانه‌های خالی صریح و هشدار نمونه کم برای هر سلول/سشن؛ ارزهای مخلوط تجمیع نمی‌شوند |
