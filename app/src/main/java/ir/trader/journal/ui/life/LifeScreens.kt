@@ -412,32 +412,34 @@ private fun HabitSection(
     var showEditor by remember { mutableStateOf(false) }
     var editingHabit by remember { mutableStateOf<Habit?>(null) }
     var title by remember { mutableStateOf("") }
-    var unit by remember { mutableStateOf("بار") }
+    val defaultHabitUnit = stringResource(R.string.life_default_habit_unit)
+    val habitValidationMessage = stringResource(R.string.life_habit_validation_error)
+    var unit by remember(defaultHabitUnit) { mutableStateOf(defaultHabitUnit) }
     var target by remember { mutableStateOf("1") }
     var validation by remember { mutableStateOf<String?>(null) }
 
-    Text("عادت‌های من", style = MaterialTheme.typography.titleLarge)
-    if (habits.isEmpty()) TraderEmptyState("هنوز عادتی تعریف نشده است.", "برای پیگیری عادت‌ها، اولین مورد را اضافه کنید.", Modifier.testTag("life_habits_empty"))
+    Text(stringResource(R.string.life_habits_title), style = MaterialTheme.typography.titleLarge)
+    if (habits.isEmpty()) TraderEmptyState(stringResource(R.string.life_habits_empty_title), stringResource(R.string.life_habits_empty_description), Modifier.testTag("life_habits_empty"))
     habits.forEach { habit ->
         val progress = logs.firstOrNull { it.habitId == habit.id }?.value ?: 0.0
         Card {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Text(habit.title, style = MaterialTheme.typography.titleMedium)
-                Text("پیشرفت امروز: ${progress.toString().removeSuffix(".0")} از ${habit.targetValue.toString().removeSuffix(".0")} ${habit.unit}")
+                Text(stringResource(R.string.life_habit_progress, progress.toString().removeSuffix(".0"), habit.targetValue.toString().removeSuffix(".0"), habit.unit))
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     TextButton(onClick = {
                         onSaveLog(HabitLog(habit.id, date.toEpochDay(), (progress + 1.0).coerceAtMost(habit.targetValue)))
-                    }) { Text("ثبت +۱") }
+                    }) { Text(stringResource(R.string.life_habit_add_one)) }
                     TextButton(onClick = {
                         editingHabit = habit
                         title = habit.title
                         unit = habit.unit
                         target = habit.targetValue.toString()
                         showEditor = true
-                    }) { Text("ویرایش") }
+                    }) { Text(stringResource(R.string.common_edit)) }
                     TextButton(onClick = {
                         onSaveHabit(habit.copy(isArchived = !habit.isArchived))
-                    }) { Text(if (habit.isArchived) "فعال‌سازی" else "بایگانی") }
+                    }) { Text(stringResource(if (habit.isArchived) R.string.common_enable else R.string.life_habit_archive)) }
                 }
             }
         }
@@ -445,21 +447,21 @@ private fun HabitSection(
     Button(onClick = {
         editingHabit = null
         title = ""
-        unit = "بار"
+        unit = defaultHabitUnit
         target = "1"
         showEditor = true
     }, modifier = Modifier.fillMaxWidth().testTag("habit_add")) {
-        Text("افزودن عادت")
+        Text(stringResource(R.string.life_habit_add))
     }
     if (showEditor) {
         AlertDialog(
             onDismissRequest = { showEditor = false },
-            title = { Text(if (editingHabit == null) "عادت جدید" else "ویرایش عادت") },
+            title = { Text(stringResource(if (editingHabit == null) R.string.life_habit_new_title else R.string.life_habit_edit_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    OutlinedTextField(title, { title = it; validation = null }, label = { Text("عنوان عادت") }, modifier = Modifier.fillMaxWidth().testTag("habit_title"))
-                    OutlinedTextField(unit, { unit = it }, label = { Text("واحد (مثلاً لیوان، دقیقه، بار)") }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(target, { target = it.filter { c -> c.isDigit() || c == '.' }.take(8); validation = null }, label = { Text("هدف روزانه") }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(title, { title = it; validation = null }, label = { Text(stringResource(R.string.life_habit_title_label)) }, modifier = Modifier.fillMaxWidth().testTag("habit_title"))
+                    OutlinedTextField(unit, { unit = it }, label = { Text(stringResource(R.string.life_habit_unit_label)) }, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(target, { target = it.filter { c -> c.isDigit() || c == '.' }.take(8); validation = null }, label = { Text(stringResource(R.string.life_habit_target_label)) }, modifier = Modifier.fillMaxWidth())
                     validation?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 }
             },
@@ -467,7 +469,7 @@ private fun HabitSection(
                 Button(onClick = {
                     val amount = target.toDoubleOrNull()
                     if (title.isBlank() || unit.isBlank() || amount == null || !amount.isFinite() || amount <= 0.0) {
-                        validation = "عنوان، واحد و هدف معتبر الزامی است."
+                        validation = habitValidationMessage
                     } else {
                         val now = System.currentTimeMillis()
                         val existing = editingHabit
@@ -490,9 +492,9 @@ private fun HabitSection(
                         validation = null
                         showEditor = false
                     }
-                }, modifier = Modifier.testTag("habit_save")) { Text("ذخیره") }
+                }, modifier = Modifier.testTag("habit_save")) { Text(stringResource(R.string.common_save)) }
             },
-            dismissButton = { TextButton(onClick = { showEditor = false }) { Text("انصراف") } },
+            dismissButton = { TextButton(onClick = { showEditor = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
