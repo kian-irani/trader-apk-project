@@ -1,3 +1,7 @@
+## Unreleased — Trade Edit Room and backup persistence
+
+- Add Room 13→14 original-stop/manual-mark fields and append-only edit-history storage; version the full-app backup codec to v11 with v1–v10 restore compatibility.
+
 ## Unreleased — Local app-lock foundation
 
 - Add a Keystore-peppered PIN digest, isolated local lock bookkeeping, biometric capability detection and fail-closed lockout/recovery repository tests; full Compose/biometric lifecycle wiring remains open.
