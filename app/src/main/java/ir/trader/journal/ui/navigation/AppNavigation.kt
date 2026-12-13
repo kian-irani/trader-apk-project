@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -270,7 +271,7 @@ fun AppNavigation(container: TraderAppContainer) {
                                     restoreState = true
                                 }
                             },
-                            icon = { Text(destination.glyph, style = MaterialTheme.typography.titleMedium) },
+                            icon = { Icon(destination.icon, contentDescription = null) },
                             label = { Text(destination.label, maxLines = 1) },
                         )
                     }
