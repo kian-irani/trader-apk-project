@@ -86,6 +86,7 @@ fun OnboardingScreen(
     val modulesEnabledNotice = stringResource(R.string.v2_onboarding_modules_enabled_notice)
     val modulesDisabledNotice = stringResource(R.string.v2_onboarding_modules_disabled_notice)
     val noModulesSelected = stringResource(R.string.v2_onboarding_modules_none)
+    val moduleListSeparator = stringResource(R.string.v2_module_list_separator)
     fun setModuleEnabled(moduleId: String, checked: Boolean) {
         val before = enabledModules
         val updated = if (checked) AppModuleRegistry.enable(before, moduleId)
@@ -215,7 +216,7 @@ fun OnboardingScreen(
                     style = MaterialTheme.typography.bodySmall,
                 )
                 TraderChoiceChips(
-                    choices = AppModuleRegistry.modules.map { TraderChoice(it.id, moduleTitle(it.id)) },
+                    choices = AppModuleRegistry.modules.map { TraderChoice(it.id, stringResource(moduleTitleResource(it.id))) },
                     selectedIds = enabledModules,
                     onToggle = { id -> setModuleEnabled(id, id !in enabledModules) },
                     modifier = Modifier.fillMaxWidth().testTag("onboarding_module_choices").traderEnter(),
@@ -272,7 +273,7 @@ fun OnboardingScreen(
                             Text("نماد ژورنال: $symbol")
                             Text(stringResource(R.string.planner_trading_windows_count, runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)))
                             Text("روزهای تمرین: ${Integer.bitCount(trainingDays)} روز در هفته")
-                            Text("بخش‌ها: " + AppModuleRegistry.modules.filter { it.id in enabledModules }.joinToString("، ") { moduleTitle(it.id) }.ifBlank { noModulesSelected })
+                            Text(stringResource(R.string.v2_onboarding_modules_summary, AppModuleRegistry.modules.filter { it.id in enabledModules }.joinToString(moduleListSeparator) { stringResource(moduleTitleResource(it.id)) }.ifBlank { noModulesSelected }))
                             Text(
                                 "هیچ معامله‌ای اجرا نمی‌شود و هیچ دسترسی‌ای به‌صورت خودکار درخواست نخواهد شد.",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -302,7 +303,7 @@ fun OnboardingScreen(
                         Text("نماد ژورنال: $symbol")
                         Text(stringResource(R.string.planner_trading_windows_count, runCatching { parseTradingWindowsInput(tradingWindowsText).size }.getOrDefault(0)))
                         Text("روزهای تمرین: ${Integer.bitCount(trainingDays)} روز در هفته")
-                        Text("بخش‌ها: " + AppModuleRegistry.modules.filter { it.id in enabledModules }.joinToString("، ") { moduleTitle(it.id) }.ifBlank { noModulesSelected })
+                        Text(stringResource(R.string.v2_onboarding_modules_summary, AppModuleRegistry.modules.filter { it.id in enabledModules }.joinToString(moduleListSeparator) { stringResource(moduleTitleResource(it.id)) }.ifBlank { noModulesSelected }))
                         Text(
                             "هیچ معامله‌ای اجرا نمی‌شود و هیچ دسترسی‌ای به‌صورت خودکار درخواست نخواهد شد.",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
