@@ -272,7 +272,7 @@ data class TradeEditHistory(
         require(id.isNotBlank() && tradeId.isNotBlank())
         require(revision > 0L && editedAtEpochMillis > 0L)
         require(before.id == tradeId && after.id == tradeId)
-        require(before.closedAtEpochMillis != null && after.closedAtEpochMillis != null)
+        require((before.closedAtEpochMillis != null || before.exitPrice != null) && (after.closedAtEpochMillis != null || after.exitPrice != null))
         require(after.updatedAtEpochMillis >= editedAtEpochMillis)
     }
 }
