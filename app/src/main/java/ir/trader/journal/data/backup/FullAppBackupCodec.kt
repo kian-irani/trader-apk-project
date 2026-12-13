@@ -9,6 +9,7 @@ import ir.trader.journal.data.local.HabitEntity
 import ir.trader.journal.data.local.HabitLogEntity
 import ir.trader.journal.data.local.HydrationEntryEntity
 import ir.trader.journal.data.local.Mt5NotificationInboxEntity
+import ir.trader.journal.data.local.Mt5TradeIdentityEntity
 import ir.trader.journal.data.local.NutritionEntryEntity
 import ir.trader.journal.data.local.PlannerTaskEntity
 import ir.trader.journal.data.local.PlannerTemplateEntity
@@ -36,7 +37,7 @@ data class FullAppBackupPayload(
  */
 object FullAppBackupCodec {
     private const val FORMAT = "life-trading-assistant-full-backup"
-    const val SCHEMA_VERSION = 9
+    const val SCHEMA_VERSION = 10
     private const val MAX_JSON_CHARS = 10_000_000
 
     fun encode(payload: FullAppBackupPayload): String {
@@ -64,6 +65,7 @@ object FullAppBackupCodec {
                 .put("calendarEvents", JSONArray().apply { room.calendarEvents.forEach { put(it.toJson()) } })
                 .put("financeTransactions", JSONArray().apply { room.financeTransactions.forEach { put(it.toJson()) } })
                 .put("mt5InboxEvents", JSONArray().apply { room.mt5InboxEvents.forEach { put(it.toJson()) } })
+                .put("mt5TradeIdentities", JSONArray().apply { room.mt5TradeIdentities.forEach { put(it.toJson()) } })
                 .put("plannerTemplates", JSONArray().apply { room.plannerTemplates.forEach { put(it.toJson()) } }),
             )
             .put("reminders", JSONArray().apply { reminders.reminders.forEach { put(it.toJson()) } })
@@ -102,6 +104,7 @@ object FullAppBackupCodec {
             calendarEvents = room.getJSONArray("calendarEvents").decodeItems { toCalendarEvent() },
             financeTransactions = room.getJSONArray("financeTransactions").decodeItems { toFinanceTransaction() },
             mt5InboxEvents = room.getJSONArray("mt5InboxEvents").decodeItems { toMt5InboxEvent() },
+            mt5TradeIdentities = (room.optJSONArray("mt5TradeIdentities") ?: JSONArray()).decodeItems { toMt5TradeIdentity() },
             plannerTemplates = (room.optJSONArray("plannerTemplates") ?: JSONArray()).decodeItems { toPlannerTemplate() },
             tradeSetups = (room.optJSONArray("tradeSetups") ?: JSONArray()).decodeItems { toTradeSetup() },
             tradingPeriodGoals = (room.optJSONArray("tradingPeriodGoals") ?: JSONArray()).decodeItems { toTradingPeriodGoal() },
@@ -356,6 +359,14 @@ object FullAppBackupCodec {
         .putNullable("takeProfit", takeProfit).putNullable("profit", profit).putNullable("profitCurrency", profitCurrency)
         .put("postedAtEpochMillis", postedAtEpochMillis).put("capturedAtEpochMillis", capturedAtEpochMillis)
         .put("reviewState", reviewState)
+        .putNullable("eventDetailsJson", eventDetailsJson)
+        .putNullable("autoAppliedTradeId", autoAppliedTradeId)
+        .putNullable("autoAppliedAction", autoAppliedAction)
+        .putNullable("autoAppliedBy", autoAppliedBy)
+        .putNullable("autoAppliedAtEpochMillis", autoAppliedAtEpochMillis)
+        .putNullable("autoUndoneAtEpochMillis", autoUndoneAtEpochMillis)
+        .putNullable("autoBeforeJson", autoBeforeJson)
+        .putNullable("autoAfterJson", autoAfterJson)
 
     private fun JSONObject.toMt5InboxEvent() = Mt5NotificationInboxEntity(
         id = getString("id"), deduplicationKey = getString("deduplicationKey"), accountTicket = getString("accountTicket"),
@@ -364,6 +375,33 @@ object FullAppBackupCodec {
         stopLoss = doubleOrNull("stopLoss"), takeProfit = doubleOrNull("takeProfit"), profit = doubleOrNull("profit"),
         profitCurrency = stringOrNull("profitCurrency"), postedAtEpochMillis = getLong("postedAtEpochMillis"),
         capturedAtEpochMillis = getLong("capturedAtEpochMillis"), reviewState = getString("reviewState"),
+        eventDetailsJson = stringOrNull("eventDetailsJson"),
+        autoAppliedTradeId = stringOrNull("autoAppliedTradeId"),
+        autoAppliedAction = stringOrNull("autoAppliedAction"),
+        autoAppliedBy = stringOrNull("autoAppliedBy"),
+        autoAppliedAtEpochMillis = longOrNull("autoAppliedAtEpochMillis"),
+        autoUndoneAtEpochMillis = longOrNull("autoUndoneAtEpochMillis"),
+        autoBeforeJson = stringOrNull("autoBeforeJson"),
+        autoAfterJson = stringOrNull("autoAfterJson"),
+    )
+
+    private fun Mt5TradeIdentityEntity.toJson() = JSONObject()
+        .put("id", id)
+        .put("tradeId", tradeId)
+        .put("accountTicket", accountTicket)
+        .putNullable("server", server)
+        .put("ticketKind", ticketKind)
+        .put("ticketValue", ticketValue)
+        .put("createdAtEpochMillis", createdAtEpochMillis)
+
+    private fun JSONObject.toMt5TradeIdentity() = Mt5TradeIdentityEntity(
+        id = getString("id"),
+        tradeId = getString("tradeId"),
+        accountTicket = getString("accountTicket"),
+        server = stringOrNull("server"),
+        ticketKind = getString("ticketKind"),
+        ticketValue = getString("ticketValue"),
+        createdAtEpochMillis = getLong("createdAtEpochMillis"),
     )
 
     private fun Reminder.toJson() = JSONObject()
