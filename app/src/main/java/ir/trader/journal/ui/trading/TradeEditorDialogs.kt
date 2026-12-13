@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -35,6 +36,8 @@ import ir.trader.journal.domain.calendar.PersianDigits
 import ir.trader.journal.domain.trading.TradeNotesCodec
 import java.util.Currency
 import java.util.Locale
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 
 @Composable
@@ -44,6 +47,7 @@ internal fun TradeEditorDialog(
     setups: List<TradeSetup>,
     onDismiss: () -> Unit,
     onSave: (TradeRecord) -> Unit,
+    onSaveClosedTrade: suspend (TradeRecord, Long) -> Unit = { trade, _ -> onSave(trade) },
 ) {
     var symbol by remember(initial) { mutableStateOf(initial?.symbol ?: defaultSymbol) }
     var direction by remember(initial) { mutableStateOf(initial?.direction ?: TradeDirection.BUY) }
@@ -53,6 +57,7 @@ internal fun TradeEditorDialog(
     var exit by remember(initial) { mutableStateOf(initial?.exitPrice?.toString().orEmpty()) }
     var volume by remember(initial) { mutableStateOf(initial?.volume?.toString().orEmpty()) }
     var pnl by remember(initial) { mutableStateOf(initial?.profitLoss?.toString().orEmpty()) }
+    var manualMark by remember(initial) { mutableStateOf(initial?.manualCurrentPrice?.toString().orEmpty()) }
     var accountAlias by remember(initial) { mutableStateOf(initial?.accountAlias.orEmpty()) }
     var profitCurrencyCode by remember(initial) { mutableStateOf(initial?.profitCurrencyCode.orEmpty()) }
     val decoded = remember(initial) { TradeNotesCodec.decode(initial?.notes) }
@@ -67,6 +72,10 @@ internal fun TradeEditorDialog(
     val selectedSetup = setups.firstOrNull { it.id == selectedSetupId }
     val selectableSetups = setups.filter { !it.isArchived || it.id == initial?.setupId }
     var error by remember { mutableStateOf<String?>(null) }
+    var isSaving by remember(initial) { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val savingMessage = stringResource(R.string.v2_trade_saving)
+    val saveFailureMessage = stringResource(R.string.v2_trade_save_failed)
     val buyStopLossError = stringResource(R.string.trade_validation_buy_stop_loss)
     val buyTakeProfitError = stringResource(R.string.trade_validation_buy_take_profit)
     val sellStopLossError = stringResource(R.string.trade_validation_sell_stop_loss)
@@ -74,8 +83,8 @@ internal fun TradeEditorDialog(
     val genericTradeValidationError = stringResource(R.string.trade_validation_generic)
 
     AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(if (initial == null) "ثبت معامله" else "ویرایش معامله") },
+        onDismissRequest = { if (!isSaving) onDismiss() },
+        title = { Text(stringResource(if (initial == null) R.string.trade_editor_create_title else R.string.trade_editor_edit_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 OutlinedTextField(symbol, { symbol = it.uppercase().filter { c -> c.isLetterOrDigit() || c in "._-" }.take(16) },
@@ -88,6 +97,18 @@ internal fun TradeEditorDialog(
                 OutlinedTextField(stop, { stop = it }, label = { Text("حد ضرر (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth().testTag("trade_stop_loss"))
                 OutlinedTextField(target, { target = it }, label = { Text("حد سود (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth().testTag("trade_take_profit"))
                 OutlinedTextField(exit, { exit = it }, label = { Text("قیمت خروج؛ خالی = باز") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
+                if (initial?.closedAtEpochMillis == null && initial?.exitPrice == null) {
+                    OutlinedTextField(
+                        value = manualMark,
+                        onValueChange = { manualMark = it },
+                        label = { Text(stringResource(R.string.v2_trade_manual_mark_label)) },
+                        supportingText = { Text(stringResource(R.string.v2_trade_manual_mark_help)) },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr),
+                        modifier = Modifier.fillMaxWidth().testTag("trade_manual_mark"),
+                    )
+                }
                 OutlinedTextField(volume, { volume = it }, label = { Text("حجم (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(pnl, { pnl = it }, label = { Text("سود/زیان پولی (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth().testTag("trade_profit_loss"))
                 OutlinedTextField(
@@ -212,17 +233,20 @@ internal fun TradeEditorDialog(
                 ChecklistRow("حد ضرر مشخص", checklist.stopLoss) { checklist = checklist.copy(stopLoss = it) }
                 ChecklistRow("هدف/نسبت سود به ریسک", checklist.takeProfit) { checklist = checklist.copy(takeProfit = it) }
                 OutlinedTextField(notes, { notes = it }, label = { Text("یادداشت و دلیل معامله") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
-                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                if (isSaving) Text(savingMessage, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("trade_save_loading"))
+                error?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("trade_save_error")) }
             }
         },
         confirmButton = {
             TextButton(onClick = {
+                if (isSaving) return@TextButton
                 val e = entry.toDoubleOrNull()
                 val sl = stop.takeIf { it.isNotBlank() }?.toDoubleOrNull()
                 val tp = target.takeIf { it.isNotBlank() }?.toDoubleOrNull()
                 val ex = exit.takeIf { it.isNotBlank() }?.toDoubleOrNull()
                 val vol = volume.takeIf { it.isNotBlank() }?.toDoubleOrNull()
                 val result = pnl.takeIf { it.isNotBlank() }?.toDoubleOrNull()
+                val mark = manualMark.takeIf { it.isNotBlank() }?.toDoubleOrNull()
                 try {
                     require(symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) { "نماد معتبر نیست." }
                     require(e != null && e.isFinite() && e > 0.0) { "قیمت ورود معتبر نیست." }
@@ -231,6 +255,7 @@ internal fun TradeEditorDialog(
                     require(exit.isBlank() || (ex != null && ex.isFinite() && ex > 0.0)) { "قیمت خروج معتبر نیست." }
                     require(volume.isBlank() || (vol != null && vol.isFinite() && vol > 0.0)) { "حجم معتبر نیست." }
                     require(pnl.isBlank() || (result != null && result.isFinite() && ex != null)) { "برای ثبت سود/زیان، قیمت خروج را هم وارد کنید." }
+                    require(manualMark.isBlank() || (mark != null && mark.isFinite() && mark > 0.0)) { stringResource(R.string.v2_trade_manual_mark_invalid) }
                     val normalizedAlias = accountAlias.trim().replace(Regex("\\s+"), " ").takeIf(String::isNotBlank)
                     val normalizedCurrency = profitCurrencyCode.trim().uppercase(Locale.ROOT).takeIf(String::isNotBlank)
                     require(normalizedAlias == null || normalizedAlias.length <= 64) { "نام حساب بیش از حد طولانی است." }
@@ -239,7 +264,13 @@ internal fun TradeEditorDialog(
                     }
                     val opened = initial?.openedAtEpochMillis ?: System.currentTimeMillis()
                     val encodedNotes = TradeNotesCodec.encode(notes, checklist)
-                    onSave(TradeRecord(
+                    val now = System.currentTimeMillis()
+                    val markTimestamp = when {
+                        ex != null || mark == null -> null
+                        initial?.manualCurrentPrice == mark -> initial.manualCurrentPriceUpdatedAtEpochMillis ?: now
+                        else -> now
+                    }
+                    val proposed = TradeRecord(
                         id = initial?.id ?: java.util.UUID.randomUUID().toString(),
                         symbol = symbol, direction = direction, entryPrice = e!!, stopLoss = sl, takeProfit = tp,
                         exitPrice = ex, volume = vol, openedAtEpochMillis = opened,
@@ -254,9 +285,32 @@ internal fun TradeEditorDialog(
                         emotionAfter = emotionAfter,
                         mistakeTags = selectedMistakeTags.toList().sorted(),
                         planAdherence = planAdherence,
-                        createdAtEpochMillis = initial?.createdAtEpochMillis ?: System.currentTimeMillis(),
-                        updatedAtEpochMillis = System.currentTimeMillis(),
-                    ))
+                        createdAtEpochMillis = initial?.createdAtEpochMillis ?: now,
+                        updatedAtEpochMillis = now,
+                        initialEntryPrice = initial?.initialEntryPrice ?: e!!,
+                        initialDirection = initial?.initialDirection ?: direction,
+                        initialStopLoss = if (initial == null) sl else initial.initialStopLoss,
+                        manualCurrentPrice = mark.takeIf { ex == null },
+                        manualCurrentPriceUpdatedAtEpochMillis = markTimestamp,
+                    )
+                    if (initial != null && (initial.closedAtEpochMillis != null || initial.exitPrice != null)) {
+                        isSaving = true
+                        error = null
+                        scope.launch {
+                            try {
+                                onSaveClosedTrade(proposed, initial.updatedAtEpochMillis)
+                                onDismiss()
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (_: Exception) {
+                                error = saveFailureMessage
+                            } finally {
+                                isSaving = false
+                            }
+                        }
+                    } else {
+                        onSave(proposed)
+                    }
                 } catch (failure: IllegalArgumentException) {
                     error = when (failure.message) {
                         "Buy stop loss must be below entry price" -> buyStopLossError
@@ -266,9 +320,11 @@ internal fun TradeEditorDialog(
                         else -> failure.message ?: genericTradeValidationError
                     }
                 }
-            }, modifier = Modifier.testTag("trade_save")) { Text("ذخیره") }
+            }, enabled = !isSaving, modifier = Modifier.testTag("trade_save")) {
+                Text(stringResource(if (isSaving) R.string.v2_trade_saving else R.string.save))
+            }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("انصراف") } },
+        dismissButton = { TextButton(onClick = onDismiss, enabled = !isSaving) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
