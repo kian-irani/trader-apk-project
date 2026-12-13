@@ -2,7 +2,7 @@
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Room schema v13 · full-app backup codec v10.
-CI: MT5-AUTO passed Android Debug + Room schema on its exact pre-merge head and was squash-merged; post-merge main CI is running. TRADE-EDIT remains Blocked after two CI fix cycles.
+CI: MT5-AUTO passed Android Debug + Room schema on its exact pre-merge head and was squash-merged; TRADE-EDIT implementation was removed during recovery after two CI fix cycles.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
@@ -21,7 +21,7 @@ CI: MT5-AUTO passed Android Debug + Room schema on its exact pre-merge head and 
 | TRADE-SHOT | Implemented | Photo Picker، JPEG خصوصی حداکثر ۱۶۰۰px، سقف ۲۰ مورد، خروج از backup، پاک‌سازی فایل یتیم و تست lifecycle/migration. |
 
 ## Blocked
-- TRADE-EDIT: `FullAppRoomBackupRepository.kt:185-186` unresolved reference `TradeRecordAuditCodec` در Android Debug؛ دو چرخه رفع CI مصرف شد.
+- TRADE-EDIT: previous attempt was removed during main recovery after two CI fix cycles; the required domain, Room history, backup and UI path is absent from main. Reopen only with a smaller vertical slice and fresh exact-head CI evidence.
 - گروه‌های باز و وابستگی‌ها فقط در PLAN نگه‌داری می‌شوند؛ P1-B دیگر Blocked نیست.
 - NATIVE-15 / RC تا تکمیل Fast Gate، Heavy release gate و Device QA مسدود می‌ماند.
 

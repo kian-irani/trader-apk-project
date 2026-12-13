@@ -1,5 +1,7 @@
 ## Unreleased — Repository showcase refresh
 
+- Corrected the TRADE-EDIT blocker record: the cited source error was stale; the feature was removed during recovery and needs a new vertical-slice implementation.
+
 - Reconciled the bilingual README and source-derived artwork with the merged MT5 exact-match audit/Undo behavior; clarified that vector UI previews are mockups, not device captures.
 - Added a local showcase consistency test for README image alt text, SVG inputs and reproducible artwork export mappings.
 
