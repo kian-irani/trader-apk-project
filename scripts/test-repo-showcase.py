@@ -101,8 +101,8 @@ def main() -> int:
     # Product claims must match the merged Native implementation and remain bilingual.
     room_source = read("app/src/main/java/ir/trader/journal/data/local/RoomStorage.kt")
     backup_source = read("app/src/main/java/ir/trader/journal/data/backup/FullAppBackupCodec.kt")
-    room_match = re.search(r"const val SCHEMA_VERSION\\s*=\\s*(\\d+)", room_source)
-    codec_match = re.search(r"const val SCHEMA_VERSION\\s*=\\s*(\\d+)", backup_source)
+    room_match = re.search(r"const val SCHEMA_VERSION\s*=\s*(\d+)", room_source)
+    codec_match = re.search(r"const val SCHEMA_VERSION\s*=\s*(\d+)", backup_source)
     if not room_match or not codec_match:
         error("cannot determine current Room schema or backup codec version from source")
         room_version = "unknown"
