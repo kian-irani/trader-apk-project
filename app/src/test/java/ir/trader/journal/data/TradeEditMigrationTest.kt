@@ -7,6 +7,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import kotlinx.coroutines.runBlocking
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -15,7 +16,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class TradeEditMigrationTest {
     @Test
-    fun migration13To14BackfillsLegacyInitialStopAndCreatesEmptyHistory() {
+    fun migration13To14BackfillsLegacyInitialStopAndCreatesEmptyHistory() = runBlocking {
         val database = Room.inMemoryDatabaseBuilder(
             RuntimeEnvironment.getApplication(),
             TraderDatabase::class.java,
