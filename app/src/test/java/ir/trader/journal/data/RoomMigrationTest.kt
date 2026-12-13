@@ -107,8 +107,6 @@ class RoomMigrationTest {
         val legacy = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V8)
             .allowMainThreadQueries()
             .build()
-        legacy.openHelper.writableDatabase.execSQL("DROP TABLE IF EXISTS planner_templates")
-        legacy.openHelper.writableDatabase.execSQL("DROP INDEX IF EXISTS index_planner_templates_updatedAtEpochMillis")
         rewindTradeJournalToV9(legacy.openHelper.writableDatabase)
         legacy.openHelper.writableDatabase.execSQL("CREATE TABLE planner_tasks_v8 (id TEXT NOT NULL, title TEXT NOT NULL, description TEXT, category TEXT NOT NULL, scheduledDateEpochDay INTEGER, startMinuteOfDay INTEGER, durationMinutes INTEGER, priority INTEGER NOT NULL, repeatDaysMask INTEGER NOT NULL, isEnabled INTEGER NOT NULL, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
         legacy.openHelper.writableDatabase.execSQL("INSERT INTO planner_tasks_v8 VALUES ('kept-v8','Existing planner item','note','routine',21000,480,30,3,127,1,10,11)")
