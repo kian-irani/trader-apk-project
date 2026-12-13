@@ -92,6 +92,25 @@ class FullAppBackupRepositoryTest {
     }
 
     @Test
+    fun backupRejectsMalformedTradeEditHistorySnapshotsBeforeSerialization() = runBlocking {
+        withRepositories { database, _, repository ->
+            database.tradeRecordDao().upsert(sampleTrade())
+            database.tradeRecordDao().insertEditHistory(
+                TradeEditHistoryEntity(
+                    id = "invalid-edit-history",
+                    tradeId = "trade-1",
+                    revision = 1L,
+                    editedAtEpochMillis = 3L,
+                    beforeJson = "{}",
+                    afterJson = "{}",
+                ),
+            )
+
+            assertTrue(runCatching { repository.createEncryptedBackup(PASSPHRASE) }.isFailure)
+        }
+    }
+
+    @Test
     fun largeDatasetBackupRestoresAllTradeAndReminderRows() = runBlocking {
         withRepositories { database, reminders, repository ->
             val trades = (0 until 1_500).map { index ->
