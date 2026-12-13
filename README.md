@@ -132,7 +132,7 @@ The app is offline-first. Do not add network access, cloud sync, analytics colle
 
 <picture><img src="assets/diagram-how-it-works.svg" alt="Workflow from configure and plan through action, recording, review and improvement" width="100%"></picture>
 
-<picture><img src="assets/diagram-routine-planner.svg" alt="Routine planner flow from choosing a template to scheduling and reviewing daily activities" width="100%"></picture>
+<picture><img src="assets/diagram-routine-planner.svg" alt="Planner inputs from user-defined trading windows, available time, sleep schedule and one-off events feeding a local daily plan" width="100%"></picture>
 
 ```mermaid
 flowchart LR
