@@ -20,7 +20,9 @@ import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 
 /**
  * Complete in-memory logical snapshot of the 17 portable Room tables.
