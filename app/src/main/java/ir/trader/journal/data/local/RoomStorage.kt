@@ -632,6 +632,7 @@ interface Mt5NotificationInboxDao {
             profit = :profit,
             profitCurrency = :profitCurrency,
             postedAtEpochMillis = :postedAtEpochMillis,
+            eventDetailsJson = :eventDetailsJson,
             reviewState = 'REVIEWED'
         WHERE id = :id AND reviewState = 'PENDING'
         """,
@@ -650,6 +651,7 @@ interface Mt5NotificationInboxDao {
         profit: Double?,
         profitCurrency: String?,
         postedAtEpochMillis: Long,
+        eventDetailsJson: String?,
     ): Int
 
     @Query("DELETE FROM mt5_notification_inbox WHERE id = :id AND reviewState = 'PENDING'")
