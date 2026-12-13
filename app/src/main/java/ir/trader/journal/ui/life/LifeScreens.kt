@@ -362,39 +362,39 @@ private fun SleepSection(
     onImport: () -> Unit,
     onDelete: (String) -> Unit,
 ) {
-    Text("ثبت خودکار خواب", style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.life_sleep_auto_title), style = MaterialTheme.typography.titleLarge)
     Text(
-        "اطلاعات خواب از برنامه‌های سلامت متصل به Health Connect خوانده می‌شود؛ ثبت دستی خواب در این بخش انجام نمی‌شود.",
+        stringResource(R.string.life_sleep_source_description),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     when {
-        !sdkAvailable -> Text("Health Connect روی این دستگاه در دسترس نیست. ابتدا آن را نصب یا به‌روزرسانی کنید.")
+        !sdkAvailable -> Text(stringResource(R.string.life_health_connect_install_required))
         !permissionGranted -> Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             Button(onClick = onRequestAccess, modifier = Modifier.fillMaxWidth().testTag("sleep_connect_health")) {
-                Text("اتصال به Health Connect و اجازه خواندن خواب")
+                Text(stringResource(R.string.life_connect_health_read_sleep))
             }
             TextButton(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth()) {
-                Text("باز کردن تنظیمات Health Connect")
+                Text(stringResource(R.string.life_open_health_settings))
             }
         }
         else -> Button(onClick = onImport, modifier = Modifier.fillMaxWidth().testTag("sleep_sync_health")) {
-            Text("همگام‌سازی خواب‌های ۳۰ روز اخیر")
+            Text(stringResource(R.string.life_sync_recent_sleep))
         }
     }
     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-    Text("تاریخچه خواب", style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.life_sleep_history_title), style = MaterialTheme.typography.titleLarge)
     if (records.isEmpty()) {
-        TraderEmptyState("هنوز داده‌ای از Health Connect وارد نشده است.", "پس از اعطای دسترسی خواندن خواب، داده‌های ثبت‌شده در برنامه سلامت اینجا نمایش داده می‌شوند.", Modifier.testTag("life_sleep_empty"))
+        TraderEmptyState(stringResource(R.string.life_sleep_empty_title), stringResource(R.string.life_sleep_empty_description), Modifier.testTag("life_sleep_empty"))
     } else {
         records.forEach { record ->
             val start = Instant.ofEpochMilli(record.bedtimeEpochMillis).atZone(zone)
             val end = Instant.ofEpochMilli(record.wakeTimeEpochMillis).atZone(zone)
             Card {
                 Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                    Text("${start.toLocalDate()}  •  ${start.toLocalTime()} تا ${end.toLocalTime()}", style = MaterialTheme.typography.titleMedium)
-                    Text("مدت خواب: ${record.durationMinutes / 60} ساعت و ${record.durationMinutes % 60} دقیقه")
+                    Text(stringResource(R.string.life_sleep_time_range, start.toLocalDate().toString(), start.toLocalTime().toString(), end.toLocalTime().toString()), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.life_sleep_duration, record.durationMinutes / 60, record.durationMinutes % 60))
                     record.note?.takeIf(String::isNotBlank)?.let { Text(it) }
-                    TextButton(onClick = { onDelete(record.id) }) { Text("حذف رکورد محلی") }
+                    TextButton(onClick = { onDelete(record.id) }) { Text(stringResource(R.string.life_delete_local_sleep)) }
                 }
             }
         }
