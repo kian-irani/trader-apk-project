@@ -223,7 +223,7 @@ internal fun TradeHistorySection(
                                 onClick = { onReview(trade) },
                                 modifier = Modifier.testTag("trade_review_${trade.id}"),
                             ) { Text(stringResource(R.string.v2_review_title)) }
-                            TextButton(onClick = { onEdit(trade) }) { Text("ویرایش") }
+                            TextButton(onClick = { onEdit(trade) }, modifier = Modifier.testTag("trade_edit_${trade.id}")) { Text("ویرایش") }
                             if (trade.closedAtEpochMillis != null || trade.exitPrice != null) {
                                 TextButton(
                                     onClick = { onViewEditHistory(trade) },
