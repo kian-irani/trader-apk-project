@@ -268,4 +268,5 @@
     <string name="v2_module_list_separator">، </string>
     <string name="v2_settings_module_enabled_notice">برای فعال‌کردن %1$s، پیش‌نیازهای آن نیز فعال شدند: %2$s</string>
     <string name="v2_settings_module_disabled_notice">با غیرفعال‌کردن %1$s، بخش‌های وابسته پنهان شدند: %2$s. داده‌های ذخیره‌شده حذف نشدند.</string>
+    <string name="v2_onboarding_modules_summary">بخش‌های انتخاب‌شده: %1$s</string>
 </resources>
