@@ -38,4 +38,15 @@
     <string name="v2_report_r_trend_description">Cumulative R trend for account %1$s and currency %2$s; valid points: %3$d</string>
     <string name="v2_review_saving">Saving review…</string>
     <string name="v2_review_save_failed">The review could not be saved. Try again.</string>
+    <string name="v2_stepper_value_description">%1$s, current value %2$s, step %3$s, minimum %4$s, maximum %5$s</string>
+    <string name="v2_risk_max_trades_stepper">Maximum trades per day</string>
+    <string name="v2_risk_cooldown_stepper">Cooldown after loss (minutes)</string>
+    <string name="v2_risk_drawdown_stepper">Maximum drawdown (%)</string>
+    <string name="v2_risk_not_configured">Not configured</string>
+    <string name="v2_risk_step_trade_count">1 trade</string>
+    <string name="v2_risk_step_cooldown">5 minutes</string>
+    <string name="v2_risk_step_drawdown">0.5 percent</string>
+    <string name="v2_risk_saving">Saving risk settings…</string>
+    <string name="v2_risk_saved">Risk settings saved.</string>
+    <string name="v2_risk_save_failed">Risk settings could not be saved. Try again.</string>
 </resources>

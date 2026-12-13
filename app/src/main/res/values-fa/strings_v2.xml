@@ -38,4 +38,15 @@
     <string name="v2_report_r_trend_description">روند تجمعی R برای حساب %1$s و ارز %2$s؛ تعداد نقاط معتبر: %3$d</string>
     <string name="v2_review_saving">در حال ذخیره…</string>
     <string name="v2_review_save_failed">ذخیره مرور انجام نشد. دوباره تلاش کنید.</string>
+    <string name="v2_stepper_value_description">%1$s، مقدار فعلی %2$s، گام %3$s، حداقل %4$s، حداکثر %5$s</string>
+    <string name="v2_risk_max_trades_stepper">حداکثر معامله در روز</string>
+    <string name="v2_risk_cooldown_stepper">توقف پس از زیان (دقیقه)</string>
+    <string name="v2_risk_drawdown_stepper">حداکثر افت سرمایه (%)</string>
+    <string name="v2_risk_not_configured">تنظیم نشده</string>
+    <string name="v2_risk_step_trade_count">۱ معامله</string>
+    <string name="v2_risk_step_cooldown">۵ دقیقه</string>
+    <string name="v2_risk_step_drawdown">۰٫۵ درصد</string>
+    <string name="v2_risk_saving">در حال ذخیره…</string>
+    <string name="v2_risk_saved">تنظیمات ریسک ذخیره شد.</string>
+    <string name="v2_risk_save_failed">ذخیره تنظیمات ریسک انجام نشد. دوباره تلاش کنید.</string>
 </resources>
