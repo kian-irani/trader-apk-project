@@ -221,6 +221,10 @@
     <string name="state_retry">Try again</string>
     <string name="state_open_settings">Open settings</string>
     <string name="state_permission_denied_title">%1$s access is off</string>
+    <string name="mt5_auto_apply_scope">Only a full-close event with a unique account and ticket match is applied automatically. Orders, position edits, incomplete and ambiguous events remain in Review. No order is placed or changed.</string>
+    <string name="mt5_auto_apply_audit">Automatically applied to trade %1$s • Match key: %2$s</string>
+    <string name="mt5_auto_apply_undo">Undo automatic update</string>
+    <string name="mt5_auto_apply_undone">Automatic update undone</string>
     <string name="mt5_preview_title">Review proposed journal changes</string>
     <string name="mt5_preview_subtitle">Nothing is saved until you approve. MT5 is read-only; no order is placed or changed.</string>
     <string name="mt5_preview_history_only">Recorded in history only; the journal trade is not changed.</string>
