@@ -37,6 +37,7 @@ fun WelcomeTourScreen(
             title = stringResource(R.string.welcome_tour_title),
             headline = stringResource(R.string.welcome_tour_subtitle),
             progressPercent = 0,
+            showProgress = false,
             supporting = stringResource(R.string.v2_welcome_local_first),
             modifier = Modifier.testTag("welcome_tour_hero"),
         ) {
