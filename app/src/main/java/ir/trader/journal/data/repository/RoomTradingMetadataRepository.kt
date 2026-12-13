@@ -40,6 +40,9 @@ class RoomTradingMetadataRepository(
         return dao.observeInstruments(accountId).map { rows -> rows.map(TradingInstrumentEntity::toDomain) }
     }
 
+    override fun observeAllInstruments(): Flow<List<TradingInstrumentProfile>> =
+        dao.observeAllInstruments().map { rows -> rows.map(TradingInstrumentEntity::toDomain) }
+
     override suspend fun saveInstrument(instrument: TradingInstrumentProfile) {
         require(dao.getAccount(instrument.accountId) != null) { "Trading account does not exist" }
         dao.upsertInstrument(instrument.toEntity())
