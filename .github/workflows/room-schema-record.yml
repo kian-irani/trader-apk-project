@@ -2,11 +2,6 @@ name: Record Room schema snapshots
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - 'feat/account-instrument-metadata-sizing-*'
-    paths:
-      - 'app/src/main/java/ir/trader/journal/data/local/RoomStorage.kt'
 
 permissions:
   contents: write
@@ -17,7 +12,7 @@ concurrency:
 
 jobs:
   export-and-commit:
-    if: startsWith(github.ref_name, 'feat/l1-l2-playbook-psychology-') || github.ref_name == 'fix/room-schema-snapshot-gate' || github.ref_name == 'feat/native-10-mt5-inbox-foundation' || startsWith(github.ref_name, 'work/native-') || startsWith(github.ref_name, 'feat/account-instrument-metadata-sizing-')
+    if: startsWith(github.ref_name, 'feat/l1-l2-playbook-psychology-') || github.ref_name == 'fix/room-schema-snapshot-gate' || github.ref_name == 'feat/native-10-mt5-inbox-foundation' || startsWith(github.ref_name, 'work/native-')
     name: Export, commit and validate Room schemas
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -38,17 +33,6 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
-      - name: Export previous main Room schema history
-        env:
-          MAIN_SCHEMA_WORKTREE: ${{ runner.temp }}/main-room-schema
-        run: |
-          git worktree add --detach "${MAIN_SCHEMA_WORKTREE}" origin/main
-          (
-            cd "${MAIN_SCHEMA_WORKTREE}"
-            ./gradlew --no-daemon :app:clean :app:kspDebugKotlin --stacktrace
-          )
-          mkdir -p app/schemas/ir.trader.journal.data.local.TraderDatabase
-          cp "${MAIN_SCHEMA_WORKTREE}/app/schemas/ir.trader.journal.data.local.TraderDatabase/13.json" app/schemas/ir.trader.journal.data.local.TraderDatabase/13.json
       - name: Export generated Room schema
         run: ./gradlew --no-daemon :app:clean :app:kspDebugKotlin --stacktrace
       - name: Validate generated Room schema history
