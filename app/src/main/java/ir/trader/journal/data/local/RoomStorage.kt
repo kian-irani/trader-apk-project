@@ -103,6 +103,20 @@ data class TradeAttachmentEntity(
 )
 
 
+@Entity(
+    tableName = "trading_period_goals",
+    indices = [Index(value = ["periodType"]), Index(value = ["metricType"])],
+)
+data class TradingPeriodGoalEntity(
+    @PrimaryKey val id: String,
+    val periodType: String,
+    val metricType: String,
+    val currencyCode: String?,
+    val targetValue: Double,
+    val createdAtEpochMillis: Long,
+    val updatedAtEpochMillis: Long,
+)
+
 @Entity(tableName = "trade_setups", indices = [Index(value = ["isArchived"])])
 data class TradeSetupEntity(
     @PrimaryKey val id: String,
@@ -343,6 +357,19 @@ interface FocusSessionDao {
 }
 
 @Dao
+interface TradingPeriodGoalDao {
+    @Query("SELECT * FROM trading_period_goals ORDER BY periodType ASC, metricType ASC, currencyCode ASC")
+    fun observeAll(): Flow<List<TradingPeriodGoalEntity>>
+    @Query("SELECT * FROM trading_period_goals WHERE id = :id LIMIT 1")
+    suspend fun getById(id: String): TradingPeriodGoalEntity?
+    @Upsert suspend fun upsert(goal: TradingPeriodGoalEntity)
+    @Query("DELETE FROM trading_period_goals WHERE id = :id")
+    suspend fun delete(id: String)
+    @Query("DELETE FROM trading_period_goals")
+    suspend fun clearAll()
+}
+
+@Dao
 interface TradeSetupDao {
     @Query("SELECT * FROM trade_setups ORDER BY isArchived ASC, name COLLATE NOCASE ASC")
     fun observeAll(): Flow<List<TradeSetupEntity>>
@@ -532,7 +559,7 @@ interface Mt5NotificationInboxDao {
 @Database(
     entities = [
         PlannerTaskEntity::class, PlannerTemplateEntity::class, DailyTaskStatusEntity::class, SleepRecordEntity::class, HabitEntity::class,
-        HabitLogEntity::class, TradeRecordEntity::class, TradeAttachmentEntity::class, TradeSetupEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
+        HabitLogEntity::class, TradeRecordEntity::class, TradeAttachmentEntity::class, TradeSetupEntity::class, TradingPeriodGoalEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
         ExerciseSetEntity::class, HydrationEntryEntity::class, NutritionEntryEntity::class, FocusSessionEntity::class,
         CalendarEventEntity::class, FinanceTransactionEntity::class, Mt5NotificationInboxEntity::class,
     ],
@@ -547,6 +574,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun tradeRecordDao(): TradeRecordDao
     abstract fun tradeAttachmentDao(): TradeAttachmentDao
     abstract fun tradeSetupDao(): TradeSetupDao
+    abstract fun tradingPeriodGoalDao(): TradingPeriodGoalDao
     abstract fun workoutDao(): WorkoutDao
     abstract fun hydrationDao(): HydrationDao
     abstract fun nutritionDao(): NutritionDao
@@ -555,7 +583,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun financeTransactionDao(): FinanceTransactionDao
     abstract fun mt5NotificationInboxDao(): Mt5NotificationInboxDao
     companion object {
-        const val SCHEMA_VERSION = 11
+        const val SCHEMA_VERSION = 12
         const val DATABASE_NAME = "trader-journal.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -651,6 +679,14 @@ abstract class TraderDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_11_12 = object : Migration(11, 12) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("CREATE TABLE IF NOT EXISTS trading_period_goals (id TEXT NOT NULL, periodType TEXT NOT NULL, metricType TEXT NOT NULL, currencyCode TEXT, targetValue REAL NOT NULL, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_trading_period_goals_periodType ON trading_period_goals(periodType)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_trading_period_goals_metricType ON trading_period_goals(metricType)")
+            }
+        }
+
         val MIGRATION_8_9 = object : Migration(8, 9) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL("ALTER TABLE planner_tasks ADD COLUMN generatedFromTemplateId TEXT")
@@ -667,6 +703,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11).build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12).build().also { instance = it }
     }
 }

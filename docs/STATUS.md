@@ -1,8 +1,8 @@
 # وضعیت جاری پروژه
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
-Room schema v11 · full-app backup codec v8.
-CI: recovery restored buildable main. TRADE-EDIT remains Blocked after two CI fix cycles; TRADE-SHOT is in implementation.
+Room schema v12 · full-app backup codec v9.
+CI: main recovery is buildable. GOALS-ALERTS and TRADE-SHOT are integrated; MODULES-SMART is next Ready. TRADE-EDIT remains Blocked after two CI fix cycles.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
@@ -17,6 +17,8 @@ CI: recovery restored buildable main. TRADE-EDIT remains Blocked after two CI fi
 | NATIVE-14 | Partial | Legacy خارج APK و آرشیو شده؛ smoke روی دستگاه باز است. |
 | NATIVE-15 | Blocked | RC تا عبور همه Gateهای کیفیت و Device QA آماده نیست. |
 | P1-B | Implemented | Migrationهای 7→8 و 8→9 و decode fixture واقعی v1 در Fast Gate تأیید شدند. |
+| GOALS-ALERTS | Implemented | هدف‌های هفتگی/ماهانه، تفکیک ارز، ثبت صدای هشدار، migration و backup codec سازگار؛ تست مرز دوره و داده ناموجود. |
+| TRADE-SHOT | Implemented | Photo Picker، JPEG خصوصی حداکثر ۱۶۰۰px، سقف ۲۰ مورد، خروج از backup، پاک‌سازی فایل یتیم و تست lifecycle/migration. |
 
 ## Blocked
 - TRADE-EDIT: `FullAppRoomBackupRepository.kt:185-186` unresolved reference `TradeRecordAuditCodec` در Android Debug؛ دو چرخه رفع CI مصرف شد.
@@ -29,6 +31,6 @@ CI: recovery restored buildable main. TRADE-EDIT remains Blocked after two CI fi
 - اجرای branch archive/delete، حذف refs، milestone administration و Dependabot approvals.
 
 ## اقدام بعدی
-1. تأیید merge شدن recovery PR برای بازگرداندن main به buildable state.
-2. تکمیل TRADE-SHOT: schema snapshot v11، تست migration/backup/lifecycle و UI Photo Picker.
+1. شروع MODULES-SMART طبق معیارهای ریز PLAN.
+2. سپس MT5-AUTO و گروه‌های بعدی طبق ترتیب PLAN.
 3. Fast Gate روی exact head شرط merge است؛ Heavy و Device QA جداگانه گزارش شوند.
