@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Density
 import ir.trader.journal.domain.model.AppSettings
+import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.defaultPlannerTemplates
 import java.time.LocalDate
 import ir.trader.journal.ui.theme.TraderJournalTheme
@@ -525,8 +526,11 @@ class OnboardingSettingsScreenTest {
         composeRule.onNodeWithTag("settings_module_category_trading")
             .performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithTag("settings_module_planner").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("settings_module_trading").performScrollTo().assertIsDisplayed()
+        AppModuleRegistry.modules.forEach { module ->
+            composeRule.onNodeWithTag("settings_module_${module.id}")
+                .performScrollTo()
+                .assertIsDisplayed()
+        }
     }
 
     @Test
@@ -856,7 +860,9 @@ class OnboardingSettingsScreenTest {
 
         composeRule.onNodeWithTag("onboarding_next").performScrollTo().performClick()
         composeRule.onNodeWithTag("onboarding_module_choices").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("trader_choice_reports").assertExists()
+        AppModuleRegistry.modules.forEach { module ->
+            composeRule.onNodeWithTag("trader_choice_${module.id}").assertExists()
+        }
     }
 
     @Test
