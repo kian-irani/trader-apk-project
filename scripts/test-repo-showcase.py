@@ -99,9 +99,21 @@ def main() -> int:
         error("both bilingual READMEs must include local visual assets")
 
     # Product claims must match the merged Native implementation and remain bilingual.
+    room_source = read("app/src/main/java/ir/trader/journal/data/local/RoomStorage.kt")
+    backup_source = read("app/src/main/java/ir/trader/journal/data/backup/FullAppBackupCodec.kt")
+    room_match = re.search(r"const val SCHEMA_VERSION\\s*=\\s*(\\d+)", room_source)
+    codec_match = re.search(r"const val SCHEMA_VERSION\\s*=\\s*(\\d+)", backup_source)
+    if not room_match or not codec_match:
+        error("cannot determine current Room schema or backup codec version from source")
+        room_version = "unknown"
+        codec_version = "unknown"
+    else:
+        room_version = room_match.group(1)
+        codec_version = codec_match.group(1)
+
     required_en = [
-        "Room schema v13",
-        "backup codec v10",
+        f"Room schema v{room_version}",
+        f"backup codec v{codec_version}",
         "unique full-volume DEAL",
         "source-backed ticket",
         "visible audit",
@@ -113,7 +125,15 @@ def main() -> int:
     for phrase in required_en:
         if phrase.lower() not in en.lower():
             error(f"README.md is missing current implementation detail: {phrase}")
-    required_fa = ["Room schema v13", "backup codec v10", "DEAL خروج کامل", "ticket منبع‌دار", "audit", "Undo", "صف Review"]
+    required_fa = [
+        f"Room schema v{room_version}",
+        f"backup codec v{codec_version}",
+        "DEAL خروج کامل",
+        "ticket منبع‌دار",
+        "audit",
+        "Undo",
+        "صف Review",
+    ]
     for phrase in required_fa:
         if phrase.lower() not in fa.lower():
             error(f"README.fa.md is missing current implementation detail: {phrase}")
