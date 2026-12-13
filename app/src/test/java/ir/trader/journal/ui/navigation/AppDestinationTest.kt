@@ -26,8 +26,8 @@ class AppDestinationTest {
         val icons = AppDestination.primary.map { it.icon }
         assertEquals(icons.size, icons.toSet().size)
         icons.forEach { icon ->
-            assertTrue(icon.defaultWidth > androidx.compose.ui.unit.dp(0))
-            assertTrue(icon.defaultHeight > androidx.compose.ui.unit.dp(0))
+            assertTrue(icon.defaultWidth.value > 0f)
+            assertTrue(icon.defaultHeight.value > 0f)
         }
     }
 
