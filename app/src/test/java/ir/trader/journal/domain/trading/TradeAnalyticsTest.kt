@@ -133,6 +133,51 @@ class TradeAnalyticsTest {
         assertEquals(1, unknownGroup.summary.riskScoredTradeCount)
     }
 
+    @Test
+    fun stableAccountIdGroupsRenamedAccountsAndKeepsCurrenciesSeparate() {
+        val primaryBeforeRename = trade(
+            "primary-usd-a", 60.0, closedAt = 10L, accountAlias = "Primary old label", currency = "USD",
+        ).copy(accountId = "account-stable-1")
+        val primaryAfterRename = trade(
+            "primary-usd-b", 40.0, closedAt = 20L, accountAlias = "Primary new label", currency = "USD",
+        ).copy(accountId = "account-stable-1")
+        val primaryEur = trade(
+            "primary-eur", 20.0, closedAt = 30L, accountAlias = "Primary new label", currency = "EUR",
+        ).copy(accountId = "account-stable-1")
+        val secondaryUsd = trade(
+            "secondary-usd", 7.0, closedAt = 40L, accountAlias = "Primary new label", currency = "USD",
+        ).copy(accountId = "account-stable-2")
+
+        val groups = TradeAnalytics.groupByAccountAndCurrency(
+            listOf(primaryBeforeRename, primaryAfterRename, primaryEur, secondaryUsd),
+        )
+
+        assertEquals(3, groups.size)
+        val primaryUsd = groups.single { it.accountId == "account-stable-1" && it.profitCurrencyCode == "USD" }
+        assertEquals(2, primaryUsd.trades.size)
+        assertEquals(100.0, primaryUsd.summary.netProfit, 0.000001)
+        assertEquals(20.0, groups.single { it.accountId == "account-stable-1" && it.profitCurrencyCode == "EUR" }.summary.netProfit, 0.000001)
+        assertEquals(7.0, groups.single { it.accountId == "account-stable-2" && it.profitCurrencyCode == "USD" }.summary.netProfit, 0.000001)
+        assertEquals(100.0, TradeAnalytics.summarize(listOf(primaryBeforeRename, primaryAfterRename)).netProfit, 0.000001)
+    }
+
+    @Test
+    fun stableAccountIdAllowsUnknownLegacyAliasWithoutCombiningOtherAccounts() {
+        val first = trade("id-only-a", 15.0, 10L, accountAlias = null, currency = "USD")
+            .copy(accountId = "account-1")
+        val second = trade("id-only-b", 25.0, 20L, accountAlias = null, currency = "USD")
+            .copy(accountId = "account-1")
+        val other = trade("id-only-other", 5.0, 30L, accountAlias = null, currency = "USD")
+            .copy(accountId = "account-2")
+
+        val groups = TradeAnalytics.groupByAccountAndCurrency(listOf(first, second, other))
+
+        assertEquals(2, groups.size)
+        assertEquals(40.0, groups.single { it.accountId == "account-1" }.summary.netProfit, 0.000001)
+        assertEquals(5.0, groups.single { it.accountId == "account-2" }.summary.netProfit, 0.000001)
+        assertEquals(40.0, TradeAnalytics.summarize(listOf(first, second)).netProfit, 0.000001)
+    }
+
     @Test fun anonymousAccountRiskMetricsAreNotCombined() {
         val first = TradeRecord(
             id = "anonymous-risk-1",
