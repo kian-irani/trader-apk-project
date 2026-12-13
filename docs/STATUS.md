@@ -2,7 +2,7 @@
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Room schema v13 (continuous snapshots committed) · full-app backup codec v10.
-CI: PRE-0 snapshot v13 was KSP-generated, committed and passed Android Debug + Room schema on its exact PR head. TRADE-EDIT Slice A domain/JVM tests are in progress; persistence, backup v11 and UI remain open.
+CI: Main Fast Gate is green on its exact head. PRE-0 schema v13 was KSP-generated, committed and passed. O1 Keystore/DataStore foundation and repository tests are merged; Compose lock gate and biometric flows remain open.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
@@ -21,8 +21,10 @@ CI: PRE-0 snapshot v13 was KSP-generated, committed and passed Android Debug + R
 | TRADE-SHOT | Implemented | Photo Picker، JPEG خصوصی حداکثر ۱۶۰۰px، سقف ۲۰ مورد، خروج از backup، پاک‌سازی فایل یتیم و تست lifecycle/migration. |
 
 ## Blocked
-- TRADE-EDIT: Slice A domain و تست‌ها روی شاخه مستقل آماده بررسی است؛ هنوز CI موفق exact-head ندارد. Slice B شامل migration 13→14، history اتمیک و افزایش نسخه backup codec باقی مانده‌اند؛ Slice C شامل UI fa/en نیز باز است.
-- گروه‌های باز و وابستگی‌ها فقط در PLAN نگه‌داری می‌شوند؛ P1-B دیگر Blocked نیست.
+- TRADE-EDIT: Slice A روی main است. B1 شامل migration 13→14، history و backup codec v11 در PR draft است؛ artifact اجرای KSP شامل snapshot 14 است اما فایل هنوز به branch اضافه نشده و Fast Gate exact-head در حال اجراست. B2 repository/MT5 و Slice C UI fa/en بازند.
+- REPO-SHOWCASE: دیاگرام روزانه و export renderer در PR مستقل است؛ render gate سبز شده، Android Debug + Room schema هنوز در حال اجراست. README و validator به‌روزرسانی نسخه را بعد از تثبیت B1 می‌گیرند.
+- M3-M4: تلاش قبلی با `Unresolved reference: JSONArray` در `FullAppBackupCodecTest.kt:266` شکست خورده؛ پس از تکمیل TRADE-EDIT باید روی main تازه و به sliceهای metadata و sizing تفکیک شود.
+- تلاش قدیمی TRADE-EDIT با `Unresolved reference: TradeRecordAuditCodec` و شاخه قدیمی backup با `Unresolved reference: biometric` superseded/Blocked هستند؛ کد آن‌ها بدون CI سبز merge نمی‌شود.
 - NATIVE-15 / RC تا تکمیل Fast Gate، Heavy release gate و Device QA مسدود می‌ماند.
 
 ## Needs-User
@@ -31,6 +33,6 @@ CI: PRE-0 snapshot v13 was KSP-generated, committed and passed Android Debug + R
 - اجرای branch archive/delete، حذف refs، milestone administration و Dependabot approvals.
 
 ## اقدام بعدی
-1. اتمام و ادغام Slice A فقط پس از CI سبز exact-head؛ سپس Slice B و Slice C در PRهای جدا.
-2. REPO-SHOWCASE، سپس M3-M4 و گروه‌های Ready بعدی طبق PLAN.
-3. Fast Gate روی exact head شرط merge است؛ Heavy و Device QA جداگانه گزارش شوند.
+1. تکمیل B1 با commit کردن snapshot 14 تولیدشده توسط KSP و عبور Android Debug + Room schema روی exact head؛ سپس B2 و C در PRهای جدا.
+2. REPO-SHOWCASE، M3-M4، N1-N3، O1، O6، O2، O4 و O7 طبق ترتیب مالک.
+3. Fast Gate exact-head شرط merge است؛ Heavy UI/accessibility و Device QA جدا گزارش می‌شوند.
