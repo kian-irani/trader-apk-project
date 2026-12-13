@@ -1,6 +1,14 @@
 name: Documentation link check
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'README*.md'
+      - 'docs/**'
+      - 'assets/**'
+      - 'scripts/check-repo-links.py'
+      - '.github/workflows/link-check.yml'
   workflow_dispatch:
 
 concurrency:
@@ -19,4 +27,4 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check canonical documentation links
-        run: python3 scripts/check-repo-links.py
+        run: python3 scripts/check-repo-links.py --external
