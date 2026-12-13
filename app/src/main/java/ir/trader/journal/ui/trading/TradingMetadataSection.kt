@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -313,7 +314,7 @@ private fun InstrumentMetadataDialog(
         title = { Text(stringResource(if (initial == null) R.string.trading_metadata_add_instrument else R.string.trading_metadata_edit_instrument)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm), modifier = Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
-                OutlinedTextField(symbol, { symbol = it.filter(Char::isLetterOrDigit).plus("").uppercase(Locale.ROOT).take(16) }, label = { Text(stringResource(R.string.trading_metadata_symbol)) }, singleLine = true)
+                OutlinedTextField(symbol, { symbol = it.filter { char -> char.isLetterOrDigit() || char in "._-" }.uppercase(Locale.ROOT).take(16) }, label = { Text(stringResource(R.string.trading_metadata_symbol)) }, singleLine = true)
                 OutlinedTextField(contractSize, { contractSize = it }, label = { Text(stringResource(R.string.trading_metadata_contract_size)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
                 OutlinedTextField(tickSize, { tickSize = it }, label = { Text(stringResource(R.string.trading_metadata_tick_size)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
                 OutlinedTextField(tickValue, { tickValue = it }, label = { Text(stringResource(R.string.trading_metadata_tick_value)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
