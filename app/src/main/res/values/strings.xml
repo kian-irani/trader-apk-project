@@ -268,4 +268,5 @@
     <string name="v2_module_list_separator">, </string>
     <string name="v2_settings_module_enabled_notice">Enabled %1$s and its prerequisites: %2$s</string>
     <string name="v2_settings_module_disabled_notice">Disabled %1$s and hid dependent sections: %2$s. Saved data was not deleted.</string>
+    <string name="v2_onboarding_modules_summary">Selected modules: %1$s</string>
 </resources>
