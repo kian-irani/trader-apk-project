@@ -26,7 +26,7 @@ class FullAppBackupCodecTest {
 
         assertEquals(payload, decoded)
         assertNull(decoded.room.mt5InboxEvents.last().price)
-        assertTrue(encoded.contains("\"schemaVersion\":10"))
+        assertTrue(encoded.contains("\"schemaVersion\":11"))
         assertTrue(encoded.contains("\"tradeSetups\""))
         assertTrue(encoded.contains("\"emotionBefore\":2"))
         assertTrue(encoded.contains("\"planAdherence\":true"))
@@ -40,10 +40,23 @@ class FullAppBackupCodecTest {
     }
 
     @Test
+    fun decodesVersionTenBackupWithoutAccountAndInstrumentMetadata() {
+        val payload = samplePayload()
+        val legacyV10 = withoutTradingMetadataV11(FullAppBackupCodec.encode(payload))
+            .replace("\\"schemaVersion\\":11", "\\"schemaVersion\\":10")
+
+        val decoded = FullAppBackupCodec.decode(legacyV10)
+        assertTrue(decoded.room.tradingAccounts.isEmpty())
+        assertTrue(decoded.room.tradingInstruments.isEmpty())
+        assertNull(decoded.room.tradeRecords.single().accountId)
+        assertEquals(payload.room.tradeRecords.single().accountAlias, decoded.room.tradeRecords.single().accountAlias)
+    }
+
+    @Test
     fun decodesVersionSevenBackupWithoutTradePhotoFields() {
         val payload = samplePayload()
-        val legacyV7 = withoutMt5V10Fields(FullAppBackupCodec.encode(payload))
-            .replace("\"schemaVersion\":10", "\"schemaVersion\":7")
+        val legacyV7 = withoutMt5V10Fields(withoutTradingMetadataV11(FullAppBackupCodec.encode(payload)))
+            .replace("\"schemaVersion\":11", "\"schemaVersion\":7")
 
         assertEquals(withoutMt5V10Fields(payload), FullAppBackupCodec.decode(legacyV7))
         assertTrue(!legacyV7.contains("trade_attachments"))
@@ -52,8 +65,8 @@ class FullAppBackupCodecTest {
     @Test
     fun decodesVersionEightBackupWithoutTradingGoals() {
         val payload = samplePayload()
-        val legacyV8 = withoutMt5V10Fields(FullAppBackupCodec.encode(payload))
-            .replace("\"schemaVersion\":10", "\"schemaVersion\":8")
+        val legacyV8 = withoutMt5V10Fields(withoutTradingMetadataV11(FullAppBackupCodec.encode(payload)))
+            .replace("\"schemaVersion\":11", "\"schemaVersion\":8")
             .replace(Regex(",\"tradingPeriodGoals\":\\[.*?\\]"), "")
 
         val expected = withoutMt5V10Fields(payload).copy(
@@ -65,8 +78,8 @@ class FullAppBackupCodecTest {
     @Test
     fun decodesVersionNineBackupWithoutMt5IdentityAndAutomaticAuditFields() {
         val payload = samplePayload()
-        val legacyV9 = withoutMt5V10Fields(FullAppBackupCodec.encode(payload))
-            .replace("\"schemaVersion\":10", "\"schemaVersion\":9")
+        val legacyV9 = withoutMt5V10Fields(withoutTradingMetadataV11(FullAppBackupCodec.encode(payload)))
+            .replace("\"schemaVersion\":11", "\"schemaVersion\":9")
 
         val decoded = FullAppBackupCodec.decode(legacyV9)
 
@@ -100,9 +113,9 @@ class FullAppBackupCodecTest {
 
     @Test
     fun legacyV6BackupWithoutPlaybookFieldsRestoresWithEmptyDefaults() {
-        val current = withoutMt5V10Fields(FullAppBackupCodec.encode(samplePayload()))
+        val current = withoutMt5V10Fields(withoutTradingMetadataV11(FullAppBackupCodec.encode(samplePayload())))
         val legacy = current
-            .replace("\"schemaVersion\":10", "\"schemaVersion\":6")
+            .replace("\"schemaVersion\":11", "\"schemaVersion\":6")
             .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
             .replace(",\"setupId\":\"setup-1\"", "")
             .replace(",\"setupRuleTitlesJson\":\"{\\\"rule-1\\\":\\\"Retest\\\"}\"", "")
@@ -126,9 +139,9 @@ class FullAppBackupCodecTest {
 
     @Test
     fun legacyV5ReminderWithoutGeneratedMetadataRestoresWithNullDefaults() {
-        val current = FullAppBackupCodec.encode(samplePayload())
+        val current = withoutTradingMetadataV11(FullAppBackupCodec.encode(samplePayload()))
         val legacy = current
-            .replace("\"schemaVersion\":10", "\"schemaVersion\":5")
+            .replace("\"schemaVersion\":11", "\"schemaVersion\":5")
             .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
             .replace(",\"setupId\":\"setup-1\"", "")
             .replace(",\"setupRuleTitlesJson\":\"{\\\"rule-1\\\":\\\"Retest\\\"}\"", "")
@@ -147,7 +160,7 @@ class FullAppBackupCodecTest {
 
     @Test
     fun legacyBackupWithoutSleepProvenanceDecodesWithNullMetadata() {
-        val current = FullAppBackupCodec.encode(samplePayload())
+        val current = withoutTradingMetadataV11(FullAppBackupCodec.encode(samplePayload()))
         val legacy = current
             .replace(",\"sourceRecordId\":\"source-1\"", "")
             .replace(",\"sourceProviderPackageName\":\"com.example.health\"", "")
@@ -163,9 +176,9 @@ class FullAppBackupCodecTest {
 
     @Test
     fun legacyV4WithoutPlannerTemplatesOrGeneratedTaskMetadataRestoresAsManualTasks() {
-        val current = FullAppBackupCodec.encode(samplePayload())
+        val current = withoutTradingMetadataV11(FullAppBackupCodec.encode(samplePayload()))
         val legacy = current
-             .replace("\"schemaVersion\":10", "\"schemaVersion\":4")
+             .replace("\"schemaVersion\":11", "\"schemaVersion\":4")
             .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
             .replace(",\"setupId\":\"setup-1\"", "")
             .replace(",\"setupRuleTitlesJson\":\"{\\\"rule-1\\\":\\\"Retest\\\"}\"", "")
@@ -199,9 +212,9 @@ class FullAppBackupCodecTest {
 
     @Test
     fun decodesLegacyV1TradeRecordsWithUnknownAccountAndCurrencyAsNull() {
-        val current = FullAppBackupCodec.encode(samplePayload())
+        val current = withoutTradingMetadataV11(FullAppBackupCodec.encode(samplePayload()))
         val legacy = withoutMt5V10Fields(current)
-              .replace("\"schemaVersion\":10", "\"schemaVersion\":1")
+              .replace("\"schemaVersion\":11", "\"schemaVersion\":1")
             .replace(",\"tradeSetups\":[{\"id\":\"setup-1\",\"name\":\"Breakout\",\"description\":null,\"rulesJson\":\"[]\",\"isArchived\":false,\"createdAtEpochMillis\":1,\"updatedAtEpochMillis\":2}]", "")
             .replace(",\"setupId\":\"setup-1\"", "")
             .replace(",\"setupRuleTitlesJson\":\"{\\\"rule-1\\\":\\\"Retest\\\"}\"", "")
@@ -223,7 +236,7 @@ class FullAppBackupCodecTest {
     @Test
     fun rejectsUnsupportedSchemaAndMalformedPayload() {
         val payload = FullAppBackupCodec.encode(samplePayload())
-        val futureVersion = payload.replace("\"schemaVersion\":10", "\"schemaVersion\":99")
+        val futureVersion = payload.replace("\"schemaVersion\":11", "\"schemaVersion\":99")
 
         assertTrue(runCatching { FullAppBackupCodec.decode(futureVersion) }.isFailure)
         assertTrue(runCatching { FullAppBackupCodec.decode("{broken") }.isFailure)
@@ -244,6 +257,27 @@ class FullAppBackupCodecTest {
 
         assertTrue(runCatching { FullAppBackupCodec.encode(oversized) }.isFailure)
     }
+
+    private fun withoutTradingMetadataV11(json: String): String {
+        val root = JSONObject(json)
+        val room = root.getJSONObject("room")
+        room.remove("tradingAccounts")
+        room.remove("tradingInstruments")
+        val trades = room.optJSONArray("tradeRecords") ?: JSONArray()
+        for (index in 0 until trades.length()) {
+            trades.getJSONObject(index).remove("accountId")
+        }
+        return root.toString()
+    }
+
+    private fun withoutTradingMetadataV11(payload: FullAppBackupPayload): FullAppBackupPayload =
+        payload.copy(
+            room = payload.room.copy(
+                tradingAccounts = emptyList(),
+                tradingInstruments = emptyList(),
+                tradeRecords = payload.room.tradeRecords.map { it.copy(accountId = null) },
+            ),
+        )
 
     private fun withoutMt5V10Fields(json: String): String {
         val root = JSONObject(json)
@@ -308,6 +342,7 @@ class FullAppBackupCodecTest {
                     emotionAfter = 4,
                     mistakeTagsJson = "[\"FOMO\"]",
                     planAdherence = true,
+                    accountId = "account-1",
                 ),
             ),
             workoutPlans = listOf(WorkoutPlanEntity("plan-1", "Strength", null, 127, true, 1L)),
@@ -323,6 +358,38 @@ class FullAppBackupCodecTest {
             ),
             tradeSetups = listOf(TradeSetupEntity("setup-1", "Breakout", null, "[]", false, 1L, 2L)),
             tradingPeriodGoals = listOf(TradingPeriodGoalEntity("goal-1", "WEEKLY", "REALIZED_R", null, 5.0, 1L, 2L)),
+            tradingAccounts = listOf(
+                TradingAccountEntity(
+                    id = "account-1",
+                    alias = "Monta Primary",
+                    currencyCode = "USD",
+                    balance = 9_000.0,
+                    equity = 10_000.0,
+                    source = "USER_ENTERED",
+                    confirmedAtEpochMillis = 2L,
+                    isArchived = false,
+                    createdAtEpochMillis = 1L,
+                    updatedAtEpochMillis = 2L,
+                ),
+            ),
+            tradingInstruments = listOf(
+                TradingInstrumentEntity(
+                    id = "instrument-xauusd",
+                    accountId = "account-1",
+                    symbol = "XAUUSD",
+                    contractSize = 100_000.0,
+                    tickSize = 0.01,
+                    tickValue = 1.0,
+                    tickValueCurrencyCode = "USD",
+                    lotStep = 0.01,
+                    minimumLot = 0.01,
+                    maximumLot = 10.0,
+                    source = "USER_ENTERED",
+                    confirmedAtEpochMillis = 2L,
+                    createdAtEpochMillis = 1L,
+                    updatedAtEpochMillis = 2L,
+                ),
+            ),
             mt5TradeIdentities = listOf(
                 Mt5TradeIdentityEntity("identity-1", "trade-1", "123456", null, "ORDER_TICKET", "456789", 100L),
             ),
