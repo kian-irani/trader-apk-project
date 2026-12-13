@@ -12,20 +12,27 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import java.math.BigDecimal
-import kotlinx.coroutines.CancellationException
-import ir.trader.journal.ui.components.v2.TraderStepper
-import ir.trader.journal.domain.presentation.TraderPresentation
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
 import ir.trader.journal.data.settings.TradeRiskSettings
-import ir.tradeinternal object RiskStepperValues {
+import ir.trader.journal.domain.presentation.TraderPresentation
+import ir.trader.journal.domain.trading.RuleEvaluation
+import ir.trader.journal.domain.trading.RuleStatus
+import ir.trader.journal.domain.trading.TradeRiskRule
+import ir.trader.journal.ui.components.v2.TraderStepper
+import ir.trader.journal.ui.theme.TraderSpacing
+import java.math.BigDecimal
+import java.util.Locale
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+
+internal object RiskStepperValues {
     const val MIN_INTEGER = 1
     const val MAX_INTEGER = Int.MAX_VALUE
     const val MIN_DRAWDOWN_PERCENT = 0.01
@@ -38,7 +45,7 @@ import ir.tradeinternal object RiskStepperValues {
             ?: return if (direction > 0) MIN_INTEGER.toString() else ""
         if (direction < 0 && current <= MIN_INTEGER) return ""
         val next = TraderPresentation.step(
-            current,
+            current.toDouble(),
             stepSize.toDouble(),
             direction,
             MIN_INTEGER.toDouble(),
@@ -246,14 +253,6 @@ fun TradeRiskSettingsEditor(settings: TradeRiskSettings, onSave: suspend (TradeR
                 modifier = Modifier.fillMaxWidth().testTag("risk_settings_save"),
             ) {
                 Text(stringResource(if (isSaving) R.string.v2_risk_saving else R.string.risk_save))
-            }
-        }
-    }
-}entException) {
-                    message = invalidMessage
-                }
-            }, modifier = Modifier.fillMaxWidth().testTag("risk_settings_save")) {
-                Text(stringResource(R.string.risk_save))
             }
         }
     }
