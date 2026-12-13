@@ -528,7 +528,7 @@
 <string name="life_habits_title">My habits</string>
 <string name="life_habits_empty_title">No habits have been created yet.</string>
 <string name="life_habits_empty_description">Add your first habit to start tracking progress.</string>
-<string name="life_habit_progress">Today's progress: %1$s of %2$s %3$s</string>
+<string name="life_habit_progress">Today\'s progress: %1$s of %2$s %3$s</string>
 <string name="life_habit_add_one">Log +1</string>
 <string name="life_habit_archive">Archive</string>
 <string name="life_habit_add">Add habit</string>
@@ -547,7 +547,7 @@
 <string name="weekday_saturday">Saturday</string>
 <string name="weekday_sunday">Sunday</string>
 <string name="life_reminders_title">Daily reminders</string>
-<string name="life_reminders_permission_description">Reminders use the device's local time. Enable notifications first if permission is not granted.</string>
+<string name="life_reminders_permission_description">Reminders use the device\'s local time. Enable notifications first if permission is not granted.</string>
 <string name="life_enable_notifications">Enable notifications</string>
 <string name="life_reminders_empty_title">No active reminders have been recorded.</string>
 <string name="life_reminders_empty_description">Add personal reminders here. A reminder being displayed does not mean the activity was completed.</string>
