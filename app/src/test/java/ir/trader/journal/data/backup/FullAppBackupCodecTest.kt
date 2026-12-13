@@ -230,7 +230,7 @@ class FullAppBackupCodecTest {
     }
 
     private fun withoutMt5V10Fields(json: String): String = listOf(
-        Regex(""","mt5TradeIdentities":\\[.*?\\]"""),
+        Regex(""","mt5TradeIdentities":\[[^\]]*\]"""),
         Regex(""","eventDetailsJson":null"""),
         Regex(""","autoAppliedTradeId":null"""),
         Regex(""","autoAppliedAction":null"""),
