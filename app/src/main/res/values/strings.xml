@@ -235,8 +235,6 @@
     <string name="v2_welcome_local_first">Local-first and offline by design; your records stay in this device\'s private app storage.</string>
     <string name="v2_welcome_setup_hint">Enable the planner, habits and journal that you need. Every choice can be changed later.</string>
     <string name="v2_onboarding_modules_hint">Tap to choose modules. Prerequisites are enabled automatically; disabling a module never deletes its records.</string>
-    <string name="v2_onboarding_modules_enabled_notice">Required modules were enabled as prerequisites.</string>
-    <string name="v2_onboarding_modules_disabled_notice">Dependent sections were hidden; saved data was not deleted.</string>
     <string name="v2_onboarding_modules_none">No modules selected; you can enable them later.</string>
     <string name="v2_module_title_planner">Daily planning</string>
     <string name="v2_module_title_sleep">Sleep</string>
