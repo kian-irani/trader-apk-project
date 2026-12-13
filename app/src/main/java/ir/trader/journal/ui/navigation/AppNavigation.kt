@@ -207,6 +207,10 @@ fun AppNavigation(container: TraderAppContainer) {
     }
     val tradeSetupsFlow = remember(container) { container.tradeSetupRepository.observeSetups(includeArchived = true) }
     val tradeSetups by tradeSetupsFlow.collectAsState(initial = emptyList<TradeSetup>())
+    val tradingAccountsFlow = remember(container) { container.tradingMetadataRepository.observeAccounts(includeArchived = false) }
+    val tradingAccounts by tradingAccountsFlow.collectAsState(initial = emptyList())
+    val tradingInstrumentsFlow = remember(container) { container.tradingMetadataRepository.observeAllInstruments() }
+    val tradingInstruments by tradingInstrumentsFlow.collectAsState(initial = emptyList())
     val mt5PendingFlow = remember(container) { container.mt5NotificationInboxRepository.observePending() }
     val mt5Pending by mt5PendingFlow.collectAsState(initial = emptyList())
     val mt5RecentFlow = remember(container) { container.mt5NotificationInboxRepository.observeRecent(100) }
@@ -437,6 +441,8 @@ fun AppNavigation(container: TraderAppContainer) {
                     trades = trades.orEmpty(),
                     riskEvaluations = riskEvaluations,
                     setups = tradeSetups,
+                    accounts = tradingAccounts,
+                    instruments = tradingInstruments,
                     localeTag = settings.localeTag,
                     timezoneId = settings.timezoneId,
                     savedFilters = savedTradeFilters,
@@ -444,6 +450,8 @@ fun AppNavigation(container: TraderAppContainer) {
                     onDeleteFilter = { filterId -> container.savedTradeFiltersRepository.delete(filterId) },
                     onSaveSetup = { setup -> scope.launch { container.tradeSetupRepository.saveSetup(setup) } },
                     onArchiveSetup = { setupId -> scope.launch { container.tradeSetupRepository.archiveSetup(setupId) } },
+                    onSaveAccount = { account -> scope.launch { container.tradingMetadataRepository.saveAccount(account) } },
+                    onSaveInstrument = { instrument -> scope.launch { container.tradingMetadataRepository.saveInstrument(instrument) } },
                     pendingNotifications = mt5Pending,
                     recentReviewedNotifications = mt5Recent.filter { it.reviewed },
                     mt5CaptureWarning = mt5CaptureWarning,
