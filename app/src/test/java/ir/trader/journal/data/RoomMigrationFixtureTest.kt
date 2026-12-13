@@ -133,7 +133,7 @@ class RoomMigrationFixtureTest {
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V8_SCHEMA_FIXTURE)
             .addMigrations(TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13,
-                TraderDatabase.MIGRATION_13_14, TraderDatabase.MIGRATION_13_14)
+                TraderDatabase.MIGRATION_13_14)
             .allowMainThreadQueries()
             .build()
         try {
@@ -272,7 +272,7 @@ class RoomMigrationFixtureTest {
             TraderDatabase::class.java,
             TEST_DATABASE_V12_SCHEMA_FIXTURE,
         ).addMigrations(TraderDatabase.MIGRATION_12_13,
-                TraderDatabase.MIGRATION_13_14, TraderDatabase.MIGRATION_13_14)
+                TraderDatabase.MIGRATION_13_14)
             .allowMainThreadQueries()
             .build()
         try {
