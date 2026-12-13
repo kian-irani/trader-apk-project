@@ -2,6 +2,7 @@ package ir.trader.journal.data
 
 import android.database.sqlite.SQLiteDatabase
 import androidx.room.Room
+import ir.trader.journal.data.local.Mt5TradeIdentityEntity
 import ir.trader.journal.data.local.TraderDatabase
 import java.io.File
 import org.json.JSONObject
@@ -245,6 +246,93 @@ class RoomMigrationFixtureTest {
         }
     }
 
+    @Test
+    fun migrationFromExportedV12SchemaPreservesInboxAndAddsMt5IdentityAndAuditColumns() {
+        val context = RuntimeEnvironment.getApplication()
+        context.deleteDatabase(TEST_DATABASE_V12_SCHEMA_FIXTURE)
+        val databaseFile = context.getDatabasePath(TEST_DATABASE_V12_SCHEMA_FIXTURE)
+        databaseFile.parentFile?.mkdirs()
+
+        val legacy = SQLiteDatabase.openOrCreateDatabase(databaseFile, null)
+        createDatabaseFromSchemaFixture(legacy, 12)
+        legacy.execSQL(
+            "INSERT INTO trade_records (id, symbol, direction, entryPrice, volume, openedAtEpochMillis, createdAtEpochMillis, updatedAtEpochMillis) VALUES ('trade-v12', 'XAUUSD', 'BUY', 2000.0, 0.1, 1000, 1000, 1000)",
+        )
+        legacy.execSQL(
+            "INSERT INTO mt5_notification_inbox (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) VALUES ('inbox-v12', 'digest-v12', '123456', 'DEAL', '987654', 'SELL', 0.1, 'XAUUSD', 2010.0, NULL, NULL, 10.0, 'USD', 2000, 2010, 'PENDING')",
+        )
+        legacy.close()
+
+        val migrated = Room.databaseBuilder(
+            context,
+            TraderDatabase::class.java,
+            TEST_DATABASE_V12_SCHEMA_FIXTURE,
+        ).addMigrations(TraderDatabase.MIGRATION_12_13)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            val database = migrated.openHelper.writableDatabase
+            database.query(
+                "SELECT id, deduplicationKey, accountTicket, eventKind, referenceTicket, reviewState FROM mt5_notification_inbox WHERE id = 'inbox-v12'",
+            ).use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals("inbox-v12", cursor.getString(0))
+                assertEquals("digest-v12", cursor.getString(1))
+                assertEquals("123456", cursor.getString(2))
+                assertEquals("DEAL", cursor.getString(3))
+                assertEquals("987654", cursor.getString(4))
+                assertEquals("PENDING", cursor.getString(5))
+            }
+            val migratedColumns = buildSet {
+                database.query("PRAGMA table_info(mt5_notification_inbox)").use { cursor ->
+                    while (cursor.moveToNext()) add(cursor.getString(1))
+                }
+            }
+            assertTrue(
+                migratedColumns.containsAll(
+                    setOf(
+                        "eventDetailsJson",
+                        "autoAppliedTradeId",
+                        "autoAppliedAction",
+                        "autoAppliedBy",
+                        "autoAppliedAtEpochMillis",
+                        "autoUndoneAtEpochMillis",
+                        "autoBeforeJson",
+                        "autoAfterJson",
+                    ),
+                ),
+            )
+            assertEquals(
+                1,
+                database.query(
+                    "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'mt5_trade_identities'",
+                ).use { it.count },
+            )
+            migrated.mt5TradeIdentityDao().insert(
+                Mt5TradeIdentityEntity(
+                    id = "v12-identity",
+                    tradeId = "trade-v12",
+                    accountTicket = "123456",
+                    server = null,
+                    ticketKind = "DEAL_TICKET",
+                    ticketValue = "987654",
+                    createdAtEpochMillis = 2_000L,
+                ),
+            )
+            assertEquals("trade-v12", migrated.mt5TradeIdentityDao().getForTrade("trade-v12").single().tradeId)
+            assertEquals(
+                13,
+                database.query("PRAGMA user_version").use { cursor ->
+                    cursor.moveToFirst()
+                    cursor.getInt(0)
+                },
+            )
+        } finally {
+            migrated.close()
+            context.deleteDatabase(TEST_DATABASE_V12_SCHEMA_FIXTURE)
+        }
+    }
+
     private fun createDatabaseFromSchemaFixture(database: SQLiteDatabase, version: Int) {
         val schemaRelativePath = "ir.trader.journal.data.local.TraderDatabase/$version.json"
         val fixture = sequenceOf(
@@ -285,5 +373,6 @@ class RoomMigrationFixtureTest {
         const val TEST_DATABASE_V7_SCHEMA_FIXTURE = "trader-migration-v7-schema-fixture"
         const val TEST_DATABASE_V8_SCHEMA_FIXTURE = "trader-migration-v8-schema-fixture"
         const val TEST_DATABASE_V10_SCHEMA_FIXTURE = "trader-migration-v10-schema-fixture"
+        const val TEST_DATABASE_V12_SCHEMA_FIXTURE = "trader-migration-v12-v13-schema-fixture"
     }
 }
