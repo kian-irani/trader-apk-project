@@ -2,7 +2,7 @@
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main: 39e688891cee457b34a6d375902ec4d4653569a0; Room schema v14 · full-app backup codec v11.
-CI: PRs #412, #415, #417 and #418 passed Android Debug + Room schema on exact heads; #418 merged as 39e68889.
+CI: PRs #412, #415, #417 and #418 passed Android Debug + Room schema on exact heads; #418 merged as 39e68889; #419 awaits exact-head CI.
 
 ## Milestone states
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
