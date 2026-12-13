@@ -58,6 +58,7 @@ class Mt5NotificationImportRepository(
                 direction = event.side.name,
                 entryPrice = entryPrice,
                 stopLoss = event.stopLoss,
+                initialStopLoss = event.stopLoss,
                 takeProfit = event.takeProfit,
                 exitPrice = null,
                 volume = event.volume,
@@ -334,6 +335,7 @@ class Mt5NotificationImportRepository(
         direction = TradeDirection.valueOf(direction),
         entryPrice = entryPrice,
         stopLoss = stopLoss,
+        initialStopLoss = initialStopLoss,
         takeProfit = takeProfit,
         exitPrice = exitPrice,
         volume = volume,
@@ -349,6 +351,8 @@ class Mt5NotificationImportRepository(
         emotionBefore = emotionBefore,
         emotionAfter = emotionAfter,
         planAdherence = planAdherence,
+        manualMarkPrice = manualMarkPrice,
+        manualMarkAtEpochMillis = manualMarkAtEpochMillis,
     )
 
     private companion object {
