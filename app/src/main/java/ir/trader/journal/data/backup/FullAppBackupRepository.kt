@@ -141,6 +141,7 @@ class FullAppBackupRepository(
         "habits" to habits.size,
         "habit_logs" to habitLogs.size,
         "trade_records" to tradeRecords.size,
+        "trade_edit_history" to tradeEditHistory.size,
         "workout_plans" to workoutPlans.size,
         "workout_sessions" to workoutSessions.size,
         "exercise_sets" to exerciseSets.size,
