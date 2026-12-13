@@ -10,6 +10,7 @@ import ir.trader.journal.data.local.HabitEntity
 import ir.trader.journal.data.local.HabitLogEntity
 import ir.trader.journal.data.local.HydrationEntryEntity
 import ir.trader.journal.data.local.Mt5NotificationInboxEntity
+import ir.trader.journal.data.local.Mt5TradeIdentityEntity
 import ir.trader.journal.data.local.NutritionEntryEntity
 import ir.trader.journal.data.local.PlannerTaskEntity
 import ir.trader.journal.data.local.PlannerTemplateEntity
@@ -26,7 +27,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 /**
- * Complete in-memory logical snapshot of the 18 portable Room tables.
+ * Complete in-memory logical snapshot of the 19 portable Room tables.
  * Trade photo metadata and files are device-local and deliberately excluded from this snapshot.
  */
 data class FullAppRoomSnapshot(
@@ -49,6 +50,7 @@ data class FullAppRoomSnapshot(
     val plannerTemplates: List<PlannerTemplateEntity> = emptyList(),
     val tradeSetups: List<TradeSetupEntity> = emptyList(),
     val tradingPeriodGoals: List<TradingPeriodGoalEntity> = emptyList(),
+    val mt5TradeIdentities: List<Mt5TradeIdentityEntity> = emptyList(),
 )
 
 class FullAppRoomBackupRepository(
@@ -80,6 +82,7 @@ class FullAppRoomBackupRepository(
                 plannerTemplates = database.plannerTemplateDao().observeAll().first(),
                 tradeSetups = database.tradeSetupDao().observeAll().first(),
                 tradingPeriodGoals = database.tradingPeriodGoalDao().observeAll().first(),
+                mt5TradeIdentities = database.mt5TradeIdentityDao().getAll(),
             ).also(::validateSnapshot)
         }
 
@@ -94,6 +97,7 @@ class FullAppRoomBackupRepository(
             val habits = database.habitDao()
             val workout = database.workoutDao()
             val inbox = database.mt5NotificationInboxDao()
+            val mt5Identities = database.mt5TradeIdentityDao()
             val templates = database.plannerTemplateDao()
             val tradeSetups = database.tradeSetupDao()
             val tradingGoals = database.tradingPeriodGoalDao()
@@ -103,6 +107,7 @@ class FullAppRoomBackupRepository(
             templates.clearAll()
             tradeSetups.clearAll()
             tradingGoals.clearAll()
+            mt5Identities.clearAll()
             database.financeTransactionDao().clearAll()
             database.calendarEventDao().clearAll()
             database.focusSessionDao().clearAll()
@@ -125,6 +130,7 @@ class FullAppRoomBackupRepository(
             snapshot.habits.forEach { habits.upsertHabit(it) }
             snapshot.habitLogs.forEach { habits.upsertLog(it) }
             snapshot.tradeRecords.forEach { database.tradeRecordDao().upsert(it) }
+            mt5Identities.insertAll(snapshot.mt5TradeIdentities)
             snapshot.workoutPlans.forEach { workout.upsertPlan(it) }
             snapshot.workoutSessions.forEach { workout.upsertSession(it) }
             snapshot.exerciseSets.forEach { workout.upsertSet(it) }
@@ -188,6 +194,7 @@ class FullAppRoomBackupRepository(
         unique("calendar events", snapshot.calendarEvents.map { it.id })
         unique("finance transactions", snapshot.financeTransactions.map { it.id })
         unique("MT5 inbox events", snapshot.mt5InboxEvents.map { it.id })
+        unique("MT5 trade identities", snapshot.mt5TradeIdentities.map { it.id })
 
         require(snapshot.dailyTaskStatuses.map { it.taskId to it.dateEpochDay }.distinct().size == snapshot.dailyTaskStatuses.size) {
             "Duplicate daily task status keys"
@@ -197,6 +204,20 @@ class FullAppRoomBackupRepository(
         }
         require(snapshot.mt5InboxEvents.map { it.deduplicationKey }.distinct().size == snapshot.mt5InboxEvents.size) {
             "Duplicate MT5 notification deduplication keys"
+        }
+
+        require(snapshot.mt5TradeIdentities.all { identity ->
+            identity.tradeId.isNotBlank() &&
+                identity.accountTicket.matches(Regex("[0-9]{1,32}")) &&
+                (identity.server == null ||
+                    (identity.server == identity.server.trim() && identity.server.isNotBlank() && identity.server.length <= 128)) &&
+                identity.ticketKind in setOf("POSITION_TICKET", "ORDER_TICKET", "DEAL_TICKET") &&
+                identity.ticketValue.matches(Regex("[0-9]{1,32}")) &&
+                identity.createdAtEpochMillis > 0L
+        }) { "Invalid MT5 trade identity in backup" }
+        val tradeIds = snapshot.tradeRecords.map { it.id }.toSet()
+        require(snapshot.mt5TradeIdentities.all { it.tradeId in tradeIds }) {
+            "MT5 trade identity references a missing trade"
         }
 
         val taskIds = snapshot.plannerTasks.map { it.id }.toSet()
