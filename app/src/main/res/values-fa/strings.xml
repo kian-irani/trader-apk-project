@@ -235,8 +235,6 @@
     <string name="v2_welcome_local_first">طراحی محلی و آفلاین؛ داده‌ها در فضای خصوصی همین دستگاه نگهداری می‌شوند.</string>
     <string name="v2_welcome_setup_hint">برنامه روزانه، عادت‌ها و ژورنال را مطابق نیازتان فعال کنید؛ همه انتخاب‌ها بعداً قابل تغییرند.</string>
     <string name="v2_onboarding_modules_hint">بخش‌ها را با لمس انتخاب کنید؛ پیش‌نیازها خودکار فعال می‌شوند و با خاموش‌کردن، سوابق حذف نمی‌شوند.</string>
-    <string name="v2_onboarding_modules_enabled_notice">پیش‌نیازهای لازم برای این بخش نیز فعال شدند.</string>
-    <string name="v2_onboarding_modules_disabled_notice">بخش‌های وابسته پنهان شدند؛ داده‌های ثبت‌شده حذف نمی‌شوند.</string>
     <string name="v2_onboarding_modules_none">بدون انتخاب؛ بعداً قابل فعال‌سازی است.</string>
     <string name="v2_module_title_planner">برنامه‌ریزی روزانه</string>
     <string name="v2_module_title_sleep">خواب</string>
