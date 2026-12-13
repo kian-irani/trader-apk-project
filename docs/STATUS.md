@@ -2,7 +2,7 @@
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Room schema v14 · full-app backup codec v11.
-CI: MT5-AUTO and REPO-SHOWCASE merged to main; main Android Debug + Room CI was green after PR #402 and #403. M3-M4 is in progress on PR #404; its first run stopped at docs/schema-version drift, not compilation. TRADE-EDIT remains Blocked after two CI fix cycles.
+CI: MT5-AUTO and REPO-SHOWCASE are merged to main. M3-M4 is in progress on its topic branch; the latest Fast Gate stopped at documentation consistency before Gradle. TRADE-EDIT remains Blocked after two CI fix cycles.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
