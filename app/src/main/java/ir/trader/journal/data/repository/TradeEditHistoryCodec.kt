@@ -57,5 +57,5 @@ internal object TradeEditHistoryCodec {
     }
 
     private fun JSONObject.optionalString(key: String): String? =
-        if (!has(key) || isNull(key)) null else optString(key).takeIf { it.isNotEmpty() }
+        if (!has(key) || isNull(key)) null else optString(key)
 }
