@@ -10,6 +10,7 @@ interface TradingMetadataRepository {
     suspend fun saveAccount(account: TradingAccountProfile)
     suspend fun archiveAccount(accountId: String, archived: Boolean, updatedAtEpochMillis: Long)
     fun observeInstruments(accountId: String): Flow<List<TradingInstrumentProfile>>
+    fun observeAllInstruments(): Flow<List<TradingInstrumentProfile>>
     suspend fun saveInstrument(instrument: TradingInstrumentProfile)
     suspend fun deleteInstrument(instrumentId: String)
 }
