@@ -208,12 +208,21 @@ data class TradeRecord(
     val emotionAfter: Int? = null,
     val mistakeTags: List<String> = emptyList(),
     val planAdherence: Boolean? = null,
+    /** Stop loss at entry. Realized R is always measured against this, never against later stop moves. Null on legacy rows. */
+    val initialStopLoss: Double? = null,
+    /** Optional user-typed price for offline floating R of an open position. Never fetched or invented. */
+    val manualMarkPrice: Double? = null,
+    val manualMarkAtEpochMillis: Long? = null,
 ) {
     init {
         require(id.isNotBlank() && symbol.matches(Regex("[A-Z0-9._-]{1,16}")))
         require(entryPrice.isFinite() && entryPrice > 0.0)
         require(stopLoss == null || (stopLoss.isFinite() && stopLoss > 0.0))
         require(takeProfit == null || (takeProfit.isFinite() && takeProfit > 0.0))
+        require(initialStopLoss == null || (initialStopLoss.isFinite() && initialStopLoss > 0.0))
+        require(manualMarkPrice == null || (manualMarkPrice.isFinite() && manualMarkPrice > 0.0))
+        require((manualMarkPrice == null) == (manualMarkAtEpochMillis == null))
+        require(manualMarkAtEpochMillis == null || manualMarkAtEpochMillis > 0L)
         require(exitPrice == null || (exitPrice.isFinite() && exitPrice > 0.0))
         require(volume == null || (volume.isFinite() && volume > 0.0))
         require(profitLoss == null || profitLoss.isFinite())
@@ -236,10 +245,12 @@ data class TradeRecord(
         when (direction) {
             TradeDirection.BUY -> {
                 require(stopLoss == null || stopLoss < entryPrice) { "Buy stop loss must be below entry price" }
+                require(initialStopLoss == null || initialStopLoss < entryPrice) { "Buy initial stop loss must be below entry price" }
                 require(takeProfit == null || takeProfit > entryPrice) { "Buy take profit must be above entry price" }
             }
             TradeDirection.SELL -> {
                 require(stopLoss == null || stopLoss > entryPrice) { "Sell stop loss must be above entry price" }
+                require(initialStopLoss == null || initialStopLoss > entryPrice) { "Sell initial stop loss must be above entry price" }
                 require(takeProfit == null || takeProfit < entryPrice) { "Sell take profit must be below entry price" }
             }
         }
