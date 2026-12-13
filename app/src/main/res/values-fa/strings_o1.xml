@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_lock_title">قفل برنامه</string>
+    <string name="app_lock_summary">صفحه‌های خصوصی را با PIN برنامه محافظت کنید. PIN به‌صورت متن ذخیره نمی‌شود؛ برای بازیابی، قفل امن دستگاه لازم است.</string>
+    <string name="app_lock_status_enabled">قفل برنامه فعال است.</string>
+    <string name="app_lock_status_disabled">قفل برنامه غیرفعال است.</string>
+    <string name="app_lock_device_lock_required">ابتدا برای خود دستگاه قفل صفحه امن تنظیم کنید. در صورت فراموشی PIN برنامه، همین قفل مسیر بازیابی خواهد بود.</string>
+    <string name="app_lock_open_device_security">بازکردن تنظیمات امنیت دستگاه</string>
+    <string name="app_lock_new_pin">PIN جدید برنامه (۴ تا ۸ رقم)</string>
+    <string name="app_lock_confirm_new_pin">تکرار PIN برنامه</string>
+    <string name="app_lock_pin_label">PIN برنامه</string>
+    <string name="app_lock_current_pin">PIN فعلی برنامه</string>
+    <string name="app_lock_enable_button">فعال‌کردن قفل برنامه</string>
+    <string name="app_lock_use_biometrics">اجازه ورود با اثر انگشت یا زیست‌سنجی قوی</string>
+    <string name="app_lock_biometrics_unavailable">زیست‌سنجی قوی ثبت یا در دسترس نیست. ورود با PIN برنامه همچنان فعال است.</string>
+    <string name="app_lock_change_pin">تغییر PIN برنامه</string>
+    <string name="app_lock_disable">غیرفعال‌کردن قفل برنامه</string>
+    <string name="app_lock_save_pin">ذخیره PIN</string>
+    <string name="app_lock_cancel">انصراف</string>
+    <string name="app_lock_disable_confirm_title">قفل برنامه غیرفعال شود؟</string>
+    <string name="app_lock_disable_confirm_detail">PIN فعلی برنامه را وارد کنید. هیچ سابقه محلی تغییر یا حذف نمی‌شود.</string>
+    <string name="app_lock_operation_success">تنظیمات قفل برنامه به‌روزرسانی شد.</string>
+    <string name="app_lock_pin_invalid">۴ تا ۸ رقم وارد کنید؛ از ارقام تکراری یا پشت‌سرهم استفاده نکنید.</string>
+    <string name="app_lock_pin_mismatch">دو PIN واردشده یکسان نیستند.</string>
+    <string name="app_lock_wrong_pin">PIN برنامه اشتباه است.</string>
+    <string name="app_lock_locked_out">تعداد تلاش‌ها بیش از حد است. حدود %1$d ثانیه دیگر دوباره امتحان کنید.</string>
+    <string name="app_lock_recovery_required">بررسی امن PIN در دسترس نیست. با رمز قفل صفحه دستگاه، PIN جدیدی تنظیم کنید؛ اطلاعات برنامه دست‌نخورده می‌ماند.</string>
+    <string name="app_lock_not_configured">قفل برنامه تنظیم نشده است.</string>
+    <string name="app_lock_gate_title">برنامه قفل است</string>
+    <string name="app_lock_gate_subtitle">برای نمایش برنامه‌ریز و سوابق خصوصی معاملات، PIN برنامه را وارد کنید.</string>
+    <string name="app_lock_unlock_button">بازکردن قفل</string>
+    <string name="app_lock_use_biometrics_button">ورود با زیست‌سنجی</string>
+    <string name="app_lock_recovery_button">PIN را فراموش کرده‌اید؟ بازیابی با قفل دستگاه</string>
+    <string name="app_lock_recovery_unavailable">بازیابی به قفل امن صفحه دستگاه نیاز دارد. هنوز می‌توانید با PIN برنامه وارد شوید.</string>
+    <string name="app_lock_recovery_title">بازیابی قفل برنامه</string>
+    <string name="app_lock_recovery_subtitle">برای بازنشانی PIN برنامه، قفل صفحه دستگاه را تأیید کنید.</string>
+    <string name="app_lock_recovery_pin_title">PIN جدید انتخاب کنید</string>
+    <string name="app_lock_recovery_pin_detail">قفل دستگاه تأیید شد. یک PIN جدید ۴ تا ۸ رقمی بسازید.</string>
+    <string name="app_lock_biometric_prompt_title">بازکردن قفل دستیار زندگی و ترید</string>
+    <string name="app_lock_biometric_prompt_subtitle">از روش زیست‌سنجی قوی ثبت‌شده استفاده کنید.</string>
+    <string name="app_lock_use_pin">استفاده از PIN برنامه</string>
+</resources>
