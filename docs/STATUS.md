@@ -1,7 +1,7 @@
 # وضعیت جاری پروژه
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
-Room schema v12 · full-app backup codec v9.
+Room schema v13 · full-app backup codec v10.
 CI: main recovery is buildable. GOALS-ALERTS and TRADE-SHOT are integrated; MODULES-SMART is next Ready. TRADE-EDIT remains Blocked after two CI fix cycles.
 
 ## Milestone states — canonical docs-sync table
