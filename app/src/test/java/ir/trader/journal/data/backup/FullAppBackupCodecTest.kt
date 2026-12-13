@@ -5,6 +5,7 @@ import ir.trader.journal.data.repository.ReminderBackupSnapshot
 import ir.trader.journal.domain.model.Reminder
 import ir.trader.journal.domain.model.ReminderLog
 import ir.trader.journal.domain.model.ReminderOutcome
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNull
@@ -244,17 +245,27 @@ class FullAppBackupCodecTest {
         assertTrue(runCatching { FullAppBackupCodec.encode(oversized) }.isFailure)
     }
 
-    private fun withoutMt5V10Fields(json: String): String = listOf(
-        Regex(""","mt5TradeIdentities":\[[^\]]*\]"""),
-        Regex(""","eventDetailsJson":null"""),
-        Regex(""","autoAppliedTradeId":null"""),
-        Regex(""","autoAppliedAction":null"""),
-        Regex(""","autoAppliedBy":null"""),
-        Regex(""","autoAppliedAtEpochMillis":null"""),
-        Regex(""","autoUndoneAtEpochMillis":null"""),
-        Regex(""","autoBeforeJson":null"""),
-        Regex(""","autoAfterJson":null"""),
-    ).fold(json) { current, pattern -> current.replace(pattern, "") }
+    private fun withoutMt5V10Fields(json: String): String {
+        val root = JSONObject(json)
+        val room = root.getJSONObject("room")
+        room.remove("mt5TradeIdentities")
+        val inboxEvents = room.optJSONArray("mt5InboxEvents") ?: return root.toString()
+        val newFields = listOf(
+            "eventDetailsJson",
+            "autoAppliedTradeId",
+            "autoAppliedAction",
+            "autoAppliedBy",
+            "autoAppliedAtEpochMillis",
+            "autoUndoneAtEpochMillis",
+            "autoBeforeJson",
+            "autoAfterJson",
+        )
+        for (index in 0 until inboxEvents.length()) {
+            val event = inboxEvents.getJSONObject(index)
+            newFields.forEach(event::remove)
+        }
+        return root.toString()
+    }
 
     private fun withoutMt5V10Fields(payload: FullAppBackupPayload): FullAppBackupPayload =
         payload.copy(
