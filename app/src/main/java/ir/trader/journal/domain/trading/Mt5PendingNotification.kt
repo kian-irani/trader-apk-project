@@ -17,4 +17,10 @@ data class Mt5PendingNotification(
     val postedAtEpochMillis: Long,
     val capturedAtEpochMillis: Long,
     val reviewed: Boolean,
+    val eventDetails: Mt5NotificationEvent? = null,
+    val autoAppliedTradeId: String? = null,
+    val autoAppliedAction: String? = null,
+    val autoAppliedBy: String? = null,
+    val autoAppliedAtEpochMillis: Long? = null,
+    val autoUndoneAtEpochMillis: Long? = null,
 )

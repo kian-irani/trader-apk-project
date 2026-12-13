@@ -10,6 +10,7 @@ import ir.trader.journal.data.local.HabitEntity
 import ir.trader.journal.data.local.HabitLogEntity
 import ir.trader.journal.data.local.HydrationEntryEntity
 import ir.trader.journal.data.local.Mt5NotificationInboxEntity
+import ir.trader.journal.data.local.Mt5TradeIdentityEntity
 import ir.trader.journal.data.local.NutritionEntryEntity
 import ir.trader.journal.data.local.PlannerTaskEntity
 import ir.trader.journal.data.local.PlannerTemplateEntity
@@ -34,7 +35,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class FullAppRoomBackupRepositoryTest {
     @Test
-    fun exportsAndAtomicallyRestoresAllEighteenPortableRoomTables() = runBlocking {
+    fun exportsAndAtomicallyRestoresAllNineteenPortableRoomTables() = runBlocking {
         val database = newDatabase()
         try {
             seedAllTables(database)
@@ -59,6 +60,7 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals(1, snapshot.plannerTemplates.size)
             assertEquals(1, snapshot.tradeSetups.size)
             assertEquals(1, snapshot.tradingPeriodGoals.size)
+            assertEquals(1, snapshot.mt5TradeIdentities.size)
 
             database.plannerTaskDao().upsertTask(
                 PlannerTaskEntity("extra-task", "Extra", null, "general", null, null, null, 1, 0, true, 3L, 3L),
@@ -95,6 +97,10 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals(1, database.financeTransactionDao().observeAll().first().size)
             assertEquals(2, database.mt5NotificationInboxDao().observeRecent(500).first().size)
             assertEquals(1, database.mt5NotificationInboxDao().observeRecent(500).first().count { it.price == null })
+            val restoredIdentity = database.mt5TradeIdentityDao().getForTrade("trade-1").single()
+            assertEquals("123456", restoredIdentity.accountTicket)
+            assertEquals("ORDER_TICKET", restoredIdentity.ticketKind)
+            assertEquals("987654", restoredIdentity.ticketValue)
             val restoredGenerated = database.plannerTaskDao().observeAll().first().single()
             assertEquals("template-1", restoredGenerated.generatedFromTemplateId)
             assertEquals(3, restoredGenerated.generatedFromTemplateVersion)
@@ -186,6 +192,17 @@ class FullAppRoomBackupRepositoryTest {
                 emotionAfter = 4,
                 mistakeTagsJson = "[\"FOMO\"]",
                 planAdherence = true,
+            ),
+        )
+        database.mt5TradeIdentityDao().insert(
+            Mt5TradeIdentityEntity(
+                id = "identity-1",
+                tradeId = "trade-1",
+                accountTicket = "123456",
+                server = null,
+                ticketKind = "ORDER_TICKET",
+                ticketValue = "987654",
+                createdAtEpochMillis = 100_000L,
             ),
         )
         database.workoutDao().upsertPlan(WorkoutPlanEntity("plan-1", "Strength", null, 127, true, 1L))

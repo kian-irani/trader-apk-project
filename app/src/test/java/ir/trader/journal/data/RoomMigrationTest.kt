@@ -49,7 +49,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val room = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12)
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13)
             .allowMainThreadQueries()
             .build()
         try {
@@ -73,7 +73,7 @@ class RoomMigrationTest {
                 assertTrue(cursor.isNull(1))
                 assertTrue(cursor.isNull(2))
             }
-            assertEquals(12, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(13, migrated.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
             migrated.query("SELECT generatedFromTemplateId, generatedFromTemplateVersion, generatedFingerprint FROM planner_tasks WHERE id='task-v1'").use { cursor ->
                 assertTrue(cursor.moveToFirst())
                 assertTrue(cursor.isNull(0))
@@ -107,9 +107,10 @@ class RoomMigrationTest {
         val legacy = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V8)
             .allowMainThreadQueries()
             .build()
-        legacy.openHelper.writableDatabase.execSQL("DROP TABLE IF EXISTS planner_templates")
-        legacy.openHelper.writableDatabase.execSQL("DROP INDEX IF EXISTS index_planner_templates_updatedAtEpochMillis")
         rewindTradeJournalToV9(legacy.openHelper.writableDatabase)
+        // v8 predates the 8→9 migration that creates planner_templates.
+        legacy.openHelper.writableDatabase.execSQL("DROP INDEX IF EXISTS index_planner_templates_updatedAtEpochMillis")
+        legacy.openHelper.writableDatabase.execSQL("DROP TABLE IF EXISTS planner_templates")
         legacy.openHelper.writableDatabase.execSQL("CREATE TABLE planner_tasks_v8 (id TEXT NOT NULL, title TEXT NOT NULL, description TEXT, category TEXT NOT NULL, scheduledDateEpochDay INTEGER, startMinuteOfDay INTEGER, durationMinutes INTEGER, priority INTEGER NOT NULL, repeatDaysMask INTEGER NOT NULL, isEnabled INTEGER NOT NULL, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
         legacy.openHelper.writableDatabase.execSQL("INSERT INTO planner_tasks_v8 VALUES ('kept-v8','Existing planner item','note','routine',21000,480,30,3,127,1,10,11)")
         legacy.openHelper.writableDatabase.execSQL("DROP TABLE planner_tasks")
@@ -120,7 +121,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V8)
-            .addMigrations(TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12)
+            .addMigrations(TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13)
             .allowMainThreadQueries()
             .build()
         try {
@@ -138,7 +139,7 @@ class RoomMigrationTest {
                 assertTrue(cursor.moveToFirst())
                 assertEquals(0, cursor.getInt(0))
             }
-            assertEquals(12, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(13, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V8)
@@ -174,7 +175,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V7)
-            .addMigrations(TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12)
+            .addMigrations(TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13)
             .allowMainThreadQueries()
             .build()
         try {
@@ -190,7 +191,7 @@ class RoomMigrationTest {
                 }
             }
             assertTrue(priceIsNullable)
-            assertEquals(12, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(13, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
             database.execSQL(
                 "INSERT INTO mt5_notification_inbox (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) VALUES ('market-order', 'market-digest', '111111', 'ORDER', '900002', 'SELL', 0.02, 'BTCUSD', NULL, NULL, NULL, NULL, NULL, 120, 130, 'PENDING')",
             )
@@ -221,7 +222,7 @@ class RoomMigrationTest {
         legacy.close()
 
         val migrated = Room.databaseBuilder(context, TraderDatabase::class.java, TEST_DATABASE_V9)
-            .addMigrations(TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12)
+            .addMigrations(TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13)
             .allowMainThreadQueries()
             .build()
         try {
@@ -247,7 +248,7 @@ class RoomMigrationTest {
                 assertTrue(cursor.moveToFirst())
                 assertEquals(0, cursor.getInt(0))
             }
-            assertEquals(12, current.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(13, current.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V9)
@@ -255,6 +256,55 @@ class RoomMigrationTest {
     }
 
     private fun rewindTradeJournalToV9(database: SupportSQLiteDatabase) {
+        // These tables/columns were added after v9. Reconstruct the exact v12 inbox shape so
+        // the 9→10→11→12→13 chain under test exercises every migration rather than colliding
+        // with objects left behind by Room's current-schema test database factory.
+        database.execSQL("DROP TABLE IF EXISTS mt5_trade_identities")
+        database.execSQL("DROP TABLE IF EXISTS trade_attachments")
+        database.execSQL("DROP TABLE IF EXISTS trading_period_goals")
+        database.execSQL(
+            """
+            CREATE TABLE mt5_notification_inbox_v12 (
+                id TEXT NOT NULL,
+                deduplicationKey TEXT NOT NULL,
+                accountTicket TEXT NOT NULL,
+                eventKind TEXT NOT NULL,
+                referenceTicket TEXT NOT NULL,
+                side TEXT NOT NULL,
+                volume REAL NOT NULL,
+                symbol TEXT NOT NULL,
+                price REAL,
+                stopLoss REAL,
+                takeProfit REAL,
+                profit REAL,
+                profitCurrency TEXT,
+                postedAtEpochMillis INTEGER NOT NULL,
+                capturedAtEpochMillis INTEGER NOT NULL,
+                reviewState TEXT NOT NULL,
+                PRIMARY KEY(id)
+            )
+            """.trimIndent(),
+        )
+        database.execSQL(
+            """
+            INSERT INTO mt5_notification_inbox_v12 (
+                id, deduplicationKey, accountTicket, eventKind, referenceTicket, side,
+                volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency,
+                postedAtEpochMillis, capturedAtEpochMillis, reviewState
+            )
+            SELECT
+                id, deduplicationKey, accountTicket, eventKind, referenceTicket, side,
+                volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency,
+                postedAtEpochMillis, capturedAtEpochMillis, reviewState
+            FROM mt5_notification_inbox
+            """.trimIndent(),
+        )
+        database.execSQL("DROP TABLE mt5_notification_inbox")
+        database.execSQL("ALTER TABLE mt5_notification_inbox_v12 RENAME TO mt5_notification_inbox")
+        database.execSQL("CREATE UNIQUE INDEX index_mt5_notification_inbox_deduplicationKey ON mt5_notification_inbox(deduplicationKey)")
+        database.execSQL("CREATE INDEX index_mt5_notification_inbox_postedAtEpochMillis ON mt5_notification_inbox(postedAtEpochMillis)")
+        database.execSQL("CREATE INDEX index_mt5_notification_inbox_reviewState ON mt5_notification_inbox(reviewState)")
+
         database.execSQL("DROP INDEX IF EXISTS index_trade_records_setupId")
         database.execSQL(
             "CREATE TABLE trade_records_v9 (id TEXT NOT NULL, symbol TEXT NOT NULL, direction TEXT NOT NULL, entryPrice REAL NOT NULL, stopLoss REAL, takeProfit REAL, exitPrice REAL, volume REAL, openedAtEpochMillis INTEGER NOT NULL, closedAtEpochMillis INTEGER, profitLoss REAL, notes TEXT, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, accountAlias TEXT, profitCurrencyCode TEXT, mt5AccountTicket TEXT, PRIMARY KEY(id))",

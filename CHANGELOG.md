@@ -1,3 +1,9 @@
+## Unreleased — MT5 exact-match auto-close and audit
+
+- Persist parsed MT5 ticket identities per trade and preserve structured event details without storing raw notification text.
+- Auto-apply only a unique full-volume DEAL close matching the exact MT5 account and source-backed ticket; unsupported, incomplete and ambiguous events remain in Review.
+- Record before/after audit snapshots, expose a visible Undo, and refuse Undo when a later edit changed the trade. Add Room 12→13 migration and backup codec v10 with v9 backward restore.
+
 ## Unreleased — Smart module management
 
 - Validate module IDs, recover stale DataStore selections, restore prerequisites, report exact dependency changes in Settings/Onboarding and cover all module routes plus saved-state restoration.

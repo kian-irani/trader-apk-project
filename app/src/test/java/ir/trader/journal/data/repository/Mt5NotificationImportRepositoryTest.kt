@@ -4,6 +4,10 @@ import androidx.room.Room
 import ir.trader.journal.data.local.Mt5NotificationInboxEntity
 import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.TraderDatabase
+import ir.trader.journal.domain.trading.Mt5EventKind
+import ir.trader.journal.domain.trading.Mt5NotificationEvent
+import ir.trader.journal.domain.trading.Mt5LevelChange
+import ir.trader.journal.domain.trading.Mt5TradeSide
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -307,9 +311,14 @@ class Mt5NotificationImportRepositoryTest {
         val database = newDatabase()
         try {
             val inbox = database.mt5NotificationInboxDao()
+            val pending = pendingEvent(id = "out-of-order-close", side = "SELL")
+            val outOfOrderEvent = requireNotNull(
+                Mt5NotificationEventCodec.decode(pending.eventDetailsJson),
+            ).copy(postedAtEpochMillis = 1_600_000_000_000L)
             inbox.insertIfNew(
-                pendingEvent(id = "out-of-order-close", side = "SELL").copy(
+                pending.copy(
                     postedAtEpochMillis = 1_600_000_000_000L,
+                    eventDetailsJson = Mt5NotificationEventCodec.encode(outOfOrderEvent),
                 ),
             )
             val original = openTrade()
@@ -329,6 +338,352 @@ class Mt5NotificationImportRepositoryTest {
         }
     }
 
+    @Test
+    fun manualOpenImportPersistsOnlySourceBackedAccountTicketIdentities() = runBlocking {
+        val database = newDatabase()
+        try {
+            val opening = pendingEvent(
+                id = "identity-open",
+                side = "BUY",
+                relatedOrderTicket = "112233",
+            )
+            database.mt5NotificationInboxDao().insertIfNew(opening)
+
+            val tradeId = Mt5NotificationImportRepository(database)
+                .importAsNewOpenTrade("identity-open")
+            assertNotNull(tradeId)
+
+            val identities = database.mt5TradeIdentityDao().getForTrade(requireNotNull(tradeId))
+            assertEquals(
+                setOf("DEAL_TICKET" to "987654", "ORDER_TICKET" to "112233"),
+                identities.map { it.ticketKind to it.ticketValue }.toSet(),
+            )
+            assertTrue(identities.all { it.accountTicket == "123456" && it.server == null })
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun exactMatchedCloseDealAutoAppliesAndUndoRestoresTheOriginalTrade() = runBlocking {
+        val database = newDatabase()
+        try {
+            val original = openTrade().copy(mt5AccountTicket = "123456")
+            database.tradeRecordDao().upsert(original)
+            database.mt5TradeIdentityDao().insert(
+                ir.trader.journal.data.local.Mt5TradeIdentityEntity(
+                    id = "known-order-identity",
+                    tradeId = original.id,
+                    accountTicket = "123456",
+                    server = null,
+                    ticketKind = "ORDER_TICKET",
+                    ticketValue = "112233",
+                    createdAtEpochMillis = original.openedAtEpochMillis,
+                ),
+            )
+            val close = pendingEvent(
+                id = "auto-close",
+                side = "SELL",
+                profit = 12.5,
+                relatedOrderTicket = "112233",
+            )
+            database.mt5NotificationInboxDao().insertIfNew(close)
+
+            val repository = Mt5NotificationImportRepository(database)
+            val outcome = repository.autoApplyByDeduplicationKey(close.deduplicationKey)
+
+            assertEquals(
+                Mt5AutoApplyOutcome.Applied(original.id, "RELATED_ORDER_TICKET"),
+                outcome,
+            )
+            assertEquals(
+                Mt5AutoApplyOutcome.NotPending,
+                repository.autoApplyByDeduplicationKey(close.deduplicationKey),
+            )
+            val appliedTrade = database.tradeRecordDao().getById(original.id)!!
+            assertEquals(2_650.5, appliedTrade.exitPrice!!, 0.0)
+            assertEquals(1_800_000_000_000L, appliedTrade.closedAtEpochMillis)
+            assertEquals(12.5, appliedTrade.profitLoss!!, 0.0)
+            val appliedInbox = database.mt5NotificationInboxDao().getById(close.id)!!
+            assertEquals("AUTO_APPLIED", appliedInbox.reviewState)
+            assertEquals(original.id, appliedInbox.autoAppliedTradeId)
+            assertEquals("RELATED_ORDER_TICKET", appliedInbox.autoAppliedBy)
+            assertNotNull(appliedInbox.autoBeforeJson)
+            assertNotNull(appliedInbox.autoAfterJson)
+
+            assertTrue(repository.undoAutoApply(close.id, undoneAtEpochMillis = 1_800_000_000_100L))
+            assertEquals(original, database.tradeRecordDao().getById(original.id))
+            val undoneInbox = database.mt5NotificationInboxDao().getById(close.id)!!
+            assertEquals("AUTO_UNDONE", undoneInbox.reviewState)
+            assertEquals(1_800_000_000_100L, undoneInbox.autoUndoneAtEpochMillis)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun ambiguousExactTicketNeverChangesAnyTradeAndRemainsPending() = runBlocking {
+        val database = newDatabase()
+        try {
+            val first = openTrade().copy(id = "ambiguous-first", mt5AccountTicket = "123456")
+            val second = openTrade().copy(id = "ambiguous-second", mt5AccountTicket = "123456", entryPrice = 2_610.0)
+            database.tradeRecordDao().upsert(first)
+            database.tradeRecordDao().upsert(second)
+            listOf(first, second).forEachIndexed { index, trade ->
+                database.mt5TradeIdentityDao().insert(
+                    ir.trader.journal.data.local.Mt5TradeIdentityEntity(
+                        id = "ambiguous-identity-$index",
+                        tradeId = trade.id,
+                        accountTicket = "123456",
+                        server = null,
+                        ticketKind = "ORDER_TICKET",
+                        ticketValue = "112233",
+                        createdAtEpochMillis = trade.openedAtEpochMillis,
+                    ),
+                )
+            }
+            val close = pendingEvent(
+                id = "ambiguous-close",
+                side = "SELL",
+                relatedOrderTicket = "112233",
+            )
+            database.mt5NotificationInboxDao().insertIfNew(close)
+
+            val outcome = Mt5NotificationImportRepository(database)
+                .autoApplyByDeduplicationKey(close.deduplicationKey)
+
+            assertTrue(outcome is Mt5AutoApplyOutcome.NoExactMatch)
+            assertEquals(first, database.tradeRecordDao().getById(first.id))
+            assertEquals(second, database.tradeRecordDao().getById(second.id))
+            assertEquals("PENDING", database.mt5NotificationInboxDao().getById(close.id)!!.reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun accountMismatchNeverMatchesAnotherTradeAndKeepsEventPending() = runBlocking {
+        val database = newDatabase()
+        try {
+            val original = openTrade().copy(mt5AccountTicket = "123456")
+            database.tradeRecordDao().upsert(original)
+            database.mt5TradeIdentityDao().insert(
+                ir.trader.journal.data.local.Mt5TradeIdentityEntity(
+                    id = "account-mismatch-identity",
+                    tradeId = original.id,
+                    accountTicket = "123456",
+                    server = null,
+                    ticketKind = "ORDER_TICKET",
+                    ticketValue = "112233",
+                    createdAtEpochMillis = original.openedAtEpochMillis,
+                ),
+            )
+            val base = pendingEvent(
+                id = "account-mismatch-close",
+                side = "SELL",
+                relatedOrderTicket = "112233",
+            )
+            val event = requireNotNull(Mt5NotificationEventCodec.decode(base.eventDetailsJson))
+                .copy(accountTicket = "654321")
+            val close = base.copy(
+                accountTicket = "654321",
+                eventDetailsJson = Mt5NotificationEventCodec.encode(event),
+            )
+            database.mt5NotificationInboxDao().insertIfNew(close)
+
+            val repository = Mt5NotificationImportRepository(database)
+            assertTrue(
+                repository.autoApplyByDeduplicationKey(close.deduplicationKey) is Mt5AutoApplyOutcome.NoExactMatch,
+            )
+            assertEquals(original, database.tradeRecordDao().getById(original.id))
+            assertEquals("PENDING", database.mt5NotificationInboxDao().getById(close.id)!!.reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun partialCloseVolumeNeverAutoAppliesToFullTradeRecord() = runBlocking {
+        val database = newDatabase()
+        try {
+            val original = openTrade().copy(mt5AccountTicket = "123456")
+            database.tradeRecordDao().upsert(original)
+            database.mt5TradeIdentityDao().insert(
+                ir.trader.journal.data.local.Mt5TradeIdentityEntity(
+                    id = "partial-close-identity",
+                    tradeId = original.id,
+                    accountTicket = "123456",
+                    server = null,
+                    ticketKind = "ORDER_TICKET",
+                    ticketValue = "112233",
+                    createdAtEpochMillis = original.openedAtEpochMillis,
+                ),
+            )
+            val close = pendingEvent(
+                id = "partial-close",
+                side = "SELL",
+                volume = 0.05,
+                relatedOrderTicket = "112233",
+            )
+            database.mt5NotificationInboxDao().insertIfNew(close)
+
+            val repository = Mt5NotificationImportRepository(database)
+            assertEquals(
+                Mt5AutoApplyOutcome.NotEligible,
+                repository.autoApplyByDeduplicationKey(close.deduplicationKey),
+            )
+            assertEquals(original, database.tradeRecordDao().getById(original.id))
+            assertEquals("PENDING", database.mt5NotificationInboxDao().getById(close.id)!!.reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun conflictingProfitCurrencyKeepsAutomaticCloseInReview() = runBlocking {
+        val database = newDatabase()
+        try {
+            val original = openTrade().copy(
+                mt5AccountTicket = "123456",
+                profitCurrencyCode = "USD",
+            )
+            database.tradeRecordDao().upsert(original)
+            database.mt5TradeIdentityDao().insert(
+                ir.trader.journal.data.local.Mt5TradeIdentityEntity(
+                    id = "currency-identity",
+                    tradeId = original.id,
+                    accountTicket = "123456",
+                    server = null,
+                    ticketKind = "ORDER_TICKET",
+                    ticketValue = "112233",
+                    createdAtEpochMillis = original.openedAtEpochMillis,
+                ),
+            )
+            val base = pendingEvent(
+                id = "currency-mismatch-close",
+                side = "SELL",
+                profit = 12.5,
+                relatedOrderTicket = "112233",
+            )
+            val event = requireNotNull(Mt5NotificationEventCodec.decode(base.eventDetailsJson))
+                .copy(profitCurrency = "EUR")
+            val close = base.copy(
+                profitCurrency = "EUR",
+                eventDetailsJson = Mt5NotificationEventCodec.encode(event),
+            )
+            database.mt5NotificationInboxDao().insertIfNew(close)
+
+            val repository = Mt5NotificationImportRepository(database)
+            assertEquals(
+                Mt5AutoApplyOutcome.NotEligible,
+                repository.autoApplyByDeduplicationKey(close.deduplicationKey),
+            )
+            assertEquals(original, database.tradeRecordDao().getById(original.id))
+            assertEquals("PENDING", database.mt5NotificationInboxDao().getById(close.id)!!.reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun undoDoesNotOverwriteAUserEditMadeAfterAutomaticClose() = runBlocking {
+        val database = newDatabase()
+        try {
+            val original = openTrade().copy(mt5AccountTicket = "123456")
+            database.tradeRecordDao().upsert(original)
+            database.mt5TradeIdentityDao().insert(
+                ir.trader.journal.data.local.Mt5TradeIdentityEntity(
+                    id = "undo-identity",
+                    tradeId = original.id,
+                    accountTicket = "123456",
+                    server = null,
+                    ticketKind = "ORDER_TICKET",
+                    ticketValue = "112233",
+                    createdAtEpochMillis = original.openedAtEpochMillis,
+                ),
+            )
+            val close = pendingEvent(id = "undo-after-edit", side = "SELL", relatedOrderTicket = "112233")
+            database.mt5NotificationInboxDao().insertIfNew(close)
+            val repository = Mt5NotificationImportRepository(database)
+            assertTrue(
+                repository.autoApplyByDeduplicationKey(close.deduplicationKey) is Mt5AutoApplyOutcome.Applied,
+            )
+            val autoClosed = database.tradeRecordDao().getById(original.id)!!
+            val userEdited = autoClosed.copy(notes = "Edited by the user", updatedAtEpochMillis = autoClosed.updatedAtEpochMillis + 1)
+            database.tradeRecordDao().upsert(userEdited)
+
+            assertFalse(repository.undoAutoApply(close.id, undoneAtEpochMillis = 1_800_000_000_200L))
+            assertEquals(userEdited, database.tradeRecordDao().getById(original.id))
+            assertEquals("AUTO_APPLIED", database.mt5NotificationInboxDao().getById(close.id)!!.reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun orderAndPositionModifiedEventsNeverAutoApplyToJournal() = runBlocking {
+        val database = newDatabase()
+        try {
+            val original = openTrade().copy(mt5AccountTicket = "123456")
+            database.tradeRecordDao().upsert(original)
+            val order = pendingEvent(
+                id = "no-auto-order",
+                side = "SELL",
+                eventKind = "ORDER",
+                relatedOrderTicket = null,
+            )
+            database.mt5NotificationInboxDao().insertIfNew(order)
+            val repository = Mt5NotificationImportRepository(database)
+
+            assertEquals(
+                Mt5AutoApplyOutcome.UnsupportedEvent,
+                repository.autoApplyByDeduplicationKey(order.deduplicationKey),
+            )
+            assertEquals(original, database.tradeRecordDao().getById(original.id))
+            assertEquals("PENDING", database.mt5NotificationInboxDao().getById(order.id)!!.reviewState)
+
+            val modifiedEvent = pendingEvent(
+                id = "no-auto-position-modified",
+                side = "BUY",
+            ).let { row ->
+                val sourceEvent = requireNotNull(Mt5NotificationEventCodec.decode(row.eventDetailsJson))
+                    .copy(
+                        eventKind = Mt5EventKind.POSITION_MODIFIED,
+                        referenceTicket = "",
+                        positionTicket = "445566",
+                        previousStopLoss = Mt5LevelChange.Set(2_580.0),
+                        updatedStopLoss = Mt5LevelChange.Set(2_590.0),
+                        previousTakeProfit = Mt5LevelChange.Set(2_650.0),
+                        updatedTakeProfit = Mt5LevelChange.Removed,
+                    )
+                row.copy(
+                    id = "no-auto-position-modified",
+                    deduplicationKey = "digest-no-auto-position-modified",
+                    eventKind = Mt5EventKind.POSITION_MODIFIED.name,
+                    referenceTicket = "",
+                    eventDetailsJson = Mt5NotificationEventCodec.encode(sourceEvent),
+                )
+            }
+            database.mt5NotificationInboxDao().insertIfNew(modifiedEvent)
+            val storedModified = database.mt5NotificationInboxDao().getById(modifiedEvent.id)!!
+            val storedEvent = requireNotNull(Mt5NotificationEventCodec.decode(storedModified.eventDetailsJson))
+            assertEquals("445566", storedEvent.positionTicket)
+            assertEquals(Mt5LevelChange.Set(2_580.0), storedEvent.previousStopLoss)
+            assertEquals(Mt5LevelChange.Set(2_590.0), storedEvent.updatedStopLoss)
+            assertEquals(Mt5LevelChange.Removed, storedEvent.updatedTakeProfit)
+            assertFalse(storedModified.eventDetailsJson.orEmpty().contains("raw notification"))
+
+            assertEquals(
+                Mt5AutoApplyOutcome.UnsupportedEvent,
+                repository.autoApplyByDeduplicationKey(modifiedEvent.deduplicationKey),
+            )
+            assertEquals(original, database.tradeRecordDao().getById(original.id))
+            assertEquals("PENDING", database.mt5NotificationInboxDao().getById(modifiedEvent.id)!!.reviewState)
+        } finally {
+            database.close()
+        }
+    }
+
     private fun pendingEvent(
         id: String,
         side: String,
@@ -337,7 +692,28 @@ class Mt5NotificationImportRepositoryTest {
         profit: Double? = null,
         eventKind: String = "DEAL",
         volume: Double = 0.1,
-    ) = Mt5NotificationInboxEntity(
+        relatedOrderTicket: String? = null,
+    ): Mt5NotificationInboxEntity {
+        val kind = Mt5EventKind.valueOf(eventKind)
+        val event = Mt5NotificationEvent(
+            accountTicket = "123456",
+            eventKind = kind,
+            referenceTicket = "987654",
+            side = Mt5TradeSide.valueOf(side),
+            volume = volume,
+            symbol = symbol,
+            price = price,
+            stopLoss = 2_640.0,
+            takeProfit = 2_670.0,
+            profit = profit,
+            profitCurrency = "USD",
+            postedAtEpochMillis = 1_800_000_000_000L,
+            dealPrice = price.takeIf { kind == Mt5EventKind.DEAL },
+            orderTicket = "987654".takeIf { kind == Mt5EventKind.ORDER },
+            dealTicket = "987654".takeIf { kind == Mt5EventKind.DEAL },
+            relatedOrderTicket = relatedOrderTicket,
+        )
+        return Mt5NotificationInboxEntity(
         id = id,
         deduplicationKey = "digest-$id",
         accountTicket = "123456",
@@ -354,7 +730,9 @@ class Mt5NotificationImportRepositoryTest {
         postedAtEpochMillis = 1_800_000_000_000L,
         capturedAtEpochMillis = 1_800_000_000_010L,
         reviewState = "PENDING",
+        eventDetailsJson = Mt5NotificationEventCodec.encode(event),
     )
+    }
 
     private fun openTrade() = TradeRecordEntity(
         id = "existing-trade",

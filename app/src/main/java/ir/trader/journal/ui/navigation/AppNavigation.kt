@@ -481,6 +481,9 @@ fun AppNavigation(container: TraderAppContainer) {
                             container.mt5CaptureStatusRepository.clearWarning()
                         }
                     } },
+                    onUndoAutoApply = { id -> scope.launch {
+                        container.mt5NotificationImportRepository.undoAutoApply(id)
+                    } },
                     onClearReviewedHistory = { scope.launch { container.mt5NotificationInboxRepository.clearReviewedHistory() } },
                     onDismissMt5CaptureWarning = { scope.launch { container.mt5CaptureStatusRepository.clearWarning() } },
                     showSessionClock = true,

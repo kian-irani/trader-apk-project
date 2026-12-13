@@ -18,8 +18,8 @@ class Mt5NotificationInboxRepository(
         event: Mt5NotificationEvent,
         capturedAtEpochMillis: Long,
     ): Mt5NotificationCaptureOutcome {
-        // Room v8 cannot preserve Position Modified before/after states; reject lossy rows.
-        if (event.eventKind !in setOf(Mt5EventKind.ORDER, Mt5EventKind.DEAL)) {
+        // Structured before/after levels are kept as parsed JSON for lossless manual review.
+        if (event.eventKind !in setOf(Mt5EventKind.ORDER, Mt5EventKind.DEAL, Mt5EventKind.POSITION_MODIFIED)) {
             return Mt5NotificationCaptureOutcome.REJECTED
         }
         if (deduplicationKey.isBlank() || capturedAtEpochMillis <= 0L) {
@@ -42,6 +42,7 @@ class Mt5NotificationInboxRepository(
             postedAtEpochMillis = event.postedAtEpochMillis,
             capturedAtEpochMillis = capturedAtEpochMillis,
             reviewState = "PENDING",
+            eventDetailsJson = Mt5NotificationEventCodec.encode(event),
         )
         return when (dao.insertIfNewBounded(entity)) {
             Mt5NotificationInboxDao.DUPLICATE_ROW_ID -> Mt5NotificationCaptureOutcome.DUPLICATE
@@ -71,7 +72,13 @@ class Mt5NotificationInboxRepository(
         profitCurrency = profitCurrency,
         postedAtEpochMillis = postedAtEpochMillis,
         capturedAtEpochMillis = capturedAtEpochMillis,
-        reviewed = reviewState == "REVIEWED",
+        reviewed = reviewState != "PENDING",
+        eventDetails = Mt5NotificationEventCodec.decode(eventDetailsJson),
+        autoAppliedTradeId = autoAppliedTradeId,
+        autoAppliedAction = autoAppliedAction,
+        autoAppliedBy = autoAppliedBy,
+        autoAppliedAtEpochMillis = autoAppliedAtEpochMillis,
+        autoUndoneAtEpochMillis = autoUndoneAtEpochMillis,
     )
 
     suspend fun markReviewed(id: String): Boolean =
@@ -94,6 +101,7 @@ class Mt5NotificationInboxRepository(
             profit = event.profit,
             profitCurrency = event.profitCurrency?.uppercase(java.util.Locale.ROOT),
             postedAtEpochMillis = event.postedAtEpochMillis,
+            eventDetailsJson = Mt5NotificationEventCodec.encode(event),
         ) > 0
     }
 
@@ -103,19 +111,22 @@ class Mt5NotificationInboxRepository(
     suspend fun clearReviewedHistory() = dao.clearReviewed()
 
     private fun Mt5NotificationEvent.isValidForReview(): Boolean {
-        if (eventKind !in setOf(Mt5EventKind.ORDER, Mt5EventKind.DEAL)) return false
+        if (eventKind !in setOf(Mt5EventKind.ORDER, Mt5EventKind.DEAL, Mt5EventKind.POSITION_MODIFIED)) return false
         if (!accountTicket.matches(Regex("[0-9]{1,32}"))) return false
-        if (!referenceTicket.matches(Regex("[0-9]{1,32}"))) return false
+        if (referenceTicket.isNotEmpty() && !referenceTicket.matches(Regex("[0-9]{1,32}"))) return false
         if (!symbol.matches(Regex("[A-Za-z0-9._-]{1,16}"))) return false
         if (!volume.isFinite() || volume <= 0.0) return false
-        if (price == null && eventKind != ir.trader.journal.domain.trading.Mt5EventKind.ORDER) return false
-        if (price != null && (!price.isFinite() || price <= 0.0)) return false
         if (postedAtEpochMillis <= 0L) return false
+        if (eventKind == Mt5EventKind.POSITION_MODIFIED) {
+            return positionTicket == null || positionTicket.matches(Regex("[0-9]{1,32}"))
+        }
+        if (price == null && eventKind != Mt5EventKind.ORDER) return false
+        if (price != null && (!price.isFinite() || price <= 0.0)) return false
         if (stopLoss != null && (!stopLoss.isFinite() || stopLoss <= 0.0)) return false
         if (takeProfit != null && (!takeProfit.isFinite() || takeProfit <= 0.0)) return false
         if (profit != null && !profit.isFinite()) return false
         if (profitCurrency != null && !profitCurrency.matches(Regex("[A-Za-z]{3}"))) return false
-        if (price == null) return eventKind == ir.trader.journal.domain.trading.Mt5EventKind.ORDER
+        if (price == null) return eventKind == Mt5EventKind.ORDER
         return when (side) {
             ir.trader.journal.domain.trading.Mt5TradeSide.BUY ->
                 (stopLoss == null || stopLoss < price) && (takeProfit == null || takeProfit > price)

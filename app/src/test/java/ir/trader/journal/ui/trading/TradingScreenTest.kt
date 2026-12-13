@@ -574,6 +574,65 @@ class TradingScreenTest {
 
 
     @Test
+    fun autoAppliedCloseShowsAuditAndUndoOnlyUntilItIsUndone() {
+        val autoApplied = Mt5PendingNotification(
+            id = "auto-close-history",
+            accountTicket = "123456",
+            eventKind = Mt5EventKind.DEAL,
+            referenceTicket = "987654",
+            side = Mt5TradeSide.SELL,
+            volume = 0.1,
+            symbol = "XAUUSD",
+            price = 2_650.5,
+            stopLoss = null,
+            takeProfit = null,
+            profit = 12.5,
+            profitCurrency = "USD",
+            postedAtEpochMillis = 1_800_000_000_000L,
+            capturedAtEpochMillis = 1_800_000_000_010L,
+            reviewed = true,
+            autoAppliedTradeId = "trade-auto",
+            autoAppliedAction = "DEAL_CLOSE",
+            autoAppliedBy = "RELATED_ORDER_TICKET",
+            autoAppliedAtEpochMillis = 1_800_000_000_020L,
+        )
+        val undone = autoApplied.copy(
+            id = "auto-close-undone",
+            autoUndoneAtEpochMillis = 1_800_000_000_030L,
+        )
+        val undoRequests = mutableListOf<String>()
+
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = emptyList(),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    recentReviewedNotifications = listOf(autoApplied, undone),
+                    onUndoAutoApply = { undoRequests += it },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("mt5_reviewed_auto-close-history").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(
+            "ثبت خودکار برای معامله trade-auto • کلید تطبیق: شماره سفارش مرتبط",
+        ).assertIsDisplayed()
+        compose.onNodeWithTag("mt5_undo_auto_auto-close-history")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performClick()
+        compose.onNodeWithText("ثبت خودکار لغو شد").performScrollTo().assertIsDisplayed()
+        assertTrue(
+            compose.onAllNodesWithTag("mt5_undo_auto_auto-close-undone")
+                .fetchSemanticsNodes().isEmpty(),
+        )
+        compose.runOnIdle { assertEquals(listOf("auto-close-history"), undoRequests) }
+    }
+
+    @Test
     fun tradeCanBeSavedWithIncompleteSetupChecklistAndOptionalPsychologyFields() {
         var saved: TradeRecord? = null
         val setup = TradeSetup(

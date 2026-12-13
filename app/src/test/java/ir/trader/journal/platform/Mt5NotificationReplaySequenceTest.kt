@@ -3,6 +3,8 @@ package ir.trader.journal.platform
 import androidx.room.Room
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.repository.Mt5NotificationInboxRepository
+import ir.trader.journal.domain.trading.Mt5EventKind
+import ir.trader.journal.domain.trading.Mt5LevelChange
 import ir.trader.journal.domain.trading.Mt5NotificationCaptureOutcome
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -134,12 +136,12 @@ class Mt5NotificationReplaySequenceTest {
         try {
             val repository = Mt5NotificationInboxRepository(database.mt5NotificationInboxDao())
             val coordinator = coordinator(repository)
+            val positionChange = Fixture(
+                key = "position-change",
+                text = "'111111': position buy 0.10 XAUUSD modified: sl: 2640.00, tp: 2670.00 -> sl: 2645.00, tp: 2680.00",
+                postedAtEpochMillis = BASE_POSTED_AT + 4_000L,
+            )
             val unsupported = listOf(
-                Fixture(
-                    key = "position-change",
-                    text = "'111111': position buy 0.10 XAUUSD modified: sl: 2640.00, tp: 2670.00 -> sl: 2645.00, tp: 2680.00",
-                    postedAtEpochMillis = BASE_POSTED_AT + 4_000L,
-                ),
                 Fixture(
                     key = "grouped-events",
                     text = "'111111': deal #910099 buy 0.10 XAUUSD at 2641.00 done\n'111111': deal #910100 sell 0.10 XAUUSD at 2650.00 done",
@@ -162,11 +164,24 @@ class Mt5NotificationReplaySequenceTest {
 
             assertEquals(
                 Mt5NotificationCaptureOutcome.CAPTURED,
+                capture(coordinator, positionChange),
+            )
+            val positionPending = repository.observePending().first().single()
+            assertEquals(Mt5EventKind.POSITION_MODIFIED, positionPending.eventKind)
+            val positionDetails = requireNotNull(positionPending.eventDetails)
+            assertEquals(Mt5LevelChange.Set(2640.0), positionDetails.previousStopLoss)
+            assertEquals(Mt5LevelChange.Set(2670.0), positionDetails.previousTakeProfit)
+            assertEquals(Mt5LevelChange.Set(2645.0), positionDetails.updatedStopLoss)
+            assertEquals(Mt5LevelChange.Set(2680.0), positionDetails.updatedTakeProfit)
+            assertFalse(positionPending.reviewed)
+
+            assertEquals(
+                Mt5NotificationCaptureOutcome.CAPTURED,
                 capture(coordinator, fixtures().first()),
             )
             val pending = repository.observePending().first()
-            assertEquals(listOf("900001"), pending.map { it.referenceTicket })
-            assertFalse(pending.single().reviewed)
+            assertEquals(listOf("900001"), pending.filter { it.eventKind != Mt5EventKind.POSITION_MODIFIED }.map { it.referenceTicket })
+            assertEquals(2, pending.size)
             assertTrue(database.tradeRecordDao().observeAll().first().isEmpty())
         } finally {
             database.close()

@@ -184,6 +184,7 @@ internal fun Mt5InboxSection(
     onEdit: (Mt5PendingNotification) -> Unit,
     onImportOpen: (Mt5PendingNotification) -> Unit,
     onImportClose: (Mt5PendingNotification) -> Unit,
+    onUndoAutoApply: (String) -> Unit,
     onReview: (String) -> Unit,
     onDiscard: (String) -> Unit,
     onClearReviewedHistory: () -> Unit,
@@ -195,7 +196,7 @@ internal fun Mt5InboxSection(
         ) {
             Text("اعلان‌های معاملاتی MT5", style = MaterialTheme.typography.titleMedium)
             Text(
-                "رویدادهای دریافت‌شده تا زمان تأیید شما در این صف می‌مانند؛ هیچ موردی خودکار به معامله نهایی تبدیل نمی‌شود.",
+                stringResource(R.string.mt5_auto_apply_scope),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -269,10 +270,49 @@ internal fun Mt5InboxSection(
                     ) { Text("پاک‌سازی تاریخچه") }
                 }
                 recentReviewedNotifications.forEach { event ->
-                    Text(
-                        "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • Ticket ${event.referenceTicket} • ${event.eventKind.name}",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
+                    Column(
+                        Modifier.fillMaxWidth().testTag("mt5_reviewed_${event.id}"),
+                        verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
+                    ) {
+                        Text(
+                            "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • Ticket ${event.referenceTicket} • ${event.eventKind.name}",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        if (event.autoAppliedAtEpochMillis != null) {
+                            val matchKeyLabel = stringResource(
+                                when (event.autoAppliedBy) {
+                                    "POSITION_TICKET" -> R.string.mt5_match_position_ticket
+                                    "ORDER_TICKET" -> R.string.mt5_match_order_ticket
+                                    "DEAL_TICKET" -> R.string.mt5_match_deal_ticket
+                                    "RELATED_ORDER_TICKET" -> R.string.mt5_match_related_order_ticket
+                                    else -> R.string.mt5_match_unknown
+                                },
+                            )
+                            Text(
+                                stringResource(
+                                    R.string.mt5_auto_apply_audit,
+                                    event.autoAppliedTradeId.orEmpty(),
+                                    matchKeyLabel,
+                                ),
+                                color = MaterialTheme.colorScheme.primary,
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                            if (event.autoUndoneAtEpochMillis == null) {
+                                TextButton(
+                                    onClick = { onUndoAutoApply(event.id) },
+                                    modifier = Modifier.testTag("mt5_undo_auto_${event.id}"),
+                                ) {
+                                    Text(stringResource(R.string.mt5_auto_apply_undo))
+                                }
+                            } else {
+                                Text(
+                                    stringResource(R.string.mt5_auto_apply_undone),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
