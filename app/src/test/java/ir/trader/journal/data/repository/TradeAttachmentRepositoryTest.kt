@@ -9,6 +9,7 @@ import ir.trader.journal.data.backup.FullAppBackupPayload
 import ir.trader.journal.data.backup.FullAppRoomBackupRepository
 import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.TraderDatabase
+import ir.trader.journal.domain.model.TradeAttachmentPolicy
 import ir.trader.journal.data.repository.ReminderBackupSnapshot
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
