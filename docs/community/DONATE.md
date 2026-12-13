@@ -1,5 +1,6 @@
 <div align="center">
 
+<a id="support-life--trading-assistant"></a>
 # 💝 Support Life & Trading Assistant
 
 **Optional support for independent development**

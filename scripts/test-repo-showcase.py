@@ -41,9 +41,12 @@ def local_path(source: Path, target: str) -> Path | None:
 def check_markdown_images(relative: str, content: str) -> set[str]:
     source = ROOT / relative
     images: set[str] = set()
+    alt_values: list[str] = []
     for alt, target in re.findall(r"!\[([^\]]*)\]\(([^)]+)\)", content):
         if not alt.strip():
             error(f"{relative}: image has empty alt text: {target}")
+        else:
+            alt_values.append(alt.strip())
         path = local_path(source, target)
         if path is not None:
             if not path.is_file():
@@ -55,6 +58,8 @@ def check_markdown_images(relative: str, content: str) -> set[str]:
         src_match = re.search(r'\bsrc\s*=\s*["\']([^"\']+)["\']', tag, flags=re.IGNORECASE)
         if not alt_match or not alt_match.group(1).strip():
             error(f"{relative}: HTML img has missing/empty alt text")
+        else:
+            alt_values.append(alt_match.group(1).strip())
         if src_match:
             path = local_path(source, src_match.group(1))
             if path is not None:
@@ -71,7 +76,14 @@ def check_markdown_images(relative: str, content: str) -> set[str]:
             path = local_path(source, target)
             if path is not None and not path.is_file():
                 error(f"{relative}: picture source does not exist: {target}")
+    duplicates = sorted({value for value in alt_values if alt_values.count(value) > 1})
+    for value in duplicates:
+        error(f"{relative}: duplicate image alt text: {value}")
     return images
+
+
+def heading_structure(content: str) -> list[int]:
+    return [len(match.group(1)) for match in re.finditer(r"^(#{1,6})\s+.+$", content, flags=re.MULTILINE)]
 
 
 def load_artwork_jobs() -> dict[str, tuple[str, int, int]]:
@@ -97,6 +109,11 @@ def main() -> int:
     fa_images = check_markdown_images("README.fa.md", fa)
     if not en_images or not fa_images:
         error("both bilingual READMEs must include local visual assets")
+    if heading_structure(en) != heading_structure(fa):
+        error("English and Persian READMEs must preserve the same heading hierarchy and section count")
+    for content, relative in ((en, "README.md"), (fa, "README.fa.md")):
+        if 'srcset="assets/banner.svg"' not in content or 'srcset="assets/banner-light.svg"' not in content:
+            error(f"{relative}: dark and light banner sources must be paired in a picture element")
 
     # Product claims must match the merged Native implementation and remain bilingual.
     required_en = [
@@ -109,11 +126,14 @@ def main() -> int:
         "raw notification text is transient",
         "POSITION_MODIFIED",
         "Review inbox",
+        "TRADE-EDIT",
+        "M3-M4",
+        "Blocked; the new domain",
     ]
     for phrase in required_en:
         if phrase.lower() not in en.lower():
             error(f"README.md is missing current implementation detail: {phrase}")
-    required_fa = ["Room schema v13", "backup codec v10", "DEAL خروج کامل", "ticket منبع‌دار", "audit", "Undo", "صف Review"]
+    required_fa = ["Room schema v13", "backup codec v10", "DEAL خروج کامل", "ticket منبع‌دار", "audit", "Undo", "صف Review", "TRADE-EDIT", "M3-M4", "مسدود؛ sliceهای domain"]
     for phrase in required_fa:
         if phrase.lower() not in fa.lower():
             error(f"README.fa.md is missing current implementation detail: {phrase}")
@@ -136,7 +156,7 @@ def main() -> int:
 
     required_assets = {
         "assets/banner.svg", "assets/banner-light.svg", "assets/logo-mark.svg",
-        "assets/diagram-architecture.svg", "assets/diagram-how-it-works.svg",
+        "assets/diagram-architecture.svg", "assets/diagram-how-it-works.svg", "assets/diagram-routine-planner.svg",
         "assets/feature-planner.svg", "assets/feature-journal.svg",
         "assets/feature-wellness.svg", "assets/feature-privacy.svg",
         "assets/showcase-collage.svg", "docs/screenshots/dashboard-preview.svg",
@@ -156,6 +176,15 @@ def main() -> int:
             error(f"{asset}: invalid SVG/XML: {exc}")
 
     jobs = load_artwork_jobs()
+    required_diagram_jobs = {
+        "assets/diagram-architecture.svg",
+        "assets/diagram-how-it-works.svg",
+        "assets/diagram-routine-planner.svg",
+    }
+    missing_diagram_jobs = sorted(required_diagram_jobs - set(jobs))
+    if missing_diagram_jobs:
+        error(f"architecture/data-flow/routine diagrams are not reproducibly exported: {missing_diagram_jobs}")
+
     outputs: list[str] = []
     for source, job in jobs.items():
         if not (ROOT / source).is_file():

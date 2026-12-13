@@ -14,6 +14,9 @@ out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
 
 JOBS = {
+    "assets/diagram-architecture.svg": ("diagram-architecture.png", 1600, 900),
+    "assets/diagram-how-it-works.svg": ("diagram-how-it-works.png", 1600, 900),
+    "assets/diagram-routine-planner.svg": ("diagram-routine-planner.png", 1600, 900),
     "assets/banner.svg": ("banner.png", 1600, 500),
     "assets/banner-light.svg": ("banner-light.png", 1600, 500),
     "assets/social-preview.svg": ("social-preview.png", 1280, 640),

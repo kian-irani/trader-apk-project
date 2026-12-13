@@ -19,4 +19,4 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check canonical documentation links
-        run: python3 scripts/check-repo-links.py
+        run: python3 scripts/check-repo-links.py --external
