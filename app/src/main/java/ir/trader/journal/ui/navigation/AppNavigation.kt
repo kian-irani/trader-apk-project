@@ -451,6 +451,14 @@ fun AppNavigation(container: TraderAppContainer) {
                     isLoading = trades == null,
                     onSaveTrade = { trade -> scope.launch { container.tradeRepository.saveTrade(trade) } },
                     onSaveReview = { trade -> container.tradeRepository.saveTrade(trade) },
+                    observeTradeAttachments = container.tradeAttachmentRepository::observeForTrade,
+                    resolveTradeAttachmentFile = container.tradeAttachmentRepository::fileFor,
+                    onAddTradeAttachments = { tradeId, uris ->
+                        container.tradeAttachmentRepository.addFromUris(tradeId, uris)
+                    },
+                    onDeleteTradeAttachment = { attachmentId ->
+                        container.tradeAttachmentRepository.delete(attachmentId)
+                    },
                     onDeleteTrade = { id -> scope.launch { container.tradeRepository.deleteTrade(id) } },
                     onReviewNotification = { id -> scope.launch {
                         if (container.mt5NotificationInboxRepository.markReviewed(id)) {

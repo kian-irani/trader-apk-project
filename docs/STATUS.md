@@ -1,8 +1,8 @@
 # وضعیت جاری پروژه
 
 State: Active delivery — Native Android، Persian-first و Offline-first.
-Room schema v10 · full-app backup codec v7.
-CI: UI-V2.6 Welcome/Modules merged. Recovery PR removes the orphan main policy commit; TRADE-EDIT Blocked after two CI fix cycles.
+Room schema v11 · full-app backup codec v8.
+CI: recovery restored buildable main. TRADE-EDIT remains Blocked after two CI fix cycles; TRADE-SHOT is in implementation.
 
 ## Milestone states — canonical docs-sync table
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
@@ -30,5 +30,5 @@ CI: UI-V2.6 Welcome/Modules merged. Recovery PR removes the orphan main policy c
 
 ## اقدام بعدی
 1. تأیید merge شدن recovery PR برای بازگرداندن main به buildable state.
-2. سپس شروع TRADE-SHOT با Photo Picker، ذخیره خصوصی، سقف ۲۰ تصویر و تست‌های lifecycle.
+2. تکمیل TRADE-SHOT: schema snapshot v11، تست migration/backup/lifecycle و UI Photo Picker.
 3. Fast Gate روی exact head شرط merge است؛ Heavy و Device QA جداگانه گزارش شوند.

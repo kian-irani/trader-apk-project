@@ -1,5 +1,11 @@
 package ir.trader.journal.ui.trading
 
+import java.io.File
+import ir.trader.journal.domain.model.TradeAttachment
+import ir.trader.journal.domain.model.TradeAttachmentImportResult
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
+
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -72,6 +78,12 @@ fun TradingScreen(
     loadError: String? = null,
     onRetry: (() -> Unit)? = null,
     onSaveReview: suspend (TradeRecord) -> Unit = { onSaveTrade(it) },
+    observeTradeAttachments: (String) -> Flow<List<TradeAttachment>> = { emptyFlow() },
+    resolveTradeAttachmentFile: (String) -> File? = { null },
+    onAddTradeAttachments: suspend (String, List<Uri>) -> TradeAttachmentImportResult = { _, _ ->
+        TradeAttachmentImportResult(importedCount = 0, skippedCount = 0)
+    },
+    onDeleteTradeAttachment: suspend (String) -> Unit = {},
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
     var reviewTarget by remember { mutableStateOf<TradeRecord?>(null) }
@@ -348,6 +360,10 @@ fun TradingScreen(
             setups = setups,
             onDismiss = { reviewTarget = null },
             onSave = onSaveReview,
+            observeAttachments = observeTradeAttachments,
+            resolveAttachmentFile = resolveTradeAttachmentFile,
+            onAddAttachments = onAddTradeAttachments,
+            onDeleteAttachment = onDeleteTradeAttachment,
         )
     }
 }

@@ -21,3 +21,6 @@ Current implementation state belongs in [STATUS.md](STATUS.md), task progress in
 ## DEC-2026-12-12-01 — Governance reset
 - **Decision:** Uploaded AGENTS and Revision 3 Operating Manual are canonical; PLAN is the only ordered execution queue, STATUS is a compact checkpoint, and docs-sync enforces only section 4 rules.
 - UI-V2.5 risk steppers: optional limits remain unset until an explicit increment; use 1-trade, 5-minute and 0.5-percentage-point steps, bounded by the existing positive-Int and 0.01–100% validators.
+
+## DEC-2026-12-13-01 — Trade photo processing bounds
+- **Decision:** Reject source images larger than 25 MiB before decoding, normalize stored JPEGs at quality 88, and persist only opaque private file names in Room.

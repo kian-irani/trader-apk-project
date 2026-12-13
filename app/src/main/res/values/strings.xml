@@ -317,4 +317,13 @@
     <string name="v2_onboarding_error_times">Enter sleep and wake times using HH:mm.</string>
     <string name="v2_onboarding_error_symbol">Enter a market symbol.</string>
     <string name="v2_onboarding_error_template">Choose a plan template.</string>
+    <string name="trade_attachments_title">Trade photos</string>
+    <string name="trade_attachments_empty">No photos have been attached to this trade yet.</string>
+    <string name="trade_attachments_add">Add photos</string>
+    <string name="trade_attachments_limit_reached">A trade can have at most 20 photos.</string>
+    <string name="trade_attachments_load_failed">Trade photos could not be loaded.</string>
+    <string name="trade_attachments_action_failed">The photo could not be saved or removed. Please try again.</string>
+    <string name="trade_attachments_image_description">Attached trade photo</string>
+    <string name="trade_attachments_missing_image">Image unavailable</string>
+    <string name="trade_attachments_remove">Remove photo</string>
 </resources>

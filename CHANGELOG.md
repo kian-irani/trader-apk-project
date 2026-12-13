@@ -1,3 +1,7 @@
+## Unreleased — Trade photo attachments
+
+- Add Photo Picker-only trade photos, bounded JPEG normalization, 20-photo cap, app-private storage, cleanup on deletion/restore, and backup exclusion.
+
 ## Unreleased
 - Localize onboarding and Settings module labels in Persian/English and preserve wizard step and module selections across saved-state recreation.
 - Redesign the welcome guide with the shared v2 hero and dependency-aware onboarding module choices; keep setup local, reversible and reduced-motion aware.

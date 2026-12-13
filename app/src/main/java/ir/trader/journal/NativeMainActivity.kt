@@ -49,6 +49,7 @@ class NativeMainActivity : ComponentActivity() {
         lifecycleScope.launch {
             try {
                 appContainer.fullAppBackupRepository.recoverInterruptedRestore()
+                runCatching { appContainer.tradeAttachmentRepository.pruneOrphanFiles() }
                 startupReady = true
                 showAppContent()
             } catch (cancelled: CancellationException) {
