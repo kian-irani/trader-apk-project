@@ -1,5 +1,7 @@
 ## Unreleased — Native navigation, localization, motion, accessibility and screenshot provenance
 
+- Reconcile architecture/build guidance, roadmap, feature inventory, bilingual summaries and showcase-validator expectations with the current Room v14 / backup codec v11 Native baseline; record the blocked Trade Edit Compose dialog-host regression without claiming the UI slice merged.
+
 - Audit screenshot provenance, remove legacy WebView PNGs with account-identifying content from current paths, and clarify which Robolectric baselines are active versus stale.
 
 - Split the Wellness Compose implementation into screen entry, workout, hydration/nutrition, and focus files without changing UI behavior or state ownership.
