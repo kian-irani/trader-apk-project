@@ -261,11 +261,14 @@ class RoomMigrationTest {
 
     private fun rewindTradeJournalToV9(database: SupportSQLiteDatabase) {
         // These tables/columns were added after v9. Reconstruct the exact v12 inbox shape so
-        // the 9→10→11→12→13→14 chain under test exercises every migration rather than colliding
+        // the 9→10→11→12→13→14→15 chain under test exercises every migration rather than colliding
         // with objects left behind by Room's current-schema test database factory.
         database.execSQL("DROP TABLE IF EXISTS mt5_trade_identities")
         database.execSQL("DROP TABLE IF EXISTS trade_attachments")
         database.execSQL("DROP TABLE IF EXISTS trading_period_goals")
+        database.execSQL("DROP TABLE IF EXISTS trade_edit_history")
+        database.execSQL("DROP TABLE IF EXISTS trading_account_profiles")
+        database.execSQL("DROP TABLE IF EXISTS trading_instrument_profiles")
         database.execSQL(
             """
             CREATE TABLE mt5_notification_inbox_v12 (
