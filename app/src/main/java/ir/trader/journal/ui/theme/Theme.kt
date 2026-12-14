@@ -13,12 +13,15 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import java.util.Locale
+
+val LocalReduceMotionEnabled = staticCompositionLocalOf { false }
 
 internal fun layoutDirectionForLocale(localeTag: String): LayoutDirection {
     val locale = Locale.forLanguageTag(localeTag)
@@ -98,6 +101,7 @@ val TraderShapes = Shapes(
 fun TraderJournalTheme(
     themeMode: String = "system",
     localeTag: String = "fa-IR",
+    reduceMotionEnabled: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val colorScheme = when (themeMode) {
@@ -124,6 +128,7 @@ fun TraderJournalTheme(
         LocalContext provides localizedContext,
         LocalConfiguration provides localizedConfiguration,
         LocalLayoutDirection provides layoutDirectionForLocale(localeTag),
+        LocalReduceMotionEnabled provides reduceMotionEnabled,
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
