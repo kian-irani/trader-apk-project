@@ -2,6 +2,7 @@ package ir.trader.journal.ui.trading
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertDoesNotExist
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -162,6 +163,34 @@ class TradeEditDialogsTest {
             assertTrue(cleared)
         }
         compose.onNodeWithTag("trade_manual_mark_feedback").assertIsDisplayed()
+    }
+
+    @Test
+    fun manualMarkWithoutValidRiskShowsReasonAndDisablesSave() {
+        val trade = openTrade().copy(stopLoss = null, initialStopLoss = null)
+        var saveInvoked = false
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = listOf(trade),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    onSetManualMark = { _, _ ->
+                        saveInvoked = true
+                        ManualMarkResult.Rejected(
+                            ir.trader.journal.domain.trading.ManualMarkError.NO_VALID_RISK,
+                        )
+                    },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trade_manual_mark_action_${trade.id}").performScrollTo().performClick()
+        compose.onNodeWithTag("trade_manual_mark_no_risk").assertIsDisplayed()
+        compose.onNodeWithTag("trade_manual_mark_save").assertIsNotEnabled()
+        compose.runOnIdle { assertTrue(!saveInvoked) }
     }
 
     private fun closedTrade() = TradeRecord(
