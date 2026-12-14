@@ -23,7 +23,7 @@ CI: Android Debug + Room schema is green on the current main head; Workflow lint
 - screenshotهای Roborazzi شواهد UI خودکارند و QA دستگاه واقعی نیستند.
 - Rescue inventory ثبت شده: ۶۶ شاخه غیر از main و ۱۱۶ تگ archive/؛ پس از cleanup خودکار، هیچ refی حذف نشد.
 ## Open work / blockers
-- Rescue Step 2: هم‌ترازسازی دستورالعمل‌ها و اسناد زنده با main-only workflow و ثبت D13.
+- Rescue Step 2.1: AGENTS و Operating Manual با مدل main-only هم‌تراز شدند؛ بازنویسی راهنمای مشارکت، تنظیمات مخزن و READMEها باقی است.
 - Rescue Step 3–4: تعیین تکلیف تغییر باز و ممیزی شاخه‌های موجود؛ کار منحصربه‌فرد باید جداگانه ارزیابی شود.
 - M3-M4: metadata دستی و nullable و conservative sizing از Room v14 / backup v11 بازاستخراج شود؛ proposal قدیمی از snapshot gate عبور نکرد.
 - UI-I18N، O4، UI-MOTION، UI-A11Y و UI-TODAY-TRADING: پذیرش کامل responsive، semantics و resourceها.

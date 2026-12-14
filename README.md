@@ -43,7 +43,7 @@ Trading discipline is affected by the full day: sleep, preparation, focus, exerc
 The product is designed to help users manage the whole day—not just trading sessions. Life planning remains the foundation; trading tools are an integrated, safety-bounded module.
 
 > **Current delivery status**
-> For the latest verified repository state, milestones, blockers and CI evidence, see [docs/STATUS.md](docs/STATUS.md).
+> For the latest verified repository state, milestones, blockers and main CI evidence, see [docs/STATUS.md](docs/STATUS.md); exact per-task verification history is in [docs/reports/PROGRESS.md](docs/reports/PROGRESS.md).
 > The feature tables below summarize integrated capabilities; milestone acceptance remains governed by STATUS.
 
 ## What is already in the Native app?

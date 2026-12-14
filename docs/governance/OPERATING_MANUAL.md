@@ -95,12 +95,12 @@ Never tick a box for work that is untested, partial, uncommitted or not green. D
 
 ## 8. UI/UX standard
 
-- Use the 4/8 spacing grid, shared radii, tonal elevation and semantic profit/loss/neutral/warning colors in light and dark; optional dynamic color.
-- Typography: Vazirmatn for Persian, Inter for Latin; numerals follow locale settings.
-- Reuse the shared component library for cards, section headers, stat tiles, chips, steppers, sheets and empty/error/loading states.
-- Motion is meaningful and short; all motion respects reduced-motion. Do not add decorative perpetual animation.
-- Key screens retain the Welcome, Today, Trading, Planner, Reports, Settings and Modules responsibilities.
-- Keep screen files near or below 400 lines; split oversized files when touching them.
+- Tokens only: use the 4/8 spacing grid, shared radii, tonal elevation and semantic profit/loss/neutral/warning colors in light and dark; dynamic color is optional.
+- Typography: Vazirmatn for Persian and Inter for Latin; numerals are consistent with the locale setting.
+- Use one component library in `ui/components` for cards, section headers, stat tiles, chips, steppers, sheets and empty/error/loading states. No screen builds its own visual system.
+- Motion uses short, meaningful transitions (AnimatedVisibility/AnimatedContent, progress rings and list-item placement) and always respects reduced-motion.
+- Key screens: Welcome (3 pages); Today (hero progress ring, next action and session clock); Trading (quick-log sheet and equity/R curve); Planner (timeline); Reports; Settings (grouped sections and search); Modules (toggles with icons).
+- Keep one screen per feature-focused file and screen files near or below 400 lines; split oversized files when touching them.
 - Every UI change has paired fa/en strings, RTL/LTR handling, financial-number direction, TalkBack labels and font-scale coverage from 1.0 to 1.8.
 
 ## 9. Owner-only

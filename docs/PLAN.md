@@ -9,7 +9,7 @@
 
 - [x] RESCUE-0: وضعیت main و CI، تمام درخواست‌های باز، تغییر فایل‌های درخواست باز، ۶۶ شاخه غیر از main با ahead/behind و تاریخ آخرین commit، و تمام تگ‌های archive/ در `docs/reports/RESCUE-INVENTORY.md` ثبت شد.
 - [x] RESCUE-1: لغو اجرای قبلی فقط برای رویداد pull_request در Fast Gate و Legacy archive validation فعال است؛ workflow دستی Screenshot تغییر نکرد؛ policy validator و مسیر اجرای آن روی push نیز هماهنگ شد.
-- [ ] RESCUE-2.1: بازنویسی `AGENTS.md` (کمتر از ۸۰ خط) و `docs/governance/OPERATING_MANUAL.md` طبق مدل main-only و چرخه Part A/B؛ حفظ Hard Rules، D1–D12، Fast Gate، قوانین Room/Backup/MT5، UX و owner-only.
+- [x] RESCUE-2.1: بازنویسی `AGENTS.md` (کمتر از ۸۰ خط) و `docs/governance/OPERATING_MANUAL.md` طبق مدل main-only و چرخه Part A/B؛ حفظ Hard Rules، D1–D12، Fast Gate، قوانین Room/Backup/MT5، UX و owner-only.
 - [ ] RESCUE-2.2: اصلاح `CONTRIBUTING.md`، `docs/CONTRIBUTING.md`، `docs/README.md`، `docs/STRUCTURE.md`، `docs/REPO-SETTINGS.md` و `docs/DECISIONS.md`؛ افزودن D13 و حذف راهنمای قدیمی شاخه/PR.
 - [ ] RESCUE-2.3: اصلاح READMEهای دوزبانه، `docs/BUILD_AND_TEST.md` و `docs/REPOSITORY_PROFILE.md`؛ جست‌وجوی مجدد اسناد زنده برای دستورالعمل متناقض؛ اجرای docs-sync و link checks.
 - [ ] RESCUE-3: تعیین تکلیف تغییر باز موجود از قدیمی‌ترین مورد؛ Dependabot دست‌نخورده می‌ماند؛ هیچ تغییر Room/Backup قدیمی بدون بازاستخراج از baseline فعلی پذیرفته نمی‌شود.

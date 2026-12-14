@@ -1,5 +1,7 @@
 ## Unreleased — Native navigation, localization, motion, accessibility and screenshot provenance
 
+- Align the root agent contract and Operating Manual with the direct-main delivery model, exact-SHA Fast Gate, three-attempt root-cause policy and per-task documentation close-out.
+
 - Record the current repository rescue inventory and prevent main-push Fast Gate / Legacy runs from being cancelled by later pushes; align the workflow policy validator with the concurrency rule.
 
 - Reconcile architecture/build guidance, roadmap, feature inventory, bilingual summaries and showcase-validator expectations with the current Room v14 / backup codec v11 Native baseline; record the blocked Trade Edit Compose dialog-host regression without claiming the UI slice merged.
