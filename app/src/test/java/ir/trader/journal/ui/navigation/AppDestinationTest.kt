@@ -97,6 +97,13 @@ class AppDestinationTest {
     }
 
     @Test
+    fun everyDestinationRouteRoundTripsWithoutChangingItsIdentity() {
+        AppDestination.entries.forEach { destination ->
+            assertEquals(destination, AppDestination.fromRoute(destination.route))
+        }
+    }
+
+    @Test
     fun unknownRouteFallsBackToToday() {
         assertEquals(AppDestination.TODAY, AppDestination.fromRoute("unknown"))
     }

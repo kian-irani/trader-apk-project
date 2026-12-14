@@ -163,7 +163,7 @@ def main() -> None:
     access_source = ROOT / "app/src/main/java/ir/trader/journal/ui/onboarding/NotificationListenerAccess.kt"
     settings_directory = ROOT / "app/src/main/java/ir/trader/journal/ui/onboarding"
     trading_directory = ROOT / "app/src/main/java/ir/trader/journal/ui/trading"
-    navigation_source = ROOT / "app/src/main/java/ir/trader/journal/ui/navigation/AppNavigation.kt"
+    navigation_directory = ROOT / "app/src/main/java/ir/trader/journal/ui/navigation"
     try:
         access_code = access_source.read_text(encoding="utf-8")
         # Consent UI is allowed to move between focused screen files. Validate the package
@@ -174,7 +174,11 @@ def main() -> None:
             fail("Native MT5 user-flow source packages are empty")
         settings_code = "\n".join(path.read_text(encoding="utf-8") for path in settings_files)
         trading_code = "\n".join(path.read_text(encoding="utf-8") for path in trading_files)
-        navigation_code = navigation_source.read_text(encoding="utf-8")
+        # Route wiring is split across feature registrars; validate the package contract rather than a legacy root filename.
+        navigation_files = sorted(navigation_directory.glob("*.kt"))
+        if not navigation_files:
+            fail("Native navigation source package is empty")
+        navigation_code = "\n".join(path.read_text(encoding="utf-8") for path in navigation_files)
     except OSError as exc:
         fail(f"cannot read Native MT5 user-flow source: {exc}")
     if "NotificationListenerAccess.openSettings(context)" not in settings_code:
