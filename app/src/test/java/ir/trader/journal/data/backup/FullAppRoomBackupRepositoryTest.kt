@@ -19,6 +19,8 @@ import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.TradeEditHistoryEntity
 import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.TradingPeriodGoalEntity
+import ir.trader.journal.data.local.TradingAccountProfileEntity
+import ir.trader.journal.data.local.TradingInstrumentProfileEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
@@ -36,7 +38,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class FullAppRoomBackupRepositoryTest {
     @Test
-    fun exportsAndAtomicallyRestoresAllTwentyPortableRoomTables() = runBlocking {
+    fun exportsAndAtomicallyRestoresAllPortableRoomTablesIncludingTradingProfiles() = runBlocking {
         val database = newDatabase()
         try {
             seedAllTables(database)
@@ -63,6 +65,8 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals(1, snapshot.tradingPeriodGoals.size)
             assertEquals(1, snapshot.mt5TradeIdentities.size)
             assertEquals(1, snapshot.tradeEditHistory.size)
+            assertEquals(1, snapshot.tradingAccountProfiles.size)
+            assertEquals(1, snapshot.tradingInstrumentProfiles.size)
 
             database.plannerTaskDao().upsertTask(
                 PlannerTaskEntity("extra-task", "Extra", null, "general", null, null, null, 1, 0, true, 3L, 3L),
@@ -83,6 +87,10 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals(mapOf("rule-1" to "Retest"), restoredTrade.setupRuleTitlesJson?.let { org.json.JSONObject(it).let { json -> mapOf("rule-1" to json.getString("rule-1")) } })
             assertEquals(true, restoredTrade.planAdherence)
             assertEquals(1_990.0, restoredTrade.initialStopLoss!!, 0.0)
+            assertEquals("account-1", restoredTrade.accountProfileId)
+            assertEquals("instrument-1", restoredTrade.instrumentProfileId)
+            assertEquals("account-1", database.tradingAccountProfileDao().getById("account-1")?.id)
+            assertEquals("instrument-1", database.tradingInstrumentProfileDao().getById("instrument-1")?.id)
             assertEquals(1, database.tradeEditHistoryDao().getForTrade("trade-1").size)
             assertEquals(1, database.tradeEditHistoryDao().getForTrade("trade-1").single().revision)
             val restoredGoal = database.tradingPeriodGoalDao().observeAll().first().single()
@@ -185,6 +193,38 @@ class FullAppRoomBackupRepositoryTest {
         database.habitDao().upsertHabit(HabitEntity("habit-1", "Water", null, "ml", 2_000.0, 127, false, 1L))
         database.habitDao().upsertLog(HabitLogEntity("habit-1", 20_000L, 500.0, null, 2L))
         database.tradeSetupDao().upsert(TradeSetupEntity("setup-1", "Breakout", null, "[]", false, 1L, 2L))
+        database.tradingAccountProfileDao().upsert(
+            TradingAccountProfileEntity(
+                id = "account-1",
+                name = "Main account",
+                currencyCode = "USD",
+                balance = 9_500.0,
+                equity = 10_000.0,
+                riskBasis = "EQUITY",
+                riskPercent = 1.0,
+                confirmedAtEpochMillis = 1L,
+                archivedAtEpochMillis = null,
+                createdAtEpochMillis = 1L,
+                updatedAtEpochMillis = 2L,
+            ),
+        )
+        database.tradingInstrumentProfileDao().upsert(
+            TradingInstrumentProfileEntity(
+                id = "instrument-1",
+                symbol = "XAUUSD",
+                contractSize = 100.0,
+                tickSize = 0.1,
+                tickValuePerLot = 1.0,
+                tickValueCurrencyCode = "USD",
+                minimumVolume = 0.01,
+                maximumVolume = 100.0,
+                volumeStep = 0.01,
+                confirmedAtEpochMillis = 1L,
+                archivedAtEpochMillis = null,
+                createdAtEpochMillis = 1L,
+                updatedAtEpochMillis = 2L,
+            ),
+        )
         database.tradingPeriodGoalDao().upsert(TradingPeriodGoalEntity("goal-weekly-r", "WEEKLY", "REALIZED_R", null, 5.0, 1L, 2L))
         database.tradeRecordDao().upsert(
             TradeRecordEntity(
@@ -198,6 +238,8 @@ class FullAppRoomBackupRepositoryTest {
                 mistakeTagsJson = "[\"FOMO\"]",
                 planAdherence = true,
                 initialStopLoss = 1_990.0,
+                accountProfileId = "account-1",
+                instrumentProfileId = "instrument-1",
             ),
         )
         database.tradeEditHistoryDao().insert(
