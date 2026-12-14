@@ -214,6 +214,9 @@ data class TradeRecord(
     /** Optional user-typed price for offline floating R of an open position. Never fetched or invented. */
     val manualMarkPrice: Double? = null,
     val manualMarkAtEpochMillis: Long? = null,
+    /** Explicit local profile links; null for legacy and MT5-imported records until user assignment. */
+    val accountProfileId: String? = null,
+    val instrumentProfileId: String? = null,
 ) {
     init {
         require(id.isNotBlank() && symbol.matches(Regex("[A-Z0-9._-]{1,16}")))
@@ -230,6 +233,8 @@ data class TradeRecord(
         require(accountAlias == null || (accountAlias == accountAlias.trim() && accountAlias.isNotBlank() && accountAlias.length <= 64))
         require(profitCurrencyCode == null || runCatching { Currency.getInstance(profitCurrencyCode) }.isSuccess)
         require(mt5AccountTicket == null || mt5AccountTicket.matches(Regex("[0-9]{1,32}")))
+        require(accountProfileId == null || accountProfileId.isNotBlank() && accountProfileId.length <= 64)
+        require(instrumentProfileId == null || instrumentProfileId.isNotBlank() && instrumentProfileId.length <= 64)
         require(setupId == null || (setupId.isNotBlank() && setupId.length <= 64))
         require(setupRuleTitles.size <= 12 && setupRuleTitles.all { (id, title) ->
             id.isNotBlank() && id.length <= 64 && title.isNotBlank() && title.length <= 100
