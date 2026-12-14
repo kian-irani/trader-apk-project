@@ -94,7 +94,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | NATIVE-14 | Native parity and legacy retirement | Legacy source, asset mirror and all 10 regression suites are archived outside APK; physical-device smoke remains |
 | NATIVE-15 | Native Release Candidate and Preview | Blocked until all quality and device gates pass |
 | TRADE-EDIT | Closed-trade editing, append-only revisions and offline manual floating R | Slice A/B1 and B2 transactional repository/manual-mark persistence are integrated; Slice C Compose editor/history is blocked by unresolved Robolectric dialog-host assertions and is not merged |
-| M3-M4 | User-entered account/instrument metadata and offline position sizing | Planned; depends on TRADE-EDIT and complete, confirmed metadata |
+| M3-M4 | User-entered account/instrument metadata and offline position sizing | Partial; explicit profile models, Room v15 migration, backup v12 and offline risk sizing are in the current delivery PR; Heavy/device acceptance remains |
 
 **Important trading boundary:** position sizing remains unavailable until user-created account and instrument profiles are complete and explicitly confirmed. No broker balance, contract value, price, FX conversion or lot size is inferred. MT5 is read-only; the app must never request broker passwords or place, modify or close orders.
 
@@ -113,7 +113,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | Component | Current direction |
 |---|---|
 | Language & UI | Kotlin · Jetpack Compose · Material 3 |
-| Persistence | Room schema v14 · DataStore · Repository layer · full-app backup codec v11 |
+| Persistence | Room schema v15 · DataStore · Repository layer · full-app backup codec v12 |
 | Platform | Native Android APIs; local notifications and opt-in Health Connect |
 | Build | JDK 17 · Gradle Wrapper 8.14.8 · Android SDK 36 |
 | Quality gates | Fast PR gate: Room/data/domain tests and Debug build; Heavy validation: Compose UI, lint, Roborazzi, CodeQL and legacy regression |
