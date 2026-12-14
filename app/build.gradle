@@ -58,6 +58,7 @@ android {
                     def heavyUiTests = fileTree("$projectDir/src/test/java/ir/trader/journal/ui") {
                         include "**/*Test.kt"
                         exclude "**/NotificationListenerAccessTest.kt"
+                        exclude "**/TradeEditDialogsTest.kt" // Exercise the new offline trade-edit UI in the fast merge gate.
                     }.files
                     def heavyUiClassNames = heavyUiTests.collect { source ->
                         def packageLine = source.readLines().find { it.startsWith("package ") }
