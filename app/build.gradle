@@ -109,6 +109,6 @@ dependencies {
     testImplementation 'androidx.test:core:1.6.1'
     debugCompileOnly 'io.github.takahirom.roborazzi:roborazzi:1.60.0'
     testImplementation 'io.github.takahirom.roborazzi:roborazzi:1.60.0'
-    testImplementation 'io.github.takahirom.roborazzi:roborazzi-compose:1.60.0'
+    testImplementation 'io.github.takahirom.roborazzi:roborazzi-compose:1.81.0'
     testImplementation 'io.github.takahirom.roborazzi:roborazzi-junit-rule:1.60.0'
 }
