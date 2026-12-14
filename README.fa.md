@@ -45,7 +45,7 @@
 > **وضعیت فعلی تحویل**
 
 برای آخرین وضعیت تأییدشده مخزن، مراحل توسعه و شواهد CI به [docs/STATUS.md](docs/STATUS.md) مراجعه کنید؛ تاریخچهٔ نتیجهٔ CI هر تسک در [docs/reports/PROGRESS.md](docs/reports/PROGRESS.md) و ممیزی حقیقت سورس و شاخه‌ها در [docs/reports/DOCS-AUDIT.md](docs/reports/DOCS-AUDIT.md) ثبت می‌شود. جدول خلاصه مراحل زیر همراه با همان مرجع به‌روز می‌شود.  
-> اپلیکیشن Android فقط Native و مبتنی بر Kotlin/Jetpack Compose است. Room schema v14 و snapshotهای پیوستهٔ ۱ تا ۱۴ در main ثبت شده‌اند؛ backup codec نسخهٔ ۱۱ است و workflow اختصاصی پس از تغییرات Room، snapshot تولیدشده را به main اضافه می‌کند. ژورنال دستی، گزارش‌ها، backup/restore، Planner و واردسازی اعلان MT5 به‌صورت محلی در مخزن ادغام شده‌اند. فقط رویداد DEAL خروج کامل که با حساب دقیق و ticket منبع‌دار به‌صورت یکتا تطبیق کند خودکار ثبت می‌شود؛ هر ثبت خودکار audit قابل مشاهده و Undo محافظت‌شده دارد. رویداد مبهم یا پشتیبانی‌نشده در صف Review می‌ماند و متن خام اعلان ذخیره نمی‌شود. QA واقعی روی دستگاه، دسترس‌پذیری و پذیرش کامل UI همچنان بازند. نسخه Debug unsigned به معنی محصول کامل یا انتشار تولیدی نیست.
+> اپلیکیشن Android فقط Native و مبتنی بر Kotlin/Jetpack Compose است. Room schema v15 و snapshotهای پیوستهٔ ۱ تا ۱۵ در main ثبت شده‌اند؛ backup codec نسخهٔ ۱۱ تا تکمیل تست‌های restore پروفایل‌ها حفظ شده است. ژورنال دستی، گزارش‌ها، backup/restore، Planner و واردسازی اعلان MT5 به‌صورت محلی در مخزن ادغام شده‌اند. فقط رویداد DEAL خروج کامل که با حساب دقیق و ticket منبع‌دار به‌صورت یکتا تطبیق کند خودکار ثبت می‌شود؛ هر ثبت خودکار audit قابل مشاهده و Undo محافظت‌شده دارد. رویداد مبهم یا پشتیبانی‌نشده در صف Review می‌ماند و متن خام اعلان ذخیره نمی‌شود. QA واقعی روی دستگاه، دسترس‌پذیری و پذیرش کامل UI همچنان بازند. نسخه Debug unsigned به معنی محصول کامل یا انتشار تولیدی نیست.
 > ممیزی مخزن: همهٔ ۶۶ شاخهٔ غیر اصلی با شواهد C0–C4 بررسی شده‌اند؛ شش نامزد PLAN برای بازاستخراج مستقیم روی main حفظ شده‌اند. هیچ شاخه یا تگی دستی حذف نمی‌شود.
 
 ## امکانات پیاده‌سازی‌شده در نسخه Native
@@ -117,7 +117,7 @@
 | بخش | فناوری و وضعیت |
 |---|---|
 | زبان و رابط | Kotlin · Jetpack Compose · Material 3 |
-| ذخیره‌سازی | Room schema v14 · DataStore · Repository · full-app backup codec v11 |
+| ذخیره‌سازی | Room schema v15 · DataStore · Repository · full-app backup codec v11 |
 | پلتفرم | APIهای Native اندروید؛ اعلان محلی و Health Connect اختیاری |
 | ساخت | JDK 17 · Gradle Wrapper 8.14.8 · Android SDK 36 |
 | کنترل کیفیت | Fast Gate روی push به main: تست‌های Room/داده/منطق و ساخت Debug؛ Heavy validation: رابط Compose، lint، Roborazzi، CodeQL و رگرسیون Legacy |
