@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: python3 scripts/validate-native-safety.py
       - run: python3 scripts/validate-native-runtime.py
       - run: python3 scripts/validate-native-quality.py
