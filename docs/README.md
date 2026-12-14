@@ -34,7 +34,7 @@
 - [راهنمای برند](BRAND.md)
 - [منشأ تصاویر و Screenshotها](SCREENSHOTS.md)
 - [ساختار ریپو](STRUCTURE.md)
-- [راهنمای عملیاتی Agent — مرجع یگانه](governance/OPERATING_MANUAL.md)
+- [راهنمای عملیاتی Agent — Revision 4، مرجع یگانه](governance/OPERATING_MANUAL.md)
 - [اسناد عملیاتی قدیمی (آرشیو تاریخی)](archive/README.md) — مرجع اجرایی نیستند.
 - [دستورالعمل Agent](../AGENTS.md)
 - [راهنمای مشارکت](CONTRIBUTING.md)
@@ -43,8 +43,9 @@
 
 ## گزارش‌ها و سوابق
 
-- [گزارش پیشرفت taskها](reports/PROGRESS.md) — نتیجه CI و SHA دقیق هر task؛ تنها دفتر ثبت SHAهای اجرایی.
-- [موجودی یک‌بارهٔ rescue](reports/RESCUE-INVENTORY.md) — snapshot ممیزی اولیهٔ مخزن.
+- [گزارش پیشرفت taskها](reports/PROGRESS.md) — نتیجهٔ CI و SHA دقیق هر task.
+- [ممیزی جاری مخزن](reports/DOCS-AUDIT.md) — شواهد baseline، گردش‌کارها، درخواست‌های باز و موجودی شاخه‌ها.
+- [موجودی rescue اولیه](reports/RESCUE-INVENTORY.md) — snapshot تاریخی ممیزی اولیهٔ مخزن؛ مرجع زنده نیست.
 - [فهرست آرشیو گزارش‌ها](archive/README.md) — ممیزی‌ها و snapshotهای تاریخی؛ مرجع وضعیت جاری نیستند.
 
 ## انتشار و جامعه
@@ -58,7 +59,7 @@
 - وضعیت روز فقط از STATUS خوانده شود.
 - تسک‌ها فقط در PLAN مدیریت شوند؛ گروه‌های تکمیل‌شده در PLAN باقی می‌مانند.
 - Roadmap دامنه و ترتیب فازها را تعریف می‌کند و جایگزین وضعیت اجرایی نیست.
-- SHAهای task فقط در reports/PROGRESS.md ثبت شوند؛ living docs وضعیت را بدون SHA نگه می‌دارند.
+- SHAهای task در `reports/PROGRESS.md` و SHAهای commitهای هر فاز در گزارش همان فاز ثبت می‌شوند؛ living docs وضعیت را بدون SHA نگه می‌دارند.
 - گزارش‌های تاریخی صرفاً سابقه‌اند و بر main/Actions جاری اولویت ندارند.
 - WebView/PWA هیچ مسیر توسعه محصول ندارند؛ اسناد آن‌ها فقط در صورت نیاز تاریخی باقی می‌مانند.
 - تحلیل مستقیم ZIP قدیمی، grammar اعلان MT5، رفتار صف و gapهای Native فقط در [LEGACY-WEBVIEW-ANALYSIS.md](LEGACY-WEBVIEW-ANALYSIS.md) ثبت می‌شوند؛ WebView/JS به Runtime بازنمی‌گردند.

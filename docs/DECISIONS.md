@@ -51,4 +51,7 @@ Current implementation state belongs in [STATUS.md](STATUS.md), task progress in
 - **Decision:** Keep repository Flow collection, lifecycle effects, module gating, and selected-date ownership in `AppNavigation`; pass route screens an immutable typed `AppNavigationState` snapshot and a date-change callback. Register routes in four cohesive groups (onboarding, daily, personal/trading, reports/planner) while preserving every existing destination and navigation option.
 - **Consequence:** Route modules own registration and screen wiring only; they do not collect repositories or create parallel navigation state.
 
-D13: from now on the agent commits directly to main; no PRs or topic branches
+## DEC-2026-12-14-07 — Main-only direct delivery
+- **Context:** The single-maintainer delivery process must be deterministic, auditable and free from parallel topic histories.
+- **Decision (D13):** The agent commits and pushes directly to `main`. No topic branches, backup branches, tags, pull requests or draft pull requests are created. Git history is the backup; every push is verified by the exact-SHA Fast Gate before another commit is pushed.
+- **Consequence:** PLAN defines the next task, each logical task is committed on main, and task/phase evidence is recorded under `docs/reports/`.

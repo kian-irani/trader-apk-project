@@ -2,13 +2,14 @@
 
 Thank you for your interest in Life & Trading Assistant.
 
-This repository is maintained by one engineer through the GitHub connector. Product maintenance is committed directly to the canonical `main` branch in small, task-scoped changes. The owner is not a developer and does not perform routine source edits.
+This repository is maintained by one engineer who works through either a local clone or the GitHub connector. Product maintenance is committed directly to the canonical `main` branch in small, task-scoped changes. The owner is not a developer and does not perform routine source edits.
 
 ## Before you start
 
 - Read [AGENTS.md](AGENTS.md), [the execution plan](docs/PLAN.md), [current status](docs/STATUS.md) and [architecture](docs/ARCHITECTURE.md).
+- Before each task, fetch `origin`, fast-forward local `main` to `origin/main`, and confirm the working tree is clean. Never work from a stale local main.
 - Use GitHub Issues or Discussions for bug reports, feature proposals and design feedback.
-- Source-code delivery is handled by the repository maintainer on `main`; this project does not use topic branches or a pull-request workflow.
+- All work is delivered on `main`. Do not create topic branches, tags, pull requests or draft pull requests; Git history is the backup.
 
 ## Native development rules
 
@@ -22,15 +23,16 @@ This repository is maintained by one engineer through the GitHub connector. Prod
 
 ## Validation and delivery
 
-- CI is the compiler for connector-based maintenance. The required check is `Android Debug + Room schema` on the exact `main` commit.
-- A completed task is not verified until that check is successful on its exact SHA.
+- When a local clone is available, run `python3 scripts/validate-native-safety.py`, `python3 scripts/validate-native-runtime.py`, `python3 scripts/validate-native-quality.py`, `python3 scripts/test-docs-sync-policy.py` and `DOCS_SYNC_LOCAL_ONLY=1 python3 scripts/check-docs-sync.py` before every push. The docs-sync check also runs local link and repository-showcase validation.
+- When the Android SDK and dependencies are available, also run `./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug`. If the local environment is unavailable, do not fight it: report that local checks were not run and use GitHub CI as the compiler.
+- The required GitHub check is `Android Debug + Room schema` on the exact `main` commit. A task is not verified until that check succeeds on its exact SHA.
 - Use small commits with messages in the format `<area>: <what> (PLAN <id>)`.
 - Never weaken, delete or skip tests. Do not claim device QA, a release or real screenshots without evidence.
 - If a direct push to `main` is rejected, stop and report the exact error and the repository setting the owner must change.
 
 ## فارسی
 
-این مخزن توسط یک مهندس و از طریق GitHub connector نگهداری می‌شود و تغییرات محصول مستقیماً با commitهای کوچک روی `main` قرار می‌گیرند. برای گزارش خطا، پیشنهاد قابلیت یا بازخورد طراحی از Issues یا Discussions استفاده کنید؛ گردش‌کار شاخهٔ موقت یا Pull Request در این پروژه استفاده نمی‌شود.
+این مخزن توسط یک مهندس با clone محلی یا GitHub connector نگهداری می‌شود و تغییرات محصول مستقیماً با commitهای کوچک روی `main` قرار می‌گیرند. پیش از هر task، `origin/main` باید fetch و fast-forward شود و working tree تمیز باشد؛ هیچ شاخه، tag یا Pull Request جدیدی ساخته نمی‌شود. برای گزارش خطا، پیشنهاد قابلیت یا بازخورد طراحی از Issues یا Discussions استفاده کنید؛ گردش‌کار شاخهٔ موقت یا Pull Request در این پروژه استفاده نمی‌شود.
 
 - ابتدا [AGENTS.md](AGENTS.md)، [برنامه اجرایی](docs/PLAN.md)، [وضعیت جاری](docs/STATUS.md) و [معماری](docs/ARCHITECTURE.md) را بخوانید.
 - محصول فقط Native Android با Kotlin و Jetpack Compose است؛ WebView/PWA آرشیوی مقصد توسعه نیست.

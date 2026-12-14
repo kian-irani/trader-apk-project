@@ -1,19 +1,19 @@
 # راهنمای مشارکت و توسعه — Native Android
 
-این راهنما خلاصهٔ روش تحویل پروژه است. مرجع قواعد دائمی [AGENTS.md](../AGENTS.md)، مرجع تصمیم‌های اجرایی [Operating Manual](governance/OPERATING_MANUAL.md)، صف کار [PLAN](PLAN.md) و وضعیت واقعی [STATUS](STATUS.md) است.
+این راهنما خلاصهٔ روش تحویل پروژه است. همهٔ commitها مستقیماً روی `main` انجام می‌شوند؛ ساخت شاخه، tag، PR یا draft PR ممنوع است و Git history نسخهٔ پشتیبان است. مرجع قواعد دائمی [AGENTS.md](../AGENTS.md)، مرجع تصمیم‌های اجرایی [Operating Manual](governance/OPERATING_MANUAL.md)، صف کار [PLAN](PLAN.md) و وضعیت واقعی [STATUS](STATUS.md) است.
 
 ## شروع کار
 
 1. `AGENTS.md`، `docs/PLAN.md`، `docs/STATUS.md` و در صورت نیاز معماری را بخوانید.
-2. وضعیت زندهٔ `main` و نتیجهٔ CI روی آخرین SHA را بررسی کنید.
+2. در clone محلی `git fetch origin`، سپس `git switch main` و `git pull --ff-only origin main` را اجرا کنید؛ `git status --short` باید خالی باشد. با connector، آخرین `main` و CI آن را بررسی کنید.
 3. اولین گروه Ready/In Progress در PLAN که owner-only نیست انتخاب شود؛ کار خارج از PLAN بدون ثبت معیار پذیرش شروع نشود.
 4. callerها، lifecycle، permission، مسیر داده، Room و Backup/Restore و تست‌های مرتبط بررسی شوند.
 
 ## مدل تحویل
 
 - تمام تغییرات روی `main` انجام می‌شوند. شاخه، tag، PR یا draft PR جدید ساخته نمی‌شود.
-- GitHub connector working tree ندارد؛ هر تغییر باید commit شود تا وجود داشته باشد.
-- هر task یک commit کوچک یا چند commit کوچک با قالب `<area>: <what> (PLAN <id>)` دارد.
+- کار از clone محلی یا GitHub connector انجام می‌شود؛ فقط `main` مجاز است و working tree محلی پیش از شروع باید تمیز باشد. تغییر تحویلی تنها پس از commit مستقیم روی `main` وجود دارد.
+- هر task یک commit کوچک یا چند commit کوچک با قالب `<area>: <what> (PLAN <id>)` دارد؛ پس از هر commit، `git status` باید clean باشد.
 - push مستقیم به `main` انجام می‌شود. در صورت رد شدن push، کار متوقف و خطای دقیق همراه با تنظیمی که مالک باید تغییر دهد گزارش می‌شود.
 - هر commit باید روی SHA دقیق خودش از `Android Debug + Room schema` عبور کند؛ تا پایان نتیجهٔ آن، commit بعدی push نمی‌شود.
 - هنگام اجرای CI، PLAN خوانده و task بعدی آماده می‌شود؛ اما push بعدی تا سبزشدن SHA قبلی انجام نمی‌شود.
@@ -29,7 +29,17 @@
 
 ## اعتبارسنجی
 
-- محیط GitHub connector امکان اجرای Gradle توسط عامل را فراهم نمی‌کند؛ CI تنها مرجع Build و تست است.
+در clone محلی، پیش از هر push از ریشهٔ مخزن این فرمان‌ها را اجرا کنید:
+
+```bash
+python3 scripts/validate-native-safety.py
+python3 scripts/validate-native-runtime.py
+python3 scripts/validate-native-quality.py
+python3 scripts/test-docs-sync-policy.py
+DOCS_SYNC_LOCAL_ONLY=1 python3 scripts/check-docs-sync.py
+```
+
+فرمان docs-sync بررسی لینک‌های محلی و showcase را نیز اجرا می‌کند. اگر Android SDK و وابستگی‌ها در دسترس‌اند، `./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug` را نیز اجرا کنید. اگر clone یا ابزار لازم موجود نیست، محیط را به زور تغییر ندهید؛ صریحاً بنویسید کدام بررسی محلی اجرا نشده و نتیجهٔ GitHub CI را مرجع build قرار دهید.
 - Fast Gate با نام ثابت `Android Debug + Room schema` تست‌های Room، ایمنی/runtime/کیفیت Native، docs-sync و Debug assembly را روی main بررسی می‌کند.
 - تست‌های Room migration، backup/restore، رضایت و parser مربوط به MT5 و فرمول‌های domain باید در Fast Gate بمانند.
 - Heavy validation شامل UI/Robolectric، lint، Roborazzi، CodeQL، Dependency Review، لینک‌های مستندات، artwork، Legacy regression و actionlint است.

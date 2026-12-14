@@ -5,7 +5,7 @@ This is the discoverability index for repository-local agent guidance. It is not
 ## Verified Skills
 | Skill | Path | Scope | When to read |
 |---|---|---|---|
-| github-project-phase-delivery | [SKILL.md](github-project-phase-delivery/SKILL.md) | Plan-first implementation, tests, CI, PR, release, docs and session recovery | Every task in this repository |
+| github-project-phase-delivery | [SKILL.md](github-project-phase-delivery/SKILL.md) | Plan-first implementation, tests, exact-SHA CI, main-only task/phase delivery, docs and session recovery | Every task in this repository |
 
 ## Instructions
 - Repository-wide rules: [AGENTS.md](../../AGENTS.md)
