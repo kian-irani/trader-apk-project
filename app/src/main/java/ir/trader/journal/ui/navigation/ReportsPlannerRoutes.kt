@@ -131,7 +131,5 @@ internal fun NavGraphBuilder.registerReportsPlannerRoutes(
                     )
                 }
     
-            }
-        }
     }
 }
