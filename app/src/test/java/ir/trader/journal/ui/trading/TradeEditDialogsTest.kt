@@ -1,9 +1,9 @@
 package ir.trader.journal.ui.trading
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
@@ -85,10 +85,10 @@ class TradeEditDialogsTest {
             assertEquals("corrected typo", submitted?.reason)
         }
         compose.onNodeWithTag("trade_closed_edit_feedback").assertIsDisplayed()
-        compose.onNodeWithTag("trade_closed_edit_pnl_warning").assertExistsIfPresent()
+        compose.onNodeWithTag("trade_closed_edit_pnl_warning").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("trade_closed_edit_save").performClick()
         compose.waitForIdle()
-        assertTrue(compose.onAllNodesWithTag("trade_closed_edit_entry").fetchSemanticsNodes().isEmpty())
+        compose.onNodeWithTag("trade_closed_edit_entry").assertDoesNotExist()
     }
 
     @Test
@@ -127,7 +127,7 @@ class TradeEditDialogsTest {
         compose.onNodeWithTag("trade_manual_mark_current_r").assertIsDisplayed()
         compose.onNodeWithTag("trade_manual_mark_save").performClick()
         compose.waitForIdle()
-        assertTrue(compose.onAllNodesWithTag("trade_manual_mark_price").fetchSemanticsNodes().isEmpty())
+        compose.onNodeWithTag("trade_manual_mark_price").assertDoesNotExist()
     }
 
     @Test
@@ -191,7 +191,3 @@ class TradeEditDialogsTest {
     )
 }
 
-/** Keep the regression resilient across Compose versions while still asserting the feedback contract. */
-private fun androidx.compose.ui.test.SemanticsNodeInteraction.assertExistsIfPresent() {
-    assertTrue(fetchSemanticsNodes().isNotEmpty())
-}
