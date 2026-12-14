@@ -97,14 +97,15 @@
 - [ ] برای هر capture، source SHA، workflow run/artifact ID، test name، API/device profile، locale، theme، font scale و روش capture را ثبت و reproducibility را با اجرای مجدد تأیید کن.
 - **پذیرش:** README یا showcase هیچ mockup/legacy image را به‌عنوان screenshot واقعی عرضه نکند؛ شواهد Native قابل‌بازتولید و بدون دادهٔ شخصی باشند.
 ## 8. TRADE-EDIT-B2/C — تکمیل چرخه ویرایش معامله
-**وضعیت: In Progress — B2 repository، revision history و manual mark به‌صورت transaction-safe پیاده‌سازی شده؛ Slice C UI باقی است.**
+**وضعیت: In Progress — B2 repository و ثبت تاریخچه ادغام شده؛ Compose fa/en برای اصلاح معامله بسته و ثبت قیمت دستی موقعیت باز پیاده‌سازی شده و regression دقیق CI در حال اجراست.**
 
 - [x] Repository edit در یک Room transaction: revision پیوسته، append-only history، timestamp معتبر و rollback اتمیک.
 - [x] NoChange/Rejected و شناسهٔ ناموجود بدون write؛ فیلدهای هویتی/immutable در مدل edit قابل patch نیستند؛ حذف trade تاریخچه را با FK cascade پاک می‌کند.
 - [x] manual mark فقط برای پوزیشن باز و ورودی دستی؛ قیمت مثبت/متناهی و زمان ثبت؛ پاک‌کردن mark بدون تغییر SL اولیه.
 - [x] MT5 import در اولین ثبت، initialStopLoss را از SL اولیهٔ رویداد ثبت می‌کند؛ close/Undo، initialStopLoss و trade_edit_history را بدون تغییر نگه می‌دارد.
-- [ ] Slice C Compose fa/en: edit معامله بسته، reason اختیاری/قابل‌فهم، تاریخچهٔ تغییرات، R بر پایه initial SL؛ صفحه باز: set/replace/clear manual mark و floating R با timestamp.
-- [x] تست هم‌زمانی revision، rollback، delete cascade، close/Undo، backup/restore، bad history و mapping قدیمی/جدید.
+- [x] Slice C Compose fa/en: اصلاح فیلدهای معامله بسته، reason اختیاری، فهرست تاریخچه و نمایش اخطار عدم محاسبه خودکار P/L؛ پوزیشن باز: ثبت/جایگزینی/پاک‌کردن قیمت دستی، floating R و timestamp.
+- [x] تست B2: هم‌زمانی revision، rollback، delete cascade، close/Undo، backup/restore، bad history و mapping قدیمی/جدید.
+- [ ] Compose regression exact-head: اصلاح معامله و reason/history، ثبت/پاک‌کردن manual mark، نمایش feedback و اعتبارسنجی در حالت بدون ریسک.
 - **پذیرش:** تمام محاسبات قابل ردیابی به داده ثبت‌شده؛ هیچ P/L یا order در MT5 به‌صورت خودکار تغییر نکند.
 ## 9. MT5-LIFECYCLE — تکمیل فنی و پذیرش اعلان MT5
 **وضعیت: Partial؛ parser/inbox/matching/audit پیاده شده، lifecycle فیزیکی باز است.**
