@@ -14,7 +14,7 @@ CI: Exact-head Android Debug + Room schema passed for PRs #424/#426/#427/#428/#4
 | UI-A11Y | Partial | Shared switch/error/empty-state semantics are being strengthened; page audit and physical TalkBack remain. |
 | UI-REFACTOR | Implemented | Wellness, Life and AppNavigation split into focused files; exact-head Android Debug + Room schema green and route regression merged. |
 | UI-TODAY-TRADING | Partial | Today and Trading core refresh merged; compact/expanded, TalkBack and font-scale audit remain before new screenshots. |
-| UI-SCREENSHOTS | Partial / Blocked | README/mockup provenance audit complete; legacy WebView PNGs removed from current tree; fresh Native captures depend on section 6 responsive/accessibility. |
+| UI-SCREENSHOTS | Partial | README/mockup provenance audit complete; legacy WebView PNGs removed from current tree; fresh Native captures are blocked until section 6 responsive/accessibility passes. |
 | NATIVE-15 / RC | Blocked | Needs MT5 + UI/UX, Heavy gate, owner device QA and production signing. |
 ## Verified main baseline
 - Material vector navigation icons and paired English/Persian Navigation/Wellness/Life resources are merged.
