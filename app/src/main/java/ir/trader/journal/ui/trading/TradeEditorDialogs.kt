@@ -254,7 +254,7 @@ internal fun TradeEditorDialog(
                         emotionAfter = emotionAfter,
                         mistakeTags = selectedMistakeTags.toList().sorted(),
                         planAdherence = planAdherence,
-                        initialStopLoss = initial?.initialStopLoss,
+                        initialStopLoss = initial?.initialStopLoss ?: initial?.stopLoss ?: sl,
                         manualMarkPrice = initial?.manualMarkPrice,
                         manualMarkAtEpochMillis = initial?.manualMarkAtEpochMillis,
                         createdAtEpochMillis = initial?.createdAtEpochMillis ?: System.currentTimeMillis(),
