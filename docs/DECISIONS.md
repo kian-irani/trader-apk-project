@@ -45,3 +45,8 @@ Current implementation state belongs in [STATUS.md](STATUS.md), task progress in
 - **Context:** A persistent local preference must not override Android accessibility settings.
 - **Decision:** Local reduceMotion defaults off; Android animator-duration scale zero always forces reduced motion, regardless of the local toggle. Store the preference only in DataStore.
 - **Consequence:** Reusable motion components share one policy; system changes are observed while the app is active.
+
+
+## DEC-2026-12-14-06 — AppNavigation route extraction boundary
+- **Decision:** Keep repository Flow collection, lifecycle effects, module gating, and selected-date ownership in `AppNavigation`; pass route screens an immutable typed `AppNavigationState` snapshot and a date-change callback. Register routes in four cohesive groups (onboarding, daily, personal/trading, reports/planner) while preserving every existing destination and navigation option.
+- **Consequence:** Route modules own registration and screen wiring only; they do not collect repositories or create parallel navigation state.
