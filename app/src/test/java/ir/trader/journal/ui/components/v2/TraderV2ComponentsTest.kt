@@ -1,6 +1,9 @@
 package ir.trader.journal.ui.components.v2
 
 import androidx.compose.ui.test.assertIsDisplayed
+import android.content.Context
+import android.provider.Settings
+import androidx.test.core.app.ApplicationProvider
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -70,6 +73,53 @@ class TraderV2ComponentsTest {
         assertTrue(shouldReduceMotion(userPreference = true, systemAnimatorDurationScale = 1f))
         assertTrue(shouldReduceMotion(userPreference = false, systemAnimatorDurationScale = 0f))
         assertTrue(shouldReduceMotion(userPreference = true, systemAnimatorDurationScale = 0f))
+    }
+
+    @Test
+    fun systemAnimatorScaleChangeIsObservedWhileComposeRemainsActive() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val resolver = context.contentResolver
+        val settingUri = Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE)
+        val original = Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+        try {
+            Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+            resolver.notifyChange(settingUri, null)
+            var reducedMotion = true
+            composeRule.setContent {
+                TraderJournalTheme(reduceMotionEnabled = false) {
+                    reducedMotion = rememberReducedMotion()
+                }
+            }
+            composeRule.waitUntil(timeoutMillis = 2_000) { !reducedMotion }
+
+            Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+            resolver.notifyChange(settingUri, null)
+            composeRule.waitUntil(timeoutMillis = 2_000) { reducedMotion }
+        } finally {
+            Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, original)
+            resolver.notifyChange(settingUri, null)
+        }
+    }
+
+    @Test
+    fun localReducedMotionPreferenceOverridesEnabledSystemAnimations() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val resolver = context.contentResolver
+        val original = Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+        try {
+            Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+            resolver.notifyChange(Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE), null)
+            var reducedMotion = false
+            composeRule.setContent {
+                TraderJournalTheme(reduceMotionEnabled = true) {
+                    reducedMotion = rememberReducedMotion()
+                }
+            }
+            composeRule.waitUntil(timeoutMillis = 2_000) { reducedMotion }
+        } finally {
+            Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, original)
+            resolver.notifyChange(Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE), null)
+        }
     }
 
     @Test
