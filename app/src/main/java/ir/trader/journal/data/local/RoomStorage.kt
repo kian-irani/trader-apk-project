@@ -100,7 +100,7 @@ data class TradeRecordEntity(
 
 @Entity(
     tableName = "trading_account_profiles",
-    indices = [Index(value = ["isArchived"]), Index(value = ["name"])],
+    indices = [Index(value = ["archivedAtEpochMillis"]), Index(value = ["name"])],
 )
 data class TradingAccountProfileEntity(
     @PrimaryKey val id: String,
@@ -118,7 +118,7 @@ data class TradingAccountProfileEntity(
 
 @Entity(
     tableName = "trading_instrument_profiles",
-    indices = [Index(value = ["isArchived"]), Index(value = ["symbol"])],
+    indices = [Index(value = ["archivedAtEpochMillis"]), Index(value = ["symbol"])],
 )
 data class TradingInstrumentProfileEntity(
     @PrimaryKey val id: String,
@@ -944,10 +944,10 @@ abstract class TraderDatabase : RoomDatabase() {
                 database.execSQL("CREATE INDEX IF NOT EXISTS index_trade_records_accountProfileId ON trade_records(accountProfileId)")
                 database.execSQL("CREATE INDEX IF NOT EXISTS index_trade_records_instrumentProfileId ON trade_records(instrumentProfileId)")
                 database.execSQL("CREATE TABLE trading_account_profiles (id TEXT NOT NULL, name TEXT NOT NULL, currencyCode TEXT NOT NULL, balance REAL, equity REAL, riskBasis TEXT, riskPercent REAL, confirmedAtEpochMillis INTEGER, archivedAtEpochMillis INTEGER, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
-                database.execSQL("CREATE INDEX index_trading_account_profiles_isArchived ON trading_account_profiles(archivedAtEpochMillis)")
+                database.execSQL("CREATE INDEX index_trading_account_profiles_archivedAtEpochMillis ON trading_account_profiles(archivedAtEpochMillis)")
                 database.execSQL("CREATE INDEX index_trading_account_profiles_name ON trading_account_profiles(name)")
                 database.execSQL("CREATE TABLE trading_instrument_profiles (id TEXT NOT NULL, symbol TEXT NOT NULL, contractSize REAL, tickSize REAL, tickValuePerLot REAL, tickValueCurrencyCode TEXT, minimumVolume REAL, maximumVolume REAL, volumeStep REAL, confirmedAtEpochMillis INTEGER, archivedAtEpochMillis INTEGER, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
-                database.execSQL("CREATE INDEX index_trading_instrument_profiles_isArchived ON trading_instrument_profiles(archivedAtEpochMillis)")
+                database.execSQL("CREATE INDEX index_trading_instrument_profiles_archivedAtEpochMillis ON trading_instrument_profiles(archivedAtEpochMillis)")
                 database.execSQL("CREATE INDEX index_trading_instrument_profiles_symbol ON trading_instrument_profiles(symbol)")
             }
         }
