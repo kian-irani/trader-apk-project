@@ -65,6 +65,7 @@ class RoomMigrationFixtureTest {
                 TraderDatabase.MIGRATION_11_12,
                 TraderDatabase.MIGRATION_12_13,
                 TraderDatabase.MIGRATION_13_14,
+                TraderDatabase.MIGRATION_14_15,
             )
             .allowMainThreadQueries()
             .build()
@@ -217,6 +218,7 @@ class RoomMigrationFixtureTest {
                 TraderDatabase.MIGRATION_11_12,
                 TraderDatabase.MIGRATION_12_13,
                 TraderDatabase.MIGRATION_13_14,
+                TraderDatabase.MIGRATION_14_15,
             )
             .allowMainThreadQueries()
             .build()
