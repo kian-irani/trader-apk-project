@@ -3,6 +3,7 @@
 - Add a source-backed repository truth audit and Revision 4 operating/reporting policy for direct main-only task and phase delivery.
 - Clarify local-clone and connector delivery, clean `origin/main` synchronization, required local validators and optional Gradle Fast Gate execution.
 - Reconcile PLAN task states with the repository audit and record the legacy archive-tag workflow conflict as a separate no-new-tags safety task.
+- Disable legacy archive-tag and one-time ref-writing automation; retain read-only transport retries and the guarded automatic cleanup path.
 
 - Align the root agent contract and Operating Manual with the direct-main delivery model, exact-SHA Fast Gate, three-attempt root-cause policy and per-task documentation close-out.
 

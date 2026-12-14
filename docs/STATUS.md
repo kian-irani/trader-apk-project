@@ -2,7 +2,7 @@
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main baseline: VERSION 1.0-dev · Room schema v14 · full-app backup codec v11.
 Room artifact: source is v14; committed snapshots currently end at v13; Fast Gate generates and validates v14 on the runner.
-CI: Android Debug + Room schema is green on current main; Workflow lint passed on the latest workflow-policy change; Legacy regression is path-filtered.
+CI: Android Debug + Room schema, Workflow lint and Safe topic branch cleanup are green on current main; legacy archive workflow is dispatch-only and read-only.
 ## Milestone states
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
@@ -21,7 +21,7 @@ CI: Android Debug + Room schema is green on current main; Workflow lint passed o
 - Runtime بومی Kotlin/Compose و ذخیره‌سازی محلی Room/DataStore است؛ WebView در Android runtime نیست.
 - ۶۱۳ کلید English و Persian جفت و یکسان‌اند؛ bottom navigation از Material vector icons استفاده می‌کند.
 - Backup codec v11 decoder نسخه‌های v1 تا v11 را می‌پذیرد؛ مقادیر ناشناخته جعل نمی‌شوند.
-- Fast Gate روی main سبز است؛ snapshot v14 در runner تولید و validate می‌شود، اما هنوز در tree ثبت‌شده نیست. Workflow lint نیز پس از اصلاح concurrency سبز شده است.
+- Fast Gate روی main سبز است؛ snapshot v14 در runner تولید و validate می‌شود، اما هنوز در tree ثبت‌شده نیست. Workflow lint، retry tests و cleanup policy نیز روی main سبز هستند. هیچ archive tag تازه‌ای در این task ایجاد نشد.
 - آخرین cleanup خودکار: صفر ref حذف شد و ۶۷ ref حفظ شد؛ ممیزی جاری در docs/reports/DOCS-AUDIT.md است.
 ## Open work
 - RESCUE-2.2/2.3: راهنماهای مشارکت، docs hub، تنظیمات، READMEها و Roadmap هنوز کامل هم‌راستا نشده‌اند.
@@ -32,6 +32,6 @@ CI: Android Debug + Room schema is green on current main; Workflow lint passed o
 ## Needs-User
 - Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 - Repository rules/security/metadata، milestones، signing، Play Store و GitHub Release edits.
-- حذف دستی refها، Dependabot approval و تعارض سیاست no-new-tags با workflow آرشیو تگ‌ساز.
+- حذف دستی refها و Dependabot approval.
 ## Next
-1. غیرفعال‌کردن workflow آرشیو تگ‌ساز و جایگزینی validator/test با سیاست no-new-tags.
+1. بازنویسی docs/REPO-SETTINGS.md و docs/REPOSITORY_PROFILE.md بر اساس main-only، بدون الزام PR و با علامت‌گذاری تنظیمات مدیریتی به‌عنوان owner-only/unverified.
