@@ -43,6 +43,8 @@ import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.TradeSetup
+import ir.trader.journal.domain.model.TradingAccountProfile
+import ir.trader.journal.domain.model.TradingInstrumentProfile
 import ir.trader.journal.domain.trading.TradeAnalytics
 import ir.trader.journal.domain.trading.TradeSetupAnalytics
 
@@ -68,6 +70,12 @@ fun TradingScreen(
     showSessionClock: Boolean = false,
     brokerUtcOffsetHours: Int? = null,
     setups: List<TradeSetup> = emptyList(),
+    accountProfiles: List<TradingAccountProfile> = emptyList(),
+    instrumentProfiles: List<TradingInstrumentProfile> = emptyList(),
+    onSaveAccountProfile: (TradingAccountProfile) -> Unit = {},
+    onArchiveAccountProfile: (String) -> Unit = {},
+    onSaveInstrumentProfile: (TradingInstrumentProfile) -> Unit = {},
+    onArchiveInstrumentProfile: (String) -> Unit = {},
     onSaveSetup: (TradeSetup) -> Unit = {},
     onArchiveSetup: (String) -> Unit = {},
     localeTag: String = "fa-IR",
@@ -224,6 +232,15 @@ fun TradingScreen(
                 }
             },
         )
+        TradingProfilesSection(
+            trades = trades,
+            accounts = accountProfiles,
+            instruments = instrumentProfiles,
+            onSaveAccount = onSaveAccountProfile,
+            onArchiveAccount = onArchiveAccountProfile,
+            onSaveInstrument = onSaveInstrumentProfile,
+            onArchiveInstrument = onArchiveInstrumentProfile,
+        )
         TradeHistorySection(
             isLoading = isLoading,
             trades = trades,
@@ -325,6 +342,8 @@ fun TradingScreen(
         editingTrade = editing,
         defaultSymbol = primarySymbol,
         setups = setups,
+        accountProfiles = accountProfiles,
+        instrumentProfiles = instrumentProfiles,
         setupEditorVisible = setupEditorVisible,
         editingSetup = editingSetup,
         archiveSetupTarget = archiveSetupTarget,
