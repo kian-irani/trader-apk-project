@@ -124,9 +124,10 @@ test('legacy archive tag workflow is disabled; safe topic cleanup remains guarde
   const script = fs.readFileSync('scripts/branch-cleanup-once.py', 'utf8');
 
   assert.match(archiveWorkflow, /workflow_dispatch:/);
-  assert.match(archiveWorkflow, /contents:\\s*read/);
+  assert.ok(archiveWorkflow.split('\\n').some((line) => line.trim() === 'contents: read'));
   assert.ok(archiveWorkflow.includes('Legacy archive tag creation is disabled'));
-  assert.equal(/^\\s+push:/m.test(archiveWorkflow), false);
+  assert.equal(archiveWorkflow.split('\\n').some((line) => line.trim() === 'push:'), false);
+  assert.equal(archiveWorkflow.split('\\n').some((line) => line.trim() === 'pull_request:'), false);
   for (const forbidden of ['contents: write', 'refs/tags', 'branch-cleanup-once.py', 'deleteRef', '--method DELETE']) {
     assert.equal(archiveWorkflow.includes(forbidden), false, forbidden);
   }

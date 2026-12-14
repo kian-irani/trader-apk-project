@@ -128,7 +128,7 @@ def main() -> None:
             ("workflow_dispatch:", "contents: read",
              "Legacy archive tag creation is disabled"),
             "Disabled legacy archive workflow")
-    if re.search(r"(?m)^\\s+(push|pull_request):", archive_workflow):
+    if re.search(r"(?m)^\s+(push|pull_request):", archive_workflow):
         fail("legacy archive workflow must not trigger from main pushes or PRs")
     if any(item in archive_workflow for item in (
         "contents: write", "refs/tags", "branch-cleanup-once.py",
