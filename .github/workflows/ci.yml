@@ -38,7 +38,7 @@ jobs:
         run: python3 scripts/validate-room-schemas.py
       - name: Upload generated Room schema snapshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Room-Schema-Snapshots
           path: app/schemas/**/*.json
@@ -46,7 +46,7 @@ jobs:
           retention-days: 7
       - name: Upload Android unit test report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Android-Unit-Test-Report
           path: |
@@ -54,7 +54,7 @@ jobs:
             app/build/test-results/testDebugUnitTest/**
           if-no-files-found: ignore
           retention-days: 7
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: TraderJournal-Debug-APK
           path: app/build/outputs/apk/debug/*.apk

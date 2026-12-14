@@ -36,7 +36,7 @@ jobs:
         run: python3 scripts/verify-artwork-reproducible.py artwork-export-first artwork-export-second
       - name: Run repository showcase regression checks
         run: python3 scripts/test-repo-showcase.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Life-Trading-Assistant-Artwork-PNG
           path: artwork-export-first/*.png

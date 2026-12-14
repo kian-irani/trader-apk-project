@@ -35,7 +35,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Run complete Android, lint and Roborazzi suite
         run: ./gradlew --no-daemon -PfastCi=false -Proborazzi.test.verify=true testDebugUnitTest lintDebug assembleDebug --stacktrace
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: Heavy-Android-Test-Reports
@@ -45,7 +45,7 @@ jobs:
             app/build/reports/lint-results-debug.html
           if-no-files-found: ignore
           retention-days: 30
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Heavy-Validation-Debug-APK
           path: app/build/outputs/apk/debug/*.apk
@@ -96,7 +96,7 @@ jobs:
           base-ref: main
           head-ref: ${{ github.sha }}
           fail-on-severity: high
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Heavy-Validation-Artwork
           path: artwork-export/*.png
@@ -186,7 +186,7 @@ jobs:
           mv "$APK" "release/Life-Trading-Assistant-$GITHUB_REF_NAME-debug.apk"
           (cd release && sha256sum -- ./*.apk > SHA256SUMS)
           printf 'Release type: Native unsigned Debug preview\nTag: %s\nSource commit: %s\nHeavy gate: success on exact tagged SHA\nFast Gate: success on exact tagged SHA\nPhysical-device QA: not implied by CI\n' "$GITHUB_REF_NAME" "$GITHUB_SHA" > release/BUILD-METADATA.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Native-${{ github.ref_name }}
           path: release/*
