@@ -2,7 +2,6 @@ package ir.trader.journal.ui.navigation
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -12,24 +11,18 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import ir.trader.journal.ui.theme.TraderSpacing
@@ -41,8 +34,6 @@ import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.domain.model.defaultPlannerTemplates
-import ir.trader.journal.domain.scheduling.PlannerPlanGenerator
-import ir.trader.journal.domain.model.PlannerRoutineConstraints
 import ir.trader.journal.domain.model.Reminder
 import ir.trader.journal.domain.model.WorkoutPlan
 import ir.trader.journal.domain.model.WorkoutSession
@@ -54,33 +45,15 @@ import ir.trader.journal.domain.model.CalendarEvent
 import ir.trader.journal.domain.model.FinanceTransaction
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.TradeRiskRuleEvaluator
-import ir.trader.journal.ui.trading.TradeRiskBanner
-import ir.trader.journal.ui.trading.TradeRiskSettingsEditor
 import ir.trader.journal.domain.model.TradeSetup
 import ir.trader.journal.domain.model.SavedTradeFilter
 import ir.trader.journal.domain.trading.Mt5CaptureWarning
-import ir.trader.journal.domain.trading.Mt5NotificationEvent
-import ir.trader.journal.ui.onboarding.OnboardingScreen
-import ir.trader.journal.ui.onboarding.SettingsScreen
-import ir.trader.journal.ui.onboarding.WelcomeTourScreen
-import ir.trader.journal.ui.life.LifeScreen
-import ir.trader.journal.ui.planner.ChecklistScreen
-import ir.trader.journal.ui.planner.PlannerScreen
-import ir.trader.journal.ui.planner.TodayScreen
-import ir.trader.journal.ui.wellness.WellnessScreen
-import ir.trader.journal.ui.personal.PersonalScreen
-import ir.trader.journal.ui.trading.TradingScreen
-import ir.trader.journal.ui.reports.LifeAndFinanceReportsScreen
-import ir.trader.journal.ui.settings.FullAppBackupScreen
 import ir.trader.journal.reminders.ReminderAlarmScheduler
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.delay
 
-@Composable
 fun AppNavigation(container: TraderAppContainer) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -215,6 +188,43 @@ fun AppNavigation(container: TraderAppContainer) {
     val mt5CaptureWarning by mt5CaptureWarningFlow.collectAsState(initial = null as Mt5CaptureWarning?)
     val currentMinuteOfDay = LocalTime.now(zoneId).toSecondOfDay() / 60
 
+    val navigationState = AppNavigationState(
+        settings = settings,
+        scope = scope,
+        appContext = appContext,
+        missingTemplateMessage = missingTemplateMessage,
+        today = today,
+        selectedDate = selectedDate,
+        onSelectedDateChange = { selectedDate = it },
+        tasks = tasks,
+        plannerTemplates = plannerTemplates,
+        onboardingStatuses = onboardingStatuses,
+        selectedStatuses = selectedStatuses,
+        todayStatuses = todayStatuses,
+        sleepRecords = sleepRecords,
+        habits = habits,
+        todayLogs = todayLogs,
+        reportHabitLogs = reportHabitLogs,
+        reminders = reminders,
+        workoutPlans = workoutPlans,
+        workoutSessions = workoutSessions,
+        exerciseSets = exerciseSets,
+        hydrationEntries = hydrationEntries,
+        nutritionEntries = nutritionEntries,
+        focusSessions = focusSessions,
+        events = events,
+        transactions = transactions,
+        trades = trades,
+        savedTradeFilters = savedTradeFilters,
+        riskSettings = riskSettings,
+        riskEvaluations = riskEvaluations,
+        tradeSetups = tradeSetups,
+        mt5Pending = mt5Pending,
+        mt5Recent = mt5Recent,
+        mt5CaptureWarning = mt5CaptureWarning,
+        currentMinuteOfDay = currentMinuteOfDay
+    )
+
     LaunchedEffect(settings.hasCompletedOnboarding, settings.enabledModules, current) {
         when {
             settings.hasCompletedOnboarding && current == AppDestination.ONBOARDING -> {
@@ -231,6 +241,7 @@ fun AppNavigation(container: TraderAppContainer) {
             }
         }
     }
+
 
     Scaffold(
         topBar = {
@@ -278,302 +289,11 @@ fun AppNavigation(container: TraderAppContainer) {
             }
         },
     ) { contentPadding ->
-        NavHost(
+        AppNavigationGraph(
             navController = navController,
-            startDestination = AppDestination.ONBOARDING.route,
+            container = container,
+            state = navigationState,
             modifier = Modifier.padding(contentPadding).fillMaxSize(),
-        ) {
-            composable(AppDestination.ONBOARDING.route) {
-                OnboardingScreen(
-                    initial = settings,
-                    templates = plannerTemplates,
-                    existingTasks = tasks.orEmpty(),
-                    existingStatuses = onboardingStatuses.orEmpty(),
-                    existingReminders = reminders.orEmpty(),
-                    existingDataLoaded = tasks != null && onboardingStatuses != null && reminders != null,
-                    today = today,
-                    showWelcomeTour = true,
-                    showTemplateSelection = true,
-                    onApplyTemplate = { preview ->
-                        container.plannerRepository.applyGeneratedChanges(
-                            preview.taskIdsToDelete,
-                            preview.tasksToUpsert,
-                        )
-                    },
-                    onComplete = { completed ->
-                        scope.launch { container.settings.update { completed } }
-                    },
-                )
-            }
-            composable(AppDestination.WELCOME_TOUR.route) {
-                WelcomeTourScreen(
-                    onStart = { navController.popBackStack() },
-                    onSkip = { navController.popBackStack() },
-                )
-            }
-            composable(AppDestination.SETTINGS.route) {
-                SettingsScreen(
-                    settings = settings,
-                    riskSettings = riskSettings,
-                    onSaveRiskSettings = { container.tradeRiskRulesRepository.save(it) },
-                    onSave = { updated ->
-                        scope.launch { container.settings.update { updated } }
-                    },
-                    onResetPreferences = {
-                        scope.launch { container.settings.update { AppSettings(hasCompletedOnboarding = true) } }
-                    },
-                    onOpenBackup = { navController.navigate(AppDestination.BACKUP.route) },
-                    onOpenWelcomeTour = { navController.navigate(AppDestination.WELCOME_TOUR.route) },
-                )
-            }
-            composable(AppDestination.BACKUP.route) {
-                FullAppBackupScreen(
-                    onCreateBackup = { passphrase -> container.fullAppBackupRepository.createEncryptedBackup(passphrase) },
-                    onPreviewBackup = { encrypted, passphrase -> container.fullAppBackupRepository.previewEncryptedBackup(encrypted, passphrase) },
-                    onRestoreBackup = { encrypted, passphrase ->
-                        container.fullAppBackupRepository.restoreEncryptedBackup(encrypted, passphrase).also {
-                            ReminderAlarmScheduler.scheduleNext(appContext)
-                        }
-                    },
-                )
-            }
-            composable(AppDestination.TODAY.route) {
-                TodayScreen(
-                    tasks = tasks.orEmpty(),
-                    statuses = todayStatuses.orEmpty(),
-                    date = today,
-                    localeTag = settings.localeTag,
-                    currentMinuteOfDay = currentMinuteOfDay,
-                    isLoading = tasks == null || todayStatuses == null,
-                    riskEvaluations = riskEvaluations,
-                    onOpenPlanner = { navController.navigate(AppDestination.PLANNER.route) },
-                    onOpenLife = { navController.navigate(AppDestination.LIFE.route) },
-                    onOpenWellness = { navController.navigate(AppDestination.FITNESS.route) },
-                    onOpenPersonal = { navController.navigate(AppDestination.PERSONAL.route) },
-                    plannerEnabled = "planner" in settings.enabledModules,
-                    showLifeEntry = "planner" in settings.enabledModules ||
-                        "sleep" in settings.enabledModules || "habits" in settings.enabledModules,
-                    lifeEntryLabel = if ("sleep" in settings.enabledModules || "habits" in settings.enabledModules) {
-                        stringResource(R.string.nav_life_entry_sleep_habits)
-                    } else {
-                        stringResource(R.string.nav_life_entry_reminders)
-                    },
-                    showWellnessEntry = "fitness" in settings.enabledModules || "study" in settings.enabledModules,
-                    wellnessEntryLabel = stringResource(when {
-                        "fitness" in settings.enabledModules && "study" in settings.enabledModules -> R.string.nav_fitness_entry_both
-                        "fitness" in settings.enabledModules -> R.string.nav_fitness_entry_fitness
-                        else -> R.string.nav_fitness_entry_study
-                    }),
-                    showPersonalEntry = "personal" in settings.enabledModules,
-                )
-            }
-            composable(AppDestination.LIFE.route) {
-                LifeScreen(
-                    sleepRecords = sleepRecords.orEmpty(),
-                    habits = habits.orEmpty(),
-                    todayLogs = todayLogs.orEmpty(),
-                    reminders = reminders.orEmpty(),
-                    timezoneId = settings.timezoneId,
-                    onSaveSleep = { record -> container.sleepRepository.saveRecord(record) },
-                    onImportSleep = { record -> container.sleepRepository.importRecordIfAbsent(record) },
-                    onDeleteSleep = { id -> container.sleepRepository.deleteRecord(id) },
-                    onSaveHabit = { habit -> container.habitRepository.saveHabit(habit) },
-                    onSaveHabitLog = { log -> container.habitRepository.saveLog(log) },
-                    onSaveReminder = { reminder ->
-                        container.reminderRepository.saveReminder(reminder)
-                        if (!reminder.isEnabled) ReminderAlarmScheduler.cancel(appContext, reminder.id)
-                        ReminderAlarmScheduler.scheduleNext(appContext)
-                    },
-                    onDeleteReminder = { id ->
-                        container.reminderRepository.deleteReminder(id)
-                        ReminderAlarmScheduler.cancel(appContext, id)
-                        ReminderAlarmScheduler.scheduleNext(appContext)
-                    },
-                    isLoading = sleepRecords == null || habits == null || todayLogs == null || reminders == null,
-                    enabledModules = settings.enabledModules,
-                )
-            }
-            composable(AppDestination.FITNESS.route) {
-                WellnessScreen(
-                    workoutPlans = workoutPlans.orEmpty(),
-                    workoutSessions = workoutSessions.orEmpty(),
-                    exerciseSets = exerciseSets.orEmpty(),
-                    hydrationEntries = hydrationEntries.orEmpty(),
-                    nutritionEntries = nutritionEntries.orEmpty(),
-                    focusSessions = focusSessions.orEmpty(),
-                    timezoneId = settings.timezoneId,
-                    isLoading = workoutPlans == null || workoutSessions == null || exerciseSets == null ||
-                        hydrationEntries == null || nutritionEntries == null || focusSessions == null,
-                    onSaveWorkoutPlan = { plan -> container.workoutRepository.savePlan(plan) },
-                    onDeleteWorkoutPlan = { id -> container.workoutRepository.deletePlan(id) },
-                    onSaveWorkoutSession = { session -> container.workoutRepository.saveSession(session) },
-                    onDeleteWorkoutSession = { id -> container.workoutRepository.deleteSession(id) },
-                    onSaveExerciseSet = { set -> container.workoutRepository.saveSet(set) },
-                    onDeleteExerciseSet = { id -> container.workoutRepository.deleteSet(id) },
-                    onSaveHydration = { entry -> container.hydrationRepository.saveEntry(entry) },
-                    onDeleteHydration = { id -> container.hydrationRepository.deleteEntry(id) },
-                    onSaveNutrition = { entry -> container.nutritionRepository.saveEntry(entry) },
-                    onDeleteNutrition = { id -> container.nutritionRepository.deleteEntry(id) },
-                    onSaveFocusSession = { session -> container.focusRepository.saveSession(session) },
-                    onDeleteFocusSession = { id -> container.focusRepository.deleteSession(id) },
-                    enabledModules = settings.enabledModules,
-                )
-            }
-            composable(AppDestination.PERSONAL.route) {
-                PersonalScreen(
-                    events = events.orEmpty(),
-                    transactions = transactions.orEmpty(),
-                    timezoneId = settings.timezoneId,
-                    localeTag = settings.localeTag,
-                    isLoading = events == null || transactions == null,
-                    onSaveEvent = { event -> container.calendarEventRepository.save(event) },
-                    onDeleteEvent = { id -> container.calendarEventRepository.delete(id) },
-                    onSaveTransaction = { transaction -> container.financeRepository.save(transaction) },
-                    onDeleteTransaction = { id -> container.financeRepository.delete(id) },
-                )
-            }
-            composable(AppDestination.TRADING.route) {
-                TradingScreen(
-                    trades = trades.orEmpty(),
-                    riskEvaluations = riskEvaluations,
-                    setups = tradeSetups,
-                    localeTag = settings.localeTag,
-                    timezoneId = settings.timezoneId,
-                    savedFilters = savedTradeFilters,
-                    onSaveFilter = { filter -> container.savedTradeFiltersRepository.save(filter) },
-                    onDeleteFilter = { filterId -> container.savedTradeFiltersRepository.delete(filterId) },
-                    onSaveSetup = { setup -> scope.launch { container.tradeSetupRepository.saveSetup(setup) } },
-                    onArchiveSetup = { setupId -> scope.launch { container.tradeSetupRepository.archiveSetup(setupId) } },
-                    pendingNotifications = mt5Pending,
-                    recentReviewedNotifications = mt5Recent.filter { it.reviewed },
-                    mt5CaptureWarning = mt5CaptureWarning,
-                    primarySymbol = settings.primarySymbol,
-                    isLoading = trades == null,
-                    onSaveTrade = { trade -> scope.launch { container.tradeRepository.saveTrade(trade) } },
-                    onSaveReview = { trade -> container.tradeRepository.saveTrade(trade) },
-                    observeTradeAttachments = container.tradeAttachmentRepository::observeForTrade,
-                    resolveTradeAttachmentFile = container.tradeAttachmentRepository::fileFor,
-                    onAddTradeAttachments = { tradeId, uris ->
-                        container.tradeAttachmentRepository.addFromUris(tradeId, uris)
-                    },
-                    onDeleteTradeAttachment = { attachmentId ->
-                        container.tradeAttachmentRepository.delete(attachmentId)
-                    },
-                    onDeleteTrade = { id -> scope.launch { container.tradeRepository.deleteTrade(id) } },
-                    onReviewNotification = { id -> scope.launch {
-                        if (container.mt5NotificationInboxRepository.markReviewed(id)) {
-                            container.mt5CaptureStatusRepository.clearWarning()
-                        }
-                    } },
-                    onDiscardNotification = { id -> scope.launch {
-                        if (container.mt5NotificationInboxRepository.discard(id)) {
-                            container.mt5CaptureStatusRepository.clearWarning()
-                        }
-                    } },
-                    onEditNotification = { id, event -> scope.launch { container.mt5NotificationInboxRepository.editPending(id, event) } },
-                    onImportAsOpenTrade = { id -> scope.launch {
-                        if (container.mt5NotificationImportRepository.importAsNewOpenTrade(id) != null) {
-                            container.mt5CaptureStatusRepository.clearWarning()
-                        }
-                    } },
-                    onImportAsCloseTrade = { id, tradeId -> scope.launch {
-                        if (container.mt5NotificationImportRepository.applyAsCloseToExistingTrade(id, tradeId)) {
-                            container.mt5CaptureStatusRepository.clearWarning()
-                        }
-                    } },
-                    onUndoAutoApply = { id -> scope.launch {
-                        container.mt5NotificationImportRepository.undoAutoApply(id)
-                    } },
-                    onClearReviewedHistory = { scope.launch { container.mt5NotificationInboxRepository.clearReviewedHistory() } },
-                    onDismissMt5CaptureWarning = { scope.launch { container.mt5CaptureStatusRepository.clearWarning() } },
-                    showSessionClock = true,
-                    brokerUtcOffsetHours = settings.brokerUtcOffsetHours,
-                )
-            }
-            composable(AppDestination.REPORTS.route) {
-                LifeAndFinanceReportsScreen(
-                    trades = if ("trading" in settings.enabledModules) trades.orEmpty() else emptyList(),
-                    sleepRecords = if ("sleep" in settings.enabledModules) sleepRecords.orEmpty() else emptyList(),
-                    habits = if ("habits" in settings.enabledModules) habits.orEmpty() else emptyList(),
-                    habitLogs = if ("habits" in settings.enabledModules) reportHabitLogs.orEmpty() else emptyList(),
-                    workoutSessions = if ("fitness" in settings.enabledModules) workoutSessions.orEmpty() else emptyList(),
-                    hydrationEntries = if ("fitness" in settings.enabledModules) hydrationEntries.orEmpty() else emptyList(),
-                    nutritionEntries = if ("fitness" in settings.enabledModules) nutritionEntries.orEmpty() else emptyList(),
-                    focusSessions = if ("study" in settings.enabledModules) focusSessions.orEmpty() else emptyList(),
-                    financeTransactions = if ("personal" in settings.enabledModules) transactions.orEmpty() else emptyList(),
-                    timezoneId = settings.timezoneId,
-                    isLoading = ("trading" in settings.enabledModules && trades == null) ||
-                        ("sleep" in settings.enabledModules && sleepRecords == null) ||
-                        ("habits" in settings.enabledModules && (habits == null || reportHabitLogs == null)) ||
-                        ("fitness" in settings.enabledModules &&
-                            (workoutSessions == null || hydrationEntries == null || nutritionEntries == null)) ||
-                        ("study" in settings.enabledModules && focusSessions == null) ||
-                        ("personal" in settings.enabledModules && transactions == null),
-                    enabledModules = settings.enabledModules,
-                    localeTag = settings.localeTag,
-                )
-            }
-            composable(AppDestination.PLANNER.route) {
-                PlannerScreen(
-                    tasks = tasks.orEmpty(),
-                    statuses = selectedStatuses.orEmpty(),
-                    selectedDate = selectedDate,
-                    localeTag = settings.localeTag,
-                    onDateChange = { selectedDate = it },
-                    onSaveTask = { task -> container.plannerRepository.saveTask(task) },
-                    onDeleteTask = { id -> container.plannerRepository.deleteTask(id) },
-                    templates = plannerTemplates,
-                    onPreviewGeneration = { templateId, startDate, dayCount ->
-                        val template = plannerTemplates.firstOrNull { it.id == templateId }
-                            ?: error(missingTemplateMessage)
-                        val existingTasks = container.plannerRepository.observeTasks().first()
-                        val endDate = startDate.plusDays((dayCount - 1).toLong())
-                        val rangeStatuses = container.plannerRepository.getStatusesBetween(
-                            startDate.toEpochDay(),
-                            endDate.toEpochDay(),
-                        )
-                        PlannerPlanGenerator.preview(
-                            template = template,
-                            existingTasks = existingTasks,
-                            statuses = rangeStatuses,
-                            startDate = startDate,
-                            dayCount = dayCount,
-                            today = today,
-                            generatedAtEpochMillis = System.currentTimeMillis(),
-                            routineConstraints = PlannerRoutineConstraints(
-                                timezoneId = settings.timezoneId,
-                                wakeTimeLocal = settings.wakeTimeLocal,
-                                sleepTimeLocal = settings.sleepTimeLocal,
-                                trainingDaysMask = settings.trainingDaysMask,
-                                tradingWindows = settings.tradingWindows,
-                            ),
-                            existingReminders = reminders,
-                        )
-                    },
-                    onApplyGeneration = { preview ->
-                        container.plannerRepository.applyGeneratedChanges(
-                            preview.taskIdsToDelete,
-                            preview.tasksToUpsert,
-                        )
-                    },
-                    onSaveTemplate = { template -> container.plannerTemplateRepository.saveTemplate(template) },
-                    onDeleteTemplate = { templateId -> container.plannerTemplateRepository.deleteTemplate(templateId) },
-                    isLoading = tasks == null || selectedStatuses == null,
-                )
-            }
-            composable(AppDestination.CHECKLIST.route) {
-                ChecklistScreen(
-                    tasks = tasks.orEmpty(),
-                    statuses = selectedStatuses.orEmpty(),
-                    selectedDate = selectedDate,
-                    localeTag = settings.localeTag,
-                    onDateChange = { selectedDate = it },
-                    onStatusChange = { status -> container.plannerRepository.saveStatus(status) },
-                    isLoading = tasks == null || selectedStatuses == null,
-                )
-            }
-
-        }
+        )
     }
 }
-
