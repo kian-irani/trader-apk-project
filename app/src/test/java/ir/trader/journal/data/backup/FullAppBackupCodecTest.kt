@@ -26,15 +26,19 @@ class FullAppBackupCodecTest {
 
         assertEquals(payload, decoded)
         assertNull(decoded.room.mt5InboxEvents.last().price)
-        assertTrue(encoded.contains("\"schemaVersion\":11"))
+        assertTrue(encoded.contains("\"schemaVersion\":12"))
         assertTrue(encoded.contains("\"tradeSetups\""))
         assertTrue(encoded.contains("\"emotionBefore\":2"))
         assertTrue(encoded.contains("\"planAdherence\":true"))
         assertTrue(encoded.contains("\"mt5InboxEvents\""))
         assertTrue(encoded.contains("\"mt5TradeIdentities\""))
         assertTrue(encoded.contains("\"tradeEditHistory\""))
+        assertTrue(encoded.contains("\"tradingAccountProfiles\""))
+        assertTrue(encoded.contains("\"tradingInstrumentProfiles\""))
         val encodedTrade = JSONObject(encoded).getJSONObject("room").getJSONArray("tradeRecords").getJSONObject(0)
         assertEquals(1_990.0, encodedTrade.getDouble("initialStopLoss"), 0.0)
+        assertEquals("account-1", encodedTrade.getString("accountProfileId"))
+        assertEquals("instrument-1", encodedTrade.getString("instrumentProfileId"))
         assertTrue(encoded.contains("\"eventDetailsJson\""))
         assertTrue(encoded.contains("\"autoAppliedTradeId\""))
         assertTrue(encoded.contains("\"reminderLogs\""))
@@ -78,6 +82,28 @@ class FullAppBackupCodecTest {
         assertTrue(decoded.room.mt5InboxEvents.all { it.autoAppliedTradeId == null })
         assertTrue(decoded.room.mt5InboxEvents.all { it.autoBeforeJson == null && it.autoAfterJson == null })
         assertEquals(payload.room.tradingPeriodGoals, decoded.room.tradingPeriodGoals)
+    }
+
+    @Test
+    fun decodesVersionElevenBackupWithoutTradingProfiles() {
+        val current = FullAppBackupCodec.encode(samplePayload())
+        val root = JSONObject(current)
+        root.put("schemaVersion", 11)
+        val room = root.getJSONObject("room")
+        room.remove("tradingAccountProfiles")
+        room.remove("tradingInstrumentProfiles")
+        val trades = room.getJSONArray("tradeRecords")
+        for (index in 0 until trades.length()) {
+            val trade = trades.getJSONObject(index)
+            trade.remove("accountProfileId")
+            trade.remove("instrumentProfileId")
+        }
+
+        val decoded = FullAppBackupCodec.decode(root.toString())
+        assertTrue(decoded.room.tradingAccountProfiles.isEmpty())
+        assertTrue(decoded.room.tradingInstrumentProfiles.isEmpty())
+        assertNull(decoded.room.tradeRecords.single().accountProfileId)
+        assertNull(decoded.room.tradeRecords.single().instrumentProfileId)
     }
 
     @Test
@@ -302,8 +328,12 @@ class FullAppBackupCodecTest {
                 trade.remove("initialStopLoss")
                 trade.remove("manualMarkPrice")
                 trade.remove("manualMarkAtEpochMillis")
+                trade.remove("accountProfileId")
+                trade.remove("instrumentProfileId")
             }
         }
+        room.remove("tradingAccountProfiles")
+        room.remove("tradingInstrumentProfiles")
         val inboxEvents = room.optJSONArray("mt5InboxEvents") ?: return root.toString()
         val newFields = listOf(
             "eventDetailsJson",
@@ -328,8 +358,10 @@ class FullAppBackupCodecTest {
                 mt5TradeIdentities = emptyList(),
                 tradeEditHistory = emptyList(),
                 tradeRecords = payload.room.tradeRecords.map { trade ->
-                    trade.copy(initialStopLoss = null, manualMarkPrice = null, manualMarkAtEpochMillis = null)
+                    trade.copy(initialStopLoss = null, manualMarkPrice = null, manualMarkAtEpochMillis = null, accountProfileId = null, instrumentProfileId = null)
                 },
+                tradingAccountProfiles = emptyList(),
+                tradingInstrumentProfiles = emptyList(),
                 mt5InboxEvents = payload.room.mt5InboxEvents.map { event ->
                     event.copy(
                         eventDetailsJson = null,
@@ -368,6 +400,8 @@ class FullAppBackupCodecTest {
                     mistakeTagsJson = "[\"FOMO\"]",
                     planAdherence = true,
                     initialStopLoss = 1_990.0,
+                    accountProfileId = "account-1",
+                    instrumentProfileId = "instrument-1",
                 ),
             ),
             workoutPlans = listOf(WorkoutPlanEntity("plan-1", "Strength", null, 127, true, 1L)),
@@ -415,6 +449,38 @@ class FullAppBackupCodecTest {
                 Mt5NotificationInboxEntity(
                     "inbox-market", "digest-market", "123456", "ORDER", "988", "BUY", 0.02, "BTCUSD", null,
                     43_877.70, 41_452.12, null, null, 102L, 103L, "PENDING",
+                ),
+            ),
+            tradingAccountProfiles = listOf(
+                TradingAccountProfileEntity(
+                    id = "account-1",
+                    name = "Main account",
+                    currencyCode = "USD",
+                    balance = 9_500.0,
+                    equity = 10_000.0,
+                    riskBasis = "EQUITY",
+                    riskPercent = 1.0,
+                    confirmedAtEpochMillis = 1L,
+                    archivedAtEpochMillis = null,
+                    createdAtEpochMillis = 1L,
+                    updatedAtEpochMillis = 2L,
+                ),
+            ),
+            tradingInstrumentProfiles = listOf(
+                TradingInstrumentProfileEntity(
+                    id = "instrument-1",
+                    symbol = "XAUUSD",
+                    contractSize = 100.0,
+                    tickSize = 0.1,
+                    tickValuePerLot = 1.0,
+                    tickValueCurrencyCode = "USD",
+                    minimumVolume = 0.01,
+                    maximumVolume = 100.0,
+                    volumeStep = 0.01,
+                    confirmedAtEpochMillis = 1L,
+                    archivedAtEpochMillis = null,
+                    createdAtEpochMillis = 1L,
+                    updatedAtEpochMillis = 2L,
                 ),
             ),
             tradeEditHistory = listOf(
