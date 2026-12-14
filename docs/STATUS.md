@@ -1,12 +1,13 @@
 # وضعیت جاری پروژه
 State: Active delivery — Native Android، Persian-first و Offline-first.
-Main baseline: Room schema v14 · full-app backup codec v11.
+Current delivery candidate: Room schema v15 · full-app backup codec v12; main remains v14/v11 until merge.
 CI: Main Android Debug + Room schema is green on the verified main head. Trade Edit Compose Fast Gate is red; the failing dialog-host regression is recorded below.
 ## Milestone states
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
 | TRADE-EDIT A/B1 | Implemented | Room v14 / backup v11; migration, revision history and backward-restore tests are integrated. |
 | TRADE-EDIT B2/C | Blocked | B2 persistence is integrated; Fast Gate cannot find `trade_edit_history_1`, `trade_manual_mark_price` or `trade_manual_mark_clear` after action taps; isolated Dialog/Host test strategy required. |
+| M3-M4 | Partial | Explicit account/instrument profiles, sizing, Room 14→15 and backup codec v12 are implemented in PR; exact-head validation is pending. |
 | NATIVE-10 / MT5 | Partial | Structured parser/inbox, exact account+ticket matching, audit and conflict-safe Undo; physical notification lifecycle remains. |
 | UI-I18N | Partial | Navigation, Wellness, Life, Today and Trading resources migrated; remaining screens and full-tree guard remain. |
 | O4 | Blocked | Material Navigation Suite is absent from pinned dependencies; adaptive implementation must preserve the current AGP/SDK baseline. |
@@ -20,6 +21,7 @@ CI: Main Android Debug + Room schema is green on the verified main head. Trade E
 - Native runtime uses Kotlin/Compose; WebView, HTML and JavaScript are outside Android feature scope.
 - Bottom navigation uses Material vector icons; migrated screens use paired Persian/English resources and locale-aware RTL/LTR.
 - Trade Edit B2 persistence, Room migration and backup compatibility are integrated; Compose Slice C is unmerged because its Robolectric dialog-host assertions still fail.
+- M3-M4 uses explicit user-confirmed profiles, exact currency matching, floor-to-step sizing and no broker/FX inference; merge is still gated by Fast Gate.
 - Only documented Roborazzi renders are current Native visual evidence; they are not emulator or physical-device QA.
 ## Open work / blockers
 - UI-I18N: migrate Personal, Reports, Backup, Settings, Planner/Checklist and remaining Dashboard text; remove scanner path limits.
