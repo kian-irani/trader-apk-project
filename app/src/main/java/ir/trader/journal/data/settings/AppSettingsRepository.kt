@@ -40,6 +40,7 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
             preferences[modulesKey] = resolvedModules
             preferences[autoJournalKey] = updated.autoJournalEnabled
             preferences[notificationsKey] = updated.notificationsEnabled
+            preferences[reduceMotionKey] = updated.reduceMotion
             updated.tradingGoalAlertSoundUri?.let { preferences[tradingGoalAlertSoundKey] = it }
                 ?: preferences.remove(tradingGoalAlertSoundKey)
         }
@@ -62,6 +63,7 @@ private val brokerOffsetKey = intPreferencesKey("broker_utc_offset_hours")
 private val modulesKey = stringSetPreferencesKey("enabled_modules")
 private val autoJournalKey = booleanPreferencesKey("auto_journal_enabled")
 private val notificationsKey = booleanPreferencesKey("notifications_enabled")
+private val reduceMotionKey = booleanPreferencesKey("reduce_motion_enabled")
 private val tradingGoalAlertSoundKey = stringPreferencesKey("trading_goal_alert_sound_uri")
 
 private fun Preferences.toAppSettings() = AppSettings(
@@ -91,5 +93,6 @@ private fun Preferences.toAppSettings() = AppSettings(
     enabledModules = AppModuleRegistry.normalizeStored(this[modulesKey] ?: AppModuleRegistry.defaults),
     autoJournalEnabled = this[autoJournalKey] ?: false,
     notificationsEnabled = this[notificationsKey] ?: true,
+    reduceMotion = this[reduceMotionKey] ?: false,
     tradingGoalAlertSoundUri = this[tradingGoalAlertSoundKey],
 )

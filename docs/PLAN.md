@@ -22,27 +22,30 @@
 - **پذیرش:** اسکن کامل UI بدون --paths موفق؛ resource key parity و formatter tests سبز؛ در locale انگلیسی هیچ متن فارسی از UI code ظاهر نشود.
 
 ## 2. O4 — Tablet, Foldable و adaptive navigation
-**وضعیت: Ready؛ وابستگی: UI-I18N navigation پایه.**
+**وضعیت: Blocked — Navigation Suite با dependency baseline فعلی قابل resolve نیست؛ نسخه 1.3.0 به AGP 9.1 و compileSdk 37 نیاز دارد.**
 
-- [ ] افزودن کتابخانهٔ stable مربوط به Material 3 Adaptive؛ نسخهٔ alpha وارد build اصلی نشود.
-- [ ] محاسبهٔ window size class در سطح ریشه و تعریف رفتار Compact/Medium/Expanded بر مبنای عرض پنجره، نه مدل دستگاه.
-- [ ] Compact: bottom NavigationBar؛ Medium/Expanded: NavigationRail با label و selection یکسان؛ انتخاب مقصد و saved state در تغییر اندازه حفظ شود.
-- [ ] محتوای صفحه در tablet محدودیت عرض و حاشیهٔ خوانا داشته باشد؛ از کش‌آمدن کارت‌ها/فرم‌ها تا عرض کل جلوگیری شود.
-- [ ] Today: در فضای کافی summary/agenda و جزئیات task در دو پنل یا grid متناسب؛ در compact همان جریان تک‌ستونه.
-- [ ] Trading: فهرست معاملات و جزئیات/Review در دو پنل در Expanded؛ در compact navigation و sheet فعلی حفظ شود.
-- [ ] fold/unfold، hinge، tabletop posture، multi-window و تغییر اندازه حین اجرا را پوشش بده؛ محتوا زیر hinge قرار نگیرد.
-- [ ] Compose tests برای Compact/Medium/Expanded، RTL/LTR، rotation، تغییر اندازه و restore مقصد/scroll؛ screenshot preview برای هر کلاس.
-- **پذیرش:** NavigationBar/Rail با window واقعی عوض شود؛ هیچ control یا field در عرض کوچک/بزرگ بریده یا غیرقابل‌دسترسی نباشد.
+- [x] نسخهٔ alpha و dependency ناسازگار به main وارد نشد؛ compileSdk 36 و AGP 8.13 حفظ می‌شوند.
+- [ ] پیاده‌سازی NavigationBar در Compact و NavigationRail در Medium/Expanded با APIهای موجود و سازگار با Material3 BOM فعلی؛ بدون ارتقای toolchain صرفاً برای یک shell.
+- [ ] حفظ route selection، module gating، back-stack save/restore و state حین resize.
+- [ ] محدودیت عرض صفحهٔ تبلت و فاصله‌گذاری خوانا بدون کش‌آمدن کارت‌ها.
+- [ ] Today و Trading دوپنلی در فضای Expanded با حفظ state؛ compact همان جریان تک‌ستونه.
+- [ ] fold/unfold، hinge/occlusion، tabletop، multi-window و resize حین اجرا؛ محتوا زیر hinge قرار نگیرد.
+- [ ] Compose tests برای Compact/Medium/Expanded، RTL/LTR و restore state؛ smoke و screenshot روی tablet/foldable.
+- **رفع Blocked:** انتخاب API موجود و stable روی baseline فعلی، سپس اجرای exact-head Android Debug + Room schema قبل از ادغام.
 
 ## 3. UI-MOTION — حرکت هدفمند و reduced-motion کامل
-**وضعیت: Ready؛ helper فعلی فقط بخشی از انیمیشن‌ها را پوشش می‌دهد.**
+**وضعیت: In Progress — ترجیح محلی، تنظیم سیستم و اجزای motion موجود در یک سیاست مشترک قرار گرفته‌اند.**
 
-- [ ] فهرست‌برداری از تمام animate*AsState، AnimatedVisibility، AnimatedContent، progress، skeleton و navigation transitions.
-- [ ] اتصال preference محلی به تنظیم سیستم کاهش حرکت/مدت انیمیشن؛ state بدون انیمیشن باید همان اطلاعات و امکان تعامل را ارائه کند.
-- [ ] ورود/خروج بخش‌ها، تغییر state کارت، بازشدن filter/dialog و progress فقط با duration کوتاه و easing مشترک؛ از انیمیشن تزئینی دائم و جهش layout پرهیز شود.
-- [ ] skeleton در reduced-motion ثابت باشد؛ infinite transition و parallax هنگام کاهش حرکت اجرا نشود.
-- [ ] unit/Compose tests برای preference روشن/خاموش، تغییر حین اجرا و جلوگیری از animationهای غیرضروری.
-- **پذیرش:** تمام حرکت‌های UI تحت یک سیاست reduced-motion باشند؛ هیچ مسیر عملکردی به اجرای انیمیشن وابسته نباشد.
+- [x] inventory کد Native: انیمیشن‌های اجرایی فعلی در TraderHeroCard (progress) و TraderMotionV2 (list entrance/skeleton) هستند؛ AnimatedVisibility/AnimatedContent یا transition مستقل دیگری در feature source یافت نشد.
+- [x] افزودن ترجیح محلی reduceMotion با پیش‌فرض خاموش در AppSettings/DataStore و کنترل Settings > Appearance؛ هیچ Room/schema یا backup تغییر نکرد.
+- [x] ترکیب ترجیح محلی با Settings.Global.ANIMATOR_DURATION_SCALE؛ تنظیم سیستم با مقدار صفر همیشه کاهش حرکت را فعال می‌کند، حتی اگر preference محلی خاموش باشد.
+- [x] مشاهدهٔ تغییر Animator duration scale در زمان اجرا با ContentObserver و آزادسازی observer در onDispose.
+- [x] list entrance هنگام تغییر preference دوباره‌سازی می‌شود؛ skeleton در reduced-motion ثابت می‌ماند و اصلاً InfiniteTransition ایجاد نمی‌کند؛ hero progress از snap policy موجود استفاده می‌کند.
+- [x] تست‌های DataStore default/persistence/revoke، policy combination، Settings save و system setting observer در Compose/Robolectric اضافه شدند.
+- [ ] audit نهایی بعد از ورود transitionهای جدید: هر animate*AsState/AnimatedVisibility/AnimatedContent باید از همین policy پیروی کند؛ انیمیشن تزئینی دائمی اضافه نشود.
+- [ ] Heavy UI suite و regression صفحه‌های Today/Trading/Reports، fa/en، font scale و accessibility پس از تکمیل سایر گروه‌های UI.
+- **پذیرش:** local preference و system scale هر دو در زمان اجرا اعمال شوند؛ در حالت reduced هیچ skeleton pulse یا entrance movement اجرا نشود و اطلاعات/تعامل باقی بماند.
+
 
 ## 4. UI-A11Y — دسترس‌پذیری و TalkBack
 **وضعیت: Ready؛ semantics مشترک موجود است اما پوشش صفحه‌ای/دستگاهی ناقص است.**

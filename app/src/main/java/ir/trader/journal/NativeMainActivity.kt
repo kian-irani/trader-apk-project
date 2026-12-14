@@ -67,6 +67,7 @@ class NativeMainActivity : ComponentActivity() {
             TraderJournalTheme(
                 themeMode = settings.themeMode,
                 localeTag = settings.localeTag,
+                reduceMotionEnabled = settings.reduceMotion,
             ) {
                 AppNavigation(appContainer)
             }
