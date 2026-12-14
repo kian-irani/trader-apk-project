@@ -108,7 +108,7 @@
 - **پذیرش CI:** parser/repository/Room/Undo tests. **پذیرش فیزیکی:** owner-only، گزارش نتیجه و نسخه سیستم ثبت شود.
 
 ## 9. M3-M4 — metadata و چندحسابی محلی
-**وضعیت: Ready؛ PR قدیمی بر پایهٔ schema قبلی است و نباید مستقیم merge شود.**
+**وضعیت: In Progress — مدل‌های پروفایل و محاسبه‌گر آفلاین fail-closed آماده‌اند؛ Room، backup، اتصال به معامله و UI باقی است.**
 
 - [ ] account/instrument metadata فقط user-entered و nullable؛ provenance و زمان تأیید ثبت شود؛ هیچ broker API/credential.
 - [ ] position sizing تا تکمیل balance/equity، tick/contract size، tick value، lot step/min/max و currency معتبر disabled.
