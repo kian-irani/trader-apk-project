@@ -158,7 +158,7 @@ fun TradingScreen(
 
     Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
         TradingScreenHeader(riskEvaluations = riskEvaluations, showSessionClock = showSessionClock, brokerUtcOffsetHours = brokerUtcOffsetHours)
-        TradeSummarySection(closed = closed, groups = closedGroups)
+        TradeSummarySection(closed = closed, openTradeCount = trades.size - closed.size, groups = closedGroups)
 
         TradeSetupsSection(
             activeSetups = activeSetups,
