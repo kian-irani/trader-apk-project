@@ -10,7 +10,7 @@ CI: Latest main Fast Gate green; no open or merge-ready PR remains.
 | TRADE-EDIT A/B1 | Implemented | Room v14 / backup v11; migration, history and restore tests merged. |
 | TRADE-EDIT B2/C | Partial | Transactional edit repository, MT5 baseline preservation and Compose editor/history/manual mark. |
 | NATIVE-10 / MT5 | Partial | Parser/inbox/exact match/audit/Undo integrated; physical notification lifecycle QA remains. |
-| UI-I18N | In Progress | Navigation, Wellness and Life migrated; Dashboard and remaining UI strings/full-tree guard remain. |
+| UI-I18N | Partial | Navigation, Wellness and Life migrated; Dashboard and remaining UI strings/full-tree guard remain. |
 | O4 | Partial | Adaptive NavigationBar/Rail shell in validation; hinge-safe panes and device QA remain. |
 | UI-MOTION / A11Y | Partial | Reduced-motion helper/shared semantics cover only part of UI; TalkBack and device validation remain. |
 | NATIVE-15 / RC | Blocked | Needs completed MT5 + UI/UX, Heavy gate, owner device QA and production signing. |
