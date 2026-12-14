@@ -560,4 +560,6 @@
 <string name="life_reminder_time_label">ساعت (HH:mm)</string>
 <string name="life_reminder_repeat_days">روزهای تکرار</string>
 <string name="life_reminder_validation_error">عنوان، ساعت معتبر و حداقل یک روز تکرار الزامی است.</string>
+    <string name="settings_reduce_motion_title">کاهش حرکت</string>
+    <string name="settings_reduce_motion_help">نمایش بارگذاری را ثابت نگه دارید و حرکت تزئینی هنگام ورود بخش‌ها را حذف کنید. تنظیم کاهش انیمیشن اندروید نیز همیشه اعمال می‌شود.</string>
 </resources>
