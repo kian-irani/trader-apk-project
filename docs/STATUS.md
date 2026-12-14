@@ -34,4 +34,4 @@ CI: Android Debug + Room schema is green on current main; Workflow lint passed o
 - Repository rules/security/metadata، milestones، signing، Play Store و GitHub Release edits.
 - حذف دستی refها، Dependabot approval و تعارض سیاست no-new-tags با workflow آرشیو تگ‌ساز.
 ## Next
-1. هم‌ترازی contribution، docs hub و metadata/settings guidance با مدل main-only.
+1. غیرفعال‌کردن workflow آرشیو تگ‌ساز و جایگزینی validator/test با سیاست no-new-tags.

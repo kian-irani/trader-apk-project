@@ -8,3 +8,4 @@
 2026-12-14 | RESCUE-0 | 8f8d5c1b7af1f02cf846e115c25ac45a7f09b3c4 | Android Debug + Room schema: success | Refreshed the truth audit against current main, exact-SHA CI, open candidate, 66 divergent branches and 116 archive tags.
 2026-12-14 | RESCUE-1 | 42dafeef3f3131ab5115a4f570516e5ea519e7cf | Android Debug + Room schema: success; Workflow lint: success | Main-push Workflow lint no longer cancels earlier runs; Pages retains intentional latest-deployment coalescing.
 2026-12-14 | RESCUE-2.1 | 03132dc30741845fc8f5b37b42d0f60071e90a94 | Android Debug + Room schema: success | Made the agent contract environment-neutral and documented clean main sync, local validators and optional local Gradle execution.
+2026-12-14 | RESCUE-2.5 | 1b3dada2ecb1fe93cc18609aa63ed2061b8964bb | Android Debug + Room schema: success | Reconciled PLAN statuses to the current audit, added a single next action and recorded the legacy tag-producing workflow conflict for safe removal.

@@ -15,6 +15,7 @@ Next action: Disable the legacy archive-tag workflow and replace its validator/t
 - [ ] RESCUE-2.2: اصلاح `CONTRIBUTING.md`، `docs/CONTRIBUTING.md`، `docs/README.md`، `docs/STRUCTURE.md`، `docs/REPO-SETTINGS.md` و `docs/DECISIONS.md`؛ افزودن D13 و حذف راهنمای قدیمی شاخه/PR.
 - [ ] RESCUE-2.3: اصلاح READMEهای دوزبانه، `docs/BUILD_AND_TEST.md` و `docs/REPOSITORY_PROFILE.md`؛ جست‌وجوی مجدد اسناد زنده برای دستورالعمل متناقض؛ اجرای docs-sync و link checks.
 - [ ] RESCUE-2.4: غیرفعال‌کردن workflow قدیمیِ تگ‌ساز روی push به main و جایگزینی assertionهای validator/test با سیاست no-new-tags؛ حفظ کامل guardهای safe topic cleanup.
+- [x] RESCUE-2.5: بازبینی PLAN بر پایهٔ ممیزی شواهد؛ حفظ ترتیب و محدودهٔ گروه‌ها، افزودن یک Next action روشن، نرمال‌سازی وضعیت‌ها و ثبت تعارض workflow تگ‌ساز به‌عنوان task جدا.
 - [ ] RESCUE-3: تعیین تکلیف تغییر باز موجود از قدیمی‌ترین مورد؛ Dependabot دست‌نخورده می‌ماند؛ هیچ تغییر Room/Backup قدیمی بدون بازاستخراج از baseline فعلی پذیرفته نمی‌شود.
 - [ ] RESCUE-4.1: مقایسه تک‌تک شاخه‌ها با main؛ طبقه‌بندی A (ادغام‌شده/contained)، B (کار منحصربه‌فرد؛ port یا owner decides) و C (Dependabot)؛ هیچ ref دستی حذف نشود.
 - [ ] RESCUE-4.2: به‌روزرسانی header و فهرست `branch-cleanup-candidates.txt` فقط برای شاخه‌های تأییدشده؛ بررسی لاگ cleanup خودکار پس از push و ثبت شمارش حذف/باقی‌مانده در گزارش موجودی.
