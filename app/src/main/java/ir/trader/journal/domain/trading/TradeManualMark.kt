@@ -2,7 +2,7 @@ package ir.trader.journal.domain.trading
 
 import ir.trader.journal.domain.model.TradeRecord
 
-enum class ManualMarkError { TRADE_CLOSED, INVALID_PRICE, NO_VALID_RISK }
+enum class ManualMarkError { TRADE_NOT_FOUND, TRADE_CLOSED, INVALID_PRICE, NO_VALID_RISK }
 
 sealed interface ManualMarkResult {
     data class Applied(val trade: TradeRecord) : ManualMarkResult

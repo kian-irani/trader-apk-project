@@ -69,7 +69,7 @@ class TradeAttachmentRepositoryTest {
             assertEquals(19, database.tradeAttachmentDao().getForTrade("trade-photo-test").size)
 
             val remainingFiles = rows.drop(1).map { requireNotNull(storage.fileFor(it.fileName)) }
-            RoomTradeRepository(database.tradeRecordDao(), database.tradeAttachmentDao(), storage)
+            RoomTradeRepository(database, database.tradeAttachmentDao(), storage)
                 .deleteTrade("trade-photo-test")
             assertTrue(database.tradeAttachmentDao().getForTrade("trade-photo-test").isEmpty())
             assertTrue(remainingFiles.none { it.exists() })
