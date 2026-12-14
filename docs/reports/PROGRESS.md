@@ -1,5 +1,7 @@
 # Progress log
 
+Historical rows are immutable delivery evidence, not an execution queue. Repeated rescue identifiers reflect earlier iterative commits; the current queue and next action live only in docs/PLAN.md.
+
 2026-12-14 | RESCUE-0 | 2ee1609203baed5bdd29f5a07f4690ad13bc3d9e | Android Debug + Room schema: success | Inventory captured for main, open work, 66 non-main branches and 116 archive tags.
 2026-12-14 | RESCUE-1 | 0da686c899a60c3db7e8913700a6676727f4dd0e | Android Debug + Room schema: success; Workflow lint: success; Legacy regression: success | Main-push Fast Gate and Legacy runs no longer cancel on later pushes; validator matches the new policy.
 2026-12-14 | RESCUE-2.1 | dac6289d42767dedf3e3819495fb6bac8d4048ef | Android Debug + Room schema: success | Rewrote AGENTS and Operating Manual to the main-only model while retaining product hard rules and D1–D12.
@@ -13,3 +15,8 @@
 2026-12-14 | RESCUE-2.4 | 394084cf1ebe524efbe92f27a9f6e3cc3010f285 | Android Debug + Room schema: success; Workflow lint: failure | Corrected the Python validator regex; the Node test still split on a literal backslash-n instead of newline.
 2026-12-14 | RESCUE-2.4 | 8cf34dc26bce2eb738ae8a46e56135efd01597bf | Android Debug + Room schema: success; Workflow lint: not triggered by push path filter; Safe topic branch cleanup: success | Replaced regex-based cleanup assertions with literal checks; expanded main-push lint paths in the following commit so these tests are executed on main.
 2026-12-14 | RESCUE-2.4 | c0959361bfe7db90f9b745e92cd9d24508d19df1 | Android Debug + Room schema: success; Workflow lint: success; Safe topic branch cleanup: success | Enforced the no-tags policy in CI, retained bounded-retry tests and all safe topic cleanup guards, and confirmed no new archive tags or branch deletions.
+2026-12-14 | RESCUE-2.2 README/build/roadmap/architecture | 5d61495ddcb816aa5531962177df4038abd3b04a | Android Debug + Room schema: success; Safe topic branch cleanup: success | Reconciled bilingual README, build/test guidance, roadmap, feature inventory and architecture with the direct-main Native baseline.
+2026-12-14 | RESCUE-2.2 settings/profile | ba9721dde530c21198de30165b16d60d9fc2a30d | Android Debug + Room schema: success; Safe topic branch cleanup: success | Documented main-only ruleset recommendations, the disabled live ruleset observation and unverified repository administration state.
+2026-12-14 | RESCUE-2.2 design/MT5 references | 7482023402c929e4fa69330492a7496270be8fc8 | Android Debug + Room schema: success; Safe topic branch cleanup: success | Removed obsolete numeric PR references from Design System and MetaTrader logging guidance while preserving implementation facts.
+2026-12-14 | RESCUE-2.2 changelog | 6e4e95f04b546de6e7cc36fa20012d26056e058c | Android Debug + Room schema: success; Safe topic branch cleanup: success | Consolidated the top-level Unreleased heading and retained historical entries.
+2026-12-14 | RESCUE-2.2 reporting template/changelog normalization | 7eb7975d02c729bebf0004a8186db650831aaef4 | Android Debug + Room schema: success; Safe topic branch cleanup: success | Added the phase-report template and docs-hub link; normalized legacy Unreleased headings without deleting Changelog entries.

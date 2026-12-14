@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: Rewrite docs/REPO-SETTINGS.md and docs/REPOSITORY_PROFILE.md for direct-main delivery, no PR requirement and owner-only unverified admin settings.
+Next action: Complete branch review batch 1/7 in docs/reports/BRANCH-REVIEW.md; review each live ref against current main and the C0–C4 rules.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -12,13 +12,13 @@ Next action: Rewrite docs/REPO-SETTINGS.md and docs/REPOSITORY_PROFILE.md for di
 - [x] RESCUE-0: ممیزی وضعیت main و CI، درخواست باز، وضعیت Room/backup/toolchain/SDK/resources، ۶۶ شاخه با مقایسهٔ تازه و ۱۱۶ تگ archive/ در `docs/reports/DOCS-AUDIT.md` ثبت شد؛ گزارش قبلی فقط snapshot تاریخی است.
 - [x] RESCUE-1: Fast Gate، Legacy archive validation و Workflow lint در pushهای main اجرای قبلی را لغو نمی‌کنند؛ لغو فقط برای pull_request است. Pages عمداً latest-deployment-wins دارد و screenshot-baseline-commit فقط دستی اجرا می‌شود؛ validator و Workflow lint سبز هستند.
 - [x] RESCUE-2.1: بازنویسی `AGENTS.md` (کمتر از ۸۰ خط) و Operating Manual Revision 4 با مدل main-only و ۱۴ بخش؛ حفظ Hard Rules، D1–D13، Fast/Heavy gates، Room/Backup/MT5، UX و owner-only.
-- [ ] RESCUE-2.2: اصلاح `CONTRIBUTING.md`، `docs/CONTRIBUTING.md`، `docs/README.md`، `docs/STRUCTURE.md`، `docs/REPO-SETTINGS.md` و `docs/DECISIONS.md`؛ افزودن D13 و حذف راهنمای قدیمی شاخه/PR.
-- [ ] RESCUE-2.3: اصلاح READMEهای دوزبانه، `docs/BUILD_AND_TEST.md` و `docs/REPOSITORY_PROFILE.md`؛ جست‌وجوی مجدد اسناد زنده برای دستورالعمل متناقض؛ اجرای docs-sync و link checks.
+- [x] RESCUE-2.2: هم‌راستاسازی AGENTS/Operating Manual، دو contribution guide، docs hub/structure/decisions، REPO-SETTINGS و REPOSITORY_PROFILE با main-only؛ تنظیمات GitHub به‌عنوان unverified/owner-only و قواعد Fast Gate، منع force-push/deletion و bypass محدود bot مستند شد.
+- [x] RESCUE-2.3: READMEهای دوزبانه، BUILD_AND_TEST، MASTER_ROADMAP، FEATURES و ARCHITECTURE با direct-main/exact-SHA هماهنگ شدند؛ ارجاعات عددی PR از DESIGN_SYSTEM و METATRADER-LOGGING حذف شد؛ Changelog به یک Unreleased تبدیل، phase-report template به docs hub لینک و DOCS-AUDIT تازه شد.
 - [x] RESCUE-2.4: workflow قدیمیِ تگ‌ساز فقط manual/read-only است؛ script یک‌بارهٔ قدیمی هیچ refی را ایجاد یا حذف نمی‌کند؛ validator، Node policy test و Python retry tests سیاست no-new-tags را enforce می‌کنند و guardهای safe topic cleanup حفظ شده‌اند.
 - [x] RESCUE-2.5: بازبینی PLAN بر پایهٔ ممیزی شواهد؛ حفظ ترتیب و محدودهٔ گروه‌ها، افزودن یک Next action روشن، نرمال‌سازی وضعیت‌ها و ثبت تعارض workflow تگ‌ساز به‌عنوان task جدا.
-- [ ] RESCUE-3: تعیین تکلیف تغییر باز موجود از قدیمی‌ترین مورد؛ Dependabot دست‌نخورده می‌ماند؛ هیچ تغییر Room/Backup قدیمی بدون بازاستخراج از baseline فعلی پذیرفته نمی‌شود.
-- [ ] RESCUE-4.1: مقایسه تک‌تک شاخه‌ها با main؛ طبقه‌بندی A (ادغام‌شده/contained)، B (کار منحصربه‌فرد؛ port یا owner decides) و C (Dependabot)؛ هیچ ref دستی حذف نشود.
-- [ ] RESCUE-4.2: به‌روزرسانی header و فهرست `branch-cleanup-candidates.txt` فقط برای شاخه‌های تأییدشده؛ بررسی لاگ cleanup خودکار پس از push و ثبت شمارش حذف/باقی‌مانده در گزارش موجودی.
+- [ ] RESCUE-3: بررسی draft candidate #434 و تصمیم C2 بر اساس محتوای واقعی؛ هر ارزش مطابق PLAN با baseline Room v14 / backup v11 در main re-derive شود، بدون استفاده از schema JSON یا migration قدیمی. PR فقط پس از landing یا ارزیابی obsolete با توضیح دقیق بسته شود.
+- [ ] RESCUE-4.1: مقایسهٔ همهٔ ۶۶ شاخهٔ non-main با main؛ طبقه‌بندی C0 (contained)، C1 (already ported)، C2 (unique work)، C3 (dependabot/* untouched) و C4 (obsolete/conflict)؛ برای هر C2 تصمیم LAND / LAND-PARTIAL / OBSOLETE با evidence ثبت شود؛ هیچ نتیجه‌ای به مالک واگذار نشود.
+- [ ] RESCUE-4.2: پس از تعیین تکلیف مستند شاخه‌ها، header و manifest پاک‌سازی را تازه کن؛ فقط نام‌های Dependabot موجود را نگه دار؛ اجرای Safe topic branch cleanup را روی main ثبت و شمارش deleted/remaining را گزارش کن؛ هیچ ref یا tag دستی نساز/حذف نکن.
 - [ ] RESCUE-5.1: استخراج محتوای stateless برای دیالوگ‌های تاریخچه و ثبت قیمت دستی؛ state و callback از میزبان تزریق شوند.
 - [ ] RESCUE-5.2: Compose tests هر محتوای Dialog با `composeTestRule.setContent` مستقل از TradingScreen؛ هر سه شناسه history/price/clear بررسی شوند.
 - [ ] RESCUE-5.3: unit tests منطق state/host و فهرست callbackها؛ هیچ assertion از Fast Gate ضعیف یا حذف نشود.
