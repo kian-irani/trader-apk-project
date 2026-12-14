@@ -565,13 +565,13 @@
     <string name="today_title">Today</string>
     <string name="today_subtitle">Your daily plan and activity at a glance</string>
     <string name="today_life_section_title">Life areas</string>
-    <string name="today_progress_title">Today's progress</string>
+    <string name="today_progress_title">Today\'s progress</string>
     <string name="today_progress_count">%1$d of %2$d activities completed</string>
     <string name="today_progress_percent">%1$d%%</string>
     <string name="today_empty_title">No activities are planned for today yet.</string>
-    <string name="today_empty_description">Add an activity to build today's plan.</string>
+    <string name="today_empty_description">Add an activity to build today\'s plan.</string>
     <string name="today_add_activity">Add activity</string>
-    <string name="today_schedule_title">Today's schedule</string>
+    <string name="today_schedule_title">Today\'s schedule</string>
     <string name="today_open_planner">Open planner</string>
     <string name="today_planner_disabled">Planner is disabled. Go to Settings to enable it again.</string>
     <string name="today_life_entry_title">Sleep and habits</string>
