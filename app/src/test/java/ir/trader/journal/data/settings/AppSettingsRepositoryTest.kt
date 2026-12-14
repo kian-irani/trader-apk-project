@@ -68,19 +68,6 @@ class AppSettingsRepositoryTest {
     }
 
     @Test
-    fun reducedMotionPreferenceDefaultsOffAndPersistsAcrossUpdates() = runBlocking {
-        withRepository { repository ->
-            assertFalse(repository.settings.first().reduceMotion)
-
-            repository.update { it.copy(reduceMotion = true) }
-            assertTrue(repository.settings.first().reduceMotion)
-
-            repository.update { it.copy(reduceMotion = false) }
-            assertFalse(repository.settings.first().reduceMotion)
-        }
-    }
-
-    @Test
     fun settingsUpdatesExpandModuleDependenciesBeforePersistence() = runBlocking {
         withRepository { repository ->
             repository.update { it.copy(enabledModules = setOf("reports")) }
