@@ -95,7 +95,7 @@
 | L — Professional journal | Partial | L1/L2 در Room v11 / Backup v8، L3 statistics v2 و L4/L6 saved filters، جست‌وجوی فارسی محلی، فیلتر ترکیبی و CSV/Markdown با SAF ادغام شده‌اند؛ حذف‌نشدن checklist نرم حفظ می‌شود؛ screenshot evidence هنوز open است |
 | M — Risk / Prop-firm | Partial | M1/M2 قوانین محلیِ user-defined و پروفایل دستیِ مبتنی بر موجودی اولیه در main هستند؛ sizing تا metadata کامل و چندحسابی محلی باز است |
 | N — Life-trading insights | Planned | correlation شفاف، readiness score و weekly review؛ Health Connect اضافی Needs-Owner |
-| O — Daily UX/security | Partial | O1 foundation: PIN hash با Keystore HMAC/PBKDF2 و state محلی DataStore در حال ادغام؛ BiometricPrompt، lifecycle gate و بازیابی Compose باقی؛ O2/O4/O6/O7 هنوز Planned |
+| O — Daily UX/security | Partial | O1 `AppLockPolicy` و PIN hash محافظت‌شدهٔ محلی در main هستند؛ BiometricPrompt/lifecycle/recovery و Device QA بازند؛ O4 به‌علت ناسازگاری dependency baseline Blocked؛ O2/O6/O7 Ready و هنوز پیاده‌سازی‌نشده‌اند |
 | Q — Connected foundation | Post-release; owner approval required | دو flavor و opt-in network؛ offline flavor بدون INTERNET و network library |
 | R — OpenRouter AI | Post-release; owner approval required | BYO key، payload preview/redaction، draft-only journal/planning و safety evals |
 | S — Sync/data services | Post-release; owner approval required | E2E sync، cloud backup، calendar sync و read-only market/news |
@@ -126,7 +126,7 @@
 | MT5-02.1–02.3 | Typed event model و parse diagnostics | Planned | Parser مستقل از Room و Journal |
 | MT5-03.1–03.6 | Lifecycle، identity guard، exact ticket matching، idempotency و replay | Partial; Room identity and audit added, Fast Gate pending | تطبیق فقط با account و ticket دقیق؛ هر collision چندمعامله‌ای مبهم می‌ماند؛ replay idempotent |
 | MT5-04.1–04.6 | Initial/Current SL/TP، append-only history، review، atomic apply و partial close | Partial; parsed Position Modified details persist in inbox/backup, Fast Gate pending | old/new SL/TP ساختاریافته و قابل بازبینی است؛ این گروه هنوز SL/TP journal را خودکار تغییر نمی‌دهد و partial close را اعمال نمی‌کند |
-| MT5-05.1–05.5 | Schema/backup impact، inbox UI، device/privacy QA | Partial; Room v13, codec v10 and visible audit/Undo implemented; physical QA open | migration و backward restore در Fast Gate؛ Notification Access revoke/restart و رفتار واقعی دستگاه مالک‌محور است |
+| MT5-05.1–05.5 | Schema/backup impact، inbox UI، device/privacy QA | Partial; Room schema v14, full-app backup codec v11 and visible audit/Undo integrated; physical QA open | backward decode v1–v10 و migrationها در Fast Gate؛ Notification Access revoke/restart و رفتار واقعی دستگاه مالک‌محور است |
 | PLAN-01.1–01.4 | ورودی‌ها، timezone/session، fixed commitments و provenance | Planned | Local-first؛ هیچ مقدار مالی حدس زده نشود |
 | PLAN-02.1–02.4 | کاتالوگ قالب‌ها و بلوک‌های قابل ویرایش | Complete | قالب‌های built-in و user-defined، versioning، ویرایش نام/فعالیت، routine constraints و حذف امن ادغام شدند |
 | PLAN-03.1–03.5 | Generator، constraints، conflict، preview و atomic apply | Complete | generator قطعی، routine constraints، conflict توضیح‌دار، preview اثر reminder و apply اتمیک؛ Cancel بدون side effect |
