@@ -12,6 +12,7 @@ CI: Reduced-motion PR exact-head Android Debug + Room schema passed; post-merge 
 | O4 | Blocked | Navigation Suite absent from pinned baseline; adaptive 1.3 needs AGP 9.1/SDK 37. |
 | UI-MOTION | Partial | Local/system reduced-motion preference and runtime observer are merged; exact-head Android Debug + Room schema passed. |
 | UI-A11Y | Partial | Shared switch/error/empty-state semantics are being strengthened; page audit and physical TalkBack remain. |
+| UI-REFACTOR | In Progress | Wellness screen split into four files under 400 lines; exact-head CI pending; LifeScreens and AppNavigation remain. |
 | NATIVE-15 / RC | Blocked | Needs MT5 + UI/UX, Heavy gate, owner device QA and production signing. |
 ## Verified main baseline
 - Material vector navigation icons and paired English/Persian Navigation/Wellness/Life resources are merged.
@@ -22,7 +23,7 @@ CI: Reduced-motion PR exact-head Android Debug + Room schema passed; post-merge 
 - UI-I18N: migrate Today/Dashboard, Personal, Reports, Backup, Settings, Planner and Trading; expand scanner to all UI Kotlin.
 - O4: build a Bar/Rail shell using APIs on the pinned dependency baseline; hinge-safe Today/Trading panes remain.
 - UI-MOTION: exact-head Android/Room gate and Heavy Compose suite pending; later screen-transition audit remains.
-- UI files exceed ~400 lines; refactor without changing route/state behavior.
+- UI-REFACTOR: Wellness source extracted into four files (<400 lines each); exact-head CI pending; LifeScreens and AppNavigation remain.
 - A11Y, screenshot provenance, Trade Edit B2/C, M3-M4 and MT5 lifecycle remain open.
 ## Needs-User
 - Galaxy A53: MT5 notifications, TalkBack, font scale/RTL, Health Connect, SAF, alarms/Doze/reboot and install/upgrade.
