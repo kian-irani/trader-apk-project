@@ -3,6 +3,8 @@ package ir.trader.journal.data.repository
 import androidx.room.Room
 import ir.trader.journal.data.backup.FullAppRoomBackupRepository
 import ir.trader.journal.data.local.TradeRecordEntity
+import ir.trader.journal.data.local.TradingAccountProfileEntity
+import ir.trader.journal.data.local.TradingInstrumentProfileEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
@@ -279,6 +281,40 @@ class TradeEditRepositoryTest {
     fun tradeEntityMappingRetainsInitialStopAndManualMarkFields() = runBlocking {
         val database = newDatabase()
         try {
+            database.tradingAccountProfileDao().upsert(
+                TradingAccountProfileEntity(
+                    id = "account-profile-1",
+                    name = "Primary account",
+                    currencyCode = "USD",
+                    balance = 9_500.0,
+                    equity = 10_000.0,
+                    riskBasis = "EQUITY",
+                    riskPercent = 1.0,
+                    provenance = "USER_ENTERED",
+                    confirmedAtEpochMillis = 500L,
+                    archivedAtEpochMillis = null,
+                    createdAtEpochMillis = 100L,
+                    updatedAtEpochMillis = 500L,
+                ),
+            )
+            database.tradingInstrumentProfileDao().upsert(
+                TradingInstrumentProfileEntity(
+                    id = "instrument-profile-1",
+                    symbol = "XAUUSD",
+                    contractSize = 100.0,
+                    tickSize = 0.1,
+                    tickValuePerLot = 1.0,
+                    tickValueCurrencyCode = "USD",
+                    minimumVolume = 0.01,
+                    maximumVolume = 100.0,
+                    volumeStep = 0.01,
+                    provenance = "USER_ENTERED",
+                    confirmedAtEpochMillis = 500L,
+                    archivedAtEpochMillis = null,
+                    createdAtEpochMillis = 100L,
+                    updatedAtEpochMillis = 500L,
+                ),
+            )
             val trade = openTrade().copy(
                 accountProfileId = "account-profile-1",
                 instrumentProfileId = "instrument-profile-1",

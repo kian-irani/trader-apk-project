@@ -198,39 +198,74 @@ class RoomTradeRepository(
         }
 
     override suspend fun saveTrade(trade: TradeRecord) {
-        dao.upsert(
-            TradeRecordEntity(
-                id = trade.id,
-                symbol = trade.symbol,
-                direction = trade.direction.name,
-                entryPrice = trade.entryPrice,
-                stopLoss = trade.stopLoss,
-                takeProfit = trade.takeProfit,
-                exitPrice = trade.exitPrice,
-                volume = trade.volume,
-                openedAtEpochMillis = trade.openedAtEpochMillis,
-                closedAtEpochMillis = trade.closedAtEpochMillis,
-                profitLoss = trade.profitLoss,
-                notes = trade.notes,
-                createdAtEpochMillis = trade.createdAtEpochMillis,
-                updatedAtEpochMillis = trade.updatedAtEpochMillis,
-                accountAlias = trade.accountAlias,
-                profitCurrencyCode = trade.profitCurrencyCode,
-                mt5AccountTicket = trade.mt5AccountTicket,
-                setupId = trade.setupId,
-                setupRuleTitlesJson = trade.setupRuleTitles.takeIf { it.isNotEmpty() }?.toSetupRuleTitlesJson(),
-                setupChecklistJson = trade.setupChecklist.takeIf { it.isNotEmpty() }?.toSetupChecklistJson(),
-                emotionBefore = trade.emotionBefore,
-                emotionAfter = trade.emotionAfter,
-                mistakeTagsJson = trade.mistakeTags.takeIf { it.isNotEmpty() }?.toMistakeTagsJson(),
-                planAdherence = trade.planAdherence,
-                initialStopLoss = trade.initialStopLoss,
-                manualMarkPrice = trade.manualMarkPrice,
-                manualMarkAtEpochMillis = trade.manualMarkAtEpochMillis,
-                accountProfileId = trade.accountProfileId,
-                instrumentProfileId = trade.instrumentProfileId,
-            ),
-        )
+        database.withTransaction {
+            val existing = dao.getById(trade.id)
+            val accountProfile = trade.accountProfileId?.let { profileId ->
+                database.tradingAccountProfileDao().getById(profileId)?.toTradingAccountProfile()
+                    ?: throw IllegalArgumentException("Selected trading account profile does not exist")
+            }
+            val instrumentProfile = trade.instrumentProfileId?.let { profileId ->
+                database.tradingInstrumentProfileDao().getById(profileId)?.toTradingInstrumentProfile()
+                    ?: throw IllegalArgumentException("Selected trading instrument profile does not exist")
+            }
+
+            if (accountProfile != null && existing?.accountProfileId != trade.accountProfileId) {
+                require(TradingProfileValidator.account(accountProfile) == null) {
+                    "A new trade link requires a complete, confirmed and active account profile"
+                }
+            }
+            if (instrumentProfile != null && existing?.instrumentProfileId != trade.instrumentProfileId) {
+                require(TradingProfileValidator.instrument(instrumentProfile) == null) {
+                    "A new trade link requires a complete, confirmed and active instrument profile"
+                }
+            }
+            require(accountProfile == null || trade.profitCurrencyCode == null ||
+                accountProfile.currencyCode == trade.profitCurrencyCode) {
+                "Trade P/L currency must match the selected account profile currency"
+            }
+            require(instrumentProfile == null || instrumentProfile.symbol == trade.symbol) {
+                "Selected instrument profile symbol must match the trade symbol"
+            }
+            if (accountProfile != null && instrumentProfile?.tickValueCurrencyCode != null) {
+                require(accountProfile.currencyCode == instrumentProfile.tickValueCurrencyCode) {
+                    "Account and instrument profile currencies must match; FX conversion is not available"
+                }
+            }
+
+            dao.upsert(
+                TradeRecordEntity(
+                    id = trade.id,
+                    symbol = trade.symbol,
+                    direction = trade.direction.name,
+                    entryPrice = trade.entryPrice,
+                    stopLoss = trade.stopLoss,
+                    takeProfit = trade.takeProfit,
+                    exitPrice = trade.exitPrice,
+                    volume = trade.volume,
+                    openedAtEpochMillis = trade.openedAtEpochMillis,
+                    closedAtEpochMillis = trade.closedAtEpochMillis,
+                    profitLoss = trade.profitLoss,
+                    notes = trade.notes,
+                    createdAtEpochMillis = trade.createdAtEpochMillis,
+                    updatedAtEpochMillis = trade.updatedAtEpochMillis,
+                    accountAlias = trade.accountAlias,
+                    profitCurrencyCode = trade.profitCurrencyCode,
+                    mt5AccountTicket = trade.mt5AccountTicket,
+                    setupId = trade.setupId,
+                    setupRuleTitlesJson = trade.setupRuleTitles.takeIf { it.isNotEmpty() }?.toSetupRuleTitlesJson(),
+                    setupChecklistJson = trade.setupChecklist.takeIf { it.isNotEmpty() }?.toSetupChecklistJson(),
+                    emotionBefore = trade.emotionBefore,
+                    emotionAfter = trade.emotionAfter,
+                    mistakeTagsJson = trade.mistakeTags.takeIf { it.isNotEmpty() }?.toMistakeTagsJson(),
+                    planAdherence = trade.planAdherence,
+                    initialStopLoss = trade.initialStopLoss,
+                    manualMarkPrice = trade.manualMarkPrice,
+                    manualMarkAtEpochMillis = trade.manualMarkAtEpochMillis,
+                    accountProfileId = trade.accountProfileId,
+                    instrumentProfileId = trade.instrumentProfileId,
+                ),
+            )
+        }
     }
 
     override suspend fun editTrade(
