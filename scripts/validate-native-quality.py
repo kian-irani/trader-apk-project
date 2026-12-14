@@ -146,6 +146,9 @@ def main() -> None:
             "wellness/HydrationNutritionSections.kt",
             "wellness/FocusSection.kt",
             "life/LifeScreens.kt",
+            "life/SleepSection.kt",
+            "life/HabitSection.kt",
+            "life/ReminderSection.kt",
         ],
         [sys.executable, str(ROOT / "scripts/test_ui_localization.py")],
     ]

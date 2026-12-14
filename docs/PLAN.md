@@ -62,10 +62,10 @@
 
 
 ## 5. UI-REFACTOR — شکستن فایل‌های بزرگ بدون تغییر رفتار
-**وضعیت: In Progress — Wellness از فایل ۷۳۱ خطی به چهار فایل کمتر از ۴۰۰ خط استخراج شده؛ تست exact-head باقی است.**
+**وضعیت: In Progress — Wellness و Life هرکدام به چهار فایل کمتر از ۴۰۰ خط استخراج و با Fast Gate exact-head سبز شده‌اند؛ AppNavigation باز است.**
 
-- [ ] WellnessScreens.kt را به screen entry مستقل، WorkoutSection.kt، HydrationNutritionSections.kt و FocusSection.kt تقسیم کن؛ هر فایل کمتر از 400 خط؛ state/callback/lifecycle فعلی حفظ شود (استخراج انجام شده، CI exact-head باقی است).
-- [ ] LifeScreens.kt را به Sleep، Habits و Reminders تقسیم کن.
+- [x] WellnessScreens.kt به screen entry مستقل، WorkoutSection.kt، HydrationNutritionSections.kt و FocusSection.kt تقسیم شد؛ هر فایل کمتر از 400 خط؛ state/callback/lifecycle حفظ شد و Fast Gate روی exact head سبز شد.
+- [x] LifeScreens.kt به SleepSection.kt، HabitSection.kt و ReminderSection.kt تقسیم شد؛ هر فایل کمتر از 400 خط؛ Health Connect lifecycle و state/callback حفظ شد؛ تست‌های قبلی، localization guard توسعه‌یافته و Android Debug + Room schema روی exact head سبز شدند.
 - [ ] AppNavigation.kt را به root scaffold، route graph و extensionهای route به تفکیک feature تقسیم کن؛ wiring container/repository در سطح root بماند.
 - [ ] private state و callbackها را از مرز feature عبور نده؛ state hoisting و lifecycle موجود حفظ شود.
 - [ ] نام route، deep-link، module gating، save/restore، back stack و scroll state تغییر نکند.
