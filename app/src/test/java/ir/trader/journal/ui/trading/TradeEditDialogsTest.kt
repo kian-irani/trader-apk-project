@@ -104,6 +104,7 @@ class TradeEditDialogsTest {
         }
 
         compose.onNodeWithTag("trade_edit_${trade.id}").performScrollTo().performClick()
+        compose.waitForIdle()
         compose.onNodeWithTag("trade_edit_history_1").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("trade_closed_edit_entry").performTextReplacement("2001")
         compose.onNodeWithTag("trade_closed_edit_reason").performTextReplacement("corrected typo")
@@ -148,6 +149,7 @@ class TradeEditDialogsTest {
         }
 
         compose.onNodeWithTag("trade_manual_mark_action_${trade.id}").performScrollTo().performClick()
+        compose.waitForIdle()
         compose.onNodeWithTag("trade_manual_mark_price").performTextReplacement("2010")
         compose.onNodeWithTag("trade_manual_mark_save").performClick()
         compose.waitForIdle()
@@ -184,6 +186,7 @@ class TradeEditDialogsTest {
         }
 
         compose.onNodeWithTag("trade_manual_mark_action_${trade.id}").performScrollTo().performClick()
+        compose.waitForIdle()
         compose.onNodeWithTag("trade_manual_mark_clear").performClick()
         compose.waitForIdle()
 
@@ -217,6 +220,7 @@ class TradeEditDialogsTest {
         }
 
         compose.onNodeWithTag("trade_manual_mark_action_${trade.id}").performScrollTo().performClick()
+        compose.waitForIdle()
         compose.onNodeWithTag("trade_manual_mark_price").performTextReplacement("2010")
         compose.onNodeWithTag("trade_manual_mark_no_risk").assertIsDisplayed()
         compose.onNodeWithTag("trade_manual_mark_save").assertIsNotEnabled()
