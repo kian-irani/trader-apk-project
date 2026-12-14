@@ -5,12 +5,12 @@
 
 ## وضعیت فعلی
 
-- PR #169، پایه semantic design system، palette، typography mapping، shape/spacing/motion tokens و component gallery را ادغام کرده است.
-- PR #170 جست‌وجوی تنظیمات فارسی/انگلیسی را اضافه کرده است.
-- PR #171 تست رگرسیون RTL و Font Scale بزرگ برای Today/Planner را اضافه کرده است.
+- پایهٔ semantic design system، palette، typography mapping، shape/spacing/motion tokens و component gallery در مخزن یکپارچه شده است.
+- جست‌وجوی تنظیمات فارسی/انگلیسی به رابط افزوده شده است.
+- تست رگرسیون RTL و Font Scale بزرگ برای Today/Planner اضافه شده است.
 - مهاجرت تمام Feature screenها به توکن‌های مشترک و بازبینی بصری سراسری هنوز کامل نیست.
-- PR #178 تست Trading RTL/Font Scale را اصلاح و با CI موفق ادغام کرده است؛ این تست خودکار، جایگزین QA گوشی واقعی نیست.
-- PR #257/#258 تست‌های Today و Trading را در fontScale 1.3 و RTL پوشش دادند؛ P4 نیز missing-data state گزارش زندگی/سلامت، RTL/fontScale 1.8 برای Personal، Wellness، Reports، Backup و Welcome/Onboarding و مسیر بازگشایی Welcome از Settings را پوشش می‌دهد. full Heavy matrix، TalkBack و QA دستگاه همچنان پذیرش جداگانه‌اند.
+- تست Trading RTL/Font Scale اصلاح شده و با CI موفق شده است؛ این تست خودکار، جایگزین QA گوشی واقعی نیست.
+- تست‌های Today و Trading، fontScale 1.3 و RTL را پوشش می‌دهند؛ P4 نیز missing-data state گزارش زندگی/سلامت، RTL/fontScale 1.8 برای Personal، Wellness، Reports، Backup و Welcome/Onboarding و مسیر بازگشایی Welcome از Settings را پوشش می‌دهد. full Heavy matrix، TalkBack و QA دستگاه همچنان پذیرش جداگانه‌اند.
 - فایل‌های Vazirmatn Regular/Medium/SemiBold/Bold و Inter Variable در `app/src/main/res/font/` bundle شده‌اند؛ `TraderTypography` و `TraderLatinFontFamily` آن‌ها را مصرف/ارائه می‌کنند. Attribution در Settings به‌صورت قابل مشاهده نمایش داده می‌شود و تست `settingsShowBundledFontAttributionAndLicense` آن را بررسی می‌کند. متن کامل SIL OFL 1.1 برای هر دو خانواده در `docs/licenses/` و فهرست منابع در `docs/FONTS.md` موجود است. بنابراین انتساب فونت در رابط و مستندات انجام شده؛ QA بصری/دسترسی‌پذیری Settings همچنان بخشی از پذیرش سراسری UX است.
 
 ## اصول طراحی
@@ -39,7 +39,7 @@
 
 - فارسی از Vazirmatn و محتوای صریحاً لاتین/عددی از Inter استفاده می‌کند؛ هر دو فونت به‌صورت محلی bundle شده و تحت SIL OFL 1.1 هستند. انتساب و مجوز فونت در Settings قابل مشاهده است و با تست خودکار بررسی می‌شود؛ پذیرش بصری/دسترسی‌پذیری کامل Settings همچنان باز است.
 - وزن/اندازه متن از Material 3 typography roles پیروی کند؛ اندازه‌های محلی و Hardcoded تا حد ممکن حذف شوند.
-- 1.0x، 1.3x و 1.8x font scale بررسی شود. تست خودکار 1.3x برای Today و Trading در PR #257 اضافه شده است؛ PR #258 نیز جهت RTL را در همین دو آزمون 1.3x صریحاً تثبیت و assert می‌کند. این پوشش به معنی تأیید سایر مقصدها یا QA روی دستگاه واقعی نیست.
+- 1.0x، 1.3x و 1.8x font scale بررسی شود. تست خودکار Today و Trading در 1.3x، جهت RTL را نیز صریحاً تثبیت و assert می‌کند. این پوشش به معنی تأیید سایر مقصدها یا QA روی دستگاه واقعی نیست.
 - اعداد و واحدهای مالی LTR؛ متن پیرامونی فارسی RTL؛ از bidi isolation/semantic formatting متناسب استفاده شود.
 - تاریخ و زمان با timezone انتخاب‌شده کاربر نمایش داده شوند؛ زمان بروکر مستقل از timezone دستگاه بماند.
 
@@ -88,7 +88,7 @@
 |---|---|
 | Direction | Persian RTL، English LTR و متن مختلط |
 | Financial values | قیمت/نماد/P&L/درصد/کد ارز با LTR پایدار |
-| Font scale | 1.0x، 1.3x، 1.8x؛ تست خودکار 1.3x برای Today و Trading در PR #257، سایر مقصدها و بررسی 1.0x/1.8x همچنان در ماتریس پذیرش باقی‌اند |
+| Font scale | 1.0x، 1.3x، 1.8x؛ تست خودکار 1.3x برای Today و Trading حاضر است؛ سایر مقصدها و بررسی 1.0x/1.8x همچنان در ماتریس پذیرش باقی‌اند |
 | TalkBack | ترتیب focus، label، role، state و action |
 | Touch target | هدف حداقل 48dp؛ استثناها مستند شوند |
 | Contrast | متن و وضعیت‌ها در Light/Dark/AMOLED؛ تست خودکار WCAG AA برای جفت‌های اصلی |
