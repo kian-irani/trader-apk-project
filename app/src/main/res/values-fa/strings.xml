@@ -633,4 +633,47 @@
     <string name="mt5_reviewed_history_title">تاریخچه اعلان‌های بررسی‌شده</string>
     <string name="mt5_clear_reviewed_history">پاک‌سازی تاریخچه</string>
     <string name="mt5_reviewed_event_header">%1$s • %2$s • Ticket %3$s • %4$s</string>
+
+    <string name="trading_profiles_title">پروفایل‌های معاملاتی</string>
+    <string name="trading_profiles_summary">فقط از اطلاعات حساب و نمادی استفاده می‌شود که خودت وارد و تأیید کرده‌ای؛ هیچ داده‌ای از بروکر یا تبدیل ارز دریافت نمی‌شود.</string>
+    <string name="trading_profile_add_account">افزودن حساب</string>
+    <string name="trading_profile_add_instrument">افزودن نماد</string>
+    <string name="trading_profile_accounts_title">حساب‌ها</string>
+    <string name="trading_profile_instruments_title">نمادها</string>
+    <string name="trading_profiles_empty_accounts">هنوز پروفایل حسابی ثبت نشده است. جزئیات حساب مورد استفاده را اضافه کن.</string>
+    <string name="trading_profiles_empty_instruments">هنوز پروفایل نمادی ثبت نشده است. مشخصات قرارداد و حجم اعلام‌شده توسط بروکر را وارد کن.</string>
+    <string name="trading_profile_confirmed">تأییدشده توسط شما</string>
+    <string name="trading_profile_draft">پیش‌نویس — محاسبه حجم غیرفعال</string>
+    <string name="trading_profile_archived">بایگانی‌شده — برای حفظ سابقه ژورنال نگهداری می‌شود</string>
+    <string name="trading_profile_archive">بایگانی</string>
+    <string name="trading_profile_account_values">موجودی: %1$s · اکوییتی: %2$s · ریسک: %3$s%%</string>
+    <string name="trading_profile_instrument_values">اندازه تیک: %1$s · ارزش تیک: %2$s %3$s · گام حجم: %4$s</string>
+    <string name="trading_profile_sizing_title">محاسبه آفلاین حجم برای معاملات بازِ متصل به پروفایل</string>
+    <string name="trading_profile_sizing_result">حجم پیشنهادی: %1$s · ریسک تا حد ضرر: %2$s %3$s</string>
+    <string name="trading_profile_sizing_unavailable">محاسبه حجم ممکن نیست. تأیید پروفایل، ارز، قیمت ورود و حد ضرر را بررسی کن.</string>
+    <string name="trading_profile_account_editor_title">پروفایل حساب</string>
+    <string name="trading_profile_instrument_editor_title">پروفایل نماد</string>
+    <string name="trading_profile_name">نام پروفایل</string>
+    <string name="trading_profile_currency">ارز حساب (ISO 4217)</string>
+    <string name="trading_profile_balance">موجودی (Balance)</string>
+    <string name="trading_profile_equity">اکوییتی (Equity)</string>
+    <string name="trading_profile_risk_basis">این مقدار سرمایه مبنای محاسبه ریسک باشد</string>
+    <string name="trading_profile_risk_percent">ریسک هر معامله (درصد)</string>
+    <string name="trading_profile_manual_entry_notice">تمام مقادیر را خودت وارد می‌کنی. فقط پس از بررسی مشخصات حساب یا قرارداد بروکر، پروفایل را تأیید کن.</string>
+    <string name="trading_profile_save_draft">ذخیره پیش‌نویس</string>
+    <string name="trading_profile_confirm">تأیید پروفایل</string>
+    <string name="trading_profile_symbol">نماد معاملاتی</string>
+    <string name="trading_profile_contract_size">اندازه قرارداد</string>
+    <string name="trading_profile_tick_size">اندازه تیک</string>
+    <string name="trading_profile_tick_value">ارزش هر تیک به‌ازای هر لات</string>
+    <string name="trading_profile_tick_currency">ارز ارزش تیک (ISO 4217)</string>
+    <string name="trading_profile_min_volume">حداقل حجم</string>
+    <string name="trading_profile_max_volume">حداکثر حجم</string>
+    <string name="trading_profile_volume_step">گام تغییر حجم</string>
+    <string name="trading_profile_select_account">پروفایل حساب این معامله</string>
+    <string name="trading_profile_select_instrument">پروفایل نماد این معامله</string>
+    <string name="trading_profile_none">بدون اتصال</string>
+    <string name="trading_profile_currency_mismatch">ارز حساب انتخاب‌شده و ارز سود/زیان باید یکسان باشند.</string>
+    <string name="trading_profile_symbol_mismatch">نماد پروفایل انتخاب‌شده باید با نماد معامله یکسان باشد.</string>
+
 </resources>
