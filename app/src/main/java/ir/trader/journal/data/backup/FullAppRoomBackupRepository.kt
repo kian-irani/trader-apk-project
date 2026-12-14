@@ -20,6 +20,8 @@ import ir.trader.journal.data.local.TradeEditHistoryEntity
 import ir.trader.journal.data.repository.TradeAttachmentStorage
 import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.TradingPeriodGoalEntity
+import ir.trader.journal.data.local.TradingAccountProfileEntity
+import ir.trader.journal.data.local.TradingInstrumentProfileEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
@@ -28,7 +30,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 /**
- * Complete in-memory logical snapshot of the 20 portable Room tables.
+ * Complete in-memory logical snapshot of the 22 portable Room tables.
  * Trade photo metadata and files are device-local and deliberately excluded from this snapshot.
  */
 data class FullAppRoomSnapshot(
@@ -53,6 +55,8 @@ data class FullAppRoomSnapshot(
     val tradingPeriodGoals: List<TradingPeriodGoalEntity> = emptyList(),
     val mt5TradeIdentities: List<Mt5TradeIdentityEntity> = emptyList(),
     val tradeEditHistory: List<TradeEditHistoryEntity> = emptyList(),
+    val tradingAccountProfiles: List<TradingAccountProfileEntity> = emptyList(),
+    val tradingInstrumentProfiles: List<TradingInstrumentProfileEntity> = emptyList(),
 )
 
 class FullAppRoomBackupRepository(
@@ -86,6 +90,8 @@ class FullAppRoomBackupRepository(
                 tradingPeriodGoals = database.tradingPeriodGoalDao().observeAll().first(),
                 mt5TradeIdentities = database.mt5TradeIdentityDao().getAll(),
                 tradeEditHistory = database.tradeEditHistoryDao().getAll(),
+                tradingAccountProfiles = database.tradingAccountProfileDao().observeAll(includeArchived = true).first(),
+                tradingInstrumentProfiles = database.tradingInstrumentProfileDao().observeAll(includeArchived = true).first(),
             ).also(::validateSnapshot)
         }
 
@@ -105,6 +111,8 @@ class FullAppRoomBackupRepository(
             val templates = database.plannerTemplateDao()
             val tradeSetups = database.tradeSetupDao()
             val tradingGoals = database.tradingPeriodGoalDao()
+            val accountProfiles = database.tradingAccountProfileDao()
+            val instrumentProfiles = database.tradingInstrumentProfileDao()
 
             // Delete children before parents to preserve foreign-key constraints.
             inbox.clearAll()
@@ -122,6 +130,8 @@ class FullAppRoomBackupRepository(
             workout.clearSessions()
             workout.clearPlans()
             database.tradeRecordDao().clearAll()
+            accountProfiles.clearAll()
+            instrumentProfiles.clearAll()
             habits.clearAllLogs()
             habits.clearAllHabits()
             database.sleepRecordDao().clearAll()
@@ -134,6 +144,8 @@ class FullAppRoomBackupRepository(
             snapshot.sleepRecords.forEach { database.sleepRecordDao().upsert(it) }
             snapshot.habits.forEach { habits.upsertHabit(it) }
             snapshot.habitLogs.forEach { habits.upsertLog(it) }
+            snapshot.tradingAccountProfiles.forEach { accountProfiles.upsert(it) }
+            snapshot.tradingInstrumentProfiles.forEach { instrumentProfiles.upsert(it) }
             snapshot.tradeRecords.forEach { database.tradeRecordDao().upsert(it) }
             if (snapshot.tradeEditHistory.isNotEmpty()) tradeEditHistory.insertAll(snapshot.tradeEditHistory)
             mt5Identities.insertAll(snapshot.mt5TradeIdentities)
@@ -175,6 +187,45 @@ class FullAppRoomBackupRepository(
         unique("sleep records", snapshot.sleepRecords.map { it.id })
         unique("habits", snapshot.habits.map { it.id })
         unique("trade records", snapshot.tradeRecords.map { it.id })
+        unique("trading account profiles", snapshot.tradingAccountProfiles.map { it.id })
+        unique("trading instrument profiles", snapshot.tradingInstrumentProfiles.map { it.id })
+        require(snapshot.tradingAccountProfiles.all { profile ->
+            profile.id.length <= 64 &&
+                profile.name == profile.name.trim() && profile.name.isNotBlank() && profile.name.length <= 64 &&
+                profile.currencyCode == profile.currencyCode.uppercase(java.util.Locale.ROOT) &&
+                runCatching { java.util.Currency.getInstance(profile.currencyCode) }.isSuccess &&
+                (profile.balance == null || profile.balance.isFinite() && profile.balance > 0.0) &&
+                (profile.equity == null || profile.equity.isFinite() && profile.equity > 0.0) &&
+                (profile.riskBasis == null || profile.riskBasis in setOf("BALANCE", "EQUITY")) &&
+                (profile.riskPercent == null || profile.riskPercent.isFinite() && profile.riskPercent in 0.01..100.0) &&
+                profile.provenance == "USER_ENTERED" &&
+                profile.createdAtEpochMillis > 0L && profile.updatedAtEpochMillis >= profile.createdAtEpochMillis &&
+                (profile.confirmedAtEpochMillis == null ||
+                    profile.confirmedAtEpochMillis in profile.createdAtEpochMillis..profile.updatedAtEpochMillis) &&
+                (profile.archivedAtEpochMillis == null ||
+                    profile.archivedAtEpochMillis in profile.createdAtEpochMillis..profile.updatedAtEpochMillis)
+        }) { "Invalid trading account profile in backup" }
+        require(snapshot.tradingInstrumentProfiles.all { profile ->
+            profile.id.length <= 64 &&
+                profile.symbol == profile.symbol.trim() && profile.symbol.matches(Regex("[A-Z0-9._-]{1,16}")) &&
+                (profile.contractSize == null || profile.contractSize.isFinite() && profile.contractSize > 0.0) &&
+                (profile.tickSize == null || profile.tickSize.isFinite() && profile.tickSize > 0.0) &&
+                (profile.tickValuePerLot == null || profile.tickValuePerLot.isFinite() && profile.tickValuePerLot > 0.0) &&
+                (profile.tickValueCurrencyCode == null ||
+                    (profile.tickValueCurrencyCode == profile.tickValueCurrencyCode.uppercase(java.util.Locale.ROOT) &&
+                        runCatching { java.util.Currency.getInstance(profile.tickValueCurrencyCode) }.isSuccess)) &&
+                (profile.minimumVolume == null || profile.minimumVolume.isFinite() && profile.minimumVolume > 0.0) &&
+                (profile.maximumVolume == null || profile.maximumVolume.isFinite() && profile.maximumVolume > 0.0) &&
+                (profile.volumeStep == null || profile.volumeStep.isFinite() && profile.volumeStep > 0.0) &&
+                (profile.minimumVolume == null || profile.maximumVolume == null || profile.minimumVolume <= profile.maximumVolume) &&
+                profile.provenance == "USER_ENTERED" &&
+                profile.createdAtEpochMillis > 0L && profile.updatedAtEpochMillis >= profile.createdAtEpochMillis &&
+                (profile.confirmedAtEpochMillis == null ||
+                    profile.confirmedAtEpochMillis in profile.createdAtEpochMillis..profile.updatedAtEpochMillis) &&
+                (profile.archivedAtEpochMillis == null ||
+                    profile.archivedAtEpochMillis in profile.createdAtEpochMillis..profile.updatedAtEpochMillis)
+        }) { "Invalid trading instrument profile in backup" }
+
         unique("trade edit history", snapshot.tradeEditHistory.map { it.id })
         val tradesWithHistory = snapshot.tradeRecords.map { it.id }.toSet()
         require(snapshot.tradeEditHistory.all { it.tradeId in tradesWithHistory }) {
@@ -231,6 +282,14 @@ class FullAppRoomBackupRepository(
                 identity.ticketValue.matches(Regex("[0-9]{1,32}")) &&
                 identity.createdAtEpochMillis > 0L
         }) { "Invalid MT5 trade identity in backup" }
+        val accountProfileIds = snapshot.tradingAccountProfiles.map { it.id }.toSet()
+        val instrumentProfileIds = snapshot.tradingInstrumentProfiles.map { it.id }.toSet()
+        require(snapshot.tradeRecords.all { it.accountProfileId == null || it.accountProfileId in accountProfileIds }) {
+            "Trade references a missing trading account profile"
+        }
+        require(snapshot.tradeRecords.all { it.instrumentProfileId == null || it.instrumentProfileId in instrumentProfileIds }) {
+            "Trade references a missing trading instrument profile"
+        }
         val tradeIds = snapshot.tradeRecords.map { it.id }.toSet()
         require(snapshot.mt5TradeIdentities.all { it.tradeId in tradeIds }) {
             "MT5 trade identity references a missing trade"

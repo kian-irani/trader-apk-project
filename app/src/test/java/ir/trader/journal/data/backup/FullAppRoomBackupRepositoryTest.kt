@@ -19,6 +19,8 @@ import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.TradeEditHistoryEntity
 import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.TradingPeriodGoalEntity
+import ir.trader.journal.data.local.TradingAccountProfileEntity
+import ir.trader.journal.data.local.TradingInstrumentProfileEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
@@ -36,7 +38,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class FullAppRoomBackupRepositoryTest {
     @Test
-    fun exportsAndAtomicallyRestoresAllTwentyPortableRoomTables() = runBlocking {
+    fun exportsAndAtomicallyRestoresAllTwentyTwoPortableRoomTables() = runBlocking {
         val database = newDatabase()
         try {
             seedAllTables(database)
@@ -63,6 +65,8 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals(1, snapshot.tradingPeriodGoals.size)
             assertEquals(1, snapshot.mt5TradeIdentities.size)
             assertEquals(1, snapshot.tradeEditHistory.size)
+            assertEquals(1, snapshot.tradingAccountProfiles.size)
+            assertEquals(1, snapshot.tradingInstrumentProfiles.size)
 
             database.plannerTaskDao().upsertTask(
                 PlannerTaskEntity("extra-task", "Extra", null, "general", null, null, null, 1, 0, true, 3L, 3L),
@@ -76,6 +80,10 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals(1, database.habitDao().observeAllLogs().first().size)
             assertEquals(1, database.tradeRecordDao().observeAll().first().size)
             val restoredTrade = database.tradeRecordDao().observeAll().first().single()
+            assertEquals(snapshot.tradingAccountProfiles.single(), database.tradingAccountProfileDao().observeAll(includeArchived = true).first().single())
+            assertEquals(snapshot.tradingInstrumentProfiles.single(), database.tradingInstrumentProfileDao().observeAll(includeArchived = true).first().single())
+            assertEquals("account-profile-1", restoredTrade.accountProfileId)
+            assertEquals("instrument-profile-1", restoredTrade.instrumentProfileId)
             assertEquals("Monta Primary", restoredTrade.accountAlias)
             assertEquals("USD", restoredTrade.profitCurrencyCode)
             assertEquals("123456", restoredTrade.mt5AccountTicket)
@@ -140,6 +148,26 @@ class FullAppRoomBackupRepositoryTest {
 
 
     @Test
+    fun missingTradeProfileReferenceIsRejectedBeforeAnyTableIsChanged() = runBlocking {
+        val database = newDatabase()
+        try {
+            seedAllTables(database)
+            val repository = FullAppRoomBackupRepository(database)
+            val valid = repository.exportSnapshot(exportedAtEpochMillis = 2_000L)
+            val invalid = valid.copy(
+                tradeRecords = listOf(valid.tradeRecords.single().copy(accountProfileId = "missing-account-profile")),
+            )
+
+            assertTrue(runCatching { repository.restoreSnapshot(invalid) }.isFailure)
+            assertEquals(listOf("trade-1"), database.tradeRecordDao().observeAll().first().map { it.id })
+            assertEquals(listOf("account-profile-1"), database.tradingAccountProfileDao().observeAll(true).first().map { it.id })
+            assertEquals(listOf("instrument-profile-1"), database.tradingInstrumentProfileDao().observeAll(true).first().map { it.id })
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
     fun databaseTransactionRollsBackAllTablesWhenAnInsertFailsAfterClearing() = runBlocking {
         val database = newDatabase()
         try {
@@ -164,6 +192,8 @@ class FullAppRoomBackupRepositoryTest {
             assertEquals(listOf("task-1"), database.plannerTaskDao().observeAll().first().map { it.id })
             assertEquals(listOf("habit-1"), database.habitDao().observeHabits(true).first().map { it.id })
             assertEquals(listOf("trade-1"), database.tradeRecordDao().observeAll().first().map { it.id })
+            assertEquals(listOf("account-profile-1"), database.tradingAccountProfileDao().observeAll(true).first().map { it.id })
+            assertEquals(listOf("instrument-profile-1"), database.tradingInstrumentProfileDao().observeAll(true).first().map { it.id })
             assertEquals(2, database.mt5NotificationInboxDao().observeRecent(500).first().size)
         } finally {
             database.close()
@@ -186,6 +216,12 @@ class FullAppRoomBackupRepositoryTest {
         database.habitDao().upsertLog(HabitLogEntity("habit-1", 20_000L, 500.0, null, 2L))
         database.tradeSetupDao().upsert(TradeSetupEntity("setup-1", "Breakout", null, "[]", false, 1L, 2L))
         database.tradingPeriodGoalDao().upsert(TradingPeriodGoalEntity("goal-weekly-r", "WEEKLY", "REALIZED_R", null, 5.0, 1L, 2L))
+        database.tradingAccountProfileDao().upsert(
+            TradingAccountProfileEntity("account-profile-1", "Main account", "USD", 10_000.0, 10_500.0, "EQUITY", 1.0, "USER_ENTERED", 2L, null, 1L, 2L),
+        )
+        database.tradingInstrumentProfileDao().upsert(
+            TradingInstrumentProfileEntity("instrument-profile-1", "XAUUSD", 100.0, 0.01, 1.0, "USD", 0.01, 100.0, 0.01, "USER_ENTERED", 2L, null, 1L, 2L),
+        )
         database.tradeRecordDao().upsert(
             TradeRecordEntity(
                 "trade-1", "XAUUSD", "BUY", 2_000.0, 1_990.0, 2_020.0, null, 0.1,
@@ -198,6 +234,8 @@ class FullAppRoomBackupRepositoryTest {
                 mistakeTagsJson = "[\"FOMO\"]",
                 planAdherence = true,
                 initialStopLoss = 1_990.0,
+                accountProfileId = "account-profile-1",
+                instrumentProfileId = "instrument-profile-1",
             ),
         )
         database.tradeEditHistoryDao().insert(

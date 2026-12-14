@@ -5,6 +5,8 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import ir.trader.journal.data.local.TradeRecordEntity
+import ir.trader.journal.data.local.TradingAccountProfileEntity
+import ir.trader.journal.data.local.TradingInstrumentProfileEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.repository.DataStoreReminderRepository
 import ir.trader.journal.data.repository.ReminderBackupSnapshot
@@ -37,7 +39,15 @@ class FullAppBackupRepositoryTest {
     @Test
     fun encryptedBackupPreviewsAndRestoresRoomAndReminderData() = runBlocking {
         withRepositories { database, reminders, repository ->
-            database.tradeRecordDao().upsert(sampleTrade())
+            val accountProfile = sampleAccountProfile()
+            val instrumentProfile = sampleInstrumentProfile()
+            val trade = sampleTrade().copy(
+                accountProfileId = accountProfile.id,
+                instrumentProfileId = instrumentProfile.id,
+            )
+            database.tradingAccountProfileDao().upsert(accountProfile)
+            database.tradingInstrumentProfileDao().upsert(instrumentProfile)
+            database.tradeRecordDao().upsert(trade)
             val reminder = sampleReminder()
             reminders.saveReminder(reminder)
             reminders.saveLog(ReminderLog(reminder.id, 20_000L, ReminderOutcome.DONE, 2L))
@@ -45,19 +55,29 @@ class FullAppBackupRepositoryTest {
             val encrypted = repository.createEncryptedBackup(PASSPHRASE)
             val preview = repository.previewEncryptedBackup(encrypted, PASSPHRASE)
             assertEquals(1, preview.roomTableCounts["trade_records"])
+            assertEquals(1, preview.roomTableCounts["trading_account_profiles"])
+            assertEquals(1, preview.roomTableCounts["trading_instrument_profiles"])
             assertEquals(1, preview.reminderCount)
             assertEquals(1, preview.reminderLogCount)
 
             database.tradeRecordDao().delete("trade-1")
+            database.tradingAccountProfileDao().clearAll()
+            database.tradingInstrumentProfileDao().clearAll()
             reminders.deleteReminder(reminder.id)
             assertTrue(database.tradeRecordDao().observeAll().first().isEmpty())
+            assertTrue(database.tradingAccountProfileDao().observeAll(true).first().isEmpty())
+            assertTrue(database.tradingInstrumentProfileDao().observeAll(true).first().isEmpty())
             assertTrue(reminders.observeReminders().first().isEmpty())
 
             val restored = repository.restoreEncryptedBackup(encrypted, PASSPHRASE)
             assertEquals(1, restored.restoredTableCounts["trade_records"])
+            assertEquals(1, restored.restoredTableCounts["trading_account_profiles"])
+            assertEquals(1, restored.restoredTableCounts["trading_instrument_profiles"])
             assertEquals(1, restored.restoredReminderCount)
             assertEquals(1, restored.restoredReminderLogCount)
-            assertEquals(listOf(sampleTrade()), database.tradeRecordDao().observeAll().first())
+            assertEquals(listOf(trade), database.tradeRecordDao().observeAll().first())
+            assertEquals(listOf(accountProfile), database.tradingAccountProfileDao().observeAll(true).first())
+            assertEquals(listOf(instrumentProfile), database.tradingInstrumentProfileDao().observeAll(true).first())
             assertEquals(listOf(reminder), reminders.observeReminders().first())
             assertEquals(1, reminders.observeLogs().first().size)
         }
@@ -232,14 +252,25 @@ class FullAppBackupRepositoryTest {
     @Test
     fun corruptTruncatedWrongPasswordAndFutureVersionBackupsCannotMutateLocalStores() = runBlocking {
         withRepositories { database, reminders, repository ->
-            val currentTrade = sampleTrade().copy(id = "live-trade", symbol = "EURUSD")
+            val currentAccount = sampleAccountProfile().copy(id = "live-account-profile")
+            val currentInstrument = sampleInstrumentProfile().copy(id = "live-instrument-profile")
+            val currentTrade = sampleTrade().copy(
+                id = "live-trade",
+                symbol = "EURUSD",
+                accountProfileId = currentAccount.id,
+                instrumentProfileId = currentInstrument.id,
+            )
             val currentReminder = sampleReminder().copy(id = "live-reminder", title = "Current")
             val currentLog = ReminderLog(currentReminder.id, 20_001L, ReminderOutcome.SKIPPED, 3L)
+            database.tradingAccountProfileDao().upsert(currentAccount)
+            database.tradingInstrumentProfileDao().upsert(currentInstrument)
             database.tradeRecordDao().upsert(currentTrade)
             reminders.saveReminder(currentReminder)
             reminders.saveLog(currentLog)
 
             val beforeTrades = database.tradeRecordDao().observeAll().first()
+            val beforeAccounts = database.tradingAccountProfileDao().observeAll(true).first()
+            val beforeInstruments = database.tradingInstrumentProfileDao().observeAll(true).first()
             val beforeReminders = reminders.observeReminders().first()
             val beforeLogs = reminders.observeLogs().first()
             val validEncrypted = repository.createEncryptedBackup(PASSPHRASE)
@@ -254,7 +285,7 @@ class FullAppBackupRepositoryTest {
                 reminders = reminders.exportBackupSnapshot(),
             )
             val futureJson = FullAppBackupCodec.encode(currentPayload)
-                .replace("\"schemaVersion\":11", "\"schemaVersion\":99")
+                .replace("\"schemaVersion\":12", "\"schemaVersion\":99")
             val futureVersion = BackupEncryption.encrypt(futureJson, PASSPHRASE)
 
             assertTrue(runCatching {
@@ -266,6 +297,8 @@ class FullAppBackupRepositoryTest {
             assertTrue(runCatching { repository.restoreEncryptedBackup(futureVersion, PASSPHRASE) }.isFailure)
 
             assertEquals(beforeTrades, database.tradeRecordDao().observeAll().first())
+            assertEquals(beforeAccounts, database.tradingAccountProfileDao().observeAll(true).first())
+            assertEquals(beforeInstruments, database.tradingInstrumentProfileDao().observeAll(true).first())
             assertEquals(beforeReminders, reminders.observeReminders().first())
             assertEquals(beforeLogs, reminders.observeLogs().first())
         }
@@ -288,7 +321,7 @@ class FullAppBackupRepositoryTest {
                 reminders = reminders.exportBackupSnapshot(),
             )
             val legacyJson = FullAppBackupCodec.encode(sourcePayload)
-                .replace("\"schemaVersion\":7", "\"schemaVersion\":4")
+                .replace("\"schemaVersion\":12", "\"schemaVersion\":4")
                 .replace(",\"plannerTemplates\":[]", "")
                 .replace(",\"generatedContentFingerprint\":\"legacy-fingerprint\"", "")
                 .replace(",\"snoozedUntilEpochMillis\":42000", "")
@@ -448,6 +481,38 @@ class FullAppBackupRepositoryTest {
             directory.deleteRecursively()
         }
     }
+
+    private fun sampleAccountProfile() = TradingAccountProfileEntity(
+        id = "account-profile-1",
+        name = "Main account",
+        currencyCode = "USD",
+        balance = 10_000.0,
+        equity = 10_500.0,
+        riskBasis = "EQUITY",
+        riskPercent = 1.0,
+        provenance = "USER_ENTERED",
+        confirmedAtEpochMillis = 2L,
+        archivedAtEpochMillis = null,
+        createdAtEpochMillis = 1L,
+        updatedAtEpochMillis = 2L,
+    )
+
+    private fun sampleInstrumentProfile() = TradingInstrumentProfileEntity(
+        id = "instrument-profile-1",
+        symbol = "XAUUSD",
+        contractSize = 100.0,
+        tickSize = 0.01,
+        tickValuePerLot = 1.0,
+        tickValueCurrencyCode = "USD",
+        minimumVolume = 0.01,
+        maximumVolume = 100.0,
+        volumeStep = 0.01,
+        provenance = "USER_ENTERED",
+        confirmedAtEpochMillis = 2L,
+        archivedAtEpochMillis = null,
+        createdAtEpochMillis = 1L,
+        updatedAtEpochMillis = 2L,
+    )
 
     private fun sampleTrade() = TradeRecordEntity(
         id = "trade-1",
