@@ -25,7 +25,7 @@ Ruleset: live "Allow" (28878097) is disabled with no rules; branch-protection re
 
 ## Open work
 - Assumed: C2 branches are re-derived only as PLAN slices on main; no wholesale merge, no handwritten Room snapshot, and no old migration/version copy.
-- Branch review: 30/66 بررسی شد؛ C1=7، C2=3، C4=20؛ 36 شاخه مانده و هیچ refی دستی حذف نشده است.
+- Branch review: 40/66 بررسی شد؛ C1=11، C2=6، C4=23؛ 26 شاخه مانده و هیچ refی دستی حذف نشده است.
 - Candidate #434: draft باز؛ ارزش metadata/sizing باید با Room v14 و backup v11 دوباره استخراج شود.
 - Trade Edit Slice C و سپس RESCUE-6 طبق ترتیب PLAN.
 
@@ -34,4 +34,4 @@ Ruleset: live "Allow" (28878097) is disabled with no rules; branch-protection re
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
-1. Branch review batch 4/7: بررسی شاخه‌های 31–40 با baseline ثابت و ثبت تصمیم C0–C4 و evidence.
+1. Branch review batch 5/7: بررسی شاخه‌های 41–50 با baseline ثابت و ثبت تصمیم C0–C4 و evidence.

@@ -90,12 +90,12 @@
 
 | فاز | وضعیت | قابلیت‌ها / محدودیت |
 |---|---|---|
-| WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Partial | AGENTS، Operating Manual، contribution guides، bilingual README، build/roadmap، settings/profile و گزارش فاز با مدل direct-main هم‌راستا شده‌اند؛ ممیزی شاخه‌ها، تعیین تکلیف candidate و پاک‌سازی manifest باز است |
+| WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Partial | AGENTS، Operating Manual، contribution guides، bilingual README، build/roadmap، settings/profile و گزارش فاز با مدل direct-main هم‌راستا شده‌اند؛ ممیزی شاخه‌ها 40/66 با C0–C4 انجام شده، شش نامزد PLAN/test برای re-derive روی main مانده و manifest تا اتمام بررسی باز است |
 | K — Quality closure | Partial | schema/docs-sync، گزارش‌های دقیق و backup resilience پیاده شده‌اند؛ K6 تقویم Jalali و ارقام فارسی در Native ادغام شده؛ K2 فقط Heavy release suite و K5 مالک‌محور است |
 | L — Professional journal | Partial | L1/L2 داده‌ها در Room schema جاری v14 / full-app backup codec v11 حفظ می‌شوند؛ L3 statistics v2 و L4/L6 saved filters، جست‌وجوی فارسی محلی، فیلتر ترکیبی و CSV/Markdown با SAF ادغام شده‌اند؛ soft-delete checklist حفظ می‌شود؛ screenshot evidence هنوز open است |
 | M — Risk / Prop-firm | Partial | M1/M2 قوانین محلیِ user-defined و پروفایل دستیِ مبتنی بر موجودی اولیه در main هستند؛ sizing تا metadata کامل و چندحسابی محلی باز است |
 | N — Life-trading insights | Planned | correlation شفاف، readiness score و weekly review؛ Health Connect اضافی Needs-Owner |
-| O — Daily UX/security | Partial | O1 `AppLockPolicy` و PIN hash محافظت‌شدهٔ محلی در main هستند؛ BiometricPrompt/lifecycle/recovery و Device QA بازند؛ O4 به‌علت ناسازگاری dependency baseline Blocked؛ O2/O6/O7 Ready و هنوز پیاده‌سازی‌نشده‌اند |
+| O — Daily UX/security | Partial | O1 `AppLockPolicy` و PIN hash محافظت‌شدهٔ محلی در main هستند؛ BiometricPrompt/lifecycle/recovery و Device QA بازند؛ O4 با NavigationBar/NavigationRail پایدار و بدون ارتقای toolchain قابل‌پیاده‌سازی است؛ O2/O6/O7 همچنان open هستند |
 | Q — Connected foundation | Post-release; owner approval required | دو flavor و opt-in network؛ offline flavor بدون INTERNET و network library |
 | R — OpenRouter AI | Post-release; owner approval required | BYO key، payload preview/redaction، draft-only journal/planning و safety evals |
 | S — Sync/data services | Post-release; owner approval required | E2E sync، cloud backup، calendar sync و read-only market/news |
