@@ -61,18 +61,7 @@
 - **پذیرش CI:** semantics tests سبز. **پذیرش فیزیکی:** TalkBack، font scale و دسترسی‌پذیری در Galaxy A53 باید توسط مالک تست شود.
 
 
-## 5. UI-REFACTOR — شکستن فایل‌های بزرگ بدون تغییر رفتار
-**وضعیت: Complete — Wellness، Life و AppNavigation به فایل‌های featureمحور زیر ۴۰۰ خط تقسیم شدند؛ تست route و localization guard توسعه یافت و Android Debug + Room schema روی exact head سبز شد.**
-
-- [x] WellnessScreens.kt به screen entry مستقل، WorkoutSection.kt، HydrationNutritionSections.kt و FocusSection.kt تقسیم شد؛ هر فایل کمتر از 400 خط؛ state/callback/lifecycle حفظ شد و Fast Gate روی exact head سبز شد.
-- [x] LifeScreens.kt به SleepSection.kt، HabitSection.kt و ReminderSection.kt تقسیم شد؛ هر فایل کمتر از 400 خط؛ Health Connect lifecycle و state/callback حفظ شد؛ تست‌های قبلی، localization guard توسعه‌یافته و Android Debug + Room schema روی exact head سبز شدند.
-- [x] AppNavigation.kt به AppNavigation root، AppNavigationState، AppNavigationGraph و چهار route registrar (Onboarding، Daily، Personal/Trading، Reports/Planner) تقسیم شد؛ مشاهدهٔ repository، lifecycle effects، selectedDate و module gating در root ماند.
-- [x] private state و callbackها از مرز feature عبور نکردند؛ AppNavigationState فقط snapshot تایپ‌شده و callback تاریخ انتخابی را عبور می‌دهد؛ state hoisting و lifecycle حفظ شد.
-- [x] نام route، deep-link، module gating، save/restore، back stack و scroll state بدون تغییر باقی ماند.
-- [x] تست‌های قبلی + round-trip تمام routeهای AppDestination + localization guard همهٔ فایل‌های استخراج‌شده + Fast Gate اجرا و روی exact head سبز شدند؛ هر feature در PR مستقل ادغام شد.
-- **پذیرش:** هیچ فایل UI بالای 400 خط باقی نماند مگر دلیل مستند؛ رفتار و screenshot baseline تغییر ناخواسته نکند.
-
-## 6. UI-TODAY-TRADING — بازطراحی داشبورد و تجربه ژورنال
+## 5. UI-TODAY-TRADING — بازطراحی داشبورد و تجربه ژورنال
 **وضعیت: In Progress — هستهٔ Today و Trading پیاده‌سازی شده؛ گیت exact-head و ریزآزمون‌های responsive/accessibility باقی است.**
 
 - [x] Today: progress فقط از PlannerDaySummary (completed/total/progressPercent) نمایش داده شود و در no-data/loading/error مخفی بماند؛ next action و SessionClock از داده/زمان واقعی باقی بمانند.
@@ -86,7 +75,7 @@
 - [ ] Trading: responsive compact/expanded، dark/light، TalkBack و font scale؛ حالت‌های loading/error/empty/no results و فیلترها در اندازه‌های مختلف کامل شوند.
 - [ ] برای هر صفحه: تست fa/en، light/dark، font scale و Compact/Expanded؛ هیچ تست یا golden پیش از بررسی شاهد ضعیف/حذف نشود.
 - **پذیرش:** Today و Trading در موبایل و tablet قابل استفاده و یکپارچه؛ اعداد و stateها با domain/repository برابر باشند.
-## 7. UI-SCREENSHOTS — موجودی تصاویر و شواهد تصویری
+## 6. UI-SCREENSHOTS — موجودی تصاویر و شواهد تصویری
 **وضعیت: Partial / Blocked — ممیزی و پاک‌سازی provenance انجام شد؛ capture جدید تا تکمیل responsive/accessibility در بخش 6 متوقف است.**
 
 - [x] تمام ارجاعات تصویری README انگلیسی/فارسی، showcase validator، screenshot-record و artwork-export workflow بررسی شدند؛ READMEها فقط به چهار SVG preview وصل‌اند و workflowها به PNGهای Legacy WebView وابسته نیستند.
@@ -96,7 +85,7 @@
 - [ ] پس از تکمیل responsive، font scale و accessibility بخش 6، captureهای تازه با fixture مصنوعی برای Today، Trading، MT5 Review، Planner، Reports و Settings تولید کن.
 - [ ] برای هر capture، source SHA، workflow run/artifact ID، test name، API/device profile، locale، theme، font scale و روش capture را ثبت و reproducibility را با اجرای مجدد تأیید کن.
 - **پذیرش:** README یا showcase هیچ mockup/legacy image را به‌عنوان screenshot واقعی عرضه نکند؛ شواهد Native قابل‌بازتولید و بدون دادهٔ شخصی باشند.
-## 8. TRADE-EDIT-B2/C — تکمیل چرخه ویرایش معامله
+## 7. TRADE-EDIT-B2/C — تکمیل چرخه ویرایش معامله
 **وضعیت: In Progress — B2 repository، revision history و manual mark به‌صورت transaction-safe پیاده‌سازی شده؛ Slice C UI باقی است.**
 
 - [x] Repository edit در یک Room transaction: revision پیوسته، append-only history، timestamp معتبر و rollback اتمیک.
@@ -106,7 +95,7 @@
 - [ ] Slice C Compose fa/en: edit معامله بسته، reason اختیاری/قابل‌فهم، تاریخچهٔ تغییرات، R بر پایه initial SL؛ صفحه باز: set/replace/clear manual mark و floating R با timestamp.
 - [x] تست هم‌زمانی revision، rollback، delete cascade، close/Undo، backup/restore، bad history و mapping قدیمی/جدید.
 - **پذیرش:** تمام محاسبات قابل ردیابی به داده ثبت‌شده؛ هیچ P/L یا order در MT5 به‌صورت خودکار تغییر نکند.
-## 9. MT5-LIFECYCLE — تکمیل فنی و پذیرش اعلان MT5
+## 8. MT5-LIFECYCLE — تکمیل فنی و پذیرش اعلان MT5
 **وضعیت: Partial؛ parser/inbox/matching/audit پیاده شده، lifecycle فیزیکی باز است.**
 
 - [ ] regression برای broker formats، locale numbers، account+ticket exact match، partial/full close، duplicate، ambiguity و unsupported payload.
@@ -117,7 +106,7 @@
 - [ ] روی Galaxy A53: grant/revoke/regrant، restart/force-stop، reboot، MetaTrader source packages، format اعلان واقعی و battery/background restriction تست شود.
 - **پذیرش CI:** parser/repository/Room/Undo tests. **پذیرش فیزیکی:** owner-only، گزارش نتیجه و نسخه سیستم ثبت شود.
 
-## 10. M3-M4 — metadata و چندحسابی محلی
+## 9. M3-M4 — metadata و چندحسابی محلی
 **وضعیت: Ready؛ PR قدیمی بر پایهٔ schema قبلی است و نباید مستقیم merge شود.**
 
 - [ ] account/instrument metadata فقط user-entered و nullable؛ provenance و زمان تأیید ثبت شود؛ هیچ broker API/credential.
@@ -126,7 +115,7 @@
 - [ ] چندحسابی/currency isolation در repository، reporting و backup؛ بدون cross-currency conversion.
 - [ ] PR تازه از main جاری و Room v14 ساخته شود؛ schema migration فقط با افزایش version، KSP snapshot و restore tests.
 
-## 11. N1-N3 — تحلیل توصیفی و مرور هفتگی آفلاین
+## 10. N1-N3 — تحلیل توصیفی و مرور هفتگی آفلاین
 **وضعیت: Ready.**
 
 - [ ] correlation فقط توصیفی بین sleep/habit/focus/hydration و trade outcomes؛ minimum sample و missing-data policy.
@@ -135,7 +124,7 @@
 - [ ] weekly review محلی و editable؛ timezone، بازه، دادهٔ ناقص و sample size روشن؛ نتیجهٔ خالی به صفر جعلی تبدیل نشود.
 - [ ] unit/aggregation/locale/DST tests و backup compatibility در صورت نیاز.
 
-## 12. O1 — قفل محلی اپ
+## 11. O1 — قفل محلی اپ
 **وضعیت: In Progress.**
 
 - [ ] PIN فقط به‌صورت digest امن Keystore-peppered ذخیره؛ PIN خام و biometric data هرگز persist نشوند.
@@ -143,7 +132,7 @@
 - [ ] timeout، backoff/lockout، clock rollback، biometric unavailable/enrollment changed و recovery tests.
 - [ ] Permission Center/rationale و راه بازیابی بدون حذف داده و بدون قفل دائمی.
 
-## 13. O6 — پشتیبان‌گیری زمان‌بندی‌شده
+## 12. O6 — پشتیبان‌گیری زمان‌بندی‌شده
 **وضعیت: Ready.**
 
 - [ ] WorkManager محلی؛ بدون foreground service یا network permission.
@@ -151,7 +140,7 @@
 - [ ] آخرین backup status و اخطار سن پشتیبان صادقانه؛ هرگز ادعای backup موفق بدون فایل معتبر.
 - [ ] retry، process death، reboot، storage full، SAF revoke و restore tests؛ فیزیکی روی دستگاه.
 
-## 14. O2 — Widget، quick capture و Tile
+## 13. O2 — Widget، quick capture و Tile
 **وضعیت: Ready.**
 
 - [ ] Today/Next task snapshot با empty/stale state و update پس از تغییر داده.
@@ -159,13 +148,13 @@
 - [ ] Quick Settings Tile فقط navigation یا capture امن؛ disabled-module behavior.
 - [ ] process death، update، privacy و lifecycle tests.
 
-## 15. O7 — یادآور زمینه‌ای
+## 14. O7 — یادآور زمینه‌ای
 **وضعیت: Ready.**
 
 - [ ] ruleهای opt-in فقط با دادهٔ محلی و rate limit؛ quiet hours، dedupe، timezone، channel و snooze.
 - [ ] revoke/disable و timezone-change tests؛ reminder هرگز completion را ثبت نکند.
 
-## 16. RC — نسخهٔ انتشار
+## 15. RC — نسخهٔ انتشار
 **وضعیت: Blocked تا اتمام گروه‌های MT5 و UI/UX و QA مالک.**
 
 - [ ] همه گروه‌های UI-I18N، O4، UI-MOTION، UI-A11Y، UI-REFACTOR، UI-TODAY-TRADING و UI-SCREENSHOTS تکمیل و ادغام شوند.
