@@ -279,7 +279,10 @@ class TradeEditRepositoryTest {
     fun tradeEntityMappingRetainsInitialStopAndManualMarkFields() = runBlocking {
         val database = newDatabase()
         try {
-            val trade = openTrade().toDomainTrade()
+            val trade = openTrade().copy(
+                accountProfileId = "account-profile-1",
+                instrumentProfileId = "instrument-profile-1",
+            ).toDomainTrade()
             val repository = RoomTradeRepository(database)
 
             repository.saveTrade(trade)
@@ -308,8 +311,6 @@ class TradeEditRepositoryTest {
         accountAlias = "Primary",
         profitCurrencyCode = "USD",
         mt5AccountTicket = "123456",
-        accountProfileId = "account-profile-1",
-        instrumentProfileId = "instrument-profile-1",
         initialStopLoss = 1_990.0,
     )
 
