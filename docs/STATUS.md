@@ -5,7 +5,7 @@ Room artifact: snapshots 1..14 are committed; the main-only KSP recorder writes 
 CI: Android Debug + Room schema, Workflow lint and Safe topic branch cleanup are green on current main.
 
 ## Milestone states
-| شناسه | وضعیت | خروجی باقی‌مانده |
+| شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
 | TRADE-EDIT A/B1 | Implemented | Room v14، migration، revision history و backup v11؛ snapshot v14 ثبت شده است. |
 | TRADE-EDIT B2/C | Partial | B2 persistence یکپارچه است؛ Slice C هنوز به تست مستقل Dialog/Host و wiring نیاز دارد. |
