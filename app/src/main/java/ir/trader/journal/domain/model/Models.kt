@@ -22,6 +22,7 @@ data class AppSettings(
     val tradingWindows: List<PlannerTimeWindow> = emptyList(),
     val selectedPlannerTemplateId: String = "builtin:trading-day",
     val tradingGoalAlertSoundUri: String? = null,
+    val reduceMotion: Boolean = false,
 ) {
     init {
         require(displayName.length <= 60)
