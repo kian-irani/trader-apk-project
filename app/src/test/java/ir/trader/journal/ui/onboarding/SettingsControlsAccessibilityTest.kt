@@ -1,11 +1,14 @@
 package ir.trader.journal.ui.onboarding
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
@@ -47,6 +50,27 @@ class SettingsControlsAccessibilityTest {
         switch.assertIsOn()
         switch.performClick()
         switch.assertIsOff()
+    }
+
+    @Test
+    fun switchRemainsVisibleAndAccessibleAtLargeFontScale() {
+        composeRule.setContent {
+            TraderJournalTheme(localeTag = "en-US") {
+                CompositionLocalProvider(LocalDensity provides Density(density = 1f, fontScale = 1.8f)) {
+                    SettingSwitch(
+                        label = "Reduce motion",
+                        checked = false,
+                        switchTag = "a11y_large_font_switch",
+                        onCheckedChange = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithTag("a11y_large_font_switch")
+            .assertIsDisplayed()
+            .assertContentDescriptionEquals("Reduce motion")
+            .assertIsOff()
     }
 
     @Test
