@@ -20,6 +20,12 @@ import ir.trader.journal.data.local.TradeEditHistoryEntity
 import ir.trader.journal.data.repository.TradeAttachmentStorage
 import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.TradingPeriodGoalEntity
+import ir.trader.journal.data.local.TradingAccountProfileEntity
+import ir.trader.journal.data.local.TradingInstrumentProfileEntity
+import ir.trader.journal.domain.model.AccountRiskBasis
+import ir.trader.journal.domain.model.TradingAccountProfile
+import ir.trader.journal.domain.model.TradingInstrumentProfile
+import ir.trader.journal.domain.model.TradingProfileValidator
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
@@ -28,7 +34,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 /**
- * Complete in-memory logical snapshot of the 20 portable Room tables.
+ * Complete in-memory logical snapshot of the portable Room tables.
  * Trade photo metadata and files are device-local and deliberately excluded from this snapshot.
  */
 data class FullAppRoomSnapshot(
@@ -53,6 +59,8 @@ data class FullAppRoomSnapshot(
     val tradingPeriodGoals: List<TradingPeriodGoalEntity> = emptyList(),
     val mt5TradeIdentities: List<Mt5TradeIdentityEntity> = emptyList(),
     val tradeEditHistory: List<TradeEditHistoryEntity> = emptyList(),
+    val tradingAccountProfiles: List<TradingAccountProfileEntity> = emptyList(),
+    val tradingInstrumentProfiles: List<TradingInstrumentProfileEntity> = emptyList(),
 )
 
 class FullAppRoomBackupRepository(
@@ -86,6 +94,8 @@ class FullAppRoomBackupRepository(
                 tradingPeriodGoals = database.tradingPeriodGoalDao().observeAll().first(),
                 mt5TradeIdentities = database.mt5TradeIdentityDao().getAll(),
                 tradeEditHistory = database.tradeEditHistoryDao().getAll(),
+                tradingAccountProfiles = database.tradingAccountProfileDao().observeAll(includeArchived = true).first(),
+                tradingInstrumentProfiles = database.tradingInstrumentProfileDao().observeAll(includeArchived = true).first(),
             ).also(::validateSnapshot)
         }
 
@@ -105,6 +115,8 @@ class FullAppRoomBackupRepository(
             val templates = database.plannerTemplateDao()
             val tradeSetups = database.tradeSetupDao()
             val tradingGoals = database.tradingPeriodGoalDao()
+            val accountProfiles = database.tradingAccountProfileDao()
+            val instrumentProfiles = database.tradingInstrumentProfileDao()
 
             // Delete children before parents to preserve foreign-key constraints.
             inbox.clearAll()
@@ -113,6 +125,8 @@ class FullAppRoomBackupRepository(
             tradingGoals.clearAll()
             mt5Identities.clearAll()
             tradeEditHistory.clearAll()
+            accountProfiles.clearAll()
+            instrumentProfiles.clearAll()
             database.financeTransactionDao().clearAll()
             database.calendarEventDao().clearAll()
             database.focusSessionDao().clearAll()
@@ -134,6 +148,8 @@ class FullAppRoomBackupRepository(
             snapshot.sleepRecords.forEach { database.sleepRecordDao().upsert(it) }
             snapshot.habits.forEach { habits.upsertHabit(it) }
             snapshot.habitLogs.forEach { habits.upsertLog(it) }
+            snapshot.tradingAccountProfiles.forEach { accountProfiles.upsert(it) }
+            snapshot.tradingInstrumentProfiles.forEach { instrumentProfiles.upsert(it) }
             snapshot.tradeRecords.forEach { database.tradeRecordDao().upsert(it) }
             if (snapshot.tradeEditHistory.isNotEmpty()) tradeEditHistory.insertAll(snapshot.tradeEditHistory)
             mt5Identities.insertAll(snapshot.mt5TradeIdentities)
@@ -176,6 +192,56 @@ class FullAppRoomBackupRepository(
         unique("habits", snapshot.habits.map { it.id })
         unique("trade records", snapshot.tradeRecords.map { it.id })
         unique("trade edit history", snapshot.tradeEditHistory.map { it.id })
+        unique("trading account profiles", snapshot.tradingAccountProfiles.map { it.id })
+        unique("trading instrument profiles", snapshot.tradingInstrumentProfiles.map { it.id })
+        val accountProfileRows = snapshot.tradingAccountProfiles.associateBy { it.id }
+        val instrumentProfileRows = snapshot.tradingInstrumentProfiles.associateBy { it.id }
+        val accountProfiles = snapshot.tradingAccountProfiles.map { row ->
+            TradingAccountProfile(
+                id = row.id,
+                name = row.name,
+                currencyCode = row.currencyCode,
+                balance = row.balance,
+                equity = row.equity,
+                riskBasis = row.riskBasis?.let(AccountRiskBasis::valueOf),
+                riskPercent = row.riskPercent,
+                confirmedAtEpochMillis = row.confirmedAtEpochMillis,
+                archivedAtEpochMillis = row.archivedAtEpochMillis,
+                createdAtEpochMillis = row.createdAtEpochMillis,
+                updatedAtEpochMillis = row.updatedAtEpochMillis,
+            )
+        }
+        val instrumentProfiles = snapshot.tradingInstrumentProfiles.map { row ->
+            TradingInstrumentProfile(
+                id = row.id,
+                symbol = row.symbol,
+                contractSize = row.contractSize,
+                tickSize = row.tickSize,
+                tickValuePerLot = row.tickValuePerLot,
+                tickValueCurrencyCode = row.tickValueCurrencyCode,
+                minimumVolume = row.minimumVolume,
+                maximumVolume = row.maximumVolume,
+                volumeStep = row.volumeStep,
+                confirmedAtEpochMillis = row.confirmedAtEpochMillis,
+                archivedAtEpochMillis = row.archivedAtEpochMillis,
+                createdAtEpochMillis = row.createdAtEpochMillis,
+                updatedAtEpochMillis = row.updatedAtEpochMillis,
+            )
+        }
+        require(accountProfiles.filter { it.isConfirmed }.all { profile ->
+            TradingProfileValidator.account(profile.copy(archivedAtEpochMillis = null)) == null
+        }) { "Confirmed account profile in backup is incomplete" }
+        require(instrumentProfiles.filter { it.isConfirmed }.all { profile ->
+            TradingProfileValidator.instrument(profile.copy(archivedAtEpochMillis = null)) == null
+        }) { "Confirmed instrument profile in backup is incomplete" }
+        require(snapshot.tradeRecords.all { trade ->
+            val account = trade.accountProfileId?.let(accountProfileRows::get)
+            val instrument = trade.instrumentProfileId?.let(instrumentProfileRows::get)
+            (trade.accountProfileId == null || account != null) &&
+                (trade.instrumentProfileId == null || instrument != null) &&
+                (account == null || trade.profitCurrencyCode == null || trade.profitCurrencyCode == account.currencyCode) &&
+                (instrument == null || instrument.symbol == trade.symbol)
+        }) { "Trade references a missing or incompatible local profile" }
         val tradesWithHistory = snapshot.tradeRecords.map { it.id }.toSet()
         require(snapshot.tradeEditHistory.all { it.tradeId in tradesWithHistory }) {
             "Trade edit history references a missing trade"
