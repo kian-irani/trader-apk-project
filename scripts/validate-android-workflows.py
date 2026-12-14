@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Enforce the repository's fast-PR / heavy-release Android CI policy."""
+"""Enforce the repository's main-push / heavy-release Android CI policy."""
 from __future__ import annotations
 import re
 import sys
@@ -35,7 +35,7 @@ def main() -> None:
                   "NotificationListenerAccessTest.kt", "excludeTestsMatching"),
             "Gradle fast-test split")
     fast = read(".github/workflows/ci.yml")
-    require(fast, ("pull_request:", "cancel-in-progress: true",
+    require(fast, ("pull_request:", "cancel-in-progress: ${{ github.event_name == 'pull_request' }}",
         "name: Android Debug + Room schema", "python3 scripts/validate-room-schemas.py",
         "python3 scripts/validate-native-safety.py", "python3 scripts/validate-native-runtime.py",
         "python3 scripts/validate-native-quality.py", "python3 scripts/test-docs-sync-policy.py",
@@ -86,7 +86,7 @@ def main() -> None:
     if (ROOT / ".github/workflows/web-validation.yml").exists():
         fail("the retired Web/PWA sync workflow must not remain active")
     legacy = read(".github/workflows/legacy-archive-validation.yml")
-    require(legacy, ("pull_request:", "paths:", "'docs/archive/legacy-web/**'",
+    require(legacy, ("pull_request:", "cancel-in-progress: ${{ github.event_name == 'pull_request' }}", "paths:", "'docs/archive/legacy-web/**'",
         "bash docs/archive/legacy-web/scripts/check-legacy-js-syntax.sh",
         "bash docs/archive/legacy-web/scripts/test-legacy-js.sh"),
         "Legacy archive regression path filter")

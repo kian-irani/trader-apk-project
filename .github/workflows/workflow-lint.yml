@@ -15,6 +15,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/**'
+      - 'scripts/validate-android-workflows.py'
   workflow_dispatch:
 permissions:
   contents: read
