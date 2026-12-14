@@ -114,7 +114,7 @@
 - [ ] position sizing تا تکمیل balance/equity، tick/contract size، tick value، lot step/min/max و currency معتبر disabled.
 - [ ] محاسبه فقط با metadata کامل و synthetic fixtures؛ rounding، currency unavailable و invalid contract tests.
 - [ ] چندحسابی/currency isolation در repository، reporting و backup؛ بدون cross-currency conversion.
-- [ ] PR تازه از main جاری و Room v14 ساخته شود؛ schema migration فقط با افزایش version، KSP snapshot و restore tests.
+- [ ] PR از main جاری بر پایه Room v14 شروع شده و به v15 می‌رود؛ migration افزایشی، KSP snapshot و restore tests الزامی‌اند.
 
 ## 10. N1-N3 — تحلیل توصیفی و مرور هفتگی آفلاین
 **وضعیت: Ready.**
