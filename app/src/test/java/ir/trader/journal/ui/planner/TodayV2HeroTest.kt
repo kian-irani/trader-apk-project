@@ -6,6 +6,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import ir.trader.journal.domain.model.DailyTaskState
+import ir.trader.journal.domain.model.DailyTaskStatus
 import ir.trader.journal.domain.model.PlannerTask
 import ir.trader.journal.ui.components.TraderStateTags
 import ir.trader.journal.ui.theme.TraderJournalTheme
@@ -106,6 +108,44 @@ class TodayV2HeroTest {
         composeRule.onNodeWithTag(TraderStateTags.RETRY).performClick()
         composeRule.runOnIdle { assertEquals(1, retryCount) }
         assertEquals(0, composeRule.onAllNodesWithTag("today_hero").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun todayDashboardLocalizesProgressAndTimelineForEnglish() {
+        val laterTask = PlannerTask(
+            id = "today-later",
+            title = "Workout",
+            scheduledDateEpochDay = date.toEpochDay(),
+            startMinuteOfDay = 720,
+            priority = 1,
+            createdAtEpochMillis = 1L,
+            updatedAtEpochMillis = 1L,
+        )
+        composeRule.setContent {
+            TraderJournalTheme(themeMode = "dark", localeTag = "en-US") {
+                TodayScreen(
+                    tasks = listOf(nextTask(), laterTask),
+                    statuses = listOf(
+                        DailyTaskStatus(nextTask().id, date.toEpochDay(), DailyTaskState.DONE),
+                        DailyTaskStatus(laterTask.id, date.toEpochDay(), DailyTaskState.STARTED),
+                    ),
+                    date = date,
+                    localeTag = "en-US",
+                    currentMinuteOfDay = 540,
+                    sessionNow = now,
+                    onOpenPlanner = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Today").assertIsDisplayed()
+        composeRule.onNodeWithText("Today's progress").assertIsDisplayed()
+        composeRule.onNodeWithText("1 of 2 activities completed").assertIsDisplayed()
+        composeRule.onNodeWithTag("today_progress").assertIsDisplayed()
+        composeRule.onNodeWithText("Now").assertIsDisplayed()
+        composeRule.onNodeWithText("Completed").assertIsDisplayed()
+        composeRule.onNodeWithText("Started").assertIsDisplayed()
+        composeRule.onNodeWithText("Sleep and habits").assertIsDisplayed()
     }
 
     @Test

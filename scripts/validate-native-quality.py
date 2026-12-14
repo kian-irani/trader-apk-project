@@ -155,6 +155,8 @@ def main() -> None:
             "life/SleepSection.kt",
             "life/HabitSection.kt",
             "life/ReminderSection.kt",
+            "planner/TodayScreens.kt",
+            "dashboard/DailyTimeline.kt",
         ],
         [sys.executable, str(ROOT / "scripts/test_ui_localization.py")],
     ]
