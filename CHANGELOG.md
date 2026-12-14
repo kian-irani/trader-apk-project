@@ -1,5 +1,5 @@
 ## Unreleased
-- Start M3-M4 with validated user-entered account/instrument profile models and a fail-closed offline sizing calculator; no Room, backup or UI delivery is claimed until its tests pass.
+- Deliver M3-M4 user-entered account/instrument profile models, Room 14→15 migration, backup codec v12 with v1–v11 compatibility, profile linkage, and a fail-closed offline sizing calculator; full UI/CI acceptance remains tied to the exact PR head.
  — Native navigation, localization, motion, accessibility and screenshot provenance
 
 - Reconcile architecture/build guidance, roadmap, feature inventory, bilingual summaries and showcase-validator expectations with the current Room v14 / backup codec v11 Native baseline; record the blocked Trade Edit Compose dialog-host regression without claiming the UI slice merged.
