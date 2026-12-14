@@ -73,18 +73,19 @@
 - **پذیرش:** هیچ فایل UI بالای 400 خط باقی نماند مگر دلیل مستند؛ رفتار و screenshot baseline تغییر ناخواسته نکند.
 
 ## 6. UI-TODAY-TRADING — بازطراحی داشبورد و تجربه ژورنال
-**وضعیت: In Progress — Today در حال بازطراحی hierarchy، progress واقعی، کارت‌های ماژول و localization جفت‌شده است؛ Trading بعد از PR مستقل Today انجام می‌شود.**
+**وضعیت: In Progress — هستهٔ Today و Trading پیاده‌سازی شده؛ گیت exact-head و ریزآزمون‌های responsive/accessibility باقی است.**
 
-- [x] Today: progress فقط از PlannerDaySummary (completed/total) نمایش داده شود و در no-data/loading/error مخفی بماند؛ next action و SessionClock از داده/زمان واقعی باقی بمانند.
+- [x] Today: progress فقط از PlannerDaySummary (completed/total/progressPercent) نمایش داده شود و در no-data/loading/error مخفی بماند؛ next action و SessionClock از داده/زمان واقعی باقی بمانند.
 - [x] Today: title/subtitle، empty/disabled، schedule، action و module entryها به منابع جفت‌شدهٔ en/fa منتقل شدند؛ DailyTimeline stateها و TalkBack announcement نیز localized شدند.
 - [x] Today: entry cardها از Material vector icons و semantic surface tokens استفاده می‌کنند؛ text glyph و label فارسی hardcode حذف شد.
-- [ ] Today: تکمیل responsive compact/expanded، dark/light، TalkBack و font scale؛ تست مسیرهای فعال/غیرفعال ماژول و empty/error/retry.
-- [ ] Trading: یک PR مستقل برای hierarchy خلاصه، open/closed separation، risk/R و MT5 review؛ حساب/ارز، realized/unrealized و دادهٔ ناقص جدا بمانند.
-- [ ] Trading: localization کامل تمام screen/dialog/MT5 strings و اضافه‌شدن فایل‌های مربوط به scope اسکنر Kotlin.
+- [ ] Today: responsive compact/expanded، dark/light، TalkBack و font scale؛ مسیرهای فعال/غیرفعال ماژول و empty/error/retry روی صفحهٔ کوچک/بزرگ تکمیل شود.
+- [x] Trading: تاریخچه به open positions و closed trades با section/count/status مستقل تقسیم شد؛ تعریف closed همان closedAt یا exitPrice موجود است و فیلترها ترتیب داخلی هر گروه را حفظ می‌کنند.
+- [x] Trading: open/closed count و realized R / max drawdown R فقط از دادهٔ واقعی journal؛ R snapshot در هر account/currency group و هیچ جمع P/L بین ارزها ساخته نمی‌شود.
+- [x] Trading: header، تاریخچه، جهت/قیمت/ریسک/خروج، MT5 event/status/CTA به منابع جفت‌شدهٔ en/fa منتقل شد؛ MT5 همچنان review/import/undo/discard صریح و بدون ارسال سفارش است.
+- [x] Trading: native localization guard به فایل‌های Trading گسترش یافت؛ regression برای open/closed separation، account/currency isolation، English + dark theme و MT5 inbox اضافه شد.
+- [ ] Trading: responsive compact/expanded، dark/light، TalkBack و font scale؛ حالت‌های loading/error/empty/no results و فیلترها در اندازه‌های مختلف کامل شوند.
 - [ ] برای هر صفحه: تست fa/en، light/dark، font scale و Compact/Expanded؛ هیچ تست یا golden پیش از بررسی شاهد ضعیف/حذف نشود.
-undefined
 - **پذیرش:** Today و Trading در موبایل و tablet قابل استفاده و یکپارچه؛ اعداد و stateها با domain/repository برابر باشند.
-
 ## 7. UI-SCREENSHOTS — شواهد بصری بدون گمراه‌سازی
 **وضعیت: Ready؛ capture فعلی محدود است.**
 

@@ -194,7 +194,7 @@ internal fun Mt5InboxSection(
             Modifier.fillMaxWidth().padding(TraderSpacing.lg),
             verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
         ) {
-            Text("اعلان‌های معاملاتی MT5", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.mt5_inbox_title), style = MaterialTheme.typography.titleMedium)
             Text(
                 stringResource(R.string.mt5_auto_apply_scope),
                 style = MaterialTheme.typography.bodySmall,
@@ -216,11 +216,11 @@ internal fun Mt5InboxSection(
                     Text(stringResource(R.string.mt5_capture_warning_dismiss))
                 }
             }
-            Text("در انتظار بررسی: ${pendingNotifications.size}")
+            Text(stringResource(R.string.mt5_pending_count, pendingNotifications.size))
             if (pendingNotifications.isEmpty()) {
                 TraderEmptyState(
-                    "اعلان معاملاتی جدیدی در صف نیست.",
-                    "اعلان‌های پشتیبانی‌شده فقط پس از رضایت و دسترسی Android دریافت می‌شوند و تا تأیید شما معامله‌ای ساخته نمی‌شود.",
+                    stringResource(R.string.mt5_inbox_empty_title),
+                    stringResource(R.string.mt5_inbox_empty_description),
                     Modifier.testTag("mt5_inbox_empty"),
                 )
             }
@@ -230,22 +230,30 @@ internal fun Mt5InboxSection(
                         Modifier.fillMaxWidth().padding(TraderSpacing.md),
                         verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
                     ) {
+                        val sideLabel = stringResource(if (event.side == Mt5TradeSide.BUY) R.string.trade_direction_buy else R.string.trade_direction_sell)
+                        val eventKindLabel = stringResource(
+                            when (event.eventKind) {
+                                Mt5EventKind.ORDER -> R.string.mt5_event_order
+                                Mt5EventKind.DEAL -> R.string.mt5_event_deal
+                                Mt5EventKind.POSITION_MODIFIED -> R.string.mt5_event_position_modified
+                            },
+                        )
                         Text(
-                            "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • ${event.eventKind.name}",
+                            stringResource(R.string.mt5_event_header, event.symbol, sideLabel, eventKindLabel),
                             style = MaterialTheme.typography.titleSmall,
                         )
-                        Text("حجم: ${formatTradePrice(event.volume)}  |  قیمت: ${event.price?.let(::formatTradePrice) ?: "—"}")
-                        Text("SL: ${event.stopLoss?.let(::formatTradePrice) ?: "—"}  |  TP: ${event.takeProfit?.let(::formatTradePrice) ?: "—"}")
-                        event.profit?.let { Text("سود/زیان اعلان: ${formatTradePrice(it)} ${event.profitCurrency.orEmpty()}") }
+                        Text(stringResource(R.string.mt5_event_volume_price, formatTradePrice(event.volume), event.price?.let(::formatTradePrice) ?: "—"))
+                        Text(stringResource(R.string.mt5_event_levels, event.stopLoss?.let(::formatTradePrice) ?: "—", event.takeProfit?.let(::formatTradePrice) ?: "—"))
+                        event.profit?.let { Text(stringResource(R.string.mt5_event_profit, formatTradePrice(it), event.profitCurrency.orEmpty())) }
                         Text("Ticket: ${event.referenceTicket}", style = MaterialTheme.typography.bodySmall)
                         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                            TextButton(onClick = { onEdit(event) }) { Text("اصلاح اطلاعات") }
+                            TextButton(onClick = { onEdit(event) }) { Text(stringResource(R.string.mt5_edit_event)) }
                             if (event.eventKind == Mt5EventKind.DEAL) {
-                                TextButton(onClick = { onImportOpen(event) }) { Text("ثبت معامله باز") }
-                                TextButton(onClick = { onImportClose(event) }) { Text("ثبت خروج") }
+                                TextButton(onClick = { onImportOpen(event) }) { Text(stringResource(R.string.mt5_register_open_trade)) }
+                                TextButton(onClick = { onImportClose(event) }) { Text(stringResource(R.string.mt5_register_exit)) }
                             }
-                            TextButton(onClick = { onReview(event.id) }) { Text("بررسی شد") }
-                            TextButton(onClick = { onDiscard(event.id) }) { Text("حذف") }
+                            TextButton(onClick = { onReview(event.id) }) { Text(stringResource(R.string.mt5_mark_reviewed)) }
+                            TextButton(onClick = { onDiscard(event.id) }) { Text(stringResource(R.string.trade_delete_action)) }
                         }
                     }
                 }
@@ -263,19 +271,27 @@ internal fun Mt5InboxSection(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                 ) {
-                    Text("تاریخچه اعلان‌های بررسی‌شده", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.mt5_reviewed_history_title), style = MaterialTheme.typography.titleMedium)
                     TextButton(
                         onClick = onClearReviewedHistory,
                         modifier = Modifier.testTag("mt5_clear_reviewed_history"),
-                    ) { Text("پاک‌سازی تاریخچه") }
+                    ) { Text(stringResource(R.string.mt5_clear_reviewed_history)) }
                 }
                 recentReviewedNotifications.forEach { event ->
                     Column(
                         Modifier.fillMaxWidth().testTag("mt5_reviewed_${event.id}"),
                         verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
                     ) {
+                        val sideLabel = stringResource(if (event.side == Mt5TradeSide.BUY) R.string.trade_direction_buy else R.string.trade_direction_sell)
+                        val eventKindLabel = stringResource(
+                            when (event.eventKind) {
+                                Mt5EventKind.ORDER -> R.string.mt5_event_order
+                                Mt5EventKind.DEAL -> R.string.mt5_event_deal
+                                Mt5EventKind.POSITION_MODIFIED -> R.string.mt5_event_position_modified
+                            },
+                        )
                         Text(
-                            "${event.symbol} • ${if (event.side == Mt5TradeSide.BUY) "خرید" else "فروش"} • Ticket ${event.referenceTicket} • ${event.eventKind.name}",
+                            stringResource(R.string.mt5_reviewed_event_header, event.symbol, sideLabel, event.referenceTicket, eventKindLabel),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         if (event.autoAppliedAtEpochMillis != null) {

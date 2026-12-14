@@ -111,13 +111,16 @@ internal fun TradeHistorySection(
     onEdit: (TradeRecord) -> Unit,
     onDelete: (TradeRecord) -> Unit,
 ) {
+    val openTrades = filteredTrades.filterNot { it.closedAtEpochMillis != null || it.exitPrice != null }
+    val closedTrades = filteredTrades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
+
     TraderStateHost(
         state = when {
-            isLoading -> TraderScreenState.Loading("در حال بارگذاری معاملات…", "trading_loading")
+            isLoading -> TraderScreenState.Loading(stringResource(R.string.trade_history_loading), "trading_loading")
             loadError != null -> TraderScreenState.Error(loadError, onRetry, "trading_error")
             trades.isEmpty() -> TraderScreenState.Empty(
-                "هنوز معامله‌ای ثبت نشده است.",
-                "پس از بررسی و ثبت دستی یک معامله، تاریخچه و گزارش آن در همین صفحه نمایش داده می‌شود.",
+                stringResource(R.string.trade_history_empty_title),
+                stringResource(R.string.trade_history_empty_description),
                 "trading_empty_state",
             )
             filteredTrades.isEmpty() -> TraderScreenState.NoData(
@@ -132,75 +135,162 @@ internal fun TradeHistorySection(
             modifier = Modifier.heightIn(max = 480.dp).testTag("trade_list"),
             verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
         ) {
-            items(filteredTrades, key = { it.id }) { trade ->
-                val metrics = TradeRiskCalculator.calculate(trade)
-                Card(modifier = Modifier.testTag("trade_card_" + trade.id)) {
-                    Column(
-                        Modifier.fillMaxWidth().padding(TraderSpacing.lg),
-                        verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
-                    ) {
-                        Text(
-                            "${trade.symbol} • ${if (trade.direction == TradeDirection.BUY) "خرید" else "فروش"}",
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        trade.accountAlias?.let { Text("حساب: $it", style = MaterialTheme.typography.bodySmall) }
-                        setups.firstOrNull { it.id == trade.setupId }?.let { setup ->
-                            Text(stringResource(R.string.trade_setup_trade_label, setup.name), style = MaterialTheme.typography.bodySmall)
-                            val ruleCount = trade.setupRuleTitles.size
-                            val completedRules = trade.setupChecklist.values.count { it }
-                            Text(
-                                stringResource(R.string.trade_setup_checklist_progress, completedRules, ruleCount),
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                            if (ruleCount > 0 && completedRules < ruleCount) {
-                                Text(
-                                    stringResource(R.string.trade_setup_checklist_incomplete),
-                                    color = MaterialTheme.colorScheme.error,
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                            }
-                        }
-                        trade.emotionBefore?.let { Text(stringResource(R.string.trade_emotion_before_value, it), style = MaterialTheme.typography.bodySmall) }
-                        trade.emotionAfter?.let { Text(stringResource(R.string.trade_emotion_after_value, it), style = MaterialTheme.typography.bodySmall) }
-                        trade.planAdherence?.let { adhered ->
-                            Text(stringResource(if (adhered) R.string.trade_plan_followed else R.string.trade_plan_not_followed), style = MaterialTheme.typography.bodySmall)
-                        }
-                        if (trade.mistakeTags.isNotEmpty()) {
-                            Text(
-                                stringResource(R.string.trade_mistake_tags_count, trade.mistakeTags.size),
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                        }
-                        Text("ورود: ${formatTradePrice(trade.entryPrice)}  |  حد ضرر: ${trade.stopLoss?.let(::formatTradePrice) ?: "—"}  |  هدف: ${trade.takeProfit?.let(::formatTradePrice) ?: "—"}")
-                        Text("ریسک قیمتی: ${metrics.stopDistance?.let { formatTradePrice(it) } ?: "نامشخص"}  |  نسبت سود به ریسک: ${metrics.rewardToRisk?.let(::formatTradeRatio) ?: "—"}")
-                        if (trade.exitPrice != null) {
-                            Text("خروج: ${formatTradePrice(trade.exitPrice)}")
-                            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                                TraderPnlText(
-                                    text = TraderPresentation.formatSigned(
-                                        trade.profitLoss,
-                                        suffix = " ${trade.profitCurrencyCode ?: stringResource(R.string.report_currency_unknown)}",
-                                    ),
-                                    tone = TraderPresentation.pnlTone(trade.profitLoss),
-                                )
-                                Text(
-                                    "R: ${metrics.realizedR?.let { TraderPresentation.formatSigned(it, suffix = "R") } ?: "—"}",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                )
-                            }
-                        }
-                        val (plainNotes, checklist) = TradeNotesCodec.decode(trade.notes)
-                        Text("چک‌لیست: ${listOf(checklist.sessionTime, checklist.keyLevel, checklist.marketStructure, checklist.trigger, checklist.stopLoss, checklist.takeProfit).count { it }}/6")
-                        if (plainNotes.isNotBlank()) Text(plainNotes, style = MaterialTheme.typography.bodySmall)
-                        Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                            TextButton(
-                                onClick = { onReview(trade) },
-                                modifier = Modifier.testTag("trade_review_${trade.id}"),
-                            ) { Text(stringResource(R.string.v2_review_title)) }
-                            TextButton(onClick = { onEdit(trade) }) { Text("ویرایش") }
-                            TextButton(onClick = { onDelete(trade) }) { Text("حذف") }
-                        }
-                    }
+            if (openTrades.isNotEmpty()) {
+                item(key = "open-trades-header") {
+                    TradeHistoryGroupHeader(
+                        title = stringResource(R.string.trade_open_section, openTrades.size),
+                        testTag = "trade_open_section",
+                    )
+                }
+                items(openTrades, key = { "open-${it.id}" }) { trade ->
+                    TradeHistoryCard(trade, setups, onReview, onEdit, onDelete)
+                }
+            }
+            if (closedTrades.isNotEmpty()) {
+                item(key = "closed-trades-header") {
+                    TradeHistoryGroupHeader(
+                        title = stringResource(R.string.trade_closed_section, closedTrades.size),
+                        testTag = "trade_closed_section",
+                    )
+                }
+                items(closedTrades, key = { "closed-${it.id}" }) { trade ->
+                    TradeHistoryCard(trade, setups, onReview, onEdit, onDelete)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TradeHistoryGroupHeader(
+    title: String,
+    testTag: String,
+) {
+    Card(modifier = Modifier.fillMaxWidth().testTag(testTag)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = TraderSpacing.lg, vertical = TraderSpacing.sm),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+        ) {
+            Text(title, style = MaterialTheme.typography.titleSmall)
+        }
+    }
+}
+
+@Composable
+private fun TradeHistoryCard(
+    trade: TradeRecord,
+    setups: List<TradeSetup>,
+    onReview: (TradeRecord) -> Unit,
+    onEdit: (TradeRecord) -> Unit,
+    onDelete: (TradeRecord) -> Unit,
+) {
+    val isClosed = trade.closedAtEpochMillis != null || trade.exitPrice != null
+    val metrics = TradeRiskCalculator.calculate(trade)
+    val direction = stringResource(
+        if (trade.direction == TradeDirection.BUY) R.string.trade_direction_buy else R.string.trade_direction_sell,
+    )
+    Card(modifier = Modifier.testTag("trade_card_" + trade.id)) {
+        Column(
+            Modifier.fillMaxWidth().padding(TraderSpacing.lg),
+            verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+            ) {
+                Text(
+                    "${trade.symbol} • $direction",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    stringResource(if (isClosed) R.string.trade_status_closed else R.string.trade_status_open),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (isClosed) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.testTag("trade_status_${trade.id}"),
+                )
+            }
+            trade.accountAlias?.let {
+                Text(stringResource(R.string.trade_account_label, it), style = MaterialTheme.typography.bodySmall)
+            }
+            setups.firstOrNull { it.id == trade.setupId }?.let { setup ->
+                Text(stringResource(R.string.trade_setup_trade_label, setup.name), style = MaterialTheme.typography.bodySmall)
+                val ruleCount = trade.setupRuleTitles.size
+                val completedRules = trade.setupChecklist.values.count { it }
+                Text(
+                    stringResource(R.string.trade_setup_checklist_progress, completedRules, ruleCount),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                if (ruleCount > 0 && completedRules < ruleCount) {
+                    Text(
+                        stringResource(R.string.trade_setup_checklist_incomplete),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
+            trade.emotionBefore?.let { Text(stringResource(R.string.trade_emotion_before_value, it), style = MaterialTheme.typography.bodySmall) }
+            trade.emotionAfter?.let { Text(stringResource(R.string.trade_emotion_after_value, it), style = MaterialTheme.typography.bodySmall) }
+            trade.planAdherence?.let { adhered ->
+                Text(stringResource(if (adhered) R.string.trade_plan_followed else R.string.trade_plan_not_followed), style = MaterialTheme.typography.bodySmall)
+            }
+            if (trade.mistakeTags.isNotEmpty()) {
+                Text(stringResource(R.string.trade_mistake_tags_count, trade.mistakeTags.size), style = MaterialTheme.typography.bodySmall)
+            }
+            Text(
+                stringResource(
+                    R.string.trade_price_row,
+                    formatTradePrice(trade.entryPrice),
+                    trade.stopLoss?.let(::formatTradePrice) ?: "—",
+                    trade.takeProfit?.let(::formatTradePrice) ?: "—",
+                ),
+            )
+            Text(
+                stringResource(
+                    R.string.trade_risk_row,
+                    metrics.stopDistance?.let { formatTradePrice(it) } ?: stringResource(R.string.trade_unknown_value),
+                    metrics.rewardToRisk?.let(::formatTradeRatio) ?: "—",
+                ),
+            )
+            if (trade.exitPrice != null) {
+                Text(stringResource(R.string.trade_exit_label, formatTradePrice(trade.exitPrice)))
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                    TraderPnlText(
+                        text = TraderPresentation.formatSigned(
+                            trade.profitLoss,
+                            suffix = " ${trade.profitCurrencyCode ?: stringResource(R.string.report_currency_unknown)}",
+                        ),
+                        tone = TraderPresentation.pnlTone(trade.profitLoss),
+                    )
+                    Text(
+                        stringResource(
+                            R.string.trade_realized_r_label,
+                            metrics.realizedR?.let { TraderPresentation.formatSigned(it, suffix = "R") } ?: "—",
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+            val (plainNotes, checklist) = TradeNotesCodec.decode(trade.notes)
+            Text(
+                stringResource(
+                    R.string.trade_checklist_count,
+                    listOf(checklist.sessionTime, checklist.keyLevel, checklist.marketStructure, checklist.trigger, checklist.stopLoss, checklist.takeProfit).count { it },
+                ),
+            )
+            if (plainNotes.isNotBlank()) Text(plainNotes, style = MaterialTheme.typography.bodySmall)
+            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                TextButton(
+                    onClick = { onReview(trade) },
+                    modifier = Modifier.testTag("trade_review_${trade.id}"),
+                ) { Text(stringResource(R.string.v2_review_title)) }
+                TextButton(onClick = { onEdit(trade) }, modifier = Modifier.testTag("trade_edit_${trade.id}")) {
+                    Text(stringResource(R.string.trade_edit_action))
+                }
+                TextButton(onClick = { onDelete(trade) }, modifier = Modifier.testTag("trade_delete_${trade.id}")) {
+                    Text(stringResource(R.string.trade_delete_action))
                 }
             }
         }

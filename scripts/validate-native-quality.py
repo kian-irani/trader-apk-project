@@ -157,6 +157,11 @@ def main() -> None:
             "life/ReminderSection.kt",
             "planner/TodayScreens.kt",
             "dashboard/DailyTimeline.kt",
+            "trading/TradingScreens.kt",
+            "trading/TradeSummarySection.kt",
+            "trading/TradingScreenHeader.kt",
+            "trading/TradeHistorySection.kt",
+            "trading/TradeSetupAndMt5Sections.kt",
         ],
         [sys.executable, str(ROOT / "scripts/test_ui_localization.py")],
     ]
