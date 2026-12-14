@@ -97,17 +97,15 @@
 - [ ] برای هر capture، source SHA، workflow run/artifact ID، test name، API/device profile، locale، theme، font scale و روش capture را ثبت و reproducibility را با اجرای مجدد تأیید کن.
 - **پذیرش:** README یا showcase هیچ mockup/legacy image را به‌عنوان screenshot واقعی عرضه نکند؛ شواهد Native قابل‌بازتولید و بدون دادهٔ شخصی باشند.
 ## 8. TRADE-EDIT-B2/C — تکمیل چرخه ویرایش معامله
-**وضعیت: Ready؛ B1 در main ادغام شده است (Room v14 و backup v11).**
+**وضعیت: In Progress — B2 repository، revision history و manual mark به‌صورت transaction-safe پیاده‌سازی شده؛ Slice C UI باقی است.**
 
-- [ ] Repository edit در یک Room transaction: revision پیوسته، append-only history، timestamp معتبر و rollback اتمیک.
-- [ ] NoChange/Rejected بدون write؛ تغییر فیلدهای immutable رد شود؛ حذف trade تاریخچه را با FK cascade پاک کند.
-- [ ] manual mark فقط برای پوزیشن باز و ورودی دستی؛ قیمت مثبت/متناهی و زمان ثبت؛ پاک‌کردن mark بدون تغییر SL اولیه.
-- [ ] MT5 import در اولین ثبت، initialStopLoss را از SL اولیهٔ رویداد ثبت کند؛ اصلاحات بعدی SL فقط current SL را تغییر دهد.
-- [ ] MT5 close/Undo فقط fields مجاز خروج/SL جاری را تغییر دهد؛ initialStopLoss و trade_edit_history حفظ شوند؛ duplicate event idempotent بماند.
+- [x] Repository edit در یک Room transaction: revision پیوسته، append-only history، timestamp معتبر و rollback اتمیک.
+- [x] NoChange/Rejected و شناسهٔ ناموجود بدون write؛ فیلدهای هویتی/immutable در مدل edit قابل patch نیستند؛ حذف trade تاریخچه را با FK cascade پاک می‌کند.
+- [x] manual mark فقط برای پوزیشن باز و ورودی دستی؛ قیمت مثبت/متناهی و زمان ثبت؛ پاک‌کردن mark بدون تغییر SL اولیه.
+- [x] MT5 import در اولین ثبت، initialStopLoss را از SL اولیهٔ رویداد ثبت می‌کند؛ close/Undo، initialStopLoss و trade_edit_history را بدون تغییر نگه می‌دارد.
 - [ ] Slice C Compose fa/en: edit معامله بسته، reason اختیاری/قابل‌فهم، تاریخچهٔ تغییرات، R بر پایه initial SL؛ صفحه باز: set/replace/clear manual mark و floating R با timestamp.
-- [ ] تست هم‌زمانی revision، rollback، delete cascade، close/undo، backup/restore و legacy baseline.
+- [x] تست هم‌زمانی revision، rollback، delete cascade، close/Undo، backup/restore، bad history و mapping قدیمی/جدید.
 - **پذیرش:** تمام محاسبات قابل ردیابی به داده ثبت‌شده؛ هیچ P/L یا order در MT5 به‌صورت خودکار تغییر نکند.
-
 ## 9. MT5-LIFECYCLE — تکمیل فنی و پذیرش اعلان MT5
 **وضعیت: Partial؛ parser/inbox/matching/audit پیاده شده، lifecycle فیزیکی باز است.**
 

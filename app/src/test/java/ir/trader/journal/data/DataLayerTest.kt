@@ -88,7 +88,7 @@ class DataLayerTest {
     @Test
     fun tradeSetupsAndOptionalPlaybookFieldsPersistThroughTypedRepositories() = runBlocking {
         val setupRepository = RoomTradeSetupRepository(database.tradeSetupDao())
-        val tradeRepository = RoomTradeRepository(database.tradeRecordDao())
+        val tradeRepository = RoomTradeRepository(database)
         val setup = TradeSetup(
             id = "setup-breakout",
             name = "Breakout",
@@ -116,6 +116,9 @@ class DataLayerTest {
             emotionAfter = 2,
             mistakeTags = listOf(TradeMistakeTag.FOMO.name),
             planAdherence = false,
+            initialStopLoss = 1_990.0,
+            manualMarkPrice = 2_005.0,
+            manualMarkAtEpochMillis = 5L,
         )
         tradeRepository.saveTrade(trade)
 
@@ -434,7 +437,7 @@ class DataLayerTest {
             openedAtEpochMillis = 1_000_000L, createdAtEpochMillis = 1L, updatedAtEpochMillis = 1L,
             accountAlias = "Monta Primary", profitCurrencyCode = "USD",
         )
-        val tradeRepository = RoomTradeRepository(database.tradeRecordDao())
+        val tradeRepository = RoomTradeRepository(database)
         tradeRepository.saveTrade(trade)
         assertEquals(trade, tradeRepository.observeTrades().first().single())
     }

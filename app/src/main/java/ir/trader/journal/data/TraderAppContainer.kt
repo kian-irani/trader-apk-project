@@ -31,7 +31,7 @@ class TraderAppContainer(context: Context) {
         context.contentResolver::openInputStream,
     )
     val tradeRepository = RoomTradeRepository(
-        database.tradeRecordDao(),
+        database,
         database.tradeAttachmentDao(),
         tradeAttachmentStorage,
     )

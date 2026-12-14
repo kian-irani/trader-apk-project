@@ -2,6 +2,7 @@ package ir.trader.journal.data.repository
 
 import androidx.room.Room
 import ir.trader.journal.data.local.Mt5NotificationInboxEntity
+import ir.trader.journal.data.local.TradeEditHistoryEntity
 import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.TraderDatabase
 import ir.trader.journal.domain.trading.Mt5EventKind
@@ -40,6 +41,7 @@ class Mt5NotificationImportRepositoryTest {
             assertEquals("XAUUSD", trade.symbol)
             assertEquals("BUY", trade.direction)
             assertEquals(2_650.5, trade.entryPrice, 0.0)
+            assertEquals(2_640.0, trade.initialStopLoss!!, 0.0)
             assertEquals(0.1, trade.volume!!, 0.0)
             assertNull(trade.exitPrice)
             assertEquals(1_800_000_000_000L, trade.openedAtEpochMillis)
@@ -80,6 +82,7 @@ class Mt5NotificationImportRepositoryTest {
             inbox.insertIfNew(pendingEvent(id = "close-event", side = "SELL", price = 2_640.0, profit = 12.5))
             val original = openTrade()
             database.tradeRecordDao().upsert(original)
+            insertEditHistory(database, original.id)
             val repository = Mt5NotificationImportRepository(database)
 
             assertTrue(repository.applyAsCloseToExistingTrade("close-event", original.id))
@@ -89,6 +92,9 @@ class Mt5NotificationImportRepositoryTest {
             assertEquals(1_800_000_000_000L, closed.closedAtEpochMillis)
             assertEquals(12.5, closed.profitLoss!!, 0.0)
             assertEquals("USD", closed.profitCurrencyCode)
+            assertEquals(2_590.0, closed.initialStopLoss!!, 0.0)
+            assertEquals(1, database.tradeEditHistoryDao().getForTrade(original.id).size)
+            assertFalse(repository.applyAsCloseToExistingTrade("close-event", original.id))
             assertTrue(inbox.observePending().first().isEmpty())
             assertEquals("REVIEWED", inbox.observeRecent(10).first().single().reviewState)
         } finally {
@@ -370,6 +376,7 @@ class Mt5NotificationImportRepositoryTest {
         try {
             val original = openTrade().copy(mt5AccountTicket = "123456")
             database.tradeRecordDao().upsert(original)
+            insertEditHistory(database, original.id)
             database.mt5TradeIdentityDao().insert(
                 ir.trader.journal.data.local.Mt5TradeIdentityEntity(
                     id = "known-order-identity",
@@ -404,6 +411,8 @@ class Mt5NotificationImportRepositoryTest {
             assertEquals(2_650.5, appliedTrade.exitPrice!!, 0.0)
             assertEquals(1_800_000_000_000L, appliedTrade.closedAtEpochMillis)
             assertEquals(12.5, appliedTrade.profitLoss!!, 0.0)
+            assertEquals(2_590.0, appliedTrade.initialStopLoss!!, 0.0)
+            assertEquals(1, database.tradeEditHistoryDao().getForTrade(original.id).size)
             val appliedInbox = database.mt5NotificationInboxDao().getById(close.id)!!
             assertEquals("AUTO_APPLIED", appliedInbox.reviewState)
             assertEquals(original.id, appliedInbox.autoAppliedTradeId)
@@ -413,6 +422,8 @@ class Mt5NotificationImportRepositoryTest {
 
             assertTrue(repository.undoAutoApply(close.id, undoneAtEpochMillis = 1_800_000_000_100L))
             assertEquals(original, database.tradeRecordDao().getById(original.id))
+            assertEquals(2_590.0, database.tradeRecordDao().getById(original.id)!!.initialStopLoss!!, 0.0)
+            assertEquals(1, database.tradeEditHistoryDao().getForTrade(original.id).size)
             val undoneInbox = database.mt5NotificationInboxDao().getById(close.id)!!
             assertEquals("AUTO_UNDONE", undoneInbox.reviewState)
             assertEquals(1_800_000_000_100L, undoneInbox.autoUndoneAtEpochMillis)
@@ -749,7 +760,21 @@ class Mt5NotificationImportRepositoryTest {
         notes = "Manual setup",
         createdAtEpochMillis = 1_700_000_000_000L,
         updatedAtEpochMillis = 1_700_000_000_000L,
+        initialStopLoss = 2_590.0,
     )
+
+    private suspend fun insertEditHistory(database: TraderDatabase, tradeId: String) {
+        database.tradeEditHistoryDao().insert(
+            TradeEditHistoryEntity(
+                id = "history-$tradeId",
+                tradeId = tradeId,
+                revision = 1,
+                editedAtEpochMillis = 1_700_000_000_001L,
+                reason = "test edit",
+                changesJson = """[{"f":"NOTES","b":"Manual setup","a":"Corrected setup","d":false}]""",
+            ),
+        )
+    }
 
     private fun newDatabase() = Room.inMemoryDatabaseBuilder(
         RuntimeEnvironment.getApplication(),

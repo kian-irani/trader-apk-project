@@ -65,6 +65,7 @@ data class TradeEditRecord(
 }
 
 sealed interface TradeEditError {
+    data object NotFound : TradeEditError
     data object NotClosed : TradeEditError
     data object CannotReopen : TradeEditError
     data object CannotClearExitPrice : TradeEditError

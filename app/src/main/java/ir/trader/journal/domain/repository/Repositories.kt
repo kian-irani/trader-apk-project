@@ -1,6 +1,10 @@
 package ir.trader.journal.domain.repository
 
 import ir.trader.journal.domain.model.*
+import ir.trader.journal.domain.trading.ManualMarkResult
+import ir.trader.journal.domain.trading.TradeEdit
+import ir.trader.journal.domain.trading.TradeEditRecord
+import ir.trader.journal.domain.trading.TradeEditResult
 import kotlinx.coroutines.flow.Flow
 
 interface PlannerRepository {
@@ -35,7 +39,10 @@ interface HabitRepository {
 }
 interface TradeRepository {
     fun observeTrades(): Flow<List<TradeRecord>>
+    fun observeEditHistory(tradeId: String): Flow<List<TradeEditRecord>>
     suspend fun saveTrade(trade: TradeRecord)
+    suspend fun editTrade(tradeId: String, edit: TradeEdit, nowMillis: Long = System.currentTimeMillis()): TradeEditResult
+    suspend fun setManualMark(tradeId: String, price: Double?, nowMillis: Long = System.currentTimeMillis()): ManualMarkResult
     suspend fun deleteTrade(tradeId: String)
 }
 
