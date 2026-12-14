@@ -108,7 +108,7 @@ class RoomMigrationFixtureTest {
                 assertTrue(cursor.moveToFirst())
                 assertTrue(cursor.isNull(0))
             }
-            assertEquals(14, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(15, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V7_SCHEMA_FIXTURE)
@@ -182,7 +182,7 @@ class RoomMigrationFixtureTest {
                 assertTrue(cursor.moveToFirst())
                 assertEquals(0, cursor.getInt(0))
             }
-            assertEquals(14, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(15, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V8_SCHEMA_FIXTURE)
@@ -242,7 +242,7 @@ class RoomMigrationFixtureTest {
                 assertTrue(names.contains("index_trade_attachments_tradeId"))
                 assertTrue(names.contains("index_trade_attachments_tradeId_createdAtEpochMillis"))
             }
-            assertEquals(14, migrated.query("PRAGMA user_version").use { cursor ->
+            assertEquals(15, migrated.query("PRAGMA user_version").use { cursor ->
                 cursor.moveToFirst()
                 cursor.getInt(0)
             })
