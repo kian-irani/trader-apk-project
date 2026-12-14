@@ -339,6 +339,13 @@ class TradingScreenTest {
     
     @Test
     fun tradingDashboardShowsCalculatedPerformanceMetricCards() {
+        val openTrade = TradeRecord(
+            id = "open-position",
+            symbol = "US30",
+            direction = TradeDirection.BUY,
+            entryPrice = 42_000.0,
+            openedAtEpochMillis = 5L,
+        )
         val winningTrade = TradeRecord(
             id = "winner",
             symbol = "XAUUSD",
@@ -363,15 +370,55 @@ class TradingScreenTest {
         )
         compose.setContent {
             TraderJournalTheme {
-                TradingScreen(listOf(winningTrade, losingTrade), "XAUUSD", false, {}, {})
+                TradingScreen(listOf(openTrade, winningTrade, losingTrade), "XAUUSD", false, {}, {})
             }
         }
 
+        compose.onNodeWithTag("trade_metric_open").assertIsDisplayed()
         compose.onNodeWithTag("trade_metric_closed").assertIsDisplayed()
         compose.onNodeWithTag("trade_metric_scored").assertIsDisplayed()
         compose.onNodeWithTag("trade_metric_wins").assertIsDisplayed()
         compose.onNodeWithTag("trade_metric_win_rate").assertIsDisplayed()
         compose.onNodeWithTag("trade_metric_win_rate").assertContentDescriptionContains("50.0%", substring = true)
+    }
+
+    @Test
+    fun tradingDashboardSeparatesOpenPositionsFromClosedResultsInEnglishDarkTheme() {
+        val openTrade = TradeRecord(
+            id = "open-status",
+            symbol = "US30",
+            direction = TradeDirection.BUY,
+            entryPrice = 42_000.0,
+            openedAtEpochMillis = 1L,
+        )
+        val closedTrade = TradeRecord(
+            id = "closed-status",
+            symbol = "XAUUSD",
+            direction = TradeDirection.SELL,
+            entryPrice = 2_000.0,
+            exitPrice = 1_990.0,
+            profitLoss = 10.0,
+            openedAtEpochMillis = 2L,
+            closedAtEpochMillis = 3L,
+            profitCurrencyCode = "USD",
+        )
+        compose.setContent {
+            TraderJournalTheme(themeMode = "dark", localeTag = "en-US") {
+                TradingScreen(listOf(openTrade, closedTrade), "XAUUSD", false, {}, {})
+            }
+        }
+
+        compose.onNodeWithText("Trading journal").assertIsDisplayed()
+        compose.onNodeWithTag("trade_metric_open").assertIsDisplayed()
+        compose.onNodeWithTag("trade_open_section").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Open positions (1)").assertIsDisplayed()
+        compose.onNodeWithTag("trade_card_open-status").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Open").assertIsDisplayed()
+        compose.onNodeWithTag("trade_closed_section").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Closed trades (1)").assertIsDisplayed()
+        compose.onNodeWithTag("trade_card_closed-status").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Closed").assertIsDisplayed()
+        compose.onNodeWithText("Average realized R").assertIsDisplayed()
     }
 
     @Test fun tradeCardsKeepFinancialValuesInStableLtrFormat() {
