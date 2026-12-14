@@ -1,14 +1,16 @@
 # GitHub repository profile settings
 
-This file is the owner handoff for repository metadata. The bilingual README, original SVG artwork and optional static informational landing page are maintained separately from the Native Android app. Repository Administration settings still require owner action.
+**Status:** This is a metadata handoff, not evidence that GitHub Administration settings have been applied. The connected agent can update repository files on `main`, but GitHub Settings and ruleset enforcement are outside the available permission boundary.
 
 ## Repository metadata
+
+**Default branch:** `main` (live repository metadata).
 
 **Description**
 
 `Persian-first native Android life & trading assistant built with Kotlin and Jetpack Compose. Offline-first planning, wellness, personal finance and a disciplined trading journal.`
 
-**Homepage (after verified Pages deployment)**
+**Homepage (only after browser verification)**
 
 `https://kian-irani.github.io/trader-apk-project/`
 
@@ -16,44 +18,33 @@ This file is the owner handoff for repository metadata. The bilingual README, or
 
 `android`, `kotlin`, `jetpack-compose`, `trading-journal`, `life-planner`, `personal-productivity`, `habit-tracker`, `offline-first`, `room-database`, `datastore`, `persian`, `farsi`, `rtl`, `risk-management`, `wellness`, `open-source`.
 
-Do not add Flutter, React Native, desktop-client or implemented MT4/MT5 integration topics.
+Do not advertise an unimplemented desktop client, web app, PWA, MT4/MT5 order execution or connected service as an implemented product capability.
 
-## Social preview
+## Required main ruleset
 
-Source: [assets/social-preview.svg](../assets/social-preview.svg), 1280 × 640. Export to PNG/JPG at 1280 × 640 before upload:
+The live ruleset observation is documented in [REPO-SETTINGS.md](REPO-SETTINGS.md): ruleset `Allow` is disabled and has no rules. A branch-protection read for `main` returned HTTP 403, so active protection is not verified.
 
-Repository → Settings → General → Social preview → Edit → Upload image → Save.
+The intended ruleset must target only `main` and be Active:
 
-The vector source is in the repository; the GitHub social-preview setting itself is not updated until the owner uploads a raster image.
+- Block force pushes and restrict branch deletion.
+- Require only `Android Debug + Room schema` as the standard Fast Gate.
+- Do not require a pull request, approving review, merge queue or a specific merge method.
+- Allow `github-actions[bot]` to write the KSP-generated Room snapshots, using the narrowest available bypass.
+- Do not make Heavy, scheduled, release, manual or path-filtered checks mandatory for every push.
+
+Direct commits to `main` are the project's only delivery model. Do not configure a ruleset that requires a Pull Request.
+
+**Administration state:** Not changed or verified by the agent. Apply and verify through GitHub **Settings → Rules → Rulesets**.
 
 ## GitHub Pages
 
-The optional static bilingual project landing page is in `docs-site/`. It is only an informational repository page, not a PWA or web client for the product. The `Deploy project landing page` workflow may publish it to GitHub Pages; this does not create an app runtime or feature surface.
+The optional `docs-site/` landing page is informational only. It is not a web client, PWA or part of the Android runtime. Set the repository homepage only after the current Pages deployment and public URL have been checked in a normal browser.
 
-## Discussions and branch rules
+## Social preview
 
-Enable Discussions in **Settings → General → Features**. Suggested categories and pinned Roadmap & feedback copy are in [DISCUSSIONS.md](DISCUSSIONS.md).
+Source: [assets/social-preview.svg](../assets/social-preview.svg), 1280 × 640. Uploading the vector source to the repository does not change the GitHub social-preview setting. The setting remains unverified until a raster preview has been uploaded through GitHub **Settings → General → Social preview**.
 
-Set a `main` ruleset requiring pull requests and the CI check. The connected integration cannot change repository Administration settings.
-
-## CLI metadata command
-
-If GitHub CLI is authenticated with repository-admin scope:
-
-```bash
-gh repo edit kian-irani/trader-apk-project \
-  --description "Persian-first native Android life & trading assistant built with Kotlin and Jetpack Compose." \
-  --add-topic android --add-topic kotlin --add-topic jetpack-compose \
-  --add-topic trading-journal --add-topic life-planner --add-topic personal-productivity \
-  --add-topic habit-tracker --add-topic offline-first --add-topic room-database \
-  --add-topic datastore --add-topic persian --add-topic farsi --add-topic rtl \
-  --add-topic risk-management --add-topic wellness --add-topic open-source
-gh repo edit kian-irani/trader-apk-project --homepage https://kian-irani.github.io/trader-apk-project/
-```
-
-Run the Homepage command only after a successful Pages deployment.
-
-## Verified public identity links
+## Community and public links
 
 - GitHub profile: https://github.com/kian-irani
 - Telegram channel: https://t.me/kian_irani_cdn_f
@@ -61,11 +52,13 @@ Run the Homepage command only after a successful Pages deployment.
 - Telegram discussion group: https://t.me/kiancdn_group
 - Instagram: https://www.instagram.com/kian_ghoroneh_t/
 
-## Presentation rules
+## Presentation and product boundaries
 
-- English and Persian README must have equivalent scope, donation information and factual status.
-- Keep Native app distinct from historical Hybrid/WebView previews.
-- The published Native artifact is a limited Wellness-only unsigned Debug preview; do not advertise it as the full product or production-signed release.
+- English and Persian README files must remain equivalent in scope, donation information and factual delivery status.
+- Keep the Native Android app distinct from historical Hybrid/WebView previews.
+- A limited unsigned Debug preview is not a full-product release, production-signed package or proof of device QA.
 - The current product target is Android; no desktop client is implemented.
-- Keep the donation address visible in both READMEs and in DONATE.md with network and transfer-safety instructions.
-- Do not advertise paid features, priority support or investment returns.
+- Keep donation network and transfer-safety instructions visible in both READMEs and `DONATE.md`.
+- Never advertise paid features, priority support, investment returns or broker execution as shipped capabilities.
+
+For the authoritative workflow and live-setting observations, see [REPO-SETTINGS.md](REPO-SETTINGS.md).

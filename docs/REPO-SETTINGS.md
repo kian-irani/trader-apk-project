@@ -1,8 +1,10 @@
 # Repository settings handoff
 
-The connected GitHub actions can update source files and pull requests but do not expose repository Administration settings. These settings are optional repository-presentation actions; GitHub Pages is an informational landing page only, not a PWA or app client.
+**Status:** GitHub Administration changes are outside the connected agent's available permissions. The settings below are recommendations, not claims that the live configuration has been changed or verified.
 
-## Suggested metadata
+The repository uses one integration branch: `main`. All product work is committed directly to `main`; no topic branches, tags, Pull Requests or draft Pull Requests are part of the development workflow.
+
+## Canonical repository metadata
 
 **Description (English)**
 
@@ -14,142 +16,49 @@ The connected GitHub actions can update source files and pull requests but do no
 
 **Homepage**
 
-`https://kian-irani.github.io/trader-apk-project/` — set only after Pages is enabled and deployment succeeds.
+`https://kian-irani.github.io/trader-apk-project/`
+
+Use the homepage only after the current Pages deployment and public landing page have been verified in a browser. The Pages site is informational only; it is not the app runtime, WebView client or PWA.
 
 **Topics**
 
 `android`, `kotlin`, `jetpack-compose`, `trading-journal`, `life-planner`, `personal-productivity`, `habit-tracker`, `offline-first`, `room-database`, `datastore`, `persian`, `farsi`, `rtl`, `risk-management`, `wellness`, `open-source`.
 
-Do not add Flutter, React Native, MT4/MT5 integration or desktop-client topics as implemented features.
+Do not label unimplemented platforms or capabilities as shipped (including Flutter, React Native, desktop clients or broker order execution).
 
-## GitHub Pages
+## Ruleset required for main
 
-Verified deployment evidence: workflow run [48205475148](https://github.com/kian-irani/trader-apk-project/actions/runs/48205475148) succeeded for main SHA `8342b57e420c55077088baf0f1cccffacd81d55b`, created a Pages deployment and reported environment URL `https://kian-irani.github.io/trader-apk-project/`. The web lookup in this session could not fetch the URL, so browser-level public reachability is not asserted.
+**Live observation:** ruleset `Allow` (ID `28878097`) is present but has `enforcement=disabled` and an empty `rules` array. The connected integration's request to read branch protection for `main` returned HTTP 403 `Resource not accessible by integration`. No active protection is asserted.
 
-Owner verification:
-1. Open repository **Settings → Pages** and confirm Build and deployment uses **GitHub Actions**; do not reconfigure it if already correct.
-2. Open `https://kian-irani.github.io/trader-apk-project/` in a normal browser and verify the bilingual landing page, local SVG assets and status link load.
-3. Open **Settings → General → Repository homepage** and set the homepage to that URL after browser verification.
-4. Keep the site informational only; it is not the Native Android app or a PWA client.
+The intended ruleset must target only `main` and be Active. Configure it to:
 
-## Issues and dependency review
+1. Block force pushes.
+2. Restrict branch deletion.
+3. Require the stable Fast Gate check `Android Debug + Room schema`.
+4. **Do not require a pull request**, review, merge queue or squash merge. Direct commits to `main` are the documented delivery model.
+5. Permit the `github-actions[bot]` identity to push generated Room schema snapshots. Use the narrowest GitHub Actions bypass available for the recorder; do not broaden bypass to unrelated actors or users.
+6. Do not require path-filtered, scheduled, manual, Heavy, release or presentation workflows as ordinary Fast Gate checks.
 
-Keep **Issues** enabled under **Settings → General → Features**. The question form links to Discussions and Telegram. The dependency review workflow also expects GitHub dependency graph access for the public repository.
+These settings are not applied by this agent. The repository owner must update GitHub **Settings → Rules → Rulesets**, then inspect the resulting active ruleset. A disabled ruleset with no rules does not protect `main`.
 
-## Historical release-note cleanup
+## Room snapshot automation
 
-The release inventory contains four prereleases. The connector can read release metadata/assets but cannot edit release notes in this session.
+`.github/workflows/room-schema-autorecord.yml` is the main-only Room snapshot recorder. After a Room source/schema push to `main`, it runs KSP, validates continuous committed snapshots, and commits generated JSON as `github-actions[bot]`. The next non-bot commit verifies the snapshot history with `Android Debug + Room schema` on that exact SHA; a bot push made with `GITHUB_TOKEN` does not trigger a new CI run.
 
-Owner-only steps:
+`.github/workflows/room-schema-record.yml` is retired and manual-only. Never hand-edit `app/schemas/*.json`.
 
-1. Open **Releases** and edit `v0.7.0-preview.1`, `v0.26.0-preview.1` and `v0.26.0-preview.2`.
-2. Mark each clearly as **Legacy Hybrid/WebView/PWA preview — not the Native app**; preserve the existing assets and checksums.
-3. In `v0.26.0-preview.2`, correct the body heading that currently says `0.26.0-preview.1` to `0.26.0-preview.2`.
-4. Keep `v0.7.0-preview.2` labelled **Native Wellness-only unsigned Debug preview**. Do not describe it as production-signed, full-product, Play Store or device-QA verified.
-5. Keep all four tags immutable; do not retag or rewrite history. `VERSION=1.0-dev` is the current development version, while these tags remain historical previews.
+## Safe branch cleanup
 
-## Owner-only one-time branch archive/delete
+`.github/workflows/delete-merged-topic-branch.yml` is the only active branch-ref cleanup automation. It runs on pushes to `main` and manual dispatch. It preserves `main`, protected refs, open Pull Request heads and names explicitly listed in `docs/archive/branch-cleanup-candidates.txt`. A ref is eligible only when its exact tip is proven merged to `main` by the guarded workflow or its complete comparison is fully contained in `main`; the workflow rechecks the exact tip and safety conditions before deletion.
 
-The connector cannot delete Git refs. The one-time script and candidate snapshot are committed in the repository; this is an owner-run action and must not be repeated as an inventory exercise.
+Diverged or otherwise unproven refs are preserved. No archive tags are created. `.github/workflows/archive-legacy-branches.yml` and `scripts/branch-cleanup-once.py` are retired; do not run the legacy cleanup command or hand-delete refs. Keep the candidate manifest header current and retain only intentional live exclusions.
 
-1. Run `python3 scripts/branch-cleanup-once.py` first (dry-run is the default).
-2. Review every proposed deletion and archive tag. Stop if any branch has unique work that is not safely represented by its branch tip, if main moved, or if a tip changed.
-3. Only after reviewing the dry-run, run `python3 scripts/branch-cleanup-once.py --apply` with authenticated GitHub CLI and the repository's Git remote configured.
-4. The script rechecks the current main SHA, branch tip, protection and open-PR heads. Fully contained branches may be deleted; diverged branches must first be preserved by a verified annotated `archive/<branch>` tag. A failed check keeps the branch.
-5. Never use force-push, rewrite history, or use an old SHA in a historical report as deletion evidence.
+## GitHub Pages and social preview
 
-## Workflow history audit
+The optional bilingual landing page is maintained separately from the Native Android app. The vector social-preview source is `assets/social-preview.svg`; GitHub's social-preview upload setting is separate and is not considered configured merely because the source file exists.
 
-The integration can list workflow definitions and the latest 100 repository-wide runs, but it does not expose a reliable per-workflow `workflow_id` run-history filter in this session. Therefore a complete last-10-runs ledger for each of the 14 workflows is not asserted from partial results.
+## Security and administration state
 
-Configuration audit: current workflow definitions and recent main/PR Actions results are authoritative. This handoff does not maintain a per-workflow run ledger; historical run IDs and SHAs must not be copied into living docs.
+The repository contains CodeQL and Dependabot workflow/configuration files, but their live alert, dependency-graph, push-protection and administration state is not verified by the available integration. Do not claim that a security feature is enabled solely because a workflow or config file exists.
 
-Owner-only verification:
-
-1. Open the repository **Actions** tab.
-2. Select each workflow from the left-hand workflow list (14 workflows in the 2026-12-09 inventory).
-3. Review its latest 10 runs; record run ID, head SHA, event, conclusion and any retry/cancellation.
-4. For every failure or cancellation, inspect job logs and determine whether it is a code defect, stale head, permissions issue or infrastructure failure.
-5. Update only the concise current state in `docs/STATUS.md`; do not create or refresh a run-ID/SHA inventory.
-6. Verify all workflow permissions are least-privilege, action references are pinned to reviewed major versions, concurrency groups do not cancel required checks unexpectedly, and Gradle caching is bounded.
-
-## Discussions
-1. Open **Settings → General → Features**.
-2. Enable **Discussions**.
-3. Create categories: Announcements, Ideas, Q&A, Show and tell, Development.
-4. Pin the Roadmap & feedback post described in [DISCUSSIONS.md](DISCUSSIONS.md).
-
-## Funding and donation settings
-
-No `.github/FUNDING.yml` is added because the existing support method is a TRON/TRC20 wallet address, not a configured GitHub Sponsors/Open Collective provider. The address and safe-transfer instructions are shown directly in both READMEs and in `DONATE.md`.
-
-## Social preview
-The source vector is [`assets/social-preview.svg`](../assets/social-preview.svg). Run the **Export artwork PNGs** workflow from Actions and download the `Life-Trading-Assistant-Artwork-PNG` artifact; it contains `social-preview.png` at exactly 1280×640. Then upload it through **Settings → General → Social preview → Edit → Upload image → Save**. The same artifact contains banner, app icon, store graphic and preview PNGs.
-
-## Security features and alert review
-
-The repository has an active `.github/workflows/codeql.yml` workflow for Java/Kotlin and JavaScript/TypeScript, and `.github/dependabot.yml` still schedules weekly Gradle and GitHub Actions updates. The connected integration could not read the repository's Code Scanning Alerts, Dependabot Alerts or Pages settings endpoints; their enabled/disabled state is not asserted here.
-
-Owner-only verification:
-
-1. Open **Settings → Code security and analysis**.
-2. Under **Dependency graph**, verify it is enabled.
-3. Under **Dependabot**, enable **Dependabot alerts** and **Dependabot security updates** if available. Review security advisories separately from routine version-bump PRs.
-4. Under **Code scanning**, verify the existing CodeQL workflow is enabled and current alerts are reviewed. Do not enable a second overlapping default setup without checking for duplicate analyses.
-5. Under **Secret scanning**, enable secret scanning and push protection if available for this public repository.
-6. Review open alerts, dismiss only with a documented reason, and rotate any credential that was ever committed. Never copy secrets into Issues, PR comments or this repository.
-7. Record the enabled state and any alert disposition in a dated security review entry in `docs/STATUS.md`.
-
-## Milestones and issue triage
-
-The current issue inventory contains 13 open issues: 11 pre-existing plus dependency-triage issue #224 and cleanup-reliability issue #225; Phase 0 issue #222 closed automatically by merged PR #223. Seven open PRs comprise six Dependabot updates (#78, #81–#84 and #86) linked to #224 plus PR #226 linked to #225. PR #80 merged at `02ddb492b5944fd80471fd7322352ee1fd568543`. The connector can read and label issues but cannot create milestones in this session.
-
-Owner-only steps:
-
-1. Open **Issues → Milestones → New milestone**.
-2. Create `NATIVE-10`, `NATIVE-11`, `NATIVE-12`, `NATIVE-13`, `NATIVE-14`, `NATIVE-15`, `UX` and `DOCS / PHASE 0`.
-3. Open each active issue and assign exactly one milestone based on its acceptance scope; do not close device-QA issues merely because CI passes.
-4. Add missing area/severity/type labels where useful (for example `area:mt5`, `area:backup`, `area:ux`, `area:security`, `severity:high`, `type:qa`).
-5. Link every open PR to its tracking issue and keep the issue open until its acceptance criteria are verified.
-
-## Branch protection / ruleset for `main`
-
-The live repository inventory on 2026-12-09 found ruleset `Allow` (`28878097`) with `enforcement=disabled` and `rules=[]`. This is not active branch protection. The connected GitHub integration cannot enable or edit repository Administration settings.
-
-Owner-only activation steps:
-
-1. Open `https://github.com/kian-irani/trader-apk-project/settings/rules`.
-2. Select **New branch ruleset** and name it `Protect main`.
-3. Set **Enforcement status** to **Active** and target the branch name pattern `main`.
-4. Enable **Require a pull request before merging**. For this single-owner repository, do not require an additional approving reviewer unless a second trusted reviewer is configured; require conversation resolution if available.
-5. Enable **Require status checks to pass** and add only the stable Fast Gate context:
-   - `Android Debug + Room schema`
-
-   Heavy validation, CodeQL, dependency review, link checks, artwork export, workflow lint and the archived Legacy regression check are path-filtered, scheduled, manual or release gates; they must not be made required for ordinary PRs.
-6. Enable **Block force pushes** and **Restrict deletions** (or the equivalent ruleset toggles). Do not apply a rule that blocks the owner from emergency recovery without a documented bypass policy.
-7. Save the ruleset. Re-open it and verify it is **Active**, targets only `main`, and lists the intended checks.
-8. Open a small test PR and verify that merging is blocked while required checks are pending/failing and allowed only after the exact head passes. Never test by pushing directly to `main`.
-
-The stable PR check name is defined in `.github/workflows/ci.yml`. Verify its exact live context in GitHub before saving the ruleset.
-
-Linear history is optional; do not enable merge queue until it has been tested with the existing PR workflow.
-
-
-## CLI
-If GitHub CLI has repository-admin scope:
-
-```bash
-gh repo edit kian-irani/trader-apk-project \
-  --description "Persian-first native Android life & trading assistant built with Kotlin and Jetpack Compose." \
-  --add-topic android --add-topic kotlin --add-topic jetpack-compose \
-  --add-topic trading-journal --add-topic life-planner --add-topic personal-productivity \
-  --add-topic habit-tracker --add-topic offline-first --add-topic room-database \
-  --add-topic datastore --add-topic persian --add-topic farsi --add-topic rtl \
-  --add-topic risk-management --add-topic wellness --add-topic open-source
-```
-
-Set homepage only after Pages is live:
-
-```bash
-gh repo edit kian-irani/trader-apk-project --homepage https://kian-irani.github.io/trader-apk-project/
-```
+Any changes under GitHub Settings—including rulesets, Pages, social preview, security configuration, repository metadata and release administration—must be reported as unverified until the live setting is checked. No credentials or secrets belong in the repository.
