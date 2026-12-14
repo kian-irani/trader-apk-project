@@ -21,9 +21,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
+import ir.trader.journal.R
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.components.v2.traderEnter
 import ir.trader.journal.domain.model.DailyTaskState
@@ -48,7 +50,7 @@ fun DailyTimeline(
     val unscheduled = tasks.filter { it.startMinuteOfDay == null }
     val now = currentMinuteOfDay.coerceIn(0, 1439)
     if (scheduled.isEmpty() && unscheduled.isEmpty()) {
-        Text("برای این روز فعالیتی برنامه‌ریزی نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = modifier)
+        Text(stringResource(R.string.timeline_empty), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = modifier)
     } else {
         Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             var markerShown = false
@@ -64,7 +66,7 @@ fun DailyTimeline(
             }
             if (!markerShown) NowMarker(now)
             if (unscheduled.isNotEmpty()) {
-                Text("بدون زمان مشخص", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.timeline_unscheduled), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 unscheduled.forEachIndexed { index, task ->
                     val state = statuses.firstOrNull { it.taskId == task.id && it.dateEpochDay == dayEpoch }?.state
                         ?: DailyTaskState.PLANNED
@@ -82,18 +84,21 @@ fun DailyTimeline(
 
 @Composable
 private fun NowMarker(minute: Int) {
+    val timeLabel = formatTimelineMinute(minute)
+    val nowLabel = stringResource(R.string.timeline_now)
+    val announcement = stringResource(R.string.timeline_now_description, timeLabel)
     Row(
         modifier = Modifier.fillMaxWidth().testTag("timeline_now").semantics {
-            contentDescription = "اکنون، ${formatTimelineMinute(minute)}"
+            contentDescription = announcement
         },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
     ) {
-        Text(formatTimelineMinute(minute), modifier = Modifier.width(58.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+        Text(timeLabel, modifier = Modifier.width(58.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         Box(Modifier.size(18.dp), contentAlignment = Alignment.Center) {
             Box(Modifier.size(8.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
         }
-        Text("اکنون", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+        Text(nowLabel, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
     }
 }
 
@@ -104,6 +109,9 @@ private fun TimelineTaskRow(
     showUnscheduledTime: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
+    val stateLabel = timelineStateLabel(state)
+    val timeLabel = if (showUnscheduledTime) stringResource(R.string.timeline_without_time) else formatTimelineMinute(task.startMinuteOfDay ?: 0)
+    val announcement = stringResource(R.string.timeline_task_announcement, timeLabel, task.title, stateLabel)
     val markerColor = when (state) {
         DailyTaskState.DONE -> MaterialTheme.colorScheme.primary
         DailyTaskState.STARTED -> MaterialTheme.colorScheme.tertiary
@@ -116,14 +124,13 @@ private fun TimelineTaskRow(
         modifier = modifier.fillMaxWidth()
             .testTag("timeline_task_${task.id}")
             .semantics(mergeDescendants = true) {
-                val time = if (showUnscheduledTime) "بدون زمان" else formatTimelineMinute(task.startMinuteOfDay ?: 0)
-                contentDescription = "$time، ${task.title}، ${timelineStateLabel(state)}"
+                contentDescription = announcement
             },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
     ) {
         Text(
-            if (showUnscheduledTime) "—" else formatTimelineMinute(task.startMinuteOfDay ?: 0),
+            if (showUnscheduledTime) "—" else timeLabel,
             modifier = Modifier.width(58.dp),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -131,14 +138,14 @@ private fun TimelineTaskRow(
         Box(Modifier.width(18.dp).height(62.dp), contentAlignment = Alignment.Center) {
             Spacer(Modifier.width(2.dp).fillMaxHeight().background(MaterialTheme.colorScheme.outlineVariant))
             Box(Modifier.size(10.dp).clip(CircleShape).background(markerColor).semantics {
-                contentDescription = timelineStateLabel(state)
+                contentDescription = stateLabel
             })
         }
         Card(Modifier.weight(1f)) {
             Column(Modifier.fillMaxWidth().padding(TraderSpacing.md), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                 Text(task.title, style = MaterialTheme.typography.titleSmall)
                 Text(
-                    timelineStateLabel(state),
+                    stateLabel,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -152,11 +159,12 @@ private fun formatTimelineMinute(value: Int): String {
     return String.format(Locale.ROOT, "%02d:%02d", safe / 60, safe % 60)
 }
 
+@Composable
 private fun timelineStateLabel(state: DailyTaskState): String = when (state) {
-    DailyTaskState.DONE -> "انجام‌شده"
-    DailyTaskState.STARTED -> "شروع‌شده"
-    DailyTaskState.SKIPPED -> "ردشده"
-    DailyTaskState.CANCELLED -> "لغوشده"
-    DailyTaskState.RESCHEDULED -> "تغییرزمان‌یافته"
-    DailyTaskState.PLANNED -> "در انتظار"
+    DailyTaskState.DONE -> stringResource(R.string.timeline_state_done)
+    DailyTaskState.STARTED -> stringResource(R.string.timeline_state_started)
+    DailyTaskState.SKIPPED -> stringResource(R.string.timeline_state_skipped)
+    DailyTaskState.CANCELLED -> stringResource(R.string.timeline_state_cancelled)
+    DailyTaskState.RESCHEDULED -> stringResource(R.string.timeline_state_rescheduled)
+    DailyTaskState.PLANNED -> stringResource(R.string.timeline_state_planned)
 }
