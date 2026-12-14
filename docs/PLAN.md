@@ -25,7 +25,7 @@
 **وضعیت: In Progress — responsive navigation shell پیاده‌سازی شده؛ hinge-aware panes و device QA باقی است.**
 
 - [x] افزودن dependencyهای stable مربوط به Material 3 Adaptive و Navigation Suite؛ هیچ نسخه alpha وارد build اصلی نشده است.
-- [x] محاسبه WindowAdaptiveInfo با currentWindowAdaptiveInfoV2 در سطح shell؛ تصمیم بر اساس عرض/ارتفاع پنجره و posture است، نه مدل دستگاه.
+- [x] محاسبه WindowAdaptiveInfo با currentWindowAdaptiveInfo در سطح shell؛ تصمیم بر اساس عرض/ارتفاع پنجره و posture است، نه مدل دستگاه.
 - [x] Compact: NavigationBar؛ Medium/Expanded: NavigationRail؛ حفظ selected route، module filtering و save/restore back stack در resize.
 - [x] Settings/Backup/Onboarding/Welcome Tour بدون navigation suite؛ content width در پنجره‌های بزرگ حداکثر 1280dp و center-aligned.
 - [x] Compose/Robolectric regression برای Compact/Medium/Expanded، tabletop posture، hidden navigation و انتخاب مقصد.
