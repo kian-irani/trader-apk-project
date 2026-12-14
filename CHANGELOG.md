@@ -1,4 +1,6 @@
-## Unreleased — Native navigation, localization, motion and accessibility
+## Unreleased — Native navigation, localization, motion, accessibility and screenshot provenance
+
+- Audit screenshot provenance, remove legacy WebView PNGs with account-identifying content from current paths, and clarify which Robolectric baselines are active versus stale.
 
 - Split the Wellness Compose implementation into screen entry, workout, hydration/nutrition, and focus files without changing UI behavior or state ownership.
 - Split the Life Compose entry, Sleep, Habits and Reminders into focused Kotlin files while preserving Health Connect lifecycle and state ownership.

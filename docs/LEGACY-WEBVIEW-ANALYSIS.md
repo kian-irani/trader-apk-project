@@ -20,7 +20,7 @@
 فایل‌های دیگر آرشیو شامل `Notes.java`، آیکون‌ها، تصاویر مستندات، تنظیمات Gradle و کپی workflow هستند. این فهرست، موجودی خود آرشیو است و به معنی قابل انتقال بودن آن‌ها به محصول Native نیست.
 
 ### تصاویر موجود در ZIP و ارتباط با درخواست عکس اعلان
-آرشیو سه تصویر مستندات دارد: `docs/screenshots/today.png` (156,318 B)، `docs/screenshots/journal.png` (156,900 B) و `docs/screenshots/mt5.png` (178,408 B). هر سه Screenshot داخل ZIP از رابط خود نرم‌افزار هستند؛ `mt5.png` صفحه Positions/MT5 است و تصویر خام Notification اندروید نیست. علاوه بر ZIP، مالک در همین گفتگو دو Screenshot مستقل از Notification Shade گوشی ارسال کرد. در آن‌ها عنوان `LiteFinance-MT5-Demo` و پیام‌های واقعی Added Market، Deal entry/close، دو Position Modified و Added/Canceled Sell Limit دیده می‌شوند؛ متن/Regex و ترتیب رویدادهای قابل مشاهده با fixtureهای `docs/archive/legacy-web/tests/mt.js` تطبیق دارند. تصویرها شامل login کامل هستند؛ این شناسه در این سند، fixture، Log یا سورس تکرار نشده است. تست Legacy نیز تصریح می‌کند account در fixture جایگزین شده است.
+سه تصویر PNG مربوط به Today، Journal و MT5 در آرشیو قدیمی، تصاویر Legacy WebView هستند و مدرک تصویری اپ Native محسوب نمی‌شوند. این فایل‌ها در PR #430 از درخت فعلی مخزن حذف شدند؛ دلیل حذف، نبود provenance قابل‌بازتولید و وجود محتوای شناسایی‌کننده حساب بود. blobهای commitهای قدیمی هنوز در Git history باقی‌اند و در این تغییر تاریخچه بازنویسی نشده است. نام کاربری، شناسه یا جزئیات حساب در این مستند بازنشر نمی‌شود.
 
 ## 2. موتور واقعی تشخیص اعلان MT5 در نسخه اولیه
 
