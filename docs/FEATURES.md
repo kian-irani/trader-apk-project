@@ -23,8 +23,8 @@
 | Design system | Partial; P4 in progress | `TraderStateHost` قرارداد مشترک state با semantics و testTag پایدار را در Planner/Checklist/Life/Wellness/Reports/Trading list فراهم می‌کند؛ Empty و NoData جدا هستند؛ Welcome guide از Settings قابل بازگشایی و Backup busy/error دارد؛ adoption سایر مقصدها، Heavy/TalkBack و Device QA باز است |
 | Navigation iconography | Integrated | مقصدهای primary و secondary از Material vector ImageVector استفاده می‌کنند؛ متن glyph/کاراکتر در bottom navigation حذف شده است |
 | UI localization | Partial; UI-I18N in progress | Navigation و Wellness و Life/Sleep/Habits/Reminders از resources جفت‌شدهٔ English/Persian استفاده می‌کنند؛ settings.localeTag Android Resources/LocalContext و RTL/LTR را هم‌زمان تنظیم می‌کند؛ scanner scope به Navigation + Wellness + Life گسترش یافته؛ Dashboard و سایر screenها و full-tree gate باز هستند |
-| Adaptive layouts | Planned; O4 open | Window size class، NavigationRail، foldable posture و multi-window هنوز پیاده نشده‌اند |
-| Motion / reduced motion | Partial | TraderMotionV2 و helper کاهش حرکت برای بخشی از fade/skeleton موجود است؛ navigation/screen transitions و پوشش preference سراسری هنوز ناقص است |
+| Adaptive layouts | Blocked; O4 blocked | Material3 Navigation Suite در dependency baseline پین‌شده موجود نیست؛ نسخهٔ adaptive 1.3.0 نیازمند AGP 9.1/compileSdk 37 است، بنابراین جایگزین سازگار با compileSdk 36/AGP 8.13 باید بدون ارتقای toolchain طراحی و تست شود |
+| Motion / reduced motion | Partial; UI-MOTION in progress | ترجیح محلی reduceMotion در DataStore و Settings، Observer تنظیم Android Animator duration scale، list entrance، hero progress و skeleton در policy مشترک؛ تست policy/persistence/system observer افزوده شده؛ audit صفحه‌های باقی‌مانده و Heavy UI suite هنوز باز است |
 | Accessibility | Partial | semantics پایه در اجزای مشترک و برخی کارت‌ها وجود دارد؛ پوشش صفحه‌ای، font scale کامل و TalkBack روی دستگاه تأیید نشده است |
 | Screenshot evidence | Partial | فقط دو Roborazzi/Robolectric Compose render با provenance مستند است؛ این‌ها emulator یا physical-device screenshot نیستند؛ سایر PNG/previewها نیازمند audit منشأ هستند |
 
