@@ -2,20 +2,22 @@
 
 Project: github.com/kian-irani/trader-apk-project
 
-This manual implements `AGENTS.md`. The owner is not a developer; do not ask for routine approval or repeat questions already answered in the repository. Use documented defaults, record assumptions and leave owner-only work under Needs-User.
+This manual implements `AGENTS.md`. The owner is not a developer and never approves, confirms or chooses anything during routine work. Never end a message with a question or a request for approval. Decide with the safest documented assumption, record it in one line, and continue. If a capability is missing, choose the best available alternative, record it and move to the next item. Only GitHub Settings problems and physical-device QA are outside the agent's reach; report each once under Needs-User with the exact error.
 
 ## 1. Delivery model
 
-- Work only on `main`. Do not create branches, tags, PRs or draft PRs. One logical task is delivered in small commit slices with message `<area>: <what> (PLAN <id>)`.
+- `main` is the only branch of this repository: the owner deleted every other branch on 2026-12-15 (D14). Work only on `main`. Never create any other ref (branch, tag, fork, PR or draft PR), not for backup, testing or a fix. One logical task is delivered in small commit slices with message `<area>: <what> (PLAN <id>)`.
 - The agent may work through a local clone or the GitHub connector. In a local clone, only `main` is writable: uncommitted changes are temporary and every delivered change must be committed and pushed to `main`. With connector-only access, a change not committed on `main` does not exist. Git history is the backup.
 - Commit and push directly to main. Never force-push, reset, rewrite history or use another ref as a fallback. After each commit, verify `git status` is clean in a local clone.
 - If GitHub rejects a push, stop and report the exact error and the owner setting required. For example, an active ruleset requiring a pull request must be changed by the owner; do not work around it.
 - CI is the only compiler/validator available to the agent. After every push, wait for `Android Debug + Room schema` on that exact SHA before the next push. A green result on another SHA is not evidence.
 - If main is red, fixing main is the task. Owner-only work is never marked Done.
+- Dependabot is disabled by the owner (D15). The agent does not create, merge or manage dependency-update branches or PRs. Dependency and toolchain upgrades are made only as explicit PLAN tasks, with exact-SHA CI.
+- A push made by the `github-actions[bot]` identity with `GITHUB_TOKEN` (the Room snapshot recorder) does not trigger CI. Verify its result with the next real commit.
 
 ## 2. The work cycle for every task
 
-1. **SYNC:** Read `AGENTS.md`, `docs/PLAN.md` and `docs/STATUS.md`. In a local clone, run `git fetch origin`, switch to `main`, fast-forward with `git pull --ff-only origin main`, and confirm `git status` is clean. With connector-only access, inspect the latest `main` and its files. Check current main HEAD, its CI and the latest workflow outcomes. If main is red, fix it first.
+1. **SYNC:** Read `AGENTS.md`, `docs/PLAN.md`, `docs/STATUS.md` and `docs/reports/PROGRESS.md`; never redo a task that PROGRESS already logs as green. In a local clone, run `git fetch origin`, switch to `main`, fast-forward with `git pull --ff-only origin main`, and confirm `git status` is clean. With connector-only access, inspect the latest `main` and its files. Check current main HEAD, its CI and the latest workflow outcomes. If main is red, fix it first.
 2. **PICK:** Select the first Ready/In Progress group in PLAN that is not owner-only. Preserve group order, priorities and acceptance criteria.
 3. **SLICE:** Split work so each slice builds/tests alone: pure domain + unit tests, then Room, then UI wiring. Do not begin an unrelated group while a dependency is incomplete.
 4. **BLIND-BUILD CHECK:** Complete the checklist in section 3 before every commit.
@@ -58,20 +60,20 @@ The docs-sync command also runs the local link and repository-showcase checks. W
 
 ## 4. Task close-out
 
-Only after CI is green on the task's exact SHA:
+Only after CI is green on the task's exact SHA. Close the task in every document it affects, not only in PLAN.
 
-a. In `docs/PLAN.md`, tick exactly the acceptance boxes completed and verified by source/tests/CI. Do not tick partial, untested or uncommitted work.
+a. In `docs/PLAN.md`, tick exactly the acceptance boxes completed and verified by source/tests/CI. Do not tick partial, untested or uncommitted work. Keep finished items and groups; set a group to Done only when every box is ticked and verified.
 
-b. Update `docs/STATUS.md` (maximum 40 lines; preserve the single canonical three-column milestone table), `CHANGELOG.md` under the single `[Unreleased]` heading (one line), `docs/FEATURES.md` and the current-state lines in both READMEs. State only what exists today.
+b. Update the always-required documents: `docs/STATUS.md` (maximum 40 lines; preserve the single canonical three-column milestone table; one Next action), `CHANGELOG.md` under the single `## Unreleased` heading (one line) and `docs/reports/PROGRESS.md`.
 
-c. Append one line to `docs/reports/PROGRESS.md`:
-`date | task id | commit SHA | CI result on that SHA | one-sentence outcome`.
+c. Update every other document that the change touches, using the matrix in section 7. State only what exists today. A document that the change does not touch stays unchanged; list the documents you updated in the PROGRESS line.
 
-d. Commit the close-out documentation together and verify `Android Debug + Room schema` on that docs commit's exact SHA before the next push.
+d. Append one line to `docs/reports/PROGRESS.md`:
+`date | task id | commit SHA | CI result on that SHA | one-sentence outcome. Docs: <files updated>`.
 
-e. Send a three-line Persian chat report: **Done** / **CI on exact SHA** / **Next**.
+e. Commit the close-out documentation as its own commit `docs: close <task id> (PLAN <id>)` immediately after the code commit is green, and verify `Android Debug + Room schema` on that docs commit's exact SHA before pushing the next code commit.
 
-A group remains in PLAN after completion. Set its status to Done only when every checkbox in that group is ticked and verified.
+f. Send a three-line Persian chat report: **Done** / **CI on exact SHA** / **Next**.
 
 ## 5. Phase close-out and phase report
 
@@ -120,6 +122,24 @@ Each fact has one owner document:
 
 Living docs contain no SHAs, workflow run IDs or PR numbers. Commit SHAs belong only in `docs/reports/`; exact CI run references may be recorded in a phase report under reports/. Do not duplicate the same fact across documents; link to its canonical owner.
 
+**Documentation update matrix (used by task and phase close-out)**
+
+| Change | Documents to update in the same close-out |
+|---|---|
+| Every task | `PLAN.md`, `STATUS.md`, `CHANGELOG.md`, `reports/PROGRESS.md` |
+| User-visible feature or behaviour | `FEATURES.md`, `USER-GUIDE.md`; `FAQ.md` / `TROUBLESHOOTING.md` when users will ask or hit it; README feature line only for headline features |
+| Room schema, migration or backup codec | `README.md`, `README.fa.md`, `FEATURES.md`, `STATUS.md` (each must name exactly one Room schema version and one backup codec version equal to the source), `ARCHITECTURE.md`, `app/schemas/README.md` only if the process changes |
+| MT5 import or notification logic | `METATRADER-LOGGING.md`, `FEATURES.md`, `USER-GUIDE.md`, `TROUBLESHOOTING.md` |
+| UI/UX components, tokens, motion or accessibility | `DESIGN_SYSTEM.md`, `TRANSLATIONS.md` (strings, RTL), `FEATURES.md`; `SCREENSHOTS.md` when images change |
+| Build, CI, toolchain or test gates | `BUILD_AND_TEST.md`, `BUILDING.md`, `TROUBLESHOOTING.md`, the CI line of `STATUS.md`; `DECISIONS.md` if the decision is durable |
+| Permissions, privacy or security | `PRIVACY.md`, `SECURITY.md`, `FEATURES.md`, `USER-GUIDE.md`; a new permission needs the owner (D12) |
+| Package layering or repository layout | `ARCHITECTURE.md`, `STRUCTURE.md` |
+| Phase scope or exit status | `MASTER_ROADMAP.md`, the STATUS milestone row |
+| New durable decision | `DECISIONS.md` (next free D-number) |
+| Phase complete (every box ticked and verified) | `reports/phases/<GROUP-ID>.md` from `_TEMPLATE.md`, PLAN group set to Done, `MASTER_ROADMAP.md`, STATUS row |
+
+`AGENTS.md`, this manual, `REPO-SETTINGS.md` and `REPOSITORY_PROFILE.md` are owner-maintained governance documents: change them only when a rule or a real setting changes, with a minimal edit and a DECISIONS entry.
+
 ## 8. CI policy
 
 - Fast Gate runs on pushes to `main` and has the stable required check name `Android Debug + Room schema`. It validates Room snapshots, Native safety/runtime/quality, local docs consistency, then runs `./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug`.
@@ -129,7 +149,7 @@ Living docs contain no SHAs, workflow run IDs or PR numbers. Commit SHAs belong 
 - Pushes to main must not cancel earlier main CI runs. Cancellation may apply only to pull_request events where the workflow supports that event.
 - CI is not physical-device QA. It does not prove Galaxy A53 behavior, accessibility hardware testing, production signing or Play Store readiness.
 
-## 9. Pre-approved owner decisions (D1–D13)
+## 9. Pre-approved owner decisions (D1–D15)
 
 - **D1 MT5 auto-logging:** exact account + ticket; unambiguous events may be applied automatically with audit and Undo; ambiguous/incomplete events go to Review; raw notification text stays transient; no orders.
 - **D2 Trade screenshots:** Android Photo Picker (no permission); app-private copy, max 1600 px JPEG and max 20 per trade; exclude from backup by default; no CAMERA or READ_MEDIA permission.
@@ -144,10 +164,13 @@ Living docs contain no SHAs, workflow run IDs or PR numbers. Commit SHAs belong 
 - **D11 Repository presentation:** bilingual README, banner, diagrams and screenshots are generated from repository sources; do not ask the owner for images.
 - **D12 Permission boundary:** USE_BIOMETRIC is pre-approved. Every other permission not already listed in AGENTS section 4 requires the owner.
 - **D13 Delivery:** the agent commits directly to main; no PRs or topic branches.
+- **D14 Single branch:** on 2026-12-15 the owner deleted every branch except `main`. No other ref is ever created; old work is recovered only by reading commits by SHA and porting them onto `main` as small commits.
+- **D15 Dependency updates:** Dependabot is disabled (no `.github/dependabot.yml`, alerts and security updates off in GitHub settings). Dependency and toolchain changes are explicit PLAN tasks; the agent never touches the dependency-update bot.
 
 ## 10. Room/backup/MT5 rules
 
 - Every feature group that changes Room uses one migration, a generated KSP schema snapshot, data-preservation tests, a backup codec version bump and backward-compatible restore tests. Never hand-edit schema JSON.
+- `.github/workflows/room-schema-autorecord.yml` records the generated KSP snapshots on `main` as `github-actions[bot]` after a Room source push. Because a bot push does not trigger CI, verify the recorded snapshots with the next real commit. The validator requires committed snapshots for every version from 1 to the current version.
 - Prefer additive tables or nullable columns. Reproduce migration failures with fixture-level tests using committed schemas before changing implementation.
 - Never invent balances, contract/tick values, prices, lot sizes or sizing inputs. Unknown values remain unknown and sizing remains disabled until all required user-entered metadata is valid.
 - MT5 import is opt-in and requires both Android Notification Access and separate in-app consent. Parse structured events locally; raw notification text and credentials are never persisted.
@@ -166,12 +189,14 @@ Living docs contain no SHAs, workflow run IDs or PR numbers. Commit SHAs belong 
 
 ## 12. Owner-only items
 
-Always list under Needs-User; never mark Done: Galaxy A53 physical-device QA; repository/ruleset/security settings; production signing and Play Store; GitHub Release edits; deleting refs; Dependabot approvals; and milestone administration. Do not claim that any of these is complete without direct evidence.
+Always list under Needs-User with the exact error or requirement; never mark Done: Galaxy A53 physical-device QA; GitHub Settings (rulesets, repository metadata, Pages, social preview, security configuration); production signing and Play Store; GitHub Release edits; and milestone administration. Do not claim that any of these is complete without direct evidence. There are no other branches to delete and no dependency-update PRs to approve.
 
 ## 13. Lessons
 
 - Kotlin files using Compose `var/val ... by remember` must import `runtime.getValue`; mutable `var` also needs `runtime.setValue`. Imports do not follow declarations during extraction.
 - MT5 consent validators must scan the owning feature package, not a former monolithic screen filename.
+- A Room version bump also requires updating the legacy migration fixture tests that rewind from the current version (new tables to drop, expected `user_version`) and every living document that names the Room schema version. `scripts/check-docs-sync.py` and the README showcase validator fail otherwise.
+- Do not write new validators, policy tests or workflow tests for the process itself. Fix only what is broken.
 
 ## 14. Post-release phases
 
