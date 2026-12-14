@@ -115,6 +115,25 @@ class OnboardingSettingsScreenTest {
     }
 
     @Test
+    fun reduceMotionPreferenceCanBeEnabledAndSavedFromAppearanceSettings() {
+        var saved: AppSettings? = null
+        composeRule.setContent {
+            TraderJournalTheme {
+                SettingsScreen(
+                    settings = AppSettings(hasCompletedOnboarding = true),
+                    initialGroup = "appearance",
+                    onSave = { saved = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("settings_reduce_motion").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_save").performScrollTo().performClick()
+
+        composeRule.runOnIdle { assertTrue(saved?.reduceMotion == true) }
+    }
+
+    @Test
     fun settingsCanOpenDirectlyToAppearanceGroup() {
         composeRule.setContent {
             TraderJournalTheme {
