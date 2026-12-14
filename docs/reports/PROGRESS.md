@@ -6,3 +6,4 @@
 2026-12-14 | RESCUE-0 | 4f4a9464e1842f5488fd8051dd10bd021853c98c | Android Debug + Room schema: success | Audited current main, 107 PLAN checkboxes, 11 STATUS rows, 82 FEATURES rows, current workflow/request state and all 66 divergent branches.
 2026-12-14 | RESCUE-2.1 | 49279c70c434c698de0f38bbd2cd201ef9755368 | Android Debug + Room schema: success | Rewrote AGENTS and Operating Manual Revision 4 to the main-only delivery model with task/phase reporting rules.
 2026-12-14 | RESCUE-0 | 8f8d5c1b7af1f02cf846e115c25ac45a7f09b3c4 | Android Debug + Room schema: success | Refreshed the truth audit against current main, exact-SHA CI, open candidate, 66 divergent branches and 116 archive tags.
+2026-12-14 | RESCUE-1 | 42dafeef3f3131ab5115a4f570516e5ea519e7cf | Android Debug + Room schema: success; Workflow lint: success | Main-push Workflow lint no longer cancels earlier runs; Pages retains intentional latest-deployment coalescing.

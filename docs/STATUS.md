@@ -2,7 +2,7 @@
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main baseline: VERSION 1.0-dev · Room schema v14 · full-app backup codec v11.
 Room artifact: source is v14; committed snapshots currently end at v13; Fast Gate generates and validates v14 on the runner.
-CI: Android Debug + Room schema is green on current main; latest Workflow lint and Legacy regression successes are on earlier main commits, not current HEAD.
+CI: Android Debug + Room schema is green on current main; Workflow lint passed on the latest workflow-policy change; Legacy regression is path-filtered.
 ## Milestone states
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
@@ -21,7 +21,7 @@ CI: Android Debug + Room schema is green on current main; latest Workflow lint a
 - Runtime بومی Kotlin/Compose و ذخیره‌سازی محلی Room/DataStore است؛ WebView در Android runtime نیست.
 - ۶۱۳ کلید English و Persian جفت و یکسان‌اند؛ bottom navigation از Material vector icons استفاده می‌کند.
 - Backup codec v11 decoder نسخه‌های v1 تا v11 را می‌پذیرد؛ مقادیر ناشناخته جعل نمی‌شوند.
-- Fast Gate روی main سبز است؛ snapshot v14 در runner تولید و validate می‌شود، اما هنوز در tree ثبت‌شده نیست.
+- Fast Gate روی main سبز است؛ snapshot v14 در runner تولید و validate می‌شود، اما هنوز در tree ثبت‌شده نیست. Workflow lint نیز پس از اصلاح concurrency سبز شده است.
 - آخرین cleanup خودکار: صفر ref حذف شد و ۶۷ ref حفظ شد؛ ممیزی جاری در docs/reports/DOCS-AUDIT.md است.
 ## Open work
 - RESCUE-2.2/2.3: راهنماهای مشارکت، docs hub، تنظیمات، READMEها و Roadmap هنوز کامل هم‌راستا نشده‌اند.

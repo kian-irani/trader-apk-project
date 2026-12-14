@@ -5,10 +5,10 @@
 > ترتیب گروه‌ها اولویت اجراست؛ هر تسک با commit کوچک روی main، تست و گیت exact-head تحویل می‌شود.
 
 ## 0. REPOSITORY-RESCUE — بازگردانی نظم مخزن و تعیین تکلیف کارهای موجود
-**وضعیت: In Progress — ممیزی جاری و governance اصلی ثبت شده؛ contribution/hub/README/settings، اصلاح workflow، تعیین تکلیف درخواست باز و manifest شاخه‌ها باقی است.**
+**وضعیت: In Progress — ممیزی و اصلاح concurrency انجام شده؛ هم‌ترازی اسناد، تعیین تکلیف درخواست باز و manifest شاخه‌ها باقی است.**
 
 - [x] RESCUE-0: ممیزی وضعیت main و CI، درخواست باز، وضعیت Room/backup/toolchain/SDK/resources، ۶۶ شاخه با مقایسهٔ تازه و ۱۱۶ تگ archive/ در `docs/reports/DOCS-AUDIT.md` ثبت شد؛ گزارش قبلی فقط snapshot تاریخی است.
-- [ ] RESCUE-1: سیاست لغو اجرا در Fast Gate و Legacy archive validation فقط برای pull_request است؛ تنظیم push-to-main در `workflow-lint.yml` و `pages.yml` هنوز اصلاح نشده و validator باید مطابق policy باقی بماند.
+- [x] RESCUE-1: Fast Gate، Legacy archive validation و Workflow lint در pushهای main اجرای قبلی را لغو نمی‌کنند؛ لغو فقط برای pull_request است. Pages عمداً latest-deployment-wins دارد و screenshot-baseline-commit فقط دستی اجرا می‌شود؛ validator و Workflow lint سبز هستند.
 - [x] RESCUE-2.1: بازنویسی `AGENTS.md` (کمتر از ۸۰ خط) و Operating Manual Revision 4 با مدل main-only و ۱۴ بخش؛ حفظ Hard Rules، D1–D13، Fast/Heavy gates، Room/Backup/MT5، UX و owner-only.
 - [ ] RESCUE-2.2: اصلاح `CONTRIBUTING.md`، `docs/CONTRIBUTING.md`، `docs/README.md`، `docs/STRUCTURE.md`، `docs/REPO-SETTINGS.md` و `docs/DECISIONS.md`؛ افزودن D13 و حذف راهنمای قدیمی شاخه/PR.
 - [ ] RESCUE-2.3: اصلاح READMEهای دوزبانه، `docs/BUILD_AND_TEST.md` و `docs/REPOSITORY_PROFILE.md`؛ جست‌وجوی مجدد اسناد زنده برای دستورالعمل متناقض؛ اجرای docs-sync و link checks.

@@ -4,7 +4,7 @@
 
 - Align the root agent contract and Operating Manual with the direct-main delivery model, exact-SHA Fast Gate, three-attempt root-cause policy and per-task documentation close-out.
 
-- Record the current repository rescue inventory and prevent main-push Fast Gate / Legacy runs from being cancelled by later pushes; align the workflow policy validator with the concurrency rule.
+- Record the current repository rescue inventory and preserve main-push Fast Gate, Legacy archive validation and Workflow lint runs from cancellation; keep Pages on latest-deployment-wins and align the workflow policy validator.
 
 - Reconcile architecture/build guidance, roadmap, feature inventory, bilingual summaries and showcase-validator expectations with the current Room v14 / backup codec v11 Native baseline; record the blocked Trade Edit Compose dialog-host regression without claiming the UI slice merged.
 
