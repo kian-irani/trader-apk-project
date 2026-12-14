@@ -7,15 +7,15 @@ This manual implements `AGENTS.md`. The owner is not a developer; do not ask for
 ## 1. Delivery model
 
 - Work only on `main`. Do not create branches, tags, PRs or draft PRs. One logical task is delivered in small commit slices with message `<area>: <what> (PLAN <id>)`.
-- The GitHub connector has no working tree. A change that is not committed on main does not exist. Git history is the backup.
-- Commit and push directly to main. Never force-push, reset, rewrite history or use another ref as a fallback.
+- The agent may work through a local clone or the GitHub connector. In a local clone, only `main` is writable: uncommitted changes are temporary and every delivered change must be committed and pushed to `main`. With connector-only access, a change not committed on `main` does not exist. Git history is the backup.
+- Commit and push directly to main. Never force-push, reset, rewrite history or use another ref as a fallback. After each commit, verify `git status` is clean in a local clone.
 - If GitHub rejects a push, stop and report the exact error and the owner setting required. For example, an active ruleset requiring a pull request must be changed by the owner; do not work around it.
 - CI is the only compiler/validator available to the agent. After every push, wait for `Android Debug + Room schema` on that exact SHA before the next push. A green result on another SHA is not evidence.
 - If main is red, fixing main is the task. Owner-only work is never marked Done.
 
 ## 2. The work cycle for every task
 
-1. **SYNC:** Read `AGENTS.md`, `docs/PLAN.md` and `docs/STATUS.md`. Check current main HEAD, its CI and the latest workflow outcomes. If main is red, fix it first.
+1. **SYNC:** Read `AGENTS.md`, `docs/PLAN.md` and `docs/STATUS.md`. In a local clone, run `git fetch origin`, switch to `main`, fast-forward with `git pull --ff-only origin main`, and confirm `git status` is clean. With connector-only access, inspect the latest `main` and its files. Check current main HEAD, its CI and the latest workflow outcomes. If main is red, fix it first.
 2. **PICK:** Select the first Ready/In Progress group in PLAN that is not owner-only. Preserve group order, priorities and acceptance criteria.
 3. **SLICE:** Split work so each slice builds/tests alone: pure domain + unit tests, then Room, then UI wiring. Do not begin an unrelated group while a dependency is incomplete.
 4. **BLIND-BUILD CHECK:** Complete the checklist in section 3 before every commit.
@@ -41,6 +41,20 @@ This manual implements `AGENTS.md`. The owner is not a developer; do not ask for
 - Every file using Compose delegated state `by remember` imports `androidx.compose.runtime.getValue`; mutable state also imports `setValue`.
 - Every new public function has a JVM test.
 - Every new user-visible string exists in both `app/src/main/res/values/strings.xml` and `app/src/main/res/values-fa/strings.xml`.
+
+**Local validation before every push (when a local clone is available)**
+
+Run the validators from the repository root:
+
+```bash
+python3 scripts/validate-native-safety.py
+python3 scripts/validate-native-runtime.py
+python3 scripts/validate-native-quality.py
+python3 scripts/test-docs-sync-policy.py
+DOCS_SYNC_LOCAL_ONLY=1 python3 scripts/check-docs-sync.py
+```
+
+The docs-sync command also runs the local link and repository-showcase checks. When the Android SDK and dependencies are available, also run `./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug`. If the clone, Python dependencies, Android SDK or Gradle dependencies are unavailable, do not fight the environment: report what was not run and use GitHub CI as the compiler. Never state a local check passed unless it was run.
 
 ## 4. Task close-out
 

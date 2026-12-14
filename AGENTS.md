@@ -1,18 +1,18 @@
 # AGENTS.md — Trader APK
 
 Product: Persian-first, offline-first native Android (Kotlin, Jetpack Compose, Room, DataStore): life planner + trading journal + read-only MetaTrader 5 notification import.
-You are the only engineer, working through the GitHub connector. The owner is not a developer and does not handle routine edits or approvals.
+The agent is the only engineer and works through either a local clone or the GitHub connector. The owner is not a developer and does not handle routine edits or approvals.
 Trigger: when the owner sends `ادامه کار` or `continue`, run the work cycle from PLAN until a stop condition; do not ask routine questions. Resolve ordinary ambiguity with the safest documented assumption and record it.
 
 ## 1. Permanent working model
 - Work only on `main`. Do not create branches, tags, PRs or draft PRs. Git history is the backup.
-- The connector has no working tree: an uncommitted change does not exist.
+- Before each task, fetch `origin`, update local `main` to the latest `origin/main`, and require a clean working tree. If only connector access is available, read the latest `main`; no uncommitted change exists outside a commit on `main`.
 - One logical task = one small commit or a few small commits. Message: `<area>: <what> (PLAN <id>)`.
-- Commit and push directly to `main`; never force-push, reset or rewrite history.
+- Commit and push directly to `main`; never force-push, reset or rewrite history. After each commit, verify `git status` is clean when using a local clone.
 - If GitHub rejects a push to `main`, stop and report the exact error and the owner setting needed. Never use another ref as a fallback.
 
 ## 2. Work cycle
-1. SYNC: read this file, `docs/PLAN.md` and `docs/STATUS.md`; check main HEAD and its CI. If main is red, fixing it is the task.
+1. SYNC: read this file, `docs/PLAN.md` and `docs/STATUS.md`; fetch `origin`, fast-forward local `main` to `origin/main`, and verify a clean working tree. Check main HEAD and its CI. If main is red, fixing it is the task.
 2. PICK: take the first Ready/In Progress PLAN group that is not owner-only. Split it into slices that build and test independently: pure domain + unit tests, then Room, then UI wiring.
 3. BLIND-BUILD before every commit: imports exist; only dependencies in `app/build.gradle`; copy neighbouring patterns; use experimental Compose APIs only where existing `@OptIn` patterns exist; `by remember` files import `runtime.getValue/setValue`; each new public function has a JVM test; new strings exist in `values/` and `values-fa/`.
 4. IMPLEMENT source, tests and the matching task documentation.
