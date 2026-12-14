@@ -49,7 +49,7 @@ internal fun AppNavigationSuite(
             if (showNavigation) {
                 destinations.forEach { destination ->
                     NavigationSuiteItem(
-                        modifier = Modifier.testTag("app_navigation_\${destination.route}"),
+                        modifier = Modifier.testTag("app_navigation_" + destination.route),
                         selected = current == destination,
                         onClick = { onNavigate(destination) },
                         icon = { Icon(destination.icon, contentDescription = null) },
