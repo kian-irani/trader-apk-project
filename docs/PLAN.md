@@ -157,7 +157,7 @@
 ## 15. RC — نسخهٔ انتشار
 **وضعیت: Blocked تا اتمام گروه‌های MT5 و UI/UX و QA مالک.**
 
-- [ ] همه گروه‌های UI-I18N، O4، UI-MOTION، UI-A11Y، UI-REFACTOR، UI-TODAY-TRADING و UI-SCREENSHOTS تکمیل و ادغام شوند.
+- [ ] همه گروه‌های UI-I18N، O4، UI-MOTION، UI-A11Y، UI-TODAY-TRADING و UI-SCREENSHOTS تکمیل و ادغام شوند.
 - [ ] TRADE-EDIT B2/C و MT5-LIFECYCLE code tests سبز؛ Fast Gate exact-head، Heavy/release gate و docs-sync سبز.
 - [ ] هیچ literal فارسی UI باقی نماند؛ screenshot و changelog دقیق باشند؛ app version/release notes با قابلیت‌های واقعی برابر.
 - [ ] مالک: نصب/upgrade و smoke روی Galaxy A53، TalkBack/font scale/RTL، MT5 lifecycle، Health Connect، SAF، alarms/Doze/reboot را انجام دهد.
