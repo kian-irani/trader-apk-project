@@ -67,6 +67,8 @@ data class HabitLogEntity(
     Index(value = ["openedAtEpochMillis"]),
     Index(value = ["symbol"]),
     Index(value = ["setupId"]),
+    Index(value = ["accountProfileId"]),
+    Index(value = ["instrumentProfileId"]),
 ])
 data class TradeRecordEntity(
     @PrimaryKey val id: String, val symbol: String, val direction: String, val entryPrice: Double,
@@ -85,6 +87,8 @@ data class TradeRecordEntity(
     val initialStopLoss: Double? = null,
     val manualMarkPrice: Double? = null,
     val manualMarkAtEpochMillis: Long? = null,
+    val accountProfileId: String? = null,
+    val instrumentProfileId: String? = null,
 ) {
     init {
         require(accountAlias == null || (accountAlias == accountAlias.trim() && accountAlias.isNotBlank() && accountAlias.length <= 64))
@@ -93,6 +97,44 @@ data class TradeRecordEntity(
     }
 }
 
+
+@Entity(
+    tableName = "trading_account_profiles",
+    indices = [Index(value = ["isArchived"]), Index(value = ["name"])],
+)
+data class TradingAccountProfileEntity(
+    @PrimaryKey val id: String,
+    val name: String,
+    val currencyCode: String,
+    val balance: Double?,
+    val equity: Double?,
+    val riskBasis: String?,
+    val riskPercent: Double?,
+    val confirmedAtEpochMillis: Long?,
+    val archivedAtEpochMillis: Long?,
+    val createdAtEpochMillis: Long,
+    val updatedAtEpochMillis: Long,
+)
+
+@Entity(
+    tableName = "trading_instrument_profiles",
+    indices = [Index(value = ["isArchived"]), Index(value = ["symbol"])],
+)
+data class TradingInstrumentProfileEntity(
+    @PrimaryKey val id: String,
+    val symbol: String,
+    val contractSize: Double?,
+    val tickSize: Double?,
+    val tickValuePerLot: Double?,
+    val tickValueCurrencyCode: String?,
+    val minimumVolume: Double?,
+    val maximumVolume: Double?,
+    val volumeStep: Double?,
+    val confirmedAtEpochMillis: Long?,
+    val archivedAtEpochMillis: Long?,
+    val createdAtEpochMillis: Long,
+    val updatedAtEpochMillis: Long,
+)
 
 @Entity(
     tableName = "trade_attachments",
@@ -369,6 +411,40 @@ interface TradingPeriodGoalDao {
     @Query("DELETE FROM trading_period_goals WHERE id = :id")
     suspend fun delete(id: String)
     @Query("DELETE FROM trading_period_goals")
+    suspend fun clearAll()
+}
+
+@Dao
+interface TradingAccountProfileDao {
+    @Query("SELECT * FROM trading_account_profiles WHERE (:includeArchived = 1 OR archivedAtEpochMillis IS NULL) ORDER BY name COLLATE NOCASE ASC")
+    fun observeAll(includeArchived: Boolean): Flow<List<TradingAccountProfileEntity>>
+
+    @Query("SELECT * FROM trading_account_profiles WHERE id = :id LIMIT 1")
+    suspend fun getById(id: String): TradingAccountProfileEntity?
+
+    @Upsert suspend fun upsert(profile: TradingAccountProfileEntity)
+
+    @Query("UPDATE trading_account_profiles SET archivedAtEpochMillis = :archivedAtEpochMillis, updatedAtEpochMillis = :updatedAtEpochMillis WHERE id = :id AND archivedAtEpochMillis IS NULL")
+    suspend fun archive(id: String, archivedAtEpochMillis: Long, updatedAtEpochMillis: Long): Int
+
+    @Query("DELETE FROM trading_account_profiles")
+    suspend fun clearAll()
+}
+
+@Dao
+interface TradingInstrumentProfileDao {
+    @Query("SELECT * FROM trading_instrument_profiles WHERE (:includeArchived = 1 OR archivedAtEpochMillis IS NULL) ORDER BY symbol COLLATE NOCASE ASC")
+    fun observeAll(includeArchived: Boolean): Flow<List<TradingInstrumentProfileEntity>>
+
+    @Query("SELECT * FROM trading_instrument_profiles WHERE id = :id LIMIT 1")
+    suspend fun getById(id: String): TradingInstrumentProfileEntity?
+
+    @Upsert suspend fun upsert(profile: TradingInstrumentProfileEntity)
+
+    @Query("UPDATE trading_instrument_profiles SET archivedAtEpochMillis = :archivedAtEpochMillis, updatedAtEpochMillis = :updatedAtEpochMillis WHERE id = :id AND archivedAtEpochMillis IS NULL")
+    suspend fun archive(id: String, archivedAtEpochMillis: Long, updatedAtEpochMillis: Long): Int
+
+    @Query("DELETE FROM trading_instrument_profiles")
     suspend fun clearAll()
 }
 
@@ -690,7 +766,7 @@ interface Mt5NotificationInboxDao {
 @Database(
     entities = [
         PlannerTaskEntity::class, PlannerTemplateEntity::class, DailyTaskStatusEntity::class, SleepRecordEntity::class, HabitEntity::class,
-        HabitLogEntity::class, TradeRecordEntity::class, TradeEditHistoryEntity::class, TradeAttachmentEntity::class, TradeSetupEntity::class, TradingPeriodGoalEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
+        HabitLogEntity::class, TradeRecordEntity::class, TradeEditHistoryEntity::class, TradeAttachmentEntity::class, TradeSetupEntity::class, TradingPeriodGoalEntity::class, TradingAccountProfileEntity::class, TradingInstrumentProfileEntity::class, WorkoutPlanEntity::class, WorkoutSessionEntity::class,
         ExerciseSetEntity::class, HydrationEntryEntity::class, NutritionEntryEntity::class, FocusSessionEntity::class,
         CalendarEventEntity::class, FinanceTransactionEntity::class, Mt5TradeIdentityEntity::class, Mt5NotificationInboxEntity::class,
     ],
@@ -707,6 +783,8 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun tradeAttachmentDao(): TradeAttachmentDao
     abstract fun tradeSetupDao(): TradeSetupDao
     abstract fun tradingPeriodGoalDao(): TradingPeriodGoalDao
+    abstract fun tradingAccountProfileDao(): TradingAccountProfileDao
+    abstract fun tradingInstrumentProfileDao(): TradingInstrumentProfileDao
     abstract fun workoutDao(): WorkoutDao
     abstract fun hydrationDao(): HydrationDao
     abstract fun nutritionDao(): NutritionDao
@@ -716,7 +794,7 @@ abstract class TraderDatabase : RoomDatabase() {
     abstract fun mt5TradeIdentityDao(): Mt5TradeIdentityDao
     abstract fun mt5NotificationInboxDao(): Mt5NotificationInboxDao
     companion object {
-        const val SCHEMA_VERSION = 14
+        const val SCHEMA_VERSION = 15
         const val DATABASE_NAME = "trader-journal.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -859,6 +937,20 @@ abstract class TraderDatabase : RoomDatabase() {
                 database.execSQL("CREATE INDEX index_planner_templates_updatedAtEpochMillis ON planner_templates(updatedAtEpochMillis)")
             }
         }
+        val MIGRATION_14_15 = object : Migration(14, 15) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("ALTER TABLE trade_records ADD COLUMN accountProfileId TEXT")
+                database.execSQL("ALTER TABLE trade_records ADD COLUMN instrumentProfileId TEXT")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_trade_records_accountProfileId ON trade_records(accountProfileId)")
+                database.execSQL("CREATE INDEX IF NOT EXISTS index_trade_records_instrumentProfileId ON trade_records(instrumentProfileId)")
+                database.execSQL("CREATE TABLE trading_account_profiles (id TEXT NOT NULL, name TEXT NOT NULL, currencyCode TEXT NOT NULL, balance REAL, equity REAL, riskBasis TEXT, riskPercent REAL, confirmedAtEpochMillis INTEGER, archivedAtEpochMillis INTEGER, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
+                database.execSQL("CREATE INDEX index_trading_account_profiles_isArchived ON trading_account_profiles(archivedAtEpochMillis)")
+                database.execSQL("CREATE INDEX index_trading_account_profiles_name ON trading_account_profiles(name)")
+                database.execSQL("CREATE TABLE trading_instrument_profiles (id TEXT NOT NULL, symbol TEXT NOT NULL, contractSize REAL, tickSize REAL, tickValuePerLot REAL, tickValueCurrencyCode TEXT, minimumVolume REAL, maximumVolume REAL, volumeStep REAL, confirmedAtEpochMillis INTEGER, archivedAtEpochMillis INTEGER, createdAtEpochMillis INTEGER NOT NULL, updatedAtEpochMillis INTEGER NOT NULL, PRIMARY KEY(id))")
+                database.execSQL("CREATE INDEX index_trading_instrument_profiles_isArchived ON trading_instrument_profiles(archivedAtEpochMillis)")
+                database.execSQL("CREATE INDEX index_trading_instrument_profiles_symbol ON trading_instrument_profiles(symbol)")
+            }
+        }
     }
 }
 
@@ -866,6 +958,6 @@ object DatabaseFactory {
     @Volatile private var instance: TraderDatabase? = null
     fun get(context: Context): TraderDatabase = instance ?: synchronized(this) {
         instance ?: Room.databaseBuilder(context.applicationContext, TraderDatabase::class.java, TraderDatabase.DATABASE_NAME)
-            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13, TraderDatabase.MIGRATION_13_14).build().also { instance = it }
+            .addMigrations(TraderDatabase.MIGRATION_1_2, TraderDatabase.MIGRATION_2_3, TraderDatabase.MIGRATION_3_4, TraderDatabase.MIGRATION_4_5, TraderDatabase.MIGRATION_5_6, TraderDatabase.MIGRATION_6_7, TraderDatabase.MIGRATION_7_8, TraderDatabase.MIGRATION_8_9, TraderDatabase.MIGRATION_9_10, TraderDatabase.MIGRATION_10_11, TraderDatabase.MIGRATION_11_12, TraderDatabase.MIGRATION_12_13, TraderDatabase.MIGRATION_13_14, TraderDatabase.MIGRATION_14_15).build().also { instance = it }
     }
 }
