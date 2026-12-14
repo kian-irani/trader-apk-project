@@ -20,6 +20,7 @@
 | [AUDIT_UX.md](AUDIT_UX.md) | ممیزی منبع UX Native در ۷ دسامبر ۲۰۲۶؛ بدون ادعای Device QA |
 | [BRANCH_AUDIT_2026-12-06.md](BRANCH_AUDIT_2026-12-06.md) | Snapshot قدیمی branchها در ۶ دسامبر؛ برای تصمیم حذف فعلی استفاده نشود |
 | [CI_FAILURE_ANALYSIS.md](CI_FAILURE_ANALYSIS.md) | تحلیل ریشه‌ای خطاهای KSP/Room در تاریخ ۶ دسامبر |
+| [RESCUE-INVENTORY.md](RESCUE-INVENTORY.md) | Snapshot اولیهٔ وضعیت مخزن و branch inventory؛ فقط سابقهٔ تاریخی، نه مرجع جاری |
 | [PROJECT_AUDIT_2026-12-08.md](PROJECT_AUDIT_2026-12-08.md) | ممیزی مستندات و سورس در ۸ دسامبر |
 | [QUALITY_AUDIT_2026-12-06.md](QUALITY_AUDIT_2026-12-06.md) | ممیزی تاریخی کیفیت و خطاهای پروژه در ۶ دسامبر |
 | [issues-drafts.md](issues-drafts.md) | پیش‌نویس Issueهای پیشنهادی؛ به معنی Issue ثبت‌شده در GitHub نیست |

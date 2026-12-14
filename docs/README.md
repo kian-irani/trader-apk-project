@@ -46,7 +46,7 @@
 - [گزارش پیشرفت taskها](reports/PROGRESS.md) — نتیجهٔ CI و SHA دقیق هر task.
 - [ممیزی جاری مخزن](reports/DOCS-AUDIT.md) — شواهد baseline، گردش‌کارها، درخواست‌های باز و موجودی شاخه‌ها.
 - [الگوی گزارش فاز](reports/phases/_TEMPLATE.md) — قالب استاندارد ثبت معیار پذیرش، commitها، تست و CI، blockerها و اقدام بعدی.
-- [موجودی rescue اولیه](reports/RESCUE-INVENTORY.md) — snapshot تاریخی ممیزی اولیهٔ مخزن؛ مرجع زنده نیست.
+- [موجودی rescue اولیه](archive/RESCUE-INVENTORY.md) — snapshot تاریخی ممیزی اولیهٔ مخزن؛ مرجع زنده نیست.
 - [فهرست آرشیو گزارش‌ها](archive/README.md) — ممیزی‌ها و snapshotهای تاریخی؛ مرجع وضعیت جاری نیستند.
 
 ## انتشار و جامعه
