@@ -18,6 +18,8 @@ import ir.trader.journal.data.local.TradeRecordEntity
 import ir.trader.journal.data.local.TradeEditHistoryEntity
 import ir.trader.journal.data.local.TradeSetupEntity
 import ir.trader.journal.data.local.TradingPeriodGoalEntity
+import ir.trader.journal.data.local.TradingAccountProfileEntity
+import ir.trader.journal.data.local.TradingInstrumentProfileEntity
 import ir.trader.journal.data.local.WorkoutPlanEntity
 import ir.trader.journal.data.local.WorkoutSessionEntity
 import ir.trader.journal.data.repository.ReminderBackupSnapshot
@@ -38,7 +40,7 @@ data class FullAppBackupPayload(
  */
 object FullAppBackupCodec {
     private const val FORMAT = "life-trading-assistant-full-backup"
-    const val SCHEMA_VERSION = 11
+    const val SCHEMA_VERSION = 12
     private const val MAX_JSON_CHARS = 10_000_000
 
     fun encode(payload: FullAppBackupPayload): String {
@@ -56,6 +58,8 @@ object FullAppBackupCodec {
                 .put("habitLogs", JSONArray().apply { room.habitLogs.forEach { put(it.toJson()) } })
                 .put("tradeRecords", JSONArray().apply { room.tradeRecords.forEach { put(it.toJson()) } })
                 .put("tradeEditHistory", JSONArray().apply { room.tradeEditHistory.forEach { put(it.toJson()) } })
+                .put("tradingAccountProfiles", JSONArray().apply { room.tradingAccountProfiles.forEach { put(it.toJson()) } })
+                .put("tradingInstrumentProfiles", JSONArray().apply { room.tradingInstrumentProfiles.forEach { put(it.toJson()) } })
                 .put("tradeSetups", JSONArray().apply { room.tradeSetups.forEach { put(it.toJson()) } })
                 .put("tradingPeriodGoals", JSONArray().apply { room.tradingPeriodGoals.forEach { put(it.toJson()) } })
                 .put("workoutPlans", JSONArray().apply { room.workoutPlans.forEach { put(it.toJson()) } })
@@ -111,6 +115,8 @@ object FullAppBackupCodec {
             tradeSetups = (room.optJSONArray("tradeSetups") ?: JSONArray()).decodeItems { toTradeSetup() },
             tradingPeriodGoals = (room.optJSONArray("tradingPeriodGoals") ?: JSONArray()).decodeItems { toTradingPeriodGoal() },
             tradeEditHistory = (room.optJSONArray("tradeEditHistory") ?: JSONArray()).decodeItems { toTradeEditHistory() },
+            tradingAccountProfiles = (room.optJSONArray("tradingAccountProfiles") ?: JSONArray()).decodeItems { toTradingAccountProfile() },
+            tradingInstrumentProfiles = (room.optJSONArray("tradingInstrumentProfiles") ?: JSONArray()).decodeItems { toTradingInstrumentProfile() },
         )
         val reminderSnapshot = ReminderBackupSnapshot(
             reminders = root.getJSONArray("reminders").decodeItems { toReminder() },
@@ -214,6 +220,7 @@ object FullAppBackupCodec {
         .putNullable("initialStopLoss", initialStopLoss)
         .putNullable("manualMarkPrice", manualMarkPrice)
         .putNullable("manualMarkAtEpochMillis", manualMarkAtEpochMillis)
+        .putNullable("accountProfileId", accountProfileId).putNullable("instrumentProfileId", instrumentProfileId)
         .putNullable("setupId", setupId).putNullable("setupRuleTitlesJson", setupRuleTitlesJson)
         .putNullable("setupChecklistJson", setupChecklistJson)
         .putNullable("emotionBefore", emotionBefore).putNullable("emotionAfter", emotionAfter)
@@ -230,6 +237,8 @@ object FullAppBackupCodec {
         initialStopLoss = doubleOrNull("initialStopLoss"),
         manualMarkPrice = doubleOrNull("manualMarkPrice"),
         manualMarkAtEpochMillis = longOrNull("manualMarkAtEpochMillis"),
+        accountProfileId = stringOrNull("accountProfileId"),
+        instrumentProfileId = stringOrNull("instrumentProfileId"),
         setupId = stringOrNull("setupId"),
         setupRuleTitlesJson = stringOrNull("setupRuleTitlesJson"),
         setupChecklistJson = stringOrNull("setupChecklistJson"),
@@ -271,6 +280,52 @@ object FullAppBackupCodec {
         metricType = getString("metricType"),
         currencyCode = stringOrNull("currencyCode"),
         targetValue = getDouble("targetValue"),
+        createdAtEpochMillis = getLong("createdAtEpochMillis"),
+        updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
+    )
+
+    private fun TradingAccountProfileEntity.toJson() = JSONObject()
+        .put("id", id).put("name", name).put("currencyCode", currencyCode)
+        .putNullable("balance", balance).putNullable("equity", equity).putNullable("riskBasis", riskBasis)
+        .putNullable("riskPercent", riskPercent).putNullable("confirmedAtEpochMillis", confirmedAtEpochMillis)
+        .putNullable("archivedAtEpochMillis", archivedAtEpochMillis)
+        .put("createdAtEpochMillis", createdAtEpochMillis).put("updatedAtEpochMillis", updatedAtEpochMillis)
+
+    private fun JSONObject.toTradingAccountProfile() = TradingAccountProfileEntity(
+        id = getString("id"),
+        name = getString("name"),
+        currencyCode = getString("currencyCode"),
+        balance = doubleOrNull("balance"),
+        equity = doubleOrNull("equity"),
+        riskBasis = stringOrNull("riskBasis"),
+        riskPercent = doubleOrNull("riskPercent"),
+        confirmedAtEpochMillis = longOrNull("confirmedAtEpochMillis"),
+        archivedAtEpochMillis = longOrNull("archivedAtEpochMillis"),
+        createdAtEpochMillis = getLong("createdAtEpochMillis"),
+        updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
+    )
+
+    private fun TradingInstrumentProfileEntity.toJson() = JSONObject()
+        .put("id", id).put("symbol", symbol).putNullable("contractSize", contractSize)
+        .putNullable("tickSize", tickSize).putNullable("tickValuePerLot", tickValuePerLot)
+        .putNullable("tickValueCurrencyCode", tickValueCurrencyCode)
+        .putNullable("minimumVolume", minimumVolume).putNullable("maximumVolume", maximumVolume)
+        .putNullable("volumeStep", volumeStep).putNullable("confirmedAtEpochMillis", confirmedAtEpochMillis)
+        .putNullable("archivedAtEpochMillis", archivedAtEpochMillis)
+        .put("createdAtEpochMillis", createdAtEpochMillis).put("updatedAtEpochMillis", updatedAtEpochMillis)
+
+    private fun JSONObject.toTradingInstrumentProfile() = TradingInstrumentProfileEntity(
+        id = getString("id"),
+        symbol = getString("symbol"),
+        contractSize = doubleOrNull("contractSize"),
+        tickSize = doubleOrNull("tickSize"),
+        tickValuePerLot = doubleOrNull("tickValuePerLot"),
+        tickValueCurrencyCode = stringOrNull("tickValueCurrencyCode"),
+        minimumVolume = doubleOrNull("minimumVolume"),
+        maximumVolume = doubleOrNull("maximumVolume"),
+        volumeStep = doubleOrNull("volumeStep"),
+        confirmedAtEpochMillis = longOrNull("confirmedAtEpochMillis"),
+        archivedAtEpochMillis = longOrNull("archivedAtEpochMillis"),
         createdAtEpochMillis = getLong("createdAtEpochMillis"),
         updatedAtEpochMillis = getLong("updatedAtEpochMillis"),
     )
