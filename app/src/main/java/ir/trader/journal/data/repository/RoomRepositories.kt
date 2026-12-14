@@ -198,7 +198,23 @@ class RoomTradeRepository(
         }
 
     override suspend fun saveTrade(trade: TradeRecord) {
-        dao.upsert(
+        database.withTransaction {
+            val accountProfile = trade.accountProfileId?.let { profileId ->
+                database.tradingAccountProfileDao().getById(profileId)
+                    ?: throw IllegalArgumentException("Selected account profile does not exist")
+            }
+            val instrumentProfile = trade.instrumentProfileId?.let { profileId ->
+                database.tradingInstrumentProfileDao().getById(profileId)
+                    ?: throw IllegalArgumentException("Selected instrument profile does not exist")
+            }
+            require(accountProfile == null || accountProfile.currencyCode == trade.profitCurrencyCode ||
+                trade.profitCurrencyCode == null) {
+                "Trade P/L currency must match the selected account profile currency"
+            }
+            require(instrumentProfile == null || instrumentProfile.symbol == trade.symbol) {
+                "Selected instrument profile symbol must match the trade symbol"
+            }
+            dao.upsert(
             TradeRecordEntity(
                 id = trade.id,
                 symbol = trade.symbol,
@@ -227,8 +243,11 @@ class RoomTradeRepository(
                 initialStopLoss = trade.initialStopLoss,
                 manualMarkPrice = trade.manualMarkPrice,
                 manualMarkAtEpochMillis = trade.manualMarkAtEpochMillis,
+                accountProfileId = trade.accountProfileId,
+                instrumentProfileId = trade.instrumentProfileId,
             ),
-        )
+            )
+        }
     }
 
     override suspend fun editTrade(
@@ -409,6 +428,8 @@ private fun TradeRecordEntity.toTradeRecord() = TradeRecord(
     initialStopLoss = initialStopLoss,
     manualMarkPrice = manualMarkPrice,
     manualMarkAtEpochMillis = manualMarkAtEpochMillis,
+    accountProfileId = accountProfileId,
+    instrumentProfileId = instrumentProfileId,
 )
 
 class RoomTradeSetupRepository(
