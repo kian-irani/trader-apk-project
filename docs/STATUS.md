@@ -3,7 +3,7 @@ State: Active delivery — Native Android، Persian-first و Offline-first.
 Main baseline: Room schema v14 · full-app backup codec v11.
 CI: Main Fast Gate green before this PR; no main failures were open.
 ## Milestone states
-| شناسه | وضعیت | خروجی باقی‌مانده |
+| شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
 | TRADE-EDIT A/B1 | Implemented | Room v14 / backup v11; migration, history and restore tests merged. |
 | TRADE-EDIT B2/C | Partial | Transactional repository, MT5 baseline, Compose editor/history/manual mark. |
