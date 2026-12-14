@@ -1,8 +1,9 @@
 ## Unreleased
+- Reconciled active repository guidance with direct-main delivery and exact-SHA CI; added the phase-report template and archived the initial rescue inventory.
 ### Documentation and delivery process
 - Room schema v14 snapshots and the main-only KSP recorder are committed; the next non-bot SHA verifies generated schema history.
 - Repository guidance documents direct-main delivery, the exact-SHA Fast Gate, and the unverified GitHub ruleset configuration.
-### Unreleased — Native navigation, localization, motion, accessibility and screenshot provenance
+### Native navigation, localization, motion, accessibility and screenshot provenance
 
 - Add a source-backed repository truth audit and Revision 4 operating/reporting policy for direct main-only task and phase delivery.
 - Clarify local-clone and connector delivery, clean `origin/main` synchronization, required local validators and optional Gradle Fast Gate execution.
@@ -33,43 +34,42 @@
 - Apply the persisted app locale to the Compose resource configuration as well as layout direction; add Robolectric checks for English/Persian resource resolution and font/window configuration preservation.
 - Add an incremental Kotlin UI string-literal scanner, English/Persian resource-key parity checks and policy regression tests to the Native quality gate; scanner scope now covers migrated Navigation and Wellness files, with other UI features added after migration.
 
-### Unreleased — Trade Edit Room and backup persistence
+### Trade Edit Room and backup persistence
 
 - Add Room 13→14 original-stop/manual-mark fields and append-only edit-history storage; version the full-app backup codec to v11 with v1–v10 restore compatibility.
 
-### Unreleased — Local app-lock foundation
+### Local app-lock foundation
 
 - Add a Keystore-peppered PIN digest, isolated local lock bookkeeping, biometric capability detection and fail-closed lockout/recovery repository tests; full Compose/biometric lifecycle wiring remains open.
 
-### Unreleased — Repository showcase hardening
+### Repository showcase hardening
 
 - Paired bilingual README heading structures and reported blocked/planned milestones without promoting them to implemented features.
 - Added the routine-planner diagram to reproducible exports and a byte-for-byte double-render gate.
 - Extended documentation link checks to local heading anchors and confirmed dead external URLs.
 
-### Unreleased — Repository showcase refresh
+### Repository showcase refresh
 
 - Corrected the TRADE-EDIT blocker record: the cited source error was stale; the feature was removed during recovery and needs a new vertical-slice implementation.
 
 - Reconciled the bilingual README and source-derived artwork with the merged MT5 exact-match audit/Undo behavior; clarified that vector UI previews are mockups, not device captures.
 - Added a local showcase consistency test for README image alt text, SVG inputs and reproducible artwork export mappings.
 
-### Unreleased — MT5 exact-match auto-close and audit
+### MT5 exact-match auto-close and audit
 
 - Persist parsed MT5 ticket identities per trade and preserve structured event details without storing raw notification text.
 - Auto-apply only a unique full-volume DEAL close matching the exact MT5 account and source-backed ticket; unsupported, incomplete and ambiguous events remain in Review.
 - Record before/after audit snapshots, expose a visible Undo, and refuse Undo when a later edit changed the trade. Add Room 12→13 migration and backup codec v10 with v9 backward restore.
 
-### Unreleased — Smart module management
+### Smart module management
 
 - Validate module IDs, recover stale DataStore selections, restore prerequisites, report exact dependency changes in Settings/Onboarding and cover all module routes plus saved-state restoration.
 
-### Unreleased — Trade photo attachments
+### Trade photo attachments
 
 - Add Photo Picker-only trade photos, bounded JPEG normalization, 20-photo cap, app-private storage, cleanup on deletion/restore, and backup exclusion.
 
-### Unreleased
-
+### Early repository history and governance
 - Integrate TRADE-EDIT B2: add transaction-safe closed-trade revisions, append-only history, no-write NoChange/Rejected paths, offline manual-mark persistence, complete Room/domain mappings and MT5 initial-stop preservation; cover rollback, concurrent revisions, delete cascade, close/Undo and backup restore without changing Room v14 or backup codec v11.
 - Localize onboarding and Settings module labels in Persian/English and preserve wizard step and module selections across saved-state recreation.
 - Redesign the welcome guide with the shared v2 hero and dependency-aware onboarding module choices; keep setup local, reversible and reduced-motion aware.
@@ -86,200 +86,199 @@
 - Remove unreferenced, incomplete Trading dialog duplicates that broke the Android Kotlin compile; keep the working dialogs in the existing Trading screen until their extraction is complete.
 - Add a frozen original v1 backup JSON fixture and Fast Gate coverage proving backward decoding preserves legacy trade, MT5 inbox, reminder and reminder-log records.
 
-### Unreleased — shared Compose states and MT5 close preview
+### shared Compose states and MT5 close preview
 
 - Add a reusable Loading/Empty/NoData/Error/Disabled/PermissionDenied/Success host across Planner, Checklist, Life, Wellness, combined Reports and the Trading list; show an LTR, read-only MT5 close diff only after the user selects a compatible journal trade. No new persistence, permission, network path or automatic journal write.
 
-### Unreleased — M1/M2 local risk and Prop Firm advisories
+### M1/M2 local risk and Prop Firm advisories
 
 - Persist user-entered daily/weekly loss, max-trades, cooldown and initial-balance drawdown thresholds locally; surface advisory states in Settings, Trading and Today. Missing or mixed-currency journal results evaluate as unknown; no Room migration or order action.
 
-### Unreleased — L4/L6 local journal filters, search and export
+### L4/L6 local journal filters, search and export
 
 - Add combined symbol/account/setup/approximate-session/local-date filters, saved DataStore filters, Persian-normalized on-device journal search, and CSV/Markdown export through Android SAF.
 - Show a pre-export field review; the default export omits trade IDs, account labels, broker tickets, free-text notes, checklist/psychology data and MT5 notification content. No Room migration or network path.
 
-### Unreleased — L3 professional trading statistics
+### L3 professional trading statistics
 
 - Render the complete Saturday-first 7×24 close-time heatmap in the selected IANA time zone, including empty cells, a closed-trade-count legend, and per-cell TalkBack details; color encodes count, never profit/loss.
 - Keep approximate London/New York/Tokyo local business windows explicitly labeled, disclose overlap, and show empty states when the period contains only open trades.
 - Add DST-gap, overlapping-session and 30-trade sample-threshold regressions; preserve account/currency isolation and omit mixed-currency totals. No Room schema or backup change.
 
-### Unreleased — trade playbook and psychology journal
+### trade playbook and psychology journal
 
 - Add user-defined, locally stored trade setups with up to 12 editable rules, soft per-trade checklist, setup archiving and per-setup win-rate / average realized-R summaries from closed trades with a valid recorded initial stop only.
 - Add optional emotion-before/after ratings, bounded mistake tags and plan-adherence metadata. Legacy and imported MT5 trades retain nullable defaults; incomplete checklist entries never block manual trade saving.
 - Add Room migration 9→10 and KSP schema snapshot; upgrade encrypted full-app backup codec to v7 while retaining v6/v5 decode compatibility and preserving setup metadata through backup/restore.
 
-### Unreleased — Jalali calendar and Persian date input
+### Jalali calendar and Persian date input
 
 - Add pure Jalali/Gregorian conversion with Nowruz, leap-year, month-length and supported-range tests; canonical stored dates remain Gregorian.
 - Add a Saturday-first Jalali Planner date picker and Persian date/time formatting; accept Persian and Arabic-Indic digits in date, time, reminder and manual-finance input while keeping financial display values ASCII/LTR.
 - Keep Gregorian date selection for non-Persian locales. No runtime dependency, permission, network access, Room migration or backup-format change.
 
-### Unreleased — backup resilience hardening
+### backup resilience hardening
 
 - Enforce the same 10,000,000-character limit in backup encoding and decoding so the app cannot emit an encrypted backup that its own bounded decoder rejects.
 - Add end-to-end failure-preservation tests for wrong-password, truncated, tampered, malformed and future-version backups; restore a legacy v4 fixture through Room + DataStore; verify Room transaction rollback after an injected SQL failure and retain/retry the recovery journal when cross-store recovery fails.
 - Preserve the existing 1,500-trade / 300-reminder encrypted large-dataset round trip and v1/v4/v5 decode fixtures.
 
-### Unreleased — advisory risk, app-lock and Persian search domain cores
+### advisory risk, app-lock and Persian search domain cores
 
 - Add pure local daily-loss, max-trades and cooldown evaluation; fail-closed app-lock backoff/PIN policy; and Arabic/Persian text, digit and joiner normalization. UI/store/biometric/search adoption remains open; no network, broker credentials or order operations are added.
-### Unreleased — trading report correctness
+### trading report correctness
 
 - Add realized-R maximum drawdown, longest consecutive loss streak, an explicit count of trades with valid stop-based R and per-account/currency symbol + close-weekday breakdown; display a non-predictive small-sample warning for 1–29 scored closed trades per account/currency.
 - Replace fixed 24-hour cutoffs with inclusive local-calendar windows using the configured IANA zone, including daylight-saving transitions and exact local-midnight boundaries. No starting balance, percentage drawdown, cross-currency aggregation or missing risk metadata is inferred.
 
-### Unreleased — MT5 domain identity, ledger and review core
+### MT5 domain identity, ledger and review core
 
 - Added pure, deterministic account/ticket matching (server compared only when known on both sides), idempotent partial-close accounting, append-only Initial/Current SL/TP history and a user-approved journal diff/apply boundary. This adds no Room migration and does not change inbox capture or auto-import; persistence remains blocked.
 
-### Unreleased — documentation drift prevention
+### documentation drift prevention
 
 - Extract deterministic Room/backup version, bilingual milestone-state, offline-first boundary and donation-address parity rules into pure policy helpers; run regression tests in the Fast Gate. Synchronize Room v9 and full-app backup codec v6 across both READMEs, FEATURES, STATUS and BUILD_AND_TEST; keep PR/SHA existence validation in Heavy validation only.
 - Complete the NATIVE-14 legacy dependency proof: old root Web/PWA and Android asset-mirror paths are absent; archived source and historical suites remain isolated under `docs/archive/legacy-web/` and are still consumed by the intended build/release/Heavy workflows.
 
-### Unreleased — routine-aware planner and reminder reconciliation
+### routine-aware planner and reminder reconciliation
 
 - Apply typed wake/sleep/training/trading-window constraints to plan previews; reconcile stable one-time reminders without overwriting manual, edited, disabled or snoozed reminders; persist snooze and upgrade backup codec with v5 restore compatibility.
 
-### Unreleased — native screen state consistency
+### native screen state consistency
 
 - Standardize accessible loading, error and empty-state presentation across Planner, Life, Wellness, Personal, Trading and Reports; distinguish missing Life/Wellness report data from archived history and active focus; expose Backup busy/error states and stable action tags; add RTL/fontScale 1.8 Compose regressions for Personal, Wellness, Reports, Backup and Welcome/Onboarding; reopen the Welcome guide from Settings without resetting setup.
 
-### Unreleased — onboarding and typed routine settings
+### onboarding and typed routine settings
 
 - Add a resumable three-step setup wizard, profile and wake/sleep/training preferences in DataStore, editable Settings controls, and validation/regression coverage.
 
-### Unreleased — planner template generation
+### planner template generation
 
 - Add versioned built-in/user templates, deterministic future-only generation, editable conflict preview, atomic apply, protected regeneration, Room v9 migration and Backup codec v5 compatibility tests.
 
-### Unreleased — MT5 Position Modified parser
+### MT5 Position Modified parser
 
 - Parse before/after SL and TP as domain-only changes with distinct Unspecified, Set(value) and explicit zero-as-Remove states; Room v8 capture rejects Position Modified until the grouped persistence migration can retain those values.
 
-### Unreleased — grouped delivery mode
+### grouped delivery mode
 
-- Delivery is organized into 500–1500-line feature-group PRs; open groups only in PLAN, disjoint parallel branches, one migration per database group, and at most two CI fix cycles.
+- Historical process (superseded): an earlier delivery model grouped work into feature-group PRs and parallel branches. The current model is one task per direct-to-main commit, exact-SHA Fast Gate verification, and no new branches or pull requests.
 
-### Unreleased — MT5 semantic parser price fields
+### MT5 semantic parser price fields
 
 - Added distinct domain fields for entry, trigger, execution and deal prices. LIMIT maps only to entry price, STOP only to trigger price, and DEAL to deal price; STOP_LIMIT and unknown order types remain unassigned rather than guessed. Execution price stays null until a source marker is supported. Room inbox persistence and import migration remain open; existing consumers still use the legacy raw field until that follow-up lands.
 
-# Changelog
-
-### Unreleased — local market session clocks
+### Earlier project record
+### local market session clocks
 
 - Add London/New York/Tokyo local business-hour clocks with IANA daylight-saving rules, a separate Tehran clock, and broker server time from the persisted offset setting; label default hours as approximate; update every 30 seconds; no network or market data.
-### Unreleased — MT5 domain identity, ledger and review core
+### MT5 domain identity, ledger and review core
 
 - Added pure, deterministic account/ticket matching (server compared only when known on both sides), idempotent partial-close accounting, append-only Initial/Current SL/TP history and a user-approved journal diff/apply boundary. This adds no Room migration and does not change inbox capture or auto-import; persistence remains blocked.
 
-### Unreleased — MT5 event ticket identity
+### MT5 event ticket identity
 
 - Preserve order and deal tickets as distinct String fields, extract only the explicit `based on order #ticket` relationship, retain leading zeroes and long identifiers, and reject duplicate relationship metadata. Position tickets remain unsupported until Position Modified has an explicit grammar.
 
 
-### Unreleased — branch archive and project-end cleanup
+### branch archive and project-end cleanup
 
-- A main-push workflow creates annotated `archive/<branch>` tags for preserved branch snapshots without deleting those refs. Seven remaining refs outside the original snapshot and this follow-up branch are included in the archive list; deletion of preserved branches is deferred until project completion.
+- Historical process (retired): an earlier main-push workflow created annotated `archive/<branch>` tags. That tag-writing workflow is disabled; the current cleanup path does not create tags and preserves diverged refs.
 
-### Unreleased — MT5 Market order without an execution quote
+### MT5 Market order without an execution quote
 
 - Parse `at market` as a MARKET order with a null price; persist it in the reviewed Pending inbox without inventing a quote. Room schema v8 migration preserves prior rows, and full-app backup v4 round-trips nullable inbox prices.
 
 
-### Unreleased — Archive historical repository inventories
+### Archive historical repository inventories
 
 - Moved the obsolete SYNC_REPORT and generated REPO_MAP snapshots under docs/archive; removed stale live SHA-ledger instructions and ownership/docs-sync exclusions. The historical snapshots remain available but are not current branch or CI evidence.
 
 
-### Unreleased — MT5-01.18 profit numeric and currency compatibility
+### MT5-01.18 profit numeric and currency compatibility
 
 - Match the Legacy profit grammar for correctly grouped space/comma thousands separators and positive, negative or zero amounts; reject malformed grouping and retain only valid ISO-4217 currency codes.
 
-### Unreleased — strict MT5 notification tail grammar
+### strict MT5 notification tail grammar
 
 - Reject unrecognized trailing text and duplicate completion markers while preserving supported DONE/SL/TP/PROFIT fields in either order and the known `based on order #ticket` relationship suffix; no partial-prefix acceptance.
 
-### Unreleased — NATIVE-14 legacy archive retirement
+### NATIVE-14 legacy archive retirement
 
 - Relocated the frozen Web/PWA source, old Android asset mirror, three Legacy helper scripts, retired Web/PWA workflow and all 10 Node regression suites to docs/archive/legacy-web/. Rewired manual/release and Heavy workflows to the archived harness, added a path-filtered archive regression workflow, and kept the archived assets excluded from the Native APK.
 
-### Unreleased — NATIVE-14 dependency boundary audit
+### NATIVE-14 dependency boundary audit
 
 - Confirmed the Native APK excludes the legacy Web/PWA asset mirror and guards against WebView/JavaScript bridge reintroduction; recorded the remaining explicit Legacy-test dependencies in CI before the archive migration.
 
-### Unreleased — single-source governance
+### single-source governance
 
 - Archived the superseded Agent Operations and Master Project Instructions documents without losing their original contents; converted the delivery Skill to a pointer and directed the documentation hub to the canonical Operating Manual.
 
-### Unreleased — canonical operating manual coverage
+### canonical operating manual coverage
 
 - Consolidated the unique timezone/DST and UI acceptance requirements into the single operating manual; public contribution links now point to that canonical process guide.
 
-### Unreleased — SCOPE-03.4 / SCOPE-03.5 screenshot fixture boundary
+### SCOPE-03.4 / SCOPE-03.5 screenshot fixture boundary
 
 - Assert all eight screenshot references map one-to-one to synthetic fixtures, with four currently supported messages requiring complete structured fields and four unsupported Market/Position Modified messages remaining rejected. No raw image payload, account login or real ticket/price is copied into tests.
 
-### Unreleased — SCOPE-03.3 MT5 sequence/replay regression
+### SCOPE-03.3 MT5 sequence/replay regression
 
 - Exercise the real consent-gated capture coordinator, inbox repository and Room path with synthetic Order/Deal events delivered sequentially, concurrently, in reverse order and replayed after reconnect; verify stable chronological presentation, Room deduplication, user-review pending state, and no automatic trade creation. Unsupported Position Modified, grouped and malformed messages remain rejected.
 
-### Unreleased — canonical documentation audit
+### canonical documentation audit
 
 - Verified that PROJECT_STATUS and ROADMAP are short compatibility pointers, while BUILDING is a README-linked quickstart complementary to the full BUILD_AND_TEST guide; retained these non-duplicate entry points and kept the canonical sources singular.
 
 
-### Unreleased — documentation screenshot organization
+### documentation screenshot organization
 
 - Moved the three legacy UI reference images into `docs/screenshots/` and updated the live Legacy analysis paths; no APK/runtime asset or UI behavior changed.
 
 
-### Unreleased — MT5-01.4a pending order type parsing
+### MT5-01.4a pending order type parsing
 
 - Parse Limit, Stop and Stop Limit independently from Buy/Sell for numeric pending-order quotes. Market notifications with `at market` and no numeric quote remain unparsed until nullable price semantics are implemented; no zero/fake price is written.
 
-### Unreleased — MT5-01.3 order operation parsing
+### MT5-01.3 order operation parsing
 
 - Parse Added, Modified, Canceled/Cancelled and Expired order operations into a dedicated enum. Missing or unknown operations remain UNKNOWN/Pending; operation-prefixed DEAL messages are rejected. No Room schema or import behavior changed.
 
-### Unreleased — MT5-01.2 notification normalization
+### MT5-01.2 notification normalization
 
 - Normalize Unicode digits, Arabic decimal mark, case, whitespace and continuation lines before parsing; preserve broker symbol prefixes/suffixes and reject ambiguous comma/grouped-event input. The original notification remains transient and is not added to the event model or persistence.
 
-### Unreleased — REPO-01.2 archive pass
+### REPO-01.2 archive pass
 
 - Moved six dated audit/issue-draft reports into docs/archive, preserved their content/history, repaired live README/operations/settings links and added an archive index. SYNC_REPORT and REPO_MAP remain in place until BRANCH-01.1 removes their live workflow/docs-sync/CODEOWNERS consumers.
 
-### Unreleased — WORKFLOW-02 lean CI
+### WORKFLOW-02 lean CI
 
 - Split ordinary PR validation into the stable Android Debug + Room schema Fast Gate; full UI/Robolectric, lint, Roborazzi, CodeQL, dependency review, docs/GraphQL, links, artwork, legacy and actionlint suites run on preview tags, weekly schedule or manual dispatch.
 - Added default-fast Gradle test mode that keeps Room migration, backup/restore, MT5 notification-access consent and domain/parser tests in the PR gate; the complete Compose UI suite remains in Heavy validation.
 - Preview and signed/manual release workflows require Heavy gate success on the exact source SHA before publishing or accessing signing secrets.
 
-### Unreleased — Safe branch cleanup regression coverage
+### Safe branch cleanup regression coverage
 
 - Verified automatic post-merge cleanup against the live repository while preserving protected, open-PR and diverged branches.
 - Extracted bounded retry and missing-ref classification into tested policy helpers; added regressions for HTTP 404, 429/5xx, retry exhaustion and non-retryable failures.
 
-### Unreleased — Inventory-free safe branch cleanup
+### Inventory-free safe branch cleanup
 
 - Removed the cleanup workflow's dependency on `docs/SYNC_REPORT.md` and recorded branch-tip SHA rows. Squash-merge deletion now requires the live branch tip to equal the merged same-repository PR head and the merge commit to be reachable from `main`; protection, open-PR, latest-tip, complete-empty-diff, 404 and transient-failure safeguards remain fail-closed.
 - Added policy regression coverage and validator assertions that prevent the inventory dependency from returning.
 
-### Unreleased — One-time branch cleanup preparation
+### One-time branch cleanup preparation
 
 - Added a dry-run-first, fail-closed cleanup script and a one-time snapshot of 109 candidate topic branches. It skips main, protected branches and open-PR heads; checks main/tip stability; deletes fully-contained branches and archives diverged tips as annotated `archive/<branch>` tags before deletion. Actual ref deletion remains an owner-run action because the GitHub connector has no ref-delete operation.
 
 
-### Unreleased — Legacy MT5 fixture baseline
+### Legacy MT5 fixture baseline
 
 - Added identity-free Kotlin regression fixtures for legacy Added/Modified/Canceled/Expired order, Deal linked to order, Position Modified, and pending-order grammars. The test records which formats the current Native parser still rejects; no parser behavior or Room schema changed.
 
-### Unreleased — K-U roadmap registration
+### K-U roadmap registration
 
 - Registered granular K–O quality/offline feature work and Q–U post-release governance phases in PLAN, MASTER_ROADMAP and FEATURES; Q–U remain blocked until Native RC, Preview, owner device QA and written approval.
 - Recorded the owner-approved P0–P4 scope: safe MT5 parser/matcher, automatic template planner, full Welcome/Onboarding/Settings and UX/QA.
@@ -287,20 +286,20 @@
 - Updated the Legacy analysis with the two owner-supplied MT5 notification screenshots; account identifiers are intentionally excluded. Corrected the directly executed Legacy test count to 20 passing assertions.
 
 
-### Unreleased — Direct Legacy ZIP source verification
+### Direct Legacy ZIP source verification
 
 - Extracted and reviewed the uploaded archive directly: MT5 listener filtering/queue/dedupe, JavaScript event grammar/state machine, all existing parser assertions, WebView bridge, Tehran alarm scheduling and legacy manifest permissions.
 - Recorded the exact gap between Legacy and Native: order operations/types, related tickets, Position Modified old/new SL/TP, explicit zero/removal semantics and deterministic out-of-order replay are not yet implemented in the Native parser/matcher.
 - Confirmed that the ZIP contains three application UI screenshots but no raw MT5 notification screenshots; the Legacy test fixture itself states its strings came from real phone notifications with the account number replaced.
 - No runtime code, permission, schema or dependency changed in this documentation update. WebView/JavaScript, INTERNET, USE_EXACT_ALARM and external price/news fetch remain excluded from Native.
 
-### Unreleased — Direct legacy ZIP audit and approved Native completion scope
+### Direct legacy ZIP audit and approved Native completion scope
 
 - Extracted and reviewed all relevant ZIP sources: MT5 notification listener/parser/tests, WebView bridge, weekly Tehran alarm scheduler, Manifest, HTML planner and build workflow; archive inventory was reviewed without adding SHA/file bookkeeping to living docs.
 - Executed the extracted Legacy Node parser suite; all 19 printed assertions passed. Recorded uncovered risks: profit-based DEAL classification, heuristic close matching without authoritative order-ticket matching, null/zero SL/TP ambiguity, per-batch-only ordering, raw notification persistence and incomplete event history.
 - Added granular MT5 parser/matcher/privacy and Planner DST/reminder lifecycle microtasks. Legacy WebView, raw notification storage, INTERNET-dependent quote retrieval and PWA behavior remain excluded from Native.
 
-### Unreleased — Post-PR #252 repository sync
+### Post-PR #252 repository sync
 
 - Merged PR #252 as `af48b4f9b01836dfed975332181516c2d27653b2` on 2026-12-09. Synced STATUS, PLAN, MASTER_ROADMAP, ROADMAP, CHANGELOG and exact branch inventory.
 - Exact-head CI, CodeQL (Java/Kotlin and JavaScript/TypeScript), Dependency Review, Documentation Link Check and Artwork export passed for PR #252. Post-merge CI and CodeQL were still running when this entry was prepared.
@@ -308,39 +307,39 @@
 
 # Changelog
 
-### Unreleased — Post-PR #251 verification
+### Post-PR #251 verification
 
 - Merged PR #251 as `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd` on 2026-12-09. Added Compose/Robolectric regressions for Life Sleep/Habits and Wellness Study/Fitness independence from Planner, plus the no-enabled-module empty state.
 - Exact-head Android CI, CodeQL, Dependency Review, Documentation Link Check and Artwork checks passed. Post-merge Android CI `48305625324` and CodeQL `48305625258` both passed on main SHA `ccca8a0dcfc711b043f7dab3b975bad7939cb6fd`.
 - Safe cleanup run `48305625353` passed with 0 deleted / 74 preserved because PR #251's exact branch tip was not yet present in the inventory. No unique/diverged branch was deleted.
 
-### Unreleased — Post-PR #249 main verification and branch cleanup
+### Post-PR #249 main verification and branch cleanup
 
 - Merged PR #249 as `9e37465022c5d9fb6cec40833c9892247cf714d3` on 2026-12-09. Post-merge Android CI `48301797829`, CodeQL `48301797881`, Documentation Link Check `48301798080` and Safe topic branch cleanup `48301797768` all passed.
 - Cleanup run `48301797768` deleted exactly two topic branches whose recorded tip SHAs matched merged PR #247 and #248; it preserved 73 refs including main and unique/diverged/policy branches. No branch was deleted outside the SHA-gated workflow.
 
-### Unreleased — Phase B/C module dependency correction
+### Phase B/C module dependency correction
 
 - Merged PR #248 as `0059ce155225de7efba2990a7e398fd876798cc4` on 2026-12-09. Removed the unnecessary Planner prerequisite from Sleep, Habits, Fitness, Study and Personal modules while preserving Journal→Trading and Reports→Planner+Trading dependencies. Added regressions for module resolution/disable behavior, Settings/DataStore persistence, Onboarding, and Navigation destinations. Exact-head Android CI, both CodeQL analyses, Dependency Review, documentation links and Artwork all passed. No Room schema, dependency or permission changes.
 
-### Unreleased — Phase A-J audit, branch inventory and cleanup
+### Phase A-J audit, branch inventory and cleanup
 
 - Merged PR #247 as `d84c27e7074c4d7198d9fa082c546a18619e0cc6` on 2026-12-09. Added the current phase-by-phase acceptance audit and exact-tip inventory snapshot. Safe cleanup run `48299182537` deleted 16 exactly merged topic branches and preserved 73 unique, diverged, protected or policy branches. The following run `48300532638` safely deleted 0 / preserved 74 because the inventory needed refreshing after PR #248; a new exact-tip snapshot is added in this documentation update.
 
-### Unreleased — Today dashboard module entry-point regression
+### Today dashboard module entry-point regression
 
 - Merged PR #246 as 8c2c37b6dde65da0119295b6c4f2fef4e254db84 on 2026-12-09 after all exact-head checks passed. Added a Compose regression proving that enabled Life, Wellness and Personal entry points remain visible and invoke their callbacks when Planner is disabled. Test-only change; no runtime behavior, schema, dependency or permission changes.
 
-### Unreleased — Today dashboard module entry-point regression
+### Today dashboard module entry-point regression
 
 - Merged PR #246 as 8c2c37b6dde65da0119295b6c4f2fef4e254db84 on 2026-12-09 after all exact-head checks passed. Added a Compose regression proving that enabled Life, Wellness and Personal entry points remain visible and invoke their callbacks when Planner is disabled. Test-only change; no runtime behavior, schema, dependency or permission changes.
 
-### Unreleased — MT5 close-import regression coverage
+### MT5 close-import regression coverage
 
 - Merged PR #244 as `b8b6656c07a8b77368e2861fe35473abfa1f787f` on 2026-12-09 after all nine exact-head checks passed. Added a Room/Robolectric regression proving that, when two XAUUSD positions are open on the same account, only the explicitly selected position closes and the other remains unchanged; the inbox event becomes REVIEWED only after successful close. No production code, schema, dependency or permission changes.
 - Merged PR #242 as `57822fcafa7e8f222178ace32770bdfbcd0c8efd` on 2026-12-09 after all exact-head checks passed. Added regressions proving zero-profit closes are recorded as breakeven/reviewed and out-of-order close events remain pending without closing a trade. No production code, schema, dependency or permission changes.
 
-### Unreleased — Shared accessibility regressions
+### Shared accessibility regressions
 
 - Merged PR #242 as `57822fcafa7e8f222178ace32770bdfbcd0c8efd` on 2026-12-09 after all exact-head checks passed: Android unit tests, lint, Debug APK assembly, CodeQL (Java/Kotlin and JavaScript/TypeScript), Documentation Link Check, Dependency Review and Artwork export. Added Room/Robolectric regressions proving zero-profit closes are recorded as breakeven/reviewed and out-of-order close events remain pending without closing a trade. No production code, schema, dependency or permission changes.
 
@@ -356,20 +355,20 @@
 - Exact-head and post-merge Android CI/CodeQL passed for both PRs. Physical-device TalkBack/font-scale/MT5 QA remains open; partial-close accounting remains unsupported and such events stay pending. No Room schema change was introduced.
 
 
-### Unreleased — UX-02.1 Registry-backed module persistence
+### UX-02.1 Registry-backed module persistence
 
 - Switched `AppSettings` and DataStore defaults to `AppModuleRegistry.defaults`, removing duplicated module-default lists.
 - Resolve transitive prerequisites before updating the DataStore module set; reject unknown IDs before any preference mutation so invalid updates cannot partially persist.
 - Added repository regression tests for default parity, prerequisite resolution and atomic rejection. Full module-picker UI, dependent visibility and physical-device acceptance remain separate.
 
-### Unreleased — UX-02 registry-driven module picker
+### UX-02 registry-driven module picker
 
 - Replaced the three fixed Settings module switches with a searchable category-grouped picker generated from `AppModuleRegistry` metadata.
 - Enabling a dependent module activates its prerequisites; disabling a parent removes dependent Navigation routes and sub-tabs while explicitly retaining their saved data.
 - Gated Today entry points, bottom navigation, Life tabs and Wellness tabs from the same enabled-module set; a route redirects to Today if its module is disabled while open. Today and Settings remain available so modules can be re-enabled.
 - Added Compose/unit regression coverage for dependency activation, dependent route/tab hiding, data-preservation messaging and module-specific search. Exact-head Android CI, Roborazzi and CodeQL remain the acceptance gates.
 
-### Unreleased — UX-01 shared Native spacing tokens
+### UX-01 shared Native spacing tokens
 
 - Replaced repeated 4/8/12/16/20/24/32dp layout gaps and content insets with the existing `TraderSpacing` tokens across Planner, Life, Personal, Wellness, Trading, Dashboard timeline, Onboarding/Settings and Reports Compose screens.
 - Preserved the exact dp values and left component geometry, divider/icon sizing and bespoke dimensions unchanged; no feature behavior or stored data was modified.
@@ -377,7 +376,7 @@
 
 All notable changes are recorded here. Native preview builds are test builds unless a release explicitly documents production signing.
 
-### Unreleased — repository launch presence
+### repository launch presence
 
 - Reworked both README languages with matching product scope, directly visible TRON TRC20 donation information, social links and transfer-safety notes.
 - Added original SVG brand assets, architecture/workflow diagrams, feature artwork and source-derived vector UI previews clearly marked as mockups.
@@ -386,26 +385,26 @@ All notable changes are recorded here. Native preview builds are test builds unl
 - Added tag-triggered Debug preview release automation, SHA256SUMS, canonical documentation link checking and artwork PNG export tooling.
 - No Native APK, physical-device screenshot, production signing, Lighthouse score or device QA is claimed by this documentation/site work.
 
-### Unreleased — Native dashboard, planner and checklist (NATIVE-05)
+### Native dashboard, planner and checklist (NATIVE-05)
 - Replaced Today, Planner and Checklist placeholders with Native Compose screens backed by PlannerRepository and Room v1.
 - Added domain scheduling rules for one-off/weekly tasks, start-date boundaries, daily progress and next-action selection.
 - Added Planner task create/edit/delete, weekly/date-picker navigation, optional time/duration/priority and recurring schedules.
 - Added per-day Checklist states and Compose/Domain tests. Code-head CI run 47685873245 passed Android tests, lint, Debug APK, Room/Native safety, legacy JS regression, workflow consistency and actionlint.
 - No schema migration, new runtime dependency, broker operation, physical-device QA or signed release is claimed.
 
-### Unreleased — Native onboarding, settings and permissions (NATIVE-03 merged)
+### Native onboarding, settings and permissions (NATIVE-03 merged)
 - Added first-run onboarding and persistent Settings backed by DataStore for timezone, locale preference, units, theme, primary symbol, broker UTC offset and enabled modules.
 - Added a Permission Center that requests Android notification permission only after explicit user action and refreshes permission state on resume.
 - Added Compose UI, domain and DataStore tests. Exact-head PR CI and post-merge main CI/CodeQL passed.
 - MT5 journal consent remains a stored preference only; the NotificationListener stays disabled fail-closed until queue safety, retention and service-side consent enforcement are complete.
 - No physical-device QA or signed production release is claimed.
 
-### Unreleased — Native data layer foundation (NATIVE-04 complete; merged to main)
+### Native data layer foundation (NATIVE-04 complete; merged to main)
 - Added initial Kotlin domain models and repository contracts for planner/status, sleep, habits/logs, app settings and trade journal records.
 - Added Room v1 entities/DAOs/database factory with cascading foreign keys, plus DataStore Preferences for app configuration.
 - Added Robolectric Room persistence, foreign-key/cascade, transaction and repository round-trip tests, plus a Preferences DataStore persistence test. PR #61 and post-merge main CI passed; the generated Room schema v1 snapshot is checked in. Debug APK artifact is available from main CI; device QA and signed release remain pending.
 
-### Unreleased
+### Early repository history and governance
 - Completed a 40-branch inventory: 7 behind-only refs are safe cleanup candidates; 33 ancestry-diverged refs require selective review, not bulk merge/delete. Main branch protection is currently disabled and tracked as GIT-05.
 - Merged repository governance and branch audit PR #57 as `5f3acf386899b70026a7c97382febf2996d2d2aa`; PR CI passed (Android `47666751535`, JavaScript `47666751546`, CodeQL `47666751575`), main CI passed (Android `47667015833`, JavaScript `47667015818`, CodeQL `47667015815`), and cleanup run `47667016061` deleted its topic branch. PR #58 merged the handoff as `733e778164645f028b05ae72cda1c05223e707ed`; main CI passed (Android `47667608889`, JavaScript `47667608930`, CodeQL `47667608926`) and cleanup run `47667609021` deleted its topic branch. PR #59 merged post-snapshot cleanup outcomes as `999e66e5153d2c03eff5280814b73293725fa243`; main CI passed (Android `47668856239`, JavaScript `47668856170`, CodeQL `47668856127`) and cleanup run `47668855802` deleted its topic branch. Seven old behind-only branches remain pending manual cleanup; 33 diverged branches are preserved for review.
 - Established `main` as the sole canonical integration/release branch; task branches are short-lived, PR-only and Squash Merged. Merged topic branches are auto-deleted; a manual cleanup path will only delete old branches with ahead_by=0 and no open PR. Diverged branches are retained for review.
@@ -417,7 +416,7 @@ All notable changes are recorded here. Native preview builds are test builds unl
 - Confirmed there are no active users or operational data; migration/backward compatibility for experimental WebView storage is not required. Existing business logic may be reused only after audit and tests.
 - Paused direct integration of Hybrid PRs #42 and #23 pending NATIVE-01 audit.
 
-### Unreleased — Project governance and risk-based testing
+### Project governance and risk-based testing
 - Added the comprehensive project-level instruction charter `MASTER_PROJECT_INSTRUCTIONS.md`.
 - Formalized risk-based test selection and anti-over-testing rules in Agent Operations and Build/Test documentation.
 - Clarified that targeted validation reduces redundant local work but does not bypass required PR CI or branch protection.
