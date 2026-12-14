@@ -16,6 +16,10 @@ on:
     paths:
       - '.github/workflows/**'
       - 'scripts/validate-android-workflows.py'
+      - 'scripts/branch-cleanup-policy.cjs'
+      - 'scripts/branch-cleanup-policy.test.cjs'
+      - 'scripts/branch-cleanup-once.py'
+      - 'scripts/test-branch-cleanup-once.py'
   workflow_dispatch:
 permissions:
   contents: read
