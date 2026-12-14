@@ -59,14 +59,11 @@ The optional bilingual landing page is maintained separately from the Native And
 
 ## Dependabot (disabled by the owner)
 
-Dependency-update automation is turned off on purpose (decision D15). Dependency and toolchain changes are explicit PLAN tasks verified by exact-SHA CI. To keep it disabled, the owner does these once in GitHub (no agent action is needed):
+D15 records the owner's decision to disable Dependabot automation. Dependency and toolchain changes are explicit PLAN tasks and are verified by the exact-SHA Fast Gate.
 
-1. **Version updates:** delete the file `.github/dependabot.yml` (open it in the GitHub web UI, use the three-dot menu, Delete file, commit directly to `main`). Without this file Dependabot opens no version-update Pull Requests.
-2. **Security updates:** repository **Settings → Advanced Security** (under "Security and quality"): next to "Dependabot security updates" click **Disable**.
-3. **Alerts (optional):** in the same page, next to "Dependabot alerts" click **Disable** if alert emails and automatic security PRs are not wanted. This also stops security updates, which depend on alerts.
-4. Close any leftover `dependabot/*` Pull Requests and delete leftover `dependabot/*` branches by hand. If a `dependabot/*` branch ever reappears, the agent ignores it.
-
-The agent does not verify these settings. Until the owner confirms them, treat them as unverified. The `dependency-review.yml` workflow is a separate check and is not part of Dependabot.
+- **Repository file state:** `.github/dependabot.yml` is absent (GitHub API returned 404). No `dependabot/*` branch or open PR remains; all observed PRs are closed and `main` is the only branch.
+- **Agent boundary:** never create, merge, approve or manage dependency-update refs or PRs. Never recreate a deleted ref. The separate `dependency-review.yml` workflow is not Dependabot.
+- **Live Settings visibility:** the connected integration cannot independently read the current Dependabot alerts/security-updates switches. The D15 owner decision is documented, but do not treat workflow files or the missing config alone as independent live-setting verification; report the Settings state as unverified where direct observation is unavailable.
 
 ## Security and administration state
 

@@ -55,3 +55,7 @@ Current implementation state belongs in [STATUS.md](STATUS.md), task progress in
 - **Context:** The single-maintainer delivery process must be deterministic, auditable and free from parallel topic histories.
 - **Decision (D13):** The agent commits and pushes directly to `main`. No topic branches, backup branches, tags, pull requests or draft pull requests are created. Git history is the backup; every push is verified by the exact-SHA Fast Gate before another commit is pushed.
 - **Consequence:** PLAN defines the next task, each logical task is committed on main, and task/phase evidence is recorded under `docs/reports/`.
+
+## DEC-2026-12-15-01 — Post-deletion repository decisions
+- **D14 Single branch:** on 2026-12-15 the owner deleted every branch except `main`. No other ref is ever created; old work is recovered only by reading commits by SHA and porting them onto `main` as small commits.
+- **D15 Dependency updates:** Dependabot is disabled (no `.github/dependabot.yml`, alerts and security updates off in GitHub settings). Dependency and toolchain changes are explicit PLAN tasks; the agent never touches the dependency-update bot.
