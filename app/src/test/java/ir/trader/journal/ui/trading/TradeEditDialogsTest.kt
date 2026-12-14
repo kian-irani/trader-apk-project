@@ -1,10 +1,10 @@
 package ir.trader.journal.ui.trading
 
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.createComposeRule
+import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
@@ -89,7 +89,7 @@ class TradeEditDialogsTest {
         compose.onNodeWithTag("trade_closed_edit_pnl_warning").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("trade_closed_edit_save").performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("trade_closed_edit_entry").assertDoesNotExist()
+        assertTrue(compose.onAllNodesWithTag("trade_closed_edit_entry").fetchSemanticsNodes().isEmpty())
     }
 
     @Test
@@ -128,7 +128,7 @@ class TradeEditDialogsTest {
         compose.onNodeWithTag("trade_manual_mark_current_r").assertIsDisplayed()
         compose.onNodeWithTag("trade_manual_mark_save").performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("trade_manual_mark_price").assertDoesNotExist()
+        assertTrue(compose.onAllNodesWithTag("trade_manual_mark_price").fetchSemanticsNodes().isEmpty())
     }
 
     @Test
