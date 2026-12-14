@@ -343,8 +343,8 @@ class RoomMigrationFixtureTest {
     @Test
     fun migrationFromExportedV13SchemaAddsProfilesAndPreservesLegacyTradeRows() {
         val context = RuntimeEnvironment.getApplication()
-        context.deleteDatabase(TEST_DATABASE_V14_SCHEMA_FIXTURE)
-        val databaseFile = context.getDatabasePath(TEST_DATABASE_V14_SCHEMA_FIXTURE)
+        context.deleteDatabase(TEST_DATABASE_V13_SCHEMA_FIXTURE)
+        val databaseFile = context.getDatabasePath(TEST_DATABASE_V13_SCHEMA_FIXTURE)
         databaseFile.parentFile?.mkdirs()
 
         val legacy = SQLiteDatabase.openOrCreateDatabase(databaseFile, null)
@@ -357,7 +357,7 @@ class RoomMigrationFixtureTest {
         val migrated = Room.databaseBuilder(
             context,
             TraderDatabase::class.java,
-            TEST_DATABASE_V14_SCHEMA_FIXTURE,
+            TEST_DATABASE_V13_SCHEMA_FIXTURE,
         ).addMigrations(TraderDatabase.MIGRATION_13_14, TraderDatabase.MIGRATION_14_15)
             .allowMainThreadQueries()
             .build()
@@ -367,7 +367,7 @@ class RoomMigrationFixtureTest {
                 "SELECT id, symbol, entryPrice, accountProfileId, instrumentProfileId FROM trade_records WHERE id = 'trade-v13'",
             ).use { cursor ->
                 assertTrue(cursor.moveToFirst())
-                assertEquals("trade-v14", cursor.getString(0))
+                assertEquals("trade-v13", cursor.getString(0))
                 assertEquals("XAUUSD", cursor.getString(1))
                 assertEquals(2000.0, cursor.getDouble(2), 0.0)
                 assertTrue(cursor.isNull(3))
@@ -391,7 +391,7 @@ class RoomMigrationFixtureTest {
             })
         } finally {
             migrated.close()
-            context.deleteDatabase(TEST_DATABASE_V14_SCHEMA_FIXTURE)
+            context.deleteDatabase(TEST_DATABASE_V13_SCHEMA_FIXTURE)
         }
     }
 
@@ -436,6 +436,6 @@ class RoomMigrationFixtureTest {
         const val TEST_DATABASE_V8_SCHEMA_FIXTURE = "trader-migration-v8-schema-fixture"
         const val TEST_DATABASE_V10_SCHEMA_FIXTURE = "trader-migration-v10-schema-fixture"
         const val TEST_DATABASE_V12_SCHEMA_FIXTURE = "trader-migration-v12-v13-schema-fixture"
-        const val TEST_DATABASE_V14_SCHEMA_FIXTURE = "trader-migration-v14-v15-schema-fixture"
+        const val TEST_DATABASE_V13_SCHEMA_FIXTURE = "trader-migration-v13-v15-schema-fixture"
     }
 }
