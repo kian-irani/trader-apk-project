@@ -1,17 +1,20 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
+Next action: Disable the legacy archive-tag workflow and replace its validator/test expectations with a no-new-tags policy.
+
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
 > ترتیب گروه‌ها اولویت اجراست؛ هر تسک با commit کوچک روی main، تست و گیت exact-head تحویل می‌شود.
 
 ## 0. REPOSITORY-RESCUE — بازگردانی نظم مخزن و تعیین تکلیف کارهای موجود
-**وضعیت: In Progress — ممیزی و اصلاح concurrency انجام شده؛ هم‌ترازی اسناد، تعیین تکلیف درخواست باز و manifest شاخه‌ها باقی است.**
+**وضعیت: In Progress — ممیزی و concurrency اصلاح شده؛ اسناد باقی‌مانده، workflow آرشیو تگ‌ساز، درخواست باز و manifest شاخه‌ها در صف هستند.**
 
 - [x] RESCUE-0: ممیزی وضعیت main و CI، درخواست باز، وضعیت Room/backup/toolchain/SDK/resources، ۶۶ شاخه با مقایسهٔ تازه و ۱۱۶ تگ archive/ در `docs/reports/DOCS-AUDIT.md` ثبت شد؛ گزارش قبلی فقط snapshot تاریخی است.
 - [x] RESCUE-1: Fast Gate، Legacy archive validation و Workflow lint در pushهای main اجرای قبلی را لغو نمی‌کنند؛ لغو فقط برای pull_request است. Pages عمداً latest-deployment-wins دارد و screenshot-baseline-commit فقط دستی اجرا می‌شود؛ validator و Workflow lint سبز هستند.
 - [x] RESCUE-2.1: بازنویسی `AGENTS.md` (کمتر از ۸۰ خط) و Operating Manual Revision 4 با مدل main-only و ۱۴ بخش؛ حفظ Hard Rules، D1–D13، Fast/Heavy gates، Room/Backup/MT5، UX و owner-only.
 - [ ] RESCUE-2.2: اصلاح `CONTRIBUTING.md`، `docs/CONTRIBUTING.md`، `docs/README.md`، `docs/STRUCTURE.md`، `docs/REPO-SETTINGS.md` و `docs/DECISIONS.md`؛ افزودن D13 و حذف راهنمای قدیمی شاخه/PR.
 - [ ] RESCUE-2.3: اصلاح READMEهای دوزبانه، `docs/BUILD_AND_TEST.md` و `docs/REPOSITORY_PROFILE.md`؛ جست‌وجوی مجدد اسناد زنده برای دستورالعمل متناقض؛ اجرای docs-sync و link checks.
+- [ ] RESCUE-2.4: غیرفعال‌کردن workflow قدیمیِ تگ‌ساز روی push به main و جایگزینی assertionهای validator/test با سیاست no-new-tags؛ حفظ کامل guardهای safe topic cleanup.
 - [ ] RESCUE-3: تعیین تکلیف تغییر باز موجود از قدیمی‌ترین مورد؛ Dependabot دست‌نخورده می‌ماند؛ هیچ تغییر Room/Backup قدیمی بدون بازاستخراج از baseline فعلی پذیرفته نمی‌شود.
 - [ ] RESCUE-4.1: مقایسه تک‌تک شاخه‌ها با main؛ طبقه‌بندی A (ادغام‌شده/contained)، B (کار منحصربه‌فرد؛ port یا owner decides) و C (Dependabot)؛ هیچ ref دستی حذف نشود.
 - [ ] RESCUE-4.2: به‌روزرسانی header و فهرست `branch-cleanup-candidates.txt` فقط برای شاخه‌های تأییدشده؛ بررسی لاگ cleanup خودکار پس از push و ثبت شمارش حذف/باقی‌مانده در گزارش موجودی.
@@ -39,7 +42,7 @@
 - **پذیرش:** اسکن کامل UI بدون --paths موفق؛ resource key parity و formatter tests سبز؛ در locale انگلیسی هیچ متن فارسی از UI code ظاهر نشود.
 
 ## 2. O4 — Tablet, Foldable و adaptive navigation
-**وضعیت: Blocked — Navigation Suite با dependency baseline فعلی قابل resolve نیست؛ نسخه 1.3.0 به AGP 9.1 و compileSdk 37 نیاز دارد.**
+**وضعیت: Ready — adaptive shell با NavigationBar و NavigationRail موجود در Material3 ساخته شود؛ Navigation Suite 1.3.0 و ارتقای AGP/compileSdk لازم نیست.**
 
 - [x] نسخهٔ alpha و dependency ناسازگار به main وارد نشد؛ compileSdk 36 و AGP 8.13 حفظ می‌شوند.
 - [ ] پیاده‌سازی NavigationBar در Compact و NavigationRail در Medium/Expanded با APIهای موجود و سازگار با Material3 BOM فعلی؛ بدون ارتقای toolchain صرفاً برای یک shell.
@@ -93,7 +96,7 @@
 - [ ] برای هر صفحه: تست fa/en، light/dark، font scale و Compact/Expanded؛ هیچ تست یا golden پیش از بررسی شاهد ضعیف/حذف نشود.
 - **پذیرش:** Today و Trading در موبایل و tablet قابل استفاده و یکپارچه؛ اعداد و stateها با domain/repository برابر باشند.
 ## 6. UI-SCREENSHOTS — موجودی تصاویر و شواهد تصویری
-**وضعیت: Partial / Blocked — ممیزی و پاک‌سازی provenance انجام شد؛ capture جدید تا تکمیل responsive/accessibility در بخش 6 متوقف است.**
+**وضعیت: In Progress — provenance و mockupهای مصنوعی مستندند؛ capture جدید تا تکمیل responsive/accessibility و provenance قابل‌بازتولید انجام نمی‌شود.**
 
 - [x] تمام ارجاعات تصویری README انگلیسی/فارسی، showcase validator، screenshot-record و artwork-export workflow بررسی شدند؛ READMEها فقط به چهار SVG preview وصل‌اند و workflowها به PNGهای Legacy WebView وابسته نیستند.
 - [x] چهار SVG در `docs/screenshots/` به‌عنوان illustrative vector mockup مستند شدند؛ متن/اعداد آن‌ها synthetic است و به حساب، بازار، Health Connect یا دادهٔ Room متصل نیست.
@@ -103,7 +106,7 @@
 - [ ] برای هر capture، source SHA، workflow run/artifact ID، test name، API/device profile، locale، theme، font scale و روش capture را ثبت و reproducibility را با اجرای مجدد تأیید کن.
 - **پذیرش:** README یا showcase هیچ mockup/legacy image را به‌عنوان screenshot واقعی عرضه نکند؛ شواهد Native قابل‌بازتولید و بدون دادهٔ شخصی باشند.
 ## 7. TRADE-EDIT-B2/C — تکمیل چرخه ویرایش معامله
-**وضعیت: Blocked — Fast Gate بعد از کلیک روی action، nodeهای `trade_edit_history_1`، `trade_manual_mark_price` و `trade_manual_mark_clear` را در Robolectric پیدا نکرد؛ دو تغییر در میزبان تست این خطا را برطرف نکردند. برای بازگشایی، مسیر تست مستقل Dialog/Host لازم است.**
+**وضعیت: In Progress — Robolectric پس از action tap سه semantics node را پیدا نکرد؛ دو host tweak بی‌اثر بودند. Slice C باید با dialog content مستقل و تست مستقیم setContent از نو استخراج شود؛ Fast Gate هیچ تستی را از دست نمی‌دهد.**
 
 - [x] Repository edit در یک Room transaction: revision پیوسته، append-only history، timestamp معتبر و rollback اتمیک.
 - [x] NoChange/Rejected و شناسهٔ ناموجود بدون write؛ فیلدهای هویتی/immutable در مدل edit قابل patch نیستند؛ حذف trade تاریخچه را با FK cascade پاک می‌کند.
@@ -114,7 +117,7 @@
 - [x] تست هم‌زمانی revision، rollback، delete cascade، close/Undo، backup/restore، bad history و mapping قدیمی/جدید.
 - **پذیرش:** تمام محاسبات قابل ردیابی به داده ثبت‌شده؛ هیچ P/L یا order در MT5 به‌صورت خودکار تغییر نکند.
 ## 8. MT5-LIFECYCLE — تکمیل فنی و پذیرش اعلان MT5
-**وضعیت: Partial؛ parser/inbox/matching/audit پیاده شده، lifecycle فیزیکی باز است.**
+**وضعیت: In Progress — parser/inbox/matching/audit در کد حاضرند؛ regression تکمیلی و lifecycle فیزیکی مالک باقی است.**
 
 - [ ] regression برای broker formats، locale numbers، account+ticket exact match، partial/full close، duplicate، ambiguity و unsupported payload.
 - [ ] permission دوگانهٔ Android Notification Access و consent درون‌برنامه؛ هر دو باید فعال باشند.
@@ -125,7 +128,7 @@
 - **پذیرش CI:** parser/repository/Room/Undo tests. **پذیرش فیزیکی:** owner-only، گزارش نتیجه و نسخه سیستم ثبت شود.
 
 ## 9. M3-M4 — metadata و چندحسابی محلی
-**وضعیت: Ready؛ پیاده‌سازی باید از baseline فعلی Room v14 / backup codec v11 بازاستخراج شود؛ تغییر قبلی با snapshot ناسازگار مستقیم منتقل نمی‌شود.**
+**وضعیت: Ready — re-derive on the current Room schema (v14, backup codec v11) and ship as commit slices on main؛ تغییر قبلی با snapshot ناسازگار مستقیم منتقل نمی‌شود.**
 
 - [ ] account/instrument metadata فقط user-entered و nullable؛ provenance و زمان تأیید ثبت شود؛ هیچ broker API/credential.
 - [ ] position sizing تا تکمیل balance/equity، tick/contract size، tick value، lot step/min/max و currency معتبر disabled.
@@ -173,7 +176,7 @@
 - [ ] revoke/disable و timezone-change tests؛ reminder هرگز completion را ثبت نکند.
 
 ## 15. RC — نسخهٔ انتشار
-**وضعیت: Blocked تا اتمام گروه‌های MT5 و UI/UX و QA مالک.**
+**وضعیت: In Progress — پذیرش انتشار پس از تکمیل گروه‌های MT5 و UI/UX، Heavy gate و QA/signing مالک ممکن است.**
 
 - [ ] همه گروه‌های UI-I18N، O4، UI-MOTION، UI-A11Y، UI-TODAY-TRADING و UI-SCREENSHOTS تکمیل و ادغام شوند.
 - [ ] TRADE-EDIT B2/C و MT5-LIFECYCLE code tests سبز؛ Fast Gate exact-head، Heavy/release gate و docs-sync سبز.
