@@ -46,6 +46,15 @@ interface TradeRepository {
     suspend fun deleteTrade(tradeId: String)
 }
 
+interface TradingProfilesRepository {
+    fun observeAccounts(includeArchived: Boolean = false): Flow<List<TradingAccountProfile>>
+    fun observeInstruments(includeArchived: Boolean = false): Flow<List<TradingInstrumentProfile>>
+    suspend fun saveAccount(profile: TradingAccountProfile)
+    suspend fun archiveAccount(profileId: String)
+    suspend fun saveInstrument(profile: TradingInstrumentProfile)
+    suspend fun archiveInstrument(profileId: String)
+}
+
 interface TradeSetupRepository {
     fun observeSetups(includeArchived: Boolean = true): Flow<List<TradeSetup>>
     suspend fun saveSetup(setup: TradeSetup)
