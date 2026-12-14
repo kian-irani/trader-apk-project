@@ -56,6 +56,7 @@ import java.time.LocalTime
 import java.time.ZoneId
 import kotlinx.coroutines.delay
 
+@Composable
 fun AppNavigation(container: TraderAppContainer) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
