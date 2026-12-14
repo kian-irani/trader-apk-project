@@ -1,5 +1,5 @@
 # Master Roadmap — Life & Trading Assistant
-> آخرین بازبینی: 2026-12-14؛ baseline جاری main برابر Room schema v14 و full-app backup codec v11 است؛ decode نسخه‌های backup از v1 تا v10 پشتیبانی می‌شود. ممیزی مستقیم ZIP، dependency proof بازنشستگی Legacy و قابلیت‌های پایه Planner/Welcome/Settings تکمیل شده‌اند؛ persistence و revision history ویرایش معامله ادغام شده و رابط Compose آن در حال تکمیل است؛ پذیرش UI و Device QA همچنان باز است.
+> آخرین بازبینی: 2026-12-14؛ baseline جاری main برابر Room schema v14 و full-app backup codec v11 است؛ decode نسخه‌های backup از v1 تا v10 پشتیبانی می‌شود. ممیزی مستقیم ZIP، dependency proof بازنشستگی Legacy و قابلیت‌های پایه Planner/Welcome/Settings تکمیل شده‌اند؛ persistence و revision history ویرایش معامله ادغام شده‌اند؛ Compose Slice C به‌علت regression در پیدا نشدن tagهای Dialog/Host در Robolectric مسدود و ادغام‌نشده است؛ پذیرش UI و Device QA همچنان باز است.
 > وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
 
 ## Direct ZIP audit — confirmed findings (2026-12-10)
@@ -18,7 +18,7 @@
 | A — Foundation | Integrated | Toolchain pin ثابت؛ Room schema v14 و backup codec v11؛ latest main Fast Gate روی SHA دقیق موفق؛ تغییر Major فقط با ماتریس سازگاری |
 | B — Onboarding/Settings/Permissions | Integrated | permission denied/revoked، resume/skip، timezone و permission lifecycle روی دستگاه؛ grant/revoke واقعی همچنان Device QA است |
 | C — Life Core | Integrated | Today end-to-end، reminders، timezone/DST، restart و Health Connect واقعی؛ Device QA و UX acceptance باز است |
-| D — Trading Journal/Risk | Core + revision persistence integrated; acceptance open | ویرایش معامله بسته با revision/history و manual mark در لایه داده ادغام شده؛ رابط Compose در حال تکمیل؛ metadata و sizing حساب/نماد در M3-M4 و UX/accessibility باز است |
+| D — Trading Journal/Risk | Core + revision persistence integrated; acceptance open | ویرایش معامله بسته با revision/history و manual mark در لایه داده ادغام شده؛ Compose Slice C به‌علت regression tagهای Dialog/Host در Robolectric مسدود و ادغام‌نشده است؛ metadata و sizing در M3-M4 و UX/accessibility بازند |
 | E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، notification variants و عدم افشای raw payload؛ ambiguity، breakeven، ordering و hedged selection تست‌های خودکار دارند |
 | F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device هنوز باید بررسی شوند |
 | G — Reports | K3 implemented; exact-head Fast Gate passed; Heavy QA open | stop-based R drawdown, loss streak, symbol/weekday, low-sample warning, currency/account isolation and DST-safe local-calendar boundaries |
@@ -120,7 +120,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 
 ### PHASE D — Trading Journal & Risk
 **شناسه:** NATIVE-09 و UX-05 
-**وضعیت:** ژورنال، risk metrics و TRADE-EDIT B2 persistence ادغام شده‌اند؛ Slice C رابط Compose در حال تکمیل و پذیرش UX/device باز است 
+**وضعیت:** ژورنال، risk metrics و TRADE-EDIT B2 persistence ادغام شده‌اند؛ Slice C رابط Compose به‌علت regression تست Dialog/Host در Robolectric Blocked و ادغام‌نشده است؛ پذیرش UX/device باز است 
 خروجی: ژورنال دستی، CRUD، checklist، R metrics، حساب/ارز صریح، ویرایش معامله بسته با revision و history، و ثبت دستی قیمت مشاهده‌شده برای floating R آفلاین. 
 خروج: validation مالی و جداسازی ارز/حساب، فیلتر/جزئیات/نمودار/Empty state، UX responsive، localization، semantics و accessibility؛ metadata و position sizing پس از تکمیل M3-M4.
 
