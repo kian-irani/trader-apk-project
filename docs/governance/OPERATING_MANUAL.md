@@ -1,75 +1,137 @@
-# OPERATING MANUAL
+# OPERATING MANUAL — Revision 4
 
 Project: github.com/kian-irani/trader-apk-project
-This manual implements the permanent working model and work cycle in `AGENTS.md`. PLAN is the ordered task queue; STATUS is the current checkpoint; MASTER_ROADMAP defines product scope and phases.
 
-## 1. Permanent working model
+This manual implements `AGENTS.md`. The owner is not a developer; do not ask for routine approval or repeat questions already answered in the repository. Use documented defaults, record assumptions and leave owner-only work under Needs-User.
 
-1.1 Work only on `main`. Never create branches, tags, PRs or draft PRs. Git history is the backup.
+## 1. Delivery model
 
-1.2 The GitHub connector has no working tree. A change not committed on `main` does not exist.
+- Work only on `main`. Do not create branches, tags, PRs or draft PRs. One logical task is delivered in small commit slices with message `<area>: <what> (PLAN <id>)`.
+- The GitHub connector has no working tree. A change that is not committed on main does not exist. Git history is the backup.
+- Commit and push directly to main. Never force-push, reset, rewrite history or use another ref as a fallback.
+- If GitHub rejects a push, stop and report the exact error and the owner setting required. For example, an active ruleset requiring a pull request must be changed by the owner; do not work around it.
+- CI is the only compiler/validator available to the agent. After every push, wait for `Android Debug + Room schema` on that exact SHA before the next push. A green result on another SHA is not evidence.
+- If main is red, fixing main is the task. Owner-only work is never marked Done.
 
-1.3 One logical task is one small commit or a few small commits. Use `<area>: <what> (PLAN <id>)`. Include source, tests and task-specific document changes in that task.
+## 2. The work cycle for every task
 
-1.4 Push directly to `main`. Never force-push, reset, rewrite history or fall back to another ref. If the push is rejected, stop and report the exact error plus the owner setting that must change (for example, a rule requiring a pull request).
+1. **SYNC:** Read `AGENTS.md`, `docs/PLAN.md` and `docs/STATUS.md`. Check current main HEAD, its CI and the latest workflow outcomes. If main is red, fix it first.
+2. **PICK:** Select the first Ready/In Progress group in PLAN that is not owner-only. Preserve group order, priorities and acceptance criteria.
+3. **SLICE:** Split work so each slice builds/tests alone: pure domain + unit tests, then Room, then UI wiring. Do not begin an unrelated group while a dependency is incomplete.
+4. **BLIND-BUILD CHECK:** Complete the checklist in section 3 before every commit.
+5. **IMPLEMENT:** Change only the authorized scope; include required tests and matching documentation. Never silently widen scope.
+6. **COMMIT + PUSH:** Commit a small slice directly to main with the PLAN ID. Do not push another commit while the required check for this exact SHA is pending.
+7. **WAIT FOR CI:** Require `Android Debug + Room schema` to complete successfully on the exact pushed SHA.
+8. **CLOSE OUT:** After green CI, perform the task close-out in section 4. If the group is complete, also perform phase close-out in section 5.
+9. **NEXT:** Return to PLAN and continue in order. When the owner sends `ادامه کار` or `continue`, resume this cycle without a routine clarification question.
 
-1.5 CI is the only compiler. The required check is `Android Debug + Room schema` on the exact current commit SHA. Push one commit, wait for its CI to finish, then push the next. While CI runs, read PLAN and prepare the next task, but do not push it.
+## 3. Fix-red playbook
 
-1.6 If the required main check is red, fixing it is the current task. Never begin unrelated work while main remains red.
+- Open the failing run and identify the first causal error: workflow/job, step/command and file:line or exact validator message. Correct the root cause, not a later symptom.
+- Do not rerun an unchanged failure. Do not patch symptoms, weaken/delete/skip tests, change unrelated files or move a required test out of Fast Gate.
+- After three failed attempts on the same error, change the approach. Prefer a smaller slice, additive schema change, domain-first implementation or isolated component test.
+- If main remains red, revert the breaking commit as a normal new commit; do not reset or rewrite history. Rebuild the feature in a smaller slice.
+- **Blocked** has one strict meaning: three genuinely different approaches have been tried, and each approach plus its exact error is recorded in STATUS. A retry of the same approach is not a different approach. Reopen only when a new approach is recorded in STATUS.
 
-1.7 Owner-only work is never marked Done. Record it under Needs-User.
+**Blind-build checklist before every commit**
+- Every import resolves to a symbol that exists in the repository.
+- Only dependencies already declared in `app/build.gradle` are used.
+- Copy neighbouring code patterns; do not invent APIs.
+- Use experimental Compose APIs with `@OptIn` only where the repository already uses that API/pattern.
+- Every file using Compose delegated state `by remember` imports `androidx.compose.runtime.getValue`; mutable state also imports `setValue`.
+- Every new public function has a JVM test.
+- Every new user-visible string exists in both `app/src/main/res/values/strings.xml` and `app/src/main/res/values-fa/strings.xml`.
 
-## 2. Work cycle
+## 4. Task close-out
 
-1. SYNC: read `AGENTS.md`, `docs/PLAN.md` and `docs/STATUS.md`. Read this manual only when a rule or pre-approved D1–D12 decision is needed. Check the current main HEAD and CI.
-2. PICK: take the first Ready/In Progress group in PLAN that is not owner-only. Break it into slices that build and test alone: pure domain + unit tests first, Room next, UI wiring last.
-3. BLIND-BUILD before every commit:
-   - Every imported symbol exists in the repository (search it).
-   - Only dependencies already declared in `app/build.gradle` are used.
-   - Copy neighbouring implementation patterns; do not invent APIs.
-   - Use experimental Compose APIs only where the repository already uses them with `@OptIn`.
-   - Files using Compose `by remember` import `runtime.getValue`; mutable state also imports `runtime.setValue`.
-   - Every new public function has a JVM unit test.
-   - Every new UI string exists in both `values/` and `values-fa/`.
-4. IMPLEMENT the slice: source + tests + matching task documentation.
-5. COMMIT and PUSH the small commit to `main`.
-6. GREEN: close out the task under section 4. RED: find and fix its first causal error under section 3.
-7. Continue with the next slice or task selected by PLAN.
+Only after CI is green on the task's exact SHA:
 
-## 3. CI failure procedure
+a. In `docs/PLAN.md`, tick exactly the acceptance boxes completed and verified by source/tests/CI. Do not tick partial, untested or uncommitted work.
 
-- Open the failing run and identify the first causal error: job, step, command and file:line. Fix the root cause, not a later symptom.
-- Never rerun an unchanged failure and never change unrelated files.
-- After three failed attempts on the same error, change the approach (for example: a smaller slice, additive schema change, pure-domain logic before UI wiring, or an isolated component test).
-- If main is still red after three genuinely different approaches, revert the breaking commit as a normal new commit; then redo the work as a smaller slice.
-- BLOCKED means three genuinely different approaches were attempted and each exact error is written in STATUS. Only then move on; reopen with a new approach recorded in STATUS.
-- Do not weaken, delete, skip or move a test out of the Fast Gate.
+b. Update `docs/STATUS.md` (maximum 40 lines; preserve the single canonical three-column milestone table), `CHANGELOG.md` under the single `[Unreleased]` heading (one line), `docs/FEATURES.md` and the current-state lines in both READMEs. State only what exists today.
 
-## 4. Documentation and task close-out
+c. Append one line to `docs/reports/PROGRESS.md`:
+`date | task id | commit SHA | CI result on that SHA | one-sentence outcome`.
 
-After every task has a green `Android Debug + Room schema` result on its exact SHA:
+d. Commit the close-out documentation together and verify `Android Debug + Room schema` on that docs commit's exact SHA before the next push.
 
-a. In `docs/PLAN.md`, tick exactly what was completed and verified. Finished work stays in PLAN. Set a group to Done only when every box in that group is ticked.
+e. Send a three-line Persian chat report: **Done** / **CI on exact SHA** / **Next**.
 
-b. Update `docs/STATUS.md` (maximum 40 lines; preserve the machine-parsed milestone table), `CHANGELOG.md` [Unreleased] (one line), `docs/FEATURES.md` and README state lines. Describe the actual implemented state. Room schema and backup codec versions must agree across README, README.fa, FEATURES and STATUS.
+A group remains in PLAN after completion. Set its status to Done only when every checkbox in that group is ticked and verified.
 
-c. Append one line to `docs/reports/PROGRESS.md` (create on first use): `date | task id | SHA | CI result | one-sentence outcome`. PROGRESS is the only living progress log allowed to contain task SHAs. PLAN, STATUS, FEATURES and READMEs contain no SHAs, run IDs or PR numbers.
+## 5. Phase close-out and phase report
 
-d. Commit the close-out as `docs: sync after <task> (PLAN <id>)`; the docs commit must also pass CI on its exact SHA.
+When the final acceptance box of a PLAN group is ticked and CI is green on the exact implementation SHA:
 
-e. Send a three-line Persian report: Done / CI on exact SHA / Next.
+1. Create `docs/reports/phases/<GROUP-ID>.md` using `docs/reports/phases/_TEMPLATE.md`. Create a real report only for groups whose boxes are all TRUE and verified; never create a completion report for an open phase.
+2. Copy that group's acceptance criteria from PLAN into the report and mark each criterion met/not met with evidence.
+3. Set the PLAN group status to Done. Update its STATUS milestone row to the correct normalized state and remaining output.
+4. Commit the phase report and synchronized docs together; wait for CI green on that exact documentation SHA.
+5. Send a Persian phase report with: **Done** / **Commits** / **Tests and CI** / **Blocked** / **Needs-User** / **Next**.
 
-Never tick a box for work that is untested, partial, uncommitted or not green. Do not remove finished groups from PLAN.
+A phase report records start/end date; commit list and SHAs; test names; the CI run and SHA proving the phase; criteria met/not met; exact blocked errors and approaches; Needs-User; assumptions; and the next action. A phase must not be declared Done because code merely exists or a test was skipped.
 
-## 5. CI policy
+## 6. Reporting formats
+
+**Per-task chat report — exactly three lines**
+`Done: <what shipped>`
+`CI on exact SHA: <success/failure and SHA>`
+`Next: <one concrete PLAN action>`
+
+**Phase report — Persian chat fields**
+`Done:` completed phase and acceptance result
+`Commits:` shipped commits
+`Tests and CI:` test names, exact SHA and result
+`Blocked:` exact errors and genuinely different approaches, or none
+`Needs-User:` owner-only decisions/evidence
+`Next:` one concrete action
+
+**Final session report — at most eight lines**
+`Done:` verified and committed work
+`Blocked:` only valid three-approach blockers
+`Needs-User:` owner-only actions
+`Assumed:` documented assumptions
+`Next:` one next action or no agent-owned work
+
+## 7. Documentation policy
+
+Each fact has one owner document:
+- `PLAN.md`: ordered tasks, dependencies and acceptance boxes.
+- `STATUS.md`: verified current state, CI state, blockers, Needs-User and one Next action.
+- `MASTER_ROADMAP.md`: product scope, phases and exit criteria.
+- `FEATURES.md`: feature inventory and implementation maturity.
+- `CHANGELOG.md`: user-visible history under one Unreleased heading.
+- `DECISIONS.md`: durable decisions and their rationale.
+- `docs/reports/`: per-task progress, truth audits and phase reports.
+
+Living docs contain no SHAs, workflow run IDs or PR numbers. Commit SHAs belong only in `docs/reports/`; exact CI run references may be recorded in a phase report under reports/. Do not duplicate the same fact across documents; link to its canonical owner.
+
+## 8. CI policy
 
 - Fast Gate runs on pushes to `main` and has the stable required check name `Android Debug + Room schema`. It validates Room snapshots, Native safety/runtime/quality, local docs consistency, then runs `./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug`.
 - Heavy validation (full Compose/Robolectric UI, lint, Roborazzi, CodeQL, dependency review, external documentation links, artwork, legacy JavaScript regression and actionlint) runs on versioned preview tags, weekly schedule or manual dispatch. Aggregate check: `Heavy validation / Heavy gate`.
 - Room migration, backup/restore, MT5 consent/parser and domain/formula tests stay in the Fast Gate.
 - A check counts as PASS only after its conclusion is successful on the exact SHA. Queued, skipped, cancelled, in-progress and stale-commit runs are not PASS.
-- CI is not physical-device QA.
+- Pushes to main must not cancel earlier main CI runs. Cancellation may apply only to pull_request events where the workflow supports that event.
+- CI is not physical-device QA. It does not prove Galaxy A53 behavior, accessibility hardware testing, production signing or Play Store readiness.
 
-## 6. Room, backup and MT5
+## 9. Pre-approved owner decisions (D1–D13)
+
+- **D1 MT5 auto-logging:** exact account + ticket; unambiguous events may be applied automatically with audit and Undo; ambiguous/incomplete events go to Review; raw notification text stays transient; no orders.
+- **D2 Trade screenshots:** Android Photo Picker (no permission); app-private copy, max 1600 px JPEG and max 20 per trade; exclude from backup by default; no CAMERA or READ_MEDIA permission.
+- **D3 Alert sound:** notification channels and system ringtone picker; no new permission.
+- **D4 Goals:** weekly/monthly goals (R, per-currency P/L, trade count, discipline) in Room, Today and Reports; missing data is unknown, never zero.
+- **D5 Live price:** user-entered current price for an open position may show floating R offline; never infer a price.
+- **D6 Closed-trade editing:** append-only edit history; R recomputed from initial SL; deletion requires confirmation.
+- **D7 Modules:** Settings may enable/disable modules; disabling hides module and dependents but never deletes data.
+- **D8 UI:** native Jetpack Compose + Material 3; no WebView.
+- **D9 Owner interaction:** no manual coding; prefer pickers, chips, steppers, time/duration pickers, templates and smart defaults; free text stays optional.
+- **D10 Onboarding:** templates build routines, plans and checklists with few taps; the owner can adjust afterwards.
+- **D11 Repository presentation:** bilingual README, banner, diagrams and screenshots are generated from repository sources; do not ask the owner for images.
+- **D12 Permission boundary:** USE_BIOMETRIC is pre-approved. Every other permission not already listed in AGENTS section 4 requires the owner.
+- **D13 Delivery:** the agent commits directly to main; no PRs or topic branches.
+
+## 10. Room/backup/MT5 rules
 
 - Every feature group that changes Room uses one migration, a generated KSP schema snapshot, data-preservation tests, a backup codec version bump and backward-compatible restore tests. Never hand-edit schema JSON.
 - Prefer additive tables or nullable columns. Reproduce migration failures with fixture-level tests using committed schemas before changing implementation.
@@ -78,46 +140,25 @@ Never tick a box for work that is untested, partial, uncommitted or not green. D
 - Automatic application requires a confident exact account + ticket match; record an audit entry and provide Undo. Ambiguous, partial, modified or unsupported events go to Review. Never place, modify or close orders.
 - MT5 event logic preserves operation/order type, account + server + ticket identity and initial/current SL/TP history. R and initial risk do not change when a stop moves; zero SL/TP means removed.
 
-## 7. Pre-approved owner decisions (D1–D12)
+## 11. UI/UX standard
 
-- D1 MT5 auto-logging: exact account + ticket, unambiguous events may be applied automatically with audit and Undo; ambiguous/incomplete events go to Review; raw notification text remains transient; orders are never placed, modified or closed.
-- D2 Trade screenshots: Android Photo Picker (no permission); copy to app-private storage, downscale to max 1600 px JPEG, max 20 per trade; exclude from backup by default. No CAMERA or READ_MEDIA permission.
-- D3 Alert sound: notification channels with user-selectable sound via system ringtone picker; no new permission.
-- D4 Goals: weekly and monthly goals (R, per-currency P/L, trade count, discipline) in Room, displayed on Today and Reports. Missing data is unknown, never zero.
-- D5 Live price: user may enter current price for an open position to see floating R offline; never invent prices.
-- D6 Closed-trade editing is allowed with an edit-history entry; R is recomputed from initial SL. Delete requires confirmation.
-- D7 Modules: modules can be switched on/off in Settings; disabling hides the module and dependents but never deletes data.
-- D8 UI: native Jetpack Compose + Material 3; no WebView.
-- D9 No manual coding for the owner: prefer pickers, chips, steppers, time/duration pickers, templates and smart defaults; free text stays optional and technical values are derived.
-- D10 Onboarding uses templates to build routines, plans and checklists with a few taps; the owner can adjust afterwards.
-- D11 Repo presentation: bilingual README, banner, diagrams and screenshots are generated from repository sources (render-artwork script, SVG assets and docs-site); do not ask the owner for images.
-- D12 USE_BIOMETRIC is pre-approved. Every other permission not already listed in AGENTS.md section 4 needs the owner.
-
-## 8. UI/UX standard
-
-- Tokens only: use the 4/8 spacing grid, shared radii, tonal elevation and semantic profit/loss/neutral/warning colors in light and dark; dynamic color is optional.
-- Typography: Vazirmatn for Persian and Inter for Latin; numerals are consistent with the locale setting.
-- Use one component library in `ui/components` for cards, section headers, stat tiles, chips, steppers, sheets and empty/error/loading states. No screen builds its own visual system.
-- Motion uses short, meaningful transitions (AnimatedVisibility/AnimatedContent, progress rings and list-item placement) and always respects reduced-motion.
-- Key screens: Welcome (3 pages); Today (hero progress ring, next action and session clock); Trading (quick-log sheet and equity/R curve); Planner (timeline); Reports; Settings (grouped sections and search); Modules (toggles with icons).
-- Keep one screen per feature-focused file and screen files near or below 400 lines; split oversized files when touching them.
+- Use the 4/8 spacing grid, shared radii, tonal elevation and semantic profit/loss/neutral/warning colors in light and dark; dynamic color is optional.
+- Typography: Vazirmatn for Persian and Inter for Latin; numerals are consistent with locale.
+- Use the shared component library in `ui/components` for cards, section headers, stat tiles, chips, steppers, sheets and empty/error/loading states. A screen must not create a separate visual system.
+- Motion uses short, meaningful transitions and always respects reduced-motion.
+- Key screens: Welcome, Today, Trading, Planner, Reports, Settings and Modules; preserve the current product scope and feature order in PLAN.
+- Keep one screen per feature-focused file; split oversized files when touching them.
 - Every UI change has paired fa/en strings, RTL/LTR handling, financial-number direction, TalkBack labels and font-scale coverage from 1.0 to 1.8.
 
-## 9. Owner-only
+## 12. Owner-only items
 
-List under Needs-User and never mark Done: Galaxy A53 physical-device QA, repository/ruleset/security settings, production signing and Play Store, GitHub Release edits, ref deletion, Dependabot approvals and milestones.
+Always list under Needs-User; never mark Done: Galaxy A53 physical-device QA; repository/ruleset/security settings; production signing and Play Store; GitHub Release edits; deleting refs; Dependabot approvals; and milestone administration. Do not claim that any of these is complete without direct evidence.
 
-## 10. Reporting and stop conditions
-
-- After each completed task, report in Persian using exactly three lines: Done / CI on exact SHA / Next.
-- Stop only when no actionable work remains beyond owner-only items, or context is about 75% used. Before stopping, commit all changes, update PLAN/STATUS/PROGRESS and send one final Persian report (maximum 8 lines): Done / Blocked / Needs-User / Assumed / Next.
-- Never claim work continues in the background after the chat ends. Never claim physical QA, a release or real screenshots without evidence.
-
-## Lessons
+## 13. Lessons
 
 - Kotlin files using Compose `var/val ... by remember` must import `runtime.getValue`; mutable `var` also needs `runtime.setValue`. Imports do not follow declarations during extraction.
 - MT5 consent validators must scan the owning feature package, not a former monolithic screen filename.
 
-## 11. Post-release phases (registered only)
+## 14. Post-release phases
 
-Q connected flavor/network layer; R OpenRouter AI assistant (bring-your-own key, request preview and redaction); S sync, cloud backup, calendar and market data; T Windows/macOS/iOS; U other ideas. Do not implement these phases without written owner approval after a Release Candidate.
+Q connected flavor/network layer; R OpenRouter AI assistant (BYOK, request preview and redaction); S sync, cloud backup, calendar and market data; T Windows/macOS/iOS; U other ideas. These phases are registered only. Do not implement them without written owner approval after a Release Candidate.

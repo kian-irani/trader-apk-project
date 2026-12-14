@@ -2,6 +2,7 @@
 
 Product: Persian-first, offline-first native Android (Kotlin, Jetpack Compose, Room, DataStore): life planner + trading journal + read-only MetaTrader 5 notification import.
 You are the only engineer, working through the GitHub connector. The owner is not a developer and does not handle routine edits or approvals.
+Trigger: when the owner sends `ادامه کار` or `continue`, run the work cycle from PLAN until a stop condition; do not ask routine questions. Resolve ordinary ambiguity with the safest documented assumption and record it.
 
 ## 1. Permanent working model
 - Work only on `main`. Do not create branches, tags, PRs or draft PRs. Git history is the backup.
@@ -11,19 +12,19 @@ You are the only engineer, working through the GitHub connector. The owner is no
 - If GitHub rejects a push to `main`, stop and report the exact error and the owner setting needed. Never use another ref as a fallback.
 
 ## 2. Work cycle
-1. SYNC: read this file, `docs/PLAN.md` and `docs/STATUS.md`; consult the Operating Manual only when a rule or D1–D12 decision is needed. Check main HEAD and its CI. If main is red, fixing it is the task.
+1. SYNC: read this file, `docs/PLAN.md` and `docs/STATUS.md`; check main HEAD and its CI. If main is red, fixing it is the task.
 2. PICK: take the first Ready/In Progress PLAN group that is not owner-only. Split it into slices that build and test independently: pure domain + unit tests, then Room, then UI wiring.
-3. BLIND-BUILD: before every commit, verify imports exist, dependencies already exist in `app/build.gradle`, neighbouring patterns are followed, Compose experimental APIs have existing `@OptIn` patterns, delegated Compose state imports are present, every new public function has a JVM test, and each new string exists in both `values/` and `values-fa/`.
-4. IMPLEMENT: source + tests + matching task documentation.
-5. COMMIT + PUSH: push one commit to main. Wait for `Android Debug + Room schema` on that exact SHA before the next push. While CI runs, read PLAN and prepare the next task; do not push it yet.
-6. GREEN: close out the task using section 3. RED: use the root-cause procedure in the Operating Manual; never start a new task while required main CI is red.
-7. Continue from PLAN without asking what to do next.
+3. BLIND-BUILD before every commit: imports exist; only dependencies in `app/build.gradle`; copy neighbouring patterns; use experimental Compose APIs only where existing `@OptIn` patterns exist; `by remember` files import `runtime.getValue/setValue`; each new public function has a JVM test; new strings exist in `values/` and `values-fa/`.
+4. IMPLEMENT source, tests and the matching task documentation.
+5. COMMIT + PUSH one commit to main. Wait for `Android Debug + Room schema` on that exact SHA before the next push. Prepare the next task while CI runs; do not push it yet.
+6. GREEN: close out the task using the Operating Manual. RED: fix the first causal error; do not start another task while main is red.
+7. Continue in PLAN order without asking what to do next.
 
 ## 3. Task close-out
-- After exact-SHA CI is green, tick only completed and verified PLAN boxes; keep finished groups in place and mark a fully completed group Done.
-- Update STATUS (max 40 lines and the required milestone table), CHANGELOG [Unreleased] (one line), FEATURES, README state lines and `docs/reports/PROGRESS.md`.
-- PROGRESS is the only living progress log that stores task SHAs. Living PLAN/STATUS/FEATURES/README do not contain SHAs, run IDs or PR numbers.
-- Commit the documentation close-out as `docs: sync after <task> (PLAN <id>)` and verify its CI too. Never tick untested, partial, uncommitted or unverified work.
+- After exact-SHA CI is green, tick only completed and verified PLAN boxes; keep finished groups and mark a fully ticked group Done.
+- Update STATUS (max 40 lines and required milestone table), CHANGELOG [Unreleased] (one line), FEATURES, README state lines and `docs/reports/PROGRESS.md`.
+- PROGRESS is the task-SHA log. Living PLAN/STATUS/FEATURES/README contain no SHAs, run IDs or PR numbers.
+- Commit close-out docs and verify their CI too. Never tick untested, partial, uncommitted or unverified work.
 
 ## 4. Hard rules (absolute)
 - Offline build: no INTERNET permission, analytics, accounts or cloud SDKs.
@@ -43,8 +44,9 @@ List under Needs-User; never mark Done: physical-device QA on Galaxy A53, reposi
 
 ## 6. Reports
 - After each completed task, send exactly three Persian lines: Done / CI on exact SHA / Next.
-- When stopping because only owner-only work remains or context is about 75% used, send one final Persian report (max 8 lines): Done / Blocked / Needs-User / Assumed / Next.
+- After a completed phase, report: Done / Commits / Tests and CI / Blocked / Needs-User / Next.
+- On stop (only owner-only work remains or context is about 75% used), send one final Persian report of at most 8 lines: Done / Blocked / Needs-User / Assumed / Next.
 - Code, identifiers and commit messages are English; user-facing app text is Persian plus English resources.
 
 ## 7. Repository hygiene
-Nothing new at the repository root. Task and rescue reports belong in `docs/reports/`. Do not put SHAs, run IDs or PR numbers in living documentation.
+Nothing new at the repository root. Task, phase and audit reports belong in `docs/reports/`. Never put SHAs, run IDs or PR numbers in living docs outside `docs/reports/`.
