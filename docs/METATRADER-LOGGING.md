@@ -39,7 +39,7 @@ Parser فقط قالب شناخته‌شده و محدود اعلان MetaTrader
 - رویداد `DEAL` با حجم کمتر/بیشتر از حجم باز تا زمان پشتیبانی کامل از Partial Close در صف Pending باقی می‌ماند؛ کل معامله به‌اشتباه بسته نمی‌شود.
 - اگر ارز سود اعلان با ارز رکورد ناسازگار باشد، P/L ناسازگار وارد نمی‌شود و هشدار در یادداشت ژورنال ثبت می‌شود.
 - تست‌های Room/Robolectric محدودیت نوع/حجم Close را برای ORDER و Partial Close پوشش می‌دهند؛ ORDER از مسیر open import رد می‌شود؛ فیلد حساب، migration تاریخی 6→7، رد Close بین حساب‌ها، مسیر same-account و حفظ آن در backup آزموده شده‌اند؛ تست Compose مثبت DEAL/منفی ORDER ثابت می‌کند که UI برای ORDER گزینه واردسازی ژورنال ندارد.
-- Full App Backup/Restore فیلد `mt5AccountTicket` را صادر و بازیابی می‌کند؛ رکوردهای قدیمی و بکاپ‌هایی که این فیلد را ندارند با مقدار null باقی می‌مانند. Room schema فعلی v15 و backup codec نسخهٔ 11 است.
+- Full App Backup/Restore فیلد `mt5AccountTicket` و referenceهای nullable پروفایل معامله را صادر و بازیابی می‌کند؛ بکاپ‌های قدیمی که این فیلدها را ندارند با مقدار null باقی می‌مانند. Room schema فعلی v15 و backup codec نسخهٔ 12 است.
 - تطبیق خودکار در Native پیاده‌سازی شده اما fail-closed است: فقط رویداد DEAL با account معتبر و ticket منبع‌دار که به دقیقاً یک هویت ذخیره‌شده برسد می‌تواند به مرحلهٔ بعد برود؛ ambiguity یا نبود ticket هیچ‌وقت با symbol/side/volume حدس زده نمی‌شود. قبل از ثبت خودکار، Listener هر دو رضایت را دوباره بررسی می‌کند. فقط close با حجم کامل و قیمت/زمان معتبر اعمال می‌شود؛ audit قبل/بعد و Undo محافظت‌شده ثبت می‌شوند. ORDER، POSITION_MODIFIED، partial close، currency متعارض و رویدادهای ناقص/مبهم در Review می‌مانند.
 
 ## وضعیت پیاده‌سازی فعلی و محدودهٔ باقی‌مانده
