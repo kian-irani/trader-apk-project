@@ -62,27 +62,27 @@
 
 
 ## 5. UI-REFACTOR — شکستن فایل‌های بزرگ بدون تغییر رفتار
-**وضعیت: In Progress — Wellness و Life با Fast Gate exact-head سبز شده‌اند؛ AppNavigation به root shell، typed state، NavHost graph و چهار route registrar استخراج شده و گیت exact-head در حال اجراست.**
+**وضعیت: Complete — Wellness، Life و AppNavigation به فایل‌های featureمحور زیر ۴۰۰ خط تقسیم شدند؛ تست route و localization guard توسعه یافت و Android Debug + Room schema روی exact head سبز شد.**
 
 - [x] WellnessScreens.kt به screen entry مستقل، WorkoutSection.kt، HydrationNutritionSections.kt و FocusSection.kt تقسیم شد؛ هر فایل کمتر از 400 خط؛ state/callback/lifecycle حفظ شد و Fast Gate روی exact head سبز شد.
 - [x] LifeScreens.kt به SleepSection.kt، HabitSection.kt و ReminderSection.kt تقسیم شد؛ هر فایل کمتر از 400 خط؛ Health Connect lifecycle و state/callback حفظ شد؛ تست‌های قبلی، localization guard توسعه‌یافته و Android Debug + Room schema روی exact head سبز شدند.
-- [ ] AppNavigation.kt را به AppNavigation root، AppNavigationState، AppNavigationGraph و چهار route registrar (Onboarding، Daily، Personal/Trading، Reports/Planner) تقسیم کن؛ مشاهدهٔ repository، lifecycle effects، selectedDate و module gating در root بماند (استخراج انجام شد؛ route regression و exact-head gate pending).
-- [ ] private state و callbackها را از مرز feature عبور نده؛ AppNavigationState فقط snapshot تایپ‌شده و callback تاریخ انتخابی را عبور دهد؛ state hoisting و lifecycle موجود حفظ شود.
-- [ ] نام route، deep-link، module gating، save/restore، back stack و scroll state تغییر نکند.
-- [ ] بعد از هر استخراج: تست‌های قبلی + round-trip تمام routeهای AppDestination + localization guard همهٔ فایل‌های استخراج‌شده + Fast Gate؛ یک feature در هر PR (تست و guard اضافه شدند؛ exact-head gate pending).
+- [x] AppNavigation.kt به AppNavigation root، AppNavigationState، AppNavigationGraph و چهار route registrar (Onboarding، Daily، Personal/Trading، Reports/Planner) تقسیم شد؛ مشاهدهٔ repository، lifecycle effects، selectedDate و module gating در root ماند.
+- [x] private state و callbackها از مرز feature عبور نکردند؛ AppNavigationState فقط snapshot تایپ‌شده و callback تاریخ انتخابی را عبور می‌دهد؛ state hoisting و lifecycle حفظ شد.
+- [x] نام route، deep-link، module gating، save/restore، back stack و scroll state بدون تغییر باقی ماند.
+- [x] تست‌های قبلی + round-trip تمام routeهای AppDestination + localization guard همهٔ فایل‌های استخراج‌شده + Fast Gate اجرا و روی exact head سبز شدند؛ هر feature در PR مستقل ادغام شد.
 - **پذیرش:** هیچ فایل UI بالای 400 خط باقی نماند مگر دلیل مستند؛ رفتار و screenshot baseline تغییر ناخواسته نکند.
 
 ## 6. UI-TODAY-TRADING — بازطراحی داشبورد و تجربه ژورنال
-**وضعیت: Ready؛ پس از تثبیت resources و adaptive shell.**
+**وضعیت: In Progress — Today در حال بازطراحی hierarchy، progress واقعی، کارت‌های ماژول و localization جفت‌شده است؛ Trading بعد از PR مستقل Today انجام می‌شود.**
 
-- [ ] Today: hero روز/سشن، خلاصهٔ پیشرفت واقعی، next action، agenda/timeline و میانبرهای ماژول؛ hierarchy بصری روشن و کارت‌های با تراکم کنترل‌شده.
-- [ ] Trading: خلاصهٔ ژورنال، open/closed separation، risk/R snapshot، فهرست معاملات، filter و MT5 Review؛ کارت‌ها با تاکید بر وضعیت و خوانایی، نه dashboard شلوغ.
-- [ ] از semantic color tokens موجود استفاده کن؛ gradient فقط ملایم و در لایه‌های تأکیدی، نه پشت همهٔ کارت‌ها.
-- [ ] micro-animation فقط برای تغییر state یا ورود محتوا؛ reduced-motion و semantics از ابتدا لحاظ شوند.
-- [ ] skeleton/loading/error/empty/no-data/disabled/permission denied هر صفحه جدا و صادقانه باشد.
-- [ ] ارقام P/L، win rate، R و risk فقط از دادهٔ واقعی journal؛ هیچ نمونهٔ نمایشی شبیه دادهٔ کاربر یا مقدار پیش‌بینی‌شده در production نباشد.
-- [ ] حفظ جداسازی account/currency، timezone، realized/unrealized و missing data؛ هیچ مجموع بین‌ارزی یا نتیجهٔ تخمینی تولید نشود.
-- [ ] Compose tests برای مسیرهای کاربر، fa/en، light/dark، font scale و اندازه‌های Compact/Expanded؛ Roborazzi capture پس از تثبیت طرح.
+- [x] Today: progress فقط از PlannerDaySummary (completed/total) نمایش داده شود و در no-data/loading/error مخفی بماند؛ next action و SessionClock از داده/زمان واقعی باقی بمانند.
+- [x] Today: title/subtitle، empty/disabled، schedule، action و module entryها به منابع جفت‌شدهٔ en/fa منتقل شدند؛ DailyTimeline stateها و TalkBack announcement نیز localized شدند.
+- [x] Today: entry cardها از Material vector icons و semantic surface tokens استفاده می‌کنند؛ text glyph و label فارسی hardcode حذف شد.
+- [ ] Today: تکمیل responsive compact/expanded، dark/light، TalkBack و font scale؛ تست مسیرهای فعال/غیرفعال ماژول و empty/error/retry.
+- [ ] Trading: یک PR مستقل برای hierarchy خلاصه، open/closed separation، risk/R و MT5 review؛ حساب/ارز، realized/unrealized و دادهٔ ناقص جدا بمانند.
+- [ ] Trading: localization کامل تمام screen/dialog/MT5 strings و اضافه‌شدن فایل‌های مربوط به scope اسکنر Kotlin.
+- [ ] برای هر صفحه: تست fa/en، light/dark، font scale و Compact/Expanded؛ هیچ تست یا golden پیش از بررسی شاهد ضعیف/حذف نشود.
+undefined
 - **پذیرش:** Today و Trading در موبایل و tablet قابل استفاده و یکپارچه؛ اعداد و stateها با domain/repository برابر باشند.
 
 ## 7. UI-SCREENSHOTS — شواهد بصری بدون گمراه‌سازی
