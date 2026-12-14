@@ -97,7 +97,7 @@
 | NATIVE-14 | برابری Native و بازنشست‌سازی Legacy | ناقص — سورس، آینه asset و ۱۰ تست Legacy خارج APK آرشیو شده‌اند؛ تست فیزیکی گوشی باقی است |
 | NATIVE-15 | نسخه آزمایشی نهایی Native | تا عبور از تمام Gateها مسدود است |
 | TRADE-EDIT | ویرایش معامله بسته‌شده، تاریخچه append-only و R شناور دستی | Slice A/B1 و persistence تراکنشی B2 برای Repository، revision history و manual mark ادغام شده‌اند؛ Slice C رابط Compose به‌دلیل شکست assertionهای Dialog/Host در Robolectric مسدود است و ادغام نشده |
-| M3-M4 | فراداده حساب/نماد و محاسبه آفلاین حجم پوزیشن | برنامه‌ریزی‌شده؛ وابسته به TRADE-EDIT و فراداده کامل و تأییدشده |
+| M3-M4 | فراداده حساب/نماد و محاسبه آفلاین حجم پوزیشن | ناقص؛ مدل پروفایل صریح، migration نسخه ۱۵ Room، پشتیبان نسخه ۱۲ و محاسبه‌گر آفلاین در PR جاری پیاده شده‌اند؛ پذیرش نهایی و QA دستگاه باز است |
 
 **مرز ایمنی معاملات:** محاسبه حجم پوزیشن فقط پس از تکمیل و تأیید صریح پروفایل حساب و نماد فعال می‌شود. موجودی بروکر، مقدار قرارداد، قیمت، تبدیل ارز یا حجم لات حدس زده نمی‌شود. MT5 فقط‌خواندنی است؛ برنامه نباید رمز بروکر بگیرد یا سفارشی ثبت، ویرایش یا ببندد.
 
@@ -116,7 +116,7 @@
 | بخش | فناوری و وضعیت |
 |---|---|
 | زبان و رابط | Kotlin · Jetpack Compose · Material 3 |
-| ذخیره‌سازی | Room schema v14 · DataStore · Repository · full-app backup codec v11 |
+| ذخیره‌سازی | Room schema v15 · DataStore · Repository · full-app backup codec v12 |
 | پلتفرم | APIهای Native اندروید؛ اعلان محلی و Health Connect اختیاری |
 | ساخت | JDK 17 · Gradle Wrapper 8.14.8 · Android SDK 36 |
 | کنترل کیفیت | Fast Gate در PR: تست‌های Room/داده/منطق و ساخت Debug؛ Heavy validation: رابط Compose، lint، Roborazzi، CodeQL و رگرسیون Legacy |
