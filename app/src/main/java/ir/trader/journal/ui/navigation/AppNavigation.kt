@@ -5,10 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -25,6 +22,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import ir.trader.journal.R
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -80,6 +79,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.delay
 
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
 fun AppNavigation(container: TraderAppContainer) {
     val navController = rememberNavController()
@@ -87,6 +87,7 @@ fun AppNavigation(container: TraderAppContainer) {
     val current = AppDestination.fromRoute(backStackEntry?.destination?.route)
     val settings by container.settings.settings.collectAsState(initial = AppSettings())
     val visiblePrimaryDestinations = AppDestination.primary.filter { it.isAvailable(settings.enabledModules) }
+    val adaptiveInfo = currentWindowAdaptiveInfoV2()
     val scope = rememberCoroutineScope()
     val appContext = LocalContext.current.applicationContext
     val missingTemplateMessage = stringResource(R.string.nav_planner_template_missing)
@@ -255,34 +256,31 @@ fun AppNavigation(container: TraderAppContainer) {
                 }
             }
         },
-        bottomBar = {
-            if (current != AppDestination.SETTINGS && current != AppDestination.BACKUP && current != AppDestination.ONBOARDING && current != AppDestination.WELCOME_TOUR) {
-                NavigationBar {
-                    visiblePrimaryDestinations.forEach { destination ->
-                        NavigationBarItem(
-                            selected = current == destination,
-                            onClick = {
-                                navController.navigate(destination.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = { Icon(destination.icon, contentDescription = null) },
-                            label = { Text(stringResource(destination.labelRes), maxLines = 1) },
-                        )
-                    }
-                }
-            }
-        },
     ) { contentPadding ->
-        NavHost(
-            navController = navController,
-            startDestination = AppDestination.ONBOARDING.route,
-            modifier = Modifier.padding(contentPadding).fillMaxSize(),
+        AppNavigationSuite(
+            current = current,
+            destinations = visiblePrimaryDestinations,
+            showNavigation = current != AppDestination.SETTINGS &&
+                current != AppDestination.BACKUP &&
+                current != AppDestination.ONBOARDING &&
+                current != AppDestination.WELCOME_TOUR,
+            adaptiveInfo = adaptiveInfo,
+            modifier = Modifier.padding(contentPadding),
+            onNavigate = { destination ->
+                navController.navigate(destination.route) {
+                    popUpTo(navController.graph.findStartDestination().id) {
+                        saveState = true
+                    }
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            },
         ) {
+            NavHost(
+                navController = navController,
+                startDestination = AppDestination.ONBOARDING.route,
+                modifier = Modifier.fillMaxSize(),
+            ) {
             composable(AppDestination.ONBOARDING.route) {
                 OnboardingScreen(
                     initial = settings,
@@ -573,6 +571,7 @@ fun AppNavigation(container: TraderAppContainer) {
                 )
             }
 
+            }
         }
     }
 }
