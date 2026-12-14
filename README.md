@@ -45,7 +45,7 @@ The product is designed to help users manage the whole day—not just trading se
 > **Current delivery status**
 > For the latest verified repository state, milestones, blockers and main CI evidence, see [docs/STATUS.md](docs/STATUS.md); exact per-task verification history is in [docs/reports/PROGRESS.md](docs/reports/PROGRESS.md), with the current source/branch truth audit in [docs/reports/DOCS-AUDIT.md](docs/reports/DOCS-AUDIT.md).
 > The feature tables below summarize integrated capabilities; milestone acceptance remains governed by STATUS. Room schema v15 and generated snapshots 1..15 are committed on main; full-app backup codec v12 now serializes account/instrument profiles and trade references while retaining v1–v11 decode compatibility. The codec v12 restore and v1–v11 compatibility tests passed the exact-SHA Fast Gate; repository/UI wiring remains open.
-> Repository review: all 66 non-main branches have evidence-backed C0–C4 dispositions; six unique PLAN candidates remain for direct-main re-derivation. No branch or tag is deleted manually.
+> Repository review: all 66 non-main branches have evidence-backed C0–C4 dispositions; six unique PLAN candidates remain for direct-main re-derivation. No deleted branch is recreated and no archive tag is removed.
 
 ## What is already in the Native app?
 

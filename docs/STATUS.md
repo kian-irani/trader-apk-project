@@ -28,7 +28,7 @@ GitHub Settings: active branch protection cannot be verified through the integra
 - Assumed: C2 branches are re-derived only as PLAN slices on main; no wholesale merge, no handwritten Room snapshot, and no old migration/version copy.
 - Branch review: 66/66 کامل؛ C1=32، C2=6، C4=28، C0/C3=0. هر شش C2 tip با SHA قابل‌بازیابی‌اند؛ D14/D15 در DECISIONS و D15 handoff در REPO-SETTINGS ثبت‌اند؛ فقط main فعال است.
 - M3–M4: backup codec v12 و restore/legacy compatibility tests روی Fast Gate دقیق سبز شدند؛ repository/UI wiring همچنان باز است.
-- RESCUE-4.2 بسته؛ ترتیب بعدی محصول: M3–M4 backup/restore و repository/UI wiring، سپس Trade Edit Slice C.
+- RESCUE-4.2 بسته؛ Backup codec v12 و restore compatibility در M3–M4 بسته شدند؛ ادامهٔ M3–M4 repository/UI wiring، سپس Trade Edit Slice C.
 
 ## Needs-User
 - GitHub Settings/ruleset: "Allow" enforcement=disabled و rules=[]؛ خواندن branch protection خطای HTTP 403 "Resource not accessible by integration" داد.

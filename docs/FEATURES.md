@@ -90,7 +90,7 @@
 
 | فاز | وضعیت | قابلیت‌ها / محدودیت |
 |---|---|---|
-| WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Partial | AGENTS، Operating Manual، contribution guides، bilingual README، build/roadmap، settings/profile و گزارش فاز با مدل direct-main هم‌راستا شده‌اند؛ ممیزی هر ۶۶ شاخه با C0–C4 کامل است: C1=32، C2=6، C4=28، C0/C3=0؛ شش نامزد PLAN/test برای re-derive روی main حفظ شده‌اند و manifest پس از تعیین تکلیف آن‌ها به‌روزرسانی می‌شود |
+| WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Partial | AGENTS، Operating Manual، contribution guides، bilingual README، build/roadmap، settings/profile و گزارش فاز با مدل direct-main هم‌راستا شده‌اند؛ ممیزی هر ۶۶ شاخه با C0–C4 کامل است: C1=32، C2=6، C4=28، C0/C3=0؛ شش C2 tip قابل‌بازیابی‌اند و فقط sliceهای پذیرفته‌شده در PLAN مستقیماً روی main بازاستخراج می‌شوند؛ manifest عمداً comment-only می‌ماند و هیچ branchی بازسازی نمی‌شود |
 | K — Quality closure | Partial | schema/docs-sync، گزارش‌های دقیق و backup resilience پیاده شده‌اند؛ K6 تقویم Jalali و ارقام فارسی در Native ادغام شده؛ K2 فقط Heavy release suite و K5 مالک‌محور است |
 | L — Professional journal | Partial | L1/L2 داده‌ها در Room schema جاری v15 / full-app backup codec v12 حفظ می‌شوند؛ L3 statistics v2 و L4/L6 saved filters، جست‌وجوی فارسی محلی، فیلتر ترکیبی و CSV/Markdown با SAF ادغام شده‌اند؛ soft-delete checklist حفظ می‌شود؛ screenshot evidence هنوز open است |
 | M — Risk / Prop-firm | Partial | مدل پروفایل دستی account/instrument، provenance/confirmation، محاسبه‌گر offline fail-closed، Room v15 و backup codec v12/restore compatibility روی Fast Gate دقیق سبز هستند؛ repository mapping، چندحسابی و UI بازند |

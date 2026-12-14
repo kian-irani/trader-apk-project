@@ -24,7 +24,7 @@ Next action: M3–M4 repository/UI slice — map validated account/instrument pr
 - [ ] RESCUE-5.2: Compose tests هر محتوای Dialog با `composeTestRule.setContent` مستقل از TradingScreen؛ هر سه شناسه history/price/clear بررسی شوند.
 - [ ] RESCUE-5.3: unit tests منطق state/host و فهرست callbackها؛ هیچ assertion از Fast Gate ضعیف یا حذف نشود.
 - [ ] RESCUE-5.4: اتصال Dialogهای آزموده‌شده به TradingScreen؛ سپس Fast Gate روی exact main commit.
-- [ ] RESCUE-6: ترتیب محصول پس از audit: M3–M4 backup codec v12 و restore compatibility، سپس repository/UI wiring؛ بعد Trade Edit Slice C، O4 با NavigationBar/NavigationRail موجود، MT5 lifecycle regressionهای بدون دستگاه، UI-I18N، UI-MOTION، UI-A11Y، UI-TODAY-TRADING و گروه‌های بعدی PLAN. Toolchain ارتقا نکند.
+- [ ] RESCUE-6: ترتیب محصول پس از audit: تکمیل M3–M4 repository/UI wiring پس از بسته‌شدن backup codec v12 و restore compatibility؛ بعد Trade Edit Slice C، O4 با NavigationBar/NavigationRail موجود، MT5 lifecycle regressionهای بدون دستگاه، UI-I18N، UI-MOTION، UI-A11Y، UI-TODAY-TRADING و گروه‌های بعدی PLAN. Toolchain ارتقا نکند.
 
 ## 1. UI-I18N — انتقال کامل متن UI به Android resources
 **وضعیت: In Progress — Navigation، Wellness و Life ادغام شده‌اند؛ سایر صفحه‌ها باز هستند.**
@@ -102,7 +102,7 @@ Next action: M3–M4 repository/UI slice — map validated account/instrument pr
 
 - [x] تمام ارجاعات تصویری README انگلیسی/فارسی، showcase validator، screenshot-record و artwork-export workflow بررسی شدند؛ READMEها فقط به چهار SVG preview وصل‌اند و workflowها به PNGهای Legacy WebView وابسته نیستند.
 - [x] چهار SVG در `docs/screenshots/` به‌عنوان illustrative vector mockup مستند شدند؛ متن/اعداد آن‌ها synthetic است و به حساب، بازار، Health Connect یا دادهٔ Room متصل نیست.
-- [x] سه PNG قدیمی Today/Journal/MT5 از مسیر فعلی حذف شدند؛ آن‌ها Legacy WebView و دارای account-identifying content بودند و هیچ provenance از Native/Compose capture نداشتند. Git history قدیمی در این PR پاک‌سازی نشده است.
+- [x] سه PNG قدیمی Today/Journal/MT5 از مسیر فعلی حذف شدند؛ آن‌ها Legacy WebView و دارای account-identifying content بودند و هیچ provenance از Native/Compose capture نداشتند. تاریخچهٔ Git برای حذف این فایل‌ها بازنویسی نشده است.
 - [x] provenance baselineهای قدیمی ثبت شد: Roborazzi/Robolectric، SDK 35، `w411dp-h891dp-mdpi`، source SHA و run ID؛ تست onboarding فعال است و settings به‌علت stale baseline با `@Ignore` خارج از اجراست.
 - [ ] پس از تکمیل responsive، font scale و accessibility بخش 6، captureهای تازه با fixture مصنوعی برای Today، Trading، MT5 Review، Planner، Reports و Settings تولید کن.
 - [ ] برای هر capture، source SHA، workflow run/artifact ID، test name، API/device profile، locale، theme، font scale و روش capture را ثبت و reproducibility را با اجرای مجدد تأیید کن.

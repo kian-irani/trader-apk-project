@@ -1,36 +1,39 @@
 # Documentation and repository truth audit
+
 Date: 2026-12-15
-Current baseline: `main` at `0abd204e9fd38154b93db3ef13a11f761fa229cc`; Android Debug + Room schema and Safe topic branch cleanup both succeeded on this exact SHA (CI run 49410729720; cleanup run 49410729659).
-Scope: post-deletion repository state, current docs baseline and remaining owner-only verification.
+Current baseline: `main` at `a7cb685a8ffe715d22f9a8906ea06834941bce6b`; Android Debug + Room schema passed (run 49415323990, job 152101236499) and safe cleanup passed (run 49415324026, job 152101237569).
+Scope: verify the post-deletion repository state, synchronize living docs with current sources, and isolate owner-only settings/device checks.
 
 ## Verified state
-| Area | Evidence | Result |
+
+| Area | Current evidence | Result |
 |---|---|---|
-| Branches | GitHub branch list contains only `main`; cleanup run reports 0 deleted / 1 preserved. | Verified |
-| PRs | 419 PR records across all pages; 0 open. #434 is closed, draft, unmerged; its head SHA is retrievable. | Verified |
-| C2 recovery | Six C2 tips in BRANCH-REVIEW were fetched directly by SHA; no refs were recreated. | Verified |
-| Tags | 116 `archive/*` refs remain; this audit did not create or delete tags. | Verified |
-| Dependabot | D15 is recorded in DECISIONS; `.github/dependabot.yml` is absent; REPO-SETTINGS prohibits agent-created bot work and distinguishes the owner decision from live toggle visibility. | File state verified; live GitHub Settings owner-only |
-| Room / backup | Source and committed snapshots are Room v15 (snapshots 1..15); full-app backup codec v11 decodes v1..v11. | Verified |
-| Room automation | `room-schema-autorecord.yml` is the active main recorder; `room-schema-record.yml` is retired/manual-only. | Verified |
-| CI | Android Debug + Room schema and safe cleanup succeeded on the current main SHA. | Green on exact SHA |
-| Legacy / Pages | Latest observed Legacy archive regression and Pages deployment runs succeeded on their respective main commits. | Latest observed success |
+| Branches | GitHub lists only `main`; safe cleanup preserved 1 and deleted 0. | Verified |
+| PRs | 419 records, 0 open; #434 closed/draft/unmerged, head SHA retrievable. | Verified |
+| Recovery | All six C2 tips and the #434 head are retrievable by exact SHA; no ref was recreated. | Verified |
+| Tags | 116 `archive/*` refs; no tag was created or deleted. | Verified |
+| Dependabot | D15 is recorded; `.github/dependabot.yml` returns 404. Live alert/security toggles are not exposed. | File state verified; settings unverified |
+| Room / backup | Source Room v15, snapshots 1..15; backup codec v12 retains decode v1..v11. | Verified |
+| Automation | `room-schema-autorecord.yml` is active and green; `room-schema-record.yml` is retired/manual-only. | Verified |
+| CI | Android Debug + Room schema is green on the exact baseline SHA; docs consistency, fast tests/build and Room snapshot validation passed. | Green on exact SHA |
+| Legacy / Pages | Latest observed Legacy archive regression and Pages deployment runs succeeded on their recorded SHAs. | Latest observed success |
 
 ## Documentation consistency
-- D14 single-branch and D15 disabled-Dependabot decisions are present in `docs/DECISIONS.md`; `docs/REPO-SETTINGS.md` records the absent config, no remaining bot refs/open PRs and the integration's live-setting visibility limit.
-- Native safety/runtime/quality, documentation policy, local link validation and README showcase consistency passed on the current baseline. The repository-state report link is present in docs/README.md.
-- Living technical docs name Room v15 and full-app backup codec v11; legacy decode coverage is v1–v11. Profile-aware codec v12 remains the next implementation slice.
 
-## Canonical evidence
-- Full repository evidence, workflow references and exact SHAs: [REPO-STATE-2026-12-15.md](REPO-STATE-2026-12-15.md).
-- C2 tip-by-tip recovery methods and PLAN mappings: [BRANCH-REVIEW.md](BRANCH-REVIEW.md).
-- Task SHA and exact-CI history: [PROGRESS.md](PROGRESS.md).
+- D14/D15 are in DECISIONS and Operating Manual; section 7 contains the task/phase documentation matrix.
+- PLAN contains no commit SHAs; M3–M4 backup codec v12/restore compatibility is closed, while repository/UI mapping remains open.
+- STATUS has 39 lines, one milestone table and one Next action; it contains no SHAs, run IDs or PR numbers.
+- README.md, README.fa.md, FEATURES, STATUS, ARCHITECTURE, BUILD_AND_TEST, MASTER_ROADMAP and METATRADER-LOGGING use Room v15 / backup codec v12 as the source baseline.
+- CHANGELOG contains one Unreleased heading and one main-only/D15 line.
+- The repository-state and docs-audit links are present in docs/README.md. Old branch/PR wording is limited to explicit main-only prohibitions or historical evidence in reports.
 
-## Remaining agent-owned work
-- RESCUE-4.2 is verified and closed in PLAN. Next product slice is M3–M4 backup codec v12 and restore compatibility, followed by repository/UI wiring; Trade Edit Slice C follows.
-- Other open PLAN groups remain unchanged and must be completed in PLAN order after the explicitly prioritized slices.
+## Next agent-owned work
+
+1. Complete M3–M4 repository/domain mapping and bilingual UI wiring; require valid, active, explicitly confirmed account and instrument profiles, exact symbol/currency matching, and fail-closed sizing until both profiles are complete.
+2. Trade Edit Slice C, then O4 and the remaining groups in the order recorded by PLAN.
 
 ## Needs-User
-- GitHub branch-protection endpoint returned HTTP 403: `Resource not accessible by integration`; active ruleset/protection state is not verifiable through this integration.
-- Live Dependabot alerts/security-update settings are not verifiable from repository file state alone.
+
+- GitHub Settings: ruleset `Allow` (ID `28878097`) is disabled with no rules; branch protection read returned HTTP 403 `Resource not accessible by integration`. Active protection cannot be verified.
+- Live Dependabot alerts/security-update settings are not readable from the connected integration.
 - Galaxy A53 physical-device QA remains unperformed.
