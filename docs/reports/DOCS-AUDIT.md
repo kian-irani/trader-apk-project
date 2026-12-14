@@ -1,16 +1,16 @@
 # Documentation and repository truth audit
 Date: 2026-12-14
-Baseline: `main` at `3cba222e29a7e10e4e1c203ce830f85f2da3eebe`.
+Baseline: `main` at `e27c1207ca35ebd9b4bc42c5e5200ce3a1979020`.
 Scope: governance, process, planning, status, project documentation and repository metadata. No product code, tests or Room schema changed.
 
 ## 1. Findings: file | problem | planned fix | evidence
 
 | file | problem | planned fix | evidence |
 |---|---|---|---|
-| `AGENTS.md` | Main-only baseline mostly exists; wording/trigger/reporting need final consistency review. | Keep under 80 lines; preserve section 4 Hard Rules unchanged; clarify continue loop, owner-only and output. | `AGENTS.md` |
-| `docs/governance/OPERATING_MANUAL.md` | Main-only rules exist, but it is not Revision 4 and does not use the requested 14-section order; phase report format is missing. | Rewrite as Revision 4 with the specified section order and close-outs. | Manual source |
+| `AGENTS.md` | Main-only loop and hard rules are present; the agent identity line still hardcodes the GitHub connector instead of allowing local clone or connector operation. | Make the agent identity neutral; preserve section 4 Hard Rules unchanged and keep under 80 lines. | `AGENTS.md` |
+| `docs/governance/OPERATING_MANUAL.md` | Revision 4 and the 14 required sections are present; verify remaining delivery wording and keep D13 synchronized with the dated decision. | Retain the compliant structure; remove any residual contradiction only when found. | Manual source |
 | `docs/PLAN.md` | Some checked rescue items are false; status lines include non-normalized variants; no single Next action line. | Preserve groups/order/scope; add Next action; audit all boxes and normalize statuses. | PLAN table below |
-| `docs/STATUS.md` | Main CI statement is true; unmerged Slice C wording, branch cleanup claim and missing Room snapshot need correction. | <=40 lines; update state, CI, baseline and milestone table. | STATUS table below; schema source/tree and CI |
+| `docs/STATUS.md` | Main Fast Gate is green; CI/concurrency and open candidate wording are accurate, while the verified HEAD and cleanup count should remain synchronized after each task. | Keep <=40 lines and the canonical table; update only when a task changes verified state. | STATUS table below; schema source/tree and exact-SHA CI |
 | `docs/FEATURES.md` | Inventory contains dozens of individual implementation/QA claims not all proven by a single gate. | Reconcile current-state lines; distinguish integrated, partial and planned; keep limitations explicit. | Feature table below |
 | `README.md` | Project workflow still prescribes short-lived topic branches and Pull Requests. | Main-only workflow; keep showcase-required phrases/assets/headings. | README; showcase validator |
 | `README.fa.md` | روند توسعه explicitly prescribes branch + Pull Request. | Rewrite symmetrically with English README. | README.fa; showcase validator |
@@ -27,11 +27,11 @@ Scope: governance, process, planning, status, project documentation and reposito
 | `docs/README.md`, `docs/STRUCTURE.md` | Report hub does not list the new audit/phase-report template paths yet. | Add DOCS-AUDIT and reports/phases docs. | Docs hub/structure |
 | `docs/DECISIONS.md` | D13 is currently an undated one-line note. | Add dated D13 heading without rewriting prior decisions. | Decisions |
 | `CHANGELOG.md` | Multiple Unreleased headings; old headings contain Post-PR #252/#251/#249. | Merge under one `## Unreleased`, preserve every entry, neutralize PR-number headings, add one workflow/reporting line. | Changelog |
-| `.github/workflows/workflow-lint.yml` | push main has `cancel-in-progress: true`. | Cancel only for pull_request events. | Workflow source |
-| `.github/workflows/pages.yml` | push main has `cancel-in-progress: true`. | Cancel only for pull_request events. | Workflow source |
+| `.github/workflows/workflow-lint.yml` | The required workflow-policy/actionlint gate runs on main pushes but currently cancels an earlier run. | Cancel only for pull_request events so main validation runs are not superseded. | Workflow source |
+| `.github/workflows/pages.yml` | Latest-state Pages deployment cancels an older deployment when a newer main update arrives; this is deployment coalescing, not a required validation gate. | Keep the latest-deployment-wins policy; do not treat it as the Fast Gate cancellation defect. | Workflow source and Pages trigger |
 | `.github/workflows/ci.yml` | Already has `cancel-in-progress: ${{ github.event_name == 'pull_request' }}`. | No edit needed. | Workflow source; latest Fast Gate |
-| `.github/workflows/archive-legacy-branches.yml` | Main-push automation creates archive tags, conflicting with no-new-tags model; workflow validator explicitly requires the archive-only workflow. | Record the governance conflict; do not weaken validator or silently disable the workflow. | Workflow; `scripts/validate-android-workflows.py` |
-| `docs/archive/branch-cleanup-candidates.txt` | 117 unique names, only 9 live; 108 stale; header documents old archive/delete process. | Retain only live owner-decides exclusions; update header; no direct ref deletion. | Manifest; branches; cleanup log |
+| `.github/workflows/archive-legacy-branches.yml` | Main-push automation creates archive tags, conflicting with the no-new-tags delivery model; the workflow policy test currently requires this behavior. | Resolve the conflict by changing the policy test and workflow together so main pushes do not create tags; preserve branch cleanup safety and retry tests. | Workflow; `scripts/validate-android-workflows.py`; `scripts/branch-cleanup-policy.test.cjs` |
+| `docs/archive/branch-cleanup-candidates.txt` | 117 unique names, only 9 live; 108 stale; header still describes the old archive/delete process. | Retain only live owner-decides exclusions, revise the header to describe safe cleanup exclusions, and never delete refs manually. | Manifest; current branch inventory; cleanup workflow |
 | GitHub repository metadata | description=null, homepage=null, topics=[]; ruleset/admin cannot be changed through available connector actions. | Document suggested metadata/settings as owner-only and unapplied. | Repository metadata endpoint |
 | `docs/reports/PROGRESS.md` | Existing history does not yet include this audit task's commit. | Append exact-SHA and CI outcome after each task. | Progress log |
 | `docs/reports/phases/` | No template/completed phase reports for this reporting system yet. | Add template; create reports only for all-true, CI-verified groups. | PLAN and exact-SHA CI |
@@ -42,9 +42,9 @@ Scope: governance, process, planning, status, project documentation and reposito
 | Item | Observed value | Evidence |
 |---|---|---|
 | Default branch | main | Repository metadata |
-| Main HEAD | `3cba222e29a7e10e4e1c203ce830f85f2da3eebe` | Repository commit |
-| Latest Fast Gate | `Android Debug + Room schema` successful on this exact main SHA | run `49262055017`, job `151558247613` |
-| Latest other main workflows | Safe topic branch cleanup: success; Archive legacy branch tips: success | runs `49262054929`, `49262054987` |
+| Main HEAD | `e27c1207ca35ebd9b4bc42c5e5200ce3a1979020` | Repository commit |
+| Latest Fast Gate | `Android Debug + Room schema` successful on this exact main SHA | run `49269353186`, job `151583289013` |
+| Latest other main workflows | Safe topic branch cleanup: success; Archive legacy branch tips: success | runs `49269353243`, `49269353239` |
 | Workflow lint / legacy regression | Last observed success on earlier main commits, not current HEAD | runs `49259438738`, `49258895946` |
 | Room source version | v14 | `RoomStorage.kt`, `TraderDatabase.SCHEMA_VERSION` |
 | Highest committed Room snapshot | v13; `14.json` is missing from the committed tree | `app/schemas/ir.trader.journal.data.local.TraderDatabase/` |
@@ -65,7 +65,7 @@ Scope: governance, process, planning, status, project documentation and reposito
 ## 3. Open work, PR and branch inventory
 
 ### Open request
-- One open draft: `feat/trading-profiles-risk-sizing-20261214`, ahead 53 / behind 7, proposed Room v15 / backup v12. No other open requests were found.
+- One open draft: `feat/trading-profiles-risk-sizing-20261214`, ahead 53 / behind 10, proposed Room v15 / backup v12. No other open requests were found.
 - Its exact CI run failed only at `Validate generated Room schema snapshots`: `ERROR: app/schemas: missing checked-in schema snapshots for versions: [14]`. Native safety/runtime/quality, docs validation and Gradle unit tests/Debug build had passed before that step.
 - Decision for this documentation-only task: do not port any product code. Close the stale candidate; M3-M4 must be re-derived against Room v14 / backup v11 and delivered as small commits on main.
 
@@ -74,72 +74,72 @@ All 66 non-main branch names and tip hashes match the prior rescue inventory. Ah
 
 | Branch | Tip | Ahead / behind | Last commit UTC | Prior tip check |
 |---|---|---:|---|---|
-| `chore/archive-remaining-branches-20261211` | `70b6d979` | 6 / 94 | 2026-12-11 16:34 | tip hash matches prior audit |
-| `chore/branch-archive-only-mode` | `72a0c8b4` | 4 / 96 | 2026-12-11 13:31 | tip hash matches prior audit |
-| `chore/room-v12-schema-artifact` | `8bc4ddbf` | 23 / 35 | 2026-12-13 11:19 | tip hash matches prior audit |
-| `docs/repo-01-canonical-docs` | `e8ce2b8c` | 1 / 111 | 2026-12-10 14:56 | tip hash matches prior audit |
-| `docs/repo-01-manual-consolidation` | `c1091ea9` | 1 / 111 | 2026-12-10 14:57 | tip hash matches prior audit |
-| `docs/repo-01-manual-consolidation-v2` | `6a7b8c33` | 1 / 109 | 2026-12-10 15:05 | tip hash matches prior audit |
-| `docs/status-checkpoint-20261214` | `e8d72bc0` | 1 / 23 | 2026-12-13 22:59 | tip hash matches prior audit |
-| `feat/account-instrument-metadata-sizing-20261213` | `c76b3ab6` | 63 / 31 | 2026-12-13 19:39 | tip hash matches prior audit |
-| `feat/docs-sync-schema-and-wallet-regressions` | `4746fd75` | 9 / 78 | 2026-12-12 11:55 | tip hash matches prior audit |
-| `feat/i18n-navigation-resources-20261214` | `1cc4eb16` | 32 / 20 | 2026-12-13 23:17 | tip hash matches prior audit |
-| `feat/l3-trading-statistics-v2-20261212` | `c5ec17b9` | 1 / 70 | 2026-12-12 14:51 | tip hash matches prior audit |
-| `feat/life-localization-20261214` | `b599008c` | 28 / 19 | 2026-12-13 23:36 | tip hash matches prior audit |
-| `feat/local-account-instrument-metadata` | `49782a22` | 10 / 63 | 2026-12-12 19:19 | tip hash matches prior audit |
-| `feat/local-app-lock-20261214` | `07df31ea` | 17 / 29 | 2026-12-13 22:15 | tip hash matches prior audit |
-| `feat/local-app-lock-delivery-20261214` | `4851fc6d` | 18 / 27 | 2026-12-13 22:18 | tip hash matches prior audit |
-| `feat/m1-m2-risk-guardrails` | `6e3f2250` | 6 / 66 | 2026-12-12 15:49 | tip hash matches prior audit |
-| `feat/m1-m2-risk-guardrails-v2` | `c93a21dd` | 97 / 65 | 2026-12-12 18:13 | tip hash matches prior audit |
-| `feat/m3-m4-account-instrument-metadata` | `4f01dd29` | 31 / 65 | 2026-12-12 19:24 | tip hash matches prior audit |
-| `feat/m3-m4-account-instrument-metadata-rebuilt` | `a28cc349` | 44 / 60 | 2026-12-12 19:49 | tip hash matches prior audit |
-| `feat/m3-m4-account-instrument-metadata-v2` | `7c52f063` | 33 / 59 | 2026-12-12 19:51 | tip hash matches prior audit |
-| `feat/mt5-market-null-price` | `e849d7d9` | 1 / 111 | 2026-12-10 09:38 | tip hash matches prior audit |
-| `feat/mt5-semantic-inbox-persistence` | `5ba5eff4` | 10 / 92 | 2026-12-11 22:40 | tip hash matches prior audit |
-| `feat/n1-n3-life-trading-insights` | `348623bb` | 36 / 65 | 2026-12-12 18:49 | tip hash matches prior audit |
-| `feat/n1-n3-life-trading-insights-core` | `c0eb7e4f` | 11 / 60 | 2026-12-12 19:39 | tip hash matches prior audit |
-| `feat/n1-n3-life-trading-insights-v2` | `dbaeed8e` | 16 / 64 | 2026-12-12 19:43 | tip hash matches prior audit |
-| `feat/n1-n3-life-trading-insights-v3` | `24faa629` | 10 / 59 | 2026-12-12 19:47 | tip hash matches prior audit |
-| `feat/native-remaining-screen-states` | `a7c41146` | 10 / 80 | 2026-12-12 07:52 | tip hash matches prior audit |
-| `feat/native-screen-state-closure` | `231d4eb1` | 9 / 79 | 2026-12-12 10:59 | tip hash matches prior audit |
-| `feat/native-screen-state-ux-closure` | `505825bb` | 10 / 83 | 2026-12-12 07:23 | tip hash matches prior audit |
-| `feat/o4-adaptive-navigation-20261214` | `3f2199d8` | 15 / 17 | 2026-12-14 01:43 | tip hash matches prior audit |
-| `feat/onboarding-settings-unified` | `8a98623f` | 28 / 84 | 2026-12-12 01:12 | tip hash matches prior audit |
-| `feat/p1-b-backup-legacy-fixtures` | `0c9feead` | 8 / 57 | 2026-12-12 20:21 | tip hash matches prior audit |
-| `feat/p1-b-backup-legacy-fixtures-v2` | `344e93b5` | 1 / 55 | 2026-12-12 20:22 | tip hash matches prior audit |
-| `feat/routine-aware-planner-reminder-sync` | `1356afda` | 43 / 81 | 2026-12-12 07:37 | tip hash matches prior audit |
-| `feat/trade-edit-compose-slice-c-20261214` | `33a0649e` | 29 / 8 | 2026-12-14 08:52 | tip hash matches prior audit |
-| `feat/trade-edit-history` | `234e57f7` | 53 / 38 | 2026-12-13 08:04 | tip hash matches prior audit |
-| `feat/trade-edit-slice-b-20261214` | `e6f2b46b` | 31 / 25 | 2026-12-13 22:33 | tip hash matches prior audit |
-| `feat/trading-profiles-risk-sizing-20261214` | `2e3a5e84` | 53 / 7 | 2026-12-14 09:28 | tip hash matches prior audit |
-| `feat/trading-report-metrics-correctness` | `44023f96` | 8 / 77 | 2026-12-12 12:07 | tip hash matches prior audit |
-| `feat/trading-report-metrics-k3` | `04d83017` | 28 / 76 | 2026-12-12 12:13 | tip hash matches prior audit |
-| `feat/ui-v2-2-today-final` | `0c6b2bdf` | 15 / 45 | 2026-12-12 21:12 | tip hash matches prior audit |
-| `feat/ui-v2-2-today-hero-20261212` | `0c6b2bdf` | 15 / 45 | 2026-12-12 21:12 | tip hash matches prior audit |
-| `feat/ui-v2-2-today-hero-ci` | `0c6b2bdf` | 15 / 45 | 2026-12-12 21:12 | tip hash matches prior audit |
-| `feat/ui-v2-design-system` | `4ce4beff` | 17 / 49 | 2026-12-12 20:54 | tip hash matches prior audit |
-| `feat/ui-v2-kit-foundation` | `3b4d73ed` | 15 / 54 | 2026-12-12 20:32 | tip hash matches prior audit |
-| `feat/ui-v2-kit-foundation-20261212` | `8c540b53` | 3 / 47 | 2026-12-12 20:56 | tip hash matches prior audit |
-| `feat/ui-v2-native-redesign` | `e352fecb` | 6 / 55 | 2026-12-12 20:19 | tip hash matches prior audit |
-| `feat/ui-v2-native-screen-system` | `83c31773` | 7 / 59 | 2026-12-12 19:56 | tip hash matches prior audit |
-| `feat/ui-v2-screen-integration` | `6b1dd18f` | 26 / 46 | 2026-12-12 21:05 | tip hash matches prior audit |
-| `feat/ui-v2-screen-rebuild` | `91116d24` | 13 / 54 | 2026-12-12 20:27 | tip hash matches prior audit |
-| `feat/ui-v2-screen-rebuild-v2` | `a57645b5` | 30 / 50 | 2026-12-12 20:40 | tip hash matches prior audit |
-| `feat/ui-v2-screens` | `9836c1f3` | 7 / 46 | 2026-12-12 21:11 | tip hash matches prior audit |
-| `fix/app-lock-ci-20261214` | `516d82f3` | 7 / 25 | 2026-12-13 22:27 | tip hash matches prior audit |
-| `fix/archive-network-retry-20261212` | `8cb39f03` | 10 / 50 | 2026-12-12 20:41 | tip hash matches prior audit |
-| `fix/archive-network-retry-current-main` | `42b31a51` | 1 / 49 | 2026-12-12 20:46 | tip hash matches prior audit |
-| `fix/governance-agents-attachment-parity` | `6dd6b703` | 9 / 58 | 2026-12-12 20:06 | tip hash matches prior audit |
-| `fix/governance-archive-reference-v2` | `2d3a43e4` | 2 / 56 | 2026-12-12 20:14 | tip hash matches prior audit |
-| `fix/legacy-backup-v1-fixture` | `95418c1b` | 2 / 56 | 2026-12-12 20:15 | tip hash matches prior audit |
-| `fix/mt5-profit-numeric-compat-v1` | `d6cdd01b` | 7 / 101 | 2026-12-11 09:56 | tip hash matches prior audit |
-| `fix/room-schema-snapshot-gate` | `cdd474eb` | 3 / 30 | 2026-12-13 21:55 | tip hash matches prior audit |
-| `fix/trade-review-resource-visibility` | `ca897298` | 4 / 44 | 2026-12-12 21:13 | tip hash matches prior audit |
-| `refactor/life-screens-split-20261214` | `fa9524a7` | 8 / 15 | 2026-12-14 02:39 | tip hash matches prior audit |
-| `refactor/onboarding-settings-focused-20261212` | `2440a1da` | 19 / 50 | 2026-12-12 20:44 | tip hash matches prior audit |
-| `refactor/wellness-screen-slices-20261214` | `d0f4a66f` | 1 / 15 | 2026-12-14 02:08 | tip hash matches prior audit |
-| `test/backup-resilience-k4` | `90f7f75b` | 1 / 74 | 2026-12-12 13:13 | tip hash matches prior audit |
-| `work/native-mt5-market-null-price` | `675815d7` | 7 / 111 | 2026-12-10 20:11 | tip hash matches prior audit |
+| `chore/archive-remaining-branches-20261211` | `70b6d979` | 6 / 97 | 2026-12-11 16:34 | tip hash matches prior audit |
+| `chore/branch-archive-only-mode` | `72a0c8b4` | 4 / 99 | 2026-12-11 13:31 | tip hash matches prior audit |
+| `chore/room-v12-schema-artifact` | `8bc4ddbf` | 23 / 38 | 2026-12-13 11:19 | tip hash matches prior audit |
+| `docs/repo-01-canonical-docs` | `e8ce2b8c` | 1 / 114 | 2026-12-10 14:56 | tip hash matches prior audit |
+| `docs/repo-01-manual-consolidation` | `c1091ea9` | 1 / 114 | 2026-12-10 14:57 | tip hash matches prior audit |
+| `docs/repo-01-manual-consolidation-v2` | `6a7b8c33` | 1 / 112 | 2026-12-10 15:05 | tip hash matches prior audit |
+| `docs/status-checkpoint-20261214` | `e8d72bc0` | 1 / 26 | 2026-12-13 22:59 | tip hash matches prior audit |
+| `feat/account-instrument-metadata-sizing-20261213` | `c76b3ab6` | 63 / 34 | 2026-12-13 19:39 | tip hash matches prior audit |
+| `feat/docs-sync-schema-and-wallet-regressions` | `4746fd75` | 9 / 81 | 2026-12-12 11:55 | tip hash matches prior audit |
+| `feat/i18n-navigation-resources-20261214` | `1cc4eb16` | 32 / 23 | 2026-12-13 23:17 | tip hash matches prior audit |
+| `feat/l3-trading-statistics-v2-20261212` | `c5ec17b9` | 1 / 73 | 2026-12-12 14:51 | tip hash matches prior audit |
+| `feat/life-localization-20261214` | `b599008c` | 28 / 22 | 2026-12-13 23:36 | tip hash matches prior audit |
+| `feat/local-account-instrument-metadata` | `49782a22` | 10 / 66 | 2026-12-12 19:19 | tip hash matches prior audit |
+| `feat/local-app-lock-20261214` | `07df31ea` | 17 / 32 | 2026-12-13 22:15 | tip hash matches prior audit |
+| `feat/local-app-lock-delivery-20261214` | `4851fc6d` | 18 / 30 | 2026-12-13 22:18 | tip hash matches prior audit |
+| `feat/m1-m2-risk-guardrails` | `6e3f2250` | 6 / 69 | 2026-12-12 15:49 | tip hash matches prior audit |
+| `feat/m1-m2-risk-guardrails-v2` | `c93a21dd` | 97 / 68 | 2026-12-12 18:13 | tip hash matches prior audit |
+| `feat/m3-m4-account-instrument-metadata` | `4f01dd29` | 31 / 68 | 2026-12-12 19:24 | tip hash matches prior audit |
+| `feat/m3-m4-account-instrument-metadata-rebuilt` | `a28cc349` | 44 / 63 | 2026-12-12 19:49 | tip hash matches prior audit |
+| `feat/m3-m4-account-instrument-metadata-v2` | `7c52f063` | 33 / 62 | 2026-12-12 19:51 | tip hash matches prior audit |
+| `feat/mt5-market-null-price` | `e849d7d9` | 1 / 114 | 2026-12-10 09:38 | tip hash matches prior audit |
+| `feat/mt5-semantic-inbox-persistence` | `5ba5eff4` | 10 / 95 | 2026-12-11 22:40 | tip hash matches prior audit |
+| `feat/n1-n3-life-trading-insights` | `348623bb` | 36 / 68 | 2026-12-12 18:49 | tip hash matches prior audit |
+| `feat/n1-n3-life-trading-insights-core` | `c0eb7e4f` | 11 / 63 | 2026-12-12 19:39 | tip hash matches prior audit |
+| `feat/n1-n3-life-trading-insights-v2` | `dbaeed8e` | 16 / 67 | 2026-12-12 19:43 | tip hash matches prior audit |
+| `feat/n1-n3-life-trading-insights-v3` | `24faa629` | 10 / 62 | 2026-12-12 19:47 | tip hash matches prior audit |
+| `feat/native-remaining-screen-states` | `a7c41146` | 10 / 83 | 2026-12-12 07:52 | tip hash matches prior audit |
+| `feat/native-screen-state-closure` | `231d4eb1` | 9 / 82 | 2026-12-12 10:59 | tip hash matches prior audit |
+| `feat/native-screen-state-ux-closure` | `505825bb` | 10 / 86 | 2026-12-12 07:23 | tip hash matches prior audit |
+| `feat/o4-adaptive-navigation-20261214` | `3f2199d8` | 15 / 20 | 2026-12-14 01:43 | tip hash matches prior audit |
+| `feat/onboarding-settings-unified` | `8a98623f` | 28 / 87 | 2026-12-12 01:12 | tip hash matches prior audit |
+| `feat/p1-b-backup-legacy-fixtures` | `0c9feead` | 8 / 60 | 2026-12-12 20:21 | tip hash matches prior audit |
+| `feat/p1-b-backup-legacy-fixtures-v2` | `344e93b5` | 1 / 58 | 2026-12-12 20:22 | tip hash matches prior audit |
+| `feat/routine-aware-planner-reminder-sync` | `1356afda` | 43 / 84 | 2026-12-12 07:37 | tip hash matches prior audit |
+| `feat/trade-edit-compose-slice-c-20261214` | `33a0649e` | 29 / 11 | 2026-12-14 08:52 | tip hash matches prior audit |
+| `feat/trade-edit-history` | `234e57f7` | 53 / 41 | 2026-12-13 08:04 | tip hash matches prior audit |
+| `feat/trade-edit-slice-b-20261214` | `e6f2b46b` | 31 / 28 | 2026-12-13 22:33 | tip hash matches prior audit |
+| `feat/trading-profiles-risk-sizing-20261214` | `2e3a5e84` | 53 / 10 | 2026-12-14 09:28 | tip hash matches prior audit |
+| `feat/trading-report-metrics-correctness` | `44023f96` | 8 / 80 | 2026-12-12 12:07 | tip hash matches prior audit |
+| `feat/trading-report-metrics-k3` | `04d83017` | 28 / 79 | 2026-12-12 12:13 | tip hash matches prior audit |
+| `feat/ui-v2-2-today-final` | `0c6b2bdf` | 15 / 48 | 2026-12-12 21:12 | tip hash matches prior audit |
+| `feat/ui-v2-2-today-hero-20261212` | `0c6b2bdf` | 15 / 48 | 2026-12-12 21:12 | tip hash matches prior audit |
+| `feat/ui-v2-2-today-hero-ci` | `0c6b2bdf` | 15 / 48 | 2026-12-12 21:12 | tip hash matches prior audit |
+| `feat/ui-v2-design-system` | `4ce4beff` | 17 / 52 | 2026-12-12 20:54 | tip hash matches prior audit |
+| `feat/ui-v2-kit-foundation` | `3b4d73ed` | 15 / 57 | 2026-12-12 20:32 | tip hash matches prior audit |
+| `feat/ui-v2-kit-foundation-20261212` | `8c540b53` | 3 / 50 | 2026-12-12 20:56 | tip hash matches prior audit |
+| `feat/ui-v2-native-redesign` | `e352fecb` | 6 / 58 | 2026-12-12 20:19 | tip hash matches prior audit |
+| `feat/ui-v2-native-screen-system` | `83c31773` | 7 / 62 | 2026-12-12 19:56 | tip hash matches prior audit |
+| `feat/ui-v2-screen-integration` | `6b1dd18f` | 26 / 49 | 2026-12-12 21:05 | tip hash matches prior audit |
+| `feat/ui-v2-screen-rebuild` | `91116d24` | 13 / 57 | 2026-12-12 20:27 | tip hash matches prior audit |
+| `feat/ui-v2-screen-rebuild-v2` | `a57645b5` | 30 / 53 | 2026-12-12 20:40 | tip hash matches prior audit |
+| `feat/ui-v2-screens` | `9836c1f3` | 7 / 49 | 2026-12-12 21:11 | tip hash matches prior audit |
+| `fix/app-lock-ci-20261214` | `516d82f3` | 7 / 28 | 2026-12-13 22:27 | tip hash matches prior audit |
+| `fix/archive-network-retry-20261212` | `8cb39f03` | 10 / 53 | 2026-12-12 20:41 | tip hash matches prior audit |
+| `fix/archive-network-retry-current-main` | `42b31a51` | 1 / 52 | 2026-12-12 20:46 | tip hash matches prior audit |
+| `fix/governance-agents-attachment-parity` | `6dd6b703` | 9 / 61 | 2026-12-12 20:06 | tip hash matches prior audit |
+| `fix/governance-archive-reference-v2` | `2d3a43e4` | 2 / 59 | 2026-12-12 20:14 | tip hash matches prior audit |
+| `fix/legacy-backup-v1-fixture` | `95418c1b` | 2 / 59 | 2026-12-12 20:15 | tip hash matches prior audit |
+| `fix/mt5-profit-numeric-compat-v1` | `d6cdd01b` | 7 / 104 | 2026-12-11 09:56 | tip hash matches prior audit |
+| `fix/room-schema-snapshot-gate` | `cdd474eb` | 3 / 33 | 2026-12-13 21:55 | tip hash matches prior audit |
+| `fix/trade-review-resource-visibility` | `ca897298` | 4 / 47 | 2026-12-12 21:13 | tip hash matches prior audit |
+| `refactor/life-screens-split-20261214` | `fa9524a7` | 8 / 18 | 2026-12-14 02:39 | tip hash matches prior audit |
+| `refactor/onboarding-settings-focused-20261212` | `2440a1da` | 19 / 53 | 2026-12-12 20:44 | tip hash matches prior audit |
+| `refactor/wellness-screen-slices-20261214` | `d0f4a66f` | 1 / 18 | 2026-12-14 02:08 | tip hash matches prior audit |
+| `test/backup-resilience-k4` | `90f7f75b` | 1 / 77 | 2026-12-12 13:13 | tip hash matches prior audit |
+| `work/native-mt5-market-null-price` | `675815d7` | 7 / 114 | 2026-12-10 20:11 | tip hash matches prior audit |
 
 ### Cleanup manifest / actual cleanup
 - 66 non-main branches; all 66 compare as diverged, not fully contained in main.
@@ -392,6 +392,13 @@ Every Markdown table row in `docs/FEATURES.md` is listed. TRUE means the Integra
 | `.github/workflows/archive-legacy-branches.yml` | creates archive tags on main pushes, despite no-new-tags model | retain/record conflict because workflow policy validator requires it; do not weaken validation |
 
 Searches for `squash merge`, `draft PR`, `short-lived topic branches`, `exact PR head`, `max 2 fix cycles`, `no progress messages`, `STATUS is only updated at checkpoint`, `finished groups leave PLAN` and `exact head SHA` were made. The current active non-archive findings are listed above. Archive/release records are historical and excluded from process rewrites. Pull-request event triggers/permissions are technical workflow behavior, not instructions to create PRs.
+
+
+
+### Current working-session constraints
+- No local clone or shell working tree was available in this session; local Python and Gradle commands were therefore not run. The exact-main Fast Gate ran the same Native safety/runtime/quality checks, docs policy tests, local docs consistency and Gradle Fast Gate successfully on the baseline SHA above.
+- The connector exposed the latest repository-wide runs, but not a per-workflow history endpoint for all workflows; the most recent run for every workflow is therefore not asserted here.
+- Main Fast Gate concurrency is already correct: main pushes do not cancel earlier runs. Legacy archive validation also cancels only PR runs. `workflow-lint.yml` still needs the matching main-safe rule; Pages intentionally coalesces deployment jobs.
 
 ## 8. Boundaries and unresolved conflicts
 - No product code, tests or Room schema were changed.
