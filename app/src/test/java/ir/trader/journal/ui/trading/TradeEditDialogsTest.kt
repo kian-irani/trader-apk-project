@@ -75,7 +75,7 @@ class TradeEditDialogsTest {
         }
 
         compose.onNodeWithTag("trade_edit_${trade.id}").performScrollTo().performClick()
-        compose.onNodeWithTag("trade_closed_edit_history_1").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("trade_edit_history_1").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("trade_closed_edit_entry").performTextReplacement("2001")
         compose.onNodeWithTag("trade_closed_edit_reason").performTextReplacement("corrected typo")
         compose.onNodeWithTag("trade_closed_edit_save").performClick()
