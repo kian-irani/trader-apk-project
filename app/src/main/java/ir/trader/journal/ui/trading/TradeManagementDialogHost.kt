@@ -12,6 +12,8 @@ import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.TradeSetup
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5PendingNotification
+import ir.trader.journal.domain.trading.TradeEdit
+import ir.trader.journal.domain.trading.TradeEditRecord
 import ir.trader.journal.ui.trading.TradeEditorDialog
 import ir.trader.journal.ui.trading.TradeSetupEditorDialog
 import ir.trader.journal.ui.trading.Mt5InboxEditDialog
@@ -23,6 +25,18 @@ internal fun TradeManagementDialogHost(
     editingTrade: TradeRecord?,
     defaultSymbol: String,
     setups: List<TradeSetup>,
+    localeTag: String,
+    timezoneId: String,
+    tradeEditHistory: List<TradeEditRecord>,
+    tradeEditSaving: Boolean,
+    tradeEditSaved: Boolean,
+    tradeEditFeedback: String?,
+    tradeEditFeedbackIsError: Boolean,
+    manualMarkTarget: TradeRecord?,
+    manualMarkSaving: Boolean,
+    manualMarkSaved: Boolean,
+    manualMarkFeedback: String?,
+    manualMarkFeedbackIsError: Boolean,
     setupEditorVisible: Boolean,
     editingSetup: TradeSetup?,
     archiveSetupTarget: TradeSetup?,
@@ -31,6 +45,9 @@ internal fun TradeManagementDialogHost(
     onSaveEditingNotification: (Mt5PendingNotification, Mt5NotificationEvent) -> Unit,
     onDismissTradeEditor: () -> Unit,
     onSaveTrade: (TradeRecord) -> Unit,
+    onSaveClosedTrade: (TradeEdit) -> Unit,
+    onSaveManualMark: (Double?) -> Unit,
+    onDismissManualMark: () -> Unit,
     onDismissSetupEditor: () -> Unit,
     onSaveSetup: (TradeSetup) -> Unit,
     onDismissArchive: () -> Unit,
@@ -46,12 +63,41 @@ internal fun TradeManagementDialogHost(
         )
     }
     if (tradeEditorVisible) {
-        TradeEditorDialog(
-            initial = editingTrade,
-            defaultSymbol = defaultSymbol,
-            setups = setups,
-            onDismiss = onDismissTradeEditor,
-            onSave = onSaveTrade,
+        val selected = editingTrade
+        if (selected != null && (selected.closedAtEpochMillis != null || selected.exitPrice != null)) {
+            TradeClosedEditDialog(
+                trade = selected,
+                history = tradeEditHistory,
+                localeTag = localeTag,
+                timezoneId = timezoneId,
+                isSaving = tradeEditSaving,
+                saved = tradeEditSaved,
+                feedback = tradeEditFeedback,
+                feedbackIsError = tradeEditFeedbackIsError,
+                onDismiss = onDismissTradeEditor,
+                onSave = onSaveClosedTrade,
+            )
+        } else {
+            TradeEditorDialog(
+                initial = selected,
+                defaultSymbol = defaultSymbol,
+                setups = setups,
+                onDismiss = onDismissTradeEditor,
+                onSave = onSaveTrade,
+            )
+        }
+    }
+    manualMarkTarget?.let { trade ->
+        TradeManualMarkDialog(
+            trade = trade,
+            localeTag = localeTag,
+            timezoneId = timezoneId,
+            isSaving = manualMarkSaving,
+            saved = manualMarkSaved,
+            feedback = manualMarkFeedback,
+            feedbackIsError = manualMarkFeedbackIsError,
+            onDismiss = onDismissManualMark,
+            onSave = onSaveManualMark,
         )
     }
     if (setupEditorVisible) {
