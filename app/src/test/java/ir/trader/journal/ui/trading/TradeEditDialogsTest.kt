@@ -188,6 +188,7 @@ class TradeEditDialogsTest {
         }
 
         compose.onNodeWithTag("trade_manual_mark_action_${trade.id}").performScrollTo().performClick()
+        compose.onNodeWithTag("trade_manual_mark_price").performTextReplacement("2010")
         compose.onNodeWithTag("trade_manual_mark_no_risk").assertIsDisplayed()
         compose.onNodeWithTag("trade_manual_mark_save").assertIsNotEnabled()
         compose.runOnIdle { assertTrue(!saveInvoked) }
