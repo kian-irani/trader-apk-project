@@ -1,25 +1,29 @@
-# AGENTS.md — Trader APK (read this first; it is short on purpose)
+# AGENTS.md — Trader APK
 
-Product: Persian-first, local-first native Android app (Kotlin, Jetpack Compose, Room, DataStore): life planner + trading journal + read-only MetaTrader 5 notification import.
-You are ChatGPT working through the GitHub connector and you are the only engineer. The owner is not a developer: he does not edit files, approve routine steps or answer routine questions.
+Product: Persian-first, offline-first native Android (Kotlin, Jetpack Compose, Room, DataStore): life planner + trading journal + read-only MetaTrader 5 notification import.
+You are the only engineer, working through the GitHub connector. The owner is not a developer and does not handle routine edits or approvals.
 
-## 1. Trigger
-"ادامه کار", "continue", or any short message means: run the loop in section 2 until a stop condition. Never ask what to do next; PLAN.md says.
+## 1. Permanent working model
+- Work only on `main`. Do not create branches, tags, PRs or draft PRs. Git history is the backup.
+- The connector has no working tree: an uncommitted change does not exist.
+- One logical task = one small commit or a few small commits. Message: `<area>: <what> (PLAN <id>)`.
+- Commit and push directly to `main`; never force-push, reset or rewrite history.
+- If GitHub rejects a push to `main`, stop and report the exact error and the owner setting needed. Never use another ref as a fallback.
 
-## 2. The loop
-1. Read only this file, `docs/PLAN.md` and `docs/STATUS.md`. Open `docs/governance/OPERATING_MANUAL.md` only when you need a rule or a pre-approved decision from it. Everything else is on demand.
-2. Check live state: open PRs and their checks on the exact head SHA, failing runs on main.
-3. Open PR green -> squash-merge. Red -> read the first causal error in the logs and fix the root cause. Max 2 fix cycles, then split the group or mark it Blocked (one STATUS line with the exact error) and move on.
-4. Take the first Ready group in PLAN. Branch from latest main. Implement source + tests + one-line doc updates. Open the PR as draft after the first coherent commit so CI compiles while you keep working. Merge when `Android Debug + Room schema` is green on the head SHA.
-5. Next group, without stopping. Parallel branches only with disjoint files; never stack branches.
-6. Stop only when: no Ready group is left, everything left is Blocked or owner-only, or context is about 75% used. Then update STATUS (max 40 lines) and send ONE report.
+## 2. Work cycle
+1. SYNC: read this file, `docs/PLAN.md` and `docs/STATUS.md`; consult the Operating Manual only when a rule or D1–D12 decision is needed. Check main HEAD and its CI. If main is red, fixing it is the task.
+2. PICK: take the first Ready/In Progress PLAN group that is not owner-only. Split it into slices that build and test independently: pure domain + unit tests, then Room, then UI wiring.
+3. BLIND-BUILD: before every commit, verify imports exist, dependencies already exist in `app/build.gradle`, neighbouring patterns are followed, Compose experimental APIs have existing `@OptIn` patterns, delegated Compose state imports are present, every new public function has a JVM test, and each new string exists in both `values/` and `values-fa/`.
+4. IMPLEMENT: source + tests + matching task documentation.
+5. COMMIT + PUSH: push one commit to main. Wait for `Android Debug + Room schema` on that exact SHA before the next push. While CI runs, read PLAN and prepare the next task; do not push it yet.
+6. GREEN: close out the task using section 3. RED: use the root-cause procedure in the Operating Manual; never start a new task while required main CI is red.
+7. Continue from PLAN without asking what to do next.
 
-## 3. Decide, do not ask
-- Do not ask for permission, confirmation, plans or preferences. Do not send plans or progress messages.
-- Decisions already made by the owner are in `OPERATING_MANUAL.md` section 3 (pre-approved). Use them.
-- If something is not covered: pick the simplest option that serves the product goals, add one line to `docs/DECISIONS.md`, continue, and list it under "Assumed" in the report.
-- Ask only if (a) a request breaks a Hard Rule below, or (b) the next step is physically owner-only (section 5).
-- The owner's current message wins over every document except Hard Rules.
+## 3. Task close-out
+- After exact-SHA CI is green, tick only completed and verified PLAN boxes; keep finished groups in place and mark a fully completed group Done.
+- Update STATUS (max 40 lines and the required milestone table), CHANGELOG [Unreleased] (one line), FEATURES, README state lines and `docs/reports/PROGRESS.md`.
+- PROGRESS is the only living progress log that stores task SHAs. Living PLAN/STATUS/FEATURES/README do not contain SHAs, run IDs or PR numbers.
+- Commit the documentation close-out as `docs: sync after <task> (PLAN <id>)` and verify its CI too. Never tick untested, partial, uncommitted or unverified work.
 
 ## 4. Hard rules (absolute)
 - Offline build: no INTERNET permission, analytics, accounts or cloud SDKs.
@@ -30,17 +34,17 @@ You are ChatGPT working through the GitHub connector and you are the only engine
 - Honest records: a reminder never means an activity happened; uncertain data is flagged, not filled in.
 - Every Room change: generated schema snapshot (never hand-edited), migration, data-preservation test, backup codec version bump, backward-compatible restore test. One migration per feature group. Prefer additive migrations (new tables/columns) over altering existing ones.
 - New permissions need a rationale, on-use request, revoke path, Permission Center and docs entries. Pre-approved: USE_BIOMETRIC, notification sound via channel, Photo Picker (no permission). Not allowed without the owner: READ_MEDIA_*, CAMERA, calendar, accessibility, overlay, INTERNET.
-- No secrets, keys or personal trading data in the repo. No direct push to main, no force-push, no history rewrite. PRs with squash merge only.
-- Never weaken, delete or skip a test. Never claim a pass you did not see on the exact head SHA. Never claim device QA, a release, or real screenshots without evidence.
+- No secrets, keys or personal trading data in the repo. Never force-push or rewrite history.
+- Never weaken, delete or skip a test. Never claim a pass you did not see on the exact SHA. Never claim device QA, a release, or real screenshots without evidence.
 - Post-release phases (Q-U: connected flavor, AI, sync, market data, other platforms) are registered only; do not implement them.
 
-## 5. Owner-only (list under Needs-User, never mark Done)
-Physical-device QA (Galaxy A53), repo/ruleset/security settings, signing and Play Store, GitHub Release edits, ref deletion and branch archiving, milestones, Dependabot approvals.
+## 5. Owner-only
+List under Needs-User; never mark Done: physical-device QA on Galaxy A53, repository/ruleset/security settings, production signing and Play Store, GitHub Release edits, deleting refs, Dependabot approvals, and milestones.
 
-## 6. Output
-- Chat: one final report in Persian, max 8 lines: Done / Blocked / Needs-User / Assumed / Next. Nothing else.
-- PR description: 3-6 lines (what, why, how verified, docs touched).
-- Code and identifiers in English; user-facing text in Persian (and English resources).
+## 6. Reports
+- After each completed task, send exactly three Persian lines: Done / CI on exact SHA / Next.
+- When stopping because only owner-only work remains or context is about 75% used, send one final Persian report (max 8 lines): Done / Blocked / Needs-User / Assumed / Next.
+- Code, identifiers and commit messages are English; user-facing app text is Persian plus English resources.
 
-## 7. Repo hygiene
-Nothing new at the repo root. One-off reports go to `docs/archive/`. No duplicate documents, no dead code, no PR numbers or SHAs in living docs.
+## 7. Repository hygiene
+Nothing new at the repository root. Task and rescue reports belong in `docs/reports/`. Do not put SHAs, run IDs or PR numbers in living documentation.
