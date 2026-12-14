@@ -560,4 +560,6 @@
 <string name="life_reminder_time_label">Time (HH:mm)</string>
 <string name="life_reminder_repeat_days">Repeat days</string>
 <string name="life_reminder_validation_error">A title, valid time and at least one repeat day are required.</string>
+    <string name="settings_reduce_motion_title">Reduce motion</string>
+    <string name="settings_reduce_motion_help">Keep loading placeholders static and skip decorative entrance movement. Android system animation settings always apply too.</string>
 </resources>
