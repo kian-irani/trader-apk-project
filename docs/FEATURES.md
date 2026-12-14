@@ -16,7 +16,7 @@
 |---|---|---|
 | Android app runtime | Integrated | Kotlin/Compose؛ `NativeMainActivity` تنها launcher |
 | WebView / JavaScript Bridge | Removed from Android runtime | Legacy source و ۱۰ suite فقط زیر docs/archive/legacy-web؛ build/release/Heavy آن‌ها را از مسیر آرشیو اجرا می‌کنند؛ هیچ WebView یا asset mirror در APK نیست |
-| Room / DataStore | Integrated | Room schema v14 با migration افزایشی 13→14 و snapshot تولیدشده فقط با KSP؛ full-app backup codec v11 با decode سازگار نسخه‌های v1 تا v10؛ state قفل/PIN و تصاویر معامله در backup وارد نمی‌شوند |
+| Room / DataStore | Integrated | Room schema v14 با migration افزایشی 13→14 و snapshot تولیدشده فقط با KSP؛ full-app backup codec v11 با decoder سازگار نسخه‌های v1 تا v11؛ snapshot ثبت‌شدهٔ فعلی تا v13 است و v14 در Fast Gate تولید/اعتبارسنجی می‌شود؛ state قفل/PIN و تصاویر معامله در backup وارد نمی‌شوند |
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
 | Onboarding / Settings | Complete | Welcome tour مستقل، wizard resumable، انتخاب template و preview واقعی generator، ذخیره template ID، Settings گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in ادغام شده‌اند؛ حذف داده‌های Room خارج از دامنه است |
 | Module registry | Complete | Registry واحد برای ۹ ماژول، validation شناسه‌ها، ترمیم DataStore قدیمی، dependency-aware Settings/Onboarding، navigation gating، پیام دقیق وابستگی‌ها و تست‌های مسیر/بازیابی state؛ حذف داده انجام نمی‌شود |
@@ -90,7 +90,7 @@
 
 | فاز | وضعیت | قابلیت‌ها / محدودیت |
 |---|---|---|
-| WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Partial | موجودی rescue و سیاست هم‌زمانی CI ثبت شده؛ AGENTS و Operating Manual main-only شدند؛ راهنماهای مشارکت/تنظیمات، ممیزی شاخه‌ها و docs-sync closure باقی است |
+| WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Partial | ممیزی جاری، AGENTS و Operating Manual Revision 4 main-only ثبت شده‌اند؛ contribution، hub/settings، README/Roadmap، تنظیم concurrency، بستن candidate و تعیین تکلیف manifest شاخه‌ها باقی است |
 | K — Quality closure | Partial | schema/docs-sync، گزارش‌های دقیق و backup resilience پیاده شده‌اند؛ K6 تقویم Jalali و ارقام فارسی در Native ادغام شده؛ K2 فقط Heavy release suite و K5 مالک‌محور است |
 | L — Professional journal | Partial | L1/L2 داده‌ها در Room schema جاری v14 / full-app backup codec v11 حفظ می‌شوند؛ L3 statistics v2 و L4/L6 saved filters، جست‌وجوی فارسی محلی، فیلتر ترکیبی و CSV/Markdown با SAF ادغام شده‌اند؛ soft-delete checklist حفظ می‌شود؛ screenshot evidence هنوز open است |
 | M — Risk / Prop-firm | Partial | M1/M2 قوانین محلیِ user-defined و پروفایل دستیِ مبتنی بر موجودی اولیه در main هستند؛ sizing تا metadata کامل و چندحسابی محلی باز است |

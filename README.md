@@ -43,8 +43,8 @@ Trading discipline is affected by the full day: sleep, preparation, focus, exerc
 The product is designed to help users manage the whole day—not just trading sessions. Life planning remains the foundation; trading tools are an integrated, safety-bounded module.
 
 > **Current delivery status**
-> For the latest verified repository state, milestones, blockers and main CI evidence, see [docs/STATUS.md](docs/STATUS.md); exact per-task verification history is in [docs/reports/PROGRESS.md](docs/reports/PROGRESS.md).
-> The feature tables below summarize integrated capabilities; milestone acceptance remains governed by STATUS.
+> For the latest verified repository state, milestones, blockers and main CI evidence, see [docs/STATUS.md](docs/STATUS.md); exact per-task verification history is in [docs/reports/PROGRESS.md](docs/reports/PROGRESS.md), with the current source/branch truth audit in [docs/reports/DOCS-AUDIT.md](docs/reports/DOCS-AUDIT.md).
+> The feature tables below summarize integrated capabilities; milestone acceptance remains governed by STATUS. Room source is v14 and backup codec is v11; the latest committed Room snapshot is v13, while Fast Gate currently generates and validates v14 in its runner.
 
 ## What is already in the Native app?
 

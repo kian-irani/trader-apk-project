@@ -5,11 +5,11 @@
 > ترتیب گروه‌ها اولویت اجراست؛ هر تسک با commit کوچک روی main، تست و گیت exact-head تحویل می‌شود.
 
 ## 0. REPOSITORY-RESCUE — بازگردانی نظم مخزن و تعیین تکلیف کارهای موجود
-**وضعیت: In Progress — موجودی و اصلاح هم‌زمانی تکمیل شده؛ هم‌ترازی اسناد، ممیزی refs و Slice C باقی است.**
+**وضعیت: In Progress — ممیزی جاری و governance اصلی ثبت شده؛ contribution/hub/README/settings، اصلاح workflow، تعیین تکلیف درخواست باز و manifest شاخه‌ها باقی است.**
 
-- [x] RESCUE-0: وضعیت main و CI، تمام درخواست‌های باز، تغییر فایل‌های درخواست باز، ۶۶ شاخه غیر از main با ahead/behind و تاریخ آخرین commit، و تمام تگ‌های archive/ در `docs/reports/RESCUE-INVENTORY.md` ثبت شد.
-- [x] RESCUE-1: لغو اجرای قبلی فقط برای رویداد pull_request در Fast Gate و Legacy archive validation فعال است؛ workflow دستی Screenshot تغییر نکرد؛ policy validator و مسیر اجرای آن روی push نیز هماهنگ شد.
-- [x] RESCUE-2.1: بازنویسی `AGENTS.md` (کمتر از ۸۰ خط) و `docs/governance/OPERATING_MANUAL.md` طبق مدل main-only و چرخه Part A/B؛ حفظ Hard Rules، D1–D12، Fast Gate، قوانین Room/Backup/MT5، UX و owner-only.
+- [x] RESCUE-0: ممیزی وضعیت main و CI، درخواست باز، وضعیت Room/backup/toolchain/SDK/resources، ۶۶ شاخه با مقایسهٔ تازه و ۱۱۶ تگ archive/ در `docs/reports/DOCS-AUDIT.md` ثبت شد؛ گزارش قبلی فقط snapshot تاریخی است.
+- [ ] RESCUE-1: سیاست لغو اجرا در Fast Gate و Legacy archive validation فقط برای pull_request است؛ تنظیم push-to-main در `workflow-lint.yml` و `pages.yml` هنوز اصلاح نشده و validator باید مطابق policy باقی بماند.
+- [x] RESCUE-2.1: بازنویسی `AGENTS.md` (کمتر از ۸۰ خط) و Operating Manual Revision 4 با مدل main-only و ۱۴ بخش؛ حفظ Hard Rules، D1–D13، Fast/Heavy gates، Room/Backup/MT5، UX و owner-only.
 - [ ] RESCUE-2.2: اصلاح `CONTRIBUTING.md`، `docs/CONTRIBUTING.md`، `docs/README.md`، `docs/STRUCTURE.md`، `docs/REPO-SETTINGS.md` و `docs/DECISIONS.md`؛ افزودن D13 و حذف راهنمای قدیمی شاخه/PR.
 - [ ] RESCUE-2.3: اصلاح READMEهای دوزبانه، `docs/BUILD_AND_TEST.md` و `docs/REPOSITORY_PROFILE.md`؛ جست‌وجوی مجدد اسناد زنده برای دستورالعمل متناقض؛ اجرای docs-sync و link checks.
 - [ ] RESCUE-3: تعیین تکلیف تغییر باز موجود از قدیمی‌ترین مورد؛ Dependabot دست‌نخورده می‌ماند؛ هیچ تغییر Room/Backup قدیمی بدون بازاستخراج از baseline فعلی پذیرفته نمی‌شود.

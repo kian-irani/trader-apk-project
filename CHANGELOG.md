@@ -1,5 +1,7 @@
 ## Unreleased — Native navigation, localization, motion, accessibility and screenshot provenance
 
+- Add a source-backed repository truth audit and Revision 4 operating/reporting policy for direct main-only task and phase delivery.
+
 - Align the root agent contract and Operating Manual with the direct-main delivery model, exact-SHA Fast Gate, three-attempt root-cause policy and per-task documentation close-out.
 
 - Record the current repository rescue inventory and prevent main-push Fast Gate / Legacy runs from being cancelled by later pushes; align the workflow policy validator with the concurrency rule.
