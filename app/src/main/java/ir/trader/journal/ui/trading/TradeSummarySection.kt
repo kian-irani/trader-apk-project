@@ -21,10 +21,12 @@ import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.components.v2.TraderStatTile
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.ui.trading.formatTradePercent
+import ir.trader.journal.ui.trading.formatTradeRatio
 
 @Composable
 internal fun TradeSummarySection(
     closed: List<TradeRecord>,
+    openTradeCount: Int,
     groups: List<TradeAnalyticsGroup>,
 ) {
     val scoredCount = groups.sumOf { it.summary.scoredTradeCount }
@@ -40,6 +42,12 @@ internal fun TradeSummarySection(
         ) {
             Text(stringResource(R.string.v2_trade_summary_title), style = MaterialTheme.typography.titleMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                TraderStatTile(
+                    label = stringResource(R.string.trade_metric_open),
+                    value = openTradeCount.toString(),
+                    tone = PnlTone.FLAT,
+                    modifier = Modifier.weight(1f).testTag("trade_metric_open"),
+                )
                 TraderStatTile(
                     label = stringResource(R.string.v2_trade_metric_closed),
                     value = closed.size.toString(),
@@ -90,6 +98,20 @@ internal fun TradeSummarySection(
                             ),
                             style = MaterialTheme.typography.labelLarge,
                         )
+                        Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+                            TraderStatTile(
+                                label = stringResource(R.string.trade_metric_average_r),
+                                value = group.summary.averageRealizedR?.let { formatTradeRatio(it) + "R" } ?: "—",
+                                tone = PnlTone.FLAT,
+                                modifier = Modifier.weight(1f).testTag("trade_group_average_r_${group.trades.first().id}"),
+                            )
+                            TraderStatTile(
+                                label = stringResource(R.string.trade_metric_max_drawdown_r),
+                                value = group.summary.maximumDrawdownR?.let { formatTradeRatio(it) + "R" } ?: "—",
+                                tone = PnlTone.FLAT,
+                                modifier = Modifier.weight(1f).testTag("trade_group_max_drawdown_r_${group.trades.first().id}"),
+                            )
+                        }
                         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                             TraderStatTile(
                                 label = stringResource(R.string.v2_trade_net_result),
