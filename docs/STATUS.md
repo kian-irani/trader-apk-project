@@ -1,35 +1,35 @@
 # وضعیت جاری پروژه
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main baseline: Room schema v14 · full-app backup codec v11.
-CI: Exact-head Android Debug + Room schema passed for PRs #424/#426/#427/#428/#429 (#1787/#1790/#1797/#1801/#1811); main post-merge runs #1788/#1791/#1798/#1802/#1812 passed.
+CI: Latest main Android Debug + Room schema passed on the current main head; historical biometric compile failure is resolved in the current baseline. PR-head Trade Edit Compose validation is still running.
 ## Milestone states
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
-| TRADE-EDIT A/B1 | Implemented | Room v14 / backup v11; migration, history and restore tests merged. |
-| TRADE-EDIT B2/C | Partial | B2 transactional repository/revision/manual-mark persistence integrated; Slice C Compose editor/history remains. |
-| NATIVE-10 / MT5 | Partial | Parser/inbox/exact match/audit/Undo; physical notification lifecycle remains. |
-| UI-I18N | Partial | Navigation, Wellness, Life, Today and Trading strings migrated; Personal, Reports, Backup, Settings, Planner and remaining Dashboard copy plus full-tree guard remain. |
-| O4 | Blocked | Navigation Suite absent from pinned baseline; adaptive 1.3 needs AGP 9.1/SDK 37. |
-| UI-MOTION | Partial | Local/system reduced-motion preference and runtime observer are merged; exact-head Android Debug + Room schema passed. |
-| UI-A11Y | Partial | Shared switch/error/empty-state semantics are being strengthened; page audit and physical TalkBack remain. |
-| UI-REFACTOR | Implemented | Wellness, Life and AppNavigation split into focused files; exact-head Android Debug + Room schema green and route regression merged. |
-| UI-TODAY-TRADING | Partial | Today and Trading core refresh merged; compact/expanded, TalkBack and font-scale audit remain before new screenshots. |
-| UI-SCREENSHOTS | Partial | README/mockup provenance audit complete; legacy WebView PNGs removed from current tree; fresh Native captures are blocked until section 6 responsive/accessibility passes. |
-| NATIVE-15 / RC | Blocked | Needs MT5 + UI/UX, Heavy gate, owner device QA and production signing. |
+| TRADE-EDIT A/B1 | Implemented | Room v14 / backup v11; migration, revision history and backward-restore tests are integrated. |
+| TRADE-EDIT B2/C | Partial | B2 transactional repository/revision/manual-mark persistence is integrated; Compose editor/history is under exact-head validation. |
+| NATIVE-10 / MT5 | Partial | Structured parser/inbox, exact account+ticket matching, audit and conflict-safe Undo; physical notification lifecycle remains. |
+| UI-I18N | Partial | Navigation, Wellness, Life, Today and Trading resources migrated; remaining screens and full-tree guard remain. |
+| O4 | Blocked | Material Navigation Suite is absent from pinned dependencies; adaptive implementation must preserve the current AGP/SDK baseline. |
+| UI-MOTION | Partial | Local/system reduced-motion preference and runtime observer are integrated; full screen-transition audit and Heavy suite remain. |
+| UI-A11Y | Partial | Shared switch/error/empty semantics regressions are integrated; page-level audit and physical TalkBack remain. |
+| UI-REFACTOR | Implemented | Wellness, Life and AppNavigation are split into feature-focused files with route regression coverage. |
+| UI-TODAY-TRADING | Partial | Core dashboards and journal are integrated; responsive, TalkBack and font-scale audit remain. |
+| UI-SCREENSHOTS | Partial | Mockup provenance is documented and legacy WebView captures are removed; Native captures await responsive/accessibility acceptance. |
+| NATIVE-15 / RC | Blocked | Requires product quality closure, Heavy gate, owner device QA, provenance and production-signing inputs. |
 ## Verified main baseline
-- Material vector navigation icons and paired English/Persian Navigation/Wellness/Life resources are merged.
-- settings.localeTag configures Android resources and RTL/LTR; scanner covers migrated Navigation, Wellness and Life.
-- Trade Edit B1 is merged with Room v14 / backup v11; legacy restore compatibility is covered.
-- Only two documented Roborazzi renders are native evidence; neither is emulator nor physical-device QA.
+- Native runtime uses Kotlin/Compose; WebView, HTML and JavaScript are outside Android feature scope.
+- Bottom navigation uses Material vector icons; migrated screens use paired Persian/English resources and locale-aware RTL/LTR.
+- Trade Edit B2 persistence, Room migration and backup compatibility are integrated; Compose Slice C is not yet merged.
+- Only documented Roborazzi renders are current Native visual evidence; they are not emulator or physical-device QA.
 ## Open work / blockers
-- UI-I18N: Personal, Reports, Backup, Settings, Planner and remaining Dashboard strings plus full-tree guard.
-- O4: build a Bar/Rail shell using APIs on the pinned dependency baseline; hinge-safe Today/Trading panes remain.
-- UI-MOTION: exact-head Android/Room gate and Heavy Compose suite pending; later screen-transition audit remains.
-- A11Y, responsive UI/screenshot follow-up, Trade Edit Slice C, M3-M4 and MT5 lifecycle remain open.
+- UI-I18N: migrate Personal, Reports, Backup, Settings, Planner/Checklist and remaining Dashboard text; remove scanner path limits.
+- O4: build compatible Bar/Rail navigation and hinge-aware layouts without a toolchain upgrade.
+- UI-MOTION/UI-A11Y/UI-TODAY-TRADING: finish full-screen motion, semantics, responsive and large-font coverage.
+- Trade Edit Slice C, MT5 lifecycle, M3-M4 metadata/sizing and N1-N3 descriptive review remain open.
 ## Needs-User
-- Galaxy A53: MT5 notifications, TalkBack, font scale/RTL, Health Connect, SAF, alarms/Doze/reboot and install/upgrade.
-- Production signing credentials, release settings and store publishing.
+- Galaxy A53: MT5 notifications, TalkBack/font scale/RTL, Health Connect, SAF, alarms/Doze/reboot and install/upgrade checks.
+- Production signing credentials, repository security/ruleset settings and store publishing.
 ## Next
-1. Complete Trade Edit Slice C Compose flows and Persian/English accessibility regression.
-2. Finish Today/Trading responsive, TalkBack and font-scale audit; then unblock reproducible Native screenshots.
-3. Continue the next Ready groups; O4 remains blocked on a compatible API.
+1. Validate Trade Edit Slice C on its exact PR head; merge only when Android Debug + Room schema is green.
+2. Start the first Ready PLAN group: M3-M4 account/instrument metadata and conservative offline sizing.
+3. Continue UI/MT5 owner-independent work; keep O4 Blocked until a compatible stable API is proven.
