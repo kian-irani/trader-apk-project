@@ -2,7 +2,7 @@
 
 **Status:** GitHub Administration changes are outside the connected agent's available permissions. The settings below are recommendations, not claims that the live configuration has been changed or verified.
 
-The repository uses one integration branch: `main`. All product work is committed directly to `main`; no topic branches, tags, Pull Requests or draft Pull Requests are part of the development workflow.
+The repository has one branch: `main`. The owner deleted every other branch on 2026-12-15. All product work is committed directly to `main`; no topic branches, tags, Pull Requests or draft Pull Requests are part of the development workflow, and the agent never recreates them.
 
 ## Canonical repository metadata
 
@@ -47,18 +47,29 @@ These settings are not applied by this agent. The repository owner must update G
 
 `.github/workflows/room-schema-record.yml` is retired and manual-only. Never hand-edit `app/schemas/*.json`.
 
-## Safe branch cleanup
+## Branch cleanup (retired in practice)
 
-`.github/workflows/delete-merged-topic-branch.yml` is the only active branch-ref cleanup automation. It runs on pushes to `main` and manual dispatch. It preserves `main`, protected refs, open Pull Request heads and names explicitly listed in `docs/archive/branch-cleanup-candidates.txt`. A ref is eligible only when its exact tip is proven merged to `main` by the guarded workflow or its complete comparison is fully contained in `main`; the workflow rechecks the exact tip and safety conditions before deletion.
+All non-`main` branches were deleted by the owner on 2026-12-15, so there is nothing left to clean up. `.github/workflows/delete-merged-topic-branch.yml` remains only as a harmless safety net: it runs on pushes to `main`, preserves `main`, protected refs and open Pull Request heads, and reads the manifest `docs/archive/branch-cleanup-candidates.txt`, which is now intentionally empty (comments only). Do not add names to the manifest, do not run the retired legacy cleanup scripts, do not create archive tags, and do not hand-delete refs. Old `archive/*` tags, if present, are historical and are not touched by the agent.
 
-Diverged or otherwise unproven refs are preserved. No archive tags are created. `.github/workflows/archive-legacy-branches.yml` and `scripts/branch-cleanup-once.py` are retired; do not run the legacy cleanup command or hand-delete refs. Keep the candidate manifest header current and retain only intentional live exclusions.
+Recovering old work: read the commit by SHA (or its Pull Request head reference) and port the content onto `main` as small commits. Never recreate a branch.
 
 ## GitHub Pages and social preview
 
 The optional bilingual landing page is maintained separately from the Native Android app. The vector social-preview source is `assets/social-preview.svg`; GitHub's social-preview upload setting is separate and is not considered configured merely because the source file exists.
 
+## Dependabot (disabled by the owner)
+
+Dependency-update automation is turned off on purpose (decision D15). Dependency and toolchain changes are explicit PLAN tasks verified by exact-SHA CI. To keep it disabled, the owner does these once in GitHub (no agent action is needed):
+
+1. **Version updates:** delete the file `.github/dependabot.yml` (open it in the GitHub web UI, use the three-dot menu, Delete file, commit directly to `main`). Without this file Dependabot opens no version-update Pull Requests.
+2. **Security updates:** repository **Settings → Advanced Security** (under "Security and quality"): next to "Dependabot security updates" click **Disable**.
+3. **Alerts (optional):** in the same page, next to "Dependabot alerts" click **Disable** if alert emails and automatic security PRs are not wanted. This also stops security updates, which depend on alerts.
+4. Close any leftover `dependabot/*` Pull Requests and delete leftover `dependabot/*` branches by hand. If a `dependabot/*` branch ever reappears, the agent ignores it.
+
+The agent does not verify these settings. Until the owner confirms them, treat them as unverified. The `dependency-review.yml` workflow is a separate check and is not part of Dependabot.
+
 ## Security and administration state
 
-The repository contains CodeQL and Dependabot workflow/configuration files, but their live alert, dependency-graph, push-protection and administration state is not verified by the available integration. Do not claim that a security feature is enabled solely because a workflow or config file exists.
+The repository contains CodeQL and dependency-review workflow files, but their live alert, dependency-graph, push-protection and administration state is not verified by the available integration. Do not claim that a security feature is enabled solely because a workflow or config file exists.
 
-Any changes under GitHub Settings—including rulesets, Pages, social preview, security configuration, repository metadata and release administration—must be reported as unverified until the live setting is checked. No credentials or secrets belong in the repository.
+Any changes under GitHub Settings, including rulesets, Pages, social preview, security configuration, repository metadata and release administration, must be reported as unverified until the live setting is checked. No credentials or secrets belong in the repository.
