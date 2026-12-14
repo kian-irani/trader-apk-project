@@ -45,6 +45,14 @@ import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.TradeSetup
 import ir.trader.journal.domain.trading.TradeAnalytics
 import ir.trader.journal.domain.trading.TradeSetupAnalytics
+import kotlinx.coroutines.flow.collect
+import ir.trader.journal.domain.trading.ManualMarkError
+import ir.trader.journal.domain.trading.ManualMarkResult
+import ir.trader.journal.domain.trading.TradeEdit
+import ir.trader.journal.domain.trading.TradeEditError
+import ir.trader.journal.domain.trading.TradeEditRecord
+import ir.trader.journal.domain.trading.TradeEditResult
+import ir.trader.journal.domain.trading.TradeEditWarning
 
 
 @Composable
@@ -54,6 +62,13 @@ fun TradingScreen(
     isLoading: Boolean,
     onSaveTrade: (TradeRecord) -> Unit,
     onDeleteTrade: (String) -> Unit,
+    observeTradeEditHistory: (String) -> Flow<List<TradeEditRecord>> = { emptyFlow() },
+    onEditClosedTrade: suspend (String, TradeEdit) -> TradeEditResult = { _, _ ->
+        TradeEditResult.Rejected(listOf(TradeEditError.InvalidRecord("Trade edit repository is unavailable")))
+    },
+    onSetManualMark: suspend (String, Double?) -> ManualMarkResult = { _, _ ->
+        ManualMarkResult.Rejected(ManualMarkError.INVALID_PRICE)
+    },
     pendingNotifications: List<Mt5PendingNotification> = emptyList(),
     recentReviewedNotifications: List<Mt5PendingNotification> = emptyList(),
     onReviewNotification: (String) -> Unit = {},
@@ -87,6 +102,15 @@ fun TradingScreen(
     onDeleteTradeAttachment: suspend (String) -> Unit = {},
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
+    var tradeEditSaving by remember { mutableStateOf(false) }
+    var tradeEditSaved by remember { mutableStateOf(false) }
+    var tradeEditFeedback by remember { mutableStateOf<String?>(null) }
+    var tradeEditFeedbackIsError by remember { mutableStateOf(false) }
+    var manualMarkTarget by remember { mutableStateOf<TradeRecord?>(null) }
+    var manualMarkSaving by remember { mutableStateOf(false) }
+    var manualMarkSaved by remember { mutableStateOf(false) }
+    var manualMarkFeedback by remember { mutableStateOf<String?>(null) }
+    var manualMarkFeedbackIsError by remember { mutableStateOf(false) }
     var reviewTarget by remember { mutableStateOf<TradeRecord?>(null) }
     var showEditor by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<TradeRecord?>(null) }
@@ -112,6 +136,13 @@ fun TradingScreen(
     var pickerInitialDate by remember { mutableStateOf(LocalDate.now()) }
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
+    val tradeEditHistory = produceState(
+        initialValue = emptyList<TradeEditRecord>(),
+        key1 = editing?.id,
+    ) {
+        val selectedTradeId = editing?.id ?: return@produceState
+        observeTradeEditHistory(selectedTradeId).collect { value = it }
+    }.value
     val activeSetups = setups.filterNot { it.isArchived }
     val setupSummaries = TradeSetupAnalytics.summarize(trades, setups)
     val closed = trades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
@@ -232,8 +263,24 @@ fun TradingScreen(
             loadError = loadError,
             onRetry = onRetry,
             onReview = { reviewTarget = it },
-            onEdit = { editing = it; showEditor = true },
+            onEdit = {
+                editing = it
+                tradeEditSaving = false
+                tradeEditSaved = false
+                tradeEditFeedback = null
+                tradeEditFeedbackIsError = false
+                showEditor = true
+            },
             onDelete = { deleteTarget = it },
+            onManualMark = {
+                manualMarkTarget = it
+                manualMarkSaving = false
+                manualMarkSaved = false
+                manualMarkFeedback = null
+                manualMarkFeedbackIsError = false
+            },
+            localeTag = localeTag,
+            timezoneId = timezoneId,
         )
     }
     TradeFilterDialogHost(
@@ -325,6 +372,18 @@ fun TradingScreen(
         editingTrade = editing,
         defaultSymbol = primarySymbol,
         setups = setups,
+        localeTag = localeTag,
+        timezoneId = timezoneId,
+        tradeEditHistory = tradeEditHistory,
+        tradeEditSaving = tradeEditSaving,
+        tradeEditSaved = tradeEditSaved,
+        tradeEditFeedback = tradeEditFeedback,
+        tradeEditFeedbackIsError = tradeEditFeedbackIsError,
+        manualMarkTarget = manualMarkTarget,
+        manualMarkSaving = manualMarkSaving,
+        manualMarkSaved = manualMarkSaved,
+        manualMarkFeedback = manualMarkFeedback,
+        manualMarkFeedbackIsError = manualMarkFeedbackIsError,
         setupEditorVisible = setupEditorVisible,
         editingSetup = editingSetup,
         archiveSetupTarget = archiveSetupTarget,
@@ -334,10 +393,106 @@ fun TradingScreen(
             onEditNotification(notification.id, event)
             editingNotification = null
         },
-        onDismissTradeEditor = { showEditor = false },
+        onDismissTradeEditor = {
+            showEditor = false
+            editing = null
+            tradeEditSaved = false
+            tradeEditFeedback = null
+        },
         onSaveTrade = {
             onSaveTrade(it)
             showEditor = false
+            editing = null
+        },
+        onSaveClosedTrade = { edit ->
+            val targetTradeId = editing?.id
+            if (targetTradeId != null && !tradeEditSaving && !tradeEditSaved) {
+                coroutineScope.launch {
+                    tradeEditSaving = true
+                    tradeEditFeedback = null
+                    runCatching { onEditClosedTrade(targetTradeId, edit) }
+                        .onSuccess { result ->
+                            when (result) {
+                                is TradeEditResult.Applied -> {
+                                    tradeEditSaved = true
+                                    tradeEditFeedbackIsError = false
+                                    tradeEditFeedback = context.getString(
+                                        if (TradeEditWarning.PROFIT_LOSS_NOT_RECALCULATED in result.warnings) {
+                                            R.string.trade_closed_edit_saved_pnl_warning
+                                        } else {
+                                            R.string.trade_closed_edit_saved
+                                        },
+                                    )
+                                }
+                                TradeEditResult.NoChange -> {
+                                    tradeEditFeedbackIsError = false
+                                    tradeEditFeedback = context.getString(R.string.trade_closed_edit_no_change)
+                                }
+                                is TradeEditResult.Rejected -> {
+                                    tradeEditFeedbackIsError = true
+                                    tradeEditFeedback = context.getString(
+                                        when (result.errors.firstOrNull()) {
+                                            TradeEditError.NotFound -> R.string.trade_closed_edit_not_found
+                                            TradeEditError.NotClosed,
+                                            TradeEditError.CannotReopen,
+                                            TradeEditError.CannotClearExitPrice -> R.string.trade_closed_edit_invalid
+                                            TradeEditError.ReasonTooLong -> R.string.trade_closed_edit_reason_too_long
+                                            else -> R.string.trade_closed_edit_failed
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                        .onFailure {
+                            tradeEditFeedbackIsError = true
+                            tradeEditFeedback = context.getString(R.string.trade_closed_edit_failed)
+                        }
+                    tradeEditSaving = false
+                }
+            }
+        },
+        onSaveManualMark = { price ->
+            val targetTradeId = manualMarkTarget?.id
+            if (targetTradeId != null && !manualMarkSaving && !manualMarkSaved) {
+                coroutineScope.launch {
+                    manualMarkSaving = true
+                    manualMarkFeedback = null
+                    runCatching { onSetManualMark(targetTradeId, price) }
+                        .onSuccess { result ->
+                            when (result) {
+                                is ManualMarkResult.Applied -> {
+                                    manualMarkTarget = result.trade
+                                    manualMarkSaved = true
+                                    manualMarkFeedbackIsError = false
+                                    manualMarkFeedback = context.getString(
+                                        if (price == null) R.string.trade_manual_mark_cleared else R.string.trade_manual_mark_saved,
+                                    )
+                                }
+                                is ManualMarkResult.Rejected -> {
+                                    manualMarkFeedbackIsError = true
+                                    manualMarkFeedback = context.getString(
+                                        when (result.error) {
+                                            ManualMarkError.TRADE_NOT_FOUND -> R.string.trade_manual_mark_not_found
+                                            ManualMarkError.TRADE_CLOSED -> R.string.trade_manual_mark_closed
+                                            ManualMarkError.INVALID_PRICE -> R.string.trade_manual_mark_invalid
+                                            ManualMarkError.NO_VALID_RISK -> R.string.trade_manual_mark_no_risk
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                        .onFailure {
+                            manualMarkFeedbackIsError = true
+                            manualMarkFeedback = context.getString(R.string.trade_manual_mark_failed)
+                        }
+                    manualMarkSaving = false
+                }
+            }
+        },
+        onDismissManualMark = {
+            manualMarkTarget = null
+            manualMarkSaved = false
+            manualMarkFeedback = null
         },
         onDismissSetupEditor = { setupEditorVisible = false },
         onSaveSetup = {
