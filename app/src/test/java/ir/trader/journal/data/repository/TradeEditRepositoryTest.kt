@@ -323,6 +323,7 @@ class TradeEditRepositoryTest {
         stopLoss = stopLoss,
         takeProfit = takeProfit,
         openedAtEpochMillis = openedAtEpochMillis,
+        createdAtEpochMillis = createdAtEpochMillis,
         initialStopLoss = initialStopLoss,
         manualMarkPrice = 2_005.0,
         manualMarkAtEpochMillis = 3_000L,
