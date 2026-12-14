@@ -44,7 +44,7 @@ The product is designed to help users manage the whole day—not just trading se
 
 > **Current delivery status**
 > For the latest verified repository state, milestones, blockers and main CI evidence, see [docs/STATUS.md](docs/STATUS.md); exact per-task verification history is in [docs/reports/PROGRESS.md](docs/reports/PROGRESS.md), with the current source/branch truth audit in [docs/reports/DOCS-AUDIT.md](docs/reports/DOCS-AUDIT.md).
-> The feature tables below summarize integrated capabilities; milestone acceptance remains governed by STATUS. Room source is v14 and backup codec is v11; the latest committed Room snapshot is v13, while Fast Gate currently generates and validates v14 in its runner.
+> The feature tables below summarize integrated capabilities; milestone acceptance remains governed by STATUS. Room schema v14 and generated snapshots 1..14 are committed on main; backup codec v11 is current, and the main-push recorder commits future generated snapshots.
 
 ## What is already in the Native app?
 
@@ -229,10 +229,10 @@ The Native listener is opt-in and requires both Android Notification Access and 
 
 ## Project workflow
 
-Development uses short-lived topic branches and Pull Requests into the sole canonical `main` branch. A milestone is complete only after implementation, relevant tests, exact-head CI, merge and post-merge verification. Historical session records remain in Git history; the live Plan and Roadmap contain only current work.
+Development follows direct delivery to the sole canonical `main` branch. Each task is committed directly on `main`; do not create topic branches, tags or Pull Requests. A task is complete only after implementation, relevant tests and the `Android Debug + Room schema` check succeed on that exact pushed SHA. Git history is the backup; the live Plan and Roadmap contain current work, and STATUS records the verified state.
 
 - [Issues & task tracking](https://github.com/kian-irani/trader-apk-project/issues)
-- [Pull requests](https://github.com/kian-irani/trader-apk-project/pulls)
+- [Commits on main](https://github.com/kian-irani/trader-apk-project/commits/main)
 - [GitHub Actions](https://github.com/kian-irani/trader-apk-project/actions)
 - [Releases](https://github.com/kian-irani/trader-apk-project/releases)
 

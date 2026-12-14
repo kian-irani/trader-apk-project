@@ -21,10 +21,10 @@
 | D — Trading Journal/Risk | Core + revision persistence integrated; acceptance open | ویرایش معامله بسته با revision/history و manual mark در لایه داده ادغام شده؛ Compose Slice C به‌علت regression tagهای Dialog/Host در Robolectric مسدود و ادغام‌نشده است؛ metadata و sizing در M3-M4 و UX/accessibility بازند |
 | E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، notification variants و عدم افشای raw payload؛ ambiguity، breakeven، ordering و hedged selection تست‌های خودکار دارند |
 | F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device هنوز باید بررسی شوند |
-| G — Reports | K3 implemented; exact-head Fast Gate passed; Heavy QA open | stop-based R drawdown, loss streak, symbol/weekday, low-sample warning, currency/account isolation and DST-safe local-calendar boundaries |
+| G — Reports | K3 implemented; Fast Gate on exact main SHA passed; Heavy QA open | stop-based R drawdown, loss streak, symbol/weekday, low-sample warning, currency/account isolation and DST-safe local-calendar boundaries |
 | H — Security/Accessibility/Performance | Partial | reduced-motion policy و semantics اجزای مشترک ادغام شده‌اند؛ localization صفحه‌ای، RTL/LTR، TalkBack، focus/touch targets، font scale، Heavy matrix و physical QA بازند |
 | I — Native/Legacy retirement | Legacy archive and regression harness integrated; device QA open | clean install/upgrade/restart، backup، reminders و MT5 باید روی دستگاه واقعی بررسی شوند |
-| J — Release Candidate | Blocked by A–I acceptance | device evidence، تمام exact-head/main gateها، artifact provenance، نسخه/برچسب دقیق و تأیید صریح انتشار هنوز لازم‌اند؛ هیچ Preview/RC بدون بررسی همان SHA پذیرفته نمی‌شود |
+| J — Release Candidate | Blocked by A–I acceptance | device evidence، تمام Gateهای exact-SHA روی main، artifact provenance، نسخه/برچسب دقیق و تأیید صریح انتشار هنوز لازم‌اند؛ هیچ Preview/RC بدون بررسی همان SHA پذیرفته نمی‌شود |
 
 Automated CI and source audits are not substitutes for physical-device acceptance. No phase is marked fully accepted when its remaining device gates have no evidence.
 
@@ -162,7 +162,7 @@ Workstream UX-09: در Today و Trading رگرسیون‌های RTL و font scal
 ### PHASE J — Release Candidate & Preview
 **شناسه:** NATIVE-15 
 **وضعیت:** publisher ادغام شده؛ NATIVE-15 تا عبور Gateهای کیفیت و Device QA مسدود است 
-خروج: تمام فازهای لازم بسته، exact-head CI و main CI سبز، Device QA ثبت‌شده، artifact provenance و SHA-256، release notes و برچسب unsigned Preview. Workflow publisher روی main ادغام شده، اما هنوز Preview جدید منتشر نشده است. 
+خروج: تمام فازهای لازم بسته، CI روی SHA دقیق main سبز، Device QA ثبت‌شده، artifact provenance و SHA-256، release notes و پذیرش unsigned Preview. Workflow publisher روی main ادغام شده، اما هنوز Preview جدید منتشر نشده است. 
 انتشار تولیدی امضاشده فرایندی جداگانه و نیازمند Secretهای امن است.
 
 ## 6. جریان‌های UX سراسری
@@ -228,26 +228,26 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - P4.1 یکپارچه‌سازی Welcome، Onboarding، Today، Planner، Trading، MT5 Inbox و Settings با Design System و حذف header/tab تکراری.
 - P4.2 تکمیل Empty/Loading/Error/Disabled/Permission-denied و first-use guidance.
 - P4.3 تست unit/domain/repository/Compose برای مسیرهای مثبت/منفی، fa/en، RTL/LTR، font scale و TalkBack semantics.
-- P4.4 تولید Debug APK unsigned از CI پس از سبزشدن exact-head checks؛ نصب، upgrade، مجوزها و پذیرش فیزیکی Galaxy A53 توسط مالک انجام می‌شود.
+- P4.4 تولید Debug APK unsigned از CI پس از سبزشدن checkهای exact-SHA روی main؛ نصب، upgrade، مجوزها و پذیرش فیزیکی Galaxy A53 توسط مالک انجام می‌شود.
 
 ### قواعد مشترک و معیار خروج
-- هر PR یک concern کوچک و مستقل است؛ ترتیب اجرا از PLAN پیروی می‌کند.
+- هر task یک concern کوچک و مستقل است؛ ترتیب از PLAN پیروی می‌کند و commit مستقیماً روی main انجام می‌شود.
 - MT5 فقط‌خواندنی و opt-in با دو Gate باقی می‌ماند؛ هیچ سفارش یا پوزیشنی باز، بسته یا ویرایش نمی‌شود.
 - رویدادهای MT5 مبهم فقط Pending/Review می‌مانند؛ هیچ تغییر ژورنالی بدون تأیید کاربر اعمال نمی‌شود.
 - برنامه‌ریز از قالب‌های محلی و تنظیمات کاربر استفاده می‌کند؛ بدون شبکه، market feed یا trade signal.
 - هر Room change نیازمند generated schema، migration، data-preservation test، backup version bump و backward-compatible restore test است.
 - هیچ مجوز، SDK ابری، اینترنت، Analytics یا credential broker اضافه نمی‌شود.
-- هر مرحله پس از تست‌های مرتبط و Required Checks روی exact head و بررسی CI روی main بسته می‌شود؛ Device QA و انتشار تولیدی Owner-only است.
+- هر task پس از تست‌های مرتبط و Required Checks روی همان SHA ارسالی به main بسته می‌شود؛ Device QA و انتشار تولیدی Owner-only است.
 
 ## 8. Release strategy
 
-1. توسعه در topic branch و PR به main.
-2. تست‌های هدفمند و سپس required CI روی exact head.
-3. Merge پس از بررسی انسانی/CI و عدم وجود blocker.
-4. تأیید workflowهای main روی merge SHA.
-5. انتشار Preview فقط از main تأییدشده با Tag نسخه‌دار و immutable.
-6. ثبت source SHA، workflow run، artifact URL، SHA-256 و محدودیت‌های Debug/unsigned.
-7. Production signing فقط در workflow جداگانه و با Secretهای امن.
+1. هر task کوچک مستقیماً با یک commit روی main تحویل می‌شود؛ برای توسعه شاخه یا tag ساخته نمی‌شود.
+2. تست‌های هدفمند و Required Checks روی همان SHA ارسال‌شده اجرا می‌شوند.
+3. در صورت شکست، علت ریشه‌ای اصلاح یا commit شکسته با commit جدید revert می‌شود؛ تغییر بعدی تا سبزشدن main شروع نمی‌شود.
+4. نتیجهٔ workflowهای main باید روی SHA دقیق همان commit تأیید شود.
+5. Preview فقط از main تأییدشده و در فاز انتشار ثبت‌شده مجاز است؛ گردش‌کار روزمره برچسب انتشار ایجاد یا جابه‌جا نمی‌کند.
+6. source SHA، workflow run، artifact URL، SHA-256 و محدودیت‌های Debug/unsigned در گزارش فاز ثبت می‌شوند.
+7. Production signing فقط در workflow جداگانه و با Secretهای امن انجام می‌شود.
 
 ## 9. معیار موفقیت محصول
 
@@ -286,7 +286,7 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - مجوزهای Notification/MT5/Health Connect اختیاری‌اند؛ نبود آن‌ها نباید Life Planner را مسدود کند.
 
 ### خروج از P4 و آمادگی نسخه آزمایشی
-- تمام unit/domain/repository/Compose tests و required checks روی exact PR head موفق باشند.
+- تمام unit/domain/repository/Compose tests و required checks روی SHA دقیق commit main موفق باشند.
 - Room تغییرکرده فقط با schema snapshot تولیدشده، migration، data-preservation، backup version bump و restore compatibility پذیرفته شود.
 - APK Debug unsigned از CI برای نصب مالک آماده شود؛ Device QA روی Galaxy A53، signing، Play Store و انتشار عمومی Owner-only هستند.
 - تا بسته‌شدن Gateهای A–I و پذیرش واقعی، RC/Production آماده اعلام نمی‌شود.

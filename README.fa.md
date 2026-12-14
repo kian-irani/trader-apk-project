@@ -45,7 +45,7 @@
 > **وضعیت فعلی تحویل**
 
 برای آخرین وضعیت تأییدشده مخزن، مراحل توسعه و شواهد CI به [docs/STATUS.md](docs/STATUS.md) مراجعه کنید؛ تاریخچهٔ نتیجهٔ CI هر تسک در [docs/reports/PROGRESS.md](docs/reports/PROGRESS.md) و ممیزی حقیقت سورس و شاخه‌ها در [docs/reports/DOCS-AUDIT.md](docs/reports/DOCS-AUDIT.md) ثبت می‌شود. جدول خلاصه مراحل زیر همراه با همان مرجع به‌روز می‌شود.  
-> اپلیکیشن Android فقط Native و مبتنی بر Kotlin/Jetpack Compose است. نسخه Room در سورس ۱۴ و backup codec نسخه ۱۱ است؛ آخرین snapshot ثبت‌شده v13 است و Fast Gate نسخه ۱۴ را در runner تولید و اعتبارسنجی می‌کند. ژورنال دستی، گزارش‌ها، backup/restore، Planner و واردسازی اعلان MT5 به‌صورت محلی در مخزن ادغام شده‌اند. فقط رویداد DEAL خروج کامل که با حساب دقیق و ticket منبع‌دار به‌صورت یکتا تطبیق کند خودکار ثبت می‌شود؛ هر ثبت خودکار audit قابل مشاهده و Undo محافظت‌شده دارد. رویداد مبهم یا پشتیبانی‌نشده در صف Review می‌ماند و متن خام اعلان ذخیره نمی‌شود. QA واقعی روی دستگاه، دسترس‌پذیری و پذیرش کامل UI همچنان بازند. نسخه Debug unsigned به معنی محصول کامل یا انتشار تولیدی نیست.
+> اپلیکیشن Android فقط Native و مبتنی بر Kotlin/Jetpack Compose است. Room schema v14 و snapshotهای پیوستهٔ ۱ تا ۱۴ در main ثبت شده‌اند؛ backup codec نسخهٔ ۱۱ است و workflow اختصاصی پس از تغییرات Room، snapshot تولیدشده را به main اضافه می‌کند. ژورنال دستی، گزارش‌ها، backup/restore، Planner و واردسازی اعلان MT5 به‌صورت محلی در مخزن ادغام شده‌اند. فقط رویداد DEAL خروج کامل که با حساب دقیق و ticket منبع‌دار به‌صورت یکتا تطبیق کند خودکار ثبت می‌شود؛ هر ثبت خودکار audit قابل مشاهده و Undo محافظت‌شده دارد. رویداد مبهم یا پشتیبانی‌نشده در صف Review می‌ماند و متن خام اعلان ذخیره نمی‌شود. QA واقعی روی دستگاه، دسترس‌پذیری و پذیرش کامل UI همچنان بازند. نسخه Debug unsigned به معنی محصول کامل یا انتشار تولیدی نیست.
 
 ## امکانات پیاده‌سازی‌شده در نسخه Native
 
@@ -231,10 +231,10 @@ Listener بومی MT5 اختیاری است و هم‌زمان به مجوز Not
 
 ## روند توسعه
 
-توسعه در شاخه‌های کوتاه‌مدت انجام می‌شود و فقط از طریق Pull Request وارد شاخه اصلی `main` خواهد شد. یک مرحله زمانی Done است که پیاده‌سازی، تست‌های مرتبط، CI روی آخرین commit، ادغام و بررسی پس از ادغام انجام شده باشد. سوابق نشست‌های قدیمی در Git history باقی می‌مانند؛ Plan و Roadmap فقط کار جاری را نگه می‌دارند و STATUS مرجع وضعیت است.
+توسعه با commitهای مستقیم و کوچک روی شاخهٔ اصلی یگانهٔ `main` انجام می‌شود؛ هیچ شاخهٔ موقت، tag یا Pull Request ساخته نمی‌شود. هر task تنها پس از تکمیل پیاده‌سازی، تست‌های مرتبط و موفقیت گیت `Android Debug + Room schema` روی همان SHA ارسال‌شده کامل است. تاریخچهٔ Git نسخهٔ پشتیبان است؛ Plan و Roadmap کار جاری را نگه می‌دارند و STATUS مرجع وضعیت تأییدشده است.
 
 - [Issues و پیگیری کارها](https://github.com/kian-irani/trader-apk-project/issues)
-- [Pull Requests](https://github.com/kian-irani/trader-apk-project/pulls)
+- [Commitهای main](https://github.com/kian-irani/trader-apk-project/commits/main)
 - [GitHub Actions](https://github.com/kian-irani/trader-apk-project/actions)
 - [Releases](https://github.com/kian-irani/trader-apk-project/releases)
 

@@ -56,18 +56,18 @@ Use the exact Room preflight/verification task configured in the current workflo
 
 ## 5. GitHub Actions gates
 
-**Every PR:** the stable required check is Android Debug + Room schema. It runs Room, Native safety/runtime/quality and local docs validators, then unit/safety tests and Debug assembly in fast mode. It does not run lint, Roborazzi, CodeQL, dependency review, full UI tests, link checks, GraphQL PR/SHA checks, artwork export or legacy JS suites.
+**Every push to `main`:** the stable Fast Gate is `Android Debug + Room schema`. It runs Room, Native safety/runtime/quality and local docs validators, then unit/safety tests and Debug assembly in fast mode. It does not run lint, Roborazzi, CodeQL, dependency review, full UI tests, link checks, GraphQL reference checks, artwork export or legacy JS suites.
 
-**Path-filtered PR checks:** Workflow lint runs when .github/workflows/**, app/build.gradle or CI policy scripts change; it validates Fast/Heavy/release policy, runs `node --test scripts/branch-cleanup-policy.test.cjs`, then runs actionlint. Artwork export runs only when assets change; the path-filtered Legacy archive regression workflow runs only when docs/archive/legacy-web/** changes; it executes the preserved syntax check and all ten archived Node.js suites.
+**Path-filtered main-push checks:** Workflow lint runs when `.github/workflows/**`, `app/build.gradle` or CI policy scripts change; it validates Fast/Heavy/release policy and runs actionlint. Artwork export runs only when assets change; the path-filtered Legacy archive regression workflow runs only when `docs/archive/legacy-web/**` changes and executes the preserved syntax check plus all ten archived Node.js suites.
 
 **Heavy validation:** Heavy validation / Heavy gate runs on versioned preview tags, weekly schedule and manual dispatch. It requires the complete Android UI/Robolectric suite, lint, Roborazzi, CodeQL, dependency review, docs links and GraphQL references, artwork, archived legacy JS regression and actionlint. Preview publishing requires Heavy gate and Fast Gate success on the exact tagged SHA, and the tag must equal current main. Production signing and phase previews also require Heavy gate on the exact source SHA before accessing secrets or publishing.
 
-A queued, skipped, cancelled, in-progress or stale-SHA run is not PASS. After merge, verify main CI on the merge SHA. CI is not physical-device QA.
+A queued, skipped, cancelled, in-progress or stale-SHA run is not PASS. After each direct push to `main`, verify CI on that exact pushed SHA before the next commit. CI is not physical-device QA.
 
 ## 6. Root-cause-first CI investigation
 
 For each failure capture:
-- exact PR head SHA;
+- exact pushed `main` SHA;
 - workflow and Run ID;
 - failed Job ID and Step;
 - exact command;
@@ -82,7 +82,7 @@ Then:
 3. state a falsifiable root-cause hypothesis;
 4. make the smallest durable fix;
 5. add regression coverage;
-6. rerun the focused test, directly affected checks and exact-head required gates.
+6. rerun the focused test, directly affected checks and required gates on the exact pushed SHA.
 
 Never disable a test, weaken an assertion, hand-edit Room snapshots, randomly upgrade versions, blindly clear caches or retry without changing the cause.
 
@@ -138,4 +138,4 @@ Record device model, Android version, app version/source SHA, permission state a
 
 ## 10. Current validation checkpoint
 
-[STATUS.md](STATUS.md) is the canonical current-state handoff. Always query GitHub for the current main commit, open PRs and exact-head checks before making a merge decision. Do not copy SHA, Run ID or stale PR inventories into this living guide. A check is PASS only when its conclusion is successful on the exact current PR head.
+[STATUS.md](STATUS.md) is the canonical current-state handoff. Before starting the next task, query GitHub for the current `main` commit and its exact-SHA checks. Do not copy SHA, Run ID or stale inventories into this living guide. A check is PASS only when its conclusion is successful on the exact pushed `main` SHA.

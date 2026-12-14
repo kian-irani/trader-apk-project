@@ -56,7 +56,7 @@ This proposal may be accepted only after all Native A–J release gates pass, a 
 
 ## Acceptance criteria if later approved
 
-- Owner approval is recorded and ADR status changes from Proposed to Accepted in a dedicated PR.
+- Owner approval is recorded and ADR status changes from Proposed to Accepted in a dedicated commit.
 - Offline manifest/dependency CI guard passes independently of connected flavor.
 - Consent, payload preview, redaction, secret storage, revocation, kill switch and rollback tests pass.
 - PRIVACY.md and data-safety disclosures match the actual connected data flows.

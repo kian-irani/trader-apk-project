@@ -2,7 +2,7 @@
 
 ## تصمیم قطعی
 
-محصول و Android Runtime فقط **Native Android** است. ورودی برنامه `NativeMainActivity` و UI با Kotlin/Jetpack Compose است. WebView Activity، JavaScript Bridge و web asset mirror از APK/runtime حذف شده‌اند (PR #156). هیچ قابلیت جدیدی در WebView، HTML، JavaScript یا PWA ساخته نمی‌شود. کد Legacy باقی‌مانده خارج از APK است و فقط برای ممیزی حذف، تست تاریخی یا نگهداری لینک‌های قدیمی بررسی می‌شود.
+محصول و Android Runtime فقط **Native Android** است. ورودی برنامه `NativeMainActivity` و UI با Kotlin/Jetpack Compose است. WebView Activity، JavaScript Bridge و web asset mirror از APK/runtime حذف شده‌اند و بخشی از مسیر توسعه فعلی نیستند. هیچ قابلیت جدیدی در WebView، HTML، JavaScript یا PWA ساخته نمی‌شود. کد Legacy باقی‌مانده خارج از APK است و فقط برای ممیزی حذف، تست تاریخی یا نگهداری لینک‌های قدیمی بررسی می‌شود.
 
 کاربر فعال و داده عملیاتی از نسخه آزمایشی Legacy وجود ندارد؛ مهاجرت LocalStorage/SharedPreferences آزمایشی به Native لازم نیست. مدل داده Native مستقل و نسخه‌دار است.
 
