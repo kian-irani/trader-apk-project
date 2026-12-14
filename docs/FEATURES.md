@@ -16,7 +16,7 @@
 |---|---|---|
 | Android app runtime | Integrated | Kotlin/Compose؛ `NativeMainActivity` تنها launcher |
 | WebView / JavaScript Bridge | Removed from Android runtime | Legacy source و ۱۰ suite فقط زیر docs/archive/legacy-web؛ build/release/Heavy آن‌ها را از مسیر آرشیو اجرا می‌کنند؛ هیچ WebView یا asset mirror در APK نیست |
-| Room / DataStore | Integrated | Room schema v15 با migration افزایشی 14→15 و snapshot تولیدشده فقط با KSP؛ full-app backup codec v12 با decode سازگار نسخه‌های v1 تا v11؛ state قفل/PIN و تصاویر معامله در backup وارد نمی‌شوند |
+| Room / DataStore | Partial; M3-M4 persistence is in draft | Room schema v15 با migration افزایشی 14→15 و snapshot تولیدشده فقط با KSP؛ full-app backup codec v12 با decode سازگار نسخه‌های v1 تا v11؛ جدول و Repository پروفایل حساب/نماد و شناسه‌های nullable پروفایل در معامله اضافه شده‌اند؛ این تغییر هنوز Gate دقیق‌سرشاخه را نگذرانده است؛ state قفل/PIN و تصاویر معامله در backup وارد نمی‌شوند |
 | Offline/local-first | Architecture baseline | Backend و Cloud Sync جزو MVP نیستند |
 | Onboarding / Settings | Complete | Welcome tour مستقل، wizard resumable، انتخاب template و preview واقعی generator، ذخیره template ID، Settings گروه‌بندی‌شده، reset تأییدشده preferences و Permission Center opt-in ادغام شده‌اند؛ حذف داده‌های Room خارج از دامنه است |
 | Module registry | Complete | Registry واحد برای ۹ ماژول، validation شناسه‌ها، ترمیم DataStore قدیمی، dependency-aware Settings/Onboarding، navigation gating، پیام دقیق وابستگی‌ها و تست‌های مسیر/بازیابی state؛ حذف داده انجام نمی‌شود |
@@ -54,9 +54,9 @@
 | Manual trade journal | Integrated; UX QA open | CRUD محلی و فیلدهای معامله |
 | Trade photo attachments | Integrated; device QA open | Android Photo Picker؛ ذخیره JPEG در app-private storage با حداکثر ۱۶۰۰px و ۲۰ تصویر برای هر معامله؛ metadata و فایل‌ها از full-app backup خارج‌اند؛ حذف و پاک‌سازی orphan تست شده‌اند |
 | Trade checklist | Integrated; QA open | چک‌لیست پایدار |
-| Risk / R metrics | Integrated; correctness QA open | محاسبات R و اعتبارسنجی جهت SL/TP؛ position sizing پولی غیرفعال |
+| Risk / R metrics | Partial; M3-M4 calculator in draft | محاسبات R و اعتبارسنجی جهت SL/TP؛ محاسبه‌گر آفلاین با پروفایل تأییدشده، مبنای Balance/Equity، تطابق دقیق ارز و گردکردن حجم رو به پایین تا گام مجاز اضافه شده است؛ نمایش آن در UI هنوز در دسترس نیست |
 | Advisory trade rules | Domain core integrated; settings/banner wiring open | daily loss، max trades/day و cooldown فقط با thresholdهای user-defined؛ UNKNOWN در نبود P/L/currency؛ هشدار محلی و غیرمسدودکننده؛ weekly rule هنوز open |
-| Account / P&L currency | Integrated | alias محلی و nullable ISO-4217؛ داده قدیمی نامشخص باقی می‌ماند؛ گروه‌بندی گزارش جداگانه |
+| Account / P&L currency | Integrated | alias محلی و nullable ISO-4217؛ داده قدیمی نامشخص باقی می‌ماند؛ گروه‌بندی گزارش جداگانه |\n| Account / instrument profiles | Partial; M3-M4 draft | مدل‌های محلی و nullable برای داده‌های واردشده توسط کاربر، validation، زمان تأیید/بایگانی، Room repository و شناسه اختیاری پروفایل در رکورد معامله وجود دارند؛ فرم‌های Compose و انتخاب/اتصال کاربرپسند به معامله باقی است |
 | Trading reports | Integrated; K3 + L3 statistics v2 | expectancy/PF، drawdown مطلق P/L و R، loss streak و R معتبر؛ breakdown نماد/سشن/روز؛ heatmap کامل ۷×۲۴ بر پایه زمان بسته‌شدن و timezone انتخابی، خانه‌های خالی صریح و هشدار نمونه کم برای هر سلول/سشن؛ ارزهای مخلوط تجمیع نمی‌شوند |
 | Market session clocks | Integrated; local-only | ساعت‌های محلی London/New York/Tokyo با IANA/DST، ساعت تهران و broker offset ذخیره‌شده؛ ساعت کاری تقریبی و غیررسمی؛ بدون network یا market data |
 | Native MT5 NotificationListener | Implemented; physical lifecycle QA open | Android Notification Access + رضایت داخل برنامه؛ هر دو Gate لازم‌اند |
@@ -126,7 +126,7 @@
 | MT5-02.1–02.3 | Typed event model و parse diagnostics | Planned | Parser مستقل از Room و Journal |
 | MT5-03.1–03.6 | Lifecycle، identity guard، exact ticket matching، idempotency و replay | Partial; Room identity and audit added, Fast Gate pending | تطبیق فقط با account و ticket دقیق؛ هر collision چندمعامله‌ای مبهم می‌ماند؛ replay idempotent |
 | MT5-04.1–04.6 | Initial/Current SL/TP، append-only history، review، atomic apply و partial close | Partial; parsed Position Modified details persist in inbox/backup, Fast Gate pending | old/new SL/TP ساختاریافته و قابل بازبینی است؛ این گروه هنوز SL/TP journal را خودکار تغییر نمی‌دهد و partial close را اعمال نمی‌کند |
-| MT5-05.1–05.5 | Schema/backup impact، inbox UI، device/privacy QA | Partial; Room schema v15, full-app backup codec v12 and visible audit/Undo integrated; physical QA open | backward decode v1–v10 و migrationها در Fast Gate؛ Notification Access revoke/restart و رفتار واقعی دستگاه مالک‌محور است |
+| MT5-05.1–05.5 | Schema/backup impact، inbox UI، device/privacy QA | Partial; Room schema v15, full-app backup codec v12 and visible audit/Undo integrated; physical QA open | backward decode v1–v11 و migrationها در Fast Gate؛ Notification Access revoke/restart و رفتار واقعی دستگاه مالک‌محور است |
 | PLAN-01.1–01.4 | ورودی‌ها، timezone/session، fixed commitments و provenance | Planned | Local-first؛ هیچ مقدار مالی حدس زده نشود |
 | PLAN-02.1–02.4 | کاتالوگ قالب‌ها و بلوک‌های قابل ویرایش | Complete | قالب‌های built-in و user-defined، versioning، ویرایش نام/فعالیت، routine constraints و حذف امن ادغام شدند |
 | PLAN-03.1–03.5 | Generator، constraints، conflict، preview و atomic apply | Complete | generator قطعی، routine constraints، conflict توضیح‌دار، preview اثر reminder و apply اتمیک؛ Cancel بدون side effect |

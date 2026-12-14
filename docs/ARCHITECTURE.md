@@ -10,7 +10,7 @@
 
 - Kotlin و Jetpack Compose / Material 3
 - AndroidX Activity و Navigation
-- Room برای داده ساختاریافته؛ Room schema فعلی v15 با migration افزایشی 14→15 و snapshot تولیدشده توسط KSP در `app/schemas`.
+- Room برای داده ساختاریافته؛ شاخه نامزد M3-M4 از Room schema v15 با migration افزایشی 14→15 و snapshot تولیدشده توسط KSP در `app/schemas` استفاده می‌کند؛ main تا merge همچنان روی baseline پیشین باقی است.
 - full-app backup codec v12؛ decode سازگار نسخه‌های v1 تا v11؛ پروفایل‌های حساب/نماد و ارتباط nullable معامله در snapshot حفظ می‌شوند و عدم ورود PIN/تصاویر معامله به backup.
 - DataStore Preferences برای تنظیمات سبک
 - Coroutines و Flow
@@ -21,7 +21,7 @@
 
 1. **Presentation:** Compose screen، UI state، Navigation و ViewModel/StateFlow در صورت نیاز.
 2. **Domain:** مدل‌ها، قوانین scheduling، validation، risk/R metrics، parser و use caseهای مستقل از Android/UI.
-3. **Data:** Room entities/DAO/database، Repository implementation، DataStore، backup codec و restore orchestration.
+3. **Data:** Room entities/DAO/database، Repository implementation شامل پروفایل‌های حساب و نماد، DataStore، backup codec و restore orchestration.
 4. **Platform:** NotificationListenerService، Alarm/Reminder، Boot/timezone receiver، Health Connect، SAF و permission adapters.
 
 UI مستقیماً DAO را فراخوانی نمی‌کند. منطق Domain به Compose یا Android lifecycle وابسته نمی‌شود. Repositoryها مرز دسترسی به داده‌اند.
@@ -62,7 +62,7 @@ Alarm/Notification باید وضعیت مجوز، Exact Alarm fallback، reboot�
 - Local-first/Offline-first؛ Backend، Cloud Sync، Analytics و داده بازار آنلاین در MVP وجود ندارد.
 - هیچ رمز بروکر دریافت نمی‌شود و هیچ سفارش/پوزیشن MT5 باز، بسته یا ویرایش نمی‌شود.
 - داده حساس اعلان/سلامت/مالی در Log، Screenshot یا Artifact عمومی قرار نمی‌گیرد.
-- Position sizing پولی تا وجود balance و contract metadata معتبر غیرفعال است.
+- Position sizing پولی در رابط کاربری فعلی غیرفعال است؛ محاسبه‌گر دامنه‌ای فقط در شاخه نامزد M3-M4 وجود دارد و به پروفایل کامل و صریحاً تأییدشده، قیمت ورود/حد ضرر معتبر و برابری دقیق ارز نیاز دارد. هیچ تبدیل ارز یا دریافت داده از بروکر انجام نمی‌شود.
 - Permissionها با rationale، اقدام صریح و امکان revoke مدیریت می‌شوند.
 
 ## تست و شواهد

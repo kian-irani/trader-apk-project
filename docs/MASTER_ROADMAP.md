@@ -1,5 +1,5 @@
 # Master Roadmap — Life & Trading Assistant
-> آخرین بازبینی: 2026-12-14؛ تحویل جاری در PR جاری Room schema v15 و full-app backup codec v12 را هدف گرفته است؛ baseline پیش از آن v14/v11 بود؛ decode نسخه‌های backup از v1 تا v10 پشتیبانی می‌شود. ممیزی مستقیم ZIP، dependency proof بازنشستگی Legacy و قابلیت‌های پایه Planner/Welcome/Settings تکمیل شده‌اند؛ persistence و revision history ویرایش معامله ادغام شده‌اند؛ Compose Slice C به‌علت regression در پیدا نشدن tagهای Dialog/Host در Robolectric مسدود و ادغام‌نشده است؛ پذیرش UI و Device QA همچنان باز است.
+> آخرین بازبینی: 2026-12-14؛ main ادغام‌شده همچنان روی baseline پیشین v14/v11 است؛ شاخه نامزد M3-M4 به Room schema v15 و full-app backup codec v12 ارتقا یافته است و decode بکاپ‌های v1 تا v11 را نگه می‌دارد. مدل/اعتبارسنج پروفایل، محاسبه‌گر آفلاین، migration/repository و backup در شاخه نامزد حاضرند؛ UI پروفایل/انتخاب معامله و تأیید exact-head هنوز باز است. ممیزی مستقیم ZIP، dependency proof بازنشستگی Legacy و قابلیت‌های پایه Planner/Welcome/Settings تکمیل شده‌اند؛ persistence و revision history ویرایش معامله ادغام شده‌اند؛ Compose Slice C به‌علت regression در پیدا نشدن tagهای Dialog/Host در Robolectric مسدود و ادغام‌نشده است؛ پذیرش UI و Device QA همچنان باز است.
 > وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
 
 ## Direct ZIP audit — confirmed findings (2026-12-10)
@@ -15,7 +15,7 @@
 
 | فاز | وضعیت | موارد باقی‌مانده برای خروج |
 |---|---|---|
-| A — Foundation | Integrated | Toolchain pin ثابت؛ Room schema v15 و backup codec v12؛ latest main Fast Gate روی SHA دقیق موفق؛ تغییر Major فقط با ماتریس سازگاری |
+| A — Foundation | Integrated | Toolchain pin ثابت؛ baseline ادغام‌شده main روی Room v14 و backup v11 است؛ migration افزایشی M3-M4 برای نسخه‌های v15/v12 فقط در شاخه نامزد است؛ latest main Fast Gate روی head دقیق موفق؛ تغییر Major فقط با ماتریس سازگاری |
 | B — Onboarding/Settings/Permissions | Integrated | permission denied/revoked، resume/skip، timezone و permission lifecycle روی دستگاه؛ grant/revoke واقعی همچنان Device QA است |
 | C — Life Core | Integrated | Today end-to-end، reminders، timezone/DST، restart و Health Connect واقعی؛ Device QA و UX acceptance باز است |
 | D — Trading Journal/Risk | Core + revision persistence integrated; acceptance open | ویرایش معامله بسته با revision/history و manual mark در لایه داده ادغام شده؛ Compose Slice C به‌علت regression tagهای Dialog/Host در Robolectric مسدود و ادغام‌نشده است؛ metadata و sizing در M3-M4 و UX/accessibility بازند |
@@ -65,7 +65,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 - Room و DataStore
 - Coroutines/Flow و معماری Presentation/Domain/Data
 - JDK 17، Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin 2.3.0 و Android SDK 36 طبق وضعیت Toolchain فعلی ثبت‌شده در CI/ADR.
-- تاریخچه migrationهای اولیه در Git/CHANGELOG نگهداری می‌شود؛ baseline پس از migration این گروه Room schema v15 و full-app backup codec v12 است. KSP snapshotها تولیدی‌اند و دستی ویرایش نمی‌شوند؛ codec فعلی decode سازگار v1 تا v10 را پوشش می‌دهد.
+- تاریخچه migrationها در Git/CHANGELOG نگهداری می‌شود؛ نامزد M3-M4 شامل migration افزایشی 14→15 و full-app backup codec v12 است. KSP snapshotها تولیدی‌اند و دستی ویرایش نمی‌شوند؛ codec نامزد decode سازگار v1 تا v11 را پوشش می‌دهد؛ تا merge، baseline main همان نسخه پیشین است.
 
 نسخه Toolchain تنها پس از بررسی سازگاری Kotlin/Compose/AGP/Gradle/JDK و CI تغییر می‌کند. PRهای Major Dependabot به‌صورت گروهی Merge نمی‌شوند.
 
@@ -81,7 +81,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 - بازیابی پس از توقف فرایند باید قبل از در دسترس قرارگرفتن UI تکمیل شود.
 - MT5: مجوز Notification Access اندروید + رضایت مستقل داخل برنامه؛ هر کدام لغو شد Capture متوقف شود.
 - از نگهداری متن خام اعلان و داده حساس غیرضروری خودداری شود؛ رویدادهای مبهم وارد صف بررسی شوند.
-- Position sizing پولی تا زمان وجود موجودی و Contract metadata معتبر غیرفعال است.
+- Position sizing پولی در UI فعلی غیرفعال است؛ محاسبه‌گر دامنه‌ای نامزد M3-M4 فقط با پروفایل کامل و صریحاً تأییدشده، stop معتبر و ارز یکسان قابل محاسبه است؛ فرم/تأیید پروفایل و انتخاب آن برای معامله هنوز باز است و هیچ مقدار بروکر/FX حدس زده نمی‌شود.
 
 ## 4. نقشه ماژول‌های محصول
 
@@ -122,7 +122,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 **شناسه:** NATIVE-09 و UX-05 
 **وضعیت:** ژورنال، risk metrics و TRADE-EDIT B2 persistence ادغام شده‌اند؛ Slice C رابط Compose به‌علت regression تست Dialog/Host در Robolectric Blocked و ادغام‌نشده است؛ پذیرش UX/device باز است 
 خروجی: ژورنال دستی، CRUD، checklist، R metrics، حساب/ارز صریح، ویرایش معامله بسته با revision و history، و ثبت دستی قیمت مشاهده‌شده برای floating R آفلاین. 
-خروج: validation مالی و جداسازی ارز/حساب، فیلتر/جزئیات/نمودار/Empty state، UX responsive، localization، semantics و accessibility؛ metadata و position sizing پس از تکمیل M3-M4.
+خروج: validation مالی و جداسازی ارز/حساب، فیلتر/جزئیات/نمودار/Empty state، UX responsive، localization، semantics و accessibility؛ M3-M4 در شاخه نامزد شامل domain، Room و backup است و فرم‌های پروفایل، انتخاب معامله و exact-head acceptance باقی‌اند.
 
 ### PHASE E — MT5 Read-only Integration
 **شناسه:** NATIVE-10 
@@ -315,7 +315,7 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 ### M — Risk rules و Prop-firm tracker
 - **M1 Rules:** daily/weekly loss، max trades/day و cooldown با DataStore، editor و هشدارهای Trading/Today پیاده‌اند؛ فقط داده‌های ثبت‌شده/ارز معتبر ارزیابی می‌شوند و هشدارها ذخیره یا سفارش را مسدود نمی‌کنند.
 - **M2 Profiles:** پروفایل دستی با موجودی اولیه و currency واردشده محاسبه افت را فقط از P/L ثبت‌شده انجام می‌دهد؛ missing/mixed results ناشناخته می‌مانند، بدون account connection یا سفارش.
-- **M3 Position sizing:** فقط پس از account + instrument metadata معتبر؛ در غیر این صورت disabled؛ تست با داده مصنوعی.
+- **M3 Position sizing:** مدل‌ها و validator حساب/نماد، محاسبه‌گر آفلاین با Balance/Equity و ریسک کاربر، تطابق دقیق ارز، tick size/value و floor-to-step، Room 14→15 و backup v12 در شاخه نامزد افزوده شده‌اند؛ فرم ایجاد/تأیید/بایگانی پروفایل، انتخاب آن برای معامله، integration tests و exact-head Android gate باقی‌اند. تا تکمیل UI، قابلیت sizing برای کاربر فعال نیست.
 - **M4 Multi-account:** نماها و گزارش‌های محلی با جداسازی حساب/ارز.
 
 ### N — Life-trading insights

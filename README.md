@@ -94,9 +94,9 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | NATIVE-14 | Native parity and legacy retirement | Legacy source, asset mirror and all 10 regression suites are archived outside APK; physical-device smoke remains |
 | NATIVE-15 | Native Release Candidate and Preview | Blocked until all quality and device gates pass |
 | TRADE-EDIT | Closed-trade editing, append-only revisions and offline manual floating R | Slice A/B1 and B2 transactional repository/manual-mark persistence are integrated; Slice C Compose editor/history is blocked by unresolved Robolectric dialog-host assertions and is not merged |
-| M3-M4 | User-entered account/instrument metadata and offline position sizing | Partial; explicit profile models, Room v15 migration, backup v12 and offline risk sizing are in the current delivery PR; Heavy/device acceptance remains |
+| M3-M4 | User-entered account/instrument metadata and offline position sizing | Partial; the draft adds validated profile models, Room 14→15 storage, backup v12 and a fail-closed offline calculator; profile management/confirmation UI, user-driven trade selection and exact-head build/test acceptance remain open |
 
-**Important trading boundary:** position sizing remains unavailable until user-created account and instrument profiles are complete and explicitly confirmed. No broker balance, contract value, price, FX conversion or lot size is inferred. MT5 is read-only; the app must never request broker passwords or place, modify or close orders.
+**Important trading boundary:** monetary position sizing is not available in the current user-facing UI. The draft contains validated user-entered profile models and an advisory-only offline calculator, but profile management/confirmation and trade-selection UI plus exact-head build/test acceptance remain unfinished. No broker balance, contract value, price, FX conversion or lot size is inferred. MT5 is read-only; the app must never request broker passwords or place, modify or close orders.
 
 ## Product principles
 

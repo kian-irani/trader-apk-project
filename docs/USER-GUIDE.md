@@ -22,7 +22,7 @@ Workout plans, sessions and exercise sets are stored locally. Hydration, optiona
 Personal tasks, calendar events and finance transactions are available in the Native personal area. Currency and amount values are user-provided; the app is not a banking integration.
 
 ## Trading journal
-Trades are manually entered and can be edited/deleted. The trading checklist and R-multiple metrics support post-trade review. Monetary position sizing is intentionally unavailable until valid account balance and instrument contract metadata are explicitly configured and validated.
+Trades are manually entered and can be edited/deleted. The trading checklist and R-multiple metrics support post-trade review. Monetary position sizing is not available in the current user-facing UI. A draft development branch contains validated user-entered account/instrument profiles and an offline calculator, but profile creation/confirmation and selecting those profiles for a trade are not yet exposed to users.
 
 ## MetaTrader
 MT5 notification capture is optional and requires both Android Notification Access and explicit in-app Auto Journal consent. The Native listener accepts supported MetaTrader 4/5 packages, parses recognized formats into a local Room review inbox and does not persist raw notification text. Review, edit, discard and trade import are user-controlled; import requires confirmation. Real-device grant/revoke/restart and broker-format QA remain open.

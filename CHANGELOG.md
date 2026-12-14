@@ -1,8 +1,8 @@
 ## Unreleased
-- Deliver M3-M4 user-entered account/instrument profile models, Room 14→15 migration, backup codec v12 with v1–v11 compatibility, profile linkage, and a fail-closed offline sizing calculator; full UI/CI acceptance remains tied to the exact PR head.
+- Add M3-M4 user-entered account/instrument profile models, Room 14→15 migration, backup codec v12 with v1–v11 compatibility, nullable data-layer trade-profile IDs and a fail-closed offline calculator. Profile-management/selection UI is not yet available; exact-head build/test acceptance remains pending.
  — Native navigation, localization, motion, accessibility and screenshot provenance
 
-- Reconcile architecture/build guidance, roadmap, feature inventory, bilingual summaries and showcase-validator expectations with the current Room v14 / backup codec v11 Native baseline; record the blocked Trade Edit Compose dialog-host regression without claiming the UI slice merged.
+- Reconcile architecture/build guidance, roadmap, feature inventory, bilingual summaries and showcase-validator expectations with the then-merged main baseline at v14/v11; keep the M3-M4 v15/v12 candidate distinct from main and record the blocked Trade Edit Compose dialog-host regression.
 
 - Audit screenshot provenance, remove legacy WebView PNGs with account-identifying content from current paths, and clarify which Robolectric baselines are active versus stale.
 

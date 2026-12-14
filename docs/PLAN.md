@@ -108,13 +108,19 @@
 - **پذیرش CI:** parser/repository/Room/Undo tests. **پذیرش فیزیکی:** owner-only، گزارش نتیجه و نسخه سیستم ثبت شود.
 
 ## 9. M3-M4 — metadata و چندحسابی محلی
-**وضعیت: In Progress — مدل‌های پروفایل و محاسبه‌گر آفلاین fail-closed آماده‌اند؛ Room، backup، اتصال به معامله و UI باقی است.**
+**وضعیت: In Progress — مدل/اعتبارسنج پروفایل، محاسبه‌گر آفلاین، persistence در Room و backup در شاخه پیش‌نویس پیاده شده‌اند؛ رابط مدیریت پروفایل، انتخاب کاربرپسند برای معامله و پذیرش exact-head باز است.**
 
-- [ ] account/instrument metadata فقط user-entered و nullable؛ provenance و زمان تأیید ثبت شود؛ هیچ broker API/credential.
-- [ ] position sizing تا تکمیل balance/equity، tick/contract size، tick value، lot step/min/max و currency معتبر disabled.
-- [ ] محاسبه فقط با metadata کامل و synthetic fixtures؛ rounding، currency unavailable و invalid contract tests.
-- [ ] چندحسابی/currency isolation در repository، reporting و backup؛ بدون cross-currency conversion.
-- [ ] PR از main جاری بر پایه Room v14 شروع شده و به v15 می‌رود؛ migration افزایشی، KSP snapshot و restore tests الزامی‌اند.
+- [x] مدل Account و Instrument با فیلدهای nullable برای داده نامعلوم، شناسه، زمان ایجاد/ویرایش، زمان تأیید و بایگانی؛ مقادیر ناموجود صفر یا مقدار حدس‌زده‌شده تلقی نشوند.
+- [x] اعتبارسنجی پروفایل: شناسه/نام/نماد، ISO-4217، اعداد مثبت و finite، حدود درصد ریسک و شروط کامل‌بودن قبل از confirmation.
+- [x] محاسبه‌گر pure offline: انتخاب Balance یا Equity، درصد ریسک صریح، entry/SL معتبر و سازگار با BUY/SELL، تطابق دقیق ارز، tick size/value و floor حجم تا volume step؛ missing/invalid metadata یا خروج از min/max نتیجه را unavailable می‌کند.
+- [x] Room 14→15: جدول‌های پروفایل حساب/نماد، DAO و Repository محلی؛ ستون‌های nullable برای اتصال شناسه پروفایل به رکورد معامله؛ بدون broker API یا credential.
+- [x] Full-app backup codec v12: صدور و بازیابی پروفایل‌ها و شناسه‌های معامله؛ decoder نسخه‌های v1 تا v11 را می‌پذیرد و داده جدید در بکاپ‌های قدیمی خالی باقی می‌ماند.
+- [x] تست‌های دامنه، اعتبارسنجی، migration و سازگاری backup در سورس اضافه شده‌اند؛ این علامت به معنی اجرای موفق آن‌ها روی آخرین SHA نیست.
+- [ ] اجرای کامل Android Debug + Room schema روی exact head پس از اصلاح docs/showcase consistency؛ در اجرای قبلی، gate پیش از setup Java/Android/Gradle متوقف شد و compilation/unit/schema tests اجرا نشدند.
+- [ ] رابط Compose برای ایجاد/ویرایش/بایگانی/تأیید حساب و نماد با validation، پیام خطا و منابع جفت‌شده fa/en؛ تا تکمیل این بخش sizing در UI در دسترس نباشد.
+- [ ] انتخاب و اتصال صریح account/instrument profile به معامله؛ نمایش وضعیت تأیید/بایگانی و جلوگیری از استفاده پروفایل نامعتبر یا archived.
+- [ ] تست integration برای CRUD/confirmation/archive، انتخاب پروفایل در معامله، migration/restore، رکوردهای قدیمی و جداسازی حساب/ارز؛ هیچ P/L یا sizing بین ارزهای مختلف جمع یا تبدیل نشود.
+- **پذیرش:** محاسبه فقط با metadata کامل و تأییدشده، stop معتبر، ارز دقیقاً یکسان و حجم در min/max انجام شود؛ balance، price، contract، FX یا lot size از بروکر/شبکه دریافت یا حدس زده نشود.
 
 ## 10. N1-N3 — تحلیل توصیفی و مرور هفتگی آفلاین
 **وضعیت: Ready.**

@@ -20,6 +20,8 @@ The currently documented baseline is:
 - Room schema v15 (generated snapshot; never edit by hand)
 - Full-app backup codec v12 (backward decode coverage for v1–v11)
 
+These are the M3-M4 candidate-branch versions, not yet the merged main baseline. The previous candidate CI attempt failed in the repository-showcase check because the merge-base validator still required the prior README version strings. The validator expectations have since been aligned to the candidate versions. The updated exact-head gate must complete before compilation, unit tests, or Room snapshot validation can be reported as passed.
+
 Always confirm actual versions from the committed Gradle files and ADR before changing this table. Do not copy versions from old Dependabot PRs. Major Gradle, AGP or Kotlin changes must be validated as a coordinated compatibility matrix.
 
 ## 3. Local prerequisites

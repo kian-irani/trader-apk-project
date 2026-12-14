@@ -39,7 +39,7 @@ Parser فقط قالب شناخته‌شده و محدود اعلان MetaTrader
 - رویداد `DEAL` با حجم کمتر/بیشتر از حجم باز تا زمان پشتیبانی کامل از Partial Close در صف Pending باقی می‌ماند؛ کل معامله به‌اشتباه بسته نمی‌شود.
 - اگر ارز سود اعلان با ارز رکورد ناسازگار باشد، P/L ناسازگار وارد نمی‌شود و هشدار در یادداشت ژورنال ثبت می‌شود.
 - PR #209 محدودیت نوع/حجم Close را با تست‌های Room/Robolectric برای ORDER و Partial Close پوشش می‌دهد؛ PR #212 ORDER را از مسیر open import رد می‌کند؛ PR #214 فیلد حساب، migration 6→7، رد Close بین حساب‌ها، مسیر same-account و حفظ آن در backup را تست می‌کند؛ PR #216 با تست Compose مثبت DEAL/منفی ORDER ثابت می‌کند که UI برای ORDER گزینه واردسازی ژورنال ندارد.
-- Full App Backup/Restore فیلد `mt5AccountTicket` را صادر و بازیابی می‌کند؛ رکوردهای قدیمی و بکاپ‌هایی که این فیلد را ندارند با مقدار null باقی می‌مانند. Room schema اکنون v7 است.
+- Full App Backup/Restore فیلد `mt5AccountTicket` را صادر و بازیابی می‌کند؛ رکوردهای قدیمی و بکاپ‌هایی که این فیلد را ندارند با مقدار null باقی می‌مانند. نسخه ۷ Room مربوط به همان مرحله تاریخی افزودن account binding بود؛ نسخه جاری و migrationهای بعدی در [ARCHITECTURE.md](ARCHITECTURE.md) و [FEATURES.md](FEATURES.md) ثبت می‌شوند.
 - این پیاده‌سازی auto-matching بر پایه ticket را انجام نمی‌دهد و partial-close accounting هم هنوز وجود ندارد؛ رویداد اعلان به‌تنهایی اثبات تکمیل معامله نیست.
 
 ## توسعه مصوب بعدی — Parser، تطبیق و چرخه SL/TP

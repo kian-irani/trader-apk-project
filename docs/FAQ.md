@@ -22,7 +22,7 @@ No. No cloud account or synchronization service is part of the current Native MV
 
 ## Does it calculate position size?
 
-Monetary position sizing is disabled until valid account balance and instrument contract metadata are explicitly available.
+Not in the current user-facing UI. A draft branch contains validated user-entered profiles and an offline calculator, but account/instrument profile creation, explicit confirmation and trade selection UI are still unfinished. The calculator does not read broker data or convert currencies.
 
 ## Is the app financial advice?
 
