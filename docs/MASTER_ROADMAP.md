@@ -1,5 +1,5 @@
 # Master Roadmap — Life & Trading Assistant
-> آخرین بازبینی: 2026-12-12؛ ممیزی مستقیم ZIP و dependency proof بازنشستگی Legacy تکمیل شده‌اند. Planner خودکار و Welcome/Settings در Native پیاده شده‌اند؛ fixtureهای migration 7→8 و 8→9 تأیید شده‌اند؛ decode پشتیبان قدیمی هنوز باز است و پذیرش UI/QA هنوز باز است.
+> آخرین بازبینی: 2026-12-14؛ baseline جاری main برابر Room schema v14 و full-app backup codec v11 است؛ decode نسخه‌های backup از v1 تا v10 پشتیبانی می‌شود. ممیزی مستقیم ZIP، dependency proof بازنشستگی Legacy و قابلیت‌های پایه Planner/Welcome/Settings تکمیل شده‌اند؛ persistence و revision history ویرایش معامله ادغام شده و رابط Compose آن در حال تکمیل است؛ پذیرش UI و Device QA همچنان باز است.
 > وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
 
 ## Direct ZIP audit — confirmed findings (2026-12-10)
@@ -11,20 +11,20 @@
 - Alarms نسخه قدیمی Tehran/Saturday based است و exact/inexact fallback، skip دیرکرد ۱۵ دقیقه و receiver reboot/update دارد؛ Native باید lifecycle را با تست مستقل بازتولید کند.
 - تمام جزئیات اجرایی باز، از جمله سه علت مستقل persistence و موارد UI/UX، فقط در docs/PLAN.md ثبت می‌شوند؛ این Roadmap معیارهای مرحله‌ای و زمینه محصول را نگه می‌دارد.
 
-## Phase acceptance audit — 2026-12-10
+## Phase acceptance audit — 2026-12-14
 
 | فاز | وضعیت | موارد باقی‌مانده برای خروج |
 |---|---|---|
-| A — Foundation | Implementation complete | کنترل پیوسته Toolchain/CI و schema؛ بدون تغییر Major بدون ماتریس سازگاری |
+| A — Foundation | Integrated | Toolchain pin ثابت؛ Room schema v14 و backup codec v11؛ latest main Fast Gate روی SHA دقیق موفق؛ تغییر Major فقط با ماتریس سازگاری |
 | B — Onboarding/Settings/Permissions | Integrated | permission denied/revoked، resume/skip، timezone و permission lifecycle روی دستگاه؛ grant/revoke واقعی همچنان Device QA است |
 | C — Life Core | Integrated | Today end-to-end، reminders، timezone/DST، restart و Health Connect واقعی؛ Device QA و UX acceptance باز است |
-| D — Trading Journal/Risk | Core integrated; acceptance open | گزارش‌ها، حساب/ارز، edge cases مالی، filters، detail screens و UX نهایی بازند |
+| D — Trading Journal/Risk | Core + revision persistence integrated; acceptance open | ویرایش معامله بسته با revision/history و manual mark در لایه داده ادغام شده؛ رابط Compose در حال تکمیل؛ metadata و sizing حساب/نماد در M3-M4 و UX/accessibility باز است |
 | E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، notification variants و عدم افشای raw payload؛ ambiguity، breakeven، ordering و hedged selection تست‌های خودکار دارند |
 | F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device هنوز باید بررسی شوند |
 | G — Reports | K3 implemented; exact-head Fast Gate passed; Heavy QA open | stop-based R drawdown, loss streak, symbol/weekday, low-sample warning, currency/account isolation and DST-safe local-calendar boundaries |
-| H — Security/Accessibility/Performance | Partial | full-screen semantic tokens/localization، RTL/LTR، TalkBack، focus/touch targets، font scale و profiling؛ Heavy matrix و physical QA بازند |
+| H — Security/Accessibility/Performance | Partial | reduced-motion policy و semantics اجزای مشترک ادغام شده‌اند؛ localization صفحه‌ای، RTL/LTR، TalkBack، focus/touch targets، font scale، Heavy matrix و physical QA بازند |
 | I — Native/Legacy retirement | Legacy archive and regression harness integrated; device QA open | clean install/upgrade/restart، backup، reminders و MT5 باید روی دستگاه واقعی بررسی شوند |
-| J — Release Candidate | Blocked by A–I acceptance | device evidence, all exact-head/main gates, artifact provenance and explicit release approval; current v0.7.0-preview.2 remains Wellness-only unsigned Debug |
+| J — Release Candidate | Blocked by A–I acceptance | device evidence، تمام exact-head/main gateها، artifact provenance، نسخه/برچسب دقیق و تأیید صریح انتشار هنوز لازم‌اند؛ هیچ Preview/RC بدون بررسی همان SHA پذیرفته نمی‌شود |
 
 Automated CI and source audits are not substitutes for physical-device acceptance. No phase is marked fully accepted when its remaining device gates have no evidence.
 
@@ -65,7 +65,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 - Room و DataStore
 - Coroutines/Flow و معماری Presentation/Domain/Data
 - JDK 17، Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin 2.3.0 و Android SDK 36 طبق وضعیت Toolchain فعلی ثبت‌شده در CI/ADR.
-- یادداشت تاریخی نسخه‌های اولیه: migrationهای 5→6 و 6→7 در PRهای قدیمی اضافه شدند؛ نسخه جاری Room v10 و full-app backup codec v7 است.
+- تاریخچه migrationهای اولیه در Git/CHANGELOG نگهداری می‌شود؛ baseline جاری Room schema v14 و full-app backup codec v11 است. KSP snapshotها تولیدی‌اند و دستی ویرایش نمی‌شوند؛ codec فعلی decode سازگار v1 تا v10 را پوشش می‌دهد.
 
 نسخه Toolchain تنها پس از بررسی سازگاری Kotlin/Compose/AGP/Gradle/JDK و CI تغییر می‌کند. PRهای Major Dependabot به‌صورت گروهی Merge نمی‌شوند.
 
@@ -120,9 +120,9 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 
 ### PHASE D — Trading Journal & Risk
 **شناسه:** NATIVE-09 و UX-05 
-**وضعیت:** پیاده‌سازی پایه ادغام‌شده؛ تکمیل تجربه و پذیرش باز 
-خروجی: ژورنال دستی، CRUD، checklist، R metrics، حساب و ارز صریح و گزارش‌های جداگانه. 
-خروج: validation مالی، جلوگیری از جمع‌زدن ارز نامشخص، فیلتر/جزئیات/نمودار/Empty state و دسترس‌پذیری.
+**وضعیت:** ژورنال، risk metrics و TRADE-EDIT B2 persistence ادغام شده‌اند؛ Slice C رابط Compose در حال تکمیل و پذیرش UX/device باز است 
+خروجی: ژورنال دستی، CRUD، checklist، R metrics، حساب/ارز صریح، ویرایش معامله بسته با revision و history، و ثبت دستی قیمت مشاهده‌شده برای floating R آفلاین. 
+خروج: validation مالی و جداسازی ارز/حساب، فیلتر/جزئیات/نمودار/Empty state، UX responsive، localization، semantics و accessibility؛ metadata و position sizing پس از تکمیل M3-M4.
 
 ### PHASE E — MT5 Read-only Integration
 **شناسه:** NATIVE-10 
@@ -334,7 +334,7 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - **O7 Contextual reminders:** opt-in، rule-based، rate-limited، deduplicated و سازگار با quiet hours.
 
 ### ترتیب اجرای این فازها
-Step A: WORKFLOW-02، dependency proof گروه REPO-01، DOC-03/K1، O3 و K3 تکمیل شده‌اند؛ BRANCH-01 automation فعال است و حذف refs همچنان مالک‌محور است. Step B: K4/K6، L1-L2، L3 و L4/L6 تکمیل شده‌اند؛ K5 و Heavy UI همچنان QA مالک‌محورند. Step C: M1/M2 تکمیل شده‌اند؛ M3/M4 سپس N1–N3، O1–O4 و O6–O7 بازند. K2 فقط در release preparation و با دستور مالک. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند؛ PLAN.md فقط گروه‌های اجرایی باز را دارد.
+Step A: WORKFLOW-02، dependency proof گروه REPO-01، DOC-03/K1، O3 و K3 تکمیل شده‌اند؛ BRANCH-01 automation فعال است و حذف refs همچنان مالک‌محور است. Step B: K4/K6، L1-L2، L3 و L4/L6 تکمیل شده‌اند؛ K5 و Heavy UI همچنان QA مالک‌محورند. Step C: M1/M2 تکمیل شده‌اند؛ M3/M4 و N1–N3 آماده اجرا هستند؛ O1 در حال تکمیل، O4 مسدود به‌علت نبود API سازگار در toolchain pinned و O2/O6/O7 آماده اجرا هستند. K2 فقط در release preparation و با دستور مالک. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند؛ PLAN.md فقط گروه‌های اجرایی باز را دارد.
 
 ## 11. نقشه پس از انتشار — Q تا U (Planned؛ اجرا ممنوع تا Gate مالک)
 
