@@ -227,6 +227,8 @@ class RoomTradeRepository(
                 initialStopLoss = trade.initialStopLoss,
                 manualMarkPrice = trade.manualMarkPrice,
                 manualMarkAtEpochMillis = trade.manualMarkAtEpochMillis,
+                accountProfileId = trade.accountProfileId,
+                instrumentProfileId = trade.instrumentProfileId,
             ),
         )
     }
@@ -409,6 +411,8 @@ private fun TradeRecordEntity.toTradeRecord() = TradeRecord(
     initialStopLoss = initialStopLoss,
     manualMarkPrice = manualMarkPrice,
     manualMarkAtEpochMillis = manualMarkAtEpochMillis,
+    accountProfileId = accountProfileId,
+    instrumentProfileId = instrumentProfileId,
 )
 
 class RoomTradeSetupRepository(

@@ -214,6 +214,9 @@ data class TradeRecord(
     /** Optional user-typed price for offline floating R of an open position. Never fetched or invented. */
     val manualMarkPrice: Double? = null,
     val manualMarkAtEpochMillis: Long? = null,
+    /** Local account/instrument profile links; null means the legacy/manual trade is unlinked. */
+    val accountProfileId: String? = null,
+    val instrumentProfileId: String? = null,
 ) {
     init {
         require(id.isNotBlank() && symbol.matches(Regex("[A-Z0-9._-]{1,16}")))

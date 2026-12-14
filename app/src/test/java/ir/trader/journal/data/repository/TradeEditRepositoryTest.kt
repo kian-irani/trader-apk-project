@@ -308,6 +308,8 @@ class TradeEditRepositoryTest {
         accountAlias = "Primary",
         profitCurrencyCode = "USD",
         mt5AccountTicket = "123456",
+        accountProfileId = "account-profile-1",
+        instrumentProfileId = "instrument-profile-1",
         initialStopLoss = 1_990.0,
     )
 
@@ -335,6 +337,8 @@ class TradeEditRepositoryTest {
         accountAlias = accountAlias,
         profitCurrencyCode = profitCurrencyCode,
         mt5AccountTicket = mt5AccountTicket,
+        accountProfileId = accountProfileId,
+        instrumentProfileId = instrumentProfileId,
     )
 
     private fun newDatabase() = Room.inMemoryDatabaseBuilder(

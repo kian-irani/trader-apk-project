@@ -350,6 +350,8 @@ class Mt5NotificationImportRepository(
         initialStopLoss = initialStopLoss,
         manualMarkPrice = manualMarkPrice,
         manualMarkAtEpochMillis = manualMarkAtEpochMillis,
+        accountProfileId = accountProfileId,
+        instrumentProfileId = instrumentProfileId,
         emotionBefore = emotionBefore,
         emotionAfter = emotionAfter,
         planAdherence = planAdherence,

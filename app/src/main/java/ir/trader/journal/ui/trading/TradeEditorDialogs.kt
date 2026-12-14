@@ -247,6 +247,8 @@ internal fun TradeEditorDialog(
                         profitLoss = result, notes = encodedNotes,
                         accountAlias = normalizedAlias, profitCurrencyCode = normalizedCurrency,
                         mt5AccountTicket = initial?.mt5AccountTicket,
+                        accountProfileId = initial?.accountProfileId,
+                        instrumentProfileId = initial?.instrumentProfileId,
                         setupId = selectedSetupId,
                         setupRuleTitles = selectedSetup?.rules?.associate { it.id to it.title }.orEmpty(),
                         setupChecklist = setupChecklist,
