@@ -1,5 +1,7 @@
 ## Unreleased — Native navigation, localization, motion, accessibility and screenshot provenance
 
+- Record the current repository rescue inventory and prevent main-push Fast Gate / Legacy runs from being cancelled by later pushes; align the workflow policy validator with the concurrency rule.
+
 - Reconcile architecture/build guidance, roadmap, feature inventory, bilingual summaries and showcase-validator expectations with the current Room v14 / backup codec v11 Native baseline; record the blocked Trade Edit Compose dialog-host regression without claiming the UI slice merged.
 
 - Audit screenshot provenance, remove legacy WebView PNGs with account-identifying content from current paths, and clarify which Robolectric baselines are active versus stale.

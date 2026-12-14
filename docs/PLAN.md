@@ -1,8 +1,25 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-> این سند صف اجرایی واحد است؛ گروه‌های ادغام‌شده از صف خارج می‌شوند و سابقه در Git/CHANGELOG می‌ماند.
+> این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
-> ترتیب گروه‌ها اولویت اجراست؛ هر تغییر رفتاری در PR مستقل، تست‌دار و با گیت exact-head انجام می‌شود.
+> ترتیب گروه‌ها اولویت اجراست؛ هر تسک با commit کوچک روی main، تست و گیت exact-head تحویل می‌شود.
+
+## 0. REPOSITORY-RESCUE — بازگردانی نظم مخزن و تعیین تکلیف کارهای موجود
+**وضعیت: In Progress — موجودی و اصلاح هم‌زمانی تکمیل شده؛ هم‌ترازی اسناد، ممیزی refs و Slice C باقی است.**
+
+- [x] RESCUE-0: وضعیت main و CI، تمام درخواست‌های باز، تغییر فایل‌های درخواست باز، ۶۶ شاخه غیر از main با ahead/behind و تاریخ آخرین commit، و تمام تگ‌های archive/ در `docs/reports/RESCUE-INVENTORY.md` ثبت شد.
+- [x] RESCUE-1: لغو اجرای قبلی فقط برای رویداد pull_request در Fast Gate و Legacy archive validation فعال است؛ workflow دستی Screenshot تغییر نکرد؛ policy validator و مسیر اجرای آن روی push نیز هماهنگ شد.
+- [ ] RESCUE-2.1: بازنویسی `AGENTS.md` (کمتر از ۸۰ خط) و `docs/governance/OPERATING_MANUAL.md` طبق مدل main-only و چرخه Part A/B؛ حفظ Hard Rules، D1–D12، Fast Gate، قوانین Room/Backup/MT5، UX و owner-only.
+- [ ] RESCUE-2.2: اصلاح `CONTRIBUTING.md`، `docs/CONTRIBUTING.md`، `docs/README.md`، `docs/STRUCTURE.md`، `docs/REPO-SETTINGS.md` و `docs/DECISIONS.md`؛ افزودن D13 و حذف راهنمای قدیمی شاخه/PR.
+- [ ] RESCUE-2.3: اصلاح READMEهای دوزبانه، `docs/BUILD_AND_TEST.md` و `docs/REPOSITORY_PROFILE.md`؛ جست‌وجوی مجدد اسناد زنده برای دستورالعمل متناقض؛ اجرای docs-sync و link checks.
+- [ ] RESCUE-3: تعیین تکلیف تغییر باز موجود از قدیمی‌ترین مورد؛ Dependabot دست‌نخورده می‌ماند؛ هیچ تغییر Room/Backup قدیمی بدون بازاستخراج از baseline فعلی پذیرفته نمی‌شود.
+- [ ] RESCUE-4.1: مقایسه تک‌تک شاخه‌ها با main؛ طبقه‌بندی A (ادغام‌شده/contained)، B (کار منحصربه‌فرد؛ port یا owner decides) و C (Dependabot)؛ هیچ ref دستی حذف نشود.
+- [ ] RESCUE-4.2: به‌روزرسانی header و فهرست `branch-cleanup-candidates.txt` فقط برای شاخه‌های تأییدشده؛ بررسی لاگ cleanup خودکار پس از push و ثبت شمارش حذف/باقی‌مانده در گزارش موجودی.
+- [ ] RESCUE-5.1: استخراج محتوای stateless برای دیالوگ‌های تاریخچه و ثبت قیمت دستی؛ state و callback از میزبان تزریق شوند.
+- [ ] RESCUE-5.2: Compose tests هر محتوای Dialog با `composeTestRule.setContent` مستقل از TradingScreen؛ هر سه شناسه history/price/clear بررسی شوند.
+- [ ] RESCUE-5.3: unit tests منطق state/host و فهرست callbackها؛ هیچ assertion از Fast Gate ضعیف یا حذف نشود.
+- [ ] RESCUE-5.4: اتصال Dialogهای آزموده‌شده به TradingScreen؛ سپس Fast Gate روی exact main commit.
+- [ ] RESCUE-6: پس از rescue، ادامه ترتیب PLAN: M3-M4 با Room v14/backup v11، سپس UI-I18N، UI-MOTION، UI-A11Y، MT5 بدون QA فیزیکی و O4 با APIهای Material3 موجود؛ toolchain ارتقا نکند.
 
 ## 1. UI-I18N — انتقال کامل متن UI به Android resources
 **وضعیت: In Progress — Navigation، Wellness و Life ادغام شده‌اند؛ سایر صفحه‌ها باز هستند.**
@@ -108,13 +125,13 @@
 - **پذیرش CI:** parser/repository/Room/Undo tests. **پذیرش فیزیکی:** owner-only، گزارش نتیجه و نسخه سیستم ثبت شود.
 
 ## 9. M3-M4 — metadata و چندحسابی محلی
-**وضعیت: Ready؛ PR قدیمی بر پایهٔ schema قبلی است و نباید مستقیم merge شود.**
+**وضعیت: Ready؛ پیاده‌سازی باید از baseline فعلی Room v14 / backup codec v11 بازاستخراج شود؛ تغییر قبلی با snapshot ناسازگار مستقیم منتقل نمی‌شود.**
 
 - [ ] account/instrument metadata فقط user-entered و nullable؛ provenance و زمان تأیید ثبت شود؛ هیچ broker API/credential.
 - [ ] position sizing تا تکمیل balance/equity، tick/contract size، tick value، lot step/min/max و currency معتبر disabled.
 - [ ] محاسبه فقط با metadata کامل و synthetic fixtures؛ rounding، currency unavailable و invalid contract tests.
 - [ ] چندحسابی/currency isolation در repository، reporting و backup؛ بدون cross-currency conversion.
-- [ ] PR تازه از main جاری و Room v14 ساخته شود؛ schema migration فقط با افزایش version، KSP snapshot و restore tests.
+- [ ] تغییرات پذیرفته‌شده روی main جاری از نو و به‌صورت sliceهای مستقل پیاده شوند؛ برای تغییر Room، migration از v14، snapshot تولیدشده، data-preservation و restore tests الزامی است.
 
 ## 10. N1-N3 — تحلیل توصیفی و مرور هفتگی آفلاین
 **وضعیت: Ready.**

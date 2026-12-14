@@ -119,7 +119,7 @@
 | ذخیره‌سازی | Room schema v14 · DataStore · Repository · full-app backup codec v11 |
 | پلتفرم | APIهای Native اندروید؛ اعلان محلی و Health Connect اختیاری |
 | ساخت | JDK 17 · Gradle Wrapper 8.14.8 · Android SDK 36 |
-| کنترل کیفیت | Fast Gate در PR: تست‌های Room/داده/منطق و ساخت Debug؛ Heavy validation: رابط Compose، lint، Roborazzi، CodeQL و رگرسیون Legacy |
+| کنترل کیفیت | Fast Gate روی push به main: تست‌های Room/داده/منطق و ساخت Debug؛ Heavy validation: رابط Compose، lint، Roborazzi، CodeQL و رگرسیون Legacy |
 
 اصل پروژه آفلاین و محلی‌بودن داده‌هاست. افزودن دسترسی شبکه، همگام‌سازی ابری، جمع‌آوری آمار یا ارسال داده به سرویس ثالث نیازمند تصمیم محصول و بررسی حریم خصوصی است.
 

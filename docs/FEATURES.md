@@ -90,7 +90,7 @@
 
 | فاز | وضعیت | قابلیت‌ها / محدودیت |
 |---|---|---|
-| WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Partial | WORKFLOW-02 و archive گزارش‌های REPO-01 ادغام شده‌اند؛ cleanup policy/tests پیاده‌سازی شده و حذف قدیمی refها Needs-User است؛ DOC-03 docs-sync drift closure هنوز باز است |
+| WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Partial | موجودی rescue ثبت و سیاست لغو CI main اصلاح شد؛ cleanup خودکار روی ۶۶ شاخه هیچ refی حذف نکرد؛ هم‌ترازی governance، ممیزی کاندیدها و docs-sync closure باقی است |
 | K — Quality closure | Partial | schema/docs-sync، گزارش‌های دقیق و backup resilience پیاده شده‌اند؛ K6 تقویم Jalali و ارقام فارسی در Native ادغام شده؛ K2 فقط Heavy release suite و K5 مالک‌محور است |
 | L — Professional journal | Partial | L1/L2 داده‌ها در Room schema جاری v14 / full-app backup codec v11 حفظ می‌شوند؛ L3 statistics v2 و L4/L6 saved filters، جست‌وجوی فارسی محلی، فیلتر ترکیبی و CSV/Markdown با SAF ادغام شده‌اند؛ soft-delete checklist حفظ می‌شود؛ screenshot evidence هنوز open است |
 | M — Risk / Prop-firm | Partial | M1/M2 قوانین محلیِ user-defined و پروفایل دستیِ مبتنی بر موجودی اولیه در main هستند؛ sizing تا metadata کامل و چندحسابی محلی باز است |

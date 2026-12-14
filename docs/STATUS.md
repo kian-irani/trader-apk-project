@@ -1,35 +1,38 @@
 # وضعیت جاری پروژه
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main baseline: Room schema v14 · full-app backup codec v11.
-CI: Main Android Debug + Room schema is green on the verified main head. Trade Edit Compose Fast Gate is red; the failing dialog-host regression is recorded below.
+CI: Android Debug + Room schema is green on the current main head; Workflow lint and Legacy regression passed after concurrency-policy alignment.
 ## Milestone states
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
-| TRADE-EDIT A/B1 | Implemented | Room v14 / backup v11; migration, revision history and backward-restore tests are integrated. |
-| TRADE-EDIT B2/C | Blocked | B2 persistence is integrated; Fast Gate cannot find `trade_edit_history_1`, `trade_manual_mark_price` or `trade_manual_mark_clear` after action taps; isolated Dialog/Host test strategy required. |
-| NATIVE-10 / MT5 | Partial | Structured parser/inbox, exact account+ticket matching, audit and conflict-safe Undo; physical notification lifecycle remains. |
-| UI-I18N | Partial | Navigation, Wellness, Life, Today and Trading resources migrated; remaining screens and full-tree guard remain. |
-| O4 | Blocked | Material Navigation Suite is absent from pinned dependencies; adaptive implementation must preserve the current AGP/SDK baseline. |
-| UI-MOTION | Partial | Local/system reduced-motion preference and runtime observer are integrated; full screen-transition audit and Heavy suite remain. |
-| UI-A11Y | Partial | Shared switch/error/empty semantics regressions are integrated; page-level audit and physical TalkBack remain. |
-| UI-REFACTOR | Implemented | Wellness, Life and AppNavigation are split into feature-focused files with route regression coverage. |
-| UI-TODAY-TRADING | Partial | Core dashboards and journal are integrated; responsive, TalkBack and font-scale audit remain. |
-| UI-SCREENSHOTS | Partial | Mockup provenance is documented and legacy WebView captures are removed; Native captures await responsive/accessibility acceptance. |
-| NATIVE-15 / RC | Blocked | Requires product quality closure, Heavy gate, owner device QA, provenance and production-signing inputs. |
+| TRADE-EDIT A/B1 | Implemented | Room v14 / backup v11؛ migration، revision history و backward-restore tests یکپارچه‌اند. |
+| TRADE-EDIT B2/C | Partial | B2 persistence یکپارچه است؛ Slice C در کد ادغام‌نشده با selectors نامرئی پس از action tap در Robolectric شکست می‌خورد؛ Dialog content مستقل لازم است. |
+| NATIVE-10 / MT5 | Partial | Structured parser/inbox، exact account+ticket، audit و Undo؛ QA چرخه اعلان روی دستگاه باقی است. |
+| UI-I18N | Partial | Navigation، Wellness، Life، Today و Trading منابع جفت‌شده دارند؛ سایر صفحه‌ها و اسکن کامل باقی است. |
+| O4 | Blocked | Navigation Suite با baseline وابستگی سازگار نیست؛ adaptive shell باید با Material3 موجود ساخته شود. |
+| UI-MOTION | Partial | local/system reduced-motion و observer یکپارچه‌اند؛ audit انتقال‌ها و Heavy suite باقی است. |
+| UI-A11Y | Partial | semantics مشترک و regressionهای آن انجام شده؛ audit صفحه‌ای و TalkBack فیزیکی باقی است. |
+| UI-REFACTOR | Implemented | Wellness، Life و AppNavigation به فایل‌های متمرکز تفکیک شده‌اند. |
+| UI-TODAY-TRADING | Partial | dashboard و journal اصلی حاضرند؛ responsive، TalkBack و فونت بزرگ باقی است. |
+| UI-SCREENSHOTS | Partial | provenance mockupها مشخص و PNGهای Legacy حذف شده؛ capture Native پس از پذیرش responsive/accessibility. |
+| NATIVE-15 / RC | Blocked | به تکمیل کیفیت، Heavy gate، QA مالک و signing نیاز دارد. |
 ## Verified main baseline
-- Native runtime uses Kotlin/Compose; WebView, HTML and JavaScript are outside Android feature scope.
-- Bottom navigation uses Material vector icons; migrated screens use paired Persian/English resources and locale-aware RTL/LTR.
-- Trade Edit B2 persistence, Room migration and backup compatibility are integrated; Compose Slice C is unmerged because its Robolectric dialog-host assertions still fail.
-- Only documented Roborazzi renders are current Native visual evidence; they are not emulator or physical-device QA.
+- Runtime با Kotlin/Compose است؛ WebView/HTML/JavaScript جزو Android runtime نیست.
+- Bottom navigation از Material vector icons استفاده می‌کند؛ متن‌های مهاجرت‌یافته منبع دوزبانه دارند.
+- Trade Edit B2 و Room/backup سازگار یکپارچه‌اند؛ Slice C هنوز روی main نیست.
+- screenshotهای Roborazzi شواهد UI خودکارند و QA دستگاه واقعی نیستند.
+- Rescue inventory ثبت شده: ۶۶ شاخه غیر از main و ۱۱۶ تگ archive/؛ پس از cleanup خودکار، هیچ refی حذف نشد.
 ## Open work / blockers
-- UI-I18N: migrate Personal, Reports, Backup, Settings, Planner/Checklist and remaining Dashboard text; remove scanner path limits.
-- O4: build compatible Bar/Rail navigation and hinge-aware layouts without a toolchain upgrade.
-- UI-MOTION/UI-A11Y/UI-TODAY-TRADING: finish full-screen motion, semantics, responsive and large-font coverage.
-- Trade Edit Slice C is Blocked on dialog-host semantics; MT5 lifecycle, M3-M4 metadata/sizing and N1-N3 descriptive review remain open.
+- Rescue Step 2: هم‌ترازسازی دستورالعمل‌ها و اسناد زنده با main-only workflow و ثبت D13.
+- Rescue Step 3–4: تعیین تکلیف تغییر باز و ممیزی شاخه‌های موجود؛ کار منحصربه‌فرد باید جداگانه ارزیابی شود.
+- M3-M4: metadata دستی و nullable و conservative sizing از Room v14 / backup v11 بازاستخراج شود؛ proposal قدیمی از snapshot gate عبور نکرد.
+- UI-I18N، O4، UI-MOTION، UI-A11Y و UI-TODAY-TRADING: پذیرش کامل responsive، semantics و resourceها.
+- Trade Edit Slice C: Dialog content مستقل، سپس تست state/host و wiring؛ تمام assertionها در Fast Gate بمانند.
 ## Needs-User
-- Galaxy A53: MT5 notifications, TalkBack/font scale/RTL, Health Connect, SAF, alarms/Doze/reboot and install/upgrade checks.
-- Production signing credentials, repository security/ruleset settings and store publishing.
+- Galaxy A53: MT5 notification lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
+- Repository rules/security، milestones، production signing، Play Store و GitHub Release edits.
+- حذف دستی refs و Dependabot approvals؛ عامل هیچ refی را دستی حذف نمی‌کند.
 ## Next
-1. Start the first Ready PLAN group: M3-M4 account/instrument metadata and conservative offline sizing.
-2. Continue UI-I18N, motion, accessibility and MT5 work that does not require owner device access.
-3. Reopen Trade Edit Slice C only with an isolated Dialog/Host test strategy; keep all regression tests in Fast Gate.
+1. تکمیل بازنویسی governance و تمام راهنماهای زنده در Rescue Step 2.
+2. تعیین تکلیف کارهای باز و ممیزی دقیق شاخه‌ها؛ عدم انتقال کورکورانه.
+3. اجرای M3-M4 از baseline فعلی؛ سپس ادامه گروه‌های UI و MT5 طبق PLAN.

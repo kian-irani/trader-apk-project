@@ -116,7 +116,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | Persistence | Room schema v14 · DataStore · Repository layer · full-app backup codec v11 |
 | Platform | Native Android APIs; local notifications and opt-in Health Connect |
 | Build | JDK 17 · Gradle Wrapper 8.14.8 · Android SDK 36 |
-| Quality gates | Fast PR gate: Room/data/domain tests and Debug build; Heavy validation: Compose UI, lint, Roborazzi, CodeQL and legacy regression |
+| Quality gates | Main-push Fast Gate: Room/data/domain tests and Debug build; Heavy validation: Compose UI, lint, Roborazzi, CodeQL and legacy regression |
 
 The app is offline-first. Do not add network access, cloud sync, analytics collection or third-party transmission without an explicit product decision and privacy review.
 
