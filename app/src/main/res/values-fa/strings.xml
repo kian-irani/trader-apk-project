@@ -688,4 +688,5 @@
     <string name="trade_manual_mark_current_r">برآورد R شناور: %1$s</string>
     <string name="trade_manual_mark_time">زمان ثبت قیمت دستی: %1$s</string>
     <string name="trade_floating_r_label">R شناور (برآورد دستی): %1$s</string>
+    <string name="trade_closed_edit_pnl_warning">قیمت ورود، خروج یا حجم تغییر کرده اما سود/زیان ثبت‌شده تغییر نکرده است؛ درستی آن را بررسی کنید.</string>
 </resources>
