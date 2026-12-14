@@ -11,7 +11,7 @@ CI: Android Debug + Room schema, Workflow lint and Safe topic branch cleanup are
 | TRADE-EDIT B2/C | Partial | B2 persistence یکپارچه است؛ Slice C هنوز به تست مستقل Dialog/Host و wiring نیاز دارد. |
 | NATIVE-10 / MT5 | Partial | Inbox، تطبیق دقیق account+ticket، audit و Undo؛ QA چرخه اعلان روی دستگاه باز است. |
 | UI-I18N | Partial | Navigation، Wellness، Life، Today و Trading منابع جفت‌شده دارند؛ مهاجرت سایر صفحه‌ها باز است. |
-| O4 | Ready | adaptive navigation باید با Material3 موجود پیاده شود؛ toolchain ارتقا نمی‌یابد. |
+| O4 | Blocked | Navigation Suite با dependency فعلی سازگار نیست؛ adaptive shell باید با Material3 موجود پیاده شود. |
 | UI-MOTION / UI-A11Y | Partial | reduced-motion و semantics مشترک حاضرند؛ Heavy UI، audit صفحه‌ای و TalkBack باقی است. |
 | NATIVE-15 / RC | Blocked | Heavy gate، QA فیزیکی، signing و پذیرش انتشار لازم‌اند. |
 
