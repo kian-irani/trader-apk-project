@@ -84,6 +84,7 @@ internal fun TradeClosedEditDialog(
             exitValue != trade.exitPrice ||
             volumeValue != trade.volume
     val profitLossUnchanged = profitLossValue == trade.profitLoss
+    val invalidMessage = stringResource(R.string.trade_closed_edit_invalid)
 
     AlertDialog(
         onDismissRequest = { if (!isSaving) onDismiss() },
@@ -252,7 +253,7 @@ internal fun TradeClosedEditDialog(
                         !validOptionalFinite(profitLoss, profitLossValue) ||
                         !currencyValid || reason.trim().length > TradeEditRecord.MAX_REASON
                     ) {
-                        validationError = stringResource(R.string.trade_closed_edit_invalid)
+                        validationError = invalidMessage
                         return@TextButton
                     }
                     val notesPatch: FieldPatch<String?> = if (notes == decodedNotes.first) {
@@ -315,6 +316,7 @@ internal fun TradeManualMarkDialog(
     val parsed = parseTradeNumber(price)
     val metrics = TradeRiskCalculator.calculate(trade)
     val riskAvailable = metrics.stopDistance != null
+    val invalidMessage = stringResource(R.string.trade_manual_mark_invalid)
 
     AlertDialog(
         onDismissRequest = { if (!isSaving) onDismiss() },
@@ -371,7 +373,7 @@ internal fun TradeManualMarkDialog(
                     if (saved) {
                         onDismiss()
                     } else if (parsed == null || !parsed.isFinite() || parsed <= 0.0) {
-                        validationError = stringResource(R.string.trade_manual_mark_invalid)
+                        validationError = invalidMessage
                     } else {
                         onSave(parsed)
                     }
