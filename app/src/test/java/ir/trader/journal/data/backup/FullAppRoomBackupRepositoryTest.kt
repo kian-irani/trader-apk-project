@@ -148,6 +148,26 @@ class FullAppRoomBackupRepositoryTest {
 
 
     @Test
+    fun missingProfileReferenceIsRejectedBeforeAnyTableIsChanged() = runBlocking {
+        val database = newDatabase()
+        try {
+            seedAllTables(database)
+            val repository = FullAppRoomBackupRepository(database)
+            val valid = repository.exportSnapshot(exportedAtEpochMillis = 2_000L)
+            val invalid = valid.copy(
+                tradeRecords = listOf(valid.tradeRecords.single().copy(accountProfileId = "missing-account")),
+            )
+
+            assertTrue(runCatching { repository.restoreSnapshot(invalid) }.isFailure)
+            assertEquals(listOf("trade-1"), database.tradeRecordDao().observeAll().first().map { it.id })
+            assertEquals("account-1", database.tradingAccountProfileDao().getById("account-1")?.id)
+            assertEquals("instrument-1", database.tradingInstrumentProfileDao().getById("instrument-1")?.id)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
     fun databaseTransactionRollsBackAllTablesWhenAnInsertFailsAfterClearing() = runBlocking {
         val database = newDatabase()
         try {
@@ -166,6 +186,8 @@ class FullAppRoomBackupRepositoryTest {
             )
             val failedSnapshot = valid.copy(
                 tradeRecords = listOf(valid.tradeRecords.single().copy(id = "restore-fail")),
+                tradeEditHistory = valid.tradeEditHistory.map { it.copy(tradeId = "restore-fail") },
+                mt5TradeIdentities = valid.mt5TradeIdentities.map { it.copy(tradeId = "restore-fail") },
             )
 
             assertTrue(runCatching { repository.restoreSnapshot(failedSnapshot) }.isFailure)
