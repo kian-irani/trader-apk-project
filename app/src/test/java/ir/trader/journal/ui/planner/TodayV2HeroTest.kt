@@ -122,7 +122,7 @@ class TodayV2HeroTest {
             updatedAtEpochMillis = 1L,
         )
         composeRule.setContent {
-            TraderJournalTheme(localeTag = "en-US") {
+            TraderJournalTheme(themeMode = "dark", localeTag = "en-US") {
                 TodayScreen(
                     tasks = listOf(nextTask(), laterTask),
                     statuses = listOf(
