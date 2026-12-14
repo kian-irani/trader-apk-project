@@ -110,6 +110,9 @@ internal fun TradeHistorySection(
     onRetry: (() -> Unit)? = null,
     onEdit: (TradeRecord) -> Unit,
     onDelete: (TradeRecord) -> Unit,
+    onManualMark: (TradeRecord) -> Unit = {},
+    localeTag: String = "fa-IR",
+    timezoneId: String = "Asia/Tehran",
 ) {
     val openTrades = filteredTrades.filterNot { it.closedAtEpochMillis != null || it.exitPrice != null }
     val closedTrades = filteredTrades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
@@ -143,7 +146,7 @@ internal fun TradeHistorySection(
                     )
                 }
                 items(openTrades, key = { "open-${it.id}" }) { trade ->
-                    TradeHistoryCard(trade, setups, onReview, onEdit, onDelete)
+                    TradeHistoryCard(trade, setups, onReview, onEdit, onDelete, onManualMark, localeTag, timezoneId)
                 }
             }
             if (closedTrades.isNotEmpty()) {
@@ -154,7 +157,7 @@ internal fun TradeHistorySection(
                     )
                 }
                 items(closedTrades, key = { "closed-${it.id}" }) { trade ->
-                    TradeHistoryCard(trade, setups, onReview, onEdit, onDelete)
+                    TradeHistoryCard(trade, setups, onReview, onEdit, onDelete, onManualMark, localeTag, timezoneId)
                 }
             }
         }
@@ -184,6 +187,9 @@ private fun TradeHistoryCard(
     onReview: (TradeRecord) -> Unit,
     onEdit: (TradeRecord) -> Unit,
     onDelete: (TradeRecord) -> Unit,
+    onManualMark: (TradeRecord) -> Unit,
+    localeTag: String,
+    timezoneId: String,
 ) {
     val isClosed = trade.closedAtEpochMillis != null || trade.exitPrice != null
     val metrics = TradeRiskCalculator.calculate(trade)
@@ -273,6 +279,23 @@ private fun TradeHistoryCard(
                     )
                 }
             }
+            if (!isClosed && trade.manualMarkPrice != null) {
+                metrics.floatingR?.let {
+                    Text(
+                        stringResource(R.string.trade_floating_r_label, formatTradeRatio(it)),
+                        modifier = Modifier.testTag("trade_floating_r_${trade.id}"),
+                    )
+                }
+                trade.manualMarkAtEpochMillis?.let {
+                    Text(
+                        stringResource(
+                            R.string.trade_manual_mark_time,
+                            formatTradeHistoryTimestamp(it, localeTag, timezoneId),
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
             val (plainNotes, checklist) = TradeNotesCodec.decode(trade.notes)
             Text(
                 stringResource(
@@ -289,6 +312,12 @@ private fun TradeHistoryCard(
                 TextButton(onClick = { onEdit(trade) }, modifier = Modifier.testTag("trade_edit_${trade.id}")) {
                     Text(stringResource(R.string.trade_edit_action))
                 }
+                if (!isClosed) {
+                    TextButton(
+                        onClick = { onManualMark(trade) },
+                        modifier = Modifier.testTag("trade_manual_mark_action_${trade.id}"),
+                    ) { Text(stringResource(R.string.trade_manual_mark_action)) }
+                }
                 TextButton(onClick = { onDelete(trade) }, modifier = Modifier.testTag("trade_delete_${trade.id}")) {
                     Text(stringResource(R.string.trade_delete_action))
                 }
@@ -296,3 +325,11 @@ private fun TradeHistoryCard(
         }
     }
 }
+
+private fun formatTradeHistoryTimestamp(epochMillis: Long, localeTag: String, timezoneId: String): String =
+    runCatching {
+        java.time.format.DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.SHORT)
+            .withLocale(java.util.Locale.forLanguageTag(localeTag))
+            .withZone(java.time.ZoneId.of(timezoneId))
+            .format(java.time.Instant.ofEpochMilli(epochMillis))
+    }.getOrElse { epochMillis.toString() }
