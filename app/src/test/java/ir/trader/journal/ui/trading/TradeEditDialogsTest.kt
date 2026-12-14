@@ -2,6 +2,10 @@ package ir.trader.journal.ui.trading
 
 
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.result.ActivityResultRegistryOwner
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -32,6 +36,18 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 
+@Composable
+private fun TradeEditTestTheme(
+    activityResultRegistryOwner: ActivityResultRegistryOwner,
+    content: @Composable () -> Unit,
+) {
+    CompositionLocalProvider(
+        LocalActivityResultRegistryOwner provides activityResultRegistryOwner,
+    ) {
+        TraderJournalTheme(content = content)
+    }
+}
+
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class TradeEditDialogsTest {
@@ -50,7 +66,7 @@ class TradeEditDialogsTest {
         )
         var submitted: TradeEdit? = null
         compose.setContent {
-            TraderJournalTheme {
+            TradeEditTestTheme(compose.activity) {
                 TradingScreen(
                     trades = listOf(trade),
                     primarySymbol = "XAUUSD",
@@ -101,7 +117,7 @@ class TradeEditDialogsTest {
         val trade = openTrade()
         var markedPrice: Double? = null
         compose.setContent {
-            TraderJournalTheme {
+            TradeEditTestTheme(compose.activity) {
                 TradingScreen(
                     trades = listOf(trade),
                     primarySymbol = "XAUUSD",
@@ -142,7 +158,7 @@ class TradeEditDialogsTest {
         var clearedPrice: Double? = 10.0
         var cleared = false
         compose.setContent {
-            TraderJournalTheme {
+            TradeEditTestTheme(compose.activity) {
                 TradingScreen(
                     trades = listOf(trade),
                     primarySymbol = "XAUUSD",
@@ -176,7 +192,7 @@ class TradeEditDialogsTest {
         val trade = openTrade().copy(stopLoss = null, initialStopLoss = null)
         var saveInvoked = false
         compose.setContent {
-            TraderJournalTheme {
+            TradeEditTestTheme(compose.activity) {
                 TradingScreen(
                     trades = listOf(trade),
                     primarySymbol = "XAUUSD",
