@@ -86,16 +86,16 @@
 - [ ] Trading: responsive compact/expanded، dark/light، TalkBack و font scale؛ حالت‌های loading/error/empty/no results و فیلترها در اندازه‌های مختلف کامل شوند.
 - [ ] برای هر صفحه: تست fa/en، light/dark، font scale و Compact/Expanded؛ هیچ تست یا golden پیش از بررسی شاهد ضعیف/حذف نشود.
 - **پذیرش:** Today و Trading در موبایل و tablet قابل استفاده و یکپارچه؛ اعداد و stateها با domain/repository برابر باشند.
-## 7. UI-SCREENSHOTS — شواهد بصری بدون گمراه‌سازی
-**وضعیت: Ready؛ capture فعلی محدود است.**
+## 7. UI-SCREENSHOTS — موجودی تصاویر و شواهد تصویری
+**وضعیت: Partial / Blocked — ممیزی و پاک‌سازی provenance انجام شد؛ capture جدید تا تکمیل responsive/accessibility در بخش 6 متوقف است.**
 
-- [ ] تمام docs/screenshots/*.png و فایل‌های preview را همراه تمام referenceهای README بررسی کن؛ provenance هر PNG و ارتباطش با Native مشخص شود.
-- [ ] فایل فاقد provenance دستگاه/Roborazzi را به‌عنوان mockup/legacy برچسب بزن یا از جایگاه screenshot محصول خارج کن؛ فایل قدیمی به‌جای UI فعلی معرفی نشود.
-- [ ] SVG previewها صریحاً illustrative/mockup بمانند؛ هیچ دادهٔ واقعی شخصی، سلامت یا معامله داخل asset نباشد.
-- [ ] پس از UI-TODAY-TRADING، capture واقعی Compose با synthetic fixtures برای Today، Trading، MT5 Review، Planner، Reports و Settings؛ fa/en و light/dark در صورت پیاده‌سازی.
-- [ ] provenance شامل source SHA، نوع capture (Robolectric/Emulator/physical)، device/API و دستور بازتولید؛ golden فقط پس از review عمداً نسخه‌بندی شود.
-- **پذیرش:** README و SCREENSHOTS فقط تصاویری را screenshot می‌نامند که provenance معتبر دارند.
-
+- [x] تمام ارجاعات تصویری README انگلیسی/فارسی، showcase validator، screenshot-record و artwork-export workflow بررسی شدند؛ READMEها فقط به چهار SVG preview وصل‌اند و workflowها به PNGهای Legacy WebView وابسته نیستند.
+- [x] چهار SVG در `docs/screenshots/` به‌عنوان illustrative vector mockup مستند شدند؛ متن/اعداد آن‌ها synthetic است و به حساب، بازار، Health Connect یا دادهٔ Room متصل نیست.
+- [x] سه PNG قدیمی Today/Journal/MT5 از مسیر فعلی حذف شدند؛ آن‌ها Legacy WebView و دارای account-identifying content بودند و هیچ provenance از Native/Compose capture نداشتند. Git history قدیمی در این PR پاک‌سازی نشده است.
+- [x] provenance baselineهای قدیمی ثبت شد: Roborazzi/Robolectric، SDK 35، `w411dp-h891dp-mdpi`، source SHA و run ID؛ تست onboarding فعال است و settings به‌علت stale baseline با `@Ignore` خارج از اجراست.
+- [ ] پس از تکمیل responsive، font scale و accessibility بخش 6، captureهای تازه با fixture مصنوعی برای Today، Trading، MT5 Review، Planner، Reports و Settings تولید کن.
+- [ ] برای هر capture، source SHA، workflow run/artifact ID، test name، API/device profile، locale، theme، font scale و روش capture را ثبت و reproducibility را با اجرای مجدد تأیید کن.
+- **پذیرش:** README یا showcase هیچ mockup/legacy image را به‌عنوان screenshot واقعی عرضه نکند؛ شواهد Native قابل‌بازتولید و بدون دادهٔ شخصی باشند.
 ## 8. TRADE-EDIT-B2/C — تکمیل چرخه ویرایش معامله
 **وضعیت: Ready؛ B1 در main ادغام شده است (Room v14 و backup v11).**
 
