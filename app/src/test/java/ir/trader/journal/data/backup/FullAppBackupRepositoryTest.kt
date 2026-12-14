@@ -254,7 +254,7 @@ class FullAppBackupRepositoryTest {
                 reminders = reminders.exportBackupSnapshot(),
             )
             val futureJson = FullAppBackupCodec.encode(currentPayload)
-                .replace("\"schemaVersion\":11", "\"schemaVersion\":99")
+                .replace("\"schemaVersion\":12", "\"schemaVersion\":99")
             val futureVersion = BackupEncryption.encrypt(futureJson, PASSPHRASE)
 
             assertTrue(runCatching {
