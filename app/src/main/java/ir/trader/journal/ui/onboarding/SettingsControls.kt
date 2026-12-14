@@ -11,6 +11,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import ir.trader.journal.ui.theme.TraderSpacing
 
 @Composable
@@ -46,11 +49,12 @@ internal fun SettingSwitch(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        Text(label, modifier = Modifier.weight(1f).clearAndSetSemantics { }, style = MaterialTheme.typography.bodyLarge)
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
-            modifier = if (switchTag == null) Modifier else Modifier.testTag(switchTag),
+            modifier = (if (switchTag == null) Modifier else Modifier.testTag(switchTag))
+                .semantics { contentDescription = label },
         )
     }
 }

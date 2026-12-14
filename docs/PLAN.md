@@ -48,15 +48,18 @@
 
 
 ## 4. UI-A11Y — دسترس‌پذیری و TalkBack
-**وضعیت: Ready؛ semantics مشترک موجود است اما پوشش صفحه‌ای/دستگاهی ناقص است.**
+**وضعیت: In Progress — اصلاح semantics اجزای مشترک و آزمون کنترل‌های settings آغاز شده است؛ audit صفحه‌ای/device باقی است.**
 
+- [x] Settings `SettingSwitch` متن برچسب را به control واحد متصل می‌کند؛ وضعیت On/Off و action از semantics خود Switch باقی می‌ماند.
+- [x] TraderEmptyState descendants را گروه‌بندی می‌کند؛ TraderErrorState به‌صورت polite live region اعلام می‌شود تا خطاهای جدید از دید TalkBack پنهان نمانند.
+- [x] Compose regression برای label/state/action کلیدهای toggle و announcement خطا اضافه شد.
 - [ ] audit مقصدبه‌مقصد: نام کنترل، role، selected/checked/disabled، stateDescription، error و ارزش عددی قابل شنیدن باشد.
-- [ ] آیکون تزئینی contentDescription نداشته باشد؛ آیکون کنش‌دار label روشن و مستقل داشته باشد.
-- [ ] گروه‌بندی semantics کارت‌های آماری، نمودارها، sparkline، heatmap، کنترل‌های فرم و آیتم‌های expandable؛ ترتیب focus با ترتیب دیداری/خواندن منطبق باشد.
-- [ ] هدف لمس حداقل 48dp، کنتراست معنایی AA، پشتیبانی font scale حداقل 1.0 تا 1.8 و عدم clipping متن فارسی/انگلیسی.
-- [ ] Compose semantics regression برای هر صفحه و هر control مهم؛ متن TalkBack نمودار/مقادیر مالی بدون حدس یا مقدار جعلی.
-- [ ] مسیرهای RTL/LTR، dynamic type، keyboard/switch access و stateهای loading/error/permission بررسی شوند.
+- [ ] آیکون تزئینی contentDescription نداشته باشد؛ آیکون کنش‌دار label روشن و مستقل داشته باشد؛ مسیر focus با ترتیب خواندن/دیداری یکسان شود.
+- [ ] گروه‌بندی semantics کارت‌های آماری، نمودارها، sparkline، heatmap، فرم‌ها و آیتم‌های expandable؛ مقادیر مالی با locale درست و بدون عدد جعلی.
+- [ ] هدف لمس حداقل 48dp، کنتراست معنایی AA، font scale از 1.0 تا 1.8، بدون clipping متن فارسی/انگلیسی.
+- [ ] Compose semantics regression برای هر صفحه و control مهم؛ RTL/LTR، keyboard/switch access و حالت‌های loading/error/permission.
 - **پذیرش CI:** semantics tests سبز. **پذیرش فیزیکی:** TalkBack، font scale و دسترسی‌پذیری در Galaxy A53 باید توسط مالک تست شود.
+
 
 ## 5. UI-REFACTOR — شکستن فایل‌های بزرگ بدون تغییر رفتار
 **وضعیت: Ready؛ فقط استخراج ساختاری، نه بازطراحی هم‌زمان.**
