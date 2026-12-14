@@ -5,7 +5,7 @@
 > ترتیب گروه‌ها اولویت اجراست؛ هر تغییر رفتاری در PR مستقل، تست‌دار و با گیت exact-head انجام می‌شود.
 
 ## 1. UI-I18N — انتقال کامل متن UI به Android resources
-**وضعیت: In Progress — Navigation و Wellness ادغام شده‌اند؛ Life در شاخهٔ بعدی و سایر صفحه‌ها باز هستند.**
+**وضعیت: In Progress — Navigation، Wellness و Life ادغام شده‌اند؛ سایر صفحه‌ها باز هستند.**
 
 - [x] جایگزینی labelهای مقصدها با @StringRes و stringResource؛ آیکون‌ها مستقل از متن باشند.
 - [x] انتقال عنوان بالای اپ، Back/Settings، labelهای ورودی Today و خطای قالب گم‌شده به منابع جفت‌شده values/strings.xml و values-fa/strings.xml.
@@ -62,14 +62,14 @@
 
 
 ## 5. UI-REFACTOR — شکستن فایل‌های بزرگ بدون تغییر رفتار
-**وضعیت: In Progress — Wellness و Life هرکدام به چهار فایل کمتر از ۴۰۰ خط استخراج و با Fast Gate exact-head سبز شده‌اند؛ AppNavigation باز است.**
+**وضعیت: In Progress — Wellness و Life با Fast Gate exact-head سبز شده‌اند؛ AppNavigation به root shell، typed state، NavHost graph و چهار route registrar استخراج شده و گیت exact-head در حال اجراست.**
 
 - [x] WellnessScreens.kt به screen entry مستقل، WorkoutSection.kt، HydrationNutritionSections.kt و FocusSection.kt تقسیم شد؛ هر فایل کمتر از 400 خط؛ state/callback/lifecycle حفظ شد و Fast Gate روی exact head سبز شد.
 - [x] LifeScreens.kt به SleepSection.kt، HabitSection.kt و ReminderSection.kt تقسیم شد؛ هر فایل کمتر از 400 خط؛ Health Connect lifecycle و state/callback حفظ شد؛ تست‌های قبلی، localization guard توسعه‌یافته و Android Debug + Room schema روی exact head سبز شدند.
-- [ ] AppNavigation.kt را به root scaffold، route graph و extensionهای route به تفکیک feature تقسیم کن؛ wiring container/repository در سطح root بماند.
-- [ ] private state و callbackها را از مرز feature عبور نده؛ state hoisting و lifecycle موجود حفظ شود.
+- [ ] AppNavigation.kt را به AppNavigation root، AppNavigationState، AppNavigationGraph و چهار route registrar (Onboarding، Daily، Personal/Trading، Reports/Planner) تقسیم کن؛ مشاهدهٔ repository، lifecycle effects، selectedDate و module gating در root بماند (استخراج انجام شد؛ route regression و exact-head gate pending).
+- [ ] private state و callbackها را از مرز feature عبور نده؛ AppNavigationState فقط snapshot تایپ‌شده و callback تاریخ انتخابی را عبور دهد؛ state hoisting و lifecycle موجود حفظ شود.
 - [ ] نام route، deep-link، module gating، save/restore، back stack و scroll state تغییر نکند.
-- [ ] بعد از هر استخراج: تست قبلی + تست route و Fast Gate؛ یک feature در هر PR.
+- [ ] بعد از هر استخراج: تست‌های قبلی + round-trip تمام routeهای AppDestination + localization guard همهٔ فایل‌های استخراج‌شده + Fast Gate؛ یک feature در هر PR (تست و guard اضافه شدند؛ exact-head gate pending).
 - **پذیرش:** هیچ فایل UI بالای 400 خط باقی نماند مگر دلیل مستند؛ رفتار و screenshot baseline تغییر ناخواسته نکند.
 
 ## 6. UI-TODAY-TRADING — بازطراحی داشبورد و تجربه ژورنال
