@@ -1,9 +1,9 @@
 # وضعیت جاری پروژه
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main baseline: VERSION 1.0-dev · Room schema v15 · full-app backup codec v11.
-Room artifact: generated snapshots 1..15 are committed by KSP autorecord; Room v15 validation passed on exact main SHA 8bb6ff0.
-CI: Android Debug + Room schema passed on exact SHA 8bb6ff08; run 49373334984. Safe cleanup run 49373334988 also passed.
-Ruleset: live "Allow" (28878097) is disabled with no rules; branch-protection read returned HTTP 403.
+Room artifact: generated snapshots 1..15 are committed by KSP autorecord; Room v15 matches the source schema.
+CI: Android Debug + Room schema and Safe topic branch cleanup succeeded on current main; exact-SHA evidence is in reports/PROGRESS.md.
+GitHub Settings: active branch protection cannot be verified through the integration; see Needs-User and REPO-STATE report.
 
 ## Milestone states
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
@@ -26,9 +26,9 @@ Ruleset: live "Allow" (28878097) is disabled with no rules; branch-protection re
 
 ## Open work
 - Assumed: C2 branches are re-derived only as PLAN slices on main; no wholesale merge, no handwritten Room snapshot, and no old migration/version copy.
-- Branch review: 66/66 کامل؛ C1=32، C2=6، C4=28، C0/C3=0. شش C2 برای re-derive طبق PLAN حفظ شده‌اند؛ هیچ ref/tag دستی ایجاد یا حذف نشده است.
-- Candidate #434: draft باز؛ domain/sizer و Room v15 migration روی main re-derive و exact-SHA green شده‌اند؛ profile-aware backup/restore و repository/UI wiring باقی است.
-- Trade Edit Slice C و سپس RESCUE-6 طبق ترتیب PLAN.
+- Branch review: 66/66 کامل؛ C1=32، C2=6، C4=28، C0/C3=0. هر شش C2 tip با SHA قابل‌بازیابی‌اند؛ فقط main branch فعال است و هیچ ref/tag دستی ساخته یا حذف نشده است.
+- Candidate #434: draft بسته و merge‌نشده؛ head commit با SHA قابل‌بازیابی است. domain/sizer و Room v15 migration روی main با CI سبز حاضرند؛ backup/restore v12 و repository/UI wiring باز است.
+- RESCUE-4.2 بسته؛ ترتیب بعدی محصول: M3–M4 backup/restore و repository/UI wiring، سپس Trade Edit Slice C.
 
 ## Needs-User
 - GitHub Settings/ruleset: "Allow" enforcement=disabled و rules=[]؛ خواندن branch protection خطای HTTP 403 "Resource not accessible by integration" داد.
