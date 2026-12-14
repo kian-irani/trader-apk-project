@@ -18,10 +18,10 @@ Scope: governance, delivery guidance, Room snapshot automation and current branc
 
 ## Remaining agent-owned work
 
-- Review all 66 non-main branches in batches and record C0–C4 plus evidence-backed C2 decisions in docs/reports/BRANCH-REVIEW.md.
+- Branch review is 30/66 complete (C1=7, C2=3, C4=20; 36 remain); batches 1–3 are committed in docs/reports/BRANCH-REVIEW.md. No refs were manually deleted.
 - Inspect draft PR #434 (head 2e3a5e84be14204bc6246bdb5343ca93812e08de); re-derive only accepted PLAN work from Room v14 / backup v11. Do not copy branch schema JSON.
-- Refresh the cleanup candidate manifest only after dispositions; keep diverged refs, create no tags, and let guarded main-push cleanup handle eligible refs.
-- Continue product work in PLAN order; Trade Edit Slice C remains open.
+- Review branches 31–66, then refresh the cleanup candidate manifest only after all evidence-backed dispositions; keep dependabot refs untouched, create no tags, and let guarded main-push cleanup handle eligible refs.
+- Product candidates selected for later PLAN slices: O1 App Lock UI/lifecycle (LAND-PARTIAL), N1-N3 insights (LAND-PARTIAL), and Today timeline empty state (LAND-PARTIAL). Trade Edit Slice C remains first product task after rescue.
 
 ## Assumptions and owner-only boundaries
 

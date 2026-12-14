@@ -12,7 +12,7 @@ Ruleset: live "Allow" (28878097) is disabled with no rules; branch-protection re
 | TRADE-EDIT B2/C | Partial | B2 persistence موجود؛ Slice C تست stateless Dialog/Host و wiring می‌خواهد. |
 | NATIVE-10 / MT5 | Partial | Inbox، matching، audit و Undo حاضر؛ device lifecycle QA باز است. |
 | UI-I18N | Partial | Navigation، Wellness، Life، Today و Trading localized؛ بقیه صفحه‌ها بازند. |
-| O4 | Blocked | با APIهای Material3 موجود پیاده‌سازی adaptive shell لازم است. |
+| O4 | Ready | NavigationBar/NavigationRail با APIهای stable موجود؛ Navigation Suite branch attempt رد شد. |
 | UI-MOTION / UI-A11Y | Partial | reduced-motion و semantics مشترک حاضر؛ Heavy UI و audit صفحه‌ای باز است. |
 | NATIVE-15 / RC | Blocked | Heavy gate، device QA، signing و پذیرش انتشار لازم‌اند. |
 
@@ -24,7 +24,8 @@ Ruleset: live "Allow" (28878097) is disabled with no rules; branch-protection re
 - CI روی SHA دقیق؛ CI جایگزین تست فیزیکی یا release نیست.
 
 ## Open work
-- Branch rescue: بررسی هر 66 شاخه با کلاس‌های C0–C4 و ثبت تصمیم LAND/LAND-PARTIAL/OBSOLETE در BRANCH-REVIEW.
+- Assumed: C2 branches are re-derived only as PLAN slices on main; no wholesale merge, no handwritten Room snapshot, and no old migration/version copy.
+- Branch review: 30/66 بررسی شد؛ C1=7، C2=3، C4=20؛ 36 شاخه مانده و هیچ refی دستی حذف نشده است.
 - Candidate #434: draft باز؛ ارزش metadata/sizing باید با Room v14 و backup v11 دوباره استخراج شود.
 - Trade Edit Slice C و سپس RESCUE-6 طبق ترتیب PLAN.
 
@@ -33,4 +34,4 @@ Ruleset: live "Allow" (28878097) is disabled with no rules; branch-protection re
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
-1. Branch review batch 1/7: مقایسهٔ شاخه‌ها با main و ثبت C0–C4، evidence و نتیجه در docs/reports/BRANCH-REVIEW.md.
+1. Branch review batch 4/7: بررسی شاخه‌های 31–40 با baseline ثابت و ثبت تصمیم C0–C4 و evidence.

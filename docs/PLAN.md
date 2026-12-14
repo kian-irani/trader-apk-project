@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: Complete branch review batch 1/7 in docs/reports/BRANCH-REVIEW.md; review each live ref against current main and the C0–C4 rules.
+Next action: Complete branch review batch 4/7 (branches 31–40) in docs/reports/BRANCH-REVIEW.md; use the fixed baseline and evidence-backed C0–C4 decisions.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
