@@ -11,4 +11,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Explain retirement
-        run: echo "Retired: .github/workflows/room-schema-autorecord.yml is the sole Room schema snapshot recorder for main."
+        run: |
+          echo "Retired: .github/workflows/room-schema-autorecord.yml is the sole Room schema snapshot recorder for main."
