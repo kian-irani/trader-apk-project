@@ -18,9 +18,9 @@ Scope: governance, delivery guidance, Room snapshot automation and current branc
 
 ## Remaining agent-owned work
 
-- Branch review is 40/66 complete (C1=11, C2=6, C4=23; 26 remain); batches 1–4 are committed in docs/reports/BRANCH-REVIEW.md. No refs were manually deleted.
+- Branch review is 50/66 complete (C1=20, C2=6, C4=24; 16 remain); batches 1–5 are committed in docs/reports/BRANCH-REVIEW.md. No refs were manually deleted.
 - Inspect draft PR #434 (head 2e3a5e84be14204bc6246bdb5343ca93812e08de); re-derive only accepted PLAN work from Room v14 / backup v11. Do not copy branch schema JSON.
-- Review branches 41–66, then refresh the cleanup candidate manifest only after all evidence-backed dispositions; keep dependabot refs untouched, create no tags, and let guarded main-push cleanup handle eligible refs.
+- Review branches 51–66, then refresh the cleanup candidate manifest only after all evidence-backed dispositions; keep dependabot refs untouched, create no tags, and let guarded main-push cleanup handle eligible refs.
 - Product/test candidates selected for later PLAN slices: O1 App Lock UI/lifecycle, N1-N3 insights, Today timeline empty state, v1 backup restore integration tests, Trade Edit Slice C, and #434 M3-M4. Routine reminder reconciliation and K3/report metrics are already present in later main code/tests. Trade Edit Slice C remains first product task after rescue.
 
 ## Assumptions and owner-only boundaries
