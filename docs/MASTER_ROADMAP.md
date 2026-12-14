@@ -178,7 +178,7 @@ Workstream UX-09: در Today و Trading رگرسیون‌های RTL و font scal
 | UX-06 | Planner و lifestyle flows end-to-end | Partial |
 | UX-07 | RTL/LTR، TalkBack، font scale، reduced motion و performance | Partial؛ ادغام‌ها و آزمون‌های ثبت‌شده جهت ریشه را بر اساس locale اصلاح کرد؛ localization کامل و Device QA باز |
 
-هیچ UX milestone فقط با Merge شدن یک PR Done نمی‌شود؛ تمام معیارهای خروج و شواهد باید بررسی شوند.
+هیچ UX milestone فقط با ثبت یک commit روی main Done نمی‌شود؛ تمام معیارهای خروج و شواهد باید بررسی شوند.
 
 ## 7. محدوده خارج از محصول
 

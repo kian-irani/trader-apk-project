@@ -90,7 +90,7 @@
 
 | فاز | وضعیت | قابلیت‌ها / محدودیت |
 |---|---|---|
-| WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Partial | ممیزی جاری، AGENTS و Operating Manual Revision 4 main-only ثبت شده‌اند؛ contribution، hub/settings، README/Roadmap، تنظیم concurrency، بستن candidate و تعیین تکلیف manifest شاخه‌ها باقی است |
+| WORKFLOW-02 / REPO-01 / BRANCH-01 / DOC-03 | Partial | AGENTS، Operating Manual، contribution guides، bilingual README، build/roadmap، settings/profile و گزارش فاز با مدل direct-main هم‌راستا شده‌اند؛ ممیزی شاخه‌ها، تعیین تکلیف candidate و پاک‌سازی manifest باز است |
 | K — Quality closure | Partial | schema/docs-sync، گزارش‌های دقیق و backup resilience پیاده شده‌اند؛ K6 تقویم Jalali و ارقام فارسی در Native ادغام شده؛ K2 فقط Heavy release suite و K5 مالک‌محور است |
 | L — Professional journal | Partial | L1/L2 داده‌ها در Room schema جاری v14 / full-app backup codec v11 حفظ می‌شوند؛ L3 statistics v2 و L4/L6 saved filters، جست‌وجوی فارسی محلی، فیلتر ترکیبی و CSV/Markdown با SAF ادغام شده‌اند؛ soft-delete checklist حفظ می‌شود؛ screenshot evidence هنوز open است |
 | M — Risk / Prop-firm | Partial | M1/M2 قوانین محلیِ user-defined و پروفایل دستیِ مبتنی بر موجودی اولیه در main هستند؛ sizing تا metadata کامل و چندحسابی محلی باز است |
@@ -115,7 +115,7 @@
 
 ## مرجع وضعیت
 
-برای آخرین شواهد CI، PR، محدودیت‌ها و Device QA به [STATUS.md](STATUS.md) مراجعه کنید. تسک‌های باز در [PLAN.md](PLAN.md) و ترتیب فازها در [MASTER_ROADMAP.md](MASTER_ROADMAP.md) قرار دارند.
+برای وضعیت CI، گزارش تصمیم شاخه‌ها، محدودیت‌ها و Device QA به [STATUS.md](STATUS.md) و گزارش‌های جاری مراجعه کنید. تسک‌های باز در [PLAN.md](PLAN.md) و ترتیب فازها در [MASTER_ROADMAP.md](MASTER_ROADMAP.md) قرار دارند.
 
 ## Approved product-completion scope — detailed backlog
 
