@@ -62,6 +62,7 @@ fun SettingsScreen(
     var locale by remember(settings) { mutableStateOf(settings.localeTag) }
     var units by remember(settings) { mutableStateOf(settings.unitsSystem) }
     var theme by remember(settings) { mutableStateOf(settings.themeMode) }
+    var reduceMotion by remember(settings) { mutableStateOf(settings.reduceMotion) }
     var symbol by remember(settings) { mutableStateOf(settings.primarySymbol) }
     var brokerOffset by remember(settings) { mutableStateOf(settings.brokerUtcOffsetHours.toString()) }
     var enabledModules by remember(settings) {
@@ -137,6 +138,7 @@ fun SettingsScreen(
     val showLocale = groupMatches("general") && settingsSearchMatches(searchQuery, "language", "locale", "زبان")
     val showUnits = groupMatches("general") && settingsSearchMatches(searchQuery, "units", "measurement", "واحد اندازه‌گیری")
     val showTheme = groupMatches("appearance") && settingsSearchMatches(searchQuery, "theme", "appearance", "پوسته", "تم")
+    val showReducedMotion = groupMatches("appearance") && settingsSearchMatches(searchQuery, "reduced motion", "animations", "کاهش حرکت", "حرکت کمتر", "انیمیشن")
     val showSymbol = groupMatches("trading") && settingsSearchMatches(searchQuery, "symbol", "market", "نماد بازار")
     val showBrokerOffset = groupMatches("trading") && settingsSearchMatches(searchQuery, "broker", "utc", "اختلاف ساعت", "بروکر")
     val showAllModules = groupMatches("modules") && settingsSearchMatches(searchQuery, "modules", "module", "ماژول‌ها", "بخش‌های فعال")
@@ -153,7 +155,7 @@ fun SettingsScreen(
     val showNotifications = groupMatches("reminders") && settingsSearchMatches(searchQuery, "notifications", "اعلان‌های برنامه", "اعلان‌ها", "نوتیفیکیشن")
     val showMt5Consent = groupMatches("mt5") && settingsSearchMatches(searchQuery, "mt5", "auto journal", "ژورنال خودکار", "رضایت اعلان", "ترید")
     val showPermissionCenter = groupMatches("privacy", "reminders", "mt5") && settingsSearchMatches(searchQuery, "permissions", "permission", "access", "مجوز", "دسترسی", "آلارم", "اعلان")
-    val hasSearchResults = showBackup || showProfile || showRoutine || showTradingWindows || showTimezone || showLocale || showUnits || showTheme ||
+    val hasSearchResults = showBackup || showProfile || showRoutine || showTradingWindows || showTimezone || showLocale || showUnits || showTheme || showReducedMotion ||
         showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter || showWelcomeTour ||
         selectedGroup in setOf("risk", "health")
 
@@ -272,6 +274,18 @@ fun SettingsScreen(
         if (showTheme) {
             ChoiceRow("پوسته", theme, listOf("system" to "سیستم", "light" to "روشن", "dark" to "تیره", "amoled" to stringResource(R.string.theme_amoled))) { theme = it }
         }
+        if (showReducedMotion) {
+            SettingSwitch(
+                label = stringResource(R.string.settings_reduce_motion_title),
+                checked = reduceMotion,
+                switchTag = "settings_reduce_motion",
+            ) { reduceMotion = it }
+            Text(
+                text = stringResource(R.string.settings_reduce_motion_help),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
         if (showSymbol) {
             OutlinedTextField(
                 symbol,
@@ -372,6 +386,7 @@ fun SettingsScreen(
                             localeTag = locale,
                             unitsSystem = units,
                             themeMode = theme,
+                            reduceMotion = reduceMotion,
                             primarySymbol = symbol,
                             brokerUtcOffsetHours = offset,
                             enabledModules = enabledModules,
