@@ -124,26 +124,31 @@ def main() -> None:
     if any(item in cleanup for item in ("docs/SYNC_REPORT.md", "hasRecordedExactSha", "inventoryText")):
         fail("safe topic branch cleanup must not depend on a committed branch/SHA inventory")
     archive_workflow = read(".github/workflows/archive-legacy-branches.yml")
-    require(archive_workflow, ("push:\n    branches: [main]",
-        "workflow_dispatch", "contents: write", "pull-requests: read",
-        "uses: actions/checkout@v5",
-        "python3 scripts/test-branch-cleanup-once.py",
-        "python3 scripts/branch-cleanup-once.py --archive-only --apply"),
-        "Non-destructive legacy branch archive workflow")
-    if any(item in archive_workflow for item in ("deleteRef", "--method DELETE", "gh api --method DELETE")):
-        fail("legacy archive workflow must not delete branch refs")
+    require(archive_workflow,
+            ("workflow_dispatch:", "contents: read",
+             "Legacy archive tag creation is disabled"),
+            "Disabled legacy archive workflow")
+    if re.search(r"(?m)^\\s+(push|pull_request):", archive_workflow):
+        fail("legacy archive workflow must not trigger from main pushes or PRs")
+    if any(item in archive_workflow for item in (
+        "contents: write", "refs/tags", "branch-cleanup-once.py",
+        "deleteRef", "--method DELETE", "git push",
+    )):
+        fail("legacy archive workflow must not create tags or modify refs")
+
     archive_script = read("scripts/branch-cleanup-once.py")
-    require(archive_script, ("--archive-only", "archive/{name}", "git", "ls-remote",
-        "user.name=GitHub Actions", "user.email=github-actions[bot]",
-        "KEEP merged legacy branch; archive tag missing or tip mismatch",
-        "remote_lines[-1] != sha", "TRANSIENT_GIT_NETWORK_ERRORS",
-        "http.version=HTTP/1.1", "is_transient_git_network_error"),
-        "Annotated archive-only and verified final cleanup script")
-    archive_block = archive_script.split("if args.archive_only:", 1)[1].split(
-        'if run(["git", "merge-base",', 1
-    )[0]
-    if "DELETE" in archive_block or "gh api" in archive_block or "continue" not in archive_block:
-        fail("archive-only mode must retain legacy refs and continue before final deletion")
+    require(archive_script, (
+        "Disabled: legacy branch archive/cleanup is retired",
+        "No tags or refs are created or deleted",
+        "TRANSIENT_GIT_NETWORK_ERRORS",
+        "http.version=HTTP/1.1",
+        "is_transient_git_network_error",
+    ), "Disabled legacy branch cleanup command")
+    if any(item in archive_script for item in (
+        "refs/tags/", "refs/heads/", "--archive-only", "gh api",
+        'git", "tag', 'git", "push', "--method DELETE", "deleteRef",
+    )):
+        fail("disabled legacy command must not contain tag/ref write or delete operations")
     print("OK: Fast Gate is lean; Heavy validation covers release/schedule/manual; exact-SHA gates and path-filtered checks are enforced.")
 
 if __name__ == "__main__":

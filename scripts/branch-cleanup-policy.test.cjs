@@ -118,24 +118,33 @@ test('legacy ancestry path fails closed unless comparison is fully contained', (
   assert.equal(isFullyContainedInMain(null), false);
 });
 
-test('legacy branch archive workflow tags without deleting; topic cleanup remains guarded', () => {
+test('legacy archive tag workflow is disabled; safe topic cleanup remains guarded', () => {
   const archiveWorkflow = fs.readFileSync('.github/workflows/archive-legacy-branches.yml', 'utf8');
   const cleanupWorkflow = fs.readFileSync('.github/workflows/delete-merged-topic-branch.yml', 'utf8');
   const script = fs.readFileSync('scripts/branch-cleanup-once.py', 'utf8');
-  assert.match(archiveWorkflow, /python3 scripts\/branch-cleanup-once\.py --archive-only --apply/);
-  assert.match(archiveWorkflow, /python3 scripts\/test-branch-cleanup-once\.py/);
-  assert.match(script, /http\.version=HTTP\/1\.1/);
-  assert.match(script, /TRANSIENT_GIT_NETWORK_ERRORS/);
-  assert.match(script, /is_transient_git_network_error/);
+
+  assert.match(archiveWorkflow, /workflow_dispatch:/);
+  assert.match(archiveWorkflow, /contents:\\s*read/);
+  assert.ok(archiveWorkflow.includes('Legacy archive tag creation is disabled'));
+  assert.equal(/^\\s+push:/m.test(archiveWorkflow), false);
+  for (const forbidden of ['contents: write', 'refs/tags', 'branch-cleanup-once.py', 'deleteRef', '--method DELETE']) {
+    assert.equal(archiveWorkflow.includes(forbidden), false, forbidden);
+  }
+
+  assert.ok(script.includes('Disabled: legacy branch archive/cleanup is retired'));
+  assert.ok(script.includes('No tags or refs are created or deleted'));
+  for (const forbidden of ['refs/tags/', 'refs/heads/', '--archive-only', 'gh api', 'deleteRef', '--method DELETE', 'git", "tag', 'git", "push']) {
+    assert.equal(script.includes(forbidden), false, forbidden);
+  }
+  assert.ok(script.includes('TRANSIENT_GIT_NETWORK_ERRORS'));
+  assert.ok(script.includes('is_transient_git_network_error'));
+
   const retryTests = fs.readFileSync('scripts/test-branch-cleanup-once.py', 'utf8');
   assert.match(retryTests, /test_transient_http2_failure_retries_with_http11_and_succeeds/);
   assert.match(retryTests, /test_transient_network_failures_stop_after_three_attempts/);
-  assert.doesNotMatch(archiveWorkflow, /deleteRef|--method DELETE/);
+  assert.match(retryTests, /test_legacy_archive_command_is_disabled_without_running_git/);
   assert.match(cleanupWorkflow, /findSafeSquashMergePr/);
-  assert.match(cleanupWorkflow, /legacyCandidates\.has\(branchName\)/);
-  assert.match(cleanupWorkflow, /github\.rest\.git\.deleteRef/);
-  assert.match(script, /--archive-only/);
-  assert.match(script, /user\.name=GitHub Actions/);
-  assert.match(script, /user\.email=github-actions\[bot\]@users\.noreply\.github\.com/);
-  assert.match(script, /KEEP merged legacy branch; archive tag missing or tip mismatch/);
+  assert.match(cleanupWorkflow, /legacyCandidates\\.has\\(branchName\\)/);
+  assert.match(cleanupWorkflow, /github\\.rest\\.git\\.deleteRef/);
+  assert.match(cleanupWorkflow, /shouldRetryGitHubRequest\\(error, attempt, 3\\)/);
 });

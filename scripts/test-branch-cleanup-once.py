@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for fail-closed retries in the legacy branch archive script."""
+"""Regression tests for bounded retries and the disabled legacy ref-writing command."""
 from __future__ import annotations
 
 import importlib.util
@@ -21,14 +21,14 @@ class GitNetworkRetryTests(unittest.TestCase):
             args=[], returncode=128, stdout="", stderr="fatal: Error in the HTTP2 framing layer"
         )
         succeeded = subprocess.CompletedProcess(
-            args=[], returncode=0, stdout="abc refs/tags/archive/example\n", stderr=""
+            args=[], returncode=0, stdout="abc refs/heads/main\n", stderr=""
         )
         with patch.object(MODULE.subprocess, "run", side_effect=[failed, succeeded]) as invoke, patch.object(
             MODULE.time, "sleep"
         ) as sleep:
-            result = MODULE.run(["git", "ls-remote", "origin", "refs/tags/archive/example"])
+            result = MODULE.run(["git", "ls-remote", "origin", "refs/heads/main"])
 
-        self.assertIn("refs/tags/archive/example", result.stdout)
+        self.assertIn("refs/heads/main", result.stdout)
         self.assertEqual(invoke.call_count, 2)
         self.assertEqual(
             invoke.call_args_list[0].args[0][1:4],
@@ -44,7 +44,7 @@ class GitNetworkRetryTests(unittest.TestCase):
             MODULE.time, "sleep"
         ) as sleep:
             with self.assertRaisesRegex(RuntimeError, "repository not found"):
-                MODULE.run(["git", "ls-remote", "origin", "refs/tags/archive/example"])
+                MODULE.run(["git", "ls-remote", "origin", "refs/heads/main"])
 
         invoke.assert_called_once()
         sleep.assert_not_called()
@@ -74,6 +74,19 @@ class GitNetworkRetryTests(unittest.TestCase):
 
         self.assertEqual(invoke.call_count, 3)
         self.assertEqual([call.args[0] for call in sleep.call_args_list], [0.75, 1.5])
+
+    def test_legacy_archive_command_is_disabled_without_running_git(self) -> None:
+        from contextlib import redirect_stderr
+        from io import StringIO
+
+        output = StringIO()
+        with patch.object(MODULE.subprocess, "run") as invoke, redirect_stderr(output):
+            result = MODULE.main()
+
+        self.assertEqual(result, 2)
+        invoke.assert_not_called()
+        self.assertIn("disabled", output.getvalue().lower())
+        self.assertIn("no tags or refs are created or deleted", output.getvalue().lower())
 
 
 if __name__ == "__main__":

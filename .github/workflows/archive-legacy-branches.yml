@@ -1,32 +1,15 @@
-name: Archive legacy branch tips
+name: Legacy archive tag creation (disabled)
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
-concurrency:
-  group: archive-legacy-branch-tips
-  cancel-in-progress: false
-
 permissions:
-  contents: write
-  pull-requests: read
+  contents: read
 
 jobs:
-  archive:
-    name: Tag legacy branch tips without deleting refs
-    if: >-
-      github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+  disabled:
+    name: Confirm legacy archive is disabled
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main and archived candidate manifest
-        uses: actions/checkout@v5
-        with:
-          ref: main
-      - name: Test bounded Git transport retries
-        run: python3 scripts/test-branch-cleanup-once.py
-      - name: Create annotated archive tags and retain legacy branches
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/branch-cleanup-once.py --archive-only --apply
+      - name: State the no-tags policy
+        run: echo "Legacy archive tag creation is disabled; no tags or refs are created or deleted."
