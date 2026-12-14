@@ -64,6 +64,15 @@ class TraderV2ComponentsTest {
     }
 
     @Test
+    fun reducedMotionCombinesLocalPreferenceWithAndroidSystemScale() {
+        assertFalse(shouldReduceMotion(userPreference = false, systemAnimatorDurationScale = 1f))
+        assertFalse(shouldReduceMotion(userPreference = false, systemAnimatorDurationScale = 0.5f))
+        assertTrue(shouldReduceMotion(userPreference = true, systemAnimatorDurationScale = 1f))
+        assertTrue(shouldReduceMotion(userPreference = false, systemAnimatorDurationScale = 0f))
+        assertTrue(shouldReduceMotion(userPreference = true, systemAnimatorDurationScale = 0f))
+    }
+
+    @Test
     fun reducedMotionSkipsEntranceAnimationAndStartsFullyVisible() {
         assertEquals(1f, initialEnterProgress(reducedMotion = true), 0f)
         assertEquals(0f, initialEnterProgress(reducedMotion = false), 0f)
