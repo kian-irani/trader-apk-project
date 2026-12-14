@@ -1,5 +1,5 @@
 # Master Roadmap — Life & Trading Assistant
-> آخرین بازبینی: 2026-12-14؛ baseline جاری main برابر Room schema v14 و full-app backup codec v11 است؛ decode نسخه‌های backup از v1 تا v11 پشتیبانی می‌شود. ممیزی مستقیم ZIP، dependency proof بازنشستگی Legacy و قابلیت‌های پایه Planner/Welcome/Settings تکمیل شده‌اند؛ persistence و revision history ویرایش معامله ادغام شده‌اند؛ Compose Slice C هنوز تحویل نشده و باید با dialog content stateless و تست مستقل از TradingScreen بازاستخراج شود؛ پذیرش UI و Device QA همچنان باز است.
+> آخرین بازبینی: 2026-12-14؛ baseline جاری main برابر Room schema v15 و full-app backup codec v11 است؛ decode نسخه‌های backup از v1 تا v11 پشتیبانی می‌شود. migration افزایشی 14→15 و profile storage به‌صورت local-only اضافه شده‌اند؛ profile-aware backup/restore هنوز در صف توسعه است. ممیزی مستقیم ZIP، dependency proof بازنشستگی Legacy و قابلیت‌های پایه Planner/Welcome/Settings تکمیل شده‌اند؛ persistence و revision history ویرایش معامله ادغام شده‌اند؛ Compose Slice C هنوز تحویل نشده و باید با dialog content stateless و تست مستقل از TradingScreen بازاستخراج شود؛ پذیرش UI و Device QA همچنان باز است.
 > وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
 
 ## Direct ZIP audit — confirmed findings (2026-12-10)
@@ -15,7 +15,7 @@
 
 | فاز | وضعیت | موارد باقی‌مانده برای خروج |
 |---|---|---|
-| A — Foundation | Integrated | Toolchain pin ثابت؛ Room schema v14 و backup codec v11؛ latest main Fast Gate روی SHA دقیق موفق؛ تغییر Major فقط با ماتریس سازگاری |
+| A — Foundation | Integrated | Toolchain pin ثابت؛ Room schema v15 و backup codec v11؛ آخرین Gate موفق روی SHA دقیق 89c8687؛ Gate مهاجرت v15 پس از هم‌ترازی validatorهای مستندات باید اجرا شود؛ تغییر Major فقط با ماتریس سازگاری |
 | B — Onboarding/Settings/Permissions | Integrated | permission denied/revoked، resume/skip، timezone و permission lifecycle روی دستگاه؛ grant/revoke واقعی همچنان Device QA است |
 | C — Life Core | Integrated | Today end-to-end، reminders، timezone/DST، restart و Health Connect واقعی؛ Device QA و UX acceptance باز است |
 | D — Trading Journal/Risk | Core + revision persistence integrated; acceptance open | ویرایش معامله بسته با revision/history و manual mark در لایه داده ادغام شده؛ Compose Slice C هنوز ادغام نشده؛ dialog content باید stateless و تست آن مستقل از TradingScreen باشد؛ metadata و sizing در M3-M4 و UX/accessibility بازند |
@@ -65,7 +65,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 - Room و DataStore
 - Coroutines/Flow و معماری Presentation/Domain/Data
 - JDK 17، Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin 2.3.0 و Android SDK 36 طبق وضعیت Toolchain فعلی ثبت‌شده در CI/ADR.
-- تاریخچه migrationهای اولیه در Git/CHANGELOG نگهداری می‌شود؛ baseline جاری Room schema v14 و full-app backup codec v11 است. KSP snapshotها تولیدی‌اند و دستی ویرایش نمی‌شوند؛ codec فعلی decode سازگار v1 تا v11 را پوشش می‌دهد.
+- تاریخچه migrationهای اولیه در Git/CHANGELOG نگهداری می‌شود؛ baseline جاری Room schema v15 و full-app backup codec v11 است. KSP snapshotها تولیدی‌اند و دستی ویرایش نمی‌شوند؛ codec فعلی decode سازگار v1 تا v11 را پوشش می‌دهد.
 
 نسخه Toolchain تنها پس از بررسی سازگاری Kotlin/Compose/AGP/Gradle/JDK و CI تغییر می‌کند. PRهای Major Dependabot به‌صورت گروهی Merge نمی‌شوند.
 

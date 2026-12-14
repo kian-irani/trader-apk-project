@@ -6,7 +6,7 @@
 - Reconciled active repository guidance with direct-main delivery and exact-SHA CI; added the phase-report template and archived the initial rescue inventory.
 - Reviewed branch inventory 1–40 with evidence-backed C0–C4 decisions; retained only six unique PLAN/test candidates for main re-derivation, with all refs preserved pending final dispositions.
 ### Documentation and delivery process
-- Room schema v15 snapshots 1..15 are generated and committed by the main-only KSP recorder; a non-bot Fast Gate is verifying the new migration after documentation alignment.
+- Room schema v15 snapshots 1..15 are generated and committed by the main-only KSP recorder; the non-bot Fast Gate is awaiting the remaining docs/showcase-validator alignment.
 - Repository guidance documents direct-main delivery, the exact-SHA Fast Gate, and the unverified GitHub ruleset configuration.
 ### Native navigation, localization, motion, accessibility and screenshot provenance
 
