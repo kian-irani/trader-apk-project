@@ -633,4 +633,47 @@
     <string name="mt5_reviewed_history_title">Reviewed notification history</string>
     <string name="mt5_clear_reviewed_history">Clear history</string>
     <string name="mt5_reviewed_event_header">%1$s • %2$s • Ticket %3$s • %4$s</string>
+
+    <string name="trading_profiles_title">Trading profiles</string>
+    <string name="trading_profiles_summary">Use only account and instrument values you entered and confirmed. No broker data or currency conversion is fetched.</string>
+    <string name="trading_profile_add_account">Add account</string>
+    <string name="trading_profile_add_instrument">Add instrument</string>
+    <string name="trading_profile_accounts_title">Accounts</string>
+    <string name="trading_profile_instruments_title">Instruments</string>
+    <string name="trading_profiles_empty_accounts">No account profile yet. Add the account details you want to use.</string>
+    <string name="trading_profiles_empty_instruments">No instrument profile yet. Add the contract and volume details supplied by your broker.</string>
+    <string name="trading_profile_confirmed">Confirmed by you</string>
+    <string name="trading_profile_draft">Draft — sizing disabled</string>
+    <string name="trading_profile_archived">Archived — retained for journal history</string>
+    <string name="trading_profile_archive">Archive</string>
+    <string name="trading_profile_account_values">Balance: %1$s · Equity: %2$s · Risk: %3$s%%</string>
+    <string name="trading_profile_instrument_values">Tick size: %1$s · Tick value: %2$s %3$s · Volume step: %4$s</string>
+    <string name="trading_profile_sizing_title">Offline position sizing for linked open trades</string>
+    <string name="trading_profile_sizing_result">Suggested volume: %1$s · Risk at stop: %2$s %3$s</string>
+    <string name="trading_profile_sizing_unavailable">Sizing unavailable. Check profile confirmation, currency, entry and stop values.</string>
+    <string name="trading_profile_account_editor_title">Account profile</string>
+    <string name="trading_profile_instrument_editor_title">Instrument profile</string>
+    <string name="trading_profile_name">Profile name</string>
+    <string name="trading_profile_currency">Account currency (ISO 4217)</string>
+    <string name="trading_profile_balance">Balance</string>
+    <string name="trading_profile_equity">Equity</string>
+    <string name="trading_profile_risk_basis">Use this capital amount as the risk basis</string>
+    <string name="trading_profile_risk_percent">Risk per trade (%)</string>
+    <string name="trading_profile_manual_entry_notice">All values are entered by you. Confirm only after checking your account or broker contract specification.</string>
+    <string name="trading_profile_save_draft">Save draft</string>
+    <string name="trading_profile_confirm">Confirm profile</string>
+    <string name="trading_profile_symbol">Instrument symbol</string>
+    <string name="trading_profile_contract_size">Contract size</string>
+    <string name="trading_profile_tick_size">Tick size</string>
+    <string name="trading_profile_tick_value">Tick value per lot</string>
+    <string name="trading_profile_tick_currency">Tick value currency (ISO 4217)</string>
+    <string name="trading_profile_min_volume">Minimum volume</string>
+    <string name="trading_profile_max_volume">Maximum volume</string>
+    <string name="trading_profile_volume_step">Volume step</string>
+    <string name="trading_profile_select_account">Account profile for this trade</string>
+    <string name="trading_profile_select_instrument">Instrument profile for this trade</string>
+    <string name="trading_profile_none">Not linked</string>
+    <string name="trading_profile_currency_mismatch">The selected account and P/L currencies must match.</string>
+    <string name="trading_profile_symbol_mismatch">The selected instrument must match the trade symbol.</string>
+
 </resources>
