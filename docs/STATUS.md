@@ -1,37 +1,36 @@
 # وضعیت جاری پروژه
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main baseline: VERSION 1.0-dev · Room schema v14 · full-app backup codec v11.
-Room artifact: source is v14; committed snapshots currently end at v13; Fast Gate generates and validates v14 on the runner.
-CI: Android Debug + Room schema, Workflow lint and Safe topic branch cleanup are green on current main; legacy archive workflow is dispatch-only and read-only.
+Room artifact: snapshots 1..14 are committed; the main-only KSP recorder writes generated snapshots after a Room push, and the next non-bot commit verifies them.
+CI: Android Debug + Room schema, Workflow lint and Safe topic branch cleanup are green on current main.
+
 ## Milestone states
-| شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
+| شناسه | وضعیت | خروجی باقی‌مانده |
 |---|---|---|
-| TRADE-EDIT A/B1 | Implemented | Room v14 / backup v11؛ migration، revision history و backward-restore tests در main هستند. |
-| TRADE-EDIT B2/C | Partial | B2 persistence یکپارچه است؛ Slice C فقط در candidate ادغام‌نشده باقی مانده و خطای آن شکست main نیست؛ تست مستقل Dialog/Host و wiring لازم است. |
-| NATIVE-10 / MT5 | Partial | Parser، inbox ساختاریافته، تطبیق دقیق account+ticket، audit و Undo؛ چرخه اعلان واقعی روی دستگاه نیازمند QA است. |
-| UI-I18N | Partial | Navigation، Wellness، Life، Today و Trading منابع جفت‌شده دارند؛ مهاجرت سایر صفحه‌ها و اسکن کامل باز است. |
-| O4 | Blocked | Navigation Suite با dependency baseline فعلی سازگار نیست؛ adaptive shell باید با Material3 موجود ساخته شود. |
-| UI-MOTION | Partial | local/system reduced-motion و observer موجودند؛ audit انتقال‌ها و Heavy suite باقی است. |
-| UI-A11Y | Partial | semantics مشترک و regressionها موجودند؛ audit صفحه‌ای و TalkBack فیزیکی باقی است. |
-| UI-REFACTOR | Implemented | Wellness، Life و AppNavigation به فایل‌های متمرکز تفکیک شده‌اند. |
-| UI-TODAY-TRADING | Partial | داشبورد و ژورنال اصلی حاضرند؛ responsive، TalkBack و فونت بزرگ باقی است. |
-| UI-SCREENSHOTS | Partial | mockupها و provenance مستندند؛ capture Native پس از پذیرش responsive/accessibility باز است. |
-| NATIVE-15 / RC | Blocked | پذیرش کیفیت، Heavy gate، QA مالک و signing لازم است. |
+| TRADE-EDIT A/B1 | Implemented | Room v14، migration، revision history و backup v11؛ snapshot v14 ثبت شده است. |
+| TRADE-EDIT B2/C | Partial | B2 persistence یکپارچه است؛ Slice C هنوز به تست مستقل Dialog/Host و wiring نیاز دارد. |
+| NATIVE-10 / MT5 | Partial | Inbox، تطبیق دقیق account+ticket، audit و Undo؛ QA چرخه اعلان روی دستگاه باز است. |
+| UI-I18N | Partial | Navigation، Wellness، Life، Today و Trading منابع جفت‌شده دارند؛ مهاجرت سایر صفحه‌ها باز است. |
+| O4 | Ready | adaptive navigation باید با Material3 موجود پیاده شود؛ toolchain ارتقا نمی‌یابد. |
+| UI-MOTION / UI-A11Y | Partial | reduced-motion و semantics مشترک حاضرند؛ Heavy UI، audit صفحه‌ای و TalkBack باقی است. |
+| NATIVE-15 / RC | Blocked | Heavy gate، QA فیزیکی، signing و پذیرش انتشار لازم‌اند. |
+
 ## Verified baseline
 - Runtime بومی Kotlin/Compose و ذخیره‌سازی محلی Room/DataStore است؛ WebView در Android runtime نیست.
-- ۶۱۳ کلید English و Persian جفت و یکسان‌اند؛ bottom navigation از Material vector icons استفاده می‌کند.
-- Backup codec v11 decoder نسخه‌های v1 تا v11 را می‌پذیرد؛ مقادیر ناشناخته جعل نمی‌شوند.
-- Fast Gate روی main سبز است؛ snapshot v14 در runner تولید و validate می‌شود، اما هنوز در tree ثبت‌شده نیست. Workflow lint، retry tests و cleanup policy نیز روی main سبز هستند. هیچ archive tag تازه‌ای در این task ایجاد نشد.
-- آخرین cleanup خودکار: صفر ref حذف شد و ۶۷ ref حفظ شد؛ ممیزی جاری در docs/reports/DOCS-AUDIT.md است.
+- Room schema v14 و snapshotهای پیوستهٔ 1..14 در main ثبت‌اند؛ snapshotها فقط توسط KSP تولید می‌شوند.
+- Backup codec v11، نسخه‌های v1 تا v11 را decode می‌کند؛ مقدار نامعلوم جعل نمی‌شود.
+- ۶۱۳ کلید English و Persian جفت‌اند؛ bottom navigation از Material vector icons استفاده می‌کند.
+- آخرین Fast Gate، Workflow lint و Safe topic branch cleanup روی main موفق‌اند؛ هیچ device QA یا Release از این نتیجه استنباط نمی‌شود.
+
 ## Open work
-- RESCUE-2.2/2.3: راهنماهای مشارکت، docs hub، تنظیمات، READMEها و Roadmap هنوز کامل هم‌راستا نشده‌اند.
-- RESCUE-3: تنها candidate باز باید بسته شود؛ M3-M4 بعداً از Room v14 / backup v11 بازاستخراج می‌شود.
-- RESCUE-4.1/4.2: ۶۶ شاخه واگرا هستند؛ تعیین تکلیف owner و اصلاح manifest باقی است.
-- UI-I18N، O4، UI-MOTION، UI-A11Y و UI-TODAY-TRADING: معیارهای کامل UX، responsive و accessibility بازند.
-- Trade Edit Slice C: فقط در کار ادغام‌نشده است؛ Dialog مستقل، تست Host/state و اتصال نهایی لازم است.
+- RESCUE-2.2/2.3: هم‌راستاسازی READMEها، راهنمای build، roadmap، تنظیمات و گزارش‌ها.
+- RESCUE-3: بررسی محتوای یکتای draft candidate شماره 434 و re-derive کردن موارد ارزشمند روی Room v14 / backup v11.
+- RESCUE-4.1/4.2: تعیین تکلیف مستند هر ۶۶ شاخه و تازه‌سازی manifest پاک‌سازی.
+- Trade Edit Slice C و گروه‌های باقیماندهٔ PLAN طبق ترتیب همان سند ادامه می‌یابند.
+
 ## Needs-User
-- Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
-- Repository rules/security/metadata، milestones، signing، Play Store و GitHub Release edits.
-- حذف دستی refها و Dependabot approval.
+- تنظیمات مدیریتی GitHub و قواعد ruleset؛ وضعیت زنده و enforcement از دسترسی فعلی قابل‌تأیید نیست.
+- QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
+
 ## Next
-1. بازنویسی docs/REPO-SETTINGS.md و docs/REPOSITORY_PROFILE.md بر اساس main-only، بدون الزام PR و با علامت‌گذاری تنظیمات مدیریتی به‌عنوان owner-only/unverified.
+1. ادامهٔ RESCUE-2.2/2.3: تنظیمات مخزن، پروفایل، READMEها و build/roadmap را با مدل direct-main هم‌راستا کن.
