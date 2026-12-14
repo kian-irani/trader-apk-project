@@ -1,6 +1,8 @@
 package ir.trader.journal.ui.navigation
 
 import androidx.navigation.compose.composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import ir.trader.journal.ui.personal.PersonalScreen
 import ir.trader.journal.ui.trading.TradingScreen
 import kotlinx.coroutines.launch
@@ -45,10 +47,30 @@ internal fun NavGraphBuilder.registerPersonalTradingRoutes(
     val mt5CaptureWarning = state.mt5CaptureWarning
 
                 composable(AppDestination.TRADING.route) {
+                    val accountProfiles by container.tradingProfilesRepository
+                        .observeAccounts(includeArchived = true)
+                        .collectAsState(initial = emptyList())
+                    val instrumentProfiles by container.tradingProfilesRepository
+                        .observeInstruments(includeArchived = true)
+                        .collectAsState(initial = emptyList())
                     TradingScreen(
                         trades = trades.orEmpty(),
                         riskEvaluations = riskEvaluations,
                         setups = tradeSetups,
+                        accountProfiles = accountProfiles,
+                        instrumentProfiles = instrumentProfiles,
+                        onSaveAccountProfile = { profile ->
+                            scope.launch { container.tradingProfilesRepository.saveAccount(profile) }
+                        },
+                        onArchiveAccountProfile = { profileId ->
+                            scope.launch { container.tradingProfilesRepository.archiveAccount(profileId) }
+                        },
+                        onSaveInstrumentProfile = { profile ->
+                            scope.launch { container.tradingProfilesRepository.saveInstrument(profile) }
+                        },
+                        onArchiveInstrumentProfile = { profileId ->
+                            scope.launch { container.tradingProfilesRepository.archiveInstrument(profileId) }
+                        },
                         localeTag = settings.localeTag,
                         timezoneId = settings.timezoneId,
                         savedFilters = savedTradeFilters,
