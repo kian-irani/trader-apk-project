@@ -3,6 +3,8 @@ package ir.trader.journal.data
 import android.database.sqlite.SQLiteDatabase
 import androidx.room.Room
 import ir.trader.journal.data.local.Mt5TradeIdentityEntity
+import ir.trader.journal.data.local.TradingAccountProfileEntity
+import ir.trader.journal.data.local.TradingInstrumentProfileEntity
 import ir.trader.journal.data.local.TraderDatabase
 import java.io.File
 import org.json.JSONObject
