@@ -4,7 +4,7 @@
 
 ## Repository metadata
 
-**Default branch:** `main` (live repository metadata).
+**Default branch:** `main`, the only branch of the repository (all other branches were deleted by the owner on 2026-12-15).
 
 **Description**
 
