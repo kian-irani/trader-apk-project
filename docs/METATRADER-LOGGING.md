@@ -39,21 +39,17 @@ Parser فقط قالب شناخته‌شده و محدود اعلان MetaTrader
 - رویداد `DEAL` با حجم کمتر/بیشتر از حجم باز تا زمان پشتیبانی کامل از Partial Close در صف Pending باقی می‌ماند؛ کل معامله به‌اشتباه بسته نمی‌شود.
 - اگر ارز سود اعلان با ارز رکورد ناسازگار باشد، P/L ناسازگار وارد نمی‌شود و هشدار در یادداشت ژورنال ثبت می‌شود.
 - تست‌های Room/Robolectric محدودیت نوع/حجم Close را برای ORDER و Partial Close پوشش می‌دهند؛ ORDER از مسیر open import رد می‌شود؛ فیلد حساب، migration تاریخی 6→7، رد Close بین حساب‌ها، مسیر same-account و حفظ آن در backup آزموده شده‌اند؛ تست Compose مثبت DEAL/منفی ORDER ثابت می‌کند که UI برای ORDER گزینه واردسازی ژورنال ندارد.
-- Full App Backup/Restore فیلد `mt5AccountTicket` را صادر و بازیابی می‌کند؛ رکوردهای قدیمی و بکاپ‌هایی که این فیلد را ندارند با مقدار null باقی می‌مانند. Room schema فعلی v14 و backup codec نسخهٔ 11 است.
-- این پیاده‌سازی auto-matching بر پایه ticket را انجام نمی‌دهد و partial-close accounting هم هنوز وجود ندارد؛ رویداد اعلان به‌تنهایی اثبات تکمیل معامله نیست.
+- Full App Backup/Restore فیلد `mt5AccountTicket` را صادر و بازیابی می‌کند؛ رکوردهای قدیمی و بکاپ‌هایی که این فیلد را ندارند با مقدار null باقی می‌مانند. Room schema فعلی v15 و backup codec نسخهٔ 11 است.
+- تطبیق خودکار در Native پیاده‌سازی شده اما fail-closed است: فقط رویداد DEAL با account معتبر و ticket منبع‌دار که به دقیقاً یک هویت ذخیره‌شده برسد می‌تواند به مرحلهٔ بعد برود؛ ambiguity یا نبود ticket هیچ‌وقت با symbol/side/volume حدس زده نمی‌شود. قبل از ثبت خودکار، Listener هر دو رضایت را دوباره بررسی می‌کند. فقط close با حجم کامل و قیمت/زمان معتبر اعمال می‌شود؛ audit قبل/بعد و Undo محافظت‌شده ثبت می‌شوند. ORDER، POSITION_MODIFIED، partial close، currency متعارض و رویدادهای ناقص/مبهم در Review می‌مانند.
 
-## توسعه مصوب بعدی — Parser، تطبیق و چرخه SL/TP
+## وضعیت پیاده‌سازی فعلی و محدودهٔ باقی‌مانده
 
-قابلیت‌های زیر در محدوده مصوب توسعه قرار دارند و در وضعیت فعلی نباید به‌عنوان پیاده‌سازی‌شده معرفی شوند:
-
-1. **عملیات سفارش:** تشخیص added، modified، canceled/cancelled و expired.
-2. **نوع سفارش:** تشخیص MARKET، BUY/SELL LIMIT، BUY/SELL STOP و STOP_LIMIT؛ مقدار market نباید به‌عنوان قیمت Pending تفسیر شود.
-3. **تغییر پوزیشن:** خواندن مقادیر قبل و بعد از فلش old -> new برای SL و TP؛ مقدار خالی و صفر صریح معانی متفاوت دارند و صفر می‌تواند نشان‌دهنده حذف حد باشد.
-4. **مدل حدها:** Initial SL/TP، Current SL/TP و تاریخچه تغییرات باید مستقل نگهداری شوند. تغییر فعلی نباید مقدار اولیه مورد استفاده در محاسبه R را بازنویسی کند.
-5. **تطبیق رویداد:** ticket سفارش/معامله/پوزیشن همراه با account و server مبنای اصلی است؛ نماد، جهت، حجم و زمان guardهای تکمیلی‌اند. اگر ticket یا هویت حساب/سرور کافی نباشد، رویداد به صف Review می‌رود.
-6. **ترتیب و تکرار:** پردازش batch و تک‌به‌تک، اعلان تکراری، out-of-order، تغییرات ازدست‌رفته و replay باید idempotent و قابل آزمون باشند.
-7. **برابری با موتور مرجع:** بسته اولیه شامل منطق pending order، dedupe، مرتب‌سازی رویدادها، صف خروج قبل از ورود، تغییر چندباره SL/TP، تشخیص دورترشدن SL، partial close و محاسبه R بر پایه حد اولیه است. هر رفتار باید جداگانه با fixture ماسک‌شده ارزیابی شود؛ تا زمان تکمیل مدل و تست‌ها، رفتار پشتیبانی‌نشده Pending باقی می‌ماند.
-8. **اعمال تغییر:** Parser و matcher می‌توانند پیشنهاد ساختاریافته تولید کنند؛ تغییر ژورنال تنها پس از Preview و تأیید کاربر اعمال می‌شود. این جریان هیچ API معاملاتی یا عملیات broker ندارد.
+- Parser Native رویدادهای `ORDER`، `DEAL` و `POSITION_MODIFIED` را به مدل typed تبدیل می‌کند؛ operationهای Added/Modified/Canceled/Cancelled/Expired، نوع‌های Market/Limit/Stop/Stop Limit و decimalهای محلیِ پشتیبانی‌شده را parse می‌کند. قیمت entry، trigger و deal از هم جدا هستند؛ معنای ناکافی به `null` تبدیل می‌شود، نه قیمت ساختگی.
+- هویت order/deal/position به‌صورت ticketهای مستقل String نگهداری می‌شود تا صفرهای ابتدایی حذف نشوند. `based on order #ticket` به‌صورت `relatedOrderTicket` ثبت می‌شود.
+- `POSITION_MODIFIED` شامل old/new SL و TP است؛ حالت نامشخص، Set(value) و Remove(0 صریح) از هم جدا و در Room/backup برای Review ذخیره می‌شوند. این رویداد به‌طور خودکار SL/TP ژورنال را تغییر نمی‌دهد.
+- Matcher برای نتیجهٔ Exact به account عددی معتبر و ticket منبع‌دار نیاز دارد. Server فقط وقتی هر دو طرف آن را دارند مقایسه می‌شود. برخورد چندمعامله‌ای Ambiguous است؛ symbol/side/volume فقط hint هستند و مجوز auto-apply نیستند.
+- Listener پس از ثبت event و بازبینی مجدد دو consent، مسیر transactional auto-apply را فراخوانی می‌کند. فقط DEAL خروج کامل با تطبیق یکتای account + source-backed ticket و دادهٔ قیمت/زمان/ارز معتبر مجاز است. before/after audit و Undo محافظت‌شده ذخیره می‌شوند.
+- Partial-close accounting، خودکارسازی تغییرات Position Modified در ژورنال، و تطبیق کامل همهٔ سناریوهای out-of-order/replay همچنان بازند؛ این رویدادها باید fail-closed و قابل Review بمانند.
 
 ### قرارداد تست
 
@@ -105,12 +101,8 @@ Parser فقط قالب شناخته‌شده و محدود اعلان MetaTrader
 تست Legacy شامل 8 رشته اعلان بود و batch، one-by-one، reversed delivery، redelivery، pending order، exit-before-entry، late SL، widened SL، partial close و profit هزارگان‌دار را بررسی می‌کرد. پوشش صریح تمام Order Typeها و Operationها هنوز ناقص بود.
 
 ### اختلاف دقیق با Native فعلی
-- Parser فعلی فقط `ORDER` و `DEAL` عمومی را مدل می‌کند؛ operationهای Added/Modified/Canceled/Expired و چهار نوع سفارش را نمی‌شناسد.
-- `at market`، trigger price و execution price تفکیک نشده‌اند.
-- `based on order #` و Position Modified old/new parse نمی‌شوند.
-- مدل فعلی یک `referenceTicket` دارد؛ order/deal/position identity مستقل نیست.
-- صفر صریح برای حذف SL/TP با null/unspecified جدا نشده است؛ parser فعلی SL/TP غیرمثبت را رد می‌کند.
-- Repository باید entry/exit semantics را enforce کند؛ وجود DEAL به‌تنهایی برای تشخیص نوع import کافی نیست.
+
+Native دیگر در مرحلهٔ parser عمومی ORDER/DEAL متوقف نیست: operation/type، قیمت‌های معنایی، ticketهای مستقل، related-order ticket و Position Modified old/new را به‌صورت ساختاریافته نگهداری می‌کند. همچنین مسیر exact account + source ticket و auto-apply محدود به full-volume DEAL با audit/Undo وجود دارد. تفاوت‌های باز با بستهٔ Legacy، تطبیق/حسابداری partial close، اجرای امن sequenceهای پیچیده و out-of-order، و تصمیم‌گیری دربارهٔ ثبت تغییرات SL/TP در ژورنال است؛ این موارد تا داشتن مدل و تست سازگار در Review باقی می‌مانند.
 
 **شواهد تصویری:** ZIP سه تصویر UI دارد؛ مالک دو Screenshot مستقل Notification Shade نیز ارسال کرده است. این تصاویر هشت اعلان را نشان می‌دهند: Market Buy/Sell، Dealهای دارای based-on-order، دو Position Modified (یکی تغییر SL و دیگری تغییر TP) و Added/Canceled Sell Limit. این‌ها نیازهای grammar را تأیید می‌کنند؛ login، ticket، قیمت و مقدار مالی تصویرها در سند یا fixture کپی نمی‌شوند.
 

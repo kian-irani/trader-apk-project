@@ -1,5 +1,5 @@
 # Master Roadmap — Life & Trading Assistant
-> آخرین بازبینی: 2026-12-14؛ baseline جاری main برابر Room schema v15 و full-app backup codec v11 است؛ decode نسخه‌های backup از v1 تا v11 پشتیبانی می‌شود. migration افزایشی 14→15 و profile storage به‌صورت local-only اضافه شده‌اند؛ profile-aware backup/restore هنوز در صف توسعه است. ممیزی مستقیم ZIP، dependency proof بازنشستگی Legacy و قابلیت‌های پایه Planner/Welcome/Settings تکمیل شده‌اند؛ persistence و revision history ویرایش معامله ادغام شده‌اند؛ Compose Slice C هنوز تحویل نشده و باید با dialog content stateless و تست مستقل از TradingScreen بازاستخراج شود؛ پذیرش UI و Device QA همچنان باز است.
+> آخرین بازبینی: 2026-12-15؛ baseline جاری main برابر Room schema v15 و full-app backup codec v11 است؛ decode نسخه‌های backup از v1 تا v11 پشتیبانی می‌شود. migration افزایشی 14→15 و profile storage به‌صورت local-only اضافه شده‌اند؛ profile-aware backup/restore هنوز در صف توسعه است. ممیزی مستقیم ZIP، dependency proof بازنشستگی Legacy و قابلیت‌های پایه Planner/Welcome/Settings تکمیل شده‌اند؛ persistence و revision history ویرایش معامله ادغام شده‌اند؛ Compose Slice C هنوز تحویل نشده و باید با dialog content stateless و تست مستقل از TradingScreen بازاستخراج شود؛ پذیرش UI و Device QA همچنان باز است.
 > وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
 
 ## Direct ZIP audit — confirmed findings (2026-12-10)
@@ -11,16 +11,16 @@
 - Alarms نسخه قدیمی Tehran/Saturday based است و exact/inexact fallback، skip دیرکرد ۱۵ دقیقه و receiver reboot/update دارد؛ Native باید lifecycle را با تست مستقل بازتولید کند.
 - تمام جزئیات اجرایی باز، از جمله سه علت مستقل persistence و موارد UI/UX، فقط در docs/PLAN.md ثبت می‌شوند؛ این Roadmap معیارهای مرحله‌ای و زمینه محصول را نگه می‌دارد.
 
-## Phase acceptance audit — 2026-12-14
+## Phase acceptance audit — 2026-12-15
 
 | فاز | وضعیت | موارد باقی‌مانده برای خروج |
 |---|---|---|
-| A — Foundation | Integrated | Toolchain pin ثابت؛ Room schema v15 و backup codec v11؛ Android Debug + Room schema و snapshot validation روی exact SHA `8bb6ff0` سبز؛ تغییر Major فقط با ماتریس سازگاری |
+| A — Foundation | Integrated | Toolchain pin ثابت؛ Room schema v15 و backup codec v11 با decoder سازگار v1–v11؛ Android Debug + Room schema و snapshot validation روی main سبز؛ تغییر نسخه فقط با ماتریس سازگاری |
 | B — Onboarding/Settings/Permissions | Integrated | permission denied/revoked، resume/skip، timezone و permission lifecycle روی دستگاه؛ grant/revoke واقعی همچنان Device QA است |
 | C — Life Core | Integrated | Today end-to-end، reminders، timezone/DST، restart و Health Connect واقعی؛ Device QA و UX acceptance باز است |
-| D — Trading Journal/Risk | Core + revision persistence integrated; acceptance open | ویرایش معامله بسته با revision/history و manual mark در لایه داده ادغام شده؛ Compose Slice C هنوز ادغام نشده؛ M3-M4 domain sizing و Room v15 profile storage/migration سبز است ولی backup/restore و repository/UI wiring بازند؛ UX/accessibility نیز باز است |
-| E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، notification variants و عدم افشای raw payload؛ ambiguity، breakeven، ordering و hedged selection تست‌های خودکار دارند |
-| F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device هنوز باید بررسی شوند |
+| D — Trading Journal/Risk | Core + revision persistence integrated; acceptance open | ویرایش معامله بسته با revision/history و manual mark در لایه داده ادغام شده؛ Compose Slice C هنوز باز است؛ M3–M4 domain sizing و Room v15 profile storage/migration در main حاضرند، اما backup v12 و repository/UI wiring بازند؛ UX/accessibility نیز باز است |
+| E — MT5 read-only | Pipeline integrated; physical QA open | parser/inbox و تطبیق یکتای account + source-backed ticket حاضرند؛ فقط full-volume DEAL close با match یکتا auto-apply می‌شود و before/after audit و Undo دارد؛ Position Modified برای Review می‌ماند، partial close پشتیبانی نمی‌شود و lifecycle واقعی نیازمند QA است |
+| F — Backup/Restore | Implementation + automated recovery tests integrated; profile-aware v12 open | codec فعلی v11 و decode سازگار v1–v11 است؛ serialize/restore پروفایل‌های account/instrument و trade references در v12 و سپس repository/UI wiring باز است؛ SAF/process/physical recovery QA نیز باز است |
 | G — Reports | K3 implemented; Fast Gate on exact main SHA passed; Heavy QA open | stop-based R drawdown, loss streak, symbol/weekday, low-sample warning, currency/account isolation and DST-safe local-calendar boundaries |
 | H — Security/Accessibility/Performance | Partial | reduced-motion policy و semantics اجزای مشترک ادغام شده‌اند؛ localization صفحه‌ای، RTL/LTR، TalkBack، focus/touch targets، font scale، Heavy matrix و physical QA بازند |
 | I — Native/Legacy retirement | Legacy archive and regression harness integrated; device QA open | clean install/upgrade/restart، backup، reminders و MT5 باید روی دستگاه واقعی بررسی شوند |
@@ -67,7 +67,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 - JDK 17، Gradle Wrapper 8.14.8، AGP 8.13.0، Kotlin 2.3.0 و Android SDK 36 طبق وضعیت Toolchain فعلی ثبت‌شده در CI/ADR.
 - تاریخچه migrationهای اولیه در Git/CHANGELOG نگهداری می‌شود؛ baseline جاری Room schema v15 و full-app backup codec v11 است. KSP snapshotها تولیدی‌اند و دستی ویرایش نمی‌شوند؛ codec فعلی decode سازگار v1 تا v11 را پوشش می‌دهد.
 
-نسخه Toolchain تنها پس از بررسی سازگاری Kotlin/Compose/AGP/Gradle/JDK و CI تغییر می‌کند. PRهای Major Dependabot به‌صورت گروهی Merge نمی‌شوند.
+Dependabot غیرفعال است. هر تغییر dependency یا toolchain فقط به‌عنوان task صریح PLAN، پس از بررسی سازگاری Kotlin/Compose/AGP/Gradle/JDK و CI انجام می‌شود؛ ارتقای خودکار یا دسته‌ای انجام نمی‌شود.
 
 ### لایه‌های منطقی
 1. Presentation: Compose screens، ViewModels/StateFlow، Navigation و UI state.
@@ -81,7 +81,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 - بازیابی پس از توقف فرایند باید قبل از در دسترس قرارگرفتن UI تکمیل شود.
 - MT5: مجوز Notification Access اندروید + رضایت مستقل داخل برنامه؛ هر کدام لغو شد Capture متوقف شود.
 - از نگهداری متن خام اعلان و داده حساس غیرضروری خودداری شود؛ رویدادهای مبهم وارد صف بررسی شوند.
-- Position sizing پولی تا زمان وجود موجودی و Contract metadata معتبر غیرفعال است.
+- Position sizing پولی تا تکمیل و تأیید صریح هر دو profile حساب و ابزار، و تطبیق نماد/ارز، غیرفعال است؛ هیچ مقدار مالی یا قراردادی حدس زده نمی‌شود.
 
 ## 4. نقشه ماژول‌های محصول
 
@@ -128,7 +128,7 @@ Life & Trading Assistant یک **اپلیکیشن جامع Native Android** با 
 **شناسه:** NATIVE-10 
 **وضعیت:** pipeline Native پیاده‌سازی‌شده؛ Device QA باز 
 خروجی: NotificationListenerService، دو Gate رضایت، allowlist بسته‌ها، parser ساختاریافته، dedupe، Room inbox، review/edit/discard و import صریح. واردسازی معامله باز فقط از DEAL انجام می‌شود؛ شناسه حساب MT5 روی رکورد واردشده ذخیره می‌شود و Close ژورنال فقط برای DEAL با حجم کامل و حساب منطبق پذیرفته می‌شود. در UI نیز دکمه‌های «ثبت معامله باز» و «ثبت خروج» فقط برای DEAL نمایش داده می‌شوند؛ ORDER فقط قابل اصلاح/بررسی/حذف است. 
-خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. Pending queue، replay/dedupe، ورود DEAL، account/ticket matching و کنترل ORDER در source و regressionها پیاده شده‌اند؛ partial close و Position Modified تا تکمیل persistence سازگار fail-closed می‌مانند.
+خروج: اعطا/لغو مجوز، restart، عدم Capture پس از لغو، payloadهای واقعی و مبهم، retention و حریم خصوصی روی گوشی واقعی. Pending queue، replay/dedupe، exact account + source-backed ticket matching و auto-apply محدود به full-volume DEAL با audit/Undo در source حاضرند؛ ORDER و Position Modified خودکار اعمال نمی‌شوند و partial close fail-closed می‌ماند.
 
 Workstream NATIVE-10.10: تست‌های consent gate برای disabled/enabled Notification Access و persistence هنگام Save وجود دارند؛ مجوز Android خودکار اعطا نمی‌شود و grant/revoke/restart واقعی همچنان Device QA است.
 
@@ -375,4 +375,4 @@ Community/analysis sharing، billing/subscriptions، multi-broker connectors، o
 
 ## 12. Owner-only acceptance and release gates
 
-These actions require the owner's direct access and must never be reported as completed by CI: physical acceptance on Galaxy A53 (MT5 consent/revoke/restart, Health Connect, SAF, alarms/Doze/reboot, RTL/TalkBack/font scale and install/upgrade); repository rulesets, required-check and security configuration, repository description/topics/social preview, milestones, branch-ref deletion and archive execution, and Dependabot approvals; GitHub Release edits, production signing, Play Store submission and explicit Release Candidate approval. Device and release evidence remains separate from automated CI.
+Only these actions require owner direct access and must never be reported as completed by CI: (1) physical acceptance on Galaxy A53 (MT5 consent/revoke/restart, Health Connect, SAF, alarms/Doze/reboot, RTL/TalkBack/font scale and install/upgrade); (2) GitHub Settings verification/configuration, including rulesets, required checks, security settings, repository metadata, Pages and social preview. CI does not prove physical acceptance, production signing or store publication; those remain explicit release gates and cannot be inferred from a green build.

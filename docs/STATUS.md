@@ -11,7 +11,7 @@ GitHub Settings: active branch protection cannot be verified through the integra
 | TRADE-EDIT A/B1 | Implemented | Room v15، migration، revision history و backup v11. |
 | TRADE-EDIT B2/C | Partial | B2 persistence موجود؛ Slice C تست stateless Dialog/Host و wiring می‌خواهد. |
 | M3-M4 | Partial | Domain validator/sizer و Room v15 profile storage/migration CI-green؛ profile-aware backup/restore و repository/UI wiring باز است. |
-| NATIVE-10 / MT5 | Partial | Inbox، matching، audit و Undo حاضر؛ device lifecycle QA باز است. |
+| NATIVE-10 / MT5 | Partial | Inbox، exact account+source-ticket matching و auto-apply محدود به DEAL خروج کامل با audit/Undo حاضر؛ device lifecycle QA باز است. |
 | UI-I18N | Partial | Navigation، Wellness، Life، Today و Trading localized؛ بقیه صفحه‌ها بازند. |
 | O4 | Partial | NavigationBar در compact حاضر؛ NavigationRail برای Medium/Expanded با APIهای stable موجود باقی است. |
 | UI-MOTION / UI-A11Y | Partial | reduced-motion و semantics مشترک حاضر؛ Heavy UI و audit صفحه‌ای باز است. |

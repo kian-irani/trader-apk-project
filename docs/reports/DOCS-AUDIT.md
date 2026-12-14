@@ -1,6 +1,6 @@
 # Documentation and repository truth audit
 Date: 2026-12-15
-Current baseline: `main` at `fb929c928d0708bb29d18bcfd2941be00a969eaa`; Android Debug + Room schema and Safe topic branch cleanup both succeeded on this exact SHA (CI run 49401999091; cleanup run 49401999136).
+Current baseline: `main` at `5b44ac407b86036e3a1502d254c4089d62ae18b4`; Android Debug + Room schema and Safe topic branch cleanup both succeeded on this exact SHA (CI run 49408858114; cleanup run 49408858182).
 Scope: post-deletion repository state, current docs baseline and remaining owner-only verification.
 
 ## Verified state
@@ -15,6 +15,10 @@ Scope: post-deletion repository state, current docs baseline and remaining owner
 | Room automation | `room-schema-autorecord.yml` is the active main recorder; `room-schema-record.yml` is retired/manual-only. | Verified |
 | CI | Android Debug + Room schema and safe cleanup succeeded on the current main SHA. | Green on exact SHA |
 | Legacy / Pages | Latest observed Legacy archive regression and Pages deployment runs succeeded on their respective main commits. | Latest observed success |
+
+## Documentation consistency
+- Native safety/runtime/quality, documentation policy, local link validation and README showcase consistency passed on the current baseline. The repository-state report link is present in docs/README.md.
+- Living technical docs name Room v15 and full-app backup codec v11; legacy decode coverage is v1–v11. Profile-aware codec v12 remains the next implementation slice.
 
 ## Canonical evidence
 - Full repository evidence, workflow references and exact SHAs: [REPO-STATE-2026-12-15.md](REPO-STATE-2026-12-15.md).

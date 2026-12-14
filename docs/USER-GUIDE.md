@@ -22,10 +22,10 @@ Workout plans, sessions and exercise sets are stored locally. Hydration, optiona
 Personal tasks, calendar events and finance transactions are available in the Native personal area. Currency and amount values are user-provided; the app is not a banking integration.
 
 ## Trading journal
-Trades are manually entered and can be edited/deleted. The trading checklist and R-multiple metrics support post-trade review. Monetary position sizing is intentionally unavailable until valid account balance and instrument contract metadata are explicitly configured and validated.
+Trades can be entered manually and edited/deleted. The trading checklist and R-multiple metrics support post-trade review. Monetary position sizing remains disabled until both a local account profile and a matching instrument profile are complete and explicitly confirmed; unknown balances or contract values are never inferred.
 
 ## MetaTrader
-MT5 notification capture is optional and requires both Android Notification Access and explicit in-app Auto Journal consent. The Native listener accepts supported MetaTrader 4/5 packages, parses recognized formats into a local Room review inbox and does not persist raw notification text. Review, edit, discard and trade import are user-controlled; import requires confirmation. Real-device grant/revoke/restart and broker-format QA remain open.
+MT5 notification capture is optional and requires both Android Notification Access and explicit in-app Auto Journal consent. The Native listener accepts supported MetaTrader 4/5 packages, parses recognized formats into a local Room inbox and never persists raw notification text. Only a full-volume close DEAL with a unique exact account plus source-backed ticket match can be applied automatically; the before/after audit and guarded Undo are retained. ORDER, POSITION_MODIFIED, partial, ambiguous and unsupported events remain in Review. Manual trade import remains user-controlled and requires confirmation. Real-device grant/revoke/restart and broker-format QA remain open.
 
 ## Data and privacy
 Records are local-first. No cloud account, backend or multi-device sync is provided by the current Native MVP. Full-app Backup/Restore is implemented with encrypted SAF export/import and recovery safeguards; physical-device recovery QA remains open. Export a backup before uninstalling or changing devices.

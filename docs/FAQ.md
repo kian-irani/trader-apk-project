@@ -22,7 +22,7 @@ No. No cloud account or synchronization service is part of the current Native MV
 
 ## Does it calculate position size?
 
-Monetary position sizing is disabled until valid account balance and instrument contract metadata are explicitly available.
+Monetary position sizing is disabled until both the user-entered account profile and matching instrument profile are complete and explicitly confirmed, including the required balance, contract, tick, volume-step and currency values. Missing values are never guessed.
 
 ## Is the app financial advice?
 

@@ -1,6 +1,6 @@
 # Build, Test & CI Guide
 
-> Reviewed: 2026-12-14  
+> Reviewed: 2026-12-15  
 > Canonical platform: Native Android  
 > Current source of truth: [STATUS.md](STATUS.md)
 > Quick local build commands: [BUILDING.md](BUILDING.md)
@@ -18,9 +18,9 @@ The currently documented baseline is:
 - Kotlin/Compose plugin 2.3.0
 - Android SDK 36
 - Room schema v15 (generated snapshots 1..15; never edit by hand)
-- Full-app backup codec v11 (backward decode coverage for v1–v10)
+- Full-app backup codec v11 (backward decode coverage for v1–v11)
 
-Always confirm actual versions from the committed Gradle files and ADR before changing this table. Do not copy versions from old Dependabot PRs. Major Gradle, AGP or Kotlin changes must be validated as a coordinated compatibility matrix.
+Always confirm actual versions from the committed Gradle files and ADR before changing this table. Dependabot is disabled; dependency and toolchain changes are explicit PLAN tasks and must be validated as a coordinated compatibility matrix on the exact main SHA.
 
 ## 3. Local prerequisites
 

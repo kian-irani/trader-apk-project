@@ -10,7 +10,7 @@
 
 - Kotlin و Jetpack Compose / Material 3
 - AndroidX Activity و Navigation
-- Room برای داده ساختاریافته؛ Room schema فعلی v14 با snapshot تولیدشده توسط KSP در `app/schemas`.
+- Room برای داده ساختاریافته؛ Room schema فعلی v15 با snapshotهای پیوستهٔ تولیدشده توسط KSP در `app/schemas`.
 - full-app backup codec v11؛ decode سازگار نسخه‌های v1 تا v11 و عدم ورود PIN/تصاویر معامله به backup.
 - DataStore Preferences برای تنظیمات سبک
 - Coroutines و Flow
@@ -62,7 +62,7 @@ Alarm/Notification باید وضعیت مجوز، Exact Alarm fallback، reboot�
 - Local-first/Offline-first؛ Backend، Cloud Sync، Analytics و داده بازار آنلاین در MVP وجود ندارد.
 - هیچ رمز بروکر دریافت نمی‌شود و هیچ سفارش/پوزیشن MT5 باز، بسته یا ویرایش نمی‌شود.
 - داده حساس اعلان/سلامت/مالی در Log، Screenshot یا Artifact عمومی قرار نمی‌گیرد.
-- Position sizing پولی تا وجود balance و contract metadata معتبر غیرفعال است.
+- Position sizing پولی فقط پس از تکمیل و تأیید صریح پروفایل حساب و پروفایل ابزارِ منطبق از نظر نماد/ارز فعال می‌شود؛ هیچ balance، tick value یا lot size حدس زده نمی‌شود.
 - Permissionها با rationale، اقدام صریح و امکان revoke مدیریت می‌شوند.
 
 ## تست و شواهد
