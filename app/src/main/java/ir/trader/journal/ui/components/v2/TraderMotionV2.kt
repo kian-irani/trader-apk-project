@@ -33,8 +33,8 @@ internal fun shouldAnimateEnter(reducedMotion: Boolean): Boolean = !reducedMotio
 @Composable
 fun Modifier.traderEnter(index: Int = 0): Modifier {
     val reduced = rememberReducedMotion()
-    val progress = remember { Animatable(initialEnterProgress(reduced)) }
-    LaunchedEffect(Unit) {
+    val progress = remember(reduced) { Animatable(initialEnterProgress(reduced)) }
+    LaunchedEffect(reduced, index) {
         if (shouldAnimateEnter(reduced)) {
             delay(index.coerceIn(0, 8) * 40L)
             progress.animateTo(1f, TraderMotion.standardTween<Float>())
@@ -53,14 +53,18 @@ fun TraderSkeletonBlock(
     height: Dp = 16.dp,
 ) {
     val reduced = rememberReducedMotion()
-    val transition = rememberInfiniteTransition(label = "skeleton")
-    val pulse by transition.animateFloat(
-        initialValue = 0.35f,
-        targetValue = 0.8f,
-        animationSpec = infiniteRepeatable(tween(durationMillis = 900), RepeatMode.Reverse),
-        label = "skeleton_alpha",
-    )
-    val alpha = if (reduced) 0.6f else pulse
+    val alpha = if (reduced) {
+        0.6f
+    } else {
+        val transition = rememberInfiniteTransition(label = "skeleton")
+        val pulse by transition.animateFloat(
+            initialValue = 0.35f,
+            targetValue = 0.8f,
+            animationSpec = infiniteRepeatable(tween(durationMillis = 900), RepeatMode.Reverse),
+            label = "skeleton_alpha",
+        )
+        pulse
+    }
     Box(
         modifier = modifier
             .fillMaxWidth()
