@@ -331,7 +331,7 @@ class RoomMigrationFixtureTest {
             )
             assertEquals("trade-v12", migrated.mt5TradeIdentityDao().getForTrade("trade-v12").single().tradeId)
             assertEquals(
-                14,
+                15,
                 database.query("PRAGMA user_version").use { cursor ->
                     cursor.moveToFirst()
                     cursor.getInt(0)
