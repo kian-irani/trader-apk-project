@@ -1,4 +1,6 @@
-## Unreleased — Native navigation and localization guard
+## Unreleased — Native navigation, localization and motion policy
+
+- Add a persistent local reduced-motion preference, combine it with Android's animator-duration scale, observe system changes during runtime, and keep list entrance/skeleton behavior static when motion is reduced.
 
 - Replace bottom-navigation text glyphs with Material vector ImageVector icons while preserving route selection and destination labels.
 - Move navigation labels, app header, shared back/settings text, Today entry labels and the missing-template message into paired English/Persian Android resources.
