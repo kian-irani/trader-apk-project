@@ -153,7 +153,11 @@ class TradeEditRepositoryTest {
             database.tradeRecordDao().upsert(closedTrade().copy(id = "closed"))
             val closedMark = repository.setManualMark("closed", 2_005.0, 3_300L) as ManualMarkResult.Rejected
             assertEquals(ManualMarkError.TRADE_CLOSED, closedMark.error)
-            val missing = repository.setManualMark("missing", 2_005.0, 3_300L) as ManualMarkResult.Rejected
+            database.tradeRecordDao().upsert(open.copy(id = "no-risk", stopLoss = null, initialStopLoss = null))
+            val noRisk = repository.setManualMark("no-risk", 2_005.0, 3_400L) as ManualMarkResult.Rejected
+            assertEquals(ManualMarkError.NO_VALID_RISK, noRisk.error)
+            assertNull(database.tradeRecordDao().getById("no-risk")!!.manualMarkPrice)
+            val missing = repository.setManualMark("missing", 2_005.0, 3_500L) as ManualMarkResult.Rejected
             assertEquals(ManualMarkError.TRADE_NOT_FOUND, missing.error)
         } finally {
             database.close()
