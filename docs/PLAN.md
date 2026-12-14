@@ -62,9 +62,9 @@
 
 
 ## 5. UI-REFACTOR — شکستن فایل‌های بزرگ بدون تغییر رفتار
-**وضعیت: Ready؛ فقط استخراج ساختاری، نه بازطراحی هم‌زمان.**
+**وضعیت: In Progress — Wellness از فایل ۷۳۱ خطی به چهار فایل کمتر از ۴۰۰ خط استخراج شده؛ تست exact-head باقی است.**
 
-- [ ] WellnessScreens.kt را به screen entry، workout، hydration/nutrition و focus components تقسیم کن؛ هر فایل هدف کمتر از 400 خط.
+- [ ] WellnessScreens.kt را به screen entry مستقل، WorkoutSection.kt، HydrationNutritionSections.kt و FocusSection.kt تقسیم کن؛ هر فایل کمتر از 400 خط؛ state/callback/lifecycle فعلی حفظ شود (استخراج انجام شده، CI exact-head باقی است).
 - [ ] LifeScreens.kt را به Sleep، Habits و Reminders تقسیم کن.
 - [ ] AppNavigation.kt را به root scaffold، route graph و extensionهای route به تفکیک feature تقسیم کن؛ wiring container/repository در سطح root بماند.
 - [ ] private state و callbackها را از مرز feature عبور نده؛ state hoisting و lifecycle موجود حفظ شود.
