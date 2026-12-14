@@ -269,6 +269,9 @@ class RoomMigrationTest {
         database.execSQL("DROP TABLE IF EXISTS trade_edit_history")
         database.execSQL("DROP TABLE IF EXISTS trading_account_profiles")
         database.execSQL("DROP TABLE IF EXISTS trading_instrument_profiles")
+        database.execSQL("DROP TABLE IF EXISTS trade_edit_history")
+        database.execSQL("DROP TABLE IF EXISTS trading_account_profiles")
+        database.execSQL("DROP TABLE IF EXISTS trading_instrument_profiles")
         database.execSQL(
             """
             CREATE TABLE mt5_notification_inbox_v12 (
