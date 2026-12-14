@@ -159,3 +159,27 @@ Review branches 11–20 against the same fixed baseline, verify the newest compl
 ## Next
 
 Refresh the cleanup candidate manifest only after reconciling all six C2 candidates with current PLAN acceptance; then continue with the first Ready product slice in PLAN.
+
+
+## Post-deletion recovery — 2026-12-15
+
+The owner removed all non-`main` branch refs. Each C2 tip below was then fetched successfully as a commit by its exact SHA through the GitHub commit endpoint. The original branch refs were not recreated, and no archive tag was created or removed.
+
+| Candidate branch | Tip SHA | Retrievable (method) | PLAN slice it feeds |
+|---|---|---|---|
+| `feat/local-app-lock-delivery-20261214` | `4851fc6d6250f140c1bd3c55bbbd7c89b9fb10bc` | Yes — exact commit SHA fetch | O1: app-lock settings UI, BiometricPrompt/device-credential lifecycle, and security/Compose tests; reconcile with main-owned policy and repository. |
+| `feat/n1-n3-life-trading-insights-v2` | `dbaeed8ea67965a4e496e72d85a177f4f0f1a967` | Yes — exact commit SHA fetch | N1–N3: re-derive only the accepted local analytics, score-versioning and editable weekly-review slices; revalidate sample-size, timezone and missing-data acceptance. |
+| `feat/native-remaining-screen-states` | `a7c4114631a77212c44fa6bbc2520e634a6d9bb5` | Yes — exact commit SHA fetch | UI-I18N / Today-Dashboard: re-derive the DailyTimeline shared empty-state presentation and focused Compose regression only. |
+| `feat/p1-b-backup-legacy-fixtures-v2` | `344e93b58f4b962deadec10647252f04e4fd4b1e` | Yes — exact commit SHA fetch | M3–M4 backup slice: add the missing encrypted v1 end-to-end restore/data-preservation fixture while retaining all existing decoder and resilience tests. |
+| `feat/trade-edit-compose-slice-c-20261214` | `33a0649e2b93686cf5598449ad357843766dde5e` | Yes — exact commit SHA fetch | RESCUE-5.1–5.4: stateless history/price/clear dialog content, direct independent `setContent` tests, host/state unit tests, then TradingScreen wiring. |
+| `feat/trading-profiles-risk-sizing-20261214` | `2e3a5e84be14204bc6246bdb5343ca93812e08de` | Yes — exact commit SHA fetch | M3–M4: profile-aware backup codec v12/restore coverage and then repository mapping/UI wiring. The domain and Room v15 migration already have separate green main slices; do not copy branch snapshots or migration artifacts. |
+
+### Draft PR #434
+
+The PR's head SHA is `2e3a5e84be14204bc6246bdb5343ca93812e08de`, identical to the M3–M4 candidate above. The live PR record now reports `closed`, `draft=true`, and `merged=false`. The head commit remains retrievable directly by SHA. Closing the draft did not delete the commit object or turn it into a merge; all selected value must still be re-derived as small PLAN commits on `main`.
+
+### Recovery conclusion
+
+- All six C2 tips are retrievable by exact SHA; no candidate needs reconstruction because of an unavailable commit.
+- Recovery means reading the commit and porting only accepted PLAN scope. It never means recreating a branch or tag, copying an old Room snapshot, or merging a historical change set wholesale.
+- The current PLAN order remains authoritative. Retrievability does not mark any product acceptance box complete.
