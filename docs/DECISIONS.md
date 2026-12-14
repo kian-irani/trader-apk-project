@@ -35,3 +35,13 @@ Current implementation state belongs in [STATUS.md](STATUS.md), task progress in
 - **Context:** The Native UI contains widespread historical Persian literals; enforcing a full-tree zero-literal rule in one commit would block unrelated safe delivery, while a narrow scanner must not be mistaken for full localization completion.
 - **Decision:** Move every touched screen's visible copy to paired default-English and Persian Android resources. The Kotlin scanner understands regular/triple-quoted strings, Unicode escapes and comments; CI initially scans only migrated Navigation files and tests resource-key parity. Expand the scoped path list with each completed screen, then remove the scope restriction only after the full UI tree reaches zero Persian/Arabic literals.
 - **Consequence:** Navigation is localized first; the persisted app locale must configure both Android resources and layout direction. All other UI copy remains an explicit open task in PLAN until migrated and verified.
+
+## DEC-2026-12-14-04 — O4 adaptive navigation dependency boundary
+- **Context:** Material3 Navigation Suite is absent from the pinned classpath; adaptive 1.3.0 requires AGP 9.1 and compileSdk 37 while the app uses AGP 8.13/compileSdk 36.
+- **Decision:** Do not upgrade the Android toolchain solely for the adaptive shell. Keep O4 Blocked until a stable NavigationBar/Rail implementation is proven compatible with the current baseline.
+- **Consequence:** No incompatible adaptive dependency or failed shell implementation is merged.
+
+## DEC-2026-12-14-05 — Reduced-motion precedence
+- **Context:** A persistent local preference must not override Android accessibility settings.
+- **Decision:** Local reduceMotion defaults off; Android animator-duration scale zero always forces reduced motion, regardless of the local toggle. Store the preference only in DataStore.
+- **Consequence:** Reusable motion components share one policy; system changes are observed while the app is active.
