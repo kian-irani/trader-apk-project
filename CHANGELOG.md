@@ -1,5 +1,7 @@
 ## Unreleased — Native navigation, localization, motion, accessibility and screenshot provenance
 
+- Reconcile the architecture, build guide, roadmap, feature inventory and bilingual project summaries with the current Native Room v14 / backup codec v11 baseline and evidence-backed milestone states.
+
 - Audit screenshot provenance, remove legacy WebView PNGs with account-identifying content from current paths, and clarify which Robolectric baselines are active versus stale.
 
 - Split the Wellness Compose implementation into screen entry, workout, hydration/nutrition, and focus files without changing UI behavior or state ownership.
