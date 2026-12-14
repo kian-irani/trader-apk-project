@@ -31,6 +31,8 @@ import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeMistakeTag
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.TradeSetup
+import ir.trader.journal.domain.model.TradingAccountProfile
+import ir.trader.journal.domain.model.TradingInstrumentProfile
 import ir.trader.journal.domain.calendar.PersianDigits
 import ir.trader.journal.domain.trading.TradeNotesCodec
 import java.util.Currency
@@ -42,6 +44,8 @@ internal fun TradeEditorDialog(
     initial: TradeRecord?,
     defaultSymbol: String,
     setups: List<TradeSetup>,
+    accountProfiles: List<TradingAccountProfile> = emptyList(),
+    instrumentProfiles: List<TradingInstrumentProfile> = emptyList(),
     onDismiss: () -> Unit,
     onSave: (TradeRecord) -> Unit,
 ) {
@@ -55,6 +59,12 @@ internal fun TradeEditorDialog(
     var pnl by remember(initial) { mutableStateOf(initial?.profitLoss?.toString().orEmpty()) }
     var accountAlias by remember(initial) { mutableStateOf(initial?.accountAlias.orEmpty()) }
     var profitCurrencyCode by remember(initial) { mutableStateOf(initial?.profitCurrencyCode.orEmpty()) }
+    var selectedAccountProfileId by remember(initial) { mutableStateOf(initial?.accountProfileId) }
+    var selectedInstrumentProfileId by remember(initial) { mutableStateOf(initial?.instrumentProfileId) }
+    val selectedAccountProfile = accountProfiles.firstOrNull { it.id == selectedAccountProfileId }
+    val selectedInstrumentProfile = instrumentProfiles.firstOrNull { it.id == selectedInstrumentProfileId }
+    val selectableAccountProfiles = accountProfiles.filter { it.isConfirmed && (!it.isArchived || it.id == initial?.accountProfileId) }
+    val selectableInstrumentProfiles = instrumentProfiles.filter { it.isConfirmed && (!it.isArchived || it.id == initial?.instrumentProfileId) }
     val decoded = remember(initial) { TradeNotesCodec.decode(initial?.notes) }
     var notes by remember(initial) { mutableStateOf(decoded.first) }
     var checklist by remember(initial) { mutableStateOf(decoded.second) }
@@ -72,13 +82,19 @@ internal fun TradeEditorDialog(
     val sellStopLossError = stringResource(R.string.trade_validation_sell_stop_loss)
     val sellTakeProfitError = stringResource(R.string.trade_validation_sell_take_profit)
     val genericTradeValidationError = stringResource(R.string.trade_validation_generic)
+    val profileCurrencyMismatch = stringResource(R.string.trading_profile_currency_mismatch)
+    val profileSymbolMismatch = stringResource(R.string.trading_profile_symbol_mismatch)
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(if (initial == null) "ثبت معامله" else "ویرایش معامله") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                OutlinedTextField(symbol, { symbol = it.uppercase().filter { c -> c.isLetterOrDigit() || c in "._-" }.take(16) },
+                OutlinedTextField(symbol, { value ->
+                    val normalized = value.uppercase().filter { c -> c.isLetterOrDigit() || c in "._-" }.take(16)
+                    symbol = normalized
+                    if (selectedInstrumentProfile?.symbol != normalized) selectedInstrumentProfileId = null
+                },
                     label = { Text("نماد") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("trade_symbol"))
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     FilterChip(selected = direction == TradeDirection.BUY, onClick = { direction = TradeDirection.BUY }, label = { Text("خرید") }, modifier = Modifier.testTag("trade_direction_buy"))
@@ -90,6 +106,47 @@ internal fun TradeEditorDialog(
                 OutlinedTextField(exit, { exit = it }, label = { Text("قیمت خروج؛ خالی = باز") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(volume, { volume = it }, label = { Text("حجم (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(pnl, { pnl = it }, label = { Text("سود/زیان پولی (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth().testTag("trade_profit_loss"))
+                Text(stringResource(R.string.trading_profile_select_account), style = MaterialTheme.typography.labelLarge)
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                    FilterChip(
+                        selected = selectedAccountProfileId == null,
+                        onClick = { selectedAccountProfileId = null },
+                        label = { Text(stringResource(R.string.trading_profile_none)) },
+                        modifier = Modifier.testTag("trade_account_profile_none"),
+                    )
+                    selectableAccountProfiles.forEach { profile ->
+                        FilterChip(
+                            selected = selectedAccountProfileId == profile.id,
+                            onClick = {
+                                selectedAccountProfileId = profile.id
+                                accountAlias = profile.name
+                                profitCurrencyCode = profile.currencyCode
+                            },
+                            label = { Text("${profile.name} · ${profile.currencyCode}") },
+                            modifier = Modifier.testTag("trade_account_profile_${profile.id}"),
+                        )
+                    }
+                }
+                Text(stringResource(R.string.trading_profile_select_instrument), style = MaterialTheme.typography.labelLarge)
+                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                    FilterChip(
+                        selected = selectedInstrumentProfileId == null,
+                        onClick = { selectedInstrumentProfileId = null },
+                        label = { Text(stringResource(R.string.trading_profile_none)) },
+                        modifier = Modifier.testTag("trade_instrument_profile_none"),
+                    )
+                    selectableInstrumentProfiles.filter { it.symbol == symbol || it.id == initial?.instrumentProfileId }.forEach { profile ->
+                        FilterChip(
+                            selected = selectedInstrumentProfileId == profile.id,
+                            onClick = {
+                                selectedInstrumentProfileId = profile.id
+                                symbol = profile.symbol
+                            },
+                            label = { Text(profile.symbol) },
+                            modifier = Modifier.testTag("trade_instrument_profile_${profile.id}"),
+                        )
+                    }
+                }
                 OutlinedTextField(
                     accountAlias,
                     { accountAlias = it.take(64) },
@@ -231,12 +288,16 @@ internal fun TradeEditorDialog(
                     require(exit.isBlank() || (ex != null && ex.isFinite() && ex > 0.0)) { "قیمت خروج معتبر نیست." }
                     require(volume.isBlank() || (vol != null && vol.isFinite() && vol > 0.0)) { "حجم معتبر نیست." }
                     require(pnl.isBlank() || (result != null && result.isFinite() && ex != null)) { "برای ثبت سود/زیان، قیمت خروج را هم وارد کنید." }
-                    val normalizedAlias = accountAlias.trim().replace(Regex("\\s+"), " ").takeIf(String::isNotBlank)
+                    val normalizedAlias = selectedAccountProfile?.name
+                        ?: accountAlias.trim().replace(Regex("\\s+"), " ").takeIf(String::isNotBlank)
                     val normalizedCurrency = profitCurrencyCode.trim().uppercase(Locale.ROOT).takeIf(String::isNotBlank)
+                        ?: selectedAccountProfile?.currencyCode
                     require(normalizedAlias == null || normalizedAlias.length <= 64) { "نام حساب بیش از حد طولانی است." }
                     require(normalizedCurrency == null || runCatching { Currency.getInstance(normalizedCurrency) }.isSuccess) {
                         "کد ارز معتبر ISO 4217 وارد کنید."
                     }
+                    require(selectedAccountProfile == null || normalizedCurrency == selectedAccountProfile.currencyCode) { profileCurrencyMismatch }
+                    require(selectedInstrumentProfile == null || selectedInstrumentProfile.symbol == symbol) { profileSymbolMismatch }
                     val opened = initial?.openedAtEpochMillis ?: System.currentTimeMillis()
                     val encodedNotes = TradeNotesCodec.encode(notes, checklist)
                     onSave(TradeRecord(
@@ -247,6 +308,8 @@ internal fun TradeEditorDialog(
                         profitLoss = result, notes = encodedNotes,
                         accountAlias = normalizedAlias, profitCurrencyCode = normalizedCurrency,
                         mt5AccountTicket = initial?.mt5AccountTicket,
+                        accountProfileId = selectedAccountProfileId,
+                        instrumentProfileId = selectedInstrumentProfileId,
                         setupId = selectedSetupId,
                         setupRuleTitles = selectedSetup?.rules?.associate { it.id to it.title }.orEmpty(),
                         setupChecklist = setupChecklist,
