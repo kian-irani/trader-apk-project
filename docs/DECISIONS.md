@@ -50,3 +50,5 @@ Current implementation state belongs in [STATUS.md](STATUS.md), task progress in
 ## DEC-2026-12-14-06 — AppNavigation route extraction boundary
 - **Decision:** Keep repository Flow collection, lifecycle effects, module gating, and selected-date ownership in `AppNavigation`; pass route screens an immutable typed `AppNavigationState` snapshot and a date-change callback. Register routes in four cohesive groups (onboarding, daily, personal/trading, reports/planner) while preserving every existing destination and navigation option.
 - **Consequence:** Route modules own registration and screen wiring only; they do not collect repositories or create parallel navigation state.
+
+D13: from now on the agent commits directly to main; no PRs or topic branches
