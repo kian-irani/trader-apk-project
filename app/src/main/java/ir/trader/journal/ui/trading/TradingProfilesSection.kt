@@ -103,7 +103,7 @@ internal fun TradingProfilesSection(
                         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                             if (!profile.isArchived) {
                                 TextButton(onClick = { editingAccount = profile; accountDialogVisible = true }) {
-                                    Text(stringResource(R.string.edit))
+                                    Text(stringResource(R.string.trade_edit_action))
                                 }
                                 TextButton(
                                     onClick = { onArchiveAccount(profile.id) },
@@ -147,7 +147,7 @@ internal fun TradingProfilesSection(
                         if (!profile.isArchived) {
                             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                                 TextButton(onClick = { editingInstrument = profile; instrumentDialogVisible = true }) {
-                                    Text(stringResource(R.string.edit))
+                                    Text(stringResource(R.string.trade_edit_action))
                                 }
                                 TextButton(
                                     onClick = { onArchiveInstrument(profile.id) },
