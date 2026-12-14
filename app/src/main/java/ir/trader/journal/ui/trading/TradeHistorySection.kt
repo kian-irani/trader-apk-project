@@ -209,6 +209,7 @@ private fun TradeHistoryCard(
                     stringResource(if (isClosed) R.string.trade_status_closed else R.string.trade_status_open),
                     style = MaterialTheme.typography.labelMedium,
                     color = if (isClosed) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.testTag("trade_status_${trade.id}"),
                 )
             }
             trade.accountAlias?.let {
