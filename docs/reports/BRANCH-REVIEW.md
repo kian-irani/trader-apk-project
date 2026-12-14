@@ -4,7 +4,7 @@
 
 - **Comparison baseline:** `main` at `9367e82e37bf230fdcbeb47daf23e51b6cb04b61` (the fixed audit baseline used for all ahead/behind figures in this review).
 - **Live inventory observed:** 66 non-main branches; no live `dependabot/*` branch was returned.
-- **Progress:** 60 / 66 reviewed; 6 remain.
+- **Progress:** 66 / 66 reviewed; 0 remain.
 - **Batch 1 disposition:** C0 0 · C1 1 · C2 0 · C3 0 · C4 9.
 - A closed draft PR is not proof of merge. A branch is C1 only when its valuable content is present on main at the same or a later implementation level. C2 work is re-derived as small main commits; no branch is merged wholesale.
 - Snapshot JSON and stale Room migrations are never copied. Diverged refs remain preserved until the guarded cleanup workflow can prove deletion safe.
@@ -133,6 +133,29 @@ Review branches 11–20 against the same fixed baseline, verify the newest compl
 | `fix/mt5-profit-numeric-compat-v1` | `d6cdd01bcfddad41dbc770e0362926bc501cf52b` | +7 / -131 | `docs(plan): mark MT5 profit compatibility complete` · 2026-12-11 | — | C1 | ALREADY PORTED | Main parser has the same grouped-profit regex and normalization for comma/space thousands separators; main tests include `parsesLegacyProfitGroupingZeroAndFourLetterCurrencySafely` and `rejectsMalformedProfitGroupingInsteadOfGuessingTheAmount`, alongside later parser coverage. | Numeric/currency compatibility is already implemented and tested on main; no port. |
 | `fix/room-schema-snapshot-gate` | `cdd474eb3db022f502c4ae95bae30753b842e4aa` | +3 / -60 | `ci(database): restore manual-only Room schema recorder policy` · 2026-12-13 | #406 merged | C1 | ALREADY PORTED | The branch's `TraderDatabase/13.json` schema snapshot has the same blob SHA on main (`4c001b33372c22ae0a56e42f88379aeea81eb3c9`); main also contains the generated v14 snapshot and active main-push recorder policy. The matching PR is merged. | No snapshot copy or workflow re-port; the live Room schema chain remains v1–v14 on main. |
 
+
+## Batch 7 — branches 61–66
+
+- **Progress:** 66 / 66 reviewed; 0 remain.
+- **Batch 7 disposition:** C0 0 · C1 6 · C2 0 · C3 0 · C4 0.
+- **Final disposition across all 66 branches:** C0 0 · C1 32 · C2 6 · C3 0 · C4 28.
+
+| Branch | Tip SHA | Ahead / behind | Last commit | PR | Class | Decision | Evidence | Result |
+|---|---|---:|---|---|---|---|---|---|
+| `fix/trade-review-resource-visibility` | `ca89729899ddfe491f4261de746f531e3db6d153` | +4 / -74 | `docs(plan): guard shared resource helper visibility in trade review` · 2026-12-12 | #389 (closed, unmerged) | C1 | ALREADY PORTED | Main has `TradeUiResources.kt` with `internal fun mistakeTagResource` and `TradeReviewSheet.kt` consumes it from a separate file; the current trading review flow and regression tests are present. The branch's visibility fix is already in the current extracted implementation. | No port; helper visibility and consumer are already on main. |
+| `refactor/life-screens-split-20261214` | `fa9524a73fd4a66f47a8efafe89f18d99f07c822` | +8 / -45 | `fix(i18n): guard extracted Life Compose sections` · 2026-12-14 | #425 (closed, unmerged) | C1 | ALREADY PORTED | `HabitSection.kt`, `ReminderSection.kt` and `SleepSection.kt` have exact matching blob SHAs on main; `LifeScreens.kt` is also byte-identical. The current quality validator includes the extracted sections in localization checks. | No port; the branch's complete Life extraction is already present on main. |
+| `refactor/onboarding-settings-focused-20261212` | `2440a1daf1a770fba058853979f1ace0c6e7f230` | +19 / -80 | `fix(ui): restore Compose delegated-state imports in trade dialogs` · 2026-12-12 | #379 (closed, unmerged) | C1 | ALREADY PORTED | Main already has the focused Onboarding/Settings file layout, including `OnboardingScreen.kt`, `SettingsScreen.kt`, permission center and search controls; current main includes the required Compose state imports and quality checks. This is the earlier screen split superseded by newer main files. | No port; Onboarding/Settings and compile-safe imports are already in main. |
+| `refactor/wellness-screen-slices-20261214` | `d0f4a66f0a7b05123f81fe01874c50070a665466` | +1 / -45 | `refactor(wellness): keep feature entry and state host in a focused file` · 2026-12-14 | — | C1 | ALREADY PORTED | Main has the smaller `WellnessScreens.kt` host plus dedicated `WorkoutSection.kt`, `HydrationNutritionSections.kt` and `FocusSection.kt`; current files cover the extraction in a later revision and the localization validator scans all extracted files. | No port; the wellness section split is already present on main. |
+| `test/backup-resilience-k4` | `90f7f75b35b44f0d2e2a626d8c03b4cb5a0785ac` | +1 / -67 | `test(backup): harden bounded encoding and restore recovery cases` · 2026-12-12 | — (#347 used a different head branch) | C1 | ALREADY PORTED | Main's codec enforces `MAX_JSON_CHARS` on encode/decode and its codec tests include the oversized-encoding case. `FullAppBackupRepositoryTest.kt` is byte-identical to this branch's test file, including corrupt/truncated/wrong-password/future-version non-mutation coverage; Room restore tests on main cover twenty tables versus this branch's sixteen. | No port; current backup codec and resilience suite are equal or stronger. |
+| `work/native-mt5-market-null-price` | `675815d71121560362b644e34bf9d7c3aadd20eb` | +7 / -104 | `chore(database): record generated Room schema snapshot` · 2026-12-10 | — | C1 | ALREADY PORTED | Main supports an ORDER with `at market` and no fabricated price, tests it, preserves nullable MT5 inbox price through migration v7→v8 and has the same close-candidate policy blob. Current parser/import repositories add later event semantics and matching guards; the branch's schema v8 JSON is stale and must not be copied. | No code/schema port; null-price behavior and migration regression are already covered by current main. |
+
+## Final disposition
+
+- All 66 non-main branches have been reviewed against the fixed baseline; no branch was merged wholesale and no tag or ref was manually created/deleted.
+- C1: 32 already represented by current main; C2: 6 candidates remain for bounded PLAN re-derivation; C4: 28 obsolete or superseded. C0 and C3: 0.
+- The six C2 candidates remain governed by the active PLAN order; their source branches are evidence only, not implementation targets.
+- `dependabot/*` refs were not touched. The guarded cleanup workflow remains the only automated path for deleting fully contained or merged branches.
+
 ## Next
 
-Review branches 61–66 against the same fixed baseline; then append the final six decisions before any candidate manifest is changed.
+Refresh the cleanup candidate manifest only after reconciling all six C2 candidates with current PLAN acceptance; then continue with the first Ready product slice in PLAN.
