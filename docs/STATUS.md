@@ -12,7 +12,7 @@ CI: Reduced-motion PR exact-head Android Debug + Room schema passed; post-merge 
 | O4 | Blocked | Navigation Suite absent from pinned baseline; adaptive 1.3 needs AGP 9.1/SDK 37. |
 | UI-MOTION | Partial | Local/system reduced-motion preference and runtime observer are merged; exact-head Android Debug + Room schema passed. |
 | UI-A11Y | Partial | Shared switch/error/empty-state semantics are being strengthened; page audit and physical TalkBack remain. |
-| UI-REFACTOR | In Progress | Wellness screen split into four files under 400 lines; exact-head CI pending; LifeScreens and AppNavigation remain. |
+| UI-REFACTOR | Partial | Wellness screen split into four files under 400 lines; exact-head CI pending; LifeScreens and AppNavigation remain. |
 | NATIVE-15 / RC | Blocked | Needs MT5 + UI/UX, Heavy gate, owner device QA and production signing. |
 ## Verified main baseline
 - Material vector navigation icons and paired English/Persian Navigation/Wellness/Life resources are merged.
