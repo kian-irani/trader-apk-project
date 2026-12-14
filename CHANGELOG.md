@@ -54,6 +54,8 @@
 - Add Photo Picker-only trade photos, bounded JPEG normalization, 20-photo cap, app-private storage, cleanup on deletion/restore, and backup exclusion.
 
 ## Unreleased
+
+- Integrate TRADE-EDIT B2: add transaction-safe closed-trade revisions, append-only history, no-write NoChange/Rejected paths, offline manual-mark persistence, complete Room/domain mappings and MT5 initial-stop preservation; cover rollback, concurrent revisions, delete cascade, close/Undo and backup restore without changing Room v14 or backup codec v11.
 - Localize onboarding and Settings module labels in Persian/English and preserve wizard step and module selections across saved-state recreation.
 - Redesign the welcome guide with the shared v2 hero and dependency-aware onboarding module choices; keep setup local, reversible and reduced-motion aware.
 - Replace typed max-trades, cooldown and drawdown settings with accessible bounded steppers; preserve unset rules until explicit user selection and expose retryable save state.

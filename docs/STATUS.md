@@ -6,7 +6,7 @@ CI: Exact-head Android Debug + Room schema passed for PRs #424/#426/#427/#428/#4
 | شناسه | وضعیت نرمال‌شده | خروجی باقی‌مانده |
 |---|---|---|
 | TRADE-EDIT A/B1 | Implemented | Room v14 / backup v11; migration, history and restore tests merged. |
-| TRADE-EDIT B2/C | Partial | Transactional repository, MT5 baseline, Compose editor/history/manual mark. |
+| TRADE-EDIT B2/C | Partial | B2 transactional repository/revision/manual-mark persistence integrated; Slice C Compose editor/history remains. |
 | NATIVE-10 / MT5 | Partial | Parser/inbox/exact match/audit/Undo; physical notification lifecycle remains. |
 | UI-I18N | Partial | Navigation, Wellness, Life, Today and Trading strings migrated; Personal, Reports, Backup, Settings, Planner and remaining Dashboard copy plus full-tree guard remain. |
 | O4 | Blocked | Navigation Suite absent from pinned baseline; adaptive 1.3 needs AGP 9.1/SDK 37. |
@@ -25,11 +25,11 @@ CI: Exact-head Android Debug + Room schema passed for PRs #424/#426/#427/#428/#4
 - UI-I18N: Personal, Reports, Backup, Settings, Planner and remaining Dashboard strings plus full-tree guard.
 - O4: build a Bar/Rail shell using APIs on the pinned dependency baseline; hinge-safe Today/Trading panes remain.
 - UI-MOTION: exact-head Android/Room gate and Heavy Compose suite pending; later screen-transition audit remains.
-- A11Y, screenshot provenance, Trade Edit B2/C, M3-M4 and MT5 lifecycle remain open.
+- A11Y, responsive UI/screenshot follow-up, Trade Edit Slice C, M3-M4 and MT5 lifecycle remain open.
 ## Needs-User
 - Galaxy A53: MT5 notifications, TalkBack, font scale/RTL, Health Connect, SAF, alarms/Doze/reboot and install/upgrade.
 - Production signing credentials, release settings and store publishing.
 ## Next
-1. Complete the next Ready group: Trade Edit B2/C transactional correctness and edge-case regression tests.
+1. Complete Trade Edit Slice C Compose flows and Persian/English accessibility regression.
 2. Finish Today/Trading responsive, TalkBack and font-scale audit; then unblock reproducible Native screenshots.
-3. Resume UI-I18N remaining screens and the next Ready groups; O4 remains blocked on a compatible API.
+3. Continue the next Ready groups; O4 remains blocked on a compatible API.
