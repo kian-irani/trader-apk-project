@@ -1,6 +1,7 @@
 ## Unreleased — Native navigation, localization, motion and accessibility
 
 - Split the Wellness Compose implementation into screen entry, workout, hydration/nutrition, and focus files without changing UI behavior or state ownership.
+- Split the Life Compose entry, Sleep, Habits and Reminders into focused Kotlin files while preserving Health Connect lifecycle and state ownership.
 
 - Improve shared TalkBack semantics: Settings switches expose their label and toggle state as one control, empty states group their message, and error states announce politely.
 
