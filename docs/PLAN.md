@@ -1,13 +1,13 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: Complete branch review batch 6/7 (branches 51–60) in docs/reports/BRANCH-REVIEW.md; use the fixed baseline and evidence-backed C0–C4 decisions.
+Next action: Inspect draft candidate #434 for RESCUE-3; re-derive only accepted M3–M4 work on main from Room v14 / backup v11 without copying old schema or migration artifacts.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
 > ترتیب گروه‌ها اولویت اجراست؛ هر تسک با commit کوچک روی main، تست و گیت exact-head تحویل می‌شود.
 
 ## 0. REPOSITORY-RESCUE — بازگردانی نظم مخزن و تعیین تکلیف کارهای موجود
-**وضعیت: In Progress — ممیزی، concurrency و no-new-tags policy تأیید شده‌اند؛ هم‌ترازی اسناد، تعیین تکلیف candidate باز و manifest شاخه‌ها باقی است.**
+**وضعیت: In Progress — ممیزی ۶۶ شاخه و سیاست no-new-tags کامل شده‌اند؛ ارزیابی candidate #434 و به‌روزرسانی manifest پس از تعیین تکلیف C2 باقی است.**
 
 - [x] RESCUE-0: ممیزی وضعیت main و CI، درخواست باز، وضعیت Room/backup/toolchain/SDK/resources، ۶۶ شاخه با مقایسهٔ تازه و ۱۱۶ تگ archive/ در `docs/reports/DOCS-AUDIT.md` ثبت شد؛ گزارش قبلی فقط snapshot تاریخی است.
 - [x] RESCUE-1: Fast Gate، Legacy archive validation و Workflow lint در pushهای main اجرای قبلی را لغو نمی‌کنند؛ لغو فقط برای pull_request است. Pages عمداً latest-deployment-wins دارد و screenshot-baseline-commit فقط دستی اجرا می‌شود؛ validator و Workflow lint سبز هستند.
@@ -17,7 +17,7 @@ Next action: Complete branch review batch 6/7 (branches 51–60) in docs/reports
 - [x] RESCUE-2.4: workflow قدیمیِ تگ‌ساز فقط manual/read-only است؛ script یک‌بارهٔ قدیمی هیچ refی را ایجاد یا حذف نمی‌کند؛ validator، Node policy test و Python retry tests سیاست no-new-tags را enforce می‌کنند و guardهای safe topic cleanup حفظ شده‌اند.
 - [x] RESCUE-2.5: بازبینی PLAN بر پایهٔ ممیزی شواهد؛ حفظ ترتیب و محدودهٔ گروه‌ها، افزودن یک Next action روشن، نرمال‌سازی وضعیت‌ها و ثبت تعارض workflow تگ‌ساز به‌عنوان task جدا.
 - [ ] RESCUE-3: بررسی draft candidate #434 و تصمیم C2 بر اساس محتوای واقعی؛ هر ارزش مطابق PLAN با baseline Room v14 / backup v11 در main re-derive شود، بدون استفاده از schema JSON یا migration قدیمی. PR فقط پس از landing یا ارزیابی obsolete با توضیح دقیق بسته شود.
-- [ ] RESCUE-4.1: مقایسهٔ همهٔ ۶۶ شاخهٔ non-main با main؛ طبقه‌بندی C0 (contained)، C1 (already ported)، C2 (unique work)، C3 (dependabot/* untouched) و C4 (obsolete/conflict)؛ برای هر C2 تصمیم LAND / LAND-PARTIAL / OBSOLETE با evidence ثبت شود؛ هیچ نتیجه‌ای به مالک واگذار نشود.
+- [x] RESCUE-4.1: مقایسهٔ همهٔ ۶۶ شاخهٔ non-main با baseline ثابت `9367e82` و ثبت تصمیم/شاهد C0–C4 در `docs/reports/BRANCH-REVIEW.md`؛ نتیجهٔ نهایی C1=32، C2=6، C4=28، C0/C3=0. هیچ شاخه‌ای کورکورانه ادغام یا refی دستی حذف نشد.
 - [ ] RESCUE-4.2: پس از تعیین تکلیف مستند شاخه‌ها، header و manifest پاک‌سازی را تازه کن؛ فقط نام‌های Dependabot موجود را نگه دار؛ اجرای Safe topic branch cleanup را روی main ثبت و شمارش deleted/remaining را گزارش کن؛ هیچ ref یا tag دستی نساز/حذف نکن.
 - [ ] RESCUE-5.1: استخراج محتوای stateless برای دیالوگ‌های تاریخچه و ثبت قیمت دستی؛ state و callback از میزبان تزریق شوند.
 - [ ] RESCUE-5.2: Compose tests هر محتوای Dialog با `composeTestRule.setContent` مستقل از TradingScreen؛ هر سه شناسه history/price/clear بررسی شوند.

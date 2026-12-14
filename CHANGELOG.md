@@ -1,4 +1,5 @@
 ## Unreleased
+- Completed evidence-backed review of all 66 non-main branches: 32 already represented on main, six unique PLAN candidates retained for main-only re-derivation, and 28 obsolete/superseded; no manual ref or tag changes.
 - Completed evidence-based review of branches 41–50; nine UI branches were already superseded on main and one untested, hardcoded-Persian Trading extraction was rejected.
 - Reconciled active repository guidance with direct-main delivery and exact-SHA CI; added the phase-report template and archived the initial rescue inventory.
 - Reviewed branch inventory 1–40 with evidence-backed C0–C4 decisions; retained only six unique PLAN/test candidates for main re-derivation, with all refs preserved pending final dispositions.
