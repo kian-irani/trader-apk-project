@@ -413,11 +413,11 @@ class TradingScreenTest {
         compose.onNodeWithTag("trade_open_section").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Open positions (1)").assertIsDisplayed()
         compose.onNodeWithTag("trade_card_open-status").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Open").assertIsDisplayed()
+        compose.onNodeWithTag("trade_status_open-status").assertIsDisplayed()
         compose.onNodeWithTag("trade_closed_section").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Closed trades (1)").assertIsDisplayed()
         compose.onNodeWithTag("trade_card_closed-status").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Closed").assertIsDisplayed()
+        compose.onNodeWithTag("trade_status_closed-status").assertIsDisplayed()
         compose.onNodeWithText("Average realized R").assertIsDisplayed()
     }
 
