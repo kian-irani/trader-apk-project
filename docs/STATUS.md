@@ -1,6 +1,6 @@
 # وضعیت جاری پروژه
 State: Active delivery — Native Android، Persian-first و Offline-first.
-Main baseline: VERSION 1.0-dev · Room schema v15 · full-app backup codec v11.
+Main baseline: VERSION 1.0-dev · Room schema v15 · full-app backup codec v12.
 Room artifact: generated snapshots 1..15 are committed by KSP autorecord; Room v15 matches the source schema.
 CI: Android Debug + Room schema and Safe topic branch cleanup succeeded on current main; exact-SHA evidence is in reports/PROGRESS.md.
 GitHub Settings: active branch protection cannot be verified through the integration; see Needs-User and REPO-STATE report.
@@ -10,7 +10,7 @@ GitHub Settings: active branch protection cannot be verified through the integra
 |---|---|---|
 | TRADE-EDIT A/B1 | Implemented | Room v15، migration، revision history و backup v11. |
 | TRADE-EDIT B2/C | Partial | B2 persistence موجود؛ Slice C تست stateless Dialog/Host و wiring می‌خواهد. |
-| M3-M4 | Partial | Domain validator/sizer و Room v15 profile storage/migration CI-green؛ profile-aware backup/restore و repository/UI wiring باز است. |
+| M3-M4 | Partial | Domain validator/sizer و Room v15 profile storage/migration CI-green؛ codec v12 پروفایل‌ها و trade references را serialize می‌کند و تست‌های restore/legacy در Fast Gate جاری‌اند؛ repository/UI wiring باز است. |
 | NATIVE-10 / MT5 | Partial | Inbox، exact account+source-ticket matching و auto-apply محدود به DEAL خروج کامل با audit/Undo حاضر؛ device lifecycle QA باز است. |
 | UI-I18N | Partial | Navigation، Wellness، Life، Today و Trading localized؛ بقیه صفحه‌ها بازند. |
 | O4 | Partial | NavigationBar در compact حاضر؛ NavigationRail برای Medium/Expanded با APIهای stable موجود باقی است. |
@@ -20,7 +20,7 @@ GitHub Settings: active branch protection cannot be verified through the integra
 ## Verified baseline
 - Runtime بومی Kotlin/Compose؛ داده محلی Room/DataStore؛ بدون WebView در Android.
 - Room schema v15، snapshotهای پیوسته 1..15؛ فایل‌ها فقط با KSP تولید می‌شوند.
-- Backup codec v11؛ decoder نسخه‌های v1 تا v11 را می‌پذیرد.
+- Backup codec source v12؛ decoder نسخه‌های v1 تا v12 را می‌پذیرد؛ v1–v11 compatibility tests در Fast Gate همین commit در حال اعتبارسنجی‌اند.
 - 613 کلید English/Persian جفت‌اند؛ bottom navigation از Material vector icons استفاده می‌کند.
 - CI روی SHA دقیق؛ CI جایگزین تست فیزیکی یا release نیست.
 
@@ -35,4 +35,4 @@ GitHub Settings: active branch protection cannot be verified through the integra
 - QA فیزیکی Galaxy A53: MT5 lifecycle، TalkBack/font scale/RTL، Health Connect، SAF و alarms/Doze/reboot.
 
 ## Next
-1. M3-M4: profile-aware backup/restore v12 و data-preservation/compatibility tests؛ سپس repository mapping و UI wiring.
+1. M3-M4: تکمیل Fast Gate دقیق codec v12 و compatibility/restore tests؛ سپس repository mapping و UI wiring.
