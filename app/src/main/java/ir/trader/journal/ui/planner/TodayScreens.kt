@@ -153,6 +153,7 @@ fun TodayScreen(
                     TodayProgressSummary(
                         completed = summary.completed,
                         total = summary.total,
+                        progressPercent = summary.progressPercent,
                         modifier = Modifier.testTag("today_progress"),
                     )
                 }
@@ -227,6 +228,7 @@ fun TodayScreen(
 private fun TodayProgressSummary(
     completed: Int,
     total: Int,
+    progressPercent: Int,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -247,7 +249,7 @@ private fun TodayProgressSummary(
                 )
             }
             Text(
-                stringResource(R.string.today_progress_percent, if (total == 0) 0 else completed * 100 / total),
+                stringResource(R.string.today_progress_percent, progressPercent),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
