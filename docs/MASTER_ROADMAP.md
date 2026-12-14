@@ -15,10 +15,10 @@
 
 | فاز | وضعیت | موارد باقی‌مانده برای خروج |
 |---|---|---|
-| A — Foundation | Integrated | Toolchain pin ثابت؛ Room schema v15 و backup codec v11؛ آخرین Gate موفق روی SHA دقیق 89c8687؛ Gate مهاجرت v15 پس از هم‌ترازی validatorهای مستندات باید اجرا شود؛ تغییر Major فقط با ماتریس سازگاری |
+| A — Foundation | Integrated | Toolchain pin ثابت؛ Room schema v15 و backup codec v11؛ Android Debug + Room schema و snapshot validation روی exact SHA `8bb6ff0` سبز؛ تغییر Major فقط با ماتریس سازگاری |
 | B — Onboarding/Settings/Permissions | Integrated | permission denied/revoked، resume/skip، timezone و permission lifecycle روی دستگاه؛ grant/revoke واقعی همچنان Device QA است |
 | C — Life Core | Integrated | Today end-to-end، reminders، timezone/DST، restart و Health Connect واقعی؛ Device QA و UX acceptance باز است |
-| D — Trading Journal/Risk | Core + revision persistence integrated; acceptance open | ویرایش معامله بسته با revision/history و manual mark در لایه داده ادغام شده؛ Compose Slice C هنوز ادغام نشده؛ dialog content باید stateless و تست آن مستقل از TradingScreen باشد؛ metadata و sizing در M3-M4 و UX/accessibility بازند |
+| D — Trading Journal/Risk | Core + revision persistence integrated; acceptance open | ویرایش معامله بسته با revision/history و manual mark در لایه داده ادغام شده؛ Compose Slice C هنوز ادغام نشده؛ M3-M4 domain sizing و Room v15 profile storage/migration سبز است ولی backup/restore و repository/UI wiring بازند؛ UX/accessibility نیز باز است |
 | E — MT5 read-only | Pipeline integrated; physical QA open | independent consent grant/revoke، listener reconnect/restart، notification variants و عدم افشای raw payload؛ ambiguity، breakeven، ordering و hedged selection تست‌های خودکار دارند |
 | F — Backup/Restore | Implementation + automated recovery tests integrated | SAF/large dataset/corrupt or wrong-password file/process interruption/reminder restoration on physical device هنوز باید بررسی شوند |
 | G — Reports | K3 implemented; Fast Gate on exact main SHA passed; Heavy QA open | stop-based R drawdown, loss streak, symbol/weekday, low-sample warning, currency/account isolation and DST-safe local-calendar boundaries |

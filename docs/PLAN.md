@@ -133,10 +133,12 @@ Next action: Continue M3–M4 with profile-aware backup codec v12 and restore te
 
 - [x] account/instrument metadata فقط user-entered و nullable؛ provenance و زمان تأیید ثبت شده؛ هیچ broker API/credential.
 - [x] validator و offline position sizer با تست JVM: فقط پروفایل confirmed و کامل، ارز کاملاً یکسان، قیمت هم‌تراز tick و حجم floored بر پایه minimum/step تأییدشده.
-- [ ] position sizing تا تکمیل balance/equity، tick/contract size، tick value، lot step/min/max و currency معتبر disabled.
-- [ ] محاسبه فقط با metadata کامل و synthetic fixtures؛ rounding، currency unavailable و invalid contract tests.
+- [ ] UI باید تا تکمیل balance/equity، tick/contract size، tick value، lot step/min/max و currency معتبر، position sizing را disabled نگه دارد؛ هیچ مقدار پیش‌فرضی حدس زده نشود.
+- [x] محاسبه فقط با metadata کامل و synthetic fixtures؛ تست‌های rounding بر پایه minimum/step، currency mismatch و invalid/incomplete contract metadata.
 - [ ] چندحسابی/currency isolation در repository، reporting و backup؛ بدون cross-currency conversion.
-- [ ] تغییرات پذیرفته‌شده روی main جاری از نو و به‌صورت sliceهای مستقل پیاده شوند؛ migration افزایشی 14→15 و data-preservation fixture v14 نوشته شده؛ exact Fast Gate/Room test هنوز باید سبز شود. snapshot v15 فقط توسط KSP recorder تولید شده است؛ backup restore test برای v12 هنوز باز است.
+- [x] Room slice: migration افزایشی 14→15، دو جدول profile، nullable trade references/indices، DAOها و data-preservation fixture برای v14؛ Fast Gate دقیق SHA `8bb6ff0` و اعتبارسنجی زنجیرهٔ snapshotهای 1..15 سبز شد؛ snapshot v15 فقط توسط KSP recorder تولید شده است.
+- [ ] Backup slice: افزایش codec به v12 با serialize کردن profileها و trade references؛ حفظ decode v1..v11 و تست restore/data-preservation، wrong-password، corrupt/truncated و future-version.
+- [ ] Repository/UI slice: domain↔Room mapping، کنترل وجود/فعال‌بودن profile و تطبیق symbol/currency با trade؛ نمایش چندحسابی و فرم‌های دوزبانه؛ محاسبه تا تأیید کامل هر دو profile در UI خاموش بماند.
 
 ## 10. N1-N3 — تحلیل توصیفی و مرور هفتگی آفلاین
 **وضعیت: Ready.**

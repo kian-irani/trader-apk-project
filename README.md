@@ -95,7 +95,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | NATIVE-14 | Native parity and legacy retirement | Legacy source, asset mirror and all 10 regression suites are archived outside APK; physical-device smoke remains |
 | NATIVE-15 | Native Release Candidate and Preview | Blocked until all quality and device gates pass |
 | TRADE-EDIT | Closed-trade editing, append-only revisions and offline manual floating R | Slice A/B1 and B2 transactional repository/manual-mark persistence are integrated; Slice C Compose editor/history is blocked by unresolved Robolectric dialog-host assertions and is not merged |
-| M3-M4 | User-entered account/instrument metadata and offline position sizing | In progress; domain validator/sizer and Room v15 profile storage are integrated; backup v12 and UI/repository wiring remain open |
+| M3-M4 | User-entered account/instrument metadata and offline position sizing | In progress; domain validator/sizer and Room v15 storage/migration are exact-SHA CI-green; profile-aware backup/restore and repository/UI wiring remain open |
 
 **Important trading boundary:** position sizing remains unavailable until user-created account and instrument profiles are complete and explicitly confirmed. No broker balance, contract value, price, FX conversion or lot size is inferred. MT5 is read-only; the app must never request broker passwords or place, modify or close orders.
 
