@@ -23,7 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import ir.trader.journal.R
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -87,7 +87,7 @@ fun AppNavigation(container: TraderAppContainer) {
     val current = AppDestination.fromRoute(backStackEntry?.destination?.route)
     val settings by container.settings.settings.collectAsState(initial = AppSettings())
     val visiblePrimaryDestinations = AppDestination.primary.filter { it.isAvailable(settings.enabledModules) }
-    val adaptiveInfo = currentWindowAdaptiveInfoV2()
+    val adaptiveInfo = currentWindowAdaptiveInfo()
     val scope = rememberCoroutineScope()
     val appContext = LocalContext.current.applicationContext
     val missingTemplateMessage = stringResource(R.string.nav_planner_template_missing)
