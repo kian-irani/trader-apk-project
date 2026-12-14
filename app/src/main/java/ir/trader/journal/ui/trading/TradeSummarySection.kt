@@ -54,27 +54,27 @@ internal fun TradeSummarySection(
                     tone = PnlTone.FLAT,
                     modifier = Modifier.weight(1f).testTag("trade_metric_closed"),
                 )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 TraderStatTile(
                     label = stringResource(R.string.v2_trade_metric_scored),
                     value = scoredCount.toString(),
                     tone = PnlTone.FLAT,
                     modifier = Modifier.weight(1f).testTag("trade_metric_scored"),
                 )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 TraderStatTile(
                     label = stringResource(R.string.v2_trade_metric_wins),
                     value = winCount.toString(),
                     tone = PnlTone.FLAT,
                     modifier = Modifier.weight(1f).testTag("trade_metric_wins"),
                 )
-                TraderStatTile(
-                    label = stringResource(R.string.v2_trade_metric_win_rate),
-                    value = overallWinRate?.let { formatTradePercent(it) + "%" } ?: "—",
-                    tone = PnlTone.FLAT,
-                    modifier = Modifier.weight(1f).testTag("trade_metric_win_rate"),
-                )
             }
+            TraderStatTile(
+                label = stringResource(R.string.v2_trade_metric_win_rate),
+                value = overallWinRate?.let { formatTradePercent(it) + "%" } ?: "—",
+                tone = PnlTone.FLAT,
+                modifier = Modifier.fillMaxWidth().testTag("trade_metric_win_rate"),
+            )
             Text(
                 stringResource(R.string.v2_trade_currency_coverage, knownCurrencyCount, unknownCurrencyCount),
                 style = MaterialTheme.typography.bodySmall,
