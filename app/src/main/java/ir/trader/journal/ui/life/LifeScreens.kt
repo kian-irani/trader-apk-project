@@ -16,14 +16,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,14 +30,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
-import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.components.TraderStateHost
 import ir.trader.journal.ui.components.TraderSectionHeader
 import ir.trader.journal.ui.components.TraderScreenState
-import ir.trader.journal.ui.components.TraderEmptyState
 import ir.trader.journal.ui.components.TraderErrorState
-import ir.trader.journal.ui.components.TraderStatusChip
-import ir.trader.journal.ui.components.TraderStatusTone
 import ir.trader.journal.ui.theme.TraderSpacing
 import ir.trader.journal.domain.model.AppModuleRegistry
 import ir.trader.journal.domain.model.Habit
@@ -56,11 +46,8 @@ import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.PermissionController
 import androidx.health.connect.client.records.SleepSessionRecord
-import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalTime
 import java.time.ZoneId
-import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -347,260 +334,5 @@ fun LifeScreen(
             )
             }
         }
-    }
-}
-
-@Composable
-private fun SleepSection(
-    records: List<SleepRecord>,
-    zone: ZoneId,
-    sdkAvailable: Boolean,
-    permissionGranted: Boolean,
-    error: String?,
-    onRequestAccess: () -> Unit,
-    onOpenSettings: () -> Unit,
-    onImport: () -> Unit,
-    onDelete: (String) -> Unit,
-) {
-    Text(stringResource(R.string.life_sleep_auto_title), style = MaterialTheme.typography.titleLarge)
-    Text(
-        stringResource(R.string.life_sleep_source_description),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    when {
-        !sdkAvailable -> Text(stringResource(R.string.life_health_connect_install_required))
-        !permissionGranted -> Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-            Button(onClick = onRequestAccess, modifier = Modifier.fillMaxWidth().testTag("sleep_connect_health")) {
-                Text(stringResource(R.string.life_connect_health_read_sleep))
-            }
-            TextButton(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.life_open_health_settings))
-            }
-        }
-        else -> Button(onClick = onImport, modifier = Modifier.fillMaxWidth().testTag("sleep_sync_health")) {
-            Text(stringResource(R.string.life_sync_recent_sleep))
-        }
-    }
-    error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-    Text(stringResource(R.string.life_sleep_history_title), style = MaterialTheme.typography.titleLarge)
-    if (records.isEmpty()) {
-        TraderEmptyState(stringResource(R.string.life_sleep_empty_title), stringResource(R.string.life_sleep_empty_description), Modifier.testTag("life_sleep_empty"))
-    } else {
-        records.forEach { record ->
-            val start = Instant.ofEpochMilli(record.bedtimeEpochMillis).atZone(zone)
-            val end = Instant.ofEpochMilli(record.wakeTimeEpochMillis).atZone(zone)
-            Card {
-                Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                    Text(stringResource(R.string.life_sleep_time_range, start.toLocalDate().toString(), start.toLocalTime().toString(), end.toLocalTime().toString()), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(R.string.life_sleep_duration, record.durationMinutes / 60, record.durationMinutes % 60))
-                    record.note?.takeIf(String::isNotBlank)?.let { Text(it) }
-                    TextButton(onClick = { onDelete(record.id) }) { Text(stringResource(R.string.life_delete_local_sleep)) }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun HabitSection(
-    habits: List<Habit>,
-    logs: List<HabitLog>,
-    date: LocalDate,
-    onSaveHabit: (Habit) -> Unit,
-    onSaveLog: (HabitLog) -> Unit,
-) {
-    var showEditor by remember { mutableStateOf(false) }
-    var editingHabit by remember { mutableStateOf<Habit?>(null) }
-    var title by remember { mutableStateOf("") }
-    val defaultHabitUnit = stringResource(R.string.life_default_habit_unit)
-    val habitValidationMessage = stringResource(R.string.life_habit_validation_error)
-    var unit by remember(defaultHabitUnit) { mutableStateOf(defaultHabitUnit) }
-    var target by remember { mutableStateOf("1") }
-    var validation by remember { mutableStateOf<String?>(null) }
-
-    Text(stringResource(R.string.life_habits_title), style = MaterialTheme.typography.titleLarge)
-    if (habits.isEmpty()) TraderEmptyState(stringResource(R.string.life_habits_empty_title), stringResource(R.string.life_habits_empty_description), Modifier.testTag("life_habits_empty"))
-    habits.forEach { habit ->
-        val progress = logs.firstOrNull { it.habitId == habit.id }?.value ?: 0.0
-        Card {
-            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                Text(habit.title, style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(R.string.life_habit_progress, progress.toString().removeSuffix(".0"), habit.targetValue.toString().removeSuffix(".0"), habit.unit))
-                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    TextButton(onClick = {
-                        onSaveLog(HabitLog(habit.id, date.toEpochDay(), (progress + 1.0).coerceAtMost(habit.targetValue)))
-                    }) { Text(stringResource(R.string.life_habit_add_one)) }
-                    TextButton(onClick = {
-                        editingHabit = habit
-                        title = habit.title
-                        unit = habit.unit
-                        target = habit.targetValue.toString()
-                        showEditor = true
-                    }) { Text(stringResource(R.string.common_edit)) }
-                    TextButton(onClick = {
-                        onSaveHabit(habit.copy(isArchived = !habit.isArchived))
-                    }) { Text(stringResource(if (habit.isArchived) R.string.common_enable else R.string.life_habit_archive)) }
-                }
-            }
-        }
-    }
-    Button(onClick = {
-        editingHabit = null
-        title = ""
-        unit = defaultHabitUnit
-        target = "1"
-        showEditor = true
-    }, modifier = Modifier.fillMaxWidth().testTag("habit_add")) {
-        Text(stringResource(R.string.life_habit_add))
-    }
-    if (showEditor) {
-        AlertDialog(
-            onDismissRequest = { showEditor = false },
-            title = { Text(stringResource(if (editingHabit == null) R.string.life_habit_new_title else R.string.life_habit_edit_title)) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    OutlinedTextField(title, { title = it; validation = null }, label = { Text(stringResource(R.string.life_habit_title_label)) }, modifier = Modifier.fillMaxWidth().testTag("habit_title"))
-                    OutlinedTextField(unit, { unit = it }, label = { Text(stringResource(R.string.life_habit_unit_label)) }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(target, { target = it.filter { c -> c.isDigit() || c == '.' }.take(8); validation = null }, label = { Text(stringResource(R.string.life_habit_target_label)) }, modifier = Modifier.fillMaxWidth())
-                    validation?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-                }
-            },
-            confirmButton = {
-                Button(onClick = {
-                    val amount = target.toDoubleOrNull()
-                    if (title.isBlank() || unit.isBlank() || amount == null || !amount.isFinite() || amount <= 0.0) {
-                        validation = habitValidationMessage
-                    } else {
-                        val now = System.currentTimeMillis()
-                        val existing = editingHabit
-                        onSaveHabit(
-                            Habit(
-                                id = existing?.id ?: java.util.UUID.randomUUID().toString(),
-                                title = title.trim(),
-                                unit = unit.trim(),
-                                targetValue = amount,
-                                description = existing?.description,
-                                frequencyDaysMask = existing?.frequencyDaysMask ?: 127,
-                                isArchived = false,
-                                createdAtEpochMillis = existing?.createdAtEpochMillis ?: now,
-                            ),
-                        )
-                        editingHabit = null
-                        title = ""
-                        unit = defaultHabitUnit
-                        target = "1"
-                        validation = null
-                        showEditor = false
-                    }
-                }, modifier = Modifier.testTag("habit_save")) { Text(stringResource(R.string.common_save)) }
-            },
-            dismissButton = { TextButton(onClick = { showEditor = false }) { Text(stringResource(R.string.cancel)) } },
-        )
-    }
-}
-
-@Composable
-private fun ReminderSection(
-    reminders: List<Reminder>,
-    notificationsGranted: Boolean,
-    onRequestNotificationPermission: () -> Unit,
-    onSave: (Reminder) -> Unit,
-    onDelete: (String) -> Unit,
-) {
-    var showEditor by remember { mutableStateOf(false) }
-    var title by remember { mutableStateOf("") }
-    var note by remember { mutableStateOf("") }
-    var time by remember { mutableStateOf("08:00") }
-    var daysMask by remember { mutableStateOf(127) }
-    var validation by remember { mutableStateOf<String?>(null) }
-    val reminderValidationMessage = stringResource(R.string.life_reminder_validation_error)
-    val days = listOf(
-        stringResource(R.string.weekday_monday),
-        stringResource(R.string.weekday_tuesday),
-        stringResource(R.string.weekday_wednesday),
-        stringResource(R.string.weekday_thursday),
-        stringResource(R.string.weekday_friday),
-        stringResource(R.string.weekday_saturday),
-        stringResource(R.string.weekday_sunday),
-    )
-
-    Text(stringResource(R.string.life_reminders_title), style = MaterialTheme.typography.titleLarge)
-    Text(stringResource(R.string.life_reminders_permission_description), color = MaterialTheme.colorScheme.onSurfaceVariant)
-    if (!notificationsGranted) {
-        Button(onClick = onRequestNotificationPermission, modifier = Modifier.fillMaxWidth().testTag("reminder_notification_permission")) {
-            Text(stringResource(R.string.life_enable_notifications))
-        }
-    }
-    if (reminders.isEmpty()) TraderEmptyState(stringResource(R.string.life_reminders_empty_title), stringResource(R.string.life_reminders_empty_description), Modifier.testTag("life_reminders_empty"))
-    reminders.forEach { reminder ->
-        Card {
-            Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                Text(reminder.title, style = MaterialTheme.typography.titleMedium)
-                Text("%02d:%02d".format(Locale.ROOT, reminder.hour, reminder.minute))
-                reminder.note?.takeIf(String::isNotBlank)?.let { Text(it) }
-                Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    TextButton(onClick = {
-                        onSave(reminder.copy(isEnabled = !reminder.isEnabled, updatedAtEpochMillis = maxOf(System.currentTimeMillis(), reminder.createdAtEpochMillis)))
-                    }) { Text(stringResource(if (reminder.isEnabled) R.string.life_reminder_disable else R.string.life_reminder_enable)) }
-                    TextButton(onClick = { onDelete(reminder.id) }) { Text(stringResource(R.string.common_delete)) }
-                }
-            }
-        }
-    }
-    Button(onClick = { showEditor = true }, modifier = Modifier.fillMaxWidth().testTag("reminder_add")) {
-        Text(stringResource(R.string.life_reminder_add))
-    }
-    if (showEditor) {
-        AlertDialog(
-            onDismissRequest = { showEditor = false },
-            title = { Text(stringResource(R.string.life_reminder_new_title)) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    OutlinedTextField(title, { title = it; validation = null }, label = { Text(stringResource(R.string.life_reminder_title_label)) }, modifier = Modifier.fillMaxWidth().testTag("reminder_title"))
-                    OutlinedTextField(note, { note = it }, label = { Text(stringResource(R.string.life_reminder_note_label)) }, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(time, { time = it; validation = null }, label = { Text(stringResource(R.string.life_reminder_time_label)) }, modifier = Modifier.fillMaxWidth().testTag("reminder_time"))
-                    Text(stringResource(R.string.life_reminder_repeat_days))
-                    Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                        days.forEachIndexed { index, day ->
-                            val bit = 1 shl index
-                            FilterChip(
-                                selected = (daysMask and bit) != 0,
-                                onClick = { daysMask = daysMask xor bit; validation = null },
-                                label = { Text(day.take(1)) },
-                            )
-                        }
-                    }
-                    validation?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-                }
-            },
-            confirmButton = {
-                Button(onClick = {
-                    val parsed = runCatching { LocalTime.parse(time) }.getOrNull()
-                    if (title.isBlank() || parsed == null || daysMask == 0) {
-                        validation = reminderValidationMessage
-                    } else {
-                        val now = System.currentTimeMillis()
-                        onSave(
-                            Reminder(
-                                title = title.trim(),
-                                note = note.trim().ifBlank { null },
-                                hour = parsed.hour,
-                                minute = parsed.minute,
-                                daysMask = daysMask,
-                                createdAtEpochMillis = now,
-                                updatedAtEpochMillis = now,
-                            ),
-                        )
-                        title = ""
-                        note = ""
-                        time = "08:00"
-                        daysMask = 127
-                        validation = null
-                        showEditor = false
-                    }
-                }, modifier = Modifier.testTag("reminder_save")) { Text(stringResource(R.string.common_save)) }
-            },
-            dismissButton = { TextButton(onClick = { showEditor = false }) { Text(stringResource(R.string.cancel)) } },
-        )
     }
 }
