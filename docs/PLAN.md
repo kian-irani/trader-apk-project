@@ -22,17 +22,18 @@
 - **پذیرش:** اسکن کامل UI بدون --paths موفق؛ resource key parity و formatter tests سبز؛ در locale انگلیسی هیچ متن فارسی از UI code ظاهر نشود.
 
 ## 2. O4 — Tablet, Foldable و adaptive navigation
-**وضعیت: Ready؛ وابستگی: UI-I18N navigation پایه.**
+**وضعیت: In Progress — responsive navigation shell پیاده‌سازی شده؛ hinge-aware panes و device QA باقی است.**
 
-- [ ] افزودن کتابخانهٔ stable مربوط به Material 3 Adaptive؛ نسخهٔ alpha وارد build اصلی نشود.
-- [ ] محاسبهٔ window size class در سطح ریشه و تعریف رفتار Compact/Medium/Expanded بر مبنای عرض پنجره، نه مدل دستگاه.
-- [ ] Compact: bottom NavigationBar؛ Medium/Expanded: NavigationRail با label و selection یکسان؛ انتخاب مقصد و saved state در تغییر اندازه حفظ شود.
-- [ ] محتوای صفحه در tablet محدودیت عرض و حاشیهٔ خوانا داشته باشد؛ از کش‌آمدن کارت‌ها/فرم‌ها تا عرض کل جلوگیری شود.
-- [ ] Today: در فضای کافی summary/agenda و جزئیات task در دو پنل یا grid متناسب؛ در compact همان جریان تک‌ستونه.
-- [ ] Trading: فهرست معاملات و جزئیات/Review در دو پنل در Expanded؛ در compact navigation و sheet فعلی حفظ شود.
-- [ ] fold/unfold، hinge، tabletop posture، multi-window و تغییر اندازه حین اجرا را پوشش بده؛ محتوا زیر hinge قرار نگیرد.
-- [ ] Compose tests برای Compact/Medium/Expanded، RTL/LTR، rotation، تغییر اندازه و restore مقصد/scroll؛ screenshot preview برای هر کلاس.
-- **پذیرش:** NavigationBar/Rail با window واقعی عوض شود؛ هیچ control یا field در عرض کوچک/بزرگ بریده یا غیرقابل‌دسترسی نباشد.
+- [x] افزودن dependencyهای stable مربوط به Material 3 Adaptive و Navigation Suite؛ هیچ نسخه alpha وارد build اصلی نشده است.
+- [x] محاسبه WindowAdaptiveInfo با currentWindowAdaptiveInfoV2 در سطح shell؛ تصمیم بر اساس عرض/ارتفاع پنجره و posture است، نه مدل دستگاه.
+- [x] Compact: NavigationBar؛ Medium/Expanded: NavigationRail؛ حفظ selected route، module filtering و save/restore back stack در resize.
+- [x] Settings/Backup/Onboarding/Welcome Tour بدون navigation suite؛ content width در پنجره‌های بزرگ حداکثر 1280dp و center-aligned.
+- [x] Compose/Robolectric regression برای Compact/Medium/Expanded، tabletop posture، hidden navigation و انتخاب مقصد.
+- [ ] hinge/fold/unfold و multi-window: بخش‌های تعاملی نباید زیر hinge جداکننده یا ناحیه occluding قرار گیرند؛ تست با folding-feature fixture و resize پیوسته اضافه شود.
+- [ ] Today و Trading دوپنلی در فضای Expanded به UI-TODAY-TRADING واگذار شده‌اند؛ لیست/جزئیات و حفظ state هنگام تغییر اندازه در همان گروه پیاده شود.
+- [ ] اجرای smoke و screenshot واقعی روی حداقل یک tablet/foldable؛ تنظیم density/font scale و RTL/LTR.
+- **پذیرش:** navigation با window واقعی از Bar به Rail تغییر کند؛ محتوای عریض محدود بماند؛ no clipping/no overlap و restore state در resize سبز باشد.
+
 
 ## 3. UI-MOTION — حرکت هدفمند و reduced-motion کامل
 **وضعیت: Ready؛ helper فعلی فقط بخشی از انیمیشن‌ها را پوشش می‌دهد.**
