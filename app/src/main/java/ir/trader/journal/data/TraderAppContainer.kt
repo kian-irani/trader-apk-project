@@ -36,6 +36,10 @@ class TraderAppContainer(context: Context) {
         tradeAttachmentStorage,
     )
     val tradeSetupRepository = RoomTradeSetupRepository(database.tradeSetupDao())
+    val tradingProfilesRepository = RoomTradingProfilesRepository(
+        database.tradingAccountProfileDao(),
+        database.tradingInstrumentProfileDao(),
+    )
     val tradingGoalRepository = RoomTradingGoalRepository(database.tradingPeriodGoalDao())
     val reminderRepository = DataStoreReminderRepository(context)
     val workoutRepository = RoomWorkoutRepository(database.workoutDao())
