@@ -18,7 +18,7 @@ The currently documented baseline is:
 - Kotlin/Compose plugin 2.3.0
 - Android SDK 36
 - Room schema v15 (generated snapshots 1..15; never edit by hand)
-- Full-app backup codec v11 (backward decode coverage for v1–v11)
+- Full-app backup codec v12 (backward decode coverage for v1–v11; current format v12)
 
 Always confirm actual versions from the committed Gradle files and ADR before changing this table. Dependabot is disabled; dependency and toolchain changes are explicit PLAN tasks and must be validated as a coordinated compatibility matrix on the exact main SHA.
 

@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: M3–M4 backup slice — advance the full-app backup codec to v12, serialize account/instrument profiles and trade references, and add v1–v11 compatibility plus restore/data-preservation tests. Then complete repository/UI wiring; next deliver Trade Edit Slice C.
+Next action: M3–M4 repository/UI slice — map validated account/instrument profiles between domain and Room, enforce profile existence/active state and exact symbol/currency matching, keep sizing disabled until both profiles are complete and confirmed, and add bilingual UI wiring. Then deliver Trade Edit Slice C.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -14,12 +14,12 @@ Next action: M3–M4 backup slice — advance the full-app backup codec to v12, 
 - [x] RESCUE-2.1: بازنویسی `AGENTS.md` (کمتر از ۸۰ خط) و Operating Manual Revision 4 با مدل main-only و ۱۴ بخش؛ حفظ Hard Rules، D1–D13، Fast/Heavy gates، Room/Backup/MT5، UX و owner-only.
 - [x] RESCUE-2.2: هم‌راستاسازی AGENTS/Operating Manual، دو contribution guide، docs hub/structure/decisions، REPO-SETTINGS و REPOSITORY_PROFILE با main-only؛ تنظیمات GitHub به‌عنوان unverified/owner-only و قواعد Fast Gate، منع force-push/deletion و bypass محدود bot مستند شد.
 - [x] RESCUE-2.3: READMEهای دوزبانه، BUILD_AND_TEST، MASTER_ROADMAP، FEATURES و ARCHITECTURE با direct-main/exact-SHA هماهنگ شدند؛ ارجاعات عددی PR از DESIGN_SYSTEM و METATRADER-LOGGING حذف شد؛ Changelog به یک Unreleased تبدیل، phase-report template به docs hub لینک و DOCS-AUDIT تازه شد.
-- [x] RESCUE-2.4: workflow قدیمیِ تگ‌ساز فقط manual/read-only است؛ script یک‌بارهٔ قدیمی هیچ refی را ایجاد یا حذف نمی‌کند؛ validator، Node policy test و Python retry tests سیاست no-new-tags را enforce می‌کنند و guardهای safe topic cleanup حفظ شده‌اند.
+- [x] RESCUE-2.4: workflow قدیمیِ تگ‌ساز فقط manual/read-only است؛ script یک‌بارهٔ قدیمی هیچ refی را ایجاد یا حذف نمی‌کند؛ validator، Node policy test و Python retry tests سیاست no-new-tags را enforce می‌کنند و guardهای safe reference cleanup حفظ شده‌اند.
 - [x] RESCUE-2.5: بازبینی PLAN بر پایهٔ ممیزی شواهد؛ حفظ ترتیب و محدودهٔ گروه‌ها، افزودن یک Next action روشن، نرمال‌سازی وضعیت‌ها و ثبت تعارض workflow تگ‌ساز به‌عنوان task جدا.
-- [x] RESCUE-3 review: draft #434 is now closed unmerged; its head commit remains retrievable by SHA. Its unique M3–M4 value is accepted for main-only re-derivation; no old schema/migration artifacts were copied.
+- [x] RESCUE-3 review: the reserved draft is closed unmerged; its head commit remains retrievable by SHA. Its unique M3–M4 value is accepted for main-only re-derivation; no old schema/migration artifacts were copied.
 - [x] RESCUE-4.1: بازبینی همهٔ ۶۶ شاخهٔ non-main و ثبت شواهد C0–C4 در `docs/reports/BRANCH-REVIEW.md`؛ نتیجه C1=32، C2=6، C4=28، C0/C3=0. هیچ شاخه‌ای کورکورانه port نشد.
-- [x] RESCUE-4.2: وضعیت پس از حذف بررسی شد: فقط `main` باقی است، manifest کاملاً comment-only است، `.github/dependabot.yml` وجود ندارد، هیچ PR بازی باقی نمانده و Safe topic branch cleanup روی SHA دقیق با `0 deleted / 1 preserved (main)` موفق شد؛ هیچ ref/tag دستی ساخته یا حذف نشد. وضعیت کامل و شواهد در `docs/reports/REPO-STATE-2026-12-15.md` است.
-- [x] RESCUE-4.3: factual documentation was reconciled with current Room/backup source and MT5 code; D14/D15 were restored in DECISIONS and the completed D15 handoff was reflected in REPO-SETTINGS. Room v15, backup codec v11/decode v1–v11, exact account+source-ticket matching, full-volume DEAL auto-apply, before/after audit/Undo and explicit profile confirmation before sizing are documented.
+- [x] RESCUE-4.2: وضعیت پس از حذف بررسی شد: فقط `main` باقی است، manifest کاملاً comment-only است، `.github/dependabot.yml` وجود ندارد، هیچ PR بازی باقی نمانده و safe reference-cleanup workflow روی SHA دقیق با `0 deleted / 1 preserved (main)` موفق شد؛ هیچ ref/tag دستی ساخته یا حذف نشد. وضعیت کامل و شواهد در `docs/reports/REPO-STATE-2026-12-15.md` است.
+- [x] RESCUE-4.3: factual documentation was reconciled with current Room/backup source and MT5 code; D14/D15 were restored in DECISIONS and the completed D15 handoff was reflected in REPO-SETTINGS. Room v15, backup codec v12 with backward decode v1–v11, exact account+source-ticket matching, full-volume DEAL auto-apply, before/after audit/Undo and explicit profile confirmation before sizing are documented.
 - [ ] RESCUE-5.1: استخراج محتوای stateless برای دیالوگ‌های تاریخچه و ثبت قیمت دستی؛ state و callback از میزبان تزریق شوند.
 - [ ] RESCUE-5.2: Compose tests هر محتوای Dialog با `composeTestRule.setContent` مستقل از TradingScreen؛ هر سه شناسه history/price/clear بررسی شوند.
 - [ ] RESCUE-5.3: unit tests منطق state/host و فهرست callbackها؛ هیچ assertion از Fast Gate ضعیف یا حذف نشود.
@@ -130,7 +130,7 @@ Next action: M3–M4 backup slice — advance the full-app backup codec to v12, 
 - **پذیرش CI:** parser/repository/Room/Undo tests. **پذیرش فیزیکی:** owner-only، گزارش نتیجه و نسخه سیستم ثبت شود.
 
 ## 9. M3-M4 — metadata و چندحسابی محلی
-**وضعیت: In Progress — domain profile/sizing و Room v15 migration به‌صورت slice روی main پیاده شده‌اند؛ backup codec v11 تا تکمیل restore coverage حفظ می‌شود و repository/UI wiring باقی است.**
+**وضعیت: In Progress — domain profile/sizing، Room v15 migration و backup codec v12 با decode سازگار v1–v11 روی Fast Gate سبز شده‌اند؛ repository/UI wiring، multi-account و confirmation UI باقی است.**
 
 - [x] account/instrument metadata فقط user-entered و nullable؛ provenance و زمان تأیید ثبت شده؛ هیچ broker API/credential.
 - [x] validator و offline position sizer با تست JVM: فقط پروفایل confirmed و کامل، ارز کاملاً یکسان، قیمت هم‌تراز tick و حجم floored بر پایه minimum/step تأییدشده.
@@ -138,7 +138,7 @@ Next action: M3–M4 backup slice — advance the full-app backup codec to v12, 
 - [x] محاسبه فقط با metadata کامل و synthetic fixtures؛ تست‌های rounding بر پایه minimum/step، currency mismatch و invalid/incomplete contract metadata.
 - [ ] چندحسابی/currency isolation در repository، reporting و backup؛ بدون cross-currency conversion.
 - [x] Room slice: migration افزایشی 14→15، دو جدول profile، nullable trade references/indices، DAOها و data-preservation fixture برای v14؛ Fast Gate و اعتبارسنجی زنجیرهٔ snapshotهای 1..15 سبز شده‌اند؛ snapshot v15 فقط توسط KSP recorder تولید شده است.
-- [ ] Backup slice: افزایش codec به v12 با serialize کردن profileها و trade references؛ حفظ decode v1..v11 و تست restore/data-preservation، wrong-password، corrupt/truncated و future-version.
+- [x] Backup slice: codec v12 پروفایل‌های account/instrument و trade references را serialize/restore می‌کند؛ decode نسخه‌های قبلی v1..v11 حفظ شده و restore/data-preservation، wrong-password، corrupt/truncated و future-version tests روی Fast Gate دقیق موفق شده‌اند.
 - [ ] Repository/UI slice: domain↔Room mapping، کنترل وجود/فعال‌بودن profile و تطبیق symbol/currency با trade؛ نمایش چندحسابی و فرم‌های دوزبانه؛ محاسبه تا تأیید کامل هر دو profile در UI خاموش بماند.
 
 ## 10. N1-N3 — تحلیل توصیفی و مرور هفتگی آفلاین
