@@ -402,13 +402,40 @@ class TradingScreenTest {
             closedAtEpochMillis = 3L,
             profitCurrencyCode = "USD",
         )
+        val mt5Event = Mt5PendingNotification(
+            id = "english-mt5",
+            accountTicket = "123456",
+            eventKind = Mt5EventKind.DEAL,
+            referenceTicket = "456",
+            side = Mt5TradeSide.BUY,
+            volume = 0.1,
+            symbol = "US30",
+            price = 42_001.0,
+            stopLoss = 41_900.0,
+            takeProfit = 42_100.0,
+            profit = 1.5,
+            profitCurrency = "USD",
+            postedAtEpochMillis = 4L,
+            capturedAtEpochMillis = 5L,
+            reviewed = false,
+        )
         compose.setContent {
             TraderJournalTheme(themeMode = "dark", localeTag = "en-US") {
-                TradingScreen(listOf(openTrade, closedTrade), "XAUUSD", false, {}, {})
+                TradingScreen(
+                    trades = listOf(openTrade, closedTrade),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    pendingNotifications = listOf(mt5Event),
+                )
             }
         }
 
         compose.onNodeWithText("Trading journal").assertIsDisplayed()
+        compose.onNodeWithText("MT5 trading notifications").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Awaiting review: 1").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Mark reviewed").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("trade_metric_open").assertIsDisplayed()
         compose.onNodeWithTag("trade_open_section").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Open positions (1)").assertIsDisplayed()
