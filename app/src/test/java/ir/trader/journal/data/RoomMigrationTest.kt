@@ -141,7 +141,7 @@ class RoomMigrationTest {
                 assertTrue(cursor.moveToFirst())
                 assertEquals(0, cursor.getInt(0))
             }
-            assertEquals(14, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(15, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V8)
@@ -194,7 +194,7 @@ class RoomMigrationTest {
                 }
             }
             assertTrue(priceIsNullable)
-            assertEquals(14, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(15, database.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
             database.execSQL(
                 "INSERT INTO mt5_notification_inbox (id, deduplicationKey, accountTicket, eventKind, referenceTicket, side, volume, symbol, price, stopLoss, takeProfit, profit, profitCurrency, postedAtEpochMillis, capturedAtEpochMillis, reviewState) VALUES ('market-order', 'market-digest', '111111', 'ORDER', '900002', 'SELL', 0.02, 'BTCUSD', NULL, NULL, NULL, NULL, NULL, 120, 130, 'PENDING')",
             )
@@ -252,7 +252,7 @@ class RoomMigrationTest {
                 assertTrue(cursor.moveToFirst())
                 assertEquals(0, cursor.getInt(0))
             }
-            assertEquals(14, current.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
+            assertEquals(15, current.query("PRAGMA user_version").use { cursor -> cursor.moveToFirst(); cursor.getInt(0) })
         } finally {
             migrated.close()
             context.deleteDatabase(TEST_DATABASE_V9)
