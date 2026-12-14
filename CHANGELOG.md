@@ -3,6 +3,7 @@
 - Split the Wellness Compose implementation into screen entry, workout, hydration/nutrition, and focus files without changing UI behavior or state ownership.
 - Split the Life Compose entry, Sleep, Habits and Reminders into focused Kotlin files while preserving Health Connect lifecycle and state ownership.
 - Split AppNavigation into a root-owned repository/lifecycle shell, typed navigation state, NavHost graph and four feature route registrars without changing destinations or back-stack behavior.
+- Refresh the Today dashboard hierarchy with a truthful completed/total progress summary, vector-icon module cards, paired English/Persian strings, and localized timeline states and accessibility announcements.
 
 - Improve shared TalkBack semantics: Settings switches expose their label and toggle state as one control, empty states group their message, and error states announce politely.
 
