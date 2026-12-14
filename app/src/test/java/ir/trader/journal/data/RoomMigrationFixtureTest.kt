@@ -328,7 +328,7 @@ class RoomMigrationFixtureTest {
             )
             assertEquals("trade-v12", migrated.mt5TradeIdentityDao().getForTrade("trade-v12").single().tradeId)
             assertEquals(
-                14,
+                15,
                 database.query("PRAGMA user_version").use { cursor ->
                     cursor.moveToFirst()
                     cursor.getInt(0)
@@ -341,16 +341,16 @@ class RoomMigrationFixtureTest {
     }
 
     @Test
-    fun migrationFromV14AddsProfileTablesAndPreservesLegacyTradeRows() {
+    fun migrationFromExportedV13SchemaAddsProfilesAndPreservesLegacyTradeRows() {
         val context = RuntimeEnvironment.getApplication()
         context.deleteDatabase(TEST_DATABASE_V14_SCHEMA_FIXTURE)
         val databaseFile = context.getDatabasePath(TEST_DATABASE_V14_SCHEMA_FIXTURE)
         databaseFile.parentFile?.mkdirs()
 
         val legacy = SQLiteDatabase.openOrCreateDatabase(databaseFile, null)
-        createDatabaseFromSchemaFixture(legacy, 14)
+        createDatabaseFromSchemaFixture(legacy, 13)
         legacy.execSQL(
-            "INSERT INTO trade_records (id, symbol, direction, entryPrice, openedAtEpochMillis, createdAtEpochMillis, updatedAtEpochMillis) VALUES ('trade-v14', 'XAUUSD', 'BUY', 2000.0, 1000, 1000, 1000)",
+            "INSERT INTO trade_records (id, symbol, direction, entryPrice, openedAtEpochMillis, createdAtEpochMillis, updatedAtEpochMillis) VALUES ('trade-v13', 'XAUUSD', 'BUY', 2000.0, 1000, 1000, 1000)",
         )
         legacy.close()
 
@@ -358,13 +358,13 @@ class RoomMigrationFixtureTest {
             context,
             TraderDatabase::class.java,
             TEST_DATABASE_V14_SCHEMA_FIXTURE,
-        ).addMigrations(TraderDatabase.MIGRATION_14_15)
+        ).addMigrations(TraderDatabase.MIGRATION_13_14, TraderDatabase.MIGRATION_14_15)
             .allowMainThreadQueries()
             .build()
         try {
             val database = migrated.openHelper.writableDatabase
             database.query(
-                "SELECT id, symbol, entryPrice, accountProfileId, instrumentProfileId FROM trade_records WHERE id = 'trade-v14'",
+                "SELECT id, symbol, entryPrice, accountProfileId, instrumentProfileId FROM trade_records WHERE id = 'trade-v13'",
             ).use { cursor ->
                 assertTrue(cursor.moveToFirst())
                 assertEquals("trade-v14", cursor.getString(0))
