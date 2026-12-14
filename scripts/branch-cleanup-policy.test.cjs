@@ -124,10 +124,10 @@ test('legacy archive tag workflow is disabled; safe topic cleanup remains guarde
   const script = fs.readFileSync('scripts/branch-cleanup-once.py', 'utf8');
 
   assert.match(archiveWorkflow, /workflow_dispatch:/);
-  assert.ok(archiveWorkflow.split('\\n').some((line) => line.trim() === 'contents: read'));
+  assert.ok(archiveWorkflow.includes('contents: read'));
   assert.ok(archiveWorkflow.includes('Legacy archive tag creation is disabled'));
-  assert.equal(archiveWorkflow.split('\\n').some((line) => line.trim() === 'push:'), false);
-  assert.equal(archiveWorkflow.split('\\n').some((line) => line.trim() === 'pull_request:'), false);
+  assert.equal(archiveWorkflow.includes('push:'), false);
+  assert.equal(archiveWorkflow.includes('pull_request:'), false);
   for (const forbidden of ['contents: write', 'refs/tags', 'branch-cleanup-once.py', 'deleteRef', '--method DELETE']) {
     assert.equal(archiveWorkflow.includes(forbidden), false, forbidden);
   }
@@ -144,8 +144,8 @@ test('legacy archive tag workflow is disabled; safe topic cleanup remains guarde
   assert.match(retryTests, /test_transient_http2_failure_retries_with_http11_and_succeeds/);
   assert.match(retryTests, /test_transient_network_failures_stop_after_three_attempts/);
   assert.match(retryTests, /test_legacy_archive_command_is_disabled_without_running_git/);
-  assert.match(cleanupWorkflow, /findSafeSquashMergePr/);
-  assert.match(cleanupWorkflow, /legacyCandidates\\.has\\(branchName\\)/);
-  assert.match(cleanupWorkflow, /github\\.rest\\.git\\.deleteRef/);
-  assert.match(cleanupWorkflow, /shouldRetryGitHubRequest\\(error, attempt, 3\\)/);
+  assert.ok(cleanupWorkflow.includes('findSafeSquashMergePr'));
+  assert.ok(cleanupWorkflow.includes('legacyCandidates.has(branchName)'));
+  assert.ok(cleanupWorkflow.includes('github.rest.git.deleteRef'));
+  assert.ok(cleanupWorkflow.includes('shouldRetryGitHubRequest(error, attempt, 3)'));
 });
