@@ -1,5 +1,7 @@
 ## Unreleased — Native navigation and localization guard
 
+- Add a window-adaptive Material 3 navigation shell with compact bottom navigation, medium/expanded navigation rail, posture-aware defaults and a centered 1280dp content cap.
+
 - Replace bottom-navigation text glyphs with Material vector ImageVector icons while preserving route selection and destination labels.
 - Move navigation labels, app header, shared back/settings text, Today entry labels and the missing-template message into paired English/Persian Android resources.
 - Move 104 Wellness strings covering workout, hydration, nutrition, focus, forms, empty/error/loading states and dialogs into paired English/Persian resources; add an English UI regression test and extend the incremental scanner scope.
