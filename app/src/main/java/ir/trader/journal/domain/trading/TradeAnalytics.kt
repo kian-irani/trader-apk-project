@@ -155,7 +155,8 @@ object TradeAnalytics {
     }
 
     private fun accountCurrencyKey(trade: TradeRecord): Pair<String?, String?> =
-        trade.accountAlias?.trim()?.replace(Regex("\\s+"), " ")?.lowercase(Locale.ROOT) to trade.profitCurrencyCode
+        (trade.accountProfileId?.let { "profile:$it" }
+            ?: trade.accountAlias?.trim()?.replace(Regex("\\s+"), " ")?.lowercase(Locale.ROOT)) to trade.profitCurrencyCode
 
     /**
      * Longest sequence of strictly negative, scored P/L outcomes in close-time order.
