@@ -2,6 +2,10 @@ package ir.trader.journal.ui.personal
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.runtime.CompositionLocalProvider
+import android.content.res.Configuration
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalConfiguration
+import java.util.Locale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
@@ -32,7 +36,7 @@ class PersonalScreensTest {
 
     @Test
     fun personalScreenShowsLoadingInsteadOfPrematureEmptyRecords() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 PersonalScreen(
                     events = emptyList(), transactions = emptyList(),
@@ -50,7 +54,7 @@ class PersonalScreensTest {
     @Test
     fun personalFinanceTabRemainsReadableInRtlAtLargeFontScale() {
         var renderedDirection: LayoutDirection? = null
-        composeRule.setContent {
+        setPersianContent {
             val density = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(density.density, fontScale = 1.8f),
@@ -87,7 +91,7 @@ class PersonalScreensTest {
             FinanceTransaction(kind = ir.trader.journal.domain.model.FinanceKind.EXPENSE, amountMinor = 3_250,
                 currencyCode = "USD", category = "هزینه", occurredAtEpochMillis = 1_767_430_800_000L),
         )
-        composeRule.setContent {
+        setPersianContent {
             val density = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(density.density, fontScale = 1.8f),
@@ -113,7 +117,7 @@ class PersonalScreensTest {
     @Test
     fun createsCalendarEventWithValidLocalTimes() {
         var saved: CalendarEvent? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 PersonalScreen(
                     events = emptyList(), transactions = emptyList(),
@@ -143,7 +147,7 @@ class PersonalScreensTest {
     @Test
     fun createsFinanceTransactionUsingMinorUnits() {
         var saved: FinanceTransaction? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 PersonalScreen(
                     events = emptyList(), transactions = emptyList(),
@@ -166,7 +170,7 @@ class PersonalScreensTest {
     }
     @Test
     fun showsDesignSystemEmptyStatesForEventsAndFinance() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 PersonalScreen(
                     events = emptyList(), transactions = emptyList(),
@@ -181,6 +185,64 @@ class PersonalScreensTest {
         composeRule.onNodeWithText("درآمد و هزینه").performClick()
         composeRule.onNodeWithTag("personal_transactions_empty").assertExists()
         composeRule.onNodeWithText("ثبت مالی").assertExists()
+    }
+
+
+    @Test
+    fun personalAndFinanceScreensUseEnglishResourcesAndLocalizedEditorLabels() {
+        composeRule.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("en-US"))
+            }
+            CompositionLocalProvider(
+                LocalConfiguration provides configuration,
+                LocalLayoutDirection provides LayoutDirection.Ltr,
+            ) {
+                TraderJournalTheme {
+                    PersonalScreen(
+                        events = emptyList(),
+                        transactions = emptyList(),
+                        timezoneId = "UTC",
+                        localeTag = "en-US",
+                        onSaveEvent = {},
+                        onDeleteEvent = {},
+                        onSaveTransaction = {},
+                        onDeleteTransaction = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("Personal").assertIsDisplayed()
+        composeRule.onNodeWithText("Events").assertIsDisplayed()
+        composeRule.onNodeWithText("Calendar and appointments").assertIsDisplayed()
+        composeRule.onNodeWithTag("personal_add_event").performClick()
+        composeRule.onNodeWithText("New event").assertIsDisplayed()
+        composeRule.onNodeWithText("Title").assertIsDisplayed()
+        composeRule.onNodeWithText("Start HH:mm").assertIsDisplayed()
+        composeRule.onNodeWithText("Save").assertIsDisplayed()
+        composeRule.onNodeWithText("Cancel").performClick()
+
+        composeRule.onNodeWithText("Income and expenses").performClick()
+        composeRule.onNodeWithText("Finance tracking").assertIsDisplayed()
+        composeRule.onNodeWithText("No transactions yet").assertIsDisplayed()
+        composeRule.onNodeWithTag("personal_add_transaction").performClick()
+        composeRule.onNodeWithText("Financial transaction").assertIsDisplayed()
+        composeRule.onNodeWithText("Amount (in major units)").assertIsDisplayed()
+        composeRule.onNodeWithText("Currency (code)").assertIsDisplayed()
+        composeRule.onNodeWithText("Category").assertIsDisplayed()
+        composeRule.onNodeWithText("Save").assertIsDisplayed()
+    }
+
+    private fun setPersianContent(content: @Composable () -> Unit) {
+        composeRule.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("fa-IR"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                content()
+            }
+        }
     }
 
 }

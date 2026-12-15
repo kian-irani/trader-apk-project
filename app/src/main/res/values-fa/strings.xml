@@ -755,4 +755,62 @@
     <string name="trade_edit_done">انجام شد</string>
     <string name="trade_edit_saving">در حال ذخیره…</string>
 
+
+    <!-- Personal and finance screens -->
+    <string name="personal_title">امور شخصی</string>
+    <string name="personal_subtitle">رویدادها و مدیریت مالی روزمره</string>
+    <string name="personal_tab_events">رویدادها</string>
+    <string name="personal_tab_finance">درآمد و هزینه</string>
+    <string name="personal_loading">در حال بارگذاری اطلاعات…</string>
+    <string name="personal_events_heading">تقویم و قرارها</string>
+    <string name="personal_events_subtitle">برنامه‌ها و رویدادهای ثبت‌شده</string>
+    <string name="personal_events_empty_title">هنوز رویدادی ثبت نشده</string>
+    <string name="personal_events_empty_description">قرارها و برنامه‌های شخصی را از این بخش اضافه کنید.</string>
+    <string name="personal_edit">ویرایش</string>
+    <string name="personal_delete">حذف</string>
+    <string name="personal_new_event">رویداد جدید</string>
+    <string name="personal_add_event">افزودن رویداد</string>
+    <string name="personal_finance_heading">ثبت مالی</string>
+    <string name="personal_finance_subtitle">جمع‌بندی جداگانه برای هر واحد پول</string>
+    <string name="personal_income">درآمد</string>
+    <string name="personal_expense">هزینه</string>
+    <string name="personal_balance">مانده</string>
+    <string name="personal_transactions_empty_title">هنوز تراکنشی ثبت نشده</string>
+    <string name="personal_transactions_empty_description">درآمدها و هزینه‌ها را ثبت کنید؛ جمع‌بندی هر ارز جداگانه نمایش داده می‌شود.</string>
+    <string name="personal_transaction_income_category">درآمد · %1$s</string>
+    <string name="personal_transaction_expense_category">هزینه · %1$s</string>
+    <string name="personal_add_transaction">افزودن تراکنش</string>
+    <string name="personal_event_save_failed">ذخیره رویداد ناموفق بود.</string>
+    <string name="personal_transaction_save_failed">ذخیره تراکنش ناموفق بود.</string>
+    <string name="personal_delete_event_title">حذف رویداد</string>
+    <string name="personal_delete_event_confirmation">«%1$s» حذف شود؟</string>
+    <string name="personal_delete_event_failed">حذف رویداد ناموفق بود.</string>
+    <string name="personal_delete_transaction_title">حذف تراکنش</string>
+    <string name="personal_delete_transaction_confirmation">این تراکنش حذف شود؟</string>
+    <string name="personal_delete_transaction_failed">حذف تراکنش ناموفق بود.</string>
+    <string name="personal_cancel">انصراف</string>
+    <string name="personal_event_editor_new_title">رویداد جدید</string>
+    <string name="personal_event_editor_edit_title">ویرایش رویداد</string>
+    <string name="personal_event_field_title">عنوان</string>
+    <string name="personal_event_field_description">توضیحات</string>
+    <string name="personal_event_field_date">تاریخ (YYYY/MM/DD)</string>
+    <string name="personal_event_field_start">شروع HH:mm</string>
+    <string name="personal_event_field_end">پایان HH:mm</string>
+    <string name="personal_event_field_location">مکان</string>
+    <string name="personal_event_field_reminder">یادآوری، دقیقه قبل</string>
+    <string name="personal_event_validation_title">عنوان را وارد کنید.</string>
+    <string name="personal_event_validation_time_order">زمان پایان باید بعد از شروع باشد.</string>
+    <string name="personal_event_validation_reminder">زمان یادآوری نامعتبر است.</string>
+    <string name="personal_event_validation_invalid">اطلاعات رویداد معتبر نیست.</string>
+    <string name="personal_save">ذخیره</string>
+    <string name="personal_finance_editor_title">تراکنش مالی</string>
+    <string name="personal_finance_default_category">عمومی</string>
+    <string name="personal_finance_field_amount">مبلغ (با واحد اصلی)</string>
+    <string name="personal_finance_field_currency">واحد پول (کد)</string>
+    <string name="personal_finance_field_category">دسته‌بندی</string>
+    <string name="personal_finance_field_date">تاریخ (YYYY/MM/DD)</string>
+    <string name="personal_finance_field_note">یادداشت</string>
+    <string name="personal_finance_validation_amount_category">مبلغ و دسته‌بندی باید معتبر باشند.</string>
+    <string name="personal_finance_validation_invalid">اطلاعات مالی معتبر نیست.</string>
+
 </resources>

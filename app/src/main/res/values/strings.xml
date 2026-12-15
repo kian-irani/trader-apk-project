@@ -755,4 +755,62 @@
     <string name="trade_edit_done">Done</string>
     <string name="trade_edit_saving">Saving…</string>
 
+
+    <!-- Personal and finance screens -->
+    <string name="personal_title">Personal</string>
+    <string name="personal_subtitle">Events and everyday finances</string>
+    <string name="personal_tab_events">Events</string>
+    <string name="personal_tab_finance">Income and expenses</string>
+    <string name="personal_loading">Loading personal data…</string>
+    <string name="personal_events_heading">Calendar and appointments</string>
+    <string name="personal_events_subtitle">Your saved plans and events</string>
+    <string name="personal_events_empty_title">No events yet</string>
+    <string name="personal_events_empty_description">Add personal appointments and plans from this section.</string>
+    <string name="personal_edit">Edit</string>
+    <string name="personal_delete">Delete</string>
+    <string name="personal_new_event">New event</string>
+    <string name="personal_add_event">Add event</string>
+    <string name="personal_finance_heading">Finance tracking</string>
+    <string name="personal_finance_subtitle">Totals are kept separate for each currency</string>
+    <string name="personal_income">Income</string>
+    <string name="personal_expense">Expense</string>
+    <string name="personal_balance">Balance</string>
+    <string name="personal_transactions_empty_title">No transactions yet</string>
+    <string name="personal_transactions_empty_description">Record income and expenses; each currency is summarized separately.</string>
+    <string name="personal_transaction_income_category">Income · %1$s</string>
+    <string name="personal_transaction_expense_category">Expense · %1$s</string>
+    <string name="personal_add_transaction">Add transaction</string>
+    <string name="personal_event_save_failed">Could not save the event.</string>
+    <string name="personal_transaction_save_failed">Could not save the transaction.</string>
+    <string name="personal_delete_event_title">Delete event</string>
+    <string name="personal_delete_event_confirmation">Delete “%1$s”?</string>
+    <string name="personal_delete_event_failed">Could not delete the event.</string>
+    <string name="personal_delete_transaction_title">Delete transaction</string>
+    <string name="personal_delete_transaction_confirmation">Delete this transaction?</string>
+    <string name="personal_delete_transaction_failed">Could not delete the transaction.</string>
+    <string name="personal_cancel">Cancel</string>
+    <string name="personal_event_editor_new_title">New event</string>
+    <string name="personal_event_editor_edit_title">Edit event</string>
+    <string name="personal_event_field_title">Title</string>
+    <string name="personal_event_field_description">Description</string>
+    <string name="personal_event_field_date">Date (YYYY/MM/DD)</string>
+    <string name="personal_event_field_start">Start HH:mm</string>
+    <string name="personal_event_field_end">End HH:mm</string>
+    <string name="personal_event_field_location">Location</string>
+    <string name="personal_event_field_reminder">Reminder, minutes before</string>
+    <string name="personal_event_validation_title">Enter a title.</string>
+    <string name="personal_event_validation_time_order">The end time must be after the start time.</string>
+    <string name="personal_event_validation_reminder">The reminder time is invalid.</string>
+    <string name="personal_event_validation_invalid">The event details are invalid.</string>
+    <string name="personal_save">Save</string>
+    <string name="personal_finance_editor_title">Financial transaction</string>
+    <string name="personal_finance_default_category">General</string>
+    <string name="personal_finance_field_amount">Amount (in major units)</string>
+    <string name="personal_finance_field_currency">Currency (code)</string>
+    <string name="personal_finance_field_category">Category</string>
+    <string name="personal_finance_field_date">Date (YYYY/MM/DD)</string>
+    <string name="personal_finance_field_note">Note</string>
+    <string name="personal_finance_validation_amount_category">Enter a valid amount and category.</string>
+    <string name="personal_finance_validation_invalid">The financial details are invalid.</string>
+
 </resources>

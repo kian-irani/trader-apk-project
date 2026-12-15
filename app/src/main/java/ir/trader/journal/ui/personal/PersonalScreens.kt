@@ -22,6 +22,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.text.KeyboardOptions
@@ -66,6 +69,7 @@ fun PersonalScreen(
     var deleteTransaction by remember { mutableStateOf<FinanceTransaction?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
     val today = remember(zone) { LocalDate.now(zone) }
 
@@ -73,17 +77,17 @@ fun PersonalScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
-        TraderSectionHeader(title = "امور شخصی", subtitle = "رویدادها و مدیریت مالی روزمره")
+        TraderSectionHeader(title = stringResource(R.string.personal_title), subtitle = stringResource(R.string.personal_subtitle))
         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-            FilterChip(selected = tab == PersonalTab.EVENTS, onClick = { tab = PersonalTab.EVENTS }, label = { Text("رویدادها") })
-            FilterChip(selected = tab == PersonalTab.FINANCE, onClick = { tab = PersonalTab.FINANCE }, label = { Text("درآمد و هزینه") })
+            FilterChip(selected = tab == PersonalTab.EVENTS, onClick = { tab = PersonalTab.EVENTS }, label = { Text(stringResource(R.string.personal_tab_events)) })
+            FilterChip(selected = tab == PersonalTab.FINANCE, onClick = { tab = PersonalTab.FINANCE }, label = { Text(stringResource(R.string.personal_tab_finance)) })
         }
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        if (isLoading) TraderLoadingState("در حال بارگذاری اطلاعات…", testTag = "personal_loading")
+        if (isLoading) TraderLoadingState(stringResource(R.string.personal_loading), testTag = "personal_loading")
         when (tab) {
             PersonalTab.EVENTS -> {
-                TraderSectionHeader(title = "تقویم و قرارها", subtitle = "برنامه‌ها و رویدادهای ثبت‌شده")
-                if (!isLoading && events.isEmpty()) TraderEmptyState(title = "هنوز رویدادی ثبت نشده", message = "قرارها و برنامه‌های شخصی را از این بخش اضافه کنید.", modifier = Modifier.testTag("personal_events_empty"))
+                TraderSectionHeader(title = stringResource(R.string.personal_events_heading), subtitle = stringResource(R.string.personal_events_subtitle))
+                if (!isLoading && events.isEmpty()) TraderEmptyState(title = stringResource(R.string.personal_events_empty_title), message = stringResource(R.string.personal_events_empty_description), modifier = Modifier.testTag("personal_events_empty"))
                 events.forEach { event ->
                     Card {
                         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
@@ -94,18 +98,18 @@ fun PersonalScreen(
                             )
                             event.location?.takeIf { it.isNotBlank() }?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                                TextButton(onClick = { editingEvent = event; error = null }) { Text("ویرایش") }
-                                TextButton(onClick = { deleteEvent = event }) { Text("حذف") }
+                                TextButton(onClick = { editingEvent = event; error = null }) { Text(stringResource(R.string.personal_edit)) }
+                                TextButton(onClick = { deleteEvent = event }) { Text(stringResource(R.string.personal_delete)) }
                             }
                         }
                     }
                 }
-                Button(onClick = { editingEvent = CalendarEvent(title = "رویداد جدید", startsAtEpochMillis = today.atTime(9, 0).atZone(zone).toInstant().toEpochMilli(), endsAtEpochMillis = today.atTime(10, 0).atZone(zone).toInstant().toEpochMilli()); error = null }, modifier = Modifier.fillMaxWidth().testTag("personal_add_event")) {
-                    Text("افزودن رویداد")
+                Button(onClick = { editingEvent = CalendarEvent(title = context.getString(R.string.personal_new_event), startsAtEpochMillis = today.atTime(9, 0).atZone(zone).toInstant().toEpochMilli(), endsAtEpochMillis = today.atTime(10, 0).atZone(zone).toInstant().toEpochMilli()); error = null }, modifier = Modifier.fillMaxWidth().testTag("personal_add_event")) {
+                    Text(stringResource(R.string.personal_add_event))
                 }
             }
             PersonalTab.FINANCE -> {
-                TraderSectionHeader(title = "ثبت مالی", subtitle = "جمع‌بندی جداگانه برای هر واحد پول")
+                TraderSectionHeader(title = stringResource(R.string.personal_finance_heading), subtitle = stringResource(R.string.personal_finance_subtitle))
                 val totals = transactions.groupBy { it.currencyCode }
                 totals.forEach { (currency, rows) ->
                     val income = rows.filter { it.kind == FinanceKind.INCOME }.sumOf { it.amountMinor }
@@ -115,40 +119,40 @@ fun PersonalScreen(
                         Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                                 TraderMetricCard(
-                                    label = "درآمد",
+                                    label = stringResource(R.string.personal_income),
                                     value = formatMinor(income, currency),
                                     modifier = Modifier.weight(1f).testTag("personal_income_$currency"),
                                 )
                                 TraderMetricCard(
-                                    label = "هزینه",
+                                    label = stringResource(R.string.personal_expense),
                                     value = formatMinor(expense, currency),
                                     modifier = Modifier.weight(1f).testTag("personal_expense_$currency"),
                                 )
                             }
                             TraderMetricCard(
-                                label = "مانده",
+                                label = stringResource(R.string.personal_balance),
                                 value = formatMinor(income - expense, currency),
                                 modifier = Modifier.fillMaxWidth().testTag("personal_balance_$currency"),
                             )
                         }
                     }
                 }
-                if (!isLoading && transactions.isEmpty()) TraderEmptyState(title = "هنوز تراکنشی ثبت نشده", message = "درآمدها و هزینه‌ها را ثبت کنید؛ جمع‌بندی هر ارز جداگانه نمایش داده می‌شود.", modifier = Modifier.testTag("personal_transactions_empty"))
+                if (!isLoading && transactions.isEmpty()) TraderEmptyState(title = stringResource(R.string.personal_transactions_empty_title), message = stringResource(R.string.personal_transactions_empty_description), modifier = Modifier.testTag("personal_transactions_empty"))
                 transactions.forEach { transaction ->
                     Card {
                         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                            Text(if (transaction.kind == FinanceKind.INCOME) "درآمد · ${transaction.category}" else "هزینه · ${transaction.category}", style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(if (transaction.kind == FinanceKind.INCOME) R.string.personal_transaction_income_category else R.string.personal_transaction_expense_category, transaction.category), style = MaterialTheme.typography.titleMedium)
                             Text("${formatMinor(transaction.amountMinor, transaction.currencyCode)} ${transaction.currencyCode}")
                             Text(DateFormatter.formatDate(java.time.Instant.ofEpochMilli(transaction.occurredAtEpochMillis).atZone(zone).toLocalDate(), localeTag), color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                                TextButton(onClick = { editingTransaction = transaction; error = null }) { Text("ویرایش") }
-                                TextButton(onClick = { deleteTransaction = transaction }) { Text("حذف") }
+                                TextButton(onClick = { editingTransaction = transaction; error = null }) { Text(stringResource(R.string.personal_edit)) }
+                                TextButton(onClick = { deleteTransaction = transaction }) { Text(stringResource(R.string.personal_delete)) }
                             }
                         }
                     }
                 }
-                Button(onClick = { editingTransaction = FinanceTransaction(kind = FinanceKind.EXPENSE, amountMinor = 1L, currencyCode = "IRR", category = "عمومی", occurredAtEpochMillis = System.currentTimeMillis()); error = null }, modifier = Modifier.fillMaxWidth().testTag("personal_add_transaction")) {
-                    Text("افزودن تراکنش")
+                Button(onClick = { editingTransaction = FinanceTransaction(kind = FinanceKind.EXPENSE, amountMinor = 1L, currencyCode = "IRR", category = context.getString(R.string.personal_finance_default_category), occurredAtEpochMillis = System.currentTimeMillis()); error = null }, modifier = Modifier.fillMaxWidth().testTag("personal_add_transaction")) {
+                    Text(stringResource(R.string.personal_add_transaction))
                 }
             }
         }
@@ -159,7 +163,7 @@ fun PersonalScreen(
             scope.launch {
                 try { onSaveEvent(updated); editingEvent = null }
                 catch (cancel: CancellationException) { throw cancel }
-                catch (failure: Exception) { error = failure.message ?: "ذخیره رویداد ناموفق بود." }
+                catch (failure: Exception) { error = failure.message ?: context.getString(R.string.personal_event_save_failed) }
             }
         })
     }
@@ -168,38 +172,38 @@ fun PersonalScreen(
             scope.launch {
                 try { onSaveTransaction(updated); editingTransaction = null }
                 catch (cancel: CancellationException) { throw cancel }
-                catch (failure: Exception) { error = failure.message ?: "ذخیره تراکنش ناموفق بود." }
+                catch (failure: Exception) { error = failure.message ?: context.getString(R.string.personal_transaction_save_failed) }
             }
         })
     }
     deleteEvent?.let { event ->
         AlertDialog(
             onDismissRequest = { deleteEvent = null },
-            title = { Text("حذف رویداد") },
-            text = { Text("«${event.title}» حذف شود؟") },
+            title = { Text(stringResource(R.string.personal_delete_event_title)) },
+            text = { Text(stringResource(R.string.personal_delete_event_confirmation, event.title)) },
             confirmButton = { TextButton(onClick = {
                 scope.launch {
                     try { onDeleteEvent(event.id); deleteEvent = null }
                     catch (cancel: CancellationException) { throw cancel }
-                    catch (failure: Exception) { error = failure.message ?: "حذف رویداد ناموفق بود."; deleteEvent = null }
+                    catch (failure: Exception) { error = failure.message ?: context.getString(R.string.personal_delete_event_failed); deleteEvent = null }
                 }
-            }) { Text("حذف") } },
-            dismissButton = { TextButton(onClick = { deleteEvent = null }) { Text("انصراف") } },
+            }) { Text(stringResource(R.string.personal_delete)) } },
+            dismissButton = { TextButton(onClick = { deleteEvent = null }) { Text(stringResource(R.string.personal_cancel)) } },
         )
     }
     deleteTransaction?.let { transaction ->
         AlertDialog(
             onDismissRequest = { deleteTransaction = null },
-            title = { Text("حذف تراکنش") },
-            text = { Text("این تراکنش حذف شود؟") },
+            title = { Text(stringResource(R.string.personal_delete_transaction_title)) },
+            text = { Text(stringResource(R.string.personal_delete_transaction_confirmation)) },
             confirmButton = { TextButton(onClick = {
                 scope.launch {
                     try { onDeleteTransaction(transaction.id); deleteTransaction = null }
                     catch (cancel: CancellationException) { throw cancel }
-                    catch (failure: Exception) { error = failure.message ?: "حذف تراکنش ناموفق بود."; deleteTransaction = null }
+                    catch (failure: Exception) { error = failure.message ?: context.getString(R.string.personal_delete_transaction_failed); deleteTransaction = null }
                 }
-            }) { Text("حذف") } },
-            dismissButton = { TextButton(onClick = { deleteTransaction = null }) { Text("انصراف") } },
+            }) { Text(stringResource(R.string.personal_delete)) } },
+            dismissButton = { TextButton(onClick = { deleteTransaction = null }) { Text(stringResource(R.string.personal_cancel)) } },
         )
     }
 }
@@ -220,38 +224,39 @@ private fun EventEditorDialog(
     var location by remember(event.id) { mutableStateOf(event.location.orEmpty()) }
     var reminder by remember(event.id) { mutableStateOf(event.reminderMinutesBefore?.toString().orEmpty()) }
     var error by remember(event.id) { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (event.title.isBlank()) "رویداد جدید" else "ویرایش رویداد") },
+        title = { Text(stringResource(if (event.title.isBlank()) R.string.personal_event_editor_new_title else R.string.personal_event_editor_edit_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                OutlinedTextField(title, { title = it }, label = { Text("عنوان") }, singleLine = true, modifier = Modifier.testTag("personal_event_title"))
-                OutlinedTextField(description, { description = it }, label = { Text("توضیحات") })
-                OutlinedTextField(date, { date = it }, label = { Text("تاریخ (YYYY/MM/DD)") }, singleLine = true, modifier = Modifier.testTag("personal_event_date"))
+                OutlinedTextField(title, { title = it }, label = { Text(stringResource(R.string.personal_event_field_title)) }, singleLine = true, modifier = Modifier.testTag("personal_event_title"))
+                OutlinedTextField(description, { description = it }, label = { Text(stringResource(R.string.personal_event_field_description)) })
+                OutlinedTextField(date, { date = it }, label = { Text(stringResource(R.string.personal_event_field_date)) }, singleLine = true, modifier = Modifier.testTag("personal_event_date"))
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    OutlinedTextField(start, { start = it }, label = { Text("شروع HH:mm") }, modifier = Modifier.weight(1f), singleLine = true)
-                    OutlinedTextField(end, { end = it }, label = { Text("پایان HH:mm") }, modifier = Modifier.weight(1f), singleLine = true)
+                    OutlinedTextField(start, { start = it }, label = { Text(stringResource(R.string.personal_event_field_start)) }, modifier = Modifier.weight(1f), singleLine = true)
+                    OutlinedTextField(end, { end = it }, label = { Text(stringResource(R.string.personal_event_field_end)) }, modifier = Modifier.weight(1f), singleLine = true)
                 }
-                OutlinedTextField(location, { location = it }, label = { Text("مکان") }, singleLine = true)
-                OutlinedTextField(reminder, { reminder = it }, label = { Text("یادآوری، دقیقه قبل") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+                OutlinedTextField(location, { location = it }, label = { Text(stringResource(R.string.personal_event_field_location)) }, singleLine = true)
+                OutlinedTextField(reminder, { reminder = it }, label = { Text(stringResource(R.string.personal_event_field_reminder)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             }
         },
         confirmButton = { TextButton(onClick = {
             try {
-                require(title.isNotBlank()) { "عنوان را وارد کنید." }
+                require(title.isNotBlank()) { context.getString(R.string.personal_event_validation_title) }
                 val day = DateFormatter.parseDate(date)
                 val startAt = day.atTime(LocalTime.parse(PersianDigits.toAscii(start))).atZone(zone).toInstant().toEpochMilli()
                 val endAt = day.atTime(LocalTime.parse(PersianDigits.toAscii(end))).atZone(zone).toInstant().toEpochMilli()
-                require(endAt >= startAt) { "زمان پایان باید بعد از شروع باشد." }
+                require(endAt >= startAt) { context.getString(R.string.personal_event_validation_time_order) }
                 val lead = reminder.takeIf { it.isNotBlank() }?.let { PersianDigits.toAscii(it).toInt() }
-                require(lead == null || lead in 0..10080) { "زمان یادآوری نامعتبر است." }
+                require(lead == null || lead in 0..10080) { context.getString(R.string.personal_event_validation_reminder) }
                 onSave(event.copy(title = title.trim(), description = description.ifBlank { null }, startsAtEpochMillis = startAt,
                     endsAtEpochMillis = endAt, location = location.ifBlank { null }, reminderMinutesBefore = lead,
                     updatedAtEpochMillis = maxOf(event.updatedAtEpochMillis, System.currentTimeMillis())))
-            } catch (failure: Exception) { error = failure.message ?: "اطلاعات رویداد معتبر نیست." }
-        }, modifier = Modifier.testTag("personal_event_save")) { Text("ذخیره") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("انصراف") } },
+            } catch (failure: Exception) { error = failure.message ?: context.getString(R.string.personal_event_validation_invalid) }
+        }, modifier = Modifier.testTag("personal_event_save")) { Text(stringResource(R.string.personal_save)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.personal_cancel)) } },
     )
 }
 
@@ -270,20 +275,21 @@ private fun FinanceEditorDialog(
     var date by remember(transaction.id) { mutableStateOf(DateFormatter.formatDate(java.time.Instant.ofEpochMilli(transaction.occurredAtEpochMillis).atZone(zone).toLocalDate(), localeTag)) }
     var note by remember(transaction.id) { mutableStateOf(transaction.note.orEmpty()) }
     var error by remember(transaction.id) { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("تراکنش مالی") },
+        title = { Text(stringResource(R.string.personal_finance_editor_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    FilterChip(selected = kind == FinanceKind.INCOME, onClick = { kind = FinanceKind.INCOME }, label = { Text("درآمد") })
-                    FilterChip(selected = kind == FinanceKind.EXPENSE, onClick = { kind = FinanceKind.EXPENSE }, label = { Text("هزینه") })
+                    FilterChip(selected = kind == FinanceKind.INCOME, onClick = { kind = FinanceKind.INCOME }, label = { Text(stringResource(R.string.personal_income)) })
+                    FilterChip(selected = kind == FinanceKind.EXPENSE, onClick = { kind = FinanceKind.EXPENSE }, label = { Text(stringResource(R.string.personal_expense)) })
                 }
-                OutlinedTextField(amount, { amount = it }, label = { Text("مبلغ (با واحد اصلی)") }, singleLine = true, modifier = Modifier.testTag("personal_finance_amount"), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-                OutlinedTextField(currency, { currency = it.uppercase(Locale.ROOT) }, label = { Text("واحد پول (کد)") }, singleLine = true)
-                OutlinedTextField(category, { category = it }, label = { Text("دسته‌بندی") }, singleLine = true)
-                OutlinedTextField(date, { date = it }, label = { Text("تاریخ (YYYY/MM/DD)") }, singleLine = true, modifier = Modifier.testTag("personal_finance_date"))
-                OutlinedTextField(note, { note = it }, label = { Text("یادداشت") })
+                OutlinedTextField(amount, { amount = it }, label = { Text(stringResource(R.string.personal_finance_field_amount)) }, singleLine = true, modifier = Modifier.testTag("personal_finance_amount"), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                OutlinedTextField(currency, { currency = it.uppercase(Locale.ROOT) }, label = { Text(stringResource(R.string.personal_finance_field_currency)) }, singleLine = true)
+                OutlinedTextField(category, { category = it }, label = { Text(stringResource(R.string.personal_finance_field_category)) }, singleLine = true)
+                OutlinedTextField(date, { date = it }, label = { Text(stringResource(R.string.personal_finance_field_date)) }, singleLine = true, modifier = Modifier.testTag("personal_finance_date"))
+                OutlinedTextField(note, { note = it }, label = { Text(stringResource(R.string.personal_finance_field_note)) })
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             }
         },
@@ -293,14 +299,14 @@ private fun FinanceEditorDialog(
                 val digits = Currency.getInstance(code).defaultFractionDigits.coerceAtLeast(0)
                 val normalizedAmount = PersianDigits.toAscii(amount.trim()).replace(',', '.').replace('٫', '.')
                 val minor = BigDecimal(normalizedAmount).movePointRight(digits).longValueExact()
-                require(minor > 0L && category.isNotBlank()) { "مبلغ و دسته‌بندی باید معتبر باشند." }
+                require(minor > 0L && category.isNotBlank()) { context.getString(R.string.personal_finance_validation_amount_category) }
                 val occurred = DateFormatter.parseDate(date).atStartOfDay(zone).toInstant().toEpochMilli()
                 onSave(transaction.copy(kind = kind, amountMinor = minor, currencyCode = code, category = category.trim(),
                     occurredAtEpochMillis = occurred, note = note.ifBlank { null },
                     updatedAtEpochMillis = maxOf(transaction.updatedAtEpochMillis, System.currentTimeMillis())))
-            } catch (failure: Exception) { error = failure.message ?: "اطلاعات مالی معتبر نیست." }
-        }, modifier = Modifier.testTag("personal_finance_save")) { Text("ذخیره") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("انصراف") } },
+            } catch (failure: Exception) { error = failure.message ?: context.getString(R.string.personal_finance_validation_invalid) }
+        }, modifier = Modifier.testTag("personal_finance_save")) { Text(stringResource(R.string.personal_save)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.personal_cancel)) } },
     )
 }
 
