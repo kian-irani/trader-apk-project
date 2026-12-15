@@ -430,6 +430,8 @@ class TradeEditDialogContentTest {
     fun tradingScreenRoutesClosedEditAndOpenManualMarkToTheirDedicatedDialogs() {
         val openTrade = openTradeWithManualMark
         val closed = closedTrade
+        var edited: TradeEdit? = null
+        var markedPrice: Double? = null
         compose.setContent {
             androidx.compose.runtime.CompositionLocalProvider(
                 androidx.activity.compose.LocalActivityResultRegistryOwner provides compose.activity,
@@ -442,8 +444,12 @@ class TradeEditDialogContentTest {
                         onSaveTrade = {},
                         onDeleteTrade = {},
                         observeTradeEditHistory = { kotlinx.coroutines.flow.flowOf(history) },
-                        onEditClosedTrade = { _, _ -> TradeEditResult.NoChange },
+                        onEditClosedTrade = { _, edit ->
+                            edited = edit
+                            TradeEditResult.NoChange
+                        },
                         onSetManualMark = { _, price ->
+                            markedPrice = price
                             ManualMarkResult.Applied(
                                 openTrade.copy(manualMarkPrice = price, manualMarkAtEpochMillis = 5_000L),
                             )
@@ -454,13 +460,20 @@ class TradeEditDialogContentTest {
         }
 
         compose.onNodeWithTag("trade_edit_" + closed.id).performScrollTo().performClick()
-        compose.onNodeWithTag("trade_closed_edit_entry").assertIsDisplayed()
+        compose.onNodeWithTag("trade_closed_edit_entry").performTextReplacement("101")
+        compose.onNodeWithTag("trade_closed_edit_save").performScrollTo().performClick()
+        compose.runOnIdle {
+            assertEquals(FieldPatch.Set(101.0), edited?.entryPrice)
+        }
         compose.onNodeWithTag("trade_closed_edit_cancel").performScrollTo().performClick()
 
         compose.onNodeWithTag("trade_manual_mark_action_" + openTrade.id)
             .performScrollTo().performClick()
-        compose.onNodeWithTag("trade_manual_mark_price").assertIsDisplayed()
-        compose.onNodeWithTag("trade_manual_mark_cancel").performScrollTo().performClick()
+        compose.onNodeWithTag("trade_manual_mark_price").performTextReplacement("102.5")
+        compose.onNodeWithTag("trade_manual_mark_save").performScrollTo().performClick()
+        compose.runOnIdle {
+            assertEquals(102.5, markedPrice!!, 0.0)
+        }
     }
 
 }
