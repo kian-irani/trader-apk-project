@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: M3–M4 repository/UI slice — map validated account/instrument profiles between domain and Room, enforce profile existence/active state and exact symbol/currency matching, keep sizing disabled until both profiles are complete and confirmed, and add bilingual UI wiring. Then deliver Trade Edit Slice C.
+Next action: M3–M4 UI slice — add bilingual account/instrument profile management, enforce complete explicit confirmation before sizing, and expose multi-account choices without cross-currency aggregation. Then deliver Trade Edit Slice C.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -130,7 +130,7 @@ Next action: M3–M4 repository/UI slice — map validated account/instrument pr
 - **پذیرش CI:** parser/repository/Room/Undo tests. **پذیرش فیزیکی:** owner-only، گزارش نتیجه و نسخه سیستم ثبت شود.
 
 ## 9. M3-M4 — metadata و چندحسابی محلی
-**وضعیت: In Progress — domain profile/sizing، Room v15 migration و backup codec v12 با decode سازگار v1–v11 روی Fast Gate سبز شده‌اند؛ repository/UI wiring، multi-account و confirmation UI باقی است.**
+**وضعیت: In Progress — domain profile/sizing، Room v15، backup codec v12 و repository mapping/trade-link validation روی Fast Gate سبز هستند؛ profile UI، multi-account reporting و confirmation controls باقی‌اند.**
 
 - [x] account/instrument metadata فقط user-entered و nullable؛ provenance و زمان تأیید ثبت شده؛ هیچ broker API/credential.
 - [x] validator و offline position sizer با تست JVM: فقط پروفایل confirmed و کامل، ارز کاملاً یکسان، قیمت هم‌تراز tick و حجم floored بر پایه minimum/step تأییدشده.
@@ -139,7 +139,8 @@ Next action: M3–M4 repository/UI slice — map validated account/instrument pr
 - [ ] چندحسابی/currency isolation در repository، reporting و backup؛ بدون cross-currency conversion.
 - [x] Room slice: migration افزایشی 14→15، دو جدول profile، nullable trade references/indices، DAOها و data-preservation fixture برای v14؛ Fast Gate و اعتبارسنجی زنجیرهٔ snapshotهای 1..15 سبز شده‌اند؛ snapshot v15 فقط توسط KSP recorder تولید شده است.
 - [x] Backup slice: codec v12 پروفایل‌های account/instrument و trade references را serialize/restore می‌کند؛ decode نسخه‌های قبلی v1..v11 حفظ شده و restore/data-preservation، wrong-password، corrupt/truncated و future-version tests روی Fast Gate دقیق موفق شده‌اند.
-- [ ] Repository/UI slice: domain↔Room mapping، کنترل وجود/فعال‌بودن profile و تطبیق symbol/currency با trade؛ نمایش چندحسابی و فرم‌های دوزبانه؛ محاسبه تا تأیید کامل هر دو profile در UI خاموش بماند.
+- [x] Repository slice: domain↔Room mapping، persistence/provenance، archive semantics، و کنترل existence/confirmation/active state هنگام ایجاد trade link؛ تطبیق دقیق symbol و currency و منع cross-currency conversion. `RoomTradingProfilesRepositoryTest` و trade repository regressionها روی Fast Gate سبز هستند.
+- [ ] UI slice: فرم‌های دوزبانهٔ مدیریت account/instrument profile و نمایش چندحسابی؛ محاسبه تا تکمیل و تأیید صریح هر دو profile در UI خاموش بماند؛ reporting هیچ P/L بین ارزهای متفاوت جمع نکند.
 
 ## 10. N1-N3 — تحلیل توصیفی و مرور هفتگی آفلاین
 **وضعیت: Ready.**
