@@ -15,77 +15,35 @@ This manual implements `AGENTS.md`. The owner is not a developer and never appro
 - Dependabot is disabled by the owner (D15). The agent does not create, merge or manage dependency-update branches or PRs. Dependency and toolchain upgrades are made only as explicit PLAN tasks, with exact-SHA CI.
 - A push made by the `github-actions[bot]` identity with `GITHUB_TOKEN` (the Room snapshot recorder) does not trigger CI. Verify its result with the next real commit.
 
-## 2. The work cycle for every task
+## 2. Work cycle and speed model
 
-1. **SYNC:** Read `AGENTS.md`, `docs/PLAN.md`, `docs/STATUS.md` and `docs/reports/PROGRESS.md`; never redo a task that PROGRESS already logs as green. In a local clone, run `git fetch origin`, switch to `main`, fast-forward with `git pull --ff-only origin main`, and confirm `git status` is clean. With connector-only access, inspect the latest `main` and its files. Check current main HEAD, its CI and the latest workflow outcomes. If main is red, fix it first.
-2. **PICK:** Select the first Ready/In Progress group in PLAN that is not owner-only. Preserve group order, priorities and acceptance criteria.
-3. **SLICE:** Split work so each slice builds/tests alone: pure domain + unit tests, then Room, then UI wiring. Do not begin an unrelated group while a dependency is incomplete.
-4. **BLIND-BUILD CHECK:** Complete the checklist in section 3 before every commit.
-5. **IMPLEMENT:** Change only the authorized scope; include required tests and matching documentation. Never silently widen scope.
-6. **COMMIT + PUSH:** Commit a small slice directly to main with the PLAN ID. Do not push another commit while the required check for this exact SHA is pending.
-7. **WAIT FOR CI:** Require `Android Debug + Room schema` to complete successfully on the exact pushed SHA.
-8. **CLOSE OUT:** After green CI, perform the task close-out in section 4. If the group is complete, also perform phase close-out in section 5.
-9. **NEXT:** Return to PLAN and continue in order. When the owner sends `ادامه کار` or `continue`, resume this cycle without a routine clarification question.
+1. **SYNC:** Fetch `origin`, sync to latest `main`, commit and push unpushed work, and report the full 40-character main SHA with its CI result. If main is red, read the first causal error from the failed job or JUnit before changing anything.
+2. **ORDER:** Follow PLAN order; skip owner-only boxes and never mark them Done.
+3. **SLICE:** One screen or feature with its tests, about 300–800 changed lines. A Room feature still follows the Room rules in section 10.
+4. **PUSH:** Push one code slice to `main`, then wait for `Android Debug + Room schema` on that exact SHA. Prepare the next slice locally while CI runs, but do not push it.
+5. **CONTINUE:** After three failed attempts, create one `git revert` commit for the breaking commits and redo the work in smaller slices. Continue in PLAN order; do not start a later task while main is red.
 
-## 3. Fix-red playbook
+## 3. Validation and recovery
 
-- Open the failing run and identify the first causal error: workflow/job, step/command and file:line or exact validator message. Correct the root cause, not a later symptom.
-- Do not rerun an unchanged failure. Do not patch symptoms, weaken/delete/skip tests, change unrelated files or move a required test out of Fast Gate.
-- After three failed attempts on the same error, change the approach. Prefer a smaller slice, additive schema change, domain-first implementation or isolated component test.
-- If main remains red, revert the breaking commit as a normal new commit; do not reset or rewrite history. Rebuild the feature in a smaller slice.
-- **Blocked** has one strict meaning: three genuinely different approaches have been tried, and each approach plus its exact error is recorded in STATUS. A retry of the same approach is not a different approach. Reopen only when a new approach is recorded in STATUS.
-
-**Blind-build checklist before every commit**
-- Every import resolves to a symbol that exists in the repository.
-- Only dependencies already declared in `app/build.gradle` are used.
-- Copy neighbouring code patterns; do not invent APIs.
-- Use experimental Compose APIs with `@OptIn` only where the repository already uses that API/pattern.
-- Every file using Compose delegated state `by remember` imports `androidx.compose.runtime.getValue`; mutable state also imports `setValue`.
-- Every new public function has a JVM test.
-- Every new user-visible string exists in both `app/src/main/res/values/strings.xml` and `app/src/main/res/values-fa/strings.xml`.
-
-**Local validation before every push (when a local clone is available)**
-
-Run the validators from the repository root:
-
-```bash
-python3 scripts/validate-native-safety.py
-python3 scripts/validate-native-runtime.py
-python3 scripts/validate-native-quality.py
-python3 scripts/test-docs-sync-policy.py
-DOCS_SYNC_LOCAL_ONLY=1 python3 scripts/check-docs-sync.py
-```
-
-The docs-sync command also runs the local link and repository-showcase checks. When the Android SDK and dependencies are available, also run `./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug`. If the clone, Python dependencies, Android SDK or Gradle dependencies are unavailable, do not fight the environment: report what was not run and use GitHub CI as the compiler. Never state a local check passed unless it was run.
+- Never guess a failure: inspect the first causal error in the failed job or JUnit. Do not edit production code just to make a test pass; never weaken, delete or skip a test.
+- Run local Gradle before pushing when available. Otherwise use this blind-build checklist:
+  - Imports resolve; only dependencies already in `app/build.gradle` are used; copy neighbouring patterns.
+  - Use `@OptIn` only where existing patterns use it; delegated Compose state imports `getValue` and `setValue`.
+  - Every new public function has a JVM test; every new UI string exists in both `values/` and `values-fa/`.
 
 ## 4. Task close-out
 
-Only after CI is green on the task's exact SHA. Close the task in every document it affects, not only in PLAN.
+After green CI on the exact code SHA, make one docs close-out commit for all green tasks since the previous close-out. It updates PLAN, STATUS (maximum 40 lines), the MASTER_ROADMAP phase row only when phase state changes, one CHANGELOG line under `## Unreleased`, and one PROGRESS line:
 
-a. In `docs/PLAN.md`, tick exactly the acceptance boxes completed and verified by source/tests/CI. Do not tick partial, untested or uncommitted work. Keep finished items and groups; set a group to Done only when every box is ticked and verified.
+`date | task | full SHA | CI result | outcome. Docs: <files updated>`
 
-b. Update the always-required documents: `docs/STATUS.md` (maximum 40 lines; preserve the single canonical three-column milestone table; one Next action), `CHANGELOG.md` under the single `## Unreleased` heading (one line) and `docs/reports/PROGRESS.md`.
+Do not wait for the docs commit's CI. The next code push covers it; if that CI fails at docs-sync, fix docs first.
 
-c. Update every other document that the change touches, using the matrix in section 7. State only what exists today. A document that the change does not touch stays unchanged; list the documents you updated in the PROGRESS line.
+## 5. PLAN-group completion and finish
 
-d. Append one line to `docs/reports/PROGRESS.md`:
-`date | task id | commit SHA | CI result on that SHA | one-sentence outcome. Docs: <files updated>`.
+When every box in a PLAN group is verified and green, mark the group Done, update its MASTER_ROADMAP phase row and STATUS milestone row, and create `docs/reports/phases/<GROUP>.md` from the template.
 
-e. Commit the close-out documentation as its own commit `docs: close <task id> (PLAN <id>)` immediately after the code commit is green, and verify `Android Debug + Room schema` on that docs commit's exact SHA before pushing the next code commit.
-
-f. Send a three-line Persian chat report: **Done** / **CI on exact SHA** / **Next**.
-
-## 5. Phase close-out and phase report
-
-When the final acceptance box of a PLAN group is ticked and CI is green on the exact implementation SHA:
-
-1. Create `docs/reports/phases/<GROUP-ID>.md` using `docs/reports/phases/_TEMPLATE.md`. Create a real report only for groups whose boxes are all TRUE and verified; never create a completion report for an open phase.
-2. Copy that group's acceptance criteria from PLAN into the report and mark each criterion met/not met with evidence.
-3. Set the PLAN group status to Done. Update its STATUS milestone row to the correct normalized state and remaining output.
-4. Commit the phase report and synchronized docs together; wait for CI green on that exact documentation SHA.
-5. Send a Persian phase report with: **Done** / **Commits** / **Tests and CI** / **Blocked** / **Needs-User** / **Next**.
-
-A phase report records start/end date; commit list and SHAs; test names; the CI run and SHA proving the phase; criteria met/not met; exact blocked errors and approaches; Needs-User; assumptions; and the next action. A phase must not be declared Done because code merely exists or a test was skipped.
+At session finish, only owner-only items may remain. Update STATUS, MASTER_ROADMAP and both READMEs to the true final state and list Needs-User. Never mark owner-only items Done.
 
 ## 6. Reporting formats
 
@@ -111,34 +69,9 @@ A phase report records start/end date; commit list and SHAs; test names; the CI 
 
 ## 7. Documentation policy
 
-Each fact has one owner document:
-- `PLAN.md`: ordered tasks, dependencies and acceptance boxes.
-- `STATUS.md`: verified current state, CI state, blockers, Needs-User and one Next action.
-- `MASTER_ROADMAP.md`: product scope, phases and exit criteria.
-- `FEATURES.md`: feature inventory and implementation maturity.
-- `CHANGELOG.md`: user-visible history under one Unreleased heading.
-- `DECISIONS.md`: durable decisions and their rationale.
-- `docs/reports/`: per-task progress, truth audits and phase reports.
+A normal close-out touches only PLAN, STATUS, the MASTER_ROADMAP phase row if its state changed, CHANGELOG and PROGRESS. When an entire PLAN group completes, update both READMEs, FEATURES, USER-GUIDE, ARCHITECTURE, DESIGN_SYSTEM, TRANSLATIONS and other docs affected by that group once, together with its phase report. PROGRESS records the date, task, full SHA, exact-SHA CI result, outcome and updated docs. Living docs contain no SHAs or run IDs.
 
-Living docs contain no SHAs, workflow run IDs or PR numbers. Commit SHAs belong only in `docs/reports/`; exact CI run references may be recorded in a phase report under reports/. Do not duplicate the same fact across documents; link to its canonical owner.
-
-**Documentation update matrix (used by task and phase close-out)**
-
-| Change | Documents to update in the same close-out |
-|---|---|
-| Every task | `PLAN.md`, `STATUS.md`, `CHANGELOG.md`, `reports/PROGRESS.md` |
-| User-visible feature or behaviour | `FEATURES.md`, `USER-GUIDE.md`; `FAQ.md` / `TROUBLESHOOTING.md` when users will ask or hit it; README feature line only for headline features |
-| Room schema, migration or backup codec | `README.md`, `README.fa.md`, `FEATURES.md`, `STATUS.md` (each must name exactly one Room schema version and one backup codec version equal to the source), `ARCHITECTURE.md`, `app/schemas/README.md` only if the process changes |
-| MT5 import or notification logic | `METATRADER-LOGGING.md`, `FEATURES.md`, `USER-GUIDE.md`, `TROUBLESHOOTING.md` |
-| UI/UX components, tokens, motion or accessibility | `DESIGN_SYSTEM.md`, `TRANSLATIONS.md` (strings, RTL), `FEATURES.md`; `SCREENSHOTS.md` when images change |
-| Build, CI, toolchain or test gates | `BUILD_AND_TEST.md`, `BUILDING.md`, `TROUBLESHOOTING.md`, the CI line of `STATUS.md`; `DECISIONS.md` if the decision is durable |
-| Permissions, privacy or security | `PRIVACY.md`, `SECURITY.md`, `FEATURES.md`, `USER-GUIDE.md`; a new permission needs the owner (D12) |
-| Package layering or repository layout | `ARCHITECTURE.md`, `STRUCTURE.md` |
-| Phase scope or exit status | `MASTER_ROADMAP.md`, the STATUS milestone row |
-| New durable decision | `DECISIONS.md` (next free D-number) |
-| Phase complete (every box ticked and verified) | `reports/phases/<GROUP-ID>.md` from `_TEMPLATE.md`, PLAN group set to Done, `MASTER_ROADMAP.md`, STATUS row |
-
-`AGENTS.md`, this manual, `REPO-SETTINGS.md` and `REPOSITORY_PROFILE.md` are owner-maintained governance documents: change them only when a rule or a real setting changes, with a minimal edit and a DECISIONS entry.
+Do not create new audits, rescue tasks, process validators or process tests. Keep task and phase reports under `docs/reports/`.
 
 ## 8. CI policy
 

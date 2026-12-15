@@ -14,18 +14,27 @@ Trigger: when the owner sends `ادامه کار` or `continue`, run the work cy
 - If a capability is missing (no Gradle, no workflow dispatch), choose the best alternative, record it, and move to the next item.
 
 ## 2. Work cycle
-1. SYNC: read this file, `docs/PLAN.md`, `docs/STATUS.md` and `docs/reports/PROGRESS.md` (never redo a task logged green there); fast-forward to `origin/main`; check main HEAD and its CI. If main is red, fixing it is the task.
-2. PICK: take the first Ready/In Progress PLAN group that is not owner-only. Split it into slices that build and test independently: pure domain + unit tests, then Room, then UI wiring.
-3. BLIND-BUILD before every commit: imports exist; only dependencies in `app/build.gradle`; copy neighbouring patterns; experimental Compose APIs only where existing `@OptIn` patterns exist; `by remember` files import `runtime.getValue/setValue`; each new public function has a JVM test; new strings exist in `values/` and `values-fa/`.
-4. IMPLEMENT source, tests and the matching documentation.
-5. COMMIT + PUSH one commit to main. Wait for `Android Debug + Room schema` on that exact SHA before the next push.
-6. GREEN: close out the task (section 3). RED: find the first causal error and fix the root cause; never rerun an unchanged failure; after 3 failed attempts change approach; if main stays red, `git revert` the breaking commit as a new commit. Do not start another task while main is red.
-7. Continue in PLAN order without asking what to do next. Do not write new validators or tests for the process itself.
+1. Fetch `origin`, sync to latest `main`, commit and push unpushed work, then report the full 40-character main SHA and its CI result. If main is red, read the first causal error from the failed job or JUnit; after three failed attempts, create one `git revert` commit for the breaking commits and redo the work in smaller slices.
+2. Follow PLAN order. One slice is one screen or feature with its tests (about 300–800 changed lines).
+3. Push one code slice at a time and wait for `Android Debug + Room schema` on that exact SHA. Prepare the next slice locally while CI runs, but do not push it.
+4. Run local Gradle before pushing when available; otherwise use the blind-build checklist below.
+5. After green, make one docs close-out commit for all green tasks since the previous close-out. Do not wait for docs CI; the next code push covers it. If docs-sync fails, fix docs first.
+6. Continue until only owner-only work remains or about 75% of context is used.
 
-## 3. Task close-out (every task, every affected document)
-- After exact-SHA CI is green, close the task in all documents it touches, using the matrix in `docs/governance/OPERATING_MANUAL.md` section 7. Always: PLAN (tick only completed and verified boxes; keep finished groups; Done only when every box is ticked), STATUS (max 40 lines, one milestone table), CHANGELOG `## Unreleased` (one line), `docs/reports/PROGRESS.md` (`date | task | SHA | CI result | outcome. Docs: <files>`). When touched: FEATURES, both READMEs, ARCHITECTURE, USER-GUIDE, METATRADER-LOGGING, DESIGN_SYSTEM, BUILD_AND_TEST, DECISIONS, etc.
-- Commit the close-out as its own docs commit right after the code commit is green, and verify its CI before the next code push.
-- Living docs contain no SHAs, run IDs or PR numbers; only `docs/reports/` may. When a PLAN group is complete, write `docs/reports/phases/<GROUP-ID>.md` from the template.
+**Blind-build checklist**
+- Imports resolve; only dependencies already in `app/build.gradle` are used; copy neighbouring patterns.
+- Use `@OptIn` only where existing patterns use it; delegated Compose state imports `getValue` and `setValue`.
+- Every new public function has a JVM test; every new UI string exists in both `values/` and `values-fa/`.
+
+## 3. Task close-out
+After exact-SHA CI is green, make one docs commit for all green tasks since the last close-out. Always update:
+- `docs/PLAN.md`: tick only verified boxes; keep completed tasks and groups.
+- `docs/STATUS.md`: at most 40 lines, with the canonical milestone table and one Next action.
+- `docs/MASTER_ROADMAP.md`: only the phase row when its state changes.
+- `CHANGELOG.md`: one line under `## Unreleased`.
+- `docs/reports/PROGRESS.md`: `date | task | full SHA | CI result | outcome. Docs: <files updated>`.
+
+When a whole PLAN group is complete, update both READMEs, FEATURES, USER-GUIDE, ARCHITECTURE, DESIGN_SYSTEM, TRANSLATIONS and any other affected docs once, together with `docs/reports/phases/<GROUP>.md`. Mark a group Done only when every box is verified. Living docs contain no SHAs or run IDs.
 
 ## 4. Hard rules (absolute)
 - Offline build: no INTERNET permission, analytics, accounts or cloud SDKs.

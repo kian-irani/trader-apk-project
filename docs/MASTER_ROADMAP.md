@@ -1,6 +1,6 @@
 # Master Roadmap — Life & Trading Assistant
-> آخرین بازبینی: 2026-12-15؛ baseline جاری main برابر Room schema v15 و full-app backup codec v12 است؛ decoder نسخه‌های قبلی v1 تا v11 را حفظ می‌کند. migration افزایشی 14→15، profile storage و backup serialization/restore محلی تکمیل شده‌اند؛ repository validation، رابط دوزبانهٔ پروفایل، انتخاب profile در trade editor، preview fail-closed و multi-account reporting با جداسازی شناسهٔ حساب و ارز روی Fast Gate دقیق تأیید شده‌اند. ممیزی مستقیم ZIP، dependency proof بازنشستگی Legacy و قابلیت‌های پایه Planner/Welcome/Settings تکمیل شده‌اند؛ persistence و revision history ویرایش معامله ادغام شده‌اند؛ Compose Slice C هنوز تحویل نشده؛ پذیرش UI و Device QA همچنان باز است.
-> وضعیت جاری و پذیرش‌های باز: [STATUS.md](STATUS.md) · برد اجرایی: [PLAN.md](PLAN.md) · معیار خروج ۱۰ فاز در ادامه همین سند ثبت شده است.
+> Date: 2026-12-15
+> Baseline: main · Room schema v15 · full-app backup codec v12
 
 ## Direct ZIP audit — confirmed findings (2026-12-10)
 
