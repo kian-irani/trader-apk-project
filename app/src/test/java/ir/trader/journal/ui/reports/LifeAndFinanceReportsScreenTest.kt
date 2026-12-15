@@ -2,6 +2,10 @@ package ir.trader.journal.ui.reports
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.runtime.CompositionLocalProvider
+import android.content.res.Configuration
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalConfiguration
+import java.util.Locale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
@@ -35,7 +39,7 @@ class LifeAndFinanceReportsScreenTest {
 
     @Test
     fun reportLoadingStateIsExplicit() {
-        compose.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 LifeAndFinanceReportsScreen(
                     trades = emptyList(), sleepRecords = emptyList(), habits = emptyList(),
@@ -50,7 +54,7 @@ class LifeAndFinanceReportsScreenTest {
 
     @Test
     fun reportDisabledStateIsExplicit() {
-        compose.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 LifeAndFinanceReportsScreen(
                     trades = emptyList(), sleepRecords = emptyList(), habits = emptyList(),
@@ -68,7 +72,7 @@ class LifeAndFinanceReportsScreenTest {
         val enabledModules = AppModuleRegistry.resolveEnabled(
             setOf("planner", "trading", "reports", "habits", "study"),
         )
-        compose.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 LifeAndFinanceReportsScreen(
                     trades = emptyList(),
@@ -99,7 +103,7 @@ class LifeAndFinanceReportsScreenTest {
 
     @Test
     fun lifeAndWellnessSectionsShowActionableEmptyStatesWithoutRecordedData() {
-        compose.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 LifeAndFinanceReportsScreen(
                     trades = emptyList(),
@@ -132,7 +136,7 @@ class LifeAndFinanceReportsScreenTest {
         val today = java.time.Instant.ofEpochMilli(now)
             .atZone(java.time.ZoneId.of("Asia/Tehran"))
             .toLocalDate()
-        compose.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 LifeAndFinanceReportsScreen(
                     trades = emptyList(),
@@ -168,7 +172,7 @@ class LifeAndFinanceReportsScreenTest {
     @Test
     fun reportsRemainReadableInRtlAtLargeFontScale() {
         var renderedDirection: LayoutDirection? = null
-        compose.setContent {
+        setPersianContent {
             val density = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(density.density, fontScale = 1.8f),
@@ -229,7 +233,7 @@ class LifeAndFinanceReportsScreenTest {
                 occurredAtEpochMillis = now,
             ),
         )
-        compose.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 LifeAndFinanceReportsScreen(
                     trades = emptyList(),
@@ -258,7 +262,7 @@ class LifeAndFinanceReportsScreenTest {
     @Test
     fun lifeReportUsesOnlyRecordedSleepAndHabitData() {
         val now = System.currentTimeMillis()
-        compose.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 LifeAndFinanceReportsScreen(
                     trades = emptyList(),
@@ -287,4 +291,54 @@ class LifeAndFinanceReportsScreenTest {
         compose.onNodeWithText("9 ساعت و 0 دقیقه").fetchSemanticsNode()
         compose.onNodeWithText("شب‌های ثبت‌شده").fetchSemanticsNode()
     }
+
+    @Test
+    fun reportSectionsAndEmptyStatesUseEnglishResources() {
+        compose.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("en-US"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                TraderJournalTheme {
+                    LifeAndFinanceReportsScreen(
+                        trades = emptyList(),
+                        sleepRecords = emptyList(),
+                        habits = emptyList(),
+                        habitLogs = emptyList(),
+                        workoutSessions = emptyList(),
+                        hydrationEntries = emptyList(),
+                        nutritionEntries = emptyList(),
+                        focusSessions = emptyList(),
+                        financeTransactions = emptyList(),
+                        timezoneId = "UTC",
+                        isLoading = false,
+                        localeTag = "en-US",
+                    )
+                }
+            }
+        }
+
+        compose.onNodeWithText("Reports").assertIsDisplayed()
+        compose.onNodeWithText("Metrics are calculated only from recorded data; missing data is never estimated. Life, wellness and finance reports cover the last 30 days.").assertIsDisplayed()
+        compose.onNodeWithText("Trading").assertIsDisplayed()
+        compose.onNodeWithTag("reports_section_life").performClick()
+        compose.onNodeWithText("No life report data yet").assertIsDisplayed()
+        compose.onNodeWithTag("reports_section_wellness").performClick()
+        compose.onNodeWithText("No wellness and fitness report data yet").assertIsDisplayed()
+        compose.onNodeWithTag("reports_section_finance").performScrollTo().performClick()
+        compose.onNodeWithText("No financial transactions recorded in the last 30 days.").assertIsDisplayed()
+        compose.onNodeWithText("After you record income or expenses, each currency is summarized separately.").assertIsDisplayed()
+    }
+
+    private fun setPersianContent(content: @Composable () -> Unit) {
+        compose.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("fa-IR"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                content()
+            }
+        }
+    }
+
 }

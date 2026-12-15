@@ -20,6 +20,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
@@ -45,11 +47,11 @@ import java.text.NumberFormat
 import java.time.ZoneId
 import java.util.Locale
 
-private enum class ReportSection(val title: String) {
-    TRADING("ترید"),
-    LIFE("زندگی"),
-    WELLNESS("سلامت و ورزش"),
-    FINANCE("مالی"),
+private enum class ReportSection(val titleRes: Int) {
+    TRADING(R.string.report_section_trading),
+    LIFE(R.string.report_section_life),
+    WELLNESS(R.string.report_section_wellness),
+    FINANCE(R.string.report_section_finance),
 }
 
 @Composable
@@ -107,8 +109,8 @@ fun LifeAndFinanceReportsScreen(
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
         TraderSectionHeader(
-            title = "گزارش‌ها",
-            subtitle = "شاخص‌ها فقط از داده‌های ثبت‌شده محاسبه می‌شوند؛ داده ناموجود تخمین زده نمی‌شود. بازه گزارش‌های زندگی، سلامت و مالی ۳۰ روز اخیر است.",
+            title = stringResource(R.string.report_screen_title),
+            subtitle = stringResource(R.string.report_screen_subtitle),
         )
         Row(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
@@ -119,7 +121,7 @@ fun LifeAndFinanceReportsScreen(
                     selected = section == item,
                     onClick = { section = item },
                     modifier = Modifier.testTag("reports_section_" + item.name.lowercase()),
-                    label = { Text(item.title) },
+                    label = { Text(stringResource(item.titleRes)) },
                 )
             }
         }
@@ -127,24 +129,24 @@ fun LifeAndFinanceReportsScreen(
             TraderStateHost(
                 state = when {
                     visibleSections.isEmpty() -> TraderScreenState.Disabled(
-                        "گزارشی برای نمایش فعال نیست.",
-                        "برای مشاهده گزارش‌ها، یکی از ماژول‌های زندگی، سلامت یا معاملات را در تنظیمات فعال کنید.",
+                        stringResource(R.string.report_disabled_title),
+                        stringResource(R.string.report_disabled_description),
                         "reports_disabled_empty",
                     )
-                    isLoading -> TraderScreenState.Loading("در حال بارگذاری داده‌ها…", "reports_loading")
+                    isLoading -> TraderScreenState.Loading(stringResource(R.string.report_loading), "reports_loading")
                     section == ReportSection.LIFE &&
                         recentSleep.isEmpty() && activeHabits == 0 && recentHabits.isEmpty() ->
                         TraderScreenState.NoData(
-                            "هنوز داده‌ای برای گزارش زندگی ثبت نشده است.",
-                            "با ثبت خواب یا تعریف عادت، گزارش این بخش به‌روز می‌شود.",
+                            stringResource(R.string.report_life_empty_title),
+                            stringResource(R.string.report_life_empty_description),
                             "life_report_empty",
                         )
                     section == ReportSection.WELLNESS &&
                         recentWorkouts.isEmpty() && recentHydration.isEmpty() &&
                         recentNutrition.isEmpty() && recentFocus.isEmpty() ->
                         TraderScreenState.NoData(
-                            "هنوز داده‌ای برای گزارش سلامت و ورزش ثبت نشده است.",
-                            "جلسه تمرین، آب، تغذیه یا تمرکز را ثبت کنید تا گزارش ساخته شود.",
+                            stringResource(R.string.report_wellness_empty_title),
+                            stringResource(R.string.report_wellness_empty_description),
                             "wellness_report_empty",
                         )
                     else -> TraderScreenState.Success
@@ -205,14 +207,14 @@ private fun LifeReportContent(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
         if (showSleep) {
-            MetricCard("میانگین خواب", averageSleepMinutes?.let { formatDuration(it.toLong()) } ?: "داده‌ای ثبت نشده")
-            MetricCard("شب‌های ثبت‌شده", sleepCount.toString())
+            MetricCard(stringResource(R.string.report_average_sleep), averageSleepMinutes?.let { formatDuration(it.toLong()) } ?: stringResource(R.string.report_no_recorded_data))
+            MetricCard(stringResource(R.string.report_recorded_nights), sleepCount.toString())
         }
         if (showHabits) {
-            MetricCard("عادت‌های فعال", activeHabits.toString())
-            MetricCard("ثبت‌های مثبت عادت در ۳۰ روز", completedHabitLogs.toString())
+            MetricCard(stringResource(R.string.report_active_habits), activeHabits.toString())
+            MetricCard(stringResource(R.string.report_positive_habit_logs), completedHabitLogs.toString())
             Text(
-                "ثبت مثبت عادت الزاماً به معنی رسیدن به هدف روزانه نیست؛ فقط تعداد رکوردهای دارای مقدار بیشتر از صفر نمایش داده می‌شود.",
+                stringResource(R.string.report_habit_record_disclaimer),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -235,15 +237,15 @@ private fun WellnessReportContent(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
         if (showFitness) {
-            MetricCard("جلسه‌های تمرین تکمیل‌شده", "$completedWorkouts از $workoutCount")
-            MetricCard("زمان تمرین ثبت‌شده", formatDuration(workoutMinutes))
-            MetricCard("آب و نوشیدنی ثبت‌شده", "$hydrationMl میلی‌لیتر")
-            MetricCard("وعده‌های ثبت‌شده", nutritionCount.toString())
-            MetricCard("کالری ثبت‌شده", calories?.let { number(it) + " کیلوکالری" } ?: "داده‌ای ثبت نشده")
+            MetricCard(stringResource(R.string.report_completed_workouts), stringResource(R.string.report_completed_count_of_total, completedWorkouts, workoutCount))
+            MetricCard(stringResource(R.string.report_recorded_workout_time), formatDuration(workoutMinutes))
+            MetricCard(stringResource(R.string.report_hydration_recorded), stringResource(R.string.report_hydration_milliliters, hydrationMl))
+            MetricCard(stringResource(R.string.report_recorded_meals), nutritionCount.toString())
+            MetricCard(stringResource(R.string.report_recorded_calories), calories?.let { stringResource(R.string.report_calories_kcal, number(it)) } ?: stringResource(R.string.report_no_recorded_data))
         }
         if (showStudy) {
-            MetricCard("جلسه‌های تمرکز", "$focusCount")
-            MetricCard("زمان تمرکز ثبت‌شده", formatDuration(focusMinutes))
+            MetricCard(stringResource(R.string.report_focus_sessions), focusCount.toString())
+            MetricCard(stringResource(R.string.report_recorded_focus_time), formatDuration(focusMinutes))
         }
     }
 }
@@ -251,12 +253,12 @@ private fun WellnessReportContent(
 @Composable
 private fun FinanceReportContent(byCurrency: Map<String, List<FinanceTransaction>>) {
     if (byCurrency.isEmpty()) {
-        TraderEmptyState("تراکنش مالی در ۳۰ روز اخیر ثبت نشده است.", "پس از ثبت درآمد یا هزینه، جمع‌بندی هر ارز به‌صورت جداگانه نمایش داده می‌شود.", Modifier.testTag("finance_report_empty"))
+        TraderEmptyState(stringResource(R.string.report_finance_empty_title), stringResource(R.string.report_finance_empty_description), Modifier.testTag("finance_report_empty"))
         return
     }
     Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
         Text(
-            "هر ارز جداگانه محاسبه می‌شود؛ مقادیر ارزهای متفاوت با یکدیگر جمع یا تبدیل نمی‌شوند. مبالغ به واحد خرد ذخیره‌شده نمایش داده می‌شوند.",
+            stringResource(R.string.report_finance_currency_disclaimer),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -269,10 +271,10 @@ private fun FinanceReportContent(byCurrency: Map<String, List<FinanceTransaction
                     verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
                 ) {
                     Text(currency, style = MaterialTheme.typography.titleMedium)
-                    FinanceValue("درآمد", income)
-                    FinanceValue("هزینه", expense)
-                    FinanceValue("خالص", income - expense)
-                    Text("تعداد تراکنش: ${rows.size}", style = MaterialTheme.typography.labelSmall,
+                    FinanceValue(stringResource(R.string.report_finance_income), income)
+                    FinanceValue(stringResource(R.string.report_finance_expense), expense)
+                    FinanceValue(stringResource(R.string.report_finance_net), income - expense)
+                    Text(stringResource(R.string.report_finance_transaction_count, rows.size), style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -296,11 +298,12 @@ private fun MetricCard(label: String, value: String) {
     TraderMetricCard(label = label, value = value)
 }
 
+@Composable
 private fun formatDuration(minutes: Long): String {
     val safeMinutes = minutes.coerceAtLeast(0L)
     val hours = safeMinutes / 60L
     val remainder = safeMinutes % 60L
-    return if (hours == 0L) "${remainder} دقیقه" else "${hours} ساعت و ${remainder} دقیقه"
+    return if (hours == 0L) stringResource(R.string.report_duration_minutes, remainder) else stringResource(R.string.report_duration_hours_minutes, hours, remainder)
 }
 
 private fun number(value: Number): String =

@@ -813,4 +813,45 @@
     <string name="personal_finance_validation_amount_category">Enter a valid amount and category.</string>
     <string name="personal_finance_validation_invalid">The financial details are invalid.</string>
 
+
+    <!-- Life, wellness and finance reports -->
+    <string name="report_section_trading">Trading</string>
+    <string name="report_section_life">Life</string>
+    <string name="report_section_wellness">Wellness &amp; fitness</string>
+    <string name="report_section_finance">Finance</string>
+    <string name="report_screen_title">Reports</string>
+    <string name="report_screen_subtitle">Metrics are calculated only from recorded data; missing data is never estimated. Life, wellness and finance reports cover the last 30 days.</string>
+    <string name="report_disabled_title">No report section is enabled.</string>
+    <string name="report_disabled_description">Enable a life, wellness or trading module in Settings to view its reports.</string>
+    <string name="report_loading">Loading report data…</string>
+    <string name="report_life_empty_title">No life report data yet</string>
+    <string name="report_life_empty_description">Record sleep or create a habit to update this report.</string>
+    <string name="report_wellness_empty_title">No wellness and fitness report data yet</string>
+    <string name="report_wellness_empty_description">Record a workout, hydration, nutrition or focus session to build this report.</string>
+    <string name="report_average_sleep">Average sleep</string>
+    <string name="report_no_recorded_data">No data recorded</string>
+    <string name="report_recorded_nights">Recorded nights</string>
+    <string name="report_active_habits">Active habits</string>
+    <string name="report_positive_habit_logs">Positive habit records in 30 days</string>
+    <string name="report_habit_record_disclaimer">A positive habit record does not necessarily mean the daily target was reached; only records with a value greater than zero are counted.</string>
+    <string name="report_completed_workouts">Completed workout sessions</string>
+    <string name="report_completed_count_of_total">%1$d of %2$d</string>
+    <string name="report_recorded_workout_time">Recorded workout time</string>
+    <string name="report_hydration_recorded">Recorded water and drinks</string>
+    <string name="report_hydration_milliliters">%1$d ml</string>
+    <string name="report_recorded_meals">Recorded meals</string>
+    <string name="report_recorded_calories">Recorded calories</string>
+    <string name="report_calories_kcal">%1$s kcal</string>
+    <string name="report_focus_sessions">Focus sessions</string>
+    <string name="report_recorded_focus_time">Recorded focus time</string>
+    <string name="report_finance_empty_title">No financial transactions recorded in the last 30 days.</string>
+    <string name="report_finance_empty_description">After you record income or expenses, each currency is summarized separately.</string>
+    <string name="report_finance_currency_disclaimer">Each currency is calculated separately. Different currencies are not added together or converted. Amounts are shown in their stored minor units.</string>
+    <string name="report_finance_income">Income</string>
+    <string name="report_finance_expense">Expense</string>
+    <string name="report_finance_net">Net</string>
+    <string name="report_finance_transaction_count">Transactions: %1$d</string>
+    <string name="report_duration_minutes">%1$d min</string>
+    <string name="report_duration_hours_minutes">%1$d hr %2$d min</string>
+
 </resources>
