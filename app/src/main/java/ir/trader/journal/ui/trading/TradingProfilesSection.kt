@@ -105,8 +105,10 @@ internal fun TradingProfilesSection(
             if (accounts == null || instruments == null) {
                 Text(stringResource(R.string.trading_profiles_loading), modifier = Modifier.testTag("trading_profiles_loading"))
             } else {
+                val activeAccounts = accounts.filterNot { it.isArchived }
+                val activeInstruments = instruments.filterNot { it.isArchived }
                 Text(stringResource(R.string.trading_profiles_accounts_title), style = MaterialTheme.typography.titleSmall)
-                accounts.forEach { profile ->
+                activeAccounts.forEach { profile ->
                     ProfileSummaryRow(
                         title = profile.name,
                         detail = profile.currencyCode,
@@ -124,7 +126,7 @@ internal fun TradingProfilesSection(
                         },
                     )
                 }
-                if (accounts.isEmpty()) {
+                if (activeAccounts.isEmpty()) {
                     Text(stringResource(R.string.trading_profiles_no_accounts), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 TextButton(
@@ -137,7 +139,7 @@ internal fun TradingProfilesSection(
                 ) { Text(stringResource(R.string.trading_profiles_add_account)) }
 
                 Text(stringResource(R.string.trading_profiles_instruments_title), style = MaterialTheme.typography.titleSmall)
-                instruments.forEach { profile ->
+                activeInstruments.forEach { profile ->
                     ProfileSummaryRow(
                         title = profile.symbol,
                         detail = profile.tickValueCurrencyCode.orEmpty(),
@@ -155,7 +157,7 @@ internal fun TradingProfilesSection(
                         },
                     )
                 }
-                if (instruments.isEmpty()) {
+                if (activeInstruments.isEmpty()) {
                     Text(stringResource(R.string.trading_profiles_no_instruments), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 TextButton(

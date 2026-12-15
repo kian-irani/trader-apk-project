@@ -10,6 +10,8 @@ import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.TradeSetup
+import ir.trader.journal.domain.model.TradingAccountProfile
+import ir.trader.journal.domain.model.TradingInstrumentProfile
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.ui.trading.TradeEditorDialog
@@ -23,6 +25,8 @@ internal fun TradeManagementDialogHost(
     editingTrade: TradeRecord?,
     defaultSymbol: String,
     setups: List<TradeSetup>,
+    accountProfiles: List<TradingAccountProfile> = emptyList(),
+    instrumentProfiles: List<TradingInstrumentProfile> = emptyList(),
     setupEditorVisible: Boolean,
     editingSetup: TradeSetup?,
     archiveSetupTarget: TradeSetup?,
@@ -50,6 +54,8 @@ internal fun TradeManagementDialogHost(
             initial = editingTrade,
             defaultSymbol = defaultSymbol,
             setups = setups,
+            accountProfiles = accountProfiles,
+            instrumentProfiles = instrumentProfiles,
             onDismiss = onDismissTradeEditor,
             onSave = onSaveTrade,
         )

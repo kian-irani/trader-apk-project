@@ -168,9 +168,9 @@ fun AppNavigation(container: TraderAppContainer) {
         container.financeRepository.observeBetween(personalStart, personalEnd)
     }
     val transactions by financeFlow.collectAsState(initial = null as List<FinanceTransaction>?)
-    val tradingAccountProfilesFlow = remember(container) { container.tradingProfilesRepository.observeAccounts() }
+    val tradingAccountProfilesFlow = remember(container) { container.tradingProfilesRepository.observeAccounts(includeArchived = true) }
     val tradingAccountProfiles by tradingAccountProfilesFlow.collectAsState(initial = null as List<TradingAccountProfile>?)
-    val tradingInstrumentProfilesFlow = remember(container) { container.tradingProfilesRepository.observeInstruments() }
+    val tradingInstrumentProfilesFlow = remember(container) { container.tradingProfilesRepository.observeInstruments(includeArchived = true) }
     val tradingInstrumentProfiles by tradingInstrumentProfilesFlow.collectAsState(initial = null as List<TradingInstrumentProfile>?)
     val tradesFlow = remember(container) { container.tradeRepository.observeTrades() }
     val trades by tradesFlow.collectAsState(initial = null as List<TradeRecord>?)

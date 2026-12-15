@@ -31,8 +31,14 @@ import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeMistakeTag
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.TradeSetup
+import ir.trader.journal.domain.model.TradingAccountProfile
+import ir.trader.journal.domain.model.TradingInstrumentProfile
+import ir.trader.journal.domain.model.TradingProfileValidator
 import ir.trader.journal.domain.calendar.PersianDigits
 import ir.trader.journal.domain.trading.TradeNotesCodec
+import ir.trader.journal.domain.trading.OfflinePositionSizer
+import ir.trader.journal.domain.trading.OfflinePositionSizingResult
+import java.math.BigDecimal
 import java.util.Currency
 import java.util.Locale
 
@@ -42,6 +48,8 @@ internal fun TradeEditorDialog(
     initial: TradeRecord?,
     defaultSymbol: String,
     setups: List<TradeSetup>,
+    accountProfiles: List<TradingAccountProfile> = emptyList(),
+    instrumentProfiles: List<TradingInstrumentProfile> = emptyList(),
     onDismiss: () -> Unit,
     onSave: (TradeRecord) -> Unit,
 ) {
@@ -55,6 +63,8 @@ internal fun TradeEditorDialog(
     var pnl by remember(initial) { mutableStateOf(initial?.profitLoss?.toString().orEmpty()) }
     var accountAlias by remember(initial) { mutableStateOf(initial?.accountAlias.orEmpty()) }
     var profitCurrencyCode by remember(initial) { mutableStateOf(initial?.profitCurrencyCode.orEmpty()) }
+    var selectedAccountProfileId by remember(initial) { mutableStateOf(initial?.accountProfileId) }
+    var selectedInstrumentProfileId by remember(initial) { mutableStateOf(initial?.instrumentProfileId) }
     val decoded = remember(initial) { TradeNotesCodec.decode(initial?.notes) }
     var notes by remember(initial) { mutableStateOf(decoded.first) }
     var checklist by remember(initial) { mutableStateOf(decoded.second) }
@@ -72,6 +82,13 @@ internal fun TradeEditorDialog(
     val sellStopLossError = stringResource(R.string.trade_validation_sell_stop_loss)
     val sellTakeProfitError = stringResource(R.string.trade_validation_sell_take_profit)
     val genericTradeValidationError = stringResource(R.string.trade_validation_generic)
+    val profileLinkInvalidError = stringResource(R.string.trade_profile_link_invalid)
+    val profileSymbolMismatchError = stringResource(R.string.trade_profile_symbol_mismatch)
+    val profileCurrencyMismatchError = stringResource(R.string.trade_profile_currency_mismatch)
+    val selectedAccountProfile = accountProfiles.firstOrNull { it.id == selectedAccountProfileId }
+    val selectedInstrumentProfile = instrumentProfiles.firstOrNull { it.id == selectedInstrumentProfileId }
+    val selectableAccountProfiles = accountProfiles.filter { TradingProfileValidator.account(it) == null }
+    val selectableInstrumentProfiles = instrumentProfiles.filter { TradingProfileValidator.instrument(it) == null }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -106,6 +123,157 @@ internal fun TradeEditorDialog(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
                     textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr),
                     modifier = Modifier.fillMaxWidth().testTag("trade_profit_currency"),
+                )
+
+                Text(stringResource(R.string.trade_profile_account_title), style = MaterialTheme.typography.titleSmall)
+                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                    FilterChip(
+                        selected = selectedAccountProfileId == null,
+                        onClick = { selectedAccountProfileId = null },
+                        label = { Text(stringResource(R.string.trade_profile_none)) },
+                        modifier = Modifier.testTag("trade_profile_account_none"),
+                    )
+                    selectableAccountProfiles.forEach { profile ->
+                        FilterChip(
+                            selected = selectedAccountProfileId == profile.id,
+                            onClick = { selectedAccountProfileId = profile.id },
+                            label = { Text("${profile.name} · ${profile.currencyCode}") },
+                            modifier = Modifier.testTag("trade_profile_account_${profile.id}"),
+                        )
+                    }
+                    if (selectableAccountProfiles.isEmpty()) {
+                        Text(
+                            stringResource(R.string.trade_profile_no_eligible_accounts),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.testTag("trade_profile_no_eligible_accounts"),
+                        )
+                    }
+                    if (selectedAccountProfileId != null &&
+                        (selectedAccountProfile == null || TradingProfileValidator.account(selectedAccountProfile) != null)
+                    ) {
+                        Text(
+                            stringResource(
+                                R.string.trade_profile_current_link_unavailable,
+                                selectedAccountProfile?.name ?: stringResource(R.string.trade_profile_existing_account),
+                            ),
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.testTag("trade_profile_historical_account"),
+                        )
+                    }
+                }
+
+                Text(stringResource(R.string.trade_profile_instrument_title), style = MaterialTheme.typography.titleSmall)
+                Column(verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
+                    FilterChip(
+                        selected = selectedInstrumentProfileId == null,
+                        onClick = { selectedInstrumentProfileId = null },
+                        label = { Text(stringResource(R.string.trade_profile_none)) },
+                        modifier = Modifier.testTag("trade_profile_instrument_none"),
+                    )
+                    selectableInstrumentProfiles.forEach { profile ->
+                        FilterChip(
+                            selected = selectedInstrumentProfileId == profile.id,
+                            onClick = { selectedInstrumentProfileId = profile.id },
+                            label = { Text(profile.symbol) },
+                            modifier = Modifier.testTag("trade_profile_instrument_${profile.id}"),
+                        )
+                    }
+                    if (selectableInstrumentProfiles.isEmpty()) {
+                        Text(
+                            stringResource(R.string.trade_profile_no_eligible_instruments),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.testTag("trade_profile_no_eligible_instruments"),
+                        )
+                    }
+                    if (selectedInstrumentProfileId != null &&
+                        (selectedInstrumentProfile == null || TradingProfileValidator.instrument(selectedInstrumentProfile) != null)
+                    ) {
+                        Text(
+                            stringResource(
+                                R.string.trade_profile_current_link_unavailable,
+                                selectedInstrumentProfile?.symbol ?: stringResource(R.string.trade_profile_existing_instrument),
+                            ),
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.testTag("trade_profile_historical_instrument"),
+                        )
+                    }
+                }
+
+                Text(stringResource(R.string.trade_sizing_preview_title), style = MaterialTheme.typography.titleSmall)
+                when {
+                    selectedAccountProfileId == null || selectedInstrumentProfileId == null -> {
+                        Text(
+                            stringResource(R.string.trade_sizing_profiles_required),
+                            modifier = Modifier.testTag("trade_sizing_profiles_required"),
+                        )
+                    }
+                    selectedAccountProfile == null ||
+                        TradingProfileValidator.account(selectedAccountProfile) != null ||
+                        selectedInstrumentProfile == null ||
+                        TradingProfileValidator.instrument(selectedInstrumentProfile) != null -> {
+                        Text(
+                            stringResource(R.string.trade_sizing_profile_unavailable),
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.testTag("trade_sizing_preview_unavailable"),
+                        )
+                    }
+                    selectedInstrumentProfile.symbol != symbol -> {
+                        Text(
+                            stringResource(R.string.trade_profile_symbol_mismatch),
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.testTag("trade_sizing_symbol_mismatch"),
+                        )
+                    }
+                    selectedAccountProfile.currencyCode != selectedInstrumentProfile.tickValueCurrencyCode -> {
+                        Text(
+                            stringResource(R.string.trade_profile_currency_mismatch),
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.testTag("trade_sizing_currency_mismatch"),
+                        )
+                    }
+                    entry.toDoubleOrNull()?.let { it.isFinite() && it > 0.0 } != true ||
+                        stop.toDoubleOrNull()?.let { it.isFinite() && it > 0.0 } != true -> {
+                        Text(
+                            stringResource(R.string.trade_sizing_prices_required),
+                            modifier = Modifier.testTag("trade_sizing_prices_required"),
+                        )
+                    }
+                    else -> {
+                        when (
+                            val sizing = OfflinePositionSizer.calculate(
+                                account = selectedAccountProfile,
+                                instrument = selectedInstrumentProfile,
+                                direction = direction,
+                                entryPrice = requireNotNull(entry.toDoubleOrNull()),
+                                stopLoss = requireNotNull(stop.toDoubleOrNull()),
+                            )
+                        ) {
+                            is OfflinePositionSizingResult.Available -> {
+                                Text(
+                                    stringResource(
+                                        R.string.trade_sizing_preview_available,
+                                        formatSizingNumber(sizing.volume),
+                                        formatSizingNumber(sizing.riskAtStop),
+                                        sizing.currencyCode,
+                                    ),
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.testTag("trade_sizing_preview_available"),
+                                )
+                            }
+                            is OfflinePositionSizingResult.Unavailable -> {
+                                Text(
+                                    stringResource(R.string.trade_sizing_preview_unavailable),
+                                    color = MaterialTheme.colorScheme.error,
+                                    modifier = Modifier.testTag("trade_sizing_preview_unavailable"),
+                                )
+                            }
+                        }
+                    }
+                }
+                Text(
+                    stringResource(R.string.trade_sizing_advisory_only),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
                 Text(stringResource(R.string.trade_setup_select_title), style = MaterialTheme.typography.titleSmall)
@@ -237,6 +405,25 @@ internal fun TradeEditorDialog(
                     require(normalizedCurrency == null || runCatching { Currency.getInstance(normalizedCurrency) }.isSuccess) {
                         "کد ارز معتبر ISO 4217 وارد کنید."
                     }
+                    if (selectedAccountProfileId != null && selectedAccountProfileId != initial?.accountProfileId) {
+                        require(selectedAccountProfile != null && TradingProfileValidator.account(selectedAccountProfile) == null) {
+                            profileLinkInvalidError
+                        }
+                    }
+                    if (selectedInstrumentProfileId != null && selectedInstrumentProfileId != initial?.instrumentProfileId) {
+                        require(selectedInstrumentProfile != null && TradingProfileValidator.instrument(selectedInstrumentProfile) == null) {
+                            profileLinkInvalidError
+                        }
+                    }
+                    require(selectedInstrumentProfile == null || selectedInstrumentProfile.symbol == symbol) {
+                        profileSymbolMismatchError
+                    }
+                    require(selectedAccountProfile == null || selectedInstrumentProfile == null ||
+                        selectedAccountProfile.currencyCode == selectedInstrumentProfile.tickValueCurrencyCode
+                    ) { profileCurrencyMismatchError }
+                    require(selectedAccountProfile == null || normalizedCurrency == null ||
+                        selectedAccountProfile.currencyCode == normalizedCurrency
+                    ) { profileCurrencyMismatchError }
                     val opened = initial?.openedAtEpochMillis ?: System.currentTimeMillis()
                     val encodedNotes = TradeNotesCodec.encode(notes, checklist)
                     onSave(TradeRecord(
@@ -247,8 +434,8 @@ internal fun TradeEditorDialog(
                         profitLoss = result, notes = encodedNotes,
                         accountAlias = normalizedAlias, profitCurrencyCode = normalizedCurrency,
                         mt5AccountTicket = initial?.mt5AccountTicket,
-                        accountProfileId = initial?.accountProfileId,
-                        instrumentProfileId = initial?.instrumentProfileId,
+                        accountProfileId = selectedAccountProfileId,
+                        instrumentProfileId = selectedInstrumentProfileId,
                         setupId = selectedSetupId,
                         setupRuleTitles = selectedSetup?.rules?.associate { it.id to it.title }.orEmpty(),
                         setupChecklist = setupChecklist,
@@ -265,6 +452,9 @@ internal fun TradeEditorDialog(
                         "Buy take profit must be above entry price" -> buyTakeProfitError
                         "Sell stop loss must be above entry price" -> sellStopLossError
                         "Sell take profit must be below entry price" -> sellTakeProfitError
+                        profileLinkInvalidError -> profileLinkInvalidError
+                        profileSymbolMismatchError -> profileSymbolMismatchError
+                        profileCurrencyMismatchError -> profileCurrencyMismatchError
                         else -> failure.message ?: genericTradeValidationError
                     }
                 }
@@ -314,3 +504,6 @@ private fun ChecklistRow(
         Text(label, modifier = Modifier.padding(top = TraderSpacing.md), style = MaterialTheme.typography.bodyMedium)
     }
 }
+
+private fun formatSizingNumber(value: Double): String =
+    PersianDigits.toPersian(BigDecimal.valueOf(value).stripTrailingZeros().toPlainString())

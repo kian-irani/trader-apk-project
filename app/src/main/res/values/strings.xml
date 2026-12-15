@@ -675,4 +675,24 @@
     <string name="trading_profile_save_failed">The profile could not be saved. Check its values and try again.</string>
     <string name="trading_profile_archive_failed">The profile could not be archived. Refresh and try again.</string>
 
+
+    <string name="trade_profile_account_title">Account profile</string>
+    <string name="trade_profile_instrument_title">Instrument profile</string>
+    <string name="trade_profile_none">No profile link</string>
+    <string name="trade_profile_no_eligible_accounts">No active, confirmed account profile is available.</string>
+    <string name="trade_profile_no_eligible_instruments">No active, confirmed instrument profile is available.</string>
+    <string name="trade_profile_current_link_unavailable">Existing link (%1$s) is archived or incomplete. It is retained for this trade but cannot be used for sizing.</string>
+    <string name="trade_profile_existing_account">existing account</string>
+    <string name="trade_profile_existing_instrument">existing instrument</string>
+    <string name="trade_profile_link_invalid">Choose an active, confirmed profile before adding a new trade link.</string>
+    <string name="trade_profile_symbol_mismatch">The selected instrument symbol must exactly match the trade symbol.</string>
+    <string name="trade_profile_currency_mismatch">Account, instrument tick-value and P/L currencies must match exactly. FX conversion is unavailable.</string>
+    <string name="trade_sizing_preview_title">Advisory position-size preview</string>
+    <string name="trade_sizing_profiles_required">Select an active, confirmed account and instrument profile to calculate a preview.</string>
+    <string name="trade_sizing_profile_unavailable">Sizing is unavailable because one or both linked profiles are incomplete or not active.</string>
+    <string name="trade_sizing_prices_required">Enter a valid entry price and stop-loss price to calculate a preview.</string>
+    <string name="trade_sizing_preview_available">Suggested volume: %1$s · risk at stop: %2$s %3$s</string>
+    <string name="trade_sizing_preview_unavailable">No safe volume can be calculated from the entered data and profile limits.</string>
+    <string name="trade_sizing_advisory_only">Preview only. It never fills or changes the trade volume. Verify every value manually; no broker data or currency conversion is used.</string>
+
 </resources>

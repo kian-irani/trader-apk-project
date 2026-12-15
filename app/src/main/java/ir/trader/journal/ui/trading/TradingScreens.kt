@@ -341,6 +341,8 @@ fun TradingScreen(
         editingTrade = editing,
         defaultSymbol = primarySymbol,
         setups = setups,
+        accountProfiles = accountProfiles.orEmpty(),
+        instrumentProfiles = instrumentProfiles.orEmpty(),
         setupEditorVisible = setupEditorVisible,
         editingSetup = editingSetup,
         archiveSetupTarget = archiveSetupTarget,

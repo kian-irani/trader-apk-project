@@ -675,4 +675,24 @@
     <string name="trading_profile_save_failed">ذخیره پروفایل ناموفق بود. مقادیر را بررسی و دوباره تلاش کنید.</string>
     <string name="trading_profile_archive_failed">بایگانی پروفایل ناموفق بود. وضعیت را تازه‌سازی و دوباره تلاش کنید.</string>
 
+
+    <string name="trade_profile_account_title">پروفایل حساب</string>
+    <string name="trade_profile_instrument_title">پروفایل نماد</string>
+    <string name="trade_profile_none">بدون اتصال پروفایل</string>
+    <string name="trade_profile_no_eligible_accounts">پروفایل حساب فعال و تأییدشده‌ای در دسترس نیست.</string>
+    <string name="trade_profile_no_eligible_instruments">پروفایل نماد فعال و تأییدشده‌ای در دسترس نیست.</string>
+    <string name="trade_profile_current_link_unavailable">اتصال قبلی «%1$s» بایگانی یا ناقص است. این اتصال برای تاریخچه حفظ می‌شود، اما برای محاسبه حجم قابل استفاده نیست.</string>
+    <string name="trade_profile_existing_account">حساب قبلی</string>
+    <string name="trade_profile_existing_instrument">نماد قبلی</string>
+    <string name="trade_profile_link_invalid">برای ایجاد اتصال جدید، یک پروفایل فعال و تأییدشده انتخاب کنید.</string>
+    <string name="trade_profile_symbol_mismatch">نماد پروفایل ابزار باید دقیقاً با نماد معامله یکسان باشد.</string>
+    <string name="trade_profile_currency_mismatch">ارز حساب، ارزش تیک نماد و سود/زیان باید دقیقاً یکسان باشند. تبدیل ارز پشتیبانی نمی‌شود.</string>
+    <string name="trade_sizing_preview_title">پیش‌نمایش پیشنهادی حجم پوزیشن</string>
+    <string name="trade_sizing_profiles_required">برای محاسبه پیش‌نمایش، پروفایل فعال و تأییدشده حساب و نماد را انتخاب کنید.</string>
+    <string name="trade_sizing_profile_unavailable">به‌دلیل ناقص یا غیرفعال بودن یکی از پروفایل‌های متصل، محاسبه حجم در دسترس نیست.</string>
+    <string name="trade_sizing_prices_required">برای محاسبه پیش‌نمایش، قیمت ورود و حد ضرر معتبر وارد کنید.</string>
+    <string name="trade_sizing_preview_available">حجم پیشنهادی: %1$s · ریسک تا حد ضرر: %2$s %3$s</string>
+    <string name="trade_sizing_preview_unavailable">با داده‌های واردشده و محدودیت‌های پروفایل، حجم امنی قابل محاسبه نیست.</string>
+    <string name="trade_sizing_advisory_only">این فقط پیش‌نمایش است و حجم معامله را پر یا تغییر نمی‌دهد. همه مقادیر را دستی بررسی کنید؛ داده بروکر یا تبدیل ارز استفاده نمی‌شود.</string>
+
 </resources>
