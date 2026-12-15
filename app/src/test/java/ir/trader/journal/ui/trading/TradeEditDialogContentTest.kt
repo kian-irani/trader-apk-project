@@ -19,6 +19,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -217,4 +218,108 @@ class TradeEditDialogContentTest {
 
         assertEquals(0, compose.onAllNodesWithTag("trade_manual_mark_clear").fetchSemanticsNodes().size)
     }
+
+    @Test
+    fun hostStateOpensClosedEditorOnlyForClosedTrades() {
+        val idle = TradeEditDialogHostState()
+
+        assertNull(idle.showClosedTrade(openTradeWithManualMark).activeTarget)
+        assertEquals(
+            TradeEditDialogHostTarget.ClosedTradeEditor(closedTrade),
+            idle.showClosedTrade(closedTrade).activeTarget,
+        )
+        assertNull(idle.activeTarget)
+    }
+
+    @Test
+    fun hostStateOpensManualMarkOnlyForOpenTrades() {
+        val idle = TradeEditDialogHostState()
+
+        assertNull(idle.showManualMark(closedTrade).activeTarget)
+        assertEquals(
+            TradeEditDialogHostTarget.ManualMarkEditor(openTradeWithManualMark),
+            idle.showManualMark(openTradeWithManualMark).activeTarget,
+        )
+    }
+
+    @Test
+    fun hostStateReplacesTheActiveDialogAndDismissIsIdempotent() {
+        val idle = TradeEditDialogHostState()
+        val closed = idle.showClosedTrade(closedTrade)
+        val manual = closed.showManualMark(openTradeWithManualMark)
+
+        assertEquals(TradeEditDialogHostTarget.ClosedTradeEditor(closedTrade), closed.activeTarget)
+        assertEquals(TradeEditDialogHostTarget.ManualMarkEditor(openTradeWithManualMark), manual.activeTarget)
+        assertNull(manual.dismiss().activeTarget)
+        assertNull(manual.dismiss().dismiss().activeTarget)
+    }
+
+    @Test
+    fun closedEditCallbacksDispatchEveryFieldAndTerminalActionSeparately() {
+        val events = mutableListOf<String>()
+        val callbacks = TradeClosedEditDialogCallbacks(
+            onEntryChange = { events += "entry:$it" },
+            onStopChange = { events += "stop:$it" },
+            onInitialStopChange = { events += "initialStop:$it" },
+            onTargetChange = { events += "target:$it" },
+            onExitChange = { events += "exit:$it" },
+            onVolumeChange = { events += "volume:$it" },
+            onProfitLossChange = { events += "profitLoss:$it" },
+            onCurrencyChange = { events += "currency:$it" },
+            onNotesChange = { events += "notes:$it" },
+            onReasonChange = { events += "reason:$it" },
+            onSave = { events += "save" },
+            onDismiss = { events += "dismiss" },
+        )
+
+        callbacks.onEntryChange("101")
+        callbacks.onStopChange("99")
+        callbacks.onInitialStopChange("98")
+        callbacks.onTargetChange("105")
+        callbacks.onExitChange("104")
+        callbacks.onVolumeChange("0.2")
+        callbacks.onProfitLossChange("12")
+        callbacks.onCurrencyChange("USD")
+        callbacks.onNotesChange("updated")
+        callbacks.onReasonChange("correction")
+        callbacks.onSave()
+        callbacks.onDismiss()
+
+        assertEquals(
+            listOf(
+                "entry:101",
+                "stop:99",
+                "initialStop:98",
+                "target:105",
+                "exit:104",
+                "volume:0.2",
+                "profitLoss:12",
+                "currency:USD",
+                "notes:updated",
+                "reason:correction",
+                "save",
+                "dismiss",
+            ),
+            events,
+        )
+    }
+
+    @Test
+    fun manualMarkCallbacksDispatchPriceSaveClearAndDismissSeparately() {
+        val events = mutableListOf<String>()
+        val callbacks = TradeManualMarkDialogCallbacks(
+            onPriceChange = { events += "price:$it" },
+            onSave = { events += "save" },
+            onClear = { events += "clear" },
+            onDismiss = { events += "dismiss" },
+        )
+
+        callbacks.onPriceChange("102.5")
+        callbacks.onSave()
+        callbacks.onClear()
+        callbacks.onDismiss()
+
+        assertEquals(listOf("price:102.5", "save", "clear", "dismiss"), events)
+    }
+
 }
