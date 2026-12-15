@@ -63,3 +63,7 @@ Current implementation state belongs in [STATUS.md](STATUS.md), task progress in
 - **Context:** The extracted Trade Edit dialog content is stateless and independently testable. Waiting for the full Compose/Robolectric suite would delay feedback on this isolated content slice, while moving all UI tests into every main-push build would expand Fast Gate unnecessarily.
 - **Decision:** Run only `TradeEditDialogContentTest` as an explicit Compose UI exception in Fast Gate. Keep every other Compose UI test class in Heavy validation. Do not remove, weaken or skip any assertion.
 - **Consequence:** Six direct `setContent` tests cover the closed-edit/history content and manual-price/clear content on each main push; host/state tests, remaining UI coverage and screen wiring stay open in PLAN.
+## DEC-2026-12-15-03 — Trade Edit dialog host-state routing
+- **Context:** The closed-trade editor and open-position manual-mark dialog share a screen host but have mutually exclusive eligibility and must not be visible together.
+- **Decision:** Represent the active dialog as one immutable host target. Closed-edit selection accepts only a trade with a close timestamp or exit price; manual-mark selection accepts only an open trade with neither value. Dismissal clears the active target and is idempotent.
+- **Consequence:** Eligibility, replacement and dismissal transitions are testable without TradingScreen; the screen wiring remains a separate RESCUE-5.4 task. Manual prices remain user-entered estimates and never invoke broker-side actions.
