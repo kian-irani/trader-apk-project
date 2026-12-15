@@ -44,7 +44,7 @@ Run from repository root:
 ./gradlew --no-daemon tasks --all
 ```
 
-fastCi defaults to true. Fast mode excludes Compose UI test classes under app/src/test/java/ir/trader/journal/ui; NotificationListenerAccessTest remains included because it protects MT5 notification-access consent. Room migration, backup/restore, parser/import-consent and domain/formula tests remain in Fast Gate. Heavy validation sets fastCi=false and runs the full suite.
+fastCi defaults to true. Fast mode includes the isolated `TradeEditDialogContentTest` (direct Compose coverage for stateless closed-edit/history and manual-price/clear content) and `NotificationListenerAccessTest` (MT5 notification-access consent). All other Compose UI test classes under `app/src/test/java/ir/trader/journal/ui` remain in Heavy. Room migration, backup/restore, parser/import-consent and domain/formula tests stay in Fast Gate. Heavy validation sets fastCi=false and runs the full suite.
 
 Use the exact Room preflight/verification task configured in the current workflow; do not hand-edit generated schema JSON. A Room entity change requires:
 1. schema version increment where required;
@@ -56,7 +56,7 @@ Use the exact Room preflight/verification task configured in the current workflo
 
 ## 5. GitHub Actions gates
 
-**Every push to `main`:** the stable Fast Gate is `Android Debug + Room schema`. It runs Room, Native safety/runtime/quality and local docs validators, then unit/safety tests and Debug assembly in fast mode. It does not run lint, Roborazzi, CodeQL, dependency review, full UI tests, link checks, GraphQL reference checks, artwork export or legacy JS suites.
+**Every push to `main`:** the stable Fast Gate is `Android Debug + Room schema`. It runs Room, Native safety/runtime/quality and local docs validators, then unit/safety tests and Debug assembly in fast mode. It runs only `TradeEditDialogContentTest` from the Compose UI package; all remaining UI/Robolectric tests stay in Heavy. It does not run lint, Roborazzi, CodeQL, dependency review, full UI tests, link checks, GraphQL reference checks, artwork export or legacy JS suites.
 
 **Path-filtered main-push checks:** Workflow lint runs when `.github/workflows/**`, `app/build.gradle` or CI policy scripts change; it validates Fast/Heavy/release policy and runs actionlint. Artwork export runs only when assets change; the path-filtered Legacy archive regression workflow runs only when `docs/archive/legacy-web/**` changes and executes the preserved syntax check plus all ten archived Node.js suites.
 

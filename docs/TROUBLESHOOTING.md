@@ -16,6 +16,10 @@ Install Android SDK Platform 36 and matching build tools through Android Studio 
 
 Run `chmod +x gradlew`, then retry the documented Gradle command.
 
+## A Compose UI test is not present in the Fast Gate report
+
+Fast Gate runs only `TradeEditDialogContentTest` from the Compose UI package, plus `NotificationListenerAccessTest` for MT5 consent. Other Compose UI/Robolectric classes are intentionally executed by Heavy validation (`fastCi=false`). A green Fast Gate therefore proves the focused content tests and the configured fast suite, not the complete UI suite.
+
 ## Tests fail after changing Room entities
 
 Do not hand-edit schema JSON. Regenerate Room snapshots, inspect the diff and add migration tests before committing. See [BUILD_AND_TEST.md](BUILD_AND_TEST.md).

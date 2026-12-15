@@ -41,7 +41,7 @@ bash docs/archive/legacy-web/scripts/check-legacy-js-syntax.sh
 bash docs/archive/legacy-web/scripts/test-legacy-js.sh
 ```
 
-Fast mode excludes only Compose UI test classes; NotificationListenerAccessTest, Room migration, backup/restore, MT5 parser/consent and domain/formula tests remain. Use fastCi=false for the complete UI/Robolectric suite. Legacy JavaScript checks are preserved under docs/archive/legacy-web/ and run from that archive; they are not an app runtime or a roadmap for web feature development. No WebView or JavaScript bridge is packaged in the Android APK.
+Fast mode runs the isolated `TradeEditDialogContentTest` Compose class and `NotificationListenerAccessTest`; every other Compose UI test class is deferred to Heavy. Room migration, backup/restore, MT5 parser/consent and domain/formula tests remain in Fast Gate. Use fastCi=false for the complete UI/Robolectric suite. Legacy JavaScript checks are preserved under docs/archive/legacy-web/ and run from that archive; they are not an app runtime or a roadmap for web feature development. No WebView or JavaScript bridge is packaged in the Android APK.
 
 ## Release and signing
 

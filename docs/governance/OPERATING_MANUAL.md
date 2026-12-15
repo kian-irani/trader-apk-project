@@ -142,9 +142,9 @@ Living docs contain no SHAs, workflow run IDs or PR numbers. Commit SHAs belong 
 
 ## 8. CI policy
 
-- Fast Gate runs on pushes to `main` and has the stable required check name `Android Debug + Room schema`. It validates Room snapshots, Native safety/runtime/quality, local docs consistency, then runs `./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug`.
-- Heavy validation (full Compose/Robolectric UI, lint, Roborazzi, CodeQL, dependency review, external documentation links, artwork, legacy JavaScript regression and actionlint) runs on versioned preview tags, weekly schedule or manual dispatch. Aggregate check: `Heavy validation / Heavy gate`.
-- Room migration, backup/restore, MT5 consent/parser and domain/formula tests stay in the Fast Gate.
+- Fast Gate runs on pushes to `main` and has the stable required check name `Android Debug + Room schema`. It validates Room snapshots, Native safety/runtime/quality and local docs consistency, then runs `./gradlew --no-daemon -PfastCi=true testDebugUnitTest assembleDebug`. Its only Compose UI exception is the isolated `TradeEditDialogContentTest`; all other Compose UI test classes remain in Heavy.
+- Heavy validation (the remaining/full Compose/Robolectric UI suite, lint, Roborazzi, CodeQL, dependency review, external documentation links, artwork, legacy JavaScript regression and actionlint) runs on versioned preview tags, weekly schedule or manual dispatch. Aggregate check: `Heavy validation / Heavy gate`.
+- Room migration, backup/restore, MT5 consent/parser and domain/formula tests stay in Fast Gate; the focused Trade Edit content class is the sole Compose UI exception, not a transfer of the full UI suite.
 - A check counts as PASS only after its conclusion is successful on the exact SHA. Queued, skipped, cancelled, in-progress and stale-commit runs are not PASS.
 - Pushes to main must not cancel earlier main CI runs. Cancellation may apply only to pull_request events where the workflow supports that event.
 - CI is not physical-device QA. It does not prove Galaxy A53 behavior, accessibility hardware testing, production signing or Play Store readiness.

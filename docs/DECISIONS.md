@@ -59,3 +59,7 @@ Current implementation state belongs in [STATUS.md](STATUS.md), task progress in
 ## DEC-2026-12-15-01 — Post-deletion repository decisions
 - **D14 Single branch:** on 2026-12-15 the owner deleted every branch except `main`. No other ref is ever created; old work is recovered only by reading commits by SHA and porting them onto `main` as small commits.
 - **D15 Dependency updates:** Dependabot is disabled (no `.github/dependabot.yml`, alerts and security updates off in GitHub settings). Dependency and toolchain changes are explicit PLAN tasks; the agent never touches the dependency-update bot.
+## DEC-2026-12-15-02 — Focused Trade Edit Compose coverage in Fast Gate
+- **Context:** The extracted Trade Edit dialog content is stateless and independently testable. Waiting for the full Compose/Robolectric suite would delay feedback on this isolated content slice, while moving all UI tests into every main-push build would expand Fast Gate unnecessarily.
+- **Decision:** Run only `TradeEditDialogContentTest` as an explicit Compose UI exception in Fast Gate. Keep every other Compose UI test class in Heavy validation. Do not remove, weaken or skip any assertion.
+- **Consequence:** Six direct `setContent` tests cover the closed-edit/history content and manual-price/clear content on each main push; host/state tests, remaining UI coverage and screen wiring stay open in PLAN.
