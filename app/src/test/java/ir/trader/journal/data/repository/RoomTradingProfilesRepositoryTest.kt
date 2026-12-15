@@ -62,7 +62,7 @@ class RoomTradingProfilesRepositoryTest {
             assertTrue(runCatching { repository.saveAccount(account(riskBasis = null)) }.isFailure)
             assertTrue(runCatching { repository.saveInstrument(instrument(tickValuePerLot = null)) }.isFailure)
 
-            val saved = account()
+            val saved = account(confirmedAtEpochMillis = 150L)
             repository.saveAccount(saved)
             assertTrue(runCatching {
                 repository.saveAccount(saved.copy(createdAtEpochMillis = saved.createdAtEpochMillis + 1L))
