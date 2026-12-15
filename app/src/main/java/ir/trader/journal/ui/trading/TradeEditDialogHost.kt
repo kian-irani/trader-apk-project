@@ -16,6 +16,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import ir.trader.journal.R
+import ir.trader.journal.domain.calendar.PersianDigits
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.trading.FieldPatch
 import ir.trader.journal.domain.trading.ManualMarkError
@@ -317,7 +318,7 @@ private fun TradeManualMarkDialogHost(
 }
 
 private fun parseTradeNumber(raw: String): Double? =
-    ir.trader.journal.domain.trading.PersianDigits.toAscii(raw.trim())
+    PersianDigits.toAscii(raw.trim())
         .replace('\u066B', '.').toDoubleOrNull()
 private fun parseOptionalTradeNumber(raw: String): Double? =
     raw.takeIf(String::isNotBlank)?.let(::parseTradeNumber)
