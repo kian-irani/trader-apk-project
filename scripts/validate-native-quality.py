@@ -176,6 +176,9 @@ def main() -> None:
             "onboarding/SettingsScreen.kt",
             "onboarding/SettingsSearchControls.kt",
             "onboarding/WelcomeTourScreen.kt",
+            "planner/ChecklistScreens.kt",
+            "planner/PlannerScreen.kt",
+            "planner/PlannerTextFormatters.kt",
         ],
         [sys.executable, str(ROOT / "scripts/test_ui_localization.py")],
     ]

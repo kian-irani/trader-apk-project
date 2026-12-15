@@ -989,4 +989,33 @@
     <string name="settings_search_module_journal">ژورنال|معاملات|trade journal</string>
     <string name="settings_search_module_reports">گزارش|تحلیل|report|analytics</string>
 
+
+    <!-- Planner and daily checklist -->
+    <string name="planner_title">برنامه‌ریز</string>
+    <string name="planner_subtitle">برنامه‌ریزی فعالیت‌ها و پیگیری پیشرفت روزانه</string>
+    <string name="planner_previous_week">هفته قبل</string>
+    <string name="planner_next_week">هفته بعد</string>
+    <string name="planner_summary">فعالیت‌ها: %1$d • انجام‌شده: %2$d</string>
+    <string name="planner_loading">در حال بارگذاری برنامه…</string>
+    <string name="planner_empty_title">برای این روز فعالیتی وجود ندارد.</string>
+    <string name="planner_empty_description">اولین فعالیت را اضافه کنید تا برنامه این روز شکل بگیرد.</string>
+    <string name="planner_add_task">افزودن فعالیت</string>
+    <string name="planner_create_from_template">ساخت برنامه از قالب</string>
+    <string name="planner_edit">ویرایش</string>
+    <string name="planner_no_time">بدون ساعت</string>
+    <string name="planner_no_time_scheduled">بدون ساعت مشخص</string>
+    <string name="planner_task_time_priority">%1$s • اولویت %2$d</string>
+    <string name="checklist_title">چک‌لیست روزانه</string>
+    <string name="checklist_progress">%1$d از %2$d انجام شده</string>
+    <string name="checklist_loading">در حال بارگذاری چک‌لیست…</string>
+    <string name="checklist_empty_title">چک‌لیست این روز خالی است.</string>
+    <string name="checklist_empty_description">فعالیت‌های روز را از برنامه‌ریز اضافه کنید؛ هیچ موردی به‌صورت خودکار تکمیل نمی‌شود.</string>
+    <string name="checklist_status_save_failed">ذخیره وضعیت فعالیت انجام نشد. دوباره تلاش کنید.</string>
+    <string name="planner_state_planned">برنامه‌ریزی‌شده</string>
+    <string name="planner_state_started">در حال انجام</string>
+    <string name="planner_state_done">انجام‌شده</string>
+    <string name="planner_state_skipped">ردشده</string>
+    <string name="planner_state_cancelled">لغوشده</string>
+    <string name="planner_state_rescheduled">منتقل‌شده</string>
+
 </resources>

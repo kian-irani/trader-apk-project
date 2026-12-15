@@ -72,8 +72,8 @@ fun PlannerScreen(
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
         TraderSectionHeader(
-            title = "برنامه‌ریز",
-            subtitle = "برنامه‌ریزی فعالیت‌ها و پیگیری پیشرفت روزانه",
+            title = stringResource(R.string.planner_title),
+            subtitle = stringResource(R.string.planner_subtitle),
             modifier = Modifier.testTag("planner_screen_header"),
         )
         Text(label, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -85,16 +85,16 @@ fun PlannerScreen(
             onPickDate = { showDatePicker = true },
         )
         Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-            TextButton(onClick = { onDateChange(selectedDate.minusWeeks(1)) }) { Text("هفته قبل") }
-            TextButton(onClick = { onDateChange(selectedDate.plusWeeks(1)) }) { Text("هفته بعد") }
+            TextButton(onClick = { onDateChange(selectedDate.minusWeeks(1)) }) { Text(stringResource(R.string.planner_previous_week)) }
+            TextButton(onClick = { onDateChange(selectedDate.plusWeeks(1)) }) { Text(stringResource(R.string.planner_next_week)) }
         }
-        Text("فعالیت‌ها: ${summary.total}  •  انجام‌شده: ${summary.completed}", style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.planner_summary, summary.total, summary.completed), style = MaterialTheme.typography.bodyMedium)
         TraderStateHost(
             state = when {
-                isLoading -> TraderScreenState.Loading("در حال بارگذاری برنامه…", "planner_loading")
+                isLoading -> TraderScreenState.Loading(stringResource(R.string.planner_loading), "planner_loading")
                 dayTasks.isEmpty() -> TraderScreenState.Empty(
-                    "برای این روز فعالیتی وجود ندارد.",
-                    "اولین فعالیت را اضافه کنید تا برنامه این روز شکل بگیرد.",
+                    stringResource(R.string.planner_empty_title),
+                    stringResource(R.string.planner_empty_description),
                     "planner_empty_state",
                 )
                 else -> TraderScreenState.Success
@@ -112,12 +112,12 @@ fun PlannerScreen(
         Button(
             onClick = { editingTask = null; showEditor = true },
             modifier = Modifier.fillMaxWidth().testTag("planner_add_task"),
-        ) { Text("افزودن فعالیت") }
+        ) { Text(stringResource(R.string.planner_add_task)) }
         if (templates.isNotEmpty() && onPreviewGeneration != null && onApplyGeneration != null) {
             TextButton(
                 onClick = { showTemplateGeneration = true },
                 modifier = Modifier.fillMaxWidth().testTag("planner_open_templates"),
-            ) { Text("ساخت برنامه از قالب") }
+            ) { Text(stringResource(R.string.planner_create_from_template)) }
         }
     }
 

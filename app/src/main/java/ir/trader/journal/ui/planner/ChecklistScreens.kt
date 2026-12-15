@@ -31,6 +31,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -65,6 +66,7 @@ fun ChecklistScreen(
     isLoading: Boolean = false,
 ) {
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     var actionError by remember { mutableStateOf<String?>(null) }
     val locale = remember(localeTag) { Locale.forLanguageTag(localeTag) }
     val dayTasks = scheduledTasksForDate(tasks, selectedDate)
@@ -73,17 +75,17 @@ fun ChecklistScreen(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(TraderSpacing.xl),
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.md),
     ) {
-        Text("چک‌لیست روزانه", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.checklist_title), style = MaterialTheme.typography.headlineMedium)
         WeekDateSelector(selectedDate, locale, localeTag, onDateChange, onPickDate = null)
-        Text("${summary.completed} از ${summary.total} انجام شده", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.checklist_progress, summary.completed, summary.total), style = MaterialTheme.typography.titleMedium)
         LinearProgressIndicator(progress = { summary.progressPercent / 100f }, modifier = Modifier.fillMaxWidth())
         actionError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         TraderStateHost(
             state = when {
-                isLoading -> TraderScreenState.Loading("در حال بارگذاری چک‌لیست…", "checklist_loading")
+                isLoading -> TraderScreenState.Loading(stringResource(R.string.checklist_loading), "checklist_loading")
                 dayTasks.isEmpty() -> TraderScreenState.Empty(
-                    "چک‌لیست این روز خالی است.",
-                    "فعالیت‌های روز را از برنامه‌ریز اضافه کنید؛ هیچ موردی به‌صورت خودکار تکمیل نمی‌شود.",
+                    stringResource(R.string.checklist_empty_title),
+                    stringResource(R.string.checklist_empty_description),
                     "checklist_empty_state",
                 )
                 else -> TraderScreenState.Success
@@ -108,7 +110,7 @@ fun ChecklistScreen(
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
                             } catch (_: Exception) {
-                                actionError = "ذخیره وضعیت فعالیت انجام نشد. دوباره تلاش کنید."
+                                actionError = context.getString(R.string.checklist_status_save_failed)
                             }
                         }
                     },
@@ -254,7 +256,7 @@ internal fun WeekDateSelector(
         }
         if (onPickDate != null) {
             TextButton(onClick = onPickDate, modifier = Modifier.testTag("planner_pick_date")) {
-                Text("انتخاب تاریخ")
+                Text(stringResource(R.string.jalali_pick_date))
             }
         }
     }
@@ -267,12 +269,12 @@ internal fun PlannerTaskCard(task: PlannerTask, state: DailyTaskState, onEdit: (
         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
             Text(task.title, style = MaterialTheme.typography.titleMedium)
             Text(
-                "${task.startMinuteOfDay?.let(::formatMinute) ?: "بدون ساعت"}  •  اولویت ${task.priority}",
+                stringResource(R.string.planner_task_time_priority, task.startMinuteOfDay?.let(::formatMinute) ?: stringResource(R.string.planner_no_time), task.priority),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(stateLabel(state), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-            TextButton(onClick = onEdit) { Text("ویرایش") }
+            TextButton(onClick = onEdit) { Text(stringResource(R.string.planner_edit)) }
         }
     }
 }
@@ -286,13 +288,13 @@ private fun ChecklistTaskCard(
     Card(modifier = Modifier.fillMaxWidth().testTag("checklist_task_${task.id}")) {
         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
             Text(task.title, style = MaterialTheme.typography.titleMedium)
-            Text(task.startMinuteOfDay?.let(::formatMinute) ?: "بدون ساعت مشخص", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(task.startMinuteOfDay?.let(::formatMinute) ?: stringResource(R.string.planner_no_time_scheduled), color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 listOf(
-                    DailyTaskState.PLANNED to "برنامه",
-                    DailyTaskState.STARTED to "شروع",
-                    DailyTaskState.DONE to "انجام",
-                    DailyTaskState.SKIPPED to "رد",
+                    DailyTaskState.PLANNED to stringResource(R.string.planner_state_planned),
+                    DailyTaskState.STARTED to stringResource(R.string.planner_state_started),
+                    DailyTaskState.DONE to stringResource(R.string.planner_state_done),
+                    DailyTaskState.SKIPPED to stringResource(R.string.planner_state_skipped),
                 ).forEach { (value, label) ->
                     FilterChip(
                         selected = state == value,

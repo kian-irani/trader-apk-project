@@ -1,6 +1,11 @@
 package ir.trader.journal.ui.planner
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import android.content.res.Configuration
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalConfiguration
+import java.util.Locale
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -48,7 +53,7 @@ class PlannerScreensTest {
     @Test
     fun jalaliDatePickerUsesPersianMonthDaysAndReturnsGregorianLocalDate() {
         var selected: LocalDate? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 PlannerScreen(
                     tasks = emptyList(),
@@ -70,7 +75,7 @@ class PlannerScreensTest {
 
     @Test
     fun disabledModulesRemoveTheirTodayEntryPointsAndPlannerSummary() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 TodayScreen(
                     tasks = emptyList(),
@@ -101,7 +106,7 @@ class PlannerScreensTest {
         var openedLife = false
         var openedWellness = false
         var openedPersonal = false
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 TodayScreen(
                     tasks = emptyList(),
@@ -180,7 +185,7 @@ class PlannerScreensTest {
             protectedTaskIds = emptyList(),
             conflicts = emptyList(),
         )
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 PlannerScreen(
                     tasks = emptyList(),
@@ -238,7 +243,7 @@ class PlannerScreensTest {
             protectedTaskIds = emptyList(),
             conflicts = emptyList(),
         )
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 PlannerScreen(
                     tasks = emptyList(),
@@ -265,7 +270,7 @@ class PlannerScreensTest {
     @Test
     fun plannerCreatesTaskThroughTheEditor() {
         var saved: PlannerTask? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 PlannerScreen(
                     tasks = emptyList(),
@@ -294,7 +299,7 @@ class PlannerScreensTest {
     fun plannerEditsExistingTaskWithoutChangingItsIdentity() {
         var saved: PlannerTask? = null
         val task = sampleTask()
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 PlannerScreen(
                     tasks = listOf(task),
@@ -322,7 +327,7 @@ class PlannerScreensTest {
     fun plannerDeletesExistingTask() {
         var deletedId: String? = null
         val task = sampleTask()
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 PlannerScreen(
                     tasks = listOf(task),
@@ -344,7 +349,7 @@ class PlannerScreensTest {
     @Test
     fun plannerWeekSelectorChangesSelectedDate() {
         var selected: LocalDate? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 PlannerScreen(
                     tasks = emptyList(),
@@ -365,7 +370,7 @@ class PlannerScreensTest {
     fun checklistPersistsSelectedDailyStateThroughCallback() {
         var saved: DailyTaskStatus? = null
         val task = sampleTask()
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 ChecklistScreen(
                     tasks = listOf(task),
@@ -388,7 +393,7 @@ class PlannerScreensTest {
 
     @Test
     fun todayDashboardDoesNotShowAnEmptySummaryWhileInitialDataLoads() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 TodayScreen(
                     tasks = emptyList(),
@@ -417,7 +422,7 @@ class PlannerScreensTest {
 
     @Test
     fun todayDashboardShowsAnExplicitEmptyStateWhenNoTasksAreScheduled() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 TodayScreen(
                     tasks = emptyList(),
@@ -444,7 +449,7 @@ class PlannerScreensTest {
     @Test
     fun todayDashboardShowsActualDailyProgress() {
         val task = sampleTask()
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 TodayScreen(
                     tasks = listOf(task),
@@ -467,7 +472,7 @@ class PlannerScreensTest {
         var lifeOpened = false
         var wellnessOpened = false
         var personalOpened = false
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 TodayScreen(
                     tasks = emptyList(),
@@ -499,6 +504,72 @@ class PlannerScreensTest {
             assertEquals(true, lifeOpened)
             assertEquals(true, wellnessOpened)
             assertEquals(true, personalOpened)
+        }
+    }
+
+
+    @Test
+    fun plannerAndChecklistUseEnglishResourcesForScreenStatesAndTaskStatuses() {
+        composeRule.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("en-US"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                TraderJournalTheme {
+                    PlannerScreen(
+                        tasks = listOf(sampleTask()),
+                        statuses = emptyList(),
+                        selectedDate = date,
+                        localeTag = "en-US",
+                        onDateChange = {},
+                        onSaveTask = {},
+                        onDeleteTask = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("Planner").assertIsDisplayed()
+        composeRule.onNodeWithText("Plan activities and track daily progress").assertIsDisplayed()
+        composeRule.onNodeWithText("Previous week").assertIsDisplayed()
+        composeRule.onNodeWithText("Next week").assertIsDisplayed()
+        composeRule.onNodeWithText("Add activity").assertIsDisplayed()
+        composeRule.onNodeWithText("Planned").assertIsDisplayed()
+
+        composeRule.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("en-US"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                TraderJournalTheme {
+                    ChecklistScreen(
+                        tasks = listOf(sampleTask()),
+                        statuses = emptyList(),
+                        selectedDate = date,
+                        localeTag = "en-US",
+                        onDateChange = {},
+                        onStatusChange = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("Daily checklist").assertIsDisplayed()
+        composeRule.onNodeWithText("0 of 1 completed").assertIsDisplayed()
+        composeRule.onNodeWithText("Planned").assertIsDisplayed()
+        composeRule.onNodeWithText("Started").assertIsDisplayed()
+        composeRule.onNodeWithText("Done").assertIsDisplayed()
+        composeRule.onNodeWithText("Skipped").assertIsDisplayed()
+    }
+
+    private fun setPersianContent(content: @Composable () -> Unit) {
+        composeRule.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("fa-IR"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                content()
+            }
         }
     }
 

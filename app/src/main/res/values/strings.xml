@@ -989,4 +989,33 @@
     <string name="settings_search_module_journal">ژورنال|معاملات|trade journal</string>
     <string name="settings_search_module_reports">گزارش|تحلیل|report|analytics</string>
 
+
+    <!-- Planner and daily checklist -->
+    <string name="planner_title">Planner</string>
+    <string name="planner_subtitle">Plan activities and track daily progress</string>
+    <string name="planner_previous_week">Previous week</string>
+    <string name="planner_next_week">Next week</string>
+    <string name="planner_summary">Activities: %1$d • Completed: %2$d</string>
+    <string name="planner_loading">Loading the planner…</string>
+    <string name="planner_empty_title">No activities are scheduled for this day.</string>
+    <string name="planner_empty_description">Add your first activity to start building this day's plan.</string>
+    <string name="planner_add_task">Add activity</string>
+    <string name="planner_create_from_template">Create plan from template</string>
+    <string name="planner_edit">Edit</string>
+    <string name="planner_no_time">No time</string>
+    <string name="planner_no_time_scheduled">No time set</string>
+    <string name="planner_task_time_priority">%1$s • Priority %2$d</string>
+    <string name="checklist_title">Daily checklist</string>
+    <string name="checklist_progress">%1$d of %2$d completed</string>
+    <string name="checklist_loading">Loading the checklist…</string>
+    <string name="checklist_empty_title">This day's checklist is empty.</string>
+    <string name="checklist_empty_description">Add activities from Planner; no item is completed automatically.</string>
+    <string name="checklist_status_save_failed">Could not save the activity status. Try again.</string>
+    <string name="planner_state_planned">Planned</string>
+    <string name="planner_state_started">Started</string>
+    <string name="planner_state_done">Done</string>
+    <string name="planner_state_skipped">Skipped</string>
+    <string name="planner_state_cancelled">Cancelled</string>
+    <string name="planner_state_rescheduled">Rescheduled</string>
+
 </resources>
