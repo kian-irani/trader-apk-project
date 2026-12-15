@@ -998,7 +998,7 @@
     <string name="planner_summary">Activities: %1$d • Completed: %2$d</string>
     <string name="planner_loading">Loading the planner…</string>
     <string name="planner_empty_title">No activities are scheduled for this day.</string>
-    <string name="planner_empty_description">Add your first activity to start building this day's plan.</string>
+    <string name="planner_empty_description">Add your first activity to start building this day\'s plan.</string>
     <string name="planner_add_task">Add activity</string>
     <string name="planner_create_from_template">Create plan from template</string>
     <string name="planner_edit">Edit</string>
@@ -1008,7 +1008,7 @@
     <string name="checklist_title">Daily checklist</string>
     <string name="checklist_progress">%1$d of %2$d completed</string>
     <string name="checklist_loading">Loading the checklist…</string>
-    <string name="checklist_empty_title">This day's checklist is empty.</string>
+    <string name="checklist_empty_title">This day\'s checklist is empty.</string>
     <string name="checklist_empty_description">Add activities from Planner; no item is completed automatically.</string>
     <string name="checklist_status_save_failed">Could not save the activity status. Try again.</string>
     <string name="planner_state_planned">Planned</string>
