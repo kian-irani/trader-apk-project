@@ -66,7 +66,7 @@
 
 - `TraderHeroCard`، `TraderStatTile` و `TraderPnlText` برای هدر روز و سنجه‌های مالی؛ `TraderSparkline` فقط داده‌های ثبت‌شده را رسم می‌کند و با کمتر از دو نقطه پیام خالی نشان می‌دهد.
 - `TraderStepper`، `TraderChoiceChips` و `TradeReviewContent` ورودی‌های انتخابی و بدون تایپ را فراهم می‌کنند.
-- `TradingProfilesSection` از Card، AlertDialog اسکرول‌پذیر، OutlinedTextField، FilterChip و actionهای مجزای draft/confirm/archive در Material 3 استفاده می‌کند؛ مقادیر مالی/فنی LTR هستند. Compose regression مسیرهای draft، مقدار ناقص و تأیید کامل را پوشش می‌دهد؛ TalkBack و QA فیزیکی همچنان جداگانه بازند.
+- `TradingProfilesSection` از Card، AlertDialog اسکرول‌پذیر، OutlinedTextField، FilterChip و actionهای مجزای draft/confirm/archive در Material 3 استفاده می‌کند. `TradeEditorDialog` با FilterChip پروفایل‌های فعال/تأییدشده را انتخاب و وضعیت لینک تاریخی آرشیوشده را جداگانه نمایش می‌دهد؛ preview advisory در همان فرم و بدون دست‌کاری فیلد volume رندر می‌شود. مقادیر مالی/فنی LTR هستند؛ Compose tests هر دو مسیر را مستقیماً با `setContent` پوشش می‌دهند. TalkBack و QA فیزیکی جداگانه بازند.
 - `TraderSkeletonBlock` و `Modifier.traderEnter(index)` برای loading و ورود کوتاه لیست‌ها؛ `rememberReducedMotion()` حرکت را با تنظیم سیستم کاهش می‌دهد.
 - `traderSemanticColors()` نقش‌های سود/ضرر/هشدار/خنثی را از palette روشن و تیره می‌گیرد. کنتراست WCAG AA و قواعد pure-domain در تست JVM پوشش داده شده‌اند.
 - این ادغام، **foundation** است؛ اتصال صفحه‌های Today، Trading/Reports، مرور معامله، Settings و Welcome/Modules در گروه‌های مستقل UI-V2.2 تا UI-V2.6 در `PLAN.md` انجام می‌شود. وجود component به معنی تکمیل screen integration یا Device QA نیست.

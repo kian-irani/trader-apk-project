@@ -44,7 +44,7 @@ The product is designed to help users manage the whole day—not just trading se
 
 > **Current delivery status**
 > For the latest verified repository state, milestones, blockers and main CI evidence, see [docs/STATUS.md](docs/STATUS.md); exact per-task verification history is in [docs/reports/PROGRESS.md](docs/reports/PROGRESS.md), with the current source/branch truth audit in [docs/reports/DOCS-AUDIT.md](docs/reports/DOCS-AUDIT.md).
-> The feature tables below summarize integrated capabilities; milestone acceptance remains governed by STATUS. Room schema v15 and generated snapshots 1..15 are committed on main; full-app backup codec v12 now serializes account/instrument profiles and trade references while retaining v1–v11 decode compatibility. The codec v12 restore and v1–v11 compatibility tests passed the exact-SHA Fast Gate; profile repository validation and bilingual local profile-management UI are integrated, while trade-editor selection/sizing preview and multi-account reporting remain open.
+> The feature tables below summarize integrated capabilities; milestone acceptance remains governed by STATUS. Room schema v15 and generated snapshots 1..15 are committed on main; full-app backup codec v12 now serializes account/instrument profiles and trade references while retaining v1–v11 decode compatibility. The codec v12 restore and v1–v11 compatibility tests passed the exact-SHA Fast Gate; profile repository validation, bilingual local profile-management UI and trade-editor active/confirmed profile selection with fail-closed advisory sizing preview are integrated; multi-account reporting remains open.
 > Repository review: all 66 non-main branches have evidence-backed C0–C4 dispositions; six unique PLAN candidates remain for direct-main re-derivation. No deleted branch is recreated and no archive tag is removed.
 
 ## What is already in the Native app?
@@ -58,7 +58,7 @@ The product is designed to help users manage the whole day—not just trading se
 | Wellness | Workout plans and sessions/sets, hydration records, optional nutrition logs and study/focus sessions |
 | Personal management | Personal tasks, events, calendar and finance records |
 | Backup & restore | Encrypted full-app Room/DataStore backup, SAF export/import, restore preview and crash-recovery rollback; physical-device QA remains open |
-| Trading — NATIVE-09/10 | Manual journal, account/instrument profile draft and confirmation management, checklist/R metrics and opt-in MT5 inbox; only a unique full-volume DEAL close with exact account + source-backed ticket may auto-apply, with visible audit and guarded Undo; ambiguous/unsupported events stay in Review |
+| Trading — NATIVE-09/10 | Manual journal, account/instrument profile draft/confirmation management, trade-linked active profile selection and advisory sizing preview (manual volume is never filled), checklist/R metrics and opt-in MT5 inbox; only a unique full-volume DEAL close with exact account + source-backed ticket may auto-apply, with visible audit and guarded Undo; ambiguous/unsupported events stay in Review |
 
 The table describes Native functionality integrated in the repository—not a claim that every planned product feature is complete. For the precise inventory, see [FEATURES.md](docs/FEATURES.md).
 
@@ -95,9 +95,9 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | NATIVE-14 | Native parity and legacy retirement | Legacy source, asset mirror and all 10 regression suites are archived outside APK; physical-device smoke remains |
 | NATIVE-15 | Native Release Candidate and Preview | Blocked until all quality and device gates pass |
 | TRADE-EDIT | Closed-trade editing, append-only revisions and offline manual floating R | Slice A/B1 and B2 transactional repository/manual-mark persistence are integrated; Slice C Compose editor/history is blocked by unresolved Robolectric dialog-host assertions and is not merged |
-| M3-M4 | User-entered account/instrument metadata and offline position sizing | In progress; domain validator/sizer, Room v15, codec v12 compatibility, repository validation and bilingual local profile-management UI are exact-SHA CI-green; trade-editor selection/sizing preview and multi-account reporting remain open |
+| M3-M4 | User-entered account/instrument metadata and offline position sizing | In progress; domain validator/sizer, Room v15, codec v12 compatibility, repository validation, bilingual profile-management UI and fail-closed trade-editor selectors/advisory sizing preview are exact-SHA CI-green; multi-account reporting remains open |
 
-**Important trading boundary:** position sizing remains unavailable until user-created account and instrument profiles are complete and explicitly confirmed. No broker balance, contract value, price, FX conversion or lot size is inferred. MT5 is read-only; the app must never request broker passwords or place, modify or close orders.
+**Important trading boundary:** an advisory volume preview is available only after user-created account and instrument profiles are complete and explicitly confirmed, symbol/currency values match exactly, and valid entry/stop prices are supplied. The preview never fills or changes manual trade volume. No broker balance, contract value, price, FX conversion or lot size is inferred. MT5 is read-only; the app must never request broker passwords or place, modify or close orders.
 
 ## Product principles
 

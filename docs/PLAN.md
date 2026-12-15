@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: M3–M4 trade-editor profile wiring — select only active confirmed account/instrument profiles, require exact symbol and currency matching, and keep advisory sizing disabled until both profiles and valid entry/stop inputs are present. Then finish multi-account reporting before Trade Edit Slice C.
+Next action: M3–M4 multi-account reporting — separate profile-linked account/currency cohorts from legacy aliases, show per-account/currency results, and prohibit cross-currency aggregation. Then deliver Trade Edit Slice C.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -24,7 +24,7 @@ Next action: M3–M4 trade-editor profile wiring — select only active confirme
 - [ ] RESCUE-5.2: Compose tests هر محتوای Dialog با `composeTestRule.setContent` مستقل از TradingScreen؛ هر سه شناسه history/price/clear بررسی شوند.
 - [ ] RESCUE-5.3: unit tests منطق state/host و فهرست callbackها؛ هیچ assertion از Fast Gate ضعیف یا حذف نشود.
 - [ ] RESCUE-5.4: اتصال Dialogهای آزموده‌شده به TradingScreen؛ سپس Fast Gate روی exact main commit.
-- [ ] RESCUE-6: ترتیب محصول پس از audit: تکمیل M3–M4 trade-editor profile selection/sizing preview و multi-account reporting (repository و profile-management UI ادغام شده‌اند)؛ بعد Trade Edit Slice C، O4 با NavigationBar/NavigationRail موجود، MT5 lifecycle regressionهای بدون دستگاه، UI-I18N، UI-MOTION، UI-A11Y، UI-TODAY-TRADING و گروه‌های بعدی PLAN. Toolchain ارتقا نکند.
+- [ ] RESCUE-6: ترتیب محصول پس از audit: تکمیل M3–M4 multi-account reporting (repository، profile-management UI و trade-editor profile selection/sizing preview ادغام شده‌اند)؛ بعد Trade Edit Slice C، O4 با NavigationBar/NavigationRail موجود، MT5 lifecycle regressionهای بدون دستگاه، UI-I18N، UI-MOTION، UI-A11Y، UI-TODAY-TRADING و گروه‌های بعدی PLAN. Toolchain ارتقا نکند.
 
 ## 1. UI-I18N — انتقال کامل متن UI به Android resources
 **وضعیت: In Progress — Navigation، Wellness و Life ادغام شده‌اند؛ سایر صفحه‌ها باز هستند.**
@@ -130,18 +130,18 @@ Next action: M3–M4 trade-editor profile wiring — select only active confirme
 - **پذیرش CI:** parser/repository/Room/Undo tests. **پذیرش فیزیکی:** owner-only، گزارش نتیجه و نسخه سیستم ثبت شود.
 
 ## 9. M3-M4 — metadata و چندحسابی محلی
-**وضعیت: In Progress — domain profile/sizing، Room v15، backup codec v12، repository validation و bilingual profile-management UI روی Fast Gate سبز هستند؛ trade-editor selection/sizing preview و multi-account reporting باقی‌اند.**
+**وضعیت: In Progress — domain profile/sizing، Room v15، backup codec v12، repository validation، bilingual profile-management UI و trade-editor profile selection/sizing preview روی Fast Gate سبز هستند؛ multi-account reporting باقی است.**
 
 - [x] account/instrument metadata فقط user-entered و nullable؛ provenance و زمان تأیید ثبت شده؛ هیچ broker API/credential.
 - [x] validator و offline position sizer با تست JVM: فقط پروفایل confirmed و کامل، ارز کاملاً یکسان، قیمت هم‌تراز tick و حجم floored بر پایه minimum/step تأییدشده.
-- [ ] UI باید تا تکمیل balance/equity، tick/contract size، tick value، lot step/min/max و currency معتبر، position sizing را disabled نگه دارد؛ هیچ مقدار پیش‌فرضی حدس زده نشود.
+- [x] UI باید تا تکمیل balance/equity، tick/contract size، tick value، lot step/min/max و currency معتبر، advisory sizing را unavailable نگه دارد؛ پس از تکمیل نیز فقط preview نشان دهد و حجم معامله را خودکار پر یا تغییر ندهد.
 - [x] محاسبه فقط با metadata کامل و synthetic fixtures؛ تست‌های rounding بر پایه minimum/step، currency mismatch و invalid/incomplete contract metadata.
 - [ ] چندحسابی/currency isolation در repository، reporting و backup؛ بدون cross-currency conversion.
 - [x] Room slice: migration افزایشی 14→15، دو جدول profile، nullable trade references/indices، DAOها و data-preservation fixture برای v14؛ Fast Gate و اعتبارسنجی زنجیرهٔ snapshotهای 1..15 سبز شده‌اند؛ snapshot v15 فقط توسط KSP recorder تولید شده است.
 - [x] Backup slice: codec v12 پروفایل‌های account/instrument و trade references را serialize/restore می‌کند؛ decode نسخه‌های قبلی v1..v11 حفظ شده و restore/data-preservation، wrong-password، corrupt/truncated و future-version tests روی Fast Gate دقیق موفق شده‌اند.
 - [x] Repository slice: domain↔Room mapping، persistence/provenance، archive semantics، و کنترل existence/confirmation/active state هنگام ایجاد trade link؛ تطبیق دقیق symbol و currency و منع cross-currency conversion. `RoomTradingProfilesRepositoryTest` و trade repository regressionها روی Fast Gate سبز هستند.
 - [x] Profile-management UI: فرم دوزبانهٔ account/instrument برای ایجاد/ویرایش/بایگانی، ذخیرهٔ مقادیر نامشخص به‌صورت null و draft، تأیید صریح فقط پس از عبور از validatorهای Domain؛ Compose tests برای draft، داده ناقص و confirmation موفق در Fast Gate سبز هستند.
-- [ ] Trade-editor profile wiring and sizing preview: حفظ referenceهای موجود؛ انتخاب جدید فقط از profileهای active/confirmed؛ تطبیق دقیق symbol و currency؛ fail-closed تا تکمیل هر دو profile و اعتبار entry/stop؛ عدم پرکردن خودکار volume و عدم استنتاج مقدار.
+- [x] Trade-editor profile wiring and sizing preview: حفظ referenceهای موجود از جمله archive؛ انتخاب جدید فقط از profileهای active/confirmed؛ تطبیق دقیق symbol و currency؛ fail-closed تا تکمیل هر دو profile و اعتبار entry/stop؛ preview advisory بدون پرکردن یا تغییر volume. پنج Compose regression مستقیماً Dialog را با `setContent` اجرا می‌کنند و مسیرهای تطبیق/عدم تطبیق و archive preservation را پوشش می‌دهند؛ Fast Gate سبز است.
 - [ ] Multi-account reporting: تفکیک profile-linked accounts از legacy aliases و گزارش مستقل هر account/currency؛ هیچ تبدیل یا تجمیع بین‌ارزی انجام نشود.
 
 ## 10. N1-N3 — تحلیل توصیفی و مرور هفتگی آفلاین

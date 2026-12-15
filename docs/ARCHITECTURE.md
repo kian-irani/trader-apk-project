@@ -24,7 +24,7 @@
 3. **Data:** Room entities/DAO/database، Repository implementation، DataStore، backup codec و restore orchestration.
 4. **Platform:** NotificationListenerService، Alarm/Reminder، Boot/timezone receiver، Health Connect، SAF و permission adapters.
 
-UI مستقیماً DAO را فراخوانی نمی‌کند. منطق Domain به Compose یا Android lifecycle وابسته نمی‌شود. Repositoryها مرز دسترسی به داده‌اند. در Trading، `TraderAppContainer` مخزن `TradingProfilesRepository` را فراهم می‌کند؛ `AppNavigation` جریان‌های account/instrument را به `AppNavigationState` می‌رساند و `TradingProfilesSection` فقط از callbackهای Repository استفاده می‌کند.
+UI مستقیماً DAO را فراخوانی نمی‌کند. منطق Domain به Compose یا Android lifecycle وابسته نمی‌شود. Repositoryها مرز دسترسی به داده‌اند. در Trading، `TraderAppContainer` مخزن `TradingProfilesRepository` را فراهم می‌کند؛ `AppNavigation` جریان‌های account/instrument را همراه archived records به `AppNavigationState` می‌رساند تا tradeهای قدیمی reference خود را حفظ کنند؛ `TradingProfilesSection` فقط profileهای غیرآرشیوی را مدیریت می‌کند و `TradeEditorDialog` برای لینک جدید فقط profile فعال/تأییدشده را می‌پذیرد، symbol/currency را دقیق می‌سنجد و preview را از `OfflinePositionSizer` می‌گیرد بدون تغییر volume دستی.
 
 ## ماژول‌های محصول
 

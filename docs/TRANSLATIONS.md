@@ -9,7 +9,7 @@ Persian is the primary product language. English is supported in repository docu
 - Avoid concatenating translated fragments; use complete localized sentences.
 - Keep content descriptions meaningful for screen readers.
 - Verify navigation order and icon direction in RTL.
-- Trading profile management has paired Persian/English resources for account and instrument fields, draft/confirmed states, loading/empty/error and archive confirmation. Financial inputs use LTR presentation; both resource files currently contain 653 unique keys with exact key parity, checked by the Fast Gate.
+- Trading profile management and trade-editor profile selection have paired Persian/English resources for account/instrument options, unavailable historical links, strict symbol/currency mismatch and advisory sizing states. Financial inputs use LTR presentation; both resource files currently contain 671 unique keys with exact key parity, checked by the Fast Gate.
 
 ## Repository docs
 - English README: `README.md`
