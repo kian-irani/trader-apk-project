@@ -70,7 +70,7 @@ object TradeAnalytics {
                 trade.profitLoss != null && (!key.hasAccountIdentity || key.profitCurrencyCode == null)
             val isolateUnknownAccountRisk =
                 !key.hasAccountIdentity && TradeRiskCalculator.calculate(trade).realizedR != null
-            Triple(key, trade.id.takeIf { isolateUnknownMoney || isolateUnknownAccountRisk })
+            key to trade.id.takeIf { isolateUnknownMoney || isolateUnknownAccountRisk }
         }
             .map { (_, rows) ->
                 TradeAnalyticsGroup(
