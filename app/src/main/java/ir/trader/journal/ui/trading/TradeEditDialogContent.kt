@@ -196,8 +196,8 @@ internal fun TradeClosedEditDialogContent(
             ) {
                 Text(
                     stringResource(
-                        if (state.saved) R.string.done
-                        else if (state.isSaving) R.string.saving
+                        if (state.saved) R.string.trade_edit_done
+                        else if (state.isSaving) R.string.trade_edit_saving
                         else R.string.trade_closed_edit_save,
                     ),
                 )
@@ -379,8 +379,8 @@ internal fun TradeManualMarkDialogContent(
             ) {
                 Text(
                     stringResource(
-                        if (state.saved) R.string.done
-                        else if (state.isSaving) R.string.saving
+                        if (state.saved) R.string.trade_edit_done
+                        else if (state.isSaving) R.string.trade_edit_saving
                         else R.string.trade_manual_mark_save,
                     ),
                 )

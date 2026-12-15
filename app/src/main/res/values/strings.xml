@@ -751,4 +751,8 @@
     <string name="trade_manual_mark_time">Manual price recorded: %1$s</string>
     <string name="trade_closed_edit_pnl_warning">Entry, exit or volume changed but the recorded P/L did not. Confirm it is still correct.</string>
 
+
+    <string name="trade_edit_done">Done</string>
+    <string name="trade_edit_saving">Saving…</string>
+
 </resources>
