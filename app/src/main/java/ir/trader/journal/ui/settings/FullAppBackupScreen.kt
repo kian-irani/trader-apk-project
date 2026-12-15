@@ -27,6 +27,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
@@ -97,13 +99,13 @@ fun FullAppBackupScreen(
                 try {
                     withContext(Dispatchers.IO) {
                         val output = context.contentResolver.openOutputStream(uri, "wt")
-                            ?: throw IOException("امکان نوشتن فایل پشتیبان وجود ندارد.")
+                            ?: throw IOException(context.getString(R.string.backup_error_file_write))
                         output.use { it.write(writePayload) }
                     }
-                    status = "فایل پشتیبان رمزگذاری‌شده ذخیره شد."
+                    status = context.getString(R.string.backup_export_success)
                     failure = null
                 } catch (error: Exception) {
-                    failure = error.message ?: "ذخیره فایل پشتیبان ناموفق بود."
+                    failure = error.message ?: context.getString(R.string.backup_export_failed)
                 } finally {
                     writePayload.fill(0)
                     busy = false
@@ -121,19 +123,19 @@ fun FullAppBackupScreen(
                 try {
                     val text = withContext(Dispatchers.IO) {
                         val input = context.contentResolver.openInputStream(uri)
-                            ?: throw IOException("فایل انتخاب‌شده قابل خواندن نیست.")
-                        input.use { it.readUtf8Limited(MAX_BACKUP_FILE_BYTES) }
+                            ?: throw IOException(context.getString(R.string.backup_error_file_read))
+                        input.use { it.readUtf8Limited(MAX_BACKUP_FILE_BYTES, context.getString(R.string.backup_file_too_large)) }
                     }
-                    require(text.startsWith(BACKUP_HEADER)) { "فایل انتخاب‌شده پشتیبان معتبر این برنامه نیست." }
+                    require(text.startsWith(BACKUP_HEADER)) { context.getString(R.string.backup_invalid_file) }
                     encryptedBackup = text
                     preview = null
                     restorePassphrase = ""
-                    status = "فایل انتخاب شد؛ گذرواژه را وارد و فایل را بررسی کنید."
+                    status = context.getString(R.string.backup_file_selected_status)
                     failure = null
                 } catch (error: Exception) {
                     encryptedBackup = null
                     preview = null
-                    failure = error.message ?: "خواندن فایل پشتیبان ناموفق بود."
+                    failure = error.message ?: context.getString(R.string.backup_file_read_failed)
                 } finally {
                     busy = false
                 }
@@ -146,8 +148,8 @@ fun FullAppBackupScreen(
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.sectionGap),
     ) {
         TraderSectionHeader(
-            title = "پشتیبان‌گیری و بازیابی",
-            subtitle = "از اطلاعات زندگی و معاملات در یک فایل محلی و رمزگذاری‌شده نسخه پشتیبان بگیرید. محل ذخیره را خودتان با انتخاب‌گر Android مشخص می‌کنید.",
+            title = stringResource(R.string.backup_screen_title),
+            subtitle = stringResource(R.string.backup_screen_subtitle),
             modifier = Modifier.testTag("backup_screen_header"),
         )
 
@@ -156,13 +158,13 @@ fun FullAppBackupScreen(
                 Modifier.fillMaxWidth().padding(TraderSpacing.lg),
                 verticalArrangement = Arrangement.spacedBy(TraderSpacing.formGap),
             ) {
-                Text("ساخت نسخه پشتیبان", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.backup_create_section), style = MaterialTheme.typography.titleMedium)
                 OutlinedTextField(
                     value = exportPassphrase,
                     onValueChange = { exportPassphrase = it; failure = null },
                     modifier = Modifier.fillMaxWidth().testTag("backup_export_passphrase"),
-                    label = { Text("گذرواژه پشتیبان") },
-                    supportingText = { Text("۱۲ تا ۱۲۸ نویسه؛ این گذرواژه در برنامه ذخیره نمی‌شود.") },
+                    label = { Text(stringResource(R.string.backup_passphrase_label)) },
+                    supportingText = { Text(stringResource(R.string.backup_passphrase_support)) },
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     singleLine = true,
@@ -171,7 +173,7 @@ fun FullAppBackupScreen(
                     value = confirmExportPassphrase,
                     onValueChange = { confirmExportPassphrase = it; failure = null },
                     modifier = Modifier.fillMaxWidth().testTag("backup_export_passphrase_confirm"),
-                    label = { Text("تکرار گذرواژه") },
+                    label = { Text(stringResource(R.string.backup_confirm_passphrase_label)) },
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     singleLine = true,
@@ -179,9 +181,9 @@ fun FullAppBackupScreen(
                 Button(
                     onClick = {
                         if (exportPassphrase.length !in 12..128) {
-                            failure = "گذرواژه باید بین ۱۲ تا ۱۲۸ نویسه باشد."
+                            failure = context.getString(R.string.backup_weak_passphrase)
                         } else if (exportPassphrase != confirmExportPassphrase) {
-                            failure = "تکرار گذرواژه با گذرواژه اصلی یکسان نیست."
+                            failure = context.getString(R.string.backup_passphrase_mismatch)
                         } else {
                             scope.launch {
                                 busy = true
@@ -200,7 +202,7 @@ fun FullAppBackupScreen(
                                 } catch (error: Exception) {
                                     pendingExport?.fill(0)
                                     pendingExport = null
-                                    failure = error.message ?: "ساخت نسخه پشتیبان ناموفق بود."
+                                    failure = error.message ?: context.getString(R.string.backup_create_failed)
                                 } finally {
                                     busy = false
                                 }
@@ -209,7 +211,7 @@ fun FullAppBackupScreen(
                     },
                     enabled = !busy,
                     modifier = Modifier.fillMaxWidth().testTag("backup_create_button"),
-                ) { Text("ساخت و ذخیره فایل") }
+                ) { Text(stringResource(R.string.backup_create_button)) }
             }
         }
 
@@ -218,19 +220,19 @@ fun FullAppBackupScreen(
                 Modifier.fillMaxWidth().padding(TraderSpacing.lg),
                 verticalArrangement = Arrangement.spacedBy(TraderSpacing.formGap),
             ) {
-                Text("بازیابی از فایل", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.backup_restore_section), style = MaterialTheme.typography.titleMedium)
                 Button(
                     onClick = { openDocument.launch(arrayOf("application/octet-stream", "text/plain", "*/*")) },
                     enabled = !busy,
                     modifier = Modifier.fillMaxWidth().testTag("backup_select_file"),
-                ) { Text("انتخاب فایل پشتیبان") }
+                ) { Text(stringResource(R.string.backup_select_file_button)) }
                 encryptedBackup?.let { selectedBackup ->
-                    Text("فایل رمزگذاری‌شده انتخاب شده است.", color = MaterialTheme.colorScheme.primary)
+                    Text(stringResource(R.string.backup_file_selected_message), color = MaterialTheme.colorScheme.primary)
                     OutlinedTextField(
                         value = restorePassphrase,
                         onValueChange = { restorePassphrase = it; preview = null; failure = null },
                         modifier = Modifier.fillMaxWidth().testTag("backup_restore_passphrase"),
-                        label = { Text("گذرواژه فایل") },
+                        label = { Text(stringResource(R.string.backup_restore_passphrase_label)) },
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         singleLine = true,
@@ -248,11 +250,11 @@ fun FullAppBackupScreen(
                                     } finally {
                                         secret.fill('\u0000')
                                     }
-                                    status = "اعتبار فایل بررسی شد. پیش از جایگزینی، محتوا را مرور کنید."
+                                    status = context.getString(R.string.backup_preview_success)
                                     failure = null
                                 } catch (error: Exception) {
                                     preview = null
-                                    failure = error.message ?: "بررسی فایل ناموفق بود."
+                                    failure = error.message ?: context.getString(R.string.backup_preview_failed)
                                 } finally {
                                     busy = false
                                 }
@@ -260,20 +262,20 @@ fun FullAppBackupScreen(
                         },
                         enabled = !busy && restorePassphrase.length in 12..128,
                         modifier = Modifier.fillMaxWidth().testTag("backup_preview_button"),
-                    ) { Text("بررسی و پیش‌نمایش") }
+                    ) { Text(stringResource(R.string.backup_preview_button)) }
                 }
                 preview?.let { data ->
-                    Text("پیش‌نمایش نسخه ${data.schemaVersion}", style = MaterialTheme.typography.titleSmall)
-                    Text("زمان خروجی: ${data.exportedAtEpochMillis}")
+                    Text(stringResource(R.string.backup_preview_version, data.schemaVersion.toString()), style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.backup_exported_at, data.exportedAtEpochMillis.toString()))
                     data.roomTableCounts.forEach { (table, count) ->
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(table, style = MaterialTheme.typography.bodySmall)
                             Text(count.toString(), style = MaterialTheme.typography.bodySmall)
                         }
                     }
-                    Text("یادآورها: ${data.reminderCount}  •  تاریخچه یادآورها: ${data.reminderLogCount}")
+                    Text(stringResource(R.string.backup_reminder_counts, data.reminderCount, data.reminderLogCount))
                     Text(
-                        "بازیابی، داده‌های فعلی برنامه را با محتوای فایل جایگزین می‌کند. این کار قابل بازگشت از داخل برنامه نیست.",
+                        stringResource(R.string.backup_restore_warning),
                         color = MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodySmall,
                     )
@@ -281,7 +283,7 @@ fun FullAppBackupScreen(
                         onClick = { showRestoreConfirmation = true },
                         enabled = !busy,
                         modifier = Modifier.fillMaxWidth(),
-                    ) { Text("جایگزینی اطلاعات و بازیابی") }
+                    ) { Text(stringResource(R.string.backup_restore_button)) }
                 }
             }
         }
@@ -292,13 +294,13 @@ fun FullAppBackupScreen(
                 horizontalArrangement = Arrangement.spacedBy(TraderSpacing.formGap),
             ) {
                 CircularProgressIndicator()
-                Text("در حال پردازش…")
+                Text(stringResource(R.string.backup_busy))
             }
         }
         status?.let { TraderStatusChip(label = it, tone = TraderStatusTone.POSITIVE, modifier = Modifier.testTag("backup_success_state")) }
         failure?.let { TraderStatusChip(label = it, tone = TraderStatusTone.NEGATIVE, modifier = Modifier.testTag("backup_error_state")) }
         Text(
-            "اگر گذرواژه را فراموش کنید، فایل قابل بازیابی نیست. فایل پشتیبان و گذرواژه را جداگانه و در محل امن نگهداری کنید.",
+            stringResource(R.string.backup_security_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -307,8 +309,8 @@ fun FullAppBackupScreen(
     if (showRestoreConfirmation) {
         AlertDialog(
             onDismissRequest = { showRestoreConfirmation = false },
-            title = { Text("تأیید جایگزینی اطلاعات") },
-            text = { Text("تمام اطلاعات فعلی با داده‌های فایل انتخاب‌شده جایگزین می‌شوند. ادامه می‌دهید؟") },
+            title = { Text(stringResource(R.string.backup_restore_confirmation_title)) },
+            text = { Text(stringResource(R.string.backup_restore_confirmation_message)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -323,28 +325,28 @@ fun FullAppBackupScreen(
                                 } finally {
                                     secret.fill('\u0000')
                                 }
-                                status = "بازیابی اطلاعات با موفقیت انجام شد."
+                                status = context.getString(R.string.backup_restore_success)
                                 failure = null
                                 preview = null
                                 encryptedBackup = null
                                 restorePassphrase = ""
                             } catch (error: Exception) {
-                                failure = error.message ?: "بازیابی نسخه پشتیبان ناموفق بود."
+                                failure = error.message ?: context.getString(R.string.backup_restore_failed)
                             } finally {
                                 busy = false
                             }
                         }
                     },
-                ) { Text("بله، جایگزین کن") }
+                ) { Text(stringResource(R.string.backup_confirm_restore_button)) }
             },
             dismissButton = {
-                TextButton(onClick = { showRestoreConfirmation = false }) { Text("انصراف") }
+                TextButton(onClick = { showRestoreConfirmation = false }) { Text(stringResource(R.string.backup_cancel)) }
             },
         )
     }
 }
 
-private fun InputStream.readUtf8Limited(maxBytes: Int): String {
+private fun InputStream.readUtf8Limited(maxBytes: Int, tooLargeMessage: String): String {
     val output = ByteArrayOutputStream()
     val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
     var total = 0
@@ -352,7 +354,7 @@ private fun InputStream.readUtf8Limited(maxBytes: Int): String {
         val read = read(buffer)
         if (read < 0) break
         total += read
-        require(total <= maxBytes) { "حجم فایل پشتیبان بیش از حد مجاز است." }
+        require(total <= maxBytes) { tooLargeMessage }
         output.write(buffer, 0, read)
     }
     return output.toString(StandardCharsets.UTF_8.name())

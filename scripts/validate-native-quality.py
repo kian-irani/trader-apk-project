@@ -164,6 +164,7 @@ def main() -> None:
             "trading/TradeSetupAndMt5Sections.kt",
             "personal/PersonalScreens.kt",
             "reports/LifeAndFinanceReportsScreen.kt",
+            "settings/FullAppBackupScreen.kt",
         ],
         [sys.executable, str(ROOT / "scripts/test_ui_localization.py")],
     ]

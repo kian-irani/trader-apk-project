@@ -854,4 +854,45 @@
     <string name="report_duration_minutes">%1$d دقیقه</string>
     <string name="report_duration_hours_minutes">%1$d ساعت و %2$d دقیقه</string>
 
+
+    <!-- Full-app backup and restore -->
+    <string name="backup_error_file_write">امکان نوشتن فایل پشتیبان وجود ندارد.</string>
+    <string name="backup_export_success">فایل پشتیبان رمزگذاری‌شده ذخیره شد.</string>
+    <string name="backup_export_failed">ذخیره فایل پشتیبان ناموفق بود.</string>
+    <string name="backup_error_file_read">فایل انتخاب‌شده قابل خواندن نیست.</string>
+    <string name="backup_invalid_file">فایل انتخاب‌شده پشتیبان معتبر این برنامه نیست.</string>
+    <string name="backup_file_selected_status">فایل انتخاب شد؛ گذرواژه را وارد و فایل را بررسی کنید.</string>
+    <string name="backup_file_read_failed">خواندن فایل پشتیبان ناموفق بود.</string>
+    <string name="backup_screen_title">پشتیبان‌گیری و بازیابی</string>
+    <string name="backup_screen_subtitle">از اطلاعات زندگی و معاملات در یک فایل محلی و رمزگذاری‌شده نسخه پشتیبان بگیرید. محل ذخیره را خودتان با انتخاب‌گر Android مشخص می‌کنید.</string>
+    <string name="backup_create_section">ساخت نسخه پشتیبان</string>
+    <string name="backup_passphrase_label">گذرواژه پشتیبان</string>
+    <string name="backup_passphrase_support">۱۲ تا ۱۲۸ نویسه؛ این گذرواژه در برنامه ذخیره نمی‌شود.</string>
+    <string name="backup_confirm_passphrase_label">تکرار گذرواژه</string>
+    <string name="backup_weak_passphrase">گذرواژه باید بین ۱۲ تا ۱۲۸ نویسه باشد.</string>
+    <string name="backup_passphrase_mismatch">تکرار گذرواژه با گذرواژه اصلی یکسان نیست.</string>
+    <string name="backup_create_failed">ساخت نسخه پشتیبان ناموفق بود.</string>
+    <string name="backup_create_button">ساخت و ذخیره فایل</string>
+    <string name="backup_restore_section">بازیابی از فایل</string>
+    <string name="backup_select_file_button">انتخاب فایل پشتیبان</string>
+    <string name="backup_file_selected_message">فایل رمزگذاری‌شده انتخاب شده است.</string>
+    <string name="backup_restore_passphrase_label">گذرواژه فایل</string>
+    <string name="backup_preview_success">اعتبار فایل بررسی شد. پیش از جایگزینی، محتوا را مرور کنید.</string>
+    <string name="backup_preview_failed">بررسی فایل ناموفق بود.</string>
+    <string name="backup_preview_button">بررسی و پیش‌نمایش</string>
+    <string name="backup_preview_version">پیش‌نمایش نسخه %1$s</string>
+    <string name="backup_exported_at">زمان خروجی: %1$s</string>
+    <string name="backup_reminder_counts">یادآورها: %1$d • تاریخچه یادآورها: %2$d</string>
+    <string name="backup_restore_warning">بازیابی، داده‌های فعلی برنامه را با محتوای فایل جایگزین می‌کند. این کار قابل بازگشت از داخل برنامه نیست.</string>
+    <string name="backup_restore_button">جایگزینی اطلاعات و بازیابی</string>
+    <string name="backup_busy">در حال پردازش…</string>
+    <string name="backup_security_note">اگر گذرواژه را فراموش کنید، فایل قابل بازیابی نیست. فایل پشتیبان و گذرواژه را جداگانه و در محل امن نگهداری کنید.</string>
+    <string name="backup_restore_confirmation_title">تأیید جایگزینی اطلاعات</string>
+    <string name="backup_restore_confirmation_message">تمام اطلاعات فعلی با داده‌های فایل انتخاب‌شده جایگزین می‌شوند. ادامه می‌دهید؟</string>
+    <string name="backup_restore_success">بازیابی اطلاعات با موفقیت انجام شد.</string>
+    <string name="backup_restore_failed">بازیابی نسخه پشتیبان ناموفق بود.</string>
+    <string name="backup_confirm_restore_button">بله، جایگزین کن</string>
+    <string name="backup_cancel">انصراف</string>
+    <string name="backup_file_too_large">حجم فایل پشتیبان بیش از حد مجاز است.</string>
+
 </resources>

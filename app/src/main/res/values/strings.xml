@@ -854,4 +854,45 @@
     <string name="report_duration_minutes">%1$d min</string>
     <string name="report_duration_hours_minutes">%1$d hr %2$d min</string>
 
+
+    <!-- Full-app backup and restore -->
+    <string name="backup_error_file_write">Cannot open a file to write the backup.</string>
+    <string name="backup_export_success">Encrypted backup saved.</string>
+    <string name="backup_export_failed">Could not save the backup file.</string>
+    <string name="backup_error_file_read">The selected file cannot be read.</string>
+    <string name="backup_invalid_file">The selected file is not a valid backup for this app.</string>
+    <string name="backup_file_selected_status">File selected. Enter the passphrase to inspect it.</string>
+    <string name="backup_file_read_failed">Could not read the backup file.</string>
+    <string name="backup_screen_title">Backup and restore</string>
+    <string name="backup_screen_subtitle">Back up your life and trading data to one encrypted local file. Choose the save location with the Android file picker.</string>
+    <string name="backup_create_section">Create a backup</string>
+    <string name="backup_passphrase_label">Backup passphrase</string>
+    <string name="backup_passphrase_support">12 to 128 characters. The passphrase is not stored in the app.</string>
+    <string name="backup_confirm_passphrase_label">Confirm passphrase</string>
+    <string name="backup_weak_passphrase">Passphrase must contain 12 to 128 characters.</string>
+    <string name="backup_passphrase_mismatch">The passphrases do not match.</string>
+    <string name="backup_create_failed">Could not create the backup.</string>
+    <string name="backup_create_button">Create and save file</string>
+    <string name="backup_restore_section">Restore from a file</string>
+    <string name="backup_select_file_button">Select backup file</string>
+    <string name="backup_file_selected_message">Encrypted backup file selected.</string>
+    <string name="backup_restore_passphrase_label">File passphrase</string>
+    <string name="backup_preview_success">File integrity checked. Review its contents before replacing data.</string>
+    <string name="backup_preview_failed">Could not inspect the backup file.</string>
+    <string name="backup_preview_button">Inspect and preview</string>
+    <string name="backup_preview_version">Backup schema version %1$s</string>
+    <string name="backup_exported_at">Export timestamp: %1$s</string>
+    <string name="backup_reminder_counts">Reminders: %1$d • Reminder history: %2$d</string>
+    <string name="backup_restore_warning">Restoring replaces the app's current data with the selected file. This cannot be undone inside the app.</string>
+    <string name="backup_restore_button">Replace data and restore</string>
+    <string name="backup_busy">Processing…</string>
+    <string name="backup_security_note">If you forget the passphrase, the file cannot be restored. Keep the backup file and passphrase separately in a secure place.</string>
+    <string name="backup_restore_confirmation_title">Confirm data replacement</string>
+    <string name="backup_restore_confirmation_message">All current app data will be replaced by the selected file. Continue?</string>
+    <string name="backup_restore_success">Data restored successfully.</string>
+    <string name="backup_restore_failed">Could not restore the backup.</string>
+    <string name="backup_confirm_restore_button">Yes, replace data</string>
+    <string name="backup_cancel">Cancel</string>
+    <string name="backup_file_too_large">The backup file exceeds the maximum allowed size.</string>
+
 </resources>

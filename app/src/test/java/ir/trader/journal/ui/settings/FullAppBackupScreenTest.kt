@@ -2,6 +2,10 @@ package ir.trader.journal.ui.settings
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.runtime.CompositionLocalProvider
+import android.content.res.Configuration
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalConfiguration
+import java.util.Locale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
@@ -32,7 +36,7 @@ class FullAppBackupScreenTest {
 
     @Test
     fun usesSharedDesignSystemHeader() {
-        compose.setContent {
+        setPersianContent {
             FullAppBackupScreen(
                 onCreateBackup = { "unused" },
                 onPreviewBackup = { _, _ -> error("Preview must not be requested") },
@@ -47,7 +51,7 @@ class FullAppBackupScreenTest {
 
     @Test
     fun rejectsMismatchedExportPassphrasesBeforeStartingBackup() {
-        compose.setContent {
+        setPersianContent {
             FullAppBackupScreen(
                 onCreateBackup = { error("Backup must not start when passphrases differ") },
                 onPreviewBackup = { _, _ -> error("Preview must not be requested") },
@@ -64,7 +68,7 @@ class FullAppBackupScreenTest {
 
     @Test
     fun backupCreationFailureIsPresentedAsAnAccessibleErrorState() {
-        compose.setContent {
+        setPersianContent {
             FullAppBackupScreen(
                 onCreateBackup = { throw IllegalStateException("فضای ذخیره‌سازی در دسترس نیست.") },
                 onPreviewBackup = { _, _ -> error("Preview must not be requested") },
@@ -84,7 +88,7 @@ class FullAppBackupScreenTest {
     @Test
     fun backupCreationShowsBusyStateAndDisablesDuplicateSubmission() {
         val gate = CompletableDeferred<String>()
-        compose.setContent {
+        setPersianContent {
             FullAppBackupScreen(
                 onCreateBackup = { gate.await() },
                 onPreviewBackup = { _, _ -> error("Preview must not be requested") },
@@ -105,7 +109,7 @@ class FullAppBackupScreenTest {
     @Test
     fun backupActionsRemainReachableInRtlAtLargeFontScale() {
         var renderedDirection: LayoutDirection? = null
-        compose.setContent {
+        setPersianContent {
             val density = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(density.density, fontScale = 1.8f),
@@ -130,7 +134,7 @@ class FullAppBackupScreenTest {
 
     @Test
     fun rejectsWeakExportPassphraseBeforeStartingBackup() {
-        compose.setContent {
+        setPersianContent {
             FullAppBackupScreen(
                 onCreateBackup = { error("Backup must not start with a weak passphrase") },
                 onPreviewBackup = { _, _ -> error("Preview must not be requested") },
@@ -141,4 +145,41 @@ class FullAppBackupScreenTest {
         compose.onNodeWithText("ساخت و ذخیره فایل").performClick()
         compose.onNodeWithText("گذرواژه باید بین ۱۲ تا ۱۲۸ نویسه باشد.").fetchSemanticsNode()
     }
+
+    @Test
+    fun backupScreenUsesEnglishResourcesForLabelsAndValidation() {
+        compose.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("en-US"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                FullAppBackupScreen(
+                    onCreateBackup = { error("Backup must not start with a missing passphrase") },
+                    onPreviewBackup = { _, _ -> error("Preview must not be requested") },
+                    onRestoreBackup = { _, _ -> error("Restore must not be requested") },
+                )
+            }
+        }
+
+        compose.onNodeWithText("Backup and restore").assertIsDisplayed()
+        compose.onNodeWithText("Create a backup").assertIsDisplayed()
+        compose.onNodeWithText("Backup passphrase").assertIsDisplayed()
+        compose.onNodeWithText("Confirm passphrase").assertIsDisplayed()
+        compose.onNodeWithText("Restore from a file").assertIsDisplayed()
+        compose.onNodeWithText("Select backup file").assertIsDisplayed()
+        compose.onNodeWithText("Create and save file").performClick()
+        compose.onNodeWithText("Passphrase must contain 12 to 128 characters.").assertIsDisplayed()
+    }
+
+    private fun setPersianContent(content: @Composable () -> Unit) {
+        compose.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("fa-IR"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                content()
+            }
+        }
+    }
+
 }
