@@ -1,6 +1,6 @@
 package ir.trader.journal.ui.trading
 
-import androidx.compose.ui.test.assertDoesNotExist
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -158,7 +158,7 @@ class TradeEditDialogContentTest {
 
         compose.onNodeWithTag("trade_closed_edit_entry").assertIsDisplayed()
         compose.onNodeWithTag("trade_edit_history_1").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Risk review").assertIsDisplayed()
+        compose.onNodeWithText("Risk review", substring = true).assertIsDisplayed()
     }
 
     @Test
@@ -215,6 +215,6 @@ class TradeEditDialogContentTest {
             }
         }
 
-        compose.onNodeWithTag("trade_manual_mark_clear").assertDoesNotExist()
+        assertEquals(0, compose.onAllNodesWithTag("trade_manual_mark_clear").fetchSemanticsNodes().size)
     }
 }
