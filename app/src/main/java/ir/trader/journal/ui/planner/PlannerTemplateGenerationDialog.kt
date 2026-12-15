@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
 import androidx.compose.ui.platform.testTag
@@ -50,6 +51,7 @@ internal fun PlannerTemplateGenerationDialog(
     onDeleteTemplate: (suspend (String) -> Unit)?,
 ) {
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     var selectedTemplateId by remember(templates) { mutableStateOf(templates.firstOrNull()?.id.orEmpty()) }
     var dayCount by remember { mutableStateOf(7) }
     var preview by remember { mutableStateOf<PlannerGenerationPreview?>(null) }
@@ -66,13 +68,13 @@ internal fun PlannerTemplateGenerationDialog(
 
     AlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
-        title = { Text("قالب و تولید برنامه") },
+        title = { Text(stringResource(R.string.planner_template_dialog_title)) },
         text = {
             Column(
                 modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
             ) {
-                Text("قالب برنامه", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.planner_template_section_title), style = MaterialTheme.typography.titleSmall)
                 templates.forEach { template ->
                     FilterChip(
                         selected = selectedTemplateId == template.id,
@@ -81,7 +83,7 @@ internal fun PlannerTemplateGenerationDialog(
                             preview = null
                             error = null
                         },
-                        label = { Text("${template.name} · نسخه ${template.version}") },
+                        label = { Text(stringResource(R.string.planner_template_version_label, template.name, template.version)) },
                     )
                 }
                 if (selectedTemplate != null && !selectedTemplate.isBuiltIn && onSaveTemplate != null) {
@@ -93,27 +95,27 @@ internal fun PlannerTemplateGenerationDialog(
                                 showEditTemplate = true
                             },
                             modifier = Modifier.testTag("planner_edit_template"),
-                        ) { Text("ویرایش قالب") }
+                        ) { Text(stringResource(R.string.planner_template_edit_button)) }
                         if (onDeleteTemplate != null) {
                             TextButton(
                                 onClick = { showDeleteTemplate = true },
                                 modifier = Modifier.testTag("planner_delete_template"),
-                            ) { Text("حذف قالب") }
+                            ) { Text(stringResource(R.string.planner_template_delete_button)) }
                         }
                     }
                 }
-                Text("بازه تولید", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.planner_template_generation_range), style = MaterialTheme.typography.titleSmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                     listOf(7, 14, 28).forEach { days ->
                         FilterChip(
                             selected = dayCount == days,
                             onClick = { dayCount = days; preview = null },
-                            label = { Text("$days روز") },
+                            label = { Text(stringResource(R.string.planner_template_days, days)) },
                         )
                     }
                 }
                 Text(
-                    "از ${DateFormatter.formatDate(selectedDate, localeTag)}؛ امروز و روزهای گذشته تغییر نمی‌کنند.",
+                    stringResource(R.string.planner_template_date_note, DateFormatter.formatDate(selectedDate, localeTag)),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -124,10 +126,10 @@ internal fun PlannerTemplateGenerationDialog(
                             modifier = Modifier.fillMaxWidth().padding(TraderSpacing.md),
                             verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs),
                         ) {
-                            Text("پیش‌نمایش: ${result.templateName}", style = MaterialTheme.typography.titleSmall)
-                            Text("ایجاد: ${result.createCount}  •  جایگزینی امن: ${result.replaceCount}")
-                            Text("حذف فعالیت‌های تولیدی منسوخ: ${result.taskIdsToDelete.size}")
-                            Text("محافظت‌شده: ${result.protectedTaskIds.size}  •  تعارض زمان: ${result.conflicts.size}")
+                            Text(stringResource(R.string.planner_template_preview_title, result.templateName), style = MaterialTheme.typography.titleSmall)
+                            Text(stringResource(R.string.planner_template_preview_counts, result.createCount, result.replaceCount))
+                            Text(stringResource(R.string.planner_template_preview_delete_count, result.taskIdsToDelete.size))
+                            Text(stringResource(R.string.planner_template_preview_protected_conflicts, result.protectedTaskIds.size, result.conflicts.size))
                             Text(
                                 if (result.reminderImpactAvailable) {
                                     stringResource(
@@ -148,23 +150,23 @@ internal fun PlannerTemplateGenerationDialog(
                                     onValueChange = { updatedTitle ->
                                         titleEdits = titleEdits + (task.id to updatedTitle)
                                     },
-                                    label = { Text(task.scheduledDateEpochDay?.let { DateFormatter.formatDate(LocalDate.ofEpochDay(it), localeTag) } ?: "فعالیت") },
+                                    label = { Text(task.scheduledDateEpochDay?.let { DateFormatter.formatDate(LocalDate.ofEpochDay(it), localeTag) } ?: stringResource(R.string.planner_template_activity_fallback)) },
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth().testTag("planner_preview_title_${task.id}"),
                                 )
                             }
                             if (result.tasksToUpsert.size > 12) {
-                                Text("و ${result.tasksToUpsert.size - 12} فعالیت دیگر در پیش‌نمایش", style = MaterialTheme.typography.bodySmall)
+                                Text(stringResource(R.string.planner_template_more_activities, result.tasksToUpsert.size - 12), style = MaterialTheme.typography.bodySmall)
                             }
                             result.conflicts.take(4).forEach { conflict ->
                                 Text(
-                                    "تداخل «${conflict.proposed.title}» با «${conflict.existing.title}»",
+                                    stringResource(R.string.planner_template_conflict, conflict.proposed.title, conflict.existing.title),
                                     color = MaterialTheme.colorScheme.error,
                                     style = MaterialTheme.typography.bodySmall,
                                 )
                             }
                             if (result.conflicts.size > 4) {
-                                Text("و ${result.conflicts.size - 4} تعارض دیگر", style = MaterialTheme.typography.bodySmall)
+                                Text(stringResource(R.string.planner_template_more_conflicts, result.conflicts.size - 4), style = MaterialTheme.typography.bodySmall)
                             }
                         }
                     }
@@ -173,7 +175,7 @@ internal fun PlannerTemplateGenerationDialog(
                     TextButton(
                         onClick = { showSaveTemplate = true },
                         modifier = Modifier.testTag("planner_save_day_as_template"),
-                    ) { Text("ذخیره فعالیت‌های این روز به‌عنوان قالب") }
+                    ) { Text(stringResource(R.string.planner_template_save_day)) }
                 }
             }
         },
@@ -190,12 +192,12 @@ internal fun PlannerTemplateGenerationDialog(
                             scope.launch {
                                 runCatching { onPreview(id, selectedDate, dayCount) }
                                     .onSuccess { preview = it }
-                                    .onFailure { error = it.message ?: "پیش‌نمایش برنامه انجام نشد." }
+                                    .onFailure { error = it.message ?: context.getString(R.string.planner_template_preview_failed) }
                                 busy = false
                             }
                         },
                         modifier = Modifier.testTag("planner_preview_template"),
-                    ) { Text(if (busy) "در حال بررسی…" else "پیش‌نمایش") }
+                    ) { Text(stringResource(if (busy) R.string.planner_template_checking else R.string.planner_template_preview_button)) }
                 } else {
                     Button(
                         enabled = preview?.canApply == true && !busy && titleEdits.values.all { it.isNotBlank() },
@@ -211,12 +213,12 @@ internal fun PlannerTemplateGenerationDialog(
                             scope.launch {
                                 runCatching { onApply(ready.copy(tasksToUpsert = editedTasks)) }
                                     .onSuccess { onDismiss() }
-                                    .onFailure { error = it.message ?: "اعمال برنامه انجام نشد." }
+                                    .onFailure { error = it.message ?: context.getString(R.string.planner_template_apply_failed) }
                                 busy = false
                             }
                         },
                         modifier = Modifier.testTag("planner_apply_template"),
-                    ) { Text(if (busy) "در حال اعمال…" else "اعمال برنامه") }
+                    ) { Text(stringResource(if (busy) R.string.planner_template_applying else R.string.planner_template_apply_button)) }
                 }
             }
         },
@@ -224,7 +226,7 @@ internal fun PlannerTemplateGenerationDialog(
             TextButton(onClick = {
                 if (preview != null) preview = null else onDismiss()
             }, enabled = !busy) {
-                Text(if (preview != null) "بازگشت" else "انصراف")
+                Text(stringResource(if (preview != null) R.string.planner_template_back else R.string.planner_template_cancel))
             }
         },
     )
@@ -232,7 +234,7 @@ internal fun PlannerTemplateGenerationDialog(
     if (showEditTemplate && selectedTemplate != null && onSaveTemplate != null) {
         AlertDialog(
             onDismissRequest = { if (!busy) showEditTemplate = false },
-            title = { Text("ویرایش قالب شخصی") },
+            title = { Text(stringResource(R.string.planner_template_edit_title)) },
             text = {
                 Column(
                     modifier = Modifier.fillMaxWidth().heightIn(max = 520.dp).verticalScroll(rememberScrollState()),
@@ -241,7 +243,7 @@ internal fun PlannerTemplateGenerationDialog(
                     OutlinedTextField(
                         value = editTemplateName,
                         onValueChange = { editTemplateName = it },
-                        label = { Text("نام قالب") },
+                        label = { Text(stringResource(R.string.planner_template_name_label)) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth().testTag("planner_edit_template_name"),
                     )
@@ -253,7 +255,7 @@ internal fun PlannerTemplateGenerationDialog(
                                     it[index] = activity.copy(title = value)
                                 }
                             },
-                            label = { Text("فعالیت ${index + 1}") },
+                            label = { Text(stringResource(R.string.planner_template_activity_label, index + 1)) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth().testTag("planner_edit_template_activity_${activity.id}"),
                         )
@@ -273,23 +275,23 @@ internal fun PlannerTemplateGenerationDialog(
                         scope.launch {
                             runCatching { onSaveTemplate(updated) }
                                 .onSuccess { showEditTemplate = false; preview = null }
-                                .onFailure { error = it.message ?: "ویرایش قالب انجام نشد." }
+                                .onFailure { error = it.message ?: context.getString(R.string.planner_template_edit_failed) }
                             busy = false
                         }
                     },
                     modifier = Modifier.testTag("planner_save_template_edit"),
-                ) { Text("ذخیره تغییرات") }
+                ) { Text(stringResource(R.string.planner_template_save_changes)) }
             },
             dismissButton = {
-                TextButton(onClick = { showEditTemplate = false }, enabled = !busy) { Text("انصراف") }
+                TextButton(onClick = { showEditTemplate = false }, enabled = !busy) { Text(stringResource(R.string.planner_template_cancel)) }
             },
         )
     }
     if (showDeleteTemplate && selectedTemplate != null && onDeleteTemplate != null) {
         AlertDialog(
             onDismissRequest = { if (!busy) showDeleteTemplate = false },
-            title = { Text("حذف قالب شخصی؟") },
-            text = { Text("فقط قالب «${selectedTemplate.name}» حذف می‌شود؛ فعالیت‌های ایجادشده و ژورنال تغییر نمی‌کنند.") },
+            title = { Text(stringResource(R.string.planner_template_delete_title)) },
+            text = { Text(stringResource(R.string.planner_template_delete_warning, selectedTemplate.name)) },
             confirmButton = {
                 Button(
                     enabled = !busy,
@@ -303,15 +305,15 @@ internal fun PlannerTemplateGenerationDialog(
                                     selectedTemplateId = templates.firstOrNull { it.id != id }?.id.orEmpty()
                                     preview = null
                                 }
-                                .onFailure { error = it.message ?: "حذف قالب انجام نشد." }
+                                .onFailure { error = it.message ?: context.getString(R.string.planner_template_delete_failed) }
                             busy = false
                         }
                     },
                     modifier = Modifier.testTag("planner_confirm_delete_template"),
-                ) { Text("حذف") }
+                ) { Text(stringResource(R.string.planner_template_confirm_delete)) }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteTemplate = false }, enabled = !busy) { Text("انصراف") }
+                TextButton(onClick = { showDeleteTemplate = false }, enabled = !busy) { Text(stringResource(R.string.planner_template_cancel)) }
             },
         )
     }
@@ -319,12 +321,12 @@ internal fun PlannerTemplateGenerationDialog(
     if (showSaveTemplate && onSaveTemplate != null) {
         AlertDialog(
             onDismissRequest = { if (!busy) showSaveTemplate = false },
-            title = { Text("ذخیره قالب جدید") },
+            title = { Text(stringResource(R.string.planner_template_save_new_title)) },
             text = {
                 OutlinedTextField(
                     value = saveTemplateName,
                     onValueChange = { saveTemplateName = it },
-                    label = { Text("نام قالب") },
+                    label = { Text(stringResource(R.string.planner_template_name_label)) },
                     singleLine = true,
                     modifier = Modifier.testTag("planner_template_name"),
                 )
@@ -339,7 +341,7 @@ internal fun PlannerTemplateGenerationDialog(
                             PlannerTemplate(
                                 id = UUID.randomUUID().toString(),
                                 name = saveTemplateName.trim(),
-                                description = "ساخته‌شده از فعالیت‌های روز انتخاب‌شده",
+                                description = context.getString(R.string.planner_template_created_description),
                                 version = 1,
                                 activities = dayTasks.map { task ->
                                     PlannerTemplateActivity(
@@ -356,21 +358,21 @@ internal fun PlannerTemplateGenerationDialog(
                                 createdAtEpochMillis = now,
                             )
                         } catch (cause: IllegalArgumentException) {
-                            error = cause.message ?: "فعالیت‌های روز برای ساخت قالب معتبر نیستند."
+                            error = cause.message ?: context.getString(R.string.planner_template_invalid_day)
                             return@Button
                         }
                         busy = true
                         scope.launch {
                             runCatching { onSaveTemplate(template) }
                                 .onSuccess { showSaveTemplate = false; saveTemplateName = "" }
-                                .onFailure { error = it.message ?: "ذخیره قالب انجام نشد." }
+                                .onFailure { error = it.message ?: context.getString(R.string.planner_template_save_failed) }
                             busy = false
                         }
                     },
-                ) { Text("ذخیره") }
+                ) { Text(stringResource(R.string.planner_template_save_button)) }
             },
             dismissButton = {
-                TextButton(onClick = { showSaveTemplate = false }, enabled = !busy) { Text("انصراف") }
+                TextButton(onClick = { showSaveTemplate = false }, enabled = !busy) { Text(stringResource(R.string.planner_template_cancel)) }
             },
         )
     }

@@ -22,6 +22,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
+import ir.trader.journal.ui.util.DateFormatter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
@@ -39,11 +43,13 @@ import java.util.UUID
 internal fun TaskEditorDialog(
     task: PlannerTask?,
     selectedDate: LocalDate,
+    localeTag: String,
     onDismiss: () -> Unit,
     onSave: suspend (PlannerTask) -> Unit,
     onDelete: suspend (String) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     var saving by remember(task) { mutableStateOf(false) }
     var confirmDelete by remember(task) { mutableStateOf(false) }
     var operationError by remember(task) { mutableStateOf<String?>(null) }
@@ -58,7 +64,7 @@ internal fun TaskEditorDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (task == null) "فعالیت جدید" else "ویرایش فعالیت") },
+        title = { Text(stringResource(if (task == null) R.string.planner_editor_new_title else R.string.planner_editor_edit_title)) },
         text = {
             Column(
                 Modifier.fillMaxWidth().heightIn(max = 520.dp).verticalScroll(rememberScrollState()),
@@ -68,27 +74,27 @@ internal fun TaskEditorDialog(
                     value = title,
                     onValueChange = { title = it; error = null },
                     modifier = Modifier.fillMaxWidth().testTag("planner_title"),
-                    label = { Text("عنوان فعالیت") },
+                    label = { Text(stringResource(R.string.planner_editor_title_label)) },
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = description,
                     onValueChange = { description = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("توضیحات (اختیاری)") },
+                    label = { Text(stringResource(R.string.planner_editor_description_label)) },
                 )
                 OutlinedTextField(
                     value = category,
                     onValueChange = { category = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("دسته‌بندی") },
+                    label = { Text(stringResource(R.string.planner_editor_category_label)) },
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = startTime,
                     onValueChange = { startTime = it; error = null },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("ساعت شروع (مثلاً 09:30)") },
+                    label = { Text(stringResource(R.string.planner_editor_start_time_label)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
                     singleLine = true,
                 )
@@ -96,11 +102,11 @@ internal fun TaskEditorDialog(
                     value = duration,
                     onValueChange = { duration = it.filter(Char::isDigit).take(4); error = null },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("مدت به دقیقه (اختیاری)") },
+                    label = { Text(stringResource(R.string.planner_editor_duration_label)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
                 )
-                Text("اولویت", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.planner_editor_priority_label), style = MaterialTheme.typography.titleSmall)
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                     (1..5).forEach { value ->
                         FilterChip(
@@ -110,9 +116,9 @@ internal fun TaskEditorDialog(
                         )
                     }
                 }
-                Text("تکرار هفتگی (اختیاری)", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.planner_editor_repeat_label), style = MaterialTheme.typography.titleSmall)
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                    listOf("د" to 0, "س" to 1, "چ" to 2, "پ" to 3, "ج" to 4, "ش" to 5, "ی" to 6).forEach { (label, bit) ->
+                    listOf(stringResource(R.string.settings_day_monday) to 0, stringResource(R.string.settings_day_tuesday) to 1, stringResource(R.string.settings_day_wednesday) to 2, stringResource(R.string.settings_day_thursday) to 3, stringResource(R.string.settings_day_friday) to 4, stringResource(R.string.settings_day_saturday) to 5, stringResource(R.string.settings_day_sunday) to 6).forEach { (label, bit) ->
                         val selected = repeatMask and (1 shl bit) != 0
                         FilterChip(
                             selected = selected,
@@ -121,10 +127,10 @@ internal fun TaskEditorDialog(
                         )
                     }
                 }
-                Text("تاریخ شروع: ${selectedDate}", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.planner_editor_start_date, DateFormatter.formatDate(selectedDate, localeTag)), style = MaterialTheme.typography.bodySmall)
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 operationError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-                if (saving) Text("در حال ذخیره…", style = MaterialTheme.typography.bodySmall)
+                if (saving) Text(stringResource(R.string.planner_editor_saving), style = MaterialTheme.typography.bodySmall)
             }
         },
         confirmButton = {
@@ -137,16 +143,16 @@ internal fun TaskEditorDialog(
                             parsed.hour * 60 + parsed.minute
                         }
                     } catch (_: Exception) {
-                        error = "ساعت را با قالب 09:30 وارد کنید."
+                        error = context.getString(R.string.planner_editor_invalid_time)
                         return@Button
                     }
                     val parsedDuration = duration.toIntOrNull()
                     if (title.isBlank()) {
-                        error = "عنوان فعالیت الزامی است."
+                        error = context.getString(R.string.planner_editor_title_required)
                     } else if (duration.isNotBlank() && (parsedDuration == null || parsedDuration !in 1..1440)) {
-                        error = "مدت باید بین ۱ تا ۱۴۴۰ دقیقه باشد."
+                        error = context.getString(R.string.planner_editor_duration_range, 1, 1440)
                     } else if (category.isBlank()) {
-                        error = "دسته‌بندی الزامی است."
+                        error = context.getString(R.string.planner_editor_category_required)
                     } else {
                         val now = System.currentTimeMillis()
                         val created = task?.createdAtEpochMillis ?: now
@@ -166,7 +172,7 @@ internal fun TaskEditorDialog(
                                 updatedAtEpochMillis = maxOf(now, created),
                             )
                         }.getOrElse {
-                            error = "اطلاعات فعالیت معتبر نیست."
+                            error = context.getString(R.string.planner_editor_invalid_data)
                             return@Button
                         }
                         scope.launch {
@@ -178,14 +184,14 @@ internal fun TaskEditorDialog(
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
                             } catch (_: Exception) {
-                                operationError = "ذخیره فعالیت انجام نشد. اطلاعات را بررسی و دوباره تلاش کنید."
+                                operationError = context.getString(R.string.planner_editor_save_failed)
                                 saving = false
                             }
                         }
                     }
                 },
                 modifier = Modifier.testTag("planner_save_task"),
-            ) { Text("ذخیره") }
+            ) { Text(stringResource(R.string.planner_editor_save)) }
         },
         dismissButton = {
             Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
@@ -194,9 +200,9 @@ internal fun TaskEditorDialog(
                         onClick = { confirmDelete = true },
                         enabled = !saving,
                         modifier = Modifier.testTag("planner_delete_task"),
-                    ) { Text("حذف") }
+                    ) { Text(stringResource(R.string.planner_editor_delete)) }
                 }
-                TextButton(onClick = onDismiss) { Text("انصراف") }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.planner_editor_cancel)) }
             }
         },
     )
@@ -204,8 +210,8 @@ internal fun TaskEditorDialog(
     if (confirmDelete && task != null) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("حذف فعالیت؟") },
-            text = { Text("با حذف این فعالیت، وضعیت‌های روزانه ثبت‌شده آن نیز پاک می‌شوند. این کار قابل بازگشت نیست.") },
+            title = { Text(stringResource(R.string.planner_editor_delete_title)) },
+            text = { Text(stringResource(R.string.planner_editor_delete_warning)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -218,17 +224,17 @@ internal fun TaskEditorDialog(
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
                             } catch (_: Exception) {
-                                operationError = "حذف فعالیت انجام نشد. دوباره تلاش کنید."
+                                operationError = context.getString(R.string.planner_editor_delete_failed)
                                 saving = false
                                 confirmDelete = false
                             }
                         }
                     },
                     modifier = Modifier.testTag("planner_confirm_delete"),
-                ) { Text("حذف نهایی") }
+                ) { Text(stringResource(R.string.planner_editor_confirm_delete)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmDelete = false }) { Text("انصراف") }
+                TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.planner_editor_cancel)) }
             },
         )
     }

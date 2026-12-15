@@ -573,4 +573,91 @@ class PlannerScreensTest {
         }
     }
 
+
+    @Test
+    fun plannerEditorAndTemplateGenerationUseEnglishResources() {
+        setEnglishContent {
+            TraderJournalTheme {
+                PlannerScreen(
+                    tasks = emptyList(),
+                    statuses = emptyList(),
+                    selectedDate = date,
+                    localeTag = "en-US",
+                    onDateChange = {},
+                    onSaveTask = {},
+                    onDeleteTask = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("planner_add_task").performScrollTo().performClick()
+        composeRule.onNodeWithText("New activity").assertIsDisplayed()
+        composeRule.onNodeWithText("Activity title").assertIsDisplayed()
+        composeRule.onNodeWithText("Description (optional)").assertIsDisplayed()
+        composeRule.onNodeWithText("Category").assertIsDisplayed()
+        composeRule.onNodeWithText("Start time (for example, 09:30)").assertIsDisplayed()
+        composeRule.onNodeWithText("Duration in minutes (optional)").assertIsDisplayed()
+        composeRule.onNodeWithText("Repeat weekly (optional)").assertIsDisplayed()
+        composeRule.onNodeWithText("Start date:", substring = true).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("planner_save_task").performClick()
+        composeRule.onNodeWithText("Activity title is required.").performScrollTo().assertIsDisplayed()
+
+        val template = PlannerTemplate(
+            id = "builtin:english",
+            name = "Weekly",
+            description = "A sample weekly template",
+            version = 1,
+            isBuiltIn = true,
+            activities = listOf(PlannerTemplateActivity(id = "review", title = "Review market")),
+            createdAtEpochMillis = 1L,
+        )
+        val preview = PlannerGenerationPreview(
+            templateId = template.id,
+            templateName = template.name,
+            startDate = date,
+            endDate = date.plusDays(6),
+            tasksToUpsert = listOf(sampleTask("generated").copy(title = "Review market")),
+            taskIdsToDelete = emptyList(),
+            replacedTaskIds = emptyList(),
+            protectedTaskIds = emptyList(),
+            conflicts = emptyList(),
+        )
+        setEnglishContent {
+            TraderJournalTheme {
+                PlannerScreen(
+                    tasks = emptyList(),
+                    statuses = emptyList(),
+                    selectedDate = date,
+                    localeTag = "en-US",
+                    onDateChange = {},
+                    onSaveTask = {},
+                    onDeleteTask = {},
+                    templates = listOf(template),
+                    onPreviewGeneration = { _, _, _ -> preview },
+                    onApplyGeneration = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("planner_open_templates").performScrollTo().performClick()
+        composeRule.onNodeWithText("Plan templates and generation").assertIsDisplayed()
+        composeRule.onNodeWithText("Plan template").assertIsDisplayed()
+        composeRule.onNodeWithText("Generation range").assertIsDisplayed()
+        composeRule.onNodeWithText("7 days").assertIsDisplayed()
+        composeRule.onNodeWithTag("planner_preview_template").performScrollTo().performClick()
+        composeRule.onNodeWithText("Preview: Weekly").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Create: 1 • Safe replacements: 0").performScrollTo().assertIsDisplayed()
+    }
+
+    private fun setEnglishContent(content: @Composable () -> Unit) {
+        composeRule.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("en-US"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                content()
+            }
+        }
+    }
+
 }

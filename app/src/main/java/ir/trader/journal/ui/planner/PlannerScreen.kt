@@ -139,6 +139,7 @@ fun PlannerScreen(
         TaskEditorDialog(
             task = editingTask,
             selectedDate = selectedDate,
+            localeTag = localeTag,
             onDismiss = { showEditor = false },
             onSave = { task -> onSaveTask(task); showEditor = false },
             onDelete = { id -> onDeleteTask(id); showEditor = false },

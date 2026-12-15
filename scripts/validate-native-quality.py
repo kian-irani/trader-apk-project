@@ -179,6 +179,8 @@ def main() -> None:
             "planner/ChecklistScreens.kt",
             "planner/PlannerScreen.kt",
             "planner/PlannerTextFormatters.kt",
+            "planner/TaskEditorDialog.kt",
+            "planner/PlannerTemplateGenerationDialog.kt",
         ],
         [sys.executable, str(ROOT / "scripts/test_ui_localization.py")],
     ]
