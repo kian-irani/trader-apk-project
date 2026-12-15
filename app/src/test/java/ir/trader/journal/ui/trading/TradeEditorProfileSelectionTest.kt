@@ -1,6 +1,16 @@
 package ir.trader.journal.ui.trading
 
 import androidx.compose.ui.test.assertIsDisplayed
+import android.content.res.Configuration
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.test.onNodeWithText
+import java.util.Locale
+import android.content.res.Configuration
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.test.onNodeWithText
+import java.util.Locale
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -119,6 +129,53 @@ class TradeEditorProfileSelectionTest {
         compose.onNodeWithTag("trade_sizing_profiles_required").performScrollTo().assertIsDisplayed()
     }
 
+
+    @Test
+    fun tradeDeleteConfirmationUsesEnglishResources() {
+        val trade = TradeRecord(
+            id = "delete-trade",
+            symbol = "XAUUSD",
+            direction = TradeDirection.BUY,
+            entryPrice = 2_000.0,
+            openedAtEpochMillis = 1L,
+        )
+        compose.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("en-US"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                TraderJournalTheme {
+                    TradeManagementDialogHost(
+                        editingNotification = null,
+                        tradeEditorVisible = false,
+                        editingTrade = null,
+                        defaultSymbol = "XAUUSD",
+                        setups = emptyList(),
+                        setupEditorVisible = false,
+                        editingSetup = null,
+                        archiveSetupTarget = null,
+                        deleteTarget = trade,
+                        onDismissEditingNotification = {},
+                        onSaveEditingNotification = { _, _ -> },
+                        onDismissTradeEditor = {},
+                        onSaveTrade = {},
+                        onDismissSetupEditor = {},
+                        onSaveSetup = { _ -> },
+                        onDismissArchive = {},
+                        onConfirmArchive = { _ -> },
+                        onDismissDelete = {},
+                        onConfirmDelete = {},
+                    )
+                }
+            }
+        }
+
+        compose.onNodeWithText("Delete trade?").assertIsDisplayed()
+        compose.onNodeWithText("This record will be removed from the local journal.").assertIsDisplayed()
+        compose.onNodeWithText("Delete").assertIsDisplayed()
+        compose.onNodeWithText("Cancel").assertIsDisplayed()
+    }
+
     @Test
     fun archivedHistoricalLinksRemainAttachedWhenEditingExistingTrade() {
         val archivedAccount = account.copy(
@@ -156,4 +213,40 @@ class TradeEditorProfileSelectionTest {
             assertEquals(archivedInstrument.id, saved?.instrumentProfileId)
         }
     }
+
+    @Test
+    fun tradeEditorUsesEnglishResourcesForFieldsChecklistAndValidation() {
+        compose.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("en-US"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                TraderJournalTheme {
+                    TradeEditorDialog(
+                        initial = null,
+                        defaultSymbol = "XAUUSD",
+                        setups = emptyList(),
+                        onDismiss = {},
+                        onSave = {},
+                    )
+                }
+            }
+        }
+
+        compose.onNodeWithText("New trade").assertIsDisplayed()
+        compose.onNodeWithText("Symbol").assertIsDisplayed()
+        compose.onNodeWithText("Buy").assertIsDisplayed()
+        compose.onNodeWithText("Sell").assertIsDisplayed()
+        compose.onNodeWithText("Entry price").assertIsDisplayed()
+        compose.onNodeWithText("Stop loss (optional)").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Take profit (optional)").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Exit price; leave blank for an open trade").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Volume (optional)").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Profit/loss currency (ISO 4217 code)").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Pre-entry checklist").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Trade notes and rationale").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("trade_save").performScrollTo().performClick()
+        compose.onNodeWithText("The entry price is not valid.").performScrollTo().assertIsDisplayed()
+    }
+
 }

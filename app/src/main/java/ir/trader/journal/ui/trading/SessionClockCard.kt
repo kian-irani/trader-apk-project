@@ -110,7 +110,7 @@ private fun SessionRow(status: SessionStatus) {
         Modifier.fillMaxWidth()
             .testTag(SessionClockTags.row(status.session.id))
             .semantics(mergeDescendants = true) {
-                contentDescription = listOfNotNull(name, time, stateLabel, next).joinToString("، ")
+                contentDescription = listOfNotNull(name, time, stateLabel, next).joinToString(stringResource(R.string.trading_accessibility_separator))
             },
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,

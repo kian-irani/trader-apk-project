@@ -1126,4 +1126,43 @@
     <string name="mt5_unknown_account">مشخص‌نشده</string>
     <string name="mt5_confirm_exit">تأیید خروج</string>
 
+
+    <!-- Trading trade editor -->
+    <string name="trade_editor_new_title">ثبت معامله</string>
+    <string name="trade_editor_edit_title">ویرایش معامله</string>
+    <string name="trade_editor_entry_price">قیمت ورود</string>
+    <string name="trade_editor_stop_loss_optional">حد ضرر (اختیاری)</string>
+    <string name="trade_editor_take_profit_optional">حد سود (اختیاری)</string>
+    <string name="trade_editor_exit_price_empty_open">قیمت خروج؛ خالی = باز</string>
+    <string name="trade_editor_volume_optional">حجم (اختیاری)</string>
+    <string name="trade_editor_profit_loss_optional">سود/زیان پولی (اختیاری)</string>
+    <string name="trade_editor_account_alias_optional">نام حساب (اختیاری)</string>
+    <string name="trade_editor_currency_label">ارز سود/زیان (کد ISO 4217)</string>
+    <string name="trade_editor_currency_help">مثال: USD یا EUR؛ خالی یعنی ارز نامشخص</string>
+    <string name="trade_editor_profile_label">%1$s · %2$s</string>
+    <string name="trade_editor_pre_entry_checklist">چک‌لیست پیش از ورود</string>
+    <string name="trade_editor_checklist_session_time">زمان مجاز سشن</string>
+    <string name="trade_editor_checklist_key_level">سطح کلیدی</string>
+    <string name="trade_editor_checklist_market_structure">ساختار بازار</string>
+    <string name="trade_editor_checklist_entry_trigger">تریگر ورود</string>
+    <string name="trade_editor_checklist_stop_loss">حد ضرر مشخص</string>
+    <string name="trade_editor_checklist_risk_reward_target">هدف/نسبت سود به ریسک</string>
+    <string name="trade_editor_notes_label">یادداشت و دلیل معامله</string>
+    <string name="trade_editor_invalid_symbol">نماد معتبر نیست.</string>
+    <string name="trade_editor_invalid_entry_price">قیمت ورود معتبر نیست.</string>
+    <string name="trade_editor_invalid_stop_loss">حد ضرر معتبر نیست.</string>
+    <string name="trade_editor_invalid_take_profit">حد سود معتبر نیست.</string>
+    <string name="trade_editor_invalid_exit_price">قیمت خروج معتبر نیست.</string>
+    <string name="trade_editor_invalid_volume">حجم معتبر نیست.</string>
+    <string name="trade_editor_exit_required_for_pnl">برای ثبت سود/زیان، قیمت خروج را هم وارد کنید.</string>
+    <string name="trade_editor_account_alias_too_long">نام حساب بیش از حد طولانی است.</string>
+    <string name="trade_editor_invalid_currency">کد ارز معتبر ISO 4217 وارد کنید.</string>
+    <string name="trade_editor_save_button">ذخیره</string>
+
+
+    <!-- Trade management and session accessibility -->
+    <string name="trade_management_delete_title">حذف معامله؟</string>
+    <string name="trade_management_delete_message">این رکورد از ژورنال محلی حذف می‌شود.</string>
+    <string name="trading_accessibility_separator">، </string>
+
 </resources>

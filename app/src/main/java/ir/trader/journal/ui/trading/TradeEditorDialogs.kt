@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import ir.trader.journal.R
@@ -77,6 +78,7 @@ internal fun TradeEditorDialog(
     val selectedSetup = setups.firstOrNull { it.id == selectedSetupId }
     val selectableSetups = setups.filter { !it.isArchived || it.id == initial?.setupId }
     var error by remember { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
     val buyStopLossError = stringResource(R.string.trade_validation_buy_stop_loss)
     val buyTakeProfitError = stringResource(R.string.trade_validation_buy_take_profit)
     val sellStopLossError = stringResource(R.string.trade_validation_sell_stop_loss)
@@ -92,33 +94,33 @@ internal fun TradeEditorDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (initial == null) "ثبت معامله" else "ویرایش معامله") },
+        title = { Text(stringResource(if (initial == null) R.string.trade_editor_new_title else R.string.trade_editor_edit_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
                 OutlinedTextField(symbol, { symbol = it.uppercase().filter { c -> c.isLetterOrDigit() || c in "._-" }.take(16) },
-                    label = { Text("نماد") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("trade_symbol"))
+                    label = { Text(stringResource(R.string.mt5_symbol_label)) }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("trade_symbol"))
                 Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    FilterChip(selected = direction == TradeDirection.BUY, onClick = { direction = TradeDirection.BUY }, label = { Text("خرید") }, modifier = Modifier.testTag("trade_direction_buy"))
-                    FilterChip(selected = direction == TradeDirection.SELL, onClick = { direction = TradeDirection.SELL }, label = { Text("فروش") }, modifier = Modifier.testTag("trade_direction_sell"))
+                    FilterChip(selected = direction == TradeDirection.BUY, onClick = { direction = TradeDirection.BUY }, label = { Text(stringResource(R.string.trade_direction_buy)) }, modifier = Modifier.testTag("trade_direction_buy"))
+                    FilterChip(selected = direction == TradeDirection.SELL, onClick = { direction = TradeDirection.SELL }, label = { Text(stringResource(R.string.trade_direction_sell)) }, modifier = Modifier.testTag("trade_direction_sell"))
                 }
-                OutlinedTextField(entry, { entry = it }, label = { Text("قیمت ورود") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth().testTag("trade_entry_price"))
-                OutlinedTextField(stop, { stop = it }, label = { Text("حد ضرر (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth().testTag("trade_stop_loss"))
-                OutlinedTextField(target, { target = it }, label = { Text("حد سود (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth().testTag("trade_take_profit"))
-                OutlinedTextField(exit, { exit = it }, label = { Text("قیمت خروج؛ خالی = باز") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(volume, { volume = it }, label = { Text("حجم (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(pnl, { pnl = it }, label = { Text("سود/زیان پولی (اختیاری)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth().testTag("trade_profit_loss"))
+                OutlinedTextField(entry, { entry = it }, label = { Text(stringResource(R.string.trade_editor_entry_price)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth().testTag("trade_entry_price"))
+                OutlinedTextField(stop, { stop = it }, label = { Text(stringResource(R.string.trade_editor_stop_loss_optional)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth().testTag("trade_stop_loss"))
+                OutlinedTextField(target, { target = it }, label = { Text(stringResource(R.string.trade_editor_take_profit_optional)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth().testTag("trade_take_profit"))
+                OutlinedTextField(exit, { exit = it }, label = { Text(stringResource(R.string.trade_editor_exit_price_empty_open)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(volume, { volume = it }, label = { Text(stringResource(R.string.trade_editor_volume_optional)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(pnl, { pnl = it }, label = { Text(stringResource(R.string.trade_editor_profit_loss_optional)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr), modifier = Modifier.fillMaxWidth().testTag("trade_profit_loss"))
                 OutlinedTextField(
                     accountAlias,
                     { accountAlias = it.take(64) },
-                    label = { Text("نام حساب (اختیاری)") },
+                    label = { Text(stringResource(R.string.trade_editor_account_alias_optional)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag("trade_account_alias"),
                 )
                 OutlinedTextField(
                     profitCurrencyCode,
                     { profitCurrencyCode = it.filter(Char::isLetter).take(3).uppercase(Locale.ROOT) },
-                    label = { Text("ارز سود/زیان (کد ISO 4217)") },
-                    supportingText = { Text("مثال: USD یا EUR؛ خالی یعنی ارز نامشخص") },
+                    label = { Text(stringResource(R.string.trade_editor_currency_label)) },
+                    supportingText = { Text(stringResource(R.string.trade_editor_currency_help)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
                     textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr),
@@ -137,7 +139,7 @@ internal fun TradeEditorDialog(
                         FilterChip(
                             selected = selectedAccountProfileId == profile.id,
                             onClick = { selectedAccountProfileId = profile.id },
-                            label = { Text("${profile.name} · ${profile.currencyCode}") },
+                            label = { Text(stringResource(R.string.trade_editor_profile_label, profile.name, profile.currencyCode)) },
                             modifier = Modifier.testTag("trade_profile_account_${profile.id}"),
                         )
                     }
@@ -372,14 +374,14 @@ internal fun TradeEditorDialog(
                         }
                     }
                 }
-                Text("چک‌لیست پیش از ورود", style = MaterialTheme.typography.titleSmall)
-                ChecklistRow("زمان مجاز سشن", checklist.sessionTime) { checklist = checklist.copy(sessionTime = it) }
-                ChecklistRow("سطح کلیدی", checklist.keyLevel) { checklist = checklist.copy(keyLevel = it) }
-                ChecklistRow("ساختار بازار", checklist.marketStructure) { checklist = checklist.copy(marketStructure = it) }
-                ChecklistRow("تریگر ورود", checklist.trigger) { checklist = checklist.copy(trigger = it) }
-                ChecklistRow("حد ضرر مشخص", checklist.stopLoss) { checklist = checklist.copy(stopLoss = it) }
-                ChecklistRow("هدف/نسبت سود به ریسک", checklist.takeProfit) { checklist = checklist.copy(takeProfit = it) }
-                OutlinedTextField(notes, { notes = it }, label = { Text("یادداشت و دلیل معامله") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
+                Text(stringResource(R.string.trade_editor_pre_entry_checklist), style = MaterialTheme.typography.titleSmall)
+                ChecklistRow(stringResource(R.string.trade_editor_checklist_session_time), checklist.sessionTime) { checklist = checklist.copy(sessionTime = it) }
+                ChecklistRow(stringResource(R.string.trade_editor_checklist_key_level), checklist.keyLevel) { checklist = checklist.copy(keyLevel = it) }
+                ChecklistRow(stringResource(R.string.trade_editor_checklist_market_structure), checklist.marketStructure) { checklist = checklist.copy(marketStructure = it) }
+                ChecklistRow(stringResource(R.string.trade_editor_checklist_entry_trigger), checklist.trigger) { checklist = checklist.copy(trigger = it) }
+                ChecklistRow(stringResource(R.string.trade_editor_checklist_stop_loss), checklist.stopLoss) { checklist = checklist.copy(stopLoss = it) }
+                ChecklistRow(stringResource(R.string.trade_editor_checklist_risk_reward_target), checklist.takeProfit) { checklist = checklist.copy(takeProfit = it) }
+                OutlinedTextField(notes, { notes = it }, label = { Text(stringResource(R.string.trade_editor_notes_label)) }, modifier = Modifier.fillMaxWidth(), minLines = 2)
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             }
         },
@@ -392,18 +394,18 @@ internal fun TradeEditorDialog(
                 val vol = volume.takeIf { it.isNotBlank() }?.toDoubleOrNull()
                 val result = pnl.takeIf { it.isNotBlank() }?.toDoubleOrNull()
                 try {
-                    require(symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) { "نماد معتبر نیست." }
-                    require(e != null && e.isFinite() && e > 0.0) { "قیمت ورود معتبر نیست." }
-                    require(stop.isBlank() || (sl != null && sl.isFinite() && sl > 0.0)) { "حد ضرر معتبر نیست." }
-                    require(target.isBlank() || (tp != null && tp.isFinite() && tp > 0.0)) { "حد سود معتبر نیست." }
-                    require(exit.isBlank() || (ex != null && ex.isFinite() && ex > 0.0)) { "قیمت خروج معتبر نیست." }
-                    require(volume.isBlank() || (vol != null && vol.isFinite() && vol > 0.0)) { "حجم معتبر نیست." }
-                    require(pnl.isBlank() || (result != null && result.isFinite() && ex != null)) { "برای ثبت سود/زیان، قیمت خروج را هم وارد کنید." }
+                    require(symbol.matches(Regex("[A-Z0-9._-]{1,16}"))) { context.getString(R.string.trade_editor_invalid_symbol) }
+                    require(e != null && e.isFinite() && e > 0.0) { context.getString(R.string.trade_editor_invalid_entry_price) }
+                    require(stop.isBlank() || (sl != null && sl.isFinite() && sl > 0.0)) { context.getString(R.string.trade_editor_invalid_stop_loss) }
+                    require(target.isBlank() || (tp != null && tp.isFinite() && tp > 0.0)) { context.getString(R.string.trade_editor_invalid_take_profit) }
+                    require(exit.isBlank() || (ex != null && ex.isFinite() && ex > 0.0)) { context.getString(R.string.trade_editor_invalid_exit_price) }
+                    require(volume.isBlank() || (vol != null && vol.isFinite() && vol > 0.0)) { context.getString(R.string.trade_editor_invalid_volume) }
+                    require(pnl.isBlank() || (result != null && result.isFinite() && ex != null)) { context.getString(R.string.trade_editor_exit_required_for_pnl) }
                     val normalizedAlias = accountAlias.trim().replace(Regex("\\s+"), " ").takeIf(String::isNotBlank)
                     val normalizedCurrency = profitCurrencyCode.trim().uppercase(Locale.ROOT).takeIf(String::isNotBlank)
-                    require(normalizedAlias == null || normalizedAlias.length <= 64) { "نام حساب بیش از حد طولانی است." }
+                    require(normalizedAlias == null || normalizedAlias.length <= 64) { context.getString(R.string.trade_editor_account_alias_too_long) }
                     require(normalizedCurrency == null || runCatching { Currency.getInstance(normalizedCurrency) }.isSuccess) {
-                        "کد ارز معتبر ISO 4217 وارد کنید."
+                        context.getString(R.string.trade_editor_invalid_currency)
                     }
                     if (selectedAccountProfileId != null && selectedAccountProfileId != initial?.accountProfileId) {
                         require(selectedAccountProfile != null && TradingProfileValidator.account(selectedAccountProfile) == null) {
@@ -458,9 +460,9 @@ internal fun TradeEditorDialog(
                         else -> failure.message ?: genericTradeValidationError
                     }
                 }
-            }, modifier = Modifier.testTag("trade_save")) { Text("ذخیره") }
+            }, modifier = Modifier.testTag("trade_save")) { Text(stringResource(R.string.trade_editor_save_button)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("انصراف") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 

@@ -84,12 +84,12 @@ internal fun TradeManagementDialogHost(
     deleteTarget?.let { trade ->
         AlertDialog(
             onDismissRequest = onDismissDelete,
-            title = { Text("حذف معامله؟") },
-            text = { Text("این رکورد از ژورنال محلی حذف می‌شود.") },
+            title = { Text(stringResource(R.string.trade_management_delete_title)) },
+            text = { Text(stringResource(R.string.trade_management_delete_message)) },
             confirmButton = {
-                TextButton(onClick = { onConfirmDelete(trade) }) { Text("حذف") }
+                TextButton(onClick = { onConfirmDelete(trade) }) { Text(stringResource(R.string.trade_delete_action)) }
             },
-            dismissButton = { TextButton(onClick = onDismissDelete) { Text("انصراف") } },
+            dismissButton = { TextButton(onClick = onDismissDelete) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }

@@ -1126,4 +1126,43 @@
     <string name="mt5_unknown_account">Unknown</string>
     <string name="mt5_confirm_exit">Confirm exit</string>
 
+
+    <!-- Trading trade editor -->
+    <string name="trade_editor_new_title">New trade</string>
+    <string name="trade_editor_edit_title">Edit trade</string>
+    <string name="trade_editor_entry_price">Entry price</string>
+    <string name="trade_editor_stop_loss_optional">Stop loss (optional)</string>
+    <string name="trade_editor_take_profit_optional">Take profit (optional)</string>
+    <string name="trade_editor_exit_price_empty_open">Exit price; leave blank for an open trade</string>
+    <string name="trade_editor_volume_optional">Volume (optional)</string>
+    <string name="trade_editor_profit_loss_optional">Profit/loss amount (optional)</string>
+    <string name="trade_editor_account_alias_optional">Account name (optional)</string>
+    <string name="trade_editor_currency_label">Profit/loss currency (ISO 4217 code)</string>
+    <string name="trade_editor_currency_help">For example, USD or EUR. Leave blank when the currency is unknown.</string>
+    <string name="trade_editor_profile_label">%1$s · %2$s</string>
+    <string name="trade_editor_pre_entry_checklist">Pre-entry checklist</string>
+    <string name="trade_editor_checklist_session_time">Valid session time</string>
+    <string name="trade_editor_checklist_key_level">Key level</string>
+    <string name="trade_editor_checklist_market_structure">Market structure</string>
+    <string name="trade_editor_checklist_entry_trigger">Entry trigger</string>
+    <string name="trade_editor_checklist_stop_loss">Defined stop loss</string>
+    <string name="trade_editor_checklist_risk_reward_target">Target / risk-to-reward ratio</string>
+    <string name="trade_editor_notes_label">Trade notes and rationale</string>
+    <string name="trade_editor_invalid_symbol">The symbol is not valid.</string>
+    <string name="trade_editor_invalid_entry_price">The entry price is not valid.</string>
+    <string name="trade_editor_invalid_stop_loss">The stop loss is not valid.</string>
+    <string name="trade_editor_invalid_take_profit">The take profit is not valid.</string>
+    <string name="trade_editor_invalid_exit_price">The exit price is not valid.</string>
+    <string name="trade_editor_invalid_volume">The volume is not valid.</string>
+    <string name="trade_editor_exit_required_for_pnl">Enter an exit price to record profit or loss.</string>
+    <string name="trade_editor_account_alias_too_long">The account name must not exceed 64 characters.</string>
+    <string name="trade_editor_invalid_currency">Enter a valid ISO 4217 currency code.</string>
+    <string name="trade_editor_save_button">Save trade</string>
+
+
+    <!-- Trade management and session accessibility -->
+    <string name="trade_management_delete_title">Delete trade?</string>
+    <string name="trade_management_delete_message">This record will be removed from the local journal.</string>
+    <string name="trading_accessibility_separator">, </string>
+
 </resources>
