@@ -58,7 +58,7 @@ The product is designed to help users manage the whole day—not just trading se
 | Wellness | Workout plans and sessions/sets, hydration records, optional nutrition logs and study/focus sessions |
 | Personal management | Personal tasks, events, calendar and finance records |
 | Backup & restore | Encrypted full-app Room/DataStore backup, SAF export/import, restore preview and crash-recovery rollback; physical-device QA remains open |
-| Trading — NATIVE-09/10 | Manual journal, account/instrument profile draft/confirmation management, trade-linked active profile selection and advisory sizing preview (manual volume is never filled), checklist/R metrics and opt-in MT5 inbox; only a unique full-volume DEAL close with exact account + source-backed ticket may auto-apply, with visible audit and guarded Undo; ambiguous/unsupported events stay in Review |
+| Trading — NATIVE-09/10 | Manual journal, account/instrument profile draft/confirmation management, profile-linked trade selection and advisory sizing preview (manual volume is never filled), profile-ID/currency-isolated multi-account reports, checklist/R metrics and opt-in MT5 inbox; only a unique full-volume DEAL close with exact account + source-backed ticket may auto-apply, with visible audit and guarded Undo; ambiguous/unsupported events stay in Review |
 
 The table describes Native functionality integrated in the repository—not a claim that every planned product feature is complete. For the precise inventory, see [FEATURES.md](docs/FEATURES.md).
 
@@ -95,7 +95,7 @@ Desktop layout concept: [desktop-preview.svg](docs/screenshots/desktop-preview.s
 | NATIVE-14 | Native parity and legacy retirement | Legacy source, asset mirror and all 10 regression suites are archived outside APK; physical-device smoke remains |
 | NATIVE-15 | Native Release Candidate and Preview | Blocked until all quality and device gates pass |
 | TRADE-EDIT | Closed-trade editing, append-only revisions and offline manual floating R | Slice A/B1 and B2 transactional repository/manual-mark persistence are integrated; Slice C Compose editor/history is blocked by unresolved Robolectric dialog-host assertions and is not merged |
-| M3-M4 | User-entered account/instrument metadata and offline position sizing | In progress; domain validator/sizer, Room v15, codec v12 compatibility, repository validation, bilingual profile-management UI and fail-closed trade-editor selectors/advisory sizing preview are exact-SHA CI-green; multi-account reporting remains open |
+| M3-M4 | User-entered account/instrument metadata and offline position sizing | Complete; domain validator/sizer, Room v15, codec v12, repository, bilingual profile-management UI, fail-closed trade-editor preview and profile-ID/currency-isolated multi-account reporting passed exact-SHA Fast Gate |
 
 **Important trading boundary:** an advisory volume preview is available only after user-created account and instrument profiles are complete and explicitly confirmed, symbol/currency values match exactly, and valid entry/stop prices are supplied. The preview never fills or changes manual trade volume. No broker balance, contract value, price, FX conversion or lot size is inferred. MT5 is read-only; the app must never request broker passwords or place, modify or close orders.
 
