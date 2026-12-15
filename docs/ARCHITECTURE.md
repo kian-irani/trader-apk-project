@@ -24,7 +24,7 @@
 3. **Data:** Room entities/DAO/database، Repository implementation، DataStore، backup codec و restore orchestration.
 4. **Platform:** NotificationListenerService، Alarm/Reminder، Boot/timezone receiver، Health Connect، SAF و permission adapters.
 
-UI مستقیماً DAO را فراخوانی نمی‌کند. منطق Domain به Compose یا Android lifecycle وابسته نمی‌شود. Repositoryها مرز دسترسی به داده‌اند.
+UI مستقیماً DAO را فراخوانی نمی‌کند. منطق Domain به Compose یا Android lifecycle وابسته نمی‌شود. Repositoryها مرز دسترسی به داده‌اند. در Trading، `TraderAppContainer` مخزن `TradingProfilesRepository` را فراهم می‌کند؛ `AppNavigation` جریان‌های account/instrument را به `AppNavigationState` می‌رساند و `TradingProfilesSection` فقط از callbackهای Repository استفاده می‌کند.
 
 ## ماژول‌های محصول
 
@@ -33,7 +33,7 @@ UI مستقیماً DAO را فراخوانی نمی‌کند. منطق Domain �
 - **Routine / Sleep / Habits:** روتین، وضعیت روزانه و واردسازی اختیاری خواب از Health Connect.
 - **Wellness / Focus:** ورزش، جلسات/ست‌ها، آب، تغذیه اختیاری و جلسات تمرکز.
 - **Personal / Finance:** وظایف، رویدادها، تقویم و ثبت امور مالی.
-- **Trading / Reports:** ژورنال دستی، چک‌لیست، R metrics، گزارش‌های زندگی/مالی/معاملاتی.
+- **Trading / Reports:** ژورنال دستی، چک‌لیست، R metrics، مدیریت محلی پروفایل account/instrument، گزارش‌های زندگی/مالی/معاملاتی.
 - **MT5 Inbox:** دریافت اعلان فقط‌خواندنی، parser محافظه‌کارانه، dedupe، صف Room و بازبینی/واردسازی تأییدشده.
 - **Backup / Restore:** Snapshot کامل داده، DataStore، رمزگذاری فایل، SAF، preview و recovery.
 
