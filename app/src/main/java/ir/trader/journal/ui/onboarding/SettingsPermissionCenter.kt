@@ -28,6 +28,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
 import ir.trader.journal.ui.theme.TraderSpacing
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
@@ -70,26 +72,26 @@ internal fun PermissionCenter() {
 
     Card {
         Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-            Text("مرکز دسترسی‌ها", style = MaterialTheme.typography.titleLarge)
-            Text("اعلان‌های برنامه", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_permission_center_title), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.settings_permission_notifications_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                if (notificationGranted) "دسترسی اعلان‌ها فعال است." else "برای یادآورها، اجازه اعلان لازم است. درخواست فقط با انتخاب شما انجام می‌شود.",
+                stringResource(if (notificationGranted) R.string.settings_permission_notifications_enabled else R.string.settings_permission_notifications_explain),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (!notificationGranted && Build.VERSION.SDK_INT >= 33) {
                 Button(onClick = { requestNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) }) {
-                    Text("درخواست اجازه اعلان")
+                    Text(stringResource(R.string.settings_permission_notifications_request))
                 }
                 TextButton(onClick = {
                     context.startActivity(
                         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
                     )
-                }) { Text("بازکردن تنظیمات اعلان برنامه") }
+                }) { Text(stringResource(R.string.settings_permission_notifications_open)) }
             }
             Spacer(Modifier.height(TraderSpacing.xs))
-            Text("آلارم دقیق یادآورها", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_permission_exact_alarm_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                if (exactAlarmGranted) "اجازه زمان‌بندی دقیق فعال است." else "برای یادآورهای دقیق، این دسترسی اختیاری است و فقط با انتخاب شما درخواست می‌شود.",
+                stringResource(if (exactAlarmGranted) R.string.settings_permission_exact_alarm_enabled else R.string.settings_permission_exact_alarm_explain),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (!exactAlarmGranted && Build.VERSION.SDK_INT >= 31) {
@@ -101,16 +103,16 @@ internal fun PermissionCenter() {
                         )
                     },
                     modifier = Modifier.testTag("permission_exact_alarm_request"),
-                ) { Text("تنظیم اجازه آلارم دقیق") }
+                ) { Text(stringResource(R.string.settings_permission_exact_alarm_request)) }
             }
             Spacer(Modifier.height(TraderSpacing.xs))
-            Text("دسترسی اعلان‌های MT5", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_permission_mt5_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                if (mt5ListenerGranted) "دسترسی اعلان‌های MT5 در Android فعال است." else "برای دریافت اعلان‌های MT5، رضایت را در تنظیمات برنامه فعال و ذخیره کنید؛ سپس از همان‌جا دسترسی Notification Listener را در Android اعطا کنید.",
+                stringResource(if (mt5ListenerGranted) R.string.settings_permission_mt5_enabled else R.string.settings_permission_mt5_explain),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall,
             )
-            Text("دسترسی آلارم دقیق فقط هنگام فعال‌شدن قابلیت یادآورها درخواست خواهد شد.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.settings_permission_exact_alarm_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

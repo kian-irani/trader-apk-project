@@ -10,14 +10,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import ir.trader.journal.R
 import androidx.compose.ui.unit.dp
 import ir.trader.journal.ui.theme.TraderSpacing
 
 @Composable
 internal fun OnboardingProgressHeader(step: Int, stepTitles: List<String>) {
-    Text("به دستیار زندگی و ترید خوش آمدید", style = MaterialTheme.typography.headlineMedium)
+    Text(stringResource(R.string.onboarding_progress_welcome), style = MaterialTheme.typography.headlineMedium)
     Text(
-        "مرحله ${'$'}{step + 1} از ${'$'}{stepTitles.size} · ${'$'}{stepTitles[step]}",
+        stringResource(R.string.onboarding_step_progress, step + 1, stepTitles.size, stepTitles[step]),
         style = MaterialTheme.typography.titleMedium,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.testTag("onboarding_step_title"),
@@ -31,7 +33,7 @@ internal fun OnboardingProgressHeader(step: Int, stepTitles: List<String>) {
         }
     }
     Text(
-        "اطلاعات روی همین دستگاه ذخیره می‌شود. هر مرحله را می‌توانید رد کنید و بعداً از تنظیمات تغییر دهید.",
+        stringResource(R.string.onboarding_local_data_note),
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

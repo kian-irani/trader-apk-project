@@ -47,15 +47,15 @@ internal fun moduleCategoryTitleResource(category: ModuleCategory): Int = when (
     ModuleCategory.INSIGHTS -> R.string.v2_module_category_insights
 }
 
-internal fun moduleSearchKeywords(id: String): Array<String> = when (id) {
-    "planner" -> arrayOf("برنامه", "چک‌لیست", "روزانه", "schedule", "checklist")
-    "sleep" -> arrayOf("خواب", "بیداری", "sleep", "health connect")
-    "habits" -> arrayOf("عادت", "habit", "streak")
-    "fitness" -> arrayOf("ورزش", "تمرین", "fitness", "workout")
-    "study" -> arrayOf("مطالعه", "تمرکز", "study", "focus")
-    "personal" -> arrayOf("رویداد", "درآمد", "هزینه", "مالی", "event", "expense")
-    "trading" -> arrayOf("ترید", "معامله", "بازار", "trade", "market")
-    "journal" -> arrayOf("ژورنال", "معاملات", "trade journal")
-    "reports" -> arrayOf("گزارش", "تحلیل", "report", "analytics")
-    else -> emptyArray()
+internal fun moduleSearchKeywordResource(id: String): Int = when (id) {
+    "planner" -> R.string.settings_search_module_planner
+    "sleep" -> R.string.settings_search_module_sleep
+    "habits" -> R.string.settings_search_module_habits
+    "fitness" -> R.string.settings_search_module_fitness
+    "study" -> R.string.settings_search_module_study
+    "personal" -> R.string.settings_search_module_personal
+    "trading" -> R.string.settings_search_module_trading
+    "journal" -> R.string.settings_search_module_journal
+    "reports" -> R.string.settings_search_module_reports
+    else -> 0
 }

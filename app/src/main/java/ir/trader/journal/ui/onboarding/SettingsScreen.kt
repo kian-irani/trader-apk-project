@@ -76,6 +76,33 @@ fun SettingsScreen(
     val tradingWindowsLabel = stringResource(R.string.planner_trading_windows_label)
     val tradingWindowsHelp = stringResource(R.string.planner_trading_windows_help)
     val tradingWindowsError = stringResource(R.string.planner_trading_windows_invalid)
+    val backupSearchKeywords = stringResource(R.string.settings_search_backup).split("|").toTypedArray()
+    val profileSearchKeywords = stringResource(R.string.settings_search_profile).split("|").toTypedArray()
+    val routineSearchKeywords = stringResource(R.string.settings_search_routine).split("|").toTypedArray()
+    val tradingWindowsSearchKeywords = stringResource(R.string.settings_search_trading_windows).split("|").toTypedArray()
+    val welcomeSearchKeywords = stringResource(R.string.settings_search_welcome).split("|").toTypedArray()
+    val timezoneSearchKeywords = stringResource(R.string.settings_search_timezone).split("|").toTypedArray()
+    val localeSearchKeywords = stringResource(R.string.settings_search_locale).split("|").toTypedArray()
+    val unitsSearchKeywords = stringResource(R.string.settings_search_units).split("|").toTypedArray()
+    val themeSearchKeywords = stringResource(R.string.settings_search_theme).split("|").toTypedArray()
+    val reducedMotionSearchKeywords = stringResource(R.string.settings_search_reduced_motion).split("|").toTypedArray()
+    val symbolSearchKeywords = stringResource(R.string.settings_search_symbol).split("|").toTypedArray()
+    val brokerOffsetSearchKeywords = stringResource(R.string.settings_search_broker_offset).split("|").toTypedArray()
+    val modulesSearchKeywords = stringResource(R.string.settings_search_modules).split("|").toTypedArray()
+    val notificationsSearchKeywords = stringResource(R.string.settings_search_notifications).split("|").toTypedArray()
+    val mt5SearchKeywords = stringResource(R.string.settings_search_mt5).split("|").toTypedArray()
+    val permissionsSearchKeywords = stringResource(R.string.settings_search_permissions).split("|").toTypedArray()
+    val moduleSearchAliases = mapOf(
+        "planner" to stringResource(moduleSearchKeywordResource("planner")).split("|"),
+        "sleep" to stringResource(moduleSearchKeywordResource("sleep")).split("|"),
+        "habits" to stringResource(moduleSearchKeywordResource("habits")).split("|"),
+        "fitness" to stringResource(moduleSearchKeywordResource("fitness")).split("|"),
+        "study" to stringResource(moduleSearchKeywordResource("study")).split("|"),
+        "personal" to stringResource(moduleSearchKeywordResource("personal")).split("|"),
+        "trading" to stringResource(moduleSearchKeywordResource("trading")).split("|"),
+        "journal" to stringResource(moduleSearchKeywordResource("journal")).split("|"),
+        "reports" to stringResource(moduleSearchKeywordResource("reports")).split("|"),
+    )
     val localizedModuleTitles = mapOf(
         "planner" to stringResource(R.string.v2_module_title_planner),
         "sleep" to stringResource(R.string.v2_module_title_sleep),
@@ -129,32 +156,32 @@ fun SettingsScreen(
     }
 
     fun groupMatches(vararg groups: String) = selectedGroup == "all" || selectedGroup in groups
-    val showBackup = groupMatches("backup") && settingsSearchMatches(searchQuery, "backup", "restore", "پشتیبان‌گیری", "بازیابی اطلاعات")
-    val showProfile = groupMatches("profile") && settingsSearchMatches(searchQuery, "profile", "name", "پروفایل", "نام نمایشی")
-    val showRoutine = groupMatches("daily") && settingsSearchMatches(searchQuery, "routine", "wake", "sleep", "training", "روتین", "خواب", "بیداری", "تمرین")
-    val showTradingWindows = groupMatches("trading") && settingsSearchMatches(searchQuery, "trading window", "market session", "پنجره معاملاتی", "سشن بازار")
-    val showWelcomeTour = groupMatches("general") && settingsSearchMatches(searchQuery, "welcome", "tour", "guide", "راهنما", "راهنمای شروع")
-    val showTimezone = groupMatches("general") && settingsSearchMatches(searchQuery, "timezone", "time zone", "منطقه زمانی", "زمان")
-    val showLocale = groupMatches("general") && settingsSearchMatches(searchQuery, "language", "locale", "زبان")
-    val showUnits = groupMatches("general") && settingsSearchMatches(searchQuery, "units", "measurement", "واحد اندازه‌گیری")
-    val showTheme = groupMatches("appearance") && settingsSearchMatches(searchQuery, "theme", "appearance", "پوسته", "تم")
-    val showReducedMotion = groupMatches("appearance") && settingsSearchMatches(searchQuery, "reduced motion", "animations", "کاهش حرکت", "حرکت کمتر", "انیمیشن")
-    val showSymbol = groupMatches("trading") && settingsSearchMatches(searchQuery, "symbol", "market", "نماد بازار")
-    val showBrokerOffset = groupMatches("trading") && settingsSearchMatches(searchQuery, "broker", "utc", "اختلاف ساعت", "بروکر")
-    val showAllModules = groupMatches("modules") && settingsSearchMatches(searchQuery, "modules", "module", "ماژول‌ها", "بخش‌های فعال")
+    val showBackup = groupMatches("backup") && settingsSearchMatches(searchQuery, *backupSearchKeywords)
+    val showProfile = groupMatches("profile") && settingsSearchMatches(searchQuery, *profileSearchKeywords)
+    val showRoutine = groupMatches("daily") && settingsSearchMatches(searchQuery, *routineSearchKeywords)
+    val showTradingWindows = groupMatches("trading") && settingsSearchMatches(searchQuery, *tradingWindowsSearchKeywords)
+    val showWelcomeTour = groupMatches("general") && settingsSearchMatches(searchQuery, *welcomeSearchKeywords)
+    val showTimezone = groupMatches("general") && settingsSearchMatches(searchQuery, *timezoneSearchKeywords)
+    val showLocale = groupMatches("general") && settingsSearchMatches(searchQuery, *localeSearchKeywords)
+    val showUnits = groupMatches("general") && settingsSearchMatches(searchQuery, *unitsSearchKeywords)
+    val showTheme = groupMatches("appearance") && settingsSearchMatches(searchQuery, *themeSearchKeywords)
+    val showReducedMotion = groupMatches("appearance") && settingsSearchMatches(searchQuery, *reducedMotionSearchKeywords)
+    val showSymbol = groupMatches("trading") && settingsSearchMatches(searchQuery, *symbolSearchKeywords)
+    val showBrokerOffset = groupMatches("trading") && settingsSearchMatches(searchQuery, *brokerOffsetSearchKeywords)
+    val showAllModules = groupMatches("modules") && settingsSearchMatches(searchQuery, *modulesSearchKeywords)
     val visibleModules = AppModuleRegistry.modules.filter { module ->
         searchQuery.isBlank() || showAllModules ||
             settingsSearchMatches(
                 searchQuery,
                 module.id,
                 localizedModuleTitles[module.id].orEmpty(),
-                *moduleSearchKeywords(module.id),
+                *moduleSearchAliases[module.id].orEmpty().toTypedArray(),
             )
     }
     val showModules = visibleModules.isNotEmpty()
-    val showNotifications = groupMatches("reminders") && settingsSearchMatches(searchQuery, "notifications", "اعلان‌های برنامه", "اعلان‌ها", "نوتیفیکیشن")
-    val showMt5Consent = groupMatches("mt5") && settingsSearchMatches(searchQuery, "mt5", "auto journal", "ژورنال خودکار", "رضایت اعلان", "ترید")
-    val showPermissionCenter = groupMatches("privacy", "reminders", "mt5") && settingsSearchMatches(searchQuery, "permissions", "permission", "access", "مجوز", "دسترسی", "آلارم", "اعلان")
+    val showNotifications = groupMatches("reminders") && settingsSearchMatches(searchQuery, *notificationsSearchKeywords)
+    val showMt5Consent = groupMatches("mt5") && settingsSearchMatches(searchQuery, *mt5SearchKeywords)
+    val showPermissionCenter = groupMatches("privacy", "reminders", "mt5") && settingsSearchMatches(searchQuery, *permissionsSearchKeywords)
     val hasSearchResults = showBackup || showProfile || showRoutine || showTradingWindows || showTimezone || showLocale || showUnits || showTheme || showReducedMotion ||
         showSymbol || showBrokerOffset || showModules || showNotifications || showMt5Consent || showPermissionCenter || showWelcomeTour ||
         selectedGroup in setOf("risk", "health")
@@ -164,8 +191,8 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(TraderSpacing.lg),
     ) {
         TraderSectionHeader(
-            title = "تنظیمات برنامه",
-            subtitle = "شخصی‌سازی تجربه، دسترسی‌ها و بخش‌های فعال برنامه",
+            title = stringResource(R.string.settings_screen_title),
+            subtitle = stringResource(R.string.settings_screen_subtitle),
         )
         SettingsSearchControls(
             selectedGroup = selectedGroup,
@@ -196,7 +223,7 @@ fun SettingsScreen(
                 value = displayName,
                 onValueChange = { displayName = it.take(60) },
                 modifier = Modifier.fillMaxWidth().testTag("settings_display_name"),
-                label = { Text("نام نمایشی (اختیاری)") },
+                label = { Text(stringResource(R.string.settings_display_name_label)) },
                 singleLine = true,
             )
         }
@@ -213,24 +240,24 @@ fun SettingsScreen(
         if (showRoutine) {
             Card(modifier = Modifier.fillMaxWidth().testTag("settings_routine_card")) {
                 Column(Modifier.padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
-                    Text("روتین روزانه", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.settings_routine_title), style = MaterialTheme.typography.titleMedium)
                     OutlinedTextField(
                         value = wakeTime,
                         onValueChange = { wakeTime = it.take(5); error = null },
                         modifier = Modifier.fillMaxWidth().testTag("settings_wake_time"),
-                        label = { Text("ساعت بیداری (HH:mm)") },
+                        label = { Text(stringResource(R.string.settings_wake_time_label)) },
                         singleLine = true,
                     )
                     OutlinedTextField(
                         value = sleepTime,
                         onValueChange = { sleepTime = it.take(5); error = null },
                         modifier = Modifier.fillMaxWidth().testTag("settings_sleep_time"),
-                        label = { Text("ساعت خواب (HH:mm)") },
+                        label = { Text(stringResource(R.string.settings_sleep_time_label)) },
                         singleLine = true,
                     )
-                    Text("روزهای تمرین", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.settings_training_days_title), style = MaterialTheme.typography.titleSmall)
                     Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
-                        listOf("ش" to 32, "ی" to 64, "د" to 1, "س" to 2, "چ" to 4, "پ" to 8, "ج" to 16).forEach { (label, bit) ->
+                        listOf(stringResource(R.string.settings_day_saturday) to 32, stringResource(R.string.settings_day_sunday) to 64, stringResource(R.string.settings_day_monday) to 1, stringResource(R.string.settings_day_tuesday) to 2, stringResource(R.string.settings_day_wednesday) to 4, stringResource(R.string.settings_day_thursday) to 8, stringResource(R.string.settings_day_friday) to 16).forEach { (label, bit) ->
                             androidx.compose.material3.FilterChip(
                                 selected = trainingDays and bit != 0,
                                 onClick = { trainingDays = trainingDays xor bit },
@@ -244,7 +271,7 @@ fun SettingsScreen(
         }
         if (showBackup) {
             OutlinedButton(onClick = onOpenBackup, modifier = Modifier.fillMaxWidth().testTag("settings_open_backup")) {
-                Text("پشتیبان‌گیری و بازیابی اطلاعات")
+                Text(stringResource(R.string.settings_backup_entry))
             }
         }
         if (showWelcomeTour) {
@@ -260,19 +287,19 @@ fun SettingsScreen(
                 timezone,
                 { timezone = it.trim(); error = null },
                 modifier = Modifier.fillMaxWidth().testTag("settings_timezone"),
-                label = { Text("منطقه زمانی") },
-                supportingText = { Text("مثلاً Asia/Tehran") },
+                label = { Text(stringResource(R.string.settings_timezone_label)) },
+                supportingText = { Text(stringResource(R.string.settings_timezone_help)) },
                 singleLine = true,
             )
         }
         if (showLocale) {
-            ChoiceRow("زبان", locale, listOf("fa-IR" to "فارسی", "en-US" to "English")) { locale = it }
+            ChoiceRow(stringResource(R.string.settings_language_label), locale, listOf("fa-IR" to stringResource(R.string.settings_language_fa), "en-US" to stringResource(R.string.settings_language_en))) { locale = it }
         }
         if (showUnits) {
-            ChoiceRow("واحد اندازه‌گیری", units, listOf("metric" to "متریک", "imperial" to "امپریال")) { units = it }
+            ChoiceRow(stringResource(R.string.settings_units_label), units, listOf("metric" to stringResource(R.string.settings_units_metric), "imperial" to stringResource(R.string.settings_units_imperial))) { units = it }
         }
         if (showTheme) {
-            ChoiceRow("پوسته", theme, listOf("system" to "سیستم", "light" to "روشن", "dark" to "تیره", "amoled" to stringResource(R.string.theme_amoled))) { theme = it }
+            ChoiceRow(stringResource(R.string.settings_theme_label), theme, listOf("system" to stringResource(R.string.settings_theme_system), "light" to stringResource(R.string.settings_theme_light), "dark" to stringResource(R.string.settings_theme_dark), "amoled" to stringResource(R.string.theme_amoled))) { theme = it }
         }
         if (showReducedMotion) {
             SettingSwitch(
@@ -291,7 +318,7 @@ fun SettingsScreen(
                 symbol,
                 { symbol = it.uppercase().filter { c -> c in 'A'..'Z' || c in '0'..'9' || c in "._-" }.take(16) },
                 modifier = Modifier.fillMaxWidth().testTag("settings_primary_symbol"),
-                label = { Text("نماد اصلی") },
+                label = { Text(stringResource(R.string.settings_primary_symbol_label)) },
                 singleLine = true,
             )
         }
@@ -300,7 +327,7 @@ fun SettingsScreen(
                 brokerOffset,
                 { brokerOffset = it.filterIndexed { index, c -> c.isDigit() || (index == 0 && c == '-') }.take(3); error = null },
                 modifier = Modifier.fillMaxWidth().testTag("settings_broker_offset"),
-                label = { Text("اختلاف ساعت سرور بروکر با UTC") },
+                label = { Text(stringResource(R.string.settings_broker_offset_label)) },
                 singleLine = true,
             )
         }
@@ -313,7 +340,7 @@ fun SettingsScreen(
             )
         }
         if (showNotifications) {
-            SettingSwitch("اعلان‌های برنامه", notifications) { notifications = it }
+            SettingSwitch(stringResource(R.string.settings_notifications_label), notifications) { notifications = it }
         }
         if (showMt5Consent) {
             SettingsMt5ConsentSection(
@@ -360,7 +387,7 @@ fun SettingsScreen(
         if (error != null) Text(error!!, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("settings_error"))
         if (searchQuery.isBlank()) {
             Text(
-                "فونت فارسی: Vazirmatn • فونت لاتین: Inter • مجوز هر دو: SIL Open Font License 1.1",
+                stringResource(R.string.settings_font_attribution),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall,
             )
@@ -369,12 +396,12 @@ fun SettingsScreen(
             onClick = {
                 val offset = brokerOffset.toIntOrNull()
                 when {
-                    runCatching { ZoneId.of(timezone) }.isFailure -> error = "منطقه زمانی معتبر نیست."
-                    !wakeTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")) -> error = "ساعت بیداری باید با قالب HH:mm وارد شود."
-                    !sleepTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")) -> error = "ساعت خواب باید با قالب HH:mm وارد شود."
+                    runCatching { ZoneId.of(timezone) }.isFailure -> error = context.getString(R.string.settings_timezone_invalid)
+                    !wakeTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")) -> error = context.getString(R.string.settings_wake_time_invalid)
+                    !sleepTime.matches(Regex("(?:[01]\\d|2[0-3]):[0-5]\\d")) -> error = context.getString(R.string.settings_sleep_time_invalid)
                     runCatching { parseTradingWindowsInput(tradingWindowsText) }.isFailure -> error = tradingWindowsError
-                    !symbol.matches(Regex("[A-Z0-9._-]{1,16}")) -> error = "نماد بازار معتبر نیست."
-                    offset == null || offset !in -12..14 -> error = "اختلاف ساعت بروکر باید بین ۱۲- تا ۱۴ باشد."
+                    !symbol.matches(Regex("[A-Z0-9._-]{1,16}")) -> error = context.getString(R.string.settings_symbol_invalid)
+                    offset == null || offset !in -12..14 -> error = context.getString(R.string.settings_broker_offset_invalid)
                     else -> onSave(
                         settings.copy(
                             displayName = displayName.trim(),
@@ -397,6 +424,6 @@ fun SettingsScreen(
                 }
             },
             modifier = Modifier.fillMaxWidth().testTag("settings_save"),
-        ) { Text("ذخیره تنظیمات") }
+        ) { Text(stringResource(R.string.settings_save_button)) }
     }
 }

@@ -3,6 +3,11 @@ package ir.trader.journal.ui.onboarding
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import android.content.res.Configuration
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalConfiguration
+import java.util.Locale
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
@@ -10,6 +15,7 @@ import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import ir.trader.journal.domain.model.AppSettings
 import ir.trader.journal.ui.theme.TraderJournalTheme
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -36,7 +42,7 @@ class SettingsSearchTest {
     fun settingsSearchFiltersOptionsWithoutChangingTheirSavedValues() {
         var saved: AppSettings? = null
         val initial = AppSettings(hasCompletedOnboarding = true)
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(settings = initial, onSave = { saved = it })
             }
@@ -56,7 +62,7 @@ class SettingsSearchTest {
 
     @Test
     fun searchingModuleNameFiltersTheRegistryBackedPicker() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true), onSave = {})
             }
@@ -73,7 +79,7 @@ class SettingsSearchTest {
 
     @Test
     fun unmatchedSearchShowsAnExplicitEmptyState() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true), onSave = {})
             }
@@ -83,4 +89,55 @@ class SettingsSearchTest {
         composeRule.onNodeWithTag("settings_search_empty_state").assertIsDisplayed()
         composeRule.onNodeWithText("نتیجه‌ای پیدا نشد").assertIsDisplayed()
     }
+
+    @Test
+    fun settingsAndPermissionSectionsUseEnglishResourcesAndKeepPersianModuleSearch() {
+        composeRule.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("en-US"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                TraderJournalTheme {
+                    SettingsScreen(
+                        settings = AppSettings(hasCompletedOnboarding = true),
+                        onSave = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("Settings").assertIsDisplayed()
+        composeRule.onNodeWithText("Search settings").assertIsDisplayed()
+        composeRule.onNodeWithText("Permission center").assertIsDisplayed()
+        composeRule.onNodeWithText("MT5 notification access").assertIsDisplayed()
+        composeRule.onNodeWithText("Consent to use MT5 notifications").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_search").performTextInput("برنامه")
+        composeRule.onNodeWithTag("settings_module_planner").performScrollTo().assertIsDisplayed()
+        composeRule.runOnIdle {
+            assertTrue(
+                composeRule.onAllNodesWithTag("settings_module_sleep").fetchSemanticsNodes().isEmpty(),
+            )
+        }
+    }
+
+    @Test
+    fun moduleSearchKeywordResourceMapsEverySupportedModule() {
+        val moduleIds = listOf("planner", "sleep", "habits", "fitness", "study", "personal", "trading", "journal", "reports")
+        val resourceIds = moduleIds.map(::moduleSearchKeywordResource)
+        assertTrue(resourceIds.all { it != 0 })
+        assertEquals(moduleIds.size, resourceIds.distinct().size)
+        assertEquals(0, moduleSearchKeywordResource("unknown"))
+    }
+
+    private fun setPersianContent(content: @Composable () -> Unit) {
+        composeRule.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("fa-IR"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                content()
+            }
+        }
+    }
+
 }

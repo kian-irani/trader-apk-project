@@ -16,6 +16,10 @@ import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.runtime.CompositionLocalProvider
+import android.content.res.Configuration
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalConfiguration
+import java.util.Locale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -45,7 +49,7 @@ class OnboardingSettingsScreenTest {
     fun welcomeTourAndTemplateSelectionPreviewApplyBeforeCompletingSetup() {
         var completed: AppSettings? = null
         var applied: ir.trader.journal.domain.model.PlannerGenerationPreview? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 OnboardingScreen(
                     initial = AppSettings(),
@@ -80,7 +84,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun settingsCanReopenTheWelcomeGuideWithoutResettingOnboarding() {
         var openedWelcomeGuide = false
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(
                     settings = AppSettings(hasCompletedOnboarding = true),
@@ -98,7 +102,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun reduceMotionPreferenceCanBeEnabledAndSavedFromAppearanceSettings() {
         var saved: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(
                     settings = AppSettings(hasCompletedOnboarding = true),
@@ -116,7 +120,7 @@ class OnboardingSettingsScreenTest {
 
     @Test
     fun settingsCanOpenDirectlyToAppearanceGroup() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(
                     settings = AppSettings(hasCompletedOnboarding = true),
@@ -133,7 +137,7 @@ class OnboardingSettingsScreenTest {
 
     @Test
     fun settingsGroupChipsFilterRiskAndHealthSections() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true), onSave = {})
             }
@@ -149,7 +153,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun preferenceResetRequiresConfirmationAndUsesDedicatedCallback() {
         var reset = false
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(
                     settings = AppSettings(hasCompletedOnboarding = true, displayName = "Trader"),
@@ -174,7 +178,7 @@ class OnboardingSettingsScreenTest {
     fun welcomeTourRemainsReadableInRtlAtLargeFontScaleAndCanBeSkipped() {
         var completed: AppSettings? = null
         var renderedDirection: LayoutDirection? = null
-        composeRule.setContent {
+        setPersianContent {
             val density = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(density.density, fontScale = 1.8f),
@@ -203,7 +207,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun firstRunShowsWelcomeAndSavesInitialPreferences() {
         var completed: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 OnboardingScreen(initial = AppSettings()) { completed = it }
             }
@@ -225,7 +229,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun onboardingCanKeepSleepEnabledWhenDailyPlannerIsDisabled() {
         var completed: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme { OnboardingScreen(initial = AppSettings()) { completed = it } }
         }
 
@@ -242,7 +246,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun invalidTimezoneDoesNotCompleteOnboarding() {
         var completed: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 OnboardingScreen(initial = AppSettings()) { completed = it }
             }
@@ -259,7 +263,7 @@ class OnboardingSettingsScreenTest {
     fun onboardingCanBeSkippedWithoutChangingExistingDefaults() {
         var completed: AppSettings? = null
         val initial = AppSettings(enabledModules = setOf("planner", "trading"))
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 OnboardingScreen(initial = initial) { completed = it }
             }
@@ -276,7 +280,7 @@ class OnboardingSettingsScreenTest {
 
     @Test
     fun onboardingPermissionPageIsOptionalAndDoesNotRequestAccessAutomatically() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme { OnboardingScreen(initial = AppSettings()) {} }
         }
 
@@ -295,7 +299,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun onboardingWizardPersistsRoutineAndSupportsBackNavigation() {
         var completed: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme { OnboardingScreen(initial = AppSettings()) { completed = it } }
         }
 
@@ -320,7 +324,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun onboardingRejectsMalformedRoutineTimeWithoutCompleting() {
         var completed: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme { OnboardingScreen(initial = AppSettings()) { completed = it } }
         }
 
@@ -336,7 +340,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun settingsExposeAndSaveTypedRoutinePreferences() {
         var saved: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true)) { saved = it }
             }
@@ -358,7 +362,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun PersianTrainingWeekdayChipsUseMondayFirstStorageMask() {
         var saved: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme { OnboardingScreen(initial = AppSettings()) { saved = it } }
         }
 
@@ -373,7 +377,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun settingsCanConfigureAnOvernightTradingWindow() {
         var saved: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true)) { saved = it }
             }
@@ -391,7 +395,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun settingsRejectMalformedTradingWindowWithoutSaving() {
         var saved: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true)) { saved = it }
             }
@@ -406,7 +410,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun settingsCanSelectAndPersistAmoledTheme() {
         var saved: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true)) { saved = it }
             }
@@ -420,7 +424,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun settingsExposeBackupAndRestoreEntryPoint() {
         var opened = false
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(
                     settings = AppSettings(hasCompletedOnboarding = true),
@@ -435,7 +439,7 @@ class OnboardingSettingsScreenTest {
 
     @Test
     fun settingsRemainScrollableAtLargeSystemFontScale() {
-        composeRule.setContent {
+        setPersianContent {
             val currentDensity = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(currentDensity.density, fontScale = 1.8f),
@@ -456,7 +460,7 @@ class OnboardingSettingsScreenTest {
 
     @Test
     fun settingsRemainReadableAndScrollableInRtlAtLargeFontScale() {
-        composeRule.setContent {
+        setPersianContent {
             val currentDensity = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(currentDensity.density, fontScale = 1.6f),
@@ -479,7 +483,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun settingsRemainReadableAndReachableInRtlAtIntermediateFontScale() {
         var renderedDirection: LayoutDirection? = null
-        composeRule.setContent {
+        setPersianContent {
             val currentDensity = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(currentDensity.density, fontScale = 1.3f),
@@ -511,7 +515,7 @@ class OnboardingSettingsScreenTest {
 
     @Test
     fun settingsShowBundledFontAttributionAndLicense() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(
                     settings = AppSettings(hasCompletedOnboarding = true),
@@ -527,7 +531,7 @@ class OnboardingSettingsScreenTest {
 
     @Test
     fun settingsGroupModuleControlsIntoClearCategoryCards() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(
                     settings = AppSettings(
@@ -555,7 +559,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun enablingJournalAutomaticallyEnablesItsTradingPrerequisite() {
         var saved: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(
                     settings = AppSettings(
@@ -584,7 +588,7 @@ class OnboardingSettingsScreenTest {
             "planner", "sleep", "habits", "fitness", "study",
             "personal", "trading", "journal", "reports",
         )
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(
                     settings = AppSettings(hasCompletedOnboarding = true, enabledModules = allModules),
@@ -609,7 +613,7 @@ class OnboardingSettingsScreenTest {
             "planner", "sleep", "habits", "fitness", "study",
             "personal", "trading", "journal", "reports",
         )
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(
                     settings = AppSettings(hasCompletedOnboarding = true, enabledModules = allModules),
@@ -636,7 +640,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun mt5ConsentMustBeEnabledBeforeOpeningAndroidNotificationSettingsAndIsPersisted() {
         var saved: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(
                     settings = AppSettings(
@@ -666,7 +670,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun settingsExposePermissionCenterAndMt5ConsentControls() {
         var saved: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(settings = AppSettings(hasCompletedOnboarding = true)) { saved = it }
             }
@@ -689,7 +693,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun riskSteppersUseExistingValidationBoundsAndPersistOnlyExplicitSelections() {
         var savedRisk: ir.trader.journal.data.settings.TradeRiskSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(
                     settings = AppSettings(hasCompletedOnboarding = true),
@@ -721,7 +725,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun riskSaveFailureKeepsStepperValuesAndAllowsRetry() {
         var attempts = 0
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(
                     settings = AppSettings(hasCompletedOnboarding = true),
@@ -749,7 +753,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun riskSettingsShowManualProfileAndSaveLocallyEnteredRules() {
         var savedRisk: ir.trader.journal.data.settings.TradeRiskSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(
                     settings = AppSettings(hasCompletedOnboarding = true),
@@ -771,7 +775,7 @@ class OnboardingSettingsScreenTest {
     @Test
     fun onboardingModuleChipsEnableTransitiveDependenciesAndPersistSmartDefaults() {
         var completed: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 OnboardingScreen(
                     initial = AppSettings(enabledModules = setOf("sleep")),
@@ -801,7 +805,7 @@ class OnboardingSettingsScreenTest {
 
     @Test
     fun welcomeHeroUsesSharedV2ComponentAndKeepsStartAndSkipActions() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 WelcomeTourScreen(onStart = {}, onSkip = {})
             }
@@ -844,7 +848,7 @@ class OnboardingSettingsScreenTest {
 
     @Test
     fun settingsModuleNamesAndDescriptionsUseLocalizedResources() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 SettingsScreen(
                     settings = AppSettings(
@@ -865,7 +869,7 @@ class OnboardingSettingsScreenTest {
 
     @Test
     fun onboardingModuleChoicesRemainReachableInRtlAtLargeFontScale() {
-        composeRule.setContent {
+        setPersianContent {
             val density = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides Density(density.density, fontScale = 1.8f),
@@ -886,7 +890,7 @@ class OnboardingSettingsScreenTest {
 
     @Test
     fun templatePreviewShowsLoadingUntilPlannerDataIsAvailable() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 OnboardingScreen(
                     initial = AppSettings(),
@@ -907,7 +911,7 @@ class OnboardingSettingsScreenTest {
 
     @Test
     fun templateSelectionHasAnExplicitEmptyErrorWhenNoTemplateExists() {
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 OnboardingScreen(
                     initial = AppSettings(),
@@ -928,7 +932,7 @@ class OnboardingSettingsScreenTest {
     fun templateApplyFailureKeepsReviewStepAndCanBeRetried() {
         var attempts = 0
         var completed: AppSettings? = null
-        composeRule.setContent {
+        setPersianContent {
             TraderJournalTheme {
                 OnboardingScreen(
                     initial = AppSettings(),
@@ -960,4 +964,39 @@ class OnboardingSettingsScreenTest {
         }
         composeRule.onNodeWithTag("onboarding_error").assertIsDisplayed()
     }
+
+    @Test
+    fun onboardingProgressHeaderUsesEnglishResources() {
+        composeRule.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("en-US"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                TraderJournalTheme {
+                    OnboardingScreen(
+                        initial = AppSettings(),
+                        onComplete = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("Welcome to Life & Trading Assistant").assertIsDisplayed()
+        composeRule.onNodeWithTag("onboarding_step_title").assertIsDisplayed()
+        composeRule.onNodeWithText(
+            "Your information stays on this device. You can skip any step and change it later in Settings.",
+        ).assertIsDisplayed()
+    }
+
+    private fun setPersianContent(content: @Composable () -> Unit) {
+        composeRule.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                setLocale(Locale.forLanguageTag("fa-IR"))
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                content()
+            }
+        }
+    }
+
 }

@@ -35,11 +35,11 @@ internal fun SettingsSearchControls(selectedGroup: String,onGroupSelected:(Strin
             androidx.compose.material3.FilterChip(selected=selectedGroup==id,onClick={onGroupSelected(id)},label={Text(label)},modifier=Modifier.testTag("settings_group_${'$'}id"))
         }
     }
-    OutlinedTextField(value=searchQuery,onValueChange=onSearchQueryChanged,modifier=Modifier.fillMaxWidth().testTag("settings_search"),label={Text("جست‌وجو در تنظیمات")},supportingText={Text("نام گزینه را فارسی یا انگلیسی بنویسید.")},singleLine=true)
+    OutlinedTextField(value=searchQuery,onValueChange=onSearchQueryChanged,modifier=Modifier.fillMaxWidth().testTag("settings_search"),label={Text(stringResource(R.string.settings_search_label))},supportingText={Text(stringResource(R.string.settings_search_support))},singleLine=true)
     if(searchQuery.isNotBlank()&&!hasSearchResults) Card(Modifier.fillMaxWidth().testTag("settings_search_empty_state"),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceVariant)) {
         Column(Modifier.padding(TraderSpacing.lg),verticalArrangement=Arrangement.spacedBy(TraderSpacing.xs)) {
-            Text("نتیجه‌ای پیدا نشد",style=MaterialTheme.typography.titleMedium)
-            Text("واژه دیگری را امتحان کنید؛ جست‌وجو در این صفحه فقط گزینه‌ها را فیلتر می‌کند و تنظیمات را تغییر نمی‌دهد.",color=MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.settings_search_empty_title),style=MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_search_empty_detail),color=MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
