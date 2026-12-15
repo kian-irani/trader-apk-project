@@ -71,6 +71,9 @@ internal fun NavGraphBuilder.registerPersonalTradingRoutes(
                         isLoading = trades == null,
                         onSaveTrade = { trade -> scope.launch { container.tradeRepository.saveTrade(trade) } },
                         onSaveReview = { trade -> container.tradeRepository.saveTrade(trade) },
+                        observeTradeEditHistory = container.tradeRepository::observeEditHistory,
+                        onEditClosedTrade = { tradeId, edit -> container.tradeRepository.editTrade(tradeId, edit) },
+                        onSetManualMark = { tradeId, price -> container.tradeRepository.setManualMark(tradeId, price) },
                         observeTradeAttachments = container.tradeAttachmentRepository::observeForTrade,
                         resolveTradeAttachmentFile = container.tradeAttachmentRepository::fileFor,
                         onAddTradeAttachments = { tradeId, uris ->

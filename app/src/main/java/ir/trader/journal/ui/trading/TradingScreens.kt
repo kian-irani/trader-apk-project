@@ -47,6 +47,11 @@ import ir.trader.journal.domain.model.TradingInstrumentProfile
 import ir.trader.journal.domain.model.TradeSetup
 import ir.trader.journal.domain.trading.TradeAnalytics
 import ir.trader.journal.domain.trading.TradeSetupAnalytics
+import ir.trader.journal.domain.trading.TradeEdit
+import ir.trader.journal.domain.trading.TradeEditRecord
+import ir.trader.journal.domain.trading.TradeEditResult
+import ir.trader.journal.domain.trading.ManualMarkError
+import ir.trader.journal.domain.trading.ManualMarkResult
 
 
 @Composable
@@ -93,8 +98,14 @@ fun TradingScreen(
         TradeAttachmentImportResult(importedCount = 0, skippedCount = 0)
     },
     onDeleteTradeAttachment: suspend (String) -> Unit = {},
+    observeTradeEditHistory: (String) -> Flow<List<TradeEditRecord>> = { emptyFlow() },
+    onEditClosedTrade: suspend (String, TradeEdit) -> TradeEditResult = { _, _ -> TradeEditResult.NoChange },
+    onSetManualMark: suspend (String, Double?) -> ManualMarkResult = { _, _ ->
+        ManualMarkResult.Rejected(ManualMarkError.NO_VALID_RISK)
+    },
 ) {
     var editing by remember { mutableStateOf<TradeRecord?>(null) }
+    var tradeEditHostState by remember { mutableStateOf(TradeEditDialogHostState()) }
     var reviewTarget by remember { mutableStateOf<TradeRecord?>(null) }
     var showEditor by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<TradeRecord?>(null) }
@@ -248,7 +259,20 @@ fun TradingScreen(
             loadError = loadError,
             onRetry = onRetry,
             onReview = { reviewTarget = it },
-            onEdit = { editing = it; showEditor = true },
+            onEdit = { trade ->
+                if (trade.closedAtEpochMillis != null || trade.exitPrice != null) {
+                    showEditor = false
+                    tradeEditHostState = tradeEditHostState.showClosedTrade(trade)
+                } else {
+                    tradeEditHostState = tradeEditHostState.dismiss()
+                    editing = trade
+                    showEditor = true
+                }
+            },
+            onManualMark = { trade ->
+                showEditor = false
+                tradeEditHostState = tradeEditHostState.showManualMark(trade)
+            },
             onDelete = { deleteTarget = it },
         )
     }
@@ -373,6 +397,15 @@ fun TradingScreen(
             onDeleteTrade(it.id)
             deleteTarget = null
         },
+    )
+    TradeEditDialogHost(
+        target = tradeEditHostState.activeTarget,
+        observeEditHistory = observeTradeEditHistory,
+        localeTag = localeTag,
+        timezoneId = timezoneId,
+        onDismiss = { tradeEditHostState = tradeEditHostState.dismiss() },
+        onEditClosedTrade = onEditClosedTrade,
+        onSetManualMark = onSetManualMark,
     )
     reviewTarget?.let { trade ->
         TradeReviewSheet(

@@ -425,4 +425,38 @@ class TradeEditDialogContentTest {
         }
     }
 
+
+    @Test
+    fun tradingScreenRoutesClosedEditAndOpenManualMarkToTheirDedicatedDialogs() {
+        val openTrade = openTradeWithManualMark
+        val closed = closedTrade
+        compose.setContent {
+            TraderJournalTheme {
+                TradingScreen(
+                    trades = listOf(openTrade, closed),
+                    primarySymbol = "XAUUSD",
+                    isLoading = false,
+                    onSaveTrade = {},
+                    onDeleteTrade = {},
+                    observeTradeEditHistory = { kotlinx.coroutines.flow.flowOf(history) },
+                    onEditClosedTrade = { _, _ -> TradeEditResult.NoChange },
+                    onSetManualMark = { _, price ->
+                        ManualMarkResult.Applied(
+                            openTrade.copy(manualMarkPrice = price, manualMarkAtEpochMillis = 5_000L),
+                        )
+                    },
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trade_edit_" + closed.id).performScrollTo().performClick()
+        compose.onNodeWithTag("trade_closed_edit_entry").assertIsDisplayed()
+        compose.onNodeWithTag("trade_closed_edit_cancel").performScrollTo().performClick()
+
+        compose.onNodeWithTag("trade_manual_mark_action_" + openTrade.id)
+            .performScrollTo().performClick()
+        compose.onNodeWithTag("trade_manual_mark_price").assertIsDisplayed()
+        compose.onNodeWithTag("trade_manual_mark_cancel").performScrollTo().performClick()
+    }
+
 }

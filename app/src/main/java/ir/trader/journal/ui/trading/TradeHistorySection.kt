@@ -110,6 +110,7 @@ internal fun TradeHistorySection(
     onRetry: (() -> Unit)? = null,
     onEdit: (TradeRecord) -> Unit,
     onDelete: (TradeRecord) -> Unit,
+    onManualMark: (TradeRecord) -> Unit = {},
 ) {
     val openTrades = filteredTrades.filterNot { it.closedAtEpochMillis != null || it.exitPrice != null }
     val closedTrades = filteredTrades.filter { it.closedAtEpochMillis != null || it.exitPrice != null }
@@ -143,7 +144,7 @@ internal fun TradeHistorySection(
                     )
                 }
                 items(openTrades, key = { "open-${it.id}" }) { trade ->
-                    TradeHistoryCard(trade, setups, onReview, onEdit, onDelete)
+                    TradeHistoryCard(trade, setups, onReview, onEdit, onDelete, onManualMark)
                 }
             }
             if (closedTrades.isNotEmpty()) {
@@ -184,6 +185,7 @@ private fun TradeHistoryCard(
     onReview: (TradeRecord) -> Unit,
     onEdit: (TradeRecord) -> Unit,
     onDelete: (TradeRecord) -> Unit,
+    onManualMark: (TradeRecord) -> Unit,
 ) {
     val isClosed = trade.closedAtEpochMillis != null || trade.exitPrice != null
     val metrics = TradeRiskCalculator.calculate(trade)
@@ -281,13 +283,22 @@ private fun TradeHistoryCard(
                 ),
             )
             if (plainNotes.isNotBlank()) Text(plainNotes, style = MaterialTheme.typography.bodySmall)
-            Row(horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm)) {
+            Row(
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(TraderSpacing.sm),
+            ) {
                 TextButton(
                     onClick = { onReview(trade) },
                     modifier = Modifier.testTag("trade_review_${trade.id}"),
                 ) { Text(stringResource(R.string.v2_review_title)) }
                 TextButton(onClick = { onEdit(trade) }, modifier = Modifier.testTag("trade_edit_${trade.id}")) {
                     Text(stringResource(R.string.trade_edit_action))
+                }
+                if (!isClosed) {
+                    TextButton(
+                        onClick = { onManualMark(trade) },
+                        modifier = Modifier.testTag("trade_manual_mark_action_${trade.id}"),
+                    ) { Text(stringResource(R.string.trade_manual_mark_action)) }
                 }
                 TextButton(onClick = { onDelete(trade) }, modifier = Modifier.testTag("trade_delete_${trade.id}")) {
                     Text(stringResource(R.string.trade_delete_action))
