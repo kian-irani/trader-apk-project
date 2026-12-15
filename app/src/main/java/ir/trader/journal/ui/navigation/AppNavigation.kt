@@ -48,6 +48,8 @@ import ir.trader.journal.domain.model.FocusSession
 import ir.trader.journal.domain.model.CalendarEvent
 import ir.trader.journal.domain.model.FinanceTransaction
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.model.TradingAccountProfile
+import ir.trader.journal.domain.model.TradingInstrumentProfile
 import ir.trader.journal.domain.trading.TradeRiskRuleEvaluator
 import ir.trader.journal.domain.model.TradeSetup
 import ir.trader.journal.domain.model.SavedTradeFilter
@@ -166,6 +168,10 @@ fun AppNavigation(container: TraderAppContainer) {
         container.financeRepository.observeBetween(personalStart, personalEnd)
     }
     val transactions by financeFlow.collectAsState(initial = null as List<FinanceTransaction>?)
+    val tradingAccountProfilesFlow = remember(container) { container.tradingProfilesRepository.observeAccounts() }
+    val tradingAccountProfiles by tradingAccountProfilesFlow.collectAsState(initial = null as List<TradingAccountProfile>?)
+    val tradingInstrumentProfilesFlow = remember(container) { container.tradingProfilesRepository.observeInstruments() }
+    val tradingInstrumentProfiles by tradingInstrumentProfilesFlow.collectAsState(initial = null as List<TradingInstrumentProfile>?)
     val tradesFlow = remember(container) { container.tradeRepository.observeTrades() }
     val trades by tradesFlow.collectAsState(initial = null as List<TradeRecord>?)
     val savedTradeFiltersFlow = remember(container) { container.savedTradeFiltersRepository.filters }
@@ -221,6 +227,8 @@ fun AppNavigation(container: TraderAppContainer) {
         transactions = transactions,
         trades = trades,
         savedTradeFilters = savedTradeFilters,
+        tradingAccountProfiles = tradingAccountProfiles,
+        tradingInstrumentProfiles = tradingInstrumentProfiles,
         riskSettings = riskSettings,
         riskEvaluations = riskEvaluations,
         tradeSetups = tradeSetups,

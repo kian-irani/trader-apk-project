@@ -42,6 +42,8 @@ import ir.trader.journal.domain.trading.Mt5CaptureWarning
 import ir.trader.journal.domain.trading.Mt5NotificationEvent
 import ir.trader.journal.domain.trading.Mt5PendingNotification
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.model.TradingAccountProfile
+import ir.trader.journal.domain.model.TradingInstrumentProfile
 import ir.trader.journal.domain.model.TradeSetup
 import ir.trader.journal.domain.trading.TradeAnalytics
 import ir.trader.journal.domain.trading.TradeSetupAnalytics
@@ -54,6 +56,12 @@ fun TradingScreen(
     isLoading: Boolean,
     onSaveTrade: (TradeRecord) -> Unit,
     onDeleteTrade: (String) -> Unit,
+    accountProfiles: List<TradingAccountProfile>? = emptyList(),
+    instrumentProfiles: List<TradingInstrumentProfile>? = emptyList(),
+    onSaveAccountProfile: suspend (TradingAccountProfile) -> Unit = {},
+    onArchiveAccountProfile: suspend (String) -> Boolean = { false },
+    onSaveInstrumentProfile: suspend (TradingInstrumentProfile) -> Unit = {},
+    onArchiveInstrumentProfile: suspend (String) -> Boolean = { false },
     pendingNotifications: List<Mt5PendingNotification> = emptyList(),
     recentReviewedNotifications: List<Mt5PendingNotification> = emptyList(),
     onReviewNotification: (String) -> Unit = {},
@@ -158,6 +166,14 @@ fun TradingScreen(
 
     Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(TraderSpacing.md)) {
         TradingScreenHeader(riskEvaluations = riskEvaluations, showSessionClock = showSessionClock, brokerUtcOffsetHours = brokerUtcOffsetHours)
+        TradingProfilesSection(
+            accounts = accountProfiles,
+            instruments = instrumentProfiles,
+            onSaveAccount = onSaveAccountProfile,
+            onArchiveAccount = onArchiveAccountProfile,
+            onSaveInstrument = onSaveInstrumentProfile,
+            onArchiveInstrument = onArchiveInstrumentProfile,
+        )
         TradeSummarySection(closed = closed, openTradeCount = trades.size - closed.size, groups = closedGroups)
 
         TradeSetupsSection(

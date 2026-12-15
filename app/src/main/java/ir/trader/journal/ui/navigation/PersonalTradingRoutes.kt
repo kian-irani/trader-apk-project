@@ -38,6 +38,8 @@ internal fun NavGraphBuilder.registerPersonalTradingRoutes(
     val scope = state.scope
     val trades = state.trades
     val savedTradeFilters = state.savedTradeFilters
+    val tradingAccountProfiles = state.tradingAccountProfiles
+    val tradingInstrumentProfiles = state.tradingInstrumentProfiles
     val riskEvaluations = state.riskEvaluations
     val tradeSetups = state.tradeSetups
     val mt5Pending = state.mt5Pending
@@ -52,6 +54,12 @@ internal fun NavGraphBuilder.registerPersonalTradingRoutes(
                         localeTag = settings.localeTag,
                         timezoneId = settings.timezoneId,
                         savedFilters = savedTradeFilters,
+                        accountProfiles = tradingAccountProfiles,
+                        instrumentProfiles = tradingInstrumentProfiles,
+                        onSaveAccountProfile = { profile -> container.tradingProfilesRepository.saveAccount(profile) },
+                        onArchiveAccountProfile = { id -> container.tradingProfilesRepository.archiveAccount(id, System.currentTimeMillis()) },
+                        onSaveInstrumentProfile = { profile -> container.tradingProfilesRepository.saveInstrument(profile) },
+                        onArchiveInstrumentProfile = { id -> container.tradingProfilesRepository.archiveInstrument(id, System.currentTimeMillis()) },
                         onSaveFilter = { filter -> container.savedTradeFiltersRepository.save(filter) },
                         onDeleteFilter = { filterId -> container.savedTradeFiltersRepository.delete(filterId) },
                         onSaveSetup = { setup -> scope.launch { container.tradeSetupRepository.saveSetup(setup) } },

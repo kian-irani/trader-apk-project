@@ -26,6 +26,8 @@ import ir.trader.journal.domain.model.FinanceTransaction
 import ir.trader.journal.domain.model.TradeRecord
 import ir.trader.journal.domain.model.SavedTradeFilter
 import ir.trader.journal.domain.model.TradeSetup
+import ir.trader.journal.domain.model.TradingAccountProfile
+import ir.trader.journal.domain.model.TradingInstrumentProfile
 
 internal data class AppNavigationState(
     val settings: AppSettings,
@@ -55,6 +57,8 @@ internal data class AppNavigationState(
     val transactions: List<FinanceTransaction>?,
     val trades: List<TradeRecord>?,
     val savedTradeFilters: List<SavedTradeFilter>,
+    val tradingAccountProfiles: List<TradingAccountProfile>?,
+    val tradingInstrumentProfiles: List<TradingInstrumentProfile>?,
     val riskSettings: TradeRiskSettings,
     val riskEvaluations: List<RuleEvaluation>,
     val tradeSetups: List<TradeSetup>,

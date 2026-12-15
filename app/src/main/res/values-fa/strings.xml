@@ -633,4 +633,46 @@
     <string name="mt5_reviewed_history_title">تاریخچه اعلان‌های بررسی‌شده</string>
     <string name="mt5_clear_reviewed_history">پاک‌سازی تاریخچه</string>
     <string name="mt5_reviewed_event_header">%1$s • %2$s • Ticket %3$s • %4$s</string>
+
+    <string name="trading_profiles_title">پروفایل‌های معاملاتی</string>
+    <string name="trading_profiles_description">اطلاعات حساب و نماد را خودتان وارد کنید. مقدار نامشخص خالی می‌ماند؛ داده‌ای از بروکر یا بازار دریافت نمی‌شود.</string>
+    <string name="trading_profiles_loading">در حال بارگذاری پروفایل‌های محلی…</string>
+    <string name="trading_profiles_accounts_title">حساب‌ها</string>
+    <string name="trading_profiles_instruments_title">نمادها</string>
+    <string name="trading_profiles_no_accounts">هنوز پروفایل حسابی ثبت نشده است.</string>
+    <string name="trading_profiles_no_instruments">هنوز پروفایل نمادی ثبت نشده است.</string>
+    <string name="trading_profiles_add_account">افزودن حساب</string>
+    <string name="trading_profiles_add_instrument">افزودن نماد</string>
+    <string name="trading_profile_confirmed">تأییدشده</string>
+    <string name="trading_profile_draft">پیش‌نویس · غیرقابل استفاده برای محاسبه حجم</string>
+    <string name="trading_profile_edit">ویرایش</string>
+    <string name="trading_profile_archive_action">بایگانی</string>
+    <string name="trading_profile_archive_title">بایگانی پروفایل؟</string>
+    <string name="trading_profile_archive_message">پروفایل «%1$s» بایگانی شود؟ اتصال‌های معاملات قبلی حفظ می‌شوند.</string>
+    <string name="trading_profile_add_account_title">افزودن پروفایل حساب</string>
+    <string name="trading_profile_edit_account_title">ویرایش پروفایل حساب</string>
+    <string name="trading_profile_add_instrument_title">افزودن پروفایل نماد</string>
+    <string name="trading_profile_edit_instrument_title">ویرایش پروفایل نماد</string>
+    <string name="trading_profile_account_name">نام حساب</string>
+    <string name="trading_profile_currency_code">ارز حساب (ISO 4217)</string>
+    <string name="trading_profile_balance">موجودی (برای تأیید لازم است)</string>
+    <string name="trading_profile_equity">اکوییتی (اختیاری)</string>
+    <string name="trading_profile_risk_basis">مبنای سرمایه ریسک</string>
+    <string name="trading_profile_risk_basis_balance">موجودی</string>
+    <string name="trading_profile_risk_basis_equity">اکوییتی</string>
+    <string name="trading_profile_risk_percent">درصد ریسک</string>
+    <string name="trading_profile_symbol">نماد</string>
+    <string name="trading_profile_contract_size">اندازه قرارداد</string>
+    <string name="trading_profile_tick_size">اندازه تیک</string>
+    <string name="trading_profile_tick_value">ارزش هر تیک برای یک لات</string>
+    <string name="trading_profile_tick_currency">ارز ارزش تیک (ISO 4217)</string>
+    <string name="trading_profile_minimum_volume">حداقل حجم</string>
+    <string name="trading_profile_maximum_volume">حداکثر حجم</string>
+    <string name="trading_profile_volume_step">گام حجم</string>
+    <string name="trading_profile_save_draft">ذخیره پیش‌نویس</string>
+    <string name="trading_profile_confirm">تأیید پروفایل</string>
+    <string name="trading_profile_validation_error">مقادیر را بررسی کنید. تأیید فقط با تکمیل فیلدهای لازم ریسک یا قرارداد انجام می‌شود.</string>
+    <string name="trading_profile_save_failed">ذخیره پروفایل ناموفق بود. مقادیر را بررسی و دوباره تلاش کنید.</string>
+    <string name="trading_profile_archive_failed">بایگانی پروفایل ناموفق بود. وضعیت را تازه‌سازی و دوباره تلاش کنید.</string>
+
 </resources>

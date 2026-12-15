@@ -633,4 +633,46 @@
     <string name="mt5_reviewed_history_title">Reviewed notification history</string>
     <string name="mt5_clear_reviewed_history">Clear history</string>
     <string name="mt5_reviewed_event_header">%1$s • %2$s • Ticket %3$s • %4$s</string>
+
+    <string name="trading_profiles_title">Trading profiles</string>
+    <string name="trading_profiles_description">Enter account and instrument data yourself. Unknown values stay blank; no broker or market data is fetched.</string>
+    <string name="trading_profiles_loading">Loading local profiles…</string>
+    <string name="trading_profiles_accounts_title">Accounts</string>
+    <string name="trading_profiles_instruments_title">Instruments</string>
+    <string name="trading_profiles_no_accounts">No account profiles yet.</string>
+    <string name="trading_profiles_no_instruments">No instrument profiles yet.</string>
+    <string name="trading_profiles_add_account">Add account</string>
+    <string name="trading_profiles_add_instrument">Add instrument</string>
+    <string name="trading_profile_confirmed">Confirmed</string>
+    <string name="trading_profile_draft">Draft · not available for sizing</string>
+    <string name="trading_profile_edit">Edit</string>
+    <string name="trading_profile_archive_action">Archive</string>
+    <string name="trading_profile_archive_title">Archive profile?</string>
+    <string name="trading_profile_archive_message">Archive %1$s? Existing trade references are retained.</string>
+    <string name="trading_profile_add_account_title">Add account profile</string>
+    <string name="trading_profile_edit_account_title">Edit account profile</string>
+    <string name="trading_profile_add_instrument_title">Add instrument profile</string>
+    <string name="trading_profile_edit_instrument_title">Edit instrument profile</string>
+    <string name="trading_profile_account_name">Account name</string>
+    <string name="trading_profile_currency_code">Account currency (ISO 4217)</string>
+    <string name="trading_profile_balance">Balance (optional until confirmation)</string>
+    <string name="trading_profile_equity">Equity (optional)</string>
+    <string name="trading_profile_risk_basis">Risk capital basis</string>
+    <string name="trading_profile_risk_basis_balance">Balance</string>
+    <string name="trading_profile_risk_basis_equity">Equity</string>
+    <string name="trading_profile_risk_percent">Risk percentage</string>
+    <string name="trading_profile_symbol">Symbol</string>
+    <string name="trading_profile_contract_size">Contract size</string>
+    <string name="trading_profile_tick_size">Tick size</string>
+    <string name="trading_profile_tick_value">Tick value per lot</string>
+    <string name="trading_profile_tick_currency">Tick value currency (ISO 4217)</string>
+    <string name="trading_profile_minimum_volume">Minimum volume</string>
+    <string name="trading_profile_maximum_volume">Maximum volume</string>
+    <string name="trading_profile_volume_step">Volume step</string>
+    <string name="trading_profile_save_draft">Save draft</string>
+    <string name="trading_profile_confirm">Confirm profile</string>
+    <string name="trading_profile_validation_error">Enter valid values. Confirmation requires every risk or contract field used by the profile.</string>
+    <string name="trading_profile_save_failed">The profile could not be saved. Check its values and try again.</string>
+    <string name="trading_profile_archive_failed">The profile could not be archived. Refresh and try again.</string>
+
 </resources>
