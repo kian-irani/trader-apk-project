@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: UI-I18N — migrate Planner/Checklist main screens and dialogs, then Trading/MT5 dialogs; after all remaining screens are clean, scan the complete Native UI tree and remove --paths from the gate.
+Next action: UI-I18N — migrate Planner TaskEditorDialog and PlannerTemplateGenerationDialog, then Trading/MT5 dialogs; after all remaining screens are clean, scan the complete Native UI tree and remove --paths from the gate.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -26,7 +26,7 @@ Next action: UI-I18N — migrate Planner/Checklist main screens and dialogs, the
 - [x] RESCUE-5.4: اتصال host/dialogهای closed-edit و manual-mark به TradingScreen؛ وضعیت و callbackها مستقل از Dialog window تست شدند؛ Android Debug + Room schema روی exact main commit سبز است. بررسی Dialog-window از Fast Gate خارج و فقط در صورت نیاز در Heavy انجام می‌شود.
 
 ## 1. UI-I18N — انتقال کامل متن UI به Android resources
-**وضعیت: In Progress — Navigation، Wellness، Life، Today/Dashboard، Personal/Finance، Reports، Backup/Restore و Onboarding/Settings مهاجرت و تست شده‌اند؛ Planner/Checklist و Trading/MT5 dialogs باز هستند.**
+**وضعیت: In Progress — Navigation، Wellness، Life، Today/Dashboard، Personal/Finance، Reports، Backup/Restore، Onboarding/Settings و صفحه‌های اصلی Planner/Checklist مهاجرت و تست شده‌اند؛ دیالوگ‌های Planner و Trading/MT5 باز هستند.**
 
 - [x] جایگزینی labelهای مقصدها با @StringRes و stringResource؛ آیکون‌ها مستقل از متن باشند.
 - [x] انتقال عنوان بالای اپ، Back/Settings، labelهای ورودی Today و خطای قالب گم‌شده به منابع جفت‌شده values/strings.xml و values-fa/strings.xml.
@@ -35,14 +35,15 @@ Next action: UI-I18N — migrate Planner/Checklist main screens and dialogs, the
 - [x] حذف متن Placeholder قدیمی و بلااستفادهٔ مقصدها که با وضعیت Native فعلی تعارض داشت.
 - [x] اعمال settings.localeTag روی Android Configuration/LocalContext و هم‌زمانی زبان متن با RTL/LTR؛ تست resolve واقعی رشتهٔ Today در en و fa و حفظ fontScale/ابعاد پنجره.
 - [x] افزودن کنترل برابری کلیدهای English/Persian و اسکنر Kotlin برای string literal فارسی/عربی، از جمله raw string و Unicode escape؛ تست کامنت، char literal و escape.
-- [x] اتصال اسکنر و تست policy به validate-native-quality.py؛ scope اکنون Navigation، Wellness، Life، Personal/Finance، Reports، Backup/Restore و تمام فایل‌های Onboarding/Settings است؛ feature بعدی پس از مهاجرت و تست به scope اضافه می‌شود.
+- [x] اتصال اسکنر و تست policy به validate-native-quality.py؛ scope اکنون Navigation، Wellness، Life، Personal/Finance، Reports، Backup/Restore، تمام فایل‌های Onboarding/Settings و ChecklistScreens/PlannerScreen/PlannerTextFormatters است؛ دیالوگ‌ها پس از مهاجرت به scope افزوده می‌شوند.
 - [ ] گسترش اسکنر به تمام app/src/main/java/ir/trader/journal/ui/**/*.kt و رسیدن به صفر literal فارسی/عربی؛ حذف --paths از gate نهایی.
 - [x] مهاجرت Today/Dashboard به منابع جفت‌شده و پوشش تست locale.
 - [x] مهاجرت Personal/Finance به منابع جفت‌شده، انتقال متن‌های validation/error/empty/loading و تست Compose برای locale انگلیسی و فارسی.
 - [x] مهاجرت Reports (Life/Wellness/Finance) به منابع جفت‌شده و تست locale انگلیسی/فارسی، توضیح تفکیک ارز و حالت‌های خالی.
 - [x] مهاجرت Backup/Restore: عنوان‌ها، گذرواژه، validation، وضعیت/خطا، preview، warning و تأیید restore به منابع جفت‌شده منتقل شدند؛ English-locale Compose regression و Fast Gate دقیق موفق‌اند.
 - [x] مهاجرت Onboarding/Settings: header راه‌اندازی، برچسب‌ها و تنظیمات، جست‌وجوی دوزبانهٔ بخش‌ها/ماژول‌ها، MT5 consent و Permission Center به منابع جفت‌شده منتقل شدند؛ English-locale regression و اسکن تمام فایل‌های onboarding موفق‌اند.
-- [ ] مهاجرت Planner/Checklist.
+- [x] مهاجرت صفحه‌های Planner و Daily Checklist: برچسب‌ها، خلاصه‌ها، empty/loading، stateهای فعالیت و فرمت تاریخ با منابع دوزبانه؛ English-locale regression و اسکن سورس موفق‌اند.
+- [ ] مهاجرت TaskEditorDialog و PlannerTemplateGenerationDialog شامل فرم‌ها، validation، preview، conflicts و confirmation؛ تست locale انگلیسی.
 - [ ] مهاجرت Trading/MT5 dialogs.
 - [ ] برای هر صفحه: متن عادی، placeholder، validation/error، empty/loading/permission state، accessibility description و محتوای dialog را استخراج کن؛ interpolation و %1$s/%1$d در دو locale یکسان بماند.
 - [ ] تاریخ/عدد/ارز/جهت متن از locale و LTR/RTL پیروی کند؛ نام نماد، ticket و شناسهٔ فنی ترجمه نشود.
