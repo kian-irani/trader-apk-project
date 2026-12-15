@@ -2,7 +2,7 @@
 State: Active delivery — Native Android، Persian-first و Offline-first.
 Main baseline: VERSION 1.0-dev · Room schema v15 · full-app backup codec v12.
 Room artifact: generated snapshots 1..15 are committed by KSP autorecord; Room v15 matches the source schema.
-CI: Android Debug + Room schema و Safe topic branch cleanup روی latest main سبز هستند؛ docs-sync و تست‌های Personal/Finance، Reports، Backup/Restore، Onboarding/Settings و همهٔ برش‌های Planner/Checklist موفق‌اند.
+CI: Android Debug + Room schema و Safe topic branch cleanup روی latest main سبز هستند؛ docs-sync و تست‌های Personal/Finance، Reports، Backup/Restore، Onboarding/Settings، Planner و MT5 dialog localization موفق‌اند.
 GitHub Settings: active branch protection cannot be verified through the integration; see Needs-User and REPO-STATE report.
 
 ## Milestone states
@@ -12,7 +12,7 @@ GitHub Settings: active branch protection cannot be verified through the integra
 | TRADE-EDIT B2/C | Implemented | stateless content، host-state/callbacks و closed-edit/manual-mark wiring در TradingScreen تکمیل؛ Dialog-window checks فقط Heavy. |
 | M3-M4 | Implemented | تمام معیارهای domain، Room v15، backup v12، repository، profile UI، trade-editor sizing preview و گزارش جداگانهٔ هر profile/currency روی Fast Gate دقیق سبز هستند. |
 | NATIVE-10 / MT5 | Partial | Inbox، exact account+source-ticket matching و auto-apply محدود به DEAL خروج کامل با audit/Undo حاضر؛ device lifecycle QA باز است. |
-| UI-I18N | Partial | Navigation، Wellness، Life، Today/Dashboard، Personal/Finance، Reports، Backup/Restore، Onboarding/Settings و Planner including TaskEditor/Template dialogs localized؛ Trading/MT5 dialogs باقی‌اند. |
+| UI-I18N | Partial | Navigation، Wellness، Life، Today/Dashboard، Personal/Finance، Reports، Backup/Restore، Onboarding/Settings، Planner و MT5 Inbox/confirmation dialogs localized؛ Trade Editor، trade-delete confirmation و trading accessibility punctuation باقی‌اند. |
 | O4 | Partial | NavigationBar در compact حاضر؛ NavigationRail برای Medium/Expanded با APIهای stable موجود باقی است. |
 | UI-MOTION / UI-A11Y | Partial | reduced-motion و semantics مشترک حاضر؛ Heavy UI و audit صفحه‌ای باز است. |
 | NATIVE-15 / RC | Blocked | Heavy gate، device QA، signing و پذیرش انتشار لازم‌اند. |
@@ -21,7 +21,7 @@ GitHub Settings: active branch protection cannot be verified through the integra
 - Runtime بومی Kotlin/Compose؛ داده محلی Room/DataStore؛ بدون WebView در Android.
 - Room schema v15، snapshotهای پیوسته 1..15؛ فایل‌ها فقط با KSP تولید می‌شوند.
 - Backup codec v12؛ backward decode نسخه‌های v1 تا v11 در Fast Gate دقیق تأیید شد.
-- 1038 کلید English/Persian جفت و یکتا هستند؛ Personal/Finance، Reports، Backup/Restore، Onboarding/Settings و همهٔ صفحه‌ها و دیالوگ‌های Planner به stringResource منتقل شده‌اند؛ bottom navigation از Material vector icons استفاده می‌کند.
+- 1077 کلید English/Persian جفت و یکتا هستند؛ Personal/Finance، Reports، Backup/Restore، Onboarding/Settings، Planner و دیالوگ‌های MT5 به stringResource منتقل شده‌اند؛ bottom navigation از Material vector icons استفاده می‌کند.
 - CI روی SHA دقیق؛ CI جایگزین تست فیزیکی یا release نیست.
 
 ## Open work

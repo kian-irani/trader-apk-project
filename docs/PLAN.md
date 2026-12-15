@@ -1,6 +1,6 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: UI-I18N — migrate TradingEditor and remaining MT5 review dialogs, then scan the complete Native UI tree and remove --paths from the gate.
+Next action: UI-I18N — migrate the Trading Editor, trade-delete confirmation and remaining accessibility copy; then scan the complete Native UI tree and remove --paths from the gate.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
@@ -26,7 +26,7 @@ Next action: UI-I18N — migrate TradingEditor and remaining MT5 review dialogs,
 - [x] RESCUE-5.4: اتصال host/dialogهای closed-edit و manual-mark به TradingScreen؛ وضعیت و callbackها مستقل از Dialog window تست شدند؛ Android Debug + Room schema روی exact main commit سبز است. بررسی Dialog-window از Fast Gate خارج و فقط در صورت نیاز در Heavy انجام می‌شود.
 
 ## 1. UI-I18N — انتقال کامل متن UI به Android resources
-**وضعیت: In Progress — Navigation، Wellness، Life، Today/Dashboard، Personal/Finance، Reports، Backup/Restore، Onboarding/Settings، صفحه‌های Planner/Checklist و دیالوگ‌های TaskEditor/Template مهاجرت شده‌اند؛ دیالوگ‌های Trading/MT5 باقی‌اند.**
+**وضعیت: In Progress — Navigation، Wellness، Life، Today/Dashboard، Personal/Finance، Reports، Backup/Restore، Onboarding/Settings، Planner و دیالوگ‌های MT5 inbox/confirmation مهاجرت شده‌اند؛ Trading Editor، حذف معامله و یک accessibility separator باقی‌اند.**
 
 - [x] جایگزینی labelهای مقصدها با @StringRes و stringResource؛ آیکون‌ها مستقل از متن باشند.
 - [x] انتقال عنوان بالای اپ، Back/Settings، labelهای ورودی Today و خطای قالب گم‌شده به منابع جفت‌شده values/strings.xml و values-fa/strings.xml.
@@ -35,7 +35,7 @@ Next action: UI-I18N — migrate TradingEditor and remaining MT5 review dialogs,
 - [x] حذف متن Placeholder قدیمی و بلااستفادهٔ مقصدها که با وضعیت Native فعلی تعارض داشت.
 - [x] اعمال settings.localeTag روی Android Configuration/LocalContext و هم‌زمانی زبان متن با RTL/LTR؛ تست resolve واقعی رشتهٔ Today در en و fa و حفظ fontScale/ابعاد پنجره.
 - [x] افزودن کنترل برابری کلیدهای English/Persian و اسکنر Kotlin برای string literal فارسی/عربی، از جمله raw string و Unicode escape؛ تست کامنت، char literal و escape.
-- [x] اتصال اسکنر و تست policy به validate-native-quality.py؛ scope اکنون Navigation، Wellness، Life، Personal/Finance، Reports، Backup/Restore، تمام فایل‌های Onboarding/Settings و پنج فایل Planner شامل ChecklistScreens، PlannerScreen، PlannerTextFormatters، TaskEditorDialog و PlannerTemplateGenerationDialog است؛ featureهای بعدی پس از مهاجرت افزوده می‌شوند.
+- [x] اتصال اسکنر و تست policy به validate-native-quality.py؛ scope اکنون Navigation، Wellness، Life، Personal/Finance، Reports، Backup/Restore، تمام فایل‌های Onboarding/Settings، پنج فایل Planner و Mt5InboxEditDialog/Mt5NotificationDialogHost است؛ featureهای بعدی پس از مهاجرت افزوده می‌شوند.
 - [ ] گسترش اسکنر به تمام app/src/main/java/ir/trader/journal/ui/**/*.kt و رسیدن به صفر literal فارسی/عربی؛ حذف --paths از gate نهایی.
 - [x] مهاجرت Today/Dashboard به منابع جفت‌شده و پوشش تست locale.
 - [x] مهاجرت Personal/Finance به منابع جفت‌شده، انتقال متن‌های validation/error/empty/loading و تست Compose برای locale انگلیسی و فارسی.
@@ -44,7 +44,8 @@ Next action: UI-I18N — migrate TradingEditor and remaining MT5 review dialogs,
 - [x] مهاجرت Onboarding/Settings: header راه‌اندازی، برچسب‌ها و تنظیمات، جست‌وجوی دوزبانهٔ بخش‌ها/ماژول‌ها، MT5 consent و Permission Center به منابع جفت‌شده منتقل شدند؛ English-locale regression و اسکن تمام فایل‌های onboarding موفق‌اند.
 - [x] مهاجرت صفحه‌های Planner و Daily Checklist: برچسب‌ها، خلاصه‌ها، empty/loading، stateهای فعالیت و فرمت تاریخ با منابع دوزبانه؛ English-locale regression و اسکن سورس موفق‌اند.
 - [x] مهاجرت TaskEditorDialog و PlannerTemplateGenerationDialog: فرم، validation، خطاهای ذخیره/حذف، preview، conflict، template edit/delete و confirmation به منابع جفت‌شده منتقل شدند؛ English-locale regression اضافه و Fast Gate دقیق سبز شد.
-- [ ] مهاجرت Trading/MT5 dialogs.
+- [x] مهاجرت دیالوگ‌های MT5 inbox edit، clear-history، import-open و import-close به منابع جفت‌شده؛ validation و توضیحات exact-account/explicit-confirmation حفظ شدند؛ چهار English-locale regression اضافه و Fast Gate دقیق سبز شد.
+- [ ] مهاجرت TradeEditorDialogs، TradeManagementDialogHost و remaining trading accessibility strings به منابع جفت‌شده و افزودن regression تست locale انگلیسی.
 - [ ] برای هر صفحه: متن عادی، placeholder، validation/error، empty/loading/permission state، accessibility description و محتوای dialog را استخراج کن؛ interpolation و %1$s/%1$d در دو locale یکسان بماند.
 - [ ] تاریخ/عدد/ارز/جهت متن از locale و LTR/RTL پیروی کند؛ نام نماد، ticket و شناسهٔ فنی ترجمه نشود.
 - **پذیرش:** اسکن کامل UI بدون --paths موفق؛ resource key parity و formatter tests سبز؛ در locale انگلیسی هیچ متن فارسی از UI code ظاهر نشود.
