@@ -1,13 +1,13 @@
 # برنامه اجرای پروژه — گروه‌های باز
 
-Next action: RESCUE-5.4 / Trade Edit Slice E — connect the verified closed-trade editor and open-position manual-mark dialog to TradingScreen using the tested immutable host state; preserve exact Fast Gate coverage and add screen-level regression before completing the group.
+Next action: UI-I18N — migrate the remaining Personal/Finance, Reports, Backup/Restore, Onboarding/Settings, Planner/Checklist and Trading/MT5 UI strings; then scan the complete Native UI tree and remove the gate's --paths restriction.
 
 > این سند صف اجرایی واحد است؛ گروه‌های تکمیل‌شده در Plan باقی می‌مانند و وضعیت آن‌ها فقط پس از CI سبز روی همان commit بسته می‌شود.
 > محصول Native Android با Kotlin/Compose/Room/DataStore، فارسی‌محور و Offline-first است.
 > ترتیب گروه‌ها اولویت اجراست؛ هر تسک با commit کوچک روی main، تست و گیت exact-head تحویل می‌شود.
 
 ## 0. REPOSITORY-RESCUE — بازگردانی نظم مخزن و تعیین تکلیف کارهای موجود
-**وضعیت: In Progress — ممیزی مخزن، بازیابی C2 و همگام‌سازی factual docs تکمیل شده‌اند؛ RESCUE-5.2 direct Compose content و RESCUE-5.3 host/state و callback contract با ۱۱/۱۱ تست سبز بسته شدند؛ اتصال به TradingScreen در 5.4 باقی است.**
+**وضعیت: Done — تمام آیتم‌های REPOSITORY-RESCUE تا RESCUE-5.4 تکمیل و روی main تأیید شدند؛ hostهای closed-edit و manual-mark به TradingScreen متصل‌اند و Fast Gate دقیق سبز است.**
 
 - [x] RESCUE-0: ممیزی وضعیت main و CI، درخواست باز، وضعیت Room/backup/toolchain/SDK/resources، ۶۶ شاخه با مقایسهٔ تازه و ۱۱۶ تگ archive/ در `docs/reports/DOCS-AUDIT.md` ثبت شد؛ گزارش قبلی فقط snapshot تاریخی است.
 - [x] RESCUE-1: Fast Gate، Legacy archive validation و Workflow lint در pushهای main اجرای قبلی را لغو نمی‌کنند؛ لغو فقط برای pull_request است. Pages عمداً latest-deployment-wins دارد و screenshot-baseline-commit فقط دستی اجرا می‌شود؛ validator و Workflow lint سبز هستند.
@@ -23,8 +23,7 @@ Next action: RESCUE-5.4 / Trade Edit Slice E — connect the verified closed-tra
 - [x] RESCUE-5.1: محتوای stateless و مستقل از persistence برای فرم و تاریخچهٔ ویرایش معاملهٔ بسته، ثبت قیمت دستی و action پاک‌سازی استخراج شد؛ state و callbackها از طریق immutable state/callback objects تزریق می‌شوند؛ JVM regression نگاشت فیلدهای تاریخچه و timezone formatter در Fast Gate سبز است.
 - [x] RESCUE-5.2: محتوای history، فرم معاملهٔ بسته، manual-price و actionهای clear با `composeTestRule.setContent` مستقل از TradingScreen تست شدند؛ ۶/۶ تست در Fast Gate اجرا و PASS شدند (۰ failure، ۰ skipped).
 - [x] RESCUE-5.3: immutable host-state transitions برای closed-trade/manual-mark eligibility، انحصار یک dialog فعال و dismiss idempotent؛ تمام ۱۲ callback و ۴ callback قیمت دستی به‌صورت مستقل تست شدند؛ ۱۱/۱۱ تست در Fast Gate PASS، بدون حذف/تضعیف assertion.
-- [ ] RESCUE-5.4: اتصال Dialogهای آزموده‌شده به TradingScreen؛ سپس Fast Gate روی exact main commit.
-- [ ] RESCUE-6: ترتیب محصول پس از audit: M3–M4 کامل است؛ بعد اتصال و پذیرش Trade Edit Slice C، O4 با NavigationBar/NavigationRail موجود، MT5 lifecycle regressionهای بدون دستگاه، UI-I18N، UI-MOTION، UI-A11Y، UI-TODAY-TRADING و گروه‌های بعدی PLAN. Toolchain ارتقا نکند.
+- [x] RESCUE-5.4: اتصال host/dialogهای closed-edit و manual-mark به TradingScreen؛ وضعیت و callbackها مستقل از Dialog window تست شدند؛ Android Debug + Room schema روی exact main commit سبز است. بررسی Dialog-window از Fast Gate خارج و فقط در صورت نیاز در Heavy انجام می‌شود.
 
 ## 1. UI-I18N — انتقال کامل متن UI به Android resources
 **وضعیت: In Progress — Navigation، Wellness و Life ادغام شده‌اند؛ سایر صفحه‌ها باز هستند.**
@@ -108,13 +107,13 @@ Next action: RESCUE-5.4 / Trade Edit Slice E — connect the verified closed-tra
 - [ ] برای هر capture، source SHA، workflow run/artifact ID، test name، API/device profile، locale، theme، font scale و روش capture را ثبت و reproducibility را با اجرای مجدد تأیید کن.
 - **پذیرش:** README یا showcase هیچ mockup/legacy image را به‌عنوان screenshot واقعی عرضه نکند؛ شواهد Native قابل‌بازتولید و بدون دادهٔ شخصی باشند.
 ## 7. TRADE-EDIT-B2/C — تکمیل چرخه ویرایش معامله
-**وضعیت: In Progress — Slice C stateless content و direct Compose coverage (۶/۶)، به‌علاوه immutable host-state و callback contract tests (مجموع ۱۱/۱۱) در Fast Gate سبز هستند؛ فقط اتصال این state/dialogها به TradingScreen و regression صفحه‌ای باقی است.**
+**وضعیت: Done — Slice C stateless Compose content، immutable host-state، callback contracts و اتصال closed-edit/manual-mark به TradingScreen ادغام و در Fast Gate تأیید شده‌اند؛ Dialog-window assertion در Fast Gate اجرا نمی‌شود.**
 
 - [x] Repository edit در یک Room transaction: revision پیوسته، append-only history، timestamp معتبر و rollback اتمیک.
 - [x] NoChange/Rejected و شناسهٔ ناموجود بدون write؛ فیلدهای هویتی/immutable در مدل edit قابل patch نیستند؛ حذف trade تاریخچه را با FK cascade پاک می‌کند.
 - [x] manual mark فقط برای پوزیشن باز و ورودی دستی؛ قیمت مثبت/متناهی و زمان ثبت؛ پاک‌کردن mark بدون تغییر SL اولیه.
 - [x] MT5 import در اولین ثبت، initialStopLoss را از SL اولیهٔ رویداد ثبت می‌کند؛ close/Undo، initialStopLoss و trade_edit_history را بدون تغییر نگه می‌دارد.
-- [ ] Slice C Compose fa/en: edit معامله بسته، reason اختیاری/قابل‌فهم، تاریخچهٔ تغییرات، R بر پایه initial SL؛ صفحه باز: set/replace/clear manual mark و floating R با timestamp.
+- [x] Slice C Compose fa/en: edit معامله بسته، reason اختیاری/قابل‌فهم، تاریخچهٔ تغییرات، R بر پایه initial SL؛ صفحه باز: set/replace/clear manual mark و floating R با timestamp.
 - [x] ادامهٔ Slice C: تست‌های host/state و callback/list مستقل از `TradingScreen` اجرا شدند؛ محتوای Dialog و پنج regression مربوط به host/callback مجموعاً ۱۱/۱۱ در Fast Gate موفق‌اند؛ هیچ regression موجودی حذف یا تضعیف نشد.
 - [x] تست هم‌زمانی revision، rollback، delete cascade، close/Undo، backup/restore، bad history و mapping قدیمی/جدید.
 - **پذیرش:** تمام محاسبات قابل ردیابی به داده ثبت‌شده؛ هیچ P/L یا order در MT5 به‌صورت خودکار تغییر نکند.

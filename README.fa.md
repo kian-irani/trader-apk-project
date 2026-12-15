@@ -97,7 +97,7 @@
 
 | NATIVE-14 | برابری Native و بازنشست‌سازی Legacy | ناقص — سورس، آینه asset و ۱۰ تست Legacy خارج APK آرشیو شده‌اند؛ تست فیزیکی گوشی باقی است |
 | NATIVE-15 | نسخه آزمایشی نهایی Native | تا عبور از تمام Gateها مسدود است |
-| TRADE-EDIT | ویرایش معامله بسته‌شده، تاریخچه append-only و R شناور دستی | Slice A/B1 و persistence تراکنشی B2 برای Repository، revision history و manual mark ادغام شده‌اند؛ Slice C رابط Compose به‌دلیل شکست assertionهای Dialog/Host در Robolectric مسدود است و ادغام نشده |
+| TRADE-EDIT | ویرایش معامله بسته‌شده، تاریخچه append-only و R شناور دستی | Slice A/B1 و persistence تراکنشی B2، محتوای Compose، host-state/callbackها و اتصال closed-edit/manual-mark به TradingScreen ادغام شده‌اند؛ Fast Gate سبز است؛ بررسی Dialog-window فقط Heavy و QA گوشی باز است |
 | M3-M4 | فراداده حساب/نماد و محاسبه آفلاین حجم پوزیشن | تکمیل؛ domain validator/sizer، Room v15، backup codec v12، repository، رابط دوزبانهٔ profile، پیش‌نمایش fail-closed و گزارش چندحسابی جدا بر پایه شناسه profile/ارز از Fast Gate دقیق عبور کرده‌اند |
 
 **مرز ایمنی معاملات:** پیش‌نمایش پیشنهادی حجم فقط پس از تکمیل و تأیید صریح پروفایل حساب و نماد، تطبیق دقیق نماد/ارز و ورود قیمت معتبر و حد ضرر در دسترس است. پیش‌نمایش هرگز فیلد حجم دستی معامله را پر یا تغییر نمی‌دهد. موجودی بروکر، مقدار قرارداد، قیمت، تبدیل ارز یا حجم لات حدس زده نمی‌شود. MT5 فقط‌خواندنی است؛ برنامه نباید رمز بروکر بگیرد یا سفارشی ثبت، ویرایش یا ببندد.

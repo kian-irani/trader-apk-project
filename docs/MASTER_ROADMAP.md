@@ -18,7 +18,7 @@
 | A — Foundation | Integrated | Toolchain pin ثابت؛ Room schema v15 و backup codec v12 با backward decode v1–v11؛ Android Debug + Room schema و snapshot validation روی exact main SHA سبز؛ تغییر نسخه فقط با ماتریس سازگاری |
 | B — Onboarding/Settings/Permissions | Integrated | permission denied/revoked، resume/skip، timezone و permission lifecycle روی دستگاه؛ grant/revoke واقعی همچنان Device QA است |
 | C — Life Core | Integrated | Today end-to-end، reminders، timezone/DST، restart و Health Connect واقعی؛ Device QA و UX acceptance باز است |
-| D — Trading Journal/Risk | Core + revision persistence integrated; acceptance open | ویرایش معامله بسته با revision/history و manual mark در لایه داده ادغام شده؛ Compose Slice C هنوز باز است؛ M3–M4 شامل metadata، sizing، Room/backup، repository، profile UI، trade-editor preview و multi-account reporting تکمیل شده؛ UX/accessibility و Device QA همچنان بازند |
+| D — Trading Journal/Risk | Core, revision persistence and Trade Edit Slice C integrated; acceptance open | ویرایش معامله بسته با revision/history و manual mark، محتوای Compose، host state و اتصال به TradingScreen ادغام شده‌اند؛ M3–M4 شامل metadata، sizing، Room/backup، repository، profile UI، trade-editor preview و multi-account reporting تکمیل شده؛ UX/accessibility و Device QA همچنان بازند |
 | E — MT5 read-only | Pipeline integrated; physical QA open | parser/inbox و تطبیق یکتای account + source-backed ticket حاضرند؛ فقط full-volume DEAL close با match یکتا auto-apply می‌شود و before/after audit و Undo دارد؛ Position Modified برای Review می‌ماند، partial close پشتیبانی نمی‌شود و lifecycle واقعی نیازمند QA است |
 | F — Backup/Restore | Profile-aware codec v12 and automated recovery tests integrated; acceptance open | codec v12 و backward decode نسخه‌های v1–v11 تأیید شده‌اند؛ profile repository/UI ادغام شده‌اند؛ SAF/process/physical recovery QA باز است |
 | G — Reports | K3 implemented; profile-aware account/currency grouping integrated; Heavy QA open | stop-based R drawdown, loss streak, symbol/weekday, low-sample warning, stable profile-ID grouping with legacy alias fallback, per-currency separation and DST-safe local-calendar boundaries |
@@ -120,7 +120,7 @@ Dependabot غیرفعال است. هر تغییر dependency یا toolchain فق
 
 ### PHASE D — Trading Journal & Risk
 **شناسه:** NATIVE-09 و UX-05 
-**وضعیت:** ژورنال، risk metrics و TRADE-EDIT B2 persistence ادغام شده‌اند؛ Slice C رابط Compose به‌علت regression تست Dialog/Host در Robolectric Blocked و ادغام‌نشده است؛ پذیرش UX/device باز است 
+**وضعیت:** ژورنال، risk metrics و Trade Edit B2/C شامل content، host-state/callback contracts و اتصال TradingScreen ادغام شده‌اند؛ Dialog-window assertion در Fast Gate اجرا نمی‌شود؛ پذیرش UX/device باز است 
 خروجی: ژورنال دستی، CRUD، checklist، R metrics، حساب/ارز صریح، ویرایش معامله بسته با revision و history، و ثبت دستی قیمت مشاهده‌شده برای floating R آفلاین. 
 خروج: validation مالی و جداسازی ارز/حساب، فیلتر/جزئیات/نمودار/Empty state، UX responsive، localization، semantics و accessibility؛ metadata و position sizing پس از تکمیل M3-M4.
 
@@ -334,7 +334,7 @@ Static landing page یا اسناد عمومی GitHub، در صورت باقی�
 - **O7 Contextual reminders:** opt-in، rule-based، rate-limited، deduplicated و سازگار با quiet hours.
 
 ### ترتیب اجرای این فازها
-Step A: WORKFLOW-02، dependency proof گروه REPO-01، DOC-03/K1، O3 و K3 تکمیل شده‌اند؛ BRANCH-01 safe reference-cleanup به‌عنوان guard باقی است و روی موجودی main-only هیچ refی را حذف نمی‌کند. Step B: K4/K6، L1-L2، L3 و L4/L6 تکمیل شده‌اند؛ K5 و Heavy UI همچنان QA مالک‌محورند. Step C: M1/M2 تکمیل شده‌اند؛ M3/M4 نیز کامل است: domain sizing، Room v15، backup codec v12، repository/UI، trade-editor advisory preview و multi-account/currency-isolated reports روی Fast Gate دقیق تأیید شده‌اند. ترتیب اجرایی PLAN: Trade Edit Slice C، O4، MT5 lifecycle regressionهای بدون دستگاه، UI-I18N، UI-MOTION، UI-A11Y و UI-TODAY-TRADING؛ N1–N3 و گروه‌های بعدی پس از آن طبق PLAN. O4 با APIهای stable موجود Material3 (NavigationBar/NavigationRail) بدون ارتقای toolchain قابل‌پیاده‌سازی است. K2 فقط در release preparation و با دستور مالک. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند؛ PLAN.md فقط گروه‌های اجرایی باز را دارد.
+Step A: WORKFLOW-02، dependency proof گروه REPO-01، DOC-03/K1، O3 و K3 تکمیل شده‌اند؛ BRANCH-01 safe reference-cleanup به‌عنوان guard باقی است و روی موجودی main-only هیچ refی را حذف نمی‌کند. Step B: K4/K6، L1-L2، L3 و L4/L6 تکمیل شده‌اند؛ K5 و Heavy UI همچنان QA مالک‌محورند. Step C: M1/M2 تکمیل شده‌اند؛ M3/M4 نیز کامل است: domain sizing، Room v15، backup codec v12، repository/UI، trade-editor advisory preview و multi-account/currency-isolated reports روی Fast Gate دقیق تأیید شده‌اند. ترتیب اجرایی PLAN: UI-I18N، O4، UI-MOTION و UI-A11Y، UI-TODAY-TRADING، MT5-LIFECYCLE، N1–N3، O1، O6، O2، O7 و در پایان UI-SCREENSHOTS و RC. O4 با APIهای stable موجود Material3 (NavigationBar/NavigationRail) بدون ارتقای toolchain قابل‌پیاده‌سازی است. K2 فقط در release preparation و با دستور مالک. L5، N4 و O5 فقط پس از ADR/تأیید مالک و در غیر این صورت Needs-Owner باقی می‌مانند؛ PLAN.md فقط گروه‌های اجرایی باز را دارد.
 
 ## 11. نقشه پس از انتشار — Q تا U (Planned؛ اجرا ممنوع تا Gate مالک)
 

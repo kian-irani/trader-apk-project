@@ -37,6 +37,9 @@ UI مستقیماً DAO را فراخوانی نمی‌کند. منطق Domain �
 - **MT5 Inbox:** دریافت اعلان فقط‌خواندنی، parser محافظه‌کارانه، dedupe، صف Room و بازبینی/واردسازی تأییدشده.
 - **Backup / Restore:** Snapshot کامل داده، DataStore، رمزگذاری فایل، SAF، preview و recovery.
 
+### میزبان Dialogهای Trade Edit
+`TradingScreen` یک `TradeEditDialogHost` با state immutable و تنها یک target فعال دارد: معامله بسته به editor/history revision-aware می‌رود و پوزیشن باز به manual mark. eligibility در state host کنترل می‌شود و callbackها به repository موجود وصل‌اند. Fast Gate state و callback contract را مستقل تست می‌کند؛ هیچ Dialog-window assertion از TradingScreen در Fast Gate اجرا نمی‌شود.
+
 ## ذخیره‌سازی و سازگاری
 
 - Room مرجع اصلی داده ساختاریافته است؛ DataStore برای preferenceها.

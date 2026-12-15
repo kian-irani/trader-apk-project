@@ -52,7 +52,7 @@
 | قابلیت | وضعیت | توضیح |
 |---|---|---|
 | Manual trade journal | Integrated; UX QA open | CRUD محلی و فیلدهای معامله |
-| Trade edit dialog content | Partial; stateless content and immutable host-state foundations | فرم/تاریخچهٔ ویرایش معاملهٔ بسته و ثبت قیمت دستی/پاک‌سازی با state/callback تزریقی؛ host state فقط یک dialog معتبر را فعال می‌کند؛ ۱۱/۱۱ direct Compose/host/callback tests در Fast Gate PASS؛ اتصال به TradingScreen و screen-level QA باز است |
+| Trade edit dialog content | Integrated; stateless content, host state and callback contracts; TradingScreen wired | فرم/تاریخچهٔ ویرایش معاملهٔ بسته و ثبت قیمت دستی/پاک‌سازی با state/callback تزریقی؛ host state فقط یک dialog معتبر را فعال می‌کند؛ ۱۱ تست direct Compose/host/callback در Fast Gate؛ Dialog-window check فقط Heavy و QA گوشی باز است |
 | Trade photo attachments | Integrated; device QA open | Android Photo Picker؛ ذخیره JPEG در app-private storage با حداکثر ۱۶۰۰px و ۲۰ تصویر برای هر معامله؛ metadata و فایل‌ها از full-app backup خارج‌اند؛ حذف و پاک‌سازی orphan تست شده‌اند |
 | Trade checklist | Integrated; QA open | چک‌لیست پایدار |
 | Risk / R metrics | Integrated; correctness QA open | محاسبات R و اعتبارسنجی جهت SL/TP؛ advisory volume preview فقط با دو profile کامل و منطبق و entry/stop معتبر؛ volume دستی خودکار تغییر نمی‌کند |

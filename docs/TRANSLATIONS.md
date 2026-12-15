@@ -9,7 +9,7 @@ Persian is the primary product language. English is supported in repository docu
 - Avoid concatenating translated fragments; use complete localized sentences.
 - Keep content descriptions meaningful for screen readers.
 - Verify navigation order and icon direction in RTL.
-- Trading profile management, trade-editor profile selection and Trade Edit Slice C have paired Persian/English resources for profile states, closed-trade revision fields/history, manual price, validation/feedback and clear actions. Financial inputs use LTR presentation; both resource files currently contain 727 unique keys with exact key parity, checked by the Fast Gate.
+- Trading profile management, trade-editor profile selection and Trade Edit Slice C have paired Persian/English resources for profile states, closed-trade revision fields/history, manual price, validation/feedback and clear actions; the connected TradingScreen host uses these localized content components. Financial inputs use LTR presentation; both resource files currently contain 727 unique keys with exact key parity, checked by the Fast Gate.
 
 ## Repository docs
 - English README: `README.md`
