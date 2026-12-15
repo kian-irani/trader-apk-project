@@ -1,6 +1,7 @@
 package ir.trader.journal.ui.trading
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -193,7 +194,11 @@ private fun TradeClosedEditDialogHost(
     }
 
     Dialog(onDismissRequest = { if (!isSaving) onDismiss() }) {
-        Surface(shape = MaterialTheme.shapes.extraLarge, tonalElevation = 6.dp) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.extraLarge,
+            tonalElevation = 6.dp,
+        ) {
             Column(Modifier.padding(24.dp)) {
                 TradeClosedEditDialogContent(
                     state = TradeClosedEditDialogContentState(
@@ -296,7 +301,11 @@ private fun TradeManualMarkDialogHost(
     }
 
     Dialog(onDismissRequest = { if (!isSaving) onDismiss() }) {
-        Surface(shape = MaterialTheme.shapes.extraLarge, tonalElevation = 6.dp) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.extraLarge,
+            tonalElevation = 6.dp,
+        ) {
             Column(Modifier.padding(24.dp)) {
                 TradeManualMarkDialogContent(
                     state = TradeManualMarkDialogContentState(
