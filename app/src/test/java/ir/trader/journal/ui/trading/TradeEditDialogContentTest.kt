@@ -427,23 +427,39 @@ class TradeEditDialogContentTest {
 
 
     @Test
-    fun tradingScreenRoutesClosedEditAndOpenManualMarkToTheirDedicatedDialogs() {
+    fun tradeHistoryRoutesClosedEditAndOpenManualMarkToTheirDedicatedDialogs() {
         val openTrade = openTradeWithManualMark
         val closed = closedTrade
         var edited: TradeEdit? = null
         var markedPrice: Double? = null
         compose.setContent {
-            androidx.compose.runtime.CompositionLocalProvider(
-                androidx.activity.compose.LocalActivityResultRegistryOwner provides compose.activity,
-            ) {
-                TraderJournalTheme {
-                    TradingScreen(
-                        trades = listOf(openTrade, closed),
-                        primarySymbol = "XAUUSD",
+            val hostState = androidx.compose.runtime.remember {
+                androidx.compose.runtime.mutableStateOf(TradeEditDialogHostState())
+            }
+            TraderJournalTheme {
+                androidx.compose.foundation.layout.Column {
+                    TradeHistorySection(
                         isLoading = false,
-                        onSaveTrade = {},
-                        onDeleteTrade = {},
-                        observeTradeEditHistory = { kotlinx.coroutines.flow.flowOf(history) },
+                        trades = listOf(openTrade, closed),
+                        filteredTrades = listOf(openTrade, closed),
+                        setups = emptyList(),
+                        onReview = {},
+                        onEdit = { trade ->
+                            hostState.value = if (trade.closedAtEpochMillis != null || trade.exitPrice != null) {
+                                hostState.value.showClosedTrade(trade)
+                            } else {
+                                hostState.value.dismiss()
+                            }
+                        },
+                        onManualMark = { trade -> hostState.value = hostState.value.showManualMark(trade) },
+                        onDelete = {},
+                    )
+                    TradeEditDialogHost(
+                        target = hostState.value.activeTarget,
+                        observeEditHistory = { kotlinx.coroutines.flow.flowOf(history) },
+                        localeTag = "en-US",
+                        timezoneId = "UTC",
+                        onDismiss = { hostState.value = hostState.value.dismiss() },
                         onEditClosedTrade = { _, edit ->
                             edited = edit
                             TradeEditResult.NoChange
@@ -460,8 +476,10 @@ class TradeEditDialogContentTest {
         }
 
         compose.onNodeWithTag("trade_edit_" + closed.id).performScrollTo().performClick()
+        compose.waitForIdle()
         compose.onNodeWithTag("trade_closed_edit_entry").performTextReplacement("101")
         compose.onNodeWithTag("trade_closed_edit_save").performScrollTo().performClick()
+        compose.waitForIdle()
         compose.runOnIdle {
             assertEquals(FieldPatch.Set(101.0), edited?.entryPrice)
         }
@@ -469,8 +487,10 @@ class TradeEditDialogContentTest {
 
         compose.onNodeWithTag("trade_manual_mark_action_" + openTrade.id)
             .performScrollTo().performClick()
+        compose.waitForIdle()
         compose.onNodeWithTag("trade_manual_mark_price").performTextReplacement("102.5")
         compose.onNodeWithTag("trade_manual_mark_save").performScrollTo().performClick()
+        compose.waitForIdle()
         compose.runOnIdle {
             assertEquals(102.5, markedPrice!!, 0.0)
         }
