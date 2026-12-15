@@ -13,6 +13,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import ir.trader.journal.domain.model.TradeDirection
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.model.TradingAccountProfile
 import ir.trader.journal.ui.theme.TraderJournalTheme
 import ir.trader.journal.ui.components.TraderStateTags
 import org.junit.Assert.assertEquals
@@ -177,6 +178,77 @@ class TradingReportsScreenTest {
         compose.onNodeWithText("ضریب سود").fetchSemanticsNode()
         compose.onNodeWithText("حساب: Monta Primary").fetchSemanticsNode()
         compose.onNodeWithText("ارز سود/زیان: USD").fetchSemanticsNode()
+    }
+
+    @Test
+    fun profileLinkedAccountsWithSameAliasRenderSeparateProfileNamesAndMetrics() {
+        val now = System.currentTimeMillis()
+        val accountProfiles = listOf(
+            TradingAccountProfile(
+                id = "account-a",
+                name = "Demo Account A",
+                currencyCode = "USD",
+                createdAtEpochMillis = 1L,
+                updatedAtEpochMillis = 1L,
+            ),
+            TradingAccountProfile(
+                id = "account-b",
+                name = "Demo Account B",
+                currencyCode = "USD",
+                createdAtEpochMillis = 1L,
+                updatedAtEpochMillis = 1L,
+            ),
+        )
+        val trades = listOf(
+            TradeRecord(
+                id = "profile-trade-a",
+                symbol = "XAUUSD",
+                direction = TradeDirection.BUY,
+                entryPrice = 100.0,
+                exitPrice = 110.0,
+                openedAtEpochMillis = now - 3_000L,
+                closedAtEpochMillis = now - 2_000L,
+                profitLoss = 100.0,
+                accountAlias = "Shared Alias",
+                accountProfileId = "account-a",
+                profitCurrencyCode = "USD",
+            ),
+            TradeRecord(
+                id = "profile-trade-b",
+                symbol = "XAUUSD",
+                direction = TradeDirection.BUY,
+                entryPrice = 100.0,
+                exitPrice = 105.0,
+                openedAtEpochMillis = now - 1_500L,
+                closedAtEpochMillis = now - 1_000L,
+                profitLoss = 25.0,
+                accountAlias = "Shared Alias",
+                accountProfileId = "account-b",
+                profitCurrencyCode = "USD",
+            ),
+        )
+
+        compose.setContent {
+            TraderJournalTheme {
+                TradingReportsScreen(
+                    trades = trades,
+                    timezoneId = "Asia/Tehran",
+                    isLoading = false,
+                    nowEpochMillis = now,
+                    accountProfiles = accountProfiles,
+                )
+            }
+        }
+
+        compose.onNodeWithTag("trading_reports_list")
+            .performScrollToNode(hasTestTag("report_net_profile-trade-a"))
+        compose.onNodeWithText("حساب: Demo Account A").assertIsDisplayed()
+        compose.onNodeWithTag("report_net_profile-trade-a").assertTextContains("100 USD")
+
+        compose.onNodeWithTag("trading_reports_list")
+            .performScrollToNode(hasTestTag("report_net_profile-trade-b"))
+        compose.onNodeWithText("حساب: Demo Account B").assertIsDisplayed()
+        compose.onNodeWithTag("report_net_profile-trade-b").assertTextContains("25 USD")
     }
 
     @Test

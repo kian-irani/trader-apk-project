@@ -695,4 +695,5 @@
     <string name="trade_sizing_preview_unavailable">با داده‌های واردشده و محدودیت‌های پروفایل، حجم امنی قابل محاسبه نیست.</string>
     <string name="trade_sizing_advisory_only">این فقط پیش‌نمایش است و حجم معامله را پر یا تغییر نمی‌دهد. همه مقادیر را دستی بررسی کنید؛ داده بروکر یا تبدیل ارز استفاده نمی‌شود.</string>
 
+    <string name="report_account_profile_unavailable">حساب متصل (جزئیات پروفایل موجود نیست)</string>
 </resources>

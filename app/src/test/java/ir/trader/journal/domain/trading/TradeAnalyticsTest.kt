@@ -84,6 +84,62 @@ class TradeAnalyticsTest {
         assertTrue(runCatching { TradeAnalytics.summarize(trades) }.isFailure)
     }
 
+    @Test
+    fun distinctProfileIdsNeverMergeEvenWhenLegacyAliasAndCurrencyMatch() {
+        val trades = listOf(
+            trade("profile-a", 100.0, 10L, accountAlias = "Shared Alias", currency = "USD")
+                .copy(accountProfileId = "account-a"),
+            trade("profile-b", 25.0, 20L, accountAlias = "shared alias", currency = "USD")
+                .copy(accountProfileId = "account-b"),
+        )
+
+        val groups = TradeAnalytics.groupByAccountAndCurrency(trades)
+
+        assertEquals(2, groups.size)
+        assertEquals(setOf("account-a", "account-b"), groups.mapNotNull { it.accountProfileId }.toSet())
+        assertEquals(100.0, groups.single { it.accountProfileId == "account-a" }.summary.netProfit, 0.000001)
+        assertEquals(25.0, groups.single { it.accountProfileId == "account-b" }.summary.netProfit, 0.000001)
+        assertTrue(runCatching { TradeAnalytics.summarize(trades) }.isFailure)
+    }
+
+    @Test
+    fun sameProfileIdCombinesAliasChangesButKeepsCurrenciesSeparate() {
+        val trades = listOf(
+            trade("profile-usd-a", 100.0, 10L, accountAlias = "Old Alias", currency = "USD")
+                .copy(accountProfileId = "account-a"),
+            trade("profile-usd-b", -20.0, 20L, accountAlias = "Renamed Alias", currency = "USD")
+                .copy(accountProfileId = "account-a"),
+            trade("profile-eur", 30.0, 30L, accountAlias = "Another Alias", currency = "EUR")
+                .copy(accountProfileId = "account-a"),
+        )
+
+        val groups = TradeAnalytics.groupByAccountAndCurrency(trades)
+
+        assertEquals(2, groups.size)
+        assertEquals(1, groups.mapNotNull { it.accountProfileId }.distinct().size)
+        assertEquals(80.0, groups.single { it.profitCurrencyCode == "USD" }.summary.netProfit, 0.000001)
+        assertEquals(30.0, groups.single { it.profitCurrencyCode == "EUR" }.summary.netProfit, 0.000001)
+        assertEquals(80.0, TradeAnalytics.summarize(trades.take(2)).netProfit, 0.000001)
+        assertTrue(runCatching { TradeAnalytics.summarize(trades) }.isFailure)
+    }
+
+    @Test
+    fun profileLinkedAndLegacyAliasAccountsRemainSeparate() {
+        val trades = listOf(
+            trade("profile-linked", 70.0, 10L, accountAlias = "Shared Alias", currency = "USD")
+                .copy(accountProfileId = "account-a"),
+            trade("legacy-alias", 15.0, 20L, accountAlias = "shared alias", currency = "USD"),
+        )
+
+        val groups = TradeAnalytics.groupByAccountAndCurrency(trades)
+
+        assertEquals(2, groups.size)
+        assertEquals(1, groups.count { it.accountProfileId == "account-a" })
+        assertEquals(1, groups.count { it.accountProfileId == null })
+        assertEquals(70.0, groups.single { it.accountProfileId == "account-a" }.summary.netProfit, 0.000001)
+        assertEquals(15.0, groups.single { it.accountProfileId == null }.summary.netProfit, 0.000001)
+    }
+
     @Test fun monetaryTradesWithUnknownAccountOrCurrencyRemainIndividuallyScoped() {
         val unknownAccountTrades = listOf(
             trade("unknown-account-a", 100.0, 10L, accountAlias = null, currency = "USD"),

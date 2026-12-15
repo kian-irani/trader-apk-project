@@ -37,9 +37,16 @@ internal fun ReportAccountGroup(
     group: TradeAnalyticsGroup,
     zone: ZoneId,
     timezoneId: String,
+    accountProfileName: String? = null,
 ) {
                 val summary = group.summary
                 val currencyLabel = group.profitCurrencyCode ?: stringResource(R.string.report_currency_unknown)
+                val accountLabel = accountProfileName
+                    ?: if (group.accountProfileId != null) {
+                        stringResource(R.string.report_account_profile_unavailable)
+                    } else {
+                        group.accountAlias ?: stringResource(R.string.report_account_unknown)
+                    }
                 val scoredClosed = group.trades.filter {
                     (it.closedAtEpochMillis != null || it.exitPrice != null) && it.profitLoss != null && it.profitCurrencyCode != null
                 }
@@ -58,7 +65,7 @@ internal fun ReportAccountGroup(
                     Card {
                         Column(Modifier.fillMaxWidth().padding(TraderSpacing.lg), verticalArrangement = Arrangement.spacedBy(TraderSpacing.xs)) {
                             Text(
-                                stringResource(R.string.report_account_label, group.accountAlias ?: stringResource(R.string.report_account_unknown)),
+                                stringResource(R.string.report_account_label, accountLabel),
                                 style = MaterialTheme.typography.titleMedium,
                             )
                             Text(stringResource(R.string.report_currency_label, currencyLabel), color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -147,7 +154,7 @@ internal fun ReportAccountGroup(
                                 values = cumulativeRealizedR,
                                 description = stringResource(
                                     R.string.v2_report_r_trend_description,
-                                    group.accountAlias ?: stringResource(R.string.report_account_unknown),
+                                    accountLabel,
                                     currencyLabel,
                                     cumulativeRealizedR.size,
                                 ),

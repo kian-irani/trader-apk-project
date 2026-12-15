@@ -27,6 +27,7 @@ internal fun NavGraphBuilder.registerReportsPlannerRoutes(
     val focusSessions = state.focusSessions
     val transactions = state.transactions
     val trades = state.trades
+    val tradingAccountProfiles = state.tradingAccountProfiles.orEmpty()
 
                 composable(AppDestination.REPORTS.route) {
                     LifeAndFinanceReportsScreen(
@@ -49,6 +50,7 @@ internal fun NavGraphBuilder.registerReportsPlannerRoutes(
                             ("personal" in settings.enabledModules && transactions == null),
                         enabledModules = settings.enabledModules,
                         localeTag = settings.localeTag,
+                        accountProfiles = tradingAccountProfiles,
                     )
                 }
     }

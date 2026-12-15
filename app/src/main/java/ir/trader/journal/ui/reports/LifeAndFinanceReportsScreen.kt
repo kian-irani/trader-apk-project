@@ -39,6 +39,7 @@ import ir.trader.journal.domain.model.HydrationEntry
 import ir.trader.journal.domain.model.NutritionEntry
 import ir.trader.journal.domain.model.SleepRecord
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.model.TradingAccountProfile
 import ir.trader.journal.domain.model.WorkoutSession
 import java.text.NumberFormat
 import java.time.ZoneId
@@ -66,6 +67,7 @@ fun LifeAndFinanceReportsScreen(
     isLoading: Boolean,
     enabledModules: Set<String> = AppModuleRegistry.ids,
     localeTag: String = "fa-IR",
+    accountProfiles: List<TradingAccountProfile> = emptyList(),
 ) {
     val visibleSections = ReportSection.entries.filter { option ->
         when (option) {
@@ -149,7 +151,13 @@ fun LifeAndFinanceReportsScreen(
                 },
             ) {
                 if (section == ReportSection.TRADING) {
-                    TradingReportsScreen(trades, timezoneId, false, localeTag = localeTag)
+                    TradingReportsScreen(
+                        trades = trades,
+                        timezoneId = timezoneId,
+                        isLoading = false,
+                        localeTag = localeTag,
+                        accountProfiles = accountProfiles,
+                    )
                 } else {
                     Column(
                         Modifier.fillMaxSize().verticalScroll(rememberScrollState()),

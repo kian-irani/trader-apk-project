@@ -48,6 +48,7 @@ import ir.trader.journal.ui.components.v2.TraderPnlText
 import ir.trader.journal.ui.components.v2.TraderSparkline
 import ir.trader.journal.ui.components.v2.TraderStatTile
 import ir.trader.journal.domain.model.TradeRecord
+import ir.trader.journal.domain.model.TradingAccountProfile
 import ir.trader.journal.domain.presentation.PnlTone
 import ir.trader.journal.domain.presentation.TraderPresentation
 import ir.trader.journal.domain.trading.TradeAnalytics
@@ -78,12 +79,14 @@ fun TradingReportsScreen(
     localeTag: String = "fa-IR",
     loadError: String? = null,
     onRetry: (() -> Unit)? = null,
+    accountProfiles: List<TradingAccountProfile> = emptyList(),
 ) {
     var period by remember { mutableStateOf(ReportPeriod.MONTH) }
     val zone = remember(timezoneId) { ZoneId.of(timezoneId) }
     val cutoff = TradeReportingWindow.startEpochMillis(nowEpochMillis, period.days, zone)
     val scopedTrades = trades.filter { (it.closedAtEpochMillis ?: it.openedAtEpochMillis) >= cutoff }
     val analyticsGroups = remember(scopedTrades) { TradeAnalytics.groupByAccountAndCurrency(scopedTrades) }
+    val accountProfileNames = remember(accountProfiles) { accountProfiles.associate { it.id to it.name } }
     val firstDayDate = remember(cutoff, zone, localeTag) {
         cutoff.takeIf { it != 0L }?.let {
             DateFormatter.formatDate(Instant.ofEpochMilli(it).atZone(zone).toLocalDate(), localeTag)
@@ -180,7 +183,12 @@ fun TradingReportsScreen(
                 }
             }
             items(analyticsGroups, key = { it.trades.first().id }) { group ->
-                ReportAccountGroup(group = group, zone = zone, timezoneId = timezoneId)
+                ReportAccountGroup(
+                    group = group,
+                    zone = zone,
+                    timezoneId = timezoneId,
+                    accountProfileName = group.accountProfileId?.let(accountProfileNames::get),
+                )
             }
         }
     }

@@ -10,7 +10,7 @@ const val MINIMUM_SAMPLE_SIZE_FOR_REPORTS = 30
  *
  * Monetary metrics use only explicit TradeRecord.profitLoss values. No account balance,
  * contract size, tick value, leverage or broker metadata is inferred. Monetary analytics are
- * strictly scoped to one normalized account alias and explicit P/L currency.
+ * strictly scoped to one account profile identity (or a legacy normalized alias) and explicit P/L currency.
  */
 data class TradeAnalyticsSummary(
     val openTradeCount: Int,
@@ -43,26 +43,38 @@ data class TradeAnalyticsSummary(
 }
 
 data class TradeAnalyticsGroup(
+    val accountProfileId: String?,
     val accountAlias: String?,
     val profitCurrencyCode: String?,
     val trades: List<TradeRecord>,
     val summary: TradeAnalyticsSummary,
 )
 
+private data class AccountCurrencyKey(
+    val accountProfileId: String?,
+    val normalizedAccountAlias: String?,
+    val profitCurrencyCode: String?,
+) {
+    val hasAccountIdentity: Boolean
+        get() = accountProfileId != null || normalizedAccountAlias != null
+}
+
 object TradeAnalytics {
-    /** Group trades before computing monetary metrics; null account/currency stays its own bucket. */
+    /** Group by profile identity first, legacy alias second, and explicit P/L currency always. */
     fun groupByAccountAndCurrency(trades: List<TradeRecord>): List<TradeAnalyticsGroup> =
         trades.groupBy { trade ->
             val key = accountCurrencyKey(trade)
-            // A recorded monetary value without either dimension cannot be safely combined:
-            // two unknown accounts may be different accounts, and unknown P/L currencies may differ.
-            val isolateUnknownMoney = trade.profitLoss != null && (key.first == null || key.second == null)
+            // A recorded monetary value without either account identity or currency cannot be
+            // safely combined. Risk-only records without account identity are isolated as well.
+            val isolateUnknownMoney =
+                trade.profitLoss != null && (!key.hasAccountIdentity || key.profitCurrencyCode == null)
             val isolateUnknownAccountRisk =
-                key.first == null && TradeRiskCalculator.calculate(trade).realizedR != null
-            Triple(key.first, key.second, trade.id.takeIf { isolateUnknownMoney || isolateUnknownAccountRisk })
+                !key.hasAccountIdentity && TradeRiskCalculator.calculate(trade).realizedR != null
+            Triple(key, trade.id.takeIf { isolateUnknownMoney || isolateUnknownAccountRisk })
         }
             .map { (_, rows) ->
                 TradeAnalyticsGroup(
+                    accountProfileId = rows.firstOrNull()?.accountProfileId?.takeIf { it.isNotBlank() },
                     accountAlias = rows.firstOrNull()?.accountAlias,
                     profitCurrencyCode = rows.firstOrNull()?.profitCurrencyCode,
                     trades = rows,
@@ -70,7 +82,8 @@ object TradeAnalytics {
                 )
             }
             .sortedWith(compareBy<TradeAnalyticsGroup>(
-                { it.accountAlias?.lowercase(Locale.ROOT).orEmpty() },
+                { it.accountAlias?.lowercase(Locale.ROOT) ?: it.accountProfileId?.lowercase(Locale.ROOT).orEmpty() },
+                { it.accountProfileId.orEmpty() },
                 { it.profitCurrencyCode.orEmpty() },
                 { it.trades.firstOrNull()?.id.orEmpty() },
             ))
@@ -94,14 +107,15 @@ object TradeAnalytics {
 
     fun summarize(trades: List<TradeRecord>): TradeAnalyticsSummary {
         require(trades.map(::accountCurrencyKey).distinct().size <= 1) {
-            "Trade analytics must be scoped to one account alias and P/L currency"
+            "Trade analytics must be scoped to one account profile (or legacy alias) and P/L currency"
         }
         val unsafeUnknownMoney = trades.count { trade ->
-            trade.profitLoss != null &&
-                (trade.accountAlias.isNullOrBlank() || trade.profitCurrencyCode.isNullOrBlank())
+            val key = accountCurrencyKey(trade)
+            trade.profitLoss != null && (!key.hasAccountIdentity || key.profitCurrencyCode.isNullOrBlank())
         }
         val unsafeUnknownAccountRisk = trades.count { trade ->
-            trade.accountAlias.isNullOrBlank() && TradeRiskCalculator.calculate(trade).realizedR != null
+            !accountCurrencyKey(trade).hasAccountIdentity &&
+                TradeRiskCalculator.calculate(trade).realizedR != null
         }
         require(unsafeUnknownMoney <= 1 && unsafeUnknownAccountRisk <= 1) {
             "Trades with unknown account or P/L currency must not be financially or risk-aggregated"
@@ -154,8 +168,20 @@ object TradeAnalytics {
         )
     }
 
-    private fun accountCurrencyKey(trade: TradeRecord): Pair<String?, String?> =
-        trade.accountAlias?.trim()?.replace(Regex("\\s+"), " ")?.lowercase(Locale.ROOT) to trade.profitCurrencyCode
+    private fun accountCurrencyKey(trade: TradeRecord): AccountCurrencyKey {
+        val profileId = trade.accountProfileId?.trim()?.takeIf { it.isNotEmpty() }
+        val legacyAlias = if (profileId == null) {
+            trade.accountAlias?.trim()?.replace(Regex("\\s+"), " ")?.lowercase(Locale.ROOT)
+                ?.takeIf { it.isNotEmpty() }
+        } else {
+            null
+        }
+        return AccountCurrencyKey(
+            accountProfileId = profileId,
+            normalizedAccountAlias = legacyAlias,
+            profitCurrencyCode = trade.profitCurrencyCode,
+        )
+    }
 
     /**
      * Longest sequence of strictly negative, scored P/L outcomes in close-time order.

@@ -695,4 +695,5 @@
     <string name="trade_sizing_preview_unavailable">No safe volume can be calculated from the entered data and profile limits.</string>
     <string name="trade_sizing_advisory_only">Preview only. It never fills or changes the trade volume. Verify every value manually; no broker data or currency conversion is used.</string>
 
+    <string name="report_account_profile_unavailable">Linked account (profile details unavailable)</string>
 </resources>
